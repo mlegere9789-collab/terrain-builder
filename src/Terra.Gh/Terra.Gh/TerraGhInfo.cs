@@ -13,5 +13,5 @@ public sealed class TerraGhInfo : GH_AssemblyInfo
 
 	public override string AuthorName => "Terrain Builder";
 
-	public override string Version => "1.0.0";
+	public override string Version => Terra.Core.ProductVersion.Short;
 }

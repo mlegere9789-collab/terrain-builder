@@ -41,7 +41,7 @@ public sealed class TerrainAuditSheet : TerraCommand
 						RhinoVersion = RhinoApp.Version.ToString(),
 						Project = (doc.Name ?? ""),
 						Operator = Environment.UserName,
-						PluginVersion = "1.0.0",
+						PluginVersion = Terra.Core.ProductVersion.Short,
 						Language = (Help.French ? "fr" : "en")
 					};
 					File.WriteAllText(text, AuditSheet.ToHtml(item, info));

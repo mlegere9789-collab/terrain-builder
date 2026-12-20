@@ -248,7 +248,7 @@ internal static class AnyPlaceCli
 			return 0;
 		}
 		case "manifest":
-			Console.Write(TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
+			Console.Write(TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
 			return 0;
 		case "build":
 		{
@@ -256,10 +256,10 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir]");
+				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir]");
 				return 1;
 			}
-			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
+			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
 			if (spec.IconFile.Length == 0)
 			{
 				spec.Manifest.Icon = "";

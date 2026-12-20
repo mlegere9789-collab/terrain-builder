@@ -1,11 +1,15 @@
 #!/bin/bash
-# Build the 1.0.1-recovered offline package folder (same layout as TerrainBuilder-1.0.0-offline) into ./dist/TerrainBuilder-1.0.1-recovered-offline
+# Build the offline package folder (same layout as TerrainBuilder-1.0.0-offline) into ./dist/TerrainBuilder-<version><suffix>-offline.
+# The version comes from ONE place: <TerraVersion> and <TerraVersionSuffix> in Directory.Build.props.
 # usage: scripts/package.sh [--no-build]
 # optional signing: TERRA_SIGN_CMD / TERRA_VERIFY_CMD (see scripts/sign_binaries.sh and docs/APP_CONTROL.md). Without them the package is UNSIGNED and the checks say so.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
-OUT=dist/TerrainBuilder-1.0.1-recovered-offline
+prop() { sed -n "s|.*<$1>\(.*\)</$1>.*|\1|p" Directory.Build.props | head -1; }
+VERSION=$(prop TerraVersion); SUFFIX=$(prop TerraVersionSuffix)
+[ -n "$VERSION" ] || { echo "TerraVersion is missing in Directory.Build.props" >&2; exit 1; }
+OUT=dist/TerrainBuilder-${VERSION}${SUFFIX}-offline
 [ "${1:-}" = "--no-build" ] || dotnet build Terrain.sln -c Release --disable-build-servers -m:1
 rm -rf "$OUT"; mkdir -p "$OUT"/{cli,net7.0,net8.0,net48,docs}
 R=docs/recovered_1.0.0
@@ -36,5 +40,5 @@ bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package: $OUT ($(find "$OUT" -type f | wc -l) files)"
 # Yak (.yak) and Rhino installer (.rhi) packages, checked; the manifest url stays a placeholder until the owner names the project page
-dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version 1.0.1 --notices "$R"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
-dotnet "$OUT"/cli/terra.dll package check dist/terrain-builder-1.0.1-rh8_0-any.yak dist/terrain-builder-1.0.1.rhi
+dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version "$VERSION" --notices "$R"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
+dotnet "$OUT"/cli/terra.dll package check "dist/terrain-builder-${VERSION}-rh8_0-any.yak" "dist/terrain-builder-${VERSION}.rhi"

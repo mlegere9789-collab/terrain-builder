@@ -35,7 +35,7 @@ public sealed class SelectionContext
 
 	public Action<string> Progress { get; set; }
 
-	public string UserAgent { get; set; } = "TerrainBuilder/1.0.1 (AnyPlace data finder)";
+	public string UserAgent { get; set; } = "TerrainBuilder/" + Terra.Core.ProductVersion.Short + " (AnyPlace data finder)";
 
 	public int MaxAgeDays { get; set; } = 30;
 

@@ -313,7 +313,7 @@ public static class BuildRunner
 		Job job2 = job;
 		string jobId = replaceJobId2 ?? Guid.NewGuid().ToString("N").Substring(0, 12);
 		job2.Rhino = RhinoApp.Version.ToString();
-		job2.Plugin = "1.0.0";
+		job2.Plugin = Terra.Core.ProductVersion.Short;
 		job2.Origin = TransformFor(doc, job2);
 		job2.Extras.Printer.UnitsToMm = RhinoUnits.MillimetresPerUnit(doc);
 		RhinoUnits.UnitsPerMetre(doc, out bool unitsAssumed);
