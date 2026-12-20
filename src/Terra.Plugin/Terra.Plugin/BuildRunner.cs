@@ -556,6 +556,11 @@ public static class BuildRunner
 							RhinoApp.WriteLine("History is on but the area curve no longer exists; the terrain is built without history.");
 						}
 					}
+					if (replaceJobId2 != null)
+					{
+						// the snapshot and the embedded texture of the previous build go BEFORE the new result writes its own under the same keys (AUD-2 M-4)
+						RhinoBuilders.ClearJobDocumentText(doc, jobId);
+					}
 					RhinoBuilders.AddToDocument(doc, pipelineResult, jobId, asBrep ? OutputType.Brep : job2.Solid.Output, job2.Style.ContourInterval > 0.0, delegate(string s)
 					{
 						RhinoApp.WriteLine("WARNING: " + s);

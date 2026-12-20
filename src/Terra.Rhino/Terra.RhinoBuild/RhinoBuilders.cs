@@ -1017,15 +1017,29 @@ public static class RhinoBuilders
 		{
 			RhinoApp.WriteLine($"Warning: {num2 - num} old object(s) could not be deleted; check for objects that other plug-ins protect.");
 		}
-		for (int num3 = doc.Strings.Count - 1; num3 >= 0; num3--)
-		{
-			string key = doc.Strings.GetKey(num3);
-			if (key != null && (key.StartsWith("Terra.Snapshot." + jobId + ".", StringComparison.Ordinal) || key.StartsWith("Terra.Texture." + jobId + ".", StringComparison.Ordinal)))
-			{
-				doc.Strings.Delete(key);
-			}
-		}
 		return num;
+	}
+
+	/// <summary>
+	/// Removes the exact-height snapshot and the embedded photo texture that an EARLIER build of the job left in the document text. A rebuild with the same job id
+	/// must call this BEFORE it adds its own result (AddToDocument writes the new snapshot and texture under the same keys); calling it afterwards wipes what the
+	/// new build has just written. The removal is registered with the undo record.
+	/// </summary>
+	public static int ClearJobDocumentText(RhinoDoc doc, string jobId)
+	{
+		string[] prefixes = DocTextState.JobPrefixes(jobId);
+		List<string> all = new List<string>();
+		for (int i = 0; i < doc.Strings.Count; i++)
+		{
+			all.Add(doc.Strings.GetKey(i));
+		}
+		List<string> keys = DocTextState.KeysWithPrefix(all, prefixes);
+		DocStateUndo.RememberPrefixed(doc, "Terrain Builder snapshot", prefixes);
+		foreach (string key in keys)
+		{
+			doc.Strings.Delete(key);
+		}
+		return keys.Count;
 	}
 
 	public static void SetEarthAnchor(RhinoDoc doc, ModelTransform xf, double originZ, out double lat, out double lon, string sourceCrs = "EPSG:2154")
@@ -1050,6 +1064,7 @@ public static class RhinoBuilders
 		EarthAnchorPoint earthAnchorPoint = doc.EarthAnchorPoint;
 		if ((earthAnchorPoint.EarthBasepointLatitude == 0.0 && earthAnchorPoint.EarthBasepointLongitude == 0.0) || (earthAnchorPoint.Name ?? "").StartsWith("Terrain Builder"))
 		{
+			DocStateUndo.RememberEarthAnchor(doc, "Terrain Builder location");
 			EarthAnchorPoint earthAnchorPoint2 = new EarthAnchorPoint
 			{
 				EarthBasepointLatitude = lat,

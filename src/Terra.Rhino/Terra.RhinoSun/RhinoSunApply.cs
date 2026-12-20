@@ -1,6 +1,7 @@
 using System;
 using Rhino;
 using RhinoSunObject = Rhino.Render.Sun;
+using Terra.RhinoBuild;
 using Terra.Sun;
 
 namespace Terra.RhinoSun;
@@ -19,6 +20,7 @@ public static class RhinoSunApply
 			return false;
 		}
 		SavePrevious(doc, sun);
+		DocStateUndo.RememberSun(doc, "Terrain Builder sun");
 		sun.Enabled = true;
 		sun.Latitude = v.Latitude;
 		sun.Longitude = v.Longitude;
@@ -47,6 +49,7 @@ public static class RhinoSunApply
 		{
 			sun.Enabled ? "1" : "0", sun.ManualControlOn ? "1" : "0", F(sun.Azimuth), F(sun.Altitude), F(sun.North), F(sun.Latitude), F(sun.Longitude), F(sun.TimeZone), sun.DaylightSavingOn ? "1" : "0", sun.DaylightSavingMinutes.ToString(System.Globalization.CultureInfo.InvariantCulture), F(sun.Intensity),
 		});
+		DocStateUndo.Remember(doc, "Terrain Builder sun", PreviousKey);
 		doc.Strings.SetString(PreviousKey, text);
 	}
 
@@ -72,6 +75,7 @@ public static class RhinoSunApply
 		{
 			return false;
 		}
+		DocStateUndo.RememberSun(doc, "Terrain Builder sun");
 		Func<string, double> d = s => double.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
 		sun.Latitude = d(p[5]);
 		sun.Longitude = d(p[6]);
@@ -91,6 +95,7 @@ public static class RhinoSunApply
 			sun.ManualControlOn = false;
 		}
 		sun.Enabled = p[0] == "1";
+		DocStateUndo.Remember(doc, "Terrain Builder sun", PreviousKey);
 		doc.Strings.Delete(PreviousKey);
 		doc.Views.Redraw();
 		return true;
