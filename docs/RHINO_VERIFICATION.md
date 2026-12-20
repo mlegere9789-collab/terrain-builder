@@ -194,6 +194,45 @@ Use a new file in metres unless a step says otherwise. Everything in the library
 19. **Keyboard and prompts.** Run `-TerrainFigure`, press Enter at once: the figure of the saved defaults is built and you are asked to click; Esc cancels cleanly. At the click prompt Enter puts the figure at the origin.
 20. **Scale check against a known object.** Draw a 1.9 m door (a box 0.9 x 0.05 x 2.0 m) and place a default adult next to it: the top of the head must reach about 1.75 m, below the door top; compare with an adult of 201 cm height (`Height 201` in the options): the head must touch the top of the door. Send back a screenshot.
 
+## Plants and gardens (M5): `TerrainGarden`, `TerrainGardenSchedule`
+
+Before you start: Rhino 8 open, a new file in metres with a terrain built by `Terrain` (any place; or a plain surface you can select). Nothing needs the internet. The plant table is a curated approximation; you are checking the program, not the botany. Steps PL-1 to PL-18. For each step send back what is asked.
+
+**PL-1. The window opens.** Type `TerrainGarden`. A window titled *Garden planner* opens with the heading *1. The site*, an intro line, drop-downs and check boxes, a grey line that tells the climate class, hardiness zone, region, rain and frost dates, an expander *More settings* with a search box, and the buttons **Exit**, **Back** (greyed), **Reset this page** and **Next**. Make the window as small as it goes (and set Windows scaling to 150 percent if you can): it scrolls, nothing is cut off. *Send back:* a screenshot at the smallest size.
+
+**PL-2. A place the program knows.** In a file whose terrain sits at Utrecht, Kyoto, Valparaiso or Nairobi (use `TerrainLocate` first, or the document's earth anchor point), the grey line gives a plausible class and zone (for Utrecht Cfb, zone 8; for Nairobi Cwb, zone 10) and the region (Europe, East Asia, Temperate South America, East Africa). Change *Climate of the site* to another class: the line changes at once. *Send back:* the grey line for two places, and any that looks wrong.
+
+**PL-3. No position: the window asks.** In a new file with no terrain and the earth anchor point at its default, run `TerrainGarden`. The window asks for the latitude (it never assumes a country); *Next* stays greyed until you type one (try `-33.05`). *Send back:* yes/no.
+
+**PL-4. Pick plants and suggest.** Press *Next* to *2. The plants*. Type `lavender` then `lavande` then `quercus`: the list follows. Select a plant: the information box shows height, hardiness, light, water, where it is native, the suitability line for the site and the confidence of the row. Press *Add*; set its share and number; press *Remove*. Press *Suggest plants*: about ten plants appear, one per genus, in three layers. Tick *Native plants only* on page 1 and suggest again: only native plants appear. *Send back:* a screenshot of the list and the chosen plants.
+
+**PL-5. Back and Exit.** On each page after the first press *Back*: you return one page (on the first page *Back* is greyed); press *Exit* at any time: the command ends with nothing created. After you have drawn the bed outline, press Enter instead of selecting a curve at the first prompt: the command ends without creating anything. *Send back:* yes/no.
+
+**PL-6. Layout and calendar pages.** Press *Next* to *3. The layout* and change the style, view, density, size at planting, age and detail; then to *4. The calendar*: a table with twelve months and the tasks of each month, and a line with the number of tasks. *Send back:* a screenshot of the calendar page.
+
+**PL-7. Draw the bed.** Press the last button (*Draw the bed*). The command line asks to *select the closed curve that outlines the garden bed*: draw a closed curve of about 8 by 5 metres on the terrain first (or select one), then select it. It asks for island curves (press Enter for none). If the terrain was not made by Terrain Builder it asks you to select the surface or mesh. *Send back:* the command-line text.
+
+**PL-8. The result.** Expected: a brown ground patch on the layer `Terrain::Garden beds` and many plants on `Terrain::Plants`, standing on the terrain (not floating, not buried) and all inside the curve, with the tall plants at the back and a natural look. The command line prints warnings (if any), *Planted N plants in the bed*, a line with the pollinator value and the share of native plants, and *The garden calendar has N tasks*. Use the Rendered display mode: leaves, flowers and soil have materials. *Send back:* a screenshot in Rendered mode and the command-line text.
+
+**PL-9. Shared blocks.** Open Rhino's BlockManager (`BlockManager`): there are definitions named `Terra.Plants.<species>.v<variant>.h<size>...`, far fewer than plants. Edit one block (move a vertex or change its colour) and press *Update*: every plant that uses it changes. *Send back:* the number of plants and the number of block definitions.
+
+**PL-10. Undo.** Run `Undo` once: the whole bed (patch and plants) disappears; `Redo` brings it back. The block definitions stay or go without error. *Send back:* yes/no.
+
+**PL-11. Seasons and hemispheres.** Run again with the *Show the garden after (years)* set to 5 and the date (under *More settings*) 2027-01-15 in a model at a northern place: deciduous plants are bare and perennials cut back; for a model at a southern place the same date shows them in full leaf; change the date to 2027-07-15 and the pictures swap. Set the age to -1: every plant is fully grown, and larger. *Send back:* two screenshots (northern and southern, same date).
+
+**PL-12. Feet and other units.** Set the model units to feet (Document Properties) and run the command with the same bed: the plants have the same real size (a lavender about 0.6 m tall is about 2 feet tall). Then try millimetres and centimetres. *Send back:* yes/no for each unit.
+
+**PL-13. A bed with an island and a bent outline.** Draw a kidney-shaped bed with an island curve inside: no plant is inside the island or outside the outline, and the plants keep away from the edge by the *Free edge* setting. *Send back:* a screenshot.
+
+**PL-14. Warnings.** Choose a coconut palm and a butterfly bush for a bed in a cold place and a thirsty plant in a dry place: the command line prints warnings W1069 (not hardy), W1070 (invasive in the region) and W1071 (needs watering), each in plain words with a fix. Press *Esc* while a large bed is being prepared: the command stops and leaves the document unchanged. *Send back:* the warning lines.
+
+**PL-15. The calendar command.** Select the bed (or run with nothing selected) and run `TerrainGardenSchedule`. A window shows the calendar page only, with *Back*, *Exit* and *Save the calendar*. Choose *Both files*: two save dialogs ask for a spreadsheet file and a calendar file. Open the CSV in a spreadsheet (dates are year-month-day) and the ICS in your calendar app: all-day events, each with a note. *Send back:* both files.
+
+**PL-16. French.** Set Rhino to French and restart: the window, the buttons (*Retour*, *Quitter*, *Suivant*, *Dessiner le massif*), the command prompts, the warnings and the calendar notes are in French; plant names show French names where known and the Latin name otherwise. *Send back:* a screenshot of the plants page and the calendar page in French.
+
+**PL-17. Reopen the file.** Save, close and reopen the document; run `TerrainGardenSchedule` again: it finds the bed and gives the same calendar (the recipe is stored in the document). Select one plant object and read its user text (`Properties > Attribute User Text`): `Terra.Plants.Kind` and `Terra.Plants.Data` are there. *Send back:* yes/no.
+
+**PL-18. Scripted use.** Type `-_TerrainGarden` in a script (or run it from a macro): it uses the last saved settings without opening the window. *Send back:* the command-line text.
 ## Site data and report (M3 Env): `TerrainReport`, `TerrainEnvCache`
 
 Use Rhino 8 with a fresh document unless the step says otherwise. Steps EV-3 and EV-4 need the internet and are the first time the readers meet the real services: nothing in this module was ever run against them.

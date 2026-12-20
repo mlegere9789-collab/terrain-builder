@@ -1,0 +1,388 @@
+# Conifers, cycads and palms. AUTHORED knowledge; classes and ranges only.
+@Abies|Pinaceae|conifer|7|3-7|OC+CC+SA|EUR|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|H
+alba|Silver fir|Sapin pectiné|z=4-7;n=EUR
+nordmanniana|Nordmann fir|Sapin de Nordmann|n=WAS;z=4-6
+grandis|Grand fir|Sapin géant|n=NAM;z=5-7;h=8;k=OC+MD
+concolor|White fir|Sapin du Colorado|n=NAM;z=3-7;k=CC+OC+SA
+balsamea|Balsam fir|Sapin baumier|n=NAM,BOR;h=6;z=3-6;k=SA+CC
+fraseri|Fraser fir|Sapin de Fraser|n=NAM;h=6;z=4-6;k=OC+CC
+procera|Noble fir|Sapin noble|n=NAM;z=5-7;k=OC
+pinsapo|Spanish fir|Sapin d'Espagne|n=MED;h=6;z=6-8;k=MD+OC
+cephalonica|Greek fir|Sapin de Céphalonie|n=MED;h=6;z=6-8;k=MD+OC
+numidica|Algerian fir|Sapin d'Algérie|n=MED;h=6;z=6-8;k=MD
+koreana|Korean fir|Sapin de Corée|n=EAS;h=5;z=5-7;k=CC+OC
+veitchii|Veitch's fir|Sapin de Veitch|n=EAS;z=4-7
+lasiocarpa|Subalpine fir|Sapin subalpin|n=NAM;z=3-6;k=SA+CC
+amabilis|Pacific silver fir|Sapin gracieux|n=NAM;z=5-6;k=OC
+magnifica|Red fir|Sapin magnifique|n=NAM;z=5-7;k=CC+OC
+sibirica|Siberian fir|Sapin de Sibérie|n=BOR;h=6;z=2-6;k=SA
+homolepis|Nikko fir|Sapin du Nikko|n=EAS;z=4-7
+firma|Momi fir|Sapin momi|n=EAS;z=6-9;k=ST+OC
+cilicica|Cilician fir|Sapin de Cilicie|n=WAS;z=5-7
+holophylla|Manchurian fir|Sapin de Mandchourie|n=EAS;z=4-6
+@Picea|Pinaceae|conifer|7|2-7|OC+CC+SA|EUR|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|H
+abies|Norway spruce|Épicéa commun|z=2-7;n=EUR,BOR
+pungens|Blue spruce|Épicéa du Colorado|n=NAM;h=6;z=2-7;t=+grey-foliage
+omorika|Serbian spruce|Épicéa de Serbie|n=EUR;z=4-7;t=+columnar
+orientalis|Oriental spruce|Épicéa d'Orient|n=WAS;z=4-7
+sitchensis|Sitka spruce|Épicéa de Sitka|n=NAM;h=8;z=6-8;k=OC
+glauca|White spruce|Épinette blanche|n=NAM,BOR;z=2-6;k=SA+CC
+mariana|Black spruce|Épinette noire|n=NAM,BOR;h=6;z=2-6;k=SA;w=W
+rubens|Red spruce|Épinette rouge|n=NAM;z=3-6;k=CC+OC
+engelmannii|Engelmann spruce|Épicéa d'Engelmann|n=NAM;z=2-6;k=SA+CC
+jezoensis|Yezo spruce||n=EAS;z=4-6
+glehnii|Sakhalin spruce||n=EAS;h=6;z=3-6
+likiangensis|Likiang spruce||n=EAS;z=5-7
+smithiana|Morinda spruce||n=SAS;z=5-7
+breweriana|Brewer's spruce||n=NAM;z=5-7;t=+weeping
+koyamae|Koyama's spruce||n=EAS;z=4-6;q=M
+wilsonii|Wilson's spruce||n=EAS;z=4-6;q=M
+asperata|Dragon spruce||n=EAS;z=4-7;q=M
+polita|Tiger-tail spruce||n=EAS;h=6;z=5-7;q=M
+bicolor|Alcock's spruce||n=EAS;h=6;z=4-7;q=M
+@Pinus|Pinaceae|conifer|7|3-8|OC+CC+MD+ST|EUR|M|F|M|1|3|-|-|evergreen,shade-tree|-|H
+sylvestris|Scots pine|Pin sylvestre|z=2-8;n=EUR,BOR,WAS;k=OC+CC+SA+MD
+nigra|Austrian pine|Pin noir d'Autriche|n=EUR,MED;z=4-8;k=OC+CC+MD;w=D
+pinaster|Maritime pine|Pin maritime|n=MED;z=7-9;k=MD+OC;w=D;i=AFS,AUS
+pinea|Stone pine|Pin parasol|n=MED;z=7-10;k=MD+OC+ST;t=+umbrella,nut;w=D
+halepensis|Aleppo pine|Pin d'Alep|n=MED;h=6;z=7-10;k=MD+AR;w=D;i=AFS,SAN,AUS
+brutia|Calabrian pine|Pin de Calabre|n=MED;z=7-9;k=MD
+cembra|Swiss stone pine|Pin cembro|n=EUR;z=3-7;k=SA+CC;t=+nut,columnar
+mugo|Mountain pine|Pin mugo|n=EUR;h=4;f=shrub;z=2-7;k=SA+CC+OC
+uncinata|Mountain pine (upright form)|Pin à crochets|n=EUR;z=3-7
+heldreichii|Bosnian pine|Pin de Bosnie|n=EUR;z=5-8
+peuce|Macedonian pine|Pin de Macédoine|n=EUR;z=4-7
+strobus|Eastern white pine|Pin blanc|n=NAM;z=3-8
+contorta|Lodgepole pine|Pin tordu|n=NAM;z=3-7;k=SA+CC+OC
+ponderosa|Ponderosa pine|Pin ponderosa|n=NAM;z=3-7;k=CC+MD+AR
+radiata|Monterey pine|Pin de Monterey|n=NAM;z=7-10;k=MD+OC;i=AUS,AFS,NZL,SAN;g=F
+rigida|Pitch pine|Pin rigide|n=NAM;h=6;z=4-7;k=ST+CC
+taeda|Loblolly pine|Pin à encens|n=NAM;z=6-9;k=ST;g=F
+palustris|Longleaf pine|Pin des marais|n=NAM;z=7-9;k=ST
+elliottii|Slash pine|Pin d'Elliott|n=NAM;z=8-10;k=ST;g=F
+echinata|Shortleaf pine||n=NAM;z=6-9;k=ST+CC
+virginiana|Virginia pine|Pin de Virginie|n=NAM;h=6;z=4-9;k=ST+CC
+resinosa|Red pine|Pin rouge|n=NAM;z=2-5;k=CC+SA
+banksiana|Jack pine|Pin gris|n=NAM,BOR;h=6;z=2-6;k=SA+CC
+thunbergii|Japanese black pine|Pin noir du Japon|n=EAS;h=6;z=5-9;k=ST+CC+OC;t=+coastal,salt-tolerant
+densiflora|Japanese red pine|Pin rouge du Japon|n=EAS;z=3-7
+parviflora|Japanese white pine|Pin blanc du Japon|n=EAS;h=6;z=5-8
+wallichiana|Bhutan pine|Pin de l'Himalaya|n=SAS;z=5-8
+bungeana|Lacebark pine||n=EAS;h=6;z=4-8;t=+peeling-bark
+armandii|Armand pine||n=EAS;h=6;z=6-9
+koraiensis|Korean pine|Pin de Corée|n=EAS;z=3-7;t=+nut
+tabuliformis|Chinese red pine||n=EAS;z=4-8
+massoniana|Masson's pine||n=EAS;z=7-9;k=ST
+yunnanensis|Yunnan pine||n=EAS;z=7-9
+roxburghii|Chir pine||n=SAS;z=7-10;k=ST+TR
+kesiya|Khasi pine||n=SAS,SEA;z=8-10;k=TR+ST
+merkusii|Sumatran pine||n=SEA;z=10-12;k=TR
+caribaea|Caribbean pine|Pin des Caraïbes|n=CAM;z=10-12;k=TR+ST
+oocarpa|Ocote pine||n=CAM;z=9-11;k=ST+TR
+patula|Mexican weeping pine|Pin pleureur du Mexique|n=CAM;z=8-10;k=ST+OC;i=AFS
+pseudostrobus|Smooth-bark Mexican pine||n=CAM;z=8-10;k=ST+OC
+montezumae|Montezuma pine||n=CAM;z=8-10;k=ST+OC
+canariensis|Canary Island pine|Pin des Canaries|n=MED;z=8-10;k=MD+OC;i=AFS,AUS
+coulteri|Coulter pine||n=NAM;z=7-9;k=MD
+jeffreyi|Jeffrey pine||n=NAM;z=5-8;k=CC+MD
+lambertiana|Sugar pine||n=NAM;h=8;z=6-8;k=MD+OC
+sabiniana|Gray pine||n=NAM;z=7-10;k=MD;w=D
+torreyana|Torrey pine||n=NAM;h=6;z=8-10;k=MD;w=D
+attenuata|Knobcone pine||n=NAM;h=6;z=7-9;k=MD
+muricata|Bishop pine||n=NAM;h=6;z=8-10;k=MD+OC
+edulis|Pinyon pine|Pin pignon du Colorado|n=NAM;h=5;z=4-8;k=AR+CC;t=+nut
+monophylla|Single-leaf pinyon||n=NAM;h=5;z=5-8;k=AR
+flexilis|Limber pine||n=NAM;z=3-7;k=CC+SA
+albicaulis|Whitebark pine||n=NAM;h=6;z=3-6;k=SA
+monticola|Western white pine||n=NAM;z=5-7;k=OC+CC
+aristata|Rocky Mountain bristlecone pine||n=NAM;h=5;z=4-7;k=CC+SA;g=S
+longaeva|Great Basin bristlecone pine||n=NAM;h=5;z=4-7;k=AR+CC;g=S
+clausa|Sand pine||n=NAM;h=6;z=7-10;k=ST
+glabra|Spruce pine||n=NAM;z=7-9;k=ST
+cembroides|Mexican pinyon||n=CAM,NAM;h=5;z=7-10;k=AR+ST
+gerardiana|Chilgoza pine||n=SAS;h=6;z=6-8
+@Larix|Pinaceae|conifer|7|2-6|CC+SA+OC|EUR|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|H
+decidua|European larch|Mélèze d'Europe|z=2-6;n=EUR;k=SA+CC+OC
+kaempferi|Japanese larch|Mélèze du Japon|n=EAS;z=4-7
+x marschlinsii|Hybrid larch|Mélèze hybride|n=EUR;z=3-7
+laricina|Tamarack|Mélèze laricin|n=NAM,BOR;h=6;z=1-5;w=W;k=SA
+sibirica|Siberian larch|Mélèze de Sibérie|n=BOR;z=1-5;k=SA
+gmelinii|Dahurian larch||n=BOR,EAS;z=1-5;k=SA
+occidentalis|Western larch||n=NAM;h=8;z=3-6;k=CC+SA
+lyallii|Subalpine larch||n=NAM;h=6;z=2-5;k=SA
+potaninii|Chinese larch||n=EAS;z=4-7
+@Cedrus|Pinaceae|conifer|7|6-9|MD+OC+ST+CC|MED|D|F|M|0|3|-|-|evergreen,shade-tree,long-lived,aromatic|-|H
+atlantica|Atlas cedar|Cèdre de l'Atlas|z=6-9
+libani|Cedar of Lebanon|Cèdre du Liban|n=WAS,MED;z=5-9
+deodara|Deodar cedar|Cèdre de l'Himalaya|n=SAS;z=7-9
+brevifolia|Cyprus cedar|Cèdre de Chypre|n=MED;h=6;z=6-9;q=M
+@Cupressus|Cupressaceae|conifer|6|7-10|MD+ST+AR|MED|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic|-|H
+sempervirens|Italian cypress|Cyprès d'Italie|z=7-10;t=+columnar,hedge
+macrocarpa|Monterey cypress|Cyprès de Lambert|n=NAM;z=7-10;k=MD+OC;i=AFS,AUS,NZL
+arizonica|Arizona cypress|Cyprès d'Arizona|n=NAM;z=7-10;k=AR+MD;t=+grey-foliage
+glabra|Smooth Arizona cypress||n=NAM;z=7-10;k=AR+MD;t=+grey-foliage
+lusitanica|Mexican cypress|Cyprès du Portugal|n=CAM;z=8-10;k=ST+OC+MD
+torulosa|Himalayan cypress|Cyprès de l'Himalaya|n=SAS,EAS;z=7-10;k=ST+OC
+funebris|Chinese weeping cypress||n=EAS;z=7-10;t=+weeping
+guadalupensis|Guadalupe cypress||n=CAM;z=8-10;k=MD+AR;t=+grey-foliage
+bakeri|Baker cypress||n=NAM;h=6;z=6-9;k=MD+CC;q=M
+goveniana|Gowen cypress||n=NAM;h=5;z=7-9;k=MD+OC;q=M
+@Chamaecyparis|Cupressaceae|conifer|6|4-8|OC+ST+CC|EAS|M|FP|M|0|2|-|-|evergreen,hedge,ornamental|-|H
+lawsoniana|Lawson cypress|Cyprès de Lawson|n=NAM;z=5-8;k=OC+MD
+obtusa|Hinoki cypress|Cyprès hinoki|n=EAS;z=4-8
+pisifera|Sawara cypress|Cyprès sawara|n=EAS;z=4-8
+thyoides|Atlantic white cedar||n=NAM;z=4-8;w=W;k=ST
+nootkatensis|Nootka cypress||n=NAM;z=4-8;k=OC+SA;t=+weeping
+formosensis|Formosan cypress||n=EAS;h=7;z=7-9;k=ST;q=M
+@Juniperus|Cupressaceae|conifer|5|3-9|OC+CC+MD+AR|EUR|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|H
+communis|Common juniper|Genévrier commun|n=EUR,BOR,NAM,WAS;h=4;f=shrub;z=2-8;k=OC+CC+SA+MD
+virginiana|Eastern red cedar|Genévrier de Virginie|n=NAM;h=6;z=2-9;k=ST+CC+AR;t=+columnar
+scopulorum|Rocky Mountain juniper|Genévrier des Rocheuses|n=NAM;z=3-7;k=AR+CC
+occidentalis|Western juniper||n=NAM;z=5-9;k=AR+CC
+ashei|Ashe juniper||n=NAM;z=6-9;k=ST+AR
+deppeana|Alligator juniper||n=NAM,CAM;z=6-9;k=AR+CC
+californica|California juniper||n=NAM;h=4;z=7-10;k=MD+AR
+osteosperma|Utah juniper||n=NAM;h=5;z=4-8;k=AR
+monosperma|One-seed juniper||n=NAM;h=5;z=5-9;k=AR
+pinchotii|Pinchot juniper||n=NAM,CAM;h=4;f=shrub;z=6-9;k=AR
+horizontalis|Creeping juniper|Genévrier horizontal|n=NAM;h=2;f=groundcover;z=2-8;k=CC+SA+OC
+procumbens|Japanese garden juniper|Genévrier couché|n=EAS;h=2;f=groundcover;z=4-9;k=ST+CC+OC
+conferta|Shore juniper||n=EAS;h=2;f=groundcover;z=5-9;t=+coastal,salt-tolerant
+chinensis|Chinese juniper|Genévrier de Chine|n=EAS;h=5;z=3-9;k=ST+CC+OC
+squamata|Flaky juniper|Genévrier écailleux|n=EAS;h=3;f=shrub;z=4-8
+sabina|Savin juniper|Genévrier sabine|n=EUR,MED,WAS;h=3;f=shrub;z=3-7;t=+toxic
+oxycedrus|Prickly juniper|Genévrier cade|n=MED;h=4;z=7-10;k=MD;w=D
+phoenicea|Phoenician juniper|Genévrier de Phénicie|n=MED;h=4;z=7-10;k=MD+AR;w=D
+thurifera|Spanish juniper|Genévrier thurifère|n=MED;h=5;z=6-9;k=MD+CC
+excelsa|Greek juniper||n=MED,WAS;h=6;z=6-9;k=MD
+drupacea|Syrian juniper||n=WAS,MED;h=6;z=7-9;k=MD;q=M
+rigida|Needle juniper||n=EAS;h=5;z=5-9
+recurva|Drooping juniper||n=SAS;h=5;z=6-9;t=+weeping
+seravschanica|Turkestan juniper||n=WAS;z=5-8;q=M
+silicicola|Southern red cedar||n=NAM;z=8-10;k=ST
+@Thuja|Cupressaceae|conifer|6|2-8|OC+CC+MD+SA|NAM|M|FP|M|0|3|-|-|evergreen,hedge,aromatic|-|H
+occidentalis|Northern white cedar|Thuya du Canada|z=2-7;k=CC+SA+OC;t=+hedge
+plicata|Western red cedar|Thuya géant|z=5-8;k=OC+MD;h=8
+standishii|Japanese thuja||n=EAS;z=5-8
+koraiensis|Korean thuja||n=EAS;h=4;f=shrub;z=4-7
+@Platycladus|Cupressaceae|conifer|5|6-11|ST+MD+AR+CC|EAS|D|F|M|0|2|-|-|evergreen,hedge,aromatic,drought-tolerant|-|H
+orientalis|Oriental arborvitae|Thuya d'Orient|z=6-11
+@Thujopsis|Cupressaceae|conifer|6|5-8|OC+ST|EAS|M|PS|S|0|1|-|-|evergreen,ornamental|-|M
+dolabrata|Hiba||z=5-8
+@Calocedrus|Cupressaceae|conifer|7|5-8|MD+OC|NAM|M|FP|M|0|2|-|-|evergreen,columnar,aromatic|-|H
+decurrens|Incense cedar|Cèdre à encens|z=5-8
+@Tsuga|Pinaceae|conifer|7|3-7|OC+CC+SA|NAM|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|H
+canadensis|Eastern hemlock|Pruche du Canada|z=3-7
+heterophylla|Western hemlock|Pruche de l'Ouest|n=NAM;z=6-8;k=OC
+mertensiana|Mountain hemlock||n=NAM;z=5-7;k=SA+OC
+caroliniana|Carolina hemlock||n=NAM;h=6;z=4-7
+diversifolia|Northern Japanese hemlock||n=EAS;h=6;z=5-7
+sieboldii|Southern Japanese hemlock||n=EAS;h=6;z=5-8
+chinensis|Chinese hemlock||n=EAS;h=6;z=5-8
+@Pseudotsuga|Pinaceae|conifer|8|4-7|OC+MD+CC|NAM|M|F|F|0|3|-|-|evergreen,shade-tree,timber|-|H
+menziesii|Douglas fir|Douglas|z=4-7;i=EUR,NZL,SAN
+macrocarpa|Bigcone Douglas fir||h=7;z=7-9;k=MD
+sinensis|Chinese Douglas fir||n=EAS;h=7;z=6-8;q=M
+@Taxus|Taxaceae|conifer|5|4-8|OC+CC+MD|EUR|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|H
+baccata|English yew|If commun|z=5-8;n=EUR,MED,WAS
+cuspidata|Japanese yew|If du Japon|n=EAS;z=4-7
+brevifolia|Pacific yew||n=NAM;z=6-8;k=OC
+canadensis|Canadian yew|If du Canada|n=NAM;h=3;f=shrub;z=2-6;k=CC+SA
+x media|Hybrid yew|If hybride|n=EUR;h=4;z=4-7
+floridana|Florida yew||n=NAM;h=4;z=7-9;k=ST;q=M
+wallichiana|Himalayan yew||n=SAS;h=5;z=7-9;q=M
+@Cryptomeria|Cupressaceae|conifer|7|5-9|OC+ST+CC|EAS|M|FP|M|0|2|-|-|evergreen,shade-tree,timber|-|H
+japonica|Japanese cedar|Cryptomère du Japon|z=5-9
+@Cunninghamia|Cupressaceae|conifer|7|6-9|ST+OC|EAS|M|FP|M|0|2|-|-|evergreen,timber|-|M
+lanceolata|Chinese fir|Sapin de Chine|z=6-9
+@Metasequoia|Cupressaceae|conifer|7|4-8|OC+CC+ST|EAS|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour,wet-tolerant,living-fossil|-|H
+glyptostroboides|Dawn redwood|Métaséquoia|z=4-8
+@Sequoia|Cupressaceae|conifer|8|7-9|MD+OC|NAM|M|FP|F|0|3|-|-|evergreen,shade-tree,long-lived|-|H
+sempervirens|Coast redwood|Séquoia à feuilles d'if|z=7-9
+@Sequoiadendron|Cupressaceae|conifer|8|6-8|MD+OC|NAM|M|F|M|0|3|-|-|evergreen,shade-tree,long-lived|-|H
+giganteum|Giant sequoia|Séquoia géant|z=6-8
+@Taxodium|Cupressaceae|conifer|7|4-10|ST+OC+CC|NAM|W|F|M|0|2|-|-|deciduous,wet-tolerant,shade-tree,autumn-colour|-|H
+distichum|Bald cypress|Cyprès chauve|z=4-10;k=ST+OC+CC
+mucronatum|Montezuma cypress|Cyprès de Montezuma|n=CAM;z=8-11;k=ST+MD;t=+semi-evergreen
+ascendens|Pond cypress||n=NAM;z=5-10;k=ST
+@Glyptostrobus|Cupressaceae|conifer|6|7-10|ST|EAS|W|F|M|0|1|-|-|deciduous,wet-tolerant|-|L
+pensilis|Chinese swamp cypress||z=7-10;q=L
+@Sciadopitys|Sciadopityaceae|conifer|6|5-8|OC+ST+CC|EAS|M|FP|S|0|1|-|-|evergreen,ornamental|-|H
+verticillata|Japanese umbrella pine|Pin parasol du Japon|z=5-8
+@Araucaria|Araucariaceae|conifer|7|7-11|OC+MD+ST+TR|SAN|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella|-|H
+araucana|Monkey puzzle|Désespoir des singes|z=7-10;n=SAN;k=OC+MD
+heterophylla|Norfolk Island pine|Pin de Norfolk|n=PAC;z=9-11;k=ST+MD+TR;t=+coastal
+bidwillii|Bunya pine||n=AUS;z=9-11;k=ST+TR
+cunninghamii|Hoop pine||n=AUS,SEA;z=10-11;k=TR+ST
+columnaris|Cook pine||n=PAC;z=10-11;k=TR+ST;t=+columnar
+angustifolia|Parana pine|Pin du Paraná|n=SAN,SAT;z=8-10;k=ST+OC
+@Agathis|Araucariaceae|conifer|7|10-12|TR+ST|NZL|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived|-|M
+australis|Kauri|Kauri|z=9-11;n=NZL;k=OC+ST
+robusta|Queensland kauri||n=AUS;z=10-11;k=TR+ST
+@Wollemia|Araucariaceae|conifer|6|8-10|OC+ST+MD|AUS|M|PS|M|0|1|-|-|evergreen,living-fossil,ornamental|-|M
+nobilis|Wollemi pine|Pin de Wollemi|z=8-10
+@Podocarpus#conifers|Podocarpaceae|conifer|5|8-11|OC+ST+MD|EAS|M|FP|S|0|3|-|-|evergreen,hedge,ornamental|-|M
+macrophyllus|Buddhist pine|Podocarpus du Japon|z=8-11;t=+hedge,topiary
+totara|Totara||n=NZL;h=6;z=8-10;k=OC
+nivalis|Alpine totara||n=NZL;h=3;f=shrub;z=6-9;k=OC
+gracilior|African fern pine||n=AFE;z=9-11;k=TR+ST+MD;t=+hedge
+elongatus|Breede River yellowwood||n=AFS;z=9-11;k=MD+ST
+@Dacrycarpus|Podocarpaceae|conifer|7|9-11|OC+ST|NZL|W|F|M|0|3|-|-|evergreen,wet-tolerant|-|L
+dacrydioides|Kahikatea|Kahikatea|z=8-10
+@Cephalotaxus|Taxaceae|conifer|4|6-9|ST+OC+CC|EAS|M|PS|S|0|2|-|-|evergreen,ornamental,shade-loving|-|M
+harringtonia|Japanese plum yew|If à prunes|h=4;f=shrub;z=6-9
+fortunei|Chinese plum yew||h=4;f=shrub;z=7-9
+@Torreya|Taxaceae|conifer|5|6-9|ST+OC+MD|NAM|M|PS|S|0|2|-|-|evergreen,ornamental|-|L
+californica|California nutmeg||z=7-9;k=MD+OC
+nucifera|Japanese nutmeg yew||n=EAS;z=6-9;k=ST+OC
+@Cycas|Cycadaceae|palm|3|9-11|ST+TR+MD|EAS|M|FP|S|1|1|-|-|evergreen,cycad,ornamental,toxic|-|H
+revoluta|Sago palm|Cycas du Japon|z=8-11
+circinalis|Queen sago||n=SAS;h=4;z=10-12;k=TR
+rumphii|Rumph's cycad||n=SEA;h=4;z=10-12;k=TR
+thouarsii|Madagascar cycad||n=MAD;h=4;z=10-12;k=TR;q=M
+@Zamia|Zamiaceae|palm|2|9-12|ST+TR|CAM|M|PS|S|1|1|-|-|evergreen,cycad,toxic|-|M
+furfuracea|Cardboard palm||z=9-11;k=ST+TR
+integrifolia|Coontie||n=NAM,CAM;z=8-11;k=ST+TR
+@Dioon|Zamiaceae|palm|3|9-11|ST+AR+TR|CAM|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|M
+edule|Chestnut dioon||z=9-11
+spinulosum|Giant dioon||h=4;z=10-11
+@Encephalartos|Zamiaceae|palm|3|9-11|ST+AR+TR|AFS|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|M
+altensteinii|Eastern Cape cycad||z=9-11
+villosus|Forest cycad||z=9-11
+horridus|Blue cycad||h=2;z=9-11;t=+grey-foliage
+@Macrozamia|Zamiaceae|palm|3|9-11|ST+MD+TR|AUS|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|M
+communis|Burrawang||z=9-11
+moorei|Moore's cycad||h=4;z=9-11
+@Phoenix|Arecaceae|palm|6|8-11|MD+ST+AR+TR|MED|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|H
+canariensis|Canary Island date palm|Palmier des Canaries|n=MED;z=9-11
+dactylifera|Date palm|Palmier dattier|n=WAS,AFN;z=9-11;k=AR+MD;w=D;r=fruit:warm:tender:plant:0
+reclinata|Senegal date palm|Palmier du Sénégal|n=AFW,AFE,AFS;h=5;z=10-12;k=TR+ST;w=M
+roebelenii|Pygmy date palm|Palmier nain d'ornement|n=SEA;h=4;z=10-12;k=TR+ST;s=PS
+sylvestris|Wild date palm||n=SAS;z=9-12;k=ST+TR
+theophrasti|Cretan date palm|Palmier de Crète|n=MED;h=5;z=8-11;k=MD
+loureiroi|Mountain date palm||n=SAS,SEA;h=5;z=10-12;k=TR;q=M
+rupicola|Cliff date palm||n=SAS;h=5;z=9-12;k=ST+TR;q=M
+@Washingtonia|Arecaceae|palm|6|8-11|MD+AR+ST|NAM|D|F|F|1|2|su|white|evergreen,palm,drought-tolerant|-|H
+robusta|Mexican fan palm|Washingtonia robuste|n=CAM;z=9-11;h=6
+filifera|California fan palm|Washingtonia filifère|n=NAM;z=8-11;h=6;k=AR+MD;i=AUS,AFS
+@Trachycarpus|Arecaceae|palm|5|7-10|OC+ST+MD|EAS|M|FP|S|2|2|sp|yellow|evergreen,palm,hardy-palm|-|H
+fortunei|Chusan palm|Palmier de Chine|z=7-10
+wagnerianus|Dwarf Chusan palm||h=4;z=7-10
+takil|Kumaon palm||n=SAS;z=7-10
+latisectus|Windmill palm of Sikkim||n=SAS;z=7-10;q=M
+@Chamaerops|Arecaceae|palm|3|8-11|MD+AR+ST|MED|D|FP|S|2|3|sp|yellow|evergreen,palm,drought-tolerant,multi-stem|-|H
+humilis|Mediterranean fan palm|Palmier nain|z=8-11;n=MED
+@Livistona|Arecaceae|palm|6|9-12|ST+TR+MD|AUS|M|F|M|1|2|sp|green|evergreen,palm|-|H
+chinensis|Chinese fan palm|Latanier de Chine|n=EAS;z=9-11;h=5;k=ST+TR
+australis|Cabbage tree palm||n=AUS;z=9-11;k=ST+TR+MD
+decora|Weeping cabbage palm||n=AUS;z=9-11;k=ST;t=+weeping
+rotundifolia|Footstool palm||n=SEA;z=10-12;k=TR
+saribus|Taraw palm||n=SEA;z=10-12;k=TR;q=M
+@Sabal|Arecaceae|palm|5|7-11|ST+TR+MD|NAM|M|F|S|2|2|su|white|evergreen,palm,coastal,salt-tolerant|-|H
+palmetto|Cabbage palm|Palmier chou|z=8-11;k=ST+TR
+minor|Dwarf palmetto||h=3;z=7-10;k=ST;w=W
+mexicana|Texas palmetto||n=CAM,NAM;z=8-11;k=ST+TR
+causiarum|Puerto Rico hat palm||n=CAM;z=10-12;k=TR
+domingensis|Hispaniolan palmetto||n=CAM;z=10-12;k=TR;q=M
+@Butia|Arecaceae|palm|4|8-11|ST+MD+OC|SAN|M|F|S|2|2|sp|yellow|evergreen,palm,fruit,hardy-palm|-|H
+capitata|Pindo palm|Palmier à gelée|z=8-11;n=SAN,SAT
+odorata|Pindo palm of Uruguay||z=8-10;q=M
+yatay|Yatay palm||z=8-10;q=M
+@Syagrus|Arecaceae|palm|6|9-12|ST+TR+MD|SAT|M|F|F|2|2|su|yellow|evergreen,palm|-|H
+romanzoffiana|Queen palm|Palmier reine|n=SAT,SAN;z=9-11;i=AUS,AFS,NAM
+schizophylla|Arikury palm||n=SAT;h=4;z=10-12;k=ST+TR;q=M
+@Jubaea|Arecaceae|palm|6|8-10|MD+OC|SAN|M|F|S|2|2|sp|yellow|evergreen,palm,long-lived|-|H
+chilensis|Chilean wine palm|Palmier du Chili|z=8-10
+@Cocos|Arecaceae|palm|6|10-12|TR|SEA|M|F|M|2|2|yr|yellow|evergreen,palm,coastal,fruit,salt-tolerant|fruit:warm:tender:plant:0|H
+nucifera|Coconut palm|Cocotier|z=10-12;n=SEA,PAC
+@Roystonea|Arecaceae|palm|6|10-12|TR+ST|CAM|M|F|F|1|2|yr|white|evergreen,palm|-|H
+regia|Royal palm|Palmier royal|z=10-12;n=CAM
+oleracea|Caribbean royal palm||n=CAM,SAT;h=7;z=10-12
+borinquena|Puerto Rican royal palm||n=CAM;z=10-12;q=M
+@Howea|Arecaceae|palm|5|9-11|ST+MD+TR|PAC|M|PS|M|1|1|-|-|evergreen,palm,houseplant|-|H
+forsteriana|Kentia palm|Kentia|z=9-11
+belmoreana|Curly palm||z=9-11;h=4
+@Archontophoenix|Arecaceae|palm|6|9-12|ST+TR|AUS|M|FP|F|2|2|sp|white|evergreen,palm|-|H
+cunninghamiana|Bangalow palm||z=9-11;k=ST+TR
+alexandrae|Alexandra palm||z=10-12;k=TR+ST
+@Dypsis|Arecaceae|palm|4|10-12|TR+ST|MAD|M|FP|M|1|2|-|-|evergreen,palm|-|M
+lutescens|Areca palm|Palmier aréca|z=10-12;h=4;t=+multi-stem,houseplant
+decaryi|Triangle palm||h=5;z=10-12;k=TR+AR
+cabadae|Cabada palm||z=10-12;h=5
+lanceolata|Lanceolate dypsis||z=10-12;h=3
+leptocheilos|Teddy bear palm||z=10-12;h=5
+@Caryota|Arecaceae|palm|5|10-12|TR+ST|SAS|M|FP|F|1|2|-|-|evergreen,palm|-|M
+urens|Fishtail palm|Palmier queue de poisson|z=10-12;n=SAS;t=+toxic
+mitis|Clustering fishtail palm||n=SEA;h=4;z=10-12;t=+multi-stem
+@Elaeis|Arecaceae|palm|6|11-12|TR|AFW|M|F|F|1|2|yr|yellow|evergreen,palm,oil-crop|-|H
+guineensis|Oil palm|Palmier à huile|z=11-12
+@Borassus|Arecaceae|palm|7|10-12|TR+AR|AFN|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|M
+flabellifer|Palmyra palm|Palmier de Palmyre|n=SAS;z=10-12;k=TR+AR
+aethiopum|African fan palm|Rônier|n=AFW,AFE;z=10-12;k=TR
+@Hyphaene|Arecaceae|palm|5|10-12|AR+TR|AFN|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|M
+thebaica|Doum palm|Palmier doum|n=AFN,WAS;z=10-12;k=AR
+coriacea|Lala palm||n=AFS,AFE;z=10-12;k=TR+ST
+@Copernicia|Arecaceae|palm|5|9-12|AR+TR+ST|CAM|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|M
+alba|Caranday palm||n=SAN,SAT;z=9-11;k=ST+TR;q=M
+prunifera|Carnauba palm|Palmier carnauba|n=SAT;z=10-12;k=TR+AR
+baileyana|Bailey's palm||n=CAM;z=10-12;k=TR;h=5
+@Brahea|Arecaceae|palm|4|8-11|AR+MD+ST|CAM|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant,hardy-palm|-|M
+armata|Mexican blue palm|Palmier bleu du Mexique|z=8-11;t=+grey-foliage
+edulis|Guadalupe palm||z=9-11
+brandegeei|San José hesper palm||z=9-11;q=L
+@Rhapis|Arecaceae|palm|3|8-11|ST+TR+MD|EAS|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,multi-stem|-|H
+excelsa|Lady palm|Palmier bambou|z=8-11
+humilis|Slender lady palm||z=8-11;h=3
+@Chamaedorea|Arecaceae|palm|3|9-12|TR+ST|CAM|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,houseplant|-|H
+elegans|Parlor palm|Palmier de salon|z=10-12
+seifrizii|Bamboo palm||z=10-12;t=+multi-stem
+cataractarum|Cat palm||z=10-12;t=+multi-stem
+microspadix|Hardy bamboo palm||z=9-11;t=+multi-stem
+radicalis|Dwarf Chamaedorea||n=CAM;z=9-11;h=3
+@Rhopalostylis|Arecaceae|palm|5|9-11|OC+ST+MD|NZL|M|PS|S|1|2|-|-|evergreen,palm|-|M
+sapida|Nikau palm|Nikau|z=9-11;n=NZL
+baueri|Norfolk Island palm||n=PAC;z=9-11
+@Bismarckia|Arecaceae|palm|6|10-12|TR+ST|MAD|M|F|S|1|2|-|-|evergreen,palm,grey-foliage|-|M
+nobilis|Bismarck palm|Palmier de Bismarck|z=10-12;t=+grey-foliage
+@Wodyetia|Arecaceae|palm|6|10-12|TR+ST|AUS|M|F|F|1|2|-|-|evergreen,palm|-|M
+bifurcata|Foxtail palm|Palmier queue de renard|z=10-12
+@Veitchia|Arecaceae|palm|5|10-12|TR|PAC|M|F|F|1|2|-|-|evergreen,palm|-|M
+merrillii|Christmas palm|Palmier de Noël|n=SEA;z=10-12
+joannis|Joannis palm||n=PAC;z=10-12;h=6
+@Ptychosperma|Arecaceae|palm|5|10-12|TR|AUS|M|FP|F|1|2|-|-|evergreen,palm|-|M
+macarthurii|Macarthur palm||z=10-12;t=+multi-stem;h=4
+elegans|Solitaire palm||z=10-12
+@Areca|Arecaceae|palm|5|11-12|TR|SEA|M|FP|M|1|2|-|-|evergreen,palm|-|M
+catechu|Betel palm|Palmier arec|z=11-12;n=SEA,SAS
+@Pritchardia|Arecaceae|palm|5|10-12|TR+ST|PAC|M|FP|S|1|2|-|-|evergreen,palm,coastal|-|M
+pacifica|Fiji fan palm||z=10-12;n=PAC
+hillebrandii|Hillebrand's loulu||z=10-12;n=PAC;q=L
+@Arenga|Arecaceae|palm|5|10-12|TR|SEA|M|PS|M|1|2|-|-|evergreen,palm,multi-stem|-|M
+pinnata|Sugar palm||z=10-12;n=SEA
+engleri|Dwarf sugar palm||z=9-11;h=3;n=EAS;k=ST+TR
+@Metroxylon|Arecaceae|palm|5|11-12|TR|SEA|W|F|M|1|2|-|-|evergreen,palm,wet-tolerant|-|M
+sagu|Sago palm (true)|Sagoutier|z=11-12
+@Raphia|Arecaceae|palm|5|11-12|TR|AFW|W|FP|F|1|2|-|-|evergreen,palm,wet-tolerant|-|M
+farinifera|Raffia palm|Raphia|z=11-12;n=AFE,MAD
+@Nypa|Arecaceae|palm|3|11-12|TR|SEA|W|F|M|1|3|-|-|evergreen,palm,wet-tolerant,salt-tolerant|-|M
+fruticans|Nipa palm||z=11-12
+@Licuala|Arecaceae|palm|3|10-12|TR|SEA|M|PS|S|1|1|-|-|evergreen,palm,shade-loving|-|M
+grandis|Ruffled fan palm||z=10-12;n=PAC
+spinosa|Mangrove fan palm||z=10-12;n=SEA;t=+multi-stem
+@Nannorrhops|Arecaceae|palm|3|8-11|AR+ST|WAS|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant,multi-stem|-|M
+ritchieana|Mazari palm||z=8-11
+@Serenoa|Arecaceae|palm|3|7-11|ST+TR|NAM|M|F|S|2|3|su|white|evergreen,palm,multi-stem,coastal|-|H
+repens|Saw palmetto||z=7-11
+@Rhapidophyllum|Arecaceae|palm|3|6-10|ST+OC|NAM|M|PS|S|1|2|-|-|evergreen,palm,hardy-palm,multi-stem|-|M
+hystrix|Needle palm||z=6-10
+@Acoelorraphe|Arecaceae|palm|4|9-12|ST+TR|CAM|W|F|M|1|2|-|-|evergreen,palm,multi-stem|-|M
+wrightii|Everglades palm||z=9-11
+@Beccariophoenix|Arecaceae|palm|6|9-11|ST+TR|MAD|M|F|M|1|2|-|-|evergreen,palm|-|L
+alfredii|Alfred's palm||z=9-11
+@Hedyscepe|Arecaceae|palm|5|9-11|OC+ST|PAC|M|PS|S|1|2|-|-|evergreen,palm|-|L
+canterburyana|Umbrella palm||z=9-11
+@Lytocaryum|Arecaceae|palm|4|9-11|ST+OC|SAT|M|PS|M|1|2|-|-|evergreen,palm|-|L
+weddellianum|Miniature coconut||z=10-11
+@Parajubaea|Arecaceae|palm|6|8-10|OC+MD|SAN|M|F|M|1|2|-|-|evergreen,palm|-|L
+cocoides|Quito palm||z=9-10;n=SAT
+torallyi|Bolivian mountain coconut||z=8-10;n=SAT

@@ -1,0 +1,70 @@
+# Fruit, spice and other useful plants missing from the earlier files. AUTHORED knowledge; classes and ranges only.
+@Fragaria|Rosaceae|perennial|2|3-9|OC+CC+MD+ST|EUR|M|FP|M|3|2|sp|white|edible,groundcover,fruit,evergreen|fruit:cool:hardy:plant:0|H
+vesca|Wild strawberry|Fraisier des bois|n=EUR,WAS,NAM;z=3-9
+x ananassa|Garden strawberry|Fraisier cultivé|n=NAM,SAN;z=3-9
+virginiana|Virginia strawberry|Fraisier de Virginie|n=NAM;z=3-9
+chiloensis|Beach strawberry|Fraisier du Chili|n=NAM,SAN;z=5-9;t=+coastal
+moschata|Musk strawberry|Fraisier musqué|n=EUR;z=4-8
+@Citrus|Rutaceae|tree|4|8-11|ST+MD+TR|SEA|M|F|M|3|3|sp|white|evergreen,fruit,fragrant,thorny|fruit:warm:tender:plant:0|H
+sinensis|Sweet orange|Oranger|n=EAS;z=9-11
+limon|Lemon|Citronnier|n=SAS;z=9-11
+reticulata|Mandarin|Mandarinier|n=EAS,SEA;z=8-11
+x aurantium|Bitter orange|Bigaradier|n=SAS;z=9-11
+paradisi|Grapefruit|Pamplemoussier|n=CAM;z=9-11;h=5
+maxima|Pomelo|Pomélo|n=SEA;z=10-11;h=5
+medica|Citron|Cédratier|n=SAS;z=9-11;h=3;f=shrub
+x latifolia|Persian lime|Limettier de Tahiti|n=SEA;z=9-11
+x aurantiifolia|Key lime|Limettier|n=SEA;z=10-11
+japonica|Kumquat|Kumquat|n=EAS;h=3;z=8-11;f=shrub
+x meyeri|Meyer lemon|Citronnier de Meyer|n=EAS;z=9-11;h=3
+x limonia|Rangpur lime|Limettier de Rangpur|n=SAS;z=9-11;h=4
+australasica|Finger lime|Citron caviar|n=AUS;z=9-11;h=4
+@Poncirus|Rutaceae|tree|4|5-9|ST+CC+OC|EAS|M|F|M|3|3|sp|white|deciduous,fruit,thorny,hedge|-|M
+trifoliata|Trifoliate orange|Oranger trifolié|z=5-9
+@Ananas|Bromeliaceae|perennial|3|10-12|TR+ST|SAT|M|F|M|2|2|sp|purple|edible,fruit,tropical-look|fruit:warm:tender:plant:4|H
+comosus|Pineapple|Ananas|n=SAT;z=10-12
+@Urtica|Urticaceae|perennial|3|3-10|OC+CC+MD+ST|EUR|M|FP|F|3|3|su|green|edible,herb,stinging,butterfly-host,weedy|veg:cool:hardy:plant:0|H
+dioica|Stinging nettle|Ortie dioïque|n=EUR,COS;z=3-10;i=NAM,AUS
+urens|Small nettle|Ortie brûlante|n=EUR;f=annual;h=2;z=1-13
+@Cenchrus|Poaceae|grass|4|8-12|ST+TR+AR|AFE|D|F|F|1|2|su|brown|fodder,drought-tolerant,ornamental-grass|-|M
+ciliaris|Buffel grass|Cenchrus cilié|n=AFN,AFE,SAS;z=8-12;i=AUS,NAM
+purpureus|Napier grass|Herbe à éléphant|n=AFE;h=5;z=9-12;t=+fodder
+@Stevia|Asteraceae|perennial|3|9-12|ST+TR|SAN|M|FP|M|3|2|au|white|herb,sweetener|herb:warm:tender:plant:0|M
+rebaudiana|Stevia|Stévia|n=SAN
+@Vanilla|Orchidaceae|climber|5|11-12|TR|CAM|M|PS|M|3|1|sp|green|epiphytic,spice|herb:warm:tender:plant:0|M
+planifolia|Vanilla|Vanillier|n=CAM
+@Piper|Piperaceae|climber|4|10-12|TR|SAS|M|PS|F|1|2|su|green|spice,tropical-look|herb:warm:tender:plant:0|M
+nigrum|Black pepper|Poivrier noir|n=SAS
+betle|Betel vine|Poivrier bétel|n=SEA;z=10-12;r=-
+@Myristica|Myristicaceae|tree|5|11-12|TR|SEA|M|PS|M|1|2|-|-|spice,evergreen|herb:warm:tender:plant:0|M
+fragrans|Nutmeg|Muscadier|n=SEA
+@Elettaria|Zingiberaceae|perennial|3|10-12|TR|SAS|W|PS|M|3|2|su|white|spice,tropical-look|herb:warm:tender:plant:0|M
+cardamomum|Cardamom|Cardamome|n=SAS
+@Capparis|Capparaceae|shrub|2|8-10|MD+AR|MED|D|F|F|3|2|su|white|drought-tolerant,edible,thorny|herb:warm:half:plant:0|H
+spinosa|Caper bush|Câprier|n=MED,WAS
+@Asimina|Annonaceae|tree|4|5-9|ST+CC+OC|NAM|M|FP|M|3|2|sp|brown|deciduous,fruit|fruit:warm:hardy:plant:0|M
+triloba|Pawpaw|Asiminier|z=5-9
+@Macadamia|Proteaceae|tree|5|9-11|ST+TR+MD|AUS|M|F|M|3|3|sp|white|evergreen,nut|nut:warm:tender:plant:0|H
+integrifolia|Macadamia|Macadamia|z=9-11
+@Anacardium|Anacardiaceae|tree|5|10-12|TR+ST|SAT|M|F|M|3|2|dry|pink|evergreen,nut|nut:warm:tender:plant:0|M
+occidentale|Cashew|Anacardier|z=10-12
+@Bertholletia|Lecythidaceae|tree|8|11-12|TR|SAT|M|F|M|2|3|wet|yellow|nut,long-lived|nut:warm:tender:plant:0|M
+excelsa|Brazil nut|Noyer du Brésil|z=11-12
+@Casimiroa|Rutaceae|tree|5|9-11|ST+MD|CAM|M|F|M|3|2|sp|green|fruit,evergreen|fruit:warm:tender:plant:0|L
+edulis|White sapote|Sapote blanc|z=9-11
+@Averrhoa#x|Oxalidaceae|tree|4|10-12|TR|SEA|M|FP|M|2|1|yr|pink|fruit|-|L
+@Dovyalis|Salicaceae|shrub|4|9-11|ST+MD+TR|AFS|M|F|M|3|3|sp|green|fruit,thorny,hedge|fruit:warm:tender:plant:0|L
+caffra|Kei apple|Pomme de Kei|n=AFS;z=9-11
+@Ziziphus#x|Rhamnaceae|tree|4|6-10|ST|WAS|D|F|M|2|2|sp|green|fruit|-|L
+@Gossypium|Malvaceae|shrub|4|9-12|ST+TR+AR|CAM|D|F|F|3|2|su|yellow|fibre-crop,warm-season|-|M
+hirsutum|Upland cotton|Cotonnier|n=CAM;h=4
+herbaceum|Levant cotton|Cotonnier herbacé|n=AFN;h=4
+@Coix|Poaceae|grass|4|1-13|ST+TR|SEA|M|F|F|1|2|su|green|grain,ornamental-grass|grain:warm:tender:direct:4|L
+lacryma-jobi|Job's tears|Larmes de Job|n=SEA
+@Ricinus|Euphorbiaceae|shrub|5|1-13|ST+TR+MD|AFE|D|F|F|2|2|su|red|toxic,architectural,fast-growing|-|M
+communis|Castor bean|Ricin|n=AFE;t=+toxic;i=AUS,AFS,MED,NAM
+@Jatropha|Euphorbiaceae|shrub|4|10-12|TR+ST|CAM|D|F|F|2|2|yr|red|toxic,drought-tolerant|-|L
+curcas|Physic nut|Pourghère|n=CAM;t=+oil-crop
+integerrima|Peregrina|Jatropha à feuilles entières|n=CAM;h=4;z=10-12;c=red
+@Jacquemontia|Convolvulaceae|climber|3|9-12|ST+TR|CAM|M|F|F|3|2|yr|blue|twining|-|L
+pentanthos|Skyblue clustervine|Jacquemontia pentanthos|n=CAM

@@ -164,6 +164,19 @@ The data the plug-in *fetches* on request (tiles, catalogues, place search) is n
 Terra.Install bundles nothing: the package layout is written from McNeel's public Yak documentation.
 <!-- anyplace:end -->
 
+## Terra.Plants (plants and gardens)
+
+Terra.Plants ships **no third-party** data, meshes, textures or code. Its plant table, its companion table and its settings catalogue were **authored** for Terrain Builder on 2026-12-20 from general botanical and horticultural knowledge of the authors (genus and species names, hardiness and climate classes, light and water classes, bloom seasons, native and introduced regions, companion planting advice); no dataset, book table, nursery catalogue or web page was copied, and no network source was consulted. Nothing is downloaded at run time. Licence of the tables: the same as the plug-in (they are part of its source).
+
+**The plant table is a curated approximation.** It is written from knowledge, not measured; every row carries a confidence field (high, medium, low) and its values are classes and ranges, not measurements. It must be checked by a horticulturist or a national plant authority before anyone relies on it, and it is never presented as authoritative. The native and invasive flags are by broad region, not by country or locality; French names are given only where the authors know an established name and may include descriptive translations. The source is `tools/plants/data/*.txt`, compiled by `tools/plants/build_species.py`.
+
+| File | SHA-256 |
+|---|---|
+| `Terra.Plants.species.psv` | d52f8fd86bea7a6d3828b870ca8c508221207d781cc2adc962563f63298042f0 |
+| `Terra.Plants.companions.psv` | da9ef021cb321b2b13778d1ddfbc1f84cd28340829e3e91cb82aafb66068d9e8 |
+| `Terra.Plants.SettingsCatalog.json` | cfe106edc90db4dcff5565215adc71aaaaca933f2912c922837c1f0085cca39c |
+
+Reference methods implemented from public descriptions (no code copied): the plant hardiness zones in bands of 10 degrees Fahrenheit of the average annual extreme minimum temperature (the band definition used by nursery catalogues), the Koppen-Geiger rules of Peel et al. (2007) through Terra.Flora, FAO-56 and Hargreaves-Samani evapotranspiration and the SCS effective rain through Terra.Flora, the Chapman-Richards growth function, Shannon diversity, and the iCalendar format (RFC 5545) for the calendar file.
 ## Terra.Env (site data and report)
 
 Terra.Env ships **no third-party data file**. It reads answers of online services at run time (only with the person's permission) and keeps them in a folder of the user profile. It reuses data that other modules bundle: the IANA time zone database of `Terra.Sun` (see the Terra.Sun rows above) and the place list of `Terra.AnyPlace`.
