@@ -1,0 +1,275 @@
+# Broadleaf trees, part B (genera M to Z, temperate and Mediterranean). AUTHORED knowledge; classes and ranges only.
+@Maclura|Moraceae|tree|5|5-9|ST+CC+MD+AR|NAM|D|F|F|1|2|sp|green|deciduous,thorny,hedge,drought-tolerant|-|M
+pomifera|Osage orange|Oranger des Osages|z=4-9
+@Magnolia#trees|Magnoliaceae|tree|6|5-9|ST+OC+MD|NAM|M|FP|M|3|2|sp|white|ornamental,fragrant|-|H
+grandiflora|Southern magnolia|Magnolia à grandes fleurs|z=6-10;t=+evergreen;b=su;k=ST+MD+OC+TR
+acuminata|Cucumber tree|Magnolia acuminé|z=4-8;t=+deciduous
+virginiana|Sweetbay magnolia|Magnolia de Virginie|h=5;z=5-10;w=W;t=+semi-evergreen;k=ST+OC
+tripetala|Umbrella magnolia|Magnolia parasol|h=5;z=5-8;t=+deciduous
+macrophylla|Bigleaf magnolia|Magnolia à grandes feuilles|h=5;z=5-9;t=+deciduous
+x soulangeana|Saucer magnolia|Magnolia de Soulange|n=EAS;h=5;z=5-9;c=pink;b=sp;t=+deciduous
+x loebneri|Loebner magnolia|Magnolia de Loebner|n=EAS;h=5;z=4-8;t=+deciduous
+stellata|Star magnolia|Magnolia étoilé|n=EAS;h=4;z=5-8;f=shrub;t=+deciduous
+kobus|Kobus magnolia|Magnolia kobus|n=EAS;z=4-8;t=+deciduous
+salicifolia|Willow-leaf magnolia|Magnolia à feuilles de saule|n=EAS;h=5;z=5-8;t=+deciduous
+denudata|Yulan magnolia|Magnolia de Yulan|n=EAS;h=5;z=6-9;t=+deciduous
+liliiflora|Lily magnolia|Magnolia liliiflora|n=EAS;h=4;z=5-9;f=shrub;c=purple;t=+deciduous
+campbellii|Campbell's magnolia|Magnolia de Campbell|n=SAS;z=7-9;t=+deciduous;c=pink
+sprengeri|Sprenger's magnolia|Magnolia de Sprenger|n=EAS;z=6-9;t=+deciduous;c=pink
+sieboldii|Oyama magnolia|Magnolia de Siebold|n=EAS;h=4;z=5-8;f=shrub;t=+deciduous
+fraseri|Fraser magnolia|Magnolia de Fraser|n=NAM;h=5;z=5-8;t=+deciduous
+champaca|Champak|Champaca|n=SAS,SEA;z=10-12;k=TR+ST;t=+evergreen;c=yellow;b=wet
+@Malus|Rosaceae|tree|5|4-8|OC+CC+ST+MD|EUR|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|H
+domestica|Apple|Pommier|n=WAS;z=3-9;h=5;q=H
+sylvestris|European crab apple|Pommier sauvage|n=EUR;z=4-8;h=5
+pumila|Paradise apple|Pommier du Paradis|n=WAS;h=4;z=3-9
+baccata|Siberian crab apple|Pommier de Sibérie|n=EAS,BOR;z=2-8;h=5
+sieversii|Wild Central Asian apple|Pommier de Sievers|n=WAS;z=4-8;h=5
+floribunda|Japanese flowering crab apple|Pommier à fleurs du Japon|n=EAS;h=4;z=4-8;c=pink
+x purpurea|Purple crab apple|Pommier pourpre|n=EUR;h=4;z=4-8;c=pink
+coronaria|Sweet crab apple|Pommier odorant|n=NAM;h=4;z=4-8;c=pink
+ioensis|Prairie crab apple|Pommier des prairies|n=NAM;h=4;z=3-8;c=pink
+fusca|Pacific crab apple|Pommier du Pacifique|n=NAM;h=4;z=5-8
+hupehensis|Tea crab apple||n=EAS;h=5;z=4-8
+toringo|Toringo crab apple||n=EAS;h=4;z=4-8
+@Morus|Moraceae|tree|5|5-9|ST+MD+CC+OC|EAS|M|F|F|1|2|sp|green|deciduous,fruit,shade-tree|fruit:warm:half:plant:0|H
+alba|White mulberry|Mûrier blanc|z=4-9;n=EAS;i=NAM,AUS,SAN
+nigra|Black mulberry|Mûrier noir|n=WAS;z=5-9;g=S
+rubra|Red mulberry|Mûrier rouge|n=NAM;z=5-9
+@Nyssa|Nyssaceae|tree|6|4-9|ST+OC+CC|NAM|W|FP|S|2|2|sp|green|deciduous,shade-tree,autumn-colour,wet-tolerant|-|H
+sylvatica|Black tupelo|Tupélo|z=4-9
+aquatica|Water tupelo|Tupélo aquatique|z=5-9;k=ST
+@Ostrya|Betulaceae|tree|5|4-9|ST+CC+OC+MD|EUR|M|FPS|S|1|2|sp|green|deciduous,shade-tree|-|M
+carpinifolia|European hop hornbeam|Charme-houblon|n=MED,EUR;z=5-9
+virginiana|American hop hornbeam|Ostryer de Virginie|n=NAM;z=3-9
+@Parrotia|Hamamelidaceae|tree|5|4-8|OC+CC+ST|WAS|M|FP|S|2|1|wi|red|deciduous,ornamental,autumn-colour,peeling-bark|-|H
+persica|Persian ironwood|Arbre de fer de Perse|z=4-8
+@Paulownia|Paulowniaceae|tree|6|5-9|ST+OC+CC|EAS|M|F|F|3|1|sp|purple|deciduous,ornamental,fast-growing|-|H
+tomentosa|Princess tree|Paulownia impérial|z=5-9;i=NAM,EUR,AUS
+fortunei|Fortune's paulownia|Paulownia de Fortune|z=7-10
+@Platanus|Platanaceae|tree|7|4-9|OC+ST+MD+CC|NAM|M|F|F|1|2|sp|green|deciduous,shade-tree,tolerates-pollution,peeling-bark|-|H
+x hispanica|London plane (Spanish form)|Platane d'Espagne|n=EUR;z=5-9;q=H
+occidentalis|American sycamore|Platane d'Occident|z=4-9
+orientalis|Oriental plane|Platane d'Orient|n=MED,WAS;z=6-9;k=MD+ST+OC
+racemosa|California sycamore|Platane de Californie|z=7-10;k=MD+AR;w=W
+@Populus|Salicaceae|tree|7|2-8|OC+CC+SA+MD+AR|EUR|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|H
+nigra|Black poplar|Peuplier noir|z=3-9;k=OC+CC+MD+ST
+nigra var. italica|Lombardy poplar|Peuplier d'Italie|z=3-9;t=+columnar;fl=populus-nigra-italica
+tremula|European aspen|Tremble|z=1-5;k=OC+CC+SA;n=EUR,BOR
+tremuloides|Quaking aspen|Peuplier faux-tremble|n=NAM;z=1-6;k=CC+SA
+alba|White poplar|Peuplier blanc|n=EUR,MED,WAS;z=3-9;i=NAM
+deltoides|Eastern cottonwood|Peuplier deltoïde|n=NAM;z=2-9
+balsamifera|Balsam poplar|Peuplier baumier|n=NAM,BOR;z=1-5
+trichocarpa|Black cottonwood||n=NAM;z=2-7
+x canadensis|Canadian poplar|Peuplier du Canada|n=EUR;z=3-9
+x canescens|Grey poplar|Peuplier grisard|n=EUR;z=3-8
+euphratica|Euphrates poplar|Peuplier de l'Euphrate|n=WAS,AFN;z=7-10;k=AR;w=W
+fremontii|Fremont cottonwood||n=NAM;z=5-9;k=AR;w=W
+grandidentata|Bigtooth aspen|Peuplier à grandes dents|n=NAM;z=3-7
+laurifolia|Laurel poplar||n=BOR,EAS;z=2-6
+@Prunus#trees|Rosaceae|tree|5|4-9|OC+CC+ST+MD|EUR|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|-|H
+avium|Wild cherry|Merisier|n=EUR,WAS;h=6;z=3-8;r=fruit:cool:hardy:plant:0;t=+shade-tree
+cerasus|Sour cherry|Cerisier acide|n=WAS;h=4;z=4-8;r=fruit:cool:hardy:plant:0
+serrulata|Japanese flowering cherry|Cerisier du Japon|n=EAS;z=5-8;c=pink
+x yedoensis|Yoshino cherry|Cerisier de Yoshino|n=EAS;z=5-8;c=pink
+subhirtella|Higan cherry|Cerisier de Higan|n=EAS;z=5-8;c=pink
+sargentii|Sargent's cherry|Cerisier de Sargent|n=EAS;h=6;z=4-7;c=pink
+campanulata|Taiwan cherry||n=EAS;z=8-10;c=pink
+cerasifera|Cherry plum|Prunier myrobolan|n=WAS,EUR;z=4-8;t=+hedge;r=fruit:cool:hardy:plant:0;c=white
+domestica|European plum|Prunier domestique|n=WAS;z=4-9;r=fruit:cool:hardy:plant:0
+insititia|Damson|Prunier de Damas|n=WAS,EUR;z=4-8;r=fruit:cool:hardy:plant:0
+salicina|Japanese plum|Prunier du Japon|n=EAS;z=5-9;r=fruit:cool:half:plant:0
+persica|Peach|Pêcher|n=EAS;h=4;z=5-9;c=pink;r=fruit:warm:half:plant:0;k=ST+MD+CC
+armeniaca|Apricot|Abricotier|n=WAS,EAS;h=5;z=5-9;r=fruit:warm:half:plant:0;k=MD+CC+ST+AR
+dulcis|Almond|Amandier|n=WAS;h=4;z=7-9;c=pink;w=D;r=nut:warm:half:plant:0;k=MD+AR
+mume|Japanese apricot|Abricotier du Japon|n=EAS;h=4;z=6-9;b=wi;c=pink
+padus|Bird cherry|Cerisier à grappes|n=EUR,BOR,EAS;z=3-7
+virginiana|Chokecherry|Cerisier de Virginie|n=NAM;h=4;z=2-7;f=shrub
+serotina|Black cherry|Cerisier tardif|n=NAM;h=6;z=3-9;i=EUR
+maackii|Amur chokecherry||n=EAS;h=5;z=3-7
+cerasoides|Wild Himalayan cherry||n=SAS;z=7-9
+lusitanica|Portugal laurel|Laurier du Portugal|n=MED;h=4;z=7-9;f=shrub;t=+evergreen,hedge,toxic;c=white;b=su
+laurocerasus|Cherry laurel|Laurier-cerise|n=WAS,MED;h=4;z=6-9;f=shrub;t=+evergreen,hedge,toxic;i=EUR,NAM,NZL
+spinosa|Blackthorn|Prunellier|n=EUR,MED,WAS;h=4;z=4-8;f=shrub;t=+hedge,thorny;r=fruit:cool:hardy:plant:0
+ilicifolia|Hollyleaf cherry||n=NAM;h=4;z=8-10;f=shrub;k=MD;t=+evergreen;w=D
+@Pterocarya|Juglandaceae|tree|6|5-8|OC+ST+CC|WAS|W|F|F|1|1|sp|green|deciduous,shade-tree,wet-tolerant|-|M
+fraxinifolia|Caucasian wingnut|Ptérocaryer du Caucase|z=5-8
+stenoptera|Chinese wingnut||n=EAS;z=6-9
+@Pyrus|Rosaceae|tree|5|4-9|OC+CC+ST+MD|EUR|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|H
+communis|European pear|Poirier commun|n=EUR,WAS;z=4-9
+calleryana|Callery pear|Poirier de Chine|n=EAS;z=5-9;r=-;i=NAM;t=-fruit
+pyrifolia|Asian pear|Nashi|n=EAS;z=5-9;k=ST+CC
+ussuriensis|Ussurian pear||n=EAS;z=3-7
+betulifolia|Birchleaf pear||n=EAS;z=4-8
+salicifolia|Willow-leaved pear|Poirier à feuilles de saule|n=WAS;h=4;z=4-8;t=+grey-foliage;q=M
+nivalis|Snow pear|Poirier des neiges|n=EUR;z=5-8;q=M
+pyraster|Wild pear|Poirier sauvage|n=EUR;z=5-8;q=M
+@Quercus|Fagaceae|tree|7|4-8|OC+CC+ST+MD|EUR|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|H
+robur|English oak|Chêne pédonculé|z=3-8;k=OC+CC+MD
+petraea|Sessile oak|Chêne sessile|z=4-8
+rubra|Northern red oak|Chêne rouge d'Amérique|n=NAM;z=3-8;g=M
+alba|White oak|Chêne blanc d'Amérique|n=NAM;z=3-9
+palustris|Pin oak|Chêne des marais|n=NAM;z=4-8;w=W
+coccinea|Scarlet oak|Chêne écarlate|n=NAM;z=4-9
+velutina|Black oak|Chêne noir|n=NAM;z=3-9
+macrocarpa|Bur oak|Chêne à gros fruits|n=NAM;z=2-8;w=D
+bicolor|Swamp white oak|Chêne bicolore|n=NAM;z=3-8;w=W
+muehlenbergii|Chinkapin oak||n=NAM;z=4-9;w=D
+imbricaria|Shingle oak|Chêne imbriqué|n=NAM;z=4-8
+phellos|Willow oak|Chêne à feuilles de saule|n=NAM;z=5-9;k=ST
+nigra|Water oak||n=NAM;z=6-9;k=ST;t=+semi-evergreen
+shumardii|Shumard oak|Chêne de Shumard|n=NAM;z=5-9;k=ST+AR
+stellata|Post oak|Chêne étoilé|n=NAM;z=5-9;k=ST
+marilandica|Blackjack oak||n=NAM;h=5;z=6-9;k=ST;w=D
+lyrata|Overcup oak|Chêne lyré|n=NAM;z=5-9;w=W
+virginiana|Southern live oak|Chêne de Virginie|n=NAM;z=7-10;t=-deciduous,+evergreen;k=ST+MD
+agrifolia|Coast live oak||n=NAM;z=8-10;t=-deciduous,+evergreen;k=MD;w=D
+lobata|Valley oak||n=NAM;z=7-10;k=MD;w=D
+douglasii|Blue oak||n=NAM;h=6;z=7-10;k=MD+AR;w=D
+garryana|Oregon white oak||n=NAM;z=6-9;k=MD+OC
+kelloggii|California black oak||n=NAM;z=6-9;k=MD
+gambelii|Gambel oak||n=NAM;h=5;z=4-8;k=AR+CC+MD;w=D
+emoryi|Emory oak||n=NAM,CAM;h=6;z=7-10;k=AR+MD;t=-deciduous,+evergreen
+chrysolepis|Canyon live oak||n=NAM;z=7-10;k=MD;t=-deciduous,+evergreen
+engelmannii|Engelmann oak||n=NAM;z=8-10;k=MD;t=-deciduous,+evergreen;w=D
+fusiformis|Texas live oak||n=NAM;z=7-10;k=ST+AR;t=-deciduous,+evergreen;w=D
+buckleyi|Texas red oak||n=NAM;h=6;z=6-9;k=ST+AR;w=D
+polymorpha|Mexican white oak||n=CAM;z=8-10;k=ST+AR;t=+semi-evergreen
+laurifolia|Laurel oak||n=NAM;z=7-10;k=ST;t=+semi-evergreen
+ilex|Holm oak|Chêne vert|n=MED;z=7-10;k=MD+OC+ST;w=D;t=-deciduous,+evergreen
+suber|Cork oak|Chêne-liège|n=MED;z=8-10;k=MD+OC;w=D;t=-deciduous,+evergreen,cork
+coccifera|Kermes oak|Chêne kermès|n=MED;h=4;z=7-10;f=shrub;k=MD;w=D;t=-deciduous,+evergreen
+cerris|Turkey oak|Chêne chevelu|n=MED,EUR,WAS;z=6-8;k=MD+OC+ST;w=D;i=EUR
+pubescens|Downy oak|Chêne pubescent|n=MED,EUR;z=5-9;k=MD+OC+CC
+frainetto|Hungarian oak|Chêne de Hongrie|n=EUR,MED;z=5-8
+pyrenaica|Pyrenean oak|Chêne tauzin|n=MED,EUR;z=6-9;k=MD+OC
+faginea|Portuguese oak|Chêne du Portugal|n=MED;z=6-9;k=MD
+canariensis|Algeciras oak|Chêne zéen|n=MED;z=7-9;k=MD+OC;t=+semi-evergreen
+libani|Lebanon oak|Chêne du Liban|n=WAS;z=6-9;k=MD
+macranthera|Persian oak||n=WAS;z=5-8
+robur var. fastigiata|Cypress oak|Chêne pyramidal|t=+columnar;z=5-8;q=M
+mongolica|Mongolian oak|Chêne de Mongolie|n=EAS;z=3-7
+acutissima|Sawtooth oak||n=EAS;z=5-9;k=ST+CC+OC
+variabilis|Chinese cork oak|Chêne-liège de Chine|n=EAS;z=5-9;k=ST+CC
+serrata|Konara oak||n=EAS;z=5-9
+dentata|Daimyo oak|Chêne daimyo|n=EAS;z=4-8
+glauca|Ring-cupped oak||n=EAS,SAS;z=7-10;k=ST+TR;t=-deciduous,+evergreen
+semecarpifolia|Brown oak of the Himalaya||n=SAS;z=7-9;t=-deciduous,+evergreen;q=M
+robur var. pendula|Weeping oak||t=+weeping;z=5-8;q=L
+@Robinia|Fabaceae|tree|6|3-9|ST+CC+OC+MD+AR|NAM|D|F|F|3|2|sp|white|deciduous,nitrogen-fixer,thorny,drought-tolerant,toxic|-|H
+pseudoacacia|Black locust|Robinier faux-acacia|z=3-9;i=EUR,MED,EAS,AUS,SAN,AFS,NZL
+viscosa|Clammy locust|Robinier visqueux|h=5;z=4-8;c=pink
+hispida|Bristly locust|Robinier hispide|h=4;z=5-9;f=shrub;c=pink
+x slavinii|Slavin's locust||h=5;z=5-8;c=pink
+neomexicana|New Mexico locust||h=4;z=5-9;k=AR+MD;c=pink
+@Salix#trees|Salicaceae|tree|6|2-9|OC+CC+SA+MD+ST|EUR|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|H
+alba|White willow|Saule blanc|n=EUR,MED,WAS;z=2-8;k=OC+CC+MD
+babylonica|Weeping willow|Saule pleureur|n=EAS;z=6-9;t=+weeping;k=ST+OC+MD
+x sepulcralis|Golden weeping willow||n=EUR;z=4-9;t=+weeping
+fragilis|Crack willow|Saule fragile|n=EUR,WAS;z=3-8;i=NAM,AUS,NZL
+nigra|Black willow|Saule noir|n=NAM;z=3-9;k=ST+CC
+caprea|Goat willow|Saule marsault|n=EUR,WAS;h=5;z=4-8;t=+pussy-willow;b=wi
+cinerea|Grey willow|Saule cendré|n=EUR;h=4;z=4-8;f=shrub
+pentandra|Bay willow|Saule laurier|n=EUR,BOR;h=5;z=2-6
+matsudana|Corkscrew willow|Saule tortueux|n=EAS;h=5;z=4-8;t=+contorted
+purpurea|Purple osier|Saule pourpre|n=EUR,MED;h=4;z=4-8;f=shrub;t=+basketry
+viminalis|Common osier|Osier blanc|n=EUR,WAS;h=4;z=4-8;f=shrub;t=+basketry
+triandra|Almond willow|Saule à trois étamines|n=EUR,WAS;h=4;z=4-8;f=shrub
+lasiolepis|Arroyo willow||n=NAM;h=4;z=5-9;k=MD;f=shrub
+gooddingii|Goodding's willow||n=NAM;z=6-10;k=AR+MD;w=W
+scouleriana|Scouler's willow||n=NAM;h=5;z=3-8
+@Sassafras|Lauraceae|tree|5|4-9|ST+CC+OC|NAM|M|FP|M|2|2|sp|yellow|deciduous,fragrant,autumn-colour|-|M
+albidum|Sassafras|Sassafras officinal|z=4-9
+@Sophora|Fabaceae|tree|5|5-10|ST+MD+OC|EAS|M|F|M|3|1|su|white|ornamental,nitrogen-fixer,toxic|-|M
+microphylla|Kowhai|Kowhai|n=NZL;h=4;z=8-10;k=OC+MD;t=+evergreen;c=yellow;b=sp
+tetraptera|Large-leaved kowhai|Kowhai à grandes feuilles|n=NZL;h=4;z=8-10;t=+evergreen;c=yellow;b=sp
+secundiflora|Texas mountain laurel|Sophora du Texas|n=NAM;h=4;z=7-10;f=shrub;t=+evergreen,drought-tolerant;w=D;k=ST+AR;c=purple;b=sp
+@Sorbus|Rosaceae|tree|5|3-7|OC+CC+SA|EUR|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|H
+aucuparia|Rowan|Sorbier des oiseleurs|z=2-7;n=EUR,BOR
+aria|Whitebeam|Alisier blanc|z=5-7;t=+grey-foliage
+intermedia|Swedish whitebeam|Sorbier de Suède|n=EUR;z=4-7
+torminalis|Wild service tree|Alisier torminal|n=EUR,MED;z=5-8
+domestica|Service tree|Cormier|n=MED,EUR;z=5-8;r=fruit:any:hardy:plant:0
+americana|American mountain ash|Sorbier d'Amérique|n=NAM;z=2-6
+decora|Showy mountain ash|Sorbier plaisant|n=NAM;z=2-6
+alnifolia|Korean mountain ash|Sorbier à feuilles d'aulne|n=EAS;z=4-7
+hupehensis|Hubei rowan||n=EAS;z=5-7
+commixta|Japanese rowan||n=EAS;z=5-7
+vilmorinii|Vilmorin's rowan|Sorbier de Vilmorin|n=EAS;h=4;z=5-7;f=shrub
+sargentiana|Sargent's rowan||n=EAS;h=4;z=5-7
+cashmiriana|Kashmir rowan|Sorbier du Cachemire|n=SAS;h=4;z=4-7
+x thuringiaca|Oakleaf mountain ash|Sorbier de Thuringe|n=EUR;z=4-7
+x hostii|Hybrid rowan||n=EUR;h=3;z=3-7;f=shrub;q=L
+@Styphnolobium|Fabaceae|tree|5|5-9|ST+MD+OC+CC|EAS|M|F|M|3|1|su|white|deciduous,ornamental,nitrogen-fixer|-|M
+japonicum|Japanese pagoda tree|Sophora du Japon|h=6;z=4-8
+@Tilia|Malvaceae|tree|7|3-8|OC+CC+MD|EUR|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|H
+cordata|Small-leaved lime|Tilleul à petites feuilles|z=3-7
+platyphyllos|Large-leaved lime|Tilleul à grandes feuilles|z=4-7
+x europaea|Common lime|Tilleul commun|n=EUR;z=3-7;q=H
+x euchlora|Crimean linden|Tilleul de Crimée|n=EUR;z=4-8
+tomentosa|Silver linden|Tilleul argenté|n=EUR,WAS;z=4-8
+americana|American linden|Tilleul d'Amérique|n=NAM;z=3-8
+heterophylla|White basswood||n=NAM;z=4-8
+japonica|Japanese linden||n=EAS;h=6;z=4-8
+mongolica|Mongolian linden|Tilleul de Mongolie|n=EAS;h=5;z=3-7
+oliveri|Oliver's linden|Tilleul d'Oliver|n=EAS;z=5-8
+henryana|Henry's linden||n=EAS;h=6;z=6-8
+x flavescens|Glenleven linden||n=NAM;z=3-7
+@Ulmus|Ulmaceae|tree|6|3-9|OC+CC+ST+MD|EUR|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|H
+glabra|Wych elm|Orme de montagne|z=4-6
+minor|Field elm|Orme champêtre|z=5-8;n=EUR,MED,WAS;q=M
+laevis|European white elm|Orme lisse|n=EUR;z=4-7
+procera|English elm|Orme anglais|n=EUR;z=5-8;q=M
+americana|American elm|Orme d'Amérique|n=NAM;z=2-9
+rubra|Slippery elm|Orme rouge|n=NAM;z=3-9
+thomasii|Rock elm|Orme liégeux|n=NAM;z=3-7
+parvifolia|Chinese elm|Orme de Chine|n=EAS;z=4-9;k=ST+MD+OC
+pumila|Siberian elm|Orme de Sibérie|n=EAS;z=3-9;k=AR+CC;i=NAM,SAN,AUS
+crassifolia|Cedar elm||n=NAM;h=6;z=6-9;k=ST+AR;w=D
+alata|Winged elm||n=NAM;h=5;z=6-9;k=ST
+davidiana|David's elm||n=EAS;z=3-7
+japonica|Japanese elm|Orme du Japon|n=EAS;z=4-7
+@Zelkova|Ulmaceae|tree|6|5-9|OC+CC+ST+MD|EAS|M|F|M|1|1|sp|green|deciduous,shade-tree,autumn-colour|-|H
+serrata|Japanese zelkova|Zelkova du Japon|z=5-9
+carpinifolia|Caucasian elm|Zelkova du Caucase|n=WAS;z=5-8
+sinica|Chinese zelkova|Zelkova de Chine|n=EAS;z=5-8
+@Arbutus|Ericaceae|tree|4|7-10|MD+OC+ST|MED|D|FP|S|3|3|au|white|evergreen,ornamental,small-tree,berry,drought-tolerant|-|H
+unedo|Strawberry tree|Arbousier|z=7-10;n=MED,EUR
+menziesii|Pacific madrone||n=NAM;h=5;z=7-9;k=MD+OC
+x andrachnoides|Hybrid strawberry tree||h=4;z=7-10;t=+peeling-bark
+andrachne|Greek strawberry tree||n=MED;z=8-10;t=+peeling-bark
+xalapensis|Texas madrone||n=NAM,CAM;h=4;z=7-10;k=ST+AR+MD
+@Pistacia|Anacardiaceae|tree|4|7-10|MD+AR+ST|MED|D|F|S|2|3|sp|green|drought-tolerant,fruit,nut|-|H
+vera|Pistachio|Pistachier|n=WAS;z=7-10;t=+deciduous;r=nut:warm:half:plant:0;k=AR+MD
+lentiscus|Mastic tree|Pistachier lentisque|n=MED;f=shrub;z=8-11;t=+evergreen,aromatic
+terebinthus|Terebinth|Pistachier térébinthe|n=MED;z=7-10;t=+deciduous
+atlantica|Atlas pistachio|Pistachier de l'Atlas|n=MED;h=5;z=8-10;t=+deciduous
+chinensis|Chinese pistache|Pistachier de Chine|n=EAS;h=5;z=6-9;t=+deciduous,autumn-colour;k=ST+CC+MD
+@Schinus|Anacardiaceae|tree|5|9-11|ST+MD+AR+TR|SAN|D|F|F|2|2|sp|yellow|evergreen,drought-tolerant,fragrant|-|M
+molle|Peruvian pepper tree|Faux poivrier|n=SAT,SAN;z=9-11;i=MED,AUS,AFS,CAM,PAC
+terebinthifolia|Brazilian pepper tree||n=SAT,SAN;h=4;z=9-11;i=NAM,CAM,PAC,AFS,AUS
+polygama|Hardee peppertree||n=SAN;h=4;z=8-10;f=shrub
+latifolius|Litre||n=SAN;z=9-11;k=MD
+@Melia|Meliaceae|tree|5|8-11|ST+TR+MD+AR|SAS|M|F|F|2|1|sp|purple|deciduous,shade-tree,toxic|-|M
+azedarach|Chinaberry|Margousier|z=7-11;n=SAS,SEA;i=NAM,AFS,AUS,SAN,CAM
+@Ailanthus|Simaroubaceae|tree|6|4-9|ST+CC+OC+MD|EAS|D|F|F|2|1|sp|yellow|deciduous,fast-growing,tolerates-pollution|-|M
+altissima|Tree of heaven|Ailante|z=4-9;i=EUR,MED,NAM,AUS,AFS,SAN,NZL
+@Albizia|Fabaceae|tree|5|6-11|ST+TR+MD|EAS|M|F|F|3|2|su|pink|deciduous,ornamental,nitrogen-fixer|-|H
+julibrissin|Persian silk tree|Arbre à soie|z=6-9;n=WAS,EAS;i=NAM
+lebbeck|Lebbeck|Bois noir|n=SAS,SEA;h=6;z=10-12;k=TR+ST;c=white;i=CAM,PAC,AFS;b=wet
+procera|White siris||n=SAS,SEA;h=6;z=10-12;k=TR
+saman|Rain tree|Arbre à pluie|n=SAT,CAM;h=6;z=10-12;k=TR;w=M;c=pink;t=+shade-tree;b=wet
+@Aralia|Araliaceae|tree|4|4-9|CC+OC+ST|NAM|M|PS|F|2|2|su|white|deciduous,thorny,ornamental|-|M
+elata|Japanese angelica tree||n=EAS;z=4-9;f=shrub
+spinosa|Devil's walking stick||n=NAM;z=4-9;f=shrub
+@Tamarix|Tamaricaceae|shrub|5|4-9|AR+MD+ST+CC|MED|D|F|F|2|2|su|pink|deciduous,drought-tolerant,salt-tolerant,coastal|-|M
+ramosissima|Salt cedar||n=WAS,EAS;z=2-9;i=NAM,AUS,AFS
+gallica|French tamarisk|Tamaris de France|n=MED;z=6-9
+africana|African tamarisk|Tamaris d'Afrique|n=MED;z=6-9;b=sp
+parviflora|Smallflower tamarisk|Tamaris à petites fleurs|n=MED;z=5-9;b=sp
+aphylla|Athel tamarisk||n=AFN,WAS;h=6;f=tree;z=8-11;k=AR;i=NAM,AUS
+@Zanthoxylum|Rutaceae|shrub|5|5-9|ST+CC+MD+OC|EAS|M|FP|M|2|2|sp|green|thorny,aromatic,spice|-|M
+piperitum|Japanese pepper|Poivrier du Japon|n=EAS;z=5-9;r=herb:any:hardy:plant:0
+simulans|Sichuan pepper|Poivrier du Sichuan|n=EAS;z=6-9;r=herb:any:hardy:plant:0
+americanum|Prickly ash||n=NAM;h=4;z=3-7
+clava-herculis|Hercules' club||n=NAM;f=tree;z=6-9;k=ST
