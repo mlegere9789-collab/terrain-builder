@@ -64,6 +64,12 @@ public static class ProviderRegistry
 		return Rank(src.Where(p => p.Supplies(kind) && p.Coverage.Intersects(box) && (isos.Count == 0 || p.IsWorldWide || p.Countries.Any(c => isos.Contains(c, StringComparer.Ordinal)))), kind);
 	}
 
+	/// <summary>True when the provider's licence says some or all of its products are charged for (such a provider is offered after free ones).</summary>
+	public static bool IsCharged(Provider p)
+	{
+		return p.Licence.IndexOf("charged", StringComparison.OrdinalIgnoreCase) >= 0 || p.Licence.IndexOf("paid", StringComparison.OrdinalIgnoreCase) >= 0 || p.Licence.IndexOf("commercial licence", StringComparison.OrdinalIgnoreCase) >= 0;
+	}
+
 	private static bool CountryFits(Provider p, string iso)
 	{
 		return iso.Length == 0 || p.IsWorldWide || p.Countries.Contains(iso, StringComparer.Ordinal);
@@ -74,6 +80,7 @@ public static class ProviderRegistry
 		return ps.OrderBy(p => p.IsWorldWide ? 1 : 0)
 			.ThenBy(p => p.AccessKind == AccessKind.Portal ? 1 : 0)
 			.ThenBy(p => p.KeyRequired ? 1 : 0)
+			.ThenBy(p => IsCharged(p) ? 1 : 0)
 			.ThenBy(p => kind == ProviderKind.Dem ? (p.Model == "terrain" ? 0 : (p.Model == "surface" ? 2 : 1)) : 0)
 			.ThenBy(p => p.Priority)
 			.ThenBy(p => p.ResolutionM > 0 ? p.ResolutionM : 1e6)

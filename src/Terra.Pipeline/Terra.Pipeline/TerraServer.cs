@@ -341,7 +341,7 @@ public sealed class TerraServer : IDisposable
 				JsonNode jsonNode = jsonObject["job"];
 				if (jsonNode != null && jsonNode is JsonObject)
 				{
-					job = Job.FromJson(jsonNode.ToJsonString());
+					job = TerraApi.JobFromJson(jsonNode.ToJsonString());
 					name = "request";
 				}
 				else
@@ -359,9 +359,10 @@ public sealed class TerraServer : IDisposable
 						Send(c, 404, Err("E100", "Job file not found: " + text3));
 						return;
 					}
-					job = Job.FromJson(File.ReadAllText(text3));
+					job = TerraApi.LoadJob(text3);
 					name = Path.GetFileNameWithoutExtension(text3);
 				}
+				CheckJobPaths(job); // every path inside the job too, not only the job file and the output folder
 			}
 			catch (JsonException ex2)
 			{
@@ -450,13 +451,22 @@ public sealed class TerraServer : IDisposable
 
 	private void CheckPath(string full)
 	{
-		if (_allowedRoot != null)
+		if (_allowedRoot != null && !ServerPaths.IsInside(_allowedRoot, full))
 		{
-			string relativePath = Compat.GetRelativePath(_allowedRoot, full);
-			if (relativePath.StartsWith("..") || Path.IsPathRooted(relativePath))
-			{
-				throw new UnauthorizedAccessException("The path '" + full + "' is outside the allowed folder.");
-			}
+			throw new UnauthorizedAccessException("The path '" + full + "' is outside the allowed folder.");
+		}
+	}
+
+	private void CheckJobPaths(Job job)
+	{
+		if (_allowedRoot == null)
+		{
+			return;
+		}
+		string outside = ServerPaths.FirstOutside(_allowedRoot, job);
+		if (outside != null)
+		{
+			throw new UnauthorizedAccessException("The path '" + outside + "' in the job is outside the allowed folder.");
 		}
 	}
 

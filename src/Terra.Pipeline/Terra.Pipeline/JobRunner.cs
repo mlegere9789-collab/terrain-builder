@@ -115,7 +115,7 @@ public static class JobRunner
 			}
 			if (verification != null)
 			{
-				File.WriteAllText(Path.Combine(outDir, part.Name + ".report.html"), ReportWriter.ToHtml(verification, res.Job.Verify.Attribution, res.Log.Lines, null, res.Datum, res.Capture));
+				File.WriteAllText(Path.Combine(outDir, part.Name + ".report.html"), ReportWriter.ToHtml(verification, res.Job.Verify.EffectiveAttribution(), res.Log.Lines, null, res.Datum, res.Capture));
 			}
 			foreach (string item in exports ?? Array.Empty<string>())
 			{

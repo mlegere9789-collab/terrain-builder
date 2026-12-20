@@ -370,7 +370,7 @@ public static class DataOpsCommands
 			string text2 = Opt(a, "--job");
 			if (text2.Length > 0)
 			{
-				Job job2 = Job.FromJson(File.ReadAllText(text2));
+				Job job2 = TerraApi.LoadJob(text2);
 				int num = 0;
 				foreach (Aoi aoi4 in aoiImportResult2.Aois)
 				{
@@ -393,7 +393,7 @@ public static class DataOpsCommands
 				return 1;
 			}
 			string path = list[0];
-			Job job = Job.FromJson(File.ReadAllText(path));
+			Job job = TerraApi.LoadJob(path);
 			switch (text)
 			{
 			case "list":

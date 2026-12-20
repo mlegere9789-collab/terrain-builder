@@ -131,4 +131,15 @@ public sealed class Job
 		JobValidator.Check(obj);
 		return obj;
 	}
+
+	/// <summary>
+	/// Reads a job that came from a file or another program (a shared .terrajob, a request to the server). The online switches and endpoints it carries are
+	/// reset: a file cannot turn the internet on. <paramref name="notice"/> says which were ignored (null when none).
+	/// </summary>
+	public static Job FromForeignJson(string json, out Msg? notice)
+	{
+		Job job = FromJson(json);
+		notice = JobNetworkFlags.Notice(JobNetworkFlags.Strip(job));
+		return job;
+	}
 }

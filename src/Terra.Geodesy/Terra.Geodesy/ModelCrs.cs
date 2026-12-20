@@ -285,6 +285,29 @@ public static class ModelCrs
 	{
 		(double Lon, double Lat) tuple = ToLonLat(crsId, originX, originY);
 		var (longitudeDeg, _) = tuple;
-		return new EarthAnchorData(tuple.Lat, longitudeDeg, elevation, GridConvergenceDeg(crsId, originX, originY), "RGF93 / ETRS89 / WGS 84 latitude and longitude (they agree to about a metre in France)");
+		return new EarthAnchorData(tuple.Lat, longitudeDeg, elevation, GridConvergenceDeg(crsId, originX, originY), AnchorDatumNote(crsId));
+	}
+
+	/// <summary>What the anchor's latitude and longitude are relative to, written from the model's own coordinate system and the accuracy of its conversion to WGS 84.</summary>
+	public static string AnchorDatumNote(string crsId)
+	{
+		string name = Describe(crsId);
+		if (IsLambert93(crsId))
+		{
+			return name + ": RGF93 / ETRS89 / WGS 84 latitude and longitude (they agree to about a metre in France)";
+		}
+		try
+		{
+			CrsTransformer t = Transformer(crsId, "EPSG:4326");
+			if (t.AccuracyM > 0.0)
+			{
+				return name + ": latitude and longitude converted to WGS 84 with a datum-shift accuracy of about " + t.AccuracyM.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " m";
+			}
+			return name + ": latitude and longitude on WGS 84 (no datum shift needed, or its accuracy is not recorded)";
+		}
+		catch (CrsException)
+		{
+			return name + ": latitude and longitude as converted by the plug-in; the accuracy of the datum conversion is not known";
+		}
 	}
 }

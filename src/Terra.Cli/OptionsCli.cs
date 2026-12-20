@@ -27,7 +27,7 @@ internal static class OptionsCli
 
 	public static int List(string[] a)
 	{
-		Console.WriteLine(JobOptions.Describe((a.Length > 1 && File.Exists(a[1])) ? Job.FromJson(File.ReadAllText(a[1])) : new Job()));
+		Console.WriteLine(JobOptions.Describe((a.Length > 1 && File.Exists(a[1])) ? Terra.Pipeline.TerraApi.LoadJob(a[1]) : new Job()));
 		return 0;
 	}
 

@@ -27,6 +27,34 @@ public static class LlmDisclosure
 {
 	public const int Version = 1;
 
+	/// <summary>
+	/// What the person agreed to: a number made from the text version, the address the sentence goes to and the model. Changing the address or the model
+	/// changes the number, so the earlier agreement no longer counts and the person is asked again (the key header never goes to a host they did not agree to).
+	/// </summary>
+	public static int Token(string endpoint, string model)
+	{
+		unchecked
+		{
+			uint h = 2166136261u;
+			foreach (char c in "v" + Version.ToString(CultureInfo.InvariantCulture) + "|" + (endpoint ?? "").Trim() + "|" + (model ?? "").Trim())
+			{
+				h = (h ^ c) * 16777619u;
+			}
+			return (int)(h & 0x7fffffffu) | 1;
+		}
+	}
+
+	/// <summary>Records agreement to the text for the options' present address and model.</summary>
+	public static void Agree(IntentOptions o)
+	{
+		o.LlmConsentVersion = Token(o.LlmEndpoint, o.LlmModel);
+	}
+
+	public static bool IsAgreed(IntentOptions o)
+	{
+		return o != null && o.LlmConsentVersion != 0 && o.LlmConsentVersion == Token(o.LlmEndpoint, o.LlmModel);
+	}
+
 	public static string Text(Lang lang, string endpoint, string model)
 	{
 		if (lang == Lang.Fr)
@@ -56,13 +84,13 @@ public static class LlmGate
 		{
 			return LlmState.Off;
 		}
-		if (o.LlmConsentVersion != LlmDisclosure.Version)
-		{
-			return LlmState.NoConsent;
-		}
 		if (!IsHttps(o.LlmEndpoint))
 		{
 			return LlmState.BadEndpoint;
+		}
+		if (!NetworkGate.IsOpen(NetPurpose.Llm, LlmDisclosure.IsAgreed(o)))
+		{
+			return LlmState.NoConsent;
 		}
 		if (!hasKey)
 		{
@@ -400,8 +428,8 @@ public sealed class HttpLlmClient : ILlmClient
 		{
 			throw new InvalidOperationException("The language model address must be https.");
 		}
-		using (System.Net.Http.HttpClientHandler handler = new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false })
-		using (System.Net.Http.HttpClient http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(timeoutSeconds) })
+		NetworkGate.Record(NetPurpose.Llm, new Uri(request.Url).Host);
+		using (System.Net.Http.HttpClient http = new System.Net.Http.HttpClient(SafeHttp.NewHandler()) { Timeout = TimeSpan.FromSeconds(timeoutSeconds) })
 		{
 			using (System.Net.Http.HttpRequestMessage m = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, request.Url))
 			{
@@ -414,7 +442,7 @@ public sealed class HttpLlmClient : ILlmClient
 					{
 						throw new System.Net.Http.HttpRequestException("HTTP " + ((int)r.StatusCode).ToString(CultureInfo.InvariantCulture));
 					}
-					return r.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+					return SafeHttp.Decode(SafeHttp.ReadCappedAsync(r.Content, 1024 * 1024, ct).GetAwaiter().GetResult(), r.Content);
 				}
 			}
 		}

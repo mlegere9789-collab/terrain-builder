@@ -75,7 +75,7 @@ public static class AreaCli
 			return 1;
 		}
 		string path = list[0];
-		Job job = Job.FromJson(File.ReadAllText(path));
+		Job job = Terra.Pipeline.TerraApi.LoadJob(path);
 		try
 		{
 			if (!(text == "list"))

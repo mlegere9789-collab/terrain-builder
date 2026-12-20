@@ -267,7 +267,7 @@ public sealed class TerrainExport : TerraCommand
 			ResultGrouping.Unlock(doc, jobId2);
 		}
 		DateTime dateTime = (File.Exists(path2) ? File.GetLastWriteTimeUtc(path2) : DateTime.MinValue);
-		string text = Credit.Line(job2.Verify.Attribution);
+		string text = Credit.Line(job2.Verify.EffectiveAttribution());
 		Guid guid = Guid.Empty;
 		string text2 = doc.Notes ?? "";
 		bool flag2 = doc.Strings.GetValue("Terra.Credit") != null;

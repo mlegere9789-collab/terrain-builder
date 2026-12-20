@@ -154,7 +154,7 @@ public static class PhotoCrs
 
 	public const double WgsF = 0.0033528106647474805;
 
-	public const string DatumNote = "WGS84, ETRS89 and RGF93 are treated as the same datum (they differ by less than a metre in France).";
+	public const string DatumNote = "WGS84, ETRS89 and RGF93 are treated as the same datum (they differ by about a metre or less).";
 
 	public static Func<string, IPhotoCrs?>? External { get; set; } = (string id) => RegistryPhotoCrs.TryCreate(id, "EPSG:2154");
 

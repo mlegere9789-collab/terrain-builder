@@ -37,7 +37,7 @@ public sealed class TerrainOrigin : TerraCommand
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AreaCentre"));
 		int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PickedPoint"));
 		int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("CustomXYZ"));
-		((GetBaseClass)val).AddOption(CmdOpt.Pair("RawLambert93"));
+		((GetBaseClass)val).AddOption(CmdOpt.Pair("RawCoordinates"));
 		int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Default"));
 		if ((int)val.Get() == 3)
 		{
@@ -85,7 +85,7 @@ public sealed class TerrainOrigin : TerraCommand
 			{
 				GetNumber val4 = new GetNumber();
 				double[] array = new double[3];
-				string[] array2 = new string[3] { "X (Lambert-93)", "Y (Lambert-93)", "Z (altitude)" };
+				string[] array2 = new string[3] { Terra.Core.Localization.T("cmd.TerrainOrigin.fixX"), Terra.Core.Localization.T("cmd.TerrainOrigin.fixY"), "Z (altitude)" };
 				for (int i = 0; i < 3; i++)
 				{
 					((GetBaseClass)val4).SetCommandPrompt(array2[i]);

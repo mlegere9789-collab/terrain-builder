@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 
 namespace Terra.Core;
@@ -11,6 +12,45 @@ public static class Credit
 {
 	/// <summary>What a credit line says when nothing was recorded.</summary>
 	public const string NotRecordedText = "not recorded - add the credit of your data provider in Verify > Attribution";
+
+	/// <summary>Appended to a provider credit whose provider record was never fetched from the provider (its credit and licence were written from documentation).</summary>
+	public const string NotVerifiedText = "(credit not verified)";
+
+	/// <summary>The typed credit, then each further credit that it does not already contain, joined with "; ".</summary>
+	public static string Merge(string typed, IEnumerable<string> derived)
+	{
+		List<string> parts = new List<string>();
+		string t = (typed ?? "").Trim();
+		if (t.Length > 0)
+		{
+			parts.Add(t.TrimEnd(';').TrimEnd());
+		}
+		if (derived != null)
+		{
+			foreach (string d in derived)
+			{
+				string x = (d ?? "").Trim();
+				if (x.Length == 0)
+				{
+					continue;
+				}
+				bool have = false;
+				foreach (string p in parts)
+				{
+					if (p.IndexOf(x, StringComparison.OrdinalIgnoreCase) >= 0)
+					{
+						have = true;
+						break;
+					}
+				}
+				if (!have)
+				{
+					parts.Add(x);
+				}
+			}
+		}
+		return string.Join("; ", parts);
+	}
 
 	/// <summary>Licence that goes with the IGN France credit text, kept for jobs and sidecars that name IGN as their origin.</summary>
 	private const string IgnLicence = "Licence Ouverte / Etalab 2.0";

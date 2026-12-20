@@ -21,6 +21,9 @@ public sealed class ResolveOptions
 	public string CountryCodes { get; set; } = "";
 
 	public Func<TimeSpan, CancellationToken, Task> Delay { get; set; }
+
+	/// <summary>Keep the one-request-per-second rule and the saved answers for the whole session (the plug-in); tests leave it off.</summary>
+	public bool SharedThrottle { get; set; }
 }
 
 /// <summary>
@@ -45,7 +48,7 @@ public static class PlaceResolver
 			}
 			throw new TerraException(error);
 		}
-		GeocoderOptions go = new GeocoderOptions { OnlineLookupEnabled = true, CountryCodes = o.CountryCodes ?? "", AcceptLanguage = o.French ? "fr,en" : "en" };
+		GeocoderOptions go = new GeocoderOptions { OnlineLookupEnabled = true, CountryCodes = o.CountryCodes ?? "", AcceptLanguage = o.French ? "fr,en" : "en", State = o.SharedThrottle ? GeocoderState.ProcessWide : null };
 		if (o.Delay != null)
 		{
 			go.Delay = o.Delay;

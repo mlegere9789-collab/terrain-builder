@@ -14,8 +14,9 @@ OUT=dist/TerrainBuilder-${VERSION}${SUFFIX}-offline
 rm -rf "$OUT"; mkdir -p "$OUT"/{cli,net7.0,net8.0,net48,docs}
 R=docs/recovered_1.0.0
 # documents, tutorial, samples
-cp "$R"/README.md "$R"/THIRD-PARTY-NOTICES.md "$R"/manifest.yml "$R"/manual.en.html "$R"/manual.fr.html "$OUT"/
+cp "$R"/README.md "$R"/manifest.yml "$R"/manual.en.html "$R"/manual.fr.html "$OUT"/
 cp -r "$R"/tutorial "$R"/samples "$OUT"/
+cp docs/THIRD-PARTY-NOTICES.md "$OUT"/   # the ONE complete notices file (code, embedded data, services, licence texts); the recovered 1.0.0 one is a subset and is not shipped
 for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
 cp -r "$R"/integration "$OUT"/docs/
 cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones)
@@ -40,5 +41,5 @@ bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package: $OUT ($(find "$OUT" -type f | wc -l) files)"
 # Yak (.yak) and Rhino installer (.rhi) packages, checked; the manifest url stays a placeholder until the owner names the project page
-dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version "$VERSION" --notices "$R"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
+dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version "$VERSION" --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
 dotnet "$OUT"/cli/terra.dll package check "dist/terrain-builder-${VERSION}-rh8_0-any.yak" "dist/terrain-builder-${VERSION}.rhi"

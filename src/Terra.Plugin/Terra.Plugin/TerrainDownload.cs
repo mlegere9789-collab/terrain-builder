@@ -52,6 +52,18 @@ public sealed class TerrainDownload : TerraCommand
 			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.3"));
 			return (Result)3;
 		}
+		// one gate for everything that goes online: the Online data switch, and the area read in its own coordinate system
+		if (!NetworkGate.IsOpen(NetPurpose.Download))
+		{
+			RhinoApp.WriteLine(NetworkGate.Refused("data.geopf.fr").ToString());
+			return (Result)3;
+		}
+		if (!IgnAccess.TryBox(job, out double ignX0, out double ignY0, out double ignX1, out double ignY1, out Msg ignProblem))
+		{
+			RhinoApp.WriteLine(ignProblem.ToString());
+			return (Result)3;
+		}
+		NetworkGate.Record(NetPurpose.Download, "data.geopf.fr");
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.1"));
 		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"), CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
@@ -64,7 +76,7 @@ public sealed class TerrainDownload : TerraCommand
 		int num = (((int)val2 == 3) ? ((GetBaseClass)val).Option().CurrentListOptionIndex : 0);
 		if (num == 4)
 		{
-			return ImageryCore(job);
+			return ImageryCore(job, ignX0, ignY0, ignX1, ignY1);
 		}
 		IgnProduct product = (new IgnProduct[4]
 		{
@@ -75,15 +87,7 @@ public sealed class TerrainDownload : TerraCommand
 		})[num];
 		CancellationTokenSource qcts;
 		CancellationTokenSource cts;
-		using (HttpClient http = new HttpClient(new HttpClientHandler
-		{
-			UseDefaultCredentials = true,
-			UseProxy = true,
-			MaxAutomaticRedirections = 5
-		})
-		{
-			Timeout = TimeSpan.FromSeconds(120.0)
-		})
+		using (HttpClient http = SafeHttp.NewClient(TimeSpan.FromSeconds(120.0), (Uri from, Uri to) => NetworkGate.IsIgnEndpoint(to.AbsoluteUri) || SafeHttp.SameSiteHttps(from, to)))
 		{
 			IgnServiceOptions options = new IgnServiceOptions();
 			string cacheDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TerrainBuilder", "tile-index");
@@ -99,7 +103,7 @@ public sealed class TerrainDownload : TerraCommand
 				IReadOnlyList<IgnTile> tiles;
 				try
 				{
-					Task<IReadOnlyList<IgnTile>> task = Task.Run(() => index.QueryAsync(product, job.Aoi.XMin, job.Aoi.YMin, job.Aoi.XMax, job.Aoi.YMax, qcts.Token));
+					Task<IReadOnlyList<IgnTile>> task = Task.Run(() => index.QueryAsync(product, ignX0, ignY0, ignX1, ignY1, qcts.Token));
 					while (!task.IsCompleted)
 					{
 						RhinoApp.Wait();
@@ -244,7 +248,7 @@ public sealed class TerrainDownload : TerraCommand
 		}
 	}
 
-	private static Result ImageryCore(Job job)
+	private static Result ImageryCore(Job job, double ignX0, double ignY0, double ignX1, double ignY1)
 	{
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Expected O, but got Unknown
@@ -286,15 +290,7 @@ public sealed class TerrainDownload : TerraCommand
 			ImageryService = job.Texture.ImageryService
 		};
 		CancellationTokenSource cts;
-		using (HttpClient http = new HttpClient(new HttpClientHandler
-		{
-			UseDefaultCredentials = true,
-			UseProxy = true,
-			MaxAutomaticRedirections = 5
-		})
-		{
-			Timeout = TimeSpan.FromSeconds(120.0)
-		})
+		using (HttpClient http = SafeHttp.NewClient(TimeSpan.FromSeconds(120.0), (Uri from, Uri to) => NetworkGate.IsIgnEndpoint(to.AbsoluteUri) || SafeHttp.SameSiteHttps(from, to)))
 		{
 			IgnImageryClient client = new IgnImageryClient(http, ImageryStage.OptionsFor(t));
 			cts = new CancellationTokenSource();
@@ -306,7 +302,7 @@ public sealed class TerrainDownload : TerraCommand
 				Task<ImageryResult> task;
 				try
 				{
-					task = Task.Run(() => client.FetchAsync(a.XMin, a.YMin, a.XMax, a.YMax, delegate(string p)
+					task = Task.Run(() => client.FetchAsync(ignX0, ignY0, ignX1, ignY1, delegate(string p)
 					{
 						text = p;
 					}, cts.Token));

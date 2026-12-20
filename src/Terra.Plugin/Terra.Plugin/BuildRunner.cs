@@ -669,7 +669,7 @@ public static class BuildRunner
 						}
 						try
 						{
-							File.WriteAllText(text4, ReportWriter.ToHtml(item5.Verification, job2.Verify.Attribution, pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
+							File.WriteAllText(text4, ReportWriter.ToHtml(item5.Verification, job2.Verify.EffectiveAttribution(), pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
 							RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.12", text4));
 							if (job2.Verify.OpenReport && !Ui.Scripted && !flag3)
 							{

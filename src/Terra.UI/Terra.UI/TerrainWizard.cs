@@ -2265,7 +2265,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	public static string Summarize(Job j)
 	{
-		return $"{Loc.T("sum.sources")}: {j.Sources.Count} / {j.Images.Count} ({j.Texture.Mode})\n{Loc.T("sum.area")}: {j.Aoi?.Shape} ({j.Aoi?.XMin:F1}, {j.Aoi?.YMin:F1}) - ({j.Aoi?.XMax:F1}, {j.Aoi?.YMax:F1}) Lambert-93; {Loc.T("buffer")} {j.DataOps.BufferMeters:0.###}\n{Loc.T("sum.surface")}: {j.Surface.Mode}, {j.Surface.Diagonal}, e = {j.Surface.MaxError} m ({j.Tin.ErrorMode}), {j.Surface.Nodata}, {j.Surface.FaceBudget:N0}\n{Loc.T("sum.solid")}: {(j.Solid.Enabled ? j.Solid.Base.ToString() : "-")}; {Loc.T("exag")} {j.Origin.Exaggeration}\n{Loc.T("sum.style")}: {(string.IsNullOrEmpty(j.Style.CustomRampJson) ? j.Style.Ramp : "custom")}, {j.ColorMode}, {Loc.T("contour")} {j.Style.ContourInterval} m\n{Loc.T("sum.warnings")}: {(j.AcknowledgeAllWarnings ? Loc.T("sum.ack") : Loc.T("sum.mustack"))}";
+		return $"{Loc.T("sum.sources")}: {j.Sources.Count} / {j.Images.Count} ({j.Texture.Mode})\n{Loc.T("sum.area")}: {j.Aoi?.Shape} ({j.Aoi?.XMin:F1}, {j.Aoi?.YMin:F1}) - ({j.Aoi?.XMax:F1}, {j.Aoi?.YMax:F1}){(string.IsNullOrWhiteSpace(j.Place.Crs) ? "" : " " + j.Place.Crs.Trim())}; {Loc.T("buffer")} {j.DataOps.BufferMeters:0.###}\n{Loc.T("sum.surface")}: {j.Surface.Mode}, {j.Surface.Diagonal}, e = {j.Surface.MaxError} m ({j.Tin.ErrorMode}), {j.Surface.Nodata}, {j.Surface.FaceBudget:N0}\n{Loc.T("sum.solid")}: {(j.Solid.Enabled ? j.Solid.Base.ToString() : "-")}; {Loc.T("exag")} {j.Origin.Exaggeration}\n{Loc.T("sum.style")}: {(string.IsNullOrEmpty(j.Style.CustomRampJson) ? j.Style.Ramp : "custom")}, {j.ColorMode}, {Loc.T("contour")} {j.Style.ContourInterval} m\n{Loc.T("sum.warnings")}: {(j.AcknowledgeAllWarnings ? Loc.T("sum.ack") : Loc.T("sum.mustack"))}";
 	}
 
 	private void Finish(WizardAction a)
@@ -3166,7 +3166,15 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		};
 		go.Click += delegate
 		{
-			if (!LocationParser.TryParse(((TextControl)_position).Text ?? "", out LocationFix fix, out string error2))
+			string modelCrs = _r.Job.Place.Crs ?? "";
+			string typedPosition = ((TextControl)_position).Text ?? "";
+			bool located = LocationParser.TryParse(typedPosition, out LocationFix fix, out string error2, modelCrs);
+			if (!located && Terra.AnyPlace.PlaceParser.TryParse(typedPosition, out Terra.AnyPlace.PlaceFix placeFix, out Terra.Core.Msg _))
+			{
+				// map links, geo: addresses, MGRS and plus codes are read by the place parser used everywhere else
+				located = LocationParser.TryParse(FormattableString.Invariant($"{placeFix.Lat:R}, {placeFix.Lon:R}"), out fix, out error2, modelCrs);
+			}
+			if (!located)
 			{
 				((TextControl)_status).Text = (string.IsNullOrEmpty(error2) ? Loc.T("area.position.bad") : error2);
 			}
@@ -3174,7 +3182,12 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			{
 				double num = ((_aoi != null) ? (_aoi.XMax - _aoi.XMin) : 100.0);
 				double num2 = ((_aoi != null) ? (_aoi.YMax - _aoi.YMin) : 100.0);
-				SetAoi(fix.ToAoi((num > 0.0) ? num : 100.0, (num2 > 0.0) ? num2 : 100.0));
+				// the area is built in the coordinate system of the model; when none is named yet, in the UTM zone of the position (and that becomes the model's)
+				SetAoi(fix.ToAoi((num > 0.0) ? num : 100.0, (num2 > 0.0) ? num2 : 100.0, "AOI", modelCrs));
+				if (string.IsNullOrWhiteSpace(modelCrs) && fix.Crs.Length > 0)
+				{
+					_r.Job.Place.Crs = fix.Crs;
+				}
 				((TextControl)_status).Text = fix.Description + ((fix.Notes.Count > 0) ? (". " + string.Join(" ", fix.Notes)) : "");
 			}
 		};
@@ -3259,6 +3272,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		foreach (TileMapView map in Maps)
 		{
 			map.Aoi = a;
+			map.CrsLabel = _r.Job.Place.Crs ?? "";
 			((Control)map).Invalidate();
 		}
 		SetFields(a);

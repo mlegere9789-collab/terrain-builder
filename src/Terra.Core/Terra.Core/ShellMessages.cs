@@ -16,7 +16,7 @@ public static class ShellMessages
 
 	public static Msg E232(double thickness)
 	{
-		return new Msg("E232", Severity.Block, "The shell is thicker than the terrain can be offset: its bottom would fold over itself.", "thickness " + F(thickness) + " m", "Use a smaller shell thickness, or the vertical offset (Solid.ShellOffset = Vertical).");
+		return new Msg("E232", Severity.Block, "The shell is thicker than the terrain can be offset: its bottom would fold over itself.", "thickness " + F(thickness) + " m", "Use a smaller shell thickness, or the vertical offset (\"How the hollow follows the terrain\" = Vertical).");
 	}
 
 	public static Msg E233(int overlap, int block)

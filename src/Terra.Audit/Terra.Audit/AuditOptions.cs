@@ -35,7 +35,7 @@ public sealed class AuditOptions
 	public double ExpectedPulseDensity { get; set; }
 
 
-	/// <summary>The credit the job names for the data (Verify.Attribution); "" = none, the audit then says what was recognised.</summary>
+	/// <summary>The credit the job names for the data (Verify.EffectiveAttribution()); "" = none, the audit then says what was recognised.</summary>
 	public string Attribution { get; set; } = "";
 
 

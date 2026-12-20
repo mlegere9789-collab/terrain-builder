@@ -271,3 +271,15 @@ English and French texts are the templates of `RenderMessages.Templates` and are
 | E1099 | block | the scene is too large to render (more than 60 million triangles) | `RenderPipeline` |
 
 A bad place, date or time reuses the sun codes `E1104`, `E1105` and `E1108`.
+
+## 1120-1139 audit-fix round (additions of the neutrality, provenance and security fixes)
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| I1120 | info | the data are in {crs}; the model is built in that system | `PolicyMessages` |
+| E1121 | block | the imagery service address is not on the IGN geoplatform | `ImageryStage.OptionsFor`, `terra imagery` |
+| W1122 | warn | a job or preset file asked for online access; it was ignored (a file cannot switch the network on) | `Job.FromForeignJson`, `TerraApi.LoadJob` |
+| E1124 | block | the coordinate system of the area is not named, so it cannot be sent to the IGN service | `IgnAccess.TryBox`, `TerrainDownload` |
+| E1125 | block | the area is not in metropolitan France, which is all the IGN service covers | `IgnAccess.TryBox`, `TerrainDownload` |
+
+W1044 (online access is off) is also raised by the single network gate (`NetworkGate.Require`) for every request that is refused.

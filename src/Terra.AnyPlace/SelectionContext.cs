@@ -40,6 +40,17 @@ public sealed class SelectionContext
 	public int MaxAgeDays { get; set; } = 30;
 
 	public Func<DateTime> Now { get; set; } = () => DateTime.UtcNow;
+
+	/// <summary>The folder of the user's profile where answers are kept (never the shared temporary folder).</summary>
+	public static string DefaultCacheFolder()
+	{
+		string baseDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+		if (string.IsNullOrEmpty(baseDir))
+		{
+			baseDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
+		}
+		return Path.Combine(baseDir, "TerrainBuilder", "finder-cache");
+	}
 }
 
 /// <summary>Throttled, cached, https-only GET used by the selectors.</summary>
@@ -69,6 +80,21 @@ internal sealed class Fetcher
 		}
 	}
 
+	/// <summary>Every address the finder asks for must be on a host the provider record names (a link handed back by a server is not trusted to point elsewhere).</summary>
+	public static void RequireProviderHost(string url, string providerId)
+	{
+		Provider p = ProviderRegistry.ById(providerId);
+		Uri u;
+		if (p != null && Uri.TryCreate(url, UriKind.Absolute, out u) && !ProviderHosts.IsAllowedFor(p, u.Host))
+		{
+			throw new TerraException(AnyPlaceMessages.E1045(providerId, "the address is on " + u.Host + ", a host this provider does not name"));
+		}
+	}
+
+	private const long MemoryCapBytes = 64L * 1024 * 1024;
+
+	private long _memoryBytes;
+
 	public void RequireOnline(string url)
 	{
 		if (!_c.OnlineAllowed || _c.Http == null)
@@ -81,6 +107,26 @@ internal sealed class Fetcher
 			}
 			throw new TerraException(AnyPlaceMessages.W1044(host));
 		}
+	}
+
+	private static string BodyHash(string body)
+	{
+		using (SHA256 sha = SHA256.Create())
+		{
+			return TileDownloader.Hex(sha.ComputeHash(Encoding.UTF8.GetBytes(body ?? "")));
+		}
+	}
+
+	private void Remember(string url, string body)
+	{
+		long size = (body ?? "").Length * 2L;
+		if (_memoryBytes + size > MemoryCapBytes)
+		{
+			_memory.Clear();
+			_memoryBytes = 0;
+		}
+		_memory[url] = body;
+		_memoryBytes += size;
 	}
 
 	private string CachePath(string url)
@@ -102,6 +148,7 @@ internal sealed class Fetcher
 	public async Task<string> GetAsync(string url, string providerId, CancellationToken ct, bool cache = true)
 	{
 		RequireHttps(url, providerId);
+		RequireProviderHost(url, providerId);
 		string body;
 		if (_memory.TryGetValue(url, out body))
 		{
@@ -112,11 +159,15 @@ internal sealed class Fetcher
 			string p = CachePath(url);
 			try
 			{
-				if (File.Exists(p) && (_c.Now() - File.GetLastWriteTimeUtc(p)).TotalDays <= _c.MaxAgeDays)
+				if (File.Exists(p) && File.Exists(p + ".sha256") && (_c.Now() - File.GetLastWriteTimeUtc(p)).TotalDays <= _c.MaxAgeDays)
 				{
 					body = File.ReadAllText(p, Encoding.UTF8);
-					_memory[url] = body;
-					return body;
+					// an answer is trusted only when it still has the checksum written with it (a file changed by someone else is ignored)
+					if (string.Equals(BodyHash(body), File.ReadAllText(p + ".sha256", Encoding.UTF8).Trim(), StringComparison.OrdinalIgnoreCase))
+					{
+						Remember(url, body);
+						return body;
+					}
 				}
 			}
 			catch (IOException)
@@ -162,13 +213,14 @@ internal sealed class Fetcher
 		{
 			throw new TerraException(AnyPlaceMessages.E1045(providerId, "HTTP " + (r == null ? "none" : r.Status.ToString(CultureInfo.InvariantCulture)) + " for " + url));
 		}
-		_memory[url] = r.Body;
+		Remember(url, r.Body);
 		if (cache && !string.IsNullOrEmpty(_c.CacheDir))
 		{
 			try
 			{
 				Directory.CreateDirectory(_c.CacheDir);
 				File.WriteAllText(CachePath(url), r.Body, new UTF8Encoding(false));
+				File.WriteAllText(CachePath(url) + ".sha256", BodyHash(r.Body), new UTF8Encoding(false));
 			}
 			catch (IOException)
 			{
