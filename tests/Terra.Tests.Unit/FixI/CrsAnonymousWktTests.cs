@@ -68,20 +68,15 @@ public sealed class CrsAnonymousWktTests
 		string grs80 = "SPHEROID[\"GRS 1980\",6378137,298.257222101]";
 		foreach (int lon0 in new[] { 15, -123, 141, -69 })
 		{
-			CrsIdentification id = CrsIdentify.FromWkt(Utm(lon0, lon0 < 0 && lon0 == -69, grs80));
+			string wkt = Utm(lon0, lon0 == -69, grs80);
+			CrsIdentification id = CrsIdentify.FromWkt(wkt);
 			Assert.NotNull(id);
-			if (id.Matched)
-			{
-				// matched only when every candidate is the same datum (so the name cannot be wrong)
-				var wanted = (ProjectedCrs)WktCrs.Build(WktReader.Parse(Utm(lon0, lon0 == -69, grs80)));
-				var candidates = CrsIdentify.ProjectedCandidates(wanted);
-				Assert.Contains(id.Crs, candidates);
-				Assert.Equal(1, candidates.Select(c => ((ProjectedCrs)CrsRegistry.Get(c)).Base.Datum.Name).Distinct().Count());
-			}
-			else
-			{
-				Assert.Contains("used as it is", id.Basis);
-			}
+			var wanted = (ProjectedCrs)WktCrs.Build(WktReader.Parse(wkt));
+			var candidates = CrsIdentify.ProjectedCandidates(wanted);
+			Assert.True(candidates.Count > 1, "the case needs several candidates: " + candidates.Count);
+			// the candidates are different datums (the zones of the national systems of the continent) and no entry is the generic system of this ellipsoid: nothing is chosen, the definition is used as it is
+			Assert.False(id.Matched, lon0 + ": " + id.Crs + " " + id.Basis);
+			Assert.Contains("used as it is", id.Basis);
 		}
 	}
 }

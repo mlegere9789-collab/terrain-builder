@@ -327,8 +327,8 @@ public static class CrsIdentify
 		// (b) one candidate is the generic WGS 84 system (EPSG:4326 as its geographic system: UTM zone n on WGS 84, EPSG:326xx / 327xx) and the definition names no datum: the ellipsoid and the projection are WGS 84's
 		//     and that system is the one that claims nothing more than that (a datum's country is never guessed);
 		// (c) otherwise the definition is kept as it is (the caller uses it as a custom system): the lowest code of some country's datum would carry a wrong label, area of use and source system
-		// the definition names a datum that every candidate also names (ESRI "D_RGF_1993" against the registry's "RGF93 v1" and "RGF93 v2b": successive realisations of one datum): any of them is a faithful name when
-		// they all give the same coordinates on the ground (every datum shift to WGS 84 is the identity); an anonymous datum ("Unknown") shares no word with any of them and does not take this road
+		// the definition names a datum that every candidate also names (an ESRI spelling against the registry's names of two realisations of one datum): any of them is a faithful name when they all give the
+		// same coordinates on the ground (every datum shift to WGS 84 is the identity); an anonymous datum ("Unknown") shares no word with any of them and does not take this road
 		HashSet<string> named = Tokens(nameText);
 		if (named.Count > 0 && hits.All(x => Tokens(GeographicText(x.Geog)).Overlaps(named)) && hits.All(x => CrsRegistry.TryGet("EPSG:" + x.Geog, out ICrs g) && g is GeographicCrs gc && gc.Datum.IsWgs84Compatible))
 		{
@@ -339,8 +339,10 @@ public static class CrsIdentify
 		{
 			return "EPSG:" + hits.OrderBy(x => Numeric(x.Code)).First().Code;
 		}
+		// the WGS 84 ellipsoid itself (not the GRS 80 one that merely agrees with it within 0.1 mm: that one belongs to many national datums, none of which is WGS 84)
+		bool wgs84Ellipsoid = wanted.Projection.Ellipsoid.IsSphere == false && Math.Abs(wanted.Projection.Ellipsoid.A - Ellipsoid.Wgs84.A) < 1E-3 && Math.Abs(wanted.Projection.Ellipsoid.InvF - Ellipsoid.Wgs84.InvF) < 5E-7;
 		List<(string Code, string Geog)> generic = hits.Where(x => x.Geog == "4326").ToList();
-		if (datumCode.Length == 0 && generic.Count == 1)
+		if (datumCode.Length == 0 && wgs84Ellipsoid && generic.Count == 1)
 		{
 			how = "by its projection, parameters and the WGS 84 ellipsoid (the definition names no datum, so the generic WGS 84 system is used)";
 			return "EPSG:" + generic[0].Code;
