@@ -16,7 +16,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1040-1049 | Terra.AnyPlace | A1 any place: 1040-1049 all used |
 | 1050-1059 | Terra.Env | M3 site data: 1050-1059 all used |
 | 1060-1079 | Terra.Plants | M5 plants: all twenty used (E1060-E1068, W1069-W1076, I1077-I1079) |
-| 1340-1359 | Terra.Plants | M5 plants, extension: reserved, none used yet (the first range had no spare code left) |
+| 1340-1359 | Terra.Plants | M5 plants, extension: E1340 (latitude not known) used, the rest reserved (the first range had no spare code left) |
 | 1080-1099 | Terra.Render | M6 render: 1080-1099 all used |
 | 1100-1109 | Terra.Sun | M2 sun and shadow: 1100-1109 all used |
 | 1110-1119 | Terra.Intent | M4 natural language: 1110-1119 used |
@@ -24,7 +24,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1150-1169 | Terra.Audit, Terra.Core, Terra.Render, Terra.Pipeline, Terra.IO, Terra.Cli, Terra.Flora, Terra.Plants | QC-3 fix round (fix agent F): see the last section |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
-| 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, 1405-1409 reserved |
+| 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, E1405 (latitude not known), I1406 and I1407 (leaf calendar of the tropics) used, 1408-1409 reserved |
 
 The ranges 1300-1339 and 1380-1409 are outside the numbers first planned (1040-1139): the modules were rebuilt in parallel and each took a free block so that the catalogs cannot collide when merged. The numbers 1140-1299 (except the old 1203, which no source uses any more), 1360-1379 and 1410 and above are free.
 
@@ -535,3 +535,7 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 | E1154 | block | The latitude or longitude is outside the Earth. | `RenderCommandLine` (--lat, --lon) |
 | E1155 | block | The outline of the area crosses or touches itself. | `AoiGeometry.Require` |
 | E1156 | block | The picture needs about {0} of memory but only about {1} can be used. | `RenderMemory.Check`, `RenderPipeline.CheckPlan` |
+| E1340 | block | The latitude of the site is not known (Plants; nothing is assumed) | `SiteLatitude.Require` |
+| E1405 | block | The latitude of the site is not known (Flora; trees, lawns and their seasons) | `Seasons.StateOn` callers: `TreeGenerator`, `BlockPlanner`, `Lawn`, `Planting` |
+| I1406 | info | A tree keeps its leaves all year near the equator: the cold-winter calendar does not apply (assumption) | `BlockPlanner` |
+| I1407 | info | A tree loses its leaves in the dry months of the rainfall given for a tropical site | `BlockPlanner` |

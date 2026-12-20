@@ -35,9 +35,13 @@ public sealed class BlockSettings
 
 	public DateTime Date = new DateTime(2024, 7, 15);
 
-	public double Latitude = 47.0;
+	/// <summary>NaN = not given (refused unless a state is forced: no place is assumed).</summary>
+	public double Latitude = double.NaN;
 
 	public LeafState StateOverride;
+
+	/// <summary>Monthly climate of the site (calendar months of the site); in the tropics its dry months decide when the trees lose their leaves. Null = none given.</summary>
+	public MonthlyClimate Climate;
 
 	public double CrownScale = 1.0;
 
@@ -82,6 +86,9 @@ public sealed class BlockPlan
 	public List<BlockDef> Blocks = new List<BlockDef>();
 
 	public List<InstancePlan> Instances = new List<InstancePlan>();
+
+	/// <summary>Information about the assumptions of the seasons (see <see cref="SeasonBasis"/>).</summary>
+	public List<Msg> Messages = new List<Msg>();
 }
 
 public static class BlockPlanner
@@ -118,6 +125,10 @@ public static class BlockPlanner
 		{
 			throw FloraErrors.Of(FloraMessages.TooManyInstances(reqs.Count, bs.MaxInstances));
 		}
+		if (bs.StateOverride == null && reqs.Count > 0 && (!FM.Finite(bs.Latitude) || Math.Abs(bs.Latitude) > 90.0))
+		{
+			throw FloraErrors.Of(FloraMessages.NoLatitude());
+		}
 		double ratio = BucketRatio(bs.HeightTolerancePercent);
 		int variants = FM.Clamp(bs.Variants, 1, 16);
 		BlockPlan plan = new BlockPlan();
@@ -137,8 +148,20 @@ public static class BlockPlanner
 			LeafState st;
 			if (!states.TryGetValue(sp.Id, out st))
 			{
-				st = bs.StateOverride ?? Seasons.StateOn(sp, bs.Date, bs.Latitude);
+				st = bs.StateOverride ?? Seasons.StateOn(sp, bs.Date, bs.Latitude, bs.Climate);
 				states[sp.Id] = st;
+				// a calendar that is not the temperate one is an assumption, and the person is told
+				if (bs.StateOverride == null && sp.Phen != Phenology.Evergreen)
+				{
+					if (st.Basis == SeasonBasis.TropicalAllYear)
+					{
+						plan.Messages.Add(FloraMessages.TropicsAllYear(sp, bs.Latitude));
+					}
+					else if (st.Basis == SeasonBasis.TropicalDrySeason)
+					{
+						plan.Messages.Add(FloraMessages.TropicsDrySeason(sp, bs.Latitude));
+					}
+				}
 			}
 			int bucket = BucketIndex(r.Height, ratio);
 			double nominal = NominalHeight(bucket, ratio);

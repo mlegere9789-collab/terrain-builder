@@ -170,7 +170,7 @@ public static class PlantSeasons
 		TreeSpecies tree = s.FloraId.Length > 0 ? SpeciesLibrary.Find(s.FloraId) : null;
 		if (tree != null)
 		{
-			LeafState ls = Seasons.StateOn(tree, date, c.Latitude);
+			LeafState ls = Seasons.StateOn(tree, date, c.Latitude, c.Monthly);
 			st.Density = ls.Density;
 			st.LeafColour = ls.LeafColour;
 			st.Phase = ls.Phase;

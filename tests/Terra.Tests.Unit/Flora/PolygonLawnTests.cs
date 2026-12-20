@@ -222,7 +222,7 @@ public class LawnBuilderTests
 {
 	private static LawnSpec Base(List<Vec2> outline = null)
 	{
-		LawnSpec s = new LawnSpec();
+		LawnSpec s = new LawnSpec { Latitude = 47 };
 		s.Outer = outline ?? Shapes.Square(20);
 		s.Mix = new LawnMix().Add("lolium-perenne", 60).Add("festuca-rubra", 40);
 		s.Latitude = 48;

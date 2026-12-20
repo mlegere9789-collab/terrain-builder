@@ -18,7 +18,8 @@ public sealed class LawnSpec
 
 	public DateTime Date = new DateTime(2024, 6, 15);
 
-	public double Latitude = 47.0;
+	/// <summary>NaN = not given (refused unless the zone or the climate is given: no place is assumed).</summary>
+	public double Latitude = double.NaN;
 
 	/// <summary>Climate zone used for presets and warnings (empty = from latitude).</summary>
 	public string Zone = "";
@@ -177,7 +178,11 @@ public static class LawnBuilder
 		{
 			throw FloraErrors.Of(FloraMessages.BadSetting("Lawn.MaxEdge", s.MaxEdge, 0.05, 1000));
 		}
-		string zone = string.IsNullOrEmpty(s.Zone) ? Koppen.FromLatitude(s.Latitude) : s.Zone;
+		if (s.Climate == null && string.IsNullOrEmpty(s.Zone) && (!FM.Finite(s.Latitude) || Math.Abs(s.Latitude) > 90.0))
+		{
+			throw FloraErrors.Of(FloraMessages.NoLatitude());
+		}
+		string zone = string.IsNullOrEmpty(s.Zone) ? (s.Climate != null && !string.IsNullOrEmpty(s.Climate.Zone) ? s.Climate.Zone : Koppen.FromLatitude(s.Latitude)) : s.Zone;
 		MonthlyClimate climate = s.Climate ?? ClimatePresets.ForZone(zone, s.Latitude);
 		string cw = climate.Validate();
 		if (cw != null)

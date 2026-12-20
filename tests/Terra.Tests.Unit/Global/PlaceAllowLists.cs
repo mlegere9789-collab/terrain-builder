@@ -31,7 +31,7 @@ internal static class PlaceAllowLists
 		// Synthetic test data generators, benchmarks and self-tests: the coordinate system of the generated tiles is arbitrary
 		["src/Terra.Cli/Cli.cs"] = new[] { "EPSG:2154", "IGN" },
 		["src/Terra.Cli/CrsCli.cs"] = new[] { "IGN", "RGF93" },
-		["src/Terra.Cli/GeoCli.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
+		["src/Terra.Cli/GeoCli.cs"] = new[] { "EPSG:2154", "Lambert" },
 		["src/Terra.Cli/PointsCli.cs"] = new[] { "Etalab", "IGN" },
 		["src/Terra.Pipeline/Terra.Pipeline/ExportService.cs"] = new[] { "EPSG:2154" },
 		["src/Terra.Pipeline/Terra.Pipeline/FuzzTargets.cs"] = new[] { "EPSG:2154" },

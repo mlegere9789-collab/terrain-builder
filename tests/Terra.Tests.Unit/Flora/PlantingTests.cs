@@ -29,7 +29,7 @@ public class BlockPlannerTests
 	[Fact]
 	public void Thousand_trees_share_a_small_number_of_blocks()
 	{
-		BlockSettings bs = new BlockSettings();
+		BlockSettings bs = new BlockSettings { Latitude = 47 };
 		BlockPlan plan = BlockPlanner.Plan(Requests(1000), bs);
 		Assert.Equal(1000, plan.Instances.Count);
 		double ratio = BlockPlanner.BucketRatio(bs.HeightTolerancePercent);
@@ -46,7 +46,7 @@ public class BlockPlannerTests
 	[InlineData(25.0)]
 	public void Instance_scale_stays_within_the_tolerance(double tol)
 	{
-		BlockSettings bs = new BlockSettings { HeightTolerancePercent = tol };
+		BlockSettings bs = new BlockSettings { Latitude = 47, HeightTolerancePercent = tol };
 		BlockPlan plan = BlockPlanner.Plan(Requests(600, 7), bs);
 		double max = 1.0 + tol / 100.0;
 		foreach (InstancePlan i in plan.Instances)
@@ -61,8 +61,8 @@ public class BlockPlannerTests
 	public void Lower_tolerance_makes_more_blocks()
 	{
 		List<PlantRequest> r = Requests(500, 3);
-		int loose = BlockPlanner.Plan(r, new BlockSettings { HeightTolerancePercent = 20 }).Blocks.Count;
-		int tight = BlockPlanner.Plan(r, new BlockSettings { HeightTolerancePercent = 2 }).Blocks.Count;
+		int loose = BlockPlanner.Plan(r, new BlockSettings { Latitude = 47, HeightTolerancePercent = 20 }).Blocks.Count;
+		int tight = BlockPlanner.Plan(r, new BlockSettings { Latitude = 47, HeightTolerancePercent = 2 }).Blocks.Count;
 		Assert.True(tight > loose);
 	}
 
@@ -70,8 +70,8 @@ public class BlockPlannerTests
 	public void More_variants_make_more_blocks_but_at_most_the_variant_count_per_class()
 	{
 		List<PlantRequest> r = Requests(800, 5, new string[] { "quercus-robur" });
-		BlockPlan one = BlockPlanner.Plan(r, new BlockSettings { Variants = 1 });
-		BlockPlan eight = BlockPlanner.Plan(r, new BlockSettings { Variants = 8 });
+		BlockPlan one = BlockPlanner.Plan(r, new BlockSettings { Latitude = 47, Variants = 1 });
+		BlockPlan eight = BlockPlanner.Plan(r, new BlockSettings { Latitude = 47, Variants = 8 });
 		Assert.True(eight.Blocks.Count > one.Blocks.Count);
 		Assert.True(eight.Blocks.Count <= 8 * one.Blocks.Count);
 	}
@@ -80,8 +80,8 @@ public class BlockPlannerTests
 	public void Planning_is_deterministic_and_names_are_stable()
 	{
 		List<PlantRequest> r = Requests(100, 9);
-		BlockPlan a = BlockPlanner.Plan(r, new BlockSettings());
-		BlockPlan b = BlockPlanner.Plan(r, new BlockSettings());
+		BlockPlan a = BlockPlanner.Plan(r, new BlockSettings { Latitude = 47 });
+		BlockPlan b = BlockPlanner.Plan(r, new BlockSettings { Latitude = 47 });
 		Assert.Equal(a.Blocks.Select((BlockDef x) => x.Name), b.Blocks.Select((BlockDef x) => x.Name));
 		Assert.Equal(a.Instances.Select((InstancePlan x) => x.BlockName), b.Instances.Select((InstancePlan x) => x.BlockName));
 		Assert.All(a.Blocks, (BlockDef d) => Assert.StartsWith(BlockPlanner.Prefix, d.Name));
@@ -102,7 +102,7 @@ public class BlockPlannerTests
 	[Fact]
 	public void Block_spec_generates_a_tree_of_the_nominal_height()
 	{
-		BlockPlan plan = BlockPlanner.Plan(Requests(5, 4), new BlockSettings { Lod = TreeLod.Low });
+		BlockPlan plan = BlockPlanner.Plan(Requests(5, 4), new BlockSettings { Latitude = 47, Lod = TreeLod.Low });
 		foreach (BlockDef d in plan.Blocks)
 		{
 			TreeResult t = TreeGenerator.Generate(d.Spec);
@@ -114,14 +114,14 @@ public class BlockPlannerTests
 	public void Errors_for_unknown_species_bad_heights_and_too_many_trees()
 	{
 		PlantRequest bad = new PlantRequest { SpeciesId = "nothing", Height = 5 };
-		Assert.Equal("E1380", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { bad }, new BlockSettings())).Msg.Code);
+		Assert.Equal("E1380", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { bad }, new BlockSettings { Latitude = 47 })).Msg.Code);
 		PlantRequest tiny = new PlantRequest { SpeciesId = "quercus-robur", Height = 0.1 };
-		Assert.Equal("E1381", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { tiny }, new BlockSettings())).Msg.Code);
+		Assert.Equal("E1381", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { tiny }, new BlockSettings { Latitude = 47 })).Msg.Code);
 		PlantRequest huge = new PlantRequest { SpeciesId = "quercus-robur", Height = 500 };
-		Assert.Equal("E1381", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { huge }, new BlockSettings())).Msg.Code);
+		Assert.Equal("E1381", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { huge }, new BlockSettings { Latitude = 47 })).Msg.Code);
 		PlantRequest nan = new PlantRequest { SpeciesId = "quercus-robur", Height = double.NaN };
-		Assert.Equal("E1381", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { nan }, new BlockSettings())).Msg.Code);
-		Assert.Equal("E1384", Assert.Throws<TerraException>(() => BlockPlanner.Plan(Requests(50), new BlockSettings { MaxInstances = 10 })).Msg.Code);
+		Assert.Equal("E1381", Assert.Throws<TerraException>(() => BlockPlanner.Plan(new[] { nan }, new BlockSettings { Latitude = 47 })).Msg.Code);
+		Assert.Equal("E1384", Assert.Throws<TerraException>(() => BlockPlanner.Plan(Requests(50), new BlockSettings { Latitude = 47, MaxInstances = 10 })).Msg.Code);
 	}
 
 	[Fact]
@@ -141,7 +141,7 @@ public class BlockPlannerTests
 	public void Overriding_the_state_applies_to_every_species()
 	{
 		LeafState st = new LeafState { Density = 0.5, LeafColour = new Rgb(1, 2, 3) };
-		BlockPlan p = BlockPlanner.Plan(Requests(20), new BlockSettings { StateOverride = st });
+		BlockPlan p = BlockPlanner.Plan(Requests(20), new BlockSettings { Latitude = 47, StateOverride = st });
 		Assert.All(p.Blocks, (BlockDef d) => Assert.Same(st, d.Spec.StateOverride));
 	}
 }
@@ -344,7 +344,7 @@ public class ScalingTests
 	[Fact]
 	public void A_lawn_at_projected_coordinates_keeps_its_area()
 	{
-		LawnSpec s = new LawnSpec();
+		LawnSpec s = new LawnSpec { Latitude = 47 };
 		s.Outer = Shapes.LShape().Select((Vec2 v) => new Vec2(v.X + 1059200, v.Y + 6305700)).ToList();
 		s.Mix = LawnMix.Single("lolium-perenne");
 		s.MaxEdge = 2;
@@ -360,7 +360,7 @@ public class ScalingTests
 	{
 		List<Vec2> p = Shapes.Square(10);
 		p.Add(p[0]);
-		LawnSpec s = new LawnSpec { Outer = p, Mix = LawnMix.Single("lolium-perenne"), MaxEdge = 3, StripeStrength = 0 };
+		LawnSpec s = new LawnSpec { Latitude = 47, Outer = p, Mix = LawnMix.Single("lolium-perenne"), MaxEdge = 3, StripeStrength = 0 };
 		Assert.Equal(100.0, LawnBuilder.Build(s).Area, 9);
 		List<Vec2> q = Shapes.Square(10);
 		q.Add(q[0]);

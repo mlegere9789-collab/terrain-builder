@@ -4817,5 +4817,21 @@
  "render.cli.memory": "Memory needed: about {0}.",
  "cli.height.scope": "Height system: {0}. The only height grids that ship with the program are the French ones (RAF20 for IGN69, EPSG:5720; RAC23 for IGN78, EPSG:5721); for any other place give --model EPSG:n (a registered system) or --grid file.",
  "cli.height.scope.given": "Height system: {0}, from {1}.",
- "cli.datumnotes.scope": "These notes are for the French example (IGN69 heights, Lambert-93, the RAF20 grid), the only national system whose notes are written out in full; for the place you work in give --horizontal EPSG:n and --vertical EPSG:n."
+ "cli.datumnotes.scope": "These notes are for the French example (IGN69 heights, Lambert-93, the RAF20 grid), the only national system whose notes are written out in full; for the place you work in give --horizontal EPSG:n and --vertical EPSG:n.",
+ "msg.E1405.en": "The latitude of the site is not known.",
+ "msg.E1405.fixen": "Type the latitude of the site: the seasons, the leaves and the climate zone depend on it, and no place is assumed.",
+ "msg.E1405.text": "The latitude of the site is not known.",
+ "msg.E1405.fix": "Type the latitude of the site: the seasons, the leaves and the climate zone depend on it, and no place is assumed.",
+ "msg.I1406.en": "{0} keeps its leaves all year at latitude {1}: near the equator the cold-winter leaf-off calendar of the temperate zones does not apply.",
+ "msg.I1406.fixen": "Give the monthly rainfall of the site and the leaves will fall in its dry months instead.",
+ "msg.I1406.text": "{0} keeps its leaves all year at latitude {1}: near the equator the cold-winter leaf-off calendar of the temperate zones does not apply.",
+ "msg.I1406.fix": "Give the monthly rainfall of the site and the leaves will fall in its dry months instead.",
+ "msg.I1407.en": "{0} loses its leaves in the dry months of the rainfall given for the site (latitude {1}).",
+ "msg.I1407.fixen": "Without monthly rainfall the tree would stay in leaf all year; with it the dry months decide.",
+ "msg.I1407.text": "{0} loses its leaves in the dry months of the rainfall given for the site (latitude {1}).",
+ "msg.I1407.fix": "Without monthly rainfall the tree would stay in leaf all year; with it the dry months decide.",
+ "msg.E1340.en": "The latitude of the site is not known.",
+ "msg.E1340.fixen": "Give the latitude of the site, or name its climate class: no place is assumed.",
+ "msg.E1340.text": "The latitude of the site is not known.",
+ "msg.E1340.fix": "Give the latitude of the site, or name its climate class: no place is assumed."
 }

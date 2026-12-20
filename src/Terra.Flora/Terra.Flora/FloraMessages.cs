@@ -49,7 +49,10 @@ public static class FloraMessages
 		T("I1400", Severity.Info, "{0} trees were not placed because they would overlap an earlier tree.", "Lower the tree count or the minimum spacing if you want all of them.", "{0} arbres n'ont pas été placés car ils auraient chevauché un arbre déjà placé.", "Réduisez le nombre d'arbres ou l'espacement minimal si vous les voulez tous."),
 		T("I1401", Severity.Info, "Lawn of {0} m2 built with {1} triangles; seed needed: {2}.", "The lawn follows the terrain; change it any time with TerrainFloraEdit.", "Pelouse de {0} m2 construite avec {1} triangles ; semences nécessaires : {2}.", "La pelouse suit le terrain ; modifiez-la à tout moment avec TerrainFloraEdit."),
 		T("I1402", Severity.Info, "{0} tree(s) updated.", "Only the objects you changed were rebuilt.", "{0} arbre(s) mis à jour.", "Seuls les objets que vous avez modifiés ont été reconstruits."),
-		T("I1403", Severity.Info, "Lawn updated: {0}.", "The mesh was rebuilt on the current terrain.", "Pelouse mise à jour : {0}.", "Le maillage a été reconstruit sur le terrain actuel.")
+		T("I1403", Severity.Info, "Lawn updated: {0}.", "The mesh was rebuilt on the current terrain.", "Pelouse mise à jour : {0}.", "Le maillage a été reconstruit sur le terrain actuel."),
+		T("E1405", Severity.Block, "The latitude of the site is not known.", "Type the latitude of the site: the seasons, the leaves and the climate zone depend on it, and no place is assumed.", "La latitude du site n'est pas connue.", "Saisissez la latitude du site : les saisons, le feuillage et la zone climatique en dépendent, et aucun lieu n'est supposé."),
+		T("I1406", Severity.Info, "{0} keeps its leaves all year at latitude {1}: near the equator the cold-winter leaf-off calendar of the temperate zones does not apply.", "Give the monthly rainfall of the site and the leaves will fall in its dry months instead.", "{0} garde ses feuilles toute l'année à la latitude {1} : près de l'équateur, le calendrier de chute des feuilles des zones tempérées ne s'applique pas.", "Donnez les pluies mensuelles du site et les feuilles tomberont plutôt pendant ses mois secs."),
+		T("I1407", Severity.Info, "{0} loses its leaves in the dry months of the rainfall given for the site (latitude {1}).", "Without monthly rainfall the tree would stay in leaf all year; with it the dry months decide.", "{0} perd ses feuilles pendant les mois secs des pluies données pour le site (latitude {1}).", "Sans pluies mensuelles l'arbre garderait ses feuilles toute l'année ; avec elles, ce sont les mois secs qui décident.")
 	};
 
 	private static Template T(string code, Severity sev, string en, string fixEn, string fr, string fixFr)
@@ -209,6 +212,21 @@ public static class FloraMessages
 	public static Msg LawnUpdated(string what)
 	{
 		return Make("I1403", "", what);
+	}
+
+	public static Msg NoLatitude()
+	{
+		return Make("E1405", "");
+	}
+
+	public static Msg TropicsAllYear(TreeSpecies s, double latitude)
+	{
+		return Make("I1406", "", s.NameEn, N(latitude, 2));
+	}
+
+	public static Msg TropicsDrySeason(TreeSpecies s, double latitude)
+	{
+		return Make("I1407", "", s.NameEn, N(latitude, 2));
 	}
 
 	/// <summary>The catalogue entries (key, English value, French value) for both language files.</summary>
