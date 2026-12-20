@@ -256,10 +256,16 @@ public static class PathTracer
 		}
 		Camera cam = MakeCamera(scene.Camera, s.Width, s.Height);
 		int w = s.Width, h = s.Height;
+		if ((long)w * h * 3 > 2147000000L)
+		{
+			throw new ArgumentOutOfRangeException("s", "The picture is too large for one image buffer.");
+		}
 		float[] rad = new float[w * h * 3];
-		float[] alb = new float[w * h * 3];
-		float[] nrm = new float[w * h * 3];
-		float[] dep = new float[w * h];
+		// the guide images are only needed by the denoiser: without it they are not allocated (28 bytes per pixel saved)
+		bool guides = s.Denoise && s.DenoiseStrength > 0.0;
+		float[] alb = guides ? new float[w * h * 3] : null;
+		float[] nrm = guides ? new float[w * h * 3] : null;
+		float[] dep = guides ? new float[w * h] : null;
 		double exposure = s.AutoExposure ? Tone.AutoExposure(sky, s.ExposureEv + scene.ExposureEv) : s.ExposureScale * Math.Pow(2.0, s.ExposureEv + scene.ExposureEv);
 		int tile = Math.Max(4, Math.Min(256, s.TileSize));
 		int tx = (w + tile - 1) / tile, ty = (h + tile - 1) / tile;
@@ -312,7 +318,10 @@ public static class PathTracer
 					rad[3 * px] = (float)(sr * inv);
 					rad[3 * px + 1] = (float)(sg * inv);
 					rad[3 * px + 2] = (float)(sb * inv);
-					if (dn > 0)
+					if (!guides)
+					{
+					}
+					else if (dn > 0)
 					{
 						alb[3 * px] = (float)(ar / dn);
 						alb[3 * px + 1] = (float)(ag / dn);

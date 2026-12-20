@@ -57,6 +57,45 @@ public sealed class WarpedSource : IElevationSource, IDisposable
 		return UtmZones.EpsgFor(Math.Max(-90.0, Math.Min(90.0, lat)), lon);
 	}
 
+	/// <summary>
+	/// The one grid system for all the geographic grids of a job: the zone of the middle of all of them together (the middle of longitudes is taken on the circle, so tiles on both
+	/// sides of the antimeridian meet in one zone). Named by the user: that one. When no grid is geographic: the system of the first grid.
+	/// </summary>
+	public static string ChooseCommonTarget(System.Collections.Generic.IEnumerable<GridInfo> grids, string requested)
+	{
+		if (!string.IsNullOrWhiteSpace(requested))
+		{
+			return requested.Trim();
+		}
+		double sx = 0.0, sy = 0.0, sl = 0.0;
+		int n = 0;
+		string first = "";
+		foreach (GridInfo g in grids)
+		{
+			if (first.Length == 0)
+			{
+				first = g.Horizontal;
+			}
+			if (!IsGeographic(g.Horizontal))
+			{
+				continue;
+			}
+			double lon = g.X0 + g.Dx * (double)(g.Cols - 1) / 2.0;
+			double lat = g.Y0 + g.Dy * (double)(g.Rows - 1) / 2.0;
+			// the middle of each tile counts once
+			sx += Math.Cos(lon * Math.PI / 180.0);
+			sy += Math.Sin(lon * Math.PI / 180.0);
+			sl += lat;
+			n++;
+		}
+		if (n == 0)
+		{
+			return first;
+		}
+		double lonMid = (Math.Abs(sx) < 1E-12 && Math.Abs(sy) < 1E-12) ? 0.0 : Math.Atan2(sy, sx) * 180.0 / Math.PI;
+		return UtmZones.EpsgFor(Math.Max(-90.0, Math.Min(90.0, sl / n)), lonMid);
+	}
+
 	public static double ChooseStep(GridInfo g, string target)
 	{
 		if (!IsGeographic(g.Horizontal) && string.Equals(g.Horizontal, target, StringComparison.Ordinal))

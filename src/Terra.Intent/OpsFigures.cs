@@ -464,7 +464,6 @@ public sealed class FigureAddPersonOp : IntentOperation
 		}
 		// many people with nothing individual to say are a crowd
 		OpHelp.CountBefore(c, noun, out int count, out Quantity cq);
-		PersonSlots ps0 = null;
 		double score = add ? 0.9 : 0.55;
 		int verb = OpHelp.IndexOfAny(c, Lex.VerbAdd);
 		if (verb >= 0)

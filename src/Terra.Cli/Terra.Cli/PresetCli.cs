@@ -76,7 +76,7 @@ public static class PresetCli
 			return 0;
 		}
 		}
-		Console.Error.WriteLine("usage: terra preset export <job> <file.terrapreset> | import <file.terrapreset> <job> | show <file.terrapreset>");
-		return 1;
+		Console.Error.WriteLine(CliHelp.UsagePrefix + "terra preset export <job> <file.terrapreset> | import <file.terrapreset> <job> | show <file.terrapreset>");
+		return 2;
 	}
 }

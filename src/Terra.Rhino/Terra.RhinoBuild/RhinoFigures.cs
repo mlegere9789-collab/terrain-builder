@@ -103,7 +103,7 @@ public static class RhinoFigures
 	/// <summary>Creates (or reuses, when a block of that name exists) the block definition of a figure. Returns its index.</summary>
 	public static int EnsureBlock(RhinoDoc doc, string blockName, FigureMesh fm, string description, bool texture, string textureFolder)
 	{
-		InstanceDefinition existing = doc.InstanceDefinitions.Find(blockName, true);
+		InstanceDefinition existing = doc.InstanceDefinitions.Find(blockName);
 		if (existing != null)
 		{
 			return existing.Index;

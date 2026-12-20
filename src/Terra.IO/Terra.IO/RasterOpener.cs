@@ -15,11 +15,15 @@ public static class RasterOpener
 		return false;
 	}
 
-	public static RasterOpened Open(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options = null)
+	/// <summary>
+	/// Opens an elevation raster. <paramref name="commonTarget"/> is the one map system a job chose for all its geographic grids (see <see cref="WarpedSource.ChooseCommonTarget"/>);
+	/// <paramref name="probeOnly"/> returns the grid as the file has it, without re-gridding (the caller disposes it).
+	/// </summary>
+	public static RasterOpened Open(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options = null, string commonTarget = "", bool probeOnly = false)
 	{
 		try
 		{
-			return OpenCore(path, kind, jobCrs, jobVertical, options);
+			return OpenCore(path, kind, jobCrs, jobVertical, options, commonTarget, probeOnly);
 		}
 		catch (Exception ex) when (!ReaderGuard.IsPassThrough(ex))
 		{
@@ -27,7 +31,7 @@ public static class RasterOpener
 		}
 	}
 
-	private static RasterOpened OpenCore(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options)
+	private static RasterOpened OpenCore(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options, string commonTarget, bool probeOnly)
 	{
 		if (options == null)
 		{
@@ -110,6 +114,10 @@ public static class RasterOpener
 		}
 		string horizontal = elevationSource.Info.Horizontal;
 		string regrid = null;
+		if (probeOnly)
+		{
+			return new RasterOpened(elevationSource, format, crsAssumed, crsBasis, null, horizontal);
+		}
 		try
 		{
 			GridInfo info = elevationSource.Info;
@@ -117,7 +125,7 @@ public static class RasterOpener
 			bool flag = Math.Abs(Math.Abs(info.Dx) - Math.Abs(info.Dy)) > 1E-09 * Math.Abs(info.Dx);
 			if (num || flag)
 			{
-				string text = WarpedSource.ChooseTarget(info, options.RegridCrs);
+				string text = (num && !string.IsNullOrWhiteSpace(commonTarget) && string.IsNullOrWhiteSpace(options.RegridCrs)) ? commonTarget : WarpedSource.ChooseTarget(info, options.RegridCrs);
 				double step = ((options.RegridStep > 0.0) ? options.RegridStep : WarpedSource.ChooseStep(info, text));
 				regrid = ((WarpedSource)(elevationSource = new WarpedSource(elevationSource, text, step))).Description;
 			}

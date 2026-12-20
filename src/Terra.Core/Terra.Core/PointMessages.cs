@@ -46,6 +46,35 @@ public static class PointMessages
 
 	public static string ClassName(int c)
 	{
+		if (Localization.French)
+		{
+			return c switch
+			{
+				0 => "jamais classé", 
+				1 => "non classé", 
+				2 => "sol", 
+				3 => "végétation basse (0-50 cm)", 
+				4 => "végétation moyenne (50 cm-1,5 m)", 
+				5 => "végétation haute (au-dessus de 1,5 m)", 
+				6 => "bâtiment", 
+				7 => "point bas (bruit)", 
+				8 => "point clé du modèle", 
+				9 => "eau", 
+				10 => "voie ferrée", 
+				11 => "chaussée", 
+				12 => "recouvrement", 
+				13 => "câble de garde", 
+				14 => "câble conducteur", 
+				15 => "pylône", 
+				16 => "connecteur de structure de câble", 
+				17 => "tablier de pont", 
+				18 => "bruit haut", 
+				64 => "élément permanent hors sol", 
+				66 => "points virtuels", 
+				67 => "structures diverses", 
+				_ => "classe " + c, 
+			};
+		}
 		return c switch
 		{
 			0 => "never classified", 

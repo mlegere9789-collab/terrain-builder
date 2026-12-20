@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using Terra.Core;
+using Terra.Geodesy;
 
 namespace Terra.IO;
 
@@ -498,37 +499,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		(int, long, byte[]) value2;
 		string text = (tags.TryGetValue(34737, out value2) ? Encoding.ASCII.GetString(value2.Item3).TrimEnd('\0') : "");
 		double[] array11 = Doubles(34736);
-		Dictionary<int, double> dictionary = new Dictionary<int, double>();
-		int num37 = 0;
-		int num38 = 0;
-		if (array10.Length >= 4)
-		{
-			long num39 = array10[3];
-			for (int n = 0; n < num39 && 4 + 4 * n + 3 < array10.Length; n++)
-			{
-				int num40 = (int)array10[4 + 4 * n];
-				int num41 = (int)array10[5 + 4 * n];
-				long num42 = array10[7 + 4 * n];
-				if (num41 == 34736 && num42 >= 0 && num42 < array11.Length)
-				{
-					dictionary[num40] = array11[num42];
-				}
-				else if (num41 == 0)
-				{
-					switch (num40)
-					{
-					case 3075:
-						num37 = (int)num42;
-						break;
-					case 3076:
-						num38 = (int)num42;
-						break;
-					}
-				}
-			}
-		}
-		bool flag8 = num37 == 8 && dictionary.ContainsKey(3078) && dictionary.ContainsKey(3079) && dictionary.ContainsKey(3084) && dictionary.ContainsKey(3085) && dictionary.ContainsKey(3086) && dictionary.ContainsKey(3087);
-		bool flag9 = flag8 && ((Near(dictionary[3078], 49.0) && Near(dictionary[3079], 44.0)) || (Near(dictionary[3078], 44.0) && Near(dictionary[3079], 49.0))) && Near(dictionary[3084], 3.0) && Near(dictionary[3085], 46.5) && Near(dictionary[3086], 700000.0) && Near(dictionary[3087], 6600000.0) && (num38 == 9001 || num38 == 0);
+		GeoKeyDirectory geoKeys = GeoKeyDirectory.Parse(array10, array11, text);
 		string text2 = "";
 		string text3 = "";
 		Match match = Regex.Match(text, "EPSG\\s*:\\s*(\\d{4,5})", RegexOptions.CultureInvariant);
@@ -541,22 +512,33 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		{
 			text2 = "EPSG:" + match.Groups[1].Value;
 			text3 = "GeoTIFF citation '" + match.Value + "' (the numeric projected-CS key is user-defined, 32767)";
-			if (text2 == "EPSG:2154")
+			if (GeoKeyCrs.IsUserDefinedProjected(geoKeys))
 			{
-				if (flag8 && !flag9)
+				// the citation names a registry system AND the file stores the projection parameters: the two must say the same thing
+				CrsIdentification stored = GeoKeyCrs.Identify(geoKeys, text, out string storedWhy);
+				if (stored == null)
 				{
-					throw new TerraException(Messages.E201(fs.Name + ": the citation says EPSG:2154 but the stored projection parameters are not Lambert-93"));
+					text3 += "; the stored projection parameters could not be checked (" + storedWhy + ")";
 				}
-				if (flag9)
+				else if (GeoKeyCrs.StoredDefinitionIs(geoKeys, text2, text))
 				{
-					text3 += "; confirmed by the stored Lambert-93 projection parameters";
+					text3 += "; confirmed by the stored projection parameters";
+				}
+				else
+				{
+					throw new TerraException(Messages.E201(fs.Name + ": the citation says " + text2 + " but the stored projection parameters define another coordinate system (" + stored.Basis + ")"));
 				}
 			}
 		}
-		else if (flag9)
+		else if (GeoKeyCrs.IsUserDefinedProjected(geoKeys))
 		{
-			text2 = "EPSG:2154";
-			text3 = "derived from the stored projection parameters (Lambert conformal conic, parallels 44 and 49, origin 46.5 N 3 E, 700000 / 6600000)";
+			CrsIdentification stored = GeoKeyCrs.Identify(geoKeys, text, out string storedWhy);
+			if (stored == null)
+			{
+				throw new TerraException(Messages.E201(fs.Name + ": the coordinate system is given as user-defined GeoKeys that this program cannot build (" + storedWhy + ")"));
+			}
+			text2 = stored.Crs;
+			text3 = "derived from the stored projection parameters (" + stored.Basis + ")";
 		}
 		float? num43 = null;
 		if (tags.TryGetValue(42113, out (int, long, byte[]) value3) && float.TryParse(Encoding.ASCII.GetString(value3.Item3).TrimEnd('\0').Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var result))
@@ -780,10 +762,6 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		double F64(ReadOnlySpan<byte> b)
 		{
 			return BitConverter.Int64BitsToDouble((long)U64(b));
-		}
-		static bool Near(double a, double b)
-		{
-			return Math.Abs(a - b) < 1E-09;
 		}
 		long Scalar(int tag, long dflt)
 		{
@@ -1283,6 +1261,15 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 	}
 
 	public void Read(GridWindow w, Span<float> dest)
+	{
+		ReadRaw(w, dest);
+		if (dest.Length >= w.Count)
+		{
+			ElevationSanity.Clean(dest.Slice(0, (int)w.Count), Info.NoData);
+		}
+	}
+
+	private void ReadRaw(GridWindow w, Span<float> dest)
 	{
 		try
 		{

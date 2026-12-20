@@ -12,6 +12,7 @@ public sealed class TextureOptions
 
 	public bool ImageryOffline { get; set; }
 
+	[JobPath]
 	public string ImageryCacheDir { get; set; } = "";
 
 

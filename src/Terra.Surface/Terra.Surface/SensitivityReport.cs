@@ -9,7 +9,7 @@ public sealed record SensitivityReport(long Cells, double Median, double P99, do
 
 	public override string ToString()
 	{
-		return FormattableString.Invariant($"diagonal sensitivity over {Cells:N0} cells: median {Median * 100.0:F2} cm, 99th percentile {P99 * 100.0:F2} cm, maximum {Max:F3} m; {FractionOver1cm:P1} of cells differ by more than 1 cm, {FractionOver10cm:P1} by more than 10 cm");
+		return Terra.Core.Localization.French ? FormattableString.Invariant($"sur {Cells:N0} cellules : médiane {Median * 100.0:F2} cm, 99e centile {P99 * 100.0:F2} cm, maximum {Max:F3} m ; {FractionOver1cm:P1} des cellules diffèrent de plus de 1 cm, {FractionOver10cm:P1} de plus de 10 cm") : FormattableString.Invariant($"diagonal sensitivity over {Cells:N0} cells: median {Median * 100.0:F2} cm, 99th percentile {P99 * 100.0:F2} cm, maximum {Max:F3} m; {FractionOver1cm:P1} of cells differ by more than 1 cm, {FractionOver10cm:P1} by more than 10 cm");
 	}
 
 	public DiagonalSensitivity ToSummary()

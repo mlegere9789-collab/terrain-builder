@@ -189,7 +189,6 @@ public static class SkyBaker
 		public double OvercastZenith;
 		public double SunE;
 		public double SunR, SunG, SunB;
-		public double GroundKcd;
 		public double SunVisible;
 		public uint Seed;
 		public double CloudAtSun;

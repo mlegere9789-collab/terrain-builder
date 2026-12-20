@@ -70,13 +70,26 @@ public static class Hardiness
 	}
 }
 
+/// <summary>The latitude of a site that has no climate class of its own: a number between -90 and 90, else the E1340 refusal (no place is assumed).</summary>
+internal static class SiteLatitude
+{
+	public static double Require(double latitude)
+	{
+		if (!FM.Finite(latitude) || Math.Abs(latitude) > 90.0)
+		{
+			throw PlantsErrors.Of(PlantsMessages.NoLatitude());
+		}
+		return latitude;
+	}
+}
+
 /// <summary>Koppen presets for the climate classes the flora presets do not cover, derived from the nearest preset by shifting temperatures or rainfall. Approximate by construction.</summary>
 public static class KoppenPresets
 {
 	/// <summary>Monthly normals for any of the 30 Koppen classes at a latitude (the southern hemisphere has its seasons shifted by half a year).</summary>
 	public static MonthlyClimate For(string zone, double latitude)
 	{
-		string z = Koppen.IsValid(zone) ? zone : Flora.Koppen.FromLatitude(FM.Finite(latitude) ? latitude : 45.0);
+		string z = Koppen.IsValid(zone) ? zone : Flora.Koppen.FromLatitude(SiteLatitude.Require(latitude));
 		// the polar and very cold classes are written here: the flora presets are too mild in winter for hardiness work
 		switch (z)
 		{
@@ -202,7 +215,7 @@ public sealed class KoppenPresetClimate : ISiteClimate
 	{
 		Latitude = latitude;
 		Longitude = longitude;
-		Koppen = Flora.Koppen.IsValid(koppen) ? koppen : Flora.Koppen.FromLatitude(FM.Finite(latitude) ? latitude : 45.0);
+		Koppen = Flora.Koppen.IsValid(koppen) ? koppen : Flora.Koppen.FromLatitude(SiteLatitude.Require(latitude));
 		GuessedZone = !Flora.Koppen.IsValid(koppen);
 		Monthly = KoppenPresets.For(Koppen, latitude);
 		ExtremeMinC = KoppenPresets.ExtremeMinEstimate(Monthly, Koppen);
@@ -237,7 +250,7 @@ public sealed class ExplicitZoneClimate : ISiteClimate
 		}
 		Latitude = latitude;
 		Longitude = longitude;
-		Koppen = Flora.Koppen.IsValid(koppen) ? koppen : Flora.Koppen.FromLatitude(FM.Finite(latitude) ? latitude : 45.0);
+		Koppen = Flora.Koppen.IsValid(koppen) ? koppen : Flora.Koppen.FromLatitude(SiteLatitude.Require(latitude));
 		Monthly = KoppenPresets.For(Koppen, latitude);
 		ExtremeMinC = Hardiness.MidC(hardinessZone);
 	}

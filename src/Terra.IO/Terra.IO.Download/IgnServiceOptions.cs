@@ -45,7 +45,7 @@ public sealed class IgnServiceOptions
 
 	public bool AllowInsecureHttp { get; set; }
 
-	public string UserAgent { get; set; } = "TerrainBuilder/1.0 (IGN LiDAR HD download assistant)";
+	public string UserAgent { get; set; } = "TerrainBuilder/" + Terra.Core.ProductVersion.Short + " (IGN LiDAR HD download assistant)";
 
 
 	public int MaxRedirects { get; set; } = 5;

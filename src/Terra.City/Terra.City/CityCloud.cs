@@ -238,20 +238,90 @@ public sealed class CityCloud
 		c.HorizontalToMetre = hToM;
 		c.VerticalToMetre = vToM;
 		c.Crs = crs ?? "";
+		// the points enter in one canonical order (by x, y, z, then the other fields): the sums of the fits then run in the same order whichever file came first
+		foreach (int i in CanonicalOrder(ps, dropNoise))
+		{
+			c.Add(ps.X[i] * hToM - ox, ps.Y[i] * hToM - oy, ps.Z[i] * vToM - oz, ps.Class[i], ps.ReturnNumber[i], ps.NumberOfReturns[i], ps.Intensity[i]);
+		}
+		return c;
+	}
+
+	/// <summary>The indices of the usable points (finite, not noise when asked) in the order of x, then y, z, class, intensity, return number, number of returns.</summary>
+	internal static int[] CanonicalOrder(PointSet ps, bool dropNoise)
+	{
+		int[] idx = new int[ps.Count];
+		int m = 0;
 		for (int i = 0; i < ps.Count; i++)
 		{
 			if (!Compat.IsFinite(ps.X[i]) || !Compat.IsFinite(ps.Y[i]) || !Compat.IsFinite(ps.Z[i]))
 			{
 				continue;
 			}
-			byte cl = ps.Class[i];
-			if (dropNoise && LasClass.IsNoise(cl))
+			if (dropNoise && LasClass.IsNoise(ps.Class[i]))
 			{
 				continue;
 			}
-			c.Add(ps.X[i] * hToM - ox, ps.Y[i] * hToM - oy, ps.Z[i] * vToM - oz, cl, ps.ReturnNumber[i], ps.NumberOfReturns[i], ps.Intensity[i]);
+			idx[m++] = i;
 		}
-		return c;
+		Array.Resize(ref idx, m);
+		double[] keys = new double[m];
+		for (int k = 0; k < m; k++)
+		{
+			keys[k] = ps.X[idx[k]];
+		}
+		Array.Sort(keys, idx);
+		IComparer<int> tie = new PointTie(ps);
+		int start = 0;
+		while (start < m)
+		{
+			int end = start + 1;
+			while (end < m && keys[end] == keys[start])
+			{
+				end++;
+			}
+			if (end - start > 1)
+			{
+				Array.Sort(idx, start, end - start, tie);
+			}
+			start = end;
+		}
+		return idx;
+	}
+
+	private sealed class PointTie : IComparer<int>
+	{
+		private readonly PointSet _p;
+
+		public PointTie(PointSet p)
+		{
+			_p = p;
+		}
+
+		public int Compare(int a, int b)
+		{
+			int r = _p.Y[a].CompareTo(_p.Y[b]);
+			if (r != 0)
+			{
+				return r;
+			}
+			r = _p.Z[a].CompareTo(_p.Z[b]);
+			if (r != 0)
+			{
+				return r;
+			}
+			r = _p.Class[a].CompareTo(_p.Class[b]);
+			if (r != 0)
+			{
+				return r;
+			}
+			r = _p.Intensity[a].CompareTo(_p.Intensity[b]);
+			if (r != 0)
+			{
+				return r;
+			}
+			r = _p.ReturnNumber[a].CompareTo(_p.ReturnNumber[b]);
+			return r != 0 ? r : _p.NumberOfReturns[a].CompareTo(_p.NumberOfReturns[b]);
+		}
 	}
 
 	/// <summary>Source-unit X of a local metre value (the reverse of <see cref="FromPointSet"/>).</summary>

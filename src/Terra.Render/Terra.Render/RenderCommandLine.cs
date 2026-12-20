@@ -22,7 +22,10 @@ public static class RenderCommandLine
 		public string Command = "";
 		public SourceKind Source = SourceKind.Demo;
 		public string CityFile = "";
-		public PlaceRequest Place = new PlaceRequest { Latitude = 46.95, Longitude = 7.45, ElevationM = 540.0, TimeZone = "Europe/Zurich", Local = new DateTime(2026, 6, 21, 15, 0, 0) };
+		/// <summary>The place is never assumed: latitude and longitude start as "not given" and must come from --lat/--lon, --place or the coordinate system of a city file.</summary>
+		public PlaceRequest Place = new PlaceRequest { Latitude = double.NaN, Longitude = double.NaN, ElevationM = 0.0, TimeZone = "", Local = new DateTime(2026, 6, 21, 15, 0, 0) };
+		public bool LatTyped;
+		public bool LonTyped;
 		public QualityPreset Quality = QualityPreset.Good;
 		public int Width = 1280;
 		public int Height;
@@ -41,7 +44,6 @@ public static class RenderCommandLine
 		public double Fps = 24.0;
 		public AnimationKind Kind = AnimationKind.Turntable;
 		public bool French;
-		public bool Samples;
 		public string Glb = "";
 	}
 
@@ -118,10 +120,22 @@ public static class RenderCommandLine
 					break;
 				case "--lat":
 					r.Place.Latitude = D(Next(), o);
+					r.LatTyped = true;
 					break;
 				case "--lon":
 					r.Place.Longitude = D(Next(), o);
+					r.LonTyped = true;
 					break;
+				case "--place":
+					{
+						string v = Next();
+						Terra.Geodesy.LocationFix fix = Terra.Geodesy.LocationParser.Parse(v);
+						r.Place.Latitude = fix.Lat;
+						r.Place.Longitude = fix.Lon;
+						r.LatTyped = true;
+						r.LonTyped = true;
+						break;
+					}
 				case "--elev":
 					r.Place.ElevationM = D(Next(), o);
 					break;
@@ -130,6 +144,7 @@ public static class RenderCommandLine
 					break;
 				case "--north":
 					r.Place.NorthAngleDeg = D(Next(), o);
+					r.Place.NorthTyped = true;
 					break;
 				case "--date":
 					{
@@ -236,6 +251,47 @@ public static class RenderCommandLine
 		return r;
 	}
 
+	/// <summary>Checks what was typed about the place before anything is built: ranges, the time zone name, and that a place exists (never assumed).</summary>
+	private static void CheckPlace(Args a)
+	{
+		if (a.LatTyped != a.LonTyped)
+		{
+			throw new TerraException(RenderInputMessages.E1152(a.LatTyped ? "--lon" : "--lat"));
+		}
+		if (a.LatTyped && !(Math.Abs(a.Place.Latitude) <= 90.0))
+		{
+			throw new TerraException(RenderInputMessages.E1154("--lat", a.Place.Latitude));
+		}
+		if (a.LonTyped && !(Math.Abs(a.Place.Longitude) <= 180.0))
+		{
+			throw new TerraException(RenderInputMessages.E1154("--lon", a.Place.Longitude));
+		}
+		if (!string.IsNullOrWhiteSpace(a.Place.TimeZone) && Terra.Sun.TimeZoneDb.Find(a.Place.TimeZone.Trim()) == null)
+		{
+			throw new TerraException(RenderInputMessages.E1153(a.Place.TimeZone.Trim()));
+		}
+		a.Place.TimeZone = (a.Place.TimeZone ?? "").Trim();
+	}
+
+	private static bool HasMoon(RenderScene scene)
+	{
+		return scene.Sky != null && scene.Sky.Moon && scene.Place != null;
+	}
+
+	private static void PrintPlace(RenderScene scene, TextWriter o)
+	{
+		if (scene.Place == null)
+		{
+			return;
+		}
+		ScenePlace p = scene.Place;
+		o.WriteLine(T("render.cli.placeUsed", Rm.Inv(p.Latitude, "0.####"), Rm.Inv(p.Longitude, "0.####"), T("render.cli.basis." + (p.Basis == "model" ? "model" : "typed")), p.TimeZone, p.Local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)));
+		if (HasMoon(scene))
+		{
+			o.WriteLine(T("render.cli.moon", Rm.Inv(p.MoonAzimuthDeg, "0"), Rm.Inv(p.MoonElevationDeg, "0.#"), Rm.Inv(p.MoonIlluminatedFraction * 100.0, "0")));
+		}
+	}
+
 	public static int Run(string[] args, TextWriter output, TextWriter error)
 	{
 		bool french = args.Contains("--french") || (args.Contains("--lang") && args.Length > Array.IndexOf(args, "--lang") + 1 && args[Array.IndexOf(args, "--lang") + 1] == "fr");
@@ -244,6 +300,10 @@ public static class RenderCommandLine
 		try
 		{
 			Args a = Parse(args);
+			if (a.Command == "image" || a.Command == "export" || a.Command == "animate")
+			{
+				CheckPlace(a);
+			}
 			switch (a.Command)
 			{
 				case "modes":
@@ -320,7 +380,17 @@ public static class RenderCommandLine
 		{
 			throw new TerraException(RenderMessages.E1094(a.CityFile));
 		}
+		RequirePlace(a);
 		return SceneSource.Build(a.Source, a.CityFile, a.Place, plan, a.View, a.Azimuth, a.Snow, a.Seed, messages);
+	}
+
+	/// <summary>The demo scene has no coordinate system to take a place from: without --lat and --lon (or --place) the command refuses instead of choosing a place.</summary>
+	private static void RequirePlace(Args a)
+	{
+		if (!a.LatTyped && a.Source != SourceKind.City)
+		{
+			throw new TerraException(RenderInputMessages.E1152("--lat, --lon, --place"));
+		}
 	}
 
 	private static void Print(IEnumerable<Msg> msgs, TextWriter w)
@@ -340,7 +410,7 @@ public static class RenderCommandLine
 		}
 		QualityPlan plan = PlanOf(a);
 		List<Msg> msgs = new List<Msg>();
-		Msg bad = RenderPipeline.CheckPlan(plan);
+		Msg bad = RenderPipeline.CheckPlan(plan) ?? RenderMemory.Check(plan, a.Hdr.Length > 0);
 		if (bad != null)
 		{
 			e.WriteLine(bad.ToString());
@@ -348,13 +418,25 @@ public static class RenderCommandLine
 		}
 		RenderScene scene = SceneOf(a, plan, msgs);
 		scene.ExposureEv = a.Exposure;
+		if (scene.Place == null)
+		{
+			// the place could not be used (not typed, and not found from the model): say that, not that the scene is empty
+			Print(msgs, e);
+			if (!msgs.Any(m => m.Code == "E1152" || m.Code == "E1104" || m.Code == "E1108"))
+			{
+				e.WriteLine(RenderInputMessages.E1152(a.CityFile).ToString());
+			}
+			return 3;
+		}
 		if (scene.Instances.Count == 0)
 		{
 			Print(msgs, e);
 			e.WriteLine(RenderMessages.E1080().ToString());
 			return 3;
 		}
+		PrintPlace(scene, o);
 		o.WriteLine(T("render.cli.estimate", Phrase(RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
+		o.WriteLine(T("render.cli.memory", RenderMemory.Describe(RenderMemory.Bytes(plan, a.Hdr.Length > 0))));
 		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);
@@ -383,6 +465,7 @@ public static class RenderCommandLine
 		QualityPlan plan = PlanOf(a);
 		List<Msg> msgs = new List<Msg>();
 		RenderScene scene = SceneOf(a, plan, msgs);
+		PrintPlace(scene, o);
 		SceneExporter.Result r = SceneExporter.Export(scene, a.Format, a.Out, a.Lod, plan.TriangleBudget);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);
@@ -421,6 +504,7 @@ public static class RenderCommandLine
 				break;
 		}
 		msgs.AddRange(dayMsgs);
+		RenderScene firstPlace = null;
 		Func<FramePlan, RenderScene> make = f =>
 		{
 			PlaceRequest pr = a.Place.Clone();
@@ -430,12 +514,18 @@ public static class RenderCommandLine
 			}
 			RenderScene s = SceneSource.Build(a.Source, a.CityFile, pr, plan, a.View, a.Azimuth, a.Snow, a.Seed, msgs);
 			s.ExposureEv = a.Exposure;
+			if (firstPlace == null && s.Place != null)
+			{
+				firstPlace = s;
+				PrintPlace(s, o);
+			}
 			return s;
 		};
 		if (a.Source == SourceKind.City && !File.Exists(a.CityFile))
 		{
 			throw new TerraException(RenderMessages.E1094(a.CityFile));
 		}
+		RequirePlace(a);
 		PlaceRequest start = a.Place.Clone();
 		if (a.Kind != AnimationKind.Turntable)
 		{

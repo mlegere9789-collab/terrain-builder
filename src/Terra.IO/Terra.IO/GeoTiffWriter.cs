@@ -48,6 +48,8 @@ public static class GeoTiffWriter
 			1,
 			item
 		};
+		// a coordinate system without an EPSG code of its own (a definition read from a file's WKT, the metre equivalent of a foot-based one ...) is written as user-defined GeoKeys, never as "no coordinate system"
+		Terra.Geodesy.GeoKeyCrs.GeoKeyBlock custom = item == 0 ? Terra.Geodesy.GeoKeyCrs.Encode(info.Horizontal, pixelIsArea ? 1 : 2) : null;
 		byte[] bytes = Encoding.ASCII.GetBytes(info.NoData.ToString("0.###", CultureInfo.InvariantCulture) + "\0");
 		list.Add((256, 4, 1u, U32(new long[1] { cols })));
 		list.Add((257, 4, 1u, U32(new long[1] { rows })));
@@ -74,7 +76,17 @@ public static class GeoTiffWriter
 			0.0
 		})));
 		list.Add((33922, 12, 6u, F64(new double[6] { 0.0, 0.0, 0.0, num5, num6, 0.0 })));
-		list.Add((34735, 3, (uint)list2.Count, U16(list2.ToArray())));
+		if (custom != null)
+		{
+			list.Add((34735, 3, (uint)custom.Directory.Count, U16(System.Linq.Enumerable.ToArray(custom.Directory))));
+			list.Add((34736, 12, (uint)custom.Doubles.Count, F64(System.Linq.Enumerable.ToArray(custom.Doubles))));
+			byte[] citationBytes = Encoding.ASCII.GetBytes(custom.Ascii + "\0");
+			list.Add((34737, 2, (uint)citationBytes.Length, citationBytes));
+		}
+		else
+		{
+			list.Add((34735, 3, (uint)list2.Count, U16(list2.ToArray())));
+		}
 		list.Add((42113, 2, (uint)bytes.Length, bytes));
 		long num7 = 2 + list.Count * 12 + 4;
 		long num8 = 8 + num7;

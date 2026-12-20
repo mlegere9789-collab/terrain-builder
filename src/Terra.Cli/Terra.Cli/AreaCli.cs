@@ -71,8 +71,8 @@ public static class AreaCli
 		}
 		if (!flag || list.Count < 1)
 		{
-			e.WriteLine("usage: terra aoi area list <job> | add <job> <name> (--rect | --circle | --regular | --saved | --file) [--e m] [--mode m] [--no-solid] [--replace] | remove <job> <name>");
-			return 1;
+			e.WriteLine(CliHelp.UsagePrefix + "terra aoi area list <job> | add <job> <name> (--rect | --circle | --regular | --saved | --file) [--e m] [--mode m] [--no-solid] [--replace] | remove <job> <name>");
+			return 2;
 		}
 		string path = list[0];
 		Job job = Terra.Pipeline.TerraApi.LoadJob(path);
@@ -84,8 +84,8 @@ public static class AreaCli
 				{
 					if (list.Count < 2)
 					{
-						e.WriteLine("usage: terra aoi area remove <job> <name>");
-						return 1;
+						e.WriteLine(CliHelp.UsagePrefix + "terra aoi area remove <job> <name>");
+						return 2;
 					}
 					if (!AreaTools.Remove(job, list[1]))
 					{
@@ -98,8 +98,8 @@ public static class AreaCli
 				}
 				if (list.Count < 2)
 				{
-					e.WriteLine("usage: terra aoi area add <job> <name> (--rect | --circle | --regular | --saved | --file) [--e m] ...");
-					return 1;
+					e.WriteLine(CliHelp.UsagePrefix + "terra aoi area add <job> <name> (--rect | --circle | --regular | --saved | --file) [--e m] ...");
+					return 2;
 				}
 				string name = list[1];
 				Aoi aoi;

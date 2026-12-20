@@ -2,9 +2,9 @@
 
 Gate: `TraceabilityGateTests` (tests/Terra.Tests.Unit) checks this table against `docs/traceability.json`; S-04 was closed after audit 2 (shapefile break lines).
 
-Source: /tmp/agents/plan.txt (text layer of the 54-page plan, SHA-256 d2d6c220b6c50e366f539423182544d8b55a6c4ec3e10a01ccf22f2ff0cf5871). Every row of the feature tables of plan sections 6.1 to 6.16 (174 IDs), the ten guarantees, the 13 commands of 8.3 and the 20 messages of Appendix D, with the status found by audit 2 (commit 96d8840). The plan wording is copied from the text layer with wrapped cells re-joined.
+Source: <work-folder>/plan.txt (text layer of the 54-page plan, SHA-256 d2d6c220b6c50e366f539423182544d8b55a6c4ec3e10a01ccf22f2ff0cf5871). Every row of the feature tables of plan sections 6.1 to 6.16 (174 IDs), the ten guarantees, the 13 commands of 8.3 and the 20 messages of Appendix D, with the status found by audit 2 (commit 96d8840). The plan wording is copied from the text layer with wrapped cells re-joined.
 
-Status: **T** implemented in Rhino-independent code and exercised by an exact automated test; **C** Rhino-dependent, compiled against RhinoCommon 8.0, never run; **P** partial (see `FEATURE_STATUS.md` and `/tmp/agents/audit_traceability2.md` for the missing part); **N** not implemented.
+Status: **T** implemented in Rhino-independent code and exercised by an exact automated test; **C** Rhino-dependent, compiled against RhinoCommon 8.0, never run; **P** partial (see `FEATURE_STATUS.md` and `<work-folder>/audit_traceability2.md` for the missing part); **N** not implemented.
 
 Totals (174 IDs): T 126, C 48, P 0, N 0. Priority M (98): T 67, C 31, P 0, N 0.
 

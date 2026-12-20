@@ -5433,12 +5433,201 @@
   {
    "id": "FDIFF-01",
    "module": "DIFF",
-   "feature": "Found by the differential suite: with no credit recorded the accuracy contract (HTML and PDF), the IGES description and the spot-height GeoJSON say so (not recorded; the coordinate system of the model) instead of printing an empty credit, a footer \"()\" or Lambert-93; a recorded credit prints exactly as 1.0.0 printed it",
+   "feature": "Found by the differential suite: with no credit recorded the accuracy contract (HTML and PDF), and the IGES description say so (not recorded) instead of printing an empty credit or a footer \"()\"; a recorded credit prints exactly as 1.0.0 printed it",
    "tests": [
     "Terra.Tests.Diff.CreditConsistencyTests.ContractSaysNotRecordedInHtmlAndPdfWhenNoCreditIsNamed",
     "Terra.Tests.Diff.CreditConsistencyTests.ContractKeepsTheCreditAndLicenceExactlyAsBefore",
-    "Terra.Tests.Diff.CreditConsistencyTests.IgesDescriptionKeepsARecordedCreditAndWrapsTheNotRecordedText",
-    "Terra.Tests.Diff.CreditConsistencyTests.SpotHeightGeoJsonNamesTheCoordinateSystemOfTheModelNotLambert93"
+    "Terra.Tests.Diff.CreditConsistencyTests.IgesDescriptionKeepsARecordedCreditAndWrapsTheNotRecordedText"
+   ]
+  },
+  {
+   "id": "FFIXF-01",
+   "module": "FIX-F",
+   "feature": "M1: terra serve --root checks every path of the job (marked [JobPath] and a type walk that fails for a new unmarked text property); Context.Sources, footprints, height grids and zip origins included",
+   "tests": [
+    "Terra.Tests.FixF.ServerSurfaceTests.EveryTextPropertyOfTheJobIsMarkedAsAPathOrListedAsNotAPath",
+    "Terra.Tests.FixF.ServerSurfaceTests.EveryMarkedPathOfTheJobIsRefusedOutsideTheRootAndAcceptedInside",
+    "Terra.Tests.FixF.ServerSurfaceTests.TheContextLayerSourcesAndTheOtherPathsTheNameRuleMissedAreChecked",
+    "Terra.Tests.FixF.ServerSurfaceTests.AJobThatNamesAContextSourceOutsideTheRootIsRefusedBeforeAnyFileIsOpened"
+   ]
+  },
+  {
+   "id": "FFIXF-02",
+   "module": "FIX-F",
+   "feature": "M2 and m9: /build and /verify without exports use the defaults, every member of the body and of the job omitted in turn never gives 500, wrong types are 400, /health states the product version",
+   "tests": [
+    "Terra.Tests.FixF.ServerSurfaceTests.HealthStatesTheProductVersionNotALiteral",
+    "Terra.Tests.FixF.ServerSurfaceTests.BuildAndVerifyWithoutExportsUseTheDefaultsAndNeverAnswer500",
+    "Terra.Tests.FixF.ServerSurfaceTests.EveryTopLevelMemberOfTheBodyOmittedInTurnGivesAnAnswerOtherThan500",
+    "Terra.Tests.FixF.ServerSurfaceTests.EveryTopLevelMemberOfTheJobOmittedInTurnNeverGives500",
+    "Terra.Tests.FixF.ServerSurfaceTests.MembersOfTheWrongTypeAndMalformedBodiesAreAClientErrorNeverA500"
+   ]
+  },
+  {
+   "id": "FFIXF-03",
+   "module": "FIX-F",
+   "feature": "M3: an undeclared float fill value (about -3.4e38) is nodata in every raster reader, the sensitivity bins cannot overflow, heights beyond 100 km are refused with E1150, an index error from a library is not reported as a missing argument",
+   "tests": [
+    "Terra.Tests.FixF.FillValueTests.TheSensitivityOfAGridWithHugeDifferencesDoesNotOverflowTheBins",
+    "Terra.Tests.FixF.FillValueTests.TheSizeRuleOfAFillValueIsOneNumberAndLeavesRealHeightsAlone",
+    "Terra.Tests.FixF.FillValueTests.TheAsciiAndTextLatticeReadersGiveNodataForAnUndeclaredFloatFillValue",
+    "Terra.Tests.FixF.FillValueTests.TheBuildOfAGridWithAnUndeclaredFloatFillValueFinishesAndNamesNoMissingArgument",
+    "Terra.Tests.FixF.FillValueTests.WithTheDefaultVoidPolicyTheFillValueIsAVoidThatBlocksTheSolidWithItsOwnMessage",
+    "Terra.Tests.FixF.FillValueTests.TheSameGridWithTheFillValueDeclaredGivesTheSameVerifiedModel",
+    "Terra.Tests.FixF.FillValueTests.AGridWithFillValuesBeyondAnyRealHeightThatAreNotFloatMaxIsRefusedWithAMessageThatNamesNodata",
+    "Terra.Tests.FixF.FillValueTests.AnIndexErrorFromALibraryIsNotReportedAsAMissingArgumentButAMissingArgumentStillIs"
+   ]
+  },
+  {
+   "id": "FFIXF-04",
+   "module": "FIX-F",
+   "feature": "M4: terra points never assumes a coordinate system: --crs or Place.Crs, a WKT-defined file is reported as defined, otherwise E1151 in English and French with exit code 2",
+   "tests": [
+    "Terra.Tests.FixF.PointsCliTests.AFileWithoutACoordinateSystemIsRefusedAndNoFrenchSystemIsNamed",
+    "Terra.Tests.FixF.PointsCliTests.TheRefusalIsInFrenchToo",
+    "Terra.Tests.FixF.PointsCliTests.TheNamedSystemIsUsedAndSaidSoNotCalledAnAssumption",
+    "Terra.Tests.FixF.PointsCliTests.ALasFileWithItsOwnSystemNeedsNoOption"
+   ]
+  },
+  {
+   "id": "FFIXF-05",
+   "module": "FIX-F",
+   "feature": "M5 and m13: terra render never assumes a place (typed, or found from the coordinate system of the city file in six places of the world, else E1152); unknown --tz (E1153) and latitude or longitude out of range (E1154) are said so; the place used is printed",
+   "tests": [
+    "Terra.Tests.FixF.RenderPlaceTests.WithoutAPlaceTheDemoIsRefusedAndNoPlaceIsNamedOrUsed",
+    "Terra.Tests.FixF.RenderPlaceTests.TheCommandLineSourceHoldsNoDefaultPlaceAtAll",
+    "Terra.Tests.FixF.RenderPlaceTests.ATypedPlaceIsUsedAndTheLineThatSaysSoNamesTheZoneAndTheMoment",
+    "Terra.Tests.FixF.RenderPlaceTests.ACityFileWithANamedSystemGivesItsOwnPlace",
+    "Terra.Tests.FixF.RenderPlaceTests.ThePlaceFoundFromTheModelMovesTheSunAndATypedPlaceWins",
+    "Terra.Tests.FixF.RenderPlaceTests.ACityFileThatNamesNoSystemNeedsAPlaceAndSaysSoWithItsFileName",
+    "Terra.Tests.FixF.RenderPlaceTests.AnUnknownTimeZoneIsRejectedByNameAndNotReplaced",
+    "Terra.Tests.FixF.RenderPlaceTests.ALatitudeOrLongitudeOutsideTheEarthIsSaidToBeSoAndNothingElseIsReported",
+    "Terra.Tests.FixF.RenderPlaceTests.OnlyOneOfLatitudeAndLongitudeIsRefusedNamingTheMissingOne"
+   ]
+  },
+  {
+   "id": "FFIXF-06",
+   "module": "FIX-F",
+   "feature": "m1: the Moon has a real position and phase (Meeus, checked against the worked example, two total solar eclipses and the published phase moments) and --moon lights the picture from it, with its phase, extinction, a dark picture and W1158 when it is down",
+   "tests": [
+    "Terra.Tests.FixF.LunarTests.TheWorkedExampleOfTheBookIsReproduced",
+    "Terra.Tests.FixF.LunarTests.AtTheMiddleOfATotalEclipseTheMoonStandsOnTheSun",
+    "Terra.Tests.FixF.LunarTests.ThePhaseAtThePublishedMomentsIsRight",
+    "Terra.Tests.FixF.LunarTests.ThePhaseGrowsAndShrinksOverAMonthAndTheMoonRisesLaterEachDay",
+    "Terra.Tests.FixF.LunarTests.TheMoonIsUpAboutHalfTheTimeAtAnyPlaceAndTheElevationIsContinuous",
+    "Terra.Tests.FixF.RenderMoonTests.TheLightComesFromTheDirectionOfTheMoonNotOfTheSun",
+    "Terra.Tests.FixF.RenderMoonTests.ANightWithTheMoonUpIsLitAndANightWithTheMoonDownIsDarkAndSaysSo",
+    "Terra.Tests.FixF.RenderMoonTests.ThePhaseDecidesHowMuchLightTheMoonGives",
+    "Terra.Tests.FixF.RenderMoonTests.TheDiscShowsItsPhaseTheLitEdgeFacesTheSun",
+    "Terra.Tests.FixF.RenderMoonTests.TheCommandLinePrintsWhereTheMoonIsAndHowMuchOfItIsLit"
+   ]
+  },
+  {
+   "id": "FFIXF-07",
+   "module": "FIX-F",
+   "feature": "m2: terra lookup and terra place name the same grid for the same point, UPS beyond 84 N and 80 S included",
+   "tests": [
+    "Terra.Tests.FixF.GeodesyConsistencyTests.TheAutomaticGridOfAPointIsTheSameInTheParserAndInTheZoneTable",
+    "Terra.Tests.FixF.GeodesyConsistencyTests.LookupAndPlaceNameTheSameGridForThePointsOfTheReport"
+   ]
+  },
+  {
+   "id": "FFIXF-08",
+   "module": "FIX-F",
+   "feature": "m3: a polygon area whose outline crosses or touches itself is refused with E1155 by the build, the estimate and the data facts, a large outline is checked fast, other degenerate areas keep their message",
+   "tests": [
+    "Terra.Tests.FixF.AoiShapeTests.TheGeometryCheckFindsBowTiesTouchesAndFoldsButNotSimpleOutlines",
+    "Terra.Tests.FixF.AoiShapeTests.ALargeSimpleOutlineIsCheckedFastAndALargeOneWithOneCrossingIsStillCaught",
+    "Terra.Tests.FixF.AoiShapeTests.ABowTieOverACompleteGridIsRefusedByTheBuildWithAMessageAboutTheOutline",
+    "Terra.Tests.FixF.AoiShapeTests.TheEstimateAndTheDataFactsRefuseTheSameWayAndTheOtherDegenerateAreasKeepTheirOwnMessage"
+   ]
+  },
+  {
+   "id": "FFIXF-09",
+   "module": "FIX-F",
+   "feature": "m4: geographic grids on both sides of the antimeridian share one map zone chosen from all of them",
+   "tests": [
+    "Terra.Tests.FixF.AntimeridianTests.TwoGeographicTilesAcrossTheAntimeridianBuildInOneZoneAndTheSeamIsClosed",
+    "Terra.Tests.FixF.AntimeridianTests.TheZoneOfAJobIsChosenFromTheWholeExtentOfItsGeographicTiles"
+   ]
+  },
+  {
+   "id": "FFIXF-10",
+   "module": "FIX-F",
+   "feature": "m5: the city model and its geometry hash do not depend on the order or the split of the point files",
+   "tests": [
+    "Terra.Tests.FixF.CityOrderTests.TheHashIsTheSameInEveryOrderAndForEverySplitOfThePoints",
+    "Terra.Tests.FixF.CityOrderTests.ThePointsEnterTheCloudInOneCanonicalOrder"
+   ]
+  },
+  {
+   "id": "FFIXF-11",
+   "module": "FIX-F",
+   "feature": "m6: CityJSON attributes are in the unit of the geometry with the unit named, the city DXF is R2000 with $INSUNITS",
+   "tests": [
+    "Terra.Tests.FixF.CityUnitsTests.TheAttributesOfEveryObjectAreInTheUnitOfItsGeometryAndTheFileNamesTheUnit",
+    "Terra.Tests.FixF.CityUnitsTests.AFootModelAndAMetreModelOfTheSameBuildingsGiveHeightsInTheRatioOfTheUnits",
+    "Terra.Tests.FixF.CityUnitsTests.TheCityDxfIsAnR2000FileThatStatesItsUnitInTheHeader"
+   ]
+  },
+  {
+   "id": "FFIXF-12",
+   "module": "FIX-F",
+   "feature": "m7: the memory of a picture is counted before allocating (E1156 with the widest width that fits), printed with the time, and the denoiser guides are allocated only when a denoiser runs",
+   "tests": [
+    "Terra.Tests.FixF.RenderMemoryTests.TheBytesOfAPictureAreCountedFromItsSizeAndFromWhetherItIsDenoised",
+    "Terra.Tests.FixF.RenderMemoryTests.AWidthThatCannotFitIsRefusedBeforeAnySceneIsBuiltAndTheEvidenceNamesAWidthThatFits",
+    "Terra.Tests.FixF.RenderMemoryTests.ThePipelineRefusesTheSamePlanAndTheExportsDoNotNeedAPicture",
+    "Terra.Tests.FixF.RenderMemoryTests.ThePictureSaysHowMuchMemoryItNeedsNextToTheTime",
+    "Terra.Tests.FixF.RenderMemoryTests.TheGuideImagesAreOnlyAllocatedWhenADenoiserRuns"
+   ]
+  },
+  {
+   "id": "FFIXF-13",
+   "module": "FIX-F",
+   "feature": "m8: GeoJSON of contours, spot heights and under-building areas follows RFC 7946 (WGS 84 longitude and latitude, no crs member); the native variant only on request and named as such",
+   "tests": [
+    "Terra.Tests.FixF.GeoJsonTests.TheContourFileHoldsLongitudeAndLatitudeInWgs84WithNoCrsMember",
+    "Terra.Tests.FixF.GeoJsonTests.TheNativeVariantIsOnlyWrittenOnRequestUnderAClearlyNonStandardNameAndSaysSo",
+    "Terra.Tests.FixF.GeoJsonTests.SpotHeightsFollowTheSameRuleAndNameNoNationalSystem",
+    "Terra.Tests.FixF.GeoJsonTests.TheExportFormatGeojsonOfABuildIsRfc7946AlsoAndTheSourceNoLongerHoldsAFixedSystem",
+    "Terra.Tests.FixF.GeoJsonTests.AModelWithoutACoordinateSystemCannotBeGivenLongitudeAndLatitudeAndSaysSo"
+   ]
+  },
+  {
+   "id": "FFIXF-14",
+   "module": "FIX-F",
+   "feature": "m10: terra height and terra datumnotes say which national registry they cover and take any other system by name",
+   "tests": [
+    "Terra.Tests.FixF.DatumCliTests.HeightWithoutAModelNamesTheFrenchSystemItUsesAndSaysItIsTheOnlyOneShipped",
+    "Terra.Tests.FixF.DatumCliTests.AnotherHeightSystemIsAskedByNameAndRefusedPlainlyWhenNoGridIsRegisteredForIt",
+    "Terra.Tests.FixF.DatumCliTests.TheHelpLineNamesTheFrenchDefaultAndTheOptionForAnyOtherSystem",
+    "Terra.Tests.FixF.DatumCliTests.DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultSaysItIsTheFrenchExample"
+   ]
+  },
+  {
+   "id": "FFIXF-15",
+   "module": "FIX-F",
+   "feature": "m11 and m12: no default latitude in Flora and Plants (E1405, E1340); the season model follows the southern hemisphere, has no temperate leaf-off near the equator unless rainfall gives a dry season, never jumps, and reports its assumption; Nairobi, Quito, Singapore, Valparaiso, Utrecht and Austin in all months",
+   "tests": [
+    "Terra.Tests.FixF.SeasonLatitudeTests.AtTheEquatorATemperateDeciduousTreeIsInLeafInEveryMonthAndTheAssumptionIsRecorded",
+    "Terra.Tests.FixF.SeasonLatitudeTests.SouthOfTheEquatorTheSeasonsAreThoseOfTheSouthernHemisphereAndAreInAntiphaseWithTheNorth",
+    "Terra.Tests.FixF.SeasonLatitudeTests.MovingAModelAcrossTheEquatorChangesNothingAndNothingJumpsWithLatitude",
+    "Terra.Tests.FixF.SeasonLatitudeTests.ADrySeasonComesOnlyFromRainfallThatIsGiven",
+    "Terra.Tests.FixF.SeasonLatitudeTests.ATreeWithItsOwnDrySeasonKeepsItAwayFromTheEquatorAndIsInLeafAtTheEquatorWithoutRain",
+    "Terra.Tests.FixF.SeasonLatitudeTests.ThePlantsModuleUsesTheSameModelSoTheTwoModulesAgree",
+    "Terra.Tests.FixF.SeasonLatitudeTests.TheBlockPlannerSaysWhichCalendarItUsedWhenItIsNotTheTemperateOne",
+    "Terra.Tests.FixF.SeasonLatitudeTests.NoLatitudeIsAssumedAnyMore",
+    "Terra.Tests.FixF.SeasonLatitudeTests.TheSourcesNoLongerHoldADefaultLatitude"
+   ]
+  },
+  {
+   "id": "FFIXF-16",
+   "module": "FIX-F",
+   "feature": "The traceability rows of the QC-3 fix round name real tests and cover every test of it",
+   "tests": [
+    "Terra.Tests.FixF.FixFTraceabilityTests.EveryFixFRowNamesRealTests",
+    "Terra.Tests.FixF.FixFTraceabilityTests.EveryFixFTestIsCoveredByARow"
    ]
   },
   {
@@ -5640,6 +5829,8 @@
     "Terra.Tests.Qc1.GeodesyQc1Tests.EveryListedNotImplementedCrsSaysSoAndNamesItsMethod",
     "Terra.Tests.Qc1.GeodesyQc1Tests.TheDocumentListsEveryMethodThatIsNotImplementedYetWithItsCrsCodes",
     "Terra.Tests.Qc1.GeodesyQc1Tests.TheProjectionsImplementedForTheAuditMatchProj",
+    "Terra.Tests.Qc1.CrsSweepTests.PolyconicAndEqualEarthMatchProjAtEveryPointOfTheSweep",
+    "Terra.Tests.Qc1.CrsSweepTests.TheWestOrientatedLambertCrsMatchProj",
     "Terra.Tests.Qc1.CrsSweepTests.EveryCrsOfTheSweepThatTerraCannotDoIsOnTheListOfValidButNotImplementedCrs"
    ]
   },
@@ -5766,6 +5957,158 @@
    "tests": [
     "Terra.Tests.Qc1.Qc1TraceabilityTests.EveryQc1RowNamesRealTests",
     "Terra.Tests.Qc1.Qc1TraceabilityTests.EveryQc1TestIsCoveredByARow"
+   ]
+  },
+  {
+   "id": "FFIXG-01",
+   "module": "FIX-G",
+   "feature": "QC-2 F-01: the package gives a Windows, macOS or Linux user a way to start terra (terra.exe self-contained, terra.cmd and the terra script with the .NET 8 runtime), ships no Linux program, names the entry and the runtime in the guides, and the offline folder is checked before it leaves the machine",
+   "tests": [
+    "Terra.Tests.FixG.PackageLayoutTests.AFolderWithALauncherForEveryOsAndNoBuildPathPasses",
+    "Terra.Tests.FixG.PackageLayoutTests.TheRealLaunchersRunTheFrameworkDependentToolAndKeepTheirLineEnds",
+    "Terra.Tests.FixG.PackageLayoutTests.AFolderWithoutALauncherForOneOsIsRefused",
+    "Terra.Tests.FixG.PackageLayoutTests.ALinuxApphostOrAMacProgramInThePackageIsRefused",
+    "Terra.Tests.FixG.PackageLayoutTests.ABrokenLauncherIsRefused",
+    "Terra.Tests.FixG.PackageLayoutTests.AGuideThatDoesNotNameTheEntryOrTheRuntimeIsRefused",
+    "Terra.Tests.FixG.PackageLayoutTests.ThePackageScriptShipsTheLaunchersNotTheLinuxApphostAndChecksTheFolderBeforeZipping",
+    "Terra.Tests.FixG.PackageLayoutTests.TheGuidesNameHowToStartTheToolOnEveryOsAndTheRuntimeItNeeds"
+   ]
+  },
+  {
+   "id": "FFIXG-02",
+   "module": "FIX-G",
+   "feature": "QC-2 F-04, F-11, F-13: a reproducible build (repository root mapped, deterministic, no build path in any shipped file, fixed zip times), a script that builds from two clone folders and compares hashes, no development-machine folder in documents or sources, no default provider folder in the estimator fit tool",
+   "tests": [
+    "Terra.Tests.FixG.PackageLayoutTests.AFileThatCarriesTheBuildRootAHomeFolderOrATemporaryFolderIsRefusedInBothTextEncodings",
+    "Terra.Tests.FixG.PackageLayoutTests.TheBytePatternSearchCountsEveryNonOverlappingOccurrence",
+    "Terra.Tests.FixG.PackageLayoutTests.TheBuildIsDeterministicAndMapsTheRepositoryRoot",
+    "Terra.Tests.FixG.PackageLayoutTests.NoBuiltTerraAssemblyOrSymbolFileNamesTheDirectoryItWasBuiltIn",
+    "Terra.Tests.FixG.PackageLayoutTests.NoShippedDocumentOrSourceNamesAFolderOfTheDevelopmentMachine",
+    "Terra.Tests.FixG.PackageLayoutTests.TheEstimatorFitToolTakesItsTilesFromTheFolderYouNameNotFromADefaultFolderOfAProvider"
+   ]
+  },
+  {
+   "id": "FFIXG-03",
+   "module": "FIX-G",
+   "feature": "QC-2 F-14: the folder name of the offline package in the guides is the one the package script builds; the Python sample finds the libraries and the tutorial in the package layout",
+   "tests": [
+    "Terra.Tests.FixG.PackageLayoutTests.TheFolderNameInTheGuidesIsTheOneThePackageScriptBuilds",
+    "Terra.Tests.FixG.PackageLayoutTests.ThePythonSampleFindsTheLibrariesAndTheTutorialInThePackageLayout"
+   ]
+  },
+  {
+   "id": "FFIXG-04",
+   "module": "FIX-G",
+   "feature": "QC-2 F-12: a LICENSE file that says the owner has not chosen a licence, shipped in the package; the notices name existing paths and the library versions the build resolves",
+   "tests": [
+    "Terra.Tests.FixG.PackageLayoutTests.TheLicenceFileSaysThatTheOwnerHasNotChosenOneAndIsShippedAndTheNoticesPointAtIt",
+    "Terra.Tests.FixG.PackageLayoutTests.EveryRepositoryPathTheNoticesNameExistsOrIsSaidToBeAbsent",
+    "Terra.Tests.FixG.PackageLayoutTests.TheNetFrameworkLibraryVersionsInTheNoticesAreTheOnesTheBuildResolves"
+   ]
+  },
+  {
+   "id": "FFIXG-05",
+   "module": "FIX-G",
+   "feature": "QC-2 F-05: a LAS or GeoTIFF coordinate system written as WKT (ESRI, WKT 1, WKT 2) or as user-defined GeoKeys without an EPSG number is matched to the registry by its definition, or kept as a custom system and used; the same answer in points, audit and build",
+   "tests": [
+    "Terra.Tests.FixG.CrsDefinitionTests.AWktWithoutIdentifiersIsMatchedToItsRegistryEntryInEveryDialect",
+    "Terra.Tests.FixG.CrsDefinitionTests.AWktWithItsIdentifierKeepsItAndTheTwoSpellingsAgree",
+    "Terra.Tests.FixG.CrsDefinitionTests.TheOregonFileOfTheQcReportIsEpsg2994WhetherReadByTheLibraryOrByTheDefinition",
+    "Terra.Tests.FixG.CrsDefinitionTests.ADefinitionNoRegistryEntryHasIsKeptAsACustomSystemAndUsed",
+    "Terra.Tests.FixG.CrsDefinitionTests.ADefinitionThatIsNotACoordinateSystemIsNotInvented",
+    "Terra.Tests.FixG.CrsDefinitionTests.TheVerticalSystemOfAWktIsRecognisedByItsDatumAndUnitNotByAName",
+    "Terra.Tests.FixG.CrsDefinitionTests.UserDefinedGeoKeysOfAFootProjectionAreMatchedToTheirRegistryEntry",
+    "Terra.Tests.FixG.CrsDefinitionTests.UserDefinedGeoKeysOfAMetreProjectionAreMatchedAndAnUnknownOneIsKept",
+    "Terra.Tests.FixG.CrsDefinitionTests.AGeoKeySetThatCannotBeBuiltSaysWhyInsteadOfGuessing",
+    "Terra.Tests.FixG.CrsDefinitionTests.TheDirectoryReaderFollowsTheOffsetsOfTheDoubleAndTextTags",
+    "Terra.Tests.FixG.CrsDefinitionTests.TheNamesOfTheSameDatumInEveryDialectAgree"
+   ]
+  },
+  {
+   "id": "FFIXG-06",
+   "module": "FIX-G",
+   "feature": "QC-2 F-06: a foot-based projected system (international and US survey foot) builds the same terrain as the same ground in metres, for grids and point clouds; the unit comes from the system; the job's own coordinates are converted once; degrees are still refused",
+   "tests": [
+    "Terra.Tests.FixG.FootCrsTests.AFootGridBuildsTheSameTerrainAsTheSameGroundInMetres",
+    "Terra.Tests.FixG.FootCrsTests.ARunThatReusesAPreparationConvertsItsOwnCopyOfTheJob",
+    "Terra.Tests.FixG.FootCrsTests.TheAuditSaysWhatWasConvertedAndNeverRefusesAFootSystemWithE207",
+    "Terra.Tests.FixG.FootCrsTests.TheUnitIsReadFromTheCoordinateSystemSoTheTwoFeetDiffer",
+    "Terra.Tests.FixG.FootCrsTests.TheMetreVersionOfASystemIsTheSameProjectionCountedInMetres",
+    "Terra.Tests.FixG.FootCrsTests.ACustomMetreSystemWrittenAsUserDefinedGeoKeysReadsBackTheSameProjection",
+    "Terra.Tests.FixG.FootCrsTests.AFootPointCloudWhoseWktHasNoEpsgNumberBuildsTheSameTerrainAsTheSameGroundInMetres",
+    "Terra.Tests.FixG.FootCrsTests.TheCliGivesTheSameCoordinateSystemForTheSameFileInPointsAndAudit",
+    "Terra.Tests.FixG.FootCrsTests.AGeographicSystemIsStillRefusedBecauseDegreesAreNotAPlane",
+    "Terra.Tests.FixG.FootCrsTests.EveryCoordinateOfAJobIsConvertedOnceAndMarked",
+    "Terra.Tests.FixG.FootCrsTests.TheAreaAroundAPlaceInAFootSystemIsLaidOutInFeet"
+   ]
+  },
+  {
+   "id": "FFIXG-07",
+   "module": "FIX-G",
+   "feature": "QC-2 F-07: a file or job named without a folder (accents, spaces) works in every verb that reads one",
+   "tests": [
+    "Terra.Tests.FixG.BareFileNameTests.AuditOfABareGeoTiffNameWorks",
+    "Terra.Tests.FixG.BareFileNameTests.IngestPointsAndAuditOfABareNameWork",
+    "Terra.Tests.FixG.BareFileNameTests.BuildEstimateExportReportAndRebuildCompareOfABareJobNameWork",
+    "Terra.Tests.FixG.BareFileNameTests.CropToABareOutputNameWorksAndAnUnreadableInputIsExplainedNotACrash"
+   ]
+  },
+  {
+   "id": "FFIXG-08",
+   "module": "FIX-G",
+   "feature": "QC-2 F-08: --lang fr is honoured by the audit, the build, the export and the estimate and by the reports they write; the English name of an audit item stays its key",
+   "tests": [
+    "Terra.Tests.FixG.FrenchOutputTests.TheAuditSpeaksFrenchWhenAskedAndEnglishOtherwise",
+    "Terra.Tests.FixG.FrenchOutputTests.TheBuildAndItsReportsSpeakFrenchWhenAsked",
+    "Terra.Tests.FixG.FrenchOutputTests.TheExportTableAndItsFilesSpeakFrenchWhenAsked",
+    "Terra.Tests.FixG.FrenchOutputTests.TheEstimateAndTheAuditSheetSpeakFrenchWhenAsked",
+    "Terra.Tests.FixG.FrenchOutputTests.ThePointCloudAuditSpeaksFrenchAndTheClassNamesToo",
+    "Terra.Tests.FixG.FrenchOutputTests.TheEnglishNameOfAnAuditItemStaysItsKeyAndTheFrenchOneIsOnlyWhatIsShown",
+    "Terra.Tests.FixG.FrenchOutputTests.EveryFixedNameOfTheAuditAndOfTheGuaranteesHasAFrenchOne",
+    "Terra.Tests.FixG.FrenchOutputTests.EveryFixedTextOfTheContractReportHasAFrenchOne",
+    "Terra.Tests.FixG.FrenchOutputTests.TheHelpSaysThatTheLanguageFlagCoversTheTablesAndTheReports"
+   ]
+  },
+  {
+   "id": "FFIXG-09",
+   "module": "FIX-G",
+   "feature": "QC-2 F-09: the job default, the API, the manual heading and the HTTP user agents carry the product version",
+   "tests": [
+    "Terra.Tests.FixG.VersionStringTests.ANewJobTheApiAndTheManualHeadingCarryTheProductVersion",
+    "Terra.Tests.FixG.VersionStringTests.TheHttpUserAgentsCarryTheProductVersion",
+    "Terra.Tests.FixG.VersionStringTests.NoSourceFileOfTheProductWritesALiteralOldVersionAsADefault"
+   ]
+  },
+  {
+   "id": "FFIXG-10",
+   "module": "FIX-G",
+   "feature": "QC-2 F-15: obsolete-API and member-hiding warnings are not hidden and are errors; the seven obsolete RhinoCommon calls use the documented replacement",
+   "tests": [
+    "Terra.Tests.FixG.BuildWarningGuardTests.TheGlobalWarningListKeepsOnlyWhatIsNeededAndTurnsTheObsoleteWarningsIntoErrors",
+    "Terra.Tests.FixG.BuildWarningGuardTests.TheSevenObsoleteRhinoCommonCallsAreReplacedByTheDocumentedApi",
+    "Terra.Tests.FixG.BuildWarningGuardTests.TheRhinoProjectNoLongerReferencesTheSameDrawingPackageTwice",
+    "Terra.Tests.FixG.BuildWarningGuardTests.TheDialogsThatShareANameWithAnInheritedMemberSayNew"
+   ]
+  },
+  {
+   "id": "FFIXG-11",
+   "module": "FIX-G",
+   "feature": "QC-2 F-16: the thread pool starts with enough threads for asynchronous tests beside heavy ones; the render timing test calibrates before and after and retries without weakening its bounds",
+   "tests": [
+    "Terra.Tests.FixG.ThreadPoolSetupTests.TheTestProcessStartsWithEnoughPoolThreadsForAsynchronousTestsNextToHeavyOnes",
+    "Terra.Tests.FixG.ThreadPoolSetupTests.TheTimingTestMeasuresTheEstimatorBeforeAndAfterTheRendersAndRetries"
+   ]
+  },
+  {
+   "id": "FFIXG-12",
+   "module": "FIX-G",
+   "feature": "QC-2 F-17: a damaged job file, an unknown coordinate system and missing arguments are usage errors (exit 2) with a localised message; the exit codes are in terra help",
+   "tests": [
+    "Terra.Tests.FixG.CliExitCodeTests.ADamagedJobFileIsAUsageErrorWithExitCode2InBothLanguages",
+    "Terra.Tests.FixG.CliExitCodeTests.AnUnknownCoordinateSystemIsAUsageErrorWithExitCode2",
+    "Terra.Tests.FixG.CliExitCodeTests.MissingArgumentsPrintACapitalisedLocalisedUsageLineAndExitCode2",
+    "Terra.Tests.FixG.CliExitCodeTests.AnOutputFolderThatCannotBeWrittenIsRefusedBeforeTheBuildNotAfterIt",
+    "Terra.Tests.FixG.CliExitCodeTests.TheHelpDocumentsEveryExitCodeAndShortVersionFlagWorks"
    ]
   }
  ]

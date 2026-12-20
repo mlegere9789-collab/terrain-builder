@@ -93,6 +93,7 @@ public sealed class RenderOptions
 	public double LensRadiusM { get; set; }
 
 	/// <summary>Folder for pictures and files; empty uses a folder named TerrainBuilder-render next to the Rhino file.</summary>
+	[JobPath]
 	public string OutputFolder { get; set; } = "";
 
 	/// <summary>Open the finished picture in the program of the computer.</summary>

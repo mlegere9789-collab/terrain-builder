@@ -96,14 +96,14 @@ public static class FloraSite
 		return double.NaN;
 	}
 
-	/// <summary>The climate zone to use: the explicit one when valid, else the rough zone of the latitude.</summary>
+	/// <summary>The climate zone to use: the explicit one when valid, else the rough zone of the latitude; "" (unknown) when there is neither. A latitude is never assumed.</summary>
 	public static string Zone(string explicitZone, double latitude)
 	{
 		if (!string.IsNullOrEmpty(explicitZone) && Koppen.IsValid(explicitZone))
 		{
 			return explicitZone;
 		}
-		return Koppen.FromLatitude(FM.Finite(latitude) ? latitude : 45.0);
+		return FM.Finite(latitude) && Math.Abs(latitude) <= 90.0 ? Koppen.FromLatitude(latitude) : "";
 	}
 
 	public static bool ZoneWasGuessed(string explicitZone)

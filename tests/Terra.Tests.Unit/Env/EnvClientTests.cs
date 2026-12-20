@@ -198,7 +198,7 @@ public class EnvClientTests
 	public void TheClientNameIsGenericAndCarriesNothingOfThePerson()
 	{
 		EnvClientOptions o = new EnvClientOptions();
-		Assert.Equal("TerrainBuilder-Env/1.0", o.UserAgent);
+		Assert.Equal("TerrainBuilder-Env/" + Terra.Core.ProductVersion.Short, o.UserAgent);
 		Assert.DoesNotContain(Environment.UserName, o.UserAgent, StringComparison.OrdinalIgnoreCase);
 		Assert.DoesNotContain(Environment.MachineName, o.UserAgent, StringComparison.OrdinalIgnoreCase);
 		FixtureTransportWithAgent t = new FixtureTransportWithAgent();
@@ -206,7 +206,7 @@ public class EnvClientTests
 		{
 			s.Client.Get(Url, "weather", 0, CancellationToken.None);
 		}
-		Assert.Equal("TerrainBuilder-Env/1.0", t.Agent);
+		Assert.Equal("TerrainBuilder-Env/" + Terra.Core.ProductVersion.Short, t.Agent);
 	}
 
 	private sealed class FixtureTransportWithAgent : IEnvTransport

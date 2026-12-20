@@ -6,6 +6,7 @@ public sealed class ContextLayerOptions
 {
 	public bool Enabled { get; set; }
 
+	[JobPath]
 	public List<string> Sources { get; set; } = new List<string>();
 
 

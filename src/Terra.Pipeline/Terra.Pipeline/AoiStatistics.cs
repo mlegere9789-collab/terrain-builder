@@ -24,6 +24,7 @@ public static class AoiStatistics
 		{
 			so = new SurfaceOptions();
 		}
+		AoiGeometry.Require(aoi);
 		GridInfo info = src.Info;
 		GridWindow gridWindow = aoi.NodeWindow(info);
 		GridWindow gridWindow2 = gridWindow.Intersect(info.Full);

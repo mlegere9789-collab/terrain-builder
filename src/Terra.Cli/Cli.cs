@@ -28,14 +28,25 @@ internal static class Cli
 		string[] formats = Opt(a, "--report-format", job.Verify.ReportFormat).Split(',', StringSplitOptions.RemoveEmptyEntries).ToArray();
 		foreach (string item in ContractReports.Write(res, p, Path.Combine(outDir, p.Name), formats))
 		{
-			Console.WriteLine("   report " + Path.GetFileName(item));
+			Console.WriteLine(Bi.T("   report ", "   rapport ") + Path.GetFileName(item));
 		}
 		if (a.Contains("--store-hashes"))
 		{
 			Reproducibility.StoreHashes(job, res);
 			File.WriteAllText(a[1], job.ToJson());
-			Console.WriteLine("   hashes stored in " + a[1]);
+			Console.WriteLine(Bi.T("   hashes stored in ", "   empreintes enregistrées dans ") + a[1]);
 		}
+	}
+
+	/// <summary>
+	/// Fails at once when the output folder cannot be written (a read-only folder, a full disk): the build used to compute everything and fail only when it wrote the report. The folder is
+	/// created by the caller; a probe file is written and removed.
+	/// </summary>
+	internal static void RequireWritable(string folder)
+	{
+		string probe = Path.Combine(folder, ".terra-write-test-" + Guid.NewGuid().ToString("N"));
+		File.WriteAllBytes(probe, Array.Empty<byte>());
+		File.Delete(probe);
 	}
 
 	private static int ExportCmd(string[] a)
@@ -44,11 +55,12 @@ internal static class Cli
 		OptionsCli.Apply(job, a);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
+		RequireWritable(text);
 		string[] array = (from f in Opt(a, "--format", "obj").Split(',', StringSplitOptions.RemoveEmptyEntries)
 			select f.Trim()).ToArray();
 		foreach (string item in DataOpsCommands.ApplyOverrides(job, a))
 		{
-			Console.Error.WriteLine("option: " + item);
+			Console.Error.WriteLine(Bi.T("option: ", "option : ") + item);
 		}
 		ExportFormat value3;
 		bool flag = array.Length != 0 && array.All((string f) => ExportFormats.Names.TryGetValue(f, out value3) && value3 == ExportFormat.GeoTiff);
@@ -107,7 +119,7 @@ internal static class Cli
 		{
 			if (ExportFormats.IsRhinoRouted(text2))
 			{
-				Console.Error.WriteLine("'" + text2 + "' is written by Rhino's own exporter (use the Rhino command); skipping.");
+				Console.Error.WriteLine(Bi.T("'" + text2 + "' is written by Rhino's own exporter (use the Rhino command); skipping.", "« " + text2 + " » est écrit par l'exporteur propre de Rhino (utilisez la commande Rhino) ; ignoré."));
 			}
 		}
 		array = array.Where((string f) => !ExportFormats.IsRhinoRouted(f)).ToArray();
@@ -128,7 +140,7 @@ internal static class Cli
 		{
 			Console.Error.WriteLine($"{item3.Format}: {item3.Message}");
 		}
-		Console.WriteLine("round-trip table written to " + Path.Combine(text, "roundtrip.html") + " (.json, .pdf)");
+		Console.WriteLine(Bi.T("round-trip table written to ", "tableau d'aller-retour écrit dans ") + Path.Combine(text, "roundtrip.html") + " (.json, .pdf)");
 		return (!list2.All((ExportResult r) => r.Passed)) ? 6 : 0;
 	}
 
@@ -156,7 +168,7 @@ internal static class Cli
 			File.WriteAllText(Path.Combine(text2, "rebuild-compare.html"), rebuildCompareReport.ToHtml());
 			File.WriteAllText(Path.Combine(text2, "rebuild-compare.json"), rebuildCompareReport.ToJson());
 			rebuildCompareReport.ToPdf().Save(Path.Combine(text2, "rebuild-compare.pdf"));
-			Console.WriteLine("report written to " + text2);
+			Console.WriteLine(Bi.T("report written to ", "rapport écrit dans ") + text2);
 		}
 		if (!rebuildCompareReport.Same)
 		{
@@ -170,6 +182,7 @@ internal static class Cli
 		Job job = TerraApi.LoadJob(a[1]);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
+		RequireWritable(text);
 		using PipelineResult pipelineResult = PipelineRunner.Run(job);
 		string[] array = Opt(a, "--report-format", "html,pdf,json").Split(',', StringSplitOptions.RemoveEmptyEntries);
 		foreach (ModelPart part in pipelineResult.Parts)
@@ -572,7 +585,7 @@ internal static class Cli
 		Console.WriteLine();
 		foreach (var item3 in Ingest.Inventory(ingestResult))
 		{
-			Console.WriteLine($"{item3.Status,-6} {item3.Name}: {item3.Evidence}");
+			Console.WriteLine($"{item3.Status,-6} {(Localization.French ? AuditNamesFr.Of(item3.Name) : item3.Name)}: {item3.Evidence}");
 		}
 		if (!ingestResult.Elevation.Any() || Ingest.Inventory(ingestResult).Any<(string, string, string)>(((string Status, string Name, string Evidence) x) => x.Status == "BLOCK"))
 		{
@@ -692,12 +705,12 @@ internal static class Cli
 		{
 			foreach (string item3 in NodataMaskImage.Write(item, text))
 			{
-				Console.WriteLine("nodata mask " + item3);
+				Console.WriteLine(Bi.T("nodata mask ", "masque des sans-données ") + item3);
 			}
 		}
 		foreach (AuditItem item4 in item.Items)
 		{
-			Console.WriteLine($"{item4.Id,-6} {item4.Status,-6} {item4.Name}: {item4.Evidence}");
+			Console.WriteLine(item4.Line());
 		}
 		string text3 = Path.Combine(Path.GetTempPath(), "terra-audit.html");
 		File.WriteAllText(text3, AuditReportWriter.ToHtml(item));
@@ -720,9 +733,10 @@ internal static class Cli
 		StyleCli.Apply(job, a);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
+		RequireWritable(text);
 		foreach (string item in DataOpsCommands.ApplyOverrides(job, a))
 		{
-			Console.Error.WriteLine("option: " + item);
+			Console.Error.WriteLine(Bi.T("option: ", "option : ") + item);
 		}
 		if (job.DataOps.Areas.Count > 0)
 		{
@@ -748,7 +762,7 @@ internal static class Cli
 			Console.Error.WriteLine();
 			foreach (ModelPart part2 in pipelineResult.Parts)
 			{
-				Console.WriteLine(System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  vertices {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  max |dz| {part2.Verification?.Nodes.MaxAbs:G6} m  hash {part2.Verification?.GeometryHash.Substring(0, 16)}"));
+				Console.WriteLine(Localization.French ? System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  sommets {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  |dz| max {part2.Verification?.Nodes.MaxAbs:G6} m  empreinte {part2.Verification?.GeometryHash.Substring(0, 16)}") : System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  vertices {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  max |dz| {part2.Verification?.Nodes.MaxAbs:G6} m  hash {part2.Verification?.GeometryHash.Substring(0, 16)}"));
 				foreach (Guarantee guarantee in part2.Verification.Guarantees)
 				{
 					Console.WriteLine($"   {guarantee.Id} {guarantee.Status}  {guarantee.Detail}");
@@ -757,7 +771,7 @@ internal static class Cli
 				{
 					foreach (string item2 in part2.PhotoReport.ToLines())
 					{
-						Console.WriteLine("   photo: " + item2);
+						Console.WriteLine(Bi.T("   photo: ", "   photo : ") + item2);
 					}
 				}
 				File.WriteAllText(Path.Combine(text, part2.Name + ".report.html"), ReportWriter.ToHtml(part2.Verification, job.Verify.EffectiveAttribution(), pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
@@ -803,7 +817,7 @@ internal static class Cli
 						goto IL_045f;
 					}
 					ExportResult exportResult = ExportService.Export(res, part, Path.Combine(path, name + text5), text2, UnitsOpt(a));
-					Console.WriteLine(System.FormattableString.Invariant($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
+					Console.WriteLine(Localization.French ? System.FormattableString.Invariant($"   export {exportResult.Format} : écart max à la relecture {exportResult.ReimportMaxDiff:G6} m (tol. {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}") : System.FormattableString.Invariant($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
 				}
 				BuildExtras(a, job, pipelineResult, part2, text);
 			}

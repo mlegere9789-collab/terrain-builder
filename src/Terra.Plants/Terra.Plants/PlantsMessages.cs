@@ -45,6 +45,7 @@ public static class PlantsMessages
 		T("W1076", Severity.Warn, "{0} is not native to {1}.", "It was kept because you chose it; for a native-only garden choose from the plants marked native.", "{0} n'est pas indigène de la région : {1}.", "Elle a été conservée parce que vous l'avez choisie ; pour un jardin d'indigènes, choisissez parmi les plantes marquées indigènes."),
 		T("I1077", Severity.Info, "{0} plants of {1} kinds were placed in the bed using {2} shared block definitions.", "Each block is stored once in the document; editing a block changes every plant that uses it.", "{0} plantes de {1} sortes ont été placées dans le massif avec {2} définitions de blocs partagées.", "Chaque bloc n'est stocké qu'une fois dans le document ; modifier un bloc change toutes les plantes qui l'utilisent."),
 		T("I1078", Severity.Info, "The garden calendar has {0} tasks for {1} plants.", "Open it from the dialog, or save it as a spreadsheet or calendar file.", "Le calendrier du jardin compte {0} tâches pour {1} plantes.", "Ouvrez-le depuis la boîte de dialogue, ou enregistrez-le en fichier tableur ou calendrier."),
+		T("E1340", Severity.Block, "The latitude of the site is not known.", "Give the latitude of the site, or name its climate class: no place is assumed.", "La latitude du site n'est pas connue.", "Donnez la latitude du site, ou nommez sa classe climatique : aucun lieu n'est supposé."),
 		T("I1079", Severity.Info, "The climate was assumed from the position: class {0}, hardiness zone {1}, region {2}.", "Check them in the dialog; change them if the place is a micro-climate (a sheltered courtyard, a high valley).", "Le climat a été supposé d'après la position : classe {0}, zone de rusticité {1}, région {2}.", "Vérifiez-les dans la boîte de dialogue ; modifiez-les si le lieu a un microclimat (cour abritée, haute vallée).")
 	};
 
@@ -169,6 +170,11 @@ public static class PlantsMessages
 	public static Msg CalendarReady(int tasks, int plants)
 	{
 		return Make("I1078", "", tasks.ToString(CultureInfo.InvariantCulture), plants.ToString(CultureInfo.InvariantCulture));
+	}
+
+	public static Msg NoLatitude()
+	{
+		return Make("E1340", "");
 	}
 
 	public static Msg ClimateAssumed(string koppen, int zone, string region)

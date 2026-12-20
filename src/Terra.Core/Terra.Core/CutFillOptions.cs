@@ -14,6 +14,7 @@ public sealed class CutFillOptions
 
 	public double Y0 { get; set; }
 
+	[JobPath]
 	public string DesignFile { get; set; } = "";
 
 }

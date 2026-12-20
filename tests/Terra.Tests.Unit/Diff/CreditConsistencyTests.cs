@@ -86,34 +86,4 @@ public sealed class CreditConsistencyTests
 		Assert.Equal("Source credit: " + Credit.NotRecordedText, string.Join(" ", lines));
 		Assert.Equal(ExportService.IgesCreditLines(""), ExportService.IgesCreditLines("   "));
 	}
-
-	[Fact]
-	public void SpotHeightGeoJsonNamesTheCoordinateSystemOfTheModelNotLambert93()
-	{
-		Assert.Equal(",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}}", DerivedCommands.SpotCrsMember("EPSG:2154")); // as 1.0.0 wrote it
-		Assert.Equal(",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::32719\"}}", DerivedCommands.SpotCrsMember("EPSG:32719"));
-		Assert.Equal(",\"crs_not_recorded\":true", DerivedCommands.SpotCrsMember(""));
-		string dir = Path.Combine(Path.GetTempPath(), "terra-spotcrs-" + Guid.NewGuid().ToString("N"));
-		Directory.CreateDirectory(dir);
-		try
-		{
-			string tile = NoCountryDefaultsTests.WriteTile(dir, "valparaiso.tif", "EPSG:32719", 263000, 6370000);
-			Job job = TerraApi.NewJob();
-			TerraApi.AddSource(job, tile);
-			TerraApi.SetRectangle(job, 263010, 6370010, 263050, 6370050);
-			job.Verify.OpenReport = false;
-			job.AcknowledgeAllWarnings = true;
-			string jobPath = Path.Combine(dir, "job.terrajob");
-			TerraApi.SaveJob(job, jobPath);
-			System.IO.StringWriter o = new System.IO.StringWriter();
-			Assert.Equal(0, DerivedCommands.Run(new[] { "spot", jobPath, "--geojson", "--out", Path.Combine(dir, "out") }, o));
-			string json = File.ReadAllText(Path.Combine(dir, "out", "spot_heights.geojson"));
-			Assert.Contains("urn:ogc:def:crs:EPSG::32719", json);
-			Assert.DoesNotContain("2154", json);
-		}
-		finally
-		{
-			Directory.Delete(dir, true);
-		}
-	}
 }

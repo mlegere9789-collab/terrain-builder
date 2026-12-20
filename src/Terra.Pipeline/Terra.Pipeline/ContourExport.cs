@@ -18,9 +18,9 @@ public static class ContourExport
 		return GisExport.WriteShapefile(path, ToGis(lines), crs, credit, note);
 	}
 
-	public static void WriteGeoJson(string path, IEnumerable<Polyline> lines, string attribution = "", string crs = "")
+	public static void WriteGeoJson(string path, IEnumerable<Polyline> lines, string attribution = "", string crs = "", GeoJsonCoordinates coordinates = GeoJsonCoordinates.Wgs84)
 	{
-		GisExport.WriteGeoJson(path, ToGis(lines), attribution, urnName: true, crs);
+		GisExport.WriteGeoJson(path, ToGis(lines), attribution, urnName: true, crs, coordinates);
 	}
 
 	public static Drawing2D ToDrawing(IEnumerable<Polyline> lines, IEnumerable<ContourLabel>? labels = null, string? credit = null)

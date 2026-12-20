@@ -52,7 +52,7 @@ public sealed class SteppedPlan
 		{
 			for (int n = 0; n < ny; n++)
 			{
-				lvl[l, n] = (cellLattice.Covered[l, n] ? Math.Max(0, (int)Math.Floor((cellLattice.MinZ[l, n] - minThickness - baseZ) / sheet + 1E-12)) : (-1));
+				lvl[l, n] = (cellLattice.Covered[l, n] ? (int)Math.Min(1000000000.0, Math.Max(0.0, Math.Floor((cellLattice.MinZ[l, n] - minThickness - baseZ) / sheet + 1E-12))) : (-1));
 			}
 		}
 		int adjust = 0;

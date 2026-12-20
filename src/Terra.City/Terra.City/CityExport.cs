@@ -401,7 +401,10 @@ public static class CityExporter
 		pair(0, "SECTION");
 		pair(2, "HEADER");
 		pair(9, "$ACADVER");
-		pair(1, "AC1009");
+		pair(1, "AC1015");
+		// the coordinates of this file are metres from the local origin named in the first comment (6 = metres)
+		pair(9, "$INSUNITS");
+		pair(70, "6");
 		pair(9, "$EXTMIN");
 		pair(10, ExportCommon.N(minX));
 		pair(20, ExportCommon.N(minY));

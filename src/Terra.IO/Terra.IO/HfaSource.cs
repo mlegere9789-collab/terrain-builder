@@ -651,6 +651,7 @@ public sealed class HfaSource : IRawRaster, IElevationSource, IDisposable
 		try
 		{
 			ReadCore(w, dest);
+			ElevationSanity.Clean(dest.Slice(0, (int)w.Count), Info.NoData);
 		}
 		catch (Exception ex) when (!ReaderGuard.IsPassThrough(ex))
 		{

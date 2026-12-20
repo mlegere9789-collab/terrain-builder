@@ -199,6 +199,15 @@ public sealed class AsciiGridSource : IElevationSource
 
 	public void Read(GridWindow w, Span<float> dest)
 	{
+		ReadRaw(w, dest);
+		if (dest.Length >= w.Count)
+		{
+			ElevationSanity.Clean(dest.Slice(0, (int)w.Count), Info.NoData);
+		}
+	}
+
+	private void ReadRaw(GridWindow w, Span<float> dest)
+	{
 		try
 		{
 			dest.Slice(0, (int)w.Count).Fill(Info.NoData);

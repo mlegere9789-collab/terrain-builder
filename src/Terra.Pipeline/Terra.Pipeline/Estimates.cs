@@ -339,12 +339,13 @@ public static class Estimates
 		return e with
 		{
 			Seconds = e.Seconds * (1.0 + (adaptive ? AdaptiveRebuildTimeFraction : ExactRebuildTimeFraction)),
-			Basis = e.Basis + System.FormattableString.Invariant($"; includes the second geometry build of the AC-8 reproducibility check (areas up to {RebuildCheckMaxNodes:N0} nodes, Verify.RebuildCheck)")
+			Basis = e.Basis + Bi.T(System.FormattableString.Invariant($"; includes the second geometry build of the AC-8 reproducibility check (areas up to {RebuildCheckMaxNodes:N0} nodes, Verify.RebuildCheck)"), System.FormattableString.Invariant($" ; inclut la seconde construction de la géométrie du contrôle de reproductibilité AC-8 (zones jusqu'à {RebuildCheckMaxNodes:N0} nœuds, Verify.RebuildCheck)"))
 		};
 	}
 
 	internal static BuildEstimate QuickCore(IElevationSource src, Aoi aoi, SurfaceOptions opt, TinJobOptions? tin = null, bool solid = true, MachineSpeed? speed = null, SolidOptions? solidOptions = null)
 	{
+		AoiGeometry.Require(aoi);
 		GridInfo info = src.Info;
 		GridWindow gridWindow = aoi.NodeWindow(info).Intersect(info.Full);
 		if (gridWindow.IsEmpty)
@@ -385,10 +386,10 @@ public static class Estimates
 							num5++;
 							int num7 = i * W + j;
 							int num8 = i * W + j + 1;
-							bool flag2;
-							array[(i + 1) * W + j] = (flag2 = (array[(i + 1) * W + j + 1] = true));
-							array[num8] = (flag2 = flag2);
-							array[num7] = flag2;
+							array[(i + 1) * W + j + 1] = true;
+							array[(i + 1) * W + j] = true;
+							array[num8] = true;
+							array[num7] = true;
 						}
 					}
 				}
@@ -403,7 +404,7 @@ public static class Estimates
 				num5 = (long)((double)num4 * (double)num / (double)Math.Max(1L, gridWindow.Count));
 			}
 			long verts = ((num6 >= 0) ? num6 : Math.Min(num, (num5 == 0L) ? 0 : (num5 + gridWindow.Cols + gridWindow.Rows)));
-			return Assemble(num, verts, num5 * 2, hull, adaptive: false, solid, gridWindow.Count, speed, 0L, flag, flag ? "exact count from the data" : "complete cells assumed, sampled", 0.0, solidOptions, corners);
+			return Assemble(num, verts, num5 * 2, hull, adaptive: false, solid, gridWindow.Count, speed, 0L, flag, flag ? Bi.T("exact count from the data", "décompte exact depuis les données") : Bi.T("complete cells assumed, sampled", "cellules complètes supposées, échantillonnage"), 0.0, solidOptions, corners);
 		}
 		CurvSample curvSample = SampleCurvature(src, gridWindow);
 		double num9 = curvSample.ZMax - curvSample.ZMin;
@@ -822,6 +823,7 @@ public static class Estimates
 	internal static BuildEstimate PilotCore(IElevationSource src, Aoi aoi, SurfaceOptions opt, TinJobOptions? tin = null, bool solid = true, int pilotNodes = 250000, MachineSpeed? speed = null, SolidOptions? solidOptions = null)
 	{
 		TinJobOptions tin2 = tin;
+		AoiGeometry.Require(aoi);
 		GridInfo g = src.Info;
 		GridWindow win = aoi.NodeWindow(g).Intersect(g.Full);
 		if (win.IsEmpty)

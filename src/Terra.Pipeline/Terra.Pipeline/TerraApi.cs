@@ -11,7 +11,7 @@ namespace Terra.Pipeline;
 
 public static class TerraApi
 {
-	public static string Version => typeof(TerraApi).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+	public static string Version => ProductVersion.Short;
 
 	public static Job NewJob()
 	{
@@ -113,7 +113,7 @@ public static class TerraApi
 		{
 			item2.Dispose();
 		}
-		return item.Items.Select((AuditItem i) => $"{i.Id} {i.Status} {i.Name}: {i.Evidence}").ToArray();
+		return item.Items.Select((AuditItem i) => $"{i.Id} {i.Status} {i.ShownName()}: {i.Evidence}").ToArray();
 	}
 
 	public static BuildSummary Build(Job job, string outDir, string formats = "")

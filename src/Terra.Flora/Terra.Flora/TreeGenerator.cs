@@ -20,7 +20,8 @@ public sealed class TreeSpec
 
 	public DateTime Date = new DateTime(2024, 7, 15);
 
-	public double Latitude = 47.0;
+	/// <summary>Latitude of the site in degrees (south negative); NaN = not given, which the generator refuses unless <see cref="StateOverride"/> is set: no place is assumed.</summary>
+	public double Latitude = double.NaN;
 
 	/// <summary>Multiplies the crown width (0.5 to 1.5).</summary>
 	public double CrownScale = 1.0;
@@ -165,6 +166,10 @@ public static class TreeGenerator
 			throw new ArgumentNullException("spec");
 		}
 		TreeSpecies sp = SpeciesLibrary.Get(spec.SpeciesId);
+		if (spec.StateOverride == null && (!FM.Finite(spec.Latitude) || Math.Abs(spec.Latitude) > 90.0))
+		{
+			throw FloraErrors.Of(FloraMessages.NoLatitude());
+		}
 		if (!(spec.Height > 0.05) || !FM.Finite(spec.Height))
 		{
 			throw new ArgumentOutOfRangeException("spec", "tree height must be a positive number of metres");

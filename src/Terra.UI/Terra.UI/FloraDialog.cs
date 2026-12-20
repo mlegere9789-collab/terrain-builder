@@ -187,7 +187,7 @@ public sealed class FloraDialog : Dialog<FloraDialogResult>
 		Refresh();
 	}
 
-	private FloraDialogResult Result()
+	private new FloraDialogResult Result()
 	{
 		FloraDialogResult r = new FloraDialogResult();
 		r.Settings = _s;

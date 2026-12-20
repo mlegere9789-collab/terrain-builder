@@ -103,7 +103,7 @@ internal static class CityCli
 		}
 		if (files.Count == 0)
 		{
-			Console.Error.WriteLine("usage: terra city FILE.laz... [--crs EPSG:n] [--lod 1|2] [--classes auto|file|self] [--out city.json] [--export cityjson|ifc|obj|gltf|glb|dxf PATH] [--update city.json] [--french]");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra city FILE.laz... [--crs EPSG:n] [--lod 1|2] [--classes auto|file|self] [--out city.json] [--export cityjson|ifc|obj|gltf|glb|dxf PATH] [--update city.json] [--french]");
 			return 2;
 		}
 		Localization.French = french;

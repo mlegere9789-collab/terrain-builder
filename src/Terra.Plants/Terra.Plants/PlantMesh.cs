@@ -24,7 +24,8 @@ public sealed class PlantGenSpec
 
 	public PlantState State;
 
-	public double Latitude = 45.0;
+	/// <summary>Not used for the look of the plant (its state is given or neutral); NaN = not given.</summary>
+	public double Latitude = double.NaN;
 
 	public DateTime Date = new DateTime(2024, 7, 15);
 }

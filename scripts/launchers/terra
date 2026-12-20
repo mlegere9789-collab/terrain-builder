@@ -1,0 +1,21 @@
+#!/bin/sh
+# Terrain Builder command line for macOS and Linux: runs cli/terra.dll with the .NET 8 runtime.
+# Usage: terra <command> [options]      (terra help lists every command)
+# Needs the .NET 8 runtime (not the SDK): https://dotnet.microsoft.com/download/dotnet/8.0
+# If the file is not executable after unzipping, run it as: sh ./terra help      (or: chmod +x terra)
+self="$0"
+while [ -h "$self" ]; do
+  dir=$(dirname "$self")
+  target=$(readlink "$self")
+  case "$target" in
+    /*) self="$target" ;;
+    *) self="$dir/$target" ;;
+  esac
+done
+here=$(cd "$(dirname "$self")" && pwd)
+if ! command -v dotnet >/dev/null 2>&1; then
+  echo "terra needs the .NET 8 runtime, which was not found on this computer." >&2
+  echo "Install the .NET Runtime 8 from https://dotnet.microsoft.com/download/dotnet/8.0 and run this command again." >&2
+  exit 127
+fi
+exec dotnet "$here/cli/terra.dll" "$@"

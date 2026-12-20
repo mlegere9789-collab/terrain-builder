@@ -268,11 +268,11 @@ internal static class TinCli
 	{
 		if (res.Estimate != null)
 		{
-			Console.WriteLine($"estimate: {res.Estimate}");
+			Console.WriteLine(Bi.T("estimate: ", "estimation : ") + res.Estimate);
 		}
 		if (res.Sensitivity != null)
 		{
-			Console.WriteLine($"diagonal sensitivity: {res.Sensitivity}");
+			Console.WriteLine(Bi.T("diagonal sensitivity: ", "sensibilité à la diagonale : ") + res.Sensitivity);
 		}
 		foreach (Msg message in res.Messages)
 		{
@@ -478,7 +478,14 @@ internal static class TinCli
 
 	public static int Fit(string[] a)
 	{
-		List<string> list = (from f in Directory.GetFiles((a.Length > 1) ? a[1] : "/tmp/agents/realdata", "LHD_FXX_*", SearchOption.AllDirectories)
+		// the folder of elevation tiles is always named by the caller (no default folder, no tile-name convention of one provider)
+		if (a.Length < 2 || a[1].StartsWith("--", StringComparison.Ordinal))
+		{
+			Console.Error.WriteLine("terra fit-estimator <folder with GeoTIFF elevation tiles> [--pattern *.tif] [--table] [--pilot]");
+			return 2;
+		}
+		string tilePattern = Opt(a, "--pattern") ?? "*.tif";
+		List<string> list = (from f in Directory.GetFiles(a[1], tilePattern, SearchOption.AllDirectories)
 			where !f.EndsWith(".json")
 			select f).OrderBy<string, string>((string f) => f, StringComparer.Ordinal).ToList();
 		List<Estimates.FitSample> list2 = new List<Estimates.FitSample>();
@@ -515,7 +522,7 @@ internal static class TinCli
 							MaxError = num4,
 							FaceBudget = long.MaxValue
 						});
-						Console.Error.WriteLine(System.FormattableString.Invariant($"{Path.GetFileName(item).Substring(8, 9)} {num} e={num4}: {surfaceResult.VertexCount} vertices in {stopwatch.Elapsed.TotalSeconds:F1} s"));
+						Console.Error.WriteLine(System.FormattableString.Invariant($"{Path.GetFileNameWithoutExtension(item)} {num} e={num4}: {surfaceResult.VertexCount} vertices in {stopwatch.Elapsed.TotalSeconds:F1} s"));
 						long num5 = 2L * (long)(num + num) - 4;
 						list2.Add(new Estimates.FitSample(sample, num4, ((double)num - 2.0) * ((double)num - 2.0), surfaceResult.VertexCount - num5, num5));
 						if (Has(a, "--pilot"))
@@ -527,7 +534,7 @@ internal static class TinCli
 							}, null, solid: false, 12000);
 							list4.Add(((double)(buildEstimate.Vertices - num5) + 100.0) / ((double)(surfaceResult.VertexCount - num5) + 100.0));
 						}
-						list3.Add($"{Path.GetFileName(item).Substring(8, 9)} {num} e={num4}: actual inserted {surfaceResult.VertexCount - num5}");
+						list3.Add($"{Path.GetFileNameWithoutExtension(item)} {num} e={num4}: actual inserted {surfaceResult.VertexCount - num5}");
 					}
 				}
 			}

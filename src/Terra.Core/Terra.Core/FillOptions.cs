@@ -17,6 +17,7 @@ public sealed class FillOptions
 	public double MinCurvatureDirectMemoryMB { get; set; } = 700.0;
 
 
+	[JobPath]
 	public string OtherSourcePath { get; set; } = "";
 
 

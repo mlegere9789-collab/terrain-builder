@@ -291,7 +291,7 @@ public sealed class TerraServer : IDisposable
 				Send(c, 200, new
 				{
 					status = "ok",
-					version = "1.0.0",
+					version = ProductVersion.Short,
 					service = "terra"
 				});
 				return;
@@ -334,6 +334,19 @@ public sealed class TerraServer : IDisposable
 				Send(c, 400, Err("JSON", "Invalid JSON: " + ex.Message));
 				return;
 			}
+			try
+			{
+				// the members of the body that are not the job: wrong types are a 400, a missing member means its default
+				TextMember(jsonObject, "jobPath");
+				TextMember(jsonObject, "outDir");
+				TextMember(jsonObject, "expectedHash");
+				ExportsOf(jsonObject);
+			}
+			catch (JsonException ex)
+			{
+				Send(c, 400, Err("BODY", "The request is not valid: " + ex.Message));
+				return;
+			}
 			Job job;
 			string name;
 			try
@@ -346,7 +359,7 @@ public sealed class TerraServer : IDisposable
 				}
 				else
 				{
-					string text3 = jsonObject["jobPath"]?.GetValue<string>();
+					string text3 = TextMember(jsonObject, "jobPath");
 					if (text3 == null)
 					{
 						Send(c, 400, Err("JOB", "Give either \"job\" (the job object) or \"jobPath\" (a .terrajob file on the server)."));
@@ -379,6 +392,11 @@ public sealed class TerraServer : IDisposable
 				Send(c, 403, Err("PATH", ex4.Message));
 				return;
 			}
+			catch (Exception ex7) when (ex7 is ArgumentException || ex7 is InvalidOperationException || ex7 is FormatException || ex7 is NotSupportedException || ex7 is IOException)
+			{
+				Send(c, 400, Err("JOB", "The job or its file name is not valid: " + ex7.Message));
+				return;
+			}
 			if (!_gate.Wait(TimeSpan.FromMinutes(30.0)))
 			{
 				Send(c, 503, Err("BUSY", "The service is busy."));
@@ -393,20 +411,28 @@ public sealed class TerraServer : IDisposable
 				}
 				else
 				{
-					string text4 = jsonObject["outDir"]?.GetValue<string>() ?? "";
-					string text5 = ((text4.Length > 0) ? Path.GetFullPath(text4) : Path.Combine(_workRoot, Guid.NewGuid().ToString("N").Substring(0, 12)));
+					string text4 = TextMember(jsonObject, "outDir") ?? "";
+					string text5;
+					try
+					{
+						text5 = ((text4.Length > 0) ? Path.GetFullPath(text4) : Path.Combine(_workRoot, Guid.NewGuid().ToString("N").Substring(0, 12)));
+					}
+					catch (Exception ex8) when (ex8 is ArgumentException || ex8 is NotSupportedException || ex8 is PathTooLongException)
+					{
+						Send(c, 400, Err("PATH", "The output folder is not a valid path: " + ex8.Message));
+						return;
+					}
 					CheckPath(text5);
-					List<string> exports = (from x in (jsonObject["exports"] as JsonArray)?.Select((JsonNode x) => x?.GetValue<string>() ?? "")
-						where x.Length > 0
-						select x).ToList() ?? new List<string>();
+					List<string> exports = ExportsOf(jsonObject);
+					string expectedHash = TextMember(jsonObject, "expectedHash");
 					if (text == "/verify")
 					{
 						job.Verify.AfterBuild = true;
-						jobRunSummary = JobRunner.Build(job, name, null, null, jsonObject["expectedHash"]?.GetValue<string>(), null, "verify");
+						jobRunSummary = JobRunner.Build(job, name, null, null, expectedHash, null, "verify");
 					}
 					else
 					{
-						jobRunSummary = JobRunner.Build(job, name, text5, exports, jsonObject["expectedHash"]?.GetValue<string>());
+						jobRunSummary = JobRunner.Build(job, name, text5, exports, expectedHash);
 					}
 				}
 				Send(c, jobRunSummary.ExitCode switch
@@ -431,6 +457,52 @@ public sealed class TerraServer : IDisposable
 		{
 			TrySend(c, 500, Err("INTERNAL", ex6.GetType().Name + ": " + ex6.Message));
 		}
+	}
+
+	/// <summary>A text member of the request body: null when absent or null, a <see cref="JsonException"/> (answered 400) when it is something else than a text.</summary>
+	internal static string? TextMember(JsonObject body, string name)
+	{
+		JsonNode? node = body[name];
+		if (node == null)
+		{
+			return null;
+		}
+		if (node is JsonValue value && value.TryGetValue(out string? text))
+		{
+			return text;
+		}
+		throw new JsonException("\"" + name + "\" must be a text.");
+	}
+
+	/// <summary>The export formats of the request body; none when the member is absent, a <see cref="JsonException"/> (answered 400) when it is not a list of texts.</summary>
+	internal static List<string> ExportsOf(JsonObject body)
+	{
+		List<string> list = new List<string>();
+		JsonNode? node = body["exports"];
+		if (node == null)
+		{
+			return list;
+		}
+		if (!(node is JsonArray array))
+		{
+			throw new JsonException("\"exports\" must be a list of texts.");
+		}
+		foreach (JsonNode? item in array)
+		{
+			if (item == null)
+			{
+				continue;
+			}
+			if (!(item is JsonValue v) || !v.TryGetValue(out string? t))
+			{
+				throw new JsonException("\"exports\" must be a list of texts.");
+			}
+			if (t.Length > 0)
+			{
+				list.Add(t);
+			}
+		}
+		return list;
 	}
 
 	private bool TokenMatches(string? presented)

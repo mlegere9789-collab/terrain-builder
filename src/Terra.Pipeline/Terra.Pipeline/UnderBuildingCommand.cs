@@ -103,6 +103,13 @@ public static class UnderBuildingCommand
 				DerivedOutput.Seal(pipelineResult, text2, "underbuilding-geojson", 0.0);
 				w.WriteLine("wrote " + text2);
 			}
+			string text2n = Out("--geojson-native", "under_buildings.native.geojson");
+			if (text2n != null)
+			{
+				UnderBuildingStage.WriteGeoJson(text2n, underBuilding, job.Verify.EffectiveAttribution(), Terra.IO.GeoJsonCoordinates.Native);
+				DerivedOutput.Seal(pipelineResult, text2n, "underbuilding-geojson-native", 0.0);
+				w.WriteLine("wrote " + text2n);
+			}
 			string text3 = Out("--csv", "under_buildings.csv");
 			if (text3 != null)
 			{

@@ -291,7 +291,7 @@ internal static class ExtrasCli
 		ExtrasResult extras = res.Extras;
 		if (extras.TerrainOnly != null)
 		{
-			Console.WriteLine("terrain-only: " + (extras.TerrainOnly.Holds ? "holds" : "DOES NOT HOLD") + " - " + extras.TerrainOnly.Detail);
+			Console.WriteLine(Bi.T("terrain-only: ", "terrain seul : ") + (extras.TerrainOnly.Holds ? Bi.T("holds", "respecté") : Bi.T("DOES NOT HOLD", "NON RESPECTÉ")) + " - " + extras.TerrainOnly.Detail);
 		}
 		foreach (KeyValuePair<string, ReadinessReport> item in extras.Printer)
 		{

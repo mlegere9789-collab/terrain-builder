@@ -250,6 +250,64 @@ public class CrsSweepTests
 		}
 	}
 
+	/// <summary>N-14: American polyconic and Equal Earth agree with PROJ at the sweep's points (7 CRS).</summary>
+	[Fact]
+	public void PolyconicAndEqualEarthMatchProjAtEveryPointOfTheSweep()
+	{
+		List<int> codes = new List<int>();
+		foreach (CrsInfo info in CrsRegistry.All().Where(i => i.Kind == CrsKind.Projected))
+		{
+			ProjectedCrs p = (ProjectedCrs)CrsRegistry.Get(info.Id);
+			if (p.Projection.Method == "poly" || p.Projection.Method == "eqearth")
+			{
+				codes.Add(int.Parse(info.Id.Substring(5), CultureInfo.InvariantCulture));
+			}
+		}
+		Assert.Equal(7, codes.Count);
+		foreach (int code in codes)
+		{
+			List<Result> mine = Results.Value.Where(r => r.Row.Code == code).ToList();
+			Assert.NotEmpty(mine);
+			foreach (Result r in mine)
+			{
+				Assert.True(r.DiffM <= 0.05, "EPSG:" + code + " differs from PROJ by " + r.DiffM + " m");
+				Assert.True(r.RoundTripM <= 0.05, "EPSG:" + code + " round trip " + r.RoundTripM + " m");
+			}
+		}
+	}
+
+	/// <summary>
+	/// N-14: PROJ 9.8 builds no transformation to a west-orientated Lambert conic CRS (so the sweep has no row for them); the reference of tools/CrsRef/gen_west_lcc_reference.py computes the same conic
+	/// with PROJ on the CRS's own ellipsoid (Westing = FE - E', Northing = N'). All 15 CRS, 3 points each.
+	/// </summary>
+	[Fact]
+	public void TheWestOrientatedLambertCrsMatchProj()
+	{
+		using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Geodesy", "Data", "west_lcc_reference_proj.json")));
+		Assert.Contains("pyproj", doc.RootElement.GetProperty("generated_by").GetString());
+		HashSet<int> seen = new HashSet<int>();
+		foreach (JsonElement c in doc.RootElement.GetProperty("cases").EnumerateArray())
+		{
+			int code = c[0].GetInt32();
+			seen.Add(code);
+			CrsTransformer t = CrsTransformer.Create("EPSG:" + c[1].GetInt32().ToString(CultureInfo.InvariantCulture), "EPSG:" + code.ToString(CultureInfo.InvariantCulture));
+			(double x, double y, double _) = t.Transform(c[2].GetDouble(), c[3].GetDouble());
+			// the coordinates come in the CRS's own axis order: northing then westing for the Greenland and Faroe zones, westing then northing for the Icelandic ones
+			bool northFirst = CrsRegistry.Get("EPSG:" + code.ToString(CultureInfo.InvariantCulture)).AxisDirections[0] == 'N';
+			double ex = northFirst ? c[5].GetDouble() : c[4].GetDouble();
+			double ey = northFirst ? c[4].GetDouble() : c[5].GetDouble();
+			Assert.True(Math.Abs(x - ex) < 0.005 && Math.Abs(y - ey) < 0.005, "EPSG:" + code + ": Terra " + x + ", " + y + " against PROJ " + ex + ", " + ey);
+			(double lon, double lat, double _) = t.Inverse.Transform(x, y);
+			Assert.True(Math.Abs(lon - c[2].GetDouble()) < 1e-7 && Math.Abs(lat - c[3].GetDouble()) < 1e-7, "EPSG:" + code + " round trip");
+		}
+		Assert.Equal(15, seen.Count);
+		foreach (int code in seen)
+		{
+			Assert.True(CrsRegistry.TryGet("EPSG:" + code.ToString(CultureInfo.InvariantCulture), out ICrs crs), code.ToString(CultureInfo.InvariantCulture));
+			Assert.Contains("W", crs.AxisDirections);
+		}
+	}
+
 	[Fact]
 	public void EveryCrsOfTheSweepThatTerraCannotDoIsOnTheListOfValidButNotImplementedCrs()
 	{

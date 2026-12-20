@@ -38,7 +38,8 @@ public static class RenderPipeline
 		{
 			return RenderMessages.E1084("samples " + plan.Samples.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", bounces " + plan.MaxBounces.ToString(System.Globalization.CultureInfo.InvariantCulture));
 		}
-		return null;
+		// the memory is counted before any array is allocated: a picture that cannot fit is refused here, not by an OutOfMemoryException half way
+		return RenderMemory.Check(plan);
 	}
 
 	/// <summary>Checks a scene before any work: geometry, camera, ground. Returns the blocking message or null; warnings are added to the list.</summary>

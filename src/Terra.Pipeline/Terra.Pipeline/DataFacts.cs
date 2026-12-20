@@ -14,6 +14,7 @@ public sealed record DataFacts(double Step, double Width, double Height, long No
 
 	public static DataFacts Measure(IElevationSource src, Aoi aoi, int photoCount = 0)
 	{
+		AoiGeometry.Require(aoi);
 		GridInfo info = src.Info;
 		GridWindow win = aoi.NodeWindow(info).Intersect(info.Full);
 		if (win.IsEmpty)

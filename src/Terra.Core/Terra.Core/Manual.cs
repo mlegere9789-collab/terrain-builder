@@ -119,12 +119,7 @@ public static class Manual
 			Assembly env = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, "Terra.Env", StringComparison.Ordinal));
 			if (env == null)
 			{
-				string dir = Path.GetDirectoryName(typeof(Manual).Assembly.Location);
-				string file = string.IsNullOrEmpty(dir) ? "" : Path.Combine(dir, "Terra.Env.dll");
-				if (file.Length > 0 && File.Exists(file))
-				{
-					env = Assembly.LoadFrom(file);
-				}
+				env = ShippedTerraAssemblies().FirstOrDefault((Assembly a) => string.Equals(a.GetName().Name, "Terra.Env", StringComparison.Ordinal));
 			}
 			Type t = env?.GetType("Terra.Env.NetworkStatement");
 			MethodInfo m = t?.GetMethod("Full", new[] { typeof(bool) });
@@ -149,6 +144,74 @@ public static class Manual
 		return text.Replace("{{count.settings}}", SettingsCatalog.All.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Replace("{{count.style}}", SettingsCatalog.ForSection(ModelSection.Style).Count().ToString(System.Globalization.CultureInfo.InvariantCulture));
 	}
 
+	/// <summary>
+	/// Every Terra.* library of the product that can be found: those next to Terra.Core.dll (the plug-in or tool folder), those already loaded, and those the
+	/// entry program references (they are inside the one file of a single-file program, where no folder holds them and Assembly.Location is empty). In
+	/// file-name order, each once.
+	/// </summary>
+	public static IReadOnlyList<Assembly> ShippedTerraAssemblies()
+	{
+		Dictionary<string, Assembly> found = new Dictionary<string, Assembly>(StringComparer.Ordinal);
+		try
+		{
+			string dir = AppContext.BaseDirectory;
+			// Assembly.Location is empty inside a single-file program: handled below (AppContext.BaseDirectory, the loaded and the referenced assemblies)
+#pragma warning disable IL3000
+			string here = typeof(Manual).Assembly.Location;
+#pragma warning restore IL3000
+			if (!string.IsNullOrEmpty(here))
+			{
+				dir = Path.GetDirectoryName(here);
+			}
+			if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir))
+			{
+				foreach (string file in Directory.GetFiles(dir, "Terra.*.dll").OrderBy((string f) => f, StringComparer.Ordinal))
+				{
+					string name = Path.GetFileNameWithoutExtension(file);
+					Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, name, StringComparison.Ordinal));
+					try
+					{
+						found[name] = loaded ?? Assembly.LoadFrom(file);
+					}
+					catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is FileLoadException)
+					{
+					}
+				}
+			}
+			foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+			{
+				string n = a.GetName().Name ?? "";
+				if (!a.IsDynamic && n.StartsWith("Terra.", StringComparison.Ordinal) && !found.ContainsKey(n))
+				{
+					found[n] = a;
+				}
+			}
+			Assembly entry = Assembly.GetEntryAssembly();
+			if (entry != null)
+			{
+				foreach (AssemblyName reference in entry.GetReferencedAssemblies())
+				{
+					string n = reference.Name ?? "";
+					if (!n.StartsWith("Terra.", StringComparison.Ordinal) || found.ContainsKey(n))
+					{
+						continue;
+					}
+					try
+					{
+						found[n] = Assembly.Load(reference);
+					}
+					catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is FileLoadException)
+					{
+					}
+				}
+			}
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is NotSupportedException)
+		{
+		}
+		return found.OrderBy((KeyValuePair<string, Assembly> kv) => kv.Key + ".dll", StringComparer.Ordinal).Select((KeyValuePair<string, Assembly> kv) => kv.Value).ToList();
+	}
+
 	private static readonly Regex ChapterName = new Regex("^Terra\\.[A-Za-z0-9]+\\.Manual\\.(en|fr)\\.md$", RegexOptions.CultureInvariant);
 
 	private static readonly Dictionary<string, List<string>> ChapterCache = new Dictionary<string, List<string>>();
@@ -168,27 +231,7 @@ public static class Manual
 			List<string> list = new List<string>();
 			try
 			{
-				string dir = Path.GetDirectoryName(typeof(Manual).Assembly.Location);
-				List<Assembly> assemblies = new List<Assembly>();
-				if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir))
-				{
-					foreach (string file in Directory.GetFiles(dir, "Terra.*.dll").OrderBy((string f) => f, StringComparer.Ordinal))
-					{
-						string name = Path.GetFileNameWithoutExtension(file);
-						if (name == "Terra.Core")
-						{
-							continue;
-						}
-						Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, name, StringComparison.Ordinal));
-						try
-						{
-							assemblies.Add(loaded ?? Assembly.LoadFrom(file));
-						}
-						catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is FileLoadException)
-						{
-						}
-					}
-				}
+				List<Assembly> assemblies = ShippedTerraAssemblies().Where((Assembly a) => !string.Equals(a.GetName().Name, "Terra.Core", StringComparison.Ordinal)).ToList();
 				foreach (Assembly a in assemblies)
 				{
 					foreach (string res in a.GetManifestResourceNames().OrderBy((string r) => r, StringComparer.Ordinal))

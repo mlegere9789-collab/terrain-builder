@@ -74,9 +74,9 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-4. Install without Yak
 
-**Do and expect:** In a terminal run `terra package install terrain-builder-<version>-rh8_0-any.yak` (the `terra` tool is in the package folder). It prints the folder it installs into (on Windows below `%APPDATA%\McNeel\Rhinoceros\packages\8.0\terrain-builder\<version>`, on a Mac below `~/Library/Application Support/McNeel/Rhinoceros/packages/8.0/terrain-builder/<version>`). Restart Rhino: the plug-in loads (`TerrainAbout`). `terra package uninstall` removes it.
+**Do and expect:** Unzip `TerrainBuilder-<version><label>-offline.zip` (for this package `TerrainBuilder-1.0.1-recovered-offline.zip`) and open a terminal in the unzipped folder: on **Windows** a Command Prompt, on a **Mac** the Terminal. Run `terra package install <path of>\terrain-builder-<version>-rh8_0-any.yak` (on a Mac `./terra package install <path of>/terrain-builder-<version>-rh8_0-any.yak`). On Windows `terra` is `terra.exe` of that folder, one program that needs nothing installed; if the folder does not hold it, `terra.cmd` does the same but needs the free .NET 8 Runtime from Microsoft. On a Mac it is the script `terra` (if the Mac says permission denied, run `chmod +x terra` once; it needs the .NET 8 Runtime too, not only the one inside Rhino). It prints the folder it installs into (on Windows below `%APPDATA%\McNeel\Rhinoceros\packages\8.0\terrain-builder\<version>`, on a Mac below `~/Library/Application Support/McNeel/Rhinoceros/packages/8.0/terrain-builder/<version>`). Restart Rhino: the plug-in loads (`TerrainAbout`). `terra package uninstall` removes it.
 
-**Send back:** the folder the tool printed and the output of `TerrainAbout`.
+**Send back:** the folder the tool printed, the output of `terra --version` (and which of `terra.exe`, `terra.cmd` or `./terra` you used; on Windows, whether Windows asked for confirmation before running `terra.exe`), and the output of `TerrainAbout`.
 
 ### CO-5. Self-test inside Rhino
 
@@ -405,6 +405,12 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 **Do and expect:** Run `Terrain` (the wizard) or `TerrainSettings` and find *Coordinate system you name for the model* (`Place.Crs`; type "coordinate system" in the search box). Expected: a drop-down with a text area, not a plain text box. Type `utm zone 19s`: after a moment the list shows systems whose name has those words, `EPSG:32719  WGS 84 / UTM zone 19S` among them; pick one and the text shows the name under the box. Type `EPSG:32737` and press Tab: accepted, the name appears. Type `EPSG:99999` and apply: a red sentence says it is not a coordinate system Terra knows, and the value is not kept. Type `EPSG:6244`: the sentence says it is valid but its projection method "Colombia Urban" is not implemented yet. Empty text is accepted (the files' own system is used). In a French Rhino every sentence is French. The box and its list stay fully visible at 1366 x 768 and 150 %.
 
 **Send back:** a screenshot of the open list and of the two red sentences.
+
+### CO-59. Four Rhino calls that were replaced in the audit round (sun and skylight, blocks by name, ground meshing, NURBS patches)
+
+**Do and expect:** (a) Run `TerrainSun` and apply a date and time: the sun moves and the document's skylight is on (in the Sun and Skylight settings of Rhino the skylight box is ticked); run it again for another moment: nothing complains. (b) Place a person or a tree with `TerrainFigure` or `TerrainTree` twice in the same file: open Rhino's Block Manager (`_BlockManager`): each block name appears once and the second placement uses the same block, with no message about a block that already exists. (c) Draw a closed surface (a box or a polysurface) as ground, run `TerrainTree` or `TerrainLawn` on it: the trees or the lawn appear on it (the plug-in turns the surface into a mesh to find the ground height). (d) Build a terrain with the surface mode *NURBS patches* (Surface page, or `Surface.Mode=NurbsPatches`): a NURBS surface appears in the document and `TerrainVerify` says VERIFIED.
+
+**Send back:** for each of (a) to (d), yes/no and the text of any message; for (b) a screenshot of the Block Manager.
 
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 
@@ -1478,7 +1484,7 @@ Use Rhino 8 with a fresh document unless the step says otherwise. Steps EV-3 and
 
 ### EV-17. The command line
 
-**Do and expect:** In a terminal: `terra env --lat 52.09 --lon 5.12` prints a text report with E1050 messages and exit code 3 (nothing is allowed); `terra env --lat 52.09 --lon 5.12 --online --out report` writes the files; `terra env providers` lists the services and the consent text; `terra env cache --clear` empties the saved copies.
+**Do and expect:** In a terminal opened in the unzipped offline folder (Windows: `terra` is `terra.exe` or `terra.cmd`; Mac: `./terra`; see CO-4 for the .NET 8 Runtime they may need): `terra env --lat 52.09 --lon 5.12` prints a text report with E1050 messages and exit code 3 (nothing is allowed); `terra env --lat 52.09 --lon 5.12 --online --out report` writes the files; `terra env providers` lists the services and the consent text; `terra env cache --clear` empties the saved copies.
 
 **Send back:** the output and the exit codes.
 

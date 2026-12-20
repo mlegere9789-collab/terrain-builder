@@ -22,7 +22,8 @@ public sealed class PlantingInput
 	/// <summary>Ground height in metres at (x, y); NaN = no terrain there; null = flat.</summary>
 	public Func<double, double, double> Ground;
 
-	public double Latitude = 45.0;
+	/// <summary>NaN = not given (refused: no place is assumed).</summary>
+	public double Latitude = double.NaN;
 
 	public DateTime Today = DateTime.Today;
 
@@ -118,6 +119,10 @@ public static class Planting
 		{
 			throw FloraErrors.Of(FloraMessages.TooManyInstances(plan.Requests.Count, max));
 		}
+		if (!FM.Finite(input.Latitude) || Math.Abs(input.Latitude) > 90.0)
+		{
+			throw FloraErrors.Of(FloraMessages.NoLatitude());
+		}
 		if (s.Bool("Tree.ClimateCheck"))
 		{
 			string zone = FloraSite.Zone(s.Get("Lawn.ClimateZone"), input.Latitude);
@@ -138,6 +143,7 @@ public static class Planting
 		plan.BlockSettings = s.ToBlockSettings(input.Latitude, input.Today);
 		plan.BlockSettings.BaseSeed = input.Seed;
 		plan.Blocks = BlockPlanner.Plan(plan.Requests, plan.BlockSettings);
+		plan.Messages.AddRange(plan.Blocks.Messages);
 		plan.Messages.Add(FloraMessages.BlocksReused(plan.Requests.Count, plan.Blocks.Blocks.Count));
 		return plan;
 	}

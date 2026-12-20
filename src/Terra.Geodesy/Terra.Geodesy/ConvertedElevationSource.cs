@@ -32,7 +32,9 @@ public sealed class ConvertedElevationSource : IElevationSource
 		_model = model;
 		_toOrthometric = toOrthometric;
 		GridInfo info = inner.Info;
-		_toGeographic = CrsTransformer.Create(CrsParser.Parse(string.IsNullOrEmpty(info.Horizontal) ? "EPSG:2154" : info.Horizontal), CrsRegistry.Get("EPSG:4258"), new TransformOptions
+		// no coordinate system is never replaced by a national one: a grid that names none cannot be converted between height systems (E201)
+		ModelCrs.RequireNamed(info.Horizontal);
+		_toGeographic = CrsTransformer.Create(CrsParser.Parse(info.Horizontal), CrsRegistry.Get("EPSG:4258"), new TransformOptions
 		{
 			AllowBallpark = false
 		});

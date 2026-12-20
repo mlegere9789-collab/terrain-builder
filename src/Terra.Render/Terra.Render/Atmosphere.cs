@@ -29,6 +29,25 @@ public sealed class PlaceRequest
 
 	public bool Moon { get; set; }
 
+	/// <summary>
+	/// The coordinate system of the model and the position (in that system's own units) of a point of it, when the place is to be found from the model instead of typed:
+	/// used only while <see cref="Latitude"/> is not a number. Empty = none.
+	/// </summary>
+	public string StampCrs { get; set; } = "";
+
+	public double StampX { get; set; }
+
+	public double StampY { get; set; }
+
+	/// <summary>True when the direction of north is to come from the model's coordinate system (grid convergence) instead of <see cref="NorthAngleDeg"/>.</summary>
+	public bool NorthFromStamp { get; set; }
+
+	/// <summary>True when the user typed the angle of north (it then wins over the one found from the model).</summary>
+	public bool NorthTyped { get; set; }
+
+	/// <summary>True when the latitude and the longitude are numbers (typed or taken from somewhere); false when the place has still to be found.</summary>
+	public bool HasPosition => !double.IsNaN(Latitude) && !double.IsNaN(Longitude);
+
 	public PlaceRequest Clone()
 	{
 		return (PlaceRequest)MemberwiseClone();
@@ -41,6 +60,15 @@ public sealed class SunPlacing
 	public SunSite Site { get; set; }
 
 	public SunPosition Position { get; set; }
+
+	/// <summary>The Moon at the same place and moment (computed when the picture is lit by the moon, null otherwise).</summary>
+	public MoonPosition Moon { get; set; }
+
+	/// <summary>Unit direction to the Moon in scene coordinates (zero when <see cref="Moon"/> is null).</summary>
+	public V3 MoonDirection { get; set; }
+
+	/// <summary>Unit direction to the sun in scene coordinates (always).</summary>
+	public V3 SunDirectionVector { get; set; }
 
 	public double UnixSeconds { get; set; }
 
@@ -55,17 +83,25 @@ public sealed class SunPlacing
 	public static SunPlacing Compute(PlaceRequest p)
 	{
 		SunPlacing r = new SunPlacing();
+		bool fromModel = !p.HasPosition && !string.IsNullOrWhiteSpace(p.StampCrs);
 		SunOptions o = new SunOptions
 		{
-			PlaceMode = SunPlaceMode.Manual,
+			PlaceMode = fromModel ? SunPlaceMode.Auto : SunPlaceMode.Manual,
 			Latitude = p.Latitude,
 			Longitude = p.Longitude,
 			ElevationM = p.ElevationM,
 			TimeZone = p.TimeZone ?? "",
-			NorthMode = SunNorthMode.Manual,
+			NorthMode = (fromModel && p.NorthFromStamp) ? SunNorthMode.Auto : SunNorthMode.Manual,
 			NorthAngleDeg = p.NorthAngleDeg,
 		};
-		SunSite site = SunSiteResolver.Resolve(new SiteInputs { Options = o });
+		SunSite site = SunSiteResolver.Resolve(new SiteInputs
+		{
+			Options = o,
+			HasStamp = fromModel,
+			StampCrs = p.StampCrs ?? "",
+			StampOriginX = p.StampX,
+			StampOriginY = p.StampY,
+		});
 		r.Messages.AddRange(site.Messages);
 		r.Site = site;
 		if (!site.Ok)
@@ -84,6 +120,15 @@ public sealed class SunPlacing
 		r.Position = Solar.At(site.Observer, unix);
 		Vec3 d = site.Frame.SunDirection(r.Position);
 		r.Direction = new V3(d.X, d.Y, d.Z).Unit();
+		r.SunDirectionVector = r.Direction;
+		if (p.Moon)
+		{
+			// lit by the moon: the light comes from the real Moon of that place and moment (position and phase), not from the sun
+			r.Moon = Lunar.At(site.Observer, unix);
+			Vec3 md = site.Frame.Direction(r.Moon.Azimuth, r.Moon.ElevationGeometric);
+			r.MoonDirection = new V3(md.X, md.Y, md.Z).Unit();
+			r.Direction = r.MoonDirection;
+		}
 		return r;
 	}
 
@@ -103,6 +148,12 @@ public sealed class SunPlacing
 		sky.GroundAlbedo = Rm.Sat(p.GroundAlbedo);
 		sky.DistanceAu = r.Position.DistanceAu > 0.9 && r.Position.DistanceAu < 1.1 ? r.Position.DistanceAu : 1.0;
 		sky.Moon = p.Moon;
+		if (p.Moon && r.Moon != null)
+		{
+			sky.MoonIlluminatedFraction = r.Moon.IlluminatedFraction;
+			sky.MoonPhaseAngleDeg = r.Moon.PhaseAngleDeg;
+			sky.MoonSunDirection = r.SunDirectionVector;
+		}
 		scene.Sky = sky;
 		scene.Place = new ScenePlace
 		{
@@ -113,8 +164,22 @@ public sealed class SunPlacing
 			Local = p.Local,
 			SunAzimuthDeg = r.Position.Azimuth,
 			SunElevationDeg = r.Position.ElevationGeometric,
+			Basis = r.Site.PlaceSource == SiteSource.TerrainModel ? "model" : "typed",
 		};
-		if (r.Position.ElevationGeometric < -0.8333 && !p.Moon)
+		if (r.Moon != null)
+		{
+			scene.Place.MoonAzimuthDeg = r.Moon.Azimuth;
+			scene.Place.MoonElevationDeg = r.Moon.ElevationGeometric;
+			scene.Place.MoonIlluminatedFraction = r.Moon.IlluminatedFraction;
+		}
+		if (p.Moon && r.Moon != null)
+		{
+			if (r.Moon.ElevationGeometric < -0.5667)
+			{
+				r.Messages.Add(RenderInputMessages.W1158(r.Moon.ElevationGeometric));
+			}
+		}
+		else if (r.Position.ElevationGeometric < -0.8333 && !p.Moon)
 		{
 			r.Messages.Add(RenderMessages.W1087(r.Position.ElevationGeometric));
 		}

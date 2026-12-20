@@ -121,8 +121,10 @@ public static class SensitivityMath
 				{
 					num3++;
 				}
-				int num5 = (int)(num4 / 0.001);
-				hist[(num5 >= 100000) ? 100000 : num5]++;
+				// a difference above 100 m (or one that is not a number) goes in the last bin: the cast of a huge double to int is undefined and gave a negative index
+				double scaled = num4 / 0.001;
+				int num5 = (double.IsNaN(scaled) || scaled < 0.0) ? 0 : ((scaled >= 100000.0) ? 100000 : (int)scaled);
+				hist[num5]++;
 			}
 		}
 		if (num == 0L)

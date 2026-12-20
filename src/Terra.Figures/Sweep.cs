@@ -108,7 +108,6 @@ internal sealed class Zone
 
 	public double Mul = 1.0;
 
-	public Func<double, int> BySector;
 
 	public Zone(double s0, double s1, int material, double mul = 1.0)
 	{
