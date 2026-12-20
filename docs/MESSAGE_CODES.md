@@ -528,3 +528,4 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 | Code | Severity | Meaning | Where |
 |---|---|---|---|
 | E1150 | block | The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata. | `Auditor` rule A-12 |
+| E1151 | block | A point file states no coordinate system and none was given. | `terra points` |

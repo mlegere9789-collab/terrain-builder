@@ -245,6 +245,26 @@ internal static class PointsCli
 		}
 	}
 
+	/// <summary>The name of the coordinate system that a LAS file defines by WKT text without an EPSG code ("" when it has none or is not a LAS file).</summary>
+	private static string WktNameOf(string path)
+	{
+		try
+		{
+			using PointCloudFile p = PointCloudFile.Open(path);
+			string wkt = Terra.City.FilePointProvider.WktOf(p);
+			if (wkt.Length == 0)
+			{
+				return "";
+			}
+			System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(wkt, "(?:PROJCRS|PROJCS|COMPD_CS|COMPOUNDCRS)\\[\"([^\"]+)\"", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+			return m.Success ? m.Groups[1].Value : "WKT";
+		}
+		catch (Exception ex) when (ex is IOException || ex is TerraException || ex is InvalidDataException)
+		{
+			return "";
+		}
+	}
+
 	public static int Points(string[] a)
 	{
 		List<string> list = new List<string>();
@@ -270,7 +290,15 @@ internal static class PointsCli
 		Job job = new Job();
 		OptionsCli.Apply(job, a);
 		HashSet<int> hashSet = Opt(a, "--classes", "2,66,9").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToHashSet();
-		using PointCloudSet pointCloudSet = PointCloudSet.Open(list, census: true, default(CancellationToken), job.Input, (string _) => (Crs: "EPSG:2154", Vertical: "EPSG:5720"));
+		// the coordinate system of a file that states none is the one the user names (--crs, or Place.Crs through --set); nothing is ever assumed
+		string namedCrs = Opt(a, "--crs", "");
+		if (string.IsNullOrWhiteSpace(namedCrs))
+		{
+			namedCrs = job.Place.Crs ?? "";
+		}
+		namedCrs = namedCrs.Trim();
+		using PointCloudSet pointCloudSet = PointCloudSet.Open(list, census: true, default(CancellationToken), job.Input, (string _) => (Crs: namedCrs, Vertical: ""));
+		int missingCrs = 0;
 		foreach (CloudInfo info in pointCloudSet.Infos)
 		{
 			if (info.LoadError != null)
@@ -278,13 +306,23 @@ internal static class PointsCli
 				Console.WriteLine($"{info.Name}: {info.LoadError}");
 				continue;
 			}
+			string wktName = (info.Crs.Length == 0) ? WktNameOf(info.Path) : "";
+			if (info.Crs.Length == 0 && wktName.Length == 0)
+			{
+				missingCrs++;
+			}
 			PointBounds value = info.Bounds.Value;
-			Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0}: {1}, {2:N0} points, CRS {3}{4}{5}, extent {6:F2},{7:F2} to {8:F2},{9:F2}, z {10:F2}..{11:F2}, {12}, sha256 {13}...", info.Name, info.Format, info.PointCount, info.Crs, info.CrsAssumed ? " (assumed: the file states none)" : "", (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "", value.MinX, value.MinY, value.MaxX, value.MaxY, value.MinZ, value.MaxZ, info.HasClassification ? "classified" : ("no classification (treated as class " + info.ClasslessAs + ")"), info.Sha256.Substring(0, 16))));
+			Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0}: {1}, {2:N0} points, CRS {3}{4}{5}, extent {6:F2},{7:F2} to {8:F2},{9:F2}, z {10:F2}..{11:F2}, {12}, sha256 {13}...", info.Name, info.Format, info.PointCount, (info.Crs.Length > 0) ? info.Crs : ((wktName.Length > 0) ? ("defined in the file by a WKT text without an EPSG code: " + wktName) : "none (the file states none)"), info.CrsAssumed ? " (named by you: the file states none)" : "", (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "", value.MinX, value.MinY, value.MaxX, value.MaxY, value.MinZ, value.MaxZ, info.HasClassification ? "classified" : ("no classification (treated as class " + info.ClasslessAs + ")"), info.Sha256.Substring(0, 16))));
 		}
 		List<AuditItem> list2 = PointCloudAudit.Census(pointCloudSet.Infos.Where((CloudInfo i) => i.LoadError == null).ToList(), new AuditOptions(), hashSet);
 		foreach (AuditItem item in list2)
 		{
 			Console.WriteLine($"{item.Id,-6} {item.Status,-6} {item.Name}: {item.Evidence}");
+		}
+		if (missingCrs > 0)
+		{
+			Console.Error.WriteLine(InputMessages.E1151(string.Join(", ", pointCloudSet.Infos.Where((CloudInfo i) => i.LoadError == null && i.Crs.Length == 0 && WktNameOf(i.Path).Length == 0).Select((CloudInfo i) => i.Name))));
+			return 2;
 		}
 		string text = Opt(a, "--bbox", "");
 		if (text != null && text.Length > 0)

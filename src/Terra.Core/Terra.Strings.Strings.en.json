@@ -4786,5 +4786,9 @@
  "msg.E1150.en": "The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata.",
  "msg.E1150.fixen": "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file.",
  "msg.E1150.text": "The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata.",
- "msg.E1150.fix": "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file."
+ "msg.E1150.fix": "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file.",
+ "msg.E1151.en": "A point file states no coordinate system and none was given.",
+ "msg.E1151.fixen": "Name the coordinate system with --crs EPSG:n (the system the coordinates are in); nothing is assumed.",
+ "msg.E1151.text": "A point file states no coordinate system and none was given.",
+ "msg.E1151.fix": "Name the coordinate system with --crs EPSG:n (the system the coordinates are in); nothing is assumed."
 }
