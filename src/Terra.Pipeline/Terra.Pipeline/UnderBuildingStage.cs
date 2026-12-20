@@ -108,19 +108,13 @@ public static class UnderBuildingStage
 		return crs;
 	}
 
-	public static string ToGeoJson(UnderBuildingResult r, string attribution = "")
+	public static string ToGeoJson(UnderBuildingResult r, string attribution = "", GeoJsonCoordinates coordinates = GeoJsonCoordinates.Wgs84)
 	{
 		CultureInfo inv = CultureInfo.InvariantCulture;
+		GeoJsonSpace.Require(r.Crs ?? "", coordinates);
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.Append("{\"type\":\"FeatureCollection\",\"name\":\"terrain_under_buildings\"");
-		if (CrsName(r.Crs).Length > 0)
-		{
-			stringBuilder.Append(",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":").Append(JsonSerializer.Serialize(CrsName(r.Crs))).Append("}}");
-		}
-		else
-		{
-			stringBuilder.Append(",\"crs_not_recorded\":true");
-		}
+		stringBuilder.Append(GeoJsonSpace.Members(r.Crs ?? "", coordinates));
 		if (attribution.Length > 0)
 		{
 			stringBuilder.Append(",\"attribution\":").Append(JsonSerializer.Serialize(attribution)).Append(",\"license\":")
@@ -145,12 +139,12 @@ public static class UnderBuildingStage
 				{
 					stringBuilder.Append(',');
 				}
-				stringBuilder.Append('[').Append(Ring(list[i], inv));
+				stringBuilder.Append('[').Append(Ring(list[i], inv, r.Crs ?? "", coordinates));
 				foreach (double[] item in list2)
 				{
 					if (Inside(item, list[i]))
 					{
-						stringBuilder.Append(',').Append(Ring(item, inv));
+						stringBuilder.Append(',').Append(Ring(item, inv, r.Crs ?? "", coordinates));
 					}
 				}
 				stringBuilder.Append(']');
@@ -169,7 +163,7 @@ public static class UnderBuildingStage
 		}
 	}
 
-	private static string Ring(double[] xy, CultureInfo inv)
+	private static string Ring(double[] xy, CultureInfo inv, string crs, GeoJsonCoordinates coordinates)
 	{
 		StringBuilder stringBuilder = new StringBuilder("[");
 		int num = xy.Length / 2;
@@ -180,9 +174,7 @@ public static class UnderBuildingStage
 			{
 				stringBuilder.Append(',');
 			}
-			stringBuilder.Append('[').Append(xy[2 * num2].ToString("R", inv)).Append(',')
-				.Append(xy[2 * num2 + 1].ToString("R", inv))
-				.Append(']');
+			stringBuilder.Append(GeoJsonSpace.Position2(crs, coordinates, xy[2 * num2], xy[2 * num2 + 1]));
 		}
 		return stringBuilder.Append(']').ToString();
 	}
@@ -218,9 +210,9 @@ public static class UnderBuildingStage
 		return flag;
 	}
 
-	public static void WriteGeoJson(string path, UnderBuildingResult r, string attribution = "")
+	public static void WriteGeoJson(string path, UnderBuildingResult r, string attribution = "", GeoJsonCoordinates coordinates = GeoJsonCoordinates.Wgs84)
 	{
-		File.WriteAllText(path, ToGeoJson(r, attribution), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+		File.WriteAllText(path, ToGeoJson(r, attribution, coordinates), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 	}
 
 	public static string ToCsv(UnderBuildingResult r)
