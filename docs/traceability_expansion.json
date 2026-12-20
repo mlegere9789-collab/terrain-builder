@@ -3872,7 +3872,8 @@
     "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryStringKeyUsedByTheRhinoLayerExistsInBothLanguagesWithTheSamePlaceholders",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.TheMovedCommandTextsAreTranslatedNotCopied",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryPromptThatMentionsEnterAcceptsEnter",
-    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters"
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.EveryMovedCommandTextFormatsInBothLanguages"
    ]
   },
   {

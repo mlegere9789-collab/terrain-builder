@@ -294,6 +294,34 @@ public sealed class ManualNotesAndStringsTests
 	}
 
 	[Fact]
+	public void EveryMovedCommandTextFormatsInBothLanguages()
+	{
+		bool was = Localization.French;
+		int formatted = 0;
+		try
+		{
+			foreach (bool french in new[] { false, true })
+			{
+				Localization.French = french;
+				foreach (string key in Localization.Keys.Where(k => k.StartsWith("cmd.", StringComparison.Ordinal)))
+				{
+					string template = Localization.T(key);
+					int n = Regex.Matches(template.Replace("{{", "").Replace("}}", ""), @"\{(\d+)").Select(m => int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture)).DefaultIfEmpty(-1).Max() + 1;
+					object[] args = Enumerable.Range(0, n).Select(i => (object)(i + 1.5)).ToArray();
+					string shown = Localization.F(key, args);
+					Assert.DoesNotContain("{0", shown.Replace("{{", ""));
+					formatted++;
+				}
+			}
+		}
+		finally
+		{
+			Localization.French = was;
+		}
+		Assert.True(formatted > 500, "formatted: " + formatted);
+	}
+
+	[Fact]
 	public void FrenchSaysPlugInWhereEnglishDoesAndTheLabelsExplainTheErrorBound()
 	{
 		var en = Localization.Table("en");
