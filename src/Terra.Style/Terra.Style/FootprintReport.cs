@@ -44,53 +44,19 @@ public sealed class FootprintReport
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(26, 3, stringBuilder2);
-		handler.AppendFormatted(Name);
-		handler.AppendLiteral(": area ");
-		handler.AppendFormatted(AreaM2.ToString("0.0", invariantCulture));
-		handler.AppendLiteral(" m2, ");
-		handler.AppendFormatted(GroundPoints);
-		handler.AppendLiteral(" ground points");
-		stringBuilder3.AppendLine(ref handler);
+		stringBuilder3.AppendLine($"{Name}: area {AreaM2.ToString("0.0", invariantCulture)} m2, {GroundPoints} ground points");
 		foreach (CornerElevation corner in Corners)
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(24, 4, stringBuilder2);
-			handler.AppendLiteral("  corner ");
-			handler.AppendFormatted(corner.Index + 1);
-			handler.AppendLiteral(": x ");
-			handler.AppendFormatted(corner.X.ToString("0.###", invariantCulture));
-			handler.AppendLiteral(" y ");
-			handler.AppendFormatted(corner.Y.ToString("0.###", invariantCulture));
-			handler.AppendLiteral(" ground ");
-			handler.AppendFormatted(corner.OnTerrain ? corner.Z.ToString("0.000", invariantCulture) : "no data");
-			stringBuilder4.AppendLine(ref handler);
+			stringBuilder4.AppendLine($"  corner {corner.Index + 1}: x {corner.X.ToString("0.###", invariantCulture)} y {corner.Y.ToString("0.###", invariantCulture)} ground {((corner.OnTerrain ? corner.Z.ToString("0.000", invariantCulture) : "no data"))}");
 		}
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder5 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(28, 3, stringBuilder2);
-		handler.AppendLiteral("  ground min ");
-		handler.AppendFormatted(MinZ.ToString("0.000", invariantCulture));
-		handler.AppendLiteral("  max ");
-		handler.AppendFormatted(MaxZ.ToString("0.000", invariantCulture));
-		handler.AppendLiteral("  mean ");
-		handler.AppendFormatted(MeanZ.ToString("0.000", invariantCulture));
-		handler.AppendLiteral(" m");
-		stringBuilder5.AppendLine(ref handler);
+		stringBuilder5.AppendLine($"  ground min {MinZ.ToString("0.000", invariantCulture)}  max {MaxZ.ToString("0.000", invariantCulture)}  mean {MeanZ.ToString("0.000", invariantCulture)} m");
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder6 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(70, 4, stringBuilder2);
-		handler.AppendLiteral("  mean slope ");
-		handler.AppendFormatted(MeanSlopeDeg.ToString("0.00", invariantCulture));
-		handler.AppendLiteral(" deg (plane fit), aspect ");
-		handler.AppendFormatted((Plane?.AspectDeg ?? double.NaN).ToString("0", invariantCulture));
-		handler.AppendLiteral(" deg, rms ");
-		handler.AppendFormatted((Plane?.RmsResidual ?? double.NaN).ToString("0.000", invariantCulture));
-		handler.AppendLiteral(" m; surface slope ");
-		handler.AppendFormatted(MeanSurfaceSlopeDeg.ToString("0.00", invariantCulture));
-		handler.AppendLiteral(" deg");
-		stringBuilder6.AppendLine(ref handler);
+		stringBuilder6.AppendLine($"  mean slope {MeanSlopeDeg.ToString("0.00", invariantCulture)} deg (plane fit), aspect {((Plane?.AspectDeg ?? double.NaN).ToString("0", invariantCulture))} deg, rms {((Plane?.RmsResidual ?? double.NaN).ToString("0.000", invariantCulture))} m; surface slope {MeanSurfaceSlopeDeg.ToString("0.00", invariantCulture)} deg");
 		foreach (Msg message in Messages)
 		{
 			stringBuilder.AppendLine("  " + message);

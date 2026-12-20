@@ -2187,9 +2187,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	private (double, double)? DataHeightRange()
 	{
-		List<TileStats> list = (from t in _r.Audit?.Tiles
-			where t.LoadError == null && t.Stats != null
-			select t.Stats).ToList();
+		List<TileStats> list = _r.Audit?.Tiles.Where((TileInfo t) => t.LoadError == null && t.Stats != null).Select((TileInfo t) => t.Stats).ToList();
 		if (list == null || list.Count <= 0)
 		{
 			return null;

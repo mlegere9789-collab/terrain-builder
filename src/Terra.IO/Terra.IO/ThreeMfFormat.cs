@@ -53,15 +53,7 @@ public static class ThreeMfFormat
 		StringBuilder sb = new StringBuilder(mesh.Vertices.Length * 24);
 		sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 		StringBuilder stringBuilder = sb;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(53, 3, stringBuilder);
-		handler.AppendLiteral("<model unit=\"");
-		handler.AppendFormatted(opt.Units.ThreeMfUnit);
-		handler.AppendLiteral("\" xml:lang=\"en-US\" xmlns=\"");
-		handler.AppendFormatted("http://schemas.microsoft.com/3dmanufacturing/core/2015/02");
-		handler.AppendLiteral("\" xmlns:m=\"");
-		handler.AppendFormatted("http://schemas.microsoft.com/3dmanufacturing/material/2015/02");
-		handler.AppendLiteral("\">\n");
-		stringBuilder.Append(ref handler);
+		stringBuilder.Append($"<model unit=\"{opt.Units.ThreeMfUnit}\" xml:lang=\"en-US\" xmlns=\"{("http://schemas.microsoft.com/3dmanufacturing/core/2015/02")}\" xmlns:m=\"{("http://schemas.microsoft.com/3dmanufacturing/material/2015/02")}\">\n");
 		Meta("Title", opt.Title);
 		Meta("Designer", "Terrain Builder");
 		Meta("Description", (opt.Description.Length > 0) ? (opt.Description + " | " + opt.Units.Stamp) : opt.Units.Stamp);
