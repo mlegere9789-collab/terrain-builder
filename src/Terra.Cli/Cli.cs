@@ -332,6 +332,9 @@ internal static class Cli
 			case "stack":
 				result = ExtrasCli.Stack(a);
 				break;
+			case "materials":
+				result = MaterialsCli.Run(a);
+				break;
 			default:
 				result = Help();
 				break;
@@ -519,7 +522,7 @@ internal static class Cli
 
 	private static int Help()
 	{
-		Console.WriteLine("terra place|providers|tiles|package|golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack  (see source headers; TinCommands.cs lists the build flags)");
+		Console.WriteLine("terra place|providers|tiles|package|golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack|materials  (see source headers; TinCommands.cs lists the build flags)");
 		return 1;
 	}
 

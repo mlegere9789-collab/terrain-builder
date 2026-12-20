@@ -283,6 +283,218 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainLawn` | Make a lawn from an outline: grass mixture, mowing stripes, yearly water and mowing plan |
 | `TerrainFloraEdit` | Change selected trees or lawns; only what changed is rebuilt |
 | `TerrainAbout` | Version and credits |
+| `TerrainMaterial` | Put a realistic material (brick, grass, slate ...) on selected surfaces, with undo |
+| `TerrainSky` | Choose the sky that lights the scene: clear, overcast, sunset, night |
+
+## Materials and sky {#materials}
+
+TerrainMaterial puts a realistic material on the surfaces you select, in one click: a selected wall becomes brick, a roof becomes slate or tiles, a lawn becomes grass, a lake becomes water. TerrainSky sets the sky that lights the scene and shows as the background. Both work anywhere on Earth, in any model unit, and need no download: the textures and the skies are drawn by Terrain Builder itself and are free to use (CC0).
+
+### Quick start {#materials-quick}
+
+1. Select a wall, a roof, a surface or a mesh. Example: a wall of a house in Utrecht.
+2. Run `TerrainMaterial` (or press Materials in the Terrain Builder panel). Press Enter to open the material window.
+3. Type "brick" in the search box, pick **Red brick**, then press **Apply to the selection**.
+4. The wall now shows real-size bricks, running along the wall with the courses level. Rhino's Undo, or the **Undo the last material** button, brings the old material back.
+
+You can also answer in words with the option **Ask**: for example "make the selected wall red brick, twice as big", "toit en ardoise", "20 percent smaller", "rotate 45 degrees", "make it shinier", "overcast sky" or "undo". Unclear requests are never carried out; Terrain Builder asks which one you mean.
+
+### The material window {#materials-window}
+
+- **Search and categories.** Type words in English or French (for example "brique rouge", "slate roof", "lawn"). The best matches come first. Choose a category to narrow the list: Ground and nature, Water, Masonry and plaster, Roofs, Wood, Metals, Glass, Roads and paving, Finishes and other.
+- **Preview.** Two by two tiles, lit, so you can see the relief and check that the pattern joins without a visible seam.
+- **Pattern size.** 100 % is the real size (a brick is 21.5 cm long). The size follows the model units, so a model in millimetres, metres or feet gets the same real bricks.
+- **Rotation, shine, relief.** Turn the pattern (for example 90 degrees for boards that run the other way), make the material shinier or duller, and make bumps and joints stronger or flatter.
+- **Colour tint.** Choose a colour (a blue brick, a green roof). The tint keeps the lightness of the material.
+- **Texture quality.** 256 to 2048 pixels per side. 1024 is a good balance; larger textures make the Rhino file bigger.
+- **More settings.** Start the pattern at a different place on each object (on by default), choose the material from the kind of surface, split off a picked face, and the pattern seed.
+- **Buttons.** Apply to the selection, Pick surfaces, Undo the last material, Save as image files (the colour, normal, roughness and height maps plus a small description in glTF form, for other programs), Close. The window scrolls on small screens.
+
+### How the pattern is placed {#materials-uv}
+
+Terrain Builder looks at the selected surface in model units: how much of it is level, vertical or sloped, and which way it faces. A **wall** gets a pattern that runs along the wall with up as up. A **roof slope** gets rows along the eaves and courses that climb the slope. **Level ground and water** get the pattern laid on the horizontal plane, anchored on the model origin so neighbouring pieces of ground line up. A surface with **several orientations** (a whole building) gets box mapping aligned with its walls. One tile of the texture always covers the real size of the material times your size setting, whatever the model unit is. If the document has no length unit, metres are assumed and a warning says so.
+
+With the option **Choose the material from the kind of surface**, each object gets a fitting material by its orientation and by the name of its layer or object (roof, toit, murs, water ...).
+
+### Undo {#materials-undo}
+
+Every application is one step in Rhino's Undo list. In addition, the option **Undo** of TerrainMaterial restores the material each object had before, even after you saved and reopened the file, because Terrain Builder stores that on the object (user text keys starting with `Terra.Material`). The materials with their textures are stored inside the Rhino document, so the file can be sent to someone else without extra image files.
+
+### The sky {#materials-sky}
+
+`TerrainSky` lists the sky set: clear noon, clear morning and afternoon, golden hour, sunrise, sunset, blue hour, overcast, partly cloudy, hazy summer, low winter sun, tropical high sun, stormy and a moonlit night. Each sky is drawn as a high dynamic range image (Radiance .hdr) with a physically scaled sun, so it gives believable light and shadows. You choose its width (512 to 4096 pixels) and brightness, and whether it also lights the document. The image is saved in the Terrain Builder settings folder and set as the environment of the Rhino document (background, reflections and sky light).
+
+### Command line {#materials-commands}
+
+Without Rhino, `terra materials list [--lang fr] [--category Roof] [--search brick]`, `terra materials bake brick-red folder --size 1024 [--tint #2E5E9E]` (writes the colour, normal, roughness and height images and a glTF description), `terra materials ask "make the wall red brick"` (shows how a request is understood), `terra materials skies` and `terra materials sky golden-hour sky.hdr --width 2048 --preview sky.png`.
+
+`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in TerrainSettings under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale 1.5`).
+
+### Examples from around the world {#materials-examples}
+
+| Place | Request |
+|---|---|
+| Utrecht | the selected wall in `brick-yellow` |
+| Valparaíso | all the roofs in `roof-metal-seam`, tinted blue |
+| Nairobi | the ground in `soil-clay`, a `grass-dry` lawn |
+| Kyoto | the floor in `wood-oak-planks`, the roof in `roof-clay-plain` |
+| Bern | the facade in `stone-ashlar`, the sky `overcast` |
+| Austin | the roads in `asphalt-new`, the sky `clear-noon` |
+
+### The material library {#materials-library}
+
+**Ground and nature**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `grass-lawn` | Lawn grass | 1 × 1 |
+| `grass-meadow` | Meadow grass | 1.5 × 1.5 |
+| `grass-dry` | Dry grass | 1 × 1 |
+| `soil-dark` | Dark soil | 1.5 × 1.5 |
+| `soil-clay` | Clay soil | 1.5 × 1.5 |
+| `mud` | Mud | 1.5 × 1.5 |
+| `sand-beach` | Beach sand | 2 × 2 |
+| `sand-desert` | Desert sand | 3 × 3 |
+| `gravel` | Gravel | 1 × 1 |
+| `pebbles` | Pebbles | 1 × 1 |
+| `snow` | Snow | 2 × 2 |
+| `forest-floor` | Forest floor | 1.5 × 1.5 |
+| `rock-granite` | Granite rock | 2 × 2 |
+| `rock-limestone` | Limestone rock | 3 × 3 |
+| `moss` | Moss | 0.8 × 0.8 |
+| `ice` | Ice | 3 × 3 |
+
+**Water**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `water-calm` | Calm water | 6 × 6 |
+| `water-ripple` | Rippled water | 5 × 5 |
+| `water-sea` | Sea water | 20 × 20 |
+| `water-pool` | Pool water | 3 × 3 |
+
+**Masonry and plaster**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `brick-red` | Red brick | 1.8 × 1.2 |
+| `brick-yellow` | Yellow brick | 1.8 × 1.2 |
+| `brick-brown` | Dark brown brick | 1.8 × 1.2 |
+| `brick-white` | White painted brick | 1.8 × 1.2 |
+| `brick-grey` | Grey brick | 1.8 × 1.2 |
+| `concrete-smooth` | Smooth concrete | 2 × 2 |
+| `concrete-rough` | Rough concrete | 2 × 2 |
+| `concrete-block` | Concrete blocks | 1.6 × 1.6 |
+| `stone-ashlar` | Ashlar stone | 2.4 × 2.4 |
+| `stone-rubble` | Rubble stone wall | 2 × 1.4 |
+| `stone-sandstone` | Sandstone | 2.4 × 2.4 |
+| `marble-white` | White marble | 2 × 2 |
+| `granite-polished` | Polished granite | 1 × 1 |
+| `plaster-white` | White plaster | 2 × 2 |
+| `plaster-ochre` | Ochre plaster | 2 × 2 |
+| `plaster-grey` | Grey render | 2 × 2 |
+| `tile-terracotta` | Terracotta tiles | 1.2 × 1.2 |
+| `tile-ceramic` | White ceramic tiles | 2 × 2 |
+
+**Roofs**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `roof-clay-tiles` | Clay roof tiles | 1.5 × 2.24 |
+| `roof-clay-plain` | Plain clay tiles | 1.8 × 2 |
+| `roof-slate` | Slate roof | 1.2 × 2 |
+| `roof-shingle` | Asphalt shingles | 1.6 × 1.7 |
+| `roof-metal-seam` | Standing seam metal roof | 2.7 × 2.7 |
+| `roof-concrete-tiles` | Concrete roof tiles | 1.8 × 2.24 |
+| `roof-green` | Green roof (sedum) | 1.5 × 1.5 |
+| `roof-gravel` | Gravel flat roof | 1 × 1 |
+| `roof-membrane` | Roofing membrane | 2 × 2 |
+| `roof-thatch` | Thatch | 2 × 2 |
+
+**Wood**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `wood-oak-planks` | Oak floorboards | 2.4 × 1.4 |
+| `wood-pine` | Pine boards | 2.4 × 1.2 |
+| `wood-walnut` | Walnut | 2.4 × 1.2 |
+| `wood-cladding` | Vertical wood cladding | 1.4 × 2.4 |
+| `wood-weathered` | Weathered grey wood | 2.4 × 1.2 |
+| `wood-decking` | Timber decking | 2.4 × 1.2 |
+
+**Metals**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `steel-brushed` | Brushed steel | 1 × 1 |
+| `aluminium` | Aluminium | 1 × 1 |
+| `copper-new` | New copper | 1 × 1 |
+| `copper-patina` | Copper patina | 1.5 × 1.5 |
+| `steel-corrugated` | Corrugated steel | 1.8 × 1.8 |
+| `iron-rusted` | Rusted iron | 1.5 × 1.5 |
+| `zinc` | Zinc | 2 × 2 |
+| `brass` | Brass | 1 × 1 |
+| `steel-painted` | Dark painted steel | 2 × 2 |
+
+**Glass**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `glass-clear` | Clear glass | 2 × 2 |
+| `glass-blue` | Blue-tinted glass | 2 × 2 |
+| `glass-green` | Green-tinted glass | 2 × 2 |
+| `glass-frosted` | Frosted glass | 2 × 2 |
+| `glass-mirror` | Mirror glass | 2 × 2 |
+
+**Roads and paving**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `asphalt-new` | New asphalt | 2 × 2 |
+| `asphalt-worn` | Worn asphalt | 2 × 2 |
+| `concrete-paving` | Concrete paving slabs | 2 × 2 |
+| `pavers-brick` | Brick pavers | 1.2 × 1.2 |
+| `pavers-grey` | Grey paving stones | 1.6 × 1.6 |
+| `cobblestone` | Cobblestones | 1.5 × 1.5 |
+| `flagstone` | Flagstones | 2.5 × 2.5 |
+| `track-red` | Running track | 1 × 1 |
+
+**Finishes and other**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `paint-white` | White paint | 2 × 2 |
+| `plastic-white` | White plastic | 1 × 1 |
+| `rubber-black` | Black rubber | 1 × 1 |
+| `carpet-grey` | Grey carpet | 1 × 1 |
+| `fabric-linen` | Linen fabric | 0.5 × 0.5 |
+| `artificial-turf` | Artificial turf | 0.5 × 0.5 |
+
+### The sky set {#materials-skies}
+
+| Id | Name | Sun height |
+|---|---|---|
+| `clear-noon` | Clear noon | 62° |
+| `clear-morning` | Clear morning | 30° |
+| `clear-afternoon` | Clear afternoon | 40° |
+| `golden-hour` | Golden hour | 6° |
+| `sunrise` | Sunrise | 2° |
+| `sunset` | Sunset | 1° |
+| `blue-hour` | Blue hour | -5° |
+| `overcast` | Overcast | 55° |
+| `partly-cloudy` | Partly cloudy | 50° |
+| `hazy-summer` | Hazy summer day | 45° |
+| `winter-low-sun` | Low winter sun | 15° |
+| `tropical-zenith` | Tropical high sun | 86° |
+| `stormy` | Stormy | 35° |
+| `moonlit-night` | Moonlit night | 40° |
+
+### Limits {#materials-limits}
+
+- The materials are drawn by the program, so they show typical patterns, not photographs of a particular building.
+- Rhino's material editor shows the colour, roughness and bump textures; the normal map is saved with "Save as image files" and used by other renderers.
+- Rhino cannot keep a different material for each face of one polysurface. When you pick a face, Terrain Builder splits it off (option Split); otherwise the whole object gets the material.
+- The direction of the sun in a sky follows the compass of the image; check once against your model's north (see the verification steps).
 | `TerrainSun` | Sun position, Rhino sun and sun path diagram for any place and moment (dialog: place and time, what to do, details) |
 | `TerrainSunStudy` | Shadows and hours of direct sun on faces over a day or a period |
 | `TerrainSunSeries` | A series of pictures in natural light through a day, the seasons or the year ("Picture n of m") |
@@ -335,3 +547,5 @@ The log is in the folder opened by `TerrainSettings` then `Log`. There is no tel
 ## Credits and licences {#credits}
 
 Elevation data: IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographs, when you switch the IGN imagery on: IGN, BD ORTHO (Geoplateforme), Licence Ouverte / Etalab 2.0; the credit is written into every report and export. The model reproduces supplied data and is not more accurate than its source. Third-party components are listed in THIRD-PARTY-NOTICES.md.
+
+Materials and skies: the textures of the material library and the skies of the sky set are generated by Terrain Builder itself (procedural patterns, Preetham sky model), so they are free of third-party rights and released under CC0 1.0; nothing is downloaded.

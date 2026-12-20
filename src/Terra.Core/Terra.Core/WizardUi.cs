@@ -94,6 +94,7 @@ public static class WizardUi
 		["DataOps"] = ("Data operations", "Opérations sur les données"),
 		["Limits"] = ("Limits", "Limites"),
 		["Limits.Chunk"] = ("Processing in blocks", "Traitement par blocs"),
+		["Materials"] = ("Materials and sky", "Matériaux et ciel"),
 		["DataOps.AoiFrom"] = ("Area from a file or the mosaic", "Zone depuis un fichier ou la mosaïque")
 	};
 

@@ -35,6 +35,8 @@ public static class Manual
 		["TerrainProviders"] = "any-place",
 		["TerrainPanel"] = "panel",
 		["TerrainReport"] = "panel",
+		["TerrainMaterial"] = "materials",
+		["TerrainSky"] = "materials",
 		["TerrainTree"] = "flora",
 		["TerrainLawn"] = "flora",
 		["TerrainFloraEdit"] = "flora",

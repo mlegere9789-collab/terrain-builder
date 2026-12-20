@@ -22,6 +22,7 @@
     <ProjectReference Include="../Terra.IO/Terra.IO.csproj" />
     <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
       <ProjectReference Include="../Terra.AnyPlace/Terra.AnyPlace.csproj" />
+    <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
     <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
     <ProjectReference Include="../Terra.Sun/Terra.Sun.csproj" />
   </ItemGroup>
