@@ -4616,6 +4616,24 @@
     "Terra.Tests.Ux.ManualSettingLabelTests.EveryPlaceholderTheSourcesUseNamesAnExistingSettingOrString",
     "Terra.Tests.Ux.ManualSettingLabelTests.LabelsReplacesTheTokensInTheLanguageOfTheManualAndLeavesUnknownOnesAlone"
    ]
+  },
+  {
+   "id": "FUX-19",
+   "module": "UX-RESID",
+   "feature": "R4: every command of the plug-in has a numbered step in docs/RHINO_VERIFICATION.md (the fourteen that had none are CO-31 to CO-44, the audit, estimate, redetail, cut and fill, annotate, recent and release-notes commands CO-45 to CO-52, the builders' tools CO-53); the guides cite those steps instead of 'no step yet'",
+   "tests": [
+    "Terra.Tests.Ux.VerificationCoverageTests.EveryCommandOfThePlugInIsNamedByAStepOfTheVerificationFile",
+    "Terra.Tests.Ux.VerificationCoverageTests.TheFourteenCommandsThatHadNoStepNowHaveOneOfTheirOwnWhoseTitleNamesThem",
+    "Terra.Tests.Ux.VerificationCoverageTests.TheGuidesDoNotSayNoStepYetAndNameTheStepsOfTheCommandsThatHadNone"
+   ]
+  },
+  {
+   "id": "FUX-20",
+   "module": "UX-RESID",
+   "feature": "R5: no verification step or guide sends the tester to the Autzen sample (a test file that is not in the package); the city steps say plainly that the tester supplies the LAS/LAZ file and its coordinate system",
+   "tests": [
+    "Terra.Tests.Ux.VerificationCoverageTests.NoStepSendsTheTesterToATestFileThatIsNotInThePackage"
+   ]
   }
  ],
  "schema": 1,

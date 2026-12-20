@@ -100,12 +100,12 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 |---|---|---|---|
 | Dire où se trouve mon site | `TerrainLocate` (ou la zone *Où ?* du panneau) | rien | AP-1 à AP-6 |
 | Trouver et récupérer des données pour un lieu | `TerrainProviders` | un lieu ; internet seulement pour *Chercher* et *Telecharger* | AP-7 à AP-11 |
-| Télécharger des dalles d'une source nationale, l'IGN France (aide facultative) | `TerrainDownload` | internet et *Données en ligne* activées ; seulement pour la France métropolitaine | le manuel |
-| Contrôler des fichiers avant de construire | `TerrainAudit`, `TerrainAuditSheet`, `TerrainRecent` | vos fichiers | CO-7 |
-| Faire un terrain | `Terrain` (assistant), `TerrainBuild`, `TerrainPickArea`, `TerrainEstimate` | vos données | CO-7 |
-| Vérifier, reconstruire ou affiner un terrain | `TerrainVerify`, `TerrainUpdate`, `TerrainRedetail` | un terrain que vous avez construit | CO-9, CO-25 |
+| Télécharger des dalles d'une source nationale, l'IGN France (aide facultative) | `TerrainDownload` | internet et *Données en ligne* activées ; seulement pour la France métropolitaine | CO-44 |
+| Contrôler des fichiers avant de construire | `TerrainAudit`, `TerrainAuditSheet`, `TerrainRecent` | vos fichiers | CO-7, CO-45 à CO-47 |
+| Faire un terrain | `Terrain` (assistant), `TerrainBuild`, `TerrainPickArea`, `TerrainEstimate` | vos données | CO-7, CO-48 |
+| Vérifier, reconstruire ou affiner un terrain | `TerrainVerify`, `TerrainUpdate`, `TerrainRedetail` | un terrain que vous avez construit | CO-9, CO-25, CO-49 |
 | Courbes de niveau, coupes, un point | `TerrainContours`, `TerrainSection`, `TerrainSectionProbe`, `TerrainProbe` | un terrain que vous avez construit | CO-11, CO-12 |
-| Exporter pour l'impression 3D ou une autre CAO | `TerrainExport`, `TerrainPrinterCheck`, `TerrainCutFill`, `TerrainAnnotate` | un terrain que vous avez construit | CO-10 |
+| Exporter pour l'impression 3D ou une autre CAO | `TerrainExport`, `TerrainPrinterCheck`, `TerrainCutFill`, `TerrainAnnotate` | un terrain que vous avez construit | CO-10, CO-50, CO-51 |
 | Des bâtiments à partir d'un nuage de points | `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport` | un nuage de points LiDAR | CY-1 à CY-17 |
 | Matériaux et ciel | `TerrainMaterial`, `TerrainSky` | des objets dans le fichier | MA-1 à MA-20 |
 | Arbres, pelouses, jardins | `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit`, `TerrainGarden`, `TerrainGardenSchedule` | un lieu, idéalement un terrain | FL-1 à FL-19, PL-1 à PL-18 |
@@ -114,11 +114,11 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 | Images et fichiers de scène 3D | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` | un modèle, un lieu et un moment | RN-1 à RN-25 |
 | Un rapport de site (météo, climat, sol, risques) | `TerrainReport`, `TerrainEnvCache` | un lieu ; internet seulement si vous l'autorisez | EV-1 à EV-18 |
 | Le dire avec des mots | `TerrainDo` | rien | IN-1 à IN-25 |
-| Réglages et aide | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | rien | CO-13 |
-| Plus de contrôle, quand vous êtes prêt | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | un terrain que vous avez construit | pas encore d'étape : le manuel les décrit ; si vous en essayez une, dites-nous ce qui s'est passé |
+| Réglages et aide | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | rien | CO-13, CO-52 |
+| Plus de contrôle, quand vous êtes prêt | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | un terrain que vous avez construit | CO-31 à CO-43 |
 | Vérifier l'installation | `TerrainAbout`, `TerrainSelfTest`, `TerrainDiagnose`, `TerrainTutorial` | rien | CO-1, CO-5, CO-8, CO-21 |
 
-**Quatre commandes à ignorer :** `TerrainSpike`, `TerrainKnownAnswer`, `TerrainBenchmark` et `TerrainRebuildCompare`. Elles sont pour les personnes qui construisent le plug-in. Vous n'en lancez une que si une étape de test le demande (par exemple CO-6 demande `TerrainSpike`).
+**Quatre commandes à ignorer :** `TerrainSpike`, `TerrainKnownAnswer`, `TerrainBenchmark` et `TerrainRebuildCompare`. Elles sont pour les personnes qui construisent le plug-in. Vous n'en lancez une que si une étape de test le demande (par exemple CO-6 demande `TerrainSpike`) ; l'étape CO-53 dit ce que les trois autres affichent.
 
 ### Le point d'ancrage terrestre
 
@@ -235,7 +235,7 @@ Vous testez la couche Rhino, que personne n'a encore exécutée (partie 1). Vous
 
 ### 13.1 Les données dont vous avez besoin
 
-- **Pour le test de fumée :** un petit morceau de données d'altitude d'**un lieu de votre choix**, dans n'importe quel pays et n'importe quel système de coordonnées : une **dalle de nuage de points LiDAR** (LAS, LAZ ou COPC), ou un raster d'altitude (par exemple un GeoTIFF). Une dalle d'environ 1 km sur 1 km suffit largement. Si vous n'avez pas de données à vous, `TerrainTutorial` et l'exemple livré avec lui suffisent pour CO-5, CO-8 et CO-9 ; les étapes qui demandent un nuage de points (la ville, étapes CY-3 à CY-17) demandent un vrai fichier LAS, LAZ ou COPC. L'exemple Autzen que mentionne l'étape CY-3 est un fichier de test de l'arborescence des sources, pas du paquet : si on ne vous l'a pas donné, utilisez votre propre fichier.
+- **Pour le test de fumée :** un petit morceau de données d'altitude d'**un lieu de votre choix**, dans n'importe quel pays et n'importe quel système de coordonnées : une **dalle de nuage de points LiDAR** (LAS, LAZ ou COPC), ou un raster d'altitude (par exemple un GeoTIFF). Une dalle d'environ 1 km sur 1 km suffit largement. Si vous n'avez pas de données à vous, `TerrainTutorial` et l'exemple livré avec lui suffisent pour CO-5, CO-8 et CO-9 ; les étapes qui demandent un nuage de points (la ville, étapes CY-3 à CY-17) demandent un vrai fichier LAS, LAZ ou COPC. Le paquet ne contient aucun exemple LAS, LAZ ou COPC : pour ces étapes, c'est vous qui fournissez le fichier (le vôtre, ou un fichier que `TerrainProviders` trouve pour votre lieu), et les étapes le disent.
 - **Où trouver une dalle, gratuitement :** tapez votre lieu dans la zone *Où ?* (ou `TerrainLocate`), puis lancez `TerrainProviders` : il liste les fournisseurs que son registre connaît pour ce lieu, avec leur licence et leur crédit, et fonctionne hors ligne. Activer *Données en ligne* permet à *Chercher* et *Telecharger* de récupérer les fichiers. Si vous préférez télécharger à la main, ces fournisseurs sont nommés dans le registre du plug-in (nous n'avons pas vérifié que chacun a des données pour chaque lieu, et les licences disent « lisez les conditions sur la page du fournisseur ») :
   - USGS 3DEP LiDAR point clouds (EPT on AWS), États-Unis : https://registry.opendata.aws/usgs-lidar/
   - OpenTopography point clouds (research LiDAR surveys), de nombreux lieux : https://portal.opentopography.org/dataCatalog

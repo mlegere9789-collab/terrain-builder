@@ -100,12 +100,12 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 |---|---|---|---|
 | Say where my site is | `TerrainLocate` (or the *Where?* box in the panel) | nothing | AP-1 to AP-6 |
 | Find and fetch data for a place | `TerrainProviders` | a place; the internet only for *Find* and *Download* | AP-7 to AP-11 |
-| Download tiles from one national source, IGN France (optional helper) | `TerrainDownload` | the internet and *Online data* on; only for metropolitan France | the manual |
-| Check files before building | `TerrainAudit`, `TerrainAuditSheet`, `TerrainRecent` | your files | CO-7 |
-| Make a terrain | `Terrain` (wizard), `TerrainBuild`, `TerrainPickArea`, `TerrainEstimate` | your data | CO-7 |
-| Check, rebuild or refine a terrain | `TerrainVerify`, `TerrainUpdate`, `TerrainRedetail` | a terrain you built | CO-9, CO-25 |
+| Download tiles from one national source, IGN France (optional helper) | `TerrainDownload` | the internet and *Online data* on; only for metropolitan France | CO-44 |
+| Check files before building | `TerrainAudit`, `TerrainAuditSheet`, `TerrainRecent` | your files | CO-7, CO-45 to CO-47 |
+| Make a terrain | `Terrain` (wizard), `TerrainBuild`, `TerrainPickArea`, `TerrainEstimate` | your data | CO-7, CO-48 |
+| Check, rebuild or refine a terrain | `TerrainVerify`, `TerrainUpdate`, `TerrainRedetail` | a terrain you built | CO-9, CO-25, CO-49 |
 | Contours, sections, a point | `TerrainContours`, `TerrainSection`, `TerrainSectionProbe`, `TerrainProbe` | a terrain you built | CO-11, CO-12 |
-| Export for 3D printing or other CAD | `TerrainExport`, `TerrainPrinterCheck`, `TerrainCutFill`, `TerrainAnnotate` | a terrain you built | CO-10 |
+| Export for 3D printing or other CAD | `TerrainExport`, `TerrainPrinterCheck`, `TerrainCutFill`, `TerrainAnnotate` | a terrain you built | CO-10, CO-50, CO-51 |
 | Buildings from a point cloud | `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport` | a LiDAR point cloud | CY-1 to CY-17 |
 | Materials and sky | `TerrainMaterial`, `TerrainSky` | objects in the file | MA-1 to MA-20 |
 | Trees, lawns, gardens | `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit`, `TerrainGarden`, `TerrainGardenSchedule` | a place, ideally a terrain | FL-1 to FL-19, PL-1 to PL-18 |
@@ -114,11 +114,11 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 | Pictures and 3D scene files | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` | a model, a place and a moment | RN-1 to RN-25 |
 | A site report (weather, climate, soil, hazards) | `TerrainReport`, `TerrainEnvCache` | a place; the internet only if you allow it | EV-1 to EV-18 |
 | Say it in words | `TerrainDo` | nothing | IN-1 to IN-25 |
-| Settings and help | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | nothing | CO-13 |
-| More control, when you are ready | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | a terrain you built | no step yet: the manual describes them; if you try one, tell us what happened |
+| Settings and help | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | nothing | CO-13, CO-52 |
+| More control, when you are ready | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | a terrain you built | CO-31 to CO-43 |
 | Check the install | `TerrainAbout`, `TerrainSelfTest`, `TerrainDiagnose`, `TerrainTutorial` | nothing | CO-1, CO-5, CO-8, CO-21 |
 
-**Four commands you can ignore:** `TerrainSpike`, `TerrainKnownAnswer`, `TerrainBenchmark` and `TerrainRebuildCompare`. They are for the people who build the plug-in. You only run one of them if a test step asks you to (for example CO-6 asks for `TerrainSpike`).
+**Four commands you can ignore:** `TerrainSpike`, `TerrainKnownAnswer`, `TerrainBenchmark` and `TerrainRebuildCompare`. They are for the people who build the plug-in. You only run one of them if a test step asks you to (for example CO-6 asks for `TerrainSpike`); step CO-53 says what the other three print.
 
 ### The Earth anchor point
 
@@ -235,7 +235,7 @@ You are testing the Rhino layer, which nobody has run before (part 1). You do no
 
 ### 13.1 The data you need
 
-- **For the smoke test:** a small piece of elevation data of **any place you like**, in any country and any coordinate system: a **LiDAR point-cloud tile** (LAS, LAZ or COPC), or an elevation raster (for example a GeoTIFF). A tile of about 1 km by 1 km is plenty. If you have no data of your own, `TerrainTutorial` and the sample it ships with are enough for CO-5, CO-8 and CO-9; steps that need a point cloud (the city, steps CY-3 to CY-17) need a real LAS, LAZ or COPC file. The Autzen sample that step CY-3 mentions is a test file of the source tree, not part of the package: if you were not given it, use your own file.
+- **For the smoke test:** a small piece of elevation data of **any place you like**, in any country and any coordinate system: a **LiDAR point-cloud tile** (LAS, LAZ or COPC), or an elevation raster (for example a GeoTIFF). A tile of about 1 km by 1 km is plenty. If you have no data of your own, `TerrainTutorial` and the sample it ships with are enough for CO-5, CO-8 and CO-9; steps that need a point cloud (the city, steps CY-3 to CY-17) need a real LAS, LAZ or COPC file. The package contains no LAS, LAZ or COPC sample: for those steps you supply the file (your own, or one that `TerrainProviders` finds for your place), and the steps say so.
 - **Where to get a tile, free of charge:** type your place in the *Where?* box (or `TerrainLocate`), then run `TerrainProviders`: it lists the providers its registry knows for that place, with their licence and credit, and works offline. Turning on *Online data* lets *Find* and *Download* fetch the files. If you would rather download by hand, these providers are named in the plug-in's own registry (we did not check that each one has data for every place, and the licences say "read the terms on the provider page"):
   - USGS 3DEP LiDAR point clouds (EPT on AWS), United States: https://registry.opendata.aws/usgs-lidar/
   - OpenTopography point clouds (research LiDAR surveys), many places: https://portal.opentopography.org/dataCatalog
