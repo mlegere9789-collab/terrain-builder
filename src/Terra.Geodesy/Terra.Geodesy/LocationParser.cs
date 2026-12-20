@@ -317,42 +317,10 @@ public static class LocationParser
 		};
 	}
 
-	/// <summary>The UTM system of a point: its 6-degree zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude. The polar caps use the same formula (UPS is not used).</summary>
+	/// <summary>The grid system of a point: its UTM zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude, or the universal polar stereographic grid beyond 84 N and 80 S. The same answer as <see cref="UtmZones.EpsgFor"/>, so every command gives one grid for one point.</summary>
 	public static string AutoUtmId(double lat, double lon)
 	{
-		int zone = (int)Math.Floor((lon + 180.0) / 6.0) + 1;
-		if (zone < 1)
-		{
-			zone = 1;
-		}
-		if (zone > 60)
-		{
-			zone = 60;
-		}
-		if (lat >= 56.0 && lat < 64.0 && lon >= 3.0 && lon < 12.0)
-		{
-			zone = 32;
-		}
-		else if (lat >= 72.0 && lat < 84.0)
-		{
-			if (lon >= 0.0 && lon < 9.0)
-			{
-				zone = 31;
-			}
-			else if (lon >= 9.0 && lon < 21.0)
-			{
-				zone = 33;
-			}
-			else if (lon >= 21.0 && lon < 33.0)
-			{
-				zone = 35;
-			}
-			else if (lon >= 33.0 && lon < 42.0)
-			{
-				zone = 37;
-			}
-		}
-		return "EPSG:" + ((lat >= 0.0 ? 32600 : 32700) + zone).ToString(Inv);
+		return UtmZones.EpsgFor(lat, lon);
 	}
 
 	/// <summary>The Lambert-93 metres of a point, only for a point inside the box of metropolitan France; NaN elsewhere (the system is not meaningful there).</summary>
