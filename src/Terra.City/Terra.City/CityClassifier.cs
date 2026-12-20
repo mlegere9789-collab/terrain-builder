@@ -402,6 +402,7 @@ public static class CityClassifier
 		GridSpec spec = GridSpec.Cover(bx0, by0, bx1, by1, cell, 2);
 		int cells = (int)spec.Cells;
 		int[] roofCount = new int[cells];
+		double[] roofZ = new double[cells];
 		int[] allCount = new int[cells];
 		int[] multi = new int[cells];
 		for (int t = 0; t < ngArr.Length; t++)
@@ -416,6 +417,7 @@ public static class CityClassifier
 			if (label[i] == 1)
 			{
 				roofCount[ix]++;
+				roofZ[ix] += c.Z[i];
 			}
 			if (c.NumberOfReturns[i] > 1 && c.ReturnNumber[i] < c.NumberOfReturns[i])
 			{
@@ -508,7 +510,7 @@ public static class CityClassifier
 		{
 			bcell[i] = comp[i] > 0 && accepted[comp[i]];
 		}
-		bool[] bnear = Morph.Dilate(bcell, spec.Nx, spec.Ny, 1);
+		bool[] bnear = Morph.Dilate(bcell, spec.Nx, spec.Ny, Math.Max(1, (int)Math.Ceiling(1.0 / spec.Cell)));
 		List<int> candidates = new List<int>();
 		for (int t = 0; t < ngArr.Length; t++)
 		{
@@ -524,6 +526,11 @@ public static class CityClassifier
 			}
 			else if (label[i] == 1 && nearB && h[i] >= 0.5)
 			{
+				cls = LasClass.Building;
+			}
+			else if (label[i] == 4 && inB && h[i] >= 0.5 && roofCount[spec.Index(col, row)] > 0 && Math.Abs(c.Z[i] - roofZ[spec.Index(col, row)] / roofCount[spec.Index(col, row)]) <= 0.3)
+			{
+				// a return that the small neighbourhood could not call planar but that lies in the roof's own level
 				cls = LasClass.Building;
 			}
 			else if (label[i] == 2 && nearB && h[i] >= 0.5)

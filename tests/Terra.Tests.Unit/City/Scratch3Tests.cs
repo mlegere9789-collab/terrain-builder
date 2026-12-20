@@ -83,3 +83,25 @@ public class Scratch5Tests
 		foreach (var m in r.Messages) _o.WriteLine(m.ToString());
 	}
 }
+public class Scratch6Tests
+{
+	private readonly ITestOutputHelper _o;
+	public Scratch6Tests(ITestOutputHelper o) { _o = o; }
+	[Fact] public void ShedFootprint()
+	{
+		var s = CityTestData.Scene("detached");
+		var c = CityTestData.Cloud("detached", false);
+		var r = CityBuilder.Build(new CityRequest { Cloud = c, Options = new Terra.Core.CityOptions() });
+		var t = s.Truth.First(q => q.Name == "shed-b");
+		_o.WriteLine("truth " + string.Join(" ", t.Footprint.Outer.Select(p => p.ToString())));
+		t.Footprint.Bounds(out double x0, out double y0, out double x1, out double y1);
+		var o = r.Model.Objects.First(q => q.Kind == CityKind.Shed && q.Footprint.Contains((x0 + x1) / 2, (y0 + y1) / 2));
+		_o.WriteLine("found area " + o.Footprint.Area + " verts " + o.Footprint.Outer.Length + " : " + string.Join(" ", o.Footprint.Outer.Select(p => p.ToString())));
+		var cnt = new int[256];
+		for (int i = 0; i < c.Count; i++) if (c.X[i] >= x0 - 1.5 && c.X[i] <= x1 + 1.5 && c.Y[i] >= y0 - 1.5 && c.Y[i] <= y1 + 1.5) cnt[c.Class[i]]++;
+		_o.WriteLine("classes " + string.Join(" ", Enumerable.Range(0, 256).Where(k => cnt[k] > 0).Select(k => k + ":" + cnt[k])));
+		double minx = 1e9, maxx = -1e9; int n6 = 0;
+		for (int i = 0; i < c.Count; i++) if (c.Class[i] == 6 && c.X[i] >= x0 - 1.5 && c.X[i] <= x1 + 1.5 && c.Y[i] >= y0 - 1.5 && c.Y[i] <= y1 + 1.5) { n6++; minx = Math.Min(minx, c.X[i]); maxx = Math.Max(maxx, c.X[i]); }
+		_o.WriteLine("class6 n " + n6 + " x range " + minx + " .. " + maxx + " truth x " + x0 + " .. " + x1);
+	}
+}

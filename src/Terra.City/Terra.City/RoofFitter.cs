@@ -142,10 +142,32 @@ public static class RoofFitter
 		return fit;
 	}
 
+	/// <summary>
+	/// A roof facet has an extent in both directions and fills its outline: a slice of a wall (a line or a ring of points at one height)
+	/// has a large hull but occupies few cells, and is not a facet.
+	/// </summary>
+	private static bool HasExtent(CityCloud c, IList<int> idx, CityOptions opt)
+	{
+		List<Pt> xy = idx.Select((int q) => new Pt(c.X[q], c.Y[q])).ToList();
+		OrientedRect r = Poly.MinAreaRect(xy);
+		if (r.Width < 0.8 || r.Length * r.Width < opt.MinPlaneArea * 0.5)
+		{
+			return false;
+		}
+		const double g = 0.6;
+		HashSet<(int, int)> occ = new HashSet<(int, int)>();
+		foreach (Pt p in xy)
+		{
+			occ.Add(((int)Math.Floor(p.X / g), (int)Math.Floor(p.Y / g)));
+		}
+		double occupied = occ.Count * g * g;
+		double hull = Math.Abs(Poly.SignedArea(Poly.ConvexHull(xy)));
+		return occupied >= opt.MinPlaneArea * 0.5 && (hull <= 1E-6 || occupied >= 0.45 * hull);
+	}
+
 	private static bool HasExtent(CityCloud c, Facet f, CityOptions opt)
 	{
-		OrientedRect r = Poly.MinAreaRect(f.Idx.Select((int q) => new Pt(c.X[q], c.Y[q])).ToList());
-		return r.Width >= 0.8 && r.Length * r.Width >= opt.MinPlaneArea * 0.5;
+		return HasExtent(c, f.Idx, opt);
 	}
 
 	internal sealed class Facet
@@ -291,8 +313,7 @@ public static class RoofFitter
 			{
 				best = fp;
 				// a facet has an extent in both directions; a slice of a wall (a line of points) is not a roof facet
-				OrientedRect ext = Poly.MinAreaRect(keep.Select((int q) => new Pt(c.X[q], c.Y[q])).ToList());
-				if (ext.Width >= 0.8 && ext.Length * ext.Width >= opt.MinPlaneArea * 0.5)
+				if (HasExtent(c, keep, opt))
 				{
 					res.Add(new Facet { P = best, Idx = keep, Rms = rms });
 				}
