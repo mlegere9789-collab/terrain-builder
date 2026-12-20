@@ -11,7 +11,7 @@ public sealed class UnderBuildingResult
 	public string Origin { get; init; } = "";
 
 
-	public string Crs { get; set; } = "EPSG:2154";
+	public string Crs { get; set; } = "";
 
 
 	public List<UnderBuildingRegion> Regions { get; } = new List<UnderBuildingRegion>();

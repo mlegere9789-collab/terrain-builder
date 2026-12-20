@@ -74,7 +74,41 @@ public static class Manual
 		{
 			sb.Append("\n\n").Append(chapter.Trim()).Append('\n');
 		}
-		return sb.ToString();
+		return sb.Replace(StatementToken, NetworkStatementText(l == "fr")).ToString();
+	}
+
+	/// <summary>Stands for the generated list of every online access in the manuals (see <c>Terra.Env.NetworkStatement</c>).</summary>
+	public const string StatementToken = "{{network-statement}}";
+
+	/// <summary>
+	/// The generated list of everything that can use the internet. It is produced from the provider registries by Terra.Env (found next to this assembly,
+	/// like the module chapters); when that library is not there the text says where the list is instead of guessing.
+	/// </summary>
+	public static string NetworkStatementText(bool french)
+	{
+		try
+		{
+			Assembly env = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, "Terra.Env", StringComparison.Ordinal));
+			if (env == null)
+			{
+				string dir = Path.GetDirectoryName(typeof(Manual).Assembly.Location);
+				string file = string.IsNullOrEmpty(dir) ? "" : Path.Combine(dir, "Terra.Env.dll");
+				if (file.Length > 0 && File.Exists(file))
+				{
+					env = Assembly.LoadFrom(file);
+				}
+			}
+			Type t = env?.GetType("Terra.Env.NetworkStatement");
+			MethodInfo m = t?.GetMethod("Full", new[] { typeof(bool) });
+			if (m != null)
+			{
+				return (string)m.Invoke(null, new object[] { french });
+			}
+		}
+		catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is TargetInvocationException || ex is FileLoadException)
+		{
+		}
+		return french ? "La liste complète des accès en ligne est dans la boîte « À propos » (TerrainAbout)." : "The complete list of online accesses is in the About box (TerrainAbout).";
 	}
 
 	private static readonly Regex ChapterName = new Regex("^Terra\\.[A-Za-z0-9]+\\.Manual\\.(en|fr)\\.md$", RegexOptions.CultureInvariant);

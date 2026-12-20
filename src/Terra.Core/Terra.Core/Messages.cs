@@ -33,7 +33,7 @@ public static class Messages
 
 	public static Msg E201(string ev = "")
 	{
-		return new Msg("E201", Severity.Block, "No coordinate system found in the file.", ev, "Assign one in Sources, or use the sidecar.");
+		return new Msg("E201", Severity.Block, "No coordinate system found in the file.", ev, "Type the coordinate system in \"Coordinate system you name for the model\", or tick the automatic map zone in the Where? box.");
 	}
 
 	public static Msg E202(string ev = "")

@@ -102,7 +102,7 @@ internal static class AnyPlaceCli
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
 		PlaceFix fix;
-		using (HttpClientGet http = new HttpClientGet())
+		using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => online))
 		{
 			fix = PlaceResolver.ResolveAsync(text, new ResolveOptions { OnlineAllowed = online, Http = http, French = Localization.French }).GetAwaiter().GetResult();
 		}
@@ -182,11 +182,12 @@ internal static class AnyPlaceCli
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
+		NetworkGate.SetOnlineDataSource(() => online);
 		PlaceFix fix = PlaceParser.Parse(text);
 		GeoBox area = GeoBox.Around(fix.Lat, fix.Lon, side, side);
 		ProviderKind kind = Opt(a, "--kind", "").Length > 0 ? KindOf(Opt(a, "--kind", "")) : ProviderKind.None;
 		TileSelection sel;
-		using (HttpClientGet http = new HttpClientGet())
+		using (HttpClientGet http = new HttpClientGet(null, ProviderHosts.RedirectAllowed))
 		{
 			SelectionContext ctx = new SelectionContext { OnlineAllowed = online, Http = http, CacheDir = Opt(a, "--cache", "") };
 			sel = TileSelector.SelectAsync(p, area, ctx, default(System.Threading.CancellationToken), kind).GetAwaiter().GetResult();
@@ -217,12 +218,12 @@ internal static class AnyPlaceCli
 			IReadOnlyList<DownloadOutcome> r;
 			using (HttpBlobGet blob = new HttpBlobGet())
 			{
-				r = TileDownloader.DownloadAsync(sel.Tiles, new DownloadSettings { OnlineAllowed = true, Http = blob, Folder = folder, OnProgress = pr => Console.Error.Write("\r" + pr.Index.ToString(Inv) + "/" + pr.Count.ToString(Inv) + " " + pr.File + "   ") }).GetAwaiter().GetResult();
+				r = TileDownloader.DownloadAsync(sel.Tiles, new DownloadSettings { OnlineAllowed = online, Http = blob, Folder = folder, OnProgress = pr => Console.Error.Write("\r" + pr.Index.ToString(Inv) + "/" + pr.Count.ToString(Inv) + " " + pr.File + "   ") }).GetAwaiter().GetResult();
 			}
 			Console.Error.WriteLine();
 			foreach (DownloadOutcome o in r)
 			{
-				Console.WriteLine(o.State.ToString().PadRight(12) + " " + o.Tile.FileName + (o.Sha256.Length > 0 ? "  sha256 " + o.Sha256 : "") + (o.Problem != null ? "  " + o.Problem : ""));
+				Console.WriteLine(o.State.ToString().PadRight(12) + " " + TileDownloader.StoreName(o.Tile) + (o.Sha256.Length > 0 ? "  sha256 " + o.Sha256 : "") + (o.Problem != null ? "  " + o.Problem : ""));
 			}
 			Console.WriteLine(Credit.Line(string.Join("; ", ProviderRegistry.Credits(new[] { p }))));
 			return r.All(o => o.State == DownloadState.Downloaded || o.State == DownloadState.AlreadyHave) ? 0 : 2;

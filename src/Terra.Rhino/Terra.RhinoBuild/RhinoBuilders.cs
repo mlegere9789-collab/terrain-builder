@@ -1028,7 +1028,7 @@ public static class RhinoBuilders
 		return num;
 	}
 
-	public static void SetEarthAnchor(RhinoDoc doc, ModelTransform xf, double originZ, out double lat, out double lon, string sourceCrs = "EPSG:2154")
+	public static void SetEarthAnchor(RhinoDoc doc, ModelTransform xf, double originZ, out double lat, out double lon, string sourceCrs)
 	{
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0077: Unknown result type (might be due to invalid IL or missing references)

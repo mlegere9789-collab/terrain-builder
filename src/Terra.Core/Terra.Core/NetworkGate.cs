@@ -118,6 +118,9 @@ public static class NetworkGate
 	/// <summary>The one host family the orthophotograph and tile-index services of the French national mapping agency live on.</summary>
 	public const string IgnHostSuffix = "geopf.fr";
 
+	/// <summary>The host the IGN tile index, tile download and orthophotograph clients are pointed at by default.</summary>
+	public const string IgnHost = "data.geopf.fr";
+
 	/// <summary>True for an https address on the IGN geoplatform; the only endpoints the imagery and tile-index clients may be pointed at.</summary>
 	public static bool IsIgnEndpoint(string url)
 	{

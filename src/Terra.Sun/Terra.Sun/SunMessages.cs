@@ -11,12 +11,12 @@ public static class SunMessages
 
 	public static Msg W1100(string zone, double km)
 	{
-		return new Msg("W1100", Severity.Warn, "The time zone was taken as " + zone + " from the place (" + F(km, 0) + " km from its reference place).", "", "Check it in TerrainSun, or set Sun.TimeZone.");
+		return new Msg("W1100", Severity.Warn, "The time zone was taken as " + zone + " from the place (" + F(km, 0) + " km from its reference place).", "", "Check it in TerrainSun, or set \"Time zone\".");
 	}
 
 	public static Msg W1101(string offset)
 	{
-		return new Msg("W1101", Severity.Warn, "No time zone is known for this place; the clock follows the longitude (" + offset + ").", "", "Set Sun.TimeZone to your zone, for example Europe/Zurich.");
+		return new Msg("W1101", Severity.Warn, "No time zone is known for this place; the clock follows the longitude (" + offset + ").", "", "Set \"Time zone\" to your zone, for example Europe/Zurich.");
 	}
 
 	public static Msg I1102(string date)
@@ -31,7 +31,7 @@ public static class SunMessages
 
 	public static Msg E1104()
 	{
-		return new Msg("E1104", Severity.Block, "The place of the model is not known.", "", "Set Sun.PlaceMode to Manual and enter the latitude and longitude, or set the Earth anchor point of the Rhino file.");
+		return new Msg("E1104", Severity.Block, "The place of the model is not known.", "", "Set \"Place of the sun study\" to Manual and enter the latitude and longitude, or set the Earth anchor point of the Rhino file.");
 	}
 
 	/// <summary>A date or time typed in a setting could not be read. <paramref name="setting"/> names the setting (Sun.Date, Sun.Time, Sun.FirstDate, Sun.LastDate, Sun.SeriesTimes).</summary>
@@ -42,12 +42,12 @@ public static class SunMessages
 
 	public static Msg W1106()
 	{
-		return new Msg("W1106", Severity.Warn, "North is not set in the document, so the model +Y axis is taken as north.", "", "Set the Earth anchor point of the Rhino file, or set Sun.NorthMode to Manual with the angle.");
+		return new Msg("W1106", Severity.Warn, "North is not set in the document, so the model +Y axis is taken as north.", "", "Set the Earth anchor point of the Rhino file, or set \"Direction of north\" to Manual with the angle.");
 	}
 
 	public static Msg W1107(double millions, double stepMinutes, double limitMillions)
 	{
-		return new Msg("W1107", Severity.Warn, "The study would shoot " + F(millions, 0) + " million rays; the step was made " + F(stepMinutes, 0) + " minutes to stay within " + F(limitMillions, 0) + " million.", "", "Choose fewer days, a larger Sun.StepMinutes or Sun.SampleSpacing, or a smaller selection.");
+		return new Msg("W1107", Severity.Warn, "The study would shoot " + F(millions, 0) + " million rays; the step was made " + F(stepMinutes, 0) + " minutes to stay within " + F(limitMillions, 0) + " million.", "", "Choose fewer days, a larger \"Minutes between sun positions\" or \"Distance between measuring points\", or a smaller selection.");
 	}
 
 	public static Msg E1108(int year)

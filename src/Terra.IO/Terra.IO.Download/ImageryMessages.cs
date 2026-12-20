@@ -10,17 +10,17 @@ public static class ImageryMessages
 
 	public static Msg E620(string what, string ev = "")
 	{
-		return new Msg("E620", Severity.Block, "The IGN imagery service could not be reached or did not answer: " + what + ".", ev, "Check the network, or switch the IGN imagery off (Texture.IgnImagery) and use a photo you already have. Nothing has been changed.");
+		return new Msg("E620", Severity.Block, "The IGN imagery service could not be reached or did not answer: " + what + ".", ev, "Check the network, or switch the IGN imagery off (\"Photos: download IGN aerial photos\") and use a photo you already have. Nothing has been changed.");
 	}
 
 	public static Msg E621(string what, string ev = "")
 	{
-		return new Msg("E621", Severity.Block, "The IGN imagery service refused the request: " + what + ".", ev, "Check the layer name (Texture.ImageryLayer), the resolution and the area. The service's own message is in the details.");
+		return new Msg("E621", Severity.Block, "The IGN imagery service refused the request: " + what + ".", ev, "Check the layer name (\"Aerial photo layer\"), the resolution and the area. The service's own message is in the details.");
 	}
 
 	public static Msg E622(string what)
 	{
-		return new Msg("E622", Severity.Block, "The IGN imagery for this area is not in the local cache and offline mode is on.", what, "Run once online (without Texture.ImageryOffline / --imagery-offline) to fill the cache, or switch the IGN imagery off.");
+		return new Msg("E622", Severity.Block, "The IGN imagery for this area is not in the local cache and offline mode is on.", what, "Run once online (without \"Use saved aerial photos only\" / --imagery-offline) to fill the cache, or switch the IGN imagery off.");
 	}
 
 	public static Msg E623(string url)
@@ -30,7 +30,7 @@ public static class ImageryMessages
 
 	public static Msg E624(long requests, long limit)
 	{
-		return new Msg("E624", Severity.Block, $"The area needs {requests} imagery requests (limit {limit}).", "", "Choose a coarser ground resolution (Texture.ImageryResolution) or a smaller area.");
+		return new Msg("E624", Severity.Block, $"The area needs {requests} imagery requests (limit {limit}).", "", "Choose a coarser ground resolution (\"Aerial photo sharpness (metres per pixel)\") or a smaller area.");
 	}
 
 	public static Msg E625(string what, string ev = "")

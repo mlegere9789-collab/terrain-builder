@@ -287,8 +287,10 @@ public static class PlaceParser
 			char band = char.ToUpperInvariant(bandText[0]);
 			if (band == 'N' || band == 'S')
 			{
-				// "31N" and "UTM 19S" name the hemisphere (the usual spelling); other letters are latitude bands
+				// "31N" and "UTM 19S" name the hemisphere (the usual spelling); the other letters are latitude bands. N and S are
+				// also band letters in MGRS, so the reading is always said out loud (warning W1123) and can be made explicit with a word.
 				south = band == 'S';
+				notes.Add(AnyPlaceMessages.W1123(band.ToString(), south ? "southern" : "northern"));
 			}
 			else
 			{
@@ -322,7 +324,7 @@ public static class PlaceParser
 				throw new FormatException("the position is not inside latitude band " + band + " (" + Num.F(bs, 0) + " to " + Num.F(bs + (band == 'X' ? 12.0 : 8.0), 0) + " degrees)");
 			}
 		}
-		return Exact(lat, lon, PlaceKind.Utm, "UTM " + zone.ToString(Inv) + (south ? "S" : "N"), 1.0);
+		return Exact(lat, lon, PlaceKind.Utm, "UTM " + zone.ToString(Inv) + (south ? " south" : " north"), 1.0).With(notes, null);
 	}
 
 	// ------------------------------------------------------------------ latitude / longitude

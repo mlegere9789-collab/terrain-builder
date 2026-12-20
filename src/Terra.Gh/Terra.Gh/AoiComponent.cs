@@ -17,7 +17,7 @@ public sealed class AoiComponent : TerraComponent
 	public override Guid ComponentGuid => new Guid("11111111-0000-4000-8000-000000000003");
 
 	public AoiComponent()
-		: base("Terrain Area", "AOI", "Area of interest in Lambert-93 metres: a rectangle, a circle or a polygon (snapped to the node grid at build)")
+		: base("Terrain Area", "AOI", "Area of interest in the coordinate system of the model (metres): a rectangle, a circle or a polygon (snapped to the node grid at build)")
 	{
 	}
 
@@ -35,7 +35,7 @@ public sealed class AoiComponent : TerraComponent
 		p.AddNumberParameter("CenterX", "CX", "Circle: centre X", (GH_ParamAccess)0);
 		p.AddNumberParameter("CenterY", "CY", "Circle: centre Y", (GH_ParamAccess)0);
 		p.AddNumberParameter("Radius", "R", "Circle: radius in metres", (GH_ParamAccess)0);
-		p.AddPointParameter("Polygon", "PG", "Polygon: the corners in order (x, y; at least three), Lambert-93 metres", (GH_ParamAccess)1);
+		p.AddPointParameter("Polygon", "PG", "Polygon: the corners in order (x, y; at least three), in the coordinate system of the model", (GH_ParamAccess)1);
 		p.AddTextParameter("Name", "N", "Name of the area (saved with the job)", (GH_ParamAccess)0);
 		for (int j = 5; j <= 9; j++)
 		{

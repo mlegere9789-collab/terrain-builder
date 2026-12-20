@@ -14,7 +14,7 @@ public static class InputMessages
 
 	public static Msg E802(string detail, string file)
 	{
-		return new Msg("E802", Severity.Block, "The text file has no usable x, y and z columns.", file + ": " + detail, "Name the columns in Input.TextColumns, for example x,y,z,intensity,class.");
+		return new Msg("E802", Severity.Block, "The text file has no usable x, y and z columns.", file + ": " + detail, "Name the columns in \"Columns of text point files\", for example x,y,z,intensity,class.");
 	}
 
 	public static Msg W804(string from, string to, string file)
@@ -24,6 +24,6 @@ public static class InputMessages
 
 	public static Msg E805(string file)
 	{
-		return new Msg("E805", Severity.Block, "The file does not say where this elevation tile lies.", file, "Set Input.HgtWestLon and Input.HgtSouthLat, or give the file its usual name such as N45E006.hgt.");
+		return new Msg("E805", Severity.Block, "The file does not say where this elevation tile lies.", file, "Set \"SRTM tile west longitude\" and \"SRTM tile south latitude\", or give the file its usual name such as N45E006.hgt.");
 	}
 }

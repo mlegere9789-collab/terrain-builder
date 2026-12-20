@@ -53,6 +53,8 @@ public sealed class TerraPlugin : PlugIn
 	protected override LoadReturnCode OnLoad(ref string errorMessage)
 	{
 		Terra.Core.Localization.French = AppearanceSettings.LanguageIdentifier == 1036;
+		// the one gate in front of every request that is not the site report, place search or the language model: the stored Online data switch (off unless the user switched it on)
+		Terra.Core.NetworkGate.SetOnlineDataSource(() => AnyPlaceSettings.OnlineData);
 		Accessibility.FontScale = ((PlugIn)this).Settings.GetDouble("uiScale", 1.0);
 		try
 		{

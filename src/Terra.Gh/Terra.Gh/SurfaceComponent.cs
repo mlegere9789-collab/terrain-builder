@@ -31,12 +31,12 @@ public sealed class SurfaceComponent : TerraComponent
 		p.AddIntegerParameter("Diagonal", "D", "0 best fit, 1 NE, 2 NW, 3 alternating, 4 shortest", (GH_ParamAccess)0, 0);
 		p.AddIntegerParameter("Nodata", "N", "0 void, 1 constant, 2 interpolate, 3 TIN, 4 IDW, 5 minimum curvature, 6 other source", (GH_ParamAccess)0, 0);
 		p.AddNumberParameter("FaceBudget", "F", "", (GH_ParamAccess)0, 2000000.0);
-		p.AddCurveParameter("BreakLines", "BL", "Curves (roads, walls, ridges) the adaptive TIN keeps as edges; Lambert-93 metres in plan view", (GH_ParamAccess)1);
-		p.AddCurveParameter("Zones", "Z", "Closed curves outlining detail zones with their own, finer error bound (Lambert-93 metres)", (GH_ParamAccess)1);
+		p.AddCurveParameter("BreakLines", "BL", "Curves (roads, walls, ridges) the adaptive TIN keeps as edges; in the coordinate system of the model, plan view", (GH_ParamAccess)1);
+		p.AddCurveParameter("Zones", "Z", "Closed curves outlining detail zones with their own, finer error bound (in the coordinate system of the model)", (GH_ParamAccess)1);
 		p.AddNumberParameter("ZoneError", "ZE", "Error bound e inside the zones, metres: one number for all, or one per curve (default 0.005)", (GH_ParamAccess)1);
 		p.AddCurveParameter("Redetail", "RD", "Closed curves outlining regions to re-detail locally (F-04); the seam to the rest stays exact", (GH_ParamAccess)1);
 		p.AddNumberParameter("RedetailError", "RE", "Finer error bound e inside the re-detail regions, metres: one number for all, or one per curve (default a quarter of the model's e)", (GH_ParamAccess)1);
-		p.AddCurveParameter("Sections", "SC", "Curves that give vertical sections of the finished terrain (DG-03): a straight line is a plane through its two ends, any other curve is followed in plan view (Lambert-93 metres). Any number; each is exported as CSV, DXF and SVG by terra section", (GH_ParamAccess)1);
+		p.AddCurveParameter("Sections", "SC", "Curves that give vertical sections of the finished terrain (DG-03): a straight line is a plane through its two ends, any other curve is followed in plan view (in the coordinate system of the model). Any number; each is exported as CSV, DXF and SVG by terra section", (GH_ParamAccess)1);
 		for (int i = 6; i <= 11; i++)
 		{
 			((GH_ParamManager)p)[i].Optional = true;

@@ -47,7 +47,7 @@ public static class PointCloudStage
 	{
 		if (!(step > 0.0))
 		{
-			throw new TerraException(new Msg("E175", Severity.Block, "The grid step for point-cloud input must be larger than zero.", step.ToString(CultureInfo.InvariantCulture), "Use 0.5 m like IGN's terrain model."));
+			throw new TerraException(new Msg("E175", Severity.Block, "The grid step for point-cloud input must be larger than zero.", step.ToString(CultureInfo.InvariantCulture), "Use a positive step, for example 0.5 m."));
 		}
 		int num = (int)Math.Ceiling(aoi.XMin / step - 1E-09) - 2;
 		int num2 = (int)Math.Floor(aoi.XMax / step + 1E-09) + 2;
@@ -59,7 +59,7 @@ public static class PointCloudStage
 		{
 			throw new TerraException(Messages.E140(num5 * num6 * 2, 400000000L));
 		}
-		GridInfo gridInfo = new GridInfo((double)num * step, (double)num4 * step, step, -step, (int)num5, (int)num6, -9999f, set.Infos.FirstOrDefault((CloudInfo i) => i.Crs.Length > 0)?.Crs ?? "EPSG:2154", set.Infos.FirstOrDefault((CloudInfo i) => i.Vertical.Length > 0)?.Vertical ?? "EPSG:5720");
+		GridInfo gridInfo = new GridInfo((double)num * step, (double)num4 * step, step, -step, (int)num5, (int)num6, -9999f, set.Infos.FirstOrDefault((CloudInfo i) => i.Crs.Length > 0)?.Crs ?? "", set.Infos.FirstOrDefault((CloudInfo i) => i.Vertical.Length > 0)?.Vertical ?? "");
 		float[] values = model.Rasterize(gridInfo, gridInfo.Full);
 		SourceProvenance prov = new SourceProvenance(set.Infos.Select((CloudInfo i) => i.Path).ToArray(), set.Infos.Select((CloudInfo i) => i.Sha256).ToArray(), new Dictionary<string, string> { ["pointCloudRaster"] = $"Delaunay of classified points, linear interpolation at nodes, step {step}" });
 		return new ArraySource(gridInfo, values, prov);

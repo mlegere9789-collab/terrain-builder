@@ -117,7 +117,8 @@ internal static class GeoCli
 			{
 				OnlineLookupEnabled = Flag(a, "--online")
 			};
-			using HttpClientGet http = new HttpClientGet();
+			bool onlineLookup = Flag(a, "--online");
+			using HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => onlineLookup);
 			string text2 = Opt(a, "--geocoder-url", "");
 			if (text2.Length > 0)
 			{

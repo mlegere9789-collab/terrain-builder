@@ -1,6 +1,6 @@
 # Third-party data and algorithms of the any-place module (A1) and the installer (M1.0.1)
 
-Terra.AnyPlace and Terra.Install have **no NuGet package** of their own. What they bundle or implement, and the data they can fetch on request, is credited here. This file is to be merged into the plug-in's THIRD-PARTY-NOTICES.md; `docs/PROVENANCE.md` carries the hashes.
+Terra.AnyPlace and Terra.Install have **no NuGet package** of their own. What they bundle or implement, and the data they can fetch on request, is credited here. **Everything in this file is merged into `docs/THIRD-PARTY-NOTICES.md` (the one notices file of the package, parts A and B); this file is kept as the detailed list for this module.** `docs/PROVENANCE.md` carries the hashes.
 
 ## Bundled
 

@@ -18,11 +18,17 @@ public sealed class NominatimGeocoder : IGeocoder
 
 	private readonly GeocoderOptions _o;
 
-	private readonly SemaphoreSlim _gate = new SemaphoreSlim(1, 1);
+	private readonly GeocoderState _state;
 
-	private DateTime _last = DateTime.MinValue;
+	private SemaphoreSlim _gate => _state.Gate;
 
-	private readonly Dictionary<string, IReadOnlyList<GeoPlace>> _cache = new Dictionary<string, IReadOnlyList<GeoPlace>>(StringComparer.Ordinal);
+	private Dictionary<string, IReadOnlyList<GeoPlace>> _cache => _state.Cache;
+
+	private DateTime _last
+	{
+		get { return _state.Last; }
+		set { _state.Last = value; }
+	}
 
 	public int RequestCount { get; private set; }
 
@@ -30,6 +36,7 @@ public sealed class NominatimGeocoder : IGeocoder
 	{
 		_http = http;
 		_o = options;
+		_state = options.State ?? new GeocoderState();
 	}
 
 	public async Task<IReadOnlyList<GeoPlace>> SearchAsync(string query, CancellationToken ct = default(CancellationToken))
@@ -50,7 +57,7 @@ public sealed class NominatimGeocoder : IGeocoder
 		await _gate.WaitAsync(ct).ConfigureAwait(continueOnCapturedContext: false);
 		try
 		{
-			if (_cache.TryGetValue(query.ToLowerInvariant(), out IReadOnlyList<GeoPlace> value))
+			if (_cache.TryGetValue(CacheKey(query), out IReadOnlyList<GeoPlace> value))
 			{
 				return value;
 			}
@@ -96,13 +103,18 @@ public sealed class NominatimGeocoder : IGeocoder
 				throw new GeocoderException($"The place search service answered HTTP {httpResult.Status}.", httpResult.Status);
 			}
 			IReadOnlyList<GeoPlace> readOnlyList = ParseResponse(httpResult.Body);
-			_cache[query.ToLowerInvariant()] = readOnlyList;
+			_cache[CacheKey(query)] = readOnlyList;
 			return readOnlyList;
 		}
 		finally
 		{
 			_gate.Release();
 		}
+	}
+
+	private string CacheKey(string query)
+	{
+		return query.ToLowerInvariant() + "|" + _o.BaseUrl + "|" + _o.AcceptLanguage + "|" + _o.CountryCodes;
 	}
 
 	public static IReadOnlyList<GeoPlace> ParseResponse(string json)
@@ -167,4 +179,19 @@ public sealed class NominatimGeocoder : IGeocoder
 		}
 		return false;
 	}
+}
+
+/// <summary>
+/// The throttle clock and the answers of a place search. One instance per process (<see cref="ProcessWide"/>) keeps the one-request-per-second rule and the
+/// saved answers across the separate searches of a session; a test or another caller can bring its own.
+/// </summary>
+public sealed class GeocoderState
+{
+	public SemaphoreSlim Gate { get; } = new SemaphoreSlim(1, 1);
+
+	public DateTime Last { get; set; } = DateTime.MinValue;
+
+	public Dictionary<string, IReadOnlyList<GeoPlace>> Cache { get; } = new Dictionary<string, IReadOnlyList<GeoPlace>>(StringComparer.Ordinal);
+
+	public static GeocoderState ProcessWide { get; } = new GeocoderState();
 }

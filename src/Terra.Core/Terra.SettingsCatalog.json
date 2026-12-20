@@ -4824,7 +4824,7 @@
    "tier": "common",
    "en": {
     "label": "Photos: download IGN aerial photos",
-    "tip": "Downloads IGN orthophotographs for the area and drapes them on the model. This is the only step that uses the internet; it is off by default.",
+    "tip": "Downloads IGN France orthophotographs for the area and drapes them on the model. Works only for an area in metropolitan France, and only while Online data is on (a job file cannot switch it on). The area is sent to data.geopf.fr; the full list of what uses the internet is in the manual.",
     "keywords": [
      "photo",
      "imagery",
@@ -4839,7 +4839,7 @@
    },
    "fr": {
     "label": "Photos : télécharger les photos aériennes IGN",
-    "tip": "Télécharge les orthophotographies IGN de la zone et les plaque sur le modèle. C'est la seule étape qui utilise Internet ; désactivé par défaut.",
+    "tip": "Télécharge les orthophotographies de l'IGN France pour la zone et les plaque sur le modèle. Ne fonctionne que pour une zone de la France métropolitaine, et seulement quand Données en ligne est activé (un fichier de projet ne peut pas l'activer). La zone est envoyée à data.geopf.fr ; la liste complète de ce qui utilise internet est dans le manuel.",
     "keywords": [
      "photo",
      "imagerie",
@@ -4965,7 +4965,7 @@
    "tier": "more",
    "en": {
     "label": "Aerial photo service address",
-    "tip": "The web address of the image service. Empty uses the IGN service. Only https addresses are accepted.",
+    "tip": "The web address of the image service. Empty uses the IGN service. Only https addresses on the IGN geoplatform (geopf.fr) are accepted; a job or preset file cannot set it.",
     "keywords": [
      "service",
      "wms",
@@ -4975,7 +4975,7 @@
    },
    "fr": {
     "label": "Adresse du service de photos aériennes",
-    "tip": "Adresse web du service d'images. Vide : service de l'IGN. Seules les adresses https sont acceptées.",
+    "tip": "Adresse web du service d'images. Vide : service de l'IGN. Seules les adresses https de la géoplateforme IGN (geopf.fr) sont acceptées ; un fichier de projet ou de préréglage ne peut pas la régler.",
     "keywords": [
      "service",
      "wms",
@@ -11149,7 +11149,7 @@
    "tier": "more",
    "en": {
     "label": "Agreed version of the \"what is sent\" text",
-    "tip": "0 means you have not agreed. The TerrainDo window sets it when you tick \"I have read what is sent and I agree\"; a new version of the text asks again.",
+    "tip": "0 means you have not agreed. The TerrainDo window sets it when you tick \"I have read what is sent and I agree\"; it is tied to the address and the model you chose, so changing either asks again, as does a new version of the text.",
     "keywords": [
      "consent",
      "agree",
@@ -11158,7 +11158,7 @@
    },
    "fr": {
     "label": "Version acceptée du texte « ce qui est envoyé »",
-    "tip": "0 signifie que vous n'avez pas accepté. La fenêtre TerrainDo le règle quand vous cochez « J'ai lu ce qui est envoyé et je suis d'accord » ; une nouvelle version du texte redemande.",
+    "tip": "0 signifie que vous n'avez pas accepté. La fenêtre TerrainDo le règle quand vous cochez « J'ai lu ce qui est envoyé et je suis d'accord » ; il est lié à l'adresse et au modèle choisis : changer l'un des deux redemande, comme une nouvelle version du texte.",
     "keywords": [
      "consentement",
      "accord",

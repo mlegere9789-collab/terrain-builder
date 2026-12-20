@@ -219,6 +219,9 @@ public sealed class DownloadSettings
 	/// <summary>Free space that must remain after the file is written, and is checked again while it is written.</summary>
 	public long KeepFreeBytes { get; set; } = 64L * 1024 * 1024;
 
+	/// <summary>API keys by provider id; put into the address only for the request itself, never stored or printed.</summary>
+	public IDictionary<string, string> ApiKeys { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
 	/// <summary>When set, a tile whose address is on a host the provider does not name (and that is not common open-data storage) is refused.</summary>
 	public bool RestrictHosts { get; set; } = true;
 }
@@ -358,6 +361,19 @@ internal sealed class CappedStream : Stream
 /// </summary>
 public static class TileDownloader
 {
+	/// <summary>Stands for the API key in a stored address; replaced by the key when the request is made.</summary>
+	public const string KeyPlaceholder = "TERRA-API-KEY";
+
+	private static string RequestUrl(TileRef t, DownloadSettings s)
+	{
+		if (t.Url.IndexOf(KeyPlaceholder, StringComparison.Ordinal) < 0)
+		{
+			return t.Url;
+		}
+		string key;
+		return s.ApiKeys.TryGetValue(t.ProviderId, out key) && !string.IsNullOrEmpty(key) ? t.Url.Replace(KeyPlaceholder, Uri.EscapeDataString(key)) : null;
+	}
+
 	private static readonly System.Text.RegularExpressions.Regex XyzId = new System.Text.RegularExpressions.Regex("^(\\d{1,2})/(\\d{1,9})/(\\d{1,9})$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly string[] Reserved = { "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9" };
@@ -552,6 +568,11 @@ public static class TileDownloader
 		{
 			return new DownloadOutcome(t, DownloadState.Failed, "", "", 0, AnyPlaceMessages.E1045(t.ProviderId, "not enough free disk space for " + name + " (" + needed.ToString(CultureInfo.InvariantCulture) + " bytes needed)"));
 		}
+		string requestUrl = RequestUrl(t, s);
+		if (requestUrl == null)
+		{
+			return new DownloadOutcome(t, DownloadState.Failed, "", "", 0, AnyPlaceMessages.E1045(t.ProviderId, "this provider needs an API key and none was given"));
+		}
 		Msg lastProblem = null;
 		for (int attempt = 1; attempt <= Math.Max(1, s.MaxAttempts); attempt++)
 		{
@@ -565,7 +586,7 @@ public static class TileDownloader
 				using (FileStream fs = new FileStream(part, resume > 0 ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None))
 				using (CappedStream capped = new CappedStream(fs, resume, cap, b => s.HasSpace == null || s.HasSpace(Math.Max(0, s.KeepFreeBytes), s.Folder)))
 				{
-					r = await s.Http.GetAsync(new Uri(t.Url), headers, resume, capped, ct).ConfigureAwait(false);
+					r = await s.Http.GetAsync(new Uri(requestUrl), headers, resume, capped, ct).ConfigureAwait(false);
 					await capped.FlushAsync(ct).ConfigureAwait(false);
 				}
 			}

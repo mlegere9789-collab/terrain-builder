@@ -55,14 +55,14 @@ public sealed class TerrainLocate : TerraCommand
 		bool onlineAllowed = online.CurrentValue;
 		bool french = Loc.French;
 		PlaceFix fix;
-		using (HttpClientGet http = new HttpClientGet())
+		using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => onlineAllowed))
 		{
 			if (onlineAllowed)
 			{
 				RhinoApp.WriteLine(Loc.T("cmd.locate.searching"));
 			}
 			string typed = text;
-			fix = RhinoWait.Run((ct, msgs) => PlaceResolver.ResolveAsync(typed, new ResolveOptions { OnlineAllowed = onlineAllowed, Http = http, French = french }, ct));
+			fix = RhinoWait.Run((ct, msgs) => PlaceResolver.ResolveAsync(typed, new ResolveOptions { OnlineAllowed = onlineAllowed, Http = http, French = french, SharedThrottle = true }, ct));
 		}
 		if (fix.Alternatives.Count > 0)
 		{

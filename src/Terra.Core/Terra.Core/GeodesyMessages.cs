@@ -27,7 +27,7 @@ public static class GeodesyMessages
 
 	public static Msg E343(string text)
 	{
-		return new Msg("E343", Severity.Block, "The position text could not be understood.", text, "Examples: 43.759875, 7.463186 | 43°45'35.55\"N 7°27'47.5\"E | 32T 345678 4812345 | 1059291.97 6305807.22");
+		return new Msg("E343", Severity.Block, "The position text could not be understood.", text, "Examples: 52.0907, 5.1214 | 33°02'50\"S 71°36'46\"W | UTM 31 north 500000 5770000 | EPSG:32631 500000 5770000");
 	}
 
 	public static Msg W340(double x, double y)

@@ -117,7 +117,7 @@ public sealed class OriginChoice
 		case OriginMode.Lambert93Raw:
 			num2 = 0.0;
 			num3 = 0.0;
-			text = "Lambert-93 coordinates kept raw (origin 0, 0)";
+			text = "coordinates of the model's coordinate system kept raw (origin 0, 0)";
 			list.Add(GeodesyMessages.W340(Math.Max(Math.Abs(aoi.XMin), Math.Abs(aoi.XMax)), Math.Max(Math.Abs(aoi.YMin), Math.Abs(aoi.YMax))));
 			break;
 		default:

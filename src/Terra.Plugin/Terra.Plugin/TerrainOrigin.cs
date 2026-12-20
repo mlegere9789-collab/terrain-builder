@@ -37,7 +37,7 @@ public sealed class TerrainOrigin : TerraCommand
 		int num2 = ((GetBaseClass)val).AddOption("AreaCentre");
 		int num3 = ((GetBaseClass)val).AddOption("PickedPoint");
 		int num4 = ((GetBaseClass)val).AddOption("CustomXYZ");
-		((GetBaseClass)val).AddOption("RawLambert93");
+		((GetBaseClass)val).AddOption("RawCoordinates");
 		int num5 = ((GetBaseClass)val).AddOption("Default");
 		if ((int)val.Get() == 3)
 		{
@@ -85,7 +85,7 @@ public sealed class TerrainOrigin : TerraCommand
 			{
 				GetNumber val4 = new GetNumber();
 				double[] array = new double[3];
-				string[] array2 = new string[3] { "X (Lambert-93)", "Y (Lambert-93)", "Z (altitude)" };
+				string[] array2 = new string[3] { "X (in the coordinate system of the model)", "Y (in the coordinate system of the model)", "Z (altitude)" };
 				for (int i = 0; i < 3; i++)
 				{
 					((GetBaseClass)val4).SetCommandPrompt(array2[i]);

@@ -324,7 +324,7 @@ public sealed class MosaicSource : IElevationSource
 		}
 		if (stats.Count > 0)
 		{
-			msgs.Add(new Msg("W352", Severity.Warn, $"Seam blending is ON (width {blendWidth} nodes): heights within {blendWidth} nodes of {stats.Count} tile seam(s) were changed by up to {stats.Max((SeamBlendStat s) => s.MaxChange):G6} m.", string.Join("; ", stats.Select((SeamBlendStat s) => $"{s.A}|{s.B}: max {s.MaxChange:G4} m")), "The data does not need seam smoothing [S21]; the model no longer equals the tiles at those nodes."));
+			msgs.Add(new Msg("W352", Severity.Warn, $"Seam blending is ON (width {blendWidth} nodes): heights within {blendWidth} nodes of {stats.Count} tile seam(s) were changed by up to {stats.Max((SeamBlendStat s) => s.MaxChange):G6} m.", string.Join("; ", stats.Select((SeamBlendStat s) => $"{s.A}|{s.B}: max {s.MaxChange:G4} m")), "The data does not need seam smoothing; the model no longer equals the tiles at those nodes."));
 		}
 	}
 

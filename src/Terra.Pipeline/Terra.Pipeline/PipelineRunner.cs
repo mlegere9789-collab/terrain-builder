@@ -1201,7 +1201,7 @@ public static class PipelineRunner
 			}
 			if (geoImage.CrsId != "EPSG:2154" && geoImage.CrsId.Length > 0)
 			{
-				res.Log.Add("photo", "WGS84, ETRS89 and RGF93 are treated as the same datum (they differ by less than a metre in France).");
+				res.Log.Add("photo", "WGS84, ETRS89 and RGF93 are treated as the same datum (they differ by about a metre or less).");
 			}
 			list.Add(geoImage);
 		}
