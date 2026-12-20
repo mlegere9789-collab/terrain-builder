@@ -30,6 +30,12 @@ internal static class Cli
 		{
 			psi.ArgumentList.Add(a);
 		}
+		// the test process holds the language in a static; the child process gets it as the tool's own flag
+		if (Terra.Core.Localization.French && Array.IndexOf(args, "--lang") < 0)
+		{
+			psi.ArgumentList.Add("--lang");
+			psi.ArgumentList.Add("fr");
+		}
 		using Process p = Process.Start(psi);
 		string err = null;
 		p.ErrorDataReceived += (s, e) => { };

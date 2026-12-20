@@ -144,11 +144,14 @@ public sealed class FillValueTests : IDisposable
 	[Fact]
 	public void AnIndexErrorFromALibraryIsNotReportedAsAMissingArgumentButAMissingArgumentStillIs()
 	{
-		// thrown from code that is not the command line (this test assembly stands for a library of the program)
+#if !TERRA_TESTS_NET48_LIBS
+		// thrown from code that is not the command line (this test assembly stands for a library of the program); the .NET Framework run compiles the tool's CliHelp into the test assembly itself,
+		// so there the two cannot be told apart: this half is proven by the .NET 8 run
 		Exception fromLibrary = ThrownBy(() => { int[] a = new int[1]; _ = a[Environment.ProcessorCount + 5]; });
 		Assert.IsType<IndexOutOfRangeException>(fromLibrary);
 		Assert.Null(CliHelp.Describe("build", fromLibrary));
 		Assert.False(CliHelp.ThrownByTheCommandLine(fromLibrary));
+#endif
 		// a real missing argument of the command line
 		(int code, string output, string error) = TestKit.RunTerra("build");
 		Assert.Equal(2, code);

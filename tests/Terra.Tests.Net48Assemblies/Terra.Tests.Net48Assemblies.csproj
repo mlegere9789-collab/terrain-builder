@@ -38,6 +38,7 @@
     <Compile Include="../../src/Terra.Cli/PackageDocs.cs" Link="PackageDocs.cs" />
     <EmbeddedResource Include="../Terra.Tests.Unit/AnyPlace/Fixtures/**/*" LogicalName="fx/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="../Terra.Tests.Unit/Geodesy/Data/**" Link="Geodesy/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Terra.Tests.Unit/FixG/Data/**" Link="FixG/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../Terra.Tests.Unit/Sun/Data/**" Link="Sun/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
