@@ -136,7 +136,7 @@ public class EnvMessagesTests
 	{
 		string off = EnvMessages.Format(EnvMessages.Offline(topic), true);
 		Assert.Contains("(thème : " + french + ")", off);
-		Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(off, french).Count);
+		Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(off, System.Text.RegularExpressions.Regex.Escape(french)).Count);
 		string stale = EnvMessages.Format(EnvMessages.StaleCopy(topic, "2026-01-02", "no consent"), true);
 		Assert.Contains("thème " + french, stale);
 		Assert.Contains("2026-01-02", stale);

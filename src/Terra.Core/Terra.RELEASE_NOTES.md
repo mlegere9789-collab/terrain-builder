@@ -48,3 +48,10 @@ First release. All 174 feature IDs of the plan are implemented in code; the part
 
 Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier builds open and are upgraded automatically.
 - City (M1): `TerrainCity` builds buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud of any place (LAS, LAZ, COPC or point clouds in the model; metres, feet or US survey feet); real roofs (flat, shed, gable, hip, mansard) or blocks; classes of the file or self-classification; `TerrainCityEdit`, `TerrainCityUpdate` (only changed buildings are remade), `TerrainCityExport` (CityJSON 1.1, IFC4, OBJ, glTF, GLB, DXF), `TerrainCityReport`; memory model, advisor and tiling for large areas; English and French.
+
+## Site data and report (M3 Env)
+
+- `TerrainReport` now makes the **site report** for any place on Earth: place and time zone, sun (day length, polar day and night), weather now and a forecast, climate from past years (monthly table, Koppen zone, hardiness zone, degree days, wind rose, extremes), soil (texture, acidity, organic carbon) and hazards (earthquakes, heat, cold, heavy rain, wind, dry spells, low site), as a web page with charts, text, JSON and CSV, in English or French, metric or imperial. The verification report of the last build is one click (or the option `BuildReport`) away. `TerrainEnvCache` shows or deletes the saved answers; `terra env` and `terra report --site` do the same without Rhino.
+- **Nothing goes on the network without your permission** (setting `Env.OnlineConsent`, off by default); offline mode works from saved copies and says clearly what is missing (messages 1050-1059); only rounded coordinates leave the computer; the services, their licences and the exact addresses sent are listed in the window and in every report.
+- 31 new settings `Env.*`; the summary of the site (place, time zone, climate zone) can be kept in the Rhino file for the other tools.
+
