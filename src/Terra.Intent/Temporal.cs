@@ -276,6 +276,12 @@ public static class Temporal
 				int mer = Meridiem(toks, i + 1, out int u);
 				int minute = t.ClockMinute < 0 ? 0 : t.ClockMinute;
 				ClockReading c = Make(t.ClockHour, minute, mer, i, i + u);
+				if (mer == 0 && c.NeedsMeridiem && WrittenOn24HourClock(t))
+				{
+					// "12:00", "10:30", "10h30", "02:00": written the way the 24 hour clock is written, so read that way (nothing to ask)
+					c.NeedsMeridiem = false;
+					c.Minutes = t.ClockHour * 60 + minute;
+				}
 				list.Add(c);
 				for (int k = i; k <= i + u; k++)
 				{
@@ -371,6 +377,20 @@ public static class Temporal
 			}
 		}
 		return list;
+	}
+
+	/// <summary>
+	/// A clock token whose hour is 1 to 12 and that is written like a 24 hour time: a leading zero ("02:00", "07:30") or an hour of 10 to 12 ("10:30", "12:00", "11h15", "10 h").
+	/// "7:30" or "9h30" without a leading zero stay ambiguous: they ask morning or evening.
+	/// </summary>
+	private static bool WrittenOn24HourClock(Tok t)
+	{
+		if (t.ClockHour < 1 || t.ClockHour > 12)
+		{
+			return false;
+		}
+		bool leadingZero = t.Raw.Length > 1 && t.Raw[0] == '0' && char.IsDigit(t.Raw[1]);
+		return leadingZero || t.ClockHour >= 10;
 	}
 
 	private static bool NextIsLengthUnit(IList<Tok> toks, int at)
