@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Not part of Terrain.sln and not shipped: the small console program that sweep_vs_proj.py runs (Terra on the same points as PROJ). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- the repository's Directory.Build.props must not apply: this project is built on its own -->
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Terra.Geodesy/Terra.Geodesy.csproj" />
+  </ItemGroup>
+</Project>

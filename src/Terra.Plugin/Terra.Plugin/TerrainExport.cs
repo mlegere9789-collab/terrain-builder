@@ -352,7 +352,7 @@ public sealed class TerrainExport : TerraCommand
 		}
 		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainExport.10"));
 		bool flag4 = ExportService.ShouldReverify(job2.Verify, fmt2);
-		string text4 = "NOT RE-VERIFIED (this format is not in Verify.ReverifyExports)";
+		string text4 = Terra.Core.Localization.T("cmd.export.notreverified");
 		bool flag5 = true;
 		string text5 = "";
 		if (flag4)
@@ -409,7 +409,7 @@ public sealed class TerrainExport : TerraCommand
 					IElevationSource source = elevationSource;
 					List<Aoi> aoiList = list3;
 					string detail;
-					WorkOutcome<(List<ExportResult>, string)> workOutcome = NativeStage.RunOutcome("Re-checking the exported file", (WorkContext ctx) => (rr: RhinoExportVerify.Compare(origCopies, outCopies, source, aoiList, xf, fmt2, path2, unitName, out detail, ctx.Step), mm: detail));
+					WorkOutcome<(List<ExportResult>, string)> workOutcome = NativeStage.RunOutcome(Terra.Core.Localization.T("cmd.export.rechecking"), (WorkContext ctx) => (rr: RhinoExportVerify.Compare(origCopies, outCopies, source, aoiList, xf, fmt2, path2, unitName, out detail, ctx.Step), mm: detail));
 					if (workOutcome.Status == WorkStatus.Cancelled)
 					{
 						if (workOutcome.Abandoned)
@@ -432,7 +432,7 @@ public sealed class TerrainExport : TerraCommand
 					double d = (from r in list4
 						where r.RoundTrip != null && Compat.IsFinite(r.RoundTrip.MaxNodeDeviation)
 						select r.RoundTrip.MaxNodeDeviation).DefaultIfEmpty(double.NaN).Max();
-					text5 = $"re-imported {list2.Count} terrain object(s) and re-sampled at the source nodes: {value}; largest node height difference {(double.IsNaN(d) ? "n/a" : (d.ToString("G4", CultureInfo.InvariantCulture) + " m"))}";
+					text5 = Terra.Core.Localization.F("cmd.export.reimported", list2.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), value, double.IsNaN(d) ? Terra.Core.Localization.T("cmd.export.na") : (d.ToString("G4", CultureInfo.InvariantCulture) + " m"));
 					text4 = (flag5 ? Terra.Core.Localization.T("cmd.pass") : Terra.Core.Localization.T("cmd.fail"));
 				}
 				catch (TerraException ex)

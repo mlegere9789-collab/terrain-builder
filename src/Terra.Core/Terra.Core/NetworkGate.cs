@@ -84,7 +84,7 @@ public static class NetworkGate
 
 	public static Msg Refused(string host)
 	{
-		return new Msg("W1044", Severity.Warn, "This step needs the internet and was not started because online access is off.", host ?? "", "Switch on online access in the settings (Online data), or load files yourself.");
+		return new Msg("W1044", Severity.Warn, "This step needs the internet and was not started because online access is off.", host ?? "", "Tick Online data (a check box in the wizard's data card or in the panel's Where? box), or load files yourself.");
 	}
 
 	public static void Record(NetPurpose purpose, string host)

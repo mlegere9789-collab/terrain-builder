@@ -33,7 +33,8 @@ public sealed class TerrainContours : TerraCommand
 		GetNumber val = new GetNumber();
 		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainContours.1"));
-		((GetBaseClass)val).SetDefaultNumber((job.Style.ContourInterval > 0.0) ? job.Style.ContourInterval : 1.0);
+		// the default follows the relief of the terrain you built unless you have set an interval yourself (QC-4 m-9)
+		((GetBaseClass)val).SetDefaultNumber(ContourDefaults.Suggest(job.Style.ContourInterval, TerrainReliefMetres(doc, id, job)));
 		val.SetLowerLimit(0.01, false);
 		if ((int)val.Get() != 4)
 		{
@@ -54,7 +55,7 @@ public sealed class TerrainContours : TerraCommand
 		}
 		job2.Origin = BuildRunner.TransformFor(doc, job2);
 		using PipelineResult pipelineResult = Quick.RunCancellable(job2, BuildRunner.AuditOptionsFor(doc));
-		uint num = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.contours"));
+		uint num = UndoRecord.Begin(doc, "cmd.undo.contours");
 		try
 		{
 			foreach (RhinoObject item in (from o in RhinoBuilders.AllObjects(doc)
@@ -79,5 +80,37 @@ public sealed class TerrainContours : TerraCommand
 		}
 		doc.Views.Redraw();
 		return (Result)0;
+	}
+	/// <summary>The height range of the terrain objects of the job in metres (vertical exaggeration taken out); 0 when it cannot be told.</summary>
+	private static double TerrainReliefMetres(RhinoDoc doc, string jobId, Job job)
+	{
+		try
+		{
+			double min = double.MaxValue;
+			double max = double.MinValue;
+			foreach (RhinoObject o in RhinoBuilders.AllObjects(doc))
+			{
+				if (o.Attributes.GetUserString("Terra.JobId") != jobId || o.Attributes.GetUserString("Terra.Kind") != "terrain" || o.Geometry == null)
+				{
+					continue;
+				}
+				Rhino.Geometry.BoundingBox box = o.Geometry.GetBoundingBox(true);
+				if (box.IsValid)
+				{
+					min = Math.Min(min, box.Min.Z);
+					max = Math.Max(max, box.Max.Z);
+				}
+			}
+			if (max <= min)
+			{
+				return 0.0;
+			}
+			double exaggeration = job.Origin.Exaggeration > 0.0 ? job.Origin.Exaggeration : 1.0;
+			return (max - min) / RhinoUnits.UnitsPerMetre(doc, out bool _) / exaggeration;
+		}
+		catch (Exception ex) when (ex is InvalidOperationException || ex is NullReferenceException)
+		{
+			return 0.0;
+		}
 	}
 }

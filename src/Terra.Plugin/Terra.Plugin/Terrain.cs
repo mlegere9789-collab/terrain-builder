@@ -148,7 +148,6 @@ public sealed class Terrain : TerraCommand
 		}
 		if (!Ui.Scripted && !((PlugIn)TerraPlugin.Instance).Settings.GetBool("tutorialOffered", false))
 		{
-			((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
 			GetOption val = new GetOption();
 			((GetBaseClass)val).SetCommandPrompt(Loc.T("tutorial.offer"));
 			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Tutorial"), CmdOpt.List((IEnumerable<string>)new string[2]
@@ -157,10 +156,22 @@ public sealed class Terrain : TerraCommand
 				Loc.T("tutorial.run")
 			}), 0);
 			((GetBaseClass)val).AcceptNothing(true);
-			if ((int)val.Get() == 3 && ((GetBaseClass)val).Option().CurrentListOptionIndex == 1)
+			GetResult offerResult = val.Get();
+			// Esc ends the command without opening the wizard, and the offer stays for next time; Enter or "later" goes on to the wizard (QC-4 m-6)
+			FirstRun.OfferAnswer answer = ((int)offerResult == 1) ? FirstRun.OfferAnswer.Cancelled : (((int)offerResult == 3 && ((GetBaseClass)val).Option().CurrentListOptionIndex == 1) ? FirstRun.OfferAnswer.RunTutorial : FirstRun.OfferAnswer.Later);
+			FirstRun.OfferOutcome offerOutcome = FirstRun.AfterOffer(answer);
+			if (offerOutcome.MarkOffered)
+			{
+				((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
+			}
+			if (offerOutcome.StartTutorial)
 			{
 				ScriptLauncher.Defer("_TerrainTutorial");
 				return (Result)0;
+			}
+			if (!offerOutcome.OpenWizard)
+			{
+				return (Result)1;
 			}
 		}
 		Job job = TerraPlugin.Instance.LoadDefaults();
@@ -235,6 +246,11 @@ public sealed class Terrain : TerraCommand
 					},
 					Recents = () => (from e in recents.List()
 						select (Path: e.Path, e.Kind == RecentKind.Job, Pinned: e.Pinned)).ToList(),
+					OnlineDataGet = () => AnyPlaceSettings.OnlineData,
+					OnlineDataSet = delegate(bool on)
+					{
+						AnyPlaceSettings.OnlineData = on;
+					},
 					RecentTouched = delegate(string p, bool isJob)
 					{
 						recents.Touch(p, isJob ? RecentKind.Job : RecentKind.Folder);
@@ -282,7 +298,7 @@ public sealed class Terrain : TerraCommand
 					{
 						if (PickAoi(doc2, out Aoi aoi2, out curveId2) && aoi2 != null)
 						{
-							aoi2 = RenamedAoi(aoi2, "Area " + (job.DataOps.Areas.Count + 2));
+							aoi2 = RenamedAoi(aoi2, Terra.Core.Localization.F("name.area", job.DataOps.Areas.Count + 2));
 							job.DataOps.Areas.Add(new AreaSpec
 							{
 								Name = aoi2.Name,
@@ -300,10 +316,10 @@ public sealed class Terrain : TerraCommand
 						double e2 = WizardUi.ZoneError(wizardResult.Detail, job.Surface.MaxError);
 						if (wizardResult.Action == WizardAction.PickZone)
 						{
-							job.Tin.Zones.Add(DetailZone.FromAoi(aoi3, "Zone " + (job.Tin.Zones.Count + 1), e2));
+							job.Tin.Zones.Add(DetailZone.FromAoi(aoi3, Terra.Core.Localization.F("name.zone", job.Tin.Zones.Count + 1), e2));
 							continue;
 						}
-						job.Tin.Redetails.Add(RedetailRegion.From(aoi3, "Redetail " + (job.Tin.Redetails.Count + 1), e2));
+						job.Tin.Redetails.Add(RedetailRegion.From(aoi3, Terra.Core.Localization.F("name.redetail", job.Tin.Redetails.Count + 1), e2));
 						if (job.Surface.Mode == SurfaceMode.ExactGrid)
 						{
 							job.Surface.Mode = SurfaceMode.AdaptiveTin;
@@ -321,7 +337,7 @@ public sealed class Terrain : TerraCommand
 						if (!cancelled && list.Count > 0)
 						{
 							double[] item = list[0].Item2;
-							string name = "Section " + (job.Derived.Sections.Count + 1);
+							string name = Terra.Core.Localization.F("name.section", job.Derived.Sections.Count + 1);
 							job.Derived.Sections.Add((item.Length == 4) ? SectionSpec.Plane(name, item[0], item[1], item[2], item[3]) : SectionSpec.Curve(name, item));
 						}
 						continue;
@@ -370,6 +386,12 @@ public sealed class Terrain : TerraCommand
 							}
 							RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.Terrain.3"));
 						}
+						continue;
+					}
+					if (wizardResult.Action == WizardAction.FindData)
+					{
+						// the data finder works for any place on Earth: ask the place, list what is published, bring the result back into the wizard (QC-4 M-4)
+						FindDataFlow.Run(doc2, job);
 						continue;
 					}
 					if (wizardResult.Action == WizardAction.Download)

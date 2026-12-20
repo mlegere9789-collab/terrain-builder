@@ -21,7 +21,8 @@ public static class NativeStage
 			Pump = RhinoApp.Wait,
 			OnProgress = delegate(WorkProgress p)
 			{
-				((TextWriter)(object)RhinoApp.CommandLineOut).Write("\r" + WorkText.ProgressLine(what2, p) + "   ");
+				// the live line of the command prompt, not a carriage return in the history (QC-4 m-7)
+				RhinoApp.SetCommandPrompt(WorkText.ProgressLine(what2, p));
 			},
 			OnWarn = delegate(double s)
 			{
@@ -38,6 +39,7 @@ public static class NativeStage
 		finally
 		{
 			RhinoApp.EscapeKeyPressed -= OnEsc;
+			RhinoApp.SetCommandPrompt("");
 		}
 		RhinoApp.WriteLine();
 		if (workOutcome.Status == WorkStatus.Cancelled)
@@ -60,8 +62,9 @@ public static class NativeStage
 		return RunOutcome(what, work, discard).Unwrap();
 	}
 
-	public static Mesh? BrepToMesh(Brep brep, string what = "Meshing the Brep")
+	public static Mesh? BrepToMesh(Brep brep, string? what = null)
 	{
+		what = what ?? Terra.Core.Localization.T("stage.meshbrep");
 		Brep copy = brep.DuplicateBrep();
 		Mesh val;
 		try
@@ -70,7 +73,7 @@ public static class NativeStage
 		{
 			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0011: Expected O, but got Unknown
-			ctx.Check("render mesh");
+			ctx.Check(Terra.Core.Localization.T("check.rendermesh"));
 			Mesh val2 = new Mesh();
 			Mesh[] array = Mesh.CreateFromBrep(copy, MeshingParameters.QualityRenderMesh) ?? Array.Empty<Mesh>();
 			foreach (Mesh val3 in array)

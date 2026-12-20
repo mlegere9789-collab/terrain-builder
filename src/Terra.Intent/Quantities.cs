@@ -68,6 +68,12 @@ public sealed class Quantity
 	/// <summary>"half a dozen", "une demi-douzaine": spelled out as a phrase, value 6.</summary>
 	public bool IsHalfDozen;
 
+	/// <summary>"une vingtaine", "a couple dozen": a round figure for "about this many", read as that number with an assumption that says so (QC-1 N-10).</summary>
+	public bool Approximate;
+
+	/// <summary>"dozens of", "des centaines de": no number at all; the layer asks how many (QC-1 N-10).</summary>
+	public bool Vague;
+
 	public bool IsInteger => Math.Abs(Value - Math.Round(Value)) < 1e-9;
 
 	public override string ToString() => Value.ToString("R", CultureInfo.InvariantCulture) + " " + UnitText;
@@ -92,20 +98,127 @@ public static class NumberWords
 
 	public static bool IsNumberWord(string fold)
 	{
-		return Small.ContainsKey(fold) || Tens.ContainsKey(fold) || fold == "hundred" || fold == "thousand" || fold == "cent" || fold == "cents" || fold == "mille" || fold == "dozen" || fold == "douzaine" || fold == "dizaine";
+		return Small.ContainsKey(fold) || Tens.ContainsKey(fold) || fold == "hundred" || fold == "thousand" || fold == "cent" || fold == "cents" || fold == "mille" || fold == "dozen" || fold == "douzaine" || fold == "dizaine"
+			|| Plural.ContainsKey(fold) || Aine.ContainsKey(fold);
+	}
+
+	/// <summary>"dozens", "douzaines", "centaines": the plural collectives. After a number they multiply ("deux douzaines" = 24); alone they name no number.</summary>
+	private static readonly Dictionary<string, int> Plural = new Dictionary<string, int>
+	{
+		{ "dozens", 12 }, { "douzaines", 12 }, { "dizaines", 10 }, { "hundreds", 100 }, { "centaines", 100 }, { "thousands", 1000 }, { "milliers", 1000 }
+	};
+
+	/// <summary>"une vingtaine": a round figure meaning "about so many".</summary>
+	private static readonly Dictionary<string, int> Aine = new Dictionary<string, int>
+	{
+		{ "huitaine", 8 }, { "quinzaine", 15 }, { "vingtaine", 20 }, { "trentaine", 30 }, { "quarantaine", 40 }, { "cinquantaine", 50 }, { "soixantaine", 60 }, { "centaine", 100 }
+	};
+
+	/// <summary>12 for dozen(s) / douzaine(s), 10 for dizaine(s); 0 otherwise.</summary>
+	public static int GroupSize(string fold)
+	{
+		switch (fold)
+		{
+		case "dozen":
+		case "dozens":
+		case "douzaine":
+		case "douzaines":
+			return 12;
+		case "dizaine":
+		case "dizaines":
+			return 10;
+		default:
+			return 0;
+		}
+	}
+
+	private static bool IsCollective(string f)
+	{
+		return f == "dozen" || f == "dozens" || f == "hundred" || f == "hundreds" || f == "douzaine" || f == "douzaines" || f == "centaine" || f == "centaines";
+	}
+
+	private static int CollectiveBase(string f)
+	{
+		return (f == "dozen" || f == "dozens" || f == "douzaine" || f == "douzaines") ? 12 : 100;
+	}
+
+	/// <summary>Does a number (or a number-like phrase) start at this token? Used by the quantity finder.</summary>
+	public static bool StartsNumber(IList<Tok> toks, int at)
+	{
+		if (at >= toks.Count || toks[at].Kind != TokKind.Word)
+		{
+			return false;
+		}
+		string f = toks[at].Fold;
+		if (IsNumberWord(f) || (f == "a" && at + 1 < toks.Count && (toks[at + 1].Fold == "dozen" || toks[at + 1].Fold == "hundred")))
+		{
+			return true;
+		}
+		return (f == "couple" || f == "few" || f == "several" || f == "quelques" || f == "plusieurs") && CollectiveAfter(toks, at) > 0 || f == "tens" && at + 1 < toks.Count && toks[at + 1].Fold == "of";
+	}
+
+	/// <summary>Index of the collective word after "couple (of)", "few", "several", "des" ..., or -1.</summary>
+	private static int CollectiveAfter(IList<Tok> toks, int at)
+	{
+		int j = at + 1;
+		if (j < toks.Count && (toks[j].Fold == "of" || toks[j].Fold == "de") && toks[at].Fold == "couple")
+		{
+			j++;
+		}
+		return j < toks.Count && toks[j].Kind == TokKind.Word && IsCollective(toks[j].Fold) ? j : -1;
 	}
 
 	/// <summary>Reads a spelled number at the token, returning its value and the number of tokens used. "un/une/one" count only when allowArticle is set (they are also the article).</summary>
 	public static bool TryRead(IList<Tok> toks, int at, bool allowArticle, out double value, out int length)
 	{
+		return TryReadEx(toks, at, allowArticle, out value, out length, out bool _, out bool _);
+	}
+
+	/// <summary>As <see cref="TryRead"/>; also says whether the number is a round figure ("une vingtaine": approximate) or no number at all ("dozens of": vague, the value is only the size of one group).</summary>
+	public static bool TryReadEx(IList<Tok> toks, int at, bool allowArticle, out double value, out int length, out bool approximate, out bool vague)
+	{
 		value = 0;
 		length = 0;
+		approximate = false;
+		vague = false;
 		if (at >= toks.Count || toks[at].Kind != TokKind.Word)
 		{
 			return false;
 		}
 		int i = at;
 		string first = toks[at].Fold;
+		if (Plural.TryGetValue(first, out int groupSize) || (first == "tens" && at + 1 < toks.Count && toks[at + 1].Fold == "of"))
+		{
+			// "dozens of people", "des centaines de": no number was given
+			value = first == "tens" ? 10 : groupSize;
+			length = 1;
+			vague = true;
+			return true;
+		}
+		if (first == "few" || first == "several" || first == "quelques" || first == "plusieurs")
+		{
+			int k = CollectiveAfter(toks, at);
+			if (k < 0)
+			{
+				return false;
+			}
+			value = 3 * CollectiveBase(toks[k].Fold);
+			length = k - at + 1;
+			vague = true;
+			return true;
+		}
+		if (first == "couple")
+		{
+			int k = CollectiveAfter(toks, at);
+			if (k < 0)
+			{
+				return false;
+			}
+			value = 2 * CollectiveBase(toks[k].Fold);
+			length = k - at + 1;
+			approximate = true;
+			return true;
+		}
 		if (first == "a" && at + 1 < toks.Count && (toks[at + 1].Fold == "dozen" || toks[at + 1].Fold == "hundred" || toks[at + 1].Fold == "thousand"))
 		{
 			i = at + 1;
@@ -116,7 +229,7 @@ public static class NumberWords
 		}
 		if ((first == "un" || first == "une" || first == "one") && !allowArticle)
 		{
-			bool bigNext = at + 1 < toks.Count && (toks[at + 1].Fold == "cent" || toks[at + 1].Fold == "mille" || toks[at + 1].Fold == "douzaine" || toks[at + 1].Fold == "dizaine" || toks[at + 1].Fold == "hundred" || toks[at + 1].Fold == "thousand" || toks[at + 1].Fold == "dozen");
+			bool bigNext = at + 1 < toks.Count && (toks[at + 1].Fold == "cent" || toks[at + 1].Fold == "mille" || toks[at + 1].Fold == "douzaine" || toks[at + 1].Fold == "dizaine" || toks[at + 1].Fold == "hundred" || toks[at + 1].Fold == "thousand" || toks[at + 1].Fold == "dozen" || Aine.ContainsKey(toks[at + 1].Fold));
 			if (!bigNext)
 			{
 				return false;
@@ -204,9 +317,29 @@ public static class NumberWords
 				any = true;
 				continue;
 			}
-			if (w == "dizaine")
+			if (w == "dizaine" || w == "dizaines")
 			{
 				cur = (cur == 0 ? 1 : cur) * 10;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			if ((w == "dozens" || w == "douzaines") && any)
+			{
+				cur *= 12;
+				lastUsed = i;
+				continue;
+			}
+			if ((w == "hundreds" || w == "centaines") && any && cur > 0 && cur < 10)
+			{
+				cur *= 100;
+				lastUsed = i;
+				continue;
+			}
+			if (Aine.TryGetValue(w, out int av))
+			{
+				cur = (cur == 0 ? 1 : cur) * av;
+				approximate = true;
 				lastUsed = i;
 				any = true;
 				continue;
@@ -273,6 +406,34 @@ public static class UnitTable
 	}
 
 	public static bool IsUnitWord(string fold) => Units.ContainsKey(fold);
+
+	/// <summary>The French word for a unit name the finder uses (years, months, deg ...); the symbols (m, cm, %) are the same in both languages.</summary>
+	public static string LocalName(string name)
+	{
+		switch (name)
+		{
+		case "years":
+			return "ans";
+		case "months":
+			return "mois";
+		case "weeks":
+			return "semaines";
+		case "days":
+			return "jours";
+		case "hours":
+			return "heures";
+		case "deg":
+			return "degrés";
+		case "ft":
+			return "pieds";
+		case "in":
+			return "pouces";
+		case "yd":
+			return "yards";
+		default:
+			return name;
+		}
+	}
 
 	public static bool TryUnit(string fold, out UnitKind kind, out double factor, out string name)
 	{
@@ -351,6 +512,17 @@ public static class QuantityFinder
 				{
 					q.AlternativeSi = t.Num.Alternative;
 				}
+				else if (i + 1 < toks.Count && toks[i + 1].Kind == TokKind.Word && NumberWords.GroupSize(toks[i + 1].Fold) is int group && group > 1 && group <= 12)
+				{
+					// "2 dozen", "1.5 dozen", "3 dizaines": a number in front of a group of 12 or 10
+					q.Value *= group;
+					q.Si = q.Value;
+					q.Num = new NumberValue { Value = q.Value, HasDecimals = false };
+					q.Last = i + 1;
+					q.Spelled = true;
+					q.Text += " " + toks[i + 1].Raw;
+					next = i + 2;
+				}
 			}
 			else if (t.Kind == TokKind.Word && (t.Fold == "half" && i + 2 < toks.Count && toks[i + 1].Fold == "a" && toks[i + 2].Fold == "dozen" || t.Fold == "half" && i + 1 < toks.Count && toks[i + 1].Fold == "dozen" || t.Fold == "demi" && i + 1 < toks.Count && toks[i + 1].Fold == "douzaine"))
 			{
@@ -364,16 +536,16 @@ public static class QuantityFinder
 				q = new Quantity { Value = 6, Si = 6, First = first, Last = i + len - 1, Spelled = true, IsHalfDozen = true, Num = new NumberValue { Value = 6 }, Text = string.Join(" ", toks.Skip(first).Take(i + len - first).Select(x => x.Raw)) };
 				next = i + len;
 			}
-			else if (t.Kind == TokKind.Word && NumberWords.IsNumberWord(t.Fold) || (t.Kind == TokKind.Word && t.Fold == "a" && i + 1 < toks.Count && (toks[i + 1].Fold == "dozen" || toks[i + 1].Fold == "hundred")))
+			else if (NumberWords.StartsNumber(toks, i))
 			{
 				bool unitNext = false;
 				if (NumberWords.TryRead(toks, i, true, out double v0, out int len0))
 				{
 					unitNext = i + len0 < toks.Count && toks[i + len0].Kind == TokKind.Word && UnitTable.IsUnitWord(toks[i + len0].Fold);
 				}
-				if (NumberWords.TryRead(toks, i, unitNext, out double v, out int len))
+				if (NumberWords.TryReadEx(toks, i, unitNext, out double v, out int len, out bool approx, out bool vague))
 				{
-					q = new Quantity { Value = v, Si = v, First = i, Last = i + len - 1, Spelled = true, Num = new NumberValue { Value = v }, Text = string.Join(" ", toks.Skip(i).Take(len).Select(x => x.Raw)) };
+					q = new Quantity { Value = v, Si = v, First = i, Last = i + len - 1, Spelled = true, Approximate = approx, Vague = vague, Num = new NumberValue { Value = v }, Text = string.Join(" ", toks.Skip(i).Take(len).Select(x => x.Raw)) };
 					next = i + len;
 				}
 			}
@@ -530,6 +702,11 @@ public static class QuantityFinder
 					double add = toks[next].Num.Value;
 					int after = next + 1;
 					double smaller = name == "ft" ? UnitTable.MetresPerInch : 0.01;
+					if (name == "m" && toks[next].Raw.Length == 1 && toks[next].Start == toks[next - 1].End)
+					{
+						// "1m8" is 1.80 m: one digit glued to the m is tenths of a metre
+						smaller = 0.1;
+					}
 					bool ok = true;
 					if (after < toks.Count && toks[after].Kind == TokKind.Word && UnitTable.TryUnit(toks[after].Fold, out UnitKind k2, out double f2, out string n2))
 					{

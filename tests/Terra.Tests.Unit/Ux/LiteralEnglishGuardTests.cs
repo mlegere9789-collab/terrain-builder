@@ -161,7 +161,7 @@ public sealed class LiteralEnglishGuardTests
 		return s.Substring(open + 1);
 	}
 
-	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox|Pick\.Curves|Ui\.OpenPath|Ui\.SavePath|Ui\.PickFolder|\.BeginUndoRecord|new OptionToggle)\(", RegexOptions.CultureInvariant);
+	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox|Pick\.Curves|Ui\.OpenPath|Ui\.SavePath|Ui\.PickFolder|UndoRecord\.Begin|new OptionToggle)\(", RegexOptions.CultureInvariant);
 
 	internal static List<Call> Calls()
 	{

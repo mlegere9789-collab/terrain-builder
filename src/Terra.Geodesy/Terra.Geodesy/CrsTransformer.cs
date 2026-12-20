@@ -29,6 +29,11 @@ public sealed class CrsTransformer
 
 	private readonly bool _dstAreaOps;
 
+	/// <summary>The datum has no usable operation at all (no registry operation, no TOWGS84): a ballpark transformation keeps the geographic coordinates (PROJ's "ballpark geographic offset"), it never applies a made-up shift.</summary>
+	private readonly bool _srcNoOp;
+
+	private readonly bool _dstNoOp;
+
 	private readonly GeocentricGridShift? _grid;
 
 	private readonly bool _gridForward;
@@ -84,6 +89,8 @@ public sealed class CrsTransformer
 		double accuracy = 0.0;
 		_srcAreaOps = AreaOps(datum);
 		_dstAreaOps = AreaOps(datum2);
+		_srcNoOp = !datum.HasShift && !datum.IsWgs84Compatible;
+		_dstNoOp = !datum2.HasShift && !datum2.IsWgs84Compatible;
 		if (!same)
 		{
 			_datumChange = true;
@@ -92,9 +99,9 @@ public sealed class CrsTransformer
 				string text = (!datum.HasShift) ? datum.Name : datum2.Name;
 				if (!o.AllowBallpark)
 				{
-					throw new CrsException($"No datum shift to WGS 84 is known for '{text}', so {src.Name} cannot be transformed to {dst.Name} without guessing. Set TransformOptions.AllowBallpark (terra --ballpark) to assume a zero shift (error of up to several hundred metres), or give a +towgs84 definition.");
+					throw new CrsException($"No datum shift to WGS 84 is known for '{text}', so {src.Name} cannot be transformed to {dst.Name} without guessing. Set TransformOptions.AllowBallpark (terra --ballpark) to keep the latitude and longitude as they are, as if the datum were WGS 84 (error of up to several hundred metres), or give a +towgs84 definition.");
 				}
-				_notes.Add("Ballpark transformation: no datum shift known for '" + text + "'; a zero shift was assumed (error can reach hundreds of metres, accuracy not stated).");
+				_notes.Add("Ballpark transformation: no datum shift known for '" + text + "'; the latitude and longitude were kept as they are, as if the datum were WGS 84 (error can reach hundreds of metres, accuracy not stated).");
 				accuracy = double.NaN;
 			}
 			_toWgs = datum.ToWgs84 ?? HelmertShift.Identity;
@@ -284,14 +291,37 @@ public sealed class CrsTransformer
 		return _src.Datum.Resolve(lonDeg, latDeg);
 	}
 
-	private HelmertShift SourceShift(double lon, double lat)
+	/// <summary>
+	/// The operation for a point of the source datum: the one whose area of use contains it (PROJ's rule). Where none does, one whose area contains the position the operation itself would move
+	/// the point to: that is exactly where the opposite direction puts a point near the edge of an area, so a round trip across the edge closes (QC-1 N-12: Kusaie, St. Vincent, Hong Kong 1963(67) ...).
+	/// The stated accuracy there stays "not stated" (AccuracyAt does not use this rule).
+	/// </summary>
+	private DatumOperation? ResolveForward(double lonRad, double latRad)
 	{
-		if (!_srcAreaOps)
+		double lonDeg = lonRad * 180.0 / Math.PI;
+		double latDeg = latRad * 180.0 / Math.PI;
+		DatumOperation op = _src.Datum.Resolve(lonDeg, latDeg);
+		IReadOnlyList<DatumOperation> all = _src.Datum.Operations;
+		if (op != null || all == null)
 		{
-			return _toWgs;
+			return op;
 		}
-		DatumOperation op = _src.Datum.Resolve(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI);
-		return op?.Shift ?? HelmertShift.Identity;
+		foreach (DatumOperation cand in all)
+		{
+			double[] a = cand.AreaOfUse;
+			if (!DatumOperation.AreaContains(new double[4] { a[0] - 0.5, a[1] - 0.5, a[2] + 0.5, a[3] + 0.5 }, lonDeg, latDeg))
+			{
+				continue;
+			}
+			_srcEll.ToCartesian(lonRad, latRad, 0.0, out double x, out double y, out double z);
+			cand.Forward(ref x, ref y, ref z);
+			Ellipsoid.Wgs84.ToGeodetic(x, y, z, out double wl, out double wp, out double _);
+			if (cand.Contains(wl * 180.0 / Math.PI, wp * 180.0 / Math.PI))
+			{
+				return cand;
+			}
+		}
+		return null;
 	}
 
 	private static bool IsNtf(GeodeticDatum d)
@@ -303,6 +333,41 @@ public sealed class CrsTransformer
 	{
 		Apply(ref x, ref y, ref z);
 		return (X: x, Y: y, Z: z);
+	}
+
+	/// <summary>
+	/// The operation to undo when going from WGS 84 to the target datum.  PROJ chooses by the WGS 84 position; where operations overlap that can be an operation that the forward direction
+	/// would not choose at the position it produces (a round trip then differs by the difference of the two operations, QC-1 N-12).  The choice is kept when it is consistent
+	/// (applying its inverse gives a position at which the forward rule picks the same operation); otherwise the operation that the forward rule picks at the result is tried, a few times.
+	/// </summary>
+	private DatumOperation? ResolveForInverse(double x, double y, double z)
+	{
+		Ellipsoid.Wgs84.ToGeodetic(x, y, z, out var wl, out var wp, out var _);
+		DatumOperation first = _dst.Datum.Resolve(wl * 180.0 / Math.PI, wp * 180.0 / Math.PI);
+		if (first == null || _dst.Datum.Operations == null || _dst.Datum.Operations.Count < 2)
+		{
+			return first;
+		}
+		DatumOperation op = first;
+		for (int i = 0; i < 4; i++)
+		{
+			double bx = x;
+			double by = y;
+			double bz = z;
+			op.Inverse(ref bx, ref by, ref bz);
+			_dstEll.ToGeodetic(bx, by, bz, out var dl, out var dp, out var _);
+			DatumOperation next = _dst.Datum.Resolve(dl * 180.0 / Math.PI, dp * 180.0 / Math.PI);
+			if (ReferenceEquals(next, op))
+			{
+				return op;
+			}
+			if (next == null)
+			{
+				return first;
+			}
+			op = next;
+		}
+		return first;
 	}
 
 	public void Apply(ref double x, ref double y, ref double z)
@@ -331,7 +396,8 @@ public sealed class CrsTransformer
 			else
 			{
 				double hh = double.IsNaN(z2) ? 0.0 : z2;
-				if (_srcAreaOps && _src.Datum.Resolve(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI) == null)
+				DatumOperation srcOp = _srcAreaOps ? ResolveForward(lon, lat) : null;
+				if (_srcNoOp || (_srcAreaOps && srcOp == null))
 				{
 					// no known operation covers this point: PROJ's "ballpark geographic offset", the geographic coordinates are kept as they are
 					Ellipsoid.Wgs84.ToCartesian(lon, lat, hh, out x2, out y2, out z3);
@@ -339,22 +405,35 @@ public sealed class CrsTransformer
 				else
 				{
 					_srcEll.ToCartesian(lon, lat, hh, out x2, out y2, out z3);
-					SourceShift(lon, lat).Forward(ref x2, ref y2, ref z3);
+					if (srcOp != null)
+					{
+						srcOp.Forward(ref x2, ref y2, ref z3);
+					}
+					else
+					{
+						_toWgs.Forward(ref x2, ref y2, ref z3);
+					}
 				}
-				HelmertShift back = _fromWgs;
-				if (_dstAreaOps)
+				if (_dstNoOp)
 				{
-					Ellipsoid.Wgs84.ToGeodetic(x2, y2, z3, out var wl, out var wp, out var _);
-					DatumOperation dop = _dst.Datum.Resolve(wl * 180.0 / Math.PI, wp * 180.0 / Math.PI);
+					// no operation at all for the target datum: the geographic coordinates are kept (ballpark), nothing is shifted back
+					outEll = Ellipsoid.Wgs84;
+				}
+				else if (_dstAreaOps)
+				{
+					DatumOperation dop = ResolveForInverse(x2, y2, z3);
 					if (dop == null)
 					{
 						outEll = Ellipsoid.Wgs84;
 					}
-					back = dop?.Shift ?? HelmertShift.Identity;
+					else
+					{
+						dop.Inverse(ref x2, ref y2, ref z3);
+					}
 				}
-				if (!ReferenceEquals(outEll, Ellipsoid.Wgs84) || !_dstAreaOps)
+				else
 				{
-					back.Inverse(ref x2, ref y2, ref z3);
+					_fromWgs.Inverse(ref x2, ref y2, ref z3);
 				}
 			}
 			outEll.ToGeodetic(x2, y2, z3, out lon, out lat, out var h2);

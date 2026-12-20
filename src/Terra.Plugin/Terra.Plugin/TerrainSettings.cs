@@ -4,9 +4,12 @@ using System.IO;
 using System.Linq;
 using Rhino;
 using Rhino.Commands;
+using Rhino.Input;
 using Rhino.Input.Custom;
 using Rhino.PlugIns;
+using Rhino.UI;
 using Terra.Core;
+using Terra.UI;
 
 namespace Terra.Plugin;
 
@@ -16,28 +19,34 @@ public sealed class TerrainSettings : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Invalid comparison between Unknown and I4
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Expected O, but got Unknown
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Invalid comparison between Unknown and I4
-		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Expected O, but got Unknown
-		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a7: Invalid comparison between Unknown and I4
-		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0200: Expected O, but got Unknown
-		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024a: Invalid comparison between Unknown and I4
-		//IL_03d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d8: Expected O, but got Unknown
-		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0424: Invalid comparison between Unknown and I4
+		// QC-4 M-1: typed in the command line, the command opens the searchable list of every setting (the one of the wizard); with a leading dash (a script, a macro) it shows the option menu
+		if (SettingsCommandModel.Decide(mode == RunMode.Scripted) == SettingsCommandModel.Entry.SearchableList)
+		{
+			Job defaults = TerraPlugin.Instance.LoadDefaults();
+			string pressed;
+			while (true)
+			{
+				SettingsDialog dlg = new SettingsDialog(defaults, RhinoEtoApp.MainWindow, withMore: true);
+				pressed = dlg.ShowModal(RhinoEtoApp.MainWindow) ?? "close";
+				if (dlg.Panel.Apply(out bool changed))
+				{
+					if (changed)
+					{
+						TerraPlugin.Instance.SaveDefaults(defaults);
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSettings.saved"));
+					}
+					break;
+				}
+				RhinoApp.WriteLine(dlg.Panel.Error);
+			}
+			if (pressed != "more")
+			{
+				return Result.Success;
+			}
+		}
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.1"));
+		int numAll = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AllSettings"));
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("SavePreset"));
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("LoadPreset"));
 		int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("ResetDefaults"));
@@ -47,11 +56,20 @@ public sealed class TerrainSettings : TerraCommand
 		int num7 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("ExportPreset"));
 		int num8 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("ImportPreset"));
 		int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("TextSize"), CmdOpt.Value($"{(int)Math.Round(Accessibility.FontScale * 100.0)}%"));
+		int numLang = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Language"), CmdOpt.Value(LanguageLabel()));
 		((GetBaseClass)val).AcceptNothing(true);
 		if ((int)val.Get() == 3)
 		{
 			int index = ((GetBaseClass)val).Option().Index;
-			if (index == num)
+			if (index == numAll)
+			{
+				return Execute(doc, RunMode.Interactive);
+			}
+			else if (index == numLang)
+			{
+				ChooseLanguage();
+			}
+			else if (index == num)
 			{
 				GetString val2 = new GetString();
 				val2.AcceptNothing(true);
@@ -151,5 +169,27 @@ public sealed class TerrainSettings : TerraCommand
 			return (Result)0;
 		}
 		return (Result)1;
+	}
+	private static string LanguageLabel()
+	{
+		return Terra.Core.Localization.T(LanguagePreference.LabelKey(((PlugIn)TerraPlugin.Instance).Settings.GetString(TerraPlugin.LanguageSetting, "")));
+	}
+
+	/// <summary>The Language option: English, French or the language of Rhino. It applies at once to the texts of the next command and window; the panel title changes at the next start.</summary>
+	private static void ChooseLanguage()
+	{
+		string stored = LanguagePreference.Normalize(((PlugIn)TerraPlugin.Instance).Settings.GetString(TerraPlugin.LanguageSetting, ""));
+		GetOption pick = new GetOption();
+		pick.AcceptNothing(true);
+		pick.SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.lang.prompt"));
+		pick.AddOptionList(CmdOpt.Pair("Language"), CmdOpt.List(new[] { "Auto", "English", "French" }), Math.Max(0, LanguagePreference.Choices.ToList().IndexOf(stored)));
+		if (pick.Get() != GetResult.Option)
+		{
+			return;
+		}
+		string chosen = LanguagePreference.Choices[pick.Option().CurrentListOptionIndex];
+		((PlugIn)TerraPlugin.Instance).Settings.SetString(TerraPlugin.LanguageSetting, chosen);
+		TerraPlugin.ApplyLanguage();
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSettings.lang.set", LanguageLabel()));
 	}
 }

@@ -65,7 +65,7 @@ internal sealed class WizardSession : IDisposable
 		problem = "";
 		if (job.Sources.Count == 0)
 		{
-			problem = "no sources chosen";
+			problem = Loc.T("wizard.session.p.nosources");
 			return null;
 		}
 		string key = KeyOf(job);
@@ -74,7 +74,7 @@ internal sealed class WizardSession : IDisposable
 		{
 			if (_disposed)
 			{
-				problem = "closed";
+				problem = Loc.T("wizard.session.p.closed");
 				return null;
 			}
 			if (_prepared.HasValue && key == _key)
@@ -83,7 +83,7 @@ internal sealed class WizardSession : IDisposable
 			}
 			if (_prepareTask != null && !_prepareTask.IsCompleted && _prepareKey == key)
 			{
-				problem = "reading the tiles...";
+				problem = Loc.T("wizard.session.p.reading");
 				return null;
 			}
 			if (_prepareTask != null && _prepareTask.IsCompleted && _prepareKey == key && _problem.Length > 0)
@@ -123,7 +123,7 @@ internal sealed class WizardSession : IDisposable
 							{
 								item2.Dispose();
 							}
-							_problem = "the audit blocks these files";
+							_problem = Loc.T("wizard.session.p.auditblocks");
 						}
 						else
 						{
@@ -158,7 +158,7 @@ internal sealed class WizardSession : IDisposable
 					RhinoApp.InvokeOnUiThread((Delegate)ready, Array.Empty<object>());
 				}
 			});
-			problem = "reading the tiles...";
+			problem = Loc.T("wizard.session.p.reading");
 			return null;
 		}
 		void Free()
@@ -174,13 +174,13 @@ internal sealed class WizardSession : IDisposable
 	{
 		if (job.Aoi == null)
 		{
-			return "Choose an area to see the estimate.";
+			return Loc.T("wizard.session.noarea");
 		}
 		string problem;
 		IElevationSource elevationSource = Source(job, out problem);
 		if (elevationSource == null)
 		{
-			return "Estimate: " + problem;
+			return Loc.F("wizard.session.estimate", problem);
 		}
 		try
 		{
@@ -191,7 +191,7 @@ internal sealed class WizardSession : IDisposable
 			}
 			IEnumerable<string> enumerable = from m in Budgets.Check(buildEstimate, job.Surface, job.Limits, job.Surface.Mode == SurfaceMode.AdaptiveTin)
 				select m.ToString();
-			return $"Estimate: {buildEstimate}" + (enumerable.Any() ? ("\n" + string.Join("\n", enumerable)) : "");
+			return Loc.F("wizard.session.estimate", buildEstimate.Describe(Loc.French)) + (enumerable.Any() ? ("\n" + string.Join("\n", enumerable)) : "");
 		}
 		catch (TerraException ex)
 		{
@@ -203,13 +203,13 @@ internal sealed class WizardSession : IDisposable
 	{
 		if (job.Aoi == null)
 		{
-			return "Choose an area to see the estimate.";
+			return Loc.T("wizard.session.noarea");
 		}
 		string problem;
 		IElevationSource elevationSource = Source(job, out problem);
 		if (elevationSource == null)
 		{
-			return "Estimate: " + problem;
+			return Loc.F("wizard.session.estimate", problem);
 		}
 		try
 		{
@@ -220,7 +220,7 @@ internal sealed class WizardSession : IDisposable
 			}
 			IEnumerable<string> enumerable = from m in Budgets.Check(buildEstimate, job.Surface, job.Limits, job.Surface.Mode == SurfaceMode.AdaptiveTin)
 				select m.ToString();
-			return $"Refined estimate (measured on a pilot): {buildEstimate}" + (enumerable.Any() ? ("\n" + string.Join("\n", enumerable)) : "");
+			return Loc.F("wizard.session.refined", buildEstimate.Describe(Loc.French)) + (enumerable.Any() ? ("\n" + string.Join("\n", enumerable)) : "");
 		}
 		catch (TerraException ex)
 		{
@@ -232,7 +232,7 @@ internal sealed class WizardSession : IDisposable
 	{
 		if (job.Aoi == null)
 		{
-			return (plan: null, problem: "Choose an area first.");
+			return (plan: null, problem: Loc.T("wizard.session.areafirst"));
 		}
 		string problem;
 		IElevationSource elevationSource = Source(job, out problem);

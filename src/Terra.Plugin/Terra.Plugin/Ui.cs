@@ -156,7 +156,7 @@ internal static class Ui
 		//IL_002c: Expected O, but got Unknown
 		if (Scripted)
 		{
-			return AskLine(title + " (path)");
+			return AskLine(Terra.Core.Localization.F("cmd.dlg.pathprompt", title));
 		}
 		Rhino.UI.OpenFileDialog val = new Rhino.UI.OpenFileDialog
 		{
@@ -179,7 +179,7 @@ internal static class Ui
 		//IL_0033: Expected O, but got Unknown
 		if (Scripted)
 		{
-			return AskLine(title + " (path)");
+			return AskLine(Terra.Core.Localization.F("cmd.dlg.pathprompt", title));
 		}
 		Rhino.UI.SaveFileDialog val = new Rhino.UI.SaveFileDialog
 		{
@@ -202,7 +202,7 @@ internal static class Ui
 		//IL_0066: Expected O, but got Unknown
 		if (Scripted)
 		{
-			return (from x in Compat.SplitTrimmed(AskLine(title + " (paths separated by ;)") ?? "", ';', removeEmpty: true)
+			return (from x in Compat.SplitTrimmed(AskLine(Terra.Core.Localization.F("cmd.dlg.pathsprompt", title)) ?? "", ';', removeEmpty: true)
 				select x.Trim('"')).ToList();
 		}
 		Rhino.UI.OpenFileDialog val = new Rhino.UI.OpenFileDialog
@@ -219,7 +219,7 @@ internal static class Ui
 
 	public static List<JobSource> PickSources()
 	{
-		return (from f in OpenPaths("Choose elevation tiles, a folder, or a ZIP of tiles (type is detected from content, not the extension)")
+		return (from f in OpenPaths(Terra.Core.Localization.T("cmd.dlg.sources"))
 			where !f.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
 			select new JobSource
 			{
@@ -229,15 +229,16 @@ internal static class Ui
 
 	public static List<JobImage> PickPhotos()
 	{
-		return (from f in OpenPaths("Choose photos or orthophotos (JPEG, PNG, TIFF; a world file next to each gives its position)")
+		return (from f in OpenPaths(Terra.Core.Localization.T("cmd.dlg.photos"))
 			select new JobImage
 			{
 				Path = f
 			}).ToList();
 	}
 
-	public static string? PickFolder(string title = "Choose a folder of tiles and photos")
+	public static string? PickFolder(string? title = null)
 	{
+		title = title ?? Terra.Core.Localization.T("cmd.dlg.tilesfolder");
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Expected O, but got Unknown
@@ -245,7 +246,7 @@ internal static class Ui
 		//IL_0031: Invalid comparison between Unknown and I4
 		if (Scripted)
 		{
-			return AskLine(title + " (path)");
+			return AskLine(Terra.Core.Localization.F("cmd.dlg.pathprompt", title));
 		}
 		SelectFolderDialog val = new SelectFolderDialog
 		{
@@ -265,11 +266,8 @@ internal static class Ui
 		{
 			return Terra.UI.Loc.T("crs.none");
 		}
-		if (!(text == "EPSG:2154"))
-		{
-			return text;
-		}
-		return "Lambert-93";
+		// every system gets its name from the CRS library (for example "EPSG:32631 (WGS 84 / UTM zone 31N)"), none is singled out (QC-4 m-12)
+		return Terra.Geodesy.ModelCrs.Describe(text);
 	}
 
 	public static string SourceCrsCode(RhinoDoc? doc)
@@ -309,6 +307,12 @@ internal static class Ui
 		//IL_0096: Invalid comparison between Unknown and I4
 		aoi = null;
 		string text = CrsLabel(RhinoDoc.ActiveDoc);
+		string crsCode = SourceCrsCode(RhinoDoc.ActiveDoc);
+		if (crsCode.Length > 0)
+		{
+			// the coordinates are in the unit of that system (metres, feet, US survey feet), not always metres (QC-4 m-9)
+			text += " (" + Terra.Pipeline.CrsUnits.Symbol(crsCode) + ")";
+		}
 		GetNumber val = new GetNumber();
 		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.1", text));

@@ -21,7 +21,7 @@ New to Terrain Builder? The easy guide is the file `START_HERE.md` (French: `STA
 3. **Customize...** goes to the three steps: **1 Data and area** (Alt+1), **2 Model** (Alt+2), **3 Build** (Alt+3). See *The wizard* below. Nothing has to be typed anywhere: the optional extras are drop-downs and buttons.
 4. A BLOCK in the check must be fixed; notes (warnings) are accepted with one question when you build, or one by one in the check list.
 
-To see the whole thing work on real data, run `TerrainTutorial`: it builds the 100 m x 100 m solid around Eileen Gray's villa E-1027 from the data shipped with the plug-in, step by step. If the shipped `tutorial` folder cannot be found (for example when only the `.rhp` was copied), the same data is taken from the copy inside the plug-in.
+To see the whole thing work, run `TerrainTutorial`: it asks which example to build (Enter takes the first) and builds a solid of about 100 m from the data shipped with the plug-in, step by step. Two examples are **synthetic** (an invented terrain with three invented buildings, no real place, in a southern-hemisphere UTM zone and on an Albers conic grid, both in metres) and work wherever you are; the third is real data, a villa on a coast (E-1027). If the shipped `tutorial` folder cannot be found (for example when only the `.rhp` was copied), the same data is taken from the copy inside the plug-in.
 
 ## The wizard {#wizard-screens}
 
@@ -71,7 +71,7 @@ Terrain Builder works for any place that has elevation or LiDAR data: nothing in
 
 A bare pair of numbers is always read as latitude and longitude; big projected numbers are never guessed to belong to a country (the wizard's *Go* box and `TerrainProbe` read a pair of metres in the coordinate system of the model, and say which one). **UTM letters:** after the zone number, `N` is the northern hemisphere; `S` is the southern hemisphere when the word UTM is written (`UTM 53S`), but it is also the name of a latitude band (32 to 40 degrees north), so without the word the plug-in checks which reading gives a possible northing and, when both do, asks you to write the word (`UTM 53 south ...`, `UTM 53 north ...`). Any other letter (`31U`, `19H`) is a latitude band and is checked against the position. The built-in list holds about 360 cities and landmarks on every continent (centre of town, good to about a kilometre). A name that is not in the list can be searched online (OpenStreetMap Nominatim) only if you tick *Online place search*; the text you typed is the only thing sent. The result says what was understood and how exact it is.
 
-**What you see.** The country, the map zone, and for each kind of data (LiDAR point clouds, elevation, buildings, images) the providers listed for the place, national ones first, then world-wide ones such as Copernicus GLO-30. A provider marked *web page* has no automatic interface: open its page, download the files of your area and add them with *Add files*. One marked *key* needs a free account or key. The list is in `src/Terra.AnyPlace/Data/providers.json` and the coverage of the test places is in `docs/ANYPLACE_COVERAGE.md`.
+**What you see.** The country, the map zone, and for each kind of data (LiDAR point clouds, elevation, buildings, images) the providers listed for the place, national ones first, then world-wide ones such as Copernicus GLO-30. A provider marked *web page* has no automatic interface: open its page, download the files of your area and add them with *Add files*. One marked *key* needs a free account or key. The list is built into the plug-in (`TerrainProviders` shows it) and the places it was tested on are listed in `ANYPLACE_COVERAGE.md`, in the `docs` folder of the package.
 
 **Find and download.** `TerrainProviders` (button *Find data...*) asks the chosen provider which tiles cover your area (*Find*), shows how many and how large, and downloads them after you confirm (*Download*). This step uses the internet and works only when *Online data* is on (off by default); the complete list of everything that can use the internet is in the Troubleshooting chapter and in `TerrainAbout`. Downloads are https only, spaced out, resumable, checked against the published checksum when there is one (a file that fails is deleted), and each file gets a `.provenance.json` beside it with its provider, credit, licence, address and SHA-256. The credit written into your reports is read from these files; it is never filled in with another country's provider. If the credit is not recorded, the reports say so and audit item A-16 warns.
 
@@ -91,6 +91,8 @@ Files are recognised by their content, never by their extension (some deliveries
 - **Photos and orthophotos**: JPEG, PNG, BMP, GIF, TIFF, JPEG 2000, with their world file or GeoTIFF tags, a typed rectangle, three or four ground control points, or the option "this photo covers exactly the chosen area".
 
 The georeference is read from inside each file. The file name and the .json sidecar are only cross-checks; if they disagree with the file the build is blocked (E203).
+
+**No data yet? Anywhere on Earth.** The data cards of the wizard (the quick screen and the Data step) have a button *Find data for my place...*: type a town, a country or coordinates, press *Go* and *Centre the area here*, then *Show the data for this place* to list the elevation, LiDAR, building and image data published for it (the command `TerrainProviders`); the Online data check box beside it lets the search and the downloads work and says what is sent (only the rectangle of your area, rounded, to the host of the provider you choose; never your files or your model). The IGN France button is shown only when your area is inside metropolitan France.
 
 The *IGN download assistant* (France only, optional, never automatic) lists the tiles that cover your area from the IGN tile index, downloads them (verifying a published checksum when the service gives one; the live IGN service publishes none, so the SHA-256 is recorded and W606 is shown), resumes interrupted downloads and limits its request rate. Everything works offline without it.
 
@@ -194,6 +196,8 @@ Contours (interval, index interval, start elevation) are extracted from the exac
 
 OBJ (with MTL and UV when a photo is draped), STL binary and ASCII, PLY, 3MF, FBX, DXF (3D faces, and ACIS solids for small models), DWG and 3DM through Rhino, STEP, IGES, GeoTIFF and GeoJSON; contours also as Shapefile. Units and scale are stamped in the file. The source credit (attribution and licence) is written inside every file the plug-in writes; for DWG, 3DM and DXF written by Rhino's own exporter it is added just before the export as a text object on the layer `Terrain::Credit` (so it appears in every format), as the document notes and as the document text `Terra.Credit`, and removed from your document right after, and it is repeated in the provenance JSON and HTML report beside the file. Each export is re-imported and compared with the model; the per-format error is shown.
 
+**Names in the model.** The layers, objects, blocks and files that Terrain Builder creates have English names in every language (for example the layer `Terrain::Trees` or an object named *Terrain section*), so that scripts, Grasshopper and a model shared between a French and an English Rhino find the same names. Everything the plug-in says in its own windows and on the command line, and the names it stores in a job (*Area 2*, *Zone 3*), follow the language of Rhino or the one chosen with `TerrainSettings`.
+
 ## Coordinates and heights {#coordinates}
 
 Any EPSG code, WKT or PROJ text can be used; the coordinate system comes from your data, from the one you name, or from the automatic map zone you ask for (see *Any place on Earth*), never from a country default. Choose the project origin: the area's south-west corner rounded to 1, 10, 100 or 1000 m, its centre, a picked point, custom values, or the raw map coordinates (with a precision warning). Heights are used as supplied, in the vertical system the data state; you can add a constant offset, and for French IGN69 data convert ellipsoidal heights with the IGN quasi-geoid grid.
@@ -265,8 +269,10 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainLock` and `TerrainUnlock` | Group and lock the result |
 | `TerrainExport` | Export with re-verification |
 | `TerrainSet` | Change any setting by name |
-| `TerrainSettings` | Presets, defaults, log, text size |
+| `TerrainSettings` | List of every setting with a search box; presets, defaults, log, text size, language (`-TerrainSettings` shows these options directly) |
 | `TerrainTutorial` | Guided build of the E-1027 example |
+| `TerrainSettings` | Presets, defaults, log, text size |
+| `TerrainTutorial` | Guided build of an example (two synthetic ones, or the real villa) |
 | `TerrainHelp` | This manual |
 | `TerrainReleaseNotes` | What changed in this version |
 | `TerrainBreakLines` | Keep chosen curves as TIN edges |
@@ -366,7 +372,7 @@ Every application is one step in Rhino's Undo list. In addition, the option **Un
 
 Without Rhino, `terra materials list [--lang fr] [--category Roof] [--search brick]`, `terra materials bake brick-red folder --size 1024 [--tint #2E5E9E]` (writes the colour, normal, roughness and height images and a glTF description), `terra materials ask "make the wall red brick"` (shows how a request is understood), `terra materials skies` and `terra materials sky golden-hour sky.hdr --width 2048 --preview sky.png`.
 
-`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in TerrainSettings under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale 1.5`).
+`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in the list of `TerrainSettings` under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale=1.5`, or `Materials.PatternScale` alone and then the value when asked).
 
 ### Examples from around the world {#materials-examples}
 
@@ -542,7 +548,7 @@ Terrain Builder knows where the sun is for any place on Earth and any date from 
 
 1. **Place and time.** By default the place and the direction of north come from the Rhino file: the Earth anchor point (Document Properties, Units, Earth anchor point) or, for a model built by Terrain Builder, the position and rotation it stamped into the file. Choose *Manual* to type a latitude and longitude (for example Bern 46.95, 7.45; Valparaiso -33.05, -71.60; Nairobi -1.29, 36.82). The time zone is chosen from the nearest known place; open the list to name another one, for example `Africa/Nairobi` or `Asia/Tokyo`, or type an offset such as `UTC+05:30`. Summer time and its history come from the database, so a date in the past or in 2040 gets the right clock. Pick the date and drag the time slider; the line under the controls shows the azimuth and height of the sun, sunrise, solar noon, sunset and the length of the day at once. A clock time that does not exist because the clock jumps forward is moved to the time after the jump, and the command says so.
 2. **What to do.** *Set the sun* moves the sun of the Rhino file to that moment (so shaded and rendered views show its light) and prints the position, twilight and golden-hour times; the previous sun is remembered once, and *Restore* puts it back. *Sun path diagram* draws the paths of the sun over the year (21st of each month, the solstices and equinoxes, and the lines of constant clock hour) on layer `Terrain::Sun::Path`, flat on the ground like a map or as a dome around the model, and writes the same diagram as an SVG picture. *Shadows* draws the outline of the shadows of everything visible at that moment on the ground (on the terrain when the file has a Terrain Builder terrain, else on a plane at the lowest point), as curves on `Terrain::Sun::Shadow` plus a shaded patch, and tells how much of the ground is in shadow; objects you selected first also get a copy, a hair above the original, whose faces are coloured by light, shadow and facing away from the sun. *Sun hours* measures how many hours of direct sun every part of the selected objects receives over a day or a period and colours them with a legend. *Series of pictures* makes a series of renderings in natural light.
-3. **Details.** The few settings of the action chosen. Every one is also a setting named `Sun.…` (find them by typing *sun*, *shadow*, *time zone* or *latitude* in the settings search of `TerrainSettings`).
+3. **Details.** The few settings of the action chosen. Every one is also a setting named `Sun.…` (find them by typing *sun*, *shadow*, *time zone* or *latitude* in the search box of the list that `TerrainSettings` opens).
 
 **Sun hours.** Select the walls, roofs or whole buildings to measure (or select nothing to measure every visible object that is not terrain). *Facades* measures the near-vertical faces, *Upward faces* the roofs and ground, *All faces* every face. The sun counts above the chosen height (0 degrees by default) and inside the daily window (for example 9 to 17 for office hours). Give a first and a last day for a season or a whole year; *use every n-th day* trades time for accuracy. The measuring points and time steps are chosen from the size of the model so that a study finishes in a few minutes; if the request would shoot more than 120 million rays, the step is made coarser and a message says so. Esc cancels; nothing is added to the document until the calculation has finished. The result is a colour map on the faces, a legend, the share of the area for each class of hours on the command line, and a table of the hours of each day next to the Rhino file (folder `TerrainBuilder-sun`).
 
@@ -599,7 +605,7 @@ The climate is a preset of the class unless you give measured numbers; the table
 
 ## Accessibility {#accessibility}
 
-The wizard works from the keyboard: Tab and Shift+Tab move between controls, Alt+0 opens the quick screen, Alt+1 to Alt+3 the steps, Alt+F the settings search, Escape closes, F1 opens help. Text size can be changed with `TerrainSettings` (75 % to 200 %). Colours meet WCAG contrast ratios and no information is carried by colour alone.
+The wizard works from the keyboard: Tab and Shift+Tab move between controls, Alt+0 opens the quick screen, Alt+1 to Alt+3 the steps, Alt+F the settings search, Escape closes, F1 opens help. Text size can be changed with `TerrainSettings`, its button *Presets, log, text size and language...* and *TextSize* (75 % to 200 %). Colours meet WCAG contrast ratios and no information is carried by colour alone.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -638,7 +644,7 @@ Every message has a code (a letter and a number). **E** stops the build, **W** i
 
 **The plug-in does not appear or does not load.** Restart Rhino once after installing. Run `TerrainAbout`: it prints the version and the Rhino it found. If the command is unknown, open `_PackageManager`, search for *terrain-builder* and check that it is installed and enabled for Rhino 8; Rhino 7 and older cannot load it. If the command exists but the panel does not, run `TerrainPanel`.
 
-**How to report a problem.** Send: the line printed by `TerrainAbout` (version, Rhino, runtime), the message code and its text (select it in the command history and copy), the steps you took, the log file (`TerrainSettings`, then *Log* opens its folder) and, if you can share it, the `.terrajob` of the model. Never send a model you are not allowed to share.
+**How to report a problem.** Send: the line printed by `TerrainAbout` (version, Rhino, runtime), the message code and its text (select it in the command history and copy), the steps you took, the log file (`TerrainSettings`, its button *Presets, log, text size and language...*, then *Log* opens its folder) and, if you can share it, the `.terrajob` of the model. Never send a model you are not allowed to share.
 
 ### More details on specific problems {#troubleshooting-more}
 
@@ -649,7 +655,7 @@ Every message has a code (a letter and a number). **E** stops the build, **W** i
 - **E140** too many faces: use an adaptive mode, raise e, reduce the area or raise the budget.
 - **Verification failed (E402)**: nothing is marked verified; open the report for the offending nodes.
 
-The log is in the folder opened by `TerrainSettings` then `Log`. There is no telemetry. Everything that can use the internet is off until you switch it on, and the complete list is generated from the provider lists:
+The log is in the folder opened by `TerrainSettings`, its button *Presets, log, text size and language...*, then `Log`. There is no telemetry. Everything that can use the internet is off until you switch it on, and the complete list is generated from the provider lists:
 
 {{network-statement}}
 

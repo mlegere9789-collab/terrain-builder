@@ -290,7 +290,7 @@ public sealed class TerrainSection : TerraCommand
 			int num4 = 0;
 			double toM = ((xf.Scale > 0.0) ? (1.0 / xf.Scale) : 1.0);
 			string text = DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
-			uint num5 = doc.BeginUndoRecord((list.Count > 1) ? Terra.Core.Localization.T("cmd.undo.sections") : Terra.Core.Localization.T("cmd.undo.section"));
+			uint num5 = UndoRecord.Begin(doc, (list.Count > 1) ? "cmd.undo.sections" : "cmd.undo.section");
 			try
 			{
 				Vector3d val11 = default(Vector3d);

@@ -118,7 +118,7 @@ public sealed class TerrainSectionProbe : TerraCommand
 						List<(double, double)> list2 = SectionProbe.Profile(mesh, ((GetBaseClass)a).Point(), e.CurrentPoint);
 						conduit.ProbeProfile = list2;
 						(double, double, double, double) tuple2 = SectionProbe.Stats(list2, exag);
-						conduit.ProbeText = System.FormattableString.Invariant($"length {tuple2.Item1 / us:F1} m   up {tuple2.Item2 / us:F1} m   down {tuple2.Item3 / us:F1} m   max slope {tuple2.Item4:F0} %");
+						conduit.ProbeText = Terra.Core.Localization.F("cmd.sectionprobe.stats", (tuple2.Item1 / us).ToString("F1", System.Globalization.CultureInfo.InvariantCulture), (tuple2.Item2 / us).ToString("F1", System.Globalization.CultureInfo.InvariantCulture), (tuple2.Item3 / us).ToString("F1", System.Globalization.CultureInfo.InvariantCulture), tuple2.Item4.ToString("F0", System.Globalization.CultureInfo.InvariantCulture));
 						SectionProbe.DrawGraph(((DrawEventArgs)e).Display, ((DrawEventArgs)e).Viewport.Bounds, list2, conduit.ProbeText);
 					}
 				};

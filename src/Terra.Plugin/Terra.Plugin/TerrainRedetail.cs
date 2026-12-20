@@ -153,7 +153,7 @@ public sealed class TerrainRedetail : TerraCommand
 			}
 			double num5 = ((GetBaseClass)val5).Number();
 			string name;
-			for (name = "Redetail " + (job2.Tin.Redetails.Count + 1); job2.Tin.Redetails.Any((RedetailRegion x) => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); name += "+")
+			for (name = Terra.Core.Localization.F("name.redetail", job2.Tin.Redetails.Count + 1); job2.Tin.Redetails.Any((RedetailRegion x) => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)); name += "+")
 			{
 			}
 			GetString val6 = new GetString();

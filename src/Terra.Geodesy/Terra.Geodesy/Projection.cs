@@ -10,10 +10,10 @@ public sealed class Projection
 {
 	private readonly MapProjection _core;
 
-	public static readonly string[] SupportedMethods = new string[15]
+	public static readonly string[] SupportedMethods = new string[17]
 	{
 		"utm", "tmerc", "lcc", "merc", "webmerc", "laea", "aea", "stere", "sterea", "somerc",
-		"eqc", "cea", "cass", "omerc", "krovak"
+		"eqc", "cea", "cass", "omerc", "krovak", "poly", "eqearth"
 	};
 
 	public string Method { get; }
@@ -153,6 +153,12 @@ public sealed class Projection
 			break;
 		case "cass":
 			core = new CassiniSoldner(el, num);
+			break;
+		case "poly":
+			core = new Polyconic(el, num);
+			break;
+		case "eqearth":
+			core = new EqualEarth(el);
 			break;
 		case "omerc":
 		{

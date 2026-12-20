@@ -120,7 +120,7 @@ public static class RhinoSunGeometry
 		{
 			foreach (SnapshotItem item in snap.Items)
 			{
-				check?.Invoke("sun geometry");
+				check?.Invoke(Terra.Core.Localization.T("check.sungeometry"));
 				List<Mesh> meshes;
 				if (!made.TryGetValue(item.Geometry, out meshes))
 				{

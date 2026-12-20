@@ -85,14 +85,14 @@ public sealed class ProvidersLocateOptionTests
 	{
 		// the guard reads the helper calls that put words on the screen, not only the prompt and option calls
 		string guard = File.ReadAllText(Path.Combine(RepoRoot.Path, "tests/Terra.Tests.Unit/Ux/LiteralEnglishGuardTests.cs"));
-		foreach (string helper in new[] { "Pick\\.Curves", "Ui\\.OpenPath", "Ui\\.SavePath", "Ui\\.PickFolder", "\\.BeginUndoRecord", "new OptionToggle" })
+		foreach (string helper in new[] { "Pick\\.Curves", "Ui\\.OpenPath", "Ui\\.SavePath", "Ui\\.PickFolder", "UndoRecord\\.Begin", "new OptionToggle" })
 		{
 			Assert.Contains(helper, guard);
 		}
 		var all = LiteralEnglishGuardTests.Calls();
 		Assert.True(all.Count(c => c.Method == "Pick.Curves") >= 5, "Pick.Curves calls");
 		Assert.True(all.Count(c => c.Method == "Ui.OpenPath" || c.Method == "Ui.SavePath") >= 8, "file dialogs");
-		Assert.True(all.Count(c => c.Method.EndsWith("BeginUndoRecord", StringComparison.Ordinal)) >= 14, "undo records");
+		Assert.True(all.Count(c => c.Method == "UndoRecord.Begin") >= 14, "undo records");
 		Assert.True(all.Count(c => c.Method == "new OptionToggle") >= 14, "toggles");
 		// what they show now comes from the table, in both languages
 		var en = Localization.Table("en");
@@ -111,7 +111,7 @@ public sealed class ProvidersLocateOptionTests
 		foreach (string f in SourceTree.Files("src/Terra.Plugin"))
 		{
 			string code = LiteralEnglishGuardTests.StripComments(File.ReadAllText(f));
-			Assert.DoesNotMatch("BeginUndoRecord\\(\"Terrain [a-z]", code);
+			Assert.DoesNotMatch("(Begin|BeginUndoRecord)\\((doc, )?\"Terrain [a-z]", code);
 			Assert.DoesNotMatch("new OptionToggle\\([^;]*\"(Yes|No|Replace|KeepEdited)\"", code);
 			Assert.DoesNotMatch("Pick\\.Curves\\([^,]+, \"", code);
 			Assert.DoesNotMatch("Ui\\.(OpenPath|SavePath|PickFolder)\\(\"", code);
