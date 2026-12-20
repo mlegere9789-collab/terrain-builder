@@ -197,7 +197,7 @@ public sealed class TerrainTree : TerraCommand
 			return gen;
 		}, delegate(WorkProgress p) { return p.Step == "ground" ? FloraText.F("flora.cmd.ground", Math.Max(1, p.Done), Math.Max(1, p.Total)) : FloraText.F("flora.cmd.working", p.Done, p.Total); });
 		PlantingPlan plan = g.Plan;
-		uint undo = doc.BeginUndoRecord(Loc.T("flora.cmd.undo.tree"));
+		uint undo = UndoRecord.Begin(doc, "flora.cmd.undo.tree");
 		int created = 0;
 		try
 		{

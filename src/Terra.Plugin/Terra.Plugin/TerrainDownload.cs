@@ -166,7 +166,7 @@ public sealed class TerrainDownload : TerraCommand
 					int num2 = 0;
 					foreach (DownloadResult item2 in task2.Result)
 					{
-						RhinoApp.WriteLine($"{item2.Status,-14} {item2.Tile.Name}  {Terra.Core.Localization.T(item2.ChecksumVerified ? "cmd.dl.checksumok" : "cmd.dl.checksumno")}");
+						RhinoApp.WriteLine($"{Terra.Core.Localization.T("cmd.dl.status." + item2.Status.ToString()),-14} {item2.Tile.Name}  {Terra.Core.Localization.T(item2.ChecksumVerified ? "cmd.dl.checksumok" : "cmd.dl.checksumno")}");
 						if (item2.Status == DownloadStatus.Failed)
 						{
 							num2++;

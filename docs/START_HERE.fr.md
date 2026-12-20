@@ -39,7 +39,7 @@ Rien n'y appartient à un seul pays. Vous dites où, et il travaille avec ce qui
 
 ## 4. Installation
 
-Vous avez l'une de ces trois choses : un paquet `.yak`, un fichier `.rhi`, ou le dossier hors ligne (le dossier décompressé `TerrainBuilder-<version>-offline`). Choisissez une seule façon ; ne les mélangez pas.
+Vous avez l'une de ces trois choses : un paquet `.yak`, un fichier `.rhi`, ou le dossier hors ligne (le dossier hors ligne décompressé, nommé `TerrainBuilder-<version><label>-offline` ; pour cette version `TerrainBuilder-1.0.1-recovered-offline`, car l'étiquette `-recovered` indique que le code source a été récupéré à partir des binaires de la première livraison). Choisissez une seule façon ; ne les mélangez pas.
 
 ### 4.1 Le paquet Yak (Gestionnaire de paquets)
 
@@ -53,9 +53,8 @@ Fermez Rhino. Double-cliquez sur `terrain-builder-<version>.rhi`. Le programme d
 
 Décompressez le paquet hors ligne **une seule fois**, dans un dossier que vous garderez, et installez toujours depuis ce dossier (installer le même plug-in depuis plusieurs copies décompressées peut faire répondre Rhino « ID already in use »). Dans Rhino, tapez `_PlugInManager`, appuyez sur *Installer...* et choisissez `TerrainBuilder.rhp` dans le dossier qui correspond à votre Rhino :
 
-- `net8.0` pour Rhino 8.20 et plus récent,
-- `net7.0` pour Rhino 8.0 à 8.19,
-- `net48` pour l'environnement .NET Framework sous Windows.
+- `net8.0` ou `net7.0` : Rhino 8 exécute les plug-ins sur .NET (par défaut sous Windows, toujours sur Mac). Les deux dossiers contiennent les mêmes fichiers, car une construction .NET 7 fonctionne aussi sur l'environnement .NET 8 ; utilisez donc `net8.0`, et essayez `net7.0` seulement si Rhino le refuse. La documentation de McNeel dit quelle version de .NET chaque version de Rhino 8 utilise ; nous ne l'avons pas vérifié ici, et `TerrainAbout` affiche l'environnement réellement utilisé par Rhino,
+- `net48` pour l'environnement facultatif .NET Framework sous Windows.
 
 Redémarrez Rhino. Le même paquet contient `TerrainBuilder.Gh.gha`, les composants Grasshopper (étape CO-16). Un petit outil en ligne de commande, `terra`, est dans le dossier `cli` ; vous n'en avez pas besoin pour utiliser le plug-in.
 

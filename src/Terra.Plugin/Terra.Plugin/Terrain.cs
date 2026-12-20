@@ -298,7 +298,7 @@ public sealed class Terrain : TerraCommand
 					{
 						if (PickAoi(doc2, out Aoi aoi2, out curveId2) && aoi2 != null)
 						{
-							aoi2 = RenamedAoi(aoi2, "Area " + (job.DataOps.Areas.Count + 2));
+							aoi2 = RenamedAoi(aoi2, Terra.Core.Localization.F("name.area", job.DataOps.Areas.Count + 2));
 							job.DataOps.Areas.Add(new AreaSpec
 							{
 								Name = aoi2.Name,
@@ -316,10 +316,10 @@ public sealed class Terrain : TerraCommand
 						double e2 = WizardUi.ZoneError(wizardResult.Detail, job.Surface.MaxError);
 						if (wizardResult.Action == WizardAction.PickZone)
 						{
-							job.Tin.Zones.Add(DetailZone.FromAoi(aoi3, "Zone " + (job.Tin.Zones.Count + 1), e2));
+							job.Tin.Zones.Add(DetailZone.FromAoi(aoi3, Terra.Core.Localization.F("name.zone", job.Tin.Zones.Count + 1), e2));
 							continue;
 						}
-						job.Tin.Redetails.Add(RedetailRegion.From(aoi3, "Redetail " + (job.Tin.Redetails.Count + 1), e2));
+						job.Tin.Redetails.Add(RedetailRegion.From(aoi3, Terra.Core.Localization.F("name.redetail", job.Tin.Redetails.Count + 1), e2));
 						if (job.Surface.Mode == SurfaceMode.ExactGrid)
 						{
 							job.Surface.Mode = SurfaceMode.AdaptiveTin;
@@ -337,7 +337,7 @@ public sealed class Terrain : TerraCommand
 						if (!cancelled && list.Count > 0)
 						{
 							double[] item = list[0].Item2;
-							string name = "Section " + (job.Derived.Sections.Count + 1);
+							string name = Terra.Core.Localization.F("name.section", job.Derived.Sections.Count + 1);
 							job.Derived.Sections.Add((item.Length == 4) ? SectionSpec.Plane(name, item[0], item[1], item[2], item[3]) : SectionSpec.Curve(name, item));
 						}
 						continue;

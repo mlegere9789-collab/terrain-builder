@@ -189,7 +189,7 @@ public sealed class TerrainFloraEdit : TerraCommand
 				ctx2.Step("trees", total, total);
 				return 0;
 			}, delegate(WorkProgress p) { return FloraText.F("flora.cmd.working", p.Done, p.Total); });
-			uint undo = doc.BeginUndoRecord(Loc.T("flora.cmd.undo.edit"));
+			uint undo = UndoRecord.Begin(doc, "flora.cmd.undo.edit");
 			int trees = 0;
 			int lawnCount = 0;
 			try

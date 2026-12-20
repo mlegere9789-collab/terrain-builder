@@ -62,8 +62,9 @@ public static class NativeStage
 		return RunOutcome(what, work, discard).Unwrap();
 	}
 
-	public static Mesh? BrepToMesh(Brep brep, string what = "Meshing the Brep")
+	public static Mesh? BrepToMesh(Brep brep, string? what = null)
 	{
+		what = what ?? Terra.Core.Localization.T("stage.meshbrep");
 		Brep copy = brep.DuplicateBrep();
 		Mesh val;
 		try
@@ -72,7 +73,7 @@ public static class NativeStage
 		{
 			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0011: Expected O, but got Unknown
-			ctx.Check("render mesh");
+			ctx.Check(Terra.Core.Localization.T("check.rendermesh"));
 			Mesh val2 = new Mesh();
 			Mesh[] array = Mesh.CreateFromBrep(copy, MeshingParameters.QualityRenderMesh) ?? Array.Empty<Mesh>();
 			foreach (Mesh val3 in array)

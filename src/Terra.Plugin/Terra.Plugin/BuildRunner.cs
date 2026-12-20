@@ -328,11 +328,11 @@ public static class BuildRunner
 			try
 			{
 				string value = doc.Strings.GetValue("Terra.Job." + replaceJobId2);
-				text = (string.IsNullOrEmpty(value) ? "the stored job is missing" : RedetailDelta.FirstDifference(Job.FromJson(value), job2));
+				text = (string.IsNullOrEmpty(value) ? Terra.Core.Localization.T("cmd.BuildRunner.nostoredjob") : RedetailDelta.FirstDifference(Job.FromJson(value), job2));
 			}
 			catch (Exception ex) when (((ex is JsonException || ex is TerraException) ? 1 : 0) != 0)
 			{
-				text = "the stored job cannot be read";
+				text = Terra.Core.Localization.T("cmd.BuildRunner.badstoredjob");
 			}
 			flag = text == null;
 			if (!flag)
@@ -359,9 +359,7 @@ public static class BuildRunner
 					Token = cts.Token,
 					Report = delegate(string st, double f)
 					{
-						double totalSeconds = progressClock.Elapsed.TotalSeconds;
-						string value4 = ((f > 0.05 && f < 0.999) ? $", about {Math.Max(1, (int)Math.Round(totalSeconds * (1.0 - f) / f))} s left" : "");
-						lastProgress = $"{st} {(int)(f * 100.0)}%{value4} (Esc cancels)";
+						lastProgress = StageText.Line(st, f, progressClock.Elapsed.TotalSeconds);
 						if (st != lastStage)
 						{
 							lastStage = st;
@@ -537,7 +535,7 @@ public static class BuildRunner
 					TerraPlugin.Log("conversion failed: " + ex8);
 					return (Result)3;
 				}
-				uint num3 = doc.BeginUndoRecord(keepUnchangedParts ? Terra.Core.Localization.T("cmd.undo.redetail") : Terra.Core.Localization.T("cmd.undo.build"));
+				uint num3 = UndoRecord.Begin(doc, keepUnchangedParts ? "cmd.undo.redetail" : "cmd.undo.build");
 				try
 				{
 					List<Guid> list2;
@@ -859,7 +857,7 @@ public static class BuildRunner
 		int num = 0;
 		foreach (ModelPart part in res.Parts)
 		{
-			ctx2.Step(part.Name + ": NURBS patches", ++num, res.Parts.Count);
+			ctx2.Step(part.Name + ": " + Terra.Core.Localization.T("stage.nurbs"), ++num, res.Parts.Count);
 			try
 			{
 				var (breps, report) = NurbsPatches.Build(part.Surface, res.Transform, Math.Max(job.Surface.NurbsBlock, job.Surface.NurbsDegree + 1), job.Surface.NurbsDegree, job.Surface.NurbsOverlap, tolerance, delegate(string what)

@@ -54,18 +54,18 @@ public static class ReimportMeasure
 		bool passed = num7 <= num8 && num <= vertexTol && (!isSolid || num4 <= num5) && flag && unitsOk;
 		if (!flag)
 		{
-			note += $" Face count changed from {num9} to {num10}.";
+			note += Terra.Core.Localization.F("rm.facechange", num9.ToString(System.Globalization.CultureInfo.InvariantCulture), num10.ToString(System.Globalization.CultureInfo.InvariantCulture));
 		}
 		if (nodeCheck.UncoveredUnexpected > 0)
 		{
-			note += $" {nodeCheck.UncoveredUnexpected} source node(s) are not covered by the re-imported mesh.";
+			note += Terra.Core.Localization.F("rm.uncovered", nodeCheck.UncoveredUnexpected.ToString(System.Globalization.CultureInfo.InvariantCulture));
 		}
-		return new RoundTripError(format, path, bytes, num9, num10, num, vertexTol, num2, num3, num4, num5, num7, num8, unitsOk, unitsDetail, precision, passed, ("Re-imported by Rhino and re-sampled at " + nodeCheck.Covered + " source node(s). " + note).Trim());
+		return new RoundTripError(format, path, bytes, num9, num10, num, vertexTol, num2, num3, num4, num5, num7, num8, unitsOk, unitsDetail, precision, passed, Terra.Core.Localization.F("rm.summary", nodeCheck.Covered.ToString(System.Globalization.CultureInfo.InvariantCulture), note).Trim());
 	}
 
 	public static RoundTripError Measure(PipelineResult res, ModelPart part, string format, string path, long bytes, double[] backV, int[] backT, bool backHadQuads, bool singlePrecision, bool unitsOk, string unitsDetail)
 	{
-		RoundTripError roundTripError = ReimportVerifier.Verify(ReimportModel.Of(res, part), vertexToleranceModelUnits: FileTolerance(part.Vertices, singlePrecision), heightToleranceMetres: (part.Surface.ModeLabel == "ADAPTIVE") ? part.EffectiveError : 0.0, format: format, path: path, imported: new MeshData(backV, backT), units: null, unitsMatch: unitsOk, unitsDetail: unitsDetail, precision: singlePrecision ? "single (Rhino mesh)" : "double", note: backHadQuads ? "The file was read back with quads that were split." : "");
+		RoundTripError roundTripError = ReimportVerifier.Verify(ReimportModel.Of(res, part), vertexToleranceModelUnits: FileTolerance(part.Vertices, singlePrecision), heightToleranceMetres: (part.Surface.ModeLabel == "ADAPTIVE") ? part.EffectiveError : 0.0, format: format, path: path, imported: new MeshData(backV, backT), units: null, unitsMatch: unitsOk, unitsDetail: unitsDetail, precision: Terra.Core.Localization.T(singlePrecision ? "rm.prec.single" : "rm.prec.double"), note: backHadQuads ? Terra.Core.Localization.T("rm.quads") : "");
 		return roundTripError with
 		{
 			Bytes = ((bytes > 0) ? bytes : roundTripError.Bytes)

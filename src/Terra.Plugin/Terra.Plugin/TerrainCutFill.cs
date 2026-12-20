@@ -148,7 +148,7 @@ public sealed class TerrainCutFill : TerraCommand
 			if (obj == null)
 			{
 				Brep val9 = val8.Object(0).Brep();
-				obj = ((val9 != null) ? NativeStage.BrepToMesh(val9, "Meshing the design surface") : null);
+				obj = ((val9 != null) ? NativeStage.BrepToMesh(val9, Terra.Core.Localization.T("stage.meshdesign")) : null);
 			}
 			Mesh val10 = (Mesh)obj;
 			if (val10 == null)

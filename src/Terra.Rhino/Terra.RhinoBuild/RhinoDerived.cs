@@ -154,7 +154,7 @@ public static class RhinoDerived
 		{
 			foreach (UnderBuildingRegion region in underBuilding.Regions)
 			{
-				ObjectAttributes val3 = Attr(doc, "Terrain::No ground points", Color.FromArgb(192, 112, 0), jobId, "no-support", $"No ground points #{region.Id} ({region.Kind})");
+				ObjectAttributes val3 = Attr(doc, "Terrain::No ground points", Color.FromArgb(192, 112, 0), jobId, "no-support", Terra.Core.Localization.F("obj.noground", region.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), region.Kind.ToString()));
 				val3.SetUserString("Terra.Region", region.ToText());
 				double z3 = (region.HasElevation ? region.ZMean : 0.0);
 				foreach (double[] ring in region.Rings)

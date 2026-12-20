@@ -214,7 +214,7 @@ public sealed class TerrainCity : TerraCommand
 		CityModel city = result.Model;
 		CityPlacement pl = RhinoCity.PlacementFor(doc, city, fromDoc);
 		List<KeyValuePair<CityObject, Mesh>> meshes = NativeStage.Run(Loc.T("city.step.rhino"), (WorkContext ctx) => RhinoCity.BuildMeshes(city, city.Objects, pl, (int n) => ctx.Step(Loc.T("city.step.rhino"), n, city.Objects.Count)));
-		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.city"));
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.city");
 		try
 		{
 			RhinoCity.Remove(doc, new HashSet<string>(RhinoCity.CityObjects(doc).Select((RhinoObject o) => RhinoCity.IdOf(o)), StringComparer.Ordinal));

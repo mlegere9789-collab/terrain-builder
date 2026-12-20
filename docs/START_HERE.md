@@ -39,7 +39,7 @@ Nothing in it belongs to one country. You say where, and it works with what is p
 
 ## 4. Install
 
-You have one of three things: a `.yak` package, a `.rhi` file, or the offline folder (the unzipped `TerrainBuilder-<version>-offline` folder). Pick one way; do not mix them.
+You have one of three things: a `.yak` package, a `.rhi` file, or the offline folder (the unzipped offline folder, named `TerrainBuilder-<version><label>-offline`; for this build `TerrainBuilder-1.0.1-recovered-offline`, because the label `-recovered` says the source was recovered from the binaries of the first delivery). Pick one way; do not mix them.
 
 ### 4.1 The Yak package (Package Manager)
 
@@ -53,9 +53,8 @@ Close Rhino. Double-click `terrain-builder-<version>.rhi`. Rhino's installer ask
 
 Unzip the offline package **once**, into a folder you will keep, and always install from that folder (installing the same plug-in from several unzipped copies can make Rhino answer "ID already in use"). In Rhino type `_PlugInManager`, press *Install...* and choose `TerrainBuilder.rhp` from the folder that matches your Rhino:
 
-- `net8.0` for Rhino 8.20 and newer,
-- `net7.0` for Rhino 8.0 to 8.19,
-- `net48` for the .NET Framework runtime on Windows.
+- `net8.0` or `net7.0`: Rhino 8 runs plug-ins on .NET (on Windows by default, on a Mac always). The two folders hold the same files, because a .NET 7 build also runs on the .NET 8 runtime, so use `net8.0` unless Rhino refuses it and then try `net7.0`. McNeel's documentation says which version of .NET each Rhino 8 release uses; we have not checked that here, and `TerrainAbout` prints the runtime Rhino really uses,
+- `net48` for the optional .NET Framework runtime on Windows.
 
 Restart Rhino. The same package holds `TerrainBuilder.Gh.gha`, the Grasshopper components (step CO-16). A small `terra` command-line tool is in the `cli` folder; you do not need it to use the plug-in.
 

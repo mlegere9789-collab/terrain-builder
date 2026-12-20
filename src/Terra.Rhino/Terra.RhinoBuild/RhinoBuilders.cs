@@ -332,11 +332,11 @@ public static class RhinoBuilders
 				List<TextureTile> tiles = atlas.Tiles;
 				if (tiles != null && tiles.Count == 1 && res.Job.Texture.ExportUv && part.DataOps?.MeshQuality == null)
 				{
-					check?.Invoke("photo texture");
+					check?.Invoke(Terra.Core.Localization.T("check.phototexture"));
 					text = Path.Combine(texDir, $"terrain-texture-{jobId}-{part.Name}{atlas.FileExtension}");
 					if (!docSaved)
 					{
-						list.Add("The document is not saved yet: the photo texture was written to the temporary folder. Save the model, then rebuild (TerrainUpdate) so the texture file sits next to it.");
+						list.Add(Terra.Core.Localization.T("rb.notsaved"));
 					}
 					File.WriteAllBytes(text, atlas.TileBytes(0));
 					int num = part.Vertices.Length / 3;
@@ -357,7 +357,7 @@ public static class RhinoBuilders
 		Mesh val = ToMesh(part, out doublePrecision, array, res.Job.Surface.MeshPrecision == MeshPrecision.Double);
 		if (!doublePrecision && res.Job.Surface.MeshPrecision == MeshPrecision.Double)
 		{
-			list.Add("Rhino did not keep double-precision vertices: coordinates are rounded to single precision (open item R-02) and this is recorded on the object.");
+			list.Add(Terra.Core.Localization.T("rb.single"));
 		}
 		GeometryBase val2 = (GeometryBase)(object)val;
 		string brepNote = "";
@@ -374,16 +374,16 @@ public static class RhinoBuilders
 			val4 = Brep.CreateFromMesh(val, false);
 			if (val4 != null)
 			{
-				check?.Invoke("Brep checks");
+				check?.Invoke(Terra.Core.Localization.T("check.brepchecks"));
 				flag2 = ((CommonObject)val4).IsValid && (!part.IsSolid || val4.IsSolid);
 				num4 = double.NaN;
 				num5 = double.NaN;
 				if (flag2 && part.IsSolid)
 				{
 					SolidMeasures solidMeasures = part.Verification?.IndependentMeasures;
-					check?.Invoke("Brep volume");
+					check?.Invoke(Terra.Core.Localization.T("check.brepvolume"));
 					VolumeMassProperties val5 = VolumeMassProperties.Compute(val4);
-					check?.Invoke("Brep area");
+					check?.Invoke(Terra.Core.Localization.T("check.breparea"));
 					AreaMassProperties val6 = AreaMassProperties.Compute(val4);
 					num4 = ((val5 != null) ? val5.Volume : double.NaN);
 					num5 = solidMeasures?.Volume ?? double.NaN;
@@ -415,7 +415,7 @@ public static class RhinoBuilders
 				}
 				goto IL_04bb;
 			}
-			list.Add(part.Name + ": Brep.CreateFromMesh failed; the mesh was kept.");
+			list.Add(Terra.Core.Localization.F("rb.brepfail", part.Name));
 		}
 		goto IL_0591;
 		IL_0492:
@@ -425,7 +425,7 @@ public static class RhinoBuilders
 		if (part.Verification == null)
 		{
 			flag2 = false;
-			list.Add(part.Name + ": no verification to compare the Brep with (Verify.AfterBuild is off); the mesh was kept.");
+			list.Add(Terra.Core.Localization.F("rb.noverif", part.Name));
 		}
 		goto IL_04bb;
 		IL_0591:
@@ -434,19 +434,19 @@ public static class RhinoBuilders
 		Brep val7 = (Brep)(object)((val2 is Brep) ? val2 : null);
 		if (val7 != null)
 		{
-			check?.Invoke("Brep signature");
+			check?.Invoke(Terra.Core.Localization.T("check.brepsig"));
 			geometrySignature = BrepSignature(val7);
 		}
 		if (val3 != null)
 		{
-			check?.Invoke("Brep signature");
+			check?.Invoke(Terra.Core.Localization.T("check.brepsig"));
 			alsoBrepSignature = BrepSignature(val3);
 		}
 		return new NativePart(val2, val3, brepNote, doublePrecision, text, array != null, list, geometrySignature, alsoBrepSignature);
 		IL_04bb:
 		if (flag2)
 		{
-			brepNote = (part.IsSolid ? System.FormattableString.Invariant($"Brep checked: valid, solid, volume {num4:R} against {num5:R}") : "Brep checked: valid");
+			brepNote = (part.IsSolid ? Terra.Core.Localization.F("rb.brepchecked.solid", num4.ToString("R", System.Globalization.CultureInfo.InvariantCulture), num5.ToString("R", System.Globalization.CultureInfo.InvariantCulture)) : Terra.Core.Localization.T("rb.brepchecked"));
 			if (output == OutputType.Both || flag)
 			{
 				val3 = val4;
@@ -459,7 +459,7 @@ public static class RhinoBuilders
 		}
 		else
 		{
-			list.Add($"{part.Name}: the Brep is not valid, not solid or its volume differs from the verified mesh; the verified mesh was kept instead (IsValid={((CommonObject)val4).IsValid}, IsSolid={val4.IsSolid}).");
+			list.Add(Terra.Core.Localization.F("rb.brepbad", part.Name, ((CommonObject)val4).IsValid.ToString(), val4.IsSolid.ToString()));
 			((CommonObject)val4).Dispose(); // the rejected Brep
 		}
 		goto IL_0591;
@@ -561,7 +561,7 @@ public static class RhinoBuilders
 			Stamp(val2, res, part, jobId, flag);
 			if (output == OutputType.Brep && (part.Colors.Length != 0 || part.Uv != null))
 			{
-				list2.Add(part.Name + ": a Brep carries no vertex colours or photo mapping; use Output = Both to keep the coloured mesh as well.");
+				list2.Add(Terra.Core.Localization.F("rb.brepnocolour", part.Name));
 			}
 			if (brepNote.Length > 0)
 			{
@@ -1076,7 +1076,7 @@ public static class RhinoBuilders
 				ModelNorth = new Vector3d(-Math.Sin((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), Math.Cos((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), 0.0),
 				ModelEast = new Vector3d(Math.Cos((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), Math.Sin((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), 0.0),
 				Name = "Terrain Builder origin (" + sourceCrs + " translated)",
-				Description = "Linear approximation: about 8 cm error at 1 km (McNeel). The authoritative CRS transform is in document text Terra.Transform."
+				Description = Terra.Core.Localization.T("rb.anchor.desc")
 			};
 			doc.EarthAnchorPoint = earthAnchorPoint2;
 		}

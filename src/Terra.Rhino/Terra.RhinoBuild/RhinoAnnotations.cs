@@ -201,7 +201,7 @@ public static class RhinoAnnotations
 			if (res.Job.ColorMode.Equals("Hypsometric", StringComparison.OrdinalIgnoreCase) || res.Job.ColorMode.Equals("HypsoHillshade", StringComparison.OrdinalIgnoreCase))
 			{
 				ColorRamp colorRamp = DerivedStage.RampFor(res.Job.Style, num8, num9);
-				Txt(text + ((res.Transform.Exaggeration != 1.0) ? System.FormattableString.Invariant($"   vertical x{res.Transform.Exaggeration:0.###}") : ""), val4 + new Vector3d(0.0, num10 * ((double)o2.LegendSteps + 0.4), 0.0), num7, (TextJustification)65537);
+				Txt(text + ((res.Transform.Exaggeration != 1.0) ? Terra.Core.Localization.F("ann.vexag", res.Transform.Exaggeration.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)) : ""), val4 + new Vector3d(0.0, num10 * ((double)o2.LegendSteps + 0.4), 0.0), num7, (TextJustification)65537);
 				for (int l = 0; l < o2.LegendSteps; l++)
 				{
 					double z = num8 + (num9 - num8) * (double)l / (double)Math.Max(1, o2.LegendSteps - 1);
@@ -213,7 +213,7 @@ public static class RhinoAnnotations
 			}
 			else
 			{
-				Txt("Colours show: " + res.Job.ColorMode + " (not a height ramp, so no height legend)", val4, num7, (TextJustification)65537);
+				Txt(AnnotationText.ColoursShow(res.Job.ColorMode.ToString()), val4, num7, (TextJustification)65537);
 			}
 		}
 		if (o2.ScaleBar)
@@ -266,19 +266,10 @@ public static class RhinoAnnotations
 			Point3d val12 = default(Point3d);
 			val12 = new Point3d(num2 + num6 * 0.6, val3.Y, at.Z);
 			string[] obj = new string[5] { text2, null, null, null, null };
-			DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(16, 4);
-			string horizontal = res.Source.Info.Horizontal;
-			defaultInterpolatedStringHandler.AppendFormatted((horizontal != null && horizontal.Length > 0) ? horizontal : "coordinate system not named");
-			defaultInterpolatedStringHandler.AppendLiteral(", ");
-			defaultInterpolatedStringHandler.AppendFormatted(text);
-			defaultInterpolatedStringHandler.AppendLiteral("; origin X ");
-			defaultInterpolatedStringHandler.AppendFormatted(res.Transform.OriginX, "0.###");
-			defaultInterpolatedStringHandler.AppendLiteral(" Y ");
-			defaultInterpolatedStringHandler.AppendFormatted(res.Transform.OriginY, "0.###");
-			obj[1] = defaultInterpolatedStringHandler.ToStringAndClear();
-			obj[2] = System.FormattableString.Invariant($"{((res.Job.Surface.Mode == SurfaceMode.ExactGrid) ? "Exact grid" : res.Job.Surface.Mode.ToString())}; vertical exaggeration {res.Transform.Exaggeration:0.###}");
+			obj[1] = AnnotationText.Origin(res.Source.Info.Horizontal, text, res.Transform.OriginX, res.Transform.OriginY);
+			obj[2] = AnnotationText.Mode(res.Job.Surface.Mode, res.Transform.Exaggeration);
 			obj[3] = res.Job.Verify.EffectiveAttribution();
-			obj[4] = "Terrain Builder " + res.Job.Plugin + "; " + (res.Parts[0].Verification?.StatusBadge ?? "UNVERIFIED");
+			obj[4] = AnnotationText.Brand(res.Job.Plugin, res.Parts[0].Verification?.StatusBadge ?? "UNVERIFIED");
 			string[] array = obj;
 			for (int n = 0; n < array.Length; n++)
 			{
@@ -312,12 +303,6 @@ public static class RhinoAnnotations
 
 	private static string VerticalLabel(PipelineResult res)
 	{
-		DatumContext datum = res.Datum;
-		string text = ((datum.Offset != 0.0) ? System.FormattableString.Invariant($", {datum.Offset:+0.###;-0.###} m offset") : "");
-		if (datum.Mode != HeightMode.Ign69ToEllipsoidal)
-		{
-			return "altitudes " + (datum.Vertical.Contains("5720") ? "IGN69 (EPSG:5720)" : datum.Vertical) + text;
-		}
-		return "ellipsoidal heights (RGF93, converted from IGN69)" + text;
+		return AnnotationText.Vertical(res.Datum);
 	}
 }

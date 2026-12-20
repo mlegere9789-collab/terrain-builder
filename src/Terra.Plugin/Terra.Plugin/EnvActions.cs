@@ -59,7 +59,7 @@ internal static class EnvActions
 		{
 			Say(Loc.F("env.cmd.written", f));
 		}
-		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.siteReport"));
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.siteReport");
 		try
 		{
 			if (o.StoreInDocument)

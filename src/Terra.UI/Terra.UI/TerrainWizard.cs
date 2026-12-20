@@ -2082,6 +2082,14 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 	}
 
+	/// <summary>The name of an area shape in the language of the wizard (Rectangle, Circle, Polygon).</summary>
+	private static string ShapeWord(AoiShape shape)
+	{
+		string key = shape.ToString().ToLowerInvariant();
+		string word = Loc.T(key == "rectangle" ? "rect" : key);
+		return word == key || word == "rect" ? shape.ToString() : word;
+	}
+
 	private void ShowAllSettings()
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
@@ -3071,7 +3079,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				Changed();
 			}));
 		_redetailEntries.Set(from z in _redetailList.ToList()
-			select ((string, Action))(System.FormattableString.Invariant($"{z.Name}  ({((z.Region != null) ? z.Region.Shape.ToString() : "")}, {WizardUi.DetailName(WizardUi.DetailOf(z.FineError, e), Loc.French)}, e = {z.FineError:0.###} m)"), delegate
+			select ((string, Action))(System.FormattableString.Invariant($"{z.Name}  ({((z.Region != null) ? ShapeWord(z.Region.Shape) : "")}, {WizardUi.DetailName(WizardUi.DetailOf(z.FineError, e), Loc.French)}, e = {z.FineError:0.###} m)"), delegate
 			{
 				_redetailList.Remove(z);
 				RefreshExtras();
@@ -4032,7 +4040,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				}
 				catch (Exception ex2) when (((ex2 is IOException || ex2 is UnauthorizedAccessException || ex2 is InvalidDataException || ex2 is TerraException) ? 1 : 0) != 0)
 				{
-					fileStatus = new FileStatus("BLOCK", "cannot be read", "", "", ex2.Message);
+					fileStatus = new FileStatus("BLOCK", Loc.T("file.cannotread"), "", "", ex2.Message);
 				}
 				DataFileInfo dataFileInfo = null;
 				try
