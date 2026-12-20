@@ -472,6 +472,10 @@ public static class BedLayout
 				}
 			}
 		}
+		if (placed.Count == 0)
+		{
+			throw PlantsErrors.Of(PlantsMessages.BadBed("the bed is too small for the chosen plants"));
+		}
 		// ground height
 		foreach (BedPlant bp in placed)
 		{
