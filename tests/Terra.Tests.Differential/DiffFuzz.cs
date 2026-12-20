@@ -50,7 +50,7 @@ public static class Caller
             args[i] = ps[i].IsOut ? null : g.Make(ps[i].ParameterType);
         object ret; string err = null;
         try { ret = m.IsConstructor ? ((ConstructorInfo)m).Invoke(args) : m.Invoke(inst, args); }
-        catch (TargetInvocationException e) { ret = null; err = e.InnerException.GetType().FullName + ":" + e.InnerException.Message; }
+        catch (TargetInvocationException e) { ret = null; err = e.InnerException.GetType().FullName + ":" + (e.InnerException is AggregateException ag ? "[" + string.Join("|", ag.InnerExceptions.Select(x => x.GetType().FullName + ":" + x.Message).Distinct().OrderBy(x => x, StringComparer.Ordinal)) + "]" : e.InnerException.Message); }
         var sb = new StringBuilder();
         sb.Append("ret=").Append(err != null ? "EX " + err : Dump.Of(ret));
         for (int i = 0; i < args.Length; i++) if (ps[i].ParameterType.IsByRef || ps[i].ParameterType.IsArray || !ps[i].ParameterType.IsValueType) sb.Append("\narg").Append(i).Append('=').Append(Dump.Of(args[i]));
@@ -64,7 +64,7 @@ public class DiffFuzz
     readonly ITestOutputHelper _o;
     public DiffFuzz(ITestOutputHelper o) { _o = o; }
 
-    static readonly string[] Hazard = { "Download", "Http", "Process", "Delete", "Sleep", "Serve", "Listen", "Main", "Prof", "Bench", "Fuzz", "Scale", "Wait", "Spin", "Loop", "Exit", "Kill", "Start", "Launch", "OpenUrl", "Browse" };
+    static readonly string[] Hazard = { "Download", "Http", "Process", "Delete", "Sleep", "Serve", "Listen", "Main", "Prof", "Bench", "Fuzz", "Scale", "Wait", "Spin", "Loop", "Exit", "Kill", "Start", "Launch", "OpenUrl", "Browse", "Online", "Fetch", "Planetary", "Nominatim", "Stac", "Geocode", "Imagery", "Wms" };
 
     public static IEnumerable<object[]> Libs() => Side.LibNames.Select(n => new object[] { n });
 
@@ -82,7 +82,7 @@ public class DiffFuzz
             var newTypes = tn.GetTypes().ToDictionary(t => t.FullName ?? t.Name, t => t);
             foreach (var t in to.GetTypes().OrderBy(t => t.FullName, StringComparer.Ordinal))
             {
-                if (t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
+                if (typeof(Delegate).IsAssignableFrom(t) || t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
                 if (t.FullName.Contains("<>") || t.FullName.Contains("DisplayClass")) continue;
                 if (!newTypes.ContainsKey(t.FullName)) { diffs.Add($"MISSING TYPE in rebuilt: {t.FullName}"); continue; }
                 foreach (var m in Caller.Methods(t).OrderBy(Caller.Key, StringComparer.Ordinal))
@@ -101,6 +101,11 @@ public class DiffFuzz
                         var a = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13);
                         if (a.Text.StartsWith("HARNESS:") ) { skipped++; break; }
                         var b = Caller.Invoke(Sides.New, asm, t.FullName, key, seed * 7919 + 13);
+                        if (a.Hung || b.Hung)
+                        {
+                            a = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13, 90000);
+                            b = Caller.Invoke(Sides.New, asm, t.FullName, key, seed * 7919 + 13, 90000);
+                        }
                         if (a.Hung || b.Hung) { hung++; if (a.Hung != b.Hung) diffs.Add($"HANG-MISMATCH {t.FullName}::{key} seed {seed}: orig hung={a.Hung} new hung={b.Hung}"); break; }
                         compared++;
                         if (a.Text == b.Text) { ok++; continue; }

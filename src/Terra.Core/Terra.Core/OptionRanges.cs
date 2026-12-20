@@ -35,6 +35,22 @@ public static class OptionRanges
 		["Style.BandInterval"] = R(0.001, 1000000.0, "m", off: true, "1 mm to any interval"),
 		["Style.SunAzimuth"] = R(0.0, 360.0, "degrees"),
 		["Style.SunAltitude"] = R(5.0, 90.0, "degrees"),
+		["Sun.Latitude"] = R(-90.0, 90.0, "degrees"),
+		["Sun.Longitude"] = R(-180.0, 180.0, "degrees"),
+		["Sun.ElevationM"] = R(-500.0, 9000.0, "m"),
+		["Sun.NorthAngleDeg"] = R(-180.0, 180.0, "degrees"),
+		["Sun.DayStride"] = R(1.0, 366.0, "days"),
+		["Sun.StepMinutes"] = R(0.5, 240.0, "minutes"),
+		["Sun.MinElevationDeg"] = R(-20.0, 60.0, "degrees"),
+		["Sun.FromHour"] = R(0.0, 23.99, "hour"),
+		["Sun.ToHour"] = R(0.01, 24.0, "hour"),
+		["Sun.SampleSpacing"] = R(0.0001, 1000000.0, "model units", off: true, "0 chooses the spacing from the size of the model"),
+		["Sun.CellSize"] = R(0.0001, 1000000.0, "model units", off: true, "0 chooses the cell size from the size of the model"),
+		["Sun.Supersample"] = R(1.0, 6.0, "per cell side"),
+		["Sun.SeriesCount"] = R(1.0, 400.0, "pictures"),
+		["Sun.SeriesMinutes"] = R(1.0, 1440.0, "minutes"),
+		["Sun.ImageWidth"] = R(64.0, 16384.0, "pixels"),
+		["Sun.ImageHeight"] = R(64.0, 16384.0, "pixels"),
 		["Style.HillshadeStrength"] = R(0.0, 1.0),
 		["Style.ContourInterval"] = R(0.01, 100.0, "m", off: true, "0 switches the contours off"),
 		["Style.IndexInterval"] = R(2.0, 20.0, "contours"),
@@ -71,7 +87,15 @@ public static class OptionRanges
 		["Figures.Crowd.Variants"] = R(1.0, 200.0, "different people"),
 		["Figures.Crowd.MinSpacing"] = R(0.2, 3.0, "m"),
 		["Figures.Crowd.SkinShadeMin"] = R(0.0, 1.0),
-		["Figures.Crowd.SkinShadeMax"] = R(0.0, 1.0)
+		["Figures.Crowd.SkinShadeMax"] = R(0.0, 1.0),
+		["Materials.PatternScale"] = R(0.05, 20.0, "", off: false, "1 = true size; 2 = twice as big"),
+		["Materials.Rotation"] = R(-360.0, 360.0, "degrees"),
+		["Materials.TintStrength"] = R(0.0, 1.0),
+		["Materials.RoughnessShift"] = R(-0.5, 0.5),
+		["Materials.Relief"] = R(0.0, 3.0),
+		["Materials.Seed"] = R(0.0, 2147483647.0),
+		["Materials.SkyWidth"] = R(256.0, 8192.0, "px"),
+		["Materials.SkyExposure"] = R(0.05, 20.0)
 	};
 
 	private static readonly string[] Products = new string[3] { "MNT", "MNS", "MNH" };
@@ -202,6 +226,21 @@ public static class OptionRanges
 			if (value is string layer && (layer.Trim().Length == 0 || layer.Length > 200))
 			{
 				error = "the layer name must be 1 to 200 characters.";
+				return false;
+			}
+			break;
+		case "materials.material":
+		case "materials.sky":
+			if (value is string text5 && !System.Text.RegularExpressions.Regex.IsMatch(text5, "^[a-z0-9][a-z0-9-]{0,47}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+			{
+				error = "'" + text5 + "' is not an id; use lower-case letters, digits and hyphens (for example brick-red).";
+				return false;
+			}
+			break;
+		case "materials.tint":
+			if (value is string text6 && text6.Length != 0 && !System.Text.RegularExpressions.Regex.IsMatch(text6, "^#[0-9A-Fa-f]{6}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+			{
+				error = "'" + text6 + "' is not a colour; use #RRGGBB or leave it empty.";
 				return false;
 			}
 			break;

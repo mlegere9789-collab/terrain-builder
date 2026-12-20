@@ -48,7 +48,7 @@ public static class FigureEditor
 			double v = e.Mode == EditMode.Set ? e.Number : (e.Mode == EditMode.Add ? cur + e.Number : cur * e.Number);
 			if (!M.Finite(v))
 			{
-				throw new TerraException(FigureMessages.E1300("Figures.Person." + p, v.ToString("R", CultureInfo.InvariantCulture)));
+				throw new TerraException(FigureMessages.E1320("Figures.Person." + p, v.ToString("R", CultureInfo.InvariantCulture)));
 			}
 			Set(s, p, v);
 			return s;
@@ -66,7 +66,7 @@ public static class FigureEditor
 			SetText(s, p, e.Text);
 			return s;
 		}
-		throw new TerraException(FigureMessages.E1301(p, "setting"));
+		throw new TerraException(FigureMessages.E1321(p, "setting"));
 	}
 
 	private static double Get(FigurePersonOptions s, string p)
@@ -113,7 +113,7 @@ public static class FigureEditor
 		{
 			return v;
 		}
-		throw new TerraException(FigureMessages.E1301(text ?? "", what));
+		throw new TerraException(FigureMessages.E1321(text ?? "", what));
 	}
 
 	private static void SetText(FigurePersonOptions s, string p, string t)
@@ -130,7 +130,7 @@ public static class FigureEditor
 		default:
 			if (!FigureColours.TryParse(t, out int _))
 			{
-				throw new TerraException(FigureMessages.E1301(t ?? "", "colour"));
+				throw new TerraException(FigureMessages.E1321(t ?? "", "colour"));
 			}
 			switch (p)
 			{

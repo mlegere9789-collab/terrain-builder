@@ -59,7 +59,7 @@ public static class PersonBuilder
 			f.Props = act.Props;
 		}
 		f.Mesh = HumanMesher.Mesh(f.Body, f.World, f.Spec, detail, f.Props, bare, act);
-		f.Messages.Add(FigureMessages.I1320(f.Mesh.TriangleCount, f.Mesh.Shells.Count));
+		f.Messages.Add(FigureMessages.I1335(f.Mesh.TriangleCount, f.Mesh.Shells.Count));
 		return f;
 	}
 }

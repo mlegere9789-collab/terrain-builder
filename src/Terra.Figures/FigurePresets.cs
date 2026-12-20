@@ -33,7 +33,7 @@ public static class FigurePresets
 			s.Age = 75; s.Sex = FigureSex.Neutral; s.HairStyle = FigureHairStyle.Short; s.Top = FigureTop.Jacket; s.TopColour = "Olive"; s.Bottom = FigureBottom.Trousers; s.BottomColour = "Khaki"; s.Hat = FigureHat.Cap; s.HatColour = "Navy"; s.Glasses = true; s.Activity = FigureActivity.Walk; s.Intensity = 0.25;
 			break;
 		default:
-			throw new TerraException(FigureMessages.E1301(name ?? "", "preset"));
+			throw new TerraException(FigureMessages.E1321(name ?? "", "preset"));
 		}
 		return s;
 	}

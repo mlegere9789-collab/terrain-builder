@@ -130,7 +130,7 @@ public class FigureAnimalTests
 		List<Msg> msgs = new List<Msg>();
 		FigureAnimalOptions dogFly = AnimalBuilder.Normalize(Spec(AnimalSpecies.Dog, AnimalPose.Fly), msgs);
 		Assert.Equal(AnimalPose.Stand, dogFly.Pose);
-		Assert.Single(msgs, m => m.Code == "W1311");
+		Assert.Single(msgs, m => m.Code == "W1331");
 		msgs.Clear();
 		Assert.Equal(AnimalPose.Stand, AnimalBuilder.Normalize(Spec(AnimalSpecies.Pigeon, AnimalPose.Float), msgs).Pose);
 		Assert.Equal(AnimalPose.Float, AnimalBuilder.Normalize(Spec(AnimalSpecies.Duck, AnimalPose.Float), msgs).Pose);
@@ -155,9 +155,9 @@ public class FigureAnimalTests
 		Assert.Equal(1.8, n.SizeScale);
 		Assert.Equal(0, n.Maturity);
 		Assert.Equal(1, n.Phase);
-		Assert.Equal(3, msgs.Count(m => m.Code == "W1310"));
-		Assert.Equal("E1300", Assert.Throws<TerraException>(() => AnimalBuilder.Normalize(new FigureAnimalOptions { CoatColour = "Zebra" }, msgs)).Msg.Code);
-		Assert.Equal("E1300", Assert.Throws<TerraException>(() => AnimalBuilder.Normalize(new FigureAnimalOptions { SizeScale = double.NaN }, msgs)).Msg.Code);
+		Assert.Equal(3, msgs.Count(m => m.Code == "W1330"));
+		Assert.Equal("E1320", Assert.Throws<TerraException>(() => AnimalBuilder.Normalize(new FigureAnimalOptions { CoatColour = "Zebra" }, msgs)).Msg.Code);
+		Assert.Equal("E1320", Assert.Throws<TerraException>(() => AnimalBuilder.Normalize(new FigureAnimalOptions { SizeScale = double.NaN }, msgs)).Msg.Code);
 	}
 
 	[Fact]

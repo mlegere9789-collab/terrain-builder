@@ -78,17 +78,17 @@ public class FigureCrowdTests
 		CrowdResult r = CrowdPlanner.Plan(Rect(5, 5), new FigureCrowdOptions { Count = 400, MinSpacing = 1.0, Seed = 2 });
 		Assert.True(r.Members.Count < 100);
 		Assert.True(r.Members.Count > 15);
-		Msg w = Assert.Single(r.Messages, m => m.Code == "W1312");
+		Msg w = Assert.Single(r.Messages, m => m.Code == "W1332");
 		Assert.Contains("400", w.Text);
-		Assert.Contains(r.Messages, m => m.Code == "I1321");
+		Assert.Contains(r.Messages, m => m.Code == "I1336");
 	}
 
 	[Fact]
 	public void AnInvalidAreaIsRefused()
 	{
-		Assert.Equal("E1302", Assert.Throws<TerraException>(() => CrowdPlanner.Plan(new List<V2> { new V2(0, 0), new V2(1, 1) }, new FigureCrowdOptions())).Msg.Code);
-		Assert.Equal("E1302", Assert.Throws<TerraException>(() => CrowdPlanner.Plan(null, new FigureCrowdOptions())).Msg.Code);
-		Assert.Equal("E1302", Assert.Throws<TerraException>(() => CrowdPlanner.Plan(new List<V2> { new V2(0, 0), new V2(5, 5), new V2(10, 10) }, new FigureCrowdOptions())).Msg.Code);
+		Assert.Equal("E1322", Assert.Throws<TerraException>(() => CrowdPlanner.Plan(new List<V2> { new V2(0, 0), new V2(1, 1) }, new FigureCrowdOptions())).Msg.Code);
+		Assert.Equal("E1322", Assert.Throws<TerraException>(() => CrowdPlanner.Plan(null, new FigureCrowdOptions())).Msg.Code);
+		Assert.Equal("E1322", Assert.Throws<TerraException>(() => CrowdPlanner.Plan(new List<V2> { new V2(0, 0), new V2(5, 5), new V2(10, 10) }, new FigureCrowdOptions())).Msg.Code);
 	}
 
 	[Fact]

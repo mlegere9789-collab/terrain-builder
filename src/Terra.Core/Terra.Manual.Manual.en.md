@@ -162,6 +162,46 @@ Lambert-93 (EPSG:2154) is built in; any EPSG code or WKT can be used. Choose the
 
 **IGN69 versus ellipsoidal heights.** IGN69 altitudes are measured from the French levelling network (roughly mean sea level). GPS heights are measured from the GRS80 ellipsoid. The two differ by the geoid height, about 48 to 53 metres in France. Mixing them shifts a model vertically by that amount.
 
+## Trees and lawns {#flora}
+
+Terrain Builder can plant trees and make lawns on the terrain it built (or on any surface or mesh you select). Nothing is downloaded: the species and grass tables are bundled, the lists work for **any place on Earth**, and the seasons follow the model's own position, so a model in Valparaiso is in autumn while one in Utrecht is in spring. Three commands do all the work: `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit`.
+
+### Plant trees: `TerrainTree`
+
+1. **Choose the tree.** A window opens. Type part of a name in the search box (for example *oak*, *cerisier*, *jacaranda* or a Latin name) and pick the species. Trees that suit the climate of your model come first, and a line under the list says whether the chosen tree "suits the climate here". There are 91 species from every inhabited continent: for Utrecht an English oak or a lime, for Kyoto a Japanese cherry or a camphor tree, for Valparaiso a Chilean wine palm or a quillay, for Nairobi a fever tree or a silky oak, for Austin a live oak or a cedar elm.
+2. **Set the size and the season.** The height slider is exact: the tree is drawn exactly that tall, and the line below it gives the usual range of the species and its approximate age. *Season* is **Automatic** (today's date at the place of the model) or Spring, Summer, Autumn or Winter. Deciduous trees are bare in winter, cherries and apples flower, maples turn red, evergreens keep their leaves, palms never lose their fronds; in the southern hemisphere the seasons are reversed automatically.
+3. **Choose the detail.** *High* shows every branch and leaf for close-up pictures, *Medium* suits most models, *Low* and *Simplified* keep big groves light. A forest of 1,000 trees stays small because trees share block definitions (see below).
+4. **Press Next and show where.** On the command line, pick one point per tree (press Enter when done), or select a closed curve for a wooded area, or a curve for a row of trees, depending on the *Planting pattern* (*Random, natural*, *Row along a curve*, *Grid (orchard)*). You can then select closed curves that must stay free of trees (a pond, a building). **Back** returns to the window and **Exit** stops. If the terrain was not made by Terrain Builder, you are asked to select the surface or mesh to stand on.
+
+The trees are placed on the terrain height and grouped on the layer `Terrain::Trees`. They are **instances of shared blocks**: for each species, shape and size class there is one block definition in the document, so a grove of a thousand trees adds only a few dozen definitions and the file stays small. Editing a block (Rhino's Block Manager) changes every tree that uses it. *Size sharing tolerance* (default 5 percent) decides how much a tree may be scaled from its block; *Shapes per species* (default 4) decides how many different branch shapes are made so that a grove does not look copied.
+
+How the trees are made: trees such as pines, spruces, cypresses, poplars and palms are grown by a **parametric L-system** (a rewriting grammar for the trunk, whorls of branches and fronds); broadleaf trees such as oaks, maples and cherries grow by **space colonisation** (branches grow towards random points inside the typical crown shape of the species). Branch thickness follows the **pipe model** (the thickness above a fork adds up to the thickness below it), the trunk has the diameter typical for its height, and the crown has the width typical for the species. The same seed always gives the same tree.
+
+**Messages.** Terrain Builder warns you when a species is not usually grown in the climate of the place (for example a coconut palm in a cold climate), when a height is far outside the usual range, when crowns overlap, and tells you how many blocks were shared.
+
+### Make a lawn: `TerrainLawn`
+
+1. Select the **closed curve** that outlines the lawn, then (optionally) closed curves for **holes** such as flower beds or ponds. Press Enter to skip the holes.
+2. In the window choose the **grass mixture** (for example *ryegrass 60, red fescue 40*; press *Suggest a mixture for this climate* to get grasses that suit your place, cool-season grasses for temperate climates, warm-season grasses such as bermudagrass, zoysia or kikuyu for hot ones), the **cutting height**, the **watering** (none, hose, sprinklers, drip, smart controller) and the visibility of the **mowing stripes**.
+3. The **yearly plan** on the same page updates as you change settings: for each month the rain, the water the grass still needs, the water you would give, how green the lawn is and how often you mow, with the litres per square metre, the cubic metres for the whole lawn and the **seed to buy** for each grass. The plan uses the Hargreaves-Samani evapotranspiration, the FAO-56 solar radiation formula and the one-third mowing rule; the climate figures are typical for the climate zone (Koppen-Geiger, found from the latitude unless you type the zone in *More settings*) and are only a guide.
+4. **Make lawn** builds a mesh that follows the terrain, coloured from the grasses, the season and the stripes, on the layer `Terrain::Lawns`. Optional *Individual grass tufts* add many small shared tufts for close-up pictures.
+
+The window warns when the cutting height is outside what the grasses tolerate, when the lawn would be dry for months without watering, when a warm-season grass would stay dormant for months in your climate, and when a large part of the lawn is steeper than 30 degrees (mowing is unsafe there).
+
+### Change what you made: `TerrainFloraEdit`
+
+Select trees or lawns (all trees, or all lawns; not both at once) and run `TerrainFloraEdit`. The window shows the settings of the first selected object; only the settings you change are applied, to every selected object, so you can change the season of a whole grove or the mowing height of several lawns at once. Only what changed is rebuilt: moving a tree or changing its height within the size tolerance only moves or scales the instance; a new species, season or detail swaps the block; a lawn whose outline or detail changed is meshed again, and one whose watering or cutting height changed only has its plan updated. Everything can be undone with Rhino's Undo. Unused tree blocks are removed.
+
+### The settings
+
+Every setting has a plain label and a tip in both languages. The common ones are shown (species, height, season, detail, count; grass mixture, cutting height, watering, stripes, lawn detail); everything else is under **More settings**, with a **search box** that finds a setting by any word in English or French (try *tonte*, *stripes*, *koppen*, *tolerance*). *Reset to recommended* restores the defaults. The settings you used are remembered for the next time.
+
+### Limits you should know
+
+- The trees are good-looking, botanically plausible models, not scans: the shape of a particular real tree is not reproduced. Leaf cards use a leaf-shaped transparency map; if your Rhino shows square leaves, see the verification notes.
+- The climate figures used for the lawn plan and the climate warnings are typical values for a climate zone, not measurements of your site.
+- The model must have a length unit (Document Properties, Units) and the plug-in must know where it is on Earth: from the terrain, from the document's earth anchor point, or the latitude you type.
+
 ## Commands {#commands}
 
 | Command | Purpose |
@@ -210,7 +250,245 @@ Lambert-93 (EPSG:2154) is built in; any EPSG code or WKT can be used. Choose the
 | `TerrainDownload` | Optional IGN tile download assistant (MNT, MNS, MNH, point cloud, or the Imagery orthophotographs) |
 | `TerrainRecent` | Recent sources and favourites |
 | `TerrainAuditSheet` | Audit sheet as HTML and PDF |
+| `TerrainTree` | Plant trees (one species, one point or a whole area, row or orchard) as shared blocks |
+| `TerrainLawn` | Make a lawn from an outline: grass mixture, mowing stripes, yearly water and mowing plan |
+| `TerrainFloraEdit` | Change selected trees or lawns; only what changed is rebuilt |
 | `TerrainAbout` | Version and credits |
+| `TerrainMaterial` | Put a realistic material (brick, grass, slate ...) on selected surfaces, with undo |
+| `TerrainSky` | Choose the sky that lights the scene: clear, overcast, sunset, night |
+
+## Materials and sky {#materials}
+
+TerrainMaterial puts a realistic material on the surfaces you select, in one click: a selected wall becomes brick, a roof becomes slate or tiles, a lawn becomes grass, a lake becomes water. TerrainSky sets the sky that lights the scene and shows as the background. Both work anywhere on Earth, in any model unit, and need no download: the textures and the skies are drawn by Terrain Builder itself and are free to use (CC0).
+
+### Quick start {#materials-quick}
+
+1. Select a wall, a roof, a surface or a mesh. Example: a wall of a house in Utrecht.
+2. Run `TerrainMaterial` (or press Materials in the Terrain Builder panel). Press Enter to open the material window.
+3. Type "brick" in the search box, pick **Red brick**, then press **Apply to the selection**.
+4. The wall now shows real-size bricks, running along the wall with the courses level. Rhino's Undo, or the **Undo the last material** button, brings the old material back.
+
+You can also answer in words with the option **Ask**: for example "make the selected wall red brick, twice as big", "toit en ardoise", "20 percent smaller", "rotate 45 degrees", "make it shinier", "overcast sky" or "undo". Unclear requests are never carried out; Terrain Builder asks which one you mean.
+
+### The material window {#materials-window}
+
+- **Search and categories.** Type words in English or French (for example "brique rouge", "slate roof", "lawn"). The best matches come first. Choose a category to narrow the list: Ground and nature, Water, Masonry and plaster, Roofs, Wood, Metals, Glass, Roads and paving, Finishes and other.
+- **Preview.** Two by two tiles, lit, so you can see the relief and check that the pattern joins without a visible seam.
+- **Pattern size.** 100 % is the real size (a brick is 21.5 cm long). The size follows the model units, so a model in millimetres, metres or feet gets the same real bricks.
+- **Rotation, shine, relief.** Turn the pattern (for example 90 degrees for boards that run the other way), make the material shinier or duller, and make bumps and joints stronger or flatter.
+- **Colour tint.** Choose a colour (a blue brick, a green roof). The tint keeps the lightness of the material.
+- **Texture quality.** 256 to 2048 pixels per side. 1024 is a good balance; larger textures make the Rhino file bigger.
+- **More settings.** Start the pattern at a different place on each object (on by default), choose the material from the kind of surface, split off a picked face, and the pattern seed.
+- **Buttons.** Apply to the selection, Pick surfaces, Undo the last material, Save as image files (the colour, normal, roughness and height maps plus a small description in glTF form, for other programs), Close. The window scrolls on small screens.
+
+### How the pattern is placed {#materials-uv}
+
+Terrain Builder looks at the selected surface in model units: how much of it is level, vertical or sloped, and which way it faces. A **wall** gets a pattern that runs along the wall with up as up. A **roof slope** gets rows along the eaves and courses that climb the slope. **Level ground and water** get the pattern laid on the horizontal plane, anchored on the model origin so neighbouring pieces of ground line up. A surface with **several orientations** (a whole building) gets box mapping aligned with its walls. One tile of the texture always covers the real size of the material times your size setting, whatever the model unit is. If the document has no length unit, metres are assumed and a warning says so.
+
+With the option **Choose the material from the kind of surface**, each object gets a fitting material by its orientation and by the name of its layer or object (roof, toit, murs, water ...).
+
+### Undo {#materials-undo}
+
+Every application is one step in Rhino's Undo list. In addition, the option **Undo** of TerrainMaterial restores the material each object had before, even after you saved and reopened the file, because Terrain Builder stores that on the object (user text keys starting with `Terra.Material`). The materials with their textures are stored inside the Rhino document, so the file can be sent to someone else without extra image files.
+
+### The sky {#materials-sky}
+
+`TerrainSky` lists the sky set: clear noon, clear morning and afternoon, golden hour, sunrise, sunset, blue hour, overcast, partly cloudy, hazy summer, low winter sun, tropical high sun, stormy and a moonlit night. Each sky is drawn as a high dynamic range image (Radiance .hdr) with a physically scaled sun, so it gives believable light and shadows. You choose its width (512 to 4096 pixels) and brightness, and whether it also lights the document. The image is saved in the Terrain Builder settings folder and set as the environment of the Rhino document (background, reflections and sky light).
+
+### Command line {#materials-commands}
+
+Without Rhino, `terra materials list [--lang fr] [--category Roof] [--search brick]`, `terra materials bake brick-red folder --size 1024 [--tint #2E5E9E]` (writes the colour, normal, roughness and height images and a glTF description), `terra materials ask "make the wall red brick"` (shows how a request is understood), `terra materials skies` and `terra materials sky golden-hour sky.hdr --width 2048 --preview sky.png`.
+
+`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in TerrainSettings under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale 1.5`).
+
+### Examples from around the world {#materials-examples}
+
+| Place | Request |
+|---|---|
+| Utrecht | the selected wall in `brick-yellow` |
+| Valparaíso | all the roofs in `roof-metal-seam`, tinted blue |
+| Nairobi | the ground in `soil-clay`, a `grass-dry` lawn |
+| Kyoto | the floor in `wood-oak-planks`, the roof in `roof-clay-plain` |
+| Bern | the facade in `stone-ashlar`, the sky `overcast` |
+| Austin | the roads in `asphalt-new`, the sky `clear-noon` |
+
+### The material library {#materials-library}
+
+**Ground and nature**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `grass-lawn` | Lawn grass | 1 × 1 |
+| `grass-meadow` | Meadow grass | 1.5 × 1.5 |
+| `grass-dry` | Dry grass | 1 × 1 |
+| `soil-dark` | Dark soil | 1.5 × 1.5 |
+| `soil-clay` | Clay soil | 1.5 × 1.5 |
+| `mud` | Mud | 1.5 × 1.5 |
+| `sand-beach` | Beach sand | 2 × 2 |
+| `sand-desert` | Desert sand | 3 × 3 |
+| `gravel` | Gravel | 1 × 1 |
+| `pebbles` | Pebbles | 1 × 1 |
+| `snow` | Snow | 2 × 2 |
+| `forest-floor` | Forest floor | 1.5 × 1.5 |
+| `rock-granite` | Granite rock | 2 × 2 |
+| `rock-limestone` | Limestone rock | 3 × 3 |
+| `moss` | Moss | 0.8 × 0.8 |
+| `ice` | Ice | 3 × 3 |
+
+**Water**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `water-calm` | Calm water | 6 × 6 |
+| `water-ripple` | Rippled water | 5 × 5 |
+| `water-sea` | Sea water | 20 × 20 |
+| `water-pool` | Pool water | 3 × 3 |
+
+**Masonry and plaster**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `brick-red` | Red brick | 1.8 × 1.2 |
+| `brick-yellow` | Yellow brick | 1.8 × 1.2 |
+| `brick-brown` | Dark brown brick | 1.8 × 1.2 |
+| `brick-white` | White painted brick | 1.8 × 1.2 |
+| `brick-grey` | Grey brick | 1.8 × 1.2 |
+| `concrete-smooth` | Smooth concrete | 2 × 2 |
+| `concrete-rough` | Rough concrete | 2 × 2 |
+| `concrete-block` | Concrete blocks | 1.6 × 1.6 |
+| `stone-ashlar` | Ashlar stone | 2.4 × 2.4 |
+| `stone-rubble` | Rubble stone wall | 2 × 1.4 |
+| `stone-sandstone` | Sandstone | 2.4 × 2.4 |
+| `marble-white` | White marble | 2 × 2 |
+| `granite-polished` | Polished granite | 1 × 1 |
+| `plaster-white` | White plaster | 2 × 2 |
+| `plaster-ochre` | Ochre plaster | 2 × 2 |
+| `plaster-grey` | Grey render | 2 × 2 |
+| `tile-terracotta` | Terracotta tiles | 1.2 × 1.2 |
+| `tile-ceramic` | White ceramic tiles | 2 × 2 |
+
+**Roofs**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `roof-clay-tiles` | Clay roof tiles | 1.5 × 2.24 |
+| `roof-clay-plain` | Plain clay tiles | 1.8 × 2 |
+| `roof-slate` | Slate roof | 1.2 × 2 |
+| `roof-shingle` | Asphalt shingles | 1.6 × 1.7 |
+| `roof-metal-seam` | Standing seam metal roof | 2.7 × 2.7 |
+| `roof-concrete-tiles` | Concrete roof tiles | 1.8 × 2.24 |
+| `roof-green` | Green roof (sedum) | 1.5 × 1.5 |
+| `roof-gravel` | Gravel flat roof | 1 × 1 |
+| `roof-membrane` | Roofing membrane | 2 × 2 |
+| `roof-thatch` | Thatch | 2 × 2 |
+
+**Wood**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `wood-oak-planks` | Oak floorboards | 2.4 × 1.4 |
+| `wood-pine` | Pine boards | 2.4 × 1.2 |
+| `wood-walnut` | Walnut | 2.4 × 1.2 |
+| `wood-cladding` | Vertical wood cladding | 1.4 × 2.4 |
+| `wood-weathered` | Weathered grey wood | 2.4 × 1.2 |
+| `wood-decking` | Timber decking | 2.4 × 1.2 |
+
+**Metals**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `steel-brushed` | Brushed steel | 1 × 1 |
+| `aluminium` | Aluminium | 1 × 1 |
+| `copper-new` | New copper | 1 × 1 |
+| `copper-patina` | Copper patina | 1.5 × 1.5 |
+| `steel-corrugated` | Corrugated steel | 1.8 × 1.8 |
+| `iron-rusted` | Rusted iron | 1.5 × 1.5 |
+| `zinc` | Zinc | 2 × 2 |
+| `brass` | Brass | 1 × 1 |
+| `steel-painted` | Dark painted steel | 2 × 2 |
+
+**Glass**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `glass-clear` | Clear glass | 2 × 2 |
+| `glass-blue` | Blue-tinted glass | 2 × 2 |
+| `glass-green` | Green-tinted glass | 2 × 2 |
+| `glass-frosted` | Frosted glass | 2 × 2 |
+| `glass-mirror` | Mirror glass | 2 × 2 |
+
+**Roads and paving**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `asphalt-new` | New asphalt | 2 × 2 |
+| `asphalt-worn` | Worn asphalt | 2 × 2 |
+| `concrete-paving` | Concrete paving slabs | 2 × 2 |
+| `pavers-brick` | Brick pavers | 1.2 × 1.2 |
+| `pavers-grey` | Grey paving stones | 1.6 × 1.6 |
+| `cobblestone` | Cobblestones | 1.5 × 1.5 |
+| `flagstone` | Flagstones | 2.5 × 2.5 |
+| `track-red` | Running track | 1 × 1 |
+
+**Finishes and other**
+
+| Id | Name | Tile (m) |
+|---|---|---|
+| `paint-white` | White paint | 2 × 2 |
+| `plastic-white` | White plastic | 1 × 1 |
+| `rubber-black` | Black rubber | 1 × 1 |
+| `carpet-grey` | Grey carpet | 1 × 1 |
+| `fabric-linen` | Linen fabric | 0.5 × 0.5 |
+| `artificial-turf` | Artificial turf | 0.5 × 0.5 |
+
+### The sky set {#materials-skies}
+
+| Id | Name | Sun height |
+|---|---|---|
+| `clear-noon` | Clear noon | 62° |
+| `clear-morning` | Clear morning | 30° |
+| `clear-afternoon` | Clear afternoon | 40° |
+| `golden-hour` | Golden hour | 6° |
+| `sunrise` | Sunrise | 2° |
+| `sunset` | Sunset | 1° |
+| `blue-hour` | Blue hour | -5° |
+| `overcast` | Overcast | 55° |
+| `partly-cloudy` | Partly cloudy | 50° |
+| `hazy-summer` | Hazy summer day | 45° |
+| `winter-low-sun` | Low winter sun | 15° |
+| `tropical-zenith` | Tropical high sun | 86° |
+| `stormy` | Stormy | 35° |
+| `moonlit-night` | Moonlit night | 40° |
+
+### Limits {#materials-limits}
+
+- The materials are drawn by the program, so they show typical patterns, not photographs of a particular building.
+- Rhino's material editor shows the colour, roughness and bump textures; the normal map is saved with "Save as image files" and used by other renderers.
+- Rhino cannot keep a different material for each face of one polysurface. When you pick a face, Terrain Builder splits it off (option Split); otherwise the whole object gets the material.
+- The direction of the sun in a sky follows the compass of the image; check once against your model's north (see the verification steps).
+| `TerrainSun` | Sun position, Rhino sun and sun path diagram for any place and moment (dialog: place and time, what to do, details) |
+| `TerrainSunStudy` | Shadows and hours of direct sun on faces over a day or a period |
+| `TerrainSunSeries` | A series of pictures in natural light through a day, the seasons or the year ("Picture n of m") |
+
+## Sun and shadow {#sun}
+
+Terrain Builder knows where the sun is for any place on Earth and any date from the year 1 to the year 6000. It uses the NREL Solar Position Algorithm (Reda and Andreas 2004; accurate to 0.0003 degrees) and the IANA world time zone database (bundled, no internet needed), so it works the same in Utrecht, Valparaiso, Nairobi, Kyoto, Bern or Austin, in the northern and the southern hemisphere, at the poles and on either side of the date line. Nothing is specific to one country.
+
+**Start with `TerrainSun`.** A dialog with three steps and Back, Next and Exit buttons opens; it scrolls and fits small screens.
+
+1. **Place and time.** By default the place and the direction of north come from the Rhino file: the Earth anchor point (Document Properties, Units, Earth anchor point) or, for a model built by Terrain Builder, the position and rotation it stamped into the file. Choose *Manual* to type a latitude and longitude (for example Bern 46.95, 7.45; Valparaiso -33.05, -71.60; Nairobi -1.29, 36.82). The time zone is chosen from the nearest known place; open the list to name another one, for example `Africa/Nairobi` or `Asia/Tokyo`, or type an offset such as `UTC+05:30`. Summer time and its history come from the database, so a date in the past or in 2040 gets the right clock. Pick the date and drag the time slider; the line under the controls shows the azimuth and height of the sun, sunrise, solar noon, sunset and the length of the day at once. A clock time that does not exist because the clock jumps forward is moved to the time after the jump, and the command says so.
+2. **What to do.** *Set the sun* moves the sun of the Rhino file to that moment (so shaded and rendered views show its light) and prints the position, twilight and golden-hour times; the previous sun is remembered once, and *Restore* puts it back. *Sun path diagram* draws the paths of the sun over the year (21st of each month, the solstices and equinoxes, and the lines of constant clock hour) on layer `Terrain::Sun::Path`, flat on the ground like a map or as a dome around the model, and writes the same diagram as an SVG picture. *Shadows* draws the outline of the shadows of everything visible at that moment on the ground (on the terrain when the file has a Terrain Builder terrain, else on a plane at the lowest point), as curves on `Terrain::Sun::Shadow` plus a shaded patch, and tells how much of the ground is in shadow; objects you selected first also get a copy, a hair above the original, whose faces are coloured by light, shadow and facing away from the sun. *Sun hours* measures how many hours of direct sun every part of the selected objects receives over a day or a period and colours them with a legend. *Series of pictures* makes a series of renderings in natural light.
+3. **Details.** The few settings of the action chosen. Every one is also a setting named `Sun.…` (find them by typing *sun*, *shadow*, *time zone* or *latitude* in the settings search of `TerrainSettings`).
+
+**Sun hours.** Select the walls, roofs or whole buildings to measure (or select nothing to measure every visible object that is not terrain). *Facades* measures the near-vertical faces, *Upward faces* the roofs and ground, *All faces* every face. The sun counts above the chosen height (0 degrees by default) and inside the daily window (for example 9 to 17 for office hours). Give a first and a last day for a season or a whole year; *use every n-th day* trades time for accuracy. The measuring points and time steps are chosen from the size of the model so that a study finishes in a few minutes; if the request would shoot more than 120 million rays, the step is made coarser and a message says so. Esc cancels; nothing is added to the document until the calculation has finished. The result is a colour map on the faces, a legend, the share of the area for each class of hours on the command line, and a table of the hours of each day next to the Rhino file (folder `TerrainBuilder-sun`).
+
+**Series of pictures.** *The story of a day* makes up to nine pictures: blue hour, sunrise, golden hour, mid-morning, solar noon, mid-afternoon, golden hour, sunset, blue hour; other kinds are equal steps between sunrise and sunset, every so many minutes, chosen clock times, the four seasons (solstices and equinoxes, named for the hemisphere: December is the summer solstice in Valparaiso) or the twelve months. Where the sun does not do what a picture asks (no sunset in the polar day, no blue hour in a bright northern summer night) that picture is left out or replaced by the height of the sun, and the command says so; nothing is invented. For each picture the sun of the file is moved, the picture is rendered with the renderer of the file at the requested size and saved as `picture-03-of-09_2026-06-21_18-45_sunset.png`; the command line shows *Picture 3 of 9*. The folder also holds `series.json`, `series.csv` and `contact-sheet.html` with the sun direction, colour temperature and a suggested exposure of every picture. Esc stops the series after the picture in progress.
+
+**North.** The angle of north is the counter-clockwise angle from the model's +Y axis to true north. For a model built by Terrain Builder it is the rotation of the model plus the grid convergence of the map projection at the site (about +3.2 degrees at Menton in Lambert-93, zero on the central meridian), so shadows keep their true direction even when the projection is not aligned with north. If the file has no Earth anchor and no Terrain Builder model, +Y is taken as north and a warning says so.
+
+**Limits, honestly.** The sun is a point: shadows have sharp edges (no penumbra), and the soft edge of the ground shadow map is only the average of a few test rays. The horizon is flat unless you model the surrounding terrain and buildings. Refraction uses the standard atmosphere at the height of the site. Dates before 1972 use the clock of the time zone database (which for some places before 1900 is the local mean time); the difference between Earth rotation time and clock time is predicted beyond 2025 and moves the sun by less than 0.001 degrees. The automatic time zone is the zone of the nearest representative place of the database, which can be wrong within a few tens of kilometres of a zone border: check it, or name the zone. Colour temperature, intensity and exposure of the series are engineering approximations for choosing render settings, not measurements. Sunrise and sunset use the standard definition (the centre of the sun 0.833 degrees below the horizon); the sun-hours study counts the centre of the sun above 0 degrees.
+
+**Commands.** `TerrainSun` (dialog; the action starts on *Set the sun*), `TerrainSunStudy` (starts on *Sun hours*), `TerrainSunSeries` (starts on *Series of pictures*). Scripted, `-_TerrainSun` takes the action and the settings as command-line options, for example `-_TerrainSun Action Hours Date 2026-03-21 FirstDate 2026-03-21 LastDate 2026-03-21 Enter`.
 
 ## Python and scripting {#scripting}
 
@@ -240,3 +518,5 @@ The log is in the folder opened by `TerrainSettings` then `Log`. There is no tel
 ## Credits and licences {#credits}
 
 Elevation data: IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographs, when you switch the IGN imagery on: IGN, BD ORTHO (Geoplateforme), Licence Ouverte / Etalab 2.0; the credit is written into every report and export. The model reproduces supplied data and is not more accurate than its source. Third-party components are listed in THIRD-PARTY-NOTICES.md.
+
+Materials and skies: the textures of the material library and the skies of the sky set are generated by Terrain Builder itself (procedural patterns, Preetham sky model), so they are free of third-party rights and released under CC0 1.0; nothing is downloaded.

@@ -17,4 +17,8 @@
     <!-- every library project is referenced by glob so new modules (Terra.City, Terra.Sun ...) are picked up automatically -->
     <ProjectReference Include="../../src/Terra.*/Terra.*.csproj" Exclude="../../src/Terra.Cli/*.csproj;../../src/Terra.Gh/*.csproj;../../src/Terra.Plugin/*.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- reference data of the Sun module (pvlib fixtures, timezone and solstice tables) -->
+    <None Include="Sun/Data/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

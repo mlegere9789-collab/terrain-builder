@@ -40,13 +40,13 @@ public static class PersonSpecs
 			FigurePersonOptions s = JsonSerializer.Deserialize<FigurePersonOptions>(json, Json);
 			if (s == null)
 			{
-				throw new TerraException(FigureMessages.E1304("empty"));
+				throw new TerraException(FigureMessages.E1324("empty"));
 			}
 			return s;
 		}
 		catch (JsonException ex)
 		{
-			throw new TerraException(FigureMessages.E1304(ex.Message));
+			throw new TerraException(FigureMessages.E1324(ex.Message));
 		}
 	}
 
@@ -80,7 +80,7 @@ public static class PersonSpecs
 		FigureActivity allowed = ActivityRules.Allowed(s.Age, s.Activity);
 		if (allowed != s.Activity)
 		{
-			messages.Add(FigureMessages.W1311(FigureLabels.Activity(s.Activity), FigureLabels.Activity(allowed)));
+			messages.Add(FigureMessages.W1331(FigureLabels.Activity(s.Activity), FigureLabels.Activity(allowed)));
 			s.Activity = allowed;
 		}
 		if (s.HeightCm > 0)
@@ -88,7 +88,7 @@ public static class PersonSpecs
 			double pct = Anthropometry.PercentileOfStature(s.Age, s.Sex, s.HeightCm, s.PopulationScale);
 			if (pct < 0.05 || pct > 99.95)
 			{
-				messages.Add(FigureMessages.W1313(s.HeightCm, pct));
+				messages.Add(FigureMessages.W1333(s.HeightCm, pct));
 			}
 		}
 		return s;
@@ -98,12 +98,12 @@ public static class PersonSpecs
 	{
 		if (double.IsNaN(v) || double.IsInfinity(v))
 		{
-			throw new TerraException(FigureMessages.E1300(setting, v.ToString("R", CultureInfo.InvariantCulture)));
+			throw new TerraException(FigureMessages.E1320(setting, v.ToString("R", CultureInfo.InvariantCulture)));
 		}
 		double c = M.Clamp(v, lo, hi);
 		if (c != v)
 		{
-			messages.Add(FigureMessages.W1310(setting, v, c));
+			messages.Add(FigureMessages.W1330(setting, v, c));
 		}
 		return c;
 	}
@@ -114,7 +114,7 @@ public static class PersonSpecs
 		{
 			return value.Trim();
 		}
-		throw new TerraException(FigureMessages.E1300(setting, value ?? ""));
+		throw new TerraException(FigureMessages.E1320(setting, value ?? ""));
 	}
 
 	/// <summary>Canonical text of every setting that changes the geometry or colours; equal keys mean identical figures (used to share block definitions).</summary>

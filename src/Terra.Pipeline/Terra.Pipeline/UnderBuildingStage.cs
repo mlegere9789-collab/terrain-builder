@@ -128,26 +128,7 @@ public static class UnderBuildingStage
 			}
 			flag = false;
 			StringBuilder stringBuilder2 = stringBuilder.Append("{\"type\":\"Feature\",\"properties\":{");
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(90, 9, stringBuilder2);
-			handler.AppendLiteral("\"id\":");
-			handler.AppendFormatted(region.Id);
-			handler.AppendLiteral(",\"kind\":\"");
-			handler.AppendFormatted(region.Kind);
-			handler.AppendLiteral("\",\"area\":");
-			handler.AppendFormatted(N(region.Area));
-			handler.AppendLiteral(",\"perimeter\":");
-			handler.AppendFormatted(N(region.Perimeter));
-			handler.AppendLiteral(",\"cells\":");
-			handler.AppendFormatted(region.Cells);
-			handler.AppendLiteral(",\"buildingFraction\":");
-			handler.AppendFormatted(N(region.BuildingFraction));
-			handler.AppendLiteral(",\"zMin\":");
-			handler.AppendFormatted(N(region.ZMin));
-			handler.AppendLiteral(",\"zMax\":");
-			handler.AppendFormatted(N(region.ZMax));
-			handler.AppendLiteral(",\"zMean\":");
-			handler.AppendFormatted(N(region.ZMean));
-			stringBuilder2.Append(ref handler).Append("},\"geometry\":{\"type\":\"MultiPolygon\",\"coordinates\":[");
+			stringBuilder2.Append($"\"id\":{region.Id},\"kind\":\"{region.Kind}\",\"area\":{N(region.Area)},\"perimeter\":{N(region.Perimeter)},\"cells\":{region.Cells},\"buildingFraction\":{N(region.BuildingFraction)},\"zMin\":{N(region.ZMin)},\"zMax\":{N(region.ZMax)},\"zMean\":{N(region.ZMean)}").Append("},\"geometry\":{\"type\":\"MultiPolygon\",\"coordinates\":[");
 			List<double[]> list = region.Rings.Where((double[] x) => !UnderBuildingRegion.IsHole(x)).ToList();
 			List<double[]> list2 = region.Rings.Where(UnderBuildingRegion.IsHole).ToList();
 			for (int i = 0; i < list.Count; i++)

@@ -44,16 +44,16 @@ public static class AnimalBuilder
 		s.FacingDeg = Fix(messages, "Figures.Animal.FacingDeg", s.FacingDeg, -360, 360);
 		if (!FigureColours.TryParse(s.CoatColour, out int _))
 		{
-			throw new TerraException(FigureMessages.E1300("Figures.Animal.CoatColour", s.CoatColour ?? ""));
+			throw new TerraException(FigureMessages.E1320("Figures.Animal.CoatColour", s.CoatColour ?? ""));
 		}
 		if (!FigureColours.TryParse(s.SecondaryColour, out int _))
 		{
-			throw new TerraException(FigureMessages.E1300("Figures.Animal.SecondaryColour", s.SecondaryColour ?? ""));
+			throw new TerraException(FigureMessages.E1320("Figures.Animal.SecondaryColour", s.SecondaryColour ?? ""));
 		}
 		AnimalPose ok = AnimalCatalog.Allowed(s.Species, s.Pose);
 		if (ok != s.Pose)
 		{
-			messages.Add(FigureMessages.W1311(FigureLabels.Pose(s.Pose) + " (" + FigureLabels.Species(s.Species) + ")", FigureLabels.Pose(ok)));
+			messages.Add(FigureMessages.W1331(FigureLabels.Pose(s.Pose) + " (" + FigureLabels.Species(s.Species) + ")", FigureLabels.Pose(ok)));
 			s.Pose = ok;
 		}
 		return s;
@@ -63,12 +63,12 @@ public static class AnimalBuilder
 	{
 		if (double.IsNaN(v) || double.IsInfinity(v))
 		{
-			throw new TerraException(FigureMessages.E1300(setting, v.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
+			throw new TerraException(FigureMessages.E1320(setting, v.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
 		}
 		double c = M.Clamp(v, lo, hi);
 		if (c != v)
 		{
-			messages.Add(FigureMessages.W1310(setting, v, c));
+			messages.Add(FigureMessages.W1330(setting, v, c));
 		}
 		return c;
 	}
@@ -116,7 +116,7 @@ public static class AnimalBuilder
 			f.World = f.Body.Rig.Forward(f.Pose);
 		}
 		f.Mesh = AnimalMesher.Mesh(f.Body, f.World, f.Spec, detail, seed);
-		f.Messages.Add(FigureMessages.I1320(f.Mesh.TriangleCount, f.Mesh.Shells.Count));
+		f.Messages.Add(FigureMessages.I1335(f.Mesh.TriangleCount, f.Mesh.Shells.Count));
 		return f;
 	}
 }

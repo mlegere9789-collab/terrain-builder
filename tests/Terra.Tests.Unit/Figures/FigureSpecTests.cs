@@ -20,7 +20,7 @@ public class FigureSpecTests
 		Assert.Equal(0, n.Posture);
 		Assert.Equal(1, n.Phase);
 		Assert.Equal(1, n.Intensity);
-		Assert.Equal(5, msgs.Count(m => m.Code == "W1310"));
+		Assert.Equal(5, msgs.Count(m => m.Code == "W1330"));
 		Assert.All(msgs, m => Assert.Equal(Severity.Warn, m.Severity));
 	}
 
@@ -28,7 +28,7 @@ public class FigureSpecTests
 	public void NotANumberIsAnErrorNotASilentFix()
 	{
 		TerraException ex = Assert.Throws<TerraException>(() => PersonSpecs.Normalize(new FigurePersonOptions { Age = double.NaN }, new List<Msg>()));
-		Assert.Equal("E1300", ex.Msg.Code);
+		Assert.Equal("E1320", ex.Msg.Code);
 		Assert.Throws<TerraException>(() => PersonSpecs.Normalize(new FigurePersonOptions { Posture = double.PositiveInfinity }, new List<Msg>()));
 	}
 
@@ -36,7 +36,7 @@ public class FigureSpecTests
 	public void UnknownColourNamesAreRejected()
 	{
 		TerraException ex = Assert.Throws<TerraException>(() => PersonSpecs.Normalize(new FigurePersonOptions { TopColour = "Plaid" }, new List<Msg>()));
-		Assert.Equal("E1300", ex.Msg.Code);
+		Assert.Equal("E1320", ex.Msg.Code);
 		FigurePersonOptions ok = PersonSpecs.Normalize(new FigurePersonOptions { TopColour = "#12AB34", HairColour = "silvergrey" }, new List<Msg>());
 		Assert.Equal("#12AB34", ok.TopColour);
 	}
@@ -47,7 +47,7 @@ public class FigureSpecTests
 		List<Msg> msgs = new List<Msg>();
 		FigurePersonOptions baby = PersonSpecs.Normalize(new FigurePersonOptions { Age = 0.5, Activity = FigureActivity.Run }, msgs);
 		Assert.Equal(FigureActivity.LieBack, baby.Activity);
-		Assert.Contains(msgs, m => m.Code == "W1311");
+		Assert.Contains(msgs, m => m.Code == "W1331");
 		msgs.Clear();
 		Assert.Equal(FigureActivity.SitGround, PersonSpecs.Normalize(new FigurePersonOptions { Age = 1.5, Activity = FigureActivity.TypeLaptop }, msgs).Activity);
 		msgs.Clear();
@@ -62,7 +62,7 @@ public class FigureSpecTests
 		List<Msg> msgs = new List<Msg>();
 		FigurePersonOptions n = PersonSpecs.Normalize(new FigurePersonOptions { Age = 8, HeightCm = 200 }, msgs);
 		Assert.Equal(200, n.HeightCm);
-		Assert.Contains(msgs, m => m.Code == "W1313");
+		Assert.Contains(msgs, m => m.Code == "W1333");
 	}
 
 	[Fact]
@@ -139,11 +139,11 @@ public class FigureSpecTests
 	public void StampsOfOtherObjectsAreRefusedWithTheRightCode()
 	{
 		TerraException none = Assert.Throws<TerraException>(() => FigureStamp.Read(k => null, out _, out _, out _));
-		Assert.Equal("E1303", none.Msg.Code);
+		Assert.Equal("E1323", none.Msg.Code);
 		TerraException bad = Assert.Throws<TerraException>(() => FigureStamp.Read(k => k == FigureStamp.KeyKind ? "Person" : (k == FigureStamp.KeySpec ? "{broken" : null), out _, out _, out _));
-		Assert.Equal("E1304", bad.Msg.Code);
+		Assert.Equal("E1324", bad.Msg.Code);
 		TerraException nospec = Assert.Throws<TerraException>(() => FigureStamp.Read(k => k == FigureStamp.KeyKind ? "Person" : null, out _, out _, out _));
-		Assert.Equal("E1304", nospec.Msg.Code);
+		Assert.Equal("E1324", nospec.Msg.Code);
 	}
 
 	[Fact]
@@ -183,10 +183,10 @@ public class FigureSpecTests
 		Assert.Equal("Red", FigureEditor.Apply(s, new FigureEdit { Property = "TopColour", Text = "Red" }).TopColour);
 		Assert.True(FigureEditor.Apply(s, new FigureEdit { Property = "Glasses", Mode = EditMode.Set, Number = 1 }).Glasses);
 		Assert.Equal(30, s.Age);
-		Assert.Equal("E1301", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "Wings", Mode = EditMode.Set })).Msg.Code);
-		Assert.Equal("E1301", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "Top", Text = "tuxedo" })).Msg.Code);
-		Assert.Equal("E1301", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "TopColour", Text = "Plaid" })).Msg.Code);
-		Assert.Equal("E1300", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "Age", Mode = EditMode.Scale, Number = double.NaN })).Msg.Code);
+		Assert.Equal("E1321", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "Wings", Mode = EditMode.Set })).Msg.Code);
+		Assert.Equal("E1321", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "Top", Text = "tuxedo" })).Msg.Code);
+		Assert.Equal("E1321", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "TopColour", Text = "Plaid" })).Msg.Code);
+		Assert.Equal("E1320", Assert.Throws<TerraException>(() => FigureEditor.Apply(s, new FigureEdit { Property = "Age", Mode = EditMode.Scale, Number = double.NaN })).Msg.Code);
 	}
 
 	[Fact]

@@ -172,12 +172,12 @@ internal static class FigureCommands
 		Curve c = go.Object(0).Curve();
 		if (c == null || !c.IsClosed)
 		{
-			throw new TerraException(FigureMessages.E1302(0));
+			throw new TerraException(FigureMessages.E1322(0));
 		}
 		List<(double x, double y)> pts = RhinoFigures.CurvePolygon(c);
 		if (pts.Count < 3)
 		{
-			throw new TerraException(FigureMessages.E1302(pts.Count));
+			throw new TerraException(FigureMessages.E1322(pts.Count));
 		}
 		double upm = RhinoUnits.ModelUnitsPerMetre(doc);
 		double area = CrowdPlanner.PolygonArea(pts.Select(p => new V2(p.x / upm, p.y / upm)).ToList());

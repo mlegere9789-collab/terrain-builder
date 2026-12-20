@@ -44,6 +44,9 @@ public sealed class Job
 	public StyleOptions Style { get; set; } = new StyleOptions();
 
 
+	public SunOptions Sun { get; set; } = new SunOptions();
+
+
 	public VerifyOptions Verify { get; set; } = new VerifyOptions();
 
 
@@ -100,6 +103,9 @@ public sealed class Job
 
 
 	public FigureJobOptions Figures { get; set; } = new FigureJobOptions();
+
+
+	public MaterialOptions Materials { get; set; } = new MaterialOptions();
 
 
 	public string ToJson()

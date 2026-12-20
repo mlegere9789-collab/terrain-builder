@@ -162,6 +162,46 @@ Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utili
 
 **IGN69 et hauteurs ellipsoïdales.** Les altitudes IGN69 se mesurent depuis le réseau de nivellement français (à peu près le niveau moyen de la mer). Les hauteurs GPS se mesurent depuis l'ellipsoïde GRS80. Les deux diffèrent de la hauteur du géoïde, d'environ 48 à 53 mètres en France. Les mélanger décale un modèle verticalement de cette valeur.
 
+## Arbres et pelouses {#flora}
+
+Terrain Builder peut planter des arbres et créer des pelouses sur le terrain qu'il a construit (ou sur n'importe quelle surface ou maillage que vous sélectionnez). Rien n'est téléchargé : les tables d'espèces et de graminées sont fournies, les listes valent pour **n'importe quel endroit de la Terre**, et les saisons suivent la position du modèle : un modèle à Valparaiso est en automne quand un modèle à Utrecht est au printemps. Trois commandes font tout le travail : `TerrainTree`, `TerrainLawn` et `TerrainFloraEdit`.
+
+### Planter des arbres : `TerrainTree`
+
+1. **Choisissez l'arbre.** Une fenêtre s'ouvre. Tapez une partie d'un nom dans la zone de recherche (par exemple *chêne*, *cherry*, *jacaranda* ou un nom latin) et choisissez l'espèce. Les arbres adaptés au climat de votre modèle viennent en premier, et une ligne sous la liste indique si l'arbre « convient au climat d'ici ». Il y a 91 espèces de tous les continents habités : à Utrecht un chêne pédonculé ou un tilleul, à Kyoto un cerisier du Japon ou un camphrier, à Valparaiso un palmier du Chili ou un quillay, à Nairobi un acacia à écorce jaune ou un chêne soyeux, à Austin un chêne de Virginie ou un orme de Texas.
+2. **Réglez la taille et la saison.** Le curseur de hauteur est exact : l'arbre est dessiné exactement à cette hauteur, et la ligne en dessous donne la plage habituelle de l'espèce et l'âge approximatif. La *Saison* est **Automatique** (la date du jour au lieu du modèle) ou Printemps, Été, Automne, Hiver. Les arbres à feuilles caduques sont nus en hiver, les cerisiers et pommiers fleurissent, les érables rougissent, les arbres à feuilles persistantes gardent leurs feuilles, les palmiers ne perdent jamais leurs palmes ; dans l'hémisphère sud les saisons sont inversées automatiquement.
+3. **Choisissez le détail.** *Élevé* montre chaque branche et feuille pour les vues rapprochées, *Moyen* convient à la plupart des modèles, *Faible* et *Simplifié* gardent les grands bosquets légers. Une forêt de 1 000 arbres reste petite car les arbres partagent des définitions de blocs (voir ci-dessous).
+4. **Appuyez sur Suivant et indiquez où.** Sur la ligne de commande, désignez un point par arbre (Entrée pour finir), ou sélectionnez une courbe fermée pour une zone boisée, ou une courbe pour une rangée d'arbres, selon la *Disposition* (*Aléatoire, naturel*, *Rangée le long d'une courbe*, *Grille (verger)*). Vous pouvez ensuite sélectionner des courbes fermées à garder sans arbres (un bassin, un bâtiment). **Retour** revient à la fenêtre et **Quitter** arrête. Si le terrain n'a pas été créé par Terrain Builder, on vous demande de sélectionner la surface ou le maillage sur lequel poser les arbres.
+
+Les arbres sont posés à l'altitude du terrain et rangés sur le calque `Terrain::Trees`. Ce sont des **instances de blocs partagés** : pour chaque espèce, forme et classe de taille il y a une seule définition de bloc dans le document, donc un bosquet de mille arbres n'ajoute que quelques dizaines de définitions et le fichier reste petit. Modifier un bloc (Gestionnaire de blocs de Rhino) change tous les arbres qui l'utilisent. La *Tolérance de partage de taille* (5 pour cent par défaut) décide de combien un arbre peut être mis à l'échelle par rapport à son bloc ; les *Formes par espèce* (4 par défaut) décident du nombre de formes de branches différentes, pour qu'un bosquet ne paraisse pas copié.
+
+Comment les arbres sont faits : les pins, épicéas, cyprès, peupliers et palmiers sont produits par un **L-système paramétrique** (une grammaire de réécriture pour le tronc, les verticilles de branches et les palmes) ; les feuillus comme les chênes, érables et cerisiers poussent par **colonisation de l'espace** (les branches croissent vers des points aléatoires situés dans la forme de couronne typique de l'espèce). L'épaisseur des branches suit le **modèle des tuyaux** (l'épaisseur au-dessus d'une fourche s'additionne pour donner l'épaisseur en dessous), le tronc a le diamètre habituel pour sa hauteur, et la couronne la largeur habituelle de l'espèce. La même graine donne toujours le même arbre.
+
+**Messages.** Terrain Builder vous avertit quand une espèce n'est pas cultivée habituellement sous le climat du lieu (par exemple un cocotier sous un climat froid), quand une hauteur est très éloignée de la plage habituelle, quand les couronnes se chevauchent, et vous dit combien de blocs ont été partagés.
+
+### Créer une pelouse : `TerrainLawn`
+
+1. Sélectionnez la **courbe fermée** qui délimite la pelouse, puis (facultatif) des courbes fermées pour les **trous** comme les massifs ou les bassins. Appuyez sur Entrée pour passer les trous.
+2. Dans la fenêtre, choisissez le **mélange de graminées** (par exemple *ray-grass 60, fétuque rouge 40* ; le bouton *Proposer un mélange pour ce climat* donne des graminées adaptées à votre lieu : graminées de saison fraîche pour les climats tempérés, graminées de saison chaude comme le chiendent pied-de-poule, le zoysia ou le kikuyu pour les climats chauds), la **hauteur de coupe**, l'**arrosage** (aucun, tuyau, arroseurs, goutte-à-goutte, programmateur intelligent) et la visibilité des **bandes de tonte**.
+3. Le **plan annuel** de la même page se met à jour au fil des réglages : pour chaque mois la pluie, l'eau dont l'herbe a encore besoin, l'eau que vous apportez, la verdure de la pelouse et le nombre de tontes, avec les litres par mètre carré, les mètres cubes pour toute la pelouse et les **semences à acheter** pour chaque graminée. Le plan utilise l'évapotranspiration de Hargreaves-Samani, la formule FAO-56 du rayonnement solaire et la règle du tiers pour la tonte ; les valeurs de climat sont typiques de la zone climatique (Koppen-Geiger, déduite de la latitude sauf si vous saisissez la zone dans *Plus de réglages*) et ne sont qu'indicatives.
+4. **Créer la pelouse** construit un maillage qui suit le terrain, coloré d'après les graminées, la saison et les bandes, sur le calque `Terrain::Lawns`. L'option *Touffes d'herbe individuelles* ajoute de nombreuses petites touffes partagées pour les vues rapprochées.
+
+La fenêtre avertit quand la hauteur de coupe sort de ce que les graminées tolèrent, quand la pelouse serait sèche pendant des mois sans arrosage, quand une graminée de saison chaude resterait en dormance pendant des mois sous votre climat, et quand une grande partie de la pelouse est plus raide que 30 degrés (la tonte y est dangereuse).
+
+### Modifier ce que vous avez créé : `TerrainFloraEdit`
+
+Sélectionnez des arbres ou des pelouses (tous des arbres, ou toutes des pelouses ; pas les deux à la fois) et lancez `TerrainFloraEdit`. La fenêtre montre les réglages du premier objet sélectionné ; seuls les réglages que vous changez sont appliqués, à chaque objet sélectionné, ce qui permet de changer la saison de tout un bosquet ou la hauteur de coupe de plusieurs pelouses d'un coup. Seul ce qui a changé est reconstruit : déplacer un arbre ou changer sa hauteur dans la tolérance de taille ne fait que déplacer ou mettre à l'échelle l'instance ; une nouvelle espèce, saison ou un nouveau détail change le bloc ; une pelouse dont le contour ou le détail a changé est maillée de nouveau, et celle dont l'arrosage ou la hauteur de coupe a changé voit seulement son plan mis à jour. Tout peut être annulé avec Annuler de Rhino. Les blocs d'arbres inutilisés sont supprimés.
+
+### Les réglages
+
+Chaque réglage a un libellé clair et une aide dans les deux langues. Les réglages courants sont affichés (espèce, hauteur, saison, détail, nombre ; mélange de graminées, hauteur de coupe, arrosage, bandes, détail de la pelouse) ; tout le reste est sous **Plus de réglages**, avec une **zone de recherche** qui trouve un réglage par n'importe quel mot en français ou en anglais (essayez *tonte*, *stripes*, *koppen*, *tolérance*). *Rétablir les valeurs conseillées* remet les valeurs par défaut. Les réglages utilisés sont mémorisés pour la fois suivante.
+
+### Limites à connaître
+
+- Les arbres sont des modèles agréables et botaniquement plausibles, pas des relevés : la forme d'un arbre réel précis n'est pas reproduite. Les cartes de feuilles utilisent une carte de transparence en forme de feuille ; si votre Rhino affiche des feuilles carrées, voyez les notes de vérification.
+- Les valeurs de climat utilisées pour le plan de pelouse et les avertissements de climat sont des valeurs typiques d'une zone climatique, pas des mesures de votre site.
+- Le modèle doit avoir une unité de longueur (Propriétés du document, Unités) et le module doit savoir où il se trouve sur la Terre : d'après le terrain, le point d'ancrage terrestre du document, ou la latitude que vous saisissez.
+
 ## Commandes {#commands}
 
 | Commande | Rôle |
@@ -210,7 +250,245 @@ Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utili
 | `TerrainDownload` | Assistant facultatif de téléchargement des dalles IGN (MNT, MNS, MNH, nuage de points, ou les orthophotographies Imagery) |
 | `TerrainRecent` | Sources récentes et favorites |
 | `TerrainAuditSheet` | Fiche d'audit en HTML et PDF |
+| `TerrainTree` | Planter des arbres (une espèce, un point ou toute une zone, rangée ou verger) en blocs partagés |
+| `TerrainLawn` | Créer une pelouse à partir d'un contour : mélange de graminées, bandes de tonte, plan annuel d'eau et de tonte |
+| `TerrainFloraEdit` | Modifier les arbres ou pelouses sélectionnés ; seul ce qui a changé est reconstruit |
 | `TerrainAbout` | Version et crédits |
+| `TerrainMaterial` | Poser un matériau réaliste (brique, herbe, ardoise ...) sur des surfaces sélectionnées, avec annulation |
+| `TerrainSky` | Choisir le ciel qui éclaire la scène : dégagé, couvert, coucher de soleil, nuit |
+
+## Matériaux et ciel {#materials}
+
+TerrainMaterial pose en un clic un matériau réaliste sur les surfaces sélectionnées : un mur sélectionné devient brique, un toit devient ardoise ou tuiles, une pelouse devient herbe, un lac devient eau. TerrainSky choisit le ciel qui éclaire la scène et sert de fond. Les deux fonctionnent partout sur Terre, dans n'importe quelle unité de modèle, sans téléchargement : les textures et les ciels sont dessinés par Terrain Builder lui-même et sont libres de droits (CC0).
+
+### Démarrage rapide {#materials-quick}
+
+1. Sélectionnez un mur, un toit, une surface ou un maillage. Exemple : le mur d'une maison à Valparaíso.
+2. Lancez `TerrainMaterial` (ou appuyez sur Matériaux dans le panneau Terrain Builder). Appuyez sur Entrée pour ouvrir la fenêtre des matériaux.
+3. Tapez « brique » dans la zone de recherche, choisissez **Brique rouge**, puis appuyez sur **Appliquer à la sélection**.
+4. Le mur montre alors des briques à la taille réelle, qui suivent le mur, assises de niveau. L'annulation de Rhino, ou le bouton **Annuler le dernier matériau**, rend l'ancien matériau.
+
+Vous pouvez aussi répondre par une phrase avec l'option **Demander** : par exemple « mets le mur sélectionné en brique rouge, deux fois plus grand », « toit en ardoise », « 20 pour cent plus petit », « pivote de 45 degrés », « plus brillant », « ciel couvert » ou « annule ». Une demande peu claire n'est jamais exécutée : Terrain Builder demande ce que vous voulez dire.
+
+### La fenêtre des matériaux {#materials-window}
+
+- **Recherche et catégories.** Tapez des mots en français ou en anglais (par exemple « brique rouge », « slate roof », « pelouse »). Les meilleurs résultats viennent en premier. Choisissez une catégorie pour réduire la liste : Sol et nature, Eau, Maçonnerie et enduits, Toitures, Bois, Métaux, Verres, Voirie et pavages, Finitions et divers.
+- **Aperçu.** Deux fois deux motifs, éclairés : on voit le relief et on vérifie que le motif se raccorde sans coupure visible.
+- **Taille du motif.** 100 % est la taille réelle (une brique mesure 21,5 cm de long). La taille suit les unités du modèle : un modèle en millimètres, mètres ou pieds reçoit les mêmes vraies briques.
+- **Rotation, brillance, relief.** Faites tourner le motif (par exemple 90 degrés pour des planches dans l'autre sens), rendez le matériau plus brillant ou plus mat, renforcez ou aplatissez les bosses et les joints.
+- **Teinte de couleur.** Choisissez une couleur (une brique bleue, un toit vert). La teinte garde la luminosité du matériau.
+- **Qualité de la texture.** De 256 à 2048 pixels par côté. 1024 est un bon compromis ; de plus grandes textures alourdissent le fichier Rhino.
+- **Autres réglages.** Commencer le motif à un endroit différent sur chaque objet (activé par défaut), choisir le matériau selon le type de surface, détacher une face désignée, et la graine du motif.
+- **Boutons.** Appliquer à la sélection, Choisir les surfaces, Annuler le dernier matériau, Enregistrer en fichiers image (les cartes de couleur, de normales, de rugosité et de hauteur, plus une petite description au format glTF, pour d'autres logiciels), Fermer. La fenêtre défile sur les petits écrans.
+
+### Comment le motif est placé {#materials-uv}
+
+Terrain Builder examine la surface sélectionnée en unités du modèle : quelle part est horizontale, verticale ou inclinée, et vers où elle est tournée. Un **mur** reçoit un motif qui suit le mur, le haut en haut. Un **versant de toit** reçoit des rangées parallèles à l'égout et des assises qui montent la pente. Le **sol horizontal et l'eau** reçoivent le motif posé sur le plan horizontal, calé sur l'origine du modèle pour que les morceaux voisins se raccordent. Une surface **à plusieurs orientations** (un bâtiment entier) reçoit une projection en boîte alignée sur ses murs. Un motif de la texture couvre toujours la taille réelle du matériau multipliée par votre réglage de taille, quelle que soit l'unité du modèle. Si le document n'a pas d'unité de longueur, des mètres sont supposés et un avertissement le signale.
+
+Avec l'option **Choisir le matériau selon le type de surface**, chaque objet reçoit un matériau adapté à son orientation et au nom de son calque ou de l'objet (toit, roof, murs, eau ...).
+
+### Annuler {#materials-undo}
+
+Chaque application est une étape de la liste d'annulation de Rhino. De plus, l'option **Annuler** de TerrainMaterial rend à chaque objet le matériau qu'il avait avant, même après avoir enregistré et rouvert le fichier, car Terrain Builder le conserve sur l'objet (clés de texte utilisateur commençant par `Terra.Material`). Les matériaux et leurs textures sont enregistrés dans le document Rhino : le fichier peut être transmis sans fichiers image supplémentaires.
+
+### Le ciel {#materials-sky}
+
+`TerrainSky` liste la série de ciels : plein midi, matin et après-midi dégagés, heure dorée, lever et coucher du soleil, heure bleue, ciel couvert, éclaircies, journée d'été voilée, soleil bas d'hiver, soleil tropical au zénith, orageux et nuit au clair de lune. Chaque ciel est dessiné comme une image à grande plage dynamique (Radiance .hdr) avec un soleil à l'échelle physique, donc il donne une lumière et des ombres crédibles. Vous choisissez sa largeur (512 à 4096 pixels) et sa luminosité, et s'il éclaire aussi le document. L'image est enregistrée dans le dossier de réglages de Terrain Builder et devient l'environnement du document Rhino (fond, reflets et lumière du ciel).
+
+### Ligne de commande {#materials-commands}
+
+Sans Rhino : `terra materials list [--lang fr] [--category Roof] [--search brique]`, `terra materials bake brick-red dossier --size 1024 [--tint #2E5E9E]` (écrit les images de couleur, de normales, de rugosité et de hauteur et une description glTF), `terra materials ask "mets le mur en brique rouge" --lang fr` (montre comment une demande est comprise), `terra materials skies` et `terra materials sky golden-hour ciel.hdr --width 2048 --preview ciel.png`.
+
+Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fenêtre, Demander, Annuler, Ciel, Échelle, Rotation, Teinte, Brillance, Relief, Qualité, Varier, Auto, Séparer, Graine, Exporter. Les mêmes réglages sont dans l'assistant et dans TerrainSettings sous Couleurs et ombrage, Matériaux et ciel, et se changent avec `TerrainSet` (par exemple `Materials.PatternScale 1.5`).
+
+### Exemples aux quatre coins du monde {#materials-examples}
+
+| Lieu | Demande |
+|---|---|
+| Utrecht | le mur sélectionné en `brick-yellow` |
+| Valparaíso | tous les toits en `roof-metal-seam`, teinte bleue |
+| Nairobi | le sol en `soil-clay`, une pelouse `grass-dry` |
+| Kyoto | le sol en `wood-oak-planks`, le toit en `roof-clay-plain` |
+| Berne | la façade en `stone-ashlar`, le ciel `overcast` |
+| Austin | les routes en `asphalt-new`, le ciel `clear-noon` |
+
+### La bibliothèque de matériaux {#materials-library}
+
+**Sol et nature**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `grass-lawn` | Pelouse | 1 × 1 |
+| `grass-meadow` | Prairie | 1.5 × 1.5 |
+| `grass-dry` | Herbe sèche | 1 × 1 |
+| `soil-dark` | Terre sombre | 1.5 × 1.5 |
+| `soil-clay` | Argile | 1.5 × 1.5 |
+| `mud` | Boue | 1.5 × 1.5 |
+| `sand-beach` | Sable de plage | 2 × 2 |
+| `sand-desert` | Sable du désert | 3 × 3 |
+| `gravel` | Gravier | 1 × 1 |
+| `pebbles` | Galets | 1 × 1 |
+| `snow` | Neige | 2 × 2 |
+| `forest-floor` | Sous-bois | 1.5 × 1.5 |
+| `rock-granite` | Roche granitique | 2 × 2 |
+| `rock-limestone` | Roche calcaire | 3 × 3 |
+| `moss` | Mousse | 0.8 × 0.8 |
+| `ice` | Glace | 3 × 3 |
+
+**Eau**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `water-calm` | Eau calme | 6 × 6 |
+| `water-ripple` | Eau ridée | 5 × 5 |
+| `water-sea` | Eau de mer | 20 × 20 |
+| `water-pool` | Eau de piscine | 3 × 3 |
+
+**Maçonnerie et enduits**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `brick-red` | Brique rouge | 1.8 × 1.2 |
+| `brick-yellow` | Brique jaune | 1.8 × 1.2 |
+| `brick-brown` | Brique brun foncé | 1.8 × 1.2 |
+| `brick-white` | Brique peinte en blanc | 1.8 × 1.2 |
+| `brick-grey` | Brique grise | 1.8 × 1.2 |
+| `concrete-smooth` | Béton lisse | 2 × 2 |
+| `concrete-rough` | Béton brut de décoffrage | 2 × 2 |
+| `concrete-block` | Parpaings | 1.6 × 1.6 |
+| `stone-ashlar` | Pierre de taille | 2.4 × 2.4 |
+| `stone-rubble` | Mur en moellons | 2 × 1.4 |
+| `stone-sandstone` | Grès | 2.4 × 2.4 |
+| `marble-white` | Marbre blanc | 2 × 2 |
+| `granite-polished` | Granit poli | 1 × 1 |
+| `plaster-white` | Enduit blanc | 2 × 2 |
+| `plaster-ochre` | Enduit ocre | 2 × 2 |
+| `plaster-grey` | Crépi gris | 2 × 2 |
+| `tile-terracotta` | Carreaux de terre cuite | 1.2 × 1.2 |
+| `tile-ceramic` | Carrelage blanc | 2 × 2 |
+
+**Toitures**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `roof-clay-tiles` | Tuiles en terre cuite | 1.5 × 2.24 |
+| `roof-clay-plain` | Tuiles plates | 1.8 × 2 |
+| `roof-slate` | Toiture en ardoise | 1.2 × 2 |
+| `roof-shingle` | Bardeaux d'asphalte | 1.6 × 1.7 |
+| `roof-metal-seam` | Toiture en zinc à joints debout | 2.7 × 2.7 |
+| `roof-concrete-tiles` | Tuiles en béton | 1.8 × 2.24 |
+| `roof-green` | Toiture végétalisée | 1.5 × 1.5 |
+| `roof-gravel` | Toiture gravillonnée | 1 × 1 |
+| `roof-membrane` | Étanchéité de toiture | 2 × 2 |
+| `roof-thatch` | Chaume | 2 × 2 |
+
+**Bois**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `wood-oak-planks` | Parquet en chêne | 2.4 × 1.4 |
+| `wood-pine` | Planches de pin | 2.4 × 1.2 |
+| `wood-walnut` | Noyer | 2.4 × 1.2 |
+| `wood-cladding` | Bardage bois vertical | 1.4 × 2.4 |
+| `wood-weathered` | Bois grisé | 2.4 × 1.2 |
+| `wood-decking` | Terrasse en bois | 2.4 × 1.2 |
+
+**Métaux**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `steel-brushed` | Acier brossé | 1 × 1 |
+| `aluminium` | Aluminium | 1 × 1 |
+| `copper-new` | Cuivre neuf | 1 × 1 |
+| `copper-patina` | Cuivre patiné | 1.5 × 1.5 |
+| `steel-corrugated` | Tôle ondulée | 1.8 × 1.8 |
+| `iron-rusted` | Fer rouillé | 1.5 × 1.5 |
+| `zinc` | Zinc | 2 × 2 |
+| `brass` | Laiton | 1 × 1 |
+| `steel-painted` | Acier peint anthracite | 2 × 2 |
+
+**Verres**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `glass-clear` | Verre clair | 2 × 2 |
+| `glass-blue` | Verre teinté bleu | 2 × 2 |
+| `glass-green` | Verre teinté vert | 2 × 2 |
+| `glass-frosted` | Verre dépoli | 2 × 2 |
+| `glass-mirror` | Verre miroir | 2 × 2 |
+
+**Voirie et pavages**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `asphalt-new` | Asphalte neuf | 2 × 2 |
+| `asphalt-worn` | Asphalte usé | 2 × 2 |
+| `concrete-paving` | Dalles de béton | 2 × 2 |
+| `pavers-brick` | Pavés en brique | 1.2 × 1.2 |
+| `pavers-grey` | Pavés gris | 1.6 × 1.6 |
+| `cobblestone` | Pavés de grès | 1.5 × 1.5 |
+| `flagstone` | Dalles de pierre | 2.5 × 2.5 |
+| `track-red` | Piste d'athlétisme | 1 × 1 |
+
+**Finitions et divers**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `paint-white` | Peinture blanche | 2 × 2 |
+| `plastic-white` | Plastique blanc | 1 × 1 |
+| `rubber-black` | Caoutchouc noir | 1 × 1 |
+| `carpet-grey` | Moquette grise | 1 × 1 |
+| `fabric-linen` | Toile de lin | 0.5 × 0.5 |
+| `artificial-turf` | Gazon synthétique | 0.5 × 0.5 |
+
+### La série de ciels {#materials-skies}
+
+| Id | Nom | Soleil (hauteur) |
+|---|---|---|
+| `clear-noon` | Plein midi dégagé | 62° |
+| `clear-morning` | Matin dégagé | 30° |
+| `clear-afternoon` | Après-midi dégagé | 40° |
+| `golden-hour` | Heure dorée | 6° |
+| `sunrise` | Lever du soleil | 2° |
+| `sunset` | Coucher du soleil | 1° |
+| `blue-hour` | Heure bleue | -5° |
+| `overcast` | Ciel couvert | 55° |
+| `partly-cloudy` | Éclaircies | 50° |
+| `hazy-summer` | Journée d'été voilée | 45° |
+| `winter-low-sun` | Soleil bas d'hiver | 15° |
+| `tropical-zenith` | Soleil tropical au zénith | 86° |
+| `stormy` | Orageux | 35° |
+| `moonlit-night` | Nuit au clair de lune | 40° |
+
+### Limites {#materials-limits}
+
+- Les matériaux sont dessinés par le programme : ils montrent des motifs typiques, pas la photographie d'un bâtiment précis.
+- L'éditeur de matériaux de Rhino montre les textures de couleur, de rugosité et de relief ; la carte de normales est enregistrée avec « Enregistrer en fichiers image » et utilisée par d'autres moteurs de rendu.
+- Rhino ne peut pas garder un matériau différent pour chaque face d'une même polysurface. Quand vous désignez une face, Terrain Builder la détache (option Séparer) ; sinon tout l'objet reçoit le matériau.
+- La direction du soleil dans un ciel suit la boussole de l'image ; vérifiez-la une fois par rapport au nord de votre modèle (voir les étapes de vérification).
+| `TerrainSun` | Position du soleil, soleil de Rhino et diagramme solaire pour tout lieu et tout moment (fenêtre : lieu et heure, que faire, détails) |
+| `TerrainSunStudy` | Ombres et heures de soleil direct sur les faces, sur un jour ou une période |
+| `TerrainSunSeries` | Série d'images en lumière naturelle sur une journée, les saisons ou l'année (« Image n sur m ») |
+
+## Soleil et ombres {#sun}
+
+Terrain Builder sait où se trouve le soleil pour n'importe quel lieu de la Terre et n'importe quelle date de l'an 1 à l'an 6000. Il utilise l'algorithme de position solaire du NREL (Reda et Andreas 2004 ; précis à 0,0003 degré) et la base mondiale des fuseaux horaires de l'IANA (fournie avec le module, sans Internet), et fonctionne donc de la même façon à Utrecht, Valparaiso, Nairobi, Kyoto, Berne ou Austin, dans l'hémisphère nord comme dans l'hémisphère sud, aux pôles et de part et d'autre de la ligne de changement de date. Rien n'est propre à un pays.
+
+**Commencez par `TerrainSun`.** Une fenêtre en trois étapes avec les boutons Retour, Suivant et Quitter s'ouvre ; elle défile et tient sur les petits écrans.
+
+1. **Lieu et heure.** Par défaut, le lieu et la direction du nord viennent du fichier Rhino : le point d'ancrage terrestre (Propriétés du document, Unités, Point d'ancrage terrestre) ou, pour un modèle construit par Terrain Builder, la position et la rotation qu'il a inscrites dans le fichier. Choisissez *Manuel* pour saisir une latitude et une longitude (par exemple Berne 46,95 ; 7,45 ; Valparaiso -33,05 ; -71,60 ; Nairobi -1,29 ; 36,82). Le fuseau horaire est celui du lieu connu le plus proche ; ouvrez la liste pour en nommer un autre, par exemple `Africa/Nairobi` ou `Asia/Tokyo`, ou saisissez un décalage comme `UTC+05:30`. L'heure d'été et son historique viennent de la base, si bien qu'une date passée ou en 2040 reçoit la bonne horloge. Choisissez la date et faites glisser le curseur d'heure ; la ligne sous les commandes indique d'un coup l'azimut et la hauteur du soleil, le lever, le midi solaire, le coucher et la durée du jour. Une heure qui n'existe pas parce que l'horloge avance d'un coup est ramenée à l'heure après le saut, et la commande le dit.
+2. **Que faire.** *Placer le soleil* déplace le soleil du fichier Rhino à ce moment (les vues ombrées et les rendus montrent alors sa lumière) et affiche la position, les heures de crépuscule et d'heure dorée ; l'ancien soleil est mémorisé une fois, et *Rétablir* le remet. *Diagramme solaire* trace les trajectoires du soleil sur l'année (le 21 de chaque mois, les solstices et équinoxes, et les lignes d'heure d'horloge constante) sur le calque `Terrain::Sun::Path`, à plat au sol comme une carte ou en dôme autour du modèle, et écrit le même diagramme en image SVG. *Ombres* trace le contour des ombres de tout ce qui est visible à ce moment sur le sol (sur le terrain quand le fichier contient un terrain Terrain Builder, sinon sur un plan au point le plus bas), en courbes sur `Terrain::Sun::Shadow` plus une plaque ombrée, et indique quelle part du sol est à l'ombre ; les objets sélectionnés au préalable reçoivent aussi une copie, juste au-dessus de l'original, dont les faces sont colorées selon la lumière, l'ombre et l'orientation par rapport au soleil. *Ensoleillement* mesure combien d'heures de soleil direct reçoit chaque partie des objets sélectionnés sur un jour ou une période et les colore avec une légende. *Série d'images* réalise une série de rendus en lumière naturelle.
+3. **Détails.** Les quelques réglages de l'action choisie. Chacun est aussi un réglage nommé `Sun.…` (trouvez-les en tapant *soleil*, *ombre*, *fuseau horaire* ou *latitude* dans la recherche de `TerrainSettings`).
+
+**Ensoleillement.** Sélectionnez les murs, toits ou bâtiments entiers à mesurer (ou ne sélectionnez rien pour mesurer tous les objets visibles qui ne sont pas du terrain). *Façades* mesure les faces presque verticales, *Faces vers le haut* les toits et le sol, *Toutes les faces* chaque face. Le soleil compte au-dessus de la hauteur choisie (0 degré par défaut) et dans la plage horaire quotidienne (par exemple 9 à 17 pour les heures de bureau). Donnez un premier et un dernier jour pour une saison ou une année entière ; *un jour sur n* échange du temps contre de la précision. Les points de mesure et les pas de temps sont choisis d'après la taille du modèle pour qu'une étude se termine en quelques minutes ; si la demande tirait plus de 120 millions de rayons, le pas est agrandi et un message le dit. Échap annule ; rien n'est ajouté au document avant la fin du calcul. Le résultat est une carte de couleurs sur les faces, une légende, la part de la surface pour chaque classe d'heures sur la ligne de commande, et un tableau des heures de chaque jour à côté du fichier Rhino (dossier `TerrainBuilder-sun`).
+
+**Série d'images.** *L'histoire d'une journée* fait jusqu'à neuf images : heure bleue, lever, heure dorée, milieu de matinée, midi solaire, milieu d'après-midi, heure dorée, coucher, heure bleue ; les autres types sont des pas égaux du lever au coucher, toutes les n minutes, des heures choisies, les quatre saisons (solstices et équinoxes, nommés selon l'hémisphère : décembre est le solstice d'été à Valparaiso) ou les douze mois. Quand le soleil ne fait pas ce qu'une image demande (pas de coucher en jour polaire, pas d'heure bleue par une claire nuit d'été du nord), cette image est omise ou remplacée par la hauteur du soleil, et la commande le dit ; rien n'est inventé. Pour chaque image, le soleil du fichier est déplacé, l'image est rendue avec le moteur de rendu du fichier à la taille demandée et enregistrée sous un nom comme `picture-03-of-09_2026-06-21_18-45_sunset.png` ; la ligne de commande affiche *Image 3 sur 9*. Le dossier contient aussi `series.json`, `series.csv` et `contact-sheet.html` avec la direction du soleil, la température de couleur et une exposition suggérée pour chaque image. Échap arrête la série après l'image en cours.
+
+**Nord.** L'angle du nord est l'angle, dans le sens anti-horaire, entre l'axe +Y du modèle et le nord vrai. Pour un modèle construit par Terrain Builder, c'est la rotation du modèle plus la convergence des méridiens de la projection au site (environ +3,2 degrés à Menton en Lambert-93, zéro sur le méridien central) : les ombres gardent donc leur vraie direction même quand la projection n'est pas alignée sur le nord. Si le fichier n'a ni point d'ancrage terrestre ni modèle Terrain Builder, +Y est pris pour le nord et un avertissement le dit.
+
+**Limites, en toute honnêteté.** Le soleil est un point : les ombres ont des bords nets (pas de pénombre), et le bord adouci de la carte d'ombre au sol n'est que la moyenne de quelques rayons d'essai. L'horizon est plat sauf si vous modélisez le terrain et les bâtiments alentour. La réfraction suit l'atmosphère standard à l'altitude du site. Avant 1972, les dates suivent l'horloge de la base des fuseaux (qui pour certains lieux avant 1900 est l'heure moyenne locale) ; l'écart entre le temps de rotation de la Terre et l'heure d'horloge est prédit au-delà de 2025 et déplace le soleil de moins de 0,001 degré. Le fuseau automatique est celui du lieu représentatif le plus proche de la base, qui peut être faux à quelques dizaines de kilomètres d'une frontière de fuseau : vérifiez-le, ou nommez le fuseau. La température de couleur, l'intensité et l'exposition de la série sont des approximations d'ingénieur pour choisir les réglages de rendu, pas des mesures. Le lever et le coucher suivent la définition usuelle (le centre du soleil à 0,833 degré sous l'horizon) ; l'étude d'ensoleillement compte le centre du soleil au-dessus de 0 degré.
+
+**Commandes.** `TerrainSun` (fenêtre ; l'action démarre sur *Placer le soleil*), `TerrainSunStudy` (démarre sur *Ensoleillement*), `TerrainSunSeries` (démarre sur *Série d'images*). En mode script, `-_TerrainSun` accepte l'action et les réglages comme options de ligne de commande, par exemple `-_TerrainSun Action Hours Date 2026-03-21 FirstDate 2026-03-21 LastDate 2026-03-21 Enter`.
 
 ## Python et scripts {#scripting}
 
@@ -240,3 +518,5 @@ Le journal se trouve dans le dossier ouvert par `TerrainSettings` puis `Log`. Il
 ## Crédits et licences {#credits}
 
 Données d'altitude : IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographies, si vous activez l'imagerie IGN : IGN, BD ORTHO (Géoplateforme), Licence Ouverte / Etalab 2.0 ; la mention est écrite dans chaque rapport et chaque export. Le modèle reproduit les données fournies et n'est pas plus précis que sa source. Les composants tiers sont listés dans THIRD-PARTY-NOTICES.md.
+
+Matériaux et ciels : les textures de la bibliothèque de matériaux et les ciels de la série sont générés par Terrain Builder lui-même (motifs procéduraux, modèle de ciel de Preetham) ; ils sont donc libres de droits tiers et publiés sous CC0 1.0 ; rien n'est téléchargé.

@@ -54,7 +54,7 @@ public static class FigureStamp
 		return d;
 	}
 
-	/// <summary>Reads a stamp; throws E1303 when the object carries no figure and E1304 when it cannot be read.</summary>
+	/// <summary>Reads a stamp; throws E1323 when the object carries no figure and E1324 when it cannot be read.</summary>
 	public static FigureKind Read(Func<string, string> get, out FigurePersonOptions person, out FigureAnimalOptions animal, out FigureDetail detail)
 	{
 		person = null;
@@ -63,7 +63,7 @@ public static class FigureStamp
 		string kind = get(KeyKind);
 		if (string.IsNullOrEmpty(kind))
 		{
-			throw new TerraException(FigureMessages.E1303());
+			throw new TerraException(FigureMessages.E1323());
 		}
 		string det = get(KeyDetail);
 		if (!string.IsNullOrEmpty(det) && !Enum.TryParse(det, out detail))
@@ -73,7 +73,7 @@ public static class FigureStamp
 		string spec = get(KeySpec);
 		if (string.IsNullOrEmpty(spec))
 		{
-			throw new TerraException(FigureMessages.E1304("no settings"));
+			throw new TerraException(FigureMessages.E1324("no settings"));
 		}
 		try
 		{
@@ -87,16 +87,16 @@ public static class FigureStamp
 				animal = JsonSerializer.Deserialize<FigureAnimalOptions>(spec, Json);
 				if (animal == null)
 				{
-					throw new TerraException(FigureMessages.E1304("empty"));
+					throw new TerraException(FigureMessages.E1324("empty"));
 				}
 				return FigureKind.Animal;
 			}
 		}
 		catch (JsonException ex)
 		{
-			throw new TerraException(FigureMessages.E1304(ex.Message));
+			throw new TerraException(FigureMessages.E1324(ex.Message));
 		}
-		throw new TerraException(FigureMessages.E1303());
+		throw new TerraException(FigureMessages.E1323());
 	}
 
 	/// <summary>Stable name of a shared block definition: equal figures share one definition.</summary>

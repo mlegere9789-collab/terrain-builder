@@ -109,7 +109,7 @@ public static class CrowdPlanner
 		CrowdResult res = new CrowdResult();
 		if (polygon == null || polygon.Count < 3 || PolygonArea(polygon) < 1e-6)
 		{
-			throw new TerraException(FigureMessages.E1302(polygon == null ? 0 : polygon.Count));
+			throw new TerraException(FigureMessages.E1322(polygon == null ? 0 : polygon.Count));
 		}
 		Rng rng = new Rng(o.Seed);
 		double area = PolygonArea(polygon);
@@ -227,9 +227,9 @@ public static class CrowdPlanner
 		}
 		if (res.Members.Count < wanted)
 		{
-			res.Messages.Add(FigureMessages.W1312(res.Members.Count, wanted, spacing));
+			res.Messages.Add(FigureMessages.W1332(res.Members.Count, wanted, spacing));
 		}
-		res.Messages.Add(FigureMessages.I1321(res.Members.Count, res.Variants.Count));
+		res.Messages.Add(FigureMessages.I1336(res.Members.Count, res.Variants.Count));
 		return res;
 	}
 

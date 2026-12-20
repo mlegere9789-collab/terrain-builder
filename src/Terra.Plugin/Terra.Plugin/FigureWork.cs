@@ -92,7 +92,7 @@ internal static class FigureWork
 				}
 				else
 				{
-					messages.Add(FigureMessages.W1314(1));
+					messages.Add(FigureMessages.W1334(1));
 				}
 			}
 		}
@@ -123,7 +123,7 @@ internal static class FigureWork
 				}
 				else
 				{
-					messages.Add(FigureMessages.W1314(1));
+					messages.Add(FigureMessages.W1334(1));
 				}
 			}
 		}
@@ -161,7 +161,7 @@ internal static class FigureWork
 		int missed = FigurePlacement.Resolve(items, TerrainLookup(doc, fo), baseZ, fo.SnapToGround);
 		if (missed > 0 && fo.SnapToGround)
 		{
-			messages.Add(FigureMessages.W1314(missed));
+			messages.Add(FigureMessages.W1334(missed));
 		}
 		int layer = RhinoFigures.EnsureLayer(doc, fo.LayerName);
 		int[] blocks = new int[figs.Count];
