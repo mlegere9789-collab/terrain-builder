@@ -34,7 +34,9 @@
    "keyRequired": false,
    "note": "Surface model (includes trees and buildings). Ocean-only tiles do not exist. World-wide fallback when no national LiDAR is listed.",
    "noteFr": "Modèle de surface (arbres et bâtiments inclus). Les dalles uniquement océaniques n'existent pas. Solution mondiale de repli quand aucun LiDAR national n'est listé.",
-   "checked": "2026-12-20 tile N47E008 answered (HTTP 200)"
+   "checked": "2026-12-20 tile N47E008 answered (HTTP 200)",
+   "model": "surface",
+   "priority": 20
   },
   {
    "id": "xx-copernicus-glo90",
@@ -68,7 +70,9 @@
    "keyRequired": false,
    "note": "Coarse (90 m); for large regional context.",
    "noteFr": "Grossier (90 m) ; pour le contexte régional.",
-   "checked": ""
+   "checked": "",
+   "model": "surface",
+   "priority": 60
   },
   {
    "id": "xx-srtm-skadi",
@@ -102,7 +106,9 @@
    "keyRequired": false,
    "note": "Surface model from 2000; voids filled by the tile maker.",
    "noteFr": "Modèle de surface de 2000 ; trous comblés par le producteur.",
-   "checked": "2026-12-20 tile N47E008 answered (HTTP 200)"
+   "checked": "2026-12-20 tile N47E008 answered (HTTP 200)",
+   "model": "surface",
+   "priority": 40
   },
   {
    "id": "xx-aws-terrain-terrarium",
@@ -137,7 +143,9 @@
    "keyRequired": false,
    "note": "Quick world coverage; the resolution depends on the place (about 5 m in parts of the US, 30 m elsewhere).",
    "noteFr": "Couverture mondiale rapide ; la résolution dépend du lieu (environ 5 m dans une partie des États-Unis, 30 m ailleurs).",
-   "checked": "2026-12-20 tile 10/536/359 answered (HTTP 200)"
+   "checked": "2026-12-20 tile 10/536/359 answered (HTTP 200)",
+   "model": "surface",
+   "priority": 70
   },
   {
    "id": "xx-opentopography-globaldem",
@@ -172,7 +180,9 @@
    "keyRequired": true,
    "note": "Needs a free API key. One request returns the whole box.",
    "noteFr": "Demande une clé API gratuite. Une requête renvoie toute la zone.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-opentopography-lidar",
@@ -204,7 +214,9 @@
    "keyRequired": false,
    "note": "Search the catalogue by place, download the LAZ and add it with Add files.",
    "noteFr": "Cherchez dans le catalogue, téléchargez le LAZ et ajoutez-le avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-nasadem",
@@ -236,7 +248,9 @@
    "keyRequired": true,
    "note": "Free NASA Earthdata login. Improved SRTM.",
    "noteFr": "Compte NASA Earthdata gratuit. SRTM amélioré.",
-   "checked": ""
+   "checked": "",
+   "model": "surface",
+   "priority": 50
   },
   {
    "id": "xx-alos-aw3d30",
@@ -268,7 +282,9 @@
    "keyRequired": true,
    "note": "Free registration. Surface model.",
    "noteFr": "Inscription gratuite. Modèle de surface.",
-   "checked": ""
+   "checked": "",
+   "model": "surface",
+   "priority": 50
   },
   {
    "id": "xx-fabdem",
@@ -300,7 +316,9 @@
    "keyRequired": false,
    "note": "Trees and buildings removed from Copernicus GLO-30. NON-COMMERCIAL licence: check before client work.",
    "noteFr": "Arbres et bâtiments retirés de Copernicus GLO-30. Licence NON COMMERCIALE : vérifiez avant un travail pour un client.",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "xx-aster-gdem",
@@ -332,7 +350,9 @@
    "keyRequired": true,
    "note": "Noisy in places; prefer Copernicus where possible.",
    "noteFr": "Bruité par endroits ; préférez Copernicus si possible.",
-   "checked": ""
+   "checked": "",
+   "model": "surface",
+   "priority": 50
   },
   {
    "id": "xx-gebco",
@@ -364,7 +384,9 @@
    "keyRequired": false,
    "note": "Coarse; for coasts and the sea floor.",
    "noteFr": "Grossier ; pour les côtes et les fonds marins.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-sentinel2-aws",
@@ -400,7 +422,9 @@
    "keyRequired": false,
    "note": "Satellite colour image, 10 m per pixel.",
    "noteFr": "Image satellite en couleurs, 10 m par pixel.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-osm-overpass",
@@ -434,7 +458,9 @@
    "keyRequired": false,
    "note": "Footprints and sometimes heights; coverage depends on mappers. Small areas only (fair-use server).",
    "noteFr": "Emprises et parfois hauteurs ; couverture selon les contributeurs. Petites zones seulement (serveur à usage équitable).",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-overture-buildings",
@@ -466,7 +492,9 @@
    "keyRequired": false,
    "note": "Cloud-hosted GeoParquet; export a GeoJSON for your area with the Overture CLI and add it as a footprint file.",
    "noteFr": "GeoParquet hébergé ; exportez un GeoJSON de votre zone avec l'outil Overture et ajoutez-le comme fichier d'emprises.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-ms-buildings",
@@ -498,7 +526,9 @@
    "keyRequired": false,
    "note": "Machine-detected footprints, some with heights.",
    "noteFr": "Emprises détectées automatiquement, certaines avec hauteur.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "xx-google-open-buildings",
@@ -530,7 +560,9 @@
    "keyRequired": false,
    "note": "Covers Africa, South Asia, South-East Asia, Latin America and the Caribbean; has confidence scores and a few heights.",
    "noteFr": "Couvre l'Afrique, l'Asie du Sud et du Sud-Est, l'Amérique latine et les Caraïbes ; avec scores de confiance.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "fr-ign-lidarhd",
@@ -570,7 +602,9 @@
    "keyRequired": false,
    "note": "Classified points, about 10 points per m2. Overseas territories are separate programmes.",
    "noteFr": "Points classés, environ 10 points par m2. Les outre-mer relèvent d'autres programmes.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "fr-ign-lidarhd-mnt",
@@ -610,7 +644,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "fr-ign-rgealti",
@@ -650,7 +686,9 @@
    "keyRequired": false,
    "note": "Older than LiDAR HD but available everywhere in metropolitan France.",
    "noteFr": "Plus ancien que LiDAR HD mais disponible partout en métropole.",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "fr-ign-bdtopo",
@@ -687,7 +725,9 @@
    "keyRequired": false,
    "note": "Footprints with height and use.",
    "noteFr": "Emprises avec hauteur et usage.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "fr-ign-orthohr",
@@ -727,7 +767,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ch-swisstopo-swissalti3d",
@@ -764,7 +806,9 @@
    "keyRequired": false,
    "note": "Bare-earth model. The tile name is the south-west corner in km (LV95).",
    "noteFr": "Modèle du terrain nu. Le nom de la dalle est le coin sud-ouest en km (LV95).",
-   "checked": "2026-12-20 STAC items answered for a Bern box"
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "ch-swisstopo-surface3d-pointcloud",
@@ -801,7 +845,9 @@
    "keyRequired": false,
    "note": "Classified LiDAR points (ground, vegetation, buildings...).",
    "noteFr": "Points LiDAR classés (sol, végétation, bâtiments...).",
-   "checked": "2026-12-20 STAC items answered for a Bern box"
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ch-swisstopo-surface3d-raster",
@@ -838,7 +884,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 STAC items answered for a Bern box"
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "surface",
+   "priority": 50
   },
   {
    "id": "ch-swisstopo-swissbuildings3d",
@@ -875,7 +923,9 @@
    "keyRequired": false,
    "note": "3D building models with roofs, large tiles.",
    "noteFr": "Modèles 3D de bâtiments avec toits, grandes dalles.",
-   "checked": "2026-12-20 STAC items answered for a Bern box"
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ch-swisstopo-swissimage",
@@ -912,7 +962,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 STAC items answered for a Bern box"
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "nl-pdok-ahn-dtm",
@@ -952,7 +1004,9 @@
    "keyRequired": false,
    "note": "Bare earth. About 2 km square per request at 0.5 m.",
    "noteFr": "Terrain nu. Environ 2 km de côté par requête à 0,5 m.",
-   "checked": "2026-12-20 capabilities answered; coverage ids dsm_05m and dtm_05m present"
+   "checked": "2026-12-20 capabilities answered; coverage ids dsm_05m and dtm_05m present",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "nl-pdok-ahn-dsm",
@@ -992,7 +1046,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 capabilities answered; coverage ids dsm_05m and dtm_05m present"
+   "checked": "2026-12-20 capabilities answered; coverage ids dsm_05m and dtm_05m present",
+   "model": "surface",
+   "priority": 50
   },
   {
    "id": "nl-ahn-pointcloud",
@@ -1024,7 +1080,9 @@
    "keyRequired": false,
    "note": "Download the sheets (kaartbladen) of your area from the AHN viewer and add them with Add files.",
    "noteFr": "Téléchargez les dalles (kaartbladen) de votre zone dans le visualiseur AHN et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "nl-3dbag",
@@ -1058,7 +1116,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "be-flanders-dhmv",
@@ -1091,7 +1151,9 @@
    "keyRequired": false,
    "note": "Download tiles from the Geopunt portal.",
    "noteFr": "Téléchargez les dalles sur le portail Geopunt.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "be-wallonia-lidar",
@@ -1124,7 +1186,9 @@
    "keyRequired": false,
    "note": "Download from the Walloon geoportal.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "be-brussels-urbis",
@@ -1157,7 +1221,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "lu-act-lidar",
@@ -1190,7 +1256,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-nrw-dgm1",
@@ -1229,7 +1297,9 @@
    "keyRequired": false,
    "note": "Tiles are 1 km squares in UTM 32; the name gives the south-west corner in km.",
    "noteFr": "Dalles de 1 km en UTM 32 ; le nom donne le coin sud-ouest en km.",
-   "checked": "2026-12-20 directory index answered (35,860 tiles)"
+   "checked": "2026-12-20 directory index answered (35,860 tiles)",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "de-nrw-dom1",
@@ -1268,7 +1338,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 directory index answered"
+   "checked": "2026-12-20 directory index answered",
+   "model": "surface",
+   "priority": 50
   },
   {
    "id": "de-nrw-lidar",
@@ -1307,7 +1379,9 @@
    "keyRequired": false,
    "note": "About 100 MB per 1 km tile.",
    "noteFr": "Environ 100 Mo par dalle de 1 km.",
-   "checked": "2026-12-20 directory index answered"
+   "checked": "2026-12-20 directory index answered",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-nrw-lod2",
@@ -1346,7 +1420,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 directory index answered"
+   "checked": "2026-12-20 directory index answered",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-bb-geobasis",
@@ -1379,7 +1455,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-be-fisbroker",
@@ -1412,7 +1490,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-by-opengeodata",
@@ -1445,7 +1525,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-sn-geosn",
@@ -1478,7 +1560,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-th-tlbg",
@@ -1511,7 +1595,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-hh-geoportal",
@@ -1544,7 +1630,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-he-hvbg",
@@ -1577,7 +1665,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-bw-lgl",
@@ -1610,7 +1700,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-ni-lgln",
@@ -1643,7 +1735,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-sh-dala",
@@ -1676,7 +1770,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-rp-lvermgeo",
@@ -1709,7 +1805,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-st-lvermgeo",
@@ -1742,7 +1840,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-mv-laiv",
@@ -1775,7 +1875,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-sl-lvgl",
@@ -1808,7 +1910,9 @@
    "keyRequired": false,
    "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
    "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-bkg-dgm",
@@ -1840,7 +1944,9 @@
    "keyRequired": false,
    "note": "Coarse national model for regions without state LiDAR.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "de-bkg-lod2",
@@ -1872,7 +1978,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "at-bev-als",
@@ -1905,7 +2013,9 @@
    "keyRequired": false,
    "note": "Free download of the airborne laser scanning terrain model; some provinces also publish point clouds.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "at-wien-ogd",
@@ -1938,7 +2048,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "it-tinitaly",
@@ -1972,7 +2084,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "it-pcn-lidar",
@@ -2005,7 +2119,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "es-cnig-mdt",
@@ -2038,7 +2154,9 @@
    "keyRequired": false,
    "note": "Sheets named by the MTN50 index; download from the CNIG Download Centre.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "es-pnoa-lidar",
@@ -2071,7 +2189,9 @@
    "keyRequired": false,
    "note": "2 km x 2 km colour-coded LAZ files.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "es-icgc-catalonia",
@@ -2105,7 +2225,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "pt-dgt-lidar",
@@ -2138,7 +2260,9 @@
    "keyRequired": false,
    "note": "Mainland coverage is partial; check the DGT catalogue.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 90
   },
   {
    "id": "gb-scotland-lidar-phase-1-dtm",
@@ -2178,7 +2302,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 bucket listing answered"
+   "checked": "2026-12-20 bucket listing answered",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "gb-scotland-lidar-phase-2-dtm",
@@ -2218,7 +2344,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 first keys answered"
+   "checked": "2026-12-20 first keys answered",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "gb-scotland-lidar-phase-3-dtm",
@@ -2258,7 +2386,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 first keys answered"
+   "checked": "2026-12-20 first keys answered",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "gb-scotland-lidar-phase-4-dtm",
@@ -2298,7 +2428,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 first keys answered"
+   "checked": "2026-12-20 first keys answered",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "gb-scotland-lidar-phase-1-laz",
@@ -2338,7 +2470,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": "2026-12-20 first keys answered"
+   "checked": "2026-12-20 first keys answered",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "gb-ea-lidar",
@@ -2371,7 +2505,9 @@
    "keyRequired": false,
    "note": "Pick the tiles on the survey map and add the downloaded files.",
    "noteFr": "Choisissez les dalles sur la carte du relevé et ajoutez les fichiers téléchargés.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "gb-wales-lidar",
@@ -2404,7 +2540,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "gb-os-openmap-local",
@@ -2436,7 +2574,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "gb-ni-lidar",
@@ -2469,7 +2609,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 90
   },
   {
    "id": "ie-gsi-lidar",
@@ -2502,7 +2644,9 @@
    "keyRequired": false,
    "note": "Partial coverage (coasts, Dublin, selected surveys).",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 90
   },
   {
    "id": "dk-dataforsyningen-dhm",
@@ -2535,7 +2679,9 @@
    "keyRequired": true,
    "note": "Free token from Dataforsyningen; download 1 km tiles.",
    "noteFr": "Jeton gratuit de Dataforsyningen ; dalles de 1 km.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "dk-bbr-buildings",
@@ -2567,7 +2713,9 @@
    "keyRequired": true,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "no-hoydedata",
@@ -2600,7 +2748,9 @@
    "keyRequired": false,
    "note": "Pick an area in the web map and receive a download link by e-mail.",
    "noteFr": "Choisissez une zone sur la carte ; le lien de téléchargement arrive par e-mail.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "no-svalbard-npolar",
@@ -2633,7 +2783,9 @@
    "keyRequired": false,
    "note": "UTM zones 33X, 35X and 31X are used on Svalbard; the plug-in picks the right one.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "no-fkb-bygg",
@@ -2665,7 +2817,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "se-lantmateriet-hojd",
@@ -2698,7 +2852,9 @@
    "keyRequired": true,
    "note": "Free account at Lantmäteriet's geodata download service.",
    "noteFr": "Compte gratuit sur le service de téléchargement de Lantmäteriet.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "fi-nls-laser",
@@ -2731,7 +2887,9 @@
    "keyRequired": true,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ee-maaamet",
@@ -2764,7 +2922,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "lv-lgia",
@@ -2797,7 +2957,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "lt-nzt",
@@ -2830,7 +2992,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "is-lmi",
@@ -2862,7 +3026,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "pl-gugik-nmt",
@@ -2902,7 +3068,9 @@
    "keyRequired": false,
    "note": "Coverage name to be confirmed with the service's capabilities.",
    "noteFr": "Nom de la couverture à confirmer avec les capacités du service.",
-   "checked": "2026-12-20 capabilities answered (coverage id not verified)"
+   "checked": "2026-12-20 capabilities answered (coverage id not verified)",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "pl-gugik-lidar",
@@ -2934,7 +3102,9 @@
    "keyRequired": false,
    "note": "Order or download by sheet from Geoportal.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "cz-cuzk-dmr5g",
@@ -2967,7 +3137,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "sk-zbgis",
@@ -3000,7 +3172,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "si-arso-lidar",
@@ -3033,7 +3207,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "hu-fomi",
@@ -3065,7 +3241,9 @@
    "keyRequired": false,
    "note": "Check the licence of each product before use.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "hr-dgu",
@@ -3098,7 +3276,9 @@
    "keyRequired": false,
    "note": "Some products are charged.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "us-usgs-3dep-ept",
@@ -3135,7 +3315,9 @@
    "keyRequired": false,
    "note": "One entry per survey project: the plug-in reads the project outline file and lists the projects that touch your area; read points through the project's ept.json.",
    "noteFr": "Une entrée par projet de relevé : le plug-in lit le fichier des contours et liste les projets qui touchent votre zone ; les points se lisent via l'ept.json du projet.",
-   "checked": "2026-12-20 resources.geojson answered (8.8 MB)"
+   "checked": "2026-12-20 resources.geojson answered (8.8 MB)",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "us-usgs-3dep-dem1m",
@@ -3171,7 +3353,9 @@
    "keyRequired": false,
    "note": "Tiles are 10 km squares in the UTM zone of the project.",
    "noteFr": "Dalles de 10 km en UTM (zone du projet).",
-   "checked": "2026-12-20 products answered for an Austin box"
+   "checked": "2026-12-20 products answered for an Austin box",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "us-usgs-3dep-dem13",
@@ -3206,7 +3390,9 @@
    "keyRequired": false,
    "note": "Tiles are named by their north-west corner (n31w098 covers 30-31 N, 98-97 W).",
    "noteFr": "Dalles nommées par leur coin nord-ouest (n31w098 couvre 30-31 N, 98-97 O).",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "us-naip",
@@ -3242,7 +3428,9 @@
    "keyRequired": false,
    "note": "Asset links need the free Planetary Computer signing step.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "us-ms-buildings",
@@ -3274,7 +3462,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "us-noaa-coastal-lidar",
@@ -3307,7 +3497,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 90
   },
   {
    "id": "us-wa-dnr-lidar",
@@ -3340,7 +3532,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "us-or-dogami-lidar",
@@ -3373,7 +3567,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "us-nc-lidar",
@@ -3406,7 +3602,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ca-nrcan-hrdem",
@@ -3443,7 +3641,9 @@
    "keyRequired": false,
    "note": "One item is a whole survey (large); the plug-in reads the COG window of your area.",
    "noteFr": "Un élément = un relevé entier (grand) ; le plug-in lit la fenêtre COG de votre zone.",
-   "checked": "2026-12-20 items answered (Ottawa box)"
+   "checked": "2026-12-20 items answered (Ottawa box)",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "ca-nrcan-cdem",
@@ -3475,7 +3675,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "ca-bc-lidarbc",
@@ -3508,7 +3710,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ca-on-geohub-lidar",
@@ -3541,7 +3745,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ca-qc-lidar",
@@ -3574,7 +3780,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ca-ms-buildings",
@@ -3606,7 +3814,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "mx-inegi-cem",
@@ -3638,7 +3848,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "mx-inegi-lidar",
@@ -3671,7 +3883,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 90
   },
   {
    "id": "br-inpe-topodata",
@@ -3703,7 +3917,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "ar-ign-mdear",
@@ -3735,7 +3951,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "cl-ciren-lidar",
@@ -3768,7 +3986,9 @@
    "keyRequired": false,
    "note": "Coverage is limited to selected regions; Copernicus GLO-30 is the national fallback.",
    "noteFr": "Couverture limitée à certaines régions ; Copernicus GLO-30 sert de repli national.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 90
   },
   {
    "id": "co-igac-mdt",
@@ -3800,7 +4020,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "pe-ign-mdt",
@@ -3832,7 +4054,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "au-ga-elvis",
@@ -3865,7 +4089,9 @@
    "keyRequired": false,
    "note": "Order by drawing the area; files arrive by e-mail link.",
    "noteFr": "Commandez en dessinant la zone ; les fichiers arrivent par lien e-mail.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "au-nsw-spatial",
@@ -3898,7 +4124,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "au-ms-buildings",
@@ -3930,7 +4158,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "nz-linz-elevation",
@@ -3967,7 +4197,9 @@
    "keyRequired": false,
    "note": "A static catalogue: the plug-in reads the collections that overlap your area and then their items.",
    "noteFr": "Catalogue statique : le plug-in lit les collections qui recouvrent votre zone puis leurs éléments.",
-   "checked": "2026-12-20 root catalogue, a collection and an item answered"
+   "checked": "2026-12-20 root catalogue, a collection and an item answered",
+   "model": "terrain",
+   "priority": 50
   },
   {
    "id": "nz-linz-imagery",
@@ -4003,7 +4235,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "nz-linz-buildings",
@@ -4035,7 +4269,9 @@
    "keyRequired": true,
    "note": "Free LINZ account.",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "jp-gsi-dem",
@@ -4071,7 +4307,9 @@
    "keyRequired": false,
    "note": "Elevation is encoded in the PNG colours (0.01 m steps).",
    "noteFr": "L'altitude est codée dans les couleurs du PNG (pas de 0,01 m).",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "jp-plateau",
@@ -4103,7 +4341,9 @@
    "keyRequired": false,
    "note": "About 200 cities, including Kyoto, Tokyo and Osaka.",
    "noteFr": "Environ 200 villes, dont Kyoto, Tokyo et Osaka.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "jp-shizuoka-pointcloud",
@@ -4135,7 +4375,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "kr-ngii",
@@ -4167,7 +4409,9 @@
    "keyRequired": true,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "tw-moi-dem",
@@ -4199,7 +4443,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "hk-landsd-dtm",
@@ -4232,7 +4478,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "sg-sla",
@@ -4265,7 +4513,9 @@
    "keyRequired": false,
    "note": "",
    "noteFr": "",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   },
   {
    "id": "za-ngi",
@@ -4297,7 +4547,9 @@
    "keyRequired": false,
    "note": "Free products are coarse; use Copernicus GLO-30 for 30 m.",
    "noteFr": "Les produits gratuits sont grossiers ; utilisez Copernicus GLO-30 pour 30 m.",
-   "checked": ""
+   "checked": "",
+   "model": "",
+   "priority": 50
   }
  ]
 }

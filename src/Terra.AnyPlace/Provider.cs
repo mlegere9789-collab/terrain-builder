@@ -89,6 +89,12 @@ public sealed class Provider
 	/// <summary>True when an account, token or key is needed.</summary>
 	public bool KeyRequired { get; set; }
 
+	/// <summary>"terrain" (bare earth), "surface" (includes trees and buildings) or "" (not applicable / mixed). Terrain models are listed first.</summary>
+	public string Model { get; set; } = "";
+
+	/// <summary>Order among providers that are otherwise equal (lower first). World-wide sources: Copernicus GLO-30 20, SRTM 40, others 50-80.</summary>
+	public int Priority { get; set; } = 50;
+
 	public string Note { get; set; } = "";
 
 	public string NoteFr { get; set; } = "";
