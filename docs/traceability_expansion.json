@@ -2684,6 +2684,610 @@
     "Terra.Tests.Plants.TraceabilityGateTests.Every_plants_row_names_real_tests",
     "Terra.Tests.Plants.TraceabilityGateTests.Every_command_and_every_message_code_is_covered"
    ]
+  },
+  {
+   "id": "FM3-01",
+   "module": "M3 Env",
+   "feature": "Place of the site from the Earth anchor, a Terrain Builder model, typed coordinates (any notation, via the place module) or a place name; typed elevation wins; invalid places refused with E1053",
+   "tests": [
+    "Terra.Tests.Env.EnvPlaceTests.IsValid_AcceptsEveryPlaceOnEarthAndNothingElse",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ManualUsesTheTypedCoordinates",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ManualRefusesInvalidCoordinatesWithE1053",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_AutoUsesTheEarthAnchorAndItsElevation",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_AModelStampGivesThePlaceFromItsCoordinateSystem",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_AModelStampSouthOfTheEquatorGivesSouthernLatitude",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ABrokenStampFallsThroughToTheError",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ByNameTakesCoordinatesInAnyUsualNotation_ThroughThePlaceModule",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ByNameFindsKnownPlacesOfTheBuiltInListWithoutTheNetwork",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ByNameNotInTheListNeedsTheOnlineSearch",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ATypedElevationWinsOverTheAnchorsAndTheModels"
+   ]
+  },
+  {
+   "id": "FM3-02",
+   "module": "M3 Env",
+   "feature": "Coordinates are rounded before they are sent (0 to 4 decimals, no negative zero); file-name-safe slug of any place name",
+   "tests": [
+    "Terra.Tests.Env.EnvPlaceTests.Rounded_ReducesWhatIsSent_AndNeverShowsNegativeZero",
+    "Terra.Tests.Env.EnvPlaceTests.Rounded_KeepsTheNameAndRoundsTheElevationToMetres",
+    "Terra.Tests.Env.EnvPlaceTests.PrecisionKm_FollowsTheDecimals",
+    "Terra.Tests.Env.EnvPlaceTests.Describe_UsesHemisphereLettersAndNoCountry",
+    "Terra.Tests.Env.EnvPlaceTests.Slug_IsAlwaysASafeFileName",
+    "Terra.Tests.Env.EnvPlaceTests.Slug_IsCutAtFortyCharacters",
+    "Terra.Tests.Env.EnvPlaceTests.FromFix_TakesTheNameAndTheCountryFromThePlaceModule",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_AnAnchorOutsideTheEarthIsRefused",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_AnAnchorWithoutElevationLeavesTheElevationOpen",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_AutoWithNothingKnownSaysSo",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_ByNameEmptyIsRefused",
+    "Terra.Tests.Env.EnvPlaceTests.Resolve_TheNameOfTheDocumentNamesTheSite"
+   ]
+  },
+  {
+   "id": "FM3-03",
+   "module": "M3 Env",
+   "feature": "Message codes 1050 to 1059: exactly ten, English and French with the same placeholders, translated topic names, no other module uses them, no country in the texts",
+   "tests": [
+    "Terra.Tests.Env.EnvMessagesTests.TheModuleOwnsExactlyTheCodes1050To1059",
+    "Terra.Tests.Env.EnvMessagesTests.SeverityFollowsTheLetter",
+    "Terra.Tests.Env.EnvMessagesTests.NoOtherModuleUsesTheseCodes",
+    "Terra.Tests.Env.EnvMessagesTests.EveryCodeHasEnglishAndFrenchWithTheSamePlaceholders",
+    "Terra.Tests.Env.EnvMessagesTests.TheFactoriesFillEveryPlaceholder",
+    "Terra.Tests.Env.EnvMessagesTests.FormatGivesTheFrenchTextWithoutTouchingTheGlobalLanguage",
+    "Terra.Tests.Env.EnvMessagesTests.FormatEqualsTheGlobalLocalisationForBothLanguages",
+    "Terra.Tests.Env.EnvMessagesTests.TheTopicNamesOfTheOfflineAndStaleMessagesAreTranslated",
+    "Terra.Tests.Env.EnvMessagesTests.MessagesNameNoCountryAndNoDefaultPlace"
+   ]
+  },
+  {
+   "id": "FM3-04",
+   "module": "M3 Env",
+   "feature": "Provider registry: every service has licence, credit, terms, host, interval and size limit; addresses are owned by exact host and path over https only; other modules can register providers",
+   "tests": [
+    "Terra.Tests.Env.EnvProvidersTests.TheBuiltInProvidersHaveEverythingTheConsentTextAndTheCreditsNeed",
+    "Terra.Tests.Env.EnvProvidersTests.ProviderIdsAreUniqueAndEveryTopicHasOne",
+    "Terra.Tests.Env.EnvProvidersTests.NothingInTheRegistryNamesACountry",
+    "Terra.Tests.Env.EnvProvidersTests.Owner_FindsTheProviderOfARegisteredAddress",
+    "Terra.Tests.Env.EnvProvidersTests.Owner_RefusesEverythingElse",
+    "Terra.Tests.Env.EnvProvidersTests.Owner_RefusesNullAndRelativeAddresses",
+    "Terra.Tests.Env.EnvProvidersTests.Register_AddsAProviderOfAnotherModuleAndUnregisterRemovesIt",
+    "Terra.Tests.Env.EnvProvidersTests.Register_RefusesBadRecords",
+    "Terra.Tests.Env.EnvProvidersTests.Register_RefusesNull"
+   ]
+  },
+  {
+   "id": "FM3-05",
+   "module": "M3 Env",
+   "feature": "The statement about network use and the credits are generated from the provider registry (hosts, licences, terms, what is sent, how coarse), in English and French",
+   "tests": [
+    "Terra.Tests.Env.EnvProvidersTests.TheConsentTextNamesEveryServiceItWouldContact_GeneratedFromTheRegistry",
+    "Terra.Tests.Env.EnvProvidersTests.TheConsentTextMentionsOnlyTheHostsOfTheChosenTopics",
+    "Terra.Tests.Env.EnvProvidersTests.WithNoTopicTheTextSaysNothingNeedsTheInternet",
+    "Terra.Tests.Env.EnvProvidersTests.TheConsentTextStatesHowCoarseTheSentCoordinatesAre",
+    "Terra.Tests.Env.EnvProvidersTests.ThePlaceSearchIsSaidToSendTheTypedNameNotCoordinates",
+    "Terra.Tests.Env.EnvProvidersTests.TheUseNotesOfTheProvidersAreShown",
+    "Terra.Tests.Env.EnvProvidersTests.CreditsComeFromTheProvidersThatWereUsedOnly_SortedAndWithoutDuplicates"
+   ]
+  },
+  {
+   "id": "FM3-06",
+   "module": "M3 Env",
+   "feature": "Consent gate: no permission means no network (default off), offline mode wins over consent, the transport is never reached, the message names service and host",
+   "tests": [
+    "Terra.Tests.Env.EnvClientTests.TheGateDecidesFromConsentOfflineModeAndTheSavedCopy",
+    "Terra.Tests.Env.EnvClientTests.WithoutConsentTheTransportIsNeverReached_EvenForEveryProvider",
+    "Terra.Tests.Env.EnvClientTests.InOfflineModeTheTransportIsNeverReached_EvenWithConsent",
+    "Terra.Tests.Env.EnvClientTests.TheNoConsentMessageNamesTheServiceAndItsHost_AndTheOfflineMessageNamesTheTopic",
+    "Terra.Tests.Env.EnvClientTests.ACancelledRequestSendsNothing"
+   ]
+  },
+  {
+   "id": "FM3-07",
+   "module": "M3 Env",
+   "feature": "Consent gate: only registered https addresses go out; redirects are not followed; the client name is generic; the log lists what was sent",
+   "tests": [
+    "Terra.Tests.Env.EnvClientTests.AnAddressThatNoProviderOwnsIsRefusedBeforeAnythingIsSent",
+    "Terra.Tests.Env.EnvClientTests.AVeryLongAddressIsRefused",
+    "Terra.Tests.Env.EnvClientTests.ARedirectIsNotFollowed",
+    "Terra.Tests.Env.EnvClientTests.TheClientNameIsGenericAndCarriesNothingOfThePerson",
+    "Terra.Tests.Env.EnvClientTests.TheLogRecordsWhatWasSentAndWhatWasNot"
+   ]
+  },
+  {
+   "id": "FM3-08",
+   "module": "M3 Env",
+   "feature": "Saved copies in the gate: fresh for the hours of the provider, refresh, copies reused offline and across sessions, old copies used with warning W1056, failures with E1054 or the old copy",
+   "tests": [
+    "Terra.Tests.Env.EnvClientTests.ACopyIsFreshForTheHoursOfTheProvider",
+    "Terra.Tests.Env.EnvClientTests.TheCallerCanChooseHowLongACopyIsFresh",
+    "Terra.Tests.Env.EnvClientTests.ACopyFromTheFutureIsNotTrusted",
+    "Terra.Tests.Env.EnvClientTests.RefreshAsksAgainEvenWhenTheCopyIsFresh_ButOnlyWithConsent",
+    "Terra.Tests.Env.EnvClientTests.AnAnswerIsSavedWithItsDate_AndTheSecondAskIsAnsweredFromTheCopy",
+    "Terra.Tests.Env.EnvClientTests.ACopyServesAnotherClientAndAnotherSession",
+    "Terra.Tests.Env.EnvClientTests.ANetworkFailureWithoutACopyIsE1054",
+    "Terra.Tests.Env.EnvClientTests.ANetworkFailureWithAnOldCopyGivesTheCopyAndAWarning_NeverAnError",
+    "Terra.Tests.Env.EnvClientTests.AClientErrorIsNotRetriedAndCarriesTheReasonOfTheService",
+    "Terra.Tests.Env.EnvClientTests.TooManyRequestsAndServerErrorsAreRetriedOnceAfterAPause",
+    "Terra.Tests.Env.EnvClientTests.AServerThatKeepsFailingGivesUpAfterTheRetries",
+    "Terra.Tests.Env.EnvClientTests.AnEmptyAnswerIsAFailure"
+   ]
+  },
+  {
+   "id": "FM3-09",
+   "module": "M3 Env",
+   "feature": "Answers are read before they are saved: an unreadable answer is not cached, an unreadable copy is deleted, the old readable copy is the fallback; politeness: spacing per host, soil service 12 s",
+   "tests": [
+    "Terra.Tests.Env.EnvClientTests.AnAnswerThatCannotBeReadIsNotSaved",
+    "Terra.Tests.Env.EnvClientTests.ACopyThatCannotBeReadIsDeletedAndTheServiceIsAsked",
+    "Terra.Tests.Env.EnvClientTests.WhenTheNewAnswerCannotBeReadTheOldReadableCopyIsUsed",
+    "Terra.Tests.Env.EnvClientTests.AcceptIsCalledOnTheBodyThatIsReturned",
+    "Terra.Tests.Env.EnvClientTests.TwoRequestsToTheSameHostAreSpacedByTheProvidersInterval",
+    "Terra.Tests.Env.EnvClientTests.RequestsToOtherHostsAreNotDelayed_AndTheSoilServiceHasItsLongerInterval",
+    "Terra.Tests.Env.EnvClientTests.ReasonReadsTheErrorBodiesOfTheServices",
+    "Terra.Tests.Env.EnvClientTests.TheLimitedStreamStopsAnAnswerThatGrowsPastTheLimit"
+   ]
+  },
+  {
+   "id": "FM3-10",
+   "module": "M3 Env",
+   "feature": "Offline mode: the default of every setting keeps the network closed; permission and offline mode ordering",
+   "tests": [
+    "Terra.Tests.Env.EnvProvidersTests.TheDefaultSettingsNeverAllowTheNetwork",
+    "Terra.Tests.Env.EnvProvidersTests.OfflineModeBeatsConsent"
+   ]
+  },
+  {
+   "id": "FM3-11",
+   "module": "M3 Env",
+   "feature": "On-disk cache (the saved answers that TerrainEnvCache shows, opens and clears): atomic write, sorted-parameter SHA-256 keys, corrupt or foreign files ignored, oldest-first pruning, clear, list, default folder in the user profile",
+   "tests": [
+    "Terra.Tests.Env.EnvCacheTests.PutThenGetGivesTheSameEntry",
+    "Terra.Tests.Env.EnvCacheTests.TheOrderOfTheParametersDoesNotChangeTheKey",
+    "Terra.Tests.Env.EnvCacheTests.ADifferentRequestIsAMiss",
+    "Terra.Tests.Env.EnvCacheTests.ACorruptFileIsIgnoredAndRemoved",
+    "Terra.Tests.Env.EnvCacheTests.AFileThatBelongsToAnotherRequestIsRefused",
+    "Terra.Tests.Env.EnvCacheTests.AnEntryOfAnotherFormatOrWithBadFieldsIsAMiss",
+    "Terra.Tests.Env.EnvCacheTests.PutReplacesAndLeavesNoTemporaryFile",
+    "Terra.Tests.Env.EnvCacheTests.PruneRemovesTheOldestFirstUntilTheLimitFits",
+    "Terra.Tests.Env.EnvCacheTests.ClearRemovesEverythingAndTheEmptyFolders",
+    "Terra.Tests.Env.EnvCacheTests.ListGivesTheEntriesOldestFirst",
+    "Terra.Tests.Env.EnvCacheTests.AFolderThatDoesNotExistYetIsEmptyNotAnError",
+    "Terra.Tests.Env.EnvCacheTests.TheDefaultFolderIsInTheUserProfileNotInTheDocument",
+    "Terra.Tests.Env.EnvCacheTests.TheStampIsTheInvariantUtcForm",
+    "Terra.Tests.Env.EnvCacheTests.Remove_DeletesOneEntry"
+   ]
+  },
+  {
+   "id": "FM3-12",
+   "module": "M3 Env",
+   "feature": "Service addresses: coordinates, units, forecast days, history window stable all year, elevation for downscaling, soil properties and depths, earthquake radius and no end date; culture independent; every address owned by the registry",
+   "tests": [
+    "Terra.Tests.Env.EnvApisTests.TheForecastAddressHasTheCoordinatesTheUnitsAndTheTimeZoneSetting",
+    "Terra.Tests.Env.EnvApisTests.TheForecastDaysAreLimitedToWhatTheServiceAllows",
+    "Terra.Tests.Env.EnvApisTests.AGivenElevationIsPassedSoThatTheValuesFitThatHeight",
+    "Terra.Tests.Env.EnvApisTests.CoordinatesAreWrittenWithThePointAndNoNegativeZero",
+    "Terra.Tests.Env.EnvApisTests.TheAddressesDoNotDependOnTheCultureOfTheComputer",
+    "Terra.Tests.Env.EnvApisTests.TheHistoryIsWholeYearsEndingWithTheLastCompleteOne",
+    "Terra.Tests.Env.EnvApisTests.TheHistoryAddressIsTheSameAllYearSoOneSavedCopyServesAllYear",
+    "Terra.Tests.Env.EnvApisTests.TheHistoryAsksForTheSevenSeriesTheAnalysisNeeds",
+    "Terra.Tests.Env.EnvApisTests.TheElevationAddressIsShort",
+    "Terra.Tests.Env.EnvApisTests.TheSoilAddressAsksForTheEightPropertiesAndThreeDepthsAsTheMean",
+    "Terra.Tests.Env.EnvApisTests.TheEarthquakeAddressLimitsTheRadiusAndHasNoEndDate",
+    "Terra.Tests.Env.EnvApisTests.EveryAddressBelongsToAProviderOfTheRegistry"
+   ]
+  },
+  {
+   "id": "FM3-13",
+   "module": "M3 Env",
+   "feature": "Readers of the documented answer shapes (forecast, archive, elevation, soil with d_factor scaling, earthquakes): values, nulls as NaN, bad answers refused with E1052",
+   "tests": [
+    "Terra.Tests.Env.EnvApisTests.TheForecastIsRead",
+    "Terra.Tests.Env.EnvApisTests.AMissingValueOfTheForecastIsNaN_NotZero",
+    "Terra.Tests.Env.EnvApisTests.ABadForecastIsE1052",
+    "Terra.Tests.Env.EnvApisTests.TheReasonOfAServiceErrorIsInTheMessage",
+    "Terra.Tests.Env.EnvApisTests.TheArchiveIsReadWithEverySeries",
+    "Terra.Tests.Env.EnvApisTests.NullsInTheArchiveBecomeNaN",
+    "Terra.Tests.Env.EnvApisTests.AnArchiveTooShortForAClimateIsRefused",
+    "Terra.Tests.Env.EnvApisTests.ABadArchiveIsE1052",
+    "Terra.Tests.Env.EnvApisTests.TheElevationIsRead",
+    "Terra.Tests.Env.EnvApisTests.ABadElevationIsE1052",
+    "Terra.Tests.Env.EnvApisTests.TheSoilIsReadAndTheServiceScalingFactorIsApplied",
+    "Terra.Tests.Env.EnvApisTests.TheSoilMeanIsWeightedByThicknessOfTheLayers",
+    "Terra.Tests.Env.EnvApisTests.ASoilMapWithNoValuesIsEmpty",
+    "Terra.Tests.Env.EnvApisTests.ABadSoilAnswerIsE1052",
+    "Terra.Tests.Env.EnvApisTests.TheEarthquakesAreRead_AndNonEarthquakesLeftOut",
+    "Terra.Tests.Env.EnvApisTests.AnEmptyCatalogueIsNotAnError",
+    "Terra.Tests.Env.EnvApisTests.ABadCatalogueIsE1052",
+    "Terra.Tests.Env.EnvApisTests.EventsWithMissingFieldsAreSkipped"
+   ]
+  },
+  {
+   "id": "FM3-14",
+   "module": "M3 Env",
+   "feature": "Real transport code through an in-process HTTP handler: status and body, size limit, time-out, cancel, redirects not followed, https only, generic headers",
+   "tests": [
+    "Terra.Tests.Env.EnvTransportTests.ItReadsStatusAndBody_WithAccentsIntact",
+    "Terra.Tests.Env.EnvTransportTests.ItSendsTheGivenGenericClientNameAndJsonAcceptHeaderAndNothingElse",
+    "Terra.Tests.Env.EnvTransportTests.AnErrorStatusIsNotAnException_TheClientDecides",
+    "Terra.Tests.Env.EnvTransportTests.ARedirectIsReportedNotFollowed",
+    "Terra.Tests.Env.EnvTransportTests.TheRealClientIsBuiltWithoutAutomaticRedirects",
+    "Terra.Tests.Env.EnvTransportTests.AnAnswerLargerThanTheLimitIsRefusedWhileItIsRead_AndAnAnswerWithinItIsKept",
+    "Terra.Tests.Env.EnvTransportTests.AnAnswerWithNoLengthIsLimitedToo",
+    "Terra.Tests.Env.EnvTransportTests.AnAnswerThatNeverComesTimesOutWithAClearSentence",
+    "Terra.Tests.Env.EnvTransportTests.ACancelledRequestEndsAsCancelled_NotAsATimeout",
+    "Terra.Tests.Env.EnvTransportTests.AFailedConnectionIsATransportFailureWithTheReasonOfTheSystem",
+    "Terra.Tests.Env.EnvTransportTests.TheSharedHttpLayerRefusesAnAddressThatIsNotHttps",
+    "Terra.Tests.Env.EnvTransportTests.ThroughTheGateTheRealTransportFlowsFromRegistryToCacheToReport",
+    "Terra.Tests.Env.EnvTransportTests.ADefaultTransportNeverTouchesTheNetworkUntilTheGateAllowsIt"
+   ]
+  },
+  {
+   "id": "FM3-15",
+   "module": "M3 Env",
+   "feature": "Climate normals for any place: 15 labelled places on all continents, both hemispheres and both sides of the antimeridian; monthly curves, annual rain, wind rose, hardiness zone, Koppen class built into each fixture",
+   "tests": [
+    "Terra.Tests.Env.EnvClimateTests.TheKoppenClassIsTheOneTheFixtureWasBuiltFor",
+    "Terra.Tests.Env.EnvClimateTests.TheMonthlyMeanTemperatureFollowsTheAnalyticCurve",
+    "Terra.Tests.Env.EnvClimateTests.TheAnnualRainIsTheFixturesAnnualRain",
+    "Terra.Tests.Env.EnvClimateTests.TheWarmestMonthIsInSummerOfTheHemisphereOfThePlace",
+    "Terra.Tests.Env.EnvClimateTests.TheWindRoseSumsToOneAndPointsWhereTheFixtureBlowsFrom",
+    "Terra.Tests.Env.EnvClimateTests.TheHardinessZoneMatchesTheYearlyMinimum",
+    "Terra.Tests.Env.EnvClimateTests.EveryDerivedNumberIsFiniteAndSensible",
+    "Terra.Tests.Env.EnvClimateTests.TheSeasonsFlipInTheSouthernHemisphere"
+   ]
+  },
+  {
+   "id": "FM3-16",
+   "module": "M3 Env",
+   "feature": "Climate figures checked by brute force on the daily series: degree days (any base), frost, hot, growing and heavy-rain days, extremes with dates, solar energy; gaps, short and empty series",
+   "tests": [
+    "Terra.Tests.Env.EnvClimateTests.DegreeDaysAndCountsEqualABruteForceOnTheDailySeries",
+    "Terra.Tests.Env.EnvClimateTests.TheBaseTemperatureMovesHeatingAndCoolingAgainstEachOther",
+    "Terra.Tests.Env.EnvClimateTests.TheExtremesCarryTheirDates",
+    "Terra.Tests.Env.EnvClimateTests.SolarEnergyIsMegajoulesConvertedToKilowattHours",
+    "Terra.Tests.Env.EnvClimateTests.AMonthWithTooFewDaysIsLeftOut_AndWithItTheClimateZone",
+    "Terra.Tests.Env.EnvClimateTests.ScatteredGapsUnderTenPercentStillCount",
+    "Terra.Tests.Env.EnvClimateTests.AYearWithTooManyGapsIsNotCountedInTheYearlyFigures",
+    "Terra.Tests.Env.EnvClimateTests.AnEmptySeriesGivesAnEmptyResult",
+    "Terra.Tests.Env.EnvClimateTests.ASingleYearWorks"
+   ]
+  },
+  {
+   "id": "FM3-17",
+   "module": "M3 Env",
+   "feature": "USDA hardiness zones at every band boundary, monotonic; wind sectors of sixteen",
+   "tests": [
+    "Terra.Tests.Env.EnvClimateTests.TheHardinessZonesAreTheUsdaBandsOfFiveDegreesFahrenheit",
+    "Terra.Tests.Env.EnvClimateTests.TheHardinessBoundariesAreMonotonic",
+    "Terra.Tests.Env.EnvClimateTests.TheSectorOfADirectionIsOfSixteen",
+    "Terra.Tests.Env.EnvClimateTests.TheSectorNamesAreSixteenAndStartAtNorth"
+   ]
+  },
+  {
+   "id": "FM3-18",
+   "module": "M3 Env",
+   "feature": "Soil: every point of the USDA texture triangle has exactly one of twelve classes, centres of the classes, soil reaction classes, carbon, drainage and hydrologic group, summary of fixtures, empty and inconsistent soils",
+   "tests": [
+    "Terra.Tests.Env.EnvSoilTests.EveryPointOfTheTextureTriangleHasExactlyOneOfTheTwelveClasses",
+    "Terra.Tests.Env.EnvSoilTests.TheClassIsTheOneOfTheUsdaTriangleAtItsCentre",
+    "Terra.Tests.Env.EnvSoilTests.TheSizesAreScaledToAddToOneHundred",
+    "Terra.Tests.Env.EnvSoilTests.MissingOrImpossibleSizesGiveNoClass",
+    "Terra.Tests.Env.EnvSoilTests.TheAcidityClassesAreThoseOfTheUsdaSoilReactionTable",
+    "Terra.Tests.Env.EnvSoilTests.TheOrganicCarbonClasses",
+    "Terra.Tests.Env.EnvSoilTests.EveryTextureHasADrainageClassAndAHydrologicGroup",
+    "Terra.Tests.Env.EnvSoilTests.DrainageGetsSlowerAsTheSoilGetsFiner",
+    "Terra.Tests.Env.EnvSoilTests.TheSummaryOfAFixtureGivesBackWhatWasPutInIt",
+    "Terra.Tests.Env.EnvSoilTests.ASoilMapThatIsEmptyHereGivesAnEmptySummary",
+    "Terra.Tests.Env.EnvSoilTests.SizesThatDoNotAddUpAreFlagged"
+   ]
+  },
+  {
+   "id": "FM3-19",
+   "module": "M3 Env",
+   "feature": "Hazards: great-circle distance incl. across the antimeridian, earthquake summary and levels at every threshold, heat, cold, rain, wind, drought and low-site levels, not-assessed when data is missing",
+   "tests": [
+    "Terra.Tests.Env.EnvHazardsTests.TheDistanceIsTheGreatCircleOnTheMeanEarth",
+    "Terra.Tests.Env.EnvHazardsTests.TheDistanceCrossesTheAntimeridianTheShortWay",
+    "Terra.Tests.Env.EnvHazardsTests.TheSummaryKeepsOnlyEventsInsideTheRadiusAndAboveTheMagnitude",
+    "Terra.Tests.Env.EnvHazardsTests.ThePickOfTheStrongestAndTheNearestIsDeterministicOnTies",
+    "Terra.Tests.Env.EnvHazardsTests.NoEventsMeansNoMaximum",
+    "Terra.Tests.Env.EnvHazardsTests.TheSeismicLevelFollowsCountAndMagnitude",
+    "Terra.Tests.Env.EnvHazardsTests.TheHeatLevel",
+    "Terra.Tests.Env.EnvHazardsTests.TheColdLevel",
+    "Terra.Tests.Env.EnvHazardsTests.TheRainLevel",
+    "Terra.Tests.Env.EnvHazardsTests.TheWindLevel",
+    "Terra.Tests.Env.EnvHazardsTests.TheDroughtLevel",
+    "Terra.Tests.Env.EnvHazardsTests.ALowSiteIsWorthCheckingButNeverMoreThanModerate",
+    "Terra.Tests.Env.EnvHazardsTests.WithNoDataEveryHazardIsListedAsNotAssessed_ExceptTheOnesTheElevationAnswers",
+    "Terra.Tests.Env.EnvHazardsTests.WithClimateAndQuakesEverythingIsAssessedAndCarriesItsFigures",
+    "Terra.Tests.Env.EnvHazardsTests.ADesertIsDryAndAColdSiteHasFrost"
+   ]
+  },
+  {
+   "id": "FM3-20",
+   "module": "M3 Env",
+   "feature": "Time zone of any place: order of trust (settings, weather service, search, document, nearest place, longitude), offset and saving time by hemisphere, warnings near borders and at sea; right zone for every place of the matrix",
+   "tests": [
+    "Terra.Tests.Env.EnvSiteTests.TheNearestPlaceGivesTheRightZoneForEveryPlaceOfTheMatrix",
+    "Terra.Tests.Env.EnvSiteTests.TheSettingsBeatTheServiceTheSearchTheDocumentAndTheNearestPlace",
+    "Terra.Tests.Env.EnvSiteTests.TheOrderOfTrustIsSettingsServiceSearchDocumentNearest",
+    "Terra.Tests.Env.EnvSiteTests.AFixedOffsetCanBeNamed",
+    "Terra.Tests.Env.EnvSiteTests.TheOffsetAndTheSavingTimeFollowTheSeasonOfTheHemisphere",
+    "Terra.Tests.Env.EnvSiteTests.OffsetTextHasSignAndMinutes",
+    "Terra.Tests.Env.EnvSiteTests.OpenSeaFarFromAnyKnownPlaceGetsTheLongitudeZoneAndAWarning",
+    "Terra.Tests.Env.EnvSiteTests.ANamedZoneNeverWarns",
+    "Terra.Tests.Env.EnvSiteTests.NearAZoneBorderTheNearestPlaceIsNotTrusted"
+   ]
+  },
+  {
+   "id": "FM3-21",
+   "module": "M3 Env",
+   "feature": "Sun context offline: day length through the year, solstices, polar day and night, the antimeridian and the poles",
+   "tests": [
+    "Terra.Tests.Env.EnvSiteTests.AtTheEquatorEveryDayIsAboutTwelveHours",
+    "Terra.Tests.Env.EnvSiteTests.BernHasAboutSixteenHoursAtMidsummerAndEightAtMidwinter",
+    "Terra.Tests.Env.EnvSiteTests.InTheSouthTheLongestDayIsInDecember",
+    "Terra.Tests.Env.EnvSiteTests.InsideTheArcticCircleThereIsPolarDayAndPolarNight",
+    "Terra.Tests.Env.EnvSiteTests.TodayInTheArcticWinterIsPolarNight",
+    "Terra.Tests.Env.EnvSiteTests.TodayInTheAntarcticSummerIsPolarDay",
+    "Terra.Tests.Env.EnvSiteTests.AnOrdinaryDayHasSunriseBeforeSunsetAsClockTimes",
+    "Terra.Tests.Env.EnvSiteTests.TheSunWorksAtTheAntimeridianAndAtThePoles",
+    "Terra.Tests.Env.EnvSiteTests.EveryPlaceOfTheMatrixHasADayLengthBetweenZeroAndTwentyFour"
+   ]
+  },
+  {
+   "id": "FM3-22",
+   "module": "M3 Env",
+   "feature": "Whole run for every place of the matrix against the fixture network: complete report, zone from the weather service online and from the nearest place offline",
+   "tests": [
+    "Terra.Tests.Env.EnvServiceTests.EveryPlaceOfTheMatrixGivesACompleteReport",
+    "Terra.Tests.Env.EnvServiceTests.TheZoneOfTheWeatherServiceIsUsedWhenOnline_TheNearestPlaceWhenOffline",
+    "Terra.Tests.Env.EnvServiceTests.TheStepsAreReportedInOrderAndEndWithDone",
+    "Terra.Tests.Env.EnvServiceTests.ACancelledRunStopsBeforeTheNextRequest",
+    "Terra.Tests.Env.EnvServiceTests.TheSettingsChooseWhichPartsAreAskedFor",
+    "Terra.Tests.Env.EnvServiceTests.NothingAskedForMeansNoNetworkAndNoFailure"
+   ]
+  },
+  {
+   "id": "FM3-23",
+   "module": "M3 Env",
+   "feature": "Offline mode with a clear message: no permission and no copy sends nothing and the report says why; offline with permission sends nothing; an online report can be remade offline with identical bytes; old copies with a warning",
+   "tests": [
+    "Terra.Tests.Env.EnvServiceTests.WithoutConsentAndWithoutSavedCopiesNothingGoesOnTheNetworkAndTheReportSaysWhy",
+    "Terra.Tests.Env.EnvServiceTests.OfflineModeWithConsentStillSendsNothing_AndSaysE1051",
+    "Terra.Tests.Env.EnvServiceTests.AfterOneOnlineRunTheSameReportWorksOfflineWithTheSameBytes",
+    "Terra.Tests.Env.EnvServiceTests.OldSavedCopiesAreUsedWithAWarningWhenTheServicesCannotBeReached",
+    "Terra.Tests.Env.EnvServiceTests.RefreshAsksTheServicesAgain",
+    "Terra.Tests.Env.EnvServiceTests.TheSavedCopiesAreTrimmedToTheSizeLimit"
+   ]
+  },
+  {
+   "id": "FM3-24",
+   "module": "M3 Env",
+   "feature": "Partial failure: one failing or unreadable service leaves the other parts complete; privacy: only rounded coordinates and nothing of the person or the file is sent; the network section lists the addresses",
+   "tests": [
+    "Terra.Tests.Env.EnvServiceTests.WhenOneServiceFailsTheOtherPartsAreStillComplete",
+    "Terra.Tests.Env.EnvServiceTests.ABadAnswerOfOneServiceIsE1052AndTheOthersStillWork",
+    "Terra.Tests.Env.EnvServiceTests.AGivenElevationIsUsedAndNotAskedFor_AndItReachesTheWeatherRequests",
+    "Terra.Tests.Env.EnvServiceTests.OnlyTheRoundedCoordinatesAreEverSent",
+    "Terra.Tests.Env.EnvServiceTests.NothingAboutThePersonOrTheFileEverAppearsInARequest",
+    "Terra.Tests.Env.EnvServiceTests.TheNetworkSectionListsExactlyTheAddressesThatWereSent"
+   ]
+  },
+  {
+   "id": "FM3-25",
+   "module": "M3 Env",
+   "feature": "Place by name through the place module: known places need no network, unknown names go through the same gate and are saved for offline, refused with E1050 without permission; anchor and document name",
+   "tests": [
+    "Terra.Tests.Env.EnvServiceTests.ANameOfTheBuiltInListNeedsNoNetwork",
+    "Terra.Tests.Env.EnvServiceTests.AnUnknownNameIsLookedUpOnlineThroughTheSameGate_AndSavedForOffline",
+    "Terra.Tests.Env.EnvServiceTests.AnUnknownNameWithoutConsentIsRefusedWithAClearMessageAndNothingIsSent",
+    "Terra.Tests.Env.EnvServiceTests.ANoPlaceAtAllIsE1053",
+    "Terra.Tests.Env.EnvServiceTests.TheEarthAnchorOfTheDocumentIsTheDefaultPlace",
+    "Terra.Tests.Env.EnvServiceTests.TheNameOfTheDocumentNamesTheSiteWhenThePlaceHasNoName",
+    "Terra.Tests.Env.EnvServiceTests.TheClientIsTheRealOneWhenNoTransportIsGiven_ButNeverUsedWithoutConsent"
+   ]
+  },
+  {
+   "id": "FM3-26",
+   "module": "M3 Env",
+   "feature": "Report files: names by place, formats, folder created, no files without a folder",
+   "tests": [
+    "Terra.Tests.Env.EnvServiceTests.TheFilesAreWrittenUnderTheNameOfThePlace",
+    "Terra.Tests.Env.EnvServiceTests.TheFormatChoosesTheFiles",
+    "Terra.Tests.Env.EnvServiceTests.NoOutputFolderMeansNoFiles"
+   ]
+  },
+  {
+   "id": "FM3-27",
+   "module": "M3 Env",
+   "feature": "Report in English and French for every place: complete sections, no placeholders, no NaN; well-formed self-contained HTML with working anchors; escaping",
+   "tests": [
+    "Terra.Tests.Env.EnvReportTests.TheEnglishReportOfEveryPlaceIsComplete",
+    "Terra.Tests.Env.EnvReportTests.TheFrenchReportOfEveryPlaceIsCompleteAndFrench",
+    "Terra.Tests.Env.EnvReportTests.TheHtmlOfEveryPlaceIsWellFormedAndSelfContained",
+    "Terra.Tests.Env.EnvReportTests.TheFrenchHtmlDeclaresFrench",
+    "Terra.Tests.Env.EnvReportTests.TheTextOfTheHtmlEscapesWhatItMust",
+    "Terra.Tests.Env.EnvReportTests.TablesOfWordsAreLeftAlignedInTextAndHtml_TablesOfNumbersAreNot"
+   ]
+  },
+  {
+   "id": "FM3-28",
+   "module": "M3 Env",
+   "feature": "Reports are deterministic and independent of the interface language and the computer culture; decimal comma in French, point in English; units imperial or metric",
+   "tests": [
+    "Terra.Tests.Env.EnvReportTests.TheSameDataGivesTheSameBytesEveryTime",
+    "Terra.Tests.Env.EnvReportTests.TheReportDoesNotDependOnTheInterfaceLanguageOrTheComputerCulture",
+    "Terra.Tests.Env.EnvReportTests.TheFrenchReportUsesTheDecimalCommaAndTheEnglishOneThePoint",
+    "Terra.Tests.Env.EnvReportTests.ImperialUnitsAreConvertedInTheReportButNotInTheData",
+    "Terra.Tests.Env.EnvReportTests.FahrenheitIsExact",
+    "Terra.Tests.Env.EnvReportTests.InchesAreExact",
+    "Terra.Tests.Env.EnvReportTests.SpeedsAndLengthsConvert",
+    "Terra.Tests.Env.EnvReportTests.TheFormatterNeverPrintsNegativeZero"
+   ]
+  },
+  {
+   "id": "FM3-29",
+   "module": "M3 Env",
+   "feature": "Credits and licences come from the provenance of the providers whose data is in the report; use notes; no credit for parts not loaded",
+   "tests": [
+    "Terra.Tests.Env.EnvReportTests.TheCreditsComeFromTheProvidersWhoseDataIsInTheReport",
+    "Terra.Tests.Env.EnvReportTests.APartThatWasNotLoadedHasNoCredit",
+    "Terra.Tests.Env.EnvReportTests.TheCreditsAreTheSameInBothLanguagesBecauseTheyAreTheProvidersOwnWords",
+    "Terra.Tests.Env.EnvReportTests.TheLicencesAndUseNotesOfTheServicesAreInTheSourcesSection"
+   ]
+  },
+  {
+   "id": "FM3-30",
+   "module": "M3 Env",
+   "feature": "Report content: desert, polar, southern and equatorial sites, sun times, forecast and monthly tables, hazards with the disclaimer, honest not-assessed text",
+   "tests": [
+    "Terra.Tests.Env.EnvReportTests.ADesertSiteReportsDryMonthsAndHighDroughtButTheDisclaimerAlwaysAppears",
+    "Terra.Tests.Env.EnvReportTests.ThePolarSiteSaysPolarDayAndPolarNightInBothLanguages",
+    "Terra.Tests.Env.EnvReportTests.TheSouthernHemisphereSiteHasItsSeasonsTheRightWayRound",
+    "Terra.Tests.Env.EnvReportTests.ThePlaceSourceIsStatedAndNoCountryIsAssumed",
+    "Terra.Tests.Env.EnvReportTests.TheRealDayLengthsAndSunTimesAppear",
+    "Terra.Tests.Env.EnvReportTests.TheForecastTableHasOneRowPerDay",
+    "Terra.Tests.Env.EnvReportTests.TheMonthlyTableHasTwelveMonthsAndAYearColumn",
+    "Terra.Tests.Env.EnvReportTests.TheHazardTableListsSevenHazardsWithTheirBasis",
+    "Terra.Tests.Env.EnvReportTests.WithoutDataTheHazardsAreNotAssessedAndTheReportSaysWhy"
+   ]
+  },
+  {
+   "id": "FM3-31",
+   "module": "M3 Env",
+   "feature": "SVG charts (climate diagram, wind rose): valid, labelled, right number of marks, language only in words",
+   "tests": [
+    "Terra.Tests.Env.EnvReportTests.TheChartsAreValidSvgWithTheRightNumberOfMarks",
+    "Terra.Tests.Env.EnvReportTests.TheRainBarsAreTallerWhereItRainsMore",
+    "Terra.Tests.Env.EnvReportTests.TheAxisStepIsOneTwoOrFiveTimesAPowerOfTen",
+    "Terra.Tests.Env.EnvReportTests.TheChartsAreIdenticalInTheTwoLanguagesExceptForTheirWords"
+   ]
+  },
+  {
+   "id": "FM3-32",
+   "module": "M3 Env",
+   "feature": "JSON, CSV and files: documented keys, invariant numbers, 13 CSV lines, UTF-8 without byte order mark, render equals write",
+   "tests": [
+    "Terra.Tests.Env.EnvReportTests.TheJsonHasTheDocumentedKeysAndInvariantNumbers",
+    "Terra.Tests.Env.EnvReportTests.TheCsvHasAHeaderTwelveMonthsAndDotDecimals",
+    "Terra.Tests.Env.EnvReportTests.TheCsvWithoutClimateStillHasTheDaylight",
+    "Terra.Tests.Env.EnvReportTests.TheFilesAreUtf8WithoutAByteOrderMark",
+    "Terra.Tests.Env.EnvReportTests.RenderGivesTheSameContentAsWrite"
+   ]
+  },
+  {
+   "id": "FM3-33",
+   "module": "M3 Env",
+   "feature": "Window model of TerrainReport: three pages, Back and Exit, place checks, consent text and plan line, topics, fields per place mode, advanced settings complement, zone choices",
+   "tests": [
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheWindowHasThreePagesAndBackIsOffOnTheFirst",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.BackGoesBackOnePageAtATimeAndKeepsTheSettings",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ExitAsksOnlyWhenSomethingWasChangedAndNothingWasMade",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.AnImpossiblePlaceStopsTheFirstPageWithTheMessage",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ANameNotInTheListNeedsConsentOrCoordinates_AndSaysWhichInTheRightWords",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheAnchorOfTheDocumentIsTheDefaultPlace",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.WithNoPlaceTheLiveLineIsTheMessage",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ANameThatNeedsASearchIsSaidToBeLookedUpLater",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheTopicsFollowTheSettings",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ThePlanLineSaysWhatWillHappen",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.WithNothingToAskThePlanSaysSoWhateverTheConsent",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheConsentTextOfTheWindowIsTheGeneratedStatement",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ThePlaceFieldsFollowThePlaceMode",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.EveryOptionIsOnAPageOrInTheSearchableAdvancedPanel_NeverBoth_NeverNeither",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheZoneListStartsWithTheZoneOfThePlaceAndHasNoDuplicates",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheDefaultsOfTheWindowKeepTheNetworkClosed"
+   ]
+  },
+  {
+   "id": "FM3-34",
+   "module": "M3 Env",
+   "feature": "Summary kept in the Rhino file (round trip, unknown formats ignored, shared keys) and the model note in both languages",
+   "tests": [
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheSummaryRoundTrips",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheSummaryCarriesTheMonthlyNormalsThatTheTreesAndLawnsToolTakesAsMeasuredNormals",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ASummaryWithoutAClimateOrWithAnIncompleteOneGivesNoMonthlyClimate",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheSummaryOfASiteWithNoClimateHasNullsNotZeros",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ASummaryThisVersionDoesNotUnderstandIsIgnored",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheKeysAreTheOnesOtherToolsRead",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheNoteHasThePlaceTheZoneAndTheClimateInBothLanguages"
+   ]
+  },
+  {
+   "id": "FM3-35",
+   "module": "M3 Env",
+   "feature": "Settings: every Env option is a job option with a catalog entry (English and French label and tip, keywords), a range, a documented default, survives the job file; presets never carry the permission or a place",
+   "tests": [
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.EveryOptionIsAJobOptionUnderEnv",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.EveryOptionHasACatalogEntryWithEnglishAndFrenchLabelAndTip",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.EveryNumericOptionHasARangeThatTheDefaultIsInside",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.TheDefaultsAreTheDocumentedOnes",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.TheDefaultsNameNoCountryAndNoPlace",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.TheEnvSettingsSurviveTheJobFile",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.ASharedPresetNeverCarriesThePermissionOrAPlaceOrAFolderOfTheUser",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.ThePreferencesThatAreNotPersonalCanBeShared",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.TheWizardNamesTheGroupInBothLanguages"
+   ]
+  },
+  {
+   "id": "FM3-36",
+   "module": "M3 Env",
+   "feature": "Localisation: every string key used by the code exists in English and French with equal placeholders; French is French",
+   "tests": [
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.EveryLiteralStringKeyUsedInTheCodeExistsInBothLanguages",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.TheStringKeysBuiltFromPartsAllExist",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.EveryEnvStringHasTheSamePlaceholdersInBothLanguages",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.FrenchStringsAreReallyFrenchWhereTheyShouldBe",
+    "Terra.Tests.Env.EnvSettingsAndLocalisationTests.TheStringGeneratorsAreTheSourceOfTheCatalog_AndAreIdempotent"
+   ]
+  },
+  {
+   "id": "FM3-37",
+   "module": "M3 Env",
+   "feature": "Guards: comment swallow, option labels, AcceptNothing, no English prompts, one unit table, background work, stamps, net48 APIs, invariant culture, injected clock",
+   "tests": [
+    "Terra.Tests.Env.EnvGuardTests.TheModuleHasTheFilesTheGuardsLookAt",
+    "Terra.Tests.Env.EnvGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+    "Terra.Tests.Env.EnvGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.Env.EnvGuardTests.AcceptNothing_EveryPromptThatOffersEnterAcceptsIt",
+    "Terra.Tests.Env.EnvGuardTests.NoEnglishLiteralInAPromptOrAMessageLine",
+    "Terra.Tests.Env.EnvGuardTests.ModelUnitScale_UnitsComeFromTheOneTable",
+    "Terra.Tests.Env.EnvGuardTests.BackgroundWork_TheLoadingRunsInsideTheWorkerAndProgressIsNotCreatedThere",
+    "Terra.Tests.Env.EnvGuardTests.StampKeys_ObjectsAreAddedOnlyThroughTheStampedHelpers",
+    "Terra.Tests.Env.EnvGuardTests.Net48_TheLibraryUsesOnlyApisThatExistOnNetFramework",
+    "Terra.Tests.Env.EnvGuardTests.InvariantCulture_NumbersAreFormattedAndParsedWithoutTheComputerCulture",
+    "Terra.Tests.Env.EnvGuardTests.TheLibraryReadsTheClockOnlyWhereItIsInjected"
+   ]
+  },
+  {
+   "id": "FM3-38",
+   "module": "M3 Env",
+   "feature": "Guards of the consent gate: every network call of the module goes through the one gate in the right order, the registry is the only place that names a host, no country is named, window layout, command identity, CLI",
+   "tests": [
+    "Terra.Tests.Env.EnvGuardTests.EveryNetworkCallGoesThroughTheOneGate",
+    "Terra.Tests.Env.EnvGuardTests.TheTransportIsCalledOnlyByTheClientAndTheDefaultTransportIsCreatedOnlyByTheRunner",
+    "Terra.Tests.Env.EnvGuardTests.TheRegistryIsTheOnlyPlaceThatNamesAHost",
+    "Terra.Tests.Env.EnvGuardTests.NothingInTheModuleNamesACountry",
+    "Terra.Tests.Env.EnvGuardTests.UiLayout_DialogScrollsHasBackAndExitAndFitsASmallScreenAtLargeText",
+    "Terra.Tests.Env.EnvGuardTests.PluginAssemblyIdentity_CommandsAreRegisteredByEnglishName",
+    "Terra.Tests.Env.EnvGuardTests.TheTerrainReportCommandStillOpensTheBuildReportThroughTheSameCode",
+    "Terra.Tests.Env.EnvGuardTests.TheCliHasTheEnvCommandAndTheReportAlias"
+   ]
+  },
+  {
+   "id": "FM3-39",
+   "module": "M3 Env",
+   "feature": "Documents: manual chapter and commands in both languages, verification steps, message codes, provenance, notices, ENV.md and release notes",
+   "tests": [
+    "Terra.Tests.Env.EnvDocsTests.EveryCommandIsInTheCommandTableInBothLanguagesAndMappedToTheChapter",
+    "Terra.Tests.Env.EnvDocsTests.ProvenanceAndNoticesCoverTheModuleAndAreHonestAboutWhatWasNeverCalled",
+    "Terra.Tests.Env.EnvDocsTests.TheCommandsHaveAClassAndASourceFile",
+    "Terra.Tests.Env.EnvDocsTests.TheManualHasTheSiteChapterInBothLanguages",
+    "Terra.Tests.Env.EnvDocsTests.TheMessageCodesAreListedInTheirOwnSection",
+    "Terra.Tests.Env.EnvDocsTests.TheModuleDocumentNamesEveryFileEveryProviderAndTheLimits",
+    "Terra.Tests.Env.EnvDocsTests.TheServicesTableOfTheDocumentIsTheRegistry_NoMoreNoLess",
+    "Terra.Tests.Env.EnvDocsTests.TheTraceabilityRowsOfTheModuleNameRealTests",
+    "Terra.Tests.Env.EnvDocsTests.TheVerificationStepsAreNumberedAndPlain"
+   ]
   }
  ],
  "schema": 1,

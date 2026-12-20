@@ -10303,6 +10303,746 @@
      "source"
     ]
    }
+  },
+  {
+   "path": "Env.OnlineConsent",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Allow the internet for site data",
+    "tip": "Your permission for Terrain Builder to contact the weather, elevation, soil and earthquake services named in the site report window. Nothing at all goes on the network while this is off. Only the rounded coordinates of the site are sent.",
+    "keywords": [
+     "online",
+     "internet",
+     "consent",
+     "network",
+     "permission",
+     "privacy"
+    ]
+   },
+   "fr": {
+    "label": "Autoriser Internet pour les données du site",
+    "tip": "Votre autorisation pour que Terrain Builder contacte les services de météo, d'altitude, de sol et de séismes nommés dans la fenêtre du rapport de site. Rien ne passe sur le réseau tant qu'elle est retirée. Seules les coordonnées arrondies du site sont envoyées.",
+    "keywords": [
+     "en ligne",
+     "internet",
+     "consentement",
+     "réseau",
+     "autorisation",
+     "vie privée"
+    ]
+   }
+  },
+  {
+   "path": "Env.OfflineMode",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Work offline",
+    "tip": "Use only the answers saved on this computer and calculation. Overrides the permission above. A part with no saved copy says so instead of failing.",
+    "keywords": [
+     "offline",
+     "no network",
+     "saved copies",
+     "cache"
+    ]
+   },
+   "fr": {
+    "label": "Travailler hors ligne",
+    "tip": "N'utilise que les réponses enregistrées sur cet ordinateur et le calcul. Prime sur l'autorisation ci-dessus. Une partie sans copie enregistrée le dit au lieu d'échouer.",
+    "keywords": [
+     "hors ligne",
+     "sans réseau",
+     "copies enregistrées",
+     "cache"
+    ]
+   }
+  },
+  {
+   "path": "Env.PlaceMode",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Where the place comes from",
+    "tip": "Auto reads the Earth anchor point of the Rhino file (or the position of a Terrain Builder model). Manual uses the latitude and longitude below. ByName takes a place name or coordinates typed as text, anywhere on Earth.",
+    "keywords": [
+     "place",
+     "location",
+     "site",
+     "anchor"
+    ]
+   },
+   "fr": {
+    "label": "D'où vient le lieu",
+    "tip": "Auto lit le point d'ancrage terrestre du fichier Rhino (ou la position d'un modèle Terrain Builder). Manual utilise la latitude et la longitude ci-dessous. ByName prend un nom de lieu ou des coordonnées saisies en texte, partout sur Terre.",
+    "keywords": [
+     "lieu",
+     "emplacement",
+     "site",
+     "ancrage"
+    ]
+   }
+  },
+  {
+   "path": "Env.Latitude",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Latitude (degrees north)",
+    "tip": "Latitude of the site in decimal degrees, -90 to 90 (south is negative). Used when the place comes from the settings.",
+    "keywords": [
+     "latitude",
+     "north",
+     "south"
+    ]
+   },
+   "fr": {
+    "label": "Latitude (degrés nord)",
+    "tip": "Latitude du site en degrés décimaux, de -90 à 90 (le sud est négatif). Utilisée quand le lieu vient des réglages.",
+    "keywords": [
+     "latitude",
+     "nord",
+     "sud"
+    ]
+   }
+  },
+  {
+   "path": "Env.Longitude",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Longitude (degrees east)",
+    "tip": "Longitude of the site in decimal degrees, -180 to 180 (west is negative). Used when the place comes from the settings.",
+    "keywords": [
+     "longitude",
+     "east",
+     "west"
+    ]
+   },
+   "fr": {
+    "label": "Longitude (degrés est)",
+    "tip": "Longitude du site en degrés décimaux, de -180 à 180 (l'ouest est négatif). Utilisée quand le lieu vient des réglages.",
+    "keywords": [
+     "longitude",
+     "est",
+     "ouest"
+    ]
+   }
+  },
+  {
+   "path": "Env.PlaceName",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Place name or coordinates",
+    "tip": "A place such as Utrecht, Valparaiso, Nairobi or Kyoto, or coordinates in any usual notation (35.01, 135.77 or 35°00'36\"N 135°46'12\"E, UTM, MGRS, plus codes). Names that are not in the built-in list need online use.",
+    "keywords": [
+     "name",
+     "city",
+     "town",
+     "search",
+     "coordinates"
+    ]
+   },
+   "fr": {
+    "label": "Nom de lieu ou coordonnées",
+    "tip": "Un lieu comme Utrecht, Valparaíso, Nairobi ou Kyoto, ou des coordonnées dans une notation usuelle (35,01 ; 135,77 ou 35°00'36\"N 135°46'12\"E, UTM, MGRS, codes Plus). Les noms absents de la liste intégrée demandent l'usage en ligne.",
+    "keywords": [
+     "nom",
+     "ville",
+     "commune",
+     "recherche",
+     "coordonnées"
+    ]
+   }
+  },
+  {
+   "path": "Env.ElevationMode",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Elevation",
+    "tip": "Auto takes the elevation of the Earth anchor point, else the 90 m elevation service. Manual uses the value below, which also makes the weather values fit that height.",
+    "keywords": [
+     "elevation",
+     "altitude",
+     "height"
+    ]
+   },
+   "fr": {
+    "label": "Altitude",
+    "tip": "Auto prend l'altitude du point d'ancrage terrestre, sinon le service d'altitude à 90 m. Manual utilise la valeur ci-dessous, qui ajuste aussi les valeurs météo à cette hauteur.",
+    "keywords": [
+     "altitude",
+     "élévation",
+     "hauteur"
+    ]
+   }
+  },
+  {
+   "path": "Env.ElevationM",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Elevation (metres)",
+    "tip": "Height of the site above sea level in metres. Used when the elevation mode is Manual.",
+    "keywords": [
+     "elevation",
+     "metres",
+     "sea level"
+    ]
+   },
+   "fr": {
+    "label": "Altitude (mètres)",
+    "tip": "Hauteur du site au-dessus du niveau de la mer en mètres. Utilisée quand le mode d'altitude est Manual.",
+    "keywords": [
+     "altitude",
+     "mètres",
+     "niveau de la mer"
+    ]
+   }
+  },
+  {
+   "path": "Env.TimeZone",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Time zone",
+    "tip": "An IANA zone such as Africa/Nairobi or America/Santiago, or an offset such as UTC+05:30. Empty takes the zone the weather service names for the coordinates, else the nearest known place.",
+    "keywords": [
+     "time zone",
+     "timezone",
+     "clock",
+     "utc"
+    ]
+   },
+   "fr": {
+    "label": "Fuseau horaire",
+    "tip": "Un fuseau IANA comme Africa/Nairobi ou America/Santiago, ou un décalage comme UTC+05:30. Vide : le fuseau que nomme le service météo pour les coordonnées, sinon le lieu connu le plus proche.",
+    "keywords": [
+     "fuseau horaire",
+     "horloge",
+     "utc"
+    ]
+   }
+  },
+  {
+   "path": "Env.IncludeElevation",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Look up the elevation",
+    "tip": "Ask the elevation service for the height of the site when the file and the settings do not give one.",
+    "keywords": [
+     "elevation",
+     "dem"
+    ]
+   },
+   "fr": {
+    "label": "Chercher l'altitude",
+    "tip": "Demander au service d'altitude la hauteur du site quand le fichier et les réglages n'en donnent pas.",
+    "keywords": [
+     "altitude",
+     "mnt"
+    ]
+   }
+  },
+  {
+   "path": "Env.IncludeWeather",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Weather now and forecast",
+    "tip": "Include the weather at the site now and the forecast for the next days.",
+    "keywords": [
+     "weather",
+     "forecast",
+     "rain",
+     "wind"
+    ]
+   },
+   "fr": {
+    "label": "Météo actuelle et prévisions",
+    "tip": "Inclure la météo du site à l'instant et les prévisions des prochains jours.",
+    "keywords": [
+     "météo",
+     "prévisions",
+     "pluie",
+     "vent"
+    ]
+   }
+  },
+  {
+   "path": "Env.IncludeClimate",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Climate from past years",
+    "tip": "Work the climate out from daily weather of past years: monthly temperature and rain, climate zone, hardiness zone, degree days, wind rose and extremes.",
+    "keywords": [
+     "climate",
+     "koppen",
+     "hardiness",
+     "degree days",
+     "normals"
+    ]
+   },
+   "fr": {
+    "label": "Climat des années passées",
+    "tip": "Calculer le climat à partir de la météo quotidienne des années passées : température et pluie mensuelles, zone climatique, zone de rusticité, degrés-jours, rose des vents et extrêmes.",
+    "keywords": [
+     "climat",
+     "koppen",
+     "rusticité",
+     "degrés-jours",
+     "normales"
+    ]
+   }
+  },
+  {
+   "path": "Env.IncludeSoil",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Soil",
+    "tip": "Include the soil of the site (texture, acidity, organic carbon) from a modelled world map with 250 m cells.",
+    "keywords": [
+     "soil",
+     "texture",
+     "ph",
+     "clay",
+     "sand"
+    ]
+   },
+   "fr": {
+    "label": "Sol",
+    "tip": "Inclure le sol du site (texture, acidité, carbone organique) tiré d'une carte mondiale modélisée à mailles de 250 m.",
+    "keywords": [
+     "sol",
+     "texture",
+     "ph",
+     "argile",
+     "sable"
+    ]
+   }
+  },
+  {
+   "path": "Env.IncludeHazards",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Hazards",
+    "tip": "Include earthquakes recorded near the site and weather extremes of the record (heat, cold, heavy rain, wind, dry spells).",
+    "keywords": [
+     "hazards",
+     "earthquake",
+     "risk",
+     "flood"
+    ]
+   },
+   "fr": {
+    "label": "Aléas",
+    "tip": "Inclure les séismes enregistrés près du site et les extrêmes météo de la période (chaleur, froid, fortes pluies, vent, sécheresse).",
+    "keywords": [
+     "aléas",
+     "séisme",
+     "risque",
+     "inondation"
+    ]
+   }
+  },
+  {
+   "path": "Env.NormalsYears",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Years of history for the climate",
+    "tip": "How many complete past years the climate is worked out from (3 to 30). More years smooth the figures but make a larger download.",
+    "keywords": [
+     "years",
+     "history",
+     "normals",
+     "period"
+    ]
+   },
+   "fr": {
+    "label": "Années d'historique pour le climat",
+    "tip": "Sur combien d'années complètes passées le climat est calculé (3 à 30). Plus d'années lissent les chiffres mais demandent un téléchargement plus gros.",
+    "keywords": [
+     "années",
+     "historique",
+     "normales",
+     "période"
+    ]
+   }
+  },
+  {
+   "path": "Env.ForecastDays",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Days of forecast",
+    "tip": "How many days of weather forecast the report shows (1 to 16).",
+    "keywords": [
+     "forecast",
+     "days"
+    ]
+   },
+   "fr": {
+    "label": "Jours de prévisions",
+    "tip": "Combien de jours de prévisions météo le rapport montre (1 à 16).",
+    "keywords": [
+     "prévisions",
+     "jours"
+    ]
+   }
+  },
+  {
+   "path": "Env.BaseTempC",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Base temperature of degree days (°C)",
+    "tip": "Heating degree days count how far the daily mean is below this temperature, cooling degree days how far above. 18 °C is a common choice; some countries use 15.5 or 18.3.",
+    "keywords": [
+     "degree days",
+     "heating",
+     "cooling",
+     "base"
+    ]
+   },
+   "fr": {
+    "label": "Température de base des degrés-jours (°C)",
+    "tip": "Les degrés-jours de chauffage comptent de combien la moyenne quotidienne est sous cette température, ceux de refroidissement de combien elle est au-dessus. 18 °C est un choix courant ; certains pays utilisent 15,5 ou 18,3.",
+    "keywords": [
+     "degrés-jours",
+     "chauffage",
+     "refroidissement",
+     "base"
+    ]
+   }
+  },
+  {
+   "path": "Env.SeismicRadiusKm",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Earthquake search radius (km)",
+    "tip": "Earthquakes within this distance of the site are counted (10 to 500 km).",
+    "keywords": [
+     "earthquake",
+     "radius",
+     "distance"
+    ]
+   },
+   "fr": {
+    "label": "Rayon de recherche des séismes (km)",
+    "tip": "Les séismes à cette distance du site sont comptés (10 à 500 km).",
+    "keywords": [
+     "séisme",
+     "rayon",
+     "distance"
+    ]
+   }
+  },
+  {
+   "path": "Env.SeismicMinMagnitude",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Smallest earthquake counted (magnitude)",
+    "tip": "Earthquakes below this magnitude are left out. The catalogue is generally complete from magnitude 4.5, so lower values give an uneven picture.",
+    "keywords": [
+     "earthquake",
+     "magnitude"
+    ]
+   },
+   "fr": {
+    "label": "Plus petit séisme compté (magnitude)",
+    "tip": "Les séismes sous cette magnitude sont écartés. Le catalogue est en général complet à partir de la magnitude 4,5 ; des valeurs plus basses donnent une image inégale.",
+    "keywords": [
+     "séisme",
+     "magnitude"
+    ]
+   }
+  },
+  {
+   "path": "Env.SeismicYears",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Years of earthquake record",
+    "tip": "How many years back earthquakes are counted (1 to 100).",
+    "keywords": [
+     "earthquake",
+     "years"
+    ]
+   },
+   "fr": {
+    "label": "Années de relevé des séismes",
+    "tip": "Combien d'années en arrière les séismes sont comptés (1 à 100).",
+    "keywords": [
+     "séisme",
+     "années"
+    ]
+   }
+  },
+  {
+   "path": "Env.PrivacyDecimals",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Decimals of the coordinates that are sent",
+    "tip": "The coordinates are rounded to this many decimals before any request: 2 is about 1.1 km, 1 about 11 km, 0 about 111 km. A coarser place reveals less about where you work, and the services answer for a grid cell of several kilometres anyway.",
+    "keywords": [
+     "privacy",
+     "rounding",
+     "coordinates",
+     "precision"
+    ]
+   },
+   "fr": {
+    "label": "Décimales des coordonnées envoyées",
+    "tip": "Les coordonnées sont arrondies à ce nombre de décimales avant toute requête : 2 font environ 1,1 km, 1 environ 11 km, 0 environ 111 km. Un lieu plus grossier révèle moins d'où vous travaillez, et les services répondent de toute façon pour une maille de plusieurs kilomètres.",
+    "keywords": [
+     "vie privée",
+     "arrondi",
+     "coordonnées",
+     "précision"
+    ]
+   }
+  },
+  {
+   "path": "Env.Units",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Units in the report",
+    "tip": "Metric prints °C, mm, km/h and m; Imperial prints °F, in, mph and ft. The data itself is always kept in metric units.",
+    "keywords": [
+     "units",
+     "metric",
+     "imperial",
+     "fahrenheit"
+    ]
+   },
+   "fr": {
+    "label": "Unités du rapport",
+    "tip": "Métrique : °C, mm, km/h et m ; Imperial : °F, in, mph et ft. Les données elles-mêmes restent toujours en unités métriques.",
+    "keywords": [
+     "unités",
+     "métrique",
+     "impérial",
+     "fahrenheit"
+    ]
+   }
+  },
+  {
+   "path": "Env.ReportFormat",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Report files",
+    "tip": "Html is a web page with charts; Text a plain text file; Json the data for other programs; All writes the three and the monthly table as csv.",
+    "keywords": [
+     "report",
+     "html",
+     "json",
+     "csv",
+     "format"
+    ]
+   },
+   "fr": {
+    "label": "Fichiers du rapport",
+    "tip": "Html est une page web avec graphiques ; Text un fichier texte ; Json les données pour d'autres programmes ; All écrit les trois et le tableau mensuel en csv.",
+    "keywords": [
+     "rapport",
+     "html",
+     "json",
+     "csv",
+     "format"
+    ]
+   }
+  },
+  {
+   "path": "Env.CacheFolder",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Folder of the saved copies",
+    "tip": "Where the answers of the online services are saved. Empty uses the folder of your user profile (Terrain Builder, envcache).",
+    "keywords": [
+     "cache",
+     "folder",
+     "saved copies"
+    ]
+   },
+   "fr": {
+    "label": "Dossier des copies enregistrées",
+    "tip": "Où les réponses des services en ligne sont enregistrées. Vide : le dossier de votre profil utilisateur (Terrain Builder, envcache).",
+    "keywords": [
+     "cache",
+     "dossier",
+     "copies enregistrées"
+    ]
+   }
+  },
+  {
+   "path": "Env.CacheMaxMb",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Largest size of the saved copies (MB)",
+    "tip": "When the saved copies grow past this size the oldest are deleted.",
+    "keywords": [
+     "cache",
+     "size",
+     "limit"
+    ]
+   },
+   "fr": {
+    "label": "Taille maximale des copies enregistrées (Mo)",
+    "tip": "Quand les copies enregistrées dépassent cette taille, les plus anciennes sont supprimées.",
+    "keywords": [
+     "cache",
+     "taille",
+     "limite"
+    ]
+   }
+  },
+  {
+   "path": "Env.RefreshData",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Ask the services again",
+    "tip": "Ask the online services again even when a fresh saved copy exists (needs the permission to use the internet).",
+    "keywords": [
+     "refresh",
+     "update",
+     "cache"
+    ]
+   },
+   "fr": {
+    "label": "Redemander aux services",
+    "tip": "Redemander aux services en ligne même quand une copie enregistrée récente existe (demande l'autorisation d'utiliser Internet).",
+    "keywords": [
+     "actualiser",
+     "mise à jour",
+     "cache"
+    ]
+   }
+  },
+  {
+   "path": "Env.TimeoutSeconds",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Seconds to wait for an answer",
+    "tip": "How long to wait for one online answer before giving up (5 to 120).",
+    "keywords": [
+     "timeout",
+     "wait"
+    ]
+   },
+   "fr": {
+    "label": "Secondes d'attente d'une réponse",
+    "tip": "Combien de temps attendre une réponse en ligne avant d'abandonner (5 à 120).",
+    "keywords": [
+     "délai",
+     "attente"
+    ]
+   }
+  },
+  {
+   "path": "Env.ReportFolder",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Folder of the reports",
+    "tip": "Where report files are written. Empty puts them next to the Rhino file (or in the temporary folder for a file that is not saved).",
+    "keywords": [
+     "report",
+     "folder",
+     "output"
+    ]
+   },
+   "fr": {
+    "label": "Dossier des rapports",
+    "tip": "Où les fichiers de rapport sont écrits. Vide : à côté du fichier Rhino (ou dans le dossier temporaire pour un fichier non enregistré).",
+    "keywords": [
+     "rapport",
+     "dossier",
+     "sortie"
+    ]
+   }
+  },
+  {
+   "path": "Env.OpenReport",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Open the report when it is made",
+    "tip": "Open the HTML report in your browser as soon as it is written.",
+    "keywords": [
+     "open",
+     "browser"
+    ]
+   },
+   "fr": {
+    "label": "Ouvrir le rapport quand il est établi",
+    "tip": "Ouvrir le rapport HTML dans votre navigateur dès qu'il est écrit.",
+    "keywords": [
+     "ouvrir",
+     "navigateur"
+    ]
+   }
+  },
+  {
+   "path": "Env.StoreInDocument",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Keep a summary in the Rhino file",
+    "tip": "Store the place, time zone and climate zone in the Rhino file so that the sun and plant tools can use them without asking again.",
+    "keywords": [
+     "document",
+     "store",
+     "summary"
+    ]
+   },
+   "fr": {
+    "label": "Garder un résumé dans le fichier Rhino",
+    "tip": "Garder le lieu, le fuseau horaire et la zone climatique dans le fichier Rhino pour que les outils soleil et plantes puissent les utiliser sans redemander.",
+    "keywords": [
+     "document",
+     "garder",
+     "résumé"
+    ]
+   }
+  },
+  {
+   "path": "Env.AddNoteToModel",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Add a text note to the model",
+    "tip": "Add a short text with the summary of the site to the model, on the layer Terrain::Site.",
+    "keywords": [
+     "note",
+     "text",
+     "layer"
+    ]
+   },
+   "fr": {
+    "label": "Ajouter une note de texte au modèle",
+    "tip": "Ajouter au modèle un court texte avec le résumé du site, sur le calque Terrain::Site.",
+    "keywords": [
+     "note",
+     "texte",
+     "calque"
+    ]
+   }
   }
  ]
 }

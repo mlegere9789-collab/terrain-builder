@@ -177,3 +177,20 @@ Terra.Plants ships **no third-party** data, meshes, textures or code. Its plant 
 | `Terra.Plants.SettingsCatalog.json` | cfe106edc90db4dcff5565215adc71aaaaca933f2912c922837c1f0085cca39c |
 
 Reference methods implemented from public descriptions (no code copied): the plant hardiness zones in bands of 10 degrees Fahrenheit of the average annual extreme minimum temperature (the band definition used by nursery catalogues), the Koppen-Geiger rules of Peel et al. (2007) through Terra.Flora, FAO-56 and Hargreaves-Samani evapotranspiration and the SCS effective rain through Terra.Flora, the Chapman-Richards growth function, Shannon diversity, and the iCalendar format (RFC 5545) for the calendar file.
+## Terra.Env (site data and report)
+
+Terra.Env ships **no third-party data file**. It reads answers of online services at run time (only with the person's permission) and keeps them in a folder of the user profile. It reuses data that other modules bundle: the IANA time zone database of `Terra.Sun` (see the Terra.Sun rows above) and the place list of `Terra.AnyPlace`.
+
+| Service | Address (code: `EnvProviders.cs`) | Licence as published by the provider | Credit printed in reports | Checked |
+|---|---|---|---|---|
+| Open-Meteo forecast | https://api.open-meteo.com/v1/forecast | CC BY 4.0, free for non-commercial use (https://open-meteo.com/en/license, https://open-meteo.com/en/terms) | Weather data by Open-Meteo.com (CC BY 4.0) | documentation only, not called |
+| Open-Meteo archive (ERA5) | https://archive-api.open-meteo.com/v1/archive | CC BY 4.0; ERA5 under the Copernicus licence | Weather data by Open-Meteo.com (CC BY 4.0). Contains modified Copernicus Climate Change Service information (ERA5) | documentation only, not called |
+| Open-Meteo elevation | https://api.open-meteo.com/v1/elevation | CC BY 4.0; Copernicus DEM GLO-90 | Elevation: Copernicus DEM GLO-90 (DLR, Airbus, European Union and ESA) via Open-Meteo.com (CC BY 4.0) | documentation only, not called |
+| OpenStreetMap Nominatim | https://nominatim.openstreetmap.org/search | ODbL 1.0 (https://www.openstreetmap.org/copyright), usage policy https://operations.osmfoundation.org/policies/nominatim/ | Place search: (c) OpenStreetMap contributors (ODbL) | the place module's existing use; not called here |
+| ISRIC SoilGrids 2.0 | https://rest.isric.org/soilgrids/v2.0/ | CC BY 4.0 | SoilGrids 2.0, ISRIC - World Soil Information (CC BY 4.0) | documentation only, not called |
+| USGS earthquake catalogue (FDSN event service) | https://earthquake.usgs.gov/fdsnws/event/1/ | public domain (U.S. Government work) | Earthquake catalogue: U.S. Geological Survey (public domain) | documentation only, not called |
+
+**Honest note.** The build machine's network allows none of these hosts (every request was refused with HTTP 403 by the proxy), so no answer of any service was ever read by the builder. The addresses and the shape of the answers (field names, units, the `d_factor` scaling of SoilGrids, GeoJSON of USGS, `daily` arrays of Open-Meteo) are written from the providers' public documentation as known to the builder. The licence and credit lines above were **not re-fetched**: re-read each provider's terms page before a release. Open-Meteo's free service is for non-commercial use; the consent text and every report say so.
+
+**Test fixtures** (`tests/Terra.Tests.Unit/Env/EnvFixtures.cs`): everything is authored for the tests, labelled FIXTURE in the file, and is **not** recorded service output. Weather, climate, soil and earthquake answers for 15 places are generated from smooth seasonal curves with known analytic means (a Koppen class is built in for each place) in the documented shape of each service. No file is bundled and no hash applies.
+

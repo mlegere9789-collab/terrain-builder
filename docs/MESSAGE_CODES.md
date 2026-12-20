@@ -202,3 +202,22 @@ E = blocks the action, W = warns and goes on, I = information. The English and F
 | I1077 | {0} plants of {1} kinds were placed in the bed using {2} shared block definitions. (The evidence names the kinds that found no room.) | {0} plantes de {1} sortes ont été placées dans le massif avec {2} définitions de blocs partagées. |
 | I1078 | The garden calendar has {0} tasks for {1} plants. | Le calendrier du jardin compte {0} tâches pour {1} plantes. |
 | I1079 | The climate was assumed from the position: class {0}, hardiness zone {1}, region {2}. | Le climat a été supposé d'après la position : classe {0}, zone de rusticité {1}, région {2}. |
+## 1050-1059: site data and report (M3 Env, library Terra.Env)
+
+E = blocks that part, W = warns and goes on, I = information. The English and French texts are the templates of `EnvMessages` and are mirrored in the string catalogues (`msg.<code>.en/.fixen/.text/.fix`, written by `scripts/gen_env_strings.py`); a test keeps them in step. A blocked part never stops the report: the other parts are made and the message is printed in the report.
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| E1050 | Block | an online service was needed and online use is not allowed (no permission) | `EnvClient` |
+| E1051 | Block | offline mode is on and no saved copy exists for the topic | `EnvClient` |
+| E1052 | Block | the answer of a service could not be understood (not JSON, not the documented shape, out of range) | `EnvApis` readers |
+| E1053 | Block | the place cannot be used (outside the Earth, not known, no name) | `EnvPlaceResolver`, `SiteDataService` |
+| E1054 | Block | a service did not answer (no connection, time-out, HTTP status, redirect, empty answer) | `EnvClient` |
+| E1055 | Block | a request was refused before it was sent (not https, host or path not of a registered provider) | `EnvClient` |
+| W1056 | Warn | the data of a topic is a saved copy of an earlier date (offline, no permission or the service failed) | `EnvClient` |
+| W1057 | Warn | the time zone was taken from the nearest known place or from the longitude and may be wrong | `EnvTimezone` |
+| W1058 | Warn | part of the site data is missing (the topics are named) | `SiteDataService` |
+| I1059 | Info | how many topics came from the internet, from saved copies, or are not available | `SiteDataService` |
+
+The place module's own codes (E1040 to E1049, for example E1041 for a name that is not in its list) are reused as they are.
+
