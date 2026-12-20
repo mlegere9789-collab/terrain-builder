@@ -121,7 +121,8 @@ public sealed class TerrainDo : TerraCommand
 		GetString gs = new GetString();
 		gs.SetCommandPrompt(Loc.T("intent.cmd.prompt"));
 		gs.AcceptNothing(true);
-		GetResult gr = gs.Get();
+		// the whole sentence: GetString.Get() stops at the first space ("add 10 trees" would give "add")
+		GetResult gr = gs.GetLiteralString();
 		if (gr != GetResult.String)
 		{
 			return Result.Cancel;

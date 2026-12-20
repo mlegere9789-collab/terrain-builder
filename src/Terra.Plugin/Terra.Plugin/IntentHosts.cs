@@ -21,7 +21,8 @@ using Terra.UI;
 namespace Terra.Plugin;
 
 /// <summary>
-/// The document side of the natural-language plans: one undo record around the whole plan, and the services that carry out the steps by calling
+/// The document side of the natural-language plans: a record of everything the plan changes (its own, because RhinoDoc.BeginUndoRecord does nothing inside a running
+/// command), so that the dialog's Undo and the roll-back of a plan that fails half way take the changes back for real, and the services that carry out the steps by calling
 /// the same code as the module commands (compile-only here; the Rhino verification steps list what the owner checks).
 /// </summary>
 internal sealed class PluginIntentHost : IIntentHost
@@ -30,9 +31,7 @@ internal sealed class PluginIntentHost : IIntentHost
 
 	private readonly Dictionary<Type, object> _services = new Dictionary<Type, object>();
 
-	private uint _record;
-
-	private bool _closed;
+	private RhinoPlanRecorder _recorder;
 
 	public PluginIntentHost(RhinoDoc doc)
 	{
@@ -55,30 +54,33 @@ internal sealed class PluginIntentHost : IIntentHost
 
 	public void BeginPlan(string title)
 	{
-		_closed = false;
-		_record = _doc.BeginUndoRecord(Loc.T("intent.undo.name") + ": " + (title ?? ""));
+		_recorder?.Dispose();
+		_recorder = new RhinoPlanRecorder(_doc);
+		_recorder.Start();
 	}
 
 	public void EndPlan()
 	{
-		if (_record != 0 && !_closed)
-		{
-			_doc.EndUndoRecord(_record);
-		}
-		_record = 0;
-		_closed = true;
+		_recorder?.Stop();
 	}
 
+	/// <summary>Takes back what the plan changed, from the record. True only when every recorded change was taken back; what stayed is written to the command line.</summary>
 	public bool UndoPlan()
 	{
-		if (_record != 0 && !_closed)
+		// a command that a step queued to start later must not start for a plan that is taken back
+		ScriptLauncher.Cancel();
+		if (_recorder == null)
 		{
-			_doc.EndUndoRecord(_record);
-			_closed = true;
+			return false;
 		}
-		bool ok = _doc.Undo();
-		_doc.Views.Redraw();
-		return ok;
+		Terra.Core.JournalReport report = _recorder.Undo();
+		_recorder.Dispose();
+		_recorder = null;
+		foreach (string problem in report.Problems)
+		{
+			RhinoApp.WriteLine(Loc.T("intent.undo.stayed") + " " + problem);
+		}
+		return report.Complete;
 	}
 
 	public void Report(string text)

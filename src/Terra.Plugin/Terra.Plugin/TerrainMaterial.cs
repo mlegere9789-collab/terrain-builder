@@ -634,7 +634,7 @@ public sealed class TerrainMaterial : TerraCommand
 		gs.SetCommandPrompt(Loc.T("mat.cmd.material"));
 		gs.SetDefaultString(o.Material);
 		gs.AcceptNothing(true);
-		if (gs.Get() != GetResult.String)
+		if (gs.GetLiteralString() != GetResult.String)
 		{
 			return;
 		}
@@ -701,7 +701,7 @@ public sealed class TerrainMaterial : TerraCommand
 				gs.SetCommandPrompt(Loc.T("mat.cmd.hex"));
 				gs.AcceptNothing(true);
 				Rgb c;
-				if (gs.Get() == GetResult.String && Rgb.TryParse(gs.StringResult(), out c))
+				if (gs.GetLiteralString() == GetResult.String && Rgb.TryParse(gs.StringResult(), out c))
 				{
 					o.Tint = c.ToHex();
 				}
@@ -723,7 +723,7 @@ public sealed class TerrainMaterial : TerraCommand
 		GetString gs = new GetString();
 		gs.SetCommandPrompt(Loc.T("mat.cmd.ask"));
 		gs.AcceptNothing(true);
-		if (gs.Get() != GetResult.String)
+		if (gs.GetLiteralString() != GetResult.String)
 		{
 			return;
 		}

@@ -3406,6 +3406,7 @@
  "intent.cmd.cancelled": "Cancelled; nothing was changed.",
  "intent.opt.apply": "Apply",
  "intent.opt.cancel": "Cancel",
+ "intent.undo.stayed": "Could not take back:",
  "intent.undo.name": "Terrain Do",
  "intent.place.set": "Working place set to {0} ({1}). Use TerrainLocate to get data for it.",
  "msg.W1110.en": "The request was not understood well enough to act; nothing was changed.",
