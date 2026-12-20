@@ -38,7 +38,7 @@ public class PlaceMatrixTests
 		}
 		Assert.Contains(rows, r => r.Label.StartsWith("Valpara") && r.Elevation.StartsWith("cl-ciren-lidar"));
 		Assert.Contains(ProviderRegistry.For(-33.0472, -71.6127, ProviderKind.Dem), p => p.Id == "xx-copernicus-glo30"); // the world-wide fallback is always behind it
-		Assert.Contains(rows, r => r.Label.StartsWith("Nairobi") && r.Lidar == "none listed");
+		Assert.Contains(rows, r => r.Label.StartsWith("Nairobi") && r.Lidar.StartsWith("world: xx-opentopography-lidar"));
 		Assert.Contains(rows, r => r.Label.StartsWith("Bern") && r.Elevation.StartsWith("ch-swisstopo-swissalti3d"));
 		Assert.Contains(rows, r => r.Label.StartsWith("Utrecht") && r.Elevation.StartsWith("nl-pdok-ahn-dtm"));
 		Assert.Contains(rows, r => r.Label.StartsWith("Bergen") && r.Zone == "32V");
