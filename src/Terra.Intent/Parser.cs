@@ -296,7 +296,7 @@ public static class IntentParser
 		for (int i = 1; i < c.Toks.Count; i++)
 		{
 			Tok t = c.Toks[i];
-			if (t.Kind == TokKind.Word && !(Clause.IsFiller(t.Fold) || Lex.Pronouns.Contains(t.Fold) || Lex.ClothesColours.ContainsKey(t.Fold) || t.Fold == "red" || t.Fold == "rouge"))
+			if (t.Kind == TokKind.Word && !(Clause.IsFiller(t.Fold) || Lex.Pronouns.Contains(t.Fold) || Lex.ClothesColours.ContainsKey(t.Fold) || t.Fold == "red" || t.Fold == "rouge" || t.Fold == "something" || t.Fold == "anything" || t.Fold == "quelque" || t.Fold == "chose" || t.Fold == "quelquechose"))
 			{
 				return false;
 			}

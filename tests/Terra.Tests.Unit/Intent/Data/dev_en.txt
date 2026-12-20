@@ -241,3 +241,12 @@ site | set the sun at 24:00 | ACT sun.set time=00:00 date=2026-03-16
 site | set the sun at 24:00 on 21 june | ACT sun.set time=00:00 date=2026-06-22
 none | go to -33.0472, -71.6127 | ACT place.locate place=-33.0472, -71.6127
 none | zoom to -1.2864, 36.8172 | ACT place.locate place=-1.2864, 36.8172
+# --- after the round-two held-out run: general rules for the classes it missed, tested with NEW wordings (the round-two phrases themselves are not copied here)
+building | lower the building to 12 m | ACT city.edit height=12
+building | lower the building by 2 m | ACT city.edit height.add=-2
+none | cancel this | ACT meta.cancel
+none | abandon this request | ACT meta.cancel
+none | I love the sun | NOP
+none | the sun is bright today | NOP
+none | show me the rainfall for this site | NA env.weather
+none | add anything | ASK

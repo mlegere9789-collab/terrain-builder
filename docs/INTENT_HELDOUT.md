@@ -37,3 +37,44 @@ Every fix was made against `dev_en.txt` and `dev_fr.txt` (written with other wor
 ## What the confidence model promises, and the measured limit of that promise
 
 *Never confidently wrong* means: when the parser is not sure it says so (a question, or a *probable* plan with a warning) and nothing is applied before the person confirms. On the 609 held-out phrases the first run showed 2 plans shown as confident that were wrong (both harmless: nothing would have changed) and none that would have done the wrong thing. On the dev sets after the fixes no plan is shown as confident and wrong (`IntentDevSetTests2`). That is an observation on two sets of phrases, not a proof.
+
+---
+
+# Second round (fix round after audit AUD-1)
+
+## Why a second round
+
+The first round was spent: its phrases were seen and its misses fixed. The audit AUD-1 then found 14 classes of plans that were confidently wrong or misread (a minus sign dropped, `to the right` = `to the left`, `moitié moins grand` doubling, `1m80`, `one hundred and twenty` split in two, `half a dozen` = 12, `at sunrise` dropped, `24:00` on the wrong day, `20-30` read as 30). Every phrase of the audit went into the **dev sets** (`dev_en.txt`, `dev_fr.txt`, now 454 phrases, all right) and the parser was fixed against those.
+
+## How the new set was made
+
+`heldout2_en.txt` (62 phrases) and `heldout2_fr.txt` (60 phrases), **122 in all**, were written during the fix round from the audit's classes and from other, fresh wordings (signs written `minus`, `-`, `moins`; right and left with `turn`, `spin`, `pivote`, `tournez`; numerals above a hundred, with and without `and`/`et`; `half a dozen`; ranges; heights `1m95`; `sunrise`/`sunset`/`24 h` on named days; negative coordinates; and the ordinary mix of figures, trees, city, sun, places, undo/cancel, refusals, unavailable modules, nonsense). They were written **without running the parser on them**, and no dev phrase or first-round phrase is among them (a test checks that, `IntentFixRoundTests.The_round_two_held_out_sets_are_frozen_well_formed_and_new`). Six phrases that turned out to repeat earlier phrases (`undo that`, `never mind`, `add`, `exporte la ville en gltf`, `laisse tomber`, `ajoute`) were replaced **before** the run, with no result in sight.
+
+Frozen by SHA-256 (`IntentFixRoundTests`):
+
+| File | SHA-256 |
+|---|---|
+| `heldout2_en.txt` | `15c72d9f17e2d53d38e7eb9232efc33bc2d8cf2f002b19d375e1da3f711e261a` |
+| `heldout2_fr.txt` | `6b1117caab99b3d6414d5993093c7e10639d51ae73e736d5ce22f538af9b63c5` |
+
+`INTENT_HELDOUT_RUN` stays unset: the first-round sets were **not** run again.
+
+## The one run (after the fixes of the audit findings were final)
+
+Raw output: `docs/INTENT_HELDOUT_ROUND2_RUN.txt`.
+
+| Set | Right | Share | Plan with wrong values | Plan shown as confident where a question or nothing was expected | Question where a plan was expected | Nothing where a plan or a question was expected | "Not available yet" where nothing was expected |
+|---|---|---|---|---|---|---|---|
+| English | 54 of 62 | 87.1 % | 0 | 0 | 3 | 4 | 0 |
+| French | 55 of 60 | 91.7 % | 0 | 0 | 2 | 3 | 0 |
+| **Both** | **109 of 122** | **89.3 %** | 0 | 0 | 5 | 7 | 0 |
+
+One plan used another operation than expected (`add three hundred and thirty people walking` became `figure.add_person count=330 activity=Walk` where `figure.add_crowd count=330` was written; the count is right). Not one of the audit's classes was missed: all signs, left/right, `moitié moins`, `1m95`, numerals, `half a dozen`, ranges, sunrise/sunset, `24 h`, signed coordinates and the unwanted-sign questions were right. The 13 misses were of the ordinary kind:
+
+* `make him one third as tall` (a fraction word), `tournez-le de 10 degrés vers la gauche` (the formal imperative was not a rotate verb), `lower the building to 14 m` (taken for "lower by how much?");
+* `cancel this request` / `abandonne cette demande` (not in the list of cancel phrases), `add something` (not seen as a request without an object), `I like the sun` / `j'aime le soleil` (a question "at what time?" where nothing was asked), `show me the rainfall here` / `montre-moi les précipitations ici` (the weather module's keywords lacked rainfall and precipitation);
+* `make the selected wall dark concrete` / `mets le mur sélectionné en béton foncé`: the material module asked "closest material?" because there is no "dark concrete"; the expectation (a plan) was arguably the wrong one, the question is the safe answer.
+
+## What was done afterwards, and what it means
+
+General rules were added for those classes (formal imperatives of rotate and move, more cancel phrases, `something` and `anything` as no object, a sun mention with no verb and no time is not a request, rainfall and precipitation as weather words, `lower ... to N m` as an absolute height) and tested with **new** wordings in the dev sets (`lower the building to 12 m`, `cancel this`, `I love the sun`, `show me the rainfall for this site`, `add anything`, `tournez-le de 25 degrés ...`, ...), not with the round-two phrases. **Round two is therefore spent too**: any later score on it measures memory. The honest figure for phrases a stranger might write, from a set the parser had not met, is the one above: **about 89 %** right and **no plan with a wrong value**, from a set written by the same agent that wrote the fixes (see the first round's remarks on how optimistic that is). The 14 audit classes were written into the set on purpose, so the share of the *other* phrases (the ordinary mix) is the better estimate of generalisation: 109 of 122 overall, and 13 misses of which none changed a document.

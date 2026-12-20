@@ -697,7 +697,7 @@ public sealed class MetaCancelOp : IntentOperation
 
 	public static bool IsCancel(Clause c)
 	{
-		string[] phrases = { "never mind", "nevermind", "forget it", "forget that", "cancel that", "cancel", "cancel it", "cancel the request", "stop that", "forget about it", "laisse tomber", "oublie ca", "oublie", "peu importe", "ca ne fait rien", "n y pense plus", "annule la demande", "annuler la demande", "laisse tomber ca", "ne fais rien" };
+		string[] phrases = { "never mind", "nevermind", "forget it", "forget that", "cancel that", "cancel", "cancel it", "cancel the request", "stop that", "forget about it", "laisse tomber", "oublie ca", "oublie", "peu importe", "ca ne fait rien", "n y pense plus", "annule la demande", "annuler la demande", "laisse tomber ca", "ne fais rien", "cancel this", "cancel this request", "cancel the last request", "abandon", "abandon it", "abandon this request", "abandonne", "abandonne ca", "abandonne cette demande", "abandonne la demande", "annule cette demande", "annule tout ca" };
 		string s = string.Join(" ", c.Toks.Where(t => t.Kind == TokKind.Word && t.Fold != "please" && t.Fold != "s").Select(t => t.Fold));
 		return phrases.Contains(s);
 	}
@@ -1070,7 +1070,7 @@ public static class BuiltinOperations
 	public static IEnumerable<IntentOperation> Stubs()
 	{
 		yield return new NotYetOp("env.report", "Environment", new Bilingual("Site report", "Rapport du site"), new[] { "give me the site report" }, new[] { "donne-moi le rapport du site" }, c => (c.Has("site") || c.Has("terrain", "lieu")) && c.Has("report", "rapport") && !c.Has("city", "ville"));
-		yield return new NotYetOp("env.weather", "Environment", new Bilingual("Weather and climate of the site", "Météo et climat du site"), new[] { "what is the weather like here" }, new[] { "quel temps fait-il ici" }, c => c.Has("weather", "meteo", "climate", "climat", "temperature", "rain", "pluie", "precipitation") || c.HasPhrase("quel temps") || c.HasPhrase("temps fait"));
+		yield return new NotYetOp("env.weather", "Environment", new Bilingual("Weather and climate of the site", "Météo et climat du site"), new[] { "what is the weather like here" }, new[] { "quel temps fait-il ici" }, c => c.Has("weather", "meteo", "climate", "climat", "temperature", "rain", "pluie", "precipitation", "precipitations", "rainfall", "pluviometrie", "snowfall", "wind", "vent") || c.HasPhrase("quel temps") || c.HasPhrase("temps fait"));
 		yield return new NotYetOp("env.soil", "Environment", new Bilingual("Soil of the site", "Sol du site"), new[] { "what is the soil here" }, new[] { "quel est le sol ici" }, c => c.Has("soil", "soils", "pedologie") || c.Has("sol") && c.Has("quel", "quelle", "quels", "ici") || c.HasPhrase("type de sol"));
 		yield return new NotYetOp("env.hazards", "Environment", new Bilingual("Natural hazards of the site", "Risques naturels du site"), new[] { "is there a flood risk" }, new[] { "y a-t-il un risque d'inondation" }, c => c.Has("flood", "inondation", "hazard", "hazards", "earthquake", "seisme", "landslide", "glissement", "risque", "risques") || c.HasPhrase("flood risk"));
 		yield return new NotYetOp("plants.suggest", "Plants", new Bilingual("Suggest plants for the place", "Suggérer des plantes pour le lieu"), new[] { "which plants suit my garden" }, new[] { "quelles plantes conviennent à mon jardin" }, c => c.Has("plants", "plantes", "flowers", "fleurs", "shrubs", "arbustes") && c.Has("which", "what", "suit", "grow", "quelles", "quels", "conviennent", "poussent", "choose", "choisir", "recommend", "recommande"));

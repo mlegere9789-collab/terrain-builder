@@ -199,3 +199,10 @@ none | mets le soleil au lever du soleil | ASK
 site | mets le soleil à 24:00 | ACT sun.set time=00:00 date=2026-03-16
 site | mets le soleil à 24 h le 21 juin | ACT sun.set time=00:00 date=2026-06-22
 none | zoome sur -33,0472 ; -71,6127 | ACT place.locate place=-33.0472, -71.6127
+# --- après l'exécution du jeu réservé du tour 2 : règles générales pour les classes manquées, testées avec des formulations NOUVELLES (les phrases du tour 2 ne sont pas copiées ici)
+fence | tournez-le de 25 degrés vers la droite | ACT geom.rotate angle=-25
+fence | déplacez-le de 2 m vers l'est | ACT geom.move dx=2
+none | abandonne la demande | ACT meta.cancel
+none | j'adore le soleil | NOP
+none | montre-moi les précipitations du site | NA env.weather
+none | ajoute quelque chose | ASK

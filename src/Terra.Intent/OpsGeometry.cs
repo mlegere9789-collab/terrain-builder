@@ -208,7 +208,7 @@ public sealed class RotateOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = c.Has("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn");
+		bool verb = c.Has("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn", "tournez", "pivotez");
 		if (!verb || c.Has("face", "facing", "regarde", "regardent", "texture", "motif", "pattern") || c.Has("person", "personne", "tree", "arbre", "sun", "soleil"))
 		{
 			return null;
@@ -219,7 +219,7 @@ public sealed class RotateOp : IntentOperation
 		}
 		IntentCall call = new IntentCall { Operation = Id };
 		List<Quantity> angles = c.Quantities.Where(q => q.Kind == UnitKind.Angle).ToList();
-		int vi = c.IndexOfWord("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn");
+		int vi = c.IndexOfWord("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn", "tournez", "pivotez");
 		c.Consume(vi, vi);
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		if (s.NounIndex >= 0)
@@ -315,13 +315,13 @@ public sealed class MoveOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = c.Has("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger");
+		bool verb = c.Has("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
 		if (!verb || c.Has("sun", "soleil", "person", "personne", "tree", "arbre"))
 		{
 			return null;
 		}
 		IntentCall call = new IntentCall { Operation = Id };
-		int vi = c.IndexOfWord("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger");
+		int vi = c.IndexOfWord("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
 		c.Consume(vi, vi);
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		if (s.NounIndex >= 0)

@@ -428,6 +428,11 @@ public sealed class SunSetOp : IntentOperation
 			return Make(0.9, call, r.Question);
 		}
 		string moment = r.Time.Length == 0 ? SunReader.EventWord(c) : "";
+		if (verb < 0 && r.Time.Length == 0 && moment.Length == 0)
+		{
+			// "I like the sun", "the sun is bright today": the sun is mentioned, no time and no verb: nothing is asked for
+			return null;
+		}
 		if (moment.Length > 0)
 		{
 			Question eq = SunReader.EventTime(c, env, r, moment, out string evTime);

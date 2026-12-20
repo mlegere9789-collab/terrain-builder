@@ -240,6 +240,24 @@ public static class RelativeFinder
 						}
 					}
 				}
+				if (r == null && (t.Fold == "lower" || t.Fold == "higher" || t.Fold == "shorter" || t.Fold == "taller"))
+				{
+					// "lower the building to 14 m": an absolute value follows "to", this is not a comparative without an amount
+					bool absoluteFollows = false;
+					for (int a = compLast + 1; a < Math.Min(toks.Count, compLast + 6); a++)
+					{
+						if ((toks[a].Fold == "to" || toks[a].Fold == "at") && StartingAt(a + 1) != null && !usedQuant.Contains(quants.IndexOf(StartingAt(a + 1))))
+						{
+							absoluteFollows = true;
+							break;
+						}
+					}
+					if (absoluteFollows)
+					{
+						i = Math.Max(i, compLast);
+						continue;
+					}
+				}
 				if (r == null)
 				{
 					r = new RelativeChange { Dim = ci.Dim, Mode = RelMode.Scale, Value = 1, First = compFirst, Last = compLast, NeedsValue = true, Word = t.Fold };
