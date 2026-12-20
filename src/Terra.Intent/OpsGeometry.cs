@@ -331,13 +331,13 @@ public sealed class MoveOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = c.Has("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
-		if (!verb || c.Has("sun", "soleil", "person", "personne", "tree", "arbre"))
+		bool verb = OpHelp.IsMoveRequest(c);
+		if (!verb || c.Has("sun", "soleil"))
 		{
 			return null;
 		}
 		IntentCall call = new IntentCall { Operation = Id };
-		int vi = c.IndexOfWord("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
+		int vi = OpHelp.IndexOfAny(c, Lex.VerbMoveObject);
 		c.Consume(vi, vi);
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		if (s.NounIndex >= 0)
@@ -358,6 +358,7 @@ public sealed class MoveOp : IntentOperation
 		c.Consume(q.First, q.Last);
 		string slot = null;
 		double sign = 1;
+		bool usedSide = false;
 		for (int i = 0; i < c.Toks.Count; i++)
 		{
 			if (c.Toks[i].Kind != TokKind.Word)
@@ -386,6 +387,19 @@ public sealed class MoveOp : IntentOperation
 			case "ouest":
 				cand = "dx";
 				sg = -1;
+				break;
+			case "left":
+			case "leftwards":
+			case "gauche":
+				cand = "dx";
+				sg = -1;
+				usedSide = true;
+				break;
+			case "right":
+			case "rightwards":
+			case "droite":
+				cand = "dx";
+				usedSide = true;
 				break;
 			case "up":
 			case "upward":
@@ -417,6 +431,10 @@ public sealed class MoveOp : IntentOperation
 			return Make(0.8, call, OpHelp.Choose("which-direction", "In which direction: north, south, east, west, up or down?", "Dans quelle direction : nord, sud, est, ouest, haut ou bas ?"));
 		}
 		call.Set(slot, sign * q.Si);
+		if (usedSide)
+		{
+			call.Assumptions.Add(OpHelp.B("left and right are read on the plan with north up: left is west, right is east", "la gauche et la droite se lisent sur le plan avec le nord en haut : la gauche est l'ouest, la droite est l'est"));
+		}
 		if (env.Context.Selection.Count() == 0)
 		{
 			return Make(0.9, call, Questions.SelectFirst("the object", "l'objet"));

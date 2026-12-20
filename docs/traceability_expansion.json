@@ -6219,6 +6219,137 @@
     "Terra.Tests.FixI.RenderMemoryFreeTests.AFullerComputerAllowsASmallerPicture",
     "Terra.Tests.FixI.RenderMemoryFreeTests.TheLiveFigureIsBetweenTheFloorAndTheCapAndNeverMoreThanTheMemoryTheProcessMayUse"
    ]
+  },
+  {
+   "id": "FFIXJ-01",
+   "module": "FIX-J",
+   "feature": "QC-5 M2: a request with several groups of people (\"add 3 women, 2 men and a child\", \"add 2 men, 3 women\", FR \"ajoute 3 femmes, 2 hommes et un enfant\") is cut at commas and \"and\" into one add-person step per group, so no group is merged into another or lost",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.ManyGroupsOfPeopleKeepTheirOwnCountAndKind",
+    "Terra.Tests.FixJ.FixJTests.NoGroupOfPeopleIsMergedOrLostAndTheTotalIsKept",
+    "Terra.Tests.FixJ.FixJTests.ADescriptionAfterACommaStaysWithItsPerson"
+   ]
+  },
+  {
+   "id": "FFIXJ-02",
+   "module": "FIX-J",
+   "feature": "QC-5 M3: with a tree, person or building selected, a verb of motion with a direction word (\"move the tree 2 m to the west/left\", FR \"déplace l'arbre de 2 m vers la gauche\") plans a move and never a height change; left and right are read on the plan with north up and the plan says so; with no direction the direction is asked",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.AMoveWithADirectionPlansAMoveNeverAHeight",
+    "Terra.Tests.FixJ.FixJTests.AMoveWithoutADirectionAsksForTheDirectionAndNeverSetsTheHeight",
+    "Terra.Tests.FixJ.FixJTests.LeftAndRightAreReadOnThePlanWithNorthUpAndThePlanSaysSo",
+    "Terra.Tests.FixJ.FixJTests.ChangingAHeightOrAnAgeStillWorks"
+   ]
+  },
+  {
+   "id": "FFIXJ-03",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 lawn: a surface (\"300 m2\", \"300 square metres\", \"300 mètres carrés\") or a size (\"20 m by 15 m\", FR \"20 m sur 15 m\") written with a lawn is a size, not a cutting height; the plan notes that the outline is drawn by the user; real cutting heights are still read and checked",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.ALawnSizeIsNeverACuttingHeightAndIsSaidToBeNotApplied",
+    "Terra.Tests.FixJ.FixJTests.TheAreaOfALawnIsConvertedToSquareMetres",
+    "Terra.Tests.FixJ.FixJTests.ACuttingHeightOfALawnIsStillRead",
+    "Terra.Tests.FixJ.FixJTests.ATooLargeCuttingHeightWithACuttingWordStillAsksWithTheRange"
+   ]
+  },
+  {
+   "id": "FFIXJ-04",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 ages: \"30-year-old\", \"6-month-old\" and a hyphen between a number and a length unit are read like the same words with a space",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.AgesWrittenWithHyphensAreUnderstood",
+    "Terra.Tests.FixJ.FixJTests.AHyphenBetweenANumberAndALengthUnitIsASpace"
+   ]
+  },
+  {
+   "id": "FFIXJ-05",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 materials: \"make the roof terracotta\", \"paint the wall red\", FR \"peins le mur en rouge\" choose a material or a tint (all colour words, not only some) and the roof shape is asked only when no material or colour is given; the plan names the colour, not its hex code",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.AMaterialOrAColourOnARoofOrAWallDoesNotAskForTheRoofShape",
+    "Terra.Tests.FixJ.FixJTests.ARoofRequestWithNoMaterialStillAsksForTheShape",
+    "Terra.Tests.FixJ.FixJTests.ThePlanNamesTheColourNotItsHexValue"
+   ]
+  },
+  {
+   "id": "FFIXJ-06",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 clock times: \"12:00\", \"10:30\", \"02:00\", \"10h30\" are read as 24-hour times; a short hour (\"7\", \"7:30\", \"9h30\") still asks morning or evening; an explicit am/pm/du soir still wins",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.ATimeWrittenLikeA24HourTimeIsATimeAndIsNotAskedAbout",
+    "Terra.Tests.FixJ.FixJTests.ATrulyAmbiguousHourStillAsksMorningOrEvening",
+    "Terra.Tests.FixJ.FixJTests.AnExplicitMorningOrEveningStillWinsOverTheClockStyle"
+   ]
+  },
+  {
+   "id": "FFIXJ-07",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 negation: \"neither a hat nor glasses\", \"without a hat or glasses\", FR \"sans chapeau ni lunettes\" take both off for a new or a selected person (a \"no\" does not reach a thing added after \"and a ...\"; \"but no glasses\" stays with the same person)",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.ANegationReachesEveryMemberOfTheList",
+    "Terra.Tests.FixJ.FixJTests.ANegationDoesNotReachANewThingAddedAfterAnAndWithItsOwnArticleButSoDoesWithout"
+   ]
+  },
+  {
+   "id": "FFIXJ-08",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 wording: the question asked when a request is not understood names the operation in words (\"Add a person\"), never its internal id (\"figure.add_person\"), in English and French",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.TheQuestionAskedWhenARequestIsNotUnderstoodNeverPrintsAnOperationId"
+   ]
+  },
+  {
+   "id": "FFIXJ-09",
+   "module": "FIX-J",
+   "feature": "QC-5 m7 French agreement: colours after a garment are written invariant after \"en\" (\"Veste en noir\", \"Robe en bleu\") so that no gender agreement is needed, and the edit plan names clothes and colours in French instead of enum names",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.FrenchColoursAfterAGarmentAreInvariantNeverDisagreeing",
+    "Terra.Tests.FixJ.FixJTests.TheEditPlanInFrenchNamesTheClothesAndColoursInFrenchNotTheEnumNames"
+   ]
+  },
+  {
+   "id": "FFIXJ-10",
+   "module": "FIX-J",
+   "feature": "QC-5 m7: the refusal quoted back to the user keeps the apostrophes of the request (\"ne rajoute pas d'arbre\")",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.TheQuotedRefusalKeepsTheApostropheOfTheRequest"
+   ]
+  },
+  {
+   "id": "FFIXJ-11",
+   "module": "FIX-J",
+   "feature": "QC-5 m7: coordinates written with hemisphere letters (\"33.0472 S, 71.6127 W\", FR \"O\" for west) are read for places and sun requests; coordinates outside the Earth are not made up",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.CoordinatesWithHemisphereLettersAreRead",
+    "Terra.Tests.FixJ.FixJTests.CoordinatesOutsideTheEarthAreNotMadeUp"
+   ]
+  },
+  {
+   "id": "FFIXJ-12",
+   "module": "FIX-J",
+   "feature": "QC-5 m7: \"add a man near the fountain\" is understood; the place words only say where to click (nothing is looked up) and the plan says so",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.APlaceHintIsUsedUpAndTheAssumptionSaysThePlaceIsClicked"
+   ]
+  },
+  {
+   "id": "FFIXJ-13",
+   "module": "FIX-J",
+   "feature": "QC-5 m7: \"a person who is not walking\" asks what the person should do instead and never sets the negated activity",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.ANegatedActivityAsksWhatToDoInsteadAndNeverSetsTheNegatedOne"
+   ]
+  },
+  {
+   "id": "FFIXJ-14",
+   "module": "FIX-J",
+   "feature": "Fix round J dev sets: 30 English and 30 French fresh phrases (written by the fixer) over many countries and places, with theories like the existing dev sets, and a report of their accuracy",
+   "tests": [
+    "Terra.Tests.FixJ.FixJTests.TheEnglishDevPhrasesOfThisRoundAreAllRight",
+    "Terra.Tests.FixJ.FixJTests.TheFrenchDevPhrasesOfThisRoundAreAllRight",
+    "Terra.Tests.FixJ.FixJTests.TheSetsHaveThirtyPhrasesEachAndRotateOverPlaces",
+    "Terra.Tests.FixJ.FixJTests.DevReport"
+   ]
   }
  ]
 }

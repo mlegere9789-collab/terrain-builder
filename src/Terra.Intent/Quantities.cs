@@ -16,7 +16,9 @@ public enum UnitKind
 	/// <summary>Hours and minutes of a clock or a span (kept apart from ages).</summary>
 	ShortTime,
 	/// <summary>A plain count: 20 trees, a dozen people.</summary>
-	Count
+	Count,
+	/// <summary>A surface: 300 m2, 300 square metres, 2 hectares (Si is square metres).</summary>
+	Area
 }
 
 /// <summary>A number with its unit, converted to SI: metres, degrees, percent as written, years, seconds.</summary>
@@ -627,6 +629,18 @@ public static class QuantityFinder
 			return;
 		}
 		Tok u = toks[k];
+		// "30-year-old", "3-metre": a hyphen glued to the number and to a unit word stands for a space
+		if (u.IsSym("-") && k + 1 < toks.Count && u.Start == toks[k - 1].End && toks[k + 1].Start == u.End && toks[k + 1].Kind == TokKind.Word
+			&& UnitTable.TryUnit(toks[k + 1].Fold, out UnitKind hk, out double hf, out string hn) && (hk == UnitKind.Duration || hk == UnitKind.Length))
+		{
+			k++;
+			u = toks[k];
+		}
+		if (TryArea(toks, q, k, out int areaLast))
+		{
+			next = areaLast + 1;
+			return;
+		}
 		if (u.Kind == TokKind.Symbol)
 		{
 			if (u.Raw == "%")
@@ -734,6 +748,85 @@ public static class QuantityFinder
 		}
 		q.Kind = UnitKind.None;
 		next = k;
+	}
+
+	/// <summary>Surfaces: "300 m2", "300 m²", "300 sqm", "300 square metres", "300 sq ft", "300 mètres carrés", "2 hectares", "1 acre".</summary>
+	private static bool TryArea(IList<Tok> toks, Quantity q, int k, out int last)
+	{
+		last = k;
+		Tok u = toks[k];
+		if (u.Kind == TokKind.Word)
+		{
+			string f = u.Fold;
+			double factor = 0;
+			switch (f)
+			{
+			case "m2":
+			case "sqm":
+			case "m2.":
+				factor = 1.0;
+				break;
+			case "ft2":
+			case "sqft":
+				factor = UnitTable.MetresPerFoot * UnitTable.MetresPerFoot;
+				break;
+			case "ha":
+			case "hectare":
+			case "hectares":
+				factor = 10000.0;
+				break;
+			case "acre":
+			case "acres":
+				factor = 4046.8564224;
+				break;
+			}
+			if (factor > 0)
+			{
+				SetArea(q, factor, f, k);
+				last = k;
+				return true;
+			}
+			// "square metres", "sq m", "sq ft"
+			if ((f == "square" || f == "sq") && k + 1 < toks.Count && toks[k + 1].Kind == TokKind.Word && UnitTable.TryUnit(toks[k + 1].Fold, out UnitKind sk, out double sf, out string sn) && sk == UnitKind.Length)
+			{
+				SetArea(q, sf * sf, "m2", k + 1);
+				last = k + 1;
+				return true;
+			}
+			// "mètres carrés", "m carrés", "pieds carrés"
+			if (k + 1 < toks.Count && toks[k + 1].Kind == TokKind.Word && (toks[k + 1].Fold == "carre" || toks[k + 1].Fold == "carres" || toks[k + 1].Fold == "carree" || toks[k + 1].Fold == "carrees") && UnitTable.TryUnit(f, out UnitKind ck, out double cf, out string cn) && ck == UnitKind.Length)
+			{
+				SetArea(q, cf * cf, "m2", k + 1);
+				last = k + 1;
+				return true;
+			}
+			// "m²" and "m^2": the unit followed by the exponent
+			if (UnitTable.TryUnit(f, out UnitKind uk, out double uf, out string un) && uk == UnitKind.Length && k + 1 < toks.Count && toks[k + 1].Start == u.End)
+			{
+				Tok e = toks[k + 1];
+				if (e.Kind == TokKind.Symbol && e.Raw == "\u00B2")
+				{
+					SetArea(q, uf * uf, "m2", k + 1);
+					last = k + 1;
+					return true;
+				}
+				if (e.IsSym("^") && k + 2 < toks.Count && toks[k + 2].Kind == TokKind.Number && toks[k + 2].Num.Value == 2.0)
+				{
+					SetArea(q, uf * uf, "m2", k + 2);
+					last = k + 2;
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static void SetArea(Quantity q, double factor, string name, int lastTok)
+	{
+		q.Kind = UnitKind.Area;
+		q.UnitText = name;
+		q.Si = q.Value * factor;
+		q.Last = lastTok;
 	}
 
 	private static void Set(Quantity q, UnitKind kind, double factor, string name, int lastTok)
