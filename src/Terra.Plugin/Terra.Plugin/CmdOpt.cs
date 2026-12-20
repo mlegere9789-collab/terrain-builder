@@ -7,6 +7,7 @@ namespace Terra.Plugin;
 /// <summary>
 /// The option names of the commands: the name stays English letters and digits (it is what macros and scripts type), the label is the name in the language of Rhino
 /// (string table keys cmd.opt.&lt;Name&gt;, letters and digits only so that the label can be typed too).
+/// Names and list items are built by <see cref="OptionPair.Of(string, string)"/>, which compacts both halves to letters and digits; the value after a name is display text and goes through <see cref="OptionPair.Value"/>.
 /// </summary>
 internal static class CmdOpt
 {
@@ -37,7 +38,7 @@ internal static class CmdOpt
 
 	public static LocalizeStringPair Pair(string name)
 	{
-		return new LocalizeStringPair(name, Label(name));
+		return OptionPair.Of(name, Label(name));
 	}
 
 	/// <summary>The value shown after an option name ("Yes", "No", "none", "auto" and numbers): the word is localised, anything else is shown as it is.</summary>
@@ -63,7 +64,7 @@ internal static class CmdOpt
 				local = e;
 				break;
 		}
-		return new LocalizeStringPair(e, local);
+		return OptionPair.Value(e, local);
 	}
 
 	/// <summary>The items of an option list, each with its label.</summary>

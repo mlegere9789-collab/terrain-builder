@@ -81,6 +81,8 @@ public sealed class TerraPlugin : PlugIn
 	{
 		Terra.Core.Localization.French = AppearanceSettings.LanguageIdentifier == 1036;
 		Accessibility.FontScale = ((PlugIn)this).Settings.GetDouble("uiScale", 1.0);
+		Terra.Core.ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly);
+		Terra.Core.ChoiceLists.Register(typeof(Terra.AnyPlace.ProviderChoices).Assembly);
 		try
 		{
 			string @string = ((PlugIn)this).Settings.GetString("machineSpeed", "");
