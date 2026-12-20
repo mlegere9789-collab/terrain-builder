@@ -2761,6 +2761,8 @@
    "feature": "Summary kept in the Rhino file (round trip, unknown formats ignored, shared keys) and the model note in both languages",
    "tests": [
     "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheSummaryRoundTrips",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheSummaryCarriesTheMonthlyNormalsThatTheTreesAndLawnsToolTakesAsMeasuredNormals",
+    "Terra.Tests.Env.EnvUiAndDocSummaryTests.ASummaryWithoutAClimateOrWithAnIncompleteOneGivesNoMonthlyClimate",
     "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheSummaryOfASiteWithNoClimateHasNullsNotZeros",
     "Terra.Tests.Env.EnvUiAndDocSummaryTests.ASummaryThisVersionDoesNotUnderstandIsIgnored",
     "Terra.Tests.Env.EnvUiAndDocSummaryTests.TheKeysAreTheOnesOtherToolsRead",

@@ -165,7 +165,25 @@ public sealed class EnvDocSummary
 
 	public string SoilTexture { get; set; } = "";
 
+	/// <summary>Monthly normals (January to December) for the tools that need the climate without asking the services again (the trees and lawns tool takes them as measured normals); empty when the climate was not loaded.</summary>
+	public double[] TminC { get; set; } = new double[0];
+
+	public double[] TmaxC { get; set; } = new double[0];
+
+	public double[] PrecipMm { get; set; } = new double[0];
+
 	public string GeneratedUtc { get; set; } = "";
+
+	/// <summary>The monthly normals in the form the trees and lawns module uses, or null when the summary has no complete climate.</summary>
+	public Terra.Flora.MonthlyClimate ToMonthlyClimate()
+	{
+		if (TminC.Length != 12 || TmaxC.Length != 12 || PrecipMm.Length != 12)
+		{
+			return null;
+		}
+		Terra.Flora.MonthlyClimate c = new Terra.Flora.MonthlyClimate { TminC = (double[])TminC.Clone(), TmaxC = (double[])TmaxC.Clone(), PrecipMm = (double[])PrecipMm.Clone(), Latitude = Latitude, Zone = Koppen };
+		return c.Validate() == null ? c : null;
+	}
 
 	public static EnvDocSummary From(SiteData d)
 	{
@@ -181,6 +199,9 @@ public sealed class EnvDocSummary
 			MeanTempC = d.Climate != null ? d.Climate.MeanTempC : double.NaN,
 			PrecipAnnualMm = d.Climate != null ? d.Climate.PrecipAnnualMm : double.NaN,
 			SoilTexture = d.Soil != null ? d.Soil.Texture : "",
+			TminC = d.Climate != null && d.Climate.TminC.All((double v) => !double.IsNaN(v)) ? d.Climate.TminC.Select((double v) => Math.Round(v, 2)).ToArray() : new double[0],
+			TmaxC = d.Climate != null && d.Climate.TmaxC.All((double v) => !double.IsNaN(v)) ? d.Climate.TmaxC.Select((double v) => Math.Round(v, 2)).ToArray() : new double[0],
+			PrecipMm = d.Climate != null && d.Climate.PrecipMm.All((double v) => !double.IsNaN(v)) ? d.Climate.PrecipMm.Select((double v) => Math.Round(v, 1)).ToArray() : new double[0],
 			GeneratedUtc = d.GeneratedUtc.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)
 		};
 	}
@@ -224,6 +245,18 @@ public sealed class EnvDocSummary
 					w.WriteNumber("precipAnnualMm", Math.Round(PrecipAnnualMm, 0));
 				}
 				w.WriteString("soilTexture", SoilTexture);
+				foreach (KeyValuePair<string, double[]> kv in new[] { new KeyValuePair<string, double[]>("tminC", TminC), new KeyValuePair<string, double[]>("tmaxC", TmaxC), new KeyValuePair<string, double[]>("precipMm", PrecipMm) })
+				{
+					if (kv.Value.Length == 12)
+					{
+						w.WriteStartArray(kv.Key);
+						foreach (double v in kv.Value)
+						{
+							w.WriteNumberValue(v);
+						}
+						w.WriteEndArray();
+					}
+				}
 				w.WriteString("generatedUtc", GeneratedUtc);
 				w.WriteEndObject();
 			}
@@ -249,6 +282,14 @@ public sealed class EnvDocSummary
 				}
 				Func<string, double> num = (string n) => r.TryGetProperty(n, out JsonElement v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : double.NaN;
 				Func<string, string> str = (string n) => r.TryGetProperty(n, out JsonElement v) && v.ValueKind == JsonValueKind.String ? v.GetString() : "";
+				Func<string, double[]> arr = (string n) =>
+				{
+					if (!r.TryGetProperty(n, out JsonElement v) || v.ValueKind != JsonValueKind.Array || v.GetArrayLength() != 12 || v.EnumerateArray().Any((JsonElement e) => e.ValueKind != JsonValueKind.Number))
+					{
+						return new double[0];
+					}
+					return v.EnumerateArray().Select((JsonElement e) => e.GetDouble()).ToArray();
+				};
 				EnvDocSummary s = new EnvDocSummary
 				{
 					Name = str("name"),
@@ -261,6 +302,9 @@ public sealed class EnvDocSummary
 					MeanTempC = num("meanTempC"),
 					PrecipAnnualMm = num("precipAnnualMm"),
 					SoilTexture = str("soilTexture"),
+					TminC = arr("tminC"),
+					TmaxC = arr("tmaxC"),
+					PrecipMm = arr("precipMm"),
 					GeneratedUtc = str("generatedUtc")
 				};
 				return EnvPlace.IsValid(s.Latitude, s.Longitude) ? s : null;

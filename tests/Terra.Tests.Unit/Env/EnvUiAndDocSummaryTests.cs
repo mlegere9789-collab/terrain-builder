@@ -251,6 +251,33 @@ public class EnvUiAndDocSummaryTests
 	}
 
 	[Fact]
+	public void TheSummaryCarriesTheMonthlyNormalsThatTheTreesAndLawnsToolTakesAsMeasuredNormals()
+	{
+		SiteData d = Data();
+		EnvDocSummary back = EnvDocSummary.FromJson(EnvDocSummary.From(d).ToJson());
+		Assert.Equal(12, back.TminC.Length);
+		Terra.Flora.MonthlyClimate c = back.ToMonthlyClimate();
+		Assert.NotNull(c);
+		Assert.Null(c.Validate());
+		Assert.Equal(Math.Round(d.Climate.TmaxC[0], 2), c.TmaxC[0]);
+		Assert.Equal(Math.Round(d.Climate.PrecipMm[6], 1), c.PrecipMm[6]);
+		Assert.Equal(-33.04, c.Latitude);
+		Assert.Equal("Csb", c.Zone);
+		// the module that makes lawn plans accepts them and finds the same Koppen zone again
+		Assert.Equal("Csb", Terra.Flora.Koppen.Classify(c.TmeanC, c.PrecipMm, c.Latitude));
+	}
+
+	[Fact]
+	public void ASummaryWithoutAClimateOrWithAnIncompleteOneGivesNoMonthlyClimate()
+	{
+		Assert.Null(new EnvDocSummary { Latitude = 1, Longitude = 2 }.ToMonthlyClimate());
+		string broken = "{\"format\":1,\"latitude\":1,\"longitude\":2,\"tminC\":[1,2,3],\"tmaxC\":[1,2,3],\"precipMm\":[1,2,3]}";
+		Assert.Null(EnvDocSummary.FromJson(broken).ToMonthlyClimate());
+		string inverted = "{\"format\":1,\"latitude\":1,\"longitude\":2,\"tminC\":[10,10,10,10,10,10,10,10,10,10,10,10],\"tmaxC\":[0,0,0,0,0,0,0,0,0,0,0,0],\"precipMm\":[1,1,1,1,1,1,1,1,1,1,1,1]}";
+		Assert.Null(EnvDocSummary.FromJson(inverted).ToMonthlyClimate());
+	}
+
+	[Fact]
 	public void TheSummaryOfASiteWithNoClimateHasNullsNotZeros()
 	{
 		using (TempDir dir = new TempDir())
