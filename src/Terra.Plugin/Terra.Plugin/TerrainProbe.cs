@@ -137,7 +137,7 @@ public sealed class TerrainProbe : TerraCommand
 			(num2, num3, num4) = modelTransform.Invert(val4.X, val4.Y, val4.Z);
 		}
 		var (value, value2) = ModelCrs.ToLonLat(text, num2, num3);
-		RhinoApp.WriteLine(Loc.F("cmd.terrainprobe.04", val4.X, val4.Y, val4.Z, text, num2, num3, value2, value, num4, modelTransform.Exaggeration, ((modelTransform.RotationDeg != 0.0) ? $", rotation {modelTransform.RotationDeg:0.###} deg undone" : "")));
+		RhinoApp.WriteLine(Loc.F("cmd.terrainprobe.04", val4.X, val4.Y, val4.Z, text, num2, num3, value2, value, num4, modelTransform.Exaggeration, ((modelTransform.RotationDeg != 0.0) ? Loc.F("cmd.terrainprobe.rot", modelTransform.RotationDeg) : "")));
 		if (job != null)
 		{
 			List<IDisposable> list2 = null;

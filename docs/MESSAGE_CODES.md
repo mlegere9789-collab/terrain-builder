@@ -1,6 +1,45 @@
 # Message codes
 
-Codes of the original 1.0.0 are listed in `docs/recovered_1.0.0`. This file records codes allocated by the rebuild modules.
+Codes of the original 1.0.0 are listed in the last section of this file (generated from the message catalog) and in `docs/recovered_1.0.0`. The rebuild modules allocated theirs as recorded below.
+`MessageCodeAuditTests` (tests/Terra.Tests.Unit/Global) parses this file and every code of `src/` and fails on: a code defined outside the range of its project, a code defined by two projects without being listed as shared,
+two overlapping ranges, a code used in `src/` but not documented here, a documented code that no source uses, and a code whose English or French text is missing from the string tables.
+
+## Final allocation
+
+E blocks the action, W warns and goes on, I informs. Each range belongs to one library (the rows say which); the 1.0.0 base libraries share the legacy numbers 1 to 899, where one number may be a family of related messages (for example E100 is "an input of the command cannot be used", with the reason in its text).
+Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `msg.CODE.en`, `.fixen`, `.text` and `.fix`.
+
+| Range | Projects | Module and state |
+|---|---|---|
+| 1-899 | Terra.Audit, Terra.Cli, Terra.Core, Terra.Geodesy, Terra.Gh, Terra.IO, Terra.Install, Terra.Mosaic, Terra.Pipeline, Terra.Plugin, Terra.Rhino, Terra.Style, Terra.Surface, Terra.UI, Terra.Verify | 1.0.0 base (recovered); see the last section |
+| 900-939 | Terra.City | M1 city: 900-911 used (see the city section) |
+| 1040-1049 | Terra.AnyPlace | A1 any place: 1040-1049 all used |
+| 1050-1059 | Terra.Env | M3 site data: 1050-1059 all used |
+| 1060-1079 | Terra.Plants | M5 plants: all twenty used (E1060-E1068, W1069-W1076, I1077-I1079) |
+| 1340-1359 | Terra.Plants | M5 plants, extension: reserved, none used yet (the first range had no spare code left) |
+| 1080-1099 | Terra.Render | M6 render: 1080-1099 all used |
+| 1100-1109 | Terra.Sun | M2 sun and shadow: 1100-1109 all used |
+| 1110-1119 | Terra.Intent | M4 natural language: 1110-1119 used |
+| 1120-1139 | Terra.Core | audit-fix round (shared): I1120 used, 1121-1139 reserved |
+| 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
+| 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
+| 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, 1405-1409 reserved |
+
+The ranges 1300-1339 and 1380-1409 are outside the numbers first planned (1040-1139): the modules were rebuilt in parallel and each took a free block so that the catalogs cannot collide when merged. The numbers 1140-1299 (except the old 1203, which no source uses any more), 1360-1379 and 1410 and above are free.
+
+## Shared codes
+
+A code defined in one library and used by another through the first library's message factory. The audit requires every code defined by two or more non-base projects, or used outside its range, to be listed here.
+
+| Code | Defined by | Also used by | Why |
+|---|---|---|---|
+| E1104 | Terra.Sun | Terra.Render, Terra.Intent | "the place of the model is not known": a picture of the sun and a rendering need the same place, so the render module asks the sun module's resolver and returns the same message |
+| E1105 | Terra.Sun | Terra.Render, Terra.Intent | "a typed date or time is invalid": the render module and the natural-language module read dates through the sun module's parser |
+| E1108 | Terra.Sun | Terra.Render | "the year is outside 1 to 6000": same parser |
+| E1041 | Terra.AnyPlace | Terra.Env | "this place is not in the built-in list": the site report resolves names through the place module |
+| E201 | Terra.Core | Terra.City, Terra.UI, Terra.Plugin | "no coordinate system": nothing assumes one (the 1.0.0 code, used by the new modules unchanged) |
+
+Render, Plants, Flora, Materials and Figures have no other shared code. When two libraries need the same text they share the code like this rather than taking a second number.
 
 ## M-MATERIALS (Terra.Materials): 1300 to 1319
 
@@ -25,7 +64,6 @@ Codes from the free range 1300-1319 were used instead of the "next free numbers"
 | W1314 | Warn | Nothing to undo: the objects carry no Terrain Builder material |
 
 Codes 1315-1319 are reserved for this module.
-Codes follow the original allocation (see the plan). Ranges: E/W/I 1040-1049 AnyPlace, 1050-1059 Env, 1060-1079 Plants, 1080-1099 Render, 1100-1119 gaps (sun/NL), 1120-1139 audit-fix round, 1203 FIXD gather. Modules whose range was not allocated in the brief take the next free block and record it here.
 
 ## 1040-1049: any place on Earth (A1 AnyPlace, library Terra.AnyPlace)
 
@@ -95,18 +133,6 @@ E = blocks the action, W = warns and goes on, I = information. The English and F
 | W1398 | The cutting height {0} mm is outside the range {1} to {2} mm that this mixture tolerates. | La hauteur de coupe de {0} mm sort de la plage de {1} à {2} mm que ce mélange tolère. |
 Codes follow the original allocation (E blocks, W warns, I informs). Text lives in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `msg.CODE.en`, `.fixen`, `.text` and `.fix`.
 
-| Range | Module | Notes |
-|---|---|---|
-| 1040-1049 | AnyPlace | |
-| 1050-1059 | Environment data | |
-| 1060-1079 | Plants | |
-| 1080-1099 | Render | allocated and used, see below |
-| 1060-1079 | **Plants (M5)** | allocated and used, see below |
-| 1080-1099 | Render | |
-| 1100-1109 | **Sun and shadow (M2)** | allocated and used, see below |
-| 1110-1119 | gaps (natural-language layer and other) | free for the Intent module |
-| 1120-1139 | audit-fix round | |
-
 ## 1100-1109 Sun and shadow
 
 | Code | Severity | Meaning | Where |
@@ -155,6 +181,7 @@ Range reserved for the city module: E/W/I 900 to 939. The ranges named in the co
 | I901 | Info | City updated: unchanged, changed, new, removed |
 | I902 | Info | Exported to a file |
 | I903 | Info | An object was changed |
+| I000 | Info | An explanatory line of the planning advice (an `AdviceItem`); it has no number of its own and carries a catalog key instead |
 
 A missing coordinate system uses the existing `E201` (nothing is assumed).
 ## 1320-1339: people, animals and crowds (M-FIGURES, library Terra.Figures)
@@ -269,3 +296,216 @@ English and French texts are the templates of `RenderMessages.Templates` and are
 | E1099 | block | the scene is too large to render (more than 60 million triangles) | `RenderPipeline` |
 
 A bad place, date or time reuses the sun codes `E1104`, `E1105` and `E1108`.
+
+## 1.0.0 base codes (1 to 899)
+
+Generated by `scripts/gen_message_codes_doc.py` from the message catalog; the French text is `msg.CODE.text`. One number may serve a family of related messages; the exact words are in the text of each use.
+
+<!-- legacy-begin -->
+| Code | Severity | English text |
+|---|---|---|
+| E050 | Block | {0} warning(s) need acknowledgement before building: {1} |
+| E051 | Block | {0} warning(s) stop the build because Treat WARN as is set to Block: {1} |
+| E100 | Block | {0} |
+| E101 | Block | This file is not a recognized elevation format. |
+| E102 | Block | The file is damaged or incomplete (expected {0} bytes, found {1}). |
+| E103 | Block | A photo changed since the job was saved. |
+| E104 | Block | This file could not be read as {0}: it is damaged or not valid. |
+| E110 | Block | Unsupported file feature: {0}. |
+| E120 | Block | Mosaic tiles overlap with different values or no overlap rule was chosen. |
+| W120 | Warn | Tiles {0} and {1} overlap by {2}x{3} nodes; rule {4} applied. |
+| E121 | Block | The overlap rule 'newest edition' needs an edition date in the sidecar of both tiles. |
+| E122 | Block | Unknown overlap rule '{0}' for seam {1}. |
+| E123 | Block | The seam blend width {0} nodes is too large for tiles {1} and {2}. |
+| E124 | Block | Unknown overlap rule '{0}'. |
+| E125 | Block | The file contains NaN or infinite elevations. |
+| E130 | Block | The requested area is empty or outside the data. |
+| E131 | Block | The outline does not enclose an area. |
+| E132 | Block | The outline crosses itself. |
+| E133 | Block | A point-cloud file could not be read. |
+| E135 | Block | The point-cloud surface needs a point-cloud file (LAS, LAZ, COPC, PLY, PCD, E57 or a text file of points). |
+| E140 | Block | Estimated {0} faces exceeds the hard budget of {1}. |
+| E150 | Block | Adaptive reconstruction requires every node in the area to have data. |
+| E160 | Block | The area must be a single connected region to build a solid. |
+| E170 | Block | Adaptive reconstruction needs a rectangular area. |
+| E171 | Block | The maximum vertical error must be a number from 0 upward. |
+| E172 | Block | The point lattice must be between 0 and 1000 millimetres. |
+| E173 | Block | A point lies more than {0} km from the area; the exact predicates need a smaller extent. |
+| E174 | Block | The thinning cell must be larger than zero. |
+| E175 | Block | The grid step for point-cloud input must be larger than zero. |
+| E180 | Block | This job was saved by a newer version of the plug-in (job format {0}; this version reads up to {1}). |
+| E181 | Block | Break line '{0}' cannot be used: {1}. |
+| E182 | Block | The target of {0} faces is below the {1} faces that the area edge, the break lines and the detail zones already need. |
+| E183 | Block | The build has used {0} s and exceeds the time budget of {1} s (stopped in: {2}). |
+| E184 | Block | The build is using {0} MB and exceeds the memory budget of {1} MB (stopped in: {2}). |
+| E185 | Block | The build is estimated to need {0} MB, which exceeds the memory budget of {1} MB. |
+| E186 | Block | The region for local re-detail cannot be used: {0}. |
+| E187 | Block | The level-of-detail set cannot be built: {0}. |
+| E188 | Block | The chunked build cannot be used: {0}. |
+| E190 | Block | Two areas are called '{0}'. |
+| E192 | Block | The setting {0} is outside its allowed range. |
+| E195 | Block | The service only listens on the loopback address unless remote access is switched on. |
+| E196 | Block | Remote access needs a token. |
+| E198 | Block | A setting could not be applied. |
+| E201 | Block | No coordinate system found in the file. |
+| E202 | Block | Tiles use different height systems (IGN69 and IGN78C). |
+| E203 | Block | The placement in the file, its name and its sidecar disagree by {0} m. |
+| E204 | Block | Raster type unclear (PixelIsArea or PixelIsPoint). |
+| E205 | Block | A tile is off the common grid by {0} steps. |
+| E206 | Block | Tiles of different products ({0}) cannot be mixed in one terrain. |
+| E207 | Block | The coordinate system {0} is not a plane in metres, so the node grid, areas and volumes cannot be trusted. |
+| E208 | Block | Snap to nodes is off, but the area edge has no valid elevation data around it to interpolate from. |
+| E210 | Block | This photo has no known position on the ground. |
+| E211 | Block | The photo(s) do not overlap the area. |
+| E212 | Block | The photo is georeferenced in {0}, which this build cannot convert to Lambert-93. |
+| E214 | Block | The control points are (nearly) coplanar: a DLT cannot give the camera. |
+| E220 | Block | The archive has {0} entries (limit {1}). |
+| E221 | Block | The archive would expand to {0} GB (limit {1} GB). |
+| E222 | Block | An archive entry tries to write outside the extraction folder and was skipped. |
+| E223 | Block | An archive entry has an absurd compression ratio (possible zip bomb) and was skipped. |
+| E230 | Block | The {0} was not written because the mask layer is Off. |
+| E231 | Block | The printed shell thickness does not give a thickness between 0.1 and 500 m at this print scale. |
+| E232 | Block | The shell is thicker than the terrain can be offset: its bottom would fold over itself. |
+| E233 | Block | The NURBS patch overlap must be smaller than the patch size. |
+| E301 | Block | Topology check failed. |
+| W301 | Warn | Tile {0} is missing from the grid. |
+| E302 | Block | The terrain is not ground only: the source includes buildings, vegetation or heights above ground. |
+| W302 | Warn | {0} nodes have no data ({1}% of tile {2}). |
+| W303 | Warn | This is an {0} (surface) model: buildings and trees are included. |
+| W304 | Warn | Steps differ between tiles ({0} m and {1} m). |
+| W305 | Warn | The area is {0} km from the Rhino origin; precision may suffer. |
+| W306 | Warn | Earth anchor accuracy is about 8 cm beyond 1 km. |
+| W307 | Warn | Data acquired {0} to {1}; changes since are not shown. |
+| W308 | Warn | Smoothing is enabled; heights no longer equal the data. |
+| W309 | Warn | Estimated {0} million faces exceeds the budget of {1} million. |
+| W310 | Warn | The area extends beyond the data and was clipped to the nodes that exist ({0} x {1} instead of {2} x {3}). |
+| W311 | Warn | The photo(s) cover {0} of the terrain; the rest keeps the elevation colours. |
+| W313 | Warn | The control points of {0} fit with an RMS of {1} m, more than two photo pixels ({2} m). |
+| W314 | Warn | The camera of {0} reproduces its control points with an RMS of {1} px. |
+| W315 | Warn | {0} is larger than the pixel budget and was reduced by {1} (box filter). |
+| W320 | Warn | A nested archive was not opened. |
+| W321 | Warn | The build is estimated to need {0} MB, close to the memory budget of {1} MB. |
+| W322 | Warn | The build is estimated to take {0} s, longer than the time budget of {1} s. |
+| W323 | Warn | The face budget would be exceeded at e = {0} m; e was raised to {1} m to stay within {2} faces. |
+| W324 | Warn | The target of {0} faces was met with {1} faces (the nearest the mesh can reach). |
+| W325 | Warn | The build is estimated to take about {0} s. |
+| W330 | Warn | The pulse density is {0} per m2, well below the {1} per m2 that IGN specifies [S1]. |
+| W331 | Warn | A line with fewer than three vertices cannot bound an area and was ignored. |
+| W332 | Warn | {0} points are flagged as withheld and are ignored. |
+| W333 | Warn | The area is the convex hull of the {0} point(s) in the file. |
+| W334 | Warn | The selected classes ({0}) include points that are not bare earth: the terrain will contain vegetation, buildings or structures. |
+| W335 | Warn | Polygon {0} has {1} hole(s); they are excluded from the area (bridged outline). |
+| W336 | Warn | The file holds {0} areas; area {1} ({2}) was used. |
+| W337 | Warn | The selected tiles form {0} separate pieces; the first was used. |
+| W338 | Warn | {0} is a mesh ({1} faces): only its {2} vertices are read, as points. |
+| E340 | Block | The project origin is not valid. |
+| I340 | Info | Origin: {0} |
+| W340 | Warn | Raw map coordinates keep the model {0} km from the Rhino origin. A double keeps only {1} m resolution there, but single-precision values (meshes, display, many Rhino commands) round to {2} m. |
+| E341 | Block | This coordinate system definition cannot be used. |
+| I341 | Info | Heights: {0} |
+| W341 | Warn | The chosen origin is {0} km from the area ({1}); the model sits far from the Rhino origin. |
+| E342 | Block | The height conversion cannot be done. |
+| W342 | Warn | The {0} correction varies by {1} mm across the source tiles; it is applied node by node, not as one number. |
+| E343 | Block | The position text could not be understood. |
+| W350 | Warn | {0} |
+| W351 | Warn | {0} nodata nodes were left void (holes deeper than the maximum fill distance or outside the other source). |
+| W352 | Warn | Seam blending is ON (width {0} nodes): heights within {1} nodes of {2} tile seam(s) were changed by up to {3} m. |
+| W353 | Warn | Water areas were flattened to exactly 0 m ({0} nodes changed, up to {1} m). |
+| W354 | Warn | The area needs an estimated {0} MB (budget {1} MB) for {2} nodes. |
+| W355 | Warn | The build is estimated to take about {0} s (budget {1} s). |
+| W360 | Warn | The shapefile has no .prj file; the coordinate system was guessed from the numbers. |
+| W361 | Warn | The GeoJSON file has no crs member and its coordinates are not degrees; they were taken as the coordinate system of the model. |
+| W362 | Warn | An open line was closed with a straight segment to form a boundary. |
+| W363 | Warn | A polygon had only counter-clockwise rings; the first was taken as the outline. |
+| W381 | Warn | Tile {0} is missing and covers {1}% of your area, which will be empty there. |
+| W383 | Warn | Snap to nodes is off, but a {0} area always follows the node grid. |
+| W384 | Warn | Print scale {0} was given together with a model scale; the model scale was kept. |
+| W390 | Warn | The mask layer is Off, so {0} filled node(s) that are not source data are not shown on a layer of their own. |
+| W391 | Warn | The shell offset directions were smoothed because the exact surface normals fold at this thickness. |
+| W392 | Warn | A section lies outside the terrain: its profile is empty. |
+| W393 | Warn | A section has gaps where it leaves the terrain or crosses nodata. |
+| W394 | Warn | The same file was loaded twice: two of the files have identical content. |
+| W395 | Warn | Two different files are the same tile of the IGN grid. |
+| W396 | Warn | The contours were extracted from the model's own mesh, not from the exact grid, because the exact grid of this area would not fit the memory budget. |
+| E397 | Block | The conversion to Rhino geometry failed and the document was not changed. |
+| I397 | Info | The conversion was stopped with Esc and the document was not changed. |
+| W397 | Warn | This step is taking long: converting a large terrain to Rhino geometry (especially a Brep of 100,000 faces or more) can take minutes. |
+| W398 | Warn | The step that was running cannot be interrupted: it finishes in the background and its result is discarded. |
+| W399 | Warn | Converting this many faces to a Brep can take several minutes (open item R-03). |
+| E401 | Block | The solid cannot be closed over nodata. |
+| E402 | Block | Verification failed: maximum node difference {0} m exceeds tolerance {1} m. |
+| E403 | Block | Export check failed: re-imported file differs by {0} m. |
+| E410 | Block | The base elevation must be below the lowest terrain point. |
+| E411 | Block | The shell thickness must be a positive number. |
+| E412 | Block | The base elevation must be a finite number. |
+| E431 | Block | This solid has {0} faces; the built-in {1} writer is meant for small solids (up to {2} faces). |
+| E432 | Block | The {0} file could not be written: {1} |
+| E433 | Block | The re-imported {0} file is not valid: {1} |
+| E434 | Block | Export format '{0}' is not known. |
+| E435 | Block | The reproducibility check could not be run: {0} |
+| E436 | Block | Unknown unit '{0}'. |
+| E437 | Block | '{0}' is written by Rhino's own exporter, not by the built-in writers. |
+| E438 | Block | No NURBS patch could be built: every block contains nodata or lies outside the area. |
+| E439 | Block | Unknown report format '{0}'. |
+| E440 | Block | The NURBS export covers only part of the area: {0} of {1} blocks were left out because they contain nodata. |
+| E501 | Block | NurbsSurface.CreateThroughPoints failed. |
+| I501 | Info | Verification passed for all ten guarantees. |
+| I502 | Info | Verification passed; {0} of 10 guarantees were checked as PASS and {1} are not applicable or informational ({2}). |
+| I511 | Info | {0}: re-imported file matches within {1} m (allowed {2} m). |
+| I520 | Info | {0} |
+| I560 | Info | {0} |
+| I570 | Info | {0} region(s) of the terrain model hold no ground point in the data ({1} m2); {2} of them lie under buildings. |
+| E601 | Block | {0} contour levels would be created. |
+| E602 | Block | {0} grid lines would be created. |
+| E603 | Block | The tile index answered in a format this plug-in does not understand. |
+| E604 | Block | The tile name '{0}' or its address is not safe to use. |
+| E605 | Block | Downloading is switched off (offline mode). |
+| E606 | Block | The downloaded file {0} does not match its published checksum. |
+| W606 | Warn | No published checksum for {0}: the file is stored, and its SHA-256 is recorded, but it could not be checked against the service. |
+| I607 | Info | {0} tile(s), {1} MB. |
+| E608 | Block | The downloaded file {0} is not the kind of file it should be: {1}. |
+| E610 | Block | A contour vertex is not a finite number; the shapefile was not written. |
+| E611 | Block | The shapefile would exceed 2 GB. |
+| E612 | Block | An elevation does not fit the attribute table. |
+| E620 | Block | The IGN imagery service could not be reached or did not answer: {0}. |
+| E621 | Block | The IGN imagery service refused the request: {0}. |
+| E622 | Block | The IGN imagery for this area is not in the local cache and offline mode is on. |
+| E623 | Block | The imagery service address is not safe to use. |
+| E624 | Block | The area needs {0} imagery requests (limit {1}). |
+| E625 | Block | The imagery service returned a file that is not the requested picture: {0}. |
+| W626 | Warn | The imagery service has no picture for this area (it returned a blank image); the terrain keeps its elevation colours. |
+| W627 | Warn | The requested resolution {0} m per pixel is finer than the {1} m of the source images; the service enlarges them. |
+| I628 | Info | IGN imagery: {0} request(s), {1} from the local cache, {2} pixels. |
+| E629 | Block | The IGN imagery is requested in Lambert-93 (EPSG:2154) but the elevation data is in {0}. |
+| E701 | Block | The colour ramp is not valid. |
+| W701 | Warn | The preset contains settings this version ignores. |
+| E702 | Block | The style preset file cannot be used. |
+| W702 | Warn | Too few ground points under the footprint to fit a slope. |
+| E703 | Block | The footprint file cannot be read. |
+| W703 | Warn | Part of the footprint is outside the terrain data. |
+| E704 | Block | The section or profile path is not valid. |
+| E705 | Block | The material scheme is not valid. |
+| E706 | Block | The layer scheme is not valid. |
+| E707 | Block | The settings preset file cannot be used. |
+| W710 | Warn | The preset contains settings this version does not have. |
+| E780 | Block | The plinth is taller than the terrain edge: its top would be at or above the lowest terrain edge point. |
+| I780 | Info | Terrain-only guarantee holds. |
+| W780 | Warn | Clean walls did not reduce this solid. |
+| E781 | Block | The plinth settings are not valid. |
+| W781 | Warn | The printer check found problems. |
+| E782 | Block | The stepped base settings are not valid. |
+| W782 | Warn | The control-point surface of {0} deviates up to {1} m from the nodes (tolerance {2} m). |
+| E783 | Block | Tile alignment keys do not fit. |
+| E784 | Block | The label cannot be engraved here. |
+| E785 | Block | The context layer sources are not usable. |
+| E786 | Block | The cut and fill design is not valid. |
+| E787 | Block | The machine profile is not valid. |
+| E788 | Block | The source snapshot is damaged or does not match. |
+| E790 | Block | A quad mesh needs the exact grid surface. |
+| E791 | Block | The tolerance of the control-point surface must be a positive number. |
+| W800 | Warn | The file has no coordinate system; the job's {0} is used. |
+| W801 | Warn | The point cloud carries no classification; every point is treated as class {0}. |
+| E802 | Block | The text file has no usable x, y and z columns. |
+| W804 | Warn | The raster was re-gridded from {0} to {1}; heights at the new nodes are interpolated. |
+| E805 | Block | The file does not say where this elevation tile lies. |
+<!-- legacy-end -->

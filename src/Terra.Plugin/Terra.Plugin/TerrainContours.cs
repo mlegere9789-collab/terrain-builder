@@ -69,7 +69,7 @@ public sealed class TerrainContours : TerraCommand
 				Status = RhinoStamp.FromDocument(doc, id).Status
 			};
 			List<Guid> list = RhinoBuilders.AddContours(doc, pipelineResult.Contours, pipelineResult.Transform, id, stamp);
-			RhinoApp.WriteLine(Loc.F("cmd.terraincontours.03", list.Count, (flag ? "TIN of the ground points" : "exact-grid surface")));
+			RhinoApp.WriteLine(Loc.F("cmd.terraincontours.03", list.Count, Loc.T(flag ? "cmd.terraincontours.tin" : "cmd.terraincontours.grid")));
 		}
 		finally
 		{

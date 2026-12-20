@@ -28,7 +28,7 @@ internal static class HistoryRebuild
 			BuildRunner.PinOrigin(job, modelTransform);
 			using PipelineResult pipelineResult = PipelineRunner.Run(job, null, BuildRunner.AuditOptionsFor(doc));
 			ModelPart modelPart = pipelineResult.Parts.FirstOrDefault((ModelPart p) => p.Name == partName2) ?? pipelineResult.Parts[0];
-			RhinoApp.WriteLine(Loc.F("cmd.historyrebuild.02", partName2, (pipelineResult.Verified ? "verified in the headless check" : ("NOT verified, " + (modelPart.Verification?.StatusBadge ?? "no verification")))));
+			RhinoApp.WriteLine(Loc.F("cmd.historyrebuild.02", partName2, (pipelineResult.Verified ? Loc.T("cmd.historyrebuild.v1") : Loc.F("cmd.historyrebuild.v2", modelPart.Verification?.StatusBadge ?? Loc.T("cmd.historyrebuild.v3")))));
 			bool doublePrecision;
 			return RhinoBuilders.ToMesh(modelPart, out doublePrecision);
 		}

@@ -174,7 +174,7 @@ public sealed class TerrainCutFill : TerraCommand
 			double num7 = 1.0 / num5;
 			double num8 = num7 * num7 * num7 / num6;
 			double num9 = num7 * num7;
-			RhinoApp.WriteLine(Loc.F("cmd.terraincutfill.07", cutFillResult.Design, cutFillResult.Cut * num8, cutFillResult.CutArea * num9, cutFillResult.Fill * num8, cutFillResult.FillArea * num9, cutFillResult.Net * num8, ((cutFillResult.Net >= 0.0) ? "import" : "export"), cutFillResult.UncoveredArea * num9));
+			RhinoApp.WriteLine(Loc.F("cmd.terraincutfill.07", cutFillResult.Design, cutFillResult.Cut * num8, cutFillResult.CutArea * num9, cutFillResult.Fill * num8, cutFillResult.FillArea * num9, cutFillResult.Net * num8, Loc.T((cutFillResult.Net >= 0.0) ? "cmd.terraincutfill.import" : "cmd.terraincutfill.export"), cutFillResult.UncoveredArea * num9));
 		}
 		catch (TerraException ex)
 		{
