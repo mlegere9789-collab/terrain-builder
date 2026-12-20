@@ -242,6 +242,18 @@ public class GlobalDocsGuardTests
 	}
 
 	[Fact]
+	public void ProviderNotices_DetectorFindsAProviderWithoutARowOrWithAnotherCredit()
+	{
+		string doc = "| Id | Name |\n|---|---|\n| p-one | One | DE | CC BY 4.0 | Credit one | https://x |\n";
+		string row = doc.Split('\n').FirstOrDefault(l => l.StartsWith("| p-one |", StringComparison.Ordinal));
+		Assert.NotNull(row);
+		Assert.Contains(Flat("Credit one"), row);
+		Assert.DoesNotContain(Flat("Credit two"), row);
+		Assert.Null(doc.Split('\n').FirstOrDefault(l => l.StartsWith("| p-two |", StringComparison.Ordinal)));
+		Assert.Equal("a \\| b c", Flat("a | b\n  c"));
+	}
+
+	[Fact]
 	public void Notices_EveryBundledDataFileIsRecordedWithItsOriginAndLicence()
 	{
 		HashSet<string> docs = new HashSet<string>();
@@ -292,11 +304,17 @@ public class GlobalDocsGuardTests
 		Assert.Equal(m.Version, round.Version);
 		Assert.Equal(m.Description, round.Description);
 		string script = Repo.Read("scripts/package.sh");
-		Assert.Contains("--version " + version, script);
-		Assert.Contains("terrain-builder-" + version + "-rh8_0-any.yak", script);
-		Assert.Contains("terrain-builder-" + version + ".rhi", script);
+		// the script takes the version from Directory.Build.props and builds all the files that leave the machine, then checks them
+		Assert.Contains("<Version>", script);
+		Assert.Contains("--version \"$VERSION\"", script);
+		Assert.Contains("terrain-builder-$VERSION-rh8_0-any.yak", script);
+		Assert.Contains("terrain-builder-$VERSION.rhi", script);
+		Assert.Contains("-offline.zip", script);
 		Assert.Contains("SHA256SUMS", script);
 		Assert.Contains("package check", script);
+		Assert.Contains("packcheck", script);
+		Assert.Contains("package install", script);
+		Assert.Contains("THIRD-PARTY-NOTICES.AnyPlace.md", script);
 		// the placeholder address is announced until the owner names the project page: a warning when building, an error when publishing
 		Assert.Contains(m.Validate(true), x => x.Text.Contains(YakManifest.PlaceholderHost));
 	}

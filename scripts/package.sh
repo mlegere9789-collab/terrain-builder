@@ -1,19 +1,36 @@
 #!/bin/bash
-# Build the 1.0.1-recovered offline package folder (same layout as TerrainBuilder-1.0.0-offline) into ./dist/TerrainBuilder-1.0.1-recovered-offline
-# usage: scripts/package.sh [--no-build]
+# Builds the final offline package of Terrain Builder into ./dist:
+#   dist/TerrainBuilder-<v>-recovered-offline/        the folder (net48, net7.0, net8.0 plug-in layouts, cli, docs, tutorial, samples, SHA256SUMS.txt)
+#   dist/TerrainBuilder-<v>-recovered-offline.zip     the same folder as one zip
+#   dist/terrain-builder-<v>-rh8_0-any.yak            the Yak package (Rhino's package manager)
+#   dist/terrain-builder-<v>.rhi                      the Rhino installer package (double-click)
+#   dist/SHA256SUMS                                   checksums of the zip, the .yak and the .rhi
+# and checks every one of them: yakcheck and rhicheck (terra package check: structure, manifest, checksums, safe paths, one .rhp per runtime),
+# packcheck (the offline folder and its zip: required files, every checksum of SHA256SUMS.txt, the zip holds the folder), and an install into a scratch folder.
+# <v> is the <Version> of Directory.Build.props. Nothing is downloaded; the manifest url stays a placeholder until the owner names the project page.
+# usage: scripts/package.sh [--no-build] [--keep]     (--keep leaves dist/ in place; without it the script is meant to be run, checked and followed by rm -rf dist)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
-OUT=dist/TerrainBuilder-1.0.1-recovered-offline
-[ "${1:-}" = "--no-build" ] || dotnet build Terrain.sln -c Release --disable-build-servers -m:1
-rm -rf "$OUT"; mkdir -p "$OUT"/{cli,net7.0,net8.0,net48,docs}
+NOBUILD=0
+for arg in "$@"; do
+  case "$arg" in --no-build) NOBUILD=1;; --keep) ;; *) echo "unknown option $arg" >&2; exit 64;; esac
+done
+VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
+[ -n "$VERSION" ] || { echo "no <Version> in Directory.Build.props" >&2; exit 1; }
+NAME=TerrainBuilder-$VERSION-recovered-offline
+OUT=dist/$NAME
+YAK=terrain-builder-$VERSION-rh8_0-any.yak
+RHI=terrain-builder-$VERSION.rhi
+[ "$NOBUILD" = 1 ] || dotnet build Terrain.sln -c Release --disable-build-servers -m:1
+rm -rf dist; mkdir -p "$OUT"/{cli,net7.0,net8.0,net48,docs}
 R=docs/recovered_1.0.0
 # documents, tutorial, samples
 cp "$R"/README.md "$R"/THIRD-PARTY-NOTICES.md "$R"/manifest.yml "$R"/manual.en.html "$R"/manual.fr.html "$OUT"/
 cp -r "$R"/tutorial "$R"/samples "$OUT"/
 for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
 cp -r "$R"/integration "$OUT"/docs/
-cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones)
+cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones), among them PROVIDER-NOTICES.md and MESSAGE_CODES.md
 # plug-in layouts
 for tfm in net7.0 net48; do
   PLUG=src/Terra.Plugin/bin/Release/$tfm; GH=src/Terra.Gh/bin/Release/$tfm
@@ -26,12 +43,45 @@ for f in Microsoft.Bcl.AsyncInterfaces Microsoft.Bcl.HashCode System.Buffers Sys
   cp src/Terra.Plugin/bin/Release/net48/$f.dll "$OUT/net48/"
 done
 cp "$OUT"/net7.0/* "$OUT"/net8.0/
-# command-line tool (net8.0)
+# command-line tool (net8.0): the tool and every Terra library it loads
 CLI=src/Terra.Cli/bin/Release/net8.0
 cp "$CLI"/terra "$CLI"/terra.dll "$CLI"/terra.pdb "$CLI"/terra.deps.json "$CLI"/terra.runtimeconfig.json "$OUT"/cli/
-for n in Audit Core Geodesy IO Mosaic Pipeline Style Surface Verify AnyPlace Install; do cp "$CLI"/Terra.$n.dll "$CLI"/Terra.$n.pdb "$OUT"/cli/; done
+for d in "$CLI"/Terra.*.dll; do b=$(basename "$d" .dll); cp "$d" "$OUT"/cli/; [ -f "$CLI/$b.pdb" ] && cp "$CLI/$b.pdb" "$OUT"/cli/; done
+# one notices file: the recovered 1.0.0 bill of materials, then the notices of the rebuilt modules, then the data they bundle
+{ cat "$R"/THIRD-PARTY-NOTICES.md; printf '\n\n'; cat docs/THIRD-PARTY-NOTICES.md; printf '\n\n'; cat docs/THIRD-PARTY-NOTICES.AnyPlace.md; } > "$OUT"/THIRD-PARTY-NOTICES.md
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
-echo "package: $OUT ($(find "$OUT" -type f | wc -l) files)"
-# Yak (.yak) and Rhino installer (.rhi) packages, checked; the manifest url stays a placeholder until the owner names the project page
-dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version 1.0.1 --notices "$R"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
-dotnet "$OUT"/cli/terra.dll package check dist/terrain-builder-1.0.1-rh8_0-any.yak dist/terrain-builder-1.0.1.rhi
+echo "package folder: $OUT ($(find "$OUT" -type f | wc -l) files)"
+TERRA="dotnet $OUT/cli/terra.dll"
+# Yak (.yak) and Rhino installer (.rhi) packages; the manifest url stays a placeholder until the owner names the project page
+$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --notices "$OUT"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
+# the offline zip: the folder, in a fixed order, no extra file attributes
+( cd dist && find "$NAME" -type f | LC_ALL=C sort | zip -X -q "$NAME.zip" -@ )
+# one list of checksums for the three files that leave the machine
+( cd dist && sha256sum "$NAME.zip" "$YAK" "$RHI" > SHA256SUMS )
+# ---- checks
+echo "== yakcheck and rhicheck"
+$TERRA package check "dist/$YAK" "dist/$RHI"
+echo "== packcheck: the offline folder"
+for f in net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md SHA256SUMS.txt; do
+  [ -f "$OUT/$f" ] || { echo "packcheck: missing $f" >&2; exit 2; }
+done
+for lib in Core Sun Flora Plants Materials Figures City Env AnyPlace Render Intent; do
+  for tfm in net48 net7.0; do [ -f "$OUT/$tfm/Terra.$lib.dll" ] || { echo "packcheck: $tfm/Terra.$lib.dll is not in the package" >&2; exit 2; }; done
+done
+for lib in Core Audit AnyPlace Install City Materials Env Render Pipeline; do
+  [ -f "$OUT/cli/Terra.$lib.dll" ] || { echo "packcheck: cli/Terra.$lib.dll is not in the package" >&2; exit 2; }
+done
+( cd "$OUT" && sha256sum --quiet -c SHA256SUMS.txt ) || { echo "packcheck: a file of the folder does not match SHA256SUMS.txt" >&2; exit 2; }
+echo "packcheck: $(wc -l < "$OUT/SHA256SUMS.txt") files match SHA256SUMS.txt"
+echo "== packcheck: the zip"
+( cd dist && sha256sum --quiet -c SHA256SUMS ) || { echo "packcheck: dist/SHA256SUMS does not match" >&2; exit 2; }
+SCRATCH=$(mktemp -d)
+trap 'rm -rf "$SCRATCH"' EXIT
+unzip -q "dist/$NAME.zip" -d "$SCRATCH"
+( cd "$SCRATCH/$NAME" && sha256sum --quiet -c SHA256SUMS.txt ) || { echo "packcheck: the zip does not hold the folder" >&2; exit 2; }
+echo "packcheck: the zip unpacks to $(find "$SCRATCH/$NAME" -type f | wc -l) files that match their checksums"
+echo "== install into a scratch folder, then remove it"
+$TERRA package install "dist/$YAK" --root "$SCRATCH/packages"
+$TERRA package status --root "$SCRATCH/packages"
+$TERRA package uninstall --root "$SCRATCH/packages"
+echo "package: dist/ holds $(ls dist | tr '\n' ' ')"

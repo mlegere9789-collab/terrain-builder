@@ -101,6 +101,48 @@ public class GlobalLocalisationGuardTests
 		Assert.True(missing.Count == 0, missing.Count + " missing:\n" + string.Join("\n", missing.Take(40)));
 	}
 
+	private static readonly Regex AskForKey = new Regex(@"\b(?:Loc|Localization|Help)\s*\.\s*(?:T|F)\s*\(\s*""([^""]+)""(\s*\+)?", Opt);
+
+	/// <summary>The literal keys a piece of source asks for (a key followed by a plus is a prefix).</summary>
+	internal static List<(string Key, bool Prefix)> AskedKeys(string literalText) => AskForKey.Matches(literalText).Cast<Match>().Select(m => (m.Groups[1].Value, m.Groups[2].Success)).ToList();
+
+	/// <summary>The problems of one settings catalog: duplicate paths (against <paramref name="seen"/>), unknown tiers, missing or untranslated texts.</summary>
+	internal static List<string> CatalogProblems(string name, string json, ISet<string> seen)
+	{
+		List<string> problems = new List<string>();
+		using JsonDocument doc = JsonDocument.Parse(json);
+		foreach (JsonElement s in doc.RootElement.GetProperty("settings").EnumerateArray())
+		{
+			string path = s.GetProperty("path").GetString();
+			string where = name + " " + path;
+			if (!seen.Add(path))
+			{
+				problems.Add("a setting defined twice: " + path);
+			}
+			string tier = s.GetProperty("tier").GetString();
+			if (tier != "common" && tier != "more" && tier != "advanced")
+			{
+				problems.Add(where + ": unknown tier " + tier);
+			}
+			foreach (string lang in new[] { "en", "fr" })
+			{
+				if (!s.TryGetProperty(lang, out JsonElement e))
+				{
+					problems.Add(where + ": no " + lang);
+					continue;
+				}
+				if (!e.TryGetProperty("label", out JsonElement l) || (l.GetString() ?? "").Trim().Length == 0) problems.Add(where + ": empty " + lang + " label");
+				if (!e.TryGetProperty("tip", out JsonElement tp) || (tp.GetString() ?? "").Trim().Length < 10) problems.Add(where + ": empty " + lang + " tip");
+				if (!e.TryGetProperty("keywords", out JsonElement k) || k.GetArrayLength() == 0) problems.Add(where + ": no " + lang + " keywords");
+			}
+			if (s.TryGetProperty("en", out JsonElement en) && s.TryGetProperty("fr", out JsonElement fr) && en.TryGetProperty("tip", out JsonElement et) && fr.TryGetProperty("tip", out JsonElement ft) && et.GetString() == ft.GetString())
+			{
+				problems.Add(where + ": the French tip is the English tip");
+			}
+		}
+		return problems;
+	}
+
 	[Fact]
 	public void SettingsCatalogs_EverySettingHasALabelATipAndKeywordsInBothLanguagesAndPathsAreUnique()
 	{
@@ -108,42 +150,33 @@ public class GlobalLocalisationGuardTests
 		Assert.True(files.Count >= 3, "catalogs: " + files.Count);
 		HashSet<string> paths = new HashSet<string>(StringComparer.Ordinal);
 		List<string> problems = new List<string>();
-		int total = 0;
 		foreach (string f in files)
 		{
-			using JsonDocument doc = JsonDocument.Parse(System.IO.File.ReadAllText(f));
-			foreach (JsonElement s in doc.RootElement.GetProperty("settings").EnumerateArray())
-			{
-				total++;
-				string path = s.GetProperty("path").GetString();
-				string where = System.IO.Path.GetFileName(f) + " " + path;
-				if (!paths.Add(path))
-				{
-					problems.Add("a setting defined twice: " + path);
-				}
-				string tier = s.GetProperty("tier").GetString();
-				if (tier != "common" && tier != "more" && tier != "advanced")
-				{
-					problems.Add(where + ": unknown tier " + tier);
-				}
-				foreach (string lang in new[] { "en", "fr" })
-				{
-					if (!s.TryGetProperty(lang, out JsonElement e))
-					{
-						problems.Add(where + ": no " + lang);
-						continue;
-					}
-					if (!e.TryGetProperty("label", out JsonElement l) || (l.GetString() ?? "").Trim().Length == 0) problems.Add(where + ": empty " + lang + " label");
-					if (!e.TryGetProperty("tip", out JsonElement t) || (t.GetString() ?? "").Trim().Length < 10) problems.Add(where + ": empty " + lang + " tip");
-					if (!e.TryGetProperty("keywords", out JsonElement k) || k.GetArrayLength() == 0) problems.Add(where + ": no " + lang + " keywords");
-				}
-				if (s.TryGetProperty("en", out JsonElement en) && s.TryGetProperty("fr", out JsonElement fr) && en.TryGetProperty("tip", out JsonElement et) && fr.TryGetProperty("tip", out JsonElement ft) && et.GetString() == ft.GetString())
-				{
-					problems.Add(where + ": the French tip is the English tip");
-				}
-			}
+			problems.AddRange(CatalogProblems(System.IO.Path.GetFileName(f), System.IO.File.ReadAllText(f), paths));
 		}
-		Assert.True(total > 500, "settings: " + total);
+		Assert.True(paths.Count > 500, "settings: " + paths.Count);
 		Assert.True(problems.Count == 0, problems.Count + " problem(s):\n" + string.Join("\n", problems.Take(40)));
+	}
+
+	[Fact]
+	public void SettingsCatalogs_DetectorFindsEachKindOfProblem()
+	{
+		string bad = "{\"settings\":[" +
+			"{\"path\":\"A.B\",\"tier\":\"more\",\"en\":{\"label\":\"x\",\"tip\":\"a long enough tip\",\"keywords\":[\"k\"]},\"fr\":{\"label\":\"y\",\"tip\":\"a long enough tip\",\"keywords\":[\"k\"]}}," +
+			"{\"path\":\"A.B\",\"tier\":\"odd\",\"en\":{\"label\":\"\",\"tip\":\"short\",\"keywords\":[]}}]}";
+		List<string> p = CatalogProblems("t.json", bad, new HashSet<string>());
+		Assert.Contains("the French tip is the English tip", string.Join("|", p));
+		Assert.Contains("a setting defined twice: A.B", p);
+		Assert.Contains(p, x => x.Contains("unknown tier odd"));
+		Assert.Contains(p, x => x.Contains("no fr"));
+		Assert.Contains(p, x => x.Contains("empty en label"));
+		Assert.Contains(p, x => x.Contains("no en keywords"));
+	}
+
+	[Fact]
+	public void LocKeys_DetectorReadsKeysAndPrefixes()
+	{
+		var keys = AskedKeys("var a = Loc.T(\"x.y\"); var b = Localization.F(\"x.z\", 1); var c = Loc.T(\"opt.\" + name); var d = Other.T(\"not.a.key\");");
+		Assert.Equal(new[] { ("x.y", false), ("x.z", false), ("opt.", true) }, keys.ToArray());
 	}
 }
