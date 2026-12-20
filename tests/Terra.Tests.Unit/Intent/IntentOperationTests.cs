@@ -101,6 +101,38 @@ public class OperationRegistryTests
 	}
 
 	[Fact]
+	public void The_environment_operations_open_the_site_report_once_the_plug_in_registers_them()
+	{
+		IntentEngine e = new IntentEngine();
+		IntentContext ctx = new IntentContext { Today = new DateTime(2026, 3, 15) };
+		Assert.Equal(Decision.Unavailable, e.Parse("what is the weather like here", ctx).Decision);
+		Assert.Equal(4, e.Registry.RegisterModule(new EnvironmentCommandModule()));
+		foreach (string id in new[] { "env.report", "env.weather", "env.soil", "env.hazards" })
+		{
+			Assert.Equal(Availability.Available, e.Registry.Find(id).Availability);
+		}
+		foreach ((string text, string op) in new[] { ("what is the weather like here", "env.weather"), ("give me the site report", "env.report"), ("what is the soil here", "env.soil"), ("is there a flood risk", "env.hazards") })
+		{
+			ParseResult r = e.Parse(text, ctx);
+			Assert.Equal(Decision.Act, r.Decision);
+			Assert.Equal(op, r.Calls.Single().Operation);
+		}
+		Assert.Equal(Decision.Nothing, e.Parse("the weather is nice", ctx).Decision);
+		Assert.Equal(Decision.Unavailable, e.Parse("render an image", ctx).Decision);
+		IntentSession s = new IntentSession(e, new FakeHost(), () => ctx);
+		SessionView v = s.Submit("give me the site report");
+		Assert.Equal(ViewKind.PlanReady, v.Kind);
+		Assert.Contains("asks before any online service", v.Plan.Steps[0].Text.En);
+		Assert.Contains("demande avant tout service en ligne", v.Plan.Steps[0].Text.Fr);
+		FakeHost host = new FakeHost();
+		IntentSession s2 = new IntentSession(e, host, () => ctx);
+		s2.Submit("give me the site report");
+		Assert.Equal(ViewKind.Applied, s2.Confirm().Kind);
+		Assert.Contains("module env.report", host.Log);
+		Assert.Equal(0, host.Begun);
+	}
+
+	[Fact]
 	public void Modules_are_found_by_reflection_in_the_loaded_Terra_assemblies()
 	{
 		IntentEngine e = new IntentEngine();

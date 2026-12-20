@@ -57,4 +57,9 @@ Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier buil
 - `rotate the selected part to line up with the other parts of the fence`: turns a part about its own centre by the smallest angle to the direction of its neighbours (straight or curved fences).
 - Optional online language model, off by default, with a consent that shows exactly what is sent; no key is bundled.
 - 8 new settings `Intent.*` with English and French tips; messages 1110 to 1119.
+## Site data and report (M3 Env)
+
+- `TerrainReport` now makes the **site report** for any place on Earth: place and time zone, sun (day length, polar day and night), weather now and a forecast, climate from past years (monthly table, Koppen zone, hardiness zone, degree days, wind rose, extremes), soil (texture, acidity, organic carbon) and hazards (earthquakes, heat, cold, heavy rain, wind, dry spells, low site), as a web page with charts, text, JSON and CSV, in English or French, metric or imperial. The verification report of the last build is one click (or the option `BuildReport`) away. `TerrainEnvCache` shows or deletes the saved answers; `terra env` and `terra report --site` do the same without Rhino.
+- **Nothing goes on the network without your permission** (setting `Env.OnlineConsent`, off by default); offline mode works from saved copies and says clearly what is missing (messages 1050-1059); only rounded coordinates leave the computer; the services, their licences and the exact addresses sent are listed in the window and in every report.
+- 31 new settings `Env.*`; the summary of the site (place, time zone, climate zone) can be kept in the Rhino file for the other tools.
 

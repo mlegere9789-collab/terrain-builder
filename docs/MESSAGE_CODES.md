@@ -194,3 +194,22 @@ The English and French texts are the templates of `IntentMessages` and are mirro
 | E1119 | Block | The plan could not be carried out: {0}. | Le plan n'a pas pu être exécuté : {0}. |
 
 The questions of the layer (`Question.Code`) carry one of these codes; the time and date questions reuse `E1105` of the sun module for an impossible time or date.
+## 1050-1059: site data and report (M3 Env, library Terra.Env)
+
+E = blocks that part, W = warns and goes on, I = information. The English and French texts are the templates of `EnvMessages` and are mirrored in the string catalogues (`msg.<code>.en/.fixen/.text/.fix`, written by `scripts/gen_env_strings.py`); a test keeps them in step. A blocked part never stops the report: the other parts are made and the message is printed in the report.
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| E1050 | Block | an online service was needed and online use is not allowed (no permission) | `EnvClient` |
+| E1051 | Block | offline mode is on and no saved copy exists for the topic | `EnvClient` |
+| E1052 | Block | the answer of a service could not be understood (not JSON, not the documented shape, out of range) | `EnvApis` readers |
+| E1053 | Block | the place cannot be used (outside the Earth, not known, no name) | `EnvPlaceResolver`, `SiteDataService` |
+| E1054 | Block | a service did not answer (no connection, time-out, HTTP status, redirect, empty answer) | `EnvClient` |
+| E1055 | Block | a request was refused before it was sent (not https, host or path not of a registered provider) | `EnvClient` |
+| W1056 | Warn | the data of a topic is a saved copy of an earlier date (offline, no permission or the service failed) | `EnvClient` |
+| W1057 | Warn | the time zone was taken from the nearest known place or from the longitude and may be wrong | `EnvTimezone` |
+| W1058 | Warn | part of the site data is missing (the topics are named) | `SiteDataService` |
+| I1059 | Info | how many topics came from the internet, from saved copies, or are not available | `SiteDataService` |
+
+The place module's own codes (E1040 to E1049, for example E1041 for a name that is not in its list) are reused as they are.
+

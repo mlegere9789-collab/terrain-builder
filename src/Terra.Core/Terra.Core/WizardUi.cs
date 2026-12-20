@@ -56,6 +56,7 @@ public static class WizardUi
 		["Surface"] = ("Surface mesh", "Maillage de surface"),
 		["Derived"] = ("Derived products", "Produits dérivés"),
 		["Sun"] = ("Sun and shadow", "Soleil et ombres"),
+		["Env"] = ("Site data and report", "Données du site et rapport"),
 		["Intent"] = ("Natural-language commands", "Commandes en langage naturel"),
 		["Derived.UnderBuilding"] = ("Ground under buildings", "Sol sous les bâtiments"),
 		["Extras.Context"] = ("Context layer", "Couche de contexte"),

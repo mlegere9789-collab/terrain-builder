@@ -871,9 +871,93 @@ public sealed class NotYetOp : IntentOperation
 		return Openers.Contains(f) && !(f == "il" && c.Fold(i + 1) == "fait" && c.Fold(i + 2) != "quel") && !(f == "a" && false) || c.Toks.Any(t => t.Kind == TokKind.Word && Lex.VerbStarters.Contains(t.Fold));
 	}
 
+	internal Func<Clause, bool> Gate => _gate;
+
 	public Bilingual Honest()
 	{
 		return new Bilingual("\"" + _name.En + "\" is not available yet: the " + _module + " module is still being built. Nothing was done.", "« " + _name.Fr + " » n'est pas encore disponible : le module " + _module + " est en cours de construction. Rien n'a été fait.");
+	}
+}
+
+/// <summary>
+/// An operation of another module that is carried out by that module's own command (the site report window for the environment data).
+/// It answers the same requests as the stand-in it replaces; the plan names the command and the module's own consent questions still apply.
+/// </summary>
+public sealed class ModuleCommandOp : IntentOperation
+{
+	private readonly NotYetOp _like;
+
+	private readonly Bilingual _plan;
+
+	public ModuleCommandOp(NotYetOp like, Bilingual plan)
+	{
+		_like = like;
+		_plan = plan;
+	}
+
+	public override string Id => _like.Id;
+
+	public override string Module => _like.Module;
+
+	public override Bilingual Name => _like.Name;
+
+	public override string[] ExamplesEn => _like.ExamplesEn;
+
+	public override string[] ExamplesFr => _like.ExamplesFr;
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		if (!_like.Gate(c) || !NotYetOp.IsRequest(c))
+		{
+			return null;
+		}
+		c.Consume(0, c.Toks.Count - 1);
+		return Make(0.92);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		string id = Id;
+		return PlanPart.Of(new PlanStep
+		{
+			Operation = id,
+			ReadOnly = true,
+			Text = _plan,
+			Run = host =>
+			{
+				IModuleIntentHost h = host.Service<IModuleIntentHost>();
+				if (h == null)
+				{
+					return StepResult.Fail(OpHelp.B("This session cannot open the " + Module + " tools.", "Cette session ne peut pas ouvrir les outils du module " + Module + "."));
+				}
+				return h.Run(id, call.Slots, out string message) ? StepResult.Done(0, OpHelp.B(message, message)) : StepResult.Fail(OpHelp.B(message, message));
+			}
+		});
+	}
+}
+
+/// <summary>
+/// The environment operations, wired to the site data module's own command. The plug-in registers it because it knows that module is built;
+/// the library keeps the stand-ins so that a build without that module still answers honestly.
+/// </summary>
+public sealed class EnvironmentCommandModule : IIntentModule
+{
+	public string Name => "Environment";
+
+	public IEnumerable<IntentOperation> Operations
+	{
+		get
+		{
+			foreach (IntentOperation s in BuiltinOperations.Stubs())
+			{
+				NotYetOp stub = s as NotYetOp;
+				if (stub == null || !stub.Id.StartsWith("env.", StringComparison.Ordinal))
+				{
+					continue;
+				}
+				yield return new ModuleCommandOp(stub, new Bilingual("Open the site report window (TerrainReport) for the weather, climate, soil and hazards of the place. It asks before any online service is used; with online access off, nothing is sent.", "Ouvrir la fenêtre du rapport de site (TerrainReport) pour la météo, le climat, le sol et les risques du lieu. Elle demande avant tout service en ligne ; avec l'accès en ligne désactivé, rien n'est envoyé."));
+			}
+		}
 	}
 }
 

@@ -38,6 +38,7 @@ public sealed class TerrainDo : TerraCommand
 			lang = Lang.Fr;
 		}
 		IntentEngine engine = new IntentEngine();
+		engine.Registry.RegisterModule(new EnvironmentCommandModule());
 		engine.DiscoverModules();
 		Func<IntentContext> context = () => RhinoIntentScene.Read(doc, Loc.French ? Lang.Fr : Lang.En);
 		IntentSession session = new IntentSession(engine, () => new PluginIntentHost(doc), context);

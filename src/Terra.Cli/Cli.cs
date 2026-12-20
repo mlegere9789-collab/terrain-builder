@@ -309,7 +309,7 @@ internal static class Cli
 				result = RebuildCompareCmd(a);
 				break;
 			case "report":
-				result = ReportCmd(a);
+				result = a.Skip(1).Any((string x) => x == "--site" || x == "site") ? EnvCli.Run(a) : ReportCmd(a);
 				break;
 			case "selftest":
 				result = SelfTest();
@@ -334,6 +334,9 @@ internal static class Cli
 				break;
 			case "city":
 				result = CityCli.Run(a);
+				break;
+			case "env":
+				result = EnvCli.Run(a);
 				break;
 			case "materials":
 				result = MaterialsCli.Run(a);
@@ -528,7 +531,7 @@ internal static class Cli
 
 	private static int Help()
 	{
-		Console.WriteLine("terra place|providers|tiles|package|golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack|materials|city|do  (see source headers; TinCommands.cs lists the build flags)");
+		Console.WriteLine("terra place|providers|tiles|package|golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack|materials|city|env|do  (see source headers; TinCommands.cs lists the build flags)");
 		return 1;
 	}
 

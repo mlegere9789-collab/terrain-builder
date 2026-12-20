@@ -51,6 +51,8 @@ public static class Manual
 		["TerrainSun"] = "sun",
 		["TerrainSunStudy"] = "sun",
 		["TerrainSunSeries"] = "sun",
+		["TerrainReport"] = "env-report",
+		["TerrainEnvCache"] = "env-cache",
 		["TerrainDo"] = "natural-language"
 	};
 

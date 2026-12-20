@@ -50,6 +50,9 @@ public sealed class Job
 	public SunOptions Sun { get; set; } = new SunOptions();
 
 
+	public EnvOptions Env { get; set; } = new EnvOptions();
+
+
 	public VerifyOptions Verify { get; set; } = new VerifyOptions();
 
 

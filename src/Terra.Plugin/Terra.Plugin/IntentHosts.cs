@@ -45,6 +45,7 @@ internal sealed class PluginIntentHost : IIntentHost
 		_services[typeof(ICityIntentHost)] = new CityIntentHost(doc);
 		_services[typeof(IPlaceIntentHost)] = new PlaceIntentHost();
 		_services[typeof(IGeometryIntentHost)] = new RhinoGeometryHost(doc);
+		_services[typeof(IModuleIntentHost)] = new ModuleCommandHost();
 	}
 
 	public T Service<T>() where T : class
@@ -525,5 +526,21 @@ internal sealed class PlaceIntentHost : IPlaceIntentHost
 		TerraPlugin.Instance.SaveDefaults(job);
 		RhinoApp.WriteLine(Loc.F("intent.place.set", label ?? "", job.Place.Position));
 		return true;
+	}
+}
+
+/// <summary>Runs the command of a module that has its own window: the site report for the environment operations.</summary>
+internal sealed class ModuleCommandHost : IModuleIntentHost
+{
+	public bool Run(string operationId, IDictionary<string, string> slots, out string message)
+	{
+		if (operationId.StartsWith("env.", StringComparison.Ordinal))
+		{
+			bool ok = RhinoApp.RunScript("_TerrainReport", false);
+			message = ok ? Loc.T("intent.module.reportOpened") : Loc.T("intent.module.reportFailed");
+			return ok;
+		}
+		message = Loc.T("intent.module.unknown");
+		return false;
 	}
 }

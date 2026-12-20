@@ -9,7 +9,7 @@ using Terra.Materials;
 namespace Terra.Tests.Intent;
 
 /// <summary>A document stand-in: records what the steps ask for and lets a test make a step fail.</summary>
-internal sealed class FakeHost : IIntentHost, IFigureIntentHost, IFloraIntentHost, ISunIntentHost, ICityIntentHost, IPlaceIntentHost, IGeometryIntentHost, IMaterialHost
+internal sealed class FakeHost : IIntentHost, IFigureIntentHost, IFloraIntentHost, ISunIntentHost, ICityIntentHost, IPlaceIntentHost, IGeometryIntentHost, IMaterialHost, IModuleIntentHost
 {
 	public List<string> Log = new List<string>();
 
@@ -96,6 +96,13 @@ internal sealed class FakeHost : IIntentHost, IFigureIntentHost, IFloraIntentHos
 	public int MoveSelection(double dx, double dy, double dz) => Do("move " + dx + " " + dy + " " + dz);
 
 	public int ScaleSelection(double factor) => Do("scale " + factor);
+
+	public bool Run(string operationId, IDictionary<string, string> slots, out string message)
+	{
+		Log.Add("module " + operationId);
+		message = "opened " + operationId;
+		return FailOn != "module";
+	}
 
 	public int Apply(MaterialScope scope, PbrMaterial material, MaterialStyle style) => Do("material " + scope + " " + material.Id);
 
