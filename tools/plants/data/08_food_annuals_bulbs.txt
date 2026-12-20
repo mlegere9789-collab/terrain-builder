@@ -1,0 +1,655 @@
+# Vegetables, herbs, grain and pulse crops, annual bedding plants and bulbs. AUTHORED knowledge; classes and ranges only.
+# crop = kind:season:frost:method:daysClass  (daysClass 1 under 60, 2 60-90, 3 90-120, 4 over 120 days)
+@Brassica|Brassicaceae|annual|3|1-13|OC+CC+MD+ST|MED|M|F|F|2|2|sp|yellow|edible,cool-season,biennial-crop|veg:cool:hardy:transplant:3|H
+oleracea var. capitata|Cabbage|Chou pommé|f=annual
+oleracea var. italica|Broccoli|Brocoli
+oleracea var. botrytis|Cauliflower|Chou-fleur
+oleracea var. sabellica|Kale|Chou frisé|r=veg:cool:hardy:transplant:3
+oleracea var. gemmifera|Brussels sprouts|Chou de Bruxelles|r=veg:cool:hardy:transplant:4
+oleracea var. gongylodes|Kohlrabi|Chou-rave|r=veg:cool:hardy:either:2
+oleracea var. viridis|Collard greens|Chou vert|r=veg:cool:hardy:transplant:3
+oleracea var. acephala|Tree kale|Chou cavalier|r=veg:cool:hardy:transplant:4
+oleracea var. alboglabra|Chinese kale|Brocoli chinois|r=veg:cool:hardy:either:2
+rapa var. rapa|Turnip|Navet|r=veg:cool:hardy:direct:2
+rapa var. pekinensis|Chinese cabbage|Chou chinois|r=veg:cool:half:either:2
+rapa var. chinensis|Pak choi|Pak-choï|r=veg:cool:half:either:1
+rapa var. perviridis|Komatsuna|Komatsuna|r=veg:cool:hardy:direct:1
+napus|Rapeseed|Colza|r=grain:cool:hardy:direct:4
+napus var. napobrassica|Swede|Rutabaga|r=veg:cool:hardy:direct:3
+juncea|Brown mustard|Moutarde brune|r=veg:cool:hardy:direct:1
+nigra|Black mustard|Moutarde noire|r=veg:cool:hardy:direct:2
+carinata|Ethiopian mustard|Moutarde d'Abyssinie|r=veg:cool:half:direct:2;n=AFE
+@Raphanus|Brassicaceae|annual|2|1-13|OC+CC+MD+ST|EUR|M|FP|F|2|1|sp|white|edible,cool-season|veg:cool:hardy:direct:1|H
+sativus|Radish|Radis|n=MED
+sativus var. longipinnatus|Daikon|Radis daïkon|r=veg:cool:hardy:direct:2
+raphanistrum|Wild radish|Ravenelle|n=MED;t=+weedy;r=-
+@Eruca|Brassicaceae|annual|2|1-13|MD+OC+CC+ST|MED|M|FP|F|3|1|sp|white|edible,cool-season,herb|veg:cool:hardy:direct:1|H
+vesicaria|Rocket|Roquette|n=MED
+@Armoracia|Brassicaceae|perennial|3|3-9|OC+CC|EUR|M|FP|F|2|1|sp|white|edible,pungent|veg:cool:hardy:plant:0|H
+rusticana|Horseradish|Raifort|n=EUR,WAS
+@Lepidium|Brassicaceae|annual|2|1-13|OC+CC+MD|WAS|M|FP|F|2|1|sp|white|edible,cool-season|veg:cool:hardy:direct:1|M
+sativum|Garden cress|Cresson alénois
+latifolium|Pepperweed|Passerage à larges feuilles|f=perennial;h=3;t=+weedy;r=-;i=NAM,AUS
+@Nasturtium|Brassicaceae|perennial|2|4-9|OC+CC|EUR|W|FP|F|3|2|sp|white|edible,wet-tolerant,aquatic-edge|veg:cool:hardy:plant:0|H
+officinale|Watercress|Cresson de fontaine|n=EUR,WAS
+@Lactuca|Asteraceae|annual|3|1-13|OC+CC+MD+ST|MED|M|FP|F|2|2|su|yellow|edible,cool-season|veg:cool:half:direct:2|H
+sativa|Lettuce|Laitue|n=MED
+sativa var. longifolia|Cos lettuce|Laitue romaine
+sativa var. capitata|Head lettuce|Laitue pommée
+sativa var. crispa|Leaf lettuce|Laitue à couper
+serriola|Prickly lettuce|Laitue scariole|n=EUR,MED;f=annual;t=+weedy;r=-
+@Spinacia|Amaranthaceae|annual|2|1-13|OC+CC+MD|WAS|M|FP|F|1|1|sp|green|edible,cool-season|veg:cool:hardy:direct:1|H
+oleracea|Spinach|Épinard|n=WAS
+@Beta|Amaranthaceae|biennial|3|1-13|OC+CC+MD+ST|EUR|M|F|F|1|2|su|green|edible,cool-season,root-crop|veg:cool:half:direct:2|H
+vulgaris|Beetroot|Betterave rouge|n=MED;t=+root-crop
+vulgaris subsp. cicla|Swiss chard|Poirée|n=MED;r=veg:cool:half:direct:2;t=+leafy
+vulgaris subsp. maritima|Sea beet|Betterave maritime|n=EUR,MED;t=+coastal;r=-
+@Atriplex#crop|Amaranthaceae|annual|4|1-13|OC+CC|WAS|M|F|F|1|1|su|green|edible,cool-season,leafy|veg:cool:half:direct:2|M
+hortensis|Orache|Arroche des jardins|n=WAS
+@Chenopodium|Amaranthaceae|annual|4|1-13|CC+OC+MD+AR|SAN|M|F|F|1|2|su|green|edible,grain,weedy|grain:cool:hardy:direct:4|M
+quinoa|Quinoa|Quinoa|n=SAN,SAT
+album|Fat hen|Chénopode blanc|n=EUR;t=+weedy,leafy;r=veg:cool:hardy:direct:2
+bonus-henricus|Good King Henry|Épinard sauvage|n=EUR;f=perennial;h=3;r=veg:cool:hardy:plant:0
+@Amaranthus|Amaranthaceae|annual|4|1-13|ST+TR+MD|CAM|M|F|F|2|2|su|red|edible,warm-season,grain,ornamental|grain:warm:tender:direct:3|H
+caudatus|Love-lies-bleeding|Queue-de-renard|n=SAT
+cruentus|Purple amaranth|Amarante cruentée|n=CAM
+tricolor|Chinese spinach|Amarante tricolore|n=SEA;r=veg:warm:tender:direct:1
+hypochondriacus|Prince's feather|Amarante hypochondriaque|n=CAM
+retroflexus|Redroot pigweed|Amarante réfléchie|n=NAM;t=+weedy;r=-;i=EUR,MED,AUS
+@Allium|Amaryllidaceae|bulb|3|3-9|OC+CC+MD+ST|WAS|M|F|S|3|2|sp,su|purple|edible,aromatic|-|H
+cepa|Onion|Oignon|n=WAS;h=3;f=annual;r=veg:cool:hardy:either:4;z=1-13
+cepa var. aggregatum|Shallot|Échalote|n=WAS;h=3;f=annual;r=veg:cool:hardy:plant:3;z=1-13
+fistulosum|Welsh onion|Ciboule|n=EAS;h=3;f=perennial;r=veg:cool:hardy:either:3;z=3-9
+sativum|Garlic|Ail|n=WAS;h=3;f=annual;r=veg:cool:hardy:plant:4;z=1-13
+ampeloprasum|Leek|Poireau|n=MED;h=3;f=annual;r=veg:cool:hardy:transplant:4;z=1-13
+schoenoprasum|Chives|Ciboulette|n=EUR,NAM,EAS;h=2;f=perennial;r=herb:cool:hardy:either:0;z=3-9
+tuberosum|Garlic chives|Ciboulette chinoise|n=EAS;h=3;f=perennial;r=herb:cool:hardy:either:0;z=3-9
+ursinum|Ramsons|Ail des ours|n=EUR;h=2;f=perennial;s=PS;r=herb:cool:hardy:plant:0;z=3-8
+giganteum|Giant allium|Ail géant|n=WAS;h=4;z=4-9;t=+ornamental
+christophii|Star of Persia|Ail de Perse|n=WAS;h=3;z=4-9;t=+ornamental
+aflatunense|Persian onion|Ail d'Aflatun|n=WAS;h=4;z=4-9;t=+ornamental
+hollandicum|Dutch allium|Ail de Hollande|n=WAS;h=4;z=4-9;t=+ornamental
+sphaerocephalon|Round-headed leek|Ail à tête ronde|n=EUR;h=3;z=4-9;t=+ornamental
+cernuum|Nodding onion|Ail penché|n=NAM;h=2;z=3-9;t=+ornamental
+schubertii|Tumbleweed onion|Ail de Schubert|n=WAS;h=3;z=6-9;t=+ornamental
+moly|Golden garlic|Ail doré|n=MED;h=2;z=3-9;c=yellow;t=+ornamental
+neapolitanum|Naples garlic|Ail de Naples|n=MED;h=2;z=7-10;c=white;t=+ornamental
+triquetrum|Three-cornered leek|Ail triquètre|n=MED;h=2;z=6-9;c=white;i=AUS,NZL
+unifolium|American onion|Ail à une feuille|n=NAM;h=2;z=5-9;c=pink;t=+ornamental
+sativum var. ophioscorodon|Hardneck garlic|Ail rocambole|n=WAS;h=3;f=annual;r=veg:cool:hardy:plant:4;z=1-13
+@Asparagus|Asparagaceae|perennial|3|3-9|OC+CC+MD+ST|EUR|M|F|M|2|2|sp|green|edible,long-lived,perennial-crop|veg:cool:hardy:plant:0|H
+officinalis|Asparagus|Asperge|n=EUR,WAS
+setaceus|Asparagus fern|Asparagus plumeux|n=AFS;z=9-11;t=-edible;r=-;i=AUS,NZL,NAM,PAC
+densiflorus|Foxtail fern|Asparagus densiflorus|n=AFS;z=9-11;t=-edible;r=-
+acutifolius|Wild asparagus|Asperge sauvage|n=MED;f=shrub;z=7-10;r=veg:cool:hardy:plant:0
+@Apium|Apiaceae|biennial|3|1-13|OC+CC+MD|EUR|W|FP|M|2|1|su|white|edible,cool-season|veg:cool:half:transplant:4|H
+graveolens|Celery|Céleri|n=EUR,MED
+graveolens var. rapaceum|Celeriac|Céleri-rave|r=veg:cool:half:transplant:4
+@Petroselinum|Apiaceae|biennial|2|3-9|OC+CC+MD|MED|M|FP|M|3|2|su|green|edible,herb,cool-season|herb:cool:hardy:direct:2|H
+crispum|Parsley|Persil|n=MED
+crispum var. tuberosum|Turnip-rooted parsley|Persil tubéreux|r=veg:cool:hardy:direct:4
+@Pastinaca|Apiaceae|biennial|4|2-9|OC+CC|EUR|M|F|M|3|2|su|yellow|edible,root-crop,cool-season|veg:cool:hardy:direct:4|H
+sativa|Parsnip|Panais|n=EUR,WAS;i=NAM,AUS
+@Daucus|Apiaceae|biennial|3|1-13|OC+CC+MD|EUR|M|F|M|3|3|su|white|edible,root-crop,cool-season|veg:cool:hardy:direct:3|H
+carota|Carrot|Carotte|n=EUR,WAS,MED;h=3
+carota subsp. carota|Wild carrot|Carotte sauvage|n=EUR,WAS;t=+weedy;r=-;i=NAM,AUS
+@Anethum|Apiaceae|annual|4|1-13|OC+CC+MD+ST|MED|M|F|F|3|3|su|yellow|edible,herb,cool-season|herb:cool:half:direct:2|H
+graveolens|Dill|Aneth|n=MED,WAS
+@Foeniculum|Apiaceae|perennial|4|4-9|MD+OC+ST|MED|D|F|F|3|3|su|yellow|edible,herb,aromatic|herb:any:half:direct:3|H
+vulgare|Fennel|Fenouil|n=MED;i=NAM,AUS,AFS
+vulgare var. azoricum|Florence fennel|Fenouil bulbe|f=annual;r=veg:cool:half:direct:3;z=1-13
+@Coriandrum|Apiaceae|annual|3|1-13|OC+CC+MD+ST|MED|M|FP|F|3|2|su|white|edible,herb,cool-season|herb:cool:half:direct:1|H
+sativum|Coriander|Coriandre|n=MED,WAS
+@Cuminum|Apiaceae|annual|2|1-13|MD+AR+ST|WAS|D|F|F|3|2|su|white|edible,spice,warm-season|herb:warm:tender:direct:3|M
+cyminum|Cumin|Cumin|n=WAS
+@Carum|Apiaceae|biennial|3|3-9|OC+CC|EUR|M|F|M|3|2|su|white|edible,spice|herb:cool:hardy:direct:4|M
+carvi|Caraway|Carvi|n=EUR,WAS
+@Pimpinella|Apiaceae|annual|3|1-13|MD+OC+ST|MED|M|F|F|3|2|su|white|edible,spice,herb|herb:warm:tender:direct:3|M
+anisum|Anise|Anis vert|n=MED,WAS
+@Levisticum|Apiaceae|perennial|5|3-8|OC+CC|WAS|M|FP|F|3|2|su|yellow|edible,herb|herb:cool:hardy:plant:0|M
+officinale|Lovage|Livèche|n=WAS
+@Angelica|Apiaceae|biennial|5|4-9|OC+CC|EUR|M|PS|M|3|3|su|green|edible,herb,architectural|herb:cool:hardy:plant:0|H
+archangelica|Angelica|Angélique|n=EUR,BOR
+sylvestris|Wild angelica|Angélique sauvage|n=EUR;r=-
+@Cichorium#crop|Asteraceae|annual|3|1-13|OC+CC+MD|MED|M|F|F|3|2|su|blue|edible,cool-season|veg:cool:hardy:direct:3|M
+@Taraxacum|Asteraceae|perennial|2|3-9|OC+CC+MD|EUR|M|F|F|3|3|sp|yellow|edible,weedy,herb|veg:cool:hardy:direct:2|H
+officinale|Dandelion|Pissenlit|n=EUR,WAS;i=NAM,AUS,NZL,SAN
+@Helianthus|Asteraceae|annual|5|1-13|ST+CC+MD+OC|NAM|M|F|F|3|3|su|yellow|edible,seed-food,cut-flower|grain:warm:half:direct:3|H
+annuus|Sunflower|Tournesol|n=NAM
+debilis|Cucumberleaf sunflower|Tournesol débile|n=NAM;h=4
+@Cynara|Asteraceae|perennial|4|7-10|MD+OC+ST|MED|D|F|F|3|3|su|purple|edible,architectural,drought-tolerant|veg:cool:half:plant:0|H
+scolymus|Globe artichoke|Artichaut|n=MED
+cardunculus|Cardoon|Cardon|n=MED;h=5;t=+grey-foliage
+@Silybum|Asteraceae|biennial|4|4-9|MD+OC+ST|MED|D|F|F|3|3|sp|purple|thorny,weedy,medicinal-folk|-|M
+marianum|Milk thistle|Chardon-Marie|n=MED;i=NAM,AUS,SAN
+@Carthamus|Asteraceae|annual|4|1-13|AR+MD+ST|WAS|D|F|F|3|2|su|orange|oil-crop,drought-tolerant,thorny|grain:warm:half:direct:4|M
+tinctorius|Safflower|Carthame|n=WAS
+@Solanum|Solanaceae|perennial|3|1-13|ST+MD+TR+OC|SAT|M|F|F|3|2|su|white|edible,toxic-leaf,warm-season|veg:warm:tender:transplant:3|H
+lycopersicum|Tomato|Tomate|n=SAN,SAT;f=annual;h=4
+tuberosum|Potato|Pomme de terre|n=SAN;f=annual;h=3;r=veg:cool:half:plant:3
+melongena|Aubergine|Aubergine|n=SAS;f=annual;h=3;r=veg:warm:tender:transplant:3
+nigrum|Black nightshade|Morelle noire|n=EUR;f=annual;h=3;t=+weedy,toxic;r=-
+muricatum|Pepino|Poire-melon|n=SAN;f=perennial;h=3;z=9-11;r=fruit:warm:tender:transplant:4
+quitoense|Naranjilla|Naranjille|n=SAT;f=shrub;h=4;z=10-12;r=fruit:warm:tender:plant:0
+betaceum|Tamarillo|Tomate en arbre|n=SAN;f=shrub;h=4;z=9-11;r=fruit:warm:tender:plant:0
+aethiopicum|Ethiopian eggplant|Aubergine africaine|n=AFW;f=annual;h=3;r=veg:warm:tender:transplant:3
+pimpinellifolium|Currant tomato|Tomate groseille|n=SAN;f=annual;h=3;r=veg:warm:tender:transplant:3
+@Capsicum|Solanaceae|annual|3|1-13|ST+TR+MD|CAM|M|F|M|3|2|su|white|edible,warm-season,spice|veg:warm:tender:transplant:3|H
+annuum|Pepper|Poivron|n=CAM
+frutescens|Tabasco pepper|Piment de Tabasco|n=CAM
+chinense|Habanero|Piment habanero|n=SAT
+baccatum|Aji pepper|Piment aji|n=SAN
+pubescens|Rocoto|Rocoto|n=SAN;f=perennial;z=9-11
+@Nicotiana|Solanaceae|annual|4|1-13|ST+MD+TR|SAN|M|F|F|3|2|su|white|fragrant,toxic,ornamental|-|H
+alata|Jasmine tobacco|Tabac d'ornement|n=SAN
+sylvestris|Woodland tobacco|Tabac sylvestre|n=SAN;h=5
+tabacum|Tobacco|Tabac|n=SAN;h=4;t=+toxic,regulated
+rustica|Aztec tobacco|Tabac rustique|n=SAN;h=4;t=+toxic
+@Cucumis|Cucurbitaceae|climber|3|1-13|ST+TR+MD|AFS|M|F|F|3|2|su|yellow|edible,warm-season|veg:warm:tender:direct:2|H
+sativus|Cucumber|Concombre|n=SAS
+melo|Melon|Melon|n=AFE;r=fruit:warm:tender:direct:3
+anguria|West Indian gherkin|Cornichon des Antilles|n=AFS;r=veg:warm:tender:direct:3
+metuliferus|Horned melon|Kiwano|n=AFS;r=fruit:warm:tender:direct:3
+@Citrullus|Cucurbitaceae|climber|2|1-13|ST+AR+MD+TR|AFS|D|F|F|3|2|su|yellow|edible,warm-season,drought-tolerant|fruit:warm:tender:direct:3|H
+lanatus|Watermelon|Pastèque|n=AFS
+colocynthis|Colocynth|Coloquinte|n=AFN;t=+toxic;r=-
+@Cucurbita|Cucurbitaceae|climber|3|1-13|ST+TR+MD+CC|CAM|M|F|F|3|2|su|yellow|edible,warm-season|veg:warm:tender:direct:3|H
+pepo|Pumpkin|Citrouille|n=CAM
+maxima|Winter squash|Courge potimarron|n=SAN;r=veg:warm:tender:direct:4
+moschata|Butternut squash|Courge musquée|n=CAM;r=veg:warm:tender:direct:4
+argyrosperma|Cushaw squash|Courge argyrosperme|n=CAM;r=veg:warm:tender:direct:4
+ficifolia|Fig-leaf gourd|Courge de Siam|n=CAM;r=veg:warm:half:direct:4
+@Lagenaria|Cucurbitaceae|climber|4|1-13|ST+TR|AFS|M|F|F|3|2|su|white|edible,warm-season,ornamental-gourd|veg:warm:tender:direct:4|M
+siceraria|Bottle gourd|Gourde calebasse|n=AFS
+@Luffa|Cucurbitaceae|climber|4|1-13|TR+ST|SAS|M|F|F|3|2|su|yellow|edible,warm-season|veg:warm:tender:direct:4|M
+aegyptiaca|Sponge gourd|Luffa|n=SAS
+@Momordica|Cucurbitaceae|climber|3|1-13|TR+ST|SAS|M|FP|F|3|2|su|yellow|edible,warm-season|veg:warm:tender:direct:3|M
+charantia|Bitter melon|Margose|n=SAS
+@Sechium|Cucurbitaceae|climber|4|9-12|TR+ST|CAM|M|FP|F|3|2|su|white|edible,perennial-crop|veg:warm:tender:plant:0|M
+edule|Chayote|Christophine|n=CAM
+@Phaseolus|Fabaceae|annual|3|1-13|ST+TR+MD+OC+CC|CAM|M|F|F|3|2|su|white|edible,nitrogen-fixer,warm-season|pulse:warm:tender:direct:2|H
+vulgaris|Common bean|Haricot commun|n=CAM,SAT
+coccineus|Runner bean|Haricot d'Espagne|n=CAM;f=climber;h=4;r=pulse:warm:tender:direct:2;c=red
+lunatus|Lima bean|Haricot de Lima|n=SAT;r=pulse:warm:tender:direct:3
+acutifolius|Tepary bean|Haricot tépary|n=CAM;r=pulse:warm:tender:direct:2;k=AR+ST
+@Vigna|Fabaceae|annual|3|1-13|TR+ST+MD|AFW|M|F|F|3|2|su|yellow|edible,nitrogen-fixer,warm-season|pulse:warm:tender:direct:2|H
+unguiculata|Cowpea|Niébé|n=AFW
+radiata|Mung bean|Haricot mungo|n=SAS
+angularis|Adzuki bean|Haricot adzuki|n=EAS
+mungo|Black gram|Haricot urd|n=SAS
+subterranea|Bambara groundnut|Pois de terre|n=AFW;r=pulse:warm:tender:direct:3
+@Pisum|Fabaceae|annual|3|1-13|OC+CC+MD|MED|M|FP|M|3|2|sp|white|edible,nitrogen-fixer,cool-season|pulse:cool:hardy:direct:2|H
+sativum|Garden pea|Pois|n=MED,WAS
+sativum var. macrocarpon|Snow pea|Pois mange-tout|r=pulse:cool:hardy:direct:2
+@Vicia|Fabaceae|annual|3|1-13|OC+CC+MD|MED|M|FP|M|3|3|sp|white|edible,nitrogen-fixer,cool-season,cover-crop|pulse:cool:hardy:direct:3|H
+faba|Broad bean|Fève|n=MED,WAS
+sativa|Common vetch|Vesce commune|n=MED;t=+cover-crop;r=-
+villosa|Hairy vetch|Vesce velue|n=EUR;t=+cover-crop;r=-
+cracca|Tufted vetch|Vesce cracca|n=EUR;f=perennial;f=climber;r=-
+@Lens|Fabaceae|annual|2|1-13|MD+CC+OC|WAS|D|F|M|3|2|sp|white|edible,nitrogen-fixer,cool-season|pulse:cool:hardy:direct:3|M
+culinaris|Lentil|Lentille|n=WAS
+@Cicer|Fabaceae|annual|2|1-13|MD+AR+ST|WAS|D|F|M|3|2|sp|white|edible,nitrogen-fixer,drought-tolerant|pulse:cool:half:direct:4|M
+arietinum|Chickpea|Pois chiche|n=WAS
+@Glycine|Fabaceae|annual|3|1-13|ST+CC+TR|EAS|M|F|F|3|2|su|white|edible,nitrogen-fixer,warm-season|pulse:warm:tender:direct:3|H
+max|Soybean|Soja|n=EAS
+@Arachis|Fabaceae|annual|2|1-13|ST+TR|SAN|M|F|M|3|2|su|yellow|edible,nitrogen-fixer,warm-season|pulse:warm:tender:direct:4|H
+hypogaea|Peanut|Arachide|n=SAN
+@Cajanus|Fabaceae|shrub|4|9-12|TR+ST|SAS|D|F|F|3|2|su|yellow|edible,nitrogen-fixer,drought-tolerant|pulse:warm:tender:direct:4|M
+cajan|Pigeon pea|Pois cajan|n=SAS
+@Lablab|Fabaceae|climber|4|1-13|TR+ST|AFE|D|F|F|3|2|su|purple|edible,nitrogen-fixer,drought-tolerant|pulse:warm:tender:direct:3|M
+purpureus|Hyacinth bean|Dolique d'Égypte|n=AFE
+@Trifolium|Fabaceae|perennial|2|3-9|OC+CC+MD+ST|EUR|M|F|F|3|3|sp,su|white|nitrogen-fixer,cover-crop,meadow,groundcover|-|H
+repens|White clover|Trèfle blanc|n=EUR;i=NAM,AUS,NZL
+pratense|Red clover|Trèfle violet|n=EUR;h=3;c=pink
+incarnatum|Crimson clover|Trèfle incarnat|n=EUR;f=annual;h=3;c=red;z=1-13
+hybridum|Alsike clover|Trèfle hybride|n=EUR;h=3;c=pink
+fragiferum|Strawberry clover|Trèfle fraise|n=EUR;h=1;c=pink
+repens var. giganteum|Ladino clover|Trèfle blanc géant|n=EUR;h=2
+subterraneum|Subterranean clover|Trèfle souterrain|n=MED;f=annual;h=1;z=1-13;i=AUS
+@Medicago|Fabaceae|perennial|3|3-9|OC+CC+MD+AR|WAS|D|F|F|3|3|su|purple|nitrogen-fixer,fodder,cover-crop|-|H
+sativa|Alfalfa|Luzerne|n=WAS
+lupulina|Black medick|Luzerne lupuline|n=EUR;f=annual;h=1;z=1-13
+@Melilotus|Fabaceae|biennial|4|3-9|OC+CC+MD|EUR|D|F|F|3|3|su|yellow|nitrogen-fixer,cover-crop,weedy|-|M
+officinalis|Yellow sweet clover|Mélilot officinal|n=EUR,WAS;i=NAM
+albus|White sweet clover|Mélilot blanc|n=EUR,WAS;c=white;i=NAM
+@Onobrychis|Fabaceae|perennial|3|3-9|OC+CC+MD|EUR|D|F|M|3|3|su|pink|nitrogen-fixer,fodder,meadow|-|M
+viciifolia|Sainfoin|Sainfoin|n=EUR,WAS
+@Zea|Poaceae|annual|5|1-13|ST+TR+MD+CC|CAM|M|F|F|2|2|su|green|edible,grain,warm-season|grain:warm:tender:direct:3|H
+mays|Maize|Maïs|n=CAM
+mays var. saccharata|Sweet corn|Maïs doux|r=veg:warm:tender:direct:3
+@Triticum|Poaceae|annual|4|1-13|OC+CC+MD+ST|WAS|M|F|M|1|2|sp|green|grain,cool-season|grain:cool:hardy:direct:4|H
+aestivum|Bread wheat|Blé tendre|n=WAS
+durum|Durum wheat|Blé dur|n=WAS
+spelta|Spelt|Épeautre|n=WAS
+monococcum|Einkorn|Engrain|n=WAS
+@Hordeum|Poaceae|annual|3|1-13|OC+CC+MD+SA|WAS|D|F|F|1|2|sp|green|grain,cool-season|grain:cool:hardy:direct:3|H
+vulgare|Barley|Orge|n=WAS
+jubatum|Foxtail barley|Orge à crinière|n=NAM;f=grass;h=2;r=-;t=+ornamental
+@Secale|Poaceae|annual|5|1-13|CC+OC+SA|WAS|D|F|F|1|2|sp|green|grain,cool-season,cover-crop|grain:cool:hardy:direct:4|H
+cereale|Rye|Seigle|n=WAS
+@Avena|Poaceae|annual|4|1-13|OC+CC+SA|EUR|M|F|F|1|2|sp|green|grain,cool-season|grain:cool:hardy:direct:3|H
+sativa|Oat|Avoine|n=EUR
+fatua|Wild oat|Folle avoine|n=EUR,WAS;t=+weedy;r=-;i=NAM,AUS
+@Oryza|Poaceae|annual|4|1-13|TR+ST|SAS|W|F|F|1|2|su|green|grain,warm-season,wet-tolerant|grain:warm:tender:transplant:4|H
+sativa|Rice|Riz|n=SAS,EAS
+glaberrima|African rice|Riz africain|n=AFW
+@Sorghum|Poaceae|annual|5|1-13|ST+AR+TR+MD|AFN|D|F|F|1|2|su|green|grain,warm-season,drought-tolerant|grain:warm:tender:direct:4|H
+bicolor|Sorghum|Sorgho|n=AFN,AFE
+halepense|Johnson grass|Sorgho d'Alep|n=MED;f=grass;t=+weedy;r=-;i=NAM,AUS
+@Pennisetum|Poaceae|annual|5|1-13|AR+ST+TR|AFN|D|F|F|1|2|su|green|grain,warm-season,drought-tolerant|grain:warm:tender:direct:3|M
+glaucum|Pearl millet|Mil à chandelle|n=AFN
+@Setaria|Poaceae|annual|3|1-13|CC+ST+MD|EAS|D|F|F|1|2|su|green|grain,warm-season|grain:warm:half:direct:3|M
+italica|Foxtail millet|Millet des oiseaux|n=EAS
+@Panicum|Poaceae|annual|3|1-13|CC+ST|EAS|D|F|F|1|2|su|green|grain,warm-season|grain:warm:half:direct:2|M
+miliaceum|Proso millet|Millet commun|n=EAS,WAS
+@Eleusine|Poaceae|annual|3|1-13|TR+ST|AFE|D|F|F|1|2|su|green|grain,warm-season|grain:warm:tender:direct:4|M
+coracana|Finger millet|Éleusine|n=AFE
+@Eragrostis|Poaceae|annual|3|1-13|ST+AR+TR|AFE|D|F|F|1|2|su|green|grain,warm-season|grain:warm:tender:direct:3|M
+tef|Teff|Teff|n=AFE
+@Fagopyrum|Polygonaceae|annual|3|1-13|CC+OC|EAS|M|F|F|3|2|su|white|grain,cover-crop,cool-season|grain:cool:tender:direct:2|H
+esculentum|Buckwheat|Sarrasin|n=EAS
+@Saccharum|Poaceae|grass|5|10-12|TR+ST|SEA|M|F|F|1|2|-|-|sugar-crop,warm-season|grain:warm:tender:plant:4|H
+officinarum|Sugarcane|Canne à sucre|n=SEA,PAC
+@Manihot|Euphorbiaceae|shrub|4|10-12|TR+ST|SAT|D|F|F|1|2|su|green|edible,drought-tolerant,toxic-raw|veg:warm:tender:plant:4|H
+esculenta|Cassava|Manioc|n=SAT
+@Ipomoea|Convolvulaceae|climber|3|1-13|ST+TR+MD|CAM|M|F|F|3|2|su|blue|warm-season|-|H
+batatas|Sweet potato|Patate douce|n=CAM;r=veg:warm:tender:plant:4
+purpurea|Common morning glory|Ipomée pourpre|n=CAM;f=annual;i=AUS,AFS,EUR
+tricolor|Heavenly blue morning glory|Ipomée tricolore|n=CAM;f=annual
+alba|Moonflower|Ipomée blanche|n=CAM;c=white;f=annual
+aquatica|Water spinach|Épinard d'eau|n=SEA;f=perennial;w=W;r=veg:warm:tender:plant:2
+indica|Blue dawn flower|Ipomée des Indes|n=CAM;f=perennial;z=9-12;i=AUS,AFS,PAC
+cairica|Mile-a-minute vine|Ipomée du Caire|n=AFN;f=perennial;z=9-12;i=AUS,NAM
+quamoclit|Cypress vine|Ipomée quamoclit|n=CAM;f=annual;c=red
+@Dioscorea|Dioscoreaceae|climber|4|9-12|TR+ST|AFW|M|F|F|1|2|su|green|edible,warm-season|veg:warm:tender:plant:4|M
+alata|Greater yam|Igname ailée|n=SEA
+rotundata|White yam|Igname blanche|n=AFW
+polystachya|Chinese yam|Igname de Chine|n=EAS;z=5-10;r=veg:warm:half:plant:4
+@Pachyrhizus|Fabaceae|climber|4|10-12|TR|CAM|M|F|F|3|2|su|purple|edible,warm-season|veg:warm:tender:direct:4|M
+erosus|Jicama|Jicama|n=CAM
+@Maranta|Marantaceae|perennial|2|9-12|TR|SAT|M|PS|M|1|1|su|white|edible,tropical-look|veg:warm:tender:plant:4|M
+arundinacea|Arrowroot|Arrow-root|n=SAT
+@Canna#crop|Cannaceae|perennial|4|8-12|TR+ST|SAT|M|F|F|3|2|su|red|edible-root|veg:warm:tender:plant:4|L
+@Oxalis|Oxalidaceae|perennial|1|3-10|OC+CC+MD+ST|SAN|M|FP|F|3|2|sp|pink|groundcover,weedy,edible-leaf|-|H
+tuberosa|Oca|Oca du Pérou|n=SAN;h=2;r=veg:cool:half:plant:4
+triangularis|Purple shamrock|Oxalide pourpre|n=SAT;h=2;z=7-10;t=+purple-foliage
+acetosella|Wood sorrel|Oxalide petite oseille|n=EUR;z=3-8;s=PS
+articulata|Pink sorrel|Oxalide articulée|n=SAT;z=5-9;c=pink;i=AUS,AFS
+pes-caprae|Bermuda buttercup|Oxalide pied-de-chèvre|n=AFS;z=8-11;c=yellow;i=MED,AUS,NAM
+corniculata|Creeping woodsorrel|Oxalide corniculée|n=COS;f=annual;z=1-13;t=+weedy;c=yellow
+@Ullucus|Basellaceae|perennial|2|8-11|OC+MD|SAN|M|FP|M|2|2|su|yellow|edible,root-crop|veg:cool:half:plant:4|M
+tuberosus|Ullucu|Ulluque|n=SAN
+@Tropaeolum|Tropaeolaceae|annual|3|1-13|OC+CC+MD+ST|SAN|M|FP|F|3|2|su|orange|edible-flower,climbing,cottage|-|H
+majus|Garden nasturtium|Capucine|n=SAN;r=veg:cool:half:direct:2
+minus|Dwarf nasturtium|Petite capucine|n=SAN;h=2
+tuberosum|Mashua|Mashua|n=SAN;f=perennial;f=climber;h=4;z=8-11;r=veg:cool:half:plant:4
+speciosum|Flame nasturtium|Capucine de feu|n=SAN;f=perennial;f=climber;h=4;z=7-9;c=red
+@Ocimum|Lamiaceae|annual|3|1-13|ST+TR+MD|SAS|M|F|F|3|2|su|white|aromatic,herb,culinary,warm-season|herb:warm:tender:direct:2|H
+basilicum|Basil|Basilic|n=SAS,AFE
+tenuiflorum|Holy basil|Basilic sacré|n=SAS
+americanum|Hoary basil|Basilic citron|n=AFE
+@Mentha|Lamiaceae|perennial|2|3-9|OC+CC+MD+ST|EUR|M|FP|F|3|2|su|purple|aromatic,herb,groundcover,culinary,wet-tolerant|herb:any:hardy:plant:0|H
+spicata|Spearmint|Menthe verte|n=EUR,WAS
+x piperita|Peppermint|Menthe poivrée|n=EUR
+suaveolens|Apple mint|Menthe à feuilles rondes|n=MED
+pulegium|Pennyroyal|Menthe pouliot|n=EUR,MED;h=1;t=+toxic
+requienii|Corsican mint|Menthe de Corse|n=MED;h=1;z=6-9
+longifolia|Horse mint|Menthe à longues feuilles|n=MED,WAS;h=3
+aquatica|Water mint|Menthe aquatique|n=EUR;w=W
+arvensis|Corn mint|Menthe des champs|n=EUR,BOR
+x gracilis|Ginger mint|Menthe gingembre|n=EUR
+@Melissa|Lamiaceae|perennial|3|4-9|OC+CC+MD|MED|M|FP|F|3|2|su|white|aromatic,herb,culinary,bee-plant|herb:any:hardy:plant:0|H
+officinalis|Lemon balm|Mélisse officinale|n=MED,WAS
+@Thymus|Lamiaceae|shrub|1|4-9|MD+OC+CC|MED|D|F|M|3|2|su|pink|aromatic,herb,groundcover,culinary,drought-tolerant,evergreen|herb:any:hardy:plant:0|H
+vulgaris|Common thyme|Thym commun|n=MED;h=2
+serpyllum|Wild thyme|Serpolet|n=EUR;h=1
+pseudolanuginosus|Woolly thyme|Thym laineux|n=EUR;h=1;t=+grey-foliage
+x citriodorus|Lemon thyme|Thym citron|n=EUR;h=2
+praecox|Creeping thyme|Thym précoce|n=EUR;h=1
+herba-barona|Caraway thyme|Thym carvi|n=MED;h=1;z=5-9
+capitatus|Conehead thyme|Thym à têtes|n=MED;h=2;z=8-10
+@Satureja|Lamiaceae|annual|2|1-13|MD+OC+CC|MED|D|F|F|3|2|su|white|aromatic,herb,culinary|herb:warm:half:direct:2|H
+hortensis|Summer savory|Sarriette des jardins|n=MED
+montana|Winter savory|Sarriette des montagnes|n=MED;f=shrub;z=6-9;r=herb:any:hardy:plant:0
+@Hyssopus|Lamiaceae|shrub|3|4-9|MD+OC+CC|MED|D|F|F|3|2|su|blue|aromatic,herb,drought-tolerant|herb:any:hardy:plant:0|H
+officinalis|Hyssop|Hysope|n=MED,WAS
+@Marrubium|Lamiaceae|perennial|3|3-9|MD+OC+CC|MED|D|F|M|2|2|su|white|aromatic,herb,grey-foliage|-|M
+vulgare|Horehound|Marrube blanc|n=EUR,MED,WAS;i=AUS,NAM
+@Ruta|Rutaceae|shrub|3|4-9|MD+OC|MED|D|F|M|3|2|su|yellow|aromatic,herb,toxic,skin-irritant,grey-foliage|-|H
+graveolens|Rue|Rue officinale|n=MED
+@Borago|Boraginaceae|annual|3|1-13|MD+OC+CC|MED|M|F|F|3|2|su|blue|edible-flower,herb,self-seeding|herb:cool:half:direct:2|H
+officinalis|Borage|Bourrache|n=MED
+@Calendula|Asteraceae|annual|3|1-13|MD+OC+CC+ST|MED|M|F|F|3|2|sp,su|orange|edible-flower,cut-flower,self-seeding,medicinal-folk|-|H
+officinalis|Pot marigold|Souci officinal|n=MED
+@Tagetes|Asteraceae|annual|3|1-13|ST+TR+MD|CAM|M|F|F|3|2|su|orange|aromatic,bedding,pest-deterrent-folk|-|H
+erecta|African marigold|Rose d'Inde|n=CAM
+patula|French marigold|Œillet d'Inde|n=CAM;h=2
+tenuifolia|Signet marigold|Tagète à petites fleurs|n=CAM;h=2
+minuta|Mexican marigold|Tagète menu|n=SAN;h=5;t=+herb
+lucida|Mexican tarragon|Tagète luisant|n=CAM;f=perennial;h=3;z=8-11;t=+herb
+@Cosmos|Asteraceae|annual|4|1-13|ST+MD+OC+TR|CAM|D|F|F|3|3|su|pink|cut-flower,meadow,self-seeding,bedding|-|H
+bipinnatus|Garden cosmos|Cosmos bipenné|n=CAM
+sulphureus|Yellow cosmos|Cosmos soufré|n=CAM;c=orange
+atrosanguineus|Chocolate cosmos|Cosmos chocolat|n=CAM;f=perennial;h=3;z=7-10;c=red;t=+fragrant
+@Zinnia|Asteraceae|annual|3|1-13|ST+MD+TR+CC|CAM|M|F|F|3|3|su|mixed|cut-flower,bedding,warm-season|-|H
+elegans|Common zinnia|Zinnia élégant|n=CAM
+angustifolia|Narrowleaf zinnia|Zinnia à feuilles étroites|n=CAM;h=2
+haageana|Mexican zinnia|Zinnia de Haage|n=CAM;h=2
+@Tithonia|Asteraceae|annual|5|1-13|ST+TR+MD|CAM|D|F|F|3|3|su|orange|cut-flower,drought-tolerant,butterfly-host|-|H
+rotundifolia|Mexican sunflower|Tournesol mexicain|n=CAM;i=AFE,SEA
+@Helichrysum|Asteraceae|perennial|2|7-10|MD+OC|MED|D|F|F|3|2|su|yellow|aromatic,drought-tolerant,grey-foliage,dried-flower|-|H
+italicum|Curry plant|Immortelle d'Italie|n=MED;f=shrub;z=7-10
+petiolare|Licorice plant|Immortelle petiolée|n=AFS;f=shrub;h=3;z=9-11;t=+grey-foliage
+bracteatum|Strawflower|Immortelle à bractées|n=AUS;f=annual;h=3;z=1-13
+@Xerochrysum|Asteraceae|annual|3|1-13|MD+ST|AUS|D|F|F|3|2|su|yellow|dried-flower,bedding|-|M
+bracteatum|Golden everlasting|Immortelle dorée|z=1-13
+@Ageratum|Asteraceae|annual|2|1-13|ST+TR+MD|CAM|M|FP|F|3|2|su|blue|bedding|-|H
+houstonianum|Floss flower|Agérate du Mexique|n=CAM
+@Antirrhinum|Plantaginaceae|annual|3|1-13|MD+OC+CC|MED|M|F|F|3|2|su|mixed|cut-flower,bedding,cool-season|-|H
+majus|Snapdragon|Muflier|n=MED
+@Begonia|Begoniaceae|perennial|2|9-12|ST+TR+MD|SAT|M|PS|F|3|1|su|red|bedding,houseplant,shade-loving,tender|-|H
+semperflorens|Wax begonia|Bégonia des jardins|n=SAT;f=annual;z=1-13
+x tuberhybrida|Tuberous begonia|Bégonia tubéreux|n=SAN;f=bulb;z=9-11
+rex|Rex begonia|Bégonia rex|n=SAS;z=10-12;t=+ornamental-foliage
+grandis|Hardy begonia|Bégonia rustique|n=EAS;z=6-9;h=3;c=pink
+@Impatiens|Balsaminaceae|annual|2|1-13|ST+TR+MD+OC|AFE|M|PS|F|3|2|su|pink|bedding,shade-loving,tender|-|H
+walleriana|Busy Lizzie|Impatiente de Zanzibar|n=AFE;z=1-13
+hawkeri|New Guinea impatiens|Impatiente de Nouvelle-Guinée|n=SEA;z=1-13
+balsamina|Garden balsam|Balsamine des jardins|n=SAS;h=3;z=1-13
+glandulifera|Himalayan balsam|Balsamine de l'Himalaya|n=SAS;h=5;z=1-13;t=+weedy;i=EUR,NAM
+noli-tangere|Touch-me-not balsam|Balsamine des bois|n=EUR;h=3;z=1-13;s=PS
+capensis|Orange jewelweed|Impatiente du Cap|n=NAM;h=3;z=1-13;w=W
+@Petunia|Solanaceae|annual|2|1-13|ST+MD+TR+OC|SAN|M|F|F|3|2|su|mixed|bedding,fragrant|-|H
+x atkinsiana|Garden petunia|Pétunia des jardins|n=SAN
+axillaris|Large white petunia|Pétunia blanc|n=SAN;c=white
+@Calibrachoa|Solanaceae|annual|1|1-13|ST+MD+OC|SAN|M|F|F|3|2|su|mixed|bedding,trailing|-|M
+x hybrida|Million bells|Million bells|n=SAN
+@Pelargonium|Geraniaceae|annual|2|9-11|MD+ST+OC|AFS|D|F|F|3|1|yr|red|bedding,tender|-|H
+@Lobularia|Brassicaceae|annual|1|1-13|MD+OC+CC+ST|MED|D|F|F|3|2|su|white|bedding,fragrant,groundcover,self-seeding|-|H
+maritima|Sweet alyssum|Alysson odorant|n=MED
+@Matthiola|Brassicaceae|biennial|3|1-13|MD+OC|MED|M|F|F|3|2|sp|purple|fragrant,cut-flower|-|H
+incana|Stock|Giroflée|n=MED
+longipetala|Night-scented stock|Matthiole du soir|n=WAS;f=annual;h=2;z=1-13;t=+fragrant
+@Erysimum|Brassicaceae|perennial|2|3-9|OC+MD+CC|EUR|D|F|F|3|2|sp|yellow|fragrant,rock,cut-flower|-|H
+cheiri|Wallflower|Giroflée des murailles|n=MED;f=biennial;h=3;z=3-8
+linifolium|Siberian wallflower|Giroflée à feuilles de lin|n=MED;h=2;z=5-9
+x allionii|Siberian wallflower hybrid|Giroflée d'Allioni|n=EUR;f=biennial;h=2;z=3-8;c=orange
+@Hesperis|Brassicaceae|biennial|3|3-9|OC+CC|EUR|M|FP|M|3|3|sp|purple|fragrant,cottage,self-seeding|-|H
+matronalis|Dame's rocket|Julienne des dames|n=EUR,WAS;i=NAM
+@Iberis|Brassicaceae|perennial|1|3-9|OC+CC+MD|EUR|D|F|F|3|2|sp|white|evergreen,rock,groundcover|-|H
+sempervirens|Evergreen candytuft|Ibéris toujours vert|n=EUR;f=shrub;z=3-9
+amara|Rocket candytuft|Ibéris amer|n=EUR;f=annual;h=2;z=1-13
+umbellata|Globe candytuft|Ibéris ombellé|n=MED;f=annual;h=2;z=1-13;c=pink
+@Cleome|Cleomaceae|annual|4|1-13|ST+TR+MD|SAT|M|F|F|3|2|su|pink|bedding,architectural,self-seeding|-|H
+hassleriana|Spider flower|Cléome|n=SAT
+@Nigella|Ranunculaceae|annual|3|1-13|MD+OC+CC|MED|M|F|F|3|2|su|blue|cut-flower,cottage,self-seeding|-|H
+damascena|Love-in-a-mist|Nigelle de Damas|n=MED
+sativa|Black cumin|Nigelle cultivée|n=WAS;r=herb:cool:half:direct:3
+@Consolida|Ranunculaceae|annual|4|1-13|MD+OC+CC|MED|M|F|F|3|2|su|blue|cut-flower,cottage,toxic|-|H
+ajacis|Rocket larkspur|Pied-d'alouette annuel|n=MED
+regalis|Forking larkspur|Dauphinelle des champs|n=EUR,MED
+@Eschscholzia|Papaveraceae|annual|2|1-13|MD+AR+OC+ST|NAM|D|F|F|3|2|su|orange|drought-tolerant,self-seeding,meadow|-|H
+californica|California poppy|Pavot de Californie|n=NAM;i=AUS,AFS,SAN,NZL
+@Clarkia|Onagraceae|annual|3|1-13|MD+OC|NAM|D|F|F|3|2|su|pink|cut-flower,self-seeding|-|H
+amoena|Godetia|Godétia|n=NAM
+unguiculata|Elegant clarkia|Clarkia élégant|n=NAM
+@Phacelia|Boraginaceae|annual|3|1-13|OC+CC+MD|NAM|M|F|F|3|3|su|blue|cover-crop,bee-plant,meadow|-|H
+tanacetifolia|Lacy phacelia|Phacélie à feuilles de tanaisie|n=NAM;p=3
+campanularia|California bluebell|Phacélie campanulée|n=NAM;h=2
+@Limnanthes|Limnanthaceae|annual|2|1-13|OC+MD|NAM|M|F|F|3|3|sp|white|bee-plant,self-seeding|-|M
+douglasii|Poached egg plant|Limnanthes de Douglas|n=NAM
+@Centaurea#annual|Asteraceae|annual|3|1-13|OC+CC+MD|EUR|D|F|F|3|3|su|blue|cut-flower,meadow,self-seeding|-|H
+cyanus|Cornflower|Bleuet|n=EUR,MED
+@Agrostemma|Caryophyllaceae|annual|4|1-13|OC+CC+MD|MED|M|F|F|3|2|su|pink|cut-flower,meadow,toxic|-|H
+githago|Corncockle|Nielle des blés|n=MED
+@Anchusa|Boraginaceae|annual|3|3-9|OC+CC+MD|EUR|M|F|F|3|2|su|blue|cottage,self-seeding|-|M
+azurea|Italian bugloss|Buglosse d'Italie|n=MED;f=perennial;h=4
+capensis|Cape forget-me-not|Buglosse du Cap|n=AFS;f=biennial;h=2;z=1-13
+@Myosotis|Boraginaceae|biennial|2|3-9|OC+CC+MD|EUR|M|PS|F|3|2|sp|blue|self-seeding,shade-loving,groundcover|-|H
+sylvatica|Wood forget-me-not|Myosotis des bois|n=EUR
+scorpioides|Water forget-me-not|Myosotis des marais|n=EUR;f=perennial;w=W
+alpestris|Alpine forget-me-not|Myosotis des Alpes|n=EUR;f=perennial;h=1
+@Lunaria|Brassicaceae|biennial|4|4-9|OC+CC|EUR|M|PS|F|3|2|sp|purple|dried-flower,self-seeding|-|H
+annua|Honesty|Monnaie-du-pape|n=EUR;i=NAM
+rediviva|Perennial honesty|Lunaire vivace|n=EUR;f=perennial;h=4;z=4-8
+@Salpiglossis|Solanaceae|annual|3|1-13|OC+MD|SAN|M|F|F|3|2|su|purple|cut-flower,bedding|-|L
+sinuata|Painted tongue|Salpiglossis|n=SAN;q=L
+@Schizanthus|Solanaceae|annual|3|1-13|MD+OC|SAN|M|F|F|3|2|sp|mixed|bedding|-|M
+pinnatus|Butterfly flower|Fleur-papillon|n=SAN
+@Salvia#annual|Lamiaceae|annual|3|1-13|ST+MD|CAM|M|F|F|3|3|su|blue|bedding,hummingbird|-|L
+@Verbena#annual|Verbenaceae|annual|2|1-13|ST+MD|SAN|M|F|F|3|3|su|purple|bedding|-|L
+@Gomphrena|Amaranthaceae|annual|3|1-13|ST+TR+MD|CAM|D|F|F|3|3|su|purple|dried-flower,drought-tolerant,bedding|-|H
+globosa|Globe amaranth|Immortelle globuleuse|n=CAM
+haageana|Haage's gomphrena|Gomphréna de Haage|n=CAM;h=3;c=orange
+@Celosia|Amaranthaceae|annual|3|1-13|ST+TR|AFW|M|F|F|3|2|su|red|dried-flower,bedding|-|H
+argentea|Cockscomb|Célosie|n=AFW
+@Portulaca|Portulacaceae|annual|1|1-13|ST+AR+MD+TR|SAN|D|F|F|3|2|su|pink|succulent,groundcover,drought-tolerant|-|H
+grandiflora|Moss rose|Pourpier à grandes fleurs|n=SAN
+oleracea|Purslane|Pourpier|n=MED;t=+edible,weedy;r=veg:warm:tender:direct:1;i=NAM,AUS
+@Mesembryanthemum|Aizoaceae|annual|1|1-13|MD+AR+ST|AFS|D|F|F|3|2|sp|white|succulent,edible,coastal|-|M
+crystallinum|Ice plant|Ficoïde glaciale|n=AFS;r=veg:cool:half:direct:2;i=NAM,AUS,MED
+@Dorotheanthus|Aizoaceae|annual|1|1-13|MD+ST|AFS|D|F|F|3|2|su|mixed|succulent,bedding|-|M
+bellidiformis|Livingstone daisy|Pâquerette du Cap|n=AFS
+@Osteospermum|Asteraceae|perennial|2|9-11|MD+ST+OC|AFS|D|F|F|3|2|sp,su|purple|bedding,drought-tolerant|-|H
+ecklonis|African daisy|Marguerite du Cap|n=AFS;z=9-11
+jucundum|Trailing African daisy|Marguerite du Cap rampante|n=AFS;h=1;z=8-10;f=groundcover
+@Arctotis|Asteraceae|perennial|2|9-11|MD+ST|AFS|D|F|F|3|2|sp|orange|bedding,drought-tolerant,grey-foliage|-|M
+fastuosa|Monarch of the veldt|Arctotis fastueux|n=AFS;z=9-11
+stoechadifolia|African daisy (arctotis)|Arctotis à feuilles de stéchas|n=AFS;z=9-11;c=white
+@Gazania|Asteraceae|perennial|1|8-11|MD+ST|AFS|D|F|F|3|2|sp|orange|bedding,drought-tolerant,groundcover|-|H
+rigens|Treasure flower|Gazania|n=AFS;z=8-11;i=AUS
+@Dimorphotheca|Asteraceae|annual|2|1-13|MD+ST|AFS|D|F|F|3|2|sp|orange|bedding,drought-tolerant|-|M
+sinuata|Namaqualand daisy|Dimorphothèque|n=AFS
+@Ursinia|Asteraceae|annual|2|1-13|MD+ST|AFS|D|F|F|3|2|sp|orange|bedding,drought-tolerant|-|L
+anthemoides|Ursinia|Ursinie|n=AFS
+@Nemesia|Scrophulariaceae|annual|2|1-13|MD+OC|AFS|M|F|F|3|2|sp|mixed|bedding,fragrant|-|M
+strumosa|Nemesia|Némésie|n=AFS
+caerulea|Perennial nemesia|Némésie vivace|n=AFS;f=perennial;z=8-10
+@Diascia|Scrophulariaceae|perennial|2|7-10|MD+OC|AFS|M|F|F|3|2|su|pink|bedding,groundcover|-|M
+barberae|Twinspur|Diascia de Barber|n=AFS;z=7-10
+@Lobelia#annual|Campanulaceae|annual|1|1-13|OC+MD|AFS|M|FP|F|3|2|su|blue|bedding,trailing|-|L
+@Browallia|Solanaceae|annual|2|1-13|ST+TR+MD|SAT|M|PS|F|3|2|su|blue|bedding,shade-loving|-|L
+speciosa|Bush violet|Browallia|n=SAT
+@Torenia|Linderniaceae|annual|2|1-13|ST+TR|SEA|M|PS|F|3|2|su|purple|bedding,shade-loving|-|M
+fournieri|Wishbone flower|Torénia|n=SEA
+@Coleus|Lamiaceae|perennial|3|10-12|TR+ST|SEA|M|PS|F|2|1|su|purple|ornamental-foliage,bedding,tender|-|H
+scutellarioides|Coleus|Coléus|n=SEA;z=10-12;f=annual
+@Rhodochiton|Plantaginaceae|climber|4|9-11|OC+MD|CAM|M|FP|F|3|2|su|purple|ornamental,tender|-|L
+atrosanguineus|Purple bells|Rhodochiton|n=CAM
+@Cobaea|Polemoniaceae|climber|5|9-11|OC+ST+MD|CAM|M|F|F|3|2|su|purple|ornamental,tender,fast-growing|-|M
+scandens|Cup and saucer vine|Cobée grimpante|n=CAM
+@Thunbergia|Acanthaceae|climber|4|9-12|TR+ST|AFE|M|FP|F|3|2|su|yellow|ornamental,tender,fast-growing|-|M
+alata|Black-eyed Susan vine|Thunbergia ailé|n=AFE
+grandiflora|Bengal clock vine|Thunbergie à grandes fleurs|n=SAS;h=5;c=blue;i=AUS,PAC
+@Hyacinthus|Asparagaceae|bulb|2|4-8|OC+CC+MD|WAS|M|FP|M|3|2|sp|blue|fragrant,cut-flower,toxic|-|H
+orientalis|Hyacinth|Jacinthe|n=WAS
+@Tulipa|Liliaceae|bulb|2|3-8|OC+CC+MD|WAS|M|F|S|3|2|sp|red|cut-flower,spring-bulb|-|H
+gesneriana|Garden tulip|Tulipe des jardins|n=WAS;h=3
+sylvestris|Wild tulip|Tulipe sauvage|n=EUR,MED;h=2
+tarda|Late tulip|Tulipe tardive|n=WAS;h=1;c=yellow
+clusiana|Lady tulip|Tulipe de Clusius|n=WAS;h=2;c=white
+praestans|Praestans tulip|Tulipe remarquable|n=WAS;h=2;c=red
+kaufmanniana|Water-lily tulip|Tulipe de Kaufmann|n=WAS;h=1
+greigii|Greig's tulip|Tulipe de Greig|n=WAS;h=2
+fosteriana|Emperor tulip|Tulipe de Foster|n=WAS;h=2
+humilis|Dwarf tulip|Tulipe naine|n=WAS;h=1;c=pink
+saxatilis|Cretan tulip|Tulipe de Crète|n=MED;h=1;c=pink
+turkestanica|Turkestan tulip|Tulipe du Turkestan|n=WAS;h=1;c=white
+linifolia|Flax-leaved tulip|Tulipe à feuilles de lin|n=WAS;h=1;c=red
+bakeri|Baker's tulip|Tulipe de Baker|n=MED;h=1;c=pink
+@Narcissus|Amaryllidaceae|bulb|2|3-9|OC+CC+MD|EUR|M|FP|S|3|2|sp|yellow|cut-flower,spring-bulb,toxic,naturalising|-|H
+pseudonarcissus|Wild daffodil|Narcisse jaune des bois|n=EUR;h=2
+poeticus|Poet's narcissus|Narcisse des poètes|n=EUR,MED;h=2;c=white
+jonquilla|Jonquil|Jonquille|n=MED;h=2
+tazetta|Paperwhite|Narcisse à bouquet|n=MED;h=2;z=8-10;c=white
+cyclamineus|Cyclamen daffodil|Narcisse cyclamen|n=EUR;h=1;z=4-8
+bulbocodium|Hoop petticoat daffodil|Narcisse cornet|n=MED;h=1;z=5-9
+triandrus|Angel's tears|Narcisse à trois étamines|n=MED;h=1;c=white
+papyraceus|Paper white daffodil|Narcisse blanc papier|n=MED;h=2;z=8-10;c=white
+x odorus|Campernelle jonquil|Narcisse odorant|n=MED;h=2
+obvallaris|Tenby daffodil|Narcisse de Tenby|n=EUR;h=2;q=M
+@Crocus|Iridaceae|bulb|1|3-8|OC+CC+MD|EUR|M|FP|S|3|2|wi,sp|purple|spring-bulb,naturalising|-|H
+vernus|Spring crocus|Crocus de printemps|n=EUR;b=sp
+chrysanthus|Golden crocus|Crocus doré|n=EUR,WAS;b=wi;c=yellow
+tommasinianus|Early crocus|Crocus de Tommasini|n=EUR;b=wi
+sativus|Saffron crocus|Safran|n=WAS;b=au;r=herb:cool:half:plant:0
+speciosus|Showy crocus|Crocus remarquable|n=WAS;b=au;c=blue
+flavus|Yellow crocus|Crocus jaune|n=EUR;b=sp;c=yellow
+sieberi|Sieber's crocus|Crocus de Sieber|n=MED;b=wi
+biflorus|Scotch crocus|Crocus à deux fleurs|n=EUR;b=wi;c=white
+kotschyanus|Kotschy's crocus|Crocus de Kotschy|n=WAS;b=au
+@Galanthus|Amaryllidaceae|bulb|1|3-8|OC+CC|EUR|M|PS|S|3|2|wi|white|spring-bulb,naturalising,toxic|-|H
+nivalis|Snowdrop|Perce-neige|n=EUR
+elwesii|Giant snowdrop|Perce-neige d'Elwes|n=EUR,WAS
+woronowii|Green snowdrop|Perce-neige de Woronow|n=WAS
+plicatus|Pleated snowdrop|Perce-neige plissé|n=WAS
+@Leucojum|Amaryllidaceae|bulb|2|4-9|OC+CC+MD|EUR|M|PS|S|3|2|sp|white|spring-bulb,naturalising,toxic|-|H
+aestivum|Summer snowflake|Nivéole d'été|n=EUR;w=W
+vernum|Spring snowflake|Nivéole de printemps|n=EUR;h=1
+@Scilla|Asparagaceae|bulb|1|3-8|OC+CC+MD|EUR|M|FP|S|3|2|sp|blue|spring-bulb,naturalising,toxic|-|H
+siberica|Siberian squill|Scille de Sibérie|n=WAS
+bifolia|Alpine squill|Scille à deux feuilles|n=EUR,MED
+peruviana|Cuban lily|Scille du Pérou|n=MED;h=2;z=7-10
+@Chionodoxa|Asparagaceae|bulb|1|3-8|OC+CC|WAS|M|FP|S|3|2|sp|blue|spring-bulb,naturalising|-|M
+forbesii|Glory of the snow|Gloire des neiges|n=WAS
+luciliae|Lucile's glory of the snow|Gloire des neiges de Lucile|n=WAS
+@Muscari|Asparagaceae|bulb|1|3-9|OC+CC+MD|MED|M|FP|S|3|2|sp|blue|spring-bulb,naturalising|-|H
+armeniacum|Armenian grape hyacinth|Muscari d'Arménie|n=WAS
+botryoides|Common grape hyacinth|Muscari à grappes|n=EUR
+latifolium|Broad-leaf grape hyacinth|Muscari à larges feuilles|n=WAS
+comosum|Tassel hyacinth|Muscari à toupet|n=MED;h=2
+neglectum|Starch grape hyacinth|Muscari négligé|n=EUR,MED
+@Fritillaria|Liliaceae|bulb|2|3-8|OC+CC+MD|EUR|M|FP|S|3|2|sp|purple|spring-bulb,toxic|-|H
+meleagris|Snake's head fritillary|Fritillaire pintade|n=EUR;w=W
+imperialis|Crown imperial|Couronne impériale|n=WAS;h=4;c=orange;z=5-8
+persica|Persian fritillary|Fritillaire de Perse|n=WAS;h=3;z=5-8
+michailovskyi|Michael's flower|Fritillaire de Michailovsky|n=WAS;h=1;c=brown
+pallidiflora|Siberian fritillary|Fritillaire pâle|n=EAS;h=2;c=yellow
+camschatcensis|Kamchatka fritillary|Fritillaire du Kamtchatka|n=BOR;h=3;c=brown;z=3-8
+@Lilium|Liliaceae|bulb|4|3-9|OC+CC+MD+ST|EAS|M|FP|S|3|2|su|white|fragrant,cut-flower,toxic-to-cats|-|H
+candidum|Madonna lily|Lis de la Madone|n=MED
+regale|Regal lily|Lis royal|n=EAS;z=4-8
+longiflorum|Easter lily|Lis de Pâques|n=EAS;z=7-10;h=4
+lancifolium|Tiger lily|Lis tigré|n=EAS;c=orange
+auratum|Golden-rayed lily|Lis doré|n=EAS;h=5;z=5-9
+speciosum|Showy lily|Lis du Japon|n=EAS;z=5-8;c=pink
+martagon|Martagon lily|Lis martagon|n=EUR;c=purple;z=3-8
+pyrenaicum|Pyrenean lily|Lis des Pyrénées|n=EUR;c=yellow;z=4-8
+bulbiferum|Fire lily|Lis orangé|n=EUR;c=orange;z=3-8
+canadense|Canada lily|Lis du Canada|n=NAM;h=5;c=yellow;z=3-8;w=W
+superbum|Turk's cap lily|Lis superbe|n=NAM;h=5;c=orange;z=4-9
+pardalinum|Leopard lily|Lis léopard|n=NAM;h=5;c=orange;z=5-9
+michiganense|Michigan lily|Lis du Michigan|n=NAM;c=orange;z=3-8
+hansonii|Hanson's lily|Lis de Hanson|n=EAS;c=orange;z=3-8
+henryi|Henry's lily|Lis de Henry|n=EAS;h=5;c=orange;z=4-8
+leichtlinii|Leichtlin's lily|Lis de Leichtlin|n=EAS;c=yellow;z=4-8
+pumilum|Coral lily|Lis nain|n=EAS;h=3;c=red;z=3-8
+@Cardiocrinum|Liliaceae|bulb|5|6-8|OC+CC|EAS|M|PS|S|3|2|su|white|fragrant,architectural,shade-loving|-|M
+giganteum|Giant Himalayan lily|Lis géant de l'Himalaya|n=SAS,EAS;z=6-8
+@Gladiolus|Iridaceae|bulb|4|7-10|ST+MD+OC|AFS|M|F|M|3|2|su|mixed|cut-flower|-|H
+x hortulanus|Garden gladiolus|Glaïeul des jardins|n=AFS;z=7-10
+communis|Sword lily|Glaïeul commun|n=MED;h=4;z=5-9;c=pink
+italicus|Italian gladiolus|Glaïeul d'Italie|n=MED;h=4;z=5-9;c=pink
+tristis|Evening-scented gladiolus|Glaïeul triste|n=AFS;h=4;z=7-10;c=white
+murielae|Abyssinian gladiolus|Glaïeul d'Abyssinie|n=AFE;h=4;z=7-10;c=white;t=+fragrant
+papilio|Butterfly gladiolus|Glaïeul papillon|n=AFS;h=4;z=6-9
+@Freesia|Iridaceae|bulb|3|8-11|MD+ST|AFS|M|F|M|3|2|sp|yellow|fragrant,cut-flower|-|H
+x hybrida|Garden freesia|Freesia des jardins|n=AFS;z=8-11
+@Ixia|Iridaceae|bulb|3|8-10|MD|AFS|D|F|M|3|2|sp|mixed|cut-flower|-|M
+viridiflora|Green ixia|Ixia vert|n=AFS;z=8-10;c=green
+@Sparaxis|Iridaceae|bulb|2|8-10|MD|AFS|D|F|M|3|2|sp|orange|cut-flower|-|M
+tricolor|Harlequin flower|Sparaxis tricolore|n=AFS
+@Watsonia|Iridaceae|bulb|4|8-10|MD+ST|AFS|M|F|M|3|2|su|pink|cut-flower,fire-prone|-|M
+borbonica|Cape bugle lily|Watsonia du Cap|n=AFS;z=8-10
+@Crocosmia|Iridaceae|bulb|3|5-9|OC+ST+MD|AFS|M|FP|M|3|3|su|orange|cut-flower,hummingbird|-|H
+x crocosmiiflora|Montbretia|Montbrétia|n=AFS;z=5-9;i=NZL,AUS,EUR
+masoniorum|Giant montbretia|Crocosmia de Mason|n=AFS;h=4;z=6-9
+paniculata|Aunt Eliza|Crocosmia paniculé|n=AFS;h=4;z=6-9
+aurea|Falling stars|Crocosmia doré|n=AFS;z=7-10
+@Dahlia|Asteraceae|bulb|4|8-11|OC+ST+MD+TR|CAM|M|F|F|3|3|su|mixed|cut-flower,tender-tuber,bedding|-|H
+x hortensis|Garden dahlia|Dahlia des jardins|n=CAM;z=8-11
+merckii|Merck's dahlia|Dahlia de Merck|n=CAM;z=7-10;c=pink
+imperialis|Tree dahlia|Dahlia impérial|n=CAM;h=5;z=8-11;c=pink
+coccinea|Scarlet dahlia|Dahlia écarlate|n=CAM;z=8-11;c=red
+@Cyclamen|Primulaceae|bulb|1|5-9|MD+OC|MED|M|PS|S|3|2|au|pink|shade-loving,naturalising,rock|-|H
+hederifolium|Ivy-leaved cyclamen|Cyclamen de Naples|n=MED,EUR;z=5-9
+coum|Eastern cyclamen|Cyclamen de Coum|n=WAS;b=wi;z=5-9
+persicum|Florist's cyclamen|Cyclamen de Perse|n=MED;b=wi;z=9-11
+repandum|Spring cyclamen|Cyclamen de printemps|n=MED;b=sp;z=6-9
+purpurascens|Alpine cyclamen|Cyclamen d'Europe|n=EUR;b=su;z=5-9
+balearicum|Balearic cyclamen|Cyclamen des Baléares|n=MED;b=sp;c=white;z=7-9
+@Eranthis|Ranunculaceae|bulb|1|3-8|OC+CC|EUR|M|FP|S|3|2|wi|yellow|spring-bulb,naturalising,toxic|-|H
+hyemalis|Winter aconite|Éranthe d'hiver|n=EUR
+@Colchicum|Colchicaceae|bulb|2|4-9|OC+MD+CC|EUR|M|FP|S|3|2|au|purple|autumn-bulb,toxic|-|H
+autumnale|Autumn crocus|Colchique d'automne|n=EUR
+speciosum|Showy autumn crocus|Colchique remarquable|n=WAS
+byzantinum|Byzantine colchicum|Colchique de Byzance|n=WAS
+@Erythronium|Liliaceae|bulb|1|3-8|OC+CC|NAM|M|PS|S|3|2|sp|white|spring-bulb,shade-loving,woodland|-|H
+dens-canis|Dog's tooth violet|Dent-de-chien|n=EUR;c=pink
+americanum|Yellow trout lily|Érythrone d'Amérique|n=NAM;c=yellow
+californicum|California fawn lily|Érythrone de Californie|n=NAM;z=5-9
+revolutum|Pink fawn lily|Érythrone révoluté|n=NAM;c=pink;z=5-8
+@Trillium|Melanthiaceae|perennial|2|3-8|OC+CC|NAM|M|PS|S|3|2|sp|white|shade-loving,woodland,slow-growing|-|H
+grandiflorum|Large white trillium|Trille à grandes fleurs|n=NAM
+erectum|Red trillium|Trille dressé|n=NAM;c=red
+sessile|Toadshade|Trille sessile|n=NAM;c=red
+luteum|Yellow trillium|Trille jaune|n=NAM;c=yellow
+ovatum|Pacific trillium|Trille du Pacifique|n=NAM;k=OC+MD
+@Arum|Araceae|perennial|2|5-9|OC+MD|EUR|M|PS|S|3|3|sp|green|toxic,woodland,berry|-|H
+italicum|Italian arum|Arum d'Italie|n=MED,EUR
+maculatum|Lords-and-ladies|Gouet tacheté|n=EUR
+@Arisaema|Araceae|perennial|3|4-9|OC+CC+ST|EAS|M|PS|S|3|2|sp|green|toxic,woodland,architectural|-|M
+triphyllum|Jack-in-the-pulpit|Arisème à trois feuilles|n=NAM;z=4-9
+sikokianum|Japanese cobra lily|Arisème de Shikoku|n=EAS;z=5-9
+candidissimum|White cobra lily|Arisème très blanc|n=EAS;z=6-9
+@Ornithogalum|Asparagaceae|bulb|2|5-10|MD+OC+ST|MED|M|FP|S|3|2|sp|white|spring-bulb,naturalising,toxic|-|H
+umbellatum|Star of Bethlehem|Dame d'onze heures|n=MED,EUR;z=4-9;i=NAM
+nutans|Drooping star of Bethlehem|Ornithogale penché|n=MED;z=5-9
+thyrsoides|Chincherinchee|Ornithogale en thyrse|n=AFS;h=3;z=8-10;t=+cut-flower
+arabicum|Arabian star flower|Ornithogale d'Arabie|n=MED;h=3;z=7-10
+@Camassia|Asparagaceae|bulb|3|3-8|OC+CC|NAM|M|FP|S|3|2|sp|blue|spring-bulb,naturalising|-|M
+quamash|Common camas|Camassie quamash|n=NAM;w=W
+leichtlinii|Large camas|Camassie de Leichtlin|n=NAM;h=4
+@Nerine|Amaryllidaceae|bulb|2|8-10|MD+OC|AFS|D|F|S|3|2|au|pink|cut-flower,autumn-bulb|-|M
+bowdenii|Bowden lily|Nérine de Bowden|n=AFS;z=7-10
+sarniensis|Guernsey lily|Nérine de Guernesey|n=AFS;z=8-10
+@Amaryllis|Amaryllidaceae|bulb|3|8-11|MD|AFS|D|F|S|3|2|au|pink|fragrant,autumn-bulb|-|M
+belladonna|Belladonna lily|Amaryllis belladone|n=AFS;z=7-10;i=AUS
+@Lycoris|Amaryllidaceae|bulb|3|5-10|OC+ST+CC|EAS|M|FP|S|3|2|au|red|autumn-bulb,toxic|-|M
+radiata|Red spider lily|Lycoris rayonnant|n=EAS;z=6-10
+squamigera|Surprise lily|Lis de la résurrection|n=EAS;z=5-9;c=pink
+@Zephyranthes|Amaryllidaceae|bulb|1|7-11|ST+MD|CAM|M|F|M|3|2|su|white|bulb,toxic|-|M
+candida|White rain lily|Lis des pluies blanc|n=SAN;z=7-11
+grandiflora|Pink rain lily|Lis des pluies rose|n=CAM;z=8-11;c=pink
+@Habranthus|Amaryllidaceae|bulb|1|7-11|ST+MD|SAN|M|F|M|3|2|su|pink|bulb|-|L
+robustus|Pink rain lily (habranthus)|Habranthus robuste|n=SAN;z=7-11
+@Eucomis|Asparagaceae|bulb|3|7-10|MD+ST+OC|AFS|M|F|M|3|2|su|green|architectural,cut-flower|-|M
+comosa|Pineapple lily|Lis ananas|n=AFS;z=7-10
+bicolor|Two-colour pineapple lily|Lis ananas bicolore|n=AFS;z=7-10
+@Ipheion|Amaryllidaceae|bulb|1|5-9|OC+ST+MD|SAN|M|FP|S|3|2|sp|blue|spring-bulb,naturalising|-|M
+uniflorum|Spring starflower|Ipheion à une fleur|n=SAN
+@Triteleia|Asparagaceae|bulb|2|5-9|MD+OC|NAM|D|F|M|3|2|su|blue|bulb,cut-flower|-|L
+laxa|Ithuriel's spear|Triteleia lâche|n=NAM
+@Brodiaea|Asparagaceae|bulb|2|5-9|MD+OC|NAM|D|F|M|3|2|su|purple|bulb|-|L
+californica|California brodiaea|Brodiaea de Californie|n=NAM
+@Dichelostemma|Asparagaceae|bulb|3|6-10|MD|NAM|D|F|M|3|2|su|pink|bulb,hummingbird|-|L
+ida-maia|Firecracker flower|Dichelostemma écarlate|n=NAM;c=red
+@Tigridia|Iridaceae|bulb|3|8-11|ST+MD|CAM|M|F|M|3|2|su|orange|bulb,cut-flower|-|M
+pavonia|Tiger flower|Fleur tigre|n=CAM
+@Tritonia|Iridaceae|bulb|2|8-10|MD|AFS|M|F|M|3|2|sp|orange|bulb|-|L
+crocata|Flame freesia|Tritonia safran|n=AFS
+@Babiana|Iridaceae|bulb|2|8-10|MD|AFS|D|F|M|3|2|sp|blue|bulb|-|L
+stricta|Baboon flower|Babiana raide|n=AFS
+@Gloriosa|Colchicaceae|climber|4|9-12|ST+TR+MD|AFE|M|F|F|3|2|su|red|toxic,bulb,tender|-|M
+superba|Flame lily|Lis flamboyant|n=AFE,SAS
+rothschildiana|Rothschild's glory lily|Gloriosa de Rothschild|n=AFE;z=9-12
+@Sandersonia|Colchicaceae|bulb|3|8-10|MD|AFS|M|F|M|3|2|su|orange|bulb,toxic|-|L
+aurantiaca|Christmas bells|Sandersonia|n=AFS
+@Convallaria#x|Asparagaceae|perennial|1|3-7|OC|EUR|M|PS|S|3|2|sp|white|-|-|L
+@Anemone#bulb|Ranunculaceae|bulb|2|5-9|OC+MD|MED|M|FP|S|3|2|sp|blue|bulb|-|L
+@Triteleia#x|Asparagaceae|bulb|2|5-9|MD|NAM|D|F|M|3|2|su|blue|bulb|-|L
+@Iris#bulb|Iridaceae|bulb|2|4-9|OC+MD|MED|M|F|M|3|2|sp|blue|bulb|-|L
+xiphium|Spanish iris|Iris d'Espagne|n=MED;h=3;z=6-9;c=blue
+latifolia|English iris|Iris d'Angleterre|n=EUR;h=3;z=5-9
+@Alstroemeria#x|Alstroemeriaceae|perennial|3|6-10|MD|SAN|M|F|M|3|2|su|pink|-|-|L
+@Paeonia#x|Paeoniaceae|perennial|3|3-8|OC|EAS|M|F|S|3|2|sp|pink|-|-|L
