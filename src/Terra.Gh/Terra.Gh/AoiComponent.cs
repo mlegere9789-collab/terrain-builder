@@ -109,6 +109,6 @@ public sealed class AoiComponent : TerraComponent
 		});
 		Aoi aoi = job.Aoi;
 		da.SetData(0, (object)new GH_ObjectWrapper((object)job));
-		da.SetData(1, (object)$"{aoi.Shape} ({aoi.XMin:0.###}, {aoi.YMin:0.###}) - ({aoi.XMax:0.###}, {aoi.YMax:0.###})");
+		da.SetData(1, (object)System.FormattableString.Invariant($"{aoi.Shape} ({aoi.XMin:0.###}, {aoi.YMin:0.###}) - ({aoi.XMax:0.###}, {aoi.YMax:0.###})"));
 	}
 }

@@ -36,14 +36,14 @@ internal static class ExtrasCli
 
 	public static int KnownAnswer(string[] a)
 	{
-		int num = int.Parse(Opt(a, "--nodes", "101"));
+		int num = int.Parse(Opt(a, "--nodes", "101"), CultureInfo.InvariantCulture);
 		double num2 = D(Opt(a, "--step", "0.5"));
 		List<KnownAnswers.Row> list = KnownAnswers.RunAll(num, num, num2);
 		Console.WriteLine($"Known-answer check: {num} x {num} nodes, step {num2} m. Bounds are upper limits for the triangulated grid plus float32 rounding.");
 		Console.WriteLine($"{"surface",-11}{"diagonal",-10}{"exact volume",16}{"mesh volume",16}{"error",11}{"bound",11}{"area error",12}{"bound",11}  result");
 		foreach (KnownAnswers.Row item in list)
 		{
-			Console.WriteLine($"{item.Surface,-11}{item.Diagonal,-10}{item.ExactVolume,16:F4}{item.MeshVolume,16:F4}{item.VolumeError,11:E2}{item.VolumeTolerance,11:E2}{item.AreaError,12:E2}{item.AreaTolerance,11:E2}  {(item.Pass ? "PASS" : "FAIL")}");
+			Console.WriteLine(System.FormattableString.Invariant($"{item.Surface,-11}{item.Diagonal,-10}{item.ExactVolume,16:F4}{item.MeshVolume,16:F4}{item.VolumeError,11:E2}{item.VolumeTolerance,11:E2}{item.AreaError,12:E2}{item.AreaTolerance,11:E2}  {(item.Pass ? "PASS" : "FAIL")}"));
 		}
 		bool num3 = list.All((KnownAnswers.Row r) => r.Pass);
 		Console.WriteLine(num3 ? "KNOWN-ANSWER CHECK PASSED" : "KNOWN-ANSWER CHECK FAILED");
@@ -56,7 +56,7 @@ internal static class ExtrasCli
 		{
 			foreach (MachineProfile preset in MachineProfile.Presets)
 			{
-				Console.WriteLine($"{preset.Name,-38} {preset.Kind,-13} {preset.BuildX:F0} x {preset.BuildY:F0} x {preset.BuildZ:F0} mm  wall {preset.MinWall} feature {preset.MinFeature} overhang {preset.MaxOverhangDeg:F0} deg layer {preset.LayerHeight} mm  {preset.Notes}");
+				Console.WriteLine(System.FormattableString.Invariant($"{preset.Name,-38} {preset.Kind,-13} {preset.BuildX:F0} x {preset.BuildY:F0} x {preset.BuildZ:F0} mm  wall {preset.MinWall} feature {preset.MinFeature} overhang {preset.MaxOverhangDeg:F0} deg layer {preset.LayerHeight} mm  {preset.Notes}"));
 			}
 			return 0;
 		}
@@ -159,8 +159,8 @@ internal static class ExtrasCli
 			byte[] data = File.ReadAllBytes(Opt(a, "--check", ""));
 			SnapshotSource snapshotSource = SourceSnapshot.Decode(data);
 			SnapshotInfo snapshotInfo = SourceSnapshot.Describe(data);
-			Console.WriteLine($"snapshot OK: {snapshotInfo.Cols} x {snapshotInfo.Rows} nodes, {snapshotInfo.RawBytes:N0} bytes raw, {snapshotInfo.CompressedBytes:N0} packed ({snapshotInfo.Ratio:P1}), base64 {snapshotInfo.Base64Length:N0} characters in {snapshotInfo.Chunks} user-text entries, sha256 {snapshotInfo.Sha256}");
-			Console.WriteLine($"grid origin {snapshotSource.Info.X0:F2}, {snapshotSource.Info.Y0:F2}; step {snapshotSource.Info.Dx}; {snapshotSource.OriginalSourceHashes.Count} original source hash(es)");
+			Console.WriteLine(System.FormattableString.Invariant($"snapshot OK: {snapshotInfo.Cols} x {snapshotInfo.Rows} nodes, {snapshotInfo.RawBytes:N0} bytes raw, {snapshotInfo.CompressedBytes:N0} packed ({snapshotInfo.Ratio:P1}), base64 {snapshotInfo.Base64Length:N0} characters in {snapshotInfo.Chunks} user-text entries, sha256 {snapshotInfo.Sha256}"));
+			Console.WriteLine(System.FormattableString.Invariant($"grid origin {snapshotSource.Info.X0:F2}, {snapshotSource.Info.Y0:F2}; step {snapshotSource.Info.Dx}; {snapshotSource.OriginalSourceHashes.Count} original source hash(es)"));
 			return 0;
 		}
 		Job job = TerraApi.LoadJob(a[1]);
@@ -171,7 +171,7 @@ internal static class ExtrasCli
 		SnapshotResult snapshot = pipelineResult.Extras.Snapshot;
 		string text = Opt(a, "--out", "snapshot.tsnp");
 		File.WriteAllBytes(text, snapshot.Data);
-		Console.WriteLine($"{text}: {snapshot.Info.Cols} x {snapshot.Info.Rows} nodes, {snapshot.Info.RawBytes:N0} -> {snapshot.Info.CompressedBytes:N0} bytes ({snapshot.Info.Ratio:P1}), {snapshot.Info.Chunks} user-text entries; decodes bit-identical to the source heights");
+		Console.WriteLine(System.FormattableString.Invariant($"{text}: {snapshot.Info.Cols} x {snapshot.Info.Rows} nodes, {snapshot.Info.RawBytes:N0} -> {snapshot.Info.CompressedBytes:N0} bytes ({snapshot.Info.Ratio:P1}), {snapshot.Info.Chunks} user-text entries; decodes bit-identical to the source heights"));
 		return 0;
 	}
 
@@ -187,11 +187,11 @@ internal static class ExtrasCli
 		double unitsToMm = D(Opt(a, "--units-to-mm", "1000"));
 		foreach (KeyValuePair<string, StackResult> stack in pipelineResult.Extras.Stacks)
 		{
-			Console.WriteLine($"{stack.Key}: {stack.Value.Layers.Count} sheets of {stack.Value.Sheet:G4} model units");
+			Console.WriteLine(System.FormattableString.Invariant($"{stack.Key}: {stack.Value.Layers.Count} sheets of {stack.Value.Sheet:G4} model units"));
 			foreach (StackLayer layer in stack.Value.Layers)
 			{
-				File.WriteAllText(Path.Combine(text, $"{stack.Key}_sheet{layer.Index:D3}.svg"), Credit.SvgDesc(StackBuilder.ToSvg(layer, unitsToMm), job.Verify.EffectiveAttribution()));
-				Console.WriteLine($"   sheet {layer.Index,3}: z {layer.Z0:F3}..{layer.Z1:F3}, {layer.CellCount} cells, area {layer.Area:F3}, {layer.Outlines.Count((Outline2D o) => !o.IsHole)} outer outline(s), {layer.Outlines.Count((Outline2D o) => o.IsHole)} hole(s)");
+				File.WriteAllText(Path.Combine(text, System.FormattableString.Invariant($"{stack.Key}_sheet{layer.Index:D3}.svg")), Credit.SvgDesc(StackBuilder.ToSvg(layer, unitsToMm), job.Verify.EffectiveAttribution()));
+				Console.WriteLine(System.FormattableString.Invariant($"   sheet {layer.Index,3}: z {layer.Z0:F3}..{layer.Z1:F3}, {layer.CellCount} cells, area {layer.Area:F3}, {layer.Outlines.Count((Outline2D o) => !o.IsHole)} outer outline(s), {layer.Outlines.Count((Outline2D o) => o.IsHole)} hole(s)"));
 			}
 		}
 		return (!pipelineResult.Verified) ? 4 : 0;
@@ -228,13 +228,13 @@ internal static class ExtrasCli
 		if (Has(a, "--split"))
 		{
 			string[] array3 = Opt(a, "--split", "1x1").Split('x');
-			job.Solid.SplitCols = int.Parse(array3[0]);
-			job.Solid.SplitRows = int.Parse(array3[1]);
+			job.Solid.SplitCols = int.Parse(array3[0], CultureInfo.InvariantCulture);
+			job.Solid.SplitRows = int.Parse(array3[1], CultureInfo.InvariantCulture);
 		}
 		if (Has(a, "--keys"))
 		{
 			job.Solid.Extras.Keys.Mode = TileKeyMode.PinsAndSlots;
-			job.Solid.Extras.Keys.CountPerEdge = int.Parse(Opt(a, "--keys", "1"));
+			job.Solid.Extras.Keys.CountPerEdge = int.Parse(Opt(a, "--keys", "1"), CultureInfo.InvariantCulture);
 		}
 		if (Has(a, "--label"))
 		{
@@ -302,7 +302,7 @@ internal static class ExtrasCli
 		{
 			foreach (StackLayer layer in stack.Value.Layers)
 			{
-				File.WriteAllText(Path.Combine(outDir, $"{stack.Key}_sheet{layer.Index:D3}.svg"), Credit.SvgDesc(StackBuilder.ToSvg(layer), res.Job.Verify.EffectiveAttribution()));
+				File.WriteAllText(Path.Combine(outDir, System.FormattableString.Invariant($"{stack.Key}_sheet{layer.Index:D3}.svg")), Credit.SvgDesc(StackBuilder.ToSvg(layer), res.Job.Verify.EffectiveAttribution()));
 			}
 		}
 		foreach (KeyValuePair<string, LabelSet> label in extras.Labels)
@@ -371,7 +371,7 @@ internal static class ExtrasCli
 		if (extras.Snapshot != null)
 		{
 			File.WriteAllBytes(Path.Combine(outDir, "source.tsnp"), extras.Snapshot.Data);
-			Console.WriteLine($"snapshot: {extras.Snapshot.Info.RawBytes:N0} -> {extras.Snapshot.Info.CompressedBytes:N0} bytes ({extras.Snapshot.Info.Ratio:P1}), {extras.Snapshot.Info.Chunks} user-text entries");
+			Console.WriteLine(System.FormattableString.Invariant($"snapshot: {extras.Snapshot.Info.RawBytes:N0} -> {extras.Snapshot.Info.CompressedBytes:N0} bytes ({extras.Snapshot.Info.Ratio:P1}), {extras.Snapshot.Info.Chunks} user-text entries"));
 		}
 	}
 }

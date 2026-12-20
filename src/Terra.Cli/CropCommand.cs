@@ -61,7 +61,7 @@ internal static class CropCommand
 		{
 			GridWindow w = Aoi.Rect(array[0], array[1], array[2], array[3]).NodeWindow(elevationSource.Info);
 			GeoTiffWriter.Write(text2, elevationSource, w, pixelIsArea: true, 0, job.Verify.EffectiveAttribution());
-			Console.WriteLine($"{text2}: {w.Cols} x {w.Rows} nodes, X {elevationSource.Info.X(w.Col0):F2}..{elevationSource.Info.X(w.Col0 + w.Cols - 1):F2}, Y {elevationSource.Info.Y(w.Row0 + w.Rows - 1):F2}..{elevationSource.Info.Y(w.Row0):F2}");
+			Console.WriteLine(System.FormattableString.Invariant($"{text2}: {w.Cols} x {w.Rows} nodes, X {elevationSource.Info.X(w.Col0):F2}..{elevationSource.Info.X(w.Col0 + w.Cols - 1):F2}, Y {elevationSource.Info.Y(w.Row0 + w.Rows - 1):F2}..{elevationSource.Info.Y(w.Row0):F2}"));
 		}
 		finally
 		{

@@ -32,6 +32,7 @@ public sealed class TerrainOrigin : TerraCommand
 		//IL_01a7: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.1"));
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("SouthWestCorner"));
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AreaCentre"));
@@ -67,6 +68,7 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num3)
 			{
 				GetPoint val2 = new GetPoint();
+				val2.AcceptNothing(true);
 				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.2"));
 				if ((int)val2.Get() != 8)
 				{
@@ -84,6 +86,7 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num4)
 			{
 				GetNumber val4 = new GetNumber();
+				val4.AcceptNothing(true);
 				double[] array = new double[3];
 				string[] array2 = new string[3] { Terra.Core.Localization.T("cmd.TerrainOrigin.fixX"), Terra.Core.Localization.T("cmd.TerrainOrigin.fixY"), "Z (altitude)" };
 				for (int i = 0; i < 3; i++)

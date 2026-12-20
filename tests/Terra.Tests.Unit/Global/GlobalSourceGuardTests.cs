@@ -297,6 +297,7 @@ public class GlobalSourceGuardTests
 	[Fact]
 	public void NoPlace_EveryAllowListEntryIsStillNeededAndNamesAnExistingFile()
 	{
+		List<string> stale = new List<string>();
 		foreach (var kv in PlaceAllowList)
 		{
 			SrcFile f = Repo.Src.FirstOrDefault(s => s.Rel == kv.Key);
@@ -304,9 +305,13 @@ public class GlobalSourceGuardTests
 			var words = Detectors.PlaceNames(f.Text).Select(p => p.Substring(p.LastIndexOf(": ", StringComparison.Ordinal) + 2)).Distinct().ToList();
 			foreach (string w in kv.Value)
 			{
-				Assert.True(words.Contains(w), kv.Key + " no longer names " + w + ": remove it from the allow-list");
+				if (!words.Contains(w))
+				{
+					stale.Add(kv.Key + " no longer names " + w + ": remove it from the allow-list");
+				}
 			}
 		}
+		Assert.True(stale.Count == 0, string.Join("\n", stale));
 	}
 
 	[Fact]

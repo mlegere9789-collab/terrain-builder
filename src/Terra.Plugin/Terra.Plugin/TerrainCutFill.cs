@@ -74,6 +74,7 @@ public sealed class TerrainCutFill : TerraCommand
 			return (Result)3;
 		}
 		GetOption val3 = new GetOption();
+		val3.AcceptNothing(true);
 		((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.2"));
 		int num = ((GetBaseClass)val3).AddOption(CmdOpt.Pair("Plane"));
 		int num2 = ((GetBaseClass)val3).AddOption(CmdOpt.Pair("TiltedPlane"));
@@ -87,6 +88,7 @@ public sealed class TerrainCutFill : TerraCommand
 		if (index == num)
 		{
 			GetPoint val4 = new GetPoint();
+			val4.AcceptNothing(true);
 			((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.3"));
 			if ((int)val4.Get() != 8)
 			{
@@ -103,6 +105,7 @@ public sealed class TerrainCutFill : TerraCommand
 				for (int i = 0; i < 3; i++)
 				{
 					GetPoint val6 = new GetPoint();
+					val6.AcceptNothing(true);
 					((GetBaseClass)val6).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainCutFill.4", i + 1));
 					if ((int)val6.Get() != 8)
 					{

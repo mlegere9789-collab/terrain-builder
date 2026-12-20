@@ -46,6 +46,7 @@ public sealed class TerrainProbe : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		ModelTransform modelTransform = Ui.TransformOf(doc, jobId);
 		GetPoint val = new GetPoint();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainProbe.1"));
 		string text = doc.Strings.GetValue("Terra.SourceCrs");
 		Terra.Geodesy.ModelCrs.RequireNamed(text);
@@ -58,6 +59,7 @@ public sealed class TerrainProbe : TerraCommand
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
 		{
 			GetString val3 = new GetString();
+			val3.AcceptNothing(true);
 			((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainProbe.2", text));
 			if ((int)val3.GetLiteralString() != 13)
 			{

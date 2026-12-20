@@ -116,8 +116,9 @@ public sealed class TerrainLocate : TerraCommand
 			CrsChoice auto = CrsResolver.AutoUtm(fix.Lat, fix.Lon);
 			RhinoApp.WriteLine(Loc.T("place.nocrs"));
 			GetOption go = new GetOption();
+			go.AcceptNothing(true);
 			go.SetCommandPrompt(Loc.T("cmd.locate.crs"));
-			go.AcceptNothing(false);
+			go.AcceptNothing(true);
 			int optAuto = go.AddOption(OptionPair.Of("AutomaticZone", Loc.T("opt.autoZone")), OptionPair.Value(auto.Epsg.Replace(":", ""), auto.Epsg.Replace(":", "")));
 			int optType = go.AddOption(OptionPair.Of("TypeCode", Loc.T("opt.typeCode")));
 			GetResult cr = go.Get();
@@ -134,8 +135,9 @@ public sealed class TerrainLocate : TerraCommand
 			else
 			{
 				GetString gc = new GetString();
+				gc.AcceptNothing(true);
 				gc.SetCommandPrompt(Loc.T("cmd.locate.crs.prompt"));
-				gc.AcceptNothing(false);
+				gc.AcceptNothing(true);
 				if (gc.GetLiteralString() != GetResult.String)
 				{
 					return Result.Cancel;

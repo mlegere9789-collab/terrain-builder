@@ -32,7 +32,7 @@ internal static class PlaceAllowLists
 		// Synthetic test data generators, benchmarks and self-tests: the coordinate system of the generated tiles is arbitrary
 		["src/Terra.Cli/Cli.cs"] = new[] { "EPSG:2154", "IGN" },
 		["src/Terra.Cli/CrsCli.cs"] = new[] { "IGN", "RGF93" },
-		["src/Terra.Cli/GeoCli.cs"] = new[] { "EPSG:2154", "France", "Lambert", "RGF93" },
+		["src/Terra.Cli/GeoCli.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
 		["src/Terra.Cli/PointsCli.cs"] = new[] { "EPSG:2154", "Etalab", "IGN" },
 		["src/Terra.Pipeline/Terra.Pipeline/ExportService.cs"] = new[] { "EPSG:2154" },
 		["src/Terra.Pipeline/Terra.Pipeline/FuzzTargets.cs"] = new[] { "EPSG:2154" },
@@ -58,9 +58,8 @@ internal static class PlaceAllowLists
 		["src/Terra.IO/Terra.IO/IgnNameParser.cs"] = new[] { "IGN", "NGF" },
 		["src/Terra.IO/Terra.IO/Ingest.cs"] = new[] { "IGN" },
 		["src/Terra.Pipeline/Terra.Pipeline/ContractReports.cs"] = new[] { "IGN" },
-		["src/Terra.Pipeline/Terra.Pipeline/ImageryStage.cs"] = new[] { "EPSG:2154", "IGN", "RGF93" },
-		["src/Terra.Pipeline/Terra.Pipeline/PipelineRunner.cs"] = new[] { "EPSG:2154", "France", "RGF93" },
-		["src/Terra.Pipeline/Terra.Pipeline/PointCloudStage.cs"] = new[] { "IGN" },
+		["src/Terra.Pipeline/Terra.Pipeline/ImageryStage.cs"] = new[] { "EPSG:2154", "IGN", "RGF93", "Lambert" },
+		["src/Terra.Pipeline/Terra.Pipeline/PipelineRunner.cs"] = new[] { "EPSG:2154", "RGF93" },
 		["src/Terra.Verify/Terra.Verify/ContractReportWriter.cs"] = new[] { "IGN" },
 		["src/Terra.Verify/Terra.Verify/SourceAccuracy.cs"] = new[] { "France", "IGN" },
 		// Coordinate-system, datum and height-model registry and readers (Lambert-93 / RGF93 / IGN69 are supported systems among all the others)
@@ -80,10 +79,10 @@ internal static class PlaceAllowLists
 		["src/Terra.Geodesy/Terra.Geodesy/LambertAzimuthalEqualArea.cs"] = new[] { "Lambert" },
 		["src/Terra.Geodesy/Terra.Geodesy/LocationParser.cs"] = new[] { "EPSG:2154", "France", "Lambert" },
 		["src/Terra.Geodesy/Terra.Geodesy/ModelCrs.cs"] = new[] { "EPSG:2154", "France", "Lambert", "RGF93" },
-		["src/Terra.Geodesy/Terra.Geodesy/ProjString.cs"] = new[] { "EPSG:2154", "IGN" },
+		["src/Terra.Geodesy/Terra.Geodesy/ProjString.cs"] = new[] { "IGN" },
 		["src/Terra.Geodesy/Terra.Geodesy/WktCrs.cs"] = new[] { "Lambert" },
 		["src/Terra.IO/Terra.IO.Photos/GeoRefSources.cs"] = new[] { "EPSG:2154" },
-		["src/Terra.IO/Terra.IO.Photos/PhotoCrs.cs"] = new[] { "EPSG:2154", "France", "Lambert", "RGF93" },
+		["src/Terra.IO/Terra.IO.Photos/PhotoCrs.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
 		["src/Terra.IO/Terra.IO/AoiCrsResolver.cs"] = new[] { "France", "RGF93" },
 		["src/Terra.IO/Terra.IO/AoiImport.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
 		["src/Terra.IO/Terra.IO/CrsText.cs"] = new[] { "EPSG:2154", "Lambert" },
@@ -96,8 +95,10 @@ internal static class PlaceAllowLists
 		["src/Terra.IO/Terra.IO/UtmDatum.cs"] = new[] { "RGF93" },
 		["src/Terra.Plugin/Terra.Plugin/Ui.cs"] = new[] { "EPSG:2154", "Lambert" },
 		["src/Terra.Rhino/Terra.RhinoBuild/RhinoAnnotations.cs"] = new[] { "RGF93" },
-		// Plug-in publisher metadata (the country of the author, not a place default)
-		["src/Terra.Plugin/Properties/AssemblyInfo.cs"] = new[] { "France" },
+		["src/Terra.Core/Terra.Core/NetworkGate.cs"] = new[] { "IGN" },
+		["src/Terra.Core/Terra.Core/PointMessages.cs"] = new[] { "IGN" },
+		["src/Terra.Geodesy/Terra.Geodesy/LocationFix.cs"] = new[] { "Lambert", "France" },
+		["src/Terra.Pipeline/Terra.Pipeline/IgnAccess.cs"] = new[] { "Lambert", "EPSG:2154", "France", "IGN" },
 		// Names of established techniques: Lambert diffuse reflectance (the physics of light)
 		["src/Terra.Render/Terra.Render/Bsdf.cs"] = new[] { "Lambert" },
 		// The unchanged 1.0.0 commands and options of the French data tools (terra loc, terra height, TerrainOrigin raw mode, wizard texts) whose names say what they do

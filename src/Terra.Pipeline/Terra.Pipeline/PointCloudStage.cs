@@ -24,20 +24,20 @@ public static class PointCloudStage
 		pointQuery.ExcludeWithheld = points.ExcludeWithheld;
 		pointQuery.MaxCopcLevel = points.MaxCopcLevel;
 		PointSet pointSet = set.Read(pointQuery, progress?.Token ?? default(CancellationToken));
-		log.Add("points", $"{pointSet.Count:N0} points of classes {string.Join(",", points.Classes.OrderBy((int x) => x))} read in and within {points.Margin:G4} m of the area from {set.Files.Count} file(s); sha256 {string.Join(",", set.Infos.Select((CloudInfo i) => (i.Sha256.Length < 12) ? i.Sha256 : i.Sha256.Substring(0, 12)))}");
+		log.Add("points", System.FormattableString.Invariant($"{pointSet.Count:N0} points of classes {string.Join(",", points.Classes.OrderBy((int x) => x))} read in and within {points.Margin:G4} m of the area from {set.Files.Count} file(s); sha256 {string.Join(",", set.Infos.Select((CloudInfo i) => (i.Sha256.Length < 12) ? i.Sha256 : i.Sha256.Substring(0, 12)))}"));
 		PointTinModel pointTinModel = PointTinModel.Build(pointSet, aoi, points, job.Surface.MaxError, job.Surface.FaceBudget, progress);
 		PointTinReport report = pointTinModel.Report;
-		string text = $"lattice {report.LatticeMetres * 1000.0:G4} mm (snap error max {report.SnapMaxXY * 1000.0:F3} mm, rms {report.SnapRmsXY * 1000.0:F3} mm); {report.InputPoints:N0} points, {report.Duplicates:N0} duplicates reduced, {report.WorkPoints:N0} used, {report.KeptVertices:N0} vertices, {pointTinModel.TriangleCount:N0} triangles; thinning {report.Thinning}";
+		string text = System.FormattableString.Invariant($"lattice {report.LatticeMetres * 1000.0:G4} mm (snap error max {report.SnapMaxXY * 1000.0:F3} mm, rms {report.SnapRmsXY * 1000.0:F3} mm); {report.InputPoints:N0} points, {report.Duplicates:N0} duplicates reduced, {report.WorkPoints:N0} used, {report.KeptVertices:N0} vertices, {pointTinModel.TriangleCount:N0} triangles; thinning {report.Thinning}");
 		string text2;
 		if (report.Thinning == PointThinning.Error)
 		{
-			text2 = $" to e={report.ErrorBound:G6} (residual {report.ResidualError:G6})";
+			text2 = System.FormattableString.Invariant($" to e={report.ErrorBound:G6} (residual {report.ResidualError:G6})");
 		}
 		else
 		{
 			PointThinning thinning = report.Thinning;
 			bool flag = (uint)(thinning - 2) <= 1u;
-			text2 = (flag ? $" ({report.ThinningParameter:G4} m)" : "");
+			text2 = (flag ? System.FormattableString.Invariant($" ({report.ThinningParameter:G4} m)") : "");
 		}
 		log.Add("pointTin", text + text2);
 		return pointTinModel;

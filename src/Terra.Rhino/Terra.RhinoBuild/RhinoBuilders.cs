@@ -446,7 +446,7 @@ public static class RhinoBuilders
 		IL_04bb:
 		if (flag2)
 		{
-			brepNote = (part.IsSolid ? $"Brep checked: valid, solid, volume {num4:R} against {num5:R}" : "Brep checked: valid");
+			brepNote = (part.IsSolid ? System.FormattableString.Invariant($"Brep checked: valid, solid, volume {num4:R} against {num5:R}") : "Brep checked: valid");
 			if (output == OutputType.Both || flag)
 			{
 				val3 = val4;
@@ -665,7 +665,7 @@ public static class RhinoBuilders
 			{
 				ObjectAttributes val = new ObjectAttributes
 				{
-					Name = ObjectNames.For($"Contour {contour.Level:0.###}", xf2.Exaggeration),
+					Name = ObjectNames.For(System.FormattableString.Invariant($"Contour {contour.Level:0.###}"), xf2.Exaggeration),
 					LayerIndex = EnsureLayer(doc, ExagLayer("Terrain::Contours::" + (contour.IsIndex ? "Index" : "Regular"), xf2.Exaggeration), contour.IsIndex ? Color.FromArgb(120, 80, 40) : Color.FromArgb(170, 140, 110)),
 					PlotWeight = (contour.IsIndex ? 0.35 : 0.1),
 					PlotWeightSource = (ObjectPlotWeightSource)1

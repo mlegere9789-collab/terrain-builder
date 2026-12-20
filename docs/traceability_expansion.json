@@ -4564,123 +4564,6 @@
    ]
   },
   {
-   "id": "FT-01",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Audit Height Range Tests (7 tests)",
-   "tests": [
-    "Terra.Tests.Global.AuditHeightRangeTests.NoAuditGivesNoRange",
-    "Terra.Tests.Global.AuditHeightRangeTests.AnAuditWithoutTilesOrWithANullTileListGivesNoRange",
-    "Terra.Tests.Global.AuditHeightRangeTests.TheRangeIsTheLowestAndHighestHeightOfTheLoadedTiles",
-    "Terra.Tests.Global.AuditHeightRangeTests.TilesThatFailedOrHaveNoStatisticsAreLeftOut",
-    "Terra.Tests.Global.AuditHeightRangeTests.ATileWithNoValidNodeDoesNotPullTheRangeDownToZero",
-    "Terra.Tests.Global.AuditHeightRangeTests.NonFiniteStatisticsAreIgnored",
-    "Terra.Tests.Global.AuditHeightRangeTests.NegativeHeightsBelowSeaLevelAreKept"
-   ]
-  },
-  {
-   "id": "FT-02",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Global identity, manual, Rhino verification, notices, package and dialog layout guards (14 tests)",
-   "tests": [
-    "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_TheAssemblyAndThePlugInShareOneGuidAndEveryCommandIsRegisteredByItsEnglishName",
-    "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_DetectorFindsABadCommand",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_EveryCommandHasARowOrHeadingInTheEnglishAndTheFrenchManual",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_BothLanguagesHaveTheSameChaptersAndEveryTopicPointsAtOne",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_DetectorFindsAMissingRow",
-    "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_EveryCommandHasANumberedStepOfAPlainLanguageDocument",
-    "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_DetectorFindsACommandWithoutAStep",
-    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_ListEveryProviderOfBothRegistriesWithTheCreditOfItsRecord",
-    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_DetectorFindsAProviderWithoutARowOrWithAnotherCredit",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Notices_EveryBundledDataFileIsRecordedWithItsOriginAndLicence",
-    "Terra.Tests.Global.GlobalDocsGuardTests.YakManifest_TheManifestAndTheBuildScriptAgreeWithTheProductVersion",
-    "Terra.Tests.Global.GlobalDocsGuardTests.RhiPackage_YakAndRhiBuiltFromOneLayoutPassTheCheckerAndAgree",
-    "Terra.Tests.Global.GlobalDocsGuardTests.UiLayout_EveryDialogScrollsResizesHasAWayOutAndFitsA1366x768ScreenAt150Percent",
-    "Terra.Tests.Global.GlobalDocsGuardTests.UiLayout_DetectorFindsABadDialog"
-   ]
-  },
-  {
-   "id": "FT-03",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Global localisation guards: string tables, keys asked for, settings catalogs (6 tests)",
-   "tests": [
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_EnglishAndFrenchHaveTheSameKeysPlaceholdersAndNoUntranslatedSentence",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_DetectorFindsEachKindOfProblem",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_EveryKeyTheCodeAsksForExistsInBothTables",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_EverySettingHasALabelATipAndKeywordsInBothLanguagesAndPathsAreUnique",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_DetectorFindsEachKindOfProblem",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_DetectorReadsKeysAndPrefixes"
-   ]
-  },
-  {
-   "id": "FT-04",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Global source guards over all of src/: the lexer, comment swallow, stamps, worker threads, unit scale, options, Enter on prompts, English literals, culture, places (25 tests)",
-   "tests": [
-    "Terra.Tests.Global.GlobalSourceGuardTests.TheGuardsSeeTheWholeTree",
-    "Terra.Tests.Global.GlobalSourceGuardTests.TheLexerSeparatesCommentsAndStringsFromCode",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CommentSwallow_DetectorFindsSwallowedCode",
-    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_EveryObjectAddedToTheDocumentCarriesTheStamp",
-    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_DetectorFindsAnUnstampedAdd",
-    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_TheStampHelperWritesTheKeysEveryKindNeeds",
-    "Terra.Tests.Global.GlobalSourceGuardTests.BackgroundWork_NoUiProgressOrDocumentWorkOnAWorkerThread",
-    "Terra.Tests.Global.GlobalSourceGuardTests.BackgroundWork_DetectorFindsUiAndProgressOnAWorker",
-    "Terra.Tests.Global.GlobalSourceGuardTests.ModelUnitScale_NoRawUnitScaleOutsideRhinoUnits",
-    "Terra.Tests.Global.GlobalSourceGuardTests.ModelUnitScale_DetectorFindsARawCall",
-    "Terra.Tests.Global.GlobalSourceGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
-    "Terra.Tests.Global.GlobalSourceGuardTests.OptionLabel_DetectorFindsBadOptions",
-    "Terra.Tests.Global.GlobalSourceGuardTests.AcceptNothing_EveryPromptThatCanBeEndedWithEnterAcceptsIt",
-    "Terra.Tests.Global.GlobalSourceGuardTests.AcceptNothing_DetectorFindsAPromptWithoutIt",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoEnglishLiteral_CommandAndDialogCodeUsesTheCatalogs",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoEnglishLiteral_DetectorFindsLiteralPromptsAndLabels",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_EveryRegexIsCultureInvariant",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_RegexDetector",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_NumbersDatesAndCaseAreNotFormattedWithTheComputersCulture",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_InterpolatedHolesWithAFormatUseAnInvariantFormatter",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_FormattingDetector",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_NoCountryOrCityIsHardCodedOutsideTheLabelledRecords",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_EveryAllowListEntryIsStillNeededAndNamesAnExistingFile",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_DetectorFindsPlaceNames"
-   ]
-  },
-  {
-   "id": "FT-05",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Message code audit: allocation table, shared codes, documentation of every code, catalog texts (12 tests)",
-   "tests": [
-    "Terra.Tests.Global.MessageCodeAuditTests.TheDocumentHasTheAllocationTableAndTheSharedTable",
-    "Terra.Tests.Global.MessageCodeAuditTests.RangesDoNotOverlapAndEveryProjectNamedExists",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeIsDefinedInsideTheRangeOfItsProjectOrIsListedAsShared",
-    "Terra.Tests.Global.MessageCodeAuditTests.ACodeDefinedByTwoNewModulesIsListedAsSharedWithBothNamed",
-    "Terra.Tests.Global.MessageCodeAuditTests.EverySharedCodeIsReallyUsedByTheProjectsTheTableNames",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeUsedInSourceIsDocumented",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryDocumentedCodeIsUsedInSource",
-    "Terra.Tests.Global.MessageCodeAuditTests.ACodeIsDocumentedOnceOutsideTheReferenceSections",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeHasItsEnglishAndFrenchTextInTheStringTables",
-    "Terra.Tests.Global.MessageCodeAuditTests.TheLegacySectionAgreesWithTheCatalog",
-    "Terra.Tests.Global.MessageCodeAuditTests.TheDocumentParserReadsRangesSharedRowsAndCodeRows",
-    "Terra.Tests.Global.MessageCodeAuditTests.TheDefinitionFormsAreRecognised"
-   ]
-  },
-  {
-   "id": "FT-06",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Traceability gate over docs/traceability_expansion.json (3 tests)",
-   "tests": [
-    "Terra.Tests.Global.TraceabilityGateTests.EveryRowNamesRealTestsAndEveryTestIsTraced",
-    "Terra.Tests.Global.TraceabilityGateTests.TheGateFindsTheFourKindsOfProblem",
-    "Terra.Tests.Global.TraceabilityGateTests.RowsOfEveryModuleExistAndIdsFollowTheirModule"
-   ]
-  },
-  {
-   "id": "FT-07",
-   "module": "M-TEST FOUNDATION",
-   "feature": "The suite runs (1 tests)",
-   "tests": [
-    "Terra.Tests.SmokeTests.TheSuiteRuns"
-   ]
-  },
-  {
    "id": "FFIXA-01",
    "module": "FIX-A",
    "feature": "B1 map tiles get unique file names; already-have needs the same address and checksum; device names",
@@ -5211,10 +5094,10 @@
    "module": "M6 Render",
    "feature": "Quality presets and the estimated time (model, probe, phrasing)",
    "tests": [
-    "Terra.Tests.RenderTests.RenderFeatureTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
-    "Terra.Tests.RenderTests.RenderFeatureTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
+    "Terra.Tests.RenderTests.RenderTimingTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
+    "Terra.Tests.RenderTests.RenderTimingTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
     "Terra.Tests.RenderTests.RenderFeatureTests.TimesAreDescribedForPeople",
-    "Terra.Tests.RenderTests.RenderSettingsTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
+    "Terra.Tests.RenderTests.RenderTimingTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
    ]
   },
   {
@@ -5227,7 +5110,7 @@
     "Terra.Tests.RenderTests.RenderLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
     "Terra.Tests.RenderTests.RenderLocalisationTests.TheEnglishTextsInTheTablesAreTheTemplatesOfTheCode",
     "Terra.Tests.RenderTests.RenderLocalisationTests.EverySourceKeyExistsInBothLanguagesAndEveryRenderKeyIsUsed",
-    "Terra.Tests.RenderTests.RenderLocalisationTests.TheCommandLineModesListsEverythingInBothLanguages"
+    "Terra.Tests.RenderTests.RenderTimingTests.TheCommandLineModesListsEverythingInBothLanguages"
    ]
   },
   {
@@ -5269,6 +5152,123 @@
    "feature": "F18: the troubleshooting chapter covers the first messages a beginner meets and says how to report a problem",
    "tests": [
     "Terra.Tests.Ux.ManualNotesAndStringsTests.TheTroubleshootingChapterCoversTheFirstMessagesAndEveryCodeItNamesExists"
+   ]
+  },
+  {
+   "id": "FT-01",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Audit Height Range Tests (7 tests)",
+   "tests": [
+    "Terra.Tests.Global.AuditHeightRangeTests.NoAuditGivesNoRange",
+    "Terra.Tests.Global.AuditHeightRangeTests.AnAuditWithoutTilesOrWithANullTileListGivesNoRange",
+    "Terra.Tests.Global.AuditHeightRangeTests.TheRangeIsTheLowestAndHighestHeightOfTheLoadedTiles",
+    "Terra.Tests.Global.AuditHeightRangeTests.TilesThatFailedOrHaveNoStatisticsAreLeftOut",
+    "Terra.Tests.Global.AuditHeightRangeTests.ATileWithNoValidNodeDoesNotPullTheRangeDownToZero",
+    "Terra.Tests.Global.AuditHeightRangeTests.NonFiniteStatisticsAreIgnored",
+    "Terra.Tests.Global.AuditHeightRangeTests.NegativeHeightsBelowSeaLevelAreKept"
+   ]
+  },
+  {
+   "id": "FT-02",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Global identity, manual, Rhino verification, notices, package and dialog layout guards (14 tests)",
+   "tests": [
+    "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_TheAssemblyAndThePlugInShareOneGuidAndEveryCommandIsRegisteredByItsEnglishName",
+    "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_DetectorFindsABadCommand",
+    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_EveryCommandHasARowOrHeadingInTheEnglishAndTheFrenchManual",
+    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_BothLanguagesHaveTheSameChaptersAndEveryTopicPointsAtOne",
+    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_DetectorFindsAMissingRow",
+    "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_EveryCommandHasANumberedStepOfAPlainLanguageDocument",
+    "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_DetectorFindsACommandWithoutAStep",
+    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_ListEveryProviderOfBothRegistriesWithTheCreditOfItsRecord",
+    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_DetectorFindsAProviderWithoutARowOrWithAnotherCredit",
+    "Terra.Tests.Global.GlobalDocsGuardTests.Notices_EveryBundledDataFileIsRecordedWithItsOriginAndLicence",
+    "Terra.Tests.Global.GlobalDocsGuardTests.YakManifest_TheManifestAndTheBuildScriptAgreeWithTheProductVersion",
+    "Terra.Tests.Global.GlobalDocsGuardTests.RhiPackage_YakAndRhiBuiltFromOneLayoutPassTheCheckerAndAgree",
+    "Terra.Tests.Global.GlobalDocsGuardTests.UiLayout_EveryDialogScrollsResizesHasAWayOutAndFitsA1366x768ScreenAt150Percent",
+    "Terra.Tests.Global.GlobalDocsGuardTests.UiLayout_DetectorFindsABadDialog"
+   ]
+  },
+  {
+   "id": "FT-03",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Global localisation guards: string tables, keys asked for, settings catalogs (6 tests)",
+   "tests": [
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_EnglishAndFrenchHaveTheSameKeysPlaceholdersAndNoUntranslatedSentence",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_DetectorFindsEachKindOfProblem",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_EveryKeyTheCodeAsksForExistsInBothTables",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_EverySettingHasALabelATipAndKeywordsInBothLanguagesAndPathsAreUnique",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_DetectorFindsEachKindOfProblem",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_DetectorReadsKeysAndPrefixes"
+   ]
+  },
+  {
+   "id": "FT-04",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Global source guards over all of src/: the lexer, comment swallow, stamps, worker threads, unit scale, options, Enter on prompts, English literals, culture, places (25 tests)",
+   "tests": [
+    "Terra.Tests.Global.GlobalSourceGuardTests.TheGuardsSeeTheWholeTree",
+    "Terra.Tests.Global.GlobalSourceGuardTests.TheLexerSeparatesCommentsAndStringsFromCode",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CommentSwallow_DetectorFindsSwallowedCode",
+    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_EveryObjectAddedToTheDocumentCarriesTheStamp",
+    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_DetectorFindsAnUnstampedAdd",
+    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_TheStampHelperWritesTheKeysEveryKindNeeds",
+    "Terra.Tests.Global.GlobalSourceGuardTests.BackgroundWork_NoUiProgressOrDocumentWorkOnAWorkerThread",
+    "Terra.Tests.Global.GlobalSourceGuardTests.BackgroundWork_DetectorFindsUiAndProgressOnAWorker",
+    "Terra.Tests.Global.GlobalSourceGuardTests.ModelUnitScale_NoRawUnitScaleOutsideRhinoUnits",
+    "Terra.Tests.Global.GlobalSourceGuardTests.ModelUnitScale_DetectorFindsARawCall",
+    "Terra.Tests.Global.GlobalSourceGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.Global.GlobalSourceGuardTests.OptionLabel_DetectorFindsBadOptions",
+    "Terra.Tests.Global.GlobalSourceGuardTests.AcceptNothing_EveryPromptThatCanBeEndedWithEnterAcceptsIt",
+    "Terra.Tests.Global.GlobalSourceGuardTests.AcceptNothing_DetectorFindsAPromptWithoutIt",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoEnglishLiteral_CommandAndDialogCodeUsesTheCatalogs",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoEnglishLiteral_DetectorFindsLiteralPromptsAndLabels",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_EveryRegexIsCultureInvariant",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_RegexDetector",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_NumbersDatesAndCaseAreNotFormattedWithTheComputersCulture",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_InterpolatedHolesWithAFormatUseAnInvariantFormatter",
+    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_FormattingDetector",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_NoCountryOrCityIsHardCodedOutsideTheLabelledRecords",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_EveryAllowListEntryIsStillNeededAndNamesAnExistingFile",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_DetectorFindsPlaceNames"
+   ]
+  },
+  {
+   "id": "FT-05",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Message code audit: allocation table, shared codes, documentation of every code, catalog texts (12 tests)",
+   "tests": [
+    "Terra.Tests.Global.MessageCodeAuditTests.TheDocumentHasTheAllocationTableAndTheSharedTable",
+    "Terra.Tests.Global.MessageCodeAuditTests.RangesDoNotOverlapAndEveryProjectNamedExists",
+    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeIsDefinedInsideTheRangeOfItsProjectOrIsListedAsShared",
+    "Terra.Tests.Global.MessageCodeAuditTests.ACodeDefinedByTwoNewModulesIsListedAsSharedWithBothNamed",
+    "Terra.Tests.Global.MessageCodeAuditTests.EverySharedCodeIsReallyUsedByTheProjectsTheTableNames",
+    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeUsedInSourceIsDocumented",
+    "Terra.Tests.Global.MessageCodeAuditTests.EveryDocumentedCodeIsUsedInSource",
+    "Terra.Tests.Global.MessageCodeAuditTests.ACodeIsDocumentedOnceOutsideTheReferenceSections",
+    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeHasItsEnglishAndFrenchTextInTheStringTables",
+    "Terra.Tests.Global.MessageCodeAuditTests.TheLegacySectionAgreesWithTheCatalog",
+    "Terra.Tests.Global.MessageCodeAuditTests.TheDocumentParserReadsRangesSharedRowsAndCodeRows",
+    "Terra.Tests.Global.MessageCodeAuditTests.TheDefinitionFormsAreRecognised"
+   ]
+  },
+  {
+   "id": "FT-06",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Traceability gate over docs/traceability_expansion.json (3 tests)",
+   "tests": [
+    "Terra.Tests.Global.TraceabilityGateTests.EveryRowNamesRealTestsAndEveryTestIsTraced",
+    "Terra.Tests.Global.TraceabilityGateTests.TheGateFindsTheFourKindsOfProblem",
+    "Terra.Tests.Global.TraceabilityGateTests.RowsOfEveryModuleExistAndIdsFollowTheirModule"
+   ]
+  },
+  {
+   "id": "FT-07",
+   "module": "M-TEST FOUNDATION",
+   "feature": "The suite runs (1 tests)",
+   "tests": [
+    "Terra.Tests.SmokeTests.TheSuiteRuns"
    ]
   }
  ]

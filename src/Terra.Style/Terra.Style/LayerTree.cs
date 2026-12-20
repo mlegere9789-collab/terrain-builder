@@ -123,7 +123,7 @@ public sealed class LayerTree
 		}
 		foreach (LayerSpec layer in Layers)
 		{
-			if (!Enum.TryParse<LayerRole>(layer.Role, ignoreCase: false, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(layer.Role, out var _))
+			if (!Enum.TryParse<LayerRole>(layer.Role, ignoreCase: false, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(layer.Role, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var _))
 			{
 				list.Add("'" + layer.Role + "' is not a layer role");
 			}

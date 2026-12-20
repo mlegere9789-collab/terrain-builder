@@ -173,7 +173,7 @@ public class GlobalDocsGuardTests
 
 	// ------------------------------------------------------------------------------------------------ Rhino verification
 
-	private static readonly Regex StepHeading = new Regex(@"^### [A-Z]{2}-\d+\. ", RegexOptions.Multiline | RegexOptions.CultureInvariant);
+	private static readonly Regex StepHeading = new Regex(@"^(?:### |\*\*)[A-Z]{2}-\d+\. ", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
 	/// <summary>The text of every numbered step of the document (a "### XX-n. Title" heading and what follows it up to the next heading).</summary>
 	internal static List<string> StepBlocks(string doc)
