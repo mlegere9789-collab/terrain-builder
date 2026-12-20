@@ -285,8 +285,9 @@ public static class PlaceParser
 		else if (bandText.Length > 0)
 		{
 			char band = char.ToUpperInvariant(bandText[0]);
-			if (hasKeyword && (band == 'N' || band == 'S'))
+			if (band == 'N' || band == 'S')
 			{
+				// "31N" and "UTM 19S" name the hemisphere (the usual spelling); other letters are latitude bands
 				south = band == 'S';
 			}
 			else
@@ -312,7 +313,7 @@ public static class PlaceParser
 		}
 		(double lat, double lon) = UtmGrid.ToLonLat(new UtmGrid.Position(zone, south, e, n));
 		CheckRange(lat, lon);
-		if (bandText.Length > 0 && !(hasKeyword && (char.ToUpperInvariant(bandText[0]) == 'N' || char.ToUpperInvariant(bandText[0]) == 'S')))
+		if (bandText.Length > 0 && char.ToUpperInvariant(bandText[0]) != 'N' && char.ToUpperInvariant(bandText[0]) != 'S')
 		{
 			char band = char.ToUpperInvariant(bandText[0]);
 			double bs = UtmZones.BandSouth(band);

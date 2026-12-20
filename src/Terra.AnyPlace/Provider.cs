@@ -38,6 +38,8 @@ public enum AccessKind
 	Tnm,
 	/// <summary>Slippy-map tiles z/x/y.</summary>
 	Xyz,
+	/// <summary>One web request returns the whole box (address template with west, south, east, north).</summary>
+	BoxRequest,
 	/// <summary>A web portal without a machine interface: the plug-in shows the page and reads the files you download.</summary>
 	Portal
 }

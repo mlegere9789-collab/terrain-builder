@@ -556,7 +556,8 @@
     "urlField": "url_npl",
     "nameField": "name",
     "srs": "EPSG:2154",
-    "pageSize": "500"
+    "pageSize": "500",
+    "upgradeHttpHosts": "data.geopf.fr"
    },
    "crs": "EPSG:2154",
    "verticalDatum": "IGN69 (EPSG:5720)",
@@ -595,7 +596,8 @@
     "urlField": "url_mnt",
     "nameField": "name",
     "srs": "EPSG:2154",
-    "pageSize": "500"
+    "pageSize": "500",
+    "upgradeHttpHosts": "data.geopf.fr"
    },
    "crs": "EPSG:2154",
    "verticalDatum": "IGN69 (EPSG:5720)",
@@ -3932,14 +3934,13 @@
   },
   {
    "id": "nz-linz-elevation",
-   "name": "New Zealand LINZ elevation (LiDAR-derived DEM/DSM, static STAC)",
-   "nameFr": "New Zealand LINZ elevation (LiDAR-derived DEM/DSM, static STAC)",
+   "name": "New Zealand LINZ elevation (LiDAR-derived DEM, static STAC)",
+   "nameFr": "New Zealand LINZ elevation (LiDAR-derived DEM, static STAC)",
    "countries": [
     "NZ"
    ],
    "kinds": [
-    "Dem",
-    "Lidar"
+    "Dem"
    ],
    "bbox": [
     166.0,
@@ -3952,7 +3953,8 @@
    "params": {
     "assetFilter": "\\.tiff?$",
     "maxItems": "400",
-    "maxCollections": "60"
+    "maxCollections": "300",
+    "collectionFilter": "/dem_[0-9a-z]+m/"
    },
    "crs": "EPSG:2193",
    "verticalDatum": "NZVD2016 (EPSG:7839)",
@@ -3965,7 +3967,7 @@
    "keyRequired": false,
    "note": "A static catalogue: the plug-in reads the collections that overlap your area and then their items.",
    "noteFr": "Catalogue statique : le plug-in lit les collections qui recouvrent votre zone puis leurs éléments.",
-   "checked": "2026-12-20 root catalogue answered"
+   "checked": "2026-12-20 root catalogue, a collection and an item answered"
   },
   {
    "id": "nz-linz-imagery",
@@ -3988,7 +3990,7 @@
    "params": {
     "assetFilter": "\\.tiff?$",
     "maxItems": "300",
-    "maxCollections": "60"
+    "maxCollections": "300"
    },
    "crs": "EPSG:2193",
    "verticalDatum": "",

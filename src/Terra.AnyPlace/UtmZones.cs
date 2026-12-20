@@ -111,12 +111,14 @@ public static class UtmZones
 		return zone.ToString("00", CultureInfo.InvariantCulture) + BandFor(lat, lon).ToString();
 	}
 
-	/// <summary>Scale factor of the UTM projection at a point (0.9996 on the central meridian); spherical series, good to 1e-6.</summary>
+	/// <summary>Scale factor of the UTM projection at a point (0.9996 on the central meridian); series to the fourth order, good to about 1e-7 inside a zone.</summary>
 	public static double ScaleFactor(double lat, double lon, int zone)
 	{
 		double dl = Num.Rad(Num.WrapLon(lon - CentralMeridian(zone)));
 		double c = Math.Cos(Num.Rad(lat));
 		double a = dl * c;
-		return 0.9996 * (1.0 + a * a / 2.0 + a * a * a * a / 24.0 * (5.0 - 4.0 * Math.Tan(Num.Rad(lat)) * Math.Tan(Num.Rad(lat))));
+		double t = Math.Tan(Num.Rad(lat));
+		double eta2 = 0.006739496742 * c * c;
+		return 0.9996 * (1.0 + a * a / 2.0 * (1.0 + eta2) + a * a * a * a / 24.0 * (5.0 - 4.0 * t * t));
 	}
 }

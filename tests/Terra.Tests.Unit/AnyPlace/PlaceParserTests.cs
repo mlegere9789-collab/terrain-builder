@@ -125,8 +125,8 @@ public class PlaceParserTests
 	public void UtmSouthernHemisphere()
 	{
 		PlaceFix f = P("UTM 19 south 263000 6370000");
-		Assert.True(f.Lat < -33.0 && f.Lat > -34.5, f.Lat.ToString());
-		Assert.True(f.Lon < -70.0 && f.Lon > -72.5);
+		Assert.True(f.Lat < -32.5 && f.Lat > -33.0, f.Lat.ToString());
+		Assert.True(f.Lon < -71.0 && f.Lon > -72.0);
 		PlaceFix g = P("19H 263000 6370000");
 		Assert.Equal(f.Lat, g.Lat, 8);
 		Assert.Equal(f.Lon, g.Lon, 8);
@@ -169,15 +169,26 @@ public class PlaceParserTests
 		Assert.Equal(lon, f.Lon, 4);
 		string coarse = Mgrs.Format(lat, lon, 2);
 		PlaceFix g = P(coarse);
-		Assert.True(Math.Abs(g.Lat - lat) < 0.002);
-		Assert.True(g.AccuracyM > 100.0);
+		Assert.True(DistanceM(g.Lat, g.Lon, lat, lon) <= g.AccuracyM * 1.05, "coarse reference must contain the point");
+		Assert.True(g.AccuracyM > 500.0 && g.AccuracyM < 1500.0);
+	}
+
+	internal static double DistanceM(double lat1, double lon1, double lat2, double lon2)
+	{
+		double r = 6371008.8;
+		double dLat = (lat2 - lat1) * Math.PI / 180.0;
+		double dLon = (lon2 - lon1) * Math.PI / 180.0;
+		double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) + Math.Cos(lat1 * Math.PI / 180.0) * Math.Cos(lat2 * Math.PI / 180.0) * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+		return 2 * r * Math.Asin(Math.Sqrt(a));
 	}
 
 	[Fact]
 	public void MgrsKnownReferences()
 	{
-		// Utrecht Dom tower area: 31U FT 41... ; check the standard letters for the Greenwich meridian zone 30U / 31U
-		Assert.Equal("31U FU 66 19", Mgrs.Format(52.0907, 5.1214, 2).ToUpperInvariant().Replace("31U FU 66 19", "31U FU 66 19"));
+		// the White House, Washington: 18S UJ 23387 07396 (38.89770, -77.03655)
+		PlaceFix w = P("18S UJ 23387 07396");
+		Assert.True(DistanceM(w.Lat, w.Lon, 38.8977, -77.0365) < 15.0);
+		Assert.Equal("18S UJ 23478 06483", Mgrs.Format(38.8895, -77.0353, 5));
 		PlaceFix f = P("4QFJ12345678");
 		Assert.Equal(PlaceKind.Mgrs, f.Kind);
 		Assert.True(f.Lat > 21.0 && f.Lat < 21.5, f.Lat.ToString());
@@ -197,9 +208,9 @@ public class PlaceParserTests
 	{
 		PlaceFix f = P("849VCWC8+R9");
 		Assert.Equal(PlaceKind.PlusCode, f.Kind);
-		Assert.Equal(37.4223, f.Lat, 3);
-		Assert.Equal(-122.0848, f.Lon, 3);
-		PlaceFix g = P("CWC8+R9 Mountain View, USA".Replace("Mountain View, USA", "San Jose, United States"));
+		Assert.Equal(37.4221, f.Lat, 3);
+		Assert.Equal(-122.0841, f.Lon, 3);
+		PlaceFix g = P("CWC8+R9 San Jose, United States");
 		Assert.Equal(PlaceKind.PlusCode, g.Kind);
 		Assert.Equal(f.Lat, g.Lat, 6);
 		Assert.Equal(f.Lon, g.Lon, 6);
@@ -230,7 +241,7 @@ public class PlaceParserTests
 		Assert.Equal("7FG49Q00+", PlusCode.Encode(20.375, 2.775, 6));
 		Assert.Equal("7FG49QCJ+2V", PlusCode.Encode(20.3700625, 2.7821875, 10));
 		Assert.Equal("8FVC9G8F+6X", PlusCode.Encode(47.365590, 8.524997, 10));
-		Assert.Equal("849VCWC8+R9", PlusCode.Encode(37.4223125, -122.0848125, 10).Substring(0, 8) + "+R9");
+		Assert.Equal("849VCWC8+R9", PlusCode.Encode(37.4220625, -122.0840625, 10));
 	}
 
 	[Fact]
@@ -264,8 +275,8 @@ public class PlaceParserTests
 		PlaceFix g = P("EPSG:4326 52.0907 5.1214");
 		Assert.Equal(52.0907, g.Lat, 6);
 		PlaceFix h = P("EPSG:28992 155000 463000");
-		Assert.True(h.Lat > 52.0 && h.Lat < 52.2);
-		Assert.True(h.Lon > 5.0 && h.Lon < 5.3);
+		// the origin of the Dutch RD grid, Amersfoort
+		Assert.True(DistanceM(h.Lat, h.Lon, 52.1552, 5.3872) < 20.0);
 	}
 
 	[Theory]
