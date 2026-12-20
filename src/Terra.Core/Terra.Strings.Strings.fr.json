@@ -4665,5 +4665,21 @@
  "cmd.cutfill.import": "apport",
  "cmd.cutfill.export": "évacuation",
  "cmd.cancelledword": "annulé",
- "cmd.probe.rotation": ", rotation de {0:0.###} deg annulée"
+ "cmd.probe.rotation": ", rotation de {0:0.###} deg annulée",
+ "cmd.TerrainKnownAnswer.1": "RÉPONSES CONNUES : TOUT RÉUSSI",
+ "cmd.TerrainKnownAnswer.2": "RÉPONSES CONNUES : VOIR LES LIGNES CI-DESSUS",
+ "cmd.TerrainSelfTest.2": "AUTO-TEST ÉCHOUÉ : envoyez les lignes ci-dessus au support",
+ "cmd.opt.Unpin": "Desepingler",
+ "cmd.opt.Pin": "Epingler",
+ "cmd.opt.Item": "Element",
+ "cmd.stage.convert": "Conversion en objets Rhino",
+ "cmd.pass": "RÉUSSI",
+ "cmd.fail": "ÉCHEC",
+ "cmd.prov.keyneeded": ", clé nécessaire",
+ "cmd.unverified": "NON VÉRIFIÉ",
+ "cmd.BuildRunner.contractfail": "Le rapport de conformité n'a pas pu être écrit : {0}",
+ "cmd.BuildRunner.nurbsfail": "{0} : les carreaux NURBS n'ont pas pu être construits.",
+ "cmd.dl.checksumok": "somme de contrôle vérifiée",
+ "cmd.dl.checksumno": "somme de contrôle non vérifiée",
+ "cmd.dl.imgfail": "Le téléchargement des images a échoué : {0}"
 }

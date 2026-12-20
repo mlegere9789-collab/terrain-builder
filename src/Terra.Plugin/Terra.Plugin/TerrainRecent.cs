@@ -36,14 +36,14 @@ public sealed class TerrainRecent : TerraCommand
 		GetOption go = new GetOption();
 		((GetBaseClass)go).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRecent.1"));
 		((GetBaseClass)go).AcceptNothing(true);
-		List<int> list = readOnlyList.Select((RecentEntry e, int i) => ((GetBaseClass)go).AddOption("Item" + (i + 1), (e.Pinned ? "* " : "") + e.Path)).ToList();
+		List<int> list = readOnlyList.Select((RecentEntry e, int i) => ((GetBaseClass)go).AddOption(CmdOpt.Pair("Item" + (i + 1)), CmdOpt.Value((e.Pinned ? "* " : "") + e.Path))).ToList();
 		if ((int)go.Get() == 3)
 		{
 			RecentEntry recentEntry = readOnlyList[list.IndexOf(((GetBaseClass)go).Option().Index)];
 			GetOption val = new GetOption();
 			((GetBaseClass)val).SetCommandPrompt(recentEntry.Path);
 			((GetBaseClass)val).AddOption(CmdOpt.Pair("Use"));
-			int num = ((GetBaseClass)val).AddOption(recentEntry.Pinned ? "Unpin" : "Pin");
+			int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair(recentEntry.Pinned ? "Unpin" : "Pin"));
 			int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Remove"));
 			if ((int)val.Get() == 3)
 			{

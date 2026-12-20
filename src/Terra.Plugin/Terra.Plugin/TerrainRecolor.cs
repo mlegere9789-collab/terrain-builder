@@ -63,10 +63,10 @@ public sealed class TerrainRecolor : TerraCommand
 		while (true)
 		{
 			((GetBaseClass)val2).ClearCommandOptions();
-			int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ramp"),CmdOpt.Value(styleOptions.Ramp));
-			int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Mode"),CmdOpt.Value(colorMode.ToString()));
-			int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Bands"),CmdOpt.Value(styleOptions.BandInterval.ToString("0.###")));
-			int num4 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("ColorVision"),CmdOpt.Value(styleOptions.ColorVision));
+			int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ramp"), CmdOpt.Value(styleOptions.Ramp));
+			int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Mode"), CmdOpt.Value(colorMode.ToString()));
+			int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Bands"), CmdOpt.Value(styleOptions.BandInterval.ToString("0.###")));
+			int num4 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("ColorVision"), CmdOpt.Value(styleOptions.ColorVision));
 			GetResult val3 = val2.Get();
 			if ((int)val3 == 2)
 			{

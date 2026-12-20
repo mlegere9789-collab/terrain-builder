@@ -65,7 +65,7 @@ public sealed class TerrainExport : TerraCommand
 		bool flag = false;
 		GetOption val2 = new GetOption();
 		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainExport.2"));
-		((GetBaseClass)val2).AddOptionList(CmdOpt.Pair("Units"),CmdOpt.List((IEnumerable<string>)new string[5] { "m", "mm", "cm", "in", "ft" }), 0);
+		((GetBaseClass)val2).AddOptionList(CmdOpt.Pair("Units"), CmdOpt.List((IEnumerable<string>)new string[5] { "m", "mm", "cm", "in", "ft" }), 0);
 		((GetBaseClass)val2).AcceptNothing(true);
 		GetResult val3 = val2.Get();
 		if ((int)val3 == 1)
@@ -81,7 +81,7 @@ public sealed class TerrainExport : TerraCommand
 		{
 			GetOption val4 = new GetOption();
 			((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainExport.3"));
-			((GetBaseClass)val4).AddOptionList(CmdOpt.Pair("Writer"),CmdOpt.List((IEnumerable<string>)new string[2] { "Rhino", "PlugIn" }), 0);
+			((GetBaseClass)val4).AddOptionList(CmdOpt.Pair("Writer"), CmdOpt.List((IEnumerable<string>)new string[2] { "Rhino", "PlugIn" }), 0);
 			((GetBaseClass)val4).AcceptNothing(true);
 			GetResult val5 = val4.Get();
 			if ((int)val5 == 1)
@@ -148,7 +148,7 @@ public sealed class TerrainExport : TerraCommand
 			{
 				ExportResult exportResult = ExportService.Export(pipelineResult, part, (pipelineResult.Parts.Count == 1) ? text5 : (Path.ChangeExtension(text5, null) + "_" + part.Name + Path.GetExtension(text5)), text, units);
 				list.Add(exportResult);
-				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainExport.5", exportResult.Path, exportResult.ReimportMaxDiff, exportResult.Tolerance, (exportResult.Passed ? "PASS" : "FAIL")));
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainExport.5", exportResult.Path, exportResult.ReimportMaxDiff, exportResult.Tolerance, (exportResult.Passed ? Terra.Core.Localization.T("cmd.pass") : Terra.Core.Localization.T("cmd.fail"))));
 				if (exportResult.Message != null)
 				{
 					RhinoApp.WriteLine(exportResult.Message.ToString());
@@ -424,7 +424,7 @@ public sealed class TerrainExport : TerraCommand
 						where r.RoundTrip != null && Compat.IsFinite(r.RoundTrip.MaxNodeDeviation)
 						select r.RoundTrip.MaxNodeDeviation).DefaultIfEmpty(double.NaN).Max();
 					text5 = $"re-imported {list2.Count} terrain object(s) and re-sampled at the source nodes: {value}; largest node height difference {(double.IsNaN(d) ? "n/a" : (d.ToString("G4", CultureInfo.InvariantCulture) + " m"))}";
-					text4 = (flag5 ? "PASS" : "FAIL");
+					text4 = (flag5 ? Terra.Core.Localization.T("cmd.pass") : Terra.Core.Localization.T("cmd.fail"));
 				}
 				catch (TerraException ex)
 				{

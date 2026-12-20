@@ -492,7 +492,7 @@ public static class BuildRunner
 					bool docSaved = !string.IsNullOrEmpty(doc.Path);
 					double modelTol = doc.ModelAbsoluteTolerance;
 					PipelineResult built = pipelineResult;
-					(readOnlyDictionary, list) = NativeStage.Run("Converting to Rhino objects", delegate(WorkContext ctx)
+					(readOnlyDictionary, list) = NativeStage.Run(Terra.Core.Localization.T("cmd.stage.convert"), delegate(WorkContext ctx)
 					{
 						Dictionary<string, RhinoBuilders.NativePart> item = RhinoBuilders.ConvertAll(built, jobId, outType, texDir, docSaved, keepParts, ctx.Step);
 						List<StagedNurbs> item2 = ((job2.Surface.Mode == SurfaceMode.NurbsPatches) ? StageNurbs(built, job2, modelTol, ctx) : null);
@@ -527,7 +527,7 @@ public static class BuildRunner
 				catch (Exception ex8)
 				{
 					RhinoBuilders.EditCache = null;
-					RhinoApp.WriteLine(WorkMessages.For(ex8, "Converting to Rhino objects").ToString());
+					RhinoApp.WriteLine(WorkMessages.For(ex8, Terra.Core.Localization.T("cmd.stage.convert")).ToString());
 					TerraPlugin.Log("conversion failed: " + ex8);
 					return (Result)3;
 				}
@@ -606,7 +606,7 @@ public static class BuildRunner
 					if (documentActions.Group)
 					{
 						int value3 = ResultGrouping.GroupAndLock(doc, jobId, group: true, documentActions.Lock);
-						RhinoApp.WriteLine(documentActions.Lock ? $"{value3} object(s) grouped and locked (TerrainUnlock to edit)." : $"{value3} object(s) grouped.");
+						RhinoApp.WriteLine(documentActions.Lock ? Terra.Core.Localization.F("cmd.BuildRunner.1", value3) : Terra.Core.Localization.F("cmd.BuildRunner.2", value3));
 					}
 					else if (document.GroupResult || document.LockResult)
 					{
@@ -636,7 +636,7 @@ public static class BuildRunner
 				}
 				foreach (ModelPart part in pipelineResult.Parts)
 				{
-					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.10", part.LayerName, part.Verification?.StatusBadge ?? "UNVERIFIED", part.Surface.VertexCount, part.Triangles.Length / 3));
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.10", part.LayerName, part.Verification?.StatusBadge ?? Terra.Core.Localization.T("cmd.unverified"), part.Surface.VertexCount, part.Triangles.Length / 3));
 				}
 				if (replaceJobId2 != null)
 				{
@@ -679,7 +679,7 @@ public static class BuildRunner
 						}
 						catch (Exception ex12) when (((ex12 is TerraException || ex12 is IOException || ex12 is UnauthorizedAccessException) ? 1 : 0) != 0)
 						{
-							RhinoApp.WriteLine((ex12 is TerraException ex13) ? ex13.Msg.ToString() : ("The contract report could not be written: " + ex12.Message));
+							RhinoApp.WriteLine((ex12 is TerraException ex13) ? ex13.Msg.ToString() : Terra.Core.Localization.F("cmd.BuildRunner.contractfail", ex12.Message));
 						}
 					}
 					if (flag3 && job2.Verify.OpenReport && !Ui.Scripted && LastReport != null)
@@ -875,7 +875,7 @@ public static class BuildRunner
 		{
 			if (patchReport2 == null)
 			{
-				RhinoApp.WriteLine(text2 ?? (modelPart2.Name + ": the NURBS patches could not be built."));
+				RhinoApp.WriteLine(text2 ?? Terra.Core.Localization.F("cmd.BuildRunner.nurbsfail", modelPart2.Name));
 				continue;
 			}
 			int layerIndex = RhinoBuilders.EnsureLayer(doc, modelPart2.LayerName + "::NURBS patches", Color.SteelBlue);

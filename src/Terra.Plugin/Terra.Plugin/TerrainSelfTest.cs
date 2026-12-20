@@ -15,7 +15,7 @@ public sealed class TerrainSelfTest : TerraCommand
 		{
 			RhinoApp.WriteLine(line);
 		}
-		RhinoApp.WriteLine(selfTestReport.Passed ? "SELF-TEST PASSED" : "SELF-TEST FAILED: send the lines above to support");
+		RhinoApp.WriteLine(selfTestReport.Passed ? Terra.Core.Localization.T("cmd.TerrainSelfTest.1") : Terra.Core.Localization.T("cmd.TerrainSelfTest.2"));
 		if (selfTestReport.Passed)
 		{
 			return (Result)0;

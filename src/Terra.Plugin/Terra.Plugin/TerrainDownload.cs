@@ -54,7 +54,7 @@ public sealed class TerrainDownload : TerraCommand
 		}
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.1"));
-		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"),CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
+		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"), CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
 		((GetBaseClass)val).AcceptNothing(true);
 		GetResult val2 = val.Get();
 		if ((int)val2 == 1)
@@ -194,7 +194,7 @@ public sealed class TerrainDownload : TerraCommand
 					int num2 = 0;
 					foreach (DownloadResult item2 in task2.Result)
 					{
-						RhinoApp.WriteLine($"{item2.Status,-14} {item2.Tile.Name}  {(item2.ChecksumVerified ? "checksum verified" : "checksum not verified")}");
+						RhinoApp.WriteLine($"{item2.Status,-14} {item2.Tile.Name}  {Terra.Core.Localization.T(item2.ChecksumVerified ? "cmd.dl.checksumok" : "cmd.dl.checksumno")}");
 						if (item2.Status == DownloadStatus.Failed)
 						{
 							num2++;
@@ -338,7 +338,7 @@ public sealed class TerrainDownload : TerraCommand
 						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.11"));
 						return (Result)1;
 					}
-					RhinoApp.WriteLine((baseException is IgnDownloadException ex) ? ("\n" + ex.Msg) : ("\nThe imagery download failed: " + baseException.Message));
+					RhinoApp.WriteLine((baseException is IgnDownloadException ex) ? ("\n" + ex.Msg) : ("\n" + Terra.Core.Localization.F("cmd.dl.imgfail", baseException.Message)));
 					return (Result)3;
 				}
 				ImageryResult result = task.Result;

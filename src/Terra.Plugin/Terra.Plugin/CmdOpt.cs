@@ -14,7 +14,25 @@ internal static class CmdOpt
 	{
 		string key = "cmd.opt." + name;
 		string text = Terra.Core.Localization.T(key);
-		return text == key ? name : text;
+		if (text != key)
+		{
+			return text;
+		}
+		// a numbered option such as Item3 takes the label of Item
+		int cut = name.Length;
+		while (cut > 1 && char.IsDigit(name[cut - 1]))
+		{
+			cut--;
+		}
+		if (cut < name.Length)
+		{
+			string basic = Terra.Core.Localization.T("cmd.opt." + name.Substring(0, cut));
+			if (basic != "cmd.opt." + name.Substring(0, cut))
+			{
+				return basic + name.Substring(cut);
+			}
+		}
+		return name;
 	}
 
 	public static LocalizeStringPair Pair(string name)

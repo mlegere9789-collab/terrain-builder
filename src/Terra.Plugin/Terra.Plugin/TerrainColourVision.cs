@@ -60,7 +60,7 @@ public sealed class TerrainColourVision : TerraCommand
 				select n).ToArray();
 			GetOption val3 = new GetOption();
 			((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainColourVision.2"));
-			((GetBaseClass)val3).AddOptionList(CmdOpt.Pair("Vision"),CmdOpt.List((IEnumerable<string>)array), 0);
+			((GetBaseClass)val3).AddOptionList(CmdOpt.Pair("Vision"), CmdOpt.List((IEnumerable<string>)array), 0);
 			((GetBaseClass)val3).AcceptNothing(true);
 			GetResult val4 = val3.Get();
 			if ((int)val4 != 1)

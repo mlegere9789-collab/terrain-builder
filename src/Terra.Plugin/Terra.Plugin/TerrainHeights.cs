@@ -30,8 +30,8 @@ public sealed class TerrainHeights : TerraCommand
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainHeights.1"));
 		string[] array = Compat.EnumGetNames<HeightMode>();
-		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"),CmdOpt.List((IEnumerable<string>)array), (int)job.Height.Mode);
-		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"),CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
+		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), CmdOpt.List((IEnumerable<string>)array), (int)job.Height.Mode);
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"), CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		((GetBaseClass)val).AcceptNothing(true);
 		while (true)
 		{
@@ -59,8 +59,8 @@ public sealed class TerrainHeights : TerraCommand
 				job.Height.Mode = (HeightMode)((GetBaseClass)val).Option().CurrentListOptionIndex;
 			}
 			((GetBaseClass)val).ClearCommandOptions();
-			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"),CmdOpt.List((IEnumerable<string>)array), (int)job.Height.Mode);
-			num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"),CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
+			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), CmdOpt.List((IEnumerable<string>)array), (int)job.Height.Mode);
+			num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"), CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		}
 		TerraPlugin.Instance.SaveDefaults(job);
 		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainHeights.3", job.Height.Mode, job.Height.Offset, DatumNotes.Text(Help.French ? "fr" : "en", null, "short")));

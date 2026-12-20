@@ -4665,5 +4665,21 @@
  "cmd.cutfill.import": "import",
  "cmd.cutfill.export": "export",
  "cmd.cancelledword": "cancelled",
- "cmd.probe.rotation": ", rotation {0:0.###} deg undone"
+ "cmd.probe.rotation": ", rotation {0:0.###} deg undone",
+ "cmd.TerrainKnownAnswer.1": "KNOWN ANSWERS: ALL PASS",
+ "cmd.TerrainKnownAnswer.2": "KNOWN ANSWERS: SEE THE LINES ABOVE",
+ "cmd.TerrainSelfTest.2": "SELF-TEST FAILED: send the lines above to support",
+ "cmd.opt.Unpin": "Unpin",
+ "cmd.opt.Pin": "Pin",
+ "cmd.opt.Item": "Item",
+ "cmd.stage.convert": "Converting to Rhino objects",
+ "cmd.pass": "PASS",
+ "cmd.fail": "FAIL",
+ "cmd.prov.keyneeded": ", key needed",
+ "cmd.unverified": "UNVERIFIED",
+ "cmd.BuildRunner.contractfail": "The contract report could not be written: {0}",
+ "cmd.BuildRunner.nurbsfail": "{0}: the NURBS patches could not be built.",
+ "cmd.dl.checksumok": "checksum verified",
+ "cmd.dl.checksumno": "checksum not verified",
+ "cmd.dl.imgfail": "The imagery download failed: {0}"
 }

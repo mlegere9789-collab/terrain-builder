@@ -151,7 +151,7 @@ public sealed class Terrain : TerraCommand
 			((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
 			GetOption val = new GetOption();
 			((GetBaseClass)val).SetCommandPrompt(Loc.T("tutorial.offer"));
-			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Tutorial"),CmdOpt.List((IEnumerable<string>)new string[2]
+			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Tutorial"), CmdOpt.List((IEnumerable<string>)new string[2]
 			{
 				Loc.T("tutorial.later"),
 				Loc.T("tutorial.run")

@@ -109,7 +109,7 @@ public sealed class TerrainOrigin : TerraCommand
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine((job.OriginChoice == null) ? "Origin: default (area south-west corner rounded to 100 m)." : "Origin choice stored.");
+			RhinoApp.WriteLine((job.OriginChoice == null) ? Terra.Core.Localization.T("cmd.TerrainOrigin.1") : Terra.Core.Localization.T("cmd.TerrainOrigin.2"));
 			return (Result)0;
 		}
 		return (Result)1;
@@ -125,7 +125,7 @@ public sealed class TerrainOrigin : TerraCommand
 			//IL_006b: Invalid comparison between Unknown and I4
 			GetOption val5 = new GetOption();
 			((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.3"));
-			((GetBaseClass)val5).AddOptionList(CmdOpt.Pair("Metres"),CmdOpt.List((IEnumerable<string>)new string[4] { "1", "10", "100", "1000" }), 2);
+			((GetBaseClass)val5).AddOptionList(CmdOpt.Pair("Metres"), CmdOpt.List((IEnumerable<string>)new string[4] { "1", "10", "100", "1000" }), 2);
 			((GetBaseClass)val5).AcceptNothing(true);
 			GetResult val6 = val5.Get();
 			if ((int)val6 == 1)

@@ -96,27 +96,27 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 		while (true)
 		{
 			((GetBaseClass)val).ClearCommandOptions();
-			int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Sources"),CmdOpt.Value($"{job.Sources.Count}"));
-			int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Area"),CmdOpt.Value((job.Aoi == null) ? "none" : $"{job.Aoi.XMin:F0},{job.Aoi.YMin:F0}"));
-			int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Mode"),CmdOpt.Value(job.Surface.Mode.ToString()));
-			int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("MaxError"),CmdOpt.Value(job.Surface.MaxError.ToString("0.###")));
-			int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Diagonal"),CmdOpt.Value(job.Surface.Diagonal.ToString()));
-			int num6 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Nodata"),CmdOpt.Value(job.Surface.Nodata.ToString()));
-			int num7 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Solid"),CmdOpt.Value(job.Solid.Enabled ? "Yes" : "No"));
-			int num8 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("BaseElevation"),CmdOpt.Value(job.Solid.BaseElevation?.ToString() ?? "auto"));
-			int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Exaggeration"),CmdOpt.Value(job.Origin.Exaggeration.ToString("0.###")));
-			int num10 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Contours"),CmdOpt.Value(job.Style.ContourInterval.ToString("0.###")));
-			int num11 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Output"),CmdOpt.Value(job.Solid.Output.ToString()));
-			int num12 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AcknowledgeWarnings"),CmdOpt.Value(job.AcknowledgeAllWarnings ? "Yes" : "No"));
-			int num13 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("JobFile"),CmdOpt.Value(text ?? "none"));
+			int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Sources"), CmdOpt.Value($"{job.Sources.Count}"));
+			int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Area"), CmdOpt.Value((job.Aoi == null) ? "none" : $"{job.Aoi.XMin:F0},{job.Aoi.YMin:F0}"));
+			int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Mode"), CmdOpt.Value(job.Surface.Mode.ToString()));
+			int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("MaxError"), CmdOpt.Value(job.Surface.MaxError.ToString("0.###")));
+			int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Diagonal"), CmdOpt.Value(job.Surface.Diagonal.ToString()));
+			int num6 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Nodata"), CmdOpt.Value(job.Surface.Nodata.ToString()));
+			int num7 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Solid"), CmdOpt.Value(job.Solid.Enabled ? "Yes" : "No"));
+			int num8 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("BaseElevation"), CmdOpt.Value(job.Solid.BaseElevation?.ToString() ?? "auto"));
+			int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Exaggeration"), CmdOpt.Value(job.Origin.Exaggeration.ToString("0.###")));
+			int num10 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Contours"), CmdOpt.Value(job.Style.ContourInterval.ToString("0.###")));
+			int num11 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Output"), CmdOpt.Value(job.Solid.Output.ToString()));
+			int num12 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AcknowledgeWarnings"), CmdOpt.Value(job.AcknowledgeAllWarnings ? "Yes" : "No"));
+			int num13 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("JobFile"), CmdOpt.Value(text ?? "none"));
 			int num14 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Settings"));
 			int num15 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AreaFromCurve"));
-			int num16 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Areas"),CmdOpt.Value(job.DataOps.Areas.Count.ToString()));
-			int num17 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("SavedAreas"),CmdOpt.Value(AoiLibrary.List(job).Count().ToString()));
+			int num16 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Areas"), CmdOpt.Value(job.DataOps.Areas.Count.ToString()));
+			int num17 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("SavedAreas"), CmdOpt.Value(AoiLibrary.List(job).Count().ToString()));
 			int num18 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Folder"));
-			int num19 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Photos"),CmdOpt.Value(job.Images.Count.ToString()));
-			int num20 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PhotoMode"),CmdOpt.Value(job.Texture.Mode.ToString()));
-			int num21 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PhotoFitsArea"),CmdOpt.Value(job.Images.Any((JobImage i) => i.FitToArea) ? "Yes" : "No"));
+			int num19 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Photos"), CmdOpt.Value(job.Images.Count.ToString()));
+			int num20 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PhotoMode"), CmdOpt.Value(job.Texture.Mode.ToString()));
+			int num21 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PhotoFitsArea"), CmdOpt.Value(job.Images.Any((JobImage i) => i.FitToArea) ? "Yes" : "No"));
 			GetResult val2 = val.Get();
 			if ((int)val2 == 2)
 			{
@@ -261,7 +261,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			{
 				GetOption val7 = new GetOption();
 				((GetBaseClass)val7).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainBuild.6", job.DataOps.Areas.Count));
-				((GetBaseClass)val7).AddOptionList(CmdOpt.Pair("Do"),CmdOpt.List((IEnumerable<string>)new string[4] { "List", "Add", "Remove", "Clear" }), 0);
+				((GetBaseClass)val7).AddOptionList(CmdOpt.Pair("Do"), CmdOpt.List((IEnumerable<string>)new string[4] { "List", "Add", "Remove", "Clear" }), 0);
 				((GetBaseClass)val7).AcceptNothing(true);
 				if ((int)val7.Get() != 3)
 				{
@@ -316,7 +316,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			{
 				GetOption val9 = new GetOption();
 				((GetBaseClass)val9).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.9"));
-				((GetBaseClass)val9).AddOptionList(CmdOpt.Pair("Do"),CmdOpt.List((IEnumerable<string>)new string[4] { "List", "Save", "Recall", "Delete" }), 0);
+				((GetBaseClass)val9).AddOptionList(CmdOpt.Pair("Do"), CmdOpt.List((IEnumerable<string>)new string[4] { "List", "Save", "Recall", "Delete" }), 0);
 				((GetBaseClass)val9).AcceptNothing(true);
 				if ((int)val9.Get() != 3)
 				{

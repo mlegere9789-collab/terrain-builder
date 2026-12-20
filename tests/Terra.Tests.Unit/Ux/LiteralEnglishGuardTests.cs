@@ -185,25 +185,102 @@ public sealed class LiteralEnglishGuardTests
 	private static readonly Regex Literal = new Regex(@"\$?@?""((?:[^""\\]|\\.)*)""", RegexOptions.CultureInvariant);
 
 	/// <summary>Strings that are not English words: formats, file extensions, language codes, unit symbols. A literal is English text when it still has a word of three letters after these and the interpolation holes are taken out.</summary>
-	private static readonly HashSet<string> NotEnglish = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "html", "pdf", "json", "csv", "dxf", "svg", "obj", "stl", "step", "png", "txt", "xml", "iges", "ply", "fbx", "terrajob", "terrapreset" };
+	private static readonly HashSet<string> NotEnglish = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "html", "pdf", "json", "csv", "dxf", "svg", "obj", "stl", "step", "png", "txt", "xml", "iges", "ply", "fbx", "terrajob", "terrapreset", "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "dxf-rhino", "short", "contour", "rhino", "kind", "sex", "activity", "species", "pose", "detail", "profile", "arrangement" };
+
+	/// <summary>Removes the arguments of the helper calls whose arguments are names, not words (CmdOpt.Pair("Name"), the English part of a LocalizeStringPair, the values CmdOpt.Value turns into the language, the items of CmdOpt.List).</summary>
+	private static string StripCalls(string s, string head, bool firstArgOnly = false)
+	{
+		int at = 0;
+		while ((at = s.IndexOf(head, at, StringComparison.Ordinal)) >= 0)
+		{
+			int open = at + head.Length - 1;
+			string inner = ArgsOf(s, open);
+			int cut = inner.Length;
+			if (firstArgOnly)
+			{
+				int depth = 0;
+				for (int i = 0; i < inner.Length; i++)
+				{
+					if (StringStart(inner, i)) { i = StringEnd(inner, i) - 1; continue; }
+					if (inner[i] == '(' || inner[i] == '[' || inner[i] == '{') depth++;
+					else if (inner[i] == ')' || inner[i] == ']' || inner[i] == '}') depth--;
+					else if (inner[i] == ',' && depth == 0) { cut = i; break; }
+				}
+			}
+			s = s.Substring(0, open + 1) + s.Substring(open + 1 + cut);
+			at = open + 1;
+		}
+		return s;
+	}
+
+	/// <summary>The literal text pieces of an expression: plain strings, and the text outside the holes of interpolated strings (the holes are searched in turn).</summary>
+	private static void CollectTexts(string s, List<string> texts)
+	{
+		int i = 0;
+		while (i < s.Length)
+		{
+			if (!StringStart(s, i))
+			{
+				i++;
+				continue;
+			}
+			int end = StringEnd(s, i);
+			bool interp = false, verbatim = false;
+			int q = i;
+			while (s[q] != '"') { if (s[q] == '$') interp = true; if (s[q] == '@') verbatim = true; q++; }
+			string body = s.Substring(q + 1, Math.Max(0, end - q - 2));
+			if (!interp)
+			{
+				texts.Add(body);
+			}
+			else
+			{
+				StringBuilder text = new StringBuilder();
+				int k = 0;
+				while (k < body.Length)
+				{
+					if (body[k] == '{')
+					{
+						if (k + 1 < body.Length && body[k + 1] == '{') { text.Append("{{"); k += 2; continue; }
+						int he = HoleEnd(body, k + 1);
+						CollectTexts(body.Substring(k + 1, Math.Max(0, he - k - 2)), texts);
+						k = he;
+						text.Append(' ');
+						continue;
+					}
+					text.Append(body[k]);
+					k++;
+				}
+				texts.Add(text.ToString());
+			}
+			i = end;
+		}
+	}
 
 	private static List<string> EnglishLiterals(string args)
 	{
 		string stripped = LocCall.Replace(args, "Loc.T(\"\"");
-		stripped = Regex.Replace(stripped, @"CmdOpt\.Pair\(""[A-Za-z][A-Za-z0-9]*""\)", "CmdOpt.Pair()");
+		// a dynamic key: Loc.T("city.kind." + x)
+		stripped = Regex.Replace(stripped, @"\b(?:Terra\.Core\.)?(?:Loc|Localization)\.[TF]\(\s*""[^""]*""\s*\+", "Loc.T(\"\" +");
+		stripped = StripCalls(stripped, "CmdOpt.Pair(");
+		stripped = StripCalls(stripped, "CmdOpt.Value(");
+		stripped = StripCalls(stripped, "CmdOpt.List(");
+		stripped = StripCalls(stripped, "LocalizeStringPair(", firstArgOnly: true);
 		// the English name of an option (letters and digits) given together with its localised label
 		stripped = Regex.Replace(stripped, @"LocalizeStringPair\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,", "LocalizeStringPair(NAME,");
-		stripped = Regex.Replace(stripped, @"\bPair\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,\s*""[A-Za-z0-9.]+""\s*\)", "Pair()");
+		stripped = Regex.Replace(stripped, @"\b(?:Pair|Opt)\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,\s*""[A-Za-z0-9.]+""\s*\)", "Pair()");
 		List<string> found = new List<string>();
-		foreach (Match m in Literal.Matches(stripped))
+		List<string> texts = new List<string>();
+		CollectTexts(stripped, texts);
+		foreach (string text in texts)
 		{
-			string body = Regex.Replace(m.Groups[1].Value, @"\{[^{}]*\}", "");
-			if (Regex.IsMatch(body, @"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$")) continue; // a string table key given to a helper
+			string body = text;
+			if (Regex.IsMatch(body, @"^[A-Za-z0-9_.-]*\.[A-Za-z0-9_.-]*$")) continue; // a string table key (or the start of one) given to a helper
 			foreach (Match w in Regex.Matches(body, @"[A-Za-z]{3,}"))
 			{
 				if (!NotEnglish.Contains(w.Value))
 				{
-					found.Add(m.Groups[1].Value);
+					found.Add(text);
 					break;
 				}
 			}
@@ -298,6 +375,27 @@ public sealed class LiteralEnglishGuardTests
 			Assert.DoesNotContain("plan items", en[key]);
 			Assert.DoesNotContain("audit item A-17", en[key]);
 		}
+	}
+
+	[Fact]
+	public void EveryPromptThatMentionsEnterAcceptsEnter()
+	{
+		var en = Localization.Table("en");
+		int prompts = 0;
+		foreach (string f in Files().Where(x => x.Contains("Terra.Plugin")))
+		{
+			string s = StripComments(File.ReadAllText(f));
+			foreach (Match m in Regex.Matches(s, @"(\w+)\)?\.SetCommandPrompt\(", RegexOptions.CultureInvariant))
+			{
+				string args = ArgsOf(s, m.Index + m.Length - 1);
+				bool mentionsEnter = LocCall.Matches(args).Cast<Match>().Any(k => en.TryGetValue(k.Groups[1].Value, out string t) && t.Contains("Enter"));
+				if (!mentionsEnter) continue;
+				prompts++;
+				string window = s.Substring(Math.Max(0, m.Index - 1500), Math.Min(s.Length - Math.Max(0, m.Index - 1500), 3000));
+				Assert.True(Regex.IsMatch(window, @"\b" + Regex.Escape(m.Groups[1].Value) + @"\)?\.AcceptNothing\("), Path.GetFileName(f) + ": a prompt that says Enter does not accept Enter (" + m.Groups[1].Value + ")");
+			}
+		}
+		Assert.True(prompts >= 12, "prompts that mention Enter: " + prompts);
 	}
 
 	[Fact]

@@ -65,7 +65,7 @@ public sealed class TerrainProbe : TerraCommand
 			}
 			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error))
 			{
-				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? "That position could not be read." : error);
+				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Terra.Core.Localization.T("cmd.TerrainProbe.1") : error);
 				return (Result)3;
 			}
 			(double X, double Y) tuple = ModelCrs.FromLonLat(text, fix.Lon, fix.Lat);
@@ -160,7 +160,7 @@ public sealed class TerrainProbe : TerraCommand
 				{
 					num12 = 0;
 				}
-				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? $"Nearest source node (col {num10}, row {num11}) at ({info2.X(num10):F2}, {info2.Y(num11):F2}): {array2[0]} m" : "No source node with data at that position (outside the tiles or nodata).");
+				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? Terra.Core.Localization.F("cmd.TerrainProbe.2", num10, num11, info2.X(num10), info2.Y(num11), array2[0]) : Terra.Core.Localization.T("cmd.TerrainProbe.3"));
 			}
 			catch (TerraException ex2)
 			{

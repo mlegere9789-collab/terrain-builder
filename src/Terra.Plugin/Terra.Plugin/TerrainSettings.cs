@@ -42,11 +42,11 @@ public sealed class TerrainSettings : TerraCommand
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("LoadPreset"));
 		int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("ResetDefaults"));
 		int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Log"));
-		int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("LogLevel"),CmdOpt.Value(TerraPlugin.CurrentLogLevel.ToString()));
-		int num6 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("LogRedact"),CmdOpt.Value(TerraPlugin.LogRedact ? "Yes" : "No"));
+		int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("LogLevel"), CmdOpt.Value(TerraPlugin.CurrentLogLevel.ToString()));
+		int num6 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("LogRedact"), CmdOpt.Value(TerraPlugin.LogRedact ? "Yes" : "No"));
 		int num7 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("ExportPreset"));
 		int num8 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("ImportPreset"));
-		int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("TextSize"),CmdOpt.Value($"{(int)Math.Round(Accessibility.FontScale * 100.0)}%"));
+		int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("TextSize"), CmdOpt.Value($"{(int)Math.Round(Accessibility.FontScale * 100.0)}%"));
 		((GetBaseClass)val).AcceptNothing(true);
 		if ((int)val.Get() == 3)
 		{
@@ -87,7 +87,7 @@ public sealed class TerrainSettings : TerraCommand
 			{
 				GetOption val4 = new GetOption();
 				((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.4"));
-				((GetBaseClass)val4).AddOptionList(CmdOpt.Pair("Level"),CmdOpt.List((IEnumerable<string>)Compat.EnumGetNames<LogLevel>()), Math.Max(0, Array.IndexOf(Compat.EnumGetNames<LogLevel>(), TerraPlugin.CurrentLogLevel.ToString())));
+				((GetBaseClass)val4).AddOptionList(CmdOpt.Pair("Level"), CmdOpt.List((IEnumerable<string>)Compat.EnumGetNames<LogLevel>()), Math.Max(0, Array.IndexOf(Compat.EnumGetNames<LogLevel>(), TerraPlugin.CurrentLogLevel.ToString())));
 				if ((int)val4.Get() == 3)
 				{
 					TerraPlugin.CurrentLogLevel = Compat.EnumParse<LogLevel>(Compat.EnumGetNames<LogLevel>()[((GetBaseClass)val4).Option().CurrentListOptionIndex]);
@@ -99,7 +99,7 @@ public sealed class TerrainSettings : TerraCommand
 			{
 				TerraPlugin.LogRedact = !TerraPlugin.LogRedact;
 				((PlugIn)TerraPlugin.Instance).Settings.SetBool("logRedact", TerraPlugin.LogRedact);
-				RhinoApp.WriteLine(TerraPlugin.LogRedact ? "Personal paths and the user name are removed from the log." : "The log keeps full paths.");
+				RhinoApp.WriteLine(TerraPlugin.LogRedact ? Terra.Core.Localization.T("cmd.TerrainSettings.1") : Terra.Core.Localization.T("cmd.TerrainSettings.2"));
 			}
 			else if (index == num7)
 			{

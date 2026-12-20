@@ -202,7 +202,7 @@ public sealed class TerrainSection : TerraCommand
 			{
 				IL_012f:
 				GetPoint val6 = new GetPoint();
-				((GetBaseClass)val6).SetCommandPrompt((list.Count == 0) ? "Section start (Curve follows a curve)" : $"Start of the next section ({list.Count} so far; Enter to finish)");
+				((GetBaseClass)val6).SetCommandPrompt((list.Count == 0) ? Terra.Core.Localization.T("cmd.TerrainSection.1") : Terra.Core.Localization.F("cmd.TerrainSection.2", list.Count));
 				int num2 = ((GetBaseClass)val6).AddOption(CmdOpt.Pair("Curve"));
 				((GetBaseClass)val6).AddOptionToggle(CmdOpt.Pair("Multiple"), ref val4);
 				((GetBaseClass)val6).AddOptionToggle(CmdOpt.Pair("SaveInJob"), ref val5);
