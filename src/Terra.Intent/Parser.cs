@@ -321,6 +321,13 @@ public static class IntentParser
 				c.Consumed.Add(x);
 			}
 		}
+		if (matches.Count == 0 && c.Relatives.Count > 0 && env.Context.Selection.Count() == 0)
+		{
+			// "make it taller" with nothing selected: say what is missing instead of "not understood"
+			o.Question = Questions.SelectFirst("the object to change", "l'objet à modifier");
+			res.Trace.Add("a relative change without anything selected");
+			return o;
+		}
 		if (matches.Count == 0)
 		{
 			o.NotUnderstood = true;
@@ -349,6 +356,7 @@ public static class IntentParser
 		if (second != null && second.Score >= 0.5 && best.Score - second.Score < 0.1 && final.Question == null && !final.Unavailable)
 		{
 			Question q = Questions.WhichOperation(best.Op, second.Op, c.Text);
+			q.Source = c.Text;
 			o.Question = q;
 			return o;
 		}
@@ -360,6 +368,8 @@ public static class IntentParser
 		if (final.Question != null)
 		{
 			o.Question = final.Question;
+			o.Question.Partial = final.Call;
+			o.Question.Source = c.Text;
 			if (o.Question.Code.Length == 0)
 			{
 				o.Question.Code = "W1110";

@@ -229,7 +229,7 @@ public static class ClauseSplitter
 					break;
 				}
 			}
-			if (and < 0)
+			if (and < 0 || !HasHead(f.Toks.Skip(and + 1).ToList()))
 			{
 				result.Add(f);
 				continue;
@@ -240,6 +240,20 @@ public static class ClauseSplitter
 			result.Add(b);
 		}
 		return result;
+	}
+
+	/// <summary>The second part of "add a dog and a cat" must name something that can be added; "and a white shirt" only describes the first.</summary>
+	private static bool HasHead(List<Tok> toks)
+	{
+		Clause probe = new Clause { Toks = toks };
+		foreach (Tok t in toks)
+		{
+			if (t.Kind == TokKind.Word && (Lex.NounPerson.Contains(t.Fold) || Lex.AnimalWords.ContainsKey(t.Fold) || Lex.NounTree.Contains(t.Fold) || Lex.NounLawn.Contains(t.Fold) || Lex.NounCrowd.Contains(t.Fold)))
+			{
+				return true;
+			}
+		}
+		return Lex.FindSpecies(probe).Count > 0;
 	}
 
 	private static Tok Clone(Tok t)

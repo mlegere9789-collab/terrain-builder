@@ -24,6 +24,9 @@ public sealed class Quantity
 {
 	public double Value;
 
+	/// <summary>The number as written.</summary>
+	public string Text = "";
+
 	/// <summary>Value in metres, degrees, percent, years or seconds depending on Kind.</summary>
 	public double Si;
 
@@ -288,7 +291,7 @@ public static class QuantityFinder
 			int next = i + 1;
 			if (t.Kind == TokKind.Number)
 			{
-				q = new Quantity { Value = t.Num.Value, Si = t.Num.Value, Num = t.Num, First = i, Last = i, Ambiguous = t.Num.Ambiguous };
+				q = new Quantity { Value = t.Num.Value, Si = t.Num.Value, Num = t.Num, First = i, Last = i, Ambiguous = t.Num.Ambiguous, Text = t.Raw };
 				if (t.Num.Ambiguous)
 				{
 					q.AlternativeSi = t.Num.Alternative;
@@ -303,7 +306,7 @@ public static class QuantityFinder
 				}
 				if (NumberWords.TryRead(toks, i, unitNext, out double v, out int len))
 				{
-					q = new Quantity { Value = v, Si = v, First = i, Last = i + len - 1, Spelled = true, Num = new NumberValue { Value = v } };
+					q = new Quantity { Value = v, Si = v, First = i, Last = i + len - 1, Spelled = true, Num = new NumberValue { Value = v }, Text = string.Join(" ", toks.Skip(i).Take(len).Select(x => x.Raw)) };
 					next = i + len;
 				}
 			}

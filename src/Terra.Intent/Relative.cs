@@ -225,15 +225,17 @@ public static class RelativeFinder
 				}
 				if (r == null)
 				{
-					// "older by 4 years", "plus age de 4 ans", "taller by 5 cm"
-					int a = compLast + 1;
-					if (a < toks.Count && (toks[a].Fold == "by" || toks[a].Fold == "de" || toks[a].Fold == "d" || toks[a].Fold == "of"))
+					// "older by 4 years", "plus age de 4 ans", "lower the building by 1 m"
+					for (int a = compLast + 1; a < Math.Min(toks.Count, compLast + 5) && r == null; a++)
 					{
-						Quantity qa = StartingAt(a + 1);
-						if (qa != null)
+						if (toks[a].Fold == "by" || toks[a].Fold == "de" || toks[a].Fold == "d" || toks[a].Fold == "of")
 						{
-							r = FromQuantity(qa, ci.Dim, sign, compFirst, qa.Last, t.Fold);
-							usedQuant.Add(quants.IndexOf(qa));
+							Quantity qa = StartingAt(a + 1);
+							if (qa != null && !usedQuant.Contains(quants.IndexOf(qa)))
+							{
+								r = FromQuantity(qa, ci.Dim, sign, compFirst, qa.Last, t.Fold);
+								usedQuant.Add(quants.IndexOf(qa));
+							}
 						}
 					}
 				}
@@ -313,7 +315,18 @@ public static class RelativeFinder
 						break;
 					}
 				}
-				if (qv != null && !usedQuant.Contains(quants.IndexOf(qv)))
+				bool absolute = false;
+				if (qv != null)
+				{
+					for (int look = i + 1; look < qv.First; look++)
+					{
+						if (toks[look].Fold == "to" || toks[look].Fold == "a" && look == qv.First - 1 || toks[look].Fold == "jusqu")
+						{
+							absolute = true;
+						}
+					}
+				}
+				if (qv != null && !absolute && !usedQuant.Contains(quants.IndexOf(qv)))
 				{
 					bool by = false;
 					for (int look = i + 1; look < qv.First; look++)

@@ -85,6 +85,12 @@ public sealed class Question
 	public string FreeSlot = "";
 
 	public string Code = "";
+
+	/// <summary>The call that the answer completes (what the request already said).</summary>
+	public IntentCall Partial;
+
+	/// <summary>The words of the clause the question is about.</summary>
+	public string Source = "";
 }
 
 /// <summary>One thing the layer decided to do, as an operation id and slot values. Numbers are metres, degrees, years; dates are yyyy-MM-dd.</summary>

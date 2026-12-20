@@ -1,0 +1,154 @@
+# JEU DE DEVELOPPEMENT, FRANCAIS. Le parseur a ete mis au point sur ce jeu ; ce n'est pas le jeu reserve.
+none | ajoute un homme | ACT figure.add_person sex=Male
+none | ajoute une fille de 10 ans qui lit | ACT figure.add_person sex=Female age=10 activity=ReadStanding
+none | place une vieille femme assise sur un banc | ACT figure.add_person sex=Female activity=SitBench
+none | ajoute une femme de 1,65 m avec un manteau bleu | ACT figure.add_person sex=Female height=1.65 top=Jacket topColour=Blue
+none | ajoute un homme en pantalon noir et chemise blanche | ACT figure.add_person sex=Male bottom=Trousers bottomColour=Black top=TShirt topColour=White
+none | ajoute un homme avec une casquette | ACT figure.add_person sex=Male hat=Cap
+none | ajoute une femme avec un bonnet | ACT figure.add_person sex=Female hat=Beanie
+none | ajoute une personne avec des lunettes | ACT figure.add_person glasses=true
+none | ajoute un enfant avec un sac a dos | ACT figure.add_person backpack=true
+none | ajoute une femme qui court | ACT figure.add_person sex=Female activity=Run
+none | ajoute un homme qui fait un signe de la main | ACT figure.add_person sex=Male activity=Wave
+none | ajoute un homme au telephone | ACT figure.add_person sex=Male activity=PhoneCall
+none | ajoute une femme qui fait du yoga | ACT figure.add_person sex=Female activity=YogaTree
+none | ajoute un homme a genoux | ACT figure.add_person sex=Male activity=Kneel
+none | ajoute une personne accroupie | ACT figure.add_person activity=Crouch
+none | ajoute quatre femmes qui marchent | ACT figure.add_person sex=Female count=4 activity=Walk
+none | ajoute un homme de 6 pieds | ACT figure.add_person sex=Male height=1.8288
+none | ajoute un chien qui marche | ACT figure.add_animal species=Dog pose=Walk
+none | ajoute un chat assis | ACT figure.add_animal species=Cat pose=Sit
+none | ajoute trois canards qui flottent | ACT figure.add_animal species=Duck count=3 pose=Float
+none | ajoute un lapin | ACT figure.add_animal species=Rabbit
+none | ajoute une vache qui broute | ACT figure.add_animal species=Cow pose=Graze
+none | ajoute une mouette qui vole | ACT figure.add_animal species=Gull pose=Fly
+none | ajoute une foule de 30 personnes | ACT figure.add_crowd count=30
+none | place 80 personnes ici | ACT figure.add_crowd count=80
+none | ajoute une foule d'enfants | ACT figure.add_crowd profile=Children
+none | ajoute une file d'attente de 8 personnes | ACT figure.add_crowd count=8 arrangement=Queue
+person | rends-la 3 ans plus vieille | ACT figure.edit age.add=3
+person | rends-le 10 ans plus jeune | ACT figure.edit age.add=-10
+person | rends la personne 10 % plus petite | ACT figure.edit height.scale=0.9
+person | rends-la 5 cm plus grande | ACT figure.edit height.add=0.05
+person | rends-le 2 pouces plus petit | ACT figure.edit height.add=-0.0508
+person | mets sa taille a 1,75 m | ACT figure.edit height=1.75
+person | rends-la grande de 1,7 m | ACT figure.edit height=1.7
+person | mets son age a 8 ans | ACT figure.edit age=8
+person | fais-la marcher | ACT figure.edit activity=Walk
+person | fais-le danser | ACT figure.edit activity=Dance
+person | donne-lui une veste verte | ACT figure.edit top=Jacket topColour=Green
+person | donne-lui un bonnet | ACT figure.edit hat=Beanie
+person | retire le sac a dos | ACT figure.edit backpack=false
+person | mets la veste en rouge | ACT figure.edit topColour=Red
+person | mets-lui les cheveux blonds | ACT figure.edit hairColour=Blonde
+person | rends-le deux fois moins age | ACT figure.edit age.scale=0.5
+person | 15 % plus age | ACT figure.edit age.scale=1.15
+person | plus jeune de 3 ans | ACT figure.edit age.add=-3
+person | plus petit de 10 cm | ACT figure.edit height.add=-0.1
+none | rends-la plus grande | ASK
+none | plante un cedre du liban | ASK flora.add_tree
+none | plante un epicea commun de 20 m | ACT flora.add_tree species=picea-abies height=20
+none | plante 8 ginkgos | ACT flora.add_tree species=ginkgo-biloba count=8
+none | plante cinq cerisiers du japon en grille | ACT flora.add_tree species=prunus-serrulata count=5 pattern=grid
+none | plante un baobab en automne | ACT flora.add_tree species=adansonia-digitata season=autumn
+none | ajoute deux saules pleureurs | ACT flora.add_tree species=salix-babylonica count=2
+none | plante un pin de Monterey de 30 pieds | ACT flora.add_tree species=pinus-radiata height=9.144
+none | plante 100 chenes-lieges en ligne | ACT flora.add_tree species=quercus-suber count=100 pattern=row
+none | plante 6{nbsp}000 oliviers | ASK flora.add_tree
+none | cree une pelouse | ACT flora.add_lawn
+none | fais une pelouse avec arrosage goutte a goutte | ACT flora.add_lawn irrigation=drip
+none | ajoute une pelouse tondue a 4 cm | ACT flora.add_lawn mowHeight=0.04
+lawn | tonds-la a 35 mm | ACT flora.edit_lawn mowHeight=0.035
+lawn | arrose la pelouse avec des arroseurs | ACT flora.edit_lawn irrigation=sprinkler
+lawn | coupe l'arrosage | ACT flora.edit_lawn irrigation=none
+lawn | tonds la pelouse 5 mm plus court | ACT flora.edit_lawn mowHeight.add=-0.005
+lawn | tonds la pelouse a 3 | ASK flora.edit_lawn
+tree | rends l'arbre 2 m plus haut | ACT flora.edit_tree height.add=2
+tree | rends l'arbre 50 % plus grand | ACT flora.edit_tree height.scale=1.5
+tree | mets l'arbre a 18 m | ACT flora.edit_tree height=18
+tree | montre l'arbre au printemps | ACT flora.edit_tree season=spring
+tree | transforme l'arbre en olivier | ACT flora.edit_tree species=olea-europaea
+none | mets le soleil a 8 h du matin | ACT sun.set time=08:00
+none | mets le soleil a 20 h 45 | ACT sun.set time=20:45
+none | place le soleil a 14:10 le 2026-08-02 | ACT sun.set time=14:10 date=2026-08-02
+none | mets le soleil a 10 h du matin le 3 decembre | ACT sun.set time=10:00 date=2026-12-03
+none | montre le soleil a 3 heures de l'apres-midi | ACT sun.set time=15:00
+none | mets le soleil a minuit le 1er janvier | ACT sun.set time=00:00 date=2026-01-01
+none | mets le soleil a 13 h 30 demain | ACT sun.set time=13:30 date=2026-03-16
+none | mets le soleil le 25/12/2026 a 16 h | ACT sun.set time=16:00 date=2026-12-25
+none | quand le soleil se couche-t-il a Berne le 21 juin | ACT sun.query what=sunset date=2026-06-21 place=Berne
+none | a quelle heure le soleil se leve-t-il a Nairobi aujourd'hui | ACT sun.query what=sunrise date=2026-03-15 place=Nairobi
+none | ou est le soleil a 15 h le 21 juin a Kyoto | ACT sun.query what=position time=15:00 date=2026-06-21 place=Kyoto
+none | quelle est la duree du jour a Valparaiso le 21 juin | ACT sun.query what=daylength date=2026-06-21 place=Valparaiso
+lat=-30 | heures d'ensoleillement au solstice d'ete | ACT sun.study kind=hours date=2026-12-21
+none | etude d'ombres le 21 juin a Austin | ACT sun.study kind=shadows date=2026-06-21 place=Austin
+none | heures d'ensoleillement du 1er juillet au 31 juillet | ACT sun.study kind=hours date.from=2026-07-01 date.to=2026-07-31
+none | serie de lumiere au solstice d'hiver a Kyoto | ACT sun.series date=2026-12-22 place=Kyoto
+building | rends le batiment 10 % plus haut | ACT city.edit height.scale=1.1
+building | mets la hauteur a 25 m | ACT city.edit height=25
+building | baisse le batiment de 1 m | ACT city.edit height.add=-1
+building | donne un toit mansarde au batiment | ACT city.edit roof=Mansard
+building | deverrouille le batiment | ACT city.edit lock=false
+building | supprime le batiment | ACT city.edit delete=true
+none | exporte la ville en obj | ACT city.export format=obj
+none | exporte les batiments en CityJSON | ACT city.export format=cityjson
+none | montre le rapport de la ville | ACT city.report
+none | actualise la ville | ACT city.update
+none | va a Austin | ACT place.locate place=Austin
+none | zoome sur Nairobi | ACT place.locate place=Nairobi
+none | quelle imagerie existe pour Kyoto | ACT place.providers place=Kyoto what=imagery
+fence | aligne le poteau selectionne avec les autres poteaux | ACT geom.rotate_to_peers
+fence | tourne la piece de 10 degres | ACT geom.rotate angle=10
+fence | tourne-la de 90 degres dans le sens horaire | ACT geom.rotate angle=-90
+fence | deplace-le de 1 m vers le sud | ACT geom.move dy=-1
+fence | deplace-le de 20 cm vers le haut | ACT geom.move dz=0.2
+fence | mets-le a 200 % de sa taille | ACT geom.scale factor=2
+fence | reduis-le de 20 % | ACT geom.scale factor=0.8
+wall | mets le mur selectionne en platre blanc | ASK material.apply
+wall | mets le mur selectionne en enduit blanc | ACT material.apply material=plaster-white
+roof | mets le toit en tuiles en terre cuite | ACT material.apply material=roof-clay-tiles
+none | tous les murs en brique rouge | ACT material.apply material=brick-red scope=walls
+none | ciel dégagé a midi | ACT sky.set sky=clear-noon
+none | annule | ACT meta.undo
+none | laisse tomber | ACT meta.cancel
+none | que sais-tu faire | ACT meta.help
+none | aide pour le soleil | ACT meta.help
+none | montre-moi la meteo | NA env.weather
+none | quel est le risque d'inondation | NA env.hazards
+none | dessine un jardin | NA plants.garden
+none | fais un rendu | NA render.image
+person | ne la rends pas plus jeune | NOP
+none | ne plante jamais d'arbres | NOP
+none | n'ajoute pas de foule | NOP
+building | ne le supprime pas | NOP
+none | pas de chiens | NOP
+none | arrete d'ajouter des pelouses | NOP
+none | ajoute un chat, pas un chien | ACT figure.add_animal species=Cat
+none | ajoute une femme sans chapeau | ACT figure.add_person sex=Female hat=None
+none | ajoute un homme sans lunettes | ACT figure.add_person sex=Male glasses=false
+none | ajoute un chien puis un chat | ACT figure.add_animal species=Dog && figure.add_animal species=Cat
+none | bonsoir | NOP
+none | combien font 2 plus 2 | NOP
+none | blabla | NOP
+none | ajoute une licorne volante | NOP
+none | ajoute une foule de 12{nbsp}000 personnes | ASK figure.add_crowd
+none | ajoute une foule de 1{nnbsp}200 personnes | ACT figure.add_crowd count=1200
+none | plante 4 ginkgos de 1,70 m | ACT flora.add_tree species=ginkgo-biloba count=4 height=1.7
+none | ajoute une femme de 5 pieds 4 pouces | ACT figure.add_person sex=Female height=1.6256
+building | mets la hauteur a 12,75 m | ACT city.edit height=12.75
+none | mets le soleil a 18 h le 4 juillet | ACT sun.set time=18:00 date=2026-07-04
+none | mets le soleil le 07/04/2026 a 18 h | ACT sun.set time=18:00 date=2026-04-07
+none | mets le soleil a 18 h 15 | ACT sun.set time=18:15
+none | mets le soleil a 6 h 15 | ASK sun.set
+none | mets le soleil a 7 heures et quart du soir | ACT sun.set time=19:15
+none | ajoute une femme, pas un homme | ACT figure.add_person sex=Female
+none | n'ajoute pas de femme | NOP
+none | ajoute un chien mais pas un chat | ACT figure.add_animal species=Dog
+person | ne la vieillis pas | NOP
+none | va a Kyoto puis mets le soleil a 17 h | ACT place.locate place=Kyoto && sun.set time=17:00
+none | ajoute une femme et un homme | ACT figure.add_person sex=Female && figure.add_person sex=Male
+fence | aligne la piece selectionnee avec les autres | ACT geom.rotate_to_peers
+fence | tourne-la de 45 degres | ACT geom.rotate angle=45
+fence | deplace-le de 1 pied vers le nord | ACT geom.move dy=0.3048
+none | liste les materiaux disponibles | ACT material.list
+none | rends-la plus vieille | ASK

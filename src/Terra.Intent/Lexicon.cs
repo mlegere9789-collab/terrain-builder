@@ -190,6 +190,10 @@ public static class Lex
 
 	private static readonly Regex GroundRe = R(@"\b(ground|floor|grass|par terre|sol|herbe|terre)\b");
 
+	private static readonly Regex OnBenchRe = R(@"\b(on|sur) (a |the |un |une |le |la |l )?(bench|banc)\b");
+
+	private static readonly Regex OnChairRe = R(@"\b(on|sur) (a |the |un |une |le |la |l )?(chair|chaise|fauteuil|stool|tabouret)\b");
+
 	private static readonly Regex StandRe = R(@"\b(stand|stands|standing|debout)\b");
 
 	/// <summary>Finds the activity of a person in a clause; sets ambiguous when someone "sits" without saying where.</summary>
@@ -200,6 +204,21 @@ public static class Lex
 		ambiguous = false;
 		bool reading = c.MatchRegex(ReadRe, out int rf, out int rl);
 		bool sitting = c.MatchRegex(SitRe, out int sf, out int sl);
+		if (!sitting && c.MatchRegex(OnBenchRe, out int obf, out int obl))
+		{
+			// "on a bench" says where the person is sitting
+			activity = reading ? FigureActivity.ReadSitting : FigureActivity.SitBench;
+			first = obf;
+			last = obl;
+			return true;
+		}
+		if (!sitting && c.MatchRegex(OnChairRe, out int ocf, out int ocl))
+		{
+			activity = reading ? FigureActivity.ReadSitting : FigureActivity.SitChair;
+			first = ocf;
+			last = ocl;
+			return true;
+		}
 		if (sitting)
 		{
 			first = sf;
@@ -398,6 +417,24 @@ public static class Lex
 		}
 	}
 
+	private static readonly HashSet<string> SpeciesVocabulary = new HashSet<string>(SpeciesByPhrase.Keys.SelectMany(k => k.Split(' ')), StringComparer.Ordinal);
+
+	private static string NormWord(string w)
+	{
+		if (SpeciesVocabulary.Contains(w))
+		{
+			return w;
+		}
+		foreach (string s in Singulars(w))
+		{
+			if (SpeciesVocabulary.Contains(s))
+			{
+				return s;
+			}
+		}
+		return w;
+	}
+
 	/// <summary>Finds tree names. A full name ("english oak") names one species; a general name ("oak") names several.</summary>
 	public static List<Mention<string>> FindSpecies(Clause c)
 	{
@@ -420,7 +457,7 @@ public static class Lex
 				{
 					continue;
 				}
-				string prefix = string.Join(" ", Enumerable.Range(i, len - 1).Select(k => c.Toks[k].Fold));
+				string prefix = string.Join(" ", Enumerable.Range(i, len - 1).Select(k => NormWord(c.Toks[k].Fold)));
 				string last = c.Toks[i + len - 1].Fold;
 				foreach (string form in Singulars(last))
 				{

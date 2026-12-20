@@ -405,7 +405,7 @@ public static class Temporal
 				used[i] = true;
 				continue;
 			}
-			if (t.Kind == TokKind.Word && (w == "today" || w == "tomorrow" || w == "yesterday" || w == "aujourd" || w == "demain" || w == "hier" || w == "apres" && F(toks, i + 1) == "demain"))
+			if (t.Kind == TokKind.Word && (w == "today" || w == "tomorrow" || w == "yesterday" || w == "aujourd" || w == "aujourd'hui" || w == "demain" || w == "hier" || w == "apres" && F(toks, i + 1) == "demain"))
 			{
 				DateTime d = today;
 				int last = i;
