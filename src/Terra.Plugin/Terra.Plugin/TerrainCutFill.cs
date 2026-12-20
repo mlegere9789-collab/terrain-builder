@@ -165,7 +165,7 @@ public sealed class TerrainCutFill : TerraCommand
 			CutFillResult cutFillResult = CutFill.Compute(verts, tris, design);
 			string jobId;
 			ModelTransform modelTransform = Ui.TransformOf(doc, (Ui.JobOf(doc, val.Object(0).Object(), out jobId) != null) ? jobId : null, val.Object(0).Object());
-			double num5 = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
+			double num5 = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoUnits.UnitsPerMetre(doc, out bool _));
 			double num6 = ((modelTransform.Exaggeration > 0.0) ? modelTransform.Exaggeration : 1.0);
 			double num7 = 1.0 / num5;
 			double num8 = num7 * num7 * num7 / num6;

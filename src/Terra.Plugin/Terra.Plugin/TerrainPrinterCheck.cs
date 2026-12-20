@@ -63,7 +63,7 @@ public sealed class TerrainPrinterCheck : TerraCommand
 					(double[] v, int[] t) tuple = Meshes.ToArrays(val4);
 					double[] item = tuple.v;
 					int[] item2 = tuple.t;
-					double unitsToMm = RhinoMath.UnitScale(doc.ModelUnitSystem, (UnitSystem)2);
+					double unitsToMm = RhinoUnits.MillimetresPerUnit(doc);
 					ReadinessReport readinessReport = PrinterReadiness.Check(item, item2, profile, unitsToMm);
 					RhinoApp.WriteLine(readinessReport.ToText());
 					string path = Path.Combine(Path.GetTempPath(), "terrain-printer-check.html");

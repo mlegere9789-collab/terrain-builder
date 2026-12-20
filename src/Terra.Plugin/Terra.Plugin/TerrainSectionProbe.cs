@@ -87,7 +87,7 @@ public sealed class TerrainSectionProbe : TerraCommand
 			}
 			Ui.JobOf(doc, val2.Object(), out string jobId);
 			ModelTransform modelTransform = Ui.TransformOf(doc, jobId, val2.Object());
-			double us = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
+			double us = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoUnits.UnitsPerMetre(doc, out bool _));
 			double exag = ((modelTransform.Exaggeration > 0.0) ? modelTransform.Exaggeration : 1.0);
 			GetPoint a = new GetPoint();
 			((GetBaseClass)a).SetCommandPrompt("Profile start");

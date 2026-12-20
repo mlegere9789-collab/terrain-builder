@@ -3410,6 +3410,7 @@
  "diag.notwritten": "The report could not be written to a file; the text above is all of it.",
  "diag.line.unsigned": "Code signing: {0} of {1} Terrain Builder files carry a signature. Where a security policy (App Control for Business) allows only signed code these files are refused: run TerrainDiagnose for the report and docs/APP_CONTROL.md for what to do.",
  "diag.line.signed": "Code signing: all {1} Terrain Builder files carry a signature ({0} counted; whether it is valid and trusted by your policy is not checked here).",
+ "units.assumed": "The document has no usable length unit ({0}), so metres are assumed. Set the model units in Document Properties first if that is wrong.",
  "intent.undo.stayed": "Could not take back:",
  "intent.undo.name": "Terrain Do",
  "intent.place.set": "Working place set to {0} ({1}). Use TerrainLocate to get data for it.",
