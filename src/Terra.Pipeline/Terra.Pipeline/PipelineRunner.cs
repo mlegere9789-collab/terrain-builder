@@ -137,6 +137,15 @@ public static class PipelineRunner
 			{
 				ao2 = new AuditOptions();
 			}
+			if (string.IsNullOrWhiteSpace(job.Verify.Attribution))
+			{
+				// credit from provenance: the record the data finder wrote beside each downloaded file
+				string recorded = ProvenanceFile.CreditFor(job.Sources.Select((JobSource q) => q.Path));
+				if (recorded.Length > 0)
+				{
+					job.Verify.Attribution = recorded;
+				}
+			}
 			ao2.AllowResampling = job.DataOps.Resample.Policy != ResamplePolicy.Block;
 			PipelinePolicy.ApplyJob(ao2, job);
 			AuditOptions auditOptions = ao2;
