@@ -51,15 +51,10 @@ public sealed class WarpedSource : IElevationSource, IDisposable
 		{
 			return g.Horizontal;
 		}
-		double num = g.X0 + g.Dx * (double)(g.Cols - 1) / 2.0;
-		double num2 = g.Y0 + g.Dy * (double)(g.Rows - 1) / 2.0;
-		if (num >= -5.5 && num <= 10.0 && num2 >= 41.0 && num2 <= 51.5)
-		{
-			return "EPSG:2154";
-		}
-		int val = (int)Math.Floor((num + 180.0) / 6.0) + 1;
-		val = Math.Max(1, Math.Min(60, val));
-		return ((num2 < 0.0) ? "EPSG:327" : "EPSG:326") + val.ToString("00", CultureInfo.InvariantCulture);
+		// no country is assumed: the grid system comes from the position itself (UTM zone with the Norway and Svalbard exceptions, UPS at the poles)
+		double lon = g.X0 + g.Dx * (double)(g.Cols - 1) / 2.0;
+		double lat = g.Y0 + g.Dy * (double)(g.Rows - 1) / 2.0;
+		return UtmZones.EpsgFor(Math.Max(-90.0, Math.Min(90.0, lat)), lon);
 	}
 
 	public static double ChooseStep(GridInfo g, string target)

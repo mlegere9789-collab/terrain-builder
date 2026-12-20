@@ -46,7 +46,7 @@ public static class OptionRanges
 		["Input.RegridStep"] = R(0.001, 10000.0, "m", off: true, "0 = the ground size of the raster's own cells"),
 		["Input.HgtWestLon"] = R(-180.0, 179.0, "degrees"),
 		["Input.HgtSouthLat"] = R(-90.0, 89.0, "degrees"),
-		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "IGN orthophotographs are 0.2 m; finer values only enlarge them"),
+		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "aerial photographs are rarely finer than 0.1 m; finer values only enlarge them"),
 		["Verify.Tolerance"] = R(0.0, 1E-06, "m"),
 		["Verify.RebuildCheckMaxNodes"] = R(1000.0, 1000000000.0, "nodes")
 	};

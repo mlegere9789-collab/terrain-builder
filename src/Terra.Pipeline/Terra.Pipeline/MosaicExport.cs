@@ -180,7 +180,7 @@ public static class MosaicExport
 			{
 				plugin = job2.Plugin,
 				attribution = attribution,
-				license = "Licence Ouverte / Etalab 2.0",
+				license = Credit.LicenceOf(attribution),
 				format = "geotiff-mosaic",
 				selection = text,
 				window = new

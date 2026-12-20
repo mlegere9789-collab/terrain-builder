@@ -31,7 +31,12 @@ public sealed class AuditOptions
 	public double ExpectedStep { get; set; } = 0.5;
 
 
-	public double ExpectedPulseDensity { get; set; } = 10.0;
+	/// <summary>Pulses per m2 the provider promises (0 = none stated, nothing is compared). Tiles recognised as IGN LiDAR HD use its published 10 per m2 when this is 0.</summary>
+	public double ExpectedPulseDensity { get; set; }
+
+
+	/// <summary>The credit the job names for the data (Verify.Attribution); "" = none, the audit then says what was recognised.</summary>
+	public string Attribution { get; set; } = "";
 
 
 	public string[] AcceptedProducts { get; set; } = new string[1] { "MNT" };

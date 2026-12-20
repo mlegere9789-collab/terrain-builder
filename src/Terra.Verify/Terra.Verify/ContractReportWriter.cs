@@ -139,9 +139,16 @@ public static class ContractReportWriter
 			}
 			break;
 		case "AC-9":
-			list.Add(new Metric("source horizontal accuracy limit (IGN, RMSE)", "0.50", "m"));
-			list.Add(new Metric("source vertical accuracy limit (IGN, RMSE)", "0.10", "m"));
-			list.Add(new Metric("grid step of the source", "0.5", "m"));
+			if (SourceAccuracy.IsIgn(m.Attribution))
+			{
+				list.Add(new Metric("source horizontal accuracy limit (IGN, RMSE)", "0.50", "m"));
+				list.Add(new Metric("source vertical accuracy limit (IGN, RMSE)", "0.10", "m"));
+				list.Add(new Metric("grid step of the source", "0.5", "m"));
+			}
+			else
+			{
+				list.Add(new Metric("source accuracy", "stated by the data provider; this report does not claim better"));
+			}
 			break;
 		}
 		if (m.Facts.TryGetValue(id, out IReadOnlyList<Metric> value))
@@ -189,7 +196,7 @@ public static class ContractReportWriter
 			.Append(" &middot; ")
 			.Append((m.StampUtc ?? r.StampUtc).ToString("u", Inv))
 			.Append("</p>");
-		sb.Append("<p>This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. ").Append(E("IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured.")).Append("</p>");
+		sb.Append("<p>This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. ").Append(E(SourceAccuracy.Statement(m.Attribution))).Append("</p>");
 		sb.Append("<table><tr><th>ID</th><th>Guarantee</th><th>Tolerance</th><th>Result</th><th>Numbers</th></tr>");
 		foreach (ContractRow item in readOnlyList)
 		{
@@ -315,7 +322,7 @@ public static class ContractReportWriter
 			stored_hash = m.StoredHash,
 			attribution = m.Attribution,
 			license = m.License,
-			source_accuracy_statement = "IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured.",
+			source_accuracy_statement = SourceAccuracy.Statement(m.Attribution),
 			sources = Enumerable.Select(m.Sources, ((string Path, string Sha256) s) => new
 			{
 				path = s.Path,
@@ -372,7 +379,7 @@ public static class ContractReportWriter
 		};
 		pdfDocument.AddHeading(m.Title, 0);
 		pdfDocument.AddBadgeLine((m.LayerName.Length > 0) ? m.LayerName : m.PartName, r.Verified ? "VERIFIED" : "FAILED VERIFICATION", "mode " + r.Mode + ", " + (m.StampUtc ?? r.StampUtc).ToString("u", Inv));
-		pdfDocument.AddParagraph("This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured.");
+		pdfDocument.AddParagraph("This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. " + SourceAccuracy.Statement(m.Attribution));
 		pdfDocument.AddHeading("Guarantees AC-1 to AC-10");
 		pdfDocument.AddTable(new string[4] { "ID", "Guarantee", "Result", "Evidence" }, readOnlyList.Select((ContractRow x) => new string[4] { x.Id, x.Guarantee, x.Status, x.Evidence }), new double[4] { 0.7, 3.2, 1.0, 5.0 }, 2);
 		pdfDocument.AddHeading("Numbers behind each result");

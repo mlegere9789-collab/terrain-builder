@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Terra.AnyPlace;
+namespace Terra.Geodesy;
 
 /// <summary>UTM / UPS zone logic for any point on Earth, with the Norway and Svalbard exceptions.</summary>
 public static class UtmZones
@@ -16,7 +16,7 @@ public static class UtmZones
 	/// <summary>Zone number 1..60 for the position, or 0 where UTM is not defined (polar caps, use UPS).</summary>
 	public static int ZoneFor(double lat, double lon)
 	{
-		if (!Num.Finite(lat) || !Num.Finite(lon))
+		if (double.IsNaN(lat) || double.IsInfinity(lat) || double.IsNaN(lon) || double.IsInfinity(lon))
 		{
 			throw new ArgumentException("Latitude and longitude must be finite numbers.");
 		}
@@ -28,9 +28,9 @@ public static class UtmZones
 		{
 			return 0;
 		}
-		lon = Num.WrapLon(lon);
+		lon = WrapLon(lon);
 		int zone = (int)Math.Floor((lon + 180.0) / 6.0) + 1;
-		zone = Num.Clamp(zone, 1, 60);
+		zone = Clamp(zone, 1, 60);
 		if (lat >= 56.0 && lat < 64.0 && lon >= 3.0 && lon < 12.0)
 		{
 			return 32;
@@ -60,7 +60,7 @@ public static class UtmZones
 	/// <summary>Latitude band letter C..X, or 'A'/'B' (south polar, by longitude) and 'Y'/'Z' (north polar) outside UTM.</summary>
 	public static char BandFor(double lat, double lon)
 	{
-		lon = Num.WrapLon(lon);
+		lon = WrapLon(lon);
 		if (lat > UtmNorthLimit)
 		{
 			return lon < 0.0 ? 'Y' : 'Z';
@@ -70,7 +70,7 @@ public static class UtmZones
 			return lon < 0.0 ? 'A' : 'B';
 		}
 		int i = (int)Math.Floor((lat - UtmSouthLimit) / 8.0);
-		return BandLetters[Num.Clamp(i, 0, BandLetters.Length - 1)];
+		return BandLetters[Clamp(i, 0, BandLetters.Length - 1)];
 	}
 
 	public static bool IsNorthernBand(char band)
@@ -114,11 +114,42 @@ public static class UtmZones
 	/// <summary>Scale factor of the UTM projection at a point (0.9996 on the central meridian); series to the fourth order, good to about 1e-7 inside a zone.</summary>
 	public static double ScaleFactor(double lat, double lon, int zone)
 	{
-		double dl = Num.Rad(Num.WrapLon(lon - CentralMeridian(zone)));
-		double c = Math.Cos(Num.Rad(lat));
+		double dl = Rad(WrapLon(lon - CentralMeridian(zone)));
+		double c = Math.Cos(Rad(lat));
 		double a = dl * c;
-		double t = Math.Tan(Num.Rad(lat));
+		double t = Math.Tan(Rad(lat));
 		double eta2 = 0.006739496742 * c * c;
 		return 0.9996 * (1.0 + a * a / 2.0 * (1.0 + eta2) + a * a * a * a / 24.0 * (5.0 - 4.0 * t * t));
+	}
+
+	/// <summary>The grid system for a position: WGS 84 UTM (with the Norway and Svalbard exceptions) or the universal polar stereographic grid beyond 84 N and 80 S.</summary>
+	public static string EpsgFor(double lat, double lon)
+	{
+		int zone = ZoneFor(lat, lon);
+		if (zone == 0)
+		{
+			return lat > 0.0 ? "EPSG:5041" : "EPSG:5042";
+		}
+		return (lat < 0.0 ? "EPSG:327" : "EPSG:326") + zone.ToString("00", CultureInfo.InvariantCulture);
+	}
+
+	private static double WrapLon(double lon)
+	{
+		double r = (lon + 180.0) % 360.0;
+		if (r < 0.0)
+		{
+			r += 360.0;
+		}
+		return r - 180.0;
+	}
+
+	private static int Clamp(int v, int lo, int hi)
+	{
+		return v < lo ? lo : (v > hi ? hi : v);
+	}
+
+	private static double Rad(double deg)
+	{
+		return deg * Math.PI / 180.0;
 	}
 }

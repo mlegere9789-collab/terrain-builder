@@ -15,7 +15,7 @@ public sealed class XyzOptions
 	public double MinFill { get; set; } = 0.25;
 
 
-	public string Horizontal { get; set; } = "EPSG:2154";
+	public string Horizontal { get; set; } = "";
 
 
 	public string Vertical { get; set; } = "EPSG:5720";

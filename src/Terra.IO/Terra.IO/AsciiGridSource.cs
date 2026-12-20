@@ -20,7 +20,7 @@ public sealed class AsciiGridSource : IElevationSource
 
 	public SourceProvenance Provenance { get; }
 
-	public AsciiGridSource(string path, string horizontal = "EPSG:2154", string vertical = "EPSG:5720")
+	public AsciiGridSource(string path, string horizontal = "", string vertical = "")
 	{
 		try
 		{

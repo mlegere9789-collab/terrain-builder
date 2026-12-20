@@ -25,7 +25,7 @@ public static class ReportWriter
 			.Append(" &middot; ")
 			.Append(r.StampUtc.ToString("u", CultureInfo.InvariantCulture))
 			.Append("</p>");
-		stringBuilder.Append("<p>This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. ").Append(E("IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured.")).Append("</p>");
+		stringBuilder.Append("<p>This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. ").Append(E(SourceAccuracy.Statement(attribution))).Append("</p>");
 		stringBuilder.Append("<table><tr><th>ID</th><th>Guarantee</th><th>Result</th><th>Evidence</th></tr>");
 		foreach (Guarantee guarantee in r.Guarantees)
 		{
@@ -99,7 +99,7 @@ public static class ReportWriter
 			stringBuilder.Append("</pre>");
 		}
 		stringBuilder.Append(DatumNotes.HtmlBilingual(datum));
-		stringBuilder.Append("<p>Source credit: ").Append(E(attribution)).Append(". Licence Ouverte / Etalab 2.0.</p></body></html>");
+		stringBuilder.Append("<p>Source credit: ").Append(E(string.IsNullOrWhiteSpace(attribution) ? Credit.NotRecordedText : attribution)).Append(Credit.LicenceOf(attribution).Length > 0 ? ". " + Credit.LicenceOf(attribution) + "." : ".").Append("</p></body></html>");
 		return stringBuilder.ToString();
 	}
 

@@ -441,7 +441,7 @@ public static class DerivedCommands
 		string text3 = OutPath(a, "--geojson", outDir, "spot_heights.geojson");
 		if (text3 != null)
 		{
-			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.Attribution) + ",\"license\":" + JsonSerializer.Serialize("Licence Ouverte / Etalab 2.0") + ",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}},\"features\":[");
+			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.Attribution) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.Attribution)) + ",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}},\"features\":[");
 			for (int i = 0; i < list.Count; i++)
 			{
 				SpotHeight spotHeight = list[i];
@@ -579,7 +579,7 @@ public static class DerivedCommands
 		string path = Val(a, "--file") ?? throw new TerraException(StyleMessages.E703("give --file <footprints.geojson|.shp>"));
 		using PipelineResult pipelineResult = Load(a);
 		string outDir = OutDir(a);
-		List<FootprintPolygon> list = FootprintReader.Read(path, (pipelineResult.Source.Info.Horizontal.Length > 0) ? pipelineResult.Source.Info.Horizontal : "EPSG:2154");
+		List<FootprintPolygon> list = FootprintReader.Read(path, DerivedStage.ModelCrsOf(pipelineResult));
 		List<(FootprintPolygon, FootprintReport)> list2 = new List<(FootprintPolygon, FootprintReport)>();
 		foreach (FootprintPolygon item3 in list)
 		{

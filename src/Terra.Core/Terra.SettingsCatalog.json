@@ -7,7 +7,7 @@
    "tier": "more",
    "en": {
     "label": "Model origin, east (X)",
-    "tip": "The Lambert-93 easting that becomes X = 0 in the model. Normally set by \"Where the model sits\".",
+    "tip": "The map easting (in the coordinate system of the data) that becomes X = 0 in the model. Normally set by \"Where the model sits\".",
     "keywords": [
      "origin",
      "easting",
@@ -18,7 +18,7 @@
    },
    "fr": {
     "label": "Origine du modèle, est (X)",
-    "tip": "Coordonnée est Lambert-93 qui devient X = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
+    "tip": "Coordonnée est (dans le système de coordonnées des données) qui devient X = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
     "keywords": [
      "origine",
      "est",
@@ -33,7 +33,7 @@
    "tier": "more",
    "en": {
     "label": "Model origin, north (Y)",
-    "tip": "The Lambert-93 northing that becomes Y = 0 in the model. Normally set by \"Where the model sits\".",
+    "tip": "The map northing (in the coordinate system of the data) that becomes Y = 0 in the model. Normally set by \"Where the model sits\".",
     "keywords": [
      "origin",
      "northing",
@@ -44,7 +44,7 @@
    },
    "fr": {
     "label": "Origine du modèle, nord (Y)",
-    "tip": "Coordonnée nord Lambert-93 qui devient Y = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
+    "tip": "Coordonnée nord (dans le système de coordonnées des données) qui devient Y = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
     "keywords": [
      "origine",
      "nord",
@@ -168,7 +168,7 @@
    "tier": "more",
    "en": {
     "label": "Where the model sits",
-    "tip": "Chooses the point that becomes the model origin: the south-west corner of the area, its centre, a point you pick, your own numbers, or true Lambert-93 coordinates.",
+    "tip": "Chooses the point that becomes the model origin: the south-west corner of the area, its centre, a point you pick, your own numbers, or the true map coordinates of the data.",
     "keywords": [
      "origin",
      "placement",
@@ -182,7 +182,7 @@
    },
    "fr": {
     "label": "Position du modèle",
-    "tip": "Choisit le point qui devient l'origine du modèle : coin sud-ouest de la zone, son centre, un point choisi, vos propres valeurs ou les vraies coordonnées Lambert-93.",
+    "tip": "Choisit le point qui devient l'origine du modèle : coin sud-ouest de la zone, son centre, un point choisi, vos propres valeurs ou les vraies coordonnées cartographiques des données.",
     "keywords": [
      "origine",
      "placement",
@@ -4506,7 +4506,7 @@
    "tier": "more",
    "en": {
     "label": "Draw a coordinate grid",
-    "tip": "Draws a Lambert-93 coordinate grid over the model with labels.",
+    "tip": "Draws a coordinate grid, in the coordinate system of the data, over the model with labels.",
     "keywords": [
      "grid",
      "coordinates",
@@ -4517,7 +4517,7 @@
    },
    "fr": {
     "label": "Tracer une grille de coordonnées",
-    "tip": "Trace une grille de coordonnées Lambert-93 sur le modèle, avec étiquettes.",
+    "tip": "Trace une grille de coordonnées, dans le système de coordonnées des données, sur le modèle, avec étiquettes.",
     "keywords": [
      "grille",
      "coordonnées",
@@ -5745,7 +5745,7 @@
    "tier": "more",
    "en": {
     "label": "Coordinate system for re-gridding",
-    "tip": "The coordinate system of the re-gridded raster. Empty uses Lambert-93 in France, otherwise the UTM zone.",
+    "tip": "The coordinate system of the re-gridded raster. Empty uses the UTM zone of the area (the polar grid near the poles), with the Norway and Svalbard exceptions.",
     "keywords": [
      "crs",
      "projection",
@@ -5756,7 +5756,7 @@
    },
    "fr": {
     "label": "Système de coordonnées du rééchantillonnage",
-    "tip": "Le système de coordonnées du raster rééchantillonné. Vide : Lambert-93 en France, sinon la zone UTM.",
+    "tip": "Le système de coordonnées du raster rééchantillonné. Vide : la zone UTM de la zone (la grille polaire près des pôles), avec les exceptions de la Norvège et du Svalbard.",
     "keywords": [
      "système de coordonnées",
      "projection",

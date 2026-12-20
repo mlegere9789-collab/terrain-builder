@@ -355,7 +355,7 @@ internal static class ExtrasCli
 			{
 				label = "APPROXIMATING",
 				attribution = res.Job.Verify.Attribution,
-				license = "Licence Ouverte / Etalab 2.0",
+				license = Credit.LicenceOf(res.Job.Verify.Attribution),
 				degreeU = cs.DegreeU,
 				degreeV = cs.DegreeV,
 				countU = cs.CountU,
