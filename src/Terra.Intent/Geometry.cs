@@ -276,14 +276,25 @@ public static class RotateToPeers
 				return r;
 			}
 			double lineAxis = FitLine(others, out double residual);
-			if (residual > Math.Max(0.5 * MeanSpacing(others), 0.2))
+			if (residual <= Math.Max(0.35 * MeanSpacing(others), 0.05))
 			{
-				r.Failure = RotateFailure.PeersDisagree;
-				return r;
+				r.Method = "line";
+				r.Concentration = 1.0;
+				target = lineAxis;
 			}
-			r.Method = "line";
-			r.Concentration = 1.0;
-			target = lineAxis;
+			else
+			{
+				// a curved row of posts: only when the part sits between two neighbours that make a smooth path
+				double? local = StrictLocalAxis(part, others);
+				if (!local.HasValue)
+				{
+					r.Failure = RotateFailure.PeersDisagree;
+					return r;
+				}
+				r.Method = "local";
+				r.Concentration = 0.5;
+				target = local.Value;
+			}
 		}
 		else
 		{
@@ -380,6 +391,24 @@ public static class RotateToPeers
 			residual = Math.Max(residual, Math.Abs(-dx * Math.Sin(theta) + dy * Math.Cos(theta)));
 		}
 		return PlanOrientation.Wrap180(theta * 180.0 / Math.PI);
+	}
+
+	private static double? StrictLocalAxis(PartGeometry part, IReadOnlyList<PartGeometry> others)
+	{
+		List<PartGeometry> byDist = others.OrderBy(p => Dist(part, p)).ToList();
+		PartGeometry n1 = byDist[0];
+		double v1x = n1.CenterX - part.CenterX, v1y = n1.CenterY - part.CenterY;
+		foreach (PartGeometry p in byDist.Skip(1))
+		{
+			double v2x = p.CenterX - part.CenterX, v2y = p.CenterY - part.CenterY;
+			double dot = v1x * v2x + v1y * v2y;
+			double cos = dot / (Math.Sqrt(v1x * v1x + v1y * v1y) * Math.Sqrt(v2x * v2x + v2y * v2y) + 1e-12);
+			if (cos < -0.9)
+			{
+				return PlanOrientation.Wrap180(Math.Atan2(n1.CenterY - p.CenterY, n1.CenterX - p.CenterX) * 180.0 / Math.PI);
+			}
+		}
+		return null;
 	}
 
 	/// <summary>The direction of the fence at the part: through the nearest peer on each side when there are two, else along the nearest peer.</summary>

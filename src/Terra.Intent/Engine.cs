@@ -227,7 +227,7 @@ public sealed class IntentSession
 
 	public ParseResult LastParse => _last;
 
-	public bool CanUndo => _applied.Count > 0 && _applied[_applied.Count - 1].State == PlanState.Applied;
+	public bool CanUndo => _applied.Any(p => p.State == PlanState.Applied && p.ChangesDocument);
 
 	public IntentEngine Engine => _engine;
 

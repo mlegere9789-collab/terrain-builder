@@ -162,11 +162,11 @@ public static class NumberWords
 			}
 			if (w == "hundred" || w == "cent" || w == "cents")
 			{
-				if (low != 0 || cur % 1000 >= 100)
+				long hundreds = cur % 1000;
+				if (hundreds >= 10)
 				{
 					break;
 				}
-				long hundreds = cur % 1000;
 				cur = cur - hundreds + (hundreds == 0 ? 1 : hundreds) * 100;
 				lastUsed = i;
 				any = true;

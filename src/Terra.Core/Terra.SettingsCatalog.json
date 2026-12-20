@@ -10303,6 +10303,193 @@
      "source"
     ]
    }
+  },
+  {
+   "path": "Intent.LlmEnabled",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Use the online language model",
+    "tip": "Off by default. When on, and only when the built-in grammar does not understand a request, the sentence can be sent to the service named in Intent.LlmEndpoint. It also needs your consent in the TerrainDo window and your own key.",
+    "keywords": [
+     "language model",
+     "llm",
+     "online",
+     "ai",
+     "privacy"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser le modèle de langage en ligne",
+    "tip": "Désactivé par défaut. Quand il est activé, et seulement si la grammaire intégrée ne comprend pas une demande, la phrase peut être envoyée au service indiqué dans Intent.LlmEndpoint. Il faut aussi votre consentement dans la fenêtre TerrainDo et votre propre clé.",
+    "keywords": [
+     "modèle de langage",
+     "llm",
+     "en ligne",
+     "ia",
+     "confidentialité"
+    ]
+   }
+  },
+  {
+   "path": "Intent.LlmConsentVersion",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Agreed version of the \"what is sent\" text",
+    "tip": "0 means you have not agreed. The TerrainDo window sets it when you tick \"I have read what is sent and I agree\"; a new version of the text asks again.",
+    "keywords": [
+     "consent",
+     "agree",
+     "privacy"
+    ]
+   },
+   "fr": {
+    "label": "Version acceptée du texte « ce qui est envoyé »",
+    "tip": "0 signifie que vous n'avez pas accepté. La fenêtre TerrainDo le règle quand vous cochez « J'ai lu ce qui est envoyé et je suis d'accord » ; une nouvelle version du texte redemande.",
+    "keywords": [
+     "consentement",
+     "accord",
+     "confidentialité"
+    ]
+   }
+  },
+  {
+   "path": "Intent.LlmEndpoint",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Language model address",
+    "tip": "The https address of the language model service. Only https is accepted.",
+    "keywords": [
+     "language model",
+     "address",
+     "url",
+     "endpoint"
+    ]
+   },
+   "fr": {
+    "label": "Adresse du modèle de langage",
+    "tip": "L'adresse https du service de modèle de langage. Seul https est accepté.",
+    "keywords": [
+     "modèle de langage",
+     "adresse",
+     "url"
+    ]
+   }
+  },
+  {
+   "path": "Intent.LlmModel",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Language model name",
+    "tip": "The model that is asked, as the service names it.",
+    "keywords": [
+     "language model",
+     "model name"
+    ]
+   },
+   "fr": {
+    "label": "Nom du modèle de langage",
+    "tip": "Le modèle interrogé, tel que le service le nomme.",
+    "keywords": [
+     "modèle de langage",
+     "nom du modèle"
+    ]
+   }
+  },
+  {
+   "path": "Intent.LlmKeyVariable",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Environment variable that holds your key",
+    "tip": "The name of the environment variable on this computer that holds your own key. The key itself is never stored in the settings and no key is included with Terrain Builder.",
+    "keywords": [
+     "key",
+     "api key",
+     "secret",
+     "environment"
+    ]
+   },
+   "fr": {
+    "label": "Variable d'environnement qui contient votre clé",
+    "tip": "Le nom de la variable d'environnement de cet ordinateur qui contient votre propre clé. La clé elle-même n'est jamais enregistrée dans les réglages et aucune clé n'est fournie avec Terrain Builder.",
+    "keywords": [
+     "clé",
+     "clé api",
+     "secret",
+     "environnement"
+    ]
+   }
+  },
+  {
+   "path": "Intent.LlmTimeoutSeconds",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Seconds to wait for the language model",
+    "tip": "After this many seconds the request is dropped and the built-in answer is kept.",
+    "keywords": [
+     "language model",
+     "timeout",
+     "wait"
+    ]
+   },
+   "fr": {
+    "label": "Secondes d'attente du modèle de langage",
+    "tip": "Passé ce délai, la demande est abandonnée et la réponse intégrée est conservée.",
+    "keywords": [
+     "modèle de langage",
+     "délai",
+     "attente"
+    ]
+   }
+  },
+  {
+   "path": "Intent.ShowUnderstanding",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Show how a request was understood",
+    "tip": "Shows, above the plan, how sure the natural-language commands are of what they understood.",
+    "keywords": [
+     "natural language",
+     "confidence",
+     "understanding"
+    ]
+   },
+   "fr": {
+    "label": "Montrer comment la demande a été comprise",
+    "tip": "Montre, au-dessus du plan, à quel point les commandes en langage naturel sont sûres d'avoir compris.",
+    "keywords": [
+     "langage naturel",
+     "confiance",
+     "compréhension"
+    ]
+   }
+  },
+  {
+   "path": "Intent.ExampleLanguage",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Language of the examples",
+    "tip": "auto follows Rhino's language; en or fr forces one.",
+    "keywords": [
+     "examples",
+     "language"
+    ]
+   },
+   "fr": {
+    "label": "Langue des exemples",
+    "tip": "auto suit la langue de Rhino ; en ou fr impose l'une des deux.",
+    "keywords": [
+     "exemples",
+     "langue"
+    ]
+   }
   }
  ]
 }
