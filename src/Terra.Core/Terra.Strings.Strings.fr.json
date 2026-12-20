@@ -4671,7 +4671,6 @@
  "cmd.dl.checksumno": "somme de contrôle non vérifiée",
  "cmd.dl.imgfail": "Le téléchargement des images a échoué : {0}",
  "block.exit": "Quitter",
- "cmd.opt.RawMapCoordinates": "CoordonneesBrutes",
  "cmd.TerrainOrigin.x": "X (mètres cartographiques)",
  "cmd.TerrainOrigin.y": "Y (mètres cartographiques)",
  "cmd.TerrainOrigin.z": "Z (altitude)",

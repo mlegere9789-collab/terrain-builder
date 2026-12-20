@@ -2265,7 +2265,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	public static string Summarize(Job j)
 	{
-		return $"{Loc.T("sum.sources")}: {j.Sources.Count} / {j.Images.Count} ({j.Texture.Mode})\n{Loc.T("sum.area")}: {j.Aoi?.Shape} ({j.Aoi?.XMin:F1}, {j.Aoi?.YMin:F1}) - ({j.Aoi?.XMax:F1}, {j.Aoi?.YMax:F1}){(string.IsNullOrWhiteSpace(j.Place.Crs) ? "" : " " + j.Place.Crs.Trim())}; {Loc.T("buffer")} {j.DataOps.BufferMeters:0.###}\n{Loc.T("sum.surface")}: {j.Surface.Mode}, {j.Surface.Diagonal}, e = {j.Surface.MaxError} m ({j.Tin.ErrorMode}), {j.Surface.Nodata}, {j.Surface.FaceBudget:N0}\n{Loc.T("sum.solid")}: {(j.Solid.Enabled ? j.Solid.Base.ToString() : "-")}; {Loc.T("exag")} {j.Origin.Exaggeration}\n{Loc.T("sum.style")}: {(string.IsNullOrEmpty(j.Style.CustomRampJson) ? j.Style.Ramp : "custom")}, {j.ColorMode}, {Loc.T("contour")} {j.Style.ContourInterval} m\n{Loc.T("sum.warnings")}: {(j.AcknowledgeAllWarnings ? Loc.T("sum.ack") : Loc.T("sum.mustack"))}";
+		return System.FormattableString.Invariant($"{Loc.T("sum.sources")}: {j.Sources.Count} / {j.Images.Count} ({j.Texture.Mode})\n{Loc.T("sum.area")}: {j.Aoi?.Shape} ({j.Aoi?.XMin:F1}, {j.Aoi?.YMin:F1}) - ({j.Aoi?.XMax:F1}, {j.Aoi?.YMax:F1}){(string.IsNullOrWhiteSpace(j.Place.Crs) ? "" : " " + j.Place.Crs.Trim())}; {Loc.T("buffer")} {j.DataOps.BufferMeters:0.###}\n{Loc.T("sum.surface")}: {j.Surface.Mode}, {j.Surface.Diagonal}, e = {j.Surface.MaxError} m ({j.Tin.ErrorMode}), {j.Surface.Nodata}, {j.Surface.FaceBudget:N0}\n{Loc.T("sum.solid")}: {(j.Solid.Enabled ? j.Solid.Base.ToString() : "-")}; {Loc.T("exag")} {j.Origin.Exaggeration}\n{Loc.T("sum.style")}: {(string.IsNullOrEmpty(j.Style.CustomRampJson) ? j.Style.Ramp : "custom")}, {j.ColorMode}, {Loc.T("contour")} {j.Style.ContourInterval} m\n{Loc.T("sum.warnings")}: {(j.AcknowledgeAllWarnings ? Loc.T("sum.ack") : Loc.T("sum.mustack"))}");
 	}
 
 	private void Finish(WizardAction a)
@@ -3062,21 +3062,21 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				Changed();
 			}));
 		_zoneEntries.Set(from z in _zoneList.ToList()
-			select ((string, Action))($"{z.Name}  ({z.Shape}, {WizardUi.DetailName(WizardUi.DetailOf(z.MaxError, e), Loc.French)}, e = {z.MaxError:0.###} m)", delegate
+			select ((string, Action))(System.FormattableString.Invariant($"{z.Name}  ({z.Shape}, {WizardUi.DetailName(WizardUi.DetailOf(z.MaxError, e), Loc.French)}, e = {z.MaxError:0.###} m)"), delegate
 			{
 				_zoneList.Remove(z);
 				RefreshExtras();
 				Changed();
 			}));
 		_redetailEntries.Set(from z in _redetailList.ToList()
-			select ((string, Action))($"{z.Name}  ({((z.Region != null) ? z.Region.Shape.ToString() : "")}, {WizardUi.DetailName(WizardUi.DetailOf(z.FineError, e), Loc.French)}, e = {z.FineError:0.###} m)", delegate
+			select ((string, Action))(System.FormattableString.Invariant($"{z.Name}  ({((z.Region != null) ? z.Region.Shape.ToString() : "")}, {WizardUi.DetailName(WizardUi.DetailOf(z.FineError, e), Loc.French)}, e = {z.FineError:0.###} m)"), delegate
 			{
 				_redetailList.Remove(z);
 				RefreshExtras();
 				Changed();
 			}));
 		_sectionEntries.Set(from s in _sectionList.ToList()
-			select ((string, Action))($"{s.Name}  ({s.Kind}, {PathLength(s):0.#} m)", delegate
+			select ((string, Action))(System.FormattableString.Invariant($"{s.Name}  ({s.Kind}, {PathLength(s):0.#} m)"), delegate
 			{
 				_sectionList.Remove(s);
 				RefreshExtras();
@@ -3971,7 +3971,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			if (File.Exists(f))
 			{
-				text3 = $"{(double)new FileInfo(f).Length / 1000000.0:F1} MB";
+				text3 = System.FormattableString.Invariant($"{(double)new FileInfo(f).Length / 1000000.0:F1} MB");
 			}
 			if (_fileStatus.TryGetValue(f, out FileStatus value))
 			{

@@ -5414,6 +5414,21 @@
     "Terra.Tests.Residuals.ResidualTraceabilityTests.EveryResidualRowNamesRealTests",
     "Terra.Tests.Residuals.ResidualTraceabilityTests.EveryResidualTestIsCoveredByARow"
    ]
+  },
+  {
+   "id": "FUX-21",
+   "module": "UX-RESID",
+   "feature": "The start-here guides in English and French: same headings, steps, commands, message codes, setting paths and example places; every command named exists and every command is named; the smoke test is listed in order",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.BothGuidesExistWithTheSameHeadingsStepsCommandsCodesAndTables",
+    "Terra.Tests.Ux.StartHereTests.EveryCommandNamedExistsAndEveryCommandOfThePlugInIsNamedByTheGuide",
+    "Terra.Tests.Ux.StartHereTests.EveryMessageCodeNamedIsAMessageOfTheProductAndTheTableHasTwentyFive",
+    "Terra.Tests.Ux.StartHereTests.EverySettingPathNamedExistsAndEveryLabelQuotedIsTheLabelOfTheCatalogue",
+    "Terra.Tests.Ux.StartHereTests.EveryStepIdNamedByTheGuideExistsInTheVerificationFileAndRangesRunUpwards",
+    "Terra.Tests.Ux.StartHereTests.TheDoesRhinoLoadThePlugInStepIsThereAndPointsAtTheAppControlSteps",
+    "Terra.Tests.Ux.StartHereTests.TheExamplePlacesTheGuideTypesAreUnderstoodOfflineByThePlaceParser",
+    "Terra.Tests.Ux.StartHereTests.TheTesterSectionNamesTheSmokeTestOfTheVerificationFileInItsOrder"
+   ]
   }
  ]
 }

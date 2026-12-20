@@ -265,9 +265,6 @@ public sealed class LiteralEnglishGuardTests
 		stripped = StripCalls(stripped, "CmdOpt.Pair(");
 		stripped = StripCalls(stripped, "CmdOpt.Value(");
 		stripped = StripCalls(stripped, "CmdOpt.List(");
-		stripped = StripCalls(stripped, "OptionPair.Of(");
-		stripped = StripCalls(stripped, "OptionPair.Value(");
-		stripped = StripCalls(stripped, "OptionPair.Added(");
 		stripped = StripCalls(stripped, "LocalizeStringPair(", firstArgOnly: true);
 		// OptionPair.Of("EnglishName", Loc.T("label key")): the first argument is the option's scripting name (letters and digits, checked by OptionNamesTests); the label, the second argument, is still searched for literal English
 		stripped = Regex.Replace(stripped, @"OptionPair\.Of\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,", "OptionPair.Of(NAME,");

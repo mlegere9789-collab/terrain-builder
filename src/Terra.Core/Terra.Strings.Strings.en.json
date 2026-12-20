@@ -4671,7 +4671,6 @@
  "cmd.dl.checksumno": "checksum not verified",
  "cmd.dl.imgfail": "The imagery download failed: {0}",
  "block.exit": "Exit",
- "cmd.opt.RawMapCoordinates": "RawMapCoordinates",
  "cmd.TerrainOrigin.x": "X (map metres)",
  "cmd.TerrainOrigin.y": "Y (map metres)",
  "cmd.TerrainOrigin.z": "Z (altitude)",
