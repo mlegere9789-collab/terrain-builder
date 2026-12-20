@@ -1,0 +1,283 @@
+using System;
+using Terra.Sun;
+
+namespace Terra.Render;
+
+/// <summary>Everything that decides the light of the sky and the sun, apart from where the sun is.</summary>
+public sealed class SkySettings
+{
+	/// <summary>Atmospheric turbidity, 1.7 (very clean) to 10 (hazy). The Hosek-Wilkie tables cover 1 to 10.</summary>
+	public double Turbidity { get; set; } = 2.5;
+
+	/// <summary>Reflectance of the ground that lights the sky from below, 0 to 1.</summary>
+	public double GroundAlbedo { get; set; } = 0.25;
+
+	/// <summary>0 = cloudless, 1 = completely overcast (a smooth overcast dome, no sun).</summary>
+	public double CloudCover { get; set; }
+
+	/// <summary>Earth-Sun distance in astronomical units (scales the sun a little through the year).</summary>
+	public double DistanceAu { get; set; } = 1.0;
+
+	/// <summary>Light the scene with the moon instead of the sun (a dim, bluish disc).</summary>
+	public bool Moon { get; set; }
+
+	/// <summary>When set, the sky has this constant radiance in every direction and there is no sun and no ground (the "furnace" environment used to test energy conservation).</summary>
+	public bool Uniform { get; set; }
+
+	public Col UniformRadiance { get; set; } = Col.White;
+
+	/// <summary>Switch the sun disc off (sky only).</summary>
+	public bool NoSun { get; set; }
+
+	/// <summary>Switch the sky dome off (sun only, black sky and ground).</summary>
+	public bool NoSky { get; set; }
+
+	public SkySettings Clone()
+	{
+		return (SkySettings)MemberwiseClone();
+	}
+}
+
+/// <summary>
+/// The light of a clear, hazy or overcast day for a sun direction: sky dome radiance (Hosek-Wilkie, scaled to a physical diffuse irradiance), a sun disc and a ground below the horizon.
+/// Units: radiance in W/(m2 sr) per colour channel and irradiance in W/m2, as in <see cref="LightModel"/>. The direct and diffuse strengths follow engineering clear-sky relations
+/// (Meinel direct normal irradiance with a turbidity factor, Haurwitz global irradiance); they are documented in docs/RENDER.md and are not measurements.
+/// </summary>
+public sealed class SkyModel
+{
+	public const double SunAngularRadius = 0.2666 * Rm.DegToRad;
+
+	private readonly HosekWilkie _hw;
+
+	private readonly SkySettings _s;
+
+	private readonly double _skyScale;
+
+	private readonly Col _overcastTint;
+
+	private readonly double _overcastScale;
+
+	private readonly double _cloud;
+
+	private readonly Col _ground;
+
+	/// <summary>Unit vector towards the sun (or the moon).</summary>
+	public V3 SunDirection { get; }
+
+	/// <summary>Geometric elevation of the sun's centre in degrees.</summary>
+	public double ElevationDeg { get; }
+
+	/// <summary>Irradiance of the sun on a surface facing it, per channel (zero when the sun is below the horizon or switched off).</summary>
+	public Col SunIrradiance { get; }
+
+	/// <summary>Radiance of the sun disc, per channel.</summary>
+	public Col SunRadiance { get; }
+
+	/// <summary>Diffuse irradiance of the sky on a horizontal plane, per channel.</summary>
+	public Col SkyIrradianceHorizontal { get; }
+
+	public SkySettings Settings => _s;
+
+	public bool IsUniform => _s.Uniform;
+
+	public bool HasSun => !SunIrradiance.IsBlack;
+
+	/// <summary>Cosine of the sun disc's angular radius.</summary>
+	public static double CosSunRadius => Math.Cos(SunAngularRadius);
+
+	public SkyModel(V3 sunDirection, SkySettings settings)
+	{
+		_s = (settings ?? new SkySettings()).Clone();
+		_s.Turbidity = Rm.Clamp(_s.Turbidity, 1.0, 10.0);
+		_s.GroundAlbedo = Rm.Sat(_s.GroundAlbedo);
+		_s.CloudCover = Rm.Sat(_s.CloudCover);
+		V3 d = sunDirection.Unit();
+		if (d.LengthSquared < 0.5)
+		{
+			d = new V3(0, 0, 1);
+		}
+		SunDirection = d;
+		ElevationDeg = Math.Asin(Rm.Clamp(d.Z, -1.0, 1.0)) / Rm.DegToRad;
+		_cloud = _s.CloudCover;
+		if (_s.Uniform)
+		{
+			SunIrradiance = Col.Black;
+			SunRadiance = Col.Black;
+			SkyIrradianceHorizontal = _s.UniformRadiance * Rm.Pi;
+			return;
+		}
+		double e = ElevationDeg;
+		double sinE = Math.Max(0.0, d.Z);
+		double dni = DirectNormal(e, _s.Turbidity, _s.DistanceAu);
+		double dhi = DiffuseHorizontal(e, _s.Turbidity);
+		double sunScale = Math.Pow(1.0 - _cloud, 1.5);
+		if (_s.Moon)
+		{
+			dni = 0.0016;
+			dhi = 0.00008;
+			sunScale = 1.0 - 0.8 * _cloud;
+		}
+		double sunLum = dni * sunScale;
+		if (_s.NoSun || e < -0.8333)
+		{
+			sunLum = 0.0;
+		}
+		double cct = _s.Moon ? 4100.0 : LightModel.ColorTemperatureK(Math.Max(e, 0.0));
+		LightModel.ColorTemperatureToLinearRgb(cct, out double cr, out double cg, out double cb);
+		Col tint = new Col(cr, cg, cb);
+		tint = tint / Math.Max(1e-9, tint.Luma);
+		SunIrradiance = tint * sunLum;
+		SunRadiance = SunIrradiance / (Rm.Pi * Math.Sin(SunAngularRadius) * Math.Sin(SunAngularRadius));
+		double eClear = Math.Max(e, 0.0);
+		_hw = new HosekWilkie(_s.Turbidity, _s.GroundAlbedo, eClear * Rm.DegToRad);
+		Col ed = IntegrateDiffuse(_hw, d);
+		_skyScale = dhi / Math.Max(1e-12, ed.Luma);
+		double ocE = _s.Moon ? dhi : OvercastDiffuse(e);
+		_overcastScale = ocE / (Rm.Pi * 7.0 / 9.0);
+		_overcastTint = new Col(0.96, 1.0, 1.06);
+		_overcastTint = _overcastTint / _overcastTint.Luma;
+		if (_s.NoSky)
+		{
+			SkyIrradianceHorizontal = Col.Black;
+		}
+		else
+		{
+			SkyIrradianceHorizontal = Col.Lerp(ed * _skyScale, _overcastTint * ocE, _cloud);
+		}
+		Col eh = SunIrradiance * sinE + SkyIrradianceHorizontal;
+		_ground = _s.NoSky ? Col.Black : eh * (_s.GroundAlbedo / Rm.Pi);
+	}
+
+	/// <summary>Direct normal irradiance in W/m2 for a clear sky, scaled for turbidity (2.5 is the reference of the Meinel relation).</summary>
+	public static double DirectNormal(double elevationDeg, double turbidity, double distanceAu)
+	{
+		double dni = LightModel.DirectNormalIrradiance(elevationDeg, distanceAu);
+		if (dni <= 0.0)
+		{
+			return 0.0;
+		}
+		double am = LightModel.AirMass(elevationDeg);
+		return dni * Math.Exp(-0.12 * (turbidity - 2.5) * Math.Pow(am, 0.9));
+	}
+
+	/// <summary>Diffuse irradiance on a horizontal plane in W/m2 for a clear sky (Haurwitz global minus the direct part, with a twilight floor and an exponential fall below the horizon).</summary>
+	public static double DiffuseHorizontal(double elevationDeg, double turbidity)
+	{
+		double e = elevationDeg;
+		double hazy = 1.0 + 0.25 * (turbidity - 2.5);
+		double floorAt0 = 1.7;
+		if (e <= 0.0)
+		{
+			return floorAt0 * Math.Pow(10.0, 0.35 * e) * hazy + 2e-4;
+		}
+		double sinE = Math.Sin(e * Rm.DegToRad);
+		double ghi = 1098.0 * sinE * Math.Exp(-0.057 / sinE);
+		double dniH = DirectNormal(e, 2.5, 1.0) * sinE;
+		double d = ghi - dniH;
+		double floor = floorAt0 + (10.0 - floorAt0) * Rm.Sat(e / 6.0);
+		return Math.Max(d, floor) * hazy;
+	}
+
+	/// <summary>Diffuse horizontal irradiance under a completely overcast sky in W/m2.</summary>
+	public static double OvercastDiffuse(double elevationDeg)
+	{
+		if (elevationDeg <= 0.0)
+		{
+			return 1.7 * Math.Pow(10.0, 0.35 * elevationDeg) + 2e-4;
+		}
+		return 40.0 + 180.0 * Math.Pow(Math.Sin(elevationDeg * Rm.DegToRad), 0.7);
+	}
+
+	private static Col IntegrateDiffuse(HosekWilkie hw, V3 sun)
+	{
+		const int nt = 48;
+		const int np = 96;
+		double er = 0, eg = 0, eb = 0;
+		double sinTs = Math.Sqrt(Math.Max(0.0, 1.0 - sun.Z * sun.Z));
+		double azS = Math.Atan2(sun.Y, sun.X);
+		for (int i = 0; i < nt; i++)
+		{
+			double th = (i + 0.5) / nt * (Rm.Pi / 2.0);
+			double ct = Math.Cos(th);
+			double st = Math.Sin(th);
+			double dw = st * (Rm.Pi / 2.0 / nt) * (Rm.TwoPi / np);
+			for (int j = 0; j < np; j++)
+			{
+				double ph = (j + 0.5) / np * Rm.TwoPi;
+				double cg = ct * sun.Z + st * sinTs * Math.Cos(ph - azS);
+				Col l = hw.Radiance(ct, cg);
+				er += l.R * ct * dw;
+				eg += l.G * ct * dw;
+				eb += l.B * ct * dw;
+			}
+		}
+		return new Col(er, eg, eb);
+	}
+
+	/// <summary>Sky and ground radiance in a direction, without the sun disc.</summary>
+	public Col Radiance(V3 dir)
+	{
+		if (_s.Uniform)
+		{
+			return _s.UniformRadiance;
+		}
+		if (_s.NoSky)
+		{
+			return Col.Black;
+		}
+		double z = dir.Z;
+		Col sky = Col.Black;
+		if (z > -0.05)
+		{
+			double zc = Math.Max(z, 0.0);
+			double cg = Rm.Clamp(V3.Dot(dir, SunDirection), -1.0, 1.0);
+			Col clear = _hw.Radiance(zc, cg) * _skyScale;
+			if (_cloud > 0.0)
+			{
+				double oc = (1.0 + 2.0 * zc) / 3.0;
+				Col over = _overcastTint * (oc * _overcastScale);
+				sky = Col.Lerp(clear, over, _cloud);
+			}
+			else
+			{
+				sky = clear;
+			}
+		}
+		if (z >= 0.0)
+		{
+			return sky;
+		}
+		double w = Rm.Smooth(-0.05, 0.0, z);
+		return Col.Lerp(_ground, sky, w);
+	}
+
+	/// <summary>True when the direction lies inside the sun disc.</summary>
+	public bool InSunDisc(V3 dir)
+	{
+		return HasSun && V3.Dot(dir, SunDirection) >= CosSunRadius;
+	}
+
+	/// <summary>Sky, ground and (for directions inside the disc) the sun.</summary>
+	public Col RadianceWithSun(V3 dir)
+	{
+		Col c = Radiance(dir);
+		if (InSunDisc(dir))
+		{
+			c = c + SunRadiance;
+		}
+		return c;
+	}
+
+	/// <summary>Horizontal illuminance-like total for exposure choices: sun on a horizontal plane plus sky, luminance in W/m2.</summary>
+	public double HorizontalIrradianceLuma
+	{
+		get
+		{
+			if (_s.Uniform)
+			{
+				return SkyIrradianceHorizontal.Luma;
+			}
+			return SunIrradiance.Luma * Math.Max(0.0, SunDirection.Z) + SkyIrradianceHorizontal.Luma;
+		}
+	}
+}
