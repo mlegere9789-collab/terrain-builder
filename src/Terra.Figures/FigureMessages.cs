@@ -15,7 +15,7 @@ public static class FigureMessages
 
 	public static Msg E1301(string text, string kind)
 	{
-		return new Msg("E1301", Severity.Block, "'" + text + "' is not a known " + kind + ".", text, "Use one of the names offered in the list.");
+		return new Msg("E1301", Severity.Block, "'" + text + "' is not a name that figures understand.", kind, "Use one of the names offered in the list.");
 	}
 
 	public static Msg E1302(int points)

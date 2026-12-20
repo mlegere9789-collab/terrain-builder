@@ -26,6 +26,59 @@ public sealed class Raster
 		Clear(background);
 	}
 
+	public void SetPixel(int x, int y, int rgb)
+	{
+		if (x < 0 || y < 0 || x >= Width || y >= Height)
+		{
+			return;
+		}
+		int i = (y * Width + x) * 4;
+		Pixels[i] = (byte)((rgb >> 16) & 255);
+		Pixels[i + 1] = (byte)((rgb >> 8) & 255);
+		Pixels[i + 2] = (byte)(rgb & 255);
+		Pixels[i + 3] = 255;
+	}
+
+	public void Line(int x0, int y0, int x1, int y1, int rgb)
+	{
+		int dx = Math.Abs(x1 - x0), dy = -Math.Abs(y1 - y0);
+		int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+		int err = dx + dy;
+		for (int guard = 0; guard < 100000; guard++)
+		{
+			SetPixel(x0, y0, rgb);
+			if (x0 == x1 && y0 == y1)
+			{
+				break;
+			}
+			int e2 = 2 * err;
+			if (e2 >= dy)
+			{
+				err += dy;
+				x0 += sx;
+			}
+			if (e2 <= dx)
+			{
+				err += dx;
+				y0 += sy;
+			}
+		}
+	}
+
+	public void FillCircle(int cx, int cy, int r, int rgb)
+	{
+		for (int y = -r; y <= r; y++)
+		{
+			for (int x = -r; x <= r; x++)
+			{
+				if (x * x + y * y <= r * r)
+				{
+					SetPixel(cx + x, cy + y, rgb);
+				}
+			}
+		}
+	}
+
 	public void Clear(int rgb)
 	{
 		for (int i = 0; i < Width * Height; i++)

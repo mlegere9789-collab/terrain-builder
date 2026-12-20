@@ -80,7 +80,7 @@ public static class PersonSpecs
 		FigureActivity allowed = ActivityRules.Allowed(s.Age, s.Activity);
 		if (allowed != s.Activity)
 		{
-			messages.Add(FigureMessages.W1311(ActivityRules.Label(s.Activity, false), ActivityRules.Label(allowed, false)));
+			messages.Add(FigureMessages.W1311(FigureLabels.Activity(s.Activity), FigureLabels.Activity(allowed)));
 			s.Activity = allowed;
 		}
 		if (s.HeightCm > 0)

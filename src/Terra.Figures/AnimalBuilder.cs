@@ -52,7 +52,7 @@ public static class AnimalBuilder
 		AnimalPose ok = AnimalCatalog.Allowed(s.Species, s.Pose);
 		if (ok != s.Pose)
 		{
-			messages.Add(FigureMessages.W1311(s.Pose + " (" + s.Species + ")", ok.ToString()));
+			messages.Add(FigureMessages.W1311(FigureLabels.Pose(s.Pose) + " (" + FigureLabels.Species(s.Species) + ")", FigureLabels.Pose(ok)));
 			s.Pose = ok;
 		}
 		return s;

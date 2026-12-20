@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="../Terra.Audit/Terra.Audit.csproj" />
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Figures/Terra.Figures.csproj" />
     <ProjectReference Include="../Terra.Style/Terra.Style.csproj" />
     <ProjectReference Include="../Terra.Verify/Terra.Verify.csproj" />
     <ProjectReference Include="../Terra.Pipeline/Terra.Pipeline.csproj" />

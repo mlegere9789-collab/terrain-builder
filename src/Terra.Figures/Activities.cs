@@ -97,9 +97,7 @@ public static class ActivityRules
 
 	public static string Label(FigureActivity a, bool french)
 	{
-		string key = "fig.activity." + a;
-		IReadOnlyDictionary<string, string> t = Localization.Table(french ? "fr" : "en");
-		return t.TryGetValue(key, out string v) && v.Length > 0 ? v : a.ToString();
+		return FigureLabels.Get("fig.activity." + a, a.ToString(), french);
 	}
 
 	/// <summary>Activities that hold the figure still (a balance check applies).</summary>
