@@ -358,6 +358,13 @@ public sealed class ScenePlace
 	/// <summary>True when the place was not given and a neutral place was used.</summary>
 	public bool Assumed { get; set; }
 
+	/// <summary>When the picture is lit by the moon: where the Moon stands (azimuth clockwise from north, geometric elevation) and the lit share of its disc; otherwise zero.</summary>
+	public double MoonAzimuthDeg { get; set; }
+
+	public double MoonElevationDeg { get; set; }
+
+	public double MoonIlluminatedFraction { get; set; }
+
 	/// <summary>Where the place came from: "typed" (latitude and longitude given) or "model" (found from the coordinate system of the model).</summary>
 	public string Basis { get; set; } = "typed";
 }

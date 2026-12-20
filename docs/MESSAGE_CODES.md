@@ -539,3 +539,4 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 | E1405 | block | The latitude of the site is not known (Flora; trees, lawns and their seasons) | `Seasons.StateOn` callers: `TreeGenerator`, `BlockPlanner`, `Lawn`, `Planting` |
 | I1406 | info | A tree keeps its leaves all year near the equator: the cold-winter calendar does not apply (assumption) | `BlockPlanner` |
 | I1407 | info | A tree loses its leaves in the dry months of the rainfall given for a tropical site | `BlockPlanner` |
+| W1158 | warn | The moon is {0} degrees below the horizon: it gives no light and the picture is dark. | `SunPlacing.Apply` (--moon) |

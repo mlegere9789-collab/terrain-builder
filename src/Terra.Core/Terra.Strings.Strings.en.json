@@ -4833,5 +4833,10 @@
  "msg.E1340.en": "The latitude of the site is not known.",
  "msg.E1340.fixen": "Give the latitude of the site, or name its climate class: no place is assumed.",
  "msg.E1340.text": "The latitude of the site is not known.",
- "msg.E1340.fix": "Give the latitude of the site, or name its climate class: no place is assumed."
+ "msg.E1340.fix": "Give the latitude of the site, or name its climate class: no place is assumed.",
+ "msg.W1158.en": "The moon is {0} degrees below the horizon: it gives no light and the picture is dark.",
+ "msg.W1158.fixen": "Choose a time when the moon is up (its place and phase are those of that night), or light the picture with the sun.",
+ "msg.W1158.text": "The moon is {0} degrees below the horizon: it gives no light and the picture is dark.",
+ "msg.W1158.fix": "Choose a time when the moon is up (its place and phase are those of that night), or light the picture with the sun.",
+ "render.cli.moon": "Moon: azimuth {0}, elevation {1} degrees, {2} percent of the disc lit."
 }

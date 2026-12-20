@@ -274,6 +274,11 @@ public static class RenderCommandLine
 		a.Place.TimeZone = (a.Place.TimeZone ?? "").Trim();
 	}
 
+	private static bool HasMoon(RenderScene scene)
+	{
+		return scene.Sky != null && scene.Sky.Moon && scene.Place != null;
+	}
+
 	private static void PrintPlace(RenderScene scene, TextWriter o)
 	{
 		if (scene.Place == null)
@@ -282,6 +287,10 @@ public static class RenderCommandLine
 		}
 		ScenePlace p = scene.Place;
 		o.WriteLine(T("render.cli.placeUsed", Rm.Inv(p.Latitude, "0.####"), Rm.Inv(p.Longitude, "0.####"), T("render.cli.basis." + (p.Basis == "model" ? "model" : "typed")), p.TimeZone, p.Local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)));
+		if (HasMoon(scene))
+		{
+			o.WriteLine(T("render.cli.moon", Rm.Inv(p.MoonAzimuthDeg, "0"), Rm.Inv(p.MoonElevationDeg, "0.#"), Rm.Inv(p.MoonIlluminatedFraction * 100.0, "0")));
+		}
 	}
 
 	public static int Run(string[] args, TextWriter output, TextWriter error)

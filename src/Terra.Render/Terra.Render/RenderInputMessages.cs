@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using Terra.Core;
 
@@ -30,5 +31,11 @@ public static class RenderInputMessages
 	public static Msg E1156(string need, string have, int maxWidth)
 	{
 		return new Msg("E1156", Severity.Block, "The picture needs about " + need + " of memory but only about " + have + " can be used.", "--width " + maxWidth.ToString(CultureInfo.InvariantCulture), "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.");
+	}
+
+	/// <summary>The picture is lit by the moon but the moon is below the horizon (W1158): no light reaches the scene but the faint sky glow.</summary>
+	public static Msg W1158(double elevationDegrees)
+	{
+		return new Msg("W1158", Severity.Warn, "The moon is " + Math.Abs(elevationDegrees).ToString("0.##", CultureInfo.InvariantCulture) + " degrees below the horizon: it gives no light and the picture is dark.", "", "Choose a time when the moon is up (its place and phase are those of that night), or light the picture with the sun.");
 	}
 }
