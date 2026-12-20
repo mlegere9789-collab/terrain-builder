@@ -4293,6 +4293,53 @@
    ]
   },
   {
+   "id": "FUX-12",
+   "module": "UX-GUIDE",
+   "feature": "START HERE easy guide (docs/START_HERE.md and docs/START_HERE.fr.md): English and French have the same structure; every step id, command, setting path, label and message code it names exists, every command of the plug-in is named, the Does-Rhino-load-the-plug-in step and the tester smoke test follow docs/RHINO_VERIFICATION.md",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.BothGuidesExistWithTheSameHeadingsStepsCommandsCodesAndTables",
+    "Terra.Tests.Ux.StartHereTests.EveryStepIdNamedByTheGuideExistsInTheVerificationFileAndRangesRunUpwards",
+    "Terra.Tests.Ux.StartHereTests.TheDoesRhinoLoadThePlugInStepIsThereAndPointsAtTheAppControlSteps",
+    "Terra.Tests.Ux.StartHereTests.TheTesterSectionNamesTheSmokeTestOfTheVerificationFileInItsOrder",
+    "Terra.Tests.Ux.StartHereTests.EveryCommandNamedExistsAndEveryCommandOfThePlugInIsNamedByTheGuide",
+    "Terra.Tests.Ux.StartHereTests.EverySettingPathNamedExistsAndEveryLabelQuotedIsTheLabelOfTheCatalogue",
+    "Terra.Tests.Ux.StartHereTests.EveryMessageCodeNamedIsAMessageOfTheProductAndTheTableHasTwentyFive",
+    "Terra.Tests.Ux.StartHereTests.TheSelfTestAndTheOtherWordsTheGuideQuotesAreTheOnesTheProductPrints",
+    "Terra.Tests.Ux.StartHereTests.TheExamplePlacesTheGuideTypesAreUnderstoodOfflineByThePlaceParser"
+   ]
+  },
+  {
+   "id": "FUX-13",
+   "module": "UX-GUIDE",
+   "feature": "START HERE is truthful: what is online is taken from the code (hosts, switches, defaults off), the free sources it names are registry providers with their own address, no country is claimed as a default, it says first that the Rhino layer was never run, and it shows no source names",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.TheGuideNamesTheNetworkAndHelpCommandsAndTheAboutBoxPrintsTheNetworkStatement",
+    "Terra.Tests.Ux.StartHereTests.NoCountryOrCoordinateSystemIsClaimedAsADefaultAndTheExamplesGoRoundTheWorld",
+    "Terra.Tests.Ux.StartHereTests.TheNetworkPartNamesOnlyHostsOfTheCodeAndEveryHostOfTheSwitchesAndTheDefaultsAreOff",
+    "Terra.Tests.Ux.StartHereTests.TheFreeSourcesTheTesterPartNamesAreProvidersOfTheRegistryWithTheirOwnAddress",
+    "Terra.Tests.Ux.StartHereTests.TheGuideSaysFirstAndPlainlyThatTheRhinoLayerWasNeverRunAndThatTestersAreTheFirst",
+    "Terra.Tests.Ux.StartHereTests.TheGuideShowsNoSourceFileNamesInternalTagsPlanReferencesOrUnverifiedNumbers"
+   ]
+  },
+  {
+   "id": "FUX-14",
+   "module": "UX-GUIDE",
+   "feature": "START HERE ships at the root of the offline folder, the .yak and the .rhi (package.sh, terra package build --start-here) and is the first topic of the manual that TerrainHelp opens",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.ThePackageScriptCopiesTheGuideToThePackageRootBeforeTheChecksumsAndTheYakAndRhiAreBuiltWithIt",
+    "Terra.Tests.Ux.StartHereTests.TheYakAndTheRhiCarryTheGuideAtTheirRootWhenTheCommandLineIsToldWhereItIs",
+    "Terra.Tests.Ux.StartHereTests.TheManualOpensOnStartHereAndTheHelpTopicsPointAtIt"
+   ]
+  },
+  {
+   "id": "FUX-15",
+   "module": "UX-GUIDE",
+   "feature": "TerrainSelfTest prints SELF-TEST PASSED (AUTO-TEST RÉUSSI) as its last line when every check passes, from its own string instead of the format of the first line",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.TheSelfTestAndTheOtherWordsTheGuideQuotesAreTheOnesTheProductPrints"
+   ]
+  },
+  {
    "id": "FFIXC-01",
    "module": "FIX-C",
    "feature": "AUD-2 B-1: Package says honestly whether its program files are signed (signing.json, checks P11/P12/P13) and the signing hook runs a command per Terrain Builder file only",

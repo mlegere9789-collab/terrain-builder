@@ -4719,6 +4719,7 @@
  "cmd.TerrainKnownAnswer.1": "RÉPONSES CONNUES : TOUT RÉUSSI",
  "cmd.TerrainKnownAnswer.2": "RÉPONSES CONNUES : VOIR LES LIGNES CI-DESSUS",
  "cmd.TerrainSelfTest.2": "AUTO-TEST ÉCHOUÉ : envoyez les lignes ci-dessus au support",
+ "cmd.TerrainSelfTest.3": "AUTO-TEST RÉUSSI",
  "cmd.opt.Unpin": "Desepingler",
  "cmd.opt.Pin": "Epingler",
  "cmd.opt.Item": "Element",

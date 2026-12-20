@@ -4719,6 +4719,7 @@
  "cmd.TerrainKnownAnswer.1": "KNOWN ANSWERS: ALL PASS",
  "cmd.TerrainKnownAnswer.2": "KNOWN ANSWERS: SEE THE LINES ABOVE",
  "cmd.TerrainSelfTest.2": "SELF-TEST FAILED: send the lines above to support",
+ "cmd.TerrainSelfTest.3": "SELF-TEST PASSED",
  "cmd.opt.Unpin": "Unpin",
  "cmd.opt.Pin": "Pin",
  "cmd.opt.Item": "Item",
