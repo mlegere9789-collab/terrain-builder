@@ -43,7 +43,9 @@ public static class Manual
 		["TerrainFloraEdit"] = "flora",
 		["TerrainSun"] = "sun",
 		["TerrainSunStudy"] = "sun",
-		["TerrainSunSeries"] = "sun"
+		["TerrainSunSeries"] = "sun",
+		["TerrainReport"] = "env-report",
+		["TerrainEnvCache"] = "env-cache"
 	};
 
 	public static string Markdown(string lang)

@@ -75,6 +75,17 @@ public sealed class SettingsPreset
 		case "Derived.Footprints":
 		case "Document.AoiCurveId":
 		case "DataOps.PartName":
+		case "Env.OnlineConsent":
+		case "Env.OfflineMode":
+		case "Env.PlaceMode":
+		case "Env.Latitude":
+		case "Env.Longitude":
+		case "Env.PlaceName":
+		case "Env.ElevationMode":
+		case "Env.ElevationM":
+		case "Env.TimeZone":
+		case "Env.CacheFolder":
+		case "Env.ReportFolder":
 		case "Sun.PlaceMode":
 		case "Sun.Latitude":
 		case "Sun.Longitude":
