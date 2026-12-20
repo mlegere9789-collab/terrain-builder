@@ -539,6 +539,7 @@ public class SettingsCatalogTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class FloraMessageTests
 {
 	public static IEnumerable<object[]> Codes()

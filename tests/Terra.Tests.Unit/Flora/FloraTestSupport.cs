@@ -86,3 +86,9 @@ internal static class Shapes
 		return p;
 	}
 }
+
+/// <summary>Tests that read or change the global language run alone so that none of them sees another's setting.</summary>
+[Xunit.CollectionDefinition("Localization", DisableParallelization = true)]
+public sealed class LocalizationCollection
+{
+}

@@ -493,6 +493,7 @@ public class FloraFormTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class FloraSupportTests
 {
 	[Theory]
