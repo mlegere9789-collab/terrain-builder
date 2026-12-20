@@ -14,6 +14,10 @@
     <!-- Bitmap for the embedded textures; Rhino 8 ships this assembly, so it is referenced for compiling only -->
     <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" Condition="'$(TargetFramework)' != 'net48'" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
+    <!-- Rhino 8 ships System.Drawing.Common; it is needed at build time only (Bitmap of a viewport capture) -->
+    <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
     <ProjectReference Include="../Terra.Surface/Terra.Surface.csproj" />
@@ -24,5 +28,6 @@
     <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
     <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
     <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
+    <ProjectReference Include="../Terra.Sun/Terra.Sun.csproj" />
   </ItemGroup>
 </Project>

@@ -12,6 +12,14 @@ New commands `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` (manual chapter
 - 91 tree species from every inhabited continent, grown by parametric L-systems (conifers, columnar trees, palms) and space colonisation (broadleaves) with pipe-model branch thickness; seasons, blossom, fruit and autumn colours that follow the hemisphere; four levels of detail; shared block definitions so a grove of a thousand trees stays small.
 - Lawns from any outline with holes: 14 grasses (cool and warm season), seed mixtures, mowing stripes, draped on the terrain; a yearly water, mowing and seed plan from the climate zone (FAO-56 and Hargreaves formulas).
 - Everything is editable afterwards with `TerrainFloraEdit`; only what changed is rebuilt. Works in any document unit and anywhere on Earth; English and French.
+## Sun and shadow (`TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries`)
+
+- Sun position for any place on Earth and any date from the year 1 to 6000 (NREL SPA, checked against pvlib to 1e-8 degree), sunrise, sunset, twilight, blue and golden hour, polar day and night, solstices and equinoxes named for the hemisphere.
+- World time zones and daylight saving from the bundled IANA database (no internet, same on every computer); the zone is taken from the place or named.
+- North from the Rhino Earth anchor or from the Terrain Builder model (rotation plus grid convergence), so shadows have their true direction.
+- Shadows on the ground and on terrain (outlines and a shaded patch), hours of direct sun on facades, roofs or any faces over a day, a season or a year, with colours, legend and a daily table; sun path diagram flat or as a dome, with an SVG picture; the Rhino sun moved to the studied moment (and restorable).
+- A series of pictures in natural light ("Picture 3 of 9" / "Image 3 sur 9"): the story of a day, equal steps, clock times, four seasons, twelve months; sun colour, strength and a suggested exposure for each picture, manifest and contact sheet.
+- 30 new settings `Sun.*` with English and French tips; messages 1100 to 1109.
 
 ## 1.0.0
 

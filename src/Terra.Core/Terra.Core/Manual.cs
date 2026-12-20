@@ -35,7 +35,10 @@ public static class Manual
 		["TerrainSky"] = "materials",
 		["TerrainTree"] = "flora",
 		["TerrainLawn"] = "flora",
-		["TerrainFloraEdit"] = "flora"
+		["TerrainFloraEdit"] = "flora",
+		["TerrainSun"] = "sun",
+		["TerrainSunStudy"] = "sun",
+		["TerrainSunSeries"] = "sun"
 	};
 
 	public static string Markdown(string lang)

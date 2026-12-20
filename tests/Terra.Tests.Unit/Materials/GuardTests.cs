@@ -268,7 +268,7 @@ public class DocumentationTests
 		string md = Manual.Markdown("en");
 		string[] places = { "Utrecht", "Valparaíso", "Nairobi", "Kyoto", "Bern", "Austin" };
 		string section = md.Substring(md.IndexOf("{#materials}", StringComparison.Ordinal));
-		section = section.Substring(0, section.IndexOf("## Python", StringComparison.Ordinal));
+		section = section.Substring(0, section.IndexOf("\n## ", StringComparison.Ordinal));
 		foreach (string p in places)
 		{
 			Assert.Contains(p, section);
@@ -303,10 +303,10 @@ public class DocumentationTests
 		int start = doc.IndexOf("## Materials and sky", StringComparison.Ordinal);
 		Assert.True(start >= 0);
 		string section = doc.Substring(start);
-		int next = section.IndexOf("\n## ", 5, StringComparison.Ordinal);
-		if (next > 0)
+		Match nextHeading = Regex.Match(section.Substring(5), @"\n#{1,2} ", RegexOptions.CultureInvariant);
+		if (nextHeading.Success)
 		{
-			section = section.Substring(0, next);
+			section = section.Substring(0, nextHeading.Index + 5);
 		}
 		MatchCollection steps = Regex.Matches(section, @"^(\d+)\. ", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 		Assert.True(steps.Count >= 12, "steps " + steps.Count);
