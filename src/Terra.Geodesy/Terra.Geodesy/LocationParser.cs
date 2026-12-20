@@ -159,7 +159,7 @@ public static class LocationParser
 			(double, double) tuple2 = TwoNumbers(match2.Groups[2].Value);
 			return Projected(crs, tuple2.Item1, tuple2.Item2, $"EPSG:{num} projected", notes);
 		}
-		Match match3 = Regex.Match(text, "^(?:l\\s*-?\\s*93|lambert\\s*-?\\s*93|rgf\\s*93|lambert93)\\b\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+		Match match3 = Regex.Match(text, "^(?:l\\s*-?\\s*93|lambert\\s*-?\\s*93|lambert93)\\b\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match3.Success)
 		{
 			(double, double) tuple3 = TwoNumbers(match3.Groups[1].Value);
@@ -317,42 +317,10 @@ public static class LocationParser
 		};
 	}
 
-	/// <summary>The UTM system of a point: its 6-degree zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude. The polar caps use the same formula (UPS is not used).</summary>
+	/// <summary>The grid system of a point: its WGS 84 UTM zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude, and the universal polar stereographic grid (EPSG:5041 / 5042) beyond 84 N and 80 S, where UTM is not defined (the same rule as the pipeline's UtmZones.EpsgFor).</summary>
 	public static string AutoUtmId(double lat, double lon)
 	{
-		int zone = (int)Math.Floor((lon + 180.0) / 6.0) + 1;
-		if (zone < 1)
-		{
-			zone = 1;
-		}
-		if (zone > 60)
-		{
-			zone = 60;
-		}
-		if (lat >= 56.0 && lat < 64.0 && lon >= 3.0 && lon < 12.0)
-		{
-			zone = 32;
-		}
-		else if (lat >= 72.0 && lat < 84.0)
-		{
-			if (lon >= 0.0 && lon < 9.0)
-			{
-				zone = 31;
-			}
-			else if (lon >= 9.0 && lon < 21.0)
-			{
-				zone = 33;
-			}
-			else if (lon >= 21.0 && lon < 33.0)
-			{
-				zone = 35;
-			}
-			else if (lon >= 33.0 && lon < 42.0)
-			{
-				zone = 37;
-			}
-		}
-		return "EPSG:" + ((lat >= 0.0 ? 32600 : 32700) + zone).ToString(Inv);
+		return UtmZones.EpsgFor(lat, lon);
 	}
 
 	/// <summary>The Lambert-93 metres of a point, only for a point inside the box of metropolitan France; NaN elsewhere (the system is not meaningful there).</summary>
@@ -396,7 +364,7 @@ public static class LocationParser
 			notes.Add("Datum shift accuracy about " + crsTransformer.AccuracyM.ToString("0.#", Inv) + " m.");
 		}
 		(double x2, double y2) = crs.Id == "EPSG:2154" ? (x, y) : LambertExtra(num3, num2);
-		return new LocationFix(num3, num2, x2, y2, format, $"{crs.Id} {x.ToString("0.###", Inv)}, {y.ToString("0.###", Inv)}  ->  {num3.ToString("0.000000", Inv)} N, {num2.ToString("0.000000", Inv)} E", notes)
+		return new LocationFix(num3, num2, x2, y2, format, $"{crs.Id} {x.ToString("0.###", Inv)}, {y.ToString("0.###", Inv)}  ->  {Math.Abs(num3).ToString("0.000000", Inv)} {(num3 < 0.0 ? "S" : "N")}, {Math.Abs(num2).ToString("0.000000", Inv)} {(num2 < 0.0 ? "W" : "E")}", notes)
 		{
 			Crs = crs.Id,
 			CrsX = x,

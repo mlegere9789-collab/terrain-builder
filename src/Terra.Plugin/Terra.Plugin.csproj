@@ -10,6 +10,8 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Terra.Tutorial.E-1027_MNT_300m.tif" WithCulture="false" LogicalName="Terra.Tutorial.E-1027_MNT_300m.tif" />
+    <EmbeddedResource Include="Terra.Tutorial.Synthetic_UTM35S_metres.tif" WithCulture="false" LogicalName="Terra.Tutorial.Synthetic_UTM35S_metres.tif" />
+    <EmbeddedResource Include="Terra.Tutorial.Synthetic_Albers_metres.tif" WithCulture="false" LogicalName="Terra.Tutorial.Synthetic_Albers_metres.tif" />
     <EmbeddedResource Include="Terra.Probe.copc_small.copc.laz" WithCulture="false" LogicalName="Terra.Probe.copc_small.copc.laz" />
     <EmbeddedResource Include="Terra.Panel.ico" WithCulture="false" LogicalName="Terra.Panel.ico" />
   </ItemGroup>

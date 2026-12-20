@@ -50,6 +50,16 @@ internal static class GeometryReader
 		return (c.Has("clockwise", "horaire") || c.HasPhrase("sens des aiguilles d une montre") || c.HasPhrase("sens des aiguilles") || HasRightWord(c)) && !CounterClockwise(c);
 	}
 
+	/// <summary>"to the right, counterclockwise" or "to the left, clockwise": two direction words that name opposite ways. The layer does not pick one (QC-1 N-8): it asks.</summary>
+	public static bool Contradictory(Clause c)
+	{
+		bool ccwWord = c.Has("counterclockwise", "anticlockwise", "counter-clockwise", "trigonometrique", "antihoraire") || c.HasPhrase("counter clockwise") || c.HasPhrase("anti horaire") || c.HasPhrase("anti clockwise") || c.HasPhrase("sens inverse") || c.HasPhrase("sens trigonometrique") || c.HasPhrase("contraire des aiguilles");
+		bool cwWord = (c.Has("clockwise", "horaire") && !ccwWord) || c.HasPhrase("sens des aiguilles d une montre") || c.HasPhrase("sens des aiguilles");
+		bool right = c.Has("right", "rightwards", "rightward", "droite") && !c.HasPhrase("right angle") && !c.HasPhrase("all right") && !c.HasPhrase("right now") && !c.HasPhrase("right away");
+		bool left = HasLeftWord(c);
+		return (cwWord || right) && (ccwWord || left);
+	}
+
 	public static bool CounterClockwise(Clause c)
 	{
 		return c.Has("counterclockwise", "anticlockwise", "counter-clockwise", "trigonometrique", "antihoraire") || c.HasPhrase("counter clockwise") || c.HasPhrase("anti horaire") || c.HasPhrase("anti clockwise") || c.HasPhrase("sens inverse") || c.HasPhrase("sens trigonometrique") || c.HasPhrase("contraire des aiguilles") || HasLeftWord(c);
@@ -249,6 +259,12 @@ public sealed class RotateOp : IntentOperation
 			// "-30 degrees clockwise": a sign and a direction word both give the direction
 			double mag = Math.Abs(angle);
 			return Make(0.85, call, OpHelp.Choose("angle-sign-and-word", "\"" + q.Text + " degrees\" has a minus sign and also names a direction. Which way?", "« " + q.Text + " degrés » a un signe moins et nomme aussi un sens. Dans quel sens ?",
+				("cw", OpHelp.Format(mag) + " degrees clockwise", OpHelp.Format(mag) + " degrés dans le sens horaire", "angle", TextTools.Num(-mag)), ("ccw", OpHelp.Format(mag) + " degrees counter-clockwise", OpHelp.Format(mag) + " degrés dans le sens anti-horaire", "angle", TextTools.Num(mag))));
+		}
+		if (GeometryReader.Contradictory(c))
+		{
+			double mag = Math.Abs(angle);
+			return Make(0.85, call, OpHelp.Choose("direction-words-disagree", "The direction words in your request name opposite ways. Which way do you want to turn it?", "Les mots de direction de votre demande désignent des sens opposés. Dans quel sens voulez-vous la tourner ?",
 				("cw", OpHelp.Format(mag) + " degrees clockwise", OpHelp.Format(mag) + " degrés dans le sens horaire", "angle", TextTools.Num(-mag)), ("ccw", OpHelp.Format(mag) + " degrees counter-clockwise", OpHelp.Format(mag) + " degrés dans le sens anti-horaire", "angle", TextTools.Num(mag))));
 		}
 		if (hand && GeometryReader.CameraRelative(c))

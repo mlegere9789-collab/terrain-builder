@@ -21,7 +21,7 @@ New to Terrain Builder? The easy guide is the file `START_HERE.md` (French: `STA
 3. **Customize...** goes to the three steps: **1 Data and area** (Alt+1), **2 Model** (Alt+2), **3 Build** (Alt+3). See *The wizard* below. Nothing has to be typed anywhere: the optional extras are drop-downs and buttons.
 4. A BLOCK in the check must be fixed; notes (warnings) are accepted with one question when you build, or one by one in the check list.
 
-To see the whole thing work on real data, run `TerrainTutorial`: it builds the 100 m x 100 m solid around Eileen Gray's villa E-1027 from the data shipped with the plug-in, step by step. If the shipped `tutorial` folder cannot be found (for example when only the `.rhp` was copied), the same data is taken from the copy inside the plug-in.
+To see the whole thing work, run `TerrainTutorial`: it asks which example to build (Enter takes the first) and builds a solid of about 100 m from the data shipped with the plug-in, step by step. Two examples are **synthetic** (an invented terrain with three invented buildings, no real place, in a southern-hemisphere UTM zone and on an Albers conic grid, both in metres) and work wherever you are; the third is real data, a villa on a coast (E-1027). If the shipped `tutorial` folder cannot be found (for example when only the `.rhp` was copied), the same data is taken from the copy inside the plug-in.
 
 ## The wizard {#wizard-screens}
 
@@ -71,7 +71,7 @@ Terrain Builder works for any place that has elevation or LiDAR data: nothing in
 
 A bare pair of numbers is always read as latitude and longitude; big projected numbers are never guessed to belong to a country (the wizard's *Go* box and `TerrainProbe` read a pair of metres in the coordinate system of the model, and say which one). **UTM letters:** after the zone number, `N` is the northern hemisphere; `S` is the southern hemisphere when the word UTM is written (`UTM 53S`), but it is also the name of a latitude band (32 to 40 degrees north), so without the word the plug-in checks which reading gives a possible northing and, when both do, asks you to write the word (`UTM 53 south ...`, `UTM 53 north ...`). Any other letter (`31U`, `19H`) is a latitude band and is checked against the position. The built-in list holds about 360 cities and landmarks on every continent (centre of town, good to about a kilometre). A name that is not in the list can be searched online (OpenStreetMap Nominatim) only if you tick *Online place search*; the text you typed is the only thing sent. The result says what was understood and how exact it is.
 
-**What you see.** The country, the map zone, and for each kind of data (LiDAR point clouds, elevation, buildings, images) the providers listed for the place, national ones first, then world-wide ones such as Copernicus GLO-30. A provider marked *web page* has no automatic interface: open its page, download the files of your area and add them with *Add files*. One marked *key* needs a free account or key. The list is in `src/Terra.AnyPlace/Data/providers.json` and the coverage of the test places is in `docs/ANYPLACE_COVERAGE.md`.
+**What you see.** The country, the map zone, and for each kind of data (LiDAR point clouds, elevation, buildings, images) the providers listed for the place, national ones first, then world-wide ones such as Copernicus GLO-30. A provider marked *web page* has no automatic interface: open its page, download the files of your area and add them with *Add files*. One marked *key* needs a free account or key. The list is built into the plug-in (`TerrainProviders` shows it) and the places it was tested on are listed in `ANYPLACE_COVERAGE.md`, in the `docs` folder of the package.
 
 **Find and download.** `TerrainProviders` (button *Find data...*) asks the chosen provider which tiles cover your area (*Find*), shows how many and how large, and downloads them after you confirm (*Download*). This step uses the internet and works only when *Online data* is on (off by default); the complete list of everything that can use the internet is in the Troubleshooting chapter and in `TerrainAbout`. Downloads are https only, spaced out, resumable, checked against the published checksum when there is one (a file that fails is deleted), and each file gets a `.provenance.json` beside it with its provider, credit, licence, address and SHA-256. The credit written into your reports is read from these files; it is never filled in with another country's provider. If the credit is not recorded, the reports say so and audit item A-16 warns.
 
@@ -271,6 +271,8 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainSet` | Change any setting by name |
 | `TerrainSettings` | List of every setting with a search box; presets, defaults, log, text size, language (`-TerrainSettings` shows these options directly) |
 | `TerrainTutorial` | Guided build of the E-1027 example |
+| `TerrainSettings` | Presets, defaults, log, text size |
+| `TerrainTutorial` | Guided build of an example (two synthetic ones, or the real villa) |
 | `TerrainHelp` | This manual |
 | `TerrainReleaseNotes` | What changed in this version |
 | `TerrainBreakLines` | Keep chosen curves as TIN edges |

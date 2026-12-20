@@ -65,7 +65,7 @@ public sealed class TerrainProbe : TerraCommand
 			{
 				return (Result)1;
 			}
-			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error))
+			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error, text))
 			{
 				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Terra.Core.Localization.T("cmd.TerrainProbe.unreadable") : error);
 				return (Result)3;

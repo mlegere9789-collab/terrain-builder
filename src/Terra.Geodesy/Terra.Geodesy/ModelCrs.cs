@@ -110,7 +110,7 @@ public static class ModelCrs
 
 	/// <summary>
 	/// Transformer used to GEOLOCATE a model position (sun, weather, Earth anchor, climate, probes): a position that is only needed to a
-	/// few hundred metres.  A datum with no known shift to WGS 84 (EPSG gives only a ballpark) is accepted here with a zero shift, so a
+	/// few hundred metres.  A datum with no known shift to WGS 84 (EPSG gives only a ballpark) is accepted here with the latitude and longitude kept as they are (PROJ's ballpark offset), so a
 	/// LiDAR set in such a national grid can still be placed on Earth; <see cref="GeolocationAccuracyM"/> says how good that is.
 	/// Data conversions (<see cref="Convert"/>, <see cref="Transformer"/>) stay strict.
 	/// </summary>

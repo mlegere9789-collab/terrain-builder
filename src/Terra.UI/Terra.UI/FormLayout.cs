@@ -58,7 +58,7 @@ internal static class FormLayout
 		{
 			if (!(c is TextArea))
 			{
-				if (!(c is DropDown))
+				if (!(c is DropDown) && !(c is ComboBox))
 				{
 					if (c is CheckBox)
 					{

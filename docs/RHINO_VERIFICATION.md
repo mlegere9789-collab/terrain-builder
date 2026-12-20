@@ -98,7 +98,9 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-8. The tutorial
 
-**Do and expect:** Run `TerrainTutorial`. It builds the 100 m x 100 m solid around the villa E-1027 (data shipped with the plug-in, Alpes-Maritimes, France) step by step. Expected: **82,398 faces** (the tutorial turns *Clean walls* off and says why in its step 4), the word `VERIFIED`, and the report opens in the browser. A default build of the same area (wizard or `TerrainBuild`, *Clean walls* on) gives **80,806 faces** with the same volume and the same ten guarantees. This example is only the shipped sample; every other step of this file works for any place.
+**Do and expect:** Run `TerrainTutorial`. It first lists three examples on the command line and asks which one to build (Enter takes `SyntheticMetres`; the options are `SyntheticMetres`, `SyntheticAlbers` and `Villa`, in French `SynthetiqueMetres`, `SynthetiqueAlbers` and `Villa`). Pick `Villa` first (the one with real data): it builds the 100 m x 100 m solid around the villa E-1027 (data shipped with the plug-in, Alpes-Maritimes, France) step by step. Expected: **82,398 faces** (the tutorial turns *Clean walls* off and says why in its step 4), the word `VERIFIED`, and the report opens in the browser. A default build of the same area (wizard or `TerrainBuild`, *Clean walls* on) gives **80,806 faces** with the same volume and the same ten guarantees. This example is only the shipped sample; every other step of this file works for any place.
+
+Then run `TerrainTutorial` twice more and pick `SyntheticMetres`, then `SyntheticAlbers`. Both build a solid of about 100 m from an **invented** terrain with three invented flat-roofed buildings of 5, 8 and 11 m (WGS 84 / UTM zone 35S, a transverse Mercator grid in the southern hemisphere, and GDA94 / Australian Albers, an equal-area conic grid); each step says plainly that the data is synthetic. Expected: every step prints without an error, the word `VERIFIED`, the report opens, and the three buildings stand out of the surface as steps. Send back the face counts.
 
 **Send back:** the face count and the command-line text.
 
@@ -391,6 +393,17 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 **Do and expect:** (a) On a computer that has never run `Terrain` (the offer of the tutorial is made only once), run `Terrain` and press Esc at the offer: the command ends and no wizard opens; run `Terrain` again: the offer comes back. Choose *Later* once: the wizard opens and the offer does not come back. (b) Run a build of a few minutes: the progress ("Reading the data 12 %, about 40 s left (Esc cancels)") changes in place on the command prompt line, and the command history does not fill with one line per percent. (c) In *Document Properties > Units* choose *Custom units* with 0.3048 metres per unit and run `TerrainBuild`: the model is built at the right size (a 100 m area is about 328 units across) and no "metres assumed" line appears; with a custom unit whose scale Rhino cannot give, the line "...so metres are assumed" appears. (d) Build a terrain with 600 m of relief and run `TerrainContours`: the default interval offered is 20 or 25 or similar, not 1; a value you type is kept.
 
 **Send back:** what happened for each of (a) to (d), and the command-line text of (b) and (c).
+### CO-54. Undo of a first build takes the stored snapshot out of the document
+
+**Do and expect:** In a new Rhino file, switch the setting `Extras.Snapshot.Enabled` on (`TerrainSettings`, search "snapshot") and build any small terrain once with `TerrainBuild` (a first build: no earlier build of the same job is in the file). Run `_DocumentProperties`, page "Document User Text", and note the entries that start with `Terra.Snapshot.` (and `Terra.Texture.` if you built with a photo texture). Then press Undo once. Expected: the terrain is gone **and** the `Terra.Snapshot.` / `Terra.Texture.` entries are gone from the document text (they can be megabytes); Redo brings both back. Do the same with a second build of the same area (a rebuild): one Undo returns to the first build's snapshot entries, a second Undo to none.
+
+**Send back:** the list of `Terra.` entries before the first Undo and after it.
+
+### CO-55. The coordinate-system box of the settings is a list you can search and type in
+
+**Do and expect:** Run `Terrain` (the wizard) or `TerrainSettings` and find *Coordinate system you name for the model* (`Place.Crs`; type "coordinate system" in the search box). Expected: a drop-down with a text area, not a plain text box. Type `utm zone 19s`: after a moment the list shows systems whose name has those words, `EPSG:32719  WGS 84 / UTM zone 19S` among them; pick one and the text shows the name under the box. Type `EPSG:32737` and press Tab: accepted, the name appears. Type `EPSG:99999` and apply: a red sentence says it is not a coordinate system Terra knows, and the value is not kept. Type `EPSG:6244`: the sentence says it is valid but its projection method "Colombia Urban" is not implemented yet. Empty text is accepted (the files' own system is used). In a French Rhino every sentence is French. The box and its list stay fully visible at 1366 x 768 and 150 %.
+
+**Send back:** a screenshot of the open list and of the two red sentences.
 
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 

@@ -18,10 +18,16 @@ public sealed class Bilingual
 	{
 	}
 
+	/// <summary>
+	/// <see cref="OpHelp.Format"/> writes a decimal point as this mark so that the same number is a point in the English text and a comma in the French one
+	/// (QC-1 N-9: "Augmenter de 0.1", "-1.75 m ... (0,4 à 2,4 m)" in one sentence). The constructor settles it; the mark never leaves this class.
+	/// </summary>
+	internal const char DecimalMark = '\uE000';
+
 	public Bilingual(string en, string fr)
 	{
-		En = en;
-		Fr = fr;
+		En = en == null ? "" : en.Replace(DecimalMark, '.');
+		Fr = fr == null ? "" : fr.Replace(DecimalMark, ',');
 	}
 
 	public string Get(Lang l) => l == Lang.Fr ? (string.IsNullOrEmpty(Fr) ? En : Fr) : En;

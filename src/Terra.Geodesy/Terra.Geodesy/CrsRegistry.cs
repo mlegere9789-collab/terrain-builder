@@ -24,6 +24,8 @@ public static class CrsRegistry
 
 	private static JsonElement _ops;
 
+	private static JsonElement _unsupported;
+
 	private static readonly Dictionary<string, IReadOnlyList<DatumOperation>> OpsCache = new Dictionary<string, IReadOnlyList<DatumOperation>>(StringComparer.Ordinal);
 
 	private static JsonElement _ell;
@@ -53,6 +55,7 @@ public static class CrsRegistry
 			_vert = rootElement.GetProperty("vert");
 			_comp = rootElement.GetProperty("comp");
 			_ops = rootElement.GetProperty("ops");
+			_unsupported = rootElement.TryGetProperty("unsupported", out var unsup) ? unsup : default;
 			_ell = rootElement.GetProperty("ellipsoids");
 			_ellps = rootElement.GetProperty("ellps");
 			_doc = jsonDocument;
@@ -141,9 +144,43 @@ public static class CrsRegistry
 	{
 		if (!TryGet(code, out ICrs crs))
 		{
+			if (TryGetNotImplemented(code, out string name, out string method))
+			{
+				throw new CrsException("The coordinate system '" + code + "' (" + name + ") is a valid EPSG definition, but it uses the projection method '" + method + "', which Terra has not implemented yet. Use another coordinate system for the model (for example the UTM zone of the place), or give the definition as a WKT / PROJ string that uses a supported method.");
+			}
 			throw new CrsException("Unknown coordinate system '" + code + "'. Use terra crs find <text> to search the registry, or give a WKT / PROJ definition.");
 		}
 		return crs;
+	}
+
+	/// <summary>
+	/// True when the code is a valid EPSG projected CRS whose projection method Terra does not implement (for example American Polyconic, EPSG:5880): the name and the EPSG method name are returned.
+	/// Such a code is "not implemented yet", not "unknown".
+	/// </summary>
+	public static bool TryGetNotImplemented(string code, out string name, out string method)
+	{
+		name = "";
+		method = "";
+		string key = NormalizeCode(code ?? "");
+		if (key == null)
+		{
+			return false;
+		}
+		Load();
+		if (_unsupported.ValueKind != JsonValueKind.Object || !_unsupported.TryGetProperty(key, out var e) || e.ValueKind != JsonValueKind.Array || e.GetArrayLength() < 2)
+		{
+			return false;
+		}
+		name = e[0].GetString() ?? "";
+		method = e[1].GetString() ?? "";
+		return true;
+	}
+
+	/// <summary>The EPSG codes of the projected CRS that are valid but use a projection method Terra has not implemented yet.</summary>
+	public static IReadOnlyList<string> NotImplementedCodes()
+	{
+		Load();
+		return _unsupported.ValueKind != JsonValueKind.Object ? new List<string>() : _unsupported.EnumerateObject().Select((JsonProperty x) => x.Name).ToList();
 	}
 
 	public static ICrs Get(int epsg)
@@ -257,8 +294,39 @@ public static class CrsRegistry
 		return result;
 	}
 
+	/// <summary>
+	/// The operations in the order PROJ lists them for THIS CRS ("oi" = indices into the datum's list; PROJ restricts and sorts the operations of a CRS by its own area of use).
+	/// The others follow as a second tier that only applies where no operation of the CRS's own list covers a point.  Without "oi" the datum's list is used as it is.
+	/// </summary>
+	private static (IReadOnlyList<DatumOperation>? Ops, int Primary) OrderFor(IReadOnlyList<DatumOperation>? ops, JsonElement e)
+	{
+		if (ops == null || !e.TryGetProperty("oi", out var oi) || oi.ValueKind != JsonValueKind.Array)
+		{
+			return (ops, -1);
+		}
+		List<DatumOperation> ordered = new List<DatumOperation>();
+		HashSet<int> used = new HashSet<int>();
+		foreach (JsonElement item in oi.EnumerateArray())
+		{
+			int i = item.GetInt32();
+			if (i >= 0 && i < ops.Count && used.Add(i))
+			{
+				ordered.Add(ops[i]);
+			}
+		}
+		int primary = ordered.Count;
+		for (int j = 0; j < ops.Count; j++)
+		{
+			if (!used.Contains(j))
+			{
+				ordered.Add(ops[j]);
+			}
+		}
+		return (ordered, primary);
+	}
+
 	/// <summary>The one shift that is valid at the centre of the CRS's area of use, or null when no operation covers that point.</summary>
-	private static HelmertShift? ShiftAtCentre(IReadOnlyList<DatumOperation>? ops, double[]? area)
+	private static HelmertShift? ShiftAtCentre(IReadOnlyList<DatumOperation>? ops, double[]? area, int primary = -1)
 	{
 		if (ops == null || ops.Count == 0)
 		{
@@ -269,7 +337,7 @@ public static class CrsRegistry
 			return ops.Count == 1 ? ops[0].Shift : null;
 		}
 		double[] c = DatumOperation.Centre(area);
-		DatumOperation op = DatumOperation.Select(ops, c[0], c[1]);
+		DatumOperation op = DatumOperation.Select(ops, c[0], c[1], primary);
 		return op?.Shift;
 	}
 
@@ -284,12 +352,13 @@ public static class CrsRegistry
 
 	private static GeographicCrs BuildGeographic(string key, JsonElement e)
 	{
-		IReadOnlyList<DatumOperation> ops = OperationsFor(e);
+		var (ops, primary) = OrderFor(OperationsFor(e), e);
 		double[] area = Area(e);
-		HelmertShift centre = ShiftAtCentre(ops, area);
+		HelmertShift centre = ShiftAtCentre(ops, area, primary);
 		GeodeticDatum datum = new GeodeticDatum(e.GetProperty("d").GetString(), Ell(e.GetProperty("e").GetString()), e.GetProperty("pm").GetDouble(), centre)
 		{
-			Operations = ops
+			Operations = ops,
+			PrimaryOperationCount = primary
 		};
 		List<string> list = new List<string>();
 		if (ops == null)
@@ -312,6 +381,19 @@ public static class CrsRegistry
 	private static ICrs BuildProjected(string key, JsonElement e)
 	{
 		GeographicCrs geographicCrs = (GeographicCrs)Get(e.GetProperty("g").GetString());
+		if (geographicCrs.Datum.Operations != null && e.TryGetProperty("oi", out var _))
+		{
+			// this projected CRS has its own list of datum operations (PROJ sorts them by the CRS's area of use)
+			var (pops, pprimary) = OrderFor(OperationsFor(_geog.GetProperty(e.GetProperty("g").GetString())), e);
+			GeodeticDatum d0 = geographicCrs.Datum;
+			GeodeticDatum d1 = d0 with
+			{
+				Operations = pops,
+				PrimaryOperationCount = pprimary,
+				ToWgs84 = ShiftAtCentre(pops, Area(e), pprimary)
+			};
+			geographicCrs = new GeographicCrs(geographicCrs.Id, geographicCrs.Name, d1, geographicCrs.AxisDirections, geographicCrs.AngleUnitDeg, geographicCrs.Is3D, geographicCrs.AreaOfUse, geographicCrs.Notes);
+		}
 		JsonElement property = e.GetProperty("p");
 		string @string = property.GetProperty("proj").GetString();
 		Dictionary<string, double> dictionary = new Dictionary<string, double>(StringComparer.Ordinal);

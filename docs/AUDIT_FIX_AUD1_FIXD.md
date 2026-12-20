@@ -23,12 +23,12 @@ Branch `fixd` (from master dc22388); main commit 850455a (all fixes), followed b
 
 * **Coordinates lost their sign in the language layer**: `go to -33.0472, -71.6127` asked "Where to?" and `zoom to -1.2864, 36.8172` planned the point +1.2864 (another hemisphere, confident). They are read with their signs now, also with the French decimal comma and `;`.
 * **`PlaceParser` UTM** also had no hemisphere/northing check (`UTM 37N 257000 9858000` gave latitude 89); it now uses the same rules as `LocationParser`.
-* **Ballpark**: a point that no known operation covers is moved by PROJ's "ballpark geographic offset" (coordinates unchanged) and its accuracy is `NaN`, instead of a geocentric zero shift of up to several hundred metres. A datum with a different ellipsoid but a zero shift (GSK-2011) is no longer treated as "the same" as WGS 84.
+* **Ballpark**: a point that no known operation covers is moved by PROJ's "ballpark geographic offset" (coordinates unchanged) and its accuracy is `NaN`, instead of a geocentric zero shift of up to several hundred metres. (Second audit, QC-1: this was true only for datums that have operations in other areas; the 64 datums with no operation at all still got the zero geocentric shift. They keep the coordinates now too, see `docs/QC1_FIX_H.md`.) A datum with a different ellipsoid but a zero shift (GSK-2011) is no longer treated as "the same" as WGS 84.
 * `HeightGrid`/CLI: `--height-grid-crs` registers a grid for a height system other than IGN69.
 
 ## Limits (honest)
 
-* The registry has no grid-based operation (NADCON, NTv2, OSTN15 ...): 64 datums (239 projected CRS) have none and still need `AllowBallpark` for data conversions; geolocation accepts the ballpark and says so.
+* The registry has no grid-based operation (NADCON, NTv2, OSTN15 ...): 62 datums (233 projected CRS, 64 geographic CRS) have none and still need `AllowBallpark` for data conversions; geolocation accepts the ballpark and says so; a ballpark keeps the latitude and longitude. The operations that PROJ finds only as a concatenation through ETRS89 (PD/83, RD/83, ...) were missing from the first version of this fix and are in the registry since QC-1 N-1.
 * 179 of the 1 010 operations are 7-parameter fits of concatenated operations (largest residual 0.62 m, stated in the name and added to the accuracy).
 * PROJ restricts and sorts the operations of a *projected* CRS by that CRS's own area of use; Terra selects by the point. For a point near the edge of a projected CRS the two can choose different, equally valid operations (one of the 34 scenarios, 3 m). The reference file therefore goes through the geographic CRS of the datum.
 * `ModelCrs.OutsideAreaOfUse` exists but only the wizard (finding F-08, `fixa`) calls it.

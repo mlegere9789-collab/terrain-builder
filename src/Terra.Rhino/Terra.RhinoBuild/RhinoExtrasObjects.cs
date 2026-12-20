@@ -335,6 +335,11 @@ public static class RhinoExtrasObjects
 				}
 			}
 		}
+		if (extras.Snapshot != null || res.Parts.Any((ModelPart mp) => mp.Atlas != null))
+		{
+			// the snapshot and the embedded texture are document text: an Undo of this build takes them back out (a FRESH build too, not only a rebuild; QC-1 N-6)
+			DocStateUndo.RememberPrefixed(doc, "Terrain Builder snapshot", DocTextState.JobPrefixes(jobId));
+		}
 		if (extras.Snapshot != null)
 		{
 			foreach (KeyValuePair<string, string> item4 in extras.Snapshot.UserText)

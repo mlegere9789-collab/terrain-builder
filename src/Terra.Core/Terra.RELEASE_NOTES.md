@@ -65,7 +65,7 @@ New commands `TerrainGarden` and `TerrainGardenSchedule` (manual chapter "Plants
 
 ## 1.0.0
 
-First release. All 174 feature IDs of the plan are implemented in code; the parts that need Rhino 8 (41 IDs) are compiled but have not been run inside Rhino; see docs/RHINO_VERIFICATION.md.
+First release. All 174 feature IDs of the specification are implemented in code; the parts that need Rhino 8 (41 IDs) are compiled but have not been run inside Rhino; see docs/RHINO_VERIFICATION.md.
 
 - Data: GeoTIFF/BigTIFF (all common sample types and compressions including ZSTD, LERC and JPEG; multi-band and rotated GeoTIFF), Esri ASCII, XYZ, Esri BIL/FLT and ENVI, Surfer grids, SRTM HGT, Erdas IMG; point clouds as LAS/LAZ/COPC, PLY, PCD, E57 and text; ZIP and folders, photos; IGN download assistant (optional; queries the live Geoplateforme tile index).
 - Audit: 24 checks, point-cloud class census, HTML and PDF audit sheet.

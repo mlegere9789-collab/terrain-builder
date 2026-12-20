@@ -56,9 +56,9 @@ public static class HeightModels
 	public static string MissingMessage(string verticalCrsId, string? verticalCrsName = null)
 	{
 		string label = string.IsNullOrEmpty(verticalCrsName) ? verticalCrsId : (verticalCrsName + " (" + verticalCrsId + ")");
-		return "No height model is available for " + label + ". Converting between ellipsoidal heights and this height system needs a geoid or quasi-geoid model (a height grid) that covers the place and matches this height system; "
-			+ "Terra ships only the French IGN grids (RAF20 for IGN69 EPSG:5720, RAC23 for IGN78C EPSG:5721). "
-			+ "Supply one with HeightModels.Register(HeightGrid.FromFile(path, \"" + verticalCrsId + "\")) or, on the command line, --height-grid <file> --height-grid-crs " + verticalCrsId + ". "
-			+ "Converting between units of the SAME vertical datum (metres, international feet, US survey feet) needs no grid. See docs/HEIGHT_GRIDS.md.";
+		return "No height model is available for " + label + ". Converting between ellipsoidal heights and this height system needs a geoid or quasi-geoid grid file that covers the place and belongs to this height system, and none is installed. "
+			+ "Give Terra the file: in the settings (Height, Grid) or on the command line with --height-grid <file> --height-grid-crs " + verticalCrsId + ". "
+			+ "The grids that come with Terra serve two height systems only (RAF20 for IGN69 EPSG:5720 and RAC23 for IGN78C EPSG:5721); for any other place use the geoid grid published by the national mapping agency or an international model such as EGM2008. "
+			+ "Converting between units of the SAME height system (metres, international feet, US survey feet) needs no grid.";
 	}
 }

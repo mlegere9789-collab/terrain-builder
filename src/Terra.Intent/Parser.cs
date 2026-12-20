@@ -544,6 +544,15 @@ internal static class QuantityGuard
 	{
 		foreach (Quantity q in c.Quantities)
 		{
+			if (q.Vague && c.Consumed.Contains(q.Last))
+			{
+				// "dozens of people", "des centaines d'arbres": there is no number to use
+				return OpHelp.Choose("vague-count", "\"" + q.Text + "\" is not a number. How many exactly?", "« " + q.Text + " » n'est pas un nombre. Combien exactement ?");
+			}
+			if (q.Approximate && c.Consumed.Contains(q.Last))
+			{
+				final.Call.Assumptions.Add(OpHelp.B("\"" + q.Text + "\" means about " + OpHelp.Format(q.Value) + "; exactly " + OpHelp.Format(q.Value) + " are used (say a number to change it).", "« " + q.Text + " » veut dire environ " + OpHelp.Format(q.Value) + " ; exactement " + OpHelp.Format(q.Value) + " sont utilisés (donnez un nombre pour le changer)."));
+			}
 			if (!q.Negative && !q.IsRange)
 			{
 				continue;
@@ -579,18 +588,19 @@ internal static class QuantityGuard
 				matched = true;
 				double.TryParse(kv.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double slotVal);
 				string pretty = q.Text.Length > 0 ? q.Text + (q.UnitText.Length > 0 ? " " + q.UnitText : "") : TextTools.Num(q.Value);
+				string prettyFr = OpHelp.QuantityText(q, true);
 				if (q.Negative && add)
 				{
 					// "make her -3 years older": the sign and the comparative disagree
 					double mag = Math.Abs(slotVal);
-					return OpHelp.Choose("negative-relative", "\"" + pretty + "\" has a minus sign and a comparative that disagree. Which do you mean?", "« " + pretty + " » a un signe moins et un comparatif qui se contredisent. Que voulez-vous dire ?",
+					return OpHelp.Choose("negative-relative", "\"" + pretty + "\" has a minus sign and a comparative that disagree. Which do you mean?", "« " + prettyFr + " » a un signe moins et un comparatif qui se contredisent. Que voulez-vous dire ?",
 						("up", "Increase by " + OpHelp.Format(mag), "Augmenter de " + OpHelp.Format(mag), key, TextTools.Num(mag)), ("down", "Decrease by " + OpHelp.Format(mag), "Diminuer de " + OpHelp.Format(mag), key, TextTools.Num(-mag)));
 				}
 				if (q.Negative && !add && spec.Min >= 0)
 				{
 					double mag = Math.Abs(slotVal);
 					string what = baseKey == "angle" ? "angle" : baseKey;
-					return OpHelp.Choose("negative-not-allowed", "A " + what + " cannot be negative (" + pretty + "). Did you mean " + OpHelp.Format(mag) + "?", "Une valeur de " + what + " ne peut pas être négative (" + pretty + "). Vouliez-vous dire " + OpHelp.Format(mag) + " ?",
+					return OpHelp.Choose("negative-not-allowed", "A " + what + " cannot be negative (" + pretty + "). Did you mean " + OpHelp.Format(mag) + "?", "Une valeur de " + what + " ne peut pas être négative (" + prettyFr + "). Vouliez-vous dire " + OpHelp.Format(mag) + " ?",
 						("positive", OpHelp.Format(mag), OpHelp.Format(mag), key, TextTools.Num(mag)));
 				}
 				if (q.IsRange && !add)
@@ -611,7 +621,8 @@ internal static class QuantityGuard
 			if (q.IsRange && !rangeNoted && c.Consumed.Contains(q.Last))
 			{
 				string mid = OpHelp.Format(q.Value) + (q.UnitText.Length > 0 ? " " + q.UnitText : "");
-				final.Call.Assumptions.Add(OpHelp.B("The range " + q.Text + " was read as its middle, " + mid + ".", "La fourchette " + q.Text + " a été lue comme son milieu, " + mid + "."));
+				string midFr = OpHelp.Format(q.Value) + (q.UnitText.Length > 0 ? " " + UnitTable.LocalName(q.UnitText) : "");
+				final.Call.Assumptions.Add(OpHelp.B("The range " + q.Text + " was read as its middle, " + mid + ".", "La fourchette " + q.Text.Replace('.', ',') + " a été lue comme son milieu, " + midFr + "."));
 			}
 			if (q.Negative && !matched && c.Consumed.Contains(q.Last))
 			{
@@ -619,12 +630,13 @@ internal static class QuantityGuard
 				double mag = Math.Abs(q.Value);
 				SlotSpec countSpec = final.Op.Slots.FirstOrDefault(sp => sp.Key == "count" && sp.Min >= 0);
 				string pretty = q.Text;
+				string prettyFr = q.Text.Replace('.', ',');
 				if (countSpec != null && !final.Call.Has("count"))
 				{
-					return OpHelp.Choose("negative-count", "\"" + pretty + "\" cannot be a number of things. Did you mean " + OpHelp.Format(mag) + "?", "« " + pretty + " » ne peut pas être un nombre d'éléments. Vouliez-vous dire " + OpHelp.Format(mag) + " ?",
+					return OpHelp.Choose("negative-count", "\"" + pretty + "\" cannot be a number of things. Did you mean " + OpHelp.Format(mag) + "?", "« " + prettyFr + " » ne peut pas être un nombre d'éléments. Vouliez-vous dire " + OpHelp.Format(mag) + " ?",
 						("positive", OpHelp.Format(mag), OpHelp.Format(mag), "count", TextTools.Num(mag)));
 				}
-				return OpHelp.Choose("negative-unused", "There is a minus sign in \"" + pretty + "\" but a negative number does not fit this request. Please say it again without the minus sign, or in other words.", "Il y a un signe moins dans « " + pretty + " » mais un nombre négatif ne convient pas à cette demande. Dites-le à nouveau sans le signe moins, ou autrement.");
+				return OpHelp.Choose("negative-unused", "There is a minus sign in \"" + pretty + "\" but a negative number does not fit this request. Please say it again without the minus sign, or in other words.", "Il y a un signe moins dans « " + prettyFr + " » mais un nombre négatif ne convient pas à cette demande. Dites-le à nouveau sans le signe moins, ou autrement.");
 			}
 		}
 		return null;

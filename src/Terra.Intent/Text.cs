@@ -279,8 +279,9 @@ public static class Tokenizer
 					j++;
 				}
 				string w = s.Substring(i, j - i);
-				// "1m80", "2m10": metres and centimetres written together (F-07): the word "m80" after a glued number is "m" then 80
-				if (w.Length == 3 && (w[0] == 'm' || w[0] == 'M') && char.IsDigit(w[1]) && char.IsDigit(w[2]) && list.Count > 0 && list[list.Count - 1].Kind == TokKind.Number && list[list.Count - 1].End == i && list[list.Count - 1].Num.Value < 100.0 && !list[list.Count - 1].Num.HasDecimals)
+				// "1m80", "2m10": metres and centimetres written together (F-07): the word "m80" after a glued number is "m" then 80; "1m8" and "2m1" are "m" then 8 / 1 (tenths of a metre, QC-1 N-11; only after 1 or 2, so "50m2" and "5m2" stay areas)
+				if ((w.Length == 3 && char.IsDigit(w[2]) || w.Length == 2) && (w[0] == 'm' || w[0] == 'M') && char.IsDigit(w[1]) && list.Count > 0 && list[list.Count - 1].Kind == TokKind.Number && list[list.Count - 1].End == i && list[list.Count - 1].Num.Value < 100.0 && !list[list.Count - 1].Num.HasDecimals
+					&& (w.Length == 3 || list[list.Count - 1].Num.Value >= 1.0 && list[list.Count - 1].Num.Value <= 2.0))
 				{
 					AddWord(list, s, i, i + 1, false, false);
 					Tok cm = Plain(s, i + 1, j);
