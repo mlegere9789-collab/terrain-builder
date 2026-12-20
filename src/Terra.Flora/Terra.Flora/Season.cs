@@ -113,10 +113,10 @@ public static class Seasons
 		return d;
 	}
 
-	/// <summary>Hopkins' bioclimatic law: spring comes later and autumn earlier with latitude (about 4 days per degree; capped here to +/- 25 days around 45 degrees).</summary>
+	/// <summary>Spring comes later and autumn earlier towards the poles: about 1.2 days per degree of latitude away from 45 (Hopkins' bioclimatic law gives up to 4 days per degree across a continent; the milder value fits coastal and mid-latitude phenology records), limited to -12 days towards the equator and +25 towards the poles.</summary>
 	public static double LatitudeShift(double latitude)
 	{
-		return FM.Clamp((Math.Abs(latitude) - 45.0) * 3.0, -25.0, 25.0);
+		return FM.Clamp((Math.Abs(latitude) - 45.0) * 1.2, -12.0, 25.0);
 	}
 
 	private static double WindowAmount(double d, double start, double days)
@@ -140,6 +140,12 @@ public static class Seasons
 		}
 		double ramp = Math.Max(1.0, days * 0.25);
 		return FM.Smooth(Math.Min(rel, days - rel) / ramp);
+	}
+
+	/// <summary>Flowering shifts about 0.9 days per degree of latitude away from 45 (later towards the poles); capped at 15 days.</summary>
+	public static double FlowerShift(double latitude)
+	{
+		return FM.Clamp((Math.Abs(latitude) - 45.0) * 0.9, -15.0, 15.0);
 	}
 
 	/// <summary>The state of a tree of the given species on a date at a latitude.</summary>
@@ -233,17 +239,17 @@ public static class Seasons
 		st.Phase = ph;
 		if (sp.HasFlower)
 		{
-			double fs = sp.FlowerDoy + shift * 0.5;
+			double fs = sp.FlowerDoy + FlowerShift(latitude);
 			st.Flower = WindowAmount(d, fs, sp.FlowerDays);
 		}
 		if (sp.HasFruit)
 		{
-			double fs = sp.HasFlower ? (sp.FlowerDoy + sp.FlowerDays + 60.0 + shift * 0.5) : (230.0 + shift * 0.3);
+			double fs = sp.HasFlower ? (sp.FlowerDoy + sp.FlowerDays + 90.0 + FlowerShift(latitude)) : (230.0 + shift * 0.3);
 			if (fs > 365.0)
 			{
 				fs -= 365.0;
 			}
-			st.Fruit = WindowAmount(d, fs, 90) * ((sp.Phen == Phenology.Deciduous && ph == LeafPhase.Bare) ? 0.6 : 1.0);
+			st.Fruit = WindowAmount(d, fs, 110) * ((sp.Phen == Phenology.Deciduous && ph == LeafPhase.Bare) ? 0.6 : 1.0);
 		}
 		return st;
 	}

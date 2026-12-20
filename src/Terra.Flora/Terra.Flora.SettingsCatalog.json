@@ -1,1 +1,889 @@
-{"version":1,"settings":[]}
+{
+ "version": 1,
+ "settings": [
+  {
+   "path": "Tree.Species",
+   "tier": "common",
+   "en": {
+    "label": "Tree species",
+    "tip": "Which kind of tree to plant. Type part of a common or Latin name to search, for example oak, cherry or palm. The list works for any country.",
+    "keywords": [
+     "species",
+     "kind",
+     "oak",
+     "pine",
+     "palm",
+     "cherry",
+     "type of tree"
+    ]
+   },
+   "fr": {
+    "label": "Espèce d'arbre",
+    "tip": "Le genre d'arbre à planter. Tapez une partie d'un nom courant ou latin pour chercher, par exemple chêne, cerisier ou palmier. La liste convient à tous les pays.",
+    "keywords": [
+     "espèce",
+     "chêne",
+     "pin",
+     "palmier",
+     "cerisier",
+     "type d'arbre"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Height",
+   "tier": "common",
+   "en": {
+    "label": "Tree height (m)",
+    "tip": "How tall the tree is, in metres. Young trees are small, old ones reach the top of the range shown for the species. The tree is drawn exactly this tall.",
+    "keywords": [
+     "height",
+     "tall",
+     "size",
+     "metres",
+     "grow"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de l'arbre (m)",
+    "tip": "La hauteur de l'arbre, en mètres. Les jeunes arbres sont petits, les vieux atteignent le haut de la plage de l'espèce. L'arbre est dessiné exactement à cette hauteur.",
+    "keywords": [
+     "hauteur",
+     "grand",
+     "taille",
+     "mètres",
+     "croissance"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Season",
+   "tier": "common",
+   "en": {
+    "label": "Season",
+    "tip": "Which season to show: leaves, colours, blossom and fruit. Automatic uses today's date at the place of the model, so a model in the southern hemisphere shows the right season there.",
+    "keywords": [
+     "season",
+     "spring",
+     "summer",
+     "autumn",
+     "fall",
+     "winter",
+     "leaves",
+     "blossom"
+    ]
+   },
+   "fr": {
+    "label": "Saison",
+    "tip": "La saison à montrer : feuilles, couleurs, fleurs et fruits. Automatique utilise la date du jour au lieu du modèle, donc un modèle de l'hémisphère sud montre la bonne saison là-bas.",
+    "keywords": [
+     "saison",
+     "printemps",
+     "été",
+     "automne",
+     "hiver",
+     "feuilles",
+     "floraison"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Detail",
+   "tier": "common",
+   "en": {
+    "label": "Level of detail",
+    "tip": "How detailed each tree is. High shows every branch and leaf for close-up pictures; Medium suits most models; Low and Proxy keep large groves light and fast.",
+    "keywords": [
+     "detail",
+     "quality",
+     "lod",
+     "level of detail",
+     "fast",
+     "light",
+     "triangles"
+    ]
+   },
+   "fr": {
+    "label": "Niveau de détail",
+    "tip": "Le niveau de détail de chaque arbre. Élevé montre chaque branche et feuille pour les vues rapprochées ; Moyen convient à la plupart des modèles ; Faible et Simplifié gardent les grands bosquets légers et rapides.",
+    "keywords": [
+     "détail",
+     "qualité",
+     "niveau",
+     "rapide",
+     "léger",
+     "triangles"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Count",
+   "tier": "common",
+   "en": {
+    "label": "Number of trees",
+    "tip": "How many trees to plant inside the area you draw. Trees are spread at random so that their crowns do not overlap much.",
+    "keywords": [
+     "count",
+     "number",
+     "how many",
+     "quantity",
+     "grove",
+     "forest"
+    ]
+   },
+   "fr": {
+    "label": "Nombre d'arbres",
+    "tip": "Combien d'arbres planter dans la zone dessinée. Les arbres sont répartis au hasard pour que leurs couronnes ne se chevauchent pas trop.",
+    "keywords": [
+     "nombre",
+     "combien",
+     "quantité",
+     "bosquet",
+     "forêt"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Pattern",
+   "tier": "more",
+   "en": {
+    "label": "Planting pattern",
+    "tip": "Random looks natural, Row puts trees along a line like an avenue, Grid makes an orchard.",
+    "keywords": [
+     "pattern",
+     "row",
+     "avenue",
+     "grid",
+     "orchard",
+     "random"
+    ]
+   },
+   "fr": {
+    "label": "Disposition",
+    "tip": "Aléatoire a un aspect naturel, Rangée place les arbres le long d'une ligne comme une allée, Grille fait un verger.",
+    "keywords": [
+     "disposition",
+     "rangée",
+     "allée",
+     "grille",
+     "verger",
+     "aléatoire"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Spacing",
+   "tier": "more",
+   "en": {
+    "label": "Spacing for rows and grids (m)",
+    "tip": "Distance between trees for the Row and Grid patterns.",
+    "keywords": [
+     "spacing",
+     "distance",
+     "apart",
+     "gap"
+    ]
+   },
+   "fr": {
+    "label": "Espacement des rangées et grilles (m)",
+    "tip": "Distance entre les arbres pour les dispositions Rangée et Grille.",
+    "keywords": [
+     "espacement",
+     "distance",
+     "écart"
+    ]
+   }
+  },
+  {
+   "path": "Tree.MinSpacingFactor",
+   "tier": "more",
+   "en": {
+    "label": "Crown clearance",
+    "tip": "How far apart random trees must stand: 0 lets crowns overlap completely, 1 keeps them just touching. 0.5 is a natural wood.",
+    "keywords": [
+     "clearance",
+     "overlap",
+     "crowns",
+     "spacing",
+     "density"
+    ]
+   },
+   "fr": {
+    "label": "Dégagement des couronnes",
+    "tip": "L'écart minimal entre arbres au hasard : 0 laisse les couronnes se chevaucher entièrement, 1 les garde juste au contact. 0,5 donne un bois naturel.",
+    "keywords": [
+     "dégagement",
+     "chevauchement",
+     "couronnes",
+     "densité"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Variants",
+   "tier": "more",
+   "en": {
+    "label": "Shapes per species",
+    "tip": "How many different branch shapes are made for each species and size, so a grove does not look copied. More shapes look more natural but use more memory.",
+    "keywords": [
+     "variants",
+     "shapes",
+     "variety",
+     "copies",
+     "memory"
+    ]
+   },
+   "fr": {
+    "label": "Formes par espèce",
+    "tip": "Combien de formes de branches différentes sont créées pour chaque espèce et taille, pour qu'un bosquet ne paraisse pas copié. Plus de formes est plus naturel mais utilise plus de mémoire.",
+    "keywords": [
+     "variantes",
+     "formes",
+     "variété",
+     "copies",
+     "mémoire"
+    ]
+   }
+  },
+  {
+   "path": "Tree.HeightTolerance",
+   "tier": "more",
+   "en": {
+    "label": "Size sharing tolerance (%)",
+    "tip": "Trees whose heights differ by less than this share one block in the document and are scaled slightly. Lower is more exact but makes more blocks.",
+    "keywords": [
+     "tolerance",
+     "share",
+     "blocks",
+     "scale",
+     "size",
+     "instances"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance de partage de taille (%)",
+    "tip": "Les arbres dont les hauteurs diffèrent de moins que cela partagent un même bloc dans le document et sont légèrement mis à l'échelle. Plus bas est plus exact mais crée plus de blocs.",
+    "keywords": [
+     "tolérance",
+     "partage",
+     "blocs",
+     "échelle",
+     "taille",
+     "instances"
+    ]
+   }
+  },
+  {
+   "path": "Tree.CrownScale",
+   "tier": "more",
+   "en": {
+    "label": "Crown width factor",
+    "tip": "Makes the crown wider or narrower than usual for the species: 1 is natural, 0.7 is a slim tree, 1.3 is a wide one.",
+    "keywords": [
+     "crown",
+     "width",
+     "wide",
+     "narrow",
+     "slim"
+    ]
+   },
+   "fr": {
+    "label": "Facteur de largeur de couronne",
+    "tip": "Rend la couronne plus large ou plus étroite que d'habitude pour l'espèce : 1 est naturel, 0,7 un arbre élancé, 1,3 un arbre large.",
+    "keywords": [
+     "couronne",
+     "largeur",
+     "large",
+     "étroit",
+     "élancé"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Vigour",
+   "tier": "more",
+   "en": {
+    "label": "Foliage density",
+    "tip": "How full the leaves are: 1 is a healthy tree, lower values give a thin, stressed crown.",
+    "keywords": [
+     "vigour",
+     "health",
+     "foliage",
+     "leaves",
+     "sparse",
+     "thin",
+     "density"
+    ]
+   },
+   "fr": {
+    "label": "Densité du feuillage",
+    "tip": "À quel point le feuillage est fourni : 1 est un arbre sain, des valeurs plus basses donnent une couronne clairsemée et stressée.",
+    "keywords": [
+     "vigueur",
+     "santé",
+     "feuillage",
+     "feuilles",
+     "clairsemé",
+     "densité"
+    ]
+   }
+  },
+  {
+   "path": "Tree.MaxTriangles",
+   "tier": "more",
+   "en": {
+    "label": "Triangle limit per tree",
+    "tip": "Upper limit of triangles for one tree. 0 uses the default of the chosen detail level. Leaves are thinned until the tree fits.",
+    "keywords": [
+     "triangles",
+     "limit",
+     "budget",
+     "polygons",
+     "faces"
+    ]
+   },
+   "fr": {
+    "label": "Limite de triangles par arbre",
+    "tip": "Limite maximale de triangles pour un arbre. 0 utilise la valeur par défaut du niveau de détail choisi. Les feuilles sont éclaircies jusqu'à ce que l'arbre rentre.",
+    "keywords": [
+     "triangles",
+     "limite",
+     "budget",
+     "polygones",
+     "faces"
+    ]
+   }
+  },
+  {
+   "path": "Tree.MaxInstances",
+   "tier": "more",
+   "en": {
+    "label": "Most trees at once",
+    "tip": "Safety limit on the number of trees created in one go, to protect memory.",
+    "keywords": [
+     "maximum",
+     "limit",
+     "instances",
+     "memory",
+     "safety"
+    ]
+   },
+   "fr": {
+    "label": "Maximum d'arbres à la fois",
+    "tip": "Limite de sécurité sur le nombre d'arbres créés en une fois, pour protéger la mémoire.",
+    "keywords": [
+     "maximum",
+     "limite",
+     "instances",
+     "mémoire",
+     "sécurité"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Date",
+   "tier": "more",
+   "en": {
+    "label": "Date to show (yyyy-mm-dd)",
+    "tip": "Show the trees on a particular date instead of using the season setting. Leave empty to use the season.",
+    "keywords": [
+     "date",
+     "day",
+     "calendar",
+     "time of year"
+    ]
+   },
+   "fr": {
+    "label": "Date à montrer (aaaa-mm-jj)",
+    "tip": "Montrer les arbres à une date précise au lieu d'utiliser le réglage de saison. Laissez vide pour utiliser la saison.",
+    "keywords": [
+     "date",
+     "jour",
+     "calendrier",
+     "période"
+    ]
+   }
+  },
+  {
+   "path": "Tree.Latitude",
+   "tier": "more",
+   "en": {
+    "label": "Latitude (degrees)",
+    "tip": "The latitude that decides the hemisphere and how early spring comes. Empty means: take it from the model's location.",
+    "keywords": [
+     "latitude",
+     "hemisphere",
+     "north",
+     "south",
+     "location"
+    ]
+   },
+   "fr": {
+    "label": "Latitude (degrés)",
+    "tip": "La latitude qui détermine l'hémisphère et la précocité du printemps. Vide signifie : la prendre dans la localisation du modèle.",
+    "keywords": [
+     "latitude",
+     "hémisphère",
+     "nord",
+     "sud",
+     "localisation"
+    ]
+   }
+  },
+  {
+   "path": "Tree.ClimateCheck",
+   "tier": "more",
+   "en": {
+    "label": "Warn about unsuitable climate",
+    "tip": "Warns when a species is not usually grown in the climate of the place, so you do not plant a palm in the snow by accident.",
+    "keywords": [
+     "climate",
+     "warn",
+     "suitable",
+     "hardiness",
+     "zone",
+     "check"
+    ]
+   },
+   "fr": {
+    "label": "Avertir si le climat ne convient pas",
+    "tip": "Avertit quand une espèce n'est pas cultivée habituellement sous le climat du lieu, pour ne pas planter un palmier dans la neige par erreur.",
+    "keywords": [
+     "climat",
+     "avertir",
+     "adapté",
+     "rusticité",
+     "zone",
+     "vérifier"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.Mix",
+   "tier": "common",
+   "en": {
+    "label": "Grass mixture",
+    "tip": "Which grasses the lawn is sown with and in what shares, for example: ryegrass 60, fescue 40. Empty picks a mixture that suits the climate of the place.",
+    "keywords": [
+     "grass",
+     "mix",
+     "seed",
+     "species",
+     "ryegrass",
+     "bermuda",
+     "fescue",
+     "turf"
+    ]
+   },
+   "fr": {
+    "label": "Mélange de graminées",
+    "tip": "Les graminées semées et leurs parts, par exemple : ray-grass 60, fétuque 40. Vide choisit un mélange adapté au climat du lieu.",
+    "keywords": [
+     "herbe",
+     "mélange",
+     "semence",
+     "espèce",
+     "ray-grass",
+     "bermuda",
+     "fétuque",
+     "gazon"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.MowHeight",
+   "tier": "common",
+   "en": {
+    "label": "Cutting height (mm)",
+    "tip": "How short the grass is mowed. Taller grass copes better with drought and shade; very short grass needs more care.",
+    "keywords": [
+     "mow",
+     "mowing",
+     "cut",
+     "height",
+     "short",
+     "long",
+     "blade"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de coupe (mm)",
+    "tip": "La hauteur à laquelle l'herbe est tondue. Une herbe plus haute résiste mieux à la sécheresse et à l'ombre ; une herbe très courte demande plus de soins.",
+    "keywords": [
+     "tonte",
+     "tondre",
+     "coupe",
+     "hauteur",
+     "court",
+     "long"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.Irrigation",
+   "tier": "common",
+   "en": {
+    "label": "Watering",
+    "tip": "How the lawn is watered. The plan shows how much water it needs each year and how green it stays.",
+    "keywords": [
+     "irrigation",
+     "water",
+     "sprinkler",
+     "drip",
+     "hose",
+     "sprinklers",
+     "watering"
+    ]
+   },
+   "fr": {
+    "label": "Arrosage",
+    "tip": "La façon d'arroser la pelouse. Le plan indique la quantité d'eau nécessaire par an et le verdissement obtenu.",
+    "keywords": [
+     "arrosage",
+     "eau",
+     "aspersion",
+     "goutte",
+     "tuyau",
+     "irrigation"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.IrrigationTarget",
+   "tier": "more",
+   "en": {
+    "label": "Share of the water need to supply",
+    "tip": "How much of the shortfall between rain and the grass's needs the watering makes up: 1 keeps the lawn lush, 0.5 accepts some browning in summer.",
+    "keywords": [
+     "target",
+     "share",
+     "need",
+     "deficit",
+     "lush",
+     "green"
+    ]
+   },
+   "fr": {
+    "label": "Part des besoins en eau à fournir",
+    "tip": "La part du manque entre la pluie et les besoins de l'herbe que l'arrosage comble : 1 garde la pelouse luxuriante, 0,5 accepte un peu de jaunissement l'été.",
+    "keywords": [
+     "objectif",
+     "part",
+     "besoin",
+     "déficit",
+     "luxuriant",
+     "vert"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.StripeStrength",
+   "tier": "common",
+   "en": {
+    "label": "Mowing stripes",
+    "tip": "How visible the light and dark mowing stripes are: 0 none, 1 strong, like a stadium.",
+    "keywords": [
+     "stripes",
+     "stripe",
+     "pattern",
+     "stadium",
+     "contrast"
+    ]
+   },
+   "fr": {
+    "label": "Bandes de tonte",
+    "tip": "La visibilité des bandes claires et sombres de tonte : 0 aucune, 1 forte, comme dans un stade.",
+    "keywords": [
+     "bandes",
+     "rayures",
+     "motif",
+     "stade",
+     "contraste"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.StripeAngle",
+   "tier": "more",
+   "en": {
+    "label": "Stripe direction (degrees)",
+    "tip": "The direction of the stripes, measured from the east axis of the model.",
+    "keywords": [
+     "stripe",
+     "angle",
+     "direction",
+     "rotate"
+    ]
+   },
+   "fr": {
+    "label": "Direction des bandes (degrés)",
+    "tip": "La direction des bandes, mesurée depuis l'axe est du modèle.",
+    "keywords": [
+     "bande",
+     "angle",
+     "direction",
+     "pivoter"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.StripeWidth",
+   "tier": "more",
+   "en": {
+    "label": "Stripe width (m)",
+    "tip": "The width of one stripe in metres. The mesh is made fine enough to show it.",
+    "keywords": [
+     "stripe",
+     "width",
+     "band",
+     "wide"
+    ]
+   },
+   "fr": {
+    "label": "Largeur des bandes (m)",
+    "tip": "La largeur d'une bande en mètres. Le maillage est assez fin pour la montrer.",
+    "keywords": [
+     "bande",
+     "largeur",
+     "large"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.Detail",
+   "tier": "common",
+   "en": {
+    "label": "Lawn detail",
+    "tip": "How finely the lawn surface follows the terrain: Coarse is light, Fine follows small bumps.",
+    "keywords": [
+     "detail",
+     "fine",
+     "coarse",
+     "mesh",
+     "bumps"
+    ]
+   },
+   "fr": {
+    "label": "Détail de la pelouse",
+    "tip": "La finesse avec laquelle la surface de la pelouse suit le terrain : Grossier est léger, Fin suit les petites bosses.",
+    "keywords": [
+     "détail",
+     "fin",
+     "grossier",
+     "maillage",
+     "bosses"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.MaxEdge",
+   "tier": "more",
+   "en": {
+    "label": "Longest mesh edge (m)",
+    "tip": "Exact longest edge of the lawn mesh. 1 uses the Lawn detail setting; any other value overrides it.",
+    "keywords": [
+     "edge",
+     "mesh",
+     "resolution",
+     "size",
+     "length"
+    ]
+   },
+   "fr": {
+    "label": "Arête la plus longue (m)",
+    "tip": "La plus longue arête exacte du maillage de la pelouse. 1 utilise le réglage Détail de la pelouse ; toute autre valeur le remplace.",
+    "keywords": [
+     "arête",
+     "maillage",
+     "résolution",
+     "taille",
+     "longueur"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.MaxTriangles",
+   "tier": "more",
+   "en": {
+    "label": "Triangle limit for a lawn",
+    "tip": "Upper limit of triangles for one lawn. A lawn that would need more is made with longer edges and a warning is shown.",
+    "keywords": [
+     "triangles",
+     "limit",
+     "budget",
+     "polygons",
+     "faces"
+    ]
+   },
+   "fr": {
+    "label": "Limite de triangles pour une pelouse",
+    "tip": "Limite maximale de triangles pour une pelouse. Une pelouse qui en demanderait plus est faite avec des arêtes plus longues et un avertissement s'affiche.",
+    "keywords": [
+     "triangles",
+     "limite",
+     "budget",
+     "polygones",
+     "faces"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.Lift",
+   "tier": "more",
+   "en": {
+    "label": "Lift above the ground (m)",
+    "tip": "How far the lawn floats above the terrain so the two surfaces do not flicker together.",
+    "keywords": [
+     "lift",
+     "offset",
+     "above",
+     "z-fighting",
+     "float"
+    ]
+   },
+   "fr": {
+    "label": "Surélévation au-dessus du sol (m)",
+    "tip": "De combien la pelouse flotte au-dessus du terrain pour que les deux surfaces ne scintillent pas ensemble.",
+    "keywords": [
+     "surélévation",
+     "décalage",
+     "au-dessus",
+     "scintillement",
+     "flotter"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.Blades",
+   "tier": "more",
+   "en": {
+    "label": "Individual grass tufts",
+    "tip": "Adds many small tufts of grass blades for close-up pictures. Uses much more memory; keep it off for large lawns.",
+    "keywords": [
+     "blades",
+     "tufts",
+     "grass blades",
+     "close-up",
+     "detail",
+     "instances"
+    ]
+   },
+   "fr": {
+    "label": "Touffes d'herbe individuelles",
+    "tip": "Ajoute de nombreuses petites touffes de brins d'herbe pour les vues rapprochées. Utilise beaucoup plus de mémoire ; laissez désactivé pour les grandes pelouses.",
+    "keywords": [
+     "brins",
+     "touffes",
+     "brins d'herbe",
+     "gros plan",
+     "détail",
+     "instances"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.BladesDensity",
+   "tier": "more",
+   "en": {
+    "label": "Tufts per square metre",
+    "tip": "How many tufts per square metre when individual tufts are on.",
+    "keywords": [
+     "tufts",
+     "density",
+     "per square metre",
+     "blades"
+    ]
+   },
+   "fr": {
+    "label": "Touffes par mètre carré",
+    "tip": "Combien de touffes par mètre carré quand les touffes individuelles sont activées.",
+    "keywords": [
+     "touffes",
+     "densité",
+     "par mètre carré",
+     "brins"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.MaxBlades",
+   "tier": "more",
+   "en": {
+    "label": "Most tufts at once",
+    "tip": "Safety limit on the number of tufts, to protect memory.",
+    "keywords": [
+     "maximum",
+     "limit",
+     "tufts",
+     "memory",
+     "safety"
+    ]
+   },
+   "fr": {
+    "label": "Maximum de touffes",
+    "tip": "Limite de sécurité sur le nombre de touffes, pour protéger la mémoire.",
+    "keywords": [
+     "maximum",
+     "limite",
+     "touffes",
+     "mémoire",
+     "sécurité"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.SteepDegrees",
+   "tier": "more",
+   "en": {
+    "label": "Steep slope warning (degrees)",
+    "tip": "Warns when a large part of the lawn is steeper than this, because mowing becomes unsafe.",
+    "keywords": [
+     "steep",
+     "slope",
+     "warning",
+     "safety",
+     "gradient"
+    ]
+   },
+   "fr": {
+    "label": "Alerte de pente raide (degrés)",
+    "tip": "Avertit quand une grande partie de la pelouse est plus raide que cela, car la tonte devient dangereuse.",
+    "keywords": [
+     "raide",
+     "pente",
+     "alerte",
+     "sécurité",
+     "gradient"
+    ]
+   }
+  },
+  {
+   "path": "Lawn.ClimateZone",
+   "tier": "more",
+   "en": {
+    "label": "Climate zone",
+    "tip": "The climate zone code of the place (for example Cfb, Aw, BSk) used for grass choice and watering plans. Empty means: guess from the latitude.",
+    "keywords": [
+     "climate",
+     "zone",
+     "koppen",
+     "weather",
+     "rainfall",
+     "temperature"
+    ]
+   },
+   "fr": {
+    "label": "Zone climatique",
+    "tip": "Le code de zone climatique du lieu (par exemple Cfb, Aw, BSk) utilisé pour le choix des graminées et les plans d'arrosage. Vide signifie : le déduire de la latitude.",
+    "keywords": [
+     "climat",
+     "zone",
+     "koppen",
+     "météo",
+     "pluie",
+     "température"
+    ]
+   }
+  }
+ ]
+}

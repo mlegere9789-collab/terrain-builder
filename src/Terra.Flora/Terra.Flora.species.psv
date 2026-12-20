@@ -23,7 +23,7 @@ salix-babylonica|Salix babylonica|Weeping willow|Saule pleureur|Weeping|Broad|De
 salix-alba|Salix alba|White willow|Saule blanc|Round|Broad|Deciduous|Colonisation|15|20|30|0.75|0.25|0.030|0.10|B0CC78|7DA05E|C9C06A|6E655A|-|0|0|-|Cfb,Dfb,Cfa,Csa|55|0.12|60|Europe
 liquidambar-styraciflua|Liquidambar styraciflua|Sweetgum|Copalme d'Amérique|Conical|Broad|Deciduous|Colonisation|18|25|40|0.50|0.35|0.025|0.12|A0C65C|4E8A36|C2283C|6F6258|-|0|0|-|Cfa,Cfb,Csa,Csb|50|0.04|70|North America
 ginkgo-biloba|Ginkgo biloba|Ginkgo|Ginkgo|Oval|Broad|Deciduous|Colonisation|15|22|35|0.45|0.35|0.025|0.08|B6D66C|6FA648|F2C61E|8A7E70|-|0|0|-|Cfa,Cfb,Dfa,Dfb|40|0.02|120|Asia
-prunus-serrulata|Prunus serrulata|Japanese cherry|Cerisier du Japon|Spreading|Broad|Deciduous|Colonisation|5|9|14|1.20|0.20|0.040|0.09|B6D66C|5C8E3C|D8782A|7A5A50|F6C6D4|85|14|-|Cfa,Cfb,Dfa,Dfb|55|0.15|40|Asia
+prunus-serrulata|Prunus serrulata|Japanese cherry|Cerisier du Japon|Spreading|Broad|Deciduous|Colonisation|5|9|14|1.20|0.20|0.040|0.09|B6D66C|5C8E3C|D8782A|7A5A50|F6C6D4|97|14|-|Cfa,Cfb,Dfa,Dfb|55|0.15|40|Asia
 prunus-avium|Prunus avium|Wild cherry|Merisier|Oval|Broad|Deciduous|Colonisation|12|18|25|0.60|0.35|0.026|0.11|A4C85E|558E3A|D2562A|7A5446|F7F2EE|100|14|8A1C2B|Cfb,Dfb,Csb|50|0.05|60|Europe
 malus-domestica|Malus domestica|Apple tree|Pommier|Round|Broad|Deciduous|Colonisation|4|7|12|1.10|0.25|0.045|0.07|A6C95E|5E923E|C8B03E|6A5A4C|F4D8DC|110|14|C23B2A|Cfb,Dfb,Cfa,Csb|55|0.08|30|Asia
 robinia-pseudoacacia|Robinia pseudoacacia|Black locust|Robinier faux-acacia|Irregular|Compound|Deciduous|Colonisation|12|20|30|0.55|0.40|0.028|0.25|A8CC6A|5E9442|D2C25A|5E5248|F5F2E6|140|14|-|Cfa,Cfb,Dfb,Csa|50|0.06|50|North America

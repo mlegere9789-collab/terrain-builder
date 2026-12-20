@@ -45,20 +45,27 @@ public static class TreeMeshBuilder
 		double leafKeep = 1.0;
 		double twigCut = 0.0;
 		FMesh m = null;
-		for (int attempt = 0; attempt < 12; attempt++)
+		int budget = rq.MaxTriangles;
+		for (int attempt = 0; attempt < 16; attempt++)
 		{
 			m = BuildOnce(rq, leafKeep, twigCut);
-			if (m.TriangleCount <= rq.MaxTriangles)
+			int tris = m.TriangleCount;
+			if (tris <= budget)
 			{
 				return m;
 			}
-			if (leafKeep > 0.06)
+			int bark = m.CountSlot(Slot.Bark);
+			int other = Math.Max(1, tris - bark);
+			if (bark > 0.5 * budget)
 			{
-				leafKeep *= 0.6;
+				// too much wood: drop the thinnest twigs first
+				twigCut = (twigCut <= 0.0) ? 0.03 : Math.Min(0.9, twigCut * 1.6);
 			}
 			else
 			{
-				twigCut = Math.Min(0.9, twigCut + 0.06 + twigCut * 0.5);
+				// the wood fits: thin the leaves in proportion to what is left of the budget
+				double room = Math.Max(0.0, budget - bark);
+				leafKeep *= Math.Max(0.1, Math.Min(0.9, 0.93 * room / other));
 			}
 		}
 		return m;
@@ -91,7 +98,7 @@ public static class TreeMeshBuilder
 		FMesh mesh = new FMesh();
 		double trunkR = Math.Max(sk.Nodes[0].R, 1e-6);
 		// 1) wood
-		double cutFrac = (lod == TreeLod.High) ? 0.0 : ((lod == TreeLod.Medium) ? 0.045 : 0.13);
+		double cutFrac = (lod == TreeLod.High) ? 0.0 : ((lod == TreeLod.Medium) ? 0.045 : 0.2);
 		cutFrac = Math.Max(cutFrac, twigCut * 0.5);
 		bool woodOnlyTrunk = lod == TreeLod.Proxy;
 		for (int i = 1; i < sk.Nodes.Count; i++)
@@ -209,7 +216,7 @@ public static class TreeMeshBuilder
 			cw *= 1.8;
 			ch *= 1.8;
 		}
-		double keep = FM.Clamp01(st.Density) * leafKeep * (medium ? 0.55 : 1.0);
+		double keep = FM.Clamp01(st.Density) * leafKeep * (medium ? 0.85 : 1.0);
 		int ixFoliage = 0;
 		foreach (FoliagePoint fp in sk.Foliage)
 		{
@@ -291,7 +298,7 @@ public static class TreeMeshBuilder
 	{
 		TreeSkeleton sk = rq.Skeleton;
 		LeafState st = rq.State;
-		double cell = (rq.Species.Leaf == LeafKind.Frond) ? Math.Max(rq.CrownWidth / 2.2, 0.5) : Math.Max(rq.CrownWidth / 5.5, rq.Height / 14.0);
+		double cell = (rq.Species.Leaf == LeafKind.Frond) ? Math.Max(rq.CrownWidth / 2.2, 0.5) : Math.Max(rq.CrownWidth / 4.2, rq.Height / 10.0);
 		Dictionary<long, List<FoliagePoint>> cells = new Dictionary<long, List<FoliagePoint>>();
 		foreach (FoliagePoint fp in sk.Foliage)
 		{
@@ -335,7 +342,7 @@ public static class TreeMeshBuilder
 			double rx = Math.Max(cell * 0.32, ext * 1.15) * grow;
 			double rz = Math.Max(cell * 0.28, extZ * 1.15) * grow * (frond ? 0.35 : 1.0);
 			int before = mesh.VertexCount;
-			mesh.AddEllipsoid(c, new Vec3(rx, rx, rz), 4, 7, rq.Species.Leaf == LeafKind.Needle || rq.Species.Leaf == LeafKind.Scale ? Slot.Needle : Slot.Leaf);
+			mesh.AddEllipsoid(c, new Vec3(rx, rx, rz), 3, 6, rq.Species.Leaf == LeafKind.Needle || rq.Species.Leaf == LeafKind.Scale ? Slot.Needle : Slot.Leaf);
 			int col = PackColour(vc, 0.85 + 0.2 * Hash01(rq.Seed, (int)(k & 0xFFFF)));
 			for (int v = before; v < mesh.VertexCount; v++)
 			{

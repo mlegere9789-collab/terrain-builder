@@ -144,6 +144,7 @@ public static class TreeGenerator
 		{
 			sk.FitCrownWidth(sp.CrownRatio * Href * crownScale);
 		}
+		sk.ScaleAll(Href / Math.Max(sk.MaxZ, 1e-9));
 		double dbh = sp.DbhRatio * Href;
 		sk.ComputeRadii(PipeExponent, dbh, Math.Min(1.3, 0.3 * Href));
 		lock (Gate)
@@ -207,7 +208,7 @@ public static class TreeGenerator
 		res.State = used;
 		res.Height = spec.Height;
 		res.CrownWidth = Math.Max(b.SizeX, b.SizeY);
-		res.Dbh = sp.DbhRatio * sp.HeightTypical * scale * f;
+		res.Dbh = 2.0 * sk.TrunkRadiusAt(Math.Min(1.3, 0.3 * spec.Height) / f) * f;
 		res.Branches = sk.SegmentCount;
 		res.Tips = sk.TipCount;
 		res.FoliagePoints = sk.Foliage.Count;

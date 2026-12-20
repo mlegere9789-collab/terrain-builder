@@ -104,6 +104,25 @@ public sealed class TreeSkeleton
 		}
 	}
 
+	/// <summary>Trunk radius at a height z, interpolated along the trunk path.</summary>
+	public double TrunkRadiusAt(double z)
+	{
+		List<int> trunk = TrunkPath();
+		double r = Nodes[trunk[0]].R;
+		for (int k = 1; k < trunk.Count; k++)
+		{
+			SkelNode a = Nodes[trunk[k - 1]];
+			SkelNode b = Nodes[trunk[k]];
+			if (b.P.Z >= z)
+			{
+				double t = (b.P.Z - a.P.Z) < 1e-12 ? 0 : (z - a.P.Z) / (b.P.Z - a.P.Z);
+				return FM.Lerp(a.R, b.R, FM.Clamp01(t));
+			}
+			r = b.R;
+		}
+		return r;
+	}
+
 	/// <summary>Indices of the trunk path from node 0 to the highest node.</summary>
 	public List<int> TrunkPath()
 	{
