@@ -1,0 +1,459 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using Terra.Core;
+
+namespace Terra.Render;
+
+/// <summary>
+/// The `terra render` command line: image, animate, export and modes. Kept in the library (like `terra materials`) so that it is tested; the CLI project only forwards its arguments.
+/// The scene is the built-in demo or a city file; the place and the moment are typed (any latitude, any longitude, any time zone).
+/// </summary>
+public static class RenderCommandLine
+{
+	public const string UsageKey = "render.cli.usage";
+
+	private sealed class Args
+	{
+		public string Command = "";
+		public SourceKind Source = SourceKind.Demo;
+		public string CityFile = "";
+		public PlaceRequest Place = new PlaceRequest { Latitude = 46.95, Longitude = 7.45, ElevationM = 540.0, TimeZone = "Europe/Zurich", Local = new DateTime(2026, 6, 21, 15, 0, 0) };
+		public QualityPreset Quality = QualityPreset.Good;
+		public int Width = 1280;
+		public int Height;
+		public double Aspect = 16.0 / 9.0;
+		public ViewKind View = ViewKind.Aerial;
+		public double Azimuth = 215.0;
+		public int Seed = 1;
+		public int Threads;
+		public double Exposure;
+		public bool Snow = true;
+		public string Out = "";
+		public string Hdr = "";
+		public string Format = "gltf";
+		public bool Lod;
+		public int Frames = 24;
+		public double Fps = 24.0;
+		public AnimationKind Kind = AnimationKind.Turntable;
+		public bool French;
+		public bool Samples;
+		public string Glb = "";
+	}
+
+	private static string T(string key, params object[] a)
+	{
+		string s = Localization.T(key);
+		for (int i = 0; i < a.Length; i++)
+		{
+			s = s.Replace("{" + i.ToString(CultureInfo.InvariantCulture) + "}", Convert.ToString(a[i], CultureInfo.InvariantCulture));
+		}
+		return s;
+	}
+
+	private static double D(string s, string name)
+	{
+		double v;
+		if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v) || !Rm.Finite(v))
+		{
+			throw new ArgumentException(T("render.cli.notNumber", name, s));
+		}
+		return v;
+	}
+
+	private static int I(string s, string name)
+	{
+		int v;
+		if (!int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out v))
+		{
+			throw new ArgumentException(T("render.cli.notNumber", name, s));
+		}
+		return v;
+	}
+
+	private static T Enum2<T>(string s, string what) where T : struct
+	{
+		T v;
+		if (!Enum.TryParse(s, true, out v) || !Enum.IsDefined(typeof(T), v))
+		{
+			throw new TerraException(RenderMessages.E1082(s, what, string.Join(", ", Enum.GetNames(typeof(T)).Select(x => x.ToLowerInvariant()))));
+		}
+		return v;
+	}
+
+	private static Args Parse(string[] a)
+	{
+		Args r = new Args();
+		for (int i = 0; i < a.Length; i++)
+		{
+			string o = a[i];
+			string Next()
+			{
+				if (i + 1 >= a.Length)
+				{
+					throw new ArgumentException(T("render.cli.needsValue", o));
+				}
+				return a[++i];
+			}
+			switch (o)
+			{
+				case "render":
+					break;
+				case "image":
+				case "export":
+				case "animate":
+				case "modes":
+					r.Command = o;
+					break;
+				case "--demo":
+					r.Source = SourceKind.Demo;
+					break;
+				case "--city":
+					r.Source = SourceKind.City;
+					r.CityFile = Next();
+					break;
+				case "--lat":
+					r.Place.Latitude = D(Next(), o);
+					break;
+				case "--lon":
+					r.Place.Longitude = D(Next(), o);
+					break;
+				case "--elev":
+					r.Place.ElevationM = D(Next(), o);
+					break;
+				case "--tz":
+					r.Place.TimeZone = Next();
+					break;
+				case "--north":
+					r.Place.NorthAngleDeg = D(Next(), o);
+					break;
+				case "--date":
+					{
+						string v = Next();
+						DateTime day;
+						if (!DateTime.TryParseExact(v, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out day))
+						{
+							throw new TerraException(Terra.Sun.SunMessages.E1105("Sun.Date", v));
+						}
+						r.Place.Local = day.Date + r.Place.Local.TimeOfDay;
+						break;
+					}
+				case "--time":
+					{
+						string v = Next();
+						DateTime t;
+						if (!DateTime.TryParseExact(v, "H:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out t))
+						{
+							throw new TerraException(Terra.Sun.SunMessages.E1105("Sun.Time", v));
+						}
+						r.Place.Local = r.Place.Local.Date + t.TimeOfDay;
+						break;
+					}
+				case "--turbidity":
+					r.Place.Turbidity = D(Next(), o);
+					break;
+				case "--cloud":
+					r.Place.CloudCover = D(Next(), o);
+					break;
+				case "--albedo":
+					r.Place.GroundAlbedo = D(Next(), o);
+					break;
+				case "--moon":
+					r.Place.Moon = true;
+					break;
+				case "--quality":
+					r.Quality = Enum2<QualityPreset>(Next(), "quality");
+					break;
+				case "--width":
+					r.Width = I(Next(), o);
+					break;
+				case "--height":
+					r.Height = I(Next(), o);
+					break;
+				case "--aspect":
+					{
+						string v = Next();
+						string[] p = v.Split(':');
+						r.Aspect = p.Length == 2 ? D(p[0], o) / D(p[1], o) : D(v, o);
+						break;
+					}
+				case "--view":
+					r.View = Enum2<ViewKind>(Next(), "view");
+					break;
+				case "--azimuth":
+					r.Azimuth = D(Next(), o);
+					break;
+				case "--seed":
+					r.Seed = I(Next(), o);
+					break;
+				case "--threads":
+					r.Threads = I(Next(), o);
+					break;
+				case "--exposure":
+					r.Exposure = D(Next(), o);
+					break;
+				case "--snow":
+					r.Snow = Next().ToLowerInvariant() != "off";
+					break;
+				case "--out":
+					r.Out = Next();
+					break;
+				case "--hdr":
+					r.Hdr = Next();
+					break;
+				case "--format":
+					r.Format = Next().ToLowerInvariant();
+					break;
+				case "--lod":
+					r.Lod = true;
+					break;
+				case "--frames":
+					r.Frames = I(Next(), o);
+					break;
+				case "--fps":
+					r.Fps = D(Next(), o);
+					break;
+				case "--kind":
+					r.Kind = Enum2<AnimationKind>(Next(), "kind");
+					break;
+				case "--glb":
+					r.Glb = Next();
+					break;
+				case "--lang":
+					r.French = Next().ToLowerInvariant() == "fr";
+					break;
+				case "--french":
+					r.French = true;
+					break;
+				default:
+					throw new ArgumentException(T("render.cli.unknown", o));
+			}
+		}
+		return r;
+	}
+
+	public static int Run(string[] args, TextWriter output, TextWriter error)
+	{
+		bool french = args.Contains("--french") || (args.Contains("--lang") && args.Length > Array.IndexOf(args, "--lang") + 1 && args[Array.IndexOf(args, "--lang") + 1] == "fr");
+		bool before = Localization.French;
+		Localization.French = french;
+		try
+		{
+			Args a = Parse(args);
+			switch (a.Command)
+			{
+				case "modes":
+					return Modes(a, output);
+				case "image":
+					return Image(a, output, error);
+				case "export":
+					return Export(a, output, error);
+				case "animate":
+					return Animate(a, output, error);
+				default:
+					error.WriteLine(T(UsageKey));
+					return 1;
+			}
+		}
+		catch (ArgumentException ex)
+		{
+			error.WriteLine(ex.Message);
+			return 2;
+		}
+		catch (TerraException ex)
+		{
+			error.WriteLine(ex.Msg.ToString());
+			return 3;
+		}
+		finally
+		{
+			Localization.French = before;
+		}
+	}
+
+	private static string Phrase(double seconds)
+	{
+		RenderEstimator.Describe(seconds, out string unit, out double v);
+		return T("render.time." + unit, Rm.Inv(v, "0.#"));
+	}
+
+	private static int Modes(Args a, TextWriter o)
+	{
+		o.WriteLine(T("render.cli.presets"));
+		foreach (QualityPreset p in Enum.GetValues(typeof(QualityPreset)))
+		{
+			QualityPlan q = QualityPlan.Create(p, a.Width, (int)Math.Round(a.Width / a.Aspect));
+			double sec = RenderEstimator.Estimate(300000, q, a.Threads);
+			o.WriteLine(p.ToString().ToLowerInvariant() + "\t" + T("render.preset." + p) + "\t" + q.Width.ToString(CultureInfo.InvariantCulture) + "x" + q.Height.ToString(CultureInfo.InvariantCulture) + ", " + q.Samples.ToString(CultureInfo.InvariantCulture) + " " + T("render.cli.samples") + "\t" + T("render.cli.estimate", Phrase(sec)));
+		}
+		o.WriteLine(T("render.cli.views"));
+		foreach (ViewKind v in Enum.GetValues(typeof(ViewKind)))
+		{
+			o.WriteLine(v.ToString().ToLowerInvariant() + "\t" + T("render.view." + v));
+		}
+		o.WriteLine(T("render.cli.formats"));
+		foreach (string f in SceneExporter.Formats)
+		{
+			o.WriteLine(f + "\t" + T("render.format." + f));
+		}
+		o.WriteLine(T("render.cli.kinds"));
+		foreach (AnimationKind k in Enum.GetValues(typeof(AnimationKind)))
+		{
+			o.WriteLine(k.ToString().ToLowerInvariant() + "\t" + T("render.kind." + k));
+		}
+		return 0;
+	}
+
+	private static QualityPlan PlanOf(Args a)
+	{
+		int h = a.Height > 0 ? a.Height : (int)Math.Round(a.Width / a.Aspect);
+		return QualityPlan.Create(a.Quality, a.Width, h);
+	}
+
+	private static RenderScene SceneOf(Args a, QualityPlan plan, List<Msg> messages)
+	{
+		if (a.Source == SourceKind.City && !File.Exists(a.CityFile))
+		{
+			throw new TerraException(RenderMessages.E1094(a.CityFile));
+		}
+		return SceneSource.Build(a.Source, a.CityFile, a.Place, plan, a.View, a.Azimuth, a.Snow, a.Seed, messages);
+	}
+
+	private static void Print(IEnumerable<Msg> msgs, TextWriter w)
+	{
+		foreach (Msg m in msgs)
+		{
+			w.WriteLine(m.ToString());
+		}
+	}
+
+	private static int Image(Args a, TextWriter o, TextWriter e)
+	{
+		if (a.Out.Length == 0)
+		{
+			e.WriteLine(T("render.cli.needOut"));
+			return 2;
+		}
+		QualityPlan plan = PlanOf(a);
+		List<Msg> msgs = new List<Msg>();
+		Msg bad = RenderPipeline.CheckPlan(plan);
+		if (bad != null)
+		{
+			e.WriteLine(bad.ToString());
+			return 3;
+		}
+		RenderScene scene = SceneOf(a, plan, msgs);
+		scene.ExposureEv = a.Exposure;
+		if (scene.Instances.Count == 0)
+		{
+			Print(msgs, e);
+			e.WriteLine(RenderMessages.E1080().ToString());
+			return 3;
+		}
+		o.WriteLine(T("render.cli.estimate", Phrase(RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
+		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null);
+		msgs.AddRange(r.Messages);
+		Print(msgs, o);
+		if (!r.Ok)
+		{
+			return 3;
+		}
+		Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(a.Out)));
+		File.WriteAllBytes(a.Out, r.Result.ToPng());
+		o.WriteLine(T("render.cli.wrote", a.Out));
+		if (a.Hdr.Length > 0)
+		{
+			File.WriteAllBytes(a.Hdr, r.Result.ToRadianceHdr());
+			o.WriteLine(T("render.cli.wrote", a.Hdr));
+		}
+		return 0;
+	}
+
+	private static int Export(Args a, TextWriter o, TextWriter e)
+	{
+		if (a.Out.Length == 0)
+		{
+			e.WriteLine(T("render.cli.needOut"));
+			return 2;
+		}
+		QualityPlan plan = PlanOf(a);
+		List<Msg> msgs = new List<Msg>();
+		RenderScene scene = SceneOf(a, plan, msgs);
+		SceneExporter.Result r = SceneExporter.Export(scene, a.Format, a.Out, a.Lod, plan.TriangleBudget);
+		msgs.AddRange(r.Messages);
+		Print(msgs, o);
+		if (!r.Ok)
+		{
+			return 3;
+		}
+		foreach (string f in r.Files)
+		{
+			o.WriteLine(T("render.cli.wrote", f));
+		}
+		return 0;
+	}
+
+	private static int Animate(Args a, TextWriter o, TextWriter e)
+	{
+		if (a.Out.Length == 0)
+		{
+			e.WriteLine(T("render.cli.needOut"));
+			return 2;
+		}
+		QualityPlan plan = PlanOf(a);
+		List<Msg> msgs = new List<Msg>();
+		AnimationPlan ap;
+		List<Msg> dayMsgs = new List<Msg>();
+		switch (a.Kind)
+		{
+			case AnimationKind.Year:
+				ap = AnimationPlanner.Year(a.Place.Local, a.Frames, a.Fps);
+				break;
+			case AnimationKind.Day:
+				ap = AnimationPlanner.Day(a.Place, a.Frames, a.Fps, out dayMsgs);
+				break;
+			default:
+				ap = AnimationPlanner.Turntable(a.Frames, a.Fps);
+				break;
+		}
+		msgs.AddRange(dayMsgs);
+		Func<FramePlan, RenderScene> make = f =>
+		{
+			PlaceRequest pr = a.Place.Clone();
+			if (a.Kind != AnimationKind.Turntable)
+			{
+				pr.Local = f.Local;
+			}
+			RenderScene s = SceneSource.Build(a.Source, a.CityFile, pr, plan, a.View, a.Azimuth, a.Snow, a.Seed, msgs);
+			s.ExposureEv = a.Exposure;
+			return s;
+		};
+		if (a.Source == SourceKind.City && !File.Exists(a.CityFile))
+		{
+			throw new TerraException(RenderMessages.E1094(a.CityFile));
+		}
+		PlaceRequest start = a.Place.Clone();
+		if (a.Kind != AnimationKind.Turntable)
+		{
+			start.Local = ap.Items[0].Local;
+		}
+		AnimationOutcome r = AnimationRunner.Run(ap, make, start, plan, a.Out, a.Seed, a.Threads, CancellationToken.None, p => o.WriteLine(T("render.cli.frame", p.Frame, p.Frames)));
+		msgs.AddRange(r.Messages);
+		Print(msgs, o);
+		if (a.Glb.Length > 0 && r.FramesDone > 0)
+		{
+			RenderScene s0 = make(ap.Items[0]);
+			GltfOptions go = new GltfOptions { Binary = true, AnimationName = a.Kind.ToString() };
+			AnimationPlanner.ToKeys(s0, ap, start, go.CameraPath, go.SunPath);
+			foreach (string f in GltfWriter.Write(s0, a.Glb, go))
+			{
+				o.WriteLine(T("render.cli.wrote", f));
+			}
+		}
+		return r.FramesDone > 0 ? 0 : 3;
+	}
+}

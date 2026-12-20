@@ -119,6 +119,14 @@ public class OperationRegistryTests
 		}
 		Assert.Equal(Decision.Nothing, e.Parse("the weather is nice", ctx).Decision);
 		Assert.Equal(Decision.Unavailable, e.Parse("render an image", ctx).Decision);
+		Assert.Equal(4, e.Registry.RegisterModule(new RenderCommandModule()));
+		foreach ((string text, string op) in new[] { ("render an image", "render.image"), ("make a turntable animation", "render.animation"), ("export the scene as glTF", "render.export"), ("switch to the real-time look", "render.look") })
+		{
+			ParseResult r = e.Parse(text, ctx);
+			Assert.Equal(Decision.Act, r.Decision);
+			Assert.Equal(op, r.Calls.Single().Operation);
+		}
+		Assert.Equal(Decision.Unavailable, e.Parse("which plants suit my garden", ctx).Decision);
 		IntentSession s = new IntentSession(e, new FakeHost(), () => ctx);
 		SessionView v = s.Submit("give me the site report");
 		Assert.Equal(ViewKind.PlanReady, v.Kind);

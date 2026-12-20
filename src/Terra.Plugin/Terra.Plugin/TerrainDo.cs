@@ -39,6 +39,7 @@ public sealed class TerrainDo : TerraCommand
 		}
 		IntentEngine engine = new IntentEngine();
 		engine.Registry.RegisterModule(new EnvironmentCommandModule());
+		engine.Registry.RegisterModule(new RenderCommandModule());
 		engine.DiscoverModules();
 		Func<IntentContext> context = () => RhinoIntentScene.Read(doc, Loc.French ? Lang.Fr : Lang.En);
 		IntentSession session = new IntentSession(engine, () => new PluginIntentHost(doc), context);

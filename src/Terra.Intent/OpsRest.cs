@@ -961,6 +961,44 @@ public sealed class EnvironmentCommandModule : IIntentModule
 	}
 }
 
+/// <summary>The render operations, wired to the render module's own commands (image, animation, scene export, real-time look).</summary>
+public sealed class RenderCommandModule : IIntentModule
+{
+	public string Name => "Render";
+
+	public IEnumerable<IntentOperation> Operations
+	{
+		get
+		{
+			foreach (IntentOperation s in BuiltinOperations.Stubs())
+			{
+				NotYetOp stub = s as NotYetOp;
+				if (stub == null || !stub.Id.StartsWith("render.", StringComparison.Ordinal))
+				{
+					continue;
+				}
+				Bilingual plan;
+				switch (stub.Id)
+				{
+				case "render.image":
+					plan = new Bilingual("Open the image rendering (TerrainRenderImage): you choose the size and the quality.", "Ouvrir le rendu d'image (TerrainRenderImage) : vous choisissez la taille et la qualité.");
+					break;
+				case "render.animation":
+					plan = new Bilingual("Open the animation rendering (TerrainRenderAnimation): you choose the kind of movie.", "Ouvrir le rendu d'animation (TerrainRenderAnimation) : vous choisissez le type de film.");
+					break;
+				case "render.export":
+					plan = new Bilingual("Open the scene export (TerrainExportScene): you choose the format (glTF, USDZ, USDA) and the file.", "Ouvrir l'export de scène (TerrainExportScene) : vous choisissez le format (glTF, USDZ, USDA) et le fichier.");
+					break;
+				default:
+					plan = new Bilingual("Switch to the real-time look (TerrainLook).", "Passer à l'aspect en temps réel (TerrainLook).");
+					break;
+				}
+				yield return new ModuleCommandOp(stub, plan);
+			}
+		}
+	}
+}
+
 public static class BuiltinOperations
 {
 	public static IEnumerable<IntentOperation> Create()

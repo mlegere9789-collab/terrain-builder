@@ -53,6 +53,11 @@ public static class Manual
 		["TerrainSunSeries"] = "sun",
 		["TerrainReport"] = "env-report",
 		["TerrainEnvCache"] = "env-cache",
+		["TerrainRenderImage"] = "render",
+		["TerrainRenderAnimation"] = "render",
+		["TerrainExportScene"] = "render",
+		["TerrainLook"] = "render",
+		["TerrainLodView"] = "render",
 		["TerrainDo"] = "natural-language"
 	};
 

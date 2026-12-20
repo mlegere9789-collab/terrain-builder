@@ -48,6 +48,8 @@ put("intent.ui.waiting", "Asking the online language model...", "Consultation du
 put("intent.module.reportOpened", "The site report window was opened.", "La fenêtre du rapport de site a été ouverte.")
 put("intent.module.reportFailed", "The site report could not be opened.", "Le rapport de site n'a pas pu être ouvert.")
 put("intent.module.unknown", "This module has no command to run.", "Ce module n'a pas de commande à lancer.")
+put("intent.module.opened", "The command was started.", "La commande a été lancée.")
+put("intent.module.failed", "The command could not be started.", "La commande n'a pas pu être lancée.")
 put("intent.cmd.prompt", "Type your request (Enter alone shows how)", "Tapez votre demande (Entrée seule montre comment)")
 put("intent.cmd.confirm", "Apply the plan?", "Appliquer le plan ?")
 put("intent.cmd.select", "Select the objects to work on, then press Enter", "Sélectionnez les objets sur lesquels travailler, puis appuyez sur Entrée")

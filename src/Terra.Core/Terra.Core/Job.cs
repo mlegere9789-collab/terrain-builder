@@ -51,6 +51,7 @@ public sealed class Job
 
 
 	public EnvOptions Env { get; set; } = new EnvOptions();
+	public RenderOptions Render { get; set; } = new RenderOptions();
 
 
 	public VerifyOptions Verify { get; set; } = new VerifyOptions();

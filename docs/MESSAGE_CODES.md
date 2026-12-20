@@ -100,7 +100,7 @@ Codes follow the original allocation (E blocks, W warns, I informs). Text lives 
 | 1040-1049 | AnyPlace | |
 | 1050-1059 | Environment data | |
 | 1060-1079 | Plants | |
-| 1080-1099 | Render | |
+| 1080-1099 | Render | allocated and used, see below |
 | 1100-1109 | **Sun and shadow (M2)** | allocated and used, see below |
 | 1110-1119 | gaps (natural-language layer and other) | free for the Intent module |
 | 1120-1139 | audit-fix round | |
@@ -213,3 +213,31 @@ E = blocks that part, W = warns and goes on, I = information. The English and Fr
 
 The place module's own codes (E1040 to E1049, for example E1041 for a name that is not in its list) are reused as they are.
 
+## 1080-1099 Rendering and scene export (M6, library Terra.Render)
+
+English and French texts are the templates of `RenderMessages.Templates` and are mirrored in the string catalogues (`msg.<code>.en/.fixen/.text/.fix`); `RenderLocalisationTests` keeps the three in step.
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| E1080 | block | nothing to render: the scene has no triangles | `RenderPipeline`, `SceneExporter`, `RenderActions` |
+| E1081 | block | the camera cannot be used (same place as its target, along its up direction, bad field of view) | `RenderPipeline.CheckScene` |
+| E1082 | block | an unknown quality, view, kind or file format | `RenderCommandLine`, `SceneExporter` |
+| E1083 | block | a written file failed its own check, nothing was written | `GltfWriter.Write`, `UsdWriter.Write` |
+| E1084 | block | picture size or sample count out of range | `RenderPipeline.CheckPlan`, `RenderWizardModel` |
+| W1085 | warn | the scene was simplified to fit the triangle budget | `RenderPipeline`, `SceneExporter`, `AnimationRunner` |
+| W1086 | warn | textures were left out (flat colours) | `RenderPipeline` |
+| W1087 | warn | the sun is below the horizon: twilight or night picture | `SunPlacing`, `RenderActions` |
+| W1088 | warn | some objects had no usable geometry and were skipped | `RhinoRenderScene` |
+| I1089 | info | picture finished: size, samples, seconds | `RenderPipeline` |
+| I1090 | info | scene exported: files, triangles, materials | `SceneExporter` |
+| W1091 | warn | the scene has no terrain (objects float over the sky's ground colour) | `RenderPipeline.CheckScene` |
+| I1092 | info | the render was cancelled, no file written | `RenderActions`, `AnimationRunner` |
+| W1093 | warn | the estimate is long | `RenderActions` |
+| E1094 | block | a file or folder cannot be written or read | `SceneExporter`, `SceneSource`, `AnimationRunner` |
+| I1095 | info | animation finished: pictures and folder | `AnimationRunner` |
+| I1096 | info | snow covers some percent of the ground at this place and date | `RenderActions` (look) |
+| W1097 | warn | objects without material got a neutral grey | `RhinoRenderScene` |
+| W1098 | warn | the scene has many million triangles, memory will be high | `RenderPipeline` |
+| E1099 | block | the scene is too large to render (more than 60 million triangles) | `RenderPipeline` |
+
+A bad place, date or time reuses the sun codes `E1104`, `E1105` and `E1108`.

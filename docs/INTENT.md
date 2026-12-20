@@ -46,8 +46,8 @@ Every operation has an id, a name and examples in English and French, a list of 
 | Geometry | `geom.rotate_to_peers`, `geom.rotate`, `geom.move`, `geom.scale` |
 | Intent | `meta.undo`, `meta.cancel`, `meta.help` |
 | Environment | `env.report`, `env.weather`, `env.soil`, `env.hazards`: honest stand-ins in the library; `EnvironmentCommandModule` replaces them with operations that open the site report (`TerrainReport`), and `TerrainDo` registers it because the Environment module is built |
-| Plants (not built yet) | `plants.suggest`, `plants.garden` |
-| Render (not built yet) | `render.image`, `render.animation`, `render.export`, `render.look` |
+| Plants (not built yet) | `plants.suggest`, `plants.garden`: honest stand-ins until the Plants module registers its own operations |
+| Render | `render.image`, `render.animation`, `render.export`, `render.look`: stand-ins in the library; `RenderCommandModule` wires them to `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene` and `TerrainLook`, and `TerrainDo` registers it because the Render module is built |
 
 ### Adding the operations of a module that is built later (Environment, Plants, Render)
 

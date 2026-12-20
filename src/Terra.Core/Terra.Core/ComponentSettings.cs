@@ -29,7 +29,7 @@ public static class ComponentSettings
 		("Area", new string[5] { "SnapToNodes", "DataOps.AoiFrom.", "DataOps.BufferMeters", "Origin.", "OriginChoice." }),
 		("Surface", new string[8] { "Surface.", "Tin.", "DataOps.Smoothing.", "DataOps.Fill.", "DataOps.SeaLevel.", "DataOps.Mesh.", "Extras.ControlSurface.", "Extras.QuadMesh." }),
 		("Solid", new string[4] { "Solid.", "Extras.Printer.", "Extras.CutFill.", "Extras.Context." }),
-		("Style", new string[5] { "Style.", "Texture.", "ColorMode", "Derived.", "Sun." }),
+		("Style", new string[6] { "Style.", "Texture.", "ColorMode", "Derived.", "Sun.", "Render." }),
 		("Build", new string[8] { "Limits.", "Document.", "PrintScale", "DataOps.PartName", "DataOps.MemoryBudgetMB", "Extras.Snapshot.", "Acknowledged", "AcknowledgeAllWarnings" }),
 		("Verify", new string[1] { "Verify." })
 	};

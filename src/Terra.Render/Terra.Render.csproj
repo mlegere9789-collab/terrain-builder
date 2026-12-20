@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Render</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Hosek-Wilkie RGB sky model coefficients (3-clause BSD, see docs/PROVENANCE.md) -->
+    <EmbeddedResource Include="Terra.Render/Terra.Render.hosek_rgb.txt" WithCulture="false" LogicalName="Terra.Render.hosek_rgb.txt" />
+    <EmbeddedResource Include="Terra.Render.Manual.en.md" WithCulture="false" LogicalName="Terra.Render.Manual.en.md" />
+    <EmbeddedResource Include="Terra.Render.Manual.fr.md" WithCulture="false" LogicalName="Terra.Render.Manual.fr.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Sun/Terra.Sun.csproj" />
+    <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
+    <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
+    <ProjectReference Include="../Terra.City/Terra.City.csproj" />
+    <ProjectReference Include="../Terra.Figures/Terra.Figures.csproj" />
+  </ItemGroup>
+</Project>
