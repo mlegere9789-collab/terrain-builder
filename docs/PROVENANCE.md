@@ -6,6 +6,17 @@ Nothing from a third party is bundled for the material and sky features. Every t
 
 | Item | Origin | Licence | Credit |
 |---|---|---|---|
+| Material textures (82 materials: colour, normal, roughness, height) | Procedural patterns written for Terrain Builder in `src/Terra.Materials` (periodic value noise, Voronoi cells, brick, plank, tile and wave generators) | CC0 1.0 (the generated images carry a `License` text chunk) | none required |
+| Skies (14 presets, Radiance .hdr) | Terrain Builder's own baker using the analytic daylight model of Preetham, Shirley and Smits, "A Practical Analytic Model for Daylight" (SIGGRAPH 1999), the CIE overcast sky, noise clouds and a physically scaled sun disc | CC0 1.0 for the generated images; the published model is a mathematical description, not a copyrightable asset | cited in the manual (credits chapter) |
+
+The paper is the only external reference; the formulas were implemented from the published coefficient tables.
+
+### Fingerprints of the material pixels
+
+SHA-256 of the four maps (colour, normal, roughness, height) plus the physical parameters, baked at 256 px, seed 1, default style (`BakedMaterial.Fingerprint()`), computed on x64 Linux with .NET 8. Integer hashing makes the patterns exactly reproducible; the floating point functions (`Math.Sin`, `Math.Pow`) can differ in the last bit on other CPUs, so the tests compare statistics and structure, and use these values only as a record of what this build produced.
+
+| Id | Category | Origin | SHA-256 |
+|---|---|---|---|
 | `grass-lawn` | Ground | procedural Grass | 155fc2ac2bbfd649e56093184b17c0b5f56632e44f813f8428dbea746641188a |
 | `grass-meadow` | Ground | procedural Grass | c0bf311e7d28a89a58a9a2aec187d0685a06cc82593f3b6ba2701bc3a44a698e |
 | `grass-dry` | Ground | procedural Grass | 6f38a2d9832dd072fa8b59d986b57cb1e471ec2e20082bb3b79863cf07b4a946 |
