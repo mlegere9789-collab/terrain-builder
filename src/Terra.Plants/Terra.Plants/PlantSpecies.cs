@@ -111,14 +111,32 @@ public static class PlantTraits
 	/// <summary>Adult height range in metres for the class of the plant.</summary>
 	public static void HeightRange(PlantSpecies s, out double lo, out double hi)
 	{
+		if (s.FloraId.Length > 0)
+		{
+			TreeSpecies t = SpeciesLibrary.Find(s.FloraId);
+			if (t != null)
+			{
+				lo = t.HeightMin;
+				hi = t.HeightMax;
+				return;
+			}
+		}
 		int c = Math.Max(1, Math.Min(8, s.HeightClass));
 		lo = Lo[c];
 		hi = Hi[c];
 	}
 
-	/// <summary>Typical adult height in metres: the geometric middle of the class.</summary>
+	/// <summary>Typical adult height in metres: the geometric middle of the class, or the typical height of the Terra.Flora species when the plant is one of them (so both modules draw the same tree).</summary>
 	public static double HeightTypical(PlantSpecies s)
 	{
+		if (s.FloraId.Length > 0)
+		{
+			TreeSpecies t = SpeciesLibrary.Find(s.FloraId);
+			if (t != null)
+			{
+				return t.HeightTypical;
+			}
+		}
 		double lo;
 		double hi;
 		HeightRange(s, out lo, out hi);
