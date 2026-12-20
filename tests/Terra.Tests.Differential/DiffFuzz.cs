@@ -50,7 +50,7 @@ public static class Caller
             args[i] = ps[i].IsOut ? null : g.Make(ps[i].ParameterType);
         object ret; string err = null;
         try { ret = m.IsConstructor ? ((ConstructorInfo)m).Invoke(args) : m.Invoke(inst, args); }
-        catch (TargetInvocationException e) { ret = null; err = e.InnerException.GetType().FullName + ":" + e.InnerException.Message; }
+        catch (TargetInvocationException e) { ret = null; err = e.InnerException.GetType().FullName + ":" + (e.InnerException is AggregateException ag ? "[" + string.Join("|", ag.InnerExceptions.Select(x => x.GetType().FullName + ":" + x.Message).Distinct().OrderBy(x => x, StringComparer.Ordinal)) + "]" : e.InnerException.Message); }
         var sb = new StringBuilder();
         sb.Append("ret=").Append(err != null ? "EX " + err : Dump.Of(ret));
         for (int i = 0; i < args.Length; i++) if (ps[i].ParameterType.IsByRef || ps[i].ParameterType.IsArray || !ps[i].ParameterType.IsValueType) sb.Append("\narg").Append(i).Append('=').Append(Dump.Of(args[i]));

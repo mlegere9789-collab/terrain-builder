@@ -8,6 +8,7 @@ public sealed class Side
 {
     public string Name { get; }
     public string Dir { get; }
+    public static readonly HashSet<string> Deps = new() { "System.Text.Json", "System.Text.Encodings.Web", "Microsoft.Bcl.AsyncInterfaces", "Microsoft.Bcl.HashCode" };
     readonly Ctx _ctx;
     public Side(string name, string dir) { Name = name; Dir = dir; _ctx = new Ctx(name, dir); }
 
@@ -17,7 +18,7 @@ public sealed class Side
         public Ctx(string n, string dir) : base(n, false) { _dir = dir; }
         protected override Assembly Load(AssemblyName an)
         {
-            if (an.Name != null && an.Name.StartsWith("Terra", StringComparison.Ordinal))
+            if (an.Name != null && (an.Name.StartsWith("Terra", StringComparison.Ordinal) || Side.Deps.Contains(an.Name)))
             {
                 var p = Path.Combine(_dir, an.Name + ".dll");
                 if (File.Exists(p)) return LoadFromAssemblyPath(p);
@@ -40,7 +41,7 @@ public static class Repo
         while (d != null && !File.Exists(Path.Combine(d.FullName, "Terrain.sln"))) d = d.Parent;
         return d?.FullName ?? throw new InvalidOperationException("repo root not found");
     }
-    public static string OrigDir => Path.Combine(Root, "recovered_binaries_1.0.0", "cli");
+    public static string OrigDir => Environment.GetEnvironmentVariable("TERRA_ORIG_DIR") is { Length: > 0 } e ? e : Path.Combine(Root, "recovered_binaries_1.0.0", "cli");
     public static string NewDir
     {
         get
