@@ -17,11 +17,11 @@ Pour voir l'ensemble fonctionner sur des données réelles, lancez `TerrainTutor
 
 **Niveaux.** La liste *Niveau* de l'en-tête règle ce qui est affiché : **Débutant** (l'écran rapide seul, avec le lien *Personnaliser...*), **Standard** (l'écran rapide et les trois étapes) et **Expert** (tout ouvert, avec la recherche en avant). Le choix est mémorisé (réglage du module `wizardLevel`) ; une première utilisation commence en Débutant. Tous les réglages restent accessibles à tous les niveaux par la recherche.
 
-**Recherche.** La zone de l'en-tête (Alt+F, ou le lien *Chercher un réglage* en Débutant) trouve l'un des 264 réglages en français ou en anglais, avec ou sans accents (« ombrage », « hillshade », « courbe », « photo », « base », « exag »). Choisissez un résultat : l'assistant va à son étape, ouvre sa section et le groupe *Plus d'options* qui l'entoure, fait défiler jusqu'au contrôle et lui donne le focus. *Afficher tous les réglages en liste* ouvre la liste de tous les réglages avec un filtre.
+**Recherche.** La zone de l'en-tête (Alt+F, ou le lien *Chercher un réglage* en Débutant) trouve l'un des {{count.settings}} réglages en français ou en anglais, avec ou sans accents (« ombrage », « hillshade », « courbe », « photo », « base », « exag »). Choisissez un résultat : l'assistant va à son étape, ouvre sa section et le groupe *Plus d'options* qui l'entoure, fait défiler jusqu'au contrôle et lui donne le focus. *Afficher tous les réglages en liste* ouvre la liste de tous les réglages avec un filtre.
 
 **Étape 1, Données et zone (Alt+1).** À gauche : la liste des fichiers, *Ajouter un dossier...*, *Ajouter des fichiers...*, un résumé simple et le contrôle en UNE ligne (*Les 24 contrôles sont réussis* ou *N remarques - à examiner*) : *Examiner* ouvre la liste des contrôles, où une remarque peut être acceptée, corrigée (quand une correction existe) ou lue en mots simples, et *Tout accepter et continuer* enregistre toutes les remarques comme acceptées. À droite : la carte des dalles (glissez une forme ; tirez les coins ; la molette zoome, le glisser à droite déplace) et la liste *Zone* : **Toutes les données** (par défaut), Toute la dalle sélectionnée, Tracer sur la carte, Depuis une courbe ou une surface Rhino, Depuis un fichier (shapefile, GeoJSON), Une zone enregistrée ; *Enregistrer cette zone...* ne demande un nom que si vous choisissez d'enregistrer. Avec des données et sans zone, toutes les données sont choisies ; une zone en dehors de toutes les dalles est signalée (« Cette zone est en dehors de vos données ») et la carte s'ajuste toujours aux données. Dessous : **Extras facultatifs** (une ligne quand c'est fermé : *Aucun extra*, ou « 1 zone supplémentaire, 2 zones de détail ») : zones supplémentaires, zones de détail, régions à détail local, coupes et lignes de rupture, chacun ajouté par une liste (tracer sur la carte ou choisir une courbe Rhino ; une coupe par deux clics sur la carte) et retiré par le bouton *Retirer* de son entrée. **Les zones de détail et les régions à détail local** prennent un niveau de détail au lieu d'une erreur saisie : **Fin** = la moitié de l'erreur e du modèle, **Plus fin** = un cinquième, **Le plus fin** = un dixième, jamais sous 5 mm (pour e = 0,05 m : 25 mm, 10 mm, 5 mm). **Valeurs exactes (facultatif)** contient les coordonnées saisies des coins, la forme, la recherche de position, les points de coupe saisis et les réglages de zone ; rien ne s'y impose pour construire. Puis *Photos*, *Contrôle et réparation* et les options de lecture, repliés.
 
-**Étape 2, Modèle (Alt+2).** Trois sections : *Surface (niveau de détail)*, *Solide (base, coque, dalles)* et *Style (couleurs, courbes de niveau)*. Chacune montre d'abord ses réglages courants puis un bloc *Plus d'options* avec le reste, découpé en groupes (les 83 réglages de Style sont groupés en Couleurs et ombrage, Eau, Photos sur le modèle, Courbes de niveau, Points cotés, etc.). Les libellés sont en langage simple ; le nom technique est dans l'info-bulle. *Modifier le dégradé...* (palette de couleurs), le profil d'imprimante, les dalles, les étiquettes et les produits dérivés sont tous ici.
+**Étape 2, Modèle (Alt+2).** Trois sections : *Surface (niveau de détail)*, *Solide (base, coque, dalles)* et *Style (couleurs, courbes de niveau)*. Chacune montre d'abord ses réglages courants puis un bloc *Plus d'options* avec le reste, découpé en groupes (les {{count.style}} réglages de Style sont groupés en Couleurs et ombrage, Eau, Photos sur le modèle, Courbes de niveau, Points cotés, etc.). Les libellés sont en langage simple ; le nom technique est dans l'info-bulle. *Modifier le dégradé...* (palette de couleurs), le profil d'imprimante, les dalles, les étiquettes et les produits dérivés sont tous ici.
 
 **Étape 3, Construire (Alt+3).** Les réglages qui diffèrent de ceux recommandés en mots simples (*3 réglages diffèrent de ceux recommandés*, avec *Remettre les valeurs recommandées*), l'estimation, les options de vérification et de rapport, *Construire* et *Aperçu*, puis les sections export et vitesse.
 
@@ -259,16 +259,12 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainTutorial` | Construction guidée de l'exemple E-1027 |
 | `TerrainHelp` | Ce manuel |
 | `TerrainReleaseNotes` | Ce qui a changé dans cette version |
-| `TerrainSelfTest` et `TerrainSpike` | Contrôles exécutés dans Rhino |
-| `TerrainBenchmark` | Mesurer la vitesse pour les estimations de durée |
 | `TerrainBreakLines` | Garder des courbes choisies comme arêtes du TIN |
 | `TerrainZones` | Zones de détail avec leur propre borne d'erreur |
 | `TerrainFootprint` | Altitudes du sol et pente sous une emprise |
 | `TerrainEstimate` | Faces, mémoire et durée pour les réglages actuels |
 | `TerrainPrinterCheck` | Imprimabilité et fraisage d'un solide |
 | `TerrainCutFill` | Déblai-remblai par rapport à un plan ou une surface de projet |
-| `TerrainKnownAnswer` | Surfaces analytiques à réponses exactes |
-| `TerrainRebuildCompare` | Reconstruire le travail enregistré et comparer l'empreinte |
 | `TerrainRampEditor` | Éditeur de dégradé de couleurs personnalisé |
 | `TerrainRampCheck` | Contrôle daltonisme et niveaux de gris de la palette |
 | `TerrainColourVision` | Aperçu des couleurs du terrain avec un daltonisme ou en niveaux de gris (le modèle n'est pas modifié) |
@@ -288,6 +284,34 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainAbout` | Version et crédits |
 | `TerrainMaterial` | Poser un matériau réaliste (brique, herbe, ardoise ...) sur des surfaces sélectionnées, avec annulation |
 | `TerrainSky` | Choisir le ciel qui éclaire la scène : dégagé, couvert, coucher de soleil, nuit |
+| `TerrainCity` | Construire bâtiments, remises, tours, murs, clôtures et ponts à partir d'un nuage de points LiDAR |
+| `TerrainCityEdit` | Modifier des objets de la ville sélectionnés (hauteur, toit, classe) ; seul ce qui change est refait |
+| `TerrainCityUpdate` | Refaire seulement les bâtiments modifiés à partir d'un nouveau nuage de points |
+| `TerrainCityExport` | Exporter la ville en CityJSON, IFC, OBJ, glTF, GLB ou DXF |
+| `TerrainCityReport` | Rapport de la ville : nombres, hauteurs, surfaces, ce qui était incertain |
+| `TerrainFigure` | Placer une personne ou un animal à l'endroit cliqué |
+| `TerrainFigureEdit` | Modifier une figure placée |
+| `TerrainCrowd` | Remplir une courbe fermée avec une foule de personnes différentes |
+| `TerrainSun` | Position du soleil, soleil de Rhino et diagramme solaire pour tout lieu et tout moment (fenêtre : lieu et heure, que faire, détails) |
+| `TerrainSunStudy` | Ombres et heures de soleil direct sur les faces, sur un jour ou une période |
+| `TerrainSunSeries` | Série d'images en lumière naturelle sur une journée, les saisons ou l'année (« Image n sur m ») |
+| `TerrainRenderImage` | Une image réaliste (PNG) du modèle pour un lieu, un jour et une heure |
+| `TerrainRenderAnimation` | Un plateau tournant, une année de saisons ou un jour d'ombres mobiles |
+| `TerrainExportScene` | Le modèle en fichier GLB, glTF, USDZ ou USDA |
+| `TerrainLook` | Le soleil et le ciel d'un moment dans le fichier Rhino, en vue Rendu ou Raytracé |
+| `TerrainLodView` | Colorer chaque objet selon le niveau de détail que le rendu lui donnerait |
+| `TerrainDo` | Dites ce que vous voulez en langage courant ; un plan est montré d'abord et appliqué seulement après votre confirmation |
+
+### Contrôles et outils de développement {#commands-tools}
+
+Ils servent à vérifier l'installation ou à mesurer la vitesse. Vous n'en avez jamais besoin pour construire un terrain.
+
+| Commande | Rôle |
+|---|---|
+| `TerrainSelfTest` et `TerrainSpike` | Contrôles qui s'exécutent dans Rhino |
+| `TerrainKnownAnswer` | Surfaces analytiques à réponses exactes |
+| `TerrainBenchmark` | Mesurer la vitesse pour les estimations de durée |
+| `TerrainRebuildCompare` | Reconstruire le travail enregistré et comparer l'empreinte de la géométrie |
 
 ## Matériaux et ciel {#materials}
 
@@ -351,20 +375,20 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 | Id | Nom | Motif (m) |
 |---|---|---|
 | `grass-lawn` | Pelouse | 1 × 1 |
-| `grass-meadow` | Prairie | 1.5 × 1.5 |
+| `grass-meadow` | Prairie | 1,5 × 1,5 |
 | `grass-dry` | Herbe sèche | 1 × 1 |
-| `soil-dark` | Terre sombre | 1.5 × 1.5 |
-| `soil-clay` | Argile | 1.5 × 1.5 |
-| `mud` | Boue | 1.5 × 1.5 |
+| `soil-dark` | Terre sombre | 1,5 × 1,5 |
+| `soil-clay` | Argile | 1,5 × 1,5 |
+| `mud` | Boue | 1,5 × 1,5 |
 | `sand-beach` | Sable de plage | 2 × 2 |
 | `sand-desert` | Sable du désert | 3 × 3 |
 | `gravel` | Gravier | 1 × 1 |
 | `pebbles` | Galets | 1 × 1 |
 | `snow` | Neige | 2 × 2 |
-| `forest-floor` | Sous-bois | 1.5 × 1.5 |
+| `forest-floor` | Sous-bois | 1,5 × 1,5 |
 | `rock-granite` | Roche granitique | 2 × 2 |
 | `rock-limestone` | Roche calcaire | 3 × 3 |
-| `moss` | Mousse | 0.8 × 0.8 |
+| `moss` | Mousse | 0,8 × 0,8 |
 | `ice` | Glace | 3 × 3 |
 
 **Eau**
@@ -380,36 +404,36 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 
 | Id | Nom | Motif (m) |
 |---|---|---|
-| `brick-red` | Brique rouge | 1.8 × 1.2 |
-| `brick-yellow` | Brique jaune | 1.8 × 1.2 |
-| `brick-brown` | Brique brun foncé | 1.8 × 1.2 |
-| `brick-white` | Brique peinte en blanc | 1.8 × 1.2 |
-| `brick-grey` | Brique grise | 1.8 × 1.2 |
+| `brick-red` | Brique rouge | 1,8 × 1,2 |
+| `brick-yellow` | Brique jaune | 1,8 × 1,2 |
+| `brick-brown` | Brique brun foncé | 1,8 × 1,2 |
+| `brick-white` | Brique peinte en blanc | 1,8 × 1,2 |
+| `brick-grey` | Brique grise | 1,8 × 1,2 |
 | `concrete-smooth` | Béton lisse | 2 × 2 |
 | `concrete-rough` | Béton brut de décoffrage | 2 × 2 |
-| `concrete-block` | Parpaings | 1.6 × 1.6 |
-| `stone-ashlar` | Pierre de taille | 2.4 × 2.4 |
-| `stone-rubble` | Mur en moellons | 2 × 1.4 |
-| `stone-sandstone` | Grès | 2.4 × 2.4 |
+| `concrete-block` | Parpaings | 1,6 × 1,6 |
+| `stone-ashlar` | Pierre de taille | 2,4 × 2,4 |
+| `stone-rubble` | Mur en moellons | 2 × 1,4 |
+| `stone-sandstone` | Grès | 2,4 × 2,4 |
 | `marble-white` | Marbre blanc | 2 × 2 |
 | `granite-polished` | Granit poli | 1 × 1 |
 | `plaster-white` | Enduit blanc | 2 × 2 |
 | `plaster-ochre` | Enduit ocre | 2 × 2 |
 | `plaster-grey` | Crépi gris | 2 × 2 |
-| `tile-terracotta` | Carreaux de terre cuite | 1.2 × 1.2 |
+| `tile-terracotta` | Carreaux de terre cuite | 1,2 × 1,2 |
 | `tile-ceramic` | Carrelage blanc | 2 × 2 |
 
 **Toitures**
 
 | Id | Nom | Motif (m) |
 |---|---|---|
-| `roof-clay-tiles` | Tuiles en terre cuite | 1.5 × 2.24 |
-| `roof-clay-plain` | Tuiles plates | 1.8 × 2 |
-| `roof-slate` | Toiture en ardoise | 1.2 × 2 |
-| `roof-shingle` | Bardeaux d'asphalte | 1.6 × 1.7 |
-| `roof-metal-seam` | Toiture en zinc à joints debout | 2.7 × 2.7 |
-| `roof-concrete-tiles` | Tuiles en béton | 1.8 × 2.24 |
-| `roof-green` | Toiture végétalisée | 1.5 × 1.5 |
+| `roof-clay-tiles` | Tuiles en terre cuite | 1,5 × 2,24 |
+| `roof-clay-plain` | Tuiles plates | 1,8 × 2 |
+| `roof-slate` | Toiture en ardoise | 1,2 × 2 |
+| `roof-shingle` | Bardeaux d'asphalte | 1,6 × 1,7 |
+| `roof-metal-seam` | Toiture en zinc à joints debout | 2,7 × 2,7 |
+| `roof-concrete-tiles` | Tuiles en béton | 1,8 × 2,24 |
+| `roof-green` | Toiture végétalisée | 1,5 × 1,5 |
 | `roof-gravel` | Toiture gravillonnée | 1 × 1 |
 | `roof-membrane` | Étanchéité de toiture | 2 × 2 |
 | `roof-thatch` | Chaume | 2 × 2 |
@@ -418,12 +442,12 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 
 | Id | Nom | Motif (m) |
 |---|---|---|
-| `wood-oak-planks` | Parquet en chêne | 2.4 × 1.4 |
-| `wood-pine` | Planches de pin | 2.4 × 1.2 |
-| `wood-walnut` | Noyer | 2.4 × 1.2 |
-| `wood-cladding` | Bardage bois vertical | 1.4 × 2.4 |
-| `wood-weathered` | Bois grisé | 2.4 × 1.2 |
-| `wood-decking` | Terrasse en bois | 2.4 × 1.2 |
+| `wood-oak-planks` | Parquet en chêne | 2,4 × 1,4 |
+| `wood-pine` | Planches de pin | 2,4 × 1,2 |
+| `wood-walnut` | Noyer | 2,4 × 1,2 |
+| `wood-cladding` | Bardage bois vertical | 1,4 × 2,4 |
+| `wood-weathered` | Bois grisé | 2,4 × 1,2 |
+| `wood-decking` | Terrasse en bois | 2,4 × 1,2 |
 
 **Métaux**
 
@@ -432,9 +456,9 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 | `steel-brushed` | Acier brossé | 1 × 1 |
 | `aluminium` | Aluminium | 1 × 1 |
 | `copper-new` | Cuivre neuf | 1 × 1 |
-| `copper-patina` | Cuivre patiné | 1.5 × 1.5 |
-| `steel-corrugated` | Tôle ondulée | 1.8 × 1.8 |
-| `iron-rusted` | Fer rouillé | 1.5 × 1.5 |
+| `copper-patina` | Cuivre patiné | 1,5 × 1,5 |
+| `steel-corrugated` | Tôle ondulée | 1,8 × 1,8 |
+| `iron-rusted` | Fer rouillé | 1,5 × 1,5 |
 | `zinc` | Zinc | 2 × 2 |
 | `brass` | Laiton | 1 × 1 |
 | `steel-painted` | Acier peint anthracite | 2 × 2 |
@@ -456,10 +480,10 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 | `asphalt-new` | Asphalte neuf | 2 × 2 |
 | `asphalt-worn` | Asphalte usé | 2 × 2 |
 | `concrete-paving` | Dalles de béton | 2 × 2 |
-| `pavers-brick` | Pavés en brique | 1.2 × 1.2 |
-| `pavers-grey` | Pavés gris | 1.6 × 1.6 |
-| `cobblestone` | Pavés de grès | 1.5 × 1.5 |
-| `flagstone` | Dalles de pierre | 2.5 × 2.5 |
+| `pavers-brick` | Pavés en brique | 1,2 × 1,2 |
+| `pavers-grey` | Pavés gris | 1,6 × 1,6 |
+| `cobblestone` | Pavés de grès | 1,5 × 1,5 |
+| `flagstone` | Dalles de pierre | 2,5 × 2,5 |
 | `track-red` | Piste d'athlétisme | 1 × 1 |
 
 **Finitions et divers**
@@ -470,8 +494,8 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 | `plastic-white` | Plastique blanc | 1 × 1 |
 | `rubber-black` | Caoutchouc noir | 1 × 1 |
 | `carpet-grey` | Moquette grise | 1 × 1 |
-| `fabric-linen` | Toile de lin | 0.5 × 0.5 |
-| `artificial-turf` | Gazon synthétique | 0.5 × 0.5 |
+| `fabric-linen` | Toile de lin | 0,5 × 0,5 |
+| `artificial-turf` | Gazon synthétique | 0,5 × 0,5 |
 
 ### La série de ciels {#materials-skies}
 
@@ -498,9 +522,6 @@ Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fen�
 - L'éditeur de matériaux de Rhino montre les textures de couleur, de rugosité et de relief ; la carte de normales est enregistrée avec « Enregistrer en fichiers image » et utilisée par d'autres moteurs de rendu.
 - Rhino ne peut pas garder un matériau différent pour chaque face d'une même polysurface. Quand vous désignez une face, Terrain Builder la détache (option Séparer) ; sinon tout l'objet reçoit le matériau.
 - La direction du soleil dans un ciel suit la boussole de l'image ; vérifiez-la une fois par rapport au nord de votre modèle (voir les étapes de vérification).
-| `TerrainSun` | Position du soleil, soleil de Rhino et diagramme solaire pour tout lieu et tout moment (fenêtre : lieu et heure, que faire, détails) |
-| `TerrainSunStudy` | Ombres et heures de soleil direct sur les faces, sur un jour ou une période |
-| `TerrainSunSeries` | Série d'images en lumière naturelle sur une journée, les saisons ou l'année (« Image n sur m ») |
 
 ## Soleil et ombres {#sun}
 
@@ -570,6 +591,45 @@ Le climat est un préréglage de la classe sauf si vous donnez des chiffres mesu
 L'assistant se pilote au clavier : Tab et Maj+Tab passent d'un contrôle à l'autre, Alt+0 ouvre l'écran rapide, Alt+1 à Alt+3 les étapes, Alt+F la recherche de réglages, Échap ferme, F1 ouvre l'aide. La taille du texte se règle avec `TerrainSettings` (75 % à 200 %). Les couleurs respectent les rapports de contraste WCAG et aucune information n'est portée par la seule couleur.
 
 ## Dépannage {#troubleshooting}
+
+### Les messages que vous rencontrerez en premier {#troubleshooting-messages}
+
+Chaque message a un code (une lettre et un nombre). **E** arrête la construction, **W** est une remarque que vous pouvez accepter, **I** est une information. Cherchez le code dans la première colonne.
+
+| Code | Ce qu'il dit | Que faire |
+|---|---|---|
+| E101 | Le fichier n'est pas un format d'altitude ou de nuage de points reconnu | Ajoutez un raster GeoTIFF, grille ASCII, BIL, HGT ou IMG, ou un nuage de points LAS, LAZ ou COPC |
+| E201 | Aucun système de coordonnées dans le fichier | Tapez le système de coordonnées dans *Système de coordonnées que vous nommez pour le modèle* (réglage `Place.Crs`), ou cochez *zone de carte automatique* dans la zone *Où ?* ; le plug-in ne devine jamais un pays |
+| E203 | Le calage de la dalle, son nom et son fichier associé divergent | Téléchargez à nouveau la dalle, ou retirez le fichier associé qui appartient à une autre dalle |
+| W800 | Le fichier n'indique aucun système de coordonnées | Vérifiez que le système que vous avez nommé est celui des données |
+| W801 | Le nuage de points n'a pas de classification | Utilisez un fichier avec une classe sol, ou assurez-vous que les points sont du sol nu |
+| W804 | Un raster en degrés a été rééchantillonné | Rien à faire : les altitudes des nouveaux nœuds sont interpolées, et le rapport le dit |
+| E802 / E805 | Les colonnes du texte, ou la position d'une dalle d'altitude, ne sont pas comprises | Nommez les colonnes dans `Input.TextColumns` ; donnez à la dalle son nom habituel, comme `N45E006.hgt` |
+| E150 | Des endroits de la zone n'ont pas de données | Appuyez sur *Combler les vides (recommandé)*, ou *Les garder comme trous*, ou choisissez une zone plus petite |
+| W302 | Des nœuds n'ont pas de données | Acceptez, ou choisissez le traitement des vides à l'étape Vides |
+| W120 | Deux dalles se recouvrent | Acceptez (la règle appliquée est écrite), ou changez la règle de recouvrement |
+| W305 | La zone est loin de l'origine de Rhino | Utilisez une origine locale du modèle (Origine, centre de la zone) |
+| E140 | Trop de faces | Utilisez un niveau de détail adaptatif, choisissez une zone plus petite, ou appuyez sur *Baisser le détail* |
+| E050 / E051 | Des remarques doivent être prises en compte avant la construction, ou sont réglées pour la bloquer | Acceptez-les dans la liste des contrôles, ou corrigez leur cause ; *Traiter les avertissements comme* (réglage `Audit.WarnPolicy`) choisit laquelle |
+| E402 | La vérification a échoué | Rien n'est marqué vérifié ; ouvrez le rapport pour voir quels nœuds diffèrent |
+| E180 | Le travail enregistré vient d'une version plus récente | Mettez à jour le plug-in dans le Gestionnaire de paquets de Rhino, puis rouvrez le travail |
+| E1040 | Le lieu ou la position n'a pas été compris | Tapez `Valparaíso, Chili`, `-33,05 -71,60`, une position UTM comme `31U 500000 5770000`, ou un plus code |
+| E1041 | Le lieu n'est pas dans la liste intégrée | Ajoutez le pays (`Nom, Pays`), tapez des coordonnées, ou activez la recherche de lieu en ligne |
+| W1046 | La zone est large pour un seul fuseau de carte | Choisissez une zone plus petite, ou nommez un système de coordonnées adapté à toute la zone |
+| E603 | L'index des dalles a répondu dans un format inconnu | Le service a peut-être changé : utilisez un fichier d'index enregistré ou téléchargez les dalles à la main |
+| E1050 | Un service a besoin d'internet et vous ne l'avez pas autorisé | Cochez *Autoriser Terrain Builder à utiliser Internet pour les données du site* dans la fenêtre du rapport de site (réglage `Env.OnlineConsent`) |
+| E1051 | Le mode hors ligne est actif et rien n'est enregistré pour ce lieu | Désactivez le mode hors ligne et autorisez une fois l'usage en ligne ; les réponses sont ensuite enregistrées sur l'ordinateur |
+| W1087 | Le soleil est sous l'horizon au moment choisi | Choisissez une heure où le soleil est levé, ou acceptez l'aspect nocturne |
+| E1081 | La caméra est inutilisable | Choisissez une autre vue, ou éloignez la caméra de sa cible |
+| E1082 | Une qualité, une vue ou un format de fichier est inconnu | Choisissez l'un des noms listés dans le message |
+| E1083 | Un fichier écrit a échoué à son propre contrôle | Rien n'a été écrit ; essayez un autre format et joignez la scène à votre signalement |
+| E1099 | La scène est trop grande pour être rendue | Rendez une zone plus petite ou choisissez la qualité Brouillon |
+
+**Le plug-in n'apparaît pas ou ne se charge pas.** Redémarrez Rhino une fois après l'installation. Lancez `TerrainAbout` : il affiche la version et le Rhino trouvé. Si la commande est inconnue, ouvrez `_PackageManager`, cherchez *terrain-builder* et vérifiez qu'il est installé et activé pour Rhino 8 ; Rhino 7 et les versions plus anciennes ne peuvent pas le charger. Si la commande existe mais que le panneau n'apparaît pas, lancez `TerrainPanel`.
+
+**Comment signaler un problème.** Envoyez : la ligne affichée par `TerrainAbout` (version, Rhino, environnement d'exécution), le code du message et son texte (sélectionnez-le dans l'historique de commandes et copiez-le), les étapes suivies, le fichier journal (`TerrainSettings`, puis *Journal* ouvre son dossier) et, si vous pouvez le partager, le `.terrajob` du modèle. N'envoyez jamais un modèle que vous n'avez pas le droit de partager.
+
+### Plus de détails sur des problèmes précis {#troubleshooting-more}
 
 - **E101** format non reconnu : choisissez un raster GeoTIFF, ASCII, BIL/ENVI, Surfer, HGT, Erdas IMG ou un nuage de points LAS/LAZ/COPC/PLY/PCD/E57/texte.
 - **W800** le fichier n'a pas de système de coordonnées : celui du travail est utilisé ; indiquez celui de la source s'il est autre. **W801** pas de classification : chaque point reçoit `Input.ClasslessAs`. **W804** le raster a été rééchantillonné. **E802** colonnes du texte non comprises : renseignez `Input.TextColumns`. **E805** position de la dalle HGT inconnue : renseignez `Input.HgtWestLon` et `Input.HgtSouthLat`.

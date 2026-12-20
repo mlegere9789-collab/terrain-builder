@@ -24,7 +24,7 @@ public static class RenderMessages
 		("W1087", Severity.Warn, "The sun is {0} degrees below the horizon: the picture shows twilight or night.", "Choose a time of day when the sun is up, or accept the night look."),
 		("W1088", Severity.Warn, "{0} objects have no usable geometry and were skipped.", "Check that the objects are meshes, surfaces or solids."),
 		("I1089", Severity.Info, "Picture finished: {0} x {1} pixels, {2} samples, {3} seconds.", ""),
-		("I1090", Severity.Info, "Scene exported: {0} files, {1} triangles, {2} materials.", ""),
+		("I1090", Severity.Info, "Scene exported: {0} file(s), {1} triangle(s), {2} material(s).", ""),
 		("W1091", Severity.Warn, "The scene has no ground: objects float over the ground colour of the sky.", "Add the terrain, or tick the ground plane."),
 		("I1092", Severity.Info, "The render was cancelled; no file was written.", ""),
 		("W1093", Severity.Warn, "The estimate is {0} minutes; this will take a while.", "Try the Draft quality first, or a smaller picture."),

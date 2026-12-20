@@ -17,11 +17,11 @@ To see the whole thing work on real data, run `TerrainTutorial`: it builds the 1
 
 **Levels.** The *Level* list in the header chooses how much is shown: **Beginner** (the quick screen only, with the *Customize...* link), **Standard** (the quick screen and the three steps) and **Expert** (everything open, with the search box up front). The choice is remembered (plug-in setting `wizardLevel`); a first run starts as Beginner. Every setting stays reachable at every level through the search.
 
-**Search.** The box in the header (Alt+F, or the *Search settings* link in Beginner) finds any of the 264 settings in English or French, with or without accents ("ombrage", "hillshade", "contour", "photo", "base", "exag"). Choose a result: the wizard goes to its step, opens its section and the *More options* group around it, scrolls to the control and focuses it. *Show every setting as a list* opens the flat list of all settings with a filter box.
+**Search.** The box in the header (Alt+F, or the *Search settings* link in Beginner) finds any of the {{count.settings}} settings in English or French, with or without accents ("ombrage", "hillshade", "contour", "photo", "base", "exag"). Choose a result: the wizard goes to its step, opens its section and the *More options* group around it, scrolls to the control and focuses it. *Show every setting as a list* opens the flat list of all settings with a filter box.
 
 **Step 1, Data and area (Alt+1).** Left: the file list, *Add folder...*, *Add files...*, a plain summary, and the check as ONE line (*All 24 checks passed* or *N notes - review*): *Review* opens the list of checks, where a note can be accepted, fixed (where a fix exists) or read in plain words, and *Accept all and continue* records all notes as accepted. Right: the tile map (drag a shape; drag the corners; mouse wheel zooms, right-drag pans) and the *Area* list: **Whole data** (the default), Whole selected tile, Draw on the map, From a Rhino curve or surface, From a file (shapefile, GeoJSON), A saved area; *Save this area...* asks for a name only when you choose to save. With data and no area, the whole data is selected; an area outside every tile is reported ("This area is outside your data") and the map always fits the data. Below: **Optional extras** (one line when closed: *No extras*, or "1 extra area, 2 detail zones"): additional areas, detail zones, local re-detail regions, sections and break lines, each added by a drop-down (draw on the map or pick a Rhino curve; a section by two clicks on the map) and removed with the *Remove* button of its entry. **Detail zones and re-detail regions** take a detail level instead of a typed error bound: **Fine** = half of the model's error bound e, **Finer** = a fifth, **Finest** = a tenth, never below 5 mm (for e = 0.05 m: 25 mm, 10 mm, 5 mm). **Exact numbers (optional)** holds the typed corner coordinates, the shape, the position lookup, typed section points and the area settings; nothing in it is needed to build. Then *Photos*, *Check and repair* and the file-reading options, collapsed.
 
-**Step 2, Model (Alt+2).** Three sections: *Surface (level of detail)*, *Solid (base, shell, tiles)* and *Style (colours, contours)*. Each shows its common settings first and a *More options* expander with the rest, split into groups (Style's 83 settings are grouped as Colours and shading, Water, Photos on the model, Contour lines, Spot heights and so on). Labels are plain language; the technical name is in the tooltip. *Edit gradient...* (colour ramp), the printer profile, split tiles, labels and the derived products are all here.
+**Step 2, Model (Alt+2).** Three sections: *Surface (level of detail)*, *Solid (base, shell, tiles)* and *Style (colours, contours)*. Each shows its common settings first and a *More options* expander with the rest, split into groups (Style's {{count.style}} settings are grouped as Colours and shading, Water, Photos on the model, Contour lines, Spot heights and so on). Labels are plain language; the technical name is in the tooltip. *Edit gradient...* (colour ramp), the printer profile, split tiles, labels and the derived products are all here.
 
 **Step 3, Build (Alt+3).** The settings that differ from the recommended ones in plain words (*3 settings differ from the recommended ones*, with *Reset to recommended*), the estimate, the verification and report options, *Build* and *Preview*, then the export and speed sections.
 
@@ -259,16 +259,12 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainTutorial` | Guided build of the E-1027 example |
 | `TerrainHelp` | This manual |
 | `TerrainReleaseNotes` | What changed in this version |
-| `TerrainSelfTest` and `TerrainSpike` | Checks that run inside Rhino |
-| `TerrainBenchmark` | Measure speed for time estimates |
 | `TerrainBreakLines` | Keep chosen curves as TIN edges |
 | `TerrainZones` | Detail zones with their own error bound |
 | `TerrainFootprint` | Ground elevations and slope under a footprint curve |
 | `TerrainEstimate` | Faces, memory and time for the current settings |
 | `TerrainPrinterCheck` | Printer and CNC readiness of a solid |
 | `TerrainCutFill` | Cut and fill against a plane or design surface |
-| `TerrainKnownAnswer` | Analytic surfaces with exact answers |
-| `TerrainRebuildCompare` | Rebuild the stored job and compare the geometry hash |
 | `TerrainRampEditor` | Custom colour gradient editor |
 | `TerrainRampCheck` | Colour-vision and grayscale check of the ramp |
 | `TerrainColourVision` | Preview a terrain's colours under a colour-vision deficiency or in grayscale (the model is not changed) |
@@ -288,6 +284,34 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainAbout` | Version and credits |
 | `TerrainMaterial` | Put a realistic material (brick, grass, slate ...) on selected surfaces, with undo |
 | `TerrainSky` | Choose the sky that lights the scene: clear, overcast, sunset, night |
+| `TerrainCity` | Build buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud |
+| `TerrainCityEdit` | Change selected city objects (height, roof, class); only what changed is rebuilt |
+| `TerrainCityUpdate` | Rebuild only the changed buildings from a new point cloud |
+| `TerrainCityExport` | Export the city as CityJSON, IFC, OBJ, glTF, GLB or DXF |
+| `TerrainCityReport` | Report of the city: counts, heights, areas, what was uncertain |
+| `TerrainFigure` | Place one person or animal where you click |
+| `TerrainFigureEdit` | Change a figure you placed |
+| `TerrainCrowd` | Fill a closed curve with a crowd of different people |
+| `TerrainSun` | Sun position, Rhino sun and sun path diagram for any place and moment (dialog: place and time, what to do, details) |
+| `TerrainSunStudy` | Shadows and hours of direct sun on faces over a day or a period |
+| `TerrainSunSeries` | A series of pictures in natural light through a day, the seasons or the year ("Picture n of m") |
+| `TerrainRenderImage` | A realistic picture (PNG) of the model for a place, a day and an hour |
+| `TerrainRenderAnimation` | A turntable, a year of seasons or a day of moving shadows |
+| `TerrainExportScene` | The model as a GLB, glTF, USDZ or USDA file |
+| `TerrainLook` | The sun and sky of a moment in the Rhino file, shown Rendered or Raytraced |
+| `TerrainLodView` | Colour every object by the level of detail the render would give it |
+| `TerrainDo` | Say what you want in plain English or French; a plan is shown first and applied only after you confirm |
+
+### Checks and developer tools {#commands-tools}
+
+These are for checking the installation or measuring speed. You never need them to build a terrain.
+
+| Command | Purpose |
+|---|---|
+| `TerrainSelfTest` and `TerrainSpike` | Checks that run inside Rhino |
+| `TerrainKnownAnswer` | Analytic surfaces with exact answers |
+| `TerrainBenchmark` | Measure speed for time estimates |
+| `TerrainRebuildCompare` | Rebuild the stored job and compare the geometry hash |
 
 ## Materials and sky {#materials}
 
@@ -498,9 +522,6 @@ Without Rhino, `terra materials list [--lang fr] [--category Roof] [--search bri
 - Rhino's material editor shows the colour, roughness and bump textures; the normal map is saved with "Save as image files" and used by other renderers.
 - Rhino cannot keep a different material for each face of one polysurface. When you pick a face, Terrain Builder splits it off (option Split); otherwise the whole object gets the material.
 - The direction of the sun in a sky follows the compass of the image; check once against your model's north (see the verification steps).
-| `TerrainSun` | Sun position, Rhino sun and sun path diagram for any place and moment (dialog: place and time, what to do, details) |
-| `TerrainSunStudy` | Shadows and hours of direct sun on faces over a day or a period |
-| `TerrainSunSeries` | A series of pictures in natural light through a day, the seasons or the year ("Picture n of m") |
 
 ## Sun and shadow {#sun}
 
@@ -570,6 +591,45 @@ The climate is a preset of the class unless you give measured numbers; the table
 The wizard works from the keyboard: Tab and Shift+Tab move between controls, Alt+0 opens the quick screen, Alt+1 to Alt+3 the steps, Alt+F the settings search, Escape closes, F1 opens help. Text size can be changed with `TerrainSettings` (75 % to 200 %). Colours meet WCAG contrast ratios and no information is carried by colour alone.
 
 ## Troubleshooting {#troubleshooting}
+
+### The messages you will meet first {#troubleshooting-messages}
+
+Every message has a code (a letter and a number). **E** stops the build, **W** is a note you can accept, **I** is information. Find the code in the first column.
+
+| Code | What it says | What to do |
+|---|---|---|
+| E101 | The file is not a recognised elevation or point-cloud format | Add a GeoTIFF, ASCII grid, BIL, HGT or IMG raster, or a LAS, LAZ or COPC point cloud |
+| E201 | No coordinate system in the file | Type the coordinate system in *Coordinate system you name for the model* (setting `Place.Crs`), or tick *automatic map zone* in the *Where?* box; the plug-in never guesses a country |
+| E203 | The tile's placement, its name and its companion file disagree | Download the tile again, or remove the companion file that belongs to another tile |
+| W800 | The file states no coordinate system | Check that the coordinate system you named is the one of the data |
+| W801 | The point cloud has no classification | Use a file with a ground class, or make sure the points are bare ground |
+| W804 | A raster in degrees was re-gridded | Nothing to do: heights at the new nodes are interpolated, and the report says so |
+| E802 / E805 | Text columns, or the position of an elevation tile, are not understood | Name the columns in `Input.TextColumns`; give a tile its usual name such as `N45E006.hgt` |
+| E150 | Some places in the area have no data | Press *Fill the gaps (recommended)*, or *Keep them as holes*, or choose a smaller area |
+| W302 | Some nodes have no data | Accept it, or choose how the gaps are treated in the Nodata step |
+| W120 | Two tiles overlap | Accept it (the rule that was applied is written), or change the overlap rule |
+| W305 | The area is far from the Rhino origin | Use a local model origin (Origin, centre of the area) |
+| E140 | Too many faces | Use an adaptive detail level, choose a smaller area, or press *Lower the detail* |
+| E050 / E051 | Notes must be acknowledged before the build, or are set to block it | Accept them in the check list, or fix their cause; *Treat warnings as* (setting `Audit.WarnPolicy`) chooses which |
+| E402 | Verification failed | Nothing is marked verified; open the report to see which nodes differ |
+| E180 | The saved job comes from a newer version | Update the plug-in in Rhino's Package Manager, then open the job again |
+| E1040 | The place or position was not understood | Type `Utrecht, Netherlands`, `52.0907, 5.1214`, a UTM position such as `31U 500000 5770000`, or a plus code |
+| E1041 | The place is not in the built-in list | Add the country (`Name, Country`), type coordinates, or switch on the online place search |
+| W1046 | The area is wide for one map zone | Choose a smaller area, or name a coordinate system that fits the whole area |
+| E603 | The tile index answered in an unknown format | The service may have changed: use a saved index file or download the tiles by hand |
+| E1050 | A service needs the internet and you have not allowed it | Tick *Allow Terrain Builder to use the internet for site data* in the site report window (setting `Env.OnlineConsent`) |
+| E1051 | Offline mode is on and nothing was saved for this place | Switch offline mode off and allow online use once; the answers are then saved on the computer |
+| W1087 | The sun is below the horizon at the chosen moment | Choose a time when the sun is up, or accept the night look |
+| E1081 | The camera cannot be used | Choose another view, or move the camera away from its target |
+| E1082 | A quality, view or file format is not known | Choose one of the names listed in the message |
+| E1083 | A written file failed its own check | Nothing was written; try another format and send the scene with your report |
+| E1099 | The scene is too large to render | Render a smaller area or choose the Draft quality |
+
+**The plug-in does not appear or does not load.** Restart Rhino once after installing. Run `TerrainAbout`: it prints the version and the Rhino it found. If the command is unknown, open `_PackageManager`, search for *terrain-builder* and check that it is installed and enabled for Rhino 8; Rhino 7 and older cannot load it. If the command exists but the panel does not, run `TerrainPanel`.
+
+**How to report a problem.** Send: the line printed by `TerrainAbout` (version, Rhino, runtime), the message code and its text (select it in the command history and copy), the steps you took, the log file (`TerrainSettings`, then *Log* opens its folder) and, if you can share it, the `.terrajob` of the model. Never send a model you are not allowed to share.
+
+### More details on specific problems {#troubleshooting-more}
 
 - **E101** not a recognised format: choose a GeoTIFF, ASCII grid, BIL/ENVI, Surfer, HGT, Erdas IMG raster or a LAS/LAZ/COPC/PLY/PCD/E57/text point cloud.
 - **W800** the file has no coordinate system: the job's is used; set the source's system if it is another one. **W801** no classification: every point gets `Input.ClasslessAs`. **W804** the raster was re-gridded. **E802** text columns not understood: set `Input.TextColumns`. **E805** HGT tile position unknown: set `Input.HgtWestLon` and `Input.HgtSouthLat`.
