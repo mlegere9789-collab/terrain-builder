@@ -365,6 +365,7 @@ public class ExamplesAndWindowModelTests
 	}
 }
 
+[Collection("Localization")]
 public class MessageAndStringTests
 {
 	[Fact]

@@ -163,3 +163,9 @@ The data the plug-in *fetches* on request (tiles, catalogues, place search) is n
 
 Terra.Install bundles nothing: the package layout is written from McNeel's public Yak documentation.
 <!-- anyplace:end -->
+
+<!-- intent:begin -->
+## Terra.Intent (natural-language commands)
+
+Nothing from outside is bundled. The word lists (verbs, nouns, colours, garments, activities, month and number words in English and French) were written for this plug-in; tree names come from the species table of Terra.Flora and material and sky names from Terra.Materials. The phrase sets `tests/Terra.Tests.Unit/Intent/Data/dev_*.txt` and `heldout_*.txt` are original text written for this project (SHA-256 of the held-out sets in `docs/INTENT_HELDOUT.md`). The optional online language model ships with no key and no default consent; its endpoint is a user setting. No third-party service is called by any test.
+<!-- intent:end -->
