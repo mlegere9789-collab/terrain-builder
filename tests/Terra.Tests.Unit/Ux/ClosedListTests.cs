@@ -127,7 +127,6 @@ public sealed class ClosedListTests
 		ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly);
 		ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly); // idempotent
 		ChoiceLists.Register(typeof(Terra.AnyPlace.ProviderChoices).Assembly);
-		Assert.Contains("Terra.Materials.MaterialChoices", string.Join(",", new[] { typeof(Terra.Materials.MaterialChoices).FullName }));
 		Assert.NotEmpty(ChoiceLists.For("Materials.Material"));
 		Assert.NotEmpty(ChoiceLists.For("Materials.Sky"));
 		Assert.NotNull(ChoiceLists.For("Place.LidarSource"));

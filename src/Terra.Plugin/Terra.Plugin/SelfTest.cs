@@ -653,7 +653,7 @@ public static class SelfTest
 			string text4 = new string[2] { "yak.exe", "yak" }.Select((string n) => Path.Combine(dir, n)).FirstOrDefault(File.Exists);
 			if (text4 == null)
 			{
-				list.Add("R-14 Yak: not found next to " + (text3 ?? "Rhino") + "; install the package with the Package Manager or `yak install terrain-builder-" + Terra.Core.ProductInfo.Version + "-rh8_0-any.yak` from a machine that has yak.exe");
+				list.Add("R-14 Yak: not found next to " + (text3 ?? "Rhino") + "; install the package with the Package Manager or `yak install terrain-builder-" + Terra.Core.ProductVersion.Short + "-rh8_0-any.yak` from a machine that has yak.exe");
 			}
 			else
 			{

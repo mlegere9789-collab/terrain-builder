@@ -12,8 +12,8 @@ internal static class Help
 	public static string Open(string? topic = null)
 	{
 		string text = (French ? "fr" : "en");
-		string text2 = Path.Combine(Path.GetTempPath(), $"terrain-manual-{text}-{ProductInfo.Version}.html");
-		File.WriteAllText(text2, Manual.BuildHtml(text, ProductInfo.Version));
+		string text2 = Path.Combine(Path.GetTempPath(), $"terrain-manual-{text}-{ProductVersion.Short}.html");
+		File.WriteAllText(text2, Manual.BuildHtml(text, ProductVersion.Short));
 		string value;
 		string text3 = ((topic != null && Manual.Topics.TryGetValue(topic, out value)) ? value : (topic ?? ""));
 		Ui.Open((text3.Length > 0) ? (new Uri(text2).AbsoluteUri + "#" + text3) : text2);

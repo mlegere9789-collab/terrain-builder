@@ -12,7 +12,7 @@ public sealed class TerrainReleaseNotes : TerraCommand
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
 		string lang = Loc.French ? "fr" : "en";
-		RhinoApp.WriteLine(Loc.T("notes.title") + " - " + ProductInfo.Name + " " + ProductInfo.Version);
+		RhinoApp.WriteLine(Loc.T("notes.title") + " - " + ProductInfo.Name + " " + ProductVersion.Short);
 		// this version first, then every earlier version, newest first
 		foreach (string version in ReleaseNotes.Versions(lang))
 		{
