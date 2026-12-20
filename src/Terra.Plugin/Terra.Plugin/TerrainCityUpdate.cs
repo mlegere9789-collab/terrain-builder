@@ -83,7 +83,7 @@ public sealed class TerrainCityUpdate : TerraCommand
 				{
 					if (provider.NeedsNetwork && !opt.OnlineConsent)
 					{
-						throw new TerraException(CityMessages.NoPoints("the provider " + provider.Id + " needs the network, which was not allowed"));
+						throw new TerraException(CityMessages.NoPoints(Terra.Core.Localization.F("cmd.city.needsnet", provider.Id)));
 					}
 					CityArea area = new CityArea(double.MaxValue, double.MaxValue, double.MinValue, double.MinValue, crs);
 					for (int i = 0; areaWorld != null && i + 1 < areaWorld.Length; i += 2)
@@ -143,7 +143,7 @@ public sealed class TerrainCityUpdate : TerraCommand
 		}
 		CityPlacement pl = RhinoCity.PlacementFor(doc, now, fromDoc);
 		List<KeyValuePair<CityObject, Mesh>> meshes = NativeStage.Run(Loc.T("city.step.rhino"), (WorkContext ctx) => RhinoCity.BuildMeshes(now, now.Objects.Where((CityObject o) => changed.Contains(o.Id)).ToList(), pl, (int n) => ctx.Step(Loc.T("city.step.rhino"), n, changed.Count)));
-		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.cityUpdate"));
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.cityUpdate");
 		try
 		{
 			RhinoCity.Remove(doc, new HashSet<string>(changed.Concat(removed), StringComparer.Ordinal));

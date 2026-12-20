@@ -21,6 +21,10 @@ public static class RhinoCity
 
 	public static double UnitsPerMetre(RhinoDoc doc, out bool assumed)
 	{
+		if (doc.ModelUnitSystem == UnitSystem.CustomUnits)
+		{
+			return RhinoUnits.UnitsPerMetre(doc, out assumed);
+		}
 		return CityUnitTable.ModelUnitsPerMetre(doc.ModelUnitSystem.ToString(), out assumed);
 	}
 

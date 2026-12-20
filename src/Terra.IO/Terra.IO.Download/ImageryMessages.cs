@@ -10,7 +10,7 @@ public static class ImageryMessages
 
 	public static Msg E620(string what, string ev = "")
 	{
-		return new Msg("E620", Severity.Block, "The IGN imagery service could not be reached or did not answer: " + what + ".", ev, "Check the network, or switch the IGN imagery off (\"Photos: download IGN aerial photos\") and use a photo you already have. Nothing has been changed.");
+		return new Msg("E620", Severity.Block, "The IGN imagery service could not be reached or did not answer: " + what + ".", ev, "Check the network, or switch the IGN imagery off (\"Photos: download IGN France aerial photos (France only)\") and use a photo you already have. Nothing has been changed.");
 	}
 
 	public static Msg E621(string what, string ev = "")

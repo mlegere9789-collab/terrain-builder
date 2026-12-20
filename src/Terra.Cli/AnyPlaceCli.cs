@@ -251,6 +251,21 @@ internal static class AnyPlaceCli
 			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr")));
 			return 0;
 		}
+		case "docs":
+		{
+			// the texts at the root of the offline package, generated from this version: README.md, README.fr.md, manifest.yml, manual.en.html, manual.fr.html (QC-4 M-2)
+			string outFolder = Opt(a, "--out", "");
+			if (outFolder.Length == 0)
+			{
+				Console.Error.WriteLine("usage: terra package docs --out <folder> [--version <the product version>] [--url https://...]");
+				return 1;
+			}
+			foreach (string written in PackageDocs.Write(outFolder, Opt(a, "--version", ProductVersion.Short), ProductVersion.Full, Opt(a, "--url", "https://example.invalid/terrain-builder")))
+			{
+				Console.WriteLine(written);
+			}
+			return 0;
+		}
 		case "manifest":
 			Console.Write(TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
 			return 0;

@@ -74,7 +74,7 @@ public sealed class TerrainFigure : TerraCommand
 			{
 				return Result.Cancel;
 			}
-			uint crowdUndo = doc.BeginUndoRecord("TerrainCrowd");
+			uint crowdUndo = UndoRecord.Begin(doc, "cmd.undo.crowd");
 			try
 			{
 				FigureWork.PlaceCrowd(doc, area, fo, 0.0, messages);
@@ -92,7 +92,7 @@ public sealed class TerrainFigure : TerraCommand
 			{
 				return Result.Cancel;
 			}
-			uint undo = doc.BeginUndoRecord("TerrainFigure");
+			uint undo = UndoRecord.Begin(doc, "cmd.undo.figure");
 			try
 			{
 				if (fo.Kind == FigureKind.Person)

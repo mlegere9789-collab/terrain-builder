@@ -4823,7 +4823,7 @@
    "step": "Data",
    "tier": "common",
    "en": {
-    "label": "Photos: download IGN aerial photos",
+    "label": "Photos: download IGN France aerial photos (France only)",
     "tip": "Downloads IGN France orthophotographs for the area and drapes them on the model. Works only for an area in metropolitan France, and only while Online data is on (a job file cannot switch it on). The area is sent to data.geopf.fr; the full list of what uses the internet is in the manual.",
     "keywords": [
      "photo",
@@ -4838,7 +4838,7 @@
     ]
    },
    "fr": {
-    "label": "Photos : télécharger les photos aériennes IGN",
+    "label": "Photos : télécharger les photos aériennes IGN France (France seulement)",
     "tip": "Télécharge les orthophotographies de l'IGN France pour la zone et les plaque sur le modèle. Ne fonctionne que pour une zone de la France métropolitaine, et seulement quand Données en ligne est activé (un fichier de projet ne peut pas l'activer). La zone est envoyée à data.geopf.fr ; la liste complète de ce qui utilise internet est dans le manuel.",
     "keywords": [
      "photo",

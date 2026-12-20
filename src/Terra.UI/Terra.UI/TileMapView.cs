@@ -1058,7 +1058,7 @@ public sealed class TileMapView : Drawable
 		}
 		TileSelected?.Invoke(tileInfo);
 		((Control)this).Invalidate();
-		Inspect?.Invoke(System.FormattableString.Invariant($"{tileInfo.Name}: min {tileInfo.Stats.Min:F2} max {tileInfo.Stats.Max:F2} mean {tileInfo.Stats.Mean:F2} m; nodata {tileInfo.Stats.NodataCount:N0}; SHA-256 {tileInfo.Sha256.Substring(0, 16)}..."));
+		Inspect?.Invoke(Loc.F("tile.inspect", tileInfo.Name, tileInfo.Stats.Min.ToString("F2", System.Globalization.CultureInfo.InvariantCulture), tileInfo.Stats.Max.ToString("F2", System.Globalization.CultureInfo.InvariantCulture), tileInfo.Stats.Mean.ToString("F2", System.Globalization.CultureInfo.InvariantCulture), tileInfo.Stats.NodataCount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), tileInfo.Sha256.Substring(0, 16)));
 	}
 
 	protected override void OnMouseDoubleClick(MouseEventArgs e)

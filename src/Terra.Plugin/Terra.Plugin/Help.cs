@@ -7,7 +7,7 @@ namespace Terra.Plugin;
 
 internal static class Help
 {
-	public static bool French => AppearanceSettings.LanguageIdentifier == 1036;
+	public static bool French => TerraPlugin.IsFrench;
 
 	public static string Open(string? topic = null)
 	{

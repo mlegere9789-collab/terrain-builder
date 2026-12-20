@@ -6,6 +6,7 @@ using Rhino;
 using Rhino.Input;
 using Rhino.Input.Custom;
 using Terra.Core;
+using Terra.UI;
 
 namespace Terra.Plugin;
 
@@ -27,16 +28,9 @@ internal static class JobOptionPrompt
 		return text3;
 	}
 
-	public static bool EditAll(Job job, string prompt = "Settings group (Enter when done)")
+	public static bool EditAll(Job job, string? prompt = null)
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Expected O, but got Unknown
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Invalid comparison between Unknown and I4
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Invalid comparison between Unknown and I4
+		prompt = prompt ?? Terra.Core.Localization.T("cmd.jop.groups");
 		List<string> list = JobOptions.Groups.ToList();
 		int num;
 		do
@@ -45,7 +39,8 @@ internal static class JobOptionPrompt
 			((GetBaseClass)go).SetCommandPrompt(prompt);
 			((GetBaseClass)go).AcceptNothing(true);
 			HashSet<string> used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-			List<int> list2 = list.Select((string g) => ((GetBaseClass)go).AddOption(SafeName(g, used))).ToList();
+			HashSet<string> usedLocal = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			List<int> list2 = list.Select((string g) => ((GetBaseClass)go).AddOption(OptionPair.Of(SafeName(g, used), SafeName(WizardUi.GroupTitle(g, Terra.Core.Localization.French), usedLocal)))).ToList();
 			if (list2.Any((int i) => i <= 0))
 			{
 				return EditAllNumbered(job, list);
@@ -67,17 +62,9 @@ internal static class JobOptionPrompt
 
 	private static bool EditAllNumbered(Job job, List<string> groups)
 	{
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Expected O, but got Unknown
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Invalid comparison between Unknown and I4
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Invalid comparison between Unknown and I4
 		for (int i = 0; i < groups.Count; i++)
 		{
-			RhinoApp.WriteLine($"{i + 1}: {groups[i]}");
+			RhinoApp.WriteLine($"{i + 1}: {WizardUi.GroupTitle(groups[i], Terra.Core.Localization.French)}");
 		}
 		GetInteger val;
 		do
@@ -103,30 +90,6 @@ internal static class JobOptionPrompt
 
 	public static bool EditGroup(Job job, string group)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Expected O, but got Unknown
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0272: Invalid comparison between Unknown and I4
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Expected O, but got Unknown
-		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f8: Expected O, but got Unknown
-		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a7: Expected O, but got Unknown
-		//IL_038f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0392: Invalid comparison between Unknown and I4
-		//IL_0396: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0399: Invalid comparison between Unknown and I4
-		//IL_03e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ee: Expected O, but got Unknown
-		//IL_0453: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0458: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045e: Invalid comparison between Unknown and I4
-		//IL_0474: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0477: Invalid comparison between Unknown and I4
 		string group2 = group;
 		List<JobOption> list = JobOptions.All.Where((JobOption o) => o.Group == group2).ToList();
 		while (true)
@@ -135,6 +98,7 @@ internal static class JobOptionPrompt
 			((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.JobOptionPrompt.2", group2));
 			((GetBaseClass)val).AcceptNothing(true);
 			HashSet<string> used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			HashSet<string> usedLocal = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			Dictionary<int, (JobOption, OptionToggle)> dictionary = new Dictionary<int, (JobOption, OptionToggle)>();
 			Dictionary<int, JobOption> dictionary2 = new Dictionary<int, JobOption>();
 			Dictionary<int, (JobOption, OptionDouble)> dictionary3 = new Dictionary<int, (JobOption, OptionDouble)>();
@@ -147,29 +111,29 @@ internal static class JobOptionPrompt
 				if (type == typeof(bool))
 				{
 					OptionToggle item = new OptionToggle(obj is bool && (bool)obj, Terra.Core.Localization.T("opt.no"), Terra.Core.Localization.T("opt.yes"));
-					int key = ((GetBaseClass)val).AddOptionToggle(SafeName(item4.Name, used), ref item);
+					int key = ((GetBaseClass)val).AddOptionToggle(OptionPair.Of(SafeName(item4.Name, used), SafeName(Terra.UI.SettingsPanel.OptionLabel(item4), usedLocal)), ref item);
 					dictionary[key] = (item4, item);
 				}
 				else if (type.IsEnum)
 				{
-					int key2 = ((GetBaseClass)val).AddOptionList(SafeName(item4.Name, used), (IEnumerable<string>)item4.Choices, Math.Max(0, Array.IndexOf<string>(item4.Choices, obj?.ToString())));
+					int key2 = ((GetBaseClass)val).AddOptionList(OptionPair.Of(SafeName(item4.Name, used), SafeName(Terra.UI.SettingsPanel.OptionLabel(item4), usedLocal)), item4.Choices.Select((string c) => OptionPair.Of(c, ChoiceLabels.Text(item4.Path, c))).ToList(), Math.Max(0, Array.IndexOf<string>(item4.Choices, obj?.ToString())));
 					dictionary2[key2] = item4;
 				}
 				else if (type == typeof(double) && Nullable.GetUnderlyingType(item4.Type) == null)
 				{
 					OptionDouble item2 = new OptionDouble(Convert.ToDouble(obj, CultureInfo.InvariantCulture));
-					int key3 = ((GetBaseClass)val).AddOptionDouble(SafeName(item4.Name, used), ref item2);
+					int key3 = ((GetBaseClass)val).AddOptionDouble(OptionPair.Of(SafeName(item4.Name, used), SafeName(Terra.UI.SettingsPanel.OptionLabel(item4), usedLocal)), ref item2);
 					dictionary3[key3] = (item4, item2);
 				}
 				else if (type == typeof(int))
 				{
 					OptionInteger item3 = new OptionInteger(Convert.ToInt32(obj, CultureInfo.InvariantCulture));
-					int key4 = ((GetBaseClass)val).AddOptionInteger(SafeName(item4.Name, used), ref item3);
+					int key4 = ((GetBaseClass)val).AddOptionInteger(OptionPair.Of(SafeName(item4.Name, used), SafeName(Terra.UI.SettingsPanel.OptionLabel(item4), usedLocal)), ref item3);
 					dictionary4[key4] = (item4, item3);
 				}
 				else
 				{
-					int key5 = ((GetBaseClass)val).AddOption(SafeName(item4.Name, used), item4.GetText(job));
+					int key5 = ((GetBaseClass)val).AddOption(OptionPair.Of(SafeName(item4.Name, used), SafeName(Terra.UI.SettingsPanel.OptionLabel(item4), usedLocal)), OptionPair.Value(item4.GetText(job), item4.GetText(job)));
 					dictionary5[key5] = item4;
 				}
 			}

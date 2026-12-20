@@ -61,7 +61,7 @@ internal static class Pick
 				list2.Add(item2);
 			}
 			RhinoObject obj = val.Object(i).Object();
-			string item3 = (string.IsNullOrEmpty((obj != null) ? obj.Attributes.Name : null) ? $"curve {i + 1}" : val.Object(i).Object().Attributes.Name);
+			string item3 = (string.IsNullOrEmpty((obj != null) ? obj.Attributes.Name : null) ? Terra.Core.Localization.F("name.curve", i + 1) : val.Object(i).Object().Attributes.Name);
 			list.Add((item3, list2.ToArray(), val2.IsClosed));
 		}
 		return list;

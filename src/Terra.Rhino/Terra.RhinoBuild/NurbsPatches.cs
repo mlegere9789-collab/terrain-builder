@@ -55,7 +55,7 @@ public static class NurbsPatches
 					int num7 = exact.NodeToVertex.Get(window.Col0 + i, window.Row0 + k);
 					if (num7 < 0)
 					{
-						throw new TerraException(Messages.E150("NURBS patches need every node in the area"));
+						throw new TerraException(Messages.E150(Terra.Core.Localization.T("nurbs.needsnodes")));
 					}
 					var (num8, num9, num10) = xf.Apply(exact.Vertices[3 * num7], exact.Vertices[3 * num7 + 1], exact.Vertices[3 * num7 + 2]);
 					list2.Add(new Point3d(num8, num9, num10));
@@ -66,7 +66,7 @@ public static class NurbsPatches
 			NurbsSurface val = NurbsSurface.CreateThroughPoints((IEnumerable<Point3d>)list2, num11, num12, NurbsLayout.PatchDegree(num11, degree), NurbsLayout.PatchDegree(num12, degree), false, false);
 			if (val == null)
 			{
-				throw new TerraException(new Msg("E501", Severity.Block, "The smooth surface could not be built.", $"block {num5}-{num6} x {num3}-{num4}", "Use a mesh mode."));
+				throw new TerraException(new Msg("E501", Severity.Block, "The smooth surface could not be built.", Terra.Core.Localization.F("nurbs.block", num5.ToString(System.Globalization.CultureInfo.InvariantCulture), num6.ToString(System.Globalization.CultureInfo.InvariantCulture), num3.ToString(System.Globalization.CultureInfo.InvariantCulture), num4.ToString(System.Globalization.CultureInfo.InvariantCulture)), "Use a mesh mode."));
 			}
 			int num13 = 0;
 			Point3d val3;
@@ -74,7 +74,7 @@ public static class NurbsPatches
 			{
 				if ((num13++ & 0xF) == 0)
 				{
-					check?.Invoke($"patch {list.Count + 1}: node residuals");
+					check?.Invoke(Terra.Core.Localization.F("nurbs.check.resid", (list.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)));
 				}
 				((Rhino.Geometry.Surface)val).ClosestPoint(item2, out num14, out num15);
 				double val2 = num;
@@ -83,7 +83,7 @@ public static class NurbsPatches
 			}
 			if (num > Math.Max(joinTolerance, 1E-06) * 10.0)
 			{
-				throw new TerraException(new Msg("E501", Severity.Block, "NURBS patch does not pass through its nodes.", System.FormattableString.Invariant($"residual {num:G4}"), "Use a mesh mode."));
+				throw new TerraException(new Msg("E501", Severity.Block, "NURBS patch does not pass through its nodes.", Terra.Core.Localization.F("nurbs.residual", num.ToString("G4", System.Globalization.CultureInfo.InvariantCulture)), "Use a mesh mode."));
 			}
 			for (int l = num3; l < num4; l += Math.Max(1, (num4 - num3) / 8))
 			{
@@ -91,7 +91,7 @@ public static class NurbsPatches
 				{
 					double x = exact.Vertices[3 * exact.NodeToVertex.Get(window.Col0 + m, window.Row0 + l)] + 0.5 * (exact.Vertices[3 * exact.NodeToVertex.Get(window.Col0 + m + 1, window.Row0 + l)] - exact.Vertices[3 * exact.NodeToVertex.Get(window.Col0 + m, window.Row0 + l)]);
 					double y = exact.Vertices[3 * exact.NodeToVertex.Get(window.Col0 + m, window.Row0 + l) + 1] + 0.5 * (exact.Vertices[3 * exact.NodeToVertex.Get(window.Col0 + m, window.Row0 + l + 1) + 1] - exact.Vertices[3 * exact.NodeToVertex.Get(window.Col0 + m, window.Row0 + l) + 1]);
-					check?.Invoke($"patch {list.Count + 1}: between-node deviation");
+					check?.Invoke(Terra.Core.Localization.F("nurbs.check.dev", (list.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)));
 					if (triangleIndex.TrySample(x, y, out var z))
 					{
 						var (num16, num17, num18) = xf.Apply(x, y, z);
@@ -109,12 +109,12 @@ public static class NurbsPatches
 				list.Add(val6);
 			}
 		}
-		string text = "BETWEEN-NODE DEVIATION (estimate; not an error against the data)";
+		string text = Terra.Core.Localization.T("nurbs.devnote");
 		if (!NurbsLayout.Joinable(overlap))
 		{
-			return (breps: list, report: new PatchReport(list.Count, Joined: false, -1, num2, num, text + $"; patch overlap {overlap} nodes, patches overlap and are not joined"));
+			return (breps: list, report: new PatchReport(list.Count, Joined: false, -1, num2, num, text + Terra.Core.Localization.F("nurbs.overlapnote", overlap.ToString(System.Globalization.CultureInfo.InvariantCulture))));
 		}
-		check?.Invoke("joining the patches");
+		check?.Invoke(Terra.Core.Localization.T("nurbs.check.join"));
 		Brep[] array = Brep.JoinBreps((IEnumerable<Brep>)list, joinTolerance);
 		bool joined = array != null && array.Length == 1;
 		int nakedEdges = array?.Sum((Brep j) => ((IEnumerable<BrepEdge>)j.Edges).Count((BrepEdge e) => (int)e.Valence == 1)) ?? (-1);

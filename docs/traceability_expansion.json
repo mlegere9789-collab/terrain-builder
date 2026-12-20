@@ -5580,6 +5580,158 @@
     "Terra.Tests.FixG.CliExitCodeTests.MissingArgumentsPrintACapitalisedLocalisedUsageLineAndExitCode2",
     "Terra.Tests.FixG.CliExitCodeTests.TheHelpDocumentsEveryExitCodeAndShortVersionFlagWorks"
    ]
+  },
+  {
+   "id": "FQC4-01",
+   "module": "QC4",
+   "feature": "M-1: TerrainSettings opens the searchable list of every setting (the wizard's All settings window, with the ranked EN/FR search) when typed and the option menu when scripted; a real Language option (Auto, English, French) exists; every document statement about TerrainSettings is checked against what it offers",
+   "tests": [
+    "Terra.Tests.Qc4.SettingsCommandTests.TheCommandOpensTheSearchableListWhenTypedAndTheOptionMenuWhenScripted",
+    "Terra.Tests.Qc4.SettingsCommandTests.EveryOptionOfTheMenuIsAddedByTheCommandAndHasALabelInBothLanguages",
+    "Terra.Tests.Qc4.SettingsCommandTests.TheLanguageOptionReallyExistsAndChangesTheLanguage",
+    "Terra.Tests.Qc4.SettingsCommandTests.TheSearchesTheVerificationStepsTypeFindTheSettingsTheyName",
+    "Terra.Tests.Qc4.SettingsCommandTests.EveryDocumentThatSendsTheReaderToTerrainSettingsNamesSomethingThatExists"
+   ]
+  },
+  {
+   "id": "FQC4-02",
+   "module": "QC4",
+   "feature": "m-1: TerrainSet accepts the name alone and asks its value, so the space form of the documents works; no document gives a form the command refuses; the message is localised",
+   "tests": [
+    "Terra.Tests.Qc4.SettingsCommandTests.TerrainSetAcceptsTheNameAloneAndAsksItsValueSoTheSpaceFormOfTheDocumentsWorks",
+    "Terra.Tests.Qc4.SettingsCommandTests.NoDocumentGivesTerrainSetAFormTheCommandRefuses"
+   ]
+  },
+  {
+   "id": "FQC4-03",
+   "module": "QC4",
+   "feature": "M-2: the README (EN and FR), the manifest and the manual pages at the root of the offline folder and zip are generated from the current product by terra package docs (version, platforms, network statement from NetworkStatement); package.sh no longer ships the recovered ones and checks for stale sentences",
+   "tests": [
+    "Terra.Tests.Qc4.PackageDocsTests.ThePackageRootTextsAreGeneratedForThisVersionAndNameNothingStale",
+    "Terra.Tests.Qc4.PackageDocsTests.TheReadmesAreHonestAboutRhinoMacAndTheNetworkAndCarryTheGeneratedNetworkStatement",
+    "Terra.Tests.Qc4.PackageDocsTests.TheManualPagesCarryTheChaptersOfThisVersion",
+    "Terra.Tests.Qc4.PackageDocsTests.TheManifestIsTheOneInsideTheYakAndParses",
+    "Terra.Tests.Qc4.PackageDocsTests.TheScriptGeneratesTheRootTextsAndChecksThemInsteadOfCopyingTheRecoveredOnes",
+    "Terra.Tests.Qc4.PackageDocsTests.TheTerraPackageDocsVerbWritesTheFilesAndTheManualVerbShowsTheProductVersion"
+   ]
+  },
+  {
+   "id": "FQC4-04",
+   "module": "QC4",
+   "feature": "M-3: the wizard's estimate (BuildEstimate.Describe with a translated basis), the quick-plan problems, the live progress line and stage words, the drawing annotations, the AOI errors, the file-dialog titles and the stored names all come from the string table in English and French",
+   "tests": [
+    "Terra.Tests.Qc4.RemainingFixesTests.TheEstimateIsEnglishOnTheCommandLineToolAndFrenchInAFrenchWizard",
+    "Terra.Tests.Qc4.RemainingFixesTests.EveryBasisTheEstimatorsWriteHasAFrenchTranslation",
+    "Terra.Tests.Qc4.RemainingFixesTests.TheBasisOfRealEstimatesIsTranslated",
+    "Terra.Tests.Qc4.RemainingFixesTests.TheWizardSessionSaysItsEstimateAndItsProblemsThroughTheStringTable",
+    "Terra.Tests.Qc4.RemainingFixesTests.TheProgressLineIsBuiltFromTheStringTableInBothLanguages",
+    "Terra.Tests.Qc4.RemainingFixesTests.EveryStageIdThePipelineReportsHasAWordInBothLanguages",
+    "Terra.Tests.Qc4.RemainingFixesTests.TheTextOnTheDrawingFollowsTheLanguageAndNamesNoCountryByDefault"
+   ]
+  },
+  {
+   "id": "FQC4-05",
+   "module": "QC4",
+   "feature": "M-3: the literal-English guard sweeps every string literal of the Rhino layer (helpers, ToString-built texts, defaults, stored names), would have caught each text of the audit, and the job settings menu has localised names and choices",
+   "tests": [
+    "Terra.Tests.Qc4.LiteralEnglishSweepTests.NoStringLiteralOfTheRhinoLayerIsEnglishProseOutsideTheStringTable",
+    "Terra.Tests.Qc4.LiteralEnglishSweepTests.EveryTextTheAuditFoundWouldHaveBeenCaught",
+    "Terra.Tests.Qc4.LiteralEnglishSweepTests.AWordAssignedToAMessageVariableIsCaughtToo",
+    "Terra.Tests.Qc4.LiteralEnglishSweepTests.TheGuardDoesNotFlagKeysFormatsOrLogLines",
+    "Terra.Tests.Qc4.LiteralEnglishSweepTests.TheJobSettingsMenuHasLocalisedNamesAndChoices",
+    "Terra.Tests.Qc4.LiteralEnglishSweepTests.TheStoredNamesAreBuiltFromTheStringTable"
+   ]
+  },
+  {
+   "id": "FQC4-06",
+   "module": "QC4",
+   "feature": "M-4: a first-time user anywhere sees Find data for my place, the Online data switch with its consent text, and the IGN France button only inside France; the area is checked before the gate and the contact is recorded when the request is made",
+   "tests": [
+    "Terra.Tests.Qc4.DataStartTests.OutsideFranceTheNeutralFinderIsOfferedAndTheIgnButtonIsNot",
+    "Terra.Tests.Qc4.DataStartTests.InsideFranceTheIgnButtonIsOfferedBesideTheFinder",
+    "Terra.Tests.Qc4.DataStartTests.WithoutAnAreaOrWithoutANamedCrsTheIgnButtonIsHiddenButTheFinderIsThere",
+    "Terra.Tests.Qc4.DataStartTests.TheAreaIsCheckedBeforeTheGateSoAPersonOutsideFranceIsNeverToldToSwitchTheInternetOnForIgn",
+    "Terra.Tests.Qc4.DataStartTests.AContactIsRecordedWhenTheRequestIsAboutToBeMadeNotBeforeThePersonHasChosen",
+    "Terra.Tests.Qc4.DataStartTests.TheWizardHostsTheFinderTheSwitchAndTheLabelledIgnButtonInBothDataCards",
+    "Terra.Tests.Qc4.DataStartTests.TheTextsSayWhatTheButtonsDoInBothLanguages"
+   ]
+  },
+  {
+   "id": "FQC4-07",
+   "module": "QC4",
+   "feature": "m-2, m-3, m-10: TerrainAbout and the guide say what it prints (a summary of the network use), the Eto licence is BSD-3-Clause, the beginner text names no raw setting path and no 'not implemented' sentence",
+   "tests": [
+    "Terra.Tests.Qc4.SmallFixesTests.TheAboutTextsAreHonestAboutEtoTheServerAndTheNetworkList",
+    "Terra.Tests.Qc4.SmallFixesTests.BeginnerTextNamesNoRawSettingPathAndNoNotImplementedSentence"
+   ]
+  },
+  {
+   "id": "FQC4-08",
+   "module": "QC4",
+   "feature": "m-4: a document in Rhino's custom units uses its own scale (never silently metres); an unreadable scale says metres are assumed",
+   "tests": [
+    "Terra.Tests.Qc4.RemainingFixesTests.ACustomUnitDocumentUsesItsOwnScaleAndIsNeverSilentlyMetres"
+   ]
+  },
+  {
+   "id": "FQC4-09",
+   "module": "QC4",
+   "feature": "m-5: every undo record is opened by one helper that says what Rhino does with the name inside a command; no English literal undo names",
+   "tests": [
+    "Terra.Tests.Qc4.RemainingFixesTests.UndoRecordsAreOpenedInOnePlaceThatSaysWhatRhinoDoesWithTheName"
+   ]
+  },
+  {
+   "id": "FQC4-10",
+   "module": "QC4",
+   "feature": "m-6, m-7: Esc at the tutorial offer ends the command and keeps the offer; live progress goes through the command prompt, not a carriage return in the history",
+   "tests": [
+    "Terra.Tests.Qc4.SmallFixesTests.EscAtTheTutorialOfferEndsTheCommandAndKeepsTheOfferForNextTime",
+    "Terra.Tests.Qc4.SmallFixesTests.NoLiveProgressLineIsWrittenWithACarriageReturnIntoTheCommandHistory"
+   ]
+  },
+  {
+   "id": "FQC4-11",
+   "module": "QC4",
+   "feature": "m-8: the guide names the package folder as the script builds it and no longer states an unchecked mapping of Rhino versions to runtime folders",
+   "tests": [
+    "Terra.Tests.Qc4.RemainingFixesTests.TheStartHereGuideNamesThePackageAsTheScriptBuildsItAndDoesNotStateAnUnverifiedRuntimeMapping"
+   ]
+  },
+  {
+   "id": "FQC4-12",
+   "module": "QC4",
+   "feature": "m-9: the contour interval offered follows the relief unless the person set one; the area boxes and prompts name the unit of the coordinate system",
+   "tests": [
+    "Terra.Tests.Qc4.RemainingFixesTests.TheContourDefaultFollowsTheReliefUnlessThePersonSetOne",
+    "Terra.Tests.Qc4.RemainingFixesTests.AnIntervalThePersonChoseAndAnUnknownReliefAreKept",
+    "Terra.Tests.Qc4.RemainingFixesTests.TheAreaIsNamedInTheUnitOfItsCoordinateSystem"
+   ]
+  },
+  {
+   "id": "FQC4-13",
+   "module": "QC4",
+   "feature": "m-11: the verification steps can be followed literally (the real minimum window size, the language path on Windows, Mac and through the plug-in, the Earth anchor command)",
+   "tests": [
+    "Terra.Tests.Qc4.SmallFixesTests.TheVerificationStepsCanBeFollowedLiterally"
+   ]
+  },
+  {
+   "id": "FQC4-14",
+   "module": "QC4",
+   "feature": "m-12: no country is named alone in a label (the IGN imagery setting says France, CRS names come from the CRS library, the drawing text names the datum of the job)",
+   "tests": [
+    "Terra.Tests.Qc4.RemainingFixesTests.NoCountryNameStandsAloneInTheLabelsOfTheRhinoLayer"
+   ]
+  },
+  {
+   "id": "FQC4-15",
+   "module": "QC4",
+   "feature": "The rows of the QC-4 fix round name tests that exist, and every test of the round is named by a row",
+   "tests": [
+    "Terra.Tests.Qc4.Qc4TraceabilityTests.EveryQc4RowNamesRealTests",
+    "Terra.Tests.Qc4.Qc4TraceabilityTests.EveryQc4TestIsCoveredByARow"
+   ]
   }
  ]
 }

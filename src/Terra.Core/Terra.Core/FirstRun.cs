@@ -29,4 +29,31 @@ public static class FirstRun
 		}
 		return "Première visite ? Tapez un lieu dans la case en haut du panneau (par exemple Kyoto, Japon, ou 35.0116, 135.7681), appuyez sur Aller, et Terrain Builder liste les données disponibles à cet endroit. Ou utilisez Ajouter des fichiers si vous avez déjà des dalles.";
 	}
+
+	/// <summary>What the person did at the one-time offer of the tutorial.</summary>
+	public enum OfferAnswer
+	{
+		/// <summary>Chose to run the tutorial.</summary>
+		RunTutorial,
+		/// <summary>Chose "later" or pressed Enter: go on with the wizard.</summary>
+		Later,
+		/// <summary>Pressed Esc: they did not answer, they want out.</summary>
+		Cancelled
+	}
+
+	/// <summary>What the command does after the offer: Esc ends the command (no wizard) and the offer comes back next time, since it was not answered (QC-4 m-6).</summary>
+	public readonly record struct OfferOutcome(bool StartTutorial, bool OpenWizard, bool MarkOffered);
+
+	public static OfferOutcome AfterOffer(OfferAnswer answer)
+	{
+		switch (answer)
+		{
+		case OfferAnswer.RunTutorial:
+			return new OfferOutcome(true, false, true);
+		case OfferAnswer.Later:
+			return new OfferOutcome(false, true, true);
+		default:
+			return new OfferOutcome(false, false, false);
+		}
+	}
 }

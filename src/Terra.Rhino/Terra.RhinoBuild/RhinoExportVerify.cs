@@ -88,7 +88,7 @@ public static class RhinoExportVerify
 		foreach (RhinoExportObject original in originals)
 		{
 			string text = ((originals.Count > 1) ? (format + " (" + original.Part + ")") : format);
-			step?.Invoke(text + ": comparing", ++num, originals.Count);
+			step?.Invoke(Terra.Core.Localization.F("ev.comparing", text), ++num, originals.Count);
 			BoundingBox boundingBox = original.Geometry.GetBoundingBox(true);
 			(GeometryBase g, int i)? pair = null;
 			double num2 = double.MaxValue;
@@ -106,9 +106,9 @@ public static class RhinoExportVerify
 			}
 			if (!pair.HasValue)
 			{
-				RoundTripError t = new RoundTripError(text, path, bytes, FaceCount(original.Geometry), 0, double.PositiveInfinity, 0.0, double.NaN, double.NaN, double.PositiveInfinity, 0.0, double.PositiveInfinity, 0.0, UnitsStamped: false, "", "", Passed: false, "No " + ((original.Geometry is Mesh) ? "mesh" : "Brep") + " of this part was found after the file was imported again.");
+				RoundTripError t = new RoundTripError(text, path, bytes, FaceCount(original.Geometry), 0, double.PositiveInfinity, 0.0, double.NaN, double.NaN, double.PositiveInfinity, 0.0, double.PositiveInfinity, 0.0, UnitsStamped: false, "", "", Passed: false, Terra.Core.Localization.F("ev.nopart", Terra.Core.Localization.T((original.Geometry is Mesh) ? "ev.kind.mesh" : "ev.kind.brep")));
 				list.Add(ReimportMeasure.ToResult(t, text));
-				list2.Add(text + ": nothing re-imported");
+				list2.Add(Terra.Core.Localization.F("ev.nothing", text));
 				continue;
 			}
 			list3.RemoveAll(((GeometryBase g, int i) x) => x.i == pair.Value.i);
@@ -134,9 +134,9 @@ public static class RhinoExportVerify
 					bool flag = item4 || item8;
 					double num5 = ReimportMeasure.FileTolerance(item2, flag);
 					Aoi aoi = AoiOfMesh(item2, xf, aois);
-					RoundTripError roundTripError = ReimportMeasure.Measure(text, path, bytes, item2, item3, val.IsClosed ? original.TopTriangles : 0, item5, item6, item7, val.IsClosed, src, aoi, xf, original.EffectiveError, num5, num4 <= Math.Max(num5, 1E-09), System.FormattableString.Invariant($"document units {units}; bounding box corners differ by {num4:G4}"), flag ? "single precision (Rhino mesh)" : "double precision");
+					RoundTripError roundTripError = ReimportMeasure.Measure(text, path, bytes, item2, item3, val.IsClosed ? original.TopTriangles : 0, item5, item6, item7, val.IsClosed, src, aoi, xf, original.EffectiveError, num5, num4 <= Math.Max(num5, 1E-09), Terra.Core.Localization.F("ev.units", units, num4.ToString("G4", System.Globalization.CultureInfo.InvariantCulture)), Terra.Core.Localization.T(flag ? "ev.prec.single" : "ev.prec.double"));
 					list.Add(ReimportMeasure.ToResult(roundTripError, text));
-					list2.Add(System.FormattableString.Invariant($"{text}: max vertex dev {roundTripError.MaxVertexDeviation:G4} (limit {roundTripError.VertexTolerance:G3}); node |dz| {roundTripError.MaxNodeDeviation:G4} m (limit {roundTripError.NodeTolerance:G3}); faces {roundTripError.ReimportFaces:N0}/{roundTripError.Faces:N0}{(roundTripError.Passed ? " PASS" : " FAIL")}"));
+					list2.Add(Terra.Core.Localization.F("ev.line.mesh", text, roundTripError.MaxVertexDeviation.ToString("G4", System.Globalization.CultureInfo.InvariantCulture), roundTripError.VertexTolerance.ToString("G3", System.Globalization.CultureInfo.InvariantCulture), roundTripError.MaxNodeDeviation.ToString("G4", System.Globalization.CultureInfo.InvariantCulture), roundTripError.NodeTolerance.ToString("G3", System.Globalization.CultureInfo.InvariantCulture), roundTripError.ReimportFaces.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), roundTripError.Faces.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), Terra.Core.Localization.T(roundTripError.Passed ? "cmd.pass" : "cmd.fail")));
 					continue;
 				}
 			}
@@ -147,16 +147,16 @@ public static class RhinoExportVerify
 				Brep val4 = (Brep)(object)((item is Brep) ? item : null);
 				if (val4 != null)
 				{
-					step?.Invoke(text + ": Brep volume", num, originals.Count);
+					step?.Invoke(Terra.Core.Localization.F("ev.step.vol", text), num, originals.Count);
 					VolumeMassProperties obj = VolumeMassProperties.Compute(val3);
 					double num6 = ((obj != null) ? obj.Volume : double.NaN);
-					step?.Invoke(text + ": Brep volume (re-imported)", num, originals.Count);
+					step?.Invoke(Terra.Core.Localization.F("ev.step.volre", text), num, originals.Count);
 					VolumeMassProperties obj2 = VolumeMassProperties.Compute(val4);
 					double num7 = ((obj2 != null) ? obj2.Volume : double.NaN);
-					step?.Invoke(text + ": Brep area", num, originals.Count);
+					step?.Invoke(Terra.Core.Localization.F("ev.step.area", text), num, originals.Count);
 					AreaMassProperties obj3 = AreaMassProperties.Compute(val3);
 					double num8 = ((obj3 != null) ? obj3.Area : double.NaN);
-					step?.Invoke(text + ": Brep area (re-imported)", num, originals.Count);
+					step?.Invoke(Terra.Core.Localization.F("ev.step.areare", text), num, originals.Count);
 					AreaMassProperties obj4 = AreaMassProperties.Compute(val4);
 					double num9 = ((obj4 != null) ? obj4.Area : double.NaN);
 					double num10 = ((num6 != 0.0 && Compat.IsFinite(num6)) ? (Math.Abs(num7 - num6) / Math.Abs(num6)) : Math.Abs(num7 - num6));
@@ -166,19 +166,19 @@ public static class RhinoExportVerify
 					double num13 = 1E-06 * num12;
 					bool flag2 = val3.Faces.Count == val4.Faces.Count;
 					bool flag3 = num4 <= num13 && num10 <= 1E-06 && num11 <= 1E-06 && flag2 && ((CommonObject)val4).IsValid;
-					RoundTripError t2 = new RoundTripError(text, path, bytes, val3.Faces.Count, val4.Faces.Count, num4, num13, num6, num7, num10, 1E-06, double.NaN, 0.0, num4 <= num13, System.FormattableString.Invariant($"document units {units}; bounding box corners differ by {num4:G4}"), "Brep", flag3, System.FormattableString.Invariant($"Brep: compared by volume, area (relative difference {num11:G3}), face count and bounding box; node re-sampling needs a mesh (use Output = Both to export the verified mesh as well). Imported Brep valid: {((CommonObject)val4).IsValid}."));
+					RoundTripError t2 = new RoundTripError(text, path, bytes, val3.Faces.Count, val4.Faces.Count, num4, num13, num6, num7, num10, 1E-06, double.NaN, 0.0, num4 <= num13, Terra.Core.Localization.F("ev.units", units, num4.ToString("G4", System.Globalization.CultureInfo.InvariantCulture)), "Brep", flag3, Terra.Core.Localization.F("ev.brepnote", num11.ToString("G3", System.Globalization.CultureInfo.InvariantCulture), Terra.Core.Localization.T(((CommonObject)val4).IsValid ? "cmd.yes" : "cmd.no")));
 					list.Add(ReimportMeasure.ToResult(t2, text));
-					list2.Add(System.FormattableString.Invariant($"{text}: Brep volume rel diff {num10:G3}, area rel diff {num11:G3}, faces {val4.Faces.Count}/{val3.Faces.Count}{(flag3 ? " PASS" : " FAIL")}"));
+					list2.Add(Terra.Core.Localization.F("ev.line.brep", text, num10.ToString("G3", System.Globalization.CultureInfo.InvariantCulture), num11.ToString("G3", System.Globalization.CultureInfo.InvariantCulture), val4.Faces.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), val3.Faces.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), Terra.Core.Localization.T(flag3 ? "cmd.pass" : "cmd.fail")));
 					continue;
 				}
 			}
-			RoundTripError t3 = new RoundTripError(text, path, bytes, FaceCount(original.Geometry), FaceCount(item), num4, 0.0, double.NaN, double.NaN, double.NaN, 0.0, double.NaN, 0.0, UnitsStamped: false, "", "", Passed: false, "The object came back as a different kind of geometry (" + ((object)item).GetType().Name + ").");
+			RoundTripError t3 = new RoundTripError(text, path, bytes, FaceCount(original.Geometry), FaceCount(item), num4, 0.0, double.NaN, double.NaN, double.NaN, 0.0, double.NaN, 0.0, UnitsStamped: false, "", "", Passed: false, Terra.Core.Localization.F("ev.kinddiff", ((object)item).GetType().Name));
 			list.Add(ReimportMeasure.ToResult(t3, text));
-			list2.Add(text + ": came back as " + ((object)item).GetType().Name + " FAIL");
+			list2.Add(Terra.Core.Localization.F("ev.cameback", text, ((object)item).GetType().Name, Terra.Core.Localization.T("cmd.fail")));
 		}
 		if (list3.Count > 0)
 		{
-			list2.Add($"{list3.Count} more object(s) were re-imported than were exported.");
+			list2.Add(Terra.Core.Localization.F("ev.extra", list3.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)));
 		}
 		detail = string.Join("; ", list2);
 		return list;
@@ -201,7 +201,7 @@ public static class RhinoExportVerify
 			Mesh val = list2.OrderBy((Mesh m) => CornerDistance(bb, ((GeometryBase)m).GetBoundingBox(true))).FirstOrDefault();
 			if (val == null)
 			{
-				list.Add(ReimportMeasure.ToResult(new RoundTripError(format2, path, bytes, part.Triangles.Length / 3, 0, double.PositiveInfinity, 0.0, double.NaN, double.NaN, double.PositiveInfinity, 0.0, double.PositiveInfinity, 0.0, UnitsStamped: false, "", "", Passed: false, "Nothing was re-imported for this part."), format2));
+				list.Add(ReimportMeasure.ToResult(new RoundTripError(format2, path, bytes, part.Triangles.Length / 3, 0, double.PositiveInfinity, 0.0, double.NaN, double.NaN, double.PositiveInfinity, 0.0, double.PositiveInfinity, 0.0, UnitsStamped: false, "", "", Passed: false, Terra.Core.Localization.T("ev.nothing.part")), format2));
 				continue;
 			}
 			list2.Remove(val);
@@ -212,7 +212,7 @@ public static class RhinoExportVerify
 			bool item4 = tuple.singlePrecision;
 			double num = CornerDistance(bb, ((GeometryBase)val).GetBoundingBox(true));
 			double val2 = ReimportMeasure.FileTolerance(part.Vertices, item4);
-			RoundTripError t = ReimportMeasure.Measure(res, part, format2, path, bytes, item, item2, item3, item4, num <= Math.Max(val2, 1E-09), System.FormattableString.Invariant($"document units {doc.ModelUnitSystem}; bounding box corners differ by {num:G4}"));
+			RoundTripError t = ReimportMeasure.Measure(res, part, format2, path, bytes, item, item2, item3, item4, num <= Math.Max(val2, 1E-09), Terra.Core.Localization.F("ev.units", doc.ModelUnitSystem.ToString(), num.ToString("G4", System.Globalization.CultureInfo.InvariantCulture)));
 			list.Add(ReimportMeasure.ToResult(t, format2));
 		}
 		return list;
