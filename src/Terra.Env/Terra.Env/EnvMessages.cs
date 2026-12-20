@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Terra.Core;
 
 namespace Terra.Env;
@@ -91,6 +92,23 @@ public static class EnvMessages
 		return Make("I1059", "", network, cached, missing);
 	}
 
+	private static readonly Regex Placeholder = new Regex("\\{(\\d+)\\}", RegexOptions.CultureInvariant);
+
+	private static readonly Regex EscapedPlaceholder = new Regex("\\\\\\{(\\d+)\\}", RegexOptions.CultureInvariant);
+
+	private static string Fill(string frTemplate, Match match, string firstGroupOverride)
+	{
+		return Placeholder.Replace(frTemplate, (Match x) =>
+		{
+			if (x.Groups[1].Value == "0" && firstGroupOverride != null)
+			{
+				return firstGroupOverride;
+			}
+			Group g = match.Groups["n" + x.Groups[1].Value];
+			return g.Success ? g.Value : x.Value;
+		});
+	}
+
 	/// <summary>The text of a message in a chosen language, without reading or changing the interface language of the moment (reports must be the same whatever it is).</summary>
 	public static string Format(Msg m, bool french)
 	{
@@ -112,33 +130,26 @@ public static class EnvMessages
 				{
 					continue;
 				}
-				System.Text.RegularExpressions.Match match = System.Text.RegularExpressions.Regex.Match(m.Text, "^" + System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Escape(template), "\\\\\\{(\\d+)\\}", "(?<n$1>.*?)") + "$", System.Text.RegularExpressions.RegexOptions.Singleline | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+				string pattern = "^" + EscapedPlaceholder.Replace(Regex.Escape(template), "(?<n$1>.*?)") + "$";
+				Match match = Regex.Match(m.Text, pattern, RegexOptions.Singleline | RegexOptions.CultureInvariant);
 				if (!match.Success)
 				{
 					continue;
 				}
+				string topic = null;
 				if (m.Code == "E1051" || m.Code == "W1056")
 				{
-					string word = match.Groups["n0"].Value;
-					string key = "env.topic." + word;
-					if (word.Length > 0 && fr.ContainsKey(key))
+					string key = "env.topic." + match.Groups["n0"].Value;
+					if (fr.TryGetValue(key, out string word))
 					{
-						text = System.Text.RegularExpressions.Regex.Replace(frTemplate, "\\{0\\}", fr[key].Replace("$", "$$"));
-						text = System.Text.RegularExpressions.Regex.Replace(text, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
-						fix = m.Fix;
-						if (fr.TryGetValue("msg." + m.Code + ".fix" + sfx, out string ff2) && ff2.Length > 0)
-						{
-							fix = ff2;
-						}
-						evidence = fr[key];
-						break;
+						topic = word;
+						evidence = word;
 					}
 				}
-				text = System.Text.RegularExpressions.Regex.Replace(frTemplate, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
-				string fixEn = en.TryGetValue("msg." + m.Code + ".fixen" + sfx, out string fe) ? fe : "";
+				text = Fill(frTemplate, match, topic);
 				if (fr.TryGetValue("msg." + m.Code + ".fix" + sfx, out string ff) && ff.Length > 0)
 				{
-					fix = System.Text.RegularExpressions.Regex.Replace(ff, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
+					fix = Fill(ff, match, topic);
 				}
 				break;
 			}
