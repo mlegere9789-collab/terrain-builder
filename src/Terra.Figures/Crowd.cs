@@ -309,7 +309,6 @@ public static class CrowdPlanner
 			maxT = Math.Max(maxT, t);
 		}
 		// people stand along the line facing the flow direction; the head of the queue is at the maxT end
-		int lines = 1;
 		double px = -dy, py = dx;
 		int placed = 0;
 		for (int line = 0; line < 40 && placed < wanted; line++)

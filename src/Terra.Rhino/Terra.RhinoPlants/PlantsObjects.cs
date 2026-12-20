@@ -71,7 +71,7 @@ public static class PlantsObjects
 	public static int EnsureBlock(RhinoDoc doc, GardenBlock block, FMesh mesh, double unitsPerMetre, out bool created)
 	{
 		string fp = mesh.Fingerprint();
-		InstanceDefinition existing = doc.InstanceDefinitions.Find(block.Name, true);
+		InstanceDefinition existing = doc.InstanceDefinitions.Find(block.Name);
 		if (existing != null && (existing.Description ?? "").Contains("[fp:" + fp.Substring(0, 16) + "]"))
 		{
 			created = false;

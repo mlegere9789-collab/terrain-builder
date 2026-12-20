@@ -115,7 +115,7 @@ public static class EnvCharts
 
 	public static string WindRose(ClimateNormals c, EnvFormat f)
 	{
-		const double S = 320.0, CX = 160.0, CY = 160.0, RMAX = 112.0;
+		const double CX = 160.0, CY = 160.0, RMAX = 112.0;
 		double max = c.WindRose.Max();
 		if (!(max > 0.0))
 		{

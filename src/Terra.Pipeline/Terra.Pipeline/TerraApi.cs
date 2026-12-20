@@ -11,7 +11,7 @@ namespace Terra.Pipeline;
 
 public static class TerraApi
 {
-	public static string Version => typeof(TerraApi).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+	public static string Version => ProductVersion.Short;
 
 	public static Job NewJob()
 	{

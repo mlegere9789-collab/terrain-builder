@@ -74,7 +74,6 @@ public static class ContourLabeler
 					}
 					num4 = num / 2.0;
 				}
-				bool flag = false;
 				double[] array2 = new double[9] { 0.0, 0.1, -0.1, 0.2, -0.2, 0.3, -0.3, 0.4, -0.4 };
 				foreach (double num5 in array2)
 				{
@@ -85,7 +84,6 @@ public static class ContourLabeler
 						if (!(contourLabel == null) && !Collides(contourLabel, list, grid, cell))
 						{
 							Add(contourLabel, list, grid, cell);
-							flag = true;
 							break;
 						}
 					}

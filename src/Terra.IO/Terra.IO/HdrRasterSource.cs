@@ -145,7 +145,7 @@ public sealed class HdrRasterSource : IRawRaster, IElevationSource, IDisposable
 
 	public static string? FindDataFile(string hdrPath)
 	{
-		string path = Path.GetDirectoryName(hdrPath) ?? "";
+		string path = Terra.Core.FolderPath.Of(hdrPath);
 		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(hdrPath);
 		List<string> list = new List<string> { Path.Combine(path, fileNameWithoutExtension) };
 		string[] array = new string[11]

@@ -146,7 +146,7 @@ internal static class EnvCli
 		}
 		if (!havePlace && !(haveLat && haveLon))
 		{
-			Console.Error.WriteLine("usage: terra env --lat N --lon N | --place \"Valparaiso, Chile\"  [--elevation M] [--zone ZONE] [--online | --offline] [--cache DIR] [--topics all|weather,climate,soil,hazards,elevation] [--units metric|imperial] [--format html|text|json|all] [--out DIR] [--french]   (terra env providers lists the services)");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra env --lat N --lon N | --place \"Valparaiso, Chile\"  [--elevation M] [--zone ZONE] [--online | --offline] [--cache DIR] [--topics all|weather,climate,soil,hazards,elevation] [--units metric|imperial] [--format html|text|json|all] [--out DIR] [--french]   (terra env providers lists the services)");
 			return 2;
 		}
 		if (haveLat != haveLon && !havePlace)

@@ -148,7 +148,6 @@ internal static class FloraCommon
 	{
 		polygon = null;
 		whyKey = null;
-		double tol = RhinoMath.ZeroTolerance;
 		BoundingBox box = c.GetBoundingBox(true);
 		double plan = Math.Max(box.Max.X - box.Min.X, box.Max.Y - box.Min.Y);
 		if (plan <= 0 || (box.Max.Z - box.Min.Z) > 0.5 * plan)

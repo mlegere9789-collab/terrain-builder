@@ -385,10 +385,10 @@ public static class Estimates
 							num5++;
 							int num7 = i * W + j;
 							int num8 = i * W + j + 1;
-							bool flag2;
-							array[(i + 1) * W + j] = (flag2 = (array[(i + 1) * W + j + 1] = true));
-							array[num8] = (flag2 = flag2);
-							array[num7] = flag2;
+							array[(i + 1) * W + j + 1] = true;
+							array[(i + 1) * W + j] = true;
+							array[num8] = true;
+							array[num7] = true;
 						}
 					}
 				}

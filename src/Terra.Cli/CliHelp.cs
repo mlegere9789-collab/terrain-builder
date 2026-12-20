@@ -68,7 +68,7 @@ internal static class CliHelp
 		new CliVerb("snapshot", "dev", new[] { "terra snapshot <job> [--out dir] [--check file]" }),
 		new CliVerb("stack", "dev", new[] { "terra stack <job> [--out dir] [--units-to-mm n]" }),
 		new CliVerb("golden", "dev", new[] { "terra golden [folder] [--tile-nodes 2000]" }),
-		new CliVerb("fit-estimator", "dev", new[] { "terra fit-estimator [folder]" }),
+		new CliVerb("fit-estimator", "dev", new[] { "terra fit-estimator <folder> [--pattern *.tif] [--table] [--pilot]" }),
 		new CliVerb("estimate-bench", "dev", new[] { "terra estimate-bench [--size N] [--e metres] [--adaptive]" }),
 		new CliVerb("scale", "dev", new[] { "terra scale [--sizes list] [--mosaic folder] [--gate]" }),
 		new CliVerb("fuzz", "dev", new[] { "terra fuzz [--iterations N] [--seed N] [--timeout-seconds N] [--save dir]" }),
@@ -114,7 +114,7 @@ internal static class CliHelp
 
 	public static bool WantsVersion(string[] a)
 	{
-		return a.Length >= 1 && (a[0] == "--version" || a[0] == "-V" || a[0] == "version");
+		return a.Length >= 1 && (a[0] == "--version" || a[0] == "-V" || a[0] == "-v" || a[0] == "version");
 	}
 
 	public static int Version(TextWriter o)
@@ -184,9 +184,13 @@ internal static class CliHelp
 		}
 		sb.AppendLine();
 		sb.AppendLine(Localization.T("cli.help.langline"));
+		sb.AppendLine(Localization.T("cli.help.exitcodes"));
 		sb.Append(Localization.T("cli.help.more"));
 		return sb.ToString();
 	}
+
+	/// <summary>"Usage: " / "Utilisation : " in the language of the run, for the one-line usage a command prints when its arguments are missing (the syntax itself is the same in both languages).</summary>
+	public static string UsagePrefix => Localization.T("cli.usage") + " ";
 
 	/// <summary>The usage lines of a command (empty for an unknown one).</summary>
 	public static string UsageText(string verb)
@@ -230,6 +234,16 @@ internal static class CliHelp
 		if (ex is UnauthorizedAccessException || ex is IOException)
 		{
 			return Problem(verb, "cli.err.access", ex.Message);
+		}
+		if (ex is System.Text.Json.JsonException)
+		{
+			// a job, preset or settings file that is not valid JSON is a mistake of the user's file, not a failure of the tool
+			return Problem(verb, "cli.err.json", ex.Message.Replace("\r", "").Split('\n')[0]);
+		}
+		if (ex is Terra.Geodesy.CrsException)
+		{
+			// an unknown or unusable coordinate system: its own text already says what to type instead
+			return Problem(verb, "cli.err.crs", ex.Message.Replace("\r", "").Split('\n')[0]);
 		}
 		if (ex is ArgumentException || ex is InvalidOperationException && ex.Message.IndexOf("Sequence contains", StringComparison.Ordinal) >= 0)
 		{

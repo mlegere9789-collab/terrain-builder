@@ -96,8 +96,8 @@ internal static class AnyPlaceCli
 		string text = Text(a, 1, "--side", "--lang", "--crs");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine("usage: terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
+			return 2;
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
@@ -177,8 +177,8 @@ internal static class AnyPlaceCli
 		string text = Text(a, 1, "--provider", "--side", "--kind", "--out", "--cache", "--folder", "--lang");
 		if (p == null || text.Length == 0)
 		{
-			Console.Error.WriteLine("usage: terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]\n       (terra providers lists the ids)");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]\n       (terra providers lists the ids)");
+			return 2;
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
@@ -242,8 +242,8 @@ internal static class AnyPlaceCli
 			string folder = a.Length > 2 && !a[2].StartsWith("--", StringComparison.Ordinal) ? a[2] : "";
 			if (folder.Length == 0 || !Directory.Exists(folder))
 			{
-				Console.Error.WriteLine("usage: terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
+				return 2;
 			}
 			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr")));
 			return 0;
@@ -257,8 +257,8 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
+				return 2;
 			}
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
 			if (spec.IconFile.Length == 0)
@@ -314,8 +314,8 @@ internal static class AnyPlaceCli
 			string pkg = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--root", "\u0001"));
 			if (pkg == null)
 			{
-				Console.Error.WriteLine("usage: terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]");
+				return 2;
 			}
 			string root = Opt(a, "--root", LocalInstaller.DefaultPackagesRoot());
 			InstallResult r = LocalInstaller.Install(pkg, root, Flag(a, "--keep-old"));

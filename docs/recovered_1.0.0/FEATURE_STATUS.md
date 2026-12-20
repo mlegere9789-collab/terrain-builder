@@ -1,6 +1,6 @@
 # Feature status against the plan (Rhino 8 LiDAR Terrain Plug-in, plan v1.0)
 
-Regenerated from the independent traceability audit 2 (/tmp/agents/audit_traceability2.md, snapshot commit 96d8840) by reading the code and the tests; the earlier status tables were not reused. Every one of the 174 plan feature IDs is listed. Nothing is hidden: where the plan asks for something this build does not do, the row says so.
+Regenerated from the independent traceability audit 2 (<work-folder>/audit_traceability2.md, snapshot commit 96d8840) by reading the code and the tests; the earlier status tables were not reused. Every one of the 174 plan feature IDs is listed. Nothing is hidden: where the plan asks for something this build does not do, the row says so.
 
 Legend
 - **T** implemented in Rhino-independent code AND exercised by an automated test that would fail if it broke (the test is named in the audit report). Where a thin Rhino/Eto front end sits on top, the note says that this front end is compile-only.
@@ -9,7 +9,7 @@ Legend
 - **N** not implemented. (No feature ID is N in this build.)
 
 Totals (174 IDs): **T 126, C 48, P 0, N 0**. Priority M (98): T 67, C 31, P 0, N 0. No feature is partial. A row is T only when its key sentence is exercised headless; C-09, C-10, C-12, F-10, DG-03, X-09 and Y-02 are C because the sentence of the row (Rhino materials, layers, document text, the Rhino section command, the credit inside Rhino-written files, Yak package updates) is code that has never run.
-Test state: see the test counts in `docs/AUDIT_AND_QC_LOG.md` (last full run on record: 2,383 tests, of which 2,367 passed and 16 were skipped because an optional Python oracle was not installed; 0 failed). Tests that need the 14 real IGN tiles read `/tmp/agents/realdata` (or `TERRA_REALDATA`), which is not part of the repository.
+Test state: see the test counts in `docs/AUDIT_AND_QC_LOG.md` (last full run on record: 2,383 tests, of which 2,367 passed and 16 were skipped because an optional Python oracle was not installed; 0 failed). Tests that need the 14 real IGN tiles read `<work-folder>/realdata` (or `TERRA_REALDATA`), which is not part of the repository.
 
 
 ## 6.1 Data ingest

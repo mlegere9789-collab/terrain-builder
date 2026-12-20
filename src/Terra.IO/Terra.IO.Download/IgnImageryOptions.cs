@@ -58,7 +58,7 @@ public sealed class IgnImageryOptions
 	public TimeSpan BackoffMax { get; set; } = TimeSpan.FromSeconds(60.0);
 
 
-	public string UserAgent { get; set; } = "TerrainBuilder/1.0 (IGN imagery, opt-in; contact: see plug-in about box)";
+	public string UserAgent { get; set; } = "TerrainBuilder/" + Terra.Core.ProductVersion.Short + " (IGN imagery, opt-in; contact: see plug-in about box)";
 
 
 	public string Attribution { get; set; } = "IGN - BD ORTHO (Geoplateforme)";

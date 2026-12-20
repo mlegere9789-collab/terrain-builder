@@ -16,7 +16,7 @@ public sealed class Job
 	public int Schema { get; set; } = 1;
 
 
-	public string Plugin { get; set; } = "1.0.0";
+	public string Plugin { get; set; } = ProductVersion.Short;
 
 
 	public string Rhino { get; set; } = "";

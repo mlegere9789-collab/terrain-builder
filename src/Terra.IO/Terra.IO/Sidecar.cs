@@ -143,7 +143,7 @@ public sealed record Sidecar(double[]? Bbox, IReadOnlyDictionary<string, string>
 	public static IReadOnlyList<string> CandidatePaths(string rasterPath)
 	{
 		string rasterPath2 = rasterPath;
-		string text = Path.GetDirectoryName(rasterPath2) ?? ".";
+		string text = Terra.Core.FolderPath.Of(rasterPath2);
 		List<string> list = new List<string>
 		{
 			rasterPath2 + ".json",

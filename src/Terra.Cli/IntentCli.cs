@@ -48,8 +48,8 @@ internal static class IntentCli
 		}
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine("usage: terra do \"request\" [--lang en|fr] [--today yyyy-MM-dd] [--site lat,lon] [--select person|tree|lawn|building|wall|roof] [--trace]");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra do \"request\" [--lang en|fr] [--today yyyy-MM-dd] [--site lat,lon] [--select person|tree|lawn|building|wall|roof] [--trace]");
+			return 2;
 		}
 		ctx.Today = today;
 		ctx.Lang = lang;

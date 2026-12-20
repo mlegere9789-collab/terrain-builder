@@ -49,8 +49,8 @@ internal static class GeoCli
 		}
 		if (aoi == null)
 		{
-			Console.Error.WriteLine("usage: terra origin (--job file.terrajob | --aoi xmin,ymin,xmax,ymax) --mode sw|center|picked|custom|raw [--round 100] [--x X --y Y --z Z] [--write]");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra origin (--job file.terrajob | --aoi xmin,ymin,xmax,ymax) --mode sw|center|picked|custom|raw [--round 100] [--x X --y Y --z Z] [--write]");
+			return 2;
 		}
 		OriginChoice originChoice = new OriginChoice();
 		OriginChoice originChoice2 = originChoice;
@@ -179,8 +179,8 @@ internal static class GeoCli
 	{
 		if (a.Length < 4)
 		{
-			Console.Error.WriteLine("usage: terra height <lon> <lat> <z> [--to-ellipsoidal] [--grid file]   (lon/lat in degrees, RGF93; default converts ellipsoidal h to IGN69 H)");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--grid file]   (lon/lat in degrees, RGF93; default converts ellipsoidal h to IGN69 H)");
+			return 2;
 		}
 		double lonDeg = double.Parse(a[1], Inv);
 		double latDeg = double.Parse(a[2], Inv);
