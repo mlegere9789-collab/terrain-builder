@@ -35,6 +35,7 @@
          call a stand-in (CliProcess.cs) that runs the built terra.dll in a child process -->
     <Compile Include="../../src/Terra.Cli/CliHelp.cs" Link="CliHelp.cs" />
     <EmbeddedResource Include="../Terra.Tests.Unit/AnyPlace/Fixtures/**/*" LogicalName="fx/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="../Terra.Tests.Unit/Geodesy/Data/**" Link="Geodesy/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../Terra.Tests.Unit/Sun/Data/**" Link="Sun/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>

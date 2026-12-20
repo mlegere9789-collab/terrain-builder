@@ -21,6 +21,13 @@ public static class ServerPaths
 	{
 		string r = Real(Path.GetFullPath(root));
 		string f = Real(Path.GetFullPath(full));
+#if TERRA_NETFX
+		// .NET Framework cannot follow a link to its target without calling Windows; a link anywhere between the root and the path is refused instead (it may lead out of the folder)
+		if (LinkBetween(r, Path.GetFullPath(full)))
+		{
+			return false;
+		}
+#endif
 		string rel = Compat.GetRelativePath(r, f);
 		if (Path.IsPathRooted(rel) || rel == ".." || rel.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal) || rel.StartsWith(".." + Path.AltDirectorySeparatorChar, StringComparison.Ordinal))
 		{
@@ -28,6 +35,38 @@ public static class ServerPaths
 		}
 		return true;
 	}
+
+#if TERRA_NETFX
+	private static bool LinkBetween(string root, string full)
+	{
+		string current = full;
+		while (current.Length > 0 && !File.Exists(current) && !Directory.Exists(current))
+		{
+			string up = Path.GetDirectoryName(current);
+			if (up == null || up == current)
+			{
+				return false;
+			}
+			current = up;
+		}
+		while (current != null && current.Length > root.Length && current.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+		{
+			try
+			{
+				if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+				{
+					return true;
+				}
+			}
+			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+			{
+				return true;
+			}
+			current = Path.GetDirectoryName(current);
+		}
+		return false;
+	}
+#endif
 
 	/// <summary>Follows symbolic links of the nearest existing ancestor (a path that does not exist yet is judged by where its existing parent really is).</summary>
 	public static string Real(string full)
