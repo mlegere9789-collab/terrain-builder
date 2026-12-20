@@ -206,7 +206,7 @@ Before you start: Rhino 8 open, a new file in metres with a terrain built by `Te
 
 **PL-4. Pick plants and suggest.** Press *Next* to *2. The plants*. Type `lavender` then `lavande` then `quercus`: the list follows. Select a plant: the information box shows height, hardiness, light, water, where it is native, the suitability line for the site and the confidence of the row. Press *Add*; set its share and number; press *Remove*. Press *Suggest plants*: about ten plants appear, one per genus, in three layers. Tick *Native plants only* on page 1 and suggest again: only native plants appear. *Send back:* a screenshot of the list and the chosen plants.
 
-**PL-5. Back and Exit.** On each page press *Back*: you return one page, and on the first page *Back* closes the window and the command asks again for nothing; press *Exit* at any time: the command ends with nothing created. *Send back:* yes/no.
+**PL-5. Back and Exit.** On each page after the first press *Back*: you return one page (on the first page *Back* is greyed); press *Exit* at any time: the command ends with nothing created. After you have drawn the bed outline, press Enter instead of selecting a curve at the first prompt: the command ends without creating anything. *Send back:* yes/no.
 
 **PL-6. Layout and calendar pages.** Press *Next* to *3. The layout* and change the style, view, density, size at planting, age and detail; then to *4. The calendar*: a table with twelve months and the tasks of each month, and a line with the number of tasks. *Send back:* a screenshot of the calendar page.
 

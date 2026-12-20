@@ -48,3 +48,12 @@ First release. All 174 feature IDs of the plan are implemented in code; the part
 
 Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier builds open and are upgraded automatically.
 - City (M1): `TerrainCity` builds buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud of any place (LAS, LAZ, COPC or point clouds in the model; metres, feet or US survey feet); real roofs (flat, shed, gable, hip, mansard) or blocks; classes of the file or self-classification; `TerrainCityEdit`, `TerrainCityUpdate` (only changed buildings are remade), `TerrainCityExport` (CityJSON 1.1, IFC4, OBJ, glTF, GLB, DXF), `TerrainCityReport`; memory model, advisor and tiling for large areas; English and French.
+
+## Plants and gardens
+
+New commands `TerrainGarden` and `TerrainGardenSchedule` (manual chapter "Plants and gardens"):
+
+- A table of about 3,500 plants (trees, shrubs, perennials, annuals, bulbs, grasses, ferns, climbers, succulents, bamboos, water plants and crops) with hardiness zones, climate classes, light and water needs, bloom seasons, native and invasive regions, pollinator and wildlife value and a confidence mark on every row. It is a curated approximation written from general knowledge, to be checked by a horticulturist; it is not authoritative.
+- `TerrainGarden` chooses plants that suit the site (climate, hardiness, light, soil, water, native only, no invasive or toxic plants, goals such as bees and wildlife), lays them out in a bed on the terrain in four styles, shows the garden as planted, after some years or fully grown, in the right season for the hemisphere, and warns about problems. Plants are shared blocks.
+- A planting and care calendar (sowing, planting, pruning, feeding, mulching, watering, dividing, protecting, harvesting) from the frost dates and the monthly climate of the site, saved as a spreadsheet and a calendar file; `TerrainGardenSchedule` makes it again from the beds in the document.
+- Works for any place on Earth: no default country, seasons right in both hemispheres, climate from the position of the model. English and French throughout. 45 new settings (Garden planner), message codes 1060-1079.
