@@ -162,6 +162,46 @@ Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utili
 
 **IGN69 et hauteurs ellipsoïdales.** Les altitudes IGN69 se mesurent depuis le réseau de nivellement français (à peu près le niveau moyen de la mer). Les hauteurs GPS se mesurent depuis l'ellipsoïde GRS80. Les deux diffèrent de la hauteur du géoïde, d'environ 48 à 53 mètres en France. Les mélanger décale un modèle verticalement de cette valeur.
 
+## Arbres et pelouses {#flora}
+
+Terrain Builder peut planter des arbres et créer des pelouses sur le terrain qu'il a construit (ou sur n'importe quelle surface ou maillage que vous sélectionnez). Rien n'est téléchargé : les tables d'espèces et de graminées sont fournies, les listes valent pour **n'importe quel endroit de la Terre**, et les saisons suivent la position du modèle : un modèle à Valparaiso est en automne quand un modèle à Utrecht est au printemps. Trois commandes font tout le travail : `TerrainTree`, `TerrainLawn` et `TerrainFloraEdit`.
+
+### Planter des arbres : `TerrainTree`
+
+1. **Choisissez l'arbre.** Une fenêtre s'ouvre. Tapez une partie d'un nom dans la zone de recherche (par exemple *chêne*, *cherry*, *jacaranda* ou un nom latin) et choisissez l'espèce. Les arbres adaptés au climat de votre modèle viennent en premier, et une ligne sous la liste indique si l'arbre « convient au climat d'ici ». Il y a 91 espèces de tous les continents habités : à Utrecht un chêne pédonculé ou un tilleul, à Kyoto un cerisier du Japon ou un camphrier, à Valparaiso un palmier du Chili ou un quillay, à Nairobi un acacia à écorce jaune ou un chêne soyeux, à Austin un chêne de Virginie ou un orme de Texas.
+2. **Réglez la taille et la saison.** Le curseur de hauteur est exact : l'arbre est dessiné exactement à cette hauteur, et la ligne en dessous donne la plage habituelle de l'espèce et l'âge approximatif. La *Saison* est **Automatique** (la date du jour au lieu du modèle) ou Printemps, Été, Automne, Hiver. Les arbres à feuilles caduques sont nus en hiver, les cerisiers et pommiers fleurissent, les érables rougissent, les arbres à feuilles persistantes gardent leurs feuilles, les palmiers ne perdent jamais leurs palmes ; dans l'hémisphère sud les saisons sont inversées automatiquement.
+3. **Choisissez le détail.** *Élevé* montre chaque branche et feuille pour les vues rapprochées, *Moyen* convient à la plupart des modèles, *Faible* et *Simplifié* gardent les grands bosquets légers. Une forêt de 1 000 arbres reste petite car les arbres partagent des définitions de blocs (voir ci-dessous).
+4. **Appuyez sur Suivant et indiquez où.** Sur la ligne de commande, désignez un point par arbre (Entrée pour finir), ou sélectionnez une courbe fermée pour une zone boisée, ou une courbe pour une rangée d'arbres, selon la *Disposition* (*Aléatoire, naturel*, *Rangée le long d'une courbe*, *Grille (verger)*). Vous pouvez ensuite sélectionner des courbes fermées à garder sans arbres (un bassin, un bâtiment). **Retour** revient à la fenêtre et **Quitter** arrête. Si le terrain n'a pas été créé par Terrain Builder, on vous demande de sélectionner la surface ou le maillage sur lequel poser les arbres.
+
+Les arbres sont posés à l'altitude du terrain et rangés sur le calque `Terrain::Trees`. Ce sont des **instances de blocs partagés** : pour chaque espèce, forme et classe de taille il y a une seule définition de bloc dans le document, donc un bosquet de mille arbres n'ajoute que quelques dizaines de définitions et le fichier reste petit. Modifier un bloc (Gestionnaire de blocs de Rhino) change tous les arbres qui l'utilisent. La *Tolérance de partage de taille* (5 pour cent par défaut) décide de combien un arbre peut être mis à l'échelle par rapport à son bloc ; les *Formes par espèce* (4 par défaut) décident du nombre de formes de branches différentes, pour qu'un bosquet ne paraisse pas copié.
+
+Comment les arbres sont faits : les pins, épicéas, cyprès, peupliers et palmiers sont produits par un **L-système paramétrique** (une grammaire de réécriture pour le tronc, les verticilles de branches et les palmes) ; les feuillus comme les chênes, érables et cerisiers poussent par **colonisation de l'espace** (les branches croissent vers des points aléatoires situés dans la forme de couronne typique de l'espèce). L'épaisseur des branches suit le **modèle des tuyaux** (l'épaisseur au-dessus d'une fourche s'additionne pour donner l'épaisseur en dessous), le tronc a le diamètre habituel pour sa hauteur, et la couronne la largeur habituelle de l'espèce. La même graine donne toujours le même arbre.
+
+**Messages.** Terrain Builder vous avertit quand une espèce n'est pas cultivée habituellement sous le climat du lieu (par exemple un cocotier sous un climat froid), quand une hauteur est très éloignée de la plage habituelle, quand les couronnes se chevauchent, et vous dit combien de blocs ont été partagés.
+
+### Créer une pelouse : `TerrainLawn`
+
+1. Sélectionnez la **courbe fermée** qui délimite la pelouse, puis (facultatif) des courbes fermées pour les **trous** comme les massifs ou les bassins. Appuyez sur Entrée pour passer les trous.
+2. Dans la fenêtre, choisissez le **mélange de graminées** (par exemple *ray-grass 60, fétuque rouge 40* ; le bouton *Proposer un mélange pour ce climat* donne des graminées adaptées à votre lieu : graminées de saison fraîche pour les climats tempérés, graminées de saison chaude comme le chiendent pied-de-poule, le zoysia ou le kikuyu pour les climats chauds), la **hauteur de coupe**, l'**arrosage** (aucun, tuyau, arroseurs, goutte-à-goutte, programmateur intelligent) et la visibilité des **bandes de tonte**.
+3. Le **plan annuel** de la même page se met à jour au fil des réglages : pour chaque mois la pluie, l'eau dont l'herbe a encore besoin, l'eau que vous apportez, la verdure de la pelouse et le nombre de tontes, avec les litres par mètre carré, les mètres cubes pour toute la pelouse et les **semences à acheter** pour chaque graminée. Le plan utilise l'évapotranspiration de Hargreaves-Samani, la formule FAO-56 du rayonnement solaire et la règle du tiers pour la tonte ; les valeurs de climat sont typiques de la zone climatique (Koppen-Geiger, déduite de la latitude sauf si vous saisissez la zone dans *Plus de réglages*) et ne sont qu'indicatives.
+4. **Créer la pelouse** construit un maillage qui suit le terrain, coloré d'après les graminées, la saison et les bandes, sur le calque `Terrain::Lawns`. L'option *Touffes d'herbe individuelles* ajoute de nombreuses petites touffes partagées pour les vues rapprochées.
+
+La fenêtre avertit quand la hauteur de coupe sort de ce que les graminées tolèrent, quand la pelouse serait sèche pendant des mois sans arrosage, quand une graminée de saison chaude resterait en dormance pendant des mois sous votre climat, et quand une grande partie de la pelouse est plus raide que 30 degrés (la tonte y est dangereuse).
+
+### Modifier ce que vous avez créé : `TerrainFloraEdit`
+
+Sélectionnez des arbres ou des pelouses (tous des arbres, ou toutes des pelouses ; pas les deux à la fois) et lancez `TerrainFloraEdit`. La fenêtre montre les réglages du premier objet sélectionné ; seuls les réglages que vous changez sont appliqués, à chaque objet sélectionné, ce qui permet de changer la saison de tout un bosquet ou la hauteur de coupe de plusieurs pelouses d'un coup. Seul ce qui a changé est reconstruit : déplacer un arbre ou changer sa hauteur dans la tolérance de taille ne fait que déplacer ou mettre à l'échelle l'instance ; une nouvelle espèce, saison ou un nouveau détail change le bloc ; une pelouse dont le contour ou le détail a changé est maillée de nouveau, et celle dont l'arrosage ou la hauteur de coupe a changé voit seulement son plan mis à jour. Tout peut être annulé avec Annuler de Rhino. Les blocs d'arbres inutilisés sont supprimés.
+
+### Les réglages
+
+Chaque réglage a un libellé clair et une aide dans les deux langues. Les réglages courants sont affichés (espèce, hauteur, saison, détail, nombre ; mélange de graminées, hauteur de coupe, arrosage, bandes, détail de la pelouse) ; tout le reste est sous **Plus de réglages**, avec une **zone de recherche** qui trouve un réglage par n'importe quel mot en français ou en anglais (essayez *tonte*, *stripes*, *koppen*, *tolérance*). *Rétablir les valeurs conseillées* remet les valeurs par défaut. Les réglages utilisés sont mémorisés pour la fois suivante.
+
+### Limites à connaître
+
+- Les arbres sont des modèles agréables et botaniquement plausibles, pas des relevés : la forme d'un arbre réel précis n'est pas reproduite. Les cartes de feuilles utilisent une carte de transparence en forme de feuille ; si votre Rhino affiche des feuilles carrées, voyez les notes de vérification.
+- Les valeurs de climat utilisées pour le plan de pelouse et les avertissements de climat sont des valeurs typiques d'une zone climatique, pas des mesures de votre site.
+- Le modèle doit avoir une unité de longueur (Propriétés du document, Unités) et le module doit savoir où il se trouve sur la Terre : d'après le terrain, le point d'ancrage terrestre du document, ou la latitude que vous saisissez.
+
 ## Commandes {#commands}
 
 | Commande | Rôle |
@@ -210,6 +250,9 @@ Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utili
 | `TerrainDownload` | Assistant facultatif de téléchargement des dalles IGN (MNT, MNS, MNH, nuage de points, ou les orthophotographies Imagery) |
 | `TerrainRecent` | Sources récentes et favorites |
 | `TerrainAuditSheet` | Fiche d'audit en HTML et PDF |
+| `TerrainTree` | Planter des arbres (une espèce, un point ou toute une zone, rangée ou verger) en blocs partagés |
+| `TerrainLawn` | Créer une pelouse à partir d'un contour : mélange de graminées, bandes de tonte, plan annuel d'eau et de tonte |
+| `TerrainFloraEdit` | Modifier les arbres ou pelouses sélectionnés ; seul ce qui a changé est reconstruit |
 | `TerrainAbout` | Version et crédits |
 | `TerrainMaterial` | Poser un matériau réaliste (brique, herbe, ardoise ...) sur des surfaces sélectionnées, avec annulation |
 | `TerrainSky` | Choisir le ciel qui éclaire la scène : dégagé, couvert, coucher de soleil, nuit |

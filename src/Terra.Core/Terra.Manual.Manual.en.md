@@ -162,6 +162,46 @@ Lambert-93 (EPSG:2154) is built in; any EPSG code or WKT can be used. Choose the
 
 **IGN69 versus ellipsoidal heights.** IGN69 altitudes are measured from the French levelling network (roughly mean sea level). GPS heights are measured from the GRS80 ellipsoid. The two differ by the geoid height, about 48 to 53 metres in France. Mixing them shifts a model vertically by that amount.
 
+## Trees and lawns {#flora}
+
+Terrain Builder can plant trees and make lawns on the terrain it built (or on any surface or mesh you select). Nothing is downloaded: the species and grass tables are bundled, the lists work for **any place on Earth**, and the seasons follow the model's own position, so a model in Valparaiso is in autumn while one in Utrecht is in spring. Three commands do all the work: `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit`.
+
+### Plant trees: `TerrainTree`
+
+1. **Choose the tree.** A window opens. Type part of a name in the search box (for example *oak*, *cerisier*, *jacaranda* or a Latin name) and pick the species. Trees that suit the climate of your model come first, and a line under the list says whether the chosen tree "suits the climate here". There are 91 species from every inhabited continent: for Utrecht an English oak or a lime, for Kyoto a Japanese cherry or a camphor tree, for Valparaiso a Chilean wine palm or a quillay, for Nairobi a fever tree or a silky oak, for Austin a live oak or a cedar elm.
+2. **Set the size and the season.** The height slider is exact: the tree is drawn exactly that tall, and the line below it gives the usual range of the species and its approximate age. *Season* is **Automatic** (today's date at the place of the model) or Spring, Summer, Autumn or Winter. Deciduous trees are bare in winter, cherries and apples flower, maples turn red, evergreens keep their leaves, palms never lose their fronds; in the southern hemisphere the seasons are reversed automatically.
+3. **Choose the detail.** *High* shows every branch and leaf for close-up pictures, *Medium* suits most models, *Low* and *Simplified* keep big groves light. A forest of 1,000 trees stays small because trees share block definitions (see below).
+4. **Press Next and show where.** On the command line, pick one point per tree (press Enter when done), or select a closed curve for a wooded area, or a curve for a row of trees, depending on the *Planting pattern* (*Random, natural*, *Row along a curve*, *Grid (orchard)*). You can then select closed curves that must stay free of trees (a pond, a building). **Back** returns to the window and **Exit** stops. If the terrain was not made by Terrain Builder, you are asked to select the surface or mesh to stand on.
+
+The trees are placed on the terrain height and grouped on the layer `Terrain::Trees`. They are **instances of shared blocks**: for each species, shape and size class there is one block definition in the document, so a grove of a thousand trees adds only a few dozen definitions and the file stays small. Editing a block (Rhino's Block Manager) changes every tree that uses it. *Size sharing tolerance* (default 5 percent) decides how much a tree may be scaled from its block; *Shapes per species* (default 4) decides how many different branch shapes are made so that a grove does not look copied.
+
+How the trees are made: trees such as pines, spruces, cypresses, poplars and palms are grown by a **parametric L-system** (a rewriting grammar for the trunk, whorls of branches and fronds); broadleaf trees such as oaks, maples and cherries grow by **space colonisation** (branches grow towards random points inside the typical crown shape of the species). Branch thickness follows the **pipe model** (the thickness above a fork adds up to the thickness below it), the trunk has the diameter typical for its height, and the crown has the width typical for the species. The same seed always gives the same tree.
+
+**Messages.** Terrain Builder warns you when a species is not usually grown in the climate of the place (for example a coconut palm in a cold climate), when a height is far outside the usual range, when crowns overlap, and tells you how many blocks were shared.
+
+### Make a lawn: `TerrainLawn`
+
+1. Select the **closed curve** that outlines the lawn, then (optionally) closed curves for **holes** such as flower beds or ponds. Press Enter to skip the holes.
+2. In the window choose the **grass mixture** (for example *ryegrass 60, red fescue 40*; press *Suggest a mixture for this climate* to get grasses that suit your place, cool-season grasses for temperate climates, warm-season grasses such as bermudagrass, zoysia or kikuyu for hot ones), the **cutting height**, the **watering** (none, hose, sprinklers, drip, smart controller) and the visibility of the **mowing stripes**.
+3. The **yearly plan** on the same page updates as you change settings: for each month the rain, the water the grass still needs, the water you would give, how green the lawn is and how often you mow, with the litres per square metre, the cubic metres for the whole lawn and the **seed to buy** for each grass. The plan uses the Hargreaves-Samani evapotranspiration, the FAO-56 solar radiation formula and the one-third mowing rule; the climate figures are typical for the climate zone (Koppen-Geiger, found from the latitude unless you type the zone in *More settings*) and are only a guide.
+4. **Make lawn** builds a mesh that follows the terrain, coloured from the grasses, the season and the stripes, on the layer `Terrain::Lawns`. Optional *Individual grass tufts* add many small shared tufts for close-up pictures.
+
+The window warns when the cutting height is outside what the grasses tolerate, when the lawn would be dry for months without watering, when a warm-season grass would stay dormant for months in your climate, and when a large part of the lawn is steeper than 30 degrees (mowing is unsafe there).
+
+### Change what you made: `TerrainFloraEdit`
+
+Select trees or lawns (all trees, or all lawns; not both at once) and run `TerrainFloraEdit`. The window shows the settings of the first selected object; only the settings you change are applied, to every selected object, so you can change the season of a whole grove or the mowing height of several lawns at once. Only what changed is rebuilt: moving a tree or changing its height within the size tolerance only moves or scales the instance; a new species, season or detail swaps the block; a lawn whose outline or detail changed is meshed again, and one whose watering or cutting height changed only has its plan updated. Everything can be undone with Rhino's Undo. Unused tree blocks are removed.
+
+### The settings
+
+Every setting has a plain label and a tip in both languages. The common ones are shown (species, height, season, detail, count; grass mixture, cutting height, watering, stripes, lawn detail); everything else is under **More settings**, with a **search box** that finds a setting by any word in English or French (try *tonte*, *stripes*, *koppen*, *tolerance*). *Reset to recommended* restores the defaults. The settings you used are remembered for the next time.
+
+### Limits you should know
+
+- The trees are good-looking, botanically plausible models, not scans: the shape of a particular real tree is not reproduced. Leaf cards use a leaf-shaped transparency map; if your Rhino shows square leaves, see the verification notes.
+- The climate figures used for the lawn plan and the climate warnings are typical values for a climate zone, not measurements of your site.
+- The model must have a length unit (Document Properties, Units) and the plug-in must know where it is on Earth: from the terrain, from the document's earth anchor point, or the latitude you type.
+
 ## Commands {#commands}
 
 | Command | Purpose |
@@ -210,6 +250,9 @@ Lambert-93 (EPSG:2154) is built in; any EPSG code or WKT can be used. Choose the
 | `TerrainDownload` | Optional IGN tile download assistant (MNT, MNS, MNH, point cloud, or the Imagery orthophotographs) |
 | `TerrainRecent` | Recent sources and favourites |
 | `TerrainAuditSheet` | Audit sheet as HTML and PDF |
+| `TerrainTree` | Plant trees (one species, one point or a whole area, row or orchard) as shared blocks |
+| `TerrainLawn` | Make a lawn from an outline: grass mixture, mowing stripes, yearly water and mowing plan |
+| `TerrainFloraEdit` | Change selected trees or lawns; only what changed is rebuilt |
 | `TerrainAbout` | Version and credits |
 | `TerrainMaterial` | Put a realistic material (brick, grass, slate ...) on selected surfaces, with undo |
 | `TerrainSky` | Choose the sky that lights the scene: clear, overcast, sunset, night |

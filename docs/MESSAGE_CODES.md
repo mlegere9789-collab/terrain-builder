@@ -25,3 +25,35 @@ Codes from the free range 1300-1319 were used instead of the "next free numbers"
 | W1314 | Warn | Nothing to undo: the objects carry no Terrain Builder material |
 
 Codes 1315-1319 are reserved for this module.
+Codes follow the original allocation (see the plan). Ranges: E/W/I 1040-1049 AnyPlace, 1050-1059 Env, 1060-1079 Plants, 1080-1099 Render, 1100-1119 gaps (sun/NL), 1120-1139 audit-fix round, 1203 FIXD gather. Modules whose range was not allocated in the brief take the next free block and record it here.
+
+## 1380-1409: trees and lawns (M-FLORA, library Terra.Flora)
+
+E = blocks the action, W = warns and goes on, I = information. The English and French texts are the templates of `FloraMessages` and are mirrored in the string catalogues (`msg.<code>.en/.fixen/.text/.fix`); a test keeps the three in step.
+
+| Code | English | French |
+|---|---|---|
+| E1380 | The tree species "{0}" is not in the species list. | L'espèce d'arbre « {0} » n'est pas dans la liste. |
+| E1381 | A tree height of {0} m cannot be used. | Une hauteur d'arbre de {0} m est inutilisable. |
+| E1382 | The lawn outline cannot be used: {0}. | Le contour de pelouse est inutilisable : {0}. |
+| E1383 | The lawn grass mixture is not valid: {0}. | Le mélange de graminées n'est pas valide : {0}. |
+| E1384 | {0} trees would be created, more than the limit of {1}. | {0} arbres seraient créés, au-delà de la limite de {1}. |
+| E1385 | There is no terrain surface under the {0}, so nothing can be planted. | Il n'y a pas de surface de terrain sous {0}, donc rien ne peut être planté. |
+| E1386 | The selected object was not created by Terrain Trees and Lawns. | L'objet sélectionné n'a pas été créé par Arbres et pelouses de Terrain. |
+| E1387 | The climate data cannot be used: {0}. | Les données de climat sont inutilisables : {0}. |
+| E1388 | The setting {0} must be between {1} and {2}; {3} was given. | Le réglage {0} doit être compris entre {1} et {2} ; {3} a été saisi. |
+| E1389 | The tree or lawn data was written by a newer version (format {0}) and cannot be edited here. | Les données de l'arbre ou de la pelouse ont été écrites par une version plus récente (format {0}) et ne peuvent pas être modifiées ici. |
+| I1399 | {0} trees were placed using {1} shared block definitions. | {0} arbres ont été placés avec {1} définitions de blocs partagées. |
+| I1400 | {0} trees were not placed because they would overlap an earlier tree. | {0} arbres n'ont pas été placés car ils auraient chevauché un arbre déjà placé. |
+| I1401 | Lawn of {0} m2 built with {1} triangles; seed needed: {2}. | Pelouse de {0} m2 construite avec {1} triangles ; semences nécessaires : {2}. |
+| I1402 | {0} tree(s) updated. | {0} arbre(s) mis à jour. |
+| I1403 | Lawn updated: {0}. | Pelouse mise à jour : {0}. |
+| I1404 | Rain covers the water need of this lawn in a normal year. | La pluie couvre les besoins en eau de cette pelouse une année normale. |
+| W1390 | {0} is not usually grown in climate zone {1}. | {0} n'est pas cultivé habituellement dans la zone climatique {1}. |
+| W1391 | A {0} of {1} m is outside what the species normally reaches ({2} to {3} m). | Un {0} de {1} m sort de ce que l'espèce atteint normalement ({2} à {3} m). |
+| W1392 | The lawn mesh was limited to {0} triangles, so its edges are {1} m long instead of {2} m. | Le maillage de la pelouse a été limité à {0} triangles ; ses arêtes mesurent {1} m au lieu de {2} m. |
+| W1393 | {0} trees stand closer together than half their crown width. | {0} arbres sont plus proches que la moitié de la largeur de leur couronne. |
+| W1394 | {0} percent of the lawn is steeper than {1} degrees. | {0} pour cent de la pelouse est plus raide que {1} degrés. |
+| W1396 | Without irrigation this lawn is dry for {0} months a year. | Sans arrosage, cette pelouse est sèche pendant {0} mois par an. |
+| W1397 | {0} is a {1}-season grass and stays dormant for {2} months a year in this climate. | {0} est une graminée de saison {1} et reste en dormance {2} mois par an sous ce climat. |
+| W1398 | The cutting height {0} mm is outside the range {1} to {2} mm that this mixture tolerates. | La hauteur de coupe de {0} mm sort de la plage de {1} à {2} mm que ce mélange tolère. |

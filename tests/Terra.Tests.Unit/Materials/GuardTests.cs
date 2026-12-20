@@ -328,7 +328,7 @@ public class TraceabilityTests
 	{
 		using (JsonDocument j = JsonDocument.Parse(Repo.Read("docs/traceability_expansion.json")))
 		{
-			JsonElement rows = j.RootElement.GetProperty("features");
+			JsonElement rows = j.RootElement.GetProperty("rows");
 			System.Reflection.Assembly asm = typeof(TraceabilityTests).Assembly;
 			int mine = 0;
 			HashSet<string> ids = new HashSet<string>();
@@ -342,7 +342,7 @@ public class TraceabilityTests
 				}
 				mine++;
 				Assert.Equal("M-MATERIALS", row.GetProperty("module").GetString());
-				Assert.False(string.IsNullOrWhiteSpace(row.GetProperty("title").GetString()));
+				Assert.False(string.IsNullOrWhiteSpace(row.GetProperty("feature").GetString()));
 				JsonElement tests = row.GetProperty("tests");
 				Assert.True(tests.GetArrayLength() >= 1, id);
 				foreach (JsonElement t in tests.EnumerateArray())
