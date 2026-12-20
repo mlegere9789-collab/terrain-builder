@@ -35,7 +35,12 @@ internal sealed class FakeClient : ILlmClient
 
 public class LlmFrontEndTests
 {
-	private static IntentOptions Ready() => new IntentOptions { LlmEnabled = true, LlmConsentVersion = LlmDisclosure.Version };
+	private static IntentOptions Ready()
+	{
+		IntentOptions o = new IntentOptions { LlmEnabled = true };
+		LlmDisclosure.Agree(o); // the agreement is tied to the address and the model
+		return o;
+	}
 
 	private static IntentContext Ctx() => IntentEval.Context("none", Lang.En);
 
@@ -71,6 +76,7 @@ public class LlmFrontEndTests
 		Assert.Equal(LlmState.BadEndpoint, assist.State);
 		// no key on this computer
 		o.LlmEndpoint = "https://api.example.com/v1/messages";
+		LlmDisclosure.Agree(o);
 		key = "";
 		Assert.Equal(LlmState.NoKey, assist.State);
 		Assert.Null(assist.TryAssist("x", engine.Registry, Ctx(), unclear, CancellationToken.None));

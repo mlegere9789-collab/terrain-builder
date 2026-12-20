@@ -268,7 +268,7 @@ public static class RhinoAnnotations
 			string[] obj = new string[5] { text2, null, null, null, null };
 			DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(16, 4);
 			string horizontal = res.Source.Info.Horizontal;
-			defaultInterpolatedStringHandler.AppendFormatted((horizontal != null && horizontal.Length > 0 && horizontal != "EPSG:2154") ? horizontal : "Lambert-93 (EPSG:2154)");
+			defaultInterpolatedStringHandler.AppendFormatted((horizontal != null && horizontal.Length > 0) ? horizontal : "coordinate system not named");
 			defaultInterpolatedStringHandler.AppendLiteral(", ");
 			defaultInterpolatedStringHandler.AppendFormatted(text);
 			defaultInterpolatedStringHandler.AppendLiteral("; origin X ");

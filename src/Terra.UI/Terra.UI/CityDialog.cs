@@ -272,7 +272,11 @@ public sealed class CityDialog : Dialog<bool>
 			else
 			{
 				l.AddRow(new Label { Text = Loc.T("city.dialog.crs") });
-				TextBox crs = new TextBox { Text = _m.CrsText, PlaceholderText = "EPSG:" };
+				ComboBox crs = new ComboBox { Text = _m.CrsText };
+				foreach (string suggestion in _m.CrsSuggestions)
+				{
+					crs.Items.Add(suggestion);
+				}
 				crs.TextChanged += delegate
 				{
 					_m.CrsText = crs.Text;

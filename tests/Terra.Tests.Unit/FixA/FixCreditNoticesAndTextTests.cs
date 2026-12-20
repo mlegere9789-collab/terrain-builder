@@ -233,7 +233,7 @@ public class FixCreditNoticesAndTextTests : IDisposable
 	public void EveryProviderHostOfTheRegistryIsInTheStatementAndTheCountMatches()
 	{
 		IReadOnlyList<string> hosts = ProviderHosts.All();
-		Assert.True(hosts.Count > 40, "hosts " + hosts.Count);
+		Assert.True(hosts.Count > 15, "hosts " + hosts.Count);
 		string full = NetworkStatement.Full(false);
 		Assert.Contains(hosts.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " hosts", full);
 		Assert.All(ProviderRegistry.All.Where(p => p.AccessKind != AccessKind.Portal), p => Assert.NotEmpty(ProviderHosts.Of(p)));

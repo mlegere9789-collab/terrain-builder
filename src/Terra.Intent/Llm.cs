@@ -84,13 +84,13 @@ public static class LlmGate
 		{
 			return LlmState.Off;
 		}
-		if (!NetworkGate.IsOpen(NetPurpose.Llm, LlmDisclosure.IsAgreed(o)))
-		{
-			return LlmState.NoConsent;
-		}
 		if (!IsHttps(o.LlmEndpoint))
 		{
 			return LlmState.BadEndpoint;
+		}
+		if (!NetworkGate.IsOpen(NetPurpose.Llm, LlmDisclosure.IsAgreed(o)))
+		{
+			return LlmState.NoConsent;
 		}
 		if (!hasKey)
 		{

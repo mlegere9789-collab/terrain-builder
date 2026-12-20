@@ -2772,7 +2772,7 @@
  "city.dialog.online": "Autoriser le fournisseur à utiliser le réseau",
  "city.dialog.crs": "Système de coordonnées des points",
  "city.dialog.crs.detected": "Les fichiers nomment {0}.",
- "city.dialog.crs.hint": "Par exemple EPSG:25832 ou EPSG:2272. Nécessaire seulement si les fichiers n'en nomment aucun.",
+ "city.dialog.crs.hint": "Par exemple EPSG:32631 (UTM zone 31 nord) ou EPSG:32737 (UTM zone 37 sud). La liste propose la zone UTM de votre lieu quand il est connu ; rien n'est appliqué tant que vous ne choisissez pas. Nécessaire seulement si les fichiers n'en nomment aucun.",
  "city.dialog.area": "Quelle partie des données ?",
  "city.dialog.area.pick": "Choisir dans le modèle...",
  "city.dialog.area.done": "Zone choisie.",

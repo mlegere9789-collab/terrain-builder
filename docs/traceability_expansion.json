@@ -3853,6 +3853,154 @@
     "Terra.Tests.Plants.TraceabilityGateTests.Every_plants_row_names_real_tests",
     "Terra.Tests.Plants.TraceabilityGateTests.Every_command_and_every_message_code_is_covered"
    ]
+  },
+  {
+   "id": "FFIXA-01",
+   "module": "FIX-A",
+   "feature": "B1 map tiles get unique file names; already-have needs the same address and checksum; device names",
+   "tests": [
+    "Terra.Tests.FixA.FixDownloadTests.MapTilesOfOneAreaAllGetTheirOwnFileAndAreAllDownloaded",
+    "Terra.Tests.FixA.FixDownloadTests.TwoAddressesWithTheSameLastSegmentKeepBothFiles",
+    "Terra.Tests.FixA.FixDownloadTests.AFileOfAnotherAddressIsNeverTakenForThisOne",
+    "Terra.Tests.FixA.FixDownloadTests.AFileWithTheRightAddressButADifferentHashIsDownloadedAgain",
+    "Terra.Tests.FixA.FixDownloadTests.WindowsDeviceNamesAreNotUsedAsFileNames"
+   ]
+  },
+  {
+   "id": "FFIXA-02",
+   "module": "FIX-A",
+   "feature": "m3 byte cap, free-space check before and while writing; m4 hosts and redirects; m7 API key never in a stored address",
+   "tests": [
+    "Terra.Tests.FixA.FixDownloadTests.AnAnswerLargerThanAnnouncedIsStoppedAndNothingIsKept",
+    "Terra.Tests.FixA.FixDownloadTests.NoFreeSpaceMeansNoRequestAndNoFile",
+    "Terra.Tests.FixA.FixDownloadTests.TheDiskFillingUpWhileWritingStopsTheDownload",
+    "Terra.Tests.FixA.FixDownloadTests.ATileOnAHostTheProviderDoesNotNameIsRefused",
+    "Terra.Tests.FixA.FixDownloadTests.RedirectsOnlyGoToHttpsAndToKnownSites",
+    "Terra.Tests.FixA.FixDownloadTests.TheBlobClientDoesNotFollowARedirectToAnotherSiteOrToHttp",
+    "Terra.Tests.FixA.FixDownloadTests.AnApiKeyIsNeverInTheStoredAddressOnlyInTheRequest"
+   ]
+  },
+  {
+   "id": "FFIXA-03",
+   "module": "FIX-A",
+   "feature": "M3, AUD-4 F1 one gate in front of every network request (imagery, IGN, finder, download, place search, site report, language model); the IGN area read in its own system",
+   "tests": [
+    "Terra.Tests.FixA.FixNetworkTests.TheGateIsClosedByDefaultAndRefusesWithW1044",
+    "Terra.Tests.FixA.FixNetworkTests.ImageryIsRefusedWhileOnlineDataIsOffAndNothingIsRequested",
+    "Terra.Tests.FixA.FixNetworkTests.TheRealClientsAreRefusedByTheGateWhenOnlineDataIsOff",
+    "Terra.Tests.FixA.FixNetworkTests.EnvGoesThroughTheSameGate",
+    "Terra.Tests.FixA.FixNetworkTests.TheIgnAreaIsReadInItsOwnCoordinateSystemNeverGuessedFromTheNumbers"
+   ]
+  },
+  {
+   "id": "FFIXA-04",
+   "module": "FIX-A",
+   "feature": "M4 a job or preset file cannot switch on network settings or set an endpoint; imagery endpoints only on the geoplatform",
+   "tests": [
+    "Terra.Tests.FixA.FixNetworkTests.AJobFileCannotSwitchAnyNetworkSettingOn",
+    "Terra.Tests.FixA.FixNetworkTests.APresetNeverCarriesANetworkSwitchOrEndpoint",
+    "Terra.Tests.FixA.FixNetworkTests.AnImageryServiceOffTheGeoplatformIsRefused"
+   ]
+  },
+  {
+   "id": "FFIXA-05",
+   "module": "FIX-A",
+   "feature": "M7 no Windows credentials, redirects checked, answers capped; m5 language-model consent tied to address and model; m6 one throttle for place search",
+   "tests": [
+    "Terra.Tests.FixA.FixNetworkTests.TheWebClientsNeverSendWindowsCredentialsOrFollowRedirectsThemselves",
+    "Terra.Tests.FixA.FixNetworkTests.ATextAnswerIsReadOnlyUpToItsCapAndRedirectsStayOnTheSite",
+    "Terra.Tests.FixA.FixNetworkTests.TheLanguageModelConsentIsBoundToTheAddressAndTheModel",
+    "Terra.Tests.FixA.FixNetworkTests.OnePlaceSearchStateKeepsTheThrottleAndTheAnswersAcrossSearches"
+   ]
+  },
+  {
+   "id": "FFIXA-06",
+   "module": "FIX-A",
+   "feature": "M1, AUD-4 F2, AUD-1 F-08 positions: lat/lon builds the area in the UTM zone, a bare pair of numbers is never a national grid, the anchor note is not France",
+   "tests": [
+    "Terra.Tests.FixA.FixLocationAndCacheTests.ALatLonPositionBuildsTheAreaInItsOwnUtmZone",
+    "Terra.Tests.FixA.FixLocationAndCacheTests.LambertNumbersAreOnlyAnExtraForAPlaceInFrance",
+    "Terra.Tests.FixA.FixLocationAndCacheTests.ABarePairOfBigNumbersIsNeverAssumedToBeANationalGrid",
+    "Terra.Tests.FixA.FixLocationAndCacheTests.TheAreaCanBeBuiltInTheModelsOwnSystemWhenOneIsNamed",
+    "Terra.Tests.FixA.FixLocationAndCacheTests.TheEarthAnchorNoteIsWrittenFromTheModelsSystemNotFromFrance"
+   ]
+  },
+  {
+   "id": "FFIXA-07",
+   "module": "FIX-A",
+   "feature": "M2 the site-data cache only counts, prunes and clears files it wrote",
+   "tests": [
+    "Terra.Tests.FixA.FixLocationAndCacheTests.TheEnvCacheNeverCountsPrunesOrClearsFilesItDidNotWrite"
+   ]
+  },
+  {
+   "id": "FFIXA-08",
+   "module": "FIX-A",
+   "feature": "AUD-4 F16 a UTM zone letter N or S is read as a hemisphere and said so",
+   "tests": [
+    "Terra.Tests.FixA.FixLocationAndCacheTests.AUtmZoneLetterNOrSIsAlwaysReadAsAHemisphereAndSaidSo"
+   ]
+  },
+  {
+   "id": "FFIXA-09",
+   "module": "FIX-A",
+   "feature": "M6 credit recomputed from the records of the data actually used, never stored, flagged when not verified; m1 provider records",
+   "tests": [
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheCreditIsMergedFromEveryProviderAndNeverStoredInTheSetting",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.AJobReusedForANewPlaceDoesNotKeepTheOldPlacesCredit",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheSidecarCarriesWhetherTheProviderRecordWasChecked",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.ProviderRecordsHaveNoPlaceholdersAndNoUnverifiedLicenceWritten_AsIfVerified",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.AProviderWhoseProductsAreChargedForIsOfferedAfterFreeOnes"
+   ]
+  },
+  {
+   "id": "FFIXA-10",
+   "module": "FIX-A",
+   "feature": "M8, m2 one complete notices file covering every embedded resource, with the licence texts; the package ships it",
+   "tests": [
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.EveryEmbeddedResourceOfEveryProjectIsNamedInTheOneNoticesFile",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheNoticesCarryTheLicenceTextsOfWhatIsRedistributedInBinaryForm",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.ThePackageShipsTheOneCompleteNoticesFileNotTheRecoveredSubset"
+   ]
+  },
+  {
+   "id": "FFIXA-11",
+   "module": "FIX-A",
+   "feature": "M5, AUD-4 F3, m10 network statements generated from the provider registries in English and French; consent and tip texts",
+   "tests": [
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheStatementNamesEveryHostTheCodeCanContactInBothLanguages",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.EveryProviderHostOfTheRegistryIsInTheStatementAndTheCountMatches",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheManualListsTheGeneratedStatementAndTheOldFalseListIsGone",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheTipsAndConsentTextsSayWhatIsSentAndWhere"
+   ]
+  },
+  {
+   "id": "FFIXA-12",
+   "module": "FIX-A",
+   "feature": "AUD-4 F5, F15, F11 messages name controls that exist, no raw setting paths or source tags, neutral examples",
+   "tests": [
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.NoMessageOrTipQuotesARawSettingPathOrASourceTag",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheNoCoordinateSystemMessageNamesAControlThatExists",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheErrorExamplesAreNotAboutOneCountry"
+   ]
+  },
+  {
+   "id": "FFIXA-13",
+   "module": "FIX-A",
+   "feature": "AUD-1 F-09, AUD-2 M-7, m8 no France fallbacks or labels in the core and command texts",
+   "tests": [
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.APointCloudWithoutACoordinateSystemIsNotLabelledAsFrance",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.NoCommandOrComponentTextSaysLambert93ForEveryModel",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheTutorialOfferSaysTheExampleIsInFranceAndTheModuleWorksEverywhere"
+   ]
+  },
+  {
+   "id": "FFIXA-14",
+   "module": "FIX-A",
+   "feature": "m9 terra serve --allowed-root covers every path inside the job and follows links",
+   "tests": [
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheServerRootCoversEveryPathInsideTheJobAndFollowsLinks"
+   ]
   }
  ],
  "schema": 1,

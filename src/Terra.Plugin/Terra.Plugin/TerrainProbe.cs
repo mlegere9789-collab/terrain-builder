@@ -58,7 +58,7 @@ public sealed class TerrainProbe : TerraCommand
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
 		{
 			GetString val3 = new GetString();
-			((GetBaseClass)val3).SetCommandPrompt(Loc.F("probe.position.prompt", text));
+			((GetBaseClass)val3).SetCommandPrompt(Terra.UI.Loc.F("probe.position.prompt", text));
 			if ((int)val3.GetLiteralString() != 13)
 			{
 				return (Result)1;

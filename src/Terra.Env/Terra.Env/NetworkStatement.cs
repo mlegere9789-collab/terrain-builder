@@ -11,7 +11,7 @@ namespace Terra.Env;
 
 /// <summary>
 /// The statement of everything that can use the internet, generated from the registries that drive the code (the data providers, the site-report providers,
-/// the place-search and language-model defaults, the IGN host family), so that the manual, the About box and the consent texts cannot say anything the code
+/// the place-search and language-model defaults, the national imagery host), so that the manual, the About box and the consent texts cannot say anything the code
 /// does not do. English and French.
 /// </summary>
 public static class NetworkStatement
