@@ -1180,3 +1180,76 @@ e2e|build-solid-default|DIFFERENT out/Terrain.obj.report.pdf|23663890FA0DD1D0|mo
 e2e|build-solid-default|DIFFERENT out/Terrain.obj.terrahash.json|A1526B9D6C0DA24A|module-additions
 e2e|build-solid-default|DIFFERENT out/Terrain.terrahash.json|A1526B9D6C0DA24A|module-additions
 e2e|audit-tutorial|stdout|A1771E19F184B9E5|module-additions
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.BlockDiagnosis::ApplyFix(Terra.Core.Job,Terra.Core.BlockFix,Terra.Pipeline.VoidReport,System.Double,System.String&)|4588E02F031E0BE9|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.BlockDiagnosis::LowerDetail(Terra.Core.Job)|9A60E23A1C07475D|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.DataOpsRanges::Check(Terra.Core.Job)|465EFF29B0A542C8|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.DataOpsStage::EffectiveSmoothing(Terra.Core.Job)|CAC6CD1777FB6577|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.DataOpsStage::Needed(Terra.Core.Job)|DA82F09D70AF8D45|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.ExportService::ExportMany(Terra.Pipeline.PipelineResult,System.String,System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.Core.ExportUnits)|55091876C80FF708|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Guards.SimpleBudget::FromJob(Terra.Core.Job)|C4BDE5FAE93ACBE2|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.MosaicExport::Write(Terra.Core.Job,System.String,Terra.Pipeline.MosaicSelection,Terra.Audit.AuditOptions,Terra.Core.Progress)|C8DBA5434C471EB1|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.MultiArea::CloneFor(Terra.Core.Job,Terra.Core.AreaSpec,Terra.Core.ModelTransform)|33D314BB037E5E5A|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.MultiArea::Run(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions)|560EA6CBA8A752BE|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.MultiArea::Specs(Terra.Core.Job)|C81FADCF8E786146|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelinePolicy::ApplyJob(Terra.Audit.AuditOptions,Terra.Core.Job)|EC27E93251131D60|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelinePolicy::OriginDistanceKm(Terra.Core.Job,Terra.Core.ModelTransform)|C844E2F2D3BEE116|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineResult::set_Job(Terra.Core.Job)|EBF5B04747D0DB86|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::LoadCameraPhotos(Terra.Core.Job,Terra.Pipeline.PipelineResult)|672FDF673404CF66|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::LoadPhotos(Terra.Core.Job,Terra.Pipeline.PipelineResult)|EE8E619C43454663|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::PrecisionAndEdgeNotes(Terra.Core.Job,Terra.Pipeline.ModelPart,System.Collections.Generic.IReadOnlyList`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|BFB87E0A7F2F6467|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::RedetailPart(Terra.Pipeline.PipelineResult,Terra.Pipeline.ModelPart,Terra.Core.Aoi,System.Double,System.Boolean,Terra.Core.Progress)|559965DBA3BAAAAD|sensitivity
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::ResolveInputs(Terra.Core.Job,System.String)|12AD1D142C9A739D|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::Run(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions,System.String)|BC79EEA65EDD17AB|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::RunCore(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions,System.String,System.Nullable`1[[System.ValueTuple`3[[Terra.Core.IElevationSource, Terra.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Terra.Audit.AuditReport, Terra.Audit, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[System.Collections.Generic.List`1[[System.IDisposable, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.String)|E9C33DD346020CAC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::RunLod(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions)|1C18277FF53514ED|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::SolidSpecFor(Terra.Core.Job,Terra.Pipeline.ModelPart)|1B32223D94FADD1E|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PointCloudStage::BuildModel(Terra.IO.PointCloudSet,Terra.Core.Aoi,Terra.Core.Job,Terra.Core.Progress,Terra.Core.BuildLog)|F9A1FD1D80D5B1A0|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPath::JobFor(Terra.Pipeline.DataFacts,Terra.Pipeline.QuickChoices,Terra.Core.Job)|1323DA3ADBA29799|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPath::PhotoCount(Terra.Core.Job)|2134089E7EDAA7BE|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::.ctor(Terra.Pipeline.QuickChoices,Terra.Pipeline.DataFacts,Terra.Pipeline.QuickRecommendation,Terra.Core.Job,Terra.Pipeline.BuildEstimate,Terra.Pipeline.GuardAdvice,Terra.Pipeline.GapAssessment)|910D51D778518C4C|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::Accuracy(System.Boolean)|011079C4ADE299EF|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::Scope(System.Boolean,System.Boolean)|74AA204559E194D4|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::Sentence(System.Boolean)|31C81C173C4B9FA1|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_CanBuild()|E4EC36FEF8A5BCDC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Choices()|AD79E3335E4E72B5|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_EqualityContract()|29D7BD5A469E21A0|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Estimate()|309D051AB764B3AC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Facts()|255AEB2C620F047F|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Gaps()|43E6E709BD5538CD|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Guard()|03A1BA6FA4A746C0|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Job()|BD979558EA2E5334|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::get_Recommendation()|38723E79AF56B43D|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Choices(Terra.Pipeline.QuickChoices)|A1F20914A7324EEB|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Estimate(Terra.Pipeline.BuildEstimate)|687B421E4362AEBC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Facts(Terra.Pipeline.DataFacts)|39B2401FB43BF9C8|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Gaps(Terra.Pipeline.GapAssessment)|595FC0C7382FDFCB|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Guard(Terra.Pipeline.GuardAdvice)|4D6880C0AC96EE53|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Job(Terra.Core.Job)|E867AF43D9BC800E|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickPlan::set_Recommendation(Terra.Pipeline.QuickRecommendation)|0702CBB7EDAA14DE|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.QuickRecommendation::ApplyTo(Terra.Core.Job)|64C29912ACBE35DB|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RebuildCheckStage::Apply(Terra.Core.Job,Terra.Pipeline.PipelineResult,System.String,Terra.Audit.AuditOptions)|59F3879673464A84|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RebuildCheckStage::Wanted(Terra.Core.Job,Terra.Pipeline.PipelineResult,System.String)|557D5E8192CC9C93|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RedetailDelta::FirstDifference(Terra.Core.Job,Terra.Core.Job)|7F50FBE2D92E7B34|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RedetailDelta::Node(Terra.Core.Job)|95F319111E3C3AFF|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RedetailDelta::OnlyRedetailsDiffer(Terra.Core.Job,Terra.Core.Job)|64F537E795693C63|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Reproducibility::RebuildAndCompare(Terra.Core.Job,System.Collections.Generic.IReadOnlyDictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.String,System.Collections.Generic.IReadOnlyDictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.Core.Progress)|B9B580D59FD794B0|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Reproducibility::StoreHashes(Terra.Core.Job,Terra.Pipeline.PipelineResult)|EDA32767ABB92793|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::DatumOf(Terra.Core.Job,Terra.Core.ModelTransform)|F4B3F16E2A8FADBC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::ProvenanceJson(Terra.Core.Job,Terra.Core.ModelTransform,System.Collections.Generic.IReadOnlyList`1[[Terra.Pipeline.RhinoExportPart, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.String,System.Boolean,System.String,System.String,Terra.Core.DatumContext)|04165397B3463B66|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::ToHtml(Terra.Core.Job,Terra.Core.ModelTransform,System.Collections.Generic.IReadOnlyList`1[[Terra.Pipeline.RhinoExportPart, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.String,System.Boolean,System.String,System.String,Terra.Core.DatumContext,System.String)|15054CF58E9DC42E|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.SectionStage::WriteAll(Terra.Pipeline.PipelineResult,System.String,System.String,System.Double,System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.IO.DxfVersion)|F9B760190773DC76|sensitivity
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::AddPhoto(Terra.Core.Job,System.String,System.Boolean)|B61FD5A45AC9A149|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::AddSource(Terra.Core.Job,System.String)|D048AC441657FC86|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::Audit(Terra.Core.Job)|5B4E5FD7284C04D7|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::Build(Terra.Core.Job,System.String,System.String)|640C22C81359A676|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::DescribeSettings(Terra.Core.Job)|A2AE31C84B042FCF|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::Get(Terra.Core.Job,System.String)|55189B5F219552AC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::JobToJson(Terra.Core.Job)|D9F5E4922C9DD0C0|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::NewJob()|0EFBFAB54430DCEC|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::SaveJob(Terra.Core.Job,System.String)|3C6E659683E79B13|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::Set(Terra.Core.Job,System.String)|0603261E2357D802|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::SetCircle(Terra.Core.Job,System.Double,System.Double,System.Double)|18CD1D74D2C45872|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::SetPolygon(Terra.Core.Job,System.Double[])|035A8F23F52302B8|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::SetRectangle(Terra.Core.Job,System.Double,System.Double,System.Double,System.Double)|69243CF71764ADA2|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TilePipeline::SplitGrid(Terra.Core.Job,Terra.Core.GridInfo,System.Double)|F5EDE109A6DFC6F3|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.UnderBuildingCommand::Apply(Terra.Core.Job,System.String[])|81BE136DF373EC85|sun
