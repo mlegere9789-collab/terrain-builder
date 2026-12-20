@@ -1,3 +1,4 @@
+using Terra.Core;
 using System;
 using System.Collections.Generic;
 
@@ -20,10 +21,10 @@ public sealed class AuditSheetInfo
 	public string RhinoVersion { get; init; } = "";
 
 
-	public string Attribution { get; init; } = "IGN - Programme LiDAR HD";
+	public string Attribution { get; init; } = "";
 
 
-	public string License { get; init; } = "Licence Ouverte / Etalab 2.0";
+	public string License => Credit.LicenceOf(Attribution);
 
 
 	public IReadOnlyList<string> Acknowledged { get; init; } = Array.Empty<string>();

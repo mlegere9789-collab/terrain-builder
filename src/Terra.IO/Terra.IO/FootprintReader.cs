@@ -22,14 +22,14 @@ public static class FootprintReader
 
 	public const long MaxFileBytes = 268435456L;
 
-	public static List<FootprintPolygon> Read(string path, string modelCrs = "EPSG:2154")
+	public static List<FootprintPolygon> Read(string path, string modelCrs = "")
 	{
 		string path2 = path;
 		string modelCrs2 = modelCrs;
 		return ReaderGuard.Run("footprint", path2, () => ReadCore(path2, modelCrs2));
 	}
 
-	private static List<FootprintPolygon> ReadCore(string path, string modelCrs = "EPSG:2154")
+	private static List<FootprintPolygon> ReadCore(string path, string modelCrs = "")
 	{
 		if (!File.Exists(path))
 		{
@@ -53,10 +53,10 @@ public static class FootprintReader
 
 	private static Msg StyleE703(string why)
 	{
-		return new Msg("E703", Severity.Block, "The footprint file cannot be read.", why, "Use a GeoJSON or Shapefile with polygon footprints in Lambert-93 (EPSG:2154).");
+		return new Msg("E703", Severity.Block, "The footprint file cannot be read.", why, "Use a GeoJSON or Shapefile with polygon footprints, with a crs member or a .prj file, or in the coordinate system of the model.");
 	}
 
-	public static List<FootprintPolygon> ReadGeoJson(string json, string modelCrs = "EPSG:2154")
+	public static List<FootprintPolygon> ReadGeoJson(string json, string modelCrs = "")
 	{
 		JsonDocument jsonDocument;
 		try
@@ -347,7 +347,7 @@ public static class FootprintReader
 		return list.ToArray();
 	}
 
-	public static List<FootprintPolygon> ReadShapefile(string shpPath, string modelCrs = "EPSG:2154")
+	public static List<FootprintPolygon> ReadShapefile(string shpPath, string modelCrs = "")
 	{
 		byte[] array = File.ReadAllBytes(shpPath);
 		if (array.Length < 100 || BinaryPrimitives.ReadInt32BigEndian(array) != 9994)

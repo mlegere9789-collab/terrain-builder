@@ -47,13 +47,13 @@ public static class Auditor
 				Add("A-02", "CRS: " + item.Name, "BLOCK", "no coordinate system in file", Messages.E201(item.Name));
 				break;
 			case SourceCrsStatus.Unknown:
-				Add("A-02", "CRS: " + item.Name, "BLOCK", "unrecognized " + item.Grid.Horizontal + ": not in the CRS library (EPSG:2154 expected for mainland)", Messages.E201(item.Name + ": " + item.Grid.Horizontal));
+				Add("A-02", "CRS: " + item.Name, "BLOCK", "unrecognized " + item.Grid.Horizontal + ": not in the CRS library", Messages.E201(item.Name + ": " + item.Grid.Horizontal));
 				break;
 			case SourceCrsStatus.NotMetric:
 				Add("A-02", "CRS: " + item.Name, "BLOCK", ModelCrs.Describe(item.Grid.Horizontal) + " is not a plane in metres", PolicyMessages.E207(item.Grid.Horizontal, item.Name));
 				break;
 			case SourceCrsStatus.KnownOther:
-				Add("A-02", "CRS: " + item.Name, "WARN", ModelCrs.Describe(item.Grid.Horizontal) + ": known to the CRS library, not the IGN standard EPSG:2154; basis: " + item.Header?.CrsBasis, PolicyMessages.W380(ModelCrs.Describe(item.Grid.Horizontal), item.Name));
+				Add("A-02", "CRS: " + item.Name, "INFO", ModelCrs.Describe(item.Grid.Horizontal) + ": known to the CRS library; basis: " + item.Header?.CrsBasis, PolicyMessages.I1120(ModelCrs.Describe(item.Grid.Horizontal), item.Name));
 				break;
 			}
 		}
@@ -73,11 +73,11 @@ public static class Auditor
 		}
 		else if (list.Count == 0 || source.Any((string v) => v.Length == 0))
 		{
-			Add("A-03", "Vertical datum", "WARN", "not identified on every tile; IGN69 is assumed for mainland LiDAR HD only if stated by the user");
+			Add("A-03", "Vertical datum", "WARN", ok.Any((TileInfo t) => t.NameInfo != null) ? "not identified on every tile; IGN69 is assumed for mainland LiDAR HD only if stated by the user" : "not identified on every tile; heights are used as delivered and no vertical reference is assumed");
 		}
 		else
 		{
-			Add("A-03", "Vertical datum identified", "PASS", list[0] + " on all tiles (heights are used as delivered; the Height settings convert to ellipsoidal heights with the shipped RAF20 / RAC23 grids, G-03)");
+			Add("A-03", "Vertical datum identified", "PASS", list[0] + " on all tiles (heights are used as delivered" + (DatumNotes.IsFrenchDatum(new DatumContext("", list[0])) ? "; the Height settings convert to ellipsoidal heights with the shipped RAF20 / RAC23 grids, G-03)" : ")"));
 		}
 		List<double> list2 = ok.Select((TileInfo t) => t.Grid.Step).Distinct().ToList();
 		if (list2.Count > 1)
@@ -354,7 +354,19 @@ public static class Auditor
 			Add("A-15", "Capture-date census", ((dateTime2 - dateTime3).TotalDays > 365.0) ? "WARN" : "INFO", ev2, Messages.W307(dateTime3.ToString("yyyy-MM-dd"), dateTime2.ToString("yyyy-MM-dd")));
 		}
 		bool flag2 = ok.Any((TileInfo t) => t.NameInfo != null || (t.Sidecar?.Fields.Values.Any((string v) => v.Contains("IGN", StringComparison.OrdinalIgnoreCase)) ?? false));
-		Add("A-16", "Licence and attribution", flag2 ? "INFO" : "WARN", flag2 ? "IGN origin: credit \"IGN - Programme LiDAR HD\" (Licence Ouverte / Etalab 2.0) will be written into every report and export" : "origin not recognized; licence unknown");
+		string named = (opt2.Attribution ?? "").Trim();
+		if (named.Length > 0)
+		{
+			Add("A-16", "Licence and attribution", "INFO", "credit \"" + named + "\"" + ((Credit.LicenceOf(named).Length > 0) ? (" (" + Credit.LicenceOf(named) + ")") : "") + " will be written into every report and export");
+		}
+		else if (flag2)
+		{
+			Add("A-16", "Licence and attribution", "INFO", "IGN origin recognised from the tile names or sidecars: credit \"" + Credit.IgnLidarHdCredit + "\" (" + Credit.LicenceOf(Credit.IgnLidarHdCredit) + ") will be written into every report and export");
+		}
+		else
+		{
+			Add("A-16", "Licence and attribution", "WARN", "origin not recognised and no credit named; licence unknown. Reports will say the credit is not recorded. Name the credit in Verify > Attribution (data found with the plug-in's data finder carries its provider's credit)");
+		}
 		GridWindow? aoi2 = opt2.Aoi;
 		if (aoi2.HasValue)
 		{
@@ -439,7 +451,8 @@ public static class Auditor
 		{
 			MissingTiles = list5,
 			Seams = (mosaic?.SeamStats() ?? Array.Empty<SeamStat>()),
-			FlatAreas = list7
+			FlatAreas = list7,
+			Attribution = ((opt2.Attribution ?? "").Trim().Length > 0) ? opt2.Attribution.Trim() : (flag2 ? Credit.IgnLidarHdCredit : "")
 		};
 		void Add(string id, string name, string status, string ev, Msg? m = null)
 		{

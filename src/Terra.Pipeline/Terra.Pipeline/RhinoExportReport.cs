@@ -13,8 +13,6 @@ namespace Terra.Pipeline;
 
 public static class RhinoExportReport
 {
-	public const string License = "Licence Ouverte / Etalab 2.0";
-
 	public const string Css = "body{font:14px system-ui,sans-serif;max-width:900px;margin:2em auto;color:#1a2238}h1{font-size:22px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd6e4;padding:4px 8px;text-align:left}th{background:#1a2238;color:#fff}.PASS{color:#1b7f3a;font-weight:600}.FAIL{color:#b3261e;font-weight:700}.NA,.INFO{color:#5b6475}";
 
 	private static string E(string s)
@@ -25,8 +23,8 @@ public static class RhinoExportReport
 	public static DatumContext DatumOf(Job job, ModelTransform transform)
 	{
 		JobSource jobSource = job.Sources.FirstOrDefault();
-		string horizontal = ((jobSource != null && jobSource.Crs.Length > 0) ? jobSource.Crs : "EPSG:2154");
-		string vertical = ((job.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? "EPSG:5720" : ((jobSource != null && jobSource.Vertical.Length > 0) ? jobSource.Vertical : "EPSG:5720"));
+		string horizontal = ((jobSource != null) ? jobSource.Crs : "");
+		string vertical = ((job.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? "EPSG:5720" : ((jobSource != null) ? jobSource.Vertical : ""));
 		return new DatumContext(horizontal, vertical, job.Height.Mode, job.Height.Offset);
 	}
 
@@ -48,7 +46,7 @@ public static class RhinoExportReport
 		{
 			plugin = job.Plugin,
 			attribution = job.Verify.Attribution,
-			license = "Licence Ouverte / Etalab 2.0",
+			license = Credit.LicenceOf(job.Verify.Attribution),
 			format = format,
 			exporter = exporter,
 			reverified = reverified,
@@ -157,8 +155,8 @@ public static class RhinoExportReport
 			sb.Append("</table>");
 		}
 		sb.Append(DatumNotes.HtmlBilingual(datumContext));
-		sb.Append("<p>Source credit: ").Append(E(job.Verify.Attribution)).Append(". ")
-			.Append("Licence Ouverte / Etalab 2.0")
+		sb.Append("<p>Source credit: ").Append(E(string.IsNullOrWhiteSpace(job.Verify.Attribution) ? Credit.NotRecordedText : job.Verify.Attribution)).Append(". ")
+			.Append(Credit.LicenceOf(job.Verify.Attribution))
 			.Append(".</p></body></html>");
 		return sb.ToString();
 		void Row(string k, string v)

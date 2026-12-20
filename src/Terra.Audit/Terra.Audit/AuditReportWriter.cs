@@ -1,3 +1,4 @@
+using Terra.Core;
 using System.Net;
 using System.Text;
 
@@ -17,7 +18,7 @@ public static class AuditReportWriter
 			StringBuilder stringBuilder4 = stringBuilder2;
 			stringBuilder4.Append($"<tr><td>{E(item.Id)}</td><td>{E(item.Name)}</td><td class=\"{item.Status}\">{item.Status}</td><td>{E(item.Evidence)}</td></tr>");
 		}
-		stringBuilder.Append("</table>").Append(PointCloudAudit.HtmlSection(r.Clouds)).Append("<p>Source credit: IGN - Programme LiDAR HD (Licence Ouverte / Etalab 2.0).</p></body></html>");
+		stringBuilder.Append("</table>").Append(PointCloudAudit.HtmlSection(r.Clouds)).Append("<p>" + E(Credit.Line(r.Attribution)) + ".</p></body></html>");
 		return stringBuilder.ToString();
 		static string E(string s)
 		{

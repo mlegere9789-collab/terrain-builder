@@ -23,7 +23,8 @@ public static class HeightHandling
 		string text = ((o.Offset != 0.0) ? (", constant offset " + o.Offset.ToString("0.###", CultureInfo.InvariantCulture) + " m added") : "");
 		if (o.Mode == HeightMode.Ign69AsSupplied)
 		{
-			string text2 = "IGN69 normal altitudes used as supplied" + text;
+			string vertical = source.Info.Vertical ?? "";
+			string text2 = ((vertical == "EPSG:5720") ? "IGN69 normal altitudes used as supplied" : ((vertical == "EPSG:5721") ? "IGN78 normal altitudes used as supplied" : ("heights used as supplied (" + ((vertical.Length > 0) ? ("vertical system " + vertical) : "vertical reference not stated") + ")"))) + text;
 			list.Add(GeodesyMessages.I341(text2));
 			return new Applied(source, o.Offset, text2, list, null);
 		}

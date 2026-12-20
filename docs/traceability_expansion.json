@@ -1829,6 +1829,419 @@
     "Terra.Tests.Figures.FigureTraceabilityTests.EveryFigureTestClassIsTraced",
     "Terra.Tests.Figures.FigureTraceabilityTests.EveryCommandAndMessageCodeIsCovered"
    ]
+  },
+  {
+   "id": "FA1-01",
+   "module": "A1",
+   "feature": "Provider list: 126 providers in 47 countries and the world, every record complete (name EN/FR, kinds, access, https endpoint, licence, credit, coverage, registered CRS)",
+   "tests": [
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.AtLeastNinetyProvidersInAtLeastThirtyCountries",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.IdsAreUniqueAndTidy",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.EveryRecordIsComplete",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.MachineReadableProvidersHaveHttpsAddressesAndTheirSettings",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.MachineReadableBeatsPortalAndKeyFreeBeatsKeyed",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.UserProviderFilesCanBeParsed"
+   ]
+  },
+  {
+   "id": "FA1-02",
+   "module": "A1",
+   "feature": "Providers ranked for a place: the country's own first, machine-readable before web pages, no key before key, terrain before surface, never another country's provider",
+   "tests": [
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.NationalProvidersAreRankedBeforeWorldWideOnes",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.MachineReadableBeatsPortalAndKeyFreeBeatsKeyed",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.NativeCrsChoicesAreOfferedNeverImposed",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.ForBoxUsesAnyOverlapAndTheDateLine",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.FinnishCapitalGetsFinnishProvidersNotNorwegianOnes",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.SwissTerrainModelComesBeforeTheSurfaceModel"
+   ]
+  },
+  {
+   "id": "FA1-03",
+   "module": "A1",
+   "feature": "Country of any point from Natural Earth outlines (date line, coast tolerance, open sea, boxes across borders)",
+   "tests": [
+    "Terra.Tests.AnyPlace.CountryLocatorTests.FindsTheCountryOfWellKnownPlaces",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.EveryGazetteerPlaceIsInItsCountryOrWithinTheCoastTolerance",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.OpenSeaIsNobody",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.JustOffTheCoastBelongsToTheNearestCountry",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.BoxesListEveryCountryTheyTouch",
+    "Terra.Tests.AnyPlace.CountryLocatorTests.TheDateLineIsNoBarrier"
+   ]
+  },
+  {
+   "id": "FA1-04",
+   "module": "A1",
+   "feature": "Countries (250, English and French names and aliases) and the gazetteer of about 360 places",
+   "tests": [
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.CountriesTableIsConsistent",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.GazetteerIsConsistent",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.SuggestionsRankBigPlacesFirst"
+   ]
+  },
+  {
+   "id": "FA1-05",
+   "module": "A1",
+   "feature": "STAC search: swisstopo (newest tile version, right asset, published SHA-256), Natural Resources Canada (paged), antimeridian boxes, page limits reported",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.SwisstopoStacKeepsNewestPerTileAndTheRightAsset",
+    "Terra.Tests.AnyPlace.TileSelectorTests.SwisstopoPointCloudAndBuildingsPickTheirAssets",
+    "Terra.Tests.AnyPlace.TileSelectorTests.CanadaStacFollowsNextLinkAndPicksTheTerrainAsset",
+    "Terra.Tests.AnyPlace.TileSelectorTests.StacPageLimitIsReportedNotHidden",
+    "Terra.Tests.AnyPlace.TileSelectorTests.AntimeridianBoxSearchesBothSides"
+   ]
+  },
+  {
+   "id": "FA1-06",
+   "module": "A1",
+   "feature": "Static STAC catalogue (LINZ New Zealand): only what overlaps is read, collection filter, disk cache, request cap",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.NewZealandStaticCatalogueWalksOnlyWhatOverlaps",
+    "Terra.Tests.AnyPlace.TileSelectorTests.NewZealandCatalogueReadsAreCachedOnDisk",
+    "Terra.Tests.AnyPlace.TileSelectorTests.RequestCapStopsALargeCatalogueWalkAndSaysSo"
+   ]
+  },
+  {
+   "id": "FA1-07",
+   "module": "A1",
+   "feature": "Tile indexes: NRW directory listing (newest year, no DOCTYPE), Scotland bucket listing with Ordnance Survey grid names",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.NrwIndexFindsTheTilesOfTheArea",
+    "Terra.Tests.AnyPlace.TileSelectorTests.DirectoryIndexKeepsTheNewestYear",
+    "Terra.Tests.AnyPlace.TileSelectorTests.DirectoryIndexRefusesDoctypeAndBrokenXml",
+    "Terra.Tests.AnyPlace.TileSelectorTests.ScotlandGridTilesComeFromTheBucketListingAndOsGridNames",
+    "Terra.Tests.AnyPlace.TileSelectorTests.BucketListingParsesKeysSizesAndContinuation",
+    "Terra.Tests.AnyPlace.TileSelectorTests.BucketListingPagesAreFollowedAndCapped",
+    "Terra.Tests.AnyPlace.TileSelectorTests.OsGridParsesKnownSquares",
+    "Terra.Tests.AnyPlace.TileSelectorTests.OsGridFormatRoundTrips",
+    "Terra.Tests.AnyPlace.TileSelectorTests.OsGridRefusesBadReferences"
+   ]
+  },
+  {
+   "id": "FA1-08",
+   "module": "A1",
+   "feature": "USGS 3DEP project outlines (GeoJSON polygons) and polygon/box intersection in every case",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.UsgsProjectsComeFromTheOutlineFile",
+    "Terra.Tests.AnyPlace.TileSelectorTests.PolygonBoxIntersectionHandlesAllCases"
+   ]
+  },
+  {
+   "id": "FA1-09",
+   "module": "A1",
+   "feature": "Tile names computed offline: projected grids (either corner), whole-degree tiles (any hemisphere, date line), web-map tiles within a tile budget",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.ProjectedGridNamesNeedNoInternet",
+    "Terra.Tests.AnyPlace.TileSelectorTests.GridWithSouthWestAnchorAndLargeAreaIsCapped",
+    "Terra.Tests.AnyPlace.TileSelectorTests.DegreeTilesAreNamedLikeTheirServers",
+    "Terra.Tests.AnyPlace.TileSelectorTests.DegreeTilesAcrossTheEquatorGreenwichAndAntimeridian",
+    "Terra.Tests.AnyPlace.TileSelectorTests.DegreeTilesRespectTheCoverageOfTheProvider",
+    "Terra.Tests.AnyPlace.TileSelectorTests.SlippyTilesMatchTheStandardNumbering",
+    "Terra.Tests.AnyPlace.TileSelectorTests.MapTilesPickTheFinestZoomThatFitsTheTileBudget"
+   ]
+  },
+  {
+   "id": "FA1-10",
+   "module": "A1",
+   "feature": "Web coverage requests (pixel-aligned blocks), box requests with area and key guards, WFS tile index and feature requests, USGS National Map products, web pages",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.NationalMapProductsAreParsed",
+    "Terra.Tests.AnyPlace.TileSelectorTests.WebCoverageRequestsAreCutIntoPixelAlignedBlocks",
+    "Terra.Tests.AnyPlace.TileSelectorTests.WebCoverageHugeAreaIsTruncatedWithAWarning",
+    "Terra.Tests.AnyPlace.TileSelectorTests.BoxRequestsBuildOneAddressAndGuardTheAreaAndKey",
+    "Terra.Tests.AnyPlace.TileSelectorTests.PortalProvidersGiveThePageNotATileList",
+    "Terra.Tests.AnyPlace.TileSelectorTests.OutsideTheCoverageIsAnE1043Not",
+    "Terra.Tests.AnyPlace.TileSelectorTests.WfsAddressesCarryTheBoxAndPage",
+    "Terra.Tests.AnyPlace.TileSelectorTests.WfsTileIndexReadsUrlFieldsAndUpgradesHttp",
+    "Terra.Tests.AnyPlace.TileSelectorTests.WfsFeatureProviderGivesOneRequestAddress"
+   ]
+  },
+  {
+   "id": "FA1-11",
+   "module": "A1",
+   "feature": "Searches: no internet without consent, https only, throttled, cancellable, garbage and service errors reported, licence warnings",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileSelectorTests.OsGridRefusesBadReferences",
+    "Terra.Tests.AnyPlace.TileSelectorTests.OnlineSearchWithoutConsentDoesNotTouchTheNetwork",
+    "Terra.Tests.AnyPlace.TileSelectorTests.PlainHttpAddressesAreRefused",
+    "Terra.Tests.AnyPlace.TileSelectorTests.GarbageAnswersGiveE1045",
+    "Terra.Tests.AnyPlace.TileSelectorTests.ServiceErrorsGiveE1045WithTheStatus",
+    "Terra.Tests.AnyPlace.TileSelectorTests.RequestsAreThrottled",
+    "Terra.Tests.AnyPlace.TileSelectorTests.CancellationIsHonoured",
+    "Terra.Tests.AnyPlace.TileSelectorTests.LicenceWarningForShareAlikeAndNonCommercial"
+   ]
+  },
+  {
+   "id": "FA1-12",
+   "module": "A1",
+   "feature": "Downloader: checksum and size checked (bad file deleted), resume, server ignoring ranges, already-have, retries, consent, https, safe names, progress, provenance record beside each file",
+   "tests": [
+    "Terra.Tests.AnyPlace.TileDownloaderTests.DownloadsVerifiesAndWritesProvenance",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.ChecksumMismatchDeletesTheFileAndSaysE1048",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.SizeMismatchIsRefusedEvenWithoutAChecksum",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.WithoutAPublishedChecksumTheComputedOneIsRecorded",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.AnInterruptedDownloadResumesFromThePartFile",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.AServerThatIgnoresRangeStillGivesTheRightFile",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.AFileWeAlreadyHaveIsNotDownloadedAgain",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.NoConsentNoNetwork",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.OnlyHttpsAddresses",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.FileNamesAreMadeSafe",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.NotFoundIsNotRetriedButServerErrorsAre",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.CancellationKeepsThePartFileAndMarksTheRestCancelled",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.RequestsAreSpacedOut",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.ProvenanceCreditsAreJoinedWithoutRepeats",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.ThePipelineTakesItsCreditFromTheRecordBesideTheFile"
+   ]
+  },
+  {
+   "id": "FA1-13",
+   "module": "A1",
+   "feature": "UTM zones everywhere: Norway and Svalbard exceptions, polar grids, antimeridian boxes, scale factor, wide-zone warning",
+   "tests": [
+    "Terra.Tests.AnyPlace.CrsResolverTests.AutoUtmPlain",
+    "Terra.Tests.AnyPlace.CrsResolverTests.NorwayAndSvalbardExceptions",
+    "Terra.Tests.AnyPlace.CrsResolverTests.SvalbardZonesThatDoNotExistAreNeverReturned",
+    "Terra.Tests.AnyPlace.CrsResolverTests.EveryZoneRegistryEntryExists",
+    "Terra.Tests.AnyPlace.CrsResolverTests.PolarCapsUseUps",
+    "Terra.Tests.AnyPlace.CrsResolverTests.UpsRoundTripsThroughTheRegistry",
+    "Terra.Tests.AnyPlace.CrsResolverTests.AntimeridianBoxUsesCentreAndWarns",
+    "Terra.Tests.AnyPlace.CrsResolverTests.WideBoxWarnsNarrowDoesNot",
+    "Terra.Tests.AnyPlace.CrsResolverTests.ScaleFactorMatchesTheProjection",
+    "Terra.Tests.AnyPlace.CrsResolverTests.UtmRoundTrip",
+    "Terra.Tests.AnyPlace.CrsResolverTests.BoxAroundHandlesPolesAndDateLine"
+   ]
+  },
+  {
+   "id": "FA1-14",
+   "module": "A1",
+   "feature": "Coordinate system decided by name, then data, then an explicit automatic request; otherwise E201; unusable names E341",
+   "tests": [
+    "Terra.Tests.AnyPlace.CrsResolverTests.NoCountryDefault",
+    "Terra.Tests.AnyPlace.CrsResolverTests.NamedThenDataThenAuto",
+    "Terra.Tests.AnyPlace.CrsResolverTests.BadNamedCrsIsE341"
+   ]
+  },
+  {
+   "id": "FA1-15",
+   "module": "A1",
+   "feature": "No country default anywhere in the engine: job, datum, audit, image and export defaults empty; no coordinate system is E201; geographic rasters re-gridded into the place's own UTM zone",
+   "tests": [
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.DefaultsNameNoCountry",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.NoCoordinateSystemIsE201NotLambert93",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.GeographicRastersAreWarpedToThePlacesOwnGrid",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.TileWithoutCrsAndWithoutAJobCrsIsBlockedWithE201",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.FirstRunTextNamesNoProvider"
+   ]
+  },
+  {
+   "id": "FA1-16",
+   "module": "A1",
+   "feature": "Credit from provenance: never IGN by default, IGN credit only for recognised IGN tiles, provider credit read from the record beside each file",
+   "tests": [
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.CreditIsNeverFilledInFromAnotherCountry",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.PipelineFillsTheCreditOnlyFromRecognisedProvenance",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.ProvenanceCreditsAreJoinedWithoutRepeats",
+    "Terra.Tests.AnyPlace.TileDownloaderTests.ThePipelineTakesItsCreditFromTheRecordBesideTheFile",
+    "Terra.Tests.AnyPlace.ProviderRegistryTests.CreditsComeFromTheRecordNeverFromAnotherCountry"
+   ]
+  },
+  {
+   "id": "FA1-17",
+   "module": "A1",
+   "feature": "Country-neutral audit, report, accuracy statement, datum notes, texts and settings tips (whole pipeline on a Chilean tile)",
+   "tests": [
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.ReportsQuoteOnlyTheProvidersOwnAccuracy",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.DatumNotesNameNoCountryUnlessTheDataAreFrench",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.AuditOfADutchLikeTileSaysNothingAboutFranceOrIgn",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.AProjectedTileInAnotherCountryIsInfoNotAWarning",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.WholePipelineOnAChileanTileMentionsNoOtherCountry",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.LocalisedTextsNameNoDefaultCountry",
+    "Terra.Tests.AnyPlace.NoCountryDefaultsTests.SettingsCatalogTipsNameNoDefaultCountry"
+   ]
+  },
+  {
+   "id": "FA1-18",
+   "module": "A1",
+   "feature": "Place matrix: 46 labelled places, six on both sides of the date line, the poles and the Norway exception, with docs/ANYPLACE_COVERAGE.md kept in step",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceMatrixTests.EveryPlaceOnTheListResolvesAndGetsAnAnswer",
+    "Terra.Tests.AnyPlace.PlaceMatrixTests.DocumentIsUpToDate"
+   ]
+  },
+  {
+   "id": "FA1-19",
+   "module": "A1",
+   "feature": "Place workflow: area around a place in the right system, recorded in the job, provider choice, data folders, honest selection texts",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.PositionTextRoundTripsAndRefusesNonsense",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.AutomaticAreaIsASquareInTheMapZone",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.NoCoordinateSystemNoAreaE201",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.NamedThenDataThenAuto",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.GeographicOrUnknownSystemsAreRefusedForAMetricArea",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.RecordWritesPlaceAndAreaIntoTheJob",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.ChosenProviderFallsBackToTheBestOne",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.DataFolderIsPerPlaceAndProviderAndSafe",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.SelectionTextsAreHonest"
+   ]
+  },
+  {
+   "id": "FA1-20",
+   "module": "A1",
+   "feature": "Place settings: eight job settings in the catalog (EN/FR), range-checked side, named system used for files that state none",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.PlaceSettingsAreInTheCatalogInBothLanguages",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.AreaSideIsRangeChecked",
+    "Terra.Tests.AnyPlace.PlaceWorkflowTests.TheNamedSystemIsUsedForASourceThatStatesNone"
+   ]
+  },
+  {
+   "id": "FA1-21",
+   "module": "A1",
+   "feature": "Strings, messages 1040-1049 and I1120, panel mnemonics: English and French, same placeholders, documented",
+   "tests": [
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.EveryModuleStringExistsInEnglishAndFrenchWithTheSamePlaceholders",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.OptionNamesAreLettersAndDigitsInBothLanguages",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.PanelMnemonicsAreUniqueInBothLanguages",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.EveryMessageOfTheModuleIsTranslatedAndDocumented"
+   ]
+  },
+  {
+   "id": "FA1-22",
+   "module": "A1",
+   "feature": "Source rules: no literal English in command and panel code, AcceptNothing on every prompt, option names letters and digits, invariant culture, .NET Framework safe APIs",
+   "tests": [
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.CommandAndPanelSourceHasNoLiteralEnglishAndFollowsTheInputRules",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.ModuleLibrariesAreCultureSafeAndFramework48Safe"
+   ]
+  },
+  {
+   "id": "FA1-23",
+   "module": "A1",
+   "feature": "Documents: manual chapter and commands EN/FR, notices for the third-party data, SHA-256 of every bundled data file, traceability rows name existing tests",
+   "tests": [
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.ManualCoversTheModuleInBothLanguages",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.EveryBundledDataFileMatchesItsRecordedHash",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.NoticesNameTheThirdPartyDataAndTheOpenLocationCodeAlgorithm",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.TraceabilityRowsNameTestsThatExist",
+    "Terra.Tests.AnyPlace.AnyPlaceGuardTests.EveryTestOfTheModuleIsNamedByARow"
+   ]
+  },
+  {
+   "id": "FM101-01",
+   "module": "M1.0.1",
+   "feature": "Place text: decimal pairs (comma or point, any separator), N S E W letters in English and French, degrees-minutes-seconds, ISO 6709",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceParserTests.DecimalPairs",
+    "Terra.Tests.AnyPlace.PlaceParserTests.HemisphereLetters",
+    "Terra.Tests.AnyPlace.PlaceParserTests.DegreesMinutesSeconds",
+    "Terra.Tests.AnyPlace.PlaceParserTests.Iso6709Forms",
+    "Terra.Tests.AnyPlace.PlaceParserTests.BareNumbersAreLatLonNeverAProjectedGuess"
+   ]
+  },
+  {
+   "id": "FM101-02",
+   "module": "M1.0.1",
+   "feature": "Place text: UTM (hemisphere, band, southern), MGRS (round trip, known reference), plus codes (official examples, short with a place), map links, EPSG coordinates",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceParserTests.UtmForms",
+    "Terra.Tests.AnyPlace.PlaceParserTests.UtmSouthernHemisphere",
+    "Terra.Tests.AnyPlace.PlaceParserTests.UtmBandMustMatchPosition",
+    "Terra.Tests.AnyPlace.PlaceParserTests.UtmEastingRangeChecked",
+    "Terra.Tests.AnyPlace.PlaceParserTests.MgrsRoundTrip",
+    "Terra.Tests.AnyPlace.PlaceParserTests.MgrsKnownReferences",
+    "Terra.Tests.AnyPlace.PlaceParserTests.MgrsWithOddDigitsRejected",
+    "Terra.Tests.AnyPlace.PlaceParserTests.PlusCodeFullAndShort",
+    "Terra.Tests.AnyPlace.PlaceParserTests.PlusCodeEncodeDecodeRoundTrip",
+    "Terra.Tests.AnyPlace.PlaceParserTests.PlusCodeOfficialExamples",
+    "Terra.Tests.AnyPlace.PlaceParserTests.ShortPlusCodeWithoutPlaceIsRefused",
+    "Terra.Tests.AnyPlace.PlaceParserTests.MapLinks",
+    "Terra.Tests.AnyPlace.PlaceParserTests.EpsgCoordinates"
+   ]
+  },
+  {
+   "id": "FM101-03",
+   "module": "M1.0.1",
+   "feature": "Place text: names with country in English or French, ambiguity says so, unknown is an error not a guess, nonsense refused, messages localised",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceParserTests.RejectsNonsense",
+    "Terra.Tests.AnyPlace.PlaceParserTests.PlaceNames",
+    "Terra.Tests.AnyPlace.PlaceParserTests.AmbiguousNameTakesLargestAndSaysSo",
+    "Terra.Tests.AnyPlace.PlaceParserTests.UnknownPlaceIsAnErrorNotAGuess",
+    "Terra.Tests.AnyPlace.PlaceParserTests.DescribeIsLocalised",
+    "Terra.Tests.AnyPlace.PlaceParserTests.ErrorMessagesAreLocalised"
+   ]
+  },
+  {
+   "id": "FM101-04",
+   "module": "M1.0.1",
+   "feature": "Online place search only with consent, world-wide, language-aware, credit shown; coordinates and known names never leave the computer",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceResolverTests.CoordinatesAndKnownNamesNeverGoOnline",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.UnknownNameWithoutConsentIsE1041AndTouchesNoNetwork",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.UnknownNameWithConsentGoesToNominatimWorldWide",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.FrenchUsersAskInFrenchStillWorldWide",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.NoResultsAndServiceErrorsAreReportedNotGuessed",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.NonPlaceTextIsNeverSentAnywhere"
+   ]
+  },
+  {
+   "id": "FM101-05",
+   "module": "M1.0.1",
+   "feature": "Place plan for the panel and commands: country, map zone, native systems, sources per kind, suggested source, sea and pole",
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceResolverTests.PlansNameCountryZoneAndSources",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.SuggestedPrefersWhatCanBeSearchedWithoutAPerson",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.AreasAtSeaOrAtThePoleStillGetAnAnswerOrAnHonestNone",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.WorldwideCreditsComeFromTheChosenProvidersOnly"
+   ]
+  },
+  {
+   "id": "FM101-06",
+   "module": "M1.0.1",
+   "feature": "Yak manifest: write, read (including the 1.0.0 manifest), validate name, version, author, address, icon",
+   "tests": [
+    "Terra.Tests.Install.InstallTests.ManifestSurvivesTheRoundTrip",
+    "Terra.Tests.Install.InstallTests.TheRecoveredOneZeroZeroManifestIsUnderstood",
+    "Terra.Tests.Install.InstallTests.NameAndVersionRules",
+    "Terra.Tests.Install.InstallTests.OtherManifestMistakesAreCaught",
+    "Terra.Tests.Install.InstallTests.TrickyValuesAreQuotedAndComeBack"
+   ]
+  },
+  {
+   "id": "FM101-07",
+   "module": "M1.0.1",
+   "feature": "Package building: .yak and .rhi byte-for-byte reproducible, Yak layout and names, refuses what cannot work, SHA256SUMS",
+   "tests": [
+    "Terra.Tests.Install.InstallTests.PackagesAreByteForByteReproducible",
+    "Terra.Tests.Install.InstallTests.LayoutAndNamesFollowYak",
+    "Terra.Tests.Install.InstallTests.BuildRefusesWhatCannotWork",
+    "Terra.Tests.Install.InstallTests.Sha256SumsMatchTheStandardTool"
+   ]
+  },
+  {
+   "id": "FM101-08",
+   "module": "M1.0.1",
+   "feature": "Package checking: every kind of damage, hostile paths, size, publishing placeholder",
+   "tests": [
+    "Terra.Tests.Install.InstallTests.AGoodPackagePasses",
+    "Terra.Tests.Install.InstallTests.EveryKindOfDamageIsCaught",
+    "Terra.Tests.Install.InstallTests.SizeWarningAndPublishingPlaceholder",
+    "Terra.Tests.Install.InstallTests.SafePathRules"
+   ]
+  },
+  {
+   "id": "FM101-09",
+   "module": "M1.0.1",
+   "feature": "Local installer: Yak folder layout, receipt, upgrade removes older versions, reinstall, hostile packages install nothing, uninstall, default folders, version order",
+   "tests": [
+    "Terra.Tests.Install.InstallTests.InstallLaysOutLikeYakAndWritesAReceipt",
+    "Terra.Tests.Install.InstallTests.InstallingANewerVersionRemovesOlderOnesUnlessKept",
+    "Terra.Tests.Install.InstallTests.ReinstallingTheSameVersionReplacesIt",
+    "Terra.Tests.Install.InstallTests.AnInvalidOrHostilePackageInstallsNothing",
+    "Terra.Tests.Install.InstallTests.UninstallRemovesOneVersionOrAll",
+    "Terra.Tests.Install.InstallTests.DefaultFoldersAreMcNeelsPackageFolders",
+    "Terra.Tests.Install.InstallTests.VersionOrder"
+   ]
   }
  ],
  "schema": 1,

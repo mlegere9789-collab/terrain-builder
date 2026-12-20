@@ -116,7 +116,7 @@ public static class UnderBuildingStage
 		if (attribution.Length > 0)
 		{
 			stringBuilder.Append(",\"attribution\":").Append(JsonSerializer.Serialize(attribution)).Append(",\"license\":")
-				.Append(JsonSerializer.Serialize("Licence Ouverte / Etalab 2.0"));
+				.Append(JsonSerializer.Serialize(Credit.LicenceOf(attribution)));
 		}
 		stringBuilder.Append(",\"features\":[");
 		bool flag = true;

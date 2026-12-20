@@ -35,6 +35,9 @@ public sealed class Job
 
 	public Aoi? Aoi { get; set; }
 
+	/// <summary>The place and the data sources chosen for it (any place on Earth).</summary>
+	public PlaceOptions Place { get; set; } = new PlaceOptions();
+
 	public SurfaceOptions Surface { get; set; } = new SurfaceOptions();
 
 

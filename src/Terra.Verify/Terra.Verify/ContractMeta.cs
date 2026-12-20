@@ -30,10 +30,10 @@ public sealed class ContractMeta
 	public string PartName { get; init; } = "";
 
 
-	public string Attribution { get; init; } = "IGN - Programme LiDAR HD";
+	public string Attribution { get; init; } = "";
 
 
-	public string License { get; init; } = "Licence Ouverte / Etalab 2.0";
+	public string License => Credit.LicenceOf(Attribution);
 
 
 	public string? CanonicalHash { get; init; }

@@ -7,7 +7,7 @@
    "tier": "more",
    "en": {
     "label": "Model origin, east (X)",
-    "tip": "The Lambert-93 easting that becomes X = 0 in the model. Normally set by \"Where the model sits\".",
+    "tip": "The map easting (in the coordinate system of the data) that becomes X = 0 in the model. Normally set by \"Where the model sits\".",
     "keywords": [
      "origin",
      "easting",
@@ -18,7 +18,7 @@
    },
    "fr": {
     "label": "Origine du modèle, est (X)",
-    "tip": "Coordonnée est Lambert-93 qui devient X = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
+    "tip": "Coordonnée est (dans le système de coordonnées des données) qui devient X = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
     "keywords": [
      "origine",
      "est",
@@ -33,7 +33,7 @@
    "tier": "more",
    "en": {
     "label": "Model origin, north (Y)",
-    "tip": "The Lambert-93 northing that becomes Y = 0 in the model. Normally set by \"Where the model sits\".",
+    "tip": "The map northing (in the coordinate system of the data) that becomes Y = 0 in the model. Normally set by \"Where the model sits\".",
     "keywords": [
      "origin",
      "northing",
@@ -44,7 +44,7 @@
    },
    "fr": {
     "label": "Origine du modèle, nord (Y)",
-    "tip": "Coordonnée nord Lambert-93 qui devient Y = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
+    "tip": "Coordonnée nord (dans le système de coordonnées des données) qui devient Y = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
     "keywords": [
      "origine",
      "nord",
@@ -168,7 +168,7 @@
    "tier": "more",
    "en": {
     "label": "Where the model sits",
-    "tip": "Chooses the point that becomes the model origin: the south-west corner of the area, its centre, a point you pick, your own numbers, or true Lambert-93 coordinates.",
+    "tip": "Chooses the point that becomes the model origin: the south-west corner of the area, its centre, a point you pick, your own numbers, or the true map coordinates of the data.",
     "keywords": [
      "origin",
      "placement",
@@ -182,7 +182,7 @@
    },
    "fr": {
     "label": "Position du modèle",
-    "tip": "Choisit le point qui devient l'origine du modèle : coin sud-ouest de la zone, son centre, un point choisi, vos propres valeurs ou les vraies coordonnées Lambert-93.",
+    "tip": "Choisit le point qui devient l'origine du modèle : coin sud-ouest de la zone, son centre, un point choisi, vos propres valeurs ou les vraies coordonnées cartographiques des données.",
     "keywords": [
      "origine",
      "placement",
@@ -5370,7 +5370,7 @@
    "tier": "more",
    "en": {
     "label": "Draw a coordinate grid",
-    "tip": "Draws a Lambert-93 coordinate grid over the model with labels.",
+    "tip": "Draws a coordinate grid, in the coordinate system of the data, over the model with labels.",
     "keywords": [
      "grid",
      "coordinates",
@@ -5381,7 +5381,7 @@
    },
    "fr": {
     "label": "Tracer une grille de coordonnées",
-    "tip": "Trace une grille de coordonnées Lambert-93 sur le modèle, avec étiquettes.",
+    "tip": "Trace une grille de coordonnées, dans le système de coordonnées des données, sur le modèle, avec étiquettes.",
     "keywords": [
      "grille",
      "coordonnées",
@@ -6609,7 +6609,7 @@
    "tier": "more",
    "en": {
     "label": "Coordinate system for re-gridding",
-    "tip": "The coordinate system of the re-gridded raster. Empty uses Lambert-93 in France, otherwise the UTM zone.",
+    "tip": "The coordinate system of the re-gridded raster. Empty uses the UTM zone of the area (the polar grid near the poles), with the Norway and Svalbard exceptions.",
     "keywords": [
      "crs",
      "projection",
@@ -6620,7 +6620,7 @@
    },
    "fr": {
     "label": "Système de coordonnées du rééchantillonnage",
-    "tip": "Le système de coordonnées du raster rééchantillonné. Vide : Lambert-93 en France, sinon la zone UTM.",
+    "tip": "Le système de coordonnées du raster rééchantillonné. Vide : la zone UTM de la zone (la grille polaire près des pôles), avec les exceptions de la Norvège et du Svalbard.",
     "keywords": [
      "système de coordonnées",
      "projection",
@@ -10067,6 +10067,240 @@
      "peau",
      "plage",
      "foule"
+    ]
+   }
+  },
+  {
+   "path": "Place.Position",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Place: position (latitude, longitude)",
+    "tip": "The position of the place you chose, in degrees. Set by Where / TerrainLocate; you can also type it.",
+    "keywords": [
+     "place",
+     "position",
+     "latitude",
+     "longitude",
+     "where",
+     "location",
+     "coordinates"
+    ]
+   },
+   "fr": {
+    "label": "Lieu : position (latitude, longitude)",
+    "tip": "La position du lieu choisi, en degrés. Remplie par Où / TerrainLocate ; vous pouvez aussi la saisir.",
+    "keywords": [
+     "lieu",
+     "position",
+     "latitude",
+     "longitude",
+     "où",
+     "coordonnées"
+    ]
+   }
+  },
+  {
+   "path": "Place.Text",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Place: what you typed",
+    "tip": "The text you typed to find the place (a name, coordinates, UTM, MGRS or a plus code). Shown again in the panel.",
+    "keywords": [
+     "place",
+     "name",
+     "city",
+     "text",
+     "search",
+     "where"
+    ]
+   },
+   "fr": {
+    "label": "Lieu : ce que vous avez tapé",
+    "tip": "Le texte tapé pour trouver le lieu (un nom, des coordonnées, UTM, MGRS ou un code Plus). Réaffiché dans le panneau.",
+    "keywords": [
+     "lieu",
+     "nom",
+     "ville",
+     "texte",
+     "recherche",
+     "où"
+    ]
+   }
+  },
+  {
+   "path": "Place.AreaSide",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "Area around the place (side, metres)",
+    "tip": "Side of the square area drawn around the place. The area is checked against your data before anything is built.",
+    "keywords": [
+     "area",
+     "side",
+     "size",
+     "square",
+     "place",
+     "around",
+     "metres"
+    ]
+   },
+   "fr": {
+    "label": "Zone autour du lieu (côté, mètres)",
+    "tip": "Côté de la zone carrée tracée autour du lieu. La zone est comparée à vos données avant toute construction.",
+    "keywords": [
+     "zone",
+     "côté",
+     "taille",
+     "carré",
+     "lieu",
+     "autour",
+     "mètres"
+    ]
+   }
+  },
+  {
+   "path": "Place.Crs",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "Coordinate system you name for the model",
+    "tip": "An EPSG code such as EPSG:32631, or WKT / PROJ text. Used for the area and for files that state no coordinate system. Empty: the files' own system is used; with none stated the plug-in stops with error E201 and never guesses a country.",
+    "keywords": [
+     "crs",
+     "coordinate system",
+     "epsg",
+     "projection",
+     "utm",
+     "map zone"
+    ]
+   },
+   "fr": {
+    "label": "Système de coordonnées que vous imposez au modèle",
+    "tip": "Un code EPSG comme EPSG:32631, ou un texte WKT / PROJ. Utilisé pour la zone et pour les fichiers sans système de coordonnées. Vide : le système propre aux fichiers est utilisé ; s'il n'y en a pas, le module s'arrête avec l'erreur E201 et ne devine jamais un pays.",
+    "keywords": [
+     "scr",
+     "système de coordonnées",
+     "epsg",
+     "projection",
+     "utm",
+     "fuseau"
+    ]
+   }
+  },
+  {
+   "path": "Place.LidarSource",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "LiDAR source for the place",
+    "tip": "The data provider to use for point clouds at this place. Empty = the best provider the list offers (national first).",
+    "keywords": [
+     "lidar",
+     "point cloud",
+     "provider",
+     "source",
+     "laz",
+     "copc"
+    ]
+   },
+   "fr": {
+    "label": "Source LiDAR pour le lieu",
+    "tip": "Le fournisseur de nuages de points pour ce lieu. Vide = le meilleur fournisseur de la liste (national d'abord).",
+    "keywords": [
+     "lidar",
+     "nuage de points",
+     "fournisseur",
+     "source",
+     "laz",
+     "copc"
+    ]
+   }
+  },
+  {
+   "path": "Place.ElevationSource",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Elevation source for the place",
+    "tip": "The data provider to use for terrain or surface models at this place. Empty = the best provider the list offers (national first, then world-wide).",
+    "keywords": [
+     "elevation",
+     "dem",
+     "terrain",
+     "provider",
+     "source",
+     "dtm",
+     "dsm"
+    ]
+   },
+   "fr": {
+    "label": "Source d'altitudes pour le lieu",
+    "tip": "Le fournisseur de modèles de terrain ou de surface pour ce lieu. Vide = le meilleur fournisseur de la liste (national d'abord, puis mondial).",
+    "keywords": [
+     "altitude",
+     "mnt",
+     "terrain",
+     "fournisseur",
+     "source",
+     "mns"
+    ]
+   }
+  },
+  {
+   "path": "Place.BuildingsSource",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Buildings source for the place",
+    "tip": "The data provider to use for building footprints or 3D buildings at this place. Empty = the best provider the list offers.",
+    "keywords": [
+     "buildings",
+     "footprints",
+     "provider",
+     "source",
+     "3d"
+    ]
+   },
+   "fr": {
+    "label": "Source de bâtiments pour le lieu",
+    "tip": "Le fournisseur d'emprises ou de bâtiments 3D pour ce lieu. Vide = le meilleur fournisseur de la liste.",
+    "keywords": [
+     "bâtiments",
+     "emprises",
+     "fournisseur",
+     "source",
+     "3d"
+    ]
+   }
+  },
+  {
+   "path": "Place.ImagerySource",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Imagery source for the place",
+    "tip": "The data provider to use for aerial or satellite images at this place. Empty = the best provider the list offers.",
+    "keywords": [
+     "imagery",
+     "aerial",
+     "satellite",
+     "photo",
+     "provider",
+     "source"
+    ]
+   },
+   "fr": {
+    "label": "Source d'images pour le lieu",
+    "tip": "Le fournisseur d'images aériennes ou satellite pour ce lieu. Vide = le meilleur fournisseur de la liste.",
+    "keywords": [
+     "images",
+     "aérien",
+     "satellite",
+     "photo",
+     "fournisseur",
+     "source"
     ]
    }
   }

@@ -272,7 +272,7 @@ public static class AoiTools
 		Aoi aoi;
 		if (aoiFrom.FilePath.Length > 0)
 		{
-			AoiImportResult imp = AoiImport.Load(aoiFrom.FilePath, (aoiFrom.FileCrs.Length > 0) ? aoiFrom.FileCrs : null, (source.Info.Horizontal.Length > 0) ? source.Info.Horizontal : "EPSG:2154");
+			AoiImportResult imp = AoiImport.Load(aoiFrom.FilePath, (aoiFrom.FileCrs.Length > 0) ? aoiFrom.FileCrs : null, source.Info.Horizontal);
 			messages.AddRange(imp.Messages);
 			if (imp.Aois.Count == 0)
 			{

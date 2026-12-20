@@ -73,7 +73,7 @@ public sealed class TextureSet
 
 	private static readonly DateTimeOffset Epoch = new DateTimeOffset(1980, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
-	public string Crs { get; set; } = "EPSG:2154";
+	public string Crs { get; set; } = "";
 
 
 	public double PixelSize { get; set; }
