@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Net;
 using System.Text;
 
 namespace Terra.Sun;
@@ -457,13 +456,13 @@ public static class LightSeries
 	public static string ContactSheetHtml(IReadOnlyList<LightShot> shots, bool french, string title)
 	{
 		var sb = new StringBuilder();
-		sb.Append("<!doctype html>\n<html lang=\"" + (french ? "fr" : "en") + "\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>" + WebUtility.HtmlEncode(title) + "</title>\n");
+		sb.Append("<!doctype html>\n<html lang=\"" + (french ? "fr" : "en") + "\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>" + Markup.Escape(title) + "</title>\n");
 		sb.Append("<style>body{font-family:Segoe UI,Arial,sans-serif;margin:16px;background:#fff;color:#1b2a41}@media (prefers-color-scheme: dark){body{background:#14181f;color:#e6ebf2}}h1{font-size:1.3em}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}figure{margin:0;border:1px solid #c5ccd8;border-radius:6px;padding:8px}img{width:100%;height:auto;display:block}figcaption{font-size:.85em;margin-top:6px}.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid #888}</style></head><body>\n");
-		sb.Append("<h1>" + WebUtility.HtmlEncode(title) + "</h1>\n<div class=\"grid\">\n");
+		sb.Append("<h1>" + Markup.Escape(title) + "</h1>\n<div class=\"grid\">\n");
 		foreach (LightShot s in shots)
 		{
 			string c = "#" + s.R.ToString("x2", CultureInfo.InvariantCulture) + s.G.ToString("x2", CultureInfo.InvariantCulture) + s.B.ToString("x2", CultureInfo.InvariantCulture);
-			sb.Append("<figure><img src=\"" + WebUtility.HtmlEncode(s.FileName()) + "\" alt=\"" + WebUtility.HtmlEncode(s.Caption(french)) + "\"><figcaption><strong>" + WebUtility.HtmlEncode(s.Counter(french)) + "</strong> - " + WebUtility.HtmlEncode(s.Name(french)) + "<br>" + s.Local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " (" + WebUtility.HtmlEncode(s.ZoneId) + ")<br>" + SunText.F("sun.series.sky", french, N1(s.Azimuth), N1(s.Elevation)) + "<br><span class=\"sw\" style=\"background:" + c + "\"></span>" + N0(s.ColorTemperatureK) + " K</figcaption></figure>\n");
+			sb.Append("<figure><img src=\"" + Markup.Escape(s.FileName()) + "\" alt=\"" + Markup.Escape(s.Caption(french)) + "\"><figcaption><strong>" + Markup.Escape(s.Counter(french)) + "</strong> - " + Markup.Escape(s.Name(french)) + "<br>" + s.Local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " (" + Markup.Escape(s.ZoneId) + ")<br>" + SunText.F("sun.series.sky", french, N1(s.Azimuth), N1(s.Elevation)) + "<br><span class=\"sw\" style=\"background:" + c + "\"></span>" + N0(s.ColorTemperatureK) + " K</figcaption></figure>\n");
 		}
 		sb.Append("</div></body></html>\n");
 		return sb.ToString();

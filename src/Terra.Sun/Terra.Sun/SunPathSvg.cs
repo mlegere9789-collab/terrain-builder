@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Net;
 using System.Text;
 using Terra.Core;
 
@@ -96,9 +95,9 @@ public static class SunPathSvg
 		sb.Append("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 960\" width=\"900\" height=\"960\" font-family=\"Segoe UI, Arial, sans-serif\">\n");
 		sb.Append("<rect width=\"900\" height=\"960\" fill=\"#ffffff\"/>\n");
 		string title = opt.Title ?? SunText.F("sun.svg.title", fr, m.Observer.ToString(), m.Year);
-		sb.Append("<text x=\"450\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"600\" fill=\"#1b2a41\">" + WebUtility.HtmlEncode(title) + "</text>\n");
+		sb.Append("<text x=\"450\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"600\" fill=\"#1b2a41\">" + Markup.Escape(title) + "</text>\n");
 		string sub = SunText.F("sun.svg.sub", fr, N(m.Observer.Latitude), N(m.Observer.Longitude), m.Zone.Id, SunText.T(opt.Projection == SkyProjection.Stereographic ? "sun.proj.stereo" : opt.Projection == SkyProjection.Orthographic ? "sun.proj.ortho" : "sun.proj.equi", fr));
-		sb.Append("<text x=\"450\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"#44546a\">" + WebUtility.HtmlEncode(sub) + "</text>\n");
+		sb.Append("<text x=\"450\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"#44546a\">" + Markup.Escape(sub) + "</text>\n");
 		// horizon disc
 		sb.Append("<circle cx=\"" + N(cx) + "\" cy=\"" + N(cy) + "\" r=\"" + N(R) + "\" fill=\"#f6f8fb\" stroke=\"#1b2a41\" stroke-width=\"2\"/>\n");
 		// skyline
@@ -133,7 +132,7 @@ public static class SunPathSvg
 		for (int k = 0; k < 4; k++)
 		{
 			var p = pt(k * 90, -9.5); // just outside the horizon ring
-			sb.Append("<text x=\"" + N(p.Item1) + "\" y=\"" + N(p.Item2 + 7) + "\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1b2a41\">" + WebUtility.HtmlEncode(SunText.T("sun.dir." + dirs[k], fr)) + "</text>\n");
+			sb.Append("<text x=\"" + N(p.Item1) + "\" y=\"" + N(p.Item2 + 7) + "\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1b2a41\">" + Markup.Escape(SunText.T("sun.dir." + dirs[k], fr)) + "</text>\n");
 		}
 		for (int az = 30; az < 360; az += 30)
 		{
@@ -210,7 +209,7 @@ public static class SunPathSvg
 				continue;
 			}
 			var p = pt(noon.Azimuth, noon.Elevation);
-			sb.Append("<text x=\"" + N(p.Item1) + "\" y=\"" + N(p.Item2 - 8) + "\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1b2a41\">" + c.Date.Day.ToString(CultureInfo.InvariantCulture) + " " + WebUtility.HtmlEncode(SunText.Month(c.Date.Month, fr)) + "</text>\n");
+			sb.Append("<text x=\"" + N(p.Item1) + "\" y=\"" + N(p.Item2 - 8) + "\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1b2a41\">" + c.Date.Day.ToString(CultureInfo.InvariantCulture) + " " + Markup.Escape(SunText.Month(c.Date.Month, fr)) + "</text>\n");
 		}
 		if (opt.Now.HasValue && opt.Now.Value.ElevationGeometric > -5.0)
 		{
@@ -218,8 +217,8 @@ public static class SunPathSvg
 			sb.Append("<circle cx=\"" + N(p.Item1) + "\" cy=\"" + N(p.Item2) + "\" r=\"9\" fill=\"#ffcc33\" stroke=\"#b8860b\" stroke-width=\"2\"/>\n");
 		}
 		// legend
-		sb.Append("<text x=\"450\" y=\"905\" text-anchor=\"middle\" font-size=\"13\" fill=\"#44546a\">" + WebUtility.HtmlEncode(SunText.T(opt.ModelFrame.HasValue ? "sun.svg.legend.model" : "sun.svg.legend.north", fr)) + "</text>\n");
-		sb.Append("<text x=\"450\" y=\"926\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7a8699\">" + WebUtility.HtmlEncode(SunText.T("sun.svg.legend.hours", fr)) + "</text>\n");
+		sb.Append("<text x=\"450\" y=\"905\" text-anchor=\"middle\" font-size=\"13\" fill=\"#44546a\">" + Markup.Escape(SunText.T(opt.ModelFrame.HasValue ? "sun.svg.legend.model" : "sun.svg.legend.north", fr)) + "</text>\n");
+		sb.Append("<text x=\"450\" y=\"926\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7a8699\">" + Markup.Escape(SunText.T("sun.svg.legend.hours", fr)) + "</text>\n");
 		sb.Append("</svg>\n");
 		return sb.ToString();
 	}

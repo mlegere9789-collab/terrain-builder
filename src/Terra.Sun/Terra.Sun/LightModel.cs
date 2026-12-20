@@ -51,7 +51,7 @@ public static class LightModel
 			return 0.0;
 		}
 		double am = AirMass(elevationDeg);
-		return Math.Pow(0.7, Math.Pow(am, 0.678)) / 0.7;
+		return Math.Min(1.0, Math.Pow(0.7, Math.Pow(am, 0.678)) / 0.7);
 	}
 
 	/// <summary>Direct normal irradiance in W/m2 for a clear sky (1353 W/m2 extraterrestrial, Meinel), scaled by the Earth-Sun distance.</summary>
