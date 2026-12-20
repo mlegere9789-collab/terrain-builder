@@ -48,7 +48,15 @@ public static class OptionRanges
 		["Input.HgtSouthLat"] = R(-90.0, 89.0, "degrees"),
 		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "IGN orthophotographs are 0.2 m; finer values only enlarge them"),
 		["Verify.Tolerance"] = R(0.0, 1E-06, "m"),
-		["Verify.RebuildCheckMaxNodes"] = R(1000.0, 1000000000.0, "nodes")
+		["Verify.RebuildCheckMaxNodes"] = R(1000.0, 1000000000.0, "nodes"),
+		["Materials.Scale"] = R(0.05, 20.0, "", off: false, "1 = true size; 2 = twice as big"),
+		["Materials.Rotation"] = R(-360.0, 360.0, "degrees"),
+		["Materials.TintStrength"] = R(0.0, 1.0),
+		["Materials.RoughnessShift"] = R(-0.5, 0.5),
+		["Materials.Relief"] = R(0.0, 3.0),
+		["Materials.Seed"] = R(0.0, 2147483647.0),
+		["Materials.SkyWidth"] = R(256.0, 8192.0, "px"),
+		["Materials.SkyExposure"] = R(0.05, 20.0)
 	};
 
 	private static readonly string[] Products = new string[3] { "MNT", "MNS", "MNH" };
@@ -159,6 +167,21 @@ public static class OptionRanges
 					error = ((text3 == null) ? "at least one report format (html, pdf, json) is required." : ("'" + text3 + "' is not a report format; use html, pdf or json."));
 					return false;
 				}
+			}
+			break;
+		case "materials.material":
+		case "materials.sky":
+			if (value is string text5 && !System.Text.RegularExpressions.Regex.IsMatch(text5, "^[a-z0-9][a-z0-9-]{0,47}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+			{
+				error = "'" + text5 + "' is not an id; use lower-case letters, digits and hyphens (for example brick-red).";
+				return false;
+			}
+			break;
+		case "materials.tint":
+			if (value is string text6 && text6.Length != 0 && !System.Text.RegularExpressions.Regex.IsMatch(text6, "^#[0-9A-Fa-f]{6}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
+			{
+				error = "'" + text6 + "' is not a colour; use #RRGGBB or leave it empty.";
+				return false;
 			}
 			break;
 		case "solid.baseelevation":

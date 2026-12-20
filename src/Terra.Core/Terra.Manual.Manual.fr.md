@@ -211,6 +211,216 @@ Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utili
 | `TerrainRecent` | Sources récentes et favorites |
 | `TerrainAuditSheet` | Fiche d'audit en HTML et PDF |
 | `TerrainAbout` | Version et crédits |
+| `TerrainMaterial` | Poser un matériau réaliste (brique, herbe, ardoise ...) sur des surfaces sélectionnées, avec annulation |
+| `TerrainSky` | Choisir le ciel qui éclaire la scène : dégagé, couvert, coucher de soleil, nuit |
+
+## Matériaux et ciel {#materials}
+
+TerrainMaterial pose en un clic un matériau réaliste sur les surfaces sélectionnées : un mur sélectionné devient brique, un toit devient ardoise ou tuiles, une pelouse devient herbe, un lac devient eau. TerrainSky choisit le ciel qui éclaire la scène et sert de fond. Les deux fonctionnent partout sur Terre, dans n'importe quelle unité de modèle, sans téléchargement : les textures et les ciels sont dessinés par Terrain Builder lui-même et sont libres de droits (CC0).
+
+### Démarrage rapide {#materials-quick}
+
+1. Sélectionnez un mur, un toit, une surface ou un maillage. Exemple : le mur d'une maison à Valparaíso.
+2. Lancez `TerrainMaterial` (ou appuyez sur Matériaux dans le panneau Terrain Builder). Appuyez sur Entrée pour ouvrir la fenêtre des matériaux.
+3. Tapez « brique » dans la zone de recherche, choisissez **Brique rouge**, puis appuyez sur **Appliquer à la sélection**.
+4. Le mur montre alors des briques à la taille réelle, qui suivent le mur, assises de niveau. L'annulation de Rhino, ou le bouton **Annuler le dernier matériau**, rend l'ancien matériau.
+
+Vous pouvez aussi répondre par une phrase avec l'option **Demander** : par exemple « mets le mur sélectionné en brique rouge, deux fois plus grand », « toit en ardoise », « 20 pour cent plus petit », « pivote de 45 degrés », « plus brillant », « ciel couvert » ou « annule ». Une demande peu claire n'est jamais exécutée : Terrain Builder demande ce que vous voulez dire.
+
+### La fenêtre des matériaux {#materials-window}
+
+- **Recherche et catégories.** Tapez des mots en français ou en anglais (par exemple « brique rouge », « slate roof », « pelouse »). Les meilleurs résultats viennent en premier. Choisissez une catégorie pour réduire la liste : Sol et nature, Eau, Maçonnerie et enduits, Toitures, Bois, Métaux, Verres, Voirie et pavages, Finitions et divers.
+- **Aperçu.** Deux fois deux motifs, éclairés : on voit le relief et on vérifie que le motif se raccorde sans coupure visible.
+- **Taille du motif.** 100 % est la taille réelle (une brique mesure 21,5 cm de long). La taille suit les unités du modèle : un modèle en millimètres, mètres ou pieds reçoit les mêmes vraies briques.
+- **Rotation, brillance, relief.** Faites tourner le motif (par exemple 90 degrés pour des planches dans l'autre sens), rendez le matériau plus brillant ou plus mat, renforcez ou aplatissez les bosses et les joints.
+- **Teinte de couleur.** Choisissez une couleur (une brique bleue, un toit vert). La teinte garde la luminosité du matériau.
+- **Qualité de la texture.** De 256 à 2048 pixels par côté. 1024 est un bon compromis ; de plus grandes textures alourdissent le fichier Rhino.
+- **Autres réglages.** Commencer le motif à un endroit différent sur chaque objet (activé par défaut), choisir le matériau selon le type de surface, détacher une face désignée, et la graine du motif.
+- **Boutons.** Appliquer à la sélection, Choisir les surfaces, Annuler le dernier matériau, Enregistrer en fichiers image (les cartes de couleur, de normales, de rugosité et de hauteur, plus une petite description au format glTF, pour d'autres logiciels), Fermer. La fenêtre défile sur les petits écrans.
+
+### Comment le motif est placé {#materials-uv}
+
+Terrain Builder examine la surface sélectionnée en unités du modèle : quelle part est horizontale, verticale ou inclinée, et vers où elle est tournée. Un **mur** reçoit un motif qui suit le mur, le haut en haut. Un **versant de toit** reçoit des rangées parallèles à l'égout et des assises qui montent la pente. Le **sol horizontal et l'eau** reçoivent le motif posé sur le plan horizontal, calé sur l'origine du modèle pour que les morceaux voisins se raccordent. Une surface **à plusieurs orientations** (un bâtiment entier) reçoit une projection en boîte alignée sur ses murs. Un motif de la texture couvre toujours la taille réelle du matériau multipliée par votre réglage de taille, quelle que soit l'unité du modèle. Si le document n'a pas d'unité de longueur, des mètres sont supposés et un avertissement le signale.
+
+Avec l'option **Choisir le matériau selon le type de surface**, chaque objet reçoit un matériau adapté à son orientation et au nom de son calque ou de l'objet (toit, roof, murs, eau ...).
+
+### Annuler {#materials-undo}
+
+Chaque application est une étape de la liste d'annulation de Rhino. De plus, l'option **Annuler** de TerrainMaterial rend à chaque objet le matériau qu'il avait avant, même après avoir enregistré et rouvert le fichier, car Terrain Builder le conserve sur l'objet (clés de texte utilisateur commençant par `Terra.Material`). Les matériaux et leurs textures sont enregistrés dans le document Rhino : le fichier peut être transmis sans fichiers image supplémentaires.
+
+### Le ciel {#materials-sky}
+
+`TerrainSky` liste la série de ciels : plein midi, matin et après-midi dégagés, heure dorée, lever et coucher du soleil, heure bleue, ciel couvert, éclaircies, journée d'été voilée, soleil bas d'hiver, soleil tropical au zénith, orageux et nuit au clair de lune. Chaque ciel est dessiné comme une image à grande plage dynamique (Radiance .hdr) avec un soleil à l'échelle physique, donc il donne une lumière et des ombres crédibles. Vous choisissez sa largeur (512 à 4096 pixels) et sa luminosité, et s'il éclaire aussi le document. L'image est enregistrée dans le dossier de réglages de Terrain Builder et devient l'environnement du document Rhino (fond, reflets et lumière du ciel).
+
+### Ligne de commande {#materials-commands}
+
+Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fenêtre, Demander, Annuler, Ciel, Échelle, Rotation, Teinte, Brillance, Relief, Qualité, Varier, Auto, Séparer, Graine, Exporter. Les mêmes réglages sont dans l'assistant et dans TerrainSettings sous Couleurs et ombrage, Matériaux et ciel, et se changent avec `TerrainSet` (par exemple `Materials.Scale 1.5`).
+
+### Exemples aux quatre coins du monde {#materials-examples}
+
+| Lieu | Demande |
+|---|---|
+| Utrecht | le mur sélectionné en `brick-yellow` |
+| Valparaíso | tous les toits en `roof-metal-seam`, teinte bleue |
+| Nairobi | le sol en `soil-clay`, une pelouse `grass-dry` |
+| Kyoto | le sol en `wood-oak-planks`, le toit en `roof-clay-plain` |
+| Berne | la façade en `stone-ashlar`, le ciel `overcast` |
+| Austin | les routes en `asphalt-new`, le ciel `clear-noon` |
+
+### La bibliothèque de matériaux {#materials-library}
+
+**Sol et nature**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `grass-lawn` | Pelouse | 1 × 1 |
+| `grass-meadow` | Prairie | 1.5 × 1.5 |
+| `grass-dry` | Herbe sèche | 1 × 1 |
+| `soil-dark` | Terre sombre | 1.5 × 1.5 |
+| `soil-clay` | Argile | 1.5 × 1.5 |
+| `mud` | Boue | 1.5 × 1.5 |
+| `sand-beach` | Sable de plage | 2 × 2 |
+| `sand-desert` | Sable du désert | 3 × 3 |
+| `gravel` | Gravier | 1 × 1 |
+| `pebbles` | Galets | 1 × 1 |
+| `snow` | Neige | 2 × 2 |
+| `forest-floor` | Sous-bois | 1.5 × 1.5 |
+| `rock-granite` | Roche granitique | 2 × 2 |
+| `rock-limestone` | Roche calcaire | 3 × 3 |
+| `moss` | Mousse | 0.8 × 0.8 |
+| `ice` | Glace | 3 × 3 |
+
+**Eau**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `water-calm` | Eau calme | 6 × 6 |
+| `water-ripple` | Eau ridée | 5 × 5 |
+| `water-sea` | Eau de mer | 20 × 20 |
+| `water-pool` | Eau de piscine | 3 × 3 |
+
+**Maçonnerie et enduits**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `brick-red` | Brique rouge | 1.8 × 1.2 |
+| `brick-yellow` | Brique jaune | 1.8 × 1.2 |
+| `brick-brown` | Brique brun foncé | 1.8 × 1.2 |
+| `brick-white` | Brique peinte en blanc | 1.8 × 1.2 |
+| `brick-grey` | Brique grise | 1.8 × 1.2 |
+| `concrete-smooth` | Béton lisse | 2 × 2 |
+| `concrete-rough` | Béton brut de décoffrage | 2 × 2 |
+| `concrete-block` | Parpaings | 1.6 × 1.6 |
+| `stone-ashlar` | Pierre de taille | 2.4 × 2.4 |
+| `stone-rubble` | Mur en moellons | 2 × 1.4 |
+| `stone-sandstone` | Grès | 2.4 × 2.4 |
+| `marble-white` | Marbre blanc | 2 × 2 |
+| `granite-polished` | Granit poli | 1 × 1 |
+| `plaster-white` | Enduit blanc | 2 × 2 |
+| `plaster-ochre` | Enduit ocre | 2 × 2 |
+| `plaster-grey` | Crépi gris | 2 × 2 |
+| `tile-terracotta` | Carreaux de terre cuite | 1.2 × 1.2 |
+| `tile-ceramic` | Carrelage blanc | 2 × 2 |
+
+**Toitures**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `roof-clay-tiles` | Tuiles en terre cuite | 1.5 × 2.24 |
+| `roof-clay-plain` | Tuiles plates | 1.8 × 2 |
+| `roof-slate` | Toiture en ardoise | 1.2 × 2 |
+| `roof-shingle` | Bardeaux d'asphalte | 1.6 × 1.7 |
+| `roof-metal-seam` | Toiture en zinc à joints debout | 2.7 × 2.7 |
+| `roof-concrete-tiles` | Tuiles en béton | 1.8 × 2.24 |
+| `roof-green` | Toiture végétalisée | 1.5 × 1.5 |
+| `roof-gravel` | Toiture gravillonnée | 1 × 1 |
+| `roof-membrane` | Étanchéité de toiture | 2 × 2 |
+| `roof-thatch` | Chaume | 2 × 2 |
+
+**Bois**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `wood-oak-planks` | Parquet en chêne | 2.4 × 1.4 |
+| `wood-pine` | Planches de pin | 2.4 × 1.2 |
+| `wood-walnut` | Noyer | 2.4 × 1.2 |
+| `wood-cladding` | Bardage bois vertical | 1.4 × 2.4 |
+| `wood-weathered` | Bois grisé | 2.4 × 1.2 |
+| `wood-decking` | Terrasse en bois | 2.4 × 1.2 |
+
+**Métaux**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `steel-brushed` | Acier brossé | 1 × 1 |
+| `aluminium` | Aluminium | 1 × 1 |
+| `copper-new` | Cuivre neuf | 1 × 1 |
+| `copper-patina` | Cuivre patiné | 1.5 × 1.5 |
+| `steel-corrugated` | Tôle ondulée | 1.8 × 1.8 |
+| `iron-rusted` | Fer rouillé | 1.5 × 1.5 |
+| `zinc` | Zinc | 2 × 2 |
+| `brass` | Laiton | 1 × 1 |
+| `steel-painted` | Acier peint anthracite | 2 × 2 |
+
+**Verres**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `glass-clear` | Verre clair | 2 × 2 |
+| `glass-blue` | Verre teinté bleu | 2 × 2 |
+| `glass-green` | Verre teinté vert | 2 × 2 |
+| `glass-frosted` | Verre dépoli | 2 × 2 |
+| `glass-mirror` | Verre miroir | 2 × 2 |
+
+**Voirie et pavages**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `asphalt-new` | Asphalte neuf | 2 × 2 |
+| `asphalt-worn` | Asphalte usé | 2 × 2 |
+| `concrete-paving` | Dalles de béton | 2 × 2 |
+| `pavers-brick` | Pavés en brique | 1.2 × 1.2 |
+| `pavers-grey` | Pavés gris | 1.6 × 1.6 |
+| `cobblestone` | Pavés de grès | 1.5 × 1.5 |
+| `flagstone` | Dalles de pierre | 2.5 × 2.5 |
+| `track-red` | Piste d'athlétisme | 1 × 1 |
+
+**Finitions et divers**
+
+| Id | Nom | Motif (m) |
+|---|---|---|
+| `paint-white` | Peinture blanche | 2 × 2 |
+| `plastic-white` | Plastique blanc | 1 × 1 |
+| `rubber-black` | Caoutchouc noir | 1 × 1 |
+| `carpet-grey` | Moquette grise | 1 × 1 |
+| `fabric-linen` | Toile de lin | 0.5 × 0.5 |
+| `artificial-turf` | Gazon synthétique | 0.5 × 0.5 |
+
+### La série de ciels {#materials-skies}
+
+| Id | Nom | Soleil (hauteur) |
+|---|---|---|
+| `clear-noon` | Plein midi dégagé | 62° |
+| `clear-morning` | Matin dégagé | 30° |
+| `clear-afternoon` | Après-midi dégagé | 40° |
+| `golden-hour` | Heure dorée | 6° |
+| `sunrise` | Lever du soleil | 2° |
+| `sunset` | Coucher du soleil | 1° |
+| `blue-hour` | Heure bleue | -5° |
+| `overcast` | Ciel couvert | 55° |
+| `partly-cloudy` | Éclaircies | 50° |
+| `hazy-summer` | Journée d'été voilée | 45° |
+| `winter-low-sun` | Soleil bas d'hiver | 15° |
+| `tropical-zenith` | Soleil tropical au zénith | 86° |
+| `stormy` | Orageux | 35° |
+| `moonlit-night` | Nuit au clair de lune | 40° |
+
+### Limites {#materials-limits}
+
+- Les matériaux sont dessinés par le programme : ils montrent des motifs typiques, pas la photographie d'un bâtiment précis.
+- L'éditeur de matériaux de Rhino montre les textures de couleur, de rugosité et de relief ; la carte de normales est enregistrée avec « Enregistrer en fichiers image » et utilisée par d'autres moteurs de rendu.
+- Rhino ne peut pas garder un matériau différent pour chaque face d'une même polysurface. Quand vous désignez une face, Terrain Builder la détache (option Séparer) ; sinon tout l'objet reçoit le matériau.
+- La direction du soleil dans un ciel suit la boussole de l'image ; vérifiez-la une fois par rapport au nord de votre modèle (voir les étapes de vérification).
 
 ## Python et scripts {#scripting}
 
@@ -240,3 +450,5 @@ Le journal se trouve dans le dossier ouvert par `TerrainSettings` puis `Log`. Il
 ## Crédits et licences {#credits}
 
 Données d'altitude : IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographies, si vous activez l'imagerie IGN : IGN, BD ORTHO (Géoplateforme), Licence Ouverte / Etalab 2.0 ; la mention est écrite dans chaque rapport et chaque export. Le modèle reproduit les données fournies et n'est pas plus précis que sa source. Les composants tiers sont listés dans THIRD-PARTY-NOTICES.md.
+
+Matériaux et ciels : les textures de la bibliothèque de matériaux et les ciels de la série sont générés par Terrain Builder lui-même (motifs procéduraux, modèle de ciel de Preetham) ; ils sont donc libres de droits tiers et publiés sous CC0 1.0 ; rien n'est téléchargé.

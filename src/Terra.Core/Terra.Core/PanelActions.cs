@@ -5,9 +5,9 @@ namespace Terra.Core;
 
 public static class PanelActions
 {
-	public static readonly string[] Groups = new string[6] { "wizard", "build", "inspect", "output", "data", "tools" };
+	public static readonly string[] Groups = new string[7] { "wizard", "build", "inspect", "materials", "output", "data", "tools" };
 
-	public static readonly IReadOnlyList<PanelAction> All = new PanelAction[15]
+	public static readonly IReadOnlyList<PanelAction> All = new PanelAction[17]
 	{
 		new PanelAction("wizard", "Terrain", "wizard", Primary: true, Front: true),
 		new PanelAction("build", "TerrainBuild", "build"),
@@ -17,6 +17,8 @@ public static class PanelActions
 		new PanelAction("contours", "TerrainContours", "inspect"),
 		new PanelAction("section", "TerrainSection", "inspect"),
 		new PanelAction("probe", "TerrainProbe", "inspect"),
+		new PanelAction("material", "TerrainMaterial", "materials"),
+		new PanelAction("sky", "TerrainSky", "materials"),
 		new PanelAction("export", "TerrainExport", "output", Primary: false, Front: true),
 		new PanelAction("report", "TerrainReport", "output", Primary: false, Front: true),
 		new PanelAction("download", "TerrainDownload", "data"),

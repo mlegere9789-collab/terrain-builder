@@ -12,6 +12,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" />
+    <!-- Bitmap for the embedded textures; Rhino 8 ships this assembly, so it is referenced for compiling only -->
+    <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" Condition="'$(TargetFramework)' != 'net48'" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
@@ -21,5 +23,6 @@
     <ProjectReference Include="../Terra.IO/Terra.IO.csproj" />
     <ProjectReference Include="../Terra.Style/Terra.Style.csproj" />
     <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
+    <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
   </ItemGroup>
 </Project>

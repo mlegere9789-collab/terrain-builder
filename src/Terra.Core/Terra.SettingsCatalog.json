@@ -6877,6 +6877,430 @@
      "points"
     ]
    }
+  },
+  {
+   "path": "Materials.Material",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Material (for one-click materials)",
+    "tip": "The material TerrainMaterial puts on the selected surfaces, for example brick-red, grass-lawn or roof-slate. The material window and the command line list all of them.",
+    "keywords": [
+     "material",
+     "brick",
+     "grass",
+     "roof",
+     "texture",
+     "realistic"
+    ]
+   },
+   "fr": {
+    "label": "Matériau (en un clic)",
+    "tip": "Le matériau que TerrainMaterial pose sur les surfaces sélectionnées, par exemple brick-red, grass-lawn ou roof-slate. La fenêtre des matériaux et la ligne de commande les listent tous.",
+    "keywords": [
+     "matériau",
+     "brique",
+     "herbe",
+     "toit",
+     "texture",
+     "réaliste"
+    ]
+   }
+  },
+  {
+   "path": "Materials.Scale",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Material pattern size",
+    "tip": "Size of the pattern relative to real life: 1 is true size (a real brick), 2 is twice as big. The size always follows the model units, whether they are millimetres, metres or feet.",
+    "keywords": [
+     "scale",
+     "size",
+     "bigger",
+     "smaller",
+     "pattern",
+     "texture"
+    ]
+   },
+   "fr": {
+    "label": "Taille du motif du matériau",
+    "tip": "Taille du motif par rapport à la réalité : 1 est la taille réelle (une vraie brique), 2 est deux fois plus grand. La taille suit toujours les unités du modèle, millimètres, mètres ou pieds.",
+    "keywords": [
+     "échelle",
+     "taille",
+     "plus grand",
+     "plus petit",
+     "motif",
+     "texture"
+    ]
+   }
+  },
+  {
+   "path": "Materials.Rotation",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Material pattern rotation (degrees)",
+    "tip": "Turns the pattern on the surface, for example 90 to make wooden boards run the other way.",
+    "keywords": [
+     "rotate",
+     "rotation",
+     "angle",
+     "direction",
+     "boards"
+    ]
+   },
+   "fr": {
+    "label": "Rotation du motif (degrés)",
+    "tip": "Fait tourner le motif sur la surface, par exemple 90 pour que les planches aillent dans l'autre sens.",
+    "keywords": [
+     "rotation",
+     "angle",
+     "direction",
+     "planches"
+    ]
+   }
+  },
+  {
+   "path": "Materials.Tint",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Material colour tint (#RRGGBB)",
+    "tip": "A colour mixed into the material, for example #2E5E9E for a blue brick. Leave empty for the natural colours.",
+    "keywords": [
+     "tint",
+     "colour",
+     "color",
+     "paint",
+     "blue",
+     "green"
+    ]
+   },
+   "fr": {
+    "label": "Teinte du matériau (#RRGGBB)",
+    "tip": "Une couleur mêlée au matériau, par exemple #2E5E9E pour une brique bleue. Laissez vide pour les couleurs naturelles.",
+    "keywords": [
+     "teinte",
+     "couleur",
+     "peinture",
+     "bleu",
+     "vert"
+    ]
+   }
+  },
+  {
+   "path": "Materials.TintStrength",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Tint strength",
+    "tip": "How strongly the tint is mixed in, from 0 (none) to 1 (fully).",
+    "keywords": [
+     "tint",
+     "strength",
+     "amount"
+    ]
+   },
+   "fr": {
+    "label": "Intensité de la teinte",
+    "tip": "À quel point la teinte est mêlée, de 0 (aucune) à 1 (totale).",
+    "keywords": [
+     "teinte",
+     "intensité",
+     "quantité"
+    ]
+   }
+  },
+  {
+   "path": "Materials.RoughnessShift",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Shine change",
+    "tip": "Makes the material shinier (negative) or duller (positive) than designed, from -0.5 to 0.5.",
+    "keywords": [
+     "roughness",
+     "shine",
+     "gloss",
+     "matte",
+     "polish"
+    ]
+   },
+   "fr": {
+    "label": "Changement de brillance",
+    "tip": "Rend le matériau plus brillant (négatif) ou plus mat (positif) que prévu, de -0,5 à 0,5.",
+    "keywords": [
+     "rugosité",
+     "brillance",
+     "mat",
+     "poli"
+    ]
+   }
+  },
+  {
+   "path": "Materials.Relief",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Relief strength",
+    "tip": "How strongly the bumps and joints show: 0 is flat, 1 as designed, 3 strong. It drives the bump and normal maps.",
+    "keywords": [
+     "relief",
+     "bump",
+     "normal",
+     "depth",
+     "emboss"
+    ]
+   },
+   "fr": {
+    "label": "Force du relief",
+    "tip": "À quel point les bosses et les joints se voient : 0 est plat, 1 comme prévu, 3 très marqué. Règle les cartes de relief et de normales.",
+    "keywords": [
+     "relief",
+     "bosses",
+     "normales",
+     "profondeur"
+    ]
+   }
+  },
+  {
+   "path": "Materials.TextureSize",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Texture quality (pixels)",
+    "tip": "Pixels on a side of each texture: 256, 512, 1024 or 2048. Larger is sharper but makes the Rhino file bigger.",
+    "keywords": [
+     "texture",
+     "quality",
+     "resolution",
+     "pixels",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Qualité de la texture (pixels)",
+    "tip": "Pixels par côté de chaque texture : 256, 512, 1024 ou 2048. Plus grand est plus net mais alourdit le fichier Rhino.",
+    "keywords": [
+     "texture",
+     "qualité",
+     "résolution",
+     "pixels",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "Materials.VaryPerObject",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Different pattern start on each object",
+    "tip": "Starts the pattern at a different place on every object so neighbours do not show the same bricks in the same spots.",
+    "keywords": [
+     "vary",
+     "random",
+     "offset",
+     "repeat",
+     "tiling"
+    ]
+   },
+   "fr": {
+    "label": "Départ du motif différent sur chaque objet",
+    "tip": "Commence le motif à un endroit différent sur chaque objet pour que les voisins ne montrent pas les mêmes briques aux mêmes endroits.",
+    "keywords": [
+     "varier",
+     "hasard",
+     "décalage",
+     "répétition",
+     "pavage"
+    ]
+   }
+  },
+  {
+   "path": "Materials.AutoPick",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Pick the material from the kind of surface",
+    "tip": "Each selected object gets a fitting material by its orientation (wall, roof, ground) and by the name of its layer (roof, murs, water ...).",
+    "keywords": [
+     "automatic",
+     "auto",
+     "wall",
+     "roof",
+     "ground",
+     "water"
+    ]
+   },
+   "fr": {
+    "label": "Choisir le matériau selon le type de surface",
+    "tip": "Chaque objet sélectionné reçoit un matériau adapté à son orientation (mur, toit, sol) et au nom de son calque (toit, murs, eau ...).",
+    "keywords": [
+     "automatique",
+     "auto",
+     "mur",
+     "toit",
+     "sol",
+     "eau"
+    ]
+   }
+  },
+  {
+   "path": "Materials.SplitPickedFaces",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Split off a picked face",
+    "tip": "When one face of a polysurface is picked, split that face off so only it gets the material. If off, the whole polysurface gets it.",
+    "keywords": [
+     "face",
+     "split",
+     "polysurface",
+     "sub-object",
+     "extract"
+    ]
+   },
+   "fr": {
+    "label": "Détacher la face désignée",
+    "tip": "Quand une face d'une polysurface est désignée, la détacher pour que seule elle reçoive le matériau. Sinon, toute la polysurface le reçoit.",
+    "keywords": [
+     "face",
+     "détacher",
+     "polysurface",
+     "sous-objet",
+     "extraire"
+    ]
+   }
+  },
+  {
+   "path": "Materials.Seed",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Pattern seed",
+    "tip": "The same seed always draws the same pattern. Change it to get another version of the same material.",
+    "keywords": [
+     "seed",
+     "random",
+     "variation"
+    ]
+   },
+   "fr": {
+    "label": "Graine du motif",
+    "tip": "La même graine dessine toujours le même motif. Changez-la pour obtenir une autre version du même matériau.",
+    "keywords": [
+     "graine",
+     "hasard",
+     "variation"
+    ]
+   }
+  },
+  {
+   "path": "Materials.Sky",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Sky",
+    "tip": "The sky from the sky set: clear-noon, overcast, sunset, golden-hour, moonlit-night and more. TerrainSky shows them all.",
+    "keywords": [
+     "sky",
+     "hdri",
+     "sun",
+     "clouds",
+     "lighting",
+     "environment"
+    ]
+   },
+   "fr": {
+    "label": "Ciel",
+    "tip": "Le ciel de la série : clear-noon, overcast, sunset, golden-hour, moonlit-night et d'autres. TerrainSky les montre tous.",
+    "keywords": [
+     "ciel",
+     "hdri",
+     "soleil",
+     "nuages",
+     "éclairage",
+     "environnement"
+    ]
+   }
+  },
+  {
+   "path": "Materials.SkyWidth",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Sky image width (pixels)",
+    "tip": "Pixels across the sky image (the height is half). 1024 is enough for lighting, 4096 gives a sharp background.",
+    "keywords": [
+     "sky",
+     "resolution",
+     "hdri",
+     "pixels"
+    ]
+   },
+   "fr": {
+    "label": "Largeur de l'image du ciel (pixels)",
+    "tip": "Pixels sur la largeur de l'image du ciel (la hauteur est la moitié). 1024 suffit pour l'éclairage, 4096 donne un fond net.",
+    "keywords": [
+     "ciel",
+     "résolution",
+     "hdri",
+     "pixels"
+    ]
+   }
+  },
+  {
+   "path": "Materials.SkyExposure",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Sky brightness",
+    "tip": "Multiplies the brightness of the whole sky, from 0.05 to 20; 1 is as drawn.",
+    "keywords": [
+     "sky",
+     "exposure",
+     "brightness",
+     "light"
+    ]
+   },
+   "fr": {
+    "label": "Luminosité du ciel",
+    "tip": "Multiplie la luminosité de tout le ciel, de 0,05 à 20 ; 1 est la valeur dessinée.",
+    "keywords": [
+     "ciel",
+     "exposition",
+     "luminosité",
+     "lumière"
+    ]
+   }
+  },
+  {
+   "path": "Materials.SkyLighting",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Use the sky as lighting",
+    "tip": "Also uses the sky as the lighting and reflections of the Rhino document, not only as the background.",
+    "keywords": [
+     "sky",
+     "lighting",
+     "reflections",
+     "skylight"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser le ciel comme éclairage",
+    "tip": "Utilise aussi le ciel comme éclairage et reflets du document Rhino, pas seulement comme fond.",
+    "keywords": [
+     "ciel",
+     "éclairage",
+     "reflets",
+     "lumière naturelle"
+    ]
+   }
   }
  ]
 }

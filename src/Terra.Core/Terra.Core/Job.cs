@@ -99,6 +99,9 @@ public sealed class Job
 	public LimitsOptions Limits { get; set; } = new LimitsOptions();
 
 
+	public MaterialOptions Materials { get; set; } = new MaterialOptions();
+
+
 	public string ToJson()
 	{
 		return JsonSerializer.Serialize(this, Opts);
