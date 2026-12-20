@@ -173,7 +173,7 @@ public static class CityClassifier
 		bool[] flagged = new bool[cells];
 		double dh0 = 0.3;
 		double slope = 0.3;
-		double dhMax = 3.0;
+		double dhMax = 5.0;
 		int maxRadius = Math.Max(2, (int)Math.Ceiling(75.0 / spec.Cell));
 		int[] radii = new int[] { 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256 };
 		int prevR = 0;

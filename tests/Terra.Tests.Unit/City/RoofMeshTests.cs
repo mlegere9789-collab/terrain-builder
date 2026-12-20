@@ -125,8 +125,8 @@ public class RoofMeshTests
 	{
 		CityMesh m = new CityMesh();
 		int a = m.AddVertex(1.0, 2.0, 3.0);
-		int b = m.AddVertex(1.0 + 4E-7, 2.0, 3.0);
-		int c = m.AddVertex(1.0 + 3E-6, 2.0, 3.0);
+		int b = m.AddVertex(1.0 + 4E-4, 2.0, 3.0);
+		int c = m.AddVertex(1.0 + 3E-3, 2.0, 3.0);
 		Assert.Equal(a, b);
 		Assert.NotEqual(a, c);
 	}

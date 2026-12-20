@@ -225,6 +225,73 @@ public static class BlockFinder
 		return res;
 	}
 
+	/// <summary>
+	/// Small objects (sheds, towers) are only a few cells wide, so a cell outline is as wide as the object itself. Their outline is
+	/// taken again from every non-ground return in the roof's own level close to the block, not only from the points that were classified.
+	/// </summary>
+	public static void RefineSmall(CityCloud c, GridSpec spec, List<BuildingBlock> blocks, double maxArea, BlockFinderOptions o)
+	{
+		PointGrid pg = null;
+		foreach (BuildingBlock b in blocks)
+		{
+			if (b.Footprint.Area > maxArea || b.Footprint.Outer.Length != 4 || b.Footprint.Holes.Count > 0 || b.Points.Length < 12)
+			{
+				continue;
+			}
+			if (pg == null)
+			{
+				pg = new PointGrid(c, spec, (int i) => !LasClass.IsGroundLike(c.Class[i]) && !LasClass.IsNoise(c.Class[i]));
+			}
+			List<double> zs = b.Points.Select((int i) => c.Z[i]).ToList();
+			double z0 = CityMath.Median(zs);
+			b.Footprint.Bounds(out double bx0, out double by0, out double bx1, out double by1);
+			HashSet<int> set = new HashSet<int>(b.Points);
+			int c0 = Math.Max(0, spec.Col(bx0 - 1.0));
+			int c1 = Math.Min(spec.Nx - 1, spec.Col(bx1 + 1.0));
+			int r0 = Math.Max(0, spec.Row(by0 - 1.0));
+			int r1 = Math.Min(spec.Ny - 1, spec.Row(by1 + 1.0));
+			for (int r = r0; r <= r1; r++)
+			{
+				for (int col = c0; col <= c1; col++)
+				{
+					int ix = spec.Index(col, r);
+					for (int k = pg.Start[ix]; k < pg.Start[ix + 1]; k++)
+					{
+						int p = pg.Order[k];
+						if (Math.Abs(c.Z[p] - z0) <= 0.4 && (b.Footprint.Contains(c.X[p], c.Y[p]) || Poly.DistToRing(new Pt(c.X[p], c.Y[p]), b.Footprint.Outer) <= 1.0))
+						{
+							set.Add(p);
+						}
+					}
+				}
+			}
+			if (set.Count <= b.Points.Length)
+			{
+				continue;
+			}
+			List<int> pts = set.OrderBy((int i) => i).ToList();
+			double alpha = FootprintRegularizer.DominantAngle(c, pts);
+			Pt[] rect = FootprintRegularizer.RectangleFromPoints(c, pts, alpha, 0.0, spec.Cell);
+			if (rect != null && HullFill(c, pts, rect) >= 0.8)
+			{
+				b.Footprint = new Polygon(rect);
+				b.Points = pts.ToArray();
+			}
+		}
+	}
+
+	/// <summary>The area of the convex hull of the points as a share of the rectangle.</summary>
+	private static double HullFill(CityCloud c, IList<int> pts, Pt[] rect)
+	{
+		double ra = Math.Abs(Poly.SignedArea(rect));
+		if (ra < 1E-9)
+		{
+			return 0.0;
+		}
+		List<Pt> xy = pts.Where((int i) => Poly.Contains(rect, c.X[i], c.Y[i]) || Poly.DistToRing(new Pt(c.X[i], c.Y[i]), rect) < 0.05).Select((int i) => new Pt(c.X[i], c.Y[i])).ToList();
+		return Math.Abs(Poly.SignedArea(Poly.ConvexHull(xy))) / ra;
+	}
+
 	private static bool PointIn(Polygon p, double x, double y, double cell)
 	{
 		if (p.Contains(x, y))

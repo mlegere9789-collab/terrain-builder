@@ -238,7 +238,9 @@ public static class CityBuilder
 		{
 			return BlocksFromFootprints(c, spec, gm, req.GivenFootprints, bo);
 		}
-		return BlockFinder.Find(c, spec, gm, (int i) => c.Class[i] == LasClass.Building, bo, req.Cancelled);
+		List<BuildingBlock> found = BlockFinder.Find(c, spec, gm, (int i) => c.Class[i] == LasClass.Building, bo, req.Cancelled);
+		BlockFinder.RefineSmall(c, spec, found, ShedMaxArea * 1.6, bo);
+		return found;
 	}
 
 	/// <summary>Blocks from outlines known elsewhere: the points of class building inside each outline.</summary>

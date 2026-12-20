@@ -105,3 +105,59 @@ public class Scratch6Tests
 		_o.WriteLine("class6 n " + n6 + " x range " + minx + " .. " + maxx + " truth x " + x0 + " .. " + x1);
 	}
 }
+public class Scratch7Tests
+{
+	private readonly ITestOutputHelper _o;
+	public Scratch7Tests(ITestOutputHelper o) { _o = o; }
+	[Fact] public void Dup()
+	{
+		var r = CityMatrixTests.Get("ch-bern").Result.Model;
+		foreach (var o in r.Objects)
+		{
+			var it = new ExportItem(o);
+			var faces = it.Faces();
+			var seen = new System.Collections.Generic.Dictionary<(int,int), string>();
+			foreach (var f in faces)
+				foreach (var ring in f.Rings)
+					for (int i = 0; i < ring.Length; i++) { var e = (ring[i], ring[(i+1)%ring.Length]); string tag = f.Surface + ":" + f.Id; if (seen.ContainsKey(e)) _o.WriteLine(o.Id + " " + o.Roof.Type + " dup edge " + e + " in " + seen[e] + " and " + tag + " ringlens " + string.Join(",", f.Rings.Select(q => q.Length))); else seen[e] = tag; }
+		}
+	}
+}
+public class Scratch8Tests
+{
+	private readonly ITestOutputHelper _o;
+	public Scratch8Tests(ITestOutputHelper o) { _o = o; }
+	[Fact] public void Eugene()
+	{
+		var r = CityMatrixTests.Get("us-eugene");
+		foreach (var id2 in new[] { "ke-nairobi", "cl-valparaiso", "no-oslo" }) { var rr = CityMatrixTests.Get(id2); foreach (var m in rr.Eval.Matches.Where(q => q.Truth.Kind == CityKind.Shed)) _o.WriteLine("SHED " + id2 + " " + m.Truth.Name + " truth area " + m.Truth.Footprint.Area.ToString("F1") + " found " + (m.Found == null ? "none" : m.Found.Footprint.Area.ToString("F1") + " verts " + m.Found.Footprint.Outer.Length + " pts " + m.Found.PointCount) + " iou " + m.Iou.ToString("F2")); }
+		foreach (var m in r.Eval.Matches) _o.WriteLine(m.Truth.Name + " " + m.Truth.Kind + " -> " + (m.Found == null ? "MISSING" : m.Found.Id + " " + m.Found.Kind + " iou " + m.Iou.ToString("F2")));
+		foreach (var e in r.Eval.Extra) _o.WriteLine("EXTRA " + e.Id + " " + e.Kind + " " + e.Area + " at " + e.Footprint.Centroid);
+		foreach (var m in r.Result.Messages) _o.WriteLine(m.ToString());
+		foreach (var o in CityMatrixTests.Get("ch-bern").Result.Model.Objects)
+		{
+			var it = new ExportItem(o); var faces = it.Faces();
+			var edges = new System.Collections.Generic.Dictionary<(int,int), string>();
+			foreach (var f in faces) foreach (var ring in f.Rings) for (int i = 0; i < ring.Length; i++) edges[(ring[i], ring[(i+1)%ring.Length])] = f.Surface + ":" + f.Id + " ring" + ring.Length;
+			foreach (var e in edges) if (!edges.ContainsKey((e.Key.Item2, e.Key.Item1))) _o.WriteLine(o.Id + " " + o.Roof.Type + " unmatched " + e.Key + " in " + e.Value + " mesh closed " + it.Mesh.IsClosedManifold(out var why) + " " + why);
+		}
+		foreach (var id in new[] { "fr-paris", "ch-bern", "us-eugene" }) { var json = CityJsonWriter.ToCityJson(CityMatrixTests.Get(id).Result.Model); _o.WriteLine(id + " cityjson check: " + ExportChecks.CityJson(json)); }
+	}
+}
+public class Scratch9Tests
+{
+	private readonly ITestOutputHelper _o;
+	public Scratch9Tests(ITestOutputHelper o) { _o = o; }
+	[Fact] public void BankA()
+	{
+		var p = CityFixtures.Places.First(q => q.Id == "us-eugene");
+		var c = CityFixtures.PlaceCloud(p, out SynthScene s);
+		var t = s.Truth.First(q => q.Name == "bank-a");
+		t.Footprint.Bounds(out double x0, out double y0, out double x1, out double y1);
+		var opt = new Terra.Core.CityOptions();
+		var rep = CityClassifier.Run(c, opt, CityClassifier.AutoCell(c, 0));
+		var cnt = new int[256];
+		for (int i = 0; i < c.Count; i++) if (c.X[i] >= x0 && c.X[i] <= x1 && c.Y[i] >= y0 && c.Y[i] <= y1) cnt[c.Class[i]]++;
+		_o.WriteLine("mode " + rep.Mode + " around bank-a: " + string.Join(" ", Enumerable.Range(0, 256).Where(k => cnt[k] > 0).Select(k => k + ":" + cnt[k])) + " bbox " + x0 + "," + y0 + " " + x1 + "," + y1 + " roof top " + t.TopZ + " ground " + s.Ground((x0 + x1) / 2, (y0 + y1) / 2));
+	}
+}

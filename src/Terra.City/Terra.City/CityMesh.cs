@@ -31,7 +31,7 @@ public static class Sem
 /// <summary>An indexed triangle mesh of one city object, with a surface type and a planar face id per triangle.</summary>
 public sealed class CityMesh
 {
-	public const double WeldTol = 1E-6;
+	public const double WeldTol = 1E-3;
 
 	public List<double> Pos { get; } = new List<double>();
 
@@ -256,6 +256,7 @@ public static class RoofMesher
 			return m;
 		}
 		HashSet<int> roofVerts = AddRoof(fp, o.Roof, m);
+		List<(int a, int b)> boundary = RoofBoundary(m);
 		// floor
 		Poly.Triangulate(fp, out Pt[] fv, out int[] ft);
 		for (int i = 0; i < ft.Length; i += 3)
@@ -273,7 +274,7 @@ public static class RoofMesher
 			{
 				Pt p = ring[e];
 				Pt q = ring[(e + 1) % ring.Length];
-				AddWall(m, p, q, o.BaseZ, o.Roof, roofVerts, faceId++);
+				AddWall(m, p, q, o.BaseZ, o.Roof, boundary, faceId++);
 			}
 		}
 		return m;
@@ -334,6 +335,15 @@ public static class RoofMesher
 		return verts;
 	}
 
+	private static bool OnSegment(CityMesh m, int v, Pt p, Pt q, double ux, double uy, double len)
+	{
+		double x = m.Pos[v * 3];
+		double y = m.Pos[v * 3 + 1];
+		double s = (x - p.X) * ux + (y - p.Y) * uy;
+		double d = (x - p.X) * -uy + (y - p.Y) * ux;
+		return s >= -2E-3 && s <= len + 2E-3 && Math.Abs(d) <= 2E-3;
+	}
+
 	private static List<Pt> Dedupe(List<Pt> p)
 	{
 		List<Pt> r = new List<Pt>();
@@ -373,7 +383,29 @@ public static class RoofMesher
 		return r;
 	}
 
-	private static void AddWall(CityMesh m, Pt p, Pt q, double baseZ, RoofSpec roof, HashSet<int> roofVerts, int face)
+	/// <summary>The edges of the roof triangles that have no partner (the rim of the roof), in the direction of the triangles.</summary>
+	private static List<(int a, int b)> RoofBoundary(CityMesh m)
+	{
+		HashSet<(int, int)> all = new HashSet<(int, int)>();
+		for (int t = 0; t < m.TriangleCount; t++)
+		{
+			for (int k = 0; k < 3; k++)
+			{
+				all.Add((m.Tri[t * 3 + k], m.Tri[t * 3 + (k + 1) % 3]));
+			}
+		}
+		List<(int a, int b)> res = new List<(int, int)>();
+		foreach ((int, int) e in all)
+		{
+			if (!all.Contains((e.Item2, e.Item1)))
+			{
+				res.Add((e.Item1, e.Item2));
+			}
+		}
+		return res;
+	}
+
+	private static void AddWall(CityMesh m, Pt p, Pt q, double baseZ, RoofSpec roof, List<(int a, int b)> boundary, int face)
 	{
 		double len = p.Dist(q);
 		if (len < 1E-9)
@@ -383,22 +415,29 @@ public static class RoofMesher
 		List<(double s, double z)> top = new List<(double, double)>();
 		top.Add((0.0, roof.ZAt(p.X, p.Y)));
 		top.Add((len, roof.ZAt(q.X, q.Y)));
-		foreach (int vi in roofVerts)
+		// the wall's top follows the rim of the roof along this edge, vertex for vertex, so the two surfaces share every vertex
+		double ux = (q.X - p.X) / len;
+		double uy = (q.Y - p.Y) / len;
+		HashSet<int> onEdge = new HashSet<int>();
+		foreach ((int a, int b) e in boundary)
+		{
+			if (OnSegment(m, e.a, p, q, ux, uy, len) && OnSegment(m, e.b, p, q, ux, uy, len))
+			{
+				onEdge.Add(e.a);
+				onEdge.Add(e.b);
+			}
+		}
+		foreach (int vi in onEdge)
 		{
 			double x = m.Pos[vi * 3];
 			double y = m.Pos[vi * 3 + 1];
 			double z = m.Pos[vi * 3 + 2];
-			double s = ((x - p.X) * (q.X - p.X) + (y - p.Y) * (q.Y - p.Y)) / len;
-			if (s <= 1E-7 || s >= len - 1E-7)
+			double s = (x - p.X) * ux + (y - p.Y) * uy;
+			if (s <= 1E-4 || s >= len - 1E-4)
 			{
 				continue;
 			}
-			double ex = p.X + (q.X - p.X) * s / len - x;
-			double ey = p.Y + (q.Y - p.Y) * s / len - y;
-			if (ex * ex + ey * ey <= 4E-12)
-			{
-				top.Add((s, z));
-			}
+			top.Add((s, z));
 		}
 		top.Sort(((double s, double z) a, (double s, double z) b) => a.s.CompareTo(b.s));
 		bool any = false;
