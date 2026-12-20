@@ -1,0 +1,977 @@
+# Terra.Plants species table. AUTHORED for Terrain Builder from general botanical and horticultural knowledge; no dataset was copied.
+# Every value is a class or a range, never a measurement. The confidence column (H, M, L) says how far the traits of a row can be trusted.
+# A horticulturist should check this table before it is relied on. Compiled by tools/plants/build_species.py from tools/plants/data/*.txt.
+# id|latin|genus|family|en|fr|form|heightClass|zoneMin|zoneMax|koppen|native|invasive|water|sun|growth|pollinator|habitat|bloom|flowerColour|tags|crop|floraId|confidence
+abies-alba|Abies alba|Abies|Pinaceae|Silver fir|Sapin pectiné|conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|abies-alba|H
+abies-amabilis|Abies amabilis|Abies|Pinaceae|Pacific silver fir|Sapin gracieux|conifer|7|5|6|Cfb,Cfc|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-balsamea|Abies balsamea|Abies|Pinaceae|Balsam fir|Sapin baumier|conifer|6|3|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM,BOR|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-cephalonica|Abies cephalonica|Abies|Pinaceae|Greek fir|Sapin de Céphalonie|conifer|6|6|8|Csa,Csb,Csc,Cfb,Cfc|MED|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-cilicica|Abies cilicica|Abies|Pinaceae|Cilician fir|Sapin de Cilicie|conifer|7|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|WAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-concolor|Abies concolor|Abies|Pinaceae|White fir|Sapin du Colorado|conifer|7|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-firma|Abies firma|Abies|Pinaceae|Momi fir|Sapin momi|conifer|7|6|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-fraseri|Abies fraseri|Abies|Pinaceae|Fraser fir|Sapin de Fraser|conifer|6|4|6|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-grandis|Abies grandis|Abies|Pinaceae|Grand fir|Sapin géant|conifer|8|5|7|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-holophylla|Abies holophylla|Abies|Pinaceae|Manchurian fir|Sapin de Mandchourie|conifer|7|4|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-homolepis|Abies homolepis|Abies|Pinaceae|Nikko fir|Sapin du Nikko|conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-koreana|Abies koreana|Abies|Pinaceae|Korean fir|Sapin de Corée|conifer|5|5|7|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-lasiocarpa|Abies lasiocarpa|Abies|Pinaceae|Subalpine fir|Sapin subalpin|conifer|7|3|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-magnifica|Abies magnifica|Abies|Pinaceae|Red fir|Sapin magnifique|conifer|7|5|7|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-nordmanniana|Abies nordmanniana|Abies|Pinaceae|Nordmann fir|Sapin de Nordmann|conifer|7|4|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|WAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-numidica|Abies numidica|Abies|Pinaceae|Algerian fir|Sapin d'Algérie|conifer|6|6|8|Csa,Csb,Csc|MED|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-pinsapo|Abies pinsapo|Abies|Pinaceae|Spanish fir|Sapin d'Espagne|conifer|6|6|8|Csa,Csb,Csc,Cfb,Cfc|MED|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-procera|Abies procera|Abies|Pinaceae|Noble fir|Sapin noble|conifer|7|5|7|Cfb,Cfc|NAM|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-sibirica|Abies sibirica|Abies|Pinaceae|Siberian fir|Sapin de Sibérie|conifer|6|2|6|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|BOR|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+abies-veitchii|Abies veitchii|Abies|Pinaceae|Veitch's fir|Sapin de Veitch|conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|S|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+acacia-aneura|Acacia aneura|Acacia|Fabaceae|Mulga||tree|4|9|11|BWh,BWk,BSh,BSk|AUS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-auriculiformis|Acacia auriculiformis|Acacia|Fabaceae|Earleaf acacia||tree|6|10|12|Af,Am,Aw|AUS,SEA|CAM,AFS|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-baileyana|Acacia baileyana|Acacia|Fabaceae|Cootamundra wattle|Mimosa de Bailey|tree|4|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|AFS,NZL|D|F|F|3|3|wi|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,grey-foliage|-|-|M
+acacia-cultriformis|Acacia cultriformis|Acacia|Fabaceae|Knife-leaf wattle||shrub|3|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,grey-foliage|-|-|M
+acacia-cyclops|Acacia cyclops|Acacia|Fabaceae|Coastal wattle||tree|4|9|11|Csa,Csb,Csc|AUS|AFS,MED|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,coastal|-|-|M
+acacia-dealbata|Acacia dealbata|Acacia|Fabaceae|Silver wattle|Mimosa argenté|tree|5|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|MED,AFS,NZL,EUR|D|F|F|3|3|wi|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,grey-foliage|-|-|M
+acacia-decurrens|Acacia decurrens|Acacia|Fabaceae|Green wattle||tree|5|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|AFS|D|F|F|3|3|wi|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-farnesiana|Acacia farnesiana|Acacia|Fabaceae|Sweet acacia|Cassie|tree|4|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM,SAT|AUS,AFS,MED,SEA|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,thorny,fragrant|-|-|M
+acacia-floribunda|Acacia floribunda|Acacia|Fabaceae|Gossamer wattle||tree|4|9|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-karroo|Acacia karroo|Acacia|Fabaceae|Sweet thorn||tree|5|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,thorny|-|-|M
+acacia-koa|Acacia koa|Acacia|Fabaceae|Koa||tree|6|10|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|PAC|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-longifolia|Acacia longifolia|Acacia|Fabaceae|Sydney golden wattle||tree|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|AFS,MED,NZL,SAN|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-mangium|Acacia mangium|Acacia|Fabaceae|Mangium||tree|6|10|12|Af,Am,Aw|SEA,AUS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-mearnsii|Acacia mearnsii|Acacia|Fabaceae|Black wattle|Acacia noir|tree|5|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|AFS,AFE,MED,SAN,MAD|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-melanoxylon|Acacia melanoxylon|Acacia|Fabaceae|Blackwood|Acacia à bois noir|tree|6|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|AFS,MED,NZL,SAN|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-podalyriifolia|Acacia podalyriifolia|Acacia|Fabaceae|Mount Morgan wattle||tree|4|9|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|wi|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing,grey-foliage|-|-|M
+acacia-pycnantha|Acacia pycnantha|Acacia|Fabaceae|Golden wattle||tree|4|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|AFS|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-retinodes|Acacia retinodes|Acacia|Fabaceae|Wirilda|Mimosa de quatre-saisons|tree|4|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|yr|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-salicina|Acacia salicina|Acacia|Fabaceae|Cooba||tree|5|9|11|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-saligna|Acacia saligna|Acacia|Fabaceae|Golden wreath wattle||tree|4|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|AUS|AFS,MED,SAN|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-stenophylla|Acacia stenophylla|Acacia|Fabaceae|River cooba||tree|5|9|11|BWh,BWk,BSh,BSk|AUS|-|M|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acacia-verticillata|Acacia verticillata|Acacia|Fabaceae|Prickly Moses||shrub|4|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|-|M
+acer-buergerianum|Acer buergerianum|Acer|Sapindaceae|Trident maple|Érable trifide|tree|5|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour,bonsai|-|-|H
+acer-campestre|Acer campestre|Acer|Sapindaceae|Field maple|Érable champêtre|tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour,hedge|-|-|H
+acer-capillipes|Acer capillipes|Acer|Sapindaceae|Red snakebark maple||tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour,ornamental,snake-bark|-|-|H
+acer-cappadocicum|Acer cappadocicum|Acer|Sapindaceae|Cappadocian maple|Érable de Cappadoce|tree|6|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-circinatum|Acer circinatum|Acer|Sapindaceae|Vine maple|Érable circiné|tree|5|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|PS|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-davidii|Acer davidii|Acer|Sapindaceae|Père David's maple|Érable de David|tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour,ornamental,snake-bark|-|-|H
+acer-ginnala|Acer ginnala|Acer|Sapindaceae|Amur maple|Érable du fleuve Amour|tree|5|2|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|NAM|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-griseum|Acer griseum|Acer|Sapindaceae|Paperbark maple|Érable à écorce de papier|tree|5|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|S|2|2|sp|green|deciduous,shade-tree,autumn-colour,ornamental,peeling-bark|-|-|H
+acer-japonicum|Acer japonicum|Acer|Sapindaceae|Full-moon maple||tree|4|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|S|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-macrophyllum|Acer macrophyllum|Acer|Sapindaceae|Bigleaf maple|Érable à grandes feuilles|tree|6|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-monspessulanum|Acer monspessulanum|Acer|Sapindaceae|Montpellier maple|Érable de Montpellier|tree|5|5|9|Csa,Csb,Csc,Cfb,Cfc|MED|-|D|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-negundo|Acer negundo|Acer|Sapindaceae|Box elder|Érable négundo|tree|5|2|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|EUR,MED,AUS|M|FP|F|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-opalus|Acer opalus|Acer|Sapindaceae|Italian maple|Érable à feuilles d'obier|tree|6|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED,EUR|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-palmatum|Acer palmatum|Acer|Sapindaceae|Japanese maple|Érable du Japon|tree|4|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|S|2|2|sp|green|deciduous,shade-tree,autumn-colour,ornamental,small-tree|-|acer-palmatum|H
+acer-pensylvanicum|Acer pensylvanicum|Acer|Sapindaceae|Striped maple|Érable jaspé|tree|5|3|7|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|PS|M|2|2|sp|green|deciduous,shade-tree,autumn-colour,snake-bark|-|-|H
+acer-platanoides|Acer platanoides|Acer|Sapindaceae|Norway maple|Érable plane|tree|6|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|NAM|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|acer-platanoides|H
+acer-pseudoplatanus|Acer pseudoplatanus|Acer|Sapindaceae|Sycamore maple|Érable sycomore|tree|6|4|7|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|NAM,NZL,AUS|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-rubrum|Acer rubrum|Acer|Sapindaceae|Red maple|Érable rouge|tree|6|3|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|acer-rubrum|H
+acer-saccharinum|Acer saccharinum|Acer|Sapindaceae|Silver maple|Érable argenté|tree|6|3|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|FP|F|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acer-saccharum|Acer saccharum|Acer|Sapindaceae|Sugar maple|Érable à sucre|tree|6|3|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|S|2|2|sp|green|deciduous,shade-tree,autumn-colour,syrup|-|acer-saccharum|H
+acer-tataricum|Acer tataricum|Acer|Sapindaceae|Tatar maple|Érable de Tartarie|tree|5|3|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EUR|-|M|FP|M|2|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+acoelorraphe-wrightii|Acoelorraphe wrightii|Acoelorraphe|Arecaceae|Everglades palm||palm|4|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|W|F|M|1|2|-|-|evergreen,palm,multi-stem|-|-|M
+adansonia-digitata|Adansonia digitata|Adansonia|Malvaceae|Baobab|Baobab africain|tree|6|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|AFS,AFN,AFE|-|D|F|S|3|3|wet|white|deciduous,drought-tolerant,umbrella,long-lived,fruit|-|adansonia-digitata|H
+adansonia-grandidieri|Adansonia grandidieri|Adansonia|Malvaceae|Grandidier's baobab|Baobab de Grandidier|tree|6|10|12|Af,Am,Aw|MAD|-|D|F|S|3|3|wet|white|deciduous,drought-tolerant,umbrella,long-lived|-|-|M
+adansonia-gregorii|Adansonia gregorii|Adansonia|Malvaceae|Boab|Baobab australien|tree|5|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|AUS|-|D|F|S|3|3|wet|white|deciduous,drought-tolerant,umbrella,long-lived|-|-|M
+adansonia-rubrostipa|Adansonia rubrostipa|Adansonia|Malvaceae|Fony baobab||tree|5|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|MAD|-|D|F|S|3|3|wet|white|deciduous,drought-tolerant,umbrella,long-lived,succulent-trunk|-|-|M
+adansonia-za|Adansonia za|Adansonia|Malvaceae|Za baobab||tree|6|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|MAD|-|D|F|S|3|3|wet|white|deciduous,drought-tolerant,umbrella,long-lived|-|-|M
+aesculus-californica|Aesculus californica|Aesculus|Sapindaceae|California buckeye|Marronnier de Californie|tree|5|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|FP|M|3|2|su|white|deciduous,shade-tree,toxic|-|-|H
+aesculus-flava|Aesculus flava|Aesculus|Sapindaceae|Yellow buckeye|Marronnier jaune|tree|6|3|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|2|sp|yellow|deciduous,shade-tree,toxic|-|-|H
+aesculus-glabra|Aesculus glabra|Aesculus|Sapindaceae|Ohio buckeye|Marronnier de l'Ohio|tree|6|3|7|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|2|sp|white|deciduous,shade-tree,toxic|-|-|H
+aesculus-hippocastanum|Aesculus hippocastanum|Aesculus|Sapindaceae|Horse chestnut|Marronnier d'Inde|tree|6|4|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|2|sp|white|deciduous,shade-tree,toxic,conker|-|aesculus-hippocastanum|H
+aesculus-indica|Aesculus indica|Aesculus|Sapindaceae|Indian horse chestnut|Marronnier de l'Himalaya|tree|6|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|M|FP|M|3|2|su|white|deciduous,shade-tree,toxic|-|-|H
+aesculus-pavia|Aesculus pavia|Aesculus|Sapindaceae|Red buckeye|Pavier rouge|tree|4|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|2|sp|red|deciduous,shade-tree,toxic,small-tree|-|-|H
+aesculus-x-carnea|Aesculus × carnea|Aesculus|Sapindaceae|Red horse chestnut|Marronnier rouge|tree|6|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|2|sp|pink|deciduous,shade-tree,toxic|-|-|H
+agathis-australis|Agathis australis|Agathis|Araucariaceae|Kauri|Kauri|conifer|7|9|11|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived|-|-|M
+agathis-robusta|Agathis robusta|Agathis|Araucariaceae|Queensland kauri||conifer|7|10|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived|-|-|M
+ailanthus-altissima|Ailanthus altissima|Ailanthus|Simaroubaceae|Tree of heaven|Ailante|tree|6|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|EUR,MED,NAM,AUS,AFS,SAN,NZL|D|F|F|2|1|sp|yellow|deciduous,fast-growing,tolerates-pollution|-|-|M
+albizia-julibrissin|Albizia julibrissin|Albizia|Fabaceae|Persian silk tree|Arbre à soie|tree|5|6|9|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|WAS,EAS|NAM|M|F|F|3|2|su|pink|deciduous,ornamental,nitrogen-fixer|-|-|H
+albizia-lebbeck|Albizia lebbeck|Albizia|Fabaceae|Lebbeck|Bois noir|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|CAM,PAC,AFS|M|F|F|3|2|wet|white|deciduous,ornamental,nitrogen-fixer|-|-|H
+albizia-procera|Albizia procera|Albizia|Fabaceae|White siris||tree|6|10|12|Af,Am,Aw|SAS,SEA|-|M|F|F|3|2|su|pink|deciduous,ornamental,nitrogen-fixer|-|-|H
+albizia-saman|Albizia saman|Albizia|Fabaceae|Rain tree|Arbre à pluie|tree|6|10|12|Af,Am,Aw|SAT,CAM|-|M|F|F|3|2|wet|pink|deciduous,ornamental,nitrogen-fixer,shade-tree|-|-|H
+allocasuarina-littoralis|Allocasuarina littoralis|Allocasuarina|Casuarinaceae|Black she-oak||tree|5|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|FP|M|0|3|-|-|evergreen,nitrogen-fixer,drought-tolerant|-|-|M
+allocasuarina-torulosa|Allocasuarina torulosa|Allocasuarina|Casuarinaceae|Forest she-oak||tree|6|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|FP|M|0|3|-|-|evergreen,nitrogen-fixer,drought-tolerant|-|-|M
+allocasuarina-verticillata|Allocasuarina verticillata|Allocasuarina|Casuarinaceae|Drooping sheoak||tree|5|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|D|FP|M|0|3|-|-|evergreen,nitrogen-fixer,drought-tolerant|-|-|M
+alnus-cordata|Alnus cordata|Alnus|Betulaceae|Italian alder|Aulne à feuilles en coeur|tree|6|5|9|Csa,Csb,Csc,Cfb,Cfc|MED|-|M|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant|-|-|H
+alnus-glutinosa|Alnus glutinosa|Alnus|Betulaceae|Common alder|Aulne glutineux|tree|6|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant|-|alnus-glutinosa|H
+alnus-incana|Alnus incana|Alnus|Betulaceae|Grey alder|Aulne blanc|tree|5|2|6|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant|-|-|H
+alnus-japonica|Alnus japonica|Alnus|Betulaceae|Japanese alder|Aulne du Japon|tree|6|4|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|W|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant|-|-|H
+alnus-rhombifolia|Alnus rhombifolia|Alnus|Betulaceae|White alder||tree|6|7|10|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant|-|-|H
+alnus-rubra|Alnus rubra|Alnus|Betulaceae|Red alder|Aulne rouge|tree|6|6|9|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant|-|-|H
+alnus-viridis|Alnus viridis|Alnus|Betulaceae|Green alder|Aulne vert|tree|4|2|6|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR|-|W|FP|F|2|2|sp|brown|deciduous,nitrogen-fixer,wet-tolerant,shrub|-|-|H
+angophora-costata|Angophora costata|Angophora|Myrtaceae|Sydney red gum||tree|6|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|M|3|3|su|white|evergreen,shade-tree,peeling-bark|-|-|M
+angophora-floribunda|Angophora floribunda|Angophora|Myrtaceae|Rough-barked apple||tree|6|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|M|3|3|su|white|evergreen,shade-tree,peeling-bark|-|-|M
+annona-cherimola|Annona cherimola|Annona|Annonaceae|Cherimoya|Chérimolier|tree|4|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAN,SAT|-|M|F|M|2|2|wet|yellow|fruit,small-tree,semi-evergreen|fruit:warm:tender:plant:0|-|M
+annona-muricata|Annona muricata|Annona|Annonaceae|Soursop|Corossolier|tree|4|10|12|Af,Am,Aw|CAM,SAT|-|M|F|M|2|2|wet|yellow|fruit,small-tree,evergreen|fruit:warm:tender:plant:0|-|M
+annona-reticulata|Annona reticulata|Annona|Annonaceae|Custard apple|Cœur de bœuf|tree|4|10|12|Af,Am,Aw|CAM,SAT|-|M|F|M|2|2|wet|yellow|fruit,small-tree|fruit:warm:tender:plant:0|-|M
+annona-squamosa|Annona squamosa|Annona|Annonaceae|Sugar apple|Pommier cannelle|tree|4|10|12|Af,Am,Aw|CAM,SAT|-|M|F|M|2|2|wet|yellow|fruit,small-tree,deciduous|fruit:warm:tender:plant:0|-|M
+aralia-elata|Aralia elata|Aralia|Araliaceae|Japanese angelica tree||shrub|4|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|F|2|2|su|white|deciduous,thorny,ornamental|-|-|M
+aralia-spinosa|Aralia spinosa|Aralia|Araliaceae|Devil's walking stick||shrub|4|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|PS|F|2|2|su|white|deciduous,thorny,ornamental|-|-|M
+araucaria-angustifolia|Araucaria angustifolia|Araucaria|Araucariaceae|Parana pine|Pin du Paraná|conifer|7|8|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAN,SAT|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella|-|-|H
+araucaria-araucana|Araucaria araucana|Araucaria|Araucariaceae|Monkey puzzle|Désespoir des singes|conifer|7|7|10|Csa,Csb,Csc,Cfb,Cfc|SAN|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella|-|araucaria-araucana|H
+araucaria-bidwillii|Araucaria bidwillii|Araucaria|Araucariaceae|Bunya pine||conifer|7|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella|-|-|H
+araucaria-columnaris|Araucaria columnaris|Araucaria|Araucariaceae|Cook pine||conifer|7|10|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|PAC|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella,columnar|-|-|H
+araucaria-cunninghamii|Araucaria cunninghamii|Araucaria|Araucariaceae|Hoop pine||conifer|7|10|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS,SEA|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella|-|-|H
+araucaria-heterophylla|Araucaria heterophylla|Araucaria|Araucariaceae|Norfolk Island pine|Pin de Norfolk|conifer|7|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|PAC|-|M|F|S|0|3|-|-|evergreen,shade-tree,long-lived,umbrella,coastal|-|-|H
+arbutus-andrachne|Arbutus andrachne|Arbutus|Ericaceae|Greek strawberry tree||tree|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|D|FP|S|3|3|au|white|evergreen,ornamental,small-tree,berry,drought-tolerant,peeling-bark|-|-|H
+arbutus-menziesii|Arbutus menziesii|Arbutus|Ericaceae|Pacific madrone||tree|5|7|9|Csa,Csb,Csc,Cfb,Cfc|NAM|-|D|FP|S|3|3|au|white|evergreen,ornamental,small-tree,berry,drought-tolerant|-|-|H
+arbutus-unedo|Arbutus unedo|Arbutus|Ericaceae|Strawberry tree|Arbousier|tree|4|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED,EUR|-|D|FP|S|3|3|au|white|evergreen,ornamental,small-tree,berry,drought-tolerant|-|-|H
+arbutus-x-andrachnoides|Arbutus × andrachnoides|Arbutus|Ericaceae|Hybrid strawberry tree||tree|4|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|D|FP|S|3|3|au|white|evergreen,ornamental,small-tree,berry,drought-tolerant,peeling-bark|-|-|H
+arbutus-xalapensis|Arbutus xalapensis|Arbutus|Ericaceae|Texas madrone||tree|4|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|NAM,CAM|-|D|FP|S|3|3|au|white|evergreen,ornamental,small-tree,berry,drought-tolerant|-|-|H
+archontophoenix-alexandrae|Archontophoenix alexandrae|Archontophoenix|Arecaceae|Alexandra palm||palm|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|F|2|2|sp|white|evergreen,palm|-|-|H
+archontophoenix-cunninghamiana|Archontophoenix cunninghamiana|Archontophoenix|Arecaceae|Bangalow palm||palm|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|F|2|2|sp|white|evergreen,palm|-|-|H
+areca-catechu|Areca catechu|Areca|Arecaceae|Betel palm|Palmier arec|palm|5|11|12|Af,Am,Aw|SEA,SAS|-|M|FP|M|1|2|-|-|evergreen,palm|-|-|M
+arenga-engleri|Arenga engleri|Arenga|Arecaceae|Dwarf sugar palm||palm|3|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS|-|M|PS|M|1|2|-|-|evergreen,palm,multi-stem|-|-|M
+arenga-pinnata|Arenga pinnata|Arenga|Arecaceae|Sugar palm||palm|5|10|12|Af,Am,Aw|SEA|-|M|PS|M|1|2|-|-|evergreen,palm,multi-stem|-|-|M
+artocarpus-altilis|Artocarpus altilis|Artocarpus|Moraceae|Breadfruit|Arbre à pain|tree|6|11|12|Af,Am,Aw|SEA,PAC|-|M|F|M|2|2|wet|green|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|-|H
+artocarpus-heterophyllus|Artocarpus heterophyllus|Artocarpus|Moraceae|Jackfruit|Jacquier|tree|6|10|12|Af,Am,Aw|SAS|-|M|F|M|2|2|wet|green|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|-|H
+artocarpus-integer|Artocarpus integer|Artocarpus|Moraceae|Cempedak||tree|5|11|12|Af,Am,Aw|SEA|-|M|F|M|2|2|wet|green|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|-|M
+averrhoa-carambola|Averrhoa carambola|Averrhoa|Oxalidaceae|Starfruit|Carambolier|tree|4|10|12|Af,Am,Aw|SEA|-|M|FP|M|2|1|yr|pink|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+bauhinia-forficata|Bauhinia forficata|Bauhinia|Fabaceae|Brazilian orchid tree||tree|4|9|11|Cwa,Cwb,Cwc,Cfa|SAN,SAT|-|M|F|M|3|2|sp|pink|ornamental,semi-evergreen,small-tree|-|-|H
+bauhinia-monandra|Bauhinia monandra|Bauhinia|Fabaceae|Napoleon's plume||tree|4|10|12|Af,Am,Aw|SAS,SEA|-|M|F|M|3|2|sp|pink|ornamental,semi-evergreen,small-tree|-|-|H
+bauhinia-purpurea|Bauhinia purpurea|Bauhinia|Fabaceae|Purple orchid tree||tree|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|F|M|3|2|sp|purple|ornamental,semi-evergreen,small-tree|-|-|H
+bauhinia-variegata|Bauhinia variegata|Bauhinia|Fabaceae|Orchid tree|Arbre aux orchidées|tree|4|9|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,EAS|-|M|F|M|3|2|sp|pink|ornamental,semi-evergreen,small-tree|-|-|H
+bauhinia-x-blakeana|Bauhinia × blakeana|Bauhinia|Fabaceae|Hong Kong orchid tree||tree|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS|-|M|F|M|3|2|sp|purple|ornamental,semi-evergreen,small-tree|-|-|H
+beccariophoenix-alfredii|Beccariophoenix alfredii|Beccariophoenix|Arecaceae|Alfred's palm||palm|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|-|M|F|M|1|2|-|-|evergreen,palm|-|-|L
+betula-albosinensis|Betula albosinensis|Betula|Betulaceae|Chinese red birch||tree|6|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-alleghaniensis|Betula alleghaniensis|Betula|Betulaceae|Yellow birch|Bouleau jaune|tree|6|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-ermanii|Betula ermanii|Betula|Betulaceae|Erman's birch|Bouleau d'Erman|tree|6|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-lenta|Betula lenta|Betula|Betulaceae|Sweet birch|Bouleau flexible|tree|6|3|8|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-nana|Betula nana|Betula|Betulaceae|Dwarf birch|Bouleau nain|shrub|3|1|5|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd,ET,EF|BOR,EUR|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-nigra|Betula nigra|Betula|Betulaceae|River birch|Bouleau noir|tree|6|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-papyrifera|Betula papyrifera|Betula|Betulaceae|Paper birch|Bouleau à papier|tree|6|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-pendula|Betula pendula|Betula|Betulaceae|Silver birch|Bouleau verruqueux|tree|6|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,WAS|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|betula-pendula|H
+betula-platyphylla|Betula platyphylla|Betula|Betulaceae|Asian white birch||tree|6|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS,BOR|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-populifolia|Betula populifolia|Betula|Betulaceae|Grey birch|Bouleau gris|tree|5|3|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+betula-pubescens|Betula pubescens|Betula|Betulaceae|Downy birch|Bouleau pubescent|tree|6|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR|-|W|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|betula-pubescens|H
+betula-utilis|Betula utilis|Betula|Betulaceae|Himalayan birch|Bouleau de l'Himalaya|tree|6|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|SAS|-|M|FP|F|2|3|sp|green|deciduous,shade-tree,peeling-bark|-|-|H
+bismarckia-nobilis|Bismarckia nobilis|Bismarckia|Arecaceae|Bismarck palm|Palmier de Bismarck|palm|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|-|M|F|S|1|2|-|-|evergreen,palm,grey-foliage|-|-|M
+bombax-ceiba|Bombax ceiba|Bombax|Malvaceae|Red silk cotton tree||tree|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|F|F|3|3|dry|red|deciduous,ornamental,thorny,shade-tree|-|-|M
+borassus-aethiopum|Borassus aethiopum|Borassus|Arecaceae|African fan palm|Rônier|palm|7|10|12|Af,Am,Aw|AFW,AFE|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+borassus-flabellifer|Borassus flabellifer|Borassus|Arecaceae|Palmyra palm|Palmier de Palmyre|palm|7|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|SAS|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+brachychiton-acerifolius|Brachychiton acerifolius|Brachychiton|Malvaceae|Illawarra flame tree||tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|M|3|2|su|red|ornamental,drought-tolerant,shade-tree,deciduous|-|-|M
+brachychiton-discolor|Brachychiton discolor|Brachychiton|Malvaceae|Lacebark||tree|6|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|M|3|2|su|pink|ornamental,drought-tolerant,shade-tree,deciduous|-|-|M
+brachychiton-populneus|Brachychiton populneus|Brachychiton|Malvaceae|Kurrajong||tree|5|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|M|3|2|su|white|ornamental,drought-tolerant,shade-tree,evergreen|-|-|M
+brachychiton-rupestris|Brachychiton rupestris|Brachychiton|Malvaceae|Queensland bottle tree||tree|5|9|11|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|M|3|2|su|yellow|ornamental,drought-tolerant,shade-tree,succulent-trunk|-|-|M
+brahea-armata|Brahea armata|Brahea|Arecaceae|Mexican blue palm|Palmier bleu du Mexique|palm|4|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant,hardy-palm,grey-foliage|-|-|M
+brahea-brandegeei|Brahea brandegeei|Brahea|Arecaceae|San José hesper palm||palm|4|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant,hardy-palm|-|-|L
+brahea-edulis|Brahea edulis|Brahea|Arecaceae|Guadalupe palm||palm|4|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant,hardy-palm|-|-|M
+butia-capitata|Butia capitata|Butia|Arecaceae|Pindo palm|Palmier à gelée|palm|4|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAN,SAT|-|M|F|S|2|2|sp|yellow|evergreen,palm,fruit,hardy-palm|-|-|H
+butia-odorata|Butia odorata|Butia|Arecaceae|Pindo palm of Uruguay||palm|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAN|-|M|F|S|2|2|sp|yellow|evergreen,palm,fruit,hardy-palm|-|-|M
+butia-yatay|Butia yatay|Butia|Arecaceae|Yatay palm||palm|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAN|-|M|F|S|2|2|sp|yellow|evergreen,palm,fruit,hardy-palm|-|-|M
+callistemon-citrinus|Callistemon citrinus|Callistemon|Myrtaceae|Crimson bottlebrush|Rince-bouteille|shrub|4|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|F|M|3|3|sp|red|evergreen,ornamental,wet-tolerant|-|-|H
+callistemon-pallidus|Callistemon pallidus|Callistemon|Myrtaceae|Lemon bottlebrush||shrub|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|F|M|3|3|sp|yellow|evergreen,ornamental,wet-tolerant|-|-|H
+callistemon-rigidus|Callistemon rigidus|Callistemon|Myrtaceae|Stiff bottlebrush||shrub|3|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|F|M|3|3|sp|red|evergreen,ornamental,wet-tolerant|-|-|H
+callistemon-salignus|Callistemon salignus|Callistemon|Myrtaceae|Willow bottlebrush||shrub|4|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|F|M|3|3|sp|white|evergreen,ornamental,wet-tolerant|-|-|H
+callistemon-subulatus|Callistemon subulatus|Callistemon|Myrtaceae|Dense bottlebrush||shrub|3|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|M|F|M|3|3|sp|red|evergreen,ornamental,wet-tolerant|-|-|H
+callistemon-viminalis|Callistemon viminalis|Callistemon|Myrtaceae|Weeping bottlebrush||shrub|4|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|F|M|3|3|sp|red|evergreen,ornamental,wet-tolerant,weeping|-|-|H
+calocedrus-decurrens|Calocedrus decurrens|Calocedrus|Cupressaceae|Incense cedar|Cèdre à encens|conifer|7|5|8|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|FP|M|0|2|-|-|evergreen,columnar,aromatic|-|-|H
+calophyllum-inophyllum|Calophyllum inophyllum|Calophyllum|Calophyllaceae|Alexandrian laurel|Takamaka|tree|6|10|12|Af,Am,Aw|SEA,PAC,MAD,SAS|-|M|F|M|2|2|sp|white|coastal,shade-tree,fragrant|-|-|M
+carica-papaya|Carica papaya|Carica|Caricaceae|Papaya|Papayer|tree|3|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|F|2|2|yr|yellow|fruit,herbaceous-trunk|fruit:warm:tender:plant:2|-|H
+carpinus-betulus|Carpinus betulus|Carpinus|Betulaceae|Common hornbeam|Charme commun|tree|6|4|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FPS|M|1|2|sp|green|deciduous,shade-tree,hedge|-|carpinus-betulus|H
+carpinus-caroliniana|Carpinus caroliniana|Carpinus|Betulaceae|American hornbeam|Charme de Caroline|tree|5|3|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FPS|M|1|2|sp|green|deciduous,shade-tree,hedge|-|-|H
+carpinus-japonica|Carpinus japonica|Carpinus|Betulaceae|Japanese hornbeam|Charme du Japon|tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FPS|M|1|2|sp|green|deciduous,shade-tree,hedge|-|-|H
+carpinus-orientalis|Carpinus orientalis|Carpinus|Betulaceae|Oriental hornbeam|Charme d'Orient|tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,MED|-|D|FPS|M|1|2|sp|green|deciduous,shade-tree,hedge|-|-|H
+carpinus-turczaninowii|Carpinus turczaninowii|Carpinus|Betulaceae|Korean hornbeam||tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FPS|M|1|2|sp|green|deciduous,shade-tree,hedge|-|-|H
+carya-cordiformis|Carya cordiformis|Carya|Juglandaceae|Bitternut hickory|Caryer cordiforme|tree|7|4|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|2|sp|green|deciduous,shade-tree,nut|-|-|H
+carya-glabra|Carya glabra|Carya|Juglandaceae|Pignut hickory|Caryer glabre|tree|7|4|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|2|sp|green|deciduous,shade-tree,nut|-|-|H
+carya-illinoinensis|Carya illinoinensis|Carya|Juglandaceae|Pecan|Pacanier|tree|7|5|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|2|sp|green|deciduous,shade-tree,nut|nut:warm:half:plant:0|carya-illinoinensis|H
+carya-laciniosa|Carya laciniosa|Carya|Juglandaceae|Shellbark hickory|Caryer lacinié|tree|7|5|8|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|2|sp|green|deciduous,shade-tree,nut|nut:warm:half:plant:0|-|H
+carya-ovata|Carya ovata|Carya|Juglandaceae|Shagbark hickory|Caryer ovale|tree|7|4|8|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|2|sp|green|deciduous,shade-tree,nut,peeling-bark|nut:warm:half:plant:0|-|H
+carya-tomentosa|Carya tomentosa|Carya|Juglandaceae|Mockernut hickory|Caryer tomenteux|tree|7|4|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|2|sp|green|deciduous,shade-tree,nut|-|-|H
+caryota-mitis|Caryota mitis|Caryota|Arecaceae|Clustering fishtail palm||palm|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA|-|M|FP|F|1|2|-|-|evergreen,palm,multi-stem|-|-|M
+caryota-urens|Caryota urens|Caryota|Arecaceae|Fishtail palm|Palmier queue de poisson|palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|FP|F|1|2|-|-|evergreen,palm,toxic|-|-|M
+cassia-fistula|Cassia fistula|Cassia|Fabaceae|Golden shower tree|Cassier|tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|F|F|3|2|su|yellow|ornamental,deciduous,toxic|-|-|M
+cassia-grandis|Cassia grandis|Cassia|Fabaceae|Pink shower||tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT,CAM|-|M|F|F|3|2|su|pink|ornamental,deciduous,toxic|-|-|M
+cassia-javanica|Cassia javanica|Cassia|Fabaceae|Java cassia||tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA|-|M|F|F|3|2|su|pink|ornamental,deciduous,toxic|-|-|M
+cassine-peragua|Cassine peragua|Cassine|Celastraceae|Forest saffron||tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS|-|M|FP|S|2|2|sp|green|evergreen,coastal|-|-|L
+castanea-crenata|Castanea crenata|Castanea|Fagaceae|Japanese chestnut|Châtaignier du Japon|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|su|white|deciduous,shade-tree,nut|nut:warm:half:plant:0|-|H
+castanea-dentata|Castanea dentata|Castanea|Fagaceae|American chestnut|Châtaignier d'Amérique|tree|6|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FP|M|3|2|su|white|deciduous,shade-tree,nut|-|-|M
+castanea-mollissima|Castanea mollissima|Castanea|Fagaceae|Chinese chestnut|Châtaignier de Chine|tree|5|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|su|white|deciduous,shade-tree,nut|nut:warm:half:plant:0|-|H
+castanea-sativa|Castanea sativa|Castanea|Fagaceae|Sweet chestnut|Châtaignier|tree|6|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED,EUR,WAS|-|M|FP|M|3|2|su|white|deciduous,shade-tree,nut|nut:warm:half:plant:0|castanea-sativa|H
+casuarina-cunninghamiana|Casuarina cunninghamiana|Casuarina|Casuarinaceae|River she-oak||tree|7|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|W|F|F|0|2|-|-|evergreen,nitrogen-fixer,coastal,salt-tolerant,drought-tolerant|-|-|H
+casuarina-equisetifolia|Casuarina equisetifolia|Casuarina|Casuarinaceae|Beach she-oak|Filao|tree|6|10|12|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS,SEA,PAC|CAM,NAM,AFS|D|F|F|0|2|-|-|evergreen,nitrogen-fixer,coastal,salt-tolerant,drought-tolerant|-|casuarina-equisetifolia|H
+casuarina-glauca|Casuarina glauca|Casuarina|Casuarinaceae|Swamp she-oak||tree|5|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|W|F|F|0|2|-|-|evergreen,nitrogen-fixer,coastal,salt-tolerant,drought-tolerant|-|-|H
+catalpa-bignonioides|Catalpa bignonioides|Catalpa|Bignoniaceae|Southern catalpa|Catalpa commun|tree|5|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|EUR|M|F|F|2|2|su|white|deciduous,ornamental|-|-|H
+catalpa-ovata|Catalpa ovata|Catalpa|Bignoniaceae|Chinese catalpa|Catalpa de Chine|tree|5|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|2|2|su|white|deciduous,ornamental|-|-|H
+catalpa-speciosa|Catalpa speciosa|Catalpa|Bignoniaceae|Northern catalpa|Catalpa de l'Ouest|tree|6|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|2|2|su|white|deciduous,ornamental|-|-|H
+catalpa-x-erubescens|Catalpa × erubescens|Catalpa|Bignoniaceae|Hybrid catalpa|Catalpa hybride|tree|5|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|2|2|su|white|deciduous,ornamental|-|-|H
+cedrus-atlantica|Cedrus atlantica|Cedrus|Pinaceae|Atlas cedar|Cèdre de l'Atlas|conifer|7|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|D|F|M|0|3|-|-|evergreen,shade-tree,long-lived,aromatic|-|cedrus-atlantica|H
+cedrus-brevifolia|Cedrus brevifolia|Cedrus|Pinaceae|Cyprus cedar|Cèdre de Chypre|conifer|6|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|D|F|M|0|3|-|-|evergreen,shade-tree,long-lived,aromatic|-|-|M
+cedrus-deodara|Cedrus deodara|Cedrus|Pinaceae|Deodar cedar|Cèdre de l'Himalaya|conifer|7|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|D|F|M|0|3|-|-|evergreen,shade-tree,long-lived,aromatic|-|-|H
+cedrus-libani|Cedrus libani|Cedrus|Pinaceae|Cedar of Lebanon|Cèdre du Liban|conifer|7|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,MED|-|D|F|M|0|3|-|-|evergreen,shade-tree,long-lived,aromatic|-|-|H
+ceiba-pentandra|Ceiba pentandra|Ceiba|Malvaceae|Kapok|Kapokier|tree|8|10|12|Af,Am,Aw|SAT,CAM,AFW|-|M|F|F|3|3|dry|white|deciduous,umbrella,shade-tree|-|ceiba-pentandra|H
+ceiba-speciosa|Ceiba speciosa|Ceiba|Malvaceae|Floss silk tree||tree|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT,SAN|-|M|F|F|3|3|dry|pink|deciduous,umbrella,shade-tree,thorny|-|-|H
+celtis-africana|Celtis africana|Celtis|Cannabaceae|African nettle tree||tree|6|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc|AFS,AFE|-|D|FP|M|1|3|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution|-|-|H
+celtis-australis|Celtis australis|Celtis|Cannabaceae|European nettle tree|Micocoulier de Provence|tree|6|6|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|D|FP|M|1|3|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution|-|celtis-australis|H
+celtis-laevigata|Celtis laevigata|Celtis|Cannabaceae|Sugarberry||tree|6|5|9|Cwa,Cwb,Cwc,Cfa|NAM|-|D|FP|M|1|3|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution|-|-|H
+celtis-occidentalis|Celtis occidentalis|Celtis|Cannabaceae|Common hackberry|Micocoulier occidental|tree|6|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|FP|M|1|3|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution|-|-|H
+celtis-reticulata|Celtis reticulata|Celtis|Cannabaceae|Netleaf hackberry||tree|5|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|NAM|-|D|FP|M|1|3|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution|-|-|H
+celtis-sinensis|Celtis sinensis|Celtis|Cannabaceae|Chinese hackberry||tree|6|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|FP|M|1|3|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution|-|-|H
+cephalotaxus-fortunei|Cephalotaxus fortunei|Cephalotaxus|Taxaceae|Chinese plum yew||shrub|4|7|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|S|0|2|-|-|evergreen,ornamental,shade-loving|-|-|M
+cephalotaxus-harringtonia|Cephalotaxus harringtonia|Cephalotaxus|Taxaceae|Japanese plum yew|If à prunes|shrub|4|6|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|S|0|2|-|-|evergreen,ornamental,shade-loving|-|-|M
+ceratonia-siliqua|Ceratonia siliqua|Ceratonia|Fabaceae|Carob|Caroubier|tree|5|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|F|S|2|2|au|brown|evergreen,drought-tolerant,fruit,nitrogen-fixer|fruit:warm:tender:plant:0|ceratonia-siliqua|H
+cercidiphyllum-japonicum|Cercidiphyllum japonicum|Cercidiphyllum|Cercidiphyllaceae|Katsura tree|Arbre à caramel|tree|6|4|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|1|1|sp|green|deciduous,ornamental,autumn-colour,fragrant-leaf|-|-|H
+cercis-canadensis|Cercis canadensis|Cercis|Fabaceae|Eastern redbud|Gainier du Canada|tree|5|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|2|sp|pink|deciduous,ornamental,small-tree,nitrogen-fixer|-|-|H
+cercis-chinensis|Cercis chinensis|Cercis|Fabaceae|Chinese redbud|Gainier de Chine|shrub|4|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|3|2|sp|pink|deciduous,ornamental,small-tree,nitrogen-fixer|-|-|H
+cercis-occidentalis|Cercis occidentalis|Cercis|Fabaceae|Western redbud||tree|4|7|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|FP|M|3|2|sp|pink|deciduous,ornamental,small-tree,nitrogen-fixer|-|-|H
+cercis-reniformis|Cercis reniformis|Cercis|Fabaceae|Texas redbud||tree|5|6|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|FP|M|3|2|sp|pink|deciduous,ornamental,small-tree,nitrogen-fixer|-|-|H
+cercis-siliquastrum|Cercis siliquastrum|Cercis|Fabaceae|Judas tree|Arbre de Judée|tree|5|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED,WAS|-|D|FP|M|3|2|sp|pink|deciduous,ornamental,small-tree,nitrogen-fixer|-|cercis-siliquastrum|H
+chamaecyparis-formosensis|Chamaecyparis formosensis|Chamaecyparis|Cupressaceae|Formosan cypress||conifer|7|7|9|Cwa,Cwb,Cwc,Cfa|EAS|-|M|FP|M|0|2|-|-|evergreen,hedge,ornamental|-|-|M
+chamaecyparis-lawsoniana|Chamaecyparis lawsoniana|Chamaecyparis|Cupressaceae|Lawson cypress|Cyprès de Lawson|conifer|6|5|8|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|FP|M|0|2|-|-|evergreen,hedge,ornamental|-|-|H
+chamaecyparis-nootkatensis|Chamaecyparis nootkatensis|Chamaecyparis|Cupressaceae|Nootka cypress||conifer|6|4|8|Cfb,Cfc,Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NAM|-|M|FP|M|0|2|-|-|evergreen,hedge,ornamental,weeping|-|-|H
+chamaecyparis-obtusa|Chamaecyparis obtusa|Chamaecyparis|Cupressaceae|Hinoki cypress|Cyprès hinoki|conifer|6|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|0|2|-|-|evergreen,hedge,ornamental|-|-|H
+chamaecyparis-pisifera|Chamaecyparis pisifera|Chamaecyparis|Cupressaceae|Sawara cypress|Cyprès sawara|conifer|6|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|0|2|-|-|evergreen,hedge,ornamental|-|-|H
+chamaecyparis-thyoides|Chamaecyparis thyoides|Chamaecyparis|Cupressaceae|Atlantic white cedar||conifer|6|4|8|Cwa,Cwb,Cwc,Cfa|NAM|-|W|FP|M|0|2|-|-|evergreen,hedge,ornamental|-|-|H
+chamaedorea-cataractarum|Chamaedorea cataractarum|Chamaedorea|Arecaceae|Cat palm||palm|3|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,houseplant,multi-stem|-|-|H
+chamaedorea-elegans|Chamaedorea elegans|Chamaedorea|Arecaceae|Parlor palm|Palmier de salon|palm|3|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,houseplant|-|-|H
+chamaedorea-microspadix|Chamaedorea microspadix|Chamaedorea|Arecaceae|Hardy bamboo palm||palm|3|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,houseplant,multi-stem|-|-|H
+chamaedorea-radicalis|Chamaedorea radicalis|Chamaedorea|Arecaceae|Dwarf Chamaedorea||palm|3|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,houseplant|-|-|H
+chamaedorea-seifrizii|Chamaedorea seifrizii|Chamaedorea|Arecaceae|Bamboo palm||palm|3|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,houseplant,multi-stem|-|-|H
+chamaerops-humilis|Chamaerops humilis|Chamaerops|Arecaceae|Mediterranean fan palm|Palmier nain|palm|3|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|FP|S|2|3|sp|yellow|evergreen,palm,drought-tolerant,multi-stem|-|-|H
+cinnamomum-camphora|Cinnamomum camphora|Cinnamomum|Lauraceae|Camphor tree|Camphrier|tree|6|8|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|EAS|NAM,AUS,AFS,CAM|M|FP|M|2|2|sp|white|evergreen,aromatic,shade-tree|-|cinnamomum-camphora|H
+cinnamomum-cassia|Cinnamomum cassia|Cinnamomum|Lauraceae|Chinese cinnamon|Cannelier de Chine|tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS|-|M|FP|M|2|2|sp|white|evergreen,aromatic,shade-tree|herb:warm:tender:plant:0|-|H
+cinnamomum-verum|Cinnamomum verum|Cinnamomum|Lauraceae|Cinnamon|Cannelier de Ceylan|tree|5|11|12|Af,Am,Aw|SAS|-|M|FP|M|2|2|sp|white|evergreen,aromatic,shade-tree|herb:warm:tender:plant:0|-|M
+cladrastis-kentukea|Cladrastis kentukea|Cladrastis|Fabaceae|Yellowwood|Virgilier à bois jaune|tree|5|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|2|1|sp|white|deciduous,ornamental,fragrant|-|-|M
+cocos-nucifera|Cocos nucifera|Cocos|Arecaceae|Coconut palm|Cocotier|palm|6|10|12|Af,Am,Aw|SEA,PAC|-|M|F|M|2|2|yr|yellow|evergreen,palm,coastal,fruit,salt-tolerant|fruit:warm:tender:plant:0|cocos-nucifera|H
+coffea-arabica|Coffea arabica|Coffea|Rubiaceae|Arabica coffee|Caféier d'Arabie|shrub|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFE|-|M|PS|M|2|2|sp|white|evergreen,fragrant,shade-loving|fruit:warm:tender:plant:0|-|H
+coffea-canephora|Coffea canephora|Coffea|Rubiaceae|Robusta coffee|Caféier robusta|shrub|4|11|12|Af,Am,Aw|AFW|-|M|PS|M|2|2|sp|white|evergreen,fragrant,shade-loving|fruit:warm:tender:plant:0|-|H
+copernicia-alba|Copernicia alba|Copernicia|Arecaceae|Caranday palm||palm|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAN,SAT|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+copernicia-baileyana|Copernicia baileyana|Copernicia|Arecaceae|Bailey's palm||palm|5|10|12|Af,Am,Aw|CAM|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+copernicia-prunifera|Copernicia prunifera|Copernicia|Arecaceae|Carnauba palm|Palmier carnauba|palm|5|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|SAT|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+cordia-africana|Cordia africana|Cordia|Boraginaceae|Sudan teak||tree|5|10|12|Af,Am,Aw|AFE,AFW|-|M|F|M|3|2|sp|white|ornamental,evergreen|-|-|M
+cordia-sebestena|Cordia sebestena|Cordia|Boraginaceae|Geiger tree||tree|4|10|12|Af,Am,Aw|CAM|-|M|F|M|3|2|sp|orange|ornamental,evergreen|-|-|M
+cornus-controversa|Cornus controversa|Cornus|Cornaceae|Giant dogwood|Cornouiller des pagodes|tree|5|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|S|3|3|sp|white|deciduous,ornamental,small-tree|-|-|H
+cornus-florida|Cornus florida|Cornus|Cornaceae|Flowering dogwood|Cornouiller à fleurs|tree|4|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|PS|S|3|3|sp|white|deciduous,ornamental,small-tree|-|cornus-florida|H
+cornus-kousa|Cornus kousa|Cornus|Cornaceae|Kousa dogwood|Cornouiller du Japon|tree|4|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|PS|S|3|3|sp|white|deciduous,ornamental,small-tree|-|-|H
+cornus-mas|Cornus mas|Cornus|Cornaceae|Cornelian cherry|Cornouiller mâle|tree|4|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED,WAS|-|M|PS|S|3|3|wi|yellow|deciduous,ornamental,small-tree,edible,hedge|fruit:any:hardy:plant:0|-|H
+cornus-nuttallii|Cornus nuttallii|Cornus|Cornaceae|Pacific dogwood|Cornouiller de Nuttall|tree|4|7|9|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|PS|S|3|3|sp|white|deciduous,ornamental,small-tree|-|-|H
+corylus-avellana|Corylus avellana|Corylus|Betulaceae|Common hazel|Noisetier commun|shrub|4|4|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|2|3|wi|yellow|deciduous,nut,hedge,coppice|nut:cool:hardy:plant:0|-|H
+corylus-colurna|Corylus colurna|Corylus|Betulaceae|Turkish hazel|Noisetier de Byzance|tree|5|4|7|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EUR|-|M|FP|M|2|3|wi|yellow|deciduous,nut,shade-tree|-|-|H
+corylus-maxima|Corylus maxima|Corylus|Betulaceae|Filbert|Noisetier franc|shrub|4|4|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,WAS|-|M|FP|M|2|3|wi|yellow|deciduous,nut|nut:cool:hardy:plant:0|-|H
+corymbia-calophylla|Corymbia calophylla|Corymbia|Myrtaceae|Marri||tree|7|9|11|Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|white|evergreen,shade-tree,flammable|-|-|M
+corymbia-citriodora|Corymbia citriodora|Corymbia|Myrtaceae|Lemon-scented gum|Eucalyptus citronné|tree|7|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,shade-tree,flammable,fragrant-leaf|-|-|M
+corymbia-ficifolia|Corymbia ficifolia|Corymbia|Myrtaceae|Red flowering gum||tree|5|9|11|Csa,Csb,Csc|AUS|-|D|F|M|3|3|su|red|evergreen,shade-tree,flammable|-|-|M
+corymbia-maculata|Corymbia maculata|Corymbia|Myrtaceae|Spotted gum||tree|7|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,shade-tree,flammable|-|-|M
+crataegus-azarolus|Crataegus azarolus|Crataegus|Rosaceae|Azarole|Azérolier|tree|4|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED,WAS|-|D|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|fruit:any:hardy:plant:0|-|H
+crataegus-crus-galli|Crataegus crus-galli|Crataegus|Rosaceae|Cockspur hawthorn|Aubépine ergot-de-coq|tree|4|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-douglasii|Crataegus douglasii|Crataegus|Rosaceae|Black hawthorn|Aubépine de Douglas|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-laevigata|Crataegus laevigata|Crataegus|Rosaceae|Midland hawthorn|Aubépine épineuse|tree|4|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-mollis|Crataegus mollis|Crataegus|Rosaceae|Downy hawthorn||tree|4|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-monogyna|Crataegus monogyna|Crataegus|Rosaceae|Common hawthorn|Aubépine à un style|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|NAM|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-phaenopyrum|Crataegus phaenopyrum|Crataegus|Rosaceae|Washington hawthorn|Aubépine de Washington|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-viridis|Crataegus viridis|Crataegus|Rosaceae|Green hawthorn||tree|4|5|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+crataegus-x-lavallei|Crataegus × lavallei|Crataegus|Rosaceae|Lavalle hawthorn|Aubépine de Lavallée|tree|4|4|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|3|sp|white|deciduous,thorny,small-tree,hedge,berry|-|-|H
+cryptocarya-alba|Cryptocarya alba|Cryptocarya|Lauraceae|Peumo|Peumo|tree|5|8|10|Csa,Csb,Csc,Cfb,Cfc|SAN|-|M|FP|S|2|2|sp|green|evergreen,shade-tree|-|cryptocarya-alba|M
+cryptomeria-japonica|Cryptomeria japonica|Cryptomeria|Cupressaceae|Japanese cedar|Cryptomère du Japon|conifer|7|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|0|2|-|-|evergreen,shade-tree,timber|-|cryptomeria-japonica|H
+cunninghamia-lanceolata|Cunninghamia lanceolata|Cunninghamia|Cupressaceae|Chinese fir|Sapin de Chine|conifer|7|6|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|0|2|-|-|evergreen,timber|-|-|M
+cupaniopsis-anacardioides|Cupaniopsis anacardioides|Cupaniopsis|Sapindaceae|Tuckeroo||tree|5|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|NAM,PAC|M|F|M|2|2|sp|white|evergreen,shade-tree|-|-|M
+cupressus-arizonica|Cupressus arizonica|Cupressus|Cupressaceae|Arizona cypress|Cyprès d'Arizona|conifer|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic,grey-foliage|-|-|H
+cupressus-bakeri|Cupressus bakeri|Cupressus|Cupressaceae|Baker cypress||conifer|6|6|9|Csa,Csb,Csc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic|-|-|M
+cupressus-funebris|Cupressus funebris|Cupressus|Cupressaceae|Chinese weeping cypress||conifer|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|EAS|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic,weeping|-|-|H
+cupressus-glabra|Cupressus glabra|Cupressus|Cupressaceae|Smooth Arizona cypress||conifer|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic,grey-foliage|-|-|H
+cupressus-goveniana|Cupressus goveniana|Cupressus|Cupressaceae|Gowen cypress||conifer|5|7|9|Csa,Csb,Csc,Cfb,Cfc|NAM|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic|-|-|M
+cupressus-guadalupensis|Cupressus guadalupensis|Cupressus|Cupressaceae|Guadalupe cypress||conifer|6|8|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|CAM|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic,grey-foliage|-|-|H
+cupressus-lusitanica|Cupressus lusitanica|Cupressus|Cupressaceae|Mexican cypress|Cyprès du Portugal|conifer|6|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|CAM|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic|-|-|H
+cupressus-macrocarpa|Cupressus macrocarpa|Cupressus|Cupressaceae|Monterey cypress|Cyprès de Lambert|conifer|6|7|10|Csa,Csb,Csc,Cfb,Cfc|NAM|AFS,AUS,NZL|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic|-|-|H
+cupressus-sempervirens|Cupressus sempervirens|Cupressus|Cupressaceae|Italian cypress|Cyprès d'Italie|conifer|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic,columnar,hedge|-|cupressus-sempervirens|H
+cupressus-torulosa|Cupressus torulosa|Cupressus|Cupressaceae|Himalayan cypress|Cyprès de l'Himalaya|conifer|6|7|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAS,EAS|-|D|F|M|0|2|-|-|evergreen,drought-tolerant,aromatic|-|-|H
+cycas-circinalis|Cycas circinalis|Cycas|Cycadaceae|Queen sago||palm|4|10|12|Af,Am,Aw|SAS|-|M|FP|S|1|1|-|-|evergreen,cycad,ornamental,toxic|-|-|H
+cycas-revoluta|Cycas revoluta|Cycas|Cycadaceae|Sago palm|Cycas du Japon|palm|3|8|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|EAS|-|M|FP|S|1|1|-|-|evergreen,cycad,ornamental,toxic|-|-|H
+cycas-rumphii|Cycas rumphii|Cycas|Cycadaceae|Rumph's cycad||palm|4|10|12|Af,Am,Aw|SEA|-|M|FP|S|1|1|-|-|evergreen,cycad,ornamental,toxic|-|-|H
+cycas-thouarsii|Cycas thouarsii|Cycas|Cycadaceae|Madagascar cycad||palm|4|10|12|Af,Am,Aw|MAD|-|M|FP|S|1|1|-|-|evergreen,cycad,ornamental,toxic|-|-|M
+dacrycarpus-dacrydioides|Dacrycarpus dacrydioides|Dacrycarpus|Podocarpaceae|Kahikatea|Kahikatea|conifer|7|8|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|W|F|M|0|3|-|-|evergreen,wet-tolerant|-|-|L
+dalbergia-latifolia|Dalbergia latifolia|Dalbergia|Fabaceae|Indian rosewood||tree|6|10|12|Af,Am,Aw|SAS|-|M|F|M|2|2|sp|white|timber,nitrogen-fixer|-|-|M
+dalbergia-sissoo|Dalbergia sissoo|Dalbergia|Fabaceae|Sissoo|Sisso|tree|6|9|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|F|M|2|2|sp|white|timber,nitrogen-fixer,deciduous|-|-|M
+davidia-involucrata|Davidia involucrata|Davidia|Nyssaceae|Dove tree|Arbre aux mouchoirs|tree|5|6|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|S|2|1|sp|white|deciduous,ornamental|-|-|H
+delonix-regia|Delonix regia|Delonix|Fabaceae|Flamboyant|Flamboyant|tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|CAM,PAC|M|F|F|3|2|wet|red|deciduous,ornamental,shade-tree,umbrella|-|delonix-regia|H
+dimocarpus-longan|Dimocarpus longan|Dimocarpus|Sapindaceae|Longan|Longanier|tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA|-|M|F|M|3|2|sp|white|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+dioon-edule|Dioon edule|Dioon|Zamiaceae|Chestnut dioon||palm|3|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|CAM|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|-|M
+dioon-spinulosum|Dioon spinulosum|Dioon|Zamiaceae|Giant dioon||palm|4|10|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|CAM|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|-|M
+diospyros-kaki|Diospyros kaki|Diospyros|Ebenaceae|Japanese persimmon|Kaki|tree|5|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|F|M|1|2|sp|yellow|deciduous,fruit|fruit:warm:half:plant:0|-|H
+diospyros-lotus|Diospyros lotus|Diospyros|Ebenaceae|Date plum|Plaqueminier faux-lotier|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|WAS,EAS|-|M|F|M|1|2|sp|yellow|deciduous,fruit|-|-|H
+diospyros-texana|Diospyros texana|Diospyros|Ebenaceae|Texas persimmon||tree|4|7|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|M|1|2|sp|yellow|deciduous,fruit|-|-|H
+diospyros-virginiana|Diospyros virginiana|Diospyros|Ebenaceae|American persimmon|Plaqueminier de Virginie|tree|5|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|F|M|1|2|sp|yellow|deciduous,fruit|fruit:warm:half:plant:0|-|H
+dypsis-cabadae|Dypsis cabadae|Dypsis|Arecaceae|Cabada palm||palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|-|M|FP|M|1|2|-|-|evergreen,palm|-|-|M
+dypsis-decaryi|Dypsis decaryi|Dypsis|Arecaceae|Triangle palm||palm|5|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|MAD|-|M|FP|M|1|2|-|-|evergreen,palm|-|-|M
+dypsis-lanceolata|Dypsis lanceolata|Dypsis|Arecaceae|Lanceolate dypsis||palm|3|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|-|M|FP|M|1|2|-|-|evergreen,palm|-|-|M
+dypsis-leptocheilos|Dypsis leptocheilos|Dypsis|Arecaceae|Teddy bear palm||palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|-|M|FP|M|1|2|-|-|evergreen,palm|-|-|M
+dypsis-lutescens|Dypsis lutescens|Dypsis|Arecaceae|Areca palm|Palmier aréca|palm|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|MAD|-|M|FP|M|1|2|-|-|evergreen,palm,multi-stem,houseplant|-|-|M
+ehretia-acuminata|Ehretia acuminata|Ehretia|Boraginaceae|Koda||tree|5|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAS,EAS|-|M|F|M|2|2|sp|white|shade-tree,deciduous|-|-|L
+ehretia-anacua|Ehretia anacua|Ehretia|Boraginaceae|Anacua||tree|5|8|11|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|CAM,NAM|-|M|F|M|2|2|sp|white|shade-tree,evergreen|-|-|L
+ekebergia-capensis|Ekebergia capensis|Ekebergia|Meliaceae|Cape ash||tree|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS|-|M|F|M|2|3|sp|white|evergreen,shade-tree|-|-|L
+elaeis-guineensis|Elaeis guineensis|Elaeis|Arecaceae|Oil palm|Palmier à huile|palm|6|11|12|Af,Am,Aw|AFW|-|M|F|F|1|2|yr|yellow|evergreen,palm,oil-crop|-|-|H
+encephalartos-altensteinii|Encephalartos altensteinii|Encephalartos|Zamiaceae|Eastern Cape cycad||palm|3|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AFS|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|-|M
+encephalartos-horridus|Encephalartos horridus|Encephalartos|Zamiaceae|Blue cycad||palm|2|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AFS|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant,grey-foliage|-|-|M
+encephalartos-villosus|Encephalartos villosus|Encephalartos|Zamiaceae|Forest cycad||palm|3|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AFS|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|-|M
+erythrina-americana|Erythrina americana|Erythrina|Fabaceae|Colorín|Colorín|tree|4|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|F|3|3|dry|red|deciduous,ornamental,nitrogen-fixer,thorny,toxic|-|-|H
+erythrina-caffra|Erythrina caffra|Erythrina|Fabaceae|Coast coral tree|Erythrine du Cap|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS|-|M|F|F|3|3|dry|red|deciduous,ornamental,nitrogen-fixer,thorny,toxic|-|-|M
+erythrina-crista-galli|Erythrina crista-galli|Erythrina|Fabaceae|Cockspur coral tree|Érythrine crête-de-coq|tree|4|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAT,SAN|-|W|F|F|3|3|dry|red|deciduous,ornamental,nitrogen-fixer,thorny,toxic|-|-|H
+erythrina-lysistemon|Erythrina lysistemon|Erythrina|Fabaceae|Common coral tree|Erythrine commun|tree|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS|-|M|F|F|3|3|dry|red|deciduous,ornamental,nitrogen-fixer,thorny,toxic|-|-|M
+erythrina-variegata|Erythrina variegata|Erythrina|Fabaceae|Indian coral tree|Erythrine des Indes|tree|6|10|12|Af,Am,Aw|SAS,SEA|-|M|F|F|3|3|dry|red|deciduous,ornamental,nitrogen-fixer,thorny,toxic|-|-|H
+eucalyptus-botryoides|Eucalyptus botryoides|Eucalyptus|Myrtaceae|Bangalay||tree|7|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,coastal|-|-|H
+eucalyptus-caesia|Eucalyptus caesia|Eucalyptus|Myrtaceae|Gungurru||tree|4|9|11|Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|pink|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-camaldulensis|Eucalyptus camaldulensis|Eucalyptus|Myrtaceae|River red gum|Eucalyptus rouge|tree|7|8|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|MED,AFS,NAM|M|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|eucalyptus-camaldulensis|H
+eucalyptus-cinerea|Eucalyptus cinerea|Eucalyptus|Myrtaceae|Argyle apple||tree|5|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,grey-foliage|-|-|H
+eucalyptus-citriodora|Eucalyptus citriodora|Eucalyptus|Myrtaceae|Lemon-scented gum||tree|7|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,fragrant-leaf|-|-|H
+eucalyptus-cladocalyx|Eucalyptus cladocalyx|Eucalyptus|Myrtaceae|Sugar gum||tree|7|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-coccifera|Eucalyptus coccifera|Eucalyptus|Myrtaceae|Tasmanian snow gum||tree|5|7|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-coolabah|Eucalyptus coolabah|Eucalyptus|Myrtaceae|Coolabah||tree|5|9|11|BWh,BWk,BSh,BSk|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-dalrympleana|Eucalyptus dalrympleana|Eucalyptus|Myrtaceae|Mountain gum||tree|7|7|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,peeling-bark|-|-|H
+eucalyptus-delegatensis|Eucalyptus delegatensis|Eucalyptus|Myrtaceae|Alpine ash||tree|7|8|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-diversicolor|Eucalyptus diversicolor|Eucalyptus|Myrtaceae|Karri||tree|8|9|10|Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-erythrocorys|Eucalyptus erythrocorys|Eucalyptus|Myrtaceae|Red-cap gum||tree|5|9|11|Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|yellow|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-ficifolia|Eucalyptus ficifolia|Eucalyptus|Myrtaceae|Red-flowering gum||tree|5|9|11|Csa,Csb,Csc|AUS|-|D|F|M|3|3|su|red|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-globulus|Eucalyptus globulus|Eucalyptus|Myrtaceae|Blue gum|Eucalyptus commun|tree|7|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|MED,AFS,SAN,NAM|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|eucalyptus-globulus|H
+eucalyptus-grandis|Eucalyptus grandis|Eucalyptus|Myrtaceae|Flooded gum||tree|8|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-gunnii|Eucalyptus gunnii|Eucalyptus|Myrtaceae|Cider gum|Gommier cidre|tree|6|7|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,grey-foliage|-|-|H
+eucalyptus-johnstonii|Eucalyptus johnstonii|Eucalyptus|Myrtaceae|Tasmanian yellow gum||tree|7|8|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-leucoxylon|Eucalyptus leucoxylon|Eucalyptus|Myrtaceae|Yellow gum||tree|6|8|10|Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|pink|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-macrocarpa|Eucalyptus macrocarpa|Eucalyptus|Myrtaceae|Mottlecah||shrub|3|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|red|evergreen,aromatic,shade-tree,fast-growing,flammable,grey-foliage|-|-|H
+eucalyptus-maculata|Eucalyptus maculata|Eucalyptus|Myrtaceae|Spotted gum||tree|7|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-marginata|Eucalyptus marginata|Eucalyptus|Myrtaceae|Jarrah||tree|7|9|11|Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-melliodora|Eucalyptus melliodora|Eucalyptus|Myrtaceae|Yellow box||tree|7|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-microtheca|Eucalyptus microtheca|Eucalyptus|Myrtaceae|Coolabah||tree|5|9|11|BWh,BWk,BSh,BSk|AUS|-|M|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-neglecta|Eucalyptus neglecta|Eucalyptus|Myrtaceae|Omeo gum||tree|5|7|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-nicholii|Eucalyptus nicholii|Eucalyptus|Myrtaceae|Narrow-leaved peppermint||tree|5|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-niphophila|Eucalyptus niphophila|Eucalyptus|Myrtaceae|Alpine snow gum||tree|5|7|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,snake-bark|-|-|H
+eucalyptus-obliqua|Eucalyptus obliqua|Eucalyptus|Myrtaceae|Messmate||tree|7|8|10|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-parvula|Eucalyptus parvula|Eucalyptus|Myrtaceae|Small-leaved gum||tree|5|7|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-pauciflora|Eucalyptus pauciflora|Eucalyptus|Myrtaceae|Snow gum|Gommier des neiges|tree|5|7|9|Cfb,Cfc,Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-perriniana|Eucalyptus perriniana|Eucalyptus|Myrtaceae|Spinning gum||tree|5|8|10|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,grey-foliage|-|-|H
+eucalyptus-polyanthemos|Eucalyptus polyanthemos|Eucalyptus|Myrtaceae|Red box||tree|5|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-pulverulenta|Eucalyptus pulverulenta|Eucalyptus|Myrtaceae|Silver-leaved mountain gum||tree|4|8|10|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable,grey-foliage|-|-|H
+eucalyptus-regnans|Eucalyptus regnans|Eucalyptus|Myrtaceae|Mountain ash||tree|8|8|10|Cfb,Cfc|AUS|-|W|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-robusta|Eucalyptus robusta|Eucalyptus|Myrtaceae|Swamp mahogany||tree|7|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|W|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-rudis|Eucalyptus rudis|Eucalyptus|Myrtaceae|Desert gum||tree|5|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-saligna|Eucalyptus saligna|Eucalyptus|Myrtaceae|Sydney blue gum||tree|7|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-sideroxylon|Eucalyptus sideroxylon|Eucalyptus|Myrtaceae|Mugga ironbark||tree|7|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|pink|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-tereticornis|Eucalyptus tereticornis|Eucalyptus|Myrtaceae|Forest red gum||tree|7|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-torquata|Eucalyptus torquata|Eucalyptus|Myrtaceae|Coral gum||tree|4|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|AUS|-|D|F|F|3|3|su|pink|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucalyptus-urnigera|Eucalyptus urnigera|Eucalyptus|Myrtaceae|Urn gum||tree|5|7|9|Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|M
+eucalyptus-viminalis|Eucalyptus viminalis|Eucalyptus|Myrtaceae|Manna gum||tree|7|8|10|Csa,Csb,Csc,Cfb,Cfc|AUS|-|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|-|H
+eucommia-ulmoides|Eucommia ulmoides|Eucommia|Eucommiaceae|Hardy rubber tree|Arbre à gutta-percha|tree|5|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|1|1|sp|green|deciduous,ornamental|-|-|M
+fagus-crenata|Fagus crenata|Fagus|Fagaceae|Japanese beech|Hêtre du Japon|tree|7|5|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FPS|S|1|3|sp|green|deciduous,shade-tree,nut|-|-|H
+fagus-engleriana|Fagus engleriana|Fagus|Fagaceae|Chinese beech||tree|7|5|8|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FPS|S|1|3|sp|green|deciduous,shade-tree,nut|-|-|H
+fagus-grandifolia|Fagus grandifolia|Fagus|Fagaceae|American beech|Hêtre d'Amérique|tree|7|3|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FPS|S|1|3|sp|green|deciduous,shade-tree,nut|-|-|H
+fagus-orientalis|Fagus orientalis|Fagus|Fagaceae|Oriental beech|Hêtre d'Orient|tree|7|5|7|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EUR|-|M|FPS|S|1|3|sp|green|deciduous,shade-tree,nut|-|-|H
+fagus-sylvatica|Fagus sylvatica|Fagus|Fagaceae|European beech|Hêtre commun|tree|7|4|7|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FPS|S|1|3|sp|green|deciduous,shade-tree,nut|-|fagus-sylvatica|H
+ficus-altissima|Ficus altissima|Ficus|Moraceae|Council tree||tree|7|10|12|Af,Am,Aw|SEA|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|M
+ficus-auriculata|Ficus auriculata|Ficus|Moraceae|Elephant ear fig||tree|5|10|12|Af,Am,Aw|SAS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-benghalensis|Ficus benghalensis|Ficus|Moraceae|Banyan|Banian|tree|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig,sacred|-|-|H
+ficus-benjamina|Ficus benjamina|Ficus|Moraceae|Weeping fig|Figuier pleureur|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA,AUS|CAM,NAM|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|ficus-benjamina|H
+ficus-carica|Ficus carica|Ficus|Moraceae|Common fig|Figuier commun|tree|4|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED,WAS|-|D|FP|F|2|3|-|-|evergreen,shade-tree,fig,deciduous,fruit|fruit:warm:half:plant:0|-|H
+ficus-elastica|Ficus elastica|Ficus|Moraceae|Rubber fig|Caoutchouc|tree|6|10|12|Af,Am,Aw|SAS,SEA|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-lutea|Ficus lutea|Ficus|Moraceae|Giant-leaved fig||tree|6|10|12|Af,Am,Aw|AFS,AFW|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|M
+ficus-lyrata|Ficus lyrata|Ficus|Moraceae|Fiddle-leaf fig|Figuier lyre|tree|6|10|12|Af,Am,Aw|AFW|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-macrophylla|Ficus macrophylla|Ficus|Moraceae|Moreton Bay fig||tree|7|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|ficus-macrophylla|H
+ficus-microcarpa|Ficus microcarpa|Ficus|Moraceae|Chinese banyan|Laurier d'Inde|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS,SEA,AUS|CAM,NAM|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-natalensis|Ficus natalensis|Ficus|Moraceae|Natal fig||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS,AFE|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-obliqua|Ficus obliqua|Ficus|Moraceae|Small-leaved fig||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS,PAC|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|M
+ficus-pumila|Ficus pumila|Ficus|Moraceae|Creeping fig||climber|3|8|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig,woody|-|-|H
+ficus-racemosa|Ficus racemosa|Ficus|Moraceae|Cluster fig||tree|6|10|12|Af,Am,Aw|SAS,SEA,AUS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-religiosa|Ficus religiosa|Ficus|Moraceae|Sacred fig|Figuier des pagodes|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig,sacred|-|-|H
+ficus-rubiginosa|Ficus rubiginosa|Ficus|Moraceae|Port Jackson fig||tree|6|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-sur|Ficus sur|Ficus|Moraceae|Cape fig||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS,AFE|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|M
+ficus-sycomorus|Ficus sycomorus|Ficus|Moraceae|Sycamore fig|Sycomore|tree|7|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AFE,AFS,WAS|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+ficus-virens|Ficus virens|Ficus|Moraceae|White fig||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|-|H
+fraxinus-americana|Fraxinus americana|Fraxinus|Oleaceae|White ash|Frêne blanc|tree|6|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|2|2|sp|green|deciduous,shade-tree|-|-|H
+fraxinus-angustifolia|Fraxinus angustifolia|Fraxinus|Oleaceae|Narrow-leaved ash|Frêne oxyphylle|tree|6|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED,EUR|-|M|F|F|2|2|sp|green|deciduous,shade-tree|-|-|H
+fraxinus-excelsior|Fraxinus excelsior|Fraxinus|Oleaceae|European ash|Frêne commun|tree|6|4|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|F|2|2|sp|green|deciduous,shade-tree|-|fraxinus-excelsior|H
+fraxinus-nigra|Fraxinus nigra|Fraxinus|Oleaceae|Black ash|Frêne noir|tree|6|2|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|F|F|2|2|sp|green|deciduous,shade-tree|-|-|H
+fraxinus-ornus|Fraxinus ornus|Fraxinus|Oleaceae|Manna ash|Orne|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED,EUR|-|M|F|F|3|2|sp|white|deciduous,shade-tree|-|-|H
+fraxinus-pennsylvanica|Fraxinus pennsylvanica|Fraxinus|Oleaceae|Green ash|Frêne rouge|tree|6|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|EUR|M|F|F|2|2|sp|green|deciduous,shade-tree|-|-|H
+fraxinus-uhdei|Fraxinus uhdei|Fraxinus|Oleaceae|Tropical ash||tree|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|F|2|2|sp|green|deciduous,shade-tree|-|-|H
+fraxinus-velutina|Fraxinus velutina|Fraxinus|Oleaceae|Velvet ash|Frêne velouté|tree|5|6|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|M|F|F|2|2|sp|green|deciduous,shade-tree|-|-|H
+ginkgo-biloba|Ginkgo biloba|Ginkgo|Ginkgoaceae|Ginkgo|Arbre aux quarante écus|tree|6|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|S|0|1|-|-|deciduous,shade-tree,autumn-colour,tolerates-pollution,living-fossil|-|ginkgo-biloba|H
+gleditsia-aquatica|Gleditsia aquatica|Gleditsia|Fabaceae|Water locust|Févier aquatique|tree|6|6|9|Cwa,Cwb,Cwc,Cfa|NAM|-|W|F|F|2|2|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution,nitrogen-fixer|-|-|H
+gleditsia-caspica|Gleditsia caspica|Gleditsia|Fabaceae|Caspian locust|Févier de la Caspienne|tree|6|5|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|D|F|F|2|2|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution,nitrogen-fixer|-|-|H
+gleditsia-sinensis|Gleditsia sinensis|Gleditsia|Fabaceae|Chinese honey locust|Févier de Chine|tree|6|6|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|F|2|2|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution,nitrogen-fixer|-|-|H
+gleditsia-triacanthos|Gleditsia triacanthos|Gleditsia|Fabaceae|Honey locust|Févier d'Amérique|tree|6|3|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|SAN,AFS,AUS|D|F|F|2|2|sp|green|deciduous,shade-tree,drought-tolerant,tolerates-pollution,nitrogen-fixer|-|gleditsia-triacanthos|H
+glyptostrobus-pensilis|Glyptostrobus pensilis|Glyptostrobus|Cupressaceae|Chinese swamp cypress||conifer|6|7|10|Cwa,Cwb,Cwc,Cfa|EAS|-|W|F|M|0|1|-|-|deciduous,wet-tolerant|-|-|L
+grevillea-robusta|Grevillea robusta|Grevillea|Proteaceae|Silky oak||tree|6|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|AFS,PAC|M|F|F|3|3|sp|yellow|evergreen,ornamental,shade-tree|-|grevillea-robusta|H
+gymnocladus-dioicus|Gymnocladus dioicus|Gymnocladus|Fabaceae|Kentucky coffeetree|Chicot févier|tree|6|3|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|1|su|white|deciduous,shade-tree,toxic|-|-|M
+halesia-carolina|Halesia carolina|Halesia|Styracaceae|Carolina silverbell|Halésie de Caroline|tree|4|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|PS|M|3|1|sp|white|deciduous,ornamental,small-tree|-|-|M
+halesia-diptera|Halesia diptera|Halesia|Styracaceae|Two-winged silverbell||tree|4|6|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|PS|M|3|1|sp|white|deciduous,ornamental,small-tree|-|-|M
+handroanthus-chrysotrichus|Handroanthus chrysotrichus|Handroanthus|Bignoniaceae|Golden trumpet tree||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|-|M|F|M|3|2|dry|yellow|ornamental,deciduous,timber|-|-|M
+handroanthus-impetiginosus|Handroanthus impetiginosus|Handroanthus|Bignoniaceae|Pink ipe||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|-|M|F|M|3|2|dry|pink|ornamental,deciduous,timber|-|-|M
+harpephyllum-caffrum|Harpephyllum caffrum|Harpephyllum|Anacardiaceae|Wild plum||tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS|-|M|F|M|2|2|sp|white|evergreen,fruit,shade-tree|-|-|M
+hedyscepe-canterburyana|Hedyscepe canterburyana|Hedyscepe|Arecaceae|Umbrella palm||palm|5|9|11|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|PAC|-|M|PS|S|1|2|-|-|evergreen,palm|-|-|L
+hevea-brasiliensis|Hevea brasiliensis|Hevea|Euphorbiaceae|Rubber tree|Hévéa|tree|7|11|12|Af,Am,Aw|SAT|-|M|F|F|1|2|-|-|latex,timber|-|-|M
+howea-belmoreana|Howea belmoreana|Howea|Arecaceae|Curly palm||palm|4|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|PAC|-|M|PS|M|1|1|-|-|evergreen,palm,houseplant|-|-|H
+howea-forsteriana|Howea forsteriana|Howea|Arecaceae|Kentia palm|Kentia|palm|5|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|PAC|-|M|PS|M|1|1|-|-|evergreen,palm,houseplant|-|-|H
+hymenaea-courbaril|Hymenaea courbaril|Hymenaea|Fabaceae|Courbaril|Courbaril|tree|7|10|12|Af,Am,Aw|SAT|-|M|F|S|2|2|sp|white|timber,shade-tree|-|-|L
+hyphaene-coriacea|Hyphaene coriacea|Hyphaene|Arecaceae|Lala palm||palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS,AFE|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+hyphaene-thebaica|Hyphaene thebaica|Hyphaene|Arecaceae|Doum palm|Palmier doum|palm|5|10|12|BWh,BWk,BSh,BSk|AFN,WAS|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant|-|-|M
+ilex-aquifolium|Ilex aquifolium|Ilex|Aquifoliaceae|European holly|Houx commun|tree|5|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EUR|NAM,NZL,AUS|M|FPS|M|2|3|sp|white|evergreen,berry,hedge,thorny,toxic|-|-|H
+ilex-cornuta|Ilex cornuta|Ilex|Aquifoliaceae|Chinese holly|Houx cornu|shrub|4|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FPS|M|2|3|sp|white|evergreen,berry,hedge,thorny,toxic|-|-|H
+ilex-latifolia|Ilex latifolia|Ilex|Aquifoliaceae|Tarajo holly||tree|5|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FPS|M|2|3|sp|white|evergreen,berry,hedge,thorny,toxic|-|-|H
+ilex-opaca|Ilex opaca|Ilex|Aquifoliaceae|American holly|Houx d'Amérique|tree|5|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FPS|M|2|3|sp|white|evergreen,berry,hedge,thorny,toxic|-|-|H
+ilex-paraguariensis|Ilex paraguariensis|Ilex|Aquifoliaceae|Yerba mate|Maté|tree|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT,SAN|-|M|FPS|M|2|3|sp|white|evergreen,berry,hedge,thorny,toxic,tea|herb:warm:tender:plant:0|-|H
+ilex-vomitoria|Ilex vomitoria|Ilex|Aquifoliaceae|Yaupon holly|Houx yaupon|shrub|4|7|10|Cwa,Cwb,Cwc,Cfa|NAM|-|D|FPS|M|2|3|sp|white|evergreen,berry,hedge,thorny,toxic|-|-|H
+jacaranda-mimosifolia|Jacaranda mimosifolia|Jacaranda|Bignoniaceae|Jacaranda|Jacaranda|tree|6|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAN,SAT|AFS,AUS,MED|M|F|F|3|2|sp|purple|deciduous,ornamental,shade-tree,semi-evergreen|-|jacaranda-mimosifolia|H
+jubaea-chilensis|Jubaea chilensis|Jubaea|Arecaceae|Chilean wine palm|Palmier du Chili|palm|6|8|10|Csa,Csb,Csc,Cfb,Cfc|SAN|-|M|F|S|2|2|sp|yellow|evergreen,palm,long-lived|-|jubaea-chilensis|H
+juglans-ailantifolia|Juglans ailantifolia|Juglans|Juglandaceae|Japanese walnut|Noyer du Japon|tree|6|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|2|sp|green|deciduous,shade-tree,nut,allelopathic|nut:warm:half:plant:0|-|H
+juglans-cinerea|Juglans cinerea|Juglans|Juglandaceae|Butternut|Noyer cendré|tree|6|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|2|sp|green|deciduous,shade-tree,nut,allelopathic|-|-|M
+juglans-hindsii|Juglans hindsii|Juglans|Juglandaceae|Northern California walnut||tree|6|7|10|Csa,Csb,Csc|NAM|-|M|F|M|1|2|sp|green|deciduous,shade-tree,nut,allelopathic|-|-|H
+juglans-major|Juglans major|Juglans|Juglandaceae|Arizona walnut||tree|5|6|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|M|1|2|sp|green|deciduous,shade-tree,nut,allelopathic|-|-|H
+juglans-nigra|Juglans nigra|Juglans|Juglandaceae|Black walnut|Noyer noir|tree|6|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|2|sp|green|deciduous,shade-tree,nut,allelopathic|nut:warm:half:plant:0|-|H
+juglans-regia|Juglans regia|Juglans|Juglandaceae|English walnut|Noyer commun|tree|6|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EUR|-|M|F|M|1|2|sp|green|deciduous,shade-tree,nut,allelopathic|nut:warm:half:plant:0|juglans-regia|H
+juniperus-ashei|Juniperus ashei|Juniperus|Cupressaceae|Ashe juniper||conifer|5|6|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|juniperus-ashei|H
+juniperus-californica|Juniperus californica|Juniperus|Cupressaceae|California juniper||conifer|4|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-chinensis|Juniperus chinensis|Juniperus|Cupressaceae|Chinese juniper|Genévrier de Chine|conifer|5|3|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-communis|Juniperus communis|Juniperus|Cupressaceae|Common juniper|Genévrier commun|shrub|4|2|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR,NAM,WAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-conferta|Juniperus conferta|Juniperus|Cupressaceae|Shore juniper||groundcover|2|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry,coastal,salt-tolerant|-|-|H
+juniperus-deppeana|Juniperus deppeana|Juniperus|Cupressaceae|Alligator juniper||conifer|5|6|9|BWh,BWk,BSh,BSk,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM,CAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-drupacea|Juniperus drupacea|Juniperus|Cupressaceae|Syrian juniper||conifer|6|7|9|Csa,Csb,Csc|WAS,MED|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|M
+juniperus-excelsa|Juniperus excelsa|Juniperus|Cupressaceae|Greek juniper||conifer|6|6|9|Csa,Csb,Csc|MED,WAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-horizontalis|Juniperus horizontalis|Juniperus|Cupressaceae|Creeping juniper|Genévrier horizontal|groundcover|2|2|8|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-monosperma|Juniperus monosperma|Juniperus|Cupressaceae|One-seed juniper||conifer|5|5|9|BWh,BWk,BSh,BSk|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-occidentalis|Juniperus occidentalis|Juniperus|Cupressaceae|Western juniper||conifer|5|5|9|BWh,BWk,BSh,BSk,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-osteosperma|Juniperus osteosperma|Juniperus|Cupressaceae|Utah juniper||conifer|5|4|8|BWh,BWk,BSh,BSk|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-oxycedrus|Juniperus oxycedrus|Juniperus|Cupressaceae|Prickly juniper|Genévrier cade|conifer|4|7|10|Csa,Csb,Csc|MED|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-phoenicea|Juniperus phoenicea|Juniperus|Cupressaceae|Phoenician juniper|Genévrier de Phénicie|conifer|4|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|MED|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-pinchotii|Juniperus pinchotii|Juniperus|Cupressaceae|Pinchot juniper||shrub|4|6|9|BWh,BWk,BSh,BSk|NAM,CAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-procumbens|Juniperus procumbens|Juniperus|Cupressaceae|Japanese garden juniper|Genévrier couché|groundcover|2|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-recurva|Juniperus recurva|Juniperus|Cupressaceae|Drooping juniper||conifer|5|6|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry,weeping|-|-|H
+juniperus-rigida|Juniperus rigida|Juniperus|Cupressaceae|Needle juniper||conifer|5|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-sabina|Juniperus sabina|Juniperus|Cupressaceae|Savin juniper|Genévrier sabine|shrub|3|3|7|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED,WAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry,toxic|-|-|H
+juniperus-scopulorum|Juniperus scopulorum|Juniperus|Cupressaceae|Rocky Mountain juniper|Genévrier des Rocheuses|conifer|5|3|7|BWh,BWk,BSh,BSk,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-seravschanica|Juniperus seravschanica|Juniperus|Cupressaceae|Turkestan juniper||conifer|5|5|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|M
+juniperus-silicicola|Juniperus silicicola|Juniperus|Cupressaceae|Southern red cedar||conifer|5|8|10|Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-squamata|Juniperus squamata|Juniperus|Cupressaceae|Flaky juniper|Genévrier écailleux|shrub|3|4|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-thurifera|Juniperus thurifera|Juniperus|Cupressaceae|Spanish juniper|Genévrier thurifère|conifer|5|6|9|Csa,Csb,Csc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry|-|-|H
+juniperus-virginiana|Juniperus virginiana|Juniperus|Cupressaceae|Eastern red cedar|Genévrier de Virginie|conifer|6|2|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|S|1|3|-|-|evergreen,drought-tolerant,aromatic,berry,columnar|-|juniperus-virginiana|H
+khaya-anthotheca|Khaya anthotheca|Khaya|Meliaceae|Red mahogany||tree|7|10|12|Af,Am,Aw|AFW,AFE|-|M|F|M|2|2|dry|white|timber,shade-tree|-|-|M
+khaya-senegalensis|Khaya senegalensis|Khaya|Meliaceae|African mahogany|Caïlcédrat|tree|7|10|12|Af,Am,Aw|AFN,AFW|-|M|F|M|2|2|dry|white|timber,shade-tree|-|-|M
+koelreuteria-bipinnata|Koelreuteria bipinnata|Koelreuteria|Sapindaceae|Chinese flame tree||tree|5|6|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|EAS|-|D|F|M|3|2|su|yellow|deciduous,ornamental,small-tree,drought-tolerant|-|-|H
+koelreuteria-elegans|Koelreuteria elegans|Koelreuteria|Sapindaceae|Flamegold||tree|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA|-|D|F|M|3|2|su|yellow|deciduous,ornamental,small-tree,drought-tolerant|-|-|H
+koelreuteria-paniculata|Koelreuteria paniculata|Koelreuteria|Sapindaceae|Golden rain tree|Savonnier|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|D|F|M|3|2|su|yellow|deciduous,ornamental,small-tree,drought-tolerant|-|-|H
+laburnum-alpinum|Laburnum alpinum|Laburnum|Fabaceae|Scotch laburnum|Cytise des Alpes|tree|4|4|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|1|sp|yellow|deciduous,ornamental,small-tree,toxic|-|-|H
+laburnum-anagyroides|Laburnum anagyroides|Laburnum|Fabaceae|Common laburnum|Cytise commun|tree|4|5|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|1|sp|yellow|deciduous,ornamental,small-tree,toxic|-|-|H
+laburnum-x-watereri|Laburnum × watereri|Laburnum|Fabaceae|Voss's laburnum||tree|4|5|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|1|sp|yellow|deciduous,ornamental,small-tree,toxic|-|-|H
+lagerstroemia-fauriei|Lagerstroemia fauriei|Lagerstroemia|Lythraceae|Japanese crape myrtle||tree|5|6|9|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|F|M|2|1|su|pink|deciduous,ornamental,small-tree|-|-|H
+lagerstroemia-indica|Lagerstroemia indica|Lagerstroemia|Lythraceae|Crape myrtle|Lilas des Indes|shrub|4|7|10|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS,SAS|-|M|F|M|2|1|su|pink|deciduous,ornamental,small-tree|-|lagerstroemia-indica|H
+lagerstroemia-speciosa|Lagerstroemia speciosa|Lagerstroemia|Lythraceae|Queen's crape myrtle||tree|5|10|12|Af,Am,Aw|SAS,SEA|-|M|F|M|2|1|su|pink|deciduous,ornamental,small-tree|-|-|H
+larix-decidua|Larix decidua|Larix|Pinaceae|European larch|Mélèze d'Europe|conifer|7|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|larix-decidua|H
+larix-gmelinii|Larix gmelinii|Larix|Pinaceae|Dahurian larch||conifer|7|1|5|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|BOR,EAS|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-kaempferi|Larix kaempferi|Larix|Pinaceae|Japanese larch|Mélèze du Japon|conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-laricina|Larix laricina|Larix|Pinaceae|Tamarack|Mélèze laricin|conifer|6|1|5|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NAM,BOR|-|W|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-lyallii|Larix lyallii|Larix|Pinaceae|Subalpine larch||conifer|6|2|5|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NAM|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-occidentalis|Larix occidentalis|Larix|Pinaceae|Western larch||conifer|8|3|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-potaninii|Larix potaninii|Larix|Pinaceae|Chinese larch||conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-sibirica|Larix sibirica|Larix|Pinaceae|Siberian larch|Mélèze de Sibérie|conifer|7|1|5|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|BOR|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+larix-x-marschlinsii|Larix × marschlinsii|Larix|Pinaceae|Hybrid larch|Mélèze hybride|conifer|7|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour|-|-|H
+laurus-azorica|Laurus azorica|Laurus|Lauraceae|Azores laurel|Laurier des Açores|tree|4|9|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|M|FPS|S|2|2|sp|yellow|evergreen,aromatic,herb,hedge|herb:any:half:plant:0|-|H
+laurus-nobilis|Laurus nobilis|Laurus|Lauraceae|Bay laurel|Laurier-sauce|tree|4|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|M|FPS|S|2|2|sp|yellow|evergreen,aromatic,herb,hedge|herb:any:half:plant:0|laurus-nobilis|H
+licuala-grandis|Licuala grandis|Licuala|Arecaceae|Ruffled fan palm||palm|3|10|12|Af,Am,Aw|PAC|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving|-|-|M
+licuala-spinosa|Licuala spinosa|Licuala|Arecaceae|Mangrove fan palm||palm|3|10|12|Af,Am,Aw|SEA|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,multi-stem|-|-|M
+liquidambar-formosana|Liquidambar formosana|Liquidambar|Altingiaceae|Chinese sweetgum|Liquidambar de Chine|tree|7|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|1|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+liquidambar-orientalis|Liquidambar orientalis|Liquidambar|Altingiaceae|Oriental sweetgum|Liquidambar d'Orient|tree|7|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|WAS|-|M|FP|M|1|2|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+liquidambar-styraciflua|Liquidambar styraciflua|Liquidambar|Altingiaceae|Sweetgum|Copalme d'Amérique|tree|7|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM,CAM|-|M|FP|M|1|2|sp|green|deciduous,shade-tree,autumn-colour|-|liquidambar-styraciflua|H
+liriodendron-chinense|Liriodendron chinense|Liriodendron|Magnoliaceae|Chinese tulip tree|Tulipier de Chine|tree|7|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|3|2|su|yellow|deciduous,shade-tree,ornamental|-|-|H
+liriodendron-tulipifera|Liriodendron tulipifera|Liriodendron|Magnoliaceae|Tulip tree|Tulipier de Virginie|tree|7|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|3|2|su|yellow|deciduous,shade-tree,ornamental|-|liriodendron-tulipifera|H
+litchi-chinensis|Litchi chinensis|Litchi|Sapindaceae|Lychee|Litchi|tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS|-|M|F|M|3|2|sp|white|evergreen,fruit|fruit:warm:tender:plant:0|-|H
+livistona-australis|Livistona australis|Livistona|Arecaceae|Cabbage tree palm||palm|6|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|M|1|2|sp|green|evergreen,palm|-|-|H
+livistona-chinensis|Livistona chinensis|Livistona|Arecaceae|Chinese fan palm|Latanier de Chine|palm|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS|-|M|F|M|1|2|sp|green|evergreen,palm|-|-|H
+livistona-decora|Livistona decora|Livistona|Arecaceae|Weeping cabbage palm||palm|6|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|M|1|2|sp|green|evergreen,palm,weeping|-|-|H
+livistona-rotundifolia|Livistona rotundifolia|Livistona|Arecaceae|Footstool palm||palm|6|10|12|Af,Am,Aw|SEA|-|M|F|M|1|2|sp|green|evergreen,palm|-|-|H
+livistona-saribus|Livistona saribus|Livistona|Arecaceae|Taraw palm||palm|6|10|12|Af,Am,Aw|SEA|-|M|F|M|1|2|sp|green|evergreen,palm|-|-|M
+lophostemon-confertus|Lophostemon confertus|Lophostemon|Myrtaceae|Brush box|Lophostémon|tree|6|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|3|2|sp|white|evergreen,shade-tree,tolerates-pollution|-|-|H
+lytocaryum-weddellianum|Lytocaryum weddellianum|Lytocaryum|Arecaceae|Miniature coconut||palm|4|10|11|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAT|-|M|PS|M|1|2|-|-|evergreen,palm|-|-|L
+maclura-pomifera|Maclura pomifera|Maclura|Moraceae|Osage orange|Oranger des Osages|tree|5|4|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|F|1|2|sp|green|deciduous,thorny,hedge,drought-tolerant|-|-|M
+macrozamia-communis|Macrozamia communis|Macrozamia|Zamiaceae|Burrawang||palm|3|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|-|M
+macrozamia-moorei|Macrozamia moorei|Macrozamia|Zamiaceae|Moore's cycad||palm|4|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|D|FP|S|1|1|-|-|evergreen,cycad,drought-tolerant|-|-|M
+magnolia-acuminata|Magnolia acuminata|Magnolia|Magnoliaceae|Cucumber tree|Magnolia acuminé|tree|6|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-campbellii|Magnolia campbellii|Magnolia|Magnoliaceae|Campbell's magnolia|Magnolia de Campbell|tree|6|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAS|-|M|FP|M|3|2|sp|pink|ornamental,fragrant,deciduous|-|-|H
+magnolia-champaca|Magnolia champaca|Magnolia|Magnoliaceae|Champak|Champaca|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|FP|M|3|2|wet|yellow|ornamental,fragrant,evergreen|-|-|H
+magnolia-denudata|Magnolia denudata|Magnolia|Magnoliaceae|Yulan magnolia|Magnolia de Yulan|tree|5|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-fraseri|Magnolia fraseri|Magnolia|Magnoliaceae|Fraser magnolia|Magnolia de Fraser|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-grandiflora|Magnolia grandiflora|Magnolia|Magnoliaceae|Southern magnolia|Magnolia à grandes fleurs|tree|6|6|10|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FP|M|3|2|su|white|ornamental,fragrant,evergreen|-|magnolia-grandiflora|H
+magnolia-kobus|Magnolia kobus|Magnolia|Magnoliaceae|Kobus magnolia|Magnolia kobus|tree|6|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-liliiflora|Magnolia liliiflora|Magnolia|Magnoliaceae|Lily magnolia|Magnolia liliiflora|shrub|4|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|purple|ornamental,fragrant,deciduous|-|-|H
+magnolia-macrophylla|Magnolia macrophylla|Magnolia|Magnoliaceae|Bigleaf magnolia|Magnolia à grandes feuilles|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-salicifolia|Magnolia salicifolia|Magnolia|Magnoliaceae|Willow-leaf magnolia|Magnolia à feuilles de saule|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-sieboldii|Magnolia sieboldii|Magnolia|Magnoliaceae|Oyama magnolia|Magnolia de Siebold|shrub|4|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-sprengeri|Magnolia sprengeri|Magnolia|Magnoliaceae|Sprenger's magnolia|Magnolia de Sprenger|tree|6|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|pink|ornamental,fragrant,deciduous|-|-|H
+magnolia-stellata|Magnolia stellata|Magnolia|Magnoliaceae|Star magnolia|Magnolia étoilé|shrub|4|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-tripetala|Magnolia tripetala|Magnolia|Magnoliaceae|Umbrella magnolia|Magnolia parasol|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-virginiana|Magnolia virginiana|Magnolia|Magnoliaceae|Sweetbay magnolia|Magnolia de Virginie|tree|5|5|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|W|FP|M|3|2|sp|white|ornamental,fragrant,semi-evergreen|-|-|H
+magnolia-x-loebneri|Magnolia × loebneri|Magnolia|Magnoliaceae|Loebner magnolia|Magnolia de Loebner|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|white|ornamental,fragrant,deciduous|-|-|H
+magnolia-x-soulangeana|Magnolia × soulangeana|Magnolia|Magnoliaceae|Saucer magnolia|Magnolia de Soulange|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|3|2|sp|pink|ornamental,fragrant,deciduous|-|-|H
+malus-baccata|Malus baccata|Malus|Rosaceae|Siberian crab apple|Pommier de Sibérie|tree|5|2|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS,BOR|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-coronaria|Malus coronaria|Malus|Rosaceae|Sweet crab apple|Pommier odorant|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|3|3|sp|pink|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-domestica|Malus domestica|Malus|Rosaceae|Apple|Pommier|tree|5|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|malus-domestica|H
+malus-floribunda|Malus floribunda|Malus|Rosaceae|Japanese flowering crab apple|Pommier à fleurs du Japon|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-fusca|Malus fusca|Malus|Rosaceae|Pacific crab apple|Pommier du Pacifique|tree|4|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-hupehensis|Malus hupehensis|Malus|Rosaceae|Tea crab apple||tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-ioensis|Malus ioensis|Malus|Rosaceae|Prairie crab apple|Pommier des prairies|tree|4|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|3|3|sp|pink|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-pumila|Malus pumila|Malus|Rosaceae|Paradise apple|Pommier du Paradis|tree|4|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-sieversii|Malus sieversii|Malus|Rosaceae|Wild Central Asian apple|Pommier de Sievers|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-sylvestris|Malus sylvestris|Malus|Rosaceae|European crab apple|Pommier sauvage|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-toringo|Malus toringo|Malus|Rosaceae|Toringo crab apple||tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+malus-x-purpurea|Malus × purpurea|Malus|Rosaceae|Purple crab apple|Pommier pourpre|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|3|3|sp|pink|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+mangifera-indica|Mangifera indica|Mangifera|Anacardiaceae|Mango|Manguier|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|F|M|3|2|dry|yellow|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|mangifera-indica|H
+manilkara-zapota|Manilkara zapota|Manilkara|Sapotaceae|Sapodilla|Sapotillier|tree|6|10|12|Af,Am,Aw|CAM|-|M|F|S|2|2|-|white|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+melaleuca-alternifolia|Melaleuca alternifolia|Melaleuca|Myrtaceae|Tea tree|Arbre à thé|tree|4|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal,aromatic,herb|-|-|H
+melaleuca-armillaris|Melaleuca armillaris|Melaleuca|Myrtaceae|Bracelet honey myrtle||tree|4|8|11|Csa,Csb,Csc,Cfb,Cfc|AUS|-|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal,hedge|-|-|H
+melaleuca-bracteata|Melaleuca bracteata|Melaleuca|Myrtaceae|Black tea-tree||tree|4|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal|-|-|H
+melaleuca-citrina|Melaleuca citrina|Melaleuca|Myrtaceae|Lemon bottlebrush||shrub|3|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|3|3|sp|red|evergreen,wet-tolerant,peeling-bark,coastal|-|-|H
+melaleuca-leucadendra|Melaleuca leucadendra|Melaleuca|Myrtaceae|Weeping paperbark||tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS,SEA|-|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal|-|-|H
+melaleuca-linariifolia|Melaleuca linariifolia|Melaleuca|Myrtaceae|Snow-in-summer||tree|4|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal|-|-|H
+melaleuca-quinquenervia|Melaleuca quinquenervia|Melaleuca|Myrtaceae|Broad-leaved paperbark|Niaouli|tree|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS,PAC|NAM|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal|-|-|H
+melaleuca-styphelioides|Melaleuca styphelioides|Melaleuca|Myrtaceae|Prickly paperbark||tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal|-|-|H
+melia-azedarach|Melia azedarach|Melia|Meliaceae|Chinaberry|Margousier|tree|5|7|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAS,SEA|NAM,AFS,AUS,SAN,CAM|M|F|F|2|1|sp|purple|deciduous,shade-tree,toxic|-|-|M
+metasequoia-glyptostroboides|Metasequoia glyptostroboides|Metasequoia|Cupressaceae|Dawn redwood|Métaséquoia|conifer|7|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|0|2|-|-|deciduous,shade-tree,autumn-colour,wet-tolerant,living-fossil|-|-|H
+metrosideros-excelsa|Metrosideros excelsa|Metrosideros|Myrtaceae|Pohutukawa|Pohutukawa|tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|AFS,NAM|M|FP|M|3|3|su|red|evergreen,coastal,ornamental,salt-tolerant|-|-|H
+metrosideros-kermadecensis|Metrosideros kermadecensis|Metrosideros|Myrtaceae|Kermadec pohutukawa||tree|4|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|3|3|su|red|evergreen,coastal,ornamental|-|-|H
+metrosideros-polymorpha|Metrosideros polymorpha|Metrosideros|Myrtaceae|Ohia lehua||tree|5|10|11|Af,Am,Aw|PAC|-|M|FP|M|3|3|su|red|evergreen,coastal,ornamental|-|-|H
+metrosideros-robusta|Metrosideros robusta|Metrosideros|Myrtaceae|Northern rata||tree|6|9|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|3|3|su|red|evergreen,coastal,ornamental|-|-|H
+metrosideros-umbellata|Metrosideros umbellata|Metrosideros|Myrtaceae|Southern rata||tree|5|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|3|3|su|red|evergreen,coastal,ornamental|-|-|H
+metroxylon-sagu|Metroxylon sagu|Metroxylon|Arecaceae|Sago palm (true)|Sagoutier|palm|5|11|12|Af,Am,Aw|SEA|-|W|F|M|1|2|-|-|evergreen,palm,wet-tolerant|-|-|M
+moringa-oleifera|Moringa oleifera|Moringa|Moringaceae|Moringa|Moringa|tree|5|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|SAS|-|D|F|F|3|2|yr|white|deciduous,edible,drought-tolerant,fast-growing|vegetable:warm:tender:either:0|-|H
+moringa-stenopetala|Moringa stenopetala|Moringa|Moringaceae|African moringa||tree|5|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk|AFE|-|D|F|F|3|2|yr|white|deciduous,edible,drought-tolerant,fast-growing|vegetable:warm:tender:either:0|-|M
+morus-alba|Morus alba|Morus|Moraceae|White mulberry|Mûrier blanc|tree|5|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|NAM,AUS,SAN|M|F|F|1|2|sp|green|deciduous,fruit,shade-tree|fruit:warm:half:plant:0|-|H
+morus-nigra|Morus nigra|Morus|Moraceae|Black mulberry|Mûrier noir|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|S|1|2|sp|green|deciduous,fruit,shade-tree|fruit:warm:half:plant:0|-|H
+morus-rubra|Morus rubra|Morus|Moraceae|Red mulberry|Mûrier rouge|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|1|2|sp|green|deciduous,fruit,shade-tree|fruit:warm:half:plant:0|-|H
+nannorrhops-ritchieana|Nannorrhops ritchieana|Nannorrhops|Arecaceae|Mazari palm||palm|3|8|11|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|WAS|-|D|F|S|1|2|-|-|evergreen,palm,drought-tolerant,multi-stem|-|-|M
+nephelium-lappaceum|Nephelium lappaceum|Nephelium|Sapindaceae|Rambutan|Ramboutan|tree|5|11|12|Af,Am,Aw|SEA|-|M|FP|M|3|2|sp|white|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+nothofagus-alpina|Nothofagus alpina|Nothofagus|Nothofagaceae|Rauli|Rauli|tree|7|7|9|Cfb,Cfc|SAN|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,deciduous|-|-|M
+nothofagus-antarctica|Nothofagus antarctica|Nothofagus|Nothofagaceae|Ñire|Ñire|tree|5|6|8|Cfb,Cfc,Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|SAN|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,deciduous|-|-|M
+nothofagus-cunninghamii|Nothofagus cunninghamii|Nothofagus|Nothofagaceae|Myrtle beech||tree|7|8|9|Cfb,Cfc|AUS|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,evergreen|-|-|M
+nothofagus-dombeyi|Nothofagus dombeyi|Nothofagus|Nothofagaceae|Coigüe|Coigüe|tree|7|8|9|Cfb,Cfc|SAN|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,evergreen|-|-|M
+nothofagus-fusca|Nothofagus fusca|Nothofagus|Nothofagaceae|Red beech||tree|7|8|9|Cfb,Cfc|NZL|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,evergreen|-|-|M
+nothofagus-menziesii|Nothofagus menziesii|Nothofagus|Nothofagaceae|Silver beech||tree|7|7|9|Cfb,Cfc|NZL|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,evergreen|-|-|M
+nothofagus-obliqua|Nothofagus obliqua|Nothofagus|Nothofagaceae|Roble|Roble|tree|7|7|9|Cfb,Cfc|SAN|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,deciduous|-|-|M
+nothofagus-pumilio|Nothofagus pumilio|Nothofagus|Nothofagaceae|Lenga|Lenga|tree|7|6|8|Cfb,Cfc,Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|SAN|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,deciduous|-|-|M
+nothofagus-solandri|Nothofagus solandri|Nothofagus|Nothofagaceae|Black beech||tree|7|8|9|Cfb,Cfc|NZL|-|W|FP|M|1|3|sp|green|shade-tree,long-lived,evergreen|-|-|M
+nypa-fruticans|Nypa fruticans|Nypa|Arecaceae|Nipa palm||palm|3|11|12|Af,Am,Aw|SEA|-|W|F|M|1|3|-|-|evergreen,palm,wet-tolerant,salt-tolerant|-|-|M
+nyssa-aquatica|Nyssa aquatica|Nyssa|Nyssaceae|Water tupelo|Tupélo aquatique|tree|6|5|9|Cwa,Cwb,Cwc,Cfa|NAM|-|W|FP|S|2|2|sp|green|deciduous,shade-tree,autumn-colour,wet-tolerant|-|-|H
+nyssa-sylvatica|Nyssa sylvatica|Nyssa|Nyssaceae|Black tupelo|Tupélo|tree|6|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|FP|S|2|2|sp|green|deciduous,shade-tree,autumn-colour,wet-tolerant|-|-|H
+ochroma-pyramidale|Ochroma pyramidale|Ochroma|Malvaceae|Balsa|Balsa|tree|7|11|12|Af,Am,Aw|SAT|-|M|F|F|1|2|-|-|fast-growing,timber|-|-|M
+olea-africana|Olea africana|Olea|Oleaceae|Wild olive|Olivier sauvage|tree|5|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS,AFE|-|D|F|S|2|2|sp|white|evergreen,fruit,drought-tolerant,long-lived|-|-|M
+olea-europaea|Olea europaea|Olea|Oleaceae|Olive|Olivier|tree|4|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|AUS,AFS,NAM|D|F|S|2|2|sp|white|evergreen,fruit,drought-tolerant,long-lived|fruit:warm:half:plant:0|olea-europaea|H
+ostrya-carpinifolia|Ostrya carpinifolia|Ostrya|Betulaceae|European hop hornbeam|Charme-houblon|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED,EUR|-|M|FPS|S|1|2|sp|green|deciduous,shade-tree|-|-|M
+ostrya-virginiana|Ostrya virginiana|Ostrya|Betulaceae|American hop hornbeam|Ostryer de Virginie|tree|5|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FPS|S|1|2|sp|green|deciduous,shade-tree|-|-|M
+parajubaea-cocoides|Parajubaea cocoides|Parajubaea|Arecaceae|Quito palm||palm|6|9|10|Csa,Csb,Csc,Cfb,Cfc|SAT|-|M|F|M|1|2|-|-|evergreen,palm|-|-|L
+parajubaea-torallyi|Parajubaea torallyi|Parajubaea|Arecaceae|Bolivian mountain coconut||palm|6|8|10|Csa,Csb,Csc,Cfb,Cfc|SAT|-|M|F|M|1|2|-|-|evergreen,palm|-|-|L
+parkinsonia-aculeata|Parkinsonia aculeata|Parkinsonia|Fabaceae|Jerusalem thorn||tree|4|8|12|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|AFS,AUS,AFN,MED|D|F|F|3|2|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+parkinsonia-florida|Parkinsonia florida|Parkinsonia|Fabaceae|Blue palo verde||tree|4|8|11|BWh,BWk,BSh,BSk|NAM,CAM|-|D|F|F|3|2|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+parkinsonia-microphylla|Parkinsonia microphylla|Parkinsonia|Fabaceae|Foothill palo verde||tree|4|8|11|BWh,BWk,BSh,BSk|NAM|-|D|F|F|3|2|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+parkinsonia-praecox|Parkinsonia praecox|Parkinsonia|Fabaceae|Palo brea||tree|4|9|11|BWh,BWk,BSh,BSk|NAM,CAM|-|D|F|F|3|2|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+parrotia-persica|Parrotia persica|Parrotia|Hamamelidaceae|Persian ironwood|Arbre de fer de Perse|tree|5|4|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|FP|S|2|1|wi|red|deciduous,ornamental,autumn-colour,peeling-bark|-|-|H
+paulownia-fortunei|Paulownia fortunei|Paulownia|Paulowniaceae|Fortune's paulownia|Paulownia de Fortune|tree|6|7|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|3|1|sp|purple|deciduous,ornamental,fast-growing|-|-|H
+paulownia-tomentosa|Paulownia tomentosa|Paulownia|Paulowniaceae|Princess tree|Paulownia impérial|tree|6|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|NAM,EUR,AUS|M|F|F|3|1|sp|purple|deciduous,ornamental,fast-growing|-|-|H
+peltophorum-dubium|Peltophorum dubium|Peltophorum|Fabaceae|Brazilian peltophorum||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|-|M|F|F|3|2|dry|yellow|shade-tree,ornamental,nitrogen-fixer|-|-|M
+peltophorum-pterocarpum|Peltophorum pterocarpum|Peltophorum|Fabaceae|Yellow flame tree||tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA|-|M|F|F|3|2|dry|yellow|shade-tree,ornamental,nitrogen-fixer|-|-|M
+persea-americana|Persea americana|Persea|Lauraceae|Avocado|Avocatier|tree|6|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|M|3|2|sp|green|evergreen,fruit|fruit:warm:tender:plant:0|-|H
+phoenix-canariensis|Phoenix canariensis|Phoenix|Arecaceae|Canary Island date palm|Palmier des Canaries|palm|6|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|phoenix-canariensis|H
+phoenix-dactylifera|Phoenix dactylifera|Phoenix|Arecaceae|Date palm|Palmier dattier|palm|6|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|WAS,AFN|-|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|fruit:warm:tender:plant:0|phoenix-dactylifera|H
+phoenix-loureiroi|Phoenix loureiroi|Phoenix|Arecaceae|Mountain date palm||palm|5|10|12|Af,Am,Aw|SAS,SEA|-|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|-|M
+phoenix-reclinata|Phoenix reclinata|Phoenix|Arecaceae|Senegal date palm|Palmier du Sénégal|palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFW,AFE,AFS|-|M|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|-|H
+phoenix-roebelenii|Phoenix roebelenii|Phoenix|Arecaceae|Pygmy date palm|Palmier nain d'ornement|palm|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA|-|D|PS|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|-|H
+phoenix-rupicola|Phoenix rupicola|Phoenix|Arecaceae|Cliff date palm||palm|5|9|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|-|M
+phoenix-sylvestris|Phoenix sylvestris|Phoenix|Arecaceae|Wild date palm||palm|6|9|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|-|H
+phoenix-theophrasti|Phoenix theophrasti|Phoenix|Arecaceae|Cretan date palm|Palmier de Crète|palm|5|8|11|Csa,Csb,Csc|MED|-|D|F|M|2|3|sp|yellow|evergreen,palm,fruit,drought-tolerant|-|-|H
+picea-abies|Picea abies|Picea|Pinaceae|Norway spruce|Épicéa commun|conifer|7|2|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|picea-abies|H
+picea-asperata|Picea asperata|Picea|Pinaceae|Dragon spruce||conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|M
+picea-bicolor|Picea bicolor|Picea|Pinaceae|Alcock's spruce||conifer|6|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|M
+picea-breweriana|Picea breweriana|Picea|Pinaceae|Brewer's spruce||conifer|7|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree,weeping|-|-|H
+picea-engelmannii|Picea engelmannii|Picea|Pinaceae|Engelmann spruce|Épicéa d'Engelmann|conifer|7|2|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-glauca|Picea glauca|Picea|Pinaceae|White spruce|Épinette blanche|conifer|7|2|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM,BOR|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|picea-glauca|H
+picea-glehnii|Picea glehnii|Picea|Pinaceae|Sakhalin spruce||conifer|6|3|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-jezoensis|Picea jezoensis|Picea|Pinaceae|Yezo spruce||conifer|7|4|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-koyamae|Picea koyamae|Picea|Pinaceae|Koyama's spruce||conifer|7|4|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|M
+picea-likiangensis|Picea likiangensis|Picea|Pinaceae|Likiang spruce||conifer|7|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-mariana|Picea mariana|Picea|Pinaceae|Black spruce|Épinette noire|conifer|6|2|6|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NAM,BOR|-|W|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-omorika|Picea omorika|Picea|Pinaceae|Serbian spruce|Épicéa de Serbie|conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree,columnar|-|-|H
+picea-orientalis|Picea orientalis|Picea|Pinaceae|Oriental spruce|Épicéa d'Orient|conifer|7|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|WAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-polita|Picea polita|Picea|Pinaceae|Tiger-tail spruce||conifer|6|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|M
+picea-pungens|Picea pungens|Picea|Pinaceae|Blue spruce|Épicéa du Colorado|conifer|6|2|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree,grey-foliage|-|-|H
+picea-rubens|Picea rubens|Picea|Pinaceae|Red spruce|Épinette rouge|conifer|7|3|6|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-sitchensis|Picea sitchensis|Picea|Pinaceae|Sitka spruce|Épicéa de Sitka|conifer|8|6|8|Cfb,Cfc|NAM|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-smithiana|Picea smithiana|Picea|Pinaceae|Morinda spruce||conifer|7|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|SAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|H
+picea-wilsonii|Picea wilsonii|Picea|Pinaceae|Wilson's spruce||conifer|7|4|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,shade-tree,christmas-tree|-|-|M
+pinus-albicaulis|Pinus albicaulis|Pinus|Pinaceae|Whitebark pine||conifer|6|3|6|Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-aristata|Pinus aristata|Pinus|Pinaceae|Rocky Mountain bristlecone pine||conifer|5|4|7|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|F|S|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-armandii|Pinus armandii|Pinus|Pinaceae|Armand pine||conifer|6|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-attenuata|Pinus attenuata|Pinus|Pinaceae|Knobcone pine||conifer|6|7|9|Csa,Csb,Csc|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-banksiana|Pinus banksiana|Pinus|Pinaceae|Jack pine|Pin gris|conifer|6|2|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM,BOR|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-brutia|Pinus brutia|Pinus|Pinaceae|Calabrian pine|Pin de Calabre|conifer|7|7|9|Csa,Csb,Csc|MED|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-bungeana|Pinus bungeana|Pinus|Pinaceae|Lacebark pine||conifer|6|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree,peeling-bark|-|-|H
+pinus-canariensis|Pinus canariensis|Pinus|Pinaceae|Canary Island pine|Pin des Canaries|conifer|7|8|10|Csa,Csb,Csc,Cfb,Cfc|MED|AFS,AUS|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-caribaea|Pinus caribaea|Pinus|Pinaceae|Caribbean pine|Pin des Caraïbes|conifer|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-cembra|Pinus cembra|Pinus|Pinaceae|Swiss stone pine|Pin cembro|conifer|7|3|7|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|F|M|1|3|-|-|evergreen,shade-tree,nut,columnar|-|-|H
+pinus-cembroides|Pinus cembroides|Pinus|Pinaceae|Mexican pinyon||conifer|5|7|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|CAM,NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-clausa|Pinus clausa|Pinus|Pinaceae|Sand pine||conifer|6|7|10|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-contorta|Pinus contorta|Pinus|Pinaceae|Lodgepole pine|Pin tordu|conifer|7|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-coulteri|Pinus coulteri|Pinus|Pinaceae|Coulter pine||conifer|7|7|9|Csa,Csb,Csc|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-densiflora|Pinus densiflora|Pinus|Pinaceae|Japanese red pine|Pin rouge du Japon|conifer|7|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-echinata|Pinus echinata|Pinus|Pinaceae|Shortleaf pine||conifer|7|6|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-edulis|Pinus edulis|Pinus|Pinaceae|Pinyon pine|Pin pignon du Colorado|conifer|5|4|8|BWh,BWk,BSh,BSk,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree,nut|-|-|H
+pinus-elliottii|Pinus elliottii|Pinus|Pinaceae|Slash pine|Pin d'Elliott|conifer|7|8|10|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|F|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-flexilis|Pinus flexilis|Pinus|Pinaceae|Limber pine||conifer|7|3|7|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-gerardiana|Pinus gerardiana|Pinus|Pinaceae|Chilgoza pine||conifer|6|6|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-glabra|Pinus glabra|Pinus|Pinaceae|Spruce pine||conifer|7|7|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-halepensis|Pinus halepensis|Pinus|Pinaceae|Aleppo pine|Pin d'Alep|conifer|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|MED|AFS,SAN,AUS|D|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-heldreichii|Pinus heldreichii|Pinus|Pinaceae|Bosnian pine|Pin de Bosnie|conifer|7|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-jeffreyi|Pinus jeffreyi|Pinus|Pinaceae|Jeffrey pine||conifer|7|5|8|Csa,Csb,Csc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-kesiya|Pinus kesiya|Pinus|Pinaceae|Khasi pine||conifer|7|8|10|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-koraiensis|Pinus koraiensis|Pinus|Pinaceae|Korean pine|Pin de Corée|conifer|7|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree,nut|-|-|H
+pinus-lambertiana|Pinus lambertiana|Pinus|Pinaceae|Sugar pine||conifer|8|6|8|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-longaeva|Pinus longaeva|Pinus|Pinaceae|Great Basin bristlecone pine||conifer|5|4|7|BWh,BWk,BSh,BSk,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-massoniana|Pinus massoniana|Pinus|Pinaceae|Masson's pine||conifer|7|7|9|Cwa,Cwb,Cwc,Cfa|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-merkusii|Pinus merkusii|Pinus|Pinaceae|Sumatran pine||conifer|7|10|12|Af,Am,Aw|SEA|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-monophylla|Pinus monophylla|Pinus|Pinaceae|Single-leaf pinyon||conifer|5|5|8|BWh,BWk,BSh,BSk|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-montezumae|Pinus montezumae|Pinus|Pinaceae|Montezuma pine||conifer|7|8|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|CAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-monticola|Pinus monticola|Pinus|Pinaceae|Western white pine||conifer|7|5|7|Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-mugo|Pinus mugo|Pinus|Pinaceae|Mountain pine|Pin mugo|shrub|4|2|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-muricata|Pinus muricata|Pinus|Pinaceae|Bishop pine||conifer|6|8|10|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-nigra|Pinus nigra|Pinus|Pinaceae|Austrian pine|Pin noir d'Autriche|conifer|7|4|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED|-|D|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-oocarpa|Pinus oocarpa|Pinus|Pinaceae|Ocote pine||conifer|7|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-palustris|Pinus palustris|Pinus|Pinaceae|Longleaf pine|Pin des marais|conifer|7|7|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-parviflora|Pinus parviflora|Pinus|Pinaceae|Japanese white pine|Pin blanc du Japon|conifer|6|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-patula|Pinus patula|Pinus|Pinaceae|Mexican weeping pine|Pin pleureur du Mexique|conifer|7|8|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|CAM|AFS|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-peuce|Pinus peuce|Pinus|Pinaceae|Macedonian pine|Pin de Macédoine|conifer|7|4|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-pinaster|Pinus pinaster|Pinus|Pinaceae|Maritime pine|Pin maritime|conifer|7|7|9|Csa,Csb,Csc,Cfb,Cfc|MED|AFS,AUS|D|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-pinea|Pinus pinea|Pinus|Pinaceae|Stone pine|Pin parasol|conifer|7|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|D|F|M|1|3|-|-|evergreen,shade-tree,umbrella,nut|-|pinus-pinea|H
+pinus-ponderosa|Pinus ponderosa|Pinus|Pinaceae|Ponderosa pine|Pin ponderosa|conifer|7|3|7|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|pinus-ponderosa|H
+pinus-pseudostrobus|Pinus pseudostrobus|Pinus|Pinaceae|Smooth-bark Mexican pine||conifer|7|8|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|CAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-radiata|Pinus radiata|Pinus|Pinaceae|Monterey pine|Pin de Monterey|conifer|7|7|10|Csa,Csb,Csc,Cfb,Cfc|NAM|AUS,AFS,NZL,SAN|M|F|F|1|3|-|-|evergreen,shade-tree|-|pinus-radiata|H
+pinus-resinosa|Pinus resinosa|Pinus|Pinaceae|Red pine|Pin rouge|conifer|7|2|5|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-rigida|Pinus rigida|Pinus|Pinaceae|Pitch pine|Pin rigide|conifer|6|4|7|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-roxburghii|Pinus roxburghii|Pinus|Pinaceae|Chir pine||conifer|7|7|10|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-sabiniana|Pinus sabiniana|Pinus|Pinaceae|Gray pine||conifer|7|7|10|Csa,Csb,Csc|NAM|-|D|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-strobus|Pinus strobus|Pinus|Pinaceae|Eastern white pine|Pin blanc|conifer|7|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-sylvestris|Pinus sylvestris|Pinus|Pinaceae|Scots pine|Pin sylvestre|conifer|7|2|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR,WAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|pinus-sylvestris|H
+pinus-tabuliformis|Pinus tabuliformis|Pinus|Pinaceae|Chinese red pine||conifer|7|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-taeda|Pinus taeda|Pinus|Pinaceae|Loblolly pine|Pin à encens|conifer|7|6|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|F|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-thunbergii|Pinus thunbergii|Pinus|Pinaceae|Japanese black pine|Pin noir du Japon|conifer|6|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree,coastal,salt-tolerant|-|-|H
+pinus-torreyana|Pinus torreyana|Pinus|Pinaceae|Torrey pine||conifer|6|8|10|Csa,Csb,Csc|NAM|-|D|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-uncinata|Pinus uncinata|Pinus|Pinaceae|Mountain pine (upright form)|Pin à crochets|conifer|7|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-virginiana|Pinus virginiana|Pinus|Pinaceae|Virginia pine|Pin de Virginie|conifer|6|4|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-wallichiana|Pinus wallichiana|Pinus|Pinaceae|Bhutan pine|Pin de l'Himalaya|conifer|7|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pinus-yunnanensis|Pinus yunnanensis|Pinus|Pinaceae|Yunnan pine||conifer|7|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|3|-|-|evergreen,shade-tree|-|-|H
+pistacia-atlantica|Pistacia atlantica|Pistacia|Anacardiaceae|Atlas pistachio|Pistachier de l'Atlas|tree|5|8|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|F|S|2|3|sp|green|drought-tolerant,fruit,nut,deciduous|-|-|H
+pistacia-chinensis|Pistacia chinensis|Pistacia|Anacardiaceae|Chinese pistache|Pistachier de Chine|tree|5|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|S|2|3|sp|green|drought-tolerant,fruit,nut,deciduous,autumn-colour|-|-|H
+pistacia-lentiscus|Pistacia lentiscus|Pistacia|Anacardiaceae|Mastic tree|Pistachier lentisque|shrub|4|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|F|S|2|3|sp|green|drought-tolerant,fruit,nut,evergreen,aromatic|-|-|H
+pistacia-terebinthus|Pistacia terebinthus|Pistacia|Anacardiaceae|Terebinth|Pistachier térébinthe|tree|4|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|MED|-|D|F|S|2|3|sp|green|drought-tolerant,fruit,nut,deciduous|-|-|H
+pistacia-vera|Pistacia vera|Pistacia|Anacardiaceae|Pistachio|Pistachier|tree|4|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|WAS|-|D|F|S|2|3|sp|green|drought-tolerant,fruit,nut,deciduous|nut:warm:half:plant:0|-|H
+pittosporum-crassifolium|Pittosporum crassifolium|Pittosporum|Pittosporaceae|Karo||shrub|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental,coastal,salt-tolerant|-|-|H
+pittosporum-eugenioides|Pittosporum eugenioides|Pittosporum|Pittosporaceae|Tarata||shrub|5|9|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental|-|-|H
+pittosporum-heterophyllum|Pittosporum heterophyllum|Pittosporum|Pittosporaceae|Chinese pittosporum||shrub|3|7|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental|-|-|H
+pittosporum-ralphii|Pittosporum ralphii|Pittosporum|Pittosporaceae|Ralph's pittosporum||shrub|4|9|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental|-|-|H
+pittosporum-rhombifolium|Pittosporum rhombifolium|Pittosporum|Pittosporaceae|Queensland pittosporum||shrub|5|9|11|Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental|-|-|H
+pittosporum-tenuifolium|Pittosporum tenuifolium|Pittosporum|Pittosporaceae|Kohuhu||shrub|5|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental,screen|-|-|H
+pittosporum-tobira|Pittosporum tobira|Pittosporum|Pittosporaceae|Japanese mock orange|Pittosporum du Japon|shrub|4|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|M|2|3|sp|white|evergreen,hedge,fragrant,ornamental,coastal|-|-|H
+pittosporum-undulatum|Pittosporum undulatum|Pittosporum|Pittosporaceae|Sweet pittosporum|Pittosporum ondulé|shrub|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|AFS,NZL,MED,CAM,PAC|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental|-|-|H
+platanus-occidentalis|Platanus occidentalis|Platanus|Platanaceae|American sycamore|Platane d'Occident|tree|7|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|1|2|sp|green|deciduous,shade-tree,tolerates-pollution,peeling-bark|-|-|H
+platanus-orientalis|Platanus orientalis|Platanus|Platanaceae|Oriental plane|Platane d'Orient|tree|7|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED,WAS|-|M|F|F|1|2|sp|green|deciduous,shade-tree,tolerates-pollution,peeling-bark|-|-|H
+platanus-racemosa|Platanus racemosa|Platanus|Platanaceae|California sycamore|Platane de Californie|tree|7|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|W|F|F|1|2|sp|green|deciduous,shade-tree,tolerates-pollution,peeling-bark|-|-|H
+platanus-x-hispanica|Platanus × hispanica|Platanus|Platanaceae|London plane (Spanish form)|Platane d'Espagne|tree|7|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|F|1|2|sp|green|deciduous,shade-tree,tolerates-pollution,peeling-bark|-|platanus-x-hispanica|H
+platycladus-orientalis|Platycladus orientalis|Platycladus|Cupressaceae|Oriental arborvitae|Thuya d'Orient|conifer|5|6|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|M|0|2|-|-|evergreen,hedge,aromatic,drought-tolerant|-|-|H
+plumeria-alba|Plumeria alba|Plumeria|Apocynaceae|White frangipani|Frangipanier blanc|tree|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|M|3|1|wet|white|deciduous,fragrant,ornamental,toxic|-|-|H
+plumeria-obtusa|Plumeria obtusa|Plumeria|Apocynaceae|Singapore graveyard flower||tree|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|M|3|1|wet|white|deciduous,fragrant,ornamental,toxic,evergreen|-|-|H
+plumeria-rubra|Plumeria rubra|Plumeria|Apocynaceae|Frangipani|Frangipanier|tree|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|M|3|1|wet|pink|deciduous,fragrant,ornamental,toxic|-|-|H
+podocarpus-elongatus|Podocarpus elongatus|Podocarpus|Podocarpaceae|Breede River yellowwood||conifer|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS|-|M|FP|S|0|3|-|-|evergreen,hedge,ornamental|-|-|M
+podocarpus-falcatus|Podocarpus falcatus|Podocarpus|Podocarpaceae|Outeniqua yellowwood||tree|6|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AFS|-|M|FP|S|1|3|sp|green|evergreen,shade-tree,long-lived|-|-|M
+podocarpus-gracilior|Podocarpus gracilior|Podocarpus|Podocarpaceae|African fern pine||conifer|5|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFE|-|M|FP|S|0|3|-|-|evergreen,hedge,ornamental|-|-|M
+podocarpus-henkelii|Podocarpus henkelii|Podocarpus|Podocarpaceae|Henkel's yellowwood||tree|6|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AFS|-|M|FP|S|1|3|sp|green|evergreen,shade-tree,long-lived|-|-|M
+podocarpus-latifolius|Podocarpus latifolius|Podocarpus|Podocarpaceae|Real yellowwood||tree|6|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AFS|-|M|FP|S|1|3|sp|green|evergreen,shade-tree,long-lived|-|-|M
+podocarpus-macrophyllus|Podocarpus macrophyllus|Podocarpus|Podocarpaceae|Buddhist pine|Podocarpus du Japon|conifer|5|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|S|0|3|-|-|evergreen,hedge,ornamental,topiary|-|-|M
+podocarpus-nivalis|Podocarpus nivalis|Podocarpus|Podocarpaceae|Alpine totara||shrub|3|6|9|Cfb,Cfc,Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NZL|-|M|FP|S|0|3|-|-|evergreen,hedge,ornamental|-|-|M
+podocarpus-totara|Podocarpus totara|Podocarpus|Podocarpaceae|Totara||conifer|6|8|10|Cfb,Cfc|NZL|-|M|FP|S|0|3|-|-|evergreen,hedge,ornamental|-|-|M
+populus-alba|Populus alba|Populus|Salicaceae|White poplar|Peuplier blanc|tree|7|3|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,MED,WAS|NAM|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-balsamifera|Populus balsamifera|Populus|Salicaceae|Balsam poplar|Peuplier baumier|tree|7|1|5|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM,BOR|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-deltoides|Populus deltoides|Populus|Salicaceae|Eastern cottonwood|Peuplier deltoïde|tree|7|2|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-euphratica|Populus euphratica|Populus|Salicaceae|Euphrates poplar|Peuplier de l'Euphrate|tree|7|7|10|BWh,BWk,BSh,BSk|WAS,AFN|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-fremontii|Populus fremontii|Populus|Salicaceae|Fremont cottonwood||tree|7|5|9|BWh,BWk,BSh,BSk|NAM|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-grandidentata|Populus grandidentata|Populus|Salicaceae|Bigtooth aspen|Peuplier à grandes dents|tree|7|3|7|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-laurifolia|Populus laurifolia|Populus|Salicaceae|Laurel poplar||tree|7|2|6|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|BOR,EAS|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-nigra|Populus nigra|Populus|Salicaceae|Black poplar|Peuplier noir|tree|7|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-nigra-var-italica|Populus nigra var. italica|Populus|Salicaceae|Lombardy poplar|Peuplier d'Italie|tree|7|3|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant,columnar|-|populus-nigra-italica|H
+populus-tremula|Populus tremula|Populus|Salicaceae|European aspen|Tremble|tree|7|1|5|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|populus-tremula|H
+populus-tremuloides|Populus tremuloides|Populus|Salicaceae|Quaking aspen|Peuplier faux-tremble|tree|7|1|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-trichocarpa|Populus trichocarpa|Populus|Salicaceae|Black cottonwood||tree|7|2|7|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-x-canadensis|Populus × canadensis|Populus|Salicaceae|Canadian poplar|Peuplier du Canada|tree|7|3|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+populus-x-canescens|Populus × canescens|Populus|Salicaceae|Grey poplar|Peuplier grisard|tree|7|3|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|F|F|2|3|sp|brown|deciduous,shade-tree,fast-growing,wet-tolerant|-|-|H
+pouteria-caimito|Pouteria caimito|Pouteria|Sapotaceae|Abiu|Abiu|tree|5|10|12|Af,Am,Aw|SAT|-|M|F|S|2|2|-|white|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+pouteria-campechiana|Pouteria campechiana|Pouteria|Sapotaceae|Canistel||tree|5|10|12|Af,Am,Aw|CAM|-|M|F|S|2|2|-|white|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+pouteria-sapota|Pouteria sapota|Pouteria|Sapotaceae|Sapote|Sapote|tree|5|10|12|Af,Am,Aw|CAM|-|M|F|S|2|2|-|white|evergreen,fruit|fruit:warm:tender:plant:0|-|M
+pritchardia-hillebrandii|Pritchardia hillebrandii|Pritchardia|Arecaceae|Hillebrand's loulu||palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|PAC|-|M|FP|S|1|2|-|-|evergreen,palm,coastal|-|-|L
+pritchardia-pacifica|Pritchardia pacifica|Pritchardia|Arecaceae|Fiji fan palm||palm|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|PAC|-|M|FP|S|1|2|-|-|evergreen,palm,coastal|-|-|M
+prosopis-alba|Prosopis alba|Prosopis|Fabaceae|White carob tree||tree|5|8|11|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|SAN|-|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prosopis-chilensis|Prosopis chilensis|Prosopis|Fabaceae|Chilean mesquite||tree|5|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|SAN|-|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prosopis-cineraria|Prosopis cineraria|Prosopis|Fabaceae|Ghaf||tree|5|9|12|BWh,BWk,BSh,BSk|WAS,SAS|-|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prosopis-glandulosa|Prosopis glandulosa|Prosopis|Fabaceae|Honey mesquite||tree|5|6|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM,CAM|AFS,AUS|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prosopis-juliflora|Prosopis juliflora|Prosopis|Fabaceae|Mesquite||tree|5|9|12|Af,Am,Aw,BWh,BWk,BSh,BSk|CAM,SAT|AFE,AFN,AUS,SAS|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prosopis-pallida|Prosopis pallida|Prosopis|Fabaceae|Algarrobo||tree|5|9|12|Af,Am,Aw,BWh,BWk,BSh,BSk|SAT|AUS,AFN,PAC|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prosopis-velutina|Prosopis velutina|Prosopis|Fabaceae|Velvet mesquite||tree|5|7|10|BWh,BWk,BSh,BSk|NAM,CAM|-|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|-|M
+prunus-armeniaca|Prunus armeniaca|Prunus|Rosaceae|Apricot|Abricotier|tree|5|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|fruit:warm:half:plant:0|-|H
+prunus-avium|Prunus avium|Prunus|Rosaceae|Wild cherry|Merisier|tree|6|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,WAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit,shade-tree|fruit:cool:hardy:plant:0|prunus-avium|H
+prunus-campanulata|Prunus campanulata|Prunus|Rosaceae|Taiwan cherry||tree|5|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-cerasifera|Prunus cerasifera|Prunus|Rosaceae|Cherry plum|Prunier myrobolan|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EUR|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit,hedge|fruit:cool:hardy:plant:0|-|H
+prunus-cerasoides|Prunus cerasoides|Prunus|Rosaceae|Wild Himalayan cherry||tree|5|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-cerasus|Prunus cerasus|Prunus|Rosaceae|Sour cherry|Cerisier acide|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|fruit:cool:hardy:plant:0|-|H
+prunus-domestica|Prunus domestica|Prunus|Rosaceae|European plum|Prunier domestique|tree|5|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|fruit:cool:hardy:plant:0|-|H
+prunus-dulcis|Prunus dulcis|Prunus|Rosaceae|Almond|Amandier|tree|4|7|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc|WAS|-|D|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|nut:warm:half:plant:0|-|H
+prunus-ilicifolia|Prunus ilicifolia|Prunus|Rosaceae|Hollyleaf cherry||shrub|4|8|10|Csa,Csb,Csc|NAM|-|D|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit,evergreen|-|-|H
+prunus-insititia|Prunus insititia|Prunus|Rosaceae|Damson|Prunier de Damas|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EUR|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|fruit:cool:hardy:plant:0|-|H
+prunus-laurocerasus|Prunus laurocerasus|Prunus|Rosaceae|Cherry laurel|Laurier-cerise|shrub|4|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,MED|EUR,NAM,NZL|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit,evergreen,hedge,toxic|-|-|H
+prunus-lusitanica|Prunus lusitanica|Prunus|Rosaceae|Portugal laurel|Laurier du Portugal|shrub|4|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|M|F|M|3|3|su|white|deciduous,ornamental,small-tree,fruit,evergreen,hedge,toxic|-|-|H
+prunus-maackii|Prunus maackii|Prunus|Rosaceae|Amur chokecherry||tree|5|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-mume|Prunus mume|Prunus|Rosaceae|Japanese apricot|Abricotier du Japon|tree|4|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|wi|pink|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-padus|Prunus padus|Prunus|Rosaceae|Bird cherry|Cerisier à grappes|tree|5|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,BOR,EAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-persica|Prunus persica|Prunus|Rosaceae|Peach|Pêcher|tree|4|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|fruit:warm:half:plant:0|-|H
+prunus-salicina|Prunus salicina|Prunus|Rosaceae|Japanese plum|Prunier du Japon|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|fruit:cool:half:plant:0|-|H
+prunus-sargentii|Prunus sargentii|Prunus|Rosaceae|Sargent's cherry|Cerisier de Sargent|tree|6|4|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-serotina|Prunus serotina|Prunus|Rosaceae|Black cherry|Cerisier tardif|tree|6|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|EUR|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-serrulata|Prunus serrulata|Prunus|Rosaceae|Japanese flowering cherry|Cerisier du Japon|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|-|prunus-serrulata|H
+prunus-spinosa|Prunus spinosa|Prunus|Rosaceae|Blackthorn|Prunellier|shrub|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED,WAS|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit,hedge,thorny|fruit:cool:hardy:plant:0|-|H
+prunus-subhirtella|Prunus subhirtella|Prunus|Rosaceae|Higan cherry|Cerisier de Higan|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-virginiana|Prunus virginiana|Prunus|Rosaceae|Chokecherry|Cerisier de Virginie|shrub|4|2|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|3|3|sp|white|deciduous,ornamental,small-tree,fruit|-|-|H
+prunus-x-yedoensis|Prunus × yedoensis|Prunus|Rosaceae|Yoshino cherry|Cerisier de Yoshino|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|3|sp|pink|deciduous,ornamental,small-tree,fruit|-|-|H
+pseudotsuga-macrocarpa|Pseudotsuga macrocarpa|Pseudotsuga|Pinaceae|Bigcone Douglas fir||conifer|7|7|9|Csa,Csb,Csc|NAM|-|M|F|F|0|3|-|-|evergreen,shade-tree,timber|-|-|H
+pseudotsuga-menziesii|Pseudotsuga menziesii|Pseudotsuga|Pinaceae|Douglas fir|Douglas|conifer|8|4|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|EUR,NZL,SAN|M|F|F|0|3|-|-|evergreen,shade-tree,timber|-|pseudotsuga-menziesii|H
+pseudotsuga-sinensis|Pseudotsuga sinensis|Pseudotsuga|Pinaceae|Chinese Douglas fir||conifer|7|6|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|0|3|-|-|evergreen,shade-tree,timber|-|-|M
+psidium-cattleyanum|Psidium cattleyanum|Psidium|Myrtaceae|Strawberry guava|Goyavier de Chine|tree|4|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|PAC,MAD,AUS,AFS|M|F|F|2|2|sp|white|evergreen,fruit,small-tree|fruit:warm:tender:plant:0|-|H
+psidium-guajava|Psidium guajava|Psidium|Myrtaceae|Guava|Goyavier|tree|4|9|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM,SAT|PAC,AUS,AFS,SEA,MAD|M|F|F|2|2|sp|white|evergreen,fruit,small-tree|fruit:warm:tender:plant:0|-|H
+psidium-guineense|Psidium guineense|Psidium|Myrtaceae|Brazilian guava||tree|4|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|-|M|F|F|2|2|sp|white|evergreen,fruit,small-tree|fruit:warm:tender:plant:0|-|M
+pterocarpus-angolensis|Pterocarpus angolensis|Pterocarpus|Fabaceae|Bloodwood||tree|6|10|12|Af,Am,Aw|AFS,AFE|-|M|F|M|3|2|dry|yellow|nitrogen-fixer,shade-tree,timber|-|-|M
+pterocarpus-indicus|Pterocarpus indicus|Pterocarpus|Fabaceae|Narra|Narra|tree|6|10|12|Af,Am,Aw|SEA|-|M|F|M|3|2|dry|yellow|nitrogen-fixer,shade-tree,timber|-|-|M
+pterocarya-fraxinifolia|Pterocarya fraxinifolia|Pterocarya|Juglandaceae|Caucasian wingnut|Ptérocaryer du Caucase|tree|6|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|W|F|F|1|1|sp|green|deciduous,shade-tree,wet-tolerant|-|-|M
+pterocarya-stenoptera|Pterocarya stenoptera|Pterocarya|Juglandaceae|Chinese wingnut||tree|6|6|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|W|F|F|1|1|sp|green|deciduous,shade-tree,wet-tolerant|-|-|M
+ptychosperma-elegans|Ptychosperma elegans|Ptychosperma|Arecaceae|Solitaire palm||palm|5|10|12|Af,Am,Aw|AUS|-|M|FP|F|1|2|-|-|evergreen,palm|-|-|M
+ptychosperma-macarthurii|Ptychosperma macarthurii|Ptychosperma|Arecaceae|Macarthur palm||palm|4|10|12|Af,Am,Aw|AUS|-|M|FP|F|1|2|-|-|evergreen,palm,multi-stem|-|-|M
+pyrus-betulifolia|Pyrus betulifolia|Pyrus|Rosaceae|Birchleaf pear||tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+pyrus-calleryana|Pyrus calleryana|Pyrus|Rosaceae|Callery pear|Poirier de Chine|tree|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|NAM|M|F|M|3|2|sp|white|deciduous,small-tree,ornamental|-|-|H
+pyrus-communis|Pyrus communis|Pyrus|Rosaceae|European pear|Poirier commun|tree|5|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,WAS|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+pyrus-nivalis|Pyrus nivalis|Pyrus|Rosaceae|Snow pear|Poirier des neiges|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|M
+pyrus-pyraster|Pyrus pyraster|Pyrus|Rosaceae|Wild pear|Poirier sauvage|tree|5|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|M
+pyrus-pyrifolia|Pyrus pyrifolia|Pyrus|Rosaceae|Asian pear|Nashi|tree|5|5|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+pyrus-salicifolia|Pyrus salicifolia|Pyrus|Rosaceae|Willow-leaved pear|Poirier à feuilles de saule|tree|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental,grey-foliage|fruit:cool:hardy:plant:0|-|M
+pyrus-ussuriensis|Pyrus ussuriensis|Pyrus|Rosaceae|Ussurian pear||tree|5|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|2|sp|white|deciduous,fruit,small-tree,ornamental|fruit:cool:hardy:plant:0|-|H
+quercus-acutissima|Quercus acutissima|Quercus|Fagaceae|Sawtooth oak||tree|7|5|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-agrifolia|Quercus agrifolia|Quercus|Fagaceae|Coast live oak||tree|7|8|10|Csa,Csb,Csc|NAM|-|D|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-alba|Quercus alba|Quercus|Fagaceae|White oak|Chêne blanc d'Amérique|tree|7|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|quercus-alba|H
+quercus-bicolor|Quercus bicolor|Quercus|Fagaceae|Swamp white oak|Chêne bicolore|tree|7|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-buckleyi|Quercus buckleyi|Quercus|Fagaceae|Texas red oak||tree|6|6|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-canariensis|Quercus canariensis|Quercus|Fagaceae|Algeciras oak|Chêne zéen|tree|7|7|9|Csa,Csb,Csc,Cfb,Cfc|MED|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived,semi-evergreen|-|-|H
+quercus-cerris|Quercus cerris|Quercus|Fagaceae|Turkey oak|Chêne chevelu|tree|7|6|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED,EUR,WAS|EUR|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-chrysolepis|Quercus chrysolepis|Quercus|Fagaceae|Canyon live oak||tree|7|7|10|Csa,Csb,Csc|NAM|-|M|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-coccifera|Quercus coccifera|Quercus|Fagaceae|Kermes oak|Chêne kermès|shrub|4|7|10|Csa,Csb,Csc|MED|-|D|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-coccinea|Quercus coccinea|Quercus|Fagaceae|Scarlet oak|Chêne écarlate|tree|7|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-dentata|Quercus dentata|Quercus|Fagaceae|Daimyo oak|Chêne daimyo|tree|7|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-douglasii|Quercus douglasii|Quercus|Fagaceae|Blue oak||tree|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-emoryi|Quercus emoryi|Quercus|Fagaceae|Emory oak||tree|6|7|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM,CAM|-|M|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-engelmannii|Quercus engelmannii|Quercus|Fagaceae|Engelmann oak||tree|7|8|10|Csa,Csb,Csc|NAM|-|D|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-faginea|Quercus faginea|Quercus|Fagaceae|Portuguese oak|Chêne du Portugal|tree|7|6|9|Csa,Csb,Csc|MED|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-frainetto|Quercus frainetto|Quercus|Fagaceae|Hungarian oak|Chêne de Hongrie|tree|7|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-fusiformis|Quercus fusiformis|Quercus|Fagaceae|Texas live oak||tree|7|7|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-gambelii|Quercus gambelii|Quercus|Fagaceae|Gambel oak||tree|5|4|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-garryana|Quercus garryana|Quercus|Fagaceae|Oregon white oak||tree|7|6|9|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-glauca|Quercus glauca|Quercus|Fagaceae|Ring-cupped oak||tree|7|7|10|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|EAS,SAS|-|M|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|H
+quercus-ilex|Quercus ilex|Quercus|Fagaceae|Holm oak|Chêne vert|tree|7|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|MED|-|D|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|quercus-ilex|H
+quercus-imbricaria|Quercus imbricaria|Quercus|Fagaceae|Shingle oak|Chêne imbriqué|tree|7|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-kelloggii|Quercus kelloggii|Quercus|Fagaceae|California black oak||tree|7|6|9|Csa,Csb,Csc|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-laurifolia|Quercus laurifolia|Quercus|Fagaceae|Laurel oak||tree|7|7|10|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived,semi-evergreen|-|-|H
+quercus-libani|Quercus libani|Quercus|Fagaceae|Lebanon oak|Chêne du Liban|tree|7|6|9|Csa,Csb,Csc|WAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-lobata|Quercus lobata|Quercus|Fagaceae|Valley oak||tree|7|7|10|Csa,Csb,Csc|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-lyrata|Quercus lyrata|Quercus|Fagaceae|Overcup oak|Chêne lyré|tree|7|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-macranthera|Quercus macranthera|Quercus|Fagaceae|Persian oak||tree|7|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-macrocarpa|Quercus macrocarpa|Quercus|Fagaceae|Bur oak|Chêne à gros fruits|tree|7|2|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-marilandica|Quercus marilandica|Quercus|Fagaceae|Blackjack oak||tree|5|6|9|Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-mongolica|Quercus mongolica|Quercus|Fagaceae|Mongolian oak|Chêne de Mongolie|tree|7|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-muehlenbergii|Quercus muehlenbergii|Quercus|Fagaceae|Chinkapin oak||tree|7|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-nigra|Quercus nigra|Quercus|Fagaceae|Water oak||tree|7|6|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived,semi-evergreen|-|-|H
+quercus-palustris|Quercus palustris|Quercus|Fagaceae|Pin oak|Chêne des marais|tree|7|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-petraea|Quercus petraea|Quercus|Fagaceae|Sessile oak|Chêne sessile|tree|7|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-phellos|Quercus phellos|Quercus|Fagaceae|Willow oak|Chêne à feuilles de saule|tree|7|5|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-polymorpha|Quercus polymorpha|Quercus|Fagaceae|Mexican white oak||tree|7|8|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived,semi-evergreen|-|-|H
+quercus-pubescens|Quercus pubescens|Quercus|Fagaceae|Downy oak|Chêne pubescent|tree|7|5|9|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED,EUR|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-pyrenaica|Quercus pyrenaica|Quercus|Fagaceae|Pyrenean oak|Chêne tauzin|tree|7|6|9|Csa,Csb,Csc,Cfb,Cfc|MED,EUR|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-robur|Quercus robur|Quercus|Fagaceae|English oak|Chêne pédonculé|tree|7|3|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|quercus-robur|H
+quercus-robur-var-fastigiata|Quercus robur var. fastigiata|Quercus|Fagaceae|Cypress oak|Chêne pyramidal|tree|7|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived,columnar|-|-|M
+quercus-robur-var-pendula|Quercus robur var. pendula|Quercus|Fagaceae|Weeping oak||tree|7|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived,weeping|-|-|L
+quercus-rubra|Quercus rubra|Quercus|Fagaceae|Northern red oak|Chêne rouge d'Amérique|tree|7|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|M|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|quercus-rubra|H
+quercus-semecarpifolia|Quercus semecarpifolia|Quercus|Fagaceae|Brown oak of the Himalaya||tree|7|7|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|M|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|-|M
+quercus-serrata|Quercus serrata|Quercus|Fagaceae|Konara oak||tree|7|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-shumardii|Quercus shumardii|Quercus|Fagaceae|Shumard oak|Chêne de Shumard|tree|7|5|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-stellata|Quercus stellata|Quercus|Fagaceae|Post oak|Chêne étoilé|tree|7|5|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-suber|Quercus suber|Quercus|Fagaceae|Cork oak|Chêne-liège|tree|7|8|10|Csa,Csb,Csc,Cfb,Cfc|MED|-|D|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen,cork|-|quercus-suber|H
+quercus-variabilis|Quercus variabilis|Quercus|Fagaceae|Chinese cork oak|Chêne-liège de Chine|tree|7|5|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-velutina|Quercus velutina|Quercus|Fagaceae|Black oak|Chêne noir|tree|7|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|S|1|3|sp|green|deciduous,shade-tree,acorn,long-lived|-|-|H
+quercus-virginiana|Quercus virginiana|Quercus|Fagaceae|Southern live oak|Chêne de Virginie|tree|7|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|1|3|sp|green|shade-tree,acorn,long-lived,evergreen|-|quercus-virginiana|H
+quillaja-saponaria|Quillaja saponaria|Quillaja|Quillajaceae|Soapbark tree|Quillay|tree|5|8|10|Csa,Csb,Csc,Cfb,Cfc|SAN|-|D|F|S|3|2|su|white|evergreen,drought-tolerant|-|quillaja-saponaria|M
+raphia-farinifera|Raphia farinifera|Raphia|Arecaceae|Raffia palm|Raphia|palm|5|11|12|Af,Am,Aw|AFE,MAD|-|W|FP|F|1|2|-|-|evergreen,palm,wet-tolerant|-|-|M
+rhapidophyllum-hystrix|Rhapidophyllum hystrix|Rhapidophyllum|Arecaceae|Needle palm||palm|3|6|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NAM|-|M|PS|S|1|2|-|-|evergreen,palm,hardy-palm,multi-stem|-|-|M
+rhapis-excelsa|Rhapis excelsa|Rhapis|Arecaceae|Lady palm|Palmier bambou|palm|3|8|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|EAS|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,multi-stem|-|-|H
+rhapis-humilis|Rhapis humilis|Rhapis|Arecaceae|Slender lady palm||palm|3|8|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|EAS|-|M|PS|S|1|1|-|-|evergreen,palm,shade-loving,multi-stem|-|-|H
+rhopalostylis-baueri|Rhopalostylis baueri|Rhopalostylis|Arecaceae|Norfolk Island palm||palm|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|PAC|-|M|PS|S|1|2|-|-|evergreen,palm|-|-|M
+rhopalostylis-sapida|Rhopalostylis sapida|Rhopalostylis|Arecaceae|Nikau palm|Nikau|palm|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|PS|S|1|2|-|-|evergreen,palm|-|-|M
+robinia-hispida|Robinia hispida|Robinia|Fabaceae|Bristly locust|Robinier hispide|shrub|4|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|F|3|2|sp|pink|deciduous,nitrogen-fixer,thorny,drought-tolerant,toxic|-|-|H
+robinia-neomexicana|Robinia neomexicana|Robinia|Fabaceae|New Mexico locust||tree|4|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|D|F|F|3|2|sp|pink|deciduous,nitrogen-fixer,thorny,drought-tolerant,toxic|-|-|H
+robinia-pseudoacacia|Robinia pseudoacacia|Robinia|Fabaceae|Black locust|Robinier faux-acacia|tree|6|3|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|EUR,MED,EAS,AUS,SAN,AFS,NZL|D|F|F|3|2|sp|white|deciduous,nitrogen-fixer,thorny,drought-tolerant,toxic|-|robinia-pseudoacacia|H
+robinia-viscosa|Robinia viscosa|Robinia|Fabaceae|Clammy locust|Robinier visqueux|tree|5|4|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|F|3|2|sp|pink|deciduous,nitrogen-fixer,thorny,drought-tolerant,toxic|-|-|H
+robinia-x-slavinii|Robinia × slavinii|Robinia|Fabaceae|Slavin's locust||tree|5|5|8|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|D|F|F|3|2|sp|pink|deciduous,nitrogen-fixer,thorny,drought-tolerant,toxic|-|-|H
+roystonea-borinquena|Roystonea borinquena|Roystonea|Arecaceae|Puerto Rican royal palm||palm|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|F|1|2|yr|white|evergreen,palm|-|-|M
+roystonea-oleracea|Roystonea oleracea|Roystonea|Arecaceae|Caribbean royal palm||palm|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM,SAT|-|M|F|F|1|2|yr|white|evergreen,palm|-|-|H
+roystonea-regia|Roystonea regia|Roystonea|Arecaceae|Royal palm|Palmier royal|palm|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|F|1|2|yr|white|evergreen,palm|-|roystonea-regia|H
+sabal-causiarum|Sabal causiarum|Sabal|Arecaceae|Puerto Rico hat palm||palm|5|10|12|Af,Am,Aw|CAM|-|M|F|S|2|2|su|white|evergreen,palm,coastal,salt-tolerant|-|-|H
+sabal-domingensis|Sabal domingensis|Sabal|Arecaceae|Hispaniolan palmetto||palm|5|10|12|Af,Am,Aw|CAM|-|M|F|S|2|2|su|white|evergreen,palm,coastal,salt-tolerant|-|-|M
+sabal-mexicana|Sabal mexicana|Sabal|Arecaceae|Texas palmetto||palm|5|8|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM,NAM|-|M|F|S|2|2|su|white|evergreen,palm,coastal,salt-tolerant|-|-|H
+sabal-minor|Sabal minor|Sabal|Arecaceae|Dwarf palmetto||palm|3|7|10|Cwa,Cwb,Cwc,Cfa|NAM|-|W|F|S|2|2|su|white|evergreen,palm,coastal,salt-tolerant|-|-|H
+sabal-palmetto|Sabal palmetto|Sabal|Arecaceae|Cabbage palm|Palmier chou|palm|5|8|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|2|2|su|white|evergreen,palm,coastal,salt-tolerant|-|-|H
+salix-alba|Salix alba|Salix|Salicaceae|White willow|Saule blanc|tree|6|2|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED,WAS|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|salix-alba|H
+salix-babylonica|Salix babylonica|Salix|Salicaceae|Weeping willow|Saule pleureur|tree|6|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice,weeping|-|salix-babylonica|H
+salix-caprea|Salix caprea|Salix|Salicaceae|Goat willow|Saule marsault|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,WAS|-|W|FP|F|3|3|wi|green|deciduous,wet-tolerant,fast-growing,coppice,pussy-willow|-|-|H
+salix-cinerea|Salix cinerea|Salix|Salicaceae|Grey willow|Saule cendré|shrub|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-fragilis|Salix fragilis|Salix|Salicaceae|Crack willow|Saule fragile|tree|6|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,WAS|NAM,AUS,NZL|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-gooddingii|Salix gooddingii|Salix|Salicaceae|Goodding's willow||tree|6|6|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-lasiolepis|Salix lasiolepis|Salix|Salicaceae|Arroyo willow||shrub|4|5|9|Csa,Csb,Csc|NAM|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-matsudana|Salix matsudana|Salix|Salicaceae|Corkscrew willow|Saule tortueux|tree|5|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice,contorted|-|-|H
+salix-nigra|Salix nigra|Salix|Salicaceae|Black willow|Saule noir|tree|6|3|9|Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-pentandra|Salix pentandra|Salix|Salicaceae|Bay willow|Saule laurier|tree|5|2|6|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-purpurea|Salix purpurea|Salix|Salicaceae|Purple osier|Saule pourpre|shrub|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,MED|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice,basketry|-|-|H
+salix-scouleriana|Salix scouleriana|Salix|Salicaceae|Scouler's willow||tree|5|3|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-triandra|Salix triandra|Salix|Salicaceae|Almond willow|Saule à trois étamines|shrub|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,WAS|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice|-|-|H
+salix-viminalis|Salix viminalis|Salix|Salicaceae|Common osier|Osier blanc|shrub|4|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,WAS|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice,basketry|-|-|H
+salix-x-sepulcralis|Salix × sepulcralis|Salix|Salicaceae|Golden weeping willow||tree|6|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|W|FP|F|3|3|sp|green|deciduous,wet-tolerant,fast-growing,coppice,weeping|-|-|H
+salvadora-persica|Salvadora persica|Salvadora|Salvadoraceae|Arak tree||tree|4|10|12|BWh,BWk,BSh,BSk|AFN,WAS,SAS|-|D|F|S|2|3|sp|green|evergreen,drought-tolerant,salt-tolerant|-|-|L
+sassafras-albidum|Sassafras albidum|Sassafras|Lauraceae|Sassafras|Sassafras officinal|tree|5|4|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|2|2|sp|yellow|deciduous,fragrant,autumn-colour|-|-|M
+schinus-latifolius|Schinus latifolius|Schinus|Anacardiaceae|Litre||tree|5|9|11|Csa,Csb,Csc|SAN|-|D|F|F|2|2|sp|yellow|evergreen,drought-tolerant,fragrant|-|-|M
+schinus-molle|Schinus molle|Schinus|Anacardiaceae|Peruvian pepper tree|Faux poivrier|tree|5|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAT,SAN|MED,AUS,AFS,CAM,PAC|D|F|F|2|2|sp|yellow|evergreen,drought-tolerant,fragrant|-|-|M
+schinus-polygama|Schinus polygama|Schinus|Anacardiaceae|Hardee peppertree||shrub|4|8|10|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAN|-|D|F|F|2|2|sp|yellow|evergreen,drought-tolerant,fragrant|-|-|M
+schinus-terebinthifolia|Schinus terebinthifolia|Schinus|Anacardiaceae|Brazilian pepper tree||tree|4|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAT,SAN|NAM,CAM,PAC,AFS,AUS|D|F|F|2|2|sp|yellow|evergreen,drought-tolerant,fragrant|-|-|M
+sciadopitys-verticillata|Sciadopitys verticillata|Sciadopitys|Sciadopityaceae|Japanese umbrella pine|Pin parasol du Japon|conifer|6|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|S|0|1|-|-|evergreen,ornamental|-|-|H
+senegalia-galpinii|Senegalia galpinii|Senegalia|Fabaceae|Monkey thorn||tree|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS|-|D|F|M|2|3|su|yellow|thorny,drought-tolerant,nitrogen-fixer|-|-|M
+senegalia-senegal|Senegalia senegal|Senegalia|Fabaceae|Gum arabic||tree|4|10|12|BWh,BWk,BSh,BSk|AFN|-|D|F|M|2|3|su|yellow|thorny,drought-tolerant,nitrogen-fixer|-|-|M
+senna-alata|Senna alata|Senna|Fabaceae|Candle bush||shrub|4|10|12|Af,Am,Aw|SAT,CAM|-|D|F|F|3|2|su|yellow|ornamental,drought-tolerant,nitrogen-fixer|-|-|M
+senna-artemisioides|Senna artemisioides|Senna|Fabaceae|Silver cassia||shrub|3|9|11|BWh,BWk,BSh,BSk|AUS|-|D|F|F|3|2|su|yellow|ornamental,drought-tolerant,nitrogen-fixer,grey-foliage|-|-|M
+senna-corymbosa|Senna corymbosa|Senna|Fabaceae|Flowering senna||shrub|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAN|-|D|F|F|3|2|su|yellow|ornamental,drought-tolerant,nitrogen-fixer|-|-|M
+senna-didymobotrya|Senna didymobotrya|Senna|Fabaceae|Popcorn senna||shrub|4|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFE|-|D|F|F|3|2|su|yellow|ornamental,drought-tolerant,nitrogen-fixer|-|-|M
+sequoia-sempervirens|Sequoia sempervirens|Sequoia|Cupressaceae|Coast redwood|Séquoia à feuilles d'if|conifer|8|7|9|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|FP|F|0|3|-|-|evergreen,shade-tree,long-lived|-|sequoia-sempervirens|H
+sequoiadendron-giganteum|Sequoiadendron giganteum|Sequoiadendron|Cupressaceae|Giant sequoia|Séquoia géant|conifer|8|6|8|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|F|M|0|3|-|-|evergreen,shade-tree,long-lived|-|-|H
+serenoa-repens|Serenoa repens|Serenoa|Arecaceae|Saw palmetto||palm|3|7|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|2|3|su|white|evergreen,palm,multi-stem,coastal|-|-|H
+sideroxylon-inerme|Sideroxylon inerme|Sideroxylon|Sapotaceae|White milkwood||tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS|-|M|F|S|2|2|sp|green|evergreen,shade-tree,coastal,salt-tolerant|-|-|L
+sideroxylon-lanuginosum|Sideroxylon lanuginosum|Sideroxylon|Sapotaceae|Gum bumelia||tree|5|6|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|S|2|2|sp|green|evergreen,shade-tree,deciduous|-|-|L
+sophora-microphylla|Sophora microphylla|Sophora|Fabaceae|Kowhai|Kowhai|tree|4|8|10|Csa,Csb,Csc,Cfb,Cfc|NZL|-|M|F|M|3|1|sp|yellow|ornamental,nitrogen-fixer,toxic,evergreen|-|-|M
+sophora-secundiflora|Sophora secundiflora|Sophora|Fabaceae|Texas mountain laurel|Sophora du Texas|shrub|4|7|10|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|M|3|1|sp|purple|ornamental,nitrogen-fixer,toxic,evergreen,drought-tolerant|-|-|M
+sophora-tetraptera|Sophora tetraptera|Sophora|Fabaceae|Large-leaved kowhai|Kowhai à grandes feuilles|tree|4|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|NZL|-|M|F|M|3|1|sp|yellow|ornamental,nitrogen-fixer,toxic,evergreen|-|-|M
+sorbus-alnifolia|Sorbus alnifolia|Sorbus|Rosaceae|Korean mountain ash|Sorbier à feuilles d'aulne|tree|5|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-americana|Sorbus americana|Sorbus|Rosaceae|American mountain ash|Sorbier d'Amérique|tree|5|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-aria|Sorbus aria|Sorbus|Rosaceae|Whitebeam|Alisier blanc|tree|5|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental,grey-foliage|-|-|H
+sorbus-aucuparia|Sorbus aucuparia|Sorbus|Rosaceae|Rowan|Sorbier des oiseleurs|tree|5|2|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,BOR|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|sorbus-aucuparia|H
+sorbus-cashmiriana|Sorbus cashmiriana|Sorbus|Rosaceae|Kashmir rowan|Sorbier du Cachemire|tree|4|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|SAS|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-commixta|Sorbus commixta|Sorbus|Rosaceae|Japanese rowan||tree|5|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-decora|Sorbus decora|Sorbus|Rosaceae|Showy mountain ash|Sorbier plaisant|tree|5|2|6|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-domestica|Sorbus domestica|Sorbus|Rosaceae|Service tree|Cormier|tree|5|5|8|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|MED,EUR|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|fruit:any:hardy:plant:0|-|H
+sorbus-hupehensis|Sorbus hupehensis|Sorbus|Rosaceae|Hubei rowan||tree|5|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-intermedia|Sorbus intermedia|Sorbus|Rosaceae|Swedish whitebeam|Sorbier de Suède|tree|5|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-sargentiana|Sorbus sargentiana|Sorbus|Rosaceae|Sargent's rowan||tree|4|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-torminalis|Sorbus torminalis|Sorbus|Rosaceae|Wild service tree|Alisier torminal|tree|5|5|8|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR,MED|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-vilmorinii|Sorbus vilmorinii|Sorbus|Rosaceae|Vilmorin's rowan|Sorbier de Vilmorin|shrub|4|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+sorbus-x-hostii|Sorbus × hostii|Sorbus|Rosaceae|Hybrid rowan||shrub|3|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|L
+sorbus-x-thuringiaca|Sorbus × thuringiaca|Sorbus|Rosaceae|Oakleaf mountain ash|Sorbier de Thuringe|tree|5|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EUR|-|M|FP|M|3|3|sp|white|deciduous,berry,small-tree,ornamental|-|-|H
+spathodea-campanulata|Spathodea campanulata|Spathodea|Bignoniaceae|African tulip tree|Tulipier du Gabon|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFW|PAC,SAT,CAM,AUS|M|F|F|3|2|yr|red|evergreen,ornamental,shade-tree|-|spathodea-campanulata|H
+styphnolobium-japonicum|Styphnolobium japonicum|Styphnolobium|Fabaceae|Japanese pagoda tree|Sophora du Japon|tree|6|4|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|3|1|su|white|deciduous,ornamental,nitrogen-fixer|-|-|M
+swietenia-macrophylla|Swietenia macrophylla|Swietenia|Meliaceae|Big-leaf mahogany|Acajou à grandes feuilles|tree|7|10|12|Af,Am,Aw|SAT,CAM|-|M|F|M|2|2|sp|green|deciduous,timber,shade-tree|-|swietenia-macrophylla|H
+swietenia-mahagoni|Swietenia mahagoni|Swietenia|Meliaceae|West Indian mahogany|Acajou des Antilles|tree|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|F|M|2|2|sp|green|deciduous,timber,shade-tree|-|-|H
+syagrus-romanzoffiana|Syagrus romanzoffiana|Syagrus|Arecaceae|Queen palm|Palmier reine|palm|6|9|11|Af,Am,Aw,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAT,SAN|AUS,AFS,NAM|M|F|F|2|2|su|yellow|evergreen,palm|-|-|H
+syagrus-schizophylla|Syagrus schizophylla|Syagrus|Arecaceae|Arikury palm||palm|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|-|M|F|F|2|2|su|yellow|evergreen,palm|-|-|M
+syzygium-aromaticum|Syzygium aromaticum|Syzygium|Myrtaceae|Clove|Giroflier|tree|5|11|12|Af,Am,Aw|SEA|-|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|herb:warm:tender:plant:0|-|H
+syzygium-australe|Syzygium australe|Syzygium|Myrtaceae|Brush cherry of the east||tree|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|-|-|M
+syzygium-cumini|Syzygium cumini|Syzygium|Myrtaceae|Jambolan|Jamblon|tree|6|10|12|Af,Am,Aw|SAS,SEA|-|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|fruit:warm:tender:plant:0|-|H
+syzygium-jambos|Syzygium jambos|Syzygium|Myrtaceae|Rose apple|Pomme rose|tree|5|10|12|Af,Am,Aw|SEA|CAM,PAC|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|fruit:warm:tender:plant:0|-|H
+syzygium-luehmannii|Syzygium luehmannii|Syzygium|Myrtaceae|Riberry||tree|5|10|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|fruit:warm:tender:plant:0|-|M
+syzygium-paniculatum|Syzygium paniculatum|Syzygium|Myrtaceae|Brush cherry||tree|5|10|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|-|-|H
+syzygium-smithii|Syzygium smithii|Syzygium|Myrtaceae|Lilly pilly||tree|5|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|-|-|H
+tabebuia-chrysotricha|Tabebuia chrysotricha|Tabebuia|Bignoniaceae|Golden trumpet tree||tree|5|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAT|-|M|F|M|3|2|dry|yellow|ornamental,deciduous|-|-|M
+tabebuia-heterophylla|Tabebuia heterophylla|Tabebuia|Bignoniaceae|Pink trumpet tree of the Caribbean||tree|4|10|12|Af,Am,Aw|CAM|-|M|F|M|3|2|dry|pink|ornamental,deciduous|-|-|M
+tabebuia-rosea|Tabebuia rosea|Tabebuia|Bignoniaceae|Pink trumpet tree||tree|5|10|12|Af,Am,Aw|CAM,SAT|-|M|F|M|3|2|dry|pink|ornamental,deciduous|-|-|M
+tamarindus-indica|Tamarindus indica|Tamarindus|Fabaceae|Tamarind|Tamarinier|tree|6|10|12|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AFE|-|M|F|S|3|2|dry|yellow|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|-|H
+tamarix-africana|Tamarix africana|Tamarix|Tamaricaceae|African tamarisk|Tamaris d'Afrique|shrub|5|6|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|D|F|F|2|2|sp|pink|deciduous,drought-tolerant,salt-tolerant,coastal|-|-|M
+tamarix-aphylla|Tamarix aphylla|Tamarix|Tamaricaceae|Athel tamarisk||tree|6|8|11|BWh,BWk,BSh,BSk|AFN,WAS|NAM,AUS|D|F|F|2|2|su|pink|deciduous,drought-tolerant,salt-tolerant,coastal|-|-|M
+tamarix-gallica|Tamarix gallica|Tamarix|Tamaricaceae|French tamarisk|Tamaris de France|shrub|5|6|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|D|F|F|2|2|su|pink|deciduous,drought-tolerant,salt-tolerant,coastal|-|-|M
+tamarix-parviflora|Tamarix parviflora|Tamarix|Tamaricaceae|Smallflower tamarisk|Tamaris à petites fleurs|shrub|5|5|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|MED|-|D|F|F|2|2|sp|pink|deciduous,drought-tolerant,salt-tolerant,coastal|-|-|M
+tamarix-ramosissima|Tamarix ramosissima|Tamarix|Tamaricaceae|Salt cedar||shrub|5|2|9|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS,EAS|NAM,AUS,AFS|D|F|F|2|2|su|pink|deciduous,drought-tolerant,salt-tolerant,coastal|-|-|M
+taxodium-ascendens|Taxodium ascendens|Taxodium|Cupressaceae|Pond cypress||conifer|7|5|10|Cwa,Cwb,Cwc,Cfa|NAM|-|W|F|M|0|2|-|-|deciduous,wet-tolerant,shade-tree,autumn-colour|-|-|H
+taxodium-distichum|Taxodium distichum|Taxodium|Cupressaceae|Bald cypress|Cyprès chauve|conifer|7|4|10|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|W|F|M|0|2|-|-|deciduous,wet-tolerant,shade-tree,autumn-colour|-|-|H
+taxodium-mucronatum|Taxodium mucronatum|Taxodium|Cupressaceae|Montezuma cypress|Cyprès de Montezuma|conifer|7|8|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|-|W|F|M|0|2|-|-|deciduous,wet-tolerant,shade-tree,autumn-colour,semi-evergreen|-|-|H
+taxus-baccata|Taxus baccata|Taxus|Taxaceae|English yew|If commun|conifer|5|5|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED,WAS|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|taxus-baccata|H
+taxus-brevifolia|Taxus brevifolia|Taxus|Taxaceae|Pacific yew||conifer|5|6|8|Cfb,Cfc|NAM|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|-|H
+taxus-canadensis|Taxus canadensis|Taxus|Taxaceae|Canadian yew|If du Canada|shrub|3|2|6|Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|-|H
+taxus-cuspidata|Taxus cuspidata|Taxus|Taxaceae|Japanese yew|If du Japon|conifer|5|4|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|-|H
+taxus-floridana|Taxus floridana|Taxus|Taxaceae|Florida yew||conifer|4|7|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|-|M
+taxus-wallichiana|Taxus wallichiana|Taxus|Taxaceae|Himalayan yew||conifer|5|7|9|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|SAS|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|-|M
+taxus-x-media|Taxus × media|Taxus|Taxaceae|Hybrid yew|If hybride|conifer|4|4|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FPS|S|0|3|-|-|evergreen,hedge,toxic,long-lived,topiary|-|-|H
+tectona-grandis|Tectona grandis|Tectona|Lamiaceae|Teak|Teck|tree|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS,SEA|-|M|F|M|2|2|wet|white|deciduous,timber,shade-tree|-|tectona-grandis|H
+terminalia-arjuna|Terminalia arjuna|Terminalia|Combretaceae|Arjuna||tree|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|M|F|M|2|2|wet|white|shade-tree,deciduous|-|-|M
+terminalia-catappa|Terminalia catappa|Terminalia|Combretaceae|Tropical almond|Badamier|tree|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SEA,PAC|-|M|F|M|2|2|wet|white|shade-tree,deciduous,coastal|nut:warm:tender:plant:0|-|M
+terminalia-superba|Terminalia superba|Terminalia|Combretaceae|Limba||tree|7|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFW|-|M|F|M|2|2|wet|white|shade-tree,deciduous|-|-|M
+theobroma-cacao|Theobroma cacao|Theobroma|Malvaceae|Cocoa|Cacaoyer|tree|4|11|12|Af,Am,Aw|SAT|-|M|PS|M|1|2|yr|white|evergreen,fruit,shade-loving,cocoa|fruit:warm:tender:plant:0|-|H
+thuja-koraiensis|Thuja koraiensis|Thuja|Cupressaceae|Korean thuja||shrub|4|4|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,hedge,aromatic|-|-|H
+thuja-occidentalis|Thuja occidentalis|Thuja|Cupressaceae|Northern white cedar|Thuya du Canada|conifer|6|2|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|FP|M|0|3|-|-|evergreen,hedge,aromatic|-|-|H
+thuja-plicata|Thuja plicata|Thuja|Cupressaceae|Western red cedar|Thuya géant|conifer|8|5|8|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|FP|M|0|3|-|-|evergreen,hedge,aromatic|-|thuja-plicata|H
+thuja-standishii|Thuja standishii|Thuja|Cupressaceae|Japanese thuja||conifer|6|5|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|FP|M|0|3|-|-|evergreen,hedge,aromatic|-|-|H
+thujopsis-dolabrata|Thujopsis dolabrata|Thujopsis|Cupressaceae|Hiba||conifer|6|5|8|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|PS|S|0|1|-|-|evergreen,ornamental|-|-|M
+tilia-americana|Tilia americana|Tilia|Malvaceae|American linden|Tilleul d'Amérique|tree|7|3|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-cordata|Tilia cordata|Tilia|Malvaceae|Small-leaved lime|Tilleul à petites feuilles|tree|7|3|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|tilia-cordata|H
+tilia-henryana|Tilia henryana|Tilia|Malvaceae|Henry's linden||tree|6|6|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-heterophylla|Tilia heterophylla|Tilia|Malvaceae|White basswood||tree|7|4|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-japonica|Tilia japonica|Tilia|Malvaceae|Japanese linden||tree|6|4|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-mongolica|Tilia mongolica|Tilia|Malvaceae|Mongolian linden|Tilleul de Mongolie|tree|5|3|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-oliveri|Tilia oliveri|Tilia|Malvaceae|Oliver's linden|Tilleul d'Oliver|tree|7|5|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-platyphyllos|Tilia platyphyllos|Tilia|Malvaceae|Large-leaved lime|Tilleul à grandes feuilles|tree|7|4|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-tomentosa|Tilia tomentosa|Tilia|Malvaceae|Silver linden|Tilleul argenté|tree|7|4|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,WAS|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-x-euchlora|Tilia × euchlora|Tilia|Malvaceae|Crimean linden|Tilleul de Crimée|tree|7|4|8|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-x-europaea|Tilia × europaea|Tilia|Malvaceae|Common lime|Tilleul commun|tree|7|3|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tilia-x-flavescens|Tilia × flavescens|Tilia|Malvaceae|Glenleven linden||tree|7|3|7|Csa,Csb,Csc,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|3|3|su|yellow|deciduous,shade-tree,fragrant,long-lived|-|-|H
+tipuana-tipu|Tipuana tipu|Tipuana|Fabaceae|Tipu tree|Tipu|tree|6|9|11|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|SAN|AFS,AUS,MED|M|F|F|3|2|sp|yellow|deciduous,shade-tree,nitrogen-fixer|-|-|M
+torreya-californica|Torreya californica|Torreya|Taxaceae|California nutmeg||conifer|5|7|9|Csa,Csb,Csc,Cfb,Cfc|NAM|-|M|PS|S|0|2|-|-|evergreen,ornamental|-|-|L
+torreya-nucifera|Torreya nucifera|Torreya|Taxaceae|Japanese nutmeg yew||conifer|5|6|9|Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|PS|S|0|2|-|-|evergreen,ornamental|-|-|L
+trachycarpus-fortunei|Trachycarpus fortunei|Trachycarpus|Arecaceae|Chusan palm|Palmier de Chine|palm|5|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|S|2|2|sp|yellow|evergreen,palm,hardy-palm|-|trachycarpus-fortunei|H
+trachycarpus-latisectus|Trachycarpus latisectus|Trachycarpus|Arecaceae|Windmill palm of Sikkim||palm|5|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAS|-|M|FP|S|2|2|sp|yellow|evergreen,palm,hardy-palm|-|-|M
+trachycarpus-takil|Trachycarpus takil|Trachycarpus|Arecaceae|Kumaon palm||palm|5|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|SAS|-|M|FP|S|2|2|sp|yellow|evergreen,palm,hardy-palm|-|-|H
+trachycarpus-wagnerianus|Trachycarpus wagnerianus|Trachycarpus|Arecaceae|Dwarf Chusan palm||palm|4|7|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|FP|S|2|2|sp|yellow|evergreen,palm,hardy-palm|-|-|H
+tsuga-canadensis|Tsuga canadensis|Tsuga|Pinaceae|Eastern hemlock|Pruche du Canada|conifer|7|3|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+tsuga-caroliniana|Tsuga caroliniana|Tsuga|Pinaceae|Carolina hemlock||conifer|6|4|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|NAM|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+tsuga-chinensis|Tsuga chinensis|Tsuga|Pinaceae|Chinese hemlock||conifer|6|5|8|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+tsuga-diversifolia|Tsuga diversifolia|Tsuga|Pinaceae|Northern Japanese hemlock||conifer|6|5|7|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+tsuga-heterophylla|Tsuga heterophylla|Tsuga|Pinaceae|Western hemlock|Pruche de l'Ouest|conifer|7|6|8|Cfb,Cfc|NAM|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+tsuga-mertensiana|Tsuga mertensiana|Tsuga|Pinaceae|Mountain hemlock||conifer|7|5|7|Cfb,Cfc,Dsc,Dsd,Dwc,Dwd,Dfc,Dfd|NAM|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+tsuga-sieboldii|Tsuga sieboldii|Tsuga|Pinaceae|Southern Japanese hemlock||conifer|6|5|8|Cfb,Cfc,Dsa,Dsb,Dsc,Dsd,Dwa,Dwb,Dwc,Dwd,Dfa,Dfb,Dfc,Dfd|EAS|-|M|PS|S|0|3|-|-|evergreen,shade-tree,shade-loving|-|-|H
+ulmus-alata|Ulmus alata|Ulmus|Ulmaceae|Winged elm||tree|5|6|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-americana|Ulmus americana|Ulmus|Ulmaceae|American elm|Orme d'Amérique|tree|6|2|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|ulmus-americana|H
+ulmus-crassifolia|Ulmus crassifolia|Ulmus|Ulmaceae|Cedar elm||tree|6|6|9|BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|NAM|-|D|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|ulmus-crassifolia|H
+ulmus-davidiana|Ulmus davidiana|Ulmus|Ulmaceae|David's elm||tree|6|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-glabra|Ulmus glabra|Ulmus|Ulmaceae|Wych elm|Orme de montagne|tree|6|4|6|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|ulmus-glabra|H
+ulmus-japonica|Ulmus japonica|Ulmus|Ulmaceae|Japanese elm|Orme du Japon|tree|6|4|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-laevis|Ulmus laevis|Ulmus|Ulmaceae|European white elm|Orme lisse|tree|6|4|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-minor|Ulmus minor|Ulmus|Ulmaceae|Field elm|Orme champêtre|tree|6|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR,MED,WAS|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|M
+ulmus-parvifolia|Ulmus parvifolia|Ulmus|Ulmaceae|Chinese elm|Orme de Chine|tree|6|4|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|EAS|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-procera|Ulmus procera|Ulmus|Ulmaceae|English elm|Orme anglais|tree|6|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EUR|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|M
+ulmus-pumila|Ulmus pumila|Ulmus|Ulmaceae|Siberian elm|Orme de Sibérie|tree|6|3|9|BWh,BWk,BSh,BSk,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|NAM,SAN,AUS|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-rubra|Ulmus rubra|Ulmus|Ulmaceae|Slippery elm|Orme rouge|tree|6|3|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+ulmus-thomasii|Ulmus thomasii|Ulmus|Ulmaceae|Rock elm|Orme liégeux|tree|6|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|F|F|1|2|sp|brown|deciduous,shade-tree,tolerates-pollution|-|-|H
+vachellia-erioloba|Vachellia erioloba|Vachellia|Fabaceae|Camel thorn||tree|6|9|11|BWh,BWk,BSh,BSk|AFS|-|D|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree|-|-|M
+vachellia-karroo|Vachellia karroo|Vachellia|Fabaceae|Sweet thorn||tree|5|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|AFS|-|D|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree|-|-|M
+vachellia-nilotica|Vachellia nilotica|Vachellia|Fabaceae|Gum arabic tree|Acacia du Nil|tree|5|9|12|Af,Am,Aw,BWh,BWk,BSh,BSk|AFN,AFE,SAS|AUS,CAM|D|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree|-|-|H
+vachellia-sieberiana|Vachellia sieberiana|Vachellia|Fabaceae|Paperbark thorn||tree|5|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFS,AFE|-|D|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree|-|-|M
+vachellia-tortilis|Vachellia tortilis|Vachellia|Fabaceae|Umbrella thorn|Acacia parasol|tree|5|9|12|Af,Am,Aw,BWh,BWk,BSh,BSk|AFN,AFE,AFS,WAS|-|D|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree,umbrella|-|acacia-tortilis|H
+vachellia-xanthophloea|Vachellia xanthophloea|Vachellia|Fabaceae|Fever tree|Arbre à fièvre|tree|6|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AFE,AFS|-|W|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree,bark-yellow|-|acacia-xanthophloea|H
+veitchia-joannis|Veitchia joannis|Veitchia|Arecaceae|Joannis palm||palm|6|10|12|Af,Am,Aw|PAC|-|M|F|F|1|2|-|-|evergreen,palm|-|-|M
+veitchia-merrillii|Veitchia merrillii|Veitchia|Arecaceae|Christmas palm|Palmier de Noël|palm|5|10|12|Af,Am,Aw|SEA|-|M|F|F|1|2|-|-|evergreen,palm|-|-|M
+washingtonia-filifera|Washingtonia filifera|Washingtonia|Arecaceae|California fan palm|Washingtonia filifère|palm|6|8|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|NAM|AUS,AFS|D|F|F|1|2|su|white|evergreen,palm,drought-tolerant|-|-|H
+washingtonia-robusta|Washingtonia robusta|Washingtonia|Arecaceae|Mexican fan palm|Washingtonia robuste|palm|6|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa|CAM|-|D|F|F|1|2|su|white|evergreen,palm,drought-tolerant|-|washingtonia-robusta|H
+wodyetia-bifurcata|Wodyetia bifurcata|Wodyetia|Arecaceae|Foxtail palm|Palmier queue de renard|palm|6|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|AUS|-|M|F|F|1|2|-|-|evergreen,palm|-|-|M
+wollemia-nobilis|Wollemia nobilis|Wollemia|Araucariaceae|Wollemi pine|Pin de Wollemi|conifer|6|8|10|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc|AUS|-|M|PS|M|0|1|-|-|evergreen,living-fossil,ornamental|-|-|M
+zamia-furfuracea|Zamia furfuracea|Zamia|Zamiaceae|Cardboard palm||palm|2|9|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|CAM|-|M|PS|S|1|1|-|-|evergreen,cycad,toxic|-|-|M
+zamia-integrifolia|Zamia integrifolia|Zamia|Zamiaceae|Coontie||palm|2|8|11|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|NAM,CAM|-|M|PS|S|1|1|-|-|evergreen,cycad,toxic|-|-|M
+zanthoxylum-americanum|Zanthoxylum americanum|Zanthoxylum|Rutaceae|Prickly ash||shrub|4|3|7|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|NAM|-|M|FP|M|2|2|sp|green|thorny,aromatic,spice|-|-|M
+zanthoxylum-clava-herculis|Zanthoxylum clava-herculis|Zanthoxylum|Rutaceae|Hercules' club||tree|5|6|9|Cwa,Cwb,Cwc,Cfa|NAM|-|M|FP|M|2|2|sp|green|thorny,aromatic,spice|-|-|M
+zanthoxylum-piperitum|Zanthoxylum piperitum|Zanthoxylum|Rutaceae|Japanese pepper|Poivrier du Japon|shrub|5|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|2|2|sp|green|thorny,aromatic,spice|herb:any:hardy:plant:0|-|M
+zanthoxylum-simulans|Zanthoxylum simulans|Zanthoxylum|Rutaceae|Sichuan pepper|Poivrier du Sichuan|shrub|5|6|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|FP|M|2|2|sp|green|thorny,aromatic,spice|herb:any:hardy:plant:0|-|M
+zelkova-carpinifolia|Zelkova carpinifolia|Zelkova|Ulmaceae|Caucasian elm|Zelkova du Caucase|tree|6|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|WAS|-|M|F|M|1|1|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+zelkova-serrata|Zelkova serrata|Zelkova|Ulmaceae|Japanese zelkova|Zelkova du Japon|tree|6|5|9|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|1|sp|green|deciduous,shade-tree,autumn-colour|-|zelkova-serrata|H
+zelkova-sinica|Zelkova sinica|Zelkova|Ulmaceae|Chinese zelkova|Zelkova de Chine|tree|6|5|8|Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Cfb,Cfc,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|M|F|M|1|1|sp|green|deciduous,shade-tree,autumn-colour|-|-|H
+ziziphus-jujuba|Ziziphus jujuba|Ziziphus|Rhamnaceae|Jujube|Jujubier|tree|4|6|10|BWh,BWk,BSh,BSk,Csa,Csb,Csc,Cwa,Cwb,Cwc,Cfa,Dsa,Dsb,Dwa,Dwb,Dfa,Dfb|EAS|-|D|F|M|2|2|sp|green|thorny,drought-tolerant,fruit,deciduous|fruit:warm:half:plant:0|-|M
+ziziphus-mauritiana|Ziziphus mauritiana|Ziziphus|Rhamnaceae|Indian jujube||tree|4|10|12|Af,Am,Aw,Cwa,Cwb,Cwc,Cfa|SAS|-|D|F|M|2|2|sp|green|thorny,drought-tolerant,fruit|fruit:warm:tender:plant:0|-|M
+ziziphus-mucronata|Ziziphus mucronata|Ziziphus|Rhamnaceae|Buffalo thorn||tree|4|9|11|Af,Am,Aw,BWh,BWk,BSh,BSk,Cwa,Cwb,Cwc,Cfa|AFS,AFE|-|D|F|M|2|2|sp|green|thorny,drought-tolerant,fruit,deciduous|-|-|M
+ziziphus-spina-christi|Ziziphus spina-christi|Ziziphus|Rhamnaceae|Christ's thorn|Épine du Christ|tree|4|9|11|BWh,BWk,BSh,BSk,Csa,Csb,Csc|MED,WAS,AFN|-|D|F|M|2|2|sp|green|thorny,drought-tolerant,fruit,evergreen|-|-|M
