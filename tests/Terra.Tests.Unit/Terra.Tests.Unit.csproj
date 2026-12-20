@@ -22,6 +22,10 @@
     <ProjectReference Include="../../src/Terra.*/Terra.*.csproj" Exclude="../../src/Terra.Cli/*.csproj;../../src/Terra.Gh/*.csproj;../../src/Terra.Plugin/*.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- the terra command-line tool is called in-process (its internals are visible to this project) -->
+    <ProjectReference Include="../../src/Terra.Cli/Terra.Cli.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- reference data of the Sun module (pvlib fixtures, timezone and solstice tables) -->
     <None Include="Sun/Data/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
