@@ -122,7 +122,7 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 
 ### The Earth anchor point
 
-The sun, the site report, gardens, trees and pictures all need to know where on Earth your model is, and where north is. Rhino keeps that in the **Earth anchor point** of the file (*Document Properties > Units > Earth anchor point*, or Rhino's own command `EarthAnchorPoint`). A terrain built by Terrain Builder sets it for you (step CO-14 checks this). If your file did not come from Terrain Builder, set the latitude and longitude of your site there. Without it the sun commands ask you to type a place instead, and say so.
+The sun, the site report, gardens, trees and pictures all need to know where on Earth your model is, and where north is. Rhino keeps that in the **Earth anchor point** of the file (Rhino's own command `EarthAnchorPoint` opens it; the same data is on a page of *Document Properties*). A terrain built by Terrain Builder sets it for you (step CO-14 checks this). If your file did not come from Terrain Builder, set the latitude and longitude of your site there. Without it the sun commands ask you to type a place instead, and say so.
 
 ### A few examples of the same job in different places
 
@@ -177,12 +177,12 @@ If your code is not here, the manual (`TerrainHelp`, then *Troubleshooting*) and
 - **Next to your Rhino file.** When the file is saved, the build writes its exports, reports and provenance files in a folder named after it, ending in `_terrain`. Data you download goes in `terrain-data`, then a folder per place, then a folder per provider, inside that folder; each file has a `.provenance.json` beside it that says the provider, the credit, the licence and a checksum. Pictures go in `TerrainBuilder-render`, sun diagrams and series in `TerrainBuilder-sun`, both next to the Rhino file.
 - **Unsaved file.** Save the file first. If it is not saved, Terrain Builder uses your computer's temporary folder, which is cleared from time to time.
 - **Saved copies of online answers** (site report): a folder `TerrainBuilder/envcache` in your user profile (the full path is shown by `TerrainEnvCache`). `TerrainEnvCache` shows it, opens it or deletes it.
-- **The log.** `TerrainSettings`, then *Log*, opens the folder. The log can contain folder names. Read it before you send it, and cut out what you do not want to share.
+- **The log.** `TerrainSettings`, the button *Presets, log, text size and language...*, then *Log*, opens the folder. The log can contain folder names. Read it before you send it, and cut out what you do not want to share.
 - **Start-up report.** If Rhino could not load the plug-in, `TerrainDiagnose` writes `startup-report.txt` and its last line says where.
 
 ## 9. What is online and what is not
 
-**Everything that can use the internet is off until you switch it on, and there is no telemetry.** Shared job and preset files cannot switch any of it on. The complete list is generated from the plug-in's own provider lists, so it cannot drift from the code: it is printed by `TerrainAbout` and written at the end of the troubleshooting chapter of the manual (`TerrainHelp`). In short, the plug-in can reach:
+**Everything that can use the internet is off until you switch it on, and there is no telemetry.** Shared job and preset files cannot switch any of it on. The complete list is generated from the plug-in's own provider lists, so it cannot drift from the code: `TerrainAbout` prints a summary of it (the counts and the hosts of the place search, IGN, the site report and the language model), and the full list of the provider hosts is written at the end of the troubleshooting chapter of the manual (`TerrainHelp`). In short, the plug-in can reach:
 
 | What | The switch | What is sent |
 |---|---|---|
@@ -200,7 +200,7 @@ Everything else, including all of part 5, is meant to work offline. Online answe
 1. There are hundreds of settings. You do not need them to start: the wizard's quick screen has the three choices that matter.
 2. The **Level** list (Beginner, Standard, Expert) and the **search box** (Alt+F) in the wizard find any setting in English or French, with or without accents.
 3. **Reset to recommended**, on step 3 of the wizard, puts changed settings back.
-4. `TerrainSettings` opens the settings list, with presets, defaults, the log and the text size. `TerrainSet` changes one by its name (for example `Surface.MaxError`). `TerrainStylePreset` saves and loads a style.
+4. `TerrainSettings` opens the list of every setting with a search box; its button *Presets, log, text size and language...* leads to the presets, the defaults, the log, the text size and the language (typed with a dash, `-TerrainSettings`, it shows those options directly, for scripts). `TerrainSet` changes one by its name (for example `Surface.MaxError`). `TerrainStylePreset` saves and loads a style.
 5. A setting's technical name is in its tooltip: hold the mouse over it.
 
 ## 11. When something does not work
@@ -208,7 +208,7 @@ Everything else, including all of part 5, is meant to work offline. Online answe
 - **`TerrainAbout` is an unknown command.** The plug-in did not load. Part 4.5, then CO-20 to CO-23. Check in `_PackageManager` that it is installed and enabled for Rhino 8.
 - **The panel is missing.** Type `TerrainPanel`.
 - **Rhino says "ID already in use".** Rhino already holds the plug-in from another copy. Close Rhino, delete the older unzipped folders, reopen Rhino and install once (step CO-1).
-- **A window is cut off or too small.** This is a bug. Use `TerrainSettings` and set *TextSize* to 100 %, then report with a screenshot and your screen size (step CO-26).
+- **A window is cut off or too small.** This is a bug. Use `TerrainSettings`, its button *Presets, log, text size and language...*, then *TextSize*, and set it to 100 %, then report with a screenshot and your screen size (step CO-26).
 - **The *Build* button is grey.** A reason is written under it. The usual ones: no data yet, no area chosen, or the estimate is too large.
 - **Rhino shows "not responding".** The plug-in is meant to do slow work in the background. Report it, with what you were doing and for how long.
 - **A message with a code.** Look it up in part 7.
@@ -225,7 +225,7 @@ Please send, in one e-mail or one note:
 2. **What you expected, and what happened.** A screenshot helps.
 3. **The text of `TerrainAbout`**: version, Rhino version, runtime.
 4. **The message code and its text**, copied from Rhino's command history.
-5. **The log**, from `TerrainSettings` then *Log* (look through it first, see part 8).
+5. **The log**, from `TerrainSettings`, its button *Presets, log, text size and language...*, then *Log* (look through it first, see part 8).
 6. If the plug-in did not load: **the report of `TerrainDiagnose`** (or `startup-report.txt`) and what Event Viewer says (CO-20 to CO-22).
 7. If you can share it: the `.terrajob` file of the model. Never send a model or data you are not allowed to share.
 

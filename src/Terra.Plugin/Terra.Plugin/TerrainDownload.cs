@@ -162,13 +162,14 @@ public sealed class TerrainDownload : TerraCommand
 							if (dlText != text)
 							{
 								text = dlText;
-								((TextWriter)(object)RhinoApp.CommandLineOut).Write("\r" + text + "   ");
+								RhinoApp.SetCommandPrompt(text); // the live prompt line (QC-4 m-7)
 							}
 						}
 					}
 					finally
 					{
 						RhinoApp.EscapeKeyPressed -= OnEsc;
+						RhinoApp.SetCommandPrompt("");
 					}
 					if (task2.IsFaulted)
 					{
@@ -298,13 +299,14 @@ public sealed class TerrainDownload : TerraCommand
 						if (text != text3)
 						{
 							text3 = text;
-							((TextWriter)(object)RhinoApp.CommandLineOut).Write("\r" + text3 + "   ");
+							RhinoApp.SetCommandPrompt(text3); // the live prompt line (QC-4 m-7)
 						}
 					}
 				}
 				finally
 				{
 					RhinoApp.EscapeKeyPressed -= OnEsc;
+						RhinoApp.SetCommandPrompt("");
 				}
 				if (task.IsCanceled)
 				{

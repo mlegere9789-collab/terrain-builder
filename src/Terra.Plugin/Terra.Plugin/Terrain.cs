@@ -148,7 +148,6 @@ public sealed class Terrain : TerraCommand
 		}
 		if (!Ui.Scripted && !((PlugIn)TerraPlugin.Instance).Settings.GetBool("tutorialOffered", false))
 		{
-			((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
 			GetOption val = new GetOption();
 			((GetBaseClass)val).SetCommandPrompt(Loc.T("tutorial.offer"));
 			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Tutorial"), CmdOpt.List((IEnumerable<string>)new string[2]
@@ -157,10 +156,22 @@ public sealed class Terrain : TerraCommand
 				Loc.T("tutorial.run")
 			}), 0);
 			((GetBaseClass)val).AcceptNothing(true);
-			if ((int)val.Get() == 3 && ((GetBaseClass)val).Option().CurrentListOptionIndex == 1)
+			GetResult offerResult = val.Get();
+			// Esc ends the command without opening the wizard, and the offer stays for next time; Enter or "later" goes on to the wizard (QC-4 m-6)
+			FirstRun.OfferAnswer answer = ((int)offerResult == 1) ? FirstRun.OfferAnswer.Cancelled : (((int)offerResult == 3 && ((GetBaseClass)val).Option().CurrentListOptionIndex == 1) ? FirstRun.OfferAnswer.RunTutorial : FirstRun.OfferAnswer.Later);
+			FirstRun.OfferOutcome offerOutcome = FirstRun.AfterOffer(answer);
+			if (offerOutcome.MarkOffered)
+			{
+				((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
+			}
+			if (offerOutcome.StartTutorial)
 			{
 				ScriptLauncher.Defer("_TerrainTutorial");
 				return (Result)0;
+			}
+			if (!offerOutcome.OpenWizard)
+			{
+				return (Result)1;
 			}
 		}
 		Job job = TerraPlugin.Instance.LoadDefaults();

@@ -21,7 +21,8 @@ public static class NativeStage
 			Pump = RhinoApp.Wait,
 			OnProgress = delegate(WorkProgress p)
 			{
-				((TextWriter)(object)RhinoApp.CommandLineOut).Write("\r" + WorkText.ProgressLine(what2, p) + "   ");
+				// the live line of the command prompt, not a carriage return in the history (QC-4 m-7)
+				RhinoApp.SetCommandPrompt(WorkText.ProgressLine(what2, p));
 			},
 			OnWarn = delegate(double s)
 			{
@@ -38,6 +39,7 @@ public static class NativeStage
 		finally
 		{
 			RhinoApp.EscapeKeyPressed -= OnEsc;
+			RhinoApp.SetCommandPrompt("");
 		}
 		RhinoApp.WriteLine();
 		if (workOutcome.Status == WorkStatus.Cancelled)

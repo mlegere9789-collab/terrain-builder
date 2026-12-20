@@ -265,7 +265,7 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainLock` et `TerrainUnlock` | Grouper et verrouiller le résultat |
 | `TerrainExport` | Exporter avec revérification |
 | `TerrainSet` | Changer un réglage par son nom |
-| `TerrainSettings` | Préréglages, valeurs par défaut, journal, taille du texte |
+| `TerrainSettings` | Liste de tous les réglages avec une zone de recherche ; préréglages, valeurs par défaut, journal, taille du texte, langue (`-TerrainSettings` affiche directement ces options) |
 | `TerrainTutorial` | Construction guidée de l'exemple E-1027 |
 | `TerrainHelp` | Ce manuel |
 | `TerrainReleaseNotes` | Ce qui a changé dans cette version |
@@ -366,7 +366,7 @@ Chaque application est une étape de la liste d'annulation de Rhino. De plus, l'
 
 Sans Rhino : `terra materials list [--lang fr] [--category Roof] [--search brique]`, `terra materials bake brick-red dossier --size 1024 [--tint #2E5E9E]` (écrit les images de couleur, de normales, de rugosité et de hauteur et une description glTF), `terra materials ask "mets le mur en brique rouge" --lang fr` (montre comment une demande est comprise), `terra materials skies` et `terra materials sky golden-hour ciel.hdr --width 2048 --preview ciel.png`.
 
-Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fenêtre, Demander, Annuler, Ciel, Échelle, Rotation, Teinte, Brillance, Relief, Qualité, Varier, Auto, Séparer, Graine, Exporter. Les mêmes réglages sont dans l'assistant et dans TerrainSettings sous Couleurs et ombrage, Matériaux et ciel, et se changent avec `TerrainSet` (par exemple `Materials.PatternScale 1.5`).
+Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fenêtre, Demander, Annuler, Ciel, Échelle, Rotation, Teinte, Brillance, Relief, Qualité, Varier, Auto, Séparer, Graine, Exporter. Les mêmes réglages sont dans l'assistant et dans la liste de `TerrainSettings` sous Couleurs et ombrage, Matériaux et ciel, et se changent avec `TerrainSet` (par exemple `Materials.PatternScale=1.5`, ou `Materials.PatternScale` seul puis la valeur quand on vous la demande).
 
 ### Exemples aux quatre coins du monde {#materials-examples}
 
@@ -542,7 +542,7 @@ Terrain Builder sait où se trouve le soleil pour n'importe quel lieu de la Terr
 
 1. **Lieu et heure.** Par défaut, le lieu et la direction du nord viennent du fichier Rhino : le point d'ancrage terrestre (Propriétés du document, Unités, Point d'ancrage terrestre) ou, pour un modèle construit par Terrain Builder, la position et la rotation qu'il a inscrites dans le fichier. Choisissez *Manuel* pour saisir une latitude et une longitude (par exemple Berne 46,95 ; 7,45 ; Valparaiso -33,05 ; -71,60 ; Nairobi -1,29 ; 36,82). Le fuseau horaire est celui du lieu connu le plus proche ; ouvrez la liste pour en nommer un autre, par exemple `Africa/Nairobi` ou `Asia/Tokyo`, ou saisissez un décalage comme `UTC+05:30`. L'heure d'été et son historique viennent de la base, si bien qu'une date passée ou en 2040 reçoit la bonne horloge. Choisissez la date et faites glisser le curseur d'heure ; la ligne sous les commandes indique d'un coup l'azimut et la hauteur du soleil, le lever, le midi solaire, le coucher et la durée du jour. Une heure qui n'existe pas parce que l'horloge avance d'un coup est ramenée à l'heure après le saut, et la commande le dit.
 2. **Que faire.** *Placer le soleil* déplace le soleil du fichier Rhino à ce moment (les vues ombrées et les rendus montrent alors sa lumière) et affiche la position, les heures de crépuscule et d'heure dorée ; l'ancien soleil est mémorisé une fois, et *Rétablir* le remet. *Diagramme solaire* trace les trajectoires du soleil sur l'année (le 21 de chaque mois, les solstices et équinoxes, et les lignes d'heure d'horloge constante) sur le calque `Terrain::Sun::Path`, à plat au sol comme une carte ou en dôme autour du modèle, et écrit le même diagramme en image SVG. *Ombres* trace le contour des ombres de tout ce qui est visible à ce moment sur le sol (sur le terrain quand le fichier contient un terrain Terrain Builder, sinon sur un plan au point le plus bas), en courbes sur `Terrain::Sun::Shadow` plus une plaque ombrée, et indique quelle part du sol est à l'ombre ; les objets sélectionnés au préalable reçoivent aussi une copie, juste au-dessus de l'original, dont les faces sont colorées selon la lumière, l'ombre et l'orientation par rapport au soleil. *Ensoleillement* mesure combien d'heures de soleil direct reçoit chaque partie des objets sélectionnés sur un jour ou une période et les colore avec une légende. *Série d'images* réalise une série de rendus en lumière naturelle.
-3. **Détails.** Les quelques réglages de l'action choisie. Chacun est aussi un réglage nommé `Sun.…` (trouvez-les en tapant *soleil*, *ombre*, *fuseau horaire* ou *latitude* dans la recherche de `TerrainSettings`).
+3. **Détails.** Les quelques réglages de l'action choisie. Chacun est aussi un réglage nommé `Sun.…` (trouvez-les en tapant *soleil*, *ombre*, *fuseau horaire* ou *latitude* dans la zone de recherche de la liste que `TerrainSettings` ouvre).
 
 **Ensoleillement.** Sélectionnez les murs, toits ou bâtiments entiers à mesurer (ou ne sélectionnez rien pour mesurer tous les objets visibles qui ne sont pas du terrain). *Façades* mesure les faces presque verticales, *Faces vers le haut* les toits et le sol, *Toutes les faces* chaque face. Le soleil compte au-dessus de la hauteur choisie (0 degré par défaut) et dans la plage horaire quotidienne (par exemple 9 à 17 pour les heures de bureau). Donnez un premier et un dernier jour pour une saison ou une année entière ; *un jour sur n* échange du temps contre de la précision. Les points de mesure et les pas de temps sont choisis d'après la taille du modèle pour qu'une étude se termine en quelques minutes ; si la demande tirait plus de 120 millions de rayons, le pas est agrandi et un message le dit. Échap annule ; rien n'est ajouté au document avant la fin du calcul. Le résultat est une carte de couleurs sur les faces, une légende, la part de la surface pour chaque classe d'heures sur la ligne de commande, et un tableau des heures de chaque jour à côté du fichier Rhino (dossier `TerrainBuilder-sun`).
 
@@ -599,7 +599,7 @@ Le climat est un préréglage de la classe sauf si vous donnez des chiffres mesu
 
 ## Accessibilité {#accessibility}
 
-L'assistant se pilote au clavier : Tab et Maj+Tab passent d'un contrôle à l'autre, Alt+0 ouvre l'écran rapide, Alt+1 à Alt+3 les étapes, Alt+F la recherche de réglages, Échap ferme, F1 ouvre l'aide. La taille du texte se règle avec `TerrainSettings` (75 % à 200 %). Les couleurs respectent les rapports de contraste WCAG et aucune information n'est portée par la seule couleur.
+L'assistant se pilote au clavier : Tab et Maj+Tab passent d'un contrôle à l'autre, Alt+0 ouvre l'écran rapide, Alt+1 à Alt+3 les étapes, Alt+F la recherche de réglages, Échap ferme, F1 ouvre l'aide. La taille du texte se règle avec `TerrainSettings`, son bouton *Préréglages, journal, taille du texte et langue...* et *TextSize* (75 % à 200 %). Les couleurs respectent les rapports de contraste WCAG et aucune information n'est portée par la seule couleur.
 
 ## Dépannage {#troubleshooting}
 
@@ -638,7 +638,7 @@ Chaque message a un code (une lettre et un nombre). **E** arrête la constructio
 
 **Le plug-in n'apparaît pas ou ne se charge pas.** Redémarrez Rhino une fois après l'installation. Lancez `TerrainAbout` : il affiche la version et le Rhino trouvé. Si la commande est inconnue, ouvrez `_PackageManager`, cherchez *terrain-builder* et vérifiez qu'il est installé et activé pour Rhino 8 ; Rhino 7 et les versions plus anciennes ne peuvent pas le charger. Si la commande existe mais que le panneau n'apparaît pas, lancez `TerrainPanel`.
 
-**Comment signaler un problème.** Envoyez : la ligne affichée par `TerrainAbout` (version, Rhino, environnement d'exécution), le code du message et son texte (sélectionnez-le dans l'historique de commandes et copiez-le), les étapes suivies, le fichier journal (`TerrainSettings`, puis *Journal* ouvre son dossier) et, si vous pouvez le partager, le `.terrajob` du modèle. N'envoyez jamais un modèle que vous n'avez pas le droit de partager.
+**Comment signaler un problème.** Envoyez : la ligne affichée par `TerrainAbout` (version, Rhino, environnement d'exécution), le code du message et son texte (sélectionnez-le dans l'historique de commandes et copiez-le), les étapes suivies, le fichier journal (`TerrainSettings`, son bouton *Préréglages, journal, taille du texte et langue...*, puis *Journal* ouvre son dossier) et, si vous pouvez le partager, le `.terrajob` du modèle. N'envoyez jamais un modèle que vous n'avez pas le droit de partager.
 
 ### Plus de détails sur des problèmes précis {#troubleshooting-more}
 
@@ -649,7 +649,7 @@ Chaque message a un code (une lettre et un nombre). **E** arrête la constructio
 - **E140** trop de faces : utilisez un mode adaptatif, augmentez e, réduisez la zone ou relevez le budget.
 - **Vérification échouée (E402)** : rien n'est marqué vérifié ; ouvrez le rapport pour voir les nœuds en cause.
 
-Le journal se trouve dans le dossier ouvert par `TerrainSettings` puis `Log`. Il n'y a pas de télémétrie. Tout ce qui peut utiliser internet est désactivé tant que vous ne l'activez pas, et la liste complète est générée à partir des listes de fournisseurs :
+Le journal se trouve dans le dossier ouvert par `TerrainSettings`, son bouton *Préréglages, journal, taille du texte et langue...*, puis `Log`. Il n'y a pas de télémétrie. Tout ce qui peut utiliser internet est désactivé tant que vous ne l'activez pas, et la liste complète est générée à partir des listes de fournisseurs :
 
 {{network-statement}}
 

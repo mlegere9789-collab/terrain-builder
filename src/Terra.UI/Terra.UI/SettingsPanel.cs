@@ -219,6 +219,8 @@ public sealed class SettingsPanel : Panel
 		//IL_0144: Expected O, but got Unknown
 		string text = (((TextControl)_filter).Text ?? "").Trim();
 		string text2 = null;
+		// the same ranked search as the wizard's search box: English and French words, accents ignored, keywords and tips (QC-4 M-1)
+		ISet<string> found = SettingsCommandModel.MatchingPaths(text, Loc.French);
 		TableLayout val = new TableLayout
 		{
 			Padding = new Padding(4),
@@ -226,7 +228,7 @@ public sealed class SettingsPanel : Panel
 		};
 		foreach (var (jobOption, c, val2) in _rows)
 		{
-			if (text.Length <= 0 || jobOption.Path.Contains(text, StringComparison.OrdinalIgnoreCase) || ((TextControl)val2).Text.Contains(text, StringComparison.OrdinalIgnoreCase))
+			if (text.Length <= 0 || found.Contains(jobOption.Path) || ((TextControl)val2).Text.Contains(text, StringComparison.OrdinalIgnoreCase))
 			{
 				if (jobOption.Group != text2)
 				{

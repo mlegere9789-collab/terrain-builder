@@ -122,7 +122,7 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 
 ### Le point d'ancrage terrestre
 
-Le soleil, le rapport de site, les jardins, les arbres et les images ont besoin de savoir où sur Terre se trouve votre modèle, et où est le nord. Rhino garde cela dans le **point d'ancrage terrestre** du fichier (*Document Properties > Units > Earth anchor point* dans un Rhino en anglais, ou la commande propre à Rhino `EarthAnchorPoint`). Un terrain construit par Terrain Builder le renseigne pour vous (l'étape CO-14 le vérifie). Si votre fichier ne vient pas de Terrain Builder, indiquez-y la latitude et la longitude de votre site. Sans lui, les commandes du soleil vous demandent de saisir un lieu, et le disent.
+Le soleil, le rapport de site, les jardins, les arbres et les images ont besoin de savoir où sur Terre se trouve votre modèle, et où est le nord. Rhino garde cela dans le **point d'ancrage terrestre** du fichier (la commande propre à Rhino `EarthAnchorPoint` l'ouvre ; les mêmes données sont sur une page des *Propriétés du document*). Un terrain construit par Terrain Builder le renseigne pour vous (l'étape CO-14 le vérifie). Si votre fichier ne vient pas de Terrain Builder, indiquez-y la latitude et la longitude de votre site. Sans lui, les commandes du soleil vous demandent de saisir un lieu, et le disent.
 
 ### Quelques exemples de la même tâche en différents lieux
 
@@ -177,12 +177,12 @@ Si votre code n'est pas ici, le manuel (`TerrainHelp`, puis *Dépannage*) et `do
 - **À côté de votre fichier Rhino.** Quand le fichier est enregistré, la construction écrit ses exports, ses rapports et ses fichiers de provenance dans un dossier qui porte son nom et se termine par `_terrain`. Les données que vous téléchargez vont dans `terrain-data`, puis un dossier par lieu, puis un dossier par fournisseur, à l'intérieur de ce dossier ; chaque fichier a à côté de lui un `.provenance.json` qui dit le fournisseur, le crédit, la licence et une somme de contrôle. Les images vont dans `TerrainBuilder-render`, les diagrammes et séries du soleil dans `TerrainBuilder-sun`, tous deux à côté du fichier Rhino.
 - **Fichier non enregistré.** Enregistrez d'abord le fichier. S'il ne l'est pas, Terrain Builder utilise le dossier temporaire de votre ordinateur, qui est vidé de temps en temps.
 - **Copies enregistrées des réponses en ligne** (rapport de site) : un dossier `TerrainBuilder/envcache` dans votre profil utilisateur (le chemin complet est montré par `TerrainEnvCache`). `TerrainEnvCache` le montre, l'ouvre ou le supprime.
-- **Le journal.** `TerrainSettings`, puis *Journal*, ouvre le dossier. Le journal peut contenir des noms de dossiers. Relisez-le avant de l'envoyer et retirez ce que vous ne voulez pas partager.
+- **Le journal.** `TerrainSettings`, le bouton *Préréglages, journal, taille du texte et langue...*, puis *Journal*, ouvre le dossier. Le journal peut contenir des noms de dossiers. Relisez-le avant de l'envoyer et retirez ce que vous ne voulez pas partager.
 - **Rapport de démarrage.** Si Rhino n'a pas pu charger le plug-in, `TerrainDiagnose` écrit `startup-report.txt` et sa dernière ligne dit où.
 
 ## 9. Ce qui est en ligne et ce qui ne l'est pas
 
-**Tout ce qui peut utiliser internet est désactivé tant que vous ne l'activez pas, et il n'y a aucune télémétrie.** Les fichiers de projet et de préréglage partagés ne peuvent rien activer. La liste complète est générée à partir des listes de fournisseurs du plug-in, donc elle ne peut pas s'écarter du code : elle est affichée par `TerrainAbout` et écrite à la fin du chapitre de dépannage du manuel (`TerrainHelp`). En bref, le plug-in peut joindre :
+**Tout ce qui peut utiliser internet est désactivé tant que vous ne l'activez pas, et il n'y a aucune télémétrie.** Les fichiers de projet et de préréglage partagés ne peuvent rien activer. La liste complète est générée à partir des listes de fournisseurs du plug-in, donc elle ne peut pas s'écarter du code : `TerrainAbout` en affiche un résumé (les nombres et les hôtes de la recherche de lieu, d'IGN, du rapport de site et du modèle de langage), et la liste complète des hôtes des fournisseurs est écrite à la fin du chapitre de dépannage du manuel (`TerrainHelp`). En bref, le plug-in peut joindre :
 
 | Quoi | Le réglage | Ce qui est envoyé |
 |---|---|---|
@@ -200,7 +200,7 @@ Tout le reste, y compris toute la partie 5, est censé fonctionner hors ligne. L
 1. Il y a des centaines de réglages. Vous n'en avez pas besoin pour commencer : l'écran rapide de l'assistant a les trois choix qui comptent.
 2. La liste **Niveau** (Débutant, Standard, Expert) et la **zone de recherche** (Alt+F) de l'assistant trouvent n'importe quel réglage en français ou en anglais, avec ou sans accents.
 3. **Remettre les valeurs recommandées**, à l'étape 3 de l'assistant, remet les réglages modifiés.
-4. `TerrainSettings` ouvre la liste des réglages, avec les préréglages, les valeurs par défaut, le journal et la taille du texte. `TerrainSet` en change un par son nom (par exemple `Surface.MaxError`). `TerrainStylePreset` enregistre et charge un style.
+4. `TerrainSettings` ouvre la liste de tous les réglages avec une zone de recherche ; son bouton *Préréglages, journal, taille du texte et langue...* mène aux préréglages, aux valeurs par défaut, au journal, à la taille du texte et à la langue (tapée avec un tiret, `-TerrainSettings`, elle affiche directement ces options, pour les scripts). `TerrainSet` en change un par son nom (par exemple `Surface.MaxError`). `TerrainStylePreset` enregistre et charge un style.
 5. Le nom technique d'un réglage est dans son info-bulle : laissez la souris dessus.
 
 ## 11. Quand quelque chose ne marche pas
@@ -208,7 +208,7 @@ Tout le reste, y compris toute la partie 5, est censé fonctionner hors ligne. L
 - **`TerrainAbout` est une commande inconnue.** Le plug-in ne s'est pas chargé. Partie 4.5, puis CO-20 à CO-23. Vérifiez dans `_PackageManager` qu'il est installé et activé pour Rhino 8.
 - **Le panneau manque.** Tapez `TerrainPanel`.
 - **Rhino dit « ID already in use ».** Rhino possède déjà le plug-in depuis une autre copie. Fermez Rhino, supprimez les anciens dossiers décompressés, rouvrez Rhino et installez une seule fois (étape CO-1).
-- **Une fenêtre est coupée ou trop petite.** C'est un défaut. Avec `TerrainSettings`, réglez *TextSize* à 100 %, puis signalez-le avec une capture d'écran et la taille de votre écran (étape CO-26).
+- **Une fenêtre est coupée ou trop petite.** C'est un défaut. Avec `TerrainSettings`, son bouton *Préréglages, journal, taille du texte et langue...*, puis *TextSize*, réglez-le à 100 %, puis signalez-le avec une capture d'écran et la taille de votre écran (étape CO-26).
 - **Le bouton *Construire* est grisé.** Une raison est écrite en dessous. Les plus courantes : pas encore de données, aucune zone choisie, ou estimation trop grande.
 - **Rhino affiche « ne répond pas ».** Le plug-in est censé faire le travail lent en arrière-plan. Signalez-le, avec ce que vous faisiez et pendant combien de temps.
 - **Un message avec un code.** Cherchez-le dans la partie 7.
@@ -225,7 +225,7 @@ Envoyez, dans un seul courriel ou une seule note :
 2. **Ce que vous attendiez, et ce qui s'est passé.** Une capture d'écran aide.
 3. **Le texte de `TerrainAbout`** : version, version de Rhino, environnement d'exécution.
 4. **Le code du message et son texte**, copiés depuis l'historique de commandes de Rhino.
-5. **Le journal**, depuis `TerrainSettings` puis *Journal* (relisez-le d'abord, voir la partie 8).
+5. **Le journal**, depuis `TerrainSettings`, son bouton *Préréglages, journal, taille du texte et langue...*, puis *Journal* (relisez-le d'abord, voir la partie 8).
 6. Si le plug-in ne s'est pas chargé : **le rapport de `TerrainDiagnose`** (ou `startup-report.txt`) et ce que dit l'Observateur d'événements (CO-20 à CO-22).
 7. Si vous pouvez le partager : le fichier `.terrajob` du modèle. N'envoyez jamais un modèle ou des données que vous n'avez pas le droit de partager.
 

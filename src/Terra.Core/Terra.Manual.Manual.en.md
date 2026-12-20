@@ -265,7 +265,7 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainLock` and `TerrainUnlock` | Group and lock the result |
 | `TerrainExport` | Export with re-verification |
 | `TerrainSet` | Change any setting by name |
-| `TerrainSettings` | Presets, defaults, log, text size |
+| `TerrainSettings` | List of every setting with a search box; presets, defaults, log, text size, language (`-TerrainSettings` shows these options directly) |
 | `TerrainTutorial` | Guided build of the E-1027 example |
 | `TerrainHelp` | This manual |
 | `TerrainReleaseNotes` | What changed in this version |
@@ -366,7 +366,7 @@ Every application is one step in Rhino's Undo list. In addition, the option **Un
 
 Without Rhino, `terra materials list [--lang fr] [--category Roof] [--search brick]`, `terra materials bake brick-red folder --size 1024 [--tint #2E5E9E]` (writes the colour, normal, roughness and height images and a glTF description), `terra materials ask "make the wall red brick"` (shows how a request is understood), `terra materials skies` and `terra materials sky golden-hour sky.hdr --width 2048 --preview sky.png`.
 
-`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in TerrainSettings under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale 1.5`).
+`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in the list of `TerrainSettings` under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale=1.5`, or `Materials.PatternScale` alone and then the value when asked).
 
 ### Examples from around the world {#materials-examples}
 
@@ -542,7 +542,7 @@ Terrain Builder knows where the sun is for any place on Earth and any date from 
 
 1. **Place and time.** By default the place and the direction of north come from the Rhino file: the Earth anchor point (Document Properties, Units, Earth anchor point) or, for a model built by Terrain Builder, the position and rotation it stamped into the file. Choose *Manual* to type a latitude and longitude (for example Bern 46.95, 7.45; Valparaiso -33.05, -71.60; Nairobi -1.29, 36.82). The time zone is chosen from the nearest known place; open the list to name another one, for example `Africa/Nairobi` or `Asia/Tokyo`, or type an offset such as `UTC+05:30`. Summer time and its history come from the database, so a date in the past or in 2040 gets the right clock. Pick the date and drag the time slider; the line under the controls shows the azimuth and height of the sun, sunrise, solar noon, sunset and the length of the day at once. A clock time that does not exist because the clock jumps forward is moved to the time after the jump, and the command says so.
 2. **What to do.** *Set the sun* moves the sun of the Rhino file to that moment (so shaded and rendered views show its light) and prints the position, twilight and golden-hour times; the previous sun is remembered once, and *Restore* puts it back. *Sun path diagram* draws the paths of the sun over the year (21st of each month, the solstices and equinoxes, and the lines of constant clock hour) on layer `Terrain::Sun::Path`, flat on the ground like a map or as a dome around the model, and writes the same diagram as an SVG picture. *Shadows* draws the outline of the shadows of everything visible at that moment on the ground (on the terrain when the file has a Terrain Builder terrain, else on a plane at the lowest point), as curves on `Terrain::Sun::Shadow` plus a shaded patch, and tells how much of the ground is in shadow; objects you selected first also get a copy, a hair above the original, whose faces are coloured by light, shadow and facing away from the sun. *Sun hours* measures how many hours of direct sun every part of the selected objects receives over a day or a period and colours them with a legend. *Series of pictures* makes a series of renderings in natural light.
-3. **Details.** The few settings of the action chosen. Every one is also a setting named `Sun.…` (find them by typing *sun*, *shadow*, *time zone* or *latitude* in the settings search of `TerrainSettings`).
+3. **Details.** The few settings of the action chosen. Every one is also a setting named `Sun.…` (find them by typing *sun*, *shadow*, *time zone* or *latitude* in the search box of the list that `TerrainSettings` opens).
 
 **Sun hours.** Select the walls, roofs or whole buildings to measure (or select nothing to measure every visible object that is not terrain). *Facades* measures the near-vertical faces, *Upward faces* the roofs and ground, *All faces* every face. The sun counts above the chosen height (0 degrees by default) and inside the daily window (for example 9 to 17 for office hours). Give a first and a last day for a season or a whole year; *use every n-th day* trades time for accuracy. The measuring points and time steps are chosen from the size of the model so that a study finishes in a few minutes; if the request would shoot more than 120 million rays, the step is made coarser and a message says so. Esc cancels; nothing is added to the document until the calculation has finished. The result is a colour map on the faces, a legend, the share of the area for each class of hours on the command line, and a table of the hours of each day next to the Rhino file (folder `TerrainBuilder-sun`).
 
@@ -599,7 +599,7 @@ The climate is a preset of the class unless you give measured numbers; the table
 
 ## Accessibility {#accessibility}
 
-The wizard works from the keyboard: Tab and Shift+Tab move between controls, Alt+0 opens the quick screen, Alt+1 to Alt+3 the steps, Alt+F the settings search, Escape closes, F1 opens help. Text size can be changed with `TerrainSettings` (75 % to 200 %). Colours meet WCAG contrast ratios and no information is carried by colour alone.
+The wizard works from the keyboard: Tab and Shift+Tab move between controls, Alt+0 opens the quick screen, Alt+1 to Alt+3 the steps, Alt+F the settings search, Escape closes, F1 opens help. Text size can be changed with `TerrainSettings`, its button *Presets, log, text size and language...* and *TextSize* (75 % to 200 %). Colours meet WCAG contrast ratios and no information is carried by colour alone.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -638,7 +638,7 @@ Every message has a code (a letter and a number). **E** stops the build, **W** i
 
 **The plug-in does not appear or does not load.** Restart Rhino once after installing. Run `TerrainAbout`: it prints the version and the Rhino it found. If the command is unknown, open `_PackageManager`, search for *terrain-builder* and check that it is installed and enabled for Rhino 8; Rhino 7 and older cannot load it. If the command exists but the panel does not, run `TerrainPanel`.
 
-**How to report a problem.** Send: the line printed by `TerrainAbout` (version, Rhino, runtime), the message code and its text (select it in the command history and copy), the steps you took, the log file (`TerrainSettings`, then *Log* opens its folder) and, if you can share it, the `.terrajob` of the model. Never send a model you are not allowed to share.
+**How to report a problem.** Send: the line printed by `TerrainAbout` (version, Rhino, runtime), the message code and its text (select it in the command history and copy), the steps you took, the log file (`TerrainSettings`, its button *Presets, log, text size and language...*, then *Log* opens its folder) and, if you can share it, the `.terrajob` of the model. Never send a model you are not allowed to share.
 
 ### More details on specific problems {#troubleshooting-more}
 
@@ -649,7 +649,7 @@ Every message has a code (a letter and a number). **E** stops the build, **W** i
 - **E140** too many faces: use an adaptive mode, raise e, reduce the area or raise the budget.
 - **Verification failed (E402)**: nothing is marked verified; open the report for the offending nodes.
 
-The log is in the folder opened by `TerrainSettings` then `Log`. There is no telemetry. Everything that can use the internet is off until you switch it on, and the complete list is generated from the provider lists:
+The log is in the folder opened by `TerrainSettings`, its button *Presets, log, text size and language...*, then `Log`. There is no telemetry. Everything that can use the internet is off until you switch it on, and the complete list is generated from the provider lists:
 
 {{network-statement}}
 

@@ -390,7 +390,7 @@ public static class BuildRunner
 					{
 						text2 = lastProgress;
 						num = stopwatch.ElapsedMilliseconds;
-						((TextWriter)(object)RhinoApp.CommandLineOut).Write("\r" + text2 + "   ");
+						RhinoApp.SetCommandPrompt(text2); // the live prompt line, not a carriage return in the history (QC-4 m-7)
 					}
 				}
 				if (task.IsFaulted)
@@ -409,6 +409,7 @@ public static class BuildRunner
 			finally
 			{
 				RhinoApp.EscapeKeyPressed -= OnEsc;
+				RhinoApp.SetCommandPrompt("");
 			}
 			RhinoApp.WriteLine();
 			if (ex2 is OperationCanceledException)

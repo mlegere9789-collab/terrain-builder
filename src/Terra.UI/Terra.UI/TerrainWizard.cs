@@ -2079,41 +2079,9 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
 		if (Collect())
 		{
-			SettingsPanel settingsPanel = new SettingsPanel(_r.Job);
-			Dialog dlg = new Dialog
-			{
-				Title = Loc.T("all.settings.list"),
-				Resizable = true,
-				Padding = (Padding)(8),
-				Content = (Control)(object)settingsPanel,
-				MinimumSize = new Size(640, 420)
-			};
-			Button val = new Button
-			{
-				Text = Loc.T("close")
-			};
-			val.Click += delegate
-			{
-				((Window)dlg).Close();
-			};
-			Dialog obj = dlg;
-			TableLayout val2 = new TableLayout();
-			val2.Spacing = new Size(4, 6);
-			val2.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
-			{
-				new TableCell((Control)(object)settingsPanel, true)
-			})
-			{
-				ScaleHeight = true
-			});
-			val2.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
-			{
-				new TableCell((Control)(object)val, false)
-			}));
-			((Panel)obj).Content = (Control)(object)val2;
-			RectangleF workingArea = (((Window)this).Screen ?? Screen.PrimaryScreen).WorkingArea;
-			((Control)dlg).Size = new Size((int)Math.Min(900f, workingArea.Width - 80f), (int)Math.Min(640f, workingArea.Height - 120f));
-			dlg.ShowModal((Control)(object)this);
+			SettingsDialog settingsDialog = new SettingsDialog(_r.Job, this, withMore: false);
+			SettingsPanel settingsPanel = settingsDialog.Panel;
+			settingsDialog.ShowModal((Control)(object)this);
 			if (!settingsPanel.Apply(out var changed))
 			{
 				((TextControl)_status).Text = settingsPanel.Error;
