@@ -4809,5 +4809,10 @@
  "msg.E1155.en": "The outline of the area crosses or touches itself.",
  "msg.E1155.fixen": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight).",
  "msg.E1155.text": "Le contour de la zone se croise ou se touche lui-même.",
- "msg.E1155.fix": "Redessinez le contour pour que ses côtés ne se croisent ni ne se touchent (pas de nœud papillon, pas de huit)."
+ "msg.E1155.fix": "Redessinez le contour pour que ses côtés ne se croisent ni ne se touchent (pas de nœud papillon, pas de huit).",
+ "msg.E1156.en": "The picture needs about {0} of memory but only about {1} can be used.",
+ "msg.E1156.fixen": "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.",
+ "msg.E1156.text": "L'image demande environ {0} de mémoire mais seuls environ {1} sont utilisables.",
+ "msg.E1156.fix": "Choisissez une image plus petite : la preuve donne la largeur maximale d'une image de cette forme. Rien n'a été lancé.",
+ "render.cli.memory": "Mémoire nécessaire : environ {0}."
 }

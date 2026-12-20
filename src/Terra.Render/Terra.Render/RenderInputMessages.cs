@@ -25,4 +25,10 @@ public static class RenderInputMessages
 	{
 		return new Msg("E1154", Severity.Block, "The latitude or longitude is outside the Earth.", option + " " + value.ToString("0.######", CultureInfo.InvariantCulture), "Type the latitude between -90 and 90 and the longitude between -180 and 180 in decimal degrees (south and west are negative).");
 	}
+
+	/// <summary>The picture needs more memory than can be used (E1156); <paramref name="maxWidth"/> is the widest picture of the same shape that fits.</summary>
+	public static Msg E1156(string need, string have, int maxWidth)
+	{
+		return new Msg("E1156", Severity.Block, "The picture needs about " + need + " of memory but only about " + have + " can be used.", "--width " + maxWidth.ToString(CultureInfo.InvariantCulture), "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.");
+	}
 }

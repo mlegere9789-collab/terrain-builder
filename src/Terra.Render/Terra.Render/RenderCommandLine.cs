@@ -402,7 +402,7 @@ public static class RenderCommandLine
 		}
 		QualityPlan plan = PlanOf(a);
 		List<Msg> msgs = new List<Msg>();
-		Msg bad = RenderPipeline.CheckPlan(plan);
+		Msg bad = RenderPipeline.CheckPlan(plan) ?? RenderMemory.Check(plan, a.Hdr.Length > 0);
 		if (bad != null)
 		{
 			e.WriteLine(bad.ToString());
@@ -428,6 +428,7 @@ public static class RenderCommandLine
 		}
 		PrintPlace(scene, o);
 		o.WriteLine(T("render.cli.estimate", Phrase(RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
+		o.WriteLine(T("render.cli.memory", RenderMemory.Describe(RenderMemory.Bytes(plan, a.Hdr.Length > 0))));
 		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);

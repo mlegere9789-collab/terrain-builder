@@ -534,3 +534,4 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 | E1153 | block | The time zone "{0}" is not known. | `RenderCommandLine` (--tz) |
 | E1154 | block | The latitude or longitude is outside the Earth. | `RenderCommandLine` (--lat, --lon) |
 | E1155 | block | The outline of the area crosses or touches itself. | `AoiGeometry.Require` |
+| E1156 | block | The picture needs about {0} of memory but only about {1} can be used. | `RenderMemory.Check`, `RenderPipeline.CheckPlan` |

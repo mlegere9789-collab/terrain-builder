@@ -4809,5 +4809,10 @@
  "msg.E1155.en": "The outline of the area crosses or touches itself.",
  "msg.E1155.fixen": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight).",
  "msg.E1155.text": "The outline of the area crosses or touches itself.",
- "msg.E1155.fix": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight)."
+ "msg.E1155.fix": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight).",
+ "msg.E1156.en": "The picture needs about {0} of memory but only about {1} can be used.",
+ "msg.E1156.fixen": "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.",
+ "msg.E1156.text": "The picture needs about {0} of memory but only about {1} can be used.",
+ "msg.E1156.fix": "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.",
+ "render.cli.memory": "Memory needed: about {0}."
 }
