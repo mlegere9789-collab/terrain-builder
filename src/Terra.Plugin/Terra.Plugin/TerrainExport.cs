@@ -278,17 +278,17 @@ public sealed class TerrainExport : TerraCommand
 			BoundingBox empty = BoundingBox.Empty;
 			foreach (RhinoObject item in list)
 			{
-				((BoundingBox)(ref empty)).Union(item.Geometry.GetBoundingBox(true));
+				empty.Union(item.Geometry.GetBoundingBox(true));
 			}
-			Vector3d diagonal = ((BoundingBox)(ref empty)).Diagonal;
-			double num = Math.Max(((Vector3d)(ref diagonal)).Length * 0.01, doc.ModelAbsoluteTolerance * 10.0);
+			Vector3d diagonal = empty.Diagonal;
+			double num = Math.Max(diagonal.Length * 0.01, doc.ModelAbsoluteTolerance * 10.0);
 			int layerIndex = RhinoBuilders.EnsureLayer(doc, "Terrain::Credit", Color.Gray);
-			Point3d min = ((BoundingBox)(ref empty)).Min;
-			double x = ((Point3d)(ref min)).X;
-			min = ((BoundingBox)(ref empty)).Min;
-			double num2 = ((Point3d)(ref min)).Y - 2.0 * num;
-			min = ((BoundingBox)(ref empty)).Min;
-			guid = RhinoStamp.AddText(doc, text, new Plane(new Point3d(x, num2, ((Point3d)(ref min)).Z), Vector3d.XAxis, Vector3d.YAxis), num, "Arial", (TextJustification)65537, new ObjectAttributes
+			Point3d min = empty.Min;
+			double x = min.X;
+			min = empty.Min;
+			double num2 = min.Y - 2.0 * num;
+			min = empty.Min;
+			guid = RhinoStamp.AddText(doc, text, new Plane(new Point3d(x, num2, min.Z), Vector3d.XAxis, Vector3d.YAxis), num, "Arial", (TextJustification)65537, new ObjectAttributes
 			{
 				LayerIndex = layerIndex,
 				Name = "Source credit"
@@ -396,7 +396,7 @@ public sealed class TerrainExport : TerraCommand
 					}).ToList();
 					List<GeometryBase> outCopies = list2.Select((GeometryBase g) => g.Duplicate()).ToList();
 					UnitSystem modelUnitSystem = doc.ModelUnitSystem;
-					string unitName = ((object)(UnitSystem)(ref modelUnitSystem)).ToString();
+					string unitName = ((object)modelUnitSystem).ToString();
 					IElevationSource source = elevationSource;
 					List<Aoi> aoiList = list3;
 					string detail;

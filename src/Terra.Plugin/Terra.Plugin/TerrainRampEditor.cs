@@ -50,15 +50,15 @@ public sealed class TerrainRampEditor : TerraCommand
 			{
 				GeometryBase geometry = item3.Geometry;
 				Mesh val = (Mesh)(object)((geometry is Mesh) ? geometry : null);
-				((BoundingBox)(ref empty)).Union((val != null) ? ((GeometryBase)SectionProbe.TopSurface(val)).GetBoundingBox(true) : item3.Geometry.GetBoundingBox(true));
+				empty.Union((val != null) ? ((GeometryBase)SectionProbe.TopSurface(val)).GetBoundingBox(true) : item3.Geometry.GetBoundingBox(true));
 			}
-			if (((BoundingBox)(ref empty)).IsValid)
+			if (empty.IsValid)
 			{
 				ModelTransform t = Ui.TransformOf(doc, curId);
-				Point3d val2 = ((BoundingBox)(ref empty)).Min;
-				double item = t.Invert(0.0, 0.0, ((Point3d)(ref val2)).Z).Z;
-				val2 = ((BoundingBox)(ref empty)).Max;
-				double item2 = t.Invert(0.0, 0.0, ((Point3d)(ref val2)).Z).Z;
+				Point3d val2 = empty.Min;
+				double item = t.Invert(0.0, 0.0, val2.Z).Z;
+				val2 = empty.Max;
+				double item2 = t.Invert(0.0, 0.0, val2.Z).Z;
 				if (item2 > item)
 				{
 					zmin = item;

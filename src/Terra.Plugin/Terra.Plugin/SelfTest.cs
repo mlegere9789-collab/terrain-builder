@@ -107,7 +107,7 @@ public static class SelfTest
 					for (int j = 0; j < val.Vertices.Count; j++)
 					{
 						Point3d val2 = val.Vertices.Point3dAt(j);
-						num = Math.Max(num, Math.Abs(((Point3d)(ref val2)).Z - modelPart.Vertices[3 * j + 2]));
+						num = Math.Max(num, Math.Abs(val2.Z - modelPart.Vertices[3 * j + 2]));
 					}
 					Chk("Rhino mesh keeps heights " + c.name, num <= (doublePrecision ? 0.0 : 0.001), $"max vertex difference {num:G3} m ({(doublePrecision ? "double" : "single")} precision)");
 					ctx.Check("Brep");
@@ -216,25 +216,25 @@ public static class SelfTest
 				Mesh val3 = new Mesh();
 				BoundingBox boundingBox = ((GeometryBase)crv).GetBoundingBox(true);
 				MeshVertexList vertices = val3.Vertices;
-				Point3d val4 = ((BoundingBox)(ref boundingBox)).Min;
-				double x = ((Point3d)(ref val4)).X;
-				val4 = ((BoundingBox)(ref boundingBox)).Min;
-				vertices.Add(x, ((Point3d)(ref val4)).Y, 0.0);
+				Point3d val4 = boundingBox.Min;
+				double x = val4.X;
+				val4 = boundingBox.Min;
+				vertices.Add(x, val4.Y, 0.0);
 				MeshVertexList vertices2 = val3.Vertices;
-				val4 = ((BoundingBox)(ref boundingBox)).Max;
-				double x2 = ((Point3d)(ref val4)).X;
-				val4 = ((BoundingBox)(ref boundingBox)).Min;
-				vertices2.Add(x2, ((Point3d)(ref val4)).Y, 0.0);
+				val4 = boundingBox.Max;
+				double x2 = val4.X;
+				val4 = boundingBox.Min;
+				vertices2.Add(x2, val4.Y, 0.0);
 				MeshVertexList vertices3 = val3.Vertices;
-				val4 = ((BoundingBox)(ref boundingBox)).Max;
-				double x3 = ((Point3d)(ref val4)).X;
-				val4 = ((BoundingBox)(ref boundingBox)).Max;
-				vertices3.Add(x3, ((Point3d)(ref val4)).Y, 0.0);
+				val4 = boundingBox.Max;
+				double x3 = val4.X;
+				val4 = boundingBox.Max;
+				vertices3.Add(x3, val4.Y, 0.0);
 				MeshVertexList vertices4 = val3.Vertices;
-				val4 = ((BoundingBox)(ref boundingBox)).Min;
-				double x4 = ((Point3d)(ref val4)).X;
-				val4 = ((BoundingBox)(ref boundingBox)).Max;
-				vertices4.Add(x4, ((Point3d)(ref val4)).Y, 0.0);
+				val4 = boundingBox.Min;
+				double x4 = val4.X;
+				val4 = boundingBox.Max;
+				vertices4.Add(x4, val4.Y, 0.0);
 				val3.Faces.AddFace(0, 1, 2, 3);
 				return val3;
 			};
@@ -267,7 +267,7 @@ public static class SelfTest
 			else
 			{
 				Point3f val2 = ((Mesh)obj3).Vertices[0];
-				obj4 = ((Point3f)(ref val2)).X;
+				obj4 = val2.X;
 			}
 			double num = ((double?)obj4) ?? double.NaN;
 			list.Add($"R-11 object history: Rebuilder called {calls} time(s); mesh vertex 0 X after moving the curve by +100 = {num:F3} (expected 100 when history replays). Result: {((Math.Abs(num - 100.0) < 1E-06) ? "HISTORY WORKS - enable Document.UseHistory" : "history did NOT replay here - leave Document.UseHistory off")}");
@@ -303,7 +303,7 @@ public static class SelfTest
 		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
 		//IL_08a8: Unknown result type (might be due to invalid IL or missing references)
 		List<string> list = new List<string>();
-		list.Add($"Terrain spike {DateTime.UtcNow:u}; Rhino {RhinoApp.Version}; runtime {TerraPlugin.RuntimeDescription}; machine {Environment.ProcessorCount} cores");
+		list.Add($"Terrain spike {DateTime.UtcNow:u}; Rhino {RhinoApp.Version}; runtime {TerraPlugin.RuntimeDescription}; machine {System.Environment.ProcessorCount} cores");
 		try
 		{
 			Mesh val = new Mesh();
@@ -316,7 +316,7 @@ public static class SelfTest
 			val.Vertices.Add(num, num2 + 1.0, num3);
 			val.Faces.AddFace(0, 1, 2);
 			Point3d val2 = val.Vertices.Point3dAt(0);
-			list.Add($"R-02 in memory: UseDoublePrecisionVertices={val.Vertices.UseDoublePrecisionVertices}; stored ({((Point3d)(ref val2)).X:R}, {((Point3d)(ref val2)).Y:R}, {((Point3d)(ref val2)).Z:R}); difference X {Math.Abs(((Point3d)(ref val2)).X - num):E2} Y {Math.Abs(((Point3d)(ref val2)).Y - num2):E2} Z {Math.Abs(((Point3d)(ref val2)).Z - num3):E2}");
+			list.Add($"R-02 in memory: UseDoublePrecisionVertices={val.Vertices.UseDoublePrecisionVertices}; stored ({val2.X:R}, {val2.Y:R}, {val2.Z:R}); difference X {Math.Abs(val2.X - num):E2} Y {Math.Abs(val2.Y - num2):E2} Z {Math.Abs(val2.Z - num3):E2}");
 			string text = Path.Combine(Path.GetTempPath(), "terra-r02.3dm");
 			File3dm val3 = new File3dm();
 			try
@@ -334,7 +334,7 @@ public static class SelfTest
 				GeometryBase geometry = ((IEnumerable<File3dmObject>)val4.Objects).First().Geometry;
 				Mesh val5 = (Mesh)(object)((geometry is Mesh) ? geometry : null);
 				Point3d val6 = val5.Vertices.Point3dAt(0);
-				list.Add($"R-02 after save/reopen (.3dm v8): double={val5.Vertices.UseDoublePrecisionVertices}; ({((Point3d)(ref val6)).X:R}, {((Point3d)(ref val6)).Y:R}, {((Point3d)(ref val6)).Z:R}); difference X {Math.Abs(((Point3d)(ref val6)).X - num):E2} Y {Math.Abs(((Point3d)(ref val6)).Y - num2):E2} Z {Math.Abs(((Point3d)(ref val6)).Z - num3):E2}");
+				list.Add($"R-02 after save/reopen (.3dm v8): double={val5.Vertices.UseDoublePrecisionVertices}; ({val6.X:R}, {val6.Y:R}, {val6.Z:R}); difference X {Math.Abs(val6.X - num):E2} Y {Math.Abs(val6.Y - num2):E2} Z {Math.Abs(val6.Z - num3):E2}");
 			}
 			finally
 			{
@@ -372,7 +372,7 @@ public static class SelfTest
 					string text4 = "";
 					ctx.Check("Brep validity");
 					stopwatch2.Restart();
-					bool flag = val14 != null && ((CommonObject)val14).IsValidWithLog(ref text4);
+					bool flag = val14 != null && ((CommonObject)val14).IsValidWithLog(out text4);
 					double totalSeconds8 = stopwatch2.Elapsed.TotalSeconds;
 					ctx.Check("Brep volume");
 					double num8;
@@ -620,7 +620,7 @@ public static class SelfTest
 					((IDisposable)val2)?.Dispose();
 				}
 				Color pixel = val.GetPixel(10, 10);
-				bool flag = ((Color)(ref pixel)).R > 0.9f && ((Color)(ref pixel)).G < 0.1f && ((Color)(ref pixel)).B < 0.1f;
+				bool flag = pixel.R > 0.9f && pixel.G < 0.1f && pixel.B < 0.1f;
 				bool value2 = new TileMapView() != null;
 				bool flag2;
 				try
@@ -635,7 +635,7 @@ public static class SelfTest
 					flag2 = false;
 				}
 				bool value3 = typeof(RhinoApp).Assembly.GetType("Rhino.UI.Controls.ViewportControl") != null;
-				list.Add($"R-10 custom drawing: Eto off-screen drawing {(flag ? "works" : "FAILED")} (pixel {((Color)(ref pixel)).R:F1},{((Color)(ref pixel)).G:F1},{((Color)(ref pixel)).B:F1}); the wizard's tile map (an Eto Drawable) was created: {value2}; display conduit for live viewport previews: {(flag2 ? "works" : "FAILED")}; embedded Rhino viewport control (Rhino.UI.Controls.ViewportControl) present: {value3}. Look at the wizard's Area page to see the map itself (step 16 of the verification list).");
+				list.Add($"R-10 custom drawing: Eto off-screen drawing {(flag ? "works" : "FAILED")} (pixel {pixel.R:F1},{pixel.G:F1},{pixel.B:F1}); the wizard's tile map (an Eto Drawable) was created: {value2}; display conduit for live viewport previews: {(flag2 ? "works" : "FAILED")}; embedded Rhino viewport control (Rhino.UI.Controls.ViewportControl) present: {value3}. Look at the wizard's Area page to see the map itself (step 16 of the verification list).");
 			}
 			finally
 			{

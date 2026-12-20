@@ -72,7 +72,7 @@ public sealed class Terrain : TerraCommand
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
 		{
 			Point3d[] array = default(Point3d[]);
-			if ((int)RhinoGet.GetRectangle(ref array) != 0 || array == null || array.Length < 4)
+			if ((int)RhinoGet.GetRectangle(out array) != 0 || array == null || array.Length < 4)
 			{
 				return false;
 			}
@@ -80,7 +80,7 @@ public sealed class Terrain : TerraCommand
 			for (int i = 0; i < 4; i++)
 			{
 				Point3d val3 = array[i];
-				var (item, item2, _) = modelTransform.Invert(((Point3d)(ref val3)).X, ((Point3d)(ref val3)).Y, 0.0);
+				var (item, item2, _) = modelTransform.Invert(val3.X, val3.Y, 0.0);
 				list.Add(item);
 				list.Add(item2);
 			}
@@ -407,14 +407,14 @@ public sealed class Terrain : TerraCommand
 						(int, int, int, int)? obj;
 						if (mainWindow != null)
 						{
-							Point location = mainWindow.Location;
-							int x2 = ((Point)(ref location)).X;
+							Eto.Drawing.Point location = mainWindow.Location;
+							int x2 = location.X;
 							location = mainWindow.Location;
-							int y = ((Point)(ref location)).Y;
+							int y = location.Y;
 							Size size = ((Control)mainWindow).Size;
-							int width = ((Size)(ref size)).Width;
+							int width = size.Width;
 							size = ((Control)mainWindow).Size;
-							obj = (x2, y, width, ((Size)(ref size)).Height);
+							obj = (x2, y, width, size.Height);
 						}
 						else
 						{

@@ -158,7 +158,7 @@ internal static class Ui
 		{
 			return AskLine(title + " (path)");
 		}
-		OpenFileDialog val = new OpenFileDialog
+		Rhino.UI.OpenFileDialog val = new Rhino.UI.OpenFileDialog
 		{
 			Title = title,
 			Filter = filter
@@ -181,7 +181,7 @@ internal static class Ui
 		{
 			return AskLine(title + " (path)");
 		}
-		SaveFileDialog val = new SaveFileDialog
+		Rhino.UI.SaveFileDialog val = new Rhino.UI.SaveFileDialog
 		{
 			Title = title,
 			DefaultExt = ext,
@@ -205,7 +205,7 @@ internal static class Ui
 			return (from x in Compat.SplitTrimmed(AskLine(title + " (paths separated by ;)") ?? "", ';', removeEmpty: true)
 				select x.Trim('"')).ToList();
 		}
-		OpenFileDialog val = new OpenFileDialog
+		Rhino.UI.OpenFileDialog val = new Rhino.UI.OpenFileDialog
 		{
 			Title = title,
 			MultiSelect = true

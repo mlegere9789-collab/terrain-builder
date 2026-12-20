@@ -64,21 +64,21 @@ public sealed class TerrainDeviation : TerraCommand
 					for (int i = 0; i < val3.Vertices.Count; i++)
 					{
 						Point3d val4 = val3.Vertices.Point3dAt(i);
-						array[3 * i] = ((Point3d)(ref val4)).X;
-						array[3 * i + 1] = ((Point3d)(ref val4)).Y;
-						array[3 * i + 2] = ((Point3d)(ref val4)).Z;
+						array[3 * i] = val4.X;
+						array[3 * i + 1] = val4.Y;
+						array[3 * i + 2] = val4.Z;
 					}
 					foreach (MeshFace face in val3.Faces)
 					{
 						MeshFace current = face;
-						list.Add(((MeshFace)(ref current)).A);
-						list.Add(((MeshFace)(ref current)).B);
-						list.Add(((MeshFace)(ref current)).C);
-						if (((MeshFace)(ref current)).IsQuad)
+						list.Add(current.A);
+						list.Add(current.B);
+						list.Add(current.C);
+						if (current.IsQuad)
 						{
-							list.Add(((MeshFace)(ref current)).A);
-							list.Add(((MeshFace)(ref current)).C);
-							list.Add(((MeshFace)(ref current)).D);
+							list.Add(current.A);
+							list.Add(current.C);
+							list.Add(current.D);
 						}
 					}
 					var (src, _, list2) = PipelineRunner.Prepare(job, BuildRunner.AuditOptionsFor(doc));

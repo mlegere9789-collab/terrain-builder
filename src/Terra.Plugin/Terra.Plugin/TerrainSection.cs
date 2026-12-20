@@ -49,11 +49,11 @@ public sealed class TerrainSection : TerraCommand
 		}
 		Polyline val3 = default(Polyline);
 		object obj2;
-		if (!val2.TryGetPolyline(ref val3))
+		if (!val2.TryGetPolyline(out val3))
 		{
 			PolylineCurve obj = val2.ToPolyline(0, 0, 0.1, 0.0, 0.0, doc.ModelAbsoluteTolerance, doc.ModelAbsoluteTolerance * 10.0, 0.0, true);
 			Polyline val4 = default(Polyline);
-			obj2 = ((obj != null && ((Curve)obj).TryGetPolyline(ref val4)) ? ((RhinoList<Point3d>)(object)val4).ToArray() : null);
+			obj2 = ((obj != null && ((Curve)obj).TryGetPolyline(out val4)) ? ((RhinoList<Point3d>)(object)val4).ToArray() : null);
 		}
 		else
 		{
@@ -253,14 +253,14 @@ public sealed class TerrainSection : TerraCommand
 						return (Result)1;
 					}
 					val9 = ((GetBaseClass)val8).Point();
-					double x = ((Point3d)(ref val9)).X;
+					double x = val9.X;
 					val9 = ((GetBaseClass)val6).Point();
-					double num3 = x - ((Point3d)(ref val9)).X;
+					double num3 = x - val9.X;
 					val9 = ((GetBaseClass)val8).Point();
-					double y = ((Point3d)(ref val9)).Y;
+					double y = val9.Y;
 					val9 = ((GetBaseClass)val6).Point();
-					val10 = new Vector3d(num3, y - ((Point3d)(ref val9)).Y, 0.0);
-					if (((Vector3d)(ref val10)).Length < 1E-09)
+					val10 = new Vector3d(num3, y - val9.Y, 0.0);
+					if (val10.Length < 1E-09)
 					{
 						RhinoApp.WriteLine("The two points are on the same vertical line.");
 						if (list.Count == 0)
@@ -319,14 +319,14 @@ public sealed class TerrainSection : TerraCommand
 						}
 						double num8 = num6;
 						val9 = path[i + 1];
-						double x2 = ((Point3d)(ref val9)).X;
+						double x2 = val9.X;
 						val9 = path[i];
-						double num9 = x2 - ((Point3d)(ref val9)).X;
+						double num9 = x2 - val9.X;
 						val9 = path[i + 1];
-						double y2 = ((Point3d)(ref val9)).Y;
+						double y2 = val9.Y;
 						val9 = path[i];
-						val10 = new Vector3d(num9, y2 - ((Point3d)(ref val9)).Y, 0.0);
-						num6 = num8 + ((Vector3d)(ref val10)).Length;
+						val10 = new Vector3d(num9, y2 - val9.Y, 0.0);
+						num6 = num8 + val10.Length;
 					}
 					if (list5.Count < 2)
 					{
@@ -340,17 +340,17 @@ public sealed class TerrainSection : TerraCommand
 					if (!item3.ByCurve)
 					{
 						val9 = path[1];
-						double x3 = ((Point3d)(ref val9)).X;
+						double x3 = val9.X;
 						val9 = path[0];
-						double num10 = x3 - ((Point3d)(ref val9)).X;
+						double num10 = x3 - val9.X;
 						val9 = path[1];
-						double y3 = ((Point3d)(ref val9)).Y;
+						double y3 = val9.Y;
 						val9 = path[0];
-						((Vector3d)(ref val11))._002Ector(num10, y3 - ((Point3d)(ref val9)).Y, 0.0);
+						val11 = new Vector3d(num10, y3 - val9.Y, 0.0);
 						val9 = path[0];
-						double x4 = ((Point3d)(ref val9)).X;
+						double x4 = val9.X;
 						val9 = path[0];
-						Polyline[] array = Intersection.MeshPlane(val2, new Plane(new Point3d(x4, ((Point3d)(ref val9)).Y, 0.0), val11, Vector3d.ZAxis));
+						Polyline[] array = Intersection.MeshPlane(val2, new Plane(new Point3d(x4, val9.Y, 0.0), val11, Vector3d.ZAxis));
 						if (array != null)
 						{
 							Polyline[] array2 = array;
@@ -370,24 +370,24 @@ public sealed class TerrainSection : TerraCommand
 					for (int l = 0; l + 1 < path.Count; l++)
 					{
 						val9 = path[l + 1];
-						double x5 = ((Point3d)(ref val9)).X;
+						double x5 = val9.X;
 						val9 = path[l];
-						double num12 = x5 - ((Point3d)(ref val9)).X;
+						double num12 = x5 - val9.X;
 						val9 = path[l + 1];
-						double y4 = ((Point3d)(ref val9)).Y;
+						double y4 = val9.Y;
 						val9 = path[l];
-						((Vector3d)(ref val12))._002Ector(num12, y4 - ((Point3d)(ref val9)).Y, 0.0);
-						double length = ((Vector3d)(ref val12)).Length;
+						val12 = new Vector3d(num12, y4 - val9.Y, 0.0);
+						double length = val12.Length;
 						if (!(length < 1E-12))
 						{
-							((Vector3d)(ref val12)).Unitize();
+							val12.Unitize();
 							for (; k < list5.Count && list5[k].Item1 <= num11 + length + 1E-09; k++)
 							{
 								double num13 = list5[k].Item1 - num11;
 								val9 = path[l];
-								double num14 = ((Point3d)(ref val9)).X + ((Vector3d)(ref val12)).X * num13;
+								double num14 = val9.X + val12.X * num13;
 								val9 = path[l];
-								list6.Add(new Point3d(num14, ((Point3d)(ref val9)).Y + ((Vector3d)(ref val12)).Y * num13, list5[k].Item2));
+								list6.Add(new Point3d(num14, val9.Y + val12.Y * num13, list5[k].Item2));
 							}
 							num11 += length;
 						}
@@ -399,14 +399,14 @@ public sealed class TerrainSection : TerraCommand
 					}, s, kind2);
 					BoundingBox bb = ((GeometryBase)val2).GetBoundingBox(true);
 					double num15 = num4;
-					val9 = ((BoundingBox)(ref bb)).Max;
-					double z = ((Point3d)(ref val9)).Z;
-					val9 = ((BoundingBox)(ref bb)).Min;
-					double num16 = z - ((Point3d)(ref val9)).Z;
-					val9 = ((BoundingBox)(ref bb)).Max;
-					double y5 = ((Point3d)(ref val9)).Y;
-					val9 = ((BoundingBox)(ref bb)).Min;
-					double drop = num15 * (num16 + 0.05 * (y5 - ((Point3d)(ref val9)).Y));
+					val9 = bb.Max;
+					double z = val9.Z;
+					val9 = bb.Min;
+					double num16 = z - val9.Z;
+					val9 = bb.Max;
+					double y5 = val9.Y;
+					val9 = bb.Min;
+					double drop = num15 * (num16 + 0.05 * (y5 - val9.Y));
 					RhinoStamp.AddPolyline(doc, list5.Select<(double, double), Point3d>(delegate((double d, double z) q)
 					{
 						//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -420,16 +420,16 @@ public sealed class TerrainSection : TerraCommand
 						//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 						//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 						//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-						Point3d val13 = ((BoundingBox)(ref bb)).Min;
-						double num17 = ((Point3d)(ref val13)).X + q.d;
-						val13 = ((BoundingBox)(ref bb)).Min;
-						double y6 = ((Point3d)(ref val13)).Y;
-						val13 = ((BoundingBox)(ref bb)).Max;
-						double y7 = ((Point3d)(ref val13)).Y;
-						val13 = ((BoundingBox)(ref bb)).Min;
-						double num18 = y6 - 0.1 * (y7 - ((Point3d)(ref val13)).Y);
-						val13 = ((BoundingBox)(ref bb)).Max;
-						return new Point3d(num17, num18 - (((Point3d)(ref val13)).Z - q.z) - drop, 0.0);
+						Point3d val13 = bb.Min;
+						double num17 = val13.X + q.d;
+						val13 = bb.Min;
+						double y6 = val13.Y;
+						val13 = bb.Max;
+						double y7 = val13.Y;
+						val13 = bb.Min;
+						double num18 = y6 - 0.1 * (y7 - val13.Y);
+						val13 = bb.Max;
+						return new Point3d(num17, num18 - (val13.Z - q.z) - drop, 0.0);
 					}), new ObjectAttributes
 					{
 						LayerIndex = layerIndex,
@@ -455,7 +455,7 @@ public sealed class TerrainSection : TerraCommand
 					}
 					try
 					{
-						SectionSpec item2 = SectionAuthoring.FromModelPoints(text2, item3.ByCurve ? SectionKind.Curve : SectionKind.Plane, path.Select((Point3d q) => (X: ((Point3d)(ref q)).X, Y: ((Point3d)(ref q)).Y)), xf);
+						SectionSpec item2 = SectionAuthoring.FromModelPoints(text2, item3.ByCurve ? SectionKind.Curve : SectionKind.Plane, path.Select((Point3d q) => (X: q.X, Y: q.Y)), xf);
 						list4.Add(item2);
 					}
 					catch (TerraException ex2)

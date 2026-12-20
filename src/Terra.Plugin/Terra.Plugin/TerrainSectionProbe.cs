@@ -156,19 +156,19 @@ public sealed class TerrainSectionProbe : TerraCommand
 						//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 						//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 						Point3d val8 = ((GetBaseClass)b2).Point();
-						double x = ((Point3d)(ref val8)).X;
+						double x = val8.X;
 						val8 = ((GetBaseClass)a).Point();
-						double num3 = x - ((Point3d)(ref val8)).X;
+						double num3 = x - val8.X;
 						val8 = ((GetBaseClass)b2).Point();
-						double y3 = ((Point3d)(ref val8)).Y;
+						double y3 = val8.Y;
 						val8 = ((GetBaseClass)a).Point();
 						Vector3d val9 = default(Vector3d);
-						((Vector3d)(ref val9))._002Ector(num3, y3 - ((Point3d)(ref val8)).Y, 0.0);
-						((Vector3d)(ref val9)).Unitize();
+						val9 = new Vector3d(num3, y3 - val8.Y, 0.0);
+						val9.Unitize();
 						val8 = ((GetBaseClass)a).Point();
-						double num4 = ((Point3d)(ref val8)).X + ((Vector3d)(ref val9)).X * q.d;
+						double num4 = val8.X + val9.X * q.d;
 						val8 = ((GetBaseClass)a).Point();
-						return new Point3d(num4, ((Point3d)(ref val8)).Y + ((Vector3d)(ref val9)).Y * q.d, q.z);
+						return new Point3d(num4, val8.Y + val9.Y * q.d, q.z);
 					}));
 					ObjectAttributes val5 = new ObjectAttributes
 					{
@@ -192,16 +192,16 @@ public sealed class TerrainSectionProbe : TerraCommand
 						//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 						//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-						Point3d val7 = ((BoundingBox)(ref bb)).Min;
-						double num = ((Point3d)(ref val7)).X + q.d;
-						val7 = ((BoundingBox)(ref bb)).Min;
-						double y = ((Point3d)(ref val7)).Y;
-						val7 = ((BoundingBox)(ref bb)).Max;
-						double y2 = ((Point3d)(ref val7)).Y;
-						val7 = ((BoundingBox)(ref bb)).Min;
-						double num2 = y - 0.1 * (y2 - ((Point3d)(ref val7)).Y);
-						val7 = ((BoundingBox)(ref bb)).Max;
-						return new Point3d(num, num2 - (((Point3d)(ref val7)).Z - q.z), 0.0);
+						Point3d val7 = bb.Min;
+						double num = val7.X + q.d;
+						val7 = bb.Min;
+						double y = val7.Y;
+						val7 = bb.Max;
+						double y2 = val7.Y;
+						val7 = bb.Min;
+						double num2 = y - 0.1 * (y2 - val7.Y);
+						val7 = bb.Max;
+						return new Point3d(num, num2 - (val7.Z - q.z), 0.0);
 					}));
 					RhinoStamp.AddCurve(doc, (Curve)(object)c2, new ObjectAttributes
 					{

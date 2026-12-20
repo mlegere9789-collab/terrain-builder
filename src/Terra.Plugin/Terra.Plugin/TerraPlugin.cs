@@ -52,7 +52,7 @@ public sealed class TerraPlugin : PlugIn
 
 	protected override LoadReturnCode OnLoad(ref string errorMessage)
 	{
-		Localization.French = AppearanceSettings.LanguageIdentifier == 1036;
+		Terra.Core.Localization.French = AppearanceSettings.LanguageIdentifier == 1036;
 		Accessibility.FontScale = ((PlugIn)this).Settings.GetDouble("uiScale", 1.0);
 		try
 		{
@@ -75,7 +75,7 @@ public sealed class TerraPlugin : PlugIn
 	{
 		try
 		{
-			string text = (Localization.French ? Localization.Table("fr")["panel.title"] : Localization.Table("en")["panel.title"]);
+			string text = (Terra.Core.Localization.French ? Terra.Core.Localization.Table("fr")["panel.title"] : Terra.Core.Localization.Table("en")["panel.title"]);
 			Panels.RegisterPanel((PlugIn)(object)this, typeof(TerrainPanelView), text, typeof(TerraPlugin).Assembly, "Terra.Panel.ico", (PanelType)1);
 		}
 		catch (Exception ex)

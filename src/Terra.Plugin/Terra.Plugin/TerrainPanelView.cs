@@ -64,12 +64,12 @@ public sealed class TerrainPanelView : Panel
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		Color windowBackground = SystemColors.WindowBackground;
-		return 0.2126 * (double)((Color)(ref windowBackground)).R + 0.7152 * (double)((Color)(ref windowBackground)).G + 0.0722 * (double)((Color)(ref windowBackground)).B < 0.45;
+		return 0.2126 * (double)windowBackground.R + 0.7152 * (double)windowBackground.G + 0.0722 * (double)windowBackground.B < 0.45;
 	}
 
 	protected override void OnLoad(EventArgs e)
 	{
-		((Container)this).OnLoad(e);
+		base.OnLoad(e);
 		Hook();
 		_dirty = true;
 	}
@@ -77,7 +77,7 @@ public sealed class TerrainPanelView : Panel
 	protected override void OnUnLoad(EventArgs e)
 	{
 		Unhook();
-		((Container)this).OnUnLoad(e);
+		base.OnUnLoad(e);
 	}
 
 	private void Hook()
@@ -98,8 +98,8 @@ public sealed class TerrainPanelView : Panel
 			RhinoDoc.SelectObjects += OnChanged;
 			RhinoDoc.DeselectObjects += OnChanged;
 			RhinoDoc.DeselectAllObjects += OnChanged;
-			Command.UndoRedo += OnChanged;
-			Command.EndCommand += OnCommandEnded;
+			Rhino.Commands.Command.UndoRedo += OnChanged;
+			Rhino.Commands.Command.EndCommand += OnCommandEnded;
 		}
 	}
 
@@ -121,8 +121,8 @@ public sealed class TerrainPanelView : Panel
 			RhinoDoc.SelectObjects -= OnChanged;
 			RhinoDoc.DeselectObjects -= OnChanged;
 			RhinoDoc.DeselectAllObjects -= OnChanged;
-			Command.UndoRedo -= OnChanged;
-			Command.EndCommand -= OnCommandEnded;
+			Rhino.Commands.Command.UndoRedo -= OnChanged;
+			Rhino.Commands.Command.EndCommand -= OnCommandEnded;
 		}
 	}
 
@@ -332,7 +332,7 @@ public sealed class TerrainPanelView : Panel
 			_values[item] = val2;
 			val.Rows.Add(new TableRow((TableCell[])(object)new TableCell[2]
 			{
-				TableCell.op_Implicit((Control)new Label
+				(TableCell)((Control)new Label
 				{
 					Text = item,
 					Font = Body(),

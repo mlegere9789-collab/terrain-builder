@@ -112,7 +112,7 @@ public sealed class TerrainProbe : TerraCommand
 				}
 			}
 			var (num7, num8, num9) = modelTransform.Apply(num2, num3, num4);
-			((Point3d)(ref val4))._002Ector(num7, num8, num9);
+			val4 = new Point3d(num7, num8, num9);
 			ObjectAttributes a = new ObjectAttributes
 			{
 				LayerIndex = RhinoBuilders.EnsureLayer(doc, "Terrain::Sections", Color.Red),
@@ -134,10 +134,10 @@ public sealed class TerrainProbe : TerraCommand
 				return (Result)1;
 			}
 			val4 = ((GetBaseClass)val).Point();
-			(num2, num3, num4) = modelTransform.Invert(((Point3d)(ref val4)).X, ((Point3d)(ref val4)).Y, ((Point3d)(ref val4)).Z);
+			(num2, num3, num4) = modelTransform.Invert(val4.X, val4.Y, val4.Z);
 		}
 		var (value, value2) = ModelCrs.ToLonLat(text, num2, num3);
-		RhinoApp.WriteLine($"Rhino ({((Point3d)(ref val4)).X:F4}, {((Point3d)(ref val4)).Y:F4}, {((Point3d)(ref val4)).Z:F4}) -> {text} X {num2:F3} Y {num3:F3}; lat {value2:F7} lon {value:F7}; IGN69 altitude {num4:F3} m (exaggeration {modelTransform.Exaggeration:0.###}{((modelTransform.RotationDeg != 0.0) ? $", rotation {modelTransform.RotationDeg:0.###} deg undone" : "")})");
+		RhinoApp.WriteLine($"Rhino ({val4.X:F4}, {val4.Y:F4}, {val4.Z:F4}) -> {text} X {num2:F3} Y {num3:F3}; lat {value2:F7} lon {value:F7}; IGN69 altitude {num4:F3} m (exaggeration {modelTransform.Exaggeration:0.###}{((modelTransform.RotationDeg != 0.0) ? $", rotation {modelTransform.RotationDeg:0.###} deg undone" : "")})");
 		if (job != null)
 		{
 			List<IDisposable> list2 = null;

@@ -74,9 +74,9 @@ public sealed class TerrainOrigin : TerraCommand
 				}
 				ModelTransform t = Pick.Transform(doc);
 				Point3d val3 = ((GetBaseClass)val2).Point();
-				double x = ((Point3d)(ref val3)).X;
+				double x = val3.X;
 				val3 = ((GetBaseClass)val2).Point();
-				(double X, double Y, double Z) tuple = t.Invert(x, ((Point3d)(ref val3)).Y, 0.0);
+				(double X, double Y, double Z) tuple = t.Invert(x, val3.Y, 0.0);
 				double item = tuple.X;
 				double item2 = tuple.Y;
 				job.OriginChoice = OriginChoice.Picked(item, item2);

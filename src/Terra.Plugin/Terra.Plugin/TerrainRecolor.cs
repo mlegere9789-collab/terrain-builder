@@ -128,7 +128,7 @@ public sealed class TerrainRecolor : TerraCommand
 				for (int j = 0; j < count; j++)
 				{
 					Point3d val7 = val6.Vertices.Point3dAt(j);
-					var (num6, num7, num8) = modelTransform.Invert(((Point3d)(ref val7)).X, ((Point3d)(ref val7)).Y, ((Point3d)(ref val7)).Z);
+					var (num6, num7, num8) = modelTransform.Invert(val7.X, val7.Y, val7.Z);
 					array4[3 * j] = num6;
 					array4[3 * j + 1] = num7;
 					array4[3 * j + 2] = num8;
@@ -136,14 +136,14 @@ public sealed class TerrainRecolor : TerraCommand
 				foreach (MeshFace face in val6.Faces)
 				{
 					MeshFace current = face;
-					list.Add(((MeshFace)(ref current)).A);
-					list.Add(((MeshFace)(ref current)).B);
-					list.Add(((MeshFace)(ref current)).C);
-					if (((MeshFace)(ref current)).IsQuad)
+					list.Add(current.A);
+					list.Add(current.B);
+					list.Add(current.C);
+					if (current.IsQuad)
 					{
-						list.Add(((MeshFace)(ref current)).A);
-						list.Add(((MeshFace)(ref current)).C);
-						list.Add(((MeshFace)(ref current)).D);
+						list.Add(current.A);
+						list.Add(current.C);
+						list.Add(current.D);
 					}
 				}
 				bool[] array5 = new bool[count];

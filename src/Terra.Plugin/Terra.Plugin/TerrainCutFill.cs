@@ -93,7 +93,7 @@ public sealed class TerrainCutFill : TerraCommand
 				return (Result)1;
 			}
 			Point3d val5 = ((GetBaseClass)val4).Point();
-			design = DesignSurface.Plane(((Point3d)(ref val5)).Z);
+			design = DesignSurface.Plane(val5.Z);
 		}
 		else
 		{
@@ -111,21 +111,21 @@ public sealed class TerrainCutFill : TerraCommand
 					array[i] = ((GetBaseClass)val6).Point();
 				}
 				Plane val7 = default(Plane);
-				((Plane)(ref val7))._002Ector(array[0], array[1], array[2]);
-				if (((Plane)(ref val7)).IsValid)
+				val7 = new Plane(array[0], array[1], array[2]);
+				if (val7.IsValid)
 				{
-					Vector3d zAxis = ((Plane)(ref val7)).ZAxis;
-					if (!(Math.Abs(((Vector3d)(ref zAxis)).Z) < 1E-09))
+					Vector3d zAxis = val7.ZAxis;
+					if (!(Math.Abs(zAxis.Z) < 1E-09))
 					{
-						zAxis = ((Plane)(ref val7)).ZAxis;
-						double num3 = 0.0 - ((Vector3d)(ref zAxis)).X;
-						zAxis = ((Plane)(ref val7)).ZAxis;
-						double b = num3 / ((Vector3d)(ref zAxis)).Z;
-						zAxis = ((Plane)(ref val7)).ZAxis;
-						double num4 = 0.0 - ((Vector3d)(ref zAxis)).Y;
-						zAxis = ((Plane)(ref val7)).ZAxis;
-						double c = num4 / ((Vector3d)(ref zAxis)).Z;
-						design = DesignSurface.Tilted(((Point3d)(ref array[0])).Z, b, c, ((Point3d)(ref array[0])).X, ((Point3d)(ref array[0])).Y);
+						zAxis = val7.ZAxis;
+						double num3 = 0.0 - zAxis.X;
+						zAxis = val7.ZAxis;
+						double b = num3 / zAxis.Z;
+						zAxis = val7.ZAxis;
+						double num4 = 0.0 - zAxis.Y;
+						zAxis = val7.ZAxis;
+						double c = num4 / zAxis.Z;
+						design = DesignSurface.Tilted(array[0].Z, b, c, array[0].X, array[0].Y);
 						goto IL_02a8;
 					}
 				}

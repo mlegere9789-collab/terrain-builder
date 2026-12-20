@@ -44,10 +44,10 @@ internal static class Pick
 			{
 				continue;
 			}
-			if (!val2.TryGetPolyline(ref val3))
+			if (!val2.TryGetPolyline(out val3))
 			{
 				PolylineCurve val4 = val2.ToPolyline(0, 0, RhinoMath.ToRadians(2.0), 0.0, 0.0, Math.Max(doc.ModelAbsoluteTolerance, 1E-06) * 0.25, 0.0, 0.0, true);
-				if (val4 == null || !((Curve)val4).TryGetPolyline(ref val3))
+				if (val4 == null || !((Curve)val4).TryGetPolyline(out val3))
 				{
 					continue;
 				}
@@ -56,7 +56,7 @@ internal static class Pick
 			foreach (Point3d item4 in (RhinoList<Point3d>)(object)val3)
 			{
 				Point3d current = item4;
-				var (item, item2, _) = xf.Invert(((Point3d)(ref current)).X, ((Point3d)(ref current)).Y, 0.0);
+				var (item, item2, _) = xf.Invert(current.X, current.Y, 0.0);
 				list2.Add(item);
 				list2.Add(item2);
 			}

@@ -40,9 +40,9 @@ public static class BuildRunner
 		AuditOptions auditOptions = new AuditOptions();
 		string version = RhinoApp.Version.ToString();
 		string runtimeDescription = TerraPlugin.RuntimeDescription;
-		string platform = Environment.OSVersion.Platform.ToString();
+		string platform = System.Environment.OSVersion.Platform.ToString();
 		UnitSystem modelUnitSystem = doc.ModelUnitSystem;
-		auditOptions.Rhino = new RhinoEnv(version, runtimeDescription, platform, ((object)(UnitSystem)(ref modelUnitSystem)).ToString(), doc.ModelAbsoluteTolerance);
+		auditOptions.Rhino = new RhinoEnv(version, runtimeDescription, platform, ((object)modelUnitSystem).ToString(), doc.ModelAbsoluteTolerance);
 		return auditOptions;
 	}
 
@@ -175,7 +175,7 @@ public static class BuildRunner
 		double widthM = ((job.Aoi == null) ? 0.0 : (job.Aoi.XMax - job.Aoi.XMin));
 		double heightM = ((job.Aoi == null) ? 0.0 : (job.Aoi.YMax - job.Aoi.YMin));
 		UnitSystem modelUnitSystem = doc.ModelUnitSystem;
-		return new BuildOutcome(num, verified, list, faces, areaM, seconds, lastReport, exact, maxError, 0, widthM, heightM, ((object)(UnitSystem)(ref modelUnitSystem)).ToString(), job.Origin.Scale, FilledFractionOf(res, job));
+		return new BuildOutcome(num, verified, list, faces, areaM, seconds, lastReport, exact, maxError, 0, widthM, heightM, ((object)modelUnitSystem).ToString(), job.Origin.Scale, FilledFractionOf(res, job));
 	}
 
 	private static (bool RunAgain, Job Job)? OfferFix(RhinoDoc doc, Job job, Msg msg, int fixAttempt)
@@ -549,7 +549,7 @@ public static class BuildRunner
 						ObjRef curveRef = new ObjRef(doc, result);
 						if (curveRef.Curve() != null)
 						{
-							history = (ModelPart part) => TerrainHistory.Create((Command)(object)TerrainBuild.Instance, jobId, job2.ToJson(), curveRef, part.Name);
+							history = (ModelPart part) => TerrainHistory.Create((Rhino.Commands.Command)(object)TerrainBuild.Instance, jobId, job2.ToJson(), curveRef, part.Name);
 						}
 						else
 						{
@@ -781,26 +781,26 @@ public static class BuildRunner
 				if (val.HasValue)
 				{
 					BoundingBox value = val.Value;
-					if (((BoundingBox)(ref value)).IsValid)
+					if (value.IsValid)
 					{
 						value = val.Value;
-						Point3d val2 = ((BoundingBox)(ref value)).Min;
-						double x = ((Point3d)(ref val2)).X;
+						Point3d val2 = value.Min;
+						double x = val2.X;
 						value = val.Value;
-						val2 = ((BoundingBox)(ref value)).Min;
-						double y = ((Point3d)(ref val2)).Y;
+						val2 = value.Min;
+						double y = val2.Y;
 						value = val.Value;
-						val2 = ((BoundingBox)(ref value)).Min;
-						double z = ((Point3d)(ref val2)).Z;
+						val2 = value.Min;
+						double z = val2.Z;
 						value = val.Value;
-						val2 = ((BoundingBox)(ref value)).Max;
-						double x2 = ((Point3d)(ref val2)).X;
+						val2 = value.Max;
+						double x2 = val2.X;
 						value = val.Value;
-						val2 = ((BoundingBox)(ref value)).Max;
-						double y2 = ((Point3d)(ref val2)).Y;
+						val2 = value.Max;
+						double y2 = val2.Y;
 						value = val.Value;
-						val2 = ((BoundingBox)(ref value)).Max;
-						list.Add(new Box3(x, y, z, x2, y2, ((Point3d)(ref val2)).Z));
+						val2 = value.Max;
+						list.Add(new Box3(x, y, z, x2, y2, val2.Z));
 					}
 				}
 			}
@@ -810,7 +810,7 @@ public static class BuildRunner
 				return;
 			}
 			BoundingBox val3 = default(BoundingBox);
-			((BoundingBox)(ref val3))._002Ector(box.Value.X0, box.Value.Y0, box.Value.Z0, box.Value.X1, box.Value.Y1, box.Value.Z1);
+			val3 = new BoundingBox(box.Value.X0, box.Value.Y0, box.Value.Z0, box.Value.X1, box.Value.Y1, box.Value.Z1);
 			foreach (RhinoView view in doc.Views)
 			{
 				if (!(view is RhinoPageView))
