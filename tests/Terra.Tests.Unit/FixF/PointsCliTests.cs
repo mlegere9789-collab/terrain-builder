@@ -91,9 +91,9 @@ public sealed class PointsCliTests : IDisposable
 		(int code, string output, string error) = TestKit.RunTerra("points", las);
 		Assert.DoesNotContain("2154", output + error);
 		Assert.DoesNotContain("assumed", output);
-		// the file carries its system as WKT text without an EPSG code: it is reported as defined by the file, not as missing
+		// the file carries its system as WKT text without an EPSG code: since the QC-2 F-05 fix the text is matched to the registry (Oregon, feet, EPSG:2994, converted to metres), never assumed and never reported as missing
 		Assert.Equal(0, code);
-		Assert.Contains("defined in the file by a WKT text", output);
+		Assert.Contains("EPSG:2994", output);
 		Assert.DoesNotContain("E1151", output + error);
 	}
 }
