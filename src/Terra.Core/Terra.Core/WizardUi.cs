@@ -55,6 +55,7 @@ public static class WizardUi
 		["OriginChoice"] = ("Where the model sits", "Position du modèle"),
 		["Surface"] = ("Surface mesh", "Maillage de surface"),
 		["Derived"] = ("Derived products", "Produits dérivés"),
+		["Sun"] = ("Sun and shadow", "Soleil et ombres"),
 		["Derived.UnderBuilding"] = ("Ground under buildings", "Sol sous les bâtiments"),
 		["Extras.Context"] = ("Context layer", "Couche de contexte"),
 		["Extras.CutFill"] = ("Cut and fill", "Déblai et remblai"),

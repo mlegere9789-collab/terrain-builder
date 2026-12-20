@@ -44,6 +44,9 @@ public sealed class Job
 	public StyleOptions Style { get; set; } = new StyleOptions();
 
 
+	public SunOptions Sun { get; set; } = new SunOptions();
+
+
 	public VerifyOptions Verify { get; set; } = new VerifyOptions();
 
 

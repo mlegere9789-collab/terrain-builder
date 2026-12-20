@@ -13,6 +13,10 @@
   <ItemGroup>
     <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
+    <!-- Rhino 8 ships System.Drawing.Common; it is needed at build time only (Bitmap of a viewport capture) -->
+    <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
     <ProjectReference Include="../Terra.Surface/Terra.Surface.csproj" />
@@ -21,5 +25,6 @@
     <ProjectReference Include="../Terra.IO/Terra.IO.csproj" />
     <ProjectReference Include="../Terra.Style/Terra.Style.csproj" />
     <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
+    <ProjectReference Include="../Terra.Sun/Terra.Sun.csproj" />
   </ItemGroup>
 </Project>

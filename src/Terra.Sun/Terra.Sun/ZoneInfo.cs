@@ -125,6 +125,30 @@ public sealed class ZoneInfo
 		return OffsetAt(SunTime.ToUnix(utc));
 	}
 
+	/// <summary>The standard (non-daylight-saving) offset in force around an instant: the offset of the nearest period without daylight saving within a year either side. Equals OffsetAt when no daylight saving is in force.</summary>
+	public int StandardOffsetAt(long unix)
+	{
+		int off = OffsetAt(unix, out bool dst, out _);
+		if (!dst)
+		{
+			return off;
+		}
+		for (int d = 15; d <= 400; d += 15)
+		{
+			int before = OffsetAt(unix - d * 86400L, out bool db, out _);
+			if (!db)
+			{
+				return before;
+			}
+			int after = OffsetAt(unix + d * 86400L, out bool da, out _);
+			if (!da)
+			{
+				return after;
+			}
+		}
+		return off;
+	}
+
 	/// <summary>True when daylight saving time is in force at the instant.</summary>
 	public bool IsDaylightSaving(long unix)
 	{
