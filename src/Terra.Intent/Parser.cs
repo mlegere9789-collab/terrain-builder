@@ -106,7 +106,7 @@ public static class IntentParser
 			if (f.Kind == FragmentKind.Exclusion)
 			{
 				List<string> words = f.Toks.Where(t => t.Kind == TokKind.Word && !Clause.IsFiller(t.Fold) && !ClauseSplitter.IsNegationCue(t)).Select(t => t.Fold).ToList();
-				res.Trace.Add("exclusion: " + string.Join(" ", f.Toks.Select(t => t.Raw)));
+				res.Trace.Add("exclusion: " + OpHelp.Spoken(f.Toks));
 				if (clauses.Count > 0)
 				{
 					clauses[clauses.Count - 1].Excluded.AddRange(words);
@@ -117,7 +117,7 @@ public static class IntentParser
 				}
 				if (clauses.Count == 0 && frags.All(x => x.Kind == FragmentKind.Exclusion))
 				{
-					res.Notes.Add(new Bilingual("You said what you do not want (" + string.Join(" ", f.Toks.Select(t => t.Raw)) + "); nothing was done.", "Vous avez dit ce que vous ne voulez pas (" + string.Join(" ", f.Toks.Select(t => t.Raw)) + ") ; rien n'a été fait."));
+					res.Notes.Add(new Bilingual("You said what you do not want (" + OpHelp.Spoken(f.Toks) + "); nothing was done.", "Vous avez dit ce que vous ne voulez pas (" + OpHelp.Spoken(f.Toks) + ") ; rien n'a été fait."));
 				}
 				continue;
 			}
@@ -146,7 +146,7 @@ public static class IntentParser
 			{
 				c.Negated = true;
 				anyNegated = true;
-				string said = string.Join(" ", c.Toks.Select(t => t.Raw));
+				string said = OpHelp.Spoken(c.Toks);
 				res.Notes.Add(new Bilingual("You said not to (\"" + said + "\"), so I did nothing for it.", "Vous avez dit de ne pas le faire (« " + said + " »), je n'ai donc rien fait pour cela."));
 				res.Trace.Add("negated: " + said);
 				continue;
@@ -232,7 +232,7 @@ public static class IntentParser
 			if (res.Confidence < ConfidenceModel.ProbableAt)
 			{
 				res.Decision = Decision.Ask;
-				res.Question = Questions.Confirm(merged[0]);
+				res.Question = Questions.Confirm(merged[0], env.Registry.Find(merged[0].Operation));
 				res.Code = "W1110";
 			}
 			foreach (string u in unavailable)
@@ -462,14 +462,14 @@ public static class IntentParser
 			if (conf < ConfidenceModel.ProbableAt)
 			{
 				o.Call = null;
-				o.Question = Questions.Confirm(final.Call);
+				o.Question = Questions.Confirm(final.Call, final.Op);
 				o.Question.Code = "W1110";
 			}
 		}
 		else if (cues.Count > 0 && conf < ConfidenceModel.ProbableAt)
 		{
 			o.Call = null;
-			o.Question = Questions.Confirm(final.Call);
+			o.Question = Questions.Confirm(final.Call, final.Op);
 			o.Question.Code = "W1111";
 		}
 		return o;
@@ -489,13 +489,15 @@ public static class Questions
 		return new Question { Id = "part-not-understood", Code = "W1110", Text = new Bilingual("I did not understand \"" + part + "\". Please say that part again in other words; nothing was done.", "Je n'ai pas compris « " + part + " ». Dites cette partie autrement ; rien n'a été fait.") };
 	}
 
-	public static Question Confirm(IntentCall call)
+	/// <summary>"Did you mean ...?" names what the request looked like in words (never the internal operation id).</summary>
+	public static Question Confirm(IntentCall call, IntentOperation op)
 	{
+		Bilingual what = op != null ? op.Name : new Bilingual("something else", "autre chose");
 		return new Question
 		{
 			Id = "confirm",
 			Code = "W1110",
-			Text = new Bilingual("I am not sure I understood. Did you mean: " + call.Operation + "? Please say it in other words.", "Je ne suis pas sûr d'avoir compris. Vouliez-vous dire : " + call.Operation + " ? Dites-le autrement, s'il vous plaît.")
+			Text = new Bilingual("I am not sure I understood. Did you mean \"" + what.En + "\"? Please say it in other words.", "Je ne suis pas sûr d'avoir compris. Vouliez-vous dire « " + what.Fr + " » ? Dites-le autrement, s'il vous plaît.")
 		};
 	}
 

@@ -39,6 +39,31 @@ internal static class OpHelp
 		return IndexOfAny(c, Lex.VerbMoveObject) >= 0;
 	}
 
+	/// <summary>The words the user wrote, put back together for a quotation: the apostrophe of l' / d' and the hyphen of "rends-le" are kept.</summary>
+	public static string Spoken(IEnumerable<Tok> toks)
+	{
+		System.Text.StringBuilder sb = new System.Text.StringBuilder();
+		Tok prev = null;
+		foreach (Tok t in toks)
+		{
+			if (prev != null && !prev.Elided && !t.Joined)
+			{
+				sb.Append(' ');
+			}
+			if (t.Joined)
+			{
+				sb.Append('-');
+			}
+			sb.Append(t.Raw);
+			if (t.Elided)
+			{
+				sb.Append('\'');
+			}
+			prev = t;
+		}
+		return sb.ToString();
+	}
+
 	public static bool HasAny(Clause c, HashSet<string> set)
 	{
 		return IndexOfAny(c, set) >= 0;
