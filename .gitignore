@@ -5,3 +5,4 @@ tests/Terra.Tests.Differential/bin/
 tests/Terra.Tests.Differential/obj/
 tests/out/
 __pycache__/
+TestResults/
