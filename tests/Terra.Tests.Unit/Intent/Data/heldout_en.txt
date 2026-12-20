@@ -1,0 +1,325 @@
+# HELD-OUT SET, ENGLISH. Authored BEFORE the parser was written (see docs/INTENT_HELDOUT.md). Frozen by SHA-256 in docs/INTENT_HELDOUT.md.
+# Line: ctx | text | expected
+# ctx: comma list of selection and site facts: none, person, tree, lawn, building, wall, roof, fence (one part of a four-part fence), mixed (person and tree), site (the document has a place), lat=<deg>
+# Today is 2026-03-15 for every phrase. Lengths in metres, angles in degrees counter-clockwise, dates yyyy-MM-dd, times HH:mm.
+# expected: ACT <op> k=v ... [&& <op> k=v ...]   the plan holds exactly these operations with at least these slots
+#           ASK [op]                                nothing is planned; a clarifying question is shown (the operation is checked when given)
+#           NOP                                     nothing is planned and no question is needed (negated, chit-chat, not a request)
+#           NA <op>                                 recognised, but the module is not built yet: honest "not available yet"
+# ---------------------------------------------------------------- people: adding
+none | add a person | ACT figure.add_person
+none | add a woman of 35 walking | ACT figure.add_person sex=Female age=35 activity=Walk
+none | put a 6 ft tall man in the scene | ACT figure.add_person sex=Male height=1.8288
+none | place a 5 ft 10 in woman | ACT figure.add_person sex=Female height=1.778
+none | add a man 1.80 m tall | ACT figure.add_person sex=Male height=1.8
+none | add a girl of 8 kicking a ball | ACT figure.add_person sex=Female age=8 activity=KickBall
+none | add two children playing football | ACT figure.add_person count=2 activity=KickBall
+none | put 3 men reading | ACT figure.add_person count=3 sex=Male activity=ReadStanding
+none | add an old man sitting on a bench | ACT figure.add_person sex=Male activity=SitBench
+none | add a 70 year old woman with glasses | ACT figure.add_person sex=Female age=70 glasses=true
+none | add a man wearing a red jacket | ACT figure.add_person sex=Male top=Jacket topColour=Red
+none | add a woman in a green dress | ACT figure.add_person sex=Female top=Dress topColour=Green
+none | add a boy with a backpack | ACT figure.add_person sex=Male backpack=true
+none | add a man without a hat | ACT figure.add_person sex=Male hat=None
+none | add a woman with no glasses | ACT figure.add_person sex=Female glasses=false
+none | add a man in blue trousers jogging | ACT figure.add_person sex=Male bottom=Trousers bottomColour=Blue activity=Jog
+none | place a woman wearing a wide hat | ACT figure.add_person sex=Female hat=WideHat
+none | add a man taking a photo | ACT figure.add_person sex=Male activity=Photograph
+none | add a teenager of 15 on the phone | ACT figure.add_person age=15 activity=PhoneCall
+none | add a woman dancing | ACT figure.add_person sex=Female activity=Dance
+none | add a man in shorts | ACT figure.add_person sex=Male bottom=Shorts
+none | add a woman typing on a laptop | ACT figure.add_person sex=Female activity=TypeLaptop
+none | add a 5'10" man | ACT figure.add_person sex=Male height=1.778
+none | add a 180 cm woman | ACT figure.add_person sex=Female height=1.8
+none | add a baby of 6 months | ACT figure.add_person age=0.5
+none | add a man of 250 years | ASK figure.add_person
+none | add a woman who is 4 m tall | ASK figure.add_person
+# ---------------------------------------------------------------- animals and crowds
+none | add a dog | ACT figure.add_animal species=Dog
+none | put a cat sleeping | ACT figure.add_animal species=Cat pose=Sleep
+none | add two horses grazing | ACT figure.add_animal species=Horse count=2 pose=Graze
+none | place a sitting dog | ACT figure.add_animal species=Dog pose=Sit
+none | add 5 pigeons | ACT figure.add_animal species=Pigeon count=5
+none | add a deer walking | ACT figure.add_animal species=Deer pose=Walk
+none | add a crowd of 50 people | ACT figure.add_crowd count=50
+none | place 200 people | ACT figure.add_crowd count=200
+none | add a crowd of 1,500 people | ACT figure.add_crowd count=1500
+none | add a crowd of children | ACT figure.add_crowd profile=Children
+none | add a queue of 12 people | ACT figure.add_crowd count=12 arrangement=Queue
+none | add a gathering of 40 people | ACT figure.add_crowd count=40 arrangement=Gathering
+none | add a flock of 20 sheep | ACT figure.add_animal species=Sheep count=20
+# ---------------------------------------------------------------- people: editing, relative quantities, pronouns
+person | make him 2 years older | ACT figure.edit age.add=2
+person | make the person 20 percent taller | ACT figure.edit height.scale=1.2
+person | make her 5 years younger | ACT figure.edit age.add=-5
+person | twice as old | ACT figure.edit age.scale=2
+person | half as tall | ACT figure.edit height.scale=0.5
+person | make the selected person 10 cm shorter | ACT figure.edit height.add=-0.1
+person | make him 1.85 m tall | ACT figure.edit height=1.85
+person | set the age to 40 | ACT figure.edit age=40
+person | make her run | ACT figure.edit activity=Run
+person | make the person jog | ACT figure.edit activity=Jog
+person | give her a red jacket | ACT figure.edit top=Jacket topColour=Red
+person | give him a cap | ACT figure.edit hat=Cap
+person | remove the hat | ACT figure.edit hat=None
+person | remove the glasses | ACT figure.edit glasses=false
+person | add a backpack | ACT figure.edit backpack=true
+person | make the trousers black | ACT figure.edit bottomColour=Black
+person | make his hair grey | ACT figure.edit hairColour=Grey
+person | turn the person to face 90 degrees | ACT figure.edit facing=90
+person | make him 15 percent shorter | ACT figure.edit height.scale=0.85
+person | make it 3 years older | ACT figure.edit age.add=3
+person | 2 years older | ACT figure.edit age.add=2
+person | 20 percent taller | ACT figure.edit height.scale=1.2
+person | older by 4 years | ACT figure.edit age.add=4
+person | taller by 5 cm | ACT figure.edit height.add=0.05
+none | make him 2 years older | ASK figure.edit
+none | make it older | ASK
+person | make him older | ASK figure.edit
+person | make her taller | ASK figure.edit
+person | change the jacket | ASK figure.edit
+person | make him 1 000 years older | ASK figure.edit
+person | make him sit | ASK figure.edit
+person | set the age to 12 or 13 | ASK
+tree | make him 2 years older | ASK
+# ---------------------------------------------------------------- trees and lawns
+none | plant a 12 m English oak | ACT flora.add_tree species=quercus-robur height=12
+none | plant 20 olive trees in a row | ACT flora.add_tree species=olea-europaea count=20 pattern=row
+none | plant 2,500 olive trees in a grid | ACT flora.add_tree species=olea-europaea count=2500 pattern=grid
+none | plant a ginkgo | ACT flora.add_tree species=ginkgo-biloba
+none | plant a baobab | ACT flora.add_tree species=adansonia-digitata
+none | plant a 40 ft weeping willow | ACT flora.add_tree species=salix-babylonica height=12.192
+none | plant three jacarandas | ACT flora.add_tree species=jacaranda-mimosifolia count=3
+none | plant ten apple trees | ACT flora.add_tree species=malus-domestica count=10
+none | add a Japanese maple | ACT flora.add_tree species=acer-palmatum
+none | plant a tree | ASK flora.add_tree
+none | plant an oak | ASK flora.add_tree
+none | plant 5 birches | ASK flora.add_tree
+none | plant a pine tree | ASK flora.add_tree
+none | plant a maple | ASK flora.add_tree
+none | plant a tree but not an oak | ASK flora.add_tree
+none | plant a 500 m oak | ASK flora.add_tree
+none | plant trees along the road | ASK flora.add_tree
+none | add a lawn | ACT flora.add_lawn
+none | make a lawn here | ACT flora.add_lawn
+none | create a lawn mowed to 30 mm | ACT flora.add_lawn mowHeight=0.03
+none | add a lawn with sprinklers | ACT flora.add_lawn irrigation=sprinkler
+lawn | mow the lawn to 25 mm | ACT flora.edit_lawn mowHeight=0.025
+lawn | irrigate the lawn with drip irrigation | ACT flora.edit_lawn irrigation=drip
+lawn | water the lawn with a hose | ACT flora.edit_lawn irrigation=hose
+lawn | stop the irrigation | ACT flora.edit_lawn irrigation=none
+lawn | cut the grass 1 inch shorter | ACT flora.edit_lawn mowHeight.add=-0.0254
+lawn | mow it 20 percent shorter | ACT flora.edit_lawn mowHeight.scale=0.8
+tree | make the tree 3 m taller | ACT flora.edit_tree height.add=3
+tree | make it 20 percent taller | ACT flora.edit_tree height.scale=1.2
+tree | change the tree to a ginkgo | ACT flora.edit_tree species=ginkgo-biloba
+tree | show the tree in autumn | ACT flora.edit_tree season=autumn
+tree | make the tree 15 m tall | ACT flora.edit_tree height=15
+tree | make the tree twice as tall | ACT flora.edit_tree height.scale=2
+tree | show it in winter | ACT flora.edit_tree season=winter
+tree | make it 10 ft taller | ACT flora.edit_tree height.add=3.048
+none | make the tree taller | ASK flora.edit_tree
+tree | make the tree taller | ASK flora.edit_tree
+tree | change the tree | ASK flora.edit_tree
+# ---------------------------------------------------------------- sun and shadows
+none | set the sun to 5.30 pm on June 21 | ACT sun.set time=17:30 date=2026-06-21
+none | sun at 9 am | ACT sun.set time=09:00
+none | set the sun to 17:30 | ACT sun.set time=17:30
+none | put the sun at 5:30pm on 21 June | ACT sun.set time=17:30 date=2026-06-21
+none | sun at noon on March 1 | ACT sun.set time=12:00 date=2026-03-01
+none | show the sun at midnight | ACT sun.set time=00:00
+none | set the sun to 2.45 pm tomorrow | ACT sun.set time=14:45 date=2026-03-16
+none | set the sun to 8:15 am on 2026-07-04 | ACT sun.set time=08:15 date=2026-07-04
+none | set the sun to 5 pm on the 3rd of April | ACT sun.set time=17:00 date=2026-04-03
+none | set the sun to 5.30 | ASK sun.set
+none | set the sun to 5 on June 21 | ASK sun.set
+none | set the sun to 03/04/2026 at noon | ASK sun.set
+none | set the sun to 13/04/2026 at noon | ACT sun.set time=12:00 date=2026-04-13
+none | set the sun to 25:70 | ASK
+site | when does the sun set tomorrow | ACT sun.query what=sunset date=2026-03-16
+none | when does the sun rise in Kyoto on March 1 | ACT sun.query what=sunrise date=2026-03-01 place=Kyoto
+none | what time is sunset in Nairobi on June 21 | ACT sun.query what=sunset date=2026-06-21 place=Nairobi
+none | where is the sun at noon on December 21 in Valparaiso | ACT sun.query what=position time=12:00 date=2026-12-21 place=Valparaiso
+none | how long is the day in Bern on June 21 | ACT sun.query what=daylength date=2026-06-21 place=Bern
+none | when is solar noon in Austin on March 20 | ACT sun.query what=noon date=2026-03-20 place=Austin
+none | when does the sun rise | ASK sun.query
+lat=47 | shadow study for the summer solstice | ACT sun.study kind=shadows date=2026-06-21
+lat=-33 | shadow study for the summer solstice | ACT sun.study kind=shadows date=2026-12-21
+none | shadow study for the summer solstice | ASK sun.study
+none | sun hours on the winter solstice in Bern | ACT sun.study kind=hours date=2026-12-21 place=Bern
+none | sun hours from June 1 to June 30 | ACT sun.study kind=hours date.from=2026-06-01 date.to=2026-06-30
+none | sun hours on June 21 | ACT sun.study kind=hours date=2026-06-21
+none | shadows at the March equinox in Kyoto | ACT sun.study kind=shadows date=2026-03-20 place=Kyoto
+none | make a series of pictures of the light on June 21 | ACT sun.series date=2026-06-21
+none | light series for 21 December in Valparaiso | ACT sun.series date=2026-12-21 place=Valparaiso
+none | how many hours of sun does the facade get | ACT sun.study kind=hours
+# ---------------------------------------------------------------- city
+building | make the selected building 3 m taller | ACT city.edit height.add=3
+building | set the building height to 12 m | ACT city.edit height=12
+building | make the building 20 percent taller | ACT city.edit height.scale=1.2
+building | lower the building by 2 m | ACT city.edit height.add=-2
+building | change the roof to hip | ACT city.edit roof=Hip
+building | make the roof flat | ACT city.edit roof=Flat
+building | give the building a gable roof | ACT city.edit roof=Gable
+building | delete the selected building | ACT city.edit delete=true
+building | lock the building | ACT city.edit lock=true
+building | make it 5 ft taller | ACT city.edit height.add=1.524
+building | set the height to 40 ft | ACT city.edit height=12.192
+none | make the building 3 m taller | ASK city.edit
+tree | make the building 3 m taller | ASK city.edit
+building | change the roof | ASK city.edit
+building | make the building bigger | ASK
+none | export the city as CityJSON | ACT city.export format=cityjson
+none | export the buildings to IFC | ACT city.export format=ifc
+none | export the city to glTF | ACT city.export format=gltf
+none | export the city as DXF | ACT city.export format=dxf
+none | export the city to OBJ | ACT city.export format=obj
+none | update the city | ACT city.update
+none | show the city report | ACT city.report
+none | build the buildings from the point cloud | ACT city.build
+none | export the city | ASK city.export
+# ---------------------------------------------------------------- places
+none | go to Kyoto | ACT place.locate place=Kyoto
+none | locate Valparaiso, Chile | ACT place.locate place=Valparaiso, Chile
+none | show me Bern | ACT place.locate place=Bern
+none | zoom to 47.37, 8.54 | ACT place.locate place=47.37, 8.54
+none | load the terrain of Nairobi | ACT place.locate place=Nairobi
+none | what data is available for Nairobi | ACT place.providers place=Nairobi
+none | which lidar providers cover Austin | ACT place.providers place=Austin what=lidar
+none | go to | ASK place.locate
+# ---------------------------------------------------------------- geometry
+fence | rotate the selected part to line up with the other parts of the fence | ACT geom.rotate_to_peers
+fence | align this panel with the others | ACT geom.rotate_to_peers
+fence | line it up with the other posts | ACT geom.rotate_to_peers
+fence | make the selected part parallel to the other parts | ACT geom.rotate_to_peers
+fence | straighten the selected part with the rest of the fence | ACT geom.rotate_to_peers
+none | rotate the selected part to line up with the other parts of the fence | ASK geom.rotate_to_peers
+fence | rotate the part 90 degrees | ACT geom.rotate angle=90
+fence | rotate it 45 degrees clockwise | ACT geom.rotate angle=-45
+fence | turn it 30 degrees counterclockwise | ACT geom.rotate angle=30
+fence | rotate it by 15 degrees | ACT geom.rotate angle=15
+fence | rotate it | ASK geom.rotate
+fence | move the selected object 2 m north | ACT geom.move dy=2
+fence | move it 5 ft east | ACT geom.move dx=1.524
+fence | move it 3 m up | ACT geom.move dz=3
+fence | move it 50 cm west | ACT geom.move dx=-0.5
+fence | move it 2 m | ASK geom.move
+fence | scale it to 50 percent | ACT geom.scale factor=0.5
+fence | make it twice as big | ACT geom.scale factor=2
+fence | scale it by 50 percent | ASK geom.scale
+none | move it 2 m north | ASK geom.move
+# ---------------------------------------------------------------- materials and sky (delegated to the material module)
+wall | make the selected wall red brick | ACT material.apply material=brick-red scope=selection
+wall | put red brick on the wall | ACT material.apply material=brick-red
+roof | make the selected roof slate | ACT material.apply material=roof-slate scope=selection
+wall | make the wall white marble | ACT material.apply material=marble-white
+wall | cover the wall in rough concrete | ACT material.apply material=concrete-rough
+none | make all the roofs clay tiles | ACT material.apply material=roof-clay-tiles scope=roofs
+none | put cobblestones on the ground | ACT material.apply material=cobblestone scope=ground
+none | all the water calm water | ACT material.apply material=water-calm scope=water
+none | overcast sky | ACT sky.set sky=overcast
+none | set the sky to sunset | ACT sky.set sky=sunset
+none | golden hour | ACT sky.set sky=golden-hour
+none | list the materials | ACT material.list
+wall | make it shinier | ACT material.adjust
+wall | rotate the texture 45 degrees | ACT material.adjust
+wall | make the wall red brick, not concrete | ACT material.apply material=brick-red
+none | make the wall red brick | ASK
+# ---------------------------------------------------------------- undo, cancel, help
+none | undo | ACT meta.undo
+none | undo that | ACT meta.undo
+none | cancel that | ACT meta.cancel
+none | never mind | ACT meta.cancel
+none | forget it | ACT meta.cancel
+none | what can you do | ACT meta.help
+none | help | ACT meta.help
+none | help me with trees | ACT meta.help
+# ---------------------------------------------------------------- not yet built modules (honest answer)
+none | give me the site report | NA env.report
+none | what is the weather like here | NA env.weather
+none | what is the soil here | NA env.soil
+none | is there a flood risk | NA env.hazards
+none | which plants suit my garden | NA plants.suggest
+none | design a garden for me | NA plants.garden
+none | render an image | NA render.image
+none | make a turntable animation | NA render.animation
+none | export the scene as glTF | NA render.export
+none | export to USDZ | NA render.export
+none | switch to the real-time look | NA render.look
+# ---------------------------------------------------------------- negation
+wall | don't make the wall red | NOP
+wall | do not make the wall brick | NOP
+fence | do not rotate the part | NOP
+none | I don't want any trees here | NOP
+none | no trees please | NOP
+none | don't add a dog | NOP
+none | never add people | NOP
+none | don't undo | NOP
+none | do not plant a tree | NOP
+person | don't make him older | NOP
+person | do not make her taller | NOP
+person | not 2 years older | NOP
+none | please do not delete anything | NOP
+building | don't delete the building | NOP
+building | do not change the roof | NOP
+tree | don't make the tree taller | NOP
+none | without adding anything, show me Kyoto | ACT place.locate place=Kyoto
+person | don't make her older, make her taller by 5 cm | ACT figure.edit height.add=0.05
+wall | not the roof, the wall: red brick | ACT material.apply material=brick-red
+none | add a dog, not a cat | ACT figure.add_animal species=Dog
+none | add a cat instead of a dog | ACT figure.add_animal species=Cat
+none | stop adding trees | NOP
+none | I would rather not have a lawn | NOP
+none | do not export the city | NOP
+# ---------------------------------------------------------------- several requests in one sentence
+person | make him 2 years older and 5 cm taller | ACT figure.edit age.add=2 height.add=0.05
+none | add a dog and a cat | ACT figure.add_animal species=Dog && figure.add_animal species=Cat
+none | add a lawn and plant a ginkgo | ACT flora.add_lawn && flora.add_tree species=ginkgo-biloba
+none | go to Kyoto and set the sun to 5 pm on June 21 | ACT place.locate place=Kyoto && sun.set time=17:00 date=2026-06-21
+person | make her run and give her a red jacket | ACT figure.edit activity=Run top=Jacket topColour=Red
+building | make the roof flat and the building 3 m taller | ACT city.edit roof=Flat height.add=3
+none | update the city then export it as IFC | ACT city.update && city.export format=ifc
+none | add a man, then undo | ASK
+# ---------------------------------------------------------------- not requests, nonsense, out of scope
+none | hello | NOP
+none | thanks | NOP
+none | what is the capital of France | NOP
+none | asdf qwer | NOP
+none | tell me a joke | NOP
+none | the weather is nice | NOP
+none | | NOP
+none | 12345 | NOP
+none | ??? | NOP
+none | delete everything | ASK
+none | format my disk | NOP
+none | add | ASK
+none | make it red | ASK
+none | the wall | NOP
+none | plant | ASK flora.add_tree
+# ---------------------------------------------------------------- numbers, units, separators
+none | add a crowd of 2 000 people | ACT figure.add_crowd count=2000
+none | add a crowd of 1.500 people | ASK figure.add_crowd
+none | add a crowd of 1,5 people | ASK
+none | plant 1,200 olive trees in a grid | ACT flora.add_tree species=olea-europaea count=1200 pattern=grid
+none | plant twenty olive trees | ACT flora.add_tree species=olea-europaea count=20
+none | plant twenty-five olive trees | ACT flora.add_tree species=olea-europaea count=25
+none | add a dozen people | ACT figure.add_crowd count=12
+none | plant 3 olive trees 6 m tall | ACT flora.add_tree species=olea-europaea count=3 height=6
+tree | make the tree 1 yard taller | ACT flora.edit_tree height.add=0.9144
+building | set the height to 3 storeys | ASK city.edit
+building | set the height to 1,000 mm | ACT city.edit height=1
+building | set the height to 12.5 m | ACT city.edit height=12.5
+building | set the height to 12,5 m | ACT city.edit height=12.5
+building | set the height to 1,250 m | ASK city.edit
+person | make him 6 ft 2 in tall | ACT figure.edit height=1.8796
+person | make him 6'2" | ACT figure.edit height=1.8796
+person | make her 5 feet tall | ACT figure.edit height=1.524
+person | make him 2 metres tall | ACT figure.edit height=2
+lawn | mow the lawn to 1.5 inches | ACT flora.edit_lawn mowHeight=0.0381
+lawn | mow the lawn to 3 cm | ACT flora.edit_lawn mowHeight=0.03
+lawn | mow the lawn to 30 | ASK flora.edit_lawn
+none | set the sun to 17.30 | ACT sun.set time=17:30
+none | set the sun to 5 o'clock in the evening | ACT sun.set time=17:00
+none | set the sun at half past 4 in the afternoon | ACT sun.set time=16:30
+none | set the sun at quarter to 6 pm | ACT sun.set time=17:45
+none | sun at 7 in the morning | ACT sun.set time=07:00
