@@ -216,7 +216,7 @@ public sealed class TerrainVerify : TerraCommand
 		{
 			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainVerify.9", item6));
 		}
-		RhinoApp.WriteLine((list4.Count == 0) ? Terra.Core.Localization.T("cmd.TerrainVerify.1") : Terra.Core.Localization.F("cmd.TerrainVerify.2", list4.Count));
+		RhinoApp.WriteLine((list4.Count == 0) ? Terra.Core.Localization.T("cmd.TerrainVerify.keysOk") : Terra.Core.Localization.F("cmd.TerrainVerify.keysMissing", list4.Count));
 		if (list4.Count > 0)
 		{
 			num++;

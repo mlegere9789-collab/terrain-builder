@@ -4582,6 +4582,16 @@
     "Terra.Tests.Fix.TraceabilityTests.EveryFixCRowNamesRealTests",
     "Terra.Tests.Fix.TraceabilityTests.EveryFixTestIsCoveredByARow"
    ]
+  },
+  {
+   "id": "FUX-16",
+   "module": "UX-RESID",
+   "feature": "R1: one string key is one message: the Rhino layer is scanned for a key used with different argument counts, a prompt and a message sharing a key, Loc.F argument counts that differ from the placeholders and Loc.T texts with placeholders; the collisions of BuildRunner, TerrainSection, TerrainVerify, TerrainProbe, TerrainOrigin and TerrainSettings have their own keys in English and French",
+   "tests": [
+    "Terra.Tests.Ux.StringKeyUseGuardTests.NoStringKeyOfTheRhinoLayerIsSharedByTwoDifferentMessages",
+    "Terra.Tests.Ux.StringKeyUseGuardTests.TheFourCollidingKeysAndTheirSiblingsNowHaveOneTextEach",
+    "Terra.Tests.Ux.StringKeyUseGuardTests.TheGuardFailsOnTheFourOriginalCollisionsAndOnOtherMisuse"
+   ]
   }
  ],
  "schema": 1,

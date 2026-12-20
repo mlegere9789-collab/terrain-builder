@@ -4735,5 +4735,18 @@
  "cmd.dl.imgfail": "The imagery download failed: {0}",
  "cmd.opt.RawCoordinates": "RawCoordinates",
  "cmd.TerrainOrigin.fixX": "X (in the coordinate system of the model)",
- "cmd.TerrainOrigin.fixY": "Y (in the coordinate system of the model)"
+ "cmd.TerrainOrigin.fixY": "Y (in the coordinate system of the model)",
+ "cmd.BuildRunner.grouped": "{0} object(s) grouped.",
+ "cmd.BuildRunner.groupedLocked": "{0} object(s) grouped and locked (TerrainUnlock to edit).",
+ "cmd.TerrainOrigin.default": "Origin: default (area south-west corner rounded to 100 m).",
+ "cmd.TerrainOrigin.stored": "Origin choice stored.",
+ "cmd.TerrainProbe.unreadable": "That position could not be read.",
+ "cmd.TerrainProbe.node": "Nearest source node (col {0}, row {1}) at ({2:F2}, {3:F2}): {4} m",
+ "cmd.TerrainProbe.nonode": "No source node with data at that position (outside the tiles or nodata).",
+ "cmd.TerrainSection.start": "Section start (Curve follows a curve)",
+ "cmd.TerrainSection.startNext": "Start of the next section ({0} so far; Enter to finish)",
+ "cmd.TerrainSettings.redacted": "Personal paths and the user name are removed from the log.",
+ "cmd.TerrainSettings.fullPaths": "The log keeps full paths.",
+ "cmd.TerrainVerify.keysOk": "Object information: every object of this job carries all eight keys.",
+ "cmd.TerrainVerify.keysMissing": "Object information: {0} object(s) lack keys."
 }

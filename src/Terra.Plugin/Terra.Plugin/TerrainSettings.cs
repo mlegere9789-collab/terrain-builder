@@ -99,7 +99,7 @@ public sealed class TerrainSettings : TerraCommand
 			{
 				TerraPlugin.LogRedact = !TerraPlugin.LogRedact;
 				((PlugIn)TerraPlugin.Instance).Settings.SetBool("logRedact", TerraPlugin.LogRedact);
-				RhinoApp.WriteLine(TerraPlugin.LogRedact ? Terra.Core.Localization.T("cmd.TerrainSettings.1") : Terra.Core.Localization.T("cmd.TerrainSettings.2"));
+				RhinoApp.WriteLine(TerraPlugin.LogRedact ? Terra.Core.Localization.T("cmd.TerrainSettings.redacted") : Terra.Core.Localization.T("cmd.TerrainSettings.fullPaths"));
 			}
 			else if (index == num7)
 			{

@@ -4735,5 +4735,18 @@
  "cmd.dl.imgfail": "Le téléchargement des images a échoué : {0}",
  "cmd.opt.RawCoordinates": "CoordonneesBrutes",
  "cmd.TerrainOrigin.fixX": "X (dans le système de coordonnées du modèle)",
- "cmd.TerrainOrigin.fixY": "Y (dans le système de coordonnées du modèle)"
+ "cmd.TerrainOrigin.fixY": "Y (dans le système de coordonnées du modèle)",
+ "cmd.BuildRunner.grouped": "{0} objet(s) groupé(s).",
+ "cmd.BuildRunner.groupedLocked": "{0} objet(s) groupé(s) et verrouillé(s) (TerrainUnlock pour les modifier).",
+ "cmd.TerrainOrigin.default": "Origine : par défaut (angle sud-ouest de la zone arrondi à 100 m).",
+ "cmd.TerrainOrigin.stored": "Choix de l'origine enregistré.",
+ "cmd.TerrainProbe.unreadable": "Cette position n'a pas pu être lue.",
+ "cmd.TerrainProbe.node": "Nœud source le plus proche (colonne {0}, ligne {1}) en ({2:F2}, {3:F2}) : {4} m",
+ "cmd.TerrainProbe.nonode": "Aucun nœud source avec des données à cette position (hors des tuiles, ou sans donnée).",
+ "cmd.TerrainSection.start": "Début de la coupe (Courbe suit une courbe)",
+ "cmd.TerrainSection.startNext": "Début de la coupe suivante ({0} jusqu'ici ; Entrée pour terminer)",
+ "cmd.TerrainSettings.redacted": "Les chemins personnels et le nom d'utilisateur sont retirés du journal.",
+ "cmd.TerrainSettings.fullPaths": "Le journal garde les chemins complets.",
+ "cmd.TerrainVerify.keysOk": "Informations des objets : chaque objet de ce travail porte les huit clés.",
+ "cmd.TerrainVerify.keysMissing": "Informations des objets : {0} objet(s) n'ont pas toutes les clés."
 }

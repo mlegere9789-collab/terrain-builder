@@ -555,7 +555,7 @@ public sealed class FloraDialog : Dialog<FloraDialogResult>
 			double area = _ctx.AreaM2;
 			string water = FloraText.F("flora.plan.water", Math.Round(plan.AnnualIrrigationGrossMm, 0), Math.Round(plan.AnnualWaterM3(Math.Max(area, 1.0)), 1));
 			string seed = area > 0 ? "  " + FloraText.F("flora.plan.seed", FloraText.SeedText(new LawnResultSeed(spec.Mix.SeedKg(area)))) : "";
-			_planSummary.Text = FloraText.F("flora.zone.label", zone) + (FloraSite.ZoneWasGuessed(_s.Get("Lawn.ClimateZone")) ? " (" + Localization.T("flora.zone.guess").Replace("{0}", zone) + ")" : "") + "\n" + water + "\n" + FloraText.F("flora.plan.mowings", Math.Round(plan.AnnualMowings, 0)) + "\n" + FloraText.F("flora.plan.green", Math.Round(LawnCare.GreennessOn(plan, spec.Date) * 100.0, 0)) + seed;
+			_planSummary.Text = FloraText.F("flora.zone.label", zone) + (FloraSite.ZoneWasGuessed(_s.Get("Lawn.ClimateZone")) ? " (" + Localization.F("flora.zone.guess", zone) + ")" : "") + "\n" + water + "\n" + FloraText.F("flora.plan.mowings", Math.Round(plan.AnnualMowings, 0)) + "\n" + FloraText.F("flora.plan.green", Math.Round(LawnCare.GreennessOn(plan, spec.Date) * 100.0, 0)) + seed;
 			TableLayout t = new TableLayout { Spacing = new Size(10, 2) };
 			TableRow head = new TableRow();
 			foreach (string h in FloraText.PlanHeader())

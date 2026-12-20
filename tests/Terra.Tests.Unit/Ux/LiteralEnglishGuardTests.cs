@@ -18,7 +18,7 @@ public sealed class LiteralEnglishGuardTests
 {
 	private static readonly string[] Projects = { "Terra.Plugin", "Terra.Rhino", "Terra.UI", "Terra.Gh" };
 
-	private static IEnumerable<string> Files()
+	internal static IEnumerable<string> Files()
 	{
 		string src = Path.Combine(RepoRoot.Path, "src");
 		foreach (string p in Projects)
@@ -82,7 +82,7 @@ public sealed class LiteralEnglishGuardTests
 		return sb.ToString();
 	}
 
-	private static bool StringStart(string s, int i)
+	internal static bool StringStart(string s, int i)
 	{
 		if (s[i] == '"') return true;
 		if (s[i] == '$' && i + 1 < s.Length && (s[i + 1] == '"' || (s[i + 1] == '@' && i + 2 < s.Length && s[i + 2] == '"'))) return true;
@@ -90,7 +90,7 @@ public sealed class LiteralEnglishGuardTests
 		return false;
 	}
 
-	private static int StringEnd(string s, int i)
+	internal static int StringEnd(string s, int i)
 	{
 		bool interp = false, verbatim = false;
 		int j = i;
@@ -122,7 +122,7 @@ public sealed class LiteralEnglishGuardTests
 		return s.Length;
 	}
 
-	private static int HoleEnd(string s, int j)
+	internal static int HoleEnd(string s, int j)
 	{
 		int depth = 0;
 		while (j < s.Length)
@@ -142,7 +142,7 @@ public sealed class LiteralEnglishGuardTests
 		return s.Length;
 	}
 
-	private static string ArgsOf(string s, int open)
+	internal static string ArgsOf(string s, int open)
 	{
 		int depth = 0, j = open;
 		while (j < s.Length)

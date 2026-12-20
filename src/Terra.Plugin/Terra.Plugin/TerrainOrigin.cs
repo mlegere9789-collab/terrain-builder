@@ -109,7 +109,7 @@ public sealed class TerrainOrigin : TerraCommand
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine((job.OriginChoice == null) ? Terra.Core.Localization.T("cmd.TerrainOrigin.1") : Terra.Core.Localization.T("cmd.TerrainOrigin.2"));
+			RhinoApp.WriteLine((job.OriginChoice == null) ? Terra.Core.Localization.T("cmd.TerrainOrigin.default") : Terra.Core.Localization.T("cmd.TerrainOrigin.stored"));
 			return (Result)0;
 		}
 		return (Result)1;

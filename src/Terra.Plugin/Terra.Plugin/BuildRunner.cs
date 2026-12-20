@@ -616,7 +616,7 @@ public static class BuildRunner
 					if (documentActions.Group)
 					{
 						int value3 = ResultGrouping.GroupAndLock(doc, jobId, group: true, documentActions.Lock);
-						RhinoApp.WriteLine(documentActions.Lock ? Terra.Core.Localization.F("cmd.BuildRunner.1", value3) : Terra.Core.Localization.F("cmd.BuildRunner.2", value3));
+						RhinoApp.WriteLine(documentActions.Lock ? Terra.Core.Localization.F("cmd.BuildRunner.groupedLocked", value3) : Terra.Core.Localization.F("cmd.BuildRunner.grouped", value3));
 					}
 					else if (document.GroupResult || document.LockResult)
 					{
