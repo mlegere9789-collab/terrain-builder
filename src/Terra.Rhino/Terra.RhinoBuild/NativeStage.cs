@@ -63,7 +63,10 @@ public static class NativeStage
 	public static Mesh? BrepToMesh(Brep brep, string what = "Meshing the Brep")
 	{
 		Brep copy = brep.DuplicateBrep();
-		Mesh val = Run(what, delegate(WorkContext ctx)
+		Mesh val;
+		try
+		{
+		val = Run(what, delegate(WorkContext ctx)
 		{
 			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0011: Expected O, but got Unknown
@@ -83,6 +86,11 @@ public static class NativeStage
 		{
 			((CommonObject)m).Dispose();
 		});
+		}
+		finally
+		{
+			((CommonObject)copy).Dispose(); // the standalone copy the worker meshed (AUD-2 m-9)
+		}
 		if (val.Faces.Count != 0)
 		{
 			return val;

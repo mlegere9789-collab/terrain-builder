@@ -367,9 +367,15 @@ internal sealed class WizardSession : IDisposable
 							((DisplayConduit)previewConduit).Enabled = true;
 							wizardSession._conduit = previewConduit;
 						}
+						Mesh replaced = _conduit.Preview;
 						_conduit.Preview = mesh;
 						((DisplayConduit)_conduit).Enabled = true;
 						_doc.Views.Redraw();
+						replaced?.Dispose(); // the previous preview mesh is no longer drawn (AUD-2 m-9)
+					}
+					else
+					{
+						mesh.Dispose(); // the result arrived after the generation changed or the session closed: nobody will draw it
 					}
 				}, Array.Empty<object>());
 			}
@@ -401,6 +407,8 @@ internal sealed class WizardSession : IDisposable
 		if (!keepConduit && _conduit != null)
 		{
 			_conduit.Close();
+			_conduit.Preview?.Dispose(); // this session made it
+			_conduit.Preview = null;
 			_conduit = null;
 			_doc.Views.Redraw();
 		}

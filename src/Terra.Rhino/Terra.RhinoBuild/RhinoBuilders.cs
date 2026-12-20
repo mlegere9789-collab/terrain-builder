@@ -454,11 +454,13 @@ public static class RhinoBuilders
 			else
 			{
 				val2 = (GeometryBase)(object)val4;
+				((CommonObject)val).Dispose(); // the Brep replaces the mesh: the mesh is not used again (AUD-2 m-9)
 			}
 		}
 		else
 		{
 			list.Add($"{part.Name}: the Brep is not valid, not solid or its volume differs from the verified mesh; the verified mesh was kept instead (IsValid={((CommonObject)val4).IsValid}, IsSolid={val4.IsSolid}).");
+			((CommonObject)val4).Dispose(); // the rejected Brep
 		}
 		goto IL_0591;
 	}

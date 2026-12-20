@@ -140,7 +140,16 @@ internal static class FigureCommands
 				e.Display.PopModelTransform();
 			};
 		}
-		GetResult r = gp.Get();
+		GetResult r;
+		try
+		{
+			r = gp.Get();
+		}
+		finally
+		{
+			FigureWork.DisposePreview(preview); // the preview meshes and materials are native objects (AUD-2 m-9)
+			preview = null;
+		}
 		if (r == GetResult.Point)
 		{
 			point = gp.Point();
