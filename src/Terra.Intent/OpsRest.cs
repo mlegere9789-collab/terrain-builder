@@ -999,6 +999,29 @@ public sealed class RenderCommandModule : IIntentModule
 	}
 }
 
+/// <summary>The plant operations, wired to the garden tools of the plants module.</summary>
+public sealed class PlantsCommandModule : IIntentModule
+{
+	public string Name => "Plants";
+
+	public IEnumerable<IntentOperation> Operations
+	{
+		get
+		{
+			foreach (IntentOperation s in BuiltinOperations.Stubs())
+			{
+				NotYetOp stub = s as NotYetOp;
+				if (stub == null || !stub.Id.StartsWith("plants.", StringComparison.Ordinal))
+				{
+					continue;
+				}
+				Bilingual plan = new Bilingual("Open the garden tools (TerrainGarden): the plants that suit the place, by climate and hardiness, and the garden plan. It works offline.", "Ouvrir les outils de jardin (TerrainGarden) : les plantes qui conviennent au lieu, selon le climat et la rusticité, et le plan du jardin. Fonctionne hors ligne.");
+				yield return new ModuleCommandOp(stub, plan);
+			}
+		}
+	}
+}
+
 public static class BuiltinOperations
 {
 	public static IEnumerable<IntentOperation> Create()

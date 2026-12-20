@@ -127,6 +127,10 @@ public class OperationRegistryTests
 			Assert.Equal(op, r.Calls.Single().Operation);
 		}
 		Assert.Equal(Decision.Unavailable, e.Parse("which plants suit my garden", ctx).Decision);
+		Assert.Equal(2, e.Registry.RegisterModule(new PlantsCommandModule()));
+		Assert.Equal("plants.suggest", e.Parse("which plants suit my garden", ctx).Calls.Single().Operation);
+		Assert.Equal("plants.garden", e.Parse("design a garden for me", ctx).Calls.Single().Operation);
+		Assert.True(e.Registry.All.All(o => o.Availability == Availability.Available));
 		IntentSession s = new IntentSession(e, new FakeHost(), () => ctx);
 		SessionView v = s.Submit("give me the site report");
 		Assert.Equal(ViewKind.PlanReady, v.Kind);

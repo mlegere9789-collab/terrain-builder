@@ -1,0 +1,354 @@
+# Trees of the Mediterranean, the subtropics, the tropics and the southern hemisphere. AUTHORED knowledge; classes and ranges only.
+@Jacaranda|Bignoniaceae|tree|6|9-11|ST+MD+TR|SAT|M|F|F|3|2|sp|purple|deciduous,ornamental,shade-tree,semi-evergreen|-|H
+mimosifolia|Jacaranda|Jacaranda|z=9-11;n=SAN,SAT;i=AFS,AUS,MED
+@Olea|Oleaceae|tree|4|8-11|MD+ST+AR|MED|D|F|S|2|2|sp|white|evergreen,fruit,drought-tolerant,long-lived|-|H
+europaea|Olive|Olivier|z=8-11;r=fruit:warm:half:plant:0;i=AUS,AFS,NAM
+africana|Wild olive|Olivier sauvage|n=AFS,AFE;h=5;z=9-11;k=ST+AR+TR+MD;q=M
+@Ceratonia|Fabaceae|tree|5|9-11|MD+AR+ST|MED|D|F|S|2|2|au|brown|evergreen,drought-tolerant,fruit,nitrogen-fixer|-|H
+siliqua|Carob|Caroubier|z=9-11;r=fruit:warm:tender:plant:0
+@Laurus|Lauraceae|tree|4|7-10|MD+OC+ST|MED|M|FPS|S|2|2|sp|yellow|evergreen,aromatic,herb,hedge|herb:any:half:plant:0|H
+nobilis|Bay laurel|Laurier-sauce|z=7-10
+azorica|Azores laurel|Laurier des Açores|n=MED;z=9-10
+@Cinnamomum|Lauraceae|tree|6|9-11|ST+TR+MD|EAS|M|FP|M|2|2|sp|white|evergreen,aromatic,shade-tree|-|H
+camphora|Camphor tree|Camphrier|z=8-11;i=NAM,AUS,AFS,CAM
+verum|Cinnamon|Cannelier de Ceylan|n=SAS;h=5;z=11-12;k=TR;r=herb:warm:tender:plant:0;q=M
+cassia|Chinese cinnamon|Cannelier de Chine|n=EAS;h=5;z=10-12;k=TR+ST;r=herb:warm:tender:plant:0
+@Eucalyptus|Myrtaceae|tree|7|8-11|MD+ST+OC+AR|AUS|D|F|F|3|3|su|white|evergreen,aromatic,shade-tree,fast-growing,flammable|-|H
+globulus|Blue gum|Eucalyptus commun|z=8-10;k=MD+OC+ST;i=MED,AFS,SAN,NAM
+camaldulensis|River red gum|Eucalyptus rouge|z=8-11;k=AR+MD+ST+TR;w=M;i=MED,AFS,NAM
+viminalis|Manna gum||z=8-10;k=OC+MD
+gunnii|Cider gum|Gommier cidre|n=AUS;h=6;z=7-10;k=OC+MD;t=+grey-foliage
+pauciflora|Snow gum|Gommier des neiges|n=AUS;h=5;z=7-9;k=OC
+niphophila|Alpine snow gum||n=AUS;h=5;z=7-9;k=OC;t=+snake-bark
+dalrympleana|Mountain gum||z=7-9;k=OC;t=+peeling-bark
+citriodora|Lemon-scented gum||n=AUS;z=9-11;k=ST+TR;t=+fragrant-leaf
+maculata|Spotted gum||n=AUS;z=9-11;k=ST
+melliodora|Yellow box||n=AUS;z=8-10;k=MD+ST;p=3
+leucoxylon|Yellow gum||n=AUS;h=6;z=8-10;k=MD;c=pink;p=3
+ficifolia|Red-flowering gum||n=AUS;h=5;z=9-11;k=MD;c=red;b=su;g=M
+robusta|Swamp mahogany||n=AUS;z=9-11;k=ST;w=W
+saligna|Sydney blue gum||n=AUS;z=9-11;k=ST
+grandis|Flooded gum||n=AUS;h=8;z=9-11;k=ST;g=F
+tereticornis|Forest red gum||n=AUS;z=9-11;k=ST
+botryoides|Bangalay||n=AUS;z=9-11;k=ST+MD;t=+coastal
+cladocalyx|Sugar gum||n=AUS;z=8-11;k=MD+AR;w=D
+sideroxylon|Mugga ironbark||n=AUS;z=8-10;k=MD+ST;c=pink
+nicholii|Narrow-leaved peppermint||n=AUS;h=5;z=8-10;k=OC+MD
+polyanthemos|Red box||n=AUS;h=5;z=8-10;k=MD+ST
+rudis|Desert gum||n=AUS;h=5;z=9-11;k=MD+AR
+microtheca|Coolabah||n=AUS;h=5;z=9-11;k=AR;w=M
+coolabah|Coolabah||n=AUS;h=5;z=9-11;k=AR;q=M
+regnans|Mountain ash||n=AUS;h=8;z=8-10;k=OC;w=W;q=M
+obliqua|Messmate||n=AUS;z=8-10;k=OC
+delegatensis|Alpine ash||n=AUS;z=8-9;k=OC;q=M
+marginata|Jarrah||n=AUS;z=9-11;k=MD;q=M
+diversicolor|Karri||n=AUS;h=8;z=9-10;k=MD;q=M
+erythrocorys|Red-cap gum||n=AUS;h=5;z=9-11;k=MD;c=yellow
+torquata|Coral gum||n=AUS;h=4;z=9-11;k=MD+AR;c=pink
+caesia|Gungurru||n=AUS;h=4;z=9-11;k=MD;c=pink;q=M
+macrocarpa|Mottlecah||n=AUS;h=3;f=shrub;z=9-11;k=MD+AR;c=red;t=+grey-foliage
+pulverulenta|Silver-leaved mountain gum||n=AUS;h=4;z=8-10;k=OC;t=+grey-foliage
+cinerea|Argyle apple||n=AUS;h=5;z=8-10;k=OC+MD;t=+grey-foliage
+perriniana|Spinning gum||n=AUS;h=5;z=8-10;k=OC;t=+grey-foliage
+neglecta|Omeo gum||n=AUS;h=5;z=7-9;k=OC;q=M
+parvula|Small-leaved gum||n=AUS;h=5;z=7-9;k=OC;q=M
+coccifera|Tasmanian snow gum||n=AUS;h=5;z=7-9;k=OC;q=M
+johnstonii|Tasmanian yellow gum||n=AUS;z=8-9;k=OC;q=M
+urnigera|Urn gum||n=AUS;h=5;z=7-9;k=OC;q=M
+@Corymbia|Myrtaceae|tree|7|9-11|ST+MD+TR|AUS|D|F|F|3|3|su|white|evergreen,shade-tree,flammable|-|M
+citriodora|Lemon-scented gum|Eucalyptus citronné|k=ST+TR;t=+fragrant-leaf
+ficifolia|Red flowering gum||h=5;c=red;k=MD;g=M
+maculata|Spotted gum||k=ST
+calophylla|Marri||k=MD;h=7;q=M
+@Angophora|Myrtaceae|tree|6|9-11|ST+MD|AUS|D|F|M|3|3|su|white|evergreen,shade-tree,peeling-bark|-|M
+costata|Sydney red gum||k=ST
+floribunda|Rough-barked apple||k=ST+MD;h=6
+@Acacia|Fabaceae|tree|5|8-11|MD+ST+AR|AUS|D|F|F|3|3|sp|yellow|evergreen,nitrogen-fixer,drought-tolerant,fast-growing|-|M
+dealbata|Silver wattle|Mimosa argenté|z=8-10;k=MD+OC+ST;i=MED,AFS,NZL,EUR;b=wi;t=+grey-foliage
+decurrens|Green wattle||z=8-10;k=MD+OC;b=wi;i=AFS
+mearnsii|Black wattle|Acacia noir|z=8-11;k=ST+MD+OC;i=AFS,AFE,MED,SAN,MAD
+melanoxylon|Blackwood|Acacia à bois noir|h=6;z=8-10;k=OC+MD+ST;i=AFS,MED,NZL,SAN
+saligna|Golden wreath wattle||h=4;z=9-11;k=MD+AR;i=AFS,MED,SAN
+longifolia|Sydney golden wattle||h=4;z=8-10;k=MD+OC+ST;i=AFS,MED,NZL,SAN
+pycnantha|Golden wattle||h=4;z=8-10;k=MD+OC;i=AFS
+baileyana|Cootamundra wattle|Mimosa de Bailey|h=4;z=8-10;k=MD+OC;t=+grey-foliage;b=wi;i=AFS,NZL
+podalyriifolia|Mount Morgan wattle||h=4;z=9-10;k=MD+ST;t=+grey-foliage;b=wi
+retinodes|Wirilda|Mimosa de quatre-saisons|h=4;z=8-10;k=MD+OC;b=yr
+farnesiana|Sweet acacia|Cassie|n=CAM,SAT;h=4;z=8-11;k=AR+ST+MD;t=+thorny,fragrant;i=AUS,AFS,MED,SEA
+aneura|Mulga||h=4;z=9-11;k=AR;q=M
+salicina|Cooba||h=5;z=9-11;k=AR+ST;q=M
+stenophylla|River cooba||h=5;z=9-11;k=AR;w=M
+cyclops|Coastal wattle||h=4;z=9-11;k=MD;t=+coastal;i=AFS,MED
+cultriformis|Knife-leaf wattle||h=3;f=shrub;z=8-10;k=MD+OC;t=+grey-foliage
+verticillata|Prickly Moses||h=4;f=shrub;z=8-10;k=OC+MD
+floribunda|Gossamer wattle||h=4;z=9-10;k=ST+MD;q=M
+auriculiformis|Earleaf acacia||n=AUS,SEA;h=6;z=10-12;k=TR;i=CAM,AFS
+mangium|Mangium||n=SEA,AUS;h=6;z=10-12;k=TR;q=M
+koa|Koa||n=PAC;h=6;z=10-11;k=TR+ST;q=M
+karroo|Sweet thorn||n=AFS;h=5;z=8-11;k=ST+AR+MD;t=+thorny;q=M
+@Vachellia|Fabaceae|tree|5|9-12|AR+TR+ST|AFE|D|F|M|3|3|sp|yellow|thorny,drought-tolerant,nitrogen-fixer,shade-tree|-|H
+tortilis|Umbrella thorn|Acacia parasol|n=AFN,AFE,AFS,WAS;z=9-12;k=AR+TR;t=+umbrella
+xanthophloea|Fever tree|Arbre à fièvre|n=AFE,AFS;h=6;z=9-11;k=TR+ST;w=W;t=+bark-yellow
+nilotica|Gum arabic tree|Acacia du Nil|n=AFN,AFE,SAS;z=9-12;k=AR+TR;i=AUS,CAM
+karroo|Sweet thorn||n=AFS;z=8-11;k=ST+AR+MD;q=M
+erioloba|Camel thorn||n=AFS;h=6;z=9-11;k=AR;q=M
+sieberiana|Paperbark thorn||n=AFS,AFE;z=9-11;k=TR+ST;q=M
+@Senegalia|Fabaceae|tree|5|9-12|AR+TR+ST|AFS|D|F|M|2|3|su|yellow|thorny,drought-tolerant,nitrogen-fixer|-|M
+galpinii|Monkey thorn||n=AFS;h=6;z=9-11;k=ST+TR
+senegal|Gum arabic||n=AFN;h=4;z=10-12;k=AR;q=M
+@Ficus|Moraceae|tree|6|9-12|TR+ST+MD|SEA|M|FP|F|2|3|-|-|evergreen,shade-tree,fig|-|H
+benjamina|Weeping fig|Figuier pleureur|n=SAS,SEA,AUS;z=10-12;k=TR+ST;i=CAM,NAM
+macrophylla|Moreton Bay fig||n=AUS;h=7;z=9-11;k=ST+MD+TR
+rubiginosa|Port Jackson fig||n=AUS;z=9-11;k=ST+MD
+elastica|Rubber fig|Caoutchouc|n=SAS,SEA;z=10-12;k=TR
+religiosa|Sacred fig|Figuier des pagodes|n=SAS;z=10-12;k=TR+ST;t=+sacred
+benghalensis|Banyan|Banian|n=SAS;h=7;z=10-12;k=TR+ST;t=+sacred
+virens|White fig||n=SAS,SEA;z=10-12;k=TR+ST
+microcarpa|Chinese banyan|Laurier d'Inde|n=EAS,SEA,AUS;z=10-12;k=TR+ST;i=CAM,NAM
+lyrata|Fiddle-leaf fig|Figuier lyre|n=AFW;h=6;z=10-12;k=TR
+carica|Common fig|Figuier commun|n=MED,WAS;h=4;z=7-10;k=MD+ST+AR;t=+deciduous,fruit;r=fruit:warm:half:plant:0;w=D
+sycomorus|Sycamore fig|Sycomore|n=AFE,AFS,WAS;h=7;z=10-12;k=TR+ST+AR
+natalensis|Natal fig||n=AFS,AFE;z=10-12;k=TR+ST
+sur|Cape fig||n=AFS,AFE;z=10-12;k=TR+ST;q=M
+lutea|Giant-leaved fig||n=AFS,AFW;z=10-12;k=TR;q=M
+racemosa|Cluster fig||n=SAS,SEA,AUS;z=10-12;k=TR
+pumila|Creeping fig||n=EAS;f=climber;h=3;z=8-11;k=ST+TR;t=+woody,evergreen
+auriculata|Elephant ear fig||n=SAS;h=5;z=10-12;k=TR
+altissima|Council tree||n=SEA;h=7;z=10-12;k=TR;q=M
+obliqua|Small-leaved fig||n=AUS,PAC;z=10-12;k=TR+ST;q=M
+@Mangifera|Anacardiaceae|tree|6|10-12|TR+ST|SAS|M|F|M|3|2|dry|yellow|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|H
+indica|Mango|Manguier|z=10-12;h=6
+@Delonix|Fabaceae|tree|5|10-12|TR+ST|MAD|M|F|F|3|2|wet|red|deciduous,ornamental,shade-tree,umbrella|-|H
+regia|Flamboyant|Flamboyant|z=10-12;i=CAM,PAC
+@Tectona|Lamiaceae|tree|7|10-12|TR+ST|SAS|M|F|M|2|2|wet|white|deciduous,timber,shade-tree|-|H
+grandis|Teak|Teck|z=10-12;n=SAS,SEA
+@Swietenia|Meliaceae|tree|7|10-12|TR|SAT|M|F|M|2|2|sp|green|deciduous,timber,shade-tree|-|H
+macrophylla|Big-leaf mahogany|Acajou à grandes feuilles|z=10-12;n=SAT,CAM
+mahagoni|West Indian mahogany|Acajou des Antilles|n=CAM;z=10-12;k=TR+ST;h=6
+@Ceiba|Malvaceae|tree|7|10-12|TR|SAT|M|F|F|3|3|dry|white|deciduous,umbrella,shade-tree|-|H
+pentandra|Kapok|Kapokier|z=10-12;n=SAT,CAM,AFW;h=8
+speciosa|Floss silk tree||n=SAT,SAN;h=6;z=9-11;k=ST+TR;c=pink;t=+thorny
+@Adansonia|Malvaceae|tree|6|10-12|AR+TR|AFS|D|F|S|3|3|wet|white|deciduous,drought-tolerant,umbrella,long-lived|-|H
+digitata|Baobab|Baobab africain|n=AFS,AFN,AFE;z=10-12;k=TR+AR;t=+fruit
+za|Za baobab||n=MAD;z=10-12;k=TR+AR;q=M
+grandidieri|Grandidier's baobab|Baobab de Grandidier|n=MAD;z=10-12;k=TR;q=M
+rubrostipa|Fony baobab||n=MAD;h=5;z=10-12;k=TR+AR;t=+succulent-trunk;q=M
+gregorii|Boab|Baobab australien|n=AUS;h=5;z=10-12;k=TR+AR;q=M
+@Spathodea|Bignoniaceae|tree|6|10-12|TR+ST|AFW|M|F|F|3|2|yr|red|evergreen,ornamental,shade-tree|-|H
+campanulata|African tulip tree|Tulipier du Gabon|z=10-12;i=PAC,SAT,CAM,AUS
+@Grevillea|Proteaceae|tree|6|9-11|OC+MD+ST|AUS|M|F|F|3|3|sp|yellow|evergreen,ornamental,shade-tree|-|H
+robusta|Silky oak||z=9-11;k=OC+ST+TR+MD;i=AFS,PAC
+@Lagerstroemia|Lythraceae|tree|4|7-10|ST+MD+OC+TR|SAS|M|F|M|2|1|su|pink|deciduous,ornamental,small-tree|-|H
+indica|Crape myrtle|Lilas des Indes|z=7-10;n=EAS,SAS;h=4
+speciosa|Queen's crape myrtle||n=SAS,SEA;h=5;z=10-12;k=TR;f=tree
+fauriei|Japanese crape myrtle||n=EAS;h=5;z=6-9;f=tree
+@Quillaja|Quillajaceae|tree|5|8-10|MD+OC|SAN|D|F|S|3|2|su|white|evergreen,drought-tolerant|-|M
+saponaria|Soapbark tree|Quillay|z=8-10
+@Cryptocarya|Lauraceae|tree|5|8-10|MD+OC|SAN|M|FP|S|2|2|sp|green|evergreen,shade-tree|-|M
+alba|Peumo|Peumo|z=8-10
+@Casuarina|Casuarinaceae|tree|6|9-12|TR+ST+MD|AUS|D|F|F|0|2|-|-|evergreen,nitrogen-fixer,coastal,salt-tolerant,drought-tolerant|-|H
+equisetifolia|Beach she-oak|Filao|z=10-12;n=AUS,SEA,PAC;i=CAM,NAM,AFS
+cunninghamiana|River she-oak||n=AUS;h=7;z=9-11;k=ST+MD;w=W
+glauca|Swamp she-oak||n=AUS;h=5;z=9-11;k=ST;w=W;t=+salt-tolerant
+@Allocasuarina|Casuarinaceae|tree|5|8-11|MD+ST+OC|AUS|D|FP|M|0|3|-|-|evergreen,nitrogen-fixer,drought-tolerant|-|M
+verticillata|Drooping sheoak||h=5;z=8-10
+littoralis|Black she-oak||h=5;z=9-11;k=ST
+torulosa|Forest she-oak||h=6;z=9-11;k=ST
+@Brachychiton|Malvaceae|tree|5|9-11|ST+MD+AR|AUS|D|F|M|3|2|su|red|ornamental,drought-tolerant,shade-tree|-|M
+acerifolius|Illawarra flame tree||z=9-11;k=ST+MD;c=red;t=+deciduous
+populneus|Kurrajong||z=8-11;k=MD+AR+ST;c=white;t=+evergreen;h=5
+discolor|Lacebark||z=9-11;k=ST;c=pink;t=+deciduous;h=6
+rupestris|Queensland bottle tree||z=9-11;k=ST+AR;c=yellow;t=+succulent-trunk;h=5
+@Melaleuca|Myrtaceae|tree|4|8-11|ST+MD+TR+OC|AUS|M|F|F|3|3|sp|white|evergreen,wet-tolerant,peeling-bark,coastal|-|H
+quinquenervia|Broad-leaved paperbark|Niaouli|z=9-11;k=ST+TR;n=AUS,PAC;h=5;i=NAM
+linariifolia|Snow-in-summer||z=9-11;k=ST;h=4
+styphelioides|Prickly paperbark||z=9-11;k=ST+MD;h=5
+leucadendra|Weeping paperbark||z=10-12;k=TR+ST;h=5;n=AUS,SEA
+alternifolia|Tea tree|Arbre à thé|h=4;z=9-11;k=ST;t=+aromatic,herb
+bracteata|Black tea-tree||h=4;z=8-11;k=ST+MD
+armillaris|Bracelet honey myrtle||h=4;z=8-11;k=MD+OC;t=+hedge
+citrina|Lemon bottlebrush||h=3;f=shrub;z=9-11;k=ST+MD;c=red
+@Callistemon|Myrtaceae|shrub|4|8-11|ST+MD+OC|AUS|M|F|M|3|3|sp|red|evergreen,ornamental,wet-tolerant|-|H
+citrinus|Crimson bottlebrush|Rince-bouteille|z=8-11
+viminalis|Weeping bottlebrush||h=4;z=9-11;t=+weeping
+salignus|Willow bottlebrush||h=4;z=8-11;c=white
+pallidus|Lemon bottlebrush||h=4;z=8-10;c=yellow
+rigidus|Stiff bottlebrush||h=3;z=8-10
+subulatus|Dense bottlebrush||h=3;z=8-10;k=OC+MD
+@Metrosideros|Myrtaceae|tree|5|9-11|OC+MD+ST|NZL|M|FP|M|3|3|su|red|evergreen,coastal,ornamental|-|H
+excelsa|Pohutukawa|Pohutukawa|z=9-11;t=+salt-tolerant;n=NZL;i=AFS,NAM
+robusta|Northern rata||n=NZL;z=9-10;h=6
+umbellata|Southern rata||n=NZL;z=8-10;h=5
+kermadecensis|Kermadec pohutukawa||n=NZL;h=4;z=9-11
+polymorpha|Ohia lehua||n=PAC;h=5;z=10-11;k=TR;c=red
+@Pittosporum|Pittosporaceae|shrub|5|8-11|OC+MD+ST|NZL|M|FP|M|2|3|sp|brown|evergreen,hedge,fragrant,ornamental|-|H
+tenuifolium|Kohuhu||z=8-10;t=+screen
+crassifolium|Karo||z=9-11;t=+coastal,salt-tolerant
+eugenioides|Tarata||h=5;z=9-10;t=+fragrant
+undulatum|Sweet pittosporum|Pittosporum ondulé|n=AUS;h=5;z=9-11;i=AFS,NZL,MED,CAM,PAC
+tobira|Japanese mock orange|Pittosporum du Japon|n=EAS;h=4;z=8-11;c=white;t=+coastal;b=sp;k=ST+MD+OC
+heterophyllum|Chinese pittosporum||n=EAS;h=3;z=7-9;k=OC+ST
+rhombifolium|Queensland pittosporum||n=AUS;h=5;z=9-11;k=ST
+ralphii|Ralph's pittosporum||n=NZL;h=4;z=9-10
+@Tabebuia|Bignoniaceae|tree|5|10-12|TR+ST|SAT|M|F|M|3|2|dry|yellow|ornamental,deciduous|-|M
+chrysotricha|Golden trumpet tree||z=10-12;k=TR+ST
+rosea|Pink trumpet tree||n=CAM,SAT;z=10-12;k=TR;c=pink
+heterophylla|Pink trumpet tree of the Caribbean||n=CAM;h=4;z=10-12;k=TR;c=pink
+@Handroanthus|Bignoniaceae|tree|6|10-12|TR+ST|SAT|M|F|M|3|2|dry|yellow|ornamental,deciduous,timber|-|M
+impetiginosus|Pink ipe||z=10-12;c=pink;k=TR+ST
+chrysotrichus|Golden trumpet tree||z=10-12;k=TR+ST
+@Erythrina|Fabaceae|tree|5|9-12|TR+ST+MD|SAT|M|F|F|3|3|dry|red|deciduous,ornamental,nitrogen-fixer,thorny,toxic|-|H
+crista-galli|Cockspur coral tree|Érythrine crête-de-coq|n=SAT,SAN;h=4;z=9-11;k=ST+MD;w=W
+caffra|Coast coral tree|Erythrine du Cap|n=AFS;h=6;z=10-12;k=ST+TR;q=M
+lysistemon|Common coral tree|Erythrine commun|n=AFS;h=5;z=9-11;k=ST+TR;q=M
+variegata|Indian coral tree|Erythrine des Indes|n=SAS,SEA;h=6;z=10-12;k=TR
+americana|Colorín|Colorín|n=CAM;h=4;z=9-11;k=ST+TR
+@Bauhinia|Fabaceae|tree|4|9-12|TR+ST|SAS|M|F|M|3|2|sp|pink|ornamental,semi-evergreen,small-tree|-|H
+variegata|Orchid tree|Arbre aux orchidées|z=9-12;n=SAS,EAS
+purpurea|Purple orchid tree||z=10-12;n=SAS,SEA;c=purple
+x blakeana|Hong Kong orchid tree||n=EAS;z=10-12;c=purple
+forficata|Brazilian orchid tree||n=SAN,SAT;z=9-11;k=ST
+monandra|Napoleon's plume||n=SAS,SEA;z=10-12;k=TR;c=pink
+@Tipuana|Fabaceae|tree|6|9-11|ST+MD|SAN|M|F|F|3|2|sp|yellow|deciduous,shade-tree,nitrogen-fixer|-|M
+tipu|Tipu tree|Tipu|z=9-11;i=AFS,AUS,MED
+@Peltophorum|Fabaceae|tree|6|10-12|TR+ST|SEA|M|F|F|3|2|dry|yellow|shade-tree,ornamental,nitrogen-fixer|-|M
+pterocarpum|Yellow flame tree||z=10-12
+dubium|Brazilian peltophorum||n=SAT;z=10-12;k=TR+ST
+@Cassia|Fabaceae|tree|5|9-12|TR+ST|SAS|M|F|F|3|2|su|yellow|ornamental,deciduous,toxic|-|M
+fistula|Golden shower tree|Cassier|z=10-12;n=SAS,SEA;h=5
+grandis|Pink shower||n=SAT,CAM;h=5;z=10-12;c=pink
+javanica|Java cassia||n=SEA;z=10-12;c=pink
+@Senna|Fabaceae|shrub|4|8-12|TR+ST+AR+MD|AUS|D|F|F|3|2|su|yellow|ornamental,drought-tolerant,nitrogen-fixer|-|M
+didymobotrya|Popcorn senna||n=AFE;z=9-11;k=TR+ST;q=M
+artemisioides|Silver cassia||n=AUS;h=3;z=9-11;k=AR;t=+grey-foliage
+corymbosa|Flowering senna||n=SAN;z=8-10;k=ST+MD
+alata|Candle bush||n=SAT,CAM;z=10-12;k=TR
+@Cordia|Boraginaceae|tree|5|10-12|TR+ST|CAM|M|F|M|3|2|sp|orange|ornamental,evergreen|-|M
+sebestena|Geiger tree||n=CAM;h=4;z=10-12;k=TR
+africana|Sudan teak||n=AFE,AFW;z=10-12;k=TR;c=white
+@Terminalia|Combretaceae|tree|7|10-12|TR+ST|SEA|M|F|M|2|2|wet|white|shade-tree,deciduous|-|M
+catappa|Tropical almond|Badamier|z=10-12;n=SEA,PAC;r=nut:warm:tender:plant:0;t=+coastal
+arjuna|Arjuna||n=SAS;z=10-12
+superba|Limba||n=AFW;z=10-12
+@Tamarindus|Fabaceae|tree|6|10-12|TR+ST+AR|AFE|M|F|S|3|2|dry|yellow|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|H
+indica|Tamarind|Tamarinier|z=10-12
+@Khaya|Meliaceae|tree|7|10-12|TR|AFW|M|F|M|2|2|dry|white|timber,shade-tree|-|M
+senegalensis|African mahogany|Caïlcédrat|n=AFN,AFW;z=10-12
+anthotheca|Red mahogany||n=AFW,AFE;z=10-12
+@Persea|Lauraceae|tree|5|9-11|ST+MD+TR|CAM|M|F|M|3|2|sp|green|evergreen,fruit|fruit:warm:tender:plant:0|H
+americana|Avocado|Avocatier|n=CAM;z=9-11;h=6
+@Annona|Annonaceae|tree|4|10-12|TR+ST|SAT|M|F|M|2|2|wet|yellow|fruit,small-tree|fruit:warm:tender:plant:0|M
+cherimola|Cherimoya|Chérimolier|n=SAN,SAT;z=9-11;k=ST+MD;t=+semi-evergreen
+muricata|Soursop|Corossolier|n=CAM,SAT;z=10-12;k=TR;t=+evergreen
+squamosa|Sugar apple|Pommier cannelle|n=CAM,SAT;z=10-12;k=TR;t=+deciduous
+reticulata|Custard apple|Cœur de bœuf|n=CAM,SAT;z=10-12;k=TR
+@Psidium|Myrtaceae|tree|4|9-12|TR+ST|SAT|M|F|F|2|2|sp|white|evergreen,fruit,small-tree|fruit:warm:tender:plant:0|H
+guajava|Guava|Goyavier|n=CAM,SAT;z=9-12;i=PAC,AUS,AFS,SEA,MAD
+cattleyanum|Strawberry guava|Goyavier de Chine|n=SAT;h=4;z=9-11;i=PAC,MAD,AUS,AFS
+guineense|Brazilian guava||n=SAT;h=4;z=9-11;q=M
+@Syzygium|Myrtaceae|tree|5|9-12|TR+ST|SEA|M|FP|M|3|3|sp|white|evergreen,fruit,hedge,shade-tree|-|H
+paniculatum|Brush cherry||n=AUS;h=5;z=10-11;k=ST+TR;t=+hedge
+cumini|Jambolan|Jamblon|n=SAS,SEA;h=6;z=10-12;k=TR;r=fruit:warm:tender:plant:0
+jambos|Rose apple|Pomme rose|n=SEA;h=5;z=10-12;k=TR;r=fruit:warm:tender:plant:0;i=CAM,PAC
+aromaticum|Clove|Giroflier|n=SEA;h=5;z=11-12;k=TR;r=herb:warm:tender:plant:0
+smithii|Lilly pilly||n=AUS;h=5;z=9-11;k=ST+MD+OC;t=+hedge
+luehmannii|Riberry||n=AUS;h=5;z=10-11;k=ST+TR;r=fruit:warm:tender:plant:0;q=M
+australe|Brush cherry of the east||n=AUS;h=5;z=9-11;k=ST+TR;t=+hedge;q=M
+@Artocarpus|Moraceae|tree|6|10-12|TR|SEA|M|F|M|2|2|wet|green|evergreen,fruit,shade-tree|fruit:warm:tender:plant:0|H
+altilis|Breadfruit|Arbre à pain|n=SEA,PAC;z=11-12
+heterophyllus|Jackfruit|Jacquier|n=SAS;z=10-12
+integer|Cempedak||n=SEA;h=5;z=11-12;q=M
+@Carica|Caricaceae|tree|3|10-12|TR+ST|CAM|M|F|F|2|2|yr|yellow|fruit,herbaceous-trunk|fruit:warm:tender:plant:2|H
+papaya|Papaya|Papayer|n=CAM;z=10-12
+@Moringa|Moringaceae|tree|5|10-12|TR+AR+ST|SAS|D|F|F|3|2|yr|white|deciduous,edible,drought-tolerant,fast-growing|veg:warm:tender:either:0|H
+oleifera|Moringa|Moringa|z=10-12
+stenopetala|African moringa||n=AFE;z=10-12;k=TR+AR;q=M
+@Plumeria|Apocynaceae|tree|4|10-12|TR+ST|CAM|D|F|M|3|1|wet|white|deciduous,fragrant,ornamental,toxic|-|H
+rubra|Frangipani|Frangipanier|z=10-12;c=pink
+obtusa|Singapore graveyard flower||z=10-12;t=+evergreen
+alba|White frangipani|Frangipanier blanc|z=10-12
+@Nothofagus|Nothofagaceae|tree|7|7-9|OC+MD+SA|SAN|W|FP|M|1|3|sp|green|shade-tree,long-lived|-|M
+obliqua|Roble|Roble|z=7-9;t=+deciduous;k=OC
+dombeyi|Coigüe|Coigüe|z=8-9;t=+evergreen;k=OC
+antarctica|Ñire|Ñire|h=5;z=6-8;t=+deciduous;k=OC
+pumilio|Lenga|Lenga|z=6-8;t=+deciduous;k=OC
+alpina|Rauli|Rauli|z=7-9;t=+deciduous;k=OC
+cunninghamii|Myrtle beech||n=AUS;z=8-9;t=+evergreen;k=OC
+menziesii|Silver beech||n=NZL;z=7-9;t=+evergreen;k=OC
+solandri|Black beech||n=NZL;z=8-9;t=+evergreen;k=OC
+fusca|Red beech||n=NZL;z=8-9;t=+evergreen;k=OC
+@Lophostemon|Myrtaceae|tree|6|9-11|ST+MD+TR|AUS|M|F|F|3|2|sp|white|evergreen,shade-tree,tolerates-pollution|-|H
+confertus|Brush box|Lophostémon|z=9-11
+@Ochroma|Malvaceae|tree|7|11-12|TR|SAT|M|F|F|1|2|-|-|fast-growing,timber|-|M
+pyramidale|Balsa|Balsa|z=11-12
+@Pouteria|Sapotaceae|tree|5|10-12|TR|SAT|M|F|S|2|2|-|white|evergreen,fruit|fruit:warm:tender:plant:0|M
+sapota|Sapote|Sapote|n=CAM;z=10-12
+caimito|Abiu|Abiu|n=SAT;z=10-12
+campechiana|Canistel||n=CAM;z=10-12
+@Manilkara|Sapotaceae|tree|6|10-12|TR|CAM|M|F|S|2|2|-|white|evergreen,fruit|fruit:warm:tender:plant:0|M
+zapota|Sapodilla|Sapotillier|z=10-12
+@Litchi|Sapindaceae|tree|5|10-12|TR+ST|EAS|M|F|M|3|2|sp|white|evergreen,fruit|fruit:warm:tender:plant:0|H
+chinensis|Lychee|Litchi|z=10-12
+@Dimocarpus|Sapindaceae|tree|5|10-12|TR+ST|SEA|M|F|M|3|2|sp|white|evergreen,fruit|fruit:warm:tender:plant:0|M
+longan|Longan|Longanier|z=10-12
+@Nephelium|Sapindaceae|tree|5|11-12|TR|SEA|M|FP|M|3|2|sp|white|evergreen,fruit|fruit:warm:tender:plant:0|M
+lappaceum|Rambutan|Ramboutan|z=11-12
+@Averrhoa|Oxalidaceae|tree|4|10-12|TR|SEA|M|FP|M|2|1|yr|pink|evergreen,fruit|fruit:warm:tender:plant:0|M
+carambola|Starfruit|Carambolier|z=10-12
+@Theobroma|Malvaceae|tree|4|11-12|TR|SAT|M|PS|M|1|2|yr|white|evergreen,fruit,shade-loving,cocoa|-|H
+cacao|Cocoa|Cacaoyer|z=11-12;r=fruit:warm:tender:plant:0
+@Coffea|Rubiaceae|shrub|4|10-12|TR+ST|AFE|M|PS|M|2|2|sp|white|evergreen,fragrant,shade-loving|fruit:warm:tender:plant:0|H
+arabica|Arabica coffee|Caféier d'Arabie|z=10-12;n=AFE
+canephora|Robusta coffee|Caféier robusta|n=AFW;z=11-12;k=TR
+@Hevea|Euphorbiaceae|tree|7|11-12|TR|SAT|M|F|F|1|2|-|-|latex,timber|-|M
+brasiliensis|Rubber tree|Hévéa|z=11-12
+@Bombax|Malvaceae|tree|7|10-12|TR+ST|SAS|M|F|F|3|3|dry|red|deciduous,ornamental,thorny,shade-tree|-|M
+ceiba|Red silk cotton tree||z=10-12;n=SAS,SEA
+@Pterocarpus|Fabaceae|tree|6|10-12|TR|SEA|M|F|M|3|2|dry|yellow|nitrogen-fixer,shade-tree,timber|-|M
+indicus|Narra|Narra|z=10-12
+angolensis|Bloodwood||n=AFS,AFE;z=10-12;k=TR
+@Dalbergia|Fabaceae|tree|6|10-12|TR+ST|SAS|M|F|M|2|2|sp|white|timber,nitrogen-fixer|-|M
+sissoo|Sissoo|Sisso|n=SAS;z=9-12;k=ST+TR;t=+deciduous
+latifolia|Indian rosewood||n=SAS;z=10-12;k=TR
+@Hymenaea|Fabaceae|tree|7|10-12|TR|SAT|M|F|S|2|2|sp|white|timber,shade-tree|-|L
+courbaril|Courbaril|Courbaril|z=10-12
+@Calophyllum|Calophyllaceae|tree|6|10-12|TR|SEA|M|F|M|2|2|sp|white|coastal,shade-tree,fragrant|-|M
+inophyllum|Alexandrian laurel|Takamaka|n=SEA,PAC,MAD,SAS;z=10-12
+@Cupaniopsis|Sapindaceae|tree|5|9-11|ST+MD+TR|AUS|M|F|M|2|2|sp|white|evergreen,shade-tree|-|M
+anacardioides|Tuckeroo||z=9-11;i=NAM,PAC
+@Harpephyllum|Anacardiaceae|tree|5|9-11|ST+MD|AFS|M|F|M|2|2|sp|white|evergreen,fruit,shade-tree|-|M
+caffrum|Wild plum||z=9-11
+@Cassine|Celastraceae|tree|5|9-11|ST+MD|AFS|M|FP|S|2|2|sp|green|evergreen,coastal|-|L
+peragua|Forest saffron||z=9-11
+@Ekebergia|Meliaceae|tree|6|9-11|ST+TR|AFS|M|F|M|2|3|sp|white|evergreen,shade-tree|-|L
+capensis|Cape ash||z=9-11
+@Podocarpus#broadleaf|Podocarpaceae|tree|6|8-11|OC+ST+MD|AFS|M|FP|S|1|3|sp|green|evergreen,shade-tree,long-lived|-|M
+henkelii|Henkel's yellowwood||n=AFS;z=9-11
+falcatus|Outeniqua yellowwood||n=AFS;z=9-11
+latifolius|Real yellowwood||n=AFS;z=9-11
+@Salvadora|Salvadoraceae|tree|4|10-12|AR+TR|AFN|D|F|S|2|3|sp|green|evergreen,drought-tolerant,salt-tolerant|-|L
+persica|Arak tree||n=AFN,WAS,SAS;z=10-12;k=AR
+@Prosopis|Fabaceae|tree|5|7-12|AR+ST+MD|CAM|D|F|F|3|3|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|M
+juliflora|Mesquite||n=CAM,SAT;z=9-12;k=AR+TR;i=AFE,AFN,AUS,SAS
+glandulosa|Honey mesquite||n=NAM,CAM;z=6-10;k=AR+ST;i=AFS,AUS
+velutina|Velvet mesquite||n=NAM,CAM;z=7-10;k=AR
+pallida|Algarrobo||n=SAT;z=9-12;k=AR+TR;i=AUS,AFN,PAC
+alba|White carob tree||n=SAN;z=8-11;k=AR+ST
+chilensis|Chilean mesquite||n=SAN;z=8-11;k=MD+AR
+cineraria|Ghaf||n=WAS,SAS;h=5;z=9-12;k=AR;q=M
+@Parkinsonia|Fabaceae|tree|4|8-12|AR+ST+MD|CAM|D|F|F|3|2|sp|yellow|drought-tolerant,thorny,nitrogen-fixer|-|M
+aculeata|Jerusalem thorn||z=8-12;i=AFS,AUS,AFN,MED
+florida|Blue palo verde||n=NAM,CAM;z=8-11;k=AR
+microphylla|Foothill palo verde||n=NAM;z=8-11;k=AR
+praecox|Palo brea||n=NAM,CAM;z=9-11;k=AR
+@Ziziphus|Rhamnaceae|tree|4|6-11|AR+ST+MD+TR|WAS|D|F|M|2|2|sp|green|thorny,drought-tolerant,fruit|-|M
+jujuba|Jujube|Jujubier|n=EAS;z=6-10;k=CC+ST+MD+AR;t=+deciduous;r=fruit:warm:half:plant:0
+spina-christi|Christ's thorn|Épine du Christ|n=MED,WAS,AFN;z=9-11;k=AR+MD;t=+evergreen
+mauritiana|Indian jujube||n=SAS;z=10-12;k=TR+ST;r=fruit:warm:tender:plant:0
+mucronata|Buffalo thorn||n=AFS,AFE;z=9-11;k=ST+AR+TR;t=+deciduous
+@Sideroxylon|Sapotaceae|tree|5|8-11|ST+MD|CAM|M|F|S|2|2|sp|green|evergreen,shade-tree|-|L
+lanuginosum|Gum bumelia||n=NAM;z=6-9;k=ST+AR;t=+deciduous
+inerme|White milkwood||n=AFS;z=9-11;k=ST+MD;t=+coastal,salt-tolerant
+@Ehretia|Boraginaceae|tree|5|8-11|ST+MD|SAS|M|F|M|2|2|sp|white|shade-tree|-|L
+anacua|Anacua||n=CAM,NAM;z=8-11;k=ST+AR;t=+evergreen
+acuminata|Koda||n=SAS,EAS;z=8-11;t=+deciduous

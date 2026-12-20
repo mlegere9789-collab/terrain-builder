@@ -540,7 +540,7 @@ internal sealed class ModuleCommandHost : IModuleIntentHost
 			message = ok ? Loc.T("intent.module.reportOpened") : Loc.T("intent.module.reportFailed");
 			return ok;
 		}
-		string command = operationId == "render.image" ? "_TerrainRenderImage" : operationId == "render.animation" ? "_TerrainRenderAnimation" : operationId == "render.export" ? "_TerrainExportScene" : operationId == "render.look" ? "_TerrainLook" : "";
+		string command = operationId.StartsWith("plants.", StringComparison.Ordinal) ? "_TerrainGarden" : operationId == "render.image" ? "_TerrainRenderImage" : operationId == "render.animation" ? "_TerrainRenderAnimation" : operationId == "render.export" ? "_TerrainExportScene" : operationId == "render.look" ? "_TerrainLook" : "";
 		if (command.Length > 0)
 		{
 			bool ran = RhinoApp.RunScript(command, false);

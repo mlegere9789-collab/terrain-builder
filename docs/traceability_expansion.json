@@ -3411,6 +3411,448 @@
     "Terra.Tests.RenderTests.RenderDocsTests.TheModuleDocumentSaysWhatTheCodeDoesAndWhatItCannotDo",
     "Terra.Tests.RenderTests.RenderDocsTests.TraceabilityRowsNameRealTestsAndCoverEveryTest"
    ]
+  },
+  {
+   "id": "FM5-01",
+   "module": "M5-PLANTS",
+   "feature": "Species table: at least 2,832 curated species with Latin, English and French names, form, family, confidence on every row",
+   "tests": [
+    "Terra.Tests.Plants.SpeciesTableTests.Table_has_at_least_the_target_number_of_species",
+    "Terra.Tests.Plants.SpeciesTableTests.Ids_are_unique_slugs_of_the_latin_name",
+    "Terra.Tests.Plants.SpeciesTableTests.Latin_names_start_with_their_genus_and_every_row_has_family_and_english_name",
+    "Terra.Tests.Plants.SpeciesTableTests.Every_class_field_is_inside_its_range",
+    "Terra.Tests.Plants.SpeciesTableTests.Bloom_tokens_and_flower_colours_are_known_and_a_blooming_plant_has_a_colour_or_is_inconspicuous",
+    "Terra.Tests.Plants.SpeciesTableTests.Invasive_regions_are_never_native_regions_of_the_same_plant",
+    "Terra.Tests.Plants.SpeciesTableTests.Confidence_is_present_on_every_row_and_all_three_levels_are_used"
+   ]
+  },
+  {
+   "id": "FM5-02",
+   "module": "M5-PLANTS",
+   "feature": "Species table consistency: classes in range, hardiness and climate classes agree, native and invasive regions never overlap, every plant form and climate family covered",
+   "tests": [
+    "Terra.Tests.Plants.SpeciesTableTests.Every_class_field_is_inside_its_range",
+    "Terra.Tests.Plants.SpeciesTableTests.Invasive_regions_are_never_native_regions_of_the_same_plant",
+    "Terra.Tests.Plants.SpeciesTableTests.Hardiness_and_climate_classes_agree_with_each_other",
+    "Terra.Tests.Plants.SpeciesTableTests.Annual_and_biennial_plants_can_be_grown_as_annuals_in_any_zone",
+    "Terra.Tests.Plants.SpeciesTableTests.Every_plant_form_is_present_and_the_table_covers_all_five_climate_families",
+    "Terra.Tests.Plants.SpeciesTableTests.Every_biogeographic_region_has_native_plants_and_every_class_is_used",
+    "Terra.Tests.Plants.SpeciesTableTests.Crop_fields_parse_and_describe_edible_plants"
+   ]
+  },
+  {
+   "id": "FM5-03",
+   "module": "M5-PLANTS",
+   "feature": "Reuse of Terra.Flora: every Flora tree has exactly one plant row, Flora heights and growth are kept",
+   "tests": [
+    "Terra.Tests.Plants.SpeciesTableTests.Every_Flora_tree_has_exactly_one_plant_row_and_the_link_is_symmetrical",
+    "Terra.Tests.Plants.SpeciesTableTests.Heights_of_Flora_trees_follow_Flora_and_other_rows_follow_their_class",
+    "Terra.Tests.Plants.GrowthTests.Flora_trees_follow_the_flora_growth_curve_exactly",
+    "Terra.Tests.Plants.SeasonTests.Flora_trees_have_exactly_the_flora_state"
+   ]
+  },
+  {
+   "id": "FM5-04",
+   "module": "M5-PLANTS",
+   "feature": "Plant search and lookup in English, French and Latin ignoring accents and case; French names only where known",
+   "tests": [
+    "Terra.Tests.Plants.SpeciesTableTests.Search_finds_plants_by_english_french_or_latin_name_ignoring_accents_and_case",
+    "Terra.Tests.Plants.SpeciesTableTests.Search_exact_name_ranks_first_and_empty_query_lists_everything_sorted",
+    "Terra.Tests.Plants.SpeciesTableTests.Search_can_work_inside_a_given_pool_and_matches_tags_and_families",
+    "Terra.Tests.Plants.SpeciesTableTests.Find_accepts_id_or_latin_name_and_rejects_unknown",
+    "Terra.Tests.Plants.SpeciesTableTests.French_names_are_given_only_where_known_and_the_english_name_is_the_fallback",
+    "Terra.Tests.Plants.SpeciesTableTests.Parse_rejects_malformed_tables",
+    "Terra.Tests.Plants.SpeciesTableTests.Climate_groups_expand_to_koppen_classes_and_reject_unknown_tokens",
+    "Terra.Tests.Plants.SpeciesTableTests.Spacing_scales_with_density_and_height_class"
+   ]
+  },
+  {
+   "id": "FM5-05",
+   "module": "M5-PLANTS",
+   "feature": "Hardiness zones in 10 degree Fahrenheit bands and Koppen presets for both hemispheres",
+   "tests": [
+    "Terra.Tests.Plants.ClimateTests.Hardiness_zone_follows_the_ten_degree_fahrenheit_bands",
+    "Terra.Tests.Plants.ClimateTests.Zone_bounds_are_contiguous_and_the_middle_is_inside",
+    "Terra.Tests.Plants.ClimateTests.Every_koppen_class_has_a_valid_preset_for_both_hemispheres",
+    "Terra.Tests.Plants.ClimateTests.Derived_presets_classify_into_the_same_climate_family",
+    "Terra.Tests.Plants.ClimateTests.Southern_hemisphere_presets_are_shifted_by_half_a_year",
+    "Terra.Tests.Plants.ClimateTests.Warmer_climates_get_higher_hardiness_zones",
+    "Terra.Tests.Plants.ClimateTests.Unknown_class_is_taken_from_the_latitude_band_and_flagged",
+    "Terra.Tests.Plants.ClimateTests.Explicit_zone_climate_uses_the_zone_and_validates_it",
+    "Terra.Tests.Plants.ClimateTests.Measured_climate_classifies_the_data_and_prefers_a_measured_extreme_minimum",
+    "Terra.Tests.Plants.ClimateTests.Extreme_minimum_estimate_grows_with_continentality"
+   ]
+  },
+  {
+   "id": "FM5-06",
+   "module": "M5-PLANTS",
+   "feature": "Frost dates, daily temperature curve and local seasons that mirror between hemispheres and handle wet and dry climates",
+   "tests": [
+    "Terra.Tests.Plants.ClimateTests.Frost_dates_of_a_northern_oceanic_climate_are_in_spring_and_autumn",
+    "Terra.Tests.Plants.ClimateTests.Frost_dates_in_the_southern_hemisphere_are_half_a_year_away_and_wrap_correctly",
+    "Terra.Tests.Plants.ClimateTests.Warm_climates_are_frost_free_and_polar_ones_have_no_season",
+    "Terra.Tests.Plants.ClimateTests.The_daily_curve_wraps_around_the_year_and_passes_near_the_monthly_values",
+    "Terra.Tests.Plants.ClimateTests.Day_and_month_helpers_are_consistent",
+    "Terra.Tests.Plants.ClimateTests.Seasons_mirror_between_the_hemispheres",
+    "Terra.Tests.Plants.ClimateTests.Climates_without_temperature_seasons_use_the_wet_and_dry_months"
+   ]
+  },
+  {
+   "id": "FM5-07",
+   "module": "M5-PLANTS",
+   "feature": "Region of a place from its position, unknown for ocean and bad input, consistent with the climate matrix of 16 places",
+   "tests": [
+    "Terra.Tests.Plants.ClimateTests.The_region_of_a_place_comes_from_its_position",
+    "Terra.Tests.Plants.ClimateTests.More_places_fall_in_the_expected_regions",
+    "Terra.Tests.Plants.ClimateTests.The_region_is_unknown_for_open_ocean_and_bad_input",
+    "Terra.Tests.Plants.ClimateTests.Every_place_climate_and_region_pair_in_the_matrix_agrees_with_the_regions"
+   ]
+  },
+  {
+   "id": "FM5-08",
+   "module": "M5-PLANTS",
+   "feature": "Suitability rating of a plant for a site: cold, heat, climate class, light, moisture, acidity, salt, height, native, invasive and toxic rules",
+   "tests": [
+    "Terra.Tests.Plants.AdvisorTests.A_plant_in_its_home_climate_rates_excellent_and_one_far_away_rates_poorly",
+    "Terra.Tests.Plants.AdvisorTests.One_zone_too_cold_needs_winter_protection_and_two_zones_excludes",
+    "Terra.Tests.Plants.AdvisorTests.Too_warm_a_site_lowers_the_score_by_distance_from_the_upper_zone",
+    "Terra.Tests.Plants.AdvisorTests.Climate_class_mismatch_costs_more_when_the_group_is_far",
+    "Terra.Tests.Plants.AdvisorTests.Light_penalties_follow_the_need_of_the_plant",
+    "Terra.Tests.Plants.AdvisorTests.Soil_moisture_mismatch_is_penalised_and_irrigation_softens_a_thirsty_plant",
+    "Terra.Tests.Plants.AdvisorTests.A_thirsty_plant_in_a_dry_climate_needs_irrigation",
+    "Terra.Tests.Plants.AdvisorTests.Acid_loving_plants_are_marked_down_on_neutral_and_chalky_soil",
+    "Terra.Tests.Plants.AdvisorTests.Salt_tolerant_plants_are_favoured_on_salty_sites",
+    "Terra.Tests.Plants.AdvisorTests.Height_limit_excludes_plants_whose_whole_range_is_above_it",
+    "Terra.Tests.Plants.AdvisorTests.Native_status_comes_from_the_region_and_invasive_plants_are_excluded_by_default",
+    "Terra.Tests.Plants.AdvisorTests.Native_only_keeps_native_plants_and_unknown_origin_is_not_a_reason_to_exclude",
+    "Terra.Tests.Plants.AdvisorTests.Native_plants_get_a_small_bonus",
+    "Terra.Tests.Plants.AdvisorTests.Toxic_plants_are_excluded_only_when_asked",
+    "Terra.Tests.Plants.AdvisorTests.Class_boundaries_are_85_65_and_40",
+    "Terra.Tests.Plants.AdvisorTests.Scores_stay_between_0_and_100_for_every_plant_on_every_site"
+   ]
+  },
+  {
+   "id": "FM5-09",
+   "module": "M5-PLANTS",
+   "feature": "Choosing and ranking plants and suggesting a mixed palette by goal, with deterministic output on every culture",
+   "tests": [
+    "Terra.Tests.Plants.AdvisorTests.Goal_score_is_neutral_without_goals_and_rewards_matching_plants",
+    "Terra.Tests.Plants.AdvisorTests.Ranking_puts_excluded_plants_last_and_sorts_by_rank",
+    "Terra.Tests.Plants.AdvisorTests.Choose_returns_only_good_plants_that_pass_the_filter",
+    "Terra.Tests.Plants.AdvisorTests.Filter_combines_form_height_tags_crops_and_text",
+    "Terra.Tests.Plants.AdvisorTests.Suggestion_with_pollinator_goal_spreads_the_bloom_over_the_year",
+    "Terra.Tests.Plants.AdvisorTests.Suggestion_respects_native_only_and_avoids_toxic_plants_when_asked",
+    "Terra.Tests.Plants.AdvisorTests.Suggestion_is_deterministic_and_handles_extreme_counts",
+    "Terra.Tests.Plants.AdvisorTests.Polar_and_desert_sites_still_get_suggestions_when_marginal_plants_are_allowed",
+    "Terra.Tests.Plants.AdvisorTests.Ratings_do_not_depend_on_the_culture_of_the_machine"
+   ]
+  },
+  {
+   "id": "FM5-10",
+   "module": "M5-PLANTS",
+   "feature": "Growth model: Chapman-Richards height and spread over the years, stock size, vigour and stages",
+   "tests": [
+    "Terra.Tests.Plants.GrowthTests.Height_grows_monotonically_and_reaches_ninety_percent_at_the_maturity_age",
+    "Terra.Tests.Plants.GrowthTests.Fast_growers_mature_sooner_than_slow_ones_of_the_same_form",
+    "Terra.Tests.Plants.GrowthTests.Flora_trees_follow_the_flora_growth_curve_exactly",
+    "Terra.Tests.Plants.GrowthTests.Age_for_height_inverts_height_at_age",
+    "Terra.Tests.Plants.GrowthTests.Vigour_slows_growth_and_comes_from_the_site_score",
+    "Terra.Tests.Plants.GrowthTests.Spread_follows_height_towards_the_adult_spread",
+    "Terra.Tests.Plants.GrowthTests.Larger_stock_starts_bigger_and_display_height_is_bounded",
+    "Terra.Tests.Plants.GrowthTests.Stages_follow_age",
+    "Terra.Tests.Plants.GrowthTests.Every_plant_has_a_finite_growth_curve"
+   ]
+  },
+  {
+   "id": "FM5-11",
+   "module": "M5-PLANTS",
+   "feature": "Hemisphere-aware bloom, leaf and fruit seasons for every plant form",
+   "tests": [
+    "Terra.Tests.Plants.SeasonTests.A_spring_bloomer_flowers_in_opposite_months_in_the_two_hemispheres",
+    "Terra.Tests.Plants.SeasonTests.Year_round_and_wet_season_bloom_follow_their_tokens",
+    "Terra.Tests.Plants.SeasonTests.Bloom_share_by_month_ramps_at_the_edges",
+    "Terra.Tests.Plants.SeasonTests.Deciduous_trees_are_in_leaf_in_summer_and_bare_in_winter_and_the_other_way_round_down_south",
+    "Terra.Tests.Plants.SeasonTests.Flora_trees_have_exactly_the_flora_state",
+    "Terra.Tests.Plants.SeasonTests.Evergreens_keep_their_leaves_and_herbaceous_perennials_die_back_in_the_cold",
+    "Terra.Tests.Plants.SeasonTests.Tropical_deciduous_plants_rest_in_the_dry_season",
+    "Terra.Tests.Plants.SeasonTests.Flower_and_fruit_colours_and_state_keys_are_stable",
+    "Terra.Tests.Plants.SeasonTests.The_state_is_computed_for_every_plant_form_without_error_on_every_place"
+   ]
+  },
+  {
+   "id": "FM5-12",
+   "module": "M5-PLANTS",
+   "feature": "Ecology: native or invasive status by region, pollinator and habitat value, companions and conflicts",
+   "tests": [
+    "Terra.Tests.Plants.EcologyTests.Companion_table_names_only_real_genera_or_species_and_has_reasons_in_the_string_tables",
+    "Terra.Tests.Plants.EcologyTests.Between_finds_rules_in_either_order_by_genus_and_species",
+    "Terra.Tests.Plants.EcologyTests.Helpers_of_a_plant_are_other_plants_that_help_it",
+    "Terra.Tests.Plants.EcologyTests.Report_counts_pollinators_bloom_months_origin_and_diversity",
+    "Terra.Tests.Plants.EcologyTests.Report_of_a_single_species_has_zero_diversity_and_is_flagged_when_large",
+    "Terra.Tests.Plants.EcologyTests.Report_finds_companion_conflicts_between_chosen_plants",
+    "Terra.Tests.Plants.EcologyTests.Report_without_a_region_counts_every_plant_as_unknown_origin"
+   ]
+  },
+  {
+   "id": "FM5-13",
+   "module": "M5-PLANTS",
+   "feature": "Planting and maintenance schedule: sowing, planting out, pruning, protection, harvest and division in the local seasons of either hemisphere",
+   "tests": [
+    "Terra.Tests.Plants.ScheduleTests.A_tender_vegetable_is_planted_out_after_the_last_frost_and_harvested_before_the_first",
+    "Terra.Tests.Plants.ScheduleTests.A_hardy_crop_goes_in_before_the_last_frost",
+    "Terra.Tests.Plants.ScheduleTests.The_southern_hemisphere_calendar_is_half_a_year_away",
+    "Terra.Tests.Plants.ScheduleTests.A_short_season_triggers_advice_and_an_early_indoor_start",
+    "Terra.Tests.Plants.ScheduleTests.Frost_free_climates_use_the_warm_and_wet_months_for_crops",
+    "Terra.Tests.Plants.ScheduleTests.No_season_gives_only_advice",
+    "Terra.Tests.Plants.ScheduleTests.Spring_bulbs_are_planted_in_autumn_and_summer_bulbs_after_the_last_frost",
+    "Terra.Tests.Plants.ScheduleTests.Shrubs_that_bloom_in_spring_are_pruned_after_flowering_and_summer_bloomers_in_late_winter",
+    "Terra.Tests.Plants.ScheduleTests.Water_tasks_appear_only_in_months_with_a_deficit_and_scale_with_the_need_of_the_plant",
+    "Terra.Tests.Plants.ScheduleTests.Better_irrigation_efficiency_lowers_the_amount_to_apply",
+    "Terra.Tests.Plants.ScheduleTests.Marginally_hardy_plants_get_protection_before_the_first_frost",
+    "Terra.Tests.Plants.ScheduleTests.Perennial_crops_and_fruit_have_harvest_windows_in_the_right_local_season",
+    "Terra.Tests.Plants.ScheduleTests.Frost_free_places_plant_perennials_at_the_start_of_the_rains_or_in_the_cool_months",
+    "Terra.Tests.Plants.ScheduleTests.Division_and_deadheading_and_cutting_back_are_listed_for_herbaceous_perennials",
+    "Terra.Tests.Plants.ScheduleTests.Items_are_sorted_and_calendar_queries_work"
+   ]
+  },
+  {
+   "id": "FM5-14",
+   "module": "M5-PLANTS",
+   "feature": "Watering schedule from the monthly deficit and irrigation efficiency, and the sorted calendar",
+   "tests": [
+    "Terra.Tests.Plants.ScheduleTests.Water_tasks_appear_only_in_months_with_a_deficit_and_scale_with_the_need_of_the_plant",
+    "Terra.Tests.Plants.ScheduleTests.Better_irrigation_efficiency_lowers_the_amount_to_apply",
+    "Terra.Tests.Plants.ScheduleTests.Items_are_sorted_and_calendar_queries_work",
+    "Terra.Tests.Plants.ScheduleTests.Date_conversion_uses_a_non_leap_calendar",
+    "Terra.Tests.Plants.ScheduleTests.Task_names_and_notes_exist_in_both_languages"
+   ]
+  },
+  {
+   "id": "FM5-15",
+   "module": "M5-PLANTS",
+   "feature": "Calendar export as CSV and iCalendar with invariant dates, quoting, folding and stable ids",
+   "tests": [
+    "Terra.Tests.Plants.ScheduleTests.Csv_has_a_header_one_row_per_task_invariant_dates_and_quotes_commas",
+    "Terra.Tests.Plants.ScheduleTests.Ics_is_a_valid_calendar_of_all_day_events_with_stable_unique_ids_and_folded_lines",
+    "Terra.Tests.Plants.ScheduleTests.Fold_splits_long_lines_and_keeps_surrogate_pairs_whole",
+    "Terra.Tests.Plants.ScheduleTests.Date_conversion_uses_a_non_leap_calendar"
+   ]
+  },
+  {
+   "id": "FM5-16",
+   "module": "M5-PLANTS",
+   "feature": "Bed layout: plants inside the outline and clear of islands, spacing, density, seed, styles, rows, views, understory and unusual shapes",
+   "tests": [
+    "Terra.Tests.Plants.LayoutTests.Every_plant_is_inside_the_outline_and_outside_the_islands_and_clear_of_the_edge",
+    "Terra.Tests.Plants.LayoutTests.Plants_of_the_main_layer_keep_their_spacing",
+    "Terra.Tests.Plants.LayoutTests.The_count_is_close_to_the_area_over_the_spacing_squared",
+    "Terra.Tests.Plants.LayoutTests.Density_changes_the_number_of_plants",
+    "Terra.Tests.Plants.LayoutTests.Tall_plants_stand_at_the_back_in_a_front_view_and_in_the_middle_of_an_island",
+    "Terra.Tests.Plants.LayoutTests.The_same_seed_gives_the_same_bed_and_another_seed_a_different_one",
+    "Terra.Tests.Plants.LayoutTests.Every_style_fills_the_bed_with_every_chosen_plant",
+    "Terra.Tests.Plants.LayoutTests.Rows_are_straight_and_grid_rows_are_staggered",
+    "Terra.Tests.Plants.LayoutTests.The_front_edge_can_be_chosen_and_otherwise_is_the_longest",
+    "Terra.Tests.Plants.LayoutTests.Explicit_counts_are_respected_and_understory_goes_under_the_main_planting",
+    "Terra.Tests.Plants.LayoutTests.Duplicate_palette_entries_are_merged_and_weights_decide_the_share",
+    "Terra.Tests.Plants.LayoutTests.Concave_rotated_and_circular_beds_work",
+    "Terra.Tests.Plants.LayoutTests.Far_from_the_origin_and_in_negative_coordinates_nothing_changes",
+    "Terra.Tests.Plants.LayoutTests.The_ground_function_gives_the_height_and_missing_ground_drops_the_plant",
+    "Terra.Tests.Plants.LayoutTests.Bad_input_gives_the_documented_errors",
+    "Terra.Tests.Plants.LayoutTests.Noise_is_smooth_deterministic_and_in_range",
+    "Terra.Tests.Plants.LayoutTests.Trees_in_a_bed_get_the_room_their_crown_needs"
+   ]
+  },
+  {
+   "id": "FM5-17",
+   "module": "M5-PLANTS",
+   "feature": "Garden plan: shared blocks, ground heights, age and date, hemisphere seasons, warnings and bed surface for TerrainGarden",
+   "tests": [
+    "Terra.Tests.Plants.GardenPlanTests.A_plan_places_every_chosen_plant_on_the_ground_inside_the_bed",
+    "Terra.Tests.Plants.GardenPlanTests.Plants_share_blocks_and_scales_stay_within_the_tolerance",
+    "Terra.Tests.Plants.GardenPlanTests.The_age_setting_grows_the_garden_and_minus_one_shows_it_fully_grown",
+    "Terra.Tests.Plants.GardenPlanTests.The_date_changes_the_look_and_the_hemisphere_changes_the_season",
+    "Terra.Tests.Plants.GardenPlanTests.Block_meshes_are_valid_deterministic_and_have_the_nominal_height",
+    "Terra.Tests.Plants.GardenPlanTests.The_plan_carries_the_ecology_and_the_calendar",
+    "Terra.Tests.Plants.GardenPlanTests.Warnings_name_the_problem_plants",
+    "Terra.Tests.Plants.GardenPlanTests.A_thirsty_plant_in_a_dry_place_warns_about_water_and_checks_can_be_turned_off",
+    "Terra.Tests.Plants.GardenPlanTests.Companion_conflicts_and_low_variety_are_reported",
+    "Terra.Tests.Plants.GardenPlanTests.The_same_input_gives_the_same_plan_and_the_calendar_follows_the_hemisphere",
+    "Terra.Tests.Plants.GardenPlanTests.Bed_surface_follows_the_ground_and_has_no_holes_where_the_island_is",
+    "Terra.Tests.Plants.GardenPlanTests.Block_names_are_stable_and_carry_the_species_variant_height_state_and_detail",
+    "Terra.Tests.Plants.GardenPlanTests.A_plan_without_a_climate_is_rejected",
+    "Terra.Tests.Plants.GardenRoomTests.A_kind_that_does_not_fit_is_named_in_the_placement_message"
+   ]
+  },
+  {
+   "id": "FM5-18",
+   "module": "M5-PLANTS",
+   "feature": "Plant meshes: valid deterministic geometry for every family, levels of detail, flowers and fruit by state, tree archetypes",
+   "tests": [
+    "Terra.Tests.Plants.MeshTests.Lower_levels_of_detail_use_fewer_triangles",
+    "Terra.Tests.Plants.MeshTests.Flowers_and_fruit_appear_only_when_the_state_says_so",
+    "Terra.Tests.Plants.MeshTests.A_dormant_or_leafless_plant_has_fewer_leaf_triangles",
+    "Terra.Tests.Plants.MeshTests.Colours_follow_the_state_of_the_plant",
+    "Terra.Tests.Plants.MeshTests.Trees_with_a_flora_species_use_it_and_other_trees_use_the_best_archetype",
+    "Terra.Tests.Plants.MeshTests.Archetypes_match_conifers_palms_and_broadleaf_trees_by_habit",
+    "Terra.Tests.Plants.MeshTests.Width_defaults_to_the_species_proportions_and_can_be_set",
+    "Terra.Tests.Plants.MeshTests.Bad_heights_are_rejected_with_the_setting_error",
+    "Terra.Tests.Plants.MeshTests.A_missing_state_gives_a_green_default_plant",
+    "Terra.Tests.Plants.MeshTests.A_sample_of_the_whole_table_generates_valid_meshes_in_every_season"
+   ]
+  },
+  {
+   "id": "FM5-19",
+   "module": "M5-PLANTS",
+   "feature": "Settings: 45 options with ranges, JSON round trip, invariant culture, typed views, palette text and documented errors",
+   "tests": [
+    "Terra.Tests.Plants.SettingsTests.Defaults_are_valid_and_every_option_round_trips_through_json",
+    "Terra.Tests.Plants.SettingsTests.Json_numbers_use_the_invariant_culture",
+    "Terra.Tests.Plants.SettingsTests.Out_of_range_or_malformed_values_are_refused_with_a_documented_error",
+    "Terra.Tests.Plants.SettingsTests.Unknown_plants_and_bad_palette_entries_are_refused",
+    "Terra.Tests.Plants.SettingsTests.Blank_or_unknown_json_gives_defaults_and_unknown_keys_are_ignored",
+    "Terra.Tests.Plants.SettingsTests.Typed_views_follow_the_choices",
+    "Terra.Tests.Plants.SettingsTests.Every_choice_index_maps_to_the_enum_in_the_same_order",
+    "Terra.Tests.Plants.SettingsTests.The_palette_text_round_trips_and_keeps_weights_and_counts"
+   ]
+  },
+  {
+   "id": "FM5-20",
+   "module": "M5-PLANTS",
+   "feature": "Settings catalogue, bilingual search and dialog rows, plant picker and dialog size",
+   "tests": [
+    "Terra.Tests.Plants.SettingsTests.The_catalogue_matches_the_options_one_to_one_and_every_text_has_two_languages",
+    "Terra.Tests.Plants.SettingsTests.The_settings_search_understands_both_languages_ignoring_accents_and_case",
+    "Terra.Tests.Plants.SettingsTests.Search_with_nothing_lists_everything_and_nonsense_finds_nothing",
+    "Terra.Tests.Plants.SettingsTests.Dialog_rows_cover_every_option_once_and_use_the_right_control",
+    "Terra.Tests.Plants.SettingsTests.Dropdown_items_exist_for_every_choice_in_both_languages_and_regions_show_their_names",
+    "Terra.Tests.Plants.SettingsTests.Plant_items_put_suitable_plants_first_and_respect_the_filter",
+    "Terra.Tests.Plants.SettingsTests.Dialog_sizes_fit_a_laptop_at_150_percent"
+   ]
+  },
+  {
+   "id": "FM5-21",
+   "module": "M5-PLANTS",
+   "feature": "Site resolution from the model position or the settings, never defaulting to a country, converted to the brief, filter and garden input",
+   "tests": [
+    "Terra.Tests.Plants.SiteResolutionTests.No_position_means_unknown_never_a_default_country_or_latitude",
+    "Terra.Tests.Plants.SiteResolutionTests.A_latitude_in_the_settings_beats_the_position_of_the_model",
+    "Terra.Tests.Plants.SiteResolutionTests.The_model_position_gives_class_zone_and_region_and_choices_override_them",
+    "Terra.Tests.Plants.SiteResolutionTests.Latitude_without_longitude_leaves_the_region_unknown",
+    "Terra.Tests.Plants.SiteResolutionTests.Settings_become_a_brief_a_filter_and_a_garden_input",
+    "Terra.Tests.Plants.NoCountryGuardTests.Without_a_position_the_site_is_unknown",
+    "Terra.Tests.Plants.NoCountryGuardTests.Plants_code_never_names_a_country_or_a_default_city"
+   ]
+  },
+  {
+   "id": "FM5-22",
+   "module": "M5-PLANTS",
+   "feature": "Garden record stored on every plant and bed: round trip, invariant culture, newer formats and foreign data refused",
+   "tests": [
+    "Terra.Tests.Plants.RecordTests.A_bed_record_round_trips_with_its_recipe",
+    "Terra.Tests.Plants.RecordTests.A_plant_record_round_trips",
+    "Terra.Tests.Plants.RecordTests.Records_are_written_with_the_invariant_culture_and_unknown_position_is_omitted",
+    "Terra.Tests.Plants.RecordTests.Newer_formats_and_foreign_json_are_refused_clearly"
+   ]
+  },
+  {
+   "id": "FM5-23",
+   "module": "M5-PLANTS",
+   "feature": "Message codes E1060 to I1079 for TerrainGarden and TerrainGardenSchedule: range, severity, placeholders, factories and French text",
+   "tests": [
+    "Terra.Tests.Plants.MessageTests.Codes_are_unique_inside_the_allocated_range_and_the_severity_follows_the_letter",
+    "Terra.Tests.Plants.MessageTests.English_and_french_templates_have_the_same_placeholders",
+    "Terra.Tests.Plants.MessageTests.The_string_catalogues_mirror_the_templates_exactly",
+    "Terra.Tests.Plants.MessageTests.Messages_are_built_with_the_arguments_and_shown_in_the_chosen_language",
+    "Terra.Tests.Plants.MessageTests.Every_factory_builds_a_message_with_its_own_code",
+    "Terra.Tests.Plants.MessageTests.The_text_helpers_follow_the_language_and_format_with_the_invariant_culture",
+    "Terra.Tests.Plants.MessageTests.Fit_lines_are_in_plain_words_in_both_languages"
+   ]
+  },
+  {
+   "id": "FM5-24",
+   "module": "M5-PLANTS",
+   "feature": "Localisation: every plants string in English and French with matching placeholders and no literal English prompts",
+   "tests": [
+    "Terra.Tests.Plants.LocalisationDataTests.Every_plants_string_exists_in_both_languages_and_the_languages_are_complete",
+    "Terra.Tests.Plants.LocalisationDataTests.Every_form_status_class_and_month_has_a_text",
+    "Terra.Tests.Plants.LocalisationDataTests.Fit_note_keys_used_by_the_advisor_exist",
+    "Terra.Tests.Plants.LocalisationGuardTests.Command_code_has_no_literal_english_prompts",
+    "Terra.Tests.Plants.LocalisationGuardTests.Dialog_has_no_literal_english_labels",
+    "Terra.Tests.Plants.LocalisationGuardTests.Every_localisation_key_used_by_plants_code_exists_in_both_languages",
+    "Terra.Tests.Plants.LocalisationGuardTests.Settings_choice_labels_exist_in_the_string_tables"
+   ]
+  },
+  {
+   "id": "FM5-25",
+   "module": "M5-PLANTS",
+   "feature": "Shell rules: every Rhino object is stamped, workers never touch the document, units go through the shared helper, prompts accept Enter, option names",
+   "tests": [
+    "Terra.Tests.Plants.RhinoStampGuardTests.Every_object_added_by_the_shell_goes_through_the_stamp",
+    "Terra.Tests.Plants.RhinoStampGuardTests.Stamp_for_a_plants_kind_has_every_required_key",
+    "Terra.Tests.Plants.RhinoStampGuardTests.The_shell_stamps_exactly_the_documented_kinds_and_uses_the_documented_user_keys",
+    "Terra.Tests.Plants.BackgroundWorkGuardTests.Worker_code_never_touches_the_document_or_creates_progress_objects",
+    "Terra.Tests.Plants.BackgroundWorkGuardTests.The_heavy_step_runs_through_the_work_runner",
+    "Terra.Tests.Plants.BackgroundWorkGuardTests.The_worker_uses_a_standalone_ground_not_the_live_document",
+    "Terra.Tests.Plants.ModelUnitScaleGuardTests.No_plants_file_uses_raw_unit_scale_calls",
+    "Terra.Tests.Plants.ModelUnitScaleGuardTests.The_shell_converts_units_through_the_flora_helper",
+    "Terra.Tests.Plants.AcceptNothingGuardTests.Every_prompt_that_can_be_ended_with_enter_says_so",
+    "Terra.Tests.Plants.OptionLabelGuardTests.Options_have_letter_digit_names_and_localised_labels",
+    "Terra.Tests.Plants.OptionLabelGuardTests.Option_labels_differ_between_languages",
+    "Terra.Tests.Plants.CommentSwallowGuardTests.No_plants_source_file_swallows_a_statement",
+    "Terra.Tests.Plants.CommentSwallowGuardTests.Every_plants_source_file_exists_and_is_not_empty"
+   ]
+  },
+  {
+   "id": "FM5-26",
+   "module": "M5-PLANTS",
+   "feature": "Plug-in identity and layout of the TerrainGarden window: command names, project references, resources, net48 rules, scroll, resize, Back and Exit",
+   "tests": [
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Command_class_follows_the_naming_and_base_class_rules",
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Command_names_are_unique_across_the_plugin_and_the_new_ones_exist",
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Projects_reference_the_library_and_the_solution_contains_it",
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Library_has_no_rhino_dependency_and_follows_the_net48_rules",
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Embedded_resources_are_present_in_the_built_assembly",
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Invariant_culture_is_used_wherever_numbers_become_text",
+    "Terra.Tests.Plants.UiLayoutGuardTests.Dialog_scrolls_resizes_and_has_back_and_exit",
+    "Terra.Tests.Plants.UiLayoutGuardTests.Dialog_has_no_fixed_size_larger_than_the_clamped_one",
+    "Terra.Tests.Plants.UiLayoutGuardTests.Layout_constants_fit_a_1366_by_768_screen_at_150_percent",
+    "Terra.Tests.Plants.UiLayoutGuardTests.Every_dialog_string_key_exists_in_both_languages"
+   ]
+  },
+  {
+   "id": "FM5-27",
+   "module": "M5-PLANTS",
+   "feature": "Manual chapter Plants and gardens in English and French with command rows, rotating examples and the approximation warning",
+   "tests": [
+    "Terra.Tests.Plants.ManualGuardTests.Every_command_is_documented_in_the_command_table_and_the_chapter_in_both_languages",
+    "Terra.Tests.Plants.ManualGuardTests.Chapter_exists_with_the_plants_anchor_in_both_languages_and_in_the_html",
+    "Terra.Tests.Plants.ManualGuardTests.Examples_rotate_over_places_and_no_example_names_one_country_only",
+    "Terra.Tests.Plants.ManualGuardTests.The_chapter_describes_every_common_setting_by_its_label",
+    "Terra.Tests.Plants.ManualGuardTests.The_chapter_says_plainly_that_the_table_is_an_approximation_in_both_languages"
+   ]
+  },
+  {
+   "id": "FM5-28",
+   "module": "M5-PLANTS",
+   "feature": "Provenance: hashes of the bundled tables, no third-party assets, curated approximation to be checked by a horticulturist, nothing downloaded",
+   "tests": [
+    "Terra.Tests.Plants.ProvenanceGuardTests.Provenance_records_the_hash_of_each_bundled_table",
+    "Terra.Tests.Plants.ProvenanceGuardTests.Provenance_declares_no_third_party_assets_and_calls_the_table_an_unverified_approximation",
+    "Terra.Tests.Plants.ProvenanceGuardTests.The_library_never_downloads_anything",
+    "Terra.Tests.Plants.ProvenanceGuardTests.The_source_blocks_and_the_compiled_table_agree_in_count"
+   ]
+  },
+  {
+   "id": "FM5-29",
+   "module": "M5-PLANTS",
+   "feature": "Rhino verification steps PL-1 onward for TerrainGarden and TerrainGardenSchedule and the traceability gate itself",
+   "tests": [
+    "Terra.Tests.Plants.VerificationDocGuardTests.Rhino_verification_has_numbered_plain_steps_for_every_command",
+    "Terra.Tests.Plants.ManualGuardTests.Every_command_is_documented_in_the_command_table_and_the_chapter_in_both_languages",
+    "Terra.Tests.Plants.PluginIdentityGuardTests.Command_names_are_unique_across_the_plugin_and_the_new_ones_exist",
+    "Terra.Tests.Plants.TraceabilityGateTests.Every_plants_row_names_real_tests",
+    "Terra.Tests.Plants.TraceabilityGateTests.Every_command_and_every_message_code_is_covered"
+   ]
   }
  ],
  "schema": 1,

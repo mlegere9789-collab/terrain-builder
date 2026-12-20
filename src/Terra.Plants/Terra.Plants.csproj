@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Plants</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Terra.Plants.species.psv" LogicalName="Terra.Plants.species.psv" />
+    <EmbeddedResource Include="Terra.Plants.companions.psv" LogicalName="Terra.Plants.companions.psv" />
+    <EmbeddedResource Include="Terra.Plants.SettingsCatalog.json" LogicalName="Terra.Plants.SettingsCatalog.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
+  </ItemGroup>
+</Project>

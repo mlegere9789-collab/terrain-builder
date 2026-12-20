@@ -57,6 +57,14 @@ Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier buil
 - `rotate the selected part to line up with the other parts of the fence`: turns a part about its own centre by the smallest angle to the direction of its neighbours (straight or curved fences).
 - Optional online language model, off by default, with a consent that shows exactly what is sent; no key is bundled.
 - 8 new settings `Intent.*` with English and French tips; messages 1110 to 1119.
+## Plants and gardens
+
+New commands `TerrainGarden` and `TerrainGardenSchedule` (manual chapter "Plants and gardens"):
+
+- A table of about 3,500 plants (trees, shrubs, perennials, annuals, bulbs, grasses, ferns, climbers, succulents, bamboos, water plants and crops) with hardiness zones, climate classes, light and water needs, bloom seasons, native and invasive regions, pollinator and wildlife value and a confidence mark on every row. It is a curated approximation written from general knowledge, to be checked by a horticulturist; it is not authoritative.
+- `TerrainGarden` chooses plants that suit the site (climate, hardiness, light, soil, water, native only, no invasive or toxic plants, goals such as bees and wildlife), lays them out in a bed on the terrain in four styles, shows the garden as planted, after some years or fully grown, in the right season for the hemisphere, and warns about problems. Plants are shared blocks.
+- A planting and care calendar (sowing, planting, pruning, feeding, mulching, watering, dividing, protecting, harvesting) from the frost dates and the monthly climate of the site, saved as a spreadsheet and a calendar file; `TerrainGardenSchedule` makes it again from the beds in the document.
+- Works for any place on Earth: no default country, seasons right in both hemispheres, climate from the position of the model. English and French throughout. 45 new settings (Garden planner), message codes 1060-1079.
 ## Site data and report (M3 Env)
 
 - `TerrainReport` now makes the **site report** for any place on Earth: place and time zone, sun (day length, polar day and night), weather now and a forecast, climate from past years (monthly table, Koppen zone, hardiness zone, degree days, wind rose, extremes), soil (texture, acidity, organic carbon) and hazards (earthquakes, heat, cold, heavy rain, wind, dry spells, low site), as a web page with charts, text, JSON and CSV, in English or French, metric or imperial. The verification report of the last build is one click (or the option `BuildReport`) away. `TerrainEnvCache` shows or deletes the saved answers; `terra env` and `terra report --site` do the same without Rhino.

@@ -46,10 +46,10 @@ Every operation has an id, a name and examples in English and French, a list of 
 | Geometry | `geom.rotate_to_peers`, `geom.rotate`, `geom.move`, `geom.scale` |
 | Intent | `meta.undo`, `meta.cancel`, `meta.help` |
 | Environment | `env.report`, `env.weather`, `env.soil`, `env.hazards`: honest stand-ins in the library; `EnvironmentCommandModule` replaces them with operations that open the site report (`TerrainReport`), and `TerrainDo` registers it because the Environment module is built |
-| Plants (not built yet) | `plants.suggest`, `plants.garden`: honest stand-ins until the Plants module registers its own operations |
+| Plants | `plants.suggest`, `plants.garden`: stand-ins in the library; `PlantsCommandModule` wires them to `TerrainGarden`, and `TerrainDo` registers it because the Plants module is built |
 | Render | `render.image`, `render.animation`, `render.export`, `render.look`: stand-ins in the library; `RenderCommandModule` wires them to `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene` and `TerrainLook`, and `TerrainDo` registers it because the Render module is built |
 
-### Adding the operations of a module that is built later (Environment, Plants, Render)
+### Adding the operations of a module that is built later (Environment, Plants, Render: all three are now wired by `EnvironmentCommandModule`, `PlantsCommandModule`, `RenderCommandModule`; the text below is the general way for any later module)
 
 Implement `IIntentModule` in the module's library (it must have a public parameterless constructor and the library must reference `Terra.Intent`):
 
@@ -61,7 +61,7 @@ public sealed class EnvIntentModule : IIntentModule
 }
 ```
 
-Each `IntentOperation` gives `Id` (use the id of the stand-in: `env.report`, `env.weather`, `env.soil`, `env.hazards`, `plants.suggest`, `plants.garden`, `render.image`, `render.animation`, `render.export`, `render.look`), `Match` (read the `Clause`: `c.Has("site")`, `c.Quantities`, `c.Dates` ...), `Slots`, and `Plan` (steps whose `Run` asks `host.Service<IYourHost>()`). `TerrainDo` calls `IntentEngine.DiscoverModules()` when it starts: every `IIntentModule` found in the loaded `Terra.*` assemblies is registered, and a real operation **replaces** the stand-in with the same id. A stand-in never replaces a real operation. Until a module registers, the stand-ins recognise the request and answer *"... is not available yet: the Render module is still being built. Nothing was done."*; they do not guess something else.
+Each `IntentOperation` gives `Id` (use the id of the stand-in: `env.report`, `env.weather`, `env.soil`, `env.hazards`, `plants.suggest`, `plants.garden`, `render.image`, `render.animation`, `render.export`, `render.look`), `Match` (read the `Clause`: `c.Has("site")`, `c.Quantities`, `c.Dates` ...), `Slots`, and `Plan` (steps whose `Run` asks `host.Service<IYourHost>()`). `TerrainDo` calls `IntentEngine.DiscoverModules()` when it starts: every `IIntentModule` found in the loaded `Terra.*` assemblies is registered, and a real operation **replaces** the stand-in with the same id. A stand-in never replaces a real operation. A build without a module keeps the stand-ins, which recognise the request and answer *"... is not available yet: the Render module is still being built. Nothing was done."*; they do not guess something else.
 
 ## Plans, undo, questions
 

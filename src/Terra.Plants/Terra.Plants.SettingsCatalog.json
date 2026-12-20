@@ -1,0 +1,1133 @@
+{
+ "version": 1,
+ "settings": [
+  {
+   "path": "Site.Climate",
+   "tier": "common",
+   "en": {
+    "label": "Climate of the site",
+    "tip": "The Koppen climate class. Leave it on automatic to work it out from the position of the model, or pick the class that fits the place. It decides which plants suit the site and when the seasons start.",
+    "keywords": [
+     "climate",
+     "koppen",
+     "zone",
+     "tropical",
+     "desert",
+     "temperate"
+    ]
+   },
+   "fr": {
+    "label": "Climat du site",
+    "tip": "La classe climatique de Köppen. Laissez sur automatique pour la déduire de la position du modèle, ou choisissez celle qui convient au lieu. Elle décide des plantes qui conviennent et du début des saisons.",
+    "keywords": [
+     "climat",
+     "koppen",
+     "zone",
+     "tropical",
+     "désert",
+     "tempéré"
+    ]
+   }
+  },
+  {
+   "path": "Site.Region",
+   "tier": "common",
+   "en": {
+    "label": "Region of the world",
+    "tip": "The broad region used to tell native plants from introduced and invasive ones. Automatic works it out from the position; change it near a border.",
+    "keywords": [
+     "region",
+     "native",
+     "invasive",
+     "continent",
+     "origin"
+    ]
+   },
+   "fr": {
+    "label": "Région du monde",
+    "tip": "La grande région utilisée pour distinguer les plantes indigènes des introduites et des envahissantes. Automatique la déduit de la position ; changez-la près d'une frontière.",
+    "keywords": [
+     "région",
+     "indigène",
+     "envahissante",
+     "continent",
+     "origine"
+    ]
+   }
+  },
+  {
+   "path": "Site.Light",
+   "tier": "common",
+   "en": {
+    "label": "Light on the bed",
+    "tip": "How much direct sun the bed gets in the growing season. Plants that want more sun than this are marked down.",
+    "keywords": [
+     "light",
+     "sun",
+     "shade",
+     "shadow"
+    ]
+   },
+   "fr": {
+    "label": "Lumière sur le massif",
+    "tip": "La quantité de soleil direct que le massif reçoit en saison de croissance. Les plantes qui veulent plus de soleil sont déclassées.",
+    "keywords": [
+     "lumière",
+     "soleil",
+     "ombre"
+    ]
+   }
+  },
+  {
+   "path": "Site.Moisture",
+   "tier": "common",
+   "en": {
+    "label": "Soil moisture",
+    "tip": "How wet the soil is: dry and fast-draining, normal garden soil, or wet and often waterlogged.",
+    "keywords": [
+     "moisture",
+     "wet",
+     "dry",
+     "drainage",
+     "soil"
+    ]
+   },
+   "fr": {
+    "label": "Humidité du sol",
+    "tip": "Le degré d'humidité du sol : sec et filtrant, terre de jardin normale, ou humide et souvent détrempé.",
+    "keywords": [
+     "humidité",
+     "humide",
+     "sec",
+     "drainage",
+     "sol"
+    ]
+   }
+  },
+  {
+   "path": "Site.Soil",
+   "tier": "common",
+   "en": {
+    "label": "Soil reaction",
+    "tip": "Whether the soil is acid, neutral or chalky. Acid-loving plants such as heathers and rhododendrons are marked down on neutral or chalky soil.",
+    "keywords": [
+     "soil",
+     "acid",
+     "ph",
+     "chalk",
+     "lime",
+     "alkaline"
+    ]
+   },
+   "fr": {
+    "label": "Réaction du sol",
+    "tip": "Si le sol est acide, neutre ou calcaire. Les plantes de terre de bruyère, comme les bruyères et les rhododendrons, sont déclassées en sol neutre ou calcaire.",
+    "keywords": [
+     "sol",
+     "acide",
+     "ph",
+     "calcaire",
+     "chaux"
+    ]
+   }
+  },
+  {
+   "path": "Site.Irrigated",
+   "tier": "common",
+   "en": {
+    "label": "The bed is watered",
+    "tip": "Tick this when the bed is watered regularly. Plants that need more water than the rain gives are then accepted, and the calendar still lists the water they need.",
+    "keywords": [
+     "irrigation",
+     "watering",
+     "water",
+     "drip",
+     "sprinkler"
+    ]
+   },
+   "fr": {
+    "label": "Le massif est arrosé",
+    "tip": "Cochez si le massif est arrosé régulièrement. Les plantes qui demandent plus d'eau que la pluie n'en apporte sont alors acceptées, et le calendrier indique toujours l'eau nécessaire.",
+    "keywords": [
+     "irrigation",
+     "arrosage",
+     "eau",
+     "goutte à goutte"
+    ]
+   }
+  },
+  {
+   "path": "Site.NativeOnly",
+   "tier": "common",
+   "en": {
+    "label": "Native plants only",
+    "tip": "Keep only plants that are native to the region. Good for wildlife and for low upkeep. The region is a broad one, so check the local lists too.",
+    "keywords": [
+     "native",
+     "indigenous",
+     "wild",
+     "local"
+    ]
+   },
+   "fr": {
+    "label": "Plantes indigènes seulement",
+    "tip": "Ne garder que les plantes indigènes de la région. Bon pour la faune et pour un entretien réduit. La région est large : consultez aussi les listes locales.",
+    "keywords": [
+     "indigène",
+     "sauvage",
+     "local"
+    ]
+   }
+  },
+  {
+   "path": "Site.AvoidInvasive",
+   "tier": "common",
+   "en": {
+    "label": "Leave out invasive plants",
+    "tip": "Leave out plants reported as invasive in the region. Leave this on unless you have a good reason; invasive plants escape from gardens and harm wild areas.",
+    "keywords": [
+     "invasive",
+     "weed",
+     "escape",
+     "pest"
+    ]
+   },
+   "fr": {
+    "label": "Écarter les plantes envahissantes",
+    "tip": "Écarter les plantes signalées comme envahissantes dans la région. Laissez coché sauf bonne raison ; les plantes envahissantes s'échappent des jardins et nuisent aux milieux naturels.",
+    "keywords": [
+     "envahissante",
+     "mauvaise herbe",
+     "échappée"
+    ]
+   }
+  },
+  {
+   "path": "Site.AvoidToxic",
+   "tier": "common",
+   "en": {
+    "label": "Leave out toxic plants",
+    "tip": "Leave out plants that are toxic if eaten. Tick this when children or pets use the garden.",
+    "keywords": [
+     "toxic",
+     "poison",
+     "children",
+     "pets",
+     "safe"
+    ]
+   },
+   "fr": {
+    "label": "Écarter les plantes toxiques",
+    "tip": "Écarter les plantes toxiques si on les mange. Cochez si des enfants ou des animaux utilisent le jardin.",
+    "keywords": [
+     "toxique",
+     "poison",
+     "enfants",
+     "animaux"
+    ]
+   }
+  },
+  {
+   "path": "Site.Hardiness",
+   "tier": "advanced",
+   "en": {
+    "label": "Hardiness zone (0 = automatic)",
+    "tip": "The plant hardiness zone from 1 (coldest) to 13 (warmest), as used by many nurseries. 0 works it out from the climate. Enter your own if you know it; it is based on the coldest winter night of a normal year.",
+    "keywords": [
+     "hardiness",
+     "zone",
+     "frost",
+     "winter",
+     "usda",
+     "cold"
+    ]
+   },
+   "fr": {
+    "label": "Zone de rusticité (0 = automatique)",
+    "tip": "La zone de rusticité des plantes, de 1 (la plus froide) à 13 (la plus chaude), utilisée par de nombreuses pépinières. 0 la déduit du climat. Saisissez la vôtre si vous la connaissez ; elle repose sur la nuit d'hiver la plus froide d'une année normale.",
+    "keywords": [
+     "rusticité",
+     "zone",
+     "gel",
+     "hiver",
+     "froid"
+    ]
+   }
+  },
+  {
+   "path": "Site.Latitude",
+   "tier": "advanced",
+   "en": {
+    "label": "Latitude of the site",
+    "tip": "Latitude in degrees, south is negative. Leave empty to use the position of the model. It decides the hemisphere, so the seasons are right south of the equator.",
+    "keywords": [
+     "latitude",
+     "hemisphere",
+     "position",
+     "south",
+     "north"
+    ]
+   },
+   "fr": {
+    "label": "Latitude du site",
+    "tip": "Latitude en degrés, le sud est négatif. Laissez vide pour utiliser la position du modèle. Elle décide de l'hémisphère, donc les saisons sont justes au sud de l'équateur.",
+    "keywords": [
+     "latitude",
+     "hémisphère",
+     "position",
+     "sud",
+     "nord"
+    ]
+   }
+  },
+  {
+   "path": "Site.Longitude",
+   "tier": "advanced",
+   "en": {
+    "label": "Longitude of the site",
+    "tip": "Longitude in degrees, west is negative. Leave empty to use the position of the model. It is used to find the region of the world.",
+    "keywords": [
+     "longitude",
+     "position",
+     "west",
+     "east"
+    ]
+   },
+   "fr": {
+    "label": "Longitude du site",
+    "tip": "Longitude en degrés, l'ouest est négatif. Laissez vide pour utiliser la position du modèle. Elle sert à trouver la région du monde.",
+    "keywords": [
+     "longitude",
+     "position",
+     "ouest",
+     "est"
+    ]
+   }
+  },
+  {
+   "path": "Site.Salty",
+   "tier": "advanced",
+   "en": {
+    "label": "Salt spray or salty soil",
+    "tip": "Tick this near the sea or beside a road that is salted in winter. Plants that tolerate salt are favoured.",
+    "keywords": [
+     "salt",
+     "sea",
+     "coast",
+     "spray",
+     "deicing"
+    ]
+   },
+   "fr": {
+    "label": "Embruns ou sol salé",
+    "tip": "Cochez près de la mer ou le long d'une route salée en hiver. Les plantes qui supportent le sel sont favorisées.",
+    "keywords": [
+     "sel",
+     "mer",
+     "côte",
+     "embruns"
+    ]
+   }
+  },
+  {
+   "path": "Site.MaxHeight",
+   "tier": "advanced",
+   "en": {
+    "label": "Tallest plant allowed (m)",
+    "tip": "The tallest adult height you accept, in metres. 0 means no limit. Useful under windows, power lines or low walls.",
+    "keywords": [
+     "height",
+     "tall",
+     "limit",
+     "maximum",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Plante la plus haute admise (m)",
+    "tip": "La plus grande hauteur adulte acceptée, en mètres. 0 signifie aucune limite. Utile sous des fenêtres, des lignes électriques ou des murets.",
+    "keywords": [
+     "hauteur",
+     "grand",
+     "limite",
+     "maximum",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Pollinators",
+   "tier": "common",
+   "en": {
+    "label": "Good for bees and butterflies",
+    "tip": "Favour plants that feed pollinating insects, and spread the flowers over the year.",
+    "keywords": [
+     "pollinator",
+     "bee",
+     "butterfly",
+     "insect",
+     "nectar"
+    ]
+   },
+   "fr": {
+    "label": "Bon pour les abeilles et les papillons",
+    "tip": "Favoriser les plantes qui nourrissent les insectes pollinisateurs, et étaler les fleurs sur l'année.",
+    "keywords": [
+     "pollinisateur",
+     "abeille",
+     "papillon",
+     "insecte",
+     "nectar"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Wildlife",
+   "tier": "common",
+   "en": {
+    "label": "Good for wildlife",
+    "tip": "Favour plants that give food or shelter to birds and other animals (berries, seeds, dense cover).",
+    "keywords": [
+     "wildlife",
+     "bird",
+     "habitat",
+     "berries",
+     "shelter"
+    ]
+   },
+   "fr": {
+    "label": "Bon pour la faune",
+    "tip": "Favoriser les plantes qui donnent nourriture ou abri aux oiseaux et à d'autres animaux (baies, graines, couvert dense).",
+    "keywords": [
+     "faune",
+     "oiseau",
+     "habitat",
+     "baies",
+     "abri"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Food",
+   "tier": "common",
+   "en": {
+    "label": "Food plants",
+    "tip": "Favour plants you can eat: vegetables, herbs, fruit and nuts.",
+    "keywords": [
+     "food",
+     "edible",
+     "vegetable",
+     "herb",
+     "fruit",
+     "nut"
+    ]
+   },
+   "fr": {
+    "label": "Plantes alimentaires",
+    "tip": "Favoriser les plantes comestibles : légumes, aromatiques, fruits et noix.",
+    "keywords": [
+     "aliment",
+     "comestible",
+     "légume",
+     "aromatique",
+     "fruit",
+     "noix"
+    ]
+   }
+  },
+  {
+   "path": "Goals.LowWater",
+   "tier": "common",
+   "en": {
+    "label": "Little watering",
+    "tip": "Favour plants that cope with dry spells once established.",
+    "keywords": [
+     "drought",
+     "water",
+     "dry",
+     "low maintenance",
+     "xeriscape"
+    ]
+   },
+   "fr": {
+    "label": "Peu d'arrosage",
+    "tip": "Favoriser les plantes qui supportent les périodes sèches une fois installées.",
+    "keywords": [
+     "sécheresse",
+     "eau",
+     "sec",
+     "entretien réduit"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Fragrance",
+   "tier": "advanced",
+   "en": {
+    "label": "Scented plants",
+    "tip": "Favour plants with a pleasant scent in flower or leaf.",
+    "keywords": [
+     "scent",
+     "fragrance",
+     "perfume",
+     "smell"
+    ]
+   },
+   "fr": {
+    "label": "Plantes parfumées",
+    "tip": "Favoriser les plantes au parfum agréable en fleur ou en feuille.",
+    "keywords": [
+     "parfum",
+     "odeur",
+     "senteur"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Colour",
+   "tier": "advanced",
+   "en": {
+    "label": "Colour in flower and leaf",
+    "tip": "Favour plants with showy flowers or autumn colour.",
+    "keywords": [
+     "colour",
+     "color",
+     "flowers",
+     "showy",
+     "autumn"
+    ]
+   },
+   "fr": {
+    "label": "Couleur des fleurs et des feuilles",
+    "tip": "Favoriser les plantes aux fleurs voyantes ou aux couleurs d'automne.",
+    "keywords": [
+     "couleur",
+     "fleurs",
+     "automne"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Screening",
+   "tier": "advanced",
+   "en": {
+    "label": "Screening and hedges",
+    "tip": "Favour evergreen, tall or hedging plants that screen a view or give privacy.",
+    "keywords": [
+     "screen",
+     "hedge",
+     "privacy",
+     "evergreen",
+     "windbreak"
+    ]
+   },
+   "fr": {
+    "label": "Écran et haies",
+    "tip": "Favoriser les plantes persistantes, hautes ou de haie qui cachent une vue ou donnent de l'intimité.",
+    "keywords": [
+     "écran",
+     "haie",
+     "intimité",
+     "persistant",
+     "brise-vent"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Shade",
+   "tier": "advanced",
+   "en": {
+    "label": "Shade trees",
+    "tip": "Favour large trees that give shade in summer.",
+    "keywords": [
+     "shade",
+     "tree",
+     "canopy",
+     "cool"
+    ]
+   },
+   "fr": {
+    "label": "Arbres d'ombrage",
+    "tip": "Favoriser les grands arbres qui donnent de l'ombre en été.",
+    "keywords": [
+     "ombre",
+     "arbre",
+     "canopée",
+     "frais"
+    ]
+   }
+  },
+  {
+   "path": "Goals.CutFlowers",
+   "tier": "advanced",
+   "en": {
+    "label": "Flowers for cutting",
+    "tip": "Favour plants that make good cut flowers.",
+    "keywords": [
+     "cut flowers",
+     "bouquet",
+     "vase"
+    ]
+   },
+   "fr": {
+    "label": "Fleurs à couper",
+    "tip": "Favoriser les plantes qui font de bonnes fleurs coupées.",
+    "keywords": [
+     "fleurs coupées",
+     "bouquet",
+     "vase"
+    ]
+   }
+  },
+  {
+   "path": "Goals.Groundcover",
+   "tier": "advanced",
+   "en": {
+    "label": "Groundcover",
+    "tip": "Favour low plants that cover the soil and keep weeds down.",
+    "keywords": [
+     "groundcover",
+     "carpet",
+     "weeds",
+     "mulch"
+    ]
+   },
+   "fr": {
+    "label": "Couvre-sol",
+    "tip": "Favoriser les plantes basses qui couvrent le sol et limitent les mauvaises herbes.",
+    "keywords": [
+     "couvre-sol",
+     "tapis",
+     "mauvaises herbes"
+    ]
+   }
+  },
+  {
+   "path": "Plants.List",
+   "tier": "common",
+   "en": {
+    "label": "Chosen plants",
+    "tip": "The plants of the bed, with the share of the area each takes and an exact number if you want one. Use the search to add plants.",
+    "keywords": [
+     "plants",
+     "species",
+     "list",
+     "choose",
+     "palette"
+    ]
+   },
+   "fr": {
+    "label": "Plantes choisies",
+    "tip": "Les plantes du massif, avec la part de surface de chacune et un nombre exact si vous le souhaitez. Utilisez la recherche pour ajouter des plantes.",
+    "keywords": [
+     "plantes",
+     "espèces",
+     "liste",
+     "choisir",
+     "palette"
+    ]
+   }
+  },
+  {
+   "path": "Plants.Filter",
+   "tier": "common",
+   "en": {
+    "label": "Kind of plant",
+    "tip": "Show only one kind of plant in the search, for example only shrubs or only perennials. Used by Suggest as well.",
+    "keywords": [
+     "filter",
+     "kind",
+     "shrub",
+     "perennial",
+     "tree",
+     "bulb",
+     "grass"
+    ]
+   },
+   "fr": {
+    "label": "Sorte de plante",
+    "tip": "N'afficher qu'une sorte de plante dans la recherche, par exemple seulement des arbustes ou des vivaces. Utilisé aussi par Suggérer.",
+    "keywords": [
+     "filtre",
+     "sorte",
+     "arbuste",
+     "vivace",
+     "arbre",
+     "bulbe",
+     "graminée"
+    ]
+   }
+  },
+  {
+   "path": "Plants.Count",
+   "tier": "common",
+   "en": {
+    "label": "Plants to suggest",
+    "tip": "How many kinds of plants Suggest should choose for the bed.",
+    "keywords": [
+     "suggest",
+     "number",
+     "kinds",
+     "how many"
+    ]
+   },
+   "fr": {
+    "label": "Plantes à suggérer",
+    "tip": "Le nombre de sortes de plantes que Suggérer doit choisir pour le massif.",
+    "keywords": [
+     "suggérer",
+     "nombre",
+     "sortes",
+     "combien"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Style",
+   "tier": "common",
+   "en": {
+    "label": "Style of planting",
+    "tip": "How the plants are arranged: natural drifts, straight rows, a formal staggered grid, or a natural scatter.",
+    "keywords": [
+     "style",
+     "drifts",
+     "rows",
+     "grid",
+     "scatter",
+     "formal",
+     "natural"
+    ]
+   },
+   "fr": {
+    "label": "Style de plantation",
+    "tip": "La disposition des plantes : masses naturelles, rangs droits, quinconce formel ou semis naturel.",
+    "keywords": [
+     "style",
+     "masses",
+     "rangs",
+     "quinconce",
+     "semis",
+     "formel",
+     "naturel"
+    ]
+   }
+  },
+  {
+   "path": "Layout.View",
+   "tier": "common",
+   "en": {
+    "label": "Viewed from",
+    "tip": "Whether the bed is seen from one side (tall plants at the back) or from all sides (tall plants in the middle).",
+    "keywords": [
+     "view",
+     "front",
+     "back",
+     "island",
+     "tall"
+    ]
+   },
+   "fr": {
+    "label": "Vu de",
+    "tip": "Si le massif est vu d'un côté (grandes plantes au fond) ou de tous les côtés (grandes plantes au centre).",
+    "keywords": [
+     "vue",
+     "devant",
+     "fond",
+     "îlot",
+     "grand"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Density",
+   "tier": "common",
+   "en": {
+    "label": "Planting density",
+    "tip": "How close the plants stand. 1 means they just touch when fully grown; lower packs them closer for an instant effect, higher leaves room to grow.",
+    "keywords": [
+     "density",
+     "spacing",
+     "distance",
+     "close",
+     "crowded"
+    ]
+   },
+   "fr": {
+    "label": "Densité de plantation",
+    "tip": "La proximité des plantes. 1 signifie qu'elles se touchent à peine adultes ; moins serre pour un effet immédiat, plus laisse de la place pour grandir.",
+    "keywords": [
+     "densité",
+     "espacement",
+     "distance",
+     "serré"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Stock",
+   "tier": "common",
+   "en": {
+    "label": "Size at planting",
+    "tip": "How big the plants are when they go in the ground: seeds, small plugs, pot plants or large established plants.",
+    "keywords": [
+     "size",
+     "pot",
+     "plug",
+     "seed",
+     "nursery"
+    ]
+   },
+   "fr": {
+    "label": "Taille à la plantation",
+    "tip": "La taille des plantes quand elles sont mises en terre : graines, petits godets, plantes en pot ou grandes plantes établies.",
+    "keywords": [
+     "taille",
+     "pot",
+     "godet",
+     "graine",
+     "pépinière"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Age",
+   "tier": "common",
+   "en": {
+    "label": "Show the garden after (years)",
+    "tip": "How many years after planting the garden is drawn. 0 shows it as planted, 5 shows how it looks after five years, -1 shows every plant fully grown.",
+    "keywords": [
+     "age",
+     "years",
+     "growth",
+     "mature",
+     "grown"
+    ]
+   },
+   "fr": {
+    "label": "Montrer le jardin après (années)",
+    "tip": "Combien d'années après la plantation le jardin est dessiné. 0 le montre tel que planté, 5 montre son aspect après cinq ans, -1 montre chaque plante adulte.",
+    "keywords": [
+     "âge",
+     "années",
+     "croissance",
+     "adulte"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Detail",
+   "tier": "common",
+   "en": {
+    "label": "Level of detail",
+    "tip": "How detailed the plant shapes are. Simple shapes are fast and fine for large gardens.",
+    "keywords": [
+     "detail",
+     "quality",
+     "speed",
+     "triangles"
+    ]
+   },
+   "fr": {
+    "label": "Niveau de détail",
+    "tip": "Le niveau de détail des formes de plantes. Les formes simples sont rapides et suffisent pour de grands jardins.",
+    "keywords": [
+     "détail",
+     "qualité",
+     "vitesse",
+     "triangles"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Date",
+   "tier": "advanced",
+   "en": {
+    "label": "Date shown (year-month-day)",
+    "tip": "The date the plants are drawn on, for example 2027-04-20, to see them in leaf or in flower. Leave empty for today. The seasons follow the hemisphere of the site.",
+    "keywords": [
+     "date",
+     "season",
+     "spring",
+     "autumn",
+     "flowering"
+    ]
+   },
+   "fr": {
+    "label": "Date montrée (année-mois-jour)",
+    "tip": "La date à laquelle les plantes sont dessinées, par exemple 2027-04-20, pour les voir en feuilles ou en fleurs. Laissez vide pour aujourd'hui. Les saisons suivent l'hémisphère du site.",
+    "keywords": [
+     "date",
+     "saison",
+     "printemps",
+     "automne",
+     "floraison"
+    ]
+   }
+  },
+  {
+   "path": "Layout.EdgeBuffer",
+   "tier": "advanced",
+   "en": {
+    "label": "Free edge (m)",
+    "tip": "The distance kept free of plants along the edge of the bed, in metres.",
+    "keywords": [
+     "edge",
+     "border",
+     "margin",
+     "buffer"
+    ]
+   },
+   "fr": {
+    "label": "Bordure libre (m)",
+    "tip": "La distance laissée libre de plantes le long du bord du massif, en mètres.",
+    "keywords": [
+     "bord",
+     "bordure",
+     "marge"
+    ]
+   }
+  },
+  {
+   "path": "Layout.FrontEdge",
+   "tier": "advanced",
+   "en": {
+    "label": "Front edge number (-1 = longest)",
+    "tip": "Which edge of the outline is the front, counting from 0 at the first corner you drew. -1 takes the longest edge.",
+    "keywords": [
+     "front",
+     "edge",
+     "side",
+     "view"
+    ]
+   },
+   "fr": {
+    "label": "Numéro du bord avant (-1 = le plus long)",
+    "tip": "Quel bord du contour est le devant, en comptant 0 au premier sommet dessiné. -1 prend le bord le plus long.",
+    "keywords": [
+     "devant",
+     "bord",
+     "côté",
+     "vue"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Variants",
+   "tier": "advanced",
+   "en": {
+    "label": "Shape variants",
+    "tip": "How many different shapes are made for each kind of plant, so that a mass of plants does not look copied.",
+    "keywords": [
+     "variants",
+     "variety",
+     "shapes",
+     "copies"
+    ]
+   },
+   "fr": {
+    "label": "Variantes de forme",
+    "tip": "Le nombre de formes différentes créées pour chaque sorte de plante, pour qu'une masse de plantes ne paraisse pas copiée.",
+    "keywords": [
+     "variantes",
+     "variété",
+     "formes",
+     "copies"
+    ]
+   }
+  },
+  {
+   "path": "Layout.HeightTolerance",
+   "tier": "advanced",
+   "en": {
+    "label": "Size tolerance (%)",
+    "tip": "How different two plants of the same kind may be and still share one block. A higher value means fewer blocks and a smaller file.",
+    "keywords": [
+     "tolerance",
+     "blocks",
+     "size",
+     "file"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance de taille (%)",
+    "tip": "De combien deux plantes de même sorte peuvent différer tout en partageant un bloc. Une valeur plus haute donne moins de blocs et un fichier plus petit.",
+    "keywords": [
+     "tolérance",
+     "blocs",
+     "taille",
+     "fichier"
+    ]
+   }
+  },
+  {
+   "path": "Layout.MaxPlants",
+   "tier": "advanced",
+   "en": {
+    "label": "Most plants at once",
+    "tip": "The most plants one bed may contain. It stops mistakes such as a huge area with tiny plants.",
+    "keywords": [
+     "limit",
+     "maximum",
+     "count",
+     "plants"
+    ]
+   },
+   "fr": {
+    "label": "Plantes au maximum",
+    "tip": "Le nombre maximal de plantes d'un massif. Cela évite les erreurs comme une très grande surface plantée de minuscules plantes.",
+    "keywords": [
+     "limite",
+     "maximum",
+     "nombre",
+     "plantes"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Seed",
+   "tier": "advanced",
+   "en": {
+    "label": "Random seed (0 = new each time)",
+    "tip": "A number that fixes the random choices, so the same recipe gives the same garden. 0 makes a new arrangement each time.",
+    "keywords": [
+     "seed",
+     "random",
+     "repeat",
+     "same"
+    ]
+   },
+   "fr": {
+    "label": "Graine aléatoire (0 = nouvelle à chaque fois)",
+    "tip": "Un nombre qui fixe les choix aléatoires, pour que la même recette donne le même jardin. 0 fait une nouvelle disposition à chaque fois.",
+    "keywords": [
+     "graine",
+     "aléatoire",
+     "répéter",
+     "identique"
+    ]
+   }
+  },
+  {
+   "path": "Layout.Check",
+   "tier": "advanced",
+   "en": {
+    "label": "Warn about problems",
+    "tip": "Warn about plants that are not hardy here, invasive, thirsty, toxic, too tall or badly matched with their neighbours.",
+    "keywords": [
+     "warning",
+     "check",
+     "advice"
+    ]
+   },
+   "fr": {
+    "label": "Avertir des problèmes",
+    "tip": "Avertir des plantes non rustiques ici, envahissantes, gourmandes en eau, toxiques, trop hautes ou mal assorties à leurs voisines.",
+    "keywords": [
+     "avertissement",
+     "vérifier",
+     "conseil"
+    ]
+   }
+  },
+  {
+   "path": "Calendar.Save",
+   "tier": "common",
+   "en": {
+    "label": "Save the calendar",
+    "tip": "Whether to save the planting and care calendar after planting: as a spreadsheet file, as a calendar file you can open in your calendar app, or both.",
+    "keywords": [
+     "calendar",
+     "save",
+     "csv",
+     "ics",
+     "spreadsheet",
+     "export"
+    ]
+   },
+   "fr": {
+    "label": "Enregistrer le calendrier",
+    "tip": "Si le calendrier de plantation et d'entretien doit être enregistré après la plantation : en fichier tableur, en fichier calendrier à ouvrir dans votre agenda, ou les deux.",
+    "keywords": [
+     "calendrier",
+     "enregistrer",
+     "csv",
+     "ics",
+     "tableur",
+     "export"
+    ]
+   }
+  },
+  {
+   "path": "Calendar.Year",
+   "tier": "common",
+   "en": {
+    "label": "Year of the calendar (0 = this year)",
+    "tip": "The year used for the dates in the saved files. 0 takes the current year.",
+    "keywords": [
+     "year",
+     "dates",
+     "calendar"
+    ]
+   },
+   "fr": {
+    "label": "Année du calendrier (0 = cette année)",
+    "tip": "L'année utilisée pour les dates des fichiers enregistrés. 0 prend l'année en cours.",
+    "keywords": [
+     "année",
+     "dates",
+     "calendrier"
+    ]
+   }
+  },
+  {
+   "path": "Calendar.Efficiency",
+   "tier": "advanced",
+   "en": {
+    "label": "Watering efficiency",
+    "tip": "How much of the water you apply reaches the plants: about 0.6 for a hose, 0.75 for a sprinkler, 0.9 for drip lines.",
+    "keywords": [
+     "efficiency",
+     "drip",
+     "sprinkler",
+     "hose",
+     "water"
+    ]
+   },
+   "fr": {
+    "label": "Efficacité de l'arrosage",
+    "tip": "La part de l'eau apportée qui atteint les plantes : environ 0,6 pour un tuyau, 0,75 pour un arroseur, 0,9 pour du goutte-à-goutte.",
+    "keywords": [
+     "efficacité",
+     "goutte à goutte",
+     "arroseur",
+     "tuyau",
+     "eau"
+    ]
+   }
+  },
+  {
+   "path": "Calendar.Watering",
+   "tier": "advanced",
+   "en": {
+    "label": "Include watering in the calendar",
+    "tip": "List the watering needed month by month in the calendar.",
+    "keywords": [
+     "watering",
+     "water",
+     "irrigation",
+     "calendar"
+    ]
+   },
+   "fr": {
+    "label": "Inclure l'arrosage dans le calendrier",
+    "tip": "Indiquer l'arrosage nécessaire mois par mois dans le calendrier.",
+    "keywords": [
+     "arrosage",
+     "eau",
+     "irrigation",
+     "calendrier"
+    ]
+   }
+  }
+ ]
+}
