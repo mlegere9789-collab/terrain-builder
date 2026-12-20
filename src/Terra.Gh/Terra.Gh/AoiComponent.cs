@@ -80,8 +80,8 @@ public sealed class AoiComponent : TerraComponent
 			{
 				job.Aoi = AoiFactory.FromRing(list.SelectMany((Point3d q) => new double[2]
 				{
-					((Point3d)(ref q)).X,
-					((Point3d)(ref q)).Y
+					q.X,
+					q.Y
 				}).ToArray(), text);
 			}
 			else if (flag2)

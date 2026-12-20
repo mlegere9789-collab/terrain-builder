@@ -123,10 +123,10 @@ internal static class GhSettings
 		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		Polyline val = default(Polyline);
-		if (!c.TryGetPolyline(ref val))
+		if (!c.TryGetPolyline(out val))
 		{
 			PolylineCurve val2 = c.ToPolyline(0, 0, RhinoMath.ToRadians(2.0), 0.0, 0.0, Math.Max(tolerance, 1E-06) * 0.25, 0.0, 0.0, true);
-			if (val2 == null || !((Curve)val2).TryGetPolyline(ref val))
+			if (val2 == null || !((Curve)val2).TryGetPolyline(out val))
 			{
 				return null;
 			}
@@ -135,8 +135,8 @@ internal static class GhSettings
 		foreach (Point3d item in (RhinoList<Point3d>)(object)val)
 		{
 			Point3d current = item;
-			list.Add(((Point3d)(ref current)).X);
-			list.Add(((Point3d)(ref current)).Y);
+			list.Add(current.X);
+			list.Add(current.Y);
 		}
 		return (list.ToArray(), c.IsClosed);
 	}

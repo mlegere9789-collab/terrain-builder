@@ -96,21 +96,21 @@ public sealed class VerifyComponent : TerraBackgroundComponent<VerifyOutputs>
 			for (int i = 0; i < count; i++)
 			{
 				Point3d val = item.Vertices.Point3dAt(i);
-				array[3 * i] = ((Point3d)(ref val)).X;
-				array[3 * i + 1] = ((Point3d)(ref val)).Y;
-				array[3 * i + 2] = ((Point3d)(ref val)).Z;
+				array[3 * i] = val.X;
+				array[3 * i + 1] = val.Y;
+				array[3 * i + 2] = val.Z;
 			}
 			foreach (MeshFace face in item.Faces)
 			{
 				MeshFace current2 = face;
-				list2.Add(((MeshFace)(ref current2)).A);
-				list2.Add(((MeshFace)(ref current2)).B);
-				list2.Add(((MeshFace)(ref current2)).C);
-				if (((MeshFace)(ref current2)).IsQuad)
+				list2.Add(current2.A);
+				list2.Add(current2.B);
+				list2.Add(current2.C);
+				if (current2.IsQuad)
 				{
-					list2.Add(((MeshFace)(ref current2)).A);
-					list2.Add(((MeshFace)(ref current2)).C);
-					list2.Add(((MeshFace)(ref current2)).D);
+					list2.Add(current2.A);
+					list2.Add(current2.C);
+					list2.Add(current2.D);
 				}
 			}
 			int[] array2 = list2.ToArray();

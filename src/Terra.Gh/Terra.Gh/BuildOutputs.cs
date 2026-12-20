@@ -69,7 +69,7 @@ public sealed class BuildOutputs : IDisposable
 			buildOutputs.MaxError = ((res.Parts.Count == 0) ? 0.0 : res.Parts.Max((ModelPart p) => p.Verification?.Nodes.MaxAbs ?? 0.0));
 			buildOutputs.EffectiveError = ((res.Parts.Count == 0) ? job2.Surface.MaxError : res.Parts.Max((ModelPart p) => p.EffectiveError));
 			buildOutputs.Guarantees.AddRange(res.Parts.SelectMany((ModelPart p) => p.Verification?.Guarantees.Select((Guarantee g) => $"{p.Name} {g.Id} {g.Status}: {g.Detail}") ?? Enumerable.Empty<string>()));
-			buildOutputs.Contours.AddRange(res.Contours.Select((Polyline c) => (Curve)new PolylineCurve(((IEnumerable<(double, double, double)>)c.Points).Select((Func<(double, double, double), Point3d>)delegate((double x, double y, double z) q)
+			buildOutputs.Contours.AddRange(res.Contours.Select((Terra.Style.Polyline c) => (Curve)new PolylineCurve(((IEnumerable<(double, double, double)>)c.Points).Select((Func<(double, double, double), Point3d>)delegate((double x, double y, double z) q)
 			{
 				//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 				var (num, num2, num3) = res.Transform.Apply(q.x, q.y, q.z);
