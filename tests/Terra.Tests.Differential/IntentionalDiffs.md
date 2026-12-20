@@ -11,7 +11,8 @@ instance state and exception type + message).
 * **master** contains the modules added after 1.0.0 (Sun, Flora, Materials, City, Figures, AnyPlace). Their intended output
   changes are listed in `IntentionalDiffs.txt`, one line per difference:
   `kind|scope|item|fingerprint|category` where `fingerprint` is the SHA-256 (first 16 hex digits) of the **complete**
-  normalised original and new content of that item. A difference is tolerated only if kind, scope, item and fingerprint all match, so
+  normalised original and new content of that item (E2E: files, console text, job JSON) or, for fuzz items, of the token-level
+  symmetric difference of the two result dumps (state common to both sides, e.g. fields of other modules, cancels out). A difference is tolerated only if kind, scope, item and fingerprint all match, so
   any new or changed difference (even inside an already listed file) fails the suite.
 * Regenerate after an intended change: `TERRA_WRITE_ALLOWLIST=1 dotnet test tests/Terra.Tests.Differential` (appends the unlisted
   differences), review the diff of `IntentionalDiffs.txt` before committing. Never regenerate to silence an unexplained difference.
