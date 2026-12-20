@@ -254,7 +254,7 @@ fuzz|Terra.Audit|DIFF Terra.Audit.PointCloudAudit::Census(System.Collections.Gen
 fuzz|Terra.Audit|DIFF Terra.Audit.PointCloudAudit::HtmlSection(System.Collections.Generic.IReadOnlyList`1[[Terra.IO.CloudInfo, Terra.IO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]])|3BBC9A4400047070|audit-policy
 fuzz|Terra.Audit|DIFF Terra.Audit.PointCloudAudit::Items(System.Collections.Generic.IReadOnlyList`1[[Terra.IO.CloudInfo, Terra.IO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],Terra.Audit.AuditOptions,System.Collections.Generic.ISet`1[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|25C9C0E99E5143D9|audit-policy
 fuzz|Terra.Audit|DIFF Terra.Audit.TileLoader::Load(System.String,Terra.Audit.AuditOptions,System.Int32)|25C9C0E99E5143D9|audit-policy
-fuzz|Terra.Audit|MISSING METHOD Terra.Audit.AuditSheetInfo::set_License(System.String)|-|api-signature
+fuzz|Terra.Audit|MISSING METHOD Terra.Audit.AuditSheetInfo::set_License(System.String)|-|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.AoiLibrary::Add(Terra.Core.Job,System.String,Terra.Core.Aoi,System.String,System.Boolean)|3646DC7961C22AA7|modules-settings+credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.AoiLibrary::Find(Terra.Core.Job,System.String)|3646DC7961C22AA7|modules-settings+credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.AoiLibrary::List(Terra.Core.Job)|3646DC7961C22AA7|modules-settings+credit-not-defaulted

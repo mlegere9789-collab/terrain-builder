@@ -13,7 +13,7 @@ rules below. The rules were written after READING the differences (see Intention
     country defaults (EPSG:2154, EPSG:5720, the IGN credit, the 10 pulses/m2); any other removed token stops the script.
 
 Categories (reason, fix round and finding in IntentionalDiffs.md):
-  credit-not-defaulted  crs-not-defaulted  neutral-wording  audit-policy  datum-shifts  positions  modules-settings  modules-text  ux-text  api-signature
+  credit-not-defaulted  crs-not-defaulted  neutral-wording  audit-policy  datum-shifts  positions  modules-settings  modules-text  ux-text
 combined with '+' when one difference has several causes.
 """
 import collections, os, re, sys
@@ -107,7 +107,8 @@ def category(kind, scope, item, orig, new):
     for sc, rx, cat in FUZZ:
         if re.fullmatch(sc, scope) and re.search(rx, name):
             if kindword.startswith('MISSING'):
-                return {'credit-not-defaulted+neutral-wording': 'credit-not-defaulted', 'modules-text': 'api-signature'}.get(cat, cat if cat in ('positions', 'datum-shifts', 'audit-policy', 'neutral-wording') else 'api-signature')
+                # a member that is gone (a setter that became a computed property, an optional parameter): the cause is that of its family
+                return 'api-signature' if cat in ('modules-text', 'JOB') else cat.replace('+neutral-wording', '')
             if cat == 'JOB':
                 rem, add = sides(orig, new)
                 mod = bool(JOB_MARK.search(' '.join(add)))
