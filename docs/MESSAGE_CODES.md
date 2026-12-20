@@ -33,7 +33,7 @@ A code defined in one library and used by another through the first library's me
 
 | Code | Defined by | Also used by | Why |
 |---|---|---|---|
-| E1104 | Terra.Sun | Terra.Render, Terra.Intent | "the place of the model is not known": a picture of the sun and a rendering need the same place, so the render module asks the sun module's resolver and returns the same message |
+| E1104 | Terra.Sun | Terra.Render | "the place of the model is not known": a picture of the sun and a rendering need the same place, so the render module asks the sun module's resolver and returns the same message |
 | E1105 | Terra.Sun | Terra.Render, Terra.Intent | "a typed date or time is invalid": the render module and the natural-language module read dates through the sun module's parser |
 | E1108 | Terra.Sun | Terra.Render | "the year is outside 1 to 6000": same parser |
 | E1041 | Terra.AnyPlace | Terra.Env | "this place is not in the built-in list": the site report resolves names through the place module |

@@ -310,12 +310,12 @@ public class MessageCodeAuditTests
 	[Fact]
 	public void TheDocumentParserReadsRangesSharedRowsAndCodeRows()
 	{
-		string md = "## Final allocation\n| Range | Projects | M |\n|---|---|---|\n| 10-20 | Terra.A, Terra.B | x |\n## Shared codes\n| Code | By | Also |\n|---|---|---|\n| E15 | Terra.A | Terra.B | why |\n## Some module\n| E11 | Block | text |\n## Existing codes\n| E11 | text |\n";
+		string md = "## Final allocation\n| Range | Projects | M |\n|---|---|---|\n| 10-20 | Terra.A, Terra.B | x |\n## Shared codes\n| Code | By | Also |\n|---|---|---|\n| E1115 | Terra.A | Terra.B | why |\n## Some module\n| E1111 | Block | text |\n## Existing codes\n| E1111 | text |\n";
 		DocModel m = ParseDoc(md);
 		Assert.Single(m.Ranges);
 		Assert.Equal(new[] { "Terra.A", "Terra.B" }, m.Ranges[0].Projects.ToArray());
-		Assert.Equal("Terra.A", m.Shared["E15"].Owner);
-		Assert.Equal(2, m.Rows["E11"].Count);
+		Assert.Equal("Terra.A", m.Shared["E1115"].Owner);
+		Assert.Equal(2, m.Rows["E1111"].Count);
 	}
 
 	[Fact]
