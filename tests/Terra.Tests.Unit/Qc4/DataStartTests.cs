@@ -124,6 +124,10 @@ public sealed class DataStartTests
 		string flow = Read("src/Terra.Plugin/Terra.Plugin/FindDataFlow.cs");
 		Assert.Contains("TerrainProviders.Run(doc)", flow);
 		Assert.Contains("new PlaceDialog(", flow);
+		// the box's own "Find data..." button must not start a command from inside the running one: it closes the window and the flow runs the finder
+		Assert.Contains("class DialogHost : IPlaceHost", flow);
+		Assert.Contains("CloseDialog?.Invoke();", flow);
+		Assert.DoesNotContain("RunScript", flow);
 		Assert.Contains("internal static Result Run(RhinoDoc doc)", Read("src/Terra.Plugin/Terra.Plugin/TerrainProviders.cs"));
 	}
 

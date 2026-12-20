@@ -22,8 +22,13 @@ internal static class FindDataFlow
 		Loc.French = Help.French;
 		TerraPlugin.Instance.SaveDefaults(job);
 		Job before = TerraPlugin.Instance.LoadDefaults();
-		PanelPlaceHost host = new PanelPlaceHost();
+		DialogHost host = new DialogHost(new PanelPlaceHost());
 		PlaceDialog dlg = new PlaceDialog(host);
+		// the "Find data..." button of the box inside this window closes it; the finder below is what that button asks for (a command cannot be started from inside a running command)
+		host.CloseDialog = delegate
+		{
+			dlg.Close(true);
+		};
 		if (!dlg.ShowModal(RhinoEtoApp.MainWindow))
 		{
 			return;
@@ -51,6 +56,45 @@ internal static class FindDataFlow
 			{
 				TerraApi.AddSource(job, path);
 			}
+		}
+	}
+	/// <summary>The settings and the job of the panel's "Where?" box, with one difference: the button that runs TerrainProviders closes the window, because the finder is run by the flow right after it.</summary>
+	private sealed class DialogHost : IPlaceHost
+	{
+		private readonly PanelPlaceHost _inner;
+
+		public Action CloseDialog { get; set; }
+
+		public DialogHost(PanelPlaceHost inner)
+		{
+			_inner = inner;
+		}
+
+		public bool OnlineSearch { get => _inner.OnlineSearch; set => _inner.OnlineSearch = value; }
+
+		public bool OnlineData { get => _inner.OnlineData; set => _inner.OnlineData = value; }
+
+		public string KnownCrs => _inner.KnownCrs;
+
+		public double AreaSide { get => _inner.AreaSide; set => _inner.AreaSide = value; }
+
+		public string LastText => _inner.LastText;
+
+		public bool FirstRunHintPending => _inner.FirstRunHintPending;
+
+		public void FirstRunHintShown()
+		{
+			_inner.FirstRunHintShown();
+		}
+
+		public PlaceArea UsePlace(PlaceFix fix, string typed, double side, bool autoZone)
+		{
+			return _inner.UsePlace(fix, typed, side, autoZone);
+		}
+
+		public void RunCommand(string command)
+		{
+			CloseDialog?.Invoke();
 		}
 	}
 }
