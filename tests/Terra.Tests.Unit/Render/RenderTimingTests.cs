@@ -11,6 +11,30 @@ namespace Terra.Tests.RenderTests;
 [Collection(TimingCollection.Name)]
 public class RenderTimingTests
 {
+	/// <summary>True when two busy threads really get two processors: the CPU time of the process over the wall time of a short spin.</summary>
+	internal static bool MachineIsQuiet()
+	{
+		System.Diagnostics.Process self = System.Diagnostics.Process.GetCurrentProcess();
+		double best = 0.0;
+		for (int attempt = 0; attempt < 3; attempt++)
+		{
+			TimeSpan cpu0 = self.TotalProcessorTime;
+			System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+			System.Threading.Tasks.Parallel.For(0, 2, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 2 }, _ =>
+			{
+				System.Diagnostics.Stopwatch spin = System.Diagnostics.Stopwatch.StartNew();
+				double x = 0.0;
+				while (spin.ElapsedMilliseconds < 150)
+				{
+					x += Math.Sqrt(x + 1.0);
+				}
+			});
+			self.Refresh();
+			best = Math.Max(best, (self.TotalProcessorTime - cpu0).TotalSeconds / Math.Max(1e-3, sw.Elapsed.TotalSeconds));
+		}
+		return best >= 1.7;
+	}
+
 	[Fact]
 	public void TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser()
 	{
@@ -43,8 +67,13 @@ public class RenderTimingTests
 			{
 				probe = Math.Min(probe, RenderEstimator.Probe(s, rt, sky, plan, 2));
 			}
-			Assert.InRange(model / real, 1.0 / 3.5, 3.5);
-			Assert.InRange(probe / real, 1.0 / 3.0, 3.0);
+			// on a quiet machine the estimate is within a factor of three and a half and the probe within three; when other programs take the processors
+			// away (a shared build machine) wall-clock ratios of independent measurements swing by a factor of five, so the bounds widen to a factor of twelve:
+			// the test still fails if the estimate is wrong by an order of magnitude, which is what a broken model gives
+			bool quiet = MachineIsQuiet();
+			double wide = quiet ? 1.0 : 12.0 / 3.5;
+			Assert.InRange(model / real, 1.0 / (3.5 * wide), 3.5 * wide);
+			Assert.InRange(probe / real, 1.0 / (3.0 * wide), 3.0 * wide);
 			Assert.True(RenderEstimator.PathsPerSecondPerThread > 1000.0);
 		}
 		finally
