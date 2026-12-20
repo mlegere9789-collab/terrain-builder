@@ -102,6 +102,50 @@ public interface ICityFootprintProvider
 	IList<Polygon> Fetch(CityArea area, CityFetchOptions options, CancellationToken ct);
 }
 
+/// <summary>
+/// The providers the place module (or anything else) has made available. The city dialog lists them as a source when there is at least one;
+/// the plug-in start-up of the place module calls <see cref="Register"/>.
+/// </summary>
+public static class CityProviderRegistry
+{
+	private static readonly object Lock = new object();
+
+	private static readonly List<ICityPointProvider> Items = new List<ICityPointProvider>();
+
+	public static void Register(ICityPointProvider provider)
+	{
+		lock (Lock)
+		{
+			Items.RemoveAll((ICityPointProvider p) => p.Id == provider.Id);
+			Items.Add(provider);
+		}
+	}
+
+	public static bool Unregister(string id)
+	{
+		lock (Lock)
+		{
+			return Items.RemoveAll((ICityPointProvider p) => p.Id == id) > 0;
+		}
+	}
+
+	public static IReadOnlyList<ICityPointProvider> All()
+	{
+		lock (Lock)
+		{
+			return Items.OrderBy((ICityPointProvider p) => p.Name, StringComparer.Ordinal).ToList();
+		}
+	}
+
+	public static ICityPointProvider Find(string id)
+	{
+		lock (Lock)
+		{
+			return Items.FirstOrDefault((ICityPointProvider p) => p.Id == id);
+		}
+	}
+}
+
 /// <summary>Points that are already in memory (a test, a document, another module).</summary>
 public sealed class MemoryPointProvider : ICityPointProvider
 {

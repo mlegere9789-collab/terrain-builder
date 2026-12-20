@@ -76,6 +76,23 @@ public class CityDocsTests
 	}
 
 	[Fact]
+	public void TheCommandLineHasACityCommandInTheCliAndTheManual()
+	{
+		string cli = RepoFiles.Read("src/Terra.Cli/Cli.cs");
+		Assert.Contains("case \"city\":", cli);
+		Assert.Contains("CityCli.Run(a)", cli);
+		string src = RepoFiles.Read("src/Terra.Cli/CityCli.cs");
+		foreach (string o in new string[] { "--crs", "--lod", "--classes", "--cell", "--out", "--export", "--update", "--french", "--no-fences" })
+		{
+			Assert.Contains("\"" + o + "\"", src);
+			Assert.Contains(o, Terra.Core.Manual.Markdown("en"));
+			Assert.Contains(o, Terra.Core.Manual.Markdown("fr"));
+		}
+		Assert.Contains("{#city-cli}", Terra.Core.Manual.Markdown("en"));
+		Assert.Contains("{#city-cli}", Terra.Core.Manual.Markdown("fr"));
+	}
+
+	[Fact]
 	public void TheVerificationStepsAreNumberedAndPlain()
 	{
 		string doc = RepoFiles.Read("docs/RHINO_VERIFICATION.md");

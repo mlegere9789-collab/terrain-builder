@@ -51,6 +51,7 @@ UI = {
  'city.need.files': ("Add at least one point cloud file.", "Ajoutez au moins un fichier de nuage de points."),
  'city.need.document': ("The model has no point cloud: pick another source or add one.", "Le modèle n'a pas de nuage de points : choisissez une autre source ou ajoutez-en un."),
  'city.need.provider': ("Choose a data provider.", "Choisissez un fournisseur de données."),
+ 'city.need.providerarea': ("Pick the area (a curve or a rectangle) for the provider.", "Choisissez la zone (une courbe ou un rectangle) pour le fournisseur."),
  'city.need.consent': ("This provider uses the network: allow it first.", "Ce fournisseur utilise le réseau : autorisez-le d'abord."),
  'city.need.crs': ("The points name no coordinate system: type one (nothing is assumed).", "Les points ne nomment aucun système de coordonnées : saisissez-en un (rien n'est supposé)."),
  'city.need.area': ("Pick the area in the model first.", "Choisissez d'abord la zone dans le modèle."),

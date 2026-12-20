@@ -182,11 +182,19 @@ public sealed class CityChoice
 
 	public string LabelKey { get; }
 
+	/// <summary>A label that is not translated (the name of a data provider); used instead of the key when set.</summary>
+	public string RawLabel { get; set; } = "";
+
+	/// <summary>True for a provider that uses the network.</summary>
+	public bool NeedsNetwork { get; set; }
+
 	public CityChoice(string id, string labelKey)
 	{
 		Id = id;
 		LabelKey = labelKey;
 	}
+
+	public string Text => RawLabel.Length > 0 ? RawLabel : Localization.T(LabelKey);
 }
 
 /// <summary>
@@ -238,6 +246,19 @@ public sealed class CityDialogModel
 		new CityChoice("glb", "city.export.glb"),
 		new CityChoice("dxf", "city.export.dxf")
 	};
+
+	/// <summary>The sources that can be chosen: files and the document always; a provider only when the place module has registered one.</summary>
+	public IReadOnlyList<CityChoice> AvailableSources => Providers.Count > 0 ? SourceChoices : SourceChoices.Where((CityChoice c) => c.Id != "provider").ToList();
+
+	/// <summary>Fills the provider list from the registry.</summary>
+	public void LoadProviders()
+	{
+		Providers.Clear();
+		foreach (ICityPointProvider p in CityProviderRegistry.All())
+		{
+			Providers.Add(new CityChoice(p.Id, "city.source.provider") { RawLabel = p.Name, NeedsNetwork = p.NeedsNetwork });
+		}
+	}
 
 	public CityPage Page { get; private set; } = CityPage.Data;
 
@@ -401,7 +422,12 @@ public sealed class CityDialogModel
 				reasonKey = "city.need.provider";
 				return false;
 			}
-			if (!Options.OnlineConsent && Providers.Any((CityChoice p) => p.Id == ProviderId && p.LabelKey.EndsWith(".net", StringComparison.Ordinal)))
+			if (Area == CityAreaChoice.Whole)
+			{
+				reasonKey = "city.need.providerarea";
+				return false;
+			}
+			if (!Options.OnlineConsent && Providers.Any((CityChoice p) => p.Id == ProviderId && p.NeedsNetwork))
 			{
 				reasonKey = "city.need.consent";
 				return false;

@@ -66,6 +66,12 @@ public sealed class TerrainCityUpdate : TerraCommand
 		}
 		List<string> files = src.Files;
 		string crs = src.Crs;
+		ICityPointProvider provider = src.Source == "provider" ? CityProviderRegistry.Find(src.Provider) : null;
+		if (src.Source == "provider" && provider == null)
+		{
+			RhinoApp.WriteLine(Loc.T("city.cmd.memberless"));
+			return Result.Failure;
+		}
 		CityResult result;
 		try
 		{
@@ -73,6 +79,23 @@ public sealed class TerrainCityUpdate : TerraCommand
 			{
 				List<Msg> pre = new List<Msg>();
 				CityCloud cloud = docCloud;
+				if (provider != null)
+				{
+					if (provider.NeedsNetwork && !opt.OnlineConsent)
+					{
+						throw new TerraException(CityMessages.NoPoints("the provider " + provider.Id + " needs the network, which was not allowed"));
+					}
+					CityArea area = new CityArea(double.MaxValue, double.MaxValue, double.MinValue, double.MinValue, crs);
+					for (int i = 0; areaWorld != null && i + 1 < areaWorld.Length; i += 2)
+					{
+						area.MinX = Math.Min(area.MinX, areaWorld[i]);
+						area.MaxX = Math.Max(area.MaxX, areaWorld[i]);
+						area.MinY = Math.Min(area.MinY, areaWorld[i + 1]);
+						area.MaxY = Math.Max(area.MaxY, areaWorld[i + 1]);
+					}
+					CityPointBatch fetched = provider.Fetch(area, new CityFetchOptions { OnlineConsent = opt.OnlineConsent, Progress = (string s2, int d, int t) => ctx.Step(Loc.T(s2), d, t) }, ctx.Token);
+					cloud = CityPreflight.ToCloud(fetched.Points, fetched.Crs, fetched.VerticalCrs, pre);
+				}
 				if (cloud == null)
 				{
 					cloud = CityCommands.ReadFiles(files, crs, areaWorld, ctx.Token, (string s, int d, int t) => ctx.Step(Loc.T(s), d, t), pre, out CityPointBatch _);

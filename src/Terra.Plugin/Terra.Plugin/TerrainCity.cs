@@ -24,6 +24,7 @@ public sealed class TerrainCity : TerraCommand
 		CityDialogModel model = new CityDialogModel(job.City);
 		CityHost host = new CityHost(doc);
 		model.DocumentPointObjects = RhinoCity.CountPointSources(doc);
+		model.LoadProviders();
 		if (doc.Objects.GetSelectedObjects(false, false).Any((RhinoObject o) => RhinoCity.PointSources(doc, new RhinoObject[1] { o }).Count > 0))
 		{
 			model.SourceId = "document";
@@ -131,6 +132,24 @@ public sealed class TerrainCity : TerraCommand
 		string crsOverride = model.CrsText;
 		string name = string.IsNullOrEmpty(doc.Name) ? "City" : System.IO.Path.GetFileNameWithoutExtension(doc.Name);
 		CityCloud ownCloud = docCloud;
+		ICityPointProvider provider = model.Source == CitySource.Provider ? CityProviderRegistry.Find(model.ProviderId) : null;
+		CityArea providerArea = null;
+		if (provider != null && areaWorld != null)
+		{
+			providerArea = new CityArea(double.MaxValue, double.MaxValue, double.MinValue, double.MinValue, crs);
+			for (int i = 0; i + 1 < areaWorld.Length; i += 2)
+			{
+				providerArea.MinX = Math.Min(providerArea.MinX, areaWorld[i]);
+				providerArea.MaxX = Math.Max(providerArea.MaxX, areaWorld[i]);
+				providerArea.MinY = Math.Min(providerArea.MinY, areaWorld[i + 1]);
+				providerArea.MaxY = Math.Max(providerArea.MaxY, areaWorld[i + 1]);
+			}
+		}
+		else if (model.Source == CitySource.Provider)
+		{
+			RhinoApp.WriteLine(Loc.T("city.cmd.noaoi"));
+			return Result.Failure;
+		}
 		CityResult result;
 		try
 		{
@@ -139,6 +158,19 @@ public sealed class TerrainCity : TerraCommand
 				List<Msg> pre = new List<Msg>();
 				CityCloud cloud = ownCloud;
 				CityPointBatch batch = null;
+				if (provider != null)
+				{
+					CityRequest template = new CityRequest
+					{
+						Name = name,
+						Progress = delegate(CityProgress p)
+						{
+							ctx.Step(Loc.T(p.Step), p.Done, p.Total);
+						},
+						Cancelled = () => ctx.IsCancelled
+					};
+					return CityRunner.Run(provider, providerArea, opt, null, template, ctx.Token);
+				}
 				if (cloud == null)
 				{
 					cloud = CityCommands.ReadFiles(files, crsOverride, areaWorld, ctx.Token, (string s, int d, int t) => ctx.Step(Loc.T(s), d, t), pre, out batch);
@@ -179,7 +211,8 @@ public sealed class TerrainCity : TerraCommand
 			RhinoCity.SaveModel(doc, city);
 			new CityStoredSource
 			{
-				Source = fromDoc ? "document" : "files",
+				Source = fromDoc ? "document" : (model.Source == CitySource.Provider ? "provider" : "files"),
+				Provider = model.ProviderId,
 				Files = files,
 				Crs = crs,
 				AreaXy = host.AreaXy,

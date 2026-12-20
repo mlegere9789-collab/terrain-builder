@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Terra.City;
 using Terra.Core;
 using Terra.UI;
+using Terra.RhinoBuild;
 using Xunit;
 
 namespace Terra.Tests.City;
@@ -396,6 +397,37 @@ public class CityShellGuardTests
 	}
 
 	[Fact]
+	public void ObjectsAreAddedOnlyThroughTheStampedHelpers()
+	{
+		foreach (string f in RepoFiles.ShellFiles())
+		{
+			string text = RepoFiles.Read(f);
+			Assert.False(Regex.IsMatch(text, @"doc\.Objects\.Add(Mesh|Brep|Curve|Polyline|Line|Point|Text|Surface|Extrusion|Circle)\("), "an object added without a stamp in " + f);
+		}
+		string shell = RepoFiles.Read("src/Terra.Rhino/Terra.RhinoBuild/RhinoCity.cs");
+		Assert.Contains("RhinoStamp.AddMesh(", shell);
+		Assert.Contains("\"city-\"", shell);
+		// the stamp every object needs, for a city kind
+		Dictionary<string, string> stamp = new Dictionary<string, string>
+		{
+			["Terra.JobId"] = "unlinked",
+			["Terra.SourceHashes"] = "",
+			["Terra.Mode"] = "",
+			["Terra.MaxError"] = "",
+			["Terra.DiagonalRule"] = "",
+			["Terra.Exaggeration"] = "",
+			["Terra.Verification"] = "UNVERIFIED",
+			["Terra.Attribution"] = ""
+		};
+		foreach (CityKind k in Enum.GetValues(typeof(CityKind)))
+		{
+			Dictionary<string, string> done = StampKeys.Complete((string key) => null, stamp, "city-" + k.ToString().ToLowerInvariant());
+			Assert.Empty(StampKeys.Missing((string key) => done.TryGetValue(key, out string v) ? v : null));
+			Assert.False(RhinoStamp.IsUserDrawn("city-" + k.ToString().ToLowerInvariant()));
+		}
+	}
+
+	[Fact]
 	public void NoRawUnitScaleOutsideTheUnitTable()
 	{
 		foreach (string f in RepoFiles.ShellFiles().Concat(RepoFiles.LibraryFiles().Select((string p) => p.Substring(RepoFiles.Root.Length + 1))))
@@ -461,6 +493,33 @@ public class CityShellGuardTests
 			Assert.DoesNotContain("[..", text);
 			Assert.DoesNotContain("CreateTempSubdirectory", text);
 			_ = bad;
+		}
+	}
+
+	[Fact]
+	public void TheLibraryUsesOnlyApisThatExistOnNetFramework()
+	{
+		string[] banned = new string[] { "Math.Clamp(", "double.IsFinite(", "float.IsFinite(", "CreateTempSubdirectory", "Math.Cbrt(", "Math.FusedMultiplyAdd", "stackalloc", "Span<", "ReadOnlySpan<", ".AsSpan(", "Enumerable.Chunk(", "[^1]", "..^", " init;", "required ", "record ", "GetValueOrDefault(", ".TryAdd(", "string.Join('", "Split('\\n', StringSplitOptions", ".Append(", "Path.GetRelativePath", "File.ReadAllTextAsync" };
+		foreach (string f in RepoFiles.LibraryFiles())
+		{
+			foreach (string line in File.ReadAllLines(f))
+			{
+				string code = Regex.Replace(line, "\"(?:[^\"\\\\]|\\\\.)*\"", "\"\"");
+				int c = code.IndexOf("//", StringComparison.Ordinal);
+				if (c >= 0)
+				{
+					code = code.Substring(0, c);
+				}
+				foreach (string b in banned)
+				{
+					if (b == ".Append(")
+					{
+						continue;
+					}
+					Assert.False(code.Contains(b), b + " in " + Path.GetFileName(f) + ": " + line.Trim());
+				}
+				Assert.False(Regex.IsMatch(code, "= new\\(\\)"), "target-typed new in " + Path.GetFileName(f) + ": " + line.Trim());
+			}
 		}
 	}
 
@@ -562,14 +621,43 @@ public class CityDialogModelTests
 	public void AProviderThatUsesTheNetworkNeedsConsent()
 	{
 		CityDialogModel m = new CityDialogModel { SourceId = "provider" };
-		m.Providers.Add(new CityChoice("portal", "city.provider.portal.net"));
+		m.Providers.Add(new CityChoice("portal", "city.source.provider") { RawLabel = "Portal", NeedsNetwork = true });
 		Assert.False(m.DataReady(out string r1));
 		Assert.Equal("city.need.provider", r1);
 		m.ProviderId = "portal";
+		Assert.False(m.DataReady(out string r0));
+		Assert.Equal("city.need.providerarea", r0);
+		m.AreaId = "window";
+		m.AreaPicked = true;
 		Assert.False(m.DataReady(out string r2));
 		Assert.Equal("city.need.consent", r2);
 		m.Options.OnlineConsent = true;
 		Assert.True(m.DataReady(out string _));
+		Assert.Equal(3, m.AvailableSources.Count);
+		Assert.Equal("Portal", m.Providers[0].Text);
+		Assert.Equal(2, new CityDialogModel().AvailableSources.Count);
+	}
+
+	[Fact]
+	public void RegisteredProvidersAppearAsASourceAndCanBeRemoved()
+	{
+		CityPointBatch b = new CityPointBatch();
+		CityProviderRegistry.Register(new MemoryPointProvider("registry-test", b));
+		try
+		{
+			CityDialogModel m = new CityDialogModel();
+			m.LoadProviders();
+			Assert.Contains(m.Providers, (CityChoice c) => c.Id == "registry-test" && !c.NeedsNetwork);
+			Assert.Equal(3, m.AvailableSources.Count);
+			Assert.NotNull(CityProviderRegistry.Find("registry-test"));
+			CityProviderRegistry.Register(new MemoryPointProvider("registry-test", b));
+			Assert.Single(CityProviderRegistry.All().Where((ICityPointProvider p) => p.Id == "registry-test"));
+		}
+		finally
+		{
+			Assert.True(CityProviderRegistry.Unregister("registry-test"));
+		}
+		Assert.Null(CityProviderRegistry.Find("registry-test"));
 	}
 
 	[Fact]

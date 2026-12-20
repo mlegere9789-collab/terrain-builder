@@ -167,7 +167,7 @@ public sealed class CityDialog : Dialog<bool>
 	{
 		DropDown d = new DropDown
 		{
-			DataStore = choices.Select((CityChoice c) => Loc.T(c.LabelKey)).ToList()
+			DataStore = choices.Select((CityChoice c) => c.Text).ToList()
 		};
 		d.SelectedIndex = Math.Max(0, choices.ToList().FindIndex((CityChoice c) => c.Id == selected));
 		d.SelectedIndexChanged += delegate
@@ -230,7 +230,7 @@ public sealed class CityDialog : Dialog<bool>
 			Padding = new Padding(4)
 		};
 		l.AddRow(new Label { Text = Loc.T("city.dialog.source") });
-		l.AddRow(Drop(CityDialogModel.SourceChoices, _m.SourceId, delegate(string id)
+		l.AddRow(Drop(_m.AvailableSources, _m.SourceId, delegate(string id)
 		{
 			_m.SourceId = id;
 			Show();

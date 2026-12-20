@@ -555,6 +555,10 @@ Writes the city, or the selected objects, as CityJSON 1.1 (solids with roof, wal
 
 Prints the report: objects by kind, roof forms, footprint area, enclosed volume and the geometry hash (the same data always gives the same hash).
 
+### `terra city` (command line) {#city-cli}
+
+`terra city FILE.laz [more files] --crs EPSG:25832 --out city.json --export cityjson city.city.json --export ifc city.ifc` builds the city without Rhino and prints the report (add `--french` for French). Options: `--lod 1|2`, `--classes auto|file|self`, `--cell metres`, `--min-height`, `--min-area`, `--no-sheds`, `--no-towers`, `--no-walls`, `--no-fences`, `--no-bridges`, and `--update city.json` to update a saved city (only changed buildings are remade). The coordinate system is read from the files; `--crs` is needed only when they name none (nothing is assumed). Exit code 0 on success, 2 for a bad option, 3 when the run is blocked (the message says why).
+
 ### Settings {#city-settings}
 
 All city settings are in the wizard's settings list (search "roof", "fence", "memory", "toit", "clôture", "mémoire") and in `TerrainSet` as `City.*`. The common ones are *Level of detail*, *How the points are classified*, *Lowest building*, *Smallest building* and the *look for* switches. The memory budget decides when a large area is cut into tiles: each tile is built with a margin and a building is kept once, in the tile that holds its centre.

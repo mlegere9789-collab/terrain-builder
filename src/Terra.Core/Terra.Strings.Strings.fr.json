@@ -2687,5 +2687,6 @@
  "city.roof.Gable": "deux pans",
  "city.roof.Hip": "quatre pans",
  "city.roof.Mansard": "mansarde",
- "city.roof.Complex": "bloc (toit non décrit)"
+ "city.roof.Complex": "bloc (toit non décrit)",
+ "city.need.providerarea": "Choisissez la zone (une courbe ou un rectangle) pour le fournisseur."
 }

@@ -2687,5 +2687,6 @@
  "city.roof.Gable": "gable (two slopes)",
  "city.roof.Hip": "hip (four slopes)",
  "city.roof.Mansard": "mansard",
- "city.roof.Complex": "block (roof not described)"
+ "city.roof.Complex": "block (roof not described)",
+ "city.need.providerarea": "Pick the area (a curve or a rectangle) for the provider."
 }

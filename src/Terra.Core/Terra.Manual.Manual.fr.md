@@ -555,6 +555,10 @@ Relit les mêmes sources et ne change que ce qui a changé : un bâtiment dont l
 
 Affiche le rapport : objets par type, formes de toit, surface d'emprise, volume enclos et empreinte de la géométrie (les mêmes données donnent toujours la même empreinte).
 
+### `terra city` (ligne de commande) {#city-cli}
+
+`terra city FICHIER.laz [autres fichiers] --crs EPSG:25832 --out city.json --export cityjson city.city.json --export ifc city.ifc` construit la ville sans Rhino et affiche le rapport (ajoutez `--french` pour le français). Options : `--lod 1|2`, `--classes auto|file|self`, `--cell mètres`, `--min-height`, `--min-area`, `--no-sheds`, `--no-towers`, `--no-walls`, `--no-fences`, `--no-bridges`, et `--update city.json` pour mettre à jour une ville enregistrée (seuls les bâtiments modifiés sont refaits). Le système de coordonnées est lu dans les fichiers ; `--crs` n'est nécessaire que s'ils n'en nomment aucun (rien n'est supposé). Code de sortie 0 en cas de succès, 2 pour une option erronée, 3 quand la construction est bloquée (le message dit pourquoi).
+
 ### Réglages {#city-settings}
 
 Tous les réglages de la ville sont dans la liste des réglages de l'assistant (cherchez « toit », « clôture », « mémoire », « roof », « fence », « memory ») et dans `TerrainSet` sous la forme `City.*`. Les courants sont *Niveau de détail*, *Classement des points*, *Bâtiment le plus bas*, *Plus petit bâtiment* et les interrupteurs *chercher*. Le budget mémoire décide quand une grande zone est découpée en dalles : chaque dalle est construite avec une marge et un bâtiment n'est gardé qu'une fois, dans la dalle qui contient son centre.

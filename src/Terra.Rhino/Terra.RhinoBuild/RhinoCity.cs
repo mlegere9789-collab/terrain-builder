@@ -157,6 +157,7 @@ public static class RhinoCity
 	public static List<Guid> AddMeshes(RhinoDoc doc, IEnumerable<KeyValuePair<CityObject, Mesh>> meshes, string runId)
 	{
 		List<Guid> ids = new List<Guid>();
+		StampInfo stamp = RhinoStamp.FromDocument(doc, null);
 		foreach (KeyValuePair<CityObject, Mesh> kv in meshes)
 		{
 			CityObject o = kv.Key;
@@ -167,7 +168,7 @@ public static class RhinoCity
 				LayerIndex = layer
 			};
 			Stamp(a, o, runId);
-			Guid id = doc.Objects.AddMesh(kv.Value, a);
+			Guid id = RhinoStamp.AddMesh(doc, kv.Value, a, stamp, "city-" + o.Kind.ToString().ToLowerInvariant());
 			if (id != Guid.Empty)
 			{
 				ids.Add(id);

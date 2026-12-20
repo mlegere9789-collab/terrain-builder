@@ -1316,7 +1316,8 @@
     "Terra.Tests.City.CityProviderTests.AFileWithoutACrsNeedsOneAndNothingIsAssumed",
     "Terra.Tests.City.CityProviderTests.AWktWithoutAnEpsgCodeOfItsOwnIsStillADefinition",
     "Terra.Tests.City.CityProviderTests.TwoFilesInDifferentSystemsAreRefused",
-    "Terra.Tests.City.CityProviderTests.AProviderThatNeedsTheNetworkDoesNotRunWithoutConsent"
+    "Terra.Tests.City.CityProviderTests.AProviderThatNeedsTheNetworkDoesNotRunWithoutConsent",
+    "Terra.Tests.City.CityDialogModelTests.RegisteredProvidersAppearAsASourceAndCanBeRemoved"
    ]
   },
   {
@@ -1388,7 +1389,9 @@
     "Terra.Tests.City.CityShellGuardTests.HeavyStepsRunOnTheWorkerAndProgressIsNeverCreatedThere",
     "Terra.Tests.City.CityShellGuardTests.TheCityBuildNeverTouchesRhinoFromTheLibrary",
     "Terra.Tests.City.CityShellGuardTests.TheLibraryUsesInvariantCultureForEveryFormatAndParse",
-    "Terra.Tests.City.CityShellGuardTests.NoStatementIsSwallowedByALineComment"
+    "Terra.Tests.City.CityShellGuardTests.NoStatementIsSwallowedByALineComment",
+    "Terra.Tests.City.CityShellGuardTests.ObjectsAreAddedOnlyThroughTheStampedHelpers",
+    "Terra.Tests.City.CityShellGuardTests.TheLibraryUsesOnlyApisThatExistOnNetFramework"
    ]
   },
   {
@@ -1414,11 +1417,12 @@
   {
    "id": "FM1-41",
    "module": "M1-CITY",
-   "feature": "Commands TerrainCity, TerrainCityEdit, TerrainCityUpdate, TerrainCityExport, TerrainCityReport exist, are documented in the manual and in the Rhino verification steps",
+   "feature": "Commands TerrainCity, TerrainCityEdit, TerrainCityUpdate, TerrainCityExport, TerrainCityReport exist, are documented in the manual and in the Rhino verification steps; terra city on the command line",
    "tests": [
     "Terra.Tests.City.CityLocalisationTests.TheManualDocumentsEveryCityCommandInBothLanguages",
     "Terra.Tests.City.CityDocsTests.TheVerificationStepsAreNumberedAndPlain",
-    "Terra.Tests.City.CityDocsTests.EveryCommandHasAClassAndASourceFile"
+    "Terra.Tests.City.CityDocsTests.EveryCommandHasAClassAndASourceFile",
+    "Terra.Tests.City.CityDocsTests.TheCommandLineHasACityCommandInTheCliAndTheManual"
    ]
   },
   {
