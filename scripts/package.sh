@@ -56,7 +56,7 @@ bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli
 echo "package folder: $OUT ($(find "$OUT" -type f | wc -l) files)"
 TERRA="dotnet $OUT/cli/terra.dll"
 # Yak (.yak) and Rhino installer (.rhi) packages; the manifest url stays a placeholder until the owner names the project page
-$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --notices "$OUT"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
+$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
 # the offline zip: the folder, in a fixed order, no extra file attributes
 ( cd dist && find "$NAME" -type f | LC_ALL=C sort | zip -X -q "$NAME.zip" -@ )
 # one list of checksums for the three files that leave the machine

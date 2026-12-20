@@ -106,7 +106,7 @@ public class OptionNamesTests
 	public void EveryScriptedOptionNameInTheRhinoLayerIsLettersAndDigits_orComesFromAKnownSafeBuilder()
 	{
 		var call = new Regex(@"\.AddOption(?:Toggle|Double|Integer|List)?\(\s*([^,;]+)", RegexOptions.CultureInvariant);
-		string[] safeStarts = { "OptionPair.", "Pair(", "Opt(", "FloraCommon.Opt(", "MatOpt.Pair(", "SafeName(", "e.Name", "name", "\"" };
+		string[] safeStarts = { "OptionPair.", "CmdOpt.Pair(", "Pair(", "Opt(", "FloraCommon.Opt(", "MatOpt.Pair(", "SafeName(", "e.Name", "name", "\"" };
 		int calls = 0;
 		var bad = new List<string>();
 		foreach ((string file, string text) in Code())

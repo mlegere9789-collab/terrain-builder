@@ -37,7 +37,7 @@ internal static class CmdOpt
 
 	public static LocalizeStringPair Pair(string name)
 	{
-		return new LocalizeStringPair(name, Label(name));
+		return OptionPair.Of(name, Label(name));
 	}
 
 	/// <summary>The value shown after an option name ("Yes", "No", "none", "auto" and numbers): the word is localised, anything else is shown as it is.</summary>
@@ -63,7 +63,7 @@ internal static class CmdOpt
 				local = e;
 				break;
 		}
-		return new LocalizeStringPair(e, local);
+		return OptionPair.Value(e, local);
 	}
 
 	/// <summary>The items of an option list, each with its label.</summary>
