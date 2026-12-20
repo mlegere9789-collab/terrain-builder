@@ -411,6 +411,18 @@
     "Terra.Tests.Materials.TraceabilityTests.EveryFeatureRowNamesRealTests",
     "Terra.Tests.Materials.TraceabilityTests.EveryPublicTestMethodOfTheModuleIsReferencedOrIsAHelper"
    ]
+  },
+  {
+   "id": "FMAT-39",
+   "module": "M-MATERIALS",
+   "title": "Headless command line: terra materials list, bake, ask, skies, sky",
+   "tests": [
+    "Terra.Tests.Materials.CommandLineTests.ListFiltersAndSpeaksFrench",
+    "Terra.Tests.Materials.CommandLineTests.BakeWritesThePack",
+    "Terra.Tests.Materials.CommandLineTests.AskShowsHowARequestIsUnderstood",
+    "Terra.Tests.Materials.CommandLineTests.SkiesAndSkyFiles",
+    "Terra.Tests.Materials.CommandLineTests.UnknownCommandPrintsUsage"
+   ]
   }
  ]
 }

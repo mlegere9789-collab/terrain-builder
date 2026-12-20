@@ -254,6 +254,8 @@ Chaque application est une étape de la liste d'annulation de Rhino. De plus, l'
 
 ### Ligne de commande {#materials-commands}
 
+Sans Rhino : `terra materials list [--lang fr] [--category Roof] [--search brique]`, `terra materials bake brick-red dossier --size 1024 [--tint #2E5E9E]` (écrit les images de couleur, de normales, de rugosité et de hauteur et une description glTF), `terra materials ask "mets le mur en brique rouge" --lang fr` (montre comment une demande est comprise), `terra materials skies` et `terra materials sky golden-hour ciel.hdr --width 2048 --preview ciel.png`.
+
 Options de `TerrainMaterial` : Matériau (un identifiant ou quelques mots), Fenêtre, Demander, Annuler, Ciel, Échelle, Rotation, Teinte, Brillance, Relief, Qualité, Varier, Auto, Séparer, Graine, Exporter. Les mêmes réglages sont dans l'assistant et dans TerrainSettings sous Couleurs et ombrage, Matériaux et ciel, et se changent avec `TerrainSet` (par exemple `Materials.PatternScale 1.5`).
 
 ### Exemples aux quatre coins du monde {#materials-examples}

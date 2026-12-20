@@ -220,3 +220,107 @@ public class PackTests
 		Assert.Equal(16 * 16 * 3, SwatchRenderer.RenderRgb(brick, 1).Length);
 	}
 }
+
+public class CommandLineTests
+{
+	private static int Run(out string stdout, out string stderr, params string[] args)
+	{
+		System.IO.StringWriter o = new System.IO.StringWriter();
+		System.IO.StringWriter e = new System.IO.StringWriter();
+		int code = MaterialsCommandLine.Run(args, o, e);
+		stdout = o.ToString();
+		stderr = e.ToString();
+		return code;
+	}
+
+	[Fact]
+	public void ListFiltersAndSpeaksFrench()
+	{
+		string o, e;
+		Assert.Equal(0, Run(out o, out e, "materials", "list"));
+		Assert.Equal(MaterialLibrary.All.Count, o.Split('\n').Count(l => l.Length > 0));
+		Assert.Equal(0, Run(out o, out e, "list", "--category", "roof", "--lang", "fr"));
+		Assert.Contains("Toiture en ardoise", o);
+		Assert.DoesNotContain("brick-red", o);
+		Assert.Equal(0, Run(out o, out e, "list", "--search", "brique rouge"));
+		Assert.StartsWith("brick-red", o);
+		Assert.Equal(1, Run(out o, out e, "list", "--category", "nope"));
+		Assert.Contains("Unknown category", e);
+	}
+
+	[Fact]
+	public void BakeWritesThePack()
+	{
+		string dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "terra-cli-" + Guid.NewGuid().ToString("N"));
+		try
+		{
+			string o, e;
+			Assert.Equal(0, Run(out o, out e, "bake", "roof-slate", dir, "--size", "256", "--seed", "3", "--tint", "#2E5E9E", "--relief", "2"));
+			Assert.True(System.IO.File.Exists(System.IO.Path.Combine(dir, "roof-slate_albedo.png")));
+			Assert.True(System.IO.File.Exists(System.IO.Path.Combine(dir, "roof-slate.material.json")));
+			Assert.Contains("fingerprint ", o);
+			Assert.Equal(1, Run(out o, out e, "bake", "roof-slate", dir, "--size", "abc"));
+			Assert.Contains("not a number", e);
+			Assert.Equal(1, Run(out o, out e, "bake", "roof-slate", dir, "--tint", "blue"));
+			Assert.Equal(1, Run(out o, out e, "bake", "roof-slate"));
+			Assert.Throws<Terra.Core.TerraException>(() => Run(out o, out e, "bake", "roof-slat", dir));
+		}
+		finally
+		{
+			if (System.IO.Directory.Exists(dir))
+			{
+				System.IO.Directory.Delete(dir, true);
+			}
+		}
+	}
+
+	[Fact]
+	public void AskShowsHowARequestIsUnderstood()
+	{
+		string o, e;
+		Assert.Equal(0, Run(out o, out e, "ask", "make the selected wall red brick, twice as big"));
+		Assert.Contains("operation Apply", o);
+		Assert.Contains("material brick-red", o);
+		Assert.Contains("scale 2", o);
+		Assert.Equal(3, Run(out o, out e, "ask", "ne mets pas de brique", "--lang", "fr"));
+		Assert.Contains("question ", o);
+		Assert.Equal(1, Run(out o, out e, "ask"));
+	}
+
+	[Fact]
+	public void SkiesAndSkyFiles()
+	{
+		string o, e;
+		Assert.Equal(0, Run(out o, out e, "skies", "--lang", "fr"));
+		Assert.Contains("Heure dorée", o);
+		string dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "terra-sky-" + Guid.NewGuid().ToString("N"));
+		try
+		{
+			string hdr = System.IO.Path.Combine(dir, "sub", "sky.hdr");
+			string png = System.IO.Path.Combine(dir, "sky.png");
+			Assert.Equal(0, Run(out o, out e, "sky", "overcast", hdr, "--width", "256", "--exposure", "2", "--preview", png));
+			int w, h;
+			float[] px = RadianceHdr.Decode(System.IO.File.ReadAllBytes(hdr), out w, out h);
+			Assert.Equal(256, w);
+			Assert.Equal(128, h);
+			Assert.True(px.Max() > 0.1f);
+			Assert.Equal(137, System.IO.File.ReadAllBytes(png)[0]);
+			Assert.Throws<Terra.Core.TerraException>(() => Run(out o, out e, "sky", "nope", hdr));
+		}
+		finally
+		{
+			if (System.IO.Directory.Exists(dir))
+			{
+				System.IO.Directory.Delete(dir, true);
+			}
+		}
+	}
+
+	[Fact]
+	public void UnknownCommandPrintsUsage()
+	{
+		string o, e;
+		Assert.Equal(1, Run(out o, out e, "frobnicate"));
+		Assert.Contains("terra materials bake", e);
+	}
+}

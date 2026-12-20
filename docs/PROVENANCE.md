@@ -6,17 +6,6 @@ Nothing from a third party is bundled for the material and sky features. Every t
 
 | Item | Origin | Licence | Credit |
 |---|---|---|---|
-| Material textures (82 materials: colour, normal, roughness, height) | Procedural patterns written for Terrain Builder in `src/Terra.Materials` (periodic value noise, Voronoi cells, brick, plank, tile and wave generators) | CC0 1.0 (the generated images carry a `License` text chunk) | none required |
-| Skies (14 presets, Radiance .hdr) | Terrain Builder's own baker using the analytic daylight model of Preetham, Shirley and Smits, "A Practical Analytic Model for Daylight" (SIGGRAPH 1999), the CIE overcast sky, noise clouds and a physically scaled sun disc | CC0 1.0 for the generated images; the published model is a mathematical description, not a copyrightable asset | cited in the manual (credits chapter) |
-
-The string `Preetham` is the model name and the paper is the only external reference; the formulas were implemented from the published coefficient tables.
-
-### Fingerprints of the material pixels
-
-SHA-256 of the four maps (colour, normal, roughness, height) plus the physical parameters, baked at 256 px, seed 1, default style (`BakedMaterial.Fingerprint()`), computed on x64 Linux with .NET 8. Integer hashing makes the patterns exactly reproducible; the floating point functions (`Math.Sin`, `Math.Pow`) can differ in the last bit on other CPUs, so the tests compare statistics and structure, and use these values only as a record of what this build produced.
-
-| Id | Category | Origin | SHA-256 |
-|---|---|---|---|
 | `grass-lawn` | Ground | procedural Grass | 155fc2ac2bbfd649e56093184b17c0b5f56632e44f813f8428dbea746641188a |
 | `grass-meadow` | Ground | procedural Grass | c0bf311e7d28a89a58a9a2aec187d0685a06cc82593f3b6ba2701bc3a44a698e |
 | `grass-dry` | Ground | procedural Grass | 6f38a2d9832dd072fa8b59d986b57cb1e471ec2e20082bb3b79863cf07b4a946 |
@@ -48,7 +37,7 @@ SHA-256 of the four maps (colour, normal, roughness, height) plus the physical p
 | `stone-ashlar` | Masonry | procedural Bricks | 55270c21dbcb6ae0c7b0a93da71dfb801540108d690084a1039116e04d9ff448 |
 | `stone-rubble` | Masonry | procedural Stones | 58d536828dd675cffcd11533194ad7ad2e41003e150ea38214e28fcd87497818 |
 | `stone-sandstone` | Masonry | procedural Bricks | 1033b10eef19079ed9be95e18f1d9809ca13409251220eb81b8a466b15b547e8 |
-| `marble-white` | Masonry | procedural Marble | 0e5219d5ea28be07a0e6cf0fe9f7728c16a5c8ba835511be66a44e1d4d363376 |
+| `marble-white` | Masonry | procedural Marble | d622243e11080f2041dae28471a1089dd4a877bad3c9414bce466081e0f69793 |
 | `granite-polished` | Masonry | procedural Speckle | caa90649bdc6d22f887ca7301f74127f240e8dc48ac0f4ddb58cdfcaf956bffb |
 | `plaster-white` | Masonry | procedural Blotch | b1b6ed3adda1eab5a15599e169077cdc802b61fd6836c98cd5bf7f43a99ad114 |
 | `plaster-ochre` | Masonry | procedural Blotch | baa2d3efc69b8647f2cc4e3aa41d646c16e790bdd19a37ad282e4c946321f2d6 |
