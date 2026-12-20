@@ -61,7 +61,7 @@ for f in README.md README.fr.md manifest.yml manual.en.html manual.fr.html START
   done
   if [ "$VERSION" != "1.0.0" ] && grep -qE -- "(^|[^0-9.])1\.0\.0([^0-9.]|$)" "$OUT/$f"; then echo "package: $f still names the version 1.0.0 (this package is $VERSION)" >&2; exit 2; fi
 done
-grep -q "version: $VERSION" "$OUT/manifest.yml" || { echo "package: manifest.yml does not carry version $VERSION" >&2; exit 2; }
+grep -qE "^version: '?$VERSION'?\s*$" "$OUT/manifest.yml" || { echo "package: manifest.yml does not carry version $VERSION" >&2; exit 2; }
 # the notices file is the one complete docs/THIRD-PARTY-NOTICES.md (copied above); the optional signing step runs before the checksums are written
 bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
