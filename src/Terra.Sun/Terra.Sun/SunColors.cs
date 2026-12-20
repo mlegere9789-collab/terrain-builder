@@ -130,8 +130,8 @@ public static class FaceShading
 		b = (byte)Math.Max(0, Math.Min(255, (int)Math.Round(baseB * k * blue)));
 	}
 
-	/// <summary>An unwelded copy of a mesh (every triangle with its own three vertices) with one colour per vertex from the shading, ready to become a coloured Rhino mesh.</summary>
-	public static void Unweld(TriMesh mesh, float[] lit, Vec3 sunDirection, double ambient, byte baseR, byte baseG, byte baseB, out double[] vertices, out int[] triangles, out byte[] rgb)
+	/// <summary>An unwelded copy of a mesh (every triangle with its own three vertices) with one colour per vertex from the shading, ready to become a coloured Rhino mesh. Each triangle can be lifted along its normal by <paramref name="normalOffset"/> so that the copy lies visibly over the original instead of fighting with it.</summary>
+	public static void Unweld(TriMesh mesh, float[] lit, Vec3 sunDirection, double ambient, byte baseR, byte baseG, byte baseB, out double[] vertices, out int[] triangles, out byte[] rgb, double normalOffset = 0.0)
 	{
 		int n = mesh.TriangleCount;
 		vertices = new double[9 * n];
@@ -141,8 +141,10 @@ public static class FaceShading
 		for (int t = 0; t < n; t++)
 		{
 			mesh.Corners(t, out Vec3 a, out Vec3 b, out Vec3 c);
-			Vec3[] v = { a, b, c };
-			double cos = Vec3.Dot(Vec3.Cross(b - a, c - a).Unit(), s);
+			Vec3 nrm = Vec3.Cross(b - a, c - a).Unit();
+			Vec3 lift = nrm * normalOffset;
+			Vec3[] v = { a + lift, b + lift, c + lift };
+			double cos = Vec3.Dot(nrm, s);
 			Shade(baseR, baseG, baseB, cos, lit[t], ambient, out byte r, out byte g, out byte bl);
 			for (int k = 0; k < 3; k++)
 			{

@@ -233,6 +233,26 @@ public class ShadowTests
 	}
 
 	[Fact]
+	public void UnweldedShadedCopySitsAboveTheOriginalBySomeOffset()
+	{
+		var box = TriMesh.Box(0, 0, 0, 10, 10, 10);
+		float[] lit = Enumerable.Repeat(1f, box.TriangleCount).ToArray();
+		var dir = new SunFrame(0).Direction(180, 40);
+		FaceShading.Unweld(box, lit, dir, 0.3, 200, 200, 200, out double[] v, out int[] t, out byte[] rgb, 0.01);
+		var copy = new TriMesh(v, t);
+		for (int tri = 0; tri < box.TriangleCount; tri++)
+		{
+			Vec3 n = box.Normal(tri);
+			box.Corners(tri, out Vec3 a, out _, out _);
+			copy.Corners(tri, out Vec3 ca, out _, out _);
+			Assert.Equal(0.01, Vec3.Dot(ca - a, n), 9);
+			Assert.Equal(1.0, Vec3.Dot(copy.Normal(tri), n), 9);
+		}
+		FaceShading.Unweld(box, lit, dir, 0.3, 200, 200, 200, out double[] v0, out _, out _);
+		Assert.Equal(box.Vertex(box.Triangles[0]).X, v0[0], 12);
+	}
+
+	[Fact]
 	public void HorizonProfileSeesABuildingAtItsAngle()
 	{
 		// a 20 m wall 20 m north of the observer: 45 degrees high, spans +-26.6 degrees of azimuth at 45 degrees

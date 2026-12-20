@@ -82,6 +82,7 @@ C = {
  "night": ("The sun is below the horizon at this time: there is no direct light and no shadow.", "Le soleil est sous l'horizon à cette heure : pas de lumière directe, donc pas d'ombre."),
  "working": ("Calculating (Esc cancels)", "Calcul en cours (Échap annule)"),
  "cancelled": ("Cancelled; the document was not changed.", "Annulé ; le document n'a pas été modifié."),
+ "shadeDone": ("Faces of {0} selected object(s) coloured by light and shadow (copies on the layer Terrain::Sun::Shadow view, slightly above the originals).", "Faces de {0} objet(s) sélectionné(s) colorées selon la lumière et l'ombre (copies sur le calque Terrain::Sun::Shadow view, un peu au-dessus des originaux)."),
  "shadowDone": ("Shadow outlines drawn: {0}.", "Contours d'ombre tracés : {0}."),
  "plan": ("Measuring {0} points at {1} sun positions over {2} day(s), step {3} min.", "Mesure de {0} points à {1} positions du soleil sur {2} jour(s), pas de {3} min."),
  "noFaces": ("No faces of the chosen kind were found in the selection.", "Aucune face du type choisi dans la sélection."),

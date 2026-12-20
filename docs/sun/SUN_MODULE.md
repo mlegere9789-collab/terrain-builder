@@ -18,6 +18,15 @@
 
 Commands: `TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries`.
 
+## Where the module reads things from
+
+| Need | Order of trust |
+|---|---|
+| Place (latitude, longitude, height) | `Sun.PlaceMode = Manual` settings; else the Rhino Earth anchor point of the file; else the position of a Terrain Builder model (document text `Terra.SourceCrs` + `Terra.Transform`, converted with Terra.Geodesy); else error E1104. No country or place is ever assumed. |
+| Time zone | `Sun.TimeZone`; else the document text `Terra.Sun.TimeZone`; else the document text `Terra.Site.TimeZone` (the site-data module writes an IANA id there); else the nearest representative place of the bundled database (warning W1100 when it is not certain); else the whole-hour zone of the longitude (W1101). |
+| North | `Sun.NorthMode = Manual` angle; else the Earth anchor's model-north vector; else model rotation + grid convergence of a Terrain Builder model; else +Y with warning W1106. The angle is counter-clockwise from +Y to true north; Rhino's own sun gets `90 + angle`. |
+| Settings | the plug-in defaults (`TerrainSet Sun.X=...`, the dialog, the settings panel). Place, zone, north and dates are project specific and are not part of presets. |
+
 ## How it is verified
 
 * **SPA against pvlib.** `tools/sun/gen_pvlib_fixtures.py` runs pvlib 0.16.2's independent Python/NumPy implementation of the same algorithm on 474 places and instants (poles, antimeridian, the years 500 to 5000, elevations 0 to 8000 m, pressures 0 to 1100 hPa, Delta T 0 to 100 s, refraction 0 to 0.6 deg). `SpaTests.MatchesPvlibToOneHundredMillionthOfADegree` requires azimuth, elevation, zenith and equation of time within 1e-8 degree. The NREL report's own worked example (2003-10-17 12:30:30 at 39.742476 N, -105.1786 E: azimuth 194.34024, zenith 50.11162) is also tested.

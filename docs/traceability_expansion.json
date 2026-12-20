@@ -95,7 +95,8 @@
    "tests": [
     "Terra.Tests.Sun.ShadowTests.ShadowOnTerrainFollowsTheSlope",
     "Terra.Tests.Sun.ShadowTests.FaceShadingMarksShadowedFacesAndFacesAwayFromTheSun",
-    "Terra.Tests.Sun.SunWizardAndResultTests.PatchesCoverOnlyShadowedCellsAndStayOnTheGround"
+    "Terra.Tests.Sun.SunWizardAndResultTests.PatchesCoverOnlyShadowedCellsAndStayOnTheGround",
+    "Terra.Tests.Sun.ShadowTests.UnweldedShadedCopySitsAboveTheOriginalBySomeOffset"
    ]
   },
   {

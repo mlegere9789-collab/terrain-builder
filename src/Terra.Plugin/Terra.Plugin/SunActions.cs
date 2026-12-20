@@ -207,6 +207,14 @@ internal static class SunActions
 		return true;
 	}
 
+	private sealed class ShadowWork
+	{
+		public ShadowScene Scene;
+		public GroundSurface Ground;
+		public ShadowMap Map;
+		public List<float[]> Lit = new List<float[]>();
+	}
+
 	private static Result Shadows(RhinoDoc doc, SunOptions o, SunSite site, SunInput.Parsed parsed)
 	{
 		if (!Casters(doc, out List<TriMesh> casters, out List<TriMesh> terrain))
@@ -227,48 +235,71 @@ internal static class SunActions
 		SceneStats stats = RhinoSunGeometry.Stats(casters, new TriMesh[0], SurfaceKind.All);
 		double cell = SunPlanner.CellFor(stats, o);
 		int ss = Math.Max(1, Math.Min(6, o.Supersample));
-		// the ground to measure: the extent of the model plus the length of its longest shadow
-		ShadowScene scene = null;
-		GroundSurface ground = null;
-		ShadowMap map = null;
-		double height = 0.0;
-		bool cancelled;
-		var inputs = new { casters, terrain, dir, cell, ss };
-		map = SunWork.Run(Loc.T("sun.cmd.working"), (progress, token) =>
+		// the selected objects also get their faces shaded: lit, in shadow or turned away from the sun
+		List<TriMesh> shaded = RhinoSunGeometry.Collect(doc, doc.Objects.GetSelectedObjects(false, false).Where(IsGeometry).ToList(), out _);
+		if (shaded.Sum(m => m.TriangleCount) > 600000)
 		{
-			scene = new ShadowScene(inputs.casters);
-			ground = inputs.terrain.Count > 0 ? GroundSurface.Terrain(inputs.terrain) : GroundSurface.Plane(scene.Min.Z);
-			double h = scene.Max.Z - scene.Min.Z;
-			double reach = Math.Min(scene.Diagonal * 2.0, h / Math.Tan(Math.Max(2.0, Math.Asin(Math.Max(0.0, inputs.dir.Z)) * 180.0 / Math.PI) * Math.PI / 180.0));
+			shaded.Clear();
+		}
+		var inputs = new { casters, terrain, dir, cell, ss, shaded };
+		ShadowWork work = SunWork.Run(Loc.T("sun.cmd.working"), (progress, token) =>
+		{
+			var w = new ShadowWork { Scene = new ShadowScene(inputs.casters) };
+			w.Ground = inputs.terrain.Count > 0 ? GroundSurface.Terrain(inputs.terrain) : GroundSurface.Plane(w.Scene.Min.Z);
+			double h = w.Scene.Max.Z - w.Scene.Min.Z;
+			double reach = Math.Min(w.Scene.Diagonal * 2.0, h / Math.Tan(Math.Max(2.0, Math.Asin(Math.Max(0.0, inputs.dir.Z)) * 180.0 / Math.PI) * Math.PI / 180.0));
 			double margin = reach + inputs.cell * 2;
 			progress.Report(0.05);
-			return ShadowMap.Compute(scene, ground, scene.Min.X - margin, scene.Min.Y - margin, scene.Max.X + margin, scene.Max.Y + margin, inputs.cell, inputs.dir, inputs.ss, token);
-		}, out cancelled);
-		if (cancelled || map == null)
+			w.Map = ShadowMap.Compute(w.Scene, w.Ground, w.Scene.Min.X - margin, w.Scene.Min.Y - margin, w.Scene.Max.X + margin, w.Scene.Max.Y + margin, inputs.cell, inputs.dir, inputs.ss, token);
+			progress.Report(0.8);
+			foreach (TriMesh m in inputs.shaded)
+			{
+				token.ThrowIfCancellationRequested();
+				w.Lit.Add(FaceShading.LitFractions(w.Scene, m, inputs.dir, 3));
+			}
+			return w;
+		}, out bool cancelled);
+		if (cancelled || work == null)
 		{
 			Say(Loc.T("sun.cmd.cancelled"));
 			return Result.Cancel;
 		}
-		height = scene.Max.Z - scene.Min.Z;
 		RhinoSunResults.DeletePrevious(doc, RhinoSunResults.KindShadow);
 		string study = "shadow " + local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " " + Slug(site);
-		IReadOnlyList<double[]> outlines = SunResultGeometry.ShadowOutlines3D(map, ground);
+		IReadOnlyList<double[]> outlines = SunResultGeometry.ShadowOutlines3D(work.Map, work.Ground);
 		RhinoSunResults.AddOutlines(doc, outlines, study);
+		ShadowMap map = work.Map;
 		if ((long)map.Nx * map.Ny <= 1500000L)
 		{
-			SunResultGeometry.ShadowPatches(map, ground, 0.05, 0.03, out double[] v, out int[] t, out byte[] rgb);
+			SunResultGeometry.ShadowPatches(map, work.Ground, 0.05, 0.03, out double[] v, out int[] t, out byte[] rgb);
 			if (t.Length > 0)
 			{
 				RhinoSunResults.AddColoredMesh(doc, v, t, rgb, "Shadow", "Shadow " + local.ToString("HH:mm", CultureInfo.InvariantCulture), RhinoSunResults.KindShadow, study, Color.FromArgb(60, 70, 120));
 			}
 		}
+		for (int i = 0; i < shaded.Count; i++)
+		{
+			FaceShading.Unweld(shaded[i], work.Lit[i], dir, 0.35, 205, 205, 205, out double[] v, out int[] t, out byte[] rgb, work.Scene.Diagonal * 1e-4);
+			RhinoSunResults.AddColoredMesh(doc, v, t, rgb, "Shadow view", "Shadow view " + (i + 1).ToString(CultureInfo.InvariantCulture), RhinoSunResults.KindShadow, study, Color.FromArgb(205, 205, 205));
+		}
 		Say(SunReport.Shadow(map, units, French));
 		Say(Loc.F("sun.cmd.shadowDone", outlines.Count));
+		if (shaded.Count > 0)
+		{
+			Say(Loc.F("sun.cmd.shadeDone", shaded.Count));
+		}
 		if (o.ApplyToRhinoSun)
 		{
 			RhinoSunApply.Apply(doc, SunHostValues.For(site, unix));
 		}
 		return Result.Success;
+	}
+
+	private sealed class HoursWork
+	{
+		public List<SamplePoint> Samples;
+		public SunSchedule Schedule;
+		public SunHoursResult Result;
 	}
 
 	private static Result Hours(RhinoDoc doc, SunOptions o, SunSite site, SunInput.Parsed parsed)
@@ -289,29 +320,38 @@ internal static class SunActions
 		StudyPlan plan = SunPlanner.Plan(stats, o, site, parsed);
 		Say(plan.Messages);
 		Say(Loc.F("sun.cmd.plan", plan.EstimatedSamples.ToString("N0", CultureInfo.InvariantCulture), plan.Steps.ToString("N0", CultureInfo.InvariantCulture), plan.Days.ToString("N0", CultureInfo.InvariantCulture), plan.StepMinutes.ToString("0.#", CultureInfo.InvariantCulture)));
-		var samples = new List<SamplePoint>();
-		for (int i = 0; i < receivers.Count; i++)
+		var inputs = new { casters, receivers, plan, kind };
+		HoursWork work = SunWork.Run(Loc.T("sun.cmd.working"), (progress, token) =>
 		{
-			samples.AddRange(Sampler.OnMesh(receivers[i], plan.SampleSpacing, kind, i));
-		}
-		if (samples.Count == 0)
-		{
-			Say(Loc.T("sun.cmd.noFaces"));
-			return Result.Nothing;
-		}
-		SunSchedule schedule = null;
-		var inputs = new { casters, samples, plan };
-		SunHoursResult result = SunWork.Run(Loc.T("sun.cmd.working"), (progress, token) =>
-		{
-			schedule = SunSchedule.Build(inputs.plan.Study);
+			var w = new HoursWork { Samples = new List<SamplePoint>() };
+			for (int i = 0; i < inputs.receivers.Count; i++)
+			{
+				token.ThrowIfCancellationRequested();
+				w.Samples.AddRange(Sampler.OnMesh(inputs.receivers[i], inputs.plan.SampleSpacing, inputs.kind, i));
+			}
+			progress.Report(0.02);
+			if (w.Samples.Count == 0)
+			{
+				return w;
+			}
+			w.Schedule = SunSchedule.Build(inputs.plan.Study);
 			var scene = new ShadowScene(inputs.casters);
-			return SunStudy.Run(scene, inputs.samples, schedule, progress, token);
+			w.Result = SunStudy.Run(scene, w.Samples, w.Schedule, progress, token);
+			return w;
 		}, out bool cancelled);
-		if (cancelled || result == null)
+		if (cancelled || work == null)
 		{
 			Say(Loc.T("sun.cmd.cancelled"));
 			return Result.Cancel;
 		}
+		if (work.Samples.Count == 0)
+		{
+			Say(Loc.T("sun.cmd.noFaces"));
+			return Result.Nothing;
+		}
+		List<SamplePoint> samples = work.Samples;
+		SunSchedule schedule = work.Schedule;
+		SunHoursResult result = work.Result;
 		double units = RhinoSunUnits.MetresPerUnit(doc.ModelUnitSystem);
 		Say(SunReport.Hours(result, samples, French));
 		foreach (string line in SunReport.HoursClasses(result, samples, units, French))

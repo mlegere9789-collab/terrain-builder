@@ -4,13 +4,12 @@
     <RootNamespace></RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
-    <LangVersion>11.0</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Terra.Sun/Terra.Sun.tzdata.bin" LogicalName="Terra.Sun.tzdata.bin" />
+    <EmbeddedResource Include="Terra.Sun/Terra.Sun.tzdata.bin" WithCulture="false" LogicalName="Terra.Sun.tzdata.bin" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />

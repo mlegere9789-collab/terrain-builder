@@ -98,6 +98,7 @@
  "sun.cmd.seriesDone": "{0} of {1} pictures saved in {2}",
  "sun.cmd.seriesStart": "Making {0} pictures in {1}",
  "sun.cmd.seriesStopped": "Stopped: {0} of {1} pictures saved in {2}",
+ "sun.cmd.shadeDone": "Faces of {0} selected object(s) coloured by light and shadow (copies on the layer Terrain::Sun::Shadow view, slightly above the originals).",
  "sun.cmd.shadowDone": "Shadow outlines drawn: {0}.",
  "sun.cmd.tooBig": "The model has {0} triangles, more than the {1} this study handles. Hide objects you do not need, or select fewer.",
  "sun.cmd.viewportUsed": "The render window could not be saved, so the active viewport was captured instead.",

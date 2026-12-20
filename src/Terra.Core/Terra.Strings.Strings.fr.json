@@ -98,6 +98,7 @@
  "sun.cmd.seriesDone": "{0} images sur {1} enregistrées dans {2}",
  "sun.cmd.seriesStart": "Création de {0} images dans {1}",
  "sun.cmd.seriesStopped": "Arrêt : {0} images sur {1} enregistrées dans {2}",
+ "sun.cmd.shadeDone": "Faces de {0} objet(s) sélectionné(s) colorées selon la lumière et l'ombre (copies sur le calque Terrain::Sun::Shadow view, un peu au-dessus des originaux).",
  "sun.cmd.shadowDone": "Contours d'ombre tracés : {0}.",
  "sun.cmd.tooBig": "Le modèle compte {0} triangles, plus que les {1} que cette étude traite. Masquez les objets inutiles ou sélectionnez-en moins.",
  "sun.cmd.viewportUsed": "La fenêtre de rendu n'a pas pu être enregistrée : la vue active a été capturée à la place.",
