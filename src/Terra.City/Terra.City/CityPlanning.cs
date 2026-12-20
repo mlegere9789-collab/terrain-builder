@@ -43,8 +43,11 @@ public static class CityGuard
 	/// <summary>Cloud arrays (29 bytes), the point grid order (4), classification features and working lists.</summary>
 	public static double BytesPerPoint = 190.0;
 
+	/// <summary>Extra bytes per point when the points have to be classified here (neighbourhood features, labels, ground rasters).</summary>
+	public static double SelfClassifyBytesPerPoint = 300.0;
+
 	/// <summary>Ground, height, count, label, mask and temporary grids of the working cell.</summary>
-	public static double BytesPerCell = 120.0;
+	public static double BytesPerCell = 250.0;
 
 	/// <summary>Footprint rings, roof planes, meshes and the exporters' buffers.</summary>
 	public static double BytesPerBuilding = 160000.0;
@@ -61,12 +64,12 @@ public static class CityGuard
 	/// <summary>Mean building footprint (square metres), used to guess the number of buildings.</summary>
 	public const double TypicalFootprint = 110.0;
 
-	public static CityEstimate Estimate(long points, double areaM2, double cell, int buildings = -1)
+	public static CityEstimate Estimate(long points, double areaM2, double cell, int buildings = -1, bool selfClassify = false)
 	{
 		cell = Math.Max(0.05, cell);
 		long cells = (long)Math.Ceiling(areaM2 / (cell * cell));
 		int b = buildings >= 0 ? buildings : (int)Math.Max(0.0, Math.Round(areaM2 * TypicalBuiltShare / TypicalFootprint));
-		double bytes = FixedBytes + BytesPerPoint * points + BytesPerCell * cells + BytesPerBuilding * b;
+		double bytes = FixedBytes + (BytesPerPoint + (selfClassify ? SelfClassifyBytesPerPoint : 0.0)) * points + BytesPerCell * cells + BytesPerBuilding * b;
 		return new CityEstimate
 		{
 			Bytes = bytes,
@@ -79,10 +82,10 @@ public static class CityGuard
 	}
 
 	/// <summary>The estimate for a cloud already in memory.</summary>
-	public static CityEstimate Estimate(CityCloud c, double cell, int buildings = -1)
+	public static CityEstimate Estimate(CityCloud c, double cell, int buildings = -1, bool? selfClassify = null)
 	{
 		c.Bounds(out double x0, out double y0, out double _, out double x1, out double y1, out double _);
-		return Estimate(c.Count, Math.Max(1.0, (x1 - x0) * (y1 - y0)), cell, buildings);
+		return Estimate(c.Count, Math.Max(1.0, (x1 - x0) * (y1 - y0)), cell, buildings, selfClassify ?? !c.HasClassification());
 	}
 
 	/// <summary>The message for an estimate against a budget: null when it fits, a block when even a tile of the minimum size does not.</summary>
@@ -95,9 +98,9 @@ public static class CityGuard
 	/// The largest square tile edge (metres) whose run fits in the budget, with a margin of <paramref name="margin"/> metres around it.
 	/// Returns 0 when the whole area fits, and the minimum tile (100 m) when nothing larger does.
 	/// </summary>
-	public static double TileSize(double areaM2, long points, double cell, double budgetMb, double margin)
+	public static double TileSize(double areaM2, long points, double cell, double budgetMb, double margin, bool selfClassify = false)
 	{
-		if (Estimate(points, areaM2, cell).Megabytes <= budgetMb)
+		if (Estimate(points, areaM2, cell, -1, selfClassify).Megabytes <= budgetMb)
 		{
 			return 0.0;
 		}
@@ -110,7 +113,7 @@ public static class CityGuard
 			double mid = (lo + hi) / 2.0;
 			double side = mid + 2.0 * margin;
 			double a = side * side;
-			CityEstimate e = Estimate((long)(density * a), a, cell);
+			CityEstimate e = Estimate((long)(density * a), a, cell, -1, selfClassify);
 			if (e.Megabytes <= budgetMb * 0.85)
 			{
 				best = mid;
@@ -247,13 +250,14 @@ public static class CityAdvisor
 		}
 		// the working cell, then the memory
 		a.Cell = opt.CellSize > 0.0 ? opt.CellSize : Math.Round(Math.Max(0.25, Math.Min(2.0, 2.5 / Math.Sqrt(Math.Max(1E-6, a.PointsPerM2)))) * 20.0) / 20.0;
-		a.Estimate = CityGuard.Estimate(f.Points, area, a.Cell);
+		bool self = a.ClassPlan != "file";
+		a.Estimate = CityGuard.Estimate(f.Points, area, a.Cell, -1, self);
 		if (a.Estimate.Megabytes > opt.MemoryBudgetMb)
 		{
 			double margin = 60.0;
-			double tile = opt.TileSize > 0.0 ? opt.TileSize : CityGuard.TileSize(area, f.Points, a.Cell, opt.MemoryBudgetMb, margin);
+			double tile = opt.TileSize > 0.0 ? opt.TileSize : CityGuard.TileSize(area, f.Points, a.Cell, opt.MemoryBudgetMb, margin, self);
 			a.TileSize = tile;
-			CityEstimate te = CityGuard.Estimate((long)(a.PointsPerM2 * (tile + 2 * margin) * (tile + 2 * margin)), (tile + 2 * margin) * (tile + 2 * margin), a.Cell);
+			CityEstimate te = CityGuard.Estimate((long)(a.PointsPerM2 * (tile + 2 * margin) * (tile + 2 * margin)), (tile + 2 * margin) * (tile + 2 * margin), a.Cell, -1, self);
 			if (te.Megabytes > opt.MemoryBudgetMb)
 			{
 				a.CanRun = false;
@@ -519,13 +523,14 @@ public static class CityTiler
 				Cancelled = template.Cancelled
 			};
 			CityResult r = CityBuilder.Build(req);
+			List<CityObject> found = r.Model.Objects.ToList();
 			if (model == null)
 			{
 				model = r.Model;
 				model.Objects.Clear();
 				firstClasses = r.Classes;
 			}
-			foreach (CityObject o in r.Model.Objects)
+			foreach (CityObject o in found)
 			{
 				Pt c = CityBuilder.Centre(o);
 				bool inside = c.X >= t.X0 && c.X < t.X1 && c.Y >= t.Y0 && c.Y < t.Y1;

@@ -626,6 +626,10 @@ public static class ExportChecks
 									{
 										return co.Name + " refers to a vertex that does not exist";
 									}
+									if (a == b)
+									{
+										return co.Name + " has a ring with the same vertex twice in a row";
+									}
 									if (!edges.Add((a, b)))
 									{
 										return co.Name + " uses an edge twice in the same direction";
