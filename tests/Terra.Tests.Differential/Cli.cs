@@ -93,13 +93,13 @@ public static class Cli
     static readonly HashSet<string> TextExt = new(StringComparer.OrdinalIgnoreCase) { ".json", ".html", ".csv", ".md", ".svg", ".txt", ".obj", ".dxf", ".geojson", ".prj", ".mtl", ".stl", ".ply", ".iges", ".igs", ".step", ".stp", ".fbx", ".xml", ".jobhash", ".terrajob", ".cpg", ".wld", ".pdf" };
 
     /// <summary>Compare two output folders. Returns a list of human-readable differences (empty = identical after normalisation of dates/timings).</summary>
-    public static List<string> CompareDirs(string a, string b, List<string> info = null, string work = null)
+    public static List<Prob> CompareDirs(string a, string b, List<string> info = null, string work = null, string scope = "")
     {
-        var diffs = new List<string>();
+        var diffs = new List<Prob>();
         var fa = Directory.GetFiles(a, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(a, f)).OrderBy(x => x, StringComparer.Ordinal).ToList();
         var fb = Directory.GetFiles(b, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(b, f)).OrderBy(x => x, StringComparer.Ordinal).ToList();
-        foreach (var f in fa.Except(fb)) diffs.Add("only in original: " + f);
-        foreach (var f in fb.Except(fa)) diffs.Add("only in rebuilt: " + f);
+        foreach (var f in fa.Except(fb)) diffs.Add(new Prob("e2e", scope, "only in original: " + f, "-", "", f));
+        foreach (var f in fb.Except(fa)) diffs.Add(new Prob("e2e", scope, "only in rebuilt: " + f, "-", "", f));
         foreach (var f in fa.Intersect(fb))
         {
             var ba = File.ReadAllBytes(Path.Combine(a, f)); var bb = File.ReadAllBytes(Path.Combine(b, f));
@@ -107,12 +107,13 @@ public static class Cli
             var ext = Path.GetExtension(f);
             if (TextExt.Contains(ext))
             {
-                // Latin1 keeps binary-safe 1:1 mapping for the PDF case
-                var ta = Normalize((ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? InflatePdf(ba) : Encoding.Latin1.GetString(ba)).Replace(a, "<DIR>").Replace(work ?? a, "<DIR>")); var tb = Normalize((ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? InflatePdf(bb) : Encoding.Latin1.GetString(bb)).Replace(b, "<DIR>").Replace(work ?? b, "<DIR>"));
+                bool pdf = ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase);
+                var ta = Normalize((pdf ? InflatePdf(ba) : Encoding.Latin1.GetString(ba)).Replace(a, "<DIR>").Replace(work ?? a, "<DIR>"));
+                var tb = Normalize((pdf ? InflatePdf(bb) : Encoding.Latin1.GetString(bb)).Replace(b, "<DIR>").Replace(work ?? b, "<DIR>"));
                 if (ta == tb) { info?.Add($"~ {f} (identical after normalising dates/timings)"); continue; }
-                diffs.Add($"DIFFERENT {f}: {FirstDiff(ta, tb)}");
+                diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(ta, tb), FirstDiff(ta, tb), FirstDiff(ta, tb) + f));
             }
-            else diffs.Add($"DIFFERENT {f} (binary, {ba.Length} vs {bb.Length} bytes; sha {Convert.ToHexString(SHA256.HashData(ba))[..12]} vs {Convert.ToHexString(SHA256.HashData(bb))[..12]})");
+            else diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(Convert.ToHexString(SHA256.HashData(ba)), Convert.ToHexString(SHA256.HashData(bb))), $"binary, {ba.Length} vs {bb.Length} bytes", f));
         }
         return diffs;
     }

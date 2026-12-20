@@ -1,0 +1,63 @@
+using System.Security.Cryptography;
+using System.Text;
+
+namespace Terra.Tests.Differential;
+
+/// <summary>One observed difference between the original 1.0.0 binaries and the rebuilt tree.</summary>
+public sealed record Prob(string Kind, string Scope, string Item, string Fp, string Detail, string Hint)
+{
+    public override string ToString() => $"[{Kind}:{Scope}] {Item} (fp {Fp}) {Detail}";
+    public static string Fingerprint(string a, string b) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(a + "\u0001" + b)))[..16];
+}
+
+/// <summary>
+/// Known, intentional differences of master against the 1.0.0 binaries (see IntentionalDiffs.md). A difference is allowed only if
+/// kind, scope, item AND the fingerprint of the full (normalised) original/new content are listed, so any new difference fails.
+/// On the tag recovered-1.0.0 nothing is allowed (TERRA_STRICT=1 or no list).
+/// </summary>
+public static class IntentionalDiffs
+{
+    public static readonly string File = Path.Combine(Repo.Root, "tests", "Terra.Tests.Differential", "IntentionalDiffs.txt");
+    static readonly bool Strict = Environment.GetEnvironmentVariable("TERRA_STRICT") == "1";
+    static readonly bool Write = Environment.GetEnvironmentVariable("TERRA_WRITE_ALLOWLIST") == "1";
+    static readonly object Gate = new();
+
+    static HashSet<string> Load()
+    {
+        var set = new HashSet<string>(StringComparer.Ordinal);
+        if (Strict || !System.IO.File.Exists(File)) return set;
+        foreach (var l in System.IO.File.ReadAllLines(File))
+        {
+            if (l.StartsWith('#') || string.IsNullOrWhiteSpace(l)) continue;
+            var p = l.Split('|'); if (p.Length >= 4) set.Add(string.Join("|", p[0], p[1], p[2], p[3]));
+        }
+        return set;
+    }
+
+    public static string Category(string hint)
+    {
+        var h = hint ?? "";
+        string[] keys = { "Sun", "Flora", "Materials", "City", "Figures", "Place", "Attribution", "W380", "I1120", "sensitivity" };
+        foreach (var k in keys) if (h.Contains(k, StringComparison.OrdinalIgnoreCase)) return k.ToLowerInvariant();
+        return "module-additions";
+    }
+
+    /// <summary>Returns the problems that are NOT covered by the allow-list (all of them in strict mode).</summary>
+    public static List<Prob> Filter(IEnumerable<Prob> problems)
+    {
+        var allowed = Load(); var rest = new List<Prob>();
+        foreach (var p in problems)
+        {
+            var key = string.Join("|", p.Kind, p.Scope, p.Item, p.Fp);
+            if (allowed.Contains(key)) continue;
+            if (Write && !Strict)
+            {
+                lock (Gate)
+                    System.IO.File.AppendAllText(File, key + "|" + Category(p.Hint + " " + p.Detail) + "\n");
+                continue;
+            }
+            rest.Add(p);
+        }
+        return rest;
+    }
+}
