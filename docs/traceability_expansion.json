@@ -6197,7 +6197,8 @@
     "Terra.Tests.FixK.FixKUnitTests.TheFrenchNumberFormatHasADecimalCommaAndANoBreakSpace",
     "Terra.Tests.FixK.FixKUnitTests.TheNumberFormatOfTheRunFollowsTheLanguage",
     "Terra.Tests.FixK.FixKUnitTests.TheFrenchOfTheSolidMeasurementKeepsEveryNumberAndTranslatesTheSentences",
-    "Terra.Tests.FixK.FrenchNumbersTests.ThePlaceLineAndThePointCensusUseTheFrenchFormat"
+    "Terra.Tests.FixK.FrenchNumbersTests.ThePlaceLineAndThePointCensusUseTheFrenchFormat",
+    "Terra.Tests.FixK.FrenchNumbersTests.TheGuaranteesOfAPointCloudBuildAreInFrenchToo"
    ]
   },
   {

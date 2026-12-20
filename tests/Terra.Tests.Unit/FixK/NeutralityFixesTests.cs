@@ -54,6 +54,13 @@ public sealed class NeutralityFixesTests
 		Assert.DoesNotContain("Lambert", all);
 		Assert.DoesNotContain("2154", all);
 		Assert.Contains("EPSG", unknownSystem.Msg.Fix);
+		// the same for a crs member of the file that the library does not know
+		string withMember = Polygon.Replace("\"features\"", "\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::99999\"}},\"features\"");
+		TerraException fromFile = Assert.Throws<TerraException>(() => AoiImport.LoadGeoJson(withMember, null, "plot", "EPSG:32631"));
+		string fileAll = fromFile.Msg.Text + " " + fromFile.Msg.Evidence + " " + fromFile.Msg.Fix;
+		Assert.DoesNotContain("2154", fileAll);
+		Assert.DoesNotContain("Lambert", fileAll);
+		Assert.Contains("EPSG", fromFile.Msg.Fix);
 		// numbers that are neither degrees nor the model system: the message names the model system, not a French one
 		string metres = Polygon.Replace("5.1200", "1500000").Replace("5.1210", "1500100").Replace("52.0900", "6500000").Replace("52.0908", "6500100");
 		AoiImportResult ok = AoiImport.LoadGeoJson(metres, null, "plot", "EPSG:32631");

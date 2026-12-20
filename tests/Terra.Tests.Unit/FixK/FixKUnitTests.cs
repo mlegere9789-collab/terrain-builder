@@ -130,7 +130,7 @@ public sealed class FixKUnitTests
 		job.Sources.Add(new JobSource { Path = "/home/ana/data/south/dem.tif" });
 		job.Height.Grid = "/home/ana/grids/my-geoid.gtx";
 		var map = ProvenancePaths.MapFor(job, null);
-		string json = ProvenancePaths.PortableJob(job, map).GetRawText();
+		string json = ProvenancePaths.PortableJobText(job, map);
 		Assert.DoesNotContain("/home/ana", json);
 		Assert.Contains("north/dem.tif", json);
 		Assert.Contains("my-geoid.gtx", json);

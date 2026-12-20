@@ -73,12 +73,18 @@ public static class ProvenancePaths
 		return Map(ServerPaths.PathsIn(job).Concat(sourcePaths ?? Enumerable.Empty<string>()));
 	}
 
-	/// <summary>The job as JSON with every path it holds in the portable form.</summary>
-	public static JsonElement PortableJob(Job job, Dictionary<string, string> map)
+	/// <summary>The job as JSON text with every path it holds in the portable form.</summary>
+	public static string PortableJobText(Job job, Dictionary<string, string> map)
 	{
 		JsonNode root = JsonNode.Parse(job.ToJson());
 		Replace(root, map);
-		using JsonDocument doc = JsonDocument.Parse(root.ToJsonString());
+		return root.ToJsonString();
+	}
+
+	/// <summary>The same as a JSON element, for embedding in a record that is serialised (the element is a copy that outlives its document).</summary>
+	public static JsonElement PortableJob(Job job, Dictionary<string, string> map)
+	{
+		using JsonDocument doc = JsonDocument.Parse(PortableJobText(job, map));
 		return doc.RootElement.Clone();
 	}
 

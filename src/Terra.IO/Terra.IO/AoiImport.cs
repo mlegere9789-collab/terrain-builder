@@ -331,7 +331,7 @@ public static class AoiImport
 			JsonElement value;
 			if (!string.IsNullOrWhiteSpace(assumeCrs))
 			{
-				aoiCrs = AoiCrsResolver.FromName(assumeCrs, modelCrs) ?? throw new TerraException(Err("E171", "The coordinate system '" + assumeCrs + "' is not supported for boundary import.", assumeCrs));
+				aoiCrs = AoiCrsResolver.FromName(assumeCrs, modelCrs) ?? throw new TerraException(Err("E171", "The coordinate system '" + assumeCrs + "' is not supported for boundary import.", assumeCrs, "Use an EPSG code (for example EPSG:4326 for longitude/latitude, or the code of the coordinate system of the model)."));
 				note = "assumed " + aoiCrs.Name;
 			}
 			else if (rootElement.ValueKind == JsonValueKind.Object && rootElement.TryGetProperty("crs", out value))
