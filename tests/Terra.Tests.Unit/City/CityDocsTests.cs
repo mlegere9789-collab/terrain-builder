@@ -126,6 +126,6 @@ public class CityDocsTests
 		{
 			Assert.Contains(p.Name, doc);
 		}
-		Assert.Contains("Fetch", typeof(ICityFootprintProvider).GetMethods().Select((System.Reflection.MethodInfo m) => m.Name).First());
+		Assert.Contains("Fetch", typeof(ICityFootprintProvider).GetMethods().Select((System.Reflection.MethodInfo m) => m.Name));
 	}
 }
