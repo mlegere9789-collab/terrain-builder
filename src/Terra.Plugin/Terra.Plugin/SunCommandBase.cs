@@ -66,7 +66,6 @@ public abstract class SunCommandBase : TerraCommand
 		{
 			var dialog = new SunDialog(o, opts => RhinoSunSite.Read(doc, opts), action, RhinoSunApply.CanRestore(doc));
 			bool run = dialog.ShowModal(Rhino.UI.RhinoEtoApp.MainWindow);
-			TerraPlugin.Instance.SaveDefaults(job);
 			if (!run)
 			{
 				return Result.Cancel;
