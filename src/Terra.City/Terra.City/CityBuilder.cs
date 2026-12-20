@@ -108,6 +108,11 @@ public sealed class CityResult
 /// <summary>M1: finds and models the buildings and other structures of a LiDAR point cloud.</summary>
 public static class CityBuilder
 {
+	/// <summary>A building smaller than this and lower than <see cref="ShedMaxHeight"/> is a shed.</summary>
+	public const double ShedMaxArea = 25.0;
+
+	public const double ShedMaxHeight = 3.6;
+
 	public static CityResult Build(CityRequest req)
 	{
 		if (req.Cloud == null || req.Cloud.Count == 0)
@@ -330,7 +335,7 @@ public static class CityBuilder
 			o.Roof = roof;
 			o.Lod = 1;
 		}
-		else if (area < opt.MinArea || height < opt.MinHeight && area < 40.0)
+		else if (area < opt.MinArea || area < ShedMaxArea && height < ShedMaxHeight)
 		{
 			if (!opt.DetectSheds)
 			{
@@ -345,6 +350,10 @@ public static class CityBuilder
 		if (roof.Type == RoofType.Complex)
 		{
 			o.Warnings.Add("roof:" + fit.Note);
+		}
+		if (fit.Detail.Length > 0)
+		{
+			o.Attributes["facets"] = fit.Detail;
 		}
 		o.Fingerprint = Fingerprint(c, b.Points, optHash);
 		o.Attributes["roof"] = o.Roof.Type.ToString();

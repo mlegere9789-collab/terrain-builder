@@ -461,6 +461,7 @@ public static class CityFixtures
 	private static TruthObject WallLine(Pt a, Pt b, double thick, double height, Func<double, double, double> g, string name, CityKind kind)
 	{
 		double baseZ = Math.Min(g(a.X, a.Y), g(b.X, b.Y));
+		double topZ = Math.Max(g(a.X, a.Y), g(b.X, b.Y)) + height;
 		return new TruthObject
 		{
 			Kind = kind,
@@ -468,7 +469,7 @@ public static class CityFixtures
 			Thickness = thick,
 			BaseZ = baseZ,
 			EaveZ = baseZ + height,
-			TopZ = baseZ + height,
+			TopZ = topZ,
 			Roof = RoofType.Flat,
 			Name = name
 		};
@@ -798,7 +799,7 @@ public static class CityFixtures
 			double nx = -(b.Y - a.Y) / len;
 			double ny = (b.X - a.X) / len;
 			double z = s.Ground(x, y) + h;
-			Add(c, rng, o, s.X0, s.Y0, x + nx * side, y + ny * side, z, sClass, 1, 1);
+			Add(c, rng, o, s.X0, s.Y0, x + nx * side, y + ny * side, z, sClass, 1, wall ? (byte)1 : (byte)2);
 		}
 		// side returns from both faces
 		int m = (int)(len * h * dens * (wall ? 0.5 : 0.18));
@@ -812,7 +813,7 @@ public static class CityFixtures
 			double sgn = (k % 2 == 0) ? 1.0 : -1.0;
 			double off = sgn * (t.Thickness / 2.0 + 0.02);
 			double zz = s.Ground(x, y) + 0.2 + rng.Double() * (h - 0.2);
-			Add(c, rng, o, s.X0, s.Y0, x + nx * off, y + ny * off, zz, sClass, 1, 1);
+			Add(c, rng, o, s.X0, s.Y0, x + nx * off, y + ny * off, zz, sClass, 1, wall ? (byte)1 : (byte)2);
 		}
 		if (!wall)
 		{
@@ -825,7 +826,7 @@ public static class CityFixtures
 				double y = a.Y + (b.Y - a.Y) * f;
 				for (int j = 0; j < 4; j++)
 				{
-					Add(c, rng, o, s.X0, s.Y0, x, y, s.Ground(x, y) + 0.3 + j * (h - 0.3) / 3.0, sClass, 1, 1);
+					Add(c, rng, o, s.X0, s.Y0, x, y, s.Ground(x, y) + 0.3 + j * (h - 0.3) / 3.0, sClass, 1, 2);
 				}
 			}
 		}

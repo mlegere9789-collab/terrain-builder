@@ -115,7 +115,7 @@ public static class StructureFinder
 	public static bool LooksLikeBridge(Polygon fp, RoofSpec roof, GroundModel gm)
 	{
 		OrientedRect r = Poly.MinAreaRect(fp.Outer);
-		if (r.Width < 3.0 || r.Length < 8.0 || r.Length / Math.Max(0.1, r.Width) < 2.0)
+		if (r.Width < 3.0 || r.Length < 8.0 || r.Length / Math.Max(0.1, r.Width) < 1.6)
 		{
 			return false;
 		}
@@ -203,12 +203,12 @@ public static class StructureFinder
 			OrientedRect r = Poly.MinAreaRect(xy);
 			double length = r.Length;
 			double width = r.Width;
-			bool linear = length >= 3.0 && length / Math.Max(0.3, width) >= 5.0;
+			bool linear = length >= 4.0 && comp.Pts.Count >= 30 && length / Math.Max(0.3, width) >= 5.0;
 			if (linear)
 			{
 				res.AddRange(Segments(c, gm, comp.Pts, opt, optHash));
 			}
-			else if (opt.DetectTowers && h95 >= 5.0 && length * Math.Max(width, 0.5) <= 120.0)
+			else if (opt.DetectTowers && h95 >= 5.0 && length * Math.Max(width, 0.5) <= 120.0 && comp.Pts.Count(i => c.Class[i] == LasClass.TransmissionTower || c.Class[i] == LasClass.WireConnector) * 2 >= comp.Pts.Count)
 			{
 				CityObject t = TowerObject(c, spec, gm, comp.Pts, cell, optHash, opt);
 				if (t != null)
@@ -374,8 +374,22 @@ public static class StructureFinder
 			}
 		}
 		double occupancy = (double)occupied / (nu * nz);
-		double lateral = Math.Sqrt(t.Select((double q) => q * q).Average() - Math.Pow(t.Average(), 2.0));
-		bool wall = occupancy >= 0.5 || lateral >= 0.12;
+		double lateral = Math.Sqrt(Math.Max(0.0, t.Select((double q) => q * q).Average() - Math.Pow(t.Average(), 2.0)));
+		int multi = 0;
+		foreach (int i in pts)
+		{
+			if (c.NumberOfReturns[i] > 1 && c.ReturnNumber[i] < c.NumberOfReturns[i])
+			{
+				multi++;
+			}
+		}
+		double multiFrac = (double)multi / pts.Count;
+		// a fence lets pulses through (many first-of-several returns), shows a sparse face and has no measurable thickness
+		bool wall = !(multiFrac >= 0.5 || occupancy < 0.45 && lateral < 0.10);
+		if (occupancy < (wall ? 0.3 : 0.1))
+		{
+			return null;
+		}
 		if (wall && !opt.DetectWalls || !wall && !opt.DetectFences)
 		{
 			return null;
@@ -436,6 +450,7 @@ public static class StructureFinder
 		};
 		o.Roof.Planes.Add(plane);
 		o.Attributes["occupancy"] = occupancy.ToString("F2", CultureInfo.InvariantCulture);
+		o.Attributes["throughReturns"] = multiFrac.ToString("F2", CultureInfo.InvariantCulture);
 		if (!wall)
 		{
 			o.Attributes["thickness"] = "nominal";

@@ -62,6 +62,18 @@ public sealed class CityEval
 
 	private static double Score(TruthObject t, CityObject o, double step)
 	{
+		if (t.Footprint == null)
+		{
+			if (o.Line == null || o.Line.Length < 2)
+			{
+				return 0.0;
+			}
+			double len = t.Line[0].Dist(t.Line[1]);
+			double e1 = t.Line[0].Dist(o.Line[0]) + t.Line[1].Dist(o.Line[1]);
+			double e2 = t.Line[0].Dist(o.Line[1]) + t.Line[1].Dist(o.Line[0]);
+			double e = Math.Min(e1, e2) / 2.0;
+			return Math.Max(0.0, 1.0 - e / Math.Max(1.0, len * 0.25));
+		}
 		Polygon a = t.Footprint ?? LineBox(t);
 		return Poly.RasterIou(a, o.Footprint, step);
 	}

@@ -283,7 +283,7 @@ public static class FootprintRegularizer
 		double v0 = CityMath.Percentile(vs, 0.002);
 		double v1 = CityMath.Percentile(vs, 0.998);
 		double area = (u1 - u0) * (v1 - v0);
-		if (area <= 1E-6 || cellArea / area < 0.9 || cellArea / area > 1.25)
+		if (area <= 1E-6 || cellArea / area < 0.9 || cellArea / area > 1.8)
 		{
 			return null;
 		}

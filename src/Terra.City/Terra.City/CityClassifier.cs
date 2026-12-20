@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
 using Terra.Core;
 
@@ -42,7 +43,12 @@ public sealed class ClassifyReport
 public static class CityClassifier
 {
 	/// <summary>Smallest plan area a classified building region may have (sheds).</summary>
+	public static bool DebugNotes;
+
 	public const double ShedMinArea = 4.0;
+
+	/// <summary>Smallest roof region the classification accepts as a building (the outline is refined from the points afterwards).</summary>
+	public const double ClassifyMinArea = 2.0;
 
 	/// <summary>Lowest median height of a classified building region (sheds).</summary>
 	public const double ShedMinHeight = 1.8;
@@ -253,7 +259,7 @@ public static class CityClassifier
 		c.Bounds(out double bx0, out double by0, out double _, out double bx1, out double by1, out double _);
 		double area = Math.Max(1.0, (bx1 - bx0) * (by1 - by0));
 		double spacing = 1.0 / Math.Sqrt(Math.Max(1E-6, c.Count / area));
-		double radius = Math.Max(0.6, Math.Min(2.0, 3.0 * spacing));
+		double radius = Math.Max(0.5, Math.Min(2.0, 2.2 * spacing));
 		GridSpec nspec = GridSpec.Cover(bx0, by0, bx1, by1, radius, 1);
 		HashSet<int> inNg = new HashSet<int>(ng);
 		PointGrid pg = new PointGrid(c, nspec, (int i) => c.Class[i] != LasClass.Ground && !LasClass.IsNoise(c.Class[i]));
@@ -335,6 +341,63 @@ public static class CityClassifier
 				label[i] = 4;
 			}
 		}
+		// thin walls and fences are not planar at the scale of a single return's neighbourhood, but their points lie on a line seen from above
+		PointGrid pg2 = new PointGrid(c, GridSpec.Cover(bx0, by0, bx1, by1, 1.6, 1), (int i) => c.Class[i] != LasClass.Ground && !LasClass.IsNoise(c.Class[i]));
+		byte[] linePlan = new byte[n];
+		Parallel.For(0, ngArr.Length, delegate(int t)
+		{
+			int i = ngArr[t];
+			if (label[i] != 4 || h[i] < 0.5)
+			{
+				return;
+			}
+			double sx = 0.0;
+			double sy = 0.0;
+			int k = 0;
+			pg2.Radius(c, c.X[i], c.Y[i], 1.6, delegate(int j)
+			{
+				sx += c.X[j];
+				sy += c.Y[j];
+				k++;
+			});
+			if (k < 12)
+			{
+				return;
+			}
+			double mx = sx / k;
+			double my = sy / k;
+			double cxx = 0.0;
+			double cxy = 0.0;
+			double cyy = 0.0;
+			pg2.Radius(c, c.X[i], c.Y[i], 1.6, delegate(int j)
+			{
+				double dx = c.X[j] - mx;
+				double dy = c.Y[j] - my;
+				cxx += dx * dx;
+				cxy += dx * dy;
+				cyy += dy * dy;
+			});
+			cxx /= k;
+			cxy /= k;
+			cyy /= k;
+			double tr = cxx + cyy;
+			double det = cxx * cyy - cxy * cxy;
+			double disc = Math.Sqrt(Math.Max(0.0, tr * tr / 4.0 - det));
+			double l1 = tr / 2.0 + disc;
+			double l2 = Math.Max(0.0, tr / 2.0 - disc);
+			if (Math.Sqrt(l1) >= 0.45 && Math.Sqrt(l2) <= 0.22 * Math.Sqrt(l1))
+			{
+				linePlan[i] = 1;
+			}
+		});
+		for (int t = 0; t < ngArr.Length; t++)
+		{
+			int i = ngArr[t];
+			if (linePlan[i] == 1)
+			{
+				label[i] = 3;
+			}
+		}
 		// roof regions on the working grid
 		GridSpec spec = GridSpec.Cover(bx0, by0, bx1, by1, cell, 2);
 		int cells = (int)spec.Cells;
@@ -362,7 +425,7 @@ public static class CityClassifier
 		bool[] mask = new bool[cells];
 		for (int i = 0; i < cells; i++)
 		{
-			mask[i] = roofCount[i] > 0 && roofCount[i] * 2 >= allCount[i];
+			mask[i] = roofCount[i] > 0 && roofCount[i] * 100 >= allCount[i] * 35;
 		}
 		mask = Morph.Close(mask, spec.Nx, spec.Ny, 1);
 		int[] comp = Morph.Label(mask, spec.Nx, spec.Ny, out int ncomp);
@@ -405,12 +468,39 @@ public static class CityClassifier
 			}
 		}
 		bool[] accepted = new bool[ncomp + 1];
+		bool[] thin = new bool[ncomp + 1];
+		List<Pt>[] centres = new List<Pt>[ncomp + 1];
+		for (int k = 0; k <= ncomp; k++)
+		{
+			centres[k] = new List<Pt>();
+		}
+		for (int i = 0; i < cells; i++)
+		{
+			if (comp[i] > 0)
+			{
+				int r = i / spec.Nx;
+				int cc = i - r * spec.Nx;
+				centres[comp[i]].Add(new Pt(spec.CenterX(cc), spec.CenterY(r)));
+			}
+		}
 		for (int k = 1; k <= ncomp; k++)
 		{
 			double medH = CityMath.Median(compH[k]);
 			double roofFrac = compPts[k] == 0L ? 0.0 : (double)compRoof[k] / compPts[k];
 			double multiFrac = compPts[k] == 0L ? 0.0 : (double)compMulti[k] / compPts[k];
-			accepted[k] = compArea[k] >= ShedMinArea && medH >= ShedMinHeight && roofFrac >= 0.55 && multiFrac <= 0.35;
+			bool ok = compArea[k] >= ClassifyMinArea && medH >= ShedMinHeight && roofFrac >= 0.5 && multiFrac <= 0.35;
+			// the top of a wall is a long thin level strip: that is a structure, not a roof
+			OrientedRect rr = Poly.MinAreaRect(centres[k]);
+			if (compArea[k] >= ClassifyMinArea && medH >= 0.6 && rr.Width + spec.Cell < 1.5 && rr.Length >= 3.0)
+			{
+				thin[k] = true;
+				ok = false;
+			}
+			accepted[k] = ok;
+			if (DebugNotes && compArea[k] < 40.0)
+			{
+				rep.Notes.Add("comp " + k.ToString(CultureInfo.InvariantCulture) + " area " + compArea[k].ToString("F1", CultureInfo.InvariantCulture) + " medH " + medH.ToString("F1", CultureInfo.InvariantCulture) + " roofFrac " + roofFrac.ToString("F2", CultureInfo.InvariantCulture) + " multi " + multiFrac.ToString("F2", CultureInfo.InvariantCulture) + " ok " + ok + " thin " + thin[k] + " at " + centres[k][0].ToString());
+			}
 		}
 		// mark building cells (dilated by one cell for facade points)
 		bool[] bcell = new bool[cells];
@@ -419,6 +509,7 @@ public static class CityClassifier
 			bcell[i] = comp[i] > 0 && accepted[comp[i]];
 		}
 		bool[] bnear = Morph.Dilate(bcell, spec.Nx, spec.Ny, 1);
+		List<int> candidates = new List<int>();
 		for (int t = 0; t < ngArr.Length; t++)
 		{
 			int i = ngArr[t];
@@ -431,7 +522,7 @@ public static class CityClassifier
 			{
 				cls = LasClass.Ground;
 			}
-			else if (label[i] == 1 && inB && h[i] >= 0.5)
+			else if (label[i] == 1 && nearB && h[i] >= 0.5)
 			{
 				cls = LasClass.Building;
 			}
@@ -439,9 +530,18 @@ public static class CityClassifier
 			{
 				cls = LasClass.Building;
 			}
+			else if (label[i] == 1 && spec.In(col, row) && comp[spec.Index(col, row)] > 0 && thin[comp[spec.Index(col, row)]] && h[i] >= 0.5)
+			{
+				cls = LasClass.PermanentOverground;
+				candidates.Add(i);
+			}
 			else if (label[i] == 2 || label[i] == 3)
 			{
 				cls = (h[i] >= 0.5) ? LasClass.PermanentOverground : LasClass.Unclassified;
+				if (cls == LasClass.PermanentOverground)
+				{
+					candidates.Add(i);
+				}
 			}
 			else if (label[i] == 4)
 			{
@@ -457,6 +557,73 @@ public static class CityClassifier
 				cls = LasClass.Unclassified;
 			}
 			c.Class[i] = cls;
+		}
+		KeepLinearStructures(c, candidates, h);
+	}
+
+	/// <summary>
+	/// Wall and fence candidates stay "structure" only where they form a long thin group; a compact group of such points is a plant
+	/// (the edge of a crown looks like a plane or a line when seen in a small neighbourhood).
+	/// </summary>
+	private static void KeepLinearStructures(CityCloud c, List<int> candidates, double[] h)
+	{
+		if (candidates.Count == 0)
+		{
+			return;
+		}
+		double x0 = double.MaxValue;
+		double y0 = double.MaxValue;
+		double x1 = double.MinValue;
+		double y1 = double.MinValue;
+		foreach (int i in candidates)
+		{
+			x0 = Math.Min(x0, c.X[i]);
+			x1 = Math.Max(x1, c.X[i]);
+			y0 = Math.Min(y0, c.Y[i]);
+			y1 = Math.Max(y1, c.Y[i]);
+		}
+		GridSpec ls = GridSpec.Cover(x0, y0, x1, y1, 1.5, 1);
+		HashSet<int> cand = new HashSet<int>(candidates);
+		PointGrid pg = new PointGrid(c, ls, (int i) => cand.Contains(i));
+		int cells = (int)ls.Cells;
+		bool[] mask = new bool[cells];
+		for (int i = 0; i < cells; i++)
+		{
+			mask[i] = pg.Start[i + 1] > pg.Start[i];
+		}
+		int[] lab = Morph.Label(mask, ls.Nx, ls.Ny, out int n);
+		List<int>[] groups = new List<int>[n + 1];
+		for (int k = 0; k <= n; k++)
+		{
+			groups[k] = new List<int>();
+		}
+		for (int i = 0; i < cells; i++)
+		{
+			if (lab[i] > 0)
+			{
+				for (int k = pg.Start[i]; k < pg.Start[i + 1]; k++)
+				{
+					groups[lab[i]].Add(pg.Order[k]);
+				}
+			}
+		}
+		for (int k = 1; k <= n; k++)
+		{
+			List<int> g = groups[k];
+			bool keep = false;
+			if (g.Count >= 12)
+			{
+				List<Pt> xy = g.Select((int i) => new Pt(c.X[i], c.Y[i])).ToList();
+				OrientedRect r = Poly.MinAreaRect(xy);
+				keep = r.Length >= 3.0 && r.Length / Math.Max(0.3, r.Width) >= 4.0;
+			}
+			if (!keep)
+			{
+				foreach (int i in g)
+				{
+					c.Class[i] = h[i] < 0.5 ? LasClass.LowVegetation : (h[i] < 2.0 ? LasClass.MediumVegetation : LasClass.Unclassified);
+				}
+			}
 		}
 	}
 }

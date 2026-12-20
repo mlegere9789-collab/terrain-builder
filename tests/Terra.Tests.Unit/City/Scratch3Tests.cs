@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using Terra.City;
 using Xunit;
 using Xunit.Abstractions;
 namespace Terra.Tests.City;
@@ -5,5 +8,35 @@ public class Scratch3Tests
 {
 	private readonly ITestOutputHelper _o;
 	public Scratch3Tests(ITestOutputHelper o) { _o = o; }
-	[Fact] public void Names() { foreach (var n in typeof(Terra.Core.Localization).Assembly.GetManifestResourceNames()) _o.WriteLine("RES " + n); }
+	[Fact] public void ShedDebug()
+	{
+		SynthScene s = CityFixtures.BuildScene("detached", 5, 0.02, 0.01);
+		CityCloud c = CityFixtures.ToCloud(s, new SynthOptions { Density = 10, Classified = false, GroundOnly = true });
+		var opt = new Terra.Core.CityOptions();
+		double cell = CityClassifier.AutoCell(c, 0);
+		var rep = CityClassifier.Run(c, opt, cell);
+		var shed = s.Truth.First(t => t.Name == "shed-a");
+		shed.Footprint.Bounds(out double x0, out double y0, out double x1, out double y1);
+		var counts = new int[256];
+		for (int i = 0; i < c.Count; i++) if (c.X[i] >= x0 - 1 && c.X[i] <= x1 + 1 && c.Y[i] >= y0 - 1 && c.Y[i] <= y1 + 1) counts[c.Class[i]]++;
+		_o.WriteLine("around shed: " + string.Join(" ", Enumerable.Range(0, 256).Where(k => counts[k] > 0).Select(k => k + ":" + counts[k])));
+		SynthScene sv = CityFixtures.BuildScene("village", 5, 0.02, 0.01);
+		CityCloud cv = CityFixtures.ToCloud(sv, new SynthOptions { Density = 10, Classified = false, GroundOnly = true });
+		CityClassifier.DebugNotes = true;
+		var repv = CityClassifier.Run(cv, opt, CityClassifier.AutoCell(cv, 0));
+		foreach (var n in repv.Notes) _o.WriteLine("N " + n);
+		var wall = sv.Truth.First(t => t.Name == "wall-a");
+		var cnt2 = new int[256];
+		for (int i = 0; i < cv.Count; i++) if (Poly.DistToSegment(new Pt(cv.X[i], cv.Y[i]), wall.Line[0], wall.Line[1]) < 0.6) cnt2[cv.Class[i]]++;
+		_o.WriteLine("around wall: " + string.Join(" ", Enumerable.Range(0, 256).Where(k => cnt2[k] > 0).Select(k => k + ":" + cnt2[k])));
+		var bridge = CityFixtures.BuildScene("canal", 5, 0.02, 0.01);
+		CityCloud c2 = CityFixtures.ToCloud(bridge, new SynthOptions { Density = 10, Classified = false, GroundOnly = true });
+		var r2 = CityBuilder.Build(new CityRequest { Cloud = c2, Options = opt });
+		var b = r2.Model.Objects.First(o => o.Footprint.Area > 200 && o.Footprint.Area < 400 && o.Roof.Type == RoofType.Flat);
+		OrientedRect rect = Poly.MinAreaRect(b.Footprint.Outer);
+		_o.WriteLine("deck candidate " + b.Id + " rect " + rect.Length + "x" + rect.Width + " planes " + b.Roof.Planes.Count + " slope " + b.Roof.Planes[0].SlopeDeg + " looks " + StructureFinder.LooksLikeBridge(b.Footprint, b.Roof, r2.Ground));
+		Pt u = rect.U; Pt v = new Pt(-u.Y, u.X);
+		foreach (var (name, p) in new[] { ("end1", new Pt(rect.Center.X + u.X * (rect.Length / 2 + 2), rect.Center.Y + u.Y * (rect.Length / 2 + 2))), ("end2", new Pt(rect.Center.X - u.X * (rect.Length / 2 + 2), rect.Center.Y - u.Y * (rect.Length / 2 + 2))), ("side1", new Pt(rect.Center.X + v.X * (rect.Width / 2 + 2), rect.Center.Y + v.Y * (rect.Width / 2 + 2))), ("side2", new Pt(rect.Center.X - v.X * (rect.Width / 2 + 2), rect.Center.Y - v.Y * (rect.Width / 2 + 2))), ("centre", rect.Center) })
+			_o.WriteLine(name + " roof-ground " + (b.Roof.ZAt(p.X, p.Y) - r2.Ground.ZAt(p.X, p.Y)));
+	}
 }

@@ -20,6 +20,9 @@ public sealed class RoofFit
 	public string Note { get; set; } = "";
 
 	public int RoofPoints { get; set; }
+
+	/// <summary>The facets found, as "slope:points@height" (for reports and diagnosis).</summary>
+	public string Detail { get; set; } = "";
 }
 
 /// <summary>
@@ -90,7 +93,8 @@ public static class RoofFitter
 		RoofFactory.Frame frame = RoofFactory.FrameOf(footprint, null);
 		double axisDeg = Math.Atan2(frame.U.Y, frame.U.X) * 180.0 / Math.PI;
 		facets = Straighten(c, facets, opt, tol, axisDeg);
-		facets = facets.Where((Facet f) => f.Idx.Count >= minPts).ToList();
+		facets = facets.Where((Facet f) => f.Idx.Count >= minPts && f.P.SlopeDeg <= 72.0 && HasExtent(c, f, opt)).ToList();
+		fit.Detail = string.Join(" ", facets.Select((Facet f) => f.P.SlopeDeg.ToString("F0", System.Globalization.CultureInfo.InvariantCulture) + "deg:" + f.Idx.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + "@" + f.P.C.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)));
 		if (facets.Count == 0)
 		{
 			fit.Roof = RoofSpec.Flat(fit.Lod1Z);
@@ -138,6 +142,12 @@ public static class RoofFitter
 		return fit;
 	}
 
+	private static bool HasExtent(CityCloud c, Facet f, CityOptions opt)
+	{
+		OrientedRect r = Poly.MinAreaRect(f.Idx.Select((int q) => new Pt(c.X[q], c.Y[q])).ToList());
+		return r.Width >= 0.8 && r.Length * r.Width >= opt.MinPlaneArea * 0.5;
+	}
+
 	internal sealed class Facet
 	{
 		public Plane3 P;
@@ -156,7 +166,7 @@ public static class RoofFitter
 	{
 		List<Facet> res = new List<Facet>();
 		List<int> remaining = new List<int>(work);
-		double maxSlopeTan = Math.Tan(75.0 * Math.PI / 180.0);
+		double maxSlopeTan = Math.Tan(72.0 * Math.PI / 180.0);
 		// local sampling grid
 		double gcell = 2.5;
 		Dictionary<(int, int), List<int>> grid = new Dictionary<(int, int), List<int>>();
@@ -280,7 +290,12 @@ public static class RoofFitter
 			if (CityMath.FitPlane(c.X, c.Y, c.Z, keep, out Plane3 fp, out double rms))
 			{
 				best = fp;
-				res.Add(new Facet { P = best, Idx = keep, Rms = rms });
+				// a facet has an extent in both directions; a slice of a wall (a line of points) is not a roof facet
+				OrientedRect ext = Poly.MinAreaRect(keep.Select((int q) => new Pt(c.X[q], c.Y[q])).ToList());
+				if (ext.Width >= 0.8 && ext.Length * ext.Width >= opt.MinPlaneArea * 0.5)
+				{
+					res.Add(new Facet { P = best, Idx = keep, Rms = rms });
+				}
 			}
 			HashSet<int> keepSet = new HashSet<int>(keep);
 			foreach (int q in keep)

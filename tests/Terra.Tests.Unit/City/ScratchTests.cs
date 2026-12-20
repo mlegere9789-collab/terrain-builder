@@ -26,6 +26,7 @@ public class ScratchTests
 	[InlineData("village", false)]
 	public void Full(string style, bool classified)
 	{
+		CityClassifier.DebugNotes = true;
 		SynthScene s = CityFixtures.BuildScene(style, 5, 0.02, 0.01);
 		CityCloud c = CityFixtures.ToCloud(s, new SynthOptions { Density = 10, Classified = classified, GroundOnly = !classified });
 		var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -33,6 +34,9 @@ public class ScratchTests
 		_o.WriteLine($"{style} classified={classified} {sw.ElapsedMilliseconds} ms objects {r.Report.Objects} b{r.Report.Buildings} s{r.Report.Sheds} t{r.Report.Towers} w{r.Report.Walls} f{r.Report.Fences} br{r.Report.Bridges} class mode {r.Classes.Mode} lod1fb {r.Report.Lod1Fallbacks}");
 		foreach (var m in CityEval.Compare(s, r.Model).Matches)
 			_o.WriteLine($"{m.Truth.Name,-14} {m.Truth.Kind,-8} {m.Truth.Roof,-8} -> {(m.Found == null ? "MISSING" : m.Found.Id + " " + m.Found.Kind + " " + m.Found.Roof.Type)} iou {m.Iou:F3} top {m.TopError:F2} base {m.BaseError:F2}");
+		foreach (var n in r.Classes.Notes) _o.WriteLine("NOTE " + n);
+		foreach (var o in r.Model.Objects.Where(o => o.Warnings.Count > 0)) _o.WriteLine("WARN " + o.Id + " " + string.Join(";", o.Warnings) + " planes " + o.Roof.Planes.Count + " " + (o.Attributes.TryGetValue("facets", out var fct) ? fct : ""));
+		foreach (var o in r.Model.Objects.Where(o => o.Kind == CityKind.Wall || o.Kind == CityKind.Fence)) _o.WriteLine("LINE " + o.Id + " " + o.Kind + " len " + o.Footprint.Outer[0].Dist(o.Footprint.Outer[1]) + " th " + o.Thickness + " " + string.Join(",", o.Attributes.Select(kv => kv.Key + "=" + kv.Value)) + " pts " + o.PointCount);
 		foreach (var e in CityEval.Compare(s, r.Model).Extra) _o.WriteLine("EXTRA " + e.Id + " " + e.Kind + " area " + e.Area);
 	}
 
