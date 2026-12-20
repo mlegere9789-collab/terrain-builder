@@ -438,30 +438,16 @@ public static class JobOptions
 		foreach (JobOption item in All)
 		{
 			StringBuilder stringBuilder2;
-			StringBuilder.AppendInterpolatedStringHandler handler;
 			if (item.Group != text)
 			{
 				text = item.Group;
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder3 = stringBuilder2;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(2, 1, stringBuilder2);
-				handler.AppendLiteral("[");
-				handler.AppendFormatted(text);
-				handler.AppendLiteral("]");
-				stringBuilder3.AppendLine(ref handler);
+				stringBuilder3.AppendLine($"[{text}]");
 			}
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(10, 4, stringBuilder2);
-			handler.AppendLiteral("  ");
-			handler.AppendFormatted(item.Path);
-			handler.AppendLiteral(" = ");
-			handler.AppendFormatted(item.GetText(job));
-			handler.AppendLiteral("   (");
-			handler.AppendFormatted(item.TypeName);
-			handler.AppendFormatted((item.Choices != null && item.Choices.Length > 2) ? (": " + string.Join("|", item.Choices)) : "");
-			handler.AppendLiteral(")");
-			stringBuilder4.AppendLine(ref handler);
+			stringBuilder4.AppendLine($"  {item.Path} = {item.GetText(job)}   ({item.TypeName}{(((item.Choices != null && item.Choices.Length > 2) ? (": " + string.Join("|", item.Choices)) : ""))})");
 		}
 		return stringBuilder.ToString();
 	}

@@ -17,30 +17,14 @@ public sealed record RebuildCompareReport(string Verdict, bool Same, IReadOnlyLi
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(28, 1, stringBuilder2);
-		handler.AppendLiteral("Rebuild and compare (AC-8): ");
-		handler.AppendFormatted(Verdict);
-		stringBuilder3.AppendLine(ref handler);
+		stringBuilder3.AppendLine($"Rebuild and compare (AC-8): {Verdict}");
 		stringBuilder.AppendLine(Credit.Line(null));
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder4 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(11, 1, stringBuilder2);
-		handler.AppendLiteral("Reference: ");
-		handler.AppendFormatted(Reference);
-		stringBuilder4.AppendLine(ref handler);
+		stringBuilder4.AppendLine($"Reference: {Reference}");
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder5 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(37, 4, stringBuilder2);
-		handler.AppendLiteral("Machine: ");
-		handler.AppendFormatted(Machine);
-		handler.AppendLiteral("; plug-in ");
-		handler.AppendFormatted(Plugin);
-		handler.AppendLiteral("; job SHA-256 ");
-		handler.AppendFormatted(JobSha256);
-		handler.AppendLiteral("; ");
-		handler.AppendFormatted(Seconds.ToString("F1", CultureInfo.InvariantCulture));
-		handler.AppendLiteral(" s");
-		stringBuilder5.AppendLine(ref handler);
+		stringBuilder5.AppendLine($"Machine: {Machine}; plug-in {Plugin}; job SHA-256 {JobSha256}; {Seconds.ToString("F1", CultureInfo.InvariantCulture)} s");
 		foreach (string sourceChange in SourceChanges)
 		{
 			stringBuilder.AppendLine("SOURCE CHANGED: " + sourceChange);
@@ -49,18 +33,7 @@ public sealed record RebuildCompareReport(string Verdict, bool Same, IReadOnlyLi
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder6 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(23, 5, stringBuilder2);
-			handler.AppendLiteral("  ");
-			handler.AppendFormatted<string>(part.Part, -14);
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted<string>(part.Status, -10);
-			handler.AppendLiteral(" rebuilt ");
-			handler.AppendFormatted(part.RebuiltHash);
-			handler.AppendLiteral("  stored ");
-			handler.AppendFormatted(part.StoredHash ?? "-");
-			handler.AppendLiteral("  ");
-			handler.AppendFormatted(part.Detail);
-			stringBuilder6.AppendLine(ref handler);
+			stringBuilder6.AppendLine($"  {part.Part,-14} {part.Status,-10} rebuilt {part.RebuiltHash}  stored {(part.StoredHash ?? "-")}  {part.Detail}");
 		}
 		stringBuilder.AppendLine(Same ? "The rebuilt geometry is identical to the stored geometry on this machine. This checks AC-8 here; it does not prove the same result on other machines (cross-machine runs belong to the release-gate tests)." : "The rebuilt geometry is NOT identical to the stored geometry. See the detail per part; nothing is marked reproducible.");
 		return stringBuilder.ToString();

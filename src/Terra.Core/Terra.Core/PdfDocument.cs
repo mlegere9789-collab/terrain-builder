@@ -392,14 +392,7 @@ public sealed class PdfDocument
 		if (color.HasValue)
 		{
 			(double, double, double) valueOrDefault = color.GetValueOrDefault();
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(6, 3, sb);
-			handler.AppendFormatted(F(valueOrDefault.Item1));
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted(F(valueOrDefault.Item2));
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted(F(valueOrDefault.Item3));
-			handler.AppendLiteral(" rg\n");
-			sb.Append(ref handler);
+			sb.Append($"{F(valueOrDefault.Item1)} {F(valueOrDefault.Item2)} {F(valueOrDefault.Item3)} rg\n");
 		}
 		else
 		{
@@ -533,38 +526,12 @@ public sealed class PdfDocument
 
 	private static void Rect(StringBuilder sb, double x, double y, double w, double h, (double r, double g, double b) fill)
 	{
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(15, 7, sb);
-		handler.AppendFormatted(F(fill.r));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(fill.g));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(fill.b));
-		handler.AppendLiteral(" rg ");
-		handler.AppendFormatted(F(x));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(y));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(w));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(h));
-		handler.AppendLiteral(" re f\n");
-		sb.Append(ref handler);
+		sb.Append($"{F(fill.r)} {F(fill.g)} {F(fill.b)} rg {F(x)} {F(y)} {F(w)} {F(h)} re f\n");
 	}
 
 	private static void Line(StringBuilder sb, double x1, double y1, double x2, double y2, double gray = 0.78)
 	{
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(19, 5, sb);
-		handler.AppendFormatted(F(gray));
-		handler.AppendLiteral(" G 0.5 w ");
-		handler.AppendFormatted(F(x1));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(y1));
-		handler.AppendLiteral(" m ");
-		handler.AppendFormatted(F(x2));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(F(y2));
-		handler.AppendLiteral(" l S\n");
-		sb.Append(ref handler);
+		sb.Append($"{F(gray)} G 0.5 w {F(x1)} {F(y1)} m {F(x2)} {F(y2)} l S\n");
 	}
 
 	private static void BadgeShape(StringBuilder sb, double x, double yBase, string status, double size)
@@ -680,19 +647,7 @@ public sealed class PdfDocument
 									int num7 = list.Count - 1;
 									pg.ImageIndexes.Add(num7);
 									StringBuilder content = pg.Content;
-									StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(22, 5, content);
-									handler.AppendLiteral("q ");
-									handler.AppendFormatted(F(num5));
-									handler.AppendLiteral(" 0 0 ");
-									handler.AppendFormatted(F(num6));
-									handler.AppendLiteral(" ");
-									handler.AppendFormatted(F(50.0));
-									handler.AppendLiteral(" ");
-									handler.AppendFormatted(F(y));
-									handler.AppendLiteral(" cm /Im");
-									handler.AppendFormatted(num7);
-									handler.AppendLiteral(" Do Q\n");
-									content.Append(ref handler);
+									content.Append($"q {F(num5)} 0 0 {F(num6)} {F(50.0)} {F(y)} cm /Im{num7} Do Q\n");
 									y -= 8.0;
 								}
 								continue;

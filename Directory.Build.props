@@ -1,7 +1,33 @@
 <Project>
   <PropertyGroup>
-    <!-- Libraries the Rhino plug-in loads; the original 1.0.0 shipped net7.0 (also copied as net8.0) and net48. -->
-    <TerraLibTargets>net7.0</TerraLibTargets>
-    <NoWarn>$(NoWarn);NU1701;NETSDK1138;CS8981;CS0168;CS0219;CS0649;CS0169;CS0414</NoWarn>
+    <!-- Libraries the Rhino plug-in loads: net7.0 (also shipped as net8.0) and net48, as the 1.0.0 package. -->
+    <TerraLibTargets>net7.0;net48</TerraLibTargets>
+    <NoWarn>$(NoWarn);NU1701;NETSDK1138;CS8981;CS0168;CS0219;CS0649;CS0169;CS0414;CS0108;CS0114;CS8632;CS0618;CS0612;CS0809</NoWarn>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <!-- 1.0.0 was recovered from its delivered binaries (source lost with a cloud disk); the tree is marked 1.0.1-recovered -->
+    <InformationalVersion>1.0.1-recovered</InformationalVersion>
+    <SourceRevisionId></SourceRevisionId>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="System.Memory" Version="4.5.5" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="Microsoft.Bcl.HashCode" Version="1.1.1" />
+    <PackageReference Include="Polyfill" Version="7.33.0" PrivateAssets="all" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' != 'net48'">
+    <LangVersion>11.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <LangVersion>12.0</LangVersion>
+    <DefineConstants>$(DefineConstants);TERRA_NETFX</DefineConstants>
   </PropertyGroup>
 </Project>

@@ -36,15 +36,7 @@ public static class BaseSuggestion
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(79, 3, stringBuilder2);
-		handler.AppendLiteral("base at ");
-		handler.AppendFormatted(F(baseZ));
-		handler.AppendLiteral(" m is ");
-		handler.AppendFormatted(F(lowest - baseZ));
-		handler.AppendLiteral(" m below the lowest terrain point (");
-		handler.AppendFormatted(F(lowest));
-		handler.AppendLiteral(" m). Round numbers: elevation ");
-		stringBuilder2.Append(ref handler);
+		stringBuilder2.Append($"base at {F(baseZ)} m is {F(lowest - baseZ)} m below the lowest terrain point ({F(lowest)} m). Round numbers: elevation ");
 		stringBuilder.Append(string.Join(", ", from e in Elevations(lowest)
 			select F(e.Elevation, 0) + " m (" + F(e.Depth) + " m deep)"));
 		stringBuilder.Append("; depth ");
