@@ -14,6 +14,7 @@ rules below. The rules were written after READING the differences (see Intention
 
 Categories (reason, fix round and finding in IntentionalDiffs.md):
   credit-not-defaulted  crs-not-defaulted  neutral-wording  audit-policy  datum-shifts  positions  modules-settings  modules-text  ux-text
+  version-stamp  localisation  geojson-rfc7946  robustness  additions
 combined with '+' when one difference has several causes.
 """
 import collections, os, re, sys
@@ -38,6 +39,7 @@ IGN_CREDIT = re.compile(r'IGN - Programme LiDAR HD|Licence Ouverte')
 # (scope regex, Type or Type::member regex, category); the first rule that matches wins. 'JOB' = the job-dump family (checked, see above).
 FUZZ = [
     (r'Terra\.Geodesy', r'LocationParser|LocationFix|GeoPlace|ModelCrs::EarthAnchor', 'positions'),
+    (r'Terra\.Geodesy', r'Projection::Create', 'additions'),
     (r'Terra\.Geodesy', r'.', 'datum-shifts'),
     (r'Terra\.Surface', r'DiagonalRuleTable', 'neutral-wording'),
     (r'Terra\.Surface', r'PointTinModel', 'ux-text'),
@@ -47,10 +49,19 @@ FUZZ = [
     (r'Terra\.Style', r'SectionExport', 'credit-not-defaulted'),
     (r'Terra\.Style', r'StylePreset', 'JOB'),
     (r'Terra\.IO', r'GeoImage|ImageLoadOptions|ImageLoader|XyzOptions|XyzGridSource', 'crs-not-defaulted'),
+    (r'Terra\.IO', r'GisExport::(?:ToGeoJson|WriteGeoJson)', 'geojson-rfc7946'),
     (r'Terra\.IO', r'GisExport', 'credit-not-defaulted'),
+    (r'Terra\.IO', r'RasterOpener::(?:Open|OpenCore)$', 'additions'),
+    (r'Terra\.IO', r'IgnServiceOptions|IgnTileIndexClient', 'version-stamp'),
+    (r'Terra\.IO', r'Sidecar', 'robustness'),
+    (r'Terra\.IO', r'PointCloudSet', 'additions'),
+    (r'Terra\.IO', r'LasCrs', 'robustness'),
+    (r'Terra\.Pipeline', r'ContourExport', 'geojson-rfc7946'),
+    (r'Terra\.Core', r'TutorialData', 'additions'),
     (r'Terra\.IO', r'FootprintReader|GcpFit|GeoRefSources|HomographyMap|TextPointCloud|WorldFile', 'neutral-wording'),
     (r'Terra\.IO', r'RasterOpener', 'ux-text'),
     (r'Terra\.Verify', r'ContractMeta|ContractReportWriter|ReportWriter|VerifyContext|PointVerifier', 'credit-not-defaulted+neutral-wording'),
+    (r'Terra\.Audit', r'DataFileFacts', 'robustness'),
     (r'Terra\.Audit', r'AuditOptions|PointCloudAudit|FileStatusAudit|TileLoader', 'audit-policy'),
     (r'Terra\.Audit', r'AuditReport|AuditSheet', 'credit-not-defaulted'),
     (r'Terra\.Core', r'^Par::', 'harness'),
@@ -60,6 +71,8 @@ FUZZ = [
     (r'Terra\.Core', r'PolicyMessages::W380', 'audit-policy'),
     (r'Terra\.Core', r'Localization|Manual|ReleaseNotes|SettingsCatalog|PanelActions|MessageLocalization|WizardModel|WizardUi::(?!DefaultsAreBuildable)|JobOptions::(?:Build|Describe|get_Groups|get_All)|SettingsPreset::(?!ApplyTo)', 'modules-text'),
     (r'Terra\.Pipeline', r'RebuildCompareReport|RoundTripTable|DerivedOutput|RhinoExportReport::ToHtml', 'credit-not-defaulted'),
+    (r'Terra\.Pipeline', r'UnderBuildingStage::(?:Ring|ToGeoJson|WriteGeoJson)', 'geojson-rfc7946'),
+    (r'Terra\.Pipeline', r'TerraApi::get_Version', 'version-stamp'),
     (r'Terra\.Pipeline', r'UnderBuildingStage|AreaResult|DerivedProducts|DerivedStage|ModelPart|PipelineRunner::ExtraNotesFor|PointCloudStage|ReimportModel|Reproducibility::MakeHashFile|ContractReports', 'crs-not-defaulted'),
     (r'Terra\.Pipeline', r'TerraApi::(?:ListSettings|DescribeSettings)', 'modules-text'),
     (r'Terra\.Pipeline', r'ExportService::ShouldReverify', 'credit-not-defaulted'),
@@ -73,13 +86,15 @@ E2E = [
     (r'contract\.html$', 'modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording'),
     (r'(?:report|contract)\.(?:html|pdf)$', 'credit-not-defaulted+crs-not-defaulted+neutral-wording'),
     (r'roundtrip\.(?:json|html|pdf)$', 'credit-not-defaulted'),
-    (r'DIFFERENT out/.*\.(?:obj|ply|stp|step|igs|fbx|dxf|geojson|tif|3mf|dbf)$', 'credit-not-defaulted'),
+    (r'DIFFERENT out/.*\.geojson$', 'geojson-rfc7946'),
+    (r'DIFFERENT out/.*\.(?:obj|ply|stp|step|igs|fbx|dxf|tif|3mf|dbf)$', 'credit-not-defaulted'),
 ]
 E2E_BY_SCOPE = [
     (r'manual-en', 'stdout', 'modules-text+neutral-wording+ux-text'),
     (r'options', 'stdout', 'modules-text+credit-not-defaulted'),
     (r'audit-tutorial|build-.*|sensitivity', 'stdout', 'neutral-wording'),
     (r'golden-audit|export-all-formats', 'stdout', 'credit-not-defaulted'),
+    (r'height|datumnotes', 'stdout', 'neutral-wording'),
     (r'crs-transform', 'stderr', 'datum-shifts'),
 ]
 GEO = [(r'.*', 'datum-shifts')]
@@ -89,13 +104,24 @@ def category(kind, scope, item, orig, new):
     if kind == 'geo-sweep':
         return 'datum-shifts'
     if kind == 'e2e':
-        for sc, it, cat in E2E_BY_SCOPE:
+        cat = None
+        for sc, it, c in E2E_BY_SCOPE:
             if re.fullmatch(sc, scope) and item == it:
-                return cat
-        for rx, cat in E2E:
-            if re.search(rx, item):
-                return cat
-        return None
+                cat = c
+                break
+        if cat is None:
+            for rx, c in E2E:
+                if re.search(rx, item):
+                    cat = c
+                    break
+        if cat is None:
+            return None
+        # fix round G: the product version 1.0.0 -> 1.0.1 in job, hashes, reports and file headers; the HTML pages carry a lang attribute
+        if re.search(r'1\.0\.0', orig) and re.search(r'1\.0\.1', new) and orig.count('1.0.0') > new.count('1.0.0'):
+            cat += '+version-stamp'
+        if '<html>' in orig and '<html lang=' in new:
+            cat += '+localisation'
+        return cat
     m = re.match(r'(DIFF|MISSING METHOD|MISSING TYPE|HANG-MISMATCH) (?:(\S+?)::)?(\S+)', item)
     kindword = m.group(1)
     full = m.group(2) or m.group(3)
@@ -113,7 +139,9 @@ def category(kind, scope, item, orig, new):
                 rem, add = sides(orig, new)
                 mod = bool(JOB_MARK.search(' '.join(add)))
                 # counts of members and hashes of the job JSON move with the new groups: allowed only when the groups are there
-                bad = [r for r in rem if r not in OLD_DEFAULTS and not IGN_CREDIT.search(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
+                ver = any('1.0.1' in a for a in add) and any(re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) for r in rem)
+                isver = lambda r: ver and re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) is not None and len(r) < 40
+                bad = [r for r in rem if r not in OLD_DEFAULTS and not IGN_CREDIT.search(r) and not isver(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
                 if bad:
                     sys.stderr.write('job-dump difference removes more than the old defaults: %s %s\n' % (item[:80], bad[:3]))
                     return None
@@ -122,6 +150,7 @@ def category(kind, scope, item, orig, new):
                 if any(r in ('"EPSG:2154"', '"EPSG:5720"') for r in rem): tags.append('crs-not-defaulted')
                 if any(IGN_CREDIT.search(r) for r in rem): tags.append('credit-not-defaulted')
                 if 'd:4024000000000000' in rem: tags.append('audit-policy')
+                if ver: tags.append('version-stamp')
                 if not tags:
                     sys.stderr.write('job-dump difference with no recognised cause: %s\n' % item[:80])
                     return None
