@@ -175,7 +175,7 @@ public static class RhinoAnnotations
 		double num6 = num3 - num2;
 		double num7 = Math.Max(num6, num5 - num4) * 0.02;
 		Point3d val3 = default(Point3d);
-		((Point3d)(ref val3))._002Ector(num2, num4 - num7 * 3.0, ((Point3d)(ref at)).Z);
+		val3 = new Point3d(num2, num4 - num7 * 3.0, at.Z);
 		StampInfo stamp = RhinoStamp.From(res, jobId ?? "");
 		string text = VerticalLabel(res);
 		if (o2.Legend)
@@ -197,7 +197,7 @@ public static class RhinoAnnotations
 			}
 			double num10 = num7 * 1.5;
 			Point3d val4 = default(Point3d);
-			((Point3d)(ref val4))._002Ector(num3 + num7 * 3.0, num4, ((Point3d)(ref at)).Z);
+			val4 = new Point3d(num3 + num7 * 3.0, num4, at.Z);
 			if (res.Job.ColorMode.Equals("Hypsometric", StringComparison.OrdinalIgnoreCase) || res.Job.ColorMode.Equals("HypsoHillshade", StringComparison.OrdinalIgnoreCase))
 			{
 				ColorRamp colorRamp = DerivedStage.RampFor(res.Job.Style, num8, num9);
@@ -220,33 +220,33 @@ public static class RhinoAnnotations
 		{
 			double num11 = NiceLength(num6 / num / 5.0);
 			double num12 = num11 * num;
-			double y = ((Point3d)(ref val3)).Y;
+			double y = val3.Y;
 			for (int m = 0; m < 4; m++)
 			{
-				Mesh val6 = Mesh.CreateFromPlane(new Plane(new Point3d(((Point3d)(ref val3)).X + (double)m * num12 / 4.0, y, ((Point3d)(ref at)).Z), Vector3d.ZAxis), new Interval(0.0, num12 / 4.0), new Interval(0.0, num7 * 0.6), 1, 1);
+				Mesh val6 = Mesh.CreateFromPlane(new Plane(new Point3d(val3.X + (double)m * num12 / 4.0, y, at.Z), Vector3d.ZAxis), new Interval(0.0, num12 / 4.0), new Interval(0.0, num7 * 0.6), 1, 1);
 				val6.VertexColors.CreateMonotoneMesh((m % 2 == 0) ? Color.Black : Color.White);
 				Add(RhinoStamp.AddMesh(doc2, val6, attrs, stamp, "annotation"));
 			}
 			Add(RhinoStamp.AddPolyline(doc2, (IEnumerable<Point3d>)(object)new Point3d[5]
 			{
-				new Point3d(((Point3d)(ref val3)).X, y, ((Point3d)(ref at)).Z),
-				new Point3d(((Point3d)(ref val3)).X + num12, y, ((Point3d)(ref at)).Z),
-				new Point3d(((Point3d)(ref val3)).X + num12, y + num7 * 0.6, ((Point3d)(ref at)).Z),
-				new Point3d(((Point3d)(ref val3)).X, y + num7 * 0.6, ((Point3d)(ref at)).Z),
-				new Point3d(((Point3d)(ref val3)).X, y, ((Point3d)(ref at)).Z)
+				new Point3d(val3.X, y, at.Z),
+				new Point3d(val3.X + num12, y, at.Z),
+				new Point3d(val3.X + num12, y + num7 * 0.6, at.Z),
+				new Point3d(val3.X, y + num7 * 0.6, at.Z),
+				new Point3d(val3.X, y, at.Z)
 			}, attrs, stamp, "annotation"));
-			Txt("0", new Point3d(((Point3d)(ref val3)).X, y + num7 * 0.8, ((Point3d)(ref at)).Z), num7, (TextJustification)65538);
-			Txt((num11 >= 1000.0) ? $"{num11 / 1000.0:0.###} km" : $"{num11:0.###} m", new Point3d(((Point3d)(ref val3)).X + num12, y + num7 * 0.8, ((Point3d)(ref at)).Z), num7, (TextJustification)65538);
+			Txt("0", new Point3d(val3.X, y + num7 * 0.8, at.Z), num7, (TextJustification)65538);
+			Txt((num11 >= 1000.0) ? $"{num11 / 1000.0:0.###} km" : $"{num11:0.###} m", new Point3d(val3.X + num12, y + num7 * 0.8, at.Z), num7, (TextJustification)65538);
 		}
 		if (o2.NorthArrow)
 		{
 			double ang2 = res.Transform.RotationDeg * Math.PI / 180.0;
 			double num13 = num7 * 3.0;
 			Point3d val7 = default(Point3d);
-			((Point3d)(ref val7))._002Ector(num2 + num6 * 0.5, ((Point3d)(ref val3)).Y + num7 * 3.5, ((Point3d)(ref at)).Z);
+			val7 = new Point3d(num2 + num6 * 0.5, val3.Y + num7 * 3.5, at.Z);
 			Vector3d val8 = Dir(ang2);
 			Vector3d val9 = default(Vector3d);
-			((Vector3d)(ref val9))._002Ector(((Vector3d)(ref val8)).Y, 0.0 - ((Vector3d)(ref val8)).X, 0.0);
+			val9 = new Vector3d(val8.Y, 0.0 - val8.X, 0.0);
 			Point3d val10 = val7 + val8 * num13;
 			Point3d val11 = val7 - val8 * num13 * 0.6;
 			Add(RhinoStamp.AddPolyline(doc2, (IEnumerable<Point3d>)(object)new Point3d[5]
@@ -264,7 +264,7 @@ public static class RhinoAnnotations
 		{
 			string text2 = ((o2.Title.Length > 0) ? o2.Title : (res.Job.Aoi?.Name ?? "Terrain"));
 			Point3d val12 = default(Point3d);
-			((Point3d)(ref val12))._002Ector(num2 + num6 * 0.6, ((Point3d)(ref val3)).Y, ((Point3d)(ref at)).Z);
+			val12 = new Point3d(num2 + num6 * 0.6, val3.Y, at.Z);
 			string[] obj = new string[5] { text2, null, null, null, null };
 			DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(16, 4);
 			string horizontal = res.Source.Info.Horizontal;
@@ -299,7 +299,7 @@ public static class RhinoAnnotations
 			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 			return new Vector3d(0.0 - Math.Sin(ang), Math.Cos(ang), 0.0);
 		}
-		string Txt(string t, Point3d p, double h, TextJustification j = 65537)
+		string Txt(string t, Point3d p, double h, TextJustification j = (TextJustification)65537)
 		{
 			//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0009: Unknown result type (might be due to invalid IL or missing references)

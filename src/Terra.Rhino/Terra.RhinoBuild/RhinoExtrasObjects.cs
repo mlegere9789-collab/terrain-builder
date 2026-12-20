@@ -249,7 +249,7 @@ public static class RhinoExtrasObjects
 			{
 				val3.KnotsV[l - 1] = controlSurface.KnotsV[l];
 			}
-			Brep val4 = ((Surface)val3).ToBrep();
+			Brep val4 = ((Rhino.Geometry.Surface)val3).ToBrep();
 			if (val4 != null)
 			{
 				Keep(AddBrep(doc, val4, Attr(doc, "Terrain::Control surface (APPROXIMATING)", Color.Orange, jobId, "control-surface", $"{value6} {"APPROXIMATING"} max deviation {controlSurface.MaxDeviation:0.###}")));

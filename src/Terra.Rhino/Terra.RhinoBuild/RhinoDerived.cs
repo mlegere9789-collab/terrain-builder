@@ -45,7 +45,7 @@ public static class RhinoDerived
 		return val;
 	}
 
-	private static Guid Text(RhinoDoc doc, string text, Point3d at, double angleDeg, double height, ObjectAttributes a, TextJustification j = 131074)
+	private static Guid Text(RhinoDoc doc, string text, Point3d at, double angleDeg, double height, ObjectAttributes a, TextJustification j = (TextJustification)131074)
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
@@ -54,7 +54,7 @@ public static class RhinoDerived
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		double num = angleDeg * Math.PI / 180.0;
 		Plane plane = default(Plane);
-		((Plane)(ref plane))._002Ector(at, new Vector3d(Math.Cos(num), Math.Sin(num), 0.0), new Vector3d(0.0 - Math.Sin(num), Math.Cos(num), 0.0));
+		plane = new Plane(at, new Vector3d(Math.Cos(num), Math.Sin(num), 0.0), new Vector3d(0.0 - Math.Sin(num), Math.Cos(num), 0.0));
 		return RhinoStamp.AddText(doc, text, plane, height, "Arial", j, a, Stamp0, "");
 	}
 
@@ -203,16 +203,16 @@ public static class RhinoDerived
 		{
 			return list;
 		}
-		double x2 = list2.Min((Point3d q) => ((Point3d)(ref q)).X);
-		double y2 = list2.Min((Point3d q) => ((Point3d)(ref q)).Y);
-		double y3 = list2.Max((Point3d q) => ((Point3d)(ref q)).Y);
-		double num = list2.Min((Point3d q) => ((Point3d)(ref q)).Z);
-		double z2 = list2.Max((Point3d q) => ((Point3d)(ref q)).Z);
+		double x2 = list2.Min((Point3d q) => q.X);
+		double y2 = list2.Min((Point3d q) => q.Y);
+		double y3 = list2.Max((Point3d q) => q.Y);
+		double num = list2.Min((Point3d q) => q.Z);
+		double z2 = list2.Max((Point3d q) => q.Z);
 		int num2 = 0;
 		foreach (SectionProduct section in derived.Sections)
 		{
 			ObjectAttributes a = Attr(doc, "Terrain::Sections", Color.DarkRed, jobId, "section-job", "Terrain section " + section.Name);
-			foreach (Polyline line in section.Result.Lines)
+			foreach (Terra.Style.Polyline line in section.Result.Lines)
 			{
 				List<Point3d> list3 = line.Points.Select(((double x, double y, double z) q) => P(q.x, q.y, q.z)).ToList();
 				if (list3.Count > 1)
@@ -236,7 +236,7 @@ public static class RhinoDerived
 					double num7 = y2 - 0.1 * (y3 - y2);
 					double num8 = z2;
 					Point3d val = P(q.X, q.Y, q.Z);
-					return new Point3d(num6, num7 - (num8 - ((Point3d)(ref val)).Z) - drop, 0.0);
+					return new Point3d(num6, num7 - (num8 - val.Z) - drop, 0.0);
 				}).ToList();
 				if (list4.Count > 1)
 				{
@@ -300,7 +300,7 @@ public static class RhinoDerived
 					list.Add(guid);
 				}
 			}
-			((Point3d)(ref val))._002Ector(list2.Average((Point3d q) => ((Point3d)(ref q)).X), list2.Average((Point3d q) => ((Point3d)(ref q)).Y), list2.Max((Point3d q) => ((Point3d)(ref q)).Z));
+			val = new Point3d(list2.Average((Point3d q) => q.X), list2.Average((Point3d q) => q.Y), list2.Max((Point3d q) => q.Z));
 			list.Add(Text(doc, footprint.Report.ToText(), val + new Vector3d(0.0, 0.0, 2.0 * num), xf.RotationDeg, 1.2 * num, a, (TextJustification)65538));
 		}
 		list.RemoveAll((Guid i) => i == Guid.Empty);

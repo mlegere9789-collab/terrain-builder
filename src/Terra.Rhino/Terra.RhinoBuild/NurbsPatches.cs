@@ -76,10 +76,10 @@ public static class NurbsPatches
 				{
 					check?.Invoke($"patch {list.Count + 1}: node residuals");
 				}
-				((Surface)val).ClosestPoint(item2, ref num14, ref num15);
+				((Rhino.Geometry.Surface)val).ClosestPoint(item2, out num14, out num15);
 				double val2 = num;
-				val3 = ((Surface)val).PointAt(num14, num15);
-				num = Math.Max(val2, ((Point3d)(ref val3)).DistanceTo(item2));
+				val3 = ((Rhino.Geometry.Surface)val).PointAt(num14, num15);
+				num = Math.Max(val2, val3.DistanceTo(item2));
 			}
 			if (num > Math.Max(joinTolerance, 1E-06) * 10.0)
 			{
@@ -95,15 +95,15 @@ public static class NurbsPatches
 					if (triangleIndex.TrySample(x, y, out var z))
 					{
 						var (num16, num17, num18) = xf.Apply(x, y, z);
-						((Point3d)(ref val4))._002Ector(num16, num17, num18);
-						((Surface)val).ClosestPoint(val4, ref num19, ref num20);
+						val4 = new Point3d(num16, num17, num18);
+						((Rhino.Geometry.Surface)val).ClosestPoint(val4, out num19, out num20);
 						double val5 = num2;
-						val3 = ((Surface)val).PointAt(num19, num20);
-						num2 = Math.Max(val5, ((Point3d)(ref val3)).DistanceTo(val4));
+						val3 = ((Rhino.Geometry.Surface)val).PointAt(num19, num20);
+						num2 = Math.Max(val5, val3.DistanceTo(val4));
 					}
 				}
 			}
-			Brep val6 = ((Surface)val).ToBrep();
+			Brep val6 = ((Rhino.Geometry.Surface)val).ToBrep();
 			if (val6 != null)
 			{
 				list.Add(val6);

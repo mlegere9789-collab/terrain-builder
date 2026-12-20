@@ -23,24 +23,24 @@ public static class RhinoExportVerify
 		for (int i = 0; i < count; i++)
 		{
 			Point3d val = m.Vertices.Point3dAt(i);
-			array[3 * i] = ((Point3d)(ref val)).X;
-			array[3 * i + 1] = ((Point3d)(ref val)).Y;
-			array[3 * i + 2] = ((Point3d)(ref val)).Z;
+			array[3 * i] = val.X;
+			array[3 * i + 1] = val.Y;
+			array[3 * i + 2] = val.Z;
 		}
 		List<int> list = new List<int>(m.Faces.Count * 3);
 		bool item = false;
 		foreach (MeshFace face in m.Faces)
 		{
 			MeshFace current = face;
-			list.Add(((MeshFace)(ref current)).A);
-			list.Add(((MeshFace)(ref current)).B);
-			list.Add(((MeshFace)(ref current)).C);
-			if (((MeshFace)(ref current)).IsQuad)
+			list.Add(current.A);
+			list.Add(current.B);
+			list.Add(current.C);
+			if (current.IsQuad)
 			{
 				item = true;
-				list.Add(((MeshFace)(ref current)).A);
-				list.Add(((MeshFace)(ref current)).C);
-				list.Add(((MeshFace)(ref current)).D);
+				list.Add(current.A);
+				list.Add(current.C);
+				list.Add(current.D);
 			}
 		}
 		bool item2 = true;
@@ -62,10 +62,10 @@ public static class RhinoExportVerify
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		Point3d val = ((BoundingBox)(ref a)).Min;
-		double val2 = ((Point3d)(ref val)).DistanceTo(((BoundingBox)(ref b)).Min);
-		val = ((BoundingBox)(ref a)).Max;
-		return Math.Max(val2, ((Point3d)(ref val)).DistanceTo(((BoundingBox)(ref b)).Max));
+		Point3d val = a.Min;
+		double val2 = val.DistanceTo(b.Min);
+		val = a.Max;
+		return Math.Max(val2, val.DistanceTo(b.Max));
 	}
 
 	public static List<ExportResult> Compare(IReadOnlyList<RhinoExportObject> originals, IReadOnlyList<GeometryBase> imported, IElevationSource src, IReadOnlyList<Aoi> aois, ModelTransform xf, string format, string path, string units, out string detail, Action<string, int, int>? step = null)
@@ -161,8 +161,8 @@ public static class RhinoExportVerify
 					double num9 = ((obj4 != null) ? obj4.Area : double.NaN);
 					double num10 = ((num6 != 0.0 && Compat.IsFinite(num6)) ? (Math.Abs(num7 - num6) / Math.Abs(num6)) : Math.Abs(num7 - num6));
 					double num11 = ((num8 != 0.0 && Compat.IsFinite(num8)) ? (Math.Abs(num9 - num8) / Math.Abs(num8)) : Math.Abs(num9 - num8));
-					Vector3d diagonal = ((BoundingBox)(ref boundingBox)).Diagonal;
-					double num12 = Math.Max(1E-09, ((Vector3d)(ref diagonal)).Length);
+					Vector3d diagonal = boundingBox.Diagonal;
+					double num12 = Math.Max(1E-09, diagonal.Length);
 					double num13 = 1E-06 * num12;
 					bool flag2 = val3.Faces.Count == val4.Faces.Count;
 					bool flag3 = num4 <= num13 && num10 <= 1E-06 && num11 <= 1E-06 && flag2 && ((CommonObject)val4).IsValid;
@@ -227,7 +227,7 @@ public static class RhinoExportVerify
 		BoundingBox empty = BoundingBox.Empty;
 		for (int i = 0; i + 2 < v.Length; i += 3)
 		{
-			((BoundingBox)(ref empty)).Union(new Point3d(v[i], v[i + 1], v[i + 2]));
+			empty.Union(new Point3d(v[i], v[i + 1], v[i + 2]));
 		}
 		return empty;
 	}

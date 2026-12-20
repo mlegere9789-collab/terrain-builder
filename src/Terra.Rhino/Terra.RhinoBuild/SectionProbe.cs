@@ -22,7 +22,7 @@ public static class SectionProbe
 		for (int i = 0; i < val.Faces.Count; i++)
 		{
 			Vector3f val2 = val.FaceNormals[i];
-			if ((double)((Vector3f)(ref val2)).Z <= 1E-09)
+			if ((double)val2.Z <= 1E-09)
 			{
 				list.Add(i);
 			}
@@ -59,15 +59,15 @@ public static class SectionProbe
 		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
 		List<(double, double)> list = new List<(double, double)>();
 		Vector3d val = default(Vector3d);
-		((Vector3d)(ref val))._002Ector(((Point3d)(ref b)).X - ((Point3d)(ref a)).X, ((Point3d)(ref b)).Y - ((Point3d)(ref a)).Y, 0.0);
-		double length = ((Vector3d)(ref val)).Length;
+		val = new Vector3d(b.X - a.X, b.Y - a.Y, 0.0);
+		double length = val.Length;
 		if (length < 1E-12)
 		{
 			return list;
 		}
-		((Vector3d)(ref val)).Unitize();
+		val.Unitize();
 		Plane val2 = default(Plane);
-		((Plane)(ref val2))._002Ector(new Point3d(((Point3d)(ref a)).X, ((Point3d)(ref a)).Y, 0.0), val, Vector3d.ZAxis);
+		val2 = new Plane(new Point3d(a.X, a.Y, 0.0), val, Vector3d.ZAxis);
 		Polyline[] array = Intersection.MeshPlane(mesh, val2);
 		if (array == null)
 		{
@@ -79,22 +79,22 @@ public static class SectionProbe
 			for (int j = 0; j < ((RhinoList<Point3d>)(object)val3).Count; j++)
 			{
 				Point3d val4 = ((RhinoList<Point3d>)(object)val3)[j];
-				double num = (((Point3d)(ref val4)).X - ((Point3d)(ref a)).X) * ((Vector3d)(ref val)).X;
+				double num = (val4.X - a.X) * val.X;
 				val4 = ((RhinoList<Point3d>)(object)val3)[j];
-				double num2 = num + (((Point3d)(ref val4)).Y - ((Point3d)(ref a)).Y) * ((Vector3d)(ref val)).Y;
+				double num2 = num + (val4.Y - a.Y) * val.Y;
 				if (num2 >= 0.0 && num2 <= length)
 				{
 					val4 = ((RhinoList<Point3d>)(object)val3)[j];
-					list.Add((num2, ((Point3d)(ref val4)).Z));
+					list.Add((num2, val4.Z));
 				}
 				if (j + 1 >= ((RhinoList<Point3d>)(object)val3).Count)
 				{
 					continue;
 				}
 				val4 = ((RhinoList<Point3d>)(object)val3)[j + 1];
-				double num3 = (((Point3d)(ref val4)).X - ((Point3d)(ref a)).X) * ((Vector3d)(ref val)).X;
+				double num3 = (val4.X - a.X) * val.X;
 				val4 = ((RhinoList<Point3d>)(object)val3)[j + 1];
-				double num4 = num3 + (((Point3d)(ref val4)).Y - ((Point3d)(ref a)).Y) * ((Vector3d)(ref val)).Y;
+				double num4 = num3 + (val4.Y - a.Y) * val.Y;
 				double[] array3 = new double[2] { 0.0, length };
 				foreach (double num5 in array3)
 				{
@@ -102,11 +102,11 @@ public static class SectionProbe
 					{
 						double num6 = (num5 - num2) / (num4 - num2);
 						val4 = ((RhinoList<Point3d>)(object)val3)[j];
-						double z = ((Point3d)(ref val4)).Z;
+						double z = val4.Z;
 						val4 = ((RhinoList<Point3d>)(object)val3)[j + 1];
-						double z2 = ((Point3d)(ref val4)).Z;
+						double z2 = val4.Z;
 						val4 = ((RhinoList<Point3d>)(object)val3)[j];
-						list.Add((num5, z + num6 * (z2 - ((Point3d)(ref val4)).Z)));
+						list.Add((num5, z + num6 * (z2 - val4.Z)));
 					}
 				}
 			}
@@ -199,9 +199,9 @@ public static class SectionProbe
 			display.Draw2dText($"{zmin:0.0}", Color.Black, new Point2d((double)(x0 + 2), (double)(y0 - 14)), false, 12);
 			display.Draw2dText(text, Color.Black, new Point2d((double)x0, (double)(y0 - h - 16)), false, 12);
 		}
-		Point P(double d, double z)
+		System.Drawing.Point P(double d, double z)
 		{
-			return new Point((int)((double)x0 + d / Math.Max(1E-09, dmax) * (double)w), (int)((double)y0 - (z - zmin) / (zmax - zmin) * (double)h));
+			return new System.Drawing.Point((int)((double)x0 + d / Math.Max(1E-09, dmax) * (double)w), (int)((double)y0 - (z - zmin) / (zmax - zmin) * (double)h));
 		}
 	}
 }

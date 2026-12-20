@@ -11,6 +11,7 @@
 
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />

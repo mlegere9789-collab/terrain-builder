@@ -395,16 +395,16 @@ public static class RhinoBuilders
 					if (flag2 && solidMeasures != null && val5 != null)
 					{
 						BoundingBox boundingBox = ((GeometryBase)val4).GetBoundingBox(true);
-						Vector3d diagonal = ((BoundingBox)(ref boundingBox)).Diagonal;
-						double num6 = Math.Max(1E-09, ((Vector3d)(ref diagonal)).Length);
+						Vector3d diagonal = boundingBox.Diagonal;
+						double num6 = Math.Max(1E-09, diagonal.Length);
 						Point3d centroid = val5.Centroid;
-						if (Math.Abs(((Point3d)(ref centroid)).X - solidMeasures.Cx) <= 1E-06 * num6)
+						if (Math.Abs(centroid.X - solidMeasures.Cx) <= 1E-06 * num6)
 						{
 							centroid = val5.Centroid;
-							if (Math.Abs(((Point3d)(ref centroid)).Y - solidMeasures.Cy) <= 1E-06 * num6)
+							if (Math.Abs(centroid.Y - solidMeasures.Cy) <= 1E-06 * num6)
 							{
 								centroid = val5.Centroid;
-								num7 = ((Math.Abs(((Point3d)(ref centroid)).Z - solidMeasures.Cz) <= 1E-06 * num6) ? 1 : 0);
+								num7 = ((Math.Abs(centroid.Z - solidMeasures.Cz) <= 1E-06 * num6) ? 1 : 0);
 								goto IL_0492;
 							}
 						}
@@ -639,7 +639,7 @@ public static class RhinoBuilders
 		return new BuildOutput(list, flag, string.Join("\n", list2));
 	}
 
-	public static List<Guid> AddContours(RhinoDoc doc, IEnumerable<Polyline> contours, ModelTransform xf, string jobId, StampInfo stamp)
+	public static List<Guid> AddContours(RhinoDoc doc, IEnumerable<Terra.Style.Polyline> contours, ModelTransform xf, string jobId, StampInfo stamp)
 	{
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
@@ -651,7 +651,7 @@ public static class RhinoBuilders
 		//IL_0176: Expected O, but got Unknown
 		ModelTransform xf2 = xf;
 		List<Guid> list = new List<Guid>();
-		foreach (Polyline contour in contours)
+		foreach (Terra.Style.Polyline contour in contours)
 		{
 			List<Point3d> list2 = ((IEnumerable<(double, double, double)>)contour.Points).Select((Func<(double, double, double), Point3d>)delegate((double x, double y, double z) p)
 			{
@@ -769,18 +769,18 @@ public static class RhinoBuilders
 			null,
 			null
 		};
-		Point3d val = ((BoundingBox)(ref boundingBox)).Min;
-		obj2[3] = ((Point3d)(ref val)).X.ToString("0.#####", invariantCulture);
-		val = ((BoundingBox)(ref boundingBox)).Min;
-		obj2[4] = ((Point3d)(ref val)).Y.ToString("0.#####", invariantCulture);
-		val = ((BoundingBox)(ref boundingBox)).Min;
-		obj2[5] = ((Point3d)(ref val)).Z.ToString("0.#####", invariantCulture);
-		val = ((BoundingBox)(ref boundingBox)).Max;
-		obj2[6] = ((Point3d)(ref val)).X.ToString("0.#####", invariantCulture);
-		val = ((BoundingBox)(ref boundingBox)).Max;
-		obj2[7] = ((Point3d)(ref val)).Y.ToString("0.#####", invariantCulture);
-		val = ((BoundingBox)(ref boundingBox)).Max;
-		obj2[8] = ((Point3d)(ref val)).Z.ToString("0.#####", invariantCulture);
+		Point3d val = boundingBox.Min;
+		obj2[3] = val.X.ToString("0.#####", invariantCulture);
+		val = boundingBox.Min;
+		obj2[4] = val.Y.ToString("0.#####", invariantCulture);
+		val = boundingBox.Min;
+		obj2[5] = val.Z.ToString("0.#####", invariantCulture);
+		val = boundingBox.Max;
+		obj2[6] = val.X.ToString("0.#####", invariantCulture);
+		val = boundingBox.Max;
+		obj2[7] = val.Y.ToString("0.#####", invariantCulture);
+		val = boundingBox.Max;
+		obj2[8] = val.Z.ToString("0.#####", invariantCulture);
 		obj2[9] = num.ToString("0.###", invariantCulture);
 		return string.Join("|", obj2);
 	}
@@ -832,9 +832,9 @@ public static class RhinoBuilders
 				for (int i = 0; i < val2.Vertices.Count; i++)
 				{
 					Point3d val3 = val2.Vertices.Point3dAt(i);
-					array[3 * i] = ((Point3d)(ref val3)).X;
-					array[3 * i + 1] = ((Point3d)(ref val3)).Y;
-					array[3 * i + 2] = ((Point3d)(ref val3)).Z;
+					array[3 * i] = val3.X;
+					array[3 * i + 1] = val3.Y;
+					array[3 * i + 2] = val3.Z;
 				}
 				if (flag)
 				{
@@ -847,14 +847,14 @@ public static class RhinoBuilders
 				foreach (MeshFace face in val2.Faces)
 				{
 					MeshFace current = face;
-					list.Add(((MeshFace)(ref current)).A);
-					list.Add(((MeshFace)(ref current)).B);
-					list.Add(((MeshFace)(ref current)).C);
-					if (((MeshFace)(ref current)).IsQuad)
+					list.Add(current.A);
+					list.Add(current.B);
+					list.Add(current.C);
+					if (current.IsQuad)
 					{
-						list.Add(((MeshFace)(ref current)).A);
-						list.Add(((MeshFace)(ref current)).C);
-						list.Add(((MeshFace)(ref current)).D);
+						list.Add(current.A);
+						list.Add(current.C);
+						list.Add(current.D);
 					}
 				}
 				return Hashing.GeometryHash(array, list.ToArray()) != userString;

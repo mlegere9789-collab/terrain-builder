@@ -15,7 +15,7 @@ public abstract class TerrainHistoryCommand : Command
 		string arg = default(string);
 		string arg2 = default(string);
 		string arg3 = default(string);
-		if (!replay.TryGetString(1, ref arg) || !replay.TryGetString(2, ref arg2) || !replay.TryGetString(4, ref arg3))
+		if (!replay.TryGetString(1, out arg) || !replay.TryGetString(2, out arg2) || !replay.TryGetString(4, out arg3))
 		{
 			return false;
 		}

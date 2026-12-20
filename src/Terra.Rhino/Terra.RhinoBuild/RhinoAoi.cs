@@ -32,13 +32,13 @@ public static class RhinoAoi
 			return false;
 		}
 		Plane val = default(Plane);
-		if (!crv.TryGetPlane(ref val, Math.Max(tolerance, 1E-06)))
+		if (!crv.TryGetPlane(out val, Math.Max(tolerance, 1E-06)))
 		{
 			error = "The curve is not planar. Pick a planar closed curve (it is used as seen from above).";
 			return false;
 		}
-		Vector3d zAxis = ((Plane)(ref val)).ZAxis;
-		if (Math.Abs(((Vector3d)(ref zAxis)).Z) < 0.5)
+		Vector3d zAxis = val.ZAxis;
+		if (Math.Abs(zAxis.Z) < 0.5)
 		{
 			error = "The curve stands on its side (its plane is nearly vertical). Pick a curve that lies roughly flat, as seen from above.";
 			return false;
@@ -46,28 +46,28 @@ public static class RhinoAoi
 		try
 		{
 			Circle val2 = default(Circle);
-			if (crv.TryGetCircle(ref val2, Math.Max(tolerance, 1E-06)))
+			if (crv.TryGetCircle(out val2, Math.Max(tolerance, 1E-06)))
 			{
-				Plane plane = ((Circle)(ref val2)).Plane;
-				zAxis = ((Plane)(ref plane)).ZAxis;
-				if (Math.Abs(Math.Abs(((Vector3d)(ref zAxis)).Z) - 1.0) < 1E-06)
+				Plane plane = val2.Plane;
+				zAxis = plane.ZAxis;
+				if (Math.Abs(Math.Abs(zAxis.Z) - 1.0) < 1E-06)
 				{
-					Point3d center = ((Circle)(ref val2)).Center;
-					double x = ((Point3d)(ref center)).X;
-					center = ((Circle)(ref val2)).Center;
-					(double X, double Y, double Z) tuple = xf.Invert(x, ((Point3d)(ref center)).Y, 0.0);
+					Point3d center = val2.Center;
+					double x = center.X;
+					center = val2.Center;
+					(double X, double Y, double Z) tuple = xf.Invert(x, center.Y, 0.0);
 					double item = tuple.X;
 					double item2 = tuple.Y;
 					double num = ((xf.Scale == 0.0) ? 1.0 : xf.Scale);
-					aoi = Aoi.Circle(item, item2, ((Circle)(ref val2)).Radius / num, "Rhino circle");
+					aoi = Aoi.Circle(item, item2, val2.Radius / num, "Rhino circle");
 					return true;
 				}
 			}
 			Polyline val3 = default(Polyline);
-			if (!crv.TryGetPolyline(ref val3))
+			if (!crv.TryGetPolyline(out val3))
 			{
 				PolylineCurve val4 = crv.ToPolyline(0, 0, RhinoMath.ToRadians(2.0), 0.0, 0.0, Math.Max(tolerance, 1E-06) * 0.25, 0.0, 0.0, true);
-				if (val4 == null || !((Curve)val4).TryGetPolyline(ref val3))
+				if (val4 == null || !((Curve)val4).TryGetPolyline(out val3))
 				{
 					error = "The curve could not be turned into a polygon.";
 					return false;
@@ -77,7 +77,7 @@ public static class RhinoAoi
 			foreach (Point3d item5 in (RhinoList<Point3d>)(object)val3)
 			{
 				Point3d current = item5;
-				var (item3, item4, _) = xf.Invert(((Point3d)(ref current)).X, ((Point3d)(ref current)).Y, 0.0);
+				var (item3, item4, _) = xf.Invert(current.X, current.Y, 0.0);
 				list.Add(item3);
 				list.Add(item4);
 			}
@@ -134,7 +134,7 @@ public static class RhinoAoi
 			Brep val2 = (Brep)(object)((geometry is Brep) ? geometry : null);
 			if (val2 == null)
 			{
-				Surface val3 = (Surface)(object)((geometry is Surface) ? geometry : null);
+				Rhino.Geometry.Surface val3 = (Rhino.Geometry.Surface)(object)((geometry is Rhino.Geometry.Surface) ? geometry : null);
 				if (val3 != null)
 				{
 					return TryFromBrep(val3.ToBrep(), xf, tolerance, out aoi, out error);
