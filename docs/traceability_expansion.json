@@ -4708,7 +4708,7 @@
   {
    "id": "FFIXA-14",
    "module": "FIX-A",
-   "feature": "m9 terra serve --allowed-root covers every path inside the job and follows links",
+   "feature": "m9 terra serve --root covers every path inside the job and follows links",
    "tests": [
     "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheServerRootCoversEveryPathInsideTheJobAndFollowsLinks"
    ]

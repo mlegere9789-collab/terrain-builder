@@ -140,8 +140,10 @@ public sealed class TerraServer : IDisposable
 		Host = host;
 		TokenGenerated = string.IsNullOrEmpty(token);
 		_token = (TokenGenerated ? NewToken() : token);
-		_workRoot = workRoot ?? Path.Combine(Path.GetTempPath(), "terra-serve");
 		_allowedRoot = ((allowedRoot == null) ? null : Path.GetFullPath(allowedRoot));
+		// with --root the folder the server chooses itself for a build without outDir is a sub-folder of the root (a path the caller never gave must not be refused, and nothing is written outside the root);
+		// a --work folder is the operator's own choice and is used as given
+		_workRoot = workRoot ?? ((_allowedRoot != null) ? Path.Combine(_allowedRoot, ".terra-serve") : Path.Combine(Path.GetTempPath(), "terra-serve"));
 		if (port == 0)
 		{
 			TcpListener tcpListener = new TcpListener((host == "localhost") ? IPAddress.Loopback : IPAddress.Parse((host == "*") ? "0.0.0.0" : host), 0);
@@ -422,7 +424,11 @@ public sealed class TerraServer : IDisposable
 						Send(c, 400, Err("PATH", "The output folder is not a valid path: " + ex8.Message));
 						return;
 					}
-					CheckPath(text5);
+					// only a folder the caller gave is checked: the server's own work folder is the operator's (and /verify writes nothing)
+					if (text4.Length > 0)
+					{
+						CheckPath(text5);
+					}
 					List<string> exports = ExportsOf(jsonObject);
 					string expectedHash = TextMember(jsonObject, "expectedHash");
 					if (text == "/verify")
