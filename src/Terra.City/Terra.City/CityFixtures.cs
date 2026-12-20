@@ -303,7 +303,7 @@ public static class CityFixtures
 				for (int k = 0; k < 7; k++)
 				{
 					double ax = angle * Math.PI / 180.0;
-					double along = 20.0 + k * 6.2;
+					double along = 20.0 + k * 7.9;
 					double across = 30.0 + row * 45.0;
 					Pt c = Rot(new Pt(along, across), angle, new Pt(75.0, 65.0));
 					double bz = g(c.X, c.Y);

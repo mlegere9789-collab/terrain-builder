@@ -513,7 +513,7 @@ public static class Morph
 	}
 
 	/// <summary>Connected components where two neighbouring cells connect only if <paramref name="link"/> allows it.</summary>
-	public static int[] Label(bool[] m, int nx, int ny, out int n, Func<int, int, bool> link)
+	public static int[] Label(bool[] m, int nx, int ny, out int n, Func<int, int, bool> link, bool eight = true)
 	{
 		int[] lab = new int[m.Length];
 		n = 0;
@@ -536,7 +536,7 @@ public static class Morph
 				{
 					for (int dc = -1; dc <= 1; dc++)
 					{
-						if (dr == 0 && dc == 0)
+						if (dr == 0 && dc == 0 || !eight && dr != 0 && dc != 0)
 						{
 							continue;
 						}
@@ -567,7 +567,7 @@ public static class Morph
 		{
 			inv[i] = !m[i];
 		}
-		int[] lab = LabelFour(inv, nx, ny, out int n);
+		int[] lab = Label(inv, nx, ny, out int n);
 		int[] size = new int[n + 1];
 		bool[] border = new bool[n + 1];
 		for (int i = 0; i < m.Length; i++)
