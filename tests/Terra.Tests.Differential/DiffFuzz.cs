@@ -75,7 +75,7 @@ public class DiffFuzz
         var cwd = Path.Combine(Path.GetTempPath(), "terra-fuzz-" + asm + "-" + Environment.ProcessId);
         Directory.CreateDirectory(cwd);
         var old = Directory.GetCurrentDirectory(); Directory.SetCurrentDirectory(cwd);
-        var diffs = new List<string>(); int calls = 0, compared = 0, ok = 0, skipped = 0, hung = 0, nondet = 0;
+        var diffs = new List<Prob>(); int calls = 0, compared = 0, ok = 0, skipped = 0, hung = 0, nondet = 0;
         try
         {
             var to = Sides.Orig.Load(asm); var tn = Sides.New.Load(asm);
@@ -84,16 +84,16 @@ public class DiffFuzz
             {
                 if (!(t.FullName ?? "").StartsWith("Terra", StringComparison.Ordinal) || typeof(Delegate).IsAssignableFrom(t) || t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
                 if (t.FullName.Contains("<>") || t.FullName.Contains("DisplayClass")) continue;
-                if (!newTypes.ContainsKey(t.FullName)) { diffs.Add($"MISSING TYPE in rebuilt: {t.FullName}"); continue; }
+                if (!newTypes.ContainsKey(t.FullName)) { diffs.Add(new Prob("fuzz", asm, $"MISSING TYPE {t.FullName}", "-", "", t.FullName)); continue; }
                 foreach (var m in Caller.Methods(t).OrderBy(Caller.Key, StringComparer.Ordinal))
                 {
                     if (m.IsGenericMethodDefinition || m.IsAbstract) continue;
                     if (m.GetCustomAttribute<CompilerGeneratedAttribute>() != null && !m.Name.StartsWith("get_") && !m.Name.StartsWith("set_")) continue;
-                    if (m.Name.Contains("<") ) continue;
+                    if (m.Name.Contains("<") || m.Name == "GetHashCode") continue;
                     if (Hazard.Any(h => m.Name.Contains(h, StringComparison.OrdinalIgnoreCase) || t.Name.Contains(h, StringComparison.OrdinalIgnoreCase))) continue;
                     if (m.GetParameters().Any(p => p.ParameterType.IsByRefLike || p.ParameterType.IsPointer || typeof(Delegate).IsAssignableFrom(p.ParameterType))) { skipped++; continue; }
                     var key = Caller.Key(m);
-                    if (Caller.Find(newTypes[t.FullName], key) == null) { diffs.Add($"MISSING METHOD in rebuilt: {t.FullName}::{key}"); continue; }
+                    if (Caller.Find(newTypes[t.FullName], key) == null) { diffs.Add(new Prob("fuzz", asm, $"MISSING METHOD {t.FullName}::{key}", "-", "", t.FullName)); continue; }
                     try { File.WriteAllText(Path.Combine(Repo.Root, "tests", "out", "current-" + asm + ".txt"), t.FullName + "::" + key); } catch { }
                     for (int seed = 1; seed <= seeds; seed++)
                     {
@@ -106,25 +106,28 @@ public class DiffFuzz
                             a = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13, 90000);
                             b = Caller.Invoke(Sides.New, asm, t.FullName, key, seed * 7919 + 13, 90000);
                         }
-                        if (a.Hung || b.Hung) { hung++; if (a.Hung != b.Hung) diffs.Add($"HANG-MISMATCH {t.FullName}::{key} seed {seed}: orig hung={a.Hung} new hung={b.Hung}"); break; }
+                        if (a.Hung || b.Hung) { hung++; if (a.Hung != b.Hung) diffs.Add(new Prob("fuzz", asm, $"HANG-MISMATCH {t.FullName}::{key}", $"{a.Hung}/{b.Hung}", $"seed {seed}: orig hung={a.Hung} new hung={b.Hung}", t.FullName)); break; }
                         compared++;
-                        if (a.Text == b.Text) { ok++; continue; }
+                        if (Scrub(a.Text) == Scrub(b.Text)) { ok++; continue; }
                         // nondeterminism check
                         var a2 = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13);
                         if (a2.Text != a.Text) { nondet++; break; }
-                        diffs.Add($"DIFF {t.FullName}::{key} seed {seed}\n   orig: {Trunc(a.Text)}\n   new : {Trunc(b.Text)}");
+                        diffs.Add(new Prob("fuzz", asm, $"DIFF {t.FullName}::{key}", Prob.Fingerprint(Scrub(a.Text), Scrub(b.Text)), $"seed {seed}\n   orig: {Trunc(a.Text)}\n   new : {Trunc(b.Text)}", t.FullName + a.Text + b.Text));
                         break;
                     }
                 }
             }
         }
         finally { Directory.SetCurrentDirectory(old); try { Directory.Delete(cwd, true); } catch { } }
-        var summary = $"{asm}: calls {calls}, compared {compared}, identical {ok}, nondeterministic(skipped) {nondet}, hung {hung}, unsupported-skipped {skipped}, DIFFERENCES {diffs.Count}";
+        var rawCount = diffs.Count; diffs = IntentionalDiffs.Filter(diffs);
+        var summary = $"{asm}: allow-listed {rawCount - diffs.Count},  calls {calls}, compared {compared}, identical {ok}, nondeterministic(skipped) {nondet}, hung {hung}, unsupported-skipped {skipped}, DIFFERENCES {diffs.Count}";
         _o.WriteLine(summary);
         var outDir = Path.Combine(Repo.Root, "tests", "out"); Directory.CreateDirectory(outDir);
-        File.WriteAllText(Path.Combine(outDir, "fuzz-" + asm + ".txt"), summary + "\n" + string.Join("\n", diffs));
-        Assert.True(diffs.Count == 0, summary + "\n" + string.Join("\n", diffs.Take(30)));
+        File.WriteAllText(Path.Combine(outDir, "fuzz-" + asm + ".txt"), summary + "\n" + string.Join("\n", diffs.Select(p => p.ToString())));
+        Assert.True(diffs.Count == 0, summary + "\n" + string.Join("\n", diffs.Take(30).Select(p => p.ToString())));
     }
 
+    // paths of the two load roots and process-randomised hash codes must not count as differences
+    static string Scrub(string s) => System.Text.RegularExpressions.Regex.Replace(s.Replace(Repo.OrigDir, "<D>").Replace(Repo.NewDir, "<D>"), @"/[^ ]*kernel32\.dll\.so[^\n]*", "<kernel32>");
     static string Trunc(string s) => s.Length > 600 ? s.Substring(0, 600) + "…" : s;
 }
