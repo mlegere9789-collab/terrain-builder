@@ -1,0 +1,755 @@
+# Shrubs of temperate and cool climates, part A. AUTHORED knowledge; classes and ranges only.
+@Rosa|Rosaceae|shrub|4|4-9|OC+CC+ST+MD|EUR|M|F|M|3|2|sp,su|pink|deciduous,thorny,fragrant,ornamental,hip|-|H
+canina|Dog rose|Rosier des chiens|n=EUR,MED,WAS;z=3-9;t=+hedge,wildlife;p=3;a=3;i=NZL,AUS,AFS
+rubiginosa|Sweet briar|Rosier rubigineux|n=EUR;z=4-9;t=+hedge,fragrant-leaf;i=AUS,NZL,AFS,NAM
+gallica|French rose|Rosier de France|n=EUR,WAS;h=3;z=4-9;t=+old-rose
+x damascena|Damask rose|Rosier de Damas|n=WAS;z=4-9;t=+old-rose;c=pink
+x alba|White rose of York|Rosier blanc|n=EUR;z=4-9;c=white;t=+old-rose
+x centifolia|Cabbage rose|Rosier à cent feuilles|n=EUR;z=4-9;t=+old-rose
+moschata|Musk rose|Rosier musqué|n=WAS,MED;z=6-9;t=+old-rose
+rugosa|Rugosa rose|Rosier rugueux|n=EAS;z=2-9;t=+hedge,coastal,salt-tolerant;i=EUR,NAM;p=3;a=3
+multiflora|Multiflora rose|Rosier multiflore|n=EAS;z=5-9;c=white;i=NAM,EUR
+wichuraiana|Memorial rose|Rosier de Wichura|n=EAS;h=2;z=5-9;t=+groundcover;c=white
+banksiae|Lady Banks' rose|Rosier de Banks|n=EAS;f=climber;h=5;z=7-10;k=ST+MD;c=yellow;t=+evergreen,thornless
+laevigata|Cherokee rose|Rosier de Chine|n=EAS;f=climber;h=4;z=7-10;k=ST;c=white;i=NAM;t=+evergreen
+bracteata|Macartney rose|Rosier de Macartney|n=EAS;h=4;z=7-10;k=ST;c=white;i=NAM,AUS
+chinensis|China rose|Rosier de Chine|n=EAS;z=7-10;k=ST+MD
+gigantea|Giant rose|Rosier géant|n=SAS;f=climber;h=5;z=8-10;c=white
+foetida|Austrian briar|Rosier jaune d'Autriche|n=WAS;z=4-9;c=yellow
+primula|Incense rose|Rosier primevère|n=WAS;z=4-8;c=yellow;t=+fragrant-leaf
+hugonis|Father Hugo's rose|Rosier du père Hugo|n=EAS;z=5-9;c=yellow
+xanthina|Manchu rose|Rosier xanthina|n=EAS;z=4-9;c=yellow
+glauca|Redleaf rose|Rosier à feuilles rouges|n=EUR;z=2-8;t=+grey-foliage;c=pink
+pimpinellifolia|Burnet rose|Rosier pimprenelle|n=EUR,WAS;h=3;z=3-9;t=+coastal;c=white
+spinosissima|Scotch rose|Rosier épineux|n=EUR;h=3;z=3-9;t=+coastal;c=white
+arvensis|Field rose|Rosier des champs|n=EUR;h=3;z=5-9;c=white
+sempervirens|Evergreen rose|Rosier toujours vert|n=MED;f=climber;h=4;z=7-9;c=white;t=+evergreen
+virginiana|Virginia rose|Rosier de Virginie|n=NAM;z=3-9;t=+coastal;i=EUR
+carolina|Carolina rose|Rosier de Caroline|n=NAM;h=3;z=4-9;w=W
+palustris|Swamp rose|Rosier des marais|n=NAM;h=3;z=4-9;w=W
+blanda|Meadow rose|Rosier blanda|n=NAM;h=3;z=2-7
+woodsii|Woods' rose|Rosier de Woods|n=NAM;h=3;z=2-7;k=CC+AR
+californica|California rose|Rosier de Californie|n=NAM;h=3;z=6-10;k=MD;w=M
+nutkana|Nootka rose|Rosier de Nootka|n=NAM;z=3-8;k=OC
+acicularis|Prickly rose|Rosier aciculaire|n=BOR,NAM;h=3;z=1-6;k=SA
+setigera|Prairie rose|Rosier des prairies|n=NAM;f=climber;h=4;z=4-9
+roxburghii|Chestnut rose|Rosier châtaigne|n=EAS;z=6-9
+sericea|Silky rose|Rosier soyeux|n=SAS,EAS;z=5-8
+moyesii|Moyes rose|Rosier de Moyes|n=EAS;h=5;z=5-9;c=red
+x odorata|Tea rose|Rosier thé|n=EAS;z=7-10
+rubrifolia|Redleaf rose|Rosier à feuilles rouges|n=EUR;z=2-8;t=+grey-foliage
+villosa|Apple rose|Rosier pomme|n=EUR;z=4-9
+tomentosa|Whitish dog rose|Rosier tomenteux|n=EUR;z=4-9
+agrestis|Small-leaved sweet briar|Rosier agreste|n=EUR;z=5-9
+micrantha|Small-flowered sweet briar|Rosier à petites fleurs|n=EUR;z=5-9
+@Cotoneaster|Rosaceae|shrub|4|4-8|OC+CC+MD|EAS|D|FP|M|3|3|sp|white|berry,hedge,drought-tolerant,groundcover|-|H
+horizontalis|Rockspray cotoneaster|Cotonéaster horizontal|n=EAS;h=2;z=4-7;t=+deciduous,autumn-colour;i=EUR,NZL,AUS
+dammeri|Bearberry cotoneaster|Cotonéaster de Dammer|n=EAS;h=2;z=5-8;t=+evergreen
+salicifolius|Willowleaf cotoneaster|Cotonéaster à feuilles de saule|n=EAS;z=6-8;t=+evergreen;i=AUS,NZL
+lacteus|Milkflower cotoneaster|Cotonéaster lacteus|n=EAS;z=7-9;t=+evergreen;i=AUS,NZL,AFS
+franchetii|Franchet's cotoneaster|Cotonéaster de Franchet|n=EAS;z=6-8;t=+evergreen;i=AUS,NZL
+simonsii|Himalayan cotoneaster|Cotonéaster de Simons|n=SAS;z=5-8;t=+semi-evergreen;i=EUR,NZL
+conspicuus|Tibetan cotoneaster|Cotonéaster remarquable|n=EAS;h=3;z=6-8;t=+evergreen
+microphyllus|Small-leaved cotoneaster|Cotonéaster à petites feuilles|n=SAS,EAS;h=2;z=6-8;t=+evergreen;i=AUS,NZL
+lucidus|Hedge cotoneaster|Cotonéaster luisant|n=EAS;z=3-7;t=+deciduous,hedge
+divaricatus|Spreading cotoneaster|Cotonéaster divariqué|n=EAS;z=4-7;t=+deciduous
+apiculatus|Cranberry cotoneaster|Cotonéaster apiculé|n=EAS;h=2;z=4-7;t=+deciduous
+integerrimus|Common cotoneaster|Cotonéaster commun|n=EUR;h=3;z=3-7;t=+deciduous
+bullatus|Hollyberry cotoneaster|Cotonéaster bullé|n=EAS;z=5-7;t=+deciduous
+x watereri|Waterer's cotoneaster|Cotonéaster de Waterer|n=EUR;h=5;z=6-8;t=+semi-evergreen
+glaucophyllus|Glaucous cotoneaster|Cotonéaster glauque|n=EAS;z=7-9;t=+evergreen;i=AUS,NZL
+pannosus|Silverleaf cotoneaster|Cotonéaster pannosus|n=EAS;z=6-9;t=+evergreen,grey-foliage;i=AUS,NZL,AFS
+x suecicus|Swedish cotoneaster|Cotonéaster de Suède|n=EUR;h=2;z=5-8;t=+evergreen
+frigidus|Himalayan tree cotoneaster|Cotonéaster frigide|n=SAS;h=5;z=7-9;t=+semi-evergreen
+@Spiraea|Rosaceae|shrub|3|3-8|OC+CC+ST+MD|EAS|M|F|M|3|2|sp,su|pink|deciduous,hedge,ornamental|-|H
+japonica|Japanese spirea|Spirée du Japon|n=EAS;z=4-9;c=pink;b=su
+x bumalda|Bumald spirea|Spirée de Bumald|n=EAS;h=2;z=3-8;c=pink;b=su
+x vanhouttei|Bridal wreath|Spirée de Van Houtte|n=EAS;h=4;z=3-8;c=white;b=sp
+thunbergii|Thunberg's spirea|Spirée de Thunberg|n=EAS;z=4-8;c=white;b=sp
+prunifolia|Bridal wreath spirea|Spirée à feuilles de prunier|n=EAS;h=4;z=4-8;c=white;b=sp
+nipponica|Nippon spirea|Spirée du Japon blanche|n=EAS;z=4-8;c=white;b=su
+douglasii|Western spirea|Spirée de Douglas|n=NAM;z=4-8;w=W
+tomentosa|Steeplebush|Spirée tomenteuse|n=NAM;z=3-8;w=W;c=pink;b=su
+alba|Meadowsweet shrub|Spirée blanche|n=NAM;z=3-8;w=W;c=white;b=su
+betulifolia|Birchleaf spirea|Spirée à feuilles de bouleau|n=EAS,NAM;z=3-8;c=white;b=su
+x arguta|Garland spirea|Spirée arguta|n=EUR;h=4;z=4-8;c=white;b=sp
+cantoniensis|Reeves spirea|Spirée de Reeves|n=EAS;h=4;z=6-9;c=white;b=sp
+salicifolia|Willowleaf meadowsweet|Spirée à feuilles de saule|n=EUR,EAS;z=3-7;c=pink;b=su
+media|Oriental spirea|Spirée moyenne|n=EUR,WAS;z=4-7;c=white;b=sp
+trilobata|Vanhoutte spirea trilobed|Spirée trilobée|n=EAS;z=4-8;c=white;b=sp
+@Hydrangea|Hydrangeaceae|shrub|4|5-9|OC+ST+MD+CC|EAS|M|PS|M|2|1|su|mixed|deciduous,ornamental,cut-flower|-|H
+macrophylla|Bigleaf hydrangea|Hortensia|z=6-9;n=EAS;k=OC+ST+MD
+paniculata|Panicled hydrangea|Hortensia paniculé|z=3-8;n=EAS;h=5;c=white
+arborescens|Smooth hydrangea|Hortensia arborescent|z=3-9;n=NAM;c=white;h=4
+quercifolia|Oakleaf hydrangea|Hortensia à feuilles de chêne|z=5-9;n=NAM;c=white;t=+autumn-colour
+serrata|Mountain hydrangea|Hortensia serrata|z=5-9;n=EAS;h=3
+aspera|Rough-leaved hydrangea|Hortensia aspera|z=7-9;n=EAS;h=5;c=purple
+involucrata|Involucrate hydrangea|Hortensia involucrata|z=7-9;n=EAS;h=3
+heteromalla|Himalayan hydrangea|Hortensia de l'Himalaya|z=6-9;n=SAS;h=5;c=white
+sargentiana|Sargent's hydrangea|Hortensia de Sargent|z=7-9;n=EAS;h=5;c=purple
+radiata|Silverleaf hydrangea|Hortensia à feuilles argentées|z=6-9;n=NAM;c=white;t=+grey-foliage
+anomala|Climbing hydrangea|Hortensia grimpant|z=5-9;n=EAS,SAS;f=climber;h=5;c=white;t=+woody
+petiolaris|Climbing hydrangea of Japan|Hortensia grimpant du Japon|z=4-8;n=EAS;f=climber;h=5;c=white;t=+woody
+@Viburnum|Adoxaceae|shrub|4|3-8|OC+CC+ST+MD|EUR|M|FP|M|3|3|sp|white|ornamental,berry,fragrant|-|H
+opulus|Guelder rose|Viorne obier|n=EUR,WAS;z=3-8;t=+deciduous
+lantana|Wayfaring tree|Viorne lantane|n=EUR,MED;z=3-8;t=+deciduous
+tinus|Laurustinus|Laurier-tin|n=MED;z=7-10;t=+evergreen;b=wi;k=MD+OC+ST
+davidii|David's viburnum|Viorne de David|n=EAS;h=3;z=7-9;t=+evergreen
+rhytidophyllum|Leatherleaf viburnum|Viorne à feuilles ridées|n=EAS;z=5-8;t=+evergreen
+plicatum|Doublefile viburnum|Viorne plicata|n=EAS;z=5-8;t=+deciduous
+x bodnantense|Dawn viburnum|Viorne de Bodnant|n=EUR;z=6-8;t=+deciduous;b=wi;c=pink
+farreri|Fragrant viburnum|Viorne de Farrer|n=EAS;z=5-8;t=+deciduous;b=wi
+carlesii|Korean spice viburnum|Viorne de Carles|n=EAS;h=3;z=4-8;t=+deciduous
+x burkwoodii|Burkwood viburnum|Viorne de Burkwood|n=EUR;h=4;z=5-8;t=+semi-evergreen
+x carlcephalum|Fragrant snowball|Viorne boule de neige parfumée|n=EUR;h=4;z=5-8;t=+deciduous
+dentatum|Arrowwood|Viorne dentée|n=NAM;z=2-8;t=+deciduous
+trilobum|American cranberrybush|Viorne trilobée|n=NAM;z=2-7;t=+deciduous
+lentago|Nannyberry|Viorne lentago|n=NAM;h=5;z=2-8;t=+deciduous
+prunifolium|Blackhaw|Viorne à feuilles de prunier|n=NAM;h=5;z=3-9;t=+deciduous
+nudum|Possumhaw|Viorne nue|n=NAM;z=5-9;t=+deciduous;w=W
+acerifolium|Mapleleaf viburnum|Viorne à feuilles d'érable|n=NAM;z=3-8;t=+deciduous;s=PS
+cassinoides|Witherod|Viorne cassinoïde|n=NAM;z=3-8;t=+deciduous;w=W
+setigerum|Tea viburnum|Viorne à thé|n=EAS;h=4;z=6-8;t=+deciduous
+sieboldii|Siebold's viburnum|Viorne de Siebold|n=EAS;h=5;z=5-8;t=+deciduous
+utile|Service viburnum|Viorne utile|n=EAS;h=3;z=7-9;t=+evergreen
+odoratissimum|Sweet viburnum|Viorne odorante|n=EAS;h=5;z=8-10;t=+evergreen;k=ST+MD
+suspensum|Sandankwa viburnum|Viorne suspendue|n=EAS;h=3;z=8-10;t=+evergreen
+obovatum|Walter's viburnum|Viorne obovale|n=NAM;h=4;z=6-9;t=+evergreen;k=ST
+@Berberis|Berberidaceae|shrub|3|4-9|OC+CC+MD+ST|EAS|D|FP|M|3|3|sp|yellow|thorny,hedge,berry,drought-tolerant|-|H
+thunbergii|Japanese barberry|Épine-vinette du Japon|n=EAS;z=4-8;t=+deciduous;i=NAM,EUR
+vulgaris|Common barberry|Épine-vinette commune|n=EUR,WAS;z=3-8;t=+deciduous
+x ottawensis|Ottawa barberry|Épine-vinette d'Ottawa|n=EUR;z=4-8;t=+deciduous
+x stenophylla|Rosemary barberry|Épine-vinette à feuilles étroites|n=SAN;h=4;z=6-9;t=+evergreen
+darwinii|Darwin's barberry|Épine-vinette de Darwin|n=SAN;h=4;z=7-9;t=+evergreen;c=orange;i=NZL,AUS
+buxifolia|Magellan barberry|Épine-vinette à feuilles de buis|n=SAN;z=6-9;t=+evergreen
+julianae|Wintergreen barberry|Épine-vinette de Julien|n=EAS;h=4;z=6-9;t=+evergreen
+verruculosa|Warty barberry|Épine-vinette verruqueuse|n=EAS;z=6-9;t=+evergreen
+candidula|Paleleaf barberry|Épine-vinette candidula|n=EAS;h=2;z=6-9;t=+evergreen
+koreana|Korean barberry|Épine-vinette de Corée|n=EAS;z=3-7;t=+deciduous
+aquifolium|Oregon grape|Mahonia faux-houx|n=NAM;f=shrub;h=3;z=5-9;t=+evergreen,berry;b=sp;c=yellow;q=H
+canadensis|Canada barberry|Épine-vinette du Canada|n=NAM;z=4-8;t=+deciduous;q=M
+empetrifolia|Crowberry barberry|Épine-vinette à feuilles d'empetrum|n=SAN;h=2;z=6-9;t=+evergreen;q=M
+linearifolia|Fire barberry|Épine-vinette linéaire|n=SAN;z=7-9;t=+evergreen;c=orange;q=M
+@Mahonia|Berberidaceae|shrub|4|5-9|OC+ST+MD+CC|EAS|M|PS|M|3|3|wi,sp|yellow|evergreen,fragrant,berry,shade-loving,ornamental|-|H
+aquifolium|Oregon grape|Mahonia à feuilles de houx|n=NAM;h=3;z=5-9
+japonica|Japanese mahonia|Mahonia du Japon|n=EAS;z=6-9
+x media|Hybrid mahonia|Mahonia hybride|n=EUR;z=6-9
+bealei|Leatherleaf mahonia|Mahonia de Beale|n=EAS;z=6-9;i=NAM
+lomariifolia|Fern-leaf mahonia|Mahonia à feuilles de lomaria|n=EAS;z=7-9
+repens|Creeping mahonia|Mahonia rampant|n=NAM;h=2;z=5-9;f=groundcover
+nervosa|Longleaf mahonia|Mahonia nervuré|n=NAM;h=2;z=5-8
+fortunei|Chinese mahonia|Mahonia de Fortune|n=EAS;h=3;z=7-9
+pinnata|California holly grape|Mahonia pennée|n=NAM;z=7-9;k=MD
+trifoliolata|Agarita|Agarita|n=NAM,CAM;h=3;z=6-9;k=AR+ST;w=D
+@Buddleja|Scrophulariaceae|shrub|4|5-9|OC+ST+MD+CC|EAS|D|F|F|3|3|su|purple|deciduous,ornamental,fragrant,drought-tolerant|-|H
+davidii|Butterfly bush|Arbre aux papillons|z=5-9;i=EUR,NZL,AUS,NAM
+alternifolia|Fountain butterfly bush|Buddleia à feuilles alternes|z=5-9;t=+weeping;b=sp
+globosa|Orange ball tree|Buddleia globuleux|n=SAN;z=6-9;c=orange;b=sp;t=+semi-evergreen
+x weyeriana|Weyer's buddleja|Buddleia de Weyer|n=SAN;z=6-9;c=orange
+salviifolia|Sagewood|Buddleia à feuilles de sauge|n=AFS;z=8-10;k=ST+MD;c=white;b=sp
+saligna|False olive|Olivier faux|n=AFS;h=5;z=8-10;f=tree;c=white
+auriculata|Weeping sage|Buddleia auriculé|n=AFS;z=8-10;c=white;b=wi
+asiatica|Dogtail butterfly bush|Buddleia d'Asie|n=EAS;z=8-10;c=white;b=wi
+@Hibiscus|Malvaceae|shrub|4|5-12|ST+TR+MD+OC|EAS|M|F|M|3|2|su|pink|ornamental,deciduous|-|H
+syriacus|Rose of Sharon|Althéa|n=EAS;z=5-9;t=+deciduous
+rosa-sinensis|Chinese hibiscus|Hibiscus de Chine|n=EAS,SEA;z=9-12;t=+evergreen;k=TR+ST;c=red;b=yr
+moscheutos|Swamp rose mallow|Ketmie des marais|n=NAM;f=perennial;h=4;z=5-9;w=W;t=+herbaceous
+mutabilis|Confederate rose|Hibiscus changeant|n=EAS;z=7-10;c=pink;b=au
+schizopetalus|Coral hibiscus|Hibiscus corail|n=AFE;z=10-12;k=TR;c=red;t=+evergreen
+tiliaceus|Sea hibiscus|Hibiscus à feuilles de tilleul|n=SEA,PAC;f=tree;h=5;z=10-12;k=TR;c=yellow;t=+coastal,salt-tolerant
+cannabinus|Kenaf|Kénaf|n=AFW;f=annual;h=4;z=1-13;k=TR+ST;t=+fibre
+sabdariffa|Roselle|Oseille de Guinée|n=AFW;f=annual;h=4;z=1-13;k=TR+ST;r=veg:warm:tender:direct:3;t=+edible
+trionum|Flower-of-an-hour|Ketmie vésiculeuse|n=MED;f=annual;h=3;z=1-13;c=white;t=+weedy
+coccineus|Scarlet rosemallow|Ketmie écarlate|n=NAM;f=perennial;h=4;z=6-10;w=W;c=red
+lasiocarpos|Woolly rose mallow|Ketmie à fruits laineux|n=NAM;f=perennial;h=4;z=5-9;w=W
+@Camellia|Theaceae|shrub|4|7-9|OC+ST+MD|EAS|M|PS|S|2|2|wi,sp|pink|evergreen,ornamental,shade-loving|-|H
+japonica|Japanese camellia|Camélia du Japon|z=7-9
+sasanqua|Sasanqua camellia|Camélia sasanqua|z=7-10;b=au,wi
+reticulata|Reticulate camellia|Camélia réticulé|h=5;z=8-10
+sinensis|Tea plant|Théier|z=7-9;c=white;b=au;r=herb:any:half:plant:0;t=+tea
+oleifera|Oil camellia|Camélia à huile|z=7-9;c=white;b=au
+x williamsii|Williams camellia|Camélia de Williams|n=EUR;z=7-9
+@Rhododendron|Ericaceae|shrub|4|4-9|OC+CC+ST|EAS|M|PS|S|3|2|sp|pink|evergreen,ornamental,acid-soil,shade-loving|-|H
+ponticum|Pontic rhododendron|Rhododendron pontique|n=WAS,MED;z=5-9;t=+toxic;i=EUR,NZL
+catawbiense|Catawba rhododendron|Rhododendron de Catawba|n=NAM;z=4-8;c=purple
+maximum|Rosebay rhododendron|Rhododendron maximum|n=NAM;h=5;z=3-7;c=white;b=su
+macrophyllum|Pacific rhododendron|Rhododendron du Pacifique|n=NAM;h=5;z=6-8;k=OC
+occidentale|Western azalea|Azalée occidentale|n=NAM;z=6-9;t=+deciduous;c=white
+luteum|Yellow azalea|Azalée jaune|n=WAS,EUR;z=5-8;t=+deciduous,fragrant,toxic;c=yellow;i=EUR
+japonicum|Japanese azalea|Azalée du Japon|n=EAS;z=5-8;t=+deciduous;c=orange
+molle|Chinese azalea|Azalée de Chine|n=EAS;z=5-8;t=+deciduous;c=yellow
+mucronulatum|Korean rhododendron|Rhododendron de Corée|n=EAS;z=4-7;t=+deciduous;b=wi;c=pink
+schlippenbachii|Royal azalea|Azalée royale|n=EAS;z=4-8;t=+deciduous
+yedoense var. poukhanense|Korean azalea|Azalée de Corée|n=EAS;h=3;z=5-8;t=+semi-evergreen;c=purple
+kaempferi|Torch azalea|Azalée de Kaempfer|n=EAS;z=5-8;t=+semi-evergreen;c=red
+indicum|Satsuki azalea|Azalée indienne|n=EAS;h=3;z=6-9;t=+evergreen;c=pink
+simsii|Indian azalea|Azalée de l'Inde|n=EAS;h=3;z=8-10;t=+evergreen
+arboreum|Tree rhododendron|Rhododendron arborescent|n=SAS;h=6;f=tree;z=7-9;c=red
+campanulatum|Bell rhododendron|Rhododendron campanulé|n=SAS;h=4;z=6-8;c=purple
+fortunei|Fortune's rhododendron|Rhododendron de Fortune|n=EAS;h=5;z=6-9;c=pink
+augustinii|Augustine's rhododendron|Rhododendron d'Augustin|n=EAS;h=4;z=6-8;c=blue
+yakushimanum|Yaku rhododendron|Rhododendron de Yakushima|n=EAS;h=3;z=5-8;c=pink
+williamsianum|Williams' rhododendron|Rhododendron de Williams|n=EAS;h=3;z=6-8;c=pink
+impeditum|Cloudland rhododendron|Rhododendron impeditum|n=EAS;h=2;z=5-8;c=purple
+russatum|Purple dwarf rhododendron|Rhododendron russatum|n=EAS;h=2;z=5-8;c=purple
+calendulaceum|Flame azalea|Azalée flamme|n=NAM;z=5-8;t=+deciduous;c=orange
+periclymenoides|Pinxterbloom azalea|Azalée pinxter|n=NAM;z=4-8;t=+deciduous
+prinophyllum|Roseshell azalea|Azalée de Cumberland|n=NAM;z=3-8;t=+deciduous;c=pink
+viscosum|Swamp azalea|Azalée visqueuse|n=NAM;z=3-9;t=+deciduous;w=W;c=white
+canadense|Rhodora|Rhododendron du Canada|n=NAM;h=3;z=2-7;t=+deciduous;c=pink;b=sp
+groenlandicum|Labrador tea|Thé du Labrador|n=BOR,NAM;h=3;z=2-6;w=W;c=white;t=+aromatic
+tomentosum|Marsh labrador tea|Lédon des marais|n=BOR,EUR;h=3;z=1-6;w=W;c=white;t=+aromatic,toxic
+ferrugineum|Alpenrose|Rhododendron ferrugineux|n=EUR;h=3;z=3-6;k=SA+CC
+hirsutum|Hairy alpenrose|Rhododendron hirsute|n=EUR;h=3;z=3-6
+simsii var. indicum|Evergreen azalea|Azalée d'appartement|n=EAS;h=3;z=8-10;q=L
+@Kalmia|Ericaceae|shrub|4|4-9|CC+ST+OC|NAM|M|PS|S|3|2|su|pink|evergreen,ornamental,acid-soil,toxic|-|H
+latifolia|Mountain laurel|Kalmia à feuilles larges|z=4-9
+angustifolia|Sheep laurel|Kalmia à feuilles étroites|h=3;z=2-6;w=W
+polifolia|Bog laurel|Kalmia à feuilles d'andromède|h=2;z=2-6;w=W;k=SA+CC
+@Pieris|Ericaceae|shrub|4|5-8|OC+ST+CC|EAS|M|PS|S|3|2|sp|white|evergreen,ornamental,acid-soil,toxic|-|H
+japonica|Japanese andromeda|Andromède du Japon|z=5-8
+formosa|Himalayan andromeda|Andromède de l'Himalaya|n=SAS;z=7-9
+floribunda|Mountain andromeda|Andromède floribonde|n=NAM;z=4-8
+@Leucothoe|Ericaceae|shrub|3|5-9|OC+ST+CC|NAM|M|PS|S|2|2|sp|white|evergreen,ornamental,acid-soil,shade-loving|-|M
+fontanesiana|Drooping leucothoe|Leucothoé de Fontanes|z=5-8
+axillaris|Coastal leucothoe|Leucothoé axillaire|h=3;z=6-9
+@Gaultheria|Ericaceae|shrub|2|5-9|OC+CC+SA|NAM|M|PS|S|3|3|sp|white|evergreen,acid-soil,berry,groundcover|-|H
+procumbens|Wintergreen|Gaulthérie couchée|n=NAM;z=3-8
+shallon|Salal|Salal|n=NAM;h=3;z=5-9;k=OC
+mucronata|Prickly heath|Gaulthérie mucronée|n=SAN;h=3;z=7-9;k=OC;t=+berry
+cuneata|Chinese wintergreen|Gaulthérie de Chine|n=EAS;z=5-8
+hispida|Snowberry of the south|Gaulthérie hispide|n=AUS;h=3;z=8-9;k=OC;q=M
+@Vaccinium|Ericaceae|shrub|3|3-8|OC+CC+SA+ST|NAM|M|FP|S|3|3|sp|white|deciduous,acid-soil,berry,edible|fruit:cool:hardy:plant:0|H
+corymbosum|Highbush blueberry|Myrtillier en corymbe|z=3-8;h=4
+angustifolium|Lowbush blueberry|Myrtille à feuilles étroites|z=2-6;h=2
+myrtillus|Bilberry|Myrtille commune|n=EUR,BOR;h=2;z=3-7
+vitis-idaea|Lingonberry|Airelle rouge|n=EUR,BOR,NAM;h=2;z=2-6;t=+evergreen
+macrocarpon|American cranberry|Canneberge|n=NAM;h=1;z=2-7;w=W;t=+evergreen
+oxycoccos|Small cranberry|Canneberge commune|n=BOR,EUR,NAM;h=1;z=2-6;w=W;t=+evergreen
+ovatum|Evergreen huckleberry|Airelle à feuilles ovales|n=NAM;h=4;z=6-9;t=+evergreen;k=OC
+parvifolium|Red huckleberry|Airelle rouge de l'Ouest|n=NAM;h=4;z=6-8;k=OC
+uliginosum|Bog bilberry|Airelle des marais|n=BOR,EUR,NAM;h=2;z=1-6;w=W
+ashei|Rabbiteye blueberry|Myrtillier de lapin|n=NAM;h=4;z=6-9;k=ST
+arboreum|Sparkleberry|Airelle arborescente|n=NAM;h=4;z=7-9;k=ST
+@Erica|Ericaceae|shrub|3|5-9|OC+MD+ST|EUR|M|F|S|3|2|wi,sp,su|pink|evergreen,ornamental,acid-soil,heath,coastal|-|H
+carnea|Winter heath|Bruyère des neiges|n=EUR;h=2;z=5-8;b=wi
+x darleyensis|Darley Dale heath|Bruyère de Darley Dale|n=EUR;h=2;z=6-8;b=wi
+cinerea|Bell heather|Bruyère cendrée|n=EUR;h=2;z=5-8;b=su;c=purple
+tetralix|Cross-leaved heath|Bruyère quaternée|n=EUR;h=2;z=4-8;w=W;b=su
+vagans|Cornish heath|Bruyère vagabonde|n=EUR;h=2;z=5-8;b=su,au
+arborea|Tree heath|Bruyère arborescente|n=MED;h=4;z=7-10;b=sp;c=white;k=MD
+scoparia|Besom heath|Bruyère à balais|n=MED;h=4;z=7-10;c=green
+erigena|Irish heath|Bruyère d'Irlande|n=EUR;h=3;z=7-9;b=sp;c=pink
+multiflora|Many-flowered heath|Bruyère multiflore|n=MED;h=2;z=6-9;b=au
+lusitanica|Portuguese heath|Bruyère du Portugal|n=MED;h=4;z=8-10;b=wi,sp;c=white;i=NZL,AUS
+australis|Spanish heath|Bruyère australe|n=MED;h=4;z=7-9;b=sp;c=pink
+mackayana|Mackay's heath|Bruyère de Mackay|n=EUR;h=2;z=5-8;b=su
+ciliaris|Dorset heath|Bruyère ciliée|n=EUR;h=2;z=6-8;b=su
+canaliculata|Channelled heath|Bruyère canaliculée|n=AFS;h=4;z=9-10;b=wi;i=NZL,AUS
+baccans|Berry heath|Bruyère baccifère|n=AFS;h=3;z=9-10
+verticillata|Whorled heath|Bruyère verticillée|n=AFS;h=3;z=9-10
+cerinthoides|Fire heath|Bruyère rouge du Cap|n=AFS;h=3;z=9-10;c=red
+@Calluna|Ericaceae|shrub|2|4-7|OC+CC+SA|EUR|M|F|S|3|3|su,au|purple|evergreen,ornamental,acid-soil,heath|-|H
+vulgaris|Heather|Callune|z=4-7;n=EUR,BOR
+@Daboecia|Ericaceae|shrub|2|6-9|OC|EUR|M|FP|S|3|2|su,au|purple|evergreen,acid-soil,heath|-|M
+cantabrica|St Dabeoc's heath|Bruyère de Saint-Dabeoc|z=6-9
+@Arctostaphylos|Ericaceae|shrub|3|2-9|OC+MD+CC+SA|NAM|D|F|S|3|3|wi,sp|pink|evergreen,drought-tolerant,berry|-|H
+uva-ursi|Bearberry|Raisin d'ours|n=NAM,EUR,BOR;h=1;z=2-6;f=groundcover
+manzanita|Common manzanita|Manzanita|n=NAM;h=4;z=7-10;k=MD
+glauca|Bigberry manzanita|Manzanita glauque|n=NAM;h=4;z=7-10;k=MD+AR
+densiflora|Vine Hill manzanita|Manzanita dense|n=NAM;h=3;z=8-10;k=MD
+pungens|Pointleaf manzanita|Manzanita piquant|n=NAM;h=4;z=6-10;k=AR+MD
+edmundsii|Little Sur manzanita|Manzanita d'Edmunds|n=NAM;h=2;z=8-10;k=MD;f=groundcover
+pajaroensis|Pajaro manzanita|Manzanita de Pajaro|n=NAM;h=4;z=8-10;k=MD;q=M
+patula|Greenleaf manzanita|Manzanita à feuilles vertes|n=NAM;h=4;z=5-9;k=MD+CC
+alpina|Alpine bearberry|Raisin d'ours des Alpes|n=EUR,BOR;h=1;z=1-5;t=+deciduous;f=groundcover;k=SA+PO
+@Cornus#shrubs|Cornaceae|shrub|4|2-8|OC+CC+ST|NAM|M|FP|M|3|3|sp|white|deciduous,ornamental,berry,wet-tolerant,winter-stem|-|H
+alba|Tatarian dogwood|Cornouiller blanc|n=EAS,BOR;z=2-7
+sericea|Red-osier dogwood|Cornouiller soyeux|n=NAM;z=2-8;w=W
+stolonifera|Red-osier dogwood|Cornouiller stolonifère|n=NAM;z=2-8;w=W
+sanguinea|Common dogwood|Cornouiller sanguin|n=EUR;h=4;z=4-8;t=+hedge
+racemosa|Gray dogwood|Cornouiller à grappes|n=NAM;z=3-8
+amomum|Silky dogwood|Cornouiller amome|n=NAM;z=5-8;w=W
+drummondii|Roughleaf dogwood|Cornouiller de Drummond|n=NAM;z=5-9;k=ST+AR
+obliqua|Pale dogwood|Cornouiller oblique|n=NAM;z=4-8;w=W
+alternifolia|Pagoda dogwood|Cornouiller à feuilles alternes|n=NAM;h=5;z=3-7;t=+small-tree
+canadensis|Bunchberry|Cornouiller du Canada|n=NAM,BOR;h=1;z=2-6;f=groundcover;s=PS;k=SA+CC
+suecica|Dwarf cornel|Cornouiller de Suède|n=BOR,EUR;h=1;z=2-6;f=groundcover;k=SA+PO
+x unalaschkensis|Western bunchberry|Cornouiller d'Alaska|n=NAM;h=1;z=2-6;f=groundcover
+@Philadelphus|Hydrangeaceae|shrub|4|4-8|OC+CC+ST+MD|EUR|M|FP|M|3|2|sp,su|white|deciduous,fragrant,ornamental|-|H
+coronarius|Sweet mock orange|Seringat commun|n=EUR,WAS;z=4-8
+x virginalis|Virginal mock orange|Seringat virginal|n=EUR;z=4-8
+lewisii|Lewis' mock orange|Seringat de Lewis|n=NAM;z=4-8
+microphyllus|Littleleaf mock orange|Seringat à petites feuilles|n=NAM;h=3;z=5-8
+mexicanus|Mexican mock orange|Seringat du Mexique|n=CAM;f=climber;h=4;z=8-10;t=+evergreen
+x lemoinei|Lemoine mock orange|Seringat de Lemoine|n=EUR;h=3;z=4-8
+pubescens|Hoary mock orange|Seringat pubescent|n=NAM;z=5-8
+@Weigela|Caprifoliaceae|shrub|3|4-8|OC+CC+ST|EAS|M|F|M|3|2|sp,su|pink|deciduous,ornamental,hedge|-|H
+florida|Old-fashioned weigela|Weigelia|z=4-8
+middendorffiana|Middendorff's weigela|Weigelia de Middendorff|z=4-7;c=yellow
+praecox|Early weigela|Weigelia précoce|z=4-8
+japonica|Japanese weigela|Weigelia du Japon|z=5-9
+coraeensis|Korean weigela|Weigelia de Corée|z=5-8
+@Deutzia|Hydrangeaceae|shrub|3|4-8|OC+CC+ST|EAS|M|FP|M|3|2|sp|white|deciduous,ornamental|-|H
+gracilis|Slender deutzia|Deutzia gracile|z=4-8
+scabra|Fuzzy deutzia|Deutzia rugueux|z=5-8;h=4
+x lemoinei|Lemoine deutzia|Deutzia de Lemoine|n=EUR;z=4-8
+x rosea|Rosy deutzia|Deutzia rose|n=EUR;z=5-8;c=pink
+crenata|Pride of Rochester|Deutzia crénelé|z=5-8
+longifolia|Longleaf deutzia|Deutzia à longues feuilles|z=5-8;c=pink
+@Forsythia|Oleaceae|shrub|4|4-8|OC+CC+ST|EAS|M|FP|F|2|2|wi,sp|yellow|deciduous,ornamental,hedge|-|H
+x intermedia|Border forsythia|Forsythia|n=EUR;z=5-8;q=H
+suspensa|Weeping forsythia|Forsythia pleureur|n=EAS;z=5-8;t=+weeping
+viridissima|Greenstem forsythia|Forsythia à tiges vertes|n=EAS;z=5-8
+ovata|Korean forsythia|Forsythia de Corée|n=EAS;h=3;z=4-7
+europaea|Albanian forsythia|Forsythia d'Europe|n=EUR;z=5-8;q=M
+giraldiana|Giraldi's forsythia|Forsythia de Giraldi|n=EAS;z=5-8;q=M
+@Syringa|Oleaceae|shrub|4|3-7|OC+CC|EUR|M|F|M|3|2|sp|purple|deciduous,fragrant,ornamental,hedge|-|H
+vulgaris|Common lilac|Lilas commun|n=EUR;z=3-7
+x hyacinthiflora|Early hybrid lilac|Lilas hybride précoce|n=NAM;z=3-7
+x persica|Persian lilac|Lilas de Perse|n=WAS;z=3-7;h=3
+meyeri|Meyer lilac|Lilas de Meyer|n=EAS;h=3;z=3-7
+pubescens|Hairy lilac|Lilas pubescent|n=EAS;h=3;z=3-7
+x chinensis|Chinese lilac|Lilas de Rouen|n=EUR;z=3-7
+oblata|Early lilac|Lilas précoce|n=EAS;z=3-7
+josikaea|Hungarian lilac|Lilas de Hongrie|n=EUR;h=5;z=3-7
+komarowii|Komarow lilac|Lilas de Komarow|n=EAS;h=5;z=4-7
+villosa|Late lilac|Lilas villeux|n=EAS;h=4;z=2-7
+reticulata|Japanese tree lilac|Lilas du Japon|n=EAS;h=5;z=3-7;f=tree;c=white
+amurensis|Amur lilac|Lilas de l'Amour|n=EAS;h=5;z=3-7;c=white
+wolfii|Wolf lilac|Lilas de Wolf|n=EAS;h=5;z=3-7
+emodi|Himalayan lilac|Lilas de l'Himalaya|n=SAS;h=4;z=5-7;c=white
+protolaciniata|Cutleaf lilac|Lilas lacinié|n=EAS;h=3;z=4-7
+microphylla|Littleleaf lilac|Lilas à petites feuilles|n=EAS;h=3;z=4-7;b=su,au
+pekinensis|Peking lilac|Lilas de Pékin|n=EAS;h=5;z=4-7;c=white
+@Ligustrum|Oleaceae|shrub|4|4-10|OC+ST+MD+CC|EAS|M|FPS|F|3|3|su|white|hedge,berry,toxic,tolerates-pollution|-|H
+vulgare|Wild privet|Troène commun|n=EUR,MED;z=4-8;t=+semi-evergreen;i=NAM
+ovalifolium|California privet|Troène à feuilles ovales|n=EAS;z=5-9;t=+semi-evergreen;i=NAM
+lucidum|Glossy privet|Troène luisant|n=EAS;h=5;z=7-10;t=+evergreen;i=AUS,NZL,AFS,NAM,SAN
+sinense|Chinese privet|Troène de Chine|n=EAS;h=4;z=6-10;t=+semi-evergreen;i=NAM,AUS,NZL,AFS,SAN
+japonicum|Japanese privet|Troène du Japon|n=EAS;z=7-10;t=+evergreen
+obtusifolium|Border privet|Troène à feuilles obtuses|n=EAS;z=3-7;t=+deciduous
+quihoui|Waxyleaf privet|Troène de Quihou|n=EAS;z=5-9;t=+semi-evergreen
+x ibolium|Hybrid privet|Troène hybride|n=NAM;z=4-8;t=+deciduous
+delavayanum|Delavay privet|Troène de Delavay|n=EAS;h=3;z=7-9;t=+evergreen
+@Euonymus|Celastraceae|shrub|4|3-9|OC+CC+ST+MD|EUR|M|FPS|M|2|3|sp|green|hedge,berry,toxic,autumn-colour|-|H
+europaeus|European spindle|Fusain d'Europe|n=EUR;z=3-8;t=+deciduous
+alatus|Winged spindle|Fusain ailé|n=EAS;z=4-8;t=+deciduous,winged-stems;i=NAM
+japonicus|Evergreen spindle|Fusain du Japon|n=EAS;z=6-9;t=+evergreen
+fortunei|Wintercreeper|Fusain de Fortune|n=EAS;h=2;z=4-9;t=+evergreen,groundcover;i=NAM
+americanus|Strawberry bush|Fusain d'Amérique|n=NAM;z=6-9;t=+deciduous
+atropurpureus|Eastern wahoo|Fusain pourpre|n=NAM;h=5;z=3-9;t=+deciduous
+bungeanus|Winterberry euonymus|Fusain de Bunge|n=EAS;h=5;z=4-8;t=+deciduous
+hamiltonianus|Hamilton's spindle|Fusain de Hamilton|n=EAS;h=5;z=4-8;t=+deciduous
+latifolius|Large-leaved spindle|Fusain à larges feuilles|n=EUR;h=4;z=5-8;t=+deciduous
+planipes|Flatstem spindle|Fusain à pédoncule plat|n=EAS;h=4;z=4-8;t=+deciduous
+oxyphyllus|Sharpleaf spindle|Fusain à feuilles pointues|n=EAS;z=5-8;t=+deciduous
+verrucosus|Warty spindle|Fusain verruqueux|n=EUR;h=3;z=4-7;t=+deciduous
+@Buxus|Buxaceae|shrub|3|5-9|OC+CC+MD+ST|EUR|M|FPS|S|2|3|sp|green|evergreen,hedge,topiary,toxic|-|H
+sempervirens|Common box|Buis commun|n=EUR,MED,WAS;z=5-9
+microphylla|Littleleaf box|Buis à petites feuilles|n=EAS;h=3;z=5-9
+sinica|Korean box|Buis de Chine|n=EAS;h=3;z=5-9
+balearica|Balearic box|Buis des Baléares|n=MED;h=4;z=7-10;k=MD
+harlandii|Harland's box|Buis de Harland|n=EAS;h=3;z=6-9;q=M
+@Ilex#shrubs|Aquifoliaceae|shrub|3|4-9|OC+CC+ST|NAM|M|FPS|M|2|3|sp|white|berry,hedge,toxic|-|H
+crenata|Japanese holly|Houx crénelé|n=EAS;z=5-8;t=+evergreen
+glabra|Inkberry|Houx glabre|n=NAM;z=5-9;t=+evergreen
+verticillata|Winterberry|Houx verticillé|n=NAM;z=3-9;t=+deciduous;w=W
+decidua|Possumhaw holly|Houx décidu|n=NAM;h=4;z=5-9;t=+deciduous
+x meserveae|Blue holly|Houx bleu|n=EUR;h=4;z=5-8;t=+evergreen
+pernyi|Perny holly|Houx de Perny|n=EAS;h=4;z=6-9;t=+evergreen
+x altaclerensis|Highclere holly|Houx de Highclere|n=EUR;h=5;z=6-9;t=+evergreen
+integra|Elliptic holly|Houx entier|n=EAS;h=4;z=7-9;t=+evergreen,coastal
+@Photinia|Rosaceae|shrub|4|6-9|OC+ST+MD|EAS|M|F|F|3|2|sp|white|evergreen,hedge,ornamental|-|H
+x fraseri|Red tip photinia|Photinia de Fraser|n=EUR;z=7-9
+serratifolia|Chinese photinia|Photinia à feuilles dentées|n=EAS;h=5;z=6-9
+villosa|Oriental photinia|Photinia velu|n=EAS;h=4;z=5-7;t=-evergreen,+deciduous
+davidiana|David's photinia|Photinia de David|n=EAS;h=4;z=7-9
+@Pyracantha|Rosaceae|shrub|4|6-9|OC+ST+MD+CC|MED|D|F|M|3|3|sp|white|evergreen,thorny,hedge,berry|-|H
+coccinea|Scarlet firethorn|Buisson ardent|z=6-9;i=NAM,AUS,NZL
+angustifolia|Narrowleaf firethorn|Buisson ardent à feuilles étroites|n=EAS;z=6-9
+crenulata|Nepalese firethorn|Buisson ardent du Népal|n=SAS;z=7-9
+fortuneana|Fortune's firethorn|Buisson ardent de Fortune|n=EAS;z=6-9
+koidzumii|Formosa firethorn|Buisson ardent de Formose|n=EAS;z=7-9
+@Mespilus|Rosaceae|tree|4|5-8|OC+CC+MD|WAS|M|FP|M|3|2|sp|white|deciduous,fruit,small-tree|fruit:cool:hardy:plant:0|H
+germanica|Medlar|Néflier|z=5-8;n=WAS,EUR
+@Chaenomeles|Rosaceae|shrub|3|4-9|OC+CC+ST+MD|EAS|M|FP|M|3|2|sp|red|deciduous,thorny,ornamental,fruit,hedge|-|H
+speciosa|Flowering quince|Cognassier du Japon|z=4-9
+japonica|Maule's quince|Cognassier de Maule|z=4-9;h=2
+x superba|Hybrid flowering quince|Cognassier hybride|n=EAS;z=5-9
+cathayensis|Chinese quince|Cognassier de Chine|n=EAS;h=4;z=5-9
+@Cydonia|Rosaceae|tree|4|5-9|OC+CC+MD+ST|WAS|M|F|M|3|2|sp|pink|deciduous,fruit|fruit:cool:hardy:plant:0|H
+oblonga|Quince|Cognassier|z=5-9
+@Kerria|Rosaceae|shrub|3|4-9|OC+CC+ST|EAS|M|PS|M|2|2|sp|yellow|deciduous,ornamental|-|H
+japonica|Japanese rose|Corète du Japon|z=4-9
+@Exochorda|Rosaceae|shrub|4|4-8|OC+CC+ST|EAS|M|FP|M|2|2|sp|white|deciduous,ornamental|-|M
+racemosa|Common pearlbush|Exochorda à grappes|z=4-8
+x macrantha|Pearlbush hybrid|Exochorda hybride|n=EUR;z=5-8
+@Sambucus|Adoxaceae|shrub|4|3-9|OC+CC+ST+MD|EUR|M|FP|F|3|3|su|white|deciduous,berry,edible,hedge|fruit:cool:hardy:plant:0|H
+nigra|Elder|Sureau noir|n=EUR,MED,WAS;z=5-9;i=AUS,NZL
+racemosa|Red elderberry|Sureau à grappes|n=EUR,NAM;z=3-7;c=white;t=+toxic
+canadensis|American elder|Sureau du Canada|n=NAM;z=3-9;w=W
+nigra subsp. cerulea|Blue elderberry|Sureau bleu|n=NAM;h=5;z=5-9;k=MD+AR
+ebulus|Dwarf elder|Hièble|n=EUR,MED;f=perennial;h=3;z=4-9;t=+toxic,herbaceous
+mexicana|Mexican elderberry|Sureau du Mexique|n=NAM,CAM;h=5;z=8-11;k=ST+AR;t=+evergreen
+peruviana|Andean elder|Sureau des Andes|n=SAT;h=5;z=9-11;k=TR+ST
+@Symphoricarpos|Caprifoliaceae|shrub|3|3-8|OC+CC+AR|NAM|D|FPS|F|3|3|su|pink|deciduous,berry,hedge,drought-tolerant|-|H
+albus|Snowberry|Symphorine blanche|z=3-7;i=EUR
+orbiculatus|Coralberry|Symphorine à gros fruits|z=2-7
+x chenaultii|Chenault coralberry|Symphorine de Chenault|n=EUR;z=3-7
+occidentalis|Wolfberry|Symphorine occidentale|z=2-7;k=CC+AR
+@Lonicera#shrubs|Caprifoliaceae|shrub|3|3-9|OC+CC+ST+MD|EAS|M|FP|F|3|3|sp|white|deciduous,fragrant,berry,hedge|-|H
+fragrantissima|Winter honeysuckle|Chèvrefeuille d'hiver|n=EAS;z=5-9;b=wi;t=+semi-evergreen
+x purpusii|Purpus honeysuckle|Chèvrefeuille de Purpus|n=EAS;z=5-8;b=wi
+nitida|Boxleaf honeysuckle|Chèvrefeuille à feuilles de buis|n=EAS;z=7-9;t=+evergreen,hedge
+pileata|Privet honeysuckle|Chèvrefeuille à feuilles de troène|n=EAS;h=2;z=6-9;t=+evergreen
+tatarica|Tatarian honeysuckle|Chèvrefeuille de Tartarie|n=WAS;h=4;z=3-8;i=NAM
+maackii|Amur honeysuckle|Chèvrefeuille de l'Amour|n=EAS;h=4;z=3-8;i=NAM
+morrowii|Morrow's honeysuckle|Chèvrefeuille de Morrow|n=EAS;h=4;z=3-8;i=NAM
+xylosteum|Fly honeysuckle|Chèvrefeuille des haies|n=EUR;h=4;z=4-8
+caerulea|Honeyberry|Chèvrefeuille bleu|n=BOR,EAS;h=3;z=2-7;r=fruit:cool:hardy:plant:0;t=+edible
+involucrata|Twinberry|Chèvrefeuille involucré|n=NAM;h=4;z=3-7;c=yellow
+@Ribes|Grossulariaceae|shrub|3|3-8|OC+CC+MD|EUR|M|FP|M|3|3|sp|green|deciduous,berry,fruit,edible|fruit:cool:hardy:plant:0|H
+nigrum|Blackcurrant|Cassissier|n=EUR,EAS;z=3-7
+rubrum|Redcurrant|Groseillier rouge|n=EUR;z=3-7
+uva-crispa|Gooseberry|Groseillier à maquereau|n=EUR,WAS;z=3-7;t=+thorny
+sanguineum|Flowering currant|Groseillier à fleurs|n=NAM;z=5-8;c=pink;t=-edible;i=EUR,NZL
+aureum|Golden currant|Groseillier doré|n=NAM;z=2-8;c=yellow
+odoratum|Clove currant|Groseillier odorant|n=NAM;z=3-8;c=yellow;t=+fragrant
+alpinum|Alpine currant|Groseillier des Alpes|n=EUR;z=2-7;t=+hedge
+speciosum|Fuchsia-flowered gooseberry|Groseillier à fleurs de fuchsia|n=NAM;z=8-10;c=red;k=MD;t=+thorny,evergreen
+viburnifolium|Evergreen currant|Groseillier toujours vert|n=NAM;h=2;z=8-10;k=MD;t=+evergreen
+divaricatum|Coast gooseberry|Groseillier divariqué|n=NAM;z=5-8;k=OC+MD;t=+thorny
+@Rubus|Rosaceae|shrub|3|3-9|OC+CC+ST+MD|EUR|M|FP|F|3|3|sp,su|white|thorny,berry,fruit,edible|fruit:cool:hardy:plant:0|H
+idaeus|Raspberry|Framboisier|n=EUR,WAS,BOR;z=3-9
+fruticosus|Blackberry|Ronce commune|n=EUR;z=5-9;i=AUS,NZL,NAM,SAN,AFS
+occidentalis|Black raspberry|Framboisier noir|n=NAM;z=4-8
+armeniacus|Himalayan blackberry|Ronce d'Arménie|n=WAS;z=5-9;i=NAM,AUS,NZL,SAN
+ulmifolius|Elmleaf blackberry|Ronce à feuilles d'orme|n=EUR,MED;z=6-9;i=AUS,NZL,SAN,AFS
+caesius|Dewberry|Ronce bleuâtre|n=EUR,WAS;h=2;z=4-8
+chamaemorus|Cloudberry|Ronce petit-mûrier|n=BOR,EUR;h=1;z=1-5;f=perennial;w=W
+arcticus|Arctic bramble|Ronce arctique|n=BOR;h=1;z=1-5;f=perennial
+odoratus|Purple-flowering raspberry|Ronce odorante|n=NAM;z=3-8;c=purple;s=PS
+parviflorus|Thimbleberry|Ronce à petites fleurs|n=NAM;z=3-8
+spectabilis|Salmonberry|Ronce remarquable|n=NAM;z=5-8;c=pink;k=OC
+phoenicolasius|Wineberry|Ronce du Japon|n=EAS;z=5-8;i=NAM
+tricolor|Chinese bramble|Ronce tricolore|n=EAS;h=2;z=6-9;f=groundcover;t=+evergreen
+cockburnianus|Whitewash bramble|Ronce blanche|n=EAS;h=3;z=5-8;t=+winter-stem
+thibetanus|Ghost bramble|Ronce du Tibet|n=EAS;h=3;z=5-8;t=+winter-stem
+ursinus|Pacific blackberry|Ronce du Pacifique|n=NAM;z=6-9;k=OC
+laciniatus|Cutleaf blackberry|Ronce laciniée|n=EUR;z=5-9;i=NAM
+loganobaccus|Loganberry|Ronce de Logan|n=NAM;z=6-9
+@Elaeagnus|Elaeagnaceae|shrub|4|3-9|OC+CC+MD+ST+AR|EAS|D|F|F|3|3|au|white|hedge,nitrogen-fixer,fragrant,coastal,drought-tolerant|-|H
+angustifolia|Russian olive|Olivier de Bohême|n=WAS;h=5;z=2-8;t=+deciduous,grey-foliage;i=NAM,AUS
+umbellata|Autumn olive|Chalef en ombelle|n=EAS;z=3-8;t=+deciduous;i=NAM
+x submacrophylla|Evergreen oleaster|Chalef persistant|n=EAS;z=7-9;t=+evergreen
+pungens|Thorny elaeagnus|Chalef épineux|n=EAS;z=6-9;t=+evergreen,thorny;i=NAM
+multiflora|Goumi|Chalef multiflore|n=EAS;z=5-9;t=+deciduous;r=fruit:cool:hardy:plant:0
+commutata|Silverberry|Chalef argenté|n=NAM;z=2-6;t=+deciduous,grey-foliage
+@Hippophae|Elaeagnaceae|shrub|4|3-8|OC+CC+MD+SA|EUR|D|F|M|3|3|sp|green|deciduous,thorny,nitrogen-fixer,coastal,berry,edible|fruit:cool:hardy:plant:0|H
+rhamnoides|Sea buckthorn|Argousier|z=3-8;n=EUR,WAS,EAS
+@Cotinus|Anacardiaceae|shrub|4|5-9|OC+CC+MD+ST|MED|D|F|M|2|2|su|pink|deciduous,ornamental,autumn-colour,drought-tolerant|-|H
+coggygria|Smoke bush|Arbre à perruques|n=MED,WAS,EAS;z=5-9
+obovatus|American smoketree|Fustet d'Amérique|n=NAM;h=5;z=4-8
+@Rhus|Anacardiaceae|shrub|4|3-9|OC+CC+ST+AR+MD|NAM|D|F|M|3|3|su|green|deciduous,autumn-colour,drought-tolerant|-|H
+typhina|Staghorn sumac|Sumac vinaigrier|z=3-8;h=5;i=EUR
+glabra|Smooth sumac|Sumac glabre|z=2-9
+copallinum|Winged sumac|Sumac copal|z=4-9;k=ST+CC
+aromatica|Fragrant sumac|Sumac aromatique|h=3;z=3-9;t=+aromatic
+trilobata|Skunkbush|Sumac trilobé|h=3;z=3-8;k=AR+CC
+ovata|Sugarbush|Sumac à feuilles ovales|h=4;z=7-10;k=MD+AR;t=+evergreen
+integrifolia|Lemonade berry|Sumac à baies de citron|h=4;z=8-10;k=MD;t=+evergreen,coastal
+lancea|African sumac|Sumac africain|n=AFS;h=5;z=9-11;k=ST+AR+MD;t=+evergreen,tree-like
+@Toxicodendron|Anacardiaceae|climber|3|4-10|CC+ST+OC|NAM|M|FPS|F|2|3|sp|green|deciduous,toxic,skin-irritant,weedy|-|H
+radicans|Poison ivy|Herbe à puce|h=3;z=4-10;f=climber;i=EUR
+diversilobum|Pacific poison oak|Chêne vénéneux du Pacifique|h=4;z=7-10;f=shrub;k=MD
+@Hamamelis|Hamamelidaceae|shrub|4|4-8|OC+CC+ST|EAS|M|FP|S|3|2|wi|yellow|deciduous,fragrant,ornamental,autumn-colour|-|H
+mollis|Chinese witch hazel|Hamamélis de Chine|n=EAS;z=5-8
+virginiana|Common witch hazel|Hamamélis de Virginie|n=NAM;z=3-8;b=au
+japonica|Japanese witch hazel|Hamamélis du Japon|n=EAS;z=5-8
+x intermedia|Hybrid witch hazel|Hamamélis hybride|n=EUR;z=5-8
+vernalis|Ozark witch hazel|Hamamélis vernal|n=NAM;z=4-8
+@Corylopsis|Hamamelidaceae|shrub|4|5-8|OC+CC+ST|EAS|M|PS|S|3|2|sp|yellow|deciduous,fragrant,ornamental|-|M
+pauciflora|Buttercup winter hazel|Corylopsis pauciflore|z=6-8;h=3
+spicata|Spike winter hazel|Corylopsis en épi|z=5-8
+sinensis|Chinese winter hazel|Corylopsis de Chine|z=6-8
+@Fothergilla|Hamamelidaceae|shrub|3|4-8|CC+ST+OC|NAM|M|FP|S|3|2|sp|white|deciduous,fragrant,ornamental,autumn-colour|-|M
+gardenii|Dwarf fothergilla|Fothergilla nain|h=2;z=5-9
+major|Large fothergilla|Fothergilla majeur|z=4-8
+@Clethra|Clethraceae|shrub|3|3-9|ST+CC+OC|NAM|W|FP|S|3|2|su|white|deciduous,fragrant,wet-tolerant,coastal|-|H
+alnifolia|Summersweet|Clèthre à feuilles d'aulne|z=3-9
+barbinervis|Japanese clethra|Clèthre du Japon|n=EAS;h=5;z=5-8
+acuminata|Cinnamon clethra|Clèthre acuminé|z=5-8;h=5
+@Itea|Iteaceae|shrub|3|5-9|ST+OC+CC|NAM|W|PS|M|3|2|sp|white|deciduous,fragrant,wet-tolerant|-|M
+virginica|Virginia sweetspire|Itéa de Virginie|z=5-9
+ilicifolia|Holly-leaf sweetspire|Itéa à feuilles de houx|n=EAS;h=4;z=7-9;t=+evergreen,-deciduous
+@Physocarpus|Rosaceae|shrub|4|2-8|CC+OC|NAM|M|FP|F|2|2|sp|white|deciduous,ornamental,hedge|-|H
+opulifolius|Common ninebark|Physocarpe à feuilles d'obier|z=2-8
+capitatus|Pacific ninebark|Physocarpe du Pacifique|z=5-8;k=OC
+amurensis|Amur ninebark|Physocarpe de l'Amour|n=EAS;z=3-7
+@Potentilla#shrub|Rosaceae|shrub|2|2-7|CC+SA+OC|BOR|M|F|F|3|2|su|yellow|deciduous,ornamental,hardy|-|H
+fruticosa|Shrubby cinquefoil|Potentille arbustive|n=BOR,EUR,NAM,EAS;z=2-7
+@Hypericum|Hypericaceae|shrub|3|5-9|OC+ST+MD+CC|EUR|M|FP|F|3|2|su|yellow|ornamental,groundcover|-|H
+calycinum|Rose of Sharon (St John's wort)|Millepertuis à grandes fleurs|n=WAS;h=2;z=5-9;t=+evergreen,groundcover
+x inodorum|Tutsan hybrid|Millepertuis hybride|n=EUR;z=6-9;t=+semi-evergreen
+androsaemum|Tutsan|Toute-saine|n=EUR,MED;z=5-8;t=+semi-evergreen
+patulum|Golden cup St John's wort|Millepertuis étalé|n=EAS;z=6-9;t=+semi-evergreen
+hookerianum|Hooker's St John's wort|Millepertuis de Hooker|n=SAS;z=7-9;t=+evergreen
+olympicum|Olympic St John's wort|Millepertuis de l'Olympe|n=MED;h=2;z=6-9;t=+deciduous,drought-tolerant
+frondosum|Golden St John's wort|Millepertuis frondeux|n=NAM;z=5-8;t=+deciduous
+kalmianum|Kalm's St John's wort|Millepertuis de Kalm|n=NAM;h=2;z=4-8;t=+deciduous
+x moserianum|Gold flower|Millepertuis de Moser|n=EUR;h=2;z=6-9;t=+semi-evergreen
+perforatum|St John's wort|Millepertuis perforé|f=perennial;h=3;n=EUR,WAS;z=3-8;t=+herb,toxic,weedy;i=NAM,AUS,NZL,SAN
+@Fuchsia|Onagraceae|shrub|3|7-10|OC+MD+ST|SAN|M|PS|F|3|2|su,au|red|ornamental,deciduous,hummingbird|-|H
+magellanica|Hardy fuchsia|Fuchsia de Magellan|z=6-9;i=NZL,AUS,MAD
+x hybrida|Garden fuchsia|Fuchsia hybride|n=SAN;z=8-10
+triphylla|Honeysuckle fuchsia|Fuchsia triphylla|n=CAM;z=9-11;k=ST+TR
+boliviana|Bolivian fuchsia|Fuchsia de Bolivie|n=SAT;z=9-11;h=4
+excorticata|Kotukutuku|Kotukutuku|n=NZL;h=5;f=tree;z=8-10;k=OC
+procumbens|Creeping fuchsia|Fuchsia rampant|n=NZL;h=1;f=groundcover;z=8-10
+fulgens|Fulgens fuchsia|Fuchsia fulgens|n=CAM;z=9-11
+arborescens|Lilac fuchsia|Fuchsia arborescent|n=CAM;h=4;z=9-11
+@Escallonia|Escalloniaceae|shrub|4|7-9|OC+MD+ST|SAN|M|FP|F|3|3|su|pink|evergreen,hedge,coastal,salt-tolerant|-|H
+rubra|Red escallonia|Escallonia rouge|z=7-9;c=red
+x langleyensis|Langley escallonia|Escallonia de Langley|n=SAN;z=7-9
+macrantha|Large-flowered escallonia|Escallonia à grandes fleurs|z=7-9;c=red
+bifida|White escallonia|Escallonia blanc|h=5;z=8-10;c=white
+revoluta|Escallonia revoluta|Escallonia révoluté|z=8-10;c=white
+@Choisya|Rutaceae|shrub|4|7-10|OC+MD+ST|CAM|M|FP|M|3|2|sp|white|evergreen,fragrant,aromatic,hedge|-|H
+ternata|Mexican orange blossom|Oranger du Mexique|z=7-10
+x dewitteana|Aztec pearl|Choisya hybride|n=CAM;z=7-9;h=3
+arizonica|Arizona orange|Choisya d'Arizona|n=NAM;z=8-10;k=AR;h=3
+@Ceanothus|Rhamnaceae|shrub|4|7-10|MD+OC|NAM|D|F|F|3|3|sp|blue|evergreen,drought-tolerant,ornamental,nitrogen-fixer|-|H
+thyrsiflorus|Blueblossom|Ceanothus à thyrses|z=7-10;h=5;k=MD+OC
+impressus|Santa Barbara ceanothus|Ceanothus de Santa Barbara|z=8-10;h=3
+griseus|Carmel ceanothus|Ceanothus gris|z=8-10;h=3;k=MD+OC
+arboreus|Catalina ceanothus|Ceanothus arborescent|z=8-10;h=5;k=MD
+cuneatus|Buckbrush|Ceanothus cunéiforme|z=7-10;c=white
+americanus|New Jersey tea|Thé du New Jersey|z=4-8;t=+deciduous;c=white;k=ST+CC
+x delileanus|Hybrid ceanothus|Ceanothus de Delile|n=EUR;h=4;z=7-9;t=+deciduous;b=su
+gloriosus|Point Reyes ceanothus|Ceanothus glorieux|h=2;z=8-10;f=groundcover;k=MD+OC
+prostratus|Squaw carpet|Ceanothus prostré|h=1;z=7-9;f=groundcover;k=MD+CC
+velutinus|Snowbrush|Ceanothus velouté|h=4;z=6-9;c=white
+integerrimus|Deerbrush|Ceanothus entier|h=4;z=7-10;t=+deciduous;c=white
+spinosus|Greenbark ceanothus|Ceanothus épineux|h=5;z=8-10;k=MD
+megacarpus|Bigpod ceanothus|Ceanothus à grandes gousses|h=4;z=8-10;k=MD;c=white
+@Garrya|Garryaceae|shrub|4|7-10|MD+OC|NAM|D|FP|M|2|3|wi|green|evergreen,drought-tolerant,ornamental|-|M
+elliptica|Silk tassel bush|Garrya elliptique|z=8-10
+fremontii|Fremont's silk tassel|Garrya de Fremont|z=7-10;h=4
+@Fremontodendron|Malvaceae|shrub|5|8-10|MD+AR|NAM|D|F|F|3|2|sp|yellow|evergreen,drought-tolerant,irritant-hairs|-|M
+californicum|Flannel bush|Fremontodendron de Californie|z=8-10
+mexicanum|Mexican flannelbush|Fremontodendron du Mexique|z=9-10;n=CAM
+@Carpenteria|Hydrangeaceae|shrub|4|8-10|MD+OC|NAM|D|FP|M|3|2|su|white|evergreen,fragrant,drought-tolerant|-|M
+californica|Tree anemone|Carpenteria de Californie|z=8-10
+@Romneya|Papaveraceae|shrub|3|7-10|MD+AR|NAM|D|F|F|3|1|su|white|drought-tolerant,fragrant,ornamental|-|M
+coulteri|Matilija poppy|Pavot de Matilija|z=7-10
+@Dendromecon|Papaveraceae|shrub|4|8-10|MD+AR|NAM|D|F|M|3|2|sp|yellow|evergreen,drought-tolerant|-|M
+rigida|Bush poppy|Pavot arbustif|z=8-10
+@Aucuba|Garryaceae|shrub|4|6-10|OC+ST+MD|EAS|M|PS|M|1|2|sp|brown|evergreen,shade-loving,hedge,toxic,tolerates-pollution|-|H
+japonica|Spotted laurel|Aucuba du Japon|z=6-10
+@Fatsia|Araliaceae|shrub|4|7-10|OC+ST+MD|EAS|M|PS|M|3|2|au|white|evergreen,shade-loving,ornamental|-|H
+japonica|Japanese aralia|Fatsia du Japon|z=7-10
+@Nandina|Berberidaceae|shrub|4|6-10|ST+OC+MD+CC|EAS|M|FP|M|2|3|su|white|evergreen,berry,ornamental,toxic|-|H
+domestica|Heavenly bamboo|Bambou sacré|z=6-10;i=NAM
+@Osmanthus|Oleaceae|shrub|4|7-10|OC+ST+MD|EAS|M|FPS|S|3|2|au|white|evergreen,fragrant,hedge|-|H
+fragrans|Sweet osmanthus|Osmanthus odorant|z=8-11;h=5
+heterophyllus|Holly osmanthus|Osmanthus à feuilles variées|z=7-9
+delavayi|Delavay osmanthus|Osmanthus de Delavay|z=7-9;b=sp
+x burkwoodii|Burkwood osmanthus|Osmanthus de Burkwood|n=EUR;z=6-9;b=sp
+americanus|Devilwood|Osmanthus d'Amérique|n=NAM;h=5;z=6-9;k=ST;b=sp
+@Sarcococca|Buxaceae|shrub|3|6-9|OC+ST|EAS|M|PS|S|3|3|wi|white|evergreen,fragrant,shade-loving,groundcover|-|H
+confusa|Sweet box|Sarcocoque confus|z=7-9
+hookeriana|Himalayan sweet box|Sarcocoque de Hooker|n=SAS;z=6-9
+ruscifolia|Fragrant sweet box|Sarcocoque à feuilles de fragon|z=7-9
+humilis|Dwarf sweet box|Sarcocoque nain|h=2;z=6-9
+@Skimmia|Rutaceae|shrub|3|6-9|OC+ST|EAS|M|PS|S|3|3|sp|white|evergreen,fragrant,berry,shade-loving,toxic|-|H
+japonica|Japanese skimmia|Skimmia du Japon|z=6-9
+reevesiana|Reeves' skimmia|Skimmia de Reeves|z=7-9;h=2
+@Daphne|Thymelaeaceae|shrub|3|4-9|OC+CC+MD|EUR|M|FP|S|3|3|wi,sp|pink|fragrant,toxic,ornamental|-|H
+mezereum|Mezereon|Bois-joli|n=EUR;z=4-8;t=+deciduous
+odora|Winter daphne|Daphné odorant|n=EAS;z=7-9;t=+evergreen
+laureola|Spurge laurel|Daphné lauréole|n=EUR,MED;z=6-9;t=+evergreen
+cneorum|Garland flower|Daphné camélée|n=EUR;h=2;z=4-8;t=+evergreen
+x burkwoodii|Burkwood daphne|Daphné de Burkwood|n=EUR;z=4-8;t=+semi-evergreen
+bholua|Nepalese paper plant|Daphné du Népal|n=SAS;h=4;z=7-9;t=+semi-evergreen
+x transatlantica|Transatlantic daphne|Daphné transatlantique|n=EUR;z=5-9;t=+semi-evergreen
+gnidium|Flax-leaved daphne|Daphné garou|n=MED;z=8-10;t=+evergreen;c=white;b=su
+tangutica|Tangut daphne|Daphné de Chine|n=EAS;z=6-9;t=+evergreen
+@Pittosporum#extra|Pittosporaceae|shrub|4|8-10|OC+MD|NZL|M|FP|M|2|3|sp|brown|evergreen,hedge|-|L
+turneri|Turner's pittosporum|Pittosporum de Turner|z=8-10;q=L
+@Ruscus|Asparagaceae|shrub|2|7-10|OC+MD|MED|D|PS|S|1|3|wi|green|evergreen,shade-loving,berry,drought-tolerant|-|H
+aculeatus|Butcher's broom|Fragon petit houx|n=EUR,MED;z=7-9
+hypoglossum|Spineless butcher's broom|Fragon à langue|n=MED;z=7-9
+@Danae|Asparagaceae|shrub|3|6-9|OC+ST|WAS|M|PS|S|1|2|-|-|evergreen,shade-loving,berry|-|M
+racemosa|Alexandrian laurel|Laurier d'Alexandrie|z=6-9
+@Cistus|Cistaceae|shrub|3|7-10|MD+AR+OC|MED|D|F|F|3|2|sp,su|white|evergreen,drought-tolerant,aromatic,fire-prone|-|H
+ladanifer|Gum rockrose|Ciste ladanifère|n=MED;h=4;z=8-10;c=white
+x purpureus|Orchid rockrose|Ciste pourpre|n=MED;z=7-10;c=purple
+albidus|Grey-leaved rockrose|Ciste cotonneux|n=MED;z=8-10;c=pink;t=+grey-foliage
+salviifolius|Sage-leaved rockrose|Ciste à feuilles de sauge|n=MED;z=8-10;c=white
+monspeliensis|Montpellier rockrose|Ciste de Montpellier|n=MED;z=8-10;c=white
+creticus|Pink rockrose|Ciste de Crète|n=MED;z=8-10;c=pink
+incanus|Hoary rockrose|Ciste incane|n=MED;z=8-10;c=pink
+x hybridus|White rockrose|Ciste hybride|n=MED;z=7-10;c=white
+laurifolius|Laurel-leaved rockrose|Ciste à feuilles de laurier|n=MED;h=4;z=7-9;c=white
+populifolius|Poplar-leaved rockrose|Ciste à feuilles de peuplier|n=MED;h=4;z=7-9;c=white
+clusii|Clus' rockrose|Ciste de Clusius|n=MED;h=3;z=8-10;c=white
+x cyprius|Cyprus rockrose|Ciste de Chypre|n=MED;h=4;z=7-10;c=white
+parviflorus|Small-flowered rockrose|Ciste à petites fleurs|n=MED;z=8-10;c=pink
+crispus|Curled rockrose|Ciste crépu|n=MED;h=2;z=8-10;c=pink
+x pulverulentus|Sunset rockrose|Ciste pulvérulent|n=MED;z=8-10;c=pink
+@Helianthemum|Cistaceae|shrub|2|5-9|MD+OC+CC|EUR|D|F|M|3|2|sp,su|yellow|evergreen,drought-tolerant,groundcover,rock|-|H
+nummularium|Common rockrose|Hélianthème nummulaire|n=EUR,MED;z=5-8
+apenninum|White rockrose|Hélianthème des Apennins|n=EUR,MED;z=6-9;c=white
+x hybridum|Garden rockrose|Hélianthème hybride|n=EUR;z=5-8;c=mixed
+croceum|Saffron rockrose|Hélianthème safran|n=MED;z=7-9;c=orange
+@Lavandula|Lamiaceae|shrub|3|5-9|MD+OC+ST+CC|MED|D|F|F|3|2|su|purple|evergreen,aromatic,herb,drought-tolerant,hedge,fragrant|herb:any:half:plant:0|H
+angustifolia|English lavender|Lavande vraie|n=MED;z=5-9
+x intermedia|Lavandin|Lavandin|n=MED;z=5-9;h=3
+stoechas|French lavender|Lavande papillon|n=MED;z=7-9;k=MD;b=sp
+latifolia|Spike lavender|Lavande aspic|n=MED;z=6-9
+dentata|Toothed lavender|Lavande dentée|n=MED;z=8-10;b=yr
+multifida|Fern-leaf lavender|Lavande multifide|n=MED;z=8-10
+pedunculata|Spanish lavender|Lavande à pédoncules|n=MED;z=7-10;b=sp
+viridis|Green lavender|Lavande verte|n=MED;z=8-10;c=white;b=su
+lanata|Woolly lavender|Lavande laineuse|n=MED;z=6-9;t=+grey-foliage
+canariensis|Canary lavender|Lavande des Canaries|n=MED;z=9-11;b=sp
+@Rosmarinus|Lamiaceae|shrub|3|6-10|MD+OC+ST+AR|MED|D|F|M|3|2|sp,wi|blue|evergreen,aromatic,herb,drought-tolerant,hedge,culinary|herb:any:half:plant:0|H
+officinalis|Rosemary|Romarin|z=6-10;i=AUS
+@Santolina|Asteraceae|shrub|2|6-9|MD+OC+ST|MED|D|F|M|3|2|su|yellow|evergreen,aromatic,drought-tolerant,grey-foliage|-|H
+chamaecyparissus|Cotton lavender|Santoline petit cyprès|z=6-9
+rosmarinifolia|Green lavender cotton|Santoline à feuilles de romarin|z=6-9
+pinnata|Pinnate lavender cotton|Santoline pennée|z=7-9;q=M
+@Teucrium|Lamiaceae|shrub|3|7-10|MD+OC|MED|D|F|M|3|2|su|blue|evergreen,aromatic,drought-tolerant|-|M
+fruticans|Tree germander|Germandrée arbustive|n=MED;z=8-10;t=+grey-foliage
+chamaedrys|Wall germander|Germandrée petit chêne|n=MED,EUR;h=2;z=5-9;f=perennial;c=pink
+polium|Felty germander|Germandrée polium|n=MED;h=2;z=7-9;t=+grey-foliage
+marum|Cat thyme|Germandrée maritime|n=MED;h=2;z=8-10;t=+grey-foliage
+@Phlomis|Lamiaceae|shrub|3|7-10|MD+OC+ST|MED|D|F|M|3|2|su|yellow|evergreen,drought-tolerant,grey-foliage|-|H
+fruticosa|Jerusalem sage|Phlomis arbustif|n=MED;z=7-10
+italica|Italian phlomis|Phlomis d'Italie|n=MED;h=2;z=8-10;c=pink
+purpurea|Purple phlomis|Phlomis pourpre|n=MED;z=8-10;c=pink
+chrysophylla|Golden-leaf phlomis|Phlomis à feuilles dorées|n=WAS;z=8-10
+lanata|Dwarf Jerusalem sage|Phlomis laineux|n=MED;h=2;z=8-10
+@Perovskia|Lamiaceae|shrub|3|5-9|CC+MD+AR+OC|WAS|D|F|F|3|2|su,au|blue|deciduous,aromatic,drought-tolerant,grey-foliage|-|H
+atriplicifolia|Russian sage|Sauge de Russie|z=5-9
+abrotanoides|Afghan sage|Perovskia faux-aurone|z=5-9
+@Caryopteris|Lamiaceae|shrub|3|5-9|CC+OC+ST|EAS|D|F|F|3|2|au|blue|deciduous,aromatic,drought-tolerant|-|H
+x clandonensis|Bluebeard|Caryoptéris de Clandon|n=EUR;z=5-9
+incana|Common bluebeard|Caryoptéris gris|z=6-9
+@Vitex|Lamiaceae|shrub|4|6-10|ST+MD+AR|MED|D|F|F|3|2|su|blue|deciduous,aromatic,drought-tolerant|-|H
+agnus-castus|Chaste tree|Gattilier|n=MED,WAS;z=6-9
+negundo|Chinese chaste tree|Gattilier de Chine|n=EAS,SAS;z=6-9
+trifolia|Simpleleaf chaste tree|Gattilier à trois feuilles|n=SEA,PAC;h=4;z=9-12;k=TR;t=+coastal
+lucens|Puriri|Puriri|n=NZL;f=tree;h=5;z=9-11;k=OC;t=+evergreen
+@Lantana|Verbenaceae|shrub|3|8-12|ST+TR+MD+AR|CAM|D|F|F|3|2|yr|orange|evergreen,drought-tolerant,toxic|-|H
+camara|Lantana|Lantana|z=8-12;i=AUS,AFS,SAS,SEA,PAC,AFE,MAD
+montevidensis|Trailing lantana|Lantana rampant|n=SAN,SAT;h=2;z=8-11;c=purple
+@Duranta|Verbenaceae|shrub|4|9-12|ST+TR+MD|CAM|M|F|F|3|3|su|blue|evergreen,hedge,berry,toxic|-|M
+erecta|Golden dewdrop|Duranta érigé|z=9-12;i=AUS,PAC
+@Plumbago|Plumbaginaceae|shrub|3|8-11|ST+MD+TR|AFS|D|F|F|3|2|yr|blue|evergreen,drought-tolerant,climbing|-|H
+auriculata|Cape plumbago|Dentelaire du Cap|z=8-11
+zeylanica|White plumbago|Dentelaire blanche|n=SAS;z=9-12;c=white
+@Tecoma|Bignoniaceae|shrub|4|9-12|ST+TR+AR|CAM|D|F|F|3|3|yr|yellow|evergreen,drought-tolerant,hummingbird|-|M
+stans|Yellow bells|Tecoma jaune|z=9-12;i=AFS,AUS,PAC
+capensis|Cape honeysuckle|Chèvrefeuille du Cap|n=AFS;f=climber;h=4;z=9-11;c=orange;k=ST+MD
+@Brugmansia|Solanaceae|shrub|4|9-12|ST+TR+MD|SAT|M|FP|F|2|1|su,au|white|evergreen,fragrant,toxic,ornamental|-|H
+suaveolens|Angel's trumpet|Trompette des anges|z=9-11
+x candida|Hybrid angel's trumpet|Datura en arbre|n=SAT;z=9-11;h=4
+arborea|Tree angel's trumpet|Brugmansia arborescent|z=9-11
+sanguinea|Red angel's trumpet|Brugmansia rouge|z=8-11;c=orange
+versicolor|Ecuadorean angel's trumpet|Brugmansia versicolore|z=9-11;c=pink
+@Cestrum|Solanaceae|shrub|4|8-11|ST+MD+TR|CAM|M|FP|F|3|3|su|yellow|evergreen,fragrant,toxic|-|M
+nocturnum|Night-blooming jasmine|Jasmin de nuit|z=9-11;c=white
+parqui|Green cestrum|Cestrum parqui|n=SAN;z=7-10;t=+deciduous;i=AFS,AUS,NZL
+elegans|Red cestrum|Cestrum élégant|n=CAM;z=8-10;c=red
+aurantiacum|Orange cestrum|Cestrum orange|n=CAM;z=9-11;c=orange
+@Solanum#shrubs|Solanaceae|shrub|4|8-11|ST+MD+TR|SAT|M|FP|F|3|2|su|purple|toxic,evergreen|-|M
+rantonnetii|Blue potato bush|Morelle de Rantonnet|n=SAN;z=8-10
+mauritianum|Wild tobacco tree|Tabac sauvage|n=SAN,SAT;f=tree;z=9-11;i=AFS,AUS,NZL,PAC;c=purple
+pseudocapsicum|Jerusalem cherry|Cerisier de Jérusalem|n=SAT;h=3;z=9-11;c=white;i=AUS,NZL
+laciniatum|Kangaroo apple|Pomme de kangourou|n=AUS,NZL;h=4;z=8-10;c=purple
+aviculare|New Zealand nightshade|Morelle de Nouvelle-Zélande|n=NZL,AUS;h=4;z=8-10;c=purple
+@Abutilon|Malvaceae|shrub|4|8-11|ST+MD+TR+OC|SAT|M|FP|F|3|2|su,au|orange|evergreen,ornamental|-|M
+megapotamicum|Trailing abutilon|Abutilon de Rio Grande|n=SAT;z=8-10;c=yellow
+x hybridum|Flowering maple|Abutilon hybride|n=SAT;z=9-11;c=mixed
+pictum|Painted abutilon|Abutilon peint|n=SAT;z=9-11
+vitifolium|Vine-leaf abutilon|Abutilon à feuilles de vigne|n=SAN;h=5;z=8-10;c=blue
+@Clerodendrum|Lamiaceae|shrub|4|8-12|ST+TR+MD|SEA|M|FP|F|3|2|su|red|ornamental,fragrant|-|M
+thomsoniae|Bleeding heart vine|Clérodendron de Thomson|n=AFW;f=climber;h=4;z=10-12;c=red
+bungei|Rose glorybower|Clérodendron de Bunge|n=EAS;z=7-10;c=pink;t=+deciduous
+trichotomum|Harlequin glorybower|Clérodendron de Chine|n=EAS;h=5;z=6-9;c=white;t=+deciduous
+speciosissimum|Java glorybower|Clérodendron écarlate|n=SEA;h=4;z=10-12;c=red
+ugandense|Blue butterfly bush|Clérodendron de l'Ouganda|n=AFE;z=10-12;c=blue
+@Gardenia|Rubiaceae|shrub|4|8-11|ST+TR+MD|EAS|M|FP|S|3|2|su|white|evergreen,fragrant,acid-soil|-|H
+jasminoides|Cape jasmine|Gardénia|z=8-11
+thunbergia|White gardenia|Gardénia du Cap|n=AFS;f=tree;h=5;z=9-11;k=ST
+@Ixora|Rubiaceae|shrub|4|10-12|TR+ST|SAS|M|FP|M|3|2|yr|red|evergreen,ornamental,hedge|-|H
+coccinea|Jungle flame|Ixora écarlate|z=10-12
+chinensis|Chinese ixora|Ixora de Chine|n=SEA;z=10-12
+@Pentas|Rubiaceae|shrub|3|9-12|TR+ST|AFE|M|F|F|3|2|yr|pink|evergreen,hummingbird,ornamental|-|H
+lanceolata|Egyptian star cluster|Pentas|z=9-12
+@Hamelia|Rubiaceae|shrub|4|9-12|TR+ST|CAM|M|FP|F|3|3|yr|orange|evergreen,hummingbird|-|M
+patens|Firebush|Hamélia|z=9-12
+@Justicia|Acanthaceae|shrub|3|8-12|TR+ST|SAT|M|PS|F|3|2|su|pink|evergreen,ornamental|-|M
+brandegeeana|Shrimp plant|Plante crevette|n=CAM;z=9-12
+carnea|Brazilian plume flower|Justicia carné|n=SAT;z=9-12
+adhatoda|Malabar nut|Noyer de Malabar|n=SAS;h=4;z=10-12;c=white
+spicigera|Mexican honeysuckle|Chèvrefeuille du Mexique|n=CAM;z=9-12;c=orange
+@Russelia|Plantaginaceae|shrub|3|9-12|ST+TR|CAM|M|FP|F|3|2|yr|red|evergreen,hummingbird|-|M
+equisetiformis|Firecracker plant|Russelia|z=9-12
+@Calliandra|Fabaceae|shrub|4|9-12|ST+TR+AR|CAM|M|F|F|3|2|wi,sp|red|evergreen,nitrogen-fixer,hummingbird|-|M
+haematocephala|Red powder puff|Calliandra rouge|n=SAT;z=10-12
+eriophylla|Fairy duster|Calliandra duveteux|n=NAM;h=3;z=7-11;k=AR;w=D;t=+deciduous
+californica|Baja fairy duster|Calliandra de Basse-Californie|n=NAM;h=4;z=9-11;k=AR
+surinamensis|Pink powder puff|Calliandra du Surinam|n=SAT;z=10-12;c=pink
+@Caesalpinia|Fabaceae|shrub|4|8-12|ST+TR+AR|CAM|D|F|F|3|2|su|orange|thorny,drought-tolerant,nitrogen-fixer|-|M
+pulcherrima|Pride of Barbados|Flamboyant nain|z=9-12
+gilliesii|Bird of paradise bush|Oiseau de paradis arbustif|n=SAN;z=7-11;k=AR+ST;c=yellow
+mexicana|Mexican bird of paradise|Oiseau de paradis mexicain|n=CAM;z=8-11;c=yellow
+spinosa|Tara|Tara|n=SAT;f=tree;h=4;z=9-11;k=AR+MD;c=yellow
+@Cytisus|Fabaceae|shrub|4|5-9|OC+MD+CC|EUR|D|F|F|3|2|sp|yellow|nitrogen-fixer,drought-tolerant,toxic|-|H
+scoparius|Common broom|Genêt à balais|n=EUR;z=5-8;t=+deciduous;i=NAM,AUS,NZL,SAN,AFS
+x praecox|Warminster broom|Genêt précoce|n=EUR;h=3;z=6-9;t=+deciduous;c=white
+multiflorus|White Spanish broom|Genêt à fleurs blanches|n=MED;z=6-9;t=+deciduous;c=white
+battandieri|Moroccan broom|Genêt du Maroc|n=MED;h=5;z=8-10;t=+semi-evergreen,fragrant
+purgans|Provence broom|Genêt purgatif|n=MED;z=6-9;t=+evergreen
+decumbens|Prostrate broom|Genêt couché|n=EUR;h=1;z=6-9;f=groundcover
+striatus|Portuguese broom|Genêt strié|n=MED;z=7-9;c=white;i=AUS,NZL
+@Genista|Fabaceae|shrub|3|4-9|OC+MD+CC|EUR|D|F|F|3|2|sp,su|yellow|nitrogen-fixer,drought-tolerant,thorny|-|H
+tinctoria|Dyer's greenweed|Genêt des teinturiers|n=EUR,WAS;h=3;z=3-8;t=+deciduous
+lydia|Lydian broom|Genêt de Lydie|n=WAS;h=2;z=5-9;t=+deciduous
+hispanica|Spanish gorse|Genêt d'Espagne|n=MED;h=2;z=6-9;t=+thorny
+monspessulana|Montpellier broom|Genêt de Montpellier|n=MED;z=7-9;t=+evergreen;i=AUS,NZL,NAM,SAN,AFS
+aetnensis|Mount Etna broom|Genêt de l'Etna|n=MED;f=tree;h=5;z=7-9;t=+deciduous
+pilosa|Silky-leaf woadwaxen|Genêt poilu|n=EUR;h=2;z=5-8
+sagittalis|Arrow broom|Genêt ailé|n=EUR;h=2;z=5-8;f=groundcover
+@Spartium|Fabaceae|shrub|4|7-10|MD+OC+ST|MED|D|F|F|3|2|su|yellow|nitrogen-fixer,drought-tolerant,fragrant|-|H
+junceum|Spanish broom|Genêt d'Espagne|z=7-10;i=NAM,AUS,SAN,AFS
+@Ulex|Fabaceae|shrub|3|5-9|OC+MD|EUR|D|F|M|3|3|wi,sp|yellow|thorny,evergreen,nitrogen-fixer,coastal,fire-prone|-|H
+europaeus|Gorse|Ajonc d'Europe|z=6-9;i=AUS,NZL,NAM,SAN,AFS,PAC
+gallii|Western gorse|Ajonc de Le Gall|h=2;z=5-8;b=su,au
+minor|Dwarf gorse|Ajonc nain|h=2;z=5-8;b=su,au
+@Colutea|Fabaceae|shrub|4|5-9|MD+OC+CC|MED|D|F|F|3|2|su|yellow|deciduous,drought-tolerant,nitrogen-fixer|-|M
+arborescens|Bladder senna|Baguenaudier|z=5-9
+x media|Hybrid bladder senna|Baguenaudier hybride|n=EUR;z=5-9;c=orange
+@Caragana|Fabaceae|shrub|4|2-7|CC+SA+AR|EAS|D|F|F|3|2|sp|yellow|deciduous,nitrogen-fixer,hedge,drought-tolerant,hardy|-|H
+arborescens|Siberian pea shrub|Acacia jaune de Sibérie|z=2-7;n=EAS,BOR
+pygmaea|Pygmy peashrub|Caragana nain|h=3;z=3-7
+frutex|Russian peashrub|Caragana arbustif|n=WAS;z=3-7
+@Amorpha|Fabaceae|shrub|4|3-9|CC+ST+AR|NAM|M|F|F|3|2|su|purple|deciduous,nitrogen-fixer|-|M
+fruticosa|False indigo|Faux indigo|z=3-9;i=EUR
+canescens|Leadplant|Amorpha blanchâtre|h=3;z=2-9;t=+grey-foliage;f=perennial
+@Indigofera|Fabaceae|shrub|3|5-9|CC+ST+MD|EAS|D|F|F|3|2|su|pink|deciduous,nitrogen-fixer,drought-tolerant|-|M
+heterantha|Himalayan indigo|Indigotier de l'Himalaya|n=SAS;z=6-9
+tinctoria|True indigo|Indigotier des teinturiers|n=SAS;z=9-12;k=TR+ST;t=+dye
+kirilowii|Kirilow indigo|Indigotier de Kirilow|z=5-8
+@Lespedeza|Fabaceae|shrub|3|4-8|CC+ST|EAS|D|F|F|3|2|au|purple|deciduous,nitrogen-fixer|-|M
+thunbergii|Bush clover|Lespédèze de Thunberg|z=5-8
+bicolor|Shrub bush clover|Lespédèze bicolore|z=4-8;i=NAM
+@Wisteria#shrub|Fabaceae|shrub|3|5-9|CC+ST+OC|EAS|M|F|F|3|2|sp|purple|deciduous,nitrogen-fixer|-|L
+frutescens|American wisteria|Glycine d'Amérique|n=NAM;f=climber;h=5;z=5-9;w=W;q=M
+@Medicago#shrub|Fabaceae|shrub|3|8-10|MD+AR|MED|D|F|F|3|2|sp|yellow|evergreen,drought-tolerant,nitrogen-fixer|-|L
+arborea|Tree medick|Luzerne arborescente|z=8-10;i=AUS
+@Anthyllis|Fabaceae|shrub|2|7-10|MD|MED|D|F|M|3|2|sp|yellow|evergreen,drought-tolerant,coastal|-|L
+barba-jovis|Jupiter's beard|Barbe de Jupiter|z=8-10;h=3
