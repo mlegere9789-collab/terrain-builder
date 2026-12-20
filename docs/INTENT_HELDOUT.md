@@ -63,11 +63,11 @@ Frozen by SHA-256 (`IntentFixRoundTests`):
 
 Raw output: `docs/INTENT_HELDOUT_ROUND2_RUN.txt`.
 
-| Set | Right | Share | Plan with wrong values | Plan shown as confident where a question or nothing was expected | Question where a plan was expected | Nothing where a plan or a question was expected | "Not available yet" where nothing was expected |
-|---|---|---|---|---|---|---|---|
-| English | 54 of 62 | 87.1 % | 0 | 0 | 3 | 4 | 0 |
-| French | 55 of 60 | 91.7 % | 0 | 0 | 2 | 3 | 0 |
-| **Both** | **109 of 122** | **89.3 %** | 0 | 0 | 5 | 7 | 0 |
+| Set | Right | Share | A plan with another operation than expected | A question where a plan or nothing was expected | Nothing where a plan, a question or "not available yet" was expected | Confidently wrong (a plan shown as confident where a question or nothing was expected) |
+|---|---|---|---|---|---|---|
+| English | 54 of 62 | 87.1 % | 1 | 3 | 4 | 0 |
+| French | 55 of 60 | 91.7 % | 0 | 2 | 3 | 0 |
+| **Both** | **109 of 122** | **89.3 %** | 1 | 5 | 7 | 0 |
 
 One plan used another operation than expected (`add three hundred and thirty people walking` became `figure.add_person count=330 activity=Walk` where `figure.add_crowd count=330` was written; the count is right). Not one of the audit's classes was missed: all signs, left/right, `moitié moins`, `1m95`, numerals, `half a dozen`, ranges, sunrise/sunset, `24 h`, signed coordinates and the unwanted-sign questions were right. The 13 misses were of the ordinary kind:
 
@@ -77,4 +77,4 @@ One plan used another operation than expected (`add three hundred and thirty peo
 
 ## What was done afterwards, and what it means
 
-General rules were added for those classes (formal imperatives of rotate and move, more cancel phrases, `something` and `anything` as no object, a sun mention with no verb and no time is not a request, rainfall and precipitation as weather words, `lower ... to N m` as an absolute height) and tested with **new** wordings in the dev sets (`lower the building to 12 m`, `cancel this`, `I love the sun`, `show me the rainfall for this site`, `add anything`, `tournez-le de 25 degrés ...`, ...), not with the round-two phrases. **Round two is therefore spent too**: any later score on it measures memory. The honest figure for phrases a stranger might write, from a set the parser had not met, is the one above: **about 89 %** right and **no plan with a wrong value**, from a set written by the same agent that wrote the fixes (see the first round's remarks on how optimistic that is). The 14 audit classes were written into the set on purpose, so the share of the *other* phrases (the ordinary mix) is the better estimate of generalisation: 109 of 122 overall, and 13 misses of which none changed a document.
+General rules were added for those classes (formal imperatives of rotate and move, more cancel phrases, `something` and `anything` as no object, a sun mention with no verb and no time is not a request, rainfall and precipitation as weather words, `lower ... to N m` as an absolute height) and tested with **new** wordings in the dev sets (`lower the building to 12 m`, `cancel this`, `I love the sun`, `show me the rainfall for this site`, `add anything`, `tournez-le de 25 degrés ...`, ...), not with the round-two phrases. **Round two is therefore spent too**: any later score on it measures memory. The honest figure for phrases a stranger might write, from a set the parser had not met, is the one above: **about 89 %** right and **no plan with a wrong value** and none shown as confident where a question or nothing was expected, from a set written by the same agent that wrote the fixes (see the first round's remarks on how optimistic that is). The 14 audit classes were written into the set on purpose, so the share of the *other* phrases (the ordinary mix) is the better estimate of generalisation: 109 of 122 overall, and 13 misses: 12 were a question or nothing where something else was expected (nothing would have been applied), and one was a plan with another operation than expected, shown for confirmation like every plan.
