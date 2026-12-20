@@ -219,7 +219,7 @@ Before you start: Rhino 8 open, **Panels > Terrain Builder** open. The first fou
 
 ### AP-9. Download one tile
 
-**Do and expect:** Same place, choose *Download*: a question gives the number of files, their size, the provider, and the credit and licence; answer Yes. Expected: a progress line per file, then *N file(s) in <folder>* where the folder is `<your Terrain Builder output folder>\terrain-data\<place>\<provider>`. In that folder each file has a `.provenance.json` beside it showing the provider, the credit, the licence, the address and a SHA-256. The files are already in the job (open the wizard: they are listed as sources). Run the same download again: the files are reported as already there and nothing is fetched again.
+**Do and expect:** Same place, choose *Download*: a question gives the number of files, their size, the provider, and the credit and licence; answer Yes. Expected: a progress line per file, then *N file(s) in <folder>* where the folder is `<your Terrain Builder output folder>/terrain-data/<place>/<provider> (backslashes on Windows)`. In that folder each file has a `.provenance.json` beside it showing the provider, the credit, the licence, the address and a SHA-256. The files are already in the job (open the wizard: they are listed as sources). Run the same download again: the files are reported as already there and nothing is fetched again.
 
 **Send back:** the folder listing and one `.provenance.json`.
 

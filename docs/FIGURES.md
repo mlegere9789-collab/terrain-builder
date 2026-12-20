@@ -18,5 +18,5 @@ Library `Terra.Figures` (no Rhino types, multi-targeted like the other libraries
 - The size tables are general references; the user scales them (`PopulationScale`) or types the height. Nothing is specific to a country.
 - The pose solver is kinematic: it has no physics. Balance is checked for still poses only; walking and running are single frames of a cycle (`Moment of the movement`).
 - Animals are stylised; flying and floating poses have no ground contact by design.
-- Rhino-facing code (window, prompts, blocks, materials, textures, ray against terrain, undo) is compile-only here: see the numbered steps in `docs/RHINO_VERIFICATION.md`, section M-FIGURES.
+- Rhino-facing code (window, prompts, blocks, materials, textures, ray against terrain, undo) is compile-only here: see the numbered steps in `docs/RHINO_VERIFICATION.md`, section "People, animals and crowds".
 - Textures are generated procedurally and written next to the document as PNG files referenced by the materials (not embedded in the 3dm); step 7 of the Rhino checks asks the owner to confirm what happens when the file is moved.

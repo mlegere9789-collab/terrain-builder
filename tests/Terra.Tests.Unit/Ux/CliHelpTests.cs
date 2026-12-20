@@ -186,6 +186,19 @@ public sealed class CliHelpTests
 	[Fact]
 	public void TheLanguageFlagIsGivenToEachCommandInTheSpellingItsParserReads()
 	{
+		bool was = Localization.French;
+		try
+		{
+			SpellingChecks();
+		}
+		finally
+		{
+			Localization.French = was;
+		}
+	}
+
+	private static void SpellingChecks()
+	{
 		// city and env read --french; the commands with a --lang parser read --lang; the others read neither and must not get a stray word
 		string[] city = CliHelp.NormaliseLanguage(new[] { "city", "a.laz", "--lang", "fr" }, out bool? f1, out string e1);
 		Assert.Equal(new[] { "city", "a.laz", "--french" }, city);
@@ -228,6 +241,40 @@ internal static class RepoRoot
 				d = System.IO.Path.GetDirectoryName(d);
 			}
 			return d ?? throw new InvalidOperationException("Terrain.sln not found above " + AppContext.BaseDirectory);
+		}
+	}
+}
+
+/// <summary>The traceability rows of the user-experience fixes name tests that exist.</summary>
+public sealed class UxTraceabilityTests
+{
+	[Fact]
+	public void EveryUxFixRowNamesRealTestsAndEveryUxTestIsNamedByARow()
+	{
+		using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(RepoRoot.Path, "docs/traceability_expansion.json")));
+		var rows = doc.RootElement.GetProperty("rows").EnumerateArray().Where(r => r.GetProperty("id").GetString().StartsWith("FUX-", StringComparison.Ordinal)).ToList();
+		Assert.True(rows.Count >= 11);
+		var named = new HashSet<string>();
+		System.Reflection.Assembly asm = typeof(UxTraceabilityTests).Assembly;
+		foreach (var row in rows)
+		{
+			var tests = row.GetProperty("tests").EnumerateArray().Select(t => t.GetString()).ToList();
+			Assert.NotEmpty(tests);
+			foreach (string t in tests)
+			{
+				int dot = t.LastIndexOf('.');
+				Type type = asm.GetType(t.Substring(0, dot));
+				Assert.True(type != null, t);
+				Assert.True(type.GetMethod(t.Substring(dot + 1)) != null, t);
+				named.Add(t);
+			}
+		}
+		foreach (Type type in asm.GetTypes().Where(x => x.Namespace == "Terra.Tests.Ux" && x != typeof(UxTraceabilityTests)))
+		{
+			foreach (var m in type.GetMethods().Where(x => x.GetCustomAttributes(typeof(FactAttribute), false).Length + x.GetCustomAttributes(typeof(TheoryAttribute), false).Length > 0))
+			{
+				Assert.True(named.Contains(type.FullName + "." + m.Name), type.FullName + "." + m.Name + " is not named by a FUX row");
+			}
 		}
 	}
 }
