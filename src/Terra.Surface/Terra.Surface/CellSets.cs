@@ -71,7 +71,7 @@ public static class CellSets
 					(int, int) tuple2 = (tuple.Item1, tuple.Item2);
 					int dir2 = tuple.Item3;
 					cur = tuple2;
-					if (!edges.TryGetValue(cur, out List<(int, int, int)> value))
+					if (!edges.TryGetValue(cur, out List<(int di, int dj, int dir)> value))
 					{
 						break;
 					}
@@ -117,7 +117,7 @@ public static class CellSets
 		return list;
 		void Add(int i, int j, int i2, int j2, int dir)
 		{
-			if (!edges.TryGetValue((i, j), out List<(int, int, int)> value2))
+			if (!edges.TryGetValue((i, j), out List<(int di, int dj, int dir)> value2))
 			{
 				value2 = (edges[(i, j)] = new List<(int, int, int)>());
 			}

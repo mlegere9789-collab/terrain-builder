@@ -309,7 +309,7 @@ public sealed class PointTinModel
 			throw new TerraException(new Msg("E174", Severity.Block, "The thinning cell must be larger than zero.", cell.ToString(CultureInfo.InvariantCulture), "Enter a cell size in metres."));
 		}
 		double num = cell * unitsPerMetre;
-		Dictionary<(long, long), (int, double)> dictionary = new Dictionary<(long, long), (int, double)>();
+		Dictionary<(long, long), (int idx, double d2)> dictionary = new Dictionary<(long, long), (int idx, double d2)>();
 		for (int j = 0; j < u.Length; j++)
 		{
 			long num2 = (long)Math.Floor((double)u[j] / num);

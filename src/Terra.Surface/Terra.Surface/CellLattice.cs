@@ -21,7 +21,6 @@ public sealed class CellLattice
 	public CellLattice(double[] v, int[] t, List<int> loop)
 	{
 		double[] v2 = v;
-		base._002Ector();
 		Xs = (from x in loop.Select((int i) => v2[3 * i]).Distinct()
 			orderby x
 			select x).ToArray();
