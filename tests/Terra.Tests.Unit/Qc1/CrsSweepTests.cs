@@ -292,7 +292,11 @@ public class CrsSweepTests
 			seen.Add(code);
 			CrsTransformer t = CrsTransformer.Create("EPSG:" + c[1].GetInt32().ToString(CultureInfo.InvariantCulture), "EPSG:" + code.ToString(CultureInfo.InvariantCulture));
 			(double x, double y, double _) = t.Transform(c[2].GetDouble(), c[3].GetDouble());
-			Assert.True(Math.Abs(x - c[4].GetDouble()) < 0.005 && Math.Abs(y - c[5].GetDouble()) < 0.005, "EPSG:" + code + ": Terra " + x + ", " + y + " against PROJ " + c[4].GetDouble() + ", " + c[5].GetDouble());
+			// the coordinates come in the CRS's own axis order: northing then westing for the Greenland and Faroe zones, westing then northing for the Icelandic ones
+			bool northFirst = CrsRegistry.Get("EPSG:" + code.ToString(CultureInfo.InvariantCulture)).AxisDirections[0] == 'N';
+			double ex = northFirst ? c[5].GetDouble() : c[4].GetDouble();
+			double ey = northFirst ? c[4].GetDouble() : c[5].GetDouble();
+			Assert.True(Math.Abs(x - ex) < 0.005 && Math.Abs(y - ey) < 0.005, "EPSG:" + code + ": Terra " + x + ", " + y + " against PROJ " + ex + ", " + ey);
 			(double lon, double lat, double _) = t.Inverse.Transform(x, y);
 			Assert.True(Math.Abs(lon - c[2].GetDouble()) < 1e-7 && Math.Abs(lat - c[3].GetDouble()) < 1e-7, "EPSG:" + code + " round trip");
 		}

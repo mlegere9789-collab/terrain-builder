@@ -54,3 +54,14 @@ The reference points (PROJ's answers) are in `tests/Terra.Tests.Unit/Geodesy/Dat
 * A foot-based tutorial tile does not exist because the pipeline refuses horizontal feet (E207). The 58 valid CRS of `docs/CRS_NOT_IMPLEMENTED.md` (Colombia Urban 32, azimuthal equidistant 9, Krovak modified 4, Laborde 2, ...) are not implemented: each needs a projection written and checked against PROJ.
 * Rhino-layer changes (N-2, N-6, N-16, N-17) are compile-only here; the owner's steps are in `docs/RHINO_VERIFICATION.md` (CO-8, CO-57, CO-58).
 * The language-layer changes alter the text of 1.0.0 questions and quantity reading; the differential allow-list (`IntentionalDiffs.txt`) is owned by another branch and has to be regenerated after the merge for the items that touch `CrsParser.Parse("RGF93")`, `GeodeticDatum`/`HelmertShift` dumps, `TutorialData`, the string tables and the ballpark of `CrsTransformer`.
+
+## Failing first
+
+The tests of this round that compile against master 1151b0a (the sweep, the language-layer phrases and questions, the datum and ballpark tests; 60 of the 149 tests of `tests/Terra.Tests.Unit/Qc1`, run in a clean worktree of 1151b0a with only the new test files and data copied in) gave **52 failures and 8 passes** there; on this branch all pass. The others (`CrsChoices`, `TutorialCatalog`, the not-implemented message, the polyconic, the west-orientated conic, the source guards of the Rhino layer) test code that did not exist on master, so they cannot compile there.
+
+## Commits
+
+* `544dccd`: N-1, N-12, N-13, N-14, the datums without an operation (generator, registry, `CrsTransformer`, projections, sweep tool and reference).
+* `66d2915`: N-2 to N-6, N-8 to N-11, N-15 to N-20 (language layer, positions, RGF93, tutorial, `Place.Crs` drop-down, undo, texts, tests, traceability rows).
+* `fd5f5ff`: guard fixes (allow-list of the place guard, literal English, French "plug-in"), `50m2` stays an area, verification steps.
+* the merge of master 10dccb8 and the commits after it (west-orientated Lambert reference, docs).
