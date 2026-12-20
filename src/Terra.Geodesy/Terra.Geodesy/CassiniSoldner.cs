@@ -104,7 +104,7 @@ public sealed class CassiniSoldner : MapProjection
 		if (Math.Abs(sinBp) < 1E-14)
 		{
 			x = _a * lam;
-			y = _a * (-_m0);
+			y = _a * (0.0 - _m0);
 			return;
 		}
 		double num2 = Math.Atan(lam * Math.Cos(num));
