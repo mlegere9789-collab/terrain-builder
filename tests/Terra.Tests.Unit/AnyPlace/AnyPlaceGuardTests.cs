@@ -14,6 +14,7 @@ using Xunit;
 namespace Terra.Tests.AnyPlace;
 
 /// <summary>Guards for the module: localisation, command source rules, documents, provenance, traceability.</summary>
+[Collection("Localization")]
 public class AnyPlaceGuardTests
 {
 	private static string Src(params string[] parts)

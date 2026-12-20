@@ -485,13 +485,12 @@ public class CityUpdateTests
 	[Fact]
 	public void TheUpdateIsMuchFasterThanTheFirstRun()
 	{
+		// "faster" is judged by the work done (roofs fitted), not by the clock: wall-clock ratios fail on a loaded machine
 		CityCloud a = CityTestData.Cloud("rows", true);
-		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
 		CityResult first = CityBuilder.Build(new CityRequest { Cloud = a, Options = new CityOptions { Threads = 1 } });
-		long t1 = sw.ElapsedMilliseconds;
-		sw.Restart();
-		CityBuilder.Update(new CityRequest { Cloud = CityTestData.Cloud("rows", true), Options = new CityOptions { Threads = 1 } }, first.Model);
-		long t2 = sw.ElapsedMilliseconds;
-		Assert.True(t2 <= t1 + 150, "update " + t2 + " ms, first run " + t1 + " ms");
+		Assert.True(first.Processed > 0, "the first run fits the roofs");
+		CityResult up = CityBuilder.Update(new CityRequest { Cloud = CityTestData.Cloud("rows", true), Options = new CityOptions { Threads = 1 } }, first.Model);
+		Assert.Equal(0, up.Processed);
+		Assert.Equal(new int[4] { first.Model.Objects.Count, 0, 0, 0 }, up.UpdateCounts);
 	}
 }

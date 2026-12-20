@@ -13,6 +13,7 @@ using Xunit;
 namespace Terra.Tests.AnyPlace;
 
 /// <summary>Nothing in the engine may be specific to one country: no default coordinate system, no default credit, no foreign warnings.</summary>
+[Collection("Localization")]
 public class NoCountryDefaultsTests
 {
 	private static string Temp()

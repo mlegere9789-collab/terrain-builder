@@ -12,6 +12,7 @@ using Xunit;
 namespace Terra.Tests.RenderTests;
 
 /// <summary>The repository's source rules, applied to the Render module's own files only: comments never swallow code, option names are letters and digits, prompts accept Enter and have no English literal, units come from one table, heavy work runs on worker threads, no object is added without a stamp, the library works on .NET Framework 4.8 and is culture independent, the dialog scrolls and fits a small screen.</summary>
+[Collection("Localization")]
 public class RenderGuardTests
 {
 	private static string Root()

@@ -187,32 +187,4 @@ public class RenderLocalisationTests
 		Assert.True(same.Count == 0, "untranslated: " + string.Join(", ", same));
 	}
 
-	[Fact]
-	public void TheCommandLineModesListsEverythingInBothLanguages()
-	{
-		RenderEstimator.SetCalibrationForTests(250000.0);
-		try
-		{
-			StringWriter o = new StringWriter(), e = new StringWriter();
-			Assert.Equal(0, RenderCommandLine.Run(new[] { "render", "modes" }, o, e));
-			string en = o.ToString();
-			foreach (string w in new[] { "draft", "good", "best", "aerial", "top", "street", "panorama", "gltf", "glb", "usda", "usdz", "turntable", "year", "day", "Estimated time", "Quality levels" })
-			{
-				Assert.Contains(w, en);
-			}
-			StringWriter of = new StringWriter();
-			Assert.Equal(0, RenderCommandLine.Run(new[] { "render", "modes", "--lang", "fr" }, of, e));
-			string fr = of.ToString();
-			Assert.Contains("Durée estimée", fr);
-			Assert.Contains("Niveaux de qualité", fr);
-			Assert.Contains("environ", fr);
-			Assert.DoesNotContain("render.", fr);
-			Assert.DoesNotContain("render.", en);
-			Assert.False(Localization.French, "the language is put back");
-		}
-		finally
-		{
-			RenderEstimator.SetCalibrationForTests(0.0);
-		}
-	}
 }

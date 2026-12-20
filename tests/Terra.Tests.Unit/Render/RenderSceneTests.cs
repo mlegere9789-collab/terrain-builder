@@ -231,20 +231,24 @@ public class RenderSceneTests
 	[Fact]
 	public void BakedMaterialsAreSharedAcrossBanksThroughTheCache()
 	{
-		MaterialBank.ClearCache();
+		// a private store: other tests bake through the process-wide one at the same time
+		MaterialBank.BakeStore store = new MaterialBank.BakeStore();
 		RenderScene a = new RenderScene(), b = new RenderScene();
-		new MaterialBank(a) { TextureSize = 256 }.FromLibrary("roof-slate");
-		int n = MaterialBank.CachedBakes;
-		new MaterialBank(b) { TextureSize = 256 }.FromLibrary("roof-slate");
-		Assert.Equal(n, MaterialBank.CachedBakes);
+		new MaterialBank(a) { TextureSize = 256, Store = store }.FromLibrary("roof-slate");
+		int n = store.Count;
+		Assert.Equal(1, n);
+		new MaterialBank(b) { TextureSize = 256, Store = store }.FromLibrary("roof-slate");
+		Assert.Equal(n, store.Count);
 		Assert.Same(a.Textures[0].Data, b.Textures[0].Data);
 		RenderScene c = new RenderScene();
-		new MaterialBank(c) { TextureSize = 64 }.FromLibrary("roof-slate");
-		Assert.Equal(n, MaterialBank.CachedBakes);
+		new MaterialBank(c) { TextureSize = 64, Store = store }.FromLibrary("roof-slate");
+		Assert.Equal(n, store.Count);
 		Assert.Equal(64, c.Textures[0].Width);
 		Assert.Equal(64 * 64 * 3, c.Textures[0].Data.Length);
-		new MaterialBank(c) { TextureSize = 512 }.FromLibrary("roof-slate");
-		Assert.Equal(n + 1, MaterialBank.CachedBakes);
+		new MaterialBank(c) { TextureSize = 512, Store = store }.FromLibrary("roof-slate");
+		Assert.Equal(n + 1, store.Count);
+		store.Clear();
+		Assert.Equal(0, store.Count);
 	}
 
 	private static Cy.CityModel OneHouse(Cy.RoofType roof, double w = 12, double d = 9, double h = 9)

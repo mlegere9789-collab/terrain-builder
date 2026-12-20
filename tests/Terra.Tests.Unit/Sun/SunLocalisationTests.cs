@@ -11,6 +11,7 @@ using Xunit;
 namespace Terra.Tests.Sun;
 
 /// <summary>Every message code and every string key of the Sun module has an English and a French text; no placeholder is lost in translation; the sources use no key that is missing.</summary>
+[Collection("Localization")]
 public class SunLocalisationTests
 {
 	private static string RepoRoot()

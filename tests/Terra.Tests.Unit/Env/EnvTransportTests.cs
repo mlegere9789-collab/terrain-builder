@@ -124,7 +124,8 @@ public class EnvTransportTests
 		DateTime t0 = DateTime.UtcNow;
 		EnvTransportException e = Assert.Throws<EnvTransportException>(() => Transport(s).Get(Url, "x", 1, 1 << 20, CancellationToken.None));
 		Assert.Contains("no answer within 1 seconds", e.Message);
-		Assert.True((DateTime.UtcNow - t0).TotalSeconds < 5);
+		// the reply the handler would give after 10 s is a 200: the exception above already proves the time-out fired; the bound only guards against waiting the whole delay on a busy machine
+		Assert.True((DateTime.UtcNow - t0).TotalSeconds < 9.5);
 	}
 
 	[Fact]

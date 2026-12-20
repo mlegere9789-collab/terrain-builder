@@ -304,53 +304,6 @@ public class RenderFeatureTests
 		Assert.True(o.Lod.TrianglesAfter < o.Lod.TrianglesBefore);
 	}
 
-	[Fact]
-	public void PresetsAreOrderedAndTheEstimateGrowsWithTheWork()
-	{
-		QualityPlan d = QualityPlan.Create(QualityPreset.Draft, 1280, 720), g = QualityPlan.Create(QualityPreset.Good, 1280, 720), b = QualityPlan.Create(QualityPreset.Best, 1280, 720);
-		Assert.True(d.Samples < g.Samples && g.Samples < b.Samples);
-		Assert.True(d.MaxBounces <= g.MaxBounces && g.MaxBounces <= b.MaxBounces);
-		Assert.True(d.TextureSize < g.TextureSize && g.TextureSize < b.TextureSize);
-		Assert.True(d.TriangleBudget < g.TriangleBudget && g.TriangleBudget < b.TriangleBudget);
-		RenderEstimator.SetCalibrationForTests(200000.0);
-		try
-		{
-			double ed = RenderEstimator.Estimate(300000, d, 4), eg = RenderEstimator.Estimate(300000, g, 4), eb = RenderEstimator.Estimate(300000, b, 4);
-			Assert.True(ed < eg && eg < eb);
-			Assert.True(RenderEstimator.Estimate(3000000, g, 4) > RenderEstimator.Estimate(30000, g, 4));
-			QualityPlan big = g.Clone();
-			big.Width = 2560;
-			big.Height = 1440;
-			Assert.InRange(RenderEstimator.Estimate(300000, big, 4) / eg, 2.5, 4.5);
-			Assert.True(RenderEstimator.Estimate(300000, g, 1) > RenderEstimator.Estimate(300000, g, 8));
-			// a thousand times slower machine: the estimate scales
-			RenderEstimator.SetCalibrationForTests(200.0);
-			Assert.True(RenderEstimator.Estimate(300000, g, 4) > 100.0 * eg);
-		}
-		finally
-		{
-			RenderEstimator.SetCalibrationForTests(0.0);
-		}
-	}
-
-	[Fact]
-	public void TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser()
-	{
-		RenderScene s = RenderExportTests.SampleScene(false, false);
-		QualityPlan plan = QualityPlan.Create(QualityPreset.Draft, 160, 90);
-		plan.Samples = 16;
-		RtScene rt = RtScene.Build(s);
-		SkyModel sky = s.BuildSky();
-		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
-		PathTracer.Render(s, rt, sky, plan.ToSettings(1, 2), CancellationToken.None, null);
-		double real = sw.Elapsed.TotalSeconds;
-		double model = RenderEstimator.Estimate(s.TriangleCount, plan, 2) - RenderEstimator.SetupSeconds(s.TriangleCount);
-		double probe = RenderEstimator.Probe(s, rt, sky, plan, 2);
-		Assert.InRange(model / real, 1.0 / 3.5, 3.5);
-		Assert.InRange(probe / real, 1.0 / 3.0, 3.0);
-		Assert.True(RenderEstimator.PathsPerSecondPerThread > 1000.0);
-	}
-
 	[Theory]
 	[InlineData(4.0, "seconds", 4.0)]
 	[InlineData(23.0, "seconds", 25.0)]

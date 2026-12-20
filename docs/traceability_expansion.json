@@ -3309,10 +3309,10 @@
    "module": "M6 Render",
    "feature": "Quality presets and the estimated time (model, probe, phrasing)",
    "tests": [
-    "Terra.Tests.RenderTests.RenderFeatureTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
-    "Terra.Tests.RenderTests.RenderFeatureTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
+    "Terra.Tests.RenderTests.RenderTimingTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
+    "Terra.Tests.RenderTests.RenderTimingTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
     "Terra.Tests.RenderTests.RenderFeatureTests.TimesAreDescribedForPeople",
-    "Terra.Tests.RenderTests.RenderSettingsTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
+    "Terra.Tests.RenderTests.RenderTimingTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
    ]
   },
   {
@@ -3375,7 +3375,7 @@
     "Terra.Tests.RenderTests.RenderLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
     "Terra.Tests.RenderTests.RenderLocalisationTests.TheEnglishTextsInTheTablesAreTheTemplatesOfTheCode",
     "Terra.Tests.RenderTests.RenderLocalisationTests.EverySourceKeyExistsInBothLanguagesAndEveryRenderKeyIsUsed",
-    "Terra.Tests.RenderTests.RenderLocalisationTests.TheCommandLineModesListsEverythingInBothLanguages"
+    "Terra.Tests.RenderTests.RenderTimingTests.TheCommandLineModesListsEverythingInBothLanguages"
    ]
   },
   {

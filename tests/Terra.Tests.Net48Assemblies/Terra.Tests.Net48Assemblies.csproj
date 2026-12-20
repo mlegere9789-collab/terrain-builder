@@ -28,6 +28,7 @@
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Net48Host.cs" />
     <Compile Include="../Terra.Tests.Unit/**/*.cs" Exclude="../Terra.Tests.Unit/obj/**;../Terra.Tests.Unit/bin/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="../Terra.Tests.Unit/AnyPlace/Fixtures/**/*" LogicalName="fx/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="../Terra.Tests.Unit/Sun/Data/**" Link="Sun/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

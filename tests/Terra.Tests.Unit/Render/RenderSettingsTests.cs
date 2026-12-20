@@ -307,30 +307,4 @@ public class RenderSettingsTests
 		Assert.Empty(Names.Where(n => !reach.Contains(n)));
 	}
 
-	[Fact]
-	public void TheEstimateInTheWizardGrowsWithQualityAndFrames()
-	{
-		RenderEstimator.SetCalibrationForTests(300000.0);
-		try
-		{
-			RenderWizardModel m = new RenderWizardModel(new RenderOptions(), new SunOptions()) { SceneTriangles = 200000 };
-			m.Options.Quality = RenderQuality.Draft;
-			double d = m.EstimateSeconds();
-			m.Options.Quality = RenderQuality.Best;
-			double b = m.EstimateSeconds();
-			Assert.True(b > 10.0 * d);
-			m.Action = RenderAction.Animation;
-			m.Options.AnimationFrames = 10;
-			double a = m.EstimateSeconds();
-			Assert.InRange(a / b, 9.0, 11.0);
-			m.EstimatePhrase(out string key, out string value);
-			Assert.StartsWith("render.time.", key);
-			Assert.True(double.Parse(value, System.Globalization.CultureInfo.InvariantCulture) > 0.0);
-			Assert.NotEmpty(RenderWizardModel.WidthChoices);
-		}
-		finally
-		{
-			RenderEstimator.SetCalibrationForTests(0.0);
-		}
-	}
 }

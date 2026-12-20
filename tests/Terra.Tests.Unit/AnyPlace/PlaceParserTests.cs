@@ -6,6 +6,7 @@ using Xunit;
 
 namespace Terra.Tests.AnyPlace;
 
+[Collection("Localization")]
 public class PlaceParserTests
 {
 	private static PlaceFix P(string s)

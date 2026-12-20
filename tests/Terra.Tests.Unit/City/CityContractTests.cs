@@ -153,6 +153,7 @@ public class CitySettingsTests
 	}
 }
 
+[Collection("Localization")]
 public class CityMessageCatalogTests
 {
 	private static readonly Regex Ph = new Regex("\\{(\\d+)\\}", RegexOptions.CultureInvariant);
@@ -543,6 +544,7 @@ public class CityShellGuardTests
 	}
 }
 
+[Collection("Localization")]
 public class CityDialogModelTests
 {
 	[Fact]

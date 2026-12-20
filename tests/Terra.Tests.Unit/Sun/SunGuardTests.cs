@@ -12,6 +12,7 @@ using Xunit;
 namespace Terra.Tests.Sun;
 
 /// <summary>The repository's source rules, applied to the Sun module's own files: comments never swallow code, option names are letters and digits with localised labels, every prompt that offers Enter accepts nothing, no English literal in a prompt, units come from one table, heavy work runs on worker threads, objects are added with their stamps, the library stays compatible with .NET Framework 4.8 and culture-independent, and the dialog scrolls and fits a 1366 x 768 screen at 150 %.</summary>
+[Collection("Localization")]
 public class SunGuardTests
 {
 	private static string Root()

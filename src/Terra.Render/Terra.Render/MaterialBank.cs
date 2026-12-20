@@ -12,9 +12,67 @@ namespace Terra.Render;
 /// </summary>
 public sealed class MaterialBank
 {
-	private static readonly object Gate = new object();
+	/// <summary>A bounded cache of baked materials. The process-wide one is shared by every bank; a bank can be given its own (the tests do), so that counts and identities cannot be disturbed by other work in the same process.</summary>
+	public sealed class BakeStore
+	{
+		private readonly object _gate = new object();
 
-	private static readonly List<KeyValuePair<string, Mat.BakedMaterial>> BakeCache = new List<KeyValuePair<string, Mat.BakedMaterial>>();
+		private readonly List<KeyValuePair<string, Mat.BakedMaterial>> _items = new List<KeyValuePair<string, Mat.BakedMaterial>>();
+
+		private readonly int _capacity;
+
+		public BakeStore(int capacity = 24)
+		{
+			_capacity = Math.Max(1, capacity);
+		}
+
+		/// <summary>The cache every bank uses unless it is given another one.</summary>
+		public static BakeStore Shared { get; } = new BakeStore();
+
+		public int Count
+		{
+			get
+			{
+				lock (_gate)
+				{
+					return _items.Count;
+				}
+			}
+		}
+
+		public void Clear()
+		{
+			lock (_gate)
+			{
+				_items.Clear();
+			}
+		}
+
+		internal Mat.BakedMaterial GetOrBake(Mat.PbrMaterial m, Mat.MaterialStyle st)
+		{
+			string key = m.Id + "|" + st.PixelKey();
+			lock (_gate)
+			{
+				foreach (KeyValuePair<string, Mat.BakedMaterial> kv in _items)
+				{
+					if (kv.Key == key)
+					{
+						return kv.Value;
+					}
+				}
+			}
+			Mat.BakedMaterial b = Mat.TextureBaker.Bake(m, st);
+			lock (_gate)
+			{
+				_items.Add(new KeyValuePair<string, Mat.BakedMaterial>(key, b));
+				while (_items.Count > _capacity)
+				{
+					_items.RemoveAt(0);
+				}
+			}
+			return b;
+		}
+	}
 
 	private readonly RenderScene _scene;
 
@@ -33,49 +91,15 @@ public sealed class MaterialBank
 
 	public RenderScene Scene => _scene;
 
+	/// <summary>The cache this bank bakes through (the process-wide one unless set).</summary>
+	public BakeStore Store { get; set; } = BakeStore.Shared;
+
 	/// <summary>Number of baked materials in the process-wide cache.</summary>
-	public static int CachedBakes
-	{
-		get
-		{
-			lock (Gate)
-			{
-				return BakeCache.Count;
-			}
-		}
-	}
+	public static int CachedBakes => BakeStore.Shared.Count;
 
 	public static void ClearCache()
 	{
-		lock (Gate)
-		{
-			BakeCache.Clear();
-		}
-	}
-
-	private static Mat.BakedMaterial Bake(Mat.PbrMaterial m, Mat.MaterialStyle st)
-	{
-		string key = m.Id + "|" + st.PixelKey();
-		lock (Gate)
-		{
-			foreach (KeyValuePair<string, Mat.BakedMaterial> kv in BakeCache)
-			{
-				if (kv.Key == key)
-				{
-					return kv.Value;
-				}
-			}
-		}
-		Mat.BakedMaterial b = Mat.TextureBaker.Bake(m, st);
-		lock (Gate)
-		{
-			BakeCache.Add(new KeyValuePair<string, Mat.BakedMaterial>(key, b));
-			while (BakeCache.Count > 24)
-			{
-				BakeCache.RemoveAt(0);
-			}
-		}
-		return b;
+		BakeStore.Shared.Clear();
 	}
 
 	/// <summary>The scene material of a library material (for example "roof-clay-tiles"). Throws KeyNotFoundException for an unknown id.</summary>
@@ -90,7 +114,7 @@ public sealed class MaterialBank
 		{
 			return existing;
 		}
-		SceneMaterial sm = Map(pm, UseTextures ? Bake(pm, st) : null, want);
+		SceneMaterial sm = Map(pm, UseTextures ? Store.GetOrBake(pm, st) : null, want);
 		sm.Name = pm.Id;
 		int index = _scene.AddMaterial(sm);
 		_byKey[key] = index;

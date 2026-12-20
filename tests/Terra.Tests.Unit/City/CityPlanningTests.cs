@@ -310,6 +310,7 @@ public class CityPreflightTests
 	}
 }
 
+[Collection("Localization")]
 public class CityAdvisorTests
 {
 	private static CityFacts Facts(long points = 2000000, double area = 250000.0, string crs = "EPSG:25832", bool classified = true)
