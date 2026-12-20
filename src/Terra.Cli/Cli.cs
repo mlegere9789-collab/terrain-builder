@@ -186,7 +186,7 @@ internal static class Cli
 			Operator = Opt(a, "--operator", ""),
 			PluginVersion = job.Plugin,
 			RhinoVersion = ((job.Rhino.Length > 0) ? job.Rhino : "n/a (headless)"),
-			Attribution = job.Verify.EffectiveAttribution,
+			Attribution = job.Verify.EffectiveAttribution(),
 			Acknowledged = job.Acknowledged,
 			Language = Opt(a, "--lang", "en"),
 			CreatedUtc = DateTime.UtcNow
@@ -712,7 +712,7 @@ internal static class Cli
 						Console.WriteLine("   photo: " + item2);
 					}
 				}
-				File.WriteAllText(Path.Combine(text, part2.Name + ".report.html"), ReportWriter.ToHtml(part2.Verification, job.Verify.EffectiveAttribution, pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
+				File.WriteAllText(Path.Combine(text, part2.Name + ".report.html"), ReportWriter.ToHtml(part2.Verification, job.Verify.EffectiveAttribution(), pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
 				string[] array = Opt(a, "--export", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
 				foreach (string text2 in array)
 				{

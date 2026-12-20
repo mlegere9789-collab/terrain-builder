@@ -80,7 +80,7 @@ internal static class ExtrasCli
 			Directory.CreateDirectory(text);
 			foreach (KeyValuePair<string, ReadinessReport> item2 in pipelineResult.Extras.Printer)
 			{
-				File.WriteAllText(Path.Combine(text, item2.Key + ".machine.html"), WithCredit(item2.Value.ToHtml(), job.Verify.EffectiveAttribution));
+				File.WriteAllText(Path.Combine(text, item2.Key + ".machine.html"), WithCredit(item2.Value.ToHtml(), job.Verify.EffectiveAttribution()));
 			}
 		}
 		return (!pipelineResult.Extras.Printer.Values.All((ReadinessReport r) => r.Ready)) ? 5 : 0;
@@ -190,7 +190,7 @@ internal static class ExtrasCli
 			Console.WriteLine($"{stack.Key}: {stack.Value.Layers.Count} sheets of {stack.Value.Sheet:G4} model units");
 			foreach (StackLayer layer in stack.Value.Layers)
 			{
-				File.WriteAllText(Path.Combine(text, $"{stack.Key}_sheet{layer.Index:D3}.svg"), Credit.SvgDesc(StackBuilder.ToSvg(layer, unitsToMm), job.Verify.EffectiveAttribution));
+				File.WriteAllText(Path.Combine(text, $"{stack.Key}_sheet{layer.Index:D3}.svg"), Credit.SvgDesc(StackBuilder.ToSvg(layer, unitsToMm), job.Verify.EffectiveAttribution()));
 				Console.WriteLine($"   sheet {layer.Index,3}: z {layer.Z0:F3}..{layer.Z1:F3}, {layer.CellCount} cells, area {layer.Area:F3}, {layer.Outlines.Count((Outline2D o) => !o.IsHole)} outer outline(s), {layer.Outlines.Count((Outline2D o) => o.IsHole)} hole(s)");
 			}
 		}
@@ -296,13 +296,13 @@ internal static class ExtrasCli
 		foreach (KeyValuePair<string, ReadinessReport> item in extras.Printer)
 		{
 			Console.WriteLine(item.Value.ToText());
-			File.WriteAllText(Path.Combine(outDir, item.Key + ".machine.html"), WithCredit(item.Value.ToHtml(), res.Job.Verify.EffectiveAttribution));
+			File.WriteAllText(Path.Combine(outDir, item.Key + ".machine.html"), WithCredit(item.Value.ToHtml(), res.Job.Verify.EffectiveAttribution()));
 		}
 		foreach (KeyValuePair<string, StackResult> stack in extras.Stacks)
 		{
 			foreach (StackLayer layer in stack.Value.Layers)
 			{
-				File.WriteAllText(Path.Combine(outDir, $"{stack.Key}_sheet{layer.Index:D3}.svg"), Credit.SvgDesc(StackBuilder.ToSvg(layer), res.Job.Verify.EffectiveAttribution));
+				File.WriteAllText(Path.Combine(outDir, $"{stack.Key}_sheet{layer.Index:D3}.svg"), Credit.SvgDesc(StackBuilder.ToSvg(layer), res.Job.Verify.EffectiveAttribution()));
 			}
 		}
 		foreach (KeyValuePair<string, LabelSet> label in extras.Labels)
@@ -323,7 +323,7 @@ internal static class ExtrasCli
 					stringBuilder.Append("<polyline fill=\"none\" stroke=\"black\" stroke-width=\"" + label.Value.StrokeWidth.ToString("R", CultureInfo.InvariantCulture) + "\" points=\"" + string.Join(" ", item2.Select<(double, double, double), string>(((double x, double y, double z) q) => q.x.ToString("R", CultureInfo.InvariantCulture) + "," + (-q.y).ToString("R", CultureInfo.InvariantCulture))) + "\"/>\n");
 				}
 			}
-			File.WriteAllText(Path.Combine(outDir, label.Key + ".labels.svg"), Credit.SvgDesc(stringBuilder.Append("</svg>\n").ToString(), res.Job.Verify.EffectiveAttribution));
+			File.WriteAllText(Path.Combine(outDir, label.Key + ".labels.svg"), Credit.SvgDesc(stringBuilder.Append("</svg>\n").ToString(), res.Job.Verify.EffectiveAttribution()));
 		}
 		if (extras.CutFillTotal != null)
 		{
@@ -331,7 +331,7 @@ internal static class ExtrasCli
 		}
 		foreach (ContextModelPart item3 in extras.Context)
 		{
-			MeshFormats.WriteObj(Path.Combine(outDir, item3.Name + ".obj"), new MeshData(item3.Vertices, item3.Triangles), item3.Label + "\n" + Credit.Line(res.Job.Verify.EffectiveAttribution));
+			MeshFormats.WriteObj(Path.Combine(outDir, item3.Name + ".obj"), new MeshData(item3.Vertices, item3.Triangles), item3.Label + "\n" + Credit.Line(res.Job.Verify.EffectiveAttribution()));
 		}
 		if (extras.Context.Count > 0)
 		{
@@ -344,8 +344,8 @@ internal static class ExtrasCli
 			File.WriteAllText(Path.Combine(outDir, controlSurface.Key + ".controlsurface.json"), JsonSerializer.Serialize(new
 			{
 				label = "APPROXIMATING",
-				attribution = res.Job.Verify.EffectiveAttribution,
-				license = Credit.LicenceOf(res.Job.Verify.EffectiveAttribution),
+				attribution = res.Job.Verify.EffectiveAttribution(),
+				license = Credit.LicenceOf(res.Job.Verify.EffectiveAttribution()),
 				degreeU = cs.DegreeU,
 				degreeV = cs.DegreeV,
 				countU = cs.CountU,

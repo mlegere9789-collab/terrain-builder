@@ -14,7 +14,7 @@ public static class PipelinePolicy
 	public static AuditOptions ApplyJob(AuditOptions ao, Job job)
 	{
 		JobAuditOptions audit = job.Audit;
-		ao.Attribution = job.Verify.EffectiveAttribution ?? "";
+		ao.Attribution = job.Verify.EffectiveAttribution() ?? "";
 		if (audit.PlacementTolerance != Defaults.PlacementTolerance)
 		{
 			ao.PlacementTolerance = audit.PlacementTolerance;

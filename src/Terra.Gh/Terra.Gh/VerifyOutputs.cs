@@ -61,7 +61,7 @@ public sealed class VerifyOutputs
 				verifyOutputs.All &= verificationReport.Verified;
 				verifyOutputs.Worst = Math.Max(verifyOutputs.Worst, verificationReport.Nodes.MaxAbs);
 				verifyOutputs.Lines.AddRange(verificationReport.Guarantees.Select((Guarantee g) => $"part {i + 1} {g.Id} {g.Status}: {g.Detail}"));
-				verifyOutputs.Reports.Add(ReportWriter.ToHtml(verificationReport, job.Verify.EffectiveAttribution));
+				verifyOutputs.Reports.Add(ReportWriter.ToHtml(verificationReport, job.Verify.EffectiveAttribution()));
 			}
 			return verifyOutputs;
 		}

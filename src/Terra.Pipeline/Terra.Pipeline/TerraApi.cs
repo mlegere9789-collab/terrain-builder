@@ -140,7 +140,7 @@ public static class TerraApi
 		string text2 = Path.Combine(outDir, "verification-report.html");
 		if (pipelineResult.Parts.Count > 0 && pipelineResult.Parts[0].Verification != null)
 		{
-			File.WriteAllText(text2, ReportWriter.ToHtml(pipelineResult.Parts[0].Verification, pipelineResult.Job.Verify.EffectiveAttribution, pipelineResult.Log.Lines, null, null, pipelineResult.Capture));
+			File.WriteAllText(text2, ReportWriter.ToHtml(pipelineResult.Parts[0].Verification, pipelineResult.Job.Verify.EffectiveAttribution(), pipelineResult.Log.Lines, null, null, pipelineResult.Capture));
 		}
 		return new BuildSummary
 		{

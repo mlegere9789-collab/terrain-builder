@@ -277,7 +277,7 @@ public static class RhinoAnnotations
 			defaultInterpolatedStringHandler.AppendFormatted(res.Transform.OriginY, "0.###");
 			obj[1] = defaultInterpolatedStringHandler.ToStringAndClear();
 			obj[2] = $"{((res.Job.Surface.Mode == SurfaceMode.ExactGrid) ? "Exact grid" : res.Job.Surface.Mode.ToString())}; vertical exaggeration {res.Transform.Exaggeration:0.###}";
-			obj[3] = res.Job.Verify.EffectiveAttribution;
+			obj[3] = res.Job.Verify.EffectiveAttribution();
 			obj[4] = "Terrain Builder " + res.Job.Plugin + "; " + (res.Parts[0].Verification?.StatusBadge ?? "UNVERIFIED");
 			string[] array = obj;
 			for (int n = 0; n < array.Length; n++)

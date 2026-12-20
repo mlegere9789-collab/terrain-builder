@@ -33,7 +33,7 @@ public static class RhinoStamp
 		List<string> list = res.Parts.Select((ModelPart p) => p.Surface.ModeLabel).Distinct().ToList();
 		double v = ((res.Parts.Count == 0) ? res.Job.Surface.MaxError : res.Parts.Max((ModelPart p) => p.EffectiveError));
 		string status = ((res.Parts.Count == 0 || res.Parts.Any((ModelPart p) => p.Verification == null)) ? "UNVERIFIED" : (res.Parts.All((ModelPart p) => p.Verification.Verified) ? "VERIFIED" : "FAILED VERIFICATION"));
-		return new StampInfo(jobId, string.Join(",", res.Source.Provenance.Sha256), (list.Count == 0) ? "" : string.Join("/", list), R(v), res.Job.Surface.Diagonal.ToString(), R(res.Transform.Exaggeration), status, res.Job.Verify.EffectiveAttribution);
+		return new StampInfo(jobId, string.Join(",", res.Source.Provenance.Sha256), (list.Count == 0) ? "" : string.Join("/", list), R(v), res.Job.Surface.Diagonal.ToString(), R(res.Transform.Exaggeration), status, res.Job.Verify.EffectiveAttribution());
 	}
 
 	public static StampInfo ForPart(PipelineResult res, ModelPart part, string jobId)

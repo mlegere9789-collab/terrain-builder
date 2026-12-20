@@ -192,7 +192,7 @@ public sealed class TerrainVerify : TerraCommand
 					RhinoApp.WriteLine($"  {guarantee.Id} {guarantee.Status} {guarantee.Detail}");
 				}
 				string text6 = Path.Combine(BuildRunner.OutputFolder(doc), $"terrain-verify-{jobId}-{text2.Replace(' ', '_')}.html");
-				File.WriteAllText(text6, ReportWriter.ToHtml(verificationReport, job.Verify.EffectiveAttribution));
+				File.WriteAllText(text6, ReportWriter.ToHtml(verificationReport, job.Verify.EffectiveAttribution()));
 				RhinoApp.WriteLine("Report: " + text6);
 				if (job.Verify.OpenReport && !Ui.Scripted)
 				{

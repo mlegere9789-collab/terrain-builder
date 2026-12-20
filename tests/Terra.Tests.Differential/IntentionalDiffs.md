@@ -40,7 +40,7 @@ Lines appended to `IntentionalDiffs.txt` by this round, with the reason:
 | where | reason |
 |---|---|
 | `e2e` job JSON, provenance JSON, `terrahash.json`, reports (`*.report.pdf`, `contract.*`) of the build scenarios | the credit derived from the data (the IGN LiDAR HD tile names) is no longer written into the job's `Verify.Attribution` setting (AUD-3 M6): the job file keeps what the user typed, and the report/export credit is `Verify.EffectiveAttribution`, recomputed from the records beside the data at every build. The printed credit text is unchanged. |
-| `fuzz` `Terra.Pipeline.*` methods that take a `Job` or `VerifyOptions` | `VerifyOptions` gained the non-serialised `DerivedCredits` and `EffectiveAttribution` (instance state seen by the fuzz comparer) |
+| `fuzz` `Terra.Pipeline.*` methods that take a `Job` or `VerifyOptions` | `VerifyOptions` gained the `VerifyCredit` extension methods (the credit kept beside the options, not in them) |
 | `fuzz` `Terra.Surface.UnderBuildingResult`, `GroundCoverage.Finish`, `UnderBuildingStage.*` | the result's coordinate system defaults to "not recorded" instead of EPSG:2154, and GeoJSON then carries no `crs` member (AUD-1 F-09) |
 | `fuzz` `Terra.Verify.ReportWriter.ToHtml` | message texts without raw setting paths, source tags and France-only examples (AUD-4 F15, F11) |
 

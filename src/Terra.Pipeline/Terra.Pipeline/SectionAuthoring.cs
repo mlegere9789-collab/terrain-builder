@@ -119,7 +119,7 @@ public static class SectionAuthoring
 		ModelTransform xf2 = xf;
 		IReadOnlyList<RhinoExportPart> parts2 = parts;
 		string exporter2 = exporter;
-		string credit = job.Verify.EffectiveAttribution;
+		string credit = job.Verify.EffectiveAttribution();
 		string json = job.ToJson();
 		List<string> written = new List<string>();
 		One("csv", ProfileExport.ToCsv(profile2, credit), "section-csv", (string p) => File.ReadAllLines(p).Count((string l) => l.Length > 0 && !l.StartsWith("#", StringComparison.Ordinal)) - 1);

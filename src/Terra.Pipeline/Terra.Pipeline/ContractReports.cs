@@ -103,7 +103,7 @@ public static class ContractReports
 			JobSha256 = GeometryFingerprint.JobHash(job),
 			LayerName = part.LayerName,
 			PartName = part.Name,
-			Attribution = job.Verify.EffectiveAttribution,
+			Attribution = job.Verify.EffectiveAttribution(),
 			CanonicalHash = Reproducibility.CanonicalHash(part),
 			StoredHash = text,
 			Sources = res.Source.Provenance.Paths.Zip(res.Source.Provenance.Sha256, (string p, string h) => (p: p, h: h)).ToList(),

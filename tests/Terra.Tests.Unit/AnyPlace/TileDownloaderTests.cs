@@ -321,7 +321,7 @@ public class TileDownloaderTests : IDisposable
 		job.AcknowledgeAllWarnings = true;
 		using (Terra.Pipeline.PipelineResult res = Terra.Pipeline.PipelineRunner.Run(job))
 		{
-			Assert.Equal("Source: Federal Office of Topography swisstopo (swissALTI3D)", res.Job.Verify.EffectiveAttribution);
+			Assert.Equal("Source: Federal Office of Topography swisstopo (swissALTI3D)", res.Job.Verify.EffectiveAttribution());
 			Assert.Equal("Source: Federal Office of Topography swisstopo (swissALTI3D)", res.Audit.Attribution);
 			Assert.Contains(res.Audit.Items, i => i.Id == "A-16" && i.Status == "INFO");
 		}

@@ -68,14 +68,14 @@ public static class ImageryStage
 	public static void SyncCredit(Job job, bool used)
 	{
 		string credit = "IGN - BD ORTHO (Geoplateforme)";
-		bool flag = job.Verify.DerivedCredits.Contains(credit);
+		bool flag = job.Verify.DerivedCredits().Contains(credit);
 		if (used && !flag)
 		{
-			job.Verify.DerivedCredits.Add(credit);
+			job.Verify.DerivedCredits().Add(credit);
 		}
 		else if (!used && flag)
 		{
-			job.Verify.DerivedCredits.RemoveAll((string c) => c == credit);
+			job.Verify.DerivedCredits().RemoveAll((string c) => c == credit);
 		}
 	}
 

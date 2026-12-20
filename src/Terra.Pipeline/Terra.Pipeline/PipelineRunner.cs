@@ -138,8 +138,8 @@ public static class PipelineRunner
 				ao2 = new AuditOptions();
 			}
 			// credit from provenance: the record the data finder wrote beside each downloaded file, recomputed on every run (never stored in the setting)
-			job.Verify.DerivedCredits.Clear();
-			job.Verify.DerivedCredits.AddRange(ProvenanceFile.CreditsFor(job.Sources.Select((JobSource q) => q.Path)));
+			job.Verify.DerivedCredits().Clear();
+			job.Verify.DerivedCredits().AddRange(ProvenanceFile.CreditsFor(job.Sources.Select((JobSource q) => q.Path)));
 			ao2.AllowResampling = job.DataOps.Resample.Policy != ResamplePolicy.Block;
 			PipelinePolicy.ApplyJob(ao2, job);
 			AuditOptions auditOptions = ao2;
@@ -274,9 +274,9 @@ public static class PipelineRunner
 					elevationSource = null;
 				}
 				AuditReport auditReport2 = ((list.Count > 0) ? Auditor.Run(auditInfos, mosaicSource, ao2) : new AuditReport(new List<AuditItem>(), list, null, null, SeamRatioOk: true, ""));
-				if (string.IsNullOrWhiteSpace(job.Verify.EffectiveAttribution) && !string.IsNullOrWhiteSpace(auditReport2.Attribution))
+				if (string.IsNullOrWhiteSpace(job.Verify.EffectiveAttribution()) && !string.IsNullOrWhiteSpace(auditReport2.Attribution))
 				{
-					job.Verify.DerivedCredits.Add(auditReport2.Attribution);
+					job.Verify.DerivedCredits().Add(auditReport2.Attribution);
 				}
 				if (list5.Count > 0)
 				{
@@ -982,7 +982,7 @@ public static class PipelineRunner
 						string name = LayerScheme.Name(part.Name, part.Surface.ModeLabel, job2.Surface.MaxError, res.Transform.Exaggeration, null);
 						verifyContext = new VerifyContext
 						{
-							Attribution = job2.Verify.EffectiveAttribution ?? "",
+							Attribution = job2.Verify.EffectiveAttribution() ?? "",
 							Mode = part.Surface.ModeLabel,
 							Tolerance = job2.Verify.Tolerance + part.PrecisionTolerance,
 							PrecisionTolerance = part.PrecisionTolerance,
@@ -1320,7 +1320,7 @@ public static class PipelineRunner
 		IReadOnlyList<DiagonalRuleRow> ruleTable = res.RuleTable;
 		return new VerifyContext
 		{
-			Attribution = job.Verify.EffectiveAttribution ?? "",
+			Attribution = job.Verify.EffectiveAttribution() ?? "",
 			Mode = part.Surface.ModeLabel,
 			Tolerance = job.Verify.Tolerance + part.PrecisionTolerance,
 			PrecisionTolerance = part.PrecisionTolerance,

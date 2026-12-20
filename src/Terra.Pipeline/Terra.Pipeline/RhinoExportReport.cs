@@ -45,8 +45,8 @@ public static class RhinoExportReport
 		return JsonSerializer.Serialize(new
 		{
 			plugin = job.Plugin,
-			attribution = job.Verify.EffectiveAttribution,
-			license = Credit.LicenceOf(job.Verify.EffectiveAttribution),
+			attribution = job.Verify.EffectiveAttribution(),
+			license = Credit.LicenceOf(job.Verify.EffectiveAttribution()),
 			format = format,
 			exporter = exporter,
 			reverified = reverified,
@@ -155,8 +155,8 @@ public static class RhinoExportReport
 			sb.Append("</table>");
 		}
 		sb.Append(DatumNotes.HtmlBilingual(datumContext));
-		sb.Append("<p>Source credit: ").Append(E(string.IsNullOrWhiteSpace(job.Verify.EffectiveAttribution) ? Credit.NotRecordedText : job.Verify.EffectiveAttribution)).Append(". ")
-			.Append(Credit.LicenceOf(job.Verify.EffectiveAttribution))
+		sb.Append("<p>Source credit: ").Append(E(string.IsNullOrWhiteSpace(job.Verify.EffectiveAttribution()) ? Credit.NotRecordedText : job.Verify.EffectiveAttribution())).Append(". ")
+			.Append(Credit.LicenceOf(job.Verify.EffectiveAttribution()))
 			.Append(".</p></body></html>");
 		return sb.ToString();
 		void Row(string k, string v)

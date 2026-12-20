@@ -49,14 +49,14 @@ public class FixCreditNoticesAndTextTests : IDisposable
 		Assert.Equal("Credit of the DEM provider", credits[0]);
 		Assert.Equal("Credit of the buildings provider (ODbL) " + Credit.NotVerifiedText, credits[1]);
 		VerifyOptions v = new VerifyOptions { Attribution = "My own line" };
-		v.DerivedCredits.AddRange(credits);
-		Assert.Equal("My own line; Credit of the DEM provider; Credit of the buildings provider (ODbL) (credit not verified)", v.EffectiveAttribution);
+		v.DerivedCredits().AddRange(credits);
+		Assert.Equal("My own line; Credit of the DEM provider; Credit of the buildings provider (ODbL) (credit not verified)", v.EffectiveAttribution());
 		Assert.Equal("My own line", v.Attribution); // the setting is untouched
 		Assert.DoesNotContain("DerivedCredits", JsonSerializer.Serialize(v));
 		// a derived credit already written by the user is not repeated
 		VerifyOptions w = new VerifyOptions { Attribution = "Credit of the DEM provider" };
-		w.DerivedCredits.Add("Credit of the DEM provider");
-		Assert.Equal("Credit of the DEM provider", w.EffectiveAttribution);
+		w.DerivedCredits().Add("Credit of the DEM provider");
+		Assert.Equal("Credit of the DEM provider", w.EffectiveAttribution());
 	}
 
 	[Fact]
@@ -75,7 +75,7 @@ public class FixCreditNoticesAndTextTests : IDisposable
 		using (PipelineRunner.Run(job))
 		{
 		}
-		Assert.Equal("Credit CH", job.Verify.EffectiveAttribution);
+		Assert.Equal("Credit CH", job.Verify.EffectiveAttribution());
 		Assert.Equal("", job.Verify.Attribution);
 		// the same job object, moved to another place and another data set
 		job.Sources.Clear();
@@ -84,7 +84,7 @@ public class FixCreditNoticesAndTextTests : IDisposable
 		using (PipelineRunner.Run(job))
 		{
 		}
-		Assert.Equal("Credit NL " + Credit.NotVerifiedText, job.Verify.EffectiveAttribution);
+		Assert.Equal("Credit NL " + Credit.NotVerifiedText, job.Verify.EffectiveAttribution());
 		// both data sets in one job: both credits, each once
 		TerraApi.AddSource(job, t1);
 		Assert.Equal(2, ProvenanceFile.CreditsFor(job.Sources.Select(s => s.Path)).Count);
