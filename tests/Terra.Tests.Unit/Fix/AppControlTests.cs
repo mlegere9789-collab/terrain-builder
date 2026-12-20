@@ -356,7 +356,7 @@ public class AppControlTests : IDisposable
 			Assert.Contains(must, doc);
 		}
 		string ver = SourceTree.Read("docs/RHINO_VERIFICATION.md");
-		foreach (string must in new[] { "AC-1. Does Rhino load the plug-in?", "AC-2", "AC-3", "AC-4", "3076", "3033", "TerrainDiagnose" })
+		foreach (string must in new[] { "CO-20. Does Rhino load the plug-in?", "CO-21. The start-up report", "CO-22", "CO-23", "3076", "3033", "TerrainDiagnose" })
 		{
 			Assert.Contains(must, ver);
 		}

@@ -75,7 +75,7 @@ public class VersionTests
 		string notes = ReleaseNotes.For(ProductVersion.Short);
 		Assert.Contains(ProductVersion.Short, notes.Split('\n')[0]);
 		string verification = SourceTree.Read("docs/RHINO_VERIFICATION.md");
-		Assert.Contains("terrain-builder-1.0.1", verification); // AP-14 names the version the person should see; it is the one TerrainAbout prints
+		Assert.Contains("terrain-builder-" + ProductVersion.Short + "-rh8_0", verification); // CO-28 names the file whose version the person should see: it is the one TerrainAbout prints, so a version bump without the document fails here
 		Assert.Equal("1.0.1", ProductVersion.Short);
 	}
 }
