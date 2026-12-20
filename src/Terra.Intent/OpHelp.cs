@@ -64,6 +64,55 @@ internal static class OpHelp
 		return sb.ToString();
 	}
 
+	private static readonly string[] PlaceStarts = { "near", "nearby", "beside", "next to", "close to", "in front of", "behind", "opposite", "around", "at the foot of", "pres de", "pres du", "pres d", "a cote de", "a cote du", "a cote d", "devant", "derriere", "en face de", "en face du", "autour de", "autour du", "au pied de", "au pied du" };
+
+	private static readonly HashSet<string> PlaceStops = new HashSet<string>(StringComparer.Ordinal) { "with", "wearing", "who", "that", "which", "and", "or", "but", "avec", "qui", "et", "ou", "mais", "en", "sans", "without", "in", "on", "sitting", "walking", "standing", "assis", "assise", "debout" };
+
+	/// <summary>
+	/// "near the fountain", "next to the bench", "près de la gare": where the thing should go is picked with a click, so the words only say where to click.
+	/// They are used up (not left unexplained) and the plan says so. Returns true when a place hint was found.
+	/// </summary>
+	public static bool ConsumePlaceHint(Clause c, IntentCall call)
+	{
+		for (int i = 0; i < c.Toks.Count; i++)
+		{
+			if (c.Toks[i].Kind != TokKind.Word || c.Consumed.Contains(i))
+			{
+				continue;
+			}
+			int len = 0;
+			foreach (string start in PlaceStarts)
+			{
+				if (c.HasPhraseAt(i, start))
+				{
+					len = start.Split(' ').Length;
+					break;
+				}
+			}
+			if (len == 0)
+			{
+				continue;
+			}
+			int k = i + len;
+			int last = -1;
+			while (k < c.Toks.Count && k < i + len + 5 && c.Toks[k].Kind == TokKind.Word && !c.Consumed.Contains(k) && !PlaceStops.Contains(c.Fold(k)) && !Lex.Garments.ContainsKey(c.Fold(k)) && !Lex.ClothesColours.ContainsKey(c.Fold(k)))
+			{
+				last = k;
+				k++;
+			}
+			// the phrase needs a noun after the article: "near the" alone is nothing
+			if (last < 0 || Clause.IsFiller(c.Fold(last)) || c.Fold(last) == "the" || c.Fold(last) == "le" || c.Fold(last) == "la" || c.Fold(last) == "les" || c.Fold(last) == "l")
+			{
+				continue;
+			}
+			string said = Spoken(c.Toks.Skip(i).Take(last - i + 1));
+			c.Consume(i, last);
+			call.Assumptions.Add(B("\"" + said + "\" only says where to click: you pick the place, nothing is looked up in the model", "« " + said + " » dit seulement où cliquer : vous choisissez l'endroit, rien n'est cherché dans le modèle"));
+			return true;
+		}
+		return false;
+	}
+
 	public static bool HasAny(Clause c, HashSet<string> set)
 	{
 		return IndexOfAny(c, set) >= 0;

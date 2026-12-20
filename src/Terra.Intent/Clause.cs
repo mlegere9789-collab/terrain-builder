@@ -95,6 +95,24 @@ public sealed class Clause
 		return FindPhrase(phrase) >= 0;
 	}
 
+	/// <summary>True when the words of the phrase (folded) stand at token <paramref name="at"/> one after the other.</summary>
+	public bool HasPhraseAt(int at, string phrase)
+	{
+		string[] w = phrase.Split(' ');
+		if (at + w.Length > Toks.Count)
+		{
+			return false;
+		}
+		for (int k = 0; k < w.Length; k++)
+		{
+			if (Toks[at + k].Kind != TokKind.Word || Toks[at + k].Fold != w[k])
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public int FindPhrase(string phrase)
 	{
 		string[] w = phrase.Split(' ');

@@ -496,8 +496,9 @@ public sealed class FigureAddPersonOp : IntentOperation
 				}
 			}
 		}
-		PersonSlots ps = PersonReader.Read(c, false);
 		IntentCall call = new IntentCall { Operation = Id };
+		OpHelp.ConsumePlaceHint(c, call);
+		PersonSlots ps = PersonReader.Read(c, false);
 		if (ps.Question != null)
 		{
 			return Make(score, call, ps.Question);
@@ -626,6 +627,7 @@ public sealed class FigureAddAnimalOp : IntentOperation
 		IntentCall call = new IntentCall { Operation = Id };
 		call.Set("species", sp.ToString());
 		c.Consume(noun, noun);
+		OpHelp.ConsumePlaceHint(c, call);
 		OpHelp.CountBefore(c, noun, out int count, out Quantity cq);
 		if (cq != null)
 		{
