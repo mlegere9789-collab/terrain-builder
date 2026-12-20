@@ -283,6 +283,24 @@ public static class ExportCommon
 		return s == Sem.Roof ? "roof" : (s == Sem.Wall ? "wall" : "floor");
 	}
 
+	/// <summary>A plain name for a length unit given as metres per unit: "metre", "foot" (international), "US survey foot", or "unit of N metres".</summary>
+	public static string UnitName(double metresPerUnit)
+	{
+		if (metresPerUnit <= 0.0 || Math.Abs(metresPerUnit - 1.0) < 1E-9)
+		{
+			return "metre";
+		}
+		if (Math.Abs(metresPerUnit - 0.3048) < 1E-9)
+		{
+			return "foot";
+		}
+		if (Math.Abs(metresPerUnit - 1200.0 / 3937.0) < 1E-9)
+		{
+			return "US survey foot";
+		}
+		return "unit of " + metresPerUnit.ToString("R", CultureInfo.InvariantCulture) + " metres";
+	}
+
 	public static string Header(CityModel m)
 	{
 		StringBuilder sb = new StringBuilder();

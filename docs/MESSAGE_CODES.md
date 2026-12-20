@@ -21,6 +21,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1100-1109 | Terra.Sun | M2 sun and shadow: 1100-1109 all used |
 | 1110-1119 | Terra.Intent | M4 natural language: 1110-1119 used |
 | 1120-1139 | Terra.Core, Terra.IO, Terra.Pipeline | audit-fix round (shared by the base libraries): I1120, E1121, W1122, E1124, E1125 used, the rest reserved |
+| 1150-1169 | Terra.Audit, Terra.Core, Terra.Render, Terra.Pipeline, Terra.IO, Terra.Cli, Terra.Flora, Terra.Plants | QC-3 fix round (fix agent F): see the last section |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
 | 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, 1405-1409 reserved |

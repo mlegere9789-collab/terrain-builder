@@ -17,7 +17,7 @@ public static class RenderInputMessages
 	/// <summary>A time zone that is not an IANA name or an offset (E1153).</summary>
 	public static Msg E1153(string value)
 	{
-		return new Msg("E1153", Severity.Block, "The time zone \"" + value + "\" is not known.", "--tz", "Use a zone name such as Africa/Nairobi or America/Santiago, or an offset such as UTC+05:30; leave --tz out to take the zone of the nearest known place.");
+		return new Msg("E1153", Severity.Block, "The time zone \"" + value + "\" is not known.", "--tz", "Use a zone name of the time zone database (Continent/City form), or an offset such as UTC+05:30; leave --tz out to take the zone of the nearest known place.");
 	}
 
 	/// <summary>A latitude or longitude outside the Earth (E1154); <paramref name="option"/> is "--lat" or "--lon".</summary>
