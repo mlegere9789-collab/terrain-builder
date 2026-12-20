@@ -392,6 +392,12 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 
 **Send back:** what happened for each of (a) to (d), and the command-line text of (b) and (c).
 
+### CO-57. Four Rhino calls that were replaced in the audit round (sun and skylight, blocks by name, ground meshing, NURBS patches)
+
+**Do and expect:** (a) Run `TerrainSun` and apply a date and time: the sun moves and the document's skylight is on (in the Sun and Skylight settings of Rhino the skylight box is ticked); run it again for another moment: nothing complains. (b) Place a person or a tree with `TerrainFigure` or `TerrainTree` twice in the same file: open Rhino's Block Manager (`_BlockManager`): each block name appears once and the second placement uses the same block, with no message about a block that already exists. (c) Draw a closed surface (a box or a polysurface) as ground, run `TerrainTree` or `TerrainLawn` on it: the trees or the lawn appear on it (the plug-in turns the surface into a mesh to find the ground height). (d) Build a terrain with the surface mode *NURBS patches* (Surface page, or `Surface.Mode=NurbsPatches`): a NURBS surface appears in the document and `TerrainVerify` says VERIFIED.
+
+**Send back:** for each of (a) to (d), yes/no and the text of any message; for (b) a screenshot of the Block Manager.
+
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 
 About 40 minutes.

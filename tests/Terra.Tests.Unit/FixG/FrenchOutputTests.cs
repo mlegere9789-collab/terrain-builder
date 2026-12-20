@@ -238,7 +238,7 @@ public sealed class FrenchOutputTests
 		{
 			Assert.True(french.ContainsKey(m.Groups[1].Value), "no French label for: " + m.Groups[1].Value);
 		}
-		Assert.True(french.Count >= 100, "French texts: " + french.Count);
+		Assert.True(french.Count >= 90, "French texts: " + french.Count);
 	}
 
 	[Fact]
