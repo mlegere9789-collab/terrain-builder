@@ -529,3 +529,6 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 |---|---|---|---|
 | E1150 | block | The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata. | `Auditor` rule A-12 |
 | E1151 | block | A point file states no coordinate system and none was given. | `terra points` |
+| E1152 | block | The place of the picture is not known, so the sun cannot be placed. | `RenderCommandLine`, `SceneSource` |
+| E1153 | block | The time zone "{0}" is not known. | `RenderCommandLine` (--tz) |
+| E1154 | block | The latitude or longitude is outside the Earth. | `RenderCommandLine` (--lat, --lon) |

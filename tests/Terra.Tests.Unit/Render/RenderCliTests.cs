@@ -47,7 +47,7 @@ public class RenderCliTests
 			Assert.Contains("Estimated time", so);
 			Assert.Contains(png, so);
 			string hdr = Path.Combine(d, "x.hdr");
-			Assert.Equal(0, Run(out so, out se, new[] { "image", "--out", Path.Combine(d, "b.png"), "--hdr", hdr, "--height", "40", "--aspect", "4:3" }.Concat(Tiny).ToArray()));
+			Assert.Equal(0, Run(out so, out se, new[] { "image", "--lat", "-1.29", "--lon", "36.82", "--out", Path.Combine(d, "b.png"), "--hdr", hdr, "--height", "40", "--aspect", "4:3" }.Concat(Tiny).ToArray()));
 			Assert.StartsWith("#?RADIANCE", File.ReadAllText(hdr).Substring(0, 10));
 			Assert.Equal(40, (File.ReadAllBytes(Path.Combine(d, "b.png"))[20] << 24 | File.ReadAllBytes(Path.Combine(d, "b.png"))[21] << 16 | File.ReadAllBytes(Path.Combine(d, "b.png"))[22] << 8 | File.ReadAllBytes(Path.Combine(d, "b.png"))[23]));
 		}
@@ -116,8 +116,9 @@ public class RenderCliTests
 		Assert.Contains("E1105", e5);
 		Assert.Equal(2, Run(out _, out string e6, "image"));
 		Assert.Contains("--out", e6);
-		Assert.Equal(3, Run(out string o7, out string e7, "image", "--lat", "99", "--out", Path.Combine(Path.GetTempPath(), "never.png")));
-		Assert.Contains("E1104", o7 + e7);
+		Assert.Equal(3, Run(out string o7, out string e7, "image", "--lat", "99", "--lon", "7", "--out", Path.Combine(Path.GetTempPath(), "never.png")));
+		Assert.Contains("E1154", o7 + e7);
+		Assert.DoesNotContain("E1080", o7 + e7);
 		Assert.Equal(3, Run(out _, out string e8, "image", "--city", "/no/such/city.json", "--out", "x.png"));
 		Assert.Contains("E1094", e8);
 		Assert.Equal(3, Run(out string o9, out string e9, "image", "--width", "99999", "--out", "x.png"));
@@ -146,8 +147,8 @@ public class RenderCliTests
 			Assert.Contains("2026-10-25T10:00:00", gltf);
 			Assert.True(Directory.Exists(Path.Combine(d, "gltf", "textures")));
 			// the lod switch makes the file smaller
-			Assert.Equal(0, Run(out string so2, out _, "export", "--format", "glb", "--lod", "--out", Path.Combine(d, "lod"), "--quality", "good"));
-			Assert.Equal(0, Run(out _, out _, "export", "--format", "glb", "--out", Path.Combine(d, "full"), "--quality", "good"));
+			Assert.Equal(0, Run(out string so2, out _, "export", "--lat", "52.09", "--lon", "5.12", "--format", "glb", "--lod", "--out", Path.Combine(d, "lod"), "--quality", "good"));
+			Assert.Equal(0, Run(out _, out _, "export", "--lat", "52.09", "--lon", "5.12", "--format", "glb", "--out", Path.Combine(d, "full"), "--quality", "good"));
 			Assert.True(new FileInfo(Path.Combine(d, "lod.glb")).Length <= new FileInfo(Path.Combine(d, "full.glb")).Length);
 		}
 		finally
@@ -202,7 +203,7 @@ public class RenderCliTests
 			int rc = Run(out string so, out string se, new[] { "image", "--city", city, "--lat", "35.01", "--lon", "135.77", "--tz", "Asia/Tokyo", "--out", png, "--view", "street" }.Concat(Tiny).ToArray());
 			Assert.True(rc == 0, so + se);
 			Assert.True(File.Exists(png));
-			Assert.Equal(0, Run(out so, out se, "export", "--city", city, "--format", "glb", "--out", Path.Combine(d, "city")));
+			Assert.Equal(0, Run(out so, out se, "export", "--city", city, "--lat", "35.01", "--lon", "135.77", "--format", "glb", "--out", Path.Combine(d, "city")));
 			Assert.Null(GltfCheck.CheckGlb(File.ReadAllBytes(Path.Combine(d, "city.glb")), out string json, out _));
 			Assert.Contains("\"B1\"", json);
 		}

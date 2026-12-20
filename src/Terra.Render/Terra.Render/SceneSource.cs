@@ -43,19 +43,26 @@ public static class SceneSource
 		return scene;
 	}
 
+	private static Cy.Pt? CentreOf(Cy.CityModel model)
+	{
+		double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
+		foreach (Cy.CityObject o in model.Objects)
+		{
+			foreach (Cy.Pt p in o.Footprint.Outer)
+			{
+				x0 = Math.Min(x0, p.X);
+				y0 = Math.Min(y0, p.Y);
+				x1 = Math.Max(x1, p.X);
+				y1 = Math.Max(y1, p.Y);
+			}
+		}
+		return x0 > x1 ? (Cy.Pt?)null : new Cy.Pt((x0 + x1) / 2.0, (y0 + y1) / 2.0);
+	}
+
 	/// <summary>Reads a city file and puts its buildings on a flat ground that extends 80 metres beyond them.</summary>
 	public static RenderScene FromCity(string file, PlaceRequest place, QualityPlan plan, List<Msg> messages)
 	{
 		RenderScene scene = new RenderScene { Name = Path.GetFileNameWithoutExtension(file) };
-		SunPlacing sp = SunPlacing.Apply(scene, place);
-		if (messages != null)
-		{
-			messages.AddRange(sp.Messages);
-		}
-		if (!sp.Ok)
-		{
-			return scene;
-		}
 		Cy.CityModel model;
 		try
 		{
@@ -64,6 +71,39 @@ public static class SceneSource
 		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Text.Json.JsonException || ex is InvalidDataException)
 		{
 			throw new TerraException(RenderMessages.E1094(ex.Message));
+		}
+		// no typed place: the place is found from the coordinate system and the position of the model (nothing is assumed)
+		PlaceRequest where = place;
+		if (!place.HasPosition)
+		{
+			where = place.Clone();
+			Cy.Pt? c = CentreOf(model);
+			if (!string.IsNullOrWhiteSpace(model.Crs) && c.HasValue)
+			{
+				where.StampCrs = model.Crs;
+				double unit = model.HorizontalToMetre > 0.0 ? model.HorizontalToMetre : 1.0;
+				where.StampX = (model.OriginX + c.Value.X) / unit;
+				where.StampY = (model.OriginY + c.Value.Y) / unit;
+				where.NorthFromStamp = !place.NorthTyped;
+			}
+		}
+		if (!where.HasPosition && string.IsNullOrWhiteSpace(where.StampCrs))
+		{
+			throw new TerraException(RenderInputMessages.E1152(Path.GetFileName(file)));
+		}
+		SunPlacing sp = SunPlacing.Apply(scene, where);
+		if (messages != null)
+		{
+			messages.AddRange(sp.Messages);
+		}
+		if (!sp.Ok)
+		{
+			if (!place.HasPosition)
+			{
+				// the coordinate system of the file could not give a place
+				throw new TerraException(RenderInputMessages.E1152(Path.GetFileName(file) + " (" + model.Crs + ")"));
+			}
+			return scene;
 		}
 		SceneBuilder b = new SceneBuilder(scene, Math.Max(16, plan.TextureSize == 0 ? 64 : plan.TextureSize), plan.TextureSize > 0);
 		double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue, z0 = double.MaxValue;

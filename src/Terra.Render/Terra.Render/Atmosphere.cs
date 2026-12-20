@@ -29,6 +29,25 @@ public sealed class PlaceRequest
 
 	public bool Moon { get; set; }
 
+	/// <summary>
+	/// The coordinate system of the model and the position (in that system's own units) of a point of it, when the place is to be found from the model instead of typed:
+	/// used only while <see cref="Latitude"/> is not a number. Empty = none.
+	/// </summary>
+	public string StampCrs { get; set; } = "";
+
+	public double StampX { get; set; }
+
+	public double StampY { get; set; }
+
+	/// <summary>True when the direction of north is to come from the model's coordinate system (grid convergence) instead of <see cref="NorthAngleDeg"/>.</summary>
+	public bool NorthFromStamp { get; set; }
+
+	/// <summary>True when the user typed the angle of north (it then wins over the one found from the model).</summary>
+	public bool NorthTyped { get; set; }
+
+	/// <summary>True when the latitude and the longitude are numbers (typed or taken from somewhere); false when the place has still to be found.</summary>
+	public bool HasPosition => !double.IsNaN(Latitude) && !double.IsNaN(Longitude);
+
 	public PlaceRequest Clone()
 	{
 		return (PlaceRequest)MemberwiseClone();
@@ -55,17 +74,25 @@ public sealed class SunPlacing
 	public static SunPlacing Compute(PlaceRequest p)
 	{
 		SunPlacing r = new SunPlacing();
+		bool fromModel = !p.HasPosition && !string.IsNullOrWhiteSpace(p.StampCrs);
 		SunOptions o = new SunOptions
 		{
-			PlaceMode = SunPlaceMode.Manual,
+			PlaceMode = fromModel ? SunPlaceMode.Auto : SunPlaceMode.Manual,
 			Latitude = p.Latitude,
 			Longitude = p.Longitude,
 			ElevationM = p.ElevationM,
 			TimeZone = p.TimeZone ?? "",
-			NorthMode = SunNorthMode.Manual,
+			NorthMode = (fromModel && p.NorthFromStamp) ? SunNorthMode.Auto : SunNorthMode.Manual,
 			NorthAngleDeg = p.NorthAngleDeg,
 		};
-		SunSite site = SunSiteResolver.Resolve(new SiteInputs { Options = o });
+		SunSite site = SunSiteResolver.Resolve(new SiteInputs
+		{
+			Options = o,
+			HasStamp = fromModel,
+			StampCrs = p.StampCrs ?? "",
+			StampOriginX = p.StampX,
+			StampOriginY = p.StampY,
+		});
 		r.Messages.AddRange(site.Messages);
 		r.Site = site;
 		if (!site.Ok)
@@ -113,6 +140,7 @@ public sealed class SunPlacing
 			Local = p.Local,
 			SunAzimuthDeg = r.Position.Azimuth,
 			SunElevationDeg = r.Position.ElevationGeometric,
+			Basis = r.Site.PlaceSource == SiteSource.TerrainModel ? "model" : "typed",
 		};
 		if (r.Position.ElevationGeometric < -0.8333 && !p.Moon)
 		{
