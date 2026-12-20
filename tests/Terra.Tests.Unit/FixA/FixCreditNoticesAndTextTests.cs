@@ -153,7 +153,7 @@ public class FixCreditNoticesAndTextTests : IDisposable
 			foreach (Match m in Regex.Matches(File.ReadAllText(proj), "<EmbeddedResource Include=\"([^\"]+)\""))
 			{
 				string name = Path.GetFileName(m.Groups[1].Value.Replace('\\', '/'));
-				if (Regex.IsMatch(name, "\\.Manual\\.(en|fr)\\.md$|SettingsCatalog\\.json$|^Terra\\.Strings\\.Strings\\.|RELEASE_NOTES\\.md$|^Terra\\.Manual\\.Manual\\."))
+				if (Regex.IsMatch(name, "\\.Manual\\.(en|fr)\\.md$|SettingsCatalog\\.json$|^Terra\\.Strings\\.Strings\\.|RELEASE_NOTES(\\.fr)?\\.md$|^Terra\\.Manual\\.Manual\\."))
 				{
 					continue; // the plug-in's own text
 				}
