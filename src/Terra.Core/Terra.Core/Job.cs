@@ -99,6 +99,9 @@ public sealed class Job
 	public LimitsOptions Limits { get; set; } = new LimitsOptions();
 
 
+	public FigureJobOptions Figures { get; set; } = new FigureJobOptions();
+
+
 	public string ToJson()
 	{
 		return JsonSerializer.Serialize(this, Opts);
