@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sweep of every non-deprecated EPSG projected / geographic / compound CRS against PROJ (pyproj), two random points inside each area of use.
 
-    python3 tools/CrsRef/sweep_vs_proj.py run <workdir> [--old cmp_old.json] [--emit reference.json.gz] [--reuse]
+    python3 tools/CrsRef/sweep_vs_proj.py run <workdir> [--old cmp_old.json] [--emit reference.json.gz] [--reuse] [--seed N] [--random N] [--corners] [--list]
 
   run     makes the points (deterministic, seed 12345), runs tools/CrsRef/SweepProbe on them (Terra: WGS 84 -> CRS and back), asks PROJ for the
           same, and prints the counts of CRS that differ from PROJ by more than 5 cm / 1 m / 5 m / 50 m / 100 m / 500 m, the CRS whose
@@ -10,6 +10,10 @@
           --reuse takes <workdir>/cmp.json of an earlier run instead of running Terra and PROJ again.
           With --emit it writes tests/Terra.Tests.Unit/Geodesy/Data/crs_sweep_reference.json.gz: the points with PROJ's answer (and, with
           --old, whether the old tree matched), which Terra.Tests.Qc1.CrsSweepTests replays.
+
+  --seed N, --random N   the random generator and the number of random points per CRS (defaults 12345 and 2: the reference the tests replay)
+  --corners              adds four points per CRS inset 4 % from the corners of its area of use (where an operation's area ends: QC-5 m3 found the CRS that differ there)
+  --list                 prints every CRS more than 5 cm from PROJ with its worst difference, its stated accuracy and its round trip
 
 Needs pyproj and a built dotnet SDK; PROJ runs without grids (the same as the registry generator).
 """
@@ -22,7 +26,7 @@ from pyproj import Transformer
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 
-def make_points(path):
+def make_points(path, seed=12345, n_random=2, corners=False):
     db = sqlite3.connect(os.path.join(pyproj.datadir.get_data_dir(), "proj.db"))
     codes = []
     for tbl in ("projected_crs", "geodetic_crs", "compound_crs"):
@@ -31,7 +35,7 @@ def make_points(path):
             q += " and type in ('geographic 2D','geographic 3D')"
         codes += [int(c) for (c,) in db.execute(q)]
     codes = sorted(set(codes))
-    rnd = random.Random(12345)
+    rnd = random.Random(seed)
     n = 0
     with open(path, "w") as out:
         for c in codes:
@@ -44,10 +48,15 @@ def make_points(path):
             w, s, e, nn = a.west, a.south, a.east, a.north
             if w > e:
                 e += 360
-            for _ in range(2):
+            for _ in range(n_random):
                 lon = ((rnd.uniform(w, e) + 180) % 360) - 180
                 out.write("%d %.9f %.9f\n" % (c, lon, rnd.uniform(s, nn)))
                 n += 1
+            if corners:
+                dx, dy = 0.04 * (e - w), 0.04 * (nn - s)
+                for (cx, cy) in ((w + dx, s + dy), (e - dx, s + dy), (w + dx, nn - dy), (e - dx, nn - dy)):
+                    out.write("%d %.9f %.9f\n" % (c, ((cx + 180) % 360) - 180, cy))
+                    n += 1
     return n
 
 
@@ -141,13 +150,21 @@ def main():
     if "--reuse" in sys.argv and os.path.exists(cmpf):
         cmp_ = {int(k): v for k, v in json.load(open(cmpf)).items()}
     else:
-        print("points:", make_points(pts))
+        seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 12345
+        nrand = int(sys.argv[sys.argv.index("--random") + 1]) if "--random" in sys.argv else 2
+        print("points:", make_points(pts, seed, nrand, "--corners" in sys.argv))
         subprocess.check_call(["dotnet", "run", "-c", "Release", "--project", os.path.join(ROOT, "tools", "CrsRef", "SweepProbe"), "--", pts, res])
         points = [l.split() for l in open(pts)]
         result = [l.split() for l in open(res)]
         cmp_ = compare(points, result)
         json.dump(cmp_, open(cmpf, "w"))
     summary(cmp_, old)
+    if "--list" in sys.argv:
+        print("CRS more than 5 cm from PROJ (worst difference m, stated accuracy m, worst round trip m):")
+        for c, v in sorted(cmp_.items()):
+            if usable(v) and worst(v, "d") > 0.05:
+                accs = sorted(set(e["acc"] for e in v))
+                print("  EPSG:%d  %.3f  %s  %.3f" % (c, worst(v, "d"), "/".join(accs), worst(v, "rt")))
     if emit:
         rows = []
         for c, v in sorted(cmp_.items()):
