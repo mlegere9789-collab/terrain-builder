@@ -475,7 +475,7 @@ public sealed class TerrainPanelView : Panel
 		{
 			if (!RhinoApp.RunScript(a.Script, true))
 			{
-				RhinoApp.WriteLine(a.Command + Loc.T("cmd.terrainpanelview.01"));
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainPanelView.1", a.Command));
 			}
 		}
 		catch (Exception ex)

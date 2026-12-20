@@ -1,348 +1,1381 @@
 # What only you can verify in Rhino 8
 
-The Rhino parts of Terrain Builder were compiled against RhinoCommon 8.0.23304.9001 but never run by the builder. Each section below belongs to one module; do the steps of the module you are testing, and send back what each step asks for (command-line text, a screenshot, or a yes/no).
+The Rhino parts of Terrain Builder were compiled against RhinoCommon 8.0.23304.9001 but were never run by the builder: only you have Rhino. Everything the program decides without Rhino is covered by automatic tests; this file lists what only Rhino can show. It works on Rhino 8 for Windows and for Mac.
 
-## Any place on Earth (A1) and install / panel / place box (M1.0.1): `TerrainLocate`, `TerrainProviders`, the *Where?* box, the package
+## How to use this file
+
+- Every step has the same shape: **a number** (a module prefix and a number, for example `SU-5`), **a title**, **Do and expect** (what to click or type and what you should see) and **Send back** (what to send me: a screenshot, the text of the command line, or yes/no). When you answer, say the number: "SU-5 failed: I see 9 h 40".
+- Start with the **smoke test** below (about 40 minutes). If it passes, do the sections of the modules you care about, in any order; each section says how long it takes.
+- A step that needs the internet says so. Everything else works offline.
+- Paths are given for Windows and for Mac where they differ. Rhino's own commands (typed in the command line) are the same on both.
+- Copy the *results sheet* at the end of this introduction into an e-mail or a note and fill it in as you go.
+
+## Before you start
+
+- Rhino 8 (Windows or Mac), with Terrain Builder installed (step CO-1), and the panel open: **Panels > Terrain Builder** (in a French Rhino: *Panneaux*).
+- A new file with **Document Properties > Units** set to metres, unless a step says otherwise.
+- **Small-screen test** (several steps ask for it): make the screen small and the text big, and check that nothing is cut off. Windows: *Settings > System > Display*, resolution 1366 x 768 and scale 150 %. Mac: *System Settings > Displays*, choose the *Larger text* scaled resolution. On any computer, even without changing the screen: in Rhino run `TerrainSettings` and set *TextSize* to 150 %, then shrink the window by hand to about 600 x 450. The whole window must stay on the screen, the content must scroll (a scroll bar) rather than be cut, and the buttons *Back*, *Next* and *Exit* must stay reachable.
+- The commands and windows follow Rhino's language; to test French start Rhino in French (*Tools > Options > Appearance > Language*, then restart).
+- No step needs data from one particular country. Where a step needs a terrain, use the data of your own place (any elevation tile or LiDAR file; `TerrainProviders` finds some) or the example the plug-in ships with (`TerrainTutorial`).
+
+## The smoke test (about 40 minutes)
+
+| Step | What it checks | Minutes |
+|---|---|---|
+| CO-1 | Install and first load | 5 |
+| CO-5 | Self-test inside Rhino | 3 |
+| CO-7 | The wizard: your data, your area, Build | 8 |
+| CO-9 | Verify: VERIFIED | 3 |
+| CO-10 | Export, every file read back | 4 |
+| AP-2 | The *Where?* box for six places | 4 |
+| FL-4 | One tree standing on the ground | 3 |
+| MA-2 | One material on one wall | 3 |
+| SU-3 | The Rhino sun moved to a place and a moment | 4 |
+| RN-3 | A first picture | 5 |
+
+## Results sheet
+
+Copy this table, and write PASS, FAIL or SKIP and one line of notes for every step you did.
+
+| Step | Result | Notes |
+|---|---|---|
+| CO-1 | | |
+| CO-5 | | |
+| CO-7 | | |
+| CO-9 | | |
+| CO-10 | | |
+| AP-2 | | |
+| FL-4 | | |
+| MA-2 | | |
+| SU-3 | | |
+| RN-3 | | |
+
+## Core: install, wizard, build, verify, export (CO)
+
+About 60 minutes for the whole section. These are the first things a beginner does; they carry over what was checked for the first release, written for any place on Earth.
+
+### CO-1. Install and first load
+
+**Do and expect:** Close Rhino. Unzip the package once into a permanent folder and always install from there (installing the same plug-in from several unzipped copies can make Rhino answer "ID already in use"). Either run `_PackageManager` in Rhino 8, search *Terrain Builder*, press *Install* and restart Rhino; or run `_PlugInManager`, press *Install...*, choose `TerrainBuilder.rhp` from the folder of your runtime (`net8.0` for Rhino 8.20 and newer, `net7.0` for 8.0 to 8.19, `net48` for the .NET Framework runtime on Windows) and restart Rhino. After the restart, type `TerrainAbout`: it prints the product name, its version, the Rhino version and the runtime in use. The *Panels* menu lists *Terrain Builder*. Known load errors and what they mean: "Object reference not set to an instance of an object" means the plug-in has no identity (a build error, report it); "ID already in use" means Rhino already holds this plug-in from another copy (close Rhino completely, delete the older unzipped folders, reopen, install once).
+
+**Send back:** the text printed by `TerrainAbout`; for any error dialog, its exact text and, if there is a *Details* button, the text behind it.
+
+### CO-2. Install from the package file with Yak
+
+**Do and expect:** On a machine without Terrain Builder, open a terminal in the folder that holds `terrain-builder-<version>-rh8_0-any.yak` and run Yak, which ships with Rhino 8: on Windows `"C:\Program Files\Rhino 8\System\Yak.exe" install terrain-builder-<version>-rh8_0-any.yak`; on a Mac `/Applications/Rhino\ 8.app/Contents/Resources/bin/yak install terrain-builder-<version>-rh8_0-any.yak`. Restart Rhino, then `TerrainAbout` prints the version. Install a newer version the same way: the old one is replaced.
+
+**Send back:** the output of `TerrainAbout` and what Yak printed.
+
+### CO-3. Install from the .rhi file
+
+**Do and expect:** With Rhino 8 closed, double-click `terrain-builder-<version>.rhi`. Rhino's installer asks to install the plug-in; restart Rhino; `TerrainAbout` works. If double-clicking does nothing, say so: this is the one file layout in the package that could not be tried without Rhino, and the `.yak` (CO-2) or `terra package install` (CO-4) do the same job.
+
+**Send back:** yes/no, and what appeared.
+
+### CO-4. Install without Yak
+
+**Do and expect:** In a terminal run `terra package install terrain-builder-<version>-rh8_0-any.yak` (the `terra` tool is in the package folder). It prints the folder it installs into (on Windows below `%APPDATA%\McNeel\Rhinoceros\packages\8.0\terrain-builder\<version>`, on a Mac below `~/Library/Application Support/McNeel/Rhinoceros/packages/8.0/terrain-builder/<version>`). Restart Rhino: the plug-in loads (`TerrainAbout`). `terra package uninstall` removes it.
+
+**Send back:** the folder the tool printed and the output of `TerrainAbout`.
+
+### CO-5. Self-test inside Rhino
+
+**Do and expect:** Type `TerrainSelfTest`. Every line says `PASS` and the last line is `SELF-TEST PASSED` (in a French Rhino: `AUTO-TEST RÉUSSI`). It builds a plane, a paraboloid and a sinusoid solid through the whole pipeline, converts them to Rhino meshes and Breps and checks `IsValid`, `IsClosed`, `IsSolid`, the heights and the volume against an independent value. It also runs the object-history check: if it prints `HISTORY WORKS`, you may set `Document.UseHistory` with `TerrainSet`, pick the area with `TerrainPickArea` and watch the terrain rebuild when you move the area curve.
+
+**Send back:** the whole output of the command (select the command history and copy it).
+
+### CO-6. The research probe `TerrainSpike`
+
+**Do and expect:** Type `TerrainSpike`. It writes `terrain-spike-report.txt` in the temporary folder (Windows `%TEMP%`, Mac `$TMPDIR`) and prints it. It answers: **R-02** whether mesh vertices stay in double precision, in memory and after saving and reopening a `.3dm`; **R-03 / R-04** the time and accuracy of building Breps and solids for 10 000 to 500 000 faces; **R-05** whether Rhino imports a DXF and an OBJ written by this plug-in; **R-09** the platform line (operating system, processor, runtime; on a Mac no unmanaged file is expected in the plug-in folder); **R-10** that the map control can be created; **R-14** where Yak was found.
+
+**Send back:** the printed report (or the `terrain-spike-report.txt` file).
+
+### CO-7. The wizard: your data, your area, Build
+
+**Do and expect:** Type `Terrain`. The wizard opens on the **quick screen** with three cards and one big *Build* button. *1 Your data*: press *Add folder...* or *Add files...* (or drop files on the window) and choose elevation tiles or a LiDAR file of **your own place, in any country and any coordinate system** (find some with `TerrainProviders`, or use the plug-in's example data with `TerrainTutorial`). One line says how the check went (*All N checks passed* or *N notes - review*); Rhino must never show "not responding" while a big folder is read, and *Cancel* stops within a second. *2 Your area*: one tile of at most 4 million nodes is chosen for you; for anything larger, or several tiles, no area is guessed and *Build* is greyed with the reason written under it until you choose one (draw on the map, select a closed curve in Rhino, or use one whole tile). A data set with no coordinate system stops with the message E201 and tells you where to name one; it never assumes a country. *3 What do you want?*: *Terrain surface* or *Solid block*, contours, photos, and the detail level *Fast*, *Balanced* or *Exact* described in words ("Surface stays within 5 cm of your data. About 31,000 faces..."). Press *Preview*, then *Build*. A result card says in words what was checked (*Checked: matches your data exactly* or *within 5 cm of your data*), offers the report and *What next?*, and every view zooms to the terrain. Enter never builds. *Back*, *Next*, *Exit*, Esc and F1 (the manual at the right section) work on every page; the Level list (Beginner, Standard, Expert) changes how much is shown.
+
+**Send back:** a screenshot of the quick screen before *Build* and of the result card, and the text of the check line.
+
+### CO-8. The tutorial
+
+**Do and expect:** Run `TerrainTutorial`. It builds the 100 m x 100 m solid around the villa E-1027 (data shipped with the plug-in, Alpes-Maritimes, France) step by step. Expected: **82,398 faces** (the tutorial turns *Clean walls* off and says why in its step 4), the word `VERIFIED`, and the report opens in the browser. A default build of the same area (wizard or `TerrainBuild`, *Clean walls* on) gives **80,806 faces** with the same volume and the same ten guarantees. This example is only the shipped sample; every other step of this file works for any place.
+
+**Send back:** the face count and the command-line text.
+
+### CO-9. Verify
+
+**Do and expect:** Select the terrain you built and run `TerrainVerify`. The command line prints the ten guarantees with numbers and the word `VERIFIED`; the panel header shows the green badge VERIFIED, the name, the mode, the largest error, a 12-character hash, the face count and the area. Move one vertex of the terrain by hand and run `TerrainVerify` again: it says what differs (the number of nodes and the largest difference) and does not say VERIFIED. Press Undo: VERIFIED again.
+
+**Send back:** the two command-line outputs.
+
+### CO-10. Export, every file read back
+
+**Do and expect:** Run `TerrainExport` and export one after another: `obj`, `stl`, `step`, `dxf` and a format written by Rhino itself (`3dm` or `dwg`). Each file is read back and measured against the model; the command line prints a table with one line per format and `PASS` or `FAIL`; a `.report.html` and a `.provenance.json` appear next to every file, and the credit of your data is written in them (the provider you chose, or "not recorded"). The DXF asks which writer to use (Rhino's or the plug-in's); open the plug-in's DXF with `_Import` and check that the solid arrives.
+
+**Send back:** the table printed by the command, and what you see after importing the DXF.
+
+### CO-11. Contours, sections and the profile probe
+
+**Do and expect:** `TerrainContours` with an interval of 1 m: curves with labels appear on their own layer, index contours thicker. `TerrainSection` with two points (or a curve) writes `terrain-profile-*.csv`, `.dxf` and `.svg` next to the saved file (or in the temporary folder when the file is unsaved) and draws the 2D profile beside the model. `TerrainSectionProbe`: drag a line and the profile follows live.
+
+**Send back:** a screenshot of the contours and of the profile, and the names of the files written.
+
+### CO-12. The probe: a point by its coordinates
+
+**Do and expect:** Run `TerrainProbe` and choose the option *Coordinates*. Paste a latitude and longitude such as `-33.05 -71.60` (decimal degrees; also try degrees-minutes-seconds). The command line prints the point in your model's coordinate system, its latitude and longitude and its height with the name of the vertical system the data states (or says it states none), and a marker is drawn on the terrain at that point when it lies inside the model.
+
+**Send back:** the command-line text.
+
+### CO-13. Settings, presets and the panel quick settings
+
+**Do and expect:** `TerrainSettings` opens the settings list: type a word (for example *contour*) in the search box and the matching settings are listed with a tip each; changing a setting changes the next build. `TerrainSet` with `List` prints every setting; `TerrainSet Surface.MaxError=0.05` sets one. In the panel change *Max error* in the quick settings, press *Apply*, then run `TerrainSet` > `List`: the new value is the default. `TerrainStylePreset` saves the style as a preset and loads it again. *Reset to recommended* on step 3 of the wizard puts the changed settings back.
+
+**Send back:** yes/no for each.
+
+### CO-14. The Earth anchor and north
+
+**Do and expect:** After a build, open *Document Properties > Units > Earth anchor point*: the latitude and longitude of the model origin are filled in, and the north direction is the model rotation plus the grid convergence of the map projection at the site (zero on the central meridian of the map zone, a few degrees at the edge of a zone; the sign is positive east of the meridian in the northern hemisphere). Check the sign with Rhino's compass in a top view: true north must lie slightly west of +Y when the site is east of the central meridian of its zone (northern hemisphere).
+
+**Send back:** the place, the latitude and longitude shown, the north angle and what the compass shows.
+
+### CO-15. Both runtimes (Windows)
+
+**Do and expect:** Rhino 8 for Windows can run plug-ins on .NET (the default) or on the optional .NET Framework 4.8 runtime. Do CO-1, CO-5 and CO-8 once on each: type `SetDotNetRuntime`, choose *.NET Core* (then *.NET Framework*), restart Rhino and repeat. `TerrainAbout` names the runtime in use. The tutorial build must print the **same geometry hash** on both runtimes (compare the two with each other). On .NET Framework check also that the Rhino log shows no "could not load System.Text.Json / System.Memory" message and that Grasshopper shows the Terrain Builder tab. On a Mac only one runtime exists: just do CO-1, CO-5 and CO-8.
+
+**Send back:** the runtime line and the geometry hash for each runtime.
+
+### CO-16. Grasshopper
+
+**Do and expect:** Copy `TerrainBuilder.Gh.gha` into Grasshopper's components folder (in Grasshopper: *File > Special Folders > Components Folder*; on Windows this is `%APPDATA%\Grasshopper\Libraries`; on a Mac the same menu shows the folder), restart Rhino, open Grasshopper: a *Terrain Builder* tab holds Source, Audit, Area, Surface, Solid, Style, Build and Verify. Wire Source, Area, Surface and Build on a 300 m x 300 m area and set `Run` to true: Build shows `working` at once, Grasshopper stays responsive, and the outputs are the verification data, the HTML report and the provenance JSON. Every setting of a group is an optional input named by its path (`Surface.MaxError` ...).
+
+**Send back:** a screenshot of the canvas and the Build outputs.
+
+### CO-17. Keyboard, language and text size
+
+**Do and expect:** In the wizard Alt+1, Alt+2 and Alt+3 open the three steps, Alt+F searches the settings, F1 opens the manual at the matching section, Esc closes (with a question after changes). `TerrainSettings` > *TextSize* scales the text from 75 to 200 %. Start Rhino in French: the wizard, the panel, the messages and the prompts of the commands are in French with no English left, and numbers in the messages use the decimal comma.
+
+**Send back:** any English text you still see in French, as a screenshot.
+
+### CO-18. Esc, Undo and a big model
+
+**Do and expect:** Build a model of more than 100,000 faces with *Output* set to *Both* (or a NURBS model). The command line forecasts that converting this many faces to a Brep can take minutes; press Esc during the conversion: within a second it says the conversion was stopped and the document was not changed (the one Brep call that cannot be interrupted finishes in the background and its result is thrown away); the Undo list shows no new record, no object or layer appears, and a second `TerrainBuild` right afterwards works and gives the same hash as an uncancelled build. After 10 seconds without Esc it says the step is taking long. One Undo after a complete build removes the whole terrain in one step, and the zoom is not an undo step.
+
+**Send back:** the command-line text and the Undo list before and after.
+
+### CO-19. Command-line options in your language
+
+**Do and expect:** Start Rhino in French. Run `TerrainBuild`: the prompt, the lines it prints and the option names are in French (for example *Zone*, *ErreurMax*, *Solide*, *Courbes*, and *Oui* or *Non* after an option), and Enter starts the build. Type the first letters of a French option name to choose it. Then run the same command from a macro with the English names: `-_TerrainBuild Area ...` or `-_TerrainSet Surface.MaxError=0.05` still works, because the English name is always accepted. Do the same in an English Rhino: the names are the English ones. Option names have only letters and digits, no accents.
+
+**Send back:** a screenshot of the `TerrainBuild` prompt in French, and yes/no for the macro with English names.
+
+## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
+
+About 40 minutes.
 
 Before you start: Rhino 8 open, **Panels > Terrain Builder** open. The first four steps need no internet. Steps AP-8 to AP-11 use the internet and only run after you tick *Online data*.
 
-**AP-1. The Where? box.** At the top of the panel, above *Current terrain*, there is a heading *Where?*, a text box, a *Go* button, a status line, a number box for the area side, a check box *Online place search*, a check box *Online data*, and the buttons *Centre the area here* (greyed) and *Find data...*. Make the panel as narrow as it goes, and set Windows scaling to 150 percent if you can: nothing is cut off, the text wraps, the panel scrolls. The first time the panel ever opens, a one-time hint (*New here? Type a place...*) is shown under the heading; close and reopen the panel: it is gone. *Send back:* a screenshot at the narrowest size, and yes/no for the hint.
+### AP-1. The Where? box
 
-**AP-2. A place by name.** Type `Utrecht, Netherlands` and press Enter (or *Go*). Expected: a status line like *Found: Utrecht, NL - 52.09070, 5.12140 (known place, accurate to about 1.5 km)*, then underneath *Country: Netherlands (NL)*, *Automatic map zone: EPSG:32631 (WGS 84 / UTM zone 31N)*, the area, and four lines (LiDAR point clouds, Elevation, Buildings, Aerial or satellite images) naming the providers, the Dutch ones first. *Centre the area here* is now active. Repeat with `Valparaíso, Chile`, `Nairobi, Kenya`, `Kyoto, Japan`, `Bern, Switzerland`, `Austin, United States`: each gives its own country and its own zone (19S, 37S, 53N, 32N, 14N) and nothing about France or IGN. *Send back:* a screenshot of two of them, and any place whose zone or country looks wrong.
+**Do and expect:** At the top of the panel, above *Current terrain*, there is a heading *Where?*, a text box, a *Go* button, a status line, a number box for the area side, a check box *Online place search*, a check box *Online data*, and the buttons *Centre the area here* (greyed) and *Find data...*. Make the panel as narrow as it goes and do the small-screen test (see *Before you start* at the top of this file): nothing is cut off, the text wraps, the panel scrolls. The first time the panel ever opens, a one-time hint (*New here? Type a place...*) is shown under the heading; close and reopen the panel: it is gone.
 
-**AP-3. Coordinates in every spelling.** Try, one after the other: `52.0907, 5.1214` - `33.0472 S 71.6127 W` - `35°0'41.76"N 135°46'5.16"E` - `31U 500000 5770000` - `18S UJ 23387 07396` - `8FVC9G8F+6X` - `https://www.openstreetmap.org/#map=16/-1.2921/36.8219`. Each is understood (the status line says how: decimal degrees, UTM, MGRS, plus code, map link). Then try `hello world` and `91, 10`: the status line says *Not understood* in words and nothing breaks. *Send back:* yes/no, and any spelling that is refused.
+**Send back:** a screenshot at the narrowest size, and yes/no for the hint.
 
-**AP-4. French.** Run `SetLanguage` (or Rhino's language setting) to French, restart Rhino, open the panel: the box is titled *Où ?*, the button *Aller*, the options *Recherche de lieu en ligne* and *Données en ligne*, the area label *Côté de la zone (m)*. Type `Kyoto, Japon`: the answer is in French (*lieu connu*, *Pays : Japon (JP)*, *Zone de carte automatique*). *Send back:* a screenshot.
+### AP-2. A place by name
 
-**AP-5. No coordinate system: stop, do not guess.** Start with a new file and no terrain. In the panel type `Bern, Switzerland`, press *Go*, then *Centre the area here* with *Use the automatic map zone* NOT ticked. Expected: the status line says that no coordinate system is known yet (it names the settings and the automatic zone). Nothing is drawn or stored. Now tick *Use the automatic map zone (EPSG:32632)* and press *Centre the area here* again: the status line gives the area (X, Y, EPSG:32632). Run `TerrainSet Place.Crs`: it says EPSG:32632. *Send back:* the two status lines.
+**Do and expect:** Type `Utrecht, Netherlands` and press Enter (or *Go*). Expected: a status line like *Found: Utrecht, NL - 52.09070, 5.12140 (known place, accurate to about 1.5 km)*, then underneath *Country: Netherlands (NL)*, *Automatic map zone: EPSG:32631 (WGS 84 / UTM zone 31N)*, the area, and four lines (LiDAR point clouds, Elevation, Buildings, Aerial or satellite images) naming the providers, the Dutch ones first. *Centre the area here* is now active. Repeat with `Valparaíso, Chile`, `Nairobi, Kenya`, `Kyoto, Japan`, `Bern, Switzerland`, `Austin, United States`: each gives its own country and its own zone (UTM zones 19 south, 37 south, 53 north, 32 north and 14 north: EPSG:32719, 32737, 32653, 32632, 32614) and nothing about France or IGN.
 
-**AP-6. The command `TerrainLocate`.** Type `TerrainLocate`. The prompt asks for a place or position; the option *OnlineSearch* is shown with No. Type `San José` (ambiguous): the command lists the numbered places and asks which one. Type `Nairobi, Kenya`, area 300: the command asks you to choose between *AutomaticZone* and *TypeCode* (no system is named), you choose *AutomaticZone*: it prints the area in EPSG:32737, the line that the zone was chosen automatically, and the next step. Run it again with `TypeCode` and `EPSG:21035`: it uses that system. Press Enter at any prompt: it never starts building by itself. *Send back:* the command-line text.
+**Send back:** a screenshot of two of them, and any place whose zone or country looks wrong.
 
-**AP-7. Offline provider list.** Type `TerrainProviders`. With *Online data* off it prints the plan, then for the first kind (LiDAR) the numbered providers with their access type, licence, credit and either *Address checked ...* or *Address taken from the provider's documentation*. Use the option *Kind* to cycle through the four kinds and *Provider* to pick a number. Choose *Find* on a provider that needs the internet: it says that online data is off and sends nothing. Choose *OpenPage* on a web-page provider: your browser opens its page. *Send back:* the command-line text for Bern and for Nairobi.
+### AP-3. Coordinates in every spelling
 
-**AP-8. Find data online (switzerland).** With `Bern, Switzerland` as the place (area 1000 m), run `TerrainProviders`, set *OnlineData* to Yes, pick Elevation and provider P1 (swissALTI3D), choose *Find*. Expected within a few seconds: *swisstopo swissALTI3D ...: N tile(s), X MB*, and up to 12 tile names such as `swissalti3d_2019_2599-1199` with sizes. Then LiDAR, provider P1, *Find*: swissSURFACE3D tiles. *Send back:* the printed lines, and how long the search took.
+**Do and expect:** Try, one after the other: `52.0907, 5.1214` - `33.0472 S 71.6127 W` - `35°0'41.76"N 135°46'5.16"E` - `31U 500000 5770000` - `18S UJ 23387 07396` - `8FVC9G8F+6X` - `https://www.openstreetmap.org/#map=16/-1.2921/36.8219`. Each is understood (the status line says how: decimal degrees, UTM, MGRS, plus code, map link). Then try `hello world` and `91, 10`: the status line says *Not understood* in words and nothing breaks.
 
-**AP-9. Download one tile.** Same place, choose *Download*: a question gives the number of files, their size, the provider, and the credit and licence; answer Yes. Expected: a progress line per file, then *N file(s) in <folder>* where the folder is `<your Terrain Builder output folder>\terrain-data\<place>\<provider>`. In that folder each file has a `.provenance.json` beside it showing the provider, the credit, the licence, the address and a SHA-256. The files are already in the job (open the wizard: they are listed as sources). Run the same download again: the files are reported as already there and nothing is fetched again. *Send back:* the folder listing and one `.provenance.json`.
+**Send back:** yes/no, and any spelling that is refused.
 
-**AP-10. A model from downloaded data with another country's credit.** Place `Nairobi, Kenya`, Elevation, provider *Copernicus DEM GLO-30*: *Find* lists one tile (computed offline: it needs no internet for this step) and *Download* fetches it (about 25 MB). Run `Terrain` (the wizard), choose the area around the place (300 m), build with default settings. Expected: the audit shows the tile's coordinate system and no France or IGN wording, the model is built in the UTM zone 37S, and the report ends with *Source credit: Contains modified Copernicus DEM GLO-30 data ...*. The report does not say anything about IGN, Lambert-93 or RAF20. *Send back:* the report (HTML) and a screenshot of the audit list.
+### AP-4. French
 
-**AP-11. A place with no national data.** Choose a place in the middle of the Pacific (`-40, -140`) and press *Go*: the answer lists only world-wide providers and says that there is no country. Choose a place near the 180 degree meridian, `-16.85, -179.95` with area 40000: the status line or the command warns (W1046) that the area crosses the date line and the zone of its centre is used. Choose `89.95, 10` and `-89.99, 0`: the automatic zone is the polar grid (EPSG:5041, EPSG:5042). Choose `Bergen, Norway` and `Longyearbyen`: the zones are 32V (EPSG:32632) and 33X (EPSG:32633). *Send back:* yes/no for each.
+**Do and expect:** Run `SetLanguage` (or Rhino's language setting) to French, restart Rhino, open the panel: the box is titled *Où ?*, the button *Aller*, the options *Recherche de lieu en ligne* and *Données en ligne*, the area label *Côté de la zone (m)*. Type `Kyoto, Japon`: the answer is in French (*lieu connu*, *Pays : Japon (JP)*, *Zone de carte automatique*).
 
-**AP-12. Online place search.** Tick *Online place search*, type `Hönggerberg` (not in the built-in list), press *Go*: the status line shows a result found online, in Zürich (or a list of alternatives), and the credit *Place search by Nominatim, data (c) OpenStreetMap contributors*. Untick the box and repeat: the answer is *This place is not in the built-in list of places*, with the advice to add the country or use coordinates. With the box unticked, Rhino's network log (or your firewall) shows no request. *Send back:* yes/no.
+**Send back:** a screenshot.
 
-**AP-13. The commands exist and the panel buttons run them.** Type `Terrain` and Tab: `TerrainLocate`, `TerrainProviders`, `TerrainPanel` and `TerrainReport` are listed. In the panel, open *More tools*: under *Data* there are *Download tiles*, *Locate* and *Find data*. *Find data* runs `TerrainProviders`. `TerrainPanel` opens the panel and `TerrainReport` opens the report of the current terrain (or says there is none). *Send back:* yes/no.
+### AP-5. No coordinate system: stop, do not guess
 
-**AP-14. Install from the package file (Yak).** On a machine without Terrain Builder: run `_PackageManager`, search *Terrain Builder*, install, restart Rhino, then `TerrainAbout`: the version is printed. Or from a command prompt in the folder with `terrain-builder-1.0.1-rh8_0-any.yak`: `"C:\Program Files\Rhino 8\System\Yak.exe" install terrain-builder-1.0.1-rh8_0-any.yak`, restart Rhino. Then install a newer version the same way: the old one is replaced. *Send back:* the output of `TerrainAbout`, and what Yak printed.
+**Do and expect:** Start with a new file and no terrain. In the panel type `Bern, Switzerland`, press *Go*, then *Centre the area here* with *Use the automatic map zone* NOT ticked. Expected: the status line says that no coordinate system is known yet (it names the settings and the automatic zone). Nothing is drawn or stored. Now tick *Use the automatic map zone (EPSG:32632)* and press *Centre the area here* again: the status line gives the area (X, Y, EPSG:32632). Run `TerrainSet Place.Crs`: it says EPSG:32632.
 
-**AP-15. Install from the .rhi file.** Double-click `terrain-builder-1.0.1.rhi` (Rhino 8 closed). Rhino's installer asks to install the plug-in; restart Rhino; `TerrainAbout` works. If double-clicking does nothing, say so: the `.rhi` layout is the one thing in the package that was written without being able to try it, and the `.yak` or `terra package install` do the same job. *Send back:* yes/no and what appeared.
+**Send back:** the two status lines.
 
-**AP-16. Install without Yak.** In a command prompt: `terra package install terrain-builder-1.0.1-rh8_0-any.yak`. It prints the folder (`...\McNeel\Rhinoceros\packages\8.0\terrain-builder\1.0.1`). Restart Rhino: the plug-in loads (`TerrainAbout`). Both runtimes: run Rhino's `SetDotNetRuntime`, choose .NET Framework, restart, `TerrainAbout` prints the runtime; repeat with .NET Core. `terra package uninstall` removes it. *Send back:* the runtime line for both.
+### AP-6. The command `TerrainLocate`
 
-## Trees and lawns (M-FLORA): `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit`
+**Do and expect:** Type `TerrainLocate`. The prompt asks for a place or position; the option *OnlineSearch* is shown with No. Type `San José` (ambiguous): the command lists the numbered places and asks which one. Type `Nairobi, Kenya`, area 300: the command asks you to choose between *AutomaticZone* and *TypeCode* (no system is named), you choose *AutomaticZone*: it prints the area in EPSG:32737, the line that the zone was chosen automatically, and the next step. Run it again with `TypeCode` and `EPSG:21035`: it uses that system. Press Enter at any prompt: it never starts building by itself.
+
+**Send back:** the command-line text.
+
+### AP-7. Offline provider list
+
+**Do and expect:** Type `TerrainProviders`. With *Online data* off it prints the plan, then for the first kind (LiDAR) the numbered providers with their access type, licence, credit and either *Address checked ...* or *Address taken from the provider's documentation*. Use the option *Kind* to cycle through the four kinds and *Provider* to pick a number. Choose *Find* on a provider that needs the internet: it says that online data is off and sends nothing. Choose *OpenPage* on a web-page provider: your browser opens its page.
+
+**Send back:** the command-line text for Bern and for Nairobi.
+
+### AP-8. Find data online (switzerland)
+
+**Do and expect:** With `Bern, Switzerland` as the place (area 1000 m), run `TerrainProviders`, set *OnlineData* to Yes, pick Elevation and provider P1 (swissALTI3D), choose *Find*. Expected within a few seconds: *swisstopo swissALTI3D ...: N tile(s), X MB*, and up to 12 tile names such as `swissalti3d_2019_2599-1199` with sizes. Then LiDAR, provider P1, *Find*: swissSURFACE3D tiles.
+
+**Send back:** the printed lines, and how long the search took.
+
+### AP-9. Download one tile
+
+**Do and expect:** Same place, choose *Download*: a question gives the number of files, their size, the provider, and the credit and licence; answer Yes. Expected: a progress line per file, then *N file(s) in <folder>* where the folder is `<your Terrain Builder output folder>/terrain-data/<place>/<provider> (backslashes on Windows)`. In that folder each file has a `.provenance.json` beside it showing the provider, the credit, the licence, the address and a SHA-256. The files are already in the job (open the wizard: they are listed as sources). Run the same download again: the files are reported as already there and nothing is fetched again.
+
+**Send back:** the folder listing and one `.provenance.json`.
+
+### AP-10. A model from downloaded data with another country's credit
+
+**Do and expect:** Place `Nairobi, Kenya`, Elevation, provider *Copernicus DEM GLO-30*: *Find* lists one tile (computed offline: it needs no internet for this step) and *Download* fetches it (about 25 MB). Run `Terrain` (the wizard), choose the area around the place (300 m), build with default settings. Expected: the audit shows the tile's coordinate system and no France or IGN wording, the model is built in the UTM zone 37S, and the report ends with *Source credit: Contains modified Copernicus DEM GLO-30 data ...*. The report does not say anything about IGN, Lambert-93 or RAF20.
+
+**Send back:** the report (HTML) and a screenshot of the audit list.
+
+### AP-11. A place with no national data
+
+**Do and expect:** Choose a place in the middle of the Pacific (`-40, -140`) and press *Go*: the answer lists only world-wide providers and says that there is no country. Choose a place near the 180 degree meridian, `-16.85, -179.95` with area 40000: the status line or the command warns (W1046) that the area crosses the date line and the zone of its centre is used. Choose `89.95, 10` and `-89.99, 0`: the automatic zone is the polar grid (EPSG:5041, EPSG:5042). Choose `Bergen, Norway` and `Longyearbyen`: the zones are 32V (EPSG:32632) and 33X (EPSG:32633).
+
+**Send back:** yes/no for each.
+
+### AP-12. Online place search
+
+**Do and expect:** Tick *Online place search*, type `Hönggerberg` (not in the built-in list), press *Go*: the status line shows a result found online, in Zürich (or a list of alternatives), and the credit *Place search by Nominatim, data (c) OpenStreetMap contributors*. Untick the box and repeat: the answer is *This place is not in the built-in list of places*, with the advice to add the country or use coordinates. With the box unticked, Rhino's network log (or your firewall) shows no request.
+
+**Send back:** yes/no.
+
+### AP-13. The commands exist and the panel buttons run them
+
+**Do and expect:** Type `Terrain` and Tab: `TerrainLocate`, `TerrainProviders`, `TerrainPanel` and `TerrainReport` are listed. In the panel, open *More tools*: under *Data* there are *Download tiles*, *Locate* and *Find data*. *Find data* runs `TerrainProviders`. `TerrainPanel` opens the panel and `TerrainReport` opens the report of the current terrain (or says there is none).
+
+**Send back:** yes/no.
+
+
+## Trees and lawns: `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit` (FL)
+
+About 40 minutes.
 
 Before you start: open a new file, set **Document Properties > Units** to metres (some steps change it), and build any terrain with `Terrain` (or draw a plane and use it as the terrain: the commands ask you to select it when no Terrain Builder terrain exists).
 
-**FL-1. The commands exist.** Type `Terrain` then Tab: `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` are listed. Type `TerrainTree` and press Enter. A window titled *Plant trees* opens. *Send back:* yes/no.
+### FL-1. The commands exist
 
-**FL-2. The window fits and scrolls.** Make Windows display scaling 150 percent on a 1366 x 768 screen if you have one (otherwise just shrink the window by hand). Check: the whole window is visible, a scroll bar appears when it is too short, the buttons *Exit*, *Back* (greyed out here), *Reset to recommended* and *Next: choose where* stay visible at the bottom, the window can be resized and never becomes smaller than the buttons. Open *More settings*: a search box and the extra settings appear. Type *tolerance* in the search box: only the matching settings remain. *Send back:* a screenshot at the smallest size.
+**Do and expect:** Type `Terrain` then Tab: `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` are listed. Type `TerrainTree` and press Enter. A window titled *Plant trees* opens.
 
-**FL-3. Species search.** Type *oak*, then *chêne*, then *quercus*, then *palm*: the list narrows each time, the first line is the best match, and the lines below the list show the height range, the origin and a sentence such as *Suits the climate here* or *Not suited to this climate*. Press Exit: nothing is created. *Send back:* yes/no and any wrong match.
+**Send back:** yes/no.
 
-**FL-4. One tree, standing on the ground.** Choose *English oak*, height 15, Season *Summer*, detail *Medium*, count 1, press *Next: choose where*, click a point on the terrain, press Enter. Expected: an oak appears at the clicked point, its trunk base touches the terrain surface (zoom in on the foot: no floating, no sinking), it is 15 m tall (use `Distance` from the trunk foot to the top, or Properties > Details > bounding box), it is on the layer `Terrain::Trees`, and `Properties` of the tree shows its name and, under *Attribute user text*, the keys `Terra.Flora.Kind` and `Terra.Flora.Data`. Press Undo: the tree disappears. *Send back:* the measured height and a close-up screenshot of the foot.
+### FL-2. The window fits and scrolls
 
-**FL-5. Many trees, few blocks.** Run `TerrainTree`, species *Small-leaved lime*, height 14, Count 200, pattern *Random, natural*, detail *Medium*; select a closed curve that covers a part of the terrain; press Enter at the "holes" question. Expected: about 200 trees, built in a few seconds with a progress text on the command line, and a message like "200 trees were placed using N shared block definitions" with N below 100. Open `_BlockManager`: the blocks are named `Terra.Flora.Tree....`. Save the file: its size grows by a few megabytes at most. Try again with a hole curve (a pond): no tree stands in it. *Send back:* the command-line text, N, and the file size before and after.
+**Do and expect:** Do the small-screen test (see *Before you start* at the top of this file; otherwise just shrink the window by hand). Check: the whole window is visible, a scroll bar appears when it is too short, the buttons *Exit*, *Back* (greyed out here), *Reset to recommended* and *Next: choose where* stay visible at the bottom, the window can be resized and never becomes smaller than the buttons. Open *More settings*: a search box and the extra settings appear. Type *tolerance* in the search box: only the matching settings remain.
 
-**FL-6. Back and Exit.** Run `TerrainTree`, press *Next*, and at the pick step choose the option **Back**: the window opens again with your settings. Press *Next* again and choose **Exit**: the command ends and nothing is created. Press Esc at the pick step: same. *Send back:* yes/no.
+**Send back:** a screenshot at the smallest size.
 
-**FL-7. Seasons and hemisphere.** In *Document Properties > Units > Earth anchor point* set the latitude to 52 (north) and the longitude to 5, then plant an *English oak* with Season *Automatic* in July and again with *Winter*: the winter tree is bare. Now set the latitude to -33 (south) and plant with *Automatic*: in July the tree is bare (it is winter there), in January it is in leaf (change the computer date or use *Tree.Date* in *More settings*). Plant a *Japanese cherry* with Season *Spring* and detail *High*: pink blossom on a nearly bare crown. Plant a *Red maple* with Season *Autumn*: red leaves. *Send back:* a screenshot of each.
+### FL-3. Species search
 
-**FL-8. Leaf shape and colour.** Switch the viewport to **Rendered**. Leaves should look like leaf shapes (not square cards) and autumn trees should be coloured. If you see opaque square cards: open the material *Terrain Flora - Leaf* (Properties > Material) and tell me what the Transparency slot shows (a bitmap named `leaf-broad.png` in `%TEMP%\TerrainFlora`?) and whether inverting the map helps. If a tree is all one green in Rendered mode but coloured in Shaded mode (or the other way round), tell me which. *Send back:* screenshots of both modes.
+**Do and expect:** Type *oak*, then *chêne*, then *quercus*, then *palm*: the list narrows each time, the first line is the best match, and the lines below the list show the height range, the origin and a sentence such as *Suits the climate here* or *Not suited to this climate*. Press Exit: nothing is created.
 
-**FL-9. Planting patterns.** Row: select the pattern *Row along a curve*, spacing 10, and select a curve: trees stand exactly 10 m apart along it, the first at the start of the curve. Grid: pattern *Grid (orchard)*, spacing 20, species *Apple tree*, height 6: a regular grid inside the outline. *Send back:* yes/no.
+**Send back:** yes/no and any wrong match.
 
-**FL-10. Units.** Change *Document Properties > Units* to **feet** (and later to **millimetres**) in a new file with a terrain, plant a 10 m tree and measure it: it is 32.8 ft (or 10 000 mm) tall. In a file whose units are *None* the command refuses with a clear sentence. *Send back:* the two measurements.
+### FL-4. One tree, standing on the ground
 
-**FL-11. A lawn.** Run `TerrainLawn`, select a closed curve, then one closed curve inside it as a hole. In the window press *Suggest a mixture for this climate*, set Watering *Sprinklers*, the stripe strength to 1 and *Lawn detail* to *Fine*, and read the *Yearly plan*: twelve months, a water volume, mowings per year, the seed to buy. Press *Make lawn*. Expected: a green mesh follows the terrain (zoom: it floats about 1 cm above it, no flicker), the hole is empty, in Rendered mode light and dark stripes are visible, it is on the layer `Terrain::Lawns`. Check the area printed on the command line against `Area` of the lawn mesh (they should agree). Undo removes it. *Send back:* a screenshot and the two areas.
+**Do and expect:** Choose *English oak*, height 15, Season *Summer*, detail *Medium*, count 1, press *Next: choose where*, click a point on the terrain, press Enter. Expected: an oak appears at the clicked point, its trunk base touches the terrain surface (zoom in on the foot: no floating, no sinking), it is 15 m tall (use `Distance` from the trunk foot to the top, or Properties > Details > bounding box), it is on the layer `Terrain::Trees`, and `Properties` of the tree shows its name and, under *Attribute user text*, the keys `Terra.Flora.Kind` and `Terra.Flora.Data`. Press Undo: the tree disappears.
 
-**FL-12. Lawn far from the origin.** Move the terrain and a lawn to coordinates around 1 000 000 m (or use a terrain built from real data in a projected system) and make a lawn on it: the edges are straight and the surface is smooth (no vertex jitter: the lawn is built with double precision vertices). *Send back:* yes/no.
+**Send back:** the measured height and a close-up screenshot of the foot.
 
-**FL-13. Edit trees.** Plant 30 trees (FL-5). Select all and run `TerrainFloraEdit`: the window shows the settings of the first tree. Change *Season* to *Winter* and press *Apply changes*: all trees turn bare, the command line says "30 tree(s) updated", and `_BlockManager` shows the new blocks and no unused old ones. Undo restores the leaves. Select two trees, change the height from 14 to 15 only: they are rescaled (no new block when the change is within the size tolerance) and still stand on the ground. Select one tree and change the species: it is replaced by the new species at the same place. Try selecting a tree and a lawn together: a sentence explains that they cannot be edited together. *Send back:* the command-line text.
+### FL-5. Many trees, few blocks
 
-**FL-14. Edit a lawn.** Select the lawn and run `TerrainFloraEdit`: change the grass mixture (the colours change), the cutting height (only the plan changes; nothing visible), the stripe angle (stripes turn), and the detail to *Coarse* (fewer triangles; check with `_What`). *Send back:* yes/no for each.
+**Do and expect:** Run `TerrainTree`, species *Small-leaved lime*, height 14, Count 200, pattern *Random, natural*, detail *Medium*; select a closed curve that covers a part of the terrain; press Enter at the "holes" question. Expected: about 200 trees, built in a few seconds with a progress text on the command line, and a message like "200 trees were placed using N shared block definitions" with N below 100. Open `_BlockManager`: the blocks are named `Terra.Flora.Tree....`. Save the file: its size grows by a few megabytes at most. Try again with a hole curve (a pond): no tree stands in it.
 
-**FL-15. Save, close, reopen.** Save the file with trees and a lawn, close Rhino, reopen: the trees are still instances of blocks, `TerrainFloraEdit` still works on them (the records live in the object's user text), and a lawn can still be edited. *Send back:* yes/no.
+**Send back:** the command-line text, N, and the file size before and after.
 
-**FL-16. Cancel a long job.** Plant 1000 trees at detail *High* and press Esc while the progress text runs: the command stops within a second or two, nothing is added to the file, Rhino stays responsive. *Send back:* yes/no and how long it took to stop.
+### FL-6. Back and Exit
 
-**FL-17. French.** Start Rhino in French (or `_Language`): the three windows, the command-line prompts and options (*Retour*, *Quitter*) and the messages are in French; the option names typed on the command line still work in English. *Send back:* a screenshot of the French window.
+**Do and expect:** Run `TerrainTree`, press *Next*, and at the pick step choose the option **Back**: the window opens again with your settings. Press *Next* again and choose **Exit**: the command ends and nothing is created. Press Esc at the pick step: same.
 
-**FL-18. Scripted use.** In a Rhino script (`RunScript "-_TerrainTree"` or a Python `rs.Command`) the window does not appear; the saved settings are used and the command asks for the points on the command line. *Send back:* yes/no.
+**Send back:** yes/no.
 
-**FL-19. Speed.** On your machine, plant 1000 trees at *Medium* detail in one go and report how long it took and how much memory Rhino uses before and after. The expectation is under 30 seconds and under 300 MB more. *Send back:* the two numbers.
+### FL-7. Seasons and hemisphere
 
-## Materials and sky
+**Do and expect:** In *Document Properties > Units > Earth anchor point* set the latitude to 52 (north) and the longitude to 5, then plant an *English oak* with Season *Automatic* in July and again with *Winter*: the winter tree is bare. Now set the latitude to -33 (south) and plant with *Automatic*: in July the tree is bare (it is winter there), in January it is in leaf (change the computer date or use *Tree.Date* in *More settings*). Plant a *Japanese cherry* with Season *Spring* and detail *High*: pink blossom on a nearly bare crown. Plant a *Red maple* with Season *Autumn*: red leaves.
+
+**Send back:** a screenshot of each.
+
+### FL-8. Leaf shape and colour
+
+**Do and expect:** Switch the viewport to **Rendered**. Leaves should look like leaf shapes (not square cards) and autumn trees should be coloured.
+
+**Send back:** if you see opaque square cards: open the material *Terrain Flora - Leaf* (Properties > Material) and tell me what the Transparency slot shows (a bitmap named `leaf-broad.png`, written to the temporary folder: on Windows `%TEMP%\TerrainFlora`, on a Mac the folder `TerrainFlora` inside `$TMPDIR`) and whether inverting the map helps. If a tree is all one green in Rendered mode but coloured in Shaded mode (or the other way round), tell me which. screenshots of both modes.
+
+### FL-9. Planting patterns
+
+**Do and expect:** Row: select the pattern *Row along a curve*, spacing 10, and select a curve: trees stand exactly 10 m apart along it, the first at the start of the curve. Grid: pattern *Grid (orchard)*, spacing 20, species *Apple tree*, height 6: a regular grid inside the outline.
+
+**Send back:** yes/no.
+
+### FL-10. Units
+
+**Do and expect:** Change *Document Properties > Units* to **feet** (and later to **millimetres**) in a new file with a terrain, plant a 10 m tree and measure it: it is 32.8 ft (or 10 000 mm) tall. In a file whose units are *None* the command refuses with a clear sentence.
+
+**Send back:** the two measurements.
+
+### FL-11. A lawn
+
+**Do and expect:** Run `TerrainLawn`, select a closed curve, then one closed curve inside it as a hole. In the window press *Suggest a mixture for this climate*, set Watering *Sprinklers*, the stripe strength to 1 and *Lawn detail* to *Fine*, and read the *Yearly plan*: twelve months, a water volume, mowings per year, the seed to buy. Press *Make lawn*. Expected: a green mesh follows the terrain (zoom: it floats about 1 cm above it, no flicker), the hole is empty, in Rendered mode light and dark stripes are visible, it is on the layer `Terrain::Lawns`. Check the area printed on the command line against `Area` of the lawn mesh (they should agree). Undo removes it.
+
+**Send back:** a screenshot and the two areas.
+
+### FL-12. Lawn far from the origin
+
+**Do and expect:** Move the terrain and a lawn to coordinates around 1 000 000 m (or use a terrain built from real data in a projected system) and make a lawn on it: the edges are straight and the surface is smooth (no vertex jitter: the lawn is built with double precision vertices).
+
+**Send back:** yes/no.
+
+### FL-13. Edit trees
+
+**Do and expect:** Plant 30 trees (FL-5). Select all and run `TerrainFloraEdit`: the window shows the settings of the first tree. Change *Season* to *Winter* and press *Apply changes*: all trees turn bare, the command line says "30 tree(s) updated", and `_BlockManager` shows the new blocks and no unused old ones. Undo restores the leaves. Select two trees, change the height from 14 to 15 only: they are rescaled (no new block when the change is within the size tolerance) and still stand on the ground. Select one tree and change the species: it is replaced by the new species at the same place. Try selecting a tree and a lawn together: a sentence explains that they cannot be edited together.
+
+**Send back:** the command-line text.
+
+### FL-14. Edit a lawn
+
+**Do and expect:** Select the lawn and run `TerrainFloraEdit`: change the grass mixture (the colours change), the cutting height (only the plan changes; nothing visible), the stripe angle (stripes turn), and the detail to *Coarse* (fewer triangles; check with `_What`).
+
+**Send back:** yes/no for each.
+
+### FL-15. Save, close, reopen
+
+**Do and expect:** Save the file with trees and a lawn, close Rhino, reopen: the trees are still instances of blocks, `TerrainFloraEdit` still works on them (the records live in the object's user text), and a lawn can still be edited.
+
+**Send back:** yes/no.
+
+### FL-16. Cancel a long job
+
+**Do and expect:** Plant 1000 trees at detail *High* and press Esc while the progress text runs: the command stops within a second or two, nothing is added to the file, Rhino stays responsive.
+
+**Send back:** yes/no and how long it took to stop.
+
+### FL-17. French
+
+**Do and expect:** Start Rhino in French (or `_Language`): the three windows, the command-line prompts and options (*Retour*, *Quitter*) and the messages are in French; the option names typed on the command line still work in English.
+
+**Send back:** a screenshot of the French window.
+
+### FL-18. Scripted use
+
+**Do and expect:** In a Rhino script (`RunScript "-_TerrainTree"` or a Python `rs.Command`) the window does not appear; the saved settings are used and the command asks for the points on the command line.
+
+**Send back:** yes/no.
+
+### FL-19. Speed
+
+**Do and expect:** On your machine, plant 1000 trees at *Medium* detail in one go and report how long it took and how much memory Rhino uses before and after. The expectation is under 30 seconds and under 300 MB more.
+
+**Send back:** the two numbers.
+
+
+## Materials and sky: `TerrainMaterial`, `TerrainSky` (MA)
+
+About 40 minutes.
 
 Use Rhino 8 with a fresh document in metres unless the step says otherwise.
 
-1. **The panel group.** Run `TerrainPanel`. In the panel open the section "More" (the small arrow). You should see a heading **Materials and sky** with two buttons, **Materials...** and **Sky...**. Click Materials...: the command line asks "Select surfaces to cover with a material". Press Esc. Send back: yes or no, and the button texts if different.
-2. **One click on a wall.** Run `Rectangle`, draw 10 by 3 m on the floor, then `ExtrudeCrv` 3 m upwards with the solid option off (or draw a vertical surface with `PlanarSrf` on a rectangle in the Front view). Select the vertical surface, run `TerrainMaterial`. The command line shows the prompt with options (Material, Window, Ask, Undo, Sky, Scale ...). With a surface already selected the command should apply at once (**Red brick**). Switch the viewport to **Rendered**. You should see brick courses running along the wall, level, not tilted or mirrored, and the bricks should look about 21 cm long (compare with a 21.5 cm line drawn next to the wall). Send back a screenshot.
-3. **Real size in other units.** Make a new document in **millimetres**, draw a 10 000 by 3 000 wall, apply the same brick. Do it again in **feet** (wall 32.8 by 9.84). The bricks must be the same real size in all three documents (a brick about 21.5 cm, 7.5 cm per course including the joint). Send back: same size yes or no.
-4. **No units set.** In a document whose units are "None", apply a material. A warning "The model has no usable length unit, so metres were assumed" must appear. Send back the exact text.
-5. **Roof slope.** Draw a sloped rectangle (30 degrees) and apply **Clay roof tiles** (type `tile` in the Material option, or the window). The rows must run along the eaves (the horizontal edge) and the courses must climb the slope; the tile edges must not run diagonally. Send back a screenshot from above and from the side.
-6. **Whole building.** Draw a `Box` 8 by 5 by 6 m rotated 30 degrees about Z (use `Rotate`). Select it, run `TerrainMaterial`, switch on the toggle **Auto** (so the walls and the top may differ) or just apply Red brick. The pattern must follow the rotated walls (courses level, joints vertical on all four walls) with no visible stretching at the corners. Send back a screenshot.
-7. **No seams.** On a large wall (30 m) look at it in Rendered mode from the front. You should not see regular lines every 1.8 m (the tile repeat) other than the brick joints. Send back: seams visible yes or no.
-8. **Textures are embedded in the file.** Save the document, copy it to another computer (or rename the folder `%APPDATA%\McNeel\Rhinoceros\8.0\Plug-ins\TerrainBuilder` for a minute), open it and switch to Rendered. The brick colour, relief and shine must still be there. In the Materials panel, the material named `Terra brick-red ...` must show textures in Base color, Roughness and Bump. Send back: still textured yes or no.
-9. **Look in Raytraced.** Switch to Raytraced for 30 seconds on the wall. The joints should look recessed (bump), the brick slightly rough. Apply **Calm water** to a plane: it should look smooth and see-through, with soft ripples. Apply **Clear glass** to a vertical plane in front of the brick: you should see the brick through it. Send back: screenshots or a word on each.
-10. **Undo.** After step 2 press Ctrl+Z: the wall goes back to its old material. Apply again, then run `TerrainMaterial` and choose option **Undo** with the wall selected: the previous material comes back. Save, close, reopen, select the wall and run `TerrainMaterial` > Undo again after applying a new material: it must still restore the one before. Send back: all three worked yes or no, and what failed.
-11. **Picking a face.** Select one face of a box with Ctrl+Shift+click, run `TerrainMaterial`. With the setting **Split** on, only that face must become brick and the box becomes two objects (check with `SelAll`); with Split off the whole box becomes brick and a warning appears. Send back: what happened in each case.
-12. **Say it in words.** Run `TerrainMaterial` with a wall selected, choose **Ask** and type, one after another: `make the selected wall red brick, twice as big`, `20 percent smaller`, `rotate 45 degrees`, `make it shinier`, `make the wall green`, `don't make it brick`, `pierre`, `undo`. The first five must change the wall as said, the sixth and seventh must only ask a question and change nothing, the last must undo. Then with Rhino in French: `mets le mur en brique rouge`, `toit en ardoise`, `annule`. Send back anything that did the wrong thing.
-13. **The window.** Run `TerrainMaterial` with nothing selected and press Enter. The window must open at a size that fits your screen, with a search box, a category list, the material list, a lit preview of two by two tiles, and sliders. Type `brique` in the search: bricks come first. Drag the window smaller than 700 by 450: scroll bars appear and nothing is cut off with no way to reach it. Click Apply (it asks you to pick surfaces), then Close. Send back a screenshot of the window.
-14. **French.** Set Rhino's language to French and restart. The panel group, the command prompts, the option names, the window and the messages must be French with no English left. Send back any English text you still see.
-15. **Sky and its direction.** Run `TerrainSky`, choose **Golden hour** (the sun is low in the west, direction 262 degrees) and press **Set as the environment**. In a Rendered viewport the sky must appear as the background. Look at the model from above with the compass in view (`Properties` > Earth anchor point shows the north): the sun must be where west is. If it is somewhere else, send back the compass direction you saw the sun in (for example "north-east"): that is the one number `SkyAzimuthOffsetDeg` in `RhinoMaterials.cs` that we then correct. Also check that **Clear noon** puts a bright sun high in the south.
-16. **Sky lighting.** With a box on a plane in Rendered mode, set **Clear noon** with "Also use the sky as the lighting" on: a sharp shadow falls away from the sun. Set **Overcast**: the shadow almost disappears. Set **Moonlit night**: the scene is dark but not black. Send back a screenshot of each.
-17. **Document size warning.** Apply 12 different materials at texture quality 2048 to 12 objects. A warning about the document growing must appear (more than 20 MB). Send back the message and the file size after saving.
-18. **Speed.** Apply Red brick at 1024 to a selection of 200 boxes: it should take well under a minute and Rhino must stay responsive (Esc cancels). Apply Lawn grass to a 1 000 000 face mesh (a Terrain Builder terrain). Send back both times.
-19. **Terrain Builder objects stay verified.** On a terrain built by Terrain Builder run `TerrainVerify`, apply Lawn grass with `TerrainMaterial`, run `TerrainVerify` again: it must still say VERIFIED (a material does not change the geometry). Send back the two results.
-20. **Settings.** Open `TerrainSettings` or the wizard, Style step, **Materials and sky**: sixteen settings. Type `brick` in the settings search: the material setting is found. Set `Materials.PatternScale` to 2 with `TerrainSet` and run `TerrainMaterial`: the bricks are twice as big. Send back: found yes or no, and the size result.
-# What only you can verify (needs a real Rhino 8)
-
 Everything below was compiled against RhinoCommon 8.0.23304.9001 and its decisions are covered by headless tests, but the Rhino-facing code has never run. Each step says what to click, what you should see, and what to send back if it differs.
 
-## M2 Sun and shadow (`TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries`)
+### MA-1. The panel group
+
+**Do and expect:** Run `TerrainPanel`. In the panel open the section "More" (the small arrow). You should see a heading **Materials and sky** with two buttons, **Materials...** and **Sky...**. Click Materials...: the command line asks "Select surfaces to cover with a material". Press Esc.
+
+**Send back:** yes or no, and the button texts if different.
+
+### MA-2. One click on a wall
+
+**Do and expect:** Run `Rectangle`, draw 10 by 3 m on the floor, then `ExtrudeCrv` 3 m upwards with the solid option off (or draw a vertical surface with `PlanarSrf` on a rectangle in the Front view). Select the vertical surface, run `TerrainMaterial`. The command line shows the prompt with options (Material, Window, Ask, Undo, Sky, Scale ...). With a surface already selected the command should apply at once (**Red brick**). Switch the viewport to **Rendered**. You should see brick courses running along the wall, level, not tilted or mirrored, and the bricks should look about 21 cm long (compare with a 21.5 cm line drawn next to the wall).
+
+**Send back:** a screenshot.
+
+### MA-3. Real size in other units
+
+**Do and expect:** Make a new document in **millimetres**, draw a 10 000 by 3 000 wall, apply the same brick. Do it again in **feet** (wall 32.8 by 9.84). The bricks must be the same real size in all three documents (a brick about 21.5 cm, 7.5 cm per course including the joint).
+
+**Send back:** same size yes or no.
+
+### MA-4. No units set
+
+**Do and expect:** In a document whose units are "None", apply a material. A warning "The model has no usable length unit, so metres were assumed" must appear.
+
+**Send back:** the exact text.
+
+### MA-5. Roof slope
+
+**Do and expect:** Draw a sloped rectangle (30 degrees) and apply **Clay roof tiles** (type `tile` in the Material option, or the window). The rows must run along the eaves (the horizontal edge) and the courses must climb the slope; the tile edges must not run diagonally.
+
+**Send back:** a screenshot from above and from the side.
+
+### MA-6. Whole building
+
+**Do and expect:** Draw a `Box` 8 by 5 by 6 m rotated 30 degrees about Z (use `Rotate`). Select it, run `TerrainMaterial`, switch on the toggle **Auto** (so the walls and the top may differ) or just apply Red brick. The pattern must follow the rotated walls (courses level, joints vertical on all four walls) with no visible stretching at the corners.
+
+**Send back:** a screenshot.
+
+### MA-7. No seams
+
+**Do and expect:** On a large wall (30 m) look at it in Rendered mode from the front. You should not see regular lines every 1.8 m (the tile repeat) other than the brick joints.
+
+**Send back:** seams visible yes or no.
+
+### MA-8. Textures are embedded in the file
+
+**Do and expect:** Save the document, copy it to another computer (or, on any computer, send it to a friend and open it there), open it and switch to Rendered. The brick colour, relief and shine must still be there. In the Materials panel, the material named `Terra brick-red ...` must show textures in Base color, Roughness and Bump.
+
+**Send back:** still textured yes or no.
+
+### MA-9. Look in Raytraced
+
+**Do and expect:** Switch to Raytraced for 30 seconds on the wall. The joints should look recessed (bump), the brick slightly rough. Apply **Calm water** to a plane: it should look smooth and see-through, with soft ripples. Apply **Clear glass** to a vertical plane in front of the brick: you should see the brick through it.
+
+**Send back:** screenshots or a word on each.
+
+### MA-10. Undo
+
+**Do and expect:** After MA-2 press Ctrl+Z: the wall goes back to its old material. Apply again, then run `TerrainMaterial` and choose option **Undo** with the wall selected: the previous material comes back. Save, close, reopen, select the wall and run `TerrainMaterial` > Undo again after applying a new material: it must still restore the one before.
+
+**Send back:** all three worked yes or no, and what failed.
+
+### MA-11. Picking a face
+
+**Do and expect:** Select one face of a box with Ctrl+Shift+click, run `TerrainMaterial`. With the setting **Split** on, only that face must become brick and the box becomes two objects (check with `SelAll`); with Split off the whole box becomes brick and a warning appears.
+
+**Send back:** what happened in each case.
+
+### MA-12. Say it in words
+
+**Do and expect:** Run `TerrainMaterial` with a wall selected, choose **Ask** and type, one after another: `make the selected wall red brick, twice as big`, `20 percent smaller`, `rotate 45 degrees`, `make it shinier`, `make the wall green`, `don't make it brick`, `pierre`, `undo`. The first five must change the wall as said, the sixth and seventh must only ask a question and change nothing, the last must undo. Then with Rhino in French: `mets le mur en brique rouge`, `toit en ardoise`, `annule`.
+
+**Send back:** anything that did the wrong thing.
+
+### MA-13. The window
+
+**Do and expect:** Run `TerrainMaterial` with nothing selected and press Enter. The window must open at a size that fits your screen, with a search box, a category list, the material list, a lit preview of two by two tiles, and sliders. Type `brique` in the search: bricks come first. Drag the window smaller than 700 by 450: scroll bars appear and nothing is cut off with no way to reach it. Click Apply (it asks you to pick surfaces), then Close.
+
+**Send back:** a screenshot of the window.
+
+### MA-14. French
+
+**Do and expect:** Set Rhino's language to French and restart. The panel group, the command prompts, the option names, the window and the messages must be French with no English left.
+
+**Send back:** any English text you still see.
+
+### MA-15. Sky and its direction
+
+**Do and expect:** Run `TerrainSky`, choose **Golden hour** (the sun is low in the west, direction 262 degrees) and press **Set as the environment**. In a Rendered viewport the sky must appear as the background. Look at the model from above with the compass in view (`Properties` > Earth anchor point shows the north): the sun must be where west is. Also check that **Clear noon** puts a bright sun high in the south.
+
+**Send back:** if it is somewhere else, send back the compass direction you saw the sun in (for example "north-east"): the plug-in then has one number to correct for the direction of the sky image.
+
+### MA-16. Sky lighting
+
+**Do and expect:** With a box on a plane in Rendered mode, set **Clear noon** with "Also use the sky as the lighting" on: a sharp shadow falls away from the sun. Set **Overcast**: the shadow almost disappears. Set **Moonlit night**: the scene is dark but not black.
+
+**Send back:** a screenshot of each.
+
+### MA-17. Document size warning
+
+**Do and expect:** Apply 12 different materials at texture quality 2048 to 12 objects. A warning about the document growing must appear (more than 20 MB).
+
+**Send back:** the message and the file size after saving.
+
+### MA-18. Speed
+
+**Do and expect:** Apply Red brick at 1024 to a selection of 200 boxes: it should take well under a minute and Rhino must stay responsive (Esc cancels). Apply Lawn grass to a 1 000 000 face mesh (a Terrain Builder terrain).
+
+**Send back:** both times.
+
+### MA-19. Terrain Builder objects stay verified
+
+**Do and expect:** On a terrain built by Terrain Builder run `TerrainVerify`, apply Lawn grass with `TerrainMaterial`, run `TerrainVerify` again: it must still say VERIFIED (a material does not change the geometry).
+
+**Send back:** the two results.
+
+### MA-20. Settings
+
+**Do and expect:** Open `TerrainSettings` or the wizard, Style step, **Materials and sky**: the settings of the group. Type `brick` in the settings search: the material setting is found. Set `Materials.PatternScale` to 2 with `TerrainSet` and run `TerrainMaterial`: the bricks are twice as big.
+
+**Send back:** found yes or no, and the size result.
+
+
+## Sun and shadow: `TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries` (SU)
+
+About 45 minutes.
 
 Use an empty file in metres unless a step says otherwise. For steps with a model, draw a box 20 m x 20 m x 20 m with corners (0,0,0) and (20,20,20) and a second box 10 m x 10 m x 8 m with corners (40,0,0) and (50,10,8).
 
-1. **The dialog opens and fits.** Type `TerrainSun`. A window titled *Sun and shadow* shows "Step 1 of 3: Place and time" with the buttons Back (grey), Next and Exit. Set the Windows display to 1366 x 768 at 150 % text scale, run it again: the whole window must be on the screen, the content must scroll with a scroll bar rather than be cut, and Next and Exit must stay reachable. Press Exit: nothing changes in the file. Send back a screenshot if any button is off screen.
-2. **Place from the Earth anchor.** Type `EarthAnchorPoint`, choose *Set* and enter latitude 46.95 N, longitude 7.45 E (Bern). Run `TerrainSun`. The place must be *Automatic*, the time zone list must show *Automatic (nearest place)*, and the line under the controls must read "Sun on <date> <time> in Europe/Zurich (UTC+01:00 or +02:00)". Pick the date 2026-06-21, press *Solar noon*: the line must say azimuth close to 180 deg (south) and about 66.5 deg above the horizon; sunrise about 05:3x, sunset about 21:2x, daylight 15 h 53 min. Send back the line if it differs by more than 2 minutes or 0.3 deg.
-3. **Set the sun.** Choose *Show the sun at this time and move the Rhino sun there* and press *Set the sun*. The command line prints the position, the twilight and golden-hour times and "The Rhino sun is now at this moment". Type `Sun` (or open the Sun panel) and check: enabled, manual control on, latitude 46.95, longitude 7.45, time zone +1, summer time on 60 minutes for June, the date and time you chose, the north angle equal to 90 (Rhino counts it from the X axis; 90 means +Y is north). Set a viewport to *Rendered* with shadows on: the two boxes must show light from the south and a shadow towards the north. Send back a screenshot of the Sun panel.
-4. **Restore.** Run `TerrainSun`, pick *Put the Rhino sun back as it was*, press the run button. The Sun panel must show the values it had before step 3 (the first time the plug-in moved the sun). Run `TerrainSun` again: the restore choice must no longer be offered until the sun is moved again.
-5. **A place in the southern hemisphere.** Run `TerrainSun`, choose *Manual*, latitude -33.05, longitude -71.60, leave the zone automatic (it must show America/Santiago), date 2026-12-21, press *Solar noon*. The sun must be in the north (azimuth near 0 or 360) about 80 deg high; the day about 14 h 20 min long. Change the date to 2026-06-21: the sun at noon is in the north about 33 deg high and the day about 9 h 50 min long.
-6. **A time that does not exist.** Zone Europe/Zurich (place Bern), date 2026-03-29, move the slider to 02:30. Run *Set the sun*: the command line must say the clock time does not exist and use the time after the jump (03:30 summer time).
-7. **Sun path diagram.** With the boxes and Bern, run `TerrainSun`, choose *Draw the sun path diagram of the year*, style *Flat on the ground*, projection *Stereographic*, hour lines on. A circle with N/E/S/W labels (N pointing to +Y), twelve coloured day curves with the solstices thick, grey hour lines labelled 05h to 21h and a text for each solstice must appear on the layers `Terrain::Sun::Path`. The command line gives the path of an SVG file: open it in a browser, it must show the same diagram. Run again with *Dome around the model*: the curves must lie on a half sphere above the ground. Run `Undo` once: the diagram disappears in one step.
-8. **North angle.** Run `EarthAnchorPoint`, set the north direction to 30 deg (the compass in the dialog turns). Run the diagram again: the N label must turn 30 deg counter-clockwise from +Y (towards -X); the shadows of step 9 must turn with it. Send back what you see if the label turns the other way.
-9. **Shadows.** Date 2026-06-21, time 16:00, action *Show the shadows*. Outlines appear on `Terrain::Sun::Shadow` on the ground (z = 0 here: the lowest point) plus a dark blue patch; the command line says what share of the ground is in shadow. Measure the length of the shadow of the tall box with `Distance`: it must equal 20 / tan(sun height) to within a few percent (the command line printed the sun height). Select the small box first and run the action again: a copy of it, a hair above the original on the layer `Terrain::Sun::Shadow view`, must show its west face in shadow of the tall box in the afternoon, its top lit and its north faces dark blue-grey, and the command line says how many objects were coloured. Choose a time before sunrise (04:00): "no direct light and no shadow", nothing is added.
-10. **Shadows on terrain.** Build a terrain with Terrain Builder (the tutorial `TerrainTutorial` is enough), draw a 20 m box standing on it, run the shadow action: the outlines must follow the terrain surface (they lie on it, not on a flat plane) and nothing may be hidden under it.
-11. **Sun hours.** Select the 20 m box, action *Measure the hours of direct sun*, surfaces *Facades*, first and last day 2026-03-21 (equinox), step 10 minutes. The command line prints how many points it measures; a progress percentage shows; press Esc once: "Cancelled; the document was not changed". Run it again to the end: the four walls of the box get colours (south wall the most hours, about 11 h, north wall about 0 h at 47 N in March, east and west walls about 5 to 6 h), a legend with six classes appears at the side, the share of the area per class is printed, and a CSV with the hours is written in the folder `TerrainBuilder-sun` next to the file. With the second box 20 m east of the tall one, the west wall of the small box gets fewer hours than its east wall in the morning. Send back the numbers if the south wall differs from 11 h by more than 0.5 h.
-12. **Big model.** Open a file with a large city or terrain (more than 200 000 faces), select a few buildings, and run the sun-hours action for a whole year with a 5 minute step. A message must say the step was made coarser (W1107) and the run must finish in a few minutes while Rhino keeps responding (the command line redraws and Esc cancels). Send back the time it took and the number of faces.
-13. **Series of pictures.** Set the viewport you want to render, choose *Make a series of pictures*, kind *The story of a day*, 1600 x 900. For each picture the command line shows "Picture n of 9 - <moment> - <date time>", the Rhino render window opens, is saved and closes. The folder `TerrainBuilder-sun/series_...` must hold `picture-01-of-09_...png` to `picture-09-of-09_...png`, `series.json`, `series.csv` and `contact-sheet.html` (double-click it: nine pictures with captions, the sun's colour dot and temperature). The pictures must differ: low warm light at sunrise and sunset, blue at the blue hours, high white light at noon. If the render window cannot be saved the command says so and captures the viewport instead; tell me which of the two happened. Press Esc during the series: it stops after the picture in progress and still writes the manifest. After the series the Rhino sun is back to what it was before (step 4 behaviour).
-14. **Series kinds.** Repeat with *Four seasons* in Bern (spring equinox, summer solstice, autumn equinox, winter solstice) and in Valparaiso (autumn equinox, winter solstice, spring equinox, summer solstice), and with *Equal steps* (8), *Every so many minutes* (90) and *At chosen clock times* (09:00,12:00,18:30). In Tromso (69.65 N, 18.96 E) on 2026-06-21 the day story must say "Polar day" and use the height of the sun; on 2026-12-21 it must make one picture at midday twilight.
-15. **French.** Rhino menu *Tools > Options > Appearance > Language*: Français, restart Rhino. Run `TerrainSun`: every label, button, hint, message and the SVG/CSV/manifest text must be in French ("Étape 1 sur 3 : Lieu et heure", "Retour/Suivant/Quitter", "Image 3 sur 9"). Send back any English text you see.
-16. **Other kinds of objects and units.** Make the tall box a block instance, then an extrusion, a polysurface and a SubD box: each must cast the same shadow. Set the units to feet (`Units`) and repeat step 9: the percent in shadow is the same and the area in m2 is correct. Set the model to millimetres and repeat.
-17. **Settings.** Type `TerrainSettings`, search for *time zone*, *fuseau*, *latitude*, *ombre*: the `Sun.…` settings must be listed with a tip each and the group title *Sun and shadow* / *Soleil et ombres*; changing `Sun.StepMinutes` changes the step of the next study; `TerrainSet Sun.Supersample=4` is accepted and `Sun.Supersample=9` is refused with a range message.
-18. **Scripted use.** `-_TerrainSun Action Hours Date 2026-03-21 FirstDate 2026-03-21 LastDate 2026-03-21 Enter` with a selected box runs without a dialog (the option menu shows the settings; press Enter to accept).
+### SU-1. The dialog opens and fits
+
+**Do and expect:** Type `TerrainSun`. A window titled *Sun and shadow* shows "Step 1 of 3: Place and time" with the buttons Back (grey), Next and Exit. Do the small-screen test (see *Before you start* at the top of this file) and run it again: the whole window must be on the screen, the content must scroll with a scroll bar rather than be cut, and Next and Exit must stay reachable. Press Exit: nothing changes in the file.
+
+**Send back:** a screenshot if any button is off screen.
+
+### SU-2. Place from the Earth anchor
+
+**Do and expect:** Type `EarthAnchorPoint`, choose *Set* and enter latitude 46.95 N, longitude 7.45 E (Bern). Run `TerrainSun`. The place must be *Automatic*, the time zone list must show *Automatic (nearest place)*, and the line under the controls must read "Sun on <date> <time> in Europe/Zurich (UTC+01:00 or +02:00)". Pick the date 2026-06-21, press *Solar noon*: the line must say azimuth close to 180 deg (south) and about 66.5 deg above the horizon; sunrise about 05:3x, sunset about 21:2x, daylight 15 h 53 min.
+
+**Send back:** the line if it differs by more than 2 minutes or 0.3 deg.
+
+### SU-3. Set the sun
+
+**Do and expect:** Choose *Show the sun at this time and move the Rhino sun there* and press *Set the sun*. The command line prints the position, the twilight and golden-hour times and "The Rhino sun is now at this moment". Type `Sun` (or open the Sun panel) and check: enabled, manual control on, latitude 46.95, longitude 7.45, time zone +1, summer time on 60 minutes for June, the date and time you chose, the north angle equal to 90 (Rhino counts it from the X axis; 90 means +Y is north). Set a viewport to *Rendered* with shadows on: the two boxes must show light from the south and a shadow towards the north.
+
+**Send back:** a screenshot of the Sun panel.
+
+### SU-4. Restore
+
+**Do and expect:** Run `TerrainSun`, pick *Put the Rhino sun back as it was*, press the run button. The Sun panel must show the values it had before SU-3 (the first time the plug-in moved the sun). Run `TerrainSun` again: the restore choice must no longer be offered until the sun is moved again.
+
+**Send back:** the line the Sun panel shows before and after, if they differ from what you set in SU-3.
+
+### SU-5. A place in the southern hemisphere
+
+**Do and expect:** Run `TerrainSun`, choose *Manual*, latitude -33.05, longitude -71.60, leave the zone automatic (it must show America/Santiago), date 2026-12-21, press *Solar noon*. The sun must be in the north (azimuth near 0 or 360) about 80 deg high; the day about 14 h 20 min long. Change the date to 2026-06-21: the sun at noon is in the north about 33 deg high and the day about 9 h 58 min long.
+
+**Send back:** the two readout lines (sun height, sunrise, sunset, day length) if the day length differs by more than 2 minutes or the sun height by more than 0.3 degrees.
+
+### SU-6. A time that does not exist
+
+**Do and expect:** Zone Europe/Zurich (place Bern), date 2026-03-29, move the slider to 02:30. Run *Set the sun*: the command line must say the clock time does not exist and use the time after the jump (03:30 summer time).
+
+**Send back:** the command-line text.
+
+### SU-7. Sun path diagram
+
+**Do and expect:** With the boxes and Bern, run `TerrainSun`, choose *Draw the sun path diagram of the year*, style *Flat on the ground*, projection *Stereographic*, hour lines on. A circle with N/E/S/W labels (N pointing to +Y), twelve coloured day curves with the solstices thick, grey hour lines labelled 05h to 21h and a text for each solstice must appear on the layers `Terrain::Sun::Path`. The command line gives the path of an SVG file: open it in a browser, it must show the same diagram. Run again with *Dome around the model*: the curves must lie on a half sphere above the ground. Run `Undo` once: the diagram disappears in one step.
+
+**Send back:** a screenshot of the flat diagram and of the dome, and the SVG file if it looks different from the drawing.
+
+### SU-8. North angle
+
+**Do and expect:** Run `EarthAnchorPoint`, set the north direction to 30 deg (the compass in the dialog turns). Run the diagram again: the N label must turn 30 deg counter-clockwise from +Y (towards -X); the shadows of SU-9 must turn with it.
+
+**Send back:** what you see if the label turns the other way.
+
+### SU-9. Shadows
+
+**Do and expect:** Date 2026-06-21, time 16:00, action *Show the shadows*. Outlines appear on `Terrain::Sun::Shadow` on the ground (z = 0 here: the lowest point) plus a dark blue patch; the command line says what share of the ground is in shadow. Measure the length of the shadow of the tall box with `Distance`: it must equal 20 / tan(sun height) to within a few percent (the command line printed the sun height). Select the small box first and run the action again: a copy of it, a hair above the original on the layer `Terrain::Sun::Shadow view`, must show its west face in shadow of the tall box in the afternoon, its top lit and its north faces dark blue-grey, and the command line says how many objects were coloured. Choose a time before sunrise (04:00): "no direct light and no shadow", nothing is added.
+
+**Send back:** the length you measured, the sun height the command line printed and the percentage in shadow; a screenshot of the coloured copy of the small box.
+
+### SU-10. Shadows on terrain
+
+**Do and expect:** Build a terrain with Terrain Builder (the tutorial `TerrainTutorial` is enough), draw a 20 m box standing on it, run the shadow action: the outlines must follow the terrain surface (they lie on it, not on a flat plane) and nothing may be hidden under it.
+
+**Send back:** a screenshot of the outlines on the terrain.
+
+### SU-11. Sun hours
+
+**Do and expect:** Select the 20 m box, action *Measure the hours of direct sun*, surfaces *Facades*, first and last day 2026-03-21 (equinox), step 10 minutes. The command line prints how many points it measures; a progress percentage shows; press Esc once: "Cancelled; the document was not changed". Run it again to the end: the four walls of the box get colours (south wall the most hours, about 12 h, north wall about 0 h at 47 N in March, east and west walls about 6 h each), a legend with six classes appears at the side, the share of the area per class is printed, and a CSV with the hours is written in the folder `TerrainBuilder-sun` next to the file. With the second box 20 m east of the tall one, the west wall of the small box gets fewer hours than its east wall in the morning.
+
+**Send back:** the numbers if the south wall differs from 12 h by more than 0.5 h.
+
+### SU-12. Big model
+
+**Do and expect:** Open a file with a large city or terrain (more than 200 000 faces), select a few buildings, and run the sun-hours action for a whole year with a 5 minute step. A message must say the step was made coarser (W1107) and the run must finish in a few minutes while Rhino keeps responding (the command line redraws and Esc cancels).
+
+**Send back:** the time it took and the number of faces.
+
+### SU-13. Series of pictures
+
+**Do and expect:** Set the viewport you want to render, choose *Make a series of pictures*, kind *The story of a day*, 1600 x 900. For each picture the command line shows "Picture n of 9 - <moment> - <date time>", the Rhino render window opens, is saved and closes. The folder `TerrainBuilder-sun/series_...` must hold `picture-01-of-09_...png` to `picture-09-of-09_...png`, `series.json`, `series.csv` and `contact-sheet.html` (double-click it: nine pictures with captions, the sun's colour dot and temperature). The pictures must differ: low warm light at sunrise and sunset, blue at the blue hours, high white light at noon. Press Esc during the series: it stops after the picture in progress and still writes the manifest. After the series the Rhino sun is back to what it was before (the behaviour of SU-4).
+
+**Send back:** which of the two happened: the render window was saved, or the viewport was captured instead.
+
+### SU-14. Series kinds
+
+**Do and expect:** Repeat with *Four seasons* in Bern (spring equinox, summer solstice, autumn equinox, winter solstice) and in Valparaiso (autumn equinox, winter solstice, spring equinox, summer solstice), and with *Equal steps* (8), *Every so many minutes* (90) and *At chosen clock times* (09:00,12:00,18:30). In Tromso (69.65 N, 18.96 E) on 2026-06-21 the day story must say "Polar day" and use the height of the sun; on 2026-12-21 it must make one picture at midday twilight.
+
+**Send back:** the command-line text of each kind, and the Tromso day story for both dates.
+
+### SU-15. French
+
+**Do and expect:** Rhino menu *Tools > Options > Appearance > Language*: Français, restart Rhino. Run `TerrainSun`: every label, button, hint, message and the SVG/CSV/manifest text must be in French ("Étape 1 sur 3 : Lieu et heure", "Retour/Suivant/Quitter", "Image 3 sur 9").
+
+**Send back:** any English text you see.
+
+### SU-16. Other kinds of objects and units
+
+**Do and expect:** Make the tall box a block instance, then an extrusion, a polysurface and a SubD box: each must cast the same shadow. Set the units to feet (`Units`) and repeat SU-9: the percent in shadow is the same and the area in m2 is correct. Set the model to millimetres and repeat.
+
+**Send back:** yes/no for each kind of object and unit, and the percentage in shadow each time.
+
+### SU-17. Settings
+
+**Do and expect:** Type `TerrainSettings`, search for *time zone*, *fuseau*, *latitude*, *ombre*: the `Sun.…` settings must be listed with a tip each and the group title *Sun and shadow* / *Soleil et ombres*; changing `Sun.StepMinutes` changes the step of the next study; `TerrainSet Sun.Supersample=4` is accepted and `Sun.Supersample=9` is refused with a range message.
+
+**Send back:** yes/no for each of the four settings checks, and the error text of `Sun.Supersample=9`.
+
+### SU-18. Scripted use
+
+**Do and expect:** `-_TerrainSun Action Hours Date 2026-03-21 FirstDate 2026-03-21 LastDate 2026-03-21 Enter` with a selected box runs without a dialog (the option menu shows the settings; press Enter to accept).
+
+**Send back:** the command-line text of the run.
 
 
-## The city (M1): `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport`
+## The city: `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport` (CY)
 
-Before you start: open a new file and set **Document Properties > Units** to metres. Have a LAS or LAZ file of any place with LiDAR (a few hundred metres across is enough; classified or not). If you have none, `tests/data/autzen_trim.las` in the source folder is a small public sample (Oregon, in feet; it has no building class, which is a good test of the self-classification).
+About 50 minutes.
 
-**CY-1. The commands exist.** Type `Terrain` then Tab: `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport` and `TerrainCityReport` are listed. Type `TerrainCity` and press Enter. A window titled *Terrain Builder: city* opens on the page *1 Data*. *Send back:* yes/no.
+Before you start: open a new file and set **Document Properties > Units** to metres. Have a LAS or LAZ file of any place with LiDAR (a few hundred metres across is enough; classified or not). If you have none, get a small public tile of your own place with `TerrainProviders` (*Find data*), or any small LAS/LAZ sample you can find; a file in feet and without a building class is a good test of the units and of the self-classification.
 
-**CY-2. The window fits and scrolls.** Make Windows display scaling 150 percent on a 1366 x 768 screen if you have one (otherwise shrink the window by hand to about 600 x 450). Check: every button (*Back*, *Next*, *Exit*) stays visible, and a scroll bar appears on a page that is taller than the window. *Send back:* the screen size and scale you used, and yes/no.
+### CY-1. The commands exist
 
-**CY-3. Add data and the coordinate system.** Press *Add files...* and choose the file. If the file names its coordinate system the page says "The files name ..."; otherwise it shows a box asking for one: type for example `EPSG:2992` for the Autzen sample (nothing is assumed, and *Next* stays off until one is there). *Send back:* what the page said about the coordinate system.
+**Do and expect:** Type `Terrain` then Tab: `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport` and `TerrainCityReport` are listed. Type `TerrainCity` and press Enter. A window titled *Terrain Builder: city* opens on the page *1 Data*.
 
-**CY-4. Back, Next and Exit.** Press *Next* (page 2 opens), *Back* (page 1 returns with your file still listed), *Next* twice (page 3 opens, the button now reads *Build the city*). Press *Exit*: because you changed something the window asks *Leave without building?*; press *Stay*, then *Exit* and *Leave*: the command ends and nothing is added to the model. *Send back:* yes/no.
+**Send back:** yes/no.
 
-**CY-5. Choose what to build.** On page 2 try each drop-down: the level of detail, the point classes, the base. Tick and untick the five switches. Open *All settings (search)* and type *roof*, then *clôture* (or *fence*): the list narrows to the matching settings and each has a tip. *Send back:* yes/no.
+### CY-2. The window fits and scrolls
 
-**CY-6. The advice.** On page 3 the page lists in plain words what will happen: the units converted (for the feet sample, "converted to metres"), whether the classes are used or worked out, the memory and time, and whether the area will be cut into tiles. *Send back:* the lines you see.
+**Do and expect:** Do the small-screen test (see *Before you start* at the top of this file; otherwise shrink the window by hand to about 600 x 450). Check: every button (*Back*, *Next*, *Exit*) stays visible, and a scroll bar appears on a page that is taller than the window.
 
-**CY-7. Build.** Press *Build the city*. A progress line shows each step ("Sorting ground, buildings and plants", "Fitting the roofs" ...); Rhino stays responsive. When it ends the model holds one mesh per building on layers under *Terrain Builder::City* (*Buildings*, *Sheds*, *Towers*, *Walls*, *Fences*, *Bridges* in English Rhino; *Bâtiments*, *Annexes* ... in French), roofs and walls in different colours, and the command line prints the report. *Send back:* the report text and a screenshot.
+**Send back:** the screen size and scale you used, and yes/no.
 
-**CY-8. Are the buildings where the data is?** Build a terrain over the same area first with `Terrain` (same data or a DEM of it) and run `TerrainCity` again, choosing the same coordinate system: the buildings stand on the terrain, wall bottoms touching the ground. In a document with no terrain they start near the document origin. *Send back:* yes/no for both cases.
+### CY-3. Add data and the coordinate system
 
-**CY-9. Undo.** Press Undo once after a build: every city object disappears (and the stored city with it); Redo brings them back. *Send back:* yes/no.
+**Do and expect:** Press *Add files...* and choose the file. If the file names its coordinate system the page says "The files name ..."; otherwise it shows a box asking for one: type for example `EPSG:2992` for the Autzen sample (nothing is assumed, and *Next* stays off until one is there).
 
-**CY-10. Esc.** Start a build on a big file and press Esc while the progress text runs: it stops within a couple of seconds, nothing is added, Rhino stays responsive. *Send back:* yes/no and how long it took.
+**Send back:** what the page said about the coordinate system.
 
-**CY-11. Properties of an object.** Select one building and open *Properties > Attribute User Text*: `Terra.City.Id`, `Kind`, `Roof`, `Height`, `BaseZ` are there. *Send back:* yes/no.
+### CY-4. Back, Next and Exit
 
-**CY-12. Edit.** Run `TerrainCityEdit`, select a building, choose *Height* and type 12: the building becomes 12 m high and only its mesh changes. Then *Roof* then *Hip*, slope 30: the roof becomes a hip roof. *Outline*: select a closed curve you drew: the building takes that outline. *Lock*: a second *Height* now says the object is locked. *Undo* and *Redo* inside the command step back and forth. Press Enter to finish; one Undo of Rhino undoes the whole session. *Send back:* yes/no for each.
+**Do and expect:** Press *Next* (page 2 opens), *Back* (page 1 returns with your file still listed), *Next* twice (page 3 opens, the button now reads *Build the city*). Press *Exit*: because you changed something the window asks *Leave without building?*; press *Stay*, then *Exit* and *Leave*: the command ends and nothing is added to the model.
 
-**CY-13. Update.** Run `TerrainCityUpdate` straight after a build: the command says 0 replaced, 0 added, 0 removed. Change the data (replace a building's points, or delete a building's point cloud object if the source was the document), run it again: only that building is replaced, the others are not touched (select one of the others before and after and check its mesh id stays the same), and your edits and locks are kept when you answer *Yes* to keeping them. *Send back:* the line the command prints each time.
+**Send back:** yes/no.
 
-**CY-14. Export.** Run `TerrainCityExport` once for each of CityJSON, IFC, OBJ, GLTF, GLB and DXF. Open the files: CityJSON in ninja (cityjson.org) or QGIS, IFC in an IFC viewer, OBJ/GLB in Blender or Windows 3D Viewer, DXF with `_Import` in Rhino. Each shows the same buildings, solid, roofs and walls separate. Select two buildings first and choose *Selected*: only those two are in the file. *Send back:* what each viewer showed (screenshot of one) and any viewer that refused a file.
+### CY-5. Choose what to build
 
-**CY-15. Units.** Repeat CY-7 in a document set to **feet** and then **millimetres**: a 10 m high building is 32.8 ft (or 10 000 mm) high. In a document whose units are *None*, the command says it assumed metres. *Send back:* the measured height in each.
+**Do and expect:** On page 2 try each drop-down: the level of detail, the point classes, the base. Tick and untick the five switches. Open *All settings (search)* and type *roof*, then *clôture* (or *fence*): the list narrows to the matching settings and each has a tip.
 
-**CY-16. French.** Switch Rhino to French (or run `TerrainSettings` and choose French) and repeat CY-1 to CY-7: every label, tip, option and message is in French, with no English left; option names on the command line are accent-free. *Send back:* a screenshot of page 3 and of the command line.
+**Send back:** yes/no.
 
-**CY-17. Save, close, reopen.** Save the file with a city, close Rhino, reopen: `TerrainCityEdit` and `TerrainCityReport` still work on the same city (the city is stored in the file; the sources are remembered for `TerrainCityUpdate`). *Send back:* yes/no.
-## M-FIGURES People, animals and crowds (`TerrainFigure`, `TerrainCrowd`, `TerrainFigureEdit`)
+### CY-6. The advice
+
+**Do and expect:** On page 3 the page lists in plain words what will happen: the units converted (for the feet sample, "converted to metres"), whether the classes are used or worked out, the memory and time, and whether the area will be cut into tiles.
+
+**Send back:** the lines you see.
+
+### CY-7. Build
+
+**Do and expect:** Press *Build the city*. A progress line shows each step ("Sorting ground, buildings and plants", "Fitting the roofs" ...); Rhino stays responsive. When it ends the model holds one mesh per building on layers under *Terrain Builder::City* (*Buildings*, *Sheds*, *Towers*, *Walls*, *Fences*, *Bridges* in English Rhino; *Bâtiments*, *Annexes* ... in French), roofs and walls in different colours, and the command line prints the report.
+
+**Send back:** the report text and a screenshot.
+
+### CY-8. Are the buildings where the data is?
+
+**Do and expect:** Build a terrain over the same area first with `Terrain` (same data or a DEM of it) and run `TerrainCity` again, choosing the same coordinate system: the buildings stand on the terrain, wall bottoms touching the ground. In a document with no terrain they start near the document origin.
+
+**Send back:** yes/no for both cases.
+
+### CY-9. Undo
+
+**Do and expect:** Press Undo once after a build: every city object disappears (and the stored city with it); Redo brings them back.
+
+**Send back:** yes/no.
+
+### CY-10. Esc
+
+**Do and expect:** Start a build on a big file and press Esc while the progress text runs: it stops within a couple of seconds, nothing is added, Rhino stays responsive.
+
+**Send back:** yes/no and how long it took.
+
+### CY-11. Properties of an object
+
+**Do and expect:** Select one building and open *Properties > Attribute User Text*: `Terra.City.Id`, `Kind`, `Roof`, `Height`, `BaseZ` are there.
+
+**Send back:** yes/no.
+
+### CY-12. Edit
+
+**Do and expect:** Run `TerrainCityEdit`, select a building, choose *Height* and type 12: the building becomes 12 m high and only its mesh changes. Then *Roof* then *Hip*, slope 30: the roof becomes a hip roof. *Outline*: select a closed curve you drew: the building takes that outline. *Lock*: a second *Height* now says the object is locked. *Undo* and *Redo* inside the command step back and forth. Press Enter to finish; one Undo of Rhino undoes the whole session.
+
+**Send back:** yes/no for each.
+
+### CY-13. Update
+
+**Do and expect:** Run `TerrainCityUpdate` straight after a build: the command says 0 replaced, 0 added, 0 removed. Change the data (replace a building's points, or delete a building's point cloud object if the source was the document), run it again: only that building is replaced, the others are not touched (select one of the others before and after and check its mesh id stays the same), and your edits and locks are kept when you answer *Yes* to keeping them.
+
+**Send back:** the line the command prints each time.
+
+### CY-14. Export
+
+**Do and expect:** Run `TerrainCityExport` once for each of CityJSON, IFC, OBJ, GLTF, GLB and DXF. Open the files: CityJSON in ninja (cityjson.org) or QGIS, IFC in an IFC viewer, OBJ/GLB in Blender or any glTF viewer, DXF with `_Import` in Rhino. Each shows the same buildings, solid, roofs and walls separate. Select two buildings first and choose *Selected*: only those two are in the file.
+
+**Send back:** what each viewer showed (screenshot of one) and any viewer that refused a file.
+
+### CY-15. Units
+
+**Do and expect:** Repeat CY-7 in a document set to **feet** and then **millimetres**: a 10 m high building is 32.8 ft (or 10 000 mm) high. In a document whose units are *None*, the command says it assumed metres.
+
+**Send back:** the measured height in each.
+
+### CY-16. French
+
+**Do and expect:** Switch Rhino to French (or run `TerrainSettings` and choose French) and repeat CY-1 to CY-7: every label, tip, option and message is in French, with no English left; option names on the command line are accent-free.
+
+**Send back:** a screenshot of page 3 and of the command line.
+
+### CY-17. Save, close, reopen
+
+**Do and expect:** Save the file with a city, close Rhino, reopen: `TerrainCityEdit` and `TerrainCityReport` still work on the same city (the city is stored in the file; the sources are remembered for `TerrainCityUpdate`).
+
+**Send back:** yes/no.
+
+
+## People, animals and crowds: `TerrainFigure`, `TerrainCrowd`, `TerrainFigureEdit` (FG)
+
+About 40 minutes.
 
 Use a new file in metres unless a step says otherwise. Everything in the library (poses, sizes, meshes, crowds) is covered by headless tests; these steps check what only Rhino can show: the window, the click-to-place preview, block definitions, materials and textures, undo, terrain snapping and units.
 
-1. **The window opens and fits.** Type `TerrainFigure`. A window titled *People, animals and crowds* shows "1  What do you want to add?" with three big buttons (A person, An animal, A crowd) and the buttons Exit at the bottom. Set the Windows display to 1366 x 768 at 150 % text scale and run it again: the whole window must be on the screen. Choose *A person*: the picture of a figure appears on the left, the settings on the right with a scroll bar, and the buttons Back, Exit and *Place in the model* stay reachable. Press Back, then Exit: nothing is added. Send back a screenshot if anything is cut off.
-2. **A person, live picture.** Choose *A person*, preset *Adult man*. Move the Age slider to 6: the picture becomes a child of about 1.15 m (the line under the picture says "6 years, 115 cm"); the head looks relatively larger and the legs shorter. Turn the *Turn* slider and press Front, Side, Back. Change Activity to *Kicking a ball*, then *Running*, *Reading, sitting*, *Lying on the back*: the picture must show that activity each time, with its ball, chair or book. Send back a screenshot of two of them.
-3. **Place it.** Press *Place in the model*. The window closes and the command line asks "Click where the figure stands". A shaded figure follows the cursor. Click: a figure appears on the layer `Terrain Builder::Figures`, the command line says "Placed ... (height ... m). Triangles: ...". Measure its height with `Distance` from its feet to its head: it must equal the height printed within 1 cm. Run `Undo`: the figure disappears in one step; `Redo` brings it back.
-4. **Units.** Repeat step 3 in a file in millimetres and in a file in feet: the figure must again be 1.75 m (1750 mm, 5.74 ft) tall. Send back a number if not.
-5. **Block sharing.** Place the same person five times (Enter at the click prompt puts it at the origin; click elsewhere each time). `BlockManager` must list one block named `TerrainFigure_...` with five instances, and the file must grow by far less than five times the size of one figure. With the setting `Figures.ReuseBlocks` = No the blocks are separate.
-6. **Colours and materials.** In Rendered mode the skin, hair, shirt, trousers and shoes must show the chosen colours; open the Materials panel: materials are named `Terrain figure Skin #...` etc. and are shared between figures. Change the top colour to Red and place again: only the shirt material is new.
-7. **Textures.** Switch on *Paint textures on the figure* (or `TerrainSet Figures.UseTexture=true`) and place a figure. In Rendered mode the skin must show a fine grain, the shirt a weave, the hair strands. The PNG is written in the folder `TerrainFigureTextures` next to the saved file (or the temp folder when the file is not saved). Save the file, move it to another computer without that folder: say whether the textures survive (they are referenced by file; if they do not, tell me).
-8. **Edit a figure.** Select the figure and run `TerrainFigureEdit`. The window opens on step 2 with the same settings (age, clothes, activity). Change the age to 70 and the activity to *Walking*, press *Update the figure*: the figure is replaced at the same place and direction, still one object (check with `SelAll`). `Undo` brings the old one back. Select a box and run `TerrainFigureEdit`: the command line says it is not a Terrain Builder figure (E1323).
-9. **Facing.** Set *Facing direction* to 90 and place: the figure must look towards +X (east of the model); with 0 towards +Y (north); with -90 towards -X.
-10. **An animal.** Run `TerrainFigure`, choose *An animal*, Dog, pose *Walking*, move the *Moment of the movement* slider: the legs move. Try Horse > Running (gallop), Cat > Sitting, Cow > Grazing, Pigeon > Flying, Duck > Floating, Crow > Pecking. Choose a pose the species cannot take through the command line (`-TerrainFigure Species Dog Pose Fly Enter`): a note says the pose was replaced by Standing. Place a Duck floating: its waterline must be at the ground level (the lower third of the body below the plane) and a flying gull must be above the ground. Send back a screenshot.
-11. **Terrain.** Build a terrain with Terrain Builder (`TerrainTutorial` is enough). Place three people on slopes at different heights with *Put on the terrain surface* on: each stands on the terrain surface, not at height zero. With the option off they stand at the height of the click. Place one outside the terrain: the command line says it stays at height zero (W1334).
-12. **A crowd.** Draw a closed curve (a 40 m x 25 m rectangle). Run `TerrainCrowd` and select it. The window shows the top view with dots; set Density 0.3: about 300 people. Press *Place*. The command shows a progress while the figures are built (Esc cancels), then says how many people and different figures were placed. Rhino must stay responsive. Every person must stand inside the curve, no two overlapping, with different clothes, ages and sizes. Orbit the viewport: the display must stay smooth for 300 people at Medium detail; send back the frame feel (smooth, slow, unusable) and the file size.
-13. **Crowd arrangements.** Repeat with *Walking in one direction* (flow 90): everyone walks east. *Gathering around the centre*: everyone faces the centre. *Standing in a queue*: a line along the flow direction. Profile *Children*: mostly children (some running and jumping). *Same random seed* run twice gives the same crowd; another seed gives another.
-14. **A crowd outline that is not a polyline.** Use a closed circle and a closed spline: the people stay inside; an open curve gives the message that a closed outline is needed (E1322).
-15. **Many people.** Ask for 5,000 people in a 200 m x 100 m outline at Low detail with 20 different people. It must finish within a few minutes without freezing Rhino; Esc during the build must stop it and leave the document unchanged. Send back the time and the file size.
-16. **French.** Switch Rhino to French and restart. The window, the buttons (Retour, Quitter, Placer dans le modèle), the activities, species, colours, command prompts, option names (type `-TerrainFigure` and look at the option list), messages and the manual chapter must be French. Send back any English text you still see.
-17. **Settings.** Open `TerrainSettings` or the wizard settings list and search `grey hair`, `percentile`, `chien`, `densité`: the `Figures.…` settings are found, each with a tip. `TerrainSet Figures.Person.Age=500` is refused with a range message; `TerrainSet Figures.Person.Age=61` is accepted and the next window opens with 61. Colours as `#336699` are accepted, `Plaid` is refused.
-18. **Manual.** Run `TerrainHelp`: the chapter *People, animals and crowds* is at the end of the manual with its table of commands, in English and (after switching) in French.
-19. **Keyboard and prompts.** Run `-TerrainFigure`, press Enter at once: the figure of the saved defaults is built and you are asked to click; Esc cancels cleanly. At the click prompt Enter puts the figure at the origin.
-20. **Scale check against a known object.** Draw a 1.9 m door (a box 0.9 x 0.05 x 2.0 m) and place a default adult next to it: the top of the head must reach about 1.75 m, below the door top; compare with an adult of 201 cm height (`Height 201` in the options): the head must touch the top of the door. Send back a screenshot.
+### FG-1. The window opens and fits
 
-## M4-INTENT Natural-language commands (`TerrainDo`)
+**Do and expect:** Type `TerrainFigure`. A window titled *People, animals and crowds* shows "1  What do you want to add?" with three big buttons (A person, An animal, A crowd) and the buttons Exit at the bottom. Do the small-screen test (see *Before you start* at the top of this file) and run it again: the whole window must be on the screen. Choose *A person*: the picture of a figure appears on the left, the settings on the right with a scroll bar, and the buttons Back, Exit and *Place in the model* stay reachable. Press Back, then Exit: nothing is added.
+
+**Send back:** a screenshot if anything is cut off.
+
+### FG-2. A person, live picture
+
+**Do and expect:** Choose *A person*, preset *Adult man*. Move the Age slider to 6: the picture becomes a child of about 1.15 m (the line under the picture says "6 years, 115 cm"); the head looks relatively larger and the legs shorter. Turn the *Turn* slider and press Front, Side, Back. Change Activity to *Kicking a ball*, then *Running*, *Reading, sitting*, *Lying on the back*: the picture must show that activity each time, with its ball, chair or book.
+
+**Send back:** a screenshot of two of them.
+
+### FG-3. Place it
+
+**Do and expect:** Press *Place in the model*. The window closes and the command line asks "Click where the figure stands". A shaded figure follows the cursor. Click: a figure appears on the layer `Terrain Builder::Figures`, the command line says "Placed ... (height ... m). Triangles: ...". Measure its height with `Distance` from its feet to its head: it must equal the height printed within 1 cm. Run `Undo`: the figure disappears in one step; `Redo` brings it back.
+
+**Send back:** a screenshot of the placed figure next to a 1.8 m box, and the command-line text.
+
+### FG-4. Units
+
+**Do and expect:** Repeat FG-3 in a file in millimetres and in a file in feet: the figure must again be 1.75 m (1750 mm, 5.74 ft) tall.
+
+**Send back:** a number if not.
+
+### FG-5. Block sharing
+
+**Do and expect:** Place the same person five times (Enter at the click prompt puts it at the origin; click elsewhere each time). `BlockManager` must list one block named `TerrainFigure_...` with five instances, and the file must grow by far less than five times the size of one figure. With the setting `Figures.ReuseBlocks` = No the blocks are separate.
+
+**Send back:** the number of block definitions in `BlockManager` and the file size after saving.
+
+### FG-6. Colours and materials
+
+**Do and expect:** In Rendered mode the skin, hair, shirt, trousers and shoes must show the chosen colours; open the Materials panel: materials are named `Terrain figure Skin #...` etc. and are shared between figures. Change the top colour to Red and place again: only the shirt material is new.
+
+**Send back:** a screenshot in Rendered mode.
+
+### FG-7. Textures
+
+**Do and expect:** Switch on *Paint textures on the figure* (or `TerrainSet Figures.UseTexture=true`) and place a figure. In Rendered mode the skin must show a fine grain, the shirt a weave, the hair strands. The PNG is written in the folder `TerrainFigureTextures` next to the saved file (or the temp folder when the file is not saved).
+
+**Send back:** yes/no: do the textures survive when you save the file and open it on another computer that does not have the texture folder (they are referenced by file; if they do not, say so).
+
+### FG-8. Edit a figure
+
+**Do and expect:** Select the figure and run `TerrainFigureEdit`. The window opens on step 2 with the same settings (age, clothes, activity). Change the age to 70 and the activity to *Walking*, press *Update the figure*: the figure is replaced at the same place and direction, still one object (check with `SelAll`). `Undo` brings the old one back. Select a box and run `TerrainFigureEdit`: the command line says it is not a Terrain Builder figure (E1323).
+
+**Send back:** yes/no, and the command-line text if the figure could not be edited.
+
+### FG-9. Facing
+
+**Do and expect:** Set *Facing direction* to 90 and place: the figure must look towards +X (east of the model); with 0 towards +Y (north); with -90 towards -X.
+
+**Send back:** a screenshot from above showing which way the figure looks.
+
+### FG-10. An animal
+
+**Do and expect:** Run `TerrainFigure`, choose *An animal*, Dog, pose *Walking*, move the *Moment of the movement* slider: the legs move. Try Horse > Running (gallop), Cat > Sitting, Cow > Grazing, Pigeon > Flying, Duck > Floating, Crow > Pecking. Choose a pose the species cannot take through the command line (`-TerrainFigure Species Dog Pose Fly Enter`): a note says the pose was replaced by Standing. Place a Duck floating: its waterline must be at the ground level (the lower third of the body below the plane) and a flying gull must be above the ground.
+
+**Send back:** a screenshot.
+
+### FG-11. Terrain
+
+**Do and expect:** Build a terrain with Terrain Builder (`TerrainTutorial` is enough). Place three people on slopes at different heights with *Put on the terrain surface* on: each stands on the terrain surface, not at height zero. With the option off they stand at the height of the click. Place one outside the terrain: the command line says it stays at height zero (W1334).
+
+**Send back:** a screenshot of the figures standing on the terrain and the command-line text.
+
+### FG-12. A crowd
+
+**Do and expect:** Draw a closed curve (a 40 m x 25 m rectangle). Run `TerrainCrowd` and select it. The window shows the top view with dots; set Density 0.3: about 300 people. Press *Place*. The command shows a progress while the figures are built (Esc cancels), then says how many people and different figures were placed. Rhino must stay responsive. Every person must stand inside the curve, no two overlapping, with different clothes, ages and sizes.
+
+**Send back:** how the display feels when you orbit with 300 people at Medium detail (smooth, slow, unusable), and the file size.
+
+### FG-13. Crowd arrangements
+
+**Do and expect:** Repeat with *Walking in one direction* (flow 90): everyone walks east. *Gathering around the centre*: everyone faces the centre. *Standing in a queue*: a line along the flow direction. Profile *Children*: mostly children (some running and jumping). *Same random seed* run twice gives the same crowd; another seed gives another.
+
+**Send back:** a screenshot of each arrangement.
+
+### FG-14. A crowd outline that is not a polyline
+
+**Do and expect:** Use a closed circle and a closed spline: the people stay inside; an open curve gives the message that a closed outline is needed (E1322).
+
+**Send back:** yes/no for the circle and for the spline, and the command-line text.
+
+### FG-15. Many people
+
+**Do and expect:** Ask for 5,000 people in a 200 m x 100 m outline at Low detail with 20 different people. It must finish within a few minutes without freezing Rhino; Esc during the build must stop it and leave the document unchanged.
+
+**Send back:** the time and the file size.
+
+### FG-16. French
+
+**Do and expect:** Switch Rhino to French and restart. The window, the buttons (Retour, Quitter, Placer dans le modèle), the activities, species, colours, command prompts, option names (type `-TerrainFigure` and look at the option list), messages and the manual chapter must be French.
+
+**Send back:** any English text you still see.
+
+### FG-17. Settings
+
+**Do and expect:** Open `TerrainSettings` or the wizard settings list and search `grey hair`, `percentile`, `chien`, `densité`: the `Figures.…` settings are found, each with a tip. `TerrainSet Figures.Person.Age=500` is refused with a range message; `TerrainSet Figures.Person.Age=61` is accepted and the next window opens with 61. Colours as `#336699` are accepted, `Plaid` is refused.
+
+**Send back:** the list of settings found by the search, and the error text of a refused value.
+
+### FG-18. Manual
+
+**Do and expect:** Run `TerrainHelp`: the chapter *People, animals and crowds* is at the end of the manual with its table of commands, in English and (after switching) in French.
+
+**Send back:** yes/no, and a screenshot of the chapter if its pictures or tables are broken.
+
+### FG-19. Keyboard and prompts
+
+**Do and expect:** Run `-TerrainFigure`, press Enter at once: the figure of the saved defaults is built and you are asked to click; Esc cancels cleanly. At the click prompt Enter puts the figure at the origin.
+
+**Send back:** the command-line text of each run.
+
+### FG-20. Scale check against a known object
+
+**Do and expect:** Draw a 1.9 m door (a box 0.9 x 0.05 x 2.0 m) and place a default adult next to it: the top of the head must reach about 1.75 m, below the door top; compare with an adult of 201 cm height (`Height 201` in the options): the head must touch the top of the door.
+
+**Send back:** a screenshot.
+
+
+## Say it in words: `TerrainDo` (IN)
+
+About 45 minutes.
 
 Use a new file in metres unless a step says otherwise. The language itself (numbers, units, times, negation, questions, plans, rotation maths, the language-model rules) is covered by headless tests with exact numbers; the Rhino layer has never been run. These steps check what only Rhino can show: the window, clicks and picks, undo, units, the objects the commands change. For every step: say yes/no and send back what is asked. Steps 1-3 need no model.
 
-1. **The window opens and fits.** Type `TerrainDo`. A window titled *Terrain Do: say what you want* shows a box, a line "Example: ...", the selection line, a result area with a scroll bar, an *Online language model (optional)* section that is folded, and the buttons Back, Exit, *Undo the last plan*, *Apply the plan* (greyed). Set Windows to 1366 x 768 at 150 % text scale and run it again: the whole window must be on the screen and every button reachable. *Send back:* a screenshot if anything is cut off.
-2. **The example changes and names other places.** Leave the box empty for 30 seconds: the example under it must change at least three times, and over a minute or two you should see sentences naming Valparaiso, Nairobi, Bern, Utrecht, Perth, Austin, Kyoto or Cusco. Press *Another example* and *Use this example*: the box fills. Switch Rhino to French (Tools > Options > Appearance) and run it again: all labels, examples and the help are French. *Send back:* the places you saw.
-3. **A plan is shown first, nothing changes before Apply.** Type `add a woman of 35 walking` and press *Understand*. The result area shows "The plan" with one numbered step "Add a person (female, 35 years old, walking); you click where to put them", the line "I am sure I understood.", and "Nothing has changed yet." The Rhino document must still be empty (check with `SelAll`). Press *Back*: the plan disappears. Type it again, press *Understand*, then *Apply the plan*: the window closes, the command line asks for a point, click: a person appears on the layer `Terrain Builder::Figures`. *Send back:* yes/no.
-4. **One Undo takes the plan back.** Reopen `TerrainDo` and press *Undo the last plan* (it is greyed in a new session: run `TerrainDo`, ask `add a woman and a man`, apply and click twice, reopen and press it). Both people must disappear in one step, and Rhino's own `Undo` must also have a single entry named "Terrain Do: ...". *Send back:* what `Undo` list shows.
-5. **Change the selected person.** Place a person with `TerrainFigure` (age 35). Select it, run `TerrainDo`, type `make him 2 years older`. The plan must say "age +2 years (35 -> 37)". Apply: the person is replaced at the same place and direction and looks older; `TerrainFigureEdit` on it shows age 37. Then `make her 20 percent taller` (the plan must show the new height), `give her a red jacket`, `remove the glasses`. *Send back:* the age shown by `TerrainFigureEdit`.
-6. **Nothing selected.** Deselect everything and ask `make him 2 years older`. The window must ask "Select a person first, then ask again" with a *Select objects in the model...* button; press it, pick the person, press Enter: the same request is read again and the plan appears. Select a tree instead and ask the same: it must say the selected object is not a person.
-7. **Plant trees.** With a terrain model in the file (or any mesh), ask `plant 5 olive trees in a row`. The plan names "Olive tree" and the row. Apply: the command line asks for a row curve (or points), then the terrain if none was found; five trees appear at the right ground height. Ask `plant an oak`: the window must list several oaks as buttons; choose "English oak" and apply. Ask `plant a tree`: it asks which tree. *Send back:* yes/no.
-8. **Lawn.** Ask `make a lawn mowed to 30 mm`, apply, pick a closed curve: a lawn is made. Select it and ask `mow the lawn to 25 mm`, then `irrigate the lawn with drip irrigation`: the lawn is updated in place (`TerrainFloraEdit` shows 25 mm and Drip). Ask `mow the lawn to 3`: the window asks which unit. *Send back:* yes/no.
-9. **The sun.** Ask `set the sun to 5.30 pm on June 21`: the Rhino sun (Properties > Sun, or the document sun) moves to 17:30 on 21 June in the document's place and the command line prints the position (compare with `TerrainSun` for the same moment). Ask `set the sun to 5.30`: the window must ask "5:30 in the morning or in the evening?" with two buttons. Ask `when does the sun set in Valparaiso on December 21`: an answer line appears (nothing in the model changes). *Send back:* the sunset time printed and whether it is plausible (about 20:55 local summer time).
-10. **Shadows and hours.** Ask `sun hours on June 21` and `shadow study for the summer solstice` (the window must pick the right day for the hemisphere of the document's place; with no place it asks). The same results as `TerrainSunStudy` appear. *Send back:* yes/no.
-11. **Materials.** Select a wall surface and ask `make the selected wall red brick`: the plan names "Red brick" and "the selected objects"; apply: the wall shows brick. Ask `make it shinier`, then in the window press *Undo the last plan* twice: the earlier materials come back. Ask `all the roofs in clay tiles` with nothing selected: it applies to every roof-like surface (layers named roof/toit or sloping surfaces). *Send back:* yes/no.
-12. **City.** After building a city (`TerrainCity`), select a building and ask `make it 3 m taller`, `change the roof to hip`, `delete the selected building`; each is one plan and `Undo` brings the building back. Ask `export the city as CityJSON`: a file dialog opens and the document is not changed. *Send back:* yes/no.
-13. **RotateToPeers.** Draw four fence panels (boxes about 2 m x 0.1 m x 1.2 m) in a row, 2.05 m apart, group them or put them on one layer named Fence, and rotate the fourth by 3 degrees about its centre. Select the fourth panel and ask `rotate the selected part to line up with the other parts of the fence`. The plan must say "Turn the selected part 3.00 degrees clockwise about its own centre ... (3 other parts, same group)". Apply: the panel lines up with the others (check with `Properties` > rotation or `Dir`), its centre did not move, and `Undo` restores the 3-degree tilt. Repeat in French: `tourne la pièce sélectionnée pour l'aligner avec les autres pièces de la clôture`. *Send back:* the panel centre before and after.
-14. **RotateToPeers: refusals and curves.** Ask the same with one panel selected and the others in another file layer and no group: the window says it found no other parts. Select a square post (0.2 x 0.2 m): the plan fails with "as wide as it is long". Make a curved fence of panels on an arc and tilt one by 7 degrees: the plan says it follows the line through the nearest neighbours and turns it by about the right angle. *Send back:* yes/no for each.
-15. **Units.** Repeat steps 5 (height), 13 and `move it 5 ft east` / `move it 2 m north` in a file in millimetres and in a file in feet: the object must move exactly 1.524 m (1524 mm, 5 ft) east; the panel must still line up. *Send back:* the measured distance in each file.
-16. **Places.** Ask `go to Kyoto`, then run `TerrainLocate`: the place box already holds Kyoto's position. Ask `zoom to 47.37, 8.54` and the French `zoome sur 47,37 ; 8,54`: both give 47.37, 8.54. Ask `what data is available for Nairobi`: a line lists providers (or says none are listed). *Send back:* yes/no.
-17. **Refusals.** Ask `don't add a dog`, `never plant trees`, `ne ajoute pas de chien` (it says it did nothing and why). Ask `add a man without a hat` and `add a dog, not a cat`: a man with no hat, a dog only. *Send back:* yes/no.
-18. **Site report, rendering and plants.** Ask `give me the site report` (or `what is the weather like here`): the plan says it opens the site report window; apply: the `TerrainReport` window opens and asks before any online service is used. Ask `render an image`, `make a turntable animation`, `export the scene as glTF`, `switch to the real-time look`: the plan names the render command; apply opens it. Ask `which plants suit my garden`: the plan names the garden tools and apply opens `TerrainGarden`. *Send back:* yes/no for each.
-19. **The online language model is off, and stays quiet.** With the section folded as it starts, type nonsense (`frobnicate the thing`) and press *Understand*: "I did not understand ... nothing was changed". Watch the network (a firewall log or a proxy): **nothing** must leave the computer. Unfold the section: the status says the model is off. Tick *Use the online language model...* without agreeing: it says to read and agree first. Press *Show exactly what would be sent*: the text names the address and model, lists what is and is not sent, and shows the exact body without a key. *Send back:* confirmation that nothing was sent, and the text.
-20. **The online language model, with your own key.** Only if you want to test it: set the environment variable `TERRAIN_LLM_API_KEY` to your own key, restart Rhino, tick the agreement and the switch, and type a sentence the grammar cannot read (`a good boy resting on his haunches`). The window must show a plan marked "I think I understood. Please check the plan." (never "I am sure"), nothing is applied before *Apply the plan*, and *Requests sent so far* rises to 1. A sentence the grammar understands must not be sent (the counter stays). Remove the variable: the status says no key was found. *Send back:* yes/no and the counter.
-21. **Scripted use.** In a script or with `-TerrainDo`, the command asks "Type your request", prints the plan, then offers Apply / Cancel (in French: Appliquer / Annuler). Cancel leaves the document unchanged. *Send back:* yes/no.
-22. **Cancelled picks.** Ask `add a woman`, apply, and press Esc at the point prompt: the command says nothing was added and the Undo list has no stray entry. Do the same with `plant 3 ginkgos`. *Send back:* yes/no.
-## Plants and gardens (M5): `TerrainGarden`, `TerrainGardenSchedule`
+### IN-1. The window opens and fits
+
+**Do and expect:** Type `TerrainDo`. A window titled *Terrain Do: say what you want* shows a box, a line "Example: ...", the selection line, a result area with a scroll bar, an *Online language model (optional)* section that is folded, and the buttons Back, Exit, *Undo the last plan*, *Apply the plan* (greyed). Do the small-screen test (see *Before you start* at the top of this file) and run it again: the whole window must be on the screen and every button reachable.
+
+**Send back:** a screenshot if anything is cut off.
+
+### IN-2. The example changes and names other places
+
+**Do and expect:** Leave the box empty for 30 seconds: the example under it must change at least three times, and over a minute or two you should see sentences naming Valparaiso, Nairobi, Bern, Utrecht, Perth, Austin, Kyoto or Cusco. Press *Another example* and *Use this example*: the box fills. Switch Rhino to French (Tools > Options > Appearance) and run it again: all labels, examples and the help are French.
+
+**Send back:** the places you saw.
+
+### IN-3. A plan is shown first, nothing changes before Apply
+
+**Do and expect:** Type `add a woman of 35 walking` and press *Understand*. The result area shows "The plan" with one numbered step "Add a person (female, 35 years old, walking); you click where to put them", the line "I am sure I understood.", and "Nothing has changed yet." The Rhino document must still be empty (check with `SelAll`). Press *Back*: the plan disappears. Type it again, press *Understand*, then *Apply the plan*: the window closes, the command line asks for a point, click: a person appears on the layer `Terrain Builder::Figures`.
+
+**Send back:** yes/no.
+
+### IN-4. One Undo takes the plan back
+
+**Do and expect:** Reopen `TerrainDo` and press *Undo the last plan* (it is greyed in a new session: run `TerrainDo`, ask `add a woman and a man`, apply and click twice, reopen and press it). Both people must disappear in one step, and Rhino's own `Undo` must also have a single entry named "Terrain Do: ...".
+
+**Send back:** what `Undo` list shows.
+
+### IN-5. Change the selected person
+
+**Do and expect:** Place a person with `TerrainFigure` (age 35). Select it, run `TerrainDo`, type `make him 2 years older`. The plan must say "age +2 years (35 -> 37)". Apply: the person is replaced at the same place and direction and looks older; `TerrainFigureEdit` on it shows age 37. Then `make her 20 percent taller` (the plan must show the new height), `give her a red jacket`, `remove the glasses`.
+
+**Send back:** the age shown by `TerrainFigureEdit`.
+
+### IN-6. Nothing selected
+
+**Do and expect:** Deselect everything and ask `make him 2 years older`. The window must ask "Select a person first, then ask again" with a *Select objects in the model...* button; press it, pick the person, press Enter: the same request is read again and the plan appears. Select a tree instead and ask the same: it must say the selected object is not a person.
+
+**Send back:** the text the window shows.
+
+### IN-7. Plant trees
+
+**Do and expect:** With a terrain model in the file (or any mesh), ask `plant 5 olive trees in a row`. The plan names "Olive tree" and the row. Apply: the command line asks for a row curve (or points), then the terrain if none was found; five trees appear at the right ground height. Ask `plant an oak`: the window must list several oaks as buttons; choose "English oak" and apply. Ask `plant a tree`: it asks which tree.
+
+**Send back:** yes/no.
+
+### IN-8. Lawn
+
+**Do and expect:** Ask `make a lawn mowed to 30 mm`, apply, pick a closed curve: a lawn is made. Select it and ask `mow the lawn to 25 mm`, then `irrigate the lawn with drip irrigation`: the lawn is updated in place (`TerrainFloraEdit` shows 25 mm and Drip). Ask `mow the lawn to 3`: the window asks which unit.
+
+**Send back:** yes/no.
+
+### IN-9. The sun
+
+**Do and expect:** Ask `set the sun to 5.30 pm on June 21`: the Rhino sun (Properties > Sun, or the document sun) moves to 17:30 on 21 June in the document's place and the command line prints the position (compare with `TerrainSun` for the same moment). Ask `set the sun to 5.30`: the window must ask "5:30 in the morning or in the evening?" with two buttons. Ask `when does the sun set in Valparaiso on December 21`: an answer line appears (nothing in the model changes).
+
+**Send back:** the sunset time printed and whether it is plausible (about 20:55 local summer time).
+
+### IN-10. Shadows and hours
+
+**Do and expect:** Ask `sun hours on June 21` and `shadow study for the summer solstice` (the window must pick the right day for the hemisphere of the document's place; with no place it asks). The same results as `TerrainSunStudy` appear.
+
+**Send back:** yes/no.
+
+### IN-11. Materials
+
+**Do and expect:** Select a wall surface and ask `make the selected wall red brick`: the plan names "Red brick" and "the selected objects"; apply: the wall shows brick. Ask `make it shinier`, then in the window press *Undo the last plan* twice: the earlier materials come back. Ask `all the roofs in clay tiles` with nothing selected: it applies to every roof-like surface (layers named roof/toit or sloping surfaces).
+
+**Send back:** yes/no.
+
+### IN-12. City
+
+**Do and expect:** After building a city (`TerrainCity`), select a building and ask `make it 3 m taller`, `change the roof to hip`, `delete the selected building`; each is one plan and `Undo` brings the building back. Ask `export the city as CityJSON`: a file dialog opens and the document is not changed.
+
+**Send back:** yes/no.
+
+### IN-13. RotateToPeers
+
+**Do and expect:** Draw four fence panels (boxes about 2 m x 0.1 m x 1.2 m) in a row, 2.05 m apart, group them or put them on one layer named Fence, and rotate the fourth by 3 degrees about its centre. Select the fourth panel and ask `rotate the selected part to line up with the other parts of the fence`. The plan must say "Turn the selected part 3.00 degrees clockwise about its own centre ... (3 other parts, same group)". Apply: the panel lines up with the others (check with `Properties` > rotation or `Dir`), its centre did not move, and `Undo` restores the 3-degree tilt. Repeat in French: `tourne la pièce sélectionnée pour l'aligner avec les autres pièces de la clôture`.
+
+**Send back:** the panel centre before and after.
+
+### IN-14. RotateToPeers: refusals and curves
+
+**Do and expect:** Ask the same with one panel selected and the others in another file layer and no group: the window says it found no other parts. Select a square post (0.2 x 0.2 m): the plan fails with "as wide as it is long". Make a curved fence of panels on an arc and tilt one by 7 degrees: the plan says it follows the line through the nearest neighbours and turns it by about the right angle.
+
+**Send back:** yes/no for each.
+
+### IN-15. Units
+
+**Do and expect:** Repeat IN-5 (height), IN-13 and `move it 5 ft east` / `move it 2 m north` in a file in millimetres and in a file in feet: the object must move exactly 1.524 m (1524 mm, 5 ft) east; the panel must still line up.
+
+**Send back:** the measured distance in each file.
+
+### IN-16. Places
+
+**Do and expect:** Ask `go to Kyoto`, then run `TerrainLocate`: the place box already holds Kyoto's position. Ask `zoom to 47.37, 8.54` and the French `zoome sur 47,37 ; 8,54`: both give 47.37, 8.54. Ask `what data is available for Nairobi`: a line lists providers (or says none are listed).
+
+**Send back:** yes/no.
+
+### IN-17. Refusals
+
+**Do and expect:** Ask `don't add a dog`, `never plant trees`, `ne ajoute pas de chien` (it says it did nothing and why). Ask `add a man without a hat` and `add a dog, not a cat`: a man with no hat, a dog only.
+
+**Send back:** yes/no.
+
+### IN-18. Site report, rendering and plants
+
+**Do and expect:** Ask `give me the site report` (or `what is the weather like here`): the plan says it opens the site report window; apply: the `TerrainReport` window opens and asks before any online service is used. Ask `render an image`, `make a turntable animation`, `export the scene as glTF`, `switch to the real-time look`: the plan names the render command; apply opens it. Ask `which plants suit my garden`: the plan names the garden tools and apply opens `TerrainGarden`.
+
+**Send back:** yes/no for each.
+
+### IN-19. The online language model is off, and stays quiet
+
+**Do and expect:** With the section folded as it starts, type nonsense (`frobnicate the thing`) and press *Understand*: "I did not understand ... nothing was changed". Watch the network (a firewall log or a proxy): **nothing** must leave the computer. Unfold the section: the status says the model is off. Tick *Use the online language model...* without agreeing: it says to read and agree first. Press *Show exactly what would be sent*: the text names the address and model, lists what is and is not sent, and shows the exact body without a key.
+
+**Send back:** confirmation that nothing was sent, and the text.
+
+### IN-20. The online language model, with your own key
+
+**Do and expect:** Only if you want to test it: set the environment variable `TERRAIN_LLM_API_KEY` to your own key, restart Rhino, tick the agreement and the switch, and type a sentence the grammar cannot read (`a good boy resting on his haunches`). The window must show a plan marked "I think I understood. Please check the plan." (never "I am sure"), nothing is applied before *Apply the plan*, and *Requests sent so far* rises to 1. A sentence the grammar understands must not be sent (the counter stays). Remove the variable: the status says no key was found.
+
+**Send back:** yes/no and the counter.
+
+### IN-21. Scripted use
+
+**Do and expect:** In a script or with `-TerrainDo`, the command asks "Type your request", prints the plan, then offers Apply / Cancel (in French: Appliquer / Annuler). Cancel leaves the document unchanged.
+
+**Send back:** yes/no.
+
+### IN-22. Cancelled picks
+
+**Do and expect:** Ask `add a woman`, apply, and press Esc at the point prompt: the command says nothing was added and the Undo list has no stray entry. Do the same with `plant 3 ginkgos`.
+
+**Send back:** yes/no.
+
+
+## Plants and gardens: `TerrainGarden`, `TerrainGardenSchedule` (PL)
+
+About 40 minutes.
 
 Before you start: Rhino 8 open, a new file in metres with a terrain built by `Terrain` (any place; or a plain surface you can select). Nothing needs the internet. The plant table is a curated approximation; you are checking the program, not the botany. Steps PL-1 to PL-18. For each step send back what is asked.
 
-**PL-1. The window opens.** Type `TerrainGarden`. A window titled *Garden planner* opens with the heading *1. The site*, an intro line, drop-downs and check boxes, a grey line that tells the climate class, hardiness zone, region, rain and frost dates, an expander *More settings* with a search box, and the buttons **Exit**, **Back** (greyed), **Reset this page** and **Next**. Make the window as small as it goes (and set Windows scaling to 150 percent if you can): it scrolls, nothing is cut off. *Send back:* a screenshot at the smallest size.
+### PL-1. The window opens
 
-**PL-2. A place the program knows.** In a file whose terrain sits at Utrecht, Kyoto, Valparaiso or Nairobi (use `TerrainLocate` first, or the document's earth anchor point), the grey line gives a plausible class and zone (for Utrecht Cfb, zone 8; for Nairobi Cwb, zone 10) and the region (Europe, East Asia, Temperate South America, East Africa). Change *Climate of the site* to another class: the line changes at once. *Send back:* the grey line for two places, and any that looks wrong.
+**Do and expect:** Type `TerrainGarden`. A window titled *Garden planner* opens with the heading *1. The site*, an intro line, drop-downs and check boxes, a grey line that tells the climate class, hardiness zone, region, rain and frost dates, an expander *More settings* with a search box, and the buttons **Exit**, **Back** (greyed), **Reset this page** and **Next**. Make the window as small as it goes (and do the small-screen test, see *Before you start* at the top of this file): it scrolls, nothing is cut off.
 
-**PL-3. No position: the window asks.** In a new file with no terrain and the earth anchor point at its default, run `TerrainGarden`. The window asks for the latitude (it never assumes a country); *Next* stays greyed until you type one (try `-33.05`). *Send back:* yes/no.
+**Send back:** a screenshot at the smallest size.
 
-**PL-4. Pick plants and suggest.** Press *Next* to *2. The plants*. Type `lavender` then `lavande` then `quercus`: the list follows. Select a plant: the information box shows height, hardiness, light, water, where it is native, the suitability line for the site and the confidence of the row. Press *Add*; set its share and number; press *Remove*. Press *Suggest plants*: about ten plants appear, one per genus, in three layers. Tick *Native plants only* on page 1 and suggest again: only native plants appear. *Send back:* a screenshot of the list and the chosen plants.
+### PL-2. A place the program knows
 
-**PL-5. Back and Exit.** On each page after the first press *Back*: you return one page (on the first page *Back* is greyed); press *Exit* at any time: the command ends with nothing created. After you have drawn the bed outline, press Enter instead of selecting a curve at the first prompt: the command ends without creating anything. *Send back:* yes/no.
+**Do and expect:** In a file whose terrain sits at Utrecht, Kyoto, Valparaiso or Nairobi (use `TerrainLocate` first, or the document's earth anchor point), the grey line gives a plausible class and zone (for Utrecht Cfb, zone 8; for Nairobi Cwb, zone 10) and the region (Europe, East Asia, Temperate South America, East Africa). Change *Climate of the site* to another class: the line changes at once.
 
-**PL-6. Layout and calendar pages.** Press *Next* to *3. The layout* and change the style, view, density, size at planting, age and detail; then to *4. The calendar*: a table with twelve months and the tasks of each month, and a line with the number of tasks. *Send back:* a screenshot of the calendar page.
+**Send back:** the grey line for two places, and any that looks wrong.
 
-**PL-7. Draw the bed.** Press the last button (*Draw the bed*). The command line asks to *select the closed curve that outlines the garden bed*: draw a closed curve of about 8 by 5 metres on the terrain first (or select one), then select it. It asks for island curves (press Enter for none). If the terrain was not made by Terrain Builder it asks you to select the surface or mesh. *Send back:* the command-line text.
+### PL-3. No position: the window asks
 
-**PL-8. The result.** Expected: a brown ground patch on the layer `Terrain::Garden beds` and many plants on `Terrain::Plants`, standing on the terrain (not floating, not buried) and all inside the curve, with the tall plants at the back and a natural look. The command line prints warnings (if any), *Planted N plants in the bed*, a line with the pollinator value and the share of native plants, and *The garden calendar has N tasks*. Use the Rendered display mode: leaves, flowers and soil have materials. *Send back:* a screenshot in Rendered mode and the command-line text.
+**Do and expect:** In a new file with no terrain and the earth anchor point at its default, run `TerrainGarden`. The window asks for the latitude (it never assumes a country); *Next* stays greyed until you type one (try `-33.05`).
 
-**PL-9. Shared blocks.** Open Rhino's BlockManager (`BlockManager`): there are definitions named `Terra.Plants.<species>.v<variant>.h<size>...`, far fewer than plants. Edit one block (move a vertex or change its colour) and press *Update*: every plant that uses it changes. *Send back:* the number of plants and the number of block definitions.
+**Send back:** yes/no.
 
-**PL-10. Undo.** Run `Undo` once: the whole bed (patch and plants) disappears; `Redo` brings it back. The block definitions stay or go without error. *Send back:* yes/no.
+### PL-4. Pick plants and suggest
 
-**PL-11. Seasons and hemispheres.** Run again with the *Show the garden after (years)* set to 5 and the date (under *More settings*) 2027-01-15 in a model at a northern place: deciduous plants are bare and perennials cut back; for a model at a southern place the same date shows them in full leaf; change the date to 2027-07-15 and the pictures swap. Set the age to -1: every plant is fully grown, and larger. *Send back:* two screenshots (northern and southern, same date).
+**Do and expect:** Press *Next* to *2. The plants*. Type `lavender` then `lavande` then `quercus`: the list follows. Select a plant: the information box shows height, hardiness, light, water, where it is native, the suitability line for the site and the confidence of the row. Press *Add*; set its share and number; press *Remove*. Press *Suggest plants*: about ten plants appear, one per genus, in three layers. Tick *Native plants only* on page 1 and suggest again: only native plants appear.
 
-**PL-12. Feet and other units.** Set the model units to feet (Document Properties) and run the command with the same bed: the plants have the same real size (a lavender about 0.6 m tall is about 2 feet tall). Then try millimetres and centimetres. *Send back:* yes/no for each unit.
+**Send back:** a screenshot of the list and the chosen plants.
 
-**PL-13. A bed with an island and a bent outline.** Draw a kidney-shaped bed with an island curve inside: no plant is inside the island or outside the outline, and the plants keep away from the edge by the *Free edge* setting. *Send back:* a screenshot.
+### PL-5. Back and Exit
 
-**PL-14. Warnings.** Choose a coconut palm and a butterfly bush for a bed in a cold place and a thirsty plant in a dry place: the command line prints warnings W1069 (not hardy), W1070 (invasive in the region) and W1071 (needs watering), each in plain words with a fix. Press *Esc* while a large bed is being prepared: the command stops and leaves the document unchanged. *Send back:* the warning lines.
+**Do and expect:** On each page after the first press *Back*: you return one page (on the first page *Back* is greyed); press *Exit* at any time: the command ends with nothing created. After you have drawn the bed outline, press Enter instead of selecting a curve at the first prompt: the command ends without creating anything.
 
-**PL-15. The calendar command.** Select the bed (or run with nothing selected) and run `TerrainGardenSchedule`. A window shows the calendar page only, with *Back*, *Exit* and *Save the calendar*. Choose *Both files*: two save dialogs ask for a spreadsheet file and a calendar file. Open the CSV in a spreadsheet (dates are year-month-day) and the ICS in your calendar app: all-day events, each with a note. *Send back:* both files.
+**Send back:** yes/no.
 
-**PL-16. French.** Set Rhino to French and restart: the window, the buttons (*Retour*, *Quitter*, *Suivant*, *Dessiner le massif*), the command prompts, the warnings and the calendar notes are in French; plant names show French names where known and the Latin name otherwise. *Send back:* a screenshot of the plants page and the calendar page in French.
+### PL-6. Layout and calendar pages
 
-**PL-17. Reopen the file.** Save, close and reopen the document; run `TerrainGardenSchedule` again: it finds the bed and gives the same calendar (the recipe is stored in the document). Select one plant object and read its user text (`Properties > Attribute User Text`): `Terra.Plants.Kind` and `Terra.Plants.Data` are there. *Send back:* yes/no.
+**Do and expect:** Press *Next* to *3. The layout* and change the style, view, density, size at planting, age and detail; then to *4. The calendar*: a table with twelve months and the tasks of each month, and a line with the number of tasks.
 
-**PL-18. Scripted use.** Type `-_TerrainGarden` in a script (or run it from a macro): it uses the last saved settings without opening the window. *Send back:* the command-line text.
-## Site data and report (M3 Env): `TerrainReport`, `TerrainEnvCache`
+**Send back:** a screenshot of the calendar page.
+
+### PL-7. Draw the bed
+
+**Do and expect:** Press the last button (*Draw the bed*). The command line asks to *select the closed curve that outlines the garden bed*: draw a closed curve of about 8 by 5 metres on the terrain first (or select one), then select it. It asks for island curves (press Enter for none). If the terrain was not made by Terrain Builder it asks you to select the surface or mesh.
+
+**Send back:** the command-line text.
+
+### PL-8. The result
+
+**Do and expect:** Expected: a brown ground patch on the layer `Terrain::Garden beds` and many plants on `Terrain::Plants`, standing on the terrain (not floating, not buried) and all inside the curve, with the tall plants at the back and a natural look. The command line prints warnings (if any), *Planted N plants in the bed*, a line with the pollinator value and the share of native plants, and *The garden calendar has N tasks*. Use the Rendered display mode: leaves, flowers and soil have materials.
+
+**Send back:** a screenshot in Rendered mode and the command-line text.
+
+### PL-9. Shared blocks
+
+**Do and expect:** Open Rhino's BlockManager (`BlockManager`): there are definitions named `Terra.Plants.<species>.v<variant>.h<size>...`, far fewer than plants. Edit one block (move a vertex or change its colour) and press *Update*: every plant that uses it changes.
+
+**Send back:** the number of plants and the number of block definitions.
+
+### PL-10. Undo
+
+**Do and expect:** Run `Undo` once: the whole bed (patch and plants) disappears; `Redo` brings it back. The block definitions stay or go without error.
+
+**Send back:** yes/no.
+
+### PL-11. Seasons and hemispheres
+
+**Do and expect:** Run again with the *Show the garden after (years)* set to 5 and the date (under *More settings*) 2027-01-15 in a model at a northern place: deciduous plants are bare and perennials cut back; for a model at a southern place the same date shows them in full leaf; change the date to 2027-07-15 and the pictures swap. Set the age to -1: every plant is fully grown, and larger.
+
+**Send back:** two screenshots (northern and southern, same date).
+
+### PL-12. Feet and other units
+
+**Do and expect:** Set the model units to feet (Document Properties) and run the command with the same bed: the plants have the same real size (a lavender about 0.6 m tall is about 2 feet tall). Then try millimetres and centimetres.
+
+**Send back:** yes/no for each unit.
+
+### PL-13. A bed with an island and a bent outline
+
+**Do and expect:** Draw a kidney-shaped bed with an island curve inside: no plant is inside the island or outside the outline, and the plants keep away from the edge by the *Free edge* setting.
+
+**Send back:** a screenshot.
+
+### PL-14. Warnings
+
+**Do and expect:** Choose a coconut palm and a butterfly bush for a bed in a cold place and a thirsty plant in a dry place: the command line prints warnings W1069 (not hardy), W1070 (invasive in the region) and W1071 (needs watering), each in plain words with a fix. Press *Esc* while a large bed is being prepared: the command stops and leaves the document unchanged.
+
+**Send back:** the warning lines.
+
+### PL-15. The calendar command
+
+**Do and expect:** Select the bed (or run with nothing selected) and run `TerrainGardenSchedule`. A window shows the calendar page only, with *Back*, *Exit* and *Save the calendar*. Choose *Both files*: two save dialogs ask for a spreadsheet file and a calendar file. Open the CSV in a spreadsheet (dates are year-month-day) and the ICS in your calendar app: all-day events, each with a note.
+
+**Send back:** both files.
+
+### PL-16. French
+
+**Do and expect:** Set Rhino to French and restart: the window, the buttons (*Retour*, *Quitter*, *Suivant*, *Dessiner le massif*), the command prompts, the warnings and the calendar notes are in French; plant names show French names where known and the Latin name otherwise.
+
+**Send back:** a screenshot of the plants page and the calendar page in French.
+
+### PL-17. Reopen the file
+
+**Do and expect:** Save, close and reopen the document; run `TerrainGardenSchedule` again: it finds the bed and gives the same calendar (the recipe is stored in the document). Select one plant object and read its user text (`Properties > Attribute User Text`): `Terra.Plants.Kind` and `Terra.Plants.Data` are there.
+
+**Send back:** yes/no.
+
+### PL-18. Scripted use
+
+**Do and expect:** Type `-_TerrainGarden` in a script (or run it from a macro): it uses the last saved settings without opening the window.
+
+**Send back:** the command-line text.
+
+
+## Site data and report: `TerrainReport`, `TerrainEnvCache` (EV)
+
+About 40 minutes.
 
 Use Rhino 8 with a fresh document unless the step says otherwise. Steps EV-3 and EV-4 need the internet and are the first time the readers meet the real services: nothing in this module was ever run against them.
 
-**EV-1. The command and the window.** Type `TerrainReport` and press Enter. A window titled *Site data and report* opens on "Step 1 of 3: Where is the site?". *Back* is greyed out; *Next* and *Exit* are visible. Resize it small (and, if you can, set Windows scaling to 150 percent on a 1366 x 768 screen): a scroll bar appears, the buttons stay visible, the window never becomes smaller than the buttons. *Send back:* a screenshot at the smallest size.
+### EV-1. The command and the window
 
-**EV-2. Nothing goes online by default.** In a new profile (or after `TerrainSet Env.OnlineConsent=false`) go to page 2. The box *Allow Terrain Builder to use the internet for site data* is **not** ticked and *Work offline* is not ticked. The text under *What going online means* lists the services (Open-Meteo, ISRIC SoilGrids, USGS), what each receives and its licence. Page 3 shows the line "Online use is not allowed: only saved copies and calculation are used." Press *Make the report* without ticking anything. Expected: a report opens in the browser; the parts that need the internet say "This part could not be loaded" with message E1050; the time zone, the sunrise and sunset and the day lengths are there. While it runs, watch the network (Windows Resource Monitor, or disconnect the cable): nothing is sent. *Send back:* the command-line text and the report page.
+**Do and expect:** Type `TerrainReport` and press Enter. A window titled *Site data and report* opens on "Step 1 of 3: Where is the site?". *Back* is greyed out; *Next* and *Exit* are visible. Resize it small (and do the small-screen test, see *Before you start* at the top of this file): a scroll bar appears, the buttons stay visible, the window never becomes smaller than the buttons.
 
-**EV-3. The first online report.** Tick the permission, keep rounding at 2 decimals, set the place to coordinates you know (Austin: 30.27, -97.74; or Nairobi: -1.29, 36.82) and press *Make the report*. Expected: a progress text on the command line (Esc must stop it, see EV-9), then the report with the weather now, a forecast of 7 days, a climate diagram, a wind rose, the soil and the hazards; the *Network use* section lists the five addresses (and the coordinates in them are rounded). **This is the first time the readers meet the real services**: if any part says "could not be understood" (E1052) or "did not answer" (E1054), send back the text of that message and the part of the report. *Send back:* the report (HTML) and the command-line text.
+**Send back:** a screenshot at the smallest size.
 
-**EV-4. Numbers that you can check.** In the report compare with something you know about the place: the time zone and its offset, sunrise and sunset today (a weather site), the elevation (within about 30 m for flat ground), the climate zone (for example Cfa for Austin, Cfb for Nairobi), the monthly temperatures and rain (within a few degrees and about 20 percent of a local table; the values are for a 9 to 25 km grid cell). *Send back:* the differences that look wrong.
+### EV-2. Nothing goes online by default
 
-**EV-5. Saved copies and offline.** Make the same report again: the command-line text says 0 requests went over the network and *Data sources* says "saved copy of ..." (the weather is asked again after one hour). Now tick *Work offline* and make it again: the numbers are the same and nothing is sent. Run `TerrainEnvCache`, *Show what is saved*: it lists the number of files, the size and the folder. *Send back:* the command-line text.
+**Do and expect:** In a new profile (or after `TerrainSet Env.OnlineConsent=false`) go to page 2. The box *Allow Terrain Builder to use the internet for site data* is **not** ticked and *Work offline* is not ticked. The text under *What going online means* lists the services (Open-Meteo, ISRIC SoilGrids, USGS), what each receives and its licence. Page 3 shows the line "Online use is not allowed: only saved copies and calculation are used." Press *Make the report* without ticking anything. Expected: a report opens in the browser; the parts that need the internet say "This part could not be loaded" with message E1050; the time zone, the sunrise and sunset and the day lengths are there. While it runs, watch the network (a network monitor: Windows Resource Monitor, macOS Activity Monitor > Network; or simply disconnect the network): nothing is sent.
 
-**EV-6. Offline with nothing saved.** Run `TerrainEnvCache`, *Delete the saved copies* (answer Yes), then make a report with *Work offline* ticked. Expected: message E1051 "Offline mode is on and no saved copy exists" for each part, the report still has the time zone and the sun, and the climate says "a rough guess from the latitude only". Nothing is sent. *Send back:* the command-line text.
+**Send back:** the command-line text and the report page.
 
-**EV-7. Places everywhere.** Make the report for: Valparaiso (-33.04, -71.62; southern hemisphere: the season now must be summer in December and the warmest months January and February), Kyoto, Bern, a place in Tromso (69.65, 18.96: in December the report says polar night and a day length of 0 h; in June 24 h), and a place near the antimeridian (-17.7, 178.0 and -17.7, -179.9: both give the zone Pacific/Fiji). Also set *Where the place comes from* to *A place name* and type `Utrecht`, then `Nairobi`: known places work without the internet; a small town that is not in the built-in list needs the permission and says so before it goes online. *Send back:* a line per place with what looked wrong.
+### EV-3. The first online report
 
-**EV-8. The Earth anchor point.** In *Document Properties > Units > Earth anchor point* set a latitude, longitude and elevation (metres). Run `TerrainReport` with *From the Rhino file*: the place and the elevation are those of the anchor, the elevation service is not asked (the *Network use* section lists four addresses, none for the elevation), and the weather addresses contain `&elevation=`. With no anchor and no Terrain Builder model the window says the place is not known and asks for coordinates. *Send back:* the command-line text.
+**Do and expect:** Tick the permission, keep rounding at 2 decimals, set the place to coordinates you know (Austin: 30.27, -97.74; or Nairobi: -1.29, 36.82) and press *Make the report*. Expected: a progress text on the command line (Esc must stop it, see EV-9), then the report with the weather now, a forecast of 7 days, a climate diagram, a wind rose, the soil and the hazards; the *Network use* section lists the five addresses (and the coordinates in them are rounded).
 
-**EV-9. Esc.** Start a report with the permission on and press Esc while the command line shows the loading text: the command stops within a second or two, says the report was cancelled, writes nothing and leaves Rhino responsive. *Send back:* yes/no and how long it took to stop.
+**Send back:** the text of any message that says "could not be understood" (E1052) or "did not answer" (E1054), and the report page. This is the first time the readers meet the real services.
 
-**EV-10. Back and Exit.** On page 3 press *Back* twice: the settings you typed are still there. Change a setting and press *Exit*: a question asks whether to leave; answer No, then Yes: nothing is written. *Send back:* yes/no.
+### EV-4. Numbers that you can check
 
-**EV-11. Units.** Make the report in metres and then in feet and in millimetres (the file units): the note added to the model (`Add a text note to the model`) is always about 4 m high on the layer `Terrain::Site`; measure it. Set *Units in the report* to Imperial: degrees Fahrenheit, inches, miles per hour and feet appear in the report, and the JSON data stays in metric units. *Send back:* the measured height and a screenshot of the Imperial report.
+**Do and expect:** In the report compare with something you know about the place: the time zone and its offset, sunrise and sunset today (a weather site), the elevation (within about 30 m for flat ground), the climate zone (for example Cfa for Austin, Cfb for Nairobi), the monthly temperatures and rain (within a few degrees and about 20 percent of a local table; the values are for a 9 to 25 km grid cell).
 
-**EV-12. Summary in the file, Undo.** With *Keep a summary of the site in the Rhino file* on, run `TerrainReport`, then `_What` or Document Properties > Document User Text: the keys `Terra.Env.Summary` and `Terra.Site.TimeZone` exist. Run `TerrainSun`: the time zone it uses is the one of the report. `Undo` removes the keys (and the note, if any). *Send back:* yes/no.
+**Send back:** the differences that look wrong.
 
-**EV-13. The verification report of the build.** Build a terrain (`TerrainTutorial` is enough), then run `TerrainReport` and press *Open the verification report of the last terrain build instead*: the verification report opens as it did before. In a script (`-TerrainReport`) the option list offers *Report* and *BuildReport*. *Send back:* yes/no.
+### EV-5. Saved copies and offline
 
-**EV-14. French.** Start Rhino in French. The window, its buttons (*Retour*, *Quitter*, *Établir le rapport*), the consent text, the command-line prompts and the report (make it with the French interface) are all in French, with the decimal comma; the option names typed on the command line still work in English. *Send back:* a screenshot of the French window and the first lines of the French report.
+**Do and expect:** Make the same report again: the command-line text says 0 requests went over the network and *Data sources* says "saved copy of ..." (the weather is asked again after one hour). Now tick *Work offline* and make it again: the numbers are the same and nothing is sent. Run `TerrainEnvCache`, *Show what is saved*: it lists the number of files, the size and the folder.
 
-**EV-15. Scripted use.** In a script (`-TerrainReport` through `RunScript` or Python `rs.Command`) the window does not appear: you get the action list and then a menu of the settings; Enter makes the report with the saved settings. The report is not opened in the browser. *Send back:* yes/no.
+**Send back:** the command-line text.
 
-**EV-16. Settings search.** Open the settings list or *More settings* on page 3 and search `consent`, `soil`, `météo`, `earthquake`: the `Env.*` settings are found, each with an English and a French tip; `TerrainSet Env.PrivacyDecimals=9` is refused with the range 0 to 4. A settings preset you save (`TerrainStylePreset` or the preset list) does not contain `Env.OnlineConsent` or the place. *Send back:* yes/no.
+### EV-6. Offline with nothing saved
 
-**EV-17. The command line.** In a terminal: `terra env --lat 52.09 --lon 5.12` prints a text report with E1050 messages and exit code 3 (nothing is allowed); `terra env --lat 52.09 --lon 5.12 --online --out report` writes the files; `terra env providers` lists the services and the consent text; `terra env cache --clear` empties the saved copies. *Send back:* the output and the exit codes.
+**Do and expect:** Run `TerrainEnvCache`, *Delete the saved copies* (answer Yes), then make a report with *Work offline* ticked. Expected: message E1051 "Offline mode is on and no saved copy exists" for each part, the report still has the time zone and the sun, and the climate says "a rough guess from the latitude only". Nothing is sent.
 
-**EV-18. The charts.** Open the HTML report in a dark-mode browser and print it: the climate diagram and the wind rose are readable in both, the page fits a phone width, nothing is loaded from the internet (open the browser's network panel). *Send back:* a screenshot of the dark-mode page.
-## M6 Render (`TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView`)
+**Send back:** the command-line text.
+
+### EV-7. Places everywhere
+
+**Do and expect:** Make the report for: Valparaiso (-33.04, -71.62; southern hemisphere: the season now must be summer in December and the warmest months January and February), Kyoto, Bern, a place in Tromso (69.65, 18.96: in December the report says polar night and a day length of 0 h; in June 24 h), and a place near the antimeridian (-17.7, 178.0 and -17.7, -179.9: both give the zone Pacific/Fiji). Also set *Where the place comes from* to *A place name* and type `Utrecht`, then `Nairobi`: known places work without the internet; a small town that is not in the built-in list needs the permission and says so before it goes online.
+
+**Send back:** a line per place with what looked wrong.
+
+### EV-8. The Earth anchor point
+
+**Do and expect:** In *Document Properties > Units > Earth anchor point* set a latitude, longitude and elevation (metres). Run `TerrainReport` with *From the Rhino file*: the place and the elevation are those of the anchor, the elevation service is not asked (the *Network use* section lists four addresses, none for the elevation), and the weather addresses contain `&elevation=`. With no anchor and no Terrain Builder model the window says the place is not known and asks for coordinates.
+
+**Send back:** the command-line text.
+
+### EV-9. Esc
+
+**Do and expect:** Start a report with the permission on and press Esc while the command line shows the loading text: the command stops within a second or two, says the report was cancelled, writes nothing and leaves Rhino responsive.
+
+**Send back:** yes/no and how long it took to stop.
+
+### EV-10. Back and Exit
+
+**Do and expect:** On page 3 press *Back* twice: the settings you typed are still there. Change a setting and press *Exit*: a question asks whether to leave; answer No, then Yes: nothing is written.
+
+**Send back:** yes/no.
+
+### EV-11. Units
+
+**Do and expect:** Make the report in metres and then in feet and in millimetres (the file units): the note added to the model (`Add a text note to the model`) is always about 4 m high on the layer `Terrain::Site`; measure it. Set *Units in the report* to Imperial: degrees Fahrenheit, inches, miles per hour and feet appear in the report, and the JSON data stays in metric units.
+
+**Send back:** the measured height and a screenshot of the Imperial report.
+
+### EV-12. Summary in the file, Undo
+
+**Do and expect:** With *Keep a summary of the site in the Rhino file* on, run `TerrainReport`, then `_What` or Document Properties > Document User Text: the keys `Terra.Env.Summary` and `Terra.Site.TimeZone` exist. Run `TerrainSun`: the time zone it uses is the one of the report. `Undo` removes the keys (and the note, if any).
+
+**Send back:** yes/no.
+
+### EV-13. The verification report of the build
+
+**Do and expect:** Build a terrain (`TerrainTutorial` is enough), then run `TerrainReport` and press *Open the verification report of the last terrain build instead*: the verification report opens as it did before. In a script (`-TerrainReport`) the option list offers *Report* and *BuildReport*.
+
+**Send back:** yes/no.
+
+### EV-14. French
+
+**Do and expect:** Start Rhino in French. The window, its buttons (*Retour*, *Quitter*, *Établir le rapport*), the consent text, the command-line prompts and the report (make it with the French interface) are all in French, with the decimal comma; the option names typed on the command line still work in English.
+
+**Send back:** a screenshot of the French window and the first lines of the French report.
+
+### EV-15. Scripted use
+
+**Do and expect:** In a script (`-TerrainReport` through `RunScript` or Python `rs.Command`) the window does not appear: you get the action list and then a menu of the settings; Enter makes the report with the saved settings. The report is not opened in the browser.
+
+**Send back:** yes/no.
+
+### EV-16. Settings search
+
+**Do and expect:** Open the settings list or *More settings* on page 3 and search `consent`, `soil`, `météo`, `earthquake`: the `Env.*` settings are found, each with an English and a French tip; `TerrainSet Env.PrivacyDecimals=9` is refused with the range 0 to 4. A settings preset you save (`TerrainStylePreset` or the preset list) does not contain `Env.OnlineConsent` or the place.
+
+**Send back:** yes/no.
+
+### EV-17. The command line
+
+**Do and expect:** In a terminal: `terra env --lat 52.09 --lon 5.12` prints a text report with E1050 messages and exit code 3 (nothing is allowed); `terra env --lat 52.09 --lon 5.12 --online --out report` writes the files; `terra env providers` lists the services and the consent text; `terra env cache --clear` empties the saved copies.
+
+**Send back:** the output and the exit codes.
+
+### EV-18. The charts
+
+**Do and expect:** Open the HTML report in a dark-mode browser and print it: the climate diagram and the wind rose are readable in both, the page fits a phone width, nothing is loaded from the internet (open the browser's network panel).
+
+**Send back:** a screenshot of the dark-mode page.
+
+
+## Pictures and scenes: `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` (RN)
+
+About 60 minutes.
 
 The Rhino layer of this module has never run: it was compiled against RhinoCommon 8.0.23304.9001 and everything it decides is tested without Rhino. Use an empty file in metres unless a step says otherwise. For a model, run `TerrainTutorial` (or build any terrain with `Terrain`), and draw a box 12 m x 9 m x 8 m on it with `Box` (corners (0,0,0) and (12,9,8) if the terrain is flat). Pictures go to the folder `TerrainBuilder-render` next to the saved file.
 
-1. **The window opens and fits.** Type `TerrainRenderImage`. A window titled *Render* shows "Step 1 of 3: Place and time" with the buttons Back (grey), Next and Exit. Set the Windows display to 1366 x 768 at 150 % text scale and run it again: the whole window is on the screen, the content scrolls, Back and Exit stay reachable on every step. *Exit* closes with nothing changed. *Send back:* a screenshot of each step at that scale.
-2. **Place and time are the sun's.** `EarthAnchorPoint` > Set, latitude 46.95 N, longitude 7.45 E (Bern). Run `TerrainRenderImage`: the place says *Automatic*, the zone list shows *Choose for me*, and the line under the controls reads like the one of `TerrainSun` (sun height, direction, sunrise, sunset). Pick *Manual*, latitude -33.05, longitude -71.60 (Valparaiso), date 2026-12-21, press *Solar noon*: the sun must be in the north, about 80 degrees high. *Send back:* the two readout lines.
-3. **A first picture.** Step 2: *A picture of the model*, Next. Step 3: Quality *Draft*, width 960, view *Aerial*. The window shows "Estimated time: about N seconds. The scene has about M triangles." Press *Make the picture*. The command line shows the estimate, then progress in percent, then "Saved ...png". The PNG opens in your image program: terrain, the box, a sky behind, shadows. *Send back:* the picture, the estimate and the real time it took (stop-watch).
-4. **The shadow is where the sun is.** For Bern, 2026-06-21, 15:00, view *Top*: the shadow of the box falls towards the north-east side (away from the south-west sun). Now `EarthAnchorPoint` and set the north direction to 90 degrees; render again: the shadow turns with it by 90 degrees. Also switch to Valparaiso at 2026-06-21 15:00: the shadow is long and falls to the south. *Send back:* the three pictures and which way each shadow points.
-5. **Esc cancels.** Start a *Best* picture of 3840 pixels, press Esc after a few seconds. The command line says the render was cancelled, no file is written, Rhino stays responsive during the work (you can orbit a view while the percentage runs), nothing in the document changed (`Undo` list unchanged). *Send back:* what happened.
-6. **Materials.** Select the box, `TerrainMaterial`, *Red brick*. Render at *Good*: courses of brick, level, about 21 cm long (compare with a 21.5 cm line you draw next to the wall); the roof of a second box with *Roof clay tiles* shows tiles; a pane (`PlanarSrf` on a rectangle) with the Rhino *Glass* material is clear and reflects the sky. *Send back:* the picture.
-7. **Trees follow the date.** `TerrainTree`: an oak (*Quercus robur*) 12 m high, planted at (30,0,0). Render 2026-01-15 at latitude 47: the tree is bare; 2026-07-15: full green; 2026-10-25: autumn colours; then set the place to latitude -33 (Valparaiso) and 2026-01-15: full green (southern summer). The tree in the Rhino view does not change. *Send back:* the four pictures.
-8. **People.** `TerrainFigure`, an adult of 35 years next to the box door, and `TerrainCrowd` in a closed curve. They appear in the picture with skin, hair and clothes, standing on the ground, at the height typed (compare with the 1.75 m height of the figure in the Rhino view). *Send back:* the picture.
-9. **Snow.** Place Oslo (59.91 N, 10.75 E), 2026-01-15 noon: the ground, the roofs and the trees are white, the walls are not, people are not. The command line says that snow covers some percent of the ground. Nairobi (-1.29, 36.82) on the same date: no snow. Switch *Show snow* off in Oslo: no snow. *Send back:* the three pictures.
-10. **Night and twilight.** Oslo 2026-12-21 at 12:00 gives a very low sun and a warning (W1087 appears only when the sun is below the horizon: try 02:00 for the warning). At 02:00 the picture is dark but not black. Sunset time (use the *Sun* readout) minus 20 minutes gives a warm light. *Send back:* the pictures.
-11. **Views.** *The active Rhino view* with a Perspective view looks like that view; with a Parallel (Top) view it is a flat orthographic picture; *Street level* stands at the edge at 1.7 m; *Panorama* gives a 360 degree picture (twice as wide as high). A narrow lens (`Camera` > lens length 100 mm in the view) gives a narrow view. *Send back:* four pictures.
-12. **Units and shift.** Repeat step 3 in a file set to millimetres (`Units`), then feet, with the model scaled to the same real size: the picture is the same and the sizes (a 1.75 m person next to the box) are right. In a file whose terrain lies at Lambert-93 coordinates (x about 650000, y about 6860000) the picture has no jitter or wobble on edges. *Send back:* the pictures and the units used.
-13. **Selected objects only.** Select only the box and render: only the box (and the ground to the horizon) appear. Hide the terrain layer: the picture follows what is visible. *Send back:* the pictures.
-14. **Other objects and blocks.** A red `Sphere` with a Rhino material of 50 % transparency, a polysurface, an extrusion, a SubD box and a block instance of the box (`Block`, then `Insert` twice with a rotation) all appear, in the colours of their materials, with the block copies rotated correctly. *Send back:* the picture.
-15. **A turntable.** `TerrainRenderAnimation`, *Turntable*, 12 pictures, *Draft*. The folder gets `frame_0001.png` to `frame_0012.png`, `frames.csv` and `animation.png`: open `animation.png` in a web browser: it plays one full turn. Run it again: the folder name gets -2, nothing is overwritten. *Send back:* whether it plays and turns once.
-16. **A year of seasons.** *A year*, 12 pictures, trees from step 7 present, place Kyoto (35.01 N, 135.77 E), start 2026-01-01: bare, then budding, green in summer, colours in October-November, bare again, snow in January and February only if the model is high enough (Kyoto city rarely has snow: that is correct). Then Valparaiso: the same sequence six months shifted. *Send back:* `animation.png` or six frames.
-17. **A day.** *A day*, 12 pictures at Bern 2026-06-21: the first picture is twilight, the sun rises in the east (right side of a south-looking view) and sets in the west; the shadows rotate and shorten, then lengthen. `frames.csv` lists the sun height of each picture. Esc after 5 pictures: the five pictures and `animation.png` of five frames remain. *Send back:* the strip of pictures.
-18. **A 3D file.** `TerrainExportScene`, *GLB*, then *glTF*, *USDZ*, *USDA*. Open the GLB in Windows 3D Viewer or https://gltf-viewer.donmccurdy.com (any viewer): terrain, the brick box with bricks, trees, people, the sun's light and shadow direction as in the picture. Open the USDZ on an iPhone or Mac (Quick Look): it opens, materials are there. Open the glTF in Blender (*File > Import > glTF*): the objects have the right size (the box is 12 m by 9 m) and the Sun lamp points as the sun does. *Send back:* a screenshot of each viewer and any error message.
-19. **Simplify far objects.** Plant 200 trees (`TerrainTree` scatter) and export with *Simplify far objects in the file* on and off: the file with it on is clearly smaller and the picture from the same view is nearly the same. *Send back:* both file sizes.
-20. **The animation in the file.** Export a GLB with *Put the animation in the file* and the turntable: the viewer (for example the Blender timeline or the glTF viewer's animation menu) plays a camera orbit; with *A day* the sun rotates. *Send back:* what plays.
-21. **The real-time look.** `TerrainLook` for Bern 2026-06-21 08:00: the Rhino sun moves (Sun panel shows the date, time, place and manual control on), the background becomes a sky of that moment, the active view switches to *Rendered*, the box casts a shadow. Choose *Raytraced*: the view switches to Raytraced. `TerrainSun` > *Put the Rhino sun back* restores the sun. Try `Undo` after `TerrainLook` and tell me whether the background and the sky lighting come back to what they were (they may not: the sky is an environment you can change in the Environments panel). If the sun looks to come from the wrong compass direction in the Rendered view, send back the direction you see (that is the `SkyAzimuthOffsetDeg` number of the sky tool). *Send back:* the screenshots.
-22. **Levels of detail.** `TerrainLodView` in a view of a large scene: boxes appear around the objects, green near, yellow, orange, red far; the command line says how many objects are at each level and how many triangles the picture would use. Press Enter: the boxes vanish and nothing in the document changed. *Send back:* a screenshot and the line.
-23. **A big model.** Open a file with 500 000 or more faces, run `TerrainRenderImage` at *Draft*: a message says the scene was simplified (W1085) or warns about memory (W1098), the run finishes, Rhino stays responsive, memory stays reasonable. A scene of more than 60 million triangles is refused with E1099 and no crash. *Send back:* the messages, the time and the memory in Task Manager.
-24. **French.** Rhino menu *Tools > Options > Appearance > Language*: Français, restart Rhino. Run `TerrainRenderImage`: every label, hint, button, estimate, message and the command-line text are in French ("Étape 1 sur 3 : Lieu et moment", "Retour/Suivant/Quitter", "Durée estimée"). *Send back:* any English text you find.
-25. **Settings and scripts.** `TerrainSettings`, search *neige*, *snow*, *glb*, *flou*: the `Render.…` settings are listed with a tip each and the group *Render and export* / *Rendu et export*; `TerrainSet Render.Quality Best` changes the preselected quality of the next window. Scripted: `-_TerrainRenderImage Action Image Quality Draft Enter` shows the option menu (press Enter) and renders without a window. *Send back:* what you see.
+### RN-1. The window opens and fits
 
-## The 1.0.0 commands that had no step of their own, and the sun series: `TerrainAuditSheet`, `TerrainBenchmark`, `TerrainBreakLines`, `TerrainContours`, `TerrainDeviation`, `TerrainEstimate`, `TerrainKnownAnswer`, `TerrainRampCheck`, `TerrainRebuildCompare`, `TerrainRecent`, `TerrainRecolor`, `TerrainReleaseNotes`, `TerrainSunSeries`, `TerrainZones`
+**Do and expect:** Type `TerrainRenderImage`. A window titled *Render* shows "Step 1 of 3: Place and time" with the buttons Back (grey), Next and Exit. Do the small-screen test (see *Before you start* at the top of this file) and run it again: the whole window is on the screen, the content scrolls, Back and Exit stay reachable on every step. *Exit* closes with nothing changed.
 
-These commands come from the recovered 1.0.0 code (and `TerrainSunSeries` from the sun module). Their decisions are covered by headless tests; what only Rhino shows is the prompt, the line it prints and the object it adds. Build one terrain first (`Terrain`, pick `Utrecht, Netherlands` or any place you have data for, build) and keep it in the file. Send back, for each step, "ok" or the exact line of the command history.
+**Send back:** a screenshot of each step at that scale.
 
-1. **`TerrainAuditSheet`.** Run it. The command line says *Audit sheet written:* followed by one or two file names (an HTML sheet and a PDF). Open the HTML file: it lists the audit items with their status. Send back the line and whether the PDF exists.
-2. **`TerrainBenchmark`.** Run it. The line *Measuring this machine (a few seconds; Escape stops)...* appears, then a line starting *Benchmark (n s): exact grid ... nodes/s*. Run it again and press Esc during the measure: you must read *Benchmark cancelled; the previous speed is kept.* Send back the numbers line.
-3. **`TerrainBreakLines`.** Draw a polyline over the terrain and run the command. The prompt says *Break lines: 0 stored* with the options Add, Clear and FromFile. Choose Add, pick the polyline: *1 break line(s) stored.* Run it again, choose Clear: the count goes back to 0.
-4. **`TerrainContours`.** Run it, accept the interval 1 (or type 5). The line says how many contours were added and whether they were taken from the TIN or the exact grid. Curves appear on the terrain. Undo removes them in one step. Send back the line.
-5. **`TerrainDeviation`.** Build the terrain in *adaptive TIN* mode (Terrain, Surface page, mode adaptive, error 0.5 m), select the terrain mesh and run the command. Type the colour scale (for example 0.5). A heat map from blue (0) to red (the scale) covers the mesh and the prompt says *Press Enter to close*; Enter removes it. Send back a screenshot.
-6. **`TerrainEstimate`.** Run it after `Terrain` has chosen sources and an area: the line *Estimate:* gives faces, memory and time. In an empty file it says *Choose sources and an area first (Terrain or TerrainBuild).*
-7. **`TerrainKnownAnswer`.** Run it: a line per analytic surface (plane, sphere, saddle ...) with its result, then *KNOWN ANSWERS: ALL PASS*. If the last line says *SEE THE LINES ABOVE*, send back all the lines.
-8. **`TerrainRampCheck`.** Run it with the terrain selected or in the file: it prints the accessibility report of the colour ramp (how it reads under colour-vision deficiencies and in grayscale) and opens the picture `terrain-ramp-check.svg` of the temporary folder in the browser; the command ends with a failure result when the ramp does not pass. Send back the text and say whether the picture opened.
-9. **`TerrainRebuildCompare`.** Run it on the built terrain: the job stored in the file is rebuilt and the geometry hash is compared with the first build. The report must say the two are identical; if not, send it back.
-10. **`TerrainRecent`.** Run it: after a build it lists the recent sources and favourites; choose one and read *Loaded into the defaults. Run Terrain or TerrainBuild.* In a fresh installation it says *No recent sources yet.*
-11. **`TerrainRecolor`.** Select the terrain mesh and run it. Change Ramp (or Bands = 5) and press Enter: *Recoloured without rebuilding geometry.* The colours change, the mesh does not (check with `Properties` that the face count is unchanged).
-12. **`TerrainReleaseNotes`.** Run it: the history shows *Release notes - Terrain Builder 1.0.0* (or the current number) and the list of changes, in English or in French according to the language of Rhino.
-13. **`TerrainSunSeries`.** In a file with a box (see the sun section above) and a place set, run `TerrainSunSeries`, choose three times of one day and a folder. The line *Making 3 pictures in <folder>* appears, then *3 of 3 pictures saved in <folder>*; the folder holds three images. Press Esc in the middle of a longer series: *Stopped: n of m pictures saved ...*.
-14. **`TerrainZones`.** Draw a closed curve over part of the terrain and run the command (it sets the mode to AdaptiveTin if needed). Choose Add, pick the curve, type a finer error such as 0.1: *1 detail zone(s) stored.* After the next `TerrainBuild` the mesh is denser inside the curve. Send back a screenshot.
+### RN-2. Place and time are the sun's
+
+**Do and expect:** `EarthAnchorPoint` > Set, latitude 46.95 N, longitude 7.45 E (Bern). Run `TerrainRenderImage`: the place says *Automatic*, the zone list shows *Choose for me*, and the line under the controls reads like the one of `TerrainSun` (sun height, direction, sunrise, sunset). Pick *Manual*, latitude -33.05, longitude -71.60 (Valparaiso), date 2026-12-21, press *Solar noon*: the sun must be in the north, about 80 degrees high.
+
+**Send back:** the two readout lines.
+
+### RN-3. A first picture
+
+**Do and expect:** Step 2: *A realistic picture of the model*, Next. Step 3: Quality *Draft*, width 960, view *Aerial*. The window shows "Estimated time: about N seconds. The scene has about M triangles." Press *Make the picture*. The command line shows the estimate, then progress in percent, then "Saved ...png". The PNG opens in your image program: terrain, the box, a sky behind, shadows.
+
+**Send back:** the picture, the estimate and the real time it took (stop-watch).
+
+### RN-4. The shadow is where the sun is
+
+**Do and expect:** For Bern, 2026-06-21, 15:00, view *Top*: the shadow of the box falls towards the north-east side (away from the south-west sun). Now `EarthAnchorPoint` and set the north direction to 90 degrees; render again: the shadow turns with it by 90 degrees. Also switch to Valparaiso at 2026-06-21 15:00: the sun is in the north-north-west (about 25 degrees high) and the shadow is long and falls to the south-south-east.
+
+**Send back:** the three pictures and which way each shadow points.
+
+### RN-5. Esc cancels
+
+**Do and expect:** Start a *Best* picture of 3840 pixels, press Esc after a few seconds. The command line says the render was cancelled, no file is written, Rhino stays responsive during the work (you can orbit a view while the percentage runs), nothing in the document changed (`Undo` list unchanged).
+
+**Send back:** what happened.
+
+### RN-6. Materials
+
+**Do and expect:** Select the box, `TerrainMaterial`, *Red brick*. Render at *Good*: courses of brick, level, about 21 cm long (compare with a 21.5 cm line you draw next to the wall); the roof of a second box with *Clay roof tiles* shows tiles; a pane (`PlanarSrf` on a rectangle) with the Rhino *Glass* material is clear and reflects the sky.
+
+**Send back:** the picture.
+
+### RN-7. Trees follow the date
+
+**Do and expect:** `TerrainTree`: an oak (*Quercus robur*) 12 m high, planted at (30,0,0). Render 2026-01-15 at latitude 47: the tree is bare; 2026-07-15: full green; 2026-10-25: autumn colours; then set the place to latitude -33 (Valparaiso) and 2026-01-15: full green (southern summer). The tree in the Rhino view does not change.
+
+**Send back:** the four pictures.
+
+### RN-8. People
+
+**Do and expect:** `TerrainFigure`, an adult of 35 years next to the box door, and `TerrainCrowd` in a closed curve. They appear in the picture with skin, hair and clothes, standing on the ground, at the height typed (compare with the 1.75 m height of the figure in the Rhino view).
+
+**Send back:** the picture.
+
+### RN-9. Snow
+
+**Do and expect:** Place Oslo (59.91 N, 10.75 E), 2026-01-15 noon: the ground, the roofs and the trees are white, the walls are not, people are not. The command line says that snow covers some percent of the ground. Nairobi (-1.29, 36.82) on the same date: no snow. Switch *Show snow* off in Oslo: no snow.
+
+**Send back:** the three pictures.
+
+### RN-10. Night and twilight
+
+**Do and expect:** Oslo 2026-12-21 at 12:00 gives a very low sun and a warning (W1087 appears only when the sun is below the horizon: try 02:00 for the warning). At 02:00 the picture is dark but not black. Sunset time (use the *Sun* readout) minus 20 minutes gives a warm light.
+
+**Send back:** the pictures.
+
+### RN-11. Views
+
+**Do and expect:** *The active Rhino view* with a Perspective view looks like that view; with a Parallel (Top) view it is a flat orthographic picture; *Street level* stands at the edge at 1.7 m; *Panorama* gives a 360 degree picture (twice as wide as high). A narrow lens (`Camera` > lens length 100 mm in the view) gives a narrow view.
+
+**Send back:** four pictures.
+
+### RN-12. Units and shift
+
+**Do and expect:** Repeat RN-3 in a file set to millimetres (`Units`), then feet, with the model scaled to the same real size: the picture is the same and the sizes (a 1.75 m person next to the box) are right. In a file whose terrain lies at large map coordinates (x about 650000, y about 6860000, as in a national grid) the picture has no jitter or wobble on edges.
+
+**Send back:** the pictures and the units used.
+
+### RN-13. Selected objects only
+
+**Do and expect:** Select only the box and render: only the box (and the ground to the horizon) appear. Hide the terrain layer: the picture follows what is visible.
+
+**Send back:** the pictures.
+
+### RN-14. Other objects and blocks
+
+**Do and expect:** A red `Sphere` with a Rhino material of 50 % transparency, a polysurface, an extrusion, a SubD box and a block instance of the box (`Block`, then `Insert` twice with a rotation) all appear, in the colours of their materials, with the block copies rotated correctly.
+
+**Send back:** the picture.
+
+### RN-15. A turntable
+
+**Do and expect:** `TerrainRenderAnimation`, *Turntable*, 12 pictures, *Draft*. The folder gets `frame_0001.png` to `frame_0012.png`, `frames.csv` and `animation.png`: open `animation.png` in a web browser: it plays one full turn. Run it again: the folder name gets -2, nothing is overwritten.
+
+**Send back:** whether it plays and turns once.
+
+### RN-16. A year of seasons
+
+**Do and expect:** *A year*, 12 pictures, trees from RN-7 present, place Kyoto (35.01 N, 135.77 E), start 2026-01-01: bare, then budding, green in summer, colours in October-November, bare again, snow in January and February only if the model is high enough (Kyoto city rarely has snow: that is correct). Then Valparaiso: the same sequence six months shifted.
+
+**Send back:** `animation.png` or six frames.
+
+### RN-17. A day
+
+**Do and expect:** *A day*, 12 pictures at Bern 2026-06-21: the first picture is twilight, the sun rises in the east (right side of a south-looking view) and sets in the west; the shadows rotate and shorten, then lengthen. `frames.csv` lists the sun height of each picture. Esc after 5 pictures: the five pictures and `animation.png` of five frames remain.
+
+**Send back:** the strip of pictures.
+
+### RN-18. A 3D file
+
+**Do and expect:** `TerrainExportScene`, *GLB*, then *glTF*, *USDZ*, *USDA*. Open the GLB in any glTF viewer (for example https://gltf-viewer.donmccurdy.com, or Blender): terrain, the brick box with bricks, trees, people, the sun's light and shadow direction as in the picture. Open the USDZ on an iPhone or Mac (Quick Look): it opens, materials are there. Open the glTF in Blender (*File > Import > glTF*): the objects have the right size (the box is 12 m by 9 m) and the Sun lamp points as the sun does.
+
+**Send back:** a screenshot of each viewer and any error message.
+
+### RN-19. Simplify far objects
+
+**Do and expect:** Plant 200 trees (`TerrainTree` scatter) and export with *Simplify far objects in the file* on and off: the file with it on is clearly smaller and the picture from the same view is nearly the same.
+
+**Send back:** both file sizes.
+
+### RN-20. The animation in the file
+
+**Do and expect:** Export a GLB with *Put the animation in the file* and the turntable: the viewer (for example the Blender timeline or the glTF viewer's animation menu) plays a camera orbit; with *A day* the sun rotates.
+
+**Send back:** what plays.
+
+### RN-21. The real-time look
+
+**Do and expect:** `TerrainLook` for Bern 2026-06-21 08:00: the Rhino sun moves (Sun panel shows the date, time, place and manual control on), the background becomes a sky of that moment, the active view switches to *Rendered*, the box casts a shadow. Choose *Raytraced*: the view switches to Raytraced. `TerrainSun` > *Put the Rhino sun back* restores the sun.
+
+**Send back:** whether `Undo` after `TerrainLook` brings the background and the sky lighting back to what they were (they may not: the sky is an environment you can change in the Environment settings).
+
+### RN-22. Levels of detail
+
+**Do and expect:** `TerrainLodView` in a view of a large scene: boxes appear around the objects, green near, yellow, orange, red far; the command line says how many objects are at each level and how many triangles the picture would use. Press Enter: the boxes vanish and nothing in the document changed.
+
+**Send back:** a screenshot and the line.
+
+### RN-23. A big model
+
+**Do and expect:** Open a file with 500 000 or more faces, run `TerrainRenderImage` at *Draft*: a message says the scene was simplified (W1085) or warns about memory (W1098), the run finishes, Rhino stays responsive, memory stays reasonable. A scene of more than 60 million triangles is refused with E1099 and no crash.
+
+**Send back:** the messages, the time and the memory in the Windows Task Manager or the macOS Activity Monitor.
+
+### RN-24. French
+
+**Do and expect:** Rhino menu *Tools > Options > Appearance > Language*: Français, restart Rhino. Run `TerrainRenderImage`: every label, hint, button, estimate, message and the command-line text are in French ("Étape 1 sur 3 : Lieu et moment", "Retour/Suivant/Quitter", "Durée estimée").
+
+**Send back:** any English text you find.
+
+### RN-25. Settings and scripts
+
+**Do and expect:** `TerrainSettings`, search *neige*, *snow*, *glb*, *flou*: the `Render.…` settings are listed with a tip each and the group *Render and export* / *Rendu et export*; `TerrainSet Render.Quality Best` changes the preselected quality of the next window. Scripted: `-_TerrainRenderImage Action Image Quality Draft Enter` shows the option menu (press Enter) and renders without a window.
+
+**Send back:** what you see.
+

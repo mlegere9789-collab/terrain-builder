@@ -1,4 +1,3 @@
-using Terra.UI;
 using Rhino;
 using Rhino.Commands;
 using Terra.RhinoBuild;
@@ -14,11 +13,11 @@ public sealed class TerrainLock : TerraCommand
 		Ui.CurrentJob(doc, out string jobId);
 		if (jobId == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainannotate.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		int value = ResultGrouping.GroupAndLock(doc, jobId, group: true, lockThem: true);
-		RhinoApp.WriteLine(Loc.F("cmd.terrainlock.01", value));
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainLock.1", value));
 		doc.Views.Redraw();
 		return (Result)0;
 	}

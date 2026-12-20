@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Linq;
 using Rhino;
@@ -54,7 +53,7 @@ public sealed class TerrainRedetail : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null || jobId == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainContours.2"));
 			return (Result)3;
 		}
 		ModelTransform modelTransform = Quick.StoredTransform(doc, jobId);
@@ -69,12 +68,12 @@ public sealed class TerrainRedetail : TerraCommand
 			GeometryFilter = (ObjectType)2097164,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val2).SetCommandPrompt(Loc.F("cmd.terrainredetail.01", job2.Tin.Redetails.Count));
+		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainRedetail.1", job2.Tin.Redetails.Count));
 		((GetBaseClass)val2).AcceptNothing(true);
-		int num = ((GetBaseClass)val2).AddOption(Ui.Opt("List"));
-		int num2 = ((GetBaseClass)val2).AddOption(Ui.Opt("Remove"));
-		int num3 = ((GetBaseClass)val2).AddOption(Ui.Opt("Clear"));
-		((GetBaseClass)val2).AddOptionToggle(Ui.Opt("EditedObjects"), ref val);
+		int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("List"));
+		int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Remove"));
+		int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Clear"));
+		((GetBaseClass)val2).AddOptionToggle(CmdOpt.Pair("EditedObjects"), ref val);
 		while (true)
 		{
 			GetResult val3 = val2.Get();
@@ -85,7 +84,7 @@ public sealed class TerrainRedetail : TerraCommand
 				{
 					if (job2.Tin.Redetails.Count == 0)
 					{
-						RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.02"));
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainRedetail.5"));
 					}
 					foreach (RedetailRegion redetail in job2.Tin.Redetails)
 					{
@@ -95,21 +94,20 @@ public sealed class TerrainRedetail : TerraCommand
 				else if (index == num2)
 				{
 					GetString gs = new GetString();
-					gs.AcceptNothing(true);
-					((GetBaseClass)gs).SetCommandPrompt(Loc.T("cmd.terrainredetail.03"));
+					((GetBaseClass)gs).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRedetail.2"));
 					if ((int)gs.GetLiteralString() != 13)
 					{
 						return (Result)1;
 					}
 					int num4 = job2.Tin.Redetails.RemoveAll((RedetailRegion x) => x.Name.Equals(((GetBaseClass)gs).StringResult().Trim(), StringComparison.OrdinalIgnoreCase));
-					RhinoApp.WriteLine(num4 + Loc.T("cmd.terrainredetail.04"));
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainRedetail.6", num4));
 					flag = flag || num4 > 0;
 				}
 				else if (index == num3)
 				{
 					flag |= job2.Tin.Redetails.Count > 0;
 					job2.Tin.Redetails.Clear();
-					RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.05"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainRedetail.7"));
 				}
 				continue;
 			}
@@ -118,7 +116,7 @@ public sealed class TerrainRedetail : TerraCommand
 				RhinoObject val4 = val2.Object(0).Object();
 				if (val4.Attributes.GetUserString("Terra.JobId") != null)
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.06"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainRedetail.8"));
 					doc.Objects.UnselectAll();
 					val2.EnablePreSelect(false, true);
 					continue;
@@ -143,8 +141,7 @@ public sealed class TerrainRedetail : TerraCommand
 		if (aoi != null)
 		{
 			GetNumber val5 = new GetNumber();
-			val5.AcceptNothing(true);
-			((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terrainredetail.07"));
+			((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRedetail.3"));
 			((GetBaseClass)val5).SetDefaultNumber(Math.Max(0.001, job2.Surface.MaxError / 4.0));
 			val5.SetLowerLimit(0.0, true);
 			val5.SetUpperLimit(RedetailRules.FineErrorRange.Max, false);
@@ -158,7 +155,7 @@ public sealed class TerrainRedetail : TerraCommand
 			{
 			}
 			GetString val6 = new GetString();
-			((GetBaseClass)val6).SetCommandPrompt(Loc.T("cmd.terrainredetail.08"));
+			((GetBaseClass)val6).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRedetail.4"));
 			((GetBaseClass)val6).SetDefaultString(name);
 			((GetBaseClass)val6).AcceptNothing(true);
 			GetResult literalString = val6.GetLiteralString();
@@ -172,7 +169,7 @@ public sealed class TerrainRedetail : TerraCommand
 			}
 			if (job2.Tin.Redetails.Any((RedetailRegion x) => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.09") + name + Loc.T("cmd.terrainredetail.10"));
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainRedetail.9", name));
 				return (Result)3;
 			}
 			RedetailRegion item = RedetailRegion.From(aoi, name, num5);
@@ -181,7 +178,7 @@ public sealed class TerrainRedetail : TerraCommand
 				Aoi region = redetail2.Region;
 				if (region != null && aoi.XMin < region.XMax && region.XMin < aoi.XMax && aoi.YMin < region.YMax && region.YMin < aoi.YMax)
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.11") + redetail2.Name + Loc.T("cmd.terrainredetail.12"));
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainRedetail.10", redetail2.Name));
 				}
 			}
 			job2.Tin.Redetails.Add(item);
@@ -192,9 +189,9 @@ public sealed class TerrainRedetail : TerraCommand
 				{
 					job2.Surface.MaxError = Math.Max(num5 * 8.0, 0.05);
 				}
-				RhinoApp.WriteLine(Loc.F("cmd.terrainredetail.13", job2.Surface.MaxError));
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainRedetail.11", job2.Surface.MaxError));
 			}
-			RhinoApp.WriteLine(Loc.F("cmd.terrainredetail.14", name, num5));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainRedetail.12", name, num5));
 		}
 		else if (!flag)
 		{

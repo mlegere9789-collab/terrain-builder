@@ -64,9 +64,9 @@ public sealed class Terrain : TerraCommand
 			GeometryFilter = (ObjectType)2097164,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrain.01"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.Terrain.1"));
 		val.EnablePreSelect(true, true);
-		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Rectangle"));
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Rectangle"));
 		GetResult val2 = val.Get();
 		ModelTransform modelTransform = Pick.Transform(doc);
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
@@ -138,7 +138,7 @@ public sealed class Terrain : TerraCommand
 		Loc.French = Help.French;
 		if (Ui.Scripted)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrain.02"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.Terrain.2"));
 			return (Result)3;
 		}
 		if (!((PlugIn)TerraPlugin.Instance).Settings.GetBool("panelHinted", false))
@@ -151,7 +151,7 @@ public sealed class Terrain : TerraCommand
 			((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
 			GetOption val = new GetOption();
 			((GetBaseClass)val).SetCommandPrompt(Loc.T("tutorial.offer"));
-			((GetBaseClass)val).AddOptionList(Ui.Opt("Tutorial"), Ui.OptList((IEnumerable<string>)new string[2]
+			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Tutorial"), CmdOpt.List((IEnumerable<string>)new string[2]
 			{
 				Loc.T("tutorial.later"),
 				Loc.T("tutorial.run")
@@ -368,7 +368,7 @@ public sealed class Terrain : TerraCommand
 							{
 								job.Surface.MaxError = 0.02;
 							}
-							RhinoApp.WriteLine(Loc.T("cmd.terrain.03"));
+							RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.Terrain.3"));
 						}
 						continue;
 					}

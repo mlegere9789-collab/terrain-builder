@@ -1,0 +1,20 @@
+# option name -> French label (ASCII letters and digits only: macro-visible option names)
+OPT_FR={
+'Rectangle':'Rectangle','Tutorial':'Tutoriel','Legend':'Legende','ScaleBar':'Echelle','NorthArrow':'FlecheNord','TitleBlock':'Cartouche',
+'Add':'Ajouter','Clear':'Effacer','FromFile':'DepuisFichier','Sources':'Sources','Area':'Zone','Mode':'Mode','MaxError':'ErreurMax',
+'Diagonal':'Diagonale','Nodata':'Vides','Solid':'Solide','BaseElevation':'AltitudeBase','Exaggeration':'Exageration','Contours':'Courbes',
+'Output':'Sortie','AcknowledgeWarnings':'AccepterAvertissements','JobFile':'FichierTravail','Settings':'Reglages','AreaFromCurve':'ZoneDepuisCourbe',
+'Areas':'Zones','SavedAreas':'ZonesEnregistrees','Folder':'Dossier','Photos':'Photos','PhotoMode':'ModePhoto','PhotoFitsArea':'PhotoCouvreZone',
+'Do':'Action','Vision':'Vision','Ghost':'Fantome','HeatMap':'CarteChaleur','Both':'Deux','Plane':'Plan','TiltedPlane':'PlanIncline',
+'DesignMesh':'MaillageProjet','Product':'Produit','Units':'Unites','Writer':'Ecriture','Offset':'Decalage','SouthWestCorner':'CoinSudOuest',
+'AreaCentre':'CentreZone','PickedPoint':'PointChoisi','CustomXYZ':'XYZLibre','RawLambert93':'Lambert93Brut','Default':'Defaut','Metres':'Metres',
+'Profile':'Profil','Coordinates':'Coordonnees','Use':'Utiliser','Remove':'Supprimer','Ramp':'Degrade','Bands':'Bandes','ColorVision':'VisionCouleurs',
+'List':'Liste','EditedObjects':'ObjetsModifies','Curve':'Courbe','Multiple':'Plusieurs','SaveInJob':'EnregistrerDansTravail','SavePreset':'EnregistrerPrereglage',
+'LoadPreset':'ChargerPrereglage','ResetDefaults':'Reinitialiser','Log':'Journal','LogLevel':'NiveauJournal','LogRedact':'JournalAnonyme',
+'ExportPreset':'ExporterPrereglage','ImportPreset':'ImporterPrereglage','TextSize':'TailleTexte','Level':'Niveau','Bundled':'Fourni','Import':'Importer','Export':'Exporter',
+'Save':'Enregistrer','Recall':'Rappeler','Delete':'Detruire','Open':'Ouvrir','Close':'Fermer','Apply':'Appliquer','Cancel':'Annuler','Yes':'Oui','No':'Non','Show':'Afficher','Hide':'Masquer',
+'Find':'Chercher','Download':'Telecharger','OpenPage':'OuvrirPage','Kind':'Type','Provider':'Fournisseur','Place':'Lieu','Name':'Nom','Edit':'Modifier','Keep':'Garder','Replace':'Remplacer',
+'KeepEdited':'GarderModifies','ReplaceAll':'TousRemplacer','Prompt':'Demander','Auto':'Auto','Manual':'Manuel','Text':'Texte','Value':'Valeur','Reset':'Reinitialiser','Pin':'Epingler','Unpin':'Desepingler',
+'Imagery':'Imagerie','PointCloud':'NuagePoints','MNT':'MNT','MNS':'MNS','MNH':'MNH','PlugIn':'PlugIn','Rhino':'Rhino','cm':'cm','ft':'ft','in':'in','m':'m','mm':'mm',
+'Item':'Element','Pin':'Epingler','Unpin':'Desepingler',
+}

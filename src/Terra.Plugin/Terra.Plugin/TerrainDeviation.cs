@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using Rhino;
@@ -40,20 +39,19 @@ public sealed class TerrainDeviation : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainContours.2"));
 			return (Result)3;
 		}
 		GetObject val = new GetObject
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincutfill.01"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.1"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
 			GetNumber val2 = new GetNumber();
-			val2.AcceptNothing(true);
-			((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terraindeviation.01"));
+			((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDeviation.1"));
 			((GetBaseClass)val2).SetDefaultNumber(Math.Max(job.Surface.MaxError, 0.01));
 			if ((int)val2.Get() == 4)
 			{
@@ -99,7 +97,7 @@ public sealed class TerrainDeviation : TerraCommand
 							if (!Ui.Scripted)
 							{
 								GetOption val5 = new GetOption();
-								((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terraindeviation.02"));
+								((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDeviation.2"));
 								((GetBaseClass)val5).AcceptNothing(true);
 								val5.Get();
 							}

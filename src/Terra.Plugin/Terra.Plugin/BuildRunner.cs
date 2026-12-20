@@ -85,7 +85,7 @@ public static class BuildRunner
 	public static ModelTransform TransformFor(RhinoDoc doc, Job job, double printScale = 0.0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		double num = RhinoUnits.Scale((UnitSystem)4, doc.ModelUnitSystem);
+		double num = RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem);
 		double num2 = ((printScale > 0.0) ? printScale : ((job.PrintScale >= 1.0 && Compat.IsFinite(job.PrintScale)) ? job.PrintScale : 1.0));
 		return job.Origin with
 		{
@@ -315,7 +315,7 @@ public static class BuildRunner
 		job2.Rhino = RhinoApp.Version.ToString();
 		job2.Plugin = "1.0.0";
 		job2.Origin = TransformFor(doc, job2);
-		job2.Extras.Printer.UnitsToMm = RhinoUnits.Scale(doc.ModelUnitSystem, (UnitSystem)2);
+		job2.Extras.Printer.UnitsToMm = RhinoMath.UnitScale(doc.ModelUnitSystem, (UnitSystem)2);
 		bool flag = false;
 		if (keepUnchangedParts && replaceJobId2 != null)
 		{
@@ -332,7 +332,7 @@ public static class BuildRunner
 			flag = text == null;
 			if (!flag)
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.buildrunner.01") + text + ").");
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.1", text));
 			}
 		}
 		AuditOptions ao = AuditOptionsFor(doc, job2);
@@ -408,7 +408,7 @@ public static class BuildRunner
 			RhinoApp.WriteLine();
 			if (ex2 is OperationCanceledException)
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.buildrunner.02"));
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.2"));
 				return (Result)1;
 			}
 			if (ex2 is TerraException ex3)
@@ -427,12 +427,12 @@ public static class BuildRunner
 			}
 			if (ex2 is NotSupportedException ex4)
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.buildrunner.03") + ex4.Message);
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.3", ex4.Message));
 				return (Result)3;
 			}
 			if (ex2 != null)
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.buildrunner.04") + ex2.Message);
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.4", ex2.Message));
 				TerraPlugin.Log("unexpected: " + ex2);
 				return (Result)3;
 			}
@@ -449,7 +449,7 @@ public static class BuildRunner
 				}
 				catch (Exception ex6) when (!(ex6 is OperationCanceledException))
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.buildrunner.04") + ex6.Message);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.4", ex6.Message));
 					TerraPlugin.Log("unexpected: " + ex6);
 					return (Result)3;
 				}
@@ -492,7 +492,7 @@ public static class BuildRunner
 					bool docSaved = !string.IsNullOrEmpty(doc.Path);
 					double modelTol = doc.ModelAbsoluteTolerance;
 					PipelineResult built = pipelineResult;
-					(readOnlyDictionary, list) = NativeStage.Run("Converting to Rhino objects", delegate(WorkContext ctx)
+					(readOnlyDictionary, list) = NativeStage.Run(Terra.Core.Localization.T("cmd.stage.convert"), delegate(WorkContext ctx)
 					{
 						Dictionary<string, RhinoBuilders.NativePart> item = RhinoBuilders.ConvertAll(built, jobId, outType, texDir, docSaved, keepParts, ctx.Step);
 						List<StagedNurbs> item2 = ((job2.Surface.Mode == SurfaceMode.NurbsPatches) ? StageNurbs(built, job2, modelTol, ctx) : null);
@@ -517,7 +517,7 @@ public static class BuildRunner
 							}
 						}
 					});
-					RhinoApp.WriteLine(Loc.T("cmd.buildrunner.05"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.5"));
 				}
 				catch (OperationCanceledException)
 				{
@@ -527,7 +527,7 @@ public static class BuildRunner
 				catch (Exception ex8)
 				{
 					RhinoBuilders.EditCache = null;
-					RhinoApp.WriteLine(WorkMessages.For(ex8, Loc.T("cmd.buildrunner.06")).ToString());
+					RhinoApp.WriteLine(WorkMessages.For(ex8, Terra.Core.Localization.T("cmd.stage.convert")).ToString());
 					TerraPlugin.Log("conversion failed: " + ex8);
 					return (Result)3;
 				}
@@ -553,12 +553,12 @@ public static class BuildRunner
 						}
 						else
 						{
-							RhinoApp.WriteLine(Loc.T("cmd.buildrunner.07"));
+							RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.6"));
 						}
 					}
 					RhinoBuilders.AddToDocument(doc, pipelineResult, jobId, asBrep ? OutputType.Brep : job2.Solid.Output, job2.Style.ContourInterval > 0.0, delegate(string s)
 					{
-						RhinoApp.WriteLine(Loc.T("cmd.buildrunner.08") + s);
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.7", s));
 					}, history, keepParts, readOnlyDictionary);
 					if (list != null)
 					{
@@ -606,16 +606,16 @@ public static class BuildRunner
 					if (documentActions.Group)
 					{
 						int value3 = ResultGrouping.GroupAndLock(doc, jobId, group: true, documentActions.Lock);
-						RhinoApp.WriteLine(documentActions.Lock ? Loc.F("cmd.buildrunner.09", value3) : Loc.F("cmd.buildrunner.10", value3));
+						RhinoApp.WriteLine(documentActions.Lock ? Terra.Core.Localization.F("cmd.BuildRunner.1", value3) : Terra.Core.Localization.F("cmd.BuildRunner.2", value3));
 					}
 					else if (document.GroupResult || document.LockResult)
 					{
-						RhinoApp.WriteLine(Loc.T("cmd.buildrunner.11") + documentActions.Reason + ".");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.8", documentActions.Reason));
 					}
 				}
 				catch (Exception ex10) when (!(ex10 is OperationCanceledException))
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.buildrunner.12") + ex10.Message + Loc.T("cmd.buildrunner.13"));
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.9", ex10.Message));
 					TerraPlugin.Log("document update failed: " + ex10);
 					return (Result)3;
 				}
@@ -636,14 +636,14 @@ public static class BuildRunner
 				}
 				foreach (ModelPart part in pipelineResult.Parts)
 				{
-					RhinoApp.WriteLine(Loc.F("cmd.buildrunner.14", part.LayerName, part.Verification?.StatusBadge ?? "UNVERIFIED", part.Surface.VertexCount, part.Triangles.Length / 3));
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.10", part.LayerName, part.Verification?.StatusBadge ?? Terra.Core.Localization.T("cmd.unverified"), part.Surface.VertexCount, part.Triangles.Length / 3));
 				}
 				if (replaceJobId2 != null)
 				{
-					RhinoApp.WriteLine(Loc.F("cmd.buildrunner.15", value2, keptEdited) + (flag ? Loc.F("cmd.buildrunner.16", num2, keptPartNames.Count, string.Join(", ", keptPartNames), string.Join(", ", from p in pipelineResult.Parts
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.11", value2, keptEdited, (flag ? Terra.Core.Localization.F("cmd.BuildRunner.kept", num2, keptPartNames.Count, string.Join(", ", keptPartNames), string.Join(", ", from p in pipelineResult.Parts
 						select p.Name into n
 						where !keptPartNames.Contains(n)
-						select n)) : ""));
+						select n)) : "")));
 				}
 				if (pipelineResult.Parts.Any((ModelPart p) => p.Verification != null))
 				{
@@ -660,7 +660,7 @@ public static class BuildRunner
 						try
 						{
 							File.WriteAllText(text4, ReportWriter.ToHtml(item5.Verification, job2.Verify.Attribution, pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
-							RhinoApp.WriteLine(Loc.T("cmd.buildrunner.17") + text4);
+							RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.12", text4));
 							if (job2.Verify.OpenReport && !Ui.Scripted && !flag3)
 							{
 								OpenInBrowser(text4);
@@ -668,18 +668,18 @@ public static class BuildRunner
 						}
 						catch (Exception ex11) when (((ex11 is IOException || ex11 is UnauthorizedAccessException) ? 1 : 0) != 0)
 						{
-							RhinoApp.WriteLine(Loc.T("cmd.buildrunner.18") + ex11.Message);
+							RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.13", ex11.Message));
 						}
 						try
 						{
 							foreach (string item6 in ContractReports.Write(pipelineResult, item5, Path.Combine(path, "terrain-contract-" + jobId + text3), Compat.SplitTrimmed(job2.Verify.ReportFormat, ',', removeEmpty: true)))
 							{
-								RhinoApp.WriteLine(Loc.T("cmd.buildrunner.19") + item6);
+								RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.14", item6));
 							}
 						}
 						catch (Exception ex12) when (((ex12 is TerraException || ex12 is IOException || ex12 is UnauthorizedAccessException) ? 1 : 0) != 0)
 						{
-							RhinoApp.WriteLine((ex12 is TerraException ex13) ? ex13.Msg.ToString() : (Loc.T("cmd.buildrunner.20") + ex12.Message));
+							RhinoApp.WriteLine((ex12 is TerraException ex13) ? ex13.Msg.ToString() : Terra.Core.Localization.F("cmd.BuildRunner.contractfail", ex12.Message));
 						}
 					}
 					if (flag3 && job2.Verify.OpenReport && !Ui.Scripted && LastReport != null)
@@ -689,7 +689,7 @@ public static class BuildRunner
 				}
 				else
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.buildrunner.21"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.15"));
 				}
 				foreach (string item7 in pipelineResult.Log.Lines.Where((string l) => l.StartsWith("tin:") || l.StartsWith("estimate") || l.StartsWith("lod")))
 				{
@@ -705,7 +705,7 @@ public static class BuildRunner
 				}
 				if (pipelineResult.Extras.TerrainOnly != null)
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.buildrunner.22") + pipelineResult.Extras.TerrainOnly.Detail);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.16", pipelineResult.Extras.TerrainOnly.Detail));
 				}
 				foreach (ModelPart part2 in pipelineResult.Parts)
 				{
@@ -804,7 +804,7 @@ public static class BuildRunner
 					}
 				}
 			}
-			Box3? box = ViewZoom.ZoomBox(list, RhinoUnits.Scale((UnitSystem)4, doc.ModelUnitSystem));
+			Box3? box = ViewZoom.ZoomBox(list, RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
 			if (!box.HasValue)
 			{
 				return;
@@ -875,7 +875,7 @@ public static class BuildRunner
 		{
 			if (patchReport2 == null)
 			{
-				RhinoApp.WriteLine(text2 ?? (modelPart2.Name + Loc.T("cmd.buildrunner.23")));
+				RhinoApp.WriteLine(text2 ?? Terra.Core.Localization.F("cmd.BuildRunner.nurbsfail", modelPart2.Name));
 				continue;
 			}
 			int layerIndex = RhinoBuilders.EnsureLayer(doc, modelPart2.LayerName + "::NURBS patches", Color.SteelBlue);
@@ -889,7 +889,7 @@ public static class BuildRunner
 				val.SetUserString("Terra.Part", modelPart2.Name);
 				RhinoStamp.AddBrep(doc, item, val, RhinoStamp.ForPart(res, modelPart2, jobId), "nurbs");
 			}
-			RhinoApp.WriteLine(Loc.F("cmd.buildrunner.24", modelPart2.Name, patchReport2.Patches, patchReport2.Joined, patchReport2.NakedEdges, patchReport2.MaxNodeResidual, patchReport2.MaxBetweenNodeDeviation));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.17", modelPart2.Name, patchReport2.Patches, patchReport2.Joined, patchReport2.NakedEdges, patchReport2.MaxNodeResidual, patchReport2.MaxBetweenNodeDeviation));
 		}
 	}
 }

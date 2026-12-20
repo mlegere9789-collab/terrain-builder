@@ -74,7 +74,17 @@ public static class Manual
 		{
 			sb.Append("\n\n").Append(chapter.Trim()).Append('\n');
 		}
-		return sb.ToString();
+		return Counts(sb.ToString());
+	}
+
+	/// <summary>Replaces the count placeholders of the manual text ({{count.settings}}, {{count.style}}) by the numbers computed from the settings catalogue, so a number in the manual cannot drift from the product.</summary>
+	public static string Counts(string text)
+	{
+		if (text.IndexOf("{{count.", StringComparison.Ordinal) < 0)
+		{
+			return text;
+		}
+		return text.Replace("{{count.settings}}", SettingsCatalog.All.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Replace("{{count.style}}", SettingsCatalog.ForSection(ModelSection.Style).Count().ToString(System.Globalization.CultureInfo.InvariantCulture));
 	}
 
 	private static readonly Regex ChapterName = new Regex("^Terra\\.[A-Za-z0-9]+\\.Manual\\.(en|fr)\\.md$", RegexOptions.CultureInvariant);

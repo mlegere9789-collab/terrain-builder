@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,7 +42,7 @@ public sealed class TerrainAnnotate : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainannotate.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		RhinoAnnotations.Options options = new RhinoAnnotations.Options();
@@ -52,12 +51,12 @@ public sealed class TerrainAnnotate : TerraCommand
 		OptionToggle val3 = new OptionToggle(true, "No", "Yes");
 		OptionToggle val4 = new OptionToggle(true, "No", "Yes");
 		GetOption val5 = new GetOption();
-		((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terrainannotate.02"));
+		((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainAnnotate.1"));
 		((GetBaseClass)val5).AcceptNothing(true);
-		((GetBaseClass)val5).AddOptionToggle(Ui.Opt("Legend"), ref val);
-		((GetBaseClass)val5).AddOptionToggle(Ui.Opt("ScaleBar"), ref val2);
-		((GetBaseClass)val5).AddOptionToggle(Ui.Opt("NorthArrow"), ref val3);
-		((GetBaseClass)val5).AddOptionToggle(Ui.Opt("TitleBlock"), ref val4);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("Legend"), ref val);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("ScaleBar"), ref val2);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("NorthArrow"), ref val3);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("TitleBlock"), ref val4);
 		while (true)
 		{
 			GetResult val6 = val5.Get();
@@ -96,7 +95,7 @@ public sealed class TerrainAnnotate : TerraCommand
 				doc.EndUndoRecord(num);
 			}
 		}
-		RhinoApp.WriteLine(Loc.F("cmd.terrainannotate.03", list.Count));
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainAnnotate.3", list.Count));
 		return (Result)0;
 	}
 }

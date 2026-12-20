@@ -11,11 +11,15 @@ public sealed class TerrainReleaseNotes : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		RhinoApp.WriteLine(Loc.T("notes.title") + Loc.T("cmd.terrainreleasenotes.01"));
-		string[] array = ReleaseNotes.For("1.0.0").Split('\n');
-		for (int i = 0; i < array.Length; i++)
+		string lang = Loc.French ? "fr" : "en";
+		RhinoApp.WriteLine(Loc.T("notes.title") + " - " + ProductInfo.Name + " " + ProductInfo.Version);
+		// this version first, then every earlier version, newest first
+		foreach (string version in ReleaseNotes.Versions(lang))
 		{
-			RhinoApp.WriteLine(array[i].TrimEnd());
+			foreach (string line in ReleaseNotes.ForVersion(version, lang).Split('\n'))
+			{
+				RhinoApp.WriteLine(line.TrimEnd());
+			}
 		}
 		return (Result)0;
 	}

@@ -1,4 +1,3 @@
-using Terra.UI;
 using Rhino;
 using Rhino.Commands;
 using Rhino.Input;
@@ -28,14 +27,14 @@ public sealed class TerrainUpdate : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null || jobId == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainannotate.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		bool flag = true;
 		OptionToggle val = new OptionToggle(true, "Replace", "KeepEdited");
 		GetOption val2 = new GetOption();
-		((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainupdate.01"));
-		((GetBaseClass)val2).AddOptionToggle(Ui.Opt("EditedObjects"), ref val);
+		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainUpdate.1"));
+		((GetBaseClass)val2).AddOptionToggle(CmdOpt.Pair("EditedObjects"), ref val);
 		((GetBaseClass)val2).AcceptNothing(true);
 		while (true)
 		{

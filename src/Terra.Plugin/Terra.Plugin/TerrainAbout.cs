@@ -1,4 +1,3 @@
-using Terra.UI;
 using Rhino;
 using Rhino.Commands;
 
@@ -10,9 +9,9 @@ public sealed class TerrainAbout : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		RhinoApp.WriteLine(Loc.F("cmd.terrainabout.01", "1.0.0", RhinoApp.Version, TerraPlugin.RuntimeDescription));
-		RhinoApp.WriteLine(Loc.T("cmd.terrainabout.02"));
-		RhinoApp.WriteLine(Loc.T("cmd.terrainabout.03"));
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainAbout.1", Terra.Core.ProductInfo.Name, Terra.Core.ProductInfo.Version, RhinoApp.Version, TerraPlugin.RuntimeDescription));
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAbout.2"));
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAbout.3"));
 		return (Result)0;
 	}
 }

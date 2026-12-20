@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using Rhino;
@@ -43,24 +42,23 @@ public sealed class TerrainCompare : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainannotate.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		GetObject val = new GetObject
 		{
 			GeometryFilter = (ObjectType)32
 		};
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincompare.01"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.1"));
 		if ((int)val.Get() != 12)
 		{
 			return (Result)1;
 		}
 		GetOption val2 = new GetOption();
-		val2.AcceptNothing(true);
-		((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terraincompare.02"));
-		int num = ((GetBaseClass)val2).AddOption(Ui.Opt("Ghost"));
-		int num2 = ((GetBaseClass)val2).AddOption(Ui.Opt("HeatMap"));
-		int num3 = ((GetBaseClass)val2).AddOption(Ui.Opt("Both"));
+		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.2"));
+		int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ghost"));
+		int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("HeatMap"));
+		int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Both"));
 		if ((int)val2.Get() != 3)
 		{
 			return (Result)1;
@@ -82,7 +80,7 @@ public sealed class TerrainCompare : TerraCommand
 				Mesh val3 = Ui.MeshOf(val.Object(0));
 				if (val3 == null)
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.terraincompare.03"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainCompare.4"));
 					return (Result)3;
 				}
 				double[] array = new double[val3.Vertices.Count * 3];
@@ -113,7 +111,7 @@ public sealed class TerrainCompare : TerraCommand
 			if (!Ui.Scripted)
 			{
 				GetOption val5 = new GetOption();
-				((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terraincompare.04"));
+				((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.3"));
 				((GetBaseClass)val5).AcceptNothing(true);
 				val5.Get();
 			}

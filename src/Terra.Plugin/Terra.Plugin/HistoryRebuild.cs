@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Linq;
 using Rhino;
@@ -20,7 +19,7 @@ internal static class HistoryRebuild
 			ModelTransform modelTransform = Quick.StoredTransform(doc, jobId);
 			if (!RhinoAoi.TryFromCurve(curve, modelTransform, doc.ModelAbsoluteTolerance, out Aoi aoi, out string error))
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.historyrebuild.01") + error);
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.HistoryRebuild.1", error));
 				return null;
 			}
 			job.Aoi = aoi;
@@ -28,13 +27,13 @@ internal static class HistoryRebuild
 			BuildRunner.PinOrigin(job, modelTransform);
 			using PipelineResult pipelineResult = PipelineRunner.Run(job, null, BuildRunner.AuditOptionsFor(doc));
 			ModelPart modelPart = pipelineResult.Parts.FirstOrDefault((ModelPart p) => p.Name == partName2) ?? pipelineResult.Parts[0];
-			RhinoApp.WriteLine(Loc.F("cmd.historyrebuild.02", partName2, (pipelineResult.Verified ? Loc.T("cmd.historyrebuild.v1") : Loc.F("cmd.historyrebuild.v2", modelPart.Verification?.StatusBadge ?? Loc.T("cmd.historyrebuild.v3")))));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.HistoryRebuild.2", partName2, (pipelineResult.Verified ? Terra.Core.Localization.T("cmd.hist.verified") : Terra.Core.Localization.F("cmd.hist.notverified", (modelPart.Verification?.StatusBadge ?? Terra.Core.Localization.T("cmd.hist.noverification"))))));
 			bool doublePrecision;
 			return RhinoBuilders.ToMesh(modelPart, out doublePrecision);
 		}
 		catch (Exception ex) when (!(ex is OperationCanceledException))
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.historyrebuild.03") + ex.Message);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.HistoryRebuild.3", ex.Message));
 			return null;
 		}
 	}

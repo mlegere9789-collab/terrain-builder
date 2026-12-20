@@ -68,7 +68,7 @@ public sealed class TerrainRampEditor : TerraCommand
 		}
 		if (Ui.Scripted)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainrampeditor.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainRampEditor.1"));
 			return (Result)3;
 		}
 		string text = ((Dialog<string>)(object)new RampEditorDialog(start, zmin, zmax)).ShowModal((Control)(object)RhinoEtoApp.MainWindow);
@@ -76,7 +76,7 @@ public sealed class TerrainRampEditor : TerraCommand
 		{
 			job.Style.CustomRampJson = text;
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine(Loc.T("cmd.terrainrampeditor.02"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainRampEditor.2"));
 			return (Result)0;
 		}
 		return (Result)1;

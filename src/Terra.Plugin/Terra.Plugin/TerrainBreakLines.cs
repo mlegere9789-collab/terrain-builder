@@ -1,4 +1,3 @@
-using Terra.UI;
 using System.Collections.Generic;
 using Rhino;
 using Rhino.Commands;
@@ -22,11 +21,10 @@ public sealed class TerrainBreakLines : TerraCommand
 		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
-		val.AcceptNothing(true);
-		((GetBaseClass)val).SetCommandPrompt(Loc.F("cmd.terrainbreaklines.01", job.Tin.BreakLines.Count));
-		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Add"));
-		int num2 = ((GetBaseClass)val).AddOption(Ui.Opt("Clear"));
-		((GetBaseClass)val).AddOption(Ui.Opt("FromFile"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainBreakLines.1", job.Tin.BreakLines.Count));
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Add"));
+		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Clear"));
+		((GetBaseClass)val).AddOption(CmdOpt.Pair("FromFile"));
 		if ((int)val.Get() == 3)
 		{
 			int index = ((GetBaseClass)val).Option().Index;
@@ -70,7 +68,7 @@ public sealed class TerrainBreakLines : TerraCommand
 					{
 						job.Surface.MaxError = 0.02;
 					}
-					RhinoApp.WriteLine(Loc.T("cmd.terrain.03"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.Terrain.3"));
 				}
 			}
 			else
@@ -91,7 +89,7 @@ public sealed class TerrainBreakLines : TerraCommand
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine(Loc.F("cmd.terrainbreaklines.02", job.Tin.BreakLines.Count));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainBreakLines.2", job.Tin.BreakLines.Count));
 			return (Result)0;
 		}
 		return (Result)1;

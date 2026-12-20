@@ -6,7 +6,7 @@ using System.Runtime.Versioning;
 using Rhino.PlugIns;
 
 [assembly: Guid("20d2f1c0-0f13-4ff2-ae5a-2d995bd4f6e4")]
-[assembly: PlugInDescription(DescriptionType.Organization, "Terrain Builder (working title)")]
+[assembly: PlugInDescription(DescriptionType.Organization, "Terrain Builder")]
 [assembly: PlugInDescription(DescriptionType.Country, "France")]
 [assembly: AssemblyCompany("TerrainBuilder")]
 [assembly: AssemblyConfiguration("Release")]

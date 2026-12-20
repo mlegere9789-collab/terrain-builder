@@ -54,7 +54,7 @@ public static class ResultGrouping
 			}
 			if (i >= 50)
 			{
-				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.resultgrouping.01"));
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.ResultGrouping.1"));
 			}
 		}
 		if (lockThem)

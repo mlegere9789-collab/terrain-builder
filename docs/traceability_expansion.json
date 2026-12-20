@@ -1,6 +1,5 @@
 {
  "version": 1,
- "schema": 2,
  "rows": [
   {
    "id": "FFLORA-01",
@@ -3310,10 +3309,10 @@
    "module": "M6 Render",
    "feature": "Quality presets and the estimated time (model, probe, phrasing)",
    "tests": [
-    "Terra.Tests.RenderTests.RenderTimingTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
-    "Terra.Tests.RenderTests.RenderTimingTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
+    "Terra.Tests.RenderTests.RenderFeatureTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
+    "Terra.Tests.RenderTests.RenderFeatureTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
     "Terra.Tests.RenderTests.RenderFeatureTests.TimesAreDescribedForPeople",
-    "Terra.Tests.RenderTests.RenderTimingTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
+    "Terra.Tests.RenderTests.RenderSettingsTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
    ]
   },
   {
@@ -3376,7 +3375,7 @@
     "Terra.Tests.RenderTests.RenderLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
     "Terra.Tests.RenderTests.RenderLocalisationTests.TheEnglishTextsInTheTablesAreTheTemplatesOfTheCode",
     "Terra.Tests.RenderTests.RenderLocalisationTests.EverySourceKeyExistsInBothLanguagesAndEveryRenderKeyIsUsed",
-    "Terra.Tests.RenderTests.RenderTimingTests.TheCommandLineModesListsEverythingInBothLanguages"
+    "Terra.Tests.RenderTests.RenderLocalisationTests.TheCommandLineModesListsEverythingInBothLanguages"
    ]
   },
   {
@@ -3856,9 +3855,133 @@
    ]
   },
   {
+   "id": "FUX-01",
+   "module": "UX-FIX",
+   "feature": "F4: Intent chapter and release notes say that site report, weather, soil, hazards, plants and rendering requests open the matching window",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheIntentChapterSaysWhatTheCodeDoes"
+   ]
+  },
+  {
+   "id": "FUX-02",
+   "module": "UX-FIX",
+   "feature": "F6: every prompt, command-line message and option name of the Rhino layer is in the string table with French; option names are letters and digits with ASCII labels; Enter is accepted where a prompt says Enter; a new literal English prompt fails the guard",
+   "tests": [
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.NoPromptMessageOrOptionOfTheRhinoLayerIsLiteralEnglish",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.OptionNamesAreLettersAndDigitsAndEveryLabelIsLocalisedWithoutAccents",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryStringKeyUsedByTheRhinoLayerExistsInBothLanguagesWithTheSamePlaceholders",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.TheMovedCommandTextsAreTranslatedNotCopied",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryPromptThatMentionsEnterAcceptsEnter",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.EveryMovedCommandTextFormatsInBothLanguages"
+   ]
+  },
+  {
+   "id": "FUX-03",
+   "module": "UX-FIX",
+   "feature": "F7: docs/RHINO_VERIFICATION.md has one id scheme, send-back on every step, the core steps, any-OS paths, no source names, expected values computed with the Sun module",
+   "tests": [
+    "Terra.Tests.Ux.VerificationDocTests.OneIdSchemeOnePatternAndEveryStepSaysWhatToSendBack",
+    "Terra.Tests.Ux.VerificationDocTests.NoSourceFileNamesInternalTagsOrPlanReferencesAreShownToTheReader",
+    "Terra.Tests.Ux.VerificationDocTests.EveryWindowsOnlyPathHasAMacWayOnTheSameLine",
+    "Terra.Tests.Ux.VerificationDocTests.TheCoreStepsCoverInstallSelfTestWizardBuildVerifyAndExport",
+    "Terra.Tests.Ux.VerificationDocTests.EveryNumberTheSunStepsExpectIsComputedWithTheSunModule",
+    "Terra.Tests.Ux.VerificationDocTests.EveryButtonOrLabelNamedInItalicsIsARealOneOrIsListed",
+    "Terra.Tests.Ux.VerificationDocTests.TheFixedLabelsAreTheRealOnes"
+   ]
+  },
+  {
+   "id": "FUX-04",
+   "module": "UX-FIX",
+   "feature": "F8: counts in the manual and the release notes are computed from the catalogues and libraries",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCountsOfTheSettingsInTheManualAreComputedFromTheCatalogue",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCountsInTheReleaseNotesAreComputedFromTheModules"
+   ]
+  },
+  {
+   "id": "FUX-05",
+   "module": "UX-FIX",
+   "feature": "F9: release notes sectioned by version in English and French and shown by TerrainReleaseNotes; one version source; no working title",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheReleaseNotesAreSectionedByVersionInBothLanguagesAndTheCommandShowsThem",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.OneVersionSourceIsUsedWhereTheUserSeesTheVersion"
+   ]
+  },
+  {
+   "id": "FUX-06",
+   "module": "UX-FIX",
+   "feature": "F10: the Commands table of the manual is one table with every command; developer tools have their own table",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCommandsTableIsOneTableAndListsEveryCommandOfThePluginInBothLanguages"
+   ]
+  },
+  {
+   "id": "FUX-07",
+   "module": "UX-FIX",
+   "feature": "F12: terra help per command, --version, one --lang flag with --french as alias, clean messages with usage instead of stack traces",
+   "tests": [
+    "Terra.Tests.Ux.CliHelpTests.EveryVerbOfTheDispatcherIsInTheHelpTableAndTheTableHasNoOtherVerb",
+    "Terra.Tests.Ux.CliHelpTests.HelpListsEveryCommandWithASummaryInBothLanguages",
+    "Terra.Tests.Ux.CliHelpTests.EveryCommandHasUsageLinesStartingWithItsName",
+    "Terra.Tests.Ux.CliHelpTests.NoCommandAndHelpFlagsPrintTheListAndSucceed",
+    "Terra.Tests.Ux.CliHelpTests.VersionIsPrintedFromTheOneVersionSource",
+    "Terra.Tests.Ux.CliHelpTests.ACommandWithoutItsFileGivesACleanMessageAndTheUsage",
+    "Terra.Tests.Ux.CliHelpTests.AMissingFileAndABadNumberGiveACleanMessageNotAStackTrace",
+    "Terra.Tests.Ux.CliHelpTests.AnUnknownCommandSaysSoAndSuggestsTheClosestOne",
+    "Terra.Tests.Ux.CliHelpTests.TheDebugFlagKeepsTheTechnicalDetails",
+    "Terra.Tests.Ux.CliHelpTests.OneLanguageFlagWorksForEveryCommandAndFrenchIsAnAlias",
+    "Terra.Tests.Ux.CliHelpTests.TheLanguageFlagIsGivenToEachCommandInTheSpellingItsParserReads",
+    "Terra.Tests.Ux.CliHelpTests.TheSourceNoLongerPointsToTheSourceCode"
+   ]
+  },
+  {
+   "id": "FUX-08",
+   "module": "UX-FIX",
+   "feature": "F13: the French manual uses the decimal comma",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheFrenchManualUsesTheDecimalCommaForNumbersAndKeepsVersionNumbers"
+   ]
+  },
+  {
+   "id": "FUX-09",
+   "module": "UX-FIX",
+   "feature": "F14: closed lists (materials, skies, data providers, report formats) are drop-downs in the dialog and validated lists in the settings",
+   "tests": [
+    "Terra.Tests.Ux.ClosedListTests.TheClosedListsAreTheLibrariesTheyNameAndAreFoundByThePath",
+    "Terra.Tests.Ux.ClosedListTests.ATypoInAClosedListIsRefusedWithTheChoicesAndTheRightValueIsKept",
+    "Terra.Tests.Ux.ClosedListTests.AProviderSettingTakesAnIdThatSuppliesThatKindOrNothing",
+    "Terra.Tests.Ux.ClosedListTests.TheDialogOffersADropDownForEachClosedListWithPlainLabelsInBothLanguages",
+    "Terra.Tests.Ux.ClosedListTests.TheDialogRowBuildsADropDownFromTheClosedLists",
+    "Terra.Tests.Ux.ClosedListTests.EveryClosedListSettingExistsAsAStringSettingWithATip"
+   ]
+  },
+  {
+   "id": "FUX-10",
+   "module": "UX-FIX",
+   "feature": "F17: plurals settled from the numbers; plug-in wording in French; labels without the unexplained e; ASCII panel mnemonics",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.PluralsFollowTheNearestNumber",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.NoMessageOrStringShowsAnUnresolvedPluralMark",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.FrenchSaysPlugInWhereEnglishDoesAndTheLabelsExplainTheErrorBound",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters"
+   ]
+  },
+  {
+   "id": "FUX-11",
+   "module": "UX-FIX",
+   "feature": "F18: the troubleshooting chapter covers the first messages a beginner meets and says how to report a problem",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheTroubleshootingChapterCoversTheFirstMessagesAndEveryCodeItNamesExists"
+   ]
+  }
+ ],
+ "schema": 1,
+ "module": "M2 Sun and shadow (Terra.Sun)",
+ "items": [
+  {
    "id": "F2-01",
-   "module": "M2 Sun",
-   "feature": "NREL SPA solar position for any place and instant, matching pvlib to 1e-8 degree and the NREL worked example",
+   "title": "NREL SPA solar position for any place and instant, matching pvlib to 1e-8 degree and the NREL worked example",
    "tests": [
     "Terra.Tests.Sun.SpaTests.MatchesPvlibToOneHundredMillionthOfADegree",
     "Terra.Tests.Sun.SpaTests.KnownEphemerisValues"
@@ -3866,16 +3989,14 @@
   },
   {
    "id": "F2-02",
-   "module": "M2 Sun",
-   "feature": "Delta T polynomials (years -1999 to 3000 and beyond)",
+   "title": "Delta T polynomials (years -1999 to 3000 and beyond)",
    "tests": [
     "Terra.Tests.Sun.SpaTests.DeltaTMatchesPvlibPolynomials"
    ]
   },
   {
    "id": "F2-03",
-   "module": "M2 Sun",
-   "feature": "Sunrise, sunset, solar noon, solar midnight as exact roots of the SPA elevation",
+   "title": "Sunrise, sunset, solar noon, solar midnight as exact roots of the SPA elevation",
    "tests": [
     "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
     "Terra.Tests.Sun.SunEventTests.SunriseIsBeforeNoonBeforeSunsetAtMidLatitudes",
@@ -3887,8 +4008,7 @@
   },
   {
    "id": "F2-04",
-   "module": "M2 Sun",
-   "feature": "Civil, nautical, astronomical twilight, blue hour and golden hour times",
+   "title": "Civil, nautical, astronomical twilight, blue hour and golden hour times",
    "tests": [
     "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
     "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard"
@@ -3896,8 +4016,7 @@
   },
   {
    "id": "F2-05",
-   "module": "M2 Sun",
-   "feature": "Polar day, polar night, midnight sun, poles, antimeridian",
+   "title": "Polar day, polar night, midnight sun, poles, antimeridian",
    "tests": [
     "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard",
     "Terra.Tests.Sun.SunEventTests.PolesHaveOneSunriseAndOneSunsetPerYearAroundTheEquinoxes",
@@ -3909,8 +4028,7 @@
   },
   {
    "id": "F2-06",
-   "module": "M2 Sun",
-   "feature": "Time zone rules and daylight saving from the bundled IANA database for every zone and any year",
+   "title": "Time zone rules and daylight saving from the bundled IANA database for every zone and any year",
    "tests": [
     "Terra.Tests.Sun.TimeZoneTests.EveryBundledZoneMatchesPythonZoneinfoOfTheSameRelease",
     "Terra.Tests.Sun.TimeZoneTests.LocalTimesAreResolvedLikeZoneinfoIncludingGapsAndOverlaps",
@@ -3923,8 +4041,7 @@
   },
   {
    "id": "F2-07",
-   "module": "M2 Sun",
-   "feature": "Time zone for any place: named, nearest representative place, longitude fallback, with confidence",
+   "title": "Time zone for any place: named, nearest representative place, longitude fallback, with confidence",
    "tests": [
     "Terra.Tests.Sun.TimeZoneTests.NearestZoneOfWellKnownPlaces",
     "Terra.Tests.Sun.TimeZoneTests.AustinGetsTheRulesOfCentralTime",
@@ -3938,8 +4055,7 @@
   },
   {
    "id": "F2-08",
-   "module": "M2 Sun",
-   "feature": "Shadow casting on document geometry: BVH ray tracing, ground shadow maps, outlines",
+   "title": "Shadow casting on document geometry: BVH ray tracing, ground shadow maps, outlines",
    "tests": [
     "Terra.Tests.Sun.ShadowTests.BoxMeshIsClosedOrientedAndHasPositiveVolume",
     "Terra.Tests.Sun.ShadowTests.BvhAgreesWithBruteForceOnRandomTrianglesAndRays",
@@ -3952,8 +4068,7 @@
   },
   {
    "id": "F2-09",
-   "module": "M2 Sun",
-   "feature": "Shadows on terrain and shading of faces of document meshes",
+   "title": "Shadows on terrain and shading of faces of document meshes",
    "tests": [
     "Terra.Tests.Sun.ShadowTests.ShadowOnTerrainFollowsTheSlope",
     "Terra.Tests.Sun.ShadowTests.FaceShadingMarksShadowedFacesAndFacesAwayFromTheSun",
@@ -3963,8 +4078,7 @@
   },
   {
    "id": "F2-10",
-   "module": "M2 Sun",
-   "feature": "Facade and roof sun hours over a day or a period",
+   "title": "Facade and roof sun hours over a day or a period",
    "tests": [
     "Terra.Tests.Sun.SunStudyTests.ScheduleSumsToTheLengthOfTheSunnyWindowExactly",
     "Terra.Tests.Sun.SunStudyTests.MinimumElevationAndHourWindowCutTheSchedule",
@@ -3987,8 +4101,7 @@
   },
   {
    "id": "F2-11",
-   "module": "M2 Sun",
-   "feature": "Study planner: sampling density, time step and ray budget chosen from the model size, with a message when coarsened",
+   "title": "Study planner: sampling density, time step and ray budget chosen from the model size, with a message when coarsened",
    "tests": [
     "Terra.Tests.Sun.SunStudyTests.PlannerCoarsensHugeStudiesAndSaysSo",
     "Terra.Tests.Sun.SunStudyTests.SpacingAndCellAreChosenFromTheModelSize",
@@ -3997,8 +4110,7 @@
   },
   {
    "id": "F2-12",
-   "module": "M2 Sun",
-   "feature": "Sun path diagram: data, three projections, SVG, flat and dome geometry, skyline overlay",
+   "title": "Sun path diagram: data, three projections, SVG, flat and dome geometry, skyline overlay",
    "tests": [
     "Terra.Tests.Sun.SunPathTests.ProjectionPutsTheHorizonOnTheUnitCircleAndTheZenithAtTheCentre",
     "Terra.Tests.Sun.SunPathTests.StereographicIsConformalSoRingsAreAtTanHalfTheZenithAngle",
@@ -4014,8 +4126,7 @@
   },
   {
    "id": "F2-13",
-   "module": "M2 Sun",
-   "feature": "TerrainSun dialog flow: three pages, Back/Next/Exit, validation, live summary, zone list",
+   "title": "TerrainSun dialog flow: three pages, Back/Next/Exit, validation, live summary, zone list",
    "tests": [
     "Terra.Tests.Sun.SunWizardAndResultTests.ThreePagesWithBackAndTheNameOfTheActionOnTheLastButton",
     "Terra.Tests.Sun.SunWizardAndResultTests.RestoreFinishesOnThePageOfActions",
@@ -4029,8 +4140,7 @@
   },
   {
    "id": "F2-14",
-   "module": "M2 Sun",
-   "feature": "Rhino sun values: azimuth, altitude, north, standard zone plus daylight saving",
+   "title": "Rhino sun values: azimuth, altitude, north, standard zone plus daylight saving",
    "tests": [
     "Terra.Tests.Sun.SunWizardAndResultTests.HostValuesSplitTheZoneIntoStandardTimeAndSaving",
     "Terra.Tests.Sun.SunWizardAndResultTests.StandardOffsetIsFoundInBothHemispheres"
@@ -4038,8 +4148,7 @@
   },
   {
    "id": "F2-15",
-   "module": "M2 Sun",
-   "feature": "Geo-specific automated realistic-light render series 'Picture n of m': plans, captions, files, manifests",
+   "title": "Geo-specific automated realistic-light render series 'Picture n of m': plans, captions, files, manifests",
    "tests": [
     "Terra.Tests.Sun.LightSeriesTests.DayStoryTellsTheWholeDayInOrder",
     "Terra.Tests.Sun.LightSeriesTests.CaptionsCountPicturesInBothLanguages",
@@ -4057,8 +4166,7 @@
   },
   {
    "id": "F2-16",
-   "module": "M2 Sun",
-   "feature": "Light colour temperature, intensity and exposure by sun height",
+   "title": "Light colour temperature, intensity and exposure by sun height",
    "tests": [
     "Terra.Tests.Sun.LightSeriesTests.LightGetsWarmerAndWeakerTowardsTheHorizon",
     "Terra.Tests.Sun.LightModelTests.AirMassMatchesKastenYoungAnchors",
@@ -4072,8 +4180,7 @@
   },
   {
    "id": "F2-17",
-   "module": "M2 Sun",
-   "feature": "North angle from the Earth anchor, or from model rotation plus CRS grid convergence",
+   "title": "North angle from the Earth anchor, or from model rotation plus CRS grid convergence",
    "tests": [
     "Terra.Tests.Sun.SunFrameAndSiteTests.DirectionsOfTheCompassWhenModelYIsNorth",
     "Terra.Tests.Sun.SunFrameAndSiteTests.NorthAngleIsCounterClockwiseFromModelY",
@@ -4089,8 +4196,7 @@
   },
   {
    "id": "F2-18",
-   "module": "M2 Sun",
-   "feature": "Southern-hemisphere seasons, solstices, equinoxes and zenith passages",
+   "title": "Southern-hemisphere seasons, solstices, equinoxes and zenith passages",
    "tests": [
     "Terra.Tests.Sun.SeasonTests.MatchesPublishedAstronomicalSeasons",
     "Terra.Tests.Sun.SeasonTests.SouthernHemisphereHasOppositeSeasons",
@@ -4102,8 +4208,7 @@
   },
   {
    "id": "F2-19",
-   "module": "M2 Sun",
-   "feature": "Date and time input in EN and FR forms, with messages naming the setting",
+   "title": "Date and time input in EN and FR forms, with messages naming the setting",
    "tests": [
     "Terra.Tests.Sun.SunInputTests.DatesAreReadInEveryDocumentedForm",
     "Terra.Tests.Sun.SunInputTests.InvalidDatesAreRejected",
@@ -4117,8 +4222,7 @@
   },
   {
    "id": "F2-20",
-   "module": "M2 Sun",
-   "feature": "Settings catalog: 30 Sun.* settings with EN/FR labels, tips, keywords, ranges, presets, groups",
+   "title": "Settings catalog: 30 Sun.* settings with EN/FR labels, tips, keywords, ranges, presets, groups",
    "tests": [
     "Terra.Tests.Sun.SunSettingsTests.EveryPropertyIsAJobOptionWithACatalogEntryAndNoFallbackText",
     "Terra.Tests.Sun.SunSettingsTests.OptionNamesAreLettersAndDigitsOnly",
@@ -4135,8 +4239,7 @@
   },
   {
    "id": "F2-21",
-   "module": "M2 Sun",
-   "feature": "English and French strings and messages 1100-1109",
+   "title": "English and French strings and messages 1100-1109",
    "tests": [
     "Terra.Tests.Sun.SunLocalisationTests.TheWholeStringTableIsCompleteInBothLanguages",
     "Terra.Tests.Sun.SunLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
@@ -4149,8 +4252,7 @@
   },
   {
    "id": "F2-22",
-   "module": "M2 Sun",
-   "feature": "Source guards: comments, option labels, AcceptNothing, no English literals, unit table, background work, stamps, net48 APIs, culture, determinism",
+   "title": "Source guards: comments, option labels, AcceptNothing, no English literals, unit table, background work, stamps, net48 APIs, culture, determinism",
    "tests": [
     "Terra.Tests.Sun.SunGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
     "Terra.Tests.Sun.SunGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
@@ -4167,395 +4269,13 @@
   },
   {
    "id": "F2-23",
-   "module": "M2 Sun",
-   "feature": "Manual chapter EN/FR, commands documented, verification steps, message codes, provenance, traceability",
+   "title": "Manual chapter EN/FR, commands documented, verification steps, message codes, provenance, traceability",
    "tests": [
     "Terra.Tests.Sun.SunDocsTests.ManualHasTheSunChapterInBothLanguages",
     "Terra.Tests.Sun.SunDocsTests.EveryCommandIsInTheCommandTableInBothLanguagesAndMappedToTheChapter",
     "Terra.Tests.Sun.SunDocsTests.RhinoVerificationStepsNameEveryCommandAndCoverEveryAction",
     "Terra.Tests.Sun.SunDocsTests.MessageCodesAndProvenanceAreRecorded",
     "Terra.Tests.Sun.SunDocsTests.TraceabilityRowsNameRealTestsAndCoverEveryTest"
-   ]
-  },
-  {
-   "id": "FM1-43",
-   "module": "M1-CITY",
-   "feature": "City Docs Tests: Every City Row Names Real Tests; Every City Test Class Is Named By At Least One Row; The Provider Interface In The Document Is The One In The Code",
-   "tests": [
-    "Terra.Tests.City.CityDocsTests.EveryCityRowNamesRealTests",
-    "Terra.Tests.City.CityDocsTests.EveryCityTestClassIsNamedByAtLeastOneRow",
-    "Terra.Tests.City.CityDocsTests.TheProviderInterfaceInTheDocumentIsTheOneInTheCode"
-   ]
-  },
-  {
-   "id": "FM1-44",
-   "module": "M1-CITY",
-   "feature": "City Geometry Tests: Centroid Of Rectangle; Convex Hull Drops Interior Points; Eigen3 Finds Principal Axes; Grid Filters Erode And Dilate; Is Simple Detects ABow Tie; Line Intersect Parallel Returns False; Plane Aspect And Slope; Plane Fit Recovers APlane; Polygon Contains Respects Holes; Raster Iou Of Identical And Disjoint Polygons; Rng Is Deterministic And Seed Sensitive; Signed Area Of Ccw Square Is Positive; Simplify Keeps Corners Of AStaircased Square; Triangulate Handles Two Holes; Triangulate Preserves Area Of AConcave Polygon",
-   "tests": [
-    "Terra.Tests.City.CityGeometryTests.CentroidOfRectangle",
-    "Terra.Tests.City.CityGeometryTests.ConvexHullDropsInteriorPoints",
-    "Terra.Tests.City.CityGeometryTests.Eigen3FindsPrincipalAxes",
-    "Terra.Tests.City.CityGeometryTests.GridFiltersErodeAndDilate",
-    "Terra.Tests.City.CityGeometryTests.IsSimpleDetectsABowTie",
-    "Terra.Tests.City.CityGeometryTests.LineIntersectParallelReturnsFalse",
-    "Terra.Tests.City.CityGeometryTests.PlaneAspectAndSlope",
-    "Terra.Tests.City.CityGeometryTests.PlaneFitRecoversAPlane",
-    "Terra.Tests.City.CityGeometryTests.PolygonContainsRespectsHoles",
-    "Terra.Tests.City.CityGeometryTests.RasterIouOfIdenticalAndDisjointPolygons",
-    "Terra.Tests.City.CityGeometryTests.RngIsDeterministicAndSeedSensitive",
-    "Terra.Tests.City.CityGeometryTests.SignedAreaOfCcwSquareIsPositive",
-    "Terra.Tests.City.CityGeometryTests.SimplifyKeepsCornersOfAStaircasedSquare",
-    "Terra.Tests.City.CityGeometryTests.TriangulateHandlesTwoHoles",
-    "Terra.Tests.City.CityGeometryTests.TriangulatePreservesAreaOfAConcavePolygon"
-   ]
-  },
-  {
-   "id": "FM1-45",
-   "module": "M1-CITY",
-   "feature": "City Grid Tests: Grid Spec Maps Coordinates To Cells; Point Grid Finds Points Within ARadius",
-   "tests": [
-    "Terra.Tests.City.CityGridTests.GridSpecMapsCoordinatesToCells",
-    "Terra.Tests.City.CityGridTests.PointGridFindsPointsWithinARadius"
-   ]
-  },
-  {
-   "id": "FM1-46",
-   "module": "M1-CITY",
-   "feature": "City Robustness Tests: ACloud Far From The Origin Gives The Same City As One Near It; ARotated City Gives The Same Buildings; ATiny Cloud Does Not Crash And Says No Building; AVery Dense Small Area Works; An Empty Cloud Is E900; Cancellation Stops The Build With An Exception; Detection Switches Remove Only Their Kind; Duplicate Points And Stray Noise Do Not Change The City; Flat Ground Only Has No Buildings; Minimum Height And Area Filter Buildings; Not ANumber And Infinite Points Are Skipped; Points Without Any Ground Still Give Buildings And ASaid Assumption; Progress Is Reported In Order...",
-   "tests": [
-    "Terra.Tests.City.CityRobustnessTests.ACloudFarFromTheOriginGivesTheSameCityAsOneNearIt",
-    "Terra.Tests.City.CityRobustnessTests.ARotatedCityGivesTheSameBuildings",
-    "Terra.Tests.City.CityRobustnessTests.ATinyCloudDoesNotCrashAndSaysNoBuilding",
-    "Terra.Tests.City.CityRobustnessTests.AVeryDenseSmallAreaWorks",
-    "Terra.Tests.City.CityRobustnessTests.AnEmptyCloudIsE900",
-    "Terra.Tests.City.CityRobustnessTests.CancellationStopsTheBuildWithAnException",
-    "Terra.Tests.City.CityRobustnessTests.DetectionSwitchesRemoveOnlyTheirKind",
-    "Terra.Tests.City.CityRobustnessTests.DuplicatePointsAndStrayNoiseDoNotChangeTheCity",
-    "Terra.Tests.City.CityRobustnessTests.FlatGroundOnlyHasNoBuildings",
-    "Terra.Tests.City.CityRobustnessTests.MinimumHeightAndAreaFilterBuildings",
-    "Terra.Tests.City.CityRobustnessTests.NotANumberAndInfinitePointsAreSkipped",
-    "Terra.Tests.City.CityRobustnessTests.PointsWithoutAnyGroundStillGiveBuildingsAndASaidAssumption",
-    "Terra.Tests.City.CityRobustnessTests.ProgressIsReportedInOrderOnTheCallingThread",
-    "Terra.Tests.City.CityRobustnessTests.TheBaseModeChoosesLowestOrMedianGround",
-    "Terra.Tests.City.CityRobustnessTests.TheCellSizeOptionIsUsed",
-    "Terra.Tests.City.CityRobustnessTests.UnclassifiedAndClassifiedAgreeOnTheNumberOfBuildings"
-   ]
-  },
-  {
-   "id": "FFLORA-38",
-   "module": "M-FLORA",
-   "feature": "Flora Math Tests: Clamp behaves; Hash is fnv1a 64; Invariant formatting ignores current culture; Perpendicular is unit and orthogonal; Rng gauss has mean zero and sd one; Rng in sphere is inside unit sphere; Rng int covers range without leaving it; Rng uniform stays in unit interval and has mean half; Smooth is monotone with fixed ends; Vec3 algebra; Vec3 rotation preserves length and turns by angle",
-   "tests": [
-    "Terra.Tests.Flora.FloraMathTests.Clamp_behaves",
-    "Terra.Tests.Flora.FloraMathTests.Hash_is_fnv1a_64",
-    "Terra.Tests.Flora.FloraMathTests.Invariant_formatting_ignores_current_culture",
-    "Terra.Tests.Flora.FloraMathTests.Perpendicular_is_unit_and_orthogonal",
-    "Terra.Tests.Flora.FloraMathTests.Rng_gauss_has_mean_zero_and_sd_one",
-    "Terra.Tests.Flora.FloraMathTests.Rng_in_sphere_is_inside_unit_sphere",
-    "Terra.Tests.Flora.FloraMathTests.Rng_int_covers_range_without_leaving_it",
-    "Terra.Tests.Flora.FloraMathTests.Rng_uniform_stays_in_unit_interval_and_has_mean_half",
-    "Terra.Tests.Flora.FloraMathTests.Smooth_is_monotone_with_fixed_ends",
-    "Terra.Tests.Flora.FloraMathTests.Vec3_algebra",
-    "Terra.Tests.Flora.FloraMathTests.Vec3_rotation_preserves_length_and_turns_by_angle"
-   ]
-  },
-  {
-   "id": "FFLORA-39",
-   "module": "M-FLORA",
-   "feature": "Flora Record Tests: Clone is deep; Json is culture invariant and deterministic",
-   "tests": [
-    "Terra.Tests.Flora.FloraRecordTests.Clone_is_deep",
-    "Terra.Tests.Flora.FloraRecordTests.Json_is_culture_invariant_and_deterministic"
-   ]
-  },
-  {
-   "id": "FFLORA-40",
-   "module": "M-FLORA",
-   "feature": "Flora Settings Tests: Detail maps to lod; Lawn detail maps to edge unless overridden; Unknown paths throw key not found and lookup ignores case",
-   "tests": [
-    "Terra.Tests.Flora.FloraSettingsTests.Detail_maps_to_lod",
-    "Terra.Tests.Flora.FloraSettingsTests.Lawn_detail_maps_to_edge_unless_overridden",
-    "Terra.Tests.Flora.FloraSettingsTests.Unknown_paths_throw_key_not_found_and_lookup_ignores_case"
-   ]
-  },
-  {
-   "id": "FFLORA-41",
-   "module": "M-FLORA",
-   "feature": "Koppen Tests: Classify rejects wrong array sizes; Known zones are unique and valid; Preset hemispheres are six months apart; Unknown zone falls back to the latitude band",
-   "tests": [
-    "Terra.Tests.Flora.KoppenTests.Classify_rejects_wrong_array_sizes",
-    "Terra.Tests.Flora.KoppenTests.Known_zones_are_unique_and_valid",
-    "Terra.Tests.Flora.KoppenTests.Preset_hemispheres_are_six_months_apart",
-    "Terra.Tests.Flora.KoppenTests.Unknown_zone_falls_back_to_the_latitude_band"
-   ]
-  },
-  {
-   "id": "FFLORA-42",
-   "module": "M-FLORA",
-   "feature": "Lawn Builder Tests: Missing ground in part of the lawn is filled but no ground at all is an error; Without stripes the requested edge is used",
-   "tests": [
-    "Terra.Tests.Flora.LawnBuilderTests.Missing_ground_in_part_of_the_lawn_is_filled_but_no_ground_at_all_is_an_error",
-    "Terra.Tests.Flora.LawnBuilderTests.Without_stripes_the_requested_edge_is_used"
-   ]
-  },
-  {
-   "id": "FFLORA-43",
-   "module": "M-FLORA",
-   "feature": "Lawn Care Tests: Annual water volume scales with area; Drought tolerant grass stays greener without water; Hot wet tropics need no irrigation in a normal year; Invalid inputs are rejected; No irrigation means no water drawn; Taller grass needs slightly more water; Temperature factor is one inside the optimum and falls off outside; Warm season grass is dormant in a cold winter and cool grass in a hot summer",
-   "tests": [
-    "Terra.Tests.Flora.LawnCareTests.Annual_water_volume_scales_with_area",
-    "Terra.Tests.Flora.LawnCareTests.Drought_tolerant_grass_stays_greener_without_water",
-    "Terra.Tests.Flora.LawnCareTests.Hot_wet_tropics_need_no_irrigation_in_a_normal_year",
-    "Terra.Tests.Flora.LawnCareTests.Invalid_inputs_are_rejected",
-    "Terra.Tests.Flora.LawnCareTests.No_irrigation_means_no_water_drawn",
-    "Terra.Tests.Flora.LawnCareTests.Taller_grass_needs_slightly_more_water",
-    "Terra.Tests.Flora.LawnCareTests.Temperature_factor_is_one_inside_the_optimum_and_falls_off_outside",
-    "Terra.Tests.Flora.LawnCareTests.Warm_season_grass_is_dormant_in_a_cold_winter_and_cool_grass_in_a_hot_summer"
-   ]
-  },
-  {
-   "id": "FFLORA-44",
-   "module": "M-FLORA",
-   "feature": "Planting Tests: An explicit zone overrides the latitude guess; Block settings follow the settings and the place; Invalid outline is reported; Same input gives the same plan and seed changes it; Trees that do not fit are reported",
-   "tests": [
-    "Terra.Tests.Flora.PlantingTests.An_explicit_zone_overrides_the_latitude_guess",
-    "Terra.Tests.Flora.PlantingTests.Block_settings_follow_the_settings_and_the_place",
-    "Terra.Tests.Flora.PlantingTests.Invalid_outline_is_reported",
-    "Terra.Tests.Flora.PlantingTests.Same_input_gives_the_same_plan_and_seed_changes_it",
-    "Terra.Tests.Flora.PlantingTests.Trees_that_do_not_fit_are_reported"
-   ]
-  },
-  {
-   "id": "FFLORA-45",
-   "module": "M-FLORA",
-   "feature": "Polygon Tests: Clean removes closing and duplicate points; Contains works for a concave L; Net area subtracts holes; Proper cross detects x but not touching or parallel; Triangulate rejects invalid input; Triangulation is independent of input orientation",
-   "tests": [
-    "Terra.Tests.Flora.PolygonTests.Clean_removes_closing_and_duplicate_points",
-    "Terra.Tests.Flora.PolygonTests.Contains_works_for_a_concave_L",
-    "Terra.Tests.Flora.PolygonTests.Net_area_subtracts_holes",
-    "Terra.Tests.Flora.PolygonTests.Proper_cross_detects_x_but_not_touching_or_parallel",
-    "Terra.Tests.Flora.PolygonTests.Triangulate_rejects_invalid_input",
-    "Terra.Tests.Flora.PolygonTests.Triangulation_is_independent_of_input_orientation"
-   ]
-  },
-  {
-   "id": "FFLORA-46",
-   "module": "M-FLORA",
-   "feature": "Season Tests: Effective day shifts half a year in the south; Latitude shift is monotone and capped",
-   "tests": [
-    "Terra.Tests.Flora.SeasonTests.Effective_day_shifts_half_a_year_in_the_south",
-    "Terra.Tests.Flora.SeasonTests.Latitude_shift_is_monotone_and_capped"
-   ]
-  },
-  {
-   "id": "FFLORA-47",
-   "module": "M-FLORA",
-   "feature": "Species Table Tests: Palms exist for tropical and warm temperate climates; Parse rejects duplicate ids; Parse rejects malformed rows; Rgb hex roundtrip and lerp",
-   "tests": [
-    "Terra.Tests.Flora.SpeciesTableTests.Palms_exist_for_tropical_and_warm_temperate_climates",
-    "Terra.Tests.Flora.SpeciesTableTests.Parse_rejects_duplicate_ids",
-    "Terra.Tests.Flora.SpeciesTableTests.Parse_rejects_malformed_rows",
-    "Terra.Tests.Flora.SpeciesTableTests.Rgb_hex_roundtrip_and_lerp"
-   ]
-  },
-  {
-   "id": "FFLORA-48",
-   "module": "M-FLORA",
-   "feature": "Tree Placer Tests: Crowded trees are counted; Invalid outline is reported; Row rejects short lines and bad spacing",
-   "tests": [
-    "Terra.Tests.Flora.TreePlacerTests.Crowded_trees_are_counted",
-    "Terra.Tests.Flora.TreePlacerTests.Invalid_outline_is_reported",
-    "Terra.Tests.Flora.TreePlacerTests.Row_rejects_short_lines_and_bad_spacing"
-   ]
-  },
-  {
-   "id": "FM4-17",
-   "module": "M4-INTENT",
-   "feature": "Intent Traceability Tests: Every Intent Row Names Real Tests; Every Intent Test Is Named By ARow And The Command And Codes Are Covered",
-   "tests": [
-    "Terra.Tests.Intent.IntentTraceabilityTests.EveryIntentRowNamesRealTests",
-    "Terra.Tests.Intent.IntentTraceabilityTests.EveryIntentTestIsNamedByARowAndTheCommandAndCodesAreCovered"
-   ]
-  },
-  {
-   "id": "FM5-30",
-   "module": "M5-PLANTS",
-   "feature": "Climate Tests: The climate to use is chosen in order measured then zone then class then latitude; Zones of the place matrix are in plausible ranges",
-   "tests": [
-    "Terra.Tests.Plants.ClimateTests.The_climate_to_use_is_chosen_in_order_measured_then_zone_then_class_then_latitude",
-    "Terra.Tests.Plants.ClimateTests.Zones_of_the_place_matrix_are_in_plausible_ranges"
-   ]
-  },
-  {
-   "id": "FM5-31",
-   "module": "M5-PLANTS",
-   "feature": "Mesh Tests: Every family makes a valid mesh of exactly the requested height; Generation is deterministic and the seed changes the shape",
-   "tests": [
-    "Terra.Tests.Plants.MeshTests.Every_family_makes_a_valid_mesh_of_exactly_the_requested_height",
-    "Terra.Tests.Plants.MeshTests.Generation_is_deterministic_and_the_seed_changes_the_shape"
-   ]
-  },
-  {
-   "id": "FM1-47",
-   "module": "M1-CITY",
-   "feature": "Further checks of M1-CITY: City Advisor Tests - ABridge Class Is Not Nagged About; City Export Tests - The Extension And The List Of Formats Agree; City Morphology Tests - Dilate And Erode Are Square Windows; City Preflight Tests - AVertical Unit That Differs From The Horizontal One Is Converted And Said",
-   "tests": [
-    "Terra.Tests.City.CityAdvisorTests.ABridgeClassIsNotNaggedAbout",
-    "Terra.Tests.City.CityExportTests.TheExtensionAndTheListOfFormatsAgree",
-    "Terra.Tests.City.CityMorphologyTests.DilateAndErodeAreSquareWindows",
-    "Terra.Tests.City.CityPreflightTests.AVerticalUnitThatDiffersFromTheHorizontalOneIsConvertedAndSaid"
-   ]
-  },
-  {
-   "id": "FFLORA-49",
-   "module": "M-FLORA",
-   "feature": "Further checks of M-FLORA: Block Planner Tests - Overriding the state applies to every species; Flora Form Tests - Step sizes suit the range; Flora Message Tests - Messages carry useful evidence where there is some; Flora Support Tests - Texts are formatted with the invariant culture; Grass Tests - Weighted properties use the shares; Ground Field Tests - Rejects bad step; Hydro Tests - Effective rain is continuous at 250 and monotone; Settings Catalog Tests - Empty query lists everything and nonsense nothing",
-   "tests": [
-    "Terra.Tests.Flora.BlockPlannerTests.Overriding_the_state_applies_to_every_species",
-    "Terra.Tests.Flora.FloraFormTests.Step_sizes_suit_the_range",
-    "Terra.Tests.Flora.FloraMessageTests.Messages_carry_useful_evidence_where_there_is_some",
-    "Terra.Tests.Flora.FloraSupportTests.Texts_are_formatted_with_the_invariant_culture",
-    "Terra.Tests.Flora.GrassTests.Weighted_properties_use_the_shares",
-    "Terra.Tests.Flora.GroundFieldTests.Rejects_bad_step",
-    "Terra.Tests.Flora.HydroTests.Effective_rain_is_continuous_at_250_and_monotone",
-    "Terra.Tests.Flora.SettingsCatalogTests.Empty_query_lists_everything_and_nonsense_nothing"
-   ]
-  },
-  {
-   "id": "FMAT-40",
-   "module": "M-MATERIALS",
-   "feature": "Further checks of M-MATERIALS: Library Tests - Colour Parsing; Uv Planner Tests - Hilly Ground Is Anchored On The Origin Too",
-   "tests": [
-    "Terra.Tests.Materials.LibraryTests.ColourParsing",
-    "Terra.Tests.Materials.UvPlannerTests.HillyGroundIsAnchoredOnTheOriginToo"
-   ]
-  },
-  {
-   "id": "FM5-32",
-   "module": "M5-PLANTS",
-   "feature": "Further checks of M5-PLANTS: Advisor Tests - Every place gets a varied layered suggestion; Garden Plan Tests - A suggested garden can be planned on every place; Schedule Tests - Every plant gets a calendar on every place without error; Traceability Gate Tests - Every plants test class is traced by at least one row",
-   "tests": [
-    "Terra.Tests.Plants.AdvisorTests.Every_place_gets_a_varied_layered_suggestion",
-    "Terra.Tests.Plants.GardenPlanTests.A_suggested_garden_can_be_planned_on_every_place",
-    "Terra.Tests.Plants.ScheduleTests.Every_plant_gets_a_calendar_on_every_place_without_error",
-    "Terra.Tests.Plants.TraceabilityGateTests.Every_plants_test_class_is_traced_by_at_least_one_row"
-   ]
-  },
-  {
-   "id": "FT-01",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Audit Height Range Tests (7 tests)",
-   "tests": [
-    "Terra.Tests.Global.AuditHeightRangeTests.NoAuditGivesNoRange",
-    "Terra.Tests.Global.AuditHeightRangeTests.AnAuditWithoutTilesOrWithANullTileListGivesNoRange",
-    "Terra.Tests.Global.AuditHeightRangeTests.TheRangeIsTheLowestAndHighestHeightOfTheLoadedTiles",
-    "Terra.Tests.Global.AuditHeightRangeTests.TilesThatFailedOrHaveNoStatisticsAreLeftOut",
-    "Terra.Tests.Global.AuditHeightRangeTests.ATileWithNoValidNodeDoesNotPullTheRangeDownToZero",
-    "Terra.Tests.Global.AuditHeightRangeTests.NonFiniteStatisticsAreIgnored",
-    "Terra.Tests.Global.AuditHeightRangeTests.NegativeHeightsBelowSeaLevelAreKept"
-   ]
-  },
-  {
-   "id": "FT-02",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Global identity, manual, Rhino verification, notices, package and dialog layout guards (14 tests)",
-   "tests": [
-    "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_TheAssemblyAndThePlugInShareOneGuidAndEveryCommandIsRegisteredByItsEnglishName",
-    "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_DetectorFindsABadCommand",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_EveryCommandHasARowOrHeadingInTheEnglishAndTheFrenchManual",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_BothLanguagesHaveTheSameChaptersAndEveryTopicPointsAtOne",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Manual_DetectorFindsAMissingRow",
-    "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_EveryCommandHasANumberedStepOfAPlainLanguageDocument",
-    "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_DetectorFindsACommandWithoutAStep",
-    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_ListEveryProviderOfBothRegistriesWithTheCreditOfItsRecord",
-    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_DetectorFindsAProviderWithoutARowOrWithAnotherCredit",
-    "Terra.Tests.Global.GlobalDocsGuardTests.Notices_EveryBundledDataFileIsRecordedWithItsOriginAndLicence",
-    "Terra.Tests.Global.GlobalDocsGuardTests.YakManifest_TheManifestAndTheBuildScriptAgreeWithTheProductVersion",
-    "Terra.Tests.Global.GlobalDocsGuardTests.RhiPackage_YakAndRhiBuiltFromOneLayoutPassTheCheckerAndAgree",
-    "Terra.Tests.Global.GlobalDocsGuardTests.UiLayout_EveryDialogScrollsResizesHasAWayOutAndFitsA1366x768ScreenAt150Percent",
-    "Terra.Tests.Global.GlobalDocsGuardTests.UiLayout_DetectorFindsABadDialog"
-   ]
-  },
-  {
-   "id": "FT-03",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Global localisation guards: string tables, keys asked for, settings catalogs (6 tests)",
-   "tests": [
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_EnglishAndFrenchHaveTheSameKeysPlaceholdersAndNoUntranslatedSentence",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_DetectorFindsEachKindOfProblem",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_EveryKeyTheCodeAsksForExistsInBothTables",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_EverySettingHasALabelATipAndKeywordsInBothLanguagesAndPathsAreUnique",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_DetectorFindsEachKindOfProblem",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_DetectorReadsKeysAndPrefixes"
-   ]
-  },
-  {
-   "id": "FT-04",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Global source guards over all of src/: the lexer, comment swallow, stamps, worker threads, unit scale, options, Enter on prompts, English literals, culture, places (25 tests)",
-   "tests": [
-    "Terra.Tests.Global.GlobalSourceGuardTests.TheGuardsSeeTheWholeTree",
-    "Terra.Tests.Global.GlobalSourceGuardTests.TheLexerSeparatesCommentsAndStringsFromCode",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CommentSwallow_DetectorFindsSwallowedCode",
-    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_EveryObjectAddedToTheDocumentCarriesTheStamp",
-    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_DetectorFindsAnUnstampedAdd",
-    "Terra.Tests.Global.GlobalSourceGuardTests.StampKeys_TheStampHelperWritesTheKeysEveryKindNeeds",
-    "Terra.Tests.Global.GlobalSourceGuardTests.BackgroundWork_NoUiProgressOrDocumentWorkOnAWorkerThread",
-    "Terra.Tests.Global.GlobalSourceGuardTests.BackgroundWork_DetectorFindsUiAndProgressOnAWorker",
-    "Terra.Tests.Global.GlobalSourceGuardTests.ModelUnitScale_NoRawUnitScaleOutsideRhinoUnits",
-    "Terra.Tests.Global.GlobalSourceGuardTests.ModelUnitScale_DetectorFindsARawCall",
-    "Terra.Tests.Global.GlobalSourceGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
-    "Terra.Tests.Global.GlobalSourceGuardTests.OptionLabel_DetectorFindsBadOptions",
-    "Terra.Tests.Global.GlobalSourceGuardTests.AcceptNothing_EveryPromptThatCanBeEndedWithEnterAcceptsIt",
-    "Terra.Tests.Global.GlobalSourceGuardTests.AcceptNothing_DetectorFindsAPromptWithoutIt",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoEnglishLiteral_CommandAndDialogCodeUsesTheCatalogs",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoEnglishLiteral_DetectorFindsLiteralPromptsAndLabels",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_EveryRegexIsCultureInvariant",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_RegexDetector",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_NumbersDatesAndCaseAreNotFormattedWithTheComputersCulture",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_InterpolatedHolesWithAFormatUseAnInvariantFormatter",
-    "Terra.Tests.Global.GlobalSourceGuardTests.CultureInvariant_FormattingDetector",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_NoCountryOrCityIsHardCodedOutsideTheLabelledRecords",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_EveryAllowListEntryIsStillNeededAndNamesAnExistingFile",
-    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_DetectorFindsPlaceNames"
-   ]
-  },
-  {
-   "id": "FT-05",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Message code audit: allocation table, shared codes, documentation of every code, catalog texts (12 tests)",
-   "tests": [
-    "Terra.Tests.Global.MessageCodeAuditTests.TheDocumentHasTheAllocationTableAndTheSharedTable",
-    "Terra.Tests.Global.MessageCodeAuditTests.RangesDoNotOverlapAndEveryProjectNamedExists",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeIsDefinedInsideTheRangeOfItsProjectOrIsListedAsShared",
-    "Terra.Tests.Global.MessageCodeAuditTests.ACodeDefinedByTwoNewModulesIsListedAsSharedWithBothNamed",
-    "Terra.Tests.Global.MessageCodeAuditTests.EverySharedCodeIsReallyUsedByTheProjectsTheTableNames",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeUsedInSourceIsDocumented",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryDocumentedCodeIsUsedInSource",
-    "Terra.Tests.Global.MessageCodeAuditTests.ACodeIsDocumentedOnceOutsideTheReferenceSections",
-    "Terra.Tests.Global.MessageCodeAuditTests.EveryCodeHasItsEnglishAndFrenchTextInTheStringTables",
-    "Terra.Tests.Global.MessageCodeAuditTests.TheLegacySectionAgreesWithTheCatalog",
-    "Terra.Tests.Global.MessageCodeAuditTests.TheDocumentParserReadsRangesSharedRowsAndCodeRows",
-    "Terra.Tests.Global.MessageCodeAuditTests.TheDefinitionFormsAreRecognised"
-   ]
-  },
-  {
-   "id": "FT-06",
-   "module": "M-TEST FOUNDATION",
-   "feature": "Traceability gate over docs/traceability_expansion.json (3 tests)",
-   "tests": [
-    "Terra.Tests.Global.TraceabilityGateTests.EveryRowNamesRealTestsAndEveryTestIsTraced",
-    "Terra.Tests.Global.TraceabilityGateTests.TheGateFindsTheFourKindsOfProblem",
-    "Terra.Tests.Global.TraceabilityGateTests.RowsOfEveryModuleExistAndIdsFollowTheirModule"
-   ]
-  },
-  {
-   "id": "FT-07",
-   "module": "M-TEST FOUNDATION",
-   "feature": "The suite runs (1 tests)",
-   "tests": [
-    "Terra.Tests.SmokeTests.TheSuiteRuns"
    ]
   }
  ]

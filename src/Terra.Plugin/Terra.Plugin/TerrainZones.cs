@@ -1,4 +1,3 @@
-using Terra.UI;
 using System.Collections.Generic;
 using Rhino;
 using Rhino.Commands;
@@ -23,10 +22,9 @@ public sealed class TerrainZones : TerraCommand
 		//IL_00d9: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
-		val.AcceptNothing(true);
-		((GetBaseClass)val).SetCommandPrompt(Loc.F("cmd.terrainzones.01", job.Tin.Zones.Count));
-		((GetBaseClass)val).AddOption(Ui.Opt("Add"));
-		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Clear"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainZones.1", job.Tin.Zones.Count));
+		((GetBaseClass)val).AddOption(CmdOpt.Pair("Add"));
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Clear"));
 		if ((int)val.Get() == 3)
 		{
 			if (((GetBaseClass)val).Option().Index == num)
@@ -36,8 +34,7 @@ public sealed class TerrainZones : TerraCommand
 			else
 			{
 				GetNumber val2 = new GetNumber();
-				val2.AcceptNothing(true);
-				((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainzones.02"));
+				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainZones.2"));
 				((GetBaseClass)val2).SetDefaultNumber(0.005);
 				val2.SetLowerLimit(0.0, true);
 				if ((int)val2.Get() != 4)
@@ -57,7 +54,7 @@ public sealed class TerrainZones : TerraCommand
 					var (text, xy, _) = item;
 					if (!item.Item3)
 					{
-						RhinoApp.WriteLine(text + Loc.T("cmd.terrainzones.03"));
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainZones.3", text));
 						continue;
 					}
 					try
@@ -80,11 +77,11 @@ public sealed class TerrainZones : TerraCommand
 					{
 						job.Surface.MaxError = 0.02;
 					}
-					RhinoApp.WriteLine(Loc.T("cmd.terrainzones.04"));
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainZones.4"));
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine(Loc.F("cmd.terrainzones.05", job.Tin.Zones.Count));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainZones.5", job.Tin.Zones.Count));
 			return (Result)0;
 		}
 		return (Result)1;

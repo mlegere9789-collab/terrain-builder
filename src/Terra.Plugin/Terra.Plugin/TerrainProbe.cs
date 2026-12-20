@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -47,11 +46,10 @@ public sealed class TerrainProbe : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		ModelTransform modelTransform = Ui.TransformOf(doc, jobId);
 		GetPoint val = new GetPoint();
-		val.AcceptNothing(true);
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainprobe.01"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainProbe.1"));
 		string text = doc.Strings.GetValue("Terra.SourceCrs");
 		Terra.Geodesy.ModelCrs.RequireNamed(text);
-		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Coordinates"));
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Coordinates"));
 		GetResult val2 = val.Get();
 		double num2;
 		double num3;
@@ -60,15 +58,14 @@ public sealed class TerrainProbe : TerraCommand
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
 		{
 			GetString val3 = new GetString();
-			val3.AcceptNothing(true);
-			((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terrainprobe.02"));
+			((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainProbe.2"));
 			if ((int)val3.GetLiteralString() != 13)
 			{
 				return (Result)1;
 			}
 			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error))
 			{
-				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Loc.T("cmd.terrainprobe.03") : error);
+				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Terra.Core.Localization.T("cmd.TerrainProbe.1") : error);
 				return (Result)3;
 			}
 			(double X, double Y) tuple = ModelCrs.FromLonLat(text, fix.Lon, fix.Lat);
@@ -137,7 +134,7 @@ public sealed class TerrainProbe : TerraCommand
 			(num2, num3, num4) = modelTransform.Invert(val4.X, val4.Y, val4.Z);
 		}
 		var (value, value2) = ModelCrs.ToLonLat(text, num2, num3);
-		RhinoApp.WriteLine(Loc.F("cmd.terrainprobe.04", val4.X, val4.Y, val4.Z, text, num2, num3, value2, value, num4, modelTransform.Exaggeration, ((modelTransform.RotationDeg != 0.0) ? Loc.F("cmd.terrainprobe.rot", modelTransform.RotationDeg) : "")));
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainProbe.3", val4.X, val4.Y, val4.Z, text, num2, num3, value2, value, num4, modelTransform.Exaggeration, ((modelTransform.RotationDeg != 0.0) ? Terra.Core.Localization.F("cmd.probe.rotation", modelTransform.RotationDeg) : "")));
 		if (job != null)
 		{
 			List<IDisposable> list2 = null;
@@ -163,7 +160,7 @@ public sealed class TerrainProbe : TerraCommand
 				{
 					num12 = 0;
 				}
-				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? Loc.F("cmd.terrainprobe.05", num10, num11, info2.X(num10), info2.Y(num11), array2[0]) : Loc.T("cmd.terrainprobe.06"));
+				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? Terra.Core.Localization.F("cmd.TerrainProbe.2", num10, num11, info2.X(num10), info2.Y(num11), array2[0]) : Terra.Core.Localization.T("cmd.TerrainProbe.3"));
 			}
 			catch (TerraException ex2)
 			{

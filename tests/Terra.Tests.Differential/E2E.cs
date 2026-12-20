@@ -54,7 +54,7 @@ public class E2E
     public void OriginalAndRebuiltCliAgree(string name)
     {
         var sc = AllDefs.First(s => s.Name == name);
-        var root = Path.Combine(Path.GetTempPath(), "terra-e2e", name);
+        var root = Path.Combine(Repo.Root, "tests", "out", "e2e-work", name);
         if (Directory.Exists(root)) Directory.Delete(root, true);
         var runs = new Dictionary<string, CliRun>();
         var jobs = new Dictionary<string, string>();

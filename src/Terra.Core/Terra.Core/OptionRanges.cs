@@ -237,6 +237,15 @@ public static class OptionRanges
 				return false;
 			}
 			break;
+		case "place.lidarsource":
+		case "place.elevationsource":
+		case "place.buildingssource":
+		case "place.imagerysource":
+			if (value is string closedChoice && !ChoiceLists.Check(path, closedChoice, out error))
+			{
+				return false;
+			}
+			break;
 		case "verify.reportformat":
 			if (value is string text2)
 			{
@@ -289,6 +298,10 @@ public static class OptionRanges
 			if (value is string text5 && !System.Text.RegularExpressions.Regex.IsMatch(text5, "^[a-z0-9][a-z0-9-]{0,47}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
 			{
 				error = "'" + text5 + "' is not an id; use lower-case letters, digits and hyphens (for example brick-red).";
+				return false;
+			}
+			if (value is string text5b && !ChoiceLists.Check(path, text5b, out error))
+			{
 				return false;
 			}
 			break;

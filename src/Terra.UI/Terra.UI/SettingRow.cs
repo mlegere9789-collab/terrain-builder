@@ -169,13 +169,14 @@ internal class SettingRow
 			"materials" => MaterialScheme.PresetNames, 
 			"printer" => new string[1] { "" }.Concat(MachineProfile.Presets.Select((MachineProfile p) => p.Name)), 
 			"overlap" => ChoiceLabels.Overlaps, 
+			"closed" => (ChoiceLists.AllowsEmpty(e.Path) ? new string[1] { "" } : Array.Empty<string>()).Concat(ChoiceLists.For(e.Path) ?? Array.Empty<string>()), 
 			_ => e.Choices ?? Array.Empty<string>(), 
 		};
 	}
 
 	private static string TextOf(SettingEntry e, string value)
 	{
-		if (value.Length != 0)
+		if (value.Length != 0 || ChoiceLists.AllowsEmpty(e.Path))
 		{
 			return ChoiceLabels.Text(e.Path, value);
 		}

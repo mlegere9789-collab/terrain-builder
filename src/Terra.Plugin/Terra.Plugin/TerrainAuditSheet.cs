@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -48,7 +47,7 @@ public sealed class TerrainAuditSheet : TerraCommand
 					File.WriteAllText(text, AuditSheet.ToHtml(item, info));
 					string text2 = Path.ChangeExtension(text, ".pdf");
 					AuditSheet.ToPdf(item, info).Save(text2);
-					RhinoApp.WriteLine(Loc.T("cmd.terrainauditsheet.01") + text + Loc.T("cmd.terrainauditsheet.02") + text2);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainAuditSheet.1", text, text2));
 					Ui.Open(text);
 				}
 				catch (TerraException ex)

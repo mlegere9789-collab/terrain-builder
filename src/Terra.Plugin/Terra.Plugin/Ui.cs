@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -20,29 +19,6 @@ internal static class Ui
 	[ThreadStatic]
 	public static bool Scripted;
 
-	/// <summary>A command-line option: the English name (letters and digits, what macros type) with its label from the string catalog (key cmdopt.Name).</summary>
-	public static LocalizeStringPair Opt(string name)
-	{
-		return new LocalizeStringPair(name, Loc.T("cmdopt." + name));
-	}
-
-	/// <summary>The entries of an option list: the English value with its catalog label when there is one (cmdopt.value), the value itself otherwise.</summary>
-	public static IEnumerable<LocalizeStringPair> OptList(IEnumerable<string> values)
-	{
-		return values.Select(v => new LocalizeStringPair(v, Label("cmdopt." + v, v))).ToArray();
-	}
-
-	/// <summary>The current value shown next to an option.</summary>
-	public static LocalizeStringPair Val(string value)
-	{
-		return new LocalizeStringPair(value, Label("cmdval." + value, value));
-	}
-
-	private static string Label(string key, string fallback)
-	{
-		return Terra.Core.Localization.Table("en").ContainsKey(key) ? Loc.T(key) : fallback;
-	}
-
 	public static void Open(string path)
 	{
 		try
@@ -54,7 +30,7 @@ internal static class Ui
 		}
 		catch (Exception)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.ui.01") + path);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.Ui.5", path));
 		}
 	}
 
@@ -334,26 +310,25 @@ internal static class Ui
 		aoi = null;
 		string text = CrsLabel(RhinoDoc.ActiveDoc);
 		GetNumber val = new GetNumber();
-		val.AcceptNothing(true);
-		((GetBaseClass)val).SetCommandPrompt(text + Loc.T("cmd.ui.02"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.1", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;
 		}
 		double xmin = ((GetBaseClass)val).Number();
-		((GetBaseClass)val).SetCommandPrompt(text + Loc.T("cmd.ui.03"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.2", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;
 		}
 		double ymin = ((GetBaseClass)val).Number();
-		((GetBaseClass)val).SetCommandPrompt(text + Loc.T("cmd.ui.04"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.3", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;
 		}
 		double xmax = ((GetBaseClass)val).Number();
-		((GetBaseClass)val).SetCommandPrompt(text + Loc.T("cmd.ui.05"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.4", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;

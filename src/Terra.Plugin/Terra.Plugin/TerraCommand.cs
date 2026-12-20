@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -59,7 +58,7 @@ public abstract class TerraCommand : Command
 		}
 		catch (OperationCanceledException)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terracommand.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerraCommand.1"));
 			return (Result)1;
 		}
 		catch (TerraException ex2)
@@ -70,7 +69,7 @@ public abstract class TerraCommand : Command
 		}
 		catch (Exception ex3)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terracommand.02") + ex3.Message);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerraCommand.2", ex3.Message));
 			TerraPlugin.Log("unexpected: " + ex3);
 			return (Result)3;
 		}

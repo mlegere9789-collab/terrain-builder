@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -22,19 +21,19 @@ public sealed class TerrainEstimate : TerraCommand
 		}
 		if (job.Sources.Count == 0 || job.Aoi == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainestimate.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainEstimate.1"));
 			return (Result)3;
 		}
 		var (src, _, list) = PipelineRunner.Prepare(job, BuildRunner.AuditOptionsFor(doc));
 		try
 		{
 			BuildEstimate buildEstimate = Estimates.Quick(src, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, null, job.Solid);
-			RhinoApp.WriteLine(Loc.F("cmd.terrainestimate.02", buildEstimate));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainEstimate.2", buildEstimate));
 			foreach (Msg item in Budgets.Check(buildEstimate, job.Surface, job.Limits, job.Surface.Mode == SurfaceMode.AdaptiveTin))
 			{
 				RhinoApp.WriteLine(item.ToString());
 			}
-			RhinoApp.WriteLine(SensitivityMath.Compute(src, job.Aoi)?.ToString() + Loc.T("cmd.terrainestimate.03"));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainEstimate.3", SensitivityMath.Compute(src, job.Aoi)?.ToString()));
 		}
 		finally
 		{

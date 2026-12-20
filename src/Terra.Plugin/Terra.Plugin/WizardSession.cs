@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -354,7 +353,7 @@ internal sealed class WizardSession : IDisposable
 				Exception ex = ex4;
 				RhinoApp.InvokeOnUiThread((Delegate)(Action)delegate
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.wizardsession.01") + ex.Message);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.WizardSession.1", ex.Message));
 				}, Array.Empty<object>());
 			}
 		});

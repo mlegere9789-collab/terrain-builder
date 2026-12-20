@@ -79,16 +79,16 @@ public class SunDocsTests
 	public void RhinoVerificationStepsNameEveryCommandAndCoverEveryAction()
 	{
 		string doc = File.ReadAllText(Path.Combine(Root(), "docs/RHINO_VERIFICATION.md"));
-		int at = doc.IndexOf("## M2 Sun and shadow", StringComparison.Ordinal);
+		int at = doc.IndexOf("## Sun and shadow", StringComparison.Ordinal);
 		Assert.True(at >= 0);
 		string section = doc.Substring(at);
 		foreach (string c in Commands)
 		{
 			Assert.Contains(c, section);
 		}
-		int steps = Regex.Matches(section, "(?m)^\\d+\\. \\*\\*").Count;
+		int steps = Regex.Matches(section, "(?m)^### SU-\\d+\\.").Count;
 		Assert.True(steps >= 15, "steps: " + steps);
-		foreach (string word in new[] { "Set the sun", "Restore", "Sun path", "Shadows", "Sun hours", "Series of pictures", "Esc", "French", "1366 x 768", "Undo", "Send back" })
+		foreach (string word in new[] { "Set the sun", "Restore", "Sun path", "Shadows", "Sun hours", "Series of pictures", "Esc", "French", "small-screen test", "Undo", "Send back" })
 		{
 			Assert.Contains(word.Replace("Series of pictures", "series of pictures").Replace("Sun path", "Sun path diagram"), section.Replace("Series of pictures", "series of pictures"));
 		}

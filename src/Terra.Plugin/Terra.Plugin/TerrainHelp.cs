@@ -21,7 +21,7 @@ public sealed class TerrainHelp : TerraCommand
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0028: Invalid comparison between Unknown and I4
 		GetString val = new GetString();
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainhelp.01"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainHelp.1"));
 		((GetBaseClass)val).AcceptNothing(true);
 		GetResult val2 = val.Get();
 		if ((int)val2 != 1)

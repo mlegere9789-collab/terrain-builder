@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -26,7 +25,7 @@ public sealed class TerrainSet : TerraCommand
 		while (true)
 		{
 			GetString val = new GetString();
-			((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainset.01"));
+			((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSet.1"));
 			((GetBaseClass)val).AcceptNothing(true);
 			GetResult literalString = val.GetLiteralString();
 			if ((int)literalString == 2)
@@ -48,7 +47,7 @@ public sealed class TerrainSet : TerraCommand
 				RhinoApp.WriteLine(error);
 				return (Result)3;
 			}
-			RhinoApp.WriteLine(Loc.T("cmd.terrainset.02") + text);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSet.2", text));
 		}
 		TerraPlugin.Instance.SaveDefaults(job);
 		return (Result)0;

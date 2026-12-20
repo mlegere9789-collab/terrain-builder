@@ -244,16 +244,16 @@ public class IntentGuardTests
 	public void RhinoVerificationStepsExistForTheIntentModule()
 	{
 		string doc = File.ReadAllText(Path.Combine(Root, "docs/RHINO_VERIFICATION.md"));
-		int i = doc.IndexOf("## M4-INTENT", StringComparison.Ordinal);
-		Assert.True(i >= 0, "docs/RHINO_VERIFICATION.md has no M4-INTENT section");
+		int i = doc.IndexOf("## Say it in words", StringComparison.Ordinal);
+		Assert.True(i >= 0, "docs/RHINO_VERIFICATION.md has no Say it in words section");
 		string section = doc.Substring(i);
 		int next = section.IndexOf("\n## ", 5, StringComparison.Ordinal);
 		if (next > 0)
 		{
 			section = section.Substring(0, next);
 		}
-		Assert.True(Regex.Matches(section, @"^\d+\. \*\*", RegexOptions.Multiline | RegexOptions.CultureInvariant).Count >= 14);
-		foreach (string must in new[] { "TerrainDo", "1366", "Undo", "RotateToPeers", "language model", "French" })
+		Assert.True(Regex.Matches(section, @"^### IN-\d+\.", RegexOptions.Multiline | RegexOptions.CultureInvariant).Count >= 14);
+		foreach (string must in new[] { "TerrainDo", "small-screen test", "Undo", "RotateToPeers", "language model", "French" })
 		{
 			Assert.Contains(must, section);
 		}

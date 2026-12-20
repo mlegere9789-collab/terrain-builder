@@ -1,4 +1,3 @@
-using Terra.UI;
 using System.Collections.Generic;
 using System.Linq;
 using Rhino;
@@ -20,7 +19,7 @@ public sealed class TerrainRebuildCompare : TerraCommand
 		Job job = Ui.CurrentJob(doc, out id);
 		if (job == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terrainannotate.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		BuildRunner.PinOrigin(job, Quick.StoredTransform(doc, id));

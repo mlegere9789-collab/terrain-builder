@@ -13,6 +13,7 @@
     <EmbeddedResource Include="Terra.Strings.Strings.fr.json" WithCulture="false" LogicalName="Terra.Strings.Strings.fr.json" />
     <EmbeddedResource Include="Terra.SettingsCatalog.json" WithCulture="false" LogicalName="Terra.SettingsCatalog.json" />
     <EmbeddedResource Include="Terra.RELEASE_NOTES.md" WithCulture="false" LogicalName="Terra.RELEASE_NOTES.md" />
+    <EmbeddedResource Include="Terra.RELEASE_NOTES.fr.md" WithCulture="false" LogicalName="Terra.RELEASE_NOTES.fr.md" />
     <EmbeddedResource Include="Terra.Manual.Manual.en.md" WithCulture="false" LogicalName="Terra.Manual.Manual.en.md" />
     <EmbeddedResource Include="Terra.Manual.Manual.fr.md" WithCulture="false" LogicalName="Terra.Manual.Manual.fr.md" />
   </ItemGroup>

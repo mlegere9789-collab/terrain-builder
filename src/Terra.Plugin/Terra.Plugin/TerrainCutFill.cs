@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -63,7 +62,7 @@ public sealed class TerrainCutFill : TerraCommand
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincutfill.01"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.1"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() != 12)
 		{
@@ -75,11 +74,10 @@ public sealed class TerrainCutFill : TerraCommand
 			return (Result)3;
 		}
 		GetOption val3 = new GetOption();
-		val3.AcceptNothing(true);
-		((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terraincutfill.02"));
-		int num = ((GetBaseClass)val3).AddOption(Ui.Opt("Plane"));
-		int num2 = ((GetBaseClass)val3).AddOption(Ui.Opt("TiltedPlane"));
-		((GetBaseClass)val3).AddOption(Ui.Opt("DesignMesh"));
+		((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.2"));
+		int num = ((GetBaseClass)val3).AddOption(CmdOpt.Pair("Plane"));
+		int num2 = ((GetBaseClass)val3).AddOption(CmdOpt.Pair("TiltedPlane"));
+		((GetBaseClass)val3).AddOption(CmdOpt.Pair("DesignMesh"));
 		if ((int)val3.Get() != 3)
 		{
 			return (Result)1;
@@ -89,8 +87,7 @@ public sealed class TerrainCutFill : TerraCommand
 		if (index == num)
 		{
 			GetPoint val4 = new GetPoint();
-			val4.AcceptNothing(true);
-			((GetBaseClass)val4).SetCommandPrompt(Loc.T("cmd.terraincutfill.03"));
+			((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.3"));
 			if ((int)val4.Get() != 8)
 			{
 				return (Result)1;
@@ -106,8 +103,7 @@ public sealed class TerrainCutFill : TerraCommand
 				for (int i = 0; i < 3; i++)
 				{
 					GetPoint val6 = new GetPoint();
-					val6.AcceptNothing(true);
-					((GetBaseClass)val6).SetCommandPrompt(Loc.F("cmd.terraincutfill.04", i + 1));
+					((GetBaseClass)val6).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainCutFill.4", i + 1));
 					if ((int)val6.Get() != 8)
 					{
 						return (Result)1;
@@ -133,14 +129,14 @@ public sealed class TerrainCutFill : TerraCommand
 						goto IL_02a8;
 					}
 				}
-				RhinoApp.WriteLine(Loc.T("cmd.terraincutfill.05"));
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainCutFill.6"));
 				return (Result)3;
 			}
 			GetObject val8 = new GetObject
 			{
 				GeometryFilter = (ObjectType)56
 			};
-			((GetBaseClass)val8).SetCommandPrompt(Loc.T("cmd.terraincutfill.06"));
+			((GetBaseClass)val8).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.5"));
 			if ((int)val8.Get() != 12)
 			{
 				return (Result)1;
@@ -169,12 +165,12 @@ public sealed class TerrainCutFill : TerraCommand
 			CutFillResult cutFillResult = CutFill.Compute(verts, tris, design);
 			string jobId;
 			ModelTransform modelTransform = Ui.TransformOf(doc, (Ui.JobOf(doc, val.Object(0).Object(), out jobId) != null) ? jobId : null, val.Object(0).Object());
-			double num5 = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoUnits.Scale((UnitSystem)4, doc.ModelUnitSystem));
+			double num5 = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
 			double num6 = ((modelTransform.Exaggeration > 0.0) ? modelTransform.Exaggeration : 1.0);
 			double num7 = 1.0 / num5;
 			double num8 = num7 * num7 * num7 / num6;
 			double num9 = num7 * num7;
-			RhinoApp.WriteLine(Loc.F("cmd.terraincutfill.07", cutFillResult.Design, cutFillResult.Cut * num8, cutFillResult.CutArea * num9, cutFillResult.Fill * num8, cutFillResult.FillArea * num9, cutFillResult.Net * num8, Loc.T((cutFillResult.Net >= 0.0) ? "cmd.terraincutfill.import" : "cmd.terraincutfill.export"), cutFillResult.UncoveredArea * num9));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainCutFill.7", cutFillResult.Design, cutFillResult.Cut * num8, cutFillResult.CutArea * num9, cutFillResult.Fill * num8, cutFillResult.FillArea * num9, cutFillResult.Net * num8, ((cutFillResult.Net >= 0.0) ? Terra.Core.Localization.T("cmd.cutfill.import") : Terra.Core.Localization.T("cmd.cutfill.export")), cutFillResult.UncoveredArea * num9));
 		}
 		catch (TerraException ex)
 		{

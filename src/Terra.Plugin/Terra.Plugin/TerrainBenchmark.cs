@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Diagnostics;
 using System.Text.Json;
@@ -21,7 +20,7 @@ public sealed class TerrainBenchmark : TerraCommand
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0205: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
-		RhinoApp.WriteLine(Loc.T("cmd.terrainbenchmark.01"));
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainBenchmark.1"));
 		CancellationTokenSource cts = new CancellationTokenSource();
 		try
 		{
@@ -37,13 +36,13 @@ public sealed class TerrainBenchmark : TerraCommand
 					Thread.Sleep(25);
 					if (cts.IsCancellationRequested)
 					{
-						RhinoApp.WriteLine(Loc.T("cmd.terrainbenchmark.02"));
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainBenchmark.2"));
 						return (Result)1;
 					}
 				}
 				if (task.IsFaulted)
 				{
-					RhinoApp.WriteLine(Loc.T("cmd.terrainbenchmark.03") + task.Exception.GetBaseException().Message);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainBenchmark.3", task.Exception.GetBaseException().Message));
 					return (Result)3;
 				}
 				result = task.Result;
@@ -55,7 +54,7 @@ public sealed class TerrainBenchmark : TerraCommand
 			MachineSpeed.Use(result);
 			((PlugIn)TerraPlugin.Instance).Settings.SetString("machineSpeed", JsonSerializer.Serialize(result));
 			double value = 1.0 / Math.Max(1E-12, result.ExactPerNode);
-			RhinoApp.WriteLine(Loc.F("cmd.terrainbenchmark.04", stopwatch.Elapsed.TotalSeconds, value, 1.0 / Math.Max(1E-12, result.VerifyPerNode), 1.0 / Math.Max(1E-12, result.InsertPerVertex)));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainBenchmark.4", stopwatch.Elapsed.TotalSeconds, value, 1.0 / Math.Max(1E-12, result.VerifyPerNode), 1.0 / Math.Max(1E-12, result.InsertPerVertex)));
 			return (Result)0;
 		}
 		finally

@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -60,7 +59,7 @@ internal static class TerrainPreview
 			}
 			if (task.IsFaulted || task.IsCanceled)
 			{
-				RhinoApp.WriteLine(Loc.T("cmd.terrainpreview.01") + (task.Exception?.GetBaseException().Message ?? Loc.T("cmd.terrainpreview.02")));
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainPreview.2", (task.Exception?.GetBaseException().Message ?? Terra.Core.Localization.T("cmd.cancelledword"))));
 				return (Result)3;
 			}
 			using PipelineResult pipelineResult = task.Result;
@@ -78,7 +77,7 @@ internal static class TerrainPreview
 				if (!Ui.Scripted)
 				{
 					GetOption val2 = new GetOption();
-					((GetBaseClass)val2).SetCommandPrompt(Loc.F("cmd.terrainpreview.03", val.Faces.Count, i.Surface.MaxError));
+					((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainPreview.1", val.Faces.Count, i.Surface.MaxError));
 					((GetBaseClass)val2).AcceptNothing(true);
 					val2.Get();
 				}

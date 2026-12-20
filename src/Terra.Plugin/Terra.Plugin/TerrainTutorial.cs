@@ -61,7 +61,7 @@ public sealed class TerrainTutorial : TerraCommand
 		}
 		if (how == "embedded")
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terraintutorial.01") + text);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainTutorial.1", text));
 		}
 		if (!Pause("tutorial.1"))
 		{

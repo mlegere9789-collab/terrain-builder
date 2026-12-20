@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using Rhino;
@@ -75,7 +74,7 @@ internal static class Pick
 		{
 			return modelTransform;
 		}
-		RhinoApp.WriteLine(Loc.T("cmd.pick.01"));
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.Pick.1"));
 		return BuildRunner.TransformFor(doc, TerraPlugin.Instance.LoadDefaults());
 	}
 }

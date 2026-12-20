@@ -1,4 +1,3 @@
-using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,12 +27,11 @@ public sealed class TerrainContours : TerraCommand
 		Job job = Ui.CurrentJob(doc, out id);
 		if (job == null || id == null)
 		{
-			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainContours.2"));
 			return (Result)3;
 		}
 		GetNumber val = new GetNumber();
-		val.AcceptNothing(true);
-		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincontours.02"));
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainContours.1"));
 		((GetBaseClass)val).SetDefaultNumber((job.Style.ContourInterval > 0.0) ? job.Style.ContourInterval : 1.0);
 		val.SetLowerLimit(0.01, false);
 		if ((int)val.Get() != 4)
@@ -69,7 +67,7 @@ public sealed class TerrainContours : TerraCommand
 				Status = RhinoStamp.FromDocument(doc, id).Status
 			};
 			List<Guid> list = RhinoBuilders.AddContours(doc, pipelineResult.Contours, pipelineResult.Transform, id, stamp);
-			RhinoApp.WriteLine(Loc.F("cmd.terraincontours.03", list.Count, Loc.T(flag ? "cmd.terraincontours.tin" : "cmd.terraincontours.grid")));
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainContours.3", list.Count, (flag ? Terra.Core.Localization.T("cmd.contours.tin") : Terra.Core.Localization.T("cmd.contours.grid"))));
 		}
 		finally
 		{

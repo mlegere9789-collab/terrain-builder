@@ -1,4 +1,3 @@
-using Terra.UI;
 using System.Collections.Generic;
 using System.IO;
 using Rhino;
@@ -19,7 +18,7 @@ public sealed class TerrainSpike : TerraCommand
 		}
 		string text = Path.Combine(Path.GetTempPath(), "terrain-spike-report.txt");
 		File.WriteAllLines(text, list);
-		RhinoApp.WriteLine(Loc.T("cmd.terrainspike.01") + text + Loc.T("cmd.terrainspike.02"));
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSpike.1", text));
 		return (Result)0;
 	}
 }
