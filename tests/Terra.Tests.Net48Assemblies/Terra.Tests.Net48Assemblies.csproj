@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The unit suite of tests/Terra.Tests.Unit, compiled again here (same source files, linked) and run on the .NET 8 host,
+    but against the net48 builds of every library (the assemblies the Rhino 8 .NET Framework runtime loads).
+    The assembly keeps the name Terra.Tests.Unit so that the libraries' InternalsVisibleTo covers it.
+    Run it with scripts/test-net48.sh.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Terra.Tests.Unit</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>11.0</LangVersion>
+    <RootNamespace>Terra.Tests</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <DefineConstants>$(DefineConstants);TERRA_TESTS_NET48_LIBS</DefineConstants>
+    <NoWarn>$(NoWarn);xUnit2000;xUnit2013;xUnit1026;xUnit2002;xUnit2004;xUnit2009;xUnit2012;xUnit1013;xUnit2017;xUnit2018;xUnit2007;xUnit1025</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
+    <!-- the net48 builds of the libraries ask for System.Text.Json 8.0.0.5; the host framework has 8.0.0.0 -->
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Terra.Tests.Unit/**/*.cs" Exclude="../Terra.Tests.Unit/obj/**;../Terra.Tests.Unit/bin/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Terra.Tests.Unit/AnyPlace/Fixtures/**/*" LogicalName="fx/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="../Terra.Tests.Unit/Sun/Data/**" Link="Sun/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the libraries are built for net48 (their second target) and loaded by the .NET 8 test host -->
+    <ProjectReference Include="../../src/Terra.*/Terra.*.csproj" Exclude="../../src/Terra.Cli/*.csproj;../../src/Terra.Gh/*.csproj;../../src/Terra.Plugin/*.csproj" SetTargetFramework="TargetFramework=net48" />
+  </ItemGroup>
+</Project>
