@@ -1,3 +1,4 @@
+using Terra.UI;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -36,14 +37,14 @@ public sealed class TerrainPrinterCheck : TerraCommand
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain solid");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainprintercheck.01"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
 			GetOption val2 = new GetOption();
-			((GetBaseClass)val2).SetCommandPrompt("Machine profile");
+			((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainprintercheck.02"));
 			string[] source = MachineProfile.Presets.Select((MachineProfile p) => p.Name).ToArray();
-			((GetBaseClass)val2).AddOptionList("Profile", (IEnumerable<string>)source.Select((string n) => new string(n.Where(char.IsLetterOrDigit).ToArray())).ToArray(), 0);
+			((GetBaseClass)val2).AddOptionList(Ui.Opt("Profile"), Ui.OptList((IEnumerable<string>)source.Select((string n) => new string(n.Where(char.IsLetterOrDigit).ToArray())).ToArray()), 0);
 			((GetBaseClass)val2).AcceptNothing(true);
 			GetResult val3 = val2.Get();
 			if ((int)val3 != 1)
@@ -63,7 +64,7 @@ public sealed class TerrainPrinterCheck : TerraCommand
 					(double[] v, int[] t) tuple = Meshes.ToArrays(val4);
 					double[] item = tuple.v;
 					int[] item2 = tuple.t;
-					double unitsToMm = RhinoMath.UnitScale(doc.ModelUnitSystem, (UnitSystem)2);
+					double unitsToMm = RhinoUnits.Scale(doc.ModelUnitSystem, (UnitSystem)2);
 					ReadinessReport readinessReport = PrinterReadiness.Check(item, item2, profile, unitsToMm);
 					RhinoApp.WriteLine(readinessReport.ToText());
 					string path = Path.Combine(Path.GetTempPath(), "terrain-printer-check.html");

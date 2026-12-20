@@ -155,7 +155,7 @@ public sealed class StylePreset
 		Text("name", Name, 1, 80, e);
 		Text("description", Description, 0, 500, e);
 		Text("author", Author, 0, 80, e);
-		if (!Enum.TryParse<ColorMode>(ColorMode, ignoreCase: true, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(ColorMode, out var _))
+		if (!Enum.TryParse<ColorMode>(ColorMode, ignoreCase: true, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(ColorMode, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var _))
 		{
 			e.Add("colorMode '" + ColorMode + "' is not a colour mode");
 		}
@@ -336,7 +336,7 @@ public sealed class StylePreset
 		{
 			if (!Compat.IsFinite(v) || v < lo || v > hi)
 			{
-				e.Add($"{what} = {v:G6} is outside {lo:G6} to {hi:G6}");
+				e.Add(System.FormattableString.Invariant($"{what} = {v:G6} is outside {lo:G6} to {hi:G6}"));
 			}
 		}
 	}

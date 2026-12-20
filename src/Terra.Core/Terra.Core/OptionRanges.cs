@@ -214,7 +214,7 @@ public static class OptionRanges
 				int value3 = array.FirstOrDefault((int c) => c < 1 || c > 67);
 				if (array.Any((int c) => c < 1 || c > 67))
 				{
-					error = $"class {value3} is outside 1 to 67 (ASPRS / IGN LiDAR HD classes).";
+					error = $"class {value3} is outside 1 to 67 (the ASPRS LAS classes and their extensions).";
 					return false;
 				}
 			}

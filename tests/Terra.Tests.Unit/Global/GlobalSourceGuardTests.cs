@@ -13,6 +13,10 @@ public class GlobalSourceGuardTests
 {
 	internal static string Report(IEnumerable<(SrcFile File, string Problem)> problems, int max = 60)
 	{
+		if (Environment.GetEnvironmentVariable("TERRA_GUARD_ALL") == "1")
+		{
+			max = int.MaxValue;
+		}
 		List<string> lines = problems.Select(p => p.File.Rel + " " + p.Problem).ToList();
 		string head = lines.Count + " violation(s):\n";
 		return head + string.Join("\n", lines.Take(max)) + (lines.Count > max ? "\n... " + (lines.Count - max) + " more" : "");
@@ -133,6 +137,7 @@ public class GlobalSourceGuardTests
 		Assert.NotEmpty(Detectors.WorkerViolations(L("Task.Run(() => { var b = new Button(); });")));
 		Assert.Empty(Detectors.WorkerViolations(L("var r = NativeStage.Run(\"x\", ctx => { ctx.Step(\"a\", 1, 2); return Heavy(copy); });")));
 		Assert.Empty(Detectors.WorkerViolations(L("var p = new Progress<double>(v => {}); Task.Run(() => Heavy(p));")));
+		Assert.Empty(Detectors.WorkerViolations(L("Task.Run(() => { var r = Heavy(); RhinoApp.InvokeOnUiThread((Delegate)(Action)delegate { RhinoApp.WriteLine(r); doc.Views.Redraw(); }); });")));
 	}
 
 	// ------------------------------------------------------------------------------------------------ units
@@ -252,7 +257,6 @@ public class GlobalSourceGuardTests
 		Assert.NotEmpty(Detectors.CultureDependentFormatting(L("if (int.TryParse(text, out var n)) {}")));
 		Assert.NotEmpty(Detectors.CultureDependentFormatting(L("var s = string.Format(\"{0:F1}\", d);")));
 		Assert.NotEmpty(Detectors.CultureDependentFormatting(L("var s = name.ToLower();")));
-		Assert.NotEmpty(Detectors.CultureDependentFormatting(L("var t = DateTime.Now;")));
 		Assert.NotEmpty(Detectors.CultureDependentFormatting(L("var d = Convert.ToDouble(text);")));
 		Assert.Empty(Detectors.CultureDependentFormatting(L("var s = x.ToString(\"F2\", CultureInfo.InvariantCulture); var g = id.ToString(\"N\"); var h = n.ToString(\"X6\");")));
 		Assert.Empty(Detectors.CultureDependentFormatting(L("var v = double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture); int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n);")));

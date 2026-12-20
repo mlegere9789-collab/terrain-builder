@@ -227,7 +227,7 @@ public static class MosaicExport
 				NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals
 			}), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			string text4 = AuditReportWriter.ToHtml(auditReport);
-			string text5 = $"<h1>GeoTIFF mosaic export</h1><p>{WebHtml(text)}: {gridWindow.Cols:N0} x {gridWindow.Rows:N0} nodes, EPSG {WebHtml(info.Horizontal)}; the file was read back and compared with the mosaic at every node: " + (flag ? "<b>PASS</b> (identical)" : "<b>FAIL</b>") + ".</p><p>" + WebHtml(Credit.Line(attribution)) + "</p>";
+			string text5 = System.FormattableString.Invariant($"<h1>GeoTIFF mosaic export</h1><p>{WebHtml(text)}: {gridWindow.Cols:N0} x {gridWindow.Rows:N0} nodes, EPSG {WebHtml(info.Horizontal)}; the file was read back and compared with the mosaic at every node: ") + (flag ? "<b>PASS</b> (identical)" : "<b>FAIL</b>") + ".</p><p>" + WebHtml(Credit.Line(attribution)) + "</p>";
 			int num9 = text4.IndexOf("<body>", StringComparison.Ordinal);
 			text4 = ((num9 >= 0) ? (text4.Substring(0, num9 + 6) + text5 + text4.Substring(num9 + 6)) : (text5 + text4));
 			File.WriteAllText(text3, text4, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));

@@ -182,17 +182,17 @@ public static class PhotoTexture
 				Width = cp.Width,
 				Height = cp.Height,
 				Georeference = cp.Camera.Source,
-				Crs = "EPSG:2154",
+				Crs = "",
 				RmsMetres = null,
 				CameraRmsPixels = cp.Camera.RmsPixels
 			};
-			string obj2 = $"focal {cp.Camera.Fx:0.#} px, position {cp.Camera.C[0]:0.##},{cp.Camera.C[1]:0.##},{cp.Camera.C[2]:0.##}";
+			string obj2 = System.FormattableString.Invariant($"focal {cp.Camera.Fx:0.#} px, position {cp.Camera.C[0]:0.##},{cp.Camera.C[1]:0.##},{cp.Camera.C[2]:0.##}");
 			double? rmsPixels = cp.Camera.RmsPixels;
 			object obj3;
 			if (rmsPixels.HasValue)
 			{
 				double valueOrDefault = rmsPixels.GetValueOrDefault();
-				obj3 = $", reprojection RMS {valueOrDefault:0.###} px over {cp.Camera.ControlPoints} control points";
+				obj3 = System.FormattableString.Invariant($", reprojection RMS {valueOrDefault:0.###} px over {cp.Camera.ControlPoints} control points");
 			}
 			else
 			{

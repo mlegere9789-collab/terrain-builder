@@ -236,7 +236,7 @@ public static class DerivedCommands
 		using PipelineResult pipelineResult = Load(a);
 		string outDir = OutDir(a);
 		List<Polyline> contours = pipelineResult.Contours;
-		o2.WriteLine($"{contours.Count} contour lines, {pipelineResult.Derived.ContourSets.Sum((ContourSet s) => s.TotalLength):F1} m long, interval {pipelineResult.Job.Style.ContourInterval:G6} m, index every {pipelineResult.Job.Style.IndexInterval}, smoothing {pipelineResult.Job.Derived.Contours.Smoothing}");
+		o2.WriteLine(System.FormattableString.Invariant($"{contours.Count} contour lines, {pipelineResult.Derived.ContourSets.Sum((ContourSet s) => s.TotalLength):F1} m long, interval {pipelineResult.Job.Style.ContourInterval:G6} m, index every {pipelineResult.Job.Style.IndexInterval}, smoothing {pipelineResult.Job.Derived.Contours.Smoothing}"));
 		if (pipelineResult.Derived.ContoursSmoothed)
 		{
 			o2.WriteLine(Messages.W308());
@@ -322,7 +322,7 @@ public static class DerivedCommands
 			}
 		}
 		SectionResult sectionResult = SectionBuilder.Cut(modelPart.Surface.Vertices, modelPart.Surface.Triangles, list);
-		o.WriteLine($"profile length {sectionResult.PathLength:F3} m, z {sectionResult.MinZ:F3} to {sectionResult.MaxZ:F3} m, ascent {sectionResult.TotalAscent:F3} m, descent {sectionResult.TotalDescent:F3} m, surface length {sectionResult.Length3D:F3} m, {sectionResult.Runs.Count} run(s)" + (sectionResult.HasGaps ? $", {sectionResult.Gaps.Count} gap(s) (outside the data)" : ""));
+		o.WriteLine(System.FormattableString.Invariant($"profile length {sectionResult.PathLength:F3} m, z {sectionResult.MinZ:F3} to {sectionResult.MaxZ:F3} m, ascent {sectionResult.TotalAscent:F3} m, descent {sectionResult.TotalDescent:F3} m, surface length {sectionResult.Length3D:F3} m, {sectionResult.Runs.Count} run(s)") + (sectionResult.HasGaps ? $", {sectionResult.Gaps.Count} gap(s) (outside the data)" : ""));
 		DxfVersion version = ((!(Val(a, "--dxf-version") ?? "r2000").Equals("r12", StringComparison.OrdinalIgnoreCase)) ? DxfVersion.R2000 : DxfVersion.R12);
 		string attribution = pipelineResult.Job.Verify.Attribution;
 		string text4 = OutPath(a, "--csv", outDir, "profile.csv");
@@ -477,7 +477,7 @@ public static class DerivedCommands
 		{
 			string path2 = ((pipelineResult.Parts.Count == 1) ? text : Path.Combine(Path.GetDirectoryName(text) ?? ".", Path.GetFileNameWithoutExtension(text) + $"_{++num}.tif"));
 			double[] array = GridCurvature.ComputeWindow(pipelineResult.Source, part.Surface.Window, kind, curvatureMethod).values.Where(Compat.IsFinite).ToArray();
-			o.WriteLine($"{part.Name}: {kind.ToString().ToLowerInvariant()} curvature ({curvatureMethod}) 1/m: min {array.Min():G5} max {array.Max():G5} mean {array.Average():G5} over {array.Length:N0} nodes");
+			o.WriteLine(System.FormattableString.Invariant($"{part.Name}: {kind.ToString().ToLowerInvariant()} curvature ({curvatureMethod}) 1/m: min {array.Min():G5} max {array.Max():G5} mean {array.Average():G5} over {array.Length:N0} nodes"));
 			GridCurvature.WriteGeoTiff(path2, pipelineResult.Source, part.Surface.Window, kind, curvatureMethod, pipelineResult.Job.Verify.Attribution);
 			using GeoTiffSource geoTiffSource = new GeoTiffSource(path2);
 			Seal(pipelineResult, o, path2, "curvature-geotiff", (geoTiffSource.Info.Cols == part.Surface.Window.Cols && geoTiffSource.Info.Rows == part.Surface.Window.Rows) ? 0.0 : double.PositiveInfinity);
@@ -540,7 +540,7 @@ public static class DerivedCommands
 			num4 = Math.Max(num4, info.Y(window.Row0));
 		}
 		GridOverlayResult gridOverlayResult = GridOverlay.Build(num, num2, num3, num4, grid);
-		o.WriteLine($"grid interval {gridOverlayResult.Interval:G6} m, {gridOverlayResult.Lines.Count((GridLine l) => l.IsEasting)} easting lines, {gridOverlayResult.Lines.Count((GridLine l) => !l.IsEasting)} northing lines");
+		o.WriteLine(System.FormattableString.Invariant($"grid interval {gridOverlayResult.Interval:G6} m, {gridOverlayResult.Lines.Count((GridLine l) => l.IsEasting)} easting lines, {gridOverlayResult.Lines.Count((GridLine l) => !l.IsEasting)} northing lines"));
 		Drawing2D drawing2D = GridOverlay.ToDrawing(gridOverlayResult);
 		drawing2D.Credit = pipelineResult.Job.Verify.Attribution;
 		string text = OutPath(a, "--svg", outDir, "grid.svg");

@@ -152,15 +152,15 @@ public static class Auditor
 		}
 		if (num6 > 1E-06 && opt2.AllowResampling)
 		{
-			Add("A-07", "Grid alignment", "WARN", $"residual {num6:E2} grid steps: off-grid tiles will be resampled by the chosen policy and reported", new Msg("W320", Severity.Warn, "Some tiles are off the common grid and will be resampled.", $"residual {num6:E2} steps", "Heights at resampled nodes are interpolated, not source nodes."));
+			Add("A-07", "Grid alignment", "WARN", System.FormattableString.Invariant($"residual {num6:E2} grid steps: off-grid tiles will be resampled by the chosen policy and reported"), new Msg("W320", Severity.Warn, "Some tiles are off the common grid and will be resampled.", System.FormattableString.Invariant($"residual {num6:E2} steps"), "Heights at resampled nodes are interpolated, not source nodes."));
 		}
 		else if (num6 > 1E-06)
 		{
-			Add("A-07", "Grid alignment", "BLOCK", $"residual {num6:E2} grid steps", Messages.E205(num6));
+			Add("A-07", "Grid alignment", "BLOCK", System.FormattableString.Invariant($"residual {num6:E2} grid steps"), Messages.E205(num6));
 		}
 		else
 		{
-			Add("A-07", "Grid alignment", "PASS", $"all tiles on integer steps of one grid (max residual {num6:E1} steps)");
+			Add("A-07", "Grid alignment", "PASS", System.FormattableString.Invariant($"all tiles on integer steps of one grid (max residual {num6:E1} steps)"));
 		}
 		List<TileInfo> list4 = ok.Where((TileInfo t) => t.NameInfo != null).ToList();
 		object obj = opt2.AoiArea;
@@ -196,7 +196,7 @@ public static class Auditor
 					{
 						double num13 = Math.Min(100.0, 100.0 * item5.AoiOverlapFraction);
 						long value2 = (long)(item5.AoiOverlapM2 / (step * step));
-						value = MissingTileMap.Effect(item5, aoi) + $"; about {value2:N0} of its nodes ({F(num13, 1)}%) will be empty";
+						value = MissingTileMap.Effect(item5, aoi) + System.FormattableString.Invariant($"; about {value2:N0} of its nodes ({F(num13, 1)}%) will be empty");
 						m2 = PolicyMessages.W381(item5.Key, num13);
 					}
 					else
@@ -231,7 +231,7 @@ public static class Auditor
 				num15 += Overlap(ok[k].Grid, ok[l].Grid);
 			}
 		}
-		Add("A-09", "Overlap or duplicate nodes", (num15 == 0L) ? "PASS" : "WARN", (num15 == 0L) ? "no tile shares a node position" : $"{num15:N0} nodes covered by more than one tile; choose an overlap rule");
+		Add("A-09", "Overlap or duplicate nodes", (num15 == 0L) ? "PASS" : "WARN", (num15 == 0L) ? "no tile shares a node position" : System.FormattableString.Invariant($"{num15:N0} nodes covered by more than one tile; choose an overlap rule"));
 		bool? seamsExact = null;
 		bool seamRatioOk = true;
 		string text = "";
@@ -296,7 +296,7 @@ public static class Auditor
 			num23 += stats.NodataCount;
 			double num24 = 100.0 * (double)stats.NodataCount / (double)item7.Grid.NodeCount;
 			(int, int, int, int) value3 = stats.NodataBox.Value;
-			Add("A-11", "Nodata census: " + item7.Name, "WARN", $"{stats.NodataCount:N0} nodes ({F(num24, 2)}%), bounding box cols {value3.Item1}-{value3.Item3}, rows {value3.Item2}-{value3.Item4}; mask image: {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png", Messages.W302(stats.NodataCount, num24, TileKey(item7)));
+			Add("A-11", "Nodata census: " + item7.Name, "WARN", System.FormattableString.Invariant($"{stats.NodataCount:N0} nodes ({F(num24, 2)}%), bounding box cols {value3.Item1}-{value3.Item3}, rows {value3.Item2}-{value3.Item4}; mask image: {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png"), Messages.W302(stats.NodataCount, num24, TileKey(item7)));
 		}
 		if (num23 == 0L)
 		{
@@ -307,7 +307,7 @@ public static class Auditor
 			TileStats stats2 = item8.Stats;
 			if (stats2.NanCount > 0)
 			{
-				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", $"{stats2.NanCount:N0} NaN or infinite values", new Msg("E125", Severity.Block, "The file contains NaN or infinite elevations.", item8.Name, "Repair or replace the file."));
+				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", System.FormattableString.Invariant($"{stats2.NanCount:N0} NaN or infinite values"), new Msg("E125", Severity.Block, "The file contains NaN or infinite elevations.", item8.Name, "Repair or replace the file."));
 			}
 			else if (stats2.Valid > 0 && ((double)stats2.Min < opt2.MinPlausibleZ || (double)stats2.Max > opt2.MaxPlausibleZ))
 			{
@@ -319,7 +319,7 @@ public static class Auditor
 			Add("A-12", "Value sanity", "PASS", $"min {F(ok.Min((TileInfo t) => t.Stats.Min), 2)} m, max {F(ok.Max((TileInfo t) => t.Stats.Max), 2)} m, mean {F(ok.Sum((TileInfo t) => t.Stats.Mean * (double)t.Stats.Valid) / (double)Math.Max(1L, ok.Sum((TileInfo t) => t.Stats.Valid)), 2)} m; no NaN or infinity");
 		}
 		long num25 = ok.Sum((TileInfo t) => t.Stats.Spikes);
-		Add("A-13", "Spike and pit detection", (num25 > 0) ? "WARN" : "PASS", $"{num25:N0} isolated nodes differ from all 8 neighbours by more than {F(opt2.SpikeThreshold, 1)} m (reported, never removed)");
+		Add("A-13", "Spike and pit detection", (num25 > 0) ? "WARN" : "PASS", System.FormattableString.Invariant($"{num25:N0} isolated nodes differ from all 8 neighbours by more than {F(opt2.SpikeThreshold, 1)} m (reported, never removed)"));
 		List<FlatArea> list7 = FlatAreaLabeller.Join(ok);
 		List<FlatArea> list8 = list7.Where((FlatArea f) => f.AreaM2 >= opt2.WaterFlatArea).ToList();
 		if (list8.Count > 0)
@@ -347,11 +347,11 @@ public static class Auditor
 			{
 				string text2 = t.Sidecar?.Fields.FirstOrDefault<KeyValuePair<string, string>>((KeyValuePair<string, string> f) => f.Key.Contains("nombre_points", StringComparison.OrdinalIgnoreCase)).Value;
 				long result;
-				return (text2 == null || !long.TryParse(text2, out result)) ? 0 : result;
+				return (text2 == null || !long.TryParse(text2, NumberStyles.Integer, CultureInfo.InvariantCulture, out result)) ? 0 : result;
 			});
-			string ev2 = $"acquired {dateTime3:yyyy-MM-dd} to {dateTime2:yyyy-MM-dd}" + ((F2("code_mission").Length > 0) ? ("; mission " + F2("code_mission")) : "") + ((F2("date_edition").Length > 0) ? ("; edition " + F2("date_edition")) : "") + ((num26 > 0) ? $"; {num26:N0} points in the sidecars" : "") + ((F2("capteur").Length > 0) ? ("; sensors " + F2("capteur")) : "");
-			census = new CaptureCensus(dateTime3.ToString("yyyy-MM-dd"), dateTime2.ToString("yyyy-MM-dd"), F2("code_mission"), F2("date_edition"), F2("capteur"), num26, ok.Count);
-			Add("A-15", "Capture-date census", ((dateTime2 - dateTime3).TotalDays > 365.0) ? "WARN" : "INFO", ev2, Messages.W307(dateTime3.ToString("yyyy-MM-dd"), dateTime2.ToString("yyyy-MM-dd")));
+			string ev2 = System.FormattableString.Invariant($"acquired {dateTime3:yyyy-MM-dd} to {dateTime2:yyyy-MM-dd}") + ((F2("code_mission").Length > 0) ? ("; mission " + F2("code_mission")) : "") + ((F2("date_edition").Length > 0) ? ("; edition " + F2("date_edition")) : "") + ((num26 > 0) ? System.FormattableString.Invariant($"; {num26:N0} points in the sidecars") : "") + ((F2("capteur").Length > 0) ? ("; sensors " + F2("capteur")) : "");
+			census = new CaptureCensus(dateTime3.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), dateTime2.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), F2("code_mission"), F2("date_edition"), F2("capteur"), num26, ok.Count);
+			Add("A-15", "Capture-date census", ((dateTime2 - dateTime3).TotalDays > 365.0) ? "WARN" : "INFO", ev2, Messages.W307(dateTime3.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), dateTime2.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
 		}
 		bool flag2 = ok.Any((TileInfo t) => t.NameInfo != null || (t.Sidecar?.Fields.Values.Any((string v) => v.Contains("IGN", StringComparison.OrdinalIgnoreCase)) ?? false));
 		string named = (opt2.Attribution ?? "").Trim();
@@ -375,7 +375,7 @@ public static class Auditor
 			{
 				Estimate estimate = Estimator.For(valueOrDefault, opt2.Surface);
 				bool flag3 = estimate.Faces > opt2.Surface.FaceBudget;
-				Add("A-17", "Memory and face estimates", flag3 ? "WARN" : "PASS", $"{estimate.Nodes:N0} nodes, about {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} MB, about {estimate.Seconds:F0} s ({estimate.Basis})", flag3 ? Messages.W309((double)estimate.Faces / 1000000.0, (double)opt2.Surface.FaceBudget / 1000000.0) : null);
+				Add("A-17", "Memory and face estimates", flag3 ? "WARN" : "PASS", System.FormattableString.Invariant($"{estimate.Nodes:N0} nodes, about {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} MB, about {estimate.Seconds:F0} s ({estimate.Basis})"), flag3 ? Messages.W309((double)estimate.Faces / 1000000.0, (double)opt2.Surface.FaceBudget / 1000000.0) : null);
 				goto IL_2422;
 			}
 		}
@@ -517,7 +517,7 @@ public static class Auditor
 
 	private static IEnumerable<DateTime> ExtractDates(string s)
 	{
-		foreach (Match item in Regex.Matches(s, "\\d{4}-\\d{2}-\\d{2}"))
+		foreach (Match item in Regex.Matches(s, "\\d{4}-\\d{2}-\\d{2}", RegexOptions.CultureInvariant))
 		{
 			if (DateTime.TryParseExact(item.Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var result))
 			{

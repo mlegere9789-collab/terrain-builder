@@ -302,7 +302,7 @@ public static class GisExport
 		{
 			text = text.Substring(0, num);
 		}
-		string text2 = (ModelCrsIsL93(text) ? "2154" : Regex.Match(text, "(\\d{4,6})\\s*$").Value);
+		string text2 = (ModelCrsIsL93(text) ? "2154" : Regex.Match(text, "(\\d{4,6})\\s*$", RegexOptions.CultureInvariant).Value);
 		StringBuilder stringBuilder = new StringBuilder("{\"type\":\"FeatureCollection\",\"name\":\"" + ((text2.Length > 0) ? ("contours_EPSG" + text2) : "contours") + "\",");
 		if (text2.Length > 0)
 		{

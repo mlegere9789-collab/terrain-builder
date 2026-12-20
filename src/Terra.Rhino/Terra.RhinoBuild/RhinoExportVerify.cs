@@ -134,9 +134,9 @@ public static class RhinoExportVerify
 					bool flag = item4 || item8;
 					double num5 = ReimportMeasure.FileTolerance(item2, flag);
 					Aoi aoi = AoiOfMesh(item2, xf, aois);
-					RoundTripError roundTripError = ReimportMeasure.Measure(text, path, bytes, item2, item3, val.IsClosed ? original.TopTriangles : 0, item5, item6, item7, val.IsClosed, src, aoi, xf, original.EffectiveError, num5, num4 <= Math.Max(num5, 1E-09), $"document units {units}; bounding box corners differ by {num4:G4}", flag ? "single precision (Rhino mesh)" : "double precision");
+					RoundTripError roundTripError = ReimportMeasure.Measure(text, path, bytes, item2, item3, val.IsClosed ? original.TopTriangles : 0, item5, item6, item7, val.IsClosed, src, aoi, xf, original.EffectiveError, num5, num4 <= Math.Max(num5, 1E-09), System.FormattableString.Invariant($"document units {units}; bounding box corners differ by {num4:G4}"), flag ? "single precision (Rhino mesh)" : "double precision");
 					list.Add(ReimportMeasure.ToResult(roundTripError, text));
-					list2.Add($"{text}: max vertex dev {roundTripError.MaxVertexDeviation:G4} (limit {roundTripError.VertexTolerance:G3}); node |dz| {roundTripError.MaxNodeDeviation:G4} m (limit {roundTripError.NodeTolerance:G3}); faces {roundTripError.ReimportFaces:N0}/{roundTripError.Faces:N0}{(roundTripError.Passed ? " PASS" : " FAIL")}");
+					list2.Add(System.FormattableString.Invariant($"{text}: max vertex dev {roundTripError.MaxVertexDeviation:G4} (limit {roundTripError.VertexTolerance:G3}); node |dz| {roundTripError.MaxNodeDeviation:G4} m (limit {roundTripError.NodeTolerance:G3}); faces {roundTripError.ReimportFaces:N0}/{roundTripError.Faces:N0}{(roundTripError.Passed ? " PASS" : " FAIL")}"));
 					continue;
 				}
 			}
@@ -166,9 +166,9 @@ public static class RhinoExportVerify
 					double num13 = 1E-06 * num12;
 					bool flag2 = val3.Faces.Count == val4.Faces.Count;
 					bool flag3 = num4 <= num13 && num10 <= 1E-06 && num11 <= 1E-06 && flag2 && ((CommonObject)val4).IsValid;
-					RoundTripError t2 = new RoundTripError(text, path, bytes, val3.Faces.Count, val4.Faces.Count, num4, num13, num6, num7, num10, 1E-06, double.NaN, 0.0, num4 <= num13, $"document units {units}; bounding box corners differ by {num4:G4}", "Brep", flag3, $"Brep: compared by volume, area (relative difference {num11:G3}), face count and bounding box; node re-sampling needs a mesh (use Output = Both to export the verified mesh as well). Imported Brep valid: {((CommonObject)val4).IsValid}.");
+					RoundTripError t2 = new RoundTripError(text, path, bytes, val3.Faces.Count, val4.Faces.Count, num4, num13, num6, num7, num10, 1E-06, double.NaN, 0.0, num4 <= num13, System.FormattableString.Invariant($"document units {units}; bounding box corners differ by {num4:G4}"), "Brep", flag3, System.FormattableString.Invariant($"Brep: compared by volume, area (relative difference {num11:G3}), face count and bounding box; node re-sampling needs a mesh (use Output = Both to export the verified mesh as well). Imported Brep valid: {((CommonObject)val4).IsValid}."));
 					list.Add(ReimportMeasure.ToResult(t2, text));
-					list2.Add($"{text}: Brep volume rel diff {num10:G3}, area rel diff {num11:G3}, faces {val4.Faces.Count}/{val3.Faces.Count}{(flag3 ? " PASS" : " FAIL")}");
+					list2.Add(System.FormattableString.Invariant($"{text}: Brep volume rel diff {num10:G3}, area rel diff {num11:G3}, faces {val4.Faces.Count}/{val3.Faces.Count}{(flag3 ? " PASS" : " FAIL")}"));
 					continue;
 				}
 			}
@@ -212,7 +212,7 @@ public static class RhinoExportVerify
 			bool item4 = tuple.singlePrecision;
 			double num = CornerDistance(bb, ((GeometryBase)val).GetBoundingBox(true));
 			double val2 = ReimportMeasure.FileTolerance(part.Vertices, item4);
-			RoundTripError t = ReimportMeasure.Measure(res, part, format2, path, bytes, item, item2, item3, item4, num <= Math.Max(val2, 1E-09), $"document units {doc.ModelUnitSystem}; bounding box corners differ by {num:G4}");
+			RoundTripError t = ReimportMeasure.Measure(res, part, format2, path, bytes, item, item2, item3, item4, num <= Math.Max(val2, 1E-09), System.FormattableString.Invariant($"document units {doc.ModelUnitSystem}; bounding box corners differ by {num:G4}"));
 			list.Add(ReimportMeasure.ToResult(t, format2));
 		}
 		return list;

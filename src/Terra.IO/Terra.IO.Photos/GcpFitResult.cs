@@ -19,6 +19,6 @@ public sealed class GcpFitResult
 
 	public override string ToString()
 	{
-		return $"{Model} fit of {Residuals.Length} control points, RMS {RmsGround:G4}, max {MaxResidual:G4}";
+		return System.FormattableString.Invariant($"{Model} fit of {Residuals.Length} control points, RMS {RmsGround:G4}, max {MaxResidual:G4}");
 	}
 }

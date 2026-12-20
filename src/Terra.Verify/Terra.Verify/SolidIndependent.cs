@@ -31,7 +31,7 @@ public static class SolidIndependent
 				return "independent measures n/a (no upward faces)";
 			}
 			CultureInfo invariantCulture = CultureInfo.InvariantCulture;
-			return $"surface area mesh {Mesh.Area.ToString("R", invariantCulture)} vs independent {Independent.Area.ToString("R", invariantCulture)} (relative {AreaRel:E2}); volume centroid mesh ({Mesh.Cx:F6}, {Mesh.Cy:F6}, {Mesh.Cz:F6}) vs independent ({Independent.Cx:F6}, {Independent.Cy:F6}, {Independent.Cz:F6}) (max difference {CentroidDifference:E2}); method: {Independent.Method}{((Independent.Rules.Length > 0) ? ("; " + Independent.Rules) : "")}";
+			return System.FormattableString.Invariant($"surface area mesh {Mesh.Area.ToString("R", invariantCulture)} vs independent {Independent.Area.ToString("R", invariantCulture)} (relative {AreaRel:E2}); volume centroid mesh ({Mesh.Cx:F6}, {Mesh.Cy:F6}, {Mesh.Cz:F6}) vs independent ({Independent.Cx:F6}, {Independent.Cy:F6}, {Independent.Cz:F6}) (max difference {CentroidDifference:E2}); method: {Independent.Method}{((Independent.Rules.Length > 0) ? ("; " + Independent.Rules) : "")}");
 		}
 	}
 
@@ -434,7 +434,7 @@ public static class SolidIndependent
 				}
 				volume = kahan.Sum - kahan3.Sum;
 				rulesOk = num8 == 0;
-				rules = $"{num9:N0} floor faces, {num8:N0} not on a whole number of {spec.Sheet.ToString("G6", CultureInfo.InvariantCulture)} sheets above the base elevation";
+				rules = System.FormattableString.Invariant($"{num9:N0} floor faces, {num8:N0} not on a whole number of {spec.Sheet.ToString("G6", CultureInfo.InvariantCulture)} sheets above the base elevation");
 				Kahan kahan4 = default(Kahan);
 				for (int l = 0; l < nt; l++)
 				{
@@ -719,19 +719,19 @@ public static class SolidIndependent
 		if (num20 > 0)
 		{
 			flag = false;
-			list.Add($"{num20:N0} vertices are not offset exactly along their vertex normal (largest difference {val.ToString("E2", CultureInfo.InvariantCulture)})");
+			list.Add(System.FormattableString.Invariant($"{num20:N0} vertices are not offset exactly along their vertex normal (largest difference {val.ToString("E2", CultureInfo.InvariantCulture)})"));
 		}
 		if (num21 > 0)
 		{
 			flag = false;
-			list.Add($"{num21:N0} vertices are offset to the wrong side of the surface");
+			list.Add(System.FormattableString.Invariant($"{num21:N0} vertices are offset to the wrong side of the surface"));
 		}
 		if (num33 > 0)
 		{
 			flag = false;
-			list.Add($"{num33:N0} bottom triangles are inverted: the offset surface folds");
+			list.Add(System.FormattableString.Invariant($"{num33:N0} bottom triangles are inverted: the offset surface folds"));
 		}
-		string text = $"{num22:N0} offsets of exactly the thickness {shellThickness.ToString("R", CultureInfo.InvariantCulture)} " + ((spec.ShellSmoothing == 0) ? "along the exact vertex normals" : $"along vertex normals smoothed with {spec.ShellSmoothing} passes (direction checked to be on the outer side)") + ", none inverted";
+		string text = System.FormattableString.Invariant($"{num22:N0} offsets of exactly the thickness {shellThickness.ToString("R", CultureInfo.InvariantCulture)} ") + ((spec.ShellSmoothing == 0) ? "along the exact vertex normals" : $"along vertex normals smoothed with {spec.ShellSmoothing} passes (direction checked to be on the outer side)") + ", none inverted";
 		return (Volume: sum, Cx: (sum != 0.0) ? (mx.Sum / sum + ox) : double.NaN, Cy: (sum != 0.0) ? (my.Sum / sum + oy) : double.NaN, Cz: (sum != 0.0) ? (mz.Sum / sum + oz) : double.NaN, Ok: flag, Rules: flag ? text : string.Join("; ", list));
 		void Face(int p0, int p1, int p2)
 		{

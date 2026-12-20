@@ -33,7 +33,7 @@ public static class PointCloudAudit
 		foreach (CloudInfo item2 in list2.Where((CloudInfo c) => c.MeshFaces > 0))
 		{
 			bool flag = item2.MeshFaces * 10 >= Math.Max(1L, item2.PointCount);
-			list.Add(new AuditItem("A-01", (flag ? "Mesh read as points" : "Faces ignored") + ": " + item2.Name, flag ? "WARN" : "INFO", $"{item2.MeshFaces:N0} faces ignored; the {item2.PointCount:N0} vertices are read as points", flag ? ReaderMessages.W338(item2.Name, item2.MeshFaces, item2.PointCount) : null));
+			list.Add(new AuditItem("A-01", (flag ? "Mesh read as points" : "Faces ignored") + ": " + item2.Name, flag ? "WARN" : "INFO", System.FormattableString.Invariant($"{item2.MeshFaces:N0} faces ignored; the {item2.PointCount:N0} vertices are read as points"), flag ? ReaderMessages.W338(item2.Name, item2.MeshFaces, item2.PointCount) : null));
 		}
 		foreach (CloudInfo item3 in list2)
 		{
@@ -100,9 +100,9 @@ public static class PointCloudAudit
 			double num = ((j.MinZ > 3200.0) ? (spec / 2.0) : spec);
 			string value = string.Join("; ", from i in Enumerable.Range(0, 256)
 				where j.ByClass[i] > 0
-				select $"{i} {PointMessages.ClassName(i)}: {j.ByClass[i]:N0} ({F(100.0 * (double)j.ByClass[i] / (double)Math.Max(1L, j.Total), 1)}%, {F((double)j.ByClass[i] / Math.Max(1E-09, j.AreaM2))}/m2)");
+				select System.FormattableString.Invariant($"{i} {PointMessages.ClassName(i)}: {j.ByClass[i]:N0} ({F(100.0 * (double)j.ByClass[i] / (double)Math.Max(1L, j.Total), 1)}%, {F((double)j.ByClass[i] / Math.Max(1E-09, j.AreaM2))}/m2)"));
 			long num2 = selected.Sum((int i) => (i < 0 || i >= 256) ? 0 : j.ByClass[i]);
-			string evidence = $"{j.Total:N0} points over {F(j.AreaM2, 0)} m2 = {F(j.PointsPerM2)} points/m2; first returns (pulses) {j.FirstReturns:N0} = {F(j.PulsesPerM2)} pulses/m2{((num > 0.0) ? $" (specification {F(num, 0)} per m2 [S1])" : "")}; selected classes ({text}): {num2:N0} points = {F((double)num2 / Math.Max(1E-09, j.AreaM2))}/m2; withheld {j.Withheld:N0}; classes: {value}";
+			string evidence = System.FormattableString.Invariant($"{j.Total:N0} points over {F(j.AreaM2, 0)} m2 = {F(j.PointsPerM2)} points/m2; first returns (pulses) {j.FirstReturns:N0} = {F(j.PulsesPerM2)} pulses/m2{((num > 0.0) ? $" (specification {F(num, 0)} per m2 [S1])" : "")}; selected classes ({text}): {num2:N0} points = {F((double)num2 / Math.Max(1E-09, j.AreaM2))}/m2; withheld {j.Withheld:N0}; classes: {value}");
 			Msg message = null;
 			string status;
 			if (j.Total == 0L)
@@ -147,7 +147,7 @@ public static class PointCloudAudit
 			}
 			if (j.Withheld > 0)
 			{
-				list.Add(new AuditItem("A-22", "Withheld points: " + item.Name, "INFO", $"{j.Withheld:N0} points flagged withheld are ignored by default", PointMessages.W332(j.Withheld, item.Name)with
+				list.Add(new AuditItem("A-22", "Withheld points: " + item.Name, "INFO", System.FormattableString.Invariant($"{j.Withheld:N0} points flagged withheld are ignored by default"), PointMessages.W332(j.Withheld, item.Name)with
 				{
 					Severity = Severity.Info
 				}));
@@ -181,7 +181,7 @@ public static class PointCloudAudit
 			PointCensus census = item.Census;
 			StringBuilder stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder3 = stringBuilder2;
-			stringBuilder3.Append($"<h3>{E(item.Name)}</h3><p>{census.Total:N0} points, {F(census.AreaM2, 0)} m2 extent, {F(census.PointsPerM2)} points/m2, {census.FirstReturns:N0} first returns = {F(census.PulsesPerM2)} pulses/m2. Format {((E((item.Format.Length > 0) ? item.Format : item.Family)))}, CRS {E(item.Crs)}{((item.CrsAssumed ? " (assumed: the file states none)" : ""))}.</p>");
+			stringBuilder3.Append(System.FormattableString.Invariant($"<h3>{E(item.Name)}</h3><p>{census.Total:N0} points, {F(census.AreaM2, 0)} m2 extent, {F(census.PointsPerM2)} points/m2, {census.FirstReturns:N0} first returns = {F(census.PulsesPerM2)} pulses/m2. Format {((E((item.Format.Length > 0) ? item.Format : item.Family)))}, CRS {E(item.Crs)}{((item.CrsAssumed ? " (assumed: the file states none)" : ""))}.</p>"));
 			stringBuilder.Append("<table><tr><th>Class</th><th>Meaning</th><th>Points</th><th>Share</th><th>Per m2</th></tr>");
 			for (int i = 0; i < 256; i++)
 			{
@@ -189,7 +189,7 @@ public static class PointCloudAudit
 				{
 					stringBuilder2 = stringBuilder;
 					StringBuilder stringBuilder4 = stringBuilder2;
-					stringBuilder4.Append($"<tr><td>{i}</td><td>{E(PointMessages.ClassName(i))}</td><td>{census.ByClass[i]:N0}</td><td>{F(100.0 * (double)census.ByClass[i] / (double)Math.Max(1L, census.Total), 1)}%</td><td>{F((double)census.ByClass[i] / Math.Max(1E-09, census.AreaM2))}</td></tr>");
+					stringBuilder4.Append(System.FormattableString.Invariant($"<tr><td>{i}</td><td>{E(PointMessages.ClassName(i))}</td><td>{census.ByClass[i]:N0}</td><td>{F(100.0 * (double)census.ByClass[i] / (double)Math.Max(1L, census.Total), 1)}%</td><td>{F((double)census.ByClass[i] / Math.Max(1E-09, census.AreaM2))}</td></tr>"));
 				}
 			}
 			stringBuilder.Append("</table>");

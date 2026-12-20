@@ -128,7 +128,7 @@ internal sealed class VerticalConversion
 		{
 			if (!_sModel.TryGetSeparation(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI, out var n))
 			{
-				throw new CrsException($"The point ({lon * 180.0 / Math.PI:F6}, {lat * 180.0 / Math.PI:F6}) is outside the {_sModel.Name} grid.");
+				throw new CrsException(System.FormattableString.Invariant($"The point ({lon * 180.0 / Math.PI:F6}, {lat * 180.0 / Math.PI:F6}) is outside the {_sModel.Name} grid."));
 			}
 			z += n;
 		}
@@ -145,7 +145,7 @@ internal sealed class VerticalConversion
 		{
 			if (!_dModel.TryGetSeparation(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI, out var n))
 			{
-				throw new CrsException($"The point ({lon * 180.0 / Math.PI:F6}, {lat * 180.0 / Math.PI:F6}) is outside the {_dModel.Name} grid.");
+				throw new CrsException(System.FormattableString.Invariant($"The point ({lon * 180.0 / Math.PI:F6}, {lat * 180.0 / Math.PI:F6}) is outside the {_dModel.Name} grid."));
 			}
 			z -= n;
 		}

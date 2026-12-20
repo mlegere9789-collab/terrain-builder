@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using Rhino;
@@ -74,7 +75,7 @@ internal static class Pick
 		{
 			return modelTransform;
 		}
-		RhinoApp.WriteLine("No terrain has been built in this document yet: curve coordinates are read as Lambert-93 metres (times the document unit scale). Build the terrain first, or draw the curve over it, to place the area where the terrain appears.");
+		RhinoApp.WriteLine(Loc.T("cmd.pick.01"));
 		return BuildRunner.TransformFor(doc, TerraPlugin.Instance.LoadDefaults());
 	}
 }

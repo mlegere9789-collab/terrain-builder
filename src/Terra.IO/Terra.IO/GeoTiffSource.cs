@@ -324,7 +324,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			}
 			if (num8 < 0 || num8 > length)
 			{
-				throw new TerraException(Messages.E102(num8, length, fs.Name + $": tag {num5} claims {num8:N0} values"));
+				throw new TerraException(Messages.E102(num8, length, fs.Name + System.FormattableString.Invariant($": tag {num5} claims {num8:N0} values")));
 			}
 			long num10 = num9 * num8;
 			int num11 = (flag ? 8 : 4);
@@ -374,7 +374,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		}
 		if ((long)num14 * (long)num15 > 4000000000u)
 		{
-			throw new TerraException(Messages.E110($"raster of {(long)num14 * (long)num15:N0} nodes is larger than supported", fs.Name));
+			throw new TerraException(Messages.E110(System.FormattableString.Invariant($"raster of {(long)num14 * (long)num15:N0} nodes is larger than supported"), fs.Name));
 		}
 		if (num18 < 1 || num18 > 256)
 		{
@@ -531,7 +531,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		bool flag9 = flag8 && ((Near(dictionary[3078], 49.0) && Near(dictionary[3079], 44.0)) || (Near(dictionary[3078], 44.0) && Near(dictionary[3079], 49.0))) && Near(dictionary[3084], 3.0) && Near(dictionary[3085], 46.5) && Near(dictionary[3086], 700000.0) && Near(dictionary[3087], 6600000.0) && (num38 == 9001 || num38 == 0);
 		string text2 = "";
 		string text3 = "";
-		Match match = Regex.Match(text, "EPSG\\s*:\\s*(\\d{4,5})");
+		Match match = Regex.Match(text, "EPSG\\s*:\\s*(\\d{4,5})", RegexOptions.CultureInvariant);
 		if (num31 > 0 && num31 != 32767)
 		{
 			text2 = "EPSG:" + num31;
@@ -634,7 +634,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		List<string> list = new List<string>();
 		if (tags.TryGetValue(42112, out (int, long, byte[]) value4))
 		{
-			foreach (Match item in Regex.Matches(Encoding.ASCII.GetString(value4.Item3).TrimEnd('\0'), "<Item name=\"DESCRIPTION\" sample=\"(\\d+)\"[^>]*>([^<]*)</Item>"))
+			foreach (Match item in Regex.Matches(Encoding.ASCII.GetString(value4.Item3).TrimEnd('\0'), "<Item name=\"DESCRIPTION\" sample=\"(\\d+)\"[^>]*>([^<]*)</Item>", RegexOptions.CultureInvariant))
 			{
 				if (int.TryParse(item.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var result2) && result2 >= 0 && result2 < num18)
 				{
@@ -660,14 +660,14 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			Dictionary<int, double[]> dictionary2 = new Dictionary<int, double[]>();
 			double num49 = 1.0;
 			double num50 = 0.0;
-			foreach (Match item2 in Regex.Matches(input, "<Item name=\"(SCALE|OFFSET)\"([^>]*)>([^<]+)</Item>"))
+			foreach (Match item2 in Regex.Matches(input, "<Item name=\"(SCALE|OFFSET)\"([^>]*)>([^<]+)</Item>", RegexOptions.CultureInvariant))
 			{
 				if (!double.TryParse(item2.Groups[3].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var result3) || !Compat.IsFinite(result3))
 				{
 					continue;
 				}
 				bool flag11 = item2.Groups[1].Value == "SCALE";
-				Match match4 = Regex.Match(item2.Groups[2].Value, "sample=\"(\\d+)\"");
+				Match match4 = Regex.Match(item2.Groups[2].Value, "sample=\"(\\d+)\"", RegexOptions.CultureInvariant);
 				int result4;
 				if (!match4.Success)
 				{
@@ -953,7 +953,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			long num6 = (long)rowsInChunk * (long)num2;
 			if (num6 > 1073741824)
 			{
-				throw new TerraException(Messages.E110($"a strip or tile of {num6:N0} bytes (the largest compressed chunk read is {1024:N0} MiB)", _path));
+				throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a strip or tile of {num6:N0} bytes (the largest compressed chunk read is {1024:N0} MiB)"), _path));
 			}
 			bool flag;
 			switch (header.Compression)
@@ -971,7 +971,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			}
 			if (flag && num6 > 3000 * num5 + 65536)
 			{
-				throw new TerraException(Messages.E102(num5, num5, _path + $": chunk {index} claims {num6:N0} bytes of pixels in {num5:N0} compressed bytes"));
+				throw new TerraException(Messages.E102(num5, num5, _path + System.FormattableString.Invariant($": chunk {index} claims {num6:N0} bytes of pixels in {num5:N0} compressed bytes")));
 			}
 			int num7 = rowB * num2;
 			int num8 = rowsInChunk * num2;
@@ -991,11 +991,11 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 					long num10 = ZstdDecoder.ContentSize(array3);
 					if (num10 >= 0 && num10 < num7)
 					{
-						throw new TerraException(Messages.E102(num7, num10, _path + $": chunk {index}: the zstd frame states {num10:N0} bytes, the chunk needs {num7:N0}"));
+						throw new TerraException(Messages.E102(num7, num10, _path + System.FormattableString.Invariant($": chunk {index}: the zstd frame states {num10:N0} bytes, the chunk needs {num7:N0}")));
 					}
 					if (num10 < 0 && num6 > 40000 * num5 + 65536)
 					{
-						throw new TerraException(Messages.E102(num5, num5, _path + $": chunk {index} claims {num6:N0} bytes of pixels in {num5:N0} zstd bytes"));
+						throw new TerraException(Messages.E102(num5, num5, _path + System.FormattableString.Invariant($": chunk {index} claims {num6:N0} bytes of pixels in {num5:N0} zstd bytes")));
 					}
 				}
 				else if (header.Compression == 34887)

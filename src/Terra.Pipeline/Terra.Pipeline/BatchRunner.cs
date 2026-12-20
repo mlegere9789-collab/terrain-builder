@@ -107,7 +107,7 @@ public static class BatchRunner
 			if (!opt2.Token.IsCancellationRequested && i < stopAt)
 			{
 				string text2 = list[i];
-				string text3 = $"{i + 1:D3}_{Path.GetFileNameWithoutExtension(text2)}";
+				string text3 = System.FormattableString.Invariant($"{i + 1:D3}_{Path.GetFileNameWithoutExtension(text2)}");
 				string text4 = Path.Combine(opt2.OutDir, text3);
 				Directory.CreateDirectory(text4);
 				string text5 = Path.Combine(text4, "job.log");
@@ -129,7 +129,7 @@ public static class BatchRunner
 				}
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder4 = stringBuilder2;
-				stringBuilder4.AppendLine($"status {jobRunSummary.Status}; exit code {jobRunSummary.ExitCode}; {jobRunSummary.Seconds:F2} s; hash {jobRunSummary.Hash}");
+				stringBuilder4.AppendLine(System.FormattableString.Invariant($"status {jobRunSummary.Status}; exit code {jobRunSummary.ExitCode}; {jobRunSummary.Seconds:F2} s; hash {jobRunSummary.Hash}"));
 				if (jobRunSummary.Error != null)
 				{
 					stringBuilder2 = stringBuilder;

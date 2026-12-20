@@ -166,7 +166,7 @@ public sealed class PointTinModel
 			double num6 = (pts2.Y[i] - pointTinModel.OriginY) * pointTinModel.UnitsPerMetre;
 			if (Math.Abs(num5) >= 268435456.0 || Math.Abs(num6) >= 268435456.0 || !Compat.IsFinite(num5 + num6))
 			{
-				throw new TerraException(new Msg("E173", Severity.Block, $"A point lies more than {num2 / 1000.0:F0} km from the area; the exact predicates need a smaller extent.", $"point {i}", "Choose a smaller area or a coarser lattice."));
+				throw new TerraException(new Msg("E173", Severity.Block, System.FormattableString.Invariant($"A point lies more than {num2 / 1000.0:F0} km from the area; the exact predicates need a smaller extent."), $"point {i}", "Choose a smaller area or a coarser lattice."));
 			}
 			u[i] = (long)Math.Round(num5);
 			v[i] = (long)Math.Round(num6);
@@ -530,7 +530,7 @@ public sealed class PointTinModel
 				return new Pv(x2, y2, PlaneZ(x2, y2), 2, 0, 0, num19 * 2 + (num20 - 2));
 			}
 		}
-		log.Add("clip", $"{_tris.Length / 3:N0} surface triangles, {num2:N0} kept whole, {num:N0} cut to the area, {list.Count / 3:N0} in the result");
+		log.Add("clip", System.FormattableString.Invariant($"{_tris.Length / 3:N0} surface triangles, {num2:N0} kept whole, {num:N0} cut to the area, {list.Count / 3:N0} in the result"));
 		if (list.Count == 0)
 		{
 			throw new TerraException(Messages.E130("the points do not cover any part of the area"));

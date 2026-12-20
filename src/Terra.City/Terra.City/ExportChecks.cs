@@ -435,7 +435,7 @@ public static class ExportChecks
 		Dictionary<string, int> guids = new Dictionary<string, int>(StringComparer.Ordinal);
 		foreach (KeyValuePair<int, (string type, string body)> kv in ents)
 		{
-			Match gm = Regex.Match(kv.Value.body, "^'([0-9A-Za-z_$]{22})'");
+			Match gm = Regex.Match(kv.Value.body, "^'([0-9A-Za-z_$]{22})'", RegexOptions.CultureInvariant);
 			if (gm.Success)
 			{
 				if (guids.ContainsKey(gm.Groups[1].Value))

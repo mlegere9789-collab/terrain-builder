@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -62,7 +63,7 @@ public sealed class TerrainCutFill : TerraCommand
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincutfill.01"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() != 12)
 		{
@@ -74,10 +75,11 @@ public sealed class TerrainCutFill : TerraCommand
 			return (Result)3;
 		}
 		GetOption val3 = new GetOption();
-		((GetBaseClass)val3).SetCommandPrompt("Design surface");
-		int num = ((GetBaseClass)val3).AddOption("Plane");
-		int num2 = ((GetBaseClass)val3).AddOption("TiltedPlane");
-		((GetBaseClass)val3).AddOption("DesignMesh");
+		val3.AcceptNothing(true);
+		((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terraincutfill.02"));
+		int num = ((GetBaseClass)val3).AddOption(Ui.Opt("Plane"));
+		int num2 = ((GetBaseClass)val3).AddOption(Ui.Opt("TiltedPlane"));
+		((GetBaseClass)val3).AddOption(Ui.Opt("DesignMesh"));
 		if ((int)val3.Get() != 3)
 		{
 			return (Result)1;
@@ -87,7 +89,8 @@ public sealed class TerrainCutFill : TerraCommand
 		if (index == num)
 		{
 			GetPoint val4 = new GetPoint();
-			((GetBaseClass)val4).SetCommandPrompt("Pick a point at the design level");
+			val4.AcceptNothing(true);
+			((GetBaseClass)val4).SetCommandPrompt(Loc.T("cmd.terraincutfill.03"));
 			if ((int)val4.Get() != 8)
 			{
 				return (Result)1;
@@ -103,7 +106,8 @@ public sealed class TerrainCutFill : TerraCommand
 				for (int i = 0; i < 3; i++)
 				{
 					GetPoint val6 = new GetPoint();
-					((GetBaseClass)val6).SetCommandPrompt($"Point {i + 1} of 3 on the design plane");
+					val6.AcceptNothing(true);
+					((GetBaseClass)val6).SetCommandPrompt(Loc.F("cmd.terraincutfill.04", i + 1));
 					if ((int)val6.Get() != 8)
 					{
 						return (Result)1;
@@ -129,14 +133,14 @@ public sealed class TerrainCutFill : TerraCommand
 						goto IL_02a8;
 					}
 				}
-				RhinoApp.WriteLine("The three points do not define a usable tilted plane.");
+				RhinoApp.WriteLine(Loc.T("cmd.terraincutfill.05"));
 				return (Result)3;
 			}
 			GetObject val8 = new GetObject
 			{
 				GeometryFilter = (ObjectType)56
 			};
-			((GetBaseClass)val8).SetCommandPrompt("Select the design surface");
+			((GetBaseClass)val8).SetCommandPrompt(Loc.T("cmd.terraincutfill.06"));
 			if ((int)val8.Get() != 12)
 			{
 				return (Result)1;
@@ -165,12 +169,12 @@ public sealed class TerrainCutFill : TerraCommand
 			CutFillResult cutFillResult = CutFill.Compute(verts, tris, design);
 			string jobId;
 			ModelTransform modelTransform = Ui.TransformOf(doc, (Ui.JobOf(doc, val.Object(0).Object(), out jobId) != null) ? jobId : null, val.Object(0).Object());
-			double num5 = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
+			double num5 = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoUnits.Scale((UnitSystem)4, doc.ModelUnitSystem));
 			double num6 = ((modelTransform.Exaggeration > 0.0) ? modelTransform.Exaggeration : 1.0);
 			double num7 = 1.0 / num5;
 			double num8 = num7 * num7 * num7 / num6;
 			double num9 = num7 * num7;
-			RhinoApp.WriteLine($"{cutFillResult.Design}: cut {cutFillResult.Cut * num8:F3} m3 over {cutFillResult.CutArea * num9:F2} m2; fill {cutFillResult.Fill * num8:F3} m3 over {cutFillResult.FillArea * num9:F2} m2; net {cutFillResult.Net * num8:F3} m3 ({((cutFillResult.Net >= 0.0) ? "import" : "export")}); area without a design {cutFillResult.UncoveredArea * num9:F2} m2");
+			RhinoApp.WriteLine(Loc.F("cmd.terraincutfill.07", cutFillResult.Design, cutFillResult.Cut * num8, cutFillResult.CutArea * num9, cutFillResult.Fill * num8, cutFillResult.FillArea * num9, cutFillResult.Net * num8, ((cutFillResult.Net >= 0.0) ? "import" : "export"), cutFillResult.UncoveredArea * num9));
 		}
 		catch (TerraException ex)
 		{

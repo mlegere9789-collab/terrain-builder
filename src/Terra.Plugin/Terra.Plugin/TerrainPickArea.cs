@@ -1,3 +1,4 @@
+using Terra.UI;
 using Rhino;
 using Rhino.Commands;
 using Rhino.DocObjects;
@@ -25,7 +26,7 @@ public sealed class TerrainPickArea : TerraCommand
 			GeometryFilter = (ObjectType)2097164,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select a closed planar curve, or a surface, that outlines the area");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainpickarea.01"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
@@ -44,7 +45,7 @@ public sealed class TerrainPickArea : TerraCommand
 			job2.Aoi = aoi;
 			job2.Document.AoiCurveId = ((val.Object(0).Object().Geometry is Curve) ? val.Object(0).ObjectId.ToString() : "");
 			TerraPlugin.Instance.SaveDefaults(job2);
-			RhinoApp.WriteLine($"Area set from the Rhino object: {aoi.Shape}, {Ui.CrsLabel(doc)} X {aoi.XMin:F2}..{aoi.XMax:F2}, Y {aoi.YMin:F2}..{aoi.YMax:F2}. Nodes are snapped to the source grid when built.");
+			RhinoApp.WriteLine(Loc.F("cmd.terrainpickarea.02", aoi.Shape, Ui.CrsLabel(doc), aoi.XMin, aoi.XMax, aoi.YMin, aoi.YMax));
 			return (Result)0;
 		}
 		return (Result)1;

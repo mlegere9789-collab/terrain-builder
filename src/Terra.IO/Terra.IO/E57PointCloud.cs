@@ -438,7 +438,7 @@ public sealed class E57PointCloud : ScannedPointCloud
 			f.Queue[f.Tail++] = num5;
 			if (f.Available > maxQueued)
 			{
-				throw new TerraException(Messages.E101($"{base.Path}: the E57 byte stream of field {f.Name} holds more values than the {maxQueued:N0} records still to read"));
+				throw new TerraException(Messages.E101(System.FormattableString.Invariant($"{base.Path}: the E57 byte stream of field {f.Name} holds more values than the {maxQueued:N0} records still to read")));
 			}
 		}
 	}

@@ -104,7 +104,7 @@ public sealed class GeocentricGridShift
 			rgf.ToGeodetic(x2 + num, y2 + num2, z2 + num3, out var lon2, out var lat2, out var _);
 			if (!TryGetShift(lon2 * 180.0 / Math.PI, lat2 * 180.0 / Math.PI, out var dx, out var dy, out var dz))
 			{
-				throw new CrsException($"The point ({lon2 * 180.0 / Math.PI:F5}, {lat2 * 180.0 / Math.PI:F5}) is outside the {Name} grid (France, lon -5.5..10, lat 41..52).");
+				throw new CrsException(System.FormattableString.Invariant($"The point ({lon2 * 180.0 / Math.PI:F5}, {lat2 * 180.0 / Math.PI:F5}) is outside the {Name} grid (France, lon -5.5..10, lat 41..52)."));
 			}
 			bool num4 = Math.Abs(dx - num) + Math.Abs(dy - num2) + Math.Abs(dz - num3) < 1E-12;
 			num = dx;
@@ -125,7 +125,7 @@ public sealed class GeocentricGridShift
 		rgf.ToCartesian(lon, lat, h, out var x2, out var y2, out var z2);
 		if (!TryGetShift(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI, out var dx, out var dy, out var dz))
 		{
-			throw new CrsException($"The point ({lon * 180.0 / Math.PI:F5}, {lat * 180.0 / Math.PI:F5}) is outside the {Name} grid (France, lon -5.5..10, lat 41..52).");
+			throw new CrsException(System.FormattableString.Invariant($"The point ({lon * 180.0 / Math.PI:F5}, {lat * 180.0 / Math.PI:F5}) is outside the {Name} grid (France, lon -5.5..10, lat 41..52)."));
 		}
 		x = x2 - dx;
 		y = y2 - dy;

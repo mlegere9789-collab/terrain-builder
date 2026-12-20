@@ -55,7 +55,7 @@ public static class ProjString
 		{
 			return result;
 		}
-		Match match = Regex.Match(s, "^([+-]?\\d+(?:\\.\\d+)?)[d°]\\s*(?:(\\d+(?:\\.\\d+)?)')?\\s*(?:(\\d+(?:\\.\\d+)?)(?:\"|''))?\\s*([NSEWnsew])?$");
+		Match match = Regex.Match(s, "^([+-]?\\d+(?:\\.\\d+)?)[d°]\\s*(?:(\\d+(?:\\.\\d+)?)')?\\s*(?:(\\d+(?:\\.\\d+)?)(?:\"|''))?\\s*([NSEWnsew])?$", RegexOptions.CultureInvariant);
 		if (!match.Success)
 		{
 			throw new CrsException("Cannot read the angle '" + s + "'.");
@@ -79,7 +79,7 @@ public static class ProjString
 	public static ICrs Parse(string text)
 	{
 		Dictionary<string, string> dictionary = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-		foreach (Match item in Regex.Matches(text, "\\+(\\w+)(?:=(\"[^\"]*\"|\\S*))?"))
+		foreach (Match item in Regex.Matches(text, "\\+(\\w+)(?:=(\"[^\"]*\"|\\S*))?", RegexOptions.CultureInvariant))
 		{
 			dictionary[item.Groups[1].Value] = (item.Groups[2].Success ? item.Groups[2].Value.Trim('"') : null);
 		}

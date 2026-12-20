@@ -50,12 +50,12 @@ public static class CrsParser
 		{
 			return CrsRegistry.Get(value);
 		}
-		Match match = Regex.Match(text2, "^CC\\s*-?\\s*(4[2-9]|50)$", RegexOptions.IgnoreCase);
+		Match match = Regex.Match(text2, "^CC\\s*-?\\s*(4[2-9]|50)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			return CrsRegistry.Get(3900 + int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
 		}
-		Match match2 = Regex.Match(text2, "^(?:(WGS ?84|ETRS89|RGF93)\\s*)?UTM\\s*:?\\s*(\\d{1,2})\\s*([NS])?$", RegexOptions.IgnoreCase);
+		Match match2 = Regex.Match(text2, "^(?:(WGS ?84|ETRS89|RGF93)\\s*)?UTM\\s*:?\\s*(\\d{1,2})\\s*([NS])?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match2.Success)
 		{
 			return Utm(int.Parse(match2.Groups[2].Value, CultureInfo.InvariantCulture), match2.Groups[3].Value.Equals("S", StringComparison.OrdinalIgnoreCase), match2.Groups[1].Value.Replace(" ", ""));
@@ -64,7 +64,7 @@ public static class CrsParser
 		{
 			return ProjString.Parse(text2);
 		}
-		if (Regex.IsMatch(text2, "^[A-Za-z_0-9]+\\s*[\\[\\(]"))
+		if (Regex.IsMatch(text2, "^[A-Za-z_0-9]+\\s*[\\[\\(]", RegexOptions.CultureInvariant))
 		{
 			return WktCrs.Parse(text2);
 		}

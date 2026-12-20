@@ -24,6 +24,12 @@ public static class RhinoUnits
 		return k;
 	}
 
+	/// <summary>The factor that turns a length in one Rhino unit system into the other (the one call to RhinoMath.UnitScale of the plug-in).</summary>
+	public static double Scale(UnitSystem from, UnitSystem to)
+	{
+		return RhinoMath.UnitScale(from, to);
+	}
+
 	public static string Describe(RhinoDoc doc)
 	{
 		return doc.ModelUnitSystem.ToString();

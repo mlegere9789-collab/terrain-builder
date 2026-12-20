@@ -42,7 +42,7 @@ public static class PrinterReadiness
 		double num8 = (num5 - num2) * unitsToMm;
 		double num9 = (num6 - num3) * unitsToMm;
 		TopologyReport topologyReport = Topology.Check(verts, tris);
-		list.Add(topologyReport.IsValidSolid ? new ReadinessFinding("TOPOLOGY", "OK", "Watertight solid", $"The model is closed with {topologyReport.Faces:N0} faces; slicers can print it.", "") : new ReadinessFinding("TOPOLOGY", "FAIL", "Not a watertight solid", $"The mesh has holes, flipped faces or duplicate points ({topologyReport}).", "Rebuild the solid; do not send an open mesh to a slicer."));
+		list.Add(topologyReport.IsValidSolid ? new ReadinessFinding("TOPOLOGY", "OK", "Watertight solid", System.FormattableString.Invariant($"The model is closed with {topologyReport.Faces:N0} faces; slicers can print it."), "") : new ReadinessFinding("TOPOLOGY", "FAIL", "Not a watertight solid", $"The mesh has holes, flipped faces or duplicate points ({topologyReport}).", "Rebuild the solid; do not send an open mesh to a slicer."));
 		double num10 = topologyReport.SignedVolume * unitsToMm * unitsToMm * unitsToMm;
 		list.Add(new ReadinessFinding("VOLUME", "INFO", "Material volume", F(num10 / 1000.0) + " cm3 of material (about " + F(num10 / 1000.0 * 1.24, 0) + " g in PLA).", "", num10 / 1000.0));
 		bool flag = num7 <= profile.BuildX && num8 <= profile.BuildY;
@@ -254,11 +254,11 @@ public static class PrinterReadiness
 		}
 		else if (num38 > 0)
 		{
-			list.Add(new ReadinessFinding("THICKNESS", "FAIL", "Solid thinner than the machine can make", $"{num38:N0} spots ({F((double)num38 * num44 / 100.0)} cm2) are thinner than {F(prof.MinFeature, 2)} mm from top to bottom (thinnest {F(num40, 2)} mm near x {F(num6 + num8 + (double)num41 * num3, 2)}, y {F(num7 + num9 + (double)num42 * num3, 2)}).", "Lower the base elevation, use a thicker shell or raise the scale.", num40, prof.MinFeature));
+			list.Add(new ReadinessFinding("THICKNESS", "FAIL", "Solid thinner than the machine can make", System.FormattableString.Invariant($"{num38:N0} spots ({F((double)num38 * num44 / 100.0)} cm2) are thinner than {F(prof.MinFeature, 2)} mm from top to bottom (thinnest {F(num40, 2)} mm near x {F(num6 + num8 + (double)num41 * num3, 2)}, y {F(num7 + num9 + (double)num42 * num3, 2)})."), "Lower the base elevation, use a thicker shell or raise the scale.", num40, prof.MinFeature));
 		}
 		else if (num39 > 0)
 		{
-			list.Add(new ReadinessFinding("THICKNESS", "WARN", "Thin solid", $"{num39:N0} spots ({F((double)num39 * num44 / 100.0)} cm2) are thinner than the minimum wall {F(prof.MinWall, 2)} mm from top to bottom (thinnest {F(num40, 2)} mm).", "Lower the base elevation, use a thicker shell or raise the scale.", num40, prof.MinWall));
+			list.Add(new ReadinessFinding("THICKNESS", "WARN", "Thin solid", System.FormattableString.Invariant($"{num39:N0} spots ({F((double)num39 * num44 / 100.0)} cm2) are thinner than the minimum wall {F(prof.MinWall, 2)} mm from top to bottom (thinnest {F(num40, 2)} mm)."), "Lower the base elevation, use a thicker shell or raise the scale.", num40, prof.MinWall));
 		}
 		else
 		{
@@ -266,7 +266,7 @@ public static class PrinterReadiness
 		}
 		if (num36 > num37 / 100 + 5)
 		{
-			list.Add(new ReadinessFinding("THICKNESS-RAYS", "INFO", "Open or touching surfaces", $"{num36:N0} measurement columns crossed an odd number of faces (an open or self-touching mesh).", "Check the solid with the topology report."));
+			list.Add(new ReadinessFinding("THICKNESS-RAYS", "INFO", "Open or touching surfaces", System.FormattableString.Invariant($"{num36:N0} measurement columns crossed an odd number of faces (an open or self-touching mesh)."), "Check the solid with the topology report."));
 		}
 		double r = num / 2.0 / num3;
 		double r2 = num2 / 2.0 / num3;

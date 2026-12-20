@@ -135,7 +135,7 @@ internal static class PointsCli
 				if (size.HasValue)
 				{
 					long valueOrDefault = size.GetValueOrDefault();
-					obj2 = $"{(double)valueOrDefault / 1000000.0:F1} MB";
+					obj2 = System.FormattableString.Invariant($"{(double)valueOrDefault / 1000000.0:F1} MB");
 				}
 				else
 				{
@@ -288,7 +288,7 @@ internal static class PointsCli
 				Classes = hashSet
 			};
 			PointSet pointSet = pointCloudSet.Read(q);
-			Console.WriteLine($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box");
+			Console.WriteLine(System.FormattableString.Invariant($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box"));
 		}
 		return (list2.Any((AuditItem i) => i.Status == "BLOCK") || pointCloudSet.Infos.Any((CloudInfo i) => i.LoadError != null)) ? 2 : 0;
 	}

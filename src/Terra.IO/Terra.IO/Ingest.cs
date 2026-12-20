@@ -144,7 +144,7 @@ public static class Ingest
 				RasterHeader item = GeoTiffSource.ParseHeader(fs, allowRgb: true).Item1;
 				int samplesPerPixel = item.SamplesPerPixel;
 				flag = (uint)(samplesPerPixel - 3) <= 1u;
-				if (!flag || item.Bits != 8 || item.SampleFormat != 1 || (item.BandNames != null && item.BandNames.Any((string n) => Regex.IsMatch(n, "elev|height|dem|dtm|dsm", RegexOptions.IgnoreCase))))
+				if (!flag || item.Bits != 8 || item.SampleFormat != 1 || (item.BandNames != null && item.BandNames.Any((string n) => Regex.IsMatch(n, "elev|height|dem|dtm|dsm", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))))
 				{
 					return new IngestItem(path, InputKind.Elevation, item.HasGeoref ? ($"{item.Width} x {item.Height} {item.Bits}-bit {((item.SamplesPerPixel == 1) ? "grid" : (item.SamplesPerPixel + "-band raster (Input.Band chooses the elevation band)"))}" + ((item.Affine != null) ? ", rotated (re-gridded north-up)" : "")) : "elevation grid WITHOUT georeference", origin, length);
 				}
@@ -310,7 +310,7 @@ public static class Ingest
 			using PointCloudFile pointCloudFile = PointCloudFile.Open(path);
 			LasHeader header = pointCloudFile.Header;
 			string value = (pointCloudFile.IsCopc ? "COPC" : (pointCloudFile.IsCompressed ? "LAZ" : "LAS"));
-			return new IngestItem(path, InputKind.PointCloud, $"{value} {header.VersionMajor}.{header.VersionMinor} point cloud, format {header.PointFormat}, {header.PointCount:N0} points, extent {header.MinX:F0},{header.MinY:F0} to {header.MaxX:F0},{header.MaxY:F0}", origin, len);
+			return new IngestItem(path, InputKind.PointCloud, System.FormattableString.Invariant($"{value} {header.VersionMajor}.{header.VersionMinor} point cloud, format {header.PointFormat}, {header.PointCount:N0} points, extent {header.MinX:F0},{header.MinY:F0} to {header.MaxX:F0},{header.MaxY:F0}"), origin, len);
 		}
 		catch (TerraException ex)
 		{
@@ -324,7 +324,7 @@ public static class Ingest
 		{
 			using IPointCloudSource pointCloudSource = PointCloudReaders.Open(path, new InputFormatOptions());
 			PointBounds bounds = pointCloudSource.Bounds;
-			return new IngestItem(path, InputKind.PointCloud, $"{pointCloudSource.FormatName}, {pointCloudSource.PointCount:N0} points, extent {bounds.MinX:F0},{bounds.MinY:F0} to {bounds.MaxX:F0},{bounds.MaxY:F0}{(pointCloudSource.HasClassification ? ", classified" : ", no classification")}", origin, len);
+			return new IngestItem(path, InputKind.PointCloud, System.FormattableString.Invariant($"{pointCloudSource.FormatName}, {pointCloudSource.PointCount:N0} points, extent {bounds.MinX:F0},{bounds.MinY:F0} to {bounds.MaxX:F0},{bounds.MaxY:F0}{(pointCloudSource.HasClassification ? ", classified" : ", no classification")}"), origin, len);
 		}
 		catch (TerraException ex)
 		{
@@ -367,13 +367,13 @@ public static class Ingest
 			{
 				if (zipArchive.Entries.Count > 200000)
 				{
-					res.Messages.Add(new Msg("E220", Severity.Block, $"The archive has {zipArchive.Entries.Count:N0} entries (limit {200000:N0}).", zipPath, "Use a smaller archive."));
+					res.Messages.Add(new Msg("E220", Severity.Block, System.FormattableString.Invariant($"The archive has {zipArchive.Entries.Count:N0} entries (limit {200000:N0})."), zipPath, "Use a smaller archive."));
 					return;
 				}
 				long num8 = zipArchive.Entries.Sum((ZipArchiveEntry e) => e.Length);
 				if (num8 > 68719476736L)
 				{
-					res.Messages.Add(new Msg("E221", Severity.Block, $"The archive would expand to {(double)num8 / 1000000000.0:F1} GB (limit {68.719476736:F0} GB).", zipPath, "Extract only the tiles you need."));
+					res.Messages.Add(new Msg("E221", Severity.Block, System.FormattableString.Invariant($"The archive would expand to {(double)num8 / 1000000000.0:F1} GB (limit {68.719476736:F0} GB)."), zipPath, "Extract only the tiles you need."));
 					return;
 				}
 				bool flag = File.Exists(path);
@@ -402,7 +402,7 @@ public static class Ingest
 					if (entry.Length > 104857600 && entry.CompressedLength > 0 && (double)entry.Length / (double)entry.CompressedLength > 200.0)
 					{
 						num3++;
-						res.Messages.Add(new Msg("E223", Severity.Block, "An archive entry has an absurd compression ratio (possible zip bomb) and was skipped.", $"{entry.FullName}: {(double)entry.Length / 1000000.0:F0} MB from {(double)entry.CompressedLength / 1000.0:F0} KB", "Do not trust this archive."));
+						res.Messages.Add(new Msg("E223", Severity.Block, "An archive entry has an absurd compression ratio (possible zip bomb) and was skipped.", System.FormattableString.Invariant($"{entry.FullName}: {(double)entry.Length / 1000000.0:F0} MB from {(double)entry.CompressedLength / 1000.0:F0} KB"), "Do not trust this archive."));
 						continue;
 					}
 					bool flag2;
@@ -537,7 +537,7 @@ public static class Ingest
 		List<(string, string, string)> list = new List<(string, string, string)>();
 		foreach (ZipReport zip in r2.Zips)
 		{
-			list.Add(((zip.Unsafe + zip.Corrupt == 0) ? "PASS" : "BLOCK", "Archive " + Path.GetFileName(zip.Path), $"{zip.Entries:N0} files in {zip.Directories:N0} folders, {(double)zip.CompressedBytes / 1000000.0:F1} MB compressed, {(double)zip.UncompressedBytes / 1000000.0:F1} MB expanded; unsafe entries {zip.Unsafe}, corrupt entries {zip.Corrupt}, nested archives {zip.NestedArchives}; SHA-256 {zip.Sha256.Substring(0, 16)}..."));
+			list.Add(((zip.Unsafe + zip.Corrupt == 0) ? "PASS" : "BLOCK", "Archive " + Path.GetFileName(zip.Path), System.FormattableString.Invariant($"{zip.Entries:N0} files in {zip.Directories:N0} folders, {(double)zip.CompressedBytes / 1000000.0:F1} MB compressed, {(double)zip.UncompressedBytes / 1000000.0:F1} MB expanded; unsafe entries {zip.Unsafe}, corrupt entries {zip.Corrupt}, nested archives {zip.NestedArchives}; SHA-256 {zip.Sha256.Substring(0, 16)}...")));
 		}
 		Dictionary<InputKind, int> by = (from i in r2.Items
 			group i by i.Kind).ToDictionary((IGrouping<InputKind, IngestItem> g) => g.Key, (IGrouping<InputKind, IngestItem> g) => g.Count());

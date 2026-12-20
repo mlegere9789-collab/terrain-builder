@@ -9,7 +9,7 @@ public sealed record CutFillResult(double Cut, double Fill, double Net, double C
 {
 	public override string ToString()
 	{
-		return $"{Design}: cut {Cut:F3} m3 over {CutArea:F2} m2, fill {Fill:F3} m3 over {FillArea:F2} m2, net {Net:F3} m3 ({((Net >= 0.0) ? "import" : "export")}); area without a design {UncoveredArea:F2} m2";
+		return System.FormattableString.Invariant($"{Design}: cut {Cut:F3} m3 over {CutArea:F2} m2, fill {Fill:F3} m3 over {FillArea:F2} m2, net {Net:F3} m3 ({((Net >= 0.0) ? "import" : "export")}); area without a design {UncoveredArea:F2} m2");
 	}
 
 	public static CutFillResult Sum(IReadOnlyList<CutFillResult> parts, string design)

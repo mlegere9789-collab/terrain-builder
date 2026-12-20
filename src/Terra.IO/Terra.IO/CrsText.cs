@@ -13,18 +13,18 @@ public static class CrsText
 			return "";
 		}
 		string text2 = text.Trim();
-		Match match = Regex.Match(text2, "^\\s*(?:urn:ogc:def:crs:)?EPSG:{1,2}(?:\\d+(?:\\.\\d+)?:)?(\\d{4,6})\\s*$", RegexOptions.IgnoreCase);
+		Match match = Regex.Match(text2, "^\\s*(?:urn:ogc:def:crs:)?EPSG:{1,2}(?:\\d+(?:\\.\\d+)?:)?(\\d{4,6})\\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			return "EPSG:" + match.Groups[1].Value;
 		}
-		match = Regex.Match(text2, "\\+init=epsg:(\\d{4,6})", RegexOptions.IgnoreCase);
+		match = Regex.Match(text2, "\\+init=epsg:(\\d{4,6})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			return "EPSG:" + match.Groups[1].Value;
 		}
 		string text3 = null;
-		foreach (Match item in Regex.Matches(text2, "(?:ID|AUTHORITY)\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d{4,6})\"?\\s*\\]", RegexOptions.IgnoreCase))
+		foreach (Match item in Regex.Matches(text2, "(?:ID|AUTHORITY)\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d{4,6})\"?\\s*\\]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
 		{
 			text3 = item.Groups[1].Value;
 		}
@@ -45,7 +45,7 @@ public static class CrsText
 		{
 			return "EPSG:" + text3;
 		}
-		if (Regex.IsMatch(text2, "RGF[_ ]?(19)?93.*Lambert|Lambert[-_ ]?93", RegexOptions.IgnoreCase))
+		if (Regex.IsMatch(text2, "RGF[_ ]?(19)?93.*Lambert|Lambert[-_ ]?93", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
 		{
 			return "EPSG:2154";
 		}
@@ -53,23 +53,23 @@ public static class CrsText
 		{
 			return "EPSG:2154";
 		}
-		match = Regex.Match(text2, "(WGS[ _]?84|ETRS89)\\s*/?\\s*UTM[ _]zone[ _](\\d{1,2})([NS]?)", RegexOptions.IgnoreCase);
+		match = Regex.Match(text2, "(WGS[ _]?84|ETRS89)\\s*/?\\s*UTM[ _]zone[ _](\\d{1,2})([NS]?)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
-			int value = int.Parse(match.Groups[2].Value);
+			int value = int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture);
 			bool flag = match.Groups[3].Value.Equals("S", StringComparison.OrdinalIgnoreCase);
 			if (match.Groups[1].Value.StartsWith("ETRS", StringComparison.OrdinalIgnoreCase))
 			{
-				return $"EPSG:258{value:00}";
+				return System.FormattableString.Invariant($"EPSG:258{value:00}");
 			}
-			return (flag ? "EPSG:327" : "EPSG:326") + value.ToString("00");
+			return (flag ? "EPSG:327" : "EPSG:326") + value.ToString("00", CultureInfo.InvariantCulture);
 		}
-		match = Regex.Match(text2, "\\+proj=utm\\s+\\+zone=(\\d{1,2})(\\s+\\+south)?[^\\n]*\\+(?:datum=WGS84|ellps=WGS84)", RegexOptions.IgnoreCase);
+		match = Regex.Match(text2, "\\+proj=utm\\s+\\+zone=(\\d{1,2})(\\s+\\+south)?[^\\n]*\\+(?:datum=WGS84|ellps=WGS84)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
-			return (match.Groups[2].Success ? "EPSG:327" : "EPSG:326") + int.Parse(match.Groups[1].Value).ToString("00");
+			return (match.Groups[2].Success ? "EPSG:327" : "EPSG:326") + int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture).ToString("00", CultureInfo.InvariantCulture);
 		}
-		if (Regex.IsMatch(text2, "^\\s*GEOGCS\\[\"(GCS_)?WGS[ _]?(19)?84\"", RegexOptions.IgnoreCase))
+		if (Regex.IsMatch(text2, "^\\s*GEOGCS\\[\"(GCS_)?WGS[ _]?(19)?84\"", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
 		{
 			return "EPSG:4326";
 		}
@@ -79,7 +79,7 @@ public static class CrsText
 	private static bool IsLambert93Parameters(string t)
 	{
 		string t2 = t;
-		if (!Regex.IsMatch(t2, "Lambert_Conformal_Conic|Lambert Conformal Conic", RegexOptions.IgnoreCase))
+		if (!Regex.IsMatch(t2, "Lambert_Conformal_Conic|Lambert Conformal Conic", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
 		{
 			return false;
 		}
@@ -102,7 +102,7 @@ public static class CrsText
 		return false;
 		double? P(string name)
 		{
-			Match match = Regex.Match(t2, "PARAMETER\\[\"" + name + "\"\\s*,\\s*([-0-9.eE+]+)", RegexOptions.IgnoreCase);
+			Match match = Regex.Match(t2, "PARAMETER\\[\"" + name + "\"\\s*,\\s*([-0-9.eE+]+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 			if (!match.Success || !double.TryParse(match.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var result))
 			{
 				return null;

@@ -27,7 +27,7 @@ public static class UsdCheck
 		{
 			return -1;
 		}
-		return Regex.Matches(m.Groups[1].Value, @"\(").Count;
+		return Regex.Matches(m.Groups[1].Value, @"\(", RegexOptions.CultureInvariant).Count;
 	}
 
 	public static string CheckPackage(byte[] zip)
@@ -95,7 +95,7 @@ public static class UsdCheck
 		{
 			string line = raw.TrimEnd('\r');
 			int indent = line.Length - line.TrimStart().Length;
-			Match d = Regex.Match(line, @"^\s*def\s+(?:\w+\s+)?""([^""]+)""");
+			Match d = Regex.Match(line, @"^\s*def\s+(?:\w+\s+)?""([^""]+)""", RegexOptions.CultureInvariant);
 			if (d.Success)
 			{
 				int level = indent / 4;
@@ -112,7 +112,7 @@ public static class UsdCheck
 			return "the default prim /World is missing";
 		}
 		HashSet<string> images = new HashSet<string>(imageFiles ?? new string[0], StringComparer.Ordinal);
-		foreach (Match a in Regex.Matches(usda, @"@([^@]+)@"))
+		foreach (Match a in Regex.Matches(usda, @"@([^@]+)@", RegexOptions.CultureInvariant))
 		{
 			string f = a.Groups[1].Value;
 			if (f.StartsWith("./", StringComparison.Ordinal))
@@ -124,14 +124,14 @@ public static class UsdCheck
 				return "the image " + f + " is not in the package";
 			}
 		}
-		foreach (Match r in Regex.Matches(usda, @"(?:references\s*=|rel\s+material:binding\s*=)\s*<([^>]+)>"))
+		foreach (Match r in Regex.Matches(usda, @"(?:references\s*=|rel\s+material:binding\s*=)\s*<([^>]+)>", RegexOptions.CultureInvariant))
 		{
 			if (!prims.Contains(r.Groups[1].Value))
 			{
 				return "the prim " + r.Groups[1].Value + " is referenced but not defined";
 			}
 		}
-		foreach (Match c in Regex.Matches(usda, @"\.connect\s*=\s*<([^>]+)>"))
+		foreach (Match c in Regex.Matches(usda, @"\.connect\s*=\s*<([^>]+)>", RegexOptions.CultureInvariant))
 		{
 			string target = c.Groups[1].Value;
 			int dot = target.LastIndexOf(".outputs:", StringComparison.Ordinal);
@@ -206,7 +206,7 @@ public static class UsdCheck
 					return "the material subsets of mesh " + pos.ToString(CultureInfo.InvariantCulture) + " do not cover every face exactly once";
 				}
 			}
-			else if (!Regex.IsMatch(body, @"rel material:binding"))
+			else if (!Regex.IsMatch(body, @"rel material:binding", RegexOptions.CultureInvariant))
 			{
 				return "mesh " + pos.ToString(CultureInfo.InvariantCulture) + " has no material";
 			}

@@ -28,7 +28,7 @@ public static class GeoTiffWriter
 		double num5 = num2 - num4 * info.Dx;
 		double num6 = num3 - num4 * info.Dy;
 		int result;
-		int item = (int.TryParse(info.Horizontal.Replace("EPSG:", ""), out result) ? result : 0);
+		int item = (int.TryParse(info.Horizontal.Replace("EPSG:", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out result) ? result : 0);
 		List<int> list2 = new List<int>
 		{
 			1,

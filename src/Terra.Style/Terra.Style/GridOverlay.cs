@@ -76,7 +76,7 @@ public static class GridOverlay
 		long num2 = (long)Math.Floor(hi / interval + 1E-09);
 		if (num2 - num > 100000)
 		{
-			throw new TerraException(new Msg("E602", Severity.Block, $"{num2 - num + 1:N0} grid lines would be created.", $"interval {interval:G6} m", "Use a larger grid interval."));
+			throw new TerraException(new Msg("E602", Severity.Block, System.FormattableString.Invariant($"{num2 - num + 1:N0} grid lines would be created."), System.FormattableString.Invariant($"interval {interval:G6} m"), "Use a larger grid interval."));
 		}
 		for (long num3 = num; num3 <= num2; num3++)
 		{

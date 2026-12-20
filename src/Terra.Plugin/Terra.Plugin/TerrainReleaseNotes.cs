@@ -11,7 +11,7 @@ public sealed class TerrainReleaseNotes : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		RhinoApp.WriteLine(Loc.T("notes.title") + " - Terrain Builder 1.0.0");
+		RhinoApp.WriteLine(Loc.T("notes.title") + Loc.T("cmd.terrainreleasenotes.01"));
 		string[] array = ReleaseNotes.For("1.0.0").Split('\n');
 		for (int i = 0; i < array.Length; i++)
 		{

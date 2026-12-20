@@ -277,21 +277,21 @@ public static class SourceSnapshot
 		dictionary[prefix + ".format"] = "TSNP1 base64";
 		for (int i = 0; i < num; i++)
 		{
-			dictionary[$"{prefix}.{i + 1:D4}"] = text.Substring(i * chunk, Math.Min(chunk, text.Length - i * chunk));
+			dictionary[System.FormattableString.Invariant($"{prefix}.{i + 1:D4}")] = text.Substring(i * chunk, Math.Min(chunk, text.Length - i * chunk));
 		}
 		return dictionary;
 	}
 
 	public static byte[] FromUserText(IReadOnlyDictionary<string, string> kv, string prefix = "terra.snapshot")
 	{
-		if (!kv.TryGetValue(prefix + ".count", out string value) || !int.TryParse(value, out var result) || result <= 0)
+		if (!kv.TryGetValue(prefix + ".count", out string value) || !int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) || result <= 0)
 		{
 			throw new TerraException(SolidMessages.E788("no snapshot entries found"));
 		}
 		StringBuilder stringBuilder = new StringBuilder();
 		for (int i = 1; i <= result; i++)
 		{
-			if (!kv.TryGetValue($"{prefix}.{i:D4}", out string value2))
+			if (!kv.TryGetValue(System.FormattableString.Invariant($"{prefix}.{i:D4}"), out string value2))
 			{
 				throw new TerraException(SolidMessages.E788($"part {i} of {result} is missing"));
 			}

@@ -126,7 +126,7 @@ public static class SectionAuthoring
 		One("dxf", ProfileExport.ToDxf(profile2, "PROFILE", credit), "section-dxf", (string p) => File.ReadAllLines(p).Count((string l) => l.Trim() == "VERTEX"));
 		One("svg", ProfileExport.ToSvg(profile2, title, credit), "section-svg", delegate(string p)
 		{
-			Match match = Regex.Match(File.ReadAllText(p), "<polyline points=\"([^\"]*)\"");
+			Match match = Regex.Match(File.ReadAllText(p), "<polyline points=\"([^\"]*)\"", RegexOptions.CultureInvariant);
 			return (match.Success && match.Groups[1].Value.Length != 0) ? match.Groups[1].Value.Split(' ').Length : 0;
 		});
 		return written;

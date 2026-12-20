@@ -359,7 +359,7 @@ public static class BreakLineIO
 	{
 		List<BreakLine> list = new List<BreakLine>();
 		int num = 0;
-		foreach (Match item in Regex.Matches(text, "\\(([^()]*)\\)"))
+		foreach (Match item in Regex.Matches(text, "\\(([^()]*)\\)", RegexOptions.CultureInvariant))
 		{
 			List<double> list2 = new List<double>();
 			string[] array = item.Groups[1].Value.Split(',');

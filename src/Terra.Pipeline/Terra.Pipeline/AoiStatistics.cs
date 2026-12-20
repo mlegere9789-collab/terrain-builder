@@ -137,6 +137,6 @@ public static class AoiStatistics
 		{
 			return (exactFaces, "exact count (samples had no data)");
 		}
-		return (Math.Max(2L, (long)((double)exactFaces * (double)num2 / (double)num3)), $"adaptive e={so.MaxError:G4} m, measured on 3 sample blocks: {100.0 * (double)num2 / (double)num3:F1}% of the exact faces; boundary nodes are always kept, so this is a conservative (high) estimate for large areas");
+		return (Math.Max(2L, (long)((double)exactFaces * (double)num2 / (double)num3)), System.FormattableString.Invariant($"adaptive e={so.MaxError:G4} m, measured on 3 sample blocks: {100.0 * (double)num2 / (double)num3:F1}% of the exact faces; boundary nodes are always kept, so this is a conservative (high) estimate for large areas"));
 	}
 }

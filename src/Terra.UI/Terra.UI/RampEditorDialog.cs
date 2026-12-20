@@ -45,7 +45,7 @@ public sealed class RampEditorDialog : Dialog<string?>
 
 	private readonly Button _ok = new Button
 	{
-		Text = "OK"
+		Text = Loc.T("cmd.rampeditordialog.01")
 	};
 
 	private readonly ObservableCollection<StopRow> _rows = new ObservableCollection<StopRow>();
@@ -326,7 +326,7 @@ public sealed class RampEditorDialog : Dialog<string?>
 			try
 			{
 				RampAccessibilityReport rampAccessibilityReport = RampAccessibility.Check(rampDefinition.ToRamp(_zmin, _zmax));
-				((TextControl)_cvd).Text = $"{Loc.T("ramp.cvd")}: {(rampAccessibilityReport.Passed ? "OK" : "!")}  (min ΔE {rampAccessibilityReport.Score:0.0})";
+				((TextControl)_cvd).Text = System.FormattableString.Invariant($"{Loc.T("ramp.cvd")}: {(rampAccessibilityReport.Passed ? "OK" : "!")}  (min ΔE {rampAccessibilityReport.Score:0.0})");
 			}
 			catch (Exception ex) when (((ex is TerraException || ex is ArgumentException) ? 1 : 0) != 0)
 			{

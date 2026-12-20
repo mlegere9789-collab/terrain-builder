@@ -56,7 +56,7 @@ public sealed class ResampledSource : IElevationSource
 		_kmin = num3;
 		_jmin = num5;
 		Info = new GridInfo(anchorX + (double)num3 * step, anchorY - (double)num5 * step, step, -step, num4 - num3 + 1, num6 - num5 + 1, info.NoData, info.Horizontal, info.Vertical);
-		Description = $"{policy} resampling from {info.Dx:G6} m step to {step:G6} m step (source {info.Cols}x{info.Rows} nodes -> {Info.Cols}x{Info.Rows} nodes)";
+		Description = System.FormattableString.Invariant($"{policy} resampling from {info.Dx:G6} m step to {step:G6} m step (source {info.Cols}x{info.Rows} nodes -> {Info.Cols}x{Info.Rows} nodes)");
 	}
 
 	private static void Keys(double t, Span<double> w)

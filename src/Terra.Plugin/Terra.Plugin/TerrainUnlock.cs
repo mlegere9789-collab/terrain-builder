@@ -1,3 +1,4 @@
+using Terra.UI;
 using Rhino;
 using Rhino.Commands;
 using Terra.RhinoBuild;
@@ -13,12 +14,12 @@ public sealed class TerrainUnlock : TerraCommand
 		Ui.CurrentJob(doc, out string jobId);
 		if (jobId == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainannotate.01"));
 			return (Result)3;
 		}
 		int value = ResultGrouping.Unlock(doc, jobId);
 		ResultGrouping.Ungroup(doc, jobId);
-		RhinoApp.WriteLine($"{value} terrain object(s) unlocked and ungrouped.");
+		RhinoApp.WriteLine(Loc.F("cmd.terrainunlock.01", value));
 		doc.Views.Redraw();
 		return (Result)0;
 	}

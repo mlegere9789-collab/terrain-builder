@@ -43,7 +43,7 @@ public static class ReportWriter
 		stringBuilder.Append("<h2>Height differences at source nodes</h2><table><tr><th>Bin (m)</th><th>Nodes</th></tr>");
 		for (int i = 0; i < Verifier.HistogramEdges.Length; i++)
 		{
-			string s = ((i == 0) ? "= 0" : ((i == Verifier.HistogramEdges.Length - 1) ? $"> {Verifier.HistogramEdges[i - 1]:G}" : $"({Verifier.HistogramEdges[i - 1]:G}, {Verifier.HistogramEdges[i]:G}]"));
+			string s = ((i == 0) ? "= 0" : ((i == Verifier.HistogramEdges.Length - 1) ? System.FormattableString.Invariant($"> {Verifier.HistogramEdges[i - 1]:G}") : System.FormattableString.Invariant($"({Verifier.HistogramEdges[i - 1]:G}, {Verifier.HistogramEdges[i]:G}]")));
 			stringBuilder.Append("<tr><td>").Append(E(s)).Append("</td><td>")
 				.Append(r.Nodes.Histogram[i].ToString("N0", CultureInfo.InvariantCulture))
 				.Append("</td></tr>");

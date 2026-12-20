@@ -278,7 +278,7 @@ public sealed class CameraModel
 		double[] item = Linear.JacobiEigen(array2, 3).values;
 		if (item[0] < 1E-06 * item[2])
 		{
-			throw new TerraException(new Msg("E214", Severity.Block, "The control points are (nearly) coplanar: a DLT cannot give the camera.", $"smallest/largest spread {Math.Sqrt(Math.Max(0.0, item[0]) / item[2]):G3}", "Add control points at different heights, or give the camera's focal length so that the pose can be solved from 4 or more points."));
+			throw new TerraException(new Msg("E214", Severity.Block, "The control points are (nearly) coplanar: a DLT cannot give the camera.", System.FormattableString.Invariant($"smallest/largest spread {Math.Sqrt(Math.Max(0.0, item[0]) / item[2]):G3}"), "Add control points at different heights, or give the camera's focal length so that the pose can be solved from 4 or more points."));
 		}
 		double[,] array5 = new double[2 * count, 12];
 		for (int l = 0; l < count; l++)

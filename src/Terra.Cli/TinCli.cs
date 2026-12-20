@@ -285,18 +285,18 @@ internal static class TinCli
 			{
 				foreach (ZoneStat item in array.Where((ZoneStat z) => z.Nodes > 0))
 				{
-					Console.WriteLine($"   zone {item.Name}: {item.Nodes:N0} nodes, max |dz| {item.MaxAbs:G6} m, limit {item.Limit:G6} m {(item.Passed ? "PASS" : "FAIL")}");
+					Console.WriteLine(System.FormattableString.Invariant($"   zone {item.Name}: {item.Nodes:N0} nodes, max |dz| {item.MaxAbs:G6} m, limit {item.Limit:G6} m {(item.Passed ? "PASS" : "FAIL")}"));
 				}
 			}
 			TinBuildInfo tin = part.Surface.Tin;
 			if ((object)tin != null)
 			{
-				Console.WriteLine($"   {part.Name}: e = {part.EffectiveError:G6} m ({tin.Mode}){((tin.Mode == TinErrorMode.TargetFaces) ? $", target {tin.TargetFaces:N0} faces, achieved {tin.AchievedFaces:N0} in {tin.SolveRuns} run(s)" : "")}");
+				Console.WriteLine(System.FormattableString.Invariant($"   {part.Name}: e = {part.EffectiveError:G6} m ({tin.Mode}){((tin.Mode == TinErrorMode.TargetFaces) ? $", target {tin.TargetFaces:N0} faces, achieved {tin.AchievedFaces:N0} in {tin.SolveRuns} run(s)" : "")}"));
 			}
 		}
 		foreach (LodResult lod in res.Lods)
 		{
-			Console.WriteLine($"   LOD {lod.Name}: layer {lod.LayerName}, e {lod.EffectiveError:G6} m, {lod.Faces:N0} faces, {(lod.Verified ? "VERIFIED" : "FAILED")}");
+			Console.WriteLine(System.FormattableString.Invariant($"   LOD {lod.Name}: layer {lod.LayerName}, e {lod.EffectiveError:G6} m, {lod.Faces:N0} faces, {(lod.Verified ? "VERIFIED" : "FAILED")}"));
 		}
 	}
 
@@ -423,7 +423,7 @@ internal static class TinCli
 			foreach (ModelPart part in pipelineResult.Parts)
 			{
 				dictionary[part.Name] = (part.Verification?.GeometryHash ?? Hashing.GeometryHash(part.Vertices, part.Triangles), part.TopTriangleCount, part.Verification?.StatusBadge ?? "UNVERIFIED");
-				Console.WriteLine($"before: {part.Name}: {part.TopTriangleCount:N0} top faces, e {part.EffectiveError:G6} m, {dictionary[part.Name].Item3}");
+				Console.WriteLine(System.FormattableString.Invariant($"before: {part.Name}: {part.TopTriangleCount:N0} top faces, e {part.EffectiveError:G6} m, {dictionary[part.Name].Item3}"));
 			}
 		}
 		job.Tin.Redetails.RemoveAll((RedetailRegion r) => r.Name.Equals(region.Name, StringComparison.OrdinalIgnoreCase));
@@ -449,7 +449,7 @@ internal static class TinCli
 			List<ZoneStat> source = part2.Verification?.Nodes.Zones?.Where((ZoneStat z) => z.Nodes > 0 && z.Name.StartsWith("redetail", StringComparison.Ordinal)).ToList() ?? new List<ZoneStat>();
 			(string, int, string) value;
 			string value2 = ((dictionary.TryGetValue(part2.Name, out value) && value.Item1 == (part2.Verification?.GeometryHash ?? "")) ? " (identical to before: the region does not touch this part)" : "");
-			Console.WriteLine($"after:  {part2.Name}: {part2.TopTriangleCount:N0} top faces, {part2.Verification?.StatusBadge}{value2}; zones: {string.Join("; ", source.Select((ZoneStat z) => $"{z.Name} {z.Nodes:N0} nodes max {z.MaxAbs:G4} limit {z.Limit:G4}"))}");
+			Console.WriteLine(System.FormattableString.Invariant($"after:  {part2.Name}: {part2.TopTriangleCount:N0} top faces, {part2.Verification?.StatusBadge}{value2}; zones: {string.Join("; ", source.Select((ZoneStat z) => $"{z.Name} {z.Nodes:N0} nodes max {z.MaxAbs:G4} limit {z.Limit:G4}"))}"));
 			if (part2.Verification != null)
 			{
 				foreach (Guarantee guarantee in part2.Verification.Guarantees)
@@ -466,7 +466,7 @@ internal static class TinCli
 			foreach (string text6 in array4)
 			{
 				ExportResult exportResult = ExportService.Export(pipelineResult2, part2, Path.Combine(text4, part2.Name + "_redetail." + ((text6 == "stla") ? "stl" : text6)), text6);
-				Console.WriteLine($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}");
+				Console.WriteLine(System.FormattableString.Invariant($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
 			}
 		}
 		return (num3 != 0) ? 4 : 0;
@@ -511,7 +511,7 @@ internal static class TinCli
 							MaxError = num4,
 							FaceBudget = long.MaxValue
 						});
-						Console.Error.WriteLine($"{Path.GetFileName(item).Substring(8, 9)} {num} e={num4}: {surfaceResult.VertexCount} vertices in {stopwatch.Elapsed.TotalSeconds:F1} s");
+						Console.Error.WriteLine(System.FormattableString.Invariant($"{Path.GetFileName(item).Substring(8, 9)} {num} e={num4}: {surfaceResult.VertexCount} vertices in {stopwatch.Elapsed.TotalSeconds:F1} s"));
 						long num5 = 2L * (long)(num + num) - 4;
 						list2.Add(new Estimates.FitSample(sample, num4, ((double)num - 2.0) * ((double)num - 2.0), surfaceResult.VertexCount - num5, num5));
 						if (Has(a, "--pilot"))
@@ -536,7 +536,7 @@ internal static class TinCli
 			}
 		}
 		var (num6, num7, num8, num9) = Estimates.Fit(list2);
-		Console.WriteLine($"{list2.Count} cases from {list.Count} tiles; fitted ModelA={num6:G4}, ModelP={num7:G3}, ModelS={num8:G3}; rms log error {num9:F3} (factor {Math.Exp(num9):F2})");
+		Console.WriteLine(System.FormattableString.Invariant($"{list2.Count} cases from {list.Count} tiles; fitted ModelA={num6:G4}, ModelP={num7:G3}, ModelS={num8:G3}; rms log error {num9:F3} (factor {Math.Exp(num9):F2})"));
 		double num10 = 0.0;
 		Estimates.ModelA = num6;
 		Estimates.ModelP = num7;
@@ -546,14 +546,14 @@ internal static class TinCli
 			double num11 = Estimates.PredictInserted(item2.Sample, item2.E, item2.InteriorCells);
 			num10 = Math.Max(num10, Math.Abs(Math.Log((num11 + item2.Hull) / (item2.ActualInserted + item2.Hull))));
 		}
-		Console.WriteLine($"worst case factor {Math.Exp(num10):F2}");
+		Console.WriteLine(System.FormattableString.Invariant($"worst case factor {Math.Exp(num10):F2}"));
 		if (Has(a, "--table"))
 		{
 			for (int l = 0; l < list2.Count; l++)
 			{
-				Console.WriteLine($"{list3[l]}  predicted {Estimates.PredictInserted(list2[l].Sample, list2[l].E, list2[l].InteriorCells):F0}  ratio {(Estimates.PredictInserted(list2[l].Sample, list2[l].E, list2[l].InteriorCells) + 1.0) / (list2[l].ActualInserted + 1.0):F2}  H1 median {(from v in list2[l].Sample.H.Where((float v, int j) => j % 5 == 0)
+				Console.WriteLine(System.FormattableString.Invariant($"{list3[l]}  predicted {Estimates.PredictInserted(list2[l].Sample, list2[l].E, list2[l].InteriorCells):F0}  ratio {(Estimates.PredictInserted(list2[l].Sample, list2[l].E, list2[l].InteriorCells) + 1.0) / (list2[l].ActualInserted + 1.0):F2}  H1 median {(from v in list2[l].Sample.H.Where((float v, int j) => j % 5 == 0)
 					orderby v
-					select v).ElementAt(list2[l].Sample.Cells / 2):F4}");
+					select v).ElementAt(list2[l].Sample.Cells / 2):F4}"));
 			}
 		}
 		if (list4.Count > 0)
@@ -629,7 +629,7 @@ internal static class TinCli
 				run = false;
 				thread.Join();
 				list.Add((text, (long)num * (long)num, num3, peak - num2, totalSeconds));
-				Console.WriteLine($"{text} {num}x{num}: faces {num3:N0}, live peak {(double)(peak - num2) / 1048576.0:F0} MB, {totalSeconds:F1} s (with forced collections)");
+				Console.WriteLine(System.FormattableString.Invariant($"{text} {num}x{num}: faces {num3:N0}, live peak {(double)(peak - num2) / 1048576.0:F0} MB, {totalSeconds:F1} s (with forced collections)"));
 			}
 		}
 		array = new string[2] { "exact", "adaptive" };
@@ -685,7 +685,7 @@ internal static class TinCli
 					}
 				}
 			}
-			Console.WriteLine($"{kind}: fixed {array3[0, 3] / array3[0, 0] / 1048576.0:F1} MB, bytes per node {array3[1, 3] / array3[1, 1]:F1}, bytes per face {array3[2, 3] / array3[2, 2]:F1}");
+			Console.WriteLine(System.FormattableString.Invariant($"{kind}: fixed {array3[0, 3] / array3[0, 0] / 1048576.0:F1} MB, bytes per node {array3[1, 3] / array3[1, 1]:F1}, bytes per face {array3[2, 3] / array3[2, 2]:F1}"));
 		}
 	}
 }

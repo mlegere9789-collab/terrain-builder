@@ -17,12 +17,12 @@ public static class MapText
 
 	public static string Cursor(double x, double y)
 	{
-		return F(x, 2) + " E, " + F(y, 2) + " N (Lambert-93)";
+		return F(x, 2) + " E, " + F(y, 2) + " N";
 	}
 
 	public static string Range(double x0, double x1, double y0, double y1)
 	{
-		return $"{F(x0, 0)} to {F(x1, 0)} E, {F(y0, 0)} to {F(y1, 0)} N (Lambert-93)";
+		return $"{F(x0, 0)} to {F(x1, 0)} E, {F(y0, 0)} to {F(y1, 0)} N";
 	}
 
 	public static string? OverlayKey(bool hasSources, bool hasTiles, bool hasArea)

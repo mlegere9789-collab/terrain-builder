@@ -941,7 +941,7 @@ public static class StepFormat
 		string header;
 		Dictionary<int, Entity> ents = Parse(File.ReadAllText(path), errors, out header);
 		string schema = "";
-		Match match = Regex.Match(header, "FILE_SCHEMA\\(\\('([^']*)'");
+		Match match = Regex.Match(header, "FILE_SCHEMA\\(\\('([^']*)'", RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			schema = match.Groups[1].Value;

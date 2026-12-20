@@ -141,8 +141,8 @@ public static class Manual
 
 	public static string Slug(string heading)
 	{
-		string input = Regex.Replace(heading.ToLowerInvariant().Normalize(NormalizationForm.FormD), "\\p{M}", "");
-		input = Regex.Replace(input, "[^a-z0-9]+", "-").Trim('-');
+		string input = Regex.Replace(heading.ToLowerInvariant().Normalize(NormalizationForm.FormD), "\\p{M}", "", RegexOptions.CultureInvariant);
+		input = Regex.Replace(input, "[^a-z0-9]+", "-", RegexOptions.CultureInvariant).Trim('-');
 		if (input.Length != 0)
 		{
 			return input;
@@ -157,7 +157,7 @@ public static class Manual
 		string[] array = md.Split('\n');
 		for (int i = 0; i < array.Length; i++)
 		{
-			Match match = Regex.Match(array[i], "^(#{1,4})\\s+(.*?)\\s*(\\{#([a-z0-9-]+)\\})?\\s*$");
+			Match match = Regex.Match(array[i], "^(#{1,4})\\s+(.*?)\\s*(\\{#([a-z0-9-]+)\\})?\\s*$", RegexOptions.CultureInvariant);
 			if (match.Success)
 			{
 				string text = (match.Groups[4].Success ? match.Groups[4].Value : Slug(match.Groups[2].Value));
@@ -176,10 +176,10 @@ public static class Manual
 	private static string Inline(string t)
 	{
 		t = WebUtility.HtmlEncode(t);
-		t = Regex.Replace(t, "`([^`]+)`", "<code>$1</code>");
-		t = Regex.Replace(t, "\\*\\*([^*]+)\\*\\*", "<strong>$1</strong>");
-		t = Regex.Replace(t, "(?<![*\\w])\\*([^*\\s][^*]*)\\*(?![*\\w])", "<em>$1</em>");
-		t = Regex.Replace(t, "\\[([^\\]]+)\\]\\(#([a-z0-9-]+)\\)", "<a href=\"#$2\">$1</a>");
+		t = Regex.Replace(t, "`([^`]+)`", "<code>$1</code>", RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, "\\*\\*([^*]+)\\*\\*", "<strong>$1</strong>", RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, "(?<![*\\w])\\*([^*\\s][^*]*)\\*(?![*\\w])", "<em>$1</em>", RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, "\\[([^\\]]+)\\]\\(#([a-z0-9-]+)\\)", "<a href=\"#$2\">$1</a>", RegexOptions.CultureInvariant);
 		return t;
 	}
 
@@ -202,7 +202,7 @@ public static class Manual
 				stringBuilder.Append("<pre>").Append(WebUtility.HtmlEncode(stringBuilder2.ToString())).AppendLine("</pre>");
 				continue;
 			}
-			Match match = Regex.Match(text, "^(#{1,4})\\s+(.*?)\\s*(\\{#([a-z0-9-]+)\\})?\\s*$");
+			Match match = Regex.Match(text, "^(#{1,4})\\s+(.*?)\\s*(\\{#([a-z0-9-]+)\\})?\\s*$", RegexOptions.CultureInvariant);
 			if (match.Success)
 			{
 				string text2 = (match.Groups[4].Success ? match.Groups[4].Value : Slug(match.Groups[2].Value));
@@ -217,27 +217,27 @@ public static class Manual
 				StringBuilder stringBuilder4 = stringBuilder3.Append($"<h{length} id=\"{text3}\">").Append(Inline(match.Groups[2].Value));
 				stringBuilder4.AppendLine($"</h{length}>");
 			}
-			else if (Regex.IsMatch(text, "^\\s*[-*]\\s+"))
+			else if (Regex.IsMatch(text, "^\\s*[-*]\\s+", RegexOptions.CultureInvariant))
 			{
 				stringBuilder.AppendLine("<ul>");
-				while (i < array.Length && Regex.IsMatch(array[i], "^\\s*[-*]\\s+"))
+				while (i < array.Length && Regex.IsMatch(array[i], "^\\s*[-*]\\s+", RegexOptions.CultureInvariant))
 				{
-					stringBuilder.Append("<li>").Append(Inline(Regex.Replace(array[i++], "^\\s*[-*]\\s+", ""))).AppendLine("</li>");
+					stringBuilder.Append("<li>").Append(Inline(Regex.Replace(array[i++], "^\\s*[-*]\\s+", "", RegexOptions.CultureInvariant))).AppendLine("</li>");
 				}
 				i--;
 				stringBuilder.AppendLine("</ul>");
 			}
-			else if (Regex.IsMatch(text, "^\\s*\\d+[.)]\\s+"))
+			else if (Regex.IsMatch(text, "^\\s*\\d+[.)]\\s+", RegexOptions.CultureInvariant))
 			{
 				stringBuilder.AppendLine("<ol>");
-				while (i < array.Length && Regex.IsMatch(array[i], "^\\s*\\d+[.)]\\s+"))
+				while (i < array.Length && Regex.IsMatch(array[i], "^\\s*\\d+[.)]\\s+", RegexOptions.CultureInvariant))
 				{
-					stringBuilder.Append("<li>").Append(Inline(Regex.Replace(array[i++], "^\\s*\\d+[.)]\\s+", ""))).AppendLine("</li>");
+					stringBuilder.Append("<li>").Append(Inline(Regex.Replace(array[i++], "^\\s*\\d+[.)]\\s+", "", RegexOptions.CultureInvariant))).AppendLine("</li>");
 				}
 				i--;
 				stringBuilder.AppendLine("</ol>");
 			}
-			else if (text.TrimStart().StartsWith("|") && i + 1 < array.Length && Regex.IsMatch(array[i + 1], "^\\s*\\|[\\s:|-]+\\|\\s*$"))
+			else if (text.TrimStart().StartsWith("|") && i + 1 < array.Length && Regex.IsMatch(array[i + 1], "^\\s*\\|[\\s:|-]+\\|\\s*$", RegexOptions.CultureInvariant))
 			{
 				string[] source = text.Trim().Trim('|').Split('|');
 				i += 2;
@@ -253,7 +253,7 @@ public static class Manual
 			else if (!string.IsNullOrWhiteSpace(text))
 			{
 				StringBuilder stringBuilder5 = new StringBuilder(text.Trim());
-				while (i + 1 < array.Length && !string.IsNullOrWhiteSpace(array[i + 1]) && !Regex.IsMatch(array[i + 1], "^(#{1,4}\\s|\\s*[-*]\\s|\\s*\\d+[.)]\\s|```|\\s*\\|)"))
+				while (i + 1 < array.Length && !string.IsNullOrWhiteSpace(array[i + 1]) && !Regex.IsMatch(array[i + 1], "^(#{1,4}\\s|\\s*[-*]\\s|\\s*\\d+[.)]\\s|```|\\s*\\|)", RegexOptions.CultureInvariant))
 				{
 					stringBuilder5.Append(' ').Append(array[++i].Trim());
 				}

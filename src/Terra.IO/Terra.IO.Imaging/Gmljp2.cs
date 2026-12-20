@@ -14,10 +14,10 @@ internal static class Gmljp2
 			return null;
 		}
 		GeoTags geoTags = new GeoTags();
-		Match match = Regex.Match(xml, "srsName\\s*=\\s*\"[^\"]*?(?:EPSG[:/]+(?:\\d+\\.?\\d*[:/]+)?|EPSG::)(\\d+)\"", RegexOptions.IgnoreCase);
-		int num = (match.Success ? int.Parse(match.Groups[1].Value) : 0);
-		Match match2 = Regex.Match(xml, "<(?:\\w+:)?origin[^>]*>.*?<(?:\\w+:)?pos[^>]*>\\s*([^<]+?)\\s*</", RegexOptions.IgnoreCase | RegexOptions.Singleline);
-		MatchCollection matchCollection = Regex.Matches(xml, "<(?:\\w+:)?offsetVector[^>]*>\\s*([^<]+?)\\s*</", RegexOptions.IgnoreCase);
+		Match match = Regex.Match(xml, "srsName\\s*=\\s*\"[^\"]*?(?:EPSG[:/]+(?:\\d+\\.?\\d*[:/]+)?|EPSG::)(\\d+)\"", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+		int num = (match.Success ? int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture) : 0);
+		Match match2 = Regex.Match(xml, "<(?:\\w+:)?origin[^>]*>.*?<(?:\\w+:)?pos[^>]*>\\s*([^<]+?)\\s*</", RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.CultureInvariant);
+		MatchCollection matchCollection = Regex.Matches(xml, "<(?:\\w+:)?offsetVector[^>]*>\\s*([^<]+?)\\s*</", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (!match2.Success || matchCollection.Count < 2)
 		{
 			return null;

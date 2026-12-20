@@ -125,7 +125,7 @@ public static class Estimates
 		return new CalibratedEstimate(WithRebuildCheck(buildEstimate with
 		{
 			Seconds = buildEstimate.Seconds * num6 * num7,
-			Basis = buildEstimate.Basis + $"; time scaled x{num6:F2} from a measured pilot of {gridWindow2.Count:N0} nodes ({num5:F2} s, model {buildEstimate2.Seconds:F2} s) and x{num7:F2} for the larger area"
+			Basis = buildEstimate.Basis + System.FormattableString.Invariant($"; time scaled x{num6:F2} from a measured pilot of {gridWindow2.Count:N0} nodes ({num5:F2} s, model {buildEstimate2.Seconds:F2} s) and x{num7:F2} for the larger area")
 		}, adaptive), num6, num5, buildEstimate2.Seconds, gridWindow2.Count);
 		double RunOnce()
 		{
@@ -339,7 +339,7 @@ public static class Estimates
 		return e with
 		{
 			Seconds = e.Seconds * (1.0 + (adaptive ? AdaptiveRebuildTimeFraction : ExactRebuildTimeFraction)),
-			Basis = e.Basis + $"; includes the second geometry build of the AC-8 reproducibility check (areas up to {RebuildCheckMaxNodes:N0} nodes, Verify.RebuildCheck)"
+			Basis = e.Basis + System.FormattableString.Invariant($"; includes the second geometry build of the AC-8 reproducibility check (areas up to {RebuildCheckMaxNodes:N0} nodes, Verify.RebuildCheck)")
 		};
 	}
 
@@ -467,7 +467,7 @@ public static class Estimates
 			num16 = Math.Max(0L, num19 - num2);
 		}
 		double spread = ((used > 0) ? 0.15 : 0.25);
-		return Assemble(num, num19, num20, num2, adaptive: true, solid, gridWindow.Count, speed, (long)num16, exact: false, $"sampled curvature of {curvSample.Cells:N0} cells" + ((used > 0) ? $", model corrected x{num17:F2} and time scaled x{speedFactor:F2} by real TINs on {used} sampled blocks ({pilotNodes:N0} nodes)" : "") + $", e={num10:G4} m", spread, solidOptions, 4L);
+		return Assemble(num, num19, num20, num2, adaptive: true, solid, gridWindow.Count, speed, (long)num16, exact: false, System.FormattableString.Invariant($"sampled curvature of {curvSample.Cells:N0} cells") + ((used > 0) ? System.FormattableString.Invariant($", model corrected x{num17:F2} and time scaled x{speedFactor:F2} by real TINs on {used} sampled blocks ({pilotNodes:N0} nodes)") : "") + System.FormattableString.Invariant($", e={num10:G4} m"), spread, solidOptions, 4L);
 		bool V(int c, int r)
 		{
 			int num21 = r * W + c;
@@ -864,7 +864,7 @@ public static class Estimates
 		num7 = Math.Min(num7 * ModelPilotBias, (double)win.Count - (double)num);
 		long num8 = num + (long)num7;
 		long topFaces2 = Math.Max(2L, 2 * num8 - num - 2);
-		return Assemble(win.Count, num8, topFaces2, num, adaptive: true, solid, win.Count, speed, (long)num7, exact: false, $"pilot TIN at strides {i} and {num4}, extrapolated (exponent {value:F2})", 0.15, solidOptions, 4L);
+		return Assemble(win.Count, num8, topFaces2, num, adaptive: true, solid, win.Count, speed, (long)num7, exact: false, System.FormattableString.Invariant($"pilot TIN at strides {i} and {num4}, extrapolated (exponent {value:F2})"), 0.15, solidOptions, 4L);
 		(long verts, long inserted, long faces) Count(int stride)
 		{
 			int num9 = (W - 1) / stride + 1;

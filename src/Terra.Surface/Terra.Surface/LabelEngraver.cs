@@ -120,7 +120,7 @@ public static class LabelEngraver
 		int nyp = (int)Math.Ceiling((block.Item4 - block.Item2) / num23) + 6;
 		if ((long)nxp * (long)nyp > 6000000)
 		{
-			throw new TerraException(SolidMessages.E784($"the label would need {(long)nxp * (long)nyp:N0} pixels"));
+			throw new TerraException(SolidMessages.E784(System.FormattableString.Invariant($"the label would need {(long)nxp * (long)nyp:N0} pixels")));
 		}
 		double[] xs = new double[nxp + 1];
 		double[] ys = new double[nyp + 1];
@@ -134,7 +134,7 @@ public static class LabelEngraver
 		}
 		if (!(xs[0] > num7) || !(xs[nxp] < num8) || !(ys[0] > num9) || !(ys[nyp] < num10))
 		{
-			throw new TerraException(SolidMessages.E784($"the label window {xs[0]:F2}..{xs[nxp]:F2} x {ys[0]:F2}..{ys[nyp]:F2} does not fit inside the base {num7:F2}..{num8:F2} x {num9:F2}..{num10:F2}"));
+			throw new TerraException(SolidMessages.E784(System.FormattableString.Invariant($"the label window {xs[0]:F2}..{xs[nxp]:F2} x {ys[0]:F2}..{ys[nyp]:F2} does not fit inside the base {num7:F2}..{num8:F2} x {num9:F2}..{num10:F2}")));
 		}
 		bool[,] pocket = new bool[nxp, nyp];
 		double num28 = strokeWidth / 2.0 * (strokeWidth / 2.0);
@@ -422,7 +422,7 @@ public static class LabelEngraver
 			}
 			buildLog.Add("solid", text);
 		}
-		buildLog.Add("label", $"engraved {num48:N0} pixels of {num23:G4} m, depth {depth} m, window {xs[0]:F2}..{xs[nxp]:F2} x {ys[0]:F2}..{ys[nyp]:F2}; base faces {num} replaced by {meshAssembler.TriangleCount - list.Count / 3}");
+		buildLog.Add("label", System.FormattableString.Invariant($"engraved {num48:N0} pixels of {num23:G4} m, depth {depth} m, window {xs[0]:F2}..{xs[nxp]:F2} x {ys[0]:F2}..{ys[nyp]:F2}; base faces {num} replaced by {meshAssembler.TriangleCount - list.Count / 3}"));
 		SolidResult solidResult = new SolidResult(meshAssembler.Vertices, meshAssembler.Triangles, baseZ, flat.TopTriangleCount, flat.TopVertexCount, buildLog, flat.BaseKind);
 		TopologyReport topologyReport = Topology.Check(solidResult.Vertices, solidResult.Triangles);
 		if (!topologyReport.IsValidSolid)

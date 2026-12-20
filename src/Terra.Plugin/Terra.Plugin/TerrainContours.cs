@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,11 +28,12 @@ public sealed class TerrainContours : TerraCommand
 		Job job = Ui.CurrentJob(doc, out id);
 		if (job == null || id == null)
 		{
-			RhinoApp.WriteLine("No terrain job found.");
+			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
 			return (Result)3;
 		}
 		GetNumber val = new GetNumber();
-		((GetBaseClass)val).SetCommandPrompt("Contour interval (m)");
+		val.AcceptNothing(true);
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincontours.02"));
 		((GetBaseClass)val).SetDefaultNumber((job.Style.ContourInterval > 0.0) ? job.Style.ContourInterval : 1.0);
 		val.SetLowerLimit(0.01, false);
 		if ((int)val.Get() != 4)
@@ -67,7 +69,7 @@ public sealed class TerrainContours : TerraCommand
 				Status = RhinoStamp.FromDocument(doc, id).Status
 			};
 			List<Guid> list = RhinoBuilders.AddContours(doc, pipelineResult.Contours, pipelineResult.Transform, id, stamp);
-			RhinoApp.WriteLine($"{list.Count} contours added (extracted from the {(flag ? "TIN of the ground points" : "exact-grid surface")}, so every vertex lies on it).");
+			RhinoApp.WriteLine(Loc.F("cmd.terraincontours.03", list.Count, (flag ? "TIN of the ground points" : "exact-grid surface")));
 		}
 		finally
 		{

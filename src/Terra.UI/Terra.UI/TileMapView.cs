@@ -354,7 +354,7 @@ public sealed class TileMapView : Drawable
 			DetailZone current2;
 			Aoi aoi;
 			Aoi a;
-			for (; enumerator2.MoveNext(); a = aoi, DrawAoi(graphics, a, pen), graphics.DrawText(val, C(Accessibility.Palette.Teal), Sx(current2.XMin) + 3f, Sy(current2.YMax) + 3f, $"{current2.Name} e={current2.MaxError:0.###}"))
+			for (; enumerator2.MoveNext(); a = aoi, DrawAoi(graphics, a, pen), graphics.DrawText(val, C(Accessibility.Palette.Teal), Sx(current2.XMin) + 3f, Sy(current2.YMax) + 3f, System.FormattableString.Invariant($"{current2.Name} e={current2.MaxError:0.###}")))
 			{
 				current2 = enumerator2.Current;
 				switch (current2.Shape)
@@ -1055,7 +1055,7 @@ public sealed class TileMapView : Drawable
 		}
 		TileSelected?.Invoke(tileInfo);
 		((Control)this).Invalidate();
-		Inspect?.Invoke($"{tileInfo.Name}: min {tileInfo.Stats.Min:F2} max {tileInfo.Stats.Max:F2} mean {tileInfo.Stats.Mean:F2} m; nodata {tileInfo.Stats.NodataCount:N0}; SHA-256 {tileInfo.Sha256.Substring(0, 16)}...");
+		Inspect?.Invoke(System.FormattableString.Invariant($"{tileInfo.Name}: min {tileInfo.Stats.Min:F2} max {tileInfo.Stats.Max:F2} mean {tileInfo.Stats.Mean:F2} m; nodata {tileInfo.Stats.NodataCount:N0}; SHA-256 {tileInfo.Sha256.Substring(0, 16)}..."));
 	}
 
 	protected override void OnMouseDoubleClick(MouseEventArgs e)

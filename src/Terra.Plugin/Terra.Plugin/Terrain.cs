@@ -64,9 +64,9 @@ public sealed class Terrain : TerraCommand
 			GeometryFilter = (ObjectType)2097164,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select a closed planar curve or a surface that outlines the site, or choose Rectangle to draw one");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrain.01"));
 		val.EnablePreSelect(true, true);
-		int num = ((GetBaseClass)val).AddOption("Rectangle");
+		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Rectangle"));
 		GetResult val2 = val.Get();
 		ModelTransform modelTransform = Pick.Transform(doc);
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
@@ -138,7 +138,7 @@ public sealed class Terrain : TerraCommand
 		Loc.French = Help.French;
 		if (Ui.Scripted)
 		{
-			RhinoApp.WriteLine("The wizard needs a window. In a macro or script use -_TerrainBuild (every setting is an option) or -_TerrainSet.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrain.02"));
 			return (Result)3;
 		}
 		if (!((PlugIn)TerraPlugin.Instance).Settings.GetBool("panelHinted", false))
@@ -151,11 +151,11 @@ public sealed class Terrain : TerraCommand
 			((PlugIn)TerraPlugin.Instance).Settings.SetBool("tutorialOffered", true);
 			GetOption val = new GetOption();
 			((GetBaseClass)val).SetCommandPrompt(Loc.T("tutorial.offer"));
-			((GetBaseClass)val).AddOptionList("Tutorial", (IEnumerable<string>)new string[2]
+			((GetBaseClass)val).AddOptionList(Ui.Opt("Tutorial"), Ui.OptList((IEnumerable<string>)new string[2]
 			{
 				Loc.T("tutorial.later"),
 				Loc.T("tutorial.run")
-			}, 0);
+			}), 0);
 			((GetBaseClass)val).AcceptNothing(true);
 			if ((int)val.Get() == 3 && ((GetBaseClass)val).Option().CurrentListOptionIndex == 1)
 			{
@@ -368,7 +368,7 @@ public sealed class Terrain : TerraCommand
 							{
 								job.Surface.MaxError = 0.02;
 							}
-							RhinoApp.WriteLine("Surface mode set to AdaptiveTin: break lines apply to the adaptive TIN.");
+							RhinoApp.WriteLine(Loc.T("cmd.terrain.03"));
 						}
 						continue;
 					}

@@ -475,7 +475,7 @@ public sealed class TerrainPanelView : Panel
 		{
 			if (!RhinoApp.RunScript(a.Script, true))
 			{
-				RhinoApp.WriteLine(a.Command + ": Rhino did not start the command (another command may be running; press Esc and try again).");
+				RhinoApp.WriteLine(a.Command + Loc.T("cmd.terrainpanelview.01"));
 			}
 		}
 		catch (Exception ex)

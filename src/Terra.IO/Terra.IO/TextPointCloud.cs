@@ -384,7 +384,7 @@ public sealed class TextPointCloud : ScannedPointCloud
 
 	private static string EpsgInComment(string t)
 	{
-		return Regex.Match(t, "(EPSG\\s*[:=]\\s*\\d{4,6})", RegexOptions.IgnoreCase).Value.Replace("=", ":").Replace(" ", "");
+		return Regex.Match(t, "(EPSG\\s*[:=]\\s*\\d{4,6})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant).Value.Replace("=", ":").Replace(" ", "");
 	}
 
 	private static bool LooksLikeHeaderComment(string t)
@@ -544,7 +544,7 @@ public sealed class TextPointCloud : ScannedPointCloud
 		}
 		if (num2 > 16)
 		{
-			throw new TerraException(Messages.E101($"{base.Path}: {num2:N0} lines at the end are not points; the first, line {value}, {value2}"));
+			throw new TerraException(Messages.E101(System.FormattableString.Invariant($"{base.Path}: {num2:N0} lines at the end are not points; the first, line {value}, {value2}")));
 		}
 	}
 
@@ -707,7 +707,7 @@ public sealed class TextPointCloud : ScannedPointCloud
 			num4++;
 			char c = XyzGridSource.DetectDelimiter(text);
 			string[] array2 = Split(text, c);
-			if (array2.Length != 1 || num4 != 1 || !long.TryParse(array2[0], out var _))
+			if (array2.Length != 1 || num4 != 1 || !long.TryParse(array2[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var _))
 			{
 				if (array2.Length >= 3 && TryNum(array2[0], c, out var v) && TryNum(array2[1], c, out v) && TryNum(array2[2], c, out v))
 				{

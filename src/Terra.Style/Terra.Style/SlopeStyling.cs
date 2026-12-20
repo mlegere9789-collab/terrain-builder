@@ -129,7 +129,7 @@ public static class SlopeStyling
 		List<string> list = new List<string>();
 		for (int i = 0; i <= array.Length; i++)
 		{
-			list.Add((i == 0) ? ((array.Length == 0) ? "all" : $"< {array[0]:0.##}{value}") : ((i == array.Length) ? $">= {array[^1]:0.##}{value}" : $"{array[i - 1]:0.##} to < {array[i]:0.##}{value}"));
+			list.Add((i == 0) ? ((array.Length == 0) ? "all" : System.FormattableString.Invariant($"< {array[0]:0.##}{value}")) : ((i == array.Length) ? System.FormattableString.Invariant($">= {array[^1]:0.##}{value}") : System.FormattableString.Invariant($"{array[i - 1]:0.##} to < {array[i]:0.##}{value}")));
 		}
 		return list.ToArray();
 	}

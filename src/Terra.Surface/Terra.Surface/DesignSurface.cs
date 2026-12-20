@@ -95,12 +95,12 @@ public sealed class DesignSurface
 
 	public static DesignSurface Plane(double level)
 	{
-		return new DesignSurface($"plane z = {level:G6}", (level, 0.0, 0.0), null, null);
+		return new DesignSurface(System.FormattableString.Invariant($"plane z = {level:G6}"), (level, 0.0, 0.0), null, null);
 	}
 
 	public static DesignSurface Tilted(double a, double b, double c, double x0, double y0)
 	{
-		return new DesignSurface($"tilted plane z = {a:G6} + {b:G6} (x - {x0:F2}) + {c:G6} (y - {y0:F2})", (a - b * x0 - c * y0, b, c), null, null);
+		return new DesignSurface(System.FormattableString.Invariant($"tilted plane z = {a:G6} + {b:G6} (x - {x0:F2}) + {c:G6} (y - {y0:F2})"), (a - b * x0 - c * y0, b, c), null, null);
 	}
 
 	public static DesignSurface Mesh(double[] vertices, int[] triangles, string label = "design mesh")

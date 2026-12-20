@@ -290,7 +290,7 @@ public sealed class IgnDownloader
 			if (attempt < _opt.MaxAttempts)
 			{
 				TimeSpan arg = retryAfter ?? TimeSpan.FromSeconds(Math.Min(_opt.BackoffMax.TotalSeconds, _opt.BackoffBase.TotalSeconds * Math.Pow(2.0, attempt - 1)));
-				progress?.Invoke(new DownloadProgress(name, File.Exists(part) ? new FileInfo(part).Length : 0, tile.Size, attempt, $"retry in {arg.TotalSeconds:F1} s"));
+				progress?.Invoke(new DownloadProgress(name, File.Exists(part) ? new FileInfo(part).Length : 0, tile.Size, attempt, System.FormattableString.Invariant($"retry in {arg.TotalSeconds:F1} s")));
 				await _delay(arg, ct).ConfigureAwait(continueOnCapturedContext: false);
 			}
 		}
@@ -413,7 +413,7 @@ public sealed class IgnDownloader
 			obj = num;
 		}
 		long? totalLen = obj;
-		File.WriteAllText(meta, JsonSerializer.Serialize(new PartMeta(resp.Headers.ETag?.ToString(), resp.Content.Headers.LastModified?.ToString("R"), totalLen)));
+		File.WriteAllText(meta, JsonSerializer.Serialize(new PartMeta(resp.Headers.ETag?.ToString(), resp.Content.Headers.LastModified?.ToString("R", System.Globalization.CultureInfo.InvariantCulture), totalLen)));
 		using Stream net = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(continueOnCapturedContext: false);
 		using FileStream fs = new FileStream(part, mode, FileAccess.Write, FileShare.Read, _opt.BufferSize, FileOptions.Asynchronous);
 		byte[] buf = new byte[_opt.BufferSize];

@@ -155,7 +155,7 @@ public sealed class TerrainProviders : TerraCommand
 		{
 			Provider p = list[i];
 			string name = french && p.NameFr.Length > 0 ? p.NameFr : p.Name;
-			RhinoApp.WriteLine((i == current ? " > P" : "   P") + (i + 1).ToString(CultureInfo.InvariantCulture) + "  " + name + (p.ResolutionM > 0 ? " (" + p.ResolutionM.ToString("0.##", CultureInfo.InvariantCulture) + " m)" : "") + "  [" + p.AccessKind + (p.KeyRequired ? ", key" : "") + "]  " + p.Licence);
+			RhinoApp.WriteLine((i == current ? " > P" : "   P") + (i + 1).ToString(CultureInfo.InvariantCulture) + "  " + name + (p.ResolutionM > 0 ? " (" + p.ResolutionM.ToString("0.##", CultureInfo.InvariantCulture) + " m)" : "") + "  [" + p.AccessKind + (p.KeyRequired ? Loc.T("cmd.terrainproviders.01") : "") + "]  " + p.Licence);
 		}
 		Provider cur = list[Math.Min(current, list.Count - 1)];
 		RhinoApp.WriteLine("  " + Loc.F("cmd.prov.credit", cur.Credit));
@@ -222,7 +222,7 @@ public sealed class TerrainProviders : TerraCommand
 		string size = (bytes / 1048576.0).ToString("0.#", CultureInfo.InvariantCulture) + " MB" + (unknown > 0 ? " + ?" : "");
 		GetOption confirm = new GetOption();
 		confirm.SetCommandPrompt(Loc.F("cmd.prov.confirm", sel.Tiles.Count.ToString(CultureInfo.InvariantCulture), size, p.Name, p.Credit + " / " + p.Licence));
-		confirm.AcceptNothing(false);
+		confirm.AcceptNothing(true);
 		int yes = confirm.AddOption(new LocalizeStringPair("Yes", Loc.T("opt.yes")));
 		int no = confirm.AddOption(new LocalizeStringPair("No", Loc.T("opt.no")));
 		if (confirm.Get() != GetResult.Option || confirm.OptionIndex() != yes)

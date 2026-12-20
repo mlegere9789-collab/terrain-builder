@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using Rhino;
@@ -39,19 +40,20 @@ public sealed class TerrainDeviation : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine("No terrain job found.");
+			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
 			return (Result)3;
 		}
 		GetObject val = new GetObject
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincutfill.01"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
 			GetNumber val2 = new GetNumber();
-			((GetBaseClass)val2).SetCommandPrompt("Colour scale: difference shown in red (m)");
+			val2.AcceptNothing(true);
+			((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terraindeviation.01"));
 			((GetBaseClass)val2).SetDefaultNumber(Math.Max(job.Surface.MaxError, 0.01));
 			if ((int)val2.Get() == 4)
 			{
@@ -97,7 +99,7 @@ public sealed class TerrainDeviation : TerraCommand
 							if (!Ui.Scripted)
 							{
 								GetOption val5 = new GetOption();
-								((GetBaseClass)val5).SetCommandPrompt("Deviation heat map (blue = 0, red = scale). Press Enter to close");
+								((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terraindeviation.02"));
 								((GetBaseClass)val5).AcceptNothing(true);
 								val5.Get();
 							}

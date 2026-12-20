@@ -141,7 +141,7 @@ public sealed class WarpedSource : IElevationSource, IDisposable
 		}
 		if ((num5 - num4 + 1.0) * (num7 - num6 + 1.0) > 400000000.0 || num5 - num4 + 1.0 > 2147483647.0 || num7 - num6 + 1.0 > 2147483647.0)
 		{
-			throw new TerraException(Messages.E110($"a re-gridded raster of {(num5 - num4 + 1.0) * (num7 - num6 + 1.0):N0} nodes"));
+			throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a re-gridded raster of {(num5 - num4 + 1.0) * (num7 - num6 + 1.0):N0} nodes")));
 		}
 		long num8 = (long)num4;
 		long num9 = (long)num5;

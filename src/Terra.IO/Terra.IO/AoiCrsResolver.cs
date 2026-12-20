@@ -47,10 +47,10 @@ public static class AoiCrsResolver
 		{
 			return FromEpsg(4326, modelCrs);
 		}
-		Match match = Regex.Match(text, "(?:EPSG)(?:::?|:)(\\d{4,5})\\s*$", RegexOptions.IgnoreCase);
+		Match match = Regex.Match(text, "(?:EPSG)(?:::?|:)(\\d{4,5})\\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (!match.Success)
 		{
-			match = Regex.Match(text, "EPSG\\D+(\\d{4,5})", RegexOptions.IgnoreCase);
+			match = Regex.Match(text, "EPSG\\D+(\\d{4,5})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		}
 		if (!match.Success)
 		{
@@ -100,7 +100,7 @@ public static class AoiCrsResolver
 			return null;
 		}
 		string text = wkt.Trim();
-		MatchCollection matchCollection = Regex.Matches(text, "(?:AUTHORITY\\[\"EPSG\",\\s*\"?(\\d+)\"?\\]|ID\\[\"EPSG\",\\s*(\\d+)\\])");
+		MatchCollection matchCollection = Regex.Matches(text, "(?:AUTHORITY\\[\"EPSG\",\\s*\"?(\\d+)\"?\\]|ID\\[\"EPSG\",\\s*(\\d+)\\])", RegexOptions.CultureInvariant);
 		if (matchCollection.Count > 0)
 		{
 			Match match = matchCollection[matchCollection.Count - 1];
@@ -147,7 +147,7 @@ public static class AoiCrsResolver
 
 	private static bool Near(string u, string key, double v)
 	{
-		Match match = Regex.Match(u, "\"?" + key + "\"?\\s*,\\s*(-?[0-9.]+)");
+		Match match = Regex.Match(u, "\"?" + key + "\"?\\s*,\\s*(-?[0-9.]+)", RegexOptions.CultureInvariant);
 		if (match.Success && double.TryParse(match.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var result))
 		{
 			return Math.Abs(result - v) < 1E-06;

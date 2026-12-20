@@ -72,7 +72,7 @@ public static class ContourBuilder
 		}
 		if (num4 - num3 + 1.0 > 1000000.0)
 		{
-			throw new TerraException(new Msg("E601", Severity.Block, $"{num4 - num3 + 1.0:N0} contour levels would be created.", $"relief {num2 - num:G6} m, interval {interval:G6} m", "Use a larger contour interval."));
+			throw new TerraException(new Msg("E601", Severity.Block, System.FormattableString.Invariant($"{num4 - num3 + 1.0:N0} contour levels would be created."), System.FormattableString.Invariant($"relief {num2 - num:G6} m, interval {interval:G6} m"), "Use a larger contour interval."));
 		}
 		long num5 = (long)num3;
 		long num6 = (long)num4;

@@ -87,13 +87,13 @@ public static class DataOpsReport
 		List<string> list = r.Notes.ToList();
 		if (pd.FilledNodeCount > 0)
 		{
-			list.Add($"{pd.FilledNodeCount:N0} node(s) are NOT source data: they were filled ({st?.Fill?.Method.ToString() ?? "constant / average fill"}). " + (pd.FilledLayerOn ? ("They are flagged in the per-node, per-vertex and per-face masks, belong on the layer '" + pd.FilledLayer + "'" + (style.Masks.ColorFilled ? (" and are coloured " + style.Masks.FilledColor) : "") + ".") : ("The mask layer is OFF (not recommended): they are not separated onto a layer, an OBJ group or a mask product" + (style.Masks.ColorFilled ? ("; they are still coloured " + style.Masks.FilledColor) : "") + "; the count above is the only record of them.")) + ((st?.Fill != null) ? (" " + st.Fill.Describe()) : ""));
+			list.Add(System.FormattableString.Invariant($"{pd.FilledNodeCount:N0} node(s) are NOT source data: they were filled ({st?.Fill?.Method.ToString() ?? "constant / average fill"}). ") + (pd.FilledLayerOn ? ("They are flagged in the per-node, per-vertex and per-face masks, belong on the layer '" + pd.FilledLayer + "'" + (style.Masks.ColorFilled ? (" and are coloured " + style.Masks.FilledColor) : "") + ".") : ("The mask layer is OFF (not recommended): they are not separated onto a layer, an OBJ group or a mask product" + (style.Masks.ColorFilled ? ("; they are still coloured " + style.Masks.FilledColor) : "") + "; the count above is the only record of them.")) + ((st?.Fill != null) ? (" " + st.Fill.Describe()) : ""));
 		}
 		if (pd.WaterNodeCount > 0)
 		{
 			string[] obj = new string[6]
 			{
-				$"{pd.WaterNodeCount:N0} node(s) were detected as water (near-zero flat area)",
+				System.FormattableString.Invariant($"{pd.WaterNodeCount:N0} node(s) were detected as water (near-zero flat area)"),
 				null,
 				null,
 				null,
@@ -171,7 +171,7 @@ public static class DataOpsReport
 		}
 		if (mosaic != null && mosaic.IsModified)
 		{
-			list2.Add($"SEAM-BLENDED: heights within {mosaic.BlendStats.First().Width} nodes of {mosaic.BlendStats.Count} tile seam(s) changed by up to {mosaic.MaxBlendChange:G6} m.");
+			list2.Add(System.FormattableString.Invariant($"SEAM-BLENDED: heights within {mosaic.BlendStats.First().Width} nodes of {mosaic.BlendStats.Count} tile seam(s) changed by up to {mosaic.MaxBlendChange:G6} m."));
 		}
 		double change = Math.Max(st?.MaxChangeFromSource ?? 0.0, mosaic?.MaxBlendChange ?? 0.0);
 		List<Guarantee> guarantees = r.Guarantees.Select(delegate(Guarantee g)
@@ -181,7 +181,7 @@ public static class DataOpsReport
 				return g with
 				{
 					Status = (g.Failed ? "FAIL" : "INFO"),
-					Detail = $"BROKEN BY DESIGN - this model is {tag}: its heights are NOT the source heights (up to {change:G6} m different). Compared with the {tag} source: {g.Detail}"
+					Detail = System.FormattableString.Invariant($"BROKEN BY DESIGN - this model is {tag}: its heights are NOT the source heights (up to {change:G6} m different). Compared with the {tag} source: {g.Detail}")
 				};
 			}
 			return (g.Id == "AC-5") ? g with
@@ -191,7 +191,7 @@ public static class DataOpsReport
 		}).ToList();
 		List<string> list3 = r.Notes.ToList();
 		list3.AddRange(list2.Select((string l) => l));
-		list3.Add($"This model is labelled {tag}: it does not reproduce the supplied elevation data (maximum difference from the source {change:G6} m). The verification above compares it with the modified source.");
+		list3.Add(System.FormattableString.Invariant($"This model is labelled {tag}: it does not reproduce the supplied elevation data (maximum difference from the source {change:G6} m). The verification above compares it with the modified source."));
 		return r with
 		{
 			Guarantees = guarantees,

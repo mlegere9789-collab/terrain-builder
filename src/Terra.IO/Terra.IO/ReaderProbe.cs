@@ -45,7 +45,7 @@ public static class ReaderProbe
 			}
 			string text = Compat.ToHexString(incrementalHash.GetHashAndReset()).ToLowerInvariant();
 			bool flag = text == "63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1" && info.Cols == 601 && info.Rows == 601;
-			return new ReaderProbeResult("R-06 GeoTIFF reader", flag, $"{info.Cols} x {info.Rows} nodes at {info.Step:0.###} m, {info.Horizontal} {info.Vertical}; node checksum {(flag ? (text.Substring(0, 16) + "...") : text)} {(flag ? "equals" : "DIFFERS from")} the one of the headless test suite ({"63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1".Substring(0, Math.Min(16, "63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1".Length))}...)", stopwatch.Elapsed.TotalSeconds);
+			return new ReaderProbeResult("R-06 GeoTIFF reader", flag, System.FormattableString.Invariant($"{info.Cols} x {info.Rows} nodes at {info.Step:0.###} m, {info.Horizontal} {info.Vertical}; node checksum {(flag ? (text.Substring(0, 16) + "...") : text)} {(flag ? "equals" : "DIFFERS from")} the one of the headless test suite ({"63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1".Substring(0, Math.Min(16, "63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1".Length))}...)"), stopwatch.Elapsed.TotalSeconds);
 		}
 		catch (Exception ex) when (((ex is TerraException || ex is IOException || ex is InvalidDataException || ex is NotSupportedException) ? 1 : 0) != 0)
 		{
@@ -94,7 +94,7 @@ public static class ReaderProbe
 			long num2 = pointCloudFile.Stats.BlocksDecoded - blocksDecoded;
 			double value = (double)(GC.GetTotalMemory(forceFullCollection: false) - totalMemory) / 1048576.0;
 			bool ok = isCopc && count == 21 && pointSet.Count == 4600 && text == "560c0cf6ffe6f22ce889b359540bba65bb3fe0060bc2cb08a0ea40cfe8f4813f" && num2 > 0 && num2 < count;
-			return new ReaderProbeResult("R-07 COPC/LAZ reader", ok, $"COPC={isCopc}, {count} nodes, {pointSet.Count:N0} points in {num * 1000.0:F0} ms ({(double)pointSet.Count / Math.Max(num, 1E-09):N0} points/s), about {value:F1} MB held; points checksum {((text == "560c0cf6ffe6f22ce889b359540bba65bb3fe0060bc2cb08a0ea40cfe8f4813f") ? (text.Substring(0, 16) + "...") : text)} {((text == "560c0cf6ffe6f22ce889b359540bba65bb3fe0060bc2cb08a0ea40cfe8f4813f") ? "equals" : "DIFFERS from")} the headless one; random access: a 20 m window decoded {num2} of {count} nodes and returned {pointSet2.Count} points", stopwatch.Elapsed.TotalSeconds);
+			return new ReaderProbeResult("R-07 COPC/LAZ reader", ok, System.FormattableString.Invariant($"COPC={isCopc}, {count} nodes, {pointSet.Count:N0} points in {num * 1000.0:F0} ms ({(double)pointSet.Count / Math.Max(num, 1E-09):N0} points/s), about {value:F1} MB held; points checksum {((text == "560c0cf6ffe6f22ce889b359540bba65bb3fe0060bc2cb08a0ea40cfe8f4813f") ? (text.Substring(0, 16) + "...") : text)} {((text == "560c0cf6ffe6f22ce889b359540bba65bb3fe0060bc2cb08a0ea40cfe8f4813f") ? "equals" : "DIFFERS from")} the headless one; random access: a 20 m window decoded {num2} of {count} nodes and returned {pointSet2.Count} points"), stopwatch.Elapsed.TotalSeconds);
 		}
 		catch (Exception ex) when (((ex is TerraException || ex is IOException || ex is InvalidDataException || ex is NotSupportedException) ? 1 : 0) != 0)
 		{

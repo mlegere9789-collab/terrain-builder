@@ -154,7 +154,7 @@ public sealed class PcdPointCloud : ScannedPointCloud
 				long num7 = num5 + (long)result * (long)num6;
 				if (num7 > 16777216)
 				{
-					throw new TerraException(Messages.E110($"a PCD point of more than {16777216:N0} bytes", base.Path));
+					throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a PCD point of more than {16777216:N0} bytes"), base.Path));
 				}
 				_fields.Add(new Field(array[i], result, c, num6, num5));
 				num5 = (int)num7;
@@ -320,7 +320,7 @@ public sealed class PcdPointCloud : ScannedPointCloud
 		}
 		if (num8 > int.MaxValue || num8 > 100L * (long)num7 + 64)
 		{
-			throw new TerraException(Messages.E102(num8, num7, base.Path + $": {num7:N0} compressed bytes cannot hold {num8:N0}"));
+			throw new TerraException(Messages.E102(num8, num7, base.Path + System.FormattableString.Invariant($": {num7:N0} compressed bytes cannot hold {num8:N0}")));
 		}
 		byte[] array2 = new byte[num7];
 		fileStream.ReadExactly(array2, 0, (int)num7);

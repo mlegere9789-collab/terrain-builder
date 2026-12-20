@@ -36,7 +36,7 @@ public static class FileStatusAudit
 			{
 				return new FileStatus("BLOCK", "cannot be read", product, "", ex.Message);
 			}
-			string text = $"{(double)ingestItem.Bytes / 1000000.0:F1} MB";
+			string text = System.FormattableString.Invariant($"{(double)ingestItem.Bytes / 1000000.0:F1} MB");
 			switch (ingestItem.Kind)
 			{
 			case InputKind.Elevation:
@@ -65,15 +65,15 @@ public static class FileStatusAudit
 						}
 						if (stats != null && stats.NodataCount > 0)
 						{
-							list.Add($"{stats.NodataCount:N0} nodata node(s) ({100.0 * (double)stats.NodataCount / (double)Math.Max(1L, grid.NodeCount):F1} %)");
+							list.Add(System.FormattableString.Invariant($"{stats.NodataCount:N0} nodata node(s) ({100.0 * (double)stats.NodataCount / (double)Math.Max(1L, grid.NodeCount):F1} %)"));
 						}
 						if (stats != null && stats.NanCount > 0)
 						{
-							list.Add($"{stats.NanCount:N0} NaN node(s)");
+							list.Add(System.FormattableString.Invariant($"{stats.NanCount:N0} NaN node(s)"));
 						}
 						if (stats != null && ((double)stats.Min < opt.MinPlausibleZ || (double)stats.Max > opt.MaxPlausibleZ))
 						{
-							list.Add($"heights {stats.Min:F1} to {stats.Max:F1} m are outside the plausible range");
+							list.Add(System.FormattableString.Invariant($"heights {stats.Min:F1} to {stats.Max:F1} m are outside the plausible range"));
 						}
 						if (name != null && name.Srs.Equals("LAMB93", StringComparison.OrdinalIgnoreCase) && grid.Horizontal.Length > 0 && !grid.Horizontal.Contains("2154", StringComparison.Ordinal))
 						{

@@ -244,7 +244,7 @@ public static class UnderBuildingStage
 				}
 				drawing2D.Add(new DrawPolyline(layer, list, Closed: true));
 			}
-			drawing2D.Text("UNDER_BUILDING_LABELS", region.CentroidX, region.CentroidY, textHeight, 0.0, $"#{region.Id} {region.Area:0} m2", centered: true);
+			drawing2D.Text("UNDER_BUILDING_LABELS", region.CentroidX, region.CentroidY, textHeight, 0.0, System.FormattableString.Invariant($"#{region.Id} {region.Area:0} m2"), centered: true);
 		}
 		return drawing2D;
 	}

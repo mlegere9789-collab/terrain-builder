@@ -51,7 +51,7 @@ public sealed class ReadinessReport
 		stringBuilder3.AppendLine($"Machine check for {Profile.Name}: {Verdict}");
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder4 = stringBuilder2;
-		stringBuilder4.AppendLine($"Model size {SizeMm.x:F1} x {SizeMm.y:F1} x {SizeMm.z:F1} mm; build volume {Profile.BuildX:F0} x {Profile.BuildY:F0} x {Profile.BuildZ:F0} mm.");
+		stringBuilder4.AppendLine(System.FormattableString.Invariant($"Model size {SizeMm.x:F1} x {SizeMm.y:F1} x {SizeMm.z:F1} mm; build volume {Profile.BuildX:F0} x {Profile.BuildY:F0} x {Profile.BuildZ:F0} mm."));
 		foreach (ReadinessFinding finding in Findings)
 		{
 			stringBuilder2 = stringBuilder;
@@ -72,7 +72,7 @@ public sealed class ReadinessReport
 		StringBuilder stringBuilder = new StringBuilder("<!doctype html><html><head><meta charset=\"utf-8\"><title>Machine check</title><style>body{font:14px system-ui,sans-serif;max-width:860px;margin:2em auto}.FAIL{color:#b3261e;font-weight:700}.WARN{color:#8a5a00;font-weight:600}.OK{color:#1b7f3a}.INFO{color:#555}td,th{border:1px solid #ccd;padding:4px 8px;text-align:left}table{border-collapse:collapse}</style></head><body>");
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		stringBuilder3.Append($"<h1>Machine check: {E(Profile.Name)}</h1><p><b>{E(Verdict)}</b>. Model {SizeMm.x:F1} x {SizeMm.y:F1} x {SizeMm.z:F1} mm.</p><table><tr><th>Check</th><th>Result</th><th>What it means</th><th>Suggestion</th></tr>");
+		stringBuilder3.Append(System.FormattableString.Invariant($"<h1>Machine check: {E(Profile.Name)}</h1><p><b>{E(Verdict)}</b>. Model {SizeMm.x:F1} x {SizeMm.y:F1} x {SizeMm.z:F1} mm.</p><table><tr><th>Check</th><th>Result</th><th>What it means</th><th>Suggestion</th></tr>"));
 		foreach (ReadinessFinding finding in Findings)
 		{
 			stringBuilder2 = stringBuilder;

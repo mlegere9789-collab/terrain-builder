@@ -16,7 +16,7 @@ public static class PointMessages
 
 	public static Msg W330(double pulses, double expected, string file)
 	{
-		return new Msg("W330", Severity.Warn, $"The pulse density is {F(pulses)} per m2, well below the {F(expected, 0)} per m2 that IGN specifies [S1].", file, "Check the tile: a low density may mean a gap in the flight, removed artefacts or a partial file.");
+		return new Msg("W330", Severity.Warn, $"The pulse density is {F(pulses)} per m2, well below the {F(expected, 0)} per m2 that the provider specifies [S1].", file, "Check the tile: a low density may mean a gap in the flight, removed artefacts or a partial file.");
 	}
 
 	public static Msg E131(string classes, string file)

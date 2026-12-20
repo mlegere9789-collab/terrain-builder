@@ -132,14 +132,14 @@ public static class LocationParser
 	{
 		string text = Clean(raw);
 		List<string> notes = new List<string>();
-		Match match = Regex.Match(text, "^([+-]\\d{2,6}(?:\\.\\d+)?)([+-]\\d{3,7}(?:\\.\\d+)?)(?:[+-]\\d+(?:\\.\\d+)?)?/?$");
+		Match match = Regex.Match(text, "^([+-]\\d{2,6}(?:\\.\\d+)?)([+-]\\d{3,7}(?:\\.\\d+)?)(?:[+-]\\d+(?:\\.\\d+)?)?/?$", RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			double lat = CompactToDeg(match.Groups[1].Value.TrimStart('+', '-'), 2) * (double)((match.Groups[1].Value[0] != '-') ? 1 : (-1));
 			double lon = CompactToDeg(match.Groups[2].Value.TrimStart('+', '-'), 3) * (double)((match.Groups[2].Value[0] != '-') ? 1 : (-1));
 			return Geographic(lat, lon, "ISO 6709", notes);
 		}
-		Match match2 = Regex.Match(text, "^(?:urn:ogc:def:crs:)?epsg\\s*:{1,2}\\s*(\\d+)\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase);
+		Match match2 = Regex.Match(text, "^(?:urn:ogc:def:crs:)?epsg\\s*:{1,2}\\s*(\\d+)\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match2.Success)
 		{
 			int num = int.Parse(match2.Groups[1].Value, Inv);
@@ -155,7 +155,7 @@ public static class LocationParser
 			(double, double) tuple2 = TwoNumbers(match2.Groups[2].Value);
 			return Projected(crs, tuple2.Item1, tuple2.Item2, $"EPSG:{num} projected", notes);
 		}
-		Match match3 = Regex.Match(text, "^(?:l\\s*-?\\s*93|lambert\\s*-?\\s*93|rgf\\s*93|lambert93)\\b\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase);
+		Match match3 = Regex.Match(text, "^(?:l\\s*-?\\s*93|lambert\\s*-?\\s*93|rgf\\s*93|lambert93)\\b\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match3.Success)
 		{
 			(double, double) tuple3 = TwoNumbers(match3.Groups[1].Value);
@@ -166,13 +166,13 @@ public static class LocationParser
 		{
 			return locationFix;
 		}
-		Match match4 = Regex.Match(text, "^(?:e|x|east(?:ing)?)\\s*[:=]?\\s*([\\d.,\\s]+?)\\s*[,;]?\\s*(?:n|y|north(?:ing)?)\\s*[:=]?\\s*([\\d.,\\s]+)$", RegexOptions.IgnoreCase);
+		Match match4 = Regex.Match(text, "^(?:e|x|east(?:ing)?)\\s*[:=]?\\s*([\\d.,\\s]+?)\\s*[,;]?\\s*(?:n|y|north(?:ing)?)\\s*[:=]?\\s*([\\d.,\\s]+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match4.Success && TryNum(match4.Groups[1].Value, out var v) && TryNum(match4.Groups[2].Value, out var v2) && Math.Abs(v) > 1000.0 && Math.Abs(v2) > 1000.0)
 		{
 			return Projected(CrsRegistry.Get("EPSG:2154"), v, v2, "Lambert-93 (E/N)", notes, autoOrder: true);
 		}
-		string text2 = Regex.Replace(text, "(?i)\\b(?:x|e|east(?:ing)?|y|n|north(?:ing)?)\\s*[:=]", " ");
-		if ((!Regex.IsMatch(text2, "[°'\"NSEWnsew]|[a-zA-Z]{3,}") || Regex.IsMatch(text, "(?i)\\b(?:x|y|easting|northing)\\b")) && TryTwoNumbers(text2, out var a, out var b))
+		string text2 = Regex.Replace(text, "(?i)\\b(?:x|e|east(?:ing)?|y|n|north(?:ing)?)\\s*[:=]", " ", RegexOptions.CultureInvariant);
+		if ((!Regex.IsMatch(text2, "[°'\"NSEWnsew]|[a-zA-Z]{3,}", RegexOptions.CultureInvariant) || Regex.IsMatch(text, "(?i)\\b(?:x|y|easting|northing)\\b", RegexOptions.CultureInvariant)) && TryTwoNumbers(text2, out var a, out var b))
 		{
 			if ((Math.Abs(a) <= 90.0 && Math.Abs(b) <= 180.0) || (Math.Abs(a) <= 180.0 && Math.Abs(b) <= 90.0))
 			{
@@ -240,19 +240,19 @@ public static class LocationParser
 		{
 			return false;
 		}
-		if (Regex.IsMatch(s, "^[+-]?\\d+(?:\\.\\d+)?$") || Regex.IsMatch(s, "^[+-]?\\.\\d+$"))
+		if (Regex.IsMatch(s, "^[+-]?\\d+(?:\\.\\d+)?$", RegexOptions.CultureInvariant) || Regex.IsMatch(s, "^[+-]?\\.\\d+$", RegexOptions.CultureInvariant))
 		{
 			return double.TryParse(s, NumberStyles.Float, Inv, out v);
 		}
-		if (Regex.IsMatch(s, "^[+-]?\\d+,\\d+$"))
+		if (Regex.IsMatch(s, "^[+-]?\\d+,\\d+$", RegexOptions.CultureInvariant))
 		{
 			return double.TryParse(s.Replace(',', '.'), NumberStyles.Float, Inv, out v);
 		}
-		if (Regex.IsMatch(s, "^[+-]?\\d{1,3}(?: \\d{3})+(?:,\\d+)?$"))
+		if (Regex.IsMatch(s, "^[+-]?\\d{1,3}(?: \\d{3})+(?:,\\d+)?$", RegexOptions.CultureInvariant))
 		{
 			return double.TryParse(s.Replace(" ", "").Replace(',', '.'), NumberStyles.Float, Inv, out v);
 		}
-		if (Regex.IsMatch(s, "^[+-]?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?$"))
+		if (Regex.IsMatch(s, "^[+-]?\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?$", RegexOptions.CultureInvariant))
 		{
 			return double.TryParse(s.Replace(",", ""), NumberStyles.Float, Inv, out v);
 		}
@@ -261,7 +261,7 @@ public static class LocationParser
 
 	private static (double, double) TwoNumbers(string s)
 	{
-		s = Regex.Replace(s, "(?i)\\b(?:x|e|east(?:ing)?|y|n|north(?:ing)?)\\s*[:=]", " ");
+		s = Regex.Replace(s, "(?i)\\b(?:x|e|east(?:ing)?|y|n|north(?:ing)?)\\s*[:=]", " ", RegexOptions.CultureInvariant);
 		if (TryTwoNumbers(s, out var a, out var b))
 		{
 			return (a, b);
@@ -349,12 +349,12 @@ public static class LocationParser
 
 	private static LocationFix? ParseUtm(string t, List<string> notes)
 	{
-		Match match = Regex.Match(t, "^(?<kw>utm)?\\s*(?:zone\\s*)?(?<zone>\\d{1,2})\\s*(?<hem>[a-zA-Z])?\\s*(?:,|;|:)?\\s*(?<word>north(?:ern)?|south(?:ern)?|nord|sud)?\\s*(?:,|;|:)?\\s*(?:e(?:asting)?\\s*[:=]?\\s*)?(?<e>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:m\\b)?\\s*(?:,|;|/)?\\s*(?:n(?:orthing)?\\s*[:=]?\\s*)?(?<n>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:m\\b)?$", RegexOptions.IgnoreCase);
+		Match match = Regex.Match(t, "^(?<kw>utm)?\\s*(?:zone\\s*)?(?<zone>\\d{1,2})\\s*(?<hem>[a-zA-Z])?\\s*(?:,|;|:)?\\s*(?<word>north(?:ern)?|south(?:ern)?|nord|sud)?\\s*(?:,|;|:)?\\s*(?:e(?:asting)?\\s*[:=]?\\s*)?(?<e>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:m\\b)?\\s*(?:,|;|/)?\\s*(?:n(?:orthing)?\\s*[:=]?\\s*)?(?<n>[+-]?\\d+(?:[.,]\\d+)?)\\s*(?:m\\b)?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (!match.Success)
 		{
 			return null;
 		}
-		bool flag = match.Groups["kw"].Success || Regex.IsMatch(t, "(?i)zone");
+		bool flag = match.Groups["kw"].Success || Regex.IsMatch(t, "(?i)zone", RegexOptions.CultureInvariant);
 		int num = int.Parse(match.Groups["zone"].Value, Inv);
 		if ((num < 1 || num > 60) ? true : false)
 		{
@@ -467,7 +467,7 @@ public static class LocationParser
 						num++;
 						string text2 = s;
 						num4 = i;
-						Match match = Regex.Match(text2.Substring(num4, text2.Length - num4), "^\\s*(degrees|degree|deg|minutes|minute|min|seconds|second|secs|sec|d|m|s)(?![a-zA-Z]{2})", RegexOptions.IgnoreCase);
+						Match match = Regex.Match(text2.Substring(num4, text2.Length - num4), "^\\s*(degrees|degree|deg|minutes|minute|min|seconds|second|secs|sec|d|m|s)(?![a-zA-Z]{2})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 						if (!match.Success)
 						{
 							continue;
@@ -806,7 +806,7 @@ public static class LocationParser
 			yield break;
 		}
 		string[] array = t.Split(new char[2] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-		if (array.Count((string x) => Regex.IsMatch(x, "^[+-]?\\d+,\\d+$")) >= 1 && array.Length >= 2)
+		if (array.Count((string x) => Regex.IsMatch(x, "^[+-]?\\d+,\\d+$", RegexOptions.CultureInvariant)) >= 1 && array.Length >= 2)
 		{
 			yield return true;
 			yield return false;

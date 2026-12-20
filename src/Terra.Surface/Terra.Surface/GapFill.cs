@@ -290,7 +290,7 @@ public static class GapFill
 			{
 				num25 += OtherFill(array3, W, window.Value, list[item4], other, nodeX, nodeY, filled);
 			}
-			solverNote = $"other source {other.Info.Dx:G6} m step, {num25:N0} hole nodes not covered by it (bilinear, needs 4 valid corners)";
+			solverNote = System.FormattableString.Invariant($"other source {other.Info.Dx:G6} m step, {num25:N0} hole nodes not covered by it (bilinear, needs 4 valid corners)");
 			break;
 		}
 		}
@@ -590,7 +590,7 @@ public static class GapFill
 				}
 			}
 		}
-		solverNote = ((solveStats.Direct > 0) ? $"exact banded Cholesky solve of {solveStats.Direct} block(s)" : "") + ((solveStats.Direct > 0 && solveStats.Iterative > 0) ? ", " : "") + ((solveStats.Iterative > 0) ? $"cascadic conjugate-gradient solve of {solveStats.Iterative} block(s) too large for the direct solver" : "") + $"; worst relative residual {num6:E1}";
+		solverNote = ((solveStats.Direct > 0) ? $"exact banded Cholesky solve of {solveStats.Direct} block(s)" : "") + ((solveStats.Direct > 0 && solveStats.Iterative > 0) ? ", " : "") + ((solveStats.Iterative > 0) ? $"cascadic conjugate-gradient solve of {solveStats.Iterative} block(s) too large for the direct solver" : "") + System.FormattableString.Invariant($"; worst relative residual {num6:E1}");
 		return (iterations: num5, residual: num6, converged: flag2);
 	}
 

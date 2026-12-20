@@ -157,7 +157,7 @@ public static class ExactGrid
 		});
 		progress?.Step("triangulate", 0.9);
 		DiagonalSensitivity diagonalSensitivity = SensitivityMath.FromGrid(z, W, H, nd, (int c, int r) => Valid(c, r)).ToSummary();
-		buildLog.Add("surface", $"exactGrid diagonal={opt2.Diagonal} vertices={num3} triangles={num * 2} sensitivity median={diagonalSensitivity.Median:F4} p99={diagonalSensitivity.P99:F4} max={diagonalSensitivity.Max:F4}");
+		buildLog.Add("surface", System.FormattableString.Invariant($"exactGrid diagonal={opt2.Diagonal} vertices={num3} triangles={num * 2} sensitivity median={diagonalSensitivity.Median:F4} p99={diagonalSensitivity.P99:F4} max={diagonalSensitivity.Max:F4}"));
 		return new SurfaceResult(verts, tris, new NodeMap(win, map), buildLog, win, array, diagonalSensitivity, 0.0, "EXACT");
 		bool CellValid(int c, int r)
 		{

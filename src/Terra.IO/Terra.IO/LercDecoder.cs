@@ -180,7 +180,7 @@ public static class LercDecoder
 		long num = ZstdDecoder.ContentSize(frame2);
 		if (num > maxBytes)
 		{
-			throw Bad($"the zstd wrapper claims {num:N0} bytes, a blob of this chunk cannot be larger than {maxBytes:N0}");
+			throw Bad(System.FormattableString.Invariant($"the zstd wrapper claims {num:N0} bytes, a blob of this chunk cannot be larger than {maxBytes:N0}"));
 		}
 		return Unwrap(delegate(byte[] t)
 		{
@@ -213,7 +213,7 @@ public static class LercDecoder
 			}
 			num = Math.Min(maxBytes, num * 4);
 		}
-		throw Bad($"the wrapped blob is larger than the {maxBytes:N0} bytes a chunk of this size can hold");
+		throw Bad(System.FormattableString.Invariant($"the wrapped blob is larger than the {maxBytes:N0} bytes a chunk of this size can hold"));
 	}
 
 	public static bool IsLerc2(byte[] b, int s = 0)

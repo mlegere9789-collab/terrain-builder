@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -44,7 +45,7 @@ public sealed class TerrainColourVision : TerraCommand
 			GeometryFilter = (ObjectType)32,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain mesh to preview");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraincolourvision.01"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
@@ -52,15 +53,15 @@ public sealed class TerrainColourVision : TerraCommand
 			Guid objectId = val.Object(0).ObjectId;
 			if (val2 == null || val2.VertexColors.Count != val2.Vertices.Count)
 			{
-				RhinoApp.WriteLine("The mesh has no vertex colours to simulate.");
+				RhinoApp.WriteLine(Loc.T("cmd.terraincolourvision.02"));
 				return (Result)3;
 			}
 			string[] array = (from n in Compat.EnumGetNames<Deficiency>()
 				where n != "None"
 				select n).ToArray();
 			GetOption val3 = new GetOption();
-			((GetBaseClass)val3).SetCommandPrompt("Vision type");
-			((GetBaseClass)val3).AddOptionList("Vision", (IEnumerable<string>)array, 0);
+			((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terraincolourvision.03"));
+			((GetBaseClass)val3).AddOptionList(Ui.Opt("Vision"), Ui.OptList((IEnumerable<string>)array), 0);
 			((GetBaseClass)val3).AcceptNothing(true);
 			GetResult val4 = val3.Get();
 			if ((int)val4 != 1)
@@ -87,7 +88,7 @@ public sealed class TerrainColourVision : TerraCommand
 					if (!Ui.Scripted)
 					{
 						GetOption val6 = new GetOption();
-						((GetBaseClass)val6).SetCommandPrompt($"Preview: {deficiency}. The model is unchanged. Press Enter to close");
+						((GetBaseClass)val6).SetCommandPrompt(Loc.F("cmd.terraincolourvision.04", deficiency));
 						((GetBaseClass)val6).AcceptNothing(true);
 						val6.Get();
 					}

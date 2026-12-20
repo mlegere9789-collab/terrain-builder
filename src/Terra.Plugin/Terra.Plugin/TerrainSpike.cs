@@ -1,3 +1,4 @@
+using Terra.UI;
 using System.Collections.Generic;
 using System.IO;
 using Rhino;
@@ -18,7 +19,7 @@ public sealed class TerrainSpike : TerraCommand
 		}
 		string text = Path.Combine(Path.GetTempPath(), "terrain-spike-report.txt");
 		File.WriteAllLines(text, list);
-		RhinoApp.WriteLine("Spike report written to " + text + ". Please send it back: it closes plan items R-02, R-03, R-04 and R-05.");
+		RhinoApp.WriteLine(Loc.T("cmd.terrainspike.01") + text + Loc.T("cmd.terrainspike.02"));
 		return (Result)0;
 	}
 }

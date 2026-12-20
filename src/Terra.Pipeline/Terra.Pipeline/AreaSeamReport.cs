@@ -6,7 +6,7 @@ public sealed record AreaSeamReport(string Inner, string Outer, bool Contained, 
 	{
 		if (Contained)
 		{
-			return $"{Inner} lies inside {Outer}: {Samples:N0} boundary nodes of {Inner} compared with the {Outer} surface, maximum |dz| {MaxAbsDz:G6} m (mean {MeanAbsDz:G6} m). {Policy}";
+			return System.FormattableString.Invariant($"{Inner} lies inside {Outer}: {Samples:N0} boundary nodes of {Inner} compared with the {Outer} surface, maximum |dz| {MaxAbsDz:G6} m (mean {MeanAbsDz:G6} m). {Policy}");
 		}
 		return $"{Inner} and {Outer} overlap only partly or not at all. {Policy}";
 	}

@@ -32,10 +32,10 @@ public static class FuzzCli
 			return 0;
 		}
 		string path = Opt(a, "--seeds") ?? throw new ArgumentException("give --seeds <dir> (one sub-folder of valid files per reader)");
-		int iterations = int.Parse(Opt(a, "--iterations") ?? "2000");
-		ulong seed = ulong.Parse(Opt(a, "--seed") ?? "20260101");
+		int iterations = int.Parse(Opt(a, "--iterations") ?? "2000", System.Globalization.CultureInfo.InvariantCulture);
+		ulong seed = ulong.Parse(Opt(a, "--seed") ?? "20260101", System.Globalization.CultureInfo.InvariantCulture);
 		string saveFailuresTo = Opt(a, "--save");
-		TimeSpan value = TimeSpan.FromSeconds(double.Parse(Opt(a, "--timeout-seconds") ?? "20"));
+		TimeSpan value = TimeSpan.FromSeconds(double.Parse(Opt(a, "--timeout-seconds") ?? "20", System.Globalization.NumberStyles.Float | System.Globalization.NumberStyles.AllowThousands, System.Globalization.CultureInfo.InvariantCulture));
 		IReadOnlyList<FuzzTarget> readOnlyList2;
 		if (!(text == "all"))
 		{

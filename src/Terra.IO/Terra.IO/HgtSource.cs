@@ -103,7 +103,7 @@ public sealed class HgtSource : IRawRaster, IElevationSource, IDisposable
 		{
 			throw new TerraException(Messages.E101($"{path}: the size {length} is not that of a square HGT tile"));
 		}
-		Match match = Regex.Match(Path.GetFileNameWithoutExtension(path), "^([NSns])(\\d{1,2})([EWew])(\\d{1,3})(?:\\D|$)");
+		Match match = Regex.Match(Path.GetFileNameWithoutExtension(path), "^([NSns])(\\d{1,2})([EWew])(\\d{1,3})(?:\\D|$)", RegexOptions.CultureInvariant);
 		double? hgtWestLon = options.HgtWestLon;
 		double num;
 		double num2;
@@ -123,8 +123,8 @@ public sealed class HgtSource : IRawRaster, IElevationSource, IDisposable
 		}
 		if (match.Success)
 		{
-			num2 = int.Parse(match.Groups[2].Value) * ((char.ToUpperInvariant(match.Groups[1].Value[0]) != 'S') ? 1 : (-1));
-			num = int.Parse(match.Groups[4].Value) * ((char.ToUpperInvariant(match.Groups[3].Value[0]) != 'W') ? 1 : (-1));
+			num2 = int.Parse(match.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture) * ((char.ToUpperInvariant(match.Groups[1].Value[0]) != 'S') ? 1 : (-1));
+			num = int.Parse(match.Groups[4].Value, System.Globalization.CultureInfo.InvariantCulture) * ((char.ToUpperInvariant(match.Groups[3].Value[0]) != 'W') ? 1 : (-1));
 			text = "file name " + match.Value.TrimEnd('.', '_', '-');
 			goto IL_018a;
 		}

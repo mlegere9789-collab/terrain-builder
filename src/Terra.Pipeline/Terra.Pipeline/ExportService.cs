@@ -768,7 +768,7 @@ public static class ExportService
 		}
 		case ExportFormat.Fbx:
 		case ExportFormat.FbxAscii:
-			return (ok: Near(fb.UnitScaleFactor, u2.FbxUnitScaleFactor), detail: $"UnitScaleFactor {fb.UnitScaleFactor:R}");
+			return (ok: Near(fb.UnitScaleFactor, u2.FbxUnitScaleFactor), detail: System.FormattableString.Invariant($"UnitScaleFactor {fb.UnitScaleFactor:R}"));
 		case ExportFormat.Step:
 		case ExportFormat.Step203:
 		case ExportFormat.Step242:

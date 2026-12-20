@@ -228,7 +228,7 @@ public static class PipelineRunner
 							list2.Add((affineSource, tileInfo.Name));
 							if (!affineSource.Exact)
 							{
-								dictionary[list.Count] = new RasterOpened(affineSource, "rotated GeoTIFF", CrsAssumed: false, "", affineSource.Description, $"a grid rotated by {affineSource.RotationDegrees:0.###} degrees");
+								dictionary[list.Count] = new RasterOpened(affineSource, "rotated GeoTIFF", CrsAssumed: false, "", affineSource.Description, System.FormattableString.Invariant($"a grid rotated by {affineSource.RotationDegrees:0.###} degrees"));
 							}
 							list.Add(tileInfo);
 							continue;
@@ -507,7 +507,7 @@ public static class PipelineRunner
 					{
 						Scale = 1.0 / job2.PrintScale
 					};
-					text = $"print scale 1:{job2.PrintScale.ToString("0.###", CultureInfo.InvariantCulture)} applied after verification as model scale {modelTransform.Scale:R}";
+					text = System.FormattableString.Invariant($"print scale 1:{job2.PrintScale.ToString("0.###", CultureInfo.InvariantCulture)} applied after verification as model scale {modelTransform.Scale:R}");
 				}
 				else
 				{
@@ -555,7 +555,7 @@ public static class PipelineRunner
 			{
 				double valueOrDefault = num.GetValueOrDefault();
 				res.OriginDistanceKm = valueOrDefault;
-				res.Log.Debug("origin", $"farthest corner of the area is {valueOrDefault:F3} km from the model origin");
+				res.Log.Debug("origin", System.FormattableString.Invariant($"farthest corner of the area is {valueOrDefault:F3} km from the model origin"));
 				if (valueOrDefault * 1000.0 > 1000.0)
 				{
 					res.Messages.Add(Messages.W306());
@@ -599,7 +599,7 @@ public static class PipelineRunner
 				}
 				foreach (SeamBlendStat blendStat in mosaicSource.BlendStats)
 				{
-					res.Log.Add("mosaic", $"seam blend {blendStat.A}|{blendStat.B}: width {blendStat.Width}, max change {blendStat.MaxChange:G6} m");
+					res.Log.Add("mosaic", System.FormattableString.Invariant($"seam blend {blendStat.A}|{blendStat.B}: width {blendStat.Width}, max change {blendStat.MaxChange:G6} m"));
 				}
 			}
 			List<Msg> list3 = AoiGuard.Evaluate(elevationSource.Info, job2.Aoi, job2.Surface, SimpleBudget.FromJob(job2), job2.DataOps.BufferMeters);
@@ -822,7 +822,7 @@ public static class PipelineRunner
 					(double, double, double, double) tuple4 = SinglePrecisionBounds(array3, array2, (solidResult != null) ? surfaceResult4.TriangleCount : (array2.Length / 3), res.Transform);
 					num9 = tuple4.Item2;
 					(num8, _, _, _) = tuple4;
-					res.Log.Add("precision", $"mesh precision Single: coordinates rounded to binary32; largest coordinate {tuple4.Item3:F3} m, rounding {num9 / 2.0:E2} m, height tolerance recorded {num8:E2} m (steepest edge {tuple4.Item4:F3})");
+					res.Log.Add("precision", System.FormattableString.Invariant($"mesh precision Single: coordinates rounded to binary32; largest coordinate {tuple4.Item3:F3} m, rounding {num9 / 2.0:E2} m, height tolerance recorded {num8:E2} m (steepest edge {tuple4.Item4:F3})"));
 				}
 				ColorMode result;
 				ColorMode cm = (Enum.TryParse<ColorMode>(job2.ColorMode, ignoreCase: true, out result) ? result : ColorMode.HypsoHillshade);
@@ -860,7 +860,7 @@ public static class PipelineRunner
 					{
 						res.Log.Add("photo", note);
 					}
-					res.Log.Add("photo", $"{list7.Count + list8.Count} photo(s) draped, mode {job2.Texture.Mode}, covering {num11:P1} of the terrain vertices");
+					res.Log.Add("photo", System.FormattableString.Invariant($"{list7.Count + list8.Count} photo(s) draped, mode {job2.Texture.Mode}, covering {num11:P1} of the terrain vertices"));
 					if (photoReport != null)
 					{
 						foreach (PhotoReportEntry e in photoReport.Photos)
@@ -874,11 +874,11 @@ public static class PipelineRunner
 					}
 					if (num11 == 0.0)
 					{
-						throw new TerraException(new Msg("E211", Severity.Block, "The photo(s) do not overlap the area.", string.Join(", ", list7.Select((GeoImage p) => $"{Path.GetFileName(p.Path)} {p.XMin:F0},{p.YMin:F0} to {p.XMax:F0},{p.YMax:F0}")), "Check the photo's position (world file, CRS, bounds or control points) against the area."));
+						throw new TerraException(new Msg("E211", Severity.Block, "The photo(s) do not overlap the area.", string.Join(", ", list7.Select((GeoImage p) => System.FormattableString.Invariant($"{Path.GetFileName(p.Path)} {p.XMin:F0},{p.YMin:F0} to {p.XMax:F0},{p.YMax:F0}"))), "Check the photo's position (world file, CRS, bounds or control points) against the area."));
 					}
 					if (num11 < 0.999)
 					{
-						res.Messages.Add(new Msg("W311", Severity.Warn, $"The photo(s) cover {num11:P1} of the terrain; the rest keeps the elevation colours.", parts[k].Name, "Add a photo that covers the whole area."));
+						res.Messages.Add(new Msg("W311", Severity.Warn, System.FormattableString.Invariant($"The photo(s) cover {num11:P1} of the terrain; the rest keeps the elevation colours."), parts[k].Name, "Add a photo that covers the whole area."));
 					}
 					foreach (Msg item9 in PhotoMessages.Check(photoReport, list7, list8))
 					{
@@ -1130,7 +1130,7 @@ public static class PipelineRunner
 		List<string> list = notes?.ToList() ?? new List<string>();
 		if (part.PrecisionTolerance > 0.0)
 		{
-			list.Add($"MESH PRECISION SINGLE: every coordinate is rounded to IEEE binary32; the recorded rounding is {part.PrecisionSlack / 2.0:E2} m and the height tolerance of this verification is {part.PrecisionTolerance:E2} m instead of the exact-mode tolerance.");
+			list.Add(System.FormattableString.Invariant($"MESH PRECISION SINGLE: every coordinate is rounded to IEEE binary32; the recorded rounding is {part.PrecisionSlack / 2.0:E2} m and the height tolerance of this verification is {part.PrecisionTolerance:E2} m instead of the exact-mode tolerance."));
 		}
 		if (part.EdgeInterpolation != null)
 		{
@@ -1200,7 +1200,7 @@ public static class PipelineRunner
 			ImageLoadOptions o = obj;
 			GeoImage geoImage = ImageLoader.Load(item.Path, o);
 			string text = CheckHash(item);
-			res.Log.Add("photo", $"{Path.GetFileName(item.Path)} {geoImage.Format} {geoImage.SourceWidth}x{geoImage.SourceHeight}, placement from {geoImage.Georeference}, CRS {geoImage.CrsId}, covers {geoImage.XMin:F1},{geoImage.YMin:F1} to {geoImage.XMax:F1},{geoImage.YMax:F1}; sha256 {text.Substring(0, 12)}");
+			res.Log.Add("photo", System.FormattableString.Invariant($"{Path.GetFileName(item.Path)} {geoImage.Format} {geoImage.SourceWidth}x{geoImage.SourceHeight}, placement from {geoImage.Georeference}, CRS {geoImage.CrsId}, covers {geoImage.XMin:F1},{geoImage.YMin:F1} to {geoImage.XMax:F1},{geoImage.YMax:F1}; sha256 {text.Substring(0, 12)}"));
 			foreach (string note in geoImage.Notes)
 			{
 				res.Log.Add("photo", Path.GetFileName(item.Path) + ": " + note);
@@ -1238,7 +1238,7 @@ public static class PipelineRunner
 				if (rmsPixels.HasValue)
 				{
 					double valueOrDefault = rmsPixels.GetValueOrDefault();
-					obj2 = $", reprojection RMS {valueOrDefault:0.###} px over {cameraPhoto.Camera.ControlPoints} control points";
+					obj2 = System.FormattableString.Invariant($", reprojection RMS {valueOrDefault:0.###} px over {cameraPhoto.Camera.ControlPoints} control points");
 				}
 				else
 				{
@@ -1731,7 +1731,7 @@ public static class PipelineRunner
 			res.RuleTable = DiagonalRuleTable.Compute(source, job.Aoi, job.Surface.Diagonal);
 			foreach (DiagonalRuleRow item2 in res.RuleTable)
 			{
-				res.Log.Debug("sensitivity", $"rule {item2.Rule}: volume {item2.Volume.ToString("F3", CultureInfo.InvariantCulture)} m3, area {item2.Area.ToString("F3", CultureInfo.InvariantCulture)} m2, {item2.CellsDifferent:N0} cells differ from {job.Surface.Diagonal}, max dz {item2.MaxDz.ToString("F4", CultureInfo.InvariantCulture)} m");
+				res.Log.Debug("sensitivity", System.FormattableString.Invariant($"rule {item2.Rule}: volume {item2.Volume.ToString("F3", CultureInfo.InvariantCulture)} m3, area {item2.Area.ToString("F3", CultureInfo.InvariantCulture)} m2, {item2.CellsDifferent:N0} cells differ from {job.Surface.Diagonal}, max dz {item2.MaxDz.ToString("F4", CultureInfo.InvariantCulture)} m"));
 			}
 		}
 		catch (TerraException ex3) when (((Func<bool>)delegate
@@ -1770,9 +1770,9 @@ public static class PipelineRunner
 	{
 		yield return t.Mode switch
 		{
-			TinErrorMode.PercentOfRelief => $"Adaptive TIN: e = {t.EffectiveE:G6} m, set as {t.RequestedValue:G4} % of the relief of the area ({t.Relief:F3} m).", 
-			TinErrorMode.TargetFaces => $"Adaptive TIN: solved for a target of {t.TargetFaces:N0} faces; achieved {t.AchievedFaces:N0} faces with e = {t.EffectiveE:G6} m ({t.SolveRuns} run(s)).", 
-			_ => $"Adaptive TIN: e = {t.EffectiveE:G6} m.", 
+			TinErrorMode.PercentOfRelief => System.FormattableString.Invariant($"Adaptive TIN: e = {t.EffectiveE:G6} m, set as {t.RequestedValue:G4} % of the relief of the area ({t.Relief:F3} m)."), 
+			TinErrorMode.TargetFaces => System.FormattableString.Invariant($"Adaptive TIN: solved for a target of {t.TargetFaces:N0} faces; achieved {t.AchievedFaces:N0} faces with e = {t.EffectiveE:G6} m ({t.SolveRuns} run(s))."), 
+			_ => System.FormattableString.Invariant($"Adaptive TIN: e = {t.EffectiveE:G6} m."), 
 		};
 		if (t.Paths.Count > 0)
 		{
@@ -1780,7 +1780,7 @@ public static class PipelineRunner
 		}
 		foreach (ZoneResult item in t.Zones.Where((ZoneResult z) => z.Name.StartsWith("redetail", StringComparison.Ordinal)))
 		{
-			yield return $"Local re-detail (F-04) '{item.Name}': {item.Nodes:N0} nodes inside the patch held to e = {item.Limit:G6} m (largest deviation {item.MaxError:G6} m); the seam to the neighbours keeps the vertices of the base mesh.";
+			yield return System.FormattableString.Invariant($"Local re-detail (F-04) '{item.Name}': {item.Nodes:N0} nodes inside the patch held to e = {item.Limit:G6} m (largest deviation {item.MaxError:G6} m); the seam to the neighbours keeps the vertices of the base mesh.");
 		}
 		foreach (Msg message in t.Messages)
 		{

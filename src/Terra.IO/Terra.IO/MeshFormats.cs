@@ -276,7 +276,7 @@ public static class MeshFormats
 		long length = new FileInfo(path).Length;
 		if (num < 0 || num2 < 0 || (long)num * 5L > length || (long)num2 * 7L > length)
 		{
-			throw new InvalidDataException($"the header declares {num:N0} vertices and {num2:N0} faces, more than a file of {length:N0} bytes can hold");
+			throw new InvalidDataException(System.FormattableString.Invariant($"the header declares {num:N0} vertices and {num2:N0} faces, more than a file of {length:N0} bytes can hold"));
 		}
 		double[] array3;
 		int[] array4;
@@ -342,7 +342,7 @@ public static class MeshFormats
 		long num5 = (long)num2 * (long)(flag ? 27 : 24) + (long)num3 * 13L;
 		if (num2 < 0 || num3 < 0 || num5 > array.Length - num)
 		{
-			throw new InvalidDataException($"the header declares {num2:N0} vertices and {num3:N0} faces, which need {num5:N0} bytes; {array.Length - num:N0} follow the header");
+			throw new InvalidDataException(System.FormattableString.Invariant($"the header declares {num2:N0} vertices and {num3:N0} faces, which need {num5:N0} bytes; {array.Length - num:N0} follow the header"));
 		}
 		double[] array3;
 		int[] array4;
@@ -471,7 +471,7 @@ public static class MeshFormats
 		}
 		if (!Encoding.ASCII.GetString(array, 0, Math.Min(array.Length, 512)).TrimStart().StartsWith("solid", StringComparison.OrdinalIgnoreCase) || (!Encoding.ASCII.GetString(array).Contains("endsolid") && !Encoding.ASCII.GetString(array).Contains("facet")))
 		{
-			throw new InvalidDataException((array.Length >= 84) ? $"not an STL file: the binary header declares {BitConverter.ToUInt32(array, 80):N0} triangles ({84 + 50L * (long)BitConverter.ToUInt32(array, 80):N0} bytes) but the file has {array.Length:N0} bytes" : $"not an STL file: {array.Length:N0} bytes is neither a binary nor an ASCII STL");
+			throw new InvalidDataException((array.Length >= 84) ? System.FormattableString.Invariant($"not an STL file: the binary header declares {BitConverter.ToUInt32(array, 80):N0} triangles ({84 + 50L * (long)BitConverter.ToUInt32(array, 80):N0} bytes) but the file has {array.Length:N0} bytes") : System.FormattableString.Invariant($"not an STL file: {array.Length:N0} bytes is neither a binary nor an ASCII STL"));
 		}
 		goto IL_0179;
 		IL_0179:

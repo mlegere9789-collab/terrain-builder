@@ -195,8 +195,8 @@ public static class SectionProbe
 			{
 				display.Draw2dLine(P(profile[i - 1].d, profile[i - 1].z), P(profile[i].d, profile[i].z), Color.DarkRed, 2f);
 			}
-			display.Draw2dText($"{zmax:0.0}", Color.Black, new Point2d((double)(x0 + 2), (double)(y0 - h + 2)), false, 12);
-			display.Draw2dText($"{zmin:0.0}", Color.Black, new Point2d((double)(x0 + 2), (double)(y0 - 14)), false, 12);
+			display.Draw2dText(System.FormattableString.Invariant($"{zmax:0.0}"), Color.Black, new Point2d((double)(x0 + 2), (double)(y0 - h + 2)), false, 12);
+			display.Draw2dText(System.FormattableString.Invariant($"{zmin:0.0}"), Color.Black, new Point2d((double)(x0 + 2), (double)(y0 - 14)), false, 12);
 			display.Draw2dText(text, Color.Black, new Point2d((double)x0, (double)(y0 - h - 16)), false, 12);
 		}
 		System.Drawing.Point P(double d, double z)

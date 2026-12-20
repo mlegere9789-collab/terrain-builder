@@ -132,7 +132,7 @@ public static class JobRunner
 				string text2 = text;
 				ExportResult exportResult = ExportService.Export(res, part, Path.Combine(outDir, part.Name + "." + text2), item);
 				exs.Add(new ExportSummary(part.Name, exportResult.Format, exportResult.Path, exportResult.ReimportMaxDiff, exportResult.Tolerance, exportResult.Passed));
-				log($"export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}");
+				log(System.FormattableString.Invariant($"export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
 			}
 		}
 	}

@@ -270,7 +270,7 @@ public static class KnownAnswers
 		double num17 = s.VolumeTolerance(s.Step);
 		double num18 = s.AreaTolerance(s.Step);
 		bool pass = num15 <= num17 && num16 <= num18 && verificationReport.Verified && verificationReport.Topology.IsValidSolid;
-		return new Row(s.Name, rule.ToString(), num, signedVolume, num15, num17, s.Area, num2, num16, num18, verificationReport.Topology.IsValidSolid, verificationReport.Verified, pass, $"volume error {num15:E2} (bound {num17:E2}), area error {num16:E2} (bound {num18:E2}), Euler {verificationReport.Topology.EulerCharacteristic}, max |dz| at nodes {verificationReport.Nodes.MaxAbs:G3}");
+		return new Row(s.Name, rule.ToString(), num, signedVolume, num15, num17, s.Area, num2, num16, num18, verificationReport.Topology.IsValidSolid, verificationReport.Verified, pass, System.FormattableString.Invariant($"volume error {num15:E2} (bound {num17:E2}), area error {num16:E2} (bound {num18:E2}), Euler {verificationReport.Topology.EulerCharacteristic}, max |dz| at nodes {verificationReport.Nodes.MaxAbs:G3}"));
 	}
 
 	public static List<Row> RunAll(int cols = 101, int rows = 101, double step = 0.5)

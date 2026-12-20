@@ -671,7 +671,7 @@ public static class Compat
 	{
 		if (cdSize < 0 || cdOff < 0 || count < 0 || cdSize > fileLength || cdOff > fileLength - cdSize || count > cdSize / 46 + 1)
 		{
-			throw new InvalidDataException($"the central directory ({cdSize:N0} bytes at {cdOff:N0}, {count:N0} entries) does not fit in a file of {fileLength:N0} bytes");
+			throw new InvalidDataException(System.FormattableString.Invariant($"the central directory ({cdSize:N0} bytes at {cdOff:N0}, {count:N0} entries) does not fit in a file of {fileLength:N0} bytes"));
 		}
 	}
 
@@ -1400,7 +1400,7 @@ public static class Compat
 	{
 		if (cdSize < 0 || cdOff < 0 || count < 0 || cdSize > fileLength || cdOff > fileLength - cdSize || count > cdSize / 46 + 1)
 		{
-			throw new InvalidDataException($"the central directory ({cdSize:N0} bytes at {cdOff:N0}, {count:N0} entries) does not fit in a file of {fileLength:N0} bytes");
+			throw new InvalidDataException(System.FormattableString.Invariant($"the central directory ({cdSize:N0} bytes at {cdOff:N0}, {count:N0} entries) does not fit in a file of {fileLength:N0} bytes"));
 		}
 	}
 

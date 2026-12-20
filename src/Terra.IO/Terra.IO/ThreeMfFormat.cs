@@ -379,7 +379,7 @@ public static class ThreeMfFormat
 			}
 			if (entry.Length > maxPartBytes)
 			{
-				throw new InvalidDataException($"{name} declares {entry.Length:N0} bytes (limit {maxPartBytes:N0})");
+				throw new InvalidDataException(System.FormattableString.Invariant($"{name} declares {entry.Length:N0} bytes (limit {maxPartBytes:N0})"));
 			}
 			using MemoryStream memoryStream = new MemoryStream();
 			using (Stream stream = entry.Open())
@@ -390,7 +390,7 @@ public static class ThreeMfFormat
 				{
 					if (memoryStream.Length + num11 > maxPartBytes)
 					{
-						throw new InvalidDataException($"{name} expands beyond {maxPartBytes:N0} bytes");
+						throw new InvalidDataException(System.FormattableString.Invariant($"{name} expands beyond {maxPartBytes:N0} bytes"));
 					}
 					memoryStream.Write(array4, 0, num11);
 				}

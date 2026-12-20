@@ -60,7 +60,7 @@ public sealed class Ellipsoid
 
 	public override string ToString()
 	{
-		return $"{Name} (a={A:R}, 1/f={InvF:R})";
+		return System.FormattableString.Invariant($"{Name} (a={A:R}, 1/f={InvF:R})");
 	}
 
 	public override bool Equals(object? obj)

@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Linq;
 using Rhino;
@@ -53,7 +54,7 @@ public sealed class TerrainRedetail : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null || jobId == null)
 		{
-			RhinoApp.WriteLine("No terrain job found.");
+			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
 			return (Result)3;
 		}
 		ModelTransform modelTransform = Quick.StoredTransform(doc, jobId);
@@ -68,12 +69,12 @@ public sealed class TerrainRedetail : TerraCommand
 			GeometryFilter = (ObjectType)2097164,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val2).SetCommandPrompt($"Select a closed curve or a surface that outlines the region to re-detail ({job2.Tin.Redetails.Count} stored; Enter to type a rectangle instead)");
+		((GetBaseClass)val2).SetCommandPrompt(Loc.F("cmd.terrainredetail.01", job2.Tin.Redetails.Count));
 		((GetBaseClass)val2).AcceptNothing(true);
-		int num = ((GetBaseClass)val2).AddOption("List");
-		int num2 = ((GetBaseClass)val2).AddOption("Remove");
-		int num3 = ((GetBaseClass)val2).AddOption("Clear");
-		((GetBaseClass)val2).AddOptionToggle("EditedObjects", ref val);
+		int num = ((GetBaseClass)val2).AddOption(Ui.Opt("List"));
+		int num2 = ((GetBaseClass)val2).AddOption(Ui.Opt("Remove"));
+		int num3 = ((GetBaseClass)val2).AddOption(Ui.Opt("Clear"));
+		((GetBaseClass)val2).AddOptionToggle(Ui.Opt("EditedObjects"), ref val);
 		while (true)
 		{
 			GetResult val3 = val2.Get();
@@ -84,7 +85,7 @@ public sealed class TerrainRedetail : TerraCommand
 				{
 					if (job2.Tin.Redetails.Count == 0)
 					{
-						RhinoApp.WriteLine("No re-detail region is stored in this job.");
+						RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.02"));
 					}
 					foreach (RedetailRegion redetail in job2.Tin.Redetails)
 					{
@@ -94,20 +95,21 @@ public sealed class TerrainRedetail : TerraCommand
 				else if (index == num2)
 				{
 					GetString gs = new GetString();
-					((GetBaseClass)gs).SetCommandPrompt("Name of the region to remove");
+					gs.AcceptNothing(true);
+					((GetBaseClass)gs).SetCommandPrompt(Loc.T("cmd.terrainredetail.03"));
 					if ((int)gs.GetLiteralString() != 13)
 					{
 						return (Result)1;
 					}
 					int num4 = job2.Tin.Redetails.RemoveAll((RedetailRegion x) => x.Name.Equals(((GetBaseClass)gs).StringResult().Trim(), StringComparison.OrdinalIgnoreCase));
-					RhinoApp.WriteLine(num4 + " region(s) removed.");
+					RhinoApp.WriteLine(num4 + Loc.T("cmd.terrainredetail.04"));
 					flag = flag || num4 > 0;
 				}
 				else if (index == num3)
 				{
 					flag |= job2.Tin.Redetails.Count > 0;
 					job2.Tin.Redetails.Clear();
-					RhinoApp.WriteLine("All re-detail regions removed.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.05"));
 				}
 				continue;
 			}
@@ -116,7 +118,7 @@ public sealed class TerrainRedetail : TerraCommand
 				RhinoObject val4 = val2.Object(0).Object();
 				if (val4.Attributes.GetUserString("Terra.JobId") != null)
 				{
-					RhinoApp.WriteLine("That is the terrain itself. Select the curve or surface that outlines the region.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.06"));
 					doc.Objects.UnselectAll();
 					val2.EnablePreSelect(false, true);
 					continue;
@@ -141,7 +143,8 @@ public sealed class TerrainRedetail : TerraCommand
 		if (aoi != null)
 		{
 			GetNumber val5 = new GetNumber();
-			((GetBaseClass)val5).SetCommandPrompt("Finer maximum error e inside the region (m)");
+			val5.AcceptNothing(true);
+			((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terrainredetail.07"));
 			((GetBaseClass)val5).SetDefaultNumber(Math.Max(0.001, job2.Surface.MaxError / 4.0));
 			val5.SetLowerLimit(0.0, true);
 			val5.SetUpperLimit(RedetailRules.FineErrorRange.Max, false);
@@ -155,7 +158,7 @@ public sealed class TerrainRedetail : TerraCommand
 			{
 			}
 			GetString val6 = new GetString();
-			((GetBaseClass)val6).SetCommandPrompt("Name of the region");
+			((GetBaseClass)val6).SetCommandPrompt(Loc.T("cmd.terrainredetail.08"));
 			((GetBaseClass)val6).SetDefaultString(name);
 			((GetBaseClass)val6).AcceptNothing(true);
 			GetResult literalString = val6.GetLiteralString();
@@ -169,7 +172,7 @@ public sealed class TerrainRedetail : TerraCommand
 			}
 			if (job2.Tin.Redetails.Any((RedetailRegion x) => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
 			{
-				RhinoApp.WriteLine("A region called '" + name + "' exists already: remove it first or choose another name.");
+				RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.09") + name + Loc.T("cmd.terrainredetail.10"));
 				return (Result)3;
 			}
 			RedetailRegion item = RedetailRegion.From(aoi, name, num5);
@@ -178,7 +181,7 @@ public sealed class TerrainRedetail : TerraCommand
 				Aoi region = redetail2.Region;
 				if (region != null && aoi.XMin < region.XMax && region.XMin < aoi.XMax && aoi.YMin < region.YMax && region.YMin < aoi.YMax)
 				{
-					RhinoApp.WriteLine("The region overlaps '" + redetail2.Name + "': where regions overlap the finer e wins.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainredetail.11") + redetail2.Name + Loc.T("cmd.terrainredetail.12"));
 				}
 			}
 			job2.Tin.Redetails.Add(item);
@@ -189,9 +192,9 @@ public sealed class TerrainRedetail : TerraCommand
 				{
 					job2.Surface.MaxError = Math.Max(num5 * 8.0, 0.05);
 				}
-				RhinoApp.WriteLine($"The model is rebuilt as an adaptive TIN (e = {job2.Surface.MaxError} m) so that the region can be refined; its seam to the rest is exact.");
+				RhinoApp.WriteLine(Loc.F("cmd.terrainredetail.13", job2.Surface.MaxError));
 			}
-			RhinoApp.WriteLine($"Region '{name}' stored in the job (e = {num5} m); only the part(s) it changes are replaced.");
+			RhinoApp.WriteLine(Loc.F("cmd.terrainredetail.14", name, num5));
 		}
 		else if (!flag)
 		{

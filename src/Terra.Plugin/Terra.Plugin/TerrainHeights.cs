@@ -1,3 +1,4 @@
+using Terra.UI;
 using System.Collections.Generic;
 using System.Globalization;
 using Rhino;
@@ -28,10 +29,10 @@ public sealed class TerrainHeights : TerraCommand
 		//IL_00bd: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Height handling");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainheights.01"));
 		string[] array = Compat.EnumGetNames<HeightMode>();
-		((GetBaseClass)val).AddOptionList("Mode", (IEnumerable<string>)array, (int)job.Height.Mode);
-		int num = ((GetBaseClass)val).AddOption("Offset", job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture));
+		((GetBaseClass)val).AddOptionList(Ui.Opt("Mode"), Ui.OptList((IEnumerable<string>)array), (int)job.Height.Mode);
+		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Offset"), Ui.Val(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		((GetBaseClass)val).AcceptNothing(true);
 		while (true)
 		{
@@ -47,7 +48,8 @@ public sealed class TerrainHeights : TerraCommand
 			if (((GetBaseClass)val).Option().Index == num)
 			{
 				GetNumber val3 = new GetNumber();
-				((GetBaseClass)val3).SetCommandPrompt("Constant offset added to all heights (m)");
+				val3.AcceptNothing(true);
+				((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terrainheights.02"));
 				((GetBaseClass)val3).SetDefaultNumber(job.Height.Offset);
 				if ((int)val3.Get() == 4)
 				{
@@ -59,11 +61,11 @@ public sealed class TerrainHeights : TerraCommand
 				job.Height.Mode = (HeightMode)((GetBaseClass)val).Option().CurrentListOptionIndex;
 			}
 			((GetBaseClass)val).ClearCommandOptions();
-			((GetBaseClass)val).AddOptionList("Mode", (IEnumerable<string>)array, (int)job.Height.Mode);
-			num = ((GetBaseClass)val).AddOption("Offset", job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture));
+			((GetBaseClass)val).AddOptionList(Ui.Opt("Mode"), Ui.OptList((IEnumerable<string>)array), (int)job.Height.Mode);
+			num = ((GetBaseClass)val).AddOption(Ui.Opt("Offset"), Ui.Val(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		}
 		TerraPlugin.Instance.SaveDefaults(job);
-		RhinoApp.WriteLine($"Heights: {job.Height.Mode}, offset {job.Height.Offset} m. {DatumNotes.Text(Help.French ? "fr" : "en", null, "short")}");
+		RhinoApp.WriteLine(Loc.F("cmd.terrainheights.03", job.Height.Mode, job.Height.Offset, DatumNotes.Text(Help.French ? "fr" : "en", null, "short")));
 		return (Result)0;
 	}
 }

@@ -41,6 +41,6 @@ public static class DownloadMessages
 
 	public static Msg I607(long files, long bytes)
 	{
-		return new Msg("I607", Severity.Info, $"{files} tile(s), {(double)bytes / 1000000.0:F1} MB.", "", "Data credit: IGN - Programme LiDAR HD, Licence Ouverte / Etalab 2.0.");
+		return new Msg("I607", Severity.Info, System.FormattableString.Invariant($"{files} tile(s), {(double)bytes / 1000000.0:F1} MB."), "", "Data credit: IGN - Programme LiDAR HD, Licence Ouverte / Etalab 2.0.");
 	}
 }

@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +20,7 @@ public sealed class TerrainKnownAnswer : TerraCommand
 			RhinoApp.WriteLine(item.ToString());
 		}
 		bool num = list.All((KnownAnswers.Row r) => r.ToString().Contains("PASS", StringComparison.OrdinalIgnoreCase));
-		RhinoApp.WriteLine(num ? "KNOWN ANSWERS: ALL PASS" : "KNOWN ANSWERS: SEE THE LINES ABOVE");
+		RhinoApp.WriteLine(num ? Loc.T("cmd.terrainknownanswer.01") : Loc.T("cmd.terrainknownanswer.02"));
 		if (num)
 		{
 			return (Result)0;

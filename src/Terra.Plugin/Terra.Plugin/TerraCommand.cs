@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -58,7 +59,7 @@ public abstract class TerraCommand : Command
 		}
 		catch (OperationCanceledException)
 		{
-			RhinoApp.WriteLine("Cancelled.");
+			RhinoApp.WriteLine(Loc.T("cmd.terracommand.01"));
 			return (Result)1;
 		}
 		catch (TerraException ex2)
@@ -69,7 +70,7 @@ public abstract class TerraCommand : Command
 		}
 		catch (Exception ex3)
 		{
-			RhinoApp.WriteLine("Unexpected error (details are in the log, see TerrainSettings > Log): " + ex3.Message);
+			RhinoApp.WriteLine(Loc.T("cmd.terracommand.02") + ex3.Message);
 			TerraPlugin.Log("unexpected: " + ex3);
 			return (Result)3;
 		}

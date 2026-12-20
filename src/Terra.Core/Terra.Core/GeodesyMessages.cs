@@ -17,7 +17,7 @@ public static class GeodesyMessages
 
 	public static Msg E341(string text)
 	{
-		return new Msg("E341", Severity.Block, "This coordinate system definition cannot be used.", text, "Use an EPSG code (for example EPSG:2154), WKT or a PROJ string; see terra crs find.");
+		return new Msg("E341", Severity.Block, "This coordinate system definition cannot be used.", text, "Use an EPSG code (for example EPSG:32631), WKT or a PROJ string; see terra crs find.");
 	}
 
 	public static Msg E342(string text)

@@ -118,21 +118,21 @@ public static class GeoRefSources
 		{
 			return null;
 		}
-		MatchCollection matchCollection = Regex.Matches(wkt, "AUTHORITY\\s*\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d+)\"?\\s*\\]\\s*\\]\\s*$", RegexOptions.IgnoreCase | RegexOptions.Singleline);
+		MatchCollection matchCollection = Regex.Matches(wkt, "AUTHORITY\\s*\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d+)\"?\\s*\\]\\s*\\]\\s*$", RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.CultureInvariant);
 		if (matchCollection.Count > 0)
 		{
 			return "EPSG:" + matchCollection[matchCollection.Count - 1].Groups[1].Value;
 		}
-		Match match = Regex.Match(wkt, "ID\\s*\\[\\s*\"EPSG\"\\s*,\\s*(\\d+)\\s*\\]\\s*\\]\\s*$", RegexOptions.IgnoreCase | RegexOptions.Singleline);
+		Match match = Regex.Match(wkt, "ID\\s*\\[\\s*\"EPSG\"\\s*,\\s*(\\d+)\\s*\\]\\s*\\]\\s*$", RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			return "EPSG:" + match.Groups[1].Value;
 		}
 		string text = wkt.ToLowerInvariant();
-		Match match2 = Regex.Match(text, "(wgs_1984|wgs 84|etrs_1989|etrs89)[_ /]+utm[_ ]+zone[_ ]+(\\d+)([ns])");
+		Match match2 = Regex.Match(text, "(wgs_1984|wgs 84|etrs_1989|etrs89)[_ /]+utm[_ ]+zone[_ ]+(\\d+)([ns])", RegexOptions.CultureInvariant);
 		if (match2.Success)
 		{
-			int num = int.Parse(match2.Groups[2].Value);
+			int num = int.Parse(match2.Groups[2].Value, CultureInfo.InvariantCulture);
 			bool flag = match2.Groups[3].Value == "s";
 			if (match2.Groups[1].Value.StartsWith("etrs"))
 			{
@@ -144,10 +144,10 @@ public static class GeoRefSources
 			}
 			return $"EPSG:{(flag ? 32700 : 32600) + num}";
 		}
-		Match match3 = Regex.Match(text, "cc\\s*_?(4[2-9]|50)\\b");
+		Match match3 = Regex.Match(text, "cc\\s*_?(4[2-9]|50)\\b", RegexOptions.CultureInvariant);
 		if (match3.Success && (text.Contains("rgf") || text.Contains("conique")))
 		{
-			return "EPSG:" + (3942 + int.Parse(match3.Groups[1].Value) - 42);
+			return "EPSG:" + (3942 + int.Parse(match3.Groups[1].Value, CultureInfo.InvariantCulture) - 42);
 		}
 		(string, string)[] nameTable = NameTable;
 		for (int i = 0; i < nameTable.Length; i++)
@@ -158,7 +158,7 @@ public static class GeoRefSources
 				return text2;
 			}
 		}
-		if (Regex.IsMatch(text, "geogcs\\s*\\[\\s*\"wgs 84\"") && !text.Contains("projcs"))
+		if (Regex.IsMatch(text, "geogcs\\s*\\[\\s*\"wgs 84\"", RegexOptions.CultureInvariant) && !text.Contains("projcs"))
 		{
 			return "EPSG:4326";
 		}
@@ -219,12 +219,12 @@ public static class GeoRefSources
 		string input = File.ReadAllText(auxPath);
 		string item = null;
 		Affine? item2 = null;
-		Match match = Regex.Match(input, "<SRS[^>]*>(.*?)</SRS>", RegexOptions.Singleline);
+		Match match = Regex.Match(input, "<SRS[^>]*>(.*?)</SRS>", RegexOptions.Singleline | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			item = EpsgFromWkt(WebUtility.HtmlDecode(match.Groups[1].Value));
 		}
-		Match match2 = Regex.Match(input, "<GeoTransform[^>]*>(.*?)</GeoTransform>", RegexOptions.Singleline);
+		Match match2 = Regex.Match(input, "<GeoTransform[^>]*>(.*?)</GeoTransform>", RegexOptions.Singleline | RegexOptions.CultureInvariant);
 		if (match2.Success)
 		{
 			double[] array = (from s in match2.Groups[1].Value.Split(new char[5] { ',', ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries)
@@ -289,7 +289,7 @@ public static class GeoRefSources
 					list2.Add(new Gcp(tiePoints[6 * i] - num, tiePoints[6 * i + 1] - num, tiePoints[6 * i + 3], tiePoints[6 * i + 4]));
 				}
 				GcpFitResult gcpFitResult = GcpFit.Fit(list2, GcpModel.Affine);
-				list.Add($"affine fitted to {num6} tie points, RMS {gcpFitResult.RmsGround:G3}");
+				list.Add(System.FormattableString.Invariant($"affine fitted to {num6} tie points, RMS {gcpFitResult.RmsGround:G3}"));
 				return (a: gcpFitResult.Map as Affine?, crs: item, notes: list);
 			}
 		}

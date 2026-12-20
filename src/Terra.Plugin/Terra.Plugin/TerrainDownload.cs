@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -49,12 +50,12 @@ public sealed class TerrainDownload : TerraCommand
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		if (job.Aoi == null)
 		{
-			RhinoApp.WriteLine("Choose an area first (Terrain, TerrainPickArea or TerrainLocate).");
+			RhinoApp.WriteLine(Loc.T("cmd.terraindownload.01"));
 			return (Result)3;
 		}
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Product");
-		((GetBaseClass)val).AddOptionList("Product", (IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }, 0);
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraindownload.02"));
+		((GetBaseClass)val).AddOptionList(Ui.Opt("Product"), Ui.OptList((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
 		((GetBaseClass)val).AcceptNothing(true);
 		GetResult val2 = val.Get();
 		if ((int)val2 == 1)
@@ -114,7 +115,7 @@ public sealed class TerrainDownload : TerraCommand
 				}
 				catch (OperationCanceledException)
 				{
-					RhinoApp.WriteLine("Tile search cancelled.");
+					RhinoApp.WriteLine(Loc.T("cmd.terraindownload.03"));
 					return (Result)1;
 				}
 				finally
@@ -131,7 +132,7 @@ public sealed class TerrainDownload : TerraCommand
 					if (size.HasValue)
 					{
 						long valueOrDefault = size.GetValueOrDefault();
-						value = $"{(double)valueOrDefault / 1000000.0:F1} MB";
+						value = System.FormattableString.Invariant($"{(double)valueOrDefault / 1000000.0:F1} MB");
 					}
 					else
 					{
@@ -164,7 +165,7 @@ public sealed class TerrainDownload : TerraCommand
 						string text = "";
 						task2 = Task.Run(() => dl.DownloadAsync(tiles, dlDir, delegate(DownloadProgress p)
 						{
-							dlText = $"{p.Name} {p.Phase} {(double)p.Bytes / 1000000.0:F1} MB";
+							dlText = System.FormattableString.Invariant($"{p.Name} {p.Phase} {(double)p.Bytes / 1000000.0:F1} MB");
 						}, cts.Token));
 						while (!task2.IsCompleted)
 						{
@@ -183,12 +184,12 @@ public sealed class TerrainDownload : TerraCommand
 					}
 					if (task2.IsFaulted)
 					{
-						RhinoApp.WriteLine("\nThe download failed: " + task2.Exception.GetBaseException().Message + " Partial files are kept and resume next time.");
+						RhinoApp.WriteLine(Loc.T("cmd.terraindownload.04") + task2.Exception.GetBaseException().Message + Loc.T("cmd.terraindownload.05"));
 						return (Result)3;
 					}
 					if (task2.IsCanceled)
 					{
-						RhinoApp.WriteLine("\nDownload stopped; partial files are kept and resume next time.");
+						RhinoApp.WriteLine(Loc.T("cmd.terraindownload.06"));
 						return (Result)1;
 					}
 					int num2 = 0;
@@ -206,16 +207,16 @@ public sealed class TerrainDownload : TerraCommand
 					}
 					if (num2 > 0 && num2 == task2.Result.Count)
 					{
-						RhinoApp.WriteLine("No tile could be downloaded. Check the network (a proxy that needs a password is a common cause); partial files are kept and resume next time.");
+						RhinoApp.WriteLine(Loc.T("cmd.terraindownload.07"));
 						return (Result)3;
 					}
 					if (num2 > 0)
 					{
-						RhinoApp.WriteLine($"{num2} tile(s) failed; run the command again to resume.");
+						RhinoApp.WriteLine(Loc.F("cmd.terraindownload.08", num2));
 					}
 					new RecentStore().Touch(dlDir, RecentKind.Folder);
 					TerraPlugin.Instance.LastDownloadFolder = dlDir;
-					RhinoApp.WriteLine("Data credit: IGN - Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Add the folder in the wizard or with TerrainBuild Folder.");
+					RhinoApp.WriteLine(Loc.T("cmd.terraindownload.09"));
 					return (Result)0;
 				}
 				finally
@@ -261,7 +262,7 @@ public sealed class TerrainDownload : TerraCommand
 		//IL_0388: Unknown result type (might be due to invalid IL or missing references)
 		Aoi a = job.Aoi;
 		GetNumber val = new GetNumber();
-		((GetBaseClass)val).SetCommandPrompt("Ground resolution in metres per pixel (0.05 to 10; the source images are 0.2 m)");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terraindownload.10"));
 		val.SetLowerLimit(0.05, false);
 		val.SetUpperLimit(10.0, false);
 		((GetBaseClass)val).SetDefaultNumber(job.Texture.ImageryResolution);
@@ -327,7 +328,7 @@ public sealed class TerrainDownload : TerraCommand
 				}
 				if (task.IsCanceled)
 				{
-					RhinoApp.WriteLine("\nImagery download stopped; the pictures already fetched stay in the folder.");
+					RhinoApp.WriteLine(Loc.T("cmd.terraindownload.11"));
 					return (Result)1;
 				}
 				if (task.IsFaulted)
@@ -335,22 +336,22 @@ public sealed class TerrainDownload : TerraCommand
 					Exception baseException = task.Exception.GetBaseException();
 					if (baseException is OperationCanceledException)
 					{
-						RhinoApp.WriteLine("\nImagery download stopped.");
+						RhinoApp.WriteLine(Loc.T("cmd.terraindownload.12"));
 						return (Result)1;
 					}
-					RhinoApp.WriteLine((baseException is IgnDownloadException ex) ? ("\n" + ex.Msg) : ("\nThe imagery download failed: " + baseException.Message));
+					RhinoApp.WriteLine((baseException is IgnDownloadException ex) ? ("\n" + ex.Msg) : (Loc.T("cmd.terraindownload.13") + baseException.Message));
 					return (Result)3;
 				}
 				ImageryResult result = task.Result;
 				foreach (ImageryImage image in result.Images)
 				{
-					RhinoApp.WriteLine($"{Path.GetFileName(image.Path)}  {image.Width} x {image.Height}  sha256 {image.Sha256}");
+					RhinoApp.WriteLine(Loc.F("cmd.terraindownload.14", Path.GetFileName(image.Path), image.Width, image.Height, image.Sha256));
 				}
 				foreach (Msg message in result.Messages)
 				{
 					RhinoApp.WriteLine(message.ToString());
 				}
-				RhinoApp.WriteLine("Data credit: " + result.CreditLine + ". To drape it, tick \"IGN imagery\" on the Photos page of the wizard (the folder is the cache), or add the pictures as photos.");
+				RhinoApp.WriteLine(Loc.T("cmd.terraindownload.15") + result.CreditLine + Loc.T("cmd.terraindownload.16"));
 				new RecentStore().Touch(text2, RecentKind.Folder);
 				job.Texture.ImageryCacheDir = text2;
 				TerraPlugin.Instance.SaveDefaults(job);

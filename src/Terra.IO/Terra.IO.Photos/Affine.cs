@@ -72,6 +72,6 @@ public readonly record struct Affine(double A, double B, double C, double D, dou
 
 	public override string ToString()
 	{
-		return $"affine A={A:R} B={B:R} C={C:R} D={D:R} E={E:R} F={F:R}";
+		return System.FormattableString.Invariant($"affine A={A:R} B={B:R} C={C:R} D={D:R} E={E:R} F={F:R}");
 	}
 }

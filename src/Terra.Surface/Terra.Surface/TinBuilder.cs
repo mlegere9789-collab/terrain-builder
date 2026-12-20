@@ -93,7 +93,7 @@ public static class TinBuilder
 			}
 			tinWorkspace.Forced = sortedSet.ToArray();
 			tinWorkspace.Constraints = list.ToArray();
-			tinWorkspace.Log.Add("breaklines", $"{tin.BreakLines.Count} break line(s) snapped to {tinWorkspace.Forced.Length:N0} nodes and {list.Count:N0} edges (position matched to within half a node step; vertices carry the exact node heights)");
+			tinWorkspace.Log.Add("breaklines", System.FormattableString.Invariant($"{tin.BreakLines.Count} break line(s) snapped to {tinWorkspace.Forced.Length:N0} nodes and {list.Count:N0} edges (position matched to within half a node step; vertices carry the exact node heights)"));
 		}
 		return tinWorkspace;
 	}
@@ -237,7 +237,7 @@ public static class TinBuilder
 					if (array2[k] > array[k])
 					{
 						array[k] = RoundUp(array2[k]);
-						list.Add(TinMessages.I520($"Zone '{toleranceMap.ZoneNames[k]}': the face target is too small for its e; the achieved e is {array[k]:G6} m."));
+						list.Add(TinMessages.I520(System.FormattableString.Invariant($"Zone '{toleranceMap.ZoneNames[k]}': the face target is too small for its e; the achieved e is {array[k]:G6} m.")));
 					}
 				}
 				num3 = array[0];
@@ -397,14 +397,14 @@ public static class TinBuilder
 		}
 		string value = spec.Mode switch
 		{
-			TinErrorMode.PercentOfRelief => $"e={num2:G6} ({spec.Value:G4}% of relief {ws.Relief:F3} m)", 
-			TinErrorMode.TargetFaces => $"target {num:N0} faces -> achieved {@out.Faces:N0} faces, e={num3:G6} (residual {item:G6}; {runs} run(s))", 
-			_ => $"e={num2:G6}", 
+			TinErrorMode.PercentOfRelief => System.FormattableString.Invariant($"e={num2:G6} ({spec.Value:G4}% of relief {ws.Relief:F3} m)"), 
+			TinErrorMode.TargetFaces => System.FormattableString.Invariant($"target {num:N0} faces -> achieved {@out.Faces:N0} faces, e={num3:G6} (residual {item:G6}; {runs} run(s))"), 
+			_ => System.FormattableString.Invariant($"e={num2:G6}"), 
 		};
-		log.Add("surface", $"adaptiveTin {value} vertices={num6} triangles={array5.Length / 3} residualMaxError={item:F6} faceReduction={2.0 * (double)(w - 1) * (double)(h - 1) / (double)Math.Max(1, array5.Length / 3):F1}x" + ((toleranceMap != null) ? $" zones={ws.Zones.Count}" : "") + ((ws.Paths.Count > 0) ? $" breakLines={ws.Paths.Count}" : ""));
+		log.Add("surface", System.FormattableString.Invariant($"adaptiveTin {value} vertices={num6} triangles={array5.Length / 3} residualMaxError={item:F6} faceReduction={2.0 * (double)(w - 1) * (double)(h - 1) / (double)Math.Max(1, array5.Length / 3):F1}x") + ((toleranceMap != null) ? $" zones={ws.Zones.Count}" : "") + ((ws.Paths.Count > 0) ? $" breakLines={ws.Paths.Count}" : ""));
 		foreach (ZoneResult item12 in list2)
 		{
-			log.Add("zone", $"{item12.Name}: limit {item12.Limit:G6} m, {item12.Nodes:N0} nodes, max error {item12.MaxError:G6} m {(item12.Passed ? "ok" : "EXCEEDED")}");
+			log.Add("zone", System.FormattableString.Invariant($"{item12.Name}: limit {item12.Limit:G6} m, {item12.Nodes:N0} nodes, max error {item12.MaxError:G6} m {(item12.Passed ? "ok" : "EXCEEDED")}"));
 		}
 		progress?.Step("done", 1.0);
 		TinBuildInfo tin = new TinBuildInfo(spec.Mode, requestedValue, num3, ws.Relief, num, @out.Faces, runs, toleranceMap2, list2, list3, list, paths);

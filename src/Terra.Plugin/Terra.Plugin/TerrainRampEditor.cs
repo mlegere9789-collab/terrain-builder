@@ -68,7 +68,7 @@ public sealed class TerrainRampEditor : TerraCommand
 		}
 		if (Ui.Scripted)
 		{
-			RhinoApp.WriteLine("The ramp editor needs a window. In a macro set Style.CustomRampJson with -_TerrainSet.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainrampeditor.01"));
 			return (Result)3;
 		}
 		string text = ((Dialog<string>)(object)new RampEditorDialog(start, zmin, zmax)).ShowModal((Control)(object)RhinoEtoApp.MainWindow);
@@ -76,7 +76,7 @@ public sealed class TerrainRampEditor : TerraCommand
 		{
 			job.Style.CustomRampJson = text;
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine("Custom colour ramp stored. TerrainRecolor or the next build uses it.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainrampeditor.02"));
 			return (Result)0;
 		}
 		return (Result)1;

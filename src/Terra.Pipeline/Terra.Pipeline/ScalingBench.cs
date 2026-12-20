@@ -154,7 +154,7 @@ public static class ScalingBench
 					pts[l].Add(new ScalePoint(num, t[l], top.TriangleCount));
 				}
 			}
-			log?.Invoke($"n={i,5} nodes={num,11:N0} faces={top.TriangleCount,11:N0} | " + string.Join(" ", array.Select((string nm, int k) => nm + " " + (double.IsNaN(t[k]) ? "-" : (t[k].ToString("F2") + "s")))));
+			log?.Invoke(System.FormattableString.Invariant($"n={i,5} nodes={num,11:N0} faces={top.TriangleCount,11:N0} | ") + string.Join(" ", array.Select((string nm, int k) => nm + " " + (double.IsNaN(t[k]) ? "-" : (t[k].ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "s")))));
 		}
 		return array.Select((string nm, int k) => new ScaleStage(nm, pts[k])).ToList();
 	}
@@ -173,7 +173,7 @@ public static class ScalingBench
 			{
 				GridInfo info = new GridInfo(1000000.0 + (double)j * 1000.0, 6300000.0 + (double)(down - i) * 1000.0, 0.5, -0.5, tileNodes, tileNodes, -9999f, "EPSG:2154", "EPSG:5720");
 				bool flag = j == across / 2 && i == down / 2;
-				list.Add((new AnalyticSource(info, MosaicSurface, flag ? ((Func<int, int, bool>)((int c, int r) => c >= 700 && c < 1000 && r >= 500 && r < 800)) : null, $"synthetic_{j}_{i}"), $"LHD_FXX_{1000 + j:D4}_{6300 + (down - i):D4}_MNT_O_0M50_LAMB93_IGN69"));
+				list.Add((new AnalyticSource(info, MosaicSurface, flag ? ((Func<int, int, bool>)((int c, int r) => c >= 700 && c < 1000 && r >= 500 && r < 800)) : null, $"synthetic_{j}_{i}"), System.FormattableString.Invariant($"LHD_FXX_{1000 + j:D4}_{6300 + (down - i):D4}_MNT_O_0M50_LAMB93_IGN69")));
 			}
 		}
 		return list;
@@ -207,7 +207,7 @@ public static class ScalingBench
 			double totalSeconds = stopwatch.Elapsed.TotalSeconds;
 			GridInfo info = mosaicSource.Info;
 			long num = (long)info.Cols * (long)info.Rows;
-			log?.Invoke($"mosaic {info.Cols} x {info.Rows} = {num:N0} nodes opened in {totalSeconds:F2} s");
+			log?.Invoke(System.FormattableString.Invariant($"mosaic {info.Cols} x {info.Rows} = {num:N0} nodes opened in {totalSeconds:F2} s"));
 			stopwatch.Restart();
 			long num2 = 0L;
 			long num3 = 0L;
@@ -243,7 +243,7 @@ public static class ScalingBench
 			}
 			double totalSeconds2 = stopwatch.Elapsed.TotalSeconds;
 			Live();
-			log?.Invoke($"census {totalSeconds2:F1} s: {num2:N0} valid, {num3:N0} nodata");
+			log?.Invoke(System.FormattableString.Invariant($"census {totalSeconds2:F1} s: {num2:N0} valid, {num3:N0} nodata"));
 			stopwatch.Restart();
 			IReadOnlyList<SeamStat> readOnlyList = mosaicSource.SeamStats();
 			double totalSeconds3 = stopwatch.Elapsed.TotalSeconds;
@@ -252,7 +252,7 @@ public static class ScalingBench
 			double num11 = readOnlyList.Where((SeamStat s) => s.Vertical).Sum((SeamStat s) => s.SeamMeanAbs * (double)s.Pairs) / (double)Math.Max(1L, readOnlyList.Where((SeamStat s) => s.Vertical).Sum((SeamStat s) => s.Pairs));
 			double val2 = readOnlyList.Where((SeamStat s) => s.Vertical).Sum((SeamStat s) => s.InteriorMeanAbs * (double)s.Pairs) / (double)Math.Max(1L, readOnlyList.Where((SeamStat s) => s.Vertical).Sum((SeamStat s) => s.Pairs));
 			Live();
-			log?.Invoke($"seams {totalSeconds3:F1} s: {readOnlyList.Count} seams");
+			log?.Invoke(System.FormattableString.Invariant($"seams {totalSeconds3:F1} s: {readOnlyList.Count} seams"));
 			SensitivityReport sensitivityReport = null;
 			double num12 = 0.0;
 			if (sensitivity)
@@ -261,7 +261,7 @@ public static class ScalingBench
 				sensitivityReport = SensitivityMath.Compute(mosaicSource, Aoi.Rect(info.X0, info.Y(info.Rows - 1), info.X(info.Cols - 1), info.Y0), 128);
 				num12 = stopwatch.Elapsed.TotalSeconds;
 				Live();
-				log?.Invoke($"sensitivity {num12:F1} s: {sensitivityReport}");
+				log?.Invoke(System.FormattableString.Invariant($"sensitivity {num12:F1} s: {sensitivityReport}"));
 			}
 			stopwatch.Restart();
 			BuildEstimate value = Estimates.Quick(mosaicSource, Aoi.Rect(info.X0, info.Y(info.Rows - 1), info.X(info.Cols - 1), info.Y0), new SurfaceOptions
@@ -272,11 +272,11 @@ public static class ScalingBench
 			}, null, solid: false);
 			double totalSeconds4 = stopwatch.Elapsed.TotalSeconds;
 			Live();
-			log?.Invoke($"estimate {totalSeconds4:F2} s: {value}");
+			log?.Invoke(System.FormattableString.Invariant($"estimate {totalSeconds4:F2} s: {value}"));
 			(double, long, bool) tuple = Window(mosaicSource, info.Cols / 2 + 1000, info.Rows / 2 + 1000);
 			Live();
 			(double, long, bool) tuple2 = Window(new MosaicSource(SyntheticTiles(1, 1)), 700, 700);
-			log?.Invoke($"window build+verify: {tuple.Item1:F2} s in the big mosaic, {tuple2.Item1:F2} s in a 1-tile mosaic");
+			log?.Invoke(System.FormattableString.Invariant($"window build+verify: {tuple.Item1:F2} s in the big mosaic, {tuple2.Item1:F2} s in a 1-tile mosaic"));
 			run = false;
 			thread.Join();
 			long peakWorkingSet = Process.GetCurrentProcess().PeakWorkingSet64;

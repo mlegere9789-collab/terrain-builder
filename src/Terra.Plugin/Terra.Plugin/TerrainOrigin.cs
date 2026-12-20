@@ -1,3 +1,4 @@
+using Terra.UI;
 using System.Collections.Generic;
 using Rhino;
 using Rhino.Commands;
@@ -32,13 +33,14 @@ public sealed class TerrainOrigin : TerraCommand
 		//IL_01a7: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Project origin");
-		int num = ((GetBaseClass)val).AddOption("SouthWestCorner");
-		int num2 = ((GetBaseClass)val).AddOption("AreaCentre");
-		int num3 = ((GetBaseClass)val).AddOption("PickedPoint");
-		int num4 = ((GetBaseClass)val).AddOption("CustomXYZ");
-		((GetBaseClass)val).AddOption("RawLambert93");
-		int num5 = ((GetBaseClass)val).AddOption("Default");
+		val.AcceptNothing(true);
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainorigin.01"));
+		int num = ((GetBaseClass)val).AddOption(Ui.Opt("SouthWestCorner"));
+		int num2 = ((GetBaseClass)val).AddOption(Ui.Opt("AreaCentre"));
+		int num3 = ((GetBaseClass)val).AddOption(Ui.Opt("PickedPoint"));
+		int num4 = ((GetBaseClass)val).AddOption(Ui.Opt("CustomXYZ"));
+		((GetBaseClass)val).AddOption(Ui.Opt("RawMapCoordinates"));
+		int num5 = ((GetBaseClass)val).AddOption(Ui.Opt("Default"));
 		if ((int)val.Get() == 3)
 		{
 			int index = ((GetBaseClass)val).Option().Index;
@@ -67,7 +69,8 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num3)
 			{
 				GetPoint val2 = new GetPoint();
-				((GetBaseClass)val2).SetCommandPrompt("Pick the origin on the terrain");
+				val2.AcceptNothing(true);
+				((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainorigin.02"));
 				if ((int)val2.Get() != 8)
 				{
 					return (Result)1;
@@ -84,8 +87,9 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num4)
 			{
 				GetNumber val4 = new GetNumber();
+				val4.AcceptNothing(true);
 				double[] array = new double[3];
-				string[] array2 = new string[3] { "X (Lambert-93)", "Y (Lambert-93)", "Z (altitude)" };
+				string[] array2 = new string[3] { Loc.T("cmd.terrainorigin.x"), Loc.T("cmd.terrainorigin.y"), Loc.T("cmd.terrainorigin.z") };
 				for (int i = 0; i < 3; i++)
 				{
 					((GetBaseClass)val4).SetCommandPrompt(array2[i]);
@@ -109,7 +113,7 @@ public sealed class TerrainOrigin : TerraCommand
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine((job.OriginChoice == null) ? "Origin: default (area south-west corner rounded to 100 m)." : "Origin choice stored.");
+			RhinoApp.WriteLine((job.OriginChoice == null) ? Loc.T("cmd.terrainorigin.03") : Loc.T("cmd.terrainorigin.04"));
 			return (Result)0;
 		}
 		return (Result)1;
@@ -124,8 +128,8 @@ public sealed class TerrainOrigin : TerraCommand
 			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006b: Invalid comparison between Unknown and I4
 			GetOption val5 = new GetOption();
-			((GetBaseClass)val5).SetCommandPrompt("Round to (metres)");
-			((GetBaseClass)val5).AddOptionList("Metres", (IEnumerable<string>)new string[4] { "1", "10", "100", "1000" }, 2);
+			((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terrainorigin.05"));
+			((GetBaseClass)val5).AddOptionList(Ui.Opt("Metres"), Ui.OptList((IEnumerable<string>)new string[4] { "1", "10", "100", "1000" }), 2);
 			((GetBaseClass)val5).AcceptNothing(true);
 			GetResult val6 = val5.Get();
 			if ((int)val6 == 1)

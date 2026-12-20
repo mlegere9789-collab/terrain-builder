@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -36,7 +37,7 @@ public sealed class TerrainVerify : TerraCommand
 			GeometryFilter = (ObjectType)48,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select terrain objects to verify");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainverify.01"));
 		val.EnablePreSelect(true, true);
 		val.GetMultiple(1, 0);
 		if ((int)((GetBaseClass)val).CommandResult() != 0)
@@ -50,14 +51,14 @@ public sealed class TerrainVerify : TerraCommand
 		}).ToList();
 		if (list.Count == 0)
 		{
-			RhinoApp.WriteLine("None of the selected objects is a terrain built by this plug-in (they carry no Terra.Kind = terrain stamp).");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainverify.02"));
 			return (Result)3;
 		}
 		string jobId;
 		Job job = Ui.JobOf(doc, list[0].Object(), out jobId);
 		if (job == null || jobId == null)
 		{
-			RhinoApp.WriteLine("The stored job of the selected terrain is missing from this document.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainverify.03"));
 			return (Result)3;
 		}
 		ModelTransform modelTransform = Ui.TransformOf(doc, jobId, list[0].Object());
@@ -91,11 +92,11 @@ public sealed class TerrainVerify : TerraCommand
 					item3.Dispose();
 				}
 				RhinoApp.WriteLine(ex.Msg.ToString());
-				RhinoApp.WriteLine("No embedded source snapshot in this document. Enable Extras.Snapshot.Enabled when building to be able to verify without the tiles.");
+				RhinoApp.WriteLine(Loc.T("cmd.terrainverify.04"));
 				return (Result)3;
 			}
 			elevationSource = SourceSnapshot.Decode(SourceSnapshot.FromUserText(dictionary));
-			RhinoApp.WriteLine("The source tiles were not found: verifying against the exact heights embedded in this document (F-10).");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainverify.05"));
 		}
 		int num = 0;
 		try
@@ -107,13 +108,13 @@ public sealed class TerrainVerify : TerraCommand
 				string text2 = val2.Attributes.Name ?? "terrain";
 				if (val2.Attributes.GetUserString("Terra.JobId") != jobId)
 				{
-					RhinoApp.WriteLine(text2 + ": belongs to another build of this document; verify it separately.");
+					RhinoApp.WriteLine(text2 + Loc.T("cmd.terrainverify.06"));
 					continue;
 				}
 				Mesh val3 = Ui.MeshOf(item4);
 				if (val3 == null)
 				{
-					RhinoApp.WriteLine(text2 + ": no mesh to verify.");
+					RhinoApp.WriteLine(text2 + Loc.T("cmd.terrainverify.07"));
 					continue;
 				}
 				(double[] v, int[] t) tuple2 = Meshes.ToArrays(val3);
@@ -126,7 +127,7 @@ public sealed class TerrainVerify : TerraCommand
 				{
 					string text4 = text3;
 					int num3 = num2 + 1;
-					if (int.TryParse(text4.Substring(num3, text4.Length - num3), out var result))
+					if (int.TryParse(text4.Substring(num3, text4.Length - num3), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result))
 					{
 						num4 = result - 1;
 						goto IL_0335;
@@ -146,7 +147,7 @@ public sealed class TerrainVerify : TerraCommand
 				}
 				bool exaggerationStamped = modelTransform.Exaggeration == 1.0 || (val2.Attributes.GetUserString("Terra.Exaggeration") == modelTransform.Exaggeration.ToString("R", CultureInfo.InvariantCulture) && (val2.Attributes.Name ?? "").Contains("EXAG") && doc.Layers[val2.Attributes.LayerIndex].FullPath.Contains("EXAG"));
 				int result3;
-				int? num7 = ((int.TryParse(val2.Attributes.GetUserString("Terra.TopTriangles"), out result3) && result3 > 0) ? new int?(result3) : null);
+				int? num7 = ((int.TryParse(val2.Attributes.GetUserString("Terra.TopTriangles"), NumberStyles.Integer, CultureInfo.InvariantCulture, out result3) && result3 > 0) ? new int?(result3) : null);
 				long num8 = 0L;
 				try
 				{
@@ -186,14 +187,14 @@ public sealed class TerrainVerify : TerraCommand
 					TerrainTriangleCount = ((val2.Geometry is Mesh) ? num7 : null)
 				};
 				VerificationReport verificationReport = Verifier.Verify(elevationSource, aoi, item, item2, modelTransform, ctx, job.Solid.Enabled);
-				RhinoApp.WriteLine($"{text2}: {verificationReport.StatusBadge}  max |dz| {verificationReport.Nodes.MaxAbs:G6} m");
+				RhinoApp.WriteLine(Loc.F("cmd.terrainverify.08", text2, verificationReport.StatusBadge, verificationReport.Nodes.MaxAbs));
 				foreach (Guarantee guarantee in verificationReport.Guarantees)
 				{
 					RhinoApp.WriteLine($"  {guarantee.Id} {guarantee.Status} {guarantee.Detail}");
 				}
 				string text6 = Path.Combine(BuildRunner.OutputFolder(doc), $"terrain-verify-{jobId}-{text2.Replace(' ', '_')}.html");
 				File.WriteAllText(text6, ReportWriter.ToHtml(verificationReport, job.Verify.Attribution));
-				RhinoApp.WriteLine("Report: " + text6);
+				RhinoApp.WriteLine(Loc.T("cmd.buildrunner.17") + text6);
 				if (job.Verify.OpenReport && !Ui.Scripted)
 				{
 					Ui.Open(text6);
@@ -214,9 +215,9 @@ public sealed class TerrainVerify : TerraCommand
 		List<string> list4 = RhinoBuilders.StampProblems(doc, jobId);
 		foreach (string item6 in list4.Take(20))
 		{
-			RhinoApp.WriteLine("F-02 user text incomplete: " + item6);
+			RhinoApp.WriteLine(Loc.T("cmd.terrainverify.09") + item6);
 		}
-		RhinoApp.WriteLine((list4.Count == 0) ? "F-02 user text: every object of this job carries all eight keys." : $"F-02 user text: {list4.Count} object(s) lack keys.");
+		RhinoApp.WriteLine((list4.Count == 0) ? Loc.T("cmd.terrainverify.10") : Loc.F("cmd.terrainverify.11", list4.Count));
 		if (list4.Count > 0)
 		{
 			num++;

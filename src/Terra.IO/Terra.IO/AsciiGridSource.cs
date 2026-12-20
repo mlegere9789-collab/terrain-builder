@@ -153,7 +153,7 @@ public sealed class AsciiGridSource : IElevationSource
 			{
 				if ((long)num5 * (long)num6 > 400000000)
 				{
-					throw new TerraException(Messages.E110($"an ASCII grid with wrapped rows and {(long)num5 * (long)num6:N0} nodes", path));
+					throw new TerraException(Messages.E110(System.FormattableString.Invariant($"an ASCII grid with wrapped rows and {(long)num5 * (long)num6:N0} nodes"), path));
 				}
 				float[] array3 = new float[(long)num5 * (long)num6];
 				long num15 = 0L;

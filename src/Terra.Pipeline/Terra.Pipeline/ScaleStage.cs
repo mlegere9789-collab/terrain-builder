@@ -22,6 +22,6 @@ public sealed record ScaleStage(string Name, IReadOnlyList<ScalePoint> Points)
 
 	public override string ToString()
 	{
-		return $"{Name,-22} {string.Join("  ", Points.Select((ScalePoint p) => $"{(double)p.Nodes / 1000000.0:F2}M:{p.Seconds:F2}s"))}  exponent {(TooFast ? ("n/a (under " + 0.05 + " s)") : Exponent.ToString("F2"))}  {(Passes ? "ok (not worse than n log n)" : "SUPER-LINEAR")}";
+		return $"{Name,-22} {string.Join("  ", Points.Select((ScalePoint p) => $"{(double)p.Nodes / 1000000.0:F2}M:{p.Seconds:F2}s"))}  exponent {(TooFast ? ("n/a (under " + 0.05 + " s)") : Exponent.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))}  {(Passes ? "ok (not worse than n log n)" : "SUPER-LINEAR")}";
 	}
 }

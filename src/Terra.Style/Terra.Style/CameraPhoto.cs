@@ -69,7 +69,7 @@ public sealed class CameraPhoto
 		int num2 = rasterSource.Height;
 		if ((long)num * (long)num2 > 100000000)
 		{
-			throw new TerraException(Messages.E110($"camera photo of {(long)num * (long)num2:N0} pixels", "reduce it below 100 million pixels"));
+			throw new TerraException(Messages.E110(System.FormattableString.Invariant($"camera photo of {(long)num * (long)num2:N0} pixels"), "reduce it below 100 million pixels"));
 		}
 		byte[] array = Raster.ReadAll(rasterSource);
 		List<string> list = new List<string>();

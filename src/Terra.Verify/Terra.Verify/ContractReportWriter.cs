@@ -73,7 +73,7 @@ public static class ContractReportWriter
 			list.Add(new Metric("valid nodes not covered by the model", N(nodes.UncoveredUnexpected)));
 			for (int i = 0; i < Verifier.HistogramEdges.Length && i < nodes.Histogram.Length; i++)
 			{
-				list.Add(new Metric((i == 0) ? "nodes with dz = 0" : ((i == Verifier.HistogramEdges.Length - 1) ? $"nodes with dz > {Verifier.HistogramEdges[i - 1]:G}" : $"nodes with dz in ({Verifier.HistogramEdges[i - 1]:G}, {Verifier.HistogramEdges[i]:G}]"), N(nodes.Histogram[i]), "m"));
+				list.Add(new Metric((i == 0) ? "nodes with dz = 0" : ((i == Verifier.HistogramEdges.Length - 1) ? System.FormattableString.Invariant($"nodes with dz > {Verifier.HistogramEdges[i - 1]:G}") : System.FormattableString.Invariant($"nodes with dz in ({Verifier.HistogramEdges[i - 1]:G}, {Verifier.HistogramEdges[i]:G}]")), N(nodes.Histogram[i]), "m"));
 			}
 			break;
 		}

@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -51,11 +52,12 @@ public sealed class TerrainExport : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine("No terrain job found.");
+			RhinoApp.WriteLine(Loc.T("cmd.terraincontours.01"));
 			return (Result)3;
 		}
 		GetString val = new GetString();
-		((GetBaseClass)val).SetCommandPrompt("Format (" + string.Join(", ", ExportFormats.AllPure.Concat(new string[8] { "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "3dm", "dxf-rhino" })) + ")");
+		val.AcceptNothing(true);
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainexport.01") + string.Join(", ", ExportFormats.AllPure.Concat(new string[8] { "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "3dm", "dxf-rhino" })) + ")");
 		((GetBaseClass)val).SetDefaultString("obj");
 		if ((int)val.Get() != 13)
 		{
@@ -64,8 +66,8 @@ public sealed class TerrainExport : TerraCommand
 		string text = ((GetBaseClass)val).StringResult().Trim().ToLowerInvariant();
 		bool flag = false;
 		GetOption val2 = new GetOption();
-		((GetBaseClass)val2).SetCommandPrompt("Units written into the file");
-		((GetBaseClass)val2).AddOptionList("Units", (IEnumerable<string>)new string[5] { "m", "mm", "cm", "in", "ft" }, 0);
+		((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainexport.02"));
+		((GetBaseClass)val2).AddOptionList(Ui.Opt("Units"), Ui.OptList((IEnumerable<string>)new string[5] { "m", "mm", "cm", "in", "ft" }), 0);
 		((GetBaseClass)val2).AcceptNothing(true);
 		GetResult val3 = val2.Get();
 		if ((int)val3 == 1)
@@ -80,8 +82,8 @@ public sealed class TerrainExport : TerraCommand
 		else if (text == "dxf" && !Ui.Scripted)
 		{
 			GetOption val4 = new GetOption();
-			((GetBaseClass)val4).SetCommandPrompt("DXF writer");
-			((GetBaseClass)val4).AddOptionList("Writer", (IEnumerable<string>)new string[2] { "Rhino", "PlugIn" }, 0);
+			((GetBaseClass)val4).SetCommandPrompt(Loc.T("cmd.terrainexport.03"));
+			((GetBaseClass)val4).AddOptionList(Ui.Opt("Writer"), Ui.OptList((IEnumerable<string>)new string[2] { "Rhino", "PlugIn" }), 0);
 			((GetBaseClass)val4).AcceptNothing(true);
 			GetResult val5 = val4.Get();
 			if ((int)val5 == 1)
@@ -135,7 +137,7 @@ public sealed class TerrainExport : TerraCommand
 		{
 			return RhinoWrite(doc, job, jobId, text5, text);
 		}
-		RhinoApp.WriteLine("Note: this format is written from the stored job (a fresh verified build), not from the objects in the document; manual edits of the Rhino objects are not included.");
+		RhinoApp.WriteLine(Loc.T("cmd.terrainexport.04"));
 		Job job2 = Job.FromJson(job.ToJson());
 		job2.AcknowledgeAllWarnings = true;
 		job2.Origin = BuildRunner.TransformFor(doc, job2);
@@ -148,7 +150,7 @@ public sealed class TerrainExport : TerraCommand
 			{
 				ExportResult exportResult = ExportService.Export(pipelineResult, part, (pipelineResult.Parts.Count == 1) ? text5 : (Path.ChangeExtension(text5, null) + "_" + part.Name + Path.GetExtension(text5)), text, units);
 				list.Add(exportResult);
-				RhinoApp.WriteLine($"{exportResult.Path}: re-imported and re-verified: max difference {exportResult.ReimportMaxDiff:G6} m (tolerance {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}");
+				RhinoApp.WriteLine(Loc.F("cmd.terrainexport.05", exportResult.Path, exportResult.ReimportMaxDiff, exportResult.Tolerance, (exportResult.Passed ? "PASS" : "FAIL")));
 				if (exportResult.Message != null)
 				{
 					RhinoApp.WriteLine(exportResult.Message.ToString());
@@ -166,7 +168,7 @@ public sealed class TerrainExport : TerraCommand
 		}
 		if (list.Count == 0 || num > 0)
 		{
-			RhinoApp.WriteLine($"{num} of {pipelineResult.Parts.Count} part(s) could not be exported.");
+			RhinoApp.WriteLine(Loc.F("cmd.terrainexport.06", num, pipelineResult.Parts.Count));
 			return (Result)3;
 		}
 		return (Result)((!list.All((ExportResult r) => r.Passed)) ? 3 : 0);
@@ -201,7 +203,7 @@ public sealed class TerrainExport : TerraCommand
 		{
 			return null;
 		}
-		RhinoApp.WriteLine("The source tiles were not found: re-sampling against the exact heights embedded in this document (F-10).");
+		RhinoApp.WriteLine(Loc.T("cmd.terrainexport.07"));
 		return SourceSnapshot.Decode(SourceSnapshot.FromUserText(dictionary));
 	}
 
@@ -258,7 +260,7 @@ public sealed class TerrainExport : TerraCommand
 			select o).ToList();
 		if (list.Count == 0)
 		{
-			RhinoApp.WriteLine("No terrain objects of this job in the document.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainexport.08"));
 			return (Result)3;
 		}
 		bool flag = doc.Strings.GetValue("Terra.Locked." + jobId2) == "1";
@@ -338,10 +340,10 @@ public sealed class TerrainExport : TerraCommand
 		}
 		if (!flag3 || !File.Exists(path2) || File.GetLastWriteTimeUtc(path2) <= dateTime)
 		{
-			RhinoApp.WriteLine("Rhino did not write the file. Use _Export and choose the format by hand.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainexport.09"));
 			return (Result)3;
 		}
-		RhinoApp.WriteLine("Rhino's own exporter wrote the file in the document units (the unit choice above applies to the other formats).");
+		RhinoApp.WriteLine(Loc.T("cmd.terrainexport.10"));
 		bool flag4 = ExportService.ShouldReverify(job2.Verify, fmt2);
 		string text4 = "NOT RE-VERIFIED (this format is not in Verify.ReverifyExports)";
 		bool flag5 = true;
@@ -354,7 +356,7 @@ public sealed class TerrainExport : TerraCommand
 				val2.ModelUnitSystem = doc.ModelUnitSystem;
 				if (!val2.Import(path2))
 				{
-					RhinoApp.WriteLine("The exported file could not be imported again: NOT VERIFIED.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainexport.11"));
 					return (Result)3;
 				}
 				List<GeometryBase> list2 = (from o in (IEnumerable<RhinoObject>)val2.Objects
@@ -375,7 +377,7 @@ public sealed class TerrainExport : TerraCommand
 					}
 					if (elevationSource == null || list3.Count == 0)
 					{
-						RhinoApp.WriteLine("The source tiles and the embedded snapshot are both missing: the re-imported file cannot be re-sampled against the source. NOT VERIFIED.");
+						RhinoApp.WriteLine(Loc.T("cmd.terrainexport.12"));
 						return (Result)3;
 					}
 					List<RhinoExportObject> source2 = list.Select(delegate(RhinoObject o)
@@ -387,7 +389,7 @@ public sealed class TerrainExport : TerraCommand
 							num4 = Math.Max(num4, job2.Tin.Zones.Max((DetailZone z) => z.MaxError));
 						}
 						int result2;
-						int topTriangles = ((int.TryParse(o.Attributes.GetUserString("Terra.TopTriangles"), out result2) && result2 > 0) ? result2 : 0);
+						int topTriangles = ((int.TryParse(o.Attributes.GetUserString("Terra.TopTriangles"), NumberStyles.Integer, CultureInfo.InvariantCulture, out result2) && result2 > 0) ? result2 : 0);
 						return new RhinoExportObject(o.Attributes.GetUserString("Terra.Part") ?? o.Attributes.Name ?? "", o.Geometry, topTriangles, (job2.Surface.Mode == SurfaceMode.AdaptiveTin || job2.Surface.Mode == SurfaceMode.PointCloudTin) ? num4 : 0.0);
 					}).ToList();
 					List<RhinoExportObject> origCopies = source2.Select((RhinoExportObject o) => o with
@@ -452,11 +454,11 @@ public sealed class TerrainExport : TerraCommand
 		{
 			List<RhinoExportPart> parts = list.Select((RhinoObject o) => new RhinoExportPart(o.Attributes.GetUserString("Terra.Part") ?? "", o.Attributes.GetUserString("Terra.GeometryHash") ?? "", (o.Attributes.GetUserString("Terra.Verification") ?? "UNVERIFIED").Split(' ')[0])).ToList();
 			RhinoExportReportFiles rhinoExportReportFiles = RhinoExportReport.Write(path2, job2.ToJson(), Ui.TransformOf(doc, jobId2), parts, fmt2, "Rhino " + RhinoApp.ExeVersion + " exporter", flag4, text4, text5.Trim());
-			RhinoApp.WriteLine("Report and provenance written next to the file: " + Path.GetFileName(rhinoExportReportFiles.ReportPath) + ", " + Path.GetFileName(rhinoExportReportFiles.ProvenancePath));
+			RhinoApp.WriteLine(Loc.T("cmd.terrainexport.13") + Path.GetFileName(rhinoExportReportFiles.ReportPath) + ", " + Path.GetFileName(rhinoExportReportFiles.ProvenancePath));
 		}
 		catch (Exception ex2) when (((ex2 is IOException || ex2 is UnauthorizedAccessException) ? 1 : 0) != 0)
 		{
-			RhinoApp.WriteLine("The report and provenance files could not be written: " + ex2.Message);
+			RhinoApp.WriteLine(Loc.T("cmd.terrainexport.14") + ex2.Message);
 		}
 		if (flag5)
 		{

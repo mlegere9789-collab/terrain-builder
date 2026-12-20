@@ -65,7 +65,7 @@ public static class LocalRedetail
 		}
 		if (fineE >= num && existing.Tin != null)
 		{
-			return new RedetailResult(existing, 0, 0, 0, 0, new GridWindow(0, 0, 0, 0), 0.0, Changed: false, $"the requested e ({fineE:G6} m) is not finer than the model's e ({num:G6} m); nothing to do");
+			return new RedetailResult(existing, 0, 0, 0, 0, new GridWindow(0, 0, 0, 0), 0.0, Changed: false, System.FormattableString.Invariant($"the requested e ({fineE:G6} m) is not finer than the model's e ({num:G6} m); nothing to do"));
 		}
 		double[] v = existing.Vertices;
 		int[] triangles = existing.Triangles;
@@ -297,7 +297,7 @@ public static class LocalRedetail
 		{
 			buildLog.Add("prev", line);
 		}
-		buildLog.Add("redetail", $"region snapped to {list.Count} triangles ({num13} seam edges kept); e {num:G6} -> {fineE:G6} m inside; +{num28} vertices, {list.Count} -> {o.Triangles.Length / 3} triangles; patch residual {item3:G6} m");
+		buildLog.Add("redetail", System.FormattableString.Invariant($"region snapped to {list.Count} triangles ({num13} seam edges kept); e {num:G6} -> {fineE:G6} m inside; +{num28} vertices, {list.Count} -> {o.Triangles.Length / 3} triangles; patch residual {item3:G6} m"));
 		TinBuildInfo tin = existing.Tin;
 		TinBuildInfo tin2 = new TinBuildInfo(tin?.Mode ?? TinErrorMode.Absolute, tin?.RequestedValue ?? num, num, tin?.Relief ?? 0.0, tin?.TargetFaces ?? 0, list2.Count / 3, tin?.SolveRuns ?? 1, tolerance, list3, tin?.BreakLines ?? Array.Empty<BreakLineResult>(), tin?.Messages ?? Array.Empty<Msg>(), tin?.Paths ?? Array.Empty<BreakPath>());
 		return new RedetailResult(new SurfaceResult(array5, list2.ToArray(), new NodeMap(win, array4), buildLog, win, existing.FilledMask, existing.Sensitivity, Math.Max(existing.AchievedMaxError, item3), "ADAPTIVE", tin2), list.Count, o.Triangles.Length / 3, num28, num13, sw, item3, Changed: true, "patched");

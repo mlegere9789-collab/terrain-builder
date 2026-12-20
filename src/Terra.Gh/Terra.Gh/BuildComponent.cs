@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Grasshopper.Kernel;
 using Rhino;
 using Terra.Core;
+using Terra.RhinoBuild;
 
 namespace Terra.Gh;
 
@@ -78,7 +79,7 @@ public sealed class BuildComponent : TerraBackgroundComponent<BuildOutputs>
 		UnitSystem val = (UnitSystem)((activeDoc == null) ? 4 : ((int)activeDoc.ModelUnitSystem));
 		job.Origin = job.Origin with
 		{
-			Scale = RhinoMath.UnitScale((UnitSystem)4, val) / ((job.PrintScale >= 1.0 && Compat.IsFinite(job.PrintScale)) ? job.PrintScale : 1.0)
+			Scale = RhinoUnits.Scale((UnitSystem)4, val) / ((job.PrintScale >= 1.0 && Compat.IsFinite(job.PrintScale)) ? job.PrintScale : 1.0)
 		};
 		Job work = TerraComponent.Copy(job);
 		if (!TryGetResult(job.ToJson(), (WorkContext ctx) => BuildOutputs.Compute(work, ctx), delegate(BuildOutputs o)

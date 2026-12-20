@@ -209,12 +209,12 @@ public static class PhotoCrs
 			return null;
 		}
 		s = s.Trim();
-		Match match = Regex.Match(s, "^(?:urn:ogc:def:crs:)?(?:EPSG)?[:/]*(?:\\d+(?:\\.\\d+)*:)?:?(\\d{4,6})$", RegexOptions.IgnoreCase);
+		Match match = Regex.Match(s, "^(?:urn:ogc:def:crs:)?(?:EPSG)?[:/]*(?:\\d+(?:\\.\\d+)*:)?:?(\\d{4,6})$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			return "EPSG:" + match.Groups[1].Value;
 		}
-		match = Regex.Match(s, "EPSG[:/]+(?:\\d+(?:\\.\\d+)*[:/]+)?(\\d{4,6})", RegexOptions.IgnoreCase);
+		match = Regex.Match(s, "EPSG[:/]+(?:\\d+(?:\\.\\d+)*[:/]+)?(\\d{4,6})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match.Success)
 		{
 			return "EPSG:" + match.Groups[1].Value;
@@ -259,7 +259,7 @@ public static class PhotoCrs
 
 	private static IPhotoCrs? Build(string id)
 	{
-		int num = int.Parse(id.Substring(5, id.Length - 5));
+		int num = int.Parse(id.Substring(5, id.Length - 5), System.Globalization.CultureInfo.InvariantCulture);
 		bool flag;
 		switch (num)
 		{

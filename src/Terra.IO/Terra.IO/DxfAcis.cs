@@ -659,7 +659,7 @@ public static class DxfAcis
 				}
 				if (num3 == 9 && text4 == "$INSUNITS" && i + 1 < list2.Count)
 				{
-					int.TryParse(list2[i + 1].Item2, out result);
+					int.TryParse(list2[i + 1].Item2, NumberStyles.Integer, CultureInfo.InvariantCulture, out result);
 				}
 				if (num3 == 9 && text4 == "$HANDSEED" && i + 1 < list2.Count)
 				{

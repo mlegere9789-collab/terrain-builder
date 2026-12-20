@@ -172,7 +172,7 @@ public static class PlaceParser
 		{
 			return null;
 		}
-		string crsText = Regex.Replace(m.Groups["crs"].Value, @"\s+", "");
+		string crsText = Regex.Replace(m.Groups["crs"].Value, @"\s+", "", RegexOptions.CultureInvariant);
 		if (crsText.Equals("CRS84", StringComparison.OrdinalIgnoreCase))
 		{
 			crsText = "OGC:CRS84";
@@ -251,7 +251,7 @@ public static class PlaceParser
 			return null;
 		}
 		(double lat, double lon, double acc) = Mgrs.Parse(s);
-		return Exact(lat, lon, PlaceKind.Mgrs, Regex.Replace(s.ToUpperInvariant(), @"\s+", " ").Trim(), acc);
+		return Exact(lat, lon, PlaceKind.Mgrs, Regex.Replace(s.ToUpperInvariant(), @"\s+", " ", RegexOptions.CultureInvariant).Trim(), acc);
 	}
 
 	// ------------------------------------------------------------------ UTM
@@ -630,7 +630,7 @@ public static class PlaceParser
 	{
 		fix = null;
 		error = null;
-		string text = Regex.Replace(cleaned, @"\s*\(([^)]*)\)\s*$", ", $1").Trim();
+		string text = Regex.Replace(cleaned, @"\s*\(([^)]*)\)\s*$", ", $1", RegexOptions.CultureInvariant).Trim();
 		List<string> parts = text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).Where(p => p.Length > 0).ToList();
 		if (parts.Count == 0)
 		{

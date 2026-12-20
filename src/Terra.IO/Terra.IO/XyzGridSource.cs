@@ -440,7 +440,7 @@ public sealed class XyzGridSource : IElevationSource
 					double num10 = Math.Max(stepX, stepY) / num9;
 					if (Math.Abs(num10 - Math.Round(num10)) > opt2.Tolerance * num10)
 					{
-						throw new TerraException(Messages.E110($"a lattice with different steps in x ({stepX:G6}) and y ({stepY:G6}); the pipeline needs square cells; scattered points are not a lattice, use the point-cloud TIN", path2));
+						throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a lattice with different steps in x ({stepX:G6}) and y ({stepY:G6}); the pipeline needs square cells; scattered points are not a lattice, use the point-cloud TIN"), path2));
 					}
 					step = num9;
 				}
@@ -459,11 +459,11 @@ public sealed class XyzGridSource : IElevationSource
 			}
 			if ((double)i / (double)(cols * num11) < opt2.MinFill)
 			{
-				throw NotLattice(Messages.E101($"{path2}: {i:N0} points fill only {100.0 * (double)i / (double)(cols * num11):F1}% of the {cols} x {num11} lattice with step {step:G6}: scattered points, not a lattice (use the point-cloud TIN)"));
+				throw NotLattice(Messages.E101(System.FormattableString.Invariant($"{path2}: {i:N0} points fill only {100.0 * (double)i / (double)(cols * num11):F1}% of the {cols} x {num11} lattice with step {step:G6}: scattered points, not a lattice (use the point-cloud TIN)")));
 			}
 			if (cols * num11 > 400000000)
 			{
-				throw new TerraException(Messages.E110($"an XYZ lattice of {cols * num11:N0} nodes", path2));
+				throw new TerraException(Messages.E110(System.FormattableString.Invariant($"an XYZ lattice of {cols * num11:N0} nodes"), path2));
 			}
 			float[] z2 = new float[cols * num11];
 			Compat.Fill(z2, opt2.NoData);
@@ -517,7 +517,7 @@ public sealed class XyzGridSource : IElevationSource
 				long num18 = (long)Math.Round(num16);
 				if (Math.Abs(num15 - (double)num17) * step > tol || Math.Abs(num16 - (double)num18) * step > tol)
 				{
-					throw NotLattice(Messages.E101($"{path2}: line {ln} (x={num13:G10}, y={num14:G10}) is {Math.Max(Math.Abs(num15 - (double)num17), Math.Abs(num16 - (double)num18)) * step:G3} from the nearest node of the lattice with step {step:G6}: not a regular lattice"));
+					throw NotLattice(Messages.E101(System.FormattableString.Invariant($"{path2}: line {ln} (x={num13:G10}, y={num14:G10}) is {Math.Max(Math.Abs(num15 - (double)num17), Math.Abs(num16 - (double)num18)) * step:G3} from the nearest node of the lattice with step {step:G6}: not a regular lattice")));
 				}
 				long num19 = num18 * cols + num17;
 				float num20 = (float)zz;
@@ -525,7 +525,7 @@ public sealed class XyzGridSource : IElevationSource
 				{
 					if (z2[num19] != num20 && (!float.IsNaN(z2[num19]) || !float.IsNaN(num20)))
 					{
-						throw new TerraException(Messages.E101($"{path2}: line {ln} repeats node ({num13:G10}, {num14:G10}) with a different height ({z2[num19]} and {num20})"));
+						throw new TerraException(Messages.E101(System.FormattableString.Invariant($"{path2}: line {ln} repeats node ({num13:G10}, {num14:G10}) with a different height ({z2[num19]} and {num20})")));
 					}
 					dup++;
 				}

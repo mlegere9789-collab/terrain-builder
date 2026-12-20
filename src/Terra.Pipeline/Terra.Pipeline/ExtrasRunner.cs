@@ -55,7 +55,7 @@ public static class ExtrasRunner
 		}
 		LabelSet labelSet = BaseLabels.Build(baseLabelOptions, aoi, (x0: num, y0: num2, x1: num3, y1: num4), solid.BaseElevation, -res.Transform.RotationDeg);
 		res.Extras.Labels[partName] = labelSet.Transform(res.Transform);
-		res.Log.Add("labels", $"{partName}: {string.Join(" | ", labelSet.Lines)}; text height {labelSet.TextHeight:G4} m, stroke {labelSet.StrokeWidth:G3} m");
+		res.Log.Add("labels", System.FormattableString.Invariant($"{partName}: {string.Join(" | ", labelSet.Lines)}; text height {labelSet.TextHeight:G4} m, stroke {labelSet.StrokeWidth:G3} m"));
 		if (!baseLabelOptions.Engrave)
 		{
 			return solid;
@@ -84,7 +84,7 @@ public static class ExtrasRunner
 			{
 				StackResult stackResult = StackBuilder.Build(item.Surface, job.Solid, item.Solid.BaseElevation);
 				res.Extras.Stacks[item.Name] = ToModel(stackResult, res.Transform);
-				res.Log.Add("stack", $"{item.Name}: {stackResult.Layers.Count} sheets of {stackResult.Sheet:G4} m above base {stackResult.BaseZ:G6}");
+				res.Log.Add("stack", System.FormattableString.Invariant($"{item.Name}: {stackResult.Layers.Count} sheets of {stackResult.Sheet:G4} m above base {stackResult.BaseZ:G6}"));
 			}
 		}
 		if (extras.ControlSurface.Enabled)
@@ -95,7 +95,7 @@ public static class ExtrasRunner
 				res.Extras.ControlSurfaces[part.Name] = controlSurface.Transformed(res.Transform);
 				if (!controlSurface.MeetsTolerance)
 				{
-					res.Messages.Add(new Msg("W782", Severity.Warn, $"The control-point surface of {part.Name} deviates up to {controlSurface.MaxDeviation:G4} m from the nodes (tolerance {controlSurface.Tolerance:G4} m).", controlSurface.Description, "Raise the tolerance or use the exact surface."));
+					res.Messages.Add(new Msg("W782", Severity.Warn, System.FormattableString.Invariant($"The control-point surface of {part.Name} deviates up to {controlSurface.MaxDeviation:G4} m from the nodes (tolerance {controlSurface.Tolerance:G4} m)."), controlSurface.Description, "Raise the tolerance or use the exact surface."));
 				}
 			}
 		}
@@ -150,7 +150,7 @@ public static class ExtrasRunner
 			res.Extras.CutFillTotal = CutFillResult.Sum(list2, designSurface.Label);
 			if (res.Extras.CutFillTotal.UncoveredArea > 0.0)
 			{
-				res.Messages.Add(SolidMessages.E786("part of the terrain has no design surface").With(Severity.Warn, $"{res.Extras.CutFillTotal.UncoveredArea:F2} m2 of the terrain are outside the design surface and are not counted"));
+				res.Messages.Add(SolidMessages.E786("part of the terrain has no design surface").With(Severity.Warn, System.FormattableString.Invariant($"{res.Extras.CutFillTotal.UncoveredArea:F2} m2 of the terrain are outside the design surface and are not counted")));
 			}
 		}
 		if (extras.Context.Enabled)
@@ -175,7 +175,7 @@ public static class ExtrasRunner
 			}
 		}
 		res.Extras.Snapshot = new SnapshotResult(data, SourceSnapshot.Describe(data), SourceSnapshot.ToUserText(data));
-		res.Log.Add("snapshot", $"{res.Extras.Snapshot.Info.Cols} x {res.Extras.Snapshot.Info.Rows} nodes, {res.Extras.Snapshot.Info.RawBytes:N0} bytes raw, {res.Extras.Snapshot.Info.CompressedBytes:N0} bytes packed ({res.Extras.Snapshot.Info.Ratio:P1}), sha256 {res.Extras.Snapshot.Info.Sha256.Substring(0, 12)}");
+		res.Log.Add("snapshot", System.FormattableString.Invariant($"{res.Extras.Snapshot.Info.Cols} x {res.Extras.Snapshot.Info.Rows} nodes, {res.Extras.Snapshot.Info.RawBytes:N0} bytes raw, {res.Extras.Snapshot.Info.CompressedBytes:N0} bytes packed ({res.Extras.Snapshot.Info.Ratio:P1}), sha256 {res.Extras.Snapshot.Info.Sha256.Substring(0, 12)}"));
 	}
 
 	private static StackResult ToModel(StackResult st, ModelTransform xf)
@@ -349,7 +349,7 @@ public static class ExtrasRunner
 				}
 				res.Extras.Context.Add(new ContextModelPart($"Context_{++num}", array, part.Triangles, "CONTEXT (MNS-derived: buildings and vegetation, not terrain)"));
 			}
-			res.Log.Add("context", $"{contextLayerResult.Parts.Count} context solid(s), {contextLayerResult.CellCount} cells ≥ {context.MinHeight} m above the terrain, volume {contextLayerResult.Volume:F1} m3; kept apart from the terrain parts");
+			res.Log.Add("context", System.FormattableString.Invariant($"{contextLayerResult.Parts.Count} context solid(s), {contextLayerResult.CellCount} cells ≥ {context.MinHeight} m above the terrain, volume {contextLayerResult.Volume:F1} m3; kept apart from the terrain parts"));
 			res.Extras.TerrainOnly = res.Extras.TerrainOnly with
 			{
 				ContextRequested = true,

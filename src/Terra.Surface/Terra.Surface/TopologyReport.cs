@@ -16,6 +16,6 @@ public sealed record TopologyReport(bool EdgeManifold, bool Oriented, bool Close
 
 	public override string ToString()
 	{
-		return $"closed={Closed} manifold={EdgeManifold} oriented={Oriented} components={Components} V={Vertices} E={Edges} F={Faces} euler={EulerCharacteristic} degenerate={DegenerateTriangles} duplicates={DuplicateVertices} pinchVertices={NonManifoldVertices} unused={UnusedVertices} volume={SignedVolume:R}";
+		return System.FormattableString.Invariant($"closed={Closed} manifold={EdgeManifold} oriented={Oriented} components={Components} V={Vertices} E={Edges} F={Faces} euler={EulerCharacteristic} degenerate={DegenerateTriangles} duplicates={DuplicateVertices} pinchVertices={NonManifoldVertices} unused={UnusedVertices} volume={SignedVolume:R}");
 	}
 }

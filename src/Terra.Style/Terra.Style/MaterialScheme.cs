@@ -275,7 +275,7 @@ public sealed class MaterialScheme
 		}
 		foreach (var (text3, text4) in Layers ?? new Dictionary<string, string>())
 		{
-			if (!Enum.TryParse<LayerRole>(text3, ignoreCase: false, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(text3, out i))
+			if (!Enum.TryParse<LayerRole>(text3, ignoreCase: false, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(text3, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out i))
 			{
 				list.Add($"'{text3}' is not a layer role ({string.Join(", ", Compat.EnumGetNames<LayerRole>())})");
 			}

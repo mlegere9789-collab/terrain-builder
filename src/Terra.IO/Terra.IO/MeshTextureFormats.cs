@@ -177,7 +177,7 @@ public static class MeshTextureFormats
 			{
 				string text = item;
 				int length = "usemtl terra_tex_".Length;
-				num = int.Parse(text.Substring(length, text.Length - length));
+				num = int.Parse(text.Substring(length, text.Length - length), CultureInfo.InvariantCulture);
 			}
 			else if (item.StartsWith("usemtl"))
 			{

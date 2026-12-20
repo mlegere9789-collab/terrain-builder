@@ -375,7 +375,7 @@ public static class ChunkedBuild
 		}
 		array3 = CanonicalMesh.Triangles(array3);
 		BuildLog buildLog = new BuildLog();
-		buildLog.Add("chunk", $"{blocks.Count} blocks of up to {ch.BlockNodes} x {ch.BlockNodes} nodes sharing their edge nodes; {num:N0} vertices, {num3:N0} triangles; canonical triangle order");
+		buildLog.Add("chunk", System.FormattableString.Invariant($"{blocks.Count} blocks of up to {ch.BlockNodes} x {ch.BlockNodes} nodes sharing their edge nodes; {num:N0} vertices, {num3:N0} triangles; canonical triangle order"));
 		int[] index = array;
 		TinBuildInfo tin2 = null;
 		if (flag)

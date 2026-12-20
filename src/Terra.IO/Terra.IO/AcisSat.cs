@@ -268,7 +268,7 @@ public static class AcisSat
 			throw new TerraException(FormatMessages.E433("ACIS", "fewer than 4 lines"));
 		}
 		string[] array = lines[0].Split(' ', StringSplitOptions.RemoveEmptyEntries);
-		if (array.Length < 4 || !int.TryParse(array[0], out var result) || result != 700)
+		if (array.Length < 4 || !int.TryParse(array[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) || result != 700)
 		{
 			throw new TerraException(FormatMessages.E433("ACIS", "unsupported SAT version '" + lines[0].Trim() + "' (expected 700)"));
 		}
@@ -505,7 +505,7 @@ public static class AcisSat
 			double num28 = Len(tuple);
 			if (Math.Abs(num28 - 1.0) > 1E-09)
 			{
-				errors.Add($"plane #{num15}: normal is not a unit vector (length {num28:R})");
+				errors.Add(System.FormattableString.Invariant($"plane #{num15}: normal is not a unit vector (length {num28:R})"));
 			}
 			foreach (var item8 in list9)
 			{

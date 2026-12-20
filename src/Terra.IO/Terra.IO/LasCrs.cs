@@ -27,7 +27,7 @@ public static class LasCrs
 					text = "EPSG:" + text6;
 					item = "WKT record";
 				}
-				else if (Regex.IsMatch(text4, "Lambert-93|RGF93", RegexOptions.IgnoreCase) && text4.Contains("Lambert"))
+				else if (Regex.IsMatch(text4, "Lambert-93|RGF93", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant) && text4.Contains("Lambert"))
 				{
 					text = "EPSG:2154";
 					item = "WKT record (name)";
@@ -40,12 +40,12 @@ public static class LasCrs
 				{
 					text2 = "EPSG:" + text7;
 				}
-				else if (Regex.IsMatch(text5, "IGN69|NGF", RegexOptions.IgnoreCase))
+				else if (Regex.IsMatch(text5, "IGN69|NGF", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
 				{
 					text2 = "EPSG:5720";
 				}
 			}
-			else if (Regex.IsMatch(text3, "IGN69|NGF-IGN69", RegexOptions.IgnoreCase))
+			else if (Regex.IsMatch(text3, "IGN69|NGF-IGN69", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
 			{
 				text2 = "EPSG:5720";
 			}
@@ -81,7 +81,7 @@ public static class LasCrs
 		// only an identifier that belongs to the segment itself counts: the AUTHORITY of a UNIT (9001 metre, 9002 foot) or of a
 		// datum inside the segment is not the code of the coordinate system
 		string result = null;
-		foreach (Match item in Regex.Matches(seg, "(?:ID|AUTHORITY)\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d+)\"?\\s*\\]"))
+		foreach (Match item in Regex.Matches(seg, "(?:ID|AUTHORITY)\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d+)\"?\\s*\\]", RegexOptions.CultureInvariant))
 		{
 			int depth = 0;
 			bool inString = false;

@@ -61,7 +61,7 @@ public sealed class TerrainTutorial : TerraCommand
 		}
 		if (how == "embedded")
 		{
-			RhinoApp.WriteLine("The tutorial data is not in the package folders; using the copy inside the plug-in: " + text);
+			RhinoApp.WriteLine(Loc.T("cmd.terraintutorial.01") + text);
 		}
 		if (!Pause("tutorial.1"))
 		{

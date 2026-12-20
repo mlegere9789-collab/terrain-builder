@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -91,32 +92,32 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		string text = null;
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Terrain build options (Enter to build)");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainbuild.01"));
 		((GetBaseClass)val).AcceptNothing(true);
 		while (true)
 		{
 			((GetBaseClass)val).ClearCommandOptions();
-			int num = ((GetBaseClass)val).AddOption("Sources", $"{job.Sources.Count}");
-			int num2 = ((GetBaseClass)val).AddOption("Area", (job.Aoi == null) ? "none" : $"{job.Aoi.XMin:F0},{job.Aoi.YMin:F0}");
-			int num3 = ((GetBaseClass)val).AddOption("Mode", job.Surface.Mode.ToString());
-			int num4 = ((GetBaseClass)val).AddOption("MaxError", job.Surface.MaxError.ToString("0.###"));
-			int num5 = ((GetBaseClass)val).AddOption("Diagonal", job.Surface.Diagonal.ToString());
-			int num6 = ((GetBaseClass)val).AddOption("Nodata", job.Surface.Nodata.ToString());
-			int num7 = ((GetBaseClass)val).AddOption("Solid", job.Solid.Enabled ? "Yes" : "No");
-			int num8 = ((GetBaseClass)val).AddOption("BaseElevation", job.Solid.BaseElevation?.ToString() ?? "auto");
-			int num9 = ((GetBaseClass)val).AddOption("Exaggeration", job.Origin.Exaggeration.ToString("0.###"));
-			int num10 = ((GetBaseClass)val).AddOption("Contours", job.Style.ContourInterval.ToString("0.###"));
-			int num11 = ((GetBaseClass)val).AddOption("Output", job.Solid.Output.ToString());
-			int num12 = ((GetBaseClass)val).AddOption("AcknowledgeWarnings", job.AcknowledgeAllWarnings ? "Yes" : "No");
-			int num13 = ((GetBaseClass)val).AddOption("JobFile", text ?? "none");
-			int num14 = ((GetBaseClass)val).AddOption("Settings");
-			int num15 = ((GetBaseClass)val).AddOption("AreaFromCurve");
-			int num16 = ((GetBaseClass)val).AddOption("Areas", job.DataOps.Areas.Count.ToString());
-			int num17 = ((GetBaseClass)val).AddOption("SavedAreas", AoiLibrary.List(job).Count().ToString());
-			int num18 = ((GetBaseClass)val).AddOption("Folder");
-			int num19 = ((GetBaseClass)val).AddOption("Photos", job.Images.Count.ToString());
-			int num20 = ((GetBaseClass)val).AddOption("PhotoMode", job.Texture.Mode.ToString());
-			int num21 = ((GetBaseClass)val).AddOption("PhotoFitsArea", job.Images.Any((JobImage i) => i.FitToArea) ? "Yes" : "No");
+			int num = ((GetBaseClass)val).AddOption(Ui.Opt("Sources"), Ui.Val($"{job.Sources.Count}"));
+			int num2 = ((GetBaseClass)val).AddOption(Ui.Opt("Area"), Ui.Val((job.Aoi == null) ? "none" : System.FormattableString.Invariant($"{job.Aoi.XMin:F0},{job.Aoi.YMin:F0}")));
+			int num3 = ((GetBaseClass)val).AddOption(Ui.Opt("Mode"), Ui.Val(job.Surface.Mode.ToString()));
+			int num4 = ((GetBaseClass)val).AddOption(Ui.Opt("MaxError"), Ui.Val(job.Surface.MaxError.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
+			int num5 = ((GetBaseClass)val).AddOption(Ui.Opt("Diagonal"), Ui.Val(job.Surface.Diagonal.ToString()));
+			int num6 = ((GetBaseClass)val).AddOption(Ui.Opt("Nodata"), Ui.Val(job.Surface.Nodata.ToString()));
+			int num7 = ((GetBaseClass)val).AddOption(Ui.Opt("Solid"), Ui.Val(job.Solid.Enabled ? "Yes" : "No"));
+			int num8 = ((GetBaseClass)val).AddOption(Ui.Opt("BaseElevation"), Ui.Val(job.Solid.BaseElevation?.ToString() ?? "auto"));
+			int num9 = ((GetBaseClass)val).AddOption(Ui.Opt("Exaggeration"), Ui.Val(job.Origin.Exaggeration.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
+			int num10 = ((GetBaseClass)val).AddOption(Ui.Opt("Contours"), Ui.Val(job.Style.ContourInterval.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
+			int num11 = ((GetBaseClass)val).AddOption(Ui.Opt("Output"), Ui.Val(job.Solid.Output.ToString()));
+			int num12 = ((GetBaseClass)val).AddOption(Ui.Opt("AcknowledgeWarnings"), Ui.Val(job.AcknowledgeAllWarnings ? "Yes" : "No"));
+			int num13 = ((GetBaseClass)val).AddOption(Ui.Opt("JobFile"), Ui.Val(text ?? "none"));
+			int num14 = ((GetBaseClass)val).AddOption(Ui.Opt("Settings"));
+			int num15 = ((GetBaseClass)val).AddOption(Ui.Opt("AreaFromCurve"));
+			int num16 = ((GetBaseClass)val).AddOption(Ui.Opt("Areas"), Ui.Val(job.DataOps.Areas.Count.ToString()));
+			int num17 = ((GetBaseClass)val).AddOption(Ui.Opt("SavedAreas"), Ui.Val(AoiLibrary.List(job).Count().ToString()));
+			int num18 = ((GetBaseClass)val).AddOption(Ui.Opt("Folder"));
+			int num19 = ((GetBaseClass)val).AddOption(Ui.Opt("Photos"), Ui.Val(job.Images.Count.ToString()));
+			int num20 = ((GetBaseClass)val).AddOption(Ui.Opt("PhotoMode"), Ui.Val(job.Texture.Mode.ToString()));
+			int num21 = ((GetBaseClass)val).AddOption(Ui.Opt("PhotoFitsArea"), Ui.Val(job.Images.Any((JobImage i) => i.FitToArea) ? "Yes" : "No"));
 			GetResult val2 = val.Get();
 			if ((int)val2 == 2)
 			{
@@ -155,7 +156,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num4)
 			{
 				GetNumber val3 = new GetNumber();
-				((GetBaseClass)val3).SetCommandPrompt("Maximum vertical error e in metres (0 = exact grid)");
+				val3.AcceptNothing(true);
+				((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terrainbuild.02"));
 				val3.SetLowerLimit(0.0, false);
 				if ((int)val3.Get() == 4)
 				{
@@ -181,7 +183,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num8)
 			{
 				GetNumber val4 = new GetNumber();
-				((GetBaseClass)val4).SetCommandPrompt("Base elevation in metres");
+				val4.AcceptNothing(true);
+				((GetBaseClass)val4).SetCommandPrompt(Loc.T("cmd.terrainbuild.03"));
 				if ((int)val4.Get() == 4)
 				{
 					job.Solid.BaseElevation = ((GetBaseClass)val4).Number();
@@ -190,7 +193,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num9)
 			{
 				GetNumber val5 = new GetNumber();
-				((GetBaseClass)val5).SetCommandPrompt("Vertical exaggeration (1 = true scale; any other value is stamped on names, layers and the report)");
+				val5.AcceptNothing(true);
+				((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terrainbuild.04"));
 				val5.SetLowerLimit(0.1, false);
 				val5.SetUpperLimit(20.0, false);
 				if ((int)val5.Get() == 4)
@@ -204,7 +208,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num10)
 			{
 				GetNumber val6 = new GetNumber();
-				((GetBaseClass)val6).SetCommandPrompt("Contour interval in metres (0 = none)");
+				val6.AcceptNothing(true);
+				((GetBaseClass)val6).SetCommandPrompt(Loc.T("cmd.terrainbuild.05"));
 				val6.SetLowerLimit(0.0, false);
 				if ((int)val6.Get() == 4)
 				{
@@ -260,8 +265,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num16)
 			{
 				GetOption val7 = new GetOption();
-				((GetBaseClass)val7).SetCommandPrompt($"Additional areas ({job.DataOps.Areas.Count})");
-				((GetBaseClass)val7).AddOptionList("Do", (IEnumerable<string>)new string[4] { "List", "Add", "Remove", "Clear" }, 0);
+				((GetBaseClass)val7).SetCommandPrompt(Loc.F("cmd.terrainbuild.06", job.DataOps.Areas.Count));
+				((GetBaseClass)val7).AddOptionList(Ui.Opt("Do"), Ui.OptList((IEnumerable<string>)new string[4] { "List", "Add", "Remove", "Clear" }), 0);
 				((GetBaseClass)val7).AcceptNothing(true);
 				if ((int)val7.Get() != 3)
 				{
@@ -276,7 +281,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 					}
 					if (job.DataOps.Areas.Count == 0)
 					{
-						RhinoApp.WriteLine("No additional areas.");
+						RhinoApp.WriteLine(Loc.T("cmd.terrainbuild.07"));
 					}
 					break;
 				case 1:
@@ -284,7 +289,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 					if (Ui.GetRect(out Aoi aoi2) && aoi2 != null)
 					{
 						GetString val8 = new GetString();
-						((GetBaseClass)val8).SetCommandPrompt("Name of the area");
+						val8.AcceptNothing(true);
+						((GetBaseClass)val8).SetCommandPrompt(Loc.T("cmd.terrainbuild.08"));
 						((GetBaseClass)val8).SetDefaultString("Area " + (job.DataOps.Areas.Count + 2));
 						if ((int)val8.GetLiteralString() == 13)
 						{
@@ -300,10 +306,11 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 				case 2:
 				{
 					GetString gr2 = new GetString();
-					((GetBaseClass)gr2).SetCommandPrompt("Name of the area to remove");
+					gr2.AcceptNothing(true);
+					((GetBaseClass)gr2).SetCommandPrompt(Loc.T("cmd.terrainbuild.09"));
 					if ((int)gr2.GetLiteralString() == 13)
 					{
-						RhinoApp.WriteLine(job.DataOps.Areas.RemoveAll((AreaSpec x) => x.Name.Equals(((GetBaseClass)gr2).StringResult().Trim(), StringComparison.OrdinalIgnoreCase)) + " area(s) removed.");
+						RhinoApp.WriteLine(job.DataOps.Areas.RemoveAll((AreaSpec x) => x.Name.Equals(((GetBaseClass)gr2).StringResult().Trim(), StringComparison.OrdinalIgnoreCase)) + Loc.T("cmd.terrainbuild.10"));
 					}
 					break;
 				}
@@ -315,8 +322,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num17)
 			{
 				GetOption val9 = new GetOption();
-				((GetBaseClass)val9).SetCommandPrompt("Saved areas");
-				((GetBaseClass)val9).AddOptionList("Do", (IEnumerable<string>)new string[4] { "List", "Save", "Recall", "Delete" }, 0);
+				((GetBaseClass)val9).SetCommandPrompt(Loc.T("cmd.terrainbuild.11"));
+				((GetBaseClass)val9).AddOptionList(Ui.Opt("Do"), Ui.OptList((IEnumerable<string>)new string[4] { "List", "Save", "Recall", "Delete" }), 0);
 				((GetBaseClass)val9).AcceptNothing(true);
 				if ((int)val9.Get() != 3)
 				{
@@ -327,12 +334,13 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 				{
 					foreach (NamedAoi item in AoiLibrary.List(job))
 					{
-						RhinoApp.WriteLine($"{item.Name}: {item.Aoi.Shape} {item.Aoi.XMin:F1},{item.Aoi.YMin:F1} to {item.Aoi.XMax:F1},{item.Aoi.YMax:F1}");
+						RhinoApp.WriteLine(System.FormattableString.Invariant($"{item.Name}: {item.Aoi.Shape} {item.Aoi.XMin:F1},{item.Aoi.YMin:F1} to {item.Aoi.XMax:F1},{item.Aoi.YMax:F1}"));
 					}
 					continue;
 				}
 				GetString val10 = new GetString();
-				((GetBaseClass)val10).SetCommandPrompt("Name");
+				val10.AcceptNothing(true);
+				((GetBaseClass)val10).SetCommandPrompt(Loc.T("cmd.terrainbuild.12"));
 				if ((int)val10.GetLiteralString() != 13)
 				{
 					continue;
@@ -365,7 +373,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 					GeometryFilter = (ObjectType)2097164,
 					SubObjectSelect = false
 				};
-				((GetBaseClass)val11).SetCommandPrompt("Select a closed planar curve or a surface");
+				((GetBaseClass)val11).SetCommandPrompt(Loc.T("cmd.terrainbuild.13"));
 				if ((int)val11.Get() == 12)
 				{
 					if (RhinoAoi.TryFromObject(val11.Object(0).Object(), Pick.Transform(doc), doc.ModelAbsoluteTolerance, out Aoi aoi3, out string error))
@@ -391,7 +399,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 		}
 		if (job.Aoi == null || job.Sources.Count == 0)
 		{
-			RhinoApp.WriteLine("Choose sources and an area first.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainbuild.14"));
 			return (Result)3;
 		}
 		TerraPlugin.Instance.SaveDefaults(job);

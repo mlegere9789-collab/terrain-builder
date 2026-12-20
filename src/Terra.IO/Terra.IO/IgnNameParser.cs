@@ -11,9 +11,9 @@ public static class IgnNameParser
 {
 	private static readonly HashSet<string> Products = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "MNT", "MNS", "MNH" };
 
-	private static readonly Regex Srs = new Regex("^(LAMB93|LAMB\\d+[A-Z]?|UTM\\d+[A-Z]*|WGS84[A-Z0-9]*)$", RegexOptions.IgnoreCase);
+	private static readonly Regex Srs = new Regex("^(LAMB93|LAMB\\d+[A-Z]?|UTM\\d+[A-Z]*|WGS84[A-Z0-9]*)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-	private static readonly Regex Vert = new Regex("^(IGN69|IGN78C?|IGN\\d+[A-Z]*|NGF[A-Z0-9]*|[A-Z]*HG\\d*)$", RegexOptions.IgnoreCase);
+	private static readonly Regex Vert = new Regex("^(IGN69|IGN78C?|IGN\\d+[A-Z]*|NGF[A-Z0-9]*|[A-Z]*HG\\d*)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
 	public static bool TryParse(string fileNameOrPath, out IgnName? name)
 	{

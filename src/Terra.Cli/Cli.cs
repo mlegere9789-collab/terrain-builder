@@ -418,7 +418,7 @@ internal static class Cli
 			Diagonal = DiagonalRule.FixedNW,
 			FaceBudget = long.MaxValue
 		});
-		Console.Error.WriteLine($"full mosaic exact grid: {surfaceResult.VertexCount:N0} vertices, {surfaceResult.TriangleCount:N0} triangles in {stopwatch.Elapsed.TotalSeconds:F1} s, peak {Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} MB");
+		Console.Error.WriteLine(System.FormattableString.Invariant($"full mosaic exact grid: {surfaceResult.VertexCount:N0} vertices, {surfaceResult.TriangleCount:N0} triangles in {stopwatch.Elapsed.TotalSeconds:F1} s, peak {Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} MB"));
 		File.WriteAllText(contents: JsonSerializer.Serialize(new
 		{
 			tiles = tiles,
@@ -484,25 +484,25 @@ internal static class Cli
 			list.Add((3 * num + n, 0.0, num - 1 - n));
 		}
 		List<(int, int, int)> list2 = SolidBuilder.EarClip(list);
-		Console.WriteLine($"earclip {list.Count} verts -> {list2.Count} tris: {stopwatch.Elapsed.TotalSeconds:F2}s");
+		Console.WriteLine(System.FormattableString.Invariant($"earclip {list.Count} verts -> {list2.Count} tris: {stopwatch.Elapsed.TotalSeconds:F2}s"));
 		stopwatch.Restart();
 		SolidResult solidResult = SolidBuilder.Build(top, new SolidOptions
 		{
 			BaseElevation = -5.0
 		});
-		Console.WriteLine($"solid total: {stopwatch.Elapsed.TotalSeconds:F2}s");
+		Console.WriteLine(System.FormattableString.Invariant($"solid total: {stopwatch.Elapsed.TotalSeconds:F2}s"));
 		stopwatch.Restart();
 		Topology.Check(solidResult.Vertices, solidResult.Triangles);
-		Console.WriteLine($"topology: {stopwatch.Elapsed.TotalSeconds:F2}s");
+		Console.WriteLine(System.FormattableString.Invariant($"topology: {stopwatch.Elapsed.TotalSeconds:F2}s"));
 		stopwatch.Restart();
 		new TriangleIndex(solidResult.Vertices, solidResult.Triangles);
-		Console.WriteLine($"index: {stopwatch.Elapsed.TotalSeconds:F2}s");
+		Console.WriteLine(System.FormattableString.Invariant($"index: {stopwatch.Elapsed.TotalSeconds:F2}s"));
 		stopwatch.Restart();
 		Verifier.ResampleNodes(src, aoi, solidResult.Vertices, solidResult.Triangles, new ModelTransform());
-		Console.WriteLine($"resample: {stopwatch.Elapsed.TotalSeconds:F2}s");
+		Console.WriteLine(System.FormattableString.Invariant($"resample: {stopwatch.Elapsed.TotalSeconds:F2}s"));
 		stopwatch.Restart();
 		Verifier.IndependentVolume(solidResult.Vertices, solidResult.Triangles);
-		Console.WriteLine($"indvol: {stopwatch.Elapsed.TotalSeconds:F2}s");
+		Console.WriteLine(System.FormattableString.Invariant($"indvol: {stopwatch.Elapsed.TotalSeconds:F2}s"));
 		return 0;
 	}
 
@@ -517,7 +517,7 @@ internal static class Cli
 			Console.WriteLine(item.Key);
 			foreach (IngestItem item2 in item.OrderBy<IngestItem, string>((IngestItem i) => i.Path, StringComparer.Ordinal))
 			{
-				Console.WriteLine($"   {item2.Kind,-10} {Path.GetFileName(item2.Path)}  ({(double)item2.Bytes / 1000000.0:F2} MB)  {item2.Note}");
+				Console.WriteLine(System.FormattableString.Invariant($"   {item2.Kind,-10} {Path.GetFileName(item2.Path)}  ({(double)item2.Bytes / 1000000.0:F2} MB)  {item2.Note}"));
 			}
 		}
 		Console.WriteLine();
@@ -551,7 +551,7 @@ internal static class Cli
 	private static int Golden(string[] a)
 	{
 		string text = ((a.Length > 1) ? a[1] : "golden");
-		int num = int.Parse(Opt(a, "--tile-nodes", "2000"));
+		int num = int.Parse(Opt(a, "--tile-nodes", "2000"), CultureInfo.InvariantCulture);
 		Directory.CreateDirectory(text);
 		Stopwatch stopwatch = Stopwatch.StartNew();
 		int num2 = 0;
@@ -577,7 +577,7 @@ internal static class Cli
 						array[(long)j * (long)num + k] = (flag ? (-9999f) : ((float)(150.0 + 120.0 * Math.Sin((num6 - 1057000.0) * 0.0011) * Math.Cos((num7 - 6306000.0) * 0.0013) + 25.0 * Math.Sin((num6 + num7) * 0.021) - (num6 - 1057000.0) * 0.03)));
 					}
 				}
-				string text2 = Path.Combine(text, $"LHD_FXX_{i:D4}_{num3:D4}_MNT_O_0M50_LAMB93_IGN69");
+				string text2 = Path.Combine(text, System.FormattableString.Invariant($"LHD_FXX_{i:D4}_{num3:D4}_MNT_O_0M50_LAMB93_IGN69"));
 				GeoTiffWriter.Write(text2, new ArraySource(info, array), info.Full);
 				File.WriteAllText(text2 + ".json", JsonSerializer.Serialize(new
 				{
@@ -595,7 +595,7 @@ internal static class Cli
 				num2++;
 			}
 		}
-		Console.WriteLine($"{num2} synthetic tiles ({num} x {num} nodes) written to {text} in {stopwatch.Elapsed.TotalSeconds:F1} s. Synthetic: not IGN data.");
+		Console.WriteLine(System.FormattableString.Invariant($"{num2} synthetic tiles ({num} x {num} nodes) written to {text} in {stopwatch.Elapsed.TotalSeconds:F1} s. Synthetic: not IGN data."));
 		return 0;
 	}
 
@@ -700,7 +700,7 @@ internal static class Cli
 			Console.Error.WriteLine();
 			foreach (ModelPart part2 in pipelineResult.Parts)
 			{
-				Console.WriteLine($"{part2.LayerName}: {part2.Verification?.StatusBadge}  vertices {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  max |dz| {part2.Verification?.Nodes.MaxAbs:G6} m  hash {part2.Verification?.GeometryHash.Substring(0, 16)}");
+				Console.WriteLine(System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  vertices {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  max |dz| {part2.Verification?.Nodes.MaxAbs:G6} m  hash {part2.Verification?.GeometryHash.Substring(0, 16)}"));
 				foreach (Guarantee guarantee in part2.Verification.Guarantees)
 				{
 					Console.WriteLine($"   {guarantee.Id} {guarantee.Status}  {guarantee.Detail}");
@@ -755,13 +755,13 @@ internal static class Cli
 						goto IL_045f;
 					}
 					ExportResult exportResult = ExportService.Export(res, part, Path.Combine(path, name + text5), text2, UnitsOpt(a));
-					Console.WriteLine($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}");
+					Console.WriteLine(System.FormattableString.Invariant($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
 				}
 				BuildExtras(a, job, pipelineResult, part2, text);
 			}
 			ExtrasCli.Report(pipelineResult, text);
 			TinCli.PrintExtras(pipelineResult);
-			Console.WriteLine($"{stopwatch.Elapsed.TotalSeconds:F1} s");
+			Console.WriteLine(System.FormattableString.Invariant($"{stopwatch.Elapsed.TotalSeconds:F1} s"));
 			return (!pipelineResult.Verified) ? 4 : 0;
 		}
 		finally
@@ -822,18 +822,18 @@ internal static class Cli
 					Tolerance = 0.0,
 					MaxError = surfaceOptions.MaxError
 				}, expectSolid: true);
-				Check(item + " " + surfaceResult.ModeLabel, verificationReport.Verified, $"{surfaceResult.TriangleCount:N0} top faces, max |dz| {verificationReport.Nodes.MaxAbs:G3}, Euler {verificationReport.Topology.EulerCharacteristic}, volume rel diff {verificationReport.VolumeRelDiff:E1}");
+				Check(item + " " + surfaceResult.ModeLabel, verificationReport.Verified, System.FormattableString.Invariant($"{surfaceResult.TriangleCount:N0} top faces, max |dz| {verificationReport.Nodes.MaxAbs:G3}, Euler {verificationReport.Topology.EulerCharacteristic}, volume rel diff {verificationReport.VolumeRelDiff:E1}"));
 				if (item == "plane" && surfaceMode == SurfaceMode.ExactGrid)
 				{
 					double num = 43750.0;
-					Check("plane analytic volume", Math.Abs(verificationReport.VolumeMesh - num) / num < 1E-06, $"mesh {verificationReport.VolumeMesh:R} vs analytic {num} (float32 source rounding limits agreement to ~1e-7)");
+					Check("plane analytic volume", Math.Abs(verificationReport.VolumeMesh - num) / num < 1E-06, System.FormattableString.Invariant($"mesh {verificationReport.VolumeMesh:R} vs analytic {num} (float32 source rounding limits agreement to ~1e-7)"));
 					SolidResult solidResult2 = SolidBuilder.Build(surfaceResult, new SolidOptions
 					{
 						BaseElevation = -5.0,
 						CleanWalls = false
 					});
 					long num2 = 400L;
-					Check("clean walls On = Off", ExactVolume.Of(solidResult.Vertices, solidResult.Triangles).SameAs(ExactVolume.Of(solidResult2.Vertices, solidResult2.Triangles)) && solidResult.Triangles.Length / 3 == surfaceResult.TriangleCount + num2 + 8 - 2 && solidResult2.Triangles.Length / 3 == surfaceResult.TriangleCount + 3 * num2 - 2, $"{solidResult.Triangles.Length / 3:N0} faces merged, {solidResult2.Triangles.Length / 3:N0} one wall quad per edge, identical exact volume");
+					Check("clean walls On = Off", ExactVolume.Of(solidResult.Vertices, solidResult.Triangles).SameAs(ExactVolume.Of(solidResult2.Vertices, solidResult2.Triangles)) && solidResult.Triangles.Length / 3 == surfaceResult.TriangleCount + num2 + 8 - 2 && solidResult2.Triangles.Length / 3 == surfaceResult.TriangleCount + 3 * num2 - 2, System.FormattableString.Invariant($"{solidResult.Triangles.Length / 3:N0} faces merged, {solidResult2.Triangles.Length / 3:N0} one wall quad per edge, identical exact volume"));
 				}
 			}
 		}
@@ -881,7 +881,7 @@ internal static class Cli
 			}, expectSolid: true);
 			double totalSeconds3 = stopwatch.Elapsed.TotalSeconds;
 			Console.Out.Flush();
-			Console.WriteLine($"{num}x{num} nodes ({surfaceResult.TriangleCount:N0} faces): surface {totalSeconds:F2}s  solid {totalSeconds2:F2}s  verify {totalSeconds3:F2}s  verified={verificationReport.Verified}  peak working set {Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} MB");
+			Console.WriteLine(System.FormattableString.Invariant($"{num}x{num} nodes ({surfaceResult.TriangleCount:N0} faces): surface {totalSeconds:F2}s  solid {totalSeconds2:F2}s  verify {totalSeconds3:F2}s  verified={verificationReport.Verified}  peak working set {Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} MB"));
 		}
 		return 0;
 	}

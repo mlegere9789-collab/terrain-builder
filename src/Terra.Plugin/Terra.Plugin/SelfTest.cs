@@ -98,7 +98,7 @@ public static class SelfTest
 						Mode = "EXACT",
 						Tolerance = 0.0
 					}, expectSolid: true);
-					Chk("core pipeline " + c.name, verificationReport.Verified, $"max |dz| {verificationReport.Nodes.MaxAbs:G3}; Euler {verificationReport.Topology.EulerCharacteristic}; volume rel diff {verificationReport.VolumeRelDiff:E1}");
+					Chk("core pipeline " + c.name, verificationReport.Verified, System.FormattableString.Invariant($"max |dz| {verificationReport.Nodes.MaxAbs:G3}; Euler {verificationReport.Topology.EulerCharacteristic}; volume rel diff {verificationReport.VolumeRelDiff:E1}"));
 					ctx.Check("mesh");
 					bool doublePrecision;
 					Mesh val = RhinoBuilders.ToMesh(modelPart, out doublePrecision);
@@ -109,7 +109,7 @@ public static class SelfTest
 						Point3d val2 = val.Vertices.Point3dAt(j);
 						num = Math.Max(num, Math.Abs(val2.Z - modelPart.Vertices[3 * j + 2]));
 					}
-					Chk("Rhino mesh keeps heights " + c.name, num <= (doublePrecision ? 0.0 : 0.001), $"max vertex difference {num:G3} m ({(doublePrecision ? "double" : "single")} precision)");
+					Chk("Rhino mesh keeps heights " + c.name, num <= (doublePrecision ? 0.0 : 0.001), System.FormattableString.Invariant($"max vertex difference {num:G3} m ({(doublePrecision ? "double" : "single")} precision)"));
 					ctx.Check("Brep");
 					Brep val3 = Brep.CreateFromMesh(val, false);
 					bool pass3 = val3 != null && val3.IsSolid;
@@ -120,7 +120,7 @@ public static class SelfTest
 						VolumeMassProperties val4 = VolumeMassProperties.Compute(val3);
 						double num2 = modelPart.Verification?.IndependentMeasures?.Volume ?? Verifier.IndependentVolume(modelPart.Vertices, modelPart.Triangles).volume;
 						double num3 = ((val4 != null) ? (Math.Abs(val4.Volume - num2) / num2) : double.NaN);
-						Chk("Rhino volume " + c.name, num3 < 1E-06, $"Rhino {((val4 != null) ? new double?(val4.Volume) : null):R} vs independent {num2:R}; relative difference {num3:E2} (target 1e-9 is open item R-04)");
+						Chk("Rhino volume " + c.name, num3 < 1E-06, System.FormattableString.Invariant($"Rhino {((val4 != null) ? new double?(val4.Volume) : null):R} vs independent {num2:R}; relative difference {num3:E2} (target 1e-9 is open item R-04)"));
 					}
 					return res;
 					void Chk(string name, bool pass, string detail)
@@ -270,7 +270,7 @@ public static class SelfTest
 				obj4 = val2.X;
 			}
 			double num = ((double?)obj4) ?? double.NaN;
-			list.Add($"R-11 object history: Rebuilder called {calls} time(s); mesh vertex 0 X after moving the curve by +100 = {num:F3} (expected 100 when history replays). Result: {((Math.Abs(num - 100.0) < 1E-06) ? "HISTORY WORKS - enable Document.UseHistory" : "history did NOT replay here - leave Document.UseHistory off")}");
+			list.Add(System.FormattableString.Invariant($"R-11 object history: Rebuilder called {calls} time(s); mesh vertex 0 X after moving the curve by +100 = {num:F3} (expected 100 when history replays). Result: {((Math.Abs(num - 100.0) < 1E-06) ? "HISTORY WORKS - enable Document.UseHistory" : "history did NOT replay here - leave Document.UseHistory off")}"));
 		}
 		catch (Exception ex)
 		{
@@ -316,7 +316,7 @@ public static class SelfTest
 			val.Vertices.Add(num, num2 + 1.0, num3);
 			val.Faces.AddFace(0, 1, 2);
 			Point3d val2 = val.Vertices.Point3dAt(0);
-			list.Add($"R-02 in memory: UseDoublePrecisionVertices={val.Vertices.UseDoublePrecisionVertices}; stored ({val2.X:R}, {val2.Y:R}, {val2.Z:R}); difference X {Math.Abs(val2.X - num):E2} Y {Math.Abs(val2.Y - num2):E2} Z {Math.Abs(val2.Z - num3):E2}");
+			list.Add(System.FormattableString.Invariant($"R-02 in memory: UseDoublePrecisionVertices={val.Vertices.UseDoublePrecisionVertices}; stored ({val2.X:R}, {val2.Y:R}, {val2.Z:R}); difference X {Math.Abs(val2.X - num):E2} Y {Math.Abs(val2.Y - num2):E2} Z {Math.Abs(val2.Z - num3):E2}"));
 			string text = Path.Combine(Path.GetTempPath(), "terra-r02.3dm");
 			File3dm val3 = new File3dm();
 			try
@@ -334,7 +334,7 @@ public static class SelfTest
 				GeometryBase geometry = ((IEnumerable<File3dmObject>)val4.Objects).First().Geometry;
 				Mesh val5 = (Mesh)(object)((geometry is Mesh) ? geometry : null);
 				Point3d val6 = val5.Vertices.Point3dAt(0);
-				list.Add($"R-02 after save/reopen (.3dm v8): double={val5.Vertices.UseDoublePrecisionVertices}; ({val6.X:R}, {val6.Y:R}, {val6.Z:R}); difference X {Math.Abs(val6.X - num):E2} Y {Math.Abs(val6.Y - num2):E2} Z {Math.Abs(val6.Z - num3):E2}");
+				list.Add(System.FormattableString.Invariant($"R-02 after save/reopen (.3dm v8): double={val5.Vertices.UseDoublePrecisionVertices}; ({val6.X:R}, {val6.Y:R}, {val6.Z:R}); difference X {Math.Abs(val6.X - num):E2} Y {Math.Abs(val6.Y - num2):E2} Z {Math.Abs(val6.Z - num3):E2}"));
 			}
 			finally
 			{
@@ -350,7 +350,7 @@ public static class SelfTest
 		{
 			try
 			{
-				string item = NativeStage.Run($"R-03/R-04 {target2:N0} faces", delegate(WorkContext ctx)
+				string item = NativeStage.Run(System.FormattableString.Invariant($"R-03/R-04 {target2:N0} faces"), delegate(WorkContext ctx)
 				{
 					int num7 = (int)Math.Ceiling(Math.Sqrt((double)target2 / 2.0)) + 1;
 					ArraySource arraySource3 = Surface(num7, num7, (double px, double py) => 20.0 + 6.0 * Math.Sin((px - 1059000.0) * 0.07) + 4.0 * Math.Cos((py - 6305900.0) * 0.05));
@@ -387,18 +387,18 @@ public static class SelfTest
 					}
 					double num9 = modelPart3.Verification?.IndependentMeasures?.Volume ?? Verifier.IndependentVolume(modelPart3.Vertices, modelPart3.Triangles).volume;
 					double value3 = Math.Abs(num8 - num9) / num9;
-					return $"R-03/R-04 faces {modelPart3.Triangles.Length / 3:N0}: core {totalSeconds5:F2}s, mesh {totalSeconds6:F2}s ({(doublePrecision2 ? "double" : "single")}), CreateFromMesh {totalSeconds7:F2}s, IsSolid={value2}, IsValid={flag}, validity {totalSeconds8:F2}s, volume rel diff {value3:E2}{(flag ? "" : (" log: " + text4.Replace("\n", " | ")))}";
+					return System.FormattableString.Invariant($"R-03/R-04 faces {modelPart3.Triangles.Length / 3:N0}: core {totalSeconds5:F2}s, mesh {totalSeconds6:F2}s ({(doublePrecision2 ? "double" : "single")}), CreateFromMesh {totalSeconds7:F2}s, IsSolid={value2}, IsValid={flag}, validity {totalSeconds8:F2}s, volume rel diff {value3:E2}{(flag ? "" : (" log: " + text4.Replace("\n", " | ")))}");
 				});
 				list.Add(item);
 			}
 			catch (OperationCanceledException)
 			{
-				list.Add($"R-03/R-04 {target2:N0} faces was stopped with Esc; the remaining sizes were skipped.");
+				list.Add(System.FormattableString.Invariant($"R-03/R-04 {target2:N0} faces was stopped with Esc; the remaining sizes were skipped."));
 				break;
 			}
 			catch (Exception ex3)
 			{
-				list.Add($"R-03/R-04 target {target2:N0} failed: {ex3.GetType().Name}: {ex3.Message}");
+				list.Add(System.FormattableString.Invariant($"R-03/R-04 target {target2:N0} failed: {ex3.GetType().Name}: {ex3.Message}"));
 			}
 		}
 		array = new int[3] { 10000, 50000, 100000 };
@@ -406,7 +406,7 @@ public static class SelfTest
 		{
 			try
 			{
-				string item2 = NativeStage.Run($"F-09 {target:N0} faces", delegate(WorkContext ctx)
+				string item2 = NativeStage.Run(System.FormattableString.Invariant($"F-09 {target:N0} faces"), delegate(WorkContext ctx)
 				{
 					//IL_0140: Unknown result type (might be due to invalid IL or missing references)
 					//IL_0145: Unknown result type (might be due to invalid IL or missing references)
@@ -440,18 +440,18 @@ public static class SelfTest
 					ctx.Check("mesh difference");
 					Mesh[] array6 = Mesh.CreateBooleanDifference((IEnumerable<Mesh>)(object)new Mesh[1] { val8 }, (IEnumerable<Mesh>)(object)new Mesh[1] { val12 });
 					double totalSeconds4 = stopwatch.Elapsed.TotalSeconds;
-					return $"F-09 faces {modelPart2.Triangles.Length / 3:N0}: Brep union {((array3 != null) ? array3.Length : 0)} result(s) {totalSeconds:F2}s, Brep difference {((array4 != null) ? array4.Length : 0)} result(s) {totalSeconds2:F2}s, mesh union {((array5 != null) ? array5.Length : 0)} {totalSeconds3:F2}s, mesh difference {((array6 != null) ? array6.Length : 0)} {totalSeconds4:F2}s";
+					return System.FormattableString.Invariant($"F-09 faces {modelPart2.Triangles.Length / 3:N0}: Brep union {((array3 != null) ? array3.Length : 0)} result(s) {totalSeconds:F2}s, Brep difference {((array4 != null) ? array4.Length : 0)} result(s) {totalSeconds2:F2}s, mesh union {((array5 != null) ? array5.Length : 0)} {totalSeconds3:F2}s, mesh difference {((array6 != null) ? array6.Length : 0)} {totalSeconds4:F2}s");
 				});
 				list.Add(item2);
 			}
 			catch (OperationCanceledException)
 			{
-				list.Add($"F-09 {target:N0} faces was stopped with Esc; the remaining sizes were skipped.");
+				list.Add(System.FormattableString.Invariant($"F-09 {target:N0} faces was stopped with Esc; the remaining sizes were skipped."));
 				break;
 			}
 			catch (Exception ex5)
 			{
-				list.Add($"F-09 target {target:N0} failed: {ex5.GetType().Name}: {ex5.Message}");
+				list.Add(System.FormattableString.Invariant($"F-09 target {target:N0} failed: {ex5.GetType().Name}: {ex5.Message}"));
 			}
 		}
 		try
@@ -478,7 +478,7 @@ public static class SelfTest
 				{
 					bool value = val7.Import(text3);
 					List<Mesh> list2 = ((IEnumerable<RhinoObject>)val7.Objects).Select((RhinoObject o) => o.Geometry).OfType<Mesh>().ToList();
-					list.Add($"R-05 {text2}: import returned {value}; objects {((CommonComponentTable<RhinoObject>)(object)val7.Objects).Count}; meshes {list2.Count}; faces {list2.Sum((Mesh m) => m.Faces.Count):N0} (expected {modelPart.Triangles.Length / 3:N0}); units {val7.ModelUnitSystem}");
+					list.Add(System.FormattableString.Invariant($"R-05 {text2}: import returned {value}; objects {((CommonComponentTable<RhinoObject>)(object)val7.Objects).Count}; meshes {list2.Count}; faces {list2.Sum((Mesh m) => m.Faces.Count):N0} (expected {modelPart.Triangles.Length / 3:N0}); units {val7.ModelUnitSystem}"));
 				}
 				finally
 				{
@@ -509,7 +509,7 @@ public static class SelfTest
 		try
 		{
 			double num = VerticalDatum.Convert("EPSG:4979", "EPSG:5720", 2.35, 48.85, 100.0);
-			list.Add($"R-01 IGN altimetric conversion (RAF20, bilinear) in this runtime: h = 100 m at Paris gives H = {num:F4} m (PROJ vgridshift: 56.2045); {((Math.Abs(num - 56.2045) < 0.0005) ? "MATCHES" : "DIFFERS")}");
+			list.Add(System.FormattableString.Invariant($"R-01 IGN altimetric conversion (RAF20, bilinear) in this runtime: h = 100 m at Paris gives H = {num:F4} m (PROJ vgridshift: 56.2045); {((Math.Abs(num - 56.2045) < 0.0005) ? "MATCHES" : "DIFFERS")}"));
 		}
 		catch (Exception ex) when (((ex is CrsException || ex is TerraException || ex is IOException) ? 1 : 0) != 0)
 		{
@@ -526,7 +526,7 @@ public static class SelfTest
 			else
 			{
 				ReaderProbeResult readerProbeResult = ReaderProbe.GeoTiff(text);
-				list.Add($"{readerProbeResult.Name}: {(readerProbeResult.Ok ? "PASS" : "FAIL")} ({how} copy) in {readerProbeResult.Seconds * 1000.0:F0} ms: {readerProbeResult.Detail}");
+				list.Add(System.FormattableString.Invariant($"{readerProbeResult.Name}: {(readerProbeResult.Ok ? "PASS" : "FAIL")} ({how} copy) in {readerProbeResult.Seconds * 1000.0:F0} ms: {readerProbeResult.Detail}"));
 			}
 		}
 		catch (Exception ex2) when (((ex2 is IOException || ex2 is UnauthorizedAccessException) ? 1 : 0) != 0)
@@ -547,7 +547,7 @@ public static class SelfTest
 				stream.CopyTo(destination);
 			}
 			ReaderProbeResult readerProbeResult2 = ReaderProbe.Copc(path);
-			list.Add($"{readerProbeResult2.Name}: {(readerProbeResult2.Ok ? "PASS" : "FAIL")} in {readerProbeResult2.Seconds * 1000.0:F0} ms: {readerProbeResult2.Detail}");
+			list.Add(System.FormattableString.Invariant($"{readerProbeResult2.Name}: {(readerProbeResult2.Ok ? "PASS" : "FAIL")} in {readerProbeResult2.Seconds * 1000.0:F0} ms: {readerProbeResult2.Detail}"));
 		}
 		catch (Exception ex3) when (((ex3 is IOException || ex3 is UnauthorizedAccessException) ? 1 : 0) != 0)
 		{
@@ -635,7 +635,7 @@ public static class SelfTest
 					flag2 = false;
 				}
 				bool value3 = typeof(RhinoApp).Assembly.GetType("Rhino.UI.Controls.ViewportControl") != null;
-				list.Add($"R-10 custom drawing: Eto off-screen drawing {(flag ? "works" : "FAILED")} (pixel {pixel.R:F1},{pixel.G:F1},{pixel.B:F1}); the wizard's tile map (an Eto Drawable) was created: {value2}; display conduit for live viewport previews: {(flag2 ? "works" : "FAILED")}; embedded Rhino viewport control (Rhino.UI.Controls.ViewportControl) present: {value3}. Look at the wizard's Area page to see the map itself (step 16 of the verification list).");
+				list.Add(System.FormattableString.Invariant($"R-10 custom drawing: Eto off-screen drawing {(flag ? "works" : "FAILED")} (pixel {pixel.R:F1},{pixel.G:F1},{pixel.B:F1}); the wizard's tile map (an Eto Drawable) was created: {value2}; display conduit for live viewport previews: {(flag2 ? "works" : "FAILED")}; embedded Rhino viewport control (Rhino.UI.Controls.ViewportControl) present: {value3}. Look at the wizard's Area page to see the map itself (step 16 of the verification list)."));
 			}
 			finally
 			{

@@ -394,7 +394,7 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 		}
 		if (b.Points < 0 || b.Points > 16000000 || b.Points > 20000 * (b.Bytes + 64))
 		{
-			throw new TerraException(Messages.E102(b.Bytes, b.Bytes, $"{Path}: block at byte {b.Offset} claims {b.Points:N0} points in {b.Bytes:N0} compressed bytes"));
+			throw new TerraException(Messages.E102(b.Bytes, b.Bytes, System.FormattableString.Invariant($"{Path}: block at byte {b.Offset} claims {b.Points:N0} points in {b.Bytes:N0} compressed bytes")));
 		}
 		byte[] array = ReadAt(b.Offset, b.Bytes);
 		byte[] array2 = new byte[(long)b.Points * (long)recordLength];
@@ -405,7 +405,7 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 		}
 		catch (Exception ex) when (((ex is EndOfStreamException || ex is InvalidDataException || ex is IndexOutOfRangeException || ex is ArgumentException) ? 1 : 0) != 0)
 		{
-			throw new TerraException(new Msg("E102", Severity.Block, "The file is damaged or incomplete (a compressed point block cannot be decoded).", $"{Path}: block at byte {b.Offset}, {b.Points:N0} points: {ex.Message}", "Download it again."));
+			throw new TerraException(new Msg("E102", Severity.Block, "The file is damaged or incomplete (a compressed point block cannot be decoded).", System.FormattableString.Invariant($"{Path}: block at byte {b.Offset}, {b.Points:N0} points: {ex.Message}"), "Download it again."));
 		}
 	}
 

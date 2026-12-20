@@ -76,7 +76,7 @@ public static class AtlasBuilder
 		}
 		if (ps > num11 * 1.0000001)
 		{
-			list.Add($"the texel size was raised from {num11:0.###} m to {ps:0.###} m to respect the texture limits ({opt.MaxTotalPixels:N0} texels in total, {num12} per side)");
+			list.Add(System.FormattableString.Invariant($"the texel size was raised from {num11:0.###} m to {ps:0.###} m to respect the texture limits ({opt.MaxTotalPixels:N0} texels in total, {num12} per side)"));
 		}
 		double num20 = num - (double)num13 * ps * 0.0;
 		double num21 = num4;

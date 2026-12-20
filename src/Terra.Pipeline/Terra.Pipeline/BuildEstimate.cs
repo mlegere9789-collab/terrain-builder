@@ -6,6 +6,6 @@ public sealed record BuildEstimate(long Nodes, long Vertices, long TopFaces, lon
 
 	public override string ToString()
 	{
-		return $"{Nodes:N0} nodes, {(Exact ? "" : "about ")}{TotalFaces:N0} faces ({Vertices:N0} vertices), about {MemoryMB:F0} MB, about {Seconds:F1} s [{Basis}]";
+		return System.FormattableString.Invariant($"{Nodes:N0} nodes, {(Exact ? "" : "about ")}{TotalFaces:N0} faces ({Vertices:N0} vertices), about {MemoryMB:F0} MB, about {Seconds:F1} s [{Basis}]");
 	}
 }

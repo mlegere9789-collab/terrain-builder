@@ -454,7 +454,7 @@ public static class Verifier
 				double num15 = Math.Max(0.0, num12 - num11) * Math.Max(0.0, num14 - num13);
 				double num16 = (double)num10 * Math.Abs(info.Dx * info.Dy);
 				num9 = Math.Max(0.0, num15 - num16);
-				value = $"; edge strips expected {num9:R} m2 (area rectangle clipped to the grid minus the cells between nodes), the build reports {ctx.ExtraTopArea:R} m2";
+				value = System.FormattableString.Invariant($"; edge strips expected {num9:R} m2 (area rectangle clipped to the grid minus the cells between nodes), the build reports {ctx.ExtraTopArea:R} m2");
 			}
 			else
 			{
@@ -485,13 +485,13 @@ public static class Verifier
 		bool flag3 = Compat.IsFinite(tol) && tol >= 0.0 && tol <= num21;
 		string value2 = (flag3 ? "" : $"; REFUSED: the tolerance {tol.ToString("R", CultureInfo.InvariantCulture)} m is outside the allowed 0 to {num21.ToString("R", CultureInfo.InvariantCulture)} m");
 		bool flag4 = nodeCheck.VerticesOnNodes == 0;
-		list.Add(new Guarantee("AC-1", "Node fidelity at vertices", (!flag3) ? "FAIL" : (flag4 ? "NA" : ((nodeCheck.MaxAbsAtVertices <= tol) ? "PASS" : "FAIL")), $"{nodeCheck.VerticesOnNodes:N0} vertices on source nodes; max |dz| = {nodeCheck.MaxAbsAtVertices:G6} m (tolerance {tol:G6} m){((flag4 && flag3) ? "; no vertex coincides with a source node, so this guarantee is not applicable (AC-5 measures the heights between nodes)" : "")}{value2}"));
+		list.Add(new Guarantee("AC-1", "Node fidelity at vertices", (!flag3) ? "FAIL" : (flag4 ? "NA" : ((nodeCheck.MaxAbsAtVertices <= tol) ? "PASS" : "FAIL")), System.FormattableString.Invariant($"{nodeCheck.VerticesOnNodes:N0} vertices on source nodes; max |dz| = {nodeCheck.MaxAbsAtVertices:G6} m (tolerance {tol:G6} m){((flag4 && flag3) ? "; no vertex coincides with a source node, so this guarantee is not applicable (AC-5 measures the heights between nodes)" : "")}{value2}")));
 		double? placementDeviation = ctx.PlacementDeviation;
 		Guarantee item;
 		if (placementDeviation.HasValue)
 		{
 			double valueOrDefault2 = placementDeviation.GetValueOrDefault();
-			item = new Guarantee("AC-2", "Placement agreement", (valueOrDefault2 <= 0.001) ? "PASS" : "FAIL", $"max disagreement between embedded tags, name and sidecar = {valueOrDefault2:G6} m (limit 0.001 m)");
+			item = new Guarantee("AC-2", "Placement agreement", (valueOrDefault2 <= 0.001) ? "PASS" : "FAIL", System.FormattableString.Invariant($"max disagreement between embedded tags, name and sidecar = {valueOrDefault2:G6} m (limit 0.001 m)"));
 		}
 		else
 		{
@@ -512,23 +512,23 @@ public static class Verifier
 		list.Add(item2);
 		long num22 = ctx.FilledNodes?.Count ?? 0;
 		bool flag5 = nodeCheck.NodataInvented == 0L && num22 == ctx.NodataFilled;
-		list.Add(new Guarantee("AC-4", "Nodata never silently elevation", flag5 ? "PASS" : "FAIL", $"nodata nodes in AOI (re-counted from the source): {nodeCheck.NodataNodes:N0}; filled and flagged by the build: {num22:N0} (build reports {ctx.NodataFilled:N0}); nodes where the model carries a vertex or surface that was not flagged as filled: {nodeCheck.NodataInvented:N0}"));
+		list.Add(new Guarantee("AC-4", "Nodata never silently elevation", flag5 ? "PASS" : "FAIL", System.FormattableString.Invariant($"nodata nodes in AOI (re-counted from the source): {nodeCheck.NodataNodes:N0}; filled and flagged by the build: {num22:N0} (build reports {ctx.NodataFilled:N0}); nodes where the model carries a vertex or surface that was not flagged as filled: {nodeCheck.NodataInvented:N0}")));
 		bool flag6 = nodeCheck.Zones != null && nodeCheck.Zones.Length > 1;
 		bool flag7 = flag3 && ((!flag6) ? (nodeCheck.MaxAbs <= (flag2 ? tol : Math.Max(ctx.MaxError, tol)) && nodeCheck.UncoveredUnexpected == 0L && num == 0) : (nodeCheck.MaxExcess <= tol && nodeCheck.UncoveredUnexpected == 0L && num == 0));
-		list.Add(new Guarantee("AC-5", "Surface stays within e of every source node", flag7 ? "PASS" : "FAIL", $"mode {ctx.Mode}; nodes {nodeCheck.NodesChecked:N0}; max |dz| = {nodeCheck.MaxAbs:G6} m (limit {(flag6 ? "per zone, see B-07" : (flag2 ? tol : ctx.MaxError).ToString("G6", CultureInfo.InvariantCulture))}); RMS {nodeCheck.Rms:G4}; mean {nodeCheck.Mean:G4}; worst node col {nodeCheck.WorstCol}, row {nodeCheck.WorstRow}; valid nodes the model does not cover: {nodeCheck.UncoveredUnexpected}; non-finite vertex coordinates: {num}{value2}"));
+		list.Add(new Guarantee("AC-5", "Surface stays within e of every source node", flag7 ? "PASS" : "FAIL", System.FormattableString.Invariant($"mode {ctx.Mode}; nodes {nodeCheck.NodesChecked:N0}; max |dz| = {nodeCheck.MaxAbs:G6} m (limit {(flag6 ? "per zone, see B-07" : (flag2 ? tol : ctx.MaxError).ToString("G6", CultureInfo.InvariantCulture))}); RMS {nodeCheck.Rms:G4}; mean {nodeCheck.Mean:G4}; worst node col {nodeCheck.WorstCol}, row {nodeCheck.WorstRow}; valid nodes the model does not cover: {nodeCheck.UncoveredUnexpected}; non-finite vertex coordinates: {num}{value2}")));
 		if (expectSolid)
 		{
 			bool flag8 = topologyReport.IsValidSolid && topologyReport.Components == 1;
 			bool flag9 = !ctx.ExpectGenusZero || topologyReport.EulerCharacteristic == 2;
 			bool flag10 = (!flag || num20 <= comparison.VolumeTol) && num18 <= num19 && num == 0L && (comparison?.Ok ?? true);
-			list.Add(new Guarantee("AC-6", "Closed, oriented, manifold solid with independent volume", (flag8 && flag9 && flag10) ? "PASS" : "FAIL", $"{topologyReport}; independent volume {(flag ? volumeIndependent.ToString("R", CultureInfo.InvariantCulture) : "n/a (no upward faces)")}; relative difference {num20:E2}; top-surface projected area relative difference {num18:E2}{value}" + ((comparison != null) ? ("; " + comparison.Describe()) : "")));
+			list.Add(new Guarantee("AC-6", "Closed, oriented, manifold solid with independent volume", (flag8 && flag9 && flag10) ? "PASS" : "FAIL", System.FormattableString.Invariant($"{topologyReport}; independent volume {(flag ? volumeIndependent.ToString("R", CultureInfo.InvariantCulture) : "n/a (no upward faces)")}; relative difference {num20:E2}; top-surface projected area relative difference {num18:E2}{value}") + ((comparison != null) ? ("; " + comparison.Describe()) : "")));
 		}
 		else
 		{
 			bool flag11 = num4 == 0L && num18 <= num19 && num == 0;
-			list.Add(new Guarantee("AC-6", "Surface is a complete height field (surface-only build)", flag11 ? "PASS" : "FAIL", $"downward-facing triangles: {num4}; projected area {num2:R} vs {nodeCheck.ExpectedCells:N0} cells with data = {num17:R} (relative difference {num18:E2}){value}; no solid requested"));
+			list.Add(new Guarantee("AC-6", "Surface is a complete height field (surface-only build)", flag11 ? "PASS" : "FAIL", System.FormattableString.Invariant($"downward-facing triangles: {num4}; projected area {num2:R} vs {nodeCheck.ExpectedCells:N0} cells with data = {num17:R} (relative difference {num18:E2}){value}; no solid requested")));
 		}
-		list.Add(new Guarantee("AC-7", "Vertical exaggeration stamped", (xf.Exaggeration == 1.0 || ctx.ExaggerationStamped) ? "PASS" : "FAIL", $"exaggeration {xf.Exaggeration:G6}; stamped on the object/layer name, user text and this report: {((xf.Exaggeration == 1.0) ? "not required (1.000)" : ctx.ExaggerationStamped.ToString())}"));
+		list.Add(new Guarantee("AC-7", "Vertical exaggeration stamped", (xf.Exaggeration == 1.0 || ctx.ExaggerationStamped) ? "PASS" : "FAIL", System.FormattableString.Invariant($"exaggeration {xf.Exaggeration:G6}; stamped on the object/layer name, user text and this report: {((xf.Exaggeration == 1.0) ? "not required (1.000)" : ctx.ExaggerationStamped.ToString())}")));
 		string previousHash = ctx.PreviousHash;
 		list.Add((previousHash != null) ? new Guarantee("AC-8", "Reproducible geometry", (previousHash == text) ? "PASS" : "FAIL", $"hash {text.Substring(0, 16)}... vs previous {previousHash.Substring(0, Math.Min(16, previousHash.Length))}... (same machine/build; cross-machine is checked at release gates)") : new Guarantee("AC-8", "Reproducible geometry", "INFO", "hash " + text + " recorded. To check reproducibility rebuild from the same job and compare hashes (TerrainUpdate prints the comparison; `terra build` twice; checks the current machine only)"));
 		list.Add(new Guarantee("AC-9", "Report does not claim better than the source", "PASS", "This report states that the model reproduces the supplied elevation data under the stated rules; it does not improve on the source accuracy. " + SourceAccuracy.Statement(ctx.Attribution)));
@@ -536,13 +536,13 @@ public static class Verifier
 		if (flag6)
 		{
 			List<ZoneStat> source = nodeCheck.Zones.Where((ZoneStat zz) => zz.Nodes > 0).ToList();
-			list.Add(new Guarantee("B-07", "Detail zones: every node within the e of its zone", (flag3 && source.All((ZoneStat zz) => zz.MaxExcess <= tol)) ? "PASS" : "FAIL", string.Join("; ", source.Select((ZoneStat zz) => $"{zz.Name}: {zz.Nodes:N0} nodes, max |dz| {zz.MaxAbs:G6} m, limit {zz.Limit:G6} m, {((zz.MaxExcess <= tol) ? "ok" : ("EXCEEDED by " + zz.MaxExcess.ToString("G3", CultureInfo.InvariantCulture) + " m"))}")) + "; a node on a zone edge or outside every zone is held to the stricter of the zone and base e"));
+			list.Add(new Guarantee("B-07", "Detail zones: every node within the e of its zone", (flag3 && source.All((ZoneStat zz) => zz.MaxExcess <= tol)) ? "PASS" : "FAIL", string.Join("; ", source.Select((ZoneStat zz) => System.FormattableString.Invariant($"{zz.Name}: {zz.Nodes:N0} nodes, max |dz| {zz.MaxAbs:G6} m, limit {zz.Limit:G6} m, {((zz.MaxExcess <= tol) ? "ok" : ("EXCEEDED by " + zz.MaxExcess.ToString("G3", CultureInfo.InvariantCulture) + " m"))}"))) + "; a node on a zone edge or outside every zone is held to the stricter of the zone and base e"));
 		}
 		IReadOnlyList<BreakPath> breakPaths = ctx.BreakPaths;
 		if (breakPaths != null && breakPaths.Count > 0)
 		{
 			BreakLineVerdict breakLineVerdict = BreakLineCheck.Check(src.Info, ctx.BreakWindow ?? aoi.NodeWindow(src.Info).Intersect(src.Info.Full), ctx.BreakPaths, verts, tris, xf, src, ctx.Slack);
-			list.Add(new Guarantee("S-04", "Break lines are edges of the model", (breakLineVerdict.Missing == 0L) ? "PASS" : "FAIL", $"{breakLineVerdict.Paths} break line(s) snapped to nodes; {breakLineVerdict.Segments:N0} edges required, {breakLineVerdict.Present:N0} present in the model, {breakLineVerdict.Missing:N0} missing; vertices on break lines carry the exact node heights (max |dz| {breakLineVerdict.MaxVertexDz:G6} m)"));
+			list.Add(new Guarantee("S-04", "Break lines are edges of the model", (breakLineVerdict.Missing == 0L) ? "PASS" : "FAIL", System.FormattableString.Invariant($"{breakLineVerdict.Paths} break line(s) snapped to nodes; {breakLineVerdict.Segments:N0} edges required, {breakLineVerdict.Present:N0} present in the model, {breakLineVerdict.Missing:N0} missing; vertices on break lines carry the exact node heights (max |dz| {breakLineVerdict.MaxVertexDz:G6} m)")));
 		}
 		List<string> list2 = new List<string>();
 		if (xf.RotationDeg != 0.0)
@@ -551,7 +551,7 @@ public static class Verifier
 		}
 		if (xf.Scale != 1.0)
 		{
-			list2.Add($"Scale {xf.Scale:R} applied: verification compares the scaled model with the scaled source.");
+			list2.Add(System.FormattableString.Invariant($"Scale {xf.Scale:R} applied: verification compares the scaled model with the scaled source."));
 		}
 		if (!xf.IsIdentityZ)
 		{

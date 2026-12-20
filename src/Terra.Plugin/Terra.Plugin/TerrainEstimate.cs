@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using Rhino;
 using Rhino.Commands;
@@ -21,19 +22,19 @@ public sealed class TerrainEstimate : TerraCommand
 		}
 		if (job.Sources.Count == 0 || job.Aoi == null)
 		{
-			RhinoApp.WriteLine("Choose sources and an area first (Terrain or TerrainBuild).");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainestimate.01"));
 			return (Result)3;
 		}
 		var (src, _, list) = PipelineRunner.Prepare(job, BuildRunner.AuditOptionsFor(doc));
 		try
 		{
 			BuildEstimate buildEstimate = Estimates.Quick(src, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, null, job.Solid);
-			RhinoApp.WriteLine($"Estimate: {buildEstimate}");
+			RhinoApp.WriteLine(Loc.F("cmd.terrainestimate.02", buildEstimate));
 			foreach (Msg item in Budgets.Check(buildEstimate, job.Surface, job.Limits, job.Surface.Mode == SurfaceMode.AdaptiveTin))
 			{
 				RhinoApp.WriteLine(item.ToString());
 			}
-			RhinoApp.WriteLine(SensitivityMath.Compute(src, job.Aoi)?.ToString() + ". At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. A source model built from selected points (a TIN) rather than from the grid nodes cannot be recovered by any diagonal rule; the rule only decides which of the two grid surfaces is built.");
+			RhinoApp.WriteLine(SensitivityMath.Compute(src, job.Aoi)?.ToString() + Loc.T("cmd.terrainestimate.03"));
 		}
 		finally
 		{

@@ -29,7 +29,7 @@ public static class DataOpsRanges
 			double minAreaM = dataOps.SeaLevel.MinAreaM2;
 			if (!(minAreaM >= 1000.0) || !(minAreaM <= 1000000.0))
 			{
-				throw new TerraException(E192("DataOps.SeaLevel.MinAreaM2", minAreaM.ToString("R", invariantCulture), $"{1000.0:N0} to {1000000.0:N0} m2"));
+				throw new TerraException(E192("DataOps.SeaLevel.MinAreaM2", minAreaM.ToString("R", invariantCulture), System.FormattableString.Invariant($"{1000.0:N0} to {1000000.0:N0} m2")));
 			}
 			if (!(dataOps.SeaLevel.ThresholdM >= 0.0) || !(dataOps.SeaLevel.ThresholdM <= 100.0))
 			{

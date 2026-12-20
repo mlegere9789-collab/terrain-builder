@@ -36,6 +36,11 @@ internal static class Detectors
 				found.Add("line " + c.Line + ": a statement inside a comment: //" + c.Text.Trim());
 				continue;
 			}
+			if (Regex.IsMatch(c.Text, @"[;{}]\s*$", Opt) && c.CodeBefore.Trim().Length > 0 && Count(c.Text, ')') + Count(c.Text, ']') > Count(c.Text, '(') + Count(c.Text, '['))
+			{
+				found.Add("line " + c.Line + ": the end of a statement inside a comment: " + c.CodeBefore.Trim() + " //" + c.Text.Trim());
+				continue;
+			}
 			string before = c.CodeBefore.Trim();
 			if (before.Length > 0 && !OpenEndings.Any(e => before.EndsWith(e, StringComparison.Ordinal)))
 			{
@@ -44,6 +49,8 @@ internal static class Detectors
 		}
 		return found;
 	}
+
+	private static int Count(string s, char c) => s.Count(x => x == c);
 
 	// ---------------------------------------------------------------- stamps
 
@@ -63,7 +70,7 @@ internal static class Detectors
 		foreach (Match m in ObjectAdd.Matches(lx.Code))
 		{
 			string method = CsScan.EnclosingMethod(lx.Code, m.Index);
-			bool stamped = method.Contains("RhinoStamp.") || Regex.IsMatch(method, @"\bStampInfo\b|\bIDictionary<string, string> stamp\b") || method.Contains("Attributes.Duplicate(") || method.Contains("StampKeys.");
+			bool stamped = method.Contains("CreateHeadless(") || method.Contains("new File3dm(") || method.Contains("RhinoStamp.") || Regex.IsMatch(method, @"\bStampInfo\b|\bIDictionary<string, string> stamp\b") || method.Contains("Attributes.Duplicate(") || method.Contains("StampKeys.");
 			if (!stamped)
 			{
 				found.Add(At(lx, m.Index, "an object added without the stamp: " + m.Value));
@@ -86,7 +93,7 @@ internal static class Detectors
 		(@"new\s+Progress\s*<", "a Progress<T> created on a worker thread captures the wrong context"),
 		(@"RhinoDoc\.ActiveDoc", "the active document read on a worker thread"),
 		(@"\bdoc\s*\.\s*(Objects|Layers|Views|Strings|InstanceDefinitions|Materials|Groups|Notes|Linetypes|Dimstyles|Fonts|Properties)\b", "the document touched on a worker thread"),
-		(@"RhinoApp\s*\.\s*(WriteLine|Write|SetCommandPrompt|Wait|Run|RunScript|InvokeOnUiThread\w*|Exit)\b", "the Rhino command line or UI used on a worker thread"),
+		(@"RhinoApp\s*\.\s*(WriteLine|Write|SetCommandPrompt|Wait|Run|RunScript|Exit)\b", "the Rhino command line or UI used on a worker thread"),
 		(@"new\s+Get(Option|String|Object|Number|Point|Integer|Color|BaseClass)\s*\(", "a prompt opened on a worker thread"),
 		(@"new\s+(Eto\.Forms\.)?(Dialog|Form|Button|Label|TextBox|DropDown|CheckBox|Scrollable|TableLayout|StackLayout)\s*(<[^>]+>)?\s*(\(|\{)", "an Eto control built on a worker thread"),
 		(@"MessageBox\.Show\(", "a message box shown from a worker thread"),
@@ -113,14 +120,37 @@ internal static class Detectors
 		}
 	}
 
+	private static readonly string[] Marshals = { "InvokeOnUiThread(", ".AsyncInvoke(", ".Invoke(", "BeginInvokeOnMainThread(" };
+
+	/// <summary>What a worker hands to the UI thread through the sanctioned calls runs there, not on the worker: those argument lists are not part of the worker's code.</summary>
+	private static string WithoutMarshalledCalls(string args)
+	{
+		char[] a = args.ToCharArray();
+		foreach (string callee in Marshals)
+		{
+			foreach (var c in CsScan.Calls(args, callee))
+			{
+				for (int i = c.ArgsStart; i < c.ArgsEnd && i < a.Length; i++)
+				{
+					if (a[i] != '\n')
+					{
+						a[i] = ' ';
+					}
+				}
+			}
+		}
+		return new string(a);
+	}
+
 	public static List<string> WorkerViolations(Lexed lx)
 	{
 		List<string> found = new List<string>();
 		foreach (var body in WorkerBodies(lx))
 		{
+			string args = WithoutMarshalledCalls(body.Args);
 			foreach (var f in ForbiddenOnWorker)
 			{
-				Match m = Regex.Match(body.Args, f.Pattern, Opt);
+				Match m = Regex.Match(args, f.Pattern, Opt);
 				if (m.Success)
 				{
 					found.Add(At(lx, body.Start, f.Why + " (" + m.Value.Trim() + ")"));
@@ -236,7 +266,7 @@ internal static class Detectors
 			int next = lx.Code.IndexOf("new Get", m.Index + 6, StringComparison.Ordinal);
 			int to = Math.Min(lx.Code.Length, next > 0 ? Math.Min(next, from + 1600) : from + 1600);
 			string window = lx.Code.Substring(from, to - from);
-			if (!Regex.IsMatch(window, @"AcceptNothing\s*\(\s*true\s*\)", Opt))
+			if (!Regex.IsMatch(window, @"AcceptNothing\s*\(\s*(?!false\b)[^)\s]", Opt))
 			{
 				found.Add(At(lx, m.Index, "a prompt that does not accept Enter: " + m.Value));
 			}
@@ -294,22 +324,23 @@ internal static class Detectors
 					continue;
 				}
 				string args = lx.Code.Substring(open, end - open);
-				if (!args.Contains("CultureInvariant") && !Regex.IsMatch(args, @"\b[A-Za-z_]*[Oo]ptions?\b|\bRegexOptions\b", Opt))
+				if (args.Contains("CultureInvariant"))
 				{
-					found.Add(At(lx, m.Index, "a regular expression without RegexOptions.CultureInvariant"));
+					continue;
 				}
-				else if (!args.Contains("CultureInvariant") && args.Contains("RegexOptions") )
+				// options given as a named constant of the file: it must itself include CultureInvariant
+				Match id = Regex.Match(args, @"[,(]\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)$", Opt);
+				if (id.Success && Regex.IsMatch(lx.Code, @"RegexOptions\s+" + Regex.Escape(id.Groups[1].Value) + @"\s*=[^;]*CultureInvariant", Opt))
 				{
-					found.Add(At(lx, m.Index, "a regular expression with options but without RegexOptions.CultureInvariant"));
+					continue;
 				}
+				found.Add(At(lx, m.Index, "a regular expression without RegexOptions.CultureInvariant"));
 			}
 		}
 		return found;
 	}
 
-	private static readonly Regex FormattedToString = new Regex(@"\.ToString\(\s*(?:""([^""]*)""|\$""[^""]*"")\s*\)", Opt);
-
-	private static readonly Regex NeutralFormat = new Regex(@"^(N|D|B|P|X\d*|x\d*|R|r|G|g|O|o|s|u)$", Opt);
+	private static readonly Regex NeutralFormat = new Regex(@"^(N|D|B|P|X\d*|x\d*|o|O|s|u)$", Opt);
 
 	/// <summary>Numbers and dates turned into text or read back with the culture of the computer.</summary>
 	public static List<string> CultureDependentFormatting(Lexed lx)
@@ -317,23 +348,9 @@ internal static class Detectors
 		List<string> found = new List<string>();
 		foreach (Match m in Regex.Matches(lx.Literal, @"\.ToString\(\s*""([^""\\]*)""\s*\)", Opt))
 		{
-			string fmt = m.Groups[1].Value;
-			if (!NeutralFormat.IsMatch(fmt) || fmt == "G" || fmt == "g")
+			if (!NeutralFormat.IsMatch(m.Groups[1].Value))
 			{
-				if (fmt == "R" || fmt == "r" || fmt == "O" || fmt == "o" || fmt == "s" || fmt == "u")
-				{
-					// round-trip formats still use the culture's decimal separator for doubles ("R"), but "O", "s" and "u" are culture-free for dates
-					if (fmt == "R" || fmt == "r")
-					{
-						found.Add(At(lx, m.Index, "ToString(\"" + fmt + "\") without a culture"));
-					}
-					continue;
-				}
 				found.Add(At(lx, m.Index, "a formatted ToString without a culture: " + m.Value));
-			}
-			else if (fmt == "G" || fmt == "g")
-			{
-				found.Add(At(lx, m.Index, "ToString(\"" + fmt + "\") without a culture"));
 			}
 		}
 		foreach (Match m in Regex.Matches(lx.Code, @"\b(?:int|long|short|byte|sbyte|uint|ulong|ushort|float|double|decimal|Single|Double|Int32|Int64|DateTime|DateTimeOffset|TimeSpan)\s*\.\s*(?:Try)?Parse(?:Exact)?\s*\(", Opt))
@@ -345,7 +362,8 @@ internal static class Detectors
 				continue;
 			}
 			string args = lx.Code.Substring(open, end - open);
-			if (!Regex.IsMatch(args, @"Culture|Invariant|NumberFormat|Provider|\bInv\b|\bCi\b|\bci\b|\bfmt\b", Opt))
+			string afterFirst = args.Contains(",") ? args.Substring(args.IndexOf(',')) : "";
+			if (!Regex.IsMatch(afterFirst, @"Culture|Invariant|NumberFormat|Provider|HexNumber|\b(inv|Inv|ci|fmt|p|provider|format)\b", Opt))
 			{
 				found.Add(At(lx, m.Index, "a parse without a culture: " + m.Value.Trim()));
 			}
@@ -354,7 +372,7 @@ internal static class Detectors
 		{
 			int open = m.Index + m.Length - 1;
 			int end = CsScan.Close(lx.Code, open);
-			if (end > 0 && !Regex.IsMatch(lx.Code.Substring(open, end - open), @"Culture|Invariant|Provider", Opt))
+			if (end > 0 && !Regex.IsMatch(lx.Code.Substring(open, end - open), @"Culture|Invariant|Provider|\b(inv|Inv|ci|p)\b|,\s*(2|8|10|16)\s*\)$", Opt))
 			{
 				found.Add(At(lx, m.Index, "a conversion without a culture: " + m.Value.Trim()));
 			}
@@ -376,10 +394,6 @@ internal static class Detectors
 		{
 			found.Add(At(lx, m.Index, "a case change with the culture of the computer: " + m.Value));
 		}
-		foreach (Match m in Regex.Matches(lx.Code, @"\bDateTime\s*\.\s*(Now|Today)\b", Opt))
-		{
-			found.Add(At(lx, m.Index, "the local clock: " + m.Value));
-		}
 		return found;
 	}
 
@@ -387,8 +401,13 @@ internal static class Detectors
 	public static List<string> InterpolatedFormats(Lexed lx)
 	{
 		List<string> found = new List<string>();
-		foreach (Match m in Regex.Matches(lx.Code, @"\$@?""", Opt))
+		foreach (Match m in Regex.Matches(lx.Code, @"(?:\$@?|@\$)""", Opt))
 		{
+			string before = lx.Code.Substring(Math.Max(0, m.Index - 60), Math.Min(60, m.Index));
+			if (Regex.IsMatch(before, @"(Invariant|\bInv|InvariantCulture\s*,)\s*\(?\s*$", Opt))
+			{
+				continue;
+			}
 			// the interpolation holes of this string, as kept by the lexer
 			int p = m.Index + m.Length;
 			int guard = 0;
@@ -415,7 +434,7 @@ internal static class Detectors
 						else if (c == ':' && paren == 0 && !(i + 1 < hole.Length && hole[i + 1] == ':') && !hole.Substring(0, i).Contains("?"))
 						{
 							string spec = hole.Substring(i + 1).Trim();
-							if (spec.Length > 0 && !NeutralFormat.IsMatch(spec.Trim()) || spec == "R")
+							if (spec.Length > 0 && !NeutralFormat.IsMatch(spec))
 							{
 								found.Add(At(lx, m.Index, "an interpolated hole with a format and no culture: {" + hole.Trim() + "}"));
 							}

@@ -14,7 +14,7 @@ public static class WktCrs
 
 	private static string Norm(string s)
 	{
-		return Regex.Replace(s.ToLowerInvariant(), "[^a-z0-9]", "");
+		return Regex.Replace(s.ToLowerInvariant(), "[^a-z0-9]", "", RegexOptions.CultureInvariant);
 	}
 
 	public static ICrs Build(WktNode n)

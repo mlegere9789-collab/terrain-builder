@@ -55,7 +55,7 @@ public static class DerivedStage
 			{
 				int value = WaterStyling.Apply(array, top, res.Source.Info, waterMask, job.Style);
 				res.Derived.WaterVertices[partName] = value;
-				res.Log.Add("water", $"{value:N0} vertices coloured as water ({water.Source}, material '{water.MaterialName}')");
+				res.Log.Add("water", System.FormattableString.Invariant($"{value:N0} vertices coloured as water ({water.Source}, material '{water.MaterialName}')"));
 			}
 			else
 			{
@@ -78,7 +78,7 @@ public static class DerivedStage
 		}
 		res.Contours.AddRange(contourSet.Lines);
 		res.Derived.ContourSets.Add(contourSet);
-		res.Log.Add("contours", $"{contourSet.Count} lines, interval {contourSet.Interval:G6} m, start {contourSet.Start:G6}, smoothing {contourSet.Smoothing}; hash {contourSet.Hash().Substring(0, 16)}");
+		res.Log.Add("contours", System.FormattableString.Invariant($"{contourSet.Count} lines, interval {contourSet.Interval:G6} m, start {contourSet.Start:G6}, smoothing {contourSet.Smoothing}; hash {contourSet.Hash().Substring(0, 16)}"));
 		if (contourSet.Smoothed && !res.Messages.Any((Msg m) => m.Code == "W308"))
 		{
 			res.Messages.Add(Messages.W308());

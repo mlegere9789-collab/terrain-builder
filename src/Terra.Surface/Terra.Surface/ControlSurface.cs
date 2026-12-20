@@ -37,7 +37,7 @@ public sealed class ControlSurface
 
 	public (double x0, double y0, double x1, double y1) Extent { get; init; }
 
-	public string Description => $"{"APPROXIMATING"} control-point surface: degree {DegreeU}x{DegreeV}, {CountU} x {CountV} control points for {NodeCount:N0} nodes; max deviation {MaxDeviation:G4} m, RMS {RmsDeviation:G4} m (tolerance {Tolerance:G4} m)";
+	public string Description => System.FormattableString.Invariant($"{"APPROXIMATING"} control-point surface: degree {DegreeU}x{DegreeV}, {CountU} x {CountV} control points for {NodeCount:N0} nodes; max deviation {MaxDeviation:G4} m, RMS {RmsDeviation:G4} m (tolerance {Tolerance:G4} m)");
 
 	public ControlSurface Transformed(ModelTransform xf)
 	{

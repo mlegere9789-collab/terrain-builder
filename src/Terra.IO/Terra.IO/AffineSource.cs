@@ -104,7 +104,7 @@ public sealed class AffineSource : IElevationSource, IDisposable
 			double num8 = Math.Round((num6 - num5) / _step) + 1.0;
 			if (!(num7 >= 1.0) || !(num8 >= 1.0) || !(num7 <= 2147483647.0) || !(num8 <= 2147483647.0))
 			{
-				throw new TerraException(Messages.E110($"a re-ordered raster of {num7:N0} x {num8:N0} nodes"));
+				throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a re-ordered raster of {num7:N0} x {num8:N0} nodes")));
 			}
 			int cols2 = (int)num7;
 			int rows2 = (int)num8;
@@ -126,7 +126,7 @@ public sealed class AffineSource : IElevationSource, IDisposable
 		}
 		if ((num10 - num9 + 1.0) * (num12 - num11 + 1.0) > 400000000.0 || num10 - num9 + 1.0 > 2147483647.0 || num12 - num11 + 1.0 > 2147483647.0)
 		{
-			throw new TerraException(Messages.E110($"a re-gridded raster of {(num10 - num9 + 1.0) * (num12 - num11 + 1.0):N0} nodes"));
+			throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a re-gridded raster of {(num10 - num9 + 1.0) * (num12 - num11 + 1.0):N0} nodes")));
 		}
 		long num13 = (long)num9;
 		long num14 = (long)num10;

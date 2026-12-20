@@ -305,13 +305,13 @@ public static class PointVerifier
 		double num12 = item2 / Verifier.HeightFactor(xf);
 		double num13 = CutVertexLimit(Math.Max(Math.Max(Math.Abs(aoi.XMin), Math.Abs(aoi.XMax)), Math.Max(Math.Abs(aoi.YMin), Math.Abs(aoi.YMax))), item3);
 		List<Guarantee> list = new List<Guarantee>();
-		list.Add(new Guarantee("AC-1", "Point fidelity at vertices", (nodeCheck.MaxAbsAtVertices <= tolerance && nodeCheck.VerticesOnNodes >= num11 && num12 <= num13 + tolerance) ? "PASS" : "FAIL", $"{nodeCheck.VerticesOnNodes:N0} vertices sit on source points ({num11:N0} kept points lie inside the area); max |dz| = {nodeCheck.MaxAbsAtVertices:G6} m (tolerance {tolerance:G6} m); {item:N0} vertices where the area cuts the surface lie on it within {num12:G3} m. Points are snapped to a {report.LatticeMetres * 1000.0:G4} mm lattice before triangulation: horizontal snap error max {report.SnapMaxXY * 1000.0:F3} mm, RMS {report.SnapRmsXY * 1000.0:F3} mm; heights are not snapped."));
+		list.Add(new Guarantee("AC-1", "Point fidelity at vertices", (nodeCheck.MaxAbsAtVertices <= tolerance && nodeCheck.VerticesOnNodes >= num11 && num12 <= num13 + tolerance) ? "PASS" : "FAIL", System.FormattableString.Invariant($"{nodeCheck.VerticesOnNodes:N0} vertices sit on source points ({num11:N0} kept points lie inside the area); max |dz| = {nodeCheck.MaxAbsAtVertices:G6} m (tolerance {tolerance:G6} m); {item:N0} vertices where the area cuts the surface lie on it within {num12:G3} m. Points are snapped to a {report.LatticeMetres * 1000.0:G4} mm lattice before triangulation: horizontal snap error max {report.SnapMaxXY * 1000.0:F3} mm, RMS {report.SnapRmsXY * 1000.0:F3} mm; heights are not snapped.")));
 		double? placementDeviation = ctx.PlacementDeviation;
 		Guarantee item4;
 		if (placementDeviation.HasValue)
 		{
 			double valueOrDefault2 = placementDeviation.GetValueOrDefault();
-			item4 = new Guarantee("AC-2", "Placement agreement", (valueOrDefault2 <= 0.001) ? "PASS" : "FAIL", $"max disagreement = {valueOrDefault2:G6} m");
+			item4 = new Guarantee("AC-2", "Placement agreement", (valueOrDefault2 <= 0.001) ? "PASS" : "FAIL", System.FormattableString.Invariant($"max disagreement = {valueOrDefault2:G6} m"));
 		}
 		else
 		{
@@ -322,39 +322,39 @@ public static class PointVerifier
 		list.Add(new Guarantee("AC-4", "Nodata never silently elevation", "NA", "a point cloud has no nodata nodes; where no point of the selected classes exists the surface is interpolated between the nearest ones and stays inside their convex hull"));
 		if (flag4)
 		{
-			list.Add(new Guarantee("AC-5", "Surface stays within e of every source point", (nodeCheck.UncoveredUnexpected == 0L && num == 0L) ? "INFO" : "FAIL", $"thinning by {report.Thinning} ({report.ThinningParameter:G4} m) has no error bound by design; measured over {nodeCheck.NodesChecked:N0} points inside the area: max |dz| = {nodeCheck.MaxAbs:G6} m, RMS {nodeCheck.Rms:G4} m, mean {nodeCheck.Mean:G4} m; kept points not covered: {nodeCheck.UncoveredUnexpected}"));
+			list.Add(new Guarantee("AC-5", "Surface stays within e of every source point", (nodeCheck.UncoveredUnexpected == 0L && num == 0L) ? "INFO" : "FAIL", System.FormattableString.Invariant($"thinning by {report.Thinning} ({report.ThinningParameter:G4} m) has no error bound by design; measured over {nodeCheck.NodesChecked:N0} points inside the area: max |dz| = {nodeCheck.MaxAbs:G6} m, RMS {nodeCheck.Rms:G4} m, mean {nodeCheck.Mean:G4} m; kept points not covered: {nodeCheck.UncoveredUnexpected}")));
 		}
 		else
 		{
 			double num14 = (flag2 ? Math.Max(report.ErrorBound, tolerance) : tolerance);
 			bool flag5 = nodeCheck.MaxAbs <= num14 + 1E-12 && nodeCheck.UncoveredUnexpected == 0L && num == 0;
-			list.Add(new Guarantee("AC-5", "Surface stays within e of every source point", flag5 ? "PASS" : "FAIL", $"mode {ctx.Mode}; points {nodeCheck.NodesChecked:N0}; max |dz| = {nodeCheck.MaxAbs:G6} m (limit {num14:G6}); RMS {nodeCheck.Rms:G4}; mean {nodeCheck.Mean:G4}; worst point {nodeCheck.WorstCol}; points the model does not cover: {nodeCheck.UncoveredUnexpected}; non-finite coordinates: {num}; builder's residual {report.ResidualError:G6}"));
+			list.Add(new Guarantee("AC-5", "Surface stays within e of every source point", flag5 ? "PASS" : "FAIL", System.FormattableString.Invariant($"mode {ctx.Mode}; points {nodeCheck.NodesChecked:N0}; max |dz| = {nodeCheck.MaxAbs:G6} m (limit {num14:G6}); RMS {nodeCheck.Rms:G4}; mean {nodeCheck.Mean:G4}; worst point {nodeCheck.WorstCol}; points the model does not cover: {nodeCheck.UncoveredUnexpected}; non-finite coordinates: {num}; builder's residual {report.ResidualError:G6}")));
 		}
 		if (expectSolid)
 		{
 			bool flag6 = topologyReport.IsValidSolid && topologyReport.Components == 1;
 			bool flag7 = !ctx.ExpectGenusZero || topologyReport.EulerCharacteristic == 2;
 			bool flag8 = (!flag || num10 <= 1E-09) && num9 <= 1E-09 && num == 0L && (comparison?.Ok ?? true);
-			list.Add(new Guarantee("AC-6", "Closed, oriented, manifold solid with independent volume", (flag6 && flag7 && flag8) ? "PASS" : "FAIL", $"{topologyReport}; independent volume {(flag ? valueOrDefault.ToString("R", invariantCulture) : "n/a (no upward faces)")}; relative difference {num10:E2}; top-surface projected area vs the independently clipped convex hull: relative difference {num9:E2}" + ((comparison != null) ? ("; " + comparison.Describe()) : "")));
+			list.Add(new Guarantee("AC-6", "Closed, oriented, manifold solid with independent volume", (flag6 && flag7 && flag8) ? "PASS" : "FAIL", System.FormattableString.Invariant($"{topologyReport}; independent volume {(flag ? valueOrDefault.ToString("R", invariantCulture) : "n/a (no upward faces)")}; relative difference {num10:E2}; top-surface projected area vs the independently clipped convex hull: relative difference {num9:E2}") + ((comparison != null) ? ("; " + comparison.Describe()) : "")));
 		}
 		else
 		{
 			bool flag9 = num4 == 0L && num9 <= 1E-09 && num == 0;
-			list.Add(new Guarantee("AC-6", "Surface is a complete height field (surface-only build)", flag9 ? "PASS" : "FAIL", $"downward-facing triangles: {num4}; projected area {num2:R} vs {num8:R} for the area clipped by the convex hull of the kept points (relative difference {num9:E2}); no solid requested"));
+			list.Add(new Guarantee("AC-6", "Surface is a complete height field (surface-only build)", flag9 ? "PASS" : "FAIL", System.FormattableString.Invariant($"downward-facing triangles: {num4}; projected area {num2:R} vs {num8:R} for the area clipped by the convex hull of the kept points (relative difference {num9:E2}); no solid requested")));
 		}
-		list.Add(new Guarantee("AC-7", "Vertical exaggeration stamped", (xf.Exaggeration == 1.0 || ctx.ExaggerationStamped) ? "PASS" : "FAIL", $"exaggeration {xf.Exaggeration:G6}; stamped on the object/layer name, user text and this report: {((xf.Exaggeration == 1.0) ? "not required (1.000)" : ctx.ExaggerationStamped.ToString())}"));
+		list.Add(new Guarantee("AC-7", "Vertical exaggeration stamped", (xf.Exaggeration == 1.0 || ctx.ExaggerationStamped) ? "PASS" : "FAIL", System.FormattableString.Invariant($"exaggeration {xf.Exaggeration:G6}; stamped on the object/layer name, user text and this report: {((xf.Exaggeration == 1.0) ? "not required (1.000)" : ctx.ExaggerationStamped.ToString())}")));
 		string previousHash = ctx.PreviousHash;
 		list.Add((previousHash != null) ? new Guarantee("AC-8", "Reproducible geometry", (previousHash == text) ? "PASS" : "FAIL", $"hash {text.Substring(0, 16)}... vs previous {previousHash.Substring(0, Math.Min(16, previousHash.Length))}...") : new Guarantee("AC-8", "Reproducible geometry", "INFO", "hash " + text + " recorded. The surface depends only on the point coordinates and the options, never on file order or thread count."));
 		list.Add(new Guarantee("AC-9", "Report does not claim better than the source", "PASS", "This report states that the model reproduces the classified source points under the stated rules; it does not improve on the source accuracy. " + SourceAccuracy.Statement(ctx.Attribution)));
 		list.Add(new Guarantee("AC-10", "Ground only by default", ctx.ProductIsGround ? "PASS" : "FAIL", "point classes used: " + ctx.Product));
-		List<string> list2 = new List<string> { $"Point-cloud surface: {report.InputPoints:N0} points read, {report.Duplicates:N0} duplicate lattice positions reduced to the lowest, {report.WorkPoints:N0} used, {report.KeptVertices:N0} kept as vertices; thinning {report.Thinning}." };
+		List<string> list2 = new List<string> { System.FormattableString.Invariant($"Point-cloud surface: {report.InputPoints:N0} points read, {report.Duplicates:N0} duplicate lattice positions reduced to the lowest, {report.WorkPoints:N0} used, {report.KeptVertices:N0} kept as vertices; thinning {report.Thinning}.") };
 		if (xf.RotationDeg != 0.0)
 		{
 			list2.Add($"Rotation {xf.RotationDeg}° applied: expected values are the source passed through the same transform.");
 		}
 		if (xf.Scale != 1.0)
 		{
-			list2.Add($"Scale {xf.Scale:R} applied: verification compares the scaled model with the scaled source.");
+			list2.Add(System.FormattableString.Invariant($"Scale {xf.Scale:R} applied: verification compares the scaled model with the scaled source."));
 		}
 		if (!xf.IsIdentityZ)
 		{

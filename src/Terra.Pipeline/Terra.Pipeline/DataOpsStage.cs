@@ -160,7 +160,7 @@ public static class DataOpsStage
 				{
 					list2.Add("FLATTENED");
 				}
-				messages.Add(new Msg("W353", Severity.Warn, $"Water areas were flattened to exactly 0 m ({waterReport.Flattened:N0} nodes changed, up to {waterReport.MaxChange:G6} m).", waterReport.Describe(), "Heights at those nodes no longer equal the data; the model is labelled FLATTENED."));
+				messages.Add(new Msg("W353", Severity.Warn, System.FormattableString.Invariant($"Water areas were flattened to exactly 0 m ({waterReport.Flattened:N0} nodes changed, up to {waterReport.MaxChange:G6} m)."), waterReport.Describe(), "Heights at those nodes no longer equal the data; the model is labelled FLATTENED."));
 			}
 			list.Add(waterReport.Describe());
 			log.Add("water", waterReport.Describe());
@@ -206,7 +206,7 @@ public static class DataOpsStage
 			log.Add("nodata", fillReport.Describe());
 			if (fillReport.Remaining > 0)
 			{
-				messages.Add(new Msg("W351", Severity.Warn, $"{fillReport.Remaining:N0} nodata nodes were left void (holes deeper than the maximum fill distance or outside the other source).", fillReport.Describe(), "Raise the maximum fill distance or choose another method."));
+				messages.Add(new Msg("W351", Severity.Warn, System.FormattableString.Invariant($"{fillReport.Remaining:N0} nodata nodes were left void (holes deeper than the maximum fill distance or outside the other source)."), fillReport.Describe(), "Raise the maximum fill distance or choose another method."));
 			}
 		}
 		double num = 0.0;

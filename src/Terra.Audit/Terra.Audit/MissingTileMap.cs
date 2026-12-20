@@ -46,7 +46,7 @@ public static class MissingTileMap
 			{
 				return "the area of interest does not touch it: no effect on the model";
 			}
-			return $"the area of interest overlaps it by {m.AoiOverlapM2:N0} m2 ({100.0 * m.AoiOverlapFraction:0.#} % of the area): that part has no data and will be clipped or left void";
+			return System.FormattableString.Invariant($"the area of interest overlaps it by {m.AoiOverlapM2:N0} m2 ({100.0 * m.AoiOverlapFraction:0.#} % of the area): that part has no data and will be clipped or left void");
 		}
 		return "effect on the area of interest not known (no area chosen yet)";
 	}

@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -37,16 +38,16 @@ public sealed class TerrainSettings : TerraCommand
 		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0424: Invalid comparison between Unknown and I4
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Settings");
-		int num = ((GetBaseClass)val).AddOption("SavePreset");
-		int num2 = ((GetBaseClass)val).AddOption("LoadPreset");
-		int num3 = ((GetBaseClass)val).AddOption("ResetDefaults");
-		int num4 = ((GetBaseClass)val).AddOption("Log");
-		int num5 = ((GetBaseClass)val).AddOption("LogLevel", TerraPlugin.CurrentLogLevel.ToString());
-		int num6 = ((GetBaseClass)val).AddOption("LogRedact", TerraPlugin.LogRedact ? "Yes" : "No");
-		int num7 = ((GetBaseClass)val).AddOption("ExportPreset");
-		int num8 = ((GetBaseClass)val).AddOption("ImportPreset");
-		int num9 = ((GetBaseClass)val).AddOption("TextSize", $"{(int)Math.Round(Accessibility.FontScale * 100.0)}%");
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainsettings.01"));
+		int num = ((GetBaseClass)val).AddOption(Ui.Opt("SavePreset"));
+		int num2 = ((GetBaseClass)val).AddOption(Ui.Opt("LoadPreset"));
+		int num3 = ((GetBaseClass)val).AddOption(Ui.Opt("ResetDefaults"));
+		int num4 = ((GetBaseClass)val).AddOption(Ui.Opt("Log"));
+		int num5 = ((GetBaseClass)val).AddOption(Ui.Opt("LogLevel"), Ui.Val(TerraPlugin.CurrentLogLevel.ToString()));
+		int num6 = ((GetBaseClass)val).AddOption(Ui.Opt("LogRedact"), Ui.Val(TerraPlugin.LogRedact ? "Yes" : "No"));
+		int num7 = ((GetBaseClass)val).AddOption(Ui.Opt("ExportPreset"));
+		int num8 = ((GetBaseClass)val).AddOption(Ui.Opt("ImportPreset"));
+		int num9 = ((GetBaseClass)val).AddOption(Ui.Opt("TextSize"), Ui.Val($"{(int)Math.Round(Accessibility.FontScale * 100.0)}%"));
 		((GetBaseClass)val).AcceptNothing(true);
 		if ((int)val.Get() == 3)
 		{
@@ -54,7 +55,8 @@ public sealed class TerrainSettings : TerraCommand
 			if (index == num)
 			{
 				GetString val2 = new GetString();
-				((GetBaseClass)val2).SetCommandPrompt("Preset name");
+				val2.AcceptNothing(true);
+				((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainsettings.02"));
 				if ((int)val2.GetLiteralString() == 13)
 				{
 					TerraPlugin.Instance.SavePreset(((GetBaseClass)val2).StringResult(), TerraPlugin.Instance.LoadDefaults());
@@ -65,11 +67,12 @@ public sealed class TerrainSettings : TerraCommand
 				List<string> list = TerraPlugin.Instance.PresetNames.ToList();
 				if (list.Count == 0)
 				{
-					RhinoApp.WriteLine("No presets saved.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainsettings.03"));
 					return (Result)2;
 				}
 				GetString val3 = new GetString();
-				((GetBaseClass)val3).SetCommandPrompt("Preset (" + string.Join(", ", list) + ")");
+				val3.AcceptNothing(true);
+				((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terrainsettings.04") + string.Join(", ", list) + ")");
 				if ((int)val3.GetLiteralString() == 13)
 				{
 					Job job = TerraPlugin.Instance.LoadPreset(((GetBaseClass)val3).StringResult());
@@ -86,20 +89,21 @@ public sealed class TerrainSettings : TerraCommand
 			else if (index == num5)
 			{
 				GetOption val4 = new GetOption();
-				((GetBaseClass)val4).SetCommandPrompt("Log level");
-				((GetBaseClass)val4).AddOptionList("Level", (IEnumerable<string>)Compat.EnumGetNames<LogLevel>(), Math.Max(0, Array.IndexOf(Compat.EnumGetNames<LogLevel>(), TerraPlugin.CurrentLogLevel.ToString())));
+				val4.AcceptNothing(true);
+				((GetBaseClass)val4).SetCommandPrompt(Loc.T("cmd.terrainsettings.05"));
+				((GetBaseClass)val4).AddOptionList(Ui.Opt("Level"), Ui.OptList((IEnumerable<string>)Compat.EnumGetNames<LogLevel>()), Math.Max(0, Array.IndexOf(Compat.EnumGetNames<LogLevel>(), TerraPlugin.CurrentLogLevel.ToString())));
 				if ((int)val4.Get() == 3)
 				{
 					TerraPlugin.CurrentLogLevel = Compat.EnumParse<LogLevel>(Compat.EnumGetNames<LogLevel>()[((GetBaseClass)val4).Option().CurrentListOptionIndex]);
 					((PlugIn)TerraPlugin.Instance).Settings.SetInteger("logLevel", (int)TerraPlugin.CurrentLogLevel);
-					RhinoApp.WriteLine($"Log level: {TerraPlugin.CurrentLogLevel}.");
+					RhinoApp.WriteLine(Loc.F("cmd.terrainsettings.06", TerraPlugin.CurrentLogLevel));
 				}
 			}
 			else if (index == num6)
 			{
 				TerraPlugin.LogRedact = !TerraPlugin.LogRedact;
 				((PlugIn)TerraPlugin.Instance).Settings.SetBool("logRedact", TerraPlugin.LogRedact);
-				RhinoApp.WriteLine(TerraPlugin.LogRedact ? "Personal paths and the user name are removed from the log." : "The log keeps full paths.");
+				RhinoApp.WriteLine(TerraPlugin.LogRedact ? Loc.T("cmd.terrainsettings.07") : Loc.T("cmd.terrainsettings.08"));
 			}
 			else if (index == num7)
 			{
@@ -110,7 +114,7 @@ public sealed class TerrainSettings : TerraCommand
 				}
 				Job job2 = TerraPlugin.Instance.LoadDefaults();
 				File.WriteAllText(text, job2.ToJson());
-				RhinoApp.WriteLine("Preset saved: " + text);
+				RhinoApp.WriteLine(Loc.T("cmd.terrainsettings.09") + text);
 			}
 			else if (index == num8)
 			{
@@ -123,12 +127,13 @@ public sealed class TerrainSettings : TerraCommand
 				TerraPlugin.Instance.SaveDefaults(j);
 				string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(text2);
 				TerraPlugin.Instance.SavePreset(fileNameWithoutExtension, j);
-				RhinoApp.WriteLine("Preset '" + fileNameWithoutExtension + "' imported and applied to the defaults.");
+				RhinoApp.WriteLine(Loc.T("cmd.terrainsettings.10") + fileNameWithoutExtension + Loc.T("cmd.terrainsettings.11"));
 			}
 			else if (index == num9)
 			{
 				GetNumber val5 = new GetNumber();
-				((GetBaseClass)val5).SetCommandPrompt("Text size of the wizard in percent (75 to 200)");
+				val5.AcceptNothing(true);
+				((GetBaseClass)val5).SetCommandPrompt(Loc.T("cmd.terrainsettings.12"));
 				((GetBaseClass)val5).SetDefaultNumber(Accessibility.FontScale * 100.0);
 				val5.SetLowerLimit(75.0, false);
 				val5.SetUpperLimit(200.0, false);
@@ -136,7 +141,7 @@ public sealed class TerrainSettings : TerraCommand
 				{
 					Accessibility.FontScale = ((GetBaseClass)val5).Number() / 100.0;
 					((PlugIn)TerraPlugin.Instance).Settings.SetDouble("uiScale", Accessibility.FontScale);
-					RhinoApp.WriteLine($"Text size set to {((GetBaseClass)val5).Number():0}% (applies the next time the wizard opens).");
+					RhinoApp.WriteLine(Loc.F("cmd.terrainsettings.13", ((GetBaseClass)val5).Number()));
 				}
 			}
 			else if (index == num4)

@@ -72,6 +72,7 @@ public sealed class TerrainCity : TerraCommand
 			if (string.IsNullOrWhiteSpace(model.FileCrs))
 			{
 				Rhino.Input.Custom.GetString g = new Rhino.Input.Custom.GetString();
+				g.AcceptNothing(true);
 				g.SetCommandPrompt(Loc.T("city.cmd.crs"));
 				if (g.Get() != Rhino.Input.GetResult.String)
 				{

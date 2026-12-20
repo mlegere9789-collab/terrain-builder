@@ -39,7 +39,7 @@ public static class MessageLocalization
 			if (Localization.Table("en").TryGetValue("msg." + code + ".en" + sfx, out string value2))
 			{
 				string input = Regex.Escape(value2);
-				input = Regex.Replace(input, "\\\\\\{(\\d+)\\}", (Match m) => "(?<n" + m.Groups[1].Value + ">.*?)");
+				input = Regex.Replace(input, "\\\\\\{(\\d+)\\}", (Match m) => "(?<n" + m.Groups[1].Value + ">.*?)", RegexOptions.CultureInvariant);
 				regex = new Regex("^" + input + "$", RegexOptions.Singleline | RegexOptions.CultureInvariant);
 			}
 			return Patterns[key] = regex;
@@ -67,7 +67,7 @@ public static class MessageLocalization
 				{
 					Group group = match.Groups["n" + x.Groups[1].Value];
 					return (group == null || !group.Success) ? x.Value : group.Value;
-				});
+				}, RegexOptions.CultureInvariant);
 				string fix = m.Fix;
 				if (readOnlyDictionary.TryGetValue("msg." + m.Code + ".fix" + item, out var value2) && readOnlyDictionary2.TryGetValue("msg." + m.Code + ".fixen" + item, out var value3) && value3 == m.Fix)
 				{

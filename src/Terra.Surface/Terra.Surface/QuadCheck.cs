@@ -16,6 +16,6 @@ public sealed record QuadCheck(long NodesChecked, long Missing, double MaxAbs, l
 
 	public override string ToString()
 	{
-		return $"{NodesChecked:N0} nodes checked, {Missing} missing, max |dz| {MaxAbs:G6}, non-finite {NonFinite}, bad quads {BadQuads}, quads {Quads} of {ExpectedQuads} expected";
+		return System.FormattableString.Invariant($"{NodesChecked:N0} nodes checked, {Missing} missing, max |dz| {MaxAbs:G6}, non-finite {NonFinite}, bad quads {BadQuads}, quads {Quads} of {ExpectedQuads} expected");
 	}
 }

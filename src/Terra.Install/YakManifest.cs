@@ -142,7 +142,7 @@ public sealed class YakManifest
 		{
 			if (block != null)
 			{
-				Set(m, block, folded ? Regex.Replace(blockText.ToString().Trim(), @"\s*\n\s*", " ") : blockText.ToString().Trim());
+				Set(m, block, folded ? Regex.Replace(blockText.ToString().Trim(), @"\s*\n\s*", " ", RegexOptions.CultureInvariant) : blockText.ToString().Trim());
 				block = null;
 				blockText.Clear();
 			}

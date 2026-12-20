@@ -136,9 +136,9 @@ public sealed class HdrRasterSource : IRawRaster, IElevationSource, IDisposable
 			return true;
 		}
 		string input = text.ToUpperInvariant();
-		if (Regex.IsMatch(input, "(^|\\n)\\s*NCOLS\\s+\\d+") && Regex.IsMatch(input, "(^|\\n)\\s*NROWS\\s+\\d+"))
+		if (Regex.IsMatch(input, "(^|\\n)\\s*NCOLS\\s+\\d+", RegexOptions.CultureInvariant) && Regex.IsMatch(input, "(^|\\n)\\s*NROWS\\s+\\d+", RegexOptions.CultureInvariant))
 		{
-			return Regex.IsMatch(input, "(^|\\n)\\s*(NBITS|ULXMAP|BYTEORDER|LAYOUT|NBANDS)\\s+");
+			return Regex.IsMatch(input, "(^|\\n)\\s*(NBITS|ULXMAP|BYTEORDER|LAYOUT|NBANDS)\\s+", RegexOptions.CultureInvariant);
 		}
 		return false;
 	}
@@ -414,7 +414,7 @@ public sealed class HdrRasterSource : IRawRaster, IElevationSource, IDisposable
 		}
 		if ((long)p.Cols * (long)p.Rows > 2000000000)
 		{
-			throw new TerraException(Messages.E110($"a raster of {(long)p.Cols * (long)p.Rows:N0} nodes"));
+			throw new TerraException(Messages.E110(System.FormattableString.Invariant($"a raster of {(long)p.Cols * (long)p.Rows:N0} nodes")));
 		}
 		switch (p.Layout)
 		{

@@ -39,7 +39,7 @@ public abstract class TerraBackgroundComponent<TResult> : TerraComponent where T
 		{
 			WorkProgress lastProgress = backgroundJob.LastProgress;
 			((GH_Component)this).Message = "working";
-			((GH_ActiveObject)this).AddRuntimeMessage((GH_RuntimeMessageLevel)255, $"Working in the background ({backgroundJob.Elapsed.TotalSeconds:F0} s{((lastProgress != null && lastProgress.Step.Length > 0) ? (", " + lastProgress.Step) : "")}). Grasshopper stays usable; Esc or Run = false stops it. The outputs appear when it is done.");
+			((GH_ActiveObject)this).AddRuntimeMessage((GH_RuntimeMessageLevel)255, System.FormattableString.Invariant($"Working in the background ({backgroundJob.Elapsed.TotalSeconds:F0} s{((lastProgress != null && lastProgress.Step.Length > 0) ? (", " + lastProgress.Step) : "")}). Grasshopper stays usable; Esc or Run = false stops it. The outputs appear when it is done."));
 			return false;
 		}
 		case WorkStatus.Completed:

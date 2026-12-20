@@ -20,7 +20,7 @@ public static class PhotoMessages
 				double valueOrDefault = georefRmsMetres.GetValueOrDefault();
 				if (valueOrDefault > 2.0 * Math.Max(1E-09, im.GroundPixelSize))
 				{
-					yield return new Msg("W313", Severity.Warn, $"The control points of {i} fit with an RMS of {valueOrDefault:0.##} m, more than two photo pixels ({im.GroundPixelSize:0.###} m).", i, "Check the control point pairs, or use the projective model for a distorted scan.");
+					yield return new Msg("W313", Severity.Warn, System.FormattableString.Invariant($"The control points of {i} fit with an RMS of {valueOrDefault:0.##} m, more than two photo pixels ({im.GroundPixelSize:0.###} m)."), i, "Check the control point pairs, or use the projective model for a distorted scan.");
 				}
 			}
 			if (im.Decimation > 1)
@@ -36,7 +36,7 @@ public static class PhotoMessages
 				double valueOrDefault2 = georefRmsMetres.GetValueOrDefault();
 				if (valueOrDefault2 > 3.0)
 				{
-					yield return new Msg("W314", Severity.Warn, $"The camera of {cam.Name} reproduces its control points with an RMS of {valueOrDefault2:0.#} px.", cam.Name, "Check the control points and the focal length; texture alignment will show the error.");
+					yield return new Msg("W314", Severity.Warn, System.FormattableString.Invariant($"The camera of {cam.Name} reproduces its control points with an RMS of {valueOrDefault2:0.#} px."), cam.Name, "Check the control points and the focal length; texture alignment will show the error.");
 				}
 			}
 		}

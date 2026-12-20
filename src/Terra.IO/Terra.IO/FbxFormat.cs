@@ -461,7 +461,7 @@ public static class FbxFormat
 		else
 		{
 			string @string = Encoding.UTF8.GetString(array);
-			Match match = Regex.Match(@string, "^;\\s*FBX\\s+(\\d+)\\.(\\d+)\\.(\\d+)");
+			Match match = Regex.Match(@string, "^;\\s*FBX\\s+(\\d+)\\.(\\d+)\\.(\\d+)", RegexOptions.CultureInvariant);
 			if (!match.Success)
 			{
 				list.Add("not an FBX file (no binary magic and no ASCII header comment)");

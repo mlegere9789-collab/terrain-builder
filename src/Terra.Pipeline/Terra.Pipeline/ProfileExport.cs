@@ -85,7 +85,7 @@ public static class ProfileExport
 			zmax = zmin + 1.0;
 		}
 		string value = string.Join(" ", p.Select(((double d, double z) q) => X(q.d) + "," + Y(q.z)));
-		string text = $"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{N(w)}\" height=\"{N(h)}\" viewBox=\"0 0 {N(w)} {N(h)}\"><title>{esc(title)}</title><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"{value}\" fill=\"none\" stroke=\"#a84400\" stroke-width=\"2\"/><text x=\"{N(i)}\" y=\"20\" font-family=\"sans-serif\" font-size=\"13\">{esc(title)}: length {dmax:0.##} m, height {zmin:0.##} to {zmax:0.##} m</text>" + ((attribution == null) ? "" : $"<text x=\"{N(i)}\" y=\"{N(h - 8.0)}\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#666\">{esc(Credit.Line(attribution))}</text>") + "</svg>";
+		string text = System.FormattableString.Invariant($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{N(w)}\" height=\"{N(h)}\" viewBox=\"0 0 {N(w)} {N(h)}\"><title>{esc(title)}</title><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><polyline points=\"{value}\" fill=\"none\" stroke=\"#a84400\" stroke-width=\"2\"/><text x=\"{N(i)}\" y=\"20\" font-family=\"sans-serif\" font-size=\"13\">{esc(title)}: length {dmax:0.##} m, height {zmin:0.##} to {zmax:0.##} m</text>") + ((attribution == null) ? "" : $"<text x=\"{N(i)}\" y=\"{N(h - 8.0)}\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#666\">{esc(Credit.Line(attribution))}</text>") + "</svg>";
 		if (attribution != null)
 		{
 			return Credit.SvgDesc(text, attribution);

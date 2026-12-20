@@ -532,9 +532,9 @@ public static class DataOpsCommands
 			switch (x.Shape)
 			{
 			case AoiShape.Rectangle:
-				return $"rectangle {x.XMin:F2},{x.YMin:F2} to {x.XMax:F2},{x.YMax:F2}";
+				return System.FormattableString.Invariant($"rectangle {x.XMin:F2},{x.YMin:F2} to {x.XMax:F2},{x.YMax:F2}");
 			case AoiShape.Circle:
-				return $"circle centre {x.CenterX:F2},{x.CenterY:F2} radius {x.Radius:F2}";
+				return System.FormattableString.Invariant($"circle centre {x.CenterX:F2},{x.CenterY:F2} radius {x.Radius:F2}");
 			default:
 			{
 				DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(37, 5);
@@ -566,7 +566,7 @@ public static class DataOpsCommands
 		case "list":
 			foreach (RecentEntry item in recentStore.List())
 			{
-				o.WriteLine($"{(item.Pinned ? "*" : " ")} {item.Kind,-6} {item.LastUsedUtc:yyyy-MM-dd HH:mm}  {item.Path}{(RecentStore.Exists(item) ? "" : "  (missing)")}");
+				o.WriteLine(System.FormattableString.Invariant($"{(item.Pinned ? "*" : " ")} {item.Kind,-6} {item.LastUsedUtc:yyyy-MM-dd HH:mm}  {item.Path}{(RecentStore.Exists(item) ? "" : "  (missing)")}"));
 			}
 			if (recentStore.List().Count == 0)
 			{
@@ -645,7 +645,7 @@ public static class DataOpsCommands
 		Console.Error.WriteLine();
 		foreach (PartSummary part in jobRunSummary.Parts)
 		{
-			o.WriteLine($"{part.Layer}: {part.Status}  vertices {part.Vertices:N0}  faces {part.Faces:N0}  max |dz| {part.MaxAbsDz:G6} m  hash {part.Hash.Substring(0, Math.Min(16, part.Hash.Length))}");
+			o.WriteLine(System.FormattableString.Invariant($"{part.Layer}: {part.Status}  vertices {part.Vertices:N0}  faces {part.Faces:N0}  max |dz| {part.MaxAbsDz:G6} m  hash {part.Hash.Substring(0, Math.Min(16, part.Hash.Length))}"));
 			foreach (GuaranteeSummary guarantee in part.Guarantees)
 			{
 				o.WriteLine($"   {guarantee.Id} {guarantee.Status}  {guarantee.Detail}");
@@ -657,7 +657,7 @@ public static class DataOpsCommands
 		}
 		foreach (ExportSummary export in jobRunSummary.Exports)
 		{
-			o.WriteLine($"   export {export.Format}: re-import max diff {export.ReimportMaxDiff:G6} m (tol {export.Tolerance:G6}) {(export.Passed ? "PASS" : "FAIL")}");
+			o.WriteLine(System.FormattableString.Invariant($"   export {export.Format}: re-import max diff {export.ReimportMaxDiff:G6} m (tol {export.Tolerance:G6}) {(export.Passed ? "PASS" : "FAIL")}"));
 		}
 		if (jobRunSummary.Error != null)
 		{

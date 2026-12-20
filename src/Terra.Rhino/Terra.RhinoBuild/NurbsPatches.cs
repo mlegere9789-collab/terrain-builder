@@ -83,7 +83,7 @@ public static class NurbsPatches
 			}
 			if (num > Math.Max(joinTolerance, 1E-06) * 10.0)
 			{
-				throw new TerraException(new Msg("E501", Severity.Block, "NURBS patch does not pass through its nodes.", $"residual {num:G4}", "Use a mesh mode."));
+				throw new TerraException(new Msg("E501", Severity.Block, "NURBS patch does not pass through its nodes.", System.FormattableString.Invariant($"residual {num:G4}"), "Use a mesh mode."));
 			}
 			for (int l = num3; l < num4; l += Math.Max(1, (num4 - num3) / 8))
 			{

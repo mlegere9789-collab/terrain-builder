@@ -1,3 +1,4 @@
+using Terra.UI;
 using System.Collections.Generic;
 using System.Linq;
 using Rhino;
@@ -34,10 +35,11 @@ public sealed class TerrainStylePreset : TerraCommand
 		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Style preset");
-		int num = ((GetBaseClass)val).AddOption("Bundled");
-		int num2 = ((GetBaseClass)val).AddOption("Import");
-		((GetBaseClass)val).AddOption("Export");
+		val.AcceptNothing(true);
+		((GetBaseClass)val).SetCommandPrompt(Loc.T("cmd.terrainstylepreset.01"));
+		int num = ((GetBaseClass)val).AddOption(Ui.Opt("Bundled"));
+		int num2 = ((GetBaseClass)val).AddOption(Ui.Opt("Import"));
+		((GetBaseClass)val).AddOption(Ui.Opt("Export"));
 		if ((int)val.Get() == 3)
 		{
 			int index = ((GetBaseClass)val).Option().Index;
@@ -48,7 +50,8 @@ public sealed class TerrainStylePreset : TerraCommand
 				{
 					List<string> values = StylePresetLibrary.Bundled.Select((StylePreset p) => p.Name).ToList();
 					GetString val2 = new GetString();
-					((GetBaseClass)val2).SetCommandPrompt("Preset (" + string.Join(", ", values) + ")");
+					val2.AcceptNothing(true);
+					((GetBaseClass)val2).SetCommandPrompt(Loc.T("cmd.terrainsettings.04") + string.Join(", ", values) + ")");
 					if ((int)val2.GetLiteralString() != 13)
 					{
 						return (Result)1;
@@ -56,12 +59,12 @@ public sealed class TerrainStylePreset : TerraCommand
 					StylePreset stylePreset = StylePresetLibrary.Find(((GetBaseClass)val2).StringResult().Trim());
 					if (stylePreset == null)
 					{
-						RhinoApp.WriteLine("No such preset.");
+						RhinoApp.WriteLine(Loc.T("cmd.terrainstylepreset.02"));
 						return (Result)3;
 					}
 					stylePreset.ApplyTo(job);
 					TerraPlugin.Instance.SaveDefaults(job);
-					RhinoApp.WriteLine("Preset '" + stylePreset.Name + "' applied to the defaults.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainsettings.10") + stylePreset.Name + Loc.T("cmd.terrainstylepreset.03"));
 				}
 				else if (index == num2)
 				{
@@ -73,7 +76,7 @@ public sealed class TerrainStylePreset : TerraCommand
 					StylePreset.ImportResult importResult = StylePreset.Load(text);
 					importResult.Preset.ApplyTo(job);
 					TerraPlugin.Instance.SaveDefaults(job);
-					RhinoApp.WriteLine("Preset '" + importResult.Preset.Name + "' imported.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainsettings.10") + importResult.Preset.Name + Loc.T("cmd.terrainstylepreset.04"));
 					if (importResult.UnknownMembers.Count > 0)
 					{
 						RhinoApp.WriteLine(Messages_W701(importResult));
@@ -82,7 +85,8 @@ public sealed class TerrainStylePreset : TerraCommand
 				else
 				{
 					GetString val3 = new GetString();
-					((GetBaseClass)val3).SetCommandPrompt("Preset name");
+					val3.AcceptNothing(true);
+					((GetBaseClass)val3).SetCommandPrompt(Loc.T("cmd.terrainsettings.02"));
 					((GetBaseClass)val3).SetDefaultString("My style");
 					if ((int)val3.GetLiteralString() != 13)
 					{
@@ -94,7 +98,7 @@ public sealed class TerrainStylePreset : TerraCommand
 						return (Result)1;
 					}
 					StylePreset.FromJob(job, ((GetBaseClass)val3).StringResult()).Save(text2);
-					RhinoApp.WriteLine("Preset saved: " + text2);
+					RhinoApp.WriteLine(Loc.T("cmd.terrainsettings.09") + text2);
 				}
 			}
 			catch (TerraException ex)

@@ -123,7 +123,7 @@ public sealed class TextureSet
 			return PngEncoder.Encode(textureTile.Rgba, textureTile.Width, textureTile.Height, textureTile.HasAlpha, new(string, string)[2]
 			{
 				("Software", "Terrain Builder"),
-				("Comment", $"planar texture, tile {tile}, pixel {PixelSize:R} m, origin {textureTile.X0:R},{textureTile.Y1:R} {Crs}")
+				("Comment", System.FormattableString.Invariant($"planar texture, tile {tile}, pixel {PixelSize:R} m, origin {textureTile.X0:R},{textureTile.Y1:R} {Crs}"))
 			});
 		}
 		return JpegEncoder.Encode(textureTile.Rgba, textureTile.Width, textureTile.Height, JpegQuality);

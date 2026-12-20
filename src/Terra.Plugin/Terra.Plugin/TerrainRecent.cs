@@ -1,3 +1,4 @@
+using Terra.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -30,21 +31,22 @@ public sealed class TerrainRecent : TerraCommand
 		IReadOnlyList<RecentEntry> readOnlyList = recentStore.List();
 		if (readOnlyList.Count == 0)
 		{
-			RhinoApp.WriteLine("No recent sources yet.");
+			RhinoApp.WriteLine(Loc.T("cmd.terrainrecent.01"));
 			return (Result)2;
 		}
 		GetOption go = new GetOption();
-		((GetBaseClass)go).SetCommandPrompt("Recent sources and favourites");
+		((GetBaseClass)go).SetCommandPrompt(Loc.T("cmd.terrainrecent.02"));
 		((GetBaseClass)go).AcceptNothing(true);
-		List<int> list = readOnlyList.Select((RecentEntry e, int i) => ((GetBaseClass)go).AddOption("Item" + (i + 1), (e.Pinned ? "* " : "") + e.Path)).ToList();
+		List<int> list = readOnlyList.Select((RecentEntry e, int i) => ((GetBaseClass)go).AddOption(Ui.Opt("Item") + (i + 1), (e.Pinned ? "* " : "") + e.Path)).ToList();
 		if ((int)go.Get() == 3)
 		{
 			RecentEntry recentEntry = readOnlyList[list.IndexOf(((GetBaseClass)go).Option().Index)];
 			GetOption val = new GetOption();
+			val.AcceptNothing(true);
 			((GetBaseClass)val).SetCommandPrompt(recentEntry.Path);
-			((GetBaseClass)val).AddOption("Use");
+			((GetBaseClass)val).AddOption(Ui.Opt("Use"));
 			int num = ((GetBaseClass)val).AddOption(recentEntry.Pinned ? "Unpin" : "Pin");
-			int num2 = ((GetBaseClass)val).AddOption("Remove");
+			int num2 = ((GetBaseClass)val).AddOption(Ui.Opt("Remove"));
 			if ((int)val.Get() == 3)
 			{
 				int index = ((GetBaseClass)val).Option().Index;
@@ -67,7 +69,7 @@ public sealed class TerrainRecent : TerraCommand
 						}
 						catch (Exception ex) when (((ex is IOException || ex is JsonException || ex is TerraException) ? 1 : 0) != 0)
 						{
-							RhinoApp.WriteLine("Cannot open: " + ex.Message);
+							RhinoApp.WriteLine(Loc.T("cmd.terrainrecent.03") + ex.Message);
 							return (Result)3;
 						}
 					}
@@ -83,7 +85,7 @@ public sealed class TerrainRecent : TerraCommand
 					}
 					TerraPlugin.Instance.SaveDefaults(job);
 					recentStore.Touch(recentEntry.Path, recentEntry.Kind);
-					RhinoApp.WriteLine("Loaded into the defaults. Run Terrain or TerrainBuild.");
+					RhinoApp.WriteLine(Loc.T("cmd.terrainrecent.04"));
 				}
 				return (Result)0;
 			}

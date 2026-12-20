@@ -264,7 +264,7 @@ public sealed class PlyPointCloud : ScannedPointCloud
 		base.FormatName = FormattableString.Invariant($"PLY {text}, {v.Count:N0} vertices") + ((FaceCount > 0) ? FormattableString.Invariant($" ({FaceCount:N0} faces ignored)") : "");
 		foreach (string item2 in list2)
 		{
-			string text2 = CrsText.ToEpsg(Regex.Match(item2, "EPSG\\s*[:=]\\s*\\d{4,6}", RegexOptions.IgnoreCase).Value.Replace("=", ":").Replace(" ", ""));
+			string text2 = CrsText.ToEpsg(Regex.Match(item2, "EPSG\\s*[:=]\\s*\\d{4,6}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant).Value.Replace("=", ":").Replace(" ", ""));
 			if (text2.Length > 0)
 			{
 				base.Crs = text2;

@@ -123,7 +123,7 @@ public static class TerraApi
 				list.Add(exportResult.Path);
 				if (!exportResult.Passed)
 				{
-					list2.Add($"{exportResult.Path}: re-imported difference {exportResult.ReimportMaxDiff:G6} m exceeds {exportResult.Tolerance:G6} m");
+					list2.Add(System.FormattableString.Invariant($"{exportResult.Path}: re-imported difference {exportResult.ReimportMaxDiff:G6} m exceeds {exportResult.Tolerance:G6} m"));
 				}
 			}
 		}

@@ -252,6 +252,6 @@ public sealed class ShellField
 
 	public string Describe()
 	{
-		return string.Format(CultureInfo.InvariantCulture, "parallel offset along {0}vertex normals, thickness {1:R} m (model space, exaggeration {2:R}){3}", (Iterations == 0) ? "exact " : "", Thickness, Exaggeration, (Iterations == 0) ? "" : $"; the exact normals fold at this thickness on this terrain, so they were smoothed with {Iterations} averaging passes (largest change {MaxAngleDegrees:F1} degrees)");
+		return string.Format(CultureInfo.InvariantCulture, "parallel offset along {0}vertex normals, thickness {1:R} m (model space, exaggeration {2:R}){3}", (Iterations == 0) ? "exact " : "", Thickness, Exaggeration, (Iterations == 0) ? "" : System.FormattableString.Invariant($"; the exact normals fold at this thickness on this terrain, so they were smoothed with {Iterations} averaging passes (largest change {MaxAngleDegrees:F1} degrees)"));
 	}
 }

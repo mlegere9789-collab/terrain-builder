@@ -291,7 +291,7 @@ public static class Fuzzer
 				{
 					num3++;
 					worker = new Worker();
-					list.Add(Fail(reader, num7, "HANG", $"no result within {timeout.Value.TotalSeconds:F0} s (seed {item}, {array.Length} bytes)", array, saveFailuresTo, extension));
+					list.Add(Fail(reader, num7, "HANG", System.FormattableString.Invariant($"no result within {timeout.Value.TotalSeconds:F0} s (seed {item}, {array.Length} bytes)"), array, saveFailuresTo, extension));
 				}
 				else
 				{
@@ -315,7 +315,7 @@ public static class Fuzzer
 					}
 					if (result.Allocated > num8)
 					{
-						list.Add(Fail(reader, num7, "UNBOUNDED ALLOCATION", $"{(double)result.Allocated / 1048576.0:F0} MB allocated for a {array.Length}-byte file (limit {(double)num8 / 1048576.0:F0} MB; seed {item})", array, saveFailuresTo, extension));
+						list.Add(Fail(reader, num7, "UNBOUNDED ALLOCATION", System.FormattableString.Invariant($"{(double)result.Allocated / 1048576.0:F0} MB allocated for a {array.Length}-byte file (limit {(double)num8 / 1048576.0:F0} MB; seed {item})"), array, saveFailuresTo, extension));
 					}
 					if (num7 < seeds.Count && result.Error != null)
 					{

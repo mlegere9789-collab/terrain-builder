@@ -53,7 +53,7 @@ internal sealed class BoundedLineReader : IDisposable
 			_sb.Append(_buf, _pos, i - _pos);
 			if (_sb.Length > 1048576)
 			{
-				throw new TerraException(Messages.E101($"{_path}: a line is longer than {1048576:N0} characters; this is not a point-cloud text file"));
+				throw new TerraException(Messages.E101(System.FormattableString.Invariant($"{_path}: a line is longer than {1048576:N0} characters; this is not a point-cloud text file")));
 			}
 			if (i < _len)
 			{

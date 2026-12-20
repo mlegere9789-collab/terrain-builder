@@ -99,17 +99,17 @@ public static class ImageLoader
 				GcpFitResult gcpFitResult = GcpFit.Fit(gcps, o.GcpModel);
 				pixelMap = gcpFitResult.Map;
 				georefRmsMetres = gcpFitResult.RmsGround;
-				text = $"ground control points ({gcpFitResult.Model.ToString().ToLowerInvariant()} fit of {gcps.Count}, RMS {gcpFitResult.RmsGround:0.###} m)";
+				text = System.FormattableString.Invariant($"ground control points ({gcpFitResult.Model.ToString().ToLowerInvariant()} fit of {gcps.Count}, RMS {gcpFitResult.RmsGround:0.###} m)");
 				text2 = ((o.Crs != null) ? (PhotoCrs.Canonical(o.Crs) ?? o.ModelCrs) : o.ModelCrs);
 				rmsOther = gcpFitResult.RmsOther;
 				if (rmsOther.HasValue)
 				{
 					double valueOrDefault2 = rmsOther.GetValueOrDefault();
-					list.Add($"the {((gcpFitResult.Model == GcpModel.Affine) ? "projective" : "affine")} model would give RMS {valueOrDefault2:0.###} m");
+					list.Add(System.FormattableString.Invariant($"the {((gcpFitResult.Model == GcpModel.Affine) ? "projective" : "affine")} model would give RMS {valueOrDefault2:0.###} m"));
 				}
 				if (gcpFitResult.RmsGround > 2.0 * Math.Max(1E-09, Math.Abs((gcpFitResult.Map as Affine?)?.PixelWidth ?? 1.0)))
 				{
-					list.Add($"control point residuals are large (max {gcpFitResult.MaxResidual:0.###}): check the point pairs");
+					list.Add(System.FormattableString.Invariant($"control point residuals are large (max {gcpFitResult.MaxResidual:0.###}): check the point pairs"));
 				}
 			}
 			else if (text4 != null)
@@ -134,7 +134,7 @@ public static class ImageLoader
 					double num2 = Math.Sqrt((item6 - item8) * (item6 - item8) + (item7 - item9) * (item7 - item9));
 					if (num2 > 0.5 * affine3.PixelWidth)
 					{
-						list.Add($"the world file overrides embedded georeferencing that differs by {num2:0.###} ground units at the image centre");
+						list.Add(System.FormattableString.Invariant($"the world file overrides embedded georeferencing that differs by {num2:0.###} ground units at the image centre"));
 					}
 				}
 			}
@@ -178,7 +178,7 @@ public static class ImageLoader
 		IPhotoCrs photoCrs = PhotoCrs.TryGet(text2, o.ModelCrs);
 		if (photoCrs == null)
 		{
-			throw new TerraException(new Msg("E212", Severity.Block, "The photo is georeferenced in " + text2 + ", which this build cannot convert to the model coordinate system.", path2, "Re-project the photo to Lambert-93 (EPSG:2154) or WGS 84, or set Job image CRS to a supported system (WGS 84, UTM, Web Mercator, CC42-CC50)."));
+			throw new TerraException(new Msg("E212", Severity.Block, "The photo is georeferenced in " + text2 + ", which this build cannot convert to the model coordinate system.", path2, "Re-project the photo to the model coordinate system or WGS 84, or set Job image CRS to a supported system (WGS 84, UTM, Web Mercator, CC42-CC50)."));
 		}
 		IPhotoCrs photoCrs2 = ((photoCrs == PhotoCrs.Lambert93Crs || PhotoCrs.IsIdentity(photoCrs)) ? null : photoCrs);
 		int num3 = 0;
@@ -314,7 +314,7 @@ public static class ImageLoader
 			winRow = 0;
 			width2 = num18;
 			height2 = num19;
-			list.Add($"the photo window of {num5}x{num6} pixels was reduced by {num17} (box filter) to stay within {o.MaxPixels:N0} pixels");
+			list.Add(System.FormattableString.Invariant($"the photo window of {num5}x{num6} pixels was reduced by {num17} (box filter) to stay within {o.MaxPixels:N0} pixels"));
 		}
 		(byte, byte, byte)? noDataColor = o.NoDataColor;
 		if (noDataColor.HasValue)

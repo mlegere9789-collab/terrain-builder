@@ -1,3 +1,4 @@
+using Terra.UI;
 using Rhino;
 using Rhino.Commands;
 
@@ -9,13 +10,13 @@ public sealed class TerrainSelfTest : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		RhinoApp.WriteLine($"Terrain Builder {"1.0.0"}; Rhino {RhinoApp.Version}; runtime {TerraPlugin.RuntimeDescription}");
+		RhinoApp.WriteLine(Loc.F("cmd.terrainselftest.01", "1.0.0", RhinoApp.Version, TerraPlugin.RuntimeDescription));
 		SelfTestReport selfTestReport = SelfTest.Run(doc);
 		foreach (string line in selfTestReport.Lines)
 		{
 			RhinoApp.WriteLine(line);
 		}
-		RhinoApp.WriteLine(selfTestReport.Passed ? "SELF-TEST PASSED" : "SELF-TEST FAILED: send the lines above to support");
+		RhinoApp.WriteLine(selfTestReport.Passed ? Loc.T("cmd.terrainselftest.02") : Loc.T("cmd.terrainselftest.03"));
 		if (selfTestReport.Passed)
 		{
 			return (Result)0;

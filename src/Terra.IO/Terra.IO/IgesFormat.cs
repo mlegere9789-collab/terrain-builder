@@ -715,7 +715,7 @@ public static class IgesFormat
 		double result4 = 1.0;
 		if (list3.Count >= 15)
 		{
-			int.TryParse(list3[13], out result3);
+			int.TryParse(list3[13], NumberStyles.Integer, CultureInfo.InvariantCulture, out result3);
 			unitName = list3[14];
 			double.TryParse(list3[12], NumberStyles.Float, Inv, out result4);
 		}
@@ -987,7 +987,7 @@ public static class IgesFormat
 								double num51 = Math.Abs(num45 * (verts[3 * item3] - num48) + num46 * (verts[3 * item3 + 1] - num49) + num47 * (verts[3 * item3 + 2] - num50));
 								if (num51 > 1E-09 * (1.0 + Math.Abs(num48) + Math.Abs(num49) + Math.Abs(num50)))
 								{
-									errors.Add($"510 at {2 * num26 + 1}: vertex is {num51:G3} off its plane");
+									errors.Add(System.FormattableString.Invariant($"510 at {2 * num26 + 1}: vertex is {num51:G3} off its plane"));
 									break;
 								}
 							}
@@ -1102,7 +1102,7 @@ public static class IgesFormat
 		}
 		int Idx(string de, int expectType, int owner)
 		{
-			if (!int.TryParse(de, out var result5) || result5 < 1 || result5 % 2 == 0 || (result5 + 1) / 2 > nEnt)
+			if (!int.TryParse(de, NumberStyles.Integer, CultureInfo.InvariantCulture, out var result5) || result5 < 1 || result5 % 2 == 0 || (result5 + 1) / 2 > nEnt)
 			{
 				errors.Add($"entity {2 * owner + 1}: bad directory pointer '{de}'");
 				return -1;
