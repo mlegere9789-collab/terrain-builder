@@ -1,0 +1,897 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Terra.AnyPlace;
+using Terra.Core;
+using Terra.Sun;
+
+namespace Terra.Intent;
+
+/// <summary>A place named in a request, found offline: coordinates, plus codes, or a name from the built-in list of places.</summary>
+public sealed class FoundPlace
+{
+	public string Text = "";
+
+	public int First;
+
+	public int Last;
+
+	public double Latitude;
+
+	public double Longitude;
+
+	public string Label = "";
+}
+
+internal static class PlaceFinder
+{
+	private static readonly HashSet<string> Starters = new HashSet<string>(StringComparer.Ordinal)
+	{
+		"in", "at", "for", "to", "near", "around", "of", "from", "a", "au", "aux", "pour", "de", "d", "sur", "vers", "pres", "autour", "chez", "dans", "go", "va", "vas", "locate", "localise", "zoom", "zoome", "show", "montre", "load", "charge", "find", "trouve", "terrain", "toward", "towards", "dans", "me", "moi", "cover", "covers", "covering", "couvrent", "couvre", "couvrant", "have", "has", "ont", "existent", "exist"
+	};
+
+	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+
+	/// <summary>Finds a place after one of the words that introduce places, preferring the longest name.</summary>
+	public static FoundPlace Find(Clause c, int from = 0)
+	{
+		for (int i = Math.Max(0, from); i < c.Toks.Count; i++)
+		{
+			Tok t = c.Toks[i];
+			if (c.Consumed.Contains(i))
+			{
+				continue;
+			}
+			// coordinates: 47.37, 8.54  or  47,37 ; 8,54
+			if (t.Kind == TokKind.Number && i + 2 < c.Toks.Count && (c.Toks[i + 1].IsSym(",") || c.Toks[i + 1].IsSym(";")) && c.Toks[i + 2].Kind == TokKind.Number && !t.Num.Ambiguous)
+			{
+				double lat = t.Num.Value, lon = c.Toks[i + 2].Num.Value;
+				if (Math.Abs(lat) <= 90 && Math.Abs(lon) <= 180 && (t.Num.HasDecimals || c.Toks[i + 2].Num.HasDecimals))
+				{
+					return new FoundPlace { Text = lat.ToString("0.######", Inv) + ", " + lon.ToString("0.######", Inv), First = i, Last = i + 2, Latitude = lat, Longitude = lon, Label = lat.ToString("0.####", Inv) + ", " + lon.ToString("0.####", Inv) };
+				}
+			}
+			if (i == 0 || t.Kind != TokKind.Word || !Starters.Contains(c.Fold(i - 1)) && !(c.Toks[i - 1].IsSym(",") && false))
+			{
+				// a place may follow a verb or a preposition only
+				if (!(i > 0 && c.Toks[i - 1].Kind == TokKind.Word && Starters.Contains(c.Fold(i - 1))))
+				{
+					continue;
+				}
+			}
+			if (t.Kind != TokKind.Word || Clause.IsFiller(t.Fold) || Temporal.IsMonthWord(t.Fold) && !Lex.AdjSelected.Contains(t.Fold) && t.Fold != "mars" && t.Fold != "mar" || Lex.VerbStarters.Contains(t.Fold))
+			{
+				continue;
+			}
+			for (int len = Math.Min(6, c.Toks.Count - i); len >= 1; len--)
+			{
+				bool ok = true;
+				for (int k = 0; k < len; k++)
+				{
+					Tok x = c.Toks[i + k];
+					if (c.Consumed.Contains(i + k) || x.Kind == TokKind.Number || x.Kind == TokKind.Clock || x.Kind == TokKind.Date || (x.Kind == TokKind.Symbol && !x.IsSym(",") && !x.IsSym("'") && !x.IsSym("-")))
+					{
+						ok = false;
+					}
+					if (k == len - 1 && x.IsSym(","))
+					{
+						ok = false;
+					}
+					if (k > 0 && x.Kind == TokKind.Word && (x.Fold == "on" || x.Fold == "le" || x.Fold == "the" && false))
+					{
+						ok = false;
+					}
+				}
+				if (!ok)
+				{
+					continue;
+				}
+				string text = Join(c.Toks, i, i + len - 1);
+				if (PlaceParser.TryParse(text, out PlaceFix fix, out Msg error))
+				{
+					return new FoundPlace { Text = text, First = i, Last = i + len - 1, Latitude = fix.Lat, Longitude = fix.Lon, Label = fix.Label };
+				}
+			}
+		}
+		return null;
+	}
+
+	public static string Join(IList<Tok> toks, int first, int last)
+	{
+		System.Text.StringBuilder sb = new System.Text.StringBuilder();
+		for (int i = first; i <= last; i++)
+		{
+			if (i > first && !toks[i].IsSym(",") && !(toks[i].Joined))
+			{
+				sb.Append(' ');
+			}
+			else if (toks[i].Joined)
+			{
+				sb.Append('-');
+			}
+			sb.Append(toks[i].Raw);
+		}
+		return sb.ToString();
+	}
+}
+
+internal static class SunReader
+{
+	public static readonly string[] QueryWords = { "when", "where", "what", "how", "which", "quand", "ou", "quel", "quelle", "quels", "combien", "comment", "a", "whats" };
+
+	public static bool IsQuestion(Clause c)
+	{
+		if (c.Toks.Count == 0)
+		{
+			return false;
+		}
+		string first = c.Fold(0);
+		return first == "when" || first == "where" || first == "what" || first == "how" || first == "which" || first == "quand" || first == "ou" || first == "quel" || first == "quelle" || first == "combien" || first == "comment" || first == "a" && c.Fold(1) == "quelle" || first == "at" && c.Fold(1) == "what" || c.Fold(0) == "tell" && false;
+	}
+
+	/// <summary>Reads the places, clocks and dates of a sun request. Returns a question when something cannot be decided.</summary>
+	public sealed class Reading
+	{
+		public string Date = "";
+
+		public string DateFrom = "";
+
+		public string DateTo = "";
+
+		public string Time = "";
+
+		public FoundPlace Place;
+
+		public Question Question;
+	}
+
+	public static Reading Read(Clause c, ParseEnv env, bool wantTime)
+	{
+		Reading r = new Reading();
+		IntentContext ctx = env.Context;
+		r.Place = PlaceFinder.Find(c);
+		if (r.Place != null)
+		{
+			c.Consume(r.Place.First, r.Place.Last);
+			if (r.Place.First > 0)
+			{
+				c.Consume(r.Place.First - 1, r.Place.First - 1);
+			}
+		}
+		double lat = r.Place != null ? r.Place.Latitude : ctx.Latitude;
+		double lon = r.Place != null ? r.Place.Longitude : ctx.Longitude;
+		// times
+		List<ClockReading> clocks = c.Clocks.ToList();
+		if (wantTime)
+		{
+			// a bare number after "to", "at", "à": a time of day without morning or evening
+			foreach (Quantity q in c.Quantities)
+			{
+				if (q.Kind == UnitKind.None && q.IsInteger && q.Value >= 0 && q.Value <= 24 && q.First > 0 && !clocks.Any(k => k.First <= q.First && k.Last >= q.Last) && !c.Dates.Any(d => d.First <= q.First && d.Last >= q.Last))
+				{
+					string p = c.Fold(q.First - 1);
+					if (p == "to" || p == "at" || p == "a" || p == "vers" || p == "around")
+					{
+						clocks.Add(new ClockReading { First = q.First, Last = q.Last, NeedsMeridiem = true, Hour12 = (int)q.Value, Minute = 0 });
+					}
+				}
+			}
+		}
+		if (clocks.Count > 1)
+		{
+			r.Question = OpHelp.Choose("which-time", "Two times were given. Which one do you want?", "Deux heures sont données. Laquelle voulez-vous ?");
+			return r;
+		}
+		if (clocks.Count == 1)
+		{
+			ClockReading k = clocks[0];
+			if (k.Impossible)
+			{
+				r.Question = Questions.Missing("impossible-time", "That time of day does not exist. Use a time from 00:00 to 23:59.", "Cette heure n'existe pas. Utilisez une heure de 00:00 à 23:59.");
+				r.Question.Code = "E1105";
+				return r;
+			}
+			if (k.NeedsMeridiem)
+			{
+				string t12 = k.Hour12.ToString(CultureInfo.InvariantCulture) + ":" + k.Minute.ToString("00", CultureInfo.InvariantCulture);
+				r.Question = OpHelp.Choose("morning-or-evening", t12 + ": in the morning or in the evening?", t12 + " : du matin ou du soir ?",
+					("am", t12 + " in the morning", t12 + " du matin", "time", ((k.Hour12 % 12) * 60 + k.Minute).ToString(CultureInfo.InvariantCulture)), ("pm", t12 + " in the evening", t12 + " du soir", "time", ((k.Hour12 % 12 + 12) * 60 + k.Minute).ToString(CultureInfo.InvariantCulture)));
+				foreach (ChoiceOption o in r.Question.Options)
+				{
+					int mins = int.Parse(o.Set["time"], CultureInfo.InvariantCulture);
+					o.Set["time"] = (mins / 60).ToString("00", CultureInfo.InvariantCulture) + ":" + (mins % 60).ToString("00", CultureInfo.InvariantCulture);
+				}
+				return r;
+			}
+			r.Time = k.Text;
+			c.Consume(k.First, k.Last);
+			if (k.First > 0 && (c.Fold(k.First - 1) == "at" || c.Fold(k.First - 1) == "to" || c.Fold(k.First - 1) == "a" || c.Fold(k.First - 1) == "vers"))
+			{
+				c.Consume(k.First - 1, k.First - 1);
+			}
+		}
+		// dates
+		List<DateReading> dates = c.Dates.ToList();
+		List<string> resolved = new List<string>();
+		foreach (DateReading d in dates)
+		{
+			DateTime date;
+			if (d.SeasonalEvent)
+			{
+				if (d.Season == "?" && d.Term == null)
+				{
+					r.Question = Questions.Missing("which-solstice", "Which solstice or equinox? For example the June solstice, or the summer solstice.", "Quel solstice ou équinoxe ? Par exemple le solstice de juin, ou le solstice d'été.");
+					return r;
+				}
+				SolarTerm term;
+				if (d.Term.HasValue)
+				{
+					term = d.Term.Value;
+				}
+				else
+				{
+					if (double.IsNaN(lat))
+					{
+						r.Question = OpHelp.Choose("which-hemisphere", "The " + d.Season + " " + (d.Solstice ? "solstice" : "equinox") + " falls on different dates in the two halves of the Earth. Which place?", "Le " + (d.Solstice ? "solstice" : "équinoxe") + " de " + d.Season + " tombe à des dates différentes dans les deux hémisphères. Quel lieu ?",
+							("north", "Northern hemisphere", "Hémisphère nord", "latitude", "45"), ("south", "Southern hemisphere", "Hémisphère sud", "latitude", "-45"));
+						r.Question.FreeSlot = "place";
+						return r;
+					}
+					term = Temporal.TermFor(d.Season, d.Solstice, lat >= 0);
+				}
+				int year = d.YearGiven ? d.Date.Year : env.Today.Year;
+				date = Temporal.TermDate(year, term, double.IsNaN(lat) ? 0 : lat, lon);
+			}
+			else
+			{
+				if (!d.HasDate)
+				{
+					r.Question = Questions.Missing("impossible-date", "That date does not exist in the calendar.", "Cette date n'existe pas dans le calendrier.");
+					r.Question.Code = "E1105";
+					return r;
+				}
+				if (d.Ambiguous)
+				{
+					r.Question = OpHelp.Choose("which-date", "The date " + c.Toks[d.First].Raw + " can be read two ways. Which one?", "La date " + c.Toks[d.First].Raw + " peut se lire de deux façons. Laquelle ?",
+						("first", d.Date.ToString("d MMMM yyyy", CultureInfo.InvariantCulture), d.Date.ToString("d MMMM yyyy", CultureInfo.InvariantCulture), "date", d.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)), ("second", d.Alternative.ToString("d MMMM yyyy", CultureInfo.InvariantCulture), d.Alternative.ToString("d MMMM yyyy", CultureInfo.InvariantCulture), "date", d.Alternative.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
+					return r;
+				}
+				date = d.Date;
+			}
+			resolved.Add(date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+			c.Consume(d.First, d.Last);
+			for (int k = Math.Max(0, d.First - 3); k < d.First; k++)
+			{
+				string f = c.Fold(k);
+				if (f == "on" || f == "the" || f == "le" || f == "la" || f == "l" || f == "of" || f == "for" || f == "pour" || f == "at" || f == "a" || f == "a" || f == "during" || f == "pendant")
+				{
+					c.Consume(k, k);
+				}
+			}
+		}
+		if (resolved.Count == 1)
+		{
+			r.Date = resolved[0];
+		}
+		else if (resolved.Count == 2)
+		{
+			bool range = c.Has("from", "to", "until", "through", "du", "au", "jusqu", "between", "entre", "et", "and");
+			if (!range)
+			{
+				r.Question = OpHelp.Choose("which-date", "Two dates were given. Which one do you want?", "Deux dates sont données. Laquelle voulez-vous ?");
+				return r;
+			}
+			string a = resolved[0], b = resolved[1];
+			if (string.CompareOrdinal(a, b) > 0)
+			{
+				string tmp = a;
+				a = b;
+				b = tmp;
+			}
+			r.DateFrom = a;
+			r.DateTo = b;
+			c.ConsumeWords("from", "to", "until", "through", "du", "au", "jusqu", "between", "entre", "et", "and");
+		}
+		else if (resolved.Count > 2)
+		{
+			r.Question = OpHelp.Choose("which-date", "Too many dates were given.", "Trop de dates sont données.");
+		}
+		return r;
+	}
+}
+
+public sealed class SunSetOp : IntentOperation
+{
+	public override string Id => "sun.set";
+
+	public override string Module => "Sun";
+
+	public override Bilingual Name => new Bilingual("Put the sun at a time", "Placer le soleil à une heure");
+
+	public override string[] ExamplesEn => new[] { "set the sun to 5.30 pm on June 21", "sun at 9 am", "set the sun to noon on March 1" };
+
+	public override string[] ExamplesFr => new[] { "mets le soleil à 17 h 30 le 21 juin", "soleil à 9 h du matin", "place le soleil à midi le 1er mars" };
+
+	public override IReadOnlyList<SlotSpec> Slots => new[]
+	{
+		new SlotSpec("time", SlotType.Time), new SlotSpec("date", SlotType.Date), new SlotSpec("place", SlotType.Text)
+	};
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		bool sun = c.Has("sun", "soleil", "light", "lumiere");
+		if (!sun || SunReader.IsQuestion(c) || c.Has("sunrise", "sunset", "rise", "rises", "lever", "coucher", "path") && !c.Has("set", "put", "mets", "place", "show", "montre"))
+		{
+			return null;
+		}
+		if (c.HasPhrase("sun hours") || c.HasPhrase("hours of sun") || c.HasPhrase("heures d ensoleillement") || c.HasPhrase("heures de soleil") || c.Has("shadow", "shadows", "ombre", "ombres", "series", "serie", "sky", "ciel", "study", "etude", "ensoleillement"))
+		{
+			return null;
+		}
+		SunReader.Reading r = SunReader.Read(c, env, true);
+		IntentCall call = new IntentCall { Operation = Id };
+		int verb = c.IndexOfWord("set", "put", "place", "show", "mets", "montre", "make", "move", "pose", "positionne", "fais");
+		if (verb >= 0)
+		{
+			c.Consume(verb, verb);
+		}
+		c.ConsumeWords("sun", "soleil", "light", "lumiere", "at", "to", "a", "the", "le", "l", "on", "from", "vers");
+		if (r.Question != null)
+		{
+			return Make(0.9, call, r.Question);
+		}
+		if (r.Time.Length > 0)
+		{
+			call.Set("time", r.Time);
+		}
+		if (r.Date.Length > 0)
+		{
+			call.Set("date", r.Date);
+		}
+		if (r.DateFrom.Length > 0)
+		{
+			return Make(0.8, call, OpHelp.Choose("one-day", "The sun is set for one moment. Give one day, or ask for a sun study over the period.", "Le soleil se place à un seul moment. Donnez un jour, ou demandez une étude d'ensoleillement sur la période."));
+		}
+		if (r.Place != null)
+		{
+			call.Set("place", r.Place.Text);
+		}
+		if (call.Slots.Count == 0 || (!call.Has("time") && !call.Has("date")))
+		{
+			return Make(0.75, call, OpHelp.Choose("when-sun", "At what time, and on which day?", "À quelle heure, et quel jour ?"));
+		}
+		return Make(0.9, call);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		SunRequest r = SunPlans.Request(call, "set");
+		string when = SunPlans.When(call, Lang.En), whenFr = SunPlans.When(call, Lang.Fr);
+		return PlanPart.Of(new PlanStep
+		{
+			Operation = Id,
+			Text = OpHelp.B("Put the sun " + when + " (the Rhino sun is moved too if the setting is on).", "Placer le soleil " + whenFr + " (le soleil de Rhino est aussi déplacé si le réglage est activé)."),
+			Run = host => SunPlans.Run(host, r)
+		});
+	}
+}
+
+internal static class SunPlans
+{
+	public static SunRequest Request(IntentCall call, string kind)
+	{
+		SunRequest r = new SunRequest { Kind = kind, Date = call.Str("date"), Time = call.Str("time"), FirstDate = call.Str("date.from"), LastDate = call.Str("date.to"), PlaceName = call.Str("place") };
+		if (r.PlaceName.Length > 0 && PlaceParser.TryParse(r.PlaceName, out PlaceFix fix, out Msg err))
+		{
+			r.Latitude = fix.Lat;
+			r.Longitude = fix.Lon;
+		}
+		if (r.FirstDate.Length > 0 && r.Date.Length == 0)
+		{
+			r.Date = r.FirstDate;
+		}
+		return r;
+	}
+
+	public static string When(IntentCall call, Lang lang)
+	{
+		bool fr = lang == Lang.Fr;
+		string s = "";
+		if (call.Has("time"))
+		{
+			s += (fr ? "à " : "at ") + call.Str("time");
+		}
+		if (call.Has("date"))
+		{
+			s += (s.Length > 0 ? " " : "") + (fr ? "le " : "on ") + call.Str("date");
+		}
+		if (call.Has("date.from"))
+		{
+			s += (fr ? "du " : "from ") + call.Str("date.from") + (fr ? " au " : " to ") + call.Str("date.to");
+		}
+		if (call.Has("place"))
+		{
+			s += (s.Length > 0 ? " " : "") + (fr ? "à " : "in ") + call.Str("place");
+		}
+		return s;
+	}
+
+	public static StepResult Run(IIntentHost host, SunRequest r)
+	{
+		ISunIntentHost h = host.Service<ISunIntentHost>();
+		if (h == null)
+		{
+			return StepResult.Fail(OpHelp.B("This session cannot run sun studies.", "Cette session ne peut pas lancer d'études du soleil."));
+		}
+		return h.Run(r) ? StepResult.Done(1, OpHelp.B("Done.", "Fait.")) : StepResult.Fail(OpHelp.B("The sun step did not finish; see the messages.", "L'étape du soleil ne s'est pas terminée ; voyez les messages."));
+	}
+}
+
+public sealed class SunStudyOp : IntentOperation
+{
+	public override string Id => "sun.study";
+
+	public override string Module => "Sun";
+
+	public override Bilingual Name => new Bilingual("Shadows or sun hours", "Ombres ou heures de soleil");
+
+	public override string[] ExamplesEn => new[] { "sun hours on June 21", "shadow study for the winter solstice in Bern", "sun hours from June 1 to June 30" };
+
+	public override string[] ExamplesFr => new[] { "heures d'ensoleillement le 21 juin", "étude d'ombres pour le solstice d'hiver à Berne", "heures d'ensoleillement du 1er juin au 30 juin" };
+
+	public override IReadOnlyList<SlotSpec> Slots => new[]
+	{
+		new SlotSpec("kind", SlotType.Choice).Of("hours", "shadows"), new SlotSpec("date", SlotType.Date), new SlotSpec("date.from", SlotType.Date), new SlotSpec("date.to", SlotType.Date), new SlotSpec("place", SlotType.Text), new SlotSpec("time", SlotType.Time)
+	};
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		bool shadows = c.Has("shadow", "shadows", "ombre", "ombres");
+		bool hours = c.HasPhrase("sun hours") || c.HasPhrase("hours of sun") || c.HasPhrase("heures d ensoleillement") || c.HasPhrase("heures de soleil") || c.Has("ensoleillement", "sunlight", "insolation") || c.HasPhrase("hours of sunlight") || c.HasPhrase("d heures de soleil");
+		if (!shadows && !hours || SunReader.IsQuestion(c) && !(c.Has("combien", "how") && hours) || c.Has("series", "serie"))
+		{
+			return null;
+		}
+		SunReader.Reading r = SunReader.Read(c, env, false);
+		IntentCall call = new IntentCall { Operation = Id };
+		call.Set("kind", hours ? "hours" : "shadows");
+		c.ConsumeWords("sun", "hours", "heures", "soleil", "of", "shadow", "shadows", "ombre", "ombres", "study", "etude", "ensoleillement", "sunlight", "does", "get", "facade", "the", "how", "many", "combien", "recoit", "d", "de", "for", "pour", "a", "at", "on", "make", "fais", "do", "run", "show", "montre", "faire", "lance", "start", "from", "to", "du", "au");
+		if (r.Question != null)
+		{
+			return Make(0.9, call, r.Question);
+		}
+		if (r.DateFrom.Length > 0)
+		{
+			call.Set("date.from", r.DateFrom);
+			call.Set("date.to", r.DateTo);
+		}
+		else if (r.Date.Length > 0)
+		{
+			call.Set("date", r.Date);
+		}
+		if (r.Time.Length > 0)
+		{
+			call.Set("time", r.Time);
+		}
+		if (r.Place != null)
+		{
+			call.Set("place", r.Place.Text);
+		}
+		return Make(0.92, call);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		SunRequest r = SunPlans.Request(call, call.Str("kind") == "shadows" ? "shadows" : "hours");
+		string when = SunPlans.When(call, Lang.En), whenFr = SunPlans.When(call, Lang.Fr);
+		bool shadows = r.Kind == "shadows";
+		return PlanPart.Of(new PlanStep
+		{
+			Operation = Id,
+			Text = OpHelp.B((shadows ? "Cast shadows on the model " : "Measure the hours of direct sun on the model ") + (when.Length > 0 ? when : "today") + ".", (shadows ? "Projeter les ombres sur le modèle " : "Mesurer les heures de soleil direct sur le modèle ") + (whenFr.Length > 0 ? whenFr : "aujourd'hui") + "."),
+			Run = host => SunPlans.Run(host, r)
+		});
+	}
+}
+
+public sealed class SunSeriesOp : IntentOperation
+{
+	public override string Id => "sun.series";
+
+	public override string Module => "Sun";
+
+	public override Bilingual Name => new Bilingual("A series of light pictures", "Une série d'images de lumière");
+
+	public override string[] ExamplesEn => new[] { "make a series of pictures of the light on June 21", "light series for 21 December in Valparaiso" };
+
+	public override string[] ExamplesFr => new[] { "fais une série d'images de la lumière le 21 juin", "série de lumière pour le 21 décembre à Valparaiso" };
+
+	public override IReadOnlyList<SlotSpec> Slots => new[]
+	{
+		new SlotSpec("date", SlotType.Date), new SlotSpec("place", SlotType.Text)
+	};
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		bool series = c.Has("series", "serie", "sequence");
+		bool light = c.Has("light", "lumiere", "sun", "soleil", "pictures", "images", "photos");
+		if (!series || !light || SunReader.IsQuestion(c))
+		{
+			return null;
+		}
+		SunReader.Reading r = SunReader.Read(c, env, false);
+		IntentCall call = new IntentCall { Operation = Id };
+		c.ConsumeWords("series", "serie", "sequence", "of", "pictures", "images", "photos", "the", "light", "lumiere", "sun", "soleil", "make", "fais", "faire", "a", "une", "un", "for", "pour", "on", "de", "d", "la", "le", "l", "des");
+		if (r.Question != null)
+		{
+			return Make(0.9, call, r.Question);
+		}
+		if (r.Date.Length > 0)
+		{
+			call.Set("date", r.Date);
+		}
+		if (r.Place != null)
+		{
+			call.Set("place", r.Place.Text);
+		}
+		return Make(0.92, call);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		SunRequest r = SunPlans.Request(call, "series");
+		string when = SunPlans.When(call, Lang.En), whenFr = SunPlans.When(call, Lang.Fr);
+		return PlanPart.Of(new PlanStep
+		{
+			Operation = Id,
+			Text = OpHelp.B("Make a series of pictures of the model in the light of the day " + (when.Length > 0 ? when : "today") + ".", "Faire une série d'images du modèle dans la lumière du jour " + (whenFr.Length > 0 ? whenFr : "aujourd'hui") + "."),
+			Run = host => SunPlans.Run(host, r)
+		});
+	}
+}
+
+/// <summary>"When does the sun set in Kyoto on March 1?" The answer is computed right here with the sun module; nothing is changed in the document.</summary>
+public sealed class SunQueryOp : IntentOperation
+{
+	public override string Id => "sun.query";
+
+	public override string Module => "Sun";
+
+	public override Bilingual Name => new Bilingual("Ask about the sun", "Interroger le soleil");
+
+	public override string[] ExamplesEn => new[] { "when does the sun rise in Kyoto on March 1", "what time is sunset in Nairobi on June 21", "where is the sun at noon on December 21 in Valparaiso" };
+
+	public override string[] ExamplesFr => new[] { "quand le soleil se lève-t-il à Kyoto le 1er mars", "à quelle heure est le coucher du soleil à Nairobi le 21 juin", "où est le soleil à midi le 21 décembre à Valparaiso" };
+
+	public override IReadOnlyList<SlotSpec> Slots => new[]
+	{
+		new SlotSpec("what", SlotType.Choice).Of("position", "sunrise", "sunset", "noon", "daylength"), new SlotSpec("date", SlotType.Date), new SlotSpec("time", SlotType.Time), new SlotSpec("place", SlotType.Text)
+	};
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		string what = null;
+		if (c.Has("sunrise", "lever") && !c.Has("sky", "ciel") || c.HasPhrase("sun rise") || c.HasPhrase("sun rises") || c.HasPhrase("soleil se leve") || c.HasPhrase("soleil se lever") || c.HasPhrase("sun come up"))
+		{
+			what = "sunrise";
+		}
+		else if (c.Has("sunset", "coucher") && !c.Has("sky", "ciel") || c.HasPhrase("sun set") || c.HasPhrase("sun sets") || c.HasPhrase("soleil se couche") || c.HasPhrase("sun go down"))
+		{
+			what = "sunset";
+		}
+		else if (c.HasPhrase("solar noon") || c.HasPhrase("midi solaire"))
+		{
+			what = "noon";
+		}
+		else if (c.HasPhrase("day length") || c.HasPhrase("length of the day") || c.HasPhrase("duree du jour") || c.HasPhrase("longueur du jour") || c.HasPhrase("how long is the day") || c.HasPhrase("combien dure le jour") || c.HasPhrase("daylight hours") && SunReader.IsQuestion(c))
+		{
+			what = "daylength";
+		}
+		else if ((c.HasPhrase("where is the sun") || c.HasPhrase("ou est le soleil") || c.HasPhrase("position of the sun") || c.HasPhrase("position du soleil") || c.HasPhrase("sun position")) && true)
+		{
+			what = "position";
+		}
+		bool question = SunReader.IsQuestion(c);
+		if (what == null || !question && !(what == "position"))
+		{
+			return null;
+		}
+		if (c.Has("sky", "ciel") || (c.Has("set", "mets", "place", "put") && !question))
+		{
+			return null;
+		}
+		SunReader.Reading r = SunReader.Read(c, env, what == "position");
+		IntentCall call = new IntentCall { Operation = Id };
+		call.Set("what", what);
+		c.ConsumeWords("when", "where", "what", "how", "quand", "ou", "quel", "quelle", "a", "does", "do", "is", "the", "sun", "soleil", "rise", "rises", "set", "sets", "sunrise", "sunset", "time", "long", "day", "of", "solar", "noon", "length", "at", "on", "in", "se", "leve", "couche", "t", "il", "est", "est", "heure", "lever", "coucher", "du", "midi", "solaire", "duree", "jour", "le", "la", "l", "combien", "dure", "longueur", "position", "go", "come", "up", "down", "daylight", "hours", "est-il", "de");
+		if (r.Question != null)
+		{
+			return Make(0.9, call, r.Question);
+		}
+		if (r.Date.Length > 0)
+		{
+			call.Set("date", r.Date);
+		}
+		if (r.Time.Length > 0)
+		{
+			call.Set("time", r.Time);
+		}
+		else if (what == "position")
+		{
+			return Make(0.85, call, OpHelp.Choose("when-sun", "At what time?", "À quelle heure ?"));
+		}
+		if (r.Place != null)
+		{
+			call.Set("place", r.Place.Text);
+		}
+		else if (!env.Context.HasSite)
+		{
+			return Make(0.9, call, Questions.Missing("which-place", "For which place? Give a city, for example Kyoto, or a latitude and longitude.", "Pour quel lieu ? Donnez une ville, par exemple Kyoto, ou une latitude et une longitude."));
+		}
+		return Make(0.93, call);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		double lat = ctx.Latitude, lon = ctx.Longitude;
+		string label = ctx.SiteName;
+		if (call.Has("place"))
+		{
+			if (!PlaceParser.TryParse(call.Str("place"), out PlaceFix fix, out Msg err))
+			{
+				return PlanPart.Fail(OpHelp.B(err.Text, err.Text));
+			}
+			lat = fix.Lat;
+			lon = fix.Lon;
+			label = fix.Label;
+		}
+		if (double.IsNaN(lat) || double.IsNaN(lon))
+		{
+			return PlanPart.Fail(OpHelp.B("The place of the document is not known.", "Le lieu du document n'est pas connu."));
+		}
+		DateTime date = call.Has("date") ? DateTime.ParseExact(call.Str("date"), "yyyy-MM-dd", CultureInfo.InvariantCulture) : ctx.Today.Date;
+		string what = call.Str("what");
+		string time = call.Str("time");
+		Bilingual answer = SunAnswer.Compute(lat, lon, label, date, what, time);
+		return PlanPart.Of(new PlanStep
+		{
+			Operation = Id,
+			ReadOnly = true,
+			Text = OpHelp.B("Work out the answer (nothing in the document changes).", "Calculer la réponse (rien ne change dans le document)."),
+			Run = host => StepResult.Done(0, answer)
+		});
+	}
+}
+
+/// <summary>Sun facts for a place and a day, computed with the sun module.</summary>
+public static class SunAnswer
+{
+	public static Bilingual Compute(double lat, double lon, string label, DateTime date, string what, string time)
+	{
+		Observer obs = Observer.At(lat, lon);
+		ZoneChoice zc = TimeZoneDb.Choose(lat, lon);
+		ZoneInfo zone = zc.Zone;
+		SunDay day = SunEvents.ForDay(obs, zone, date);
+		string place = label.Length > 0 ? label : lat.ToString("0.###", CultureInfo.InvariantCulture) + ", " + lon.ToString("0.###", CultureInfo.InvariantCulture);
+		string d = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+		string zoneNote = " (" + zone.Id + (zc.Confident ? "" : "; zone chosen from the nearest place, check it near a border") + ")";
+		string zoneNoteFr = " (" + zone.Id + (zc.Confident ? "" : " ; fuseau choisi d'après le lieu le plus proche, à vérifier près d'une frontière") + ")";
+		if (what == "position")
+		{
+			DateTime local = date.Date.Add(TimeSpan.Parse(time, CultureInfo.InvariantCulture));
+			SunPosition p = Solar.AtLocal(obs, zone, local);
+			string up = p.Elevation > 0 ? "" : " (below the horizon)";
+			string upFr = p.Elevation > 0 ? "" : " (sous l'horizon)";
+			return new Bilingual("In " + place + " on " + d + " at " + time + " the sun is " + p.Elevation.ToString("0.0", CultureInfo.InvariantCulture) + "° above the horizon, azimuth " + p.Azimuth.ToString("0.0", CultureInfo.InvariantCulture) + "° (clockwise from true north)" + up + zoneNote + ".",
+				"À " + place + " le " + d + " à " + time + ", le soleil est à " + p.Elevation.ToString("0.0", CultureInfo.InvariantCulture) + "° au-dessus de l'horizon, azimut " + p.Azimuth.ToString("0.0", CultureInfo.InvariantCulture) + "° (dans le sens horaire depuis le nord vrai)" + upFr + zoneNoteFr + ".");
+		}
+		if (day.State == SunDayState.PolarDay)
+		{
+			return new Bilingual("In " + place + " on " + d + " the sun does not set (polar day).", "À " + place + " le " + d + ", le soleil ne se couche pas (jour polaire).");
+		}
+		if (day.State == SunDayState.PolarNight)
+		{
+			return new Bilingual("In " + place + " on " + d + " the sun does not rise (polar night).", "À " + place + " le " + d + ", le soleil ne se lève pas (nuit polaire).");
+		}
+		switch (what)
+		{
+		case "sunrise":
+			{
+				SunEvent e = day.Sunrise;
+				string t = e == null ? "-" : e.Local.ToString("HH:mm", CultureInfo.InvariantCulture);
+				return new Bilingual("Sunrise in " + place + " on " + d + ": " + t + zoneNote + ".", "Lever du soleil à " + place + " le " + d + " : " + t + zoneNoteFr + ".");
+			}
+		case "sunset":
+			{
+				SunEvent e = day.Sunset;
+				string t = e == null ? "-" : e.Local.ToString("HH:mm", CultureInfo.InvariantCulture);
+				return new Bilingual("Sunset in " + place + " on " + d + ": " + t + zoneNote + ".", "Coucher du soleil à " + place + " le " + d + " : " + t + zoneNoteFr + ".");
+			}
+		case "noon":
+			{
+				SunEvent e = day.SolarNoon;
+				string t = e == null ? "-" : e.Local.ToString("HH:mm", CultureInfo.InvariantCulture);
+				return new Bilingual("Solar noon in " + place + " on " + d + ": " + t + zoneNote + ".", "Midi solaire à " + place + " le " + d + " : " + t + zoneNoteFr + ".");
+			}
+		default:
+			{
+				int minutes = (int)Math.Round(day.DaylightHours * 60);
+				string t = (minutes / 60).ToString(CultureInfo.InvariantCulture) + " h " + (minutes % 60).ToString("00", CultureInfo.InvariantCulture) + " min";
+				return new Bilingual("The day in " + place + " on " + d + " lasts " + t + " between sunrise and sunset.", "Le jour à " + place + " le " + d + " dure " + t + " entre le lever et le coucher du soleil.");
+			}
+		}
+	}
+}
+
+public sealed class PlaceLocateOp : IntentOperation
+{
+	public override string Id => "place.locate";
+
+	public override string Module => "AnyPlace";
+
+	public override Bilingual Name => new Bilingual("Go to a place", "Aller à un lieu");
+
+	public override string[] ExamplesEn => new[] { "go to Kyoto", "locate Valparaiso, Chile", "zoom to 47.37, 8.54" };
+
+	public override string[] ExamplesFr => new[] { "va à Kyoto", "localise Valparaiso, Chili", "zoome sur 47,37 ; 8,54" };
+
+	public override IReadOnlyList<SlotSpec> Slots => new[] { new SlotSpec("place", SlotType.Text) };
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		bool verb = c.Has("go", "goto", "locate", "zoom", "va", "vas", "aller", "localise", "localiser", "zoome", "load", "charge", "charger", "navigate", "center", "centre", "centrer", "fly") || c.HasPhrase("show me") || c.HasPhrase("montre moi") || c.HasPhrase("take me");
+		if (!verb || c.Has("data", "donnees", "providers", "fournisseurs", "fournisseur", "provider", "lidar", "dem", "imagery"))
+		{
+			return null;
+		}
+		if (c.Has("sun", "soleil", "tree", "arbre", "lawn", "pelouse", "material", "materiau") || c.Has("render", "rendre", "export", "exporte"))
+		{
+			return null;
+		}
+		int verbIdx = c.IndexOfWord("go", "goto", "locate", "zoom", "va", "vas", "aller", "localise", "localiser", "zoome", "load", "charge", "charger", "navigate", "center", "centre", "centrer", "fly", "show", "montre", "take", "emmene");
+		if (verbIdx > 1 && (c.Fold(verbIdx) == "va" || c.Fold(verbIdx) == "vas" || c.Fold(verbIdx) == "aller"))
+		{
+			// "il va pleuvoir": the verb of a sentence about something else
+			return null;
+		}
+		IntentCall call = new IntentCall { Operation = Id };
+		FoundPlace p = PlaceFinder.Find(c, Math.Max(0, verbIdx));
+		if (verbIdx >= 0)
+		{
+			c.Consume(verbIdx, verbIdx);
+		}
+		c.ConsumeWords("to", "a", "au", "sur", "the", "le", "la", "l", "terrain", "of", "de", "d", "me", "moi", "for", "pour", "vers", "in");
+		if (p == null)
+		{
+			bool hasName = c.Toks.Skip(Math.Max(0, verbIdx + 1)).Any(t => t.Kind == TokKind.Word && !Clause.IsFiller(t.Fold) && !c.Consumed.Contains(t.Index) && !Lex.VerbStarters.Contains(t.Fold));
+			if (!hasName)
+			{
+				return Make(0.85, call, Questions.Missing("which-place", "Where to? Give a city, for example Kyoto, or a latitude and longitude.", "Où aller ? Donnez une ville, par exemple Kyoto, ou une latitude et une longitude."));
+			}
+			// the name is not in the built-in list: the plan will say that it needs the online search
+			int first = c.Toks.Skip(verbIdx + 1).Where(t => t.Kind == TokKind.Word && !Clause.IsFiller(t.Fold) && !c.Consumed.Contains(t.Index)).Select(t => t.Index).DefaultIfEmpty(-1).First();
+			if (first < 0)
+			{
+				return Make(0.85, call, Questions.Missing("which-place", "Where to?", "Où aller ?"));
+			}
+			int last = first;
+			while (last + 1 < c.Toks.Count && (c.Toks[last + 1].Kind == TokKind.Word && !Clause.IsFiller(c.Fold(last + 1)) || c.Toks[last + 1].IsSym(",")))
+			{
+				last++;
+			}
+			bool introduced = first > 0 && (c.Fold(first - 1) == "to" || c.Fold(first - 1) == "a" || c.Fold(first - 1) == "au" || c.Fold(first - 1) == "sur" || c.Fold(first - 1) == "vers" || c.Fold(first - 1) == "in" || c.Fold(first - 1) == "dans" || c.Fold(first - 1) == "for" || c.Fold(first - 1) == "pour");
+			bool capital = char.IsUpper(c.Toks[first].Raw[0]);
+			if (!introduced && !capital)
+			{
+				return null;
+			}
+			string text = PlaceFinder.Join(c.Toks, first, last);
+			call.Set("place", text);
+			c.Consume(first, last);
+			OpMatch m = Make(0.9, call);
+			m.Flags.Add("guessed");
+			return m;
+		}
+		c.Consume(p.First, p.Last);
+		call.Set("place", p.Text);
+		return Make(0.93, call);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		string text = call.Str("place");
+		if (!PlaceParser.TryParse(text, out PlaceFix fix, out Msg err))
+		{
+			return PlanPart.Fail(OpHelp.B("The place \"" + text + "\" is not in the built-in list of places. Switch on the online place search in the settings, or give coordinates.", "Le lieu « " + text + " » ne figure pas dans la liste intégrée. Activez la recherche de lieux en ligne dans les réglages, ou donnez des coordonnées."));
+		}
+		PlanPart part = PlanPart.Of(new PlanStep
+		{
+			Operation = Id,
+			Text = OpHelp.B("Go to " + fix.Label + " (" + fix.Lat.ToString("0.####", CultureInfo.InvariantCulture) + ", " + fix.Lon.ToString("0.####", CultureInfo.InvariantCulture) + "). The model is not rebuilt; use TerrainLocate to get data for it.", "Aller à " + fix.Label + " (" + fix.Lat.ToString("0.####", CultureInfo.InvariantCulture) + ", " + fix.Lon.ToString("0.####", CultureInfo.InvariantCulture) + "). Le modèle n'est pas reconstruit ; utilisez TerrainLocate pour obtenir des données."),
+			ReadOnly = false,
+			Run = host =>
+			{
+				IPlaceIntentHost h = host.Service<IPlaceIntentHost>();
+				if (h == null)
+				{
+					return StepResult.Fail(OpHelp.B("This session cannot move to a place.", "Cette session ne peut pas aller à un lieu."));
+				}
+				return h.Locate(fix.Lat, fix.Lon, fix.Label) ? StepResult.Done(1, OpHelp.B("Now at " + fix.Label + ".", "Maintenant à " + fix.Label + ".")) : StepResult.Fail(OpHelp.B("The place could not be set.", "Le lieu n'a pas pu être réglé."));
+			}
+		});
+		return part;
+	}
+}
+
+public sealed class PlaceProvidersOp : IntentOperation
+{
+	public override string Id => "place.providers";
+
+	public override string Module => "AnyPlace";
+
+	public override Bilingual Name => new Bilingual("Which data exist for a place", "Quelles données existent pour un lieu");
+
+	public override string[] ExamplesEn => new[] { "what data is available for Nairobi", "which lidar providers cover Austin" };
+
+	public override string[] ExamplesFr => new[] { "quelles données existent pour Nairobi", "quels fournisseurs lidar couvrent Austin" };
+
+	public override IReadOnlyList<SlotSpec> Slots => new[] { new SlotSpec("place", SlotType.Text), new SlotSpec("what", SlotType.Choice).Of("lidar", "dem", "imagery", "buildings") };
+
+	public override OpMatch Match(Clause c, ParseEnv env)
+	{
+		bool data = c.Has("data", "donnees", "providers", "provider", "fournisseurs", "fournisseur", "lidar", "dem", "imagery", "imagerie", "sources");
+		bool q = SunReader.IsQuestion(c) || c.Has("which", "what", "quelles", "quels", "quelle", "quel", "list", "liste", "show", "montre", "any");
+		if (!data || !q || c.Has("sun", "soleil", "tree", "arbre", "export", "exporte"))
+		{
+			return null;
+		}
+		IntentCall call = new IntentCall { Operation = Id };
+		FoundPlace p = PlaceFinder.Find(c);
+		if (c.Has("lidar"))
+		{
+			call.Set("what", "lidar");
+		}
+		else if (c.Has("dem", "mnt", "elevation"))
+		{
+			call.Set("what", "dem");
+		}
+		else if (c.Has("imagery", "imagerie", "orthophoto"))
+		{
+			call.Set("what", "imagery");
+		}
+		c.ConsumeWords("what", "which", "quelles", "quels", "quelle", "quel", "data", "donnees", "is", "are", "available", "exist", "existent", "for", "pour", "providers", "provider", "fournisseurs", "fournisseur", "lidar", "dem", "imagery", "cover", "couvrent", "the", "any", "sources", "list", "liste", "show", "montre", "do", "does", "there", "a", "d", "de", "en");
+		if (p == null)
+		{
+			return Make(0.85, call, Questions.Missing("which-place", "For which place? Give a city, for example Nairobi, or a latitude and longitude.", "Pour quel lieu ? Donnez une ville, par exemple Nairobi, ou une latitude et une longitude."));
+		}
+		c.Consume(p.First, p.Last);
+		call.Set("place", p.Text);
+		return Make(0.92, call);
+	}
+
+	public override PlanPart Plan(IntentCall call, IntentContext ctx)
+	{
+		if (!PlaceParser.TryParse(call.Str("place"), out PlaceFix fix, out Msg err))
+		{
+			return PlanPart.Fail(OpHelp.B(err.Text, err.Text));
+		}
+		string kind = call.Str("what");
+		ProviderKind[] kinds = kind == "lidar" ? new[] { ProviderKind.Lidar } : kind == "dem" ? new[] { ProviderKind.Dem } : kind == "imagery" ? new[] { ProviderKind.Imagery } : kind == "buildings" ? new[] { ProviderKind.Buildings } : new[] { ProviderKind.Lidar, ProviderKind.Dem, ProviderKind.Imagery, ProviderKind.Buildings };
+		List<string> en = new List<string>(), fr = new List<string>();
+		foreach (ProviderKind k in kinds)
+		{
+			IReadOnlyList<Provider> list = ProviderRegistry.For(fix.Lat, fix.Lon, k);
+			string label = k == ProviderKind.Lidar ? "LiDAR" : k == ProviderKind.Dem ? "elevation" : k == ProviderKind.Imagery ? "imagery" : "buildings";
+			string labelFr = k == ProviderKind.Lidar ? "LiDAR" : k == ProviderKind.Dem ? "altitude" : k == ProviderKind.Imagery ? "imagerie" : "bâtiments";
+			if (list.Count > 0)
+			{
+				en.Add(label + ": " + string.Join(", ", list.Take(4).Select(p => p.Name)));
+				fr.Add(labelFr + " : " + string.Join(", ", list.Take(4).Select(p => string.IsNullOrEmpty(p.NameFr) ? p.Name : p.NameFr)));
+			}
+		}
+		string textEn = en.Count == 0 ? "No data provider is listed for " + fix.Label + "." : "Listed for " + fix.Label + " - " + string.Join("; ", en) + ".";
+		string textFr = fr.Count == 0 ? "Aucun fournisseur de données n'est listé pour " + fix.Label + "." : "Listés pour " + fix.Label + " - " + string.Join(" ; ", fr) + ".";
+		return PlanPart.Of(new PlanStep { Operation = Id, ReadOnly = true, Text = OpHelp.B("Look up the data providers listed for the place (nothing is downloaded).", "Chercher les fournisseurs de données listés pour le lieu (rien n'est téléchargé)."), Run = host => StepResult.Done(0, OpHelp.B(textEn, textFr)) });
+	}
+}

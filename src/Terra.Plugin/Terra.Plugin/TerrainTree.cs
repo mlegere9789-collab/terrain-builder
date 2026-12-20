@@ -111,7 +111,7 @@ public sealed class TerrainTree : TerraCommand
 		}
 	}
 
-	private static FloraPick PickPlaces(FloraSettings s, double upm, PlantingInput input)
+	internal static FloraPick PickPlaces(FloraSettings s, double upm, PlantingInput input)
 	{
 		string pattern = s.Get("Tree.Pattern");
 		if (pattern == "random" && s.Int("Tree.Count") == 1)
@@ -172,7 +172,9 @@ public sealed class TerrainTree : TerraCommand
 		return FloraPick.Done;
 	}
 
-	private static Result Plant(RhinoDoc doc, FloraSettings s, PlantingInput input, FloraTerrain terrain, double upm)
+	internal static int LastPlanted;
+
+	internal static Result Plant(RhinoDoc doc, FloraSettings s, PlantingInput input, FloraTerrain terrain, double upm)
 	{
 		input.Ground = delegate(double x, double y)
 		{
@@ -217,6 +219,7 @@ public sealed class TerrainTree : TerraCommand
 		{
 			doc.EndUndoRecord(undo);
 		}
+		LastPlanted = created;
 		FloraCommon.SayAll(plan.Messages);
 		RhinoApp.WriteLine(FloraText.F("flora.cmd.done.trees", created));
 		doc.Views.Redraw();

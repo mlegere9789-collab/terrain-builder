@@ -49,6 +49,14 @@ First release. All 174 feature IDs of the plan are implemented in code; the part
 Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier builds open and are upgraded automatically.
 - City (M1): `TerrainCity` builds buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud of any place (LAS, LAZ, COPC or point clouds in the model; metres, feet or US survey feet); real roofs (flat, shed, gable, hip, mansard) or blocks; classes of the file or self-classification; `TerrainCityEdit`, `TerrainCityUpdate` (only changed buildings are remade), `TerrainCityExport` (CityJSON 1.1, IFC4, OBJ, glTF, GLB, DXF), `TerrainCityReport`; memory model, advisor and tiling for large areas; English and French.
 
+## Say what you want (`TerrainDo`)
+
+- Natural-language commands in English and French over every module that exists (materials and sky, people, animals and crowds, trees and lawns, sun and shadows, the city, places, geometry), with honest "not available yet" answers for the modules still being built (site report, weather, plants, rendering) and a registration interface (`IIntentModule`) so that they can add their operations.
+- Every request becomes a plan that is shown first and applied only after you confirm; one Undo takes the whole plan back. Unclear or risky requests become questions with buttons; refusals ("don't add a dog") are never carried out as if they were requests.
+- Understands thousands separators and decimal commas, feet and inches, percentages, relative changes ("2 years older", "20 percent taller"), times ("5.30 pm", "17h30") and dates, and the right solstice for the hemisphere.
+- `rotate the selected part to line up with the other parts of the fence`: turns a part about its own centre by the smallest angle to the direction of its neighbours (straight or curved fences).
+- Optional online language model, off by default, with a consent that shows exactly what is sent; no key is bundled.
+- 8 new settings `Intent.*` with English and French tips; messages 1110 to 1119.
 ## Plants and gardens
 
 New commands `TerrainGarden` and `TerrainGardenSchedule` (manual chapter "Plants and gardens"):

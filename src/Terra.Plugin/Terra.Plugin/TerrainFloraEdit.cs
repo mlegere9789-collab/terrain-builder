@@ -110,6 +110,12 @@ public sealed class TerrainFloraEdit : TerraCommand
 			return Result.Cancel;
 		}
 		after = dr.Settings;
+		return ApplyEdits(doc, selected, records, kind, before, after, dr.Latitude, upm);
+	}
+
+	/// <summary>Changes the selected trees or lawns from the settings before to the settings after. Used by the dialog above and by the natural-language commands.</summary>
+	internal static Result ApplyEdits(RhinoDoc doc, List<RhinoObject> selected, List<FloraRecord> records, FloraKind kind, FloraSettings before, FloraSettings after, double dialogLatitude, double upm)
+	{
 		List<Item> items = new List<Item>();
 		for (int i = 0; i < selected.Count; i++)
 		{
@@ -130,7 +136,7 @@ public sealed class TerrainFloraEdit : TerraCommand
 		FloraTerrain terrain = null;
 		try
 		{
-			double latFallback = dr.Latitude;
+			double latFallback = dialogLatitude;
 			foreach (Item it in work.Where((Item x) => x.Effect == EditEffect.Block))
 			{
 				BlockSettings bs = FloraEdit.ToBlockSettings(it.New, FM.Finite(latFallback) ? latFallback : 45.0, DateTime.Today);

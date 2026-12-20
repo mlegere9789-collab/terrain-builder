@@ -1,0 +1,91 @@
+# Natural-language commands (Terra.Intent, command `TerrainDo`)
+
+English and French, any place on Earth. A request is turned into an **operation with values**, then into a **plan** that is always shown before anything is applied, runs in one undo record and can be taken back whole.
+
+## Parts
+
+| Part | Where | Rhino needed |
+|---|---|---|
+| Text, numbers, units, times, dates, relative quantities (`2 years older`, `20 percent taller`, `twice as old`) | `Text.cs`, `Quantities.cs`, `Temporal.cs`, `Relative.cs` | no |
+| Lexicon (verbs, nouns, colours, garments, activities, animals, trees from the species table, roof shapes, formats) | `Lexicon.cs` | no |
+| Clause splitting, negation, exclusions, coordination | `Grammar.cs`, `Parser.cs` | no |
+| Confidence model | `ConfidenceModel` in `Parser.cs` | no |
+| Operations over the modules | `Ops*.cs`, registry in `Operations.cs` | no |
+| Plans, undo, session, clarifying questions | `Plan.cs`, `Engine.cs` | no |
+| Geometry: `RotateToPeers`, plan orientation, peer finding | `Geometry.cs`, `OpsGeometry.cs` | no |
+| Optional online language model | `Llm.cs` | no (the client is plain https) |
+| Window model, rotating examples | `DialogModel.cs`, `Examples.cs` | no |
+| Messages 1110-1119 | `IntentMessages.cs` | no |
+| Rhino shell: scene reading, turning/moving/scaling | `src/Terra.Rhino/Terra.RhinoBuild/RhinoIntent.cs` | compile-only |
+| Hosts that call the module commands | `src/Terra.Plugin/Terra.Plugin/IntentHosts.cs` | compile-only |
+| Command and window | `TerrainDo.cs`, `src/Terra.UI/Terra.UI/IntentDialog.cs` | compile-only |
+| Settings | `IntentOptions` in `Terra.Core`, `Job.Intent`, catalog entries `Intent.*` | no |
+
+## How a request is read
+
+1. `TextTools.Prepare` straightens quotes and keeps a non-breaking space only between digits (it is a thousands separator there). `TextTools.Detect` picks English or French from the function words and accents, the window's language breaks ties.
+2. `Tokenizer` cuts the text into words, numbers, clock readings (`17:30`, `17h30`, `9 h`) and dates (`2026-07-04`, `21/06/2026`). Numbers use the separators of both languages; a notation that can mean two things (`1.500`, and `1,500` in French) carries both values.
+3. `ClauseSplitter` cuts the sentence at `then`, `puis`, a sentence end, `and`/`et` before a new verb, `but`/`mais`, and before a negation after a comma. `add a dog and a cat` becomes two clauses; `a man in black trousers and a white shirt` stays one. Fragments that only say what is *not* wanted (`not an oak`, `pas un chat`, `instead of a dog`) are attached to the clause next to them as exclusions.
+4. `Negation.IsProhibition` finds refusals (`don't`, `never`, `stop adding`, `no trees`, `ne ... pas`, `jamais`, `arrête d'ajouter`, `sans rien ajouter`). A refused clause never becomes a call.
+5. Every operation reads the clause (`IntentOperation.Match`) and returns a score, a call (values in metres, degrees, years) and possibly a question. `QuantityFinder`, `RelativeFinder`, `Temporal` and `Lex` do the shared work.
+6. The best operation wins; two operations within 0.1 of each other become the question *"your request could mean two things"*. Calls of an operation that can merge (an edit with two changes) become one; two different values for one slot are a conflict question.
+7. The confidence is `trigger x coverage x margin x flags`. *Coverage* is 1 when every content word was explained, 0.75 with one unexplained word, 0.6 with two, 0.45 with more. A negation word nobody used halves it. At 0.85 or more the plan is shown as *confident*, from 0.55 as *probable* (with a warning), below that a question is asked. The bands only change the wording: **every plan is shown and confirmed**.
+
+## Operations
+
+Every operation has an id, a name and examples in English and French, a list of values with types and ranges (`SlotSpec`), a matcher, and a planner. Values are in metres, degrees, years; dates `yyyy-MM-dd`, times `HH:mm`; a number value may be relative (`age.add`, `height.scale`).
+
+| Module | Operations |
+|---|---|
+| Materials | `material.apply`, `material.adjust`, `material.undo`, `material.list`, `sky.set` (read by `MaterialNl`, run through `IMaterialHost`) |
+| Figures | `figure.add_person`, `figure.add_animal`, `figure.add_crowd`, `figure.edit` (through `FigureEditor`) |
+| Flora | `flora.add_tree`, `flora.add_lawn`, `flora.edit_tree`, `flora.edit_lawn` |
+| Sun | `sun.set`, `sun.study`, `sun.series`, `sun.query` (the answer is computed with the sun module, nothing is changed) |
+| City | `city.edit`, `city.update`, `city.export`, `city.report`, `city.build` |
+| AnyPlace | `place.locate`, `place.providers` |
+| Geometry | `geom.rotate_to_peers`, `geom.rotate`, `geom.move`, `geom.scale` |
+| Intent | `meta.undo`, `meta.cancel`, `meta.help` |
+| Environment | `env.report`, `env.weather`, `env.soil`, `env.hazards`: honest stand-ins in the library; `EnvironmentCommandModule` replaces them with operations that open the site report (`TerrainReport`), and `TerrainDo` registers it because the Environment module is built |
+| Plants | `plants.suggest`, `plants.garden`: stand-ins in the library; `PlantsCommandModule` wires them to `TerrainGarden`, and `TerrainDo` registers it because the Plants module is built |
+| Render | `render.image`, `render.animation`, `render.export`, `render.look`: stand-ins in the library; `RenderCommandModule` wires them to `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene` and `TerrainLook`, and `TerrainDo` registers it because the Render module is built |
+
+### Adding the operations of a module that is built later (Environment, Plants, Render: all three are now wired by `EnvironmentCommandModule`, `PlantsCommandModule`, `RenderCommandModule`; the text below is the general way for any later module)
+
+Implement `IIntentModule` in the module's library (it must have a public parameterless constructor and the library must reference `Terra.Intent`):
+
+```csharp
+public sealed class EnvIntentModule : IIntentModule
+{
+    public string Name => "Environment";
+    public IEnumerable<IntentOperation> Operations => new IntentOperation[] { new SiteReportOp(), new WeatherOp() };
+}
+```
+
+Each `IntentOperation` gives `Id` (use the id of the stand-in: `env.report`, `env.weather`, `env.soil`, `env.hazards`, `plants.suggest`, `plants.garden`, `render.image`, `render.animation`, `render.export`, `render.look`), `Match` (read the `Clause`: `c.Has("site")`, `c.Quantities`, `c.Dates` ...), `Slots`, and `Plan` (steps whose `Run` asks `host.Service<IYourHost>()`). `TerrainDo` calls `IntentEngine.DiscoverModules()` when it starts: every `IIntentModule` found in the loaded `Terra.*` assemblies is registered, and a real operation **replaces** the stand-in with the same id. A stand-in never replaces a real operation. A build without a module keeps the stand-ins, which recognise the request and answer *"... is not available yet: the Render module is still being built. Nothing was done."*; they do not guess something else.
+
+## Plans, undo, questions
+
+* `ActionPlan.Preview` gives the text shown to the person; `Confirm` is only possible after `Preview`; `Apply` refuses a plan that was not shown and confirmed, and runs once.
+* `Apply` opens one undo record through the host (`BeginPlan`), runs the steps, and on a failure takes back what was done (`UndoPlan`) and says so. `Undo` after success takes back the whole plan with one call.
+* Steps that only answer (`sun.query`, `place.providers`, `city.export`) are read-only: no undo record.
+* A question carries options (buttons) and, where a typed answer is valid, a free slot (a species, a place). `IntentSession.Choose` and `Answer` complete the call, validate it with the operation, and plan it.
+
+## Geometry: `geom.rotate_to_peers`
+
+`RotateToPeers.Compute(part, peers)` works on plain numbers: the plan position, the direction of the long side (0 to 180 degrees counter-clockwise from +X), the length and width of each part (`PlanOrientation.FromPoints` finds them from the vertices with the smallest enclosing rectangle). Peers with a direction vote with the doubled-angle mean (so 179 and 1 degrees agree), weighted by length and elongation. If they agree (concentration 0.9 or more) that direction is the target (`dominant`); if they disagree but the part sits between neighbours on a smooth path, the line through its nearest neighbours is used (`local`, curved fences); peers without a direction of their own (posts) give the line through their centres (`line`); otherwise the result is a named failure (`PeersDisagree`, `PeersHaveNoDirection`, `NoPeers`, `PartHasNoDirection`) and nothing is guessed. The turn is the smallest one, in [-90, 90) degrees, about the part's own centre; the distance of the part from the line of the others is reported but the part is never moved. `PeerResolver` finds the peers: same group, else same layer, else same name stem, else the nearest of the same kind. The Rhino shell (`RhinoGeometryHost.RotateAbout`) applies the result with `Transform.Rotation` about the vertical axis; lengths are converted with `RhinoUnits`.
+
+## Optional online language model
+
+Off by default. `LlmGate.Check` is evaluated every time: switched on, consent to the current text (`LlmDisclosure.Version`), an https address without credentials, and a key in the environment variable named by `Intent.LlmKeyVariable`. The helper is asked only when the built-in grammar returned *not understood* or a low-confidence question (never for a refusal, never for an understood request). `LlmRequestBuilder` builds the body: the sentence, the catalogue of operations and value names, the date, the language. The window's *Show exactly what would be sent* prints the same bytes. The answer goes through `LlmResponseReader`: each call must name an existing operation, pass `Validate` (known values, types, ranges), and stay below six calls; a partly invalid answer is dropped whole; the result is capped at *probable* and is still previewed and confirmed. The request runs on a worker thread. No key is bundled and none is ever written to the settings.
+
+## Held-out sets
+
+`tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt` (302 phrases) and `heldout_fr.txt` (307) were written before the parser existed and are frozen by SHA-256 (`IntentHeldOutTests`). The first run is recorded in `docs/INTENT_HELDOUT.md`. The parser was developed and fixed on `dev_en.txt` and `dev_fr.txt` only.
+
+## Trying it without Rhino
+
+`terra do "make the selected building 3 m taller" --select building` (and `--lang fr`, `--today 2026-03-15`, `--site 46.95,7.45`, `--trace`) prints how a request is understood, the confidence band, the question or the plan text in the language of the request. Nothing is applied.
+
+## What is not verified
+
+The Rhino layer (`RhinoIntent.cs`, `IntentHosts.cs`, `TerrainDo.cs`, `IntentDialog.cs`) compiles against RhinoCommon 8.0.23304.9001 and has never been run: the owner runs the steps of `docs/RHINO_VERIFICATION.md`, section M4-INTENT. The online language model was only tested against a fake client; no network call is made by any test. The grammar is rule-based: it covers the operations above and the phrasings of the dev and held-out sets, not all of English and French.

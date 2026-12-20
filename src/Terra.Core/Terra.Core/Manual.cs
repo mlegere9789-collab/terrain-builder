@@ -59,7 +59,8 @@ public static class Manual
 		["TerrainRenderAnimation"] = "render",
 		["TerrainExportScene"] = "render",
 		["TerrainLook"] = "render",
-		["TerrainLodView"] = "render"
+		["TerrainLodView"] = "render",
+		["TerrainDo"] = "natural-language"
 	};
 
 	public static string Markdown(string lang)

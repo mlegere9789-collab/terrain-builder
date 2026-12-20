@@ -97,6 +97,11 @@ public sealed class SettingsPreset
 		case "Sun.FirstDate":
 		case "Sun.LastDate":
 		case "Render.OutputFolder":
+		case "Intent.LlmEnabled":
+		case "Intent.LlmConsentVersion":
+		case "Intent.LlmEndpoint":
+		case "Intent.LlmModel":
+		case "Intent.LlmKeyVariable":
 			flag = true;
 			break;
 		default:

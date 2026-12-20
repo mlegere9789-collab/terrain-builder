@@ -58,6 +58,7 @@ public static class WizardUi
 		["Sun"] = ("Sun and shadow", "Soleil et ombres"),
 		["Env"] = ("Site data and report", "Données du site et rapport"),
 		["Render"] = ("Render and export", "Rendu et export"),
+		["Intent"] = ("Natural-language commands", "Commandes en langage naturel"),
 		["Derived.UnderBuilding"] = ("Ground under buildings", "Sol sous les bâtiments"),
 		["Extras.Context"] = ("Context layer", "Couche de contexte"),
 		["Extras.CutFill"] = ("Cut and fill", "Déblai et remblai"),

@@ -1,0 +1,324 @@
+# JEU RESERVE, FRANCAIS. Redige AVANT le parseur (voir docs/INTENT_HELDOUT.md). Fige par SHA-256 dans docs/INTENT_HELDOUT.md.
+# Meme format que heldout_en.txt. {nbsp} = espace insecable U+00A0, {nnbsp} = espace fine insecable U+202F. Aujourd'hui = 2026-03-15.
+# ---------------------------------------------------------------- personnes : ajout
+none | ajoute une personne | ACT figure.add_person
+none | ajoute une femme de 35 ans qui marche | ACT figure.add_person sex=Female age=35 activity=Walk
+none | mets un homme de 1,80 m | ACT figure.add_person sex=Male height=1.8
+none | place un homme de 6 pieds | ACT figure.add_person sex=Male height=1.8288
+none | ajoute une femme de 5 pieds 10 pouces | ACT figure.add_person sex=Female height=1.778
+none | ajoute une fille de 8 ans qui joue au ballon | ACT figure.add_person sex=Female age=8 activity=KickBall
+none | ajoute deux enfants qui jouent au football | ACT figure.add_person count=2 activity=KickBall
+none | mets 3 hommes qui lisent | ACT figure.add_person count=3 sex=Male activity=ReadStanding
+none | ajoute un vieil homme assis sur un banc | ACT figure.add_person sex=Male activity=SitBench
+none | ajoute une femme de 70 ans avec des lunettes | ACT figure.add_person sex=Female age=70 glasses=true
+none | ajoute un homme avec une veste rouge | ACT figure.add_person sex=Male top=Jacket topColour=Red
+none | ajoute une femme en robe verte | ACT figure.add_person sex=Female top=Dress topColour=Green
+none | ajoute un garcon avec un sac a dos | ACT figure.add_person sex=Male backpack=true
+none | ajoute un homme sans chapeau | ACT figure.add_person sex=Male hat=None
+none | ajoute une femme sans lunettes | ACT figure.add_person sex=Female glasses=false
+none | ajoute un homme en pantalon bleu qui fait son jogging | ACT figure.add_person sex=Male bottom=Trousers bottomColour=Blue activity=Jog
+none | place une femme avec un chapeau a large bord | ACT figure.add_person sex=Female hat=WideHat
+none | ajoute un homme qui prend une photo | ACT figure.add_person sex=Male activity=Photograph
+none | ajoute un adolescent de 15 ans au telephone | ACT figure.add_person age=15 activity=PhoneCall
+none | ajoute une femme qui danse | ACT figure.add_person sex=Female activity=Dance
+none | ajoute un homme en short | ACT figure.add_person sex=Male bottom=Shorts
+none | ajoute une femme qui tape sur un ordinateur portable | ACT figure.add_person sex=Female activity=TypeLaptop
+none | ajoute un homme de 180 cm | ACT figure.add_person sex=Male height=1.8
+none | ajoute un bebe de 6 mois | ACT figure.add_person age=0.5
+none | ajoute un homme de 250 ans | ASK figure.add_person
+none | ajoute une femme de 4 m de haut | ASK figure.add_person
+none | ajoute une femme de 1.80 m | ACT figure.add_person sex=Female height=1.8
+none | ajoute un homme de 25 ans qui court | ACT figure.add_person sex=Male age=25 activity=Run
+# ---------------------------------------------------------------- animaux et foules
+none | ajoute un chien | ACT figure.add_animal species=Dog
+none | mets un chat qui dort | ACT figure.add_animal species=Cat pose=Sleep
+none | ajoute deux chevaux qui broutent | ACT figure.add_animal species=Horse count=2 pose=Graze
+none | place un chien assis | ACT figure.add_animal species=Dog pose=Sit
+none | ajoute 5 pigeons | ACT figure.add_animal species=Pigeon count=5
+none | ajoute un cerf qui marche | ACT figure.add_animal species=Deer pose=Walk
+none | ajoute une foule de 50 personnes | ACT figure.add_crowd count=50
+none | place 200 personnes | ACT figure.add_crowd count=200
+none | ajoute une foule de 1{nbsp}500 personnes | ACT figure.add_crowd count=1500
+none | ajoute une foule de 2{nnbsp}000 personnes | ACT figure.add_crowd count=2000
+none | ajoute une foule d'enfants | ACT figure.add_crowd profile=Children
+none | ajoute une file d'attente de 12 personnes | ACT figure.add_crowd count=12 arrangement=Queue
+none | ajoute un rassemblement de 40 personnes | ACT figure.add_crowd count=40 arrangement=Gathering
+none | ajoute un troupeau de 20 moutons | ACT figure.add_animal species=Sheep count=20
+none | ajoute une foule de 1.500 personnes | ASK figure.add_crowd
+none | ajoute une foule de 1,5 personnes | ASK
+# ---------------------------------------------------------------- personnes : modification, quantites relatives, pronoms
+person | rends-le 2 ans plus vieux | ACT figure.edit age.add=2
+person | rends la personne 20 % plus grande | ACT figure.edit height.scale=1.2
+person | rends-la 5 ans plus jeune | ACT figure.edit age.add=-5
+person | deux fois plus age | ACT figure.edit age.scale=2
+person | deux fois moins grand | ACT figure.edit height.scale=0.5
+person | fais-la 10 cm plus petite | ACT figure.edit height.add=-0.1
+person | rends-le grand de 1,85 m | ACT figure.edit height=1.85
+person | mets l'age a 40 ans | ACT figure.edit age=40
+person | fais-la courir | ACT figure.edit activity=Run
+person | fais-le faire son jogging | ACT figure.edit activity=Jog
+person | donne-lui une veste rouge | ACT figure.edit top=Jacket topColour=Red
+person | donne-lui une casquette | ACT figure.edit hat=Cap
+person | enleve le chapeau | ACT figure.edit hat=None
+person | enleve les lunettes | ACT figure.edit glasses=false
+person | ajoute un sac a dos | ACT figure.edit backpack=true
+person | mets le pantalon en noir | ACT figure.edit bottomColour=Black
+person | mets-lui les cheveux gris | ACT figure.edit hairColour=Grey
+person | tourne la personne pour qu'elle regarde a 90 degres | ACT figure.edit facing=90
+person | rends-le 15 % plus petit | ACT figure.edit height.scale=0.85
+person | 2 ans de plus | ACT figure.edit age.add=2
+person | 20 % plus grand | ACT figure.edit height.scale=1.2
+person | plus age de 4 ans | ACT figure.edit age.add=4
+person | plus grande de 5 cm | ACT figure.edit height.add=0.05
+person | vieillis-le de 3 ans | ACT figure.edit age.add=3
+none | rends-le 2 ans plus vieux | ASK figure.edit
+none | rends-le plus vieux | ASK
+person | rends-le plus vieux | ASK figure.edit
+person | rends-la plus grande | ASK figure.edit
+person | change la veste | ASK figure.edit
+person | rends-le 1{nbsp}000 ans plus vieux | ASK figure.edit
+person | fais-le s'asseoir | ASK figure.edit
+tree | rends-le 2 ans plus vieux | ASK
+# ---------------------------------------------------------------- arbres et pelouses
+none | plante un chene pedoncule de 12 m | ACT flora.add_tree species=quercus-robur height=12
+none | plante 20 oliviers en ligne | ACT flora.add_tree species=olea-europaea count=20 pattern=row
+none | plante 2{nbsp}500 oliviers en quinconce | ASK flora.add_tree
+none | plante 2{nbsp}500 oliviers en grille | ACT flora.add_tree species=olea-europaea count=2500 pattern=grid
+none | plante un ginkgo | ACT flora.add_tree species=ginkgo-biloba
+none | plante un baobab | ACT flora.add_tree species=adansonia-digitata
+none | plante un saule pleureur de 40 pieds | ACT flora.add_tree species=salix-babylonica height=12.192
+none | plante trois jacarandas | ACT flora.add_tree species=jacaranda-mimosifolia count=3
+none | plante dix pommiers | ACT flora.add_tree species=malus-domestica count=10
+none | ajoute un erable du japon | ACT flora.add_tree species=acer-palmatum
+none | plante un arbre | ASK flora.add_tree
+none | plante un chene | ASK flora.add_tree
+none | plante 5 bouleaux | ASK flora.add_tree
+none | plante un pin | ASK flora.add_tree
+none | plante un erable | ASK flora.add_tree
+none | plante un arbre mais pas un chene | ASK flora.add_tree
+none | plante un chene de 500 m | ASK flora.add_tree
+none | plante des arbres le long de la route | ASK flora.add_tree
+none | ajoute une pelouse | ACT flora.add_lawn
+none | fais une pelouse ici | ACT flora.add_lawn
+none | cree une pelouse tondue a 30 mm | ACT flora.add_lawn mowHeight=0.03
+none | ajoute une pelouse avec arrosage par aspersion | ACT flora.add_lawn irrigation=sprinkler
+lawn | tonds la pelouse a 25 mm | ACT flora.edit_lawn mowHeight=0.025
+lawn | arrose la pelouse au goutte a goutte | ACT flora.edit_lawn irrigation=drip
+lawn | arrose la pelouse avec un tuyau | ACT flora.edit_lawn irrigation=hose
+lawn | arrete l'arrosage | ACT flora.edit_lawn irrigation=none
+lawn | tonds-la 1 pouce plus court | ACT flora.edit_lawn mowHeight.add=-0.0254
+lawn | tonds-la 20 % plus court | ACT flora.edit_lawn mowHeight.scale=0.8
+tree | rends l'arbre 3 m plus haut | ACT flora.edit_tree height.add=3
+tree | rends-le 20 % plus grand | ACT flora.edit_tree height.scale=1.2
+tree | transforme l'arbre en ginkgo | ACT flora.edit_tree species=ginkgo-biloba
+tree | montre l'arbre en automne | ACT flora.edit_tree season=autumn
+tree | mets l'arbre a 15 m de haut | ACT flora.edit_tree height=15
+tree | rends l'arbre deux fois plus haut | ACT flora.edit_tree height.scale=2
+tree | montre-le en hiver | ACT flora.edit_tree season=winter
+tree | rends-le 10 pieds plus haut | ACT flora.edit_tree height.add=3.048
+none | rends l'arbre plus haut | ASK flora.edit_tree
+tree | rends l'arbre plus haut | ASK flora.edit_tree
+tree | change l'arbre | ASK flora.edit_tree
+# ---------------------------------------------------------------- soleil et ombres
+none | mets le soleil a 17h30 le 21 juin | ACT sun.set time=17:30 date=2026-06-21
+none | soleil a 9 h | ASK sun.set
+none | soleil a 9 h du matin | ACT sun.set time=09:00
+none | mets le soleil a 17:30 | ACT sun.set time=17:30
+none | place le soleil a midi le 1er mars | ACT sun.set time=12:00 date=2026-03-01
+none | montre le soleil a minuit | ACT sun.set time=00:00
+none | mets le soleil a 14 h 45 demain | ACT sun.set time=14:45 date=2026-03-16
+none | mets le soleil a 8 h 15 le 2026-07-04 | ACT sun.set time=08:15 date=2026-07-04
+none | mets le soleil a 17 heures le 3 avril | ACT sun.set time=17:00 date=2026-04-03
+none | mets le soleil a 5 heures | ASK sun.set
+none | mets le soleil a 5 h 30 le 21 juin | ASK sun.set
+none | mets le soleil le 03/04/2026 a midi | ACT sun.set time=12:00 date=2026-04-03
+none | mets le soleil le 13/04/2026 a midi | ACT sun.set time=12:00 date=2026-04-13
+none | mets le soleil a 25 h 70 | ASK
+site | quand le soleil se couche-t-il demain | ACT sun.query what=sunset date=2026-03-16
+none | quand le soleil se leve-t-il a Kyoto le 1er mars | ACT sun.query what=sunrise date=2026-03-01 place=Kyoto
+none | a quelle heure est le coucher du soleil a Nairobi le 21 juin | ACT sun.query what=sunset date=2026-06-21 place=Nairobi
+none | ou est le soleil a midi le 21 decembre a Valparaiso | ACT sun.query what=position time=12:00 date=2026-12-21 place=Valparaiso
+none | quelle est la duree du jour a Berne le 21 juin | ACT sun.query what=daylength date=2026-06-21 place=Berne
+none | quand est le midi solaire a Austin le 20 mars | ACT sun.query what=noon date=2026-03-20 place=Austin
+none | quand le soleil se leve-t-il | ASK sun.query
+lat=47 | etude d'ombres pour le solstice d'ete | ACT sun.study kind=shadows date=2026-06-21
+lat=-33 | etude d'ombres pour le solstice d'ete | ACT sun.study kind=shadows date=2026-12-21
+none | etude d'ombres pour le solstice d'ete | ASK sun.study
+none | heures d'ensoleillement au solstice d'hiver a Berne | ACT sun.study kind=hours date=2026-12-21 place=Berne
+none | heures d'ensoleillement du 1er juin au 30 juin | ACT sun.study kind=hours date.from=2026-06-01 date.to=2026-06-30
+none | etude d'ensoleillement le 21 juin | ACT sun.study kind=hours date=2026-06-21
+none | ombres a l'equinoxe de mars a Kyoto | ACT sun.study kind=shadows date=2026-03-20 place=Kyoto
+none | fais une serie d'images de la lumiere le 21 juin | ACT sun.series date=2026-06-21
+none | serie de lumiere pour le 21 decembre a Valparaiso | ACT sun.series date=2026-12-21 place=Valparaiso
+none | combien d'heures de soleil recoit la facade | ACT sun.study kind=hours
+# ---------------------------------------------------------------- ville
+building | rends le batiment selectionne 3 m plus haut | ACT city.edit height.add=3
+building | mets la hauteur du batiment a 12 m | ACT city.edit height=12
+building | rends le batiment 20 % plus haut | ACT city.edit height.scale=1.2
+building | baisse le batiment de 2 m | ACT city.edit height.add=-2
+building | change le toit en croupe | ACT city.edit roof=Hip
+building | mets un toit plat | ACT city.edit roof=Flat
+building | donne un toit a deux pans au batiment | ACT city.edit roof=Gable
+building | supprime le batiment selectionne | ACT city.edit delete=true
+building | verrouille le batiment | ACT city.edit lock=true
+building | rends-le 5 pieds plus haut | ACT city.edit height.add=1.524
+building | mets la hauteur a 40 pieds | ACT city.edit height=12.192
+none | rends le batiment 3 m plus haut | ASK city.edit
+tree | rends le batiment 3 m plus haut | ASK city.edit
+building | change le toit | ASK city.edit
+building | rends le batiment plus grand | ASK
+none | exporte la ville en CityJSON | ACT city.export format=cityjson
+none | exporte les batiments en IFC | ACT city.export format=ifc
+none | exporte la ville en glTF | ACT city.export format=gltf
+none | exporte la ville en DXF | ACT city.export format=dxf
+none | exporte la ville en OBJ | ACT city.export format=obj
+none | mets a jour la ville | ACT city.update
+none | montre le rapport de la ville | ACT city.report
+none | construis les batiments a partir du nuage de points | ACT city.build
+none | exporte la ville | ASK city.export
+# ---------------------------------------------------------------- lieux
+none | va a Kyoto | ACT place.locate place=Kyoto
+none | localise Valparaiso, Chili | ACT place.locate place=Valparaiso, Chili
+none | montre-moi Berne | ACT place.locate place=Berne
+none | zoome sur 47,37 ; 8,54 | ACT place.locate place=47.37, 8.54
+none | charge le terrain de Nairobi | ACT place.locate place=Nairobi
+none | quelles donnees existent pour Nairobi | ACT place.providers place=Nairobi
+none | quels fournisseurs lidar couvrent Austin | ACT place.providers place=Austin what=lidar
+none | va a | ASK place.locate
+# ---------------------------------------------------------------- geometrie
+fence | tourne la piece selectionnee pour l'aligner avec les autres pieces de la cloture | ACT geom.rotate_to_peers
+fence | aligne ce panneau avec les autres | ACT geom.rotate_to_peers
+fence | mets-le dans l'alignement des autres poteaux | ACT geom.rotate_to_peers
+fence | rends la piece selectionnee parallele aux autres pieces | ACT geom.rotate_to_peers
+fence | redresse la piece selectionnee comme le reste de la cloture | ACT geom.rotate_to_peers
+none | tourne la piece selectionnee pour l'aligner avec les autres pieces de la cloture | ASK geom.rotate_to_peers
+fence | tourne la piece de 90 degres | ACT geom.rotate angle=90
+fence | tourne-la de 45 degres dans le sens horaire | ACT geom.rotate angle=-45
+fence | tourne-la de 30 degres dans le sens anti-horaire | ACT geom.rotate angle=30
+fence | pivote-la de 15 degres | ACT geom.rotate angle=15
+fence | tourne-la | ASK geom.rotate
+fence | deplace l'objet selectionne de 2 m vers le nord | ACT geom.move dy=2
+fence | deplace-le de 5 pieds vers l'est | ACT geom.move dx=1.524
+fence | deplace-le de 3 m vers le haut | ACT geom.move dz=3
+fence | deplace-le de 50 cm vers l'ouest | ACT geom.move dx=-0.5
+fence | deplace-le de 2 m | ASK geom.move
+fence | mets-le a 50 % de sa taille | ACT geom.scale factor=0.5
+fence | rends-le deux fois plus grand | ACT geom.scale factor=2
+fence | agrandis-le de 50 % | ACT geom.scale factor=1.5
+none | deplace-le de 2 m vers le nord | ASK geom.move
+# ---------------------------------------------------------------- materiaux et ciel
+wall | mets le mur selectionne en brique rouge | ACT material.apply material=brick-red scope=selection
+wall | mets de la brique rouge sur le mur | ACT material.apply material=brick-red
+roof | mets le toit selectionne en ardoise | ACT material.apply material=roof-slate scope=selection
+wall | mets le mur en marbre blanc | ACT material.apply material=marble-white
+wall | recouvre le mur de beton brut | ACT material.apply material=concrete-rough
+none | tous les toits en tuiles en terre cuite | ACT material.apply material=roof-clay-tiles scope=roofs
+none | mets des paves de gres sur tout le sol | ACT material.apply material=cobblestone scope=ground
+none | toute l'eau en eau calme | ACT material.apply material=water-calm scope=water
+none | ciel couvert | ACT sky.set sky=overcast
+none | mets le ciel au coucher du soleil | ACT sky.set sky=sunset
+none | heure doree | ACT sky.set sky=golden-hour
+none | liste les materiaux | ACT material.list
+wall | plus brillant | ACT material.adjust
+wall | pivote la texture de 45 degres | ACT material.adjust
+wall | mets le mur en brique rouge, pas en beton | ACT material.apply material=brick-red
+none | mets le mur en brique rouge | ASK
+# ---------------------------------------------------------------- annuler, laisser tomber, aide
+none | annule | ACT meta.undo
+none | annule ca | ACT meta.undo
+none | laisse tomber | ACT meta.cancel
+none | oublie ca | ACT meta.cancel
+none | peu importe | ACT meta.cancel
+none | que sais-tu faire | ACT meta.help
+none | aide | ACT meta.help
+none | aide-moi avec les arbres | ACT meta.help
+# ---------------------------------------------------------------- modules pas encore construits (reponse honnete)
+none | donne-moi le rapport du site | NA env.report
+none | quel temps fait-il ici | NA env.weather
+none | quel est le sol ici | NA env.soil
+none | y a-t-il un risque d'inondation | NA env.hazards
+none | quelles plantes conviennent a mon jardin | NA plants.suggest
+none | dessine-moi un jardin | NA plants.garden
+none | fais un rendu | NA render.image
+none | fais une animation en rotation | NA render.animation
+none | exporte la scene en glTF | NA render.export
+none | exporte en USDZ | NA render.export
+none | passe au rendu temps reel | NA render.look
+# ---------------------------------------------------------------- negation
+wall | ne mets pas le mur en rouge | NOP
+wall | ne mets pas le mur en brique | NOP
+fence | ne tourne pas la piece | NOP
+none | je ne veux pas d'arbres ici | NOP
+none | pas d'arbres s'il te plait | NOP
+none | n'ajoute pas de chien | NOP
+none | n'ajoute jamais de personnes | NOP
+none | n'annule pas | NOP
+none | ne plante pas d'arbre | NOP
+person | ne le vieillis pas | NOP
+person | ne la rends pas plus grande | NOP
+person | pas 2 ans de plus | NOP
+none | ne supprime rien s'il te plait | NOP
+building | ne supprime pas le batiment | NOP
+building | ne change pas le toit | NOP
+tree | ne rends pas l'arbre plus haut | NOP
+none | sans rien ajouter, montre-moi Kyoto | ACT place.locate place=Kyoto
+person | ne la vieillis pas, rends-la plus grande de 5 cm | ACT figure.edit height.add=0.05
+wall | pas le toit, le mur : brique rouge | ACT material.apply material=brick-red
+none | ajoute un chien, pas un chat | ACT figure.add_animal species=Dog
+none | ajoute un chat plutot qu'un chien | ACT figure.add_animal species=Cat
+none | arrete d'ajouter des arbres | NOP
+none | je prefere ne pas avoir de pelouse | NOP
+none | n'exporte pas la ville | NOP
+none | ajoute n'importe quel chien | ACT figure.add_animal species=Dog
+# ---------------------------------------------------------------- plusieurs demandes dans une phrase
+person | rends-le 2 ans plus vieux et 5 cm plus grand | ACT figure.edit age.add=2 height.add=0.05
+none | ajoute un chien et un chat | ACT figure.add_animal species=Dog && figure.add_animal species=Cat
+none | ajoute une pelouse et plante un ginkgo | ACT flora.add_lawn && flora.add_tree species=ginkgo-biloba
+none | va a Kyoto puis mets le soleil a 17 h le 21 juin | ACT place.locate place=Kyoto && sun.set time=17:00 date=2026-06-21
+person | fais-la courir et donne-lui une veste rouge | ACT figure.edit activity=Run top=Jacket topColour=Red
+building | mets un toit plat et rends le batiment 3 m plus haut | ACT city.edit roof=Flat height.add=3
+none | mets a jour la ville puis exporte-la en IFC | ACT city.update && city.export format=ifc
+none | ajoute un homme, puis annule | ASK
+# ---------------------------------------------------------------- pas des demandes, charabia, hors sujet
+none | bonjour | NOP
+none | merci | NOP
+none | quelle est la capitale de l'Espagne | NOP
+none | asdf qwer | NOP
+none | raconte-moi une blague | NOP
+none | il fait beau aujourd'hui | NOP
+none | 12345 | NOP
+none | ??? | NOP
+none | supprime tout | ASK
+none | formate mon disque | NOP
+none | ajoute | ASK
+none | mets-le en rouge | ASK
+none | le mur | NOP
+none | plante | ASK flora.add_tree
+# ---------------------------------------------------------------- nombres, unites, separateurs
+none | ajoute une foule de 2 000 personnes | ACT figure.add_crowd count=2000
+none | plante 1{nbsp}200 oliviers en grille | ACT flora.add_tree species=olea-europaea count=1200 pattern=grid
+none | plante vingt oliviers | ACT flora.add_tree species=olea-europaea count=20
+none | plante vingt-cinq oliviers | ACT flora.add_tree species=olea-europaea count=25
+none | plante quatre-vingt-dix oliviers | ACT flora.add_tree species=olea-europaea count=90
+none | ajoute une douzaine de personnes | ACT figure.add_crowd count=12
+none | plante 3 oliviers de 6 m | ACT flora.add_tree species=olea-europaea count=3 height=6
+tree | rends l'arbre 1 yard plus haut | ACT flora.edit_tree height.add=0.9144
+building | mets la hauteur a 3 etages | ASK city.edit
+building | mets la hauteur a 1{nbsp}000 mm | ACT city.edit height=1
+building | mets la hauteur a 12,5 m | ACT city.edit height=12.5
+building | mets la hauteur a 12.5 m | ACT city.edit height=12.5
+building | mets la hauteur a 1,250 m | ASK city.edit
+person | rends-le grand de 6 pieds 2 pouces | ACT figure.edit height=1.8796
+person | rends-la grande de 5 pieds | ACT figure.edit height=1.524
+person | rends-le grand de 2 metres | ACT figure.edit height=2
+lawn | tonds la pelouse a 1,5 pouce | ACT flora.edit_lawn mowHeight=0.0381
+lawn | tonds la pelouse a 3 cm | ACT flora.edit_lawn mowHeight=0.03
+lawn | tonds la pelouse a 30 | ASK flora.edit_lawn
+none | mets le soleil a 17.30 | ACT sun.set time=17:30
+none | mets le soleil a 5 heures du soir | ACT sun.set time=17:00
+none | mets le soleil a 4 heures et demie de l'apres-midi | ACT sun.set time=16:30
+none | mets le soleil a 6 heures moins le quart du soir | ACT sun.set time=17:45
+none | soleil a 7 heures du matin | ACT sun.set time=07:00
+none | mets le soleil a midi et demi | ACT sun.set time=12:30
+none | mets le soleil a 17 h 30 le 21 juin 2027 | ACT sun.set time=17:30 date=2027-06-21
+none | mets le soleil a 17 h 30 le 21 juin | ACT sun.set time=17:30 date=2026-06-21
