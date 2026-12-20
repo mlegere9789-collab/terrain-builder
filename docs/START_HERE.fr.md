@@ -8,7 +8,7 @@ Vous n'avez pas besoin de tout lire. Lisez la partie 1 (courte et importante), p
 
 Terrain Builder a deux couches.
 
-- La **couche de calcul** lit vos données, construit la surface, la contrôle, calcule la position du soleil, écrit les fichiers et fait les rapports. Elle n'a pas besoin de Rhino. Elle a des tests automatiques qui tournent sans Rhino, et un test exact pour chacune de ses décisions.
+- La **couche de calcul** lit vos données, construit la surface, la contrôle, calcule la position du soleil, écrit les fichiers et fait les rapports. Elle n'a pas besoin de Rhino. Elle a des tests automatiques qui tournent sans Rhino.
 - La **couche Rhino** est tout ce que vous voyez dans Rhino 8 : les commandes, les fenêtres, le panneau, les objets ajoutés à votre fichier. Elle a été écrite d'après la documentation de programmation de Rhino (RhinoCommon 8.0.23304.9001) et elle **compile**, mais **ses auteurs ne l'ont jamais exécutée dans Rhino**, ni sous Windows ni sur Mac. Personne n'a encore vu ces fenêtres sur un vrai écran.
 
 Ce que cela veut dire pour vous :
@@ -33,7 +33,7 @@ Rien n'y appartient à un seul pays. Vous dites où, et il travaille avec ce qui
 ## 3. Ce qu'il vous faut
 
 - **Rhino 8**, pour Windows 11 ou pour macOS. Rhino 7 et les versions plus anciennes ne peuvent pas charger le plug-in. Rhino est le programme de McNeel ; consultez leur page pour ses propres exigences.
-- **Pas d'internet pour la plupart des choses.** Lire vos fichiers, construire, contrôler, exporter, le soleil, les arbres, les matériaux, la ville et les images fonctionnent hors ligne. Un jeu de données de départ est livré avec le plug-in. Internet n'est utilisé que pour les parties listées à la partie 9, et chacune est désactivée tant que vous ne l'activez pas.
+- **Pas d'internet pour la plupart des choses.** Tout cela est conçu pour fonctionner hors ligne : lire vos fichiers, construire, contrôler, exporter, le soleil, les arbres, les matériaux, la ville et les images. Un petit échantillon de données est livré avec le plug-in (`TerrainTutorial` s'en sert). Internet n'est utilisé que pour les parties listées à la partie 9, et chacune est désactivée tant que vous ne l'activez pas.
 - **Un lieu avec des données** : vos propres fichiers d'altitude, ou une dalle LiDAR d'un lieu quelconque sur Terre (la partie 13 dit où chercher).
 - **Un ordinateur pas trop petit.** Les fenêtres sont prévues pour tenir sur un écran de 1366 x 768 à 150 % et pour défiler. Si l'une ne le fait pas, c'est un défaut : signalez-le.
 
@@ -77,7 +77,7 @@ La langue des commandes et des fenêtres suit la langue de Rhino. Pour la change
 
 ## 5. Vos dix premières minutes
 
-Tout cela fonctionne hors ligne. Faites-le dans cet ordre, dans un nouveau fichier Rhino dont les unités sont le mètre (*Propriétés du document > Unités*).
+Tout cela est censé fonctionner hors ligne. Faites-le dans cet ordre, dans un nouveau fichier Rhino dont les unités sont le mètre (*Propriétés du document > Unités*).
 
 1. **`TerrainAbout`** (étape CO-1). Il affiche la version et l'environnement d'exécution. C'est ce que vous citez quand vous signalez quelque chose.
 2. **`TerrainSelfTest`** (étape CO-5). Il construit trois petites surfaces de test à travers toute la chaîne dans Rhino et affiche une ligne par contrôle. Chaque ligne doit dire PASS et la dernière ligne doit dire `SELF-TEST PASSED` (dans un Rhino français : `AUTO-TEST RÉUSSI`). Copiez toute la sortie si quelque chose est différent.
@@ -193,7 +193,7 @@ Si votre code n'est pas ici, le manuel (`TerrainHelp`, puis *Dépannage*) et `do
 | Le modèle de langage de `TerrainDo` (facultatif) | *Utiliser le modèle de langage en ligne* (réglage `Intent.LlmEnabled`) et votre accord | seulement quand la grammaire intégrée ne comprend pas une demande, la phrase que vous avez tapée, à l'adresse de `Intent.LlmEndpoint` (par défaut `api.anthropic.com`), avec votre propre clé, qui reste sur votre ordinateur |
 | Les fournisseurs de la ville | *Autoriser le fournisseur à utiliser le réseau* (réglage `City.OnlineConsent`) | un fournisseur qui télécharge des données ne s'exécute que si ce réglage est activé |
 
-Tout le reste, y compris toute la partie 5, fonctionne hors ligne. Les réponses en ligne sont enregistrées sur votre ordinateur (partie 8), donc un deuxième rapport pour le même lieu peut fonctionner hors ligne.
+Tout le reste, y compris toute la partie 5, est censé fonctionner hors ligne. Les réponses en ligne sont enregistrées sur votre ordinateur (partie 8), donc un deuxième rapport pour le même lieu peut fonctionner hors ligne.
 
 ## 10. Les réglages en cinq lignes
 

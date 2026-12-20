@@ -8,7 +8,7 @@ You do not need to read it all. Read part 1 (it is short and important), then pa
 
 Terrain Builder has two layers.
 
-- The **calculation layer** reads your data, builds the surface, checks it, finds the sun, writes the files and makes the reports. It does not need Rhino. It has automatic tests that run without Rhino, and an exact test for every decision it makes.
+- The **calculation layer** reads your data, builds the surface, checks it, finds the sun, writes the files and makes the reports. It does not need Rhino. It has automatic tests that run without Rhino.
 - The **Rhino layer** is everything you see inside Rhino 8: the commands, the windows, the panel, the objects it puts in your file. It was written against Rhino's programming documentation (RhinoCommon 8.0.23304.9001) and it **compiles**, but **its builders have never run it inside Rhino**, on Windows or on a Mac. Nobody has seen these windows on a real screen yet.
 
 What that means for you:
@@ -33,7 +33,7 @@ Nothing in it belongs to one country. You say where, and it works with what is p
 ## 3. What you need
 
 - **Rhino 8**, for Windows 11 or for macOS. Rhino 7 and older cannot load the plug-in. Rhino is McNeel's program; check their page for its own requirements.
-- **No internet for most things.** Reading your files, building, checking, exporting, the sun, trees, materials, the city and the pictures all work offline. A starter set of data ships with the plug-in. The internet is only used for the parts listed in part 9, and each of them is off until you switch it on.
+- **No internet for most things.** All of this is designed to work offline: reading your files, building, checking, exporting, the sun, trees, materials, the city and the pictures. A small sample of data ships with the plug-in (`TerrainTutorial` uses it). The internet is only used for the parts listed in part 9, and each of them is off until you switch it on.
 - **A place with data**: your own elevation files, or a LiDAR tile of any place on Earth (part 13 lists where to look).
 - **A computer that is not too small.** The windows are meant to fit a 1366 x 768 screen at 150 % and to scroll. If one does not, that is a bug: report it.
 
@@ -77,7 +77,7 @@ The language of the commands and windows follows Rhino's language. To change it,
 
 ## 5. Your first ten minutes
 
-All of this works offline. Do it in this order, in a new Rhino file whose units are metres (*Document Properties > Units*).
+All of this is meant to work offline. Do it in this order, in a new Rhino file whose units are metres (*Document Properties > Units*).
 
 1. **`TerrainAbout`** (step CO-1). It prints the version and the runtime. This is what you quote when you report something.
 2. **`TerrainSelfTest`** (step CO-5). It builds three small test surfaces through the whole pipeline inside Rhino and prints one line per check. Every line should say PASS and the last line should say `SELF-TEST PASSED` (in a French Rhino: `AUTO-TEST RÉUSSI`). Copy the whole output if anything is different.
@@ -193,7 +193,7 @@ If your code is not here, the manual (`TerrainHelp`, then *Troubleshooting*) and
 | The language model for `TerrainDo` (optional) | *Use the online language model* (setting `Intent.LlmEnabled`) and your agreement | only when the built-in grammar does not understand a request, the sentence you typed, to the address in `Intent.LlmEndpoint` (by default `api.anthropic.com`), with your own key, which stays on your computer |
 | The city providers | *Allow the provider to use the network* (setting `City.OnlineConsent`) | a provider that downloads data only runs when this is on |
 
-Everything else, including all of part 5, works offline. Online answers are saved on your computer (part 8), so a second report for the same place can work offline.
+Everything else, including all of part 5, is meant to work offline. Online answers are saved on your computer (part 8), so a second report for the same place can work offline.
 
 ## 10. Settings in five lines
 
