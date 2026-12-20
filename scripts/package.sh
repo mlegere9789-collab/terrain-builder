@@ -1,14 +1,14 @@
 #!/bin/bash
 # Build the offline package folder (same layout as TerrainBuilder-1.0.0-offline) into ./dist/TerrainBuilder-<version><suffix>-offline.
-# The version comes from ONE place: <TerraVersion> and <TerraVersionSuffix> in Directory.Build.props.
+# The version comes from ONE place: <Version> in Directory.Build.props (and the label <TerraVersionSuffix>).
 # usage: scripts/package.sh [--no-build]
 # optional signing: TERRA_SIGN_CMD / TERRA_VERIFY_CMD (see scripts/sign_binaries.sh and docs/APP_CONTROL.md). Without them the package is UNSIGNED and the checks say so.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
-prop() { sed -n "s|.*<$1>\(.*\)</$1>.*|\1|p" Directory.Build.props | head -1; }
-VERSION=$(prop TerraVersion); SUFFIX=$(prop TerraVersionSuffix)
-[ -n "$VERSION" ] || { echo "TerraVersion is missing in Directory.Build.props" >&2; exit 1; }
+VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
+SUFFIX=$(sed -n 's:.*<TerraVersionSuffix>\(.*\)</TerraVersionSuffix>.*:\1:p' Directory.Build.props | head -1)
+[ -n "$VERSION" ] || { echo "no <Version> in Directory.Build.props" >&2; exit 1; }
 OUT=dist/TerrainBuilder-${VERSION}${SUFFIX}-offline
 [ "${1:-}" = "--no-build" ] || dotnet build Terrain.sln -c Release --disable-build-servers -m:1
 rm -rf "$OUT"; mkdir -p "$OUT"/{cli,net7.0,net8.0,net48,docs}

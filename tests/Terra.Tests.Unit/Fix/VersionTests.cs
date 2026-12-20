@@ -21,9 +21,9 @@ public class VersionTests
 	[Fact]
 	public void TheProductVersionIsWhatDirectoryBuildPropsSays()
 	{
-		string expected = Prop("TerraVersion") + Prop("TerraVersionSuffix");
+		string expected = Prop("Version") + Prop("TerraVersionSuffix");
 		Assert.Equal(expected, ProductVersion.Full);
-		Assert.Equal(Prop("TerraVersion"), ProductVersion.Short);
+		Assert.Equal(Prop("Version"), ProductVersion.Short);
 		Assert.Equal("1.0.1", ProductVersion.ShortOf("1.0.1-recovered"));
 		Assert.Equal("2.3.4", ProductVersion.ShortOf("2.3.4+abc"));
 		Assert.Equal("2.3.4", ProductVersion.ShortOf("2.3.4"));
@@ -40,7 +40,7 @@ public class VersionTests
 			Assembly a = t.Assembly;
 			string info = a.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
 			Assert.Equal(ProductVersion.Full, info.Split('+')[0]);
-			Assert.Equal(Prop("TerraVersion") + ".0", a.GetCustomAttribute<AssemblyFileVersionAttribute>().Version);
+			Assert.Equal(Prop("Version") + ".0", a.GetCustomAttribute<AssemblyFileVersionAttribute>().Version);
 			Assert.Equal("1.0.0.0", a.GetName().Version.ToString()); // pinned: the differential suite compares type names that carry it
 		}
 	}
@@ -62,7 +62,7 @@ public class VersionTests
 		Assert.True(bad.Count == 0, "a literal version string in: " + string.Join(", ", bad));
 		string sh = SourceTree.Read("scripts/package.sh");
 		Assert.DoesNotMatch(@"1\.0\.1", sh.Replace("1.0.1-recovered", "")); // the script names no version
-		Assert.Contains("TerraVersion", sh);
+		Assert.Contains("<Version>", sh);
 		string about = SourceTree.Code(SourceTree.Path_("src/Terra.Plugin/Terra.Plugin/TerrainAbout.cs"));
 		Assert.Contains("ProductVersion.Short", about);
 		Assert.DoesNotContain("working title", about);

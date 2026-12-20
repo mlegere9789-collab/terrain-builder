@@ -3,16 +3,15 @@
     <!-- Libraries the Rhino plug-in loads: net7.0 (also shipped as net8.0) and net48, as the 1.0.0 package. -->
     <TerraLibTargets>net7.0;net48</TerraLibTargets>
     <NoWarn>$(NoWarn);NU1701;NETSDK1138;CS8981;CS0168;CS0219;CS0649;CS0169;CS0414;CS0108;CS0114;CS8632;CS0618;CS0612;CS0809</NoWarn>
-    <!-- THE one place of the product version. The informational and file versions of every assembly, the version the plug-in prints, the package version and the file names all come from here
-         (Terra.Core.ProductVersion reads it back from the assembly; scripts/package.sh reads this file). The assembly version stays 1.0.0.0 on purpose: it is part of the type names the differential
-         suite compares against the 1.0.0 binaries, and Rhino does not bind plug-ins by assembly version. -->
-    <TerraVersion>1.0.1</TerraVersion>
+    <!-- THE one place of the product version: <Version>. The informational and file versions of every assembly, the version the plug-in prints and stamps, the package version and the file names
+         all come from here (Terra.Core.ProductVersion reads it back from the assembly; scripts/package.sh reads this file). The assembly version stays 1.0.0.0 on purpose: it is part of the type
+         names the differential suite compares against the 1.0.0 binaries, and Rhino does not bind plug-ins by assembly version. -->
+    <Version>1.0.1</Version>
     <!-- 1.0.0 was recovered from its delivered binaries (source lost with a cloud disk); the tree is marked 1.0.1-recovered -->
     <TerraVersionSuffix>-recovered</TerraVersionSuffix>
-    <Version>$(TerraVersion)</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>$(TerraVersion).0</FileVersion>
-    <InformationalVersion>$(TerraVersion)$(TerraVersionSuffix)</InformationalVersion>
+    <FileVersion>$(Version).0</FileVersion>
+    <InformationalVersion>$(Version)$(TerraVersionSuffix)</InformationalVersion>
     <SourceRevisionId></SourceRevisionId>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
