@@ -18,6 +18,9 @@ public sealed class PlantRequest
 	public double RotationDeg;
 
 	public string Tag = "";
+
+	/// <summary>Branch-shape variant to use; -1 lets the planner choose from the position.</summary>
+	public int Variant = -1;
 }
 
 public sealed class BlockSettings
@@ -67,6 +70,9 @@ public sealed class InstancePlan
 
 	/// <summary>Uniform scale to get from the block's nominal height to the requested height.</summary>
 	public double Scale;
+
+	/// <summary>Branch-shape variant of the block this instance uses.</summary>
+	public int Variant;
 
 	public PlantRequest Source;
 }
@@ -137,7 +143,7 @@ public static class BlockPlanner
 			int bucket = BucketIndex(r.Height, ratio);
 			double nominal = NominalHeight(bucket, ratio);
 			ulong h = FM.Hash(sp.Id + "|" + r.Position.X.ToString("R", CultureInfo.InvariantCulture) + "|" + r.Position.Y.ToString("R", CultureInfo.InvariantCulture) + "|" + r.Tag) ^ bs.BaseSeed;
-			int variant = (int)(h % (ulong)variants);
+			int variant = r.Variant >= 0 ? r.Variant % variants : (int)(h % (ulong)variants);
 			string name = NameFor(sp, variant, bucket, st, bs.Lod);
 			BlockDef def;
 			if (!byName.TryGetValue(name, out def))
@@ -165,6 +171,7 @@ public static class BlockPlanner
 			ip.Position = r.Position;
 			ip.RotationDeg = r.RotationDeg;
 			ip.Scale = r.Height / nominal;
+			ip.Variant = variant;
 			ip.Source = r;
 			plan.Instances.Add(ip);
 		}
@@ -179,7 +186,10 @@ public static class TreePlacer
 	{
 		public List<KeyValuePair<string, double>> Species = new List<KeyValuePair<string, double>>();
 
-		/// <summary>Random height factor range applied to each species' typical height.</summary>
+		/// <summary>Height in metres that the factors below apply to; 0 = each species' typical height.</summary>
+		public double BaseHeight = 0;
+
+		/// <summary>Random height factor range applied to the base height (or the species' typical height).</summary>
 		public double HeightFactorMin = 0.7;
 
 		public double HeightFactorMax = 1.05;
@@ -224,7 +234,7 @@ public static class TreePlacer
 		r.SpeciesId = sp.Id;
 		double z = (ground == null) ? 0 : ground(p.X, p.Y);
 		r.Position = new Vec3(p.X, p.Y, FM.Finite(z) ? z : double.NaN);
-		r.Height = FM.Clamp(sp.HeightTypical * rng.Range(mix.HeightFactorMin, mix.HeightFactorMax), 0.5, 120.0);
+		r.Height = FM.Clamp((mix.BaseHeight > 0 ? mix.BaseHeight : sp.HeightTypical) * rng.Range(mix.HeightFactorMin, mix.HeightFactorMax), 0.5, 120.0);
 		r.RotationDeg = rng.Range(0, 360);
 		r.Tag = pattern;
 		return r;

@@ -1906,14 +1906,6 @@
  "flora.opt.back": "Retour",
  "flora.opt.exit": "Quitter",
  "flora.opt.settings": "Réglages",
- "flora.layer.trees": "Terrain::Arbres",
- "flora.layer.lawns": "Terrain::Pelouses",
- "flora.material.bark": "Écorce",
- "flora.material.leaf": "Feuilles",
- "flora.material.flower": "Fleurs",
- "flora.material.fruit": "Fruits",
- "flora.material.grass": "Gazon",
- "flora.material.needle": "Aiguilles",
  "flora.block.description": "Arbre de Terrain Builder, partagé par toutes les instances ; modifiez-le avec TerrainFloraEdit.",
  "msg.E1380.en": "The tree species \"{0}\" is not in the species list.",
  "msg.E1380.fixen": "Pick a species from the list, or type part of its common or Latin name to search.",
@@ -2010,5 +2002,7 @@
  "msg.I1403.en": "Lawn updated: {0}.",
  "msg.I1403.fixen": "The mesh was rebuilt on the current terrain.",
  "msg.I1403.text": "Pelouse mise à jour : {0}.",
- "msg.I1403.fix": "Le maillage a été reconstruit sur le terrain actuel."
+ "msg.I1403.fix": "Le maillage a été reconstruit sur le terrain actuel.",
+ "flora.units.none": "Réglez les unités du modèle (Propriétés du document, Unités) avant de planter : le document n'a pas d'unité de longueur.",
+ "flora.button.make": "Créer la pelouse"
 }

@@ -356,6 +356,15 @@ public sealed class FloraSettings
 		return b;
 	}
 
+	public LawnSpec ToLawnSpec(double latitude, DateTime fallbackDate, IEnumerable<Vec2> outline, IEnumerable<IEnumerable<Vec2>> holes, Func<double, double, double> ground)
+	{
+		LawnSpec l = ToLawnSpec(latitude, fallbackDate);
+		l.Outer = outline.ToList();
+		l.Holes = holes.Select((IEnumerable<Vec2> h) => h.ToList()).ToList();
+		l.Ground = ground;
+		return l;
+	}
+
 	public LawnSpec ToLawnSpec(double latitude, DateTime fallbackDate)
 	{
 		LawnSpec l = new LawnSpec();

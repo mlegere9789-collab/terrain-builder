@@ -56,7 +56,12 @@ public static class FloraForm
 
 	private static bool InMode(FloraOption o, FloraMode mode)
 	{
-		return mode == FloraMode.Tree ? o.Path.StartsWith("Tree.", StringComparison.Ordinal) : o.Path.StartsWith("Lawn.", StringComparison.Ordinal);
+		if (mode == FloraMode.Tree)
+		{
+			return o.Path.StartsWith("Tree.", StringComparison.Ordinal);
+		}
+		// a lawn has its own settings plus the season and the place (the date decides how green it is)
+		return o.Path.StartsWith("Lawn.", StringComparison.Ordinal) || o.Path == "Tree.Season" || o.Path == "Tree.Date" || o.Path == "Tree.Latitude";
 	}
 
 	public static double StepFor(FloraOption o)

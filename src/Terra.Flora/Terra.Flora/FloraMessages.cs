@@ -151,6 +151,11 @@ public static class FloraMessages
 		return Make("W1392", "", tris.ToString(CultureInfo.InvariantCulture), N(actualEdge, 2), N(wantedEdge, 2));
 	}
 
+	public static Msg CrowdWarning(int n)
+	{
+		return CrownOverlap(n);
+	}
+
 	public static Msg CrownOverlap(int n)
 	{
 		return Make("W1393", "", n.ToString(CultureInfo.InvariantCulture));

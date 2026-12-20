@@ -4,7 +4,7 @@ using System.IO.Compression;
 
 namespace Terra.Flora;
 
-/// <summary>Procedural leaf-shaped alpha masks as PNG bytes (white shape on black), used as transparency maps on leaf cards so the cards read as leaves, not squares.</summary>
+/// <summary>Procedural leaf-shaped masks as RGBA PNG bytes (white shape, alpha 255 inside and 0 outside), used as transparency maps on leaf cards so the cards read as leaves, not squares.</summary>
 public static class LeafTexture
 {
 	/// <summary>Coverage 0..1 of the leaf shape at (u, v) in 0..1 (v up the leaf).</summary>
@@ -50,7 +50,7 @@ public static class LeafTexture
 		{
 			throw new ArgumentOutOfRangeException("size");
 		}
-		byte[] raw = new byte[(size * 3 + 1) * size];
+		byte[] raw = new byte[(size * 4 + 1) * size];
 		int p = 0;
 		for (int y = 0; y < size; y++)
 		{
@@ -59,10 +59,11 @@ public static class LeafTexture
 			for (int x = 0; x < size; x++)
 			{
 				double u = (x + 0.5) / size;
-				byte c = (Coverage(kind, u, v) > 0.5) ? (byte)255 : (byte)0;
-				raw[p++] = c;
-				raw[p++] = c;
-				raw[p++] = c;
+				byte a = (Coverage(kind, u, v) > 0.5) ? (byte)255 : (byte)0;
+				raw[p++] = 255;
+				raw[p++] = 255;
+				raw[p++] = 255;
+				raw[p++] = a;
 			}
 		}
 		using (MemoryStream ms = new MemoryStream())
@@ -72,7 +73,7 @@ public static class LeafTexture
 			WriteBe(ihdr, 0, (uint)size);
 			WriteBe(ihdr, 4, (uint)size);
 			ihdr[8] = 8;
-			ihdr[9] = 2;
+			ihdr[9] = 6;
 			Chunk(ms, "IHDR", ihdr);
 			Chunk(ms, "IDAT", ZlibCompress(raw));
 			Chunk(ms, "IEND", new byte[0]);

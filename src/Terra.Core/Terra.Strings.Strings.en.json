@@ -1906,14 +1906,6 @@
  "flora.opt.back": "Back",
  "flora.opt.exit": "Exit",
  "flora.opt.settings": "Settings",
- "flora.layer.trees": "Terrain::Trees",
- "flora.layer.lawns": "Terrain::Lawns",
- "flora.material.bark": "Tree bark",
- "flora.material.leaf": "Tree leaves",
- "flora.material.flower": "Blossom",
- "flora.material.fruit": "Fruit",
- "flora.material.grass": "Lawn grass",
- "flora.material.needle": "Needles",
  "flora.block.description": "Terrain Builder tree, shared by every instance; edit it with TerrainFloraEdit.",
  "msg.E1380.en": "The tree species \"{0}\" is not in the species list.",
  "msg.E1380.fixen": "Pick a species from the list, or type part of its common or Latin name to search.",
@@ -2010,5 +2002,7 @@
  "msg.I1403.en": "Lawn updated: {0}.",
  "msg.I1403.fixen": "The mesh was rebuilt on the current terrain.",
  "msg.I1403.text": "Lawn updated: {0}.",
- "msg.I1403.fix": "The mesh was rebuilt on the current terrain."
+ "msg.I1403.fix": "The mesh was rebuilt on the current terrain.",
+ "flora.units.none": "Set the model units (Document Properties, Units) before planting: the document has no length unit.",
+ "flora.button.make": "Make lawn"
 }

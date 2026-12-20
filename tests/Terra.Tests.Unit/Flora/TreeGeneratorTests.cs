@@ -582,14 +582,16 @@ public class LeafTextureTests
 			ds.CopyTo(o);
 			raw = o.ToArray();
 		}
-		Assert.Equal((64 * 3 + 1) * 64, raw.Length);
+		Assert.Equal((64 * 4 + 1) * 64, raw.Length);
+		Assert.Equal(6, png[25]);
 		int white = 0;
 		for (int y = 0; y < 64; y++)
 		{
-			Assert.Equal(0, raw[y * (64 * 3 + 1)]);
+			Assert.Equal(0, raw[y * (64 * 4 + 1)]);
 			for (int x = 0; x < 64; x++)
 			{
-				byte c = raw[y * (64 * 3 + 1) + 1 + x * 3];
+				byte c = raw[y * (64 * 4 + 1) + 1 + x * 4 + 3];
+				Assert.Equal(255, raw[y * (64 * 4 + 1) + 1 + x * 4]);
 				Assert.True(c == 0 || c == 255);
 				bool expect = LeafTexture.Coverage(kind, (x + 0.5) / 64, 1.0 - (y + 0.5) / 64) > 0.5;
 				Assert.Equal(expect, c == 255);

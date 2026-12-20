@@ -78,6 +78,9 @@ public sealed class FloraRecord
 
 	public string BlockName = "";
 
+	/// <summary>Branch-shape variant (-1 = chosen from the position).</summary>
+	public int Variant = -1;
+
 	// lawn
 	public List<Vec2> Outer = new List<Vec2>();
 
@@ -148,6 +151,7 @@ public sealed class FloraRecord
 					w.WriteNumber("z", Z);
 					w.WriteNumber("rot", Rotation);
 					w.WriteString("block", BlockName);
+					w.WriteNumber("variant", Variant);
 				}
 				else
 				{
@@ -236,6 +240,8 @@ public sealed class FloraRecord
 					r.Z = e.GetProperty("z").GetDouble();
 					r.Rotation = e.GetProperty("rot").GetDouble();
 					r.BlockName = e.GetProperty("block").GetString();
+					JsonElement vv;
+					r.Variant = e.TryGetProperty("variant", out vv) ? vv.GetInt32() : -1;
 				}
 				else
 				{
@@ -344,7 +350,7 @@ public static class FloraEdit
 		if (a.Kind == FloraKind.Tree)
 		{
 			double ratio = BlockPlanner.BucketRatio(b.HeightTolerance);
-			bool sameBlockClass = a.Species == b.Species && a.Seed == b.Seed && a.Season == b.Season && a.Date == b.Date && a.Detail == b.Detail && Same(a.CrownScale, b.CrownScale) && Same(a.Vigour, b.Vigour) && a.Variants == b.Variants && Same(a.HeightTolerance, b.HeightTolerance) && SameLat(a.Latitude, b.Latitude);
+			bool sameBlockClass = a.Species == b.Species && a.Seed == b.Seed && a.Season == b.Season && a.Date == b.Date && a.Detail == b.Detail && Same(a.CrownScale, b.CrownScale) && Same(a.Vigour, b.Vigour) && a.Variants == b.Variants && a.Variant == b.Variant && Same(a.HeightTolerance, b.HeightTolerance) && SameLat(a.Latitude, b.Latitude);
 			if (!sameBlockClass || BlockPlanner.BucketIndex(a.Height, ratio) != BlockPlanner.BucketIndex(b.Height, ratio))
 			{
 				return EditEffect.Block;
@@ -408,5 +414,165 @@ public static class FloraEdit
 		t.Vigour = r.Vigour;
 		t.Date = r.Date.Length > 0 ? DateTime.ParseExact(r.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture) : (r.Season == "auto" ? today : Seasons.RepresentativeDate((Season)Enum.Parse(typeof(Season), char.ToUpperInvariant(r.Season[0]) + r.Season.Substring(1)), t.Latitude, today.Year));
 		return t;
+	}
+
+	/// <summary>The planting request that describes a stored tree (same position, size and variant).</summary>
+	public static PlantRequest ToRequest(FloraRecord r)
+	{
+		PlantRequest q = new PlantRequest();
+		q.SpeciesId = r.Species;
+		q.Position = new Vec3(r.X, r.Y, r.Z);
+		q.Height = r.Height;
+		q.RotationDeg = r.Rotation;
+		q.Variant = r.Variant;
+		return q;
+	}
+
+	/// <summary>Block settings that reproduce a stored tree's look.</summary>
+	public static BlockSettings ToBlockSettings(FloraRecord r, double latitudeFallback, DateTime today)
+	{
+		TreeSpec t = ToSpec(r, latitudeFallback, today);
+		BlockSettings b = new BlockSettings();
+		b.Variants = r.Variants;
+		b.HeightTolerancePercent = r.HeightTolerance;
+		b.Lod = t.Lod;
+		b.Date = t.Date;
+		b.Latitude = t.Latitude;
+		b.CrownScale = r.CrownScale;
+		b.Vigour = r.Vigour;
+		b.BaseSeed = r.Seed;
+		b.MaxInstances = int.MaxValue;
+		return b;
+	}
+
+	/// <summary>Option paths that an edit dialog can change on a tree.</summary>
+	public static readonly string[] TreePaths = new string[] { "Tree.Species", "Tree.Height", "Tree.Season", "Tree.Date", "Tree.Detail", "Tree.CrownScale", "Tree.Vigour", "Tree.Variants", "Tree.HeightTolerance", "Tree.Latitude" };
+
+	public static readonly string[] LawnPaths = new string[] { "Lawn.Mix", "Lawn.MowHeight", "Lawn.Irrigation", "Lawn.IrrigationTarget", "Lawn.StripeStrength", "Lawn.StripeAngle", "Lawn.StripeWidth", "Lawn.MaxEdge", "Lawn.Detail", "Lawn.ClimateZone", "Tree.Season", "Tree.Date", "Tree.Latitude" };
+
+	/// <summary>The settings that describe a stored object, for pre-filling the edit dialog.</summary>
+	public static FloraSettings ToSettings(FloraRecord r)
+	{
+		FloraSettings s = new FloraSettings();
+		if (r.Kind == FloraKind.Tree)
+		{
+			s.Set("Tree.Species", r.Species);
+			s.Set("Tree.Height", FM.Inv(r.Height));
+			s.Set("Tree.Detail", r.Detail);
+			s.Set("Tree.CrownScale", FM.Inv(r.CrownScale));
+			s.Set("Tree.Vigour", FM.Inv(r.Vigour));
+			s.Set("Tree.Variants", r.Variants.ToString(CultureInfo.InvariantCulture));
+			s.Set("Tree.HeightTolerance", FM.Inv(r.HeightTolerance));
+		}
+		else
+		{
+			s.Set("Lawn.Mix", r.Mix);
+			s.Set("Lawn.MowHeight", FM.Inv(r.MowHeight));
+			s.Set("Lawn.Irrigation", r.Irrigation);
+			s.Set("Lawn.IrrigationTarget", FM.Inv(r.IrrigationTarget));
+			s.Set("Lawn.StripeStrength", FM.Inv(r.StripeStrength));
+			s.Set("Lawn.StripeAngle", FM.Inv(r.StripeAngle));
+			s.Set("Lawn.StripeWidth", FM.Inv(r.StripeWidth));
+			s.Set("Lawn.MaxEdge", FM.Inv(r.MaxEdge));
+			s.Set("Lawn.ClimateZone", r.Zone);
+		}
+		s.Set("Tree.Season", r.Season);
+		s.Set("Tree.Date", r.Date);
+		s.Set("Tree.Latitude", FM.Finite(r.Latitude) ? FM.Inv(r.Latitude) : "");
+		return s;
+	}
+
+	/// <summary>Applies to a record only the settings that differ between before and after (so an edit of several objects leaves untouched fields alone). Returns a new record; the input is not changed.</summary>
+	public static FloraRecord Apply(FloraRecord old, FloraSettings before, FloraSettings after)
+	{
+		FloraRecord r = old.Clone();
+		Func<string, bool> changed = delegate(string path)
+		{
+			return before.Get(path) != after.Get(path);
+		};
+		if (changed("Tree.Season"))
+		{
+			r.Season = after.Get("Tree.Season");
+			r.Date = "";
+		}
+		if (changed("Tree.Date"))
+		{
+			r.Date = after.Get("Tree.Date");
+		}
+		if (changed("Tree.Latitude"))
+		{
+			r.Latitude = after.Num("Tree.Latitude");
+		}
+		if (old.Kind == FloraKind.Tree)
+		{
+			if (changed("Tree.Species"))
+			{
+				r.Species = after.Get("Tree.Species");
+			}
+			if (changed("Tree.Height"))
+			{
+				r.Height = after.Num("Tree.Height");
+			}
+			if (changed("Tree.Detail"))
+			{
+				r.Detail = after.Get("Tree.Detail");
+			}
+			if (changed("Tree.CrownScale"))
+			{
+				r.CrownScale = after.Num("Tree.CrownScale");
+			}
+			if (changed("Tree.Vigour"))
+			{
+				r.Vigour = after.Num("Tree.Vigour");
+			}
+			if (changed("Tree.Variants"))
+			{
+				r.Variants = after.Int("Tree.Variants");
+			}
+			if (changed("Tree.HeightTolerance"))
+			{
+				r.HeightTolerance = after.Num("Tree.HeightTolerance");
+			}
+		}
+		else
+		{
+			if (changed("Lawn.Mix"))
+			{
+				r.Mix = after.Get("Lawn.Mix");
+			}
+			if (changed("Lawn.MowHeight"))
+			{
+				r.MowHeight = after.Num("Lawn.MowHeight");
+			}
+			if (changed("Lawn.Irrigation"))
+			{
+				r.Irrigation = after.Get("Lawn.Irrigation");
+			}
+			if (changed("Lawn.IrrigationTarget"))
+			{
+				r.IrrigationTarget = after.Num("Lawn.IrrigationTarget");
+			}
+			if (changed("Lawn.StripeStrength"))
+			{
+				r.StripeStrength = after.Num("Lawn.StripeStrength");
+			}
+			if (changed("Lawn.StripeAngle"))
+			{
+				r.StripeAngle = after.Num("Lawn.StripeAngle");
+			}
+			if (changed("Lawn.StripeWidth"))
+			{
+				r.StripeWidth = after.Num("Lawn.StripeWidth");
+			}
+			if (changed("Lawn.MaxEdge") || changed("Lawn.Detail"))
+			{
+				r.MaxEdge = after.LawnEdge;
+			}
+			if (changed("Lawn.ClimateZone"))
+			{
+				r.Zone = after.Get("Lawn.ClimateZone");
+			}
+		}
+		return r;
 	}
 }
