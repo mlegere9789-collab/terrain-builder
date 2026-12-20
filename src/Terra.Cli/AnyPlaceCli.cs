@@ -20,7 +20,10 @@ internal static class AnyPlaceCli
 	{
 		try
 		{
-			Localization.French = Array.IndexOf(a, "--lang") >= 0 && Opt(a, "--lang", "en").StartsWith("fr", StringComparison.OrdinalIgnoreCase);
+			if (Array.IndexOf(a, "--lang") >= 0)
+			{
+				Localization.French = Opt(a, "--lang", "en").StartsWith("fr", StringComparison.OrdinalIgnoreCase);
+			}
 			switch (a[0])
 			{
 			case "place":
@@ -96,8 +99,8 @@ internal static class AnyPlaceCli
 		string text = Text(a, 1, "--side", "--lang", "--crs");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine("usage: terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
+			return 2;
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
@@ -177,8 +180,8 @@ internal static class AnyPlaceCli
 		string text = Text(a, 1, "--provider", "--side", "--kind", "--out", "--cache", "--folder", "--lang");
 		if (p == null || text.Length == 0)
 		{
-			Console.Error.WriteLine("usage: terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]\n       (terra providers lists the ids)");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]\n       (terra providers lists the ids)");
+			return 2;
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
@@ -242,8 +245,8 @@ internal static class AnyPlaceCli
 			string folder = a.Length > 2 && !a[2].StartsWith("--", StringComparison.Ordinal) ? a[2] : "";
 			if (folder.Length == 0 || !Directory.Exists(folder))
 			{
-				Console.Error.WriteLine("usage: terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
+				return 2;
 			}
 			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr")));
 			return 0;
@@ -254,8 +257,8 @@ internal static class AnyPlaceCli
 			string outFolder = Opt(a, "--out", "");
 			if (outFolder.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package docs --out <folder> [--version <the product version>] [--url https://...]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package docs --out <folder> [--version <the product version>] [--url https://...]");
+				return 2;
 			}
 			foreach (string written in PackageDocs.Write(outFolder, Opt(a, "--version", ProductVersion.Short), ProductVersion.Full, Opt(a, "--url", "https://example.invalid/terrain-builder")))
 			{
@@ -272,8 +275,8 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
+				return 2;
 			}
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
 			if (spec.IconFile.Length == 0)
@@ -324,13 +327,30 @@ internal static class AnyPlaceCli
 			}
 			return bad == 0 ? 0 : 2;
 		}
+		case "check-folder":
+		{
+			// the offline folder of the package: runnable entry for every OS, no native program of the build machine, guides that name the entry, no build-machine path in any file
+			string folder = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--build-root", "\u0001"));
+			if (folder == null)
+			{
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package check-folder <offline folder> [--build-root <folder the package was built from>] [--no-exe]");
+				return 2;
+			}
+			List<Terra.Install.PackageFinding> findings = Terra.Install.OfflineFolderChecker.Check(folder, Terra.Install.OfflineFolderChecker.DefaultForbidden(Opt(a, "--build-root", "")), !Flag(a, "--no-exe"));
+			foreach (Terra.Install.PackageFinding finding in findings)
+			{
+				Console.WriteLine((finding.Error ? "ERROR " : "note  ") + finding.Code + " " + finding.Text);
+			}
+			Console.WriteLine(findings.Any(x => x.Error) ? "offline folder: NOT ready to ship" : "offline folder: runnable on Windows, macOS and Linux; no build-machine path in any file");
+			return findings.Any(x => x.Error) ? 2 : 0;
+		}
 		case "install":
 		{
 			string pkg = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--root", "\u0001"));
 			if (pkg == null)
 			{
-				Console.Error.WriteLine("usage: terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]");
+				return 2;
 			}
 			string root = Opt(a, "--root", LocalInstaller.DefaultPackagesRoot());
 			InstallResult r = LocalInstaller.Install(pkg, root, Flag(a, "--keep-old"));
@@ -351,7 +371,7 @@ internal static class AnyPlaceCli
 			return 0;
 		}
 		default:
-			Console.WriteLine("terra package manifest|build|check|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
+			Console.WriteLine("terra package manifest|build|check|check-folder|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
 			return verb == "help" ? 0 : 1;
 		}
 	}

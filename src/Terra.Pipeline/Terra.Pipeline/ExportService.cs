@@ -347,7 +347,7 @@ public static class ExportService
 		}));
 		if (part.Verification != null)
 		{
-			File.WriteAllText(text2, ReportWriter.ToHtml(part.Verification, res.Job.Verify.EffectiveAttribution(), res.Log.Lines, derived ? ("Terrain verification report (derived output: " + fmt + ")") : "Terrain verification report (export)", res.Datum, res.Capture));
+			File.WriteAllText(text2, ReportWriter.ToHtml(part.Verification, res.Job.Verify.EffectiveAttribution(), res.Log.Lines, derived ? (Bi.T("Terrain verification report (derived output: ", "Rapport de vérification du terrain (sortie dérivée : ") + fmt + ")") : Bi.T("Terrain verification report (export)", "Rapport de vérification du terrain (export)"), res.Datum, res.Capture));
 		}
 		if (!derived)
 		{

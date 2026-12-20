@@ -81,7 +81,6 @@ internal static class AnimalMesher
 			Shift(rings, 0.88);
 			V3 fwd = (pts[4] - pts[3]).Normalized();
 			rings = Sweeper.RoundEnds(rings, (pts[1] - pts[0]).Normalized() * -1.0 * -1.0, fwd, 0.04 * BL, 0.0, 3, out V3? a0, out V3? a1);
-			int pad = 2;
 			int seedI = (int)seed;
 			mb.Tube("Body", rings, seg, (i, k) =>
 			{

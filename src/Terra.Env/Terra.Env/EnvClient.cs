@@ -218,7 +218,7 @@ public sealed class EnvClientOptions
 	public int TimeoutSeconds { get; set; } = 20;
 
 	/// <summary>A generic client name; it never carries a name, an address or a path of the person.</summary>
-	public string UserAgent { get; set; } = "TerrainBuilder-Env/1.0";
+	public string UserAgent { get; set; } = "TerrainBuilder-Env/" + Terra.Core.ProductVersion.Short;
 
 	/// <summary>How many times a request is repeated after a 429 or a 5xx answer.</summary>
 	public int Retries { get; set; } = 1;

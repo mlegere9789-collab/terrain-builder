@@ -49,7 +49,7 @@ terra build <job> ... [--units mm] [--report-format html,pdf,json] [--store-hash
 4. **UI settings page:** expose `Verify.ReverifyExports` and `Verify.ReportFormat` (they appear in `JobOptions.All` automatically).
 5. **Layer/user text:** nothing new; the hash user text can use `Reproducibility.CanonicalHash(part)` next to the existing geometry hash.
 
-## Validation performed (python venv `/tmp/agents/formats_venv`; scripts in `tools/FormatOracles/oracles.py`, called by the xUnit tests, skipped silently if the venv is missing, override with `TERRA_PYTHON`)
+## Validation performed (python venv `<work-folder>/formats_venv`; scripts in `tools/FormatOracles/oracles.py`, called by the xUnit tests, skipped silently if the venv is missing, override with `TERRA_PYTHON`)
 | Format | Independent validator |
 |---|---|
 | DXF 3DSOLID / ACIS SAT 7.0 | `ezdxf` 1.4.5: `readfile`, `audit()` (0 errors), `acis.load_dxf`, `mesh_from_body` (faces, vertices, volume match) |

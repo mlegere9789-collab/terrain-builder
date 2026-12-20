@@ -73,10 +73,10 @@ public static class ChunkedBuild
 					num3++;
 					int num6 = i * block.Cols + j;
 					int num7 = i * block.Cols + j + 1;
-					bool flag;
-					array[(i + 1) * block.Cols + j] = (flag = (array[(i + 1) * block.Cols + j + 1] = true));
-					array[num7] = (flag = flag);
-					array[num6] = flag;
+					array[(i + 1) * block.Cols + j + 1] = true;
+					array[(i + 1) * block.Cols + j] = true;
+					array[num7] = true;
+					array[num6] = true;
 				}
 			}
 		}

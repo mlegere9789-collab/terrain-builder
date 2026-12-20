@@ -33,7 +33,7 @@ public static class RhinoSunApply
 		sun.Azimuth = v.Azimuth;
 		sun.Altitude = v.Altitude;
 		sun.Intensity = Math.Max(0.0, Math.Min(1.0, v.Intensity));
-		sun.SkylightOn = true;
+		doc.Lights.Skylight.Enabled = true;
 		doc.Views.Redraw();
 		return true;
 	}

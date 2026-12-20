@@ -43,43 +43,64 @@ public class RenderTimingTests
 		plan.Samples = 16;
 		RtScene rt = RtScene.Build(s);
 		SkyModel sky = s.BuildSky();
-		// the machine is not ours alone: load only ever makes a measurement slower, so the best of five is the one that says what the code costs,
-		// and the calibration of the estimator is taken the same way (best of five) just before the picture it is compared with
+		double wideAtEnd = 1.0;
+		string last = "";
+		try
+		{
+			// A wall-clock ratio of two measurements taken at different moments says nothing when the machine changed speed in between (QC-2 F-16: 3 failures in 8 runs on a loaded
+			// 4-core machine, "quiet" at the start). Load only ever makes a measurement SLOWER, so each attempt calibrates the estimator before AND after the renders (the larger rate is the
+			// one that says what the code costs) and the test passes as soon as one attempt is within the bounds. A broken model is out of bounds in every attempt: three attempts do not hide it.
+			for (int attempt = 0; attempt < 3; attempt++)
+			{
+				double best = Calibrate();
+				RenderEstimator.SetCalibrationForTests(best);
+				double real = double.MaxValue;
+				for (int i = 0; i < 5; i++)
+				{
+					System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+					PathTracer.Render(s, rt, sky, plan.ToSettings(1, 2), CancellationToken.None, null);
+					real = Math.Min(real, sw.Elapsed.TotalSeconds);
+				}
+				// the machine again, after the renders: if it was faster than at the start, the estimate is made with that rate
+				RenderEstimator.SetCalibrationForTests(Math.Max(best, Calibrate()));
+				double model = RenderEstimator.Estimate(s.TriangleCount, plan, 2) - RenderEstimator.SetupSeconds(s.TriangleCount);
+				double probe = double.MaxValue;
+				for (int i = 0; i < 5; i++)
+				{
+					probe = Math.Min(probe, RenderEstimator.Probe(s, rt, sky, plan, 2));
+				}
+				// on a quiet machine the estimate is within a factor of three and a half and the probe within three; when other programs take the processors
+				// away (a shared build machine) wall-clock ratios of independent measurements swing by a factor of five, so the bounds widen to a factor of twelve:
+				// the test still fails if the estimate is wrong by an order of magnitude, which is what a broken model gives
+				bool quiet = MachineIsQuiet();
+				double wide = quiet ? 1.0 : 12.0 / 3.5;
+				wideAtEnd = wide;
+				double mr = model / real;
+				double pr = probe / real;
+				last = $"attempt {attempt + 1}: model/real {mr:F2} (bounds {1.0 / (3.5 * wide):F2}..{3.5 * wide:F2}), probe/real {pr:F2} (bounds {1.0 / (3.0 * wide):F2}..{3.0 * wide:F2}), quiet {quiet}";
+				if (mr >= 1.0 / (3.5 * wide) && mr <= 3.5 * wide && pr >= 1.0 / (3.0 * wide) && pr <= 3.0 * wide && RenderEstimator.PathsPerSecondPerThread > 1000.0)
+				{
+					return;
+				}
+			}
+			Assert.Fail("the estimate was out of its bounds in all three attempts; " + last + " (widening " + wideAtEnd.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + ")");
+		}
+		finally
+		{
+			RenderEstimator.SetCalibrationForTests(0.0);
+		}
+	}
+
+	/// <summary>The best of five calibrations of the estimator on this machine now.</summary>
+	private static double Calibrate()
+	{
 		double best = 0.0;
 		for (int i = 0; i < 5; i++)
 		{
 			RenderEstimator.SetCalibrationForTests(0.0);
 			best = Math.Max(best, RenderEstimator.PathsPerSecondPerThread);
 		}
-		RenderEstimator.SetCalibrationForTests(best);
-		double real = double.MaxValue;
-		try
-		{
-			for (int i = 0; i < 5; i++)
-			{
-				System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
-				PathTracer.Render(s, rt, sky, plan.ToSettings(1, 2), CancellationToken.None, null);
-				real = Math.Min(real, sw.Elapsed.TotalSeconds);
-			}
-			double model = RenderEstimator.Estimate(s.TriangleCount, plan, 2) - RenderEstimator.SetupSeconds(s.TriangleCount);
-			double probe = double.MaxValue;
-			for (int i = 0; i < 5; i++)
-			{
-				probe = Math.Min(probe, RenderEstimator.Probe(s, rt, sky, plan, 2));
-			}
-			// on a quiet machine the estimate is within a factor of three and a half and the probe within three; when other programs take the processors
-			// away (a shared build machine) wall-clock ratios of independent measurements swing by a factor of five, so the bounds widen to a factor of twelve:
-			// the test still fails if the estimate is wrong by an order of magnitude, which is what a broken model gives
-			bool quiet = MachineIsQuiet();
-			double wide = quiet ? 1.0 : 12.0 / 3.5;
-			Assert.InRange(model / real, 1.0 / (3.5 * wide), 3.5 * wide);
-			Assert.InRange(probe / real, 1.0 / (3.0 * wide), 3.0 * wide);
-			Assert.True(RenderEstimator.PathsPerSecondPerThread > 1000.0);
-		}
-		finally
-		{
-			RenderEstimator.SetCalibrationForTests(0.0);
-		}
+		return best;
 	}
 
 	[Fact]

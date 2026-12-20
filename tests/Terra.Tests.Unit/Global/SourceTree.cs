@@ -540,7 +540,6 @@ internal static class CsScan
 		List<(int, int, int, string)> list = new List<(int, int, int, string)>();
 		int i = 0;
 		int n = code.Length;
-		int depthInMethod = 0;
 		int methodEnd = -1;
 		while (i < n)
 		{

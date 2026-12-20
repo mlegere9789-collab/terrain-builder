@@ -101,7 +101,6 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 
 	private bool _loading;
 
-	private string _currentSky;
 
 	public MaterialDialog(MaterialOptions options, int selectedCount, bool startOnSky)
 	{
@@ -427,7 +426,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		RefreshPreview();
 	}
 
-	private void Load(MaterialOptions o)
+	private new void Load(MaterialOptions o)
 	{
 		_loading = true;
 		try

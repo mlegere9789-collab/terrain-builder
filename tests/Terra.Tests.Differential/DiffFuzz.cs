@@ -64,6 +64,10 @@ public class DiffFuzz
     readonly ITestOutputHelper _o;
     public DiffFuzz(ITestOutputHelper o) { _o = o; }
 
+    // Private walkers that run over a range taken straight from their arguments: their public callers clip the range to the window first (BreakLineRaster.Rasterize), so random arguments only make
+    // them allocate without limit (QC-2 F-10: one such call took 8.7 GB and the kernel killed the test host). They are exercised through their public callers instead.
+    static readonly HashSet<string> BoundedByCaller = new HashSet<string>(StringComparer.Ordinal) { "BreakLineRaster::SnapSegment" };
+
     static readonly string[] Hazard = { "Download", "Http", "Process", "Delete", "Sleep", "Serve", "Listen", "Main", "Prof", "Bench", "Fuzz", "Scale", "Wait", "Spin", "Loop", "Exit", "Kill", "Start", "Launch", "OpenUrl", "Browse", "Online", "Fetch", "Planetary", "Nominatim", "Stac", "Geocode", "Imagery", "Wms" };
 
     public static IEnumerable<object[]> Libs() => Side.LibNames.Select(n => new object[] { n });
@@ -90,6 +94,7 @@ public class DiffFuzz
                     if (m.IsGenericMethodDefinition || m.IsAbstract) continue;
                     if (m.GetCustomAttribute<CompilerGeneratedAttribute>() != null && !m.Name.StartsWith("get_") && !m.Name.StartsWith("set_")) continue;
                     if (m.Name.Contains("<") || m.Name == "GetHashCode") continue;
+                    if (BoundedByCaller.Contains(t.Name + "::" + m.Name)) { skipped++; continue; }
                     if (EndToEnd.Contains(t.Name + "::" + m.Name)) continue; // whole-pipeline entry points: exercised (with real data) by E2E; with random jobs their text embeds temp paths/timings
                     if (Hazard.Any(h => m.Name.Contains(h, StringComparison.OrdinalIgnoreCase) || t.Name.Contains(h, StringComparison.OrdinalIgnoreCase))) continue;
                     if (m.GetParameters().Any(p => p.ParameterType.IsByRefLike || p.ParameterType.IsPointer || typeof(Delegate).IsAssignableFrom(p.ParameterType))) { skipped++; continue; }

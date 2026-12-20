@@ -69,7 +69,7 @@ public static class FloraObjects
 	public static int EnsureBlock(RhinoDoc doc, BlockDef def, FMesh mesh, double unitsPerMetre, out bool created)
 	{
 		string fp = mesh.Fingerprint();
-		InstanceDefinition existing = doc.InstanceDefinitions.Find(def.Name, true);
+		InstanceDefinition existing = doc.InstanceDefinitions.Find(def.Name);
 		if (existing != null && (existing.Description ?? "").Contains("[fp:" + fp.Substring(0, 16) + "]"))
 		{
 			created = false;
@@ -254,7 +254,7 @@ public static class FloraObjects
 			if (!defs.TryGetValue(t.GrassId, out idx))
 			{
 				string name = "Terra.Flora.Tuft." + t.GrassId;
-				InstanceDefinition ex = doc.InstanceDefinitions.Find(name, true);
+				InstanceDefinition ex = doc.InstanceDefinitions.Find(name);
 				if (ex != null)
 				{
 					idx = ex.Index;

@@ -67,7 +67,7 @@ public static class FloraGround
 		Brep b = o.Geometry as Brep;
 		if (b != null)
 		{
-			Mesh[] ms = Mesh.CreateFromBrep(b);
+			Mesh[] ms = Mesh.CreateFromBrep(b, MeshingParameters.Default);
 			if (ms != null && ms.Length > 0)
 			{
 				Mesh joined = new Mesh();

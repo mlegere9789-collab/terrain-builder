@@ -77,7 +77,7 @@ public static class ExtrasRunner
 			where t.NameInfo != null
 			select t.NameInfo.Product).Distinct().OrderBy<string, string>((string p) => p, StringComparer.Ordinal).ToList();
 		bool holds = list.All((string p) => p == "MNT") && !audit.Items.Any((AuditItem i) => i.Id == "A-06b" && i.Status == "WARN");
-		res.Extras.TerrainOnly = new TerrainOnlyReport(holds, list, extras.Context.Enabled, ContextInParts: false, "terrain sources: " + ((list.Count == 0) ? "unnamed files (no product in the name)" : string.Join(", ", list)) + "; every part is built from these sources only; the optional context layer is " + (extras.Context.Enabled ? "ON and kept in a separate list" : "OFF"));
+		res.Extras.TerrainOnly = new TerrainOnlyReport(holds, list, extras.Context.Enabled, ContextInParts: false, Bi.T("terrain sources: ", "sources du terrain : ") + ((list.Count == 0) ? Bi.T("unnamed files (no product in the name)", "fichiers sans nom de produit") : string.Join(", ", list)) + Bi.T("; every part is built from these sources only; the optional context layer is ", " ; chaque partie est construite à partir de ces sources seules ; la couche de contexte facultative est ") + (extras.Context.Enabled ? Bi.T("ON and kept in a separate list", "ACTIVE et gardée dans une liste séparée") : Bi.T("OFF", "DÉSACTIVÉE")));
 		if (job.Solid.Enabled && job.Solid.Base == BaseType.Stepped)
 		{
 			foreach (ModelPart item in res.Parts.Where((ModelPart p) => p.Solid != null))

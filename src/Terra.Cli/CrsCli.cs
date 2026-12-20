@@ -49,8 +49,8 @@ internal static class CrsCli
 	{
 		if (a.Length < 3)
 		{
-			Console.Error.WriteLine("usage: terra crs info <crs>");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra crs info <crs>");
+			return 2;
 		}
 		ICrs crs = CrsParser.Parse(string.Join(" ", from x in a.Skip(2)
 			where !x.StartsWith("--")
@@ -219,8 +219,8 @@ internal static class CrsCli
 	{
 		if (a.Length < 4)
 		{
-			Console.Error.WriteLine("usage: terra crs transform <from> <to> [x y [z]] [options]");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra crs transform <from> <to> [x y [z]] [options]");
+			return 2;
 		}
 		List<string> list = new List<string>();
 		for (int i = 4; i < a.Length; i++)

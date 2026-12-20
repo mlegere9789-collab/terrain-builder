@@ -56,7 +56,7 @@ Décompressez le paquet hors ligne **une seule fois**, dans un dossier que vous 
 - `net8.0` ou `net7.0` : Rhino 8 exécute les plug-ins sur .NET (par défaut sous Windows, toujours sur Mac). Les deux dossiers contiennent les mêmes fichiers, car une construction .NET 7 fonctionne aussi sur l'environnement .NET 8 ; utilisez donc `net8.0`, et essayez `net7.0` seulement si Rhino le refuse. La documentation de McNeel dit quelle version de .NET chaque version de Rhino 8 utilise ; nous ne l'avons pas vérifié ici, et `TerrainAbout` affiche l'environnement réellement utilisé par Rhino,
 - `net48` pour l'environnement facultatif .NET Framework sous Windows.
 
-Redémarrez Rhino. Le même paquet contient `TerrainBuilder.Gh.gha`, les composants Grasshopper (étape CO-16). Un petit outil en ligne de commande, `terra`, est dans le dossier `cli` ; vous n'en avez pas besoin pour utiliser le plug-in.
+Redémarrez Rhino. Le même paquet contient `TerrainBuilder.Gh.gha`, les composants Grasshopper (étape CO-16). Le dossier hors ligne contient aussi un petit outil en ligne de commande, `terra` ; vous n'en avez pas besoin pour utiliser le plug-in. Sous **Windows**, ouvrez une invite de commandes dans ce dossier et tapez `terra help` : cela lance `terra.exe`, un programme unique qui n'a rien besoin d'installer (si le dossier n'a pas de `terra.exe`, `terra.cmd` lance le même outil mais demande le Runtime .NET 8 gratuit de Microsoft). Sur **Mac ou Linux**, tapez `./terra help` (il demande aussi le Runtime .NET 8 ; si le système répond « permission refusée », lancez une fois `chmod +x terra`).
 
 ### 4.4 App Control sous Windows
 

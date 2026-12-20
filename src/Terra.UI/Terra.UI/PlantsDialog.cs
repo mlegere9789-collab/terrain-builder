@@ -146,7 +146,7 @@ public sealed class PlantsDialog : Dialog<PlantsDialogResult>
 		ShowPage(_page);
 	}
 
-	private PlantsDialogResult Result(bool back)
+	private new PlantsDialogResult Result(bool back)
 	{
 		PlantsDialogResult r = new PlantsDialogResult();
 		r.Settings = _s;

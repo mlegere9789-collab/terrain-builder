@@ -288,8 +288,8 @@ public static class DataOpsCommands
 		List<string> list = Positional(a, 1);
 		if (list.Count == 0)
 		{
-			e.WriteLine("usage: terra batch <folder|list.txt|job.terrajob...> [--out dir] [--export obj,stl] [--summary file] [--recursive] [--stop-on-error] [--jobs N]");
-			return 1;
+			e.WriteLine(CliHelp.UsagePrefix + "terra batch <folder|list.txt|job.terrajob...> [--out dir] [--export obj,stl] [--summary file] [--recursive] [--stop-on-error] [--jobs N]");
+			return 2;
 		}
 		BatchOptions opt = new BatchOptions
 		{
@@ -354,8 +354,8 @@ public static class DataOpsCommands
 		{
 			if (list.Count < 1)
 			{
-				e.WriteLine("usage: terra aoi import <file.shp|file.geojson> [--crs EPSG:4326] [--job job.terrajob [--name N]]");
-				return 1;
+				e.WriteLine(CliHelp.UsagePrefix + "terra aoi import <file.shp|file.geojson> [--crs EPSG:4326] [--job job.terrajob [--name N]]");
+				return 2;
 			}
 			AoiImportResult aoiImportResult2 = AoiImport.Load(list[0], (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null, (Opt(a, "--model-crs").Length > 0) ? Opt(a, "--model-crs") : "EPSG:2154");
 			o.WriteLine($"{aoiImportResult2.Format}: {aoiImportResult2.Aois.Count} area(s); CRS {aoiImportResult2.Crs}");
@@ -389,7 +389,7 @@ public static class DataOpsCommands
 		{
 			if (list.Count < 1)
 			{
-				e.WriteLine("usage: terra aoi " + text + " <job.terrajob> ...");
+				e.WriteLine(CliHelp.UsagePrefix + "terra aoi " + text + " <job.terrajob> ...");
 				return 1;
 			}
 			string path = list[0];
@@ -410,8 +410,8 @@ public static class DataOpsCommands
 			{
 				if (list.Count < 2)
 				{
-					e.WriteLine("usage: terra aoi add <job> <name> [--rect x0,y0,x1,y1 | --circle cx,cy,r | --file shape.shp [--crs C] [--feature N] | (current)] [--note text] [--replace]");
-					return 1;
+					e.WriteLine(CliHelp.UsagePrefix + "terra aoi add <job> <name> [--rect x0,y0,x1,y1 | --circle cx,cy,r | --file shape.shp [--crs C] [--feature N] | (current)] [--note text] [--replace]");
+					return 2;
 				}
 				Aoi aoi2;
 				if (Opt(a, "--rect").Length > 0)
@@ -446,8 +446,8 @@ public static class DataOpsCommands
 			case "remove":
 				if (list.Count < 2)
 				{
-					e.WriteLine("usage: terra aoi remove <job> <name>");
-					return 1;
+					e.WriteLine(CliHelp.UsagePrefix + "terra aoi remove <job> <name>");
+					return 2;
 				}
 				if (!AoiLibrary.Remove(job, list[1]))
 				{
@@ -461,8 +461,8 @@ public static class DataOpsCommands
 			{
 				if (list.Count < 2)
 				{
-					e.WriteLine("usage: terra aoi use <job> <name>");
-					return 1;
+					e.WriteLine(CliHelp.UsagePrefix + "terra aoi use <job> <name>");
+					return 2;
 				}
 				Aoi x2 = AoiLibrary.Recall(job, list[1]);
 				File.WriteAllText(path, job.ToJson());
@@ -524,8 +524,8 @@ public static class DataOpsCommands
 			}
 		}
 		default:
-			e.WriteLine("usage: terra aoi list|add|remove|use|stats <job> ...   |   terra aoi import <file>");
-			return 1;
+			e.WriteLine(CliHelp.UsagePrefix + "terra aoi list|add|remove|use|stats <job> ...   |   terra aoi import <file>");
+			return 2;
 		}
 		static string Describe(Aoi x)
 		{
@@ -628,8 +628,8 @@ public static class DataOpsCommands
 		}
 		static int Usage(TextWriter e)
 		{
-			e.WriteLine("usage: terra recent list|add|pin|unpin|remove <path> [--kind folder|job] [--store file]   |   terra recent clear [--all]");
-			return 1;
+			e.WriteLine(CliHelp.UsagePrefix + "terra recent list|add|pin|unpin|remove <path> [--kind folder|job] [--store file]   |   terra recent clear [--all]");
+			return 2;
 		}
 	}
 

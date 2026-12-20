@@ -50,7 +50,7 @@ internal static class HumanMesher
 	/// <summary>Mean cross-section scale factors that make the body volume equal mass / density.</summary>
 	internal sealed class Shape
 	{
-		public Profile Torso, Arm, Leg, Neck, Hand, Foot;
+		public Profile Torso, Arm, Leg, Neck, Hand;
 		public double TorsoLen, ArmLen, LegLen;
 		public double FTorso = 1, FLimb = 1, G = 1;
 		public double Maleness;

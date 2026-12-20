@@ -238,7 +238,7 @@ public static class RhinoExtrasObjects
 			{
 				for (int j = 0; j < controlSurface.CountV; j++)
 				{
-					val3.Points.SetControlPoint(i, j, new Point3d(controlSurface.ControlPoints[i, j, 0], controlSurface.ControlPoints[i, j, 1], controlSurface.ControlPoints[i, j, 2]));
+					val3.Points.SetPoint(i, j, new Point3d(controlSurface.ControlPoints[i, j, 0], controlSurface.ControlPoints[i, j, 1], controlSurface.ControlPoints[i, j, 2]));
 				}
 			}
 			for (int k = 1; k < controlSurface.KnotsU.Length - 1; k++)

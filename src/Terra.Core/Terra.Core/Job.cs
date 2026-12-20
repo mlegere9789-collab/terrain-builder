@@ -16,7 +16,7 @@ public sealed class Job
 	public int Schema { get; set; } = 1;
 
 
-	public string Plugin { get; set; } = "1.0.0";
+	public string Plugin { get; set; } = ProductVersion.Short;
 
 
 	public string Rhino { get; set; } = "";
@@ -34,6 +34,12 @@ public sealed class Job
 
 
 	public Aoi? Aoi { get; set; }
+
+	/// <summary>
+	/// Set by the pipeline (never by hand) once the coordinates of this job (the area, the origin, control points) were converted from the length unit of the data's coordinate system (feet ...) to metres,
+	/// so that reading the job again does not convert them a second time. Absent (null) for the usual job in a metre coordinate system.
+	/// </summary>
+	public bool? CoordinatesInMetres { get; set; }
 
 	/// <summary>The place and the data sources chosen for it (any place on Earth).</summary>
 	public PlaceOptions Place { get; set; } = new PlaceOptions();

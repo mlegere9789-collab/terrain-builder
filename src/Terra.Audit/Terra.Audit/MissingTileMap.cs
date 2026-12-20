@@ -44,10 +44,10 @@ public static class MissingTileMap
 		{
 			if (!m.TouchesAoi)
 			{
-				return "the area of interest does not touch it: no effect on the model";
+				return Bi.T("the area of interest does not touch it: no effect on the model", "la zone d'intérêt ne la touche pas : aucun effet sur le modèle");
 			}
-			return System.FormattableString.Invariant($"the area of interest overlaps it by {m.AoiOverlapM2:N0} m2 ({100.0 * m.AoiOverlapFraction:0.#} % of the area): that part has no data and will be clipped or left void");
+			return Bi.T(System.FormattableString.Invariant($"the area of interest overlaps it by {m.AoiOverlapM2:N0} m2 ({100.0 * m.AoiOverlapFraction:0.#} % of the area): that part has no data and will be clipped or left void"), System.FormattableString.Invariant($"la zone d'intérêt la recouvre sur {m.AoiOverlapM2:N0} m2 ({100.0 * m.AoiOverlapFraction:0.#} % de la zone) : cette partie n'a pas de données et sera découpée ou laissée vide"));
 		}
-		return "effect on the area of interest not known (no area chosen yet)";
+		return Bi.T("effect on the area of interest not known (no area chosen yet)", "effet sur la zone d'intérêt inconnu (aucune zone choisie)");
 	}
 }

@@ -225,9 +225,9 @@ public sealed class LiteralEnglishGuardTests
 				continue;
 			}
 			int end = StringEnd(s, i);
-			bool interp = false, verbatim = false;
+			bool interp = false;
 			int q = i;
-			while (s[q] != '"') { if (s[q] == '$') interp = true; if (s[q] == '@') verbatim = true; q++; }
+			while (s[q] != '"') { if (s[q] == '$') interp = true; q++; }
 			string body = s.Substring(q + 1, Math.Max(0, end - q - 2));
 			if (!interp)
 			{

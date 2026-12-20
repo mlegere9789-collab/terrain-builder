@@ -154,6 +154,8 @@ public static class PipelineRunner
 			List<JobSource> list4 = new List<JobSource>();
 			List<JobSource> cloudJs = new List<JobSource>();
 			Dictionary<int, RasterOpened> dictionary = new Dictionary<int, RasterOpened>();
+			// sources whose coordinate system counts in feet (or another unit than the metre) are presented in metres; what was converted is listed here for the audit and for the job's own coordinates
+			List<(CrsUnitFactors Factors, string OriginalCrs, string Name)> converted = new List<(CrsUnitFactors, string, string)>();
 			try
 			{
 				int num = 0;
@@ -198,9 +200,14 @@ public static class PipelineRunner
 						{
 							list3.Add(item);
 						}
-						list2.Add((source, fileName));
+						IElevationSource metric = UnitScaledSource.Normalise(source, out CrsUnitFactors rasterUnits);
+						if (!ReferenceEquals(metric, source))
+						{
+							converted.Add((rasterUnits, source.Info.Horizontal, fileName));
+						}
+						list2.Add((metric, fileName));
 						dictionary[list.Count] = rasterOpened;
-						list.Add(new TileInfo(source2.Path, fileName, source.Info, null, name, sidecar, source.Provenance.Sha256[0], new FileInfo(source2.Path).Length, TileLoader.ComputeStats(source, ao2), null));
+						list.Add(new TileInfo(source2.Path, fileName, metric.Info, null, name, sidecar, source.Provenance.Sha256[0], new FileInfo(source2.Path).Length, TileLoader.ComputeStats(metric, ao2), null));
 						continue;
 					}
 					list4.Add(source2);
@@ -213,13 +220,18 @@ public static class PipelineRunner
 						if (affine != null)
 						{
 							AffineSource affineSource = new AffineSource(geoTiffSource, affine, geoTiffSource.Header.RasterType == RasterType.PixelIsPoint, geoTiffSource.Header.CrsCode, tileInfo.Grid.Vertical);
+							IElevationSource affineMetric = UnitScaledSource.Normalise(affineSource, out CrsUnitFactors affineUnits);
+							if (!ReferenceEquals(affineMetric, affineSource))
+							{
+								converted.Add((affineUnits, affineSource.Info.Horizontal, tileInfo.Name));
+							}
 							tileInfo = tileInfo with
 							{
-								Grid = affineSource.Info,
-								Stats = TileLoader.ComputeStats(affineSource, ao2)
+								Grid = affineMetric.Info,
+								Stats = TileLoader.ComputeStats(affineMetric, ao2)
 							};
 							list3.Add(geoTiffSource);
-							list2.Add((affineSource, tileInfo.Name));
+							list2.Add((affineMetric, tileInfo.Name));
 							if (!affineSource.Exact)
 							{
 								dictionary[list.Count] = new RasterOpened(affineSource, "rotated GeoTIFF", CrsAssumed: false, "", affineSource.Description, System.FormattableString.Invariant($"a grid rotated by {affineSource.RotationDegrees:0.###} degrees"));
@@ -228,11 +240,25 @@ public static class PipelineRunner
 							continue;
 						}
 					}
-					list.Add(tileInfo);
 					if (geoTiffSource != null)
 					{
+						IElevationSource tiffMetric = UnitScaledSource.Normalise(geoTiffSource, out CrsUnitFactors tiffUnits);
+						if (!ReferenceEquals(tiffMetric, geoTiffSource))
+						{
+							converted.Add((tiffUnits, geoTiffSource.Info.Horizontal, tileInfo.Name));
+							tileInfo = tileInfo with
+							{
+								Grid = tiffMetric.Info,
+								Stats = TileLoader.ComputeStats(tiffMetric, ao2)
+							};
+						}
+						list.Add(tileInfo);
 						list3.Add(geoTiffSource);
-						list2.Add((geoTiffSource, tileInfo.Name));
+						list2.Add((tiffMetric, tileInfo.Name));
+					}
+					else
+					{
+						list.Add(tileInfo);
 					}
 				}
 				PointCloudSet clouds = null;
@@ -245,10 +271,21 @@ public static class PipelineRunner
 						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: (jobSource3.Crs.Length > 0) ? jobSource3.Crs : (job.Place.Crs ?? ""), Vertical: jobSource3.Vertical);
 					});
 					list3.Add(clouds);
+					foreach (CloudUnits convertedCloud in clouds.Conversions)
+					{
+						converted.Add((new CrsUnitFactors(convertedCloud.Horizontal, convertedCloud.Vertical, VerticalStated: false), convertedCloud.OriginalCrs, Path.GetFileName(convertedCloud.Path)));
+					}
 				}
-				foreach (var item2 in list2.Select(((IElevationSource, string) x, int i) => (x: x, i: i)))
+				// the job names the area, the origin and control points in the unit of the data's coordinate system: they become metres here, once (the job is marked)
+				if (converted.Count > 0)
 				{
-					_ = item2;
+					// kept with the handles so that a run that reuses this preparation (RunPrepared, with another copy of the job) converts the coordinates of its own job as well
+					list3.Add(new UnitConversion(converted[0].Factors.Horizontal, converted[0].Factors.Vertical));
+					Aoi areaBefore = job.Aoi;
+					if (JobUnits.ToMetres(job, converted[0].Factors.Horizontal, converted[0].Factors.Vertical) && ReferenceEquals(ao2.AoiArea, areaBefore))
+					{
+						ao2.AoiArea = job.Aoi;
+					}
 				}
 				MosaicSource mosaicSource = null;
 				List<TileInfo> auditInfos;
@@ -294,6 +331,19 @@ public static class PipelineRunner
 						Clouds = clouds.Infos
 					};
 				}
+				if (converted.Count > 0)
+				{
+					List<AuditItem> unitItems = new List<AuditItem>();
+					foreach (IGrouping<string, (CrsUnitFactors Factors, string OriginalCrs, string Name)> group in converted.GroupBy(c => c.OriginalCrs, StringComparer.Ordinal))
+					{
+						CrsUnitFactors f = group.First().Factors;
+						unitItems.Add(new AuditItem("A-02", "Length unit converted: " + ModelCrs.Describe(group.Key), "INFO", Bi.T("the coordinate system counts in " + LengthUnits.DescribeUnit(f.Horizontal) + "; heights in " + LengthUnits.DescribeUnit(f.Vertical) + (f.VerticalStated ? " (stated by the vertical coordinate system)" : " (no vertical coordinate system states another unit)") + ". " + string.Join(", ", group.Select(c => c.Name).Distinct(StringComparer.Ordinal)) + " " + (group.Count() == 1 ? "was" : "were") + " converted to metres when read, and the area, origin and control points of the job, given in that unit, were converted too; everything below is in metres of the same projection", "le système de coordonnées compte en " + LengthUnits.DescribeUnit(f.Horizontal) + " ; altitudes en " + LengthUnits.DescribeUnit(f.Vertical) + (f.VerticalStated ? " (indiqué par le système altimétrique)" : " (aucun système altimétrique n'indique une autre unité)") + ". " + string.Join(", ", group.Select(c => c.Name).Distinct(StringComparer.Ordinal)) + (group.Count() == 1 ? " a été converti" : " ont été convertis") + " en mètres à la lecture, et la zone, l'origine et les points de contrôle du job, donnés dans cette unité, l'ont été aussi ; tout ce qui suit est en mètres de la même projection")));
+					}
+					auditReport2 = auditReport2 with
+					{
+						Items = auditReport2.Items.Concat(unitItems).ToList()
+					};
+				}
 				if (dictionary.Count > 0)
 				{
 					List<AuditItem> list6 = new List<AuditItem>();
@@ -305,7 +355,7 @@ public static class PipelineRunner
 						string name2 = list[index].Name;
 						if (rasterOpened2.CrsAssumed)
 						{
-							list6.Add(new AuditItem("A-02", "CRS assumed: " + name2, "WARN", rasterOpened2.Format + ": the file has no coordinate system; the job's " + list[index].Grid.Horizontal + " is used", InputMessages.W800(list[index].Grid.Horizontal, name2)));
+							list6.Add(new AuditItem("A-02", "CRS assumed: " + name2, "WARN", rasterOpened2.Format + Bi.T(": the file has no coordinate system; the job's ", " : le fichier n'a pas de système de coordonnées ; celui du job, ") + list[index].Grid.Horizontal + Bi.T(" is used", ", est utilisé"), InputMessages.W800(list[index].Grid.Horizontal, name2)));
 						}
 						if (rasterOpened2.Regrid != null)
 						{
@@ -336,13 +386,13 @@ public static class PipelineRunner
 					.ToList();
 				if (list9.Count > 1 && !auditReport2.Items.Any((AuditItem x) => x.Id == "T-04"))
 				{
-					list7.Add(new AuditItem("T-04", "Mixed product types", "BLOCK", "sources of " + string.Join(", ", list9) + " are present: " + string.Join("; ", from g in (from d in list8
+					list7.Add(new AuditItem("T-04", "Mixed product types", "BLOCK", Bi.T("sources of ", "des sources de types ") + string.Join(", ", list9) + Bi.T(" are present: ", " sont présentes : ") + string.Join("; ", from g in (from d in list8
 							group d by d.Product).OrderBy<IGrouping<string, (string Name, string Product)>, string>((IGrouping<string, (string Name, string Product)> g) => g.Key, StringComparer.Ordinal)
 						select g.Key + ": " + string.Join(", ", g.Select(((string Name, string Product) d) => d.Name))), PolicyMessages.E206(string.Join(", ", list9))));
 				}
 				foreach (var item4 in list8.Where<(string Name, string Product)>(((string Name, string Product) d) => !ao2.AcceptedProducts.Contains<string>(d.Product, StringComparer.OrdinalIgnoreCase)))
 				{
-					list7.Add(new AuditItem("A-06b", "Product type: " + item4.Item1, "WARN", item4.Item2 + " is not bare earth (declared in the job)", Messages.W303(item4.Item2)));
+					list7.Add(new AuditItem("A-06b", "Product type: " + item4.Item1, "WARN", item4.Item2 + Bi.T(" is not bare earth (declared in the job)", " n'est pas du sol nu (déclaré dans le job)"), Messages.W303(item4.Item2)));
 				}
 				if (list7.Count > 0)
 				{
@@ -398,7 +448,7 @@ public static class PipelineRunner
 				{
 					auditReport2 = auditReport2 with
 					{
-						Items = auditReport2.Items.Append(new AuditItem("A-23", "Hash stability (job file)", "BLOCK", "changed since the job was saved: " + string.Join(", ", list10), new Msg("E103", Severity.Block, "A source file changed since the job was saved.", string.Join(", ", list10), "Check the files; update the job's hashes only if you intend to use the new data."))).ToList()
+						Items = auditReport2.Items.Append(new AuditItem("A-23", "Hash stability (job file)", "BLOCK", Bi.T("changed since the job was saved: ", "modifiés depuis l'enregistrement du job : ") + string.Join(", ", list10), new Msg("E103", Severity.Block, "A source file changed since the job was saved.", string.Join(", ", list10), "Check the files; update the job's hashes only if you intend to use the new data."))).ToList()
 					};
 				}
 				auditReport2 = PipelinePolicy.ApplyWarnPolicy(auditReport2, job);
@@ -434,6 +484,12 @@ public static class PipelineRunner
 		IElevationSource elevationSource = obj.source;
 		AuditReport item = obj.audit;
 		List<IDisposable> item2 = obj.handles;
+		// the data were converted from feet (or another unit) to metres when they were prepared: this job's own coordinates (area, origin, control points) are converted too, once
+		UnitConversion unitConversion = item2.OfType<UnitConversion>().FirstOrDefault();
+		if (unitConversion != null)
+		{
+			JobUnits.ToMetres(job2, unitConversion.Horizontal, unitConversion.Vertical);
+		}
 		bool flag = false;
 		try
 		{
@@ -1433,7 +1489,8 @@ public static class PipelineRunner
 		{
 			using (Cancel.Scope(progress?.Token ?? default(CancellationToken), Budgets.MakeGuard(job.Limits)))
 			{
-				(IElevationSource, AuditReport, List<IDisposable>) value = (prepared.source, prepared.audit, new List<IDisposable>());
+				// the caller owns the handles of its preparation; only the record of what was converted travels with the run, so that this job's own coordinates are converted too
+				(IElevationSource, AuditReport, List<IDisposable>) value = (prepared.source, prepared.audit, new List<IDisposable>(prepared.handles.OfType<UnitConversion>()));
 				return RunCore(job, progress, null, null, value);
 			}
 		}

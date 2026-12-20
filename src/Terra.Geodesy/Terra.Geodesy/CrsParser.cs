@@ -46,6 +46,11 @@ public static class CrsParser
 			throw new CrsException("Empty coordinate system definition.");
 		}
 		string text2 = text.Trim();
+		if (text2.Length > LengthUnits.MetreSuffix.Length && text2.EndsWith(LengthUnits.MetreSuffix, StringComparison.OrdinalIgnoreCase))
+		{
+			// "EPSG:2994@m": that system, counted in metres (what a grid or point cloud in feet becomes when it is converted)
+			return LengthUnits.InMetres(Parse(text2.Substring(0, text2.Length - LengthUnits.MetreSuffix.Length)));
+		}
 		if (Aliases.TryGetValue(text2, out string value))
 		{
 			return CrsRegistry.Get(value);

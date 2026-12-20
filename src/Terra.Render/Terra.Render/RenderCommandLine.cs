@@ -41,7 +41,6 @@ public static class RenderCommandLine
 		public double Fps = 24.0;
 		public AnimationKind Kind = AnimationKind.Turntable;
 		public bool French;
-		public bool Samples;
 		public string Glb = "";
 	}
 

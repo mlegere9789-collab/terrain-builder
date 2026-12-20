@@ -1,0 +1,3 @@
+# launchers shipped in the package: the Windows one needs CRLF, the shell one must keep LF and its executable bit
+scripts/launchers/terra.cmd text eol=crlf
+scripts/launchers/terra text eol=lf

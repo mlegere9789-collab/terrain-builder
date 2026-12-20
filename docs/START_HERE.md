@@ -56,7 +56,7 @@ Unzip the offline package **once**, into a folder you will keep, and always inst
 - `net8.0` or `net7.0`: Rhino 8 runs plug-ins on .NET (on Windows by default, on a Mac always). The two folders hold the same files, because a .NET 7 build also runs on the .NET 8 runtime, so use `net8.0` unless Rhino refuses it and then try `net7.0`. McNeel's documentation says which version of .NET each Rhino 8 release uses; we have not checked that here, and `TerrainAbout` prints the runtime Rhino really uses,
 - `net48` for the optional .NET Framework runtime on Windows.
 
-Restart Rhino. The same package holds `TerrainBuilder.Gh.gha`, the Grasshopper components (step CO-16). A small `terra` command-line tool is in the `cli` folder; you do not need it to use the plug-in.
+Restart Rhino. The same package holds `TerrainBuilder.Gh.gha`, the Grasshopper components (step CO-16). The offline folder also holds a small command-line tool, `terra`; you do not need it to use the plug-in. On **Windows** open a Command Prompt in that folder and type `terra help`: it starts `terra.exe`, one program that needs nothing installed (if the folder has no `terra.exe`, `terra.cmd` starts the same tool but needs the free .NET 8 Runtime from Microsoft). On a **Mac or Linux** type `./terra help` (it needs the .NET 8 Runtime too; if it says permission denied, run `chmod +x terra` once).
 
 ### 4.4 Windows App Control
 
