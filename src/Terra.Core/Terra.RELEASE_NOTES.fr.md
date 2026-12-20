@@ -65,7 +65,7 @@ Nouvelles commandes `TerrainGarden` et `TerrainGardenSchedule` (chapitre du manu
 
 ## 1.0.0
 
-Première version. Les 174 identifiants de fonctions du plan sont réalisés dans le code ; les parties qui exigent Rhino 8 (41 identifiants) sont compilées mais n'ont pas été exécutées dans Rhino ; voir les étapes de vérification dans Rhino (docs/RHINO_VERIFICATION.md).
+Première version. Les 174 identifiants de fonctions du cahier des charges sont réalisés dans le code ; les parties qui exigent Rhino 8 (41 identifiants) sont compilées mais n'ont pas été exécutées dans Rhino ; voir les étapes de vérification dans Rhino (docs/RHINO_VERIFICATION.md).
 
 - Données : GeoTIFF/BigTIFF (tous les types d'échantillons et compressions courants dont ZSTD, LERC et JPEG ; multi-bandes et GeoTIFF pivoté), Esri ASCII, XYZ, Esri BIL/FLT et ENVI, grilles Surfer, SRTM HGT, Erdas IMG ; nuages de points LAS/LAZ/COPC, PLY, PCD, E57 et texte ; ZIP et dossiers, photos ; assistant de téléchargement IGN (facultatif ; interroge l'index de dalles en direct de la Géoplateforme).
 - Audit : 24 contrôles, recensement des classes du nuage de points, fiche d'audit HTML et PDF.

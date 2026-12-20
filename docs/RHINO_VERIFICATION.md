@@ -98,7 +98,9 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-8. The tutorial
 
-**Do and expect:** Run `TerrainTutorial`. It builds the 100 m x 100 m solid around the villa E-1027 (data shipped with the plug-in, Alpes-Maritimes, France) step by step. Expected: **82,398 faces** (the tutorial turns *Clean walls* off and says why in its step 4), the word `VERIFIED`, and the report opens in the browser. A default build of the same area (wizard or `TerrainBuild`, *Clean walls* on) gives **80,806 faces** with the same volume and the same ten guarantees. This example is only the shipped sample; every other step of this file works for any place.
+**Do and expect:** Run `TerrainTutorial`. It first lists three examples on the command line and asks which one to build (Enter takes `SyntheticMetres`; the options are `SyntheticMetres`, `SyntheticAlbers` and `Villa`, in French `SynthetiqueMetres`, `SynthetiqueAlbers` and `Villa`). Pick `Villa` first (the one with real data): it builds the 100 m x 100 m solid around the villa E-1027 (data shipped with the plug-in, Alpes-Maritimes, France) step by step. Expected: **82,398 faces** (the tutorial turns *Clean walls* off and says why in its step 4), the word `VERIFIED`, and the report opens in the browser. A default build of the same area (wizard or `TerrainBuild`, *Clean walls* on) gives **80,806 faces** with the same volume and the same ten guarantees. This example is only the shipped sample; every other step of this file works for any place.
+
+Then run `TerrainTutorial` twice more and pick `SyntheticMetres`, then `SyntheticAlbers`. Both build a solid of about 100 m from an **invented** terrain with three invented flat-roofed buildings of 5, 8 and 11 m (WGS 84 / UTM zone 35S, a transverse Mercator grid in the southern hemisphere, and GDA94 / Australian Albers, an equal-area conic grid); each step says plainly that the data is synthetic. Expected: every step prints without an error, the word `VERIFIED`, the report opens, and the three buildings stand out of the surface as steps. Send back the face counts.
 
 **Send back:** the face count and the command-line text.
 

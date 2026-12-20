@@ -1,0 +1,45 @@
+# JEU DE DEVELOPPEMENT, FRANCAIS, deuxieme tour d'audit (QC-1 N-8 a N-11). Phrases nouvelles ecrites pour les corrections ; pas le jeu reserve. Meme format que dev_fr.txt.
+# N-8 : deux mots de sens opposes demandent ; deux mots du meme sens, ou un seul, agissent
+fence | tourne-le de 30 degrés vers la droite dans le sens inverse des aiguilles d'une montre | ASK geom.rotate
+fence | tourne-le de 30 degrés vers la gauche dans le sens des aiguilles d'une montre | ASK geom.rotate
+fence | pivote-le de 45 degrés à droite dans le sens antihoraire | ASK geom.rotate
+fence | tourne-le de 20 degrés à gauche, sens horaire | ASK geom.rotate
+fence | tourne-la de 40 degrés à gauche, horaire | ASK geom.rotate
+fence | fais pivoter la clôture de 10 degrés à droite, sens trigonométrique | ASK geom.rotate
+fence | tourne-le de 30 degrés vers la gauche dans le sens inverse des aiguilles d'une montre | ACT geom.rotate angle=30
+fence | tourne-le de 30 degrés vers la droite dans le sens des aiguilles d'une montre | ACT geom.rotate angle=-30
+fence | tourne-le de 15 degrés dans le sens horaire | ACT geom.rotate angle=-15
+fence | tourne-le de 15 degrés dans le sens antihoraire | ACT geom.rotate angle=15
+fence | tourne-le de 12 degrés vers la droite | ACT geom.rotate angle=-12
+fence | tourne-le de 12 degrés vers la gauche | ACT geom.rotate angle=12
+# N-10 : douzaines, dizaines, nombres ronds
+none | ajoute deux douzaines de personnes | ACT figure.add_crowd count=24
+none | ajoute trois douzaines de personnes | ACT figure.add_crowd count=36
+none | ajoute deux dizaines de personnes | ACT figure.add_crowd count=20
+none | ajoute une douzaine de personnes | ACT figure.add_crowd count=12
+none | ajoute une vingtaine de personnes | ACT figure.add_crowd count=20
+none | ajoute une trentaine de personnes | ACT figure.add_crowd count=30
+none | ajoute une quarantaine de personnes | ACT figure.add_crowd count=40
+none | ajoute une cinquantaine de personnes | ACT figure.add_crowd count=50
+none | ajoute une soixantaine de personnes | ACT figure.add_crowd count=60
+none | ajoute une quinzaine de personnes | ACT figure.add_crowd count=15
+none | ajoute une centaine de personnes | ACT figure.add_crowd count=100
+none | ajoute des dizaines de personnes | ASK
+none | ajoute des centaines de personnes | ASK
+none | ajoute quelques douzaines de personnes | ASK
+none | ajoute plusieurs centaines de personnes | ASK
+# N-11 : un chiffre collé au mètre est un nombre de dixièmes
+none | ajoute un homme de 1m8 | ACT figure.add_person sex=Male height=1.8
+none | ajoute une femme de 1m7 | ACT figure.add_person sex=Female height=1.7
+none | ajoute une fille de 1m3 | ACT figure.add_person sex=Female height=1.3
+none | ajoute un homme de 2m1 | ACT figure.add_person sex=Male height=2.1
+none | ajoute une femme de 1m65 | ACT figure.add_person sex=Female height=1.65
+person | il mesure 1m9 | ACT figure.edit height=1.9
+person | mets sa taille à 1m6 | ACT figure.edit height=1.6
+# âges en nombres ronds ou en lettres
+none | ajoute un homme d'une trentaine d'années | ACT figure.add_person sex=Male age=30
+none | ajoute une femme d'une quarantaine d'années | ACT figure.add_person sex=Female age=40
+none | ajoute un homme d'une cinquantaine d'années | ACT figure.add_person sex=Male age=50
+none | ajoute une femme d'une soixantaine d'années | ACT figure.add_person sex=Female age=60
+none | ajoute une fille de dix ans | ACT figure.add_person sex=Female age=10
+none | ajoute un garçon de douze ans | ACT figure.add_person sex=Male age=12

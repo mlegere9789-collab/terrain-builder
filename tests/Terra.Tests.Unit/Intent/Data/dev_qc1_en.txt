@@ -1,0 +1,44 @@
+# DEV SET, ENGLISH, second audit round (QC-1 N-8, N-10, N-11). New phrases written for the fixes; not the held-out sets. Same format as dev_en.txt.
+# N-8: two direction words that name opposite ways ask; two that agree, or one, act
+fence | rotate it 30 degrees to the right, counterclockwise | ASK geom.rotate
+fence | rotate it 30 degrees to the left, clockwise | ASK geom.rotate
+fence | turn it 45 degrees clockwise to the left | ASK geom.rotate
+fence | rotate it 20 degrees to the right counter-clockwise | ASK geom.rotate
+fence | spin it 15 degrees anticlockwise to the right | ASK geom.rotate
+fence | rotate it 90 degrees rightwards, anti-clockwise | ASK geom.rotate
+fence | rotate it 30 degrees leftwards, clockwise | ASK geom.rotate
+fence | pivot it 25 degrees to the left clockwise | ASK geom.rotate
+fence | rotate it 30 degrees to the left, counterclockwise | ACT geom.rotate angle=30
+fence | rotate it 30 degrees to the right, clockwise | ACT geom.rotate angle=-30
+fence | turn it 10 degrees clockwise | ACT geom.rotate angle=-10
+fence | turn it 10 degrees counter-clockwise | ACT geom.rotate angle=10
+fence | rotate it 60 degrees anticlockwise | ACT geom.rotate angle=60
+fence | rotate it 5 degrees to the right | ACT geom.rotate angle=-5
+# N-10: collectives, dozens, round figures
+none | add two dozen people | ACT figure.add_crowd count=24
+none | add three dozen people | ACT figure.add_crowd count=36
+none | add a couple dozen people | ACT figure.add_crowd count=24
+none | add a couple of dozen people | ACT figure.add_crowd count=24
+none | add 2 dozen people | ACT figure.add_crowd count=24
+none | add a dozen people | ACT figure.add_crowd count=12
+none | add half a dozen people | ACT figure.add_person count=6
+none | add twenty-four people | ACT figure.add_crowd count=24
+none | add dozens of people | ASK
+none | add hundreds of people | ASK
+none | add a few dozen people | ASK
+none | add several hundred people | ASK
+none | add tens of people | ASK
+# N-11: one digit glued to the metre is tenths of a metre
+none | add a man 1m8 | ACT figure.add_person sex=Male height=1.8
+none | add a woman 1m7 | ACT figure.add_person sex=Female height=1.7
+none | add a man 2m1 | ACT figure.add_person sex=Male height=2.1
+none | add a man 1m85 | ACT figure.add_person sex=Male height=1.85
+none | add a woman 1m65 | ACT figure.add_person sex=Female height=1.65
+person | set his height to 1m9 | ACT figure.edit height=1.9
+person | set her height to 1m6 | ACT figure.edit height=1.6
+# ages in words
+none | add a man aged thirty five | ACT figure.add_person sex=Male age=35
+none | add a woman aged forty | ACT figure.add_person sex=Female age=40
+none | add a girl of ten years | ACT figure.add_person sex=Female age=10
+none | add a boy aged twelve | ACT figure.add_person sex=Male age=12
+none | add a woman of sixty | ACT figure.add_person sex=Female age=60

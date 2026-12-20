@@ -114,6 +114,24 @@ public static class NumberWords
 		{ "huitaine", 8 }, { "quinzaine", 15 }, { "vingtaine", 20 }, { "trentaine", 30 }, { "quarantaine", 40 }, { "cinquantaine", 50 }, { "soixantaine", 60 }, { "centaine", 100 }
 	};
 
+	/// <summary>12 for dozen(s) / douzaine(s), 10 for dizaine(s); 0 otherwise.</summary>
+	public static int GroupSize(string fold)
+	{
+		switch (fold)
+		{
+		case "dozen":
+		case "dozens":
+		case "douzaine":
+		case "douzaines":
+			return 12;
+		case "dizaine":
+		case "dizaines":
+			return 10;
+		default:
+			return 0;
+		}
+	}
+
 	private static bool IsCollective(string f)
 	{
 		return f == "dozen" || f == "dozens" || f == "hundred" || f == "hundreds" || f == "douzaine" || f == "douzaines" || f == "centaine" || f == "centaines";
@@ -493,6 +511,17 @@ public static class QuantityFinder
 				if (t.Num.Ambiguous)
 				{
 					q.AlternativeSi = t.Num.Alternative;
+				}
+				else if (i + 1 < toks.Count && toks[i + 1].Kind == TokKind.Word && NumberWords.GroupSize(toks[i + 1].Fold) is int group && group > 1 && group <= 12)
+				{
+					// "2 dozen", "1.5 dozen", "3 dizaines": a number in front of a group of 12 or 10
+					q.Value *= group;
+					q.Si = q.Value;
+					q.Num = new NumberValue { Value = q.Value, HasDecimals = false };
+					q.Last = i + 1;
+					q.Spelled = true;
+					q.Text += " " + toks[i + 1].Raw;
+					next = i + 2;
 				}
 			}
 			else if (t.Kind == TokKind.Word && (t.Fold == "half" && i + 2 < toks.Count && toks[i + 1].Fold == "a" && toks[i + 2].Fold == "dozen" || t.Fold == "half" && i + 1 < toks.Count && toks[i + 1].Fold == "dozen" || t.Fold == "demi" && i + 1 < toks.Count && toks[i + 1].Fold == "douzaine"))

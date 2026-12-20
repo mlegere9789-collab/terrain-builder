@@ -1924,7 +1924,10 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			SettingRow settingRow = ((item.Path == "Style.Ramp") ? new RampRow(item)
 			{
 				EditRamp = (string? json) => EditRamp?.Invoke(json, DataHeightRange())
-			} : new SettingRow(item));
+			} : ((item.Path == "Place.Crs") ? new CrsRow(item)
+			{
+				Suggest = () => Terra.City.CityCrsSuggestions.For(_r.Job.Place.Crs, _r.Job.Place.Position, 0.0, 0.0)
+			} : new SettingRow(item)));
 			settingRow.Changed = Changed;
 			_rows[item.Path] = settingRow;
 		}

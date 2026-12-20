@@ -5429,6 +5429,181 @@
     "Terra.Tests.Ux.StartHereTests.TheExamplePlacesTheGuideTypesAreUnderstoodOfflineByThePlaceParser",
     "Terra.Tests.Ux.StartHereTests.TheTesterSectionNamesTheSmokeTestOfTheVerificationFileInItsOrder"
    ]
+  },
+  {
+   "id": "FQC1-01",
+   "module": "QC1",
+   "feature": "Registry (N-1): nothing that matched PROJ before the per-area registry matches worse (East Germany PD/83 and RD/83 through ETRS89, Accra, Carthage, Abidjan); PROJ's own operation list per CRS; sweep of 6,585 CRS against PROJ replayed from data",
+   "tests": [
+    "Terra.Tests.Qc1.CrsSweepTests.TheReferenceHoldsEveryCrsOfTheSweepAndTheOldRegistryMatchedMostOfThem",
+    "Terra.Tests.Qc1.CrsSweepTests.EveryCrsThatMatchedProjWithin5cmInTheOldRegistryStillDoes",
+    "Terra.Tests.Qc1.CrsSweepTests.EastGermanyAccraCarthageAndAbidjanMatchProj",
+    "Terra.Tests.Qc1.CrsSweepTests.PdAndRdEightyThreeUseTheConcatenatedOperationThroughEtrs89InsideTheirAreas"
+   ]
+  },
+  {
+   "id": "FQC1-02",
+   "module": "QC1",
+   "feature": "Round trip and operation choice (N-12): the inverse picks the operation that closes the round trip; exact Helmert (Saba, Sint Eustatius); an operation applies to the edge strip its own shift moves into",
+   "tests": [
+    "Terra.Tests.Qc1.CrsSweepTests.TheRoundTripClosesWithinATenthOfTheStatedAccuracyAndNeverAboveFiveCentimetresWithoutIt",
+    "Terra.Tests.Qc1.CrsSweepTests.TheNamedRoundTripCasesMatchProjAndClose"
+   ]
+  },
+  {
+   "id": "FQC1-03",
+   "module": "QC1",
+   "feature": "Stated accuracy is never below the difference to PROJ (N-13): Monte Mario (Rome), Bogota 1975 (Bogota), Segara (Jakarta) and the whole sweep",
+   "tests": [
+    "Terra.Tests.Qc1.CrsSweepTests.NoCrsStatesAnAccuracyBelowItsDifferenceToProj",
+    "Terra.Tests.Qc1.CrsSweepTests.PrimeMeridianVariantsStateAtLeastTheDifferenceProjShows"
+   ]
+  },
+  {
+   "id": "FQC1-04",
+   "module": "QC1",
+   "feature": "The datums without any operation: a ballpark keeps the latitude and longitude, never a made-up geocentric shift; the NSIDC EASE-Grid case matches PROJ",
+   "tests": [
+    "Terra.Tests.Qc1.CrsSweepTests.ADatumWithoutAnyOperationKeepsTheCoordinatesAndIsFlaggedNotStated",
+    "Terra.Tests.Qc1.CrsSweepTests.TheNsidcEaseGridsGiveTheSamePositionAsProjAndTheirRoundTripCloses"
+   ]
+  },
+  {
+   "id": "FQC1-05",
+   "module": "QC1",
+   "feature": "Valid but unimplemented projections are reported as not implemented yet with the method name (N-14); polyconic, Equal Earth and west-orientated Lambert conic implemented against PROJ; the rest listed in docs/CRS_NOT_IMPLEMENTED.md",
+   "tests": [
+    "Terra.Tests.Qc1.GeodesyQc1Tests.AValidProjectionMethodThatIsNotImplementedIsReportedAsNotImplementedWithItsName",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.EveryListedNotImplementedCrsSaysSoAndNamesItsMethod",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.TheDocumentListsEveryMethodThatIsNotImplementedYetWithItsCrsCodes",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.TheProjectionsImplementedForTheAuditMatchProj",
+    "Terra.Tests.Qc1.CrsSweepTests.EveryCrsOfTheSweepThatTerraCannotDoIsOnTheListOfValidButNotImplementedCrs"
+   ]
+  },
+  {
+   "id": "FQC1-06",
+   "module": "QC1",
+   "feature": "Positions: hemisphere letters instead of a minus sign (N-3), the polar grid beyond 84 N and 80 S (N-5), typed model coordinates in the probe command read in the model system (N-2)",
+   "tests": [
+    "Terra.Tests.Qc1.GeodesyQc1Tests.AProjectedPositionIsDescribedWithTheRightHemisphereLetters",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.AutoUtmIdUsesThePolarGridBeyondTheUtmLimits",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.ALocationNearThePolesHasAGridPositionThatIsPossible",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.TypedModelCoordinatesAreReadInTheModelSystemAndRefusedWithoutOne",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.TerrainProbePassesTheModelCrsToTheLocationParser"
+   ]
+  },
+  {
+   "id": "FQC1-07",
+   "module": "QC1",
+   "feature": "RGF93 is a datum, not one projection (N-4): the alias, the parser prefix and the photo CRS read it as latitude and longitude",
+   "tests": [
+    "Terra.Tests.Qc1.GeodesyQc1Tests.AFrameNameIsTheGeographicSystemNeverALambertGrid",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.OtherNamesKeepTheirMeaning",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.NoAliasOfADatumNameIsAProjectedSystem",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.ARgf93WordInFrontOfAPairOfNumbersIsNoLambertPosition",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.ThePhotoCrsReadsRgf93AsLatitudeAndLongitude"
+   ]
+  },
+  {
+   "id": "FQC1-08",
+   "module": "QC1",
+   "feature": "The missing-height-model message is plain language: no programmer call, no repository path, no claim that only French grids exist (N-15)",
+   "tests": [
+    "Terra.Tests.Qc1.GeodesyQc1Tests.TheMissingHeightModelMessageIsPlainLanguage"
+   ]
+  },
+  {
+   "id": "FQC1-09",
+   "module": "QC1",
+   "feature": "Language layer (N-8): direction words that name opposite ways ask; ten fresh dev phrases per class in both languages",
+   "tests": [
+    "Terra.Tests.Qc1.IntentQc1Tests.TheEnglishDevPhrasesOfTheSecondRoundAreAllRight",
+    "Terra.Tests.Qc1.IntentQc1Tests.TheFrenchDevPhrasesOfTheSecondRoundAreAllRight",
+    "Terra.Tests.Qc1.IntentQc1Tests.TheSetsHaveAtLeastTenPhrasesForEveryClass",
+    "Terra.Tests.Qc1.IntentQc1Tests.ContradictoryDirectionWordsAskAndOfferBothWays"
+   ]
+  },
+  {
+   "id": "FQC1-10",
+   "module": "QC1",
+   "feature": "Language layer (N-9): French questions use the decimal comma and French unit words; no mark leaks into any text",
+   "tests": [
+    "Terra.Tests.Qc1.IntentQc1Tests.AFrenchQuestionHasNoDecimalPointAndNoEnglishUnitWord",
+    "Terra.Tests.Qc1.IntentQc1Tests.TheFrenchWordsAndTheCommaAreWhatThePersonSees",
+    "Terra.Tests.Qc1.IntentQc1Tests.TheEnglishTextsKeepThePointAndNoMarkSurvivesAnywhere"
+   ]
+  },
+  {
+   "id": "FQC1-11",
+   "module": "QC1",
+   "feature": "Language layer (N-10, N-11): dozens and round figures read as numbers with an assumption or asked, 1m8 is 1.80 m",
+   "tests": [
+    "Terra.Tests.Qc1.IntentQc1Tests.ARoundFigureIsUsedExactlyAndTheAssumptionIsShown",
+    "Terra.Tests.Qc1.IntentQc1Tests.DozensWithoutANumberAskHowManyAndTheAnswerIsFree",
+    "Terra.Tests.Qc1.IntentQc1Tests.SpelledAndPluralNumbersKeepTheirValues",
+    "Terra.Tests.Qc1.IntentQc1Tests.OneDigitGluedToTheMetreIsTenthsAndTwoDigitsAreCentimetres"
+   ]
+  },
+  {
+   "id": "FQC1-12",
+   "module": "QC1",
+   "feature": "Tutorial (N-17): two synthetic examples in other coordinate-system families, labelled synthetic, in the package, the provenance and the notices; they build to a verified terrain; the chooser shows all three",
+   "tests": [
+    "Terra.Tests.Qc1.TutorialTests.TheCatalogHasTwoSyntheticExamplesInOtherCoordinateSystemFamiliesAndTheRealOne_AndNoPlaceIsTheDefault",
+    "Terra.Tests.Qc1.TutorialTests.EveryExampleFileIsInTheRepositoryEmbeddedInThePluginAndCopiedIntoThePackage",
+    "Terra.Tests.Qc1.TutorialTests.TheSyntheticFilesAreTheRecordedOnesAndTheirProvenanceIsWritten",
+    "Terra.Tests.Qc1.TutorialTests.TheGeneratorWritesTheSameBytesEveryTime",
+    "Terra.Tests.Qc1.TutorialTests.ResolveFindsTheShippedFileOrWritesTheEmbeddedCopy",
+    "Terra.Tests.Qc1.TutorialTests.ASyntheticExampleBuildsAValidVerifiedTerrain",
+    "Terra.Tests.Qc1.TutorialTests.TheTutorialTextsExistInBothLanguagesAndSaySoPlainlyWhenTheDataIsSynthetic",
+    "Terra.Tests.Qc1.TutorialTests.TheCommandAsksWhichExampleAndTakesTheFirstOnEnter"
+   ]
+  },
+  {
+   "id": "FQC1-13",
+   "module": "QC1",
+   "feature": "End-user text points at no repository path and no plan (N-20)",
+   "tests": [
+    "Terra.Tests.Qc1.TutorialTests.TheTutorialAndTheManualPointAtNoRepositoryPathAndNoPlan"
+   ]
+  },
+  {
+   "id": "FQC1-14",
+   "module": "QC1",
+   "feature": "Undo of a fresh build takes the snapshot and texture text out of the document (N-6)",
+   "tests": [
+    "Terra.Tests.Qc1.MiscQc1Tests.TheUndoOfAFreshBuildTakesTheSnapshotAndTextureOutAndKeepsEverythingElse",
+    "Terra.Tests.Qc1.MiscQc1Tests.TheWriterOfTheSnapshotRegistersTheUndoBeforeItsFirstWriteWhateverTheBuildWas"
+   ]
+  },
+  {
+   "id": "FQC1-15",
+   "module": "QC1",
+   "feature": "Place.Crs is a drop-down with a search over the registry; free text is allowed and checked (N-16)",
+   "tests": [
+    "Terra.Tests.Qc1.MiscQc1Tests.TheDropDownSearchesTheWholeRegistryByWordsOrByCode",
+    "Terra.Tests.Qc1.MiscQc1Tests.WhatIsTypedInTheDropDownIsCheckedBeforeItIsAccepted",
+    "Terra.Tests.Qc1.MiscQc1Tests.NothingTypedMeansTheFilesOwnSystemAndANotImplementedSystemSaysSo",
+    "Terra.Tests.Qc1.MiscQc1Tests.ThePlaceCrsSettingUsesTheDropDownRowAndItsTextsExistInBothLanguages"
+   ]
+  },
+  {
+   "id": "FQC1-16",
+   "module": "QC1",
+   "feature": "No user agent promises a contact the product does not print (N-18); no two city options share a name (N-19)",
+   "tests": [
+    "Terra.Tests.Qc1.MiscQc1Tests.NoUserAgentPromisesAContactThatTheProductDoesNotPrint",
+    "Terra.Tests.Qc1.MiscQc1Tests.NoTwoOptionsOfTheCityCommandsShareANameInEitherLanguage"
+   ]
+  },
+  {
+   "id": "FQC1-17",
+   "module": "QC1",
+   "feature": "The traceability rows of the second-audit fixes name real tests and cover every test of the round",
+   "tests": [
+    "Terra.Tests.Qc1.Qc1TraceabilityTests.EveryQc1RowNamesRealTests",
+    "Terra.Tests.Qc1.Qc1TraceabilityTests.EveryQc1TestIsCoveredByARow"
+   ]
   }
  ]
 }
