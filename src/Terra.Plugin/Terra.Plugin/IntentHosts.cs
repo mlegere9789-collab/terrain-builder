@@ -432,11 +432,11 @@ internal sealed class CityIntentHost : ICityIntentHost
 		switch (r.Action)
 		{
 		case "update":
-			return RhinoApp.RunScript("_TerrainCityUpdate", false) ? 1 : -1;
+			return ScriptLauncher.Defer("_TerrainCityUpdate") ? 1 : -1;
 		case "report":
-			return RhinoApp.RunScript("_TerrainCityReport", false) ? 1 : -1;
+			return ScriptLauncher.Defer("_TerrainCityReport") ? 1 : -1;
 		case "build":
-			return RhinoApp.RunScript("_TerrainCity", false) ? 1 : -1;
+			return ScriptLauncher.Defer("_TerrainCity") ? 1 : -1;
 		case "export":
 			{
 				CityModel m = CityCommands.RequireModel(_doc);
@@ -536,14 +536,14 @@ internal sealed class ModuleCommandHost : IModuleIntentHost
 	{
 		if (operationId.StartsWith("env.", StringComparison.Ordinal))
 		{
-			bool ok = RhinoApp.RunScript("_TerrainReport", false);
+			bool ok = ScriptLauncher.Defer("_TerrainReport");
 			message = ok ? Loc.T("intent.module.reportOpened") : Loc.T("intent.module.reportFailed");
 			return ok;
 		}
 		string command = operationId.StartsWith("plants.", StringComparison.Ordinal) ? "_TerrainGarden" : operationId == "render.image" ? "_TerrainRenderImage" : operationId == "render.animation" ? "_TerrainRenderAnimation" : operationId == "render.export" ? "_TerrainExportScene" : operationId == "render.look" ? "_TerrainLook" : "";
 		if (command.Length > 0)
 		{
-			bool ran = RhinoApp.RunScript(command, false);
+			bool ran = ScriptLauncher.Defer(command);
 			message = ran ? Loc.T("intent.module.opened") : Loc.T("intent.module.failed");
 			return ran;
 		}

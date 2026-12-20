@@ -93,7 +93,8 @@ public sealed class TerrainSunStudy : SunCommandBase
 	protected override SunAction DefaultAction => SunAction.Hours;
 }
 
-/// <summary>A series of pictures of the model in the natural light of a place, "Picture n of m".</summary>
+/// <summary>A series of pictures of the model in the natural light of a place, "Picture n of m". It is a script runner command: the pictures are rendered by command scripts that must finish before the next line, and RhinoApp.RunScript is documented to do that only there.</summary>
+[CommandStyle(Rhino.Commands.Style.ScriptRunner)]
 public sealed class TerrainSunSeries : SunCommandBase
 {
 	public override string EnglishName => "TerrainSunSeries";

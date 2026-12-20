@@ -240,7 +240,7 @@ public static class BuildRunner
 				return (true, job2);
 			default:
 				TerraPlugin.Instance.SaveDefaults(job2);
-				RhinoApp.RunScript("_Terrain", false);
+				ScriptLauncher.Defer("_Terrain");
 				return (false, job2);
 			}
 		}

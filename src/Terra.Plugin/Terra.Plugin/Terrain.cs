@@ -159,7 +159,7 @@ public sealed class Terrain : TerraCommand
 			((GetBaseClass)val).AcceptNothing(true);
 			if ((int)val.Get() == 3 && ((GetBaseClass)val).Option().CurrentListOptionIndex == 1)
 			{
-				RhinoApp.RunScript("_TerrainTutorial", false);
+				ScriptLauncher.Defer("_TerrainTutorial");
 				return (Result)0;
 			}
 		}
@@ -329,7 +329,7 @@ public sealed class Terrain : TerraCommand
 					if (wizardResult.Action == WizardAction.Tutorial)
 					{
 						TerraPlugin.Instance.SaveDefaults(job);
-						RhinoApp.RunScript("_TerrainTutorial", false);
+						ScriptLauncher.Defer("_TerrainTutorial");
 						return (Result)0;
 					}
 					if (wizardResult.Action == WizardAction.PickBreakLines)
@@ -435,7 +435,7 @@ public sealed class Terrain : TerraCommand
 							NextStep nextStep = NextSteps.All.FirstOrDefault((NextStep n) => n.Id == pressed);
 							if ((object)nextStep != null)
 							{
-								RhinoApp.RunScript(nextStep.Script, false);
+								ScriptLauncher.Defer(nextStep.Script);
 							}
 						}
 					}
