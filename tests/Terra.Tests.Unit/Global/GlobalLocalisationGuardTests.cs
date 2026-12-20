@@ -39,7 +39,7 @@ public class GlobalLocalisationGuardTests
 			{
 				problems.Add("different placeholders: " + k);
 			}
-			if (en[k] == fr[k] && Regex.IsMatch(en[k], @"[a-z]{3,} [a-z]{3,} [a-z]{3,}", Opt))
+			if (en[k] == fr[k] && !Regex.IsMatch(k, @"^msg\.[EWI]\d+\.(en|fixen)(#\d+)?$", Opt) && Regex.IsMatch(en[k], @"[a-z]{3,} [a-z]{3,} [a-z]{3,}", Opt))
 			{
 				problems.Add("untranslated sentence: " + k);
 			}

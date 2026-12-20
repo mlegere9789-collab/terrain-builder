@@ -1,5 +1,7 @@
 # Third-party notices
 
+The data providers and online services (licence and credit of each, generated from the registries) are in `PROVIDER-NOTICES.md`; the libraries, algorithms and data tables below are the other third-party material.
+
 | Component | Version | Licence | Use |
 |---|---|---|---|
 | IANA Time Zone Database (https://www.iana.org/time-zones), packaged by the Python `tzdata` project | 2026f / tzdata 2026.6 | public domain (database); Apache-2.0 (the PyPI packaging) | compiled zone rules and the table of representative places are embedded in `Terra.Sun` (`Terra.Sun.tzdata.bin`) |

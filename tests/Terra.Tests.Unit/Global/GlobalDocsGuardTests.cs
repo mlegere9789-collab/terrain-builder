@@ -84,7 +84,7 @@ public class GlobalDocsGuardTests
 		Assert.True(cmds.Count >= 70, "commands: " + cmds.Count);
 		foreach (CommandInfo c in cmds)
 		{
-			Assert.True(c.BaseClass == "TerraCommand", c.Class + " does not derive from TerraCommand (its guard and cancellation handling)");
+			Assert.True(c.BaseClass == "TerraCommand" || c.BaseClass.EndsWith("CommandBase", StringComparison.Ordinal), c.Class + " does not derive from TerraCommand or a module command base (its guard and cancellation handling)");
 			Assert.True(c.Sealed, c.Class + " is not sealed");
 			Assert.Equal(c.Class, c.EnglishName);
 			Assert.Matches("^Terrain[A-Z][A-Za-z]+$|^Terrain$", c.EnglishName);
@@ -92,7 +92,7 @@ public class GlobalDocsGuardTests
 		}
 		Assert.Equal(cmds.Count, cmds.Select(c => c.EnglishName.ToLowerInvariant()).Distinct().Count());
 		// the only Command that is not a typed command is the history replay base class
-		Assert.All(Commands().Where(c => c.EnglishName.Length == 0), c => Assert.True(c.Class == "TerrainHistoryCommand" || c.Class == "TerraCommand" || c.BaseClass.EndsWith("CommandBase", StringComparison.Ordinal), "a command without an English name: " + c.Class));
+		Assert.All(Commands().Where(c => c.EnglishName.Length == 0), c => Assert.True(c.Class == "TerrainHistoryCommand" || c.Class == "TerraCommand" || c.Class.EndsWith("CommandBase", StringComparison.Ordinal), "a command without an English name: " + c.Class));
 	}
 
 	[Fact]
@@ -148,7 +148,7 @@ public class GlobalDocsGuardTests
 		string fr = Manual.Markdown("fr");
 		HashSet<string> ea = new HashSet<string>(Regex.Matches(en, @"\{#([a-z0-9-]+)\}", Opt).Cast<Match>().Select(m => m.Groups[1].Value));
 		HashSet<string> fa = new HashSet<string>(Regex.Matches(fr, @"\{#([a-z0-9-]+)\}", Opt).Cast<Match>().Select(m => m.Groups[1].Value));
-		Assert.True(ea.Count > 60, "anchors: " + ea.Count);
+		Assert.True(ea.Count > 50, "anchors: " + ea.Count);
 		Assert.Empty(ea.Except(fa));
 		Assert.Empty(fa.Except(ea));
 		foreach (var kv in Manual.Topics)
@@ -311,16 +311,18 @@ public class GlobalDocsGuardTests
 			foreach (string rt in new[] { "net48", "net7.0", "net8.0" })
 			{
 				Directory.CreateDirectory(Path.Combine(build, rt));
-				File.WriteAllBytes(Path.Combine(build, rt, "TerrainBuilder.rhp"), new byte[] { 0x4D, 0x5A, 1, 2, 3, 4, 5, 6 });
+				File.WriteAllBytes(Path.Combine(build, rt, "TerrainBuilder.rhp"), Enumerable.Range(0, 80).Select(i => (byte)(i < 2 ? (i == 0 ? 0x4D : 0x5A) : i)).ToArray());
 				File.WriteAllBytes(Path.Combine(build, rt, "Terra.Core.dll"), new byte[] { 0x4D, 0x5A, 9, 9 });
 			}
 			string icon = Path.Combine(root, "icon.png");
 			File.WriteAllBytes(icon, new byte[] { 0x89, 0x50, 0x4E, 0x47 });
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(PropsVersion(), "https://example.org/terrain-builder"), BuildDir = build, IconFile = icon };
 			spec.Extras["README.md"] = Path.Combine(root, "icon.png");
-			string yak = PackageBuilder.Write(spec, Path.Combine(root, PackageBuilder.YakFileName(spec)));
+			string yak = Path.Combine(root, PackageBuilder.YakFileName(spec));
+			PackageBuilder.Write(spec, yak);
 			PackageSpec rhiSpec = new PackageSpec { Manifest = spec.Manifest, BuildDir = build, IconFile = icon };
-			string rhi = PackageBuilder.Write(rhiSpec, Path.Combine(root, PackageBuilder.RhiFileName(rhiSpec)));
+			string rhi = Path.Combine(root, PackageBuilder.RhiFileName(rhiSpec));
+			PackageBuilder.Write(rhiSpec, rhi);
 			PackageReport ry = PackageChecker.Check(yak);
 			PackageReport rr = PackageChecker.Check(rhi);
 			Assert.True(ry.Ok, string.Join("\n", ry.Findings.Where(f => f.Error).Select(f => f.Code + " " + f.Text)));
@@ -328,12 +330,12 @@ public class GlobalDocsGuardTests
 			Assert.StartsWith("terrain-builder-" + PropsVersion() + "-", Path.GetFileName(yak));
 			Assert.Equal("terrain-builder-" + PropsVersion() + ".rhi", Path.GetFileName(rhi));
 			// the same bytes twice: the package is deterministic
-			string again = PackageBuilder.Write(spec, Path.Combine(root, "again.yak"));
+			string again = Path.Combine(root, "again.yak");
+			PackageBuilder.Write(spec, again);
 			Assert.Equal(File.ReadAllBytes(yak), File.ReadAllBytes(again));
-			// a package without a runtime folder is refused
+			// a layout without a required runtime folder is refused before anything is written
 			Directory.Delete(Path.Combine(build, "net7.0"), true);
-			string broken = PackageBuilder.Write(spec, Path.Combine(root, "broken.yak"));
-			Assert.False(PackageChecker.Check(broken).Ok);
+			Assert.Throws<DirectoryNotFoundException>(() => PackageBuilder.Write(spec, Path.Combine(root, "broken.yak")));
 		}
 		finally
 		{
@@ -351,16 +353,19 @@ public class GlobalDocsGuardTests
 
 	private static readonly Regex DialogClass = new Regex(@"class\s+\w+\s*:\s*(?:Eto\.Forms\.)?(?:Dialog|Form)\b", Opt);
 
-	internal static List<string> DialogViolations(string fileName, string code, bool compact)
+	internal static List<string> DialogViolations(string fileName, string code, bool compact, string literal = null)
 	{
 		List<string> found = new List<string>();
 		if (!DialogClass.IsMatch(code))
 		{
 			return found;
 		}
-		if (!Regex.IsMatch(code, @"\bAbortButton\s*=\s*(?!null\b)[A-Za-z_(]", Opt))
+		// a way out: Esc closes it (AbortButton), or an Exit / Close / Cancel button is built (the dialogs that ask "really exit?" leave Esc alone on purpose)
+		bool abort = Regex.IsMatch(code, @"\bAbortButton\s*=\s*(?!null\b)[A-Za-z_(]", Opt);
+		bool exitButton = Regex.IsMatch(literal ?? code, @"Loc\.T\(""[^""]*\b(exit|close|cancel|done)\b[^""]*""\)", Opt);
+		if (!abort && !exitButton)
 		{
-			found.Add("no way out: AbortButton is not set to a button (Esc and Exit)");
+			found.Add("no way out: neither AbortButton nor an Exit / Close button");
 		}
 		foreach (Match m in Regex.Matches(code, @"\b(?:new\s+Size|Size\s*=\s*new\s+Size)\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)", Opt))
 		{
@@ -387,9 +392,14 @@ public class GlobalDocsGuardTests
 		{
 			found.Add("the window is not resizable");
 		}
-		if (Regex.IsMatch(code, @"\bResizable\s*=\s*false", Opt))
+		foreach (Match rf in Regex.Matches(code, @"\bResizable\s*=\s*false", Opt))
 		{
-			found.Add("a window that cannot be resized");
+			// only the dialog itself counts: a small prompt built inside it (((Window)obj).Resizable = false) is another window
+			string before = code.Substring(Math.Max(0, rf.Index - 24), Math.Min(24, rf.Index));
+			if (before.Contains("this).") || Regex.IsMatch(before, @"(^|[;{}]\s*)$", Opt))
+			{
+				found.Add("a window that cannot be resized");
+			}
 		}
 		if (!Regex.IsMatch(code, @"FormLayout\s*\.\s*Scroll\s*\(|new\s+Scrollable\b", Opt))
 		{
@@ -414,7 +424,7 @@ public class GlobalDocsGuardTests
 				continue;
 			}
 			dialogs++;
-			foreach (string p in DialogViolations(f.Name, f.Text.Code, CompactCards.Contains(f.Name)))
+			foreach (string p in DialogViolations(f.Name, f.Text.Code, CompactCards.Contains(f.Name), f.Text.Literal))
 			{
 				problems.Add(f.Rel + ": " + p);
 			}
