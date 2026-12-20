@@ -204,7 +204,9 @@ public static class SeasonLook
 			{
 				continue;
 			}
-			m.BaseColor = new Col(Math.Min(m.BaseColor.R * tint.R, 1.0), Math.Min(m.BaseColor.G * tint.G, 1.0), Math.Min(m.BaseColor.B * tint.B, 1.0));
+			Col source = m.Untinted ?? m.BaseColor;
+			m.Untinted = source;
+			m.BaseColor = new Col(Math.Min(source.R * tint.R, 1.0), Math.Min(source.G * tint.G, 1.0), Math.Min(source.B * tint.B, 1.0));
 			changed++;
 		}
 		return changed;

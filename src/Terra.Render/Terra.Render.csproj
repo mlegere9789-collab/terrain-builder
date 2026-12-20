@@ -11,6 +11,8 @@
   <ItemGroup>
     <!-- Hosek-Wilkie RGB sky model coefficients (3-clause BSD, see docs/PROVENANCE.md) -->
     <EmbeddedResource Include="Terra.Render/Terra.Render.hosek_rgb.txt" WithCulture="false" LogicalName="Terra.Render.hosek_rgb.txt" />
+    <EmbeddedResource Include="Terra.Render.Manual.en.md" WithCulture="false" LogicalName="Terra.Render.Manual.en.md" />
+    <EmbeddedResource Include="Terra.Render.Manual.fr.md" WithCulture="false" LogicalName="Terra.Render.Manual.fr.md" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />

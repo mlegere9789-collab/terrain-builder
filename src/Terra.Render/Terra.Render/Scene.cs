@@ -99,6 +99,9 @@ public sealed class SceneMaterial
 	/// <summary>Role in the seasonal look: ground cover changes colour with the season.</summary>
 	public bool SeasonalGround { get; set; }
 
+	/// <summary>The colour before any seasonal tint, kept so that a tint can be applied again for another date.</summary>
+	public Col? Untinted { get; set; }
+
 	public SceneMaterial Clone()
 	{
 		return (SceneMaterial)MemberwiseClone();
@@ -232,6 +235,12 @@ public sealed class SceneMesh
 			s += 0.5 * Math.Sqrt(nx * nx + ny * ny + nz * nz);
 		}
 		return s;
+	}
+
+	/// <summary>A copy that shares the vertex data but has its own object, so that the snow array can be replaced without touching the original.</summary>
+	public SceneMesh ShallowCopy()
+	{
+		return (SceneMesh)MemberwiseClone();
 	}
 
 	public SceneMesh Clone()
