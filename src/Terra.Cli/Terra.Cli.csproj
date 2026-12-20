@@ -4,7 +4,6 @@
     <RootNamespace></RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <TargetFramework>net8.0</TargetFramework>
-    <LangVersion>11.0</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -22,5 +21,6 @@
     <ProjectReference Include="../Terra.Mosaic/Terra.Mosaic.csproj" />
     <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
     <ProjectReference Include="../Terra.Style/Terra.Style.csproj" />
+    <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
   </ItemGroup>
 </Project>

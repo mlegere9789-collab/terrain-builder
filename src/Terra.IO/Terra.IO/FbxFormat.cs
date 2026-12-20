@@ -308,17 +308,7 @@ public static class FbxFormat
 		FbxNode fbxNode = BuildScene(mesh, opt);
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(54, 4, stringBuilder2);
-		handler.AppendLiteral("; FBX ");
-		handler.AppendFormatted(opt.Version / 1000);
-		handler.AppendLiteral(".");
-		handler.AppendFormatted(opt.Version / 100 % 10);
-		handler.AppendLiteral(".");
-		handler.AppendFormatted(opt.Version % 100 / 10);
-		handler.AppendLiteral(" project file\n; Created by Terrain Builder\n; ");
-		handler.AppendFormatted(opt.Units.Stamp);
-		handler.AppendLiteral("\n");
-		stringBuilder2.Append(ref handler);
+		stringBuilder2.Append($"; FBX {opt.Version / 1000}.{opt.Version / 100 % 10}.{opt.Version % 100 / 10} project file\n; Created by Terrain Builder\n; {opt.Units.Stamp}\n");
 		if (opt.Comment.Length > 0)
 		{
 			string[] array = opt.Comment.Split('\n');

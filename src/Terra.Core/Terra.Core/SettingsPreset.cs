@@ -75,6 +75,16 @@ public sealed class SettingsPreset
 		case "Derived.Footprints":
 		case "Document.AoiCurveId":
 		case "DataOps.PartName":
+		case "Sun.PlaceMode":
+		case "Sun.Latitude":
+		case "Sun.Longitude":
+		case "Sun.ElevationM":
+		case "Sun.TimeZone":
+		case "Sun.NorthMode":
+		case "Sun.NorthAngleDeg":
+		case "Sun.Date":
+		case "Sun.FirstDate":
+		case "Sun.LastDate":
 			flag = true;
 			break;
 		default:

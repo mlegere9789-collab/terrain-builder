@@ -97,30 +97,10 @@ public static class StackBuilder
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(80, 4, stringBuilder2);
-		handler.AppendLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"");
-		handler.AppendFormatted(((num2 - num) * unitsToMm).ToString("R", invariantCulture));
-		handler.AppendLiteral("mm\" height=\"");
-		handler.AppendFormatted(((num4 - num3) * unitsToMm).ToString("R", invariantCulture));
-		handler.AppendLiteral("mm\" viewBox=\"0 0 ");
-		handler.AppendFormatted(((num2 - num) * unitsToMm).ToString("R", invariantCulture));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(((num4 - num3) * unitsToMm).ToString("R", invariantCulture));
-		handler.AppendLiteral("\">\n");
-		stringBuilder3.Append(ref handler);
+		stringBuilder3.Append($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{((num2 - num) * unitsToMm).ToString("R", invariantCulture)}mm\" height=\"{((num4 - num3) * unitsToMm).ToString("R", invariantCulture)}mm\" viewBox=\"0 0 {((num2 - num) * unitsToMm).ToString("R", invariantCulture)} {((num4 - num3) * unitsToMm).ToString("R", invariantCulture)}\">\n");
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder4 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(113, 4, stringBuilder2);
-		handler.AppendLiteral("<!-- layer ");
-		handler.AppendFormatted(layer.Index);
-		handler.AppendLiteral(": z ");
-		handler.AppendFormatted(layer.Z0.ToString("R", invariantCulture));
-		handler.AppendLiteral(" to ");
-		handler.AppendFormatted(layer.Z1.ToString("R", invariantCulture));
-		handler.AppendLiteral(", thickness ");
-		handler.AppendFormatted((layer.Thickness * unitsToMm).ToString("R", invariantCulture));
-		handler.AppendLiteral(" mm -->\n<path fill-rule=\"evenodd\" fill=\"none\" stroke=\"red\" stroke-width=\"0.01\" d=\"");
-		stringBuilder4.Append(ref handler);
+		stringBuilder4.Append($"<!-- layer {layer.Index}: z {layer.Z0.ToString("R", invariantCulture)} to {layer.Z1.ToString("R", invariantCulture)}, thickness {(layer.Thickness * unitsToMm).ToString("R", invariantCulture)} mm -->\n<path fill-rule=\"evenodd\" fill=\"none\" stroke=\"red\" stroke-width=\"0.01\" d=\"");
 		foreach (Outline2D outline in layer.Outlines)
 		{
 			for (int i = 0; i < outline.Points.Count; i++)

@@ -93,7 +93,7 @@ public static class Cli
     static readonly HashSet<string> TextExt = new(StringComparer.OrdinalIgnoreCase) { ".json", ".html", ".csv", ".md", ".svg", ".txt", ".obj", ".dxf", ".geojson", ".prj", ".mtl", ".stl", ".ply", ".iges", ".igs", ".step", ".stp", ".fbx", ".xml", ".jobhash", ".terrajob", ".cpg", ".wld", ".pdf" };
 
     /// <summary>Compare two output folders. Returns a list of human-readable differences (empty = identical after normalisation of dates/timings).</summary>
-    public static List<string> CompareDirs(string a, string b, List<string> info = null)
+    public static List<string> CompareDirs(string a, string b, List<string> info = null, string work = null)
     {
         var diffs = new List<string>();
         var fa = Directory.GetFiles(a, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(a, f)).OrderBy(x => x, StringComparer.Ordinal).ToList();
@@ -108,7 +108,7 @@ public static class Cli
             if (TextExt.Contains(ext))
             {
                 // Latin1 keeps binary-safe 1:1 mapping for the PDF case
-                var ta = Normalize(ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? InflatePdf(ba) : Encoding.Latin1.GetString(ba)); var tb = Normalize(ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? InflatePdf(bb) : Encoding.Latin1.GetString(bb));
+                var ta = Normalize((ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? InflatePdf(ba) : Encoding.Latin1.GetString(ba)).Replace(a, "<DIR>").Replace(work ?? a, "<DIR>")); var tb = Normalize((ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? InflatePdf(bb) : Encoding.Latin1.GetString(bb)).Replace(b, "<DIR>").Replace(work ?? b, "<DIR>"));
                 if (ta == tb) { info?.Add($"~ {f} (identical after normalising dates/timings)"); continue; }
                 diffs.Add($"DIFFERENT {f}: {FirstDiff(ta, tb)}");
             }

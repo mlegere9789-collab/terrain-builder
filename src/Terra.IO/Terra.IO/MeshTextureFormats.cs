@@ -22,13 +22,7 @@ public static class MeshTextureFormats
 		for (int i = 0; i < tileFiles.Count; i++)
 		{
 			StringBuilder stringBuilder2 = stringBuilder;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(62, 2, stringBuilder2);
-			handler.AppendLiteral("newmtl terra_tex_");
-			handler.AppendFormatted(i);
-			handler.AppendLiteral("\nKa 1 1 1\nKd 1 1 1\nKs 0 0 0\nillum 1\nmap_Kd ");
-			handler.AppendFormatted(tileFiles[i]);
-			handler.AppendLiteral("\n\n");
-			stringBuilder2.Append(ref handler);
+			stringBuilder2.Append($"newmtl terra_tex_{i}\nKa 1 1 1\nKd 1 1 1\nKs 0 0 0\nillum 1\nmap_Kd {tileFiles[i]}\n\n");
 		}
 		stringBuilder.Append("newmtl terra_base\nKa 0.69 0.69 0.69\nKd 0.69 0.69 0.69\nKs 0 0 0\nillum 1\n");
 		File.WriteAllText(Path.Combine(path2, fileNameWithoutExtension + ".mtl"), stringBuilder.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
