@@ -111,7 +111,7 @@ public class IntentGuardTests
 	[Fact]
 	public void OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised()
 	{
-		Regex pair = new Regex(@"new LocalizeStringPair\(""([^""]+)"",\s*Loc\.T\(""([^""]+)""\)\)", RegexOptions.CultureInvariant);
+		Regex pair = new Regex(@"(?:new LocalizeStringPair|OptionPair\.Of)\(""([^""]+)"",\s*Loc\.T\(""([^""]+)""\)\)", RegexOptions.CultureInvariant);
 		int n = 0;
 		foreach (string f in RhinoFiles())
 		{

@@ -85,7 +85,7 @@ public static class BuildRunner
 	public static ModelTransform TransformFor(RhinoDoc doc, Job job, double printScale = 0.0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		double num = RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem);
+		double num = RhinoUnits.UnitsPerMetre(doc, out bool _);
 		double num2 = ((printScale > 0.0) ? printScale : ((job.PrintScale >= 1.0 && Compat.IsFinite(job.PrintScale)) ? job.PrintScale : 1.0));
 		return job.Origin with
 		{
@@ -240,7 +240,7 @@ public static class BuildRunner
 				return (true, job2);
 			default:
 				TerraPlugin.Instance.SaveDefaults(job2);
-				RhinoApp.RunScript("_Terrain", false);
+				ScriptLauncher.Defer("_Terrain");
 				return (false, job2);
 			}
 		}
@@ -313,9 +313,14 @@ public static class BuildRunner
 		Job job2 = job;
 		string jobId = replaceJobId2 ?? Guid.NewGuid().ToString("N").Substring(0, 12);
 		job2.Rhino = RhinoApp.Version.ToString();
-		job2.Plugin = "1.0.0";
+		job2.Plugin = Terra.Core.ProductVersion.Short;
 		job2.Origin = TransformFor(doc, job2);
-		job2.Extras.Printer.UnitsToMm = RhinoMath.UnitScale(doc.ModelUnitSystem, (UnitSystem)2);
+		job2.Extras.Printer.UnitsToMm = RhinoUnits.MillimetresPerUnit(doc);
+		RhinoUnits.UnitsPerMetre(doc, out bool unitsAssumed);
+		if (unitsAssumed)
+		{
+			RhinoApp.WriteLine(Loc.F("units.assumed", doc.ModelUnitSystem.ToString()));
+		}
 		bool flag = false;
 		if (keepUnchangedParts && replaceJobId2 != null)
 		{
@@ -555,6 +560,11 @@ public static class BuildRunner
 						{
 							RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.6"));
 						}
+					}
+					if (replaceJobId2 != null)
+					{
+						// the snapshot and the embedded texture of the previous build go BEFORE the new result writes its own under the same keys (AUD-2 M-4)
+						RhinoBuilders.ClearJobDocumentText(doc, jobId);
 					}
 					RhinoBuilders.AddToDocument(doc, pipelineResult, jobId, asBrep ? OutputType.Brep : job2.Solid.Output, job2.Style.ContourInterval > 0.0, delegate(string s)
 					{
@@ -804,7 +814,7 @@ public static class BuildRunner
 					}
 				}
 			}
-			Box3? box = ViewZoom.ZoomBox(list, RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
+			Box3? box = ViewZoom.ZoomBox(list, RhinoUnits.UnitsPerMetre(doc, out bool _));
 			if (!box.HasValue)
 			{
 				return;

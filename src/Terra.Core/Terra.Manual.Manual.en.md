@@ -282,6 +282,7 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainGarden` | Choose plants for a site, lay a garden bed out on the terrain and make its planting calendar (shared plant blocks, native and invasive checks, schedule) |
 | `TerrainGardenSchedule` | Planting and care calendar of gardens made with TerrainGarden, saved as a spreadsheet or calendar file |
 | `TerrainAbout` | Version and credits |
+| `TerrainDiagnose` | Start-up report: are the plug-in files signed, and what to do when a security policy (App Control for Business) refuses them |
 | `TerrainMaterial` | Put a realistic material (brick, grass, slate ...) on selected surfaces, with undo |
 | `TerrainSky` | Choose the sky that lights the scene: clear, overcast, sunset, night |
 | `TerrainCity` | Build buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud |

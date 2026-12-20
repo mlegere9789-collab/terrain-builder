@@ -26,7 +26,7 @@ internal static class MatOpt
 		{
 			local = english;
 		}
-		return new LocalizeStringPair(english, local);
+		return OptionPair.Of(english, local);
 	}
 }
 
@@ -471,7 +471,7 @@ public sealed class TerrainMaterial : TerraCommand
 			int iTint = go.AddOption(MatOpt.Pair("Tint", "mat.opt.tint"), string.IsNullOrEmpty(o.Tint) ? Loc.T("mat.none") : o.Tint);
 			go.AddOptionDouble(MatOpt.Pair("Shine", "mat.opt.shine"), ref shine);
 			go.AddOptionDouble(MatOpt.Pair("Relief", "mat.opt.relief"), ref relief);
-			int iSize = go.AddOptionList(MatOpt.Pair("Quality", "mat.opt.quality"), sizeNames.Select(s => new LocalizeStringPair("Px" + s, "Px" + s)), (int)o.TextureSize);
+			int iSize = go.AddOptionList(MatOpt.Pair("Quality", "mat.opt.quality"), sizeNames.Select(s => OptionPair.Of("Px" + s, "Px" + s)), (int)o.TextureSize);
 			go.AddOptionToggle(MatOpt.Pair("Vary", "mat.opt.vary"), ref vary);
 			go.AddOptionToggle(MatOpt.Pair("Auto", "mat.opt.auto"), ref auto);
 			go.AddOptionToggle(MatOpt.Pair("Split", "mat.opt.split"), ref split);
@@ -634,7 +634,7 @@ public sealed class TerrainMaterial : TerraCommand
 		gs.SetCommandPrompt(Loc.T("mat.cmd.material"));
 		gs.SetDefaultString(o.Material);
 		gs.AcceptNothing(true);
-		if (gs.Get() != GetResult.String)
+		if (gs.GetLiteralString() != GetResult.String)
 		{
 			return;
 		}
@@ -663,7 +663,7 @@ public sealed class TerrainMaterial : TerraCommand
 		pick.SetCommandPrompt(Loc.T("mat.cmd.which"));
 		pick.AcceptNothing(true);
 		List<PbrMaterial> list = hits.Select(h => h.Material).ToList();
-		pick.AddOptionList(MatOpt.Pair("Material", "mat.opt.material"), list.Select(x => new LocalizeStringPair(Compact(x.Id), Compact(x.Name(Loc.French)))), 0);
+		pick.AddOptionList(MatOpt.Pair("Material", "mat.opt.material"), list.Select(x => OptionPair.Of(Compact(x.Id), Compact(x.Name(Loc.French)))), 0);
 		GetResult gr = pick.Get();
 		if (gr == GetResult.Option)
 		{
@@ -690,7 +690,7 @@ public sealed class TerrainMaterial : TerraCommand
 		go.AcceptNothing(true);
 		int cur = Math.Max(0, DialogModel.TintIndex(o.Tint));
 		bool fr = Loc.French;
-		go.AddOptionList(MatOpt.Pair("Tint", "mat.opt.tint"), DialogModel.Tints.Select(t => new LocalizeStringPair(Compact(t.NameEn), Compact(t.Name(fr)))), cur);
+		go.AddOptionList(MatOpt.Pair("Tint", "mat.opt.tint"), DialogModel.Tints.Select(t => OptionPair.Of(Compact(t.NameEn), Compact(t.Name(fr)))), cur);
 		int iHex = go.AddOption(MatOpt.Pair("Hex", "mat.opt.hex"));
 		GetResult r = go.Get();
 		if (r == GetResult.Option)
@@ -701,7 +701,7 @@ public sealed class TerrainMaterial : TerraCommand
 				gs.SetCommandPrompt(Loc.T("mat.cmd.hex"));
 				gs.AcceptNothing(true);
 				Rgb c;
-				if (gs.Get() == GetResult.String && Rgb.TryParse(gs.StringResult(), out c))
+				if (gs.GetLiteralString() == GetResult.String && Rgb.TryParse(gs.StringResult(), out c))
 				{
 					o.Tint = c.ToHex();
 				}
@@ -723,7 +723,7 @@ public sealed class TerrainMaterial : TerraCommand
 		GetString gs = new GetString();
 		gs.SetCommandPrompt(Loc.T("mat.cmd.ask"));
 		gs.AcceptNothing(true);
-		if (gs.Get() != GetResult.String)
+		if (gs.GetLiteralString() != GetResult.String)
 		{
 			return;
 		}
@@ -793,7 +793,7 @@ internal static class SkyCommand
 		go.AcceptNothing(true);
 		bool fr = Loc.French;
 		int cur = Math.Max(0, SkyLibrary.All.ToList().FindIndex(s => s.Id == o.Sky));
-		go.AddOptionList(MatOpt.Pair("Sky", "mat.opt.sky"), SkyLibrary.All.Select(s => new LocalizeStringPair(new string(s.NameEn.Where(char.IsLetterOrDigit).ToArray()), new string(s.Name(fr).Where(char.IsLetterOrDigit).ToArray()))), cur);
+		go.AddOptionList(MatOpt.Pair("Sky", "mat.opt.sky"), SkyLibrary.All.Select(s => OptionPair.Of(new string(s.NameEn.Where(char.IsLetterOrDigit).ToArray()), new string(s.Name(fr).Where(char.IsLetterOrDigit).ToArray()))), cur);
 		GetResult r = go.Get();
 		if (r == GetResult.Option)
 		{

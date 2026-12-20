@@ -925,3 +925,11 @@ fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_UnitToMetre()|BEC23EBE4CC
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Up()|BEC23EBE4CC6509E|geodesy-fix
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.WktCrs::BuildVertical(Terra.Geodesy.WktNode)|CBCC2B8AC8A35594|geodesy-fix
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.WktCrs::LookupShift(Terra.Geodesy.WktNode,Terra.Geodesy.WktNode,System.String,Terra.Geodesy.Ellipsoid,System.String)|-|geodesy-fix
+# fix round AUD-2 (fixc): the string catalog gained keys (diag.*, history.*, units.assumed, sun.meshing, ...) and the manual gained the TerrainDiagnose row; the fingerprints below are of master + this branch only and are regenerated at integration
+fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|E64BD32A0A1B696C|fix-round
+fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|679071C2C1A2296D|fix-round
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|148BFA1D60ACB595|fix-round
+fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|379789698D49E6E5|fix-round
+fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|BC0320865CEFC9DC|fix-round
+e2e|options|stdout|0CA54E5158A7A300|place
+e2e|manual-en|stdout|8704C040105E8810|place

@@ -129,8 +129,17 @@ public static class RhinoFigures
 			geo.Add(mesh);
 			att.Add(a);
 		}
-		int index = doc.InstanceDefinitions.Add(blockName, description, Point3d.Origin, geo, att);
-		return index;
+		try
+		{
+			return doc.InstanceDefinitions.Add(blockName, description, Point3d.Origin, geo, att);
+		}
+		finally
+		{
+			foreach (GeometryBase g in geo)
+			{
+				g.Dispose(); // Rhino copies the geometry into the definition
+			}
+		}
 	}
 
 	public static Transform InstanceTransform(RhinoDoc doc, double x, double y, double z, double headingDeg, double scale)

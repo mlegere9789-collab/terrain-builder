@@ -93,36 +93,63 @@ public static class RhinoAoi
 
 	public static bool TryFromBrep(Brep brep, ModelTransform xf, double tolerance, out Aoi? aoi, out string error)
 	{
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		aoi = null;
 		error = "";
-		Curve[] array = Curve.JoinCurves((IEnumerable<Curve>)brep.DuplicateNakedEdgeCurves(true, false), Math.Max(tolerance, 1E-06) * 2.0);
+		// every curve made here is a native object: the naked edges, the joined loops and the projected outlines are disposed when the outline is read (AUD-2 m-9)
+		Curve[] edges = brep.DuplicateNakedEdgeCurves(true, false);
+		Curve[] array = Curve.JoinCurves((IEnumerable<Curve>)edges, Math.Max(tolerance, 1E-06) * 2.0);
 		Curve val = null;
 		double num = 0.0;
-		Curve[] array2 = array;
-		foreach (Curve val2 in array2)
+		try
 		{
-			if (!val2.IsClosed)
+			foreach (Curve val2 in array)
 			{
-				continue;
-			}
-			Curve val3 = Curve.ProjectToPlane(val2, Plane.WorldXY);
-			if (val3 != null && val3.IsClosed)
-			{
-				AreaMassProperties val4 = AreaMassProperties.Compute(val3);
-				if (val4 != null && val4.Area > num)
+				if (!val2.IsClosed)
 				{
-					num = val4.Area;
-					val = val3;
+					continue;
+				}
+				Curve val3 = Curve.ProjectToPlane(val2, Plane.WorldXY);
+				if (val3 != null && val3.IsClosed)
+				{
+					AreaMassProperties val4 = AreaMassProperties.Compute(val3);
+					if (val4 != null && val4.Area > num)
+					{
+						num = val4.Area;
+						if (val != null)
+						{
+							val.Dispose();
+						}
+						val = val3;
+						continue;
+					}
+				}
+				val3?.Dispose();
+			}
+			if (val == null)
+			{
+				error = "The surface has no closed outline (all edges must join into a loop).";
+				return false;
+			}
+			return TryFromCurve(val, xf, tolerance, out aoi, out error);
+		}
+		finally
+		{
+			val?.Dispose();
+			if (array != null)
+			{
+				foreach (Curve c in array)
+				{
+					c?.Dispose();
+				}
+			}
+			if (edges != null)
+			{
+				foreach (Curve c in edges)
+				{
+					c?.Dispose();
 				}
 			}
 		}
-		if (val == null)
-		{
-			error = "The surface has no closed outline (all edges must join into a loop).";
-			return false;
-		}
-		return TryFromCurve(val, xf, tolerance, out aoi, out error);
 	}
 
 	public static bool TryFromObject(RhinoObject obj, ModelTransform xf, double tolerance, out Aoi? aoi, out string error)
@@ -137,7 +164,10 @@ public static class RhinoAoi
 				Rhino.Geometry.Surface val3 = (Rhino.Geometry.Surface)(object)((geometry is Rhino.Geometry.Surface) ? geometry : null);
 				if (val3 != null)
 				{
-					return TryFromBrep(val3.ToBrep(), xf, tolerance, out aoi, out error);
+					using (Brep made = val3.ToBrep())
+					{
+						return TryFromBrep(made, xf, tolerance, out aoi, out error);
+					}
 				}
 				return Fail(out aoi, out error, "Pick a closed planar curve, a surface or a polysurface.");
 			}

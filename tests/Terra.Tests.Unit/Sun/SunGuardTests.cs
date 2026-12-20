@@ -85,7 +85,7 @@ public class SunGuardTests
 			{
 				string arg = m.Groups[1].Value.Trim();
 				calls++;
-				Assert.True(arg.StartsWith("Pair(") || arg.StartsWith("new Rhino.UI.LocalizeStringPair(") || arg.StartsWith("new LocalizeStringPair(") || arg.StartsWith("Terra"), "an option without a localised label in " + Path.GetFileName(f) + ": " + arg);
+				Assert.True(arg.StartsWith("Pair(") || arg.StartsWith("OptionPair.") || arg.StartsWith("new Rhino.UI.LocalizeStringPair(") || arg.StartsWith("new LocalizeStringPair(") || arg.StartsWith("Terra"), "an option without a localised label in " + Path.GetFileName(f) + ": " + arg);
 			}
 			foreach (Match m in Regex.Matches(text, "new (?:Rhino\\.UI\\.)?LocalizeStringPair\\(\\s*\"([^\"]*)\"\\s*,"))
 			{

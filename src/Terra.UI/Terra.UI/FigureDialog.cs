@@ -46,6 +46,18 @@ public sealed class FigureDialog : Dialog<FigureDialogResult>
 	private double _yaw = 30;
 	private bool _loading;
 	private Button _place;
+	private Scrollable _leftScroll;
+
+	/// <summary>The picture follows the window: smaller in a small window, never larger than its natural size.</summary>
+	private void FitPicture()
+	{
+		PictureFit.Size(Math.Max(1, Width), Math.Max(1, Height), out int w, out int h);
+		_picture.Size = new Size(w, h);
+		if (_leftScroll != null)
+		{
+			_leftScroll.Width = w + 40;
+		}
+	}
 
 	private FigureJobOptions Fo => _job.Figures;
 
@@ -70,6 +82,7 @@ public sealed class FigureDialog : Dialog<FigureDialogResult>
 			RenderPreview();
 		};
 		AbortButton = null;
+		SizeChanged += delegate { FitPicture(); };
 		Closed += delegate
 		{
 			_timer.Stop();
@@ -168,7 +181,7 @@ public sealed class FigureDialog : Dialog<FigureDialogResult>
 	{
 		_loading = true;
 		Label head = new Label { Text = Loc.T("fig.ui.step2") + "  -  " + Loc.T("fig.kind." + Fo.Kind), Font = SystemFonts.Bold(13f) };
-		_picture.Size = new Size(340, 440);
+		FitPicture();
 		Slider turn = new Slider { MinValue = 0, MaxValue = 359, Value = (int)_yaw };
 		turn.ValueChanged += delegate { _yaw = turn.Value; Changed(); };
 		StackLayout views = new StackLayout { Orientation = Orientation.Horizontal, Spacing = 4 };
@@ -188,12 +201,15 @@ public sealed class FigureDialog : Dialog<FigureDialogResult>
 		left.Items.Add(_note);
 		_settingsHost.Content = BuildSettings();
 		Scrollable right = new Scrollable { Content = _settingsHost, Border = BorderType.None, ExpandContentWidth = true };
+		// the picture column scrolls too, so on a small screen nothing under the picture is cut off and the button row below stays in view
+		_leftScroll = new Scrollable { Content = left, Border = BorderType.None, ExpandContentWidth = true, ExpandContentHeight = false };
+		FitPicture();
 		TableLayout body = new TableLayout
 		{
 			Spacing = new Size(10, 6),
 			Rows =
 			{
-				new TableRow(new TableCell(left, false), new TableCell(right, true)) { ScaleHeight = true }
+				new TableRow(new TableCell(_leftScroll, false), new TableCell(right, true)) { ScaleHeight = true }
 			}
 		};
 		_page.Content = new TableLayout

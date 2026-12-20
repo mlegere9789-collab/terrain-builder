@@ -12,12 +12,13 @@ public interface IIntentHost
 {
 	T Service<T>() where T : class;
 
-	/// <summary>Starts one undo record that covers the whole plan.</summary>
+	/// <summary>Starts recording what the plan changes. RhinoDoc.BeginUndoRecord cannot do this inside a running command, so the host keeps its own record (a change journal).</summary>
 	void BeginPlan(string title);
 
+	/// <summary>Stops recording. What was recorded stays available to <see cref="UndoPlan"/>.</summary>
 	void EndPlan();
 
-	/// <summary>Takes back everything the plan did (the undo record of BeginPlan). Returns false when it cannot.</summary>
+	/// <summary>Takes back what the plan changed, from the record of BeginPlan. Returns true only when every recorded change was really taken back; false when something stayed (or nothing could be done).</summary>
 	bool UndoPlan();
 
 	/// <summary>Shows a line to the person.</summary>
@@ -114,6 +115,9 @@ public sealed class ActionPlan
 
 	public PlanState State = PlanState.Draft;
 
+	/// <summary>The host that applied the plan. It holds the record of what the plan changed, so Undo goes through the same host, not through a new one.</summary>
+	public IIntentHost AppliedHost { get; private set; }
+
 	/// <summary>The person has seen the preview.</summary>
 	public bool Shown { get; private set; }
 
@@ -184,6 +188,7 @@ public sealed class ActionPlan
 		if (recorded)
 		{
 			host.BeginPlan(Request);
+			AppliedHost = host;
 		}
 		try
 		{
@@ -205,10 +210,17 @@ public sealed class ActionPlan
 				if (r == null || !r.Ok)
 				{
 					o.Error = r?.Message ?? new Bilingual("A step failed.", "Une étape a échoué.");
-					if (recorded && o.StepsRun > 0)
+					if (recorded)
 					{
-						host.UndoPlan();
-						o.Messages.Add(new Bilingual("The steps already done were taken back; nothing was changed.", "Les étapes déjà faites ont été annulées ; rien n'a été modifié."));
+						// even a step that failed may have changed something before it failed, so the record is used whenever the plan changes the document
+						bool back = host.UndoPlan();
+						AppliedHost = null;
+						if (o.StepsRun > 0 || !back)
+						{
+							o.Messages.Add(back
+								? new Bilingual("The steps already done were taken back; nothing was changed.", "Les étapes déjà faites ont été annulées ; rien n'a été modifié.")
+								: new Bilingual("Some of the changes could not be taken back here; use Rhino's Undo to return to the state before this command.", "Une partie des changements n'a pas pu être annulée ici ; utilisez Annuler de Rhino pour revenir à l'état d'avant cette commande."));
+						}
 					}
 					State = PlanState.Failed;
 					return o;
@@ -239,7 +251,10 @@ public sealed class ActionPlan
 		{
 			return false;
 		}
-		if (host.UndoPlan())
+		IIntentHost applied = AppliedHost ?? host;
+		bool ok = applied.UndoPlan();
+		AppliedHost = null;
+		if (ok)
 		{
 			State = PlanState.Undone;
 			return true;

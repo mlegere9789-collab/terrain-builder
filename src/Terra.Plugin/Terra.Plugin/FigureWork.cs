@@ -183,6 +183,21 @@ internal static class FigureWork
 		RhinoApp.WriteLine(Loc.F("fig.cmd.placedCrowd", n, n, figs.Count));
 	}
 
+	/// <summary>Frees the meshes and materials of <see cref="PreviewMeshes"/> when the pick is over.</summary>
+	public static void DisposePreview(List<(Mesh mesh, DisplayMaterial material)> preview)
+	{
+		if (preview == null)
+		{
+			return;
+		}
+		foreach ((Mesh mesh, DisplayMaterial material) in preview)
+		{
+			mesh.Dispose();
+			material.Dispose();
+		}
+		preview.Clear();
+	}
+
 	/// <summary>Preview meshes (model units) drawn while the point is being picked.</summary>
 	public static List<(Mesh mesh, DisplayMaterial material)> PreviewMeshes(RhinoDoc doc, FigureMesh fm)
 	{

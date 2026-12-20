@@ -10,6 +10,7 @@ using Terra.Audit;
 using Terra.Core;
 using Terra.Pipeline;
 using Terra.RhinoBuild;
+using Terra.UI;
 
 namespace Terra.Plugin;
 
@@ -39,7 +40,10 @@ internal sealed class WizardSession : IDisposable
 
 	private readonly object _lock = new object();
 
-	private readonly object _readLock = new object();
+	/// <summary>One reader at a time for the prepared source: the preview (a worker) and the estimates (the UI thread) both read it (AUD-2 m-5).</summary>
+	private readonly SourceGate _gate = new SourceGate();
+
+	private Job? _lastPreviewJob;
 
 	private bool _disposed;
 
@@ -92,18 +96,8 @@ internal sealed class WizardSession : IDisposable
 			_prepared = null;
 			if (old.HasValue)
 			{
-				Task previewTask = _previewTask;
-				if (previewTask == null || previewTask.IsCompleted)
-				{
-					Free();
-				}
-				else
-				{
-					previewTask.ContinueWith(delegate
-					{
-						Free();
-					});
-				}
+				// the handles close when no reader is inside (a preview that was cancelled may still be reading)
+				_gate.Retire(Free);
 			}
 			Job snapshot = Job.FromJson(job.ToJson());
 			_prepareKey = key;
@@ -190,10 +184,10 @@ internal sealed class WizardSession : IDisposable
 		}
 		try
 		{
-			BuildEstimate buildEstimate;
-			lock (_readLock)
+			BuildEstimate buildEstimate = null;
+			if (!Read(() => { buildEstimate = Estimates.Quick(elevationSource, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, null, job.Solid); }))
 			{
-				buildEstimate = Estimates.Quick(elevationSource, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, null, job.Solid);
+				return Loc.T("wizard.session.busy");
 			}
 			IEnumerable<string> enumerable = from m in Budgets.Check(buildEstimate, job.Surface, job.Limits, job.Surface.Mode == SurfaceMode.AdaptiveTin)
 				select m.ToString();
@@ -219,10 +213,10 @@ internal sealed class WizardSession : IDisposable
 		}
 		try
 		{
-			BuildEstimate buildEstimate;
-			lock (_readLock)
+			BuildEstimate buildEstimate = null;
+			if (!Read(() => { buildEstimate = Estimates.Calibrated(elevationSource, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, 120000, null, job.Solid); }))
 			{
-				buildEstimate = Estimates.Calibrated(elevationSource, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, 120000, null, job.Solid);
+				return Loc.T("wizard.session.busy");
 			}
 			IEnumerable<string> enumerable = from m in Budgets.Check(buildEstimate, job.Surface, job.Limits, job.Surface.Mode == SurfaceMode.AdaptiveTin)
 				select m.ToString();
@@ -248,10 +242,12 @@ internal sealed class WizardSession : IDisposable
 		}
 		try
 		{
-			lock (_readLock)
+			QuickPlan? planned = null;
+			if (!Read(() => { planned = QuickPlanner.Plan(elevationSource, job, choices); }))
 			{
-				return (plan: QuickPlanner.Plan(elevationSource, job, choices), problem: "");
+				return (plan: null, problem: Loc.T("wizard.session.busy"));
 			}
+			return (plan: planned, problem: "");
 		}
 		catch (TerraException ex)
 		{
@@ -269,10 +265,12 @@ internal sealed class WizardSession : IDisposable
 		}
 		try
 		{
-			lock (_readLock)
+			string described = "";
+			if (!Read(() => { described = AoiStatistics.Compute(elevationSource, aoi, job.Surface).Describe(); }))
 			{
-				return AoiStatistics.Compute(elevationSource, aoi, job.Surface).Describe();
+				return Loc.T("wizard.session.busy");
 			}
+			return described;
 		}
 		catch (TerraException ex)
 		{
@@ -280,8 +278,28 @@ internal sealed class WizardSession : IDisposable
 		}
 	}
 
+	/// <summary>
+	/// Reads the prepared source on the calling thread, alone. A running preview is told to stop first (it checks its token often) so the wait is short, and it is started again afterwards.
+	/// Returns false when the source stayed busy for 5 seconds; nothing was read then.
+	/// </summary>
+	private bool Read(Action work)
+	{
+		bool hadPreview = _previewTask != null && !_previewTask.IsCompleted;
+		if (hadPreview)
+		{
+			CancelPreview(keepConduit: true);
+		}
+		bool ran = _gate.Run(work, 5000);
+		if (hadPreview && _lastPreviewJob != null && !_disposed)
+		{
+			StartPreview(_lastPreviewJob);
+		}
+		return ran;
+	}
+
 	public void StartPreview(Job job)
 	{
+		_lastPreviewJob = Job.FromJson(job.ToJson());
 		CancelPreview(keepConduit: true);
 		if (job.Aoi == null || job.Sources.Count == 0)
 		{
@@ -321,12 +339,23 @@ internal sealed class WizardSession : IDisposable
 		{
 			try
 			{
-				using PipelineResult pipelineResult = PipelineRunner.RunPrepared(i, prep, new Progress
+				Mesh mesh = null;
+				bool ranPreview = _gate.Run(delegate
 				{
-					Token = cts.Token
-				});
-				bool doublePrecision;
-				Mesh mesh = RhinoBuilders.ToMesh(pipelineResult.Parts[0], out doublePrecision);
+					if (cts.IsCancellationRequested)
+					{
+						return;
+					}
+					using PipelineResult pipelineResult = PipelineRunner.RunPrepared(i, prep, new Progress
+					{
+						Token = cts.Token
+					});
+					mesh = RhinoBuilders.ToMesh(pipelineResult.Parts[0], out bool _);
+				}, Timeout.Infinite);
+				if (!ranPreview || mesh == null)
+				{
+					return;
+				}
 				RhinoApp.InvokeOnUiThread((Delegate)(Action)delegate
 				{
 					if (gen == _previewGeneration && !cts.IsCancellationRequested && !_disposed)
@@ -338,9 +367,15 @@ internal sealed class WizardSession : IDisposable
 							((DisplayConduit)previewConduit).Enabled = true;
 							wizardSession._conduit = previewConduit;
 						}
+						Mesh replaced = _conduit.Preview;
 						_conduit.Preview = mesh;
 						((DisplayConduit)_conduit).Enabled = true;
 						_doc.Views.Redraw();
+						replaced?.Dispose(); // the previous preview mesh is no longer drawn (AUD-2 m-9)
+					}
+					else
+					{
+						mesh.Dispose(); // the result arrived after the generation changed or the session closed: nobody will draw it
 					}
 				}, Array.Empty<object>());
 			}
@@ -372,6 +407,8 @@ internal sealed class WizardSession : IDisposable
 		if (!keepConduit && _conduit != null)
 		{
 			_conduit.Close();
+			_conduit.Preview?.Dispose(); // this session made it
+			_conduit.Preview = null;
 			_conduit = null;
 			_doc.Views.Redraw();
 		}
@@ -410,7 +447,14 @@ internal sealed class WizardSession : IDisposable
 		lock (_lock)
 		{
 			_disposed = true;
-			DisposePrepared();
 		}
+		// the handles close when no reader is left: at once, or after a preview that did not stop within the wait above
+		_gate.Retire(delegate
+		{
+			lock (_lock)
+			{
+				DisposePrepared();
+			}
+		});
 	}
 }
