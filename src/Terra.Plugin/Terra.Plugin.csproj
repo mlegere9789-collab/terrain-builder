@@ -14,6 +14,10 @@
     <EmbeddedResource Include="Terra.Panel.ico" WithCulture="false" LogicalName="Terra.Panel.ico" />
   </ItemGroup>
   <ItemGroup>
+    <!-- the start-up diagnostic and the signature probe use the base class library only; the same source is compiled into the plug-in and into the package tools -->
+    <Compile Include="../Shared/AppControl/*.cs" Link="AppControl/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" />
     <PackageReference Include="Eto.Forms" Version="2.7.5" />
   </ItemGroup>

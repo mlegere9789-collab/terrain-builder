@@ -199,7 +199,7 @@ public sealed class DownloadSettings
 
 	public Func<DateTime> Now { get; set; } = () => DateTime.UtcNow;
 
-	public string UserAgent { get; set; } = "TerrainBuilder/1.0.1 (AnyPlace data finder)";
+	public string UserAgent { get; set; } = "TerrainBuilder/" + Terra.Core.ProductVersion.Short + " (AnyPlace data finder)";
 
 	/// <summary>Called after each file; the caller marshals to the UI thread (this class never creates a Progress object).</summary>
 	public Action<DownloadProgress> OnProgress { get; set; }

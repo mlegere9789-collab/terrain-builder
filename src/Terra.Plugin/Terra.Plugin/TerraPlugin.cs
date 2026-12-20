@@ -17,7 +17,8 @@ public sealed class TerraPlugin : PlugIn
 {
 	public const string PanelIconResource = "Terra.Panel.ico";
 
-	public static string BuildVersion => ProductInfo.Version;
+	/// <summary>The product version (from the one source, Directory.Build.props, through the assembly).</summary>
+	public static string BuildVersion => Terra.Core.ProductVersion.Short;
 
 	public static TerraPlugin Instance { get; private set; } = null;
 
@@ -50,7 +51,33 @@ public sealed class TerraPlugin : PlugIn
 		Instance = this;
 	}
 
+	/// <summary>
+	/// Loads the plug-in. The real work is in <see cref="Initialize"/>, a separate method, so that a library which Windows refuses to load (an App Control policy that allows
+	/// only signed code is the likely reason) fails INSIDE the try block below and not while this method is being compiled. The message then says what happened and what to do,
+	/// and a short report is written (AUD-2 B-1). This method and the diagnostic use only the base class library and RhinoCommon.
+	/// </summary>
 	protected override LoadReturnCode OnLoad(ref string errorMessage)
+	{
+		try
+		{
+			return Initialize();
+		}
+		catch (Exception ex) when (Terra.AppControl.LoadDiagnostic.IsLoadFailure(ex))
+		{
+			System.Reflection.Assembly me = typeof(TerraPlugin).Assembly;
+			errorMessage = Terra.AppControl.LoadDiagnostic.Handle(Terra.AppControl.LoadDiagnostic.FolderOf(me), ex, AppearanceSettings.LanguageIdentifier == 1036, Terra.AppControl.LoadDiagnostic.VersionOf(me));
+			return LoadReturnCode.ErrorShowDialog;
+		}
+	}
+
+	/// <summary>The folder the plug-in was loaded from.</summary>
+	public static string PluginFolder()
+	{
+		return Terra.AppControl.LoadDiagnostic.FolderOf(typeof(TerraPlugin).Assembly);
+	}
+
+	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+	private LoadReturnCode Initialize()
 	{
 		Terra.Core.Localization.French = AppearanceSettings.LanguageIdentifier == 1036;
 		// the one gate in front of every request that is not the site report, place search or the language model: the stored Online data switch (off unless the user switched it on)
@@ -70,6 +97,7 @@ public sealed class TerraPlugin : PlugIn
 		LogRedact = ((PlugIn)this).Settings.GetBool("logRedact", false);
 		CurrentLogLevel = (LogLevel)Compat.Clamp(((PlugIn)this).Settings.GetInteger("logLevel", 2), 0, 3);
 		RegisterPanel();
+		StartupReport.WriteWhenUnsigned(PluginFolder(), Terra.Core.Localization.French);
 		return (LoadReturnCode)1;
 	}
 

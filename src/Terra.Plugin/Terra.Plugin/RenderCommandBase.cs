@@ -34,9 +34,9 @@ public abstract class RenderCommandBase : TerraCommand
 			var items = new List<Rhino.UI.LocalizeStringPair>();
 			foreach (string n in names)
 			{
-				items.Add(new Rhino.UI.LocalizeStringPair(n, Loc.T("render.enum.RenderAction." + n)));
+				items.Add(OptionPair.Of(n, Loc.T("render.enum.RenderAction." + n)));
 			}
-			int listIndex = get.AddOptionList(new Rhino.UI.LocalizeStringPair("Action", Loc.T("render.opt.Action")), items, Array.IndexOf(names, action.ToString()));
+			int listIndex = OptionPair.Added(get.AddOptionList(OptionPair.Of("Action", Loc.T("render.opt.Action")), items, Array.IndexOf(names, action.ToString())), "Action");
 			while (true)
 			{
 				GetResult r = get.Get();

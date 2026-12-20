@@ -16,7 +16,7 @@ internal static class SunOptionMenu
 {
 	public static LocalizeStringPair Pair(string name)
 	{
-		return new LocalizeStringPair(name, Loc.T("sun.opt." + name));
+		return OptionPair.Of(name, Loc.T("sun.opt." + name));
 	}
 
 	/// <summary>Shows the menu until Enter. Returns false when cancelled.</summary>
@@ -45,31 +45,31 @@ internal static class SunOptionMenu
 				if (t == typeof(bool))
 				{
 					var tg = new OptionToggle((bool)v, Loc.T("sun.no"), Loc.T("sun.yes"));
-					go.AddOptionToggle(Pair(name), ref tg);
+					OptionPair.Added(go.AddOptionToggle(Pair(name), ref tg), name);
 					toggles[name] = tg;
 				}
 				else if (t == typeof(double))
 				{
 					var d = new OptionDouble((double)v);
-					go.AddOptionDouble(Pair(name), ref d);
+					OptionPair.Added(go.AddOptionDouble(Pair(name), ref d, Loc.T("sun.opt." + name)), name);
 					doubles[name] = d;
 				}
 				else if (t == typeof(int))
 				{
 					var i = new OptionInteger((int)v);
-					go.AddOptionInteger(Pair(name), ref i);
+					OptionPair.Added(go.AddOptionInteger(Pair(name), ref i, Loc.T("sun.opt." + name)), name);
 					ints[name] = i;
 				}
 				else if (t.IsEnum)
 				{
 					string[] values = Enum.GetNames(t);
-					var items = values.Select(n => new LocalizeStringPair(n, Loc.T("sun.enum." + t.Name + "." + n))).ToList();
-					int idx = go.AddOptionList(Pair(name), items, Array.IndexOf(values, v.ToString()));
+					var items = values.Select(n => OptionPair.Of(n, Loc.T("sun.enum." + t.Name + "." + n))).ToList();
+					int idx = OptionPair.Added(go.AddOptionList(Pair(name), items, Array.IndexOf(values, v.ToString())), name);
 					listIndex[name] = idx;
 				}
 				else
 				{
-					texts[name] = go.AddOption(Pair(name), new LocalizeStringPair(string.IsNullOrEmpty((string)v) ? "none" : (string)v, string.IsNullOrEmpty((string)v) ? Loc.T("sun.auto") : (string)v));
+					texts[name] = OptionPair.Added(go.AddOption(Pair(name), OptionPair.Value(string.IsNullOrEmpty((string)v) ? "none" : (string)v, string.IsNullOrEmpty((string)v) ? Loc.T("sun.auto") : (string)v)), name);
 				}
 			}
 			GetResult r = go.Get();

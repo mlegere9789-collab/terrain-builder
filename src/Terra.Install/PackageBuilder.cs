@@ -147,9 +147,11 @@ public static class PackageBuilder
 			data[p.Key] = File.ReadAllBytes(p.Value);
 		}
 		byte[] manifest = new UTF8Encoding(false).GetBytes(s.Manifest.ToYaml());
+		// which program files carry an Authenticode signature, read from the files themselves (never from a claim of the build script)
+		byte[] signing = new UTF8Encoding(false).GetBytes(PackageSigning.ToJson(PackageSigning.Inspect(data)));
 		List<KeyValuePair<string, byte[]>> ordered = new List<KeyValuePair<string, byte[]>>();
 		ordered.Add(new KeyValuePair<string, byte[]>("manifest.yml", manifest));
-		ordered.AddRange(data.OrderBy(x => x.Key, StringComparer.Ordinal));
+		ordered.AddRange(data.Concat(new[] { new KeyValuePair<string, byte[]>(PackageSigning.EntryName, signing) }).OrderBy(x => x.Key, StringComparer.Ordinal));
 		byte[] sums = new UTF8Encoding(false).GetBytes(SumsText(ordered));
 		ordered.Add(new KeyValuePair<string, byte[]>(SumsName, sums));
 		string dir = Path.GetDirectoryName(Path.GetFullPath(outputPath));

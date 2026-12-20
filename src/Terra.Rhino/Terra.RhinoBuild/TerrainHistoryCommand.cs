@@ -10,6 +10,9 @@ public abstract class TerrainHistoryCommand : Command
 {
 	public static Func<RhinoDoc, string, string, Curve, string, Mesh?>? Rebuilder { get; set; }
 
+	/// <summary>Set by the rebuilder when it chose not to start a build because the previous one is still running (Rhino called again from the message loop). The replay then reports success and leaves the object as it is; the next position of the curve updates it.</summary>
+	public static bool LastReplaySkipped { get; set; }
+
 	protected override bool ReplayHistory(ReplayHistoryData replay)
 	{
 		string arg = default(string);
@@ -25,10 +28,11 @@ public abstract class TerrainHistoryCommand : Command
 		{
 			return false;
 		}
+		LastReplaySkipped = false;
 		Mesh val2 = Rebuilder(replay.Document ?? RhinoDoc.ActiveDoc, arg, arg2, val, arg3);
 		if (val2 == null)
 		{
-			return false;
+			return LastReplaySkipped;
 		}
 		if (replay.Results.Length == 0)
 		{

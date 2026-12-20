@@ -82,7 +82,7 @@ internal static class CityCommands
 	/// <summary>Adds the options of a list to a GetOption (English names, localised labels) and returns their indices in list order.</summary>
 	public static List<int> AddOptions(GetBaseClass g, IReadOnlyList<CityOpt> list)
 	{
-		return list.Select((CityOpt o) => g.AddOption(new LocalizeStringPair(o.Name, Local(o)))).ToList();
+		return list.Select((CityOpt o) => g.AddOption(OptionPair.Of(o.Name, Local(o)))).ToList();
 	}
 
 	/// <summary>Asks for one of a short list (Enter keeps <paramref name="current"/>).</summary>

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
-using System.Linq.Expressions;
 using Eto.Drawing;
 using Eto.Forms;
 using Terra.Core;
@@ -146,7 +145,7 @@ public sealed class RampEditorDialog : Dialog<string?>
 		val.HeaderText = Loc.T("ramp.elevation");
 		GridColumn obj = val;
 		TextBoxCell val2 = new TextBoxCell();
-		((SingleValueCell<string>)(object)val2).Binding = (IIndirectBinding<string>)(object)Binding.Property<StopRow, string>((Expression<Func<StopRow, string>>)((StopRow r) => r.At));
+		((SingleValueCell<string>)(object)val2).Binding = (IIndirectBinding<string>)(object)Binding.Delegate<StopRow, string>((StopRow r) => r.At, (StopRow r, string v) => r.At = v);
 		obj.DataCell = (Cell)(object)val2;
 		val.Editable = true;
 		val.Width = 140;
@@ -156,7 +155,7 @@ public sealed class RampEditorDialog : Dialog<string?>
 		val.HeaderText = Loc.T("ramp.colour");
 		GridColumn obj2 = val;
 		val2 = new TextBoxCell();
-		((SingleValueCell<string>)(object)val2).Binding = (IIndirectBinding<string>)(object)Binding.Property<StopRow, string>((Expression<Func<StopRow, string>>)((StopRow r) => r.Color));
+		((SingleValueCell<string>)(object)val2).Binding = (IIndirectBinding<string>)(object)Binding.Delegate<StopRow, string>((StopRow r) => r.Color, (StopRow r, string v) => r.Color = v);
 		obj2.DataCell = (Cell)(object)val2;
 		val.Editable = true;
 		val.Width = 140;

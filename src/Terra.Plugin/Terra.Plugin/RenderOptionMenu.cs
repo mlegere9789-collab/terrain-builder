@@ -23,7 +23,7 @@ internal static class RenderOptionMenu
 
 	public static LocalizeStringPair Pair(Entry e)
 	{
-		return new LocalizeStringPair(e.Name, Loc.T(e.Prefix + ".opt." + e.Name));
+		return OptionPair.Of(e.Name, Loc.T(e.Prefix + ".opt." + e.Name));
 	}
 
 	public static List<Entry> Entries(object target, string prefix, IEnumerable<string> names)
@@ -57,30 +57,30 @@ internal static class RenderOptionMenu
 				if (t == typeof(bool))
 				{
 					var tg = new OptionToggle((bool)v, Loc.T("render.no"), Loc.T("render.yes"));
-					go.AddOptionToggle(Pair(e), ref tg);
+					OptionPair.Added(go.AddOptionToggle(Pair(e), ref tg), e.Name);
 					toggles[e] = tg;
 				}
 				else if (t == typeof(double))
 				{
 					var d = new OptionDouble((double)v);
-					go.AddOptionDouble(Pair(e), ref d);
+					OptionPair.Added(go.AddOptionDouble(Pair(e), ref d, Loc.T(e.Prefix + ".opt." + e.Name)), e.Name);
 					doubles[e] = d;
 				}
 				else if (t == typeof(int))
 				{
 					var i = new OptionInteger((int)v);
-					go.AddOptionInteger(Pair(e), ref i);
+					OptionPair.Added(go.AddOptionInteger(Pair(e), ref i, Loc.T(e.Prefix + ".opt." + e.Name)), e.Name);
 					ints[e] = i;
 				}
 				else if (t.IsEnum)
 				{
 					string[] values = Enum.GetNames(t);
-					var items = values.Select(n => new LocalizeStringPair(n, Loc.T(e.Prefix + ".enum." + t.Name + "." + n))).ToList();
-					listIndex[e] = go.AddOptionList(Pair(e), items, Array.IndexOf(values, v.ToString()));
+					var items = values.Select(n => OptionPair.Of(n, Loc.T(e.Prefix + ".enum." + t.Name + "." + n))).ToList();
+					listIndex[e] = OptionPair.Added(go.AddOptionList(Pair(e), items, Array.IndexOf(values, v.ToString())), e.Name);
 				}
 				else
 				{
-					texts[e] = go.AddOption(Pair(e), new LocalizeStringPair(string.IsNullOrEmpty((string)v) ? "none" : "text", string.IsNullOrEmpty((string)v) ? Loc.T("render.auto") : (string)v));
+					texts[e] = OptionPair.Added(go.AddOption(Pair(e), OptionPair.Value(string.IsNullOrEmpty((string)v) ? "none" : "text", string.IsNullOrEmpty((string)v) ? Loc.T("render.auto") : (string)v)), e.Name);
 				}
 			}
 			GetResult r = go.Get();

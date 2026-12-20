@@ -62,6 +62,8 @@ public static class RhinoRenderScene
 		public int Objects;
 		public bool HasTerrain;
 		public double MinZ = double.MaxValue;
+		/// <summary>Meshes of brep-like objects, made on a worker thread from standalone copies before the scene is built (by object id; a block definition's object is meshed once however many instances use it).</summary>
+		public Dictionary<Guid, List<Mesh>> PreMeshed = new Dictionary<Guid, List<Mesh>>();
 	}
 
 	/// <summary>Visible, normal or locked objects that make geometry (annotation and Terrain Builder helper curves are left out).</summary>
@@ -135,9 +137,17 @@ public static class RhinoRenderScene
 			Plan = plan,
 		};
 		MeshingParameters mp = MeshingParameters.FastRenderMesh;
-		foreach (RhinoObject r in list)
+		try
 		{
-			AddObject(c, r, Transform.Identity, mp, 0);
+			PreMesh(c, list, mp);
+			foreach (RhinoObject r in list)
+			{
+				AddObject(c, r, Transform.Identity, mp, 0);
+			}
+		}
+		finally
+		{
+			DisposeAll(c.PreMeshed);
 		}
 		if (c.Objects == 0)
 		{
@@ -168,6 +178,145 @@ public static class RhinoRenderScene
 			res.Messages.Add(RenderMessages.W1097(c.WithoutMaterial));
 		}
 		return res;
+	}
+
+	/// <summary>True for an instance that the library rebuilds itself (a tree or a figure): its block geometry is not used, so it is not meshed.</summary>
+	private static bool RebuiltByLibrary(InstanceObject inst)
+	{
+		return !string.IsNullOrEmpty(inst.Attributes.GetUserString(FloraRecord.UserKeyData)) || !string.IsNullOrEmpty(inst.Attributes.GetUserString(FigureStamp.KeyKind));
+	}
+
+	/// <summary>
+	/// Meshes the breps, extrusions, surfaces and SubD of the objects (and of the block definitions) on a worker thread, from standalone copies made here on the UI thread, with progress and Esc.
+	/// The slow part of collecting the scene no longer freezes Rhino (AUD-2 m-1); AddGeometry then finds the meshes by object id.
+	/// </summary>
+	private static void PreMesh(Context c, List<RhinoObject> list, MeshingParameters mp)
+	{
+		var copies = new List<KeyValuePair<Guid, GeometryBase>>();
+		var seen = new HashSet<Guid>();
+		var stack = new Stack<(RhinoObject obj, int depth)>();
+		foreach (RhinoObject r in list)
+		{
+			stack.Push((r, 0));
+		}
+		while (stack.Count > 0)
+		{
+			(RhinoObject obj, int depth) = stack.Pop();
+			if (obj == null || !obj.IsValid || depth > 6)
+			{
+				continue;
+			}
+			InstanceObject inst = obj as InstanceObject;
+			if (inst != null)
+			{
+				if (RebuiltByLibrary(inst) || inst.InstanceDefinition == null)
+				{
+					continue;
+				}
+				foreach (RhinoObject child in inst.InstanceDefinition.GetObjects())
+				{
+					stack.Push((child, depth + 1));
+				}
+				continue;
+			}
+			GeometryBase g = obj.Geometry;
+			if ((g is Brep || g is Extrusion || g is Rhino.Geometry.Surface || g is SubD) && seen.Add(obj.Id))
+			{
+				copies.Add(new KeyValuePair<Guid, GeometryBase>(obj.Id, g.Duplicate()));
+			}
+		}
+		if (copies.Count == 0)
+		{
+			return;
+		}
+		try
+		{
+			Dictionary<Guid, List<Mesh>> made = Terra.RhinoBuild.NativeStage.Run(Terra.Core.Localization.T("render.meshing"), ctx =>
+			{
+				var res = new Dictionary<Guid, List<Mesh>>();
+				try
+				{
+					for (int i = 0; i < copies.Count; i++)
+					{
+						ctx.Step("render geometry", i, copies.Count);
+						res[copies[i].Key] = MeshesOfCopy(copies[i].Value, mp);
+					}
+				}
+				catch
+				{
+					DisposeAll(res);
+					throw;
+				}
+				return res;
+			}, discarded => DisposeAll(discarded));
+			foreach (KeyValuePair<Guid, List<Mesh>> kv in made)
+			{
+				c.PreMeshed[kv.Key] = kv.Value;
+			}
+		}
+		finally
+		{
+			foreach (KeyValuePair<Guid, GeometryBase> kv in copies)
+			{
+				kv.Value.Dispose();
+			}
+		}
+	}
+
+	private static void DisposeAll(Dictionary<Guid, List<Mesh>> meshes)
+	{
+		foreach (List<Mesh> done in meshes.Values)
+		{
+			foreach (Mesh m in done)
+			{
+				m.Dispose();
+			}
+		}
+		meshes.Clear();
+	}
+
+	private static List<Mesh> MeshesOfCopy(GeometryBase g, MeshingParameters mp)
+	{
+		var meshes = new List<Mesh>();
+		Brep brep = g as Brep;
+		Brep temp = null;
+		if (brep == null)
+		{
+			if (g is Extrusion ext)
+			{
+				temp = ext.ToBrep(true);
+			}
+			else if (g is Rhino.Geometry.Surface srf)
+			{
+				temp = srf.ToBrep();
+			}
+			brep = temp;
+		}
+		try
+		{
+			if (brep != null)
+			{
+				Mesh[] ms = Mesh.CreateFromBrep(brep, mp);
+				if (ms != null)
+				{
+					meshes.AddRange(ms.Where(m => m != null));
+				}
+				return meshes;
+			}
+		}
+		finally
+		{
+			temp?.Dispose();
+		}
+		if (g is SubD subd)
+		{
+			Mesh m = Mesh.CreateFromSubD(subd, 2);
+			if (m != null)
+			{
+				meshes.Add(m);
+			}
+		}
+		return meshes;
 	}
 
 	private static void AddObject(Context c, RhinoObject obj, Transform xf, MeshingParameters mp, int depth)
@@ -310,39 +459,9 @@ public static class RhinoRenderScene
 		{
 			meshes.Add(mesh);
 		}
-		else if (g is Brep brep)
+		else if (c.PreMeshed.TryGetValue(obj.Id, out List<Mesh> made))
 		{
-			Mesh[] ms = Mesh.CreateFromBrep(brep, mp);
-			if (ms != null)
-			{
-				meshes.AddRange(ms);
-			}
-		}
-		else if (g is Extrusion ext)
-		{
-			Brep b = ext.ToBrep(true);
-			Mesh[] ms = b == null ? null : Mesh.CreateFromBrep(b, mp);
-			if (ms != null)
-			{
-				meshes.AddRange(ms);
-			}
-		}
-		else if (g is Rhino.Geometry.Surface srf)
-		{
-			Brep b = srf.ToBrep();
-			Mesh[] ms = b == null ? null : Mesh.CreateFromBrep(b, mp);
-			if (ms != null)
-			{
-				meshes.AddRange(ms);
-			}
-		}
-		else if (g is SubD subd)
-		{
-			Mesh m = Mesh.CreateFromSubD(subd, 2);
-			if (m != null)
-			{
-				meshes.Add(m);
-			}
+			meshes.AddRange(made); // made on a worker thread before the scene was built; Collect disposes them
 		}
 		if (meshes.Count == 0)
 		{
@@ -366,6 +485,10 @@ public static class RhinoRenderScene
 			if (sm != null)
 			{
 				c.Builder.Scene.AddObject(sm, kind.Length > 0 ? kind : sm.Name, obj.Id.ToString());
+			}
+			if (!ReferenceEquals(m, m0))
+			{
+				m.Dispose(); // the transformed shallow copy; the original belongs to the document or to the pre-meshing step
 			}
 		}
 	}

@@ -4289,6 +4289,250 @@
    "tests": [
     "Terra.Tests.Ux.ManualNotesAndStringsTests.TheTroubleshootingChapterCoversTheFirstMessagesAndEveryCodeItNamesExists"
    ]
+  },
+  {
+   "id": "FFIXC-01",
+   "module": "FIX-C",
+   "feature": "AUD-2 B-1: Package says honestly whether its program files are signed (signing.json, checks P11/P12/P13) and the signing hook runs a command per Terrain Builder file only",
+   "tests": [
+    "Terra.Tests.Fix.AppControlTests.APackageWithOneUnsignedFileIsReportedAsPartlySigned",
+    "Terra.Tests.Fix.AppControlTests.APackageWithoutASigningRecordIsOnlyAWarning",
+    "Terra.Tests.Fix.AppControlTests.ASignedPackageSaysSo_withoutClaimingMoreThanASignatureBlock",
+    "Terra.Tests.Fix.AppControlTests.ASigningRecordThatClaimsMoreThanTheFilesHaveIsAnError",
+    "Terra.Tests.Fix.AppControlTests.AnUnsignedPackageSaysSo_inSigningJson_andInTheCheck_andIsNeverCalledSigned",
+    "Terra.Tests.Fix.AppControlTests.Classify_keepsTheOtherCausesApart_andDoesNotBlamePolicyForUnrelatedErrors",
+    "Terra.Tests.Fix.AppControlTests.Classify_recognisesAPolicyBlockByCodeByWordsAndInsideWrappers",
+    "Terra.Tests.Fix.AppControlTests.Handle_writesTheReportAndReturnsTheMessage_neverThrows",
+    "Terra.Tests.Fix.AppControlTests.IsTerraBinary_isOurFilesAndNotTheThirdPartyOnes",
+    "Terra.Tests.Fix.AppControlTests.PackageSh_callsTheSigningScriptBeforeTheChecksums_andTheDocsExplainTheHook",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_aCertificateTableThatLiesOutsideTheFileIsNotASignature",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_aRealBuiltAssemblyIsUnsigned_andTheFilePathVersionAgrees",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_neverThrowsOnGarbageOrTruncatedFiles",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_tellsASignedFileFromAnUnsignedOne_inBothPeFlavours",
+    "Terra.Tests.Fix.AppControlTests.SigningJsonIsDeterministic",
+    "Terra.Tests.Fix.AppControlTests.TheDiagnosticSourceUsesTheBaseClassLibraryOnly_andIsCompiledIntoThePluginAndThePackageTool",
+    "Terra.Tests.Fix.AppControlTests.TheDiagnosticTextsAreBilingual_inTheSameQuantity",
+    "Terra.Tests.Fix.AppControlTests.TheMessageIsPlainAndDifferentForEveryCause_inBothLanguages",
+    "Terra.Tests.Fix.AppControlTests.TheReportNamesTheFileTheFolderTheEventsAndTheOptions_inBothLanguages",
+    "Terra.Tests.Fix.AppControlTests.TheReportNeverSaysSignedForFilesThatAreNotSigned_andCountsTheSignedOnes",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_addsThePathAtTheEndWhenTheCommandHasNoPlaceholder_andHandlesSpacesInPaths",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_runsTheCommandOncePerTerrainFile_andNeverOnThirdPartyFiles",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_stopsWhenTheSigningCommandOrTheVerifyCommandFails",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_withNoCommand_changesNothing_andSaysThePackageIsUnsigned"
+   ]
+  },
+  {
+   "id": "FFIXC-02",
+   "module": "FIX-C",
+   "feature": "AUD-2 B-1: Start-up diagnostic: classification of a policy block, bilingual message and short report with file, folder, event ids and what to ask IT; TerrainDiagnose; PE signature probe",
+   "tests": [
+    "Terra.Tests.Fix.AppControlTests.APackageWithOneUnsignedFileIsReportedAsPartlySigned",
+    "Terra.Tests.Fix.AppControlTests.APackageWithoutASigningRecordIsOnlyAWarning",
+    "Terra.Tests.Fix.AppControlTests.ASignedPackageSaysSo_withoutClaimingMoreThanASignatureBlock",
+    "Terra.Tests.Fix.AppControlTests.ASigningRecordThatClaimsMoreThanTheFilesHaveIsAnError",
+    "Terra.Tests.Fix.AppControlTests.AnUnsignedPackageSaysSo_inSigningJson_andInTheCheck_andIsNeverCalledSigned",
+    "Terra.Tests.Fix.AppControlTests.Classify_keepsTheOtherCausesApart_andDoesNotBlamePolicyForUnrelatedErrors",
+    "Terra.Tests.Fix.AppControlTests.Classify_recognisesAPolicyBlockByCodeByWordsAndInsideWrappers",
+    "Terra.Tests.Fix.AppControlTests.Handle_writesTheReportAndReturnsTheMessage_neverThrows",
+    "Terra.Tests.Fix.AppControlTests.IsTerraBinary_isOurFilesAndNotTheThirdPartyOnes",
+    "Terra.Tests.Fix.AppControlTests.PackageSh_callsTheSigningScriptBeforeTheChecksums_andTheDocsExplainTheHook",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_aCertificateTableThatLiesOutsideTheFileIsNotASignature",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_aRealBuiltAssemblyIsUnsigned_andTheFilePathVersionAgrees",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_neverThrowsOnGarbageOrTruncatedFiles",
+    "Terra.Tests.Fix.AppControlTests.PeSignature_tellsASignedFileFromAnUnsignedOne_inBothPeFlavours",
+    "Terra.Tests.Fix.AppControlTests.SigningJsonIsDeterministic",
+    "Terra.Tests.Fix.AppControlTests.TheDiagnosticSourceUsesTheBaseClassLibraryOnly_andIsCompiledIntoThePluginAndThePackageTool",
+    "Terra.Tests.Fix.AppControlTests.TheDiagnosticTextsAreBilingual_inTheSameQuantity",
+    "Terra.Tests.Fix.AppControlTests.TheMessageIsPlainAndDifferentForEveryCause_inBothLanguages",
+    "Terra.Tests.Fix.AppControlTests.TheReportNamesTheFileTheFolderTheEventsAndTheOptions_inBothLanguages",
+    "Terra.Tests.Fix.AppControlTests.TheReportNeverSaysSignedForFilesThatAreNotSigned_andCountsTheSignedOnes",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_addsThePathAtTheEndWhenTheCommandHasNoPlaceholder_andHandlesSpacesInPaths",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_runsTheCommandOncePerTerrainFile_andNeverOnThirdPartyFiles",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_stopsWhenTheSigningCommandOrTheVerifyCommandFails",
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_withNoCommand_changesNothing_andSaysThePackageIsUnsigned",
+    "Terra.Tests.Fix.AppControlTests.AMissingOrBrokenDataFileOfTheUserIsNotALibraryLoadFailure_butAMissingLibraryIs"
+   ]
+  },
+  {
+   "id": "FFIXC-03",
+   "module": "FIX-C",
+   "feature": "AUD-2 B-1: Sweep: no dynamic code generation, memory loading, native unpacking, XmlSerializer or compiled regex in the source",
+   "tests": [
+    "Terra.Tests.Fix.AppControlSweepTests.NoSourceFileGeneratesCodeLoadsFromMemoryOrUnpacksNativeCode",
+    "Terra.Tests.Fix.AppControlSweepTests.ProcessStartRunsOnlyYakAndTheShellOpenOfADocument",
+    "Terra.Tests.Fix.AppControlSweepTests.TheOnlyNativeCallIsGlobalMemoryStatusEx_andLoadFromIsConfinedToTheManual",
+    "Terra.Tests.Fix.AppControlSweepTests.TheRampEditorBindsItsColumnsWithoutExpressionTrees"
+   ]
+  },
+  {
+   "id": "FFIXC-04",
+   "module": "FIX-C",
+   "feature": "AUD-2 M-1: Option names are letters and digits in both languages for every scripted menu of every module; Rhino refusals fail loudly",
+   "tests": [
+    "Terra.Tests.Fix.OptionNamesTests.Compact_keepsLettersAndDigitsAndJoinsTheWords",
+    "Terra.Tests.Fix.OptionNamesTests.Compact_neverReturnsAnInvalidOrEmptyName",
+    "Terra.Tests.Fix.OptionNamesTests.EveryEnglishNameOfAnOptionPairIsValid_andEveryLabelKeyExistsInBothLanguages",
+    "Terra.Tests.Fix.OptionNamesTests.EveryOptionLabelOfTheCatalogsBecomesAValidNameInBothLanguages_andStaysUniqueInsideItsMenu",
+    "Terra.Tests.Fix.OptionNamesTests.EveryScriptedOptionNameInTheRhinoLayerIsLettersAndDigits_orComesFromAKnownSafeBuilder",
+    "Terra.Tests.Fix.OptionNamesTests.NoCodeBuildsAnOptionPairByHand_everyPairGoesThroughOptionPair",
+    "Terra.Tests.Fix.OptionNamesTests.TheOptionMenusAndActionPickersFailLoudlyWhenRhinoRefusesAnOption",
+    "Terra.Tests.Fix.OptionNamesTests.The_sun_env_and_render_catalogs_really_held_names_that_Rhino_would_have_dropped"
+   ]
+  },
+  {
+   "id": "FFIXC-05",
+   "module": "FIX-C",
+   "feature": "AUD-2 M-2: Plans keep a change journal; failed-plan roll-back and Undo take back exactly the plan's changes and say so honestly",
+   "tests": [
+    "Terra.Tests.Fix.PlanUndoTests.AFailedPlanRollsBackTheObjectsItAddedTheOnesItReplacedAndDeleted_andLeavesWhatTheUserDidBeforeIt",
+    "Terra.Tests.Fix.PlanUndoTests.ALayerThatIsStillInUseIsReportedNotSilentlyLeft",
+    "Terra.Tests.Fix.PlanUndoTests.AStepThatFailsAfterChangingSomethingIsRolledBackEvenWhenNoStepFinished",
+    "Terra.Tests.Fix.PlanUndoTests.LayersAddedByThePlanAreRemovedAfterTheirObjects_andChangedLayersComeBack",
+    "Terra.Tests.Fix.PlanUndoTests.ObjectsDeletedThenReplacedAreBroughtBackWithTheirFirstState",
+    "Terra.Tests.Fix.PlanUndoTests.ReadOnlyPlansAreNotRecordedAndNothingIsUndone",
+    "Terra.Tests.Fix.PlanUndoTests.SideStatesAreRestoredLast_andAFailingOneIsReported",
+    "Terra.Tests.Fix.PlanUndoTests.TheHostAndTheRecorderUseTheRecordNotRhinoUndo",
+    "Terra.Tests.Fix.PlanUndoTests.TheJournalClassifiesTheReplaceDeleteAddSequenceAsOneObjectThatExistedBefore",
+    "Terra.Tests.Fix.PlanUndoTests.TwoPlansInOneSessionAreUndoneOneAtATime",
+    "Terra.Tests.Fix.PlanUndoTests.UndoAfterApplyUsesTheHostThatAppliedThePlan_notANewOne",
+    "Terra.Tests.Fix.PlanUndoTests.WhenSomethingCannotBeTakenBackThePlanSaysSoInsteadOfClaimingItWas"
+   ]
+  },
+  {
+   "id": "FFIXC-06",
+   "module": "FIX-C",
+   "feature": "AUD-2 M-3: No RunScript from normal commands: deferred launcher, honest messages, sun series renders only in a script runner command",
+   "tests": [
+    "Terra.Tests.Fix.ScriptSyncTests.ARealRenderIsOnlyAskedForInsideAScriptRunnerCommand",
+    "Terra.Tests.Fix.ScriptSyncTests.DeferredScripts_doesNotQueueTheSameScriptTwiceInARow_andCanBeCancelled",
+    "Terra.Tests.Fix.ScriptSyncTests.DeferredScripts_handsOutOneScriptAtATime_inOrder_andNeverInsideACommand",
+    "Terra.Tests.Fix.ScriptSyncTests.DeferredScripts_isSafeWhenSeveralThreadsQueue",
+    "Terra.Tests.Fix.ScriptSyncTests.PlanStepsThatStartACommandAreHonestAboutItStartingLater",
+    "Terra.Tests.Fix.ScriptSyncTests.RunScriptIsCalledOnlyWhereItsBehaviourIsDocumented",
+    "Terra.Tests.Fix.ScriptSyncTests.TheSunSeriesRendersOnlyInAScriptRunnerCommand_andRestoresTheRenderSettings"
+   ]
+  },
+  {
+   "id": "FFIXC-07",
+   "module": "FIX-C",
+   "feature": "AUD-2 M-4 m-10: Rebuilding a job keeps the new snapshot and texture text; every document-text write, the sun and the earth anchor are covered by undo",
+   "tests": [
+    "Terra.Tests.Fix.RebuildDocTextTests.BuildRunner_clearsTheOldDocumentTextBeforeAddingTheNewResult_andDeleteJobObjectsNoLongerWipesIt",
+    "Terra.Tests.Fix.RebuildDocTextTests.ClearingBeforeTheWrite_keepsTheNewSnapshot_clearingAfterWipesIt",
+    "Terra.Tests.Fix.RebuildDocTextTests.EveryDocumentTextWriteOfTheRhinoLayerIsRegisteredWithTheUndoRecord",
+    "Terra.Tests.Fix.RebuildDocTextTests.JobPrefixes_endWithADot_soJob1DoesNotMatchJob10",
+    "Terra.Tests.Fix.RebuildDocTextTests.Plan_putsTheEntriesBack_neverTouchesOtherKeys_andIsItsOwnInverse",
+    "Terra.Tests.Fix.RebuildDocTextTests.TheRhinoSunAndTheEarthAnchorAreRegisteredWithUndo_andTheExportRestoresTheSelection"
+   ]
+  },
+  {
+   "id": "FFIXC-08",
+   "module": "FIX-C",
+   "feature": "AUD-2 M-8 m-3: Dialogs scroll, fit a 1366x768 screen at 150 percent and keep their buttons below the scrolling area; the figure picture follows the window",
+   "tests": [
+    "Terra.Tests.Fix.UiLayoutTests.BlockDialog_isClampedAndScrolls",
+    "Terra.Tests.Fix.UiLayoutTests.EveryDialogIsClampedToTheScreen_resizable_andScrolls",
+    "Terra.Tests.Fix.UiLayoutTests.EveryDialogOfTheUiLibraryIsCovered",
+    "Terra.Tests.Fix.UiLayoutTests.FigureDialog_theAdjustPageScrollsOnBothSides_thePictureFollowsTheWindow_andTheButtonRowIsOutsideTheScroll",
+    "Terra.Tests.Fix.UiLayoutTests.MaterialDialog_theButtonsSitBelowTheTabsNotInsideTheScrolledContent",
+    "Terra.Tests.Fix.UiLayoutTests.PictureFit_theFigurePreviewShrinksWithTheWindowAndKeepsItsProportions",
+    "Terra.Tests.Fix.UiLayoutTests.PictureFit_theSmallScreenGetsASmallerPictureThanTheBigOne_andNeverGrowsPastNaturalSize",
+    "Terra.Tests.Fix.UiLayoutTests.TheModuleDialogsKeepTheirButtonRowOutsideTheScrollingBody_andOfferExit",
+    "Terra.Tests.Fix.UiLayoutTests.TheOnlyInlineDialogIsTheNameThisAreaPrompt",
+    "Terra.Tests.Fix.UiLayoutTests.TheSmallScreenWindowFitsInsideTheScreen_forEveryDialogSizeChoice",
+    "Terra.Tests.Fix.UiLayoutTests.TheMaterialAndBlockDialogsHaveAnAbortButton_soEscIsAWayOut"
+   ]
+  },
+  {
+   "id": "FFIXC-09",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-1 m-9: Sun and render scenes mesh on a worker from copies; native objects made and dropped are disposed",
+   "tests": [
+    "Terra.Tests.Fix.ThreadingAndDisposeTests.BackgroundWork_heavyMeshingOfBrepsIsOnlyDoneInTheFilesThatRunItOnAWorkerOrOnASmallSelection",
+    "Terra.Tests.Fix.ThreadingAndDisposeTests.BackgroundWork_theRenderSceneMeshesInAPreStepOnAWorker_andAddGeometryNoLongerMeshes",
+    "Terra.Tests.Fix.ThreadingAndDisposeTests.BackgroundWork_theSunSceneCopiesOnTheUiThreadAndMeshesOnAWorker",
+    "Terra.Tests.Fix.ThreadingAndDisposeTests.NativeObjectsMadeAndDroppedAreDisposed"
+   ]
+  },
+  {
+   "id": "FFIXC-10",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-2: One version source for assemblies, text, stamps, package and scripts",
+   "tests": [
+    "Terra.Tests.Fix.VersionTests.EveryLibraryOfTheSolutionCarriesTheSameInformationalAndFileVersion",
+    "Terra.Tests.Fix.VersionTests.NoAssemblyInfoCarriesAHandWrittenVersion",
+    "Terra.Tests.Fix.VersionTests.NoFileOfTheRhinoLayerOrTheScriptsCarriesALiteralVersion",
+    "Terra.Tests.Fix.VersionTests.TheProductVersionIsWhatDirectoryBuildPropsSays",
+    "Terra.Tests.Fix.VersionTests.TheReleaseNotesHaveASectionForTheShippedVersion"
+   ]
+  },
+  {
+   "id": "FFIXC-11",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-4: TerrainBuild option cycling reaches every value",
+   "tests": [
+    "Terra.Tests.Fix.OptionCycleTests.DiagonalRuleCyclesThroughAllFive",
+    "Terra.Tests.Fix.OptionCycleTests.NodataCyclesThroughEverySevenValuesAndComesBackToTheStart",
+    "Terra.Tests.Fix.OptionCycleTests.OtherSourceIsSkippedWhenThereIsNoFillSource",
+    "Terra.Tests.Fix.OptionCycleTests.SurfaceModeCyclesThroughAllFourModesIncludingPointCloudTin",
+    "Terra.Tests.Fix.OptionCycleTests.TerrainBuildUsesTheCycleForAllThreeOptions",
+    "Terra.Tests.Fix.OptionCycleTests.WhenNothingIsAllowedTheValueStays"
+   ]
+  },
+  {
+   "id": "FFIXC-12",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-5: Wizard source read by one thread at a time; handles closed only when no reader is left",
+   "tests": [
+    "Terra.Tests.Fix.SourceGateTests.ACallerThatCannotGetTheGateInTimeIsToldAndDoesNotRead",
+    "Terra.Tests.Fix.SourceGateTests.ACleanupThatIsRetiredTwiceRunsEachOnce_andAThrowingReaderStillReleasesTheGate",
+    "Terra.Tests.Fix.SourceGateTests.ManyReadersNeverRunTogether",
+    "Terra.Tests.Fix.SourceGateTests.RetiredCleanupRunsNowWhenIdle_andAfterTheLastReaderWhenBusy",
+    "Terra.Tests.Fix.SourceGateTests.TheWizardSessionReadsThePreparedSourceOnlyThroughTheGate"
+   ]
+  },
+  {
+   "id": "FFIXC-13",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-6 m-7: TerrainDo reads the whole sentence (free-text prompts use GetLiteralString); sun series restores the render settings",
+   "tests": [
+    "Terra.Tests.Fix.TerrainDoLineTests.TheCommandLineSentenceIsReadWithGetLiteralString_soSpacesDoNotEndIt"
+   ]
+  },
+  {
+   "id": "FFIXC-14",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-8: History replay: worker, Esc, one build at a time, preview policy",
+   "tests": [
+    "Terra.Tests.Fix.HistoryReplayTests.OnlyOneReplayRunsAtATime",
+    "Terra.Tests.Fix.HistoryReplayTests.TheFirstReplayIsFull_aSlowFullBuildMakesTheNextOnesPreviews_andAFastOneKeepsThemFull",
+    "Terra.Tests.Fix.HistoryReplayTests.ThePreviewJobIsCoarseAndLeavesTheOriginalAlone",
+    "Terra.Tests.Fix.HistoryReplayTests.TheReplayRunsOnAWorkerWithEscAndSkipsReentrantCalls"
+   ]
+  },
+  {
+   "id": "FFIXC-15",
+   "module": "FIX-C",
+   "feature": "AUD-2 m-11: One unit table; guards over the whole Rhino layer (comment swallow, accept nothing, progress)",
+   "tests": [
+    "Terra.Tests.Fix.UnitsTests.ADocumentWithoutAUsableLengthUnitIsMetresAssumed_forEveryCaller_notAScaleOfOneBillion",
+    "Terra.Tests.Fix.UnitsTests.EveryUnitSystemGivesAPositiveFiniteAnswerAndTheShellsAgree",
+    "Terra.Tests.Fix.UnitsTests.ModelUnitScale_noFileOfTheRhinoLayerCallsTheRhinoScaleHelper",
+    "Terra.Tests.Fix.UnitsTests.TheBuildWarnsWhenTheDocumentHasNoLengthUnit",
+    "Terra.Tests.Fix.UnitsTests.TheTableGivesTheSameMetresAndMillimetresForEveryCaller",
+    "Terra.Tests.Fix.GlobalGuardTests.AcceptNothing_everyPromptThatOffersEnterAcceptsNothing",
+    "Terra.Tests.Fix.GlobalGuardTests.BackgroundWork_progressIsNeverCreatedAsAProgressOfT",
+    "Terra.Tests.Fix.GlobalGuardTests.CommentSwallow_noStatementOfTheRhinoLayerHidesBehindADoubleSlash"
+   ]
+  },
+  {
+   "id": "FFIXC-16",
+   "module": "FIX-C",
+   "feature": "The traceability rows of this fix round name real tests and cover every test of it",
+   "tests": [
+    "Terra.Tests.Fix.TraceabilityTests.EveryFixCRowNamesRealTests",
+    "Terra.Tests.Fix.TraceabilityTests.EveryFixTestIsCoveredByARow"
+   ]
   }
  ],
  "schema": 1,

@@ -9,7 +9,7 @@ namespace Terra.Pipeline;
 
 public static class BlockDiagnosis
 {
-	private static readonly Regex Node = new Regex("col (-?\\d+), row (-?\\d+)", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+	private static readonly Regex Node = new Regex("col (-?\\d+), row (-?\\d+)", RegexOptions.CultureInvariant);
 
 	public static BlockContext Context(Msg m, Job job, IElevationSource? src, out VoidReport? report)
 	{

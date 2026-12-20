@@ -273,6 +273,8 @@ public sealed class TerrainExport : TerraCommand
 		bool flag2 = doc.Strings.GetValue("Terra.Credit") != null;
 		string text3 = doc.Strings.GetValue("Terra.Credit") ?? "";
 		bool flag3;
+		List<Guid> selectedBefore = doc.Objects.GetSelectedObjects(false, false).Select((RhinoObject o) => ((ModelComponent)o).Id).ToList();
+		DocStateUndo.Remember(doc, "Terrain Builder credit", "Terra.Credit");
 		try
 		{
 			BoundingBox empty = BoundingBox.Empty;
@@ -334,6 +336,12 @@ public sealed class TerrainExport : TerraCommand
 			if (flag)
 			{
 				ResultGrouping.GroupAndLock(doc, jobId2, group: false, lockThem: true);
+			}
+			// the export selects the result; the person's own selection comes back (AUD-2 m-10)
+			doc.Objects.UnselectAll();
+			foreach (Guid keep in selectedBefore)
+			{
+				doc.Objects.Select(keep, true);
 			}
 		}
 		if (!flag3 || !File.Exists(path2) || File.GetLastWriteTimeUtc(path2) <= dateTime)

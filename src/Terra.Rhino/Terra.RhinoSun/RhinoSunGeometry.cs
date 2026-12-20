@@ -8,37 +8,227 @@ using Terra.Sun;
 
 namespace Terra.RhinoSun;
 
-/// <summary>Turns Rhino objects into plain triangle meshes (Terra.Sun.TriMesh) in model units. Must run on the UI thread; everything after it works on the copies and may run on workers.</summary>
+/// <summary>
+/// Turns Rhino objects into plain triangle meshes (Terra.Sun.TriMesh) in model units. Taking the copies of the geometry is the only part that touches the document and runs on the UI thread
+/// (<see cref="TakeSnapshot"/>, a plain copy of each geometry); the meshing of breps, extrusions, surfaces and SubD, which is slow, runs on a worker thread on those copies
+/// (<see cref="Collect"/> does both, with progress and Esc through NativeStage), and the copies and the meshes made are disposed afterwards (AUD-2 m-1, m-9).
+/// </summary>
 public static class RhinoSunGeometry
 {
-	/// <summary>Meshes of the objects: meshes as they are (quads split), breps, extrusions, SubD and surfaces through a fast render mesh, block instances by their definition. Objects of other types are ignored.</summary>
-	public static List<TriMesh> Collect(RhinoDoc doc, IEnumerable<RhinoObject> objects, out int skipped)
+	/// <summary>One piece of geometry to mesh: a standalone copy (shared between the instances of a block), where it goes and which object it came from.</summary>
+	public sealed class SnapshotItem
 	{
-		var res = new List<TriMesh>();
-		skipped = 0;
-		MeshingParameters mp = MeshingParameters.FastRenderMesh;
+		public GeometryBase Geometry;
+
+		public Transform Xf;
+
+		public string Tag;
+	}
+
+	/// <summary>Standalone copies of the geometry of some objects. Owns the copies; dispose it when the meshing is done.</summary>
+	public sealed class Snapshot : IDisposable
+	{
+		public readonly List<SnapshotItem> Items = new List<SnapshotItem>();
+
+		/// <summary>The objects that were looked at (valid ones).</summary>
+		public int Objects;
+
+		internal readonly List<GeometryBase> Owned = new List<GeometryBase>();
+
+		public void Dispose()
+		{
+			foreach (GeometryBase g in Owned)
+			{
+				g.Dispose();
+			}
+			Owned.Clear();
+			Items.Clear();
+		}
+	}
+
+	/// <summary>UI thread: copies the geometry of the objects (block instances by their definition; a definition's geometry is copied once however many instances there are).</summary>
+	public static Snapshot TakeSnapshot(IEnumerable<RhinoObject> objects)
+	{
+		var snap = new Snapshot();
+		var cache = new Dictionary<Guid, GeometryBase>();
 		foreach (RhinoObject o in objects)
 		{
 			if (o == null || !o.IsValid)
 			{
 				continue;
 			}
-			int before = res.Count;
+			snap.Objects++;
 			var inst = o as InstanceObject;
 			if (inst != null)
 			{
-				AddInstance(res, inst, Transform.Identity, o.Id.ToString(), mp, 0);
+				SnapInstance(snap, cache, inst, Transform.Identity, o.Id.ToString(), 0);
 			}
 			else
 			{
-				Add(res, o.Geometry, Transform.Identity, o.Id.ToString(), mp, 0);
+				SnapGeometry(snap, cache, o, Transform.Identity, o.Id.ToString());
 			}
-			if (res.Count == before)
+		}
+		return snap;
+	}
+
+	private static void SnapInstance(Snapshot snap, Dictionary<Guid, GeometryBase> cache, InstanceObject inst, Transform outer, string tag, int depth)
+	{
+		if (depth > 8 || inst.InstanceDefinition == null)
+		{
+			return;
+		}
+		Transform xf = outer * inst.InstanceXform;
+		foreach (RhinoObject child in inst.InstanceDefinition.GetObjects())
+		{
+			var nested = child as InstanceObject;
+			if (nested != null)
 			{
-				skipped++;
+				SnapInstance(snap, cache, nested, xf, tag, depth + 1);
+			}
+			else
+			{
+				SnapGeometry(snap, cache, child, xf, tag);
+			}
+		}
+	}
+
+	private static void SnapGeometry(Snapshot snap, Dictionary<Guid, GeometryBase> cache, RhinoObject o, Transform xf, string tag)
+	{
+		GeometryBase g = o.Geometry;
+		if (!(g is Mesh) && !(g is Brep) && !(g is Extrusion) && !(g is Rhino.Geometry.Surface) && !(g is SubD))
+		{
+			return;
+		}
+		GeometryBase copy;
+		if (!cache.TryGetValue(o.Id, out copy))
+		{
+			copy = g.Duplicate();
+			cache[o.Id] = copy;
+			snap.Owned.Add(copy);
+		}
+		snap.Items.Add(new SnapshotItem { Geometry = copy, Xf = xf, Tag = tag });
+	}
+
+	/// <summary>Any thread: meshes the copies. Meshes made here are disposed before it returns. Calls <paramref name="check"/> (cancellation and progress) between items.</summary>
+	public static List<TriMesh> MeshSnapshot(Snapshot snap, Action<string> check)
+	{
+		var res = new List<TriMesh>();
+		MeshingParameters mp = MeshingParameters.FastRenderMesh;
+		var made = new Dictionary<GeometryBase, List<Mesh>>();
+		var owned = new List<Mesh>();
+		try
+		{
+			foreach (SnapshotItem item in snap.Items)
+			{
+				check?.Invoke("sun geometry");
+				List<Mesh> meshes;
+				if (!made.TryGetValue(item.Geometry, out meshes))
+				{
+					meshes = MeshesOf(item.Geometry, mp, owned);
+					made[item.Geometry] = meshes;
+				}
+				foreach (Mesh m in meshes)
+				{
+					AddMesh(res, m, item.Xf, item.Tag);
+				}
+			}
+		}
+		finally
+		{
+			foreach (Mesh m in owned)
+			{
+				m.Dispose();
 			}
 		}
 		return res;
+	}
+
+	private static List<Mesh> MeshesOf(GeometryBase g, MeshingParameters mp, List<Mesh> owned)
+	{
+		var list = new List<Mesh>();
+		var mesh = g as Mesh;
+		if (mesh != null)
+		{
+			list.Add(mesh); // the snapshot owns it
+			return list;
+		}
+		Brep brep = g as Brep;
+		Brep temp = null;
+		if (brep == null)
+		{
+			var ext = g as Extrusion;
+			if (ext != null)
+			{
+				temp = ext.ToBrep(true);
+			}
+			else
+			{
+				var srf = g as Rhino.Geometry.Surface;
+				if (srf != null)
+				{
+					temp = srf.ToBrep();
+				}
+			}
+			brep = temp;
+		}
+		try
+		{
+			if (brep != null)
+			{
+				Mesh[] ms = Mesh.CreateFromBrep(brep, mp);
+				if (ms != null)
+				{
+					foreach (Mesh m in ms)
+					{
+						if (m != null)
+						{
+							owned.Add(m);
+							list.Add(m);
+						}
+					}
+				}
+				return list;
+			}
+		}
+		finally
+		{
+			if (temp != null)
+			{
+				temp.Dispose();
+			}
+		}
+		var subd = g as SubD;
+		if (subd != null)
+		{
+			Mesh m = Mesh.CreateFromSubD(subd, 2);
+			if (m != null)
+			{
+				owned.Add(m);
+				list.Add(m);
+			}
+		}
+		return list;
+	}
+
+	/// <summary>Meshes of the objects: meshes as they are (quads split), breps, extrusions, SubD and surfaces through a fast render mesh, block instances by their definition. Objects of other types are ignored. The geometry is copied here (UI thread) and meshed on a worker with progress and Esc.</summary>
+	public static List<TriMesh> Collect(RhinoDoc doc, IEnumerable<RhinoObject> objects, out int skipped)
+	{
+		using (Snapshot snap = TakeSnapshot(objects))
+		{
+			int total = snap.Objects;
+			List<TriMesh> res = MeshOnWorker(snap);
+			skipped = total - res.Select(m => m.Tag).Distinct().Count();
+			return res;
+		}
+	}
+
+	private static List<TriMesh> MeshOnWorker(Snapshot snap)
+	{
+		if (snap.Items.Count == 0)
+		{
+			return new List<TriMesh>();
+		}
+		return Terra.RhinoBuild.NativeStage.Run(Terra.Core.Localization.T("sun.meshing"), ctx => MeshSnapshot(snap, what => ctx.Check(what)));
 	}
 
 	/// <summary>Visible, non-hidden objects of the document that can cast shadows.</summary>
@@ -56,91 +246,6 @@ public static class RhinoSunGeometry
 			IncludePhantoms = false,
 		};
 		return doc.Objects.GetObjectList(settings).Where(o => o.ObjectType != ObjectType.Annotation && !(o.Attributes.GetUserString("Terra.Kind") ?? "").StartsWith("sun-", StringComparison.Ordinal));
-	}
-
-	private static void AddInstance(List<TriMesh> res, InstanceObject inst, Transform outer, string tag, MeshingParameters mp, int depth)
-	{
-		if (depth > 8 || inst.InstanceDefinition == null)
-		{
-			return;
-		}
-		Transform xf = outer * inst.InstanceXform;
-		foreach (RhinoObject child in inst.InstanceDefinition.GetObjects())
-		{
-			var nested = child as InstanceObject;
-			if (nested != null)
-			{
-				AddInstance(res, nested, xf, tag, mp, depth + 1);
-			}
-			else
-			{
-				Add(res, child.Geometry, xf, tag, mp, depth + 1);
-			}
-		}
-	}
-
-	private static void Add(List<TriMesh> res, GeometryBase g, Transform xf, string tag, MeshingParameters mp, int depth)
-	{
-		if (g == null)
-		{
-			return;
-		}
-		var mesh = g as Mesh;
-		if (mesh != null)
-		{
-			AddMesh(res, mesh, xf, tag);
-			return;
-		}
-		var brep = g as Brep;
-		if (brep != null)
-		{
-			AddMeshes(res, Mesh.CreateFromBrep(brep, mp), xf, tag);
-			return;
-		}
-		var ext = g as Extrusion;
-		if (ext != null)
-		{
-			Brep b = ext.ToBrep(true);
-			if (b != null)
-			{
-				AddMeshes(res, Mesh.CreateFromBrep(b, mp), xf, tag);
-			}
-			return;
-		}
-		var srf = g as Rhino.Geometry.Surface;
-		if (srf != null)
-		{
-			Brep b = srf.ToBrep();
-			if (b != null)
-			{
-				AddMeshes(res, Mesh.CreateFromBrep(b, mp), xf, tag);
-			}
-			return;
-		}
-		var subd = g as SubD;
-		if (subd != null)
-		{
-			Mesh m = Mesh.CreateFromSubD(subd, 2);
-			if (m != null)
-			{
-				AddMesh(res, m, xf, tag);
-			}
-		}
-	}
-
-	private static void AddMeshes(List<TriMesh> res, Mesh[] meshes, Transform xf, string tag)
-	{
-		if (meshes == null)
-		{
-			return;
-		}
-		foreach (Mesh m in meshes)
-		{
-			if (m != null)
-			{
-				AddMesh(res, m, xf, tag);
-			}
-		}
 	}
 
 	private static void AddMesh(List<TriMesh> res, Mesh m, Transform xf, string tag)

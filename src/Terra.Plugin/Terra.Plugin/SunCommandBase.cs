@@ -31,9 +31,9 @@ public abstract class SunCommandBase : TerraCommand
 			var items = new List<Rhino.UI.LocalizeStringPair>();
 			foreach (string n in names)
 			{
-				items.Add(new Rhino.UI.LocalizeStringPair(n, Loc.T("sun.enum.SunAction." + n)));
+				items.Add(OptionPair.Of(n, Loc.T("sun.enum.SunAction." + n)));
 			}
-			int listIndex = get.AddOptionList(new Rhino.UI.LocalizeStringPair("Action", Loc.T("sun.opt.Action")), items, Array.IndexOf(names, action.ToString()));
+			int listIndex = OptionPair.Added(get.AddOptionList(OptionPair.Of("Action", Loc.T("sun.opt.Action")), items, Array.IndexOf(names, action.ToString())), "Action");
 			while (true)
 			{
 				GetResult r = get.Get();
@@ -93,7 +93,8 @@ public sealed class TerrainSunStudy : SunCommandBase
 	protected override SunAction DefaultAction => SunAction.Hours;
 }
 
-/// <summary>A series of pictures of the model in the natural light of a place, "Picture n of m".</summary>
+/// <summary>A series of pictures of the model in the natural light of a place, "Picture n of m". It is a script runner command: the pictures are rendered by command scripts that must finish before the next line, and RhinoApp.RunScript is documented to do that only there.</summary>
+[CommandStyle(Rhino.Commands.Style.ScriptRunner)]
 public sealed class TerrainSunSeries : SunCommandBase
 {
 	public override string EnglishName => "TerrainSunSeries";

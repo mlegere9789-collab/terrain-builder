@@ -10,6 +10,10 @@
     <InternalsVisibleTo Include="Terra.Tests.Unit" />
   </ItemGroup>
   <ItemGroup>
+    <!-- the start-up diagnostic and the signature probe use the base class library only; the same source is compiled into the plug-in and into the package tools -->
+    <Compile Include="../Shared/AppControl/*.cs" Link="AppControl/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
   </ItemGroup>
 </Project>
