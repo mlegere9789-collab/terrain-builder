@@ -235,6 +235,18 @@ internal static class AnyPlaceCli
 		string verb = a.Length > 1 ? a[1] : "help";
 		switch (verb)
 		{
+		case "diagnose":
+		{
+			// the start-up report for a folder of Terrain Builder files (use it when Rhino could not load the plug-in: docs/APP_CONTROL.md)
+			string folder = a.Length > 2 && !a[2].StartsWith("--", StringComparison.Ordinal) ? a[2] : "";
+			if (folder.Length == 0 || !Directory.Exists(folder))
+			{
+				Console.Error.WriteLine("usage: terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
+				return 1;
+			}
+			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr")));
+			return 0;
+		}
 		case "manifest":
 			Console.Write(TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
 			return 0;

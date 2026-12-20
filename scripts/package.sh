@@ -1,6 +1,7 @@
 #!/bin/bash
 # Build the 1.0.1-recovered offline package folder (same layout as TerrainBuilder-1.0.0-offline) into ./dist/TerrainBuilder-1.0.1-recovered-offline
 # usage: scripts/package.sh [--no-build]
+# optional signing: TERRA_SIGN_CMD / TERRA_VERIFY_CMD (see scripts/sign_binaries.sh and docs/APP_CONTROL.md). Without them the package is UNSIGNED and the checks say so.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
@@ -30,6 +31,8 @@ cp "$OUT"/net7.0/* "$OUT"/net8.0/
 CLI=src/Terra.Cli/bin/Release/net8.0
 cp "$CLI"/terra "$CLI"/terra.dll "$CLI"/terra.pdb "$CLI"/terra.deps.json "$CLI"/terra.runtimeconfig.json "$OUT"/cli/
 for n in Audit Core Geodesy IO Mosaic Pipeline Style Surface Verify AnyPlace Install; do cp "$CLI"/Terra.$n.dll "$CLI"/Terra.$n.pdb "$OUT"/cli/; done
+# optional Authenticode signing (env TERRA_SIGN_CMD, see scripts/sign_binaries.sh); without it the package is unsigned and says so
+bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package: $OUT ($(find "$OUT" -type f | wc -l) files)"
 # Yak (.yak) and Rhino installer (.rhi) packages, checked; the manifest url stays a placeholder until the owner names the project page

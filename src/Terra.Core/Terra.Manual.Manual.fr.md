@@ -286,6 +286,7 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainGarden` | Choisir des plantes pour un site, disposer un massif sur le terrain et établir son calendrier de plantation (blocs de plantes partagés, contrôles d'indigènes et d'envahissantes, calendrier) |
 | `TerrainGardenSchedule` | Calendrier de plantation et d'entretien des jardins faits avec TerrainGarden, enregistré en fichier tableur ou calendrier |
 | `TerrainAbout` | Version et crédits |
+| `TerrainDiagnose` | Rapport de démarrage : les fichiers du plug-in sont-ils signés, et que faire quand une stratégie de sécurité (App Control for Business) les refuse |
 | `TerrainMaterial` | Poser un matériau réaliste (brique, herbe, ardoise ...) sur des surfaces sélectionnées, avec annulation |
 | `TerrainSky` | Choisir le ciel qui éclaire la scène : dégagé, couvert, coucher de soleil, nuit |
 
