@@ -217,7 +217,7 @@ public static class CityBuilder
 			UpdateObjects(c, spec, gm, opt, cell, blocks, previous, model, res, req, step);
 		}
 		AssignIds(model);
-		Summarize(model, rep, res, opt);
+		FinishReport(model, rep, res, opt);
 		res.Model = model;
 		res.Report = rep;
 		step("city.step.done", 6, 6);
@@ -701,7 +701,7 @@ public static class CityBuilder
 		return new Pt(0.0, 0.0);
 	}
 
-	private static void Summarize(CityModel model, CityReport rep, CityResult res, CityOptions opt)
+	public static void FinishReport(CityModel model, CityReport rep, CityResult res, CityOptions opt)
 	{
 		double cov = 0.0;
 		int nCov = 0;

@@ -61,3 +61,25 @@ public class Scratch4Tests
 	}
 }
 class PointSet_ {}
+public class Scratch5Tests
+{
+	private readonly ITestOutputHelper _o;
+	public Scratch5Tests(ITestOutputHelper o) { _o = o; }
+	[Fact] public void Autzen()
+	{
+		string path = "/home/user/agents/city/tests/data/autzen_trim.las";
+		using var f = Terra.IO.PointCloudFile.Open(path);
+		_o.WriteLine("crs [" + f.Crs + "] vertical [" + f.Vertical + "] basis " + f.CrsBasis + " pts " + f.PointCount + " class " + f.HasClassification);
+		var prov = new FilePointProvider(new[] { path });
+		var batch = prov.Fetch(new CityArea(-1e12, -1e12, 1e12, 1e12, ""), null, System.Threading.CancellationToken.None);
+		_o.WriteLine("batch crs [" + batch.Crs.Substring(0, Math.Min(60, batch.Crs.Length)) + "] class " + batch.Classified);
+		var msgs = new System.Collections.Generic.List<Terra.Core.Msg>();
+		var cloud = CityPreflight.ToCloud(batch.Points, batch.Crs, batch.VerticalCrs, msgs);
+		foreach (var m in msgs) _o.WriteLine(m.ToString());
+		var sw = System.Diagnostics.Stopwatch.StartNew();
+		var r = CityBuilder.Build(new CityRequest { Cloud = cloud, Options = new Terra.Core.CityOptions() });
+		_o.WriteLine("ms " + sw.ElapsedMilliseconds + " classes " + r.Classes + " cell " + r.Report.CellSize + " dens " + r.Report.PointsPerM2);
+		foreach (var o in r.Model.Objects) _o.WriteLine(o.Id + " " + o.Kind + " area " + o.Area.ToString("F0") + " h " + o.Height.ToString("F1") + " roof " + o.Roof.Type + " cov " + o.Roof.Coverage.ToString("F2") + " pts " + o.PointCount);
+		foreach (var m in r.Messages) _o.WriteLine(m.ToString());
+	}
+}
