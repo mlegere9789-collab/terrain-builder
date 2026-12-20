@@ -228,7 +228,7 @@ public class AnyPlaceGuardTests
 	[Fact]
 	public void EveryBundledDataFileMatchesItsRecordedHash()
 	{
-		string prov = File.ReadAllText(PlaceMatrixTests.RepoFile("PROVENANCE.md"), Encoding.UTF8);
+		string prov = File.ReadAllText(PlaceMatrixTests.RepoFile("docs", "PROVENANCE.md"), Encoding.UTF8);
 		foreach (string file in new[] { "providers.json", "countries.txt", "gazetteer.txt", "country_outlines.json.gz" })
 		{
 			string path = Src("Terra.AnyPlace", "Data", file);
@@ -237,7 +237,7 @@ public class AnyPlaceGuardTests
 			{
 				hash = TileDownloader.Hex(sha.ComputeHash(File.ReadAllBytes(path)));
 			}
-			Assert.True(prov.Contains(file) && prov.Contains(hash), file + " is not recorded with its current SHA-256 (" + hash + ") in PROVENANCE.md");
+			Assert.True(prov.Contains(file) && prov.Contains(hash), file + " is not recorded with its current SHA-256 (" + hash + ") in docs/PROVENANCE.md");
 		}
 		Assert.Contains("Natural Earth", prov);
 		Assert.Contains("public domain", prov, StringComparison.OrdinalIgnoreCase);

@@ -73,7 +73,7 @@ public static class Auditor
 		}
 		else if (list.Count == 0 || source.Any((string v) => v.Length == 0))
 		{
-			Add("A-03", "Vertical datum", "WARN", "not identified on every tile; heights are used as delivered and no vertical reference is assumed");
+			Add("A-03", "Vertical datum", "WARN", ok.Any((TileInfo t) => t.NameInfo != null) ? "not identified on every tile; IGN69 is assumed for mainland LiDAR HD only if stated by the user" : "not identified on every tile; heights are used as delivered and no vertical reference is assumed");
 		}
 		else
 		{

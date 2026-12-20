@@ -20,7 +20,7 @@ for f in files:
 lines += ["", "The data the plug-in *fetches* on request (tiles, catalogues, place search) is never bundled; each downloaded file gets a `.provenance.json` with its provider, credit, licence, address and SHA-256. The recorded service answers used as test fixtures are listed in THIRD-PARTY-NOTICES.AnyPlace.md.", "",
  "Terra.Install bundles nothing: the package layout is written from McNeel's public Yak documentation.", ""]
 section = "\n".join(lines)
-path = os.path.join(root, "PROVENANCE.md")
+path = os.path.join(root, "docs", "PROVENANCE.md")
 head = "# PROVENANCE of bundled assets\n\nEvery bundled asset is listed with its origin, licence, date and SHA-256.\n\n"
 begin, end = "<!-- anyplace:begin -->", "<!-- anyplace:end -->"
 text = open(path, encoding="utf-8").read() if os.path.exists(path) else head
@@ -30,4 +30,4 @@ if begin in text:
 else:
     text = text.rstrip("\n") + "\n\n" + block
 open(path, "w", encoding="utf-8", newline="\n").write(text)
-print("PROVENANCE.md updated")
+print("docs/PROVENANCE.md updated")
