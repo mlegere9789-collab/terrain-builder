@@ -61,32 +61,28 @@ public static class SnowClimate
 /// <summary>Winter whitening and seasonal tint of the scene.</summary>
 public static class SeasonLook
 {
-	/// <summary>How green grass is on a date at a latitude (1 lush, 0 dormant or brown). The tropics stay green; cold and dry seasons are handled by temperature only.</summary>
+	/// <summary>
+	/// How green grass is on a date at a latitude (1 lush, 0 dormant or brown). The tropics stay green; cold and dry seasons are handled by temperature only. The tropics end exactly where the trees' calendar ends
+	/// (<see cref="Terra.Flora.Seasons.TropicalWeight(double)"/>: full up to 10 degrees from the equator, none from 20, smooth in between) so that grass and trees never disagree about a place and nothing jumps with the latitude; the
+	/// milder dormancy of the subtropics (the grass pales but is rarely brown) gives way to the temperate one smoothly between 20 and 30 degrees.
+	/// </summary>
 	public static double Greenness(double latitude, DateTime date)
 	{
 		double lat = Math.Abs(latitude);
-		if (lat < 12.0)
+		double tropical = Terra.Flora.Seasons.TropicalWeight(latitude);
+		if (tropical >= 1.0)
 		{
 			return 1.0;
 		}
-		double doy = date.DayOfYear;
-		if (latitude < 0)
-		{
-			doy += 182.5;
-			if (doy > 365.0)
-			{
-				doy -= 365.0;
-			}
-		}
-		double shift = Rm.Clamp((lat - 45.0) * 1.2, -12.0, 25.0);
+		// the calendar and the shift of the seasons with the latitude are the trees' own (one function each, shared)
+		double doy = Terra.Flora.Seasons.EffectiveDay(date, latitude);
+		double shift = Terra.Flora.Seasons.LatitudeShift(latitude);
 		double up = Rm.Smooth(95.0 + shift, 135.0 + shift, doy);
 		double down = 1.0 - Rm.Smooth(285.0 - shift * 0.6, 335.0 - shift * 0.6, doy);
-		double g = Math.Min(up, down);
-		if (lat < 25.0)
-		{
-			g = 0.5 + 0.5 * g;
-		}
-		return g;
+		double temperate = Math.Min(up, down);
+		double subtropical = 1.0 - Rm.Smooth(20.0, 30.0, lat);
+		double g = temperate + subtropical * (0.5 + 0.5 * temperate - temperate);
+		return g + tropical * (1.0 - g);
 	}
 
 	/// <summary>Multiplier of the grass colour: lush green in the growing season, yellow-brown and paler when dormant.</summary>

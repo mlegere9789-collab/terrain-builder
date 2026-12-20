@@ -143,16 +143,17 @@ public static class Seasons
 		}
 	}
 
-	/// <summary>Day of the year in the northern-hemisphere frame (the southern hemisphere is shifted by half a year).</summary>
+	/// <summary>Day of the year in the northern-hemisphere frame (the southern hemisphere is shifted by half a year of the date's own year: 365 or 366 days).</summary>
 	public static double EffectiveDay(DateTime date, double latitude)
 	{
+		double yearDays = DateTime.IsLeapYear(date.Year) ? 366.0 : 365.0;
 		double d = date.DayOfYear;
 		if (latitude < 0)
 		{
-			d += 182.5;
-			if (d > 365.0)
+			d += yearDays / 2.0;
+			if (d > yearDays)
 			{
-				d -= 365.0;
+				d -= yearDays;
 			}
 		}
 		return d;
