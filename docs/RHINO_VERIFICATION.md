@@ -412,13 +412,13 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 
 **Send back:** for each of (a) to (d), yes/no and the text of any message; for (b) a screenshot of the Block Manager.
 
-### CO-60. `terra.exe` on a computer that enforces App Control (Windows only)
+### CO-61. `terra.exe` on a computer that enforces App Control (Windows only)
 
 **Do and expect:** On a Windows computer that enforces App Control for Business (on a Mac or any other computer write SKIP: there is no equivalent folder), unzip the offline folder, open a terminal in it and run `terra.exe --version`, then `terra.exe audit tutorial\Synthetic_UTM35S_metres.tif`. Expected, if the package is signed and the policy trusts the signature: `terra 1.0.1` and the audit lines. If the package is unsigned: Windows refuses `terra.exe` (that is the policy working, say so). Then, whether it started or not, look in `%TEMP%\.net` (on a Mac there is no such folder) and in the folder named by the environment variable `DOTNET_BUNDLE_EXTRACT_BASE_DIR` if you have set one. `docs/APP_CONTROL.md` (section 6) says `terra.exe` extracts nothing to disk, so no folder `terra` should appear there; `terra package check-folder` has read that from the file, this step is the only run.
 
 **Send back:** the text printed, whether Windows refused the program (the exact message), and whether a folder named `terra` appears under `%TEMP%\.net` (Windows only; on a Mac write SKIP).
 
-### CO-61. The manual keeps the chapters of the other libraries; the height choices read honestly
+### CO-62. The manual keeps the chapters of the other libraries; the height choices read honestly
 
 **Do and expect:** (a) In Rhino 8 run `TerrainHelp` (or `TerrainManual`) and open the manual page: besides the main chapters it has the chapters of the natural-language commands (`TerrainDo`), of the people, animals and crowds, and of rendering. The manual now looks for those libraries by their names instead of opening every `Terra.*.dll` of the plug-in folder, so a chapter missing here is the result to send back. (b) In `TerrainSettings` search *heights*: *What the source heights mean* offers *Heights as supplied (no conversion)* and two conversions whose labels say that the grid that comes with Terra covers France only and that you give your own grid elsewhere; the tip says the same and *Height conversion grid* names the file of your own grid. (c) Run `TerrainHeights`: the *Mode* list shows the same three labels (not words such as Ign69AsSupplied) in English and in French.
 
