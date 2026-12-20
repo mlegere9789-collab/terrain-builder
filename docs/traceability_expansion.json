@@ -165,7 +165,9 @@
     "Terra.Tests.Flora.FloraMathTests.Rng_SplitMix64_matches_reference_sequence",
     "Terra.Tests.Flora.FloraMathTests.Rng_is_deterministic_and_seed_sensitive",
     "Terra.Tests.Flora.TreeSeasonMeshTests.Obj_export_is_wellformed_and_deterministic",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Validate_reports_broken_meshes"
+    "Terra.Tests.Flora.MeshPrimitiveTests.Validate_reports_broken_meshes",
+    "Terra.Tests.Flora.GoldenFingerprintTests.Medium_trees_have_the_pinned_fingerprint",
+    "Terra.Tests.Flora.GoldenFingerprintTests.The_pinned_lawn_has_the_pinned_fingerprint"
    ]
   },
   {

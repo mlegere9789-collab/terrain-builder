@@ -643,3 +643,34 @@ public class LeafTextureTests
 		Assert.Throws<ArgumentOutOfRangeException>(() => LeafTexture.Png(LeafKind.Broad, 4096));
 	}
 }
+
+public class GoldenFingerprintTests
+{
+	/// <summary>Pinned fingerprints (first 16 hex digits of the SHA-256 of the rounded mesh). They were identical for the net7.0 and net48 builds; a change means the generators or the species tables changed on purpose (update the values and say so in the release notes) or that a runtime computes differently.</summary>
+	[Theory]
+	[InlineData("quercus-robur", "db4dd87b44b179e7", 18053)]
+	[InlineData("pinus-sylvestris", "aec3d17817892db4", 13407)]
+	[InlineData("phoenix-canariensis", "fc70b9ada2e71398", 1542)]
+	[InlineData("salix-babylonica", "762a84ffc2390b16", 18959)]
+	[InlineData("acacia-tortilis", "18d48f6791c89faf", 19057)]
+	[InlineData("cupressus-sempervirens", "1aefd7b46e23a815", 16673)]
+	public void Medium_trees_have_the_pinned_fingerprint(string id, string fp, int triangles)
+	{
+		TreeResult r = TreeGenerator.Generate(new TreeSpec { SpeciesId = id, Height = SpeciesLibrary.Get(id).HeightTypical, Seed = 3, Lod = TreeLod.Medium, Date = new DateTime(2025, 7, 15), Latitude = 47 });
+		Assert.Equal(fp, r.Mesh.Fingerprint().Substring(0, 16));
+		Assert.Equal(triangles, r.Triangles);
+	}
+
+	[Fact]
+	public void The_pinned_lawn_has_the_pinned_fingerprint()
+	{
+		LawnSpec l = new LawnSpec();
+		l.Outer = Shapes.LShape();
+		l.Mix = LawnMix.Single("lolium-perenne");
+		l.Ground = (double x, double y) => 0.1 * x;
+		l.Date = new DateTime(2025, 6, 1);
+		LawnResult r = LawnBuilder.Build(l);
+		Assert.Equal("227a27c390242fb8", r.Mesh.Fingerprint().Substring(0, 16));
+		Assert.Equal(6240, r.Triangles);
+	}
+}
