@@ -33,6 +33,8 @@ public sealed class CityEditor
 		public CityObject Before;
 
 		public CityObject After;
+
+		public int Index = -1;
 	}
 
 	private readonly Stack<Step> _undo = new Stack<Step>();
@@ -55,9 +57,9 @@ public sealed class CityEditor
 		return new EditResult(false, m);
 	}
 
-	private EditResult Done(string id, CityObject before, CityObject after)
+	private EditResult Done(string id, CityObject before, CityObject after, int index = -1)
 	{
-		_undo.Push(new Step { Id = id, Before = before, After = after });
+		_undo.Push(new Step { Id = id, Before = before, After = after, Index = index });
 		_redo.Clear();
 		return new EditResult(true, CityMessages.EditApplied(id));
 	}
@@ -79,7 +81,7 @@ public sealed class CityEditor
 		return true;
 	}
 
-	private void Replace(string id, CityObject with)
+	private void Replace(string id, CityObject with, int insertAt = -1)
 	{
 		int ix = Model.Objects.FindIndex((CityObject q) => q.Id == id);
 		if (with == null)
@@ -93,6 +95,10 @@ public sealed class CityEditor
 		if (ix >= 0)
 		{
 			Model.Objects[ix] = with;
+		}
+		else if (insertAt >= 0 && insertAt <= Model.Objects.Count)
+		{
+			Model.Objects.Insert(insertAt, with);
 		}
 		else
 		{
@@ -272,8 +278,9 @@ public sealed class CityEditor
 		{
 			return err;
 		}
+		int index = Model.Objects.FindIndex((CityObject q) => q.Id == id);
 		Replace(id, null);
-		return Done(id, o, null);
+		return Done(id, o, null, index);
 	}
 
 	/// <summary>Takes the edit marks off an object (the next update replaces it by the measured geometry).</summary>
@@ -332,7 +339,7 @@ public sealed class CityEditor
 			return false;
 		}
 		Step s = _undo.Pop();
-		Replace(s.Id, s.Before?.Clone());
+		Replace(s.Id, s.Before?.Clone(), s.Index);
 		_redo.Push(s);
 		return true;
 	}
