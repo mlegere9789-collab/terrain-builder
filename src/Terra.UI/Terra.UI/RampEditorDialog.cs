@@ -126,10 +126,10 @@ public sealed class RampEditorDialog : Dialog<string?>
 			new RampStopDef(zmax, "#D7191C")
 		});
 		((Window)this).Title = Loc.T("ramp.title");
-		((Panel)this).Padding = Padding.op_Implicit(10);
+		((Panel)this).Padding = (Padding)(10);
 		((Window)this).Resizable = true;
 		RectangleF workingArea = Screen.PrimaryScreen.WorkingArea;
-		WindowPlacement.Rect rect = WindowPlacement.Compute(null, ((RectangleF)(ref workingArea)).X, ((RectangleF)(ref workingArea)).Y, ((RectangleF)(ref workingArea)).Width, ((RectangleF)(ref workingArea)).Height, 480, 400, 640, 620);
+		WindowPlacement.Rect rect = WindowPlacement.Compute(null, workingArea.X, workingArea.Y, workingArea.Width, workingArea.Height, 480, 400, 640, 620);
 		((Window)this).AutoSize = false;
 		((Panel)this).MinimumSize = new Size(rect.MinWidth, rect.MinHeight);
 		((Control)this).Size = new Size(rect.Width, rect.Height);

@@ -142,19 +142,19 @@ public sealed class SettingsPanel : Panel
 		if (flag)
 		{
 			TableLayout val4 = new TableLayout();
-			val4.Padding = Padding.op_Implicit(2);
+			val4.Padding = (Padding)(2);
 			val4.Spacing = new Size(4, 4);
 			val4.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
 			{
 				new TableCell((Control)(object)_list, true)
 			}));
-			val4.Rows.Add(TableRow.op_Implicit((Control)(object)_msg));
+			val4.Rows.Add((TableRow)((Control)(object)_msg));
 			((Panel)this).Content = (Control)(object)val4;
 		}
 		else
 		{
 			TableLayout val4 = new TableLayout();
-			val4.Padding = Padding.op_Implicit(6);
+			val4.Padding = (Padding)(6);
 			val4.Spacing = new Size(4, 4);
 			val4.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
 			{

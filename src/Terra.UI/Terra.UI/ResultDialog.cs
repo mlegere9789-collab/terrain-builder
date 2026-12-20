@@ -70,14 +70,13 @@ public sealed class ResultDialog : Dialog<string>
 		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03a7: Expected O, but got Unknown
 		string wizardPlacement2 = wizardPlacement;
-		base._002Ector();
 		ResultDialog resultDialog = this;
 		_o = outcome;
 		_job = job;
 		bool french = Loc.French;
 		((Window)this).Title = Loc.T("result.title");
 		((Window)this).Resizable = false;
-		((Panel)this).Padding = Padding.op_Implicit(12);
+		((Panel)this).Padding = (Padding)(12);
 		((Window)this).AutoSize = true;
 		((Panel)this).MinimumSize = new Size(380, 0);
 		ResultLevel resultLevel = ResultCard.Level(outcome);
@@ -115,7 +114,7 @@ public sealed class ResultDialog : Dialog<string>
 		};
 		foreach (NextStep item in NextSteps.All)
 		{
-			val4.Items.Add(StackLayoutItem.op_Implicit((Control)(object)Make(item.Id, item.Label(french))));
+			val4.Items.Add((StackLayoutItem)((Control)(object)Make(item.Id, item.Label(french))));
 		}
 		Button val5 = new Button
 		{
@@ -126,7 +125,7 @@ public sealed class ResultDialog : Dialog<string>
 		{
 			resultDialog.SavePreset();
 		};
-		val4.Items.Add(StackLayoutItem.op_Implicit((Control)(object)val5));
+		val4.Items.Add((StackLayoutItem)((Control)(object)val5));
 		TextArea content = new TextArea
 		{
 			ReadOnly = true,
@@ -193,7 +192,7 @@ public sealed class ResultDialog : Dialog<string>
 			try
 			{
 				RectangleF workingArea = (((Window)resultDialog).Screen ?? Screen.PrimaryScreen).WorkingArea;
-				WindowPlacement.Rect rect = CardPlacement.Position(wizardPlacement2, (int)Math.Round((double)((Control)resultDialog).Width + 0.0), (int)Math.Round((double)((Control)resultDialog).Height + 0.0), mainWindow, ((RectangleF)(ref workingArea)).X, ((RectangleF)(ref workingArea)).Y, ((RectangleF)(ref workingArea)).Width, ((RectangleF)(ref workingArea)).Height);
+				WindowPlacement.Rect rect = CardPlacement.Position(wizardPlacement2, (int)Math.Round((double)((Control)resultDialog).Width + 0.0), (int)Math.Round((double)((Control)resultDialog).Height + 0.0), mainWindow, workingArea.X, workingArea.Y, workingArea.Width, workingArea.Height);
 				((Window)resultDialog).Location = new Point(rect.X, rect.Y);
 			}
 			catch (Exception ex) when (((ex is InvalidOperationException || ex is NotSupportedException || ex is NullReferenceException) ? 1 : 0) != 0)

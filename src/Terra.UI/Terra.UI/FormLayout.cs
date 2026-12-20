@@ -225,7 +225,7 @@ internal static class FormLayout
 		};
 		foreach (Control val2 in items)
 		{
-			val.Items.Add(StackLayoutItem.op_Implicit(val2));
+			val.Items.Add((StackLayoutItem)(val2));
 		}
 		return (Control)(object)val;
 	}

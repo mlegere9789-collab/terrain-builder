@@ -887,7 +887,6 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		//IL_09e4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_09ee: Expected O, but got Unknown
 		string placement2 = placement;
-		base._002Ector();
 		TerrainWizard terrainWizard = this;
 		_r = new WizardResult
 		{
@@ -895,7 +894,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		};
 		((Window)this).Title = Loc.T("title");
 		((Window)this).Resizable = true;
-		((Panel)this).Padding = Padding.op_Implicit(8);
+		((Panel)this).Padding = (Padding)(8);
 		ApplyPlacement(placement2);
 		Accessibility.Dark = IsDark();
 		MakeRows();
@@ -984,7 +983,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 		RectangleF workingArea = Screen.PrimaryScreen.WorkingArea;
-		WindowPlacement.Rect rect = WindowPlacement.Compute(saved, ((RectangleF)(ref workingArea)).X, ((RectangleF)(ref workingArea)).Y, ((RectangleF)(ref workingArea)).Width, ((RectangleF)(ref workingArea)).Height);
+		WindowPlacement.Rect rect = WindowPlacement.Compute(saved, workingArea.X, workingArea.Y, workingArea.Width, workingArea.Height);
 		((Window)this).AutoSize = false;
 		((Panel)this).MinimumSize = new Size(rect.MinWidth, rect.MinHeight);
 		((Control)this).Size = new Size(rect.Width, rect.Height);
@@ -1012,18 +1011,18 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			RectangleF workingArea = (((Window)this).Screen ?? Screen.PrimaryScreen).WorkingArea;
 			Rectangle bounds = ((Window)this).Bounds;
-			int num = R(((Rectangle)(ref bounds)).X);
-			int num2 = R(((Rectangle)(ref bounds)).Y);
-			int num3 = R(((Rectangle)(ref bounds)).Width);
-			int num4 = R(((Rectangle)(ref bounds)).Height);
+			int num = R(bounds.X);
+			int num2 = R(bounds.Y);
+			int num3 = R(bounds.Width);
+			int num4 = R(bounds.Height);
 			double num5 = num2 + num4;
 			if (_footer != null && _footer.Loaded)
 			{
 				PointF val = _footer.PointToScreen(new PointF(0f, (float)_footer.Height));
-				num5 = Math.Max(num5, ((PointF)(ref val)).Y + 8f);
+				num5 = Math.Max(num5, val.Y + 8f);
 			}
 			int h = Math.Max(num4, R((float)(num5 - (double)num2)));
-			WindowPlacement.Rect rect = WindowPlacement.Fit(num, num2, num3, h, ((RectangleF)(ref workingArea)).X, ((RectangleF)(ref workingArea)).Y, ((RectangleF)(ref workingArea)).Width, ((RectangleF)(ref workingArea)).Height);
+			WindowPlacement.Rect rect = WindowPlacement.Fit(num, num2, num3, h, workingArea.X, workingArea.Y, workingArea.Width, workingArea.Height);
 			if (rect.X != num || rect.Y != num2 || rect.Width != num3 || rect.Height != num4)
 			{
 				((Panel)this).MinimumSize = new Size(rect.MinWidth, rect.MinHeight);
@@ -1266,7 +1265,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		Button[] chips = _chips;
 		foreach (Button val3 in chips)
 		{
-			val2.Items.Add(StackLayoutItem.op_Implicit((Control)(object)val3));
+			val2.Items.Add((StackLayoutItem)((Control)(object)val3));
 		}
 		StackLayout val4 = new StackLayout
 		{
@@ -1275,7 +1274,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			VerticalContentAlignment = (VerticalAlignment)1
 		};
 		val4.Items.Add(new StackLayoutItem((Control)(object)_search, true));
-		val4.Items.Add(StackLayoutItem.op_Implicit((Control)(object)_searchLink));
+		val4.Items.Add((StackLayoutItem)((Control)(object)_searchLink));
 		TableLayout val5 = new TableLayout();
 		val5.Spacing = new Size(8, 4);
 		val5.Rows.Add(new TableRow((TableCell[])(object)new TableCell[4]
@@ -1620,7 +1619,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				return;
 			}
 			Keys key = e.Key;
-			int num = (key - 39) switch
+			int num = ((int)key - 39) switch
 			{
 				0 => 0, 
 				1 => 1, 
@@ -1732,7 +1731,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		Color windowBackground = SystemColors.WindowBackground;
-		return 0.2126 * (double)((Color)(ref windowBackground)).R + 0.7152 * (double)((Color)(ref windowBackground)).G + 0.0722 * (double)((Color)(ref windowBackground)).B < 0.45;
+		return 0.2126 * (double)windowBackground.R + 0.7152 * (double)windowBackground.G + 0.0722 * (double)windowBackground.B < 0.45;
 	}
 
 	private void Changed()
@@ -2036,9 +2035,9 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			if (((sc != null) ? ((Panel)sc).Content : null) != null && c.Loaded)
 			{
 				PointF val = c.PointToScreen(PointF.Empty);
-				float y = ((PointF)(ref val)).Y;
+				float y = val.Y;
 				val = ((Panel)sc).Content.PointToScreen(PointF.Empty);
-				double num = y - ((PointF)(ref val)).Y;
+				double num = y - val.Y;
 				sc.ScrollPosition = new Point(0, Math.Max(0, (int)num - 48));
 			}
 			c.Focus();
@@ -2085,7 +2084,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			{
 				Title = Loc.T("all.settings.list"),
 				Resizable = true,
-				Padding = Padding.op_Implicit(8),
+				Padding = (Padding)(8),
 				Content = (Control)(object)settingsPanel,
 				MinimumSize = new Size(640, 420)
 			};
@@ -2113,7 +2112,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			}));
 			((Panel)obj).Content = (Control)(object)val2;
 			RectangleF workingArea = (((Window)this).Screen ?? Screen.PrimaryScreen).WorkingArea;
-			((Control)dlg).Size = new Size((int)Math.Min(900f, ((RectangleF)(ref workingArea)).Width - 80f), (int)Math.Min(640f, ((RectangleF)(ref workingArea)).Height - 120f));
+			((Control)dlg).Size = new Size((int)Math.Min(900f, workingArea.Width - 80f), (int)Math.Min(640f, workingArea.Height - 120f));
 			dlg.ShowModal((Control)(object)this);
 			if (!settingsPanel.Apply(out var changed))
 			{
@@ -2300,7 +2299,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		try
 		{
 			Rectangle restoreBounds = ((Window)this).RestoreBounds;
-			PlacementChanged?.Invoke(WindowPlacement.Format(((Rectangle)(ref restoreBounds)).X, ((Rectangle)(ref restoreBounds)).Y, ((Rectangle)(ref restoreBounds)).Width, ((Rectangle)(ref restoreBounds)).Height));
+			PlacementChanged?.Invoke(WindowPlacement.Format(restoreBounds.X, restoreBounds.Y, restoreBounds.Width, restoreBounds.Height));
 		}
 		catch (Exception ex) when (((ex is InvalidOperationException || ex is NotSupportedException) ? 1 : 0) != 0)
 		{
@@ -2318,7 +2317,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 		_debounce.Stop();
 		((Widget)_debounce).Dispose();
-		((Window)this).OnClosed(e);
+		base.OnClosed(e);
 	}
 
 	public void SetProgress(string stage, double fraction)
@@ -2651,7 +2650,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		};
 		Dialog<bool> obj = new Dialog<bool>();
 		((Window)obj).Title = Loc.T("area.save.button");
-		((Panel)obj).Padding = Padding.op_Implicit(10);
+		((Panel)obj).Padding = (Padding)(10);
 		((Window)obj).Resizable = false;
 		Dialog<bool> dlg = obj;
 		Button val2 = new Button

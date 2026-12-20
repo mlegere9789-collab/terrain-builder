@@ -231,7 +231,7 @@ public sealed class TileMapView : Drawable
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Expected O, but got Unknown
-		(int, float, int) key = (((Color)(ref c)).ToArgb(), width, (!(dash == (DashStyle)null)) ? ((dash == DashStyles.Dot) ? 1 : ((dash == DashStyles.Dash) ? 2 : 3)) : 0);
+		(int, float, int) key = (c.ToArgb(), width, (!(dash == (DashStyle)null)) ? ((dash == DashStyles.Dot) ? 1 : ((dash == DashStyles.Dash) ? 2 : 3)) : 0);
 		if (!_pens.TryGetValue(key, out Pen value))
 		{
 			value = new Pen(c, width);
@@ -254,7 +254,7 @@ public sealed class TileMapView : Drawable
 			}
 			_pens.Clear();
 		}
-		((Control)this).Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	protected override void OnPaint(PaintEventArgs e)
@@ -284,7 +284,7 @@ public sealed class TileMapView : Drawable
 		//IL_092e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0933: Unknown result type (might be due to invalid IL or missing references)
 		//IL_093b: Unknown result type (might be due to invalid IL or missing references)
-		((Drawable)this).OnPaint(e);
+		base.OnPaint(e);
 		EnsureView();
 		_missingPen = PenOf(C(Accessibility.Palette.MissingHatch), 1f);
 		_nodataPen = PenOf(C(Accessibility.Palette.NodataOutline), 1f);
@@ -332,7 +332,7 @@ public sealed class TileMapView : Drawable
 			float num13 = Sx(grid.X(grid.Cols - 1)) - num11;
 			float num14 = Sy(grid.Y(grid.Rows - 1)) - num12;
 			double num15 = ((num10 > num9) ? ((item.Stats.Mean - num9) / (num10 - num9)) : 0.0);
-			graphics.FillRectangle(Color.FromArgb((int)((double)((Color)(ref val2)).Rb + (double)(((Color)(ref val3)).Rb - ((Color)(ref val2)).Rb) * num15), (int)((double)((Color)(ref val2)).Gb + (double)(((Color)(ref val3)).Gb - ((Color)(ref val2)).Gb) * num15), (int)((double)((Color)(ref val2)).Bb + (double)(((Color)(ref val3)).Bb - ((Color)(ref val2)).Bb) * num15), 255), num11, num12, num13, num14);
+			graphics.FillRectangle(Color.FromArgb((int)((double)val2.Rb + (double)(val3.Rb - val2.Rb) * num15), (int)((double)val2.Gb + (double)(val3.Gb - val2.Gb) * num15), (int)((double)val2.Bb + (double)(val3.Bb - val2.Bb) * num15), 255), num11, num12, num13, num14);
 			bool flag = SelectedTiles.Contains(item);
 			graphics.DrawRectangle(PenOf(C(Accessibility.Palette.TileOutline), (!flag) ? 1 : 3), num11, num12, num13, num14);
 			(int, int, int, int)? nodataBox = item.Stats.NodataBox;
@@ -401,7 +401,7 @@ public sealed class TileMapView : Drawable
 			foreach (PointF item2 in list3.Take(list3.Count - 1))
 			{
 				PointF current3 = item2;
-				graphics.FillRectangle(C(Accessibility.Palette.AoiOutline), ((PointF)(ref current3)).X - 3f, ((PointF)(ref current3)).Y - 3f, 6f, 6f);
+				graphics.FillRectangle(C(Accessibility.Palette.AoiOutline), current3.X - 3f, current3.Y - 3f, 6f, 6f);
 			}
 		}
 		else if (_mode == Mode.Draw)
@@ -443,7 +443,7 @@ public sealed class TileMapView : Drawable
 			if (text3.Length > 0)
 			{
 				val = g2.MeasureString(big, text5);
-				if (((SizeF)(ref val)).Width > num)
+				if (val.Width > num)
 				{
 					list.Add(text3);
 					text3 = text4;
@@ -457,13 +457,13 @@ public sealed class TileMapView : Drawable
 			list.Add(text3);
 		}
 		val = g2.MeasureString(big, "Ag");
-		float num2 = ((SizeF)(ref val)).Height + 2f;
+		float num2 = val.Height + 2f;
 		float num3 = list.Max(delegate(string l)
 		{
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 			SizeF val3 = g2.MeasureString(big, l);
-			return ((SizeF)(ref val3)).Width;
+			return val3.Width;
 		}) + 24f;
 		float num4 = (float)list.Count * num2 + 16f;
 		float num5 = ((float)((Control)this).Width - num3) / 2f;
@@ -476,7 +476,7 @@ public sealed class TileMapView : Drawable
 			Font obj2 = big;
 			Color val2 = C(Accessibility.Palette.MapText);
 			val = g2.MeasureString(big, list[j]);
-			obj.DrawText(obj2, val2, num5 + (num3 - ((SizeF)(ref val)).Width) / 2f, num6 + 8f + (float)j * num2, list[j]);
+			obj.DrawText(obj2, val2, num5 + (num3 - val.Width) / 2f, num6 + 8f + (float)j * num2, list[j]);
 		}
 	}
 
@@ -581,7 +581,7 @@ public sealed class TileMapView : Drawable
 		int num = 0;
 		foreach (var (x, y) in HandlePoints(a))
 		{
-			if (Math.Abs(Sx(x) - ((PointF)(ref p)).X) <= 6f && Math.Abs(Sy(y) - ((PointF)(ref p)).Y) <= 6f)
+			if (Math.Abs(Sx(x) - p.X) <= 6f && Math.Abs(Sy(y) - p.Y) <= 6f)
 			{
 				return num;
 			}
@@ -697,7 +697,7 @@ public sealed class TileMapView : Drawable
 
 	private bool Inside(Aoi a, PointF p)
 	{
-		return a.Contains(Wx(((PointF)(ref p)).X), Wy(((PointF)(ref p)).Y));
+		return a.Contains(Wx(p.X), Wy(p.Y));
 	}
 
 	private void ClosePolygon()
@@ -759,7 +759,7 @@ public sealed class TileMapView : Drawable
 		//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-		((Control)this).OnMouseDown(e);
+		base.OnMouseDown(e);
 		((Control)this).Focus();
 		EnsureView();
 		PointF val = (_down = (_last = e.Location));
@@ -779,9 +779,9 @@ public sealed class TileMapView : Drawable
 				return;
 			}
 			val = e.Location;
-			double num = Wx(((PointF)(ref val)).X);
+			double num = Wx(val.X);
 			val = e.Location;
-			double num2 = Wy(((PointF)(ref val)).Y);
+			double num2 = Wy(val.Y);
 			if (LineMode)
 			{
 				double num3 = SnapX(num);
@@ -872,24 +872,24 @@ public sealed class TileMapView : Drawable
 		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		((Control)this).OnMouseMove(e);
+		base.OnMouseMove(e);
 		EnsureView();
 		PointF location = e.Location;
-		double item = SnapX(Wx(((PointF)(ref location)).X));
+		double item = SnapX(Wx(location.X));
 		location = e.Location;
-		_cursor = (x: item, y: SnapY(Wy(((PointF)(ref location)).Y)));
+		_cursor = (x: item, y: SnapY(Wy(location.Y)));
 		location = e.Location;
 		int hover;
-		if (((PointF)(ref location)).X >= 0f)
+		if (location.X >= 0f)
 		{
 			location = e.Location;
-			if (((PointF)(ref location)).Y >= 0f)
+			if (location.Y >= 0f)
 			{
 				location = e.Location;
-				if (((PointF)(ref location)).X <= (float)((Control)this).Width)
+				if (location.X <= (float)((Control)this).Width)
 				{
 					location = e.Location;
-					hover = ((((PointF)(ref location)).Y <= (float)((Control)this).Height) ? 1 : 0);
+					hover = ((location.Y <= (float)((Control)this).Height) ? 1 : 0);
 					goto IL_00ab;
 				}
 			}
@@ -910,19 +910,19 @@ public sealed class TileMapView : Drawable
 			return;
 		}
 		location = e.Location;
-		double num = Wx(((PointF)(ref location)).X);
+		double num = Wx(location.X);
 		location = e.Location;
-		double num2 = Wy(((PointF)(ref location)).Y);
+		double num2 = Wy(location.Y);
 		switch (_mode)
 		{
 		case Mode.Pan:
 		{
 			double vcx = _vcx;
 			location = e.Location;
-			_vcx = vcx - (double)(((PointF)(ref location)).X - ((PointF)(ref _last)).X) / _vscale;
+			_vcx = vcx - (double)(location.X - _last.X) / _vscale;
 			double vcy = _vcy;
 			location = e.Location;
-			_vcy = vcy + (double)(((PointF)(ref location)).Y - ((PointF)(ref _last)).Y) / _vscale;
+			_vcy = vcy + (double)(location.Y - _last.Y) / _vscale;
 			_last = e.Location;
 			((Control)this).Invalidate();
 			break;
@@ -930,8 +930,8 @@ public sealed class TileMapView : Drawable
 		case Mode.Move:
 			if (_start != null)
 			{
-				double dx = Math.Round((num - Wx(((PointF)(ref _down)).X)) / Step) * Step;
-				double dy = Math.Round((num2 - Wy(((PointF)(ref _down)).Y)) / Step) * Step;
+				double dx = Math.Round((num - Wx(_down.X)) / Step) * Step;
+				double dy = Math.Round((num2 - Wy(_down.Y)) / Step) * Step;
 				Aoi = Moved(_start, dx, dy);
 				((Control)this).Invalidate();
 			}
@@ -945,7 +945,7 @@ public sealed class TileMapView : Drawable
 			break;
 		case Mode.Draw:
 		{
-			Aoi aoi = Drawn(SnapX(Wx(((PointF)(ref _down)).X)), SnapY(Wy(((PointF)(ref _down)).Y)), SnapX(num), SnapY(num2));
+			Aoi aoi = Drawn(SnapX(Wx(_down.X)), SnapY(Wy(_down.Y)), SnapX(num), SnapY(num2));
 			if (aoi != null)
 			{
 				if (ZoneMode)
@@ -966,7 +966,7 @@ public sealed class TileMapView : Drawable
 	protected override void OnMouseUp(MouseEventArgs e)
 	{
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		((Control)this).OnMouseUp(e);
+		base.OnMouseUp(e);
 		EndDrag(e.Location, commit: true);
 	}
 
@@ -974,7 +974,7 @@ public sealed class TileMapView : Drawable
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		((Control)this).OnMouseLeave(e);
+		base.OnMouseLeave(e);
 		_hover = false;
 		((Control)this).Invalidate();
 		if (_mode != 0 && (int)e.Buttons == 0)
@@ -991,7 +991,7 @@ public sealed class TileMapView : Drawable
 		{
 			return;
 		}
-		bool flag = Math.Abs(((PointF)(ref at)).X - ((PointF)(ref _down)).X) > 3f || Math.Abs(((PointF)(ref at)).Y - ((PointF)(ref _down)).Y) > 3f;
+		bool flag = Math.Abs(at.X - _down.X) > 3f || Math.Abs(at.Y - _down.Y) > 3f;
 		switch (mode)
 		{
 		case Mode.Pan:
@@ -1016,7 +1016,7 @@ public sealed class TileMapView : Drawable
 			{
 				Aoi = _start;
 			}
-			SelectTileAt(Wx(((PointF)(ref _down)).X), Wy(((PointF)(ref _down)).Y), toggle: false);
+			SelectTileAt(Wx(_down.X), Wy(_down.Y), toggle: false);
 			((Control)this).Invalidate();
 		}
 		else
@@ -1060,7 +1060,7 @@ public sealed class TileMapView : Drawable
 
 	protected override void OnMouseDoubleClick(MouseEventArgs e)
 	{
-		((Control)this).OnMouseDoubleClick(e);
+		base.OnMouseDoubleClick(e);
 		if (_poly.Count <= 0)
 		{
 			return;
@@ -1091,26 +1091,26 @@ public sealed class TileMapView : Drawable
 		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		((Control)this).OnMouseWheel(e);
+		base.OnMouseWheel(e);
 		EnsureView();
 		SizeF delta = e.Delta;
-		double num = ((((SizeF)(ref delta)).Height > 0f) ? 1.25 : 0.8);
+		double num = ((delta.Height > 0f) ? 1.25 : 0.8);
 		PointF location = e.Location;
-		double num2 = Wx(((PointF)(ref location)).X);
+		double num2 = Wx(location.X);
 		location = e.Location;
-		double num3 = Wy(((PointF)(ref location)).Y);
+		double num3 = Wy(location.Y);
 		_vscale = Compat.Clamp(_vscale * num, 0.0001, 1000.0);
 		location = e.Location;
-		_vcx = num2 - ((double)((PointF)(ref location)).X - (double)((Control)this).Width / 2.0) / _vscale;
+		_vcx = num2 - ((double)location.X - (double)((Control)this).Width / 2.0) / _vscale;
 		location = e.Location;
-		_vcy = num3 + ((double)((PointF)(ref location)).Y - (double)((Control)this).Height / 2.0) / _vscale;
+		_vcy = num3 + ((double)location.Y - (double)((Control)this).Height / 2.0) / _vscale;
 		e.Handled = true;
 		((Control)this).Invalidate();
 	}
 
 	protected override void OnSizeChanged(EventArgs e)
 	{
-		((Control)this).OnSizeChanged(e);
+		base.OnSizeChanged(e);
 		if (!_viewSet)
 		{
 			((Control)this).Invalidate();
@@ -1121,7 +1121,7 @@ public sealed class TileMapView : Drawable
 	{
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Invalid comparison between Unknown and I4
-		((Control)this).OnKeyUp(e);
+		base.OnKeyUp(e);
 		if ((int)e.Key == 66)
 		{
 			_space = false;
@@ -1154,7 +1154,7 @@ public sealed class TileMapView : Drawable
 		//IL_017a: Invalid comparison between Unknown and I4
 		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0184: Invalid comparison between Unknown and I4
-		((Control)this).OnKeyDown(e);
+		base.OnKeyDown(e);
 		if ((int)e.Key == 66)
 		{
 			_space = true;

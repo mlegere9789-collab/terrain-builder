@@ -24,7 +24,7 @@ public sealed class BlockDialog : Dialog<string>
 		//IL_00a4: Expected O, but got Unknown
 		((Window)this).Title = Loc.T("block.title");
 		((Window)this).Resizable = false;
-		((Panel)this).Padding = Padding.op_Implicit(12);
+		((Panel)this).Padding = (Padding)(12);
 		((Window)this).AutoSize = true;
 		((Panel)this).MinimumSize = new Size(420, 0);
 		Label val = new Label
@@ -52,7 +52,7 @@ public sealed class BlockDialog : Dialog<string>
 			{
 				base.Close(id);
 			};
-			val2.Items.Add(StackLayoutItem.op_Implicit((Control)(object)val3));
+			val2.Items.Add((StackLayoutItem)((Control)(object)val3));
 		}
 		((Panel)this).Content = (Control)(object)FormLayout.Column((Control)val, (Control)val2);
 		((Dialog)this).AbortButton = null;

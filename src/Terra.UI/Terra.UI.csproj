@@ -11,6 +11,8 @@
 
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" />
+    <PackageReference Include="Eto.Forms" Version="2.7.5" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Audit/Terra.Audit.csproj" />
