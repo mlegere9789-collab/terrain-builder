@@ -205,4 +205,4 @@ fence | déplacez-le de 2 m vers l'est | ACT geom.move dx=2
 none | abandonne la demande | ACT meta.cancel
 none | j'adore le soleil | NOP
 none | montre-moi les précipitations du site | NA env.weather
-none | ajoute quelque chose | ASK
+none | mets quelque chose | ASK

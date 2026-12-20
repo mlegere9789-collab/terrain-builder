@@ -1,6 +1,6 @@
 # Audit AUD-1 fix round, part "fixd": findings F-01 to F-07, F-10, F-12 to F-17
 
-Branch `fixd` (from master dc22388). Findings F-08, F-09 and F-11 belong to the `fixa` branch. Every finding below is FIXED; none is disputed. "Before" is the master tree run by the same program (`git worktree` at dc22388), "after" the fixed tree. The regression tests are in `tests/Terra.Tests.Unit` (names in `docs/traceability_expansion.json`, rows FGEO-01..06, FM1-43..44, FM4-17..24).
+Branch `fixd` (from master dc22388); main commit 850455a (all fixes), followed by a16829e (options unchanged, UTM and ballpark corrections), 5f268d3 (differential allow-list) and 52bd7da (second held-out round); the branch head is the report commit. Findings F-08, F-09 and F-11 belong to the `fixa` branch. Every finding below is FIXED; none is disputed. "Before" is the master tree run by the same program (`git worktree` at dc22388), "after" the fixed tree. The regression tests are in `tests/Terra.Tests.Unit` (names in `docs/traceability_expansion.json`, rows FGEO-01..06, FM1-43..44, FM4-17..24).
 
 | Id | Status | Regression tests | Before (master) | After |
 |---|---|---|---|---|
