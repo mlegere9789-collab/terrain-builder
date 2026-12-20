@@ -97,7 +97,8 @@ public sealed class TerrainTutorial : TerraCommand
 		string text = Resolve(entry, out how);
 		if (text == null || !File.Exists(text))
 		{
-			RhinoApp.WriteLine(Loc.T("tutorial.missing") + Path.Combine(Path.GetDirectoryName(typeof(TerraPlugin).Assembly.Location) ?? ".", "tutorial", entry.FileName));
+			string wanted = Path.Combine(Path.GetDirectoryName(typeof(TerraPlugin).Assembly.Location) ?? ".", TutorialData.FolderName, entry.FileName);
+			RhinoApp.WriteLine(Loc.T("tutorial.missing") + wanted);
 			return Result.Failure;
 		}
 		if (how == "embedded")

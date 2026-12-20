@@ -21,7 +21,7 @@ Vous découvrez Terrain Builder ? Le guide facile est le fichier `START_HERE.fr.
 3. **Personnaliser...** mène aux trois étapes : **1 Données et zone** (Alt+1), **2 Modèle** (Alt+2), **3 Construire** (Alt+3). Voir *L'assistant* ci-dessous. Rien n'est à saisir : les extras facultatifs sont des listes et des boutons.
 4. Un BLOCAGE du contrôle doit être corrigé ; les remarques (avertissements) sont acceptées par une seule question à la construction, ou une par une dans la liste du contrôle.
 
-Pour voir l'ensemble fonctionner sur des données réelles, lancez `TerrainTutorial` : il construit pas à pas le solide de 100 m x 100 m autour de la villa E-1027 d'Eileen Gray à partir des données livrées avec le module. Si le dossier `tutorial` livré est introuvable (par exemple quand seul le `.rhp` a été copié), les mêmes données sont prises dans la copie contenue dans le module.
+Pour voir l'ensemble fonctionner, lancez `TerrainTutorial` : il demande quel exemple construire (Entrée prend le premier) et construit pas à pas un solide d'environ 100 m à partir des données livrées avec le module. Deux exemples sont **synthétiques** (un terrain et trois bâtiments inventés, aucun lieu réel, dans un fuseau UTM de l'hémisphère sud et sur une grille conique d'Albers, tous deux en mètres) et marchent où que vous soyez ; le troisième est fait de données réelles, une villa en bord de mer (E-1027). Si le dossier `tutorial` livré est introuvable (par exemple quand seul le `.rhp` a été copié), les mêmes données sont prises dans la copie contenue dans le module.
 
 ## L'assistant {#wizard-screens}
 
@@ -266,7 +266,7 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainExport` | Exporter avec revérification |
 | `TerrainSet` | Changer un réglage par son nom |
 | `TerrainSettings` | Préréglages, valeurs par défaut, journal, taille du texte |
-| `TerrainTutorial` | Construction guidée de l'exemple E-1027 |
+| `TerrainTutorial` | Construction guidée d'un exemple (deux synthétiques, ou la villa réelle) |
 | `TerrainHelp` | Ce manuel |
 | `TerrainReleaseNotes` | Ce qui a changé dans cette version |
 | `TerrainBreakLines` | Garder des courbes choisies comme arêtes du TIN |

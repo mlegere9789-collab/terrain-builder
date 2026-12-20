@@ -21,7 +21,7 @@ New to Terrain Builder? The easy guide is the file `START_HERE.md` (French: `STA
 3. **Customize...** goes to the three steps: **1 Data and area** (Alt+1), **2 Model** (Alt+2), **3 Build** (Alt+3). See *The wizard* below. Nothing has to be typed anywhere: the optional extras are drop-downs and buttons.
 4. A BLOCK in the check must be fixed; notes (warnings) are accepted with one question when you build, or one by one in the check list.
 
-To see the whole thing work on real data, run `TerrainTutorial`: it builds the 100 m x 100 m solid around Eileen Gray's villa E-1027 from the data shipped with the plug-in, step by step. If the shipped `tutorial` folder cannot be found (for example when only the `.rhp` was copied), the same data is taken from the copy inside the plug-in.
+To see the whole thing work, run `TerrainTutorial`: it asks which example to build (Enter takes the first) and builds a solid of about 100 m from the data shipped with the plug-in, step by step. Two examples are **synthetic** (an invented terrain with three invented buildings, no real place, in a southern-hemisphere UTM zone and on an Albers conic grid, both in metres) and work wherever you are; the third is real data, a villa on a coast (E-1027). If the shipped `tutorial` folder cannot be found (for example when only the `.rhp` was copied), the same data is taken from the copy inside the plug-in.
 
 ## The wizard {#wizard-screens}
 
@@ -266,7 +266,7 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainExport` | Export with re-verification |
 | `TerrainSet` | Change any setting by name |
 | `TerrainSettings` | Presets, defaults, log, text size |
-| `TerrainTutorial` | Guided build of the E-1027 example |
+| `TerrainTutorial` | Guided build of an example (two synthetic ones, or the real villa) |
 | `TerrainHelp` | This manual |
 | `TerrainReleaseNotes` | What changed in this version |
 | `TerrainBreakLines` | Keep chosen curves as TIN edges |

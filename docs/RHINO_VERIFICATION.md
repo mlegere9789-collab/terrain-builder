@@ -376,6 +376,18 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 
 **Send back:** the printed text of each.
 
+### CO-54. Undo of a first build takes the stored snapshot out of the document
+
+**Do and expect:** In a new Rhino file, switch the setting `Extras.Snapshot.Enabled` on (`TerrainSettings`, search "snapshot") and build any small terrain once with `TerrainBuild` (a first build: no earlier build of the same job is in the file). Run `_DocumentProperties`, page "Document User Text", and note the entries that start with `Terra.Snapshot.` (and `Terra.Texture.` if you built with a photo texture). Then press Undo once. Expected: the terrain is gone **and** the `Terra.Snapshot.` / `Terra.Texture.` entries are gone from the document text (they can be megabytes); Redo brings both back. Do the same with a second build of the same area (a rebuild): one Undo returns to the first build's snapshot entries, a second Undo to none.
+
+**Send back:** the list of `Terra.` entries before the first Undo and after it.
+
+### CO-55. The coordinate-system box of the settings is a list you can search and type in
+
+**Do and expect:** Run `Terrain` (the wizard) or `TerrainSettings` and find *Coordinate system you name for the model* (`Place.Crs`; type "coordinate system" in the search box). Expected: a drop-down with a text area, not a plain text box. Type `utm zone 19s`: after a moment the list shows systems whose name has those words, `EPSG:32719  WGS 84 / UTM zone 19S` among them; pick one and the text shows the name under the box. Type `EPSG:32737` and press Tab: accepted, the name appears. Type `EPSG:99999` and apply: a red sentence says it is not a coordinate system Terra knows, and the value is not kept. Type `EPSG:6244`: the sentence says it is valid but its projection method "Colombia Urban" is not implemented yet. Empty text is accepted (the files' own system is used). In a French Rhino every sentence is French. The box and its list stay fully visible at 1366 x 768 and 150 %.
+
+**Send back:** a screenshot of the open list and of the two red sentences.
+
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 
 About 40 minutes.

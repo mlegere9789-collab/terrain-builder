@@ -21,6 +21,7 @@ internal static class PlaceAllowLists
 		["src/Terra.Core/Terra.Core/EnvOptions.cs"] = new[] { "Kyoto", "Nairobi", "Valparaiso" },
 		["src/Terra.Core/Terra.Core/FirstRun.cs"] = new[] { "Kyoto", "Netherlands", "Utrecht" },
 		["src/Terra.Core/Terra.Core/SunOptions.cs"] = new[] { "Zurich" },
+		["src/Terra.Core/Terra.Core/TutorialCatalog.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },   // the labelled REAL example of the tutorial (a villa), listed after the two synthetic ones and never the default
 		["src/Terra.Env/Terra.Env/EnvProviders.cs"] = new[] { "Kyoto" },
 		["src/Terra.Intent/Examples.cs"] = new[] { "Austin", "Bern", "Kyoto", "Nairobi", "Utrecht", "Valparaiso" },
 		["src/Terra.Intent/OpsSunPlace.cs"] = new[] { "Austin", "Bern", "Kyoto", "Nairobi", "Valparaiso" },
@@ -75,7 +76,6 @@ internal static class PlaceAllowLists
 		["src/Terra.Geodesy/Terra.Geodesy/GeocentricGridShift.cs"] = new[] { "France" },
 		["src/Terra.Geodesy/Terra.Geodesy/GeodeticDatum.cs"] = new[] { "IGN", "Paris", "RGF93" },
 		["src/Terra.Geodesy/Terra.Geodesy/HeightGrid.cs"] = new[] { "IGN" },
-		["src/Terra.Geodesy/Terra.Geodesy/HeightModels.cs"] = new[] { "IGN" },
 		["src/Terra.Geodesy/Terra.Geodesy/LambertAzimuthalEqualArea.cs"] = new[] { "Lambert" },
 		["src/Terra.Geodesy/Terra.Geodesy/LocationParser.cs"] = new[] { "EPSG:2154", "France", "Lambert" },
 		["src/Terra.Geodesy/Terra.Geodesy/ModelCrs.cs"] = new[] { "EPSG:2154", "France", "Lambert", "RGF93" },

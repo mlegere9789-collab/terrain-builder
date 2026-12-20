@@ -68,7 +68,7 @@ public sealed class TutorialEntry
 public static class TutorialCatalog
 {
 	/// <summary>
-	/// Two SYNTHETIC examples that work for a person anywhere (a southern-hemisphere UTM zone, an Albers equal-area conic grid, both in metres) and one real one (a villa in France).
+	/// Two SYNTHETIC examples that work for a person anywhere (a southern-hemisphere UTM zone, an Albers equal-area conic grid, both in metres) and one real one (a villa on a coast).
 	/// The first one is the default (Enter), so that no country is the default. A foot-based tile was tried: the pipeline refuses horizontal feet on purpose (E207).
 	/// </summary>
 	public static IReadOnlyList<TutorialEntry> All { get; } = new List<TutorialEntry>
