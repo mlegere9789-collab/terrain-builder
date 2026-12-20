@@ -57,6 +57,7 @@ public static class WizardUi
 		["Derived"] = ("Derived products", "Produits dérivés"),
 		["Sun"] = ("Sun and shadow", "Soleil et ombres"),
 		["Env"] = ("Site data and report", "Données du site et rapport"),
+		["Render"] = ("Render and export", "Rendu et export"),
 		["Derived.UnderBuilding"] = ("Ground under buildings", "Sol sous les bâtiments"),
 		["Extras.Context"] = ("Context layer", "Couche de contexte"),
 		["Extras.CutFill"] = ("Cut and fill", "Déblai et remblai"),

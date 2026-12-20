@@ -746,7 +746,8 @@ public class ProvenanceGuardTests
 		string prov = Repo.Read("docs", "PROVENANCE.md");
 		int at = prov.IndexOf("Terra.Flora", StringComparison.Ordinal);
 		Assert.True(at >= 0);
-		string section = prov.Substring(at);
+		int end = prov.IndexOf("\n## ", at + 20, StringComparison.Ordinal);
+		string section = end < 0 ? prov.Substring(at) : prov.Substring(at, end - at);
 		Assert.Contains("no third-party", section);
 		Assert.Contains("authored", section);
 		Assert.Contains("SHA-256", section);

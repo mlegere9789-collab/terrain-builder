@@ -52,7 +52,12 @@ public static class Manual
 		["TerrainSunStudy"] = "sun",
 		["TerrainSunSeries"] = "sun",
 		["TerrainReport"] = "env-report",
-		["TerrainEnvCache"] = "env-cache"
+		["TerrainEnvCache"] = "env-cache",
+		["TerrainRenderImage"] = "render",
+		["TerrainRenderAnimation"] = "render",
+		["TerrainExportScene"] = "render",
+		["TerrainLook"] = "render",
+		["TerrainLodView"] = "render"
 	};
 
 	public static string Markdown(string lang)

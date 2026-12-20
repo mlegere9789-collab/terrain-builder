@@ -2585,6 +2585,818 @@
    }
   },
   {
+   "path": "Render.Quality",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Quality of the picture",
+    "tip": "Draft is quick and a little grainy (seconds to a minute), Good is for most pictures, Best is for the final image and can take an hour for a large picture. The window shows an estimate of the time before you start.",
+    "keywords": [
+     "render",
+     "quality",
+     "draft",
+     "good",
+     "best",
+     "samples",
+     "time"
+    ]
+   },
+   "fr": {
+    "label": "Qualité de l'image",
+    "tip": "Brouillon est rapide et un peu granuleux (de quelques secondes à une minute), Bon convient à la plupart des images, Excellent est pour l'image finale et peut prendre une heure pour une grande image. La fenêtre donne une estimation de la durée avant le départ.",
+    "keywords": [
+     "rendu",
+     "qualité",
+     "brouillon",
+     "bon",
+     "excellent",
+     "échantillons",
+     "durée"
+    ]
+   }
+  },
+  {
+   "path": "Render.ImageWidth",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Picture width (pixels)",
+    "tip": "Width of the picture. 1280 is a good screen size, 1920 is full HD, 3840 is 4K. Doubling the width makes the picture take about four times longer.",
+    "keywords": [
+     "render",
+     "width",
+     "size",
+     "pixels",
+     "resolution",
+     "4k"
+    ]
+   },
+   "fr": {
+    "label": "Largeur de l'image (pixels)",
+    "tip": "Largeur de l'image. 1280 convient à l'écran, 1920 est du Full HD, 3840 du 4K. Doubler la largeur multiplie la durée par quatre environ.",
+    "keywords": [
+     "rendu",
+     "largeur",
+     "taille",
+     "pixels",
+     "résolution",
+     "4k"
+    ]
+   }
+  },
+  {
+   "path": "Render.ImageHeight",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Picture height (pixels)",
+    "tip": "Height of the picture. 0 keeps the shape of the view, so the picture looks like the Rhino view.",
+    "keywords": [
+     "render",
+     "height",
+     "size",
+     "pixels",
+     "aspect"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de l'image (pixels)",
+    "tip": "Hauteur de l'image. 0 garde la forme de la vue, l'image ressemble alors à la vue Rhino.",
+    "keywords": [
+     "rendu",
+     "hauteur",
+     "taille",
+     "pixels",
+     "format"
+    ]
+   }
+  },
+  {
+   "path": "Render.View",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Where the picture is taken from",
+    "tip": "Current uses the camera of the active Rhino view. Aerial looks from above like a drone, Top looks straight down, Street stands at the edge at eye height, Panorama makes a 360 degree picture from the middle.",
+    "keywords": [
+     "render",
+     "view",
+     "camera",
+     "aerial",
+     "street",
+     "panorama",
+     "top"
+    ]
+   },
+   "fr": {
+    "label": "Point de vue de l'image",
+    "tip": "Actuelle utilise la caméra de la vue Rhino active. Aérienne regarde d'en haut comme un drone, Dessus regarde à la verticale, Rue se place au bord à hauteur d'yeux, Panorama fait une image à 360 degrés depuis le milieu.",
+    "keywords": [
+     "rendu",
+     "vue",
+     "caméra",
+     "aérienne",
+     "rue",
+     "panorama",
+     "dessus"
+    ]
+   }
+  },
+  {
+   "path": "Render.ViewAzimuthDeg",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Direction of the camera (degrees)",
+    "tip": "For the ready-made views: the compass direction the camera stands in, clockwise from north. 215 is south-west, so the sun of the northern hemisphere shines from behind the camera at midday.",
+    "keywords": [
+     "render",
+     "camera",
+     "azimuth",
+     "direction",
+     "compass",
+     "bearing"
+    ]
+   },
+   "fr": {
+    "label": "Direction de la caméra (degrés)",
+    "tip": "Pour les vues prêtes à l'emploi : la direction de la boussole où se place la caméra, dans le sens horaire depuis le nord. 215 est le sud-ouest.",
+    "keywords": [
+     "rendu",
+     "caméra",
+     "azimut",
+     "direction",
+     "boussole",
+     "cap"
+    ]
+   }
+  },
+  {
+   "path": "Render.Turbidity",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Haziness of the air",
+    "tip": "2 is very clear air (mountains, after rain), 3 a clear day, 6 a hazy summer day, 10 smog. Hazier air makes the sun weaker and the sky whiter.",
+    "keywords": [
+     "render",
+     "turbidity",
+     "haze",
+     "air",
+     "sky",
+     "smog",
+     "clear"
+    ]
+   },
+   "fr": {
+    "label": "Brume de l'air",
+    "tip": "2 est un air très clair (montagne, après la pluie), 3 un jour clair, 6 un jour d'été voilé, 10 le smog. Un air plus brumeux affaiblit le soleil et blanchit le ciel.",
+    "keywords": [
+     "rendu",
+     "turbidité",
+     "brume",
+     "air",
+     "ciel",
+     "smog",
+     "clair"
+    ]
+   }
+  },
+  {
+   "path": "Render.CloudCover",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Clouds",
+    "tip": "0 is a cloudless sky with a sharp sun; 0.5 is partly cloudy with softer shadows; 1 is a grey overcast sky with no sun and almost no shadows.",
+    "keywords": [
+     "render",
+     "clouds",
+     "overcast",
+     "cloud cover",
+     "weather",
+     "sky"
+    ]
+   },
+   "fr": {
+    "label": "Nuages",
+    "tip": "0 est un ciel sans nuage avec un soleil net ; 0,5 un ciel partiellement nuageux aux ombres plus douces ; 1 un ciel gris couvert sans soleil ni ombres nettes.",
+    "keywords": [
+     "rendu",
+     "nuages",
+     "couvert",
+     "nébulosité",
+     "météo",
+     "ciel"
+    ]
+   }
+  },
+  {
+   "path": "Render.Snow",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Show snow",
+    "tip": "Puts snow on the ground, roofs and trees when the place, the day and the height make it likely: a Norwegian valley in January yes, Nairobi never, a tropical mountain top yes. Switch off to draw the model without snow.",
+    "keywords": [
+     "render",
+     "snow",
+     "winter",
+     "season",
+     "white"
+    ]
+   },
+   "fr": {
+    "label": "Afficher la neige",
+    "tip": "Met de la neige sur le sol, les toits et les arbres quand le lieu, le jour et l'altitude s'y prêtent : une vallée norvégienne en janvier oui, Nairobi jamais, un sommet tropical oui. Désactivez pour dessiner le modèle sans neige.",
+    "keywords": [
+     "rendu",
+     "neige",
+     "hiver",
+     "saison",
+     "blanc"
+    ]
+   }
+  },
+  {
+   "path": "Render.SeasonalGrass",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Seasonal grass colour",
+    "tip": "Turns the lawns and meadows yellow-brown when grass rests (winter in cold places) and keeps them green in the tropics. The seasons are reversed south of the equator.",
+    "keywords": [
+     "render",
+     "grass",
+     "season",
+     "autumn",
+     "lawn",
+     "green"
+    ]
+   },
+   "fr": {
+    "label": "Couleur saisonnière de l'herbe",
+    "tip": "Jaunit et brunit les pelouses et les prairies quand l'herbe est au repos (hiver dans les endroits froids) et les garde vertes sous les tropiques. Les saisons sont inversées au sud de l'équateur.",
+    "keywords": [
+     "rendu",
+     "herbe",
+     "saison",
+     "automne",
+     "pelouse",
+     "vert"
+    ]
+   }
+  },
+  {
+   "path": "Render.Textures",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Use material textures",
+    "tip": "Draws brick, tiles, wood and the other materials with their pictures and relief. Switch off for flat colours: much faster, good for a first look.",
+    "keywords": [
+     "render",
+     "textures",
+     "materials",
+     "flat",
+     "fast",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser les textures des matériaux",
+    "tip": "Dessine la brique, les tuiles, le bois et les autres matériaux avec leurs images et leur relief. Désactivez pour des couleurs unies : bien plus rapide, utile pour un premier aperçu.",
+    "keywords": [
+     "rendu",
+     "textures",
+     "matériaux",
+     "uni",
+     "rapide",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Render.Denoise",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Smooth the noise",
+    "tip": "A path-traced picture is grainy until it has many samples. This smooths the grain while keeping edges and textures sharp. Leave on for Draft and Good.",
+    "keywords": [
+     "render",
+     "denoise",
+     "noise",
+     "grain",
+     "smooth",
+     "clean"
+    ]
+   },
+   "fr": {
+    "label": "Lisser le bruit",
+    "tip": "Une image calculée par lancer de rayons est granuleuse tant qu'elle n'a pas beaucoup d'échantillons. Ce réglage adoucit le grain en gardant les bords et les textures nets. À laisser pour Brouillon et Bon.",
+    "keywords": [
+     "rendu",
+     "débruitage",
+     "bruit",
+     "grain",
+     "lisser",
+     "propre"
+    ]
+   }
+  },
+  {
+   "path": "Render.GroundPlane",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Ground to the horizon",
+    "tip": "Adds a flat ground around the model so that the land seems to go on to the horizon instead of ending in the sky colour.",
+    "keywords": [
+     "render",
+     "ground",
+     "horizon",
+     "plane",
+     "land"
+    ]
+   },
+   "fr": {
+    "label": "Sol jusqu'à l'horizon",
+    "tip": "Ajoute un sol plat autour du modèle pour que la terre semble continuer jusqu'à l'horizon au lieu de s'arrêter dans la couleur du ciel.",
+    "keywords": [
+     "rendu",
+     "sol",
+     "horizon",
+     "plan",
+     "terre"
+    ]
+   }
+  },
+  {
+   "path": "Render.Seed",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Random seed",
+    "tip": "The grain of a picture comes from random numbers. The same seed gives exactly the same picture every time; change it for a different grain.",
+    "keywords": [
+     "render",
+     "seed",
+     "random",
+     "repeat",
+     "same"
+    ]
+   },
+   "fr": {
+    "label": "Graine aléatoire",
+    "tip": "Le grain d'une image vient de nombres aléatoires. La même graine donne exactement la même image à chaque fois ; changez-la pour un autre grain.",
+    "keywords": [
+     "rendu",
+     "graine",
+     "aléatoire",
+     "répéter",
+     "identique"
+    ]
+   }
+  },
+  {
+   "path": "Render.Threads",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Processor threads",
+    "tip": "How many processor threads the render may use. 0 uses all of them, which is fastest but makes the computer less responsive; use a lower number to keep working while it renders.",
+    "keywords": [
+     "render",
+     "threads",
+     "cores",
+     "processor",
+     "cpu",
+     "speed"
+    ]
+   },
+   "fr": {
+    "label": "Fils de processeur",
+    "tip": "Nombre de fils de processeur que le rendu peut utiliser. 0 les utilise tous, ce qui est le plus rapide mais ralentit l'ordinateur ; prenez moins pour continuer à travailler pendant le rendu.",
+    "keywords": [
+     "rendu",
+     "fils",
+     "coeurs",
+     "processeur",
+     "cpu",
+     "vitesse"
+    ]
+   }
+  },
+  {
+   "path": "Render.ExposureEv",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Brightness (stops)",
+    "tip": "Makes the picture brighter (positive) or darker (negative) by whole camera stops: +1 doubles the light. The exposure is already chosen from the sun and the weather.",
+    "keywords": [
+     "render",
+     "exposure",
+     "brightness",
+     "stops",
+     "ev",
+     "dark",
+     "bright"
+    ]
+   },
+   "fr": {
+    "label": "Luminosité (diaphragmes)",
+    "tip": "Éclaircit (positif) ou assombrit (négatif) l'image par diaphragmes entiers : +1 double la lumière. L'exposition est déjà choisie d'après le soleil et la météo.",
+    "keywords": [
+     "rendu",
+     "exposition",
+     "luminosité",
+     "diaphragmes",
+     "iv",
+     "sombre",
+     "clair"
+    ]
+   }
+  },
+  {
+   "path": "Render.LensRadiusM",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Lens size for blur (m)",
+    "tip": "Blurs what is nearer or farther than the middle of the picture, like a camera with a wide lens. 0 keeps everything sharp. A radius of 0.5 m gives a strong blur on a model seen from 100 m.",
+    "keywords": [
+     "render",
+     "blur",
+     "depth of field",
+     "lens",
+     "focus",
+     "aperture"
+    ]
+   },
+   "fr": {
+    "label": "Taille de l'objectif pour le flou (m)",
+    "tip": "Rend flou ce qui est plus près ou plus loin que le centre de l'image, comme un appareil à grand objectif. 0 garde tout net. Un rayon de 0,5 m donne un flou marqué sur un modèle vu de 100 m.",
+    "keywords": [
+     "rendu",
+     "flou",
+     "profondeur de champ",
+     "objectif",
+     "mise au point",
+     "ouverture"
+    ]
+   }
+  },
+  {
+   "path": "Render.OutputFolder",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Folder for the results",
+    "tip": "Where pictures, animations and 3D files are saved. Empty uses a folder named TerrainBuilder-render next to the Rhino file (or in the temporary folder for an unsaved file).",
+    "keywords": [
+     "render",
+     "folder",
+     "output",
+     "save",
+     "path",
+     "directory"
+    ]
+   },
+   "fr": {
+    "label": "Dossier des résultats",
+    "tip": "Où enregistrer les images, animations et fichiers 3D. Vide : un dossier nommé TerrainBuilder-render à côté du fichier Rhino (ou dans le dossier temporaire pour un fichier non enregistré).",
+    "keywords": [
+     "rendu",
+     "dossier",
+     "sortie",
+     "enregistrer",
+     "chemin",
+     "répertoire"
+    ]
+   }
+  },
+  {
+   "path": "Render.OpenWhenDone",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Open the picture when done",
+    "tip": "Opens the finished picture in the program your computer uses for images.",
+    "keywords": [
+     "render",
+     "open",
+     "show",
+     "view",
+     "done"
+    ]
+   },
+   "fr": {
+    "label": "Ouvrir l'image à la fin",
+    "tip": "Ouvre l'image terminée dans le programme que votre ordinateur utilise pour les images.",
+    "keywords": [
+     "rendu",
+     "ouvrir",
+     "afficher",
+     "voir",
+     "terminé"
+    ]
+   }
+  },
+  {
+   "path": "Render.AnimationKind",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Kind of animation",
+    "tip": "Turntable: the camera circles the model once. Year: one picture every few days across a year, so that the sun, the trees, the grass and the snow follow the seasons. Day: the sun crosses the sky from before sunrise to after sunset and the shadows move.",
+    "keywords": [
+     "render",
+     "animation",
+     "turntable",
+     "year",
+     "day",
+     "seasons",
+     "movie"
+    ]
+   },
+   "fr": {
+    "label": "Type d'animation",
+    "tip": "Plateau tournant : la caméra fait un tour du modèle. Année : une image tous les quelques jours sur une année, le soleil, les arbres, l'herbe et la neige suivent les saisons. Jour : le soleil traverse le ciel d'avant le lever à après le coucher et les ombres se déplacent.",
+    "keywords": [
+     "rendu",
+     "animation",
+     "plateau tournant",
+     "année",
+     "jour",
+     "saisons",
+     "film"
+    ]
+   }
+  },
+  {
+   "path": "Render.AnimationFrames",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Pictures in the animation",
+    "tip": "How many pictures the animation has. 48 pictures at 24 per second is two seconds. Each picture takes as long as a single picture of the same quality.",
+    "keywords": [
+     "render",
+     "animation",
+     "frames",
+     "pictures",
+     "length"
+    ]
+   },
+   "fr": {
+    "label": "Images de l'animation",
+    "tip": "Nombre d'images de l'animation. 48 images à 24 par seconde font deux secondes. Chaque image prend autant de temps qu'une image seule de même qualité.",
+    "keywords": [
+     "rendu",
+     "animation",
+     "images",
+     "durée"
+    ]
+   }
+  },
+  {
+   "path": "Render.AnimationFps",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Pictures per second",
+    "tip": "Speed of the animation when played: 24 is cinema, 30 is video, 12 is a slow flip book.",
+    "keywords": [
+     "render",
+     "animation",
+     "fps",
+     "speed",
+     "frame rate"
+    ]
+   },
+   "fr": {
+    "label": "Images par seconde",
+    "tip": "Vitesse de l'animation à la lecture : 24 pour le cinéma, 30 pour la vidéo, 12 pour un folioscope lent.",
+    "keywords": [
+     "rendu",
+     "animation",
+     "ips",
+     "vitesse",
+     "cadence"
+    ]
+   }
+  },
+  {
+   "path": "Render.ExportFormat",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Format of the 3D file",
+    "tip": "GLB is one file that opens in web viewers, Windows 3D Viewer and most apps. glTF is the same with separate texture files. USDZ opens in Apple Quick Look and Reality Composer; USDA is its readable text form.",
+    "keywords": [
+     "render",
+     "export",
+     "format",
+     "glb",
+     "gltf",
+     "usdz",
+     "usd",
+     "3d"
+    ]
+   },
+   "fr": {
+    "label": "Format du fichier 3D",
+    "tip": "GLB est un fichier unique qui s'ouvre dans les visionneuses web, la visionneuse 3D de Windows et la plupart des applications. glTF est identique avec des fichiers de texture séparés. USDZ s'ouvre dans Apple Quick Look et Reality Composer ; USDA en est la forme texte lisible.",
+    "keywords": [
+     "rendu",
+     "export",
+     "format",
+     "glb",
+     "gltf",
+     "usdz",
+     "usd",
+     "3d"
+    ]
+   }
+  },
+  {
+   "path": "Render.ExportLod",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Simplify far objects in the file",
+    "tip": "Replaces objects that are small or far from the view by simpler ones (merged triangles, boxes, a trunk and a crown for trees). The file is smaller and opens faster; the picture of the view hardly changes.",
+    "keywords": [
+     "render",
+     "export",
+     "lod",
+     "level of detail",
+     "simplify",
+     "small",
+     "proxy"
+    ]
+   },
+   "fr": {
+    "label": "Simplifier les objets lointains dans le fichier",
+    "tip": "Remplace les objets petits ou éloignés de la vue par des objets plus simples (triangles fusionnés, boîtes, un tronc et une couronne pour les arbres). Le fichier est plus petit et s'ouvre plus vite ; l'image de la vue change à peine.",
+    "keywords": [
+     "rendu",
+     "export",
+     "lod",
+     "niveau de détail",
+     "simplifier",
+     "petit",
+     "proxy"
+    ]
+   }
+  },
+  {
+   "path": "Render.ExportAnimation",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Put the animation in the file",
+    "tip": "Adds the camera orbit (turntable) or the path of the sun (day or year) of the chosen animation to the 3D file, so that a viewer can play it.",
+    "keywords": [
+     "render",
+     "export",
+     "animation",
+     "camera",
+     "sun",
+     "path"
+    ]
+   },
+   "fr": {
+    "label": "Mettre l'animation dans le fichier",
+    "tip": "Ajoute au fichier 3D l'orbite de la caméra (plateau tournant) ou la trajectoire du soleil (jour ou année) de l'animation choisie, pour qu'une visionneuse puisse la jouer.",
+    "keywords": [
+     "rendu",
+     "export",
+     "animation",
+     "caméra",
+     "soleil",
+     "trajectoire"
+    ]
+   }
+  },
+  {
+   "path": "Render.TriangleBudgetMillions",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Most triangles (millions)",
+    "tip": "The most triangles the picture or file may contain. Beyond it trees, far buildings and far ground are simplified until it fits. 0 takes the limit of the quality level.",
+    "keywords": [
+     "render",
+     "triangles",
+     "budget",
+     "memory",
+     "limit",
+     "lod",
+     "detail"
+    ]
+   },
+   "fr": {
+    "label": "Nombre maximal de triangles (millions)",
+    "tip": "Le plus grand nombre de triangles que l'image ou le fichier peut contenir. Au-delà, arbres, bâtiments éloignés et terrain lointain sont simplifiés jusqu'à ce que ça tienne. 0 prend la limite du niveau de qualité.",
+    "keywords": [
+     "rendu",
+     "triangles",
+     "budget",
+     "mémoire",
+     "limite",
+     "lod",
+     "détail"
+    ]
+   }
+  },
+  {
+   "path": "Render.LookMode",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Real-time look",
+    "tip": "Rendered shows the model with materials, sun and shadows in the Rhino view. Raytraced uses Rhino's own ray-traced view, slower but closer to a final picture.",
+    "keywords": [
+     "render",
+     "look",
+     "viewport",
+     "rendered",
+     "raytraced",
+     "real time"
+    ]
+   },
+   "fr": {
+    "label": "Aspect en temps réel",
+    "tip": "Rendu montre le modèle avec matériaux, soleil et ombres dans la vue Rhino. Lancer de rayons utilise la vue par lancer de rayons de Rhino, plus lente mais plus proche d'une image finale.",
+    "keywords": [
+     "rendu",
+     "aspect",
+     "vue",
+     "temps réel",
+     "lancer de rayons"
+    ]
+   }
+  },
+  {
+   "path": "Render.LookSun",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Move the Rhino sun",
+    "tip": "When on, the real-time look sets the sun of the Rhino file to the place, date and time of the render.",
+    "keywords": [
+     "render",
+     "look",
+     "sun",
+     "rhino",
+     "shadow"
+    ]
+   },
+   "fr": {
+    "label": "Déplacer le soleil de Rhino",
+    "tip": "Si activé, l'aspect en temps réel place le soleil du fichier Rhino au lieu, à la date et à l'heure du rendu.",
+    "keywords": [
+     "rendu",
+     "aspect",
+     "soleil",
+     "rhino",
+     "ombre"
+    ]
+   }
+  },
+  {
+   "path": "Render.LookSky",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Use a matching sky",
+    "tip": "When on, the real-time look uses a sky for the same time and weather as background and light, so that the colours of the view match the picture.",
+    "keywords": [
+     "render",
+     "look",
+     "sky",
+     "background",
+     "environment",
+     "light"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser un ciel assorti",
+    "tip": "Si activé, l'aspect en temps réel utilise un ciel de même heure et de même météo comme arrière-plan et lumière, pour que les couleurs de la vue correspondent à l'image.",
+    "keywords": [
+     "rendu",
+     "aspect",
+     "ciel",
+     "arrière-plan",
+     "environnement",
+     "lumière"
+    ]
+   }
+  },
+  {
    "path": "Style.HillshadeStrength",
    "step": "Model.Style",
    "tier": "common",
