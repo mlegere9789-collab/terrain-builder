@@ -3853,6 +3853,127 @@
     "Terra.Tests.Plants.TraceabilityGateTests.Every_plants_row_names_real_tests",
     "Terra.Tests.Plants.TraceabilityGateTests.Every_command_and_every_message_code_is_covered"
    ]
+  },
+  {
+   "id": "FUX-01",
+   "module": "UX-FIX",
+   "feature": "F4: Intent chapter and release notes say that site report, weather, soil, hazards, plants and rendering requests open the matching window",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheIntentChapterSaysWhatTheCodeDoes"
+   ]
+  },
+  {
+   "id": "FUX-02",
+   "module": "UX-FIX",
+   "feature": "F6: every prompt, command-line message and option name of the Rhino layer is in the string table with French; option names are letters and digits with ASCII labels; Enter is accepted where a prompt says Enter; a new literal English prompt fails the guard",
+   "tests": [
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.NoPromptMessageOrOptionOfTheRhinoLayerIsLiteralEnglish",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.OptionNamesAreLettersAndDigitsAndEveryLabelIsLocalisedWithoutAccents",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryStringKeyUsedByTheRhinoLayerExistsInBothLanguagesWithTheSamePlaceholders",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.TheMovedCommandTextsAreTranslatedNotCopied",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryPromptThatMentionsEnterAcceptsEnter",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.EveryMovedCommandTextFormatsInBothLanguages"
+   ]
+  },
+  {
+   "id": "FUX-03",
+   "module": "UX-FIX",
+   "feature": "F7: docs/RHINO_VERIFICATION.md has one id scheme, send-back on every step, the core steps, any-OS paths, no source names, expected values computed with the Sun module",
+   "tests": [
+    "Terra.Tests.Ux.VerificationDocTests.OneIdSchemeOnePatternAndEveryStepSaysWhatToSendBack",
+    "Terra.Tests.Ux.VerificationDocTests.NoSourceFileNamesInternalTagsOrPlanReferencesAreShownToTheReader",
+    "Terra.Tests.Ux.VerificationDocTests.EveryWindowsOnlyPathHasAMacWayOnTheSameLine",
+    "Terra.Tests.Ux.VerificationDocTests.TheCoreStepsCoverInstallSelfTestWizardBuildVerifyAndExport",
+    "Terra.Tests.Ux.VerificationDocTests.EveryNumberTheSunStepsExpectIsComputedWithTheSunModule",
+    "Terra.Tests.Ux.VerificationDocTests.EveryButtonOrLabelNamedInItalicsIsARealOneOrIsListed",
+    "Terra.Tests.Ux.VerificationDocTests.TheFixedLabelsAreTheRealOnes"
+   ]
+  },
+  {
+   "id": "FUX-04",
+   "module": "UX-FIX",
+   "feature": "F8: counts in the manual and the release notes are computed from the catalogues and libraries",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCountsOfTheSettingsInTheManualAreComputedFromTheCatalogue",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCountsInTheReleaseNotesAreComputedFromTheModules"
+   ]
+  },
+  {
+   "id": "FUX-05",
+   "module": "UX-FIX",
+   "feature": "F9: release notes sectioned by version in English and French and shown by TerrainReleaseNotes; one version source; no working title",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheReleaseNotesAreSectionedByVersionInBothLanguagesAndTheCommandShowsThem",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.OneVersionSourceIsUsedWhereTheUserSeesTheVersion"
+   ]
+  },
+  {
+   "id": "FUX-06",
+   "module": "UX-FIX",
+   "feature": "F10: the Commands table of the manual is one table with every command; developer tools have their own table",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCommandsTableIsOneTableAndListsEveryCommandOfThePluginInBothLanguages"
+   ]
+  },
+  {
+   "id": "FUX-07",
+   "module": "UX-FIX",
+   "feature": "F12: terra help per command, --version, one --lang flag with --french as alias, clean messages with usage instead of stack traces",
+   "tests": [
+    "Terra.Tests.Ux.CliHelpTests.EveryVerbOfTheDispatcherIsInTheHelpTableAndTheTableHasNoOtherVerb",
+    "Terra.Tests.Ux.CliHelpTests.HelpListsEveryCommandWithASummaryInBothLanguages",
+    "Terra.Tests.Ux.CliHelpTests.EveryCommandHasUsageLinesStartingWithItsName",
+    "Terra.Tests.Ux.CliHelpTests.NoCommandAndHelpFlagsPrintTheListAndSucceed",
+    "Terra.Tests.Ux.CliHelpTests.VersionIsPrintedFromTheOneVersionSource",
+    "Terra.Tests.Ux.CliHelpTests.ACommandWithoutItsFileGivesACleanMessageAndTheUsage",
+    "Terra.Tests.Ux.CliHelpTests.AMissingFileAndABadNumberGiveACleanMessageNotAStackTrace",
+    "Terra.Tests.Ux.CliHelpTests.AnUnknownCommandSaysSoAndSuggestsTheClosestOne",
+    "Terra.Tests.Ux.CliHelpTests.TheDebugFlagKeepsTheTechnicalDetails",
+    "Terra.Tests.Ux.CliHelpTests.OneLanguageFlagWorksForEveryCommandAndFrenchIsAnAlias",
+    "Terra.Tests.Ux.CliHelpTests.TheLanguageFlagIsGivenToEachCommandInTheSpellingItsParserReads",
+    "Terra.Tests.Ux.CliHelpTests.TheSourceNoLongerPointsToTheSourceCode"
+   ]
+  },
+  {
+   "id": "FUX-08",
+   "module": "UX-FIX",
+   "feature": "F13: the French manual uses the decimal comma",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheFrenchManualUsesTheDecimalCommaForNumbersAndKeepsVersionNumbers"
+   ]
+  },
+  {
+   "id": "FUX-09",
+   "module": "UX-FIX",
+   "feature": "F14: closed lists (materials, skies, data providers, report formats) are drop-downs in the dialog and validated lists in the settings",
+   "tests": [
+    "Terra.Tests.Ux.ClosedListTests.TheClosedListsAreTheLibrariesTheyNameAndAreFoundByThePath",
+    "Terra.Tests.Ux.ClosedListTests.ATypoInAClosedListIsRefusedWithTheChoicesAndTheRightValueIsKept",
+    "Terra.Tests.Ux.ClosedListTests.AProviderSettingTakesAnIdThatSuppliesThatKindOrNothing",
+    "Terra.Tests.Ux.ClosedListTests.TheDialogOffersADropDownForEachClosedListWithPlainLabelsInBothLanguages",
+    "Terra.Tests.Ux.ClosedListTests.TheDialogRowBuildsADropDownFromTheClosedLists",
+    "Terra.Tests.Ux.ClosedListTests.EveryClosedListSettingExistsAsAStringSettingWithATip"
+   ]
+  },
+  {
+   "id": "FUX-10",
+   "module": "UX-FIX",
+   "feature": "F17: plurals settled from the numbers; plug-in wording in French; labels without the unexplained e; ASCII panel mnemonics",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.PluralsFollowTheNearestNumber",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.NoMessageOrStringShowsAnUnresolvedPluralMark",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.FrenchSaysPlugInWhereEnglishDoesAndTheLabelsExplainTheErrorBound",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters"
+   ]
+  },
+  {
+   "id": "FUX-11",
+   "module": "UX-FIX",
+   "feature": "F18: the troubleshooting chapter covers the first messages a beginner meets and says how to report a problem",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheTroubleshootingChapterCoversTheFirstMessagesAndEveryCodeItNamesExists"
+   ]
   }
  ],
  "schema": 1,

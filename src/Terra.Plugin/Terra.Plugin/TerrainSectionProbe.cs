@@ -60,7 +60,7 @@ public sealed class TerrainSectionProbe : TerraCommand
 			GeometryFilter = (ObjectType)48,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.1"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
@@ -76,13 +76,13 @@ public sealed class TerrainSectionProbe : TerraCommand
 			}
 			if (mesh == null || mesh.Faces.Count == 0)
 			{
-				RhinoApp.WriteLine("The object has no mesh to probe.");
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSectionProbe.3"));
 				return (Result)3;
 			}
 			mesh = SectionProbe.TopSurface(mesh);
 			if (mesh.Faces.Count == 0)
 			{
-				RhinoApp.WriteLine("The object has no upward-facing surface to probe.");
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSectionProbe.4"));
 				return (Result)3;
 			}
 			Ui.JobOf(doc, val2.Object(), out string jobId);
@@ -90,7 +90,7 @@ public sealed class TerrainSectionProbe : TerraCommand
 			double us = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoMath.UnitScale((UnitSystem)4, doc.ModelUnitSystem));
 			double exag = ((modelTransform.Exaggeration > 0.0) ? modelTransform.Exaggeration : 1.0);
 			GetPoint a = new GetPoint();
-			((GetBaseClass)a).SetCommandPrompt("Profile start");
+			((GetBaseClass)a).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSectionProbe.1"));
 			if ((int)a.Get() == 8)
 			{
 				PreviewConduit previewConduit = new PreviewConduit();
@@ -99,7 +99,7 @@ public sealed class TerrainSectionProbe : TerraCommand
 				Stopwatch sw = Stopwatch.StartNew();
 				double last = -1.0;
 				GetPoint b2 = new GetPoint();
-				((GetBaseClass)b2).SetCommandPrompt("Profile end (the profile updates as you move)");
+				((GetBaseClass)b2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSectionProbe.2"));
 				b2.SetBasePoint(((GetBaseClass)a).Point(), true);
 				b2.DrawLineFromPoint(((GetBaseClass)a).Point(), true);
 				b2.DynamicDraw += delegate(object? _, GetPointDrawEventArgs e)
@@ -135,11 +135,11 @@ public sealed class TerrainSectionProbe : TerraCommand
 					List<(double, double)> list = SectionProbe.Profile(mesh, ((GetBaseClass)a).Point(), ((GetBaseClass)b2).Point());
 					if (list.Count < 2)
 					{
-						RhinoApp.WriteLine("The line does not cross the terrain.");
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSectionProbe.5"));
 						return (Result)3;
 					}
 					(double, double, double, double) tuple = SectionProbe.Stats(list, exag);
-					RhinoApp.WriteLine($"Profile: length {tuple.Item1 / us:F2} m, ascent {tuple.Item2 / us:F2} m, descent {tuple.Item3 / us:F2} m, steepest {tuple.Item4:F1} %");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSectionProbe.6", tuple.Item1 / us, tuple.Item2 / us, tuple.Item3 / us, tuple.Item4));
 					PolylineCurve c = new PolylineCurve(list.Select<(double, double), Point3d>(delegate((double d, double z) q)
 					{
 						//IL_0008: Unknown result type (might be due to invalid IL or missing references)

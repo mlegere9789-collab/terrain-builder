@@ -19,7 +19,7 @@ public sealed class TerrainRebuildCompare : TerraCommand
 		Job job = Ui.CurrentJob(doc, out id);
 		if (job == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		BuildRunner.PinOrigin(job, Quick.StoredTransform(doc, id));

@@ -50,7 +50,12 @@ public static class MessageLocalization
 	{
 		if (!Localization.French)
 		{
-			return m;
+			return Plurals.HasMark(m.Text) || Plurals.HasMark(m.Fix) || Plurals.HasMark(m.Evidence) ? m with
+			{
+				Text = Plurals.Resolve(m.Text, french: false),
+				Evidence = Plurals.Resolve(m.Evidence, french: false),
+				Fix = Plurals.Resolve(m.Fix, french: false)
+			} : m;
 		}
 		IReadOnlyDictionary<string, string> readOnlyDictionary = Localization.Table("fr");
 		IReadOnlyDictionary<string, string> readOnlyDictionary2 = Localization.Table("en");
@@ -75,11 +80,17 @@ public static class MessageLocalization
 				}
 				return m with
 				{
-					Text = text,
-					Fix = fix
+					Text = Plurals.Resolve(text, french: true),
+					Evidence = Plurals.Resolve(m.Evidence, french: true),
+					Fix = Plurals.Resolve(fix, french: true)
 				};
 			}
 		}
-		return m;
+		return Plurals.HasMark(m.Text) || Plurals.HasMark(m.Fix) || Plurals.HasMark(m.Evidence) ? m with
+		{
+			Text = Plurals.Resolve(m.Text, french: true),
+			Evidence = Plurals.Resolve(m.Evidence, french: true),
+			Fix = Plurals.Resolve(m.Fix, french: true)
+		} : m;
 	}
 }

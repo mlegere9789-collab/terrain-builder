@@ -37,7 +37,7 @@ public sealed class TerrainSection : TerraCommand
 			GeometryFilter = (ObjectType)4,
 			SubObjectSelect = false
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the curve that gives the section line");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSection.1"));
 		if ((int)val.Get() != 12)
 		{
 			return null;
@@ -62,7 +62,7 @@ public sealed class TerrainSection : TerraCommand
 		Point3d[] array = (Point3d[])obj2;
 		if (array == null || array.Length < 2)
 		{
-			RhinoApp.WriteLine("The curve could not be followed.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSection.3"));
 			return null;
 		}
 		return array.ToList();
@@ -176,13 +176,13 @@ public sealed class TerrainSection : TerraCommand
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCutFill.1"));
 		if ((int)val.Get() == 12)
 		{
 			Mesh val2 = Ui.MeshOf(val.Object(0));
 			if (val2 == null)
 			{
-				RhinoApp.WriteLine("The object has no mesh.");
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainCompare.4"));
 				return (Result)3;
 			}
 			RhinoObject val3 = val.Object(0).Object();
@@ -202,10 +202,10 @@ public sealed class TerrainSection : TerraCommand
 			{
 				IL_012f:
 				GetPoint val6 = new GetPoint();
-				((GetBaseClass)val6).SetCommandPrompt((list.Count == 0) ? "Section start (Curve follows a curve)" : $"Start of the next section ({list.Count} so far; Enter to finish)");
-				int num2 = ((GetBaseClass)val6).AddOption("Curve");
-				((GetBaseClass)val6).AddOptionToggle("Multiple", ref val4);
-				((GetBaseClass)val6).AddOptionToggle("SaveInJob", ref val5);
+				((GetBaseClass)val6).SetCommandPrompt((list.Count == 0) ? Terra.Core.Localization.T("cmd.TerrainSection.1") : Terra.Core.Localization.F("cmd.TerrainSection.2", list.Count));
+				int num2 = ((GetBaseClass)val6).AddOption(CmdOpt.Pair("Curve"));
+				((GetBaseClass)val6).AddOptionToggle(CmdOpt.Pair("Multiple"), ref val4);
+				((GetBaseClass)val6).AddOptionToggle(CmdOpt.Pair("SaveInJob"), ref val5);
 				((GetBaseClass)val6).AcceptNothing(list.Count > 0);
 				GetResult val7 = val6.Get();
 				if ((int)val7 == 1)
@@ -241,7 +241,7 @@ public sealed class TerrainSection : TerraCommand
 				if ((int)val7 == 8)
 				{
 					GetPoint val8 = new GetPoint();
-					((GetBaseClass)val8).SetCommandPrompt("Section end");
+					((GetBaseClass)val8).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSection.2"));
 					val8.SetBasePoint(((GetBaseClass)val6).Point(), true);
 					val8.DrawLineFromPoint(((GetBaseClass)val6).Point(), true);
 					if ((int)val8.Get() != 8)
@@ -262,7 +262,7 @@ public sealed class TerrainSection : TerraCommand
 					val10 = new Vector3d(num3, y - val9.Y, 0.0);
 					if (val10.Length < 1E-09)
 					{
-						RhinoApp.WriteLine("The two points are on the same vertical line.");
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSection.4"));
 						if (list.Count == 0)
 						{
 							return (Result)3;
@@ -330,7 +330,7 @@ public sealed class TerrainSection : TerraCommand
 					}
 					if (list5.Count < 2)
 					{
-						RhinoApp.WriteLine(text2 + ": the section line does not cross the terrain.");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSection.5", text2));
 						continue;
 					}
 					bool flag = val5.CurrentValue && job != null && jobId2 != null;
@@ -438,16 +438,16 @@ public sealed class TerrainSection : TerraCommand
 					num4++;
 					List<(double, double)> list7 = list5.Select<(double, double), (double, double)>(((double d, double z) q) => (d: q.d * toM, z: xf.Invert(0.0, 0.0, q.z).Z)).ToList();
 					(double, double, double, double) tuple2 = ProfileExport.Stats(list7);
-					RhinoApp.WriteLine($"{text2}: length {tuple2.Item1:F1} m, ascent {tuple2.Item2:F1} m, descent {tuple2.Item3:F1} m, steepest {tuple2.Item4:F0} % (ground values; vertical exaggeration {num:0.###} removed).");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSection.6", text2, tuple2.Item1, tuple2.Item2, tuple2.Item3, tuple2.Item4, num));
 					try
 					{
 						string text3 = Path.Combine(BuildRunner.OutputFolder(doc), "terrain-section-" + SectionStage.FileSafe(text2) + "-" + text);
 						SectionAuthoring.WriteProfileFiles(text3, list7, job ?? new Job(), xf, parts, "Rhino " + RhinoApp.ExeVersion + " TerrainSection", text2);
-						RhinoApp.WriteLine("2D profile written with the source credit and provenance: " + text3 + ".csv, .dxf, .svg");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSection.7", text3));
 					}
 					catch (Exception ex) when (((ex is IOException || ex is UnauthorizedAccessException) ? 1 : 0) != 0)
 					{
-						RhinoApp.WriteLine("The 2D profile files could not be written: " + ex.Message);
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSection.8", ex.Message));
 					}
 					if (!flag)
 					{
@@ -468,11 +468,11 @@ public sealed class TerrainSection : TerraCommand
 					job.Derived.Sections.AddRange(list4);
 					DocStateUndo.Remember(doc, "Terrain Builder stored job", "Terra.Job." + jobId2);
 					doc.Strings.SetString("Terra.Job." + jobId2, job.ToJson());
-					RhinoApp.WriteLine($"{list4.Count} section(s) saved in the job ({job.Derived.Sections.Count} in all); TerrainUpdate recreates them.");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSection.9", list4.Count, job.Derived.Sections.Count));
 				}
 				else if (val5.CurrentValue && job == null)
 				{
-					RhinoApp.WriteLine("The terrain has no stored job in this document, so the sections are drawn but not saved.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainSection.10"));
 				}
 			}
 			finally

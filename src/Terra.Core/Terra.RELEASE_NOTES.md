@@ -1,6 +1,6 @@
 # Release notes
 
-## 1.0.1 (rebuild)
+## 1.0.1: Any place on Earth, no country defaults, install
 
 - **Any place on Earth.** A *Where?* box in the panel and the commands `TerrainLocate` and `TerrainProviders`: type a place (`Utrecht, Netherlands`), coordinates (decimal, degrees-minutes-seconds, N S E W or O), UTM, MGRS, a plus code, a map link or `EPSG:code x y`; the plug-in says which country it is, which map zone fits, and which elevation, LiDAR, building and image data is published there (126 providers in 47 countries plus world-wide sources), finds the tiles of your area and downloads them. Names go to the internet only if you switch online place search on; tiles only if you switch Online data on (both off by default). Downloads are https only, spaced out, resumable, checked against the published SHA-256, and each file keeps its provider, credit and licence beside it.
 - **No country defaults.** There is no default coordinate system, height system, credit or licence any more: without one, the plug-in stops with error E201 instead of assuming Lambert-93. The credit in reports and exports comes from the provenance of the data (the record beside a downloaded file, the credit you name, or recognised IGN tiles) and says "not recorded" when there is none. Audit warnings, report texts, datum notes, settings tips and the first-run text no longer name one country; a coordinate system other than France's is an information line, not a warning (`W380` is replaced by `I1120`). Geographic rasters (such as Copernicus tiles in degrees) are re-gridded into the place's own UTM zone, with the Norway and Svalbard exceptions and the polar grid.
@@ -8,21 +8,21 @@
 - **Install.** `terra package build|check|install|uninstall` makes and checks the `.yak` and `.rhi` packages (reproducible byte for byte, checksummed) and installs without Yak into Rhino 8's packages folder.
 - **Fixed.** The audit crashed for any tile without a sidecar file (a decompiler artefact in the capture-date check).
 
-
-## 1.0.1 rebuild: materials and sky
+## 1.0.1: Materials and sky
 
 - `TerrainMaterial`: one click puts a realistic material on the selected surfaces (a wall becomes brick). 82 physically based materials (ground, water, masonry, roofs, wood, metals, glass, paving, finishes) drawn by the program as seamless textures with colour, roughness and relief, embedded in the Rhino document; the pattern keeps its real size in millimetres, metres or feet and follows the orientation of the surface; tint, size, rotation, shine and relief can be changed; Undo works, also after reopening the file; a window with search and preview, and requests in plain English or French ("make the selected wall red brick, twice as big").
 - `TerrainSky`: 14 skies (clear noon, golden hour, overcast, stormy, moonlit night ...) generated as HDR images with a physically scaled sun, used as background and lighting.
 - 16 new settings under Colours and shading > Materials and sky; panel group "Materials and sky"; message codes 1300-1314.
 
-## Trees and lawns
+## 1.0.1: Trees and lawns
 
 New commands `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` (manual chapter "Trees and lawns"):
 
 - 91 tree species from every inhabited continent, grown by parametric L-systems (conifers, columnar trees, palms) and space colonisation (broadleaves) with pipe-model branch thickness; seasons, blossom, fruit and autumn colours that follow the hemisphere; four levels of detail; shared block definitions so a grove of a thousand trees stays small.
 - Lawns from any outline with holes: 14 grasses (cool and warm season), seed mixtures, mowing stripes, draped on the terrain; a yearly water, mowing and seed plan from the climate zone (FAO-56 and Hargreaves formulas).
 - Everything is editable afterwards with `TerrainFloraEdit`; only what changed is rebuilt. Works in any document unit and anywhere on Earth; English and French.
-## Sun and shadow (`TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries`)
+
+## 1.0.1: Sun and shadow (`TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries`)
 
 - Sun position for any place on Earth and any date from the year 1 to 6000 (NREL SPA, checked against pvlib to 1e-8 degree), sunrise, sunset, twilight, blue and golden hour, polar day and night, solstices and equinoxes named for the hemisphere.
 - World time zones and daylight saving from the bundled IANA database (no internet, same on every computer); the zone is taken from the place or named.
@@ -31,6 +31,37 @@ New commands `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` (manual chapter
 - A series of pictures in natural light ("Picture 3 of 9" / "Image 3 sur 9"): the story of a day, equal steps, clock times, four seasons, twelve months; sun colour, strength and a suggested exposure for each picture, manifest and contact sheet.
 - 30 new settings `Sun.*` with English and French tips; messages 1100 to 1109.
 
+## 1.0.1: City (M1)
+
+- City (M1): `TerrainCity` builds buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud of any place (LAS, LAZ, COPC or point clouds in the model; metres, feet or US survey feet); real roofs (flat, shed, gable, hip, mansard) or blocks; classes of the file or self-classification; `TerrainCityEdit`, `TerrainCityUpdate` (only changed buildings are remade), `TerrainCityExport` (CityJSON 1.1, IFC4, OBJ, glTF, GLB, DXF), `TerrainCityReport`; memory model, advisor and tiling for large areas; English and French.
+
+## 1.0.1: Say what you want (`TerrainDo`)
+
+- Natural-language commands in English and French over every module that exists (materials and sky, people, animals and crowds, trees and lawns, sun and shadows, the city, places, geometry), with requests for the site report, weather, soil, hazards, plants and rendering opening the matching window or command, and a registration interface (`IIntentModule`) so that modules can add their operations.
+- Every request becomes a plan that is shown first and applied only after you confirm; one Undo takes the whole plan back. Unclear or risky requests become questions with buttons; refusals ("don't add a dog") are never carried out as if they were requests.
+- Understands thousands separators and decimal commas, feet and inches, percentages, relative changes ("2 years older", "20 percent taller"), times ("5.30 pm", "17h30") and dates, and the right solstice for the hemisphere.
+- `rotate the selected part to line up with the other parts of the fence`: turns a part about its own centre by the smallest angle to the direction of its neighbours (straight or curved fences).
+- Optional online language model, off by default, with a consent that shows exactly what is sent; no key is bundled.
+- 8 new settings `Intent.*` with English and French tips; messages 1110 to 1119.
+
+## 1.0.1: Plants and gardens
+
+New commands `TerrainGarden` and `TerrainGardenSchedule` (manual chapter "Plants and gardens"):
+
+- A table of about 3,500 plants (trees, shrubs, perennials, annuals, bulbs, grasses, ferns, climbers, succulents, bamboos, water plants and crops) with hardiness zones, climate classes, light and water needs, bloom seasons, native and invasive regions, pollinator and wildlife value and a confidence mark on every row. It is a curated approximation written from general knowledge, to be checked by a horticulturist; it is not authoritative.
+- `TerrainGarden` chooses plants that suit the site (climate, hardiness, light, soil, water, native only, no invasive or toxic plants, goals such as bees and wildlife), lays them out in a bed on the terrain in four styles, shows the garden as planted, after some years or fully grown, in the right season for the hemisphere, and warns about problems. Plants are shared blocks.
+- A planting and care calendar (sowing, planting, pruning, feeding, mulching, watering, dividing, protecting, harvesting) from the frost dates and the monthly climate of the site, saved as a spreadsheet and a calendar file; `TerrainGardenSchedule` makes it again from the beds in the document.
+- Works for any place on Earth: no default country, seasons right in both hemispheres, climate from the position of the model. English and French throughout. 45 new settings (Garden planner), message codes 1060-1079.
+
+## 1.0.1: Site data and report (M3 Env)
+
+- `TerrainReport` now makes the **site report** for any place on Earth: place and time zone, sun (day length, polar day and night), weather now and a forecast, climate from past years (monthly table, Koppen zone, hardiness zone, degree days, wind rose, extremes), soil (texture, acidity, organic carbon) and hazards (earthquakes, heat, cold, heavy rain, wind, dry spells, low site), as a web page with charts, text, JSON and CSV, in English or French, metric or imperial. The verification report of the last build is one click (or the option `BuildReport`) away. `TerrainEnvCache` shows or deletes the saved answers; `terra env` and `terra report --site` do the same without Rhino.
+- **Nothing goes on the network without your permission** (setting `Env.OnlineConsent`, off by default); offline mode works from saved copies and says clearly what is missing (messages 1050-1059); only rounded coordinates leave the computer; the services, their licences and the exact addresses sent are listed in the window and in every report.
+- 31 new settings `Env.*`; the summary of the site (place, time zone, climate zone) can be kept in the Rhino file for the other tools.
+
+## 1.0.1: Render (M6)
+
+- Render (M6): `TerrainRenderImage` makes a realistic picture of the model for any place, day and hour (Hosek-Wilkie sky, sun from the sun module, PBR materials with relief, glass, cloth sheen, leaves, people, snow and seasons) with a CPU path tracer that is deterministic for a seed; Draft, Good and Best qualities with an estimated time before the start, progress and Esc to cancel; `TerrainRenderAnimation` (turntable, a year of seasons, a day of moving shadows; numbered pictures and an animated PNG); `TerrainExportScene` (GLB, glTF, USDZ, USDA with materials, sun, camera and optional animation, levels of detail, every file checked before it is kept); `TerrainLook` (sun, sky and Rendered or Raytraced view) and `TerrainLodView`; `terra render image|export|animate|modes`; English and French.
 
 ## 1.0.0
 
@@ -47,28 +78,3 @@ First release. All 174 feature IDs of the plan are implemented in code; the part
 - Headless: `terra` command-line tool, batch runner and local HTTP service.
 
 Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier builds open and are upgraded automatically.
-- City (M1): `TerrainCity` builds buildings, sheds, towers, walls, fences and bridges from a LiDAR point cloud of any place (LAS, LAZ, COPC or point clouds in the model; metres, feet or US survey feet); real roofs (flat, shed, gable, hip, mansard) or blocks; classes of the file or self-classification; `TerrainCityEdit`, `TerrainCityUpdate` (only changed buildings are remade), `TerrainCityExport` (CityJSON 1.1, IFC4, OBJ, glTF, GLB, DXF), `TerrainCityReport`; memory model, advisor and tiling for large areas; English and French.
-
-## Say what you want (`TerrainDo`)
-
-- Natural-language commands in English and French over every module that exists (materials and sky, people, animals and crowds, trees and lawns, sun and shadows, the city, places, geometry), with honest "not available yet" answers for the modules still being built (site report, weather, plants, rendering) and a registration interface (`IIntentModule`) so that they can add their operations.
-- Every request becomes a plan that is shown first and applied only after you confirm; one Undo takes the whole plan back. Unclear or risky requests become questions with buttons; refusals ("don't add a dog") are never carried out as if they were requests.
-- Understands thousands separators and decimal commas, feet and inches, percentages, relative changes ("2 years older", "20 percent taller"), times ("5.30 pm", "17h30") and dates, and the right solstice for the hemisphere.
-- `rotate the selected part to line up with the other parts of the fence`: turns a part about its own centre by the smallest angle to the direction of its neighbours (straight or curved fences).
-- Optional online language model, off by default, with a consent that shows exactly what is sent; no key is bundled.
-- 8 new settings `Intent.*` with English and French tips; messages 1110 to 1119.
-## Plants and gardens
-
-New commands `TerrainGarden` and `TerrainGardenSchedule` (manual chapter "Plants and gardens"):
-
-- A table of about 3,500 plants (trees, shrubs, perennials, annuals, bulbs, grasses, ferns, climbers, succulents, bamboos, water plants and crops) with hardiness zones, climate classes, light and water needs, bloom seasons, native and invasive regions, pollinator and wildlife value and a confidence mark on every row. It is a curated approximation written from general knowledge, to be checked by a horticulturist; it is not authoritative.
-- `TerrainGarden` chooses plants that suit the site (climate, hardiness, light, soil, water, native only, no invasive or toxic plants, goals such as bees and wildlife), lays them out in a bed on the terrain in four styles, shows the garden as planted, after some years or fully grown, in the right season for the hemisphere, and warns about problems. Plants are shared blocks.
-- A planting and care calendar (sowing, planting, pruning, feeding, mulching, watering, dividing, protecting, harvesting) from the frost dates and the monthly climate of the site, saved as a spreadsheet and a calendar file; `TerrainGardenSchedule` makes it again from the beds in the document.
-- Works for any place on Earth: no default country, seasons right in both hemispheres, climate from the position of the model. English and French throughout. 45 new settings (Garden planner), message codes 1060-1079.
-## Site data and report (M3 Env)
-
-- `TerrainReport` now makes the **site report** for any place on Earth: place and time zone, sun (day length, polar day and night), weather now and a forecast, climate from past years (monthly table, Koppen zone, hardiness zone, degree days, wind rose, extremes), soil (texture, acidity, organic carbon) and hazards (earthquakes, heat, cold, heavy rain, wind, dry spells, low site), as a web page with charts, text, JSON and CSV, in English or French, metric or imperial. The verification report of the last build is one click (or the option `BuildReport`) away. `TerrainEnvCache` shows or deletes the saved answers; `terra env` and `terra report --site` do the same without Rhino.
-- **Nothing goes on the network without your permission** (setting `Env.OnlineConsent`, off by default); offline mode works from saved copies and says clearly what is missing (messages 1050-1059); only rounded coordinates leave the computer; the services, their licences and the exact addresses sent are listed in the window and in every report.
-- 31 new settings `Env.*`; the summary of the site (place, time zone, climate zone) can be kept in the Rhino file for the other tools.
-
-- Render (M6): `TerrainRenderImage` makes a realistic picture of the model for any place, day and hour (Hosek-Wilkie sky, sun from the sun module, PBR materials with relief, glass, cloth sheen, leaves, people, snow and seasons) with a CPU path tracer that is deterministic for a seed; Draft, Good and Best qualities with an estimated time before the start, progress and Esc to cancel; `TerrainRenderAnimation` (turntable, a year of seasons, a day of moving shadows; numbered pictures and an animated PNG); `TerrainExportScene` (GLB, glTF, USDZ, USDA with materials, sun, camera and optional animation, levels of detail, every file checked before it is kept); `TerrainLook` (sun, sky and Rendered or Raytraced view) and `TerrainLodView`; `terra render image|export|animate|modes`; English and French.

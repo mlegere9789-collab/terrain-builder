@@ -3038,7 +3038,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	private static string BreakText(Job j)
 	{
-		return string.Format(Loc.T("breaks.count"), j.Tin.BreakLines.Count);
+		return Plurals.Resolve(string.Format(Loc.T("breaks.count"), j.Tin.BreakLines.Count), Loc.French);
 	}
 
 	private static double PathLength(SectionSpec s)

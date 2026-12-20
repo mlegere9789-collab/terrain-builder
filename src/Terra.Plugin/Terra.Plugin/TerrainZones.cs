@@ -22,9 +22,9 @@ public sealed class TerrainZones : TerraCommand
 		//IL_00d9: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt($"Detail zones: {job.Tin.Zones.Count} stored");
-		((GetBaseClass)val).AddOption("Add");
-		int num = ((GetBaseClass)val).AddOption("Clear");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainZones.1", job.Tin.Zones.Count));
+		((GetBaseClass)val).AddOption(CmdOpt.Pair("Add"));
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Clear"));
 		if ((int)val.Get() == 3)
 		{
 			if (((GetBaseClass)val).Option().Index == num)
@@ -34,7 +34,7 @@ public sealed class TerrainZones : TerraCommand
 			else
 			{
 				GetNumber val2 = new GetNumber();
-				((GetBaseClass)val2).SetCommandPrompt("Maximum vertical error e inside the zones (m)");
+				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainZones.2"));
 				((GetBaseClass)val2).SetDefaultNumber(0.005);
 				val2.SetLowerLimit(0.0, true);
 				if ((int)val2.Get() != 4)
@@ -54,7 +54,7 @@ public sealed class TerrainZones : TerraCommand
 					var (text, xy, _) = item;
 					if (!item.Item3)
 					{
-						RhinoApp.WriteLine(text + ": not closed, skipped.");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainZones.3", text));
 						continue;
 					}
 					try
@@ -77,11 +77,11 @@ public sealed class TerrainZones : TerraCommand
 					{
 						job.Surface.MaxError = 0.02;
 					}
-					RhinoApp.WriteLine("Surface mode set to AdaptiveTin: detail zones apply to the adaptive TIN.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainZones.4"));
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine($"{job.Tin.Zones.Count} detail zone(s) stored.");
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainZones.5", job.Tin.Zones.Count));
 			return (Result)0;
 		}
 		return (Result)1;

@@ -42,23 +42,23 @@ public sealed class TerrainCompare : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		GetObject val = new GetObject
 		{
 			GeometryFilter = (ObjectType)32
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain mesh to compare with the exact surface");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.1"));
 		if ((int)val.Get() != 12)
 		{
 			return (Result)1;
 		}
 		GetOption val2 = new GetOption();
-		((GetBaseClass)val2).SetCommandPrompt("Compare mode");
-		int num = ((GetBaseClass)val2).AddOption("Ghost");
-		int num2 = ((GetBaseClass)val2).AddOption("HeatMap");
-		int num3 = ((GetBaseClass)val2).AddOption("Both");
+		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.2"));
+		int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ghost"));
+		int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("HeatMap"));
+		int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Both"));
 		if ((int)val2.Get() != 3)
 		{
 			return (Result)1;
@@ -80,7 +80,7 @@ public sealed class TerrainCompare : TerraCommand
 				Mesh val3 = Ui.MeshOf(val.Object(0));
 				if (val3 == null)
 				{
-					RhinoApp.WriteLine("The object has no mesh.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainCompare.4"));
 					return (Result)3;
 				}
 				double[] array = new double[val3.Vertices.Count * 3];
@@ -111,7 +111,7 @@ public sealed class TerrainCompare : TerraCommand
 			if (!Ui.Scripted)
 			{
 				GetOption val5 = new GetOption();
-				((GetBaseClass)val5).SetCommandPrompt("Orange ghost = exact surface; heat map blue = 0, red = e. Press Enter to close");
+				((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.3"));
 				((GetBaseClass)val5).AcceptNothing(true);
 				val5.Get();
 			}

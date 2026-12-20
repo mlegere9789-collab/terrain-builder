@@ -27,14 +27,14 @@ public sealed class TerrainUpdate : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null || jobId == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		bool flag = true;
 		OptionToggle val = new OptionToggle(true, "Replace", "KeepEdited");
 		GetOption val2 = new GetOption();
-		((GetBaseClass)val2).SetCommandPrompt("Rebuild from the stored job (Enter to rebuild)");
-		((GetBaseClass)val2).AddOptionToggle("EditedObjects", ref val);
+		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainUpdate.1"));
+		((GetBaseClass)val2).AddOptionToggle(CmdOpt.Pair("EditedObjects"), ref val);
 		((GetBaseClass)val2).AcceptNothing(true);
 		while (true)
 		{

@@ -83,7 +83,7 @@ internal static class JobOptionPrompt
 		do
 		{
 			val = new GetInteger();
-			((GetBaseClass)val).SetCommandPrompt("Settings group number (Enter when done)");
+			((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.JobOptionPrompt.1"));
 			((GetBaseClass)val).AcceptNothing(true);
 			val.SetLowerLimit(1, false);
 			val.SetUpperLimit(groups.Count, false);
@@ -132,7 +132,7 @@ internal static class JobOptionPrompt
 		while (true)
 		{
 			GetOption val = new GetOption();
-			((GetBaseClass)val).SetCommandPrompt(group2 + " settings (Enter when done)");
+			((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.JobOptionPrompt.2", group2));
 			((GetBaseClass)val).AcceptNothing(true);
 			HashSet<string> used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			Dictionary<int, (JobOption, OptionToggle)> dictionary = new Dictionary<int, (JobOption, OptionToggle)>();
@@ -207,7 +207,7 @@ internal static class JobOptionPrompt
 			else if (dictionary5.TryGetValue(index, out value2))
 			{
 				GetString val6 = new GetString();
-				((GetBaseClass)val6).SetCommandPrompt($"{value2.Path} ({value2.TypeName}); current {value2.GetText(job)}");
+				((GetBaseClass)val6).SetCommandPrompt(Terra.Core.Localization.F("cmd.JobOptionPrompt.3", value2.Path, value2.TypeName, value2.GetText(job)));
 				((GetBaseClass)val6).AcceptNothing(true);
 				GetResult literalString = val6.GetLiteralString();
 				if ((int)literalString == 13)

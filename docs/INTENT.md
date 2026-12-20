@@ -88,4 +88,4 @@ Off by default. `LlmGate.Check` is evaluated every time: switched on, consent to
 
 ## What is not verified
 
-The Rhino layer (`RhinoIntent.cs`, `IntentHosts.cs`, `TerrainDo.cs`, `IntentDialog.cs`) compiles against RhinoCommon 8.0.23304.9001 and has never been run: the owner runs the steps of `docs/RHINO_VERIFICATION.md`, section M4-INTENT. The online language model was only tested against a fake client; no network call is made by any test. The grammar is rule-based: it covers the operations above and the phrasings of the dev and held-out sets, not all of English and French.
+The Rhino layer (`RhinoIntent.cs`, `IntentHosts.cs`, `TerrainDo.cs`, `IntentDialog.cs`) compiles against RhinoCommon 8.0.23304.9001 and has never been run: the owner runs the steps of `docs/RHINO_VERIFICATION.md`, section "Say it in words". The online language model was only tested against a fake client; no network call is made by any test. The grammar is rule-based: it covers the operations above and the phrasings of the dev and held-out sets, not all of English and French.

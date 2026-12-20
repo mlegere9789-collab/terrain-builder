@@ -33,3 +33,20 @@ instance state and exception type + message).
 The category is a keyword guess made when the line was generated; the authority is the fingerprint. What is NOT different on master and
 is asserted on every run: the documented E-1027 results (82,398 faces, Euler 2, volume 199,151.53 m3, geometry hash c6866ad2...,
 80,806 faces / 3a28da45..., adaptive 994b0c7e... / 337dfb71...) appear in the output of both sides.
+
+## ux-fix (branch fixb: beginner UX, localisation, docs) - intended differences, to be fingerprinted once after the fix branches are merged
+
+Measured on a heavily loaded machine (load average 20 to 37 on 4 cores) the end-to-end scenarios that already failed on `dc22388`
+(`estimate`, `contours`, `build-nurbs`, `export-all-formats`, `golden-*`) fail with the differences of the earlier modules (job JSON groups
+`Place`, `Env`, `Render`, `Intent`, `Plants`; `JobSha256` in every `terrahash.json`; credit wording): the allow-list of `dc22388` is older than the merges
+of Env, Render, Intent and Plants, so it has to be regenerated once for the whole tree. This branch adds these intended differences on top, each a deliberate change of wording or of help text and not of geometry or numbers:
+
+| where | what changed | reason |
+|---|---|---|
+| `terra manual` (HTML manual, `e2e|manual-en`), `Terra.Core.Manual` | counts of settings come from placeholders, the Commands table is one table with every command, new chapter "The messages you will meet first", a paragraph on `terra help` and `--lang` | F8, F10, F18, F12 |
+| string tables (`Terra.Strings.Strings.*.json`) and anything that prints them | new `cmd.*` and `cli.*` keys; plural marks settled when printed (`1 file(s)` prints `1 file`), `Localization.F`, `Msg.ToString` | F6, F12, F17 |
+| `terra` without a verb or with an unknown verb, `terra help`, `terra --version`, `--lang` | full help instead of the one-line list; exit 2 and a message for an unknown verb; a clean message and usage instead of a stack trace | F12 |
+| `Terra.Core.ReleaseNotes` | sections by version, French notes, `ForVersion` | F9 |
+| closed lists | `OptionRanges.Check` refuses a misspelled material, sky, provider id | F14 |
+
+Not changed: every geometry, hash, face count, volume and number of the build, verify and export pipeline (the documented E-1027 results are asserted on every run).
