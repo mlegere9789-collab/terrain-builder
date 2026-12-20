@@ -561,35 +561,13 @@ public sealed class Drawing2D
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(74, 6, stringBuilder2);
-		handler.AppendLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"");
-		handler.AppendFormatted(widthPx);
-		handler.AppendLiteral("\" height=\"");
-		handler.AppendFormatted(value);
-		handler.AppendLiteral("\" viewBox=\"");
-		handler.AppendFormatted(D(v));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(D(v2));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(D(num4));
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(D(num5));
-		handler.AppendLiteral("\">\n");
-		stringBuilder3.Append(ref handler);
+		stringBuilder3.Append($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{widthPx}\" height=\"{value}\" viewBox=\"{D(v)} {D(v2)} {D(num4)} {D(num5)}\">\n");
 		string value2 = (strokePx.HasValue ? (" stroke-width=\"" + D(strokePx.Value) + "\" vector-effect=\"non-scaling-stroke\"") : (" stroke-width=\"" + D(Math.Max(num, num2) / 1000.0) + "\""));
 		foreach (DrawLayer layer in Layers)
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(46, 3, stringBuilder2);
-			handler.AppendLiteral("<g id=\"");
-			handler.AppendFormatted(Xml(layer.Name));
-			handler.AppendLiteral("\" data-layer=\"");
-			handler.AppendFormatted(Xml(layer.Name));
-			handler.AppendLiteral("\" stroke=\"");
-			handler.AppendFormatted(layer.Hex);
-			handler.AppendLiteral("\" fill=\"none\">\n");
-			stringBuilder4.Append(ref handler);
+			stringBuilder4.Append($"<g id=\"{Xml(layer.Name)}\" data-layer=\"{Xml(layer.Name)}\" stroke=\"{layer.Hex}\" fill=\"none\">\n");
 			foreach (DrawItem item5 in Items.Where((DrawItem i) => i.Layer == layer.Name))
 			{
 				if (!(item5 is DrawPolyline drawPolyline))
@@ -600,42 +578,14 @@ public sealed class Drawing2D
 						{
 							stringBuilder2 = stringBuilder;
 							StringBuilder stringBuilder5 = stringBuilder2;
-							handler = new StringBuilder.AppendInterpolatedStringHandler(108, 7, stringBuilder2);
-							handler.AppendLiteral("<text transform=\"translate(");
-							handler.AppendFormatted(D(drawText.X));
-							handler.AppendLiteral(" ");
-							handler.AppendFormatted(D(-drawText.Y));
-							handler.AppendLiteral(") rotate(");
-							handler.AppendFormatted(D(-drawText.RotationDeg));
-							handler.AppendLiteral(")\" font-size=\"");
-							handler.AppendFormatted(D(drawText.Height));
-							handler.AppendLiteral("\" font-family=\"sans-serif\" fill=\"");
-							handler.AppendFormatted(layer.Hex);
-							handler.AppendLiteral("\" stroke=\"none\"");
-							handler.AppendFormatted(drawText.Centered ? " text-anchor=\"middle\" dominant-baseline=\"central\"" : "");
-							handler.AppendLiteral(">");
-							handler.AppendFormatted(Xml(drawText.Text));
-							handler.AppendLiteral("</text>\n");
-							stringBuilder5.Append(ref handler);
+							stringBuilder5.Append($"<text transform=\"translate({D(drawText.X)} {D(-drawText.Y)}) rotate({D(-drawText.RotationDeg)})\" font-size=\"{D(drawText.Height)}\" font-family=\"sans-serif\" fill=\"{layer.Hex}\" stroke=\"none\"{((drawText.Centered ? " text-anchor=\"middle\" dominant-baseline=\"central\"" : ""))}>{Xml(drawText.Text)}</text>\n");
 						}
 					}
 					else
 					{
 						stringBuilder2 = stringBuilder;
 						StringBuilder stringBuilder6 = stringBuilder2;
-						handler = new StringBuilder.AppendInterpolatedStringHandler(32, 5, stringBuilder2);
-						handler.AppendLiteral("<line x1=\"");
-						handler.AppendFormatted(D(drawLine.X0));
-						handler.AppendLiteral("\" y1=\"");
-						handler.AppendFormatted(D(-drawLine.Y0));
-						handler.AppendLiteral("\" x2=\"");
-						handler.AppendFormatted(D(drawLine.X1));
-						handler.AppendLiteral("\" y2=\"");
-						handler.AppendFormatted(D(-drawLine.Y1));
-						handler.AppendLiteral("\"");
-						handler.AppendFormatted(value2);
-						handler.AppendLiteral("/>\n");
-						stringBuilder6.Append(ref handler);
+						stringBuilder6.Append($"<line x1=\"{D(drawLine.X0)}\" y1=\"{D(-drawLine.Y0)}\" x2=\"{D(drawLine.X1)}\" y2=\"{D(-drawLine.Y1)}\"{value2}/>\n");
 					}
 				}
 				else
@@ -652,17 +602,7 @@ public sealed class Drawing2D
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder7 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(111, 4, stringBuilder2);
-			handler.AppendLiteral("<text x=\"");
-			handler.AppendFormatted(D(item));
-			handler.AppendLiteral("\" y=\"");
-			handler.AppendFormatted(D(-(item2 - num3 * 0.5)));
-			handler.AppendLiteral("\" font-size=\"");
-			handler.AppendFormatted(D(Math.Max(num, num2) * 0.012));
-			handler.AppendLiteral("\" font-family=\"sans-serif\" fill=\"#666666\" stroke=\"none\" data-layer=\"CREDIT\">");
-			handler.AppendFormatted(Xml(Terra.Core.Credit.Line(Credit)));
-			handler.AppendLiteral("</text>\n");
-			stringBuilder7.Append(ref handler);
+			stringBuilder7.Append($"<text x=\"{D(item)}\" y=\"{D(-(item2 - num3 * 0.5))}\" font-size=\"{D(Math.Max(num, num2) * 0.012)}\" font-family=\"sans-serif\" fill=\"#666666\" stroke=\"none\" data-layer=\"CREDIT\">{Xml(Terra.Core.Credit.Line(Credit))}</text>\n");
 		}
 		string text = stringBuilder.Append("</svg>\n").ToString();
 		if (Credit == null)

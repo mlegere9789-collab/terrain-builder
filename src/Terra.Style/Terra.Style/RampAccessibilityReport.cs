@@ -46,46 +46,16 @@ public sealed class RampAccessibilityReport
 		CultureInfo invariantCulture = CultureInfo.InvariantCulture;
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(83, 4, stringBuilder2);
-		handler.AppendLiteral("Ramp '");
-		handler.AppendFormatted(RampName);
-		handler.AppendLiteral("', ");
-		handler.AppendFormatted(Classes);
-		handler.AppendLiteral(" classes; minimum CIEDE2000 between adjacent classes (pass >= ");
-		handler.AppendFormatted(PassDeltaE.ToString("0.#", invariantCulture));
-		handler.AppendLiteral(", warn >= ");
-		handler.AppendFormatted(WarnDeltaE.ToString("0.#", invariantCulture));
-		handler.AppendLiteral("):");
-		stringBuilder3.AppendLine(ref handler);
+		stringBuilder3.AppendLine($"Ramp '{RampName}', {Classes} classes; minimum CIEDE2000 between adjacent classes (pass >= {PassDeltaE.ToString("0.#", invariantCulture)}, warn >= {WarnDeltaE.ToString("0.#", invariantCulture)}):");
 		foreach (RampConditionResult result in Results)
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(41, 7, stringBuilder2);
-			handler.AppendLiteral("  ");
-			handler.AppendFormatted<string>(result.Condition, -14);
-			handler.AppendLiteral(" min ");
-			handler.AppendFormatted<string>(result.MinDeltaE.ToString("0.00", invariantCulture), 6);
-			handler.AppendLiteral("  mean ");
-			handler.AppendFormatted<string>(result.MeanDeltaE.ToString("0.00", invariantCulture), 6);
-			handler.AppendLiteral("  worst pair at ");
-			handler.AppendFormatted(result.WorstFromZ.ToString("0.###", invariantCulture));
-			handler.AppendLiteral(" and ");
-			handler.AppendFormatted(result.WorstToZ.ToString("0.###", invariantCulture));
-			handler.AppendLiteral(" m  ");
-			handler.AppendFormatted(result.LightnessMonotone ? "lightness monotone" : "lightness NOT monotone");
-			handler.AppendLiteral("  ");
-			handler.AppendFormatted(result.Verdict);
-			stringBuilder4.AppendLine(ref handler);
+			stringBuilder4.AppendLine($"  {result.Condition,-14} min {result.MinDeltaE.ToString("0.00", invariantCulture),6}  mean {result.MeanDeltaE.ToString("0.00", invariantCulture),6}  worst pair at {result.WorstFromZ.ToString("0.###", invariantCulture)} and {result.WorstToZ.ToString("0.###", invariantCulture)} m  {((result.LightnessMonotone ? "lightness monotone" : "lightness NOT monotone"))}  {result.Verdict}");
 		}
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder5 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(27, 2, stringBuilder2);
-		handler.AppendLiteral("Score (worst condition): ");
-		handler.AppendFormatted(Score.ToString("0.00", invariantCulture));
-		handler.AppendLiteral("  ");
-		handler.AppendFormatted(Passed ? "PASS" : "FAIL");
-		stringBuilder5.AppendLine(ref handler);
+		stringBuilder5.AppendLine($"Score (worst condition): {Score.ToString("0.00", invariantCulture)}  {((Passed ? "PASS" : "FAIL"))}");
 		return stringBuilder.ToString();
 	}
 
@@ -139,13 +109,7 @@ public sealed class RampAccessibilityReport
 		int label = 110;
 		StringBuilder sb = new StringBuilder();
 		StringBuilder stringBuilder = sb;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(100, 2, stringBuilder);
-		handler.AppendLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"");
-		handler.AppendFormatted(widthPx + label + 12);
-		handler.AppendLiteral("\" height=\"");
-		handler.AppendFormatted(value);
-		handler.AppendLiteral("\" font-family=\"sans-serif\" font-size=\"12\">\n");
-		stringBuilder.Append(ref handler);
+		stringBuilder.Append($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{widthPx + label + 12}\" height=\"{value}\" font-family=\"sans-serif\" font-size=\"12\">\n");
 		Row(0, "normal", Colors, "");
 		for (int i = 0; i < Results.Count; i++)
 		{
@@ -157,45 +121,19 @@ public sealed class RampAccessibilityReport
 			int num = 6 + idx * (rowPx + 6);
 			StringBuilder stringBuilder2 = sb;
 			StringBuilder stringBuilder3 = stringBuilder2;
-			StringBuilder.AppendInterpolatedStringHandler handler2 = new StringBuilder.AppendInterpolatedStringHandler(25, 2, stringBuilder2);
-			handler2.AppendLiteral("<text x=\"4\" y=\"");
-			handler2.AppendFormatted(num + rowPx / 2 + 4);
-			handler2.AppendLiteral("\">");
-			handler2.AppendFormatted(name);
-			handler2.AppendLiteral("</text>\n");
-			stringBuilder3.Append(ref handler2);
+			stringBuilder3.Append($"<text x=\"4\" y=\"{num + rowPx / 2 + 4}\">{name}</text>\n");
 			double num2 = (double)widthPx / (double)cols.Length;
 			for (int j = 0; j < cols.Length; j++)
 			{
 				stringBuilder2 = sb;
 				StringBuilder stringBuilder4 = stringBuilder2;
-				handler2 = new StringBuilder.AppendInterpolatedStringHandler(45, 5, stringBuilder2);
-				handler2.AppendLiteral("<rect x=\"");
-				handler2.AppendFormatted(((double)label + (double)j * num2).ToString("0.##", inv));
-				handler2.AppendLiteral("\" y=\"");
-				handler2.AppendFormatted(num);
-				handler2.AppendLiteral("\" width=\"");
-				handler2.AppendFormatted((num2 + 0.5).ToString("0.##", inv));
-				handler2.AppendLiteral("\" height=\"");
-				handler2.AppendFormatted(rowPx);
-				handler2.AppendLiteral("\" fill=\"");
-				handler2.AppendFormatted(cols[j].Hex);
-				handler2.AppendLiteral("\"/>\n");
-				stringBuilder4.Append(ref handler2);
+				stringBuilder4.Append($"<rect x=\"{((double)label + (double)j * num2).ToString("0.##", inv)}\" y=\"{num}\" width=\"{(num2 + 0.5).ToString("0.##", inv)}\" height=\"{rowPx}\" fill=\"{cols[j].Hex}\"/>\n");
 			}
 			if (verdict.Length > 0)
 			{
 				stringBuilder2 = sb;
 				StringBuilder stringBuilder5 = stringBuilder2;
-				handler2 = new StringBuilder.AppendInterpolatedStringHandler(38, 3, stringBuilder2);
-				handler2.AppendLiteral("<text x=\"");
-				handler2.AppendFormatted(label + widthPx + 4);
-				handler2.AppendLiteral("\" y=\"");
-				handler2.AppendFormatted(num + rowPx / 2 + 4);
-				handler2.AppendLiteral("\" font-size=\"9\">");
-				handler2.AppendFormatted(verdict);
-				handler2.AppendLiteral("</text>\n");
-				stringBuilder5.Append(ref handler2);
+				stringBuilder5.Append($"<text x=\"{label + widthPx + 4}\" y=\"{num + rowPx / 2 + 4}\" font-size=\"9\">{verdict}</text>\n");
 			}
 		}
 	}

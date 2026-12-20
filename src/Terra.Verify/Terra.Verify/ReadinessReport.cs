@@ -48,49 +48,20 @@ public sealed class ReadinessReport
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(20, 2, stringBuilder2);
-		handler.AppendLiteral("Machine check for ");
-		handler.AppendFormatted(Profile.Name);
-		handler.AppendLiteral(": ");
-		handler.AppendFormatted(Verdict);
-		stringBuilder3.AppendLine(ref handler);
+		stringBuilder3.AppendLine($"Machine check for {Profile.Name}: {Verdict}");
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder4 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(45, 6, stringBuilder2);
-		handler.AppendLiteral("Model size ");
-		handler.AppendFormatted(SizeMm.x, "F1");
-		handler.AppendLiteral(" x ");
-		handler.AppendFormatted(SizeMm.y, "F1");
-		handler.AppendLiteral(" x ");
-		handler.AppendFormatted(SizeMm.z, "F1");
-		handler.AppendLiteral(" mm; build volume ");
-		handler.AppendFormatted(Profile.BuildX, "F0");
-		handler.AppendLiteral(" x ");
-		handler.AppendFormatted(Profile.BuildY, "F0");
-		handler.AppendLiteral(" x ");
-		handler.AppendFormatted(Profile.BuildZ, "F0");
-		handler.AppendLiteral(" mm.");
-		stringBuilder4.AppendLine(ref handler);
+		stringBuilder4.AppendLine($"Model size {SizeMm.x:F1} x {SizeMm.y:F1} x {SizeMm.z:F1} mm; build volume {Profile.BuildX:F0} x {Profile.BuildY:F0} x {Profile.BuildZ:F0} mm.");
 		foreach (ReadinessFinding finding in Findings)
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder5 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(5, 3, stringBuilder2);
-			handler.AppendLiteral("[");
-			handler.AppendFormatted(finding.Status);
-			handler.AppendLiteral("] ");
-			handler.AppendFormatted(finding.Title);
-			handler.AppendLiteral(": ");
-			handler.AppendFormatted(finding.Detail);
-			stringBuilder5.AppendLine(ref handler);
+			stringBuilder5.AppendLine($"[{finding.Status}] {finding.Title}: {finding.Detail}");
 			if (finding.Suggestion.Length > 0 && finding.Status != "OK")
 			{
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder6 = stringBuilder2;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(20, 1, stringBuilder2);
-				handler.AppendLiteral("        Suggestion: ");
-				handler.AppendFormatted(finding.Suggestion);
-				stringBuilder6.AppendLine(ref handler);
+				stringBuilder6.AppendLine($"        Suggestion: {finding.Suggestion}");
 			}
 		}
 		return stringBuilder.ToString();
@@ -101,36 +72,12 @@ public sealed class ReadinessReport
 		StringBuilder stringBuilder = new StringBuilder("<!doctype html><html><head><meta charset=\"utf-8\"><title>Machine check</title><style>body{font:14px system-ui,sans-serif;max-width:860px;margin:2em auto}.FAIL{color:#b3261e;font-weight:700}.WARN{color:#8a5a00;font-weight:600}.OK{color:#1b7f3a}.INFO{color:#555}td,th{border:1px solid #ccd;padding:4px 8px;text-align:left}table{border-collapse:collapse}</style></head><body>");
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(142, 5, stringBuilder2);
-		handler.AppendLiteral("<h1>Machine check: ");
-		handler.AppendFormatted(E(Profile.Name));
-		handler.AppendLiteral("</h1><p><b>");
-		handler.AppendFormatted(E(Verdict));
-		handler.AppendLiteral("</b>. Model ");
-		handler.AppendFormatted(SizeMm.x, "F1");
-		handler.AppendLiteral(" x ");
-		handler.AppendFormatted(SizeMm.y, "F1");
-		handler.AppendLiteral(" x ");
-		handler.AppendFormatted(SizeMm.z, "F1");
-		handler.AppendLiteral(" mm.</p><table><tr><th>Check</th><th>Result</th><th>What it means</th><th>Suggestion</th></tr>");
-		stringBuilder3.Append(ref handler);
+		stringBuilder3.Append($"<h1>Machine check: {E(Profile.Name)}</h1><p><b>{E(Verdict)}</b>. Model {SizeMm.x:F1} x {SizeMm.y:F1} x {SizeMm.z:F1} mm.</p><table><tr><th>Check</th><th>Result</th><th>What it means</th><th>Suggestion</th></tr>");
 		foreach (ReadinessFinding finding in Findings)
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(54, 5, stringBuilder2);
-			handler.AppendLiteral("<tr><td>");
-			handler.AppendFormatted(E(finding.Title));
-			handler.AppendLiteral("</td><td class=\"");
-			handler.AppendFormatted(finding.Status);
-			handler.AppendLiteral("\">");
-			handler.AppendFormatted(finding.Status);
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(E(finding.Detail));
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(E((finding.Status == "OK") ? "" : finding.Suggestion));
-			handler.AppendLiteral("</td></tr>");
-			stringBuilder4.Append(ref handler);
+			stringBuilder4.Append($"<tr><td>{E(finding.Title)}</td><td class=\"{finding.Status}\">{finding.Status}</td><td>{E(finding.Detail)}</td><td>{((E((finding.Status == "OK") ? "" : finding.Suggestion)))}</td></tr>");
 		}
 		return stringBuilder.Append("</table></body></html>").ToString();
 		static string E(string s)

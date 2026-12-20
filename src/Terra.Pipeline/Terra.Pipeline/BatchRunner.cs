@@ -114,10 +114,7 @@ public static class BatchRunner
 				StringBuilder stringBuilder = new StringBuilder();
 				StringBuilder stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder3 = stringBuilder2;
-				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(4, 1, stringBuilder2);
-				handler.AppendLiteral("job ");
-				handler.AppendFormatted(text2);
-				stringBuilder3.AppendLine(ref handler);
+				stringBuilder3.AppendLine($"job {text2}");
 				JobRunSummary jobRunSummary;
 				try
 				{
@@ -132,26 +129,12 @@ public static class BatchRunner
 				}
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder4 = stringBuilder2;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(30, 4, stringBuilder2);
-				handler.AppendLiteral("status ");
-				handler.AppendFormatted(jobRunSummary.Status);
-				handler.AppendLiteral("; exit code ");
-				handler.AppendFormatted(jobRunSummary.ExitCode);
-				handler.AppendLiteral("; ");
-				handler.AppendFormatted(jobRunSummary.Seconds, "F2");
-				handler.AppendLiteral(" s; hash ");
-				handler.AppendFormatted(jobRunSummary.Hash);
-				stringBuilder4.AppendLine(ref handler);
+				stringBuilder4.AppendLine($"status {jobRunSummary.Status}; exit code {jobRunSummary.ExitCode}; {jobRunSummary.Seconds:F2} s; hash {jobRunSummary.Hash}");
 				if (jobRunSummary.Error != null)
 				{
 					stringBuilder2 = stringBuilder;
 					StringBuilder stringBuilder5 = stringBuilder2;
-					handler = new StringBuilder.AppendInterpolatedStringHandler(8, 2, stringBuilder2);
-					handler.AppendLiteral("error ");
-					handler.AppendFormatted(jobRunSummary.ErrorCode);
-					handler.AppendLiteral(": ");
-					handler.AppendFormatted(jobRunSummary.Error);
-					stringBuilder5.AppendLine(ref handler);
+					stringBuilder5.AppendLine($"error {jobRunSummary.ErrorCode}: {jobRunSummary.Error}");
 				}
 				foreach (string message in jobRunSummary.Messages)
 				{

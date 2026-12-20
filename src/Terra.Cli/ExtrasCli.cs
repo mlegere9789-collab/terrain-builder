@@ -317,17 +317,7 @@ internal static class ExtrasCli
 				double num3 = list.Min((IReadOnlyList<(double x, double y, double z)> p) => p.Min(((double x, double y, double z) q) => q.y));
 				double num4 = list.Max((IReadOnlyList<(double x, double y, double z)> p) => p.Max(((double x, double y, double z) q) => q.y));
 				StringBuilder stringBuilder2 = stringBuilder.Clear();
-				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(55, 4, stringBuilder2);
-				handler.AppendLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"");
-				handler.AppendFormatted(num.ToString("R", CultureInfo.InvariantCulture));
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted((-num4).ToString("R", CultureInfo.InvariantCulture));
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted((num2 - num).ToString("R", CultureInfo.InvariantCulture));
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted((num4 - num3).ToString("R", CultureInfo.InvariantCulture));
-				handler.AppendLiteral("\">\n");
-				stringBuilder2.Append(ref handler);
+				stringBuilder2.Append($"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{num.ToString("R", CultureInfo.InvariantCulture)} {(-num4).ToString("R", CultureInfo.InvariantCulture)} {(num2 - num).ToString("R", CultureInfo.InvariantCulture)} {(num4 - num3).ToString("R", CultureInfo.InvariantCulture)}\">\n");
 				foreach (IReadOnlyList<(double, double, double)> item2 in list)
 				{
 					stringBuilder.Append("<polyline fill=\"none\" stroke=\"black\" stroke-width=\"" + label.Value.StrokeWidth.ToString("R", CultureInfo.InvariantCulture) + "\" points=\"" + string.Join(" ", item2.Select<(double, double, double), string>(((double x, double y, double z) q) => q.x.ToString("R", CultureInfo.InvariantCulture) + "," + (-q.y).ToString("R", CultureInfo.InvariantCulture))) + "\"/>\n");
