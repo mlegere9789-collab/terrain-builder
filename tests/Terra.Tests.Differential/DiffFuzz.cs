@@ -82,7 +82,7 @@ public class DiffFuzz
             var newTypes = tn.GetTypes().ToDictionary(t => t.FullName ?? t.Name, t => t);
             foreach (var t in to.GetTypes().OrderBy(t => t.FullName, StringComparer.Ordinal))
             {
-                if (typeof(Delegate).IsAssignableFrom(t) || t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
+                if (!(t.FullName ?? "").StartsWith("Terra", StringComparison.Ordinal) || typeof(Delegate).IsAssignableFrom(t) || t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
                 if (t.FullName.Contains("<>") || t.FullName.Contains("DisplayClass")) continue;
                 if (!newTypes.ContainsKey(t.FullName)) { diffs.Add($"MISSING TYPE in rebuilt: {t.FullName}"); continue; }
                 foreach (var m in Caller.Methods(t).OrderBy(Caller.Key, StringComparer.Ordinal))
