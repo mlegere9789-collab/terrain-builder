@@ -314,7 +314,7 @@ public static class PipelineRunner
 					}
 				}
 				List<AuditItem> list7 = new List<AuditItem>();
-				List<(string, string)> list8 = new List<(string, string)>();
+				List<(string Name, string Product)> list8 = new List<(string Name, string Product)>();
 				for (int j = 0; j < list4.Count && j < list.Count; j++)
 				{
 					if (list[j].LoadError == null && list[j].NameInfo == null)
@@ -322,7 +322,7 @@ public static class PipelineRunner
 						list8.Add((list[j].Name, (list4[j].Product ?? "MNT").Trim().ToUpperInvariant()));
 					}
 				}
-				List<string> list9 = list8.Select<(string, string), string>(((string Name, string Product) d) => d.Product).Concat(from t in list
+				List<string> list9 = list8.Select<(string Name, string Product), string>(((string Name, string Product) d) => d.Product).Concat(from t in list
 					where t.LoadError == null && t.NameInfo != null
 					select t.NameInfo.Product.ToUpperInvariant()).Distinct()
 					.OrderBy<string, string>((string x) => x, StringComparer.Ordinal)
@@ -330,10 +330,10 @@ public static class PipelineRunner
 				if (list9.Count > 1 && !auditReport2.Items.Any((AuditItem x) => x.Id == "T-04"))
 				{
 					list7.Add(new AuditItem("T-04", "Mixed product types", "BLOCK", "sources of " + string.Join(", ", list9) + " are present: " + string.Join("; ", from g in (from d in list8
-							group d by d.Product).OrderBy<IGrouping<string, (string, string)>, string>((IGrouping<string, (string Name, string Product)> g) => g.Key, StringComparer.Ordinal)
+							group d by d.Product).OrderBy<IGrouping<string, (string Name, string Product)>, string>((IGrouping<string, (string Name, string Product)> g) => g.Key, StringComparer.Ordinal)
 						select g.Key + ": " + string.Join(", ", g.Select(((string Name, string Product) d) => d.Name))), PolicyMessages.E206(string.Join(", ", list9))));
 				}
-				foreach (var item4 in list8.Where<(string, string)>(((string Name, string Product) d) => !ao2.AcceptedProducts.Contains<string>(d.Product, StringComparer.OrdinalIgnoreCase)))
+				foreach (var item4 in list8.Where<(string Name, string Product)>(((string Name, string Product) d) => !ao2.AcceptedProducts.Contains<string>(d.Product, StringComparer.OrdinalIgnoreCase)))
 				{
 					list7.Add(new AuditItem("A-06b", "Product type: " + item4.Item1, "WARN", item4.Item2 + " is not bare earth (declared in the job)", Messages.W303(item4.Item2)));
 				}
@@ -1168,20 +1168,20 @@ public static class PipelineRunner
 			EnsureFile(item);
 			double[] bounds = item.Bounds;
 			(double, double, double, double)? bounds2 = ((bounds != null && bounds.Length == 4) ? new(double, double, double, double)?((bounds[0], bounds[1], bounds[2], bounds[3])) : null);
+			List<GcpSpec> gcps = item.Gcps;
+			int[] noDataColor = item.NoDataColor;
 			ImageLoadOptions obj = new ImageLoadOptions
 			{
 				Bounds = bounds2,
 				FitTo = (item.FitToArea ? tuple : null),
 				Crs = item.Crs,
 				ModelCrs = ((res.Source.Info.Horizontal.Length > 0) ? res.Source.Info.Horizontal : "EPSG:2154"),
-				Area = ((aoi == null) ? null : new(double, double, double, double)?((aoi.XMin, aoi.YMin, aoi.XMax, aoi.YMax)))
+				Area = ((aoi == null) ? null : new(double, double, double, double)?((aoi.XMin, aoi.YMin, aoi.XMax, aoi.YMax))),
+				Gcps = ((gcps != null && gcps.Count > 0) ? item.Gcps.Select((GcpSpec g) => new Gcp(g.Col, g.Row, g.X, g.Y)).ToList() : null),
+				GcpModel = (Enum.TryParse<GcpModel>(item.GcpModel, ignoreCase: true, out var result) ? result : GcpModel.Auto),
+				NoDataColor = ((noDataColor != null && noDataColor.Length == 3) ? new(byte, byte, byte)?(((byte)noDataColor[0], (byte)noDataColor[1], (byte)noDataColor[2])) : null),
+				NoDataTolerance = item.NoDataTolerance
 			};
-			List<GcpSpec> gcps = item.Gcps;
-			obj.Gcps = ((gcps != null && gcps.Count > 0) ? item.Gcps.Select((GcpSpec g) => new Gcp(g.Col, g.Row, g.X, g.Y)).ToList() : null);
-			obj.GcpModel = (Enum.TryParse<GcpModel>(item.GcpModel, ignoreCase: true, out var result) ? result : GcpModel.Auto);
-			int[] noDataColor = item.NoDataColor;
-			obj.NoDataColor = ((noDataColor != null && noDataColor.Length == 3) ? new(byte, byte, byte)?(((byte)noDataColor[0], (byte)noDataColor[1], (byte)noDataColor[2])) : null);
-			obj.NoDataTolerance = item.NoDataTolerance;
 			ImageLoadOptions o = obj;
 			GeoImage geoImage = ImageLoader.Load(item.Path, o);
 			string text = CheckHash(item);
@@ -1291,27 +1291,6 @@ public static class PipelineRunner
 		string name = LayerScheme.Name(part.Name, part.Surface.ModeLabel, part.EffectiveError, res.Transform.Exaggeration, null);
 		_ = part.Surface.ModeLabel == "EXACT";
 		bool flag = !audit.Items.Any((AuditItem i) => i.Id == "A-06b" && i.Status == "WARN");
-		VerifyContext verifyContext = new VerifyContext();
-		verifyContext.Mode = part.Surface.ModeLabel;
-		verifyContext.Tolerance = job.Verify.Tolerance + part.PrecisionTolerance;
-		verifyContext.PrecisionTolerance = part.PrecisionTolerance;
-		verifyContext.Slack = part.PrecisionSlack;
-		verifyContext.ExtraTopArea = part.EdgeInterpolation?.Area ?? 0.0;
-		verifyContext.SnapToNodes = job.SnapToNodes;
-		verifyContext.MaxError = part.EffectiveError;
-		verifyContext.PlacementDeviation = audit.PlacementDeviation;
-		verifyContext.SeamsExact = audit.SeamsExact;
-		verifyContext.SeamRatioOk = audit.SeamRatioOk;
-		verifyContext.SeamDetail = audit.SeamDetail;
-		verifyContext.NodataNodes = num;
-		verifyContext.NodataFilled = nodataFilled;
-		verifyContext.FilledNodes = hashSet;
-		verifyContext.ExaggerationStamped = ExaggerationStamp.Matches(name, res.Transform.Exaggeration) && ExaggerationStamp.Matches(part.ObjectName, res.Transform.Exaggeration);
-		verifyContext.PreviousHash = prev;
-		verifyContext.ProductIsGround = flag;
-		verifyContext.Product = (flag ? "MNT" : "not MNT");
-		verifyContext.TerrainTriangleCount = (part.IsSolid ? new int?(part.TopTriangleCount) : null);
-		VerifyContext verifyContext2 = verifyContext;
 		bool flag2 = part.Solid != null;
 		if (flag2)
 		{
@@ -1329,15 +1308,36 @@ public static class PipelineRunner
 			}
 			flag2 = flag3;
 		}
-		verifyContext2.ExpectGenusZero = flag2 && part.Surface.NodeToVertex.Window.Count > 0 && job.Aoi.Shape != AoiShape.Polygon;
-		verifyContext.Tolerances = part.Surface.Tin?.Tolerance;
-		verifyContext.BreakPaths = part.Surface.Tin?.Paths;
-		verifyContext.BreakWindow = part.Surface.Window;
-		verifyContext.ExtraNotes = PrecisionAndEdgeNotes(job, part, ExtraNotesFor(res, part));
 		IReadOnlyList<DiagonalRuleRow> ruleTable = res.RuleTable;
-		verifyContext.ExtraTables = ((ruleTable == null || ruleTable.Count <= 0) ? null : new ReportTable[1] { DiagonalRuleTable.ToReportTable(ruleTable, job.Surface.Diagonal) });
-		verifyContext.Base = SolidSpecFor(job, part);
-		return verifyContext;
+		return new VerifyContext
+		{
+			Mode = part.Surface.ModeLabel,
+			Tolerance = job.Verify.Tolerance + part.PrecisionTolerance,
+			PrecisionTolerance = part.PrecisionTolerance,
+			Slack = part.PrecisionSlack,
+			ExtraTopArea = part.EdgeInterpolation?.Area ?? 0.0,
+			SnapToNodes = job.SnapToNodes,
+			MaxError = part.EffectiveError,
+			PlacementDeviation = audit.PlacementDeviation,
+			SeamsExact = audit.SeamsExact,
+			SeamRatioOk = audit.SeamRatioOk,
+			SeamDetail = audit.SeamDetail,
+			NodataNodes = num,
+			NodataFilled = nodataFilled,
+			FilledNodes = hashSet,
+			ExaggerationStamped = ExaggerationStamp.Matches(name, res.Transform.Exaggeration) && ExaggerationStamp.Matches(part.ObjectName, res.Transform.Exaggeration),
+			PreviousHash = prev,
+			ProductIsGround = flag,
+			Product = (flag ? "MNT" : "not MNT"),
+			TerrainTriangleCount = (part.IsSolid ? new int?(part.TopTriangleCount) : null),
+			ExpectGenusZero = flag2 && part.Surface.NodeToVertex.Window.Count > 0 && job.Aoi.Shape != AoiShape.Polygon,
+			Tolerances = part.Surface.Tin?.Tolerance,
+			BreakPaths = part.Surface.Tin?.Paths,
+			BreakWindow = part.Surface.Window,
+			ExtraNotes = PrecisionAndEdgeNotes(job, part, ExtraNotesFor(res, part)),
+			ExtraTables = ((ruleTable == null || ruleTable.Count <= 0) ? null : new ReportTable[1] { DiagonalRuleTable.ToReportTable(ruleTable, job.Surface.Diagonal) }),
+			Base = SolidSpecFor(job, part),
+		};
 	}
 
 	public static SolidSpec? SolidSpecFor(Job job, ModelPart part)

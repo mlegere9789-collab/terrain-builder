@@ -102,9 +102,7 @@ public static class DataOpsStage
 				GridWindow gridWindow3;
 				if (!flag)
 				{
-					GridWindow gridWindow2 = new GridWindow(Math.Min(w.Col0, gridWindow.Col0), Math.Min(w.Row0, gridWindow.Row0), 0, 0);
-					gridWindow2.Cols = Math.Max(w.Col1, gridWindow.Col1) - Math.Min(w.Col0, gridWindow.Col0);
-					gridWindow2.Rows = Math.Max(w.Row1, gridWindow.Row1) - Math.Min(w.Row0, gridWindow.Row0);
+					GridWindow gridWindow2 = new GridWindow(Math.Min(w.Col0, gridWindow.Col0), Math.Min(w.Row0, gridWindow.Row0), Math.Max(w.Col1, gridWindow.Col1) - Math.Min(w.Col0, gridWindow.Col0), Math.Max(w.Row1, gridWindow.Row1) - Math.Min(w.Row0, gridWindow.Row0));
 					gridWindow3 = gridWindow2;
 				}
 				else
@@ -249,18 +247,20 @@ public static class DataOpsStage
 			elevationSource3 = elevationSource2;
 		}
 		IElevationSource verifySource = elevationSource3;
-		DataOpsState dataOpsState = new DataOpsState();
-		dataOpsState.BuildSource = buildSource;
-		dataOpsState.VerifySource = verifySource;
-		dataOpsState.Window = w;
-		dataOpsState.Smoothing = smoothingReport;
-		dataOpsState.Water = waterReport;
-		dataOpsState.Fill = fillReport;
-		dataOpsState.FilledNode = array8;
-		dataOpsState.WaterNode = array5;
-		dataOpsState.MaxChangeFromSource = num;
-		dataOpsState.NodesChangedFromSource = num2;
-		dataOpsState.NewFill = flag2;
+		DataOpsState dataOpsState = new DataOpsState
+		{
+			BuildSource = buildSource,
+			VerifySource = verifySource,
+			Window = w,
+			Smoothing = smoothingReport,
+			Water = waterReport,
+			Fill = fillReport,
+			FilledNode = array8,
+			WaterNode = array5,
+			MaxChangeFromSource = num,
+			NodesChangedFromSource = num2,
+			NewFill = flag2,
+		};
 		dataOpsState.Notes.AddRange(list);
 		dataOpsState.Stamps.AddRange(list2);
 		return dataOpsState;
