@@ -185,39 +185,3 @@ public sealed class QuakeEvent
 	/// <summary>Distance from the site in kilometres (set by the analysis).</summary>
 	public double DistanceKm { get; set; }
 }
-
-/// <summary>A place found by the place search.</summary>
-public sealed class PlaceMatch
-{
-	public string Name { get; set; } = "";
-
-	public double Latitude { get; set; }
-
-	public double Longitude { get; set; }
-
-	public double ElevationM { get; set; } = double.NaN;
-
-	public string Country { get; set; } = "";
-
-	public string Admin { get; set; } = "";
-
-	public string Timezone { get; set; } = "";
-
-	public long Population { get; set; }
-
-	public string Label => Name + (string.IsNullOrEmpty(Admin) || Admin == Name ? "" : ", " + Admin) + (string.IsNullOrEmpty(Country) ? "" : ", " + Country);
-
-	public EnvPlace ToPlace()
-	{
-		return new EnvPlace
-		{
-			Name = Name,
-			Latitude = Latitude,
-			Longitude = Longitude,
-			ElevationM = double.IsNaN(ElevationM) ? (double?)null : ElevationM,
-			Source = EnvPlaceSource.Search,
-			Region = string.Join(", ", new[] { Admin, Country }.Where((string s) => !string.IsNullOrEmpty(s) && s != Name)),
-			ZoneHint = Timezone
-		};
-	}
-}

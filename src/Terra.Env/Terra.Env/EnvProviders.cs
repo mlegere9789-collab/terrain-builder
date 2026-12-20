@@ -74,6 +74,9 @@ public sealed class EnvProvider
 	/// <summary>Largest answer accepted, in bytes.</summary>
 	public long MaxBytes { get; set; } = 16L * 1024 * 1024;
 
+	/// <summary>"" = the address and the shape of the answer come from the provider's public documentation and were not called by the builder; otherwise a date and what was called.</summary>
+	public string Checked { get; set; } = "";
+
 	/// <summary>True when the data covers the whole Earth (false: only some regions; the report then says what is covered).</summary>
 	public bool Global { get; set; } = true;
 
@@ -101,7 +104,7 @@ public static class EnvProviderRegistry
 
 	private static readonly List<EnvProvider> Extra = new List<EnvProvider>();
 
-	/// <summary>The built-in providers: Open-Meteo (forecast, archive, elevation, place search), ISRIC SoilGrids and the USGS earthquake catalogue.</summary>
+	/// <summary>The built-in providers: Open-Meteo (forecast, archive, elevation), OpenStreetMap Nominatim (place search, the same service the place module uses), ISRIC SoilGrids and the USGS earthquake catalogue.</summary>
 	public static readonly IReadOnlyList<EnvProvider> Builtin = new List<EnvProvider>
 	{
 		new EnvProvider
@@ -169,24 +172,24 @@ public static class EnvProviderRegistry
 		},
 		new EnvProvider
 		{
-			Id = "open-meteo-geocoding",
-			Name = "Open-Meteo place search",
+			Id = "osm-nominatim",
+			Name = "OpenStreetMap Nominatim place search",
 			Topic = EnvTopic.Place,
-			Host = "geocoding-api.open-meteo.com",
-			PathPrefix = "/v1/search",
+			Host = "nominatim.openstreetmap.org",
+			PathPrefix = "/search",
 			Sends = EnvSends.PlaceText,
-			PurposeEn = "finding a place by its name",
-			PurposeFr = "la recherche d'un lieu par son nom",
-			UseNoteEn = "The free service is for non-commercial use.",
-			UseNoteFr = "Le service gratuit est réservé à un usage non commercial.",
-			Licence = "CC BY 4.0; GeoNames",
-			LicenceUrl = "https://open-meteo.com/en/license",
-			Credit = "Place names: GeoNames (CC BY 4.0) via Open-Meteo.com",
-			TermsUrl = "https://open-meteo.com/en/terms",
-			MinIntervalMs = 1000,
+			PurposeEn = "finding a place by its name when it is not in the built-in list",
+			PurposeFr = "la recherche d'un lieu par son nom quand il n'est pas dans la liste intégrée",
+			UseNoteEn = "A public service with a usage policy: at most one request per second and no bulk use.",
+			UseNoteFr = "Un service public avec une politique d'usage : au plus une requête par seconde et pas d'usage en masse.",
+			Licence = "ODbL 1.0",
+			LicenceUrl = "https://www.openstreetmap.org/copyright",
+			Credit = "Place search: \u00A9 OpenStreetMap contributors (ODbL)",
+			TermsUrl = "https://operations.osmfoundation.org/policies/nominatim/",
+			MinIntervalMs = 1100,
 			FreshHours = 24 * 365,
 			MaxBytes = 512L * 1024,
-			ExampleUrl = "https://geocoding-api.open-meteo.com/v1/search?name=Kyoto&count=5&language=en&format=json"
+			ExampleUrl = "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Kyoto"
 		},
 		new EnvProvider
 		{

@@ -19,10 +19,7 @@ public sealed class EnvHttpResponse
 
 	public string Body { get; set; } = "";
 
-	/// <summary>The Location header of a redirect, or empty.</summary>
-	public string Location { get; set; } = "";
-
-	/// <summary>The Retry-After header in seconds, or 0.</summary>
+	/// <summary>The Retry-After header in seconds, or 0 when the transport does not report it.</summary>
 	public int RetryAfterSeconds { get; set; }
 }
 
@@ -41,18 +38,43 @@ public interface IEnvTransport
 	EnvHttpResponse Get(Uri url, string userAgent, int timeoutSeconds, long maxBytes, CancellationToken ct);
 }
 
-/// <summary>HTTPS over System.Net.Http with the system proxy, no automatic redirects (the client checks every redirect itself) and a limit on the size of the answer.</summary>
+/// <summary>An answer that grows past the limit stops the download.</summary>
+internal sealed class LimitedStream : MemoryStream
+{
+	private readonly long _max;
+
+	public LimitedStream(long max)
+	{
+		_max = max;
+	}
+
+	public override void Write(byte[] buffer, int offset, int count)
+	{
+		if (Length + count > _max)
+		{
+			throw new EnvTransportException("the answer is larger than the limit of " + (_max / 1024).ToString(CultureInfo.InvariantCulture) + " KB");
+		}
+		base.Write(buffer, offset, count);
+	}
+}
+
+/// <summary>
+/// The real network layer: the place module's <see cref="Terra.AnyPlace.HttpBlobGet"/> (one HTTP implementation for the whole plug-in), on a client that
+/// does not follow redirects, so that no request can leave for an address the registry does not know. A redirect is reported as a failure.
+/// </summary>
 public sealed class HttpEnvTransport : IEnvTransport
 {
-	private static readonly HttpClient Http = Create();
+	private static readonly System.Net.Http.HttpClient Http = Create();
 
-	private static HttpClient Create()
+	private static readonly Terra.AnyPlace.HttpBlobGet Blob = new Terra.AnyPlace.HttpBlobGet(Http);
+
+	private static System.Net.Http.HttpClient Create()
 	{
 #if TERRA_NETFX
-		ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;
+		System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072;
 #endif
-		HttpClientHandler h = new HttpClientHandler { AllowAutoRedirect = false };
-		return new HttpClient(h) { Timeout = Timeout.InfiniteTimeSpan };
+		System.Net.Http.HttpClientHandler h = new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false };
+		return new System.Net.Http.HttpClient(h) { Timeout = Timeout.InfiniteTimeSpan };
 	}
 
 	public EnvHttpResponse Get(Uri url, string userAgent, int timeoutSeconds, long maxBytes, CancellationToken ct)
@@ -62,43 +84,15 @@ public sealed class HttpEnvTransport : IEnvTransport
 			timeout.CancelAfter(TimeSpan.FromSeconds(Math.Max(1, timeoutSeconds)));
 			try
 			{
-				using (HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, url))
+				using (LimitedStream ms = new LimitedStream(maxBytes))
 				{
-					req.Headers.TryAddWithoutValidation("User-Agent", userAgent);
-					req.Headers.TryAddWithoutValidation("Accept", "application/json");
-					using (HttpResponseMessage resp = Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token).GetAwaiter().GetResult())
+					Dictionary<string, string> headers = new Dictionary<string, string> { ["User-Agent"] = userAgent, ["Accept"] = "application/json" };
+					Terra.AnyPlace.BlobResult r = Blob.GetAsync(url, headers, 0, ms, timeout.Token).GetAwaiter().GetResult();
+					if (r.Status == 495)
 					{
-						EnvHttpResponse r = new EnvHttpResponse { Status = (int)resp.StatusCode };
-						if (resp.Headers.Location != null)
-						{
-							r.Location = resp.Headers.Location.IsAbsoluteUri ? resp.Headers.Location.AbsoluteUri : new Uri(url, resp.Headers.Location).AbsoluteUri;
-						}
-						if (resp.Headers.RetryAfter != null && resp.Headers.RetryAfter.Delta.HasValue)
-						{
-							r.RetryAfterSeconds = (int)Math.Min(3600.0, Math.Ceiling(resp.Headers.RetryAfter.Delta.Value.TotalSeconds));
-						}
-						long declared = resp.Content.Headers.ContentLength ?? -1;
-						if (declared > maxBytes)
-						{
-							throw new EnvTransportException("the answer is larger than the limit of " + (maxBytes / 1024).ToString(CultureInfo.InvariantCulture) + " KB");
-						}
-						using (Stream s = resp.Content.ReadAsStreamAsync().GetAwaiter().GetResult())
-						using (MemoryStream ms = new MemoryStream())
-						{
-							byte[] buf = new byte[65536];
-							int n;
-							while ((n = s.ReadAsync(buf, 0, buf.Length, timeout.Token).GetAwaiter().GetResult()) > 0)
-							{
-								ms.Write(buf, 0, n);
-								if (ms.Length > maxBytes)
-								{
-									throw new EnvTransportException("the answer is larger than the limit of " + (maxBytes / 1024).ToString(CultureInfo.InvariantCulture) + " KB");
-								}
-							}
-							r.Body = new UTF8Encoding(false).GetString(ms.ToArray());
-						}
-						return r;
+						throw new EnvTransportException("the service answered from an address that is not https");
 					}
+					return new EnvHttpResponse { Status = r.Status, Body = new UTF8Encoding(false).GetString(ms.ToArray()) };
 				}
 			}
 			catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -319,7 +313,6 @@ public sealed class EnvClient
 		Uri current = uri;
 		EnvProvider owner = p;
 		int attempts = 0;
-		int redirects = 0;
 		while (true)
 		{
 			ct.ThrowIfCancellationRequested();
@@ -335,18 +328,10 @@ public sealed class EnvClient
 				break;
 			}
 			_last[owner.Host] = _o.UtcNow();
-			if (resp.Status >= 300 && resp.Status < 400 && resp.Location.Length > 0)
+			if (resp.Status >= 300 && resp.Status < 400)
 			{
-				Uri next;
-				EnvProvider nextOwner = Uri.TryCreate(resp.Location, UriKind.Absolute, out next) ? EnvProviderRegistry.Owner(next) : null;
-				if (nextOwner == null || ++redirects > 3)
-				{
-					Record(owner, current.AbsoluteUri, "refused", "redirect to an address that is not allowed");
-					throw new TerraException(EnvMessages.Refused("the answer redirected to an address that is not a registered provider"));
-				}
-				current = next;
-				owner = nextOwner;
-				continue;
+				failure = "HTTP " + resp.Status.ToString(CultureInfo.InvariantCulture) + " (the service redirected; redirects are not followed)";
+				break;
 			}
 			if (resp.Status >= 200 && resp.Status < 300)
 			{
@@ -472,5 +457,32 @@ public sealed class EnvClient
 			}
 		}
 		return sb.ToString().Trim();
+	}
+}
+
+/// <summary>
+/// Lets the place module's place search (<see cref="Terra.AnyPlace.PlaceResolver"/>, which asks OpenStreetMap Nominatim) go through the same gate as every
+/// other request: registry, consent, offline mode, saved copies and throttling. The place module keeps its own parsing and its own rules.
+/// </summary>
+public sealed class EnvGateHttpGet : Terra.Geodesy.IHttpGet
+{
+	private readonly EnvClient _client;
+
+	public EnvGateHttpGet(EnvClient client)
+	{
+		_client = client;
+	}
+
+	public System.Threading.Tasks.Task<Terra.Geodesy.HttpResult> GetAsync(Uri url, IReadOnlyDictionary<string, string> headers, CancellationToken ct)
+	{
+		try
+		{
+			EnvFetch f = _client.Get(url.AbsoluteUri, "place search", 0, ct);
+			return System.Threading.Tasks.Task.FromResult(new Terra.Geodesy.HttpResult(200, f.Body));
+		}
+		catch (TerraException ex)
+		{
+			throw new Terra.Geodesy.GeocoderException(ex.Msg.Text);
+		}
 	}
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 using Terra.Core;
 
 namespace Terra.Env;
@@ -108,125 +107,10 @@ public sealed class EnvPlace
 		return s.Length > 40 ? s.Substring(0, 40) : s;
 	}
 
-	/// <summary>Reads coordinates typed as text: decimal degrees ("47.37, 8.54", "-33.04 -71.62", "35.01N 135.77E", "N 35.01 E 135.77") or degrees minutes seconds ("35°00'36\"N 135°46'12\"E"). A decimal comma is accepted when the two numbers are separated by a semicolon or a space-comma-space. Returns false when the text is not a pair of coordinates.</summary>
-	public static bool TryParseCoordinates(string text, out double latitude, out double longitude)
+	/// <summary>A place from the place module (<see cref="Terra.AnyPlace.PlaceFix"/>): coordinates of any notation, a known place name or an online search result.</summary>
+	public static EnvPlace FromFix(Terra.AnyPlace.PlaceFix fix, EnvPlaceSource source)
 	{
-		latitude = 0.0;
-		longitude = 0.0;
-		if (string.IsNullOrWhiteSpace(text))
-		{
-			return false;
-		}
-		string t = text.Trim().Replace('\u2212', '-').Replace('\u00B4', '\'').Replace('\u2032', '\'').Replace('\u2033', '"').Replace("\u201D", "\"").Replace("''", "\"");
-		List<Part> parts = SplitCoordinates(t);
-		if (parts == null || parts.Count != 2)
-		{
-			return false;
-		}
-		Part first = parts[0];
-		Part second = parts[1];
-		bool swap = first.Hemisphere == 'E' || first.Hemisphere == 'W' || second.Hemisphere == 'N' || second.Hemisphere == 'S';
-		Part lat = swap ? second : first;
-		Part lon = swap ? first : second;
-		if ((lat.Hemisphere != '\0' && lat.Hemisphere != 'N' && lat.Hemisphere != 'S') || (lon.Hemisphere != '\0' && lon.Hemisphere != 'E' && lon.Hemisphere != 'W'))
-		{
-			return false;
-		}
-		double a = lat.Hemisphere == 'S' ? -Math.Abs(lat.Value) : lat.Value;
-		double b = lon.Hemisphere == 'W' ? -Math.Abs(lon.Value) : lon.Value;
-		if (!IsValid(a, b))
-		{
-			return false;
-		}
-		latitude = a;
-		longitude = b;
-		return true;
-	}
-
-	private sealed class Part
-	{
-		public double Value;
-
-		public char Hemisphere;
-	}
-
-	private static readonly Regex Number = new Regex("^\\s*(?<h1>[NSEWnsew])?\\s*(?<sign>[+-])?\\s*(?<d>\\d+(?:[.,]\\d+)?)\\s*(?:\u00B0|\u00BA)?\\s*(?:(?<m>\\d+(?:[.,]\\d+)?)\\s*')?\\s*(?:(?<s>\\d+(?:[.,]\\d+)?)\\s*\")?\\s*(?<h2>[NSEWnsew])?\\s*$", RegexOptions.CultureInvariant);
-
-	private static List<Part> SplitCoordinates(string t)
-	{
-		string[] pieces;
-		int commas = 0;
-		foreach (char c in t)
-		{
-			if (c == ',')
-			{
-				commas++;
-			}
-		}
-		if (t.IndexOf(';') >= 0)
-		{
-			pieces = t.Split(';');
-		}
-		else if (commas == 1)
-		{
-			pieces = t.Split(',');
-		}
-		else if (commas == 0 || !Regex.IsMatch(t, ",\\s", RegexOptions.CultureInvariant))
-		{
-			// the letters stay with their numbers, then the two coordinates are the two blocks of text separated by white space
-			string n = Regex.Replace(t, "(?<=^|\\s)([NSEWnsew])\\s+(?=[\\d+-])", "$1", RegexOptions.CultureInvariant);
-			n = Regex.Replace(n, "(\\d|\"|')\\s+([NSEWnsew])(?=\\s|$)", "$1$2", RegexOptions.CultureInvariant);
-			pieces = Regex.Split(n.Trim(), "\\s+", RegexOptions.CultureInvariant);
-		}
-		else
-		{
-			return null;
-		}
-		if (pieces.Length != 2)
-		{
-			return null;
-		}
-		List<Part> list = new List<Part>();
-		foreach (string piece in pieces)
-		{
-			Match m = Number.Match(piece);
-			if (!m.Success)
-			{
-				return null;
-			}
-			double d = ParseNumber(m.Groups["d"].Value);
-			double mm = m.Groups["m"].Success ? ParseNumber(m.Groups["m"].Value) : 0.0;
-			double ss = m.Groups["s"].Success ? ParseNumber(m.Groups["s"].Value) : 0.0;
-			if ((m.Groups["m"].Success && mm >= 60.0) || (m.Groups["s"].Success && ss >= 60.0))
-			{
-				return null;
-			}
-			double v = d + mm / 60.0 + ss / 3600.0;
-			if (m.Groups["sign"].Success && m.Groups["sign"].Value == "-")
-			{
-				v = -v;
-			}
-			char h = '\0';
-			if (m.Groups["h1"].Success)
-			{
-				h = char.ToUpperInvariant(m.Groups["h1"].Value[0]);
-			}
-			if (m.Groups["h2"].Success)
-			{
-				if (h != '\0')
-				{
-					return null;
-				}
-				h = char.ToUpperInvariant(m.Groups["h2"].Value[0]);
-			}
-			list.Add(new Part { Value = v, Hemisphere = h });
-		}
-		return list;
-	}
-
-	private static double ParseNumber(string s)
-	{
-		return double.Parse(s.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture);
+		return new EnvPlace { Name = fix.Label, Latitude = fix.Lat, Longitude = fix.Lon, Source = source, Region = fix.Country };
 	}
 }
 
@@ -304,14 +188,20 @@ public static class EnvPlaceResolver
 				r.Error = EnvMessages.BadPlace("no place name or coordinates were typed");
 				return r;
 			}
-			if (EnvPlace.TryParseCoordinates(text, out double la, out double lo))
+			if (Terra.AnyPlace.PlaceParser.TryParse(text, out Terra.AnyPlace.PlaceFix fix, out Msg parseError))
 			{
-				p = new EnvPlace { Latitude = la, Longitude = lo, Source = EnvPlaceSource.Typed, Name = i.DocumentName ?? "" };
+				p = EnvPlace.FromFix(fix, fix.Kind == Terra.AnyPlace.PlaceKind.Gazetteer ? EnvPlaceSource.Search : EnvPlaceSource.Typed);
+			}
+			else if (parseError.Code == "E1041")
+			{
+				// not a coordinate and not a place of the built-in list: only the online place search can find it
+				r.NeedsSearch = true;
+				r.SearchText = text;
+				return r;
 			}
 			else
 			{
-				r.NeedsSearch = true;
-				r.SearchText = text;
+				r.Error = parseError;
 				return r;
 			}
 		}

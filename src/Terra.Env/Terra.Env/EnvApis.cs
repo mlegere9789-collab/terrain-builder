@@ -52,11 +52,6 @@ public static class EnvApis
 		return "https://api.open-meteo.com/v1/elevation?latitude=" + D(place.Latitude) + "&longitude=" + D(place.Longitude);
 	}
 
-	public static string GeocodingUrl(string name, int count, bool french)
-	{
-		return "https://geocoding-api.open-meteo.com/v1/search?name=" + Uri.EscapeDataString(name.Trim()) + "&count=" + Math.Max(1, Math.Min(20, count)).ToString(CultureInfo.InvariantCulture) + "&language=" + (french ? "fr" : "en") + "&format=json";
-	}
-
 	public static readonly string[] SoilProperties = { "clay", "sand", "silt", "phh2o", "soc", "bdod", "cec", "nitrogen" };
 
 	public static readonly string[] SoilDepths = { "0-5cm", "5-15cm", "15-30cm" };
@@ -289,45 +284,6 @@ public static class EnvApis
 			}
 			return v;
 		}
-	}
-
-	public static IReadOnlyList<PlaceMatch> ParseGeocoding(string json)
-	{
-		const string who = "Open-Meteo place search";
-		List<PlaceMatch> list = new List<PlaceMatch>();
-		using (JsonDocument d = Parse(who, json))
-		{
-			if (!d.RootElement.TryGetProperty("results", out JsonElement res))
-			{
-				return list;
-			}
-			if (res.ValueKind != JsonValueKind.Array)
-			{
-				throw new TerraException(EnvMessages.BadData(who, "results is not a list"));
-			}
-			foreach (JsonElement r in res.EnumerateArray())
-			{
-				double la = Num(r, "latitude");
-				double lo = Num(r, "longitude");
-				if (!EnvPlace.IsValid(la, lo))
-				{
-					continue;
-				}
-				double pop = Num(r, "population");
-				list.Add(new PlaceMatch
-				{
-					Name = Str(r, "name"),
-					Latitude = la,
-					Longitude = lo,
-					ElevationM = Num(r, "elevation"),
-					Country = Str(r, "country"),
-					Admin = Str(r, "admin1"),
-					Timezone = Str(r, "timezone"),
-					Population = double.IsNaN(pop) ? 0 : (long)pop
-				});
-			}
-		}
-		return list;
 	}
 
 	public static SoilProfile ParseSoil(string json)

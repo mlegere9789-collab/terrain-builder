@@ -102,19 +102,18 @@ public static class SiteDataService
 		return v.ToString("0.###", CultureInfo.InvariantCulture);
 	}
 
-	/// <summary>Chooses a place by name through the online place search (through the same gate as every request).</summary>
-	public static IReadOnlyList<PlaceMatch> Search(EnvClient client, string text, int count, bool french, CancellationToken ct)
+	/// <summary>Finds a place from text: coordinates in any notation, a place of the built-in list, or (when online use is allowed) the online place search, which goes through the same gate as every request. Uses the place module's parser and resolver.</summary>
+	public static EnvPlace FindPlace(EnvClient client, string text, bool french, CancellationToken ct)
 	{
-		if (string.IsNullOrWhiteSpace(text))
+		Terra.AnyPlace.ResolveOptions ro = new Terra.AnyPlace.ResolveOptions
 		{
-			throw new TerraException(EnvMessages.BadPlace("no place name was typed"));
-		}
-		IReadOnlyList<PlaceMatch> found = null;
-		client.Get(EnvApis.GeocodingUrl(text, count, french), "place search", 0, ct, delegate(string body)
-		{
-			found = EnvApis.ParseGeocoding(body);
-		});
-		return found;
+			OnlineAllowed = EnvConsent.Decide(client.Options.OnlineConsent, client.Options.OfflineMode) == EnvAccess.Allowed,
+			Http = new EnvGateHttpGet(client),
+			French = french,
+			Delay = (TimeSpan t, CancellationToken c) => System.Threading.Tasks.Task.CompletedTask
+		};
+		Terra.AnyPlace.PlaceFix fix = Terra.AnyPlace.PlaceResolver.ResolveAsync(text, ro, ct).GetAwaiter().GetResult();
+		return EnvPlace.FromFix(fix, fix.Kind == Terra.AnyPlace.PlaceKind.Online ? EnvPlaceSource.Search : (fix.Kind == Terra.AnyPlace.PlaceKind.Gazetteer ? EnvPlaceSource.Search : EnvPlaceSource.Typed));
 	}
 
 	public static SiteData Load(EnvPlace place, EnvOptions options, EnvClient client, string documentZone, DateTime nowUtc, CancellationToken ct, Action<string, int, int> progress = null)
