@@ -309,6 +309,10 @@ public static class Auditor
 			{
 				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", System.FormattableString.Invariant($"{stats2.NanCount:N0} NaN or infinite values"), new Msg("E125", Severity.Block, "The file contains NaN or infinite elevations.", item8.Name, "Repair or replace the file."));
 			}
+			else if (stats2.Valid > 0 && ((double)stats2.Min < -opt2.ImpossibleZ || (double)stats2.Max > opt2.ImpossibleZ))
+			{
+				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", $"range {F(stats2.Min, 2)} to {F(stats2.Max, 2)} m: no real height is beyond {F(opt2.ImpossibleZ, 0)} m", new Msg("E1150", Severity.Block, "The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata.", item8.Name + ": " + F(stats2.Min, 2) + " to " + F(stats2.Max, 2) + " m", "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file."));
+			}
 			else if (stats2.Valid > 0 && ((double)stats2.Min < opt2.MinPlausibleZ || (double)stats2.Max > opt2.MaxPlausibleZ))
 			{
 				Add("A-12", "Value sanity: " + item8.Name, "WARN", $"range {F(stats2.Min, 2)} to {F(stats2.Max, 2)} m outside {opt2.MinPlausibleZ} to {opt2.MaxPlausibleZ}");

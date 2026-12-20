@@ -4782,5 +4782,9 @@
  "cmd.undo.sections": "Terrain sections",
  "cmd.undo.section": "Terrain section",
  "cmd.pick.curves.section": "Select the curve or line that gives the section",
- "cmd.pick.curves.breaksWithExamples": "Select curves to keep as TIN edges (roads, walls, ridge lines)"
+ "cmd.pick.curves.breaksWithExamples": "Select curves to keep as TIN edges (roads, walls, ridge lines)",
+ "msg.E1150.en": "The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata.",
+ "msg.E1150.fixen": "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file.",
+ "msg.E1150.text": "The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata.",
+ "msg.E1150.fix": "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file."
 }

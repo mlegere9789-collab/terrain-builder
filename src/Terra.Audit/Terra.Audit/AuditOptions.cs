@@ -25,6 +25,10 @@ public sealed class AuditOptions
 	public double MaxPlausibleZ { get; set; } = 9000.0;
 
 
+	/// <summary>No real height or depth, on Earth or on another planet, has this size in metres: a value beyond it is a fill value the file did not declare (blocks, E1150).</summary>
+	public double ImpossibleZ { get; set; } = 100000.0;
+
+
 	public double FarFromOriginKm { get; set; } = 5.0;
 
 

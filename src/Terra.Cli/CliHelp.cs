@@ -212,11 +212,32 @@ internal static class CliHelp
 		return sb.ToString();
 	}
 
+	/// <summary>True when the first frame of the exception that is not framework code lies in this tool (the command line code), not in a library of the program.</summary>
+	internal static bool ThrownByTheCommandLine(Exception ex)
+	{
+		foreach (System.Diagnostics.StackFrame frame in new System.Diagnostics.StackTrace(ex, false).GetFrames() ?? new System.Diagnostics.StackFrame[0])
+		{
+			Type type = frame.GetMethod()?.DeclaringType;
+			string ns = type?.Namespace ?? "";
+			if (ns == "System" || ns.StartsWith("System.", StringComparison.Ordinal) || ns.StartsWith("Microsoft.", StringComparison.Ordinal))
+			{
+				continue;
+			}
+			return type != null && type.Assembly == typeof(CliHelp).Assembly;
+		}
+		return true;
+	}
+
 	/// <summary>Turns an exception caused by a wrong command line into a clean message with usage. Null when the exception is not of that kind.</summary>
 	public static string Describe(string verb, Exception ex)
 	{
 		if (ex is IndexOutOfRangeException || ex is ArgumentOutOfRangeException)
 		{
+			// only an argument missing from the command line is reported as that: the same exception from inside a library is a fault of the program, not of the command line
+			if (!ThrownByTheCommandLine(ex))
+			{
+				return null;
+			}
 			return Problem(verb, "cli.err.missing");
 		}
 		if (ex is FormatException || ex is OverflowException)

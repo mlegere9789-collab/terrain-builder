@@ -4782,5 +4782,9 @@
  "cmd.undo.sections": "Coupes du terrain",
  "cmd.undo.section": "Coupe du terrain",
  "cmd.pick.curves.section": "Sélectionnez la courbe ou la ligne qui donne la coupe",
- "cmd.pick.curves.breaksWithExamples": "Sélectionnez les courbes à garder comme arêtes du TIN (routes, murs, lignes de crête)"
+ "cmd.pick.curves.breaksWithExamples": "Sélectionnez les courbes à garder comme arêtes du TIN (routes, murs, lignes de crête)",
+ "msg.E1150.en": "The file has elevations beyond any real height; it probably uses a fill value that it does not declare as nodata.",
+ "msg.E1150.fixen": "Declare the nodata value of the file (NODATA_value in the header, or the GDAL nodata tag), or repair the file.",
+ "msg.E1150.text": "Le fichier contient des altitudes au-delà de toute hauteur réelle ; il utilise probablement une valeur de remplissage qu'il ne déclare pas comme « sans données ».",
+ "msg.E1150.fix": "Déclarez la valeur « sans données » du fichier (NODATA_value dans l'en-tête, ou l'étiquette nodata GDAL), ou réparez le fichier."
 }
