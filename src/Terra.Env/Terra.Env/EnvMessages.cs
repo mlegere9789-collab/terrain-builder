@@ -90,4 +90,42 @@ public static class EnvMessages
 	{
 		return Make("I1059", "", network, cached, missing);
 	}
+
+	/// <summary>The text of a message in a chosen language, without reading or changing the interface language of the moment (reports must be the same whatever it is).</summary>
+	public static string Format(Msg m, bool french)
+	{
+		string text = m.Text;
+		string fix = m.Fix;
+		if (french)
+		{
+			IReadOnlyDictionary<string, string> fr = Localization.Table("fr");
+			IReadOnlyDictionary<string, string> en = Localization.Table("en");
+			for (int i = 1; i < 20; i++)
+			{
+				string sfx = i == 1 ? "" : "#" + i.ToString(CultureInfo.InvariantCulture);
+				if (!en.TryGetValue("msg." + m.Code + ".en" + sfx, out string template))
+				{
+					break;
+				}
+				if (!fr.TryGetValue("msg." + m.Code + ".text" + sfx, out string frTemplate))
+				{
+					continue;
+				}
+				System.Text.RegularExpressions.Match match = System.Text.RegularExpressions.Regex.Match(m.Text, "^" + System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Escape(template), "\\\\\\{(\\d+)\\}", "(?<n$1>.*?)") + "$", System.Text.RegularExpressions.RegexOptions.Singleline | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+				if (!match.Success)
+				{
+					continue;
+				}
+				text = System.Text.RegularExpressions.Regex.Replace(frTemplate, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
+				string fixEn = en.TryGetValue("msg." + m.Code + ".fixen" + sfx, out string fe) ? fe : "";
+				if (fr.TryGetValue("msg." + m.Code + ".fix" + sfx, out string ff) && ff.Length > 0)
+				{
+					fix = System.Text.RegularExpressions.Regex.Replace(ff, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
+				}
+				break;
+			}
+		}
+		string sev = french ? (m.Severity == Severity.Info ? "INFO" : (m.Severity == Severity.Warn ? "AVERTISSEMENT" : "BLOCAGE")) : m.Severity.ToString().ToUpperInvariant();
+		return "[" + m.Code + " " + sev + "] " + text + (m.Evidence.Length > 0 ? " (" + m.Evidence + ")" : "") + (fix.Length > 0 ? (french ? " Correction : " : " Fix: ") + fix : "");
+	}
 }
