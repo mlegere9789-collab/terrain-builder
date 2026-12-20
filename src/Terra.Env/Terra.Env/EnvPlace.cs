@@ -250,7 +250,7 @@ public static class EnvPlaceResolver
 			lat = ll.Lat;
 			return EnvPlace.IsValid(lat, lon);
 		}
-		catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is TerraException || ex is NotSupportedException || ex is FormatException)
+		catch (Exception ex) when (!(ex is OperationCanceledException))
 		{
 			return false;
 		}
