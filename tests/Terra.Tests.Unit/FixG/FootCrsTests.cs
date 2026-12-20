@@ -156,7 +156,7 @@ public sealed class FootCrsTests
 				Assert.Equal(1312000.0 * IntlFoot, source.Info.X0, 6);
 				Assert.Equal(2.0 * IntlFoot, source.Info.Step, 9);
 				Assert.Equal("EPSG:2994@m", source.Info.Horizontal);
-				var unit = CrsUnits.FactorsOf(source.Info.Horizontal);
+				var unit = LengthUnits.FactorsOf(source.Info.Horizontal);
 				Assert.Equal(1.0, unit.Horizontal);
 			}
 			finally
@@ -173,33 +173,33 @@ public sealed class FootCrsTests
 	[Fact]
 	public void TheUnitIsReadFromTheCoordinateSystemSoTheTwoFeetDiffer()
 	{
-		Assert.Equal(IntlFoot, CrsUnits.FactorsOf("EPSG:2994").Horizontal, 15);
-		Assert.Equal(UsFoot, CrsUnits.FactorsOf("EPSG:2926").Horizontal, 15);
-		Assert.NotEqual(CrsUnits.FactorsOf("EPSG:2994").Horizontal, CrsUnits.FactorsOf("EPSG:2926").Horizontal);
-		Assert.Equal(1.0, CrsUnits.FactorsOf("EPSG:32610").Horizontal);
-		Assert.False(CrsUnits.FactorsOf("EPSG:32610").NeedsConversion);
+		Assert.Equal(IntlFoot, LengthUnits.FactorsOf("EPSG:2994").Horizontal, 15);
+		Assert.Equal(UsFoot, LengthUnits.FactorsOf("EPSG:2926").Horizontal, 15);
+		Assert.NotEqual(LengthUnits.FactorsOf("EPSG:2994").Horizontal, LengthUnits.FactorsOf("EPSG:2926").Horizontal);
+		Assert.Equal(1.0, LengthUnits.FactorsOf("EPSG:32610").Horizontal);
+		Assert.False(LengthUnits.FactorsOf("EPSG:32610").NeedsConversion);
 		// heights: the vertical system's own unit when one is stated, else the unit of the plan coordinates
-		var plain = CrsUnits.FactorsOf("EPSG:2926");
+		var plain = LengthUnits.FactorsOf("EPSG:2926");
 		Assert.False(plain.VerticalStated);
 		Assert.Equal(UsFoot, plain.Vertical, 15);
-		var withNavd88Metres = CrsUnits.FactorsOf("EPSG:2926", "EPSG:5703");
+		var withNavd88Metres = LengthUnits.FactorsOf("EPSG:2926", "EPSG:5703");
 		Assert.True(withNavd88Metres.VerticalStated);
 		Assert.Equal(1.0, withNavd88Metres.Vertical);
-		var withNavd88Feet = CrsUnits.FactorsOf("EPSG:2994", "EPSG:6360");
+		var withNavd88Feet = LengthUnits.FactorsOf("EPSG:2994", "EPSG:6360");
 		Assert.Equal(UsFoot, withNavd88Feet.Vertical, 15);
 		Assert.Equal(IntlFoot, withNavd88Feet.Horizontal, 15);
-		var compound = CrsUnits.FactorsOf("EPSG:2926+6360");
+		var compound = LengthUnits.FactorsOf("EPSG:2926+6360");
 		Assert.Equal(UsFoot, compound.Vertical, 15);
 	}
 
 	[Fact]
 	public void TheMetreVersionOfASystemIsTheSameProjectionCountedInMetres()
 	{
-		Assert.Equal("EPSG:2994@m", CrsUnits.MetreEquivalent("EPSG:2994"));
-		Assert.Equal("EPSG:32610", CrsUnits.MetreEquivalent("EPSG:32610"));
-		Assert.Equal("EPSG:2994@m", CrsUnits.MetreEquivalent("EPSG:2994@m"));
-		Assert.Equal("EPSG:5703", CrsUnits.MetreEquivalent("EPSG:5703"));
-		Assert.Equal("EPSG:6360@m", CrsUnits.MetreEquivalent("EPSG:6360"));
+		Assert.Equal("EPSG:2994@m", LengthUnits.MetreEquivalent("EPSG:2994"));
+		Assert.Equal("EPSG:32610", LengthUnits.MetreEquivalent("EPSG:32610"));
+		Assert.Equal("EPSG:2994@m", LengthUnits.MetreEquivalent("EPSG:2994@m"));
+		Assert.Equal("EPSG:5703", LengthUnits.MetreEquivalent("EPSG:5703"));
+		Assert.Equal("EPSG:6360@m", LengthUnits.MetreEquivalent("EPSG:6360"));
 		double xFt = 1313000.0;
 		double yFt = 801234.5;
 		var (lon, lat) = ModelCrs.ToLonLat("EPSG:2994", xFt, yFt);

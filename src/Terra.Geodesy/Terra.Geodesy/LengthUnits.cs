@@ -14,7 +14,7 @@ public sealed record CrsUnitFactors(double Horizontal, double Vertical, bool Ver
 	public bool NeedsConversion => Math.Abs(Horizontal - 1.0) > 1E-12 || Math.Abs(Vertical - 1.0) > 1E-12;
 }
 
-public static class CrsUnits
+public static class LengthUnits
 {
 	/// <summary>The unit factors of a coordinate system (a horizontal CRS, or a compound one) and the vertical coordinate system that goes with it, if any. Unknown or empty strings give factors of 1.</summary>
 	public static CrsUnitFactors FactorsOf(string? horizontalCrs, string? verticalCrs = null)

@@ -71,6 +71,24 @@ public sealed class CliExitCodeTests
 	}
 
 	[Fact]
+	public void AnOutputFolderThatCannotBeWrittenIsRefusedBeforeTheBuildNotAfterIt()
+	{
+		string dir = CliHarness.NewFolder("writable");
+		try
+		{
+			// a folder that can be written passes and keeps nothing behind
+			global::Cli.RequireWritable(dir);
+			Assert.Empty(Directory.GetFileSystemEntries(dir));
+			// a folder that cannot (the process folder of Linux is never writable, even for the superuser) is an access error at once
+			if (OperatingSystem.IsLinux())
+			{
+				Assert.ThrowsAny<Exception>(() => global::Cli.RequireWritable("/proc/self"));
+			}
+		}
+		finally { Directory.Delete(dir, true); }
+	}
+
+	[Fact]
 	public void TheHelpDocumentsEveryExitCodeAndShortVersionFlagWorks()
 	{
 		string dir = CliHarness.NewFolder("exit");

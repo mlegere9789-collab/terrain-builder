@@ -32,7 +32,7 @@ public sealed class UnitScaledSource : IElevationSource
 	public static IElevationSource Normalise(IElevationSource source, out CrsUnitFactors factors)
 	{
 		GridInfo i = source.Info;
-		factors = CrsUnits.FactorsOf(i.Horizontal, i.Vertical);
+		factors = LengthUnits.FactorsOf(i.Horizontal, i.Vertical);
 		return factors.NeedsConversion ? new UnitScaledSource(source, factors) : source;
 	}
 
@@ -44,11 +44,11 @@ public sealed class UnitScaledSource : IElevationSource
 		GridInfo g = inner.Info;
 		OriginalCrs = g.Horizontal;
 		double h = factors.Horizontal;
-		Info = new GridInfo(g.X0 * h, g.Y0 * h, g.Dx * h, g.Dy * h, g.Cols, g.Rows, g.NoData, CrsUnits.MetreEquivalent(g.Horizontal), CrsUnits.MetreEquivalent(g.Vertical));
+		Info = new GridInfo(g.X0 * h, g.Y0 * h, g.Dx * h, g.Dy * h, g.Cols, g.Rows, g.NoData, LengthUnits.MetreEquivalent(g.Horizontal), LengthUnits.MetreEquivalent(g.Vertical));
 		Dictionary<string, string> notes = new Dictionary<string, string>(Compat.Copy(inner.Provenance.Sidecar))
 		{
-			["units.horizontal"] = CrsUnits.DescribeUnit(h) + " converted to metres (x " + h.ToString("0.##########", System.Globalization.CultureInfo.InvariantCulture) + ")",
-			["units.vertical"] = CrsUnits.DescribeUnit(factors.Vertical) + (factors.VerticalStated ? " (the vertical coordinate system's unit)" : " (the unit of the plan coordinates: no vertical coordinate system states another)") + " converted to metres",
+			["units.horizontal"] = LengthUnits.DescribeUnit(h) + " converted to metres (x " + h.ToString("0.##########", System.Globalization.CultureInfo.InvariantCulture) + ")",
+			["units.vertical"] = LengthUnits.DescribeUnit(factors.Vertical) + (factors.VerticalStated ? " (the vertical coordinate system's unit)" : " (the unit of the plan coordinates: no vertical coordinate system states another)") + " converted to metres",
 			["units.original_crs"] = g.Horizontal
 		};
 		Provenance = new SourceProvenance(inner.Provenance.Paths, inner.Provenance.Sha256, notes);

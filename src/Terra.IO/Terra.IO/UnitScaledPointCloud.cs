@@ -43,9 +43,9 @@ public sealed class UnitScaledPointCloud : IPointCloudSource
 		}
 	}
 
-	public string Crs => CrsUnits.MetreEquivalent(_crs);
+	public string Crs => LengthUnits.MetreEquivalent(_crs);
 
-	public string Vertical => CrsUnits.MetreEquivalent(_inner.Vertical);
+	public string Vertical => LengthUnits.MetreEquivalent(_inner.Vertical);
 
 	public string CrsBasis => _inner.CrsBasis;
 

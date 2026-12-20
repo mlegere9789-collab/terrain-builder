@@ -46,15 +46,15 @@ public sealed class PointCloudSet : IDisposable
 				}
 				// a coordinate system whose unit is not the metre (feet ...): the points are presented in metres from here on, with the metre equivalent of the same projection
 				IPointCloudSource raw = pointCloudSource;
-				Terra.Geodesy.CrsUnitFactors units = Terra.Geodesy.CrsUnits.FactorsOf(text, text2);
+				Terra.Geodesy.CrsUnitFactors units = Terra.Geodesy.LengthUnits.FactorsOf(text, text2);
 				string originalCrs = "";
 				if (units.NeedsConversion)
 				{
 					originalCrs = text;
 					pointCloudSource = new UnitScaledPointCloud(pointCloudSource, units, text);
 					text = pointCloudSource.Crs;
-					text2 = Terra.Geodesy.CrsUnits.MetreEquivalent(text2);
-					crsBasis += (crsBasis.Length > 0 ? "; " : "") + "converted from " + Terra.Geodesy.CrsUnits.DescribeUnit(units.Horizontal) + " to metres";
+					text2 = Terra.Geodesy.LengthUnits.MetreEquivalent(text2);
+					crsBasis += (crsBasis.Length > 0 ? "; " : "") + "converted from " + Terra.Geodesy.LengthUnits.DescribeUnit(units.Horizontal) + " to metres";
 				}
 				PointCensus census2 = null;
 				if (census)

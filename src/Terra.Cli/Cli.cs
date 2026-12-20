@@ -38,12 +38,24 @@ internal static class Cli
 		}
 	}
 
+	/// <summary>
+	/// Fails at once when the output folder cannot be written (a read-only folder, a full disk): the build used to compute everything and fail only when it wrote the report. The folder is
+	/// created by the caller; a probe file is written and removed.
+	/// </summary>
+	internal static void RequireWritable(string folder)
+	{
+		string probe = Path.Combine(folder, ".terra-write-test-" + Guid.NewGuid().ToString("N"));
+		File.WriteAllBytes(probe, Array.Empty<byte>());
+		File.Delete(probe);
+	}
+
 	private static int ExportCmd(string[] a)
 	{
 		Job job = TerraApi.LoadJob(a[1]);
 		OptionsCli.Apply(job, a);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
+		RequireWritable(text);
 		string[] array = (from f in Opt(a, "--format", "obj").Split(',', StringSplitOptions.RemoveEmptyEntries)
 			select f.Trim()).ToArray();
 		foreach (string item in DataOpsCommands.ApplyOverrides(job, a))
@@ -170,6 +182,7 @@ internal static class Cli
 		Job job = TerraApi.LoadJob(a[1]);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
+		RequireWritable(text);
 		using PipelineResult pipelineResult = PipelineRunner.Run(job);
 		string[] array = Opt(a, "--report-format", "html,pdf,json").Split(',', StringSplitOptions.RemoveEmptyEntries);
 		foreach (ModelPart part in pipelineResult.Parts)
@@ -720,6 +733,7 @@ internal static class Cli
 		StyleCli.Apply(job, a);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
+		RequireWritable(text);
 		foreach (string item in DataOpsCommands.ApplyOverrides(job, a))
 		{
 			Console.Error.WriteLine(Bi.T("option: ", "option : ") + item);

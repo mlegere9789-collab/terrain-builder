@@ -257,8 +257,8 @@ internal static class AnyPlaceCli
 			string outFolder = Opt(a, "--out", "");
 			if (outFolder.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package docs --out <folder> [--version <the product version>] [--url https://...]");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package docs --out <folder> [--version <the product version>] [--url https://...]");
+				return 2;
 			}
 			foreach (string written in PackageDocs.Write(outFolder, Opt(a, "--version", ProductVersion.Short), ProductVersion.Full, Opt(a, "--url", "https://example.invalid/terrain-builder")))
 			{

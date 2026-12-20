@@ -73,11 +73,11 @@ public static class PlaceWorkflow
 		double unit = 1.0;
 		if (status == SourceCrsStatus.NotMetric)
 		{
-			if (CrsUnits.FactorsOf(crs.Epsg).Horizontal == 1.0 || !(ModelCrs.TryResolve(crs.Epsg) is ICrs named && (named is ProjectedCrs || (named is CompoundCrs compound && compound.Horizontal is ProjectedCrs))))
+			if (LengthUnits.FactorsOf(crs.Epsg).Horizontal == 1.0 || !(ModelCrs.TryResolve(crs.Epsg) is ICrs named && (named is ProjectedCrs || (named is CompoundCrs compound && compound.Horizontal is ProjectedCrs))))
 			{
 				throw new TerraException(PolicyMessages.E207(crs.Epsg, "the area around the place"));
 			}
-			unit = CrsUnits.FactorsOf(crs.Epsg).Horizontal;
+			unit = LengthUnits.FactorsOf(crs.Epsg).Horizontal;
 		}
 		if (status == SourceCrsStatus.Unknown || status == SourceCrsStatus.Missing)
 		{
