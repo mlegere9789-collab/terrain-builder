@@ -2242,6 +2242,334 @@
     "Terra.Tests.Install.InstallTests.DefaultFoldersAreMcNeelsPackageFolders",
     "Terra.Tests.Install.InstallTests.VersionOrder"
    ]
+  },
+  {
+   "id": "FM6-01",
+   "module": "M6 Render",
+   "feature": "Hosek-Wilkie sky model: original coefficient tables and evaluation matching an independent implementation, blue zenith, bright sun region, turbidity effect, diffuse irradiance equal to its target",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCoreTests.HosekWilkieTablesHaveTheOriginalShapeAndRadianceMatchesTheReferenceImplementation",
+    "Terra.Tests.RenderTests.RenderCoreTests.TheSkyIsBlueNearTheZenithBrightAroundTheSunAndTurbidityBrightensIt",
+    "Terra.Tests.RenderTests.RenderCoreTests.TheSkyDiffuseIrradianceEqualsItsTarget"
+   ]
+  },
+  {
+   "id": "FM6-02",
+   "module": "M6 Render",
+   "feature": "Sun and sky radiometry and automatic exposure: sun strength by height, none below the horizon, overcast dome, white shown at midday, dim at dusk, dark at night",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCoreTests.SunStrengthFollowsTheElevationAndVanishesBelowTheHorizon",
+    "Terra.Tests.RenderTests.RenderSceneTests.AutoExposureShowsWhiteAtMiddayDimmerAtDuskAndDarkAtNight",
+    "Terra.Tests.RenderTests.RenderFeatureTests.ASkyPictureIsBlueAboveBrightNearTheSunAndDarkAtNight"
+   ]
+  },
+  {
+   "id": "FM6-03",
+   "module": "M6 Render",
+   "feature": "Path tracer energy conservation by the white furnace test: Lambert, coated, mirror, rough metal, solid and rough glass, translucent leaf sheet",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCoreTests.WhiteFurnace_ALambertSphereReturnsItsAlbedo",
+    "Terra.Tests.RenderTests.RenderCoreTests.WhiteFurnace_ACoatedWhiteSphereReflectsAllLight",
+    "Terra.Tests.RenderTests.RenderCoreTests.WhiteFurnace_AMirrorSphereAndARoughMetalSphereNeverCreateEnergy",
+    "Terra.Tests.RenderTests.RenderCoreTests.WhiteFurnace_ASolidGlassSphereKeepsEveryRay",
+    "Terra.Tests.RenderTests.RenderCoreTests.WhiteFurnace_ARoughGlassSphereLosesLittleEnergy",
+    "Terra.Tests.RenderTests.RenderCoreTests.WhiteFurnace_AThinLeafLikeSheetConservesEnergyWithDiffuseTransmission"
+   ]
+  },
+  {
+   "id": "FM6-04",
+   "module": "M6 Render",
+   "feature": "Analytic scenes: Lambert plane under the sun, shadows, energy of the sun disc",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCoreTests.LambertPlaneUnderTheSunHasRadianceAlbedoOverPiTimesIrradiance",
+    "Terra.Tests.RenderTests.RenderCoreTests.ABoxCastsAShadowAwayFromTheSunThatIsBlackForDirectLightAndFaintWithBounces",
+    "Terra.Tests.RenderTests.RenderCoreTests.TheSunDiscCarriesTheIrradianceOfTheSun"
+   ]
+  },
+  {
+   "id": "FM6-05",
+   "module": "M6 Render",
+   "feature": "Deterministic rendering for a seed on any number of threads, cancel and progress",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCoreTests.SameSeedGivesTheSamePictureForAnyNumberOfThreadsAndOtherSeedsDiffer",
+    "Terra.Tests.RenderTests.RenderCoreTests.CancellingStopsTheRender",
+    "Terra.Tests.RenderTests.RenderCoreTests.ProgressReportsEveryBlockAndReachesOne"
+   ]
+  },
+  {
+   "id": "FM6-06",
+   "module": "M6 Render",
+   "feature": "Edge-preserving denoiser on albedo, normal and depth",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCoreTests.TheDenoiserCalmsNoiseAndKeepsAnAlbedoEdge"
+   ]
+  },
+  {
+   "id": "FM6-07",
+   "module": "M6 Render",
+   "feature": "Material effects: normal maps, sheen, thin glass Fresnel and tint, sun through windows, leaf cut-outs, depth of field",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.ANormalMapBendsTheSurfaceTowardsOrAwayFromTheSun",
+    "Terra.Tests.RenderTests.RenderFeatureTests.ANormalMapScaleOfZeroLeavesTheSurfaceFlat",
+    "Terra.Tests.RenderTests.RenderFeatureTests.SheenBrightensGrazingViewsOfClothAndNeverDarkens",
+    "Terra.Tests.RenderTests.RenderFeatureTests.AThinGlassPaneReflectsAndTransmitsByFresnelAndTintsWhatIsBehindIt",
+    "Terra.Tests.RenderTests.RenderFeatureTests.SunlightCrossesAThinWindowAndIsDimmedByIt",
+    "Terra.Tests.RenderTests.RenderFeatureTests.LeafCutoutsLetTheBackgroundThroughWhereTheMaskIsEmpty",
+    "Terra.Tests.RenderTests.RenderFeatureTests.DepthOfFieldBlursWhatIsOutOfFocusButNotWhatIsInFocus"
+   ]
+  },
+  {
+   "id": "FM6-08",
+   "module": "M6 Render",
+   "feature": "Cameras: perspective, orthographic and panorama rays, framing of every ready-made view, orbit, rejection of bad cameras",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.CameraKindsGiveTheRightRays",
+    "Terra.Tests.RenderTests.RenderSceneTests.CamerasFrameTheSceneForEveryView",
+    "Terra.Tests.RenderTests.RenderSceneTests.OrbitKeepsDistanceAndHeightAndReturnsAfterAFullTurn",
+    "Terra.Tests.RenderTests.RenderSceneTests.BadCamerasAreReported"
+   ]
+  },
+  {
+   "id": "FM6-09",
+   "module": "M6 Render",
+   "feature": "Image encodings (PNG, Radiance HDR, sRGB bytes)",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.ImageEncodingsAreValid"
+   ]
+  },
+  {
+   "id": "FM6-10",
+   "module": "M6 Render",
+   "feature": "Place and sun for any place on Earth: direction by hemisphere, north angle, zone, polar night warning, invalid place or year, the 21 places of the test matrix",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSceneTests.SunPlacementFollowsThePlaceAndNorthForAnyPartOfTheWorld",
+    "Terra.Tests.RenderTests.RenderSceneTests.ApplyPutsTheSunTheSkyAndThePlaceRecordIntoTheScene",
+    "Terra.Tests.RenderTests.RenderSceneTests.TheSunBelowTheHorizonWarnsAndAnInvalidPlaceOrYearBlocks",
+    "Terra.Tests.RenderTests.RenderSceneTests.MatrixOfPlacesAnySunAnywhere"
+   ]
+  },
+  {
+   "id": "FM6-11",
+   "module": "M6 Render",
+   "feature": "Snow by latitude, season, height and slope; snow on roofs and ground but not on walls, people or water; snow whitens the picture",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSceneTests.SnowCoverFollowsLatitudeSeasonAndHeight",
+    "Terra.Tests.RenderTests.RenderSceneTests.TemperatureHasTheRightSwingAndLapseRate",
+    "Terra.Tests.RenderTests.RenderSceneTests.SnowStaysOnFlatGroundAndRoofsAndNotOnWallsFiguresOrWater",
+    "Terra.Tests.RenderTests.RenderSceneTests.SnowWhitensTheRenderedGroundAndRoof"
+   ]
+  },
+  {
+   "id": "FM6-12",
+   "module": "M6 Render",
+   "feature": "Seasonal grass colour in both hemispheres and the tropics",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSceneTests.GrassGreennessFollowsTheSeasonsOfBothHemispheres",
+    "Terra.Tests.RenderTests.RenderSceneTests.SeasonalGroundMaterialsAreTintedAndOthersAreNot"
+   ]
+  },
+  {
+   "id": "FM6-13",
+   "module": "M6 Render",
+   "feature": "Library materials become scene materials with baked textures, physical values and a shared cache",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSceneTests.LibraryMaterialsBecomeSceneMaterialsWithTexturesAndPhysicalValues",
+    "Terra.Tests.RenderTests.RenderSceneTests.BakedMaterialsAreSharedAcrossBanksThroughTheCache"
+   ]
+  },
+  {
+   "id": "FM6-14",
+   "module": "M6 Render",
+   "feature": "Scene builders: city buildings with walls, roofs and windows, trees by season sharing meshes, figures with their atlas, metric uvs and terrain",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSceneTests.CityObjectsBecomeBuildingsWithWallsRoofsAndWindows",
+    "Terra.Tests.RenderTests.RenderSceneTests.FlatAndSlopedRoofsGetDifferentMaterialsAndTheSameIdGivesTheSameLook",
+    "Terra.Tests.RenderTests.RenderSceneTests.TreesShareOneMeshPerLookAndWinterTreesLoseTheirLeaves",
+    "Terra.Tests.RenderTests.RenderSceneTests.FiguresKeepTheirColourAtlasAndHeightAndShareOneMesh",
+    "Terra.Tests.RenderTests.RenderSceneTests.MeshesWithLibraryMaterialsGetMetricUvsAndTerrainIsMapped"
+   ]
+  },
+  {
+   "id": "FM6-15",
+   "module": "M6 Render",
+   "feature": "Levels of detail and proxies: by distance, to a triangle budget, clustering and small proxies",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSceneTests.LevelOfDetailDependsOnDistanceAndShrinksTheSceneToTheBudget",
+    "Terra.Tests.RenderTests.RenderSceneTests.ClusteringKeepsTheShapeAndProxiesAreSmall"
+   ]
+  },
+  {
+   "id": "FM6-16",
+   "module": "M6 Render",
+   "feature": "glTF and GLB writer: structure, Y-up conversion, sun and camera nodes, materials with KHR extensions, textures, wide indices, reproducible bytes",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderExportTests.GltfOfAScenePassesItsOwnCheckInBothForms",
+    "Terra.Tests.RenderTests.RenderExportTests.GltfStructureMatchesTheScene",
+    "Terra.Tests.RenderTests.RenderExportTests.SceneZUpBecomesGltfYUpWithoutMirroring",
+    "Terra.Tests.RenderTests.RenderExportTests.TheSunNodeShinesFromTheSunTowardsTheSceneAndTheCameraLooksAtItsTarget",
+    "Terra.Tests.RenderTests.RenderExportTests.OutputIsByteForByteReproducible",
+    "Terra.Tests.RenderTests.RenderExportTests.LargeMeshesUseWideIndicesAndStillPassTheCheck",
+    "Terra.Tests.RenderTests.RenderExportTests.MaterialsCarryTheirPhysicalPropertiesIntoGltf",
+    "Terra.Tests.RenderTests.RenderExportTests.TexturesBecomePngsWithAComposedMetallicRoughnessMap"
+   ]
+  },
+  {
+   "id": "FM6-17",
+   "module": "M6 Render",
+   "feature": "glTF checker refuses damaged files (bad references, indices, min and max, NaN, truncated container)",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderExportTests.TheGltfCheckerCatchesDamage"
+   ]
+  },
+  {
+   "id": "FM6-18",
+   "module": "M6 Render",
+   "feature": "USDA and USDZ writers with their checkers, stored and 64-byte aligned packages, CRC of the zip",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderExportTests.UsdaOfAScenePassesItsCheckAndAgreesWithTheGltf",
+    "Terra.Tests.RenderTests.RenderExportTests.TheUsdCheckerCatchesDamage",
+    "Terra.Tests.RenderTests.RenderExportTests.UsdzIsAStoredAlignedPackageWithTheSceneFirstAndDetectsCorruption",
+    "Terra.Tests.RenderTests.RenderExportTests.ZipStoreMatchesTheKnownCrcAndRoundTripsFilesOfAnySize"
+   ]
+  },
+  {
+   "id": "FM6-19",
+   "module": "M6 Render",
+   "feature": "Export to disk in every format, error reporting, simplified export, animation tracks of the camera and the sun",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderExportTests.WritingToDiskGivesTheFilesTheyPromiseAndTheExtensionFollowsTheFormat",
+    "Terra.Tests.RenderTests.RenderExportTests.ExportReportsUnknownFormatsEmptyScenesAndUnwritablePaths",
+    "Terra.Tests.RenderTests.RenderExportTests.LodExportWritesFewerTrianglesWhenAsked",
+    "Terra.Tests.RenderTests.RenderExportTests.AnimationTracksAreWrittenAsKeyedCameraAndSunMotion"
+   ]
+  },
+  {
+   "id": "FM6-20",
+   "module": "M6 Render",
+   "feature": "Animations: turntable, year, day; numbered pictures, list, animated PNG, cancel keeps what is done",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.AnAnimationWritesPicturesAListAndAnAnimatedPng",
+    "Terra.Tests.RenderTests.RenderFeatureTests.YearAndDayAnimationsFollowTheSunAndTheSeasonsOfThePlace",
+    "Terra.Tests.RenderTests.RenderFeatureTests.ADayAnimationMovesTheShadowsAndAYearAnimationChangesTheSeasons",
+    "Terra.Tests.RenderTests.RenderFeatureTests.CancellingAnAnimationStopsBeforeTheNextPictureAndKeepsWhatIsDone"
+   ]
+  },
+  {
+   "id": "FM6-21",
+   "module": "M6 Render",
+   "feature": "Pipeline checks and messages: empty scene, bad camera, bad size, missing ground, budget simplification",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.ThePipelineBlocksWarnsAndFinishesWithTheRightMessages",
+    "Terra.Tests.RenderTests.RenderFeatureTests.TheBudgetForcesSimplificationAndWarns"
+   ]
+  },
+  {
+   "id": "FM6-22",
+   "module": "M6 Render",
+   "feature": "Quality presets and the estimated time (model, probe, phrasing)",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.PresetsAreOrderedAndTheEstimateGrowsWithTheWork",
+    "Terra.Tests.RenderTests.RenderFeatureTests.TheEstimateIsWithinAFactorOfThreeOfTheRealTimeAndTheProbeIsCloser",
+    "Terra.Tests.RenderTests.RenderFeatureTests.TimesAreDescribedForPeople",
+    "Terra.Tests.RenderTests.RenderSettingsTests.TheEstimateInTheWizardGrowsWithQualityAndFrames"
+   ]
+  },
+  {
+   "id": "FM6-23",
+   "module": "M6 Render",
+   "feature": "The demo scene renders anywhere in the world at any hour without invalid numbers",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderFeatureTests.ADemoSceneRendersAnywhereInTheWorldAtAnyHour"
+   ]
+  },
+  {
+   "id": "FM6-24",
+   "module": "M6 Render",
+   "feature": "terra render image, export, animate and modes end to end, with errors, a city file, snow, night, both languages",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderCliTests.ImageWritesAPngOfTheRequestedSizeForAnyPlace",
+    "Terra.Tests.RenderTests.RenderCliTests.TheSameSeedGivesTheSamePictureAndAnotherSeedADifferentOne",
+    "Terra.Tests.RenderTests.RenderCliTests.SnowCloudsAndTheNightChangeThePicture",
+    "Terra.Tests.RenderTests.RenderCliTests.ErrorsAreReportedWithCodesAndExitCodes",
+    "Terra.Tests.RenderTests.RenderCliTests.ExportWritesCheckedFilesInEveryFormat",
+    "Terra.Tests.RenderTests.RenderCliTests.AnimateWritesNumberedPicturesAnAnimatedPngAndAGlbWithTheMotion",
+    "Terra.Tests.RenderTests.RenderCliTests.ACityFileFromAnyPlaceIsRenderedOnAFlatGround",
+    "Terra.Tests.RenderTests.RenderCliTests.FrenchOutputIsFrenchAndTheLanguageIsPutBack"
+   ]
+  },
+  {
+   "id": "FM6-25",
+   "module": "M6 Render",
+   "feature": "Render.* settings: job options with catalog entries in English and French, ranges, search, defaults, round trip, enums mirrored, plans, place and time from the sun settings",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSettingsTests.EveryPropertyIsAJobOptionWithACatalogEntryAndNoFallbackText",
+    "Terra.Tests.RenderTests.RenderSettingsTests.OptionNamesAreLettersAndDigitsOnlyAndEveryEnumValueToo",
+    "Terra.Tests.RenderTests.RenderSettingsTests.SettingsAreFoundByTheSearchInBothLanguages",
+    "Terra.Tests.RenderTests.RenderSettingsTests.DefaultsAreSensibleAndCountryNeutral",
+    "Terra.Tests.RenderTests.RenderSettingsTests.JobJsonRoundTripsTheRenderSection",
+    "Terra.Tests.RenderTests.RenderSettingsTests.NumbersAreRangeChecked",
+    "Terra.Tests.RenderTests.RenderSettingsTests.ListsAndSwitchesAreChecked",
+    "Terra.Tests.RenderTests.RenderSettingsTests.LibraryEnumsMirrorTheSettingsEnums",
+    "Terra.Tests.RenderTests.RenderSettingsTests.PlansFollowTheSettings",
+    "Terra.Tests.RenderTests.RenderSettingsTests.PlaceAndTimeComeFromTheSunSettings"
+   ]
+  },
+  {
+   "id": "FM6-26",
+   "module": "M6 Render",
+   "feature": "Render window model: three pages with Back, validation, fields per action, real-time look plan (sun, sky, snow)",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderSettingsTests.TheWizardWalksThreePagesBackAndForthAndValidatesEachPage",
+    "Terra.Tests.RenderTests.RenderSettingsTests.EveryActionHasCommonAndAdvancedFieldsThatAreRealSettingsWithoutOverlap",
+    "Terra.Tests.RenderTests.RenderSettingsTests.TheLookTakesSunSkyAndSnowFromThePlaceAndMoment"
+   ]
+  },
+  {
+   "id": "FM6-27",
+   "module": "M6 Render",
+   "feature": "Messages 1080-1099 and every string key in English and French, same placeholders, no missing key",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderLocalisationTests.TheWholeStringTableIsCompleteInBothLanguages",
+    "Terra.Tests.RenderTests.RenderLocalisationTests.EveryCodeOf1080To1099IsUsedOnceAndHasATemplate",
+    "Terra.Tests.RenderTests.RenderLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
+    "Terra.Tests.RenderTests.RenderLocalisationTests.TheEnglishTextsInTheTablesAreTheTemplatesOfTheCode",
+    "Terra.Tests.RenderTests.RenderLocalisationTests.EverySourceKeyExistsInBothLanguagesAndEveryRenderKeyIsUsed",
+    "Terra.Tests.RenderTests.RenderLocalisationTests.TheCommandLineModesListsEverythingInBothLanguages"
+   ]
+  },
+  {
+   "id": "FM6-28",
+   "module": "M6 Render",
+   "feature": "Source guards: comment swallow, option labels, accept-nothing, no English prompt literal, one unit table, background work, no stamp needed, net48 APIs, invariant culture, deterministic bytes, dialog layout, command identity, references, no network",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+    "Terra.Tests.RenderTests.RenderGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.RenderTests.RenderGuardTests.AcceptNothing_EveryPromptThatOffersEnterAcceptsIt",
+    "Terra.Tests.RenderTests.RenderGuardTests.NoEnglishLiteralInAPromptOrAMessageLine",
+    "Terra.Tests.RenderTests.RenderGuardTests.ModelUnitScale_UnitsComeFromTheOneTable",
+    "Terra.Tests.RenderTests.RenderGuardTests.BackgroundWork_HeavyStepsRunInsideTheWorkerAndProgressIsNotCreatedThere",
+    "Terra.Tests.RenderTests.RenderGuardTests.StampKeys_ThisModuleAddsNothingToTheDocumentSoItNeedsNoStamp",
+    "Terra.Tests.RenderTests.RenderGuardTests.Net48_TheLibraryUsesOnlyApisThatExistOnNetFramework",
+    "Terra.Tests.RenderTests.RenderGuardTests.InvariantCulture_NumbersAreFormattedAndParsedWithoutTheComputerCulture",
+    "Terra.Tests.RenderTests.RenderGuardTests.Deterministic_OutputBytesDoNotDependOnTheInterfaceLanguageOrTheComputerCulture",
+    "Terra.Tests.RenderTests.RenderGuardTests.UiLayout_DialogScrollsHasBackAndExitAndFitsASmallScreenAtLargeText",
+    "Terra.Tests.RenderTests.RenderGuardTests.PluginAssemblyIdentity_CommandsAreRegisteredByEnglishName",
+    "Terra.Tests.RenderTests.RenderGuardTests.TheLibraryReferencesOnlyTheModulesItUsesAndNoRhino",
+    "Terra.Tests.RenderTests.RenderGuardTests.NoNetworkIsUsedAnywhereInTheModule"
+   ]
+  },
+  {
+   "id": "FM6-29",
+   "module": "M6 Render",
+   "feature": "Documents: manual chapter in both languages, every command documented, Rhino verification steps, message codes, provenance and notices of the sky data, module document, traceability of every test",
+   "tests": [
+    "Terra.Tests.RenderTests.RenderDocsTests.ManualHasTheRenderChapterInBothLanguages",
+    "Terra.Tests.RenderTests.RenderDocsTests.EveryCommandIsInTheCommandTableInBothLanguagesAndMappedToTheChapter",
+    "Terra.Tests.RenderTests.RenderDocsTests.RhinoVerificationStepsNameEveryCommandAndCoverTheFeatures",
+    "Terra.Tests.RenderTests.RenderDocsTests.MessageCodesAndProvenanceAreRecorded",
+    "Terra.Tests.RenderTests.RenderDocsTests.TheModuleDocumentSaysWhatTheCodeDoesAndWhatItCannotDo",
+    "Terra.Tests.RenderTests.RenderDocsTests.TraceabilityRowsNameRealTestsAndCoverEveryTest"
+   ]
   }
  ],
  "schema": 1,
