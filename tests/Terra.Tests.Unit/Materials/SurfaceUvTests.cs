@@ -328,6 +328,8 @@ public class UvPlannerTests
 		Mesh b = hill(5);
 		SurfaceAnalysis sa = SurfaceAnalysis.From(a.P, a.T);
 		Assert.Equal(SurfaceOrientation.Mixed, sa.Orientation);
+		Assert.Equal(SurfaceUse.Ground, sa.SuggestedUse);
+		Assert.True(sa.SlopeResultant < SurfaceAnalysis.RoofResultant);
 		MappingPlan pa = PlanFor(a, "grass-lawn", 1.0, new MaterialStyle { VaryPerObject = true }, "A");
 		MappingPlan pb = PlanFor(b, "grass-lawn", 1.0, new MaterialStyle { VaryPerObject = true }, "B");
 		Assert.Equal(0.0, pa.Origin.X, 9);

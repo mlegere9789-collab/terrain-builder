@@ -61,6 +61,12 @@ public sealed class SurfaceAnalysis
 	/// <summary>Direction, in degrees (-45..45], that the walls make with the X axis modulo 90; 0 when there are no walls.</summary>
 	public double DominantYawDeg { get; private set; }
 
+	/// <summary>How flat the inclined faces are together: 1 when they all have the same normal (one roof slope), smaller for hillsides.</summary>
+	public double SlopeResultant { get; private set; }
+
+	/// <summary>Inclined faces whose normals agree at least this well (cosine of about 12 degrees) form a single roof slope.</summary>
+	public const double RoofResultant = 0.978;
+
 	public Vec3 Min { get; private set; }
 
 	public Vec3 Max { get; private set; }
@@ -84,6 +90,10 @@ public sealed class SurfaceAnalysis
 			case SurfaceOrientation.Floor:
 				return SurfaceUse.Ground;
 			default:
+				if (AreaFloor + AreaSlope >= 0.9 * Area && AreaWall <= 0.05 * Area)
+				{
+					return SurfaceUse.Ground;
+				}
 				return AreaWall >= AreaSlope && AreaWall >= AreaFloor ? SurfaceUse.Wall : (AreaSlope >= AreaFloor ? SurfaceUse.Roof : SurfaceUse.Ground);
 			}
 		}
@@ -209,6 +219,7 @@ public sealed class SurfaceAnalysis
 		Vec3 wn = new Vec3(wx, wy, 0).Unit();
 		a.WallNormal = wn;
 		a.SlopeNormal = new Vec3(kx, ky, kz).Unit();
+		a.SlopeResultant = a.AreaSlope > 0 ? new Vec3(kx, ky, kz).Length / a.AreaSlope : 1.0;
 		a.DominantYawDeg = a.AreaWall > 0 && (c4 != 0 || s4 != 0) ? Math.Atan2(s4, c4) * 180.0 / Math.PI / 4.0 : 0.0;
 		double best = Math.Max(Math.Max(a.AreaFloor, a.AreaWall), Math.Max(a.AreaSlope, a.AreaCeiling));
 		if (best < DominantShare * a.Area)
@@ -225,7 +236,8 @@ public sealed class SurfaceAnalysis
 		}
 		else if (best == a.AreaSlope)
 		{
-			a.Orientation = SurfaceOrientation.Slope;
+			// one roof slope has one normal; a hillside has many, and is treated as mixed ground
+			a.Orientation = a.SlopeResultant >= RoofResultant ? SurfaceOrientation.Slope : SurfaceOrientation.Mixed;
 		}
 		else
 		{
