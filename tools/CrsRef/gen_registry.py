@@ -66,6 +66,10 @@ DENY = {"ellps", "units", "to_meter", "datum", "no_defs", "type", "towgs84", "pm
         "geoidgrids", "vunits", "vto_meter", "over", "wktext"}
 EQUIV_ACCURACY_M = 2.0       # documented accuracy of a WGS 84-equivalent (null-shift) frame
 FIT_TOLERANCE_M = 1.0        # a fitted operation must reproduce PROJ within 1 m everywhere in its area of use; its accuracy is inflated by the residual
+LOOSE_FIT_TOLERANCE_M = 15.0 # a datum whose ONLY non-grid operation cannot be fitted within FIT_TOLERANCE_M (the Greek datum: a geographic offset applied on the
+                             # Bessel latitude and longitude read on the GRS 80 ellipsoid, then a translation, a pipeline no 7-parameter shift reproduces better
+                             # than 9 m) takes the best 7-parameter fit within this bound; its accuracy is inflated by the residual (6 m and 9 m give 10.8 m), so
+                             # the stated figure is never below the difference to PROJ.  Anything worse stays without an operation (QC-5 m2)
 ARCSEC = math.pi / 180.0 / 3600.0
 
 DB = os.path.join(pyproj.datadir.get_data_dir(), "proj.db")
@@ -325,7 +329,7 @@ def step_key(tr, projected=False):
     return "+".join(steps) + "|" + (ao.name if ao is not None else "")
 
 
-def entry_from(tr, src_ell, stats):
+def entry_from(tr, src_ell, stats, tol=FIT_TOLERANCE_M):
     """One registry operation entry from a PROJ transformer (Helmert, geocentric translation, concatenation = 7-parameter fit), or None."""
     ao = tr.area_of_use
     if ao is None:
@@ -355,7 +359,7 @@ def entry_from(tr, src_ell, stats):
                 stats["skipped"] += 1
                 return None
             kind = "f"
-            if res > FIT_TOLERANCE_M:
+            if res > tol:
                 stats["skipped"] += 1
                 return None
             if acc >= 0:
@@ -424,6 +428,23 @@ def build_ops(rep_code, src_ell, equiv_ok):
             continue
         out.append(e)
         keys.append(k)
+    if not out:
+        # no operation fitted within FIT_TOLERANCE_M: the best fit within LOOSE_FIT_TOLERANCE_M, with its accuracy inflated by the residual, is a stated, honest operation; without it a ballpark of an unstated size remains
+        st2 = {"h": 0, "f": 0, "e": 0, "skipped": 0, "maxres": 0.0}
+        for tr in trs:
+            e = entry_from(tr, src_ell, st2, LOOSE_FIT_TOLERANCE_M)
+            if e is None:
+                continue
+            k = step_key(tr)
+            if k in keys:
+                continue
+            out.append(e)
+            keys.append(k)
+        # the first pass already counted what it skipped; this one adds what it accepted
+        stats["h"] += st2["h"]
+        stats["f"] += st2["f"]
+        stats["skipped"] -= min(stats["skipped"], st2["h"] + st2["f"])
+        stats["maxres"] = max(stats["maxres"], st2["maxres"])
     if not out and equiv_ok:
         out.append([[0, 0, 0, 0, 0, 0, 0], EQUIV_ACCURACY_M, [-180, -90, 180, 90],
                     "WGS 84-equivalent frame (PROJ: ballpark): zero shift, accuracy about %g m" % EQUIV_ACCURACY_M, "e", 0])
