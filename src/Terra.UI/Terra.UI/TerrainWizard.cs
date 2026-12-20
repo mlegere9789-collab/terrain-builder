@@ -2187,12 +2187,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	private (double, double)? DataHeightRange()
 	{
-		List<TileStats> list = _r.Audit?.Tiles.Where((TileInfo t) => t.LoadError == null && t.Stats != null).Select((TileInfo t) => t.Stats).ToList();
-		if (list == null || list.Count <= 0)
-		{
-			return null;
-		}
-		return (((IEnumerable<TileStats>)list).Min((Func<TileStats, double>)((TileStats x) => x.Min)), ((IEnumerable<TileStats>)list).Max((Func<TileStats, double>)((TileStats x) => x.Max)));
+		return AuditHeightRange.Of(_r.Audit);
 	}
 
 	private static string F(double v)
