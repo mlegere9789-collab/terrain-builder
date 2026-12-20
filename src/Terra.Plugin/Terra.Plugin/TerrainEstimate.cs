@@ -33,7 +33,7 @@ public sealed class TerrainEstimate : TerraCommand
 			{
 				RhinoApp.WriteLine(item.ToString());
 			}
-			RhinoApp.WriteLine(SensitivityMath.Compute(src, job.Aoi)?.ToString() + ". At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. IGN's own model is a TIN of selected points, not of the grid nodes, so no diagonal rule can recover IGN's original surface; the rule only decides which of the two grid surfaces is built.");
+			RhinoApp.WriteLine(SensitivityMath.Compute(src, job.Aoi)?.ToString() + ". At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. A source model built from selected points (a TIN) rather than from the grid nodes cannot be recovered by any diagonal rule; the rule only decides which of the two grid surfaces is built.");
 		}
 		finally
 		{

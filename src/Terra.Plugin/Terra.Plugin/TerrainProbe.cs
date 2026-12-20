@@ -48,10 +48,7 @@ public sealed class TerrainProbe : TerraCommand
 		GetPoint val = new GetPoint();
 		((GetBaseClass)val).SetCommandPrompt("Pick a point on the terrain, or choose Coordinates to jump to a position");
 		string text = doc.Strings.GetValue("Terra.SourceCrs");
-		if (string.IsNullOrEmpty(text))
-		{
-			text = "EPSG:2154";
-		}
+		Terra.Geodesy.ModelCrs.RequireNamed(text);
 		int num = ((GetBaseClass)val).AddOption("Coordinates");
 		GetResult val2 = val.Get();
 		double num2;

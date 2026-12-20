@@ -32,6 +32,6 @@ public sealed class ImageLoadOptions
 
 	public string? WorldFile { get; init; }
 
-	public string ModelCrs { get; init; } = "EPSG:2154";
+	public string ModelCrs { get; init; } = "";
 
 }

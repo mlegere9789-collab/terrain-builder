@@ -13,6 +13,7 @@ cp "$R"/README.md "$R"/THIRD-PARTY-NOTICES.md "$R"/manifest.yml "$R"/manual.en.h
 cp -r "$R"/tutorial "$R"/samples "$OUT"/
 for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
 cp -r "$R"/integration "$OUT"/docs/
+cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones)
 # plug-in layouts
 for tfm in net7.0 net48; do
   PLUG=src/Terra.Plugin/bin/Release/$tfm; GH=src/Terra.Gh/bin/Release/$tfm
@@ -28,6 +29,9 @@ cp "$OUT"/net7.0/* "$OUT"/net8.0/
 # command-line tool (net8.0)
 CLI=src/Terra.Cli/bin/Release/net8.0
 cp "$CLI"/terra "$CLI"/terra.dll "$CLI"/terra.pdb "$CLI"/terra.deps.json "$CLI"/terra.runtimeconfig.json "$OUT"/cli/
-for n in Audit Core Geodesy IO Mosaic Pipeline Style Surface Verify; do cp "$CLI"/Terra.$n.dll "$CLI"/Terra.$n.pdb "$OUT"/cli/; done
+for n in Audit Core Geodesy IO Mosaic Pipeline Style Surface Verify AnyPlace Install; do cp "$CLI"/Terra.$n.dll "$CLI"/Terra.$n.pdb "$OUT"/cli/; done
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package: $OUT ($(find "$OUT" -type f | wc -l) files)"
+# Yak (.yak) and Rhino installer (.rhi) packages, checked; the manifest url stays a placeholder until the owner names the project page
+dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version 1.0.1 --notices "$R"/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
+dotnet "$OUT"/cli/terra.dll package check dist/terrain-builder-1.0.1-rh8_0-any.yak dist/terrain-builder-1.0.1.rhi

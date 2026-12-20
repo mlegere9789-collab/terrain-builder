@@ -1,0 +1,4555 @@
+{
+ "schema": 1,
+ "providers": [
+  {
+   "id": "xx-copernicus-glo30",
+   "name": "Copernicus DEM GLO-30 (30 m, world)",
+   "nameFr": "Copernicus DEM GLO-30 (30 m, monde)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "DegreeGrid",
+   "endpoint": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{NS}{lat:00}_00_{EW}{lon:000}_00_DEM/Copernicus_DSM_COG_10_{NS}{lat:00}_00_{EW}{lon:000}_00_DEM.tif",
+   "params": {
+    "size": "1",
+    "lonEdge": "west"
+   },
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM2008 (EPSG:3855)",
+   "resolutionM": 30,
+   "format": "GeoTIFF (COG)",
+   "licence": "Copernicus DEM licence (free, credit required)",
+   "licenceUrl": "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
+   "credit": "Contains modified Copernicus DEM GLO-30 data (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+   "homepage": "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
+   "keyRequired": false,
+   "note": "Surface model (includes trees and buildings). Ocean-only tiles do not exist. World-wide fallback when no national LiDAR is listed.",
+   "noteFr": "Modèle de surface (arbres et bâtiments inclus). Les dalles uniquement océaniques n'existent pas. Solution mondiale de repli quand aucun LiDAR national n'est listé.",
+   "checked": "2026-12-20 tile N47E008 answered (HTTP 200)",
+   "model": "surface",
+   "priority": 20
+  },
+  {
+   "id": "xx-copernicus-glo90",
+   "name": "Copernicus DEM GLO-90 (90 m, world)",
+   "nameFr": "Copernicus DEM GLO-90 (90 m, monde)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "DegreeGrid",
+   "endpoint": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{NS}{lat:00}_00_{EW}{lon:000}_00_DEM/Copernicus_DSM_COG_30_{NS}{lat:00}_00_{EW}{lon:000}_00_DEM.tif",
+   "params": {
+    "size": "1"
+   },
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM2008 (EPSG:3855)",
+   "resolutionM": 90,
+   "format": "GeoTIFF (COG)",
+   "licence": "Copernicus DEM licence (free, credit required)",
+   "licenceUrl": "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
+   "credit": "Contains modified Copernicus DEM GLO-90 data (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+   "homepage": "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model",
+   "keyRequired": false,
+   "note": "Coarse (90 m); for large regional context.",
+   "noteFr": "Grossier (90 m) ; pour le contexte régional.",
+   "checked": "",
+   "model": "surface",
+   "priority": 60
+  },
+  {
+   "id": "xx-srtm-skadi",
+   "name": "SRTM 1 arc-second (30 m, 60 N to 56 S)",
+   "nameFr": "SRTM 1 seconde d'arc (30 m, de 60 N à 56 S)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -56,
+    180,
+    60
+   ],
+   "access": "DegreeGrid",
+   "endpoint": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/{NS}{lat:00}/{NS}{lat:00}{EW}{lon:000}.hgt.gz",
+   "params": {
+    "size": "1"
+   },
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM96",
+   "resolutionM": 30,
+   "format": "HGT (gzip)",
+   "licence": "Public domain (NASA SRTM, via AWS Terrain Tiles)",
+   "licenceUrl": "https://registry.opendata.aws/terrain-tiles/",
+   "credit": "NASA Shuttle Radar Topography Mission (SRTM), distributed in the AWS Open Data Terrain Tiles.",
+   "homepage": "https://registry.opendata.aws/terrain-tiles/",
+   "keyRequired": false,
+   "note": "Surface model from 2000; voids filled by the tile maker.",
+   "noteFr": "Modèle de surface de 2000 ; trous comblés par le producteur.",
+   "checked": "2026-12-20 tile N47E008 answered (HTTP 200)",
+   "model": "surface",
+   "priority": 40
+  },
+  {
+   "id": "xx-aws-terrain-terrarium",
+   "name": "AWS Terrain Tiles (Terrarium PNG, zoom 0-15)",
+   "nameFr": "AWS tuiles de terrain (Terrarium PNG, zoom 0-15)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -85.05,
+    180,
+    85.05
+   ],
+   "access": "Xyz",
+   "endpoint": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+   "params": {
+    "maxZoom": "15",
+    "tileSizePx": "256"
+   },
+   "crs": "EPSG:3857",
+   "verticalDatum": "mixed (see sources)",
+   "resolutionM": 5,
+   "format": "PNG (Terrarium encoding)",
+   "licence": "Several, see attribution page",
+   "licenceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+   "credit": "Terrain data from Mapzen / AWS Terrain Tiles; sources include SRTM, ETOPO1, GMTED2010, USGS NED and national datasets (see https://github.com/tilezen/joerd/blob/master/docs/attribution.md).",
+   "homepage": "https://registry.opendata.aws/terrain-tiles/",
+   "keyRequired": false,
+   "note": "Quick world coverage; the resolution depends on the place (about 5 m in parts of the US, 30 m elsewhere).",
+   "noteFr": "Couverture mondiale rapide ; la résolution dépend du lieu (environ 5 m dans une partie des États-Unis, 30 m ailleurs).",
+   "checked": "2026-12-20 tile 10/536/359 answered (HTTP 200)",
+   "model": "surface",
+   "priority": 70
+  },
+  {
+   "id": "xx-opentopography-globaldem",
+   "name": "OpenTopography Global DEM API (COP30, SRTM, NASADEM, ALOS)",
+   "nameFr": "OpenTopography API MNT mondial (COP30, SRTM, NASADEM, ALOS)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "BoxRequest",
+   "endpoint": "https://portal.opentopography.org/API/globaldem?demtype={dem}&south={south}&north={north}&west={west}&east={east}&outputFormat=GTiff&API_Key={key}",
+   "params": {
+    "dem": "COP30",
+    "maxAreaKm2": "450000"
+   },
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "Depends on the dataset (see OpenTopography)",
+   "licenceUrl": "https://opentopography.org/citations",
+   "credit": "Data from OpenTopography (https://opentopography.org), an NSF-funded facility; cite the dataset DOI shown on the portal.",
+   "homepage": "https://portal.opentopography.org/apidocs/",
+   "keyRequired": true,
+   "note": "Needs a free API key. One request returns the whole box.",
+   "noteFr": "Demande une clé API gratuite. Une requête renvoie toute la zone.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-opentopography-lidar",
+   "name": "OpenTopography point clouds (research LiDAR surveys)",
+   "nameFr": "OpenTopography nuages de points (relevés LiDAR de recherche)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ",
+   "licence": "Depends on the survey",
+   "licenceUrl": "https://opentopography.org/citations",
+   "credit": "Point cloud from OpenTopography (https://opentopography.org); cite the survey DOI.",
+   "homepage": "https://portal.opentopography.org/dataCatalog",
+   "keyRequired": false,
+   "note": "Search the catalogue by place, download the LAZ and add it with Add files.",
+   "noteFr": "Cherchez dans le catalogue, téléchargez le LAZ et ajoutez-le avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-nasadem",
+   "name": "NASADEM (30 m, 60 N to 56 S)",
+   "nameFr": "NASADEM (30 m, de 60 N à 56 S)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -56,
+    180,
+    60
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM96",
+   "resolutionM": 30,
+   "format": "HGT/GeoTIFF",
+   "licence": "Public domain (NASA)",
+   "licenceUrl": "https://lpdaac.usgs.gov/data/data-citation-and-policies/",
+   "credit": "NASADEM, NASA JPL / LP DAAC.",
+   "homepage": "https://lpdaac.usgs.gov/products/nasadem_hgtv001/",
+   "keyRequired": true,
+   "note": "Free NASA Earthdata login. Improved SRTM.",
+   "noteFr": "Compte NASA Earthdata gratuit. SRTM amélioré.",
+   "checked": "",
+   "model": "surface",
+   "priority": 50
+  },
+  {
+   "id": "xx-alos-aw3d30",
+   "name": "ALOS World 3D 30 m (JAXA)",
+   "nameFr": "ALOS World 3D 30 m (JAXA)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM96",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "JAXA terms (free, credit required)",
+   "licenceUrl": "https://earth.jaxa.jp/en/data/policy/",
+   "credit": "ALOS World 3D - 30m (AW3D30), (c) JAXA.",
+   "homepage": "https://www.eorc.jaxa.jp/ALOS/en/dataset/aw3d30/aw3d30_e.htm",
+   "keyRequired": true,
+   "note": "Free registration. Surface model.",
+   "noteFr": "Inscription gratuite. Modèle de surface.",
+   "checked": "",
+   "model": "surface",
+   "priority": 50
+  },
+  {
+   "id": "xx-fabdem",
+   "name": "FABDEM (bare-earth 30 m, University of Bristol)",
+   "nameFr": "FABDEM (terrain nu 30 m, University of Bristol)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -60,
+    180,
+    80
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM2008",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "credit": "FABDEM V1-2, Hawker et al. 2022, University of Bristol (CC BY-NC-SA 4.0).",
+   "homepage": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+   "keyRequired": false,
+   "note": "Trees and buildings removed from Copernicus GLO-30. NON-COMMERCIAL licence: check before client work.",
+   "noteFr": "Arbres et bâtiments retirés de Copernicus GLO-30. Licence NON COMMERCIALE : vérifiez avant un travail pour un client.",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "xx-aster-gdem",
+   "name": "ASTER GDEM v3 (30 m)",
+   "nameFr": "ASTER GDEM v3 (30 m)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -83,
+    180,
+    83
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "EGM96",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "NASA/METI terms (free)",
+   "licenceUrl": "https://lpdaac.usgs.gov/data/data-citation-and-policies/",
+   "credit": "ASTER GDEM is a product of METI and NASA.",
+   "homepage": "https://lpdaac.usgs.gov/products/astgtmv003/",
+   "keyRequired": true,
+   "note": "Noisy in places; prefer Copernicus where possible.",
+   "noteFr": "Bruité par endroits ; préférez Copernicus si possible.",
+   "checked": "",
+   "model": "surface",
+   "priority": 50
+  },
+  {
+   "id": "xx-gebco",
+   "name": "GEBCO global grid (15 arc-second, land and sea)",
+   "nameFr": "GEBCO grille mondiale (15 seconde d'arc, terre et mer)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 450,
+   "format": "GeoTIFF/NetCDF",
+   "licence": "GEBCO terms (free, credit required)",
+   "licenceUrl": "https://www.gebco.net/data_and_products/gridded_bathymetry_data/",
+   "credit": "GEBCO Compilation Group (2023) GEBCO 2023 Grid (doi:10.5285/f98b053b-0cbc-6c23-e053-6c86abc0af7b).",
+   "homepage": "https://www.gebco.net/data_and_products/gridded_bathymetry_data/",
+   "keyRequired": false,
+   "note": "Coarse; for coasts and the sea floor.",
+   "noteFr": "Grossier ; pour les côtes et les fonds marins.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-sentinel2-aws",
+   "name": "Sentinel-2 L2A imagery (10 m, STAC on AWS)",
+   "nameFr": "Sentinel-2 L2A imagerie (10 m, STAC sur AWS)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Stac",
+   "endpoint": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items",
+   "params": {
+    "assetFilter": "^visual$",
+    "sortProperty": "eo:cloud_cover",
+    "limit": "20"
+   },
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 10,
+   "format": "COG",
+   "licence": "Copernicus Sentinel data terms (free, credit required)",
+   "licenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "credit": "Contains modified Copernicus Sentinel data (year), processed by Element 84 Earth Search.",
+   "homepage": "https://element84.com/earth-search/",
+   "keyRequired": false,
+   "note": "Satellite colour image, 10 m per pixel.",
+   "noteFr": "Image satellite en couleurs, 10 m par pixel.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-osm-overpass",
+   "name": "OpenStreetMap buildings (Overpass API)",
+   "nameFr": "OpenStreetMap bâtiments (API Overpass)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "BoxRequest",
+   "endpoint": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ageojson%5D%5Btimeout%3A60%5D%3B(way%5B%22building%22%5D({south}%2C{west}%2C{north}%2C{east})%3B)%3Bout%20geom%3B",
+   "params": {
+    "maxAreaKm2": "4"
+   },
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "credit": "(c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+   "homepage": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+   "keyRequired": false,
+   "note": "Footprints and sometimes heights; coverage depends on mappers. Small areas only (fair-use server).",
+   "noteFr": "Emprises et parfois hauteurs ; couverture selon les contributeurs. Petites zones seulement (serveur à usage équitable).",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-overture-buildings",
+   "name": "Overture Maps buildings",
+   "nameFr": "Overture Maps bâtiments",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoParquet",
+   "licence": "ODbL 1.0 / CDLA Permissive 2.0 (by theme source)",
+   "licenceUrl": "https://docs.overturemaps.org/attribution/",
+   "credit": "Overture Maps Foundation (https://overturemaps.org), buildings theme; see the attribution page for the sources.",
+   "homepage": "https://docs.overturemaps.org/guides/buildings/",
+   "keyRequired": false,
+   "note": "Cloud-hosted GeoParquet; export a GeoJSON for your area with the Overture CLI and add it as a footprint file.",
+   "noteFr": "GeoParquet hébergé ; exportez un GeoJSON de votre zone avec l'outil Overture et ajoutez-le comme fichier d'emprises.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-ms-buildings",
+   "name": "Microsoft Global ML Building Footprints",
+   "nameFr": "Microsoft Global ML Emprises de bâtiments",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -180,
+    -60,
+    180,
+    80
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSONL / CSV",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "credit": "Microsoft Building Footprints, ODbL 1.0 (https://github.com/microsoft/GlobalMLBuildingFootprints).",
+   "homepage": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+   "keyRequired": false,
+   "note": "Machine-detected footprints, some with heights.",
+   "noteFr": "Emprises détectées automatiquement, certaines avec hauteur.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "xx-google-open-buildings",
+   "name": "Google Open Buildings (Africa, South and South-East Asia, Latin America)",
+   "nameFr": "Google Open Bâtiments (Afrique, Asie du Sud et du Sud-Est, Amérique latine)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -120,
+    -56,
+    150,
+    38
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "CSV/GeoParquet",
+   "licence": "CC BY 4.0 or ODbL 1.0",
+   "licenceUrl": "https://sites.research.google/gr/open-buildings/#open-buildings-download",
+   "credit": "Google Open Buildings v3, CC BY 4.0 / ODbL 1.0.",
+   "homepage": "https://sites.research.google/gr/open-buildings/",
+   "keyRequired": false,
+   "note": "Covers Africa, South Asia, South-East Asia, Latin America and the Caribbean; has confidence scores and a few heights.",
+   "noteFr": "Couvre l'Afrique, l'Asie du Sud et du Sud-Est, l'Amérique latine et les Caraïbes ; avec scores de confiance.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "fr-ign-lidarhd",
+   "name": "IGN LiDAR HD point clouds",
+   "nameFr": "IGN LiDAR HD nuages de points",
+   "countries": [
+    "FR"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    -5.5,
+    41.2,
+    9.8,
+    51.2
+   ],
+   "access": "Index",
+   "endpoint": "https://data.geopf.fr/wfs/ows",
+   "params": {
+    "indexFormat": "wfs-geojson",
+    "layer": "IGNF_LIDAR-HD_METADONNEE:metadata",
+    "urlField": "url_npl",
+    "nameField": "name",
+    "srs": "EPSG:2154",
+    "pageSize": "500",
+    "upgradeHttpHosts": "data.geopf.fr"
+   },
+   "crs": "EPSG:2154",
+   "verticalDatum": "IGN69 (EPSG:5720)",
+   "resolutionM": 10,
+   "format": "COPC / LAZ",
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "credit": "IGN - Programme LiDAR HD",
+   "homepage": "https://geoservices.ign.fr/lidarhd",
+   "keyRequired": false,
+   "note": "Classified points, about 10 points per m2. Overseas territories are separate programmes.",
+   "noteFr": "Points classés, environ 10 points par m2. Les outre-mer relèvent d'autres programmes.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "fr-ign-lidarhd-mnt",
+   "name": "IGN LiDAR HD terrain model (MNT 0.5 m)",
+   "nameFr": "IGN LiDAR HD modèle de terrain (MNT 0.5 m)",
+   "countries": [
+    "FR"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -5.5,
+    41.2,
+    9.8,
+    51.2
+   ],
+   "access": "Index",
+   "endpoint": "https://data.geopf.fr/wfs/ows",
+   "params": {
+    "indexFormat": "wfs-geojson",
+    "layer": "IGNF_LIDAR-HD_METADONNEE:metadata",
+    "urlField": "url_mnt",
+    "nameField": "name",
+    "srs": "EPSG:2154",
+    "pageSize": "500",
+    "upgradeHttpHosts": "data.geopf.fr"
+   },
+   "crs": "EPSG:2154",
+   "verticalDatum": "IGN69 (EPSG:5720)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF",
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "credit": "IGN - Programme LiDAR HD",
+   "homepage": "https://geoservices.ign.fr/lidarhd",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "fr-ign-rgealti",
+   "name": "IGN RGE ALTI (1 m / 5 m terrain model)",
+   "nameFr": "IGN RGE ALTI (1 m / 5 m modèle de terrain)",
+   "countries": [
+    "FR"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -5.5,
+    41.2,
+    9.8,
+    51.2
+   ],
+   "access": "Wcs",
+   "endpoint": "https://data.geopf.fr/wcs",
+   "params": {
+    "coverage": "ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES",
+    "version": "2.0.1",
+    "format": "image/tiff",
+    "pixelM": "1",
+    "maxPixels": "4000",
+    "axes": "x,y",
+    "subsetCrs": "EPSG:2154"
+   },
+   "crs": "EPSG:2154",
+   "verticalDatum": "IGN69 (EPSG:5720)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "credit": "IGN - RGE ALTI",
+   "homepage": "https://geoservices.ign.fr/rgealti",
+   "keyRequired": false,
+   "note": "Older than LiDAR HD but available everywhere in metropolitan France.",
+   "noteFr": "Plus ancien que LiDAR HD mais disponible partout en métropole.",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "fr-ign-bdtopo",
+   "name": "IGN BD TOPO buildings",
+   "nameFr": "IGN BD TOPO bâtiments",
+   "countries": [
+    "FR"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -5.5,
+    41.2,
+    9.8,
+    51.2
+   ],
+   "access": "Index",
+   "endpoint": "https://data.geopf.fr/wfs/ows",
+   "params": {
+    "indexFormat": "wfs-features",
+    "layer": "BDTOPO_V3:batiment",
+    "srs": "EPSG:2154",
+    "pageSize": "1000"
+   },
+   "crs": "EPSG:2154",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON",
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "credit": "IGN - BD TOPO",
+   "homepage": "https://geoservices.ign.fr/bdtopo",
+   "keyRequired": false,
+   "note": "Footprints with height and use.",
+   "noteFr": "Emprises avec hauteur et usage.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "fr-ign-orthohr",
+   "name": "IGN orthophotos (BD ORTHO 20 cm)",
+   "nameFr": "IGN orthophotographiegraphies (BD ORTHO 20 cm)",
+   "countries": [
+    "FR"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "bbox": [
+    -5.5,
+    41.2,
+    9.8,
+    51.2
+   ],
+   "access": "Wcs",
+   "endpoint": "https://data.geopf.fr/wms-r",
+   "params": {
+    "coverage": "ORTHOIMAGERY.ORTHOPHOTOS",
+    "version": "2.0.1",
+    "format": "image/tiff",
+    "pixelM": "0.2",
+    "maxPixels": "4000",
+    "axes": "x,y",
+    "subsetCrs": "EPSG:2154"
+   },
+   "crs": "EPSG:2154",
+   "verticalDatum": "",
+   "resolutionM": 0.2,
+   "format": "GeoTIFF",
+   "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+   "licenceUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "credit": "IGN - BD ORTHO",
+   "homepage": "https://geoservices.ign.fr/bdortho",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ch-swisstopo-swissalti3d",
+   "name": "swisstopo swissALTI3D (terrain model 0.5 m)",
+   "nameFr": "swisstopo swissALTI3D (modèle de terrain 0,5 m)",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    5.9,
+    45.8,
+    10.5,
+    47.9
+   ],
+   "access": "Stac",
+   "endpoint": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items",
+   "params": {
+    "assetFilter": "_0\\.5_2056_5728\\.tif$",
+    "tileKey": "(\\d{4}-\\d{4})$",
+    "limit": "100"
+   },
+   "crs": "EPSG:2056",
+   "verticalDatum": "LN02 (EPSG:5728)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF (COG)",
+   "licence": "Open Government Data swisstopo (free, credit required)",
+   "licenceUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "credit": "Source: Federal Office of Topography swisstopo (swissALTI3D)",
+   "homepage": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+   "keyRequired": false,
+   "note": "Bare-earth model. The tile name is the south-west corner in km (LV95).",
+   "noteFr": "Modèle du terrain nu. Le nom de la dalle est le coin sud-ouest en km (LV95).",
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "ch-swisstopo-surface3d-pointcloud",
+   "name": "swisstopo swissSURFACE3D point cloud",
+   "nameFr": "swisstopo swissSURFACE3D nuage de points",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    5.9,
+    45.8,
+    10.5,
+    47.9
+   ],
+   "access": "Stac",
+   "endpoint": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d/items",
+   "params": {
+    "assetFilter": "\\.las\\.zip$",
+    "tileKey": "(\\d{4}-\\d{4})$",
+    "limit": "100"
+   },
+   "crs": "EPSG:2056",
+   "verticalDatum": "LN02 (EPSG:5728)",
+   "resolutionM": 3,
+   "format": "LAZ (zipped LAS)",
+   "licence": "Open Government Data swisstopo (free, credit required)",
+   "licenceUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "credit": "Source: Federal Office of Topography swisstopo (swissSURFACE3D)",
+   "homepage": "https://www.swisstopo.admin.ch/en/landscape-model-swisssurface3d",
+   "keyRequired": false,
+   "note": "Classified LiDAR points (ground, vegetation, buildings...).",
+   "noteFr": "Points LiDAR classés (sol, végétation, bâtiments...).",
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ch-swisstopo-surface3d-raster",
+   "name": "swisstopo swissSURFACE3D Raster (surface model 0.5 m)",
+   "nameFr": "swisstopo swissSURFACE3D Raster (modèle de surface 0.5 m)",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    5.9,
+    45.8,
+    10.5,
+    47.9
+   ],
+   "access": "Stac",
+   "endpoint": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d-raster/items",
+   "params": {
+    "assetFilter": "_0\\.5_2056_5728\\.tif$",
+    "tileKey": "(\\d{4}-\\d{4})$",
+    "limit": "100"
+   },
+   "crs": "EPSG:2056",
+   "verticalDatum": "LN02 (EPSG:5728)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF (COG)",
+   "licence": "Open Government Data swisstopo (free, credit required)",
+   "licenceUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "credit": "Source: Federal Office of Topography swisstopo (swissSURFACE3D Raster)",
+   "homepage": "https://www.swisstopo.admin.ch/en/surface-model-swisssurface3d-raster",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "surface",
+   "priority": 50
+  },
+  {
+   "id": "ch-swisstopo-swissbuildings3d",
+   "name": "swisstopo swissBUILDINGS3D 3.0",
+   "nameFr": "swisstopo swissBUILDINGS3D 3.0",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    5.9,
+    45.8,
+    10.5,
+    47.9
+   ],
+   "access": "Stac",
+   "endpoint": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissbuildings3d_3_0/items",
+   "params": {
+    "assetFilter": "\\.gdb\\.zip$",
+    "tileKey": "(\\d+-\\d+)$",
+    "limit": "50"
+   },
+   "crs": "EPSG:2056",
+   "verticalDatum": "LN02 (EPSG:5728)",
+   "resolutionM": 0,
+   "format": "DWG / File GDB (zipped)",
+   "licence": "Open Government Data swisstopo (free, credit required)",
+   "licenceUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "credit": "Source: Federal Office of Topography swisstopo (swissBUILDINGS3D 3.0)",
+   "homepage": "https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0",
+   "keyRequired": false,
+   "note": "3D building models with roofs, large tiles.",
+   "noteFr": "Modèles 3D de bâtiments avec toits, grandes dalles.",
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ch-swisstopo-swissimage",
+   "name": "swisstopo SWISSIMAGE 10 cm orthophoto",
+   "nameFr": "swisstopo SWISSIMAGE 10 cm orthophotographie",
+   "countries": [
+    "CH",
+    "LI"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "bbox": [
+    5.9,
+    45.8,
+    10.5,
+    47.9
+   ],
+   "access": "Stac",
+   "endpoint": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissimage-dop10/items",
+   "params": {
+    "assetFilter": "_0\\.1_2056\\.tif$",
+    "tileKey": "(\\d{4}-\\d{4})$",
+    "limit": "100"
+   },
+   "crs": "EPSG:2056",
+   "verticalDatum": "",
+   "resolutionM": 0.1,
+   "format": "GeoTIFF (COG)",
+   "licence": "Open Government Data swisstopo (free, credit required)",
+   "licenceUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "credit": "Source: Federal Office of Topography swisstopo (SWISSIMAGE)",
+   "homepage": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 STAC items answered for a Bern box",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "nl-pdok-ahn-dtm",
+   "name": "AHN terrain model 0.5 m (PDOK web coverage)",
+   "nameFr": "AHN modèle de terrain 0.5 m (PDOK couverture web)",
+   "countries": [
+    "NL"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "access": "Wcs",
+   "endpoint": "https://service.pdok.nl/rws/ahn/wcs/v1_0",
+   "params": {
+    "coverage": "dtm_05m",
+    "version": "2.0.1",
+    "format": "image/tiff",
+    "pixelM": "0.5",
+    "maxPixels": "4000",
+    "axes": "x,y",
+    "subsetCrs": "http://www.opengis.net/def/crs/EPSG/0/28992"
+   },
+   "crs": "EPSG:28992",
+   "verticalDatum": "NAP (EPSG:5709)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Actueel Hoogtebestand Nederland (AHN), Rijkswaterstaat, via PDOK",
+   "homepage": "https://www.ahn.nl/",
+   "keyRequired": false,
+   "note": "Bare earth. About 2 km square per request at 0.5 m.",
+   "noteFr": "Terrain nu. Environ 2 km de côté par requête à 0,5 m.",
+   "checked": "2026-12-20 capabilities answered; coverage ids dsm_05m and dtm_05m present",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "nl-pdok-ahn-dsm",
+   "name": "AHN surface model 0.5 m (PDOK web coverage)",
+   "nameFr": "AHN modèle de surface 0.5 m (PDOK couverture web)",
+   "countries": [
+    "NL"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "access": "Wcs",
+   "endpoint": "https://service.pdok.nl/rws/ahn/wcs/v1_0",
+   "params": {
+    "coverage": "dsm_05m",
+    "version": "2.0.1",
+    "format": "image/tiff",
+    "pixelM": "0.5",
+    "maxPixels": "4000",
+    "axes": "x,y",
+    "subsetCrs": "http://www.opengis.net/def/crs/EPSG/0/28992"
+   },
+   "crs": "EPSG:28992",
+   "verticalDatum": "NAP (EPSG:5709)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Actueel Hoogtebestand Nederland (AHN), Rijkswaterstaat, via PDOK",
+   "homepage": "https://www.ahn.nl/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 capabilities answered; coverage ids dsm_05m and dtm_05m present",
+   "model": "surface",
+   "priority": 50
+  },
+  {
+   "id": "nl-ahn-pointcloud",
+   "name": "AHN point clouds (AHN4/AHN5)",
+   "nameFr": "AHN nuages de points (AHN4/AHN5)",
+   "countries": [
+    "NL"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:28992",
+   "verticalDatum": "NAP (EPSG:5709)",
+   "resolutionM": 10,
+   "format": "LAZ",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Actueel Hoogtebestand Nederland (AHN), Rijkswaterstaat",
+   "homepage": "https://www.ahn.nl/ahn-viewer",
+   "keyRequired": false,
+   "note": "Download the sheets (kaartbladen) of your area from the AHN viewer and add them with Add files.",
+   "noteFr": "Téléchargez les dalles (kaartbladen) de votre zone dans le visualiseur AHN et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "nl-3dbag",
+   "name": "3DBAG buildings (LoD 1.3 / 2.2)",
+   "nameFr": "3DBAG bâtiments (LoD 1.3 / 2.2)",
+   "countries": [
+    "NL"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "access": "BoxRequest",
+   "endpoint": "https://api.3dbag.nl/collections/pand/items?bbox={west},{south},{east},{north}&limit=100",
+   "params": {
+    "maxAreaKm2": "1"
+   },
+   "crs": "EPSG:7415",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "CityJSON features",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DBAG by tudelft3d and 3DGI, derived from BAG and AHN (CC BY 4.0)",
+   "homepage": "https://3dbag.nl/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "be-flanders-dhmv",
+   "name": "Flanders Digital Height Model (DHMV II, 1 m) and point cloud",
+   "nameFr": "Flanders Modèle numérique de hauteur (DHMV II, 1 m) et nuage de points",
+   "countries": [
+    "BE"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    2.5,
+    50.65,
+    5.95,
+    51.55
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:31370",
+   "verticalDatum": "TAW (EPSG:5710)",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Modellicentie Gratis Hergebruik v1.2",
+   "licenceUrl": "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten/algemene-voorwaarden/modellicentie-gratis-hergebruik",
+   "credit": "(c) Digitaal Vlaanderen, Flanders DHMV II",
+   "homepage": "https://www.vlaanderen.be/uitgebreid-zoeken-op-geoportaal",
+   "keyRequired": false,
+   "note": "Download tiles from the Geopunt portal.",
+   "noteFr": "Téléchargez les dalles sur le portail Geopunt.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "be-wallonia-lidar",
+   "name": "Wallonia LiDAR (DTM/DSM and point cloud)",
+   "nameFr": "Wallonia LiDAR (DTM/DSM et nuage de points)",
+   "countries": [
+    "BE"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    2.8,
+    49.45,
+    6.5,
+    50.85
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:31370",
+   "verticalDatum": "DNG (EPSG:5710)",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Walloon open data licence (CC BY 4.0 compatible)",
+   "licenceUrl": "https://geoportail.wallonie.be/files/documents/ConditionsSPW.pdf",
+   "credit": "(c) Service public de Wallonie (SPW)",
+   "homepage": "https://geoportail.wallonie.be/",
+   "keyRequired": false,
+   "note": "Download from the Walloon geoportal.",
+   "noteFr": "Téléchargez sur le géoportail wallon.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "be-brussels-urbis",
+   "name": "Brussels UrbIS buildings and DTM",
+   "nameFr": "Brussels UrbIS bâtiments et DTM",
+   "countries": [
+    "BE"
+   ],
+   "kinds": [
+    "Buildings",
+    "Dem"
+   ],
+   "bbox": [
+    4.2,
+    50.75,
+    4.6,
+    50.93
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:31370",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoPackage / GeoTIFF",
+   "licence": "Open data (Brussels Region)",
+   "licenceUrl": "https://opendata.bosa.be/",
+   "credit": "(c) Paradigm / Brussels Regional Informatics Centre (UrbIS)",
+   "homepage": "https://datastore.brussels/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "lu-act-lidar",
+   "name": "Luxembourg LiDAR (ACT)",
+   "nameFr": "Luxembourg LiDAR (ACT)",
+   "countries": [
+    "LU"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    5.7,
+    49.4,
+    6.55,
+    50.2
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2169",
+   "verticalDatum": "",
+   "resolutionM": 0.5,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Administration du cadastre et de la topographie (ACT), Luxembourg",
+   "homepage": "https://data.public.lu/en/datasets/lidar-2019-releve-3d-du-territoire-luxembourgeois/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-nrw-dgm1",
+   "name": "North Rhine-Westphalia DGM1 (terrain model 1 m)",
+   "nameFr": "North Rhine-Westphalia DGM1 (modèle de terrain 1 m)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    5.8,
+    50.3,
+    9.5,
+    52.6
+   ],
+   "access": "Index",
+   "endpoint": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/dgm1_tiff/dgm1_tiff/",
+   "params": {
+    "indexFormat": "opengeodata-xml",
+    "nameRegex": "^dgm1_32_(?<x>\\d+)_(?<y>\\d+)_1_nw(?:_(?<year>\\d{4}))?\\.tif$",
+    "tileSizeM": "1000",
+    "anchor": "sw",
+    "unit": "km",
+    "tileCrs": "EPSG:25832"
+   },
+   "crs": "EPSG:25832",
+   "verticalDatum": "DHHN2016 (EPSG:7837)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/zero-2-0",
+   "credit": "Geobasis NRW (dl-de/zero-2-0)",
+   "homepage": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/",
+   "keyRequired": false,
+   "note": "Tiles are 1 km squares in UTM 32; the name gives the south-west corner in km.",
+   "noteFr": "Dalles de 1 km en UTM 32 ; le nom donne le coin sud-ouest en km.",
+   "checked": "2026-12-20 directory index answered (35,860 tiles)",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "de-nrw-dom1",
+   "name": "North Rhine-Westphalia DOM1 (surface model 1 m)",
+   "nameFr": "North Rhine-Westphalia DOM1 (modèle de surface 1 m)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    5.8,
+    50.3,
+    9.5,
+    52.6
+   ],
+   "access": "Index",
+   "endpoint": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/dom1_tiff/dom1_tiff/",
+   "params": {
+    "indexFormat": "opengeodata-xml",
+    "nameRegex": "^dom1_32_(?<x>\\d+)_(?<y>\\d+)_1_nw(?:_(?<year>\\d{4}))?\\.tif$",
+    "tileSizeM": "1000",
+    "anchor": "sw",
+    "unit": "km",
+    "tileCrs": "EPSG:25832"
+   },
+   "crs": "EPSG:25832",
+   "verticalDatum": "DHHN2016 (EPSG:7837)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/zero-2-0",
+   "credit": "Geobasis NRW (dl-de/zero-2-0)",
+   "homepage": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 directory index answered",
+   "model": "surface",
+   "priority": 50
+  },
+  {
+   "id": "de-nrw-lidar",
+   "name": "North Rhine-Westphalia laser scan point clouds (3D-Messdaten)",
+   "nameFr": "North Rhine-Westphalia laser scan nuages de points (3D-Messdaten)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    5.8,
+    50.3,
+    9.5,
+    52.6
+   ],
+   "access": "Index",
+   "endpoint": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/",
+   "params": {
+    "indexFormat": "opengeodata-xml",
+    "nameRegex": "^3dm_32_(?<x>\\d+)_(?<y>\\d+)_1_nw(?:_(?<year>\\d{4}))?\\.laz$",
+    "tileSizeM": "1000",
+    "anchor": "sw",
+    "unit": "km",
+    "tileCrs": "EPSG:25832"
+   },
+   "crs": "EPSG:25832",
+   "verticalDatum": "DHHN2016 (EPSG:7837)",
+   "resolutionM": 4,
+   "format": "LAZ",
+   "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/zero-2-0",
+   "credit": "Geobasis NRW (dl-de/zero-2-0)",
+   "homepage": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/",
+   "keyRequired": false,
+   "note": "About 100 MB per 1 km tile.",
+   "noteFr": "Environ 100 Mo par dalle de 1 km.",
+   "checked": "2026-12-20 directory index answered",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-nrw-lod2",
+   "name": "North Rhine-Westphalia LoD2 buildings",
+   "nameFr": "North Rhine-Westphalia LoD2 bâtiments",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    5.8,
+    50.3,
+    9.5,
+    52.6
+   ],
+   "access": "Index",
+   "endpoint": "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/",
+   "params": {
+    "indexFormat": "opengeodata-xml",
+    "nameRegex": "^LoD2_32_(?<x>\\d+)_(?<y>\\d+)_1_NW\\.gml$",
+    "tileSizeM": "1000",
+    "anchor": "sw",
+    "unit": "km",
+    "tileCrs": "EPSG:25832"
+   },
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "CityGML",
+   "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/zero-2-0",
+   "credit": "Geobasis NRW (dl-de/zero-2-0)",
+   "homepage": "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 directory index answered",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-bb-geobasis",
+   "name": "Brandenburg Geobasis (DGM, point clouds, LoD2)",
+   "nameFr": "Brandenburg Geobasis (DGM, nuages de points, LoD2)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    11.2,
+    51.3,
+    14.8,
+    53.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesvermessung und Geobasisinformation Brandenburg (LGB)",
+   "homepage": "https://geobasis-bb.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-be-fisbroker",
+   "name": "Berlin FIS-Broker (DGM1, point clouds, 3D buildings)",
+   "nameFr": "Berlin FIS-Broker (DGM1, nuages de points, 3D bâtiments)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    13.08,
+    52.33,
+    13.76,
+    52.68
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Zero - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/zero-2-0",
+   "credit": "Geoportal Berlin / Senatsverwaltung",
+   "homepage": "https://fbinter.stadt-berlin.de/fb/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-by-opengeodata",
+   "name": "Bavaria Open Data (DGM1, LiDAR, LoD2)",
+   "nameFr": "Bavaria Open Data (DGM1, LiDAR, LoD2)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    8.9,
+    47.2,
+    13.9,
+    50.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Bayerische Vermessungsverwaltung - www.geodaten.bayern.de",
+   "homepage": "https://geodaten.bayern.de/opengeodata/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-sn-geosn",
+   "name": "Saxony GeoSN (DGM1, point clouds)",
+   "nameFr": "Saxony GeoSN (DGM1, nuages de points)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    11.8,
+    50.1,
+    15.1,
+    51.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "GeoSN / Staatsbetrieb Geobasisinformation und Vermessung Sachsen",
+   "homepage": "https://www.geodaten.sachsen.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-th-tlbg",
+   "name": "Thuringia TLBG (DGM1, LiDAR)",
+   "nameFr": "Thuringia TLBG (DGM1, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    9.8,
+    50.2,
+    12.7,
+    51.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Thüringer Landesamt für Bodenmanagement und Geoinformation",
+   "homepage": "https://www.geoportal-th.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-hh-geoportal",
+   "name": "Hamburg Transparenzportal (DGM1, LoD2, LiDAR)",
+   "nameFr": "Hamburg Transparenzportal (DGM1, LoD2, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    9.7,
+    53.35,
+    10.35,
+    53.75
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung",
+   "homepage": "https://transparenz.hamburg.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-he-hvbg",
+   "name": "Hesse HVBG (DGM1, LiDAR)",
+   "nameFr": "Hesse HVBG (DGM1, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    7.7,
+    49.35,
+    10.3,
+    51.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Open Data Hessen (dl-de/by-2-0 compatible)",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Hessische Verwaltung für Bodenmanagement und Geoinformation",
+   "homepage": "https://gdz.hessen.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-bw-lgl",
+   "name": "Baden-Württemberg LGL (DGM1, LiDAR, LoD2)",
+   "nameFr": "Baden-Württemberg LGL (DGM1, LiDAR, LoD2)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    7.5,
+    47.5,
+    10.5,
+    49.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für Geoinformation und Landentwicklung Baden-Württemberg",
+   "homepage": "https://opengeodata.lgl-bw.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-ni-lgln",
+   "name": "Lower Saxony LGLN (DGM1, LiDAR, LoD2)",
+   "nameFr": "Lower Saxony LGLN (DGM1, LiDAR, LoD2)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    6.6,
+    51.3,
+    11.6,
+    54.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für Geoinformation und Landesvermessung Niedersachsen",
+   "homepage": "https://ni-lgln-opengeodata.hub.arcgis.com/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-sh-dala",
+   "name": "Schleswig-Holstein DigitalerAtlasNord (DGM1, LiDAR)",
+   "nameFr": "Schleswig-Holstein DigitalerAtlasNord (DGM1, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    7.8,
+    53.3,
+    11.4,
+    55.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für Vermessung und Geoinformation Schleswig-Holstein",
+   "homepage": "https://opendata.schleswig-holstein.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-rp-lvermgeo",
+   "name": "Rhineland-Palatinate LVermGeo (DGM1, LiDAR)",
+   "nameFr": "Rhineland-Palatinate LVermGeo (DGM1, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    6.1,
+    48.9,
+    8.55,
+    50.95
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für Vermessung und Geobasisinformation Rheinland-Pfalz",
+   "homepage": "https://www.lvermgeo.rlp.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-st-lvermgeo",
+   "name": "Saxony-Anhalt LVermGeo (DGM1, LiDAR)",
+   "nameFr": "Saxony-Anhalt LVermGeo (DGM1, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    10.5,
+    50.9,
+    13.2,
+    53.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für Vermessung und Geoinformation Sachsen-Anhalt",
+   "homepage": "https://www.lvermgeo.sachsen-anhalt.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-mv-laiv",
+   "name": "Mecklenburg-Vorpommern LAiV (DGM2, LiDAR)",
+   "nameFr": "Mecklenburg-Vorpommern LAiV (DGM2, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    10.5,
+    53.1,
+    14.5,
+    54.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Open data MV (dl-de/by-2-0 compatible)",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für innere Verwaltung Mecklenburg-Vorpommern",
+   "homepage": "https://www.laiv-mv.de/Geoinformation/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-sl-lvgl",
+   "name": "Saarland LVGL (DGM1, LiDAR)",
+   "nameFr": "Saarland LVGL (DGM1, LiDAR)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    6.35,
+    49.1,
+    7.4,
+    49.65
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / XYZ / LAZ",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "Landesamt für Vermessung, Geoinformation und Landentwicklung Saarland",
+   "homepage": "https://geoportal.saarland.de/",
+   "keyRequired": false,
+   "note": "State open-data portal: download the tiles of your area and add them with Add files. Names and formats differ by state.",
+   "noteFr": "Portail de données ouvertes du Land : téléchargez les dalles de votre zone et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-bkg-dgm",
+   "name": "Germany-wide DGM (BKG, 10 m / 25 m)",
+   "nameFr": "Germany-wide DGM (BKG, 10 m / 25 m)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    5.8,
+    47.2,
+    15.1,
+    55.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 10,
+   "format": "GeoTIFF / ASCII",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "(c) GeoBasis-DE / BKG",
+   "homepage": "https://gdz.bkg.bund.de/",
+   "keyRequired": false,
+   "note": "Coarse national model for regions without state LiDAR.",
+   "noteFr": "Modèle national grossier pour les régions sans LiDAR de Land.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "de-bkg-lod2",
+   "name": "Germany-wide LoD2 buildings (LoD2-DE, BKG)",
+   "nameFr": "Germany-wide LoD2 bâtiments (LoD2-DE, BKG)",
+   "countries": [
+    "DE"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    5.8,
+    47.2,
+    15.1,
+    55.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "CityGML",
+   "licence": "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+   "licenceUrl": "https://www.govdata.de/dl-de/by-2-0",
+   "credit": "(c) GeoBasis-DE / BKG",
+   "homepage": "https://gdz.bkg.bund.de/index.php/default/digitale-geodaten/sonstige-geodaten/3d-gebaudemodelle-lod2-deutschland-lod2-de.html",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "at-bev-als",
+   "name": "Austria ALS terrain model 1 m (BEV)",
+   "nameFr": "Austria ALS modèle de terrain 1 m (BEV)",
+   "countries": [
+    "AT"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    9.5,
+    46.35,
+    17.2,
+    49.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:31287",
+   "verticalDatum": "Adria (EPSG:5778)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Bundesamt für Eich- und Vermessungswesen (BEV), CC BY 4.0",
+   "homepage": "https://data.bev.gv.at/",
+   "keyRequired": false,
+   "note": "Free download of the airborne laser scanning terrain model; some provinces also publish point clouds.",
+   "noteFr": "Téléchargement libre du modèle de terrain issu du scanner laser aéroporté ; certaines provinces publient aussi des nuages de points.",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "at-wien-ogd",
+   "name": "Vienna open data (terrain and surface model, buildings)",
+   "nameFr": "Vienna open data (modèle de terrain et de surface, bâtiments)",
+   "countries": [
+    "AT"
+   ],
+   "kinds": [
+    "Dem",
+    "Buildings"
+   ],
+   "bbox": [
+    16.18,
+    48.11,
+    16.58,
+    48.33
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:31256",
+   "verticalDatum": "",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF / CityGML",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Datenquelle: Stadt Wien - data.wien.gv.at",
+   "homepage": "https://www.data.gv.at/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "it-tinitaly",
+   "name": "TINITALY DEM (10 m, INGV)",
+   "nameFr": "TINITALY DEM (10 m, INGV)",
+   "countries": [
+    "IT",
+    "SM",
+    "VA"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    6.6,
+    35.4,
+    18.6,
+    47.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:32632",
+   "verticalDatum": "",
+   "resolutionM": 10,
+   "format": "GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Tarquini S., Isola I., Favalli M., Battistini A. (2007) TINITALY, a digital elevation model of Italy with a 10 m-cell size (Version 1.0), INGV",
+   "homepage": "http://tinitaly.pi.ingv.it/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "it-pcn-lidar",
+   "name": "Italy Ministry of Environment LiDAR (PST/PCN)",
+   "nameFr": "Italy Ministry of Environment LiDAR (PST/PCN)",
+   "countries": [
+    "IT"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    6.6,
+    35.4,
+    18.6,
+    47.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:32632",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAS",
+   "licence": "Italian open data licence (IODL 2.0)",
+   "licenceUrl": "https://www.dati.gov.it/iodl/2.0/",
+   "credit": "Ministero dell'Ambiente e della Sicurezza Energetica - Geoportale Nazionale",
+   "homepage": "https://gn.mase.gov.it/portale/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "es-cnig-mdt",
+   "name": "Spain MDT02 / MDT05 terrain model (CNIG)",
+   "nameFr": "Spain MDT02 / MDT05 modèle de terrain (CNIG)",
+   "countries": [
+    "ES",
+    "AD"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -18.2,
+    27.5,
+    4.4,
+    43.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25830",
+   "verticalDatum": "REDNAP / EGM08",
+   "resolutionM": 2,
+   "format": "GeoTIFF / ASC",
+   "licence": "CC BY 4.0 (Instituto Geográfico Nacional)",
+   "licenceUrl": "https://www.ign.es/web/ign/portal/licencia-uso",
+   "credit": "MDT - (c) Instituto Geográfico Nacional de España (CC BY 4.0 scne.es)",
+   "homepage": "https://centrodedescargas.cnig.es/CentroDescargas/",
+   "keyRequired": false,
+   "note": "Sheets named by the MTN50 index; download from the CNIG Download Centre.",
+   "noteFr": "Feuilles nommées d'après l'index MTN50 ; téléchargez depuis le Centre de téléchargement du CNIG.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "es-pnoa-lidar",
+   "name": "Spain PNOA-LiDAR point clouds (CNIG)",
+   "nameFr": "Spain PNOA-LiDAR nuages de points (CNIG)",
+   "countries": [
+    "ES",
+    "AD"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    -18.2,
+    27.5,
+    4.4,
+    43.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25830",
+   "verticalDatum": "",
+   "resolutionM": 5,
+   "format": "LAZ",
+   "licence": "CC BY 4.0 (Instituto Geográfico Nacional)",
+   "licenceUrl": "https://www.ign.es/web/ign/portal/licencia-uso",
+   "credit": "PNOA-LiDAR - (c) Instituto Geográfico Nacional de España (CC BY 4.0 scne.es)",
+   "homepage": "https://centrodedescargas.cnig.es/CentroDescargas/",
+   "keyRequired": false,
+   "note": "2 km x 2 km colour-coded LAZ files.",
+   "noteFr": "Fichiers LAZ colorisés de 2 km x 2 km.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "es-icgc-catalonia",
+   "name": "Catalonia ICGC LiDAR and terrain models",
+   "nameFr": "Catalonia ICGC LiDAR et modèles de terrain",
+   "countries": [
+    "ES"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Buildings"
+   ],
+   "bbox": [
+    0.15,
+    40.5,
+    3.35,
+    42.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25831",
+   "verticalDatum": "",
+   "resolutionM": 2,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0",
+   "homepage": "https://www.icgc.cat/en/Downloads",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "pt-dgt-lidar",
+   "name": "Portugal DGT LiDAR and terrain model",
+   "nameFr": "Portugal DGT LiDAR et modèle de terrain",
+   "countries": [
+    "PT"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -9.6,
+    36.9,
+    -6.1,
+    42.2
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3763",
+   "verticalDatum": "",
+   "resolutionM": 2,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Direção-Geral do Território (DGT), Portugal",
+   "homepage": "https://www.dgterritorio.gov.pt/",
+   "keyRequired": false,
+   "note": "Mainland coverage is partial; check the DGT catalogue.",
+   "noteFr": "La couverture du continent est partielle ; consultez le catalogue de la DGT.",
+   "checked": "",
+   "model": "",
+   "priority": 90
+  },
+  {
+   "id": "gb-scotland-lidar-phase-1-dtm",
+   "name": "Scotland LiDAR phase 1 terrain model (1 m, 10 km tiles)",
+   "nameFr": "Scotland LiDAR phase 1 modèle de terrain (1 m, 10 km dalles)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -8.7,
+    54.6,
+    -0.7,
+    60.9
+   ],
+   "access": "Index",
+   "endpoint": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/",
+   "params": {
+    "indexFormat": "s3-list",
+    "prefix": "lidar/phase-1/dtm/27700/gridded/",
+    "nameRegex": "^lidar/phase-1/dtm/27700/gridded/(?<grid>[A-Z]{2}\\d{2})_1M_DTM_PHASE1\\.tif$",
+    "tileSizeM": "0",
+    "gridRef": "os",
+    "tileCrs": "EPSG:27700",
+    "urlBase": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/"
+   },
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains public sector information licensed under the Open Government Licence v3.0. LiDAR (c) Scottish Government and Fugro (2011) / Scottish Public Sector LiDAR Dataset.",
+   "homepage": "https://remotesensingdata.gov.scot/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 bucket listing answered",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "gb-scotland-lidar-phase-2-dtm",
+   "name": "Scotland LiDAR phase 2 terrain model (1 m, 10 km tiles)",
+   "nameFr": "Scotland LiDAR phase 2 modèle de terrain (1 m, 10 km dalles)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -8.7,
+    54.6,
+    -0.7,
+    60.9
+   ],
+   "access": "Index",
+   "endpoint": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/",
+   "params": {
+    "indexFormat": "s3-list",
+    "prefix": "lidar/phase-2/dtm/27700/gridded/",
+    "nameRegex": "^lidar/phase-2/dtm/27700/gridded/(?<grid>[A-Z]{2}\\d{2})_1M_DTM_PHASE2\\.tif$",
+    "tileSizeM": "0",
+    "gridRef": "os",
+    "tileCrs": "EPSG:27700",
+    "urlBase": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/"
+   },
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains public sector information licensed under the Open Government Licence v3.0. LiDAR (c) Scottish Government and Fugro (2011) / Scottish Public Sector LiDAR Dataset.",
+   "homepage": "https://remotesensingdata.gov.scot/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 first keys answered",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "gb-scotland-lidar-phase-3-dtm",
+   "name": "Scotland LiDAR phase 3 terrain model (0.5 m, 5 km tiles)",
+   "nameFr": "Scotland LiDAR phase 3 modèle de terrain (0.5 m, 5 km dalles)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -8.7,
+    54.6,
+    -0.7,
+    60.9
+   ],
+   "access": "Index",
+   "endpoint": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/",
+   "params": {
+    "indexFormat": "s3-list",
+    "prefix": "lidar/phase-3/dtm/27700/gridded/",
+    "nameRegex": "^lidar/phase-3/dtm/27700/gridded/(?<grid>[A-Z]{2}\\d{2}(?:NE|NW|SE|SW))_50CM_DTM_PHASE3\\.tif$",
+    "tileSizeM": "0",
+    "gridRef": "os",
+    "tileCrs": "EPSG:27700",
+    "urlBase": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/"
+   },
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains public sector information licensed under the Open Government Licence v3.0. LiDAR (c) Scottish Government and Fugro (2011) / Scottish Public Sector LiDAR Dataset.",
+   "homepage": "https://remotesensingdata.gov.scot/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 first keys answered",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "gb-scotland-lidar-phase-4-dtm",
+   "name": "Scotland LiDAR phase 4 terrain model (0.5 m, 5 km tiles)",
+   "nameFr": "Scotland LiDAR phase 4 modèle de terrain (0.5 m, 5 km dalles)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -8.7,
+    54.6,
+    -0.7,
+    60.9
+   ],
+   "access": "Index",
+   "endpoint": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/",
+   "params": {
+    "indexFormat": "s3-list",
+    "prefix": "lidar/phase-4/dtm/27700/gridded/",
+    "nameRegex": "^lidar/phase-4/dtm/27700/gridded/(?<grid>[A-Z]{2}\\d{2}(?:NE|NW|SE|SW))_50CM_DTM_PHASE4\\.tif$",
+    "tileSizeM": "0",
+    "gridRef": "os",
+    "tileCrs": "EPSG:27700",
+    "urlBase": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/"
+   },
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 0.5,
+   "format": "GeoTIFF",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains public sector information licensed under the Open Government Licence v3.0. LiDAR (c) Scottish Government and Fugro (2011) / Scottish Public Sector LiDAR Dataset.",
+   "homepage": "https://remotesensingdata.gov.scot/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 first keys answered",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "gb-scotland-lidar-phase-1-laz",
+   "name": "Scotland LiDAR phase 1 point clouds (1 km tiles)",
+   "nameFr": "Scotland LiDAR phase 1 nuages de points (1 km dalles)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    -8.7,
+    54.6,
+    -0.7,
+    60.9
+   ],
+   "access": "Index",
+   "endpoint": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/",
+   "params": {
+    "indexFormat": "s3-list",
+    "prefix": "lidar/phase-1/laz/27700/gridded/",
+    "nameRegex": "^lidar/phase-1/laz/27700/gridded/(?<grid>[A-Z]{2}\\d{4})_2PPM_LAS_PHASE1\\.laz$",
+    "tileSizeM": "0",
+    "gridRef": "os",
+    "tileCrs": "EPSG:27700",
+    "urlBase": "https://srsp-open-data.s3.eu-west-2.amazonaws.com/"
+   },
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 0,
+   "format": "LAZ",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains public sector information licensed under the Open Government Licence v3.0. LiDAR (c) Scottish Government and Fugro (2011) / Scottish Public Sector LiDAR Dataset.",
+   "homepage": "https://remotesensingdata.gov.scot/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "2026-12-20 first keys answered",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "gb-ea-lidar",
+   "name": "England Environment Agency LiDAR (terrain/surface models and point clouds)",
+   "nameFr": "England Environment Agency LiDAR (terrain/modèle de surfaces et nuages de points)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -6.5,
+    49.8,
+    1.9,
+    55.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains Environment Agency information (c) Environment Agency and/or database right; Open Government Licence v3.0",
+   "homepage": "https://environment.data.gov.uk/survey",
+   "keyRequired": false,
+   "note": "Pick the tiles on the survey map and add the downloaded files.",
+   "noteFr": "Choisissez les dalles sur la carte du relevé et ajoutez les fichiers téléchargés.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "gb-wales-lidar",
+   "name": "Wales LiDAR (DataMapWales / Natural Resources Wales)",
+   "nameFr": "Wales LiDAR (DataMapWales / Natural Resources Wales)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -5.4,
+    51.35,
+    -2.6,
+    53.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:27700",
+   "verticalDatum": "ODN (EPSG:5701)",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains Natural Resources Wales information (c) Natural Resources Wales and database right; Open Government Licence v3.0",
+   "homepage": "https://datamap.gov.wales/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "gb-os-openmap-local",
+   "name": "Ordnance Survey OpenMap Local (buildings)",
+   "nameFr": "Ordnance Survey OpenMap Local (bâtiments)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -8.7,
+    49.8,
+    1.9,
+    60.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:27700",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoPackage / Shapefile",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains OS data (c) Crown copyright and database right; Open Government Licence v3.0",
+   "homepage": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "gb-ni-lidar",
+   "name": "Northern Ireland LiDAR (OpenDataNI / Land & Property Services)",
+   "nameFr": "Northern Ireland LiDAR (OpenDataNI / Land & Property Services)",
+   "countries": [
+    "GB"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -8.2,
+    54.0,
+    -5.4,
+    55.4
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:29902",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Open Government Licence v3.0",
+   "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "credit": "Contains public sector information licensed under the Open Government Licence v3.0 (OpenDataNI)",
+   "homepage": "https://www.opendatani.gov.uk/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 90
+  },
+  {
+   "id": "ie-gsi-lidar",
+   "name": "Ireland Geological Survey LiDAR and Dublin LiDAR",
+   "nameFr": "Ireland Geological Survey LiDAR et Dublin LiDAR",
+   "countries": [
+    "IE"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -10.7,
+    51.3,
+    -5.9,
+    55.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2157",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Geological Survey Ireland / Dublin City Council, CC BY 4.0",
+   "homepage": "https://data.gov.ie/",
+   "keyRequired": false,
+   "note": "Partial coverage (coasts, Dublin, selected surveys).",
+   "noteFr": "Couverture partielle (côtes, Dublin, relevés choisis).",
+   "checked": "",
+   "model": "",
+   "priority": 90
+  },
+  {
+   "id": "dk-dataforsyningen-dhm",
+   "name": "Denmark terrain and surface model 0.4 m (DHM)",
+   "nameFr": "Denmark modèle de terrain et de surface 0.4 m (DHM)",
+   "countries": [
+    "DK"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    8.0,
+    54.5,
+    15.3,
+    57.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "DVR90 (EPSG:5799)",
+   "resolutionM": 0.4,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Danish open data (free, credit required)",
+   "licenceUrl": "https://dataforsyningen.dk/Vilkaar",
+   "credit": "Contains data from the Danish Agency for Data Supply and Infrastructure (Dataforsyningen), DHM",
+   "homepage": "https://dataforsyningen.dk/data/930",
+   "keyRequired": true,
+   "note": "Free token from Dataforsyningen; download 1 km tiles.",
+   "noteFr": "Jeton gratuit de Dataforsyningen ; dalles de 1 km.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "dk-bbr-buildings",
+   "name": "Denmark building register (BBR) and 3D buildings",
+   "nameFr": "Denmark building register (BBR) et 3D bâtiments",
+   "countries": [
+    "DK"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    8.0,
+    54.5,
+    15.3,
+    57.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25832",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON / GML",
+   "licence": "Danish open data",
+   "licenceUrl": "https://dataforsyningen.dk/Vilkaar",
+   "credit": "Contains data from the Danish Agency for Data Supply and Infrastructure",
+   "homepage": "https://dataforsyningen.dk/",
+   "keyRequired": true,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "no-hoydedata",
+   "name": "Norway terrain model 1 m and LiDAR (hoydedata.no)",
+   "nameFr": "Norway modèle de terrain 1 m et LiDAR (hoydedata.no)",
+   "countries": [
+    "NO"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    4.4,
+    57.9,
+    31.5,
+    71.3
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25833",
+   "verticalDatum": "NN2000 (EPSG:5941)",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Kartverket (Norwegian Mapping Authority), CC BY 4.0",
+   "homepage": "https://hoydedata.no/",
+   "keyRequired": false,
+   "note": "Pick an area in the web map and receive a download link by e-mail.",
+   "noteFr": "Choisissez une zone sur la carte ; le lien de téléchargement arrive par e-mail.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "no-svalbard-npolar",
+   "name": "Svalbard terrain models (Norwegian Polar Institute)",
+   "nameFr": "Svalbard modèles de terrain (Norwegian Polar Institute)",
+   "countries": [
+    "SJ",
+    "NO"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    9.0,
+    74.0,
+    36.0,
+    81.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25833",
+   "verticalDatum": "",
+   "resolutionM": 5,
+   "format": "GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Norwegian Polar Institute, CC BY 4.0",
+   "homepage": "https://data.npolar.no/",
+   "keyRequired": false,
+   "note": "UTM zones 33X, 35X and 31X are used on Svalbard; the plug-in picks the right one.",
+   "noteFr": "Les fuseaux UTM 33X, 35X et 31X servent au Svalbard ; le module choisit le bon.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "no-fkb-bygg",
+   "name": "Norway FKB buildings",
+   "nameFr": "Norway FKB bâtiments",
+   "countries": [
+    "NO"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    4.4,
+    57.9,
+    31.5,
+    71.3
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:25833",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GML / GeoJSON",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Kartverket and municipalities, CC BY 4.0",
+   "homepage": "https://www.geonorge.no/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "se-lantmateriet-hojd",
+   "name": "Sweden terrain model 1 m and laser data (Lantmäteriet)",
+   "nameFr": "Sweden modèle de terrain 1 m et laser data (Lantmäteriet)",
+   "countries": [
+    "SE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    10.9,
+    55.3,
+    24.2,
+    69.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3006",
+   "verticalDatum": "RH 2000 (EPSG:5613)",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "(c) Lantmäteriet (Geodata open data)",
+   "homepage": "https://www.lantmateriet.se/en/geodata/geodata-products/",
+   "keyRequired": true,
+   "note": "Free account at Lantmäteriet's geodata download service.",
+   "noteFr": "Compte gratuit sur le service de téléchargement de Lantmäteriet.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "fi-nls-laser",
+   "name": "Finland National Land Survey laser scanning and 2 m terrain model",
+   "nameFr": "Finland National Land Survey laser scanning et 2 m modèle de terrain",
+   "countries": [
+    "FI"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    19.0,
+    59.7,
+    31.7,
+    70.2
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3067",
+   "verticalDatum": "N2000 (EPSG:3900)",
+   "resolutionM": 2,
+   "format": "GeoTIFF / LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Contains data from the National Land Survey of Finland Topographic Database, CC BY 4.0",
+   "homepage": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/expert-users/product-descriptions/laser-scanning-data-5-p",
+   "keyRequired": true,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ee-maaamet",
+   "name": "Estonia Land Board LiDAR and terrain model",
+   "nameFr": "Estonia Land Board LiDAR et modèle de terrain",
+   "countries": [
+    "EE"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    21.7,
+    57.5,
+    28.3,
+    59.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3301",
+   "verticalDatum": "EH2000 (EPSG:7839)",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Estonian open data licence (CC BY 4.0 compatible)",
+   "licenceUrl": "https://geoportaal.maaamet.ee/eng/Terms-of-Use-p14.html",
+   "credit": "Maa-amet (Estonian Land Board)",
+   "homepage": "https://geoportaal.maaamet.ee/eng/Spatial-Data/Elevation-Data-p308.html",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "lv-lgia",
+   "name": "Latvia LiDAR (LGIA / LVGMC)",
+   "nameFr": "Latvia LiDAR (LGIA / LVGMC)",
+   "countries": [
+    "LV"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    20.9,
+    55.6,
+    28.3,
+    58.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3059",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Latvian open data (CC BY 4.0 compatible)",
+   "licenceUrl": "https://www.lgia.gov.lv/",
+   "credit": "(c) Latvian Geospatial Information Agency",
+   "homepage": "https://www.lgia.gov.lv/en",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "lt-nzt",
+   "name": "Lithuania LiDAR (National Land Service)",
+   "nameFr": "Lithuania LiDAR (National Land Service)",
+   "countries": [
+    "LT"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    20.9,
+    53.9,
+    26.9,
+    56.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3346",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Lithuanian open data",
+   "licenceUrl": "https://www.geoportal.lt/",
+   "credit": "(c) National Land Service under the Ministry of Agriculture (Lithuania)",
+   "homepage": "https://www.geoportal.lt/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "is-lmi",
+   "name": "Iceland ÍslandsDEM (2 m, National Land Survey)",
+   "nameFr": "Iceland ÍslandsDEM (2 m, National Land Survey)",
+   "countries": [
+    "IS"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -25.0,
+    63.2,
+    -12.9,
+    66.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3057",
+   "verticalDatum": "",
+   "resolutionM": 2,
+   "format": "GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) National Land Survey of Iceland, CC BY 4.0",
+   "homepage": "https://www.lmi.is/en/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "pl-gugik-nmt",
+   "name": "Poland terrain model (GUGiK NMT, web coverage)",
+   "nameFr": "Poland modèle de terrain (GUGiK NMT, couverture web)",
+   "countries": [
+    "PL"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    14.1,
+    49.0,
+    24.2,
+    54.9
+   ],
+   "access": "Wcs",
+   "endpoint": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF",
+   "params": {
+    "coverage": "DTM_PL-KRON86-NH_TIFF",
+    "version": "2.0.1",
+    "format": "image/tiff",
+    "pixelM": "1",
+    "maxPixels": "2000",
+    "axes": "x,y",
+    "subsetCrs": "http://www.opengis.net/def/crs/EPSG/0/2180"
+   },
+   "crs": "EPSG:2180",
+   "verticalDatum": "PL-KRON86-NH (EPSG:2468)",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Polish open data (free)",
+   "licenceUrl": "https://www.gov.pl/web/gugik/prawo-do-danych",
+   "credit": "(c) Główny Urząd Geodezji i Kartografii (GUGiK)",
+   "homepage": "https://www.geoportal.gov.pl/",
+   "keyRequired": false,
+   "note": "Coverage name to be confirmed with the service's capabilities.",
+   "noteFr": "Nom de la couverture à confirmer avec les capacités du service.",
+   "checked": "2026-12-20 capabilities answered (coverage id not verified)",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "pl-gugik-lidar",
+   "name": "Poland LiDAR point clouds (GUGiK)",
+   "nameFr": "Poland LiDAR nuages de points (GUGiK)",
+   "countries": [
+    "PL"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    14.1,
+    49.0,
+    24.2,
+    54.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2180",
+   "verticalDatum": "",
+   "resolutionM": 10,
+   "format": "LAZ",
+   "licence": "Polish open data (free)",
+   "licenceUrl": "https://www.gov.pl/web/gugik/prawo-do-danych",
+   "credit": "(c) Główny Urząd Geodezji i Kartografii (GUGiK)",
+   "homepage": "https://www.geoportal.gov.pl/",
+   "keyRequired": false,
+   "note": "Order or download by sheet from Geoportal.",
+   "noteFr": "Commande ou téléchargement par feuille sur Geoportal.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "cz-cuzk-dmr5g",
+   "name": "Czechia DMR 5G terrain and DMP 1G surface model (ČÚZK)",
+   "nameFr": "Czechia DMR 5G terrain et DMP 1G modèle de surface (ČÚZK)",
+   "countries": [
+    "CZ"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    12.0,
+    48.5,
+    18.9,
+    51.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:5514",
+   "verticalDatum": "Bpv (EPSG:8357)",
+   "resolutionM": 2,
+   "format": "XYZ / GeoTIFF / LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Czech Office for Surveying, Mapping and Cadastre (ČÚZK), CC BY 4.0",
+   "homepage": "https://geoportal.cuzk.cz/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "sk-zbgis",
+   "name": "Slovakia DMR 3.5 terrain model and LiDAR (ZBGIS)",
+   "nameFr": "Slovakia DMR 3.5 modèle de terrain et LiDAR (ZBGIS)",
+   "countries": [
+    "SK"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    16.8,
+    47.7,
+    22.6,
+    49.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:8353",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Slovak open data licence",
+   "licenceUrl": "https://www.geoportal.sk/",
+   "credit": "(c) ÚGKK SR / Geodetic and Cartographic Institute Bratislava",
+   "homepage": "https://zbgis.skgeodesy.sk/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "si-arso-lidar",
+   "name": "Slovenia LiDAR (ARSO)",
+   "nameFr": "Slovenia LiDAR (ARSO)",
+   "countries": [
+    "SI"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    13.3,
+    45.4,
+    16.7,
+    46.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3794",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Slovenian Environment Agency (ARSO), CC BY 4.0",
+   "homepage": "https://gis.arso.gov.si/evode/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "hu-fomi",
+   "name": "Hungary terrain model (FÖMI / Lechner)",
+   "nameFr": "Hungary modèle de terrain (FÖMI / Lechner)",
+   "countries": [
+    "HU"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    16.0,
+    45.7,
+    22.9,
+    48.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:23700",
+   "verticalDatum": "",
+   "resolutionM": 5,
+   "format": "GeoTIFF",
+   "licence": "Hungarian open data (partly restricted)",
+   "licenceUrl": "https://www.fomi.hu/",
+   "credit": "(c) Lechner Tudásközpont",
+   "homepage": "https://www.fomi.hu/",
+   "keyRequired": false,
+   "note": "Check the licence of each product before use.",
+   "noteFr": "Vérifiez la licence de chaque produit avant de l'utiliser.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "hr-dgu",
+   "name": "Croatia DGU terrain and LiDAR (State Geodetic Administration)",
+   "nameFr": "Croatia DGU terrain et LiDAR (État Geodetic Administration)",
+   "countries": [
+    "HR"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "bbox": [
+    13.4,
+    42.3,
+    19.5,
+    46.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3765",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Croatian open data (selected products)",
+   "licenceUrl": "https://dgu.gov.hr/",
+   "credit": "(c) Državna geodetska uprava (DGU)",
+   "homepage": "https://geoportal.dgu.hr/",
+   "keyRequired": false,
+   "note": "Some products are charged.",
+   "noteFr": "Certains produits sont payants.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "us-usgs-3dep-ept",
+   "name": "USGS 3DEP LiDAR point clouds (EPT on AWS)",
+   "nameFr": "USGS 3DEP LiDAR nuages de points (EPT on AWS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    -179.2,
+    18.8,
+    -66.9,
+    71.5
+   ],
+   "access": "Index",
+   "endpoint": "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson",
+   "params": {
+    "indexFormat": "geojson-polygons",
+    "nameField": "name",
+    "urlField": "url",
+    "tileCrs": "EPSG:4326"
+   },
+   "crs": "EPSG:3857",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "EPT (Entwine Point Tiles) / COPC",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "LiDAR data from the USGS 3D Elevation Program (3DEP), distributed on AWS Open Data (usgs-lidar-public)",
+   "homepage": "https://registry.opendata.aws/usgs-lidar/",
+   "keyRequired": false,
+   "note": "One entry per survey project: the plug-in reads the project outline file and lists the projects that touch your area; read points through the project's ept.json.",
+   "noteFr": "Une entrée par projet de relevé : le plug-in lit le fichier des contours et liste les projets qui touchent votre zone ; les points se lisent via l'ept.json du projet.",
+   "checked": "2026-12-20 resources.geojson answered (8.8 MB)",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "us-usgs-3dep-dem1m",
+   "name": "USGS 3DEP 1 m terrain model (National Map API)",
+   "nameFr": "USGS 3DEP 1 m modèle de terrain (National Map API)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -179.2,
+    18.8,
+    -66.9,
+    71.5
+   ],
+   "access": "Tnm",
+   "endpoint": "https://tnmaccess.nationalmap.gov/api/v1/products",
+   "params": {
+    "dataset": "Digital Elevation Model (DEM) 1 meter",
+    "format": "GeoTIFF",
+    "max": "100"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey 3D Elevation Program (3DEP) 1-meter DEM",
+   "homepage": "https://www.usgs.gov/3d-elevation-program",
+   "keyRequired": false,
+   "note": "Tiles are 10 km squares in the UTM zone of the project.",
+   "noteFr": "Dalles de 10 km en UTM (zone du projet).",
+   "checked": "2026-12-20 products answered for an Austin box",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "us-usgs-3dep-dem13",
+   "name": "USGS 3DEP 1/3 arc-second terrain model (about 10 m)",
+   "nameFr": "USGS 3DEP 1/3 seconde d'arc modèle de terrain (about 10 m)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -170.0,
+    17.9,
+    -64.0,
+    72.0
+   ],
+   "access": "DegreeGrid",
+   "endpoint": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/{ns}{lat:00}{ew}{lon:000}/USGS_13_{ns}{lat:00}{ew}{lon:000}.tif",
+   "params": {
+    "size": "1",
+    "tileCorner": "nw"
+   },
+   "crs": "EPSG:4269",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 10,
+   "format": "GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey 3D Elevation Program (3DEP) 1/3 arc-second DEM",
+   "homepage": "https://www.usgs.gov/3d-elevation-program",
+   "keyRequired": false,
+   "note": "Tiles are named by their north-west corner (n31w098 covers 30-31 N, 98-97 W).",
+   "noteFr": "Dalles nommées par leur coin nord-ouest (n31w098 couvre 30-31 N, 98-97 O).",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "us-naip",
+   "name": "USDA NAIP aerial imagery (0.6 m, STAC)",
+   "nameFr": "USDA NAIP imagerie aérienne (0.6 m, STAC)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "bbox": [
+    -125.0,
+    24.0,
+    -66.0,
+    50.0
+   ],
+   "access": "Stac",
+   "endpoint": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items",
+   "params": {
+    "assetFilter": "^image$",
+    "limit": "20",
+    "signUrls": "planetarycomputer"
+   },
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0.6,
+   "format": "COG",
+   "licence": "Public domain (USDA)",
+   "licenceUrl": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
+   "credit": "USDA Farm Service Agency, National Agriculture Imagery Program (NAIP)",
+   "homepage": "https://planetarycomputer.microsoft.com/dataset/naip",
+   "keyRequired": false,
+   "note": "Asset links need the free Planetary Computer signing step.",
+   "noteFr": "Les liens des fichiers demandent l'étape gratuite de signature de Planetary Computer.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "us-ms-buildings",
+   "name": "Microsoft US Building Footprints",
+   "nameFr": "Microsoft US Emprises de bâtiments",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -179.2,
+    18.8,
+    -66.9,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "credit": "Microsoft US Building Footprints, ODbL 1.0",
+   "homepage": "https://github.com/microsoft/USBuildingFootprints",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "us-noaa-coastal-lidar",
+   "name": "NOAA Digital Coast coastal LiDAR",
+   "nameFr": "NOAA Digital Coast coastal LiDAR",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -170.0,
+    17.0,
+    -64.0,
+    49.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "NOAA Office for Coastal Management, Digital Coast",
+   "homepage": "https://coast.noaa.gov/dataviewer/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 90
+  },
+  {
+   "id": "us-wa-dnr-lidar",
+   "name": "Washington State LiDAR Portal",
+   "nameFr": "Washington État LiDAR Portal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -124.9,
+    45.5,
+    -116.9,
+    49.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2927",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Public (WA DNR)",
+   "licenceUrl": "https://lidarportal.dnr.wa.gov/",
+   "credit": "Washington State Department of Natural Resources (DNR) LiDAR Portal",
+   "homepage": "https://lidarportal.dnr.wa.gov/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "us-or-dogami-lidar",
+   "name": "Oregon LiDAR (DOGAMI)",
+   "nameFr": "Oregon LiDAR (DOGAMI)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -124.7,
+    41.9,
+    -116.4,
+    46.3
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2992",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Public (DOGAMI)",
+   "licenceUrl": "https://www.oregongeology.org/lidar/",
+   "credit": "Oregon Department of Geology and Mineral Industries (DOGAMI) Lidar Viewer",
+   "homepage": "https://www.oregongeology.org/lidar/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "us-nc-lidar",
+   "name": "North Carolina LiDAR (NC Spatial Data Download)",
+   "nameFr": "North Carolina LiDAR (NC Spatial Data Download)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -84.4,
+    33.8,
+    -75.4,
+    36.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2264",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Public (NC OneMap)",
+   "licenceUrl": "https://sdd.nc.gov/",
+   "credit": "NC Spatial Data Download / NC Emergency Management",
+   "homepage": "https://sdd.nc.gov/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ca-nrcan-hrdem",
+   "name": "Canada HRDEM (high-resolution terrain and surface model, STAC)",
+   "nameFr": "Canada HRDEM (high-resolution modèle de terrain et de surface, STAC)",
+   "countries": [
+    "CA"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -141.0,
+    41.6,
+    -52.0,
+    83.2
+   ],
+   "access": "Stac",
+   "endpoint": "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items",
+   "params": {
+    "assetFilter": "^dtm$",
+    "assetFilterAlt": "^dsm$",
+    "limit": "50",
+    "paging": "next"
+   },
+   "crs": "",
+   "verticalDatum": "CGVD2013 (EPSG:6647)",
+   "resolutionM": 1,
+   "format": "COG",
+   "licence": "Open Government Licence - Canada",
+   "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+   "credit": "Contains information licensed under the Open Government Licence - Canada; HRDEM, Natural Resources Canada",
+   "homepage": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995",
+   "keyRequired": false,
+   "note": "One item is a whole survey (large); the plug-in reads the COG window of your area.",
+   "noteFr": "Un élément = un relevé entier (grand) ; le plug-in lit la fenêtre COG de votre zone.",
+   "checked": "2026-12-20 items answered (Ottawa box)",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "ca-nrcan-cdem",
+   "name": "Canada CDEM (20 m, Canada-wide)",
+   "nameFr": "Canada CDEM (20 m, Canada-wide)",
+   "countries": [
+    "CA"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -141.0,
+    41.6,
+    -52.0,
+    83.2
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4617",
+   "verticalDatum": "CGVD28",
+   "resolutionM": 20,
+   "format": "GeoTIFF",
+   "licence": "Open Government Licence - Canada",
+   "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+   "credit": "Contains information licensed under the Open Government Licence - Canada; CDEM, Natural Resources Canada",
+   "homepage": "https://open.canada.ca/data/en/dataset/7f245e4d-76c2-4caa-951a-45d1d2051333",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "ca-bc-lidarbc",
+   "name": "British Columbia LidarBC",
+   "nameFr": "British Columbia LidarBC",
+   "countries": [
+    "CA"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -139.1,
+    48.2,
+    -114.0,
+    60.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3157",
+   "verticalDatum": "CGVD2013",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Open Government Licence - British Columbia",
+   "licenceUrl": "https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc",
+   "credit": "Contains information licensed under the Open Government Licence - British Columbia; LidarBC",
+   "homepage": "https://www2.gov.bc.ca/gov/content/data/geographic-data-services/lidarbc",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ca-on-geohub-lidar",
+   "name": "Ontario LiDAR-derived terrain and point clouds (GeoHub)",
+   "nameFr": "Ontario LiDAR-derived terrain et nuages de points (GeoHub)",
+   "countries": [
+    "CA"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -95.2,
+    41.6,
+    -74.3,
+    56.9
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3161",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Open Government Licence - Ontario",
+   "licenceUrl": "https://www.ontario.ca/page/open-government-licence-ontario",
+   "credit": "(c) King's Printer for Ontario; contains information licensed under the Open Government Licence - Ontario",
+   "homepage": "https://geohub.lio.gov.on.ca/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ca-qc-lidar",
+   "name": "Québec LiDAR (Forêt ouverte)",
+   "nameFr": "Québec LiDAR (Forêt ouverte)",
+   "countries": [
+    "CA"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -79.8,
+    44.9,
+    -57.1,
+    62.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2950",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Gouvernement du Québec, Forêt ouverte, CC BY 4.0",
+   "homepage": "https://www.foretouverte.gouv.qc.ca/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ca-ms-buildings",
+   "name": "Microsoft Canada Building Footprints",
+   "nameFr": "Microsoft Canada Emprises de bâtiments",
+   "countries": [
+    "CA"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    -141.0,
+    41.6,
+    -52.0,
+    83.2
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "credit": "Microsoft Canadian Building Footprints, ODbL 1.0",
+   "homepage": "https://github.com/microsoft/CanadianBuildingFootprints",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "mx-inegi-cem",
+   "name": "Mexico Continuo de Elevaciones Mexicano (INEGI, 15 m)",
+   "nameFr": "Mexico Continuo de Elevaciones Mexicano (INEGI, 15 m)",
+   "countries": [
+    "MX"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -118.5,
+    14.5,
+    -86.7,
+    32.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:6372",
+   "verticalDatum": "",
+   "resolutionM": 15,
+   "format": "GeoTIFF / BIL",
+   "licence": "INEGI free-use terms (credit required)",
+   "licenceUrl": "https://www.inegi.org.mx/inegi/terminos.html",
+   "credit": "Fuente: INEGI, Continuo de Elevaciones Mexicano (CEM)",
+   "homepage": "https://www.inegi.org.mx/app/geo2/elevacionesmex/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "mx-inegi-lidar",
+   "name": "Mexico INEGI LiDAR terrain (selected areas, 5 m)",
+   "nameFr": "Mexico INEGI LiDAR terrain (selected areas, 5 m)",
+   "countries": [
+    "MX"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -118.5,
+    14.5,
+    -86.7,
+    32.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:6372",
+   "verticalDatum": "",
+   "resolutionM": 5,
+   "format": "LAZ / GeoTIFF",
+   "licence": "INEGI free-use terms (credit required)",
+   "licenceUrl": "https://www.inegi.org.mx/inegi/terminos.html",
+   "credit": "Fuente: INEGI",
+   "homepage": "https://www.inegi.org.mx/temas/relieve/continental/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 90
+  },
+  {
+   "id": "br-inpe-topodata",
+   "name": "Brazil TOPODATA (30 m, INPE)",
+   "nameFr": "Brazil TOPODATA (30 m, INPE)",
+   "countries": [
+    "BR"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -74.0,
+    -35.0,
+    -34.0,
+    6.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "INPE free use (credit required)",
+   "licenceUrl": "http://www.dsr.inpe.br/topodata/",
+   "credit": "Fonte: INPE - Projeto TOPODATA",
+   "homepage": "http://www.dsr.inpe.br/topodata/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "ar-ign-mdear",
+   "name": "Argentina MDE-Ar (30 m, IGN)",
+   "nameFr": "Argentina MDE-Ar (30 m, IGN)",
+   "countries": [
+    "AR"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -73.6,
+    -55.1,
+    -53.6,
+    -21.8
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Instituto Geográfico Nacional (IGN) de la República Argentina, MDE-Ar, CC BY 4.0",
+   "homepage": "https://www.ign.gob.ar/NuestrasActividades/Geodesia/ModeloDigitalElevaciones",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "cl-ciren-lidar",
+   "name": "Chile LiDAR surveys (CIREN / IDE Chile)",
+   "nameFr": "Chile LiDAR relevés (CIREN / IDE Chile)",
+   "countries": [
+    "CL"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    -75.7,
+    -56.0,
+    -66.4,
+    -17.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:32719",
+   "verticalDatum": "",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "IDE Chile open data (selected surveys)",
+   "licenceUrl": "https://www.ide.cl/",
+   "credit": "Fuente: CIREN / IDE Chile",
+   "homepage": "https://www.ide.cl/",
+   "keyRequired": false,
+   "note": "Coverage is limited to selected regions; Copernicus GLO-30 is the national fallback.",
+   "noteFr": "Couverture limitée à certaines régions ; Copernicus GLO-30 sert de repli national.",
+   "checked": "",
+   "model": "",
+   "priority": 90
+  },
+  {
+   "id": "co-igac-mdt",
+   "name": "Colombia IGAC terrain models",
+   "nameFr": "Colombia IGAC modèles de terrain",
+   "countries": [
+    "CO"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -79.1,
+    -4.3,
+    -66.8,
+    13.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:9377",
+   "verticalDatum": "",
+   "resolutionM": 12,
+   "format": "GeoTIFF",
+   "licence": "IGAC open data (credit required)",
+   "licenceUrl": "https://www.igac.gov.co/",
+   "credit": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+   "homepage": "https://www.colombiaenmapas.gov.co/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "pe-ign-mdt",
+   "name": "Peru terrain models (IGN / MINAM)",
+   "nameFr": "Peru modèles de terrain (IGN / MINAM)",
+   "countries": [
+    "PE"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    -81.4,
+    -18.4,
+    -68.6,
+    -0.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:32718",
+   "verticalDatum": "",
+   "resolutionM": 30,
+   "format": "GeoTIFF",
+   "licence": "Peruvian open data",
+   "licenceUrl": "https://www.geogpsperu.com/",
+   "credit": "Fuente: Instituto Geográfico Nacional del Perú / MINAM GEOSERVIDOR",
+   "homepage": "https://geoservidor.minam.gob.pe/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "au-ga-elvis",
+   "name": "Australia ELVIS (Geoscience Australia elevation: LiDAR, DEM)",
+   "nameFr": "Australia ELVIS (Geoscience Australia altitudes: LiDAR, DEM)",
+   "countries": [
+    "AU"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    112.9,
+    -43.8,
+    153.7,
+    -9.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "AHD (EPSG:5711)",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) Commonwealth of Australia (Geoscience Australia) and data custodians, CC BY 4.0",
+   "homepage": "https://elevation.fsdf.org.au/",
+   "keyRequired": false,
+   "note": "Order by drawing the area; files arrive by e-mail link.",
+   "noteFr": "Commandez en dessinant la zone ; les fichiers arrivent par lien e-mail.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "au-nsw-spatial",
+   "name": "New South Wales Spatial Services LiDAR and DEM",
+   "nameFr": "New South Wales Spatial Services LiDAR et DEM",
+   "countries": [
+    "AU"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "bbox": [
+    140.9,
+    -37.6,
+    153.7,
+    -28.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:28356",
+   "verticalDatum": "AHD (EPSG:5711)",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) State of New South Wales (Spatial Services), CC BY 4.0",
+   "homepage": "https://portal.spatial.nsw.gov.au/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "au-ms-buildings",
+   "name": "Microsoft Australia Building Footprints",
+   "nameFr": "Microsoft Australia Emprises de bâtiments",
+   "countries": [
+    "AU"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    112.9,
+    -43.8,
+    153.7,
+    -9.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "credit": "Microsoft Australian Building Footprints, ODbL 1.0",
+   "homepage": "https://github.com/microsoft/AustraliaBuildingFootprints",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "nz-linz-elevation",
+   "name": "New Zealand LINZ elevation (LiDAR-derived DEM, static STAC)",
+   "nameFr": "New Zealand LINZ altitudes (LiDAR-derived DEM, STAC statique)",
+   "countries": [
+    "NZ"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    166.0,
+    -47.5,
+    178.9,
+    -34.0
+   ],
+   "access": "StaticStac",
+   "endpoint": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/catalog.json",
+   "params": {
+    "assetFilter": "\\.tiff?$",
+    "maxItems": "400",
+    "maxCollections": "300",
+    "collectionFilter": "/dem_[0-9a-z]+m/"
+   },
+   "crs": "EPSG:2193",
+   "verticalDatum": "NZVD2016 (EPSG:7839)",
+   "resolutionM": 1,
+   "format": "COG / LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Sourced from LINZ. CC BY 4.0",
+   "homepage": "https://linz.govt.nz/products-services/data/types-linz-data/elevation-data",
+   "keyRequired": false,
+   "note": "A static catalogue: the plug-in reads the collections that overlap your area and then their items.",
+   "noteFr": "Catalogue statique : le plug-in lit les collections qui recouvrent votre zone puis leurs éléments.",
+   "checked": "2026-12-20 root catalogue, a collection and an item answered",
+   "model": "terrain",
+   "priority": 50
+  },
+  {
+   "id": "nz-linz-imagery",
+   "name": "New Zealand LINZ aerial imagery (static STAC)",
+   "nameFr": "New Zealand LINZ imagerie aérienne (STAC statique)",
+   "countries": [
+    "NZ"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "bbox": [
+    166.0,
+    -47.5,
+    178.9,
+    -34.0
+   ],
+   "access": "StaticStac",
+   "endpoint": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/catalog.json",
+   "params": {
+    "assetFilter": "\\.tiff?$",
+    "maxItems": "300",
+    "maxCollections": "300"
+   },
+   "crs": "EPSG:2193",
+   "verticalDatum": "",
+   "resolutionM": 0.3,
+   "format": "COG",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Sourced from LINZ. CC BY 4.0",
+   "homepage": "https://linz.govt.nz/products-services/data/types-linz-data/aerial-photographs",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "nz-linz-buildings",
+   "name": "New Zealand building outlines (LINZ)",
+   "nameFr": "New Zealand building outlines (LINZ)",
+   "countries": [
+    "NZ"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    166.0,
+    -47.5,
+    178.9,
+    -34.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2193",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoPackage / Shapefile",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Sourced from LINZ. CC BY 4.0",
+   "homepage": "https://data.linz.govt.nz/layer/101290-nz-building-outlines/",
+   "keyRequired": true,
+   "note": "Free LINZ account.",
+   "noteFr": "Compte LINZ gratuit.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "jp-gsi-dem",
+   "name": "Japan GSI elevation tiles (DEM5A/DEM10B PNG, zoom to 15)",
+   "nameFr": "Japan GSI altitudes dalles (DEM5A/DEM10B PNG, zoom to 15)",
+   "countries": [
+    "JP"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    122.9,
+    24.0,
+    153.99,
+    45.6
+   ],
+   "access": "Xyz",
+   "endpoint": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+   "params": {
+    "maxZoom": "14",
+    "tileSizePx": "256",
+    "encoding": "gsi-dem-png"
+   },
+   "crs": "EPSG:3857",
+   "verticalDatum": "TP (Tokyo Peil)",
+   "resolutionM": 5,
+   "format": "PNG (GSI elevation encoding)",
+   "licence": "GSI terms of use (credit required)",
+   "licenceUrl": "https://www.gsi.go.jp/ENGLISH/page_e30286.html",
+   "credit": "Source: Geospatial Information Authority of Japan (GSI) tiles",
+   "homepage": "https://maps.gsi.go.jp/development/ichiran.html",
+   "keyRequired": false,
+   "note": "Elevation is encoded in the PNG colours (0.01 m steps).",
+   "noteFr": "L'altitude est codée dans les couleurs du PNG (pas de 0,01 m).",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "jp-plateau",
+   "name": "Japan PLATEAU 3D city models (MLIT)",
+   "nameFr": "Japan PLATEAU 3D city models (MLIT)",
+   "countries": [
+    "JP"
+   ],
+   "kinds": [
+    "Buildings"
+   ],
+   "bbox": [
+    122.9,
+    24.0,
+    153.99,
+    45.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:6697",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "CityGML / 3D Tiles / GeoJSON",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "(c) MLIT Japan, Project PLATEAU, CC BY 4.0",
+   "homepage": "https://www.mlit.go.jp/plateau/open-data/",
+   "keyRequired": false,
+   "note": "About 200 cities, including Kyoto, Tokyo and Osaka.",
+   "noteFr": "Environ 200 villes, dont Kyoto, Tokyo et Osaka.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "jp-shizuoka-pointcloud",
+   "name": "Shizuoka prefecture LiDAR point clouds",
+   "nameFr": "Shizuoka prefecture LiDAR nuages de points",
+   "countries": [
+    "JP"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "bbox": [
+    137.4,
+    34.5,
+    139.2,
+    35.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:6676",
+   "verticalDatum": "",
+   "resolutionM": 10,
+   "format": "LAZ",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "Shizuoka Prefecture Point Cloud DB, CC BY 4.0",
+   "homepage": "https://www.geospatial.jp/ckan/dataset/shizuoka-point-cloud",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "kr-ngii",
+   "name": "South Korea NGII terrain models",
+   "nameFr": "South Korea NGII modèles de terrain",
+   "countries": [
+    "KR"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    124.5,
+    33.0,
+    131.9,
+    38.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:5186",
+   "verticalDatum": "",
+   "resolutionM": 5,
+   "format": "GeoTIFF",
+   "licence": "Korean public data licence (KOGL)",
+   "licenceUrl": "https://www.kogl.or.kr/",
+   "credit": "National Geographic Information Institute (NGII), Korea",
+   "homepage": "http://map.ngii.go.kr/",
+   "keyRequired": true,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "tw-moi-dem",
+   "name": "Taiwan 20 m digital terrain model (MOI)",
+   "nameFr": "Taiwan 20 m digital modèle de terrain (MOI)",
+   "countries": [
+    "TW"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    118.0,
+    21.8,
+    122.1,
+    25.4
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3826",
+   "verticalDatum": "",
+   "resolutionM": 20,
+   "format": "GeoTIFF",
+   "licence": "Open Government Data License, Taiwan",
+   "licenceUrl": "https://data.gov.tw/license",
+   "credit": "Ministry of the Interior, Taiwan (open data)",
+   "homepage": "https://data.gov.tw/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "hk-landsd-dtm",
+   "name": "Hong Kong Lands Department terrain and 3D data",
+   "nameFr": "Hong Kong Lands Department terrain et 3D data",
+   "countries": [
+    "HK"
+   ],
+   "kinds": [
+    "Dem",
+    "Buildings"
+   ],
+   "bbox": [
+    113.8,
+    22.1,
+    114.5,
+    22.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:2326",
+   "verticalDatum": "HKPD",
+   "resolutionM": 5,
+   "format": "GeoTIFF / CityGML",
+   "licence": "DATA.GOV.HK terms of use",
+   "licenceUrl": "https://data.gov.hk/en/terms-and-conditions",
+   "credit": "(c) The Government of the Hong Kong SAR, Lands Department",
+   "homepage": "https://data.gov.hk/en-data/dataset/hk-landsd-openspace-digital-terrain-model",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "sg-sla",
+   "name": "Singapore SLA 3D (open data)",
+   "nameFr": "Singapore SLA 3D (open data)",
+   "countries": [
+    "SG"
+   ],
+   "kinds": [
+    "Buildings",
+    "Dem"
+   ],
+   "bbox": [
+    103.6,
+    1.2,
+    104.1,
+    1.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:3414",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoJSON / CityGML",
+   "licence": "Singapore Open Data Licence",
+   "licenceUrl": "https://data.gov.sg/open-data-licence",
+   "credit": "Contains information from Singapore Land Authority, Singapore Open Data Licence",
+   "homepage": "https://data.gov.sg/",
+   "keyRequired": false,
+   "note": "",
+   "noteFr": "",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  },
+  {
+   "id": "za-ngi",
+   "name": "South Africa NGI elevation (Chief Directorate: National Geo-spatial Information)",
+   "nameFr": "South Africa NGI altitudes (Chief Directorate: National Geo-spatial Information)",
+   "countries": [
+    "ZA"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    16.4,
+    -35.0,
+    33.0,
+    -22.0
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "EPSG:4326",
+   "verticalDatum": "",
+   "resolutionM": 25,
+   "format": "GeoTIFF",
+   "licence": "NGI terms (some products charged)",
+   "licenceUrl": "http://www.ngi.gov.za/",
+   "credit": "(c) Chief Directorate: National Geo-spatial Information, South Africa",
+   "homepage": "http://www.ngi.gov.za/",
+   "keyRequired": false,
+   "note": "Free products are coarse; use Copernicus GLO-30 for 30 m.",
+   "noteFr": "Les produits gratuits sont grossiers ; utilisez Copernicus GLO-30 pour 30 m.",
+   "checked": "",
+   "model": "",
+   "priority": 50
+  }
+ ]
+}

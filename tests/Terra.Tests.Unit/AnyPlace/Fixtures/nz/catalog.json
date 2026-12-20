@@ -1,0 +1,40 @@
+{
+ "stac_version": "1.0.0",
+ "type": "Catalog",
+ "id": "nz-elevation",
+ "description": "Toit\u016b Te Whenua Land Information New Zealand makes New Zealand's publicly owned elevation archive freely available to use under an open licence. This public S3 bucket has been made available to enable bulk access and cloud-based data processing.",
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/catalog.json"
+  },
+  {
+   "rel": "root",
+   "href": "./catalog.json"
+  },
+  {
+   "rel": "child",
+   "href": "./auckland/auckland-north_2016-2018/dem_1m/2193/collection.json",
+   "title": "Auckland North LiDAR 1m DEM (2016-2018)",
+   "file:checksum": "1220614114259f8acc43a01064beb7433aedaa568ffac146f81644cde86e4abd72d9",
+   "file:size": 39424
+  },
+  {
+   "rel": "child",
+   "href": "./wellington/hutt-city_2021/dem_1m/2193/collection.json",
+   "title": "Wellington - Hutt City LiDAR 1m DEM (2021)",
+   "file:checksum": "1220c1a2165d4404556b6c7caddfb88ba858d720d1c2abb8f74b4353a0986575c0ef",
+   "file:size": 4052
+  },
+  {
+   "rel": "child",
+   "href": "./auckland/auckland-north_2016-2018/dsm_1m/2193/collection.json",
+   "title": "Auckland North LiDAR 1m DSM (2016-2018)",
+   "file:checksum": "122060ba630e013ebf897a5b935ff6653de0caf670e115b533cd9a5c3c71c1e94dfb",
+   "file:size": 40432
+  }
+ ],
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+ ]
+}

@@ -1,0 +1,364 @@
+# name|ISO2|lat|lon|rank (1 village .. 5 world city)|alternative names (; separated, English, French, local)
+Utrecht|NL|52.0907|5.1214|3|
+Amsterdam|NL|52.3728|4.8936|5|
+Rotterdam|NL|51.9244|4.4777|4|
+The Hague|NL|52.0705|4.3007|4|La Haye;Den Haag;'s-Gravenhage
+Eindhoven|NL|51.4416|5.4697|3|
+Groningen|NL|53.2194|6.5665|3|
+Delft|NL|52.0116|4.3571|2|
+Maastricht|NL|50.8514|5.6910|3|
+Bern|CH|46.9481|7.4474|4|Berne;Bärn
+Zurich|CH|47.3769|8.5417|5|Zürich;Zuerich
+Geneva|CH|46.2044|6.1432|4|Genève;Genf;Ginevra
+Basel|CH|47.5596|7.5886|4|Bâle;Basle
+Lausanne|CH|46.5197|6.6323|3|
+Lucerne|CH|47.0502|8.3093|3|Luzern;Lucerne
+Lugano|CH|46.0037|8.9511|3|
+Zermatt|CH|46.0207|7.7491|2|
+Interlaken|CH|46.6863|7.8632|2|
+Paris|FR|48.8566|2.3522|5|
+Lyon|FR|45.7640|4.8357|4|
+Marseille|FR|43.2965|5.3698|4|
+Toulouse|FR|43.6047|1.4442|4|
+Nice|FR|43.7102|7.2620|4|Nizza
+Bordeaux|FR|44.8378|-0.5792|4|
+Lille|FR|50.6292|3.0573|4|
+Strasbourg|FR|48.5734|7.7521|4|
+Nantes|FR|47.2184|-1.5536|4|
+Montpellier|FR|43.6119|3.8772|3|
+Grenoble|FR|45.1885|5.7245|3|
+Roquebrune-Cap-Martin|FR|43.7600|7.4631|2|Cap Martin
+Chamonix|FR|45.9237|6.8694|2|Chamonix-Mont-Blanc
+Brest|FR|48.3904|-4.4861|3|
+Rennes|FR|48.1173|-1.6778|3|
+Dijon|FR|47.3220|5.0415|3|
+Ajaccio|FR|41.9192|8.7386|2|
+London|GB|51.5074|-0.1278|5|Londres
+Edinburgh|GB|55.9533|-3.1883|4|Édimbourg;Edimbourg
+Glasgow|GB|55.8642|-4.2518|4|
+Manchester|GB|53.4808|-2.2426|4|
+Birmingham|GB|52.4862|-1.8904|4|
+Cardiff|GB|51.4816|-3.1791|3|
+Belfast|GB|54.5973|-5.9301|3|
+Bristol|GB|51.4545|-2.5879|3|
+Aberdeen|GB|57.1497|-2.0943|3|
+Inverness|GB|57.4778|-4.2247|2|
+Oxford|GB|51.7520|-1.2577|3|
+Cambridge|GB|52.2053|0.1218|3|
+Dublin|IE|53.3498|-6.2603|4|Baile Átha Cliath
+Cork|IE|51.8985|-8.4756|3|
+Galway|IE|53.2707|-9.0568|2|
+Berlin|DE|52.5200|13.4050|5|
+Munich|DE|48.1351|11.5820|5|München;Munich
+Hamburg|DE|53.5511|9.9937|5|
+Cologne|DE|50.9375|6.9603|4|Köln;Cologne
+Frankfurt|DE|50.1109|8.6821|4|Francfort;Frankfurt am Main
+Stuttgart|DE|48.7758|9.1829|4|
+Düsseldorf|DE|51.2277|6.7735|4|Dusseldorf
+Dresden|DE|51.0504|13.7373|4|Dresde
+Leipzig|DE|51.3397|12.3731|4|
+Essen|DE|51.4556|7.0116|3|
+Dortmund|DE|51.5136|7.4653|3|
+Bonn|DE|50.7374|7.0982|3|
+Aachen|DE|50.7753|6.0839|3|Aix-la-Chapelle
+Nuremberg|DE|49.4521|11.0767|4|Nürnberg;Nuremberg
+Hannover|DE|52.3759|9.7320|4|Hanovre;Hanover
+Potsdam|DE|52.3906|13.0645|3|
+Freiburg|DE|47.9990|7.8421|3|Fribourg-en-Brisgau
+Vienna|AT|48.2082|16.3738|5|Wien;Vienne
+Salzburg|AT|47.8095|13.0550|3|
+Innsbruck|AT|47.2692|11.4041|3|
+Graz|AT|47.0707|15.4395|3|
+Brussels|BE|50.8503|4.3517|5|Bruxelles;Brussel
+Antwerp|BE|51.2194|4.4025|4|Anvers;Antwerpen
+Ghent|BE|51.0543|3.7174|3|Gand;Gent
+Liège|BE|50.6326|5.5797|3|Liege;Luik
+Luxembourg|LU|49.6116|6.1319|3|Luxembourg City;Luxembourg-Ville
+Copenhagen|DK|55.6761|12.5683|5|København;Copenhague
+Aarhus|DK|56.1629|10.2039|3|Århus
+Oslo|NO|59.9139|10.7522|5|
+Bergen|NO|60.3913|5.3221|3|
+Tromsø|NO|69.6492|18.9553|3|Tromso
+Trondheim|NO|63.4305|10.3951|3|
+Longyearbyen|SJ|78.2232|15.6267|2|
+Stockholm|SE|59.3293|18.0686|5|
+Gothenburg|SE|57.7089|11.9746|4|Göteborg;Goteborg
+Malmö|SE|55.6050|13.0038|3|Malmo
+Helsinki|FI|60.1699|24.9384|5|Helsingfors
+Tampere|FI|61.4978|23.7610|3|
+Rovaniemi|FI|66.5039|25.7294|2|
+Reykjavik|IS|64.1466|-21.9426|4|Reykjavík
+Tallinn|EE|59.4370|24.7536|4|
+Riga|LV|56.9496|24.1052|4|
+Vilnius|LT|54.6872|25.2797|4|
+Warsaw|PL|52.2297|21.0122|5|Warszawa;Varsovie
+Kraków|PL|50.0647|19.9450|4|Krakow;Cracovie
+Gdańsk|PL|54.3520|18.6466|3|Gdansk;Dantzig
+Wrocław|PL|51.1079|17.0385|3|Wroclaw;Breslau
+Prague|CZ|50.0755|14.4378|5|Praha;Prague
+Brno|CZ|49.1951|16.6068|3|
+Bratislava|SK|48.1486|17.1077|4|
+Budapest|HU|47.4979|19.0402|5|
+Ljubljana|SI|46.0569|14.5058|4|
+Zagreb|HR|45.8150|15.9819|4|
+Split|HR|43.5081|16.4402|3|
+Belgrade|RS|44.7866|20.4489|4|Beograd;Belgrade
+Sarajevo|BA|43.8563|18.4131|3|
+Bucharest|RO|44.4268|26.1025|5|București;Bucarest
+Sofia|BG|42.6977|23.3219|4|
+Athens|GR|37.9838|23.7275|5|Athína;Athènes
+Thessaloniki|GR|40.6401|22.9444|4|Salonique
+Istanbul|TR|41.0082|28.9784|5|İstanbul
+Ankara|TR|39.9334|32.8597|4|
+Rome|IT|41.9028|12.4964|5|Roma
+Milan|IT|45.4642|9.1900|5|Milano
+Naples|IT|40.8518|14.2681|4|Napoli;Naples
+Turin|IT|45.0703|7.6869|4|Torino
+Florence|IT|43.7696|11.2558|4|Firenze;Florence
+Venice|IT|45.4408|12.3155|4|Venezia;Venise
+Bologna|IT|44.4949|11.3426|3|
+Palermo|IT|38.1157|13.3615|3|
+Genoa|IT|44.4056|8.9463|3|Genova;Gênes
+Bolzano|IT|46.4983|11.3548|2|Bozen
+Madrid|ES|40.4168|-3.7038|5|
+Barcelona|ES|41.3851|2.1734|5|Barcelone
+Valencia|ES|39.4699|-0.3763|4|Valence
+Seville|ES|37.3891|-5.9845|4|Sevilla;Séville
+Bilbao|ES|43.2630|-2.9350|3|
+Málaga|ES|36.7213|-4.4214|3|Malaga
+Granada|ES|37.1773|-3.5986|3|Grenade
+Palma|ES|39.5696|2.6502|3|Palma de Mallorca
+Las Palmas|ES|28.1235|-15.4363|3|
+Lisbon|PT|38.7223|-9.1393|5|Lisboa;Lisbonne
+Porto|PT|41.1579|-8.6291|4|Oporto
+Faro|PT|37.0194|-7.9304|2|
+Funchal|PT|32.6669|-16.9241|2|
+Valletta|MT|35.8989|14.5146|2|La Valette
+Nicosia|CY|35.1856|33.3823|3|Lefkosia;Nicosie
+Moscow|RU|55.7558|37.6173|5|Moskva;Moscou
+Saint Petersburg|RU|59.9311|30.3609|5|Saint-Pétersbourg;St Petersburg
+Kyiv|UA|50.4501|30.5234|5|Kiev
+Minsk|BY|53.9006|27.5590|4|
+Tbilisi|GE|41.7151|44.8271|4|
+Yerevan|AM|40.1792|44.4991|4|Erevan
+Baku|AZ|40.4093|49.8671|4|Bakou
+Tel Aviv|IL|32.0853|34.7818|4|
+Jerusalem|IL|31.7683|35.2137|4|Jérusalem
+Amman|JO|31.9454|35.9284|4|
+Beirut|LB|33.8938|35.5018|4|Beyrouth
+Cairo|EG|30.0444|31.2357|5|Le Caire;Al Qahira
+Alexandria|EG|31.2001|29.9187|4|Alexandrie
+Casablanca|MA|33.5731|-7.5898|5|
+Marrakesh|MA|31.6295|-7.9811|4|Marrakech
+Rabat|MA|34.0209|-6.8416|4|
+Algiers|DZ|36.7538|3.0588|4|Alger
+Tunis|TN|36.8065|10.1815|4|
+Dakar|SN|14.7167|-17.4677|4|
+Accra|GH|5.6037|-0.1870|4|
+Lagos|NG|6.5244|3.3792|5|
+Abuja|NG|9.0765|7.3986|4|
+Abidjan|CI|5.3600|-4.0083|4|
+Addis Ababa|ET|9.0300|38.7400|5|Addis-Abeba
+Nairobi|KE|-1.2921|36.8219|5|
+Mombasa|KE|-4.0435|39.6682|3|
+Kampala|UG|0.3476|32.5825|4|
+Kigali|RW|-1.9441|30.0619|3|
+Dar es Salaam|TZ|-6.7924|39.2083|4|
+Zanzibar|TZ|-6.1659|39.2026|3|
+Kinshasa|CD|-4.4419|15.2663|5|
+Luanda|AO|-8.8390|13.2894|4|
+Lusaka|ZM|-15.3875|28.3228|3|
+Harare|ZW|-17.8252|31.0335|3|
+Maputo|MZ|-25.9692|32.5732|3|
+Antananarivo|MG|-18.8792|47.5079|3|
+Johannesburg|ZA|-26.2041|28.0473|5|Joburg;Johannesbourg
+Cape Town|ZA|-33.9249|18.4241|5|Le Cap;Kaapstad
+Durban|ZA|-29.8587|31.0218|4|
+Pretoria|ZA|-25.7479|28.2293|4|
+Windhoek|NA|-22.5609|17.0658|3|
+Gaborone|BW|-24.6282|25.9231|2|
+Riyadh|SA|24.7136|46.6753|5|Riyad
+Jeddah|SA|21.4858|39.1925|4|Djeddah
+Dubai|AE|25.2048|55.2708|5|Dubaï
+Abu Dhabi|AE|24.4539|54.3773|4|
+Doha|QA|25.2854|51.5310|4|
+Tehran|IR|35.6892|51.3890|5|Téhéran
+Baghdad|IQ|33.3152|44.3661|4|Bagdad
+Kabul|AF|34.5553|69.2075|4|
+Karachi|PK|24.8607|67.0011|5|
+Lahore|PK|31.5204|74.3587|4|
+Islamabad|PK|33.6844|73.0479|4|
+Delhi|IN|28.6139|77.2090|5|New Delhi;Nouvelle-Delhi
+Mumbai|IN|19.0760|72.8777|5|Bombay
+Bengaluru|IN|12.9716|77.5946|5|Bangalore
+Chennai|IN|13.0827|80.2707|4|Madras
+Kolkata|IN|22.5726|88.3639|5|Calcutta
+Hyderabad|IN|17.3850|78.4867|4|
+Kathmandu|NP|27.7172|85.3240|4|Katmandou
+Dhaka|BD|23.8103|90.4125|5|Dacca
+Colombo|LK|6.9271|79.8612|4|
+Thimphu|BT|27.4728|89.6390|2|
+Bangkok|TH|13.7563|100.5018|5|
+Chiang Mai|TH|18.7883|98.9853|3|
+Hanoi|VN|21.0278|105.8342|5|
+Ho Chi Minh City|VN|10.8231|106.6297|5|Saigon;Hô Chi Minh-Ville
+Phnom Penh|KH|11.5564|104.9282|4|
+Vientiane|LA|17.9757|102.6331|3|
+Yangon|MM|16.8661|96.1951|4|Rangoon
+Kuala Lumpur|MY|3.1390|101.6869|5|
+Singapore|SG|1.3521|103.8198|5|Singapour
+Jakarta|ID|-6.2088|106.8456|5|
+Bali|ID|-8.4095|115.1889|3|Denpasar
+Manila|PH|14.5995|120.9842|5|Manille
+Hong Kong|HK|22.3193|114.1694|5|
+Macau|MO|22.1987|113.5439|3|Macao
+Taipei|TW|25.0330|121.5654|5|
+Beijing|CN|39.9042|116.4074|5|Pékin;Peking
+Shanghai|CN|31.2304|121.4737|5|
+Shenzhen|CN|22.5431|114.0579|5|
+Guangzhou|CN|23.1291|113.2644|5|Canton
+Chengdu|CN|30.5728|104.0668|4|
+Xi'an|CN|34.3416|108.9398|4|Xian
+Seoul|KR|37.5665|126.9780|5|Séoul
+Busan|KR|35.1796|129.0756|4|Pusan
+Tokyo|JP|35.6762|139.6503|5|
+Kyoto|JP|35.0116|135.7681|4|Kioto
+Osaka|JP|34.6937|135.5023|5|
+Nagoya|JP|35.1815|136.9066|4|
+Sapporo|JP|43.0618|141.3545|4|
+Fukuoka|JP|33.5904|130.4017|4|
+Hiroshima|JP|34.3853|132.4553|3|
+Nara|JP|34.6851|135.8048|2|
+Shizuoka|JP|34.9756|138.3828|3|
+Ulaanbaatar|MN|47.8864|106.9057|4|Oulan-Bator
+Almaty|KZ|43.2220|76.8512|4|
+Tashkent|UZ|41.2995|69.2401|4|Tachkent
+Sydney|AU|-33.8688|151.2093|5|
+Melbourne|AU|-37.8136|144.9631|5|
+Brisbane|AU|-27.4698|153.0251|4|
+Perth|AU|-31.9523|115.8613|4|
+Adelaide|AU|-34.9285|138.6007|4|
+Canberra|AU|-35.2809|149.1300|4|
+Hobart|AU|-42.8821|147.3272|3|
+Darwin|AU|-12.4634|130.8456|3|
+Alice Springs|AU|-23.6980|133.8807|2|
+Auckland|NZ|-36.8485|174.7633|4|
+Wellington|NZ|-41.2866|174.7756|4|
+Christchurch|NZ|-43.5321|172.6362|3|
+Queenstown|NZ|-45.0312|168.6626|2|
+Dunedin|NZ|-45.8788|170.5028|3|
+Suva|FJ|-18.1248|178.4501|2|
+Port Moresby|PG|-9.4438|147.1803|3|
+Papeete|PF|-17.5516|-149.5585|2|
+Nouméa|NC|-22.2558|166.4505|2|Noumea
+Honolulu|US|21.3069|-157.8583|4|
+Anchorage|US|61.2181|-149.9003|3|
+Fairbanks|US|64.8378|-147.7164|2|
+New York|US|40.7128|-74.0060|5|New York City;NYC
+Los Angeles|US|34.0522|-118.2437|5|LA
+Chicago|US|41.8781|-87.6298|5|
+Houston|US|29.7604|-95.3698|5|
+Phoenix|US|33.4484|-112.0740|4|
+Philadelphia|US|39.9526|-75.1652|4|
+San Antonio|US|29.4241|-98.4936|4|
+San Diego|US|32.7157|-117.1611|4|
+Dallas|US|32.7767|-96.7970|4|
+Austin|US|30.2672|-97.7431|4|
+San Francisco|US|37.7749|-122.4194|5|
+San Jose|US|37.3382|-121.8863|4|
+Seattle|US|47.6062|-122.3321|4|
+Portland|US|45.5152|-122.6784|4|
+Denver|US|39.7392|-104.9903|4|
+Boulder|US|40.0150|-105.2705|3|
+Salt Lake City|US|40.7608|-111.8910|3|
+Las Vegas|US|36.1699|-115.1398|4|
+Boston|US|42.3601|-71.0589|4|
+Washington|US|38.9072|-77.0369|5|Washington DC;Washington, D.C.
+Miami|US|25.7617|-80.1918|4|
+Atlanta|US|33.7490|-84.3880|4|
+New Orleans|US|29.9511|-90.0715|4|La Nouvelle-Orléans
+Nashville|US|36.1627|-86.7816|3|
+Raleigh|US|35.7796|-78.6382|3|
+Minneapolis|US|44.9778|-93.2650|4|
+Detroit|US|42.3314|-83.0458|4|
+Pittsburgh|US|40.4406|-79.9959|3|
+Albuquerque|US|35.0844|-106.6504|3|
+Toronto|CA|43.6532|-79.3832|5|
+Montréal|CA|45.5017|-73.5673|5|Montreal
+Vancouver|CA|49.2827|-123.1207|5|
+Ottawa|CA|45.4215|-75.6972|4|
+Calgary|CA|51.0447|-114.0719|4|
+Edmonton|CA|53.5461|-113.4938|4|
+Québec|CA|46.8139|-71.2080|4|Quebec;Québec City;Ville de Québec
+Winnipeg|CA|49.8951|-97.1384|3|
+Halifax|CA|44.6488|-63.5752|3|
+Victoria|CA|48.4284|-123.3656|3|
+Whitehorse|CA|60.7212|-135.0568|1|
+Yellowknife|CA|62.4540|-114.3718|1|
+Mexico City|MX|19.4326|-99.1332|5|Ciudad de México;Mexico;Mexico DF
+Guadalajara|MX|20.6597|-103.3496|4|
+Monterrey|MX|25.6866|-100.3161|4|
+Cancún|MX|21.1619|-86.8515|3|Cancun
+Oaxaca|MX|17.0732|-96.7266|3|
+Guatemala City|GT|14.6349|-90.5069|4|
+San José|CR|9.9281|-84.0907|3|San Jose Costa Rica
+Panama City|PA|8.9824|-79.5199|4|Panamá
+Havana|CU|23.1136|-82.3666|4|La Havane;La Habana
+San Juan|PR|18.4655|-66.1057|3|
+Kingston|JM|17.9712|-76.7936|3|
+Santo Domingo|DO|18.4861|-69.9312|4|
+Bogotá|CO|4.7110|-74.0721|5|Bogota
+Medellín|CO|6.2442|-75.5812|4|Medellin
+Cartagena|CO|10.3910|-75.4794|3|
+Quito|EC|-0.1807|-78.4678|4|
+Guayaquil|EC|-2.1710|-79.9224|4|
+Lima|PE|-12.0464|-77.0428|5|
+Cusco|PE|-13.5319|-71.9675|3|Cuzco
+Arequipa|PE|-16.4090|-71.5375|3|
+La Paz|BO|-16.4897|-68.1193|4|
+Santa Cruz|BO|-17.8146|-63.1561|3|Santa Cruz de la Sierra
+Santiago|CL|-33.4489|-70.6693|5|Santiago de Chile
+Valparaíso|CL|-33.0472|-71.6127|3|Valparaiso
+Viña del Mar|CL|-33.0153|-71.5500|3|Vina del Mar
+Concepción|CL|-36.8201|-73.0444|3|Concepcion
+Punta Arenas|CL|-53.1638|-70.9171|2|
+Buenos Aires|AR|-34.6037|-58.3816|5|
+Córdoba|AR|-31.4201|-64.1888|4|Cordoba Argentina
+Mendoza|AR|-32.8908|-68.8272|3|
+Ushuaia|AR|-54.8019|-68.3030|2|
+Montevideo|UY|-34.9011|-56.1645|4|
+Asunción|PY|-25.2637|-57.5759|3|Asuncion
+São Paulo|BR|-23.5505|-46.6333|5|Sao Paulo
+Rio de Janeiro|BR|-22.9068|-43.1729|5|Rio
+Brasília|BR|-15.8267|-47.9218|4|Brasilia
+Salvador|BR|-12.9777|-38.5016|4|
+Fortaleza|BR|-3.7319|-38.5267|4|
+Belo Horizonte|BR|-19.9167|-43.9345|4|
+Porto Alegre|BR|-30.0346|-51.2177|4|
+Curitiba|BR|-25.4284|-49.2733|4|
+Manaus|BR|-3.1190|-60.0217|4|
+Recife|BR|-8.0476|-34.8770|4|
+Caracas|VE|10.4806|-66.9036|4|
+Georgetown|GY|6.8013|-58.1551|2|
+Paramaribo|SR|5.8520|-55.2038|2|
+Cayenne|GF|4.9224|-52.3135|2|
+Nuuk|GL|64.1814|-51.6941|2|
+Tórshavn|FO|62.0079|-6.7900|1|Torshavn
+Gibraltar|GI|36.1408|-5.3536|2|
+Monaco|MC|43.7384|7.4246|2|
+Vaduz|LI|47.1410|9.5209|1|
+Andorra la Vella|AD|42.5063|1.5218|1|
+San Marino|SM|43.9424|12.4578|1|
+Saint-Denis|RE|-20.8789|55.4481|2|
+Pointe-à-Pitre|GP|16.2411|-61.5330|2|
+Fort-de-France|MQ|14.6161|-61.0588|2|
+Mamoudzou|YT|-12.7806|45.2278|1|
+Tahiti|PF|-17.6509|-149.4260|2|
+Cape Canaveral|US|28.3922|-80.6077|2|
+Grand Canyon|US|36.1069|-112.1129|2|
+Yosemite Valley|US|37.7459|-119.5936|2|
+Mount Everest|NP|27.9881|86.9250|2|Everest;Chomolungma;Sagarmatha
+Mont Blanc|FR|45.8326|6.8652|2|Monte Bianco
+Matterhorn|CH|45.9763|7.6586|2|Cervin;Monte Cervino
+Uluru|AU|-25.3444|131.0369|2|Ayers Rock
+Kilimanjaro|TZ|-3.0674|37.3556|2|Kilimandjaro

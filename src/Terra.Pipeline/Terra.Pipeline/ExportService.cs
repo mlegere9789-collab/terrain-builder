@@ -45,7 +45,7 @@ public static class ExportService
 	{
 		format = format.ToLowerInvariant();
 		MeshData meshData = new MeshData(part.Vertices, part.Triangles);
-		string header = $"Terrain Builder {res.Job.Plugin}\nSource credit: {res.Job.Verify.Attribution} (Licence Ouverte / Etalab 2.0)\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}";
+		string header = $"Terrain Builder {res.Job.Plugin}\n{Credit.Line(res.Job.Verify.Attribution)}\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}";
 		double num = 0.0;
 		double num2;
 		if (!(part.Surface.ModeLabel == "ADAPTIVE"))
@@ -289,7 +289,7 @@ public static class ExportService
 		{
 			plugin = res.Job.Plugin,
 			attribution = res.Job.Verify.Attribution,
-			license = "Licence Ouverte / Etalab 2.0",
+			license = Credit.LicenceOf(res.Job.Verify.Attribution),
 			layer = part.LayerName,
 			object_name = part.ObjectName,
 			format = fmt,
@@ -367,7 +367,7 @@ public static class ExportService
 	private static (ExportUnits units, string header) Prepare(PipelineResult res, ModelPart part, ExportUnits? units)
 	{
 		ExportUnits exportUnits = (units ?? ExportUnits.Meters).WithModel(res.Transform.Scale, res.Transform.Exaggeration);
-		string item = $"Terrain Builder {res.Job.Plugin}\nSource credit: {res.Job.Verify.Attribution} (Licence Ouverte / Etalab 2.0)\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}\n{exportUnits.Stamp}";
+		string item = $"Terrain Builder {res.Job.Plugin}\n{Credit.Line(res.Job.Verify.Attribution)}\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}\n{exportUnits.Stamp}";
 		return (units: exportUnits, header: item);
 	}
 
@@ -486,7 +486,7 @@ public static class ExportService
 			{
 				Units = item,
 				Title = part.LayerName,
-				Copyright = res.Job.Verify.Attribution + " (Licence Ouverte / Etalab 2.0)",
+				Copyright = Credit.WithLicence(res.Job.Verify.Attribution),
 				Description = "Geometry hash " + part.Verification?.GeometryHash,
 				VertexColorsArgb = ((part.Colors.Length == 0) ? null : part.Colors)
 			});
@@ -531,7 +531,7 @@ public static class ExportService
 				Style = ((exportFormat == ExportFormat.StepAdvanced) ? StepBrepStyle.AdvancedBrep : StepBrepStyle.FacetedBrep),
 				Units = item,
 				ProductName = ((part.ObjectName.Length > 0) ? part.ObjectName : part.Name),
-				Description = "Source credit: " + res.Job.Verify.Attribution + " (Licence Ouverte / Etalab 2.0)\nGeometry hash " + part.Verification?.GeometryHash
+				Description = Credit.Line(res.Job.Verify.Attribution) + "\nGeometry hash " + part.Verification?.GeometryHash
 			});
 			break;
 		case ExportFormat.Iges:

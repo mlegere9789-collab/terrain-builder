@@ -11,6 +11,10 @@ public sealed record AuditReport(IReadOnlyList<AuditItem> Items, IReadOnlyList<T
 {
 	public IReadOnlyList<MissingTileInfo> MissingTiles { get; init; } = Array.Empty<MissingTileInfo>();
 
+	/// <summary>The credit the report prints: the job's named credit, else the one recognised from the tiles' provenance, else "" (printed as not recorded).</summary>
+	public string Attribution { get; init; } = "";
+
+
 
 	public IReadOnlyList<SeamStat> Seams { get; init; } = Array.Empty<SeamStat>();
 

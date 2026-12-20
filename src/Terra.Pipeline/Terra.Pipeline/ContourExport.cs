@@ -13,12 +13,12 @@ public static class ContourExport
 		return lines.Select((Polyline l) => new GisLine(l.Level, l.IsIndex, l.Points, l.Closed)).ToList();
 	}
 
-	public static List<string> WriteShapefile(string path, IEnumerable<Polyline> lines, string crs = "EPSG:2154", string? credit = null, Action<string>? note = null)
+	public static List<string> WriteShapefile(string path, IEnumerable<Polyline> lines, string crs = "", string? credit = null, Action<string>? note = null)
 	{
 		return GisExport.WriteShapefile(path, ToGis(lines), crs, credit, note);
 	}
 
-	public static void WriteGeoJson(string path, IEnumerable<Polyline> lines, string attribution = "", string crs = "EPSG:2154")
+	public static void WriteGeoJson(string path, IEnumerable<Polyline> lines, string attribution = "", string crs = "")
 	{
 		GisExport.WriteGeoJson(path, ToGis(lines), attribution, urnName: true, crs);
 	}

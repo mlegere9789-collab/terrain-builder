@@ -5,7 +5,7 @@ namespace Terra.Surface;
 
 public sealed record SensitivityReport(long Cells, double Median, double P99, double Max, double FractionOver1cm, double FractionOver10cm)
 {
-	public const string Statement = "At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. IGN's own model is a TIN of selected points, not of the grid nodes, so no diagonal rule can recover IGN's original surface; the rule only decides which of the two grid surfaces is built.";
+	public const string Statement = "At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. A source model built from selected points (a TIN) rather than from the grid nodes cannot be recovered by any diagonal rule; the rule only decides which of the two grid surfaces is built.";
 
 	public override string ToString()
 	{

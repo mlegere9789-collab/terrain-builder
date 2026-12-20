@@ -16,7 +16,7 @@ public static class AoiImport
 		return new Msg(code, Severity.Block, text, ev, fix);
 	}
 
-	public static AoiImportResult Load(string path, string? assumeCrs = null, string modelCrs = "EPSG:2154")
+	public static AoiImportResult Load(string path, string? assumeCrs = null, string modelCrs = "")
 	{
 		string path2 = path;
 		string assumeCrs2 = assumeCrs;
@@ -24,7 +24,7 @@ public static class AoiImport
 		return ReaderGuard.Run("area-of-interest", path2, () => LoadCore(path2, assumeCrs2, modelCrs2));
 	}
 
-	private static AoiImportResult LoadCore(string path, string? assumeCrs = null, string modelCrs = "EPSG:2154")
+	private static AoiImportResult LoadCore(string path, string? assumeCrs = null, string modelCrs = "")
 	{
 		if (!File.Exists(path))
 		{
@@ -43,7 +43,7 @@ public static class AoiImport
 		return LoadShapefile(path, assumeCrs, modelCrs);
 	}
 
-	public static AoiImportResult LoadShapefile(string path, string? assumeCrs = null, string modelCrs = "EPSG:2154")
+	public static AoiImportResult LoadShapefile(string path, string? assumeCrs = null, string modelCrs = "")
 	{
 		List<Msg> msgs;
 		List<AoiShape2> list = ParseShapefile(File.ReadAllBytes(path), out msgs, Path.GetFileNameWithoutExtension(path));
@@ -304,7 +304,7 @@ public static class AoiImport
 		}
 	}
 
-	public static AoiImportResult LoadGeoJson(string json, string? assumeCrs = null, string name = "AOI", string modelCrs = "EPSG:2154")
+	public static AoiImportResult LoadGeoJson(string json, string? assumeCrs = null, string name = "AOI", string modelCrs = "")
 	{
 		JsonDocument jsonDocument;
 		try
@@ -385,7 +385,7 @@ public static class AoiImport
 				{
 					aoiCrs = AoiCrsResolver.Guess(list, modelCrs) ?? throw new TerraException(Err("E171", "The coordinates are neither longitude/latitude nor Lambert-93.", baseName, "Add a crs member or pass the CRS explicitly."));
 					note = "no crs member, coordinates too large for longitude/latitude: " + aoiCrs.Name;
-					msgs.Add(new Msg("W361", Severity.Warn, "The GeoJSON file has no crs member and its coordinates are not degrees; they were taken as Lambert-93.", aoiCrs.Name, "Add a crs member or pass the CRS explicitly."));
+					msgs.Add(new Msg("W361", Severity.Warn, "The GeoJSON file has no crs member and its coordinates are not degrees; they were taken as the coordinate system of the model.", aoiCrs.Name, "Add a crs member or pass the CRS explicitly."));
 				}
 			}
 			return Finish(shapes, aoiCrs, note, "GeoJSON", msgs);

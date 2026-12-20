@@ -28,6 +28,6 @@ public sealed class AtlasRequest
 	public double AutoPixelSize { get; init; } = 0.5;
 
 
-	public string Crs { get; init; } = "EPSG:2154";
+	public string Crs { get; init; } = "";
 
 }

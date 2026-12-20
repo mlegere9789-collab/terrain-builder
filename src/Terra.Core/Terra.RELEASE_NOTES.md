@@ -1,10 +1,20 @@
 # Release notes
 
+## 1.0.1 (rebuild)
+
+- **Any place on Earth.** A *Where?* box in the panel and the commands `TerrainLocate` and `TerrainProviders`: type a place (`Utrecht, Netherlands`), coordinates (decimal, degrees-minutes-seconds, N S E W or O), UTM, MGRS, a plus code, a map link or `EPSG:code x y`; the plug-in says which country it is, which map zone fits, and which elevation, LiDAR, building and image data is published there (126 providers in 47 countries plus world-wide sources), finds the tiles of your area and downloads them. Names go to the internet only if you switch online place search on; tiles only if you switch Online data on (both off by default). Downloads are https only, spaced out, resumable, checked against the published SHA-256, and each file keeps its provider, credit and licence beside it.
+- **No country defaults.** There is no default coordinate system, height system, credit or licence any more: without one, the plug-in stops with error E201 instead of assuming Lambert-93. The credit in reports and exports comes from the provenance of the data (the record beside a downloaded file, the credit you name, or recognised IGN tiles) and says "not recorded" when there is none. Audit warnings, report texts, datum notes, settings tips and the first-run text no longer name one country; a coordinate system other than France's is an information line, not a warning (`W380` is replaced by `I1120`). Geographic rasters (such as Copernicus tiles in degrees) are re-gridded into the place's own UTM zone, with the Norway and Svalbard exceptions and the polar grid.
+- **Settings.** Eight new settings under `Place` (position, text, area side, coordinate system, and the chosen LiDAR, elevation, buildings and imagery source).
+- **Install.** `terra package build|check|install|uninstall` makes and checks the `.yak` and `.rhi` packages (reproducible byte for byte, checksummed) and installs without Yak into Rhino 8's packages folder.
+- **Fixed.** The audit crashed for any tile without a sidecar file (a decompiler artefact in the capture-date check).
+
+
 ## 1.0.1 rebuild: materials and sky
 
 - `TerrainMaterial`: one click puts a realistic material on the selected surfaces (a wall becomes brick). 82 physically based materials (ground, water, masonry, roofs, wood, metals, glass, paving, finishes) drawn by the program as seamless textures with colour, roughness and relief, embedded in the Rhino document; the pattern keeps its real size in millimetres, metres or feet and follows the orientation of the surface; tint, size, rotation, shine and relief can be changed; Undo works, also after reopening the file; a window with search and preview, and requests in plain English or French ("make the selected wall red brick, twice as big").
 - `TerrainSky`: 14 skies (clear noon, golden hour, overcast, stormy, moonlit night ...) generated as HDR images with a physically scaled sun, used as background and lighting.
 - 16 new settings under Colours and shading > Materials and sky; panel group "Materials and sky"; message codes 1300-1314.
+
 ## Trees and lawns
 
 New commands `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` (manual chapter "Trees and lawns"):
@@ -20,6 +30,7 @@ New commands `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit` (manual chapter
 - Shadows on the ground and on terrain (outlines and a shaded patch), hours of direct sun on facades, roofs or any faces over a day, a season or a year, with colours, legend and a daily table; sun path diagram flat or as a dome, with an SVG picture; the Rhino sun moved to the studied moment (and restorable).
 - A series of pictures in natural light ("Picture 3 of 9" / "Image 3 sur 9"): the story of a day, equal steps, clock times, four seasons, twelve months; sun colour, strength and a suggested exposure for each picture, manifest and contact sheet.
 - 30 new settings `Sun.*` with English and French tips; messages 1100 to 1109.
+
 
 ## 1.0.0
 

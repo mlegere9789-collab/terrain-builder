@@ -261,6 +261,10 @@ internal static class Ui
 	public static string CrsLabel(RhinoDoc? doc)
 	{
 		string text = SourceCrsCode(doc);
+		if (text.Length == 0)
+		{
+			return Terra.UI.Loc.T("crs.none");
+		}
 		if (!(text == "EPSG:2154"))
 		{
 			return text;
@@ -280,7 +284,8 @@ internal static class Ui
 		}
 		if (string.IsNullOrWhiteSpace(text))
 		{
-			return "EPSG:2154";
+			// no country default: the document has no recorded coordinate system until data or the user names one (E201)
+			return "";
 		}
 		text = text.Trim();
 		if (!text.All(char.IsDigit))

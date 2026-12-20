@@ -22,7 +22,7 @@ public static class BreakLineIO
 
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-	public static List<BreakLine> Read(string path, string modelCrs = "EPSG:2154", string? assumeCrs = null)
+	public static List<BreakLine> Read(string path, string modelCrs = "", string? assumeCrs = null)
 	{
 		string path2 = path;
 		string modelCrs2 = modelCrs;
@@ -65,7 +65,7 @@ public static class BreakLineIO
 		return fileStream.Read(array, 0, 4) == 4 && array[0] == 0 && array[1] == 0 && array[2] == 39 && array[3] == 10;
 	}
 
-	public static List<BreakLine> FromShapefile(string shpPath, string modelCrs = "EPSG:2154", string? assumeCrs = null)
+	public static List<BreakLine> FromShapefile(string shpPath, string modelCrs = "", string? assumeCrs = null)
 	{
 		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(shpPath);
 		List<(int, double[])> list = ParseShapefileParts(File.ReadAllBytes(shpPath), fileNameWithoutExtension);

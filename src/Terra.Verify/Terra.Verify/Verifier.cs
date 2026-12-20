@@ -11,7 +11,7 @@ public static class Verifier
 {
 	public static readonly double[] HistogramEdges = new double[7] { 0.0, 1E-09, 1E-06, 0.001, 0.01, 0.1, 1.0 };
 
-	public const string SourceAccuracyStatement = "IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured.";
+	public const string SourceAccuracyStatement = SourceAccuracy.IgnStatement;
 
 	public static NodeCheck ResampleNodes(IElevationSource src, Aoi aoi, double[] verts, int[] tris, ModelTransform xf, ISet<(int col, int row)>? filledNodes = null, double slack = 0.0, ToleranceMap? tolerances = null)
 	{
@@ -531,7 +531,7 @@ public static class Verifier
 		list.Add(new Guarantee("AC-7", "Vertical exaggeration stamped", (xf.Exaggeration == 1.0 || ctx.ExaggerationStamped) ? "PASS" : "FAIL", $"exaggeration {xf.Exaggeration:G6}; stamped on the object/layer name, user text and this report: {((xf.Exaggeration == 1.0) ? "not required (1.000)" : ctx.ExaggerationStamped.ToString())}"));
 		string previousHash = ctx.PreviousHash;
 		list.Add((previousHash != null) ? new Guarantee("AC-8", "Reproducible geometry", (previousHash == text) ? "PASS" : "FAIL", $"hash {text.Substring(0, 16)}... vs previous {previousHash.Substring(0, Math.Min(16, previousHash.Length))}... (same machine/build; cross-machine is checked at release gates)") : new Guarantee("AC-8", "Reproducible geometry", "INFO", "hash " + text + " recorded. To check reproducibility rebuild from the same job and compare hashes (TerrainUpdate prints the comparison; `terra build` twice; checks the current machine only)"));
-		list.Add(new Guarantee("AC-9", "Report does not claim better than the source", "PASS", "This report states that the model reproduces the supplied elevation data under the stated rules; it does not improve on the source accuracy. IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured."));
+		list.Add(new Guarantee("AC-9", "Report does not claim better than the source", "PASS", "This report states that the model reproduces the supplied elevation data under the stated rules; it does not improve on the source accuracy. " + SourceAccuracy.Statement(ctx.Attribution)));
 		list.Add(new Guarantee("AC-10", "Ground only by default", ctx.ProductIsGround ? "PASS" : "FAIL", "product type " + ctx.Product));
 		if (flag6)
 		{

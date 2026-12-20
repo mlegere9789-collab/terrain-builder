@@ -35,7 +35,7 @@ public static class GeodesyMessages
 		double num = Math.Max(Math.Abs(x), Math.Abs(y));
 		double num2 = Compat.BitIncrement(num) - num;
 		double v = Compat.BitIncrement((float)num) - (float)num;
-		return new Msg("W340", Severity.Warn, $"Raw Lambert-93 coordinates keep the model {F(num / 1000.0, 0)} km from the Rhino origin. A double keeps only {num2.ToString("0.0e+00", CultureInfo.InvariantCulture)} m resolution there, but single-precision values (meshes, display, many Rhino commands) round to {F(v)} m.", "origin 0,0; largest coordinate " + F(num, 0) + " m", "Use a local origin (the default: south-west corner rounded to 100 m); the transform is stored so Lambert-93 can always be recovered.");
+		return new Msg("W340", Severity.Warn, $"Raw map coordinates keep the model {F(num / 1000.0, 0)} km from the Rhino origin. A double keeps only {num2.ToString("0.0e+00", CultureInfo.InvariantCulture)} m resolution there, but single-precision values (meshes, display, many Rhino commands) round to {F(v)} m.", "origin 0,0; largest coordinate " + F(num, 0) + " m", "Use a local origin (the default: south-west corner rounded to 100 m); the transform is stored so the map coordinates can always be recovered.");
 	}
 
 	public static Msg W341(double distM, string what)

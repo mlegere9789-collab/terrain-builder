@@ -1,0 +1,103 @@
+{
+ "type": "Collection",
+ "stac_version": "1.0.0",
+ "id": "01HQS6C8F88JGM04345RY84N9D",
+ "title": "Auckland North LiDAR 1m DEM (2016-2018)",
+ "description": "Digital Elevation Model within the Auckland region captured in 2016-2018.",
+ "license": "CC-BY-4.0",
+ "links": [
+  {
+   "rel": "root",
+   "href": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/catalog.json",
+   "type": "application/json"
+  },
+  {
+   "rel": "self",
+   "href": "./collection.json",
+   "type": "application/json"
+  },
+  {
+   "rel": "item",
+   "href": "./AY30_10000_0405.json",
+   "type": "application/json",
+   "file:checksum": "1220ce4caab0f6ae61f8d825ece8e838056120c46c080fc3822c29ff47bcd9482429"
+  },
+  {
+   "rel": "item",
+   "href": "./AY30_10000_0502.json",
+   "type": "application/json",
+   "file:checksum": "1220b48f0a9ca301eeda9dd112f31d784c71ae2b35cbf6b15d0defe7287aad88af95"
+  },
+  {
+   "rel": "item",
+   "href": "./AY30_10000_0504.json",
+   "type": "application/json",
+   "file:checksum": "12205c0d5573c73ac5bc3ee3d9e6d053b120eaf632c838380a41a4441c8c30535c73"
+  }
+ ],
+ "providers": [
+  {
+   "name": "Aerial Surveys",
+   "roles": [
+    "producer"
+   ]
+  },
+  {
+   "name": "Auckland Council",
+   "roles": [
+    "licensor"
+   ]
+  },
+  {
+   "name": "Toit\u016b Te Whenua Land Information New Zealand",
+   "roles": [
+    "host",
+    "processor"
+   ]
+  }
+ ],
+ "linz:lifecycle": "completed",
+ "linz:geospatial_category": "dem",
+ "linz:region": "auckland",
+ "linz:security_classification": "unclassified",
+ "linz:geographic_description": "Auckland North",
+ "linz:slug": "auckland-north_2016-2018",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     174.1503643,
+     -37.0772518,
+     175.5940431,
+     -36.0228458
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2016-08-15T12:00:00Z",
+     "2018-08-08T12:00:00Z"
+    ]
+   ]
+  }
+ },
+ "assets": {
+  "capture_area": {
+   "href": "./capture-area.geojson",
+   "title": "Capture area",
+   "type": "application/geo+json",
+   "roles": [
+    "metadata"
+   ],
+   "file:checksum": "122039942a5b46234c077a134693078b0265e8a0e8cdf63d900c81177515eb470b13",
+   "file:size": 40235
+  }
+ },
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.0.0/schema.json"
+ ],
+ "gsd": 1,
+ "created": "2024-03-14T00:00:00Z",
+ "updated": "2026-03-27T03:08:06Z"
+}
