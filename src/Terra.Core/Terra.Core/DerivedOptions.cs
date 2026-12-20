@@ -22,6 +22,7 @@ public sealed class DerivedOptions
 	public List<SectionSpec> Sections { get; set; } = new List<SectionSpec>();
 
 
+	[JobPath]
 	public List<string> Footprints { get; set; } = new List<string>();
 
 

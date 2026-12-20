@@ -9,6 +9,7 @@ public sealed class AoiRequest
 	public List<string> Tiles { get; set; } = new List<string>();
 
 
+	[JobPath]
 	public string FilePath { get; set; } = "";
 
 

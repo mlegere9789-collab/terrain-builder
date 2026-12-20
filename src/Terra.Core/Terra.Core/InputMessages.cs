@@ -7,6 +7,12 @@ public static class InputMessages
 		return new Msg("W800", Severity.Warn, "The file has no coordinate system; the job's " + crs + " is used.", file, "Check that it is the system of the data, or set the coordinate system of the source.");
 	}
 
+	/// <summary>A point file states no coordinate system and none was named: nothing is assumed (E1151).</summary>
+	public static Msg E1151(string files)
+	{
+		return new Msg("E1151", Severity.Block, "A point file states no coordinate system and none was given.", files, "Name the coordinate system with --crs EPSG:n (the system the coordinates are in); nothing is assumed.");
+	}
+
 	public static Msg W801(int cls, string file)
 	{
 		return new Msg("W801", Severity.Warn, $"The point cloud carries no classification; every point is treated as class {cls}.", file, "Use a file with a ground classification, or make sure these points are bare earth.");

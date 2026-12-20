@@ -134,6 +134,7 @@ public sealed class Job
 	{
 		int fromSchema;
 		Job? obj = JsonSerializer.Deserialize<Job>(JobMigration.Migrate(json, out fromSchema), Opts) ?? throw new JsonException("empty job");
+		JobNullRepair.Apply(obj);
 		JobValidator.Check(obj);
 		return obj;
 	}

@@ -493,12 +493,12 @@ public class MessageTests
 		foreach (PlantsMessages.Template t in PlantsMessages.Templates)
 		{
 			int n = int.Parse(t.Code.Substring(1), CultureInfo.InvariantCulture);
-			Assert.InRange(n, 1060, 1079);
+			Assert.True((n >= 1060 && n <= 1079) || (n >= 1340 && n <= 1359), t.Code + " is outside the ranges of the module");
 			Assert.True(numbers.Add(n), t.Code);
 			Assert.Equal(t.Code[0] == 'E' ? Severity.Block : (t.Code[0] == 'W' ? Severity.Warn : Severity.Info), t.Severity);
 			Assert.Matches("^[EWI]\\d{4}$", t.Code);
 		}
-		Assert.Equal(20, PlantsMessages.Templates.Count);
+		Assert.Equal(21, PlantsMessages.Templates.Count);
 	}
 
 	[Fact]
@@ -562,7 +562,7 @@ public class MessageTests
 			PlantsMessages.BadSetting("A", 5, 1, 2), PlantsMessages.NotGarden(), PlantsMessages.NoGround("bed"), PlantsMessages.NewerFormat(3), PlantsMessages.NotHardy(p, 5),
 			PlantsMessages.Invasive(p, "Europe"), PlantsMessages.NeedsWater(p, 300, 500), PlantsMessages.CompanionConflict(p, p, "why"), PlantsMessages.LowVariety(2, 30),
 			PlantsMessages.TooTall(p, 5, 3), PlantsMessages.Toxic(p), PlantsMessages.NotNative(p, "Europe"), PlantsMessages.Placed(10, 3, 4), PlantsMessages.CalendarReady(20, 4),
-			PlantsMessages.ClimateAssumed("Cfb", 8, "EUR")
+			PlantsMessages.ClimateAssumed("Cfb", 8, "EUR"), PlantsMessages.NoLatitude()
 		};
 		Assert.Equal(PlantsMessages.Templates.Select((PlantsMessages.Template t) => t.Code).OrderBy((string c) => c), all.Select((Msg m) => m.Code).OrderBy((string c) => c));
 		Assert.All(all, (Msg m) => Assert.DoesNotContain("{", m.Text));

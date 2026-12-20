@@ -211,7 +211,8 @@ public class CityExportTests : IDisposable
 		Assert.Equal("", ExportChecks.Dxf(dxf));
 		int tris = m.Objects.Sum((CityObject o) => RoofMesher.BuildSolid(o).TriangleCount);
 		Assert.Equal(tris, Regex.Matches(dxf, "\n3DFACE\n").Count);
-		Assert.Contains("AC1009", dxf);
+		Assert.Contains("AC1015", dxf);
+		Assert.Contains("$INSUNITS\n 70\n6\n", dxf);
 		Assert.Contains("CITY_BUILDING_ROOF", dxf);
 		Assert.Contains("CITY_BUILDING_WALL", dxf);
 		double vol = 0.0;

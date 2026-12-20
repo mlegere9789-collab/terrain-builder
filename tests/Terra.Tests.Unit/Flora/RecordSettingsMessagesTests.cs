@@ -605,7 +605,7 @@ public class FloraMessageTests
 			FloraMessages.HeightUnusual(SpeciesLibrary.Get("quercus-robur"), 90), FloraMessages.TriangleCap(150000, 1.4, 1.0), FloraMessages.CrownOverlap(7),
 			FloraMessages.SteepLawn(22.5, 30), FloraMessages.IrrigationUnneeded(), FloraMessages.DryMonths(4), FloraMessages.Dormant(GrassLibrary.Get("cynodon-dactylon"), 5),
 			FloraMessages.MowRange(120, 10, 50), FloraMessages.BlocksReused(1000, 85), FloraMessages.SkippedOverlap(12), FloraMessages.LawnBuilt(400, 1200, "5 kg"),
-			FloraMessages.TreesUpdated(3), FloraMessages.LawnUpdated("outline")
+			FloraMessages.TreesUpdated(3), FloraMessages.LawnUpdated("outline"), FloraMessages.NoLatitude(), FloraMessages.TropicsAllYear(SpeciesLibrary.Get("quercus-robur"), -1.3), FloraMessages.TropicsDrySeason(SpeciesLibrary.Get("quercus-robur"), -0.2)
 		};
 		Assert.Equal(FloraMessages.Templates.Count, all.Select((Msg m) => m.Code).Distinct().Count());
 		bool old = Localization.French;

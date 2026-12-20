@@ -16,7 +16,7 @@ public class TreeGeneratorTests
 	private static TreeSpec Spec(string id, TreeLod lod = TreeLod.High, double? height = null, ulong seed = 3, int month = 7)
 	{
 		TreeSpecies sp = SpeciesLibrary.Get(id);
-		TreeSpec s = new TreeSpec();
+		TreeSpec s = new TreeSpec { Latitude = 47 };
 		s.SpeciesId = id;
 		s.Height = height ?? sp.HeightTypical;
 		s.Seed = seed;
@@ -243,7 +243,7 @@ public class TreeSeasonMeshTests
 {
 	private static TreeResult Make(string id, DateTime d, double lat, TreeLod lod = TreeLod.High)
 	{
-		TreeSpec s = new TreeSpec();
+		TreeSpec s = new TreeSpec { Latitude = 47 };
 		s.SpeciesId = id;
 		s.Height = SpeciesLibrary.Get(id).HeightTypical;
 		s.Seed = 5;
@@ -664,7 +664,7 @@ public class GoldenFingerprintTests
 	[Fact]
 	public void The_pinned_lawn_has_the_pinned_fingerprint()
 	{
-		LawnSpec l = new LawnSpec();
+		LawnSpec l = new LawnSpec { Latitude = 47 };
 		l.Outer = Shapes.LShape();
 		l.Mix = LawnMix.Single("lolium-perenne");
 		l.Ground = (double x, double y) => 0.1 * x;

@@ -176,18 +176,30 @@ public static class ServerPaths
 			{
 				continue;
 			}
+			JobPathAttribute marked = (JobPathAttribute)Attribute.GetCustomAttribute(p, typeof(JobPathAttribute));
+			bool pathLike = marked != null || PathLike.IsMatch(p.Name);
 			if (v is string s)
 			{
-				if (s.Length > 0 && PathLike.IsMatch(p.Name) && s.IndexOf("://", StringComparison.Ordinal) < 0)
+				if (s.Length > 0 && pathLike && s.IndexOf("://", StringComparison.Ordinal) < 0 && !(marked != null && marked.NameOrPath && IsRegistryName(s)))
 				{
 					list.Add(s);
 				}
 			}
-			else if (v is IEnumerable<string> strings && PathLike.IsMatch(p.Name))
+			else if (v is IDictionary texts && pathLike && v is IEnumerable<KeyValuePair<string, string>>)
+			{
+				foreach (object x in texts.Values)
+				{
+					if (x is string xs && xs.Length > 0)
+					{
+						list.Add(xs);
+					}
+				}
+			}
+			else if (v is IEnumerable<string> strings && pathLike)
 			{
 				foreach (string x in strings)
 				{
-					if (!string.IsNullOrEmpty(x))
+					if (!string.IsNullOrEmpty(x) && x.IndexOf("://", StringComparison.Ordinal) < 0)
 					{
 						list.Add(x);
 					}
@@ -197,6 +209,23 @@ public static class ServerPaths
 			{
 				Walk(v, list, depth + 1, seen);
 			}
+		}
+	}
+
+	/// <summary>A bare name (no folder part, no such file in the current folder) that a property may hold instead of a path, such as the name of a bundled height grid.</summary>
+	private static bool IsRegistryName(string s)
+	{
+		if (s.IndexOfAny(new[] { '/', '\\', ':' }) >= 0 || s.IndexOf("..", StringComparison.Ordinal) >= 0)
+		{
+			return false;
+		}
+		try
+		{
+			return !File.Exists(Path.GetFullPath(s)) && !Directory.Exists(Path.GetFullPath(s));
+		}
+		catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException || ex is PathTooLongException)
+		{
+			return false;
 		}
 	}
 

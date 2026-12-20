@@ -167,11 +167,22 @@ internal static class GeoCli
 
 	public static int DatumNotesCmd(string[] a)
 	{
+		string lang = Opt(a, "--lang", "en");
+		string horizontal = Opt(a, "--horizontal", "");
+		string vertical = Opt(a, "--vertical", "");
+		if (horizontal.Length > 0 || vertical.Length > 0)
+		{
+			// the systems of the user's own place: the notes name them and claim nothing about a country
+			DatumContext own = new DatumContext(horizontal, vertical, HeightMode.Ign69AsSupplied, double.Parse(Opt(a, "--offset", "0"), Inv), null);
+			Console.WriteLine(DatumNotes.Text(lang, own));
+			return 0;
+		}
 		string text = Opt(a, "--mode", "ign69").ToLowerInvariant();
 		HeightMode heightMode = ((text == "ellipsoidal-to-ign69") ? HeightMode.EllipsoidalToIgn69 : ((text == "ign69-to-ellipsoidal") ? HeightMode.Ign69ToEllipsoidal : HeightMode.Ign69AsSupplied));
 		HeightMode heightMode2 = heightMode;
 		DatumContext context = new DatumContext("EPSG:2154", "EPSG:5720", heightMode2, double.Parse(Opt(a, "--offset", "0"), Inv), (heightMode2 == HeightMode.Ign69AsSupplied) ? null : "RAF20");
-		Console.WriteLine(DatumNotes.Text(Opt(a, "--lang", "en"), context));
+		Console.WriteLine(Localization.Table(lang.Equals("fr", StringComparison.OrdinalIgnoreCase) ? "fr" : "en")["cli.datumnotes.scope"]);
+		Console.WriteLine(DatumNotes.Text(lang, context));
 		return 0;
 	}
 
@@ -179,22 +190,34 @@ internal static class GeoCli
 	{
 		if (a.Length < 4)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--grid file]   (lon/lat in degrees, RGF93; default converts ellipsoidal h to IGN69 H)");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (lon/lat in degrees; converts ellipsoidal h to the height system H; without --model or --grid the French IGN69 system with the RAF20 grid, the only grids shipped)");
 			return 2;
 		}
 		double lonDeg = double.Parse(a[1], Inv);
 		double latDeg = double.Parse(a[2], Inv);
 		double num = double.Parse(a[3], Inv);
 		string text = Opt(a, "--grid", "");
+		string modelId = Opt(a, "--model", "");
 		IHeightModel heightModel;
-		if (text.Length <= 0)
+		if (text.Length > 0)
 		{
-			heightModel = HeightModels.Find("EPSG:5720");
+			heightModel = HeightGrid.FromFile(text, modelId.Length > 0 ? modelId : "EPSG:5720");
+			Console.WriteLine(Localization.F("cli.height.scope.given", heightModel.VerticalCrsId, text));
+		}
+		else if (modelId.Length > 0)
+		{
+			heightModel = HeightModels.TryFind(modelId);
+			if (heightModel == null)
+			{
+				Console.Error.WriteLine(HeightModels.MissingMessage(modelId));
+				return 2;
+			}
+			Console.WriteLine(Localization.F("cli.height.scope.given", heightModel.VerticalCrsId, heightModel.Name));
 		}
 		else
 		{
-			IHeightModel heightModel2 = HeightGrid.FromFile(text);
-			heightModel = heightModel2;
+			heightModel = HeightModels.Find("EPSG:5720");
+			Console.WriteLine(Localization.F("cli.height.scope", "EPSG:5720 (IGN69), grid " + heightModel.Name));
 		}
 		IHeightModel heightModel3 = heightModel;
 		if (!heightModel3.TryGetSeparation(lonDeg, latDeg, out var n))

@@ -37,10 +37,10 @@ internal static class CliHelp
 		new CliVerb("manual", "build", new[] { "terra manual [--lang en|fr] [--out file.html]" }),
 		new CliVerb("recent", "build", new[] { "terra recent list|add|pin|unpin|remove <path> [--kind folder|job] [--store file]", "terra recent clear [--all]" }),
 		new CliVerb("aoi", "build", new[] { "terra aoi list|add|remove|use|stats <job> ...", "terra aoi import <file.shp|file.geojson> [--crs EPSG:4326] [--job job.terrajob [--name N]]", "terra aoi area list|add|remove <job> ..." }),
-		new CliVerb("contours", "draw", new[] { "terra contours job.terrajob [--dxf [file]] [--dxf-version v] [--shp [file]] [--geojson [file]] [--svg [file]]" }),
+		new CliVerb("contours", "draw", new[] { "terra contours job.terrajob [--dxf [file]] [--dxf-version v] [--shp [file]] [--geojson [file]] [--geojson-native [file]] [--svg [file]]" }),
 		new CliVerb("profile", "draw", new[] { "terra profile job.terrajob (--from x,y --to x,y | --path x,y;x,y;...) [--vexag N] [--csv [file]] [--dxf [file]] [--svg [file]]" }),
 		new CliVerb("section", "draw", new[] { "terra section job.terrajob [--vexag N] [--dxf-version v] [--save]" }),
-		new CliVerb("spot", "draw", new[] { "terra spot job.terrajob [--max N] [--prominence m] [--pit-prominence m] [--separation m] [--user x,y] [--csv [file]] [--dxf [file]] [--geojson [file]]" }),
+		new CliVerb("spot", "draw", new[] { "terra spot job.terrajob [--max N] [--prominence m] [--pit-prominence m] [--separation m] [--user x,y] [--csv [file]] [--dxf [file]] [--geojson [file]] [--geojson-native [file]]" }),
 		new CliVerb("curvature", "draw", new[] { "terra curvature job.terrajob [--kind name] [--method name] [--tif [file]]" }),
 		new CliVerb("grid", "draw", new[] { "terra grid job.terrajob [--grid-interval m] [--crosses] [--km] [--dxf [file]] [--svg [file]]" }),
 		new CliVerb("footprint", "draw", new[] { "terra footprint job.terrajob --file footprint.shp [--csv [file]]" }),
@@ -52,8 +52,8 @@ internal static class CliHelp
 		new CliVerb("tiles", "place", new[] { "terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]" }),
 		new CliVerb("lookup", "place", new[] { "terra lookup <position> [--size 100] [--job job.terrajob]", "terra lookup --place \"Valparaiso, Chile\" --online [--pick N]   (place search needs --online)" }),
 		new CliVerb("origin", "place", new[] { "terra origin (--job file.terrajob | --aoi xmin,ymin,xmax,ymax) --mode sw|center|picked|custom|raw [--round 100] [--x X --y Y --z Z] [--write]" }),
-		new CliVerb("height", "place", new[] { "terra height <lon> <lat> <z> [--to-ellipsoidal] [--grid file]" }),
-		new CliVerb("datumnotes", "place", new[] { "terra datumnotes [--lang en|fr]" }),
+		new CliVerb("height", "place", new[] { "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (without --model or --grid: French IGN69 with the RAF20 grid)" }),
+		new CliVerb("datumnotes", "place", new[] { "terra datumnotes [--horizontal EPSG:n --vertical EPSG:n] [--lang en|fr]   (without them: the French IGN69 example)" }),
 		new CliVerb("city", "world", new[] { "terra city FILE.laz... [--crs EPSG:n] [--lod 1|2] [--classes auto|file|self] [--out city.json] [--export cityjson|ifc|obj|gltf|glb|dxf PATH] [--update city.json] [--lang en|fr]" }),
 		new CliVerb("env", "world", new[] { "terra env (--lat N --lon N | --place \"Valparaiso, Chile\") [--elevation M] [--zone ZONE] [--online | --offline] [--cache DIR] [--topics all|weather,climate,soil,hazards,elevation] [--units metric|imperial] [--format html|text|json|all] [--out DIR] [--lang en|fr]", "terra env providers [--lang en|fr]" }),
 		new CliVerb("materials", "world", new[] { "terra materials list [--lang en|fr] [--category Roof] [--search brick]", "terra materials bake <id> <folder>", "terra materials ask \"<request>\"", "terra materials sky <id> <file.hdr>" }),
@@ -217,11 +217,32 @@ internal static class CliHelp
 		return sb.ToString();
 	}
 
+	/// <summary>True when the first frame of the exception that is not framework code lies in this tool (the command line code), not in a library of the program.</summary>
+	internal static bool ThrownByTheCommandLine(Exception ex)
+	{
+		foreach (System.Diagnostics.StackFrame frame in new System.Diagnostics.StackTrace(ex, false).GetFrames() ?? new System.Diagnostics.StackFrame[0])
+		{
+			Type type = frame.GetMethod()?.DeclaringType;
+			string ns = type?.Namespace ?? "";
+			if (ns == "System" || ns.StartsWith("System.", StringComparison.Ordinal) || ns.StartsWith("Microsoft.", StringComparison.Ordinal))
+			{
+				continue;
+			}
+			return type != null && type.Assembly == typeof(CliHelp).Assembly;
+		}
+		return true;
+	}
+
 	/// <summary>Turns an exception caused by a wrong command line into a clean message with usage. Null when the exception is not of that kind.</summary>
 	public static string Describe(string verb, Exception ex)
 	{
 		if (ex is IndexOutOfRangeException || ex is ArgumentOutOfRangeException)
 		{
+			// only an argument missing from the command line is reported as that: the same exception from inside a library is a fault of the program, not of the command line
+			if (!ThrownByTheCommandLine(ex))
+			{
+				return null;
+			}
 			return Problem(verb, "cli.err.missing");
 		}
 		if (ex is FormatException || ex is OverflowException)

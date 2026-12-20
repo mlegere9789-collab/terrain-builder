@@ -154,6 +154,7 @@ public static class PipelineRunner
 			List<JobSource> list4 = new List<JobSource>();
 			List<JobSource> cloudJs = new List<JobSource>();
 			Dictionary<int, RasterOpened> dictionary = new Dictionary<int, RasterOpened>();
+			string commonTarget = CommonGeographicTarget(job);
 			// sources whose coordinate system counts in feet (or another unit than the metre) are presented in metres; what was converted is listed here for the audit and for the job's own coordinates
 			List<(CrsUnitFactors Factors, string OriginalCrs, string Name)> converted = new List<(CrsUnitFactors, string, string)>();
 			try
@@ -181,7 +182,7 @@ public static class PipelineRunner
 						RasterOpened rasterOpened;
 						try
 						{
-							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input);
+							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input, commonTarget);
 						}
 						catch (TerraException e) when (fileKind == FileKind.Xyz && XyzGridSource.IsNotLattice(e))
 						{
@@ -465,6 +466,51 @@ public static class PipelineRunner
 		}
 	}
 
+	/// <summary>
+	/// When a job holds several rasters in geographic coordinates (degrees), they must all be brought to ONE map system or the tiles would each get the zone of their own middle and the
+	/// audit would refuse them as mixed (tiles on both sides of the antimeridian or of a zone border). The zone is chosen once, from all of them together. Empty = nothing to unify.
+	/// </summary>
+	internal static string CommonGeographicTarget(Job job)
+	{
+		if (job.Sources.Count < 2 || !string.IsNullOrWhiteSpace(job.Input.RegridCrs))
+		{
+			return "";
+		}
+		List<GridInfo> grids = new List<GridInfo>();
+		foreach (JobSource s in job.Sources)
+		{
+			try
+			{
+				if (!File.Exists(s.Path))
+				{
+					continue;
+				}
+				FileKind kind = FileDetect.DetectFile(s.Path);
+				if (!RasterOpener.IsExtraRaster(kind))
+				{
+					continue;
+				}
+				RasterOpened probe = RasterOpener.Open(s.Path, kind, (s.Crs.Length > 0) ? s.Crs : (job.Place.Crs ?? ""), s.Vertical, job.Input, "", probeOnly: true);
+				try
+				{
+					if (WarpedSource.IsGeographic(probe.Source.Info.Horizontal))
+					{
+						grids.Add(probe.Source.Info);
+					}
+				}
+				finally
+				{
+					(probe.Source as IDisposable)?.Dispose();
+				}
+			}
+			catch (TerraException)
+			{
+				// a file that cannot be opened is reported by the real open that follows
+			}
+		}
+		return grids.Count < 2 ? "" : WarpedSource.ChooseCommonTarget(grids, "");
+	}
+
 	private static PipelineResult RunCore(Job job, Progress? progress, AuditOptions? ao, string? previousHash, (IElevationSource source, AuditReport audit, List<IDisposable> handles)? prepared = null, string lodSuffix = "")
 	{
 		Job job2 = job;
@@ -474,6 +520,17 @@ public static class PipelineRunner
 			throw new TerraException(Messages.E130("no area of interest in the job"));
 		}
 		DataOpsRanges.Check(job2);
+		if (job2.Aoi != null)
+		{
+			AoiGeometry.Require(job2.Aoi);
+		}
+		foreach (AreaSpec area in job2.DataOps.Areas)
+		{
+			if (area.Aoi != null)
+			{
+				AoiGeometry.Require(area.Aoi);
+			}
+		}
 		if (previousHash == null)
 		{
 			Dictionary<string, string> expectedHashes = job2.ExpectedHashes;

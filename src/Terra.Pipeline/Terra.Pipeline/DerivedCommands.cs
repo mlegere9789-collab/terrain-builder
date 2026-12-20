@@ -264,6 +264,14 @@ public static class DerivedCommands
 			using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(text2));
 			Seal(pipelineResult, o2, text2, "geojson", (jsonDocument.RootElement.GetProperty("features").GetArrayLength() == contours.Count) ? 0.0 : double.PositiveInfinity);
 		}
+		// on request only: the coordinates of the model with the old crs member, named as not RFC 7946 in its file name and in the file
+		string text2n = OutPath(a, "--geojson-native", outDir, "contours.native.geojson");
+		if (text2n != null)
+		{
+			ContourExport.WriteGeoJson(text2n, contours, attribution, DerivedStage.ModelCrsOf(pipelineResult), GeoJsonCoordinates.Native);
+			using JsonDocument jsonDocument2 = JsonDocument.Parse(File.ReadAllText(text2n));
+			Seal(pipelineResult, o2, text2n, "geojson-native", (jsonDocument2.RootElement.GetProperty("features").GetArrayLength() == contours.Count) ? 0.0 : double.PositiveInfinity);
+		}
 		string text3 = OutPath(a, "--dxf", outDir, "contours.dxf");
 		if (text3 != null)
 		{
@@ -438,10 +446,20 @@ public static class DerivedCommands
 			File.WriteAllText(text2, Credit.CsvComment(stringBuilder.ToString(), pipelineResult.Job.Verify.EffectiveAttribution()), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			Seal(pipelineResult, o, text2, "spot-csv", (File.ReadAllLines(text2).Count((string l) => l.Length > 0 && !l.StartsWith("#", StringComparison.Ordinal)) - 1 == list.Count) ? 0.0 : double.PositiveInfinity);
 		}
-		string text3 = OutPath(a, "--geojson", outDir, "spot_heights.geojson");
-		if (text3 != null)
+		foreach ((string flag, string name, GeoJsonCoordinates mode, string kind) in new[]
 		{
-			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.EffectiveAttribution()) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.EffectiveAttribution())) + ",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}},\"features\":[");
+			("--geojson", "spot_heights.geojson", GeoJsonCoordinates.Wgs84, "spot-geojson"),
+			("--geojson-native", "spot_heights.native.geojson", GeoJsonCoordinates.Native, "spot-geojson-native"),
+		})
+		{
+			string text3 = OutPath(a, flag, outDir, name);
+			if (text3 == null)
+			{
+				continue;
+			}
+			string spotCrs = DerivedStage.ModelCrsOf(pipelineResult);
+			GeoJsonSpace.Require(spotCrs, mode);
+			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\"" + GeoJsonSpace.Members(spotCrs, mode) + ",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.EffectiveAttribution()) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.EffectiveAttribution())) + ",\"features\":[");
 			for (int i = 0; i < list.Count; i++)
 			{
 				SpotHeight spotHeight = list[i];
@@ -450,11 +468,11 @@ public static class DerivedCommands
 					stringBuilder2.Append(',');
 				}
 				StringBuilder stringBuilder3 = stringBuilder2;
-				stringBuilder3.Append($"{{\"type\":\"Feature\",\"properties\":{{\"kind\":\"{spotHeight.Kind}\",\"elevation\":{spotHeight.Z.ToString("R", Inv)},\"text\":\"{spotHeight.Text}\",\"prominence\":{((double.IsNaN(spotHeight.Prominence) ? "null" : spotHeight.Prominence.ToString("R", Inv)))}}},\"geometry\":{{\"type\":\"Point\",\"coordinates\":[{spotHeight.X.ToString("R", Inv)},{spotHeight.Y.ToString("R", Inv)},{spotHeight.Z.ToString("R", Inv)}]}}}}");
+				stringBuilder3.Append($"{{\"type\":\"Feature\",\"properties\":{{\"kind\":\"{spotHeight.Kind}\",\"elevation\":{spotHeight.Z.ToString("R", Inv)},\"text\":{JsonSerializer.Serialize(spotHeight.Text)},\"prominence\":{((double.IsNaN(spotHeight.Prominence) ? "null" : spotHeight.Prominence.ToString("R", Inv)))}}},\"geometry\":{{\"type\":\"Point\",\"coordinates\":{GeoJsonSpace.Position(spotCrs, mode, spotHeight.X, spotHeight.Y, spotHeight.Z)}}}}}");
 			}
 			File.WriteAllText(text3, stringBuilder2.Append("]}").ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(text3));
-			Seal(pipelineResult, o, text3, "spot-geojson", (jsonDocument.RootElement.GetProperty("features").GetArrayLength() == list.Count) ? 0.0 : double.PositiveInfinity);
+			Seal(pipelineResult, o, text3, kind, (jsonDocument.RootElement.GetProperty("features").GetArrayLength() == list.Count) ? 0.0 : double.PositiveInfinity);
 		}
 		string text4 = OutPath(a, "--dxf", outDir, "spot_heights.dxf");
 		if (text4 != null)

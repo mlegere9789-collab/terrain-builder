@@ -294,20 +294,18 @@ public static class GisExport
 		return list2;
 	}
 
-	public static string ToGeoJson(IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "")
+	/// <summary>
+	/// A GeoJSON FeatureCollection of the lines. By default RFC 7946: positions are longitude, latitude (WGS 84, degrees) and height, there is no <c>crs</c> member and the system of the model is
+	/// named in the foreign member <c>sourceCrs</c>. <see cref="GeoJsonCoordinates.Native"/> keeps the model's own coordinates with the old <c>crs</c> member and says in the file that it is not RFC 7946.
+	/// </summary>
+	public static string ToGeoJson(IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "", GeoJsonCoordinates coordinates = GeoJsonCoordinates.Wgs84)
 	{
-		string text = crs ?? "";
-		int num = text.IndexOf('+');
-		if (num > 0)
-		{
-			text = text.Substring(0, num);
-		}
-		string text2 = (ModelCrsIsL93(text) ? "2154" : Regex.Match(text, "(\\d{4,6})\\s*$", RegexOptions.CultureInvariant).Value);
-		StringBuilder stringBuilder = new StringBuilder("{\"type\":\"FeatureCollection\",\"name\":\"" + ((text2.Length > 0) ? ("contours_EPSG" + text2) : "contours") + "\",");
-		if (text2.Length > 0)
-		{
-			stringBuilder.Append("\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"").Append(urnName ? ("urn:ogc:def:crs:EPSG::" + text2) : ("EPSG:" + text2)).Append("\"}},");
-		}
+		GeoJsonSpace.Require(crs, coordinates);
+		string text = GeoJsonSpace.Horizontal(crs);
+		string text2 = Regex.Match(text, "(\\d{4,6})\\s*$", RegexOptions.CultureInvariant).Value;
+		StringBuilder stringBuilder = new StringBuilder("{\"type\":\"FeatureCollection\",\"name\":\"" + ((coordinates == GeoJsonCoordinates.Native && text2.Length > 0) ? ("contours_EPSG" + text2) : "contours") + "\"");
+		stringBuilder.Append(GeoJsonSpace.Members(crs, coordinates, urnName));
+		stringBuilder.Append(',');
 		if (attribution.Length > 0)
 		{
 			stringBuilder.Append("\"attribution\":").Append(JsonSerializer.Serialize(attribution)).Append(",\"license\":")
@@ -327,14 +325,14 @@ public static class GisExport
 				.Append(",\"index\":")
 				.Append(gisLine.IsIndex ? "true" : "false")
 				.Append("},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[");
-			stringBuilder.Append(string.Join(",", gisLine.Points.Select(((double x, double y, double z) p) => $"[{R(p.x)},{R(p.y)},{R(p.z)}]")));
+			stringBuilder.Append(string.Join(",", gisLine.Points.Select(((double x, double y, double z) p) => GeoJsonSpace.Position(crs, coordinates, p.x, p.y, p.z))));
 			stringBuilder.Append("]}}");
 		}
 		return stringBuilder.Append("]}").ToString();
 	}
 
-	public static void WriteGeoJson(string path, IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "")
+	public static void WriteGeoJson(string path, IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "", GeoJsonCoordinates coordinates = GeoJsonCoordinates.Wgs84)
 	{
-		File.WriteAllText(path, ToGeoJson(lines, attribution, urnName, crs), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+		File.WriteAllText(path, ToGeoJson(lines, attribution, urnName, crs, coordinates), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 	}
 }

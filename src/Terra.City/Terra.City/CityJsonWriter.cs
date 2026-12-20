@@ -104,13 +104,16 @@ public static class CityJsonWriter
 			first = false;
 			string type = CityJsonType(o.Kind);
 			objs.Append('"').Append(Esc(o.Id)).Append("\":{\"type\":\"").Append(type).Append("\",\"attributes\":{");
-			objs.Append("\"kind\":\"").Append(o.Kind.ToString()).Append("\",\"roofType\":\"").Append(o.Roof.Type.ToString()).Append("\",\"measuredHeight\":").Append(ExportCommon.N(o.Height));
-			objs.Append(",\"eaveHeight\":").Append(ExportCommon.N(o.EaveHeight)).Append(",\"footprintArea\":").Append(ExportCommon.N(o.Area));
+			// the attributes are in the units of the vertices (the units of the CRS), so that a reader never mixes feet and metres; the model holds them in metres
+			double vUnit = m.VerticalToMetre > 0.0 ? m.VerticalToMetre : 1.0;
+			double hUnit = m.HorizontalToMetre > 0.0 ? m.HorizontalToMetre : 1.0;
+			objs.Append("\"kind\":\"").Append(o.Kind.ToString()).Append("\",\"roofType\":\"").Append(o.Roof.Type.ToString()).Append("\",\"measuredHeight\":").Append(ExportCommon.N(o.Height / vUnit));
+			objs.Append(",\"eaveHeight\":").Append(ExportCommon.N(o.EaveHeight / vUnit)).Append(",\"footprintArea\":").Append(ExportCommon.N(o.Area / (hUnit * hUnit)));
 			objs.Append(",\"lod\":").Append(o.Lod.ToString(CultureInfo.InvariantCulture)).Append(",\"edited\":").Append(o.Edited ? "true" : "false");
 			objs.Append(",\"confidence\":").Append(ExportCommon.N(o.Confidence));
 			if (o.Thickness > 0.0)
 			{
-				objs.Append(",\"thickness\":").Append(ExportCommon.N(o.Thickness));
+				objs.Append(",\"thickness\":").Append(ExportCommon.N(o.Thickness / hUnit));
 			}
 			objs.Append("}");
 			objs.Append(",\"geometry\":[{\"type\":\"Solid\",\"lod\":\"").Append(o.Lod.ToString(CultureInfo.InvariantCulture)).Append("\",\"boundaries\":[[");
@@ -155,6 +158,7 @@ public static class CityJsonWriter
 		{
 			sb.Append(",\"referenceSystem\":\"https://www.opengis.net/def/crs/EPSG/0/").Append(epsg).Append('"');
 		}
+		sb.Append(",\"horizontalUnit\":\"").Append(ExportCommon.UnitName(m.HorizontalToMetre)).Append("\",\"verticalUnit\":\"").Append(ExportCommon.UnitName(m.VerticalToMetre)).Append("\",\"unitNote\":\"vertices, extent, heights and areas of the objects are in these units (heights and thicknesses in the vertical or horizontal unit, areas in the square of the horizontal unit)\"");
 		sb.Append(",\"geographicalExtent\":[").Append(string.Join(",", new double[6] { minX, minY, minZ, maxX, maxY, maxZ }.Select((double v) => v.ToString("0.###", CultureInfo.InvariantCulture)))).Append(']');
 		if (!string.IsNullOrEmpty(m.Credit))
 		{

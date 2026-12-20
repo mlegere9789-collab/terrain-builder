@@ -18,8 +18,17 @@ public sealed class SkySettings
 	/// <summary>Earth-Sun distance in astronomical units (scales the sun a little through the year).</summary>
 	public double DistanceAu { get; set; } = 1.0;
 
-	/// <summary>Light the scene with the moon instead of the sun (a dim, bluish disc).</summary>
+	/// <summary>Light the scene with the moon instead of the sun (a dim, bluish disc). The light direction given to the sky is then the direction of the moon.</summary>
 	public bool Moon { get; set; }
+
+	/// <summary>With <see cref="Moon"/>: the share of the disc that is lit, 0 (new) to 1 (full).</summary>
+	public double MoonIlluminatedFraction { get; set; } = 1.0;
+
+	/// <summary>With <see cref="Moon"/>: the angle Sun-Moon-Earth in degrees (0 at full moon, 180 at new moon).</summary>
+	public double MoonPhaseAngleDeg { get; set; }
+
+	/// <summary>With <see cref="Moon"/>: unit vector towards the Sun in scene coordinates, which decides which edge of the disc is lit; the zero vector draws the disc full.</summary>
+	public V3 MoonSunDirection { get; set; } = V3.Zero;
 
 	/// <summary>When set, the sky has this constant radiance in every direction and there is no sun and no ground (the "furnace" environment used to test energy conservation).</summary>
 	public bool Uniform { get; set; }
@@ -114,14 +123,21 @@ public sealed class SkyModel
 		double dni = DirectNormal(e, _s.Turbidity, _s.DistanceAu);
 		double dhi = DiffuseHorizontal(e, _s.Turbidity);
 		double sunScale = Math.Pow(1.0 - _cloud, 1.5);
+		double phaseFactor = 1.0;
 		if (_s.Moon)
 		{
-			dni = 0.0016;
-			dhi = 0.00008;
+			// full moon at the zenith gives about 0.0016 W/m2 (0.25 lux); the phase follows the usual magnitude law of the Moon (0.026 per degree of phase angle and a small fourth-power term),
+			// and the light is dimmed by the air it crosses (0.2 magnitudes per air mass)
+			double alpha = Rm.Clamp(_s.MoonPhaseAngleDeg, 0.0, 180.0);
+			phaseFactor = Math.Pow(10.0, -0.4 * (0.026 * alpha + 4E-9 * Math.Pow(alpha, 4.0)));
+			double am = e > 0.0 ? LightModel.AirMass(e) : 38.0;
+			double extinction = Math.Pow(10.0, -0.4 * 0.2 * (am - 1.0));
+			dni = 0.0016 * phaseFactor * extinction;
+			dhi = 0.00001 + 0.00007 * phaseFactor * Math.Max(0.0, Math.Min(1.0, 0.25 + e / 30.0));
 			sunScale = 1.0 - 0.8 * _cloud;
 		}
 		double sunLum = dni * sunScale;
-		if (_s.NoSun || e < -0.8333)
+		if (_s.NoSun || e < (_s.Moon ? -0.5667 : -0.8333))
 		{
 			sunLum = 0.0;
 		}
@@ -131,6 +147,10 @@ public sealed class SkyModel
 		tint = tint / Math.Max(1e-9, tint.Luma);
 		SunIrradiance = tint * sunLum;
 		SunRadiance = SunIrradiance / (Rm.Pi * Math.Sin(SunAngularRadius) * Math.Sin(SunAngularRadius));
+		if (_s.Moon)
+		{
+			SetUpMoonDisc(d);
+		}
 		double eClear = Math.Max(e, 0.0);
 		_hw = new HosekWilkie(_s.Turbidity, _s.GroundAlbedo, eClear * Rm.DegToRad);
 		Col ed = IntegrateDiffuse(_hw, d);
@@ -254,19 +274,76 @@ public sealed class SkyModel
 		return Col.Lerp(_ground, sky, w);
 	}
 
-	/// <summary>True when the direction lies inside the sun disc.</summary>
-	public bool InSunDisc(V3 dir)
+	private V3 _moonU;
+
+	private V3 _moonV;
+
+	private double _sinPhase;
+
+	private double _cosPhase = 1.0;
+
+	private bool _moonShaped;
+
+	private double _moonLitBoost = 1.0;
+
+	/// <summary>The frame of the moon's disc: u points towards the sun along the sky, v across, so that the lit part is where the point of the disc faces the sun.</summary>
+	private void SetUpMoonDisc(V3 moon)
 	{
-		return HasSun && V3.Dot(dir, SunDirection) >= CosSunRadius;
+		V3 s = _s.MoonSunDirection;
+		if (s.LengthSquared < 0.5)
+		{
+			return;
+		}
+		V3 sun = s.Unit();
+		V3 u = sun - moon * V3.Dot(sun, moon);
+		if (u.LengthSquared < 1e-12)
+		{
+			// the sun is straight behind or in front of the moon on the sky: any direction will do
+			moon.Basis(out V3 t, out V3 b);
+			u = t;
+		}
+		_moonU = u.Unit();
+		_moonV = V3.Cross(moon, _moonU);
+		double a = Rm.Clamp(_s.MoonPhaseAngleDeg, 0.0, 180.0) * Rm.DegToRad;
+		_sinPhase = Math.Sin(a);
+		_cosPhase = Math.Cos(a);
+		_moonShaped = true;
+		// the light that reaches the ground comes from the lit part only, so that part shines brighter than a full disc of the same irradiance would
+		_moonLitBoost = 1.0 / Math.Max(0.02, Rm.Sat(_s.MoonIlluminatedFraction));
 	}
 
-	/// <summary>Sky, ground and (for directions inside the disc) the sun.</summary>
+	/// <summary>True when the direction lies inside the sun disc (for the moon: inside the lit part of the disc).</summary>
+	public bool InSunDisc(V3 dir)
+	{
+		if (!HasSun || V3.Dot(dir, SunDirection) < CosSunRadius)
+		{
+			return false;
+		}
+		if (!_moonShaped)
+		{
+			return true;
+		}
+		// a point of the disc seen as a point of a sphere: lit when its normal has a positive part along the direction of the sun
+		V3 o = dir - SunDirection * V3.Dot(dir, SunDirection);
+		double sinR = Math.Sin(SunAngularRadius);
+		double x = V3.Dot(o, _moonU) / sinR;
+		double y = V3.Dot(o, _moonV) / sinR;
+		double r2 = x * x + y * y;
+		if (r2 > 1.0)
+		{
+			return true;
+		}
+		double z = Math.Sqrt(1.0 - r2);
+		return x * _sinPhase + z * _cosPhase > 0.0;
+	}
+
+	/// <summary>Sky, ground and (for directions inside the disc) the sun or the lit part of the moon.</summary>
 	public Col RadianceWithSun(V3 dir)
 	{
 		Col c = Radiance(dir);
 		if (InSunDisc(dir))
 		{
-			c = c + SunRadiance;
+			c = c + SunRadiance * _moonLitBoost;
 		}
 		return c;
 	}

@@ -364,11 +364,11 @@ public class FloraEditApplyTests
 	{
 		PlantRequest a = new PlantRequest { SpeciesId = "quercus-robur", Height = 10, Position = new Vec3(1, 2, 3), Variant = 3 };
 		PlantRequest b = new PlantRequest { SpeciesId = "quercus-robur", Height = 10, Position = new Vec3(99, 5, 3), Variant = 3 };
-		BlockPlan p = BlockPlanner.Plan(new PlantRequest[] { a, b }, new BlockSettings());
+		BlockPlan p = BlockPlanner.Plan(new PlantRequest[] { a, b }, new BlockSettings { Latitude = 47 });
 		Assert.Single(p.Blocks);
 		Assert.All(p.Instances, (InstancePlan i) => Assert.Equal(3, i.Variant));
 		PlantRequest c = new PlantRequest { SpeciesId = "quercus-robur", Height = 10, Position = new Vec3(1, 2, 3), Variant = 11 };
-		Assert.Equal(11 % 4, BlockPlanner.Plan(new PlantRequest[] { c }, new BlockSettings()).Instances[0].Variant);
+		Assert.Equal(11 % 4, BlockPlanner.Plan(new PlantRequest[] { c }, new BlockSettings { Latitude = 47 }).Instances[0].Variant);
 	}
 }
 
@@ -551,7 +551,7 @@ public class FloraSupportTests
 		Assert.Equal("Aw", FloraSite.Zone("Aw", 50));
 		Assert.Equal(Koppen.FromLatitude(50), FloraSite.Zone("", 50));
 		Assert.Equal(Koppen.FromLatitude(50), FloraSite.Zone("Nonsense", 50));
-		Assert.Equal(Koppen.FromLatitude(45), FloraSite.Zone("", double.NaN));
+		Assert.Equal("", FloraSite.Zone("", double.NaN));
 		Assert.True(FloraSite.ZoneWasGuessed(""));
 		Assert.False(FloraSite.ZoneWasGuessed("Cfb"));
 	}

@@ -25,7 +25,6 @@ internal static class PlaceAllowLists
 		["src/Terra.Env/Terra.Env/EnvProviders.cs"] = new[] { "Kyoto" },
 		["src/Terra.Intent/Examples.cs"] = new[] { "Austin", "Bern", "Kyoto", "Nairobi", "Utrecht", "Valparaiso" },
 		["src/Terra.Intent/OpsSunPlace.cs"] = new[] { "Austin", "Bern", "Kyoto", "Nairobi", "Valparaiso" },
-		["src/Terra.Render/Terra.Render/RenderCommandLine.cs"] = new[] { "Zurich" },
 		["src/Terra.Sun/Terra.Sun/SunMessages.cs"] = new[] { "Zurich" },
 		["src/Terra.Sun/Terra.Sun/SunReport.cs"] = new[] { "Zurich" },
 		["src/Terra.Sun/Terra.Sun/ZoneInfo.cs"] = new[] { "Zurich" },
@@ -33,8 +32,8 @@ internal static class PlaceAllowLists
 		// Synthetic test data generators, benchmarks and self-tests: the coordinate system of the generated tiles is arbitrary
 		["src/Terra.Cli/Cli.cs"] = new[] { "EPSG:2154", "IGN" },
 		["src/Terra.Cli/CrsCli.cs"] = new[] { "IGN", "RGF93" },
-		["src/Terra.Cli/GeoCli.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
-		["src/Terra.Cli/PointsCli.cs"] = new[] { "EPSG:2154", "Etalab", "IGN" },
+		["src/Terra.Cli/GeoCli.cs"] = new[] { "EPSG:2154", "Lambert" },
+		["src/Terra.Cli/PointsCli.cs"] = new[] { "Etalab", "IGN" },
 		["src/Terra.Pipeline/Terra.Pipeline/ExportService.cs"] = new[] { "EPSG:2154" },
 		["src/Terra.Pipeline/Terra.Pipeline/FuzzTargets.cs"] = new[] { "EPSG:2154" },
 		["src/Terra.Pipeline/Terra.Pipeline/MachineSpeed.cs"] = new[] { "EPSG:2154" },
