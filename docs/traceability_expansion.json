@@ -4035,6 +4035,7 @@
    "feature": "F6: every prompt, command-line message and option name of the Rhino layer is in the string table with French; option names are letters and digits with ASCII labels; Enter is accepted where a prompt says Enter; a new literal English prompt fails the guard",
    "tests": [
     "Terra.Tests.Ux.LiteralEnglishGuardTests.NoPromptMessageOrOptionOfTheRhinoLayerIsLiteralEnglish",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.TheGuardAcceptsTheScriptingNameOfAnOptionPairButStillFlagsEnglishLabelsAndNames",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.OptionNamesAreLettersAndDigitsAndEveryLabelIsLocalisedWithoutAccents",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryStringKeyUsedByTheRhinoLayerExistsInBothLanguagesWithTheSamePlaceholders",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.TheMovedCommandTextsAreTranslatedNotCopied",
@@ -4116,6 +4117,7 @@
    "feature": "F14: closed lists (materials, skies, data providers, report formats) are drop-downs in the dialog and validated lists in the settings",
    "tests": [
     "Terra.Tests.Ux.ClosedListTests.TheClosedListsAreTheLibrariesTheyNameAndAreFoundByThePath",
+    "Terra.Tests.Ux.ClosedListTests.TheListsAreFoundWithoutLoadingAnyFileByPath_andARegisteredAssemblyIsUsed",
     "Terra.Tests.Ux.ClosedListTests.ATypoInAClosedListIsRefusedWithTheChoicesAndTheRightValueIsKept",
     "Terra.Tests.Ux.ClosedListTests.AProviderSettingTakesAnIdThatSuppliesThatKindOrNothing",
     "Terra.Tests.Ux.ClosedListTests.TheDialogOffersADropDownForEachClosedListWithPlainLabelsInBothLanguages",
