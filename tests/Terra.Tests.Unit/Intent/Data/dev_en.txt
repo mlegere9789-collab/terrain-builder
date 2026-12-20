@@ -183,3 +183,15 @@ fence | turn it 45 degrees | ACT geom.rotate angle=45
 fence | move it 1 ft north | ACT geom.move dy=0.3048
 none | list the available materials | ACT material.list
 none | make her older | ASK
+person | change the trousers | ASK figure.edit
+none | which dem providers cover Nairobi | ACT place.providers place=Nairobi what=dem
+none | put sand on the water | ACT material.apply scope=water
+none | make all the glass mirror | ACT material.apply scope=glass
+none | forget about it | ACT meta.cancel
+none | which plants grow here | NA plants.suggest
+none | it is going to rain | NOP
+none | delete all | ASK
+none | add it | ASK
+none | paint it blue | ASK
+none | add about a dozen people | ACT figure.add_crowd count=12
+none | show me a real-time look | NA render.look

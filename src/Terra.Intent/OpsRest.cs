@@ -85,6 +85,48 @@ internal static class MaterialBridge
 		}
 	}
 
+	/// <summary>"all the water", "toute l'eau", and "put gravel on the ground" with nothing selected name every surface of that kind.</summary>
+	public static void WidenScope(Clause c, IntentContext ctx, MaterialIntent it)
+	{
+		if (it.Scope != MaterialScope.Selection)
+		{
+			return;
+		}
+		bool all = c.Has("all", "every", "each", "tous", "toutes", "tout", "toute", "chaque", "everything");
+		bool selectionWord = c.Has("selected", "selection", "this", "these", "ce", "cette", "ces", "it", "selectionne", "selectionnee") || c.Toks.Any(t => t.Kind == TokKind.Word && t.Fold.StartsWith("selectionn", StringComparison.Ordinal));
+		bool empty = !ctx.Selection.Any();
+		if (!all && !(empty && !selectionWord))
+		{
+			return;
+		}
+		MaterialScope s = MaterialScope.Selection;
+		if (c.Has("ground", "sol", "grounds"))
+		{
+			s = MaterialScope.AllGround;
+		}
+		else if (c.Has("water", "eau"))
+		{
+			s = MaterialScope.AllWater;
+		}
+		else if (c.Has("glass", "verre", "verres") && !c.Has("window") || c.Has("windows", "fenetres"))
+		{
+			s = MaterialScope.AllGlass;
+		}
+		else if (all && c.Has("wall", "walls", "mur", "murs", "facade", "facades"))
+		{
+			s = MaterialScope.AllWalls;
+		}
+		else if (all && c.Has("roof", "roofs", "toit", "toits", "toiture", "toitures"))
+		{
+			s = MaterialScope.AllRoofs;
+		}
+		else if (all && c.Has("everything", "tout", "objects", "objets"))
+		{
+			s = MaterialScope.Everything;
+		}
+		it.Scope = s;
+	}
+
 	public static Question NeedSurface(IntentContext ctx)
 	{
 		List<SceneItem> sel = ctx.Selection.ToList();
@@ -230,6 +272,7 @@ public sealed class MaterialApplyOp : IntentOperation
 			MaterialBridge.ConsumeAll(c);
 			return Make(0.85, call, MaterialBridge.Options(it, c.Lang == Lang.Fr));
 		}
+		MaterialBridge.WidenScope(c, env.Context, it);
 		call.Set("material", it.MaterialId);
 		call.Set("scope", MaterialBridge.ScopeName(it.Scope));
 		PbrMaterial chosen = MaterialLibrary.Find(it.MaterialId);
@@ -644,15 +687,19 @@ public sealed class MetaCancelOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		string j = c.Joined;
-		string[] phrases = { "never mind", "nevermind", "forget it", "forget that", "cancel that", "cancel", "cancel it", "cancel the request", "stop that", "laisse tomber", "oublie ca", "oublie", "peu importe", "ca ne fait rien", "n y pense plus", "annule la demande", "annuler la demande", "laisse tomber ca", "ne fais rien" };
-		string s = string.Join(" ", c.Toks.Where(t => t.Kind == TokKind.Word && t.Fold != "please" && t.Fold != "s").Select(t => t.Fold));
-		if (!phrases.Contains(s))
+		if (!IsCancel(c))
 		{
 			return null;
 		}
 		c.Consume(0, c.Toks.Count - 1);
 		return Make(0.96);
+	}
+
+	public static bool IsCancel(Clause c)
+	{
+		string[] phrases = { "never mind", "nevermind", "forget it", "forget that", "cancel that", "cancel", "cancel it", "cancel the request", "stop that", "forget about it", "laisse tomber", "oublie ca", "oublie", "peu importe", "ca ne fait rien", "n y pense plus", "annule la demande", "annuler la demande", "laisse tomber ca", "ne fais rien" };
+		string s = string.Join(" ", c.Toks.Where(t => t.Kind == TokKind.Word && t.Fold != "please" && t.Fold != "s").Select(t => t.Fold));
+		return phrases.Contains(s);
 	}
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
@@ -791,7 +838,7 @@ public sealed class NotYetOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		if (!_gate(c))
+		if (!_gate(c) || !IsRequest(c))
 		{
 			return null;
 		}
@@ -799,6 +846,29 @@ public sealed class NotYetOp : IntentOperation
 		OpMatch m = Make(0.92);
 		m.Unavailable = true;
 		return m;
+	}
+
+	private static readonly HashSet<string> Openers = new HashSet<string>(StringComparer.Ordinal) { "when", "where", "what", "how", "which", "who", "is", "are", "do", "does", "can", "could", "would", "please", "give", "show", "tell", "make", "design", "render", "export", "switch", "get", "need", "want", "i", "quel", "quelle", "quels", "quelles", "quand", "ou", "comment", "combien", "est", "y", "peux", "pouvez", "donne", "montre", "dis", "fais", "dessine", "passe", "exporte", "je", "il", "affiche", "a", "ai", "veux", "voudrais", "mets", "cree", "genere", "lance", "start", "run", "any", "est-ce", "ya", "faut" };
+
+	/// <summary>A sentence that only mentions the weather is not a request for a weather report.</summary>
+	public static bool IsRequest(Clause c)
+	{
+		int i = 0;
+		while (i < c.Toks.Count && c.Toks[i].Kind == TokKind.Word && (c.Fold(i) == "please" || c.Fold(i) == "s" || c.Fold(i) == "can" || c.Fold(i) == "could" || c.Fold(i) == "you") && i < 2)
+		{
+			if (c.Fold(i) == "please")
+			{
+				i++;
+				continue;
+			}
+			break;
+		}
+		if (c.Toks.Count == 0)
+		{
+			return false;
+		}
+		string f = c.Fold(i);
+		return Openers.Contains(f) && !(f == "il" && c.Fold(i + 1) == "fait" && c.Fold(i + 2) != "quel") && !(f == "a" && false) || c.Toks.Any(t => t.Kind == TokKind.Word && Lex.VerbStarters.Contains(t.Fold));
 	}
 
 	public Bilingual Honest()
@@ -860,7 +930,7 @@ public static class BuiltinOperations
 		yield return new NotYetOp("env.hazards", "Environment", new Bilingual("Natural hazards of the site", "Risques naturels du site"), new[] { "is there a flood risk" }, new[] { "y a-t-il un risque d'inondation" }, c => c.Has("flood", "inondation", "hazard", "hazards", "earthquake", "seisme", "landslide", "glissement", "risque", "risques") || c.HasPhrase("flood risk"));
 		yield return new NotYetOp("plants.suggest", "Plants", new Bilingual("Suggest plants for the place", "Suggérer des plantes pour le lieu"), new[] { "which plants suit my garden" }, new[] { "quelles plantes conviennent à mon jardin" }, c => c.Has("plants", "plantes", "flowers", "fleurs", "shrubs", "arbustes") && c.Has("which", "what", "suit", "grow", "quelles", "quels", "conviennent", "poussent", "choose", "choisir", "recommend", "recommande"));
 		yield return new NotYetOp("plants.garden", "Plants", new Bilingual("Design a garden", "Dessiner un jardin"), new[] { "design a garden for me" }, new[] { "dessine-moi un jardin" }, c => c.Has("garden", "jardin") && c.Has("design", "plan", "dessine", "concois", "conçois", "amenage", "layout", "create", "cree") && !c.Has("lawn", "pelouse"));
-		yield return new NotYetOp("render.image", "Render", new Bilingual("Render an image", "Faire un rendu"), new[] { "render an image" }, new[] { "fais un rendu" }, c => (c.Has("render", "rendu") && !c.Has("export", "exporte", "animation", "look")) && !c.Has("rends", "turntable") || c.HasPhrase("photo realistic") || c.HasPhrase("photorealistic"));
+		yield return new NotYetOp("render.image", "Render", new Bilingual("Render an image", "Faire un rendu"), new[] { "render an image" }, new[] { "fais un rendu" }, c => (c.Has("render", "rendu") && !c.Has("export", "exporte", "animation", "look") && !c.HasPhrase("temps reel") && !c.HasPhrase("real time")) && !c.Has("rends", "turntable") || c.HasPhrase("photo realistic") || c.HasPhrase("photorealistic"));
 		yield return new NotYetOp("render.animation", "Render", new Bilingual("Render an animation", "Faire une animation"), new[] { "make a turntable animation" }, new[] { "fais une animation en rotation" }, c => c.Has("animation", "turntable", "video") || c.HasPhrase("en rotation") && c.Has("animation"));
 		yield return new NotYetOp("render.export", "Render", new Bilingual("Export the scene (glTF, USDZ)", "Exporter la scène (glTF, USDZ)"), new[] { "export the scene as glTF", "export to USDZ" }, new[] { "exporte la scène en glTF", "exporte en USDZ" }, c => c.Has("export", "exporte", "exporter") && (c.Has("scene", "usdz", "usda", "gltf", "glb", "obj") && !c.Has("city", "ville", "buildings", "batiments", "cityjson", "ifc", "dxf")));
 		yield return new NotYetOp("render.look", "Render", new Bilingual("Real-time look", "Aspect en temps réel"), new[] { "switch to the real-time look" }, new[] { "passe au rendu temps réel" }, c => c.HasPhrase("real time") || c.HasPhrase("realtime") || c.HasPhrase("temps reel"));

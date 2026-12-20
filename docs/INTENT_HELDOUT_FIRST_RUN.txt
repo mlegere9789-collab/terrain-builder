@@ -1,0 +1,79 @@
+HELD-OUT EN: 293 of 302 right (97.0 %)
+  Right: 293
+  WrongAct: 0
+  WrongAsk: 3
+  WrongNothing: 4
+  WrongUnavailable: 1
+  ConfidentlyWrong: 1
+  plans shown as confident: 199, of which wrong: 1
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:80 [person] change the jacket => ASK figure.edit
+      ConfidentlyWrong: expected a question, got Act figure.edit top=Jacket
+      trace: figure.edit score 0.90
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:188 [none] which lidar providers cover Austin => ACT place.providers place=Austin what=lidar
+      WrongAsk: expected a plan, got Ask  ?which-place
+      trace: place.providers score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:218 [none] put cobblestones on the ground => ACT material.apply material=cobblestone scope=ground
+      WrongAsk: expected a plan, got Ask  ?need-selection
+      trace: material.apply score 0.70
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:232 [none] never mind => ACT meta.cancel
+      WrongNothing: expected a plan, got Nothing 
+      trace: negated: never mind
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:242 [none] which plants suit my garden => NA plants.suggest
+      WrongAsk: expected 'not available yet' for plants.suggest, got Ask  ?which-species
+      trace: flora.add_tree score 0.95, next plants.suggest 0.92
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:289 [none] the weather is nice => NOP
+      WrongUnavailable: expected nothing, got Unavailable 
+      trace: env.weather score 0.92
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:293 [none] delete everything => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: delete everything
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:295 [none] add => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: add
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt:296 [none] make it red => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: make it red
+HELD-OUT FR: 295 of 307 right (96.1 %)
+  Right: 295
+  WrongAct: 0
+  WrongAsk: 7
+  WrongNothing: 4
+  WrongUnavailable: 0
+  ConfidentlyWrong: 1
+  plans shown as confident: 204, of which wrong: 1
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:78 [person] change la veste => ASK figure.edit
+      ConfidentlyWrong: expected a question, got Act figure.edit top=Jacket
+      trace: figure.edit score 0.90
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:130 [none] mets le soleil a 8 h 15 le 2026-07-04 => ACT sun.set time=08:15 date=2026-07-04
+      WrongAsk: expected a plan, got Ask  ?morning-or-evening
+      trace: sun.set score 0.90
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:183 [none] zoome sur 47,37 ; 8,54 => ACT place.locate place=47.37, 8.54
+      WrongAsk: expected a plan, got Ask  ?which-place
+      trace: place.locate score 0.85 / no operation fits: 8,54
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:186 [none] quels fournisseurs lidar couvrent Austin => ACT place.providers place=Austin what=lidar
+      WrongAsk: expected a plan, got Ask  ?which-place
+      trace: place.providers score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:217 [none] toute l'eau en eau calme => ACT material.apply material=water-calm scope=water
+      WrongAsk: expected a plan, got Ask  ?need-selection
+      trace: material.apply score 0.70
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:240 [none] quelles plantes conviennent a mon jardin => NA plants.suggest
+      WrongAsk: expected 'not available yet' for plants.suggest, got Ask  ?which-species
+      trace: flora.add_tree score 0.95, next plants.suggest 0.92
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:246 [none] passe au rendu temps reel => NA render.look
+      WrongNothing: expected 'not available yet' for render.look, got Unavailable 
+      trace: render.image score 0.92, next render.look 0.92
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:272 [none] ajoute n'importe quel chien => ACT figure.add_animal species=Dog
+      WrongAsk: expected a plan, got Ask  ?confirm
+      trace: figure.add_animal score 0.90 / unexplained: importe quel
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:291 [none] supprime tout => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: supprime tout
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:293 [none] ajoute => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: ajoute
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:294 [none] mets-le en rouge => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: mets le en rouge
+  - tests/Terra.Tests.Unit/Intent/Data/heldout_fr.txt:303 [none] ajoute une douzaine de personnes => ACT figure.add_crowd count=12
+      WrongAsk: expected a plan, got Ask  ?which-operation
+      trace: figure.add_person score 0.90, next figure.add_crowd 0.80

@@ -86,6 +86,11 @@ internal static class IntentEval
 			l = l.Replace("{nbsp}", "\u00A0").Replace("{nnbsp}", "\u202F");
 			int a = l.IndexOf(" | ", StringComparison.Ordinal);
 			int b = l.LastIndexOf(" | ", StringComparison.Ordinal);
+			if (a >= 0 && b > a && b - a - 3 < 0)
+			{
+				list.Add(new EvalCase { File = relative, Line = i + 1, Lang = lang, Ctx = l.Substring(0, a).Trim(), Text = "", Expected = l.Substring(b + 3).Trim() });
+				continue;
+			}
 			if (a < 0 || b <= a)
 			{
 				// "ctx | | NOP" with an empty text

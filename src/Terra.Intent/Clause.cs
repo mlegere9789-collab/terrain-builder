@@ -190,7 +190,7 @@ public sealed class Clause
 		"need", "some", "any", "here", "there", "then", "also", "so", "as", "is", "are", "be", "by", "from", "up", "all", "one", "ones", "thing", "stuff", "kindly", "s", "t", "ll", "d", "m", "re", "ve", "us", "we", "our", "do", "does",
 		"le", "la", "les", "l", "un", "une", "des", "du", "de", "au", "aux", "en", "et", "ou", "pour", "avec", "sur", "dans", "ce", "cette", "ces", "cet", "mon", "ma", "mes", "je", "tu", "te", "moi", "veux", "voudrais", "peux", "pourrais",
 		"stp", "svp", "il", "elle", "lui", "y", "qui", "que", "qu", "d", "n", "j", "m", "ici", "la", "puis", "ensuite", "aussi", "alors", "donc", "selectionne", "selectionnee", "selectionnes", "selectionnees", "vers", "par", "est", "ca", "cela", "ceci",
-		"plait", "s", "merci", "afin", "a", "ai", "as", "aussi", "tout", "toute", "toutes", "tous", "leur", "leurs", "son", "sa", "ses", "chose", "faire", "etre", "soit", "sont", "quelque", "quelques", "moi"
+		"plait", "s", "merci", "afin", "a", "ai", "as", "aussi", "tout", "toute", "toutes", "tous", "leur", "leurs", "son", "sa", "ses", "chose", "importe", "quel", "quelconque", "faire", "etre", "soit", "sont", "quelque", "quelques", "moi"
 	};
 
 	public static bool IsFiller(string fold) => Filler.Contains(fold);

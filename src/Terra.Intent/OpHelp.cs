@@ -75,7 +75,7 @@ internal static class OpHelp
 				for (int i = cand.Last + 1; i < nounIndex; i++)
 				{
 					string f = c.Toks[i].Fold;
-					if (c.Toks[i].Kind != TokKind.Word || f == "of" || f == "de" || f == "d" || f == "to" || f == "at" || f == "a" || f == "et" || f == "and" || f == "by" || NumberWords.IsNumberWord(f))
+					if (c.Toks[i].Kind != TokKind.Word || (f == "of" || f == "de" || f == "d") && !cand.Spelled || f == "to" || f == "at" || f == "a" || f == "et" || f == "and" || f == "by" || NumberWords.IsNumberWord(f))
 					{
 						clean = false;
 					}

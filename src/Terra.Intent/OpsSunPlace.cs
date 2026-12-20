@@ -28,7 +28,7 @@ internal static class PlaceFinder
 {
 	private static readonly HashSet<string> Starters = new HashSet<string>(StringComparer.Ordinal)
 	{
-		"in", "at", "for", "to", "near", "around", "of", "from", "a", "au", "aux", "pour", "de", "d", "sur", "vers", "pres", "autour", "chez", "dans", "go", "va", "vas", "locate", "localise", "zoom", "zoome", "show", "montre", "load", "charge", "find", "trouve", "terrain", "toward", "towards", "dans", "me", "moi"
+		"in", "at", "for", "to", "near", "around", "of", "from", "a", "au", "aux", "pour", "de", "d", "sur", "vers", "pres", "autour", "chez", "dans", "go", "va", "vas", "locate", "localise", "zoom", "zoome", "show", "montre", "load", "charge", "find", "trouve", "terrain", "toward", "towards", "dans", "me", "moi", "cover", "covers", "covering", "couvrent", "couvre", "couvrant", "have", "has", "ont", "existent", "exist"
 	};
 
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -750,6 +750,11 @@ public sealed class PlaceLocateOp : IntentOperation
 			return null;
 		}
 		int verbIdx = c.IndexOfWord("go", "goto", "locate", "zoom", "va", "vas", "aller", "localise", "localiser", "zoome", "load", "charge", "charger", "navigate", "center", "centre", "centrer", "fly", "show", "montre", "take", "emmene");
+		if (verbIdx > 1 && (c.Fold(verbIdx) == "va" || c.Fold(verbIdx) == "vas" || c.Fold(verbIdx) == "aller"))
+		{
+			// "il va pleuvoir": the verb of a sentence about something else
+			return null;
+		}
 		IntentCall call = new IntentCall { Operation = Id };
 		FoundPlace p = PlaceFinder.Find(c, Math.Max(0, verbIdx));
 		if (verbIdx >= 0)
@@ -774,6 +779,12 @@ public sealed class PlaceLocateOp : IntentOperation
 			while (last + 1 < c.Toks.Count && (c.Toks[last + 1].Kind == TokKind.Word && !Clause.IsFiller(c.Fold(last + 1)) || c.Toks[last + 1].IsSym(",")))
 			{
 				last++;
+			}
+			bool introduced = first > 0 && (c.Fold(first - 1) == "to" || c.Fold(first - 1) == "a" || c.Fold(first - 1) == "au" || c.Fold(first - 1) == "sur" || c.Fold(first - 1) == "vers" || c.Fold(first - 1) == "in" || c.Fold(first - 1) == "dans" || c.Fold(first - 1) == "for" || c.Fold(first - 1) == "pour");
+			bool capital = char.IsUpper(c.Toks[first].Raw[0]);
+			if (!introduced && !capital)
+			{
+				return null;
 			}
 			string text = PlaceFinder.Join(c.Toks, first, last);
 			call.Set("place", text);

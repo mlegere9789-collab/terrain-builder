@@ -90,8 +90,14 @@ public static class ClauseSplitter
 			string joiner = "";
 			if (t.Kind == TokKind.Symbol && (t.Raw == "." || t.Raw == "!" || t.Raw == "?" || t.Raw == ";"))
 			{
-				boundary = i + 1 < n;
+				bool coordinates = t.Raw == ";" && i > 0 && i + 1 < n && toks[i - 1].Kind == TokKind.Number && toks[i + 1].Kind == TokKind.Number;
+				boundary = i + 1 < n && !coordinates;
 				drop = true;
+				if (coordinates)
+				{
+					cur.Toks.Add(t);
+					continue;
+				}
 			}
 			else if (t.IsSym(","))
 			{

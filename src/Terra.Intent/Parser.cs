@@ -142,7 +142,7 @@ public static class IntentParser
 		bool anyMeta = false;
 		foreach (Clause c in clauses)
 		{
-			if (Negation.IsProhibition(c, out int cue))
+			if (!MetaCancelOp.IsCancel(c) && Negation.IsProhibition(c, out int cue))
 			{
 				c.Negated = true;
 				anyNegated = true;
@@ -277,6 +277,33 @@ public static class IntentParser
 		return c;
 	}
 
+	/// <summary>A verb with nothing but pronouns, colours and numbers after it: the request is real but has no object.</summary>
+	private static bool IsBareRequest(Clause c)
+	{
+		int v = -1;
+		for (int i = 0; i < c.Toks.Count && i < 3; i++)
+		{
+			if (c.Toks[i].Kind == TokKind.Word && Lex.VerbStarters.Contains(c.Fold(i)))
+			{
+				v = i;
+				break;
+			}
+		}
+		if (v != 0)
+		{
+			return false;
+		}
+		for (int i = 1; i < c.Toks.Count; i++)
+		{
+			Tok t = c.Toks[i];
+			if (t.Kind == TokKind.Word && !(Clause.IsFiller(t.Fold) || Lex.Pronouns.Contains(t.Fold) || Lex.ClothesColours.ContainsKey(t.Fold) || t.Fold == "red" || t.Fold == "rouge"))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	private sealed class ClauseOutcome
 	{
 		public IntentCall Call;
@@ -326,6 +353,19 @@ public static class IntentParser
 			// "make it taller" with nothing selected: say what is missing instead of "not understood"
 			o.Question = Questions.SelectFirst("the object to change", "l'objet à modifier");
 			res.Trace.Add("a relative change without anything selected");
+			return o;
+		}
+		if (matches.Count == 0 && IsBareRequest(c))
+		{
+			// "add", "make it red": a request with nothing to apply it to
+			o.Question = Questions.Missing("what-to-do", "What exactly? Say what you want, for example \"add a dog\", \"make the wall red brick\" or \"set the sun to 5 pm\".", "Quoi exactement ? Dites ce que vous voulez, par exemple « ajoute un chien », « mets le mur en brique rouge » ou « mets le soleil à 17 h ».");
+			res.Trace.Add("a request without an object: " + c.Text);
+			return o;
+		}
+		if (matches.Count == 0 && c.Toks.Any(t => t.Kind == TokKind.Word && Lex.VerbRemove.Contains(t.Fold) && t.Fold != "get") && c.Has("everything", "all", "tout", "tous", "toutes", "toute"))
+		{
+			o.Question = Questions.Missing("delete-what", "I do not delete everything at once. Select what to delete, for example a building, and say \"delete the selected building\".", "Je ne supprime pas tout d'un coup. Sélectionnez ce qu'il faut supprimer, par exemple un bâtiment, et dites « supprime le bâtiment sélectionné ».");
+			res.Trace.Add("delete everything refused");
 			return o;
 		}
 		if (matches.Count == 0)

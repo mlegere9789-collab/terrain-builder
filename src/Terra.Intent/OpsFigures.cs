@@ -1087,6 +1087,11 @@ public sealed class FigureEditOp : IntentOperation
 		{
 			c.ConsumeWords(w);
 		}
+		// "change the jacket": a garment is named but not what it should become
+		if (c.Has("change", "changer", "change", "switch", "swap", "echange") && !call.Slots.Keys.Any(k => k.EndsWith("Colour", StringComparison.Ordinal) || k == "hat" || k == "age" || k == "height") && call.Slots.Keys.Any(k => k == "top" || k == "bottom" || k == "shoes"))
+		{
+			return Make(0.85, call, OpHelp.Choose("change-to-what", "Change it to what? Give a colour or a kind of clothing, for example a red jacket.", "Le changer en quoi ? Donnez une couleur ou un type de vêtement, par exemple une veste rouge."));
+		}
 		// mark the quantity words that remain from attributes
 		call.Assumptions.AddRange(ps.Assumptions);
 		return Make(score, call);

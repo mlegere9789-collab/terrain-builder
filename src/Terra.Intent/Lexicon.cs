@@ -30,7 +30,7 @@ public static class Lex
 
 	public static readonly HashSet<string> VerbAdd = S("add", "put", "place", "insert", "create", "drop", "adds", "ajoute", "ajouter", "ajoutes", "mets", "mettre", "met", "place", "placer", "pose", "poser", "cree", "creer", "insere", "installe", "rajoute", "ajout", "introduce", "spawn", "include");
 
-	public static readonly HashSet<string> VerbPlant = S("plant", "plants", "plante", "planter", "plantes", "plantez", "seed", "sow", "semer", "seme");
+	public static readonly HashSet<string> VerbPlant = S("plant", "plante", "planter", "plantez", "sow", "semer", "seme");
 
 	public static readonly HashSet<string> VerbMake = S("make", "makes", "set", "turn", "change", "switch", "convert", "transform", "rends", "rendre", "fais", "faire", "mets", "mettre", "met", "change", "changer", "changes", "transforme", "transformer", "passe", "give", "donne", "donner", "paint", "peins", "colorie", "color", "colour", "colore");
 
@@ -98,7 +98,7 @@ public static class Lex
 
 	/// <summary>The words that start a new request inside a sentence.</summary>
 	public static readonly HashSet<string> VerbStarters = S("add", "put", "place", "insert", "create", "make", "set", "turn", "change", "give", "plant", "remove", "delete", "rotate", "move", "align", "scale", "show", "go", "locate", "export", "update", "build", "undo", "mow", "water", "irrigate", "zoom", "load", "list", "render", "lock", "straighten", "line",
-		"ajoute", "mets", "place", "pose", "cree", "rends", "fais", "donne", "plante", "supprime", "enleve", "retire", "tourne", "pivote", "deplace", "aligne", "montre", "va", "localise", "exporte", "construis", "annule", "tonds", "arrose", "charge", "affiche", "liste", "verrouille", "redresse", "change", "transforme", "zoome", "agrandis", "reduis", "vieillis", "baisse", "oriente", "fixe", "regle", "choisis", "choose", "pick", "select", "display", "increase", "reduce", "lower", "raise", "enlarge", "shrink", "stop", "help", "aide", "cancel", "forget", "oublie", "laisse", "mow", "tonds");
+		"ajoute", "mets", "place", "pose", "cree", "rends", "fais", "donne", "plante", "supprime", "enleve", "retire", "tourne", "pivote", "deplace", "aligne", "montre", "va", "localise", "exporte", "construis", "annule", "tonds", "arrose", "charge", "affiche", "liste", "verrouille", "redresse", "change", "transforme", "zoome", "agrandis", "reduis", "vieillis", "baisse", "oriente", "fixe", "regle", "choisis", "choose", "pick", "select", "paint", "peins", "colorie", "display", "increase", "reduce", "lower", "raise", "enlarge", "shrink", "stop", "help", "aide", "cancel", "forget", "oublie", "laisse", "mow", "tonds");
 
 	public static readonly Dictionary<string, FigureSex> SexWords = new Dictionary<string, FigureSex>(StringComparer.Ordinal)
 	{
