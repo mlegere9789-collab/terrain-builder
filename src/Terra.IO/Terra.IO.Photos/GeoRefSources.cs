@@ -174,11 +174,6 @@ public static class GeoRefSources
 		try
 		{
 			files = Directory.GetFiles(path);
-			string? Find(string n)
-			{
-				string j = n;
-				return files.FirstOrDefault((string f) => string.Equals(Path.GetFileName(f), j, StringComparison.OrdinalIgnoreCase));
-			}
 		}
 		catch (IOException)
 		{
@@ -212,6 +207,11 @@ public static class GeoRefSources
 			}
 		}
 		return (crs: null, source: "");
+		string? Find(string n)
+		{
+			string j = n;
+			return files.FirstOrDefault((string f) => string.Equals(Path.GetFileName(f), j, StringComparison.OrdinalIgnoreCase));
+		}
 	}
 
 	public static (string? crs, Affine? placement) ReadAux(string auxPath)

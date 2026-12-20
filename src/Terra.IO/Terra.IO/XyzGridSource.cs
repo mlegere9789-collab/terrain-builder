@@ -233,7 +233,6 @@ public sealed class XyzGridSource : IElevationSource
 	{
 		string path2 = path;
 		XyzOptions opt2 = opt;
-		base._002Ector();
 		char delim;
 		bool hasHeader;
 		int lineNo;

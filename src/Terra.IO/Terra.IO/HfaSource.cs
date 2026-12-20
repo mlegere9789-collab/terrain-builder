@@ -130,7 +130,6 @@ public sealed class HfaSource : IRawRaster, IElevationSource, IDisposable
 	public HfaSource(string path, InputFormatOptions? options = null, string? fallbackCrs = null, string? fallbackVertical = null)
 	{
 		string path2 = path;
-		base._002Ector();
 		if (options == null)
 		{
 			options = new InputFormatOptions();

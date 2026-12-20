@@ -217,40 +217,6 @@ public sealed class LasHeader
 				array[num8] = (long)BinaryPrimitives.ReadUInt64LittleEndian(reference.Slice(num4, reference.Length - num4));
 			}
 		}
-		LasHeader obj = new LasHeader
-		{
-			VersionMajor = num,
-			VersionMinor = num2,
-			SystemId = S(h, 26, 32),
-			GeneratingSoftware = S(h, 58, 32)
-		};
-		reference = ref h;
-		obj.FileSourceId = BinaryPrimitives.ReadUInt16LittleEndian(reference.Slice(4, reference.Length - 4));
-		reference = ref h;
-		obj.GlobalEncoding = BinaryPrimitives.ReadUInt16LittleEndian(reference.Slice(6, reference.Length - 6));
-		obj.HeaderSize = num3;
-		reference = ref h;
-		obj.OffsetToPointData = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(96, reference.Length - 96));
-		reference = ref h;
-		obj.NumberOfVlrs = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(100, reference.Length - 100));
-		obj.PointFormat = num6;
-		obj.CompressionFlagInFormat = (b & 0x80) != 0;
-		reference = ref h;
-		obj.RecordLength = BinaryPrimitives.ReadUInt16LittleEndian(reference.Slice(105, reference.Length - 105));
-		obj.PointCount = pointCount;
-		obj.PointsByReturn = array;
-		obj.ScaleX = D(h, 131);
-		obj.ScaleY = D(h, 139);
-		obj.ScaleZ = D(h, 147);
-		obj.OffsetX = D(h, 155);
-		obj.OffsetY = D(h, 163);
-		obj.OffsetZ = D(h, 171);
-		obj.MaxX = D(h, 179);
-		obj.MinX = D(h, 187);
-		obj.MaxY = D(h, 195);
-		obj.MinY = D(h, 203);
-		obj.MaxZ = D(h, 211);
-		obj.MinZ = D(h, 219);
 		long startOfWaveform;
 		if (num2 < 3)
 		{
@@ -261,7 +227,6 @@ public sealed class LasHeader
 			reference = ref h;
 			startOfWaveform = (long)BinaryPrimitives.ReadUInt64LittleEndian(reference.Slice(227, reference.Length - 227));
 		}
-		obj.StartOfWaveform = startOfWaveform;
 		long startOfFirstEvlr;
 		if (num2 < 4)
 		{
@@ -272,7 +237,6 @@ public sealed class LasHeader
 			reference = ref h;
 			startOfFirstEvlr = (long)BinaryPrimitives.ReadUInt64LittleEndian(reference.Slice(235, reference.Length - 235));
 		}
-		obj.StartOfFirstEvlr = startOfFirstEvlr;
 		int numberOfEvlrs;
 		if (num2 < 4)
 		{
@@ -283,8 +247,38 @@ public sealed class LasHeader
 			reference = ref h;
 			numberOfEvlrs = (int)BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(243, reference.Length - 243));
 		}
-		obj.NumberOfEvlrs = (uint)numberOfEvlrs;
-		return obj;
+		return new LasHeader
+		{
+			VersionMajor = num,
+			VersionMinor = num2,
+			SystemId = S(h, 26, 32),
+			GeneratingSoftware = S(h, 58, 32),
+			FileSourceId = BinaryPrimitives.ReadUInt16LittleEndian(h.Slice(4)),
+			GlobalEncoding = BinaryPrimitives.ReadUInt16LittleEndian(h.Slice(6)),
+			HeaderSize = num3,
+			OffsetToPointData = BinaryPrimitives.ReadUInt32LittleEndian(h.Slice(96)),
+			NumberOfVlrs = BinaryPrimitives.ReadUInt32LittleEndian(h.Slice(100)),
+			PointFormat = num6,
+			CompressionFlagInFormat = (b & 0x80) != 0,
+			RecordLength = BinaryPrimitives.ReadUInt16LittleEndian(h.Slice(105)),
+			PointCount = pointCount,
+			PointsByReturn = array,
+			ScaleX = D(h, 131),
+			ScaleY = D(h, 139),
+			ScaleZ = D(h, 147),
+			OffsetX = D(h, 155),
+			OffsetY = D(h, 163),
+			OffsetZ = D(h, 171),
+			MaxX = D(h, 179),
+			MinX = D(h, 187),
+			MaxY = D(h, 195),
+			MinY = D(h, 203),
+			MaxZ = D(h, 211),
+			MinZ = D(h, 219),
+			StartOfWaveform = startOfWaveform,
+			StartOfFirstEvlr = startOfFirstEvlr,
+			NumberOfEvlrs = (uint)numberOfEvlrs,
+		};
 		static double D(ReadOnlySpan<byte> h, int o)
 		{
 			return Compat.ReadDoubleLittleEndian(h.Slice(o, h.Length - o));

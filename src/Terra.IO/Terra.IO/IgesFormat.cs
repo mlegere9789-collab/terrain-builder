@@ -636,7 +636,7 @@ public static class IgesFormat
 				}
 			}
 			string text3 = ((num9 < 80) ? text.Substring(num10, num9).PadRight(80) : null);
-			ReadOnlySpan<char> readOnlySpan = text3?.AsSpan() ?? text.AsSpan(num10, num9);
+			ReadOnlySpan<char> readOnlySpan = ((text3 != null) ? text3.AsSpan() : text.AsSpan(num10, num9));
 			char c = readOnlySpan[72];
 			if (text2.IndexOf(c) < 0)
 			{

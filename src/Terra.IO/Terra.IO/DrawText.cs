@@ -16,7 +16,7 @@ public sealed record DrawText : DrawItem
 
 	public bool Centered { get; init; }
 
-	public DrawText(string Layer, double X, double Y, double Height, double RotationDeg, string Text, bool Centered = false)
+	public DrawText(string Layer, double X, double Y, double Height, double RotationDeg, string Text, bool Centered = false) : base(Layer)
 	{
 		this.X = X;
 		this.Y = Y;
@@ -24,7 +24,6 @@ public sealed record DrawText : DrawItem
 		this.RotationDeg = RotationDeg;
 		this.Text = Text;
 		this.Centered = Centered;
-		base._002Ector(Layer);
 	}
 
 	[CompilerGenerated]

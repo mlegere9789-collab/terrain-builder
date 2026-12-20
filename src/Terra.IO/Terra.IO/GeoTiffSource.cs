@@ -431,8 +431,8 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		int num23 = (int)((num22 <= 0 || num22 > num15) ? num15 : num22);
 		int num24 = (int)Scalar(322, 0L);
 		int num25 = (int)Scalar(323, 0L);
-		long[] array6 = Array(flag2 ? 324 : 273);
-		long[] array7 = Array(flag2 ? 325 : 279);
+		long[] array6 = LongArray(flag2 ? 324 : 273);
+		long[] array7 = LongArray(flag2 ? 325 : 279);
 		int num26 = (flag2 ? ((num14 + num24 - 1) / Math.Max(num24, 1) * ((num15 + num25 - 1) / Math.Max(num25, 1))) : ((num15 + num23 - 1) / Math.Max(num23, 1)));
 		if (num21 == 2)
 		{
@@ -466,7 +466,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		}
 		double[] array8 = Doubles(33550);
 		double[] array9 = Doubles(33922);
-		long[] array10 = Array(34735);
+		long[] array10 = LongArray(34735);
 		int value = 0;
 		int num31 = 0;
 		int num32 = 0;
@@ -733,14 +733,14 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		double offset = num47;
 		string crsCode = text2;
 		string crsBasis = text3;
-		long[] array15 = Array(50674);
+		long[] array15 = LongArray(50674);
 		int lercExtra = (int)((array15 != null && array15.Length > 1) ? array15[1] : 0);
 		int planar = num21;
 		IReadOnlyList<string> bandNames = list;
 		double[] affine = array12;
 		flag6 = (uint)(num17 - 6) <= 1u;
 		return (new RasterHeader(width, height, bits, sampleFormat, compression, predictor, samplesPerPixel, flag3, rowsPerStrip, tileWidth, tileHeight, scaleX, scaleY, tieI, tieJ, tieX, tieY, rasterType, projectedCs, verticalCs, geoAscii, noData, flag5, fileLength, maxByteExtent, scale, offset, crsCode, crsBasis, lercExtra, planar, bandNames, affine, flag6 ? JpegTiffInfo.From(tags.ToDictionary<KeyValuePair<int, (int, long, byte[])>, int, (int, long, byte[])>((KeyValuePair<int, (int type, long count, byte[] data)> k) => k.Key, (KeyValuePair<int, (int type, long count, byte[] data)> k) => (type: k.Value.type, count: k.Value.count, data: k.Value.data)), le, Scalar(262, 1L)) : null, array14), le, array6, array7);
-		long[] Array(int tag)
+		long[] LongArray(int tag)
 		{
 			if (!tags.TryGetValue(tag, out (int, long, byte[]) value9))
 			{

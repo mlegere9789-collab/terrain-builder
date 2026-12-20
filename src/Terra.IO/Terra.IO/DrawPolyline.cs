@@ -13,13 +13,12 @@ public sealed record DrawPolyline : DrawItem
 
 	public IReadOnlyList<double>? Z { get; init; }
 
-	public DrawPolyline(string Layer, IReadOnlyList<(double x, double y)> Points, bool Closed = false, double Elevation = 0.0, IReadOnlyList<double>? Z = null)
+	public DrawPolyline(string Layer, IReadOnlyList<(double x, double y)> Points, bool Closed = false, double Elevation = 0.0, IReadOnlyList<double>? Z = null) : base(Layer)
 	{
 		this.Points = Points;
 		this.Closed = Closed;
 		this.Elevation = Elevation;
 		this.Z = Z;
-		base._002Ector(Layer);
 	}
 
 	[CompilerGenerated]

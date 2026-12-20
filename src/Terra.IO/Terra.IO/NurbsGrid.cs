@@ -302,24 +302,19 @@ public static class NurbsGrid
 			}
 			if (num2 != i)
 			{
-				ref double reference;
 				double num4;
 				double num3;
 				for (int k = 0; k < num; k++)
 				{
-					reference = ref array[i, k];
-					ref double reference2 = ref array[num2, k];
 					num3 = array[num2, k];
 					num4 = array[i, k];
-					reference = num3;
-					reference2 = num4;
+					array[i, k] = num3;
+					array[num2, k] = num4;
 				}
-				reference = ref array2[i];
-				ref double reference3 = ref array2[num2];
 				num4 = array2[num2];
 				num3 = array2[i];
-				reference = num4;
-				reference3 = num3;
+				array2[i] = num4;
+				array2[num2] = num3;
 			}
 			for (int l = i + 1; l < num; l++)
 			{

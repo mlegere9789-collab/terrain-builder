@@ -12,13 +12,12 @@ public sealed record DrawLine : DrawItem
 
 	public double Y1 { get; init; }
 
-	public DrawLine(string Layer, double X0, double Y0, double X1, double Y1)
+	public DrawLine(string Layer, double X0, double Y0, double X1, double Y1) : base(Layer)
 	{
 		this.X0 = X0;
 		this.Y0 = Y0;
 		this.X1 = X1;
 		this.Y1 = Y1;
-		base._002Ector(Layer);
 	}
 
 	[CompilerGenerated]

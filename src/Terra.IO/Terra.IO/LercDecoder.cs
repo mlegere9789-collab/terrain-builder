@@ -1241,7 +1241,7 @@ public static class LercDecoder
 			{
 				for (int num18 = 1; num18 < num3; num18++)
 				{
-					array4[num18 * num2 + num17] = Add(array4[num18 * num2 + num17], array4[(num18 - 1) * num2 + num17]);
+					array4[num18 * num2 + num17] = Add32(array4[num18 * num2 + num17], array4[(num18 - 1) * num2 + num17]);
 				}
 			}
 		}
@@ -1251,7 +1251,7 @@ public static class LercDecoder
 			{
 				for (int num20 = 1; num20 < num2; num20++)
 				{
-					array4[num19 * num2 + num20] = Add(array4[num19 * num2 + num20], array4[num19 * num2 + num20 - 1]);
+					array4[num19 * num2 + num20] = Add32(array4[num19 * num2 + num20], array4[num19 * num2 + num20 - 1]);
 				}
 			}
 		}
@@ -1265,7 +1265,7 @@ public static class LercDecoder
 		{
 			return ((a + c) & 0xFFFFFFFFFFFFFuL) | ((((a >> 52) + (c >> 52)) & 0xFFF) << 52);
 		}
-		static uint Add(uint a, uint c)
+		static uint Add32(uint a, uint c)
 		{
 			return ((a + c) & 0x7FFFFFu) | ((((a >> 23) + (c >> 23)) & 0x1FF) << 23);
 		}
