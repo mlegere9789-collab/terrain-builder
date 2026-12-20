@@ -221,8 +221,9 @@ public sealed class TerrainProviders : TerraCommand
 		(long bytes, int unknown) = sel.Size;
 		string size = (bytes / 1048576.0).ToString("0.#", CultureInfo.InvariantCulture) + " MB" + (unknown > 0 ? " + ?" : "");
 		GetOption confirm = new GetOption();
+		confirm.AcceptNothing(true);
 		confirm.SetCommandPrompt(Loc.F("cmd.prov.confirm", sel.Tiles.Count.ToString(CultureInfo.InvariantCulture), size, p.Name, p.Credit + " / " + p.Licence));
-		confirm.AcceptNothing(false);
+		confirm.AcceptNothing(true);
 		int yes = confirm.AddOption(new LocalizeStringPair("Yes", Loc.T("opt.yes")));
 		int no = confirm.AddOption(new LocalizeStringPair("No", Loc.T("opt.no")));
 		if (confirm.Get() != GetResult.Option || confirm.OptionIndex() != yes)

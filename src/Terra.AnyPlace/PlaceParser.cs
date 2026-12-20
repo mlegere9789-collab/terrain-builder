@@ -136,12 +136,12 @@ public static class PlaceParser
 
 	private static readonly Regex[] LinkPatterns =
 	{
-		new Regex(@"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)", Ro),
-		new Regex(@"@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", Ro),
-		new Regex(@"#map=\d+/(-?\d+(?:\.\d+)?)/(-?\d+(?:\.\d+)?)", Ro),
-		new Regex(@"[?&]mlat=(-?\d+(?:\.\d+)?)&mlon=(-?\d+(?:\.\d+)?)", Ro),
-		new Regex(@"^geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", Ro),
-		new Regex(@"[?&](?:q|ll|query|center|sll)=(-?\d+(?:\.\d+)?)(?:,|%2C)(-?\d+(?:\.\d+)?)", Ro)
+		new Regex(@"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)", Ro | RegexOptions.CultureInvariant),
+		new Regex(@"@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", Ro | RegexOptions.CultureInvariant),
+		new Regex(@"#map=\d+/(-?\d+(?:\.\d+)?)/(-?\d+(?:\.\d+)?)", Ro | RegexOptions.CultureInvariant),
+		new Regex(@"[?&]mlat=(-?\d+(?:\.\d+)?)&mlon=(-?\d+(?:\.\d+)?)", Ro | RegexOptions.CultureInvariant),
+		new Regex(@"^geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", Ro | RegexOptions.CultureInvariant),
+		new Regex(@"[?&](?:q|ll|query|center|sll)=(-?\d+(?:\.\d+)?)(?:,|%2C)(-?\d+(?:\.\d+)?)", Ro | RegexOptions.CultureInvariant)
 	};
 
 	private static PlaceFix TryLink(string s)
@@ -163,7 +163,7 @@ public static class PlaceParser
 
 	// ------------------------------------------------------------------ EPSG:code x y
 
-	private static readonly Regex EpsgPattern = new Regex(@"^(?<crs>(?:EPSG|ESRI|IGNF|OGC)\s*:\s*[A-Za-z0-9]+|CRS84)\s+(?<a>[+-]?\d[\d\s]*(?:[.,]\d+)?)\s*[;, ]\s*(?<b>[+-]?\d[\d\s]*(?:[.,]\d+)?)$", Ro);
+	private static readonly Regex EpsgPattern = new Regex(@"^(?<crs>(?:EPSG|ESRI|IGNF|OGC)\s*:\s*[A-Za-z0-9]+|CRS84)\s+(?<a>[+-]?\d[\d\s]*(?:[.,]\d+)?)\s*[;, ]\s*(?<b>[+-]?\d[\d\s]*(?:[.,]\d+)?)$", Ro | RegexOptions.CultureInvariant);
 
 	private static PlaceFix TryEpsg(string s)
 	{
@@ -200,7 +200,7 @@ public static class PlaceParser
 
 	// ------------------------------------------------------------------ plus codes
 
-	private static readonly Regex PlusPattern = new Regex(@"^(?<code>[23456789CFGHJMPQRVWX0]{2,8}\+[23456789CFGHJMPQRVWX]{0,7})(?:[\s,]+(?<rest>.+))?$", Ro);
+	private static readonly Regex PlusPattern = new Regex(@"^(?<code>[23456789CFGHJMPQRVWX0]{2,8}\+[23456789CFGHJMPQRVWX]{0,7})(?:[\s,]+(?<rest>.+))?$", Ro | RegexOptions.CultureInvariant);
 
 	private static PlaceFix TryPlusCode(string s)
 	{
@@ -257,7 +257,7 @@ public static class PlaceParser
 	// ------------------------------------------------------------------ UTM
 
 	private static readonly Regex UtmPattern = new Regex(
-		@"^(?<kw>(?:UTM|zone)\s*[: ]*)?(?:zone\s*)?(?<zone>\d{1,2})\s*(?:(?<band>[C-HJ-NP-X])|(?<hemi>north|south|nord|sud))?\s*[,;]?\s*(?:(?<hemi2>north|south|nord|sud)\s*[,;]?\s*)?(?:E\s*|easting\s*[=:]?\s*)?(?<e>\d[\d\s]*(?:[.,]\d+)?)\s*(?:m|mE|E)?\s*[,;/ ]\s*(?:N\s*|northing\s*[=:]?\s*)?(?<n>\d[\d\s]*(?:[.,]\d+)?)\s*(?:m|mN|N)?$", Ro);
+		@"^(?<kw>(?:UTM|zone)\s*[: ]*)?(?:zone\s*)?(?<zone>\d{1,2})\s*(?:(?<band>[C-HJ-NP-X])|(?<hemi>north|south|nord|sud))?\s*[,;]?\s*(?:(?<hemi2>north|south|nord|sud)\s*[,;]?\s*)?(?:E\s*|easting\s*[=:]?\s*)?(?<e>\d[\d\s]*(?:[.,]\d+)?)\s*(?:m|mE|E)?\s*[,;/ ]\s*(?:N\s*|northing\s*[=:]?\s*)?(?<n>\d[\d\s]*(?:[.,]\d+)?)\s*(?:m|mN|N)?$", Ro | RegexOptions.CultureInvariant);
 
 	private static PlaceFix TryUtm(string s)
 	{
@@ -339,9 +339,9 @@ public static class PlaceParser
 		public string Label = "";
 	}
 
-	private static readonly Regex Iso6709 = new Regex(@"^(?<lat>[+-]\d{2,6}(?:\.\d+)?)(?<lon>[+-]\d{3,7}(?:\.\d+)?)(?:[+-]\d+(?:\.\d+)?)?/?$", Ro);
+	private static readonly Regex Iso6709 = new Regex(@"^(?<lat>[+-]\d{2,6}(?:\.\d+)?)(?<lon>[+-]\d{3,7}(?:\.\d+)?)(?:[+-]\d+(?:\.\d+)?)?/?$", Ro | RegexOptions.CultureInvariant);
 
-	private static readonly Regex LabelWords = new Regex(@"\b(?:latitude|longitude|lat|lon|lng|long)\b\s*[=:]?", Ro);
+	private static readonly Regex LabelWords = new Regex(@"\b(?:latitude|longitude|lat|lon|lng|long)\b\s*[=:]?", Ro | RegexOptions.CultureInvariant);
 
 	private static double CompactToDeg(string digits, int degDigits)
 	{
@@ -392,10 +392,10 @@ public static class PlaceParser
 			labelLat = !labelLonFirst;
 			t = LabelWords.Replace(t, " ");
 		}
-		t = Regex.Replace(t, @"\b(north|nord)\b", "N", Ro);
-		t = Regex.Replace(t, @"\b(south|sud)\b", "S", Ro);
-		t = Regex.Replace(t, @"\b(east|est)\b", "E", Ro);
-		t = Regex.Replace(t, @"\b(west|ouest)\b", "W", Ro);
+		t = Regex.Replace(t, @"\b(north|nord)\b", "N", Ro | RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, @"\b(south|sud)\b", "S", Ro | RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, @"\b(east|est)\b", "E", Ro | RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, @"\b(west|ouest)\b", "W", Ro | RegexOptions.CultureInvariant);
 		t = t.Trim();
 		// only characters that can belong to a coordinate pair; anything else means this is not a pair
 		if (Regex.IsMatch(t, @"[^0-9NSEWO\s.,;:/'""°+\-dDmMsS=]", RegexOptions.CultureInvariant))
@@ -498,7 +498,7 @@ public static class PlaceParser
 	}
 
 	private static readonly Regex ComponentPattern = new Regex(
-		@"^\s*(?<pre>[NSEWO])?\s*(?<sign>[+-])?\s*(?<d>\d+(?:[.,]\d+)?)\s*(?:°|d(?![a-df-mp-rt-vx-z]))?\s*(?:(?<m>\d+(?:[.,]\d+)?)\s*(?:'|m(?![a-df-mp-rt-vx-z]))?\s*(?:(?<s>\d+(?:[.,]\d+)?)\s*(?:""|s(?![a-df-mp-rt-vx-z]))?)?)?\s*(?<post>[NSEWO])?\s*$", Ro);
+		@"^\s*(?<pre>[NSEWO])?\s*(?<sign>[+-])?\s*(?<d>\d+(?:[.,]\d+)?)\s*(?:°|d(?![a-df-mp-rt-vx-z]))?\s*(?:(?<m>\d+(?:[.,]\d+)?)\s*(?:'|m(?![a-df-mp-rt-vx-z]))?\s*(?:(?<s>\d+(?:[.,]\d+)?)\s*(?:""|s(?![a-df-mp-rt-vx-z]))?)?)?\s*(?<post>[NSEWO])?\s*$", Ro | RegexOptions.CultureInvariant);
 
 	private static Component ParseComponent(string text)
 	{

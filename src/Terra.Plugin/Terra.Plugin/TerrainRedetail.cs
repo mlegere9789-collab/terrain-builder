@@ -94,6 +94,7 @@ public sealed class TerrainRedetail : TerraCommand
 				else if (index == num2)
 				{
 					GetString gs = new GetString();
+					gs.AcceptNothing(true);
 					((GetBaseClass)gs).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRedetail.2"));
 					if ((int)gs.GetLiteralString() != 13)
 					{
@@ -141,6 +142,7 @@ public sealed class TerrainRedetail : TerraCommand
 		if (aoi != null)
 		{
 			GetNumber val5 = new GetNumber();
+			val5.AcceptNothing(true);
 			((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRedetail.3"));
 			((GetBaseClass)val5).SetDefaultNumber(Math.Max(0.001, job2.Surface.MaxError / 4.0));
 			val5.SetLowerLimit(0.0, true);

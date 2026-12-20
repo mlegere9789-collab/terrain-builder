@@ -32,12 +32,13 @@ public sealed class TerrainOrigin : TerraCommand
 		//IL_01a7: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.1"));
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("SouthWestCorner"));
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AreaCentre"));
 		int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PickedPoint"));
 		int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("CustomXYZ"));
-		((GetBaseClass)val).AddOption(CmdOpt.Pair("RawLambert93"));
+		((GetBaseClass)val).AddOption(CmdOpt.Pair("RawMapCoordinates"));
 		int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Default"));
 		if ((int)val.Get() == 3)
 		{
@@ -67,6 +68,7 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num3)
 			{
 				GetPoint val2 = new GetPoint();
+				val2.AcceptNothing(true);
 				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.2"));
 				if ((int)val2.Get() != 8)
 				{
@@ -84,8 +86,9 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num4)
 			{
 				GetNumber val4 = new GetNumber();
+				val4.AcceptNothing(true);
 				double[] array = new double[3];
-				string[] array2 = new string[3] { "X (Lambert-93)", "Y (Lambert-93)", "Z (altitude)" };
+				string[] array2 = new string[3] { Terra.Core.Localization.T("cmd.TerrainOrigin.x"), Terra.Core.Localization.T("cmd.TerrainOrigin.y"), Terra.Core.Localization.T("cmd.TerrainOrigin.z") };
 				for (int i = 0; i < 3; i++)
 				{
 					((GetBaseClass)val4).SetCommandPrompt(array2[i]);

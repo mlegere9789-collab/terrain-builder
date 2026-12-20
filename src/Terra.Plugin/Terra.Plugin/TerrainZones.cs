@@ -22,6 +22,7 @@ public sealed class TerrainZones : TerraCommand
 		//IL_00d9: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainZones.1", job.Tin.Zones.Count));
 		((GetBaseClass)val).AddOption(CmdOpt.Pair("Add"));
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Clear"));
@@ -34,6 +35,7 @@ public sealed class TerrainZones : TerraCommand
 			else
 			{
 				GetNumber val2 = new GetNumber();
+				val2.AcceptNothing(true);
 				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainZones.2"));
 				((GetBaseClass)val2).SetDefaultNumber(0.005);
 				val2.SetLowerLimit(0.0, true);

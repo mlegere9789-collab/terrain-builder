@@ -97,15 +97,15 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 		{
 			((GetBaseClass)val).ClearCommandOptions();
 			int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Sources"), CmdOpt.Value($"{job.Sources.Count}"));
-			int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Area"), CmdOpt.Value((job.Aoi == null) ? "none" : $"{job.Aoi.XMin:F0},{job.Aoi.YMin:F0}"));
+			int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Area"), CmdOpt.Value((job.Aoi == null) ? "none" : System.FormattableString.Invariant($"{job.Aoi.XMin:F0},{job.Aoi.YMin:F0}")));
 			int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Mode"), CmdOpt.Value(job.Surface.Mode.ToString()));
-			int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("MaxError"), CmdOpt.Value(job.Surface.MaxError.ToString("0.###")));
+			int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("MaxError"), CmdOpt.Value(job.Surface.MaxError.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
 			int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Diagonal"), CmdOpt.Value(job.Surface.Diagonal.ToString()));
 			int num6 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Nodata"), CmdOpt.Value(job.Surface.Nodata.ToString()));
 			int num7 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Solid"), CmdOpt.Value(job.Solid.Enabled ? "Yes" : "No"));
 			int num8 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("BaseElevation"), CmdOpt.Value(job.Solid.BaseElevation?.ToString() ?? "auto"));
-			int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Exaggeration"), CmdOpt.Value(job.Origin.Exaggeration.ToString("0.###")));
-			int num10 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Contours"), CmdOpt.Value(job.Style.ContourInterval.ToString("0.###")));
+			int num9 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Exaggeration"), CmdOpt.Value(job.Origin.Exaggeration.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
+			int num10 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Contours"), CmdOpt.Value(job.Style.ContourInterval.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
 			int num11 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Output"), CmdOpt.Value(job.Solid.Output.ToString()));
 			int num12 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AcknowledgeWarnings"), CmdOpt.Value(job.AcknowledgeAllWarnings ? "Yes" : "No"));
 			int num13 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("JobFile"), CmdOpt.Value(text ?? "none"));
@@ -155,6 +155,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num4)
 			{
 				GetNumber val3 = new GetNumber();
+				val3.AcceptNothing(true);
 				((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.2"));
 				val3.SetLowerLimit(0.0, false);
 				if ((int)val3.Get() == 4)
@@ -181,6 +182,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num8)
 			{
 				GetNumber val4 = new GetNumber();
+				val4.AcceptNothing(true);
 				((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.3"));
 				if ((int)val4.Get() == 4)
 				{
@@ -190,6 +192,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num9)
 			{
 				GetNumber val5 = new GetNumber();
+				val5.AcceptNothing(true);
 				((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.4"));
 				val5.SetLowerLimit(0.1, false);
 				val5.SetUpperLimit(20.0, false);
@@ -204,6 +207,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			else if (index == num10)
 			{
 				GetNumber val6 = new GetNumber();
+				val6.AcceptNothing(true);
 				((GetBaseClass)val6).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.5"));
 				val6.SetLowerLimit(0.0, false);
 				if ((int)val6.Get() == 4)
@@ -284,6 +288,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 					if (Ui.GetRect(out Aoi aoi2) && aoi2 != null)
 					{
 						GetString val8 = new GetString();
+						val8.AcceptNothing(true);
 						((GetBaseClass)val8).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.7"));
 						((GetBaseClass)val8).SetDefaultString("Area " + (job.DataOps.Areas.Count + 2));
 						if ((int)val8.GetLiteralString() == 13)
@@ -300,6 +305,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 				case 2:
 				{
 					GetString gr2 = new GetString();
+					gr2.AcceptNothing(true);
 					((GetBaseClass)gr2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.8"));
 					if ((int)gr2.GetLiteralString() == 13)
 					{
@@ -332,6 +338,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 					continue;
 				}
 				GetString val10 = new GetString();
+				val10.AcceptNothing(true);
 				((GetBaseClass)val10).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.10"));
 				if ((int)val10.GetLiteralString() != 13)
 				{

@@ -41,6 +41,7 @@ public sealed class TerrainRecent : TerraCommand
 		{
 			RecentEntry recentEntry = readOnlyList[list.IndexOf(((GetBaseClass)go).Option().Index)];
 			GetOption val = new GetOption();
+			val.AcceptNothing(true);
 			((GetBaseClass)val).SetCommandPrompt(recentEntry.Path);
 			((GetBaseClass)val).AddOption(CmdOpt.Pair("Use"));
 			int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair(recentEntry.Pinned ? "Unpin" : "Pin"));

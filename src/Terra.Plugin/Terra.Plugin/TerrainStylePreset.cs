@@ -34,6 +34,7 @@ public sealed class TerrainStylePreset : TerraCommand
 		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 		GetOption val = new GetOption();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainStylePreset.1"));
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Bundled"));
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Import"));
@@ -48,6 +49,7 @@ public sealed class TerrainStylePreset : TerraCommand
 				{
 					List<string> values = StylePresetLibrary.Bundled.Select((StylePreset p) => p.Name).ToList();
 					GetString val2 = new GetString();
+					val2.AcceptNothing(true);
 					((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainSettings.3", string.Join(", ", values)));
 					if ((int)val2.GetLiteralString() != 13)
 					{
@@ -82,6 +84,7 @@ public sealed class TerrainStylePreset : TerraCommand
 				else
 				{
 					GetString val3 = new GetString();
+					val3.AcceptNothing(true);
 					((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.2"));
 					((GetBaseClass)val3).SetDefaultString("My style");
 					if ((int)val3.GetLiteralString() != 13)

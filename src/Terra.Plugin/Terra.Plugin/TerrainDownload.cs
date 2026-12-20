@@ -131,7 +131,7 @@ public sealed class TerrainDownload : TerraCommand
 					if (size.HasValue)
 					{
 						long valueOrDefault = size.GetValueOrDefault();
-						value = $"{(double)valueOrDefault / 1000000.0:F1} MB";
+						value = System.FormattableString.Invariant($"{(double)valueOrDefault / 1000000.0:F1} MB");
 					}
 					else
 					{
@@ -164,7 +164,7 @@ public sealed class TerrainDownload : TerraCommand
 						string text = "";
 						task2 = Task.Run(() => dl.DownloadAsync(tiles, dlDir, delegate(DownloadProgress p)
 						{
-							dlText = $"{p.Name} {p.Phase} {(double)p.Bytes / 1000000.0:F1} MB";
+							dlText = System.FormattableString.Invariant($"{p.Name} {p.Phase} {(double)p.Bytes / 1000000.0:F1} MB");
 						}, cts.Token));
 						while (!task2.IsCompleted)
 						{

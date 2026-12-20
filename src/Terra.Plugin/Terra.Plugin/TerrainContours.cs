@@ -31,6 +31,7 @@ public sealed class TerrainContours : TerraCommand
 			return (Result)3;
 		}
 		GetNumber val = new GetNumber();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainContours.1"));
 		((GetBaseClass)val).SetDefaultNumber((job.Style.ContourInterval > 0.0) ? job.Style.ContourInterval : 1.0);
 		val.SetLowerLimit(0.01, false);

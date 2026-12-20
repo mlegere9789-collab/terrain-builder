@@ -21,6 +21,7 @@ public sealed class TerrainBreakLines : TerraCommand
 		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainBreakLines.1", job.Tin.BreakLines.Count));
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Add"));
 		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Clear"));

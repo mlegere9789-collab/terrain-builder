@@ -525,7 +525,7 @@ internal static class IndexSelectors
 		{
 			throw new TerraException(AnyPlaceMessages.E1045(p.Id, "the file name pattern is missing in the provider record"));
 		}
-		return new Regex(rx, Ro);
+		return new Regex(rx, Ro | RegexOptions.CultureInvariant);
 	}
 
 	private static double Dbl(Provider p, string key, double fallback)

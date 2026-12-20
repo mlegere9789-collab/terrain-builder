@@ -55,6 +55,7 @@ public sealed class TerrainCompare : TerraCommand
 			return (Result)1;
 		}
 		GetOption val2 = new GetOption();
+		val2.AcceptNothing(true);
 		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainCompare.2"));
 		int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ghost"));
 		int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("HeatMap"));

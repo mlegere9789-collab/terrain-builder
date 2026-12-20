@@ -173,26 +173,40 @@ public class GlobalDocsGuardTests
 
 	// ------------------------------------------------------------------------------------------------ Rhino verification
 
-	private static readonly Regex StepLine = new Regex(@"^(\d+[a-z]?\.\s|\*\*[A-Za-z0-9]+-\d+|\|\s*[A-Z]+-?\d+|[-*]\s)", Opt);
+	private static readonly Regex StepHeading = new Regex(@"^### [A-Z]{2}-\d+\. ", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
-	internal static List<string> CommandsWithoutAStep(IEnumerable<string> commands, IEnumerable<string> docLines)
+	/// <summary>The text of every numbered step of the document (a "### XX-n. Title" heading and what follows it up to the next heading).</summary>
+	internal static List<string> StepBlocks(string doc)
 	{
-		List<string> steps = docLines.Where(l => StepLine.IsMatch(l) || l.StartsWith("|", StringComparison.Ordinal)).ToList();
-		return commands.Where(c => !steps.Any(l => Regex.IsMatch(l, @"\b" + Regex.Escape(c) + @"\b", Opt))).ToList();
+		List<string> blocks = new List<string>();
+		MatchCollection ms = StepHeading.Matches(doc);
+		for (int i = 0; i < ms.Count; i++)
+		{
+			int end = i + 1 < ms.Count ? ms[i + 1].Index : doc.Length;
+			string block = doc.Substring(ms[i].Index, end - ms[i].Index);
+			int section = block.IndexOf("\n## ", StringComparison.Ordinal);
+			blocks.Add(section >= 0 ? block.Substring(0, section) : block);
+		}
+		return blocks;
+	}
+
+	internal static List<string> CommandsWithoutAStep(IEnumerable<string> commands, string doc)
+	{
+		List<string> steps = StepBlocks(doc);
+		return commands.Where(c => !steps.Any(b => Regex.IsMatch(b, @"\b" + Regex.Escape(c) + @"\b", Opt))).ToList();
 	}
 
 	[Fact]
 	public void RhinoVerification_EveryCommandHasANumberedStepOfAPlainLanguageDocument()
 	{
-		IEnumerable<string> lines = Repo.Read("docs/RHINO_VERIFICATION.md").Split('\n').Concat(Repo.Read("docs/recovered_1.0.0/RHINO_VERIFICATION.md").Split('\n'));
-		List<string> missing = CommandsWithoutAStep(UserCommands().Select(c => c.EnglishName), lines);
+		List<string> missing = CommandsWithoutAStep(UserCommands().Select(c => c.EnglishName), Repo.Read("docs/RHINO_VERIFICATION.md"));
 		Assert.True(missing.Count == 0, "commands with no step in docs/RHINO_VERIFICATION.md: " + string.Join(", ", missing));
 	}
 
 	[Fact]
 	public void RhinoVerification_DetectorFindsACommandWithoutAStep()
 	{
-		string[] doc = { "# Title", "1. **A step.** Run `TerrainAlpha` and look.", "Some prose about TerrainBeta that is not a step." };
+		string doc = "# Title\n\nProse about TerrainBeta that is not a step.\n\n### CO-1. First\n\n**Do and expect:** Run `TerrainAlpha` and look.\n\n**Send back:** a line.\n\n## Next section\n\nMore prose about TerrainGamma.\n";
 		Assert.Equal(new[] { "TerrainBeta", "TerrainGamma" }, CommandsWithoutAStep(new[] { "TerrainAlpha", "TerrainBeta", "TerrainGamma" }, doc).ToArray());
 	}
 

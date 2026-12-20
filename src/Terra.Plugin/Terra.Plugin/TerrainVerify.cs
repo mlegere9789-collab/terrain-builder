@@ -126,7 +126,7 @@ public sealed class TerrainVerify : TerraCommand
 				{
 					string text4 = text3;
 					int num3 = num2 + 1;
-					if (int.TryParse(text4.Substring(num3, text4.Length - num3), out var result))
+					if (int.TryParse(text4.Substring(num3, text4.Length - num3), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result))
 					{
 						num4 = result - 1;
 						goto IL_0335;
@@ -146,7 +146,7 @@ public sealed class TerrainVerify : TerraCommand
 				}
 				bool exaggerationStamped = modelTransform.Exaggeration == 1.0 || (val2.Attributes.GetUserString("Terra.Exaggeration") == modelTransform.Exaggeration.ToString("R", CultureInfo.InvariantCulture) && (val2.Attributes.Name ?? "").Contains("EXAG") && doc.Layers[val2.Attributes.LayerIndex].FullPath.Contains("EXAG"));
 				int result3;
-				int? num7 = ((int.TryParse(val2.Attributes.GetUserString("Terra.TopTriangles"), out result3) && result3 > 0) ? new int?(result3) : null);
+				int? num7 = ((int.TryParse(val2.Attributes.GetUserString("Terra.TopTriangles"), NumberStyles.Integer, CultureInfo.InvariantCulture, out result3) && result3 > 0) ? new int?(result3) : null);
 				long num8 = 0L;
 				try
 				{

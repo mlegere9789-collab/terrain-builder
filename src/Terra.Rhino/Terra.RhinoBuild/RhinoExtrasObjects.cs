@@ -204,7 +204,7 @@ public static class RhinoExtrasObjects
 			string value4 = key;
 			foreach (StackLayer layer in value3.Layers)
 			{
-				string layer2 = $"Terrain::Stack::Sheet {layer.Index + 1:00} ({layer.Thickness:0.###} thick)";
+				string layer2 = System.FormattableString.Invariant($"Terrain::Stack::Sheet {layer.Index + 1:00} ({layer.Thickness:0.###} thick)");
 				foreach (Outline2D outline in layer.Outlines)
 				{
 					List<Point3d> list = ((IEnumerable<(double, double)>)outline.Points).Select((Func<(double, double), Point3d>)(((double x, double y) p) => new Point3d(p.x, p.y, layer.Z0))).ToList();
@@ -252,7 +252,7 @@ public static class RhinoExtrasObjects
 			Brep val4 = ((Rhino.Geometry.Surface)val3).ToBrep();
 			if (val4 != null)
 			{
-				Keep(AddBrep(doc, val4, Attr(doc, "Terrain::Control surface (APPROXIMATING)", Color.Orange, jobId, "control-surface", $"{value6} {"APPROXIMATING"} max deviation {controlSurface.MaxDeviation:0.###}")));
+				Keep(AddBrep(doc, val4, Attr(doc, "Terrain::Control surface (APPROXIMATING)", Color.Orange, jobId, "control-surface", System.FormattableString.Invariant($"{value6} {"APPROXIMATING"} max deviation {controlSurface.MaxDeviation:0.###}"))));
 			}
 		}
 		foreach (KeyValuePair<string, QuadMesh> quad in extras.Quads)
@@ -331,7 +331,7 @@ public static class RhinoExtrasObjects
 				}
 				if (val6.Faces.Count > 0)
 				{
-					Keep(AddMesh(doc, val6, Attr(doc, "Terrain::Cut and fill", Color.Red, jobId, "cut-fill", $"{value9} cut {cutFillResult.Cut:0.###} m3 fill {cutFillResult.Fill:0.###} m3 vs {cutFillResult.Design}")));
+					Keep(AddMesh(doc, val6, Attr(doc, "Terrain::Cut and fill", Color.Red, jobId, "cut-fill", System.FormattableString.Invariant($"{value9} cut {cutFillResult.Cut:0.###} m3 fill {cutFillResult.Fill:0.###} m3 vs {cutFillResult.Design}"))));
 				}
 			}
 		}

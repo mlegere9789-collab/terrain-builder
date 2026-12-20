@@ -241,6 +241,7 @@ public sealed class TerrainSection : TerraCommand
 				if ((int)val7 == 8)
 				{
 					GetPoint val8 = new GetPoint();
+					val8.AcceptNothing(true);
 					((GetBaseClass)val8).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSection.2"));
 					val8.SetBasePoint(((GetBaseClass)val6).Point(), true);
 					val8.DrawLineFromPoint(((GetBaseClass)val6).Point(), true);

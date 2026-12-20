@@ -55,6 +55,7 @@ public sealed class TerrainExport : TerraCommand
 			return (Result)3;
 		}
 		GetString val = new GetString();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainExport.1", string.Join(", ", ExportFormats.AllPure.Concat(new string[8] { "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "3dm", "dxf-rhino" }))));
 		((GetBaseClass)val).SetDefaultString("obj");
 		if ((int)val.Get() != 13)
@@ -387,7 +388,7 @@ public sealed class TerrainExport : TerraCommand
 							num4 = Math.Max(num4, job2.Tin.Zones.Max((DetailZone z) => z.MaxError));
 						}
 						int result2;
-						int topTriangles = ((int.TryParse(o.Attributes.GetUserString("Terra.TopTriangles"), out result2) && result2 > 0) ? result2 : 0);
+						int topTriangles = ((int.TryParse(o.Attributes.GetUserString("Terra.TopTriangles"), NumberStyles.Integer, CultureInfo.InvariantCulture, out result2) && result2 > 0) ? result2 : 0);
 						return new RhinoExportObject(o.Attributes.GetUserString("Terra.Part") ?? o.Attributes.Name ?? "", o.Geometry, topTriangles, (job2.Surface.Mode == SurfaceMode.AdaptiveTin || job2.Surface.Mode == SurfaceMode.PointCloudTin) ? num4 : 0.0);
 					}).ToList();
 					List<RhinoExportObject> origCopies = source2.Select((RhinoExportObject o) => o with

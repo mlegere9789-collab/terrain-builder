@@ -28,6 +28,7 @@ internal static class PlaceAllowLists
 		["src/Terra.Sun/Terra.Sun/SunMessages.cs"] = new[] { "Zurich" },
 		["src/Terra.Sun/Terra.Sun/SunReport.cs"] = new[] { "Zurich" },
 		["src/Terra.Sun/Terra.Sun/ZoneInfo.cs"] = new[] { "Zurich" },
+		["src/Terra.Cli/CliHelp.cs"] = new[] { "France", "IGN", "Valparaiso" },
 		// Synthetic test data generators, benchmarks and self-tests: the coordinate system of the generated tiles is arbitrary
 		["src/Terra.Cli/Cli.cs"] = new[] { "EPSG:2154", "IGN" },
 		["src/Terra.Cli/CrsCli.cs"] = new[] { "IGN", "RGF93" },

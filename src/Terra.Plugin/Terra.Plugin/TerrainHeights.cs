@@ -47,6 +47,7 @@ public sealed class TerrainHeights : TerraCommand
 			if (((GetBaseClass)val).Option().Index == num)
 			{
 				GetNumber val3 = new GetNumber();
+				val3.AcceptNothing(true);
 				((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainHeights.2"));
 				((GetBaseClass)val3).SetDefaultNumber(job.Height.Offset);
 				if ((int)val3.Get() == 4)

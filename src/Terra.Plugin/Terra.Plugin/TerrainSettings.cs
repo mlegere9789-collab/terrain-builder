@@ -54,6 +54,7 @@ public sealed class TerrainSettings : TerraCommand
 			if (index == num)
 			{
 				GetString val2 = new GetString();
+				val2.AcceptNothing(true);
 				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.2"));
 				if ((int)val2.GetLiteralString() == 13)
 				{
@@ -69,6 +70,7 @@ public sealed class TerrainSettings : TerraCommand
 					return (Result)2;
 				}
 				GetString val3 = new GetString();
+				val3.AcceptNothing(true);
 				((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainSettings.3", string.Join(", ", list)));
 				if ((int)val3.GetLiteralString() == 13)
 				{
@@ -86,6 +88,7 @@ public sealed class TerrainSettings : TerraCommand
 			else if (index == num5)
 			{
 				GetOption val4 = new GetOption();
+				val4.AcceptNothing(true);
 				((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.4"));
 				((GetBaseClass)val4).AddOptionList(CmdOpt.Pair("Level"), CmdOpt.List((IEnumerable<string>)Compat.EnumGetNames<LogLevel>()), Math.Max(0, Array.IndexOf(Compat.EnumGetNames<LogLevel>(), TerraPlugin.CurrentLogLevel.ToString())));
 				if ((int)val4.Get() == 3)
@@ -128,6 +131,7 @@ public sealed class TerrainSettings : TerraCommand
 			else if (index == num9)
 			{
 				GetNumber val5 = new GetNumber();
+				val5.AcceptNothing(true);
 				((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.5"));
 				((GetBaseClass)val5).SetDefaultNumber(Accessibility.FontScale * 100.0);
 				val5.SetLowerLimit(75.0, false);

@@ -77,7 +77,7 @@ internal static class StacSelector
 		int maxCollections = Int(p, "maxCollections", 300);
 		int maxItems = Int(p, "maxItems", 400);
 		Regex assetFilter = Filter(p);
-		Regex collFilter = string.IsNullOrEmpty(p.Param("collectionFilter")) ? null : new Regex(p.Param("collectionFilter"), Ro);
+		Regex collFilter = string.IsNullOrEmpty(p.Param("collectionFilter")) ? null : new Regex(p.Param("collectionFilter"), Ro | RegexOptions.CultureInvariant);
 		Regex keyRx = KeyRegex(p);
 		Dictionary<string, Candidate> best = new Dictionary<string, Candidate>(StringComparer.Ordinal);
 		bool truncated = false;
@@ -254,7 +254,7 @@ internal static class StacSelector
 		string rx = p.Param("tileKey");
 		if (rx.Length > 0)
 		{
-			Match m = Regex.Match(id, rx, Ro);
+			Match m = Regex.Match(id, rx, Ro | RegexOptions.CultureInvariant);
 			if (m.Success)
 			{
 				return m.Groups.Count > 1 ? m.Groups[1].Value : m.Value;
@@ -396,13 +396,13 @@ internal static class StacSelector
 	private static Regex Filter(Provider p)
 	{
 		string rx = p.Param("assetFilter");
-		return rx.Length == 0 ? null : new Regex(rx, Ro);
+		return rx.Length == 0 ? null : new Regex(rx, Ro | RegexOptions.CultureInvariant);
 	}
 
 	private static Regex KeyRegex(Provider p)
 	{
 		string rx = p.Param("tileKey");
-		return rx.Length == 0 ? null : new Regex(rx, Ro);
+		return rx.Length == 0 ? null : new Regex(rx, Ro | RegexOptions.CultureInvariant);
 	}
 
 	private static int Int(Provider p, string key, int fallback)

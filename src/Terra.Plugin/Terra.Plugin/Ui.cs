@@ -310,6 +310,7 @@ internal static class Ui
 		aoi = null;
 		string text = CrsLabel(RhinoDoc.ActiveDoc);
 		GetNumber val = new GetNumber();
+		val.AcceptNothing(true);
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.1", text));
 		if ((int)val.Get() != 4)
 		{

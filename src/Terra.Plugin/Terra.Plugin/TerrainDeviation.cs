@@ -51,6 +51,7 @@ public sealed class TerrainDeviation : TerraCommand
 		if ((int)val.Get() == 12)
 		{
 			GetNumber val2 = new GetNumber();
+			val2.AcceptNothing(true);
 			((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDeviation.1"));
 			((GetBaseClass)val2).SetDefaultNumber(Math.Max(job.Surface.MaxError, 0.01));
 			if ((int)val2.Get() == 4)

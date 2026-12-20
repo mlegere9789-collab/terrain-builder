@@ -65,7 +65,7 @@ public sealed class TerrainRecolor : TerraCommand
 			((GetBaseClass)val2).ClearCommandOptions();
 			int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ramp"), CmdOpt.Value(styleOptions.Ramp));
 			int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Mode"), CmdOpt.Value(colorMode.ToString()));
-			int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Bands"), CmdOpt.Value(styleOptions.BandInterval.ToString("0.###")));
+			int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Bands"), CmdOpt.Value(styleOptions.BandInterval.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
 			int num4 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("ColorVision"), CmdOpt.Value(styleOptions.ColorVision));
 			GetResult val3 = val2.Get();
 			if ((int)val3 == 2)
@@ -90,6 +90,7 @@ public sealed class TerrainRecolor : TerraCommand
 			else if (index == num3)
 			{
 				GetNumber val4 = new GetNumber();
+				val4.AcceptNothing(true);
 				((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRecolor.3"));
 				val4.SetLowerLimit(0.0, false);
 				if ((int)val4.Get() == 4)

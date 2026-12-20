@@ -168,6 +168,168 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 **Send back:** a screenshot of the `TerrainBuild` prompt in French, and yes/no for the macro with English names.
 
+### CO-20. `TerrainAnnotate`: Legend, scale bar, north arrow and title block
+
+**Do and expect:** Build a terrain, then run `TerrainAnnotate`. The prompt says "Annotations (Enter to add)" with the options Legend, ScaleBar, NorthArrow and TitleBlock (each a toggle, all on by default; the labels follow Rhino's language). Switch one off, press Enter: the line says how many annotation objects were added on the layer "Terrain::Annotations", and they appear beside the terrain. In an empty file it says "No terrain job found in this document."
+
+**Send back:** a screenshot of the annotations and the command-line line.
+
+### CO-21. `TerrainAudit`: Audit the sources without building
+
+**Do and expect:** Run `TerrainAudit` with sources chosen (after `Terrain`, or with `TerrainBuild` options Sources). One line per audit item is printed: an id such as "A-01", a status (PASS, INFO, WARN or BLOCK), a name and the evidence. A source that cannot be used shows BLOCK with a message code and a way to fix it.
+
+**Send back:** the printed lines, or a screenshot of the command history.
+
+### CO-22. `TerrainAuditSheet`: The audit sheet as HTML and PDF
+
+**Do and expect:** After an audit or a build run `TerrainAuditSheet`. The line "Audit sheet written:" names one or two files (an HTML sheet and a PDF). Open the HTML sheet: it lists every audit item with its status and the credit of the data.
+
+**Send back:** the line, and yes/no for each of the two files opening.
+
+### CO-23. `TerrainBenchmark`: Measure this machine for the time estimates
+
+**Do and expect:** Run `TerrainBenchmark`. "Measuring this machine (a few seconds; Escape stops)..." appears, then a line "Benchmark (n s): exact grid ... nodes/s; verification ... nodes/s; adaptive insertion ... vertices/s". Run it again and press Esc during the measure: "Benchmark cancelled; the previous speed is kept."
+
+**Send back:** both lines.
+
+### CO-24. `TerrainBreakLines`: Keep chosen curves as edges of the TIN
+
+**Do and expect:** Draw a polyline over the terrain and run `TerrainBreakLines`. The prompt says how many break lines are stored, with the options Add, Clear and FromFile. Choose Add and pick the polyline: "1 break line(s) stored." Run it again and choose Clear: the count goes back to 0. A break line applies when the surface mode is the adaptive TIN (the command switches it and says so).
+
+**Send back:** the lines printed.
+
+### CO-25. `TerrainColourVision`: Preview the colours for colour-blind viewers (the model is not changed)
+
+**Do and expect:** Select the terrain mesh and run `TerrainColourVision`. Choose a type of vision with the option Vision. The mesh is shown in the simulated colours and the prompt says the model is unchanged; press Enter and the original colours return. A mesh without vertex colours says so.
+
+**Send back:** a screenshot of the preview and of the terrain after Enter.
+
+### CO-26. `TerrainCompare`: Ghost and heat map of exact against adaptive
+
+**Do and expect:** Build the terrain with the adaptive TIN surface mode (error 0.5 m), select its mesh and run `TerrainCompare`. Choose Ghost, HeatMap or Both: an orange ghost of the exact surface and/or a heat map from blue (0) to red (the error) is shown; Enter removes it.
+
+**Send back:** a screenshot of each of the three modes.
+
+### CO-27. `TerrainCutFill`: Cut and fill against a design plane or surface
+
+**Do and expect:** Select the terrain, run `TerrainCutFill` and choose Plane: pick a point at the design level. The command line prints the cut and fill volumes (m3) with the areas, the net volume and whether it is an import or an export of earth, and the area that has no design. Repeat with TiltedPlane (three points) and DesignMesh (select a surface).
+
+**Send back:** the printed line for each of the three kinds.
+
+### CO-28. `TerrainDeviation`: Per-node difference heat map
+
+**Do and expect:** Select the adaptive terrain mesh and run `TerrainDeviation`; type the colour scale (for example 0.5 m). A heat map from blue (0) to red (the scale) covers the mesh; Enter removes it.
+
+**Send back:** a screenshot and the scale you typed.
+
+### CO-29. `TerrainDownload`: The tile download assistant (internet needed, only where its provider has tiles)
+
+**Do and expect:** Choose an area with `Terrain` or `TerrainLocate` first (without one the command says "Choose an area first"). Run `TerrainDownload`, choose a product with the option Product and answer the questions. The assistant lists the tiles of its provider for the area, downloads them with a progress line per file, verifies each checksum, resumes after an interruption and prints the credit of the data. Outside the area its provider covers it finds nothing and says so; no tile is invented.
+
+**Send back:** the lines printed, the folder the files went to, and the credit line.
+
+### CO-30. `TerrainEstimate`: Faces, memory and time before building
+
+**Do and expect:** Run `TerrainEstimate` after `Terrain` has chosen sources and an area: the line "Estimate:" gives faces, memory and time. In an empty file it says "Choose sources and an area first".
+
+**Send back:** the line.
+
+### CO-31. `TerrainFootprint`: Ground heights and slope under a closed curve
+
+**Do and expect:** Draw a closed curve over the terrain, select it and run `TerrainFootprint`. The command line prints the lowest, highest and mean ground height and the slope under the curve. With no closed curve selected it says so.
+
+**Send back:** the printed lines.
+
+### CO-32. `TerrainHeights`: How heights are handled
+
+**Do and expect:** Run `TerrainHeights`. The option Mode is a list of height modes and Offset a constant added to every height. Change them: "Heights: <mode>, offset n m." is printed with a note about the height reference. The next build uses them.
+
+**Send back:** the line printed, and the mode and offset you chose.
+
+### CO-33. `TerrainKnownAnswer`: Analytic surfaces with exact answers
+
+**Do and expect:** Run `TerrainKnownAnswer`: a line per analytic surface (plane, sphere, saddle ...) with its result, then "KNOWN ANSWERS: ALL PASS". If the last line says "SEE THE LINES ABOVE", one of the checks failed.
+
+**Send back:** all the lines if one failed, otherwise the last line.
+
+### CO-34. `TerrainLock`: Group and lock a built terrain
+
+**Do and expect:** Select the terrain objects of a build and run `TerrainLock`: "n terrain object(s) grouped and locked. Use TerrainUnlock to edit them." The objects cannot be moved until they are unlocked.
+
+**Send back:** the line, and yes/no for the objects being locked.
+
+### CO-35. `TerrainOrigin`: The origin of the model
+
+**Do and expect:** Run `TerrainOrigin`. The options choose the origin: the default (south-west corner of the area rounded to 100 m), SouthWestCorner, AreaCentre, PickedPoint (click a point of the terrain), CustomXYZ (type three numbers) or RawMapCoordinates (map coordinates kept as they are, with a warning that they are large). "Origin choice stored." is printed; the next build puts the model there.
+
+**Send back:** the lines printed for two of the choices and the coordinates of the built terrain.
+
+### CO-36. `TerrainPrinterCheck`: Is a terrain solid ready to print or mill
+
+**Do and expect:** Select the terrain solid and run `TerrainPrinterCheck`; choose a machine profile with the option Profile. The command line says whether the solid is closed, its smallest wall and detail against the machine and what to change.
+
+**Send back:** the printed text.
+
+### CO-37. `TerrainRampCheck`: Accessibility of the colour ramp
+
+**Do and expect:** Run `TerrainRampCheck`. It prints how the colour ramp reads under colour-vision deficiencies and in grayscale and opens a picture of the ramp (`terrain-ramp-check.svg` in the temporary folder) in the browser; the command ends as failed when the ramp does not pass.
+
+**Send back:** the text, and yes/no for the picture opening.
+
+### CO-38. `TerrainRampEditor`: Custom colour gradient
+
+**Do and expect:** Run `TerrainRampEditor`: a window with the stops of the ramp, a name, an OK and a Cancel button. Change a stop, press OK: "Custom colour ramp stored." The next `TerrainRecolor` or build uses it. In a macro (`-_TerrainRampEditor`) it says the editor needs a window.
+
+**Send back:** a screenshot of the window and the line.
+
+### CO-39. `TerrainRebuildCompare`: The stored job rebuilt and compared with the first build
+
+**Do and expect:** Run `TerrainRebuildCompare` on a terrain built in this file. The stored job is rebuilt and the geometry hash is compared with the first build. The report must say the two are identical.
+
+**Send back:** the report, especially if it says they differ.
+
+### CO-40. `TerrainRecent`: Recent sources and favourites
+
+**Do and expect:** Run `TerrainRecent`. After some builds it lists the recent sources and favourites; choose one: "Loaded into the defaults. Run Terrain or TerrainBuild." On a fresh installation it says "No recent sources yet."
+
+**Send back:** the list and the line.
+
+### CO-41. `TerrainRecolor`: Change the colours without rebuilding
+
+**Do and expect:** Select the terrain mesh and run `TerrainRecolor`. The options Ramp, Mode, Bands and ColorVision are listed with their values; change one and press Enter: "Recoloured without rebuilding geometry." The colours change, the mesh does not.
+
+**Send back:** before and after screenshots and the face count from `Properties`.
+
+### CO-42. `TerrainRedetail`: A finer region inside a coarser terrain
+
+**Do and expect:** Draw a closed curve over part of the terrain, run `TerrainRedetail`, pick the curve, give it a name and a finer maximum error such as 0.1 m. "Region ... stored in the job" is printed and only the parts the region changes are replaced (the model is rebuilt as an adaptive TIN first if it was not). The options List, Remove and Clear manage the regions; a second region with the same name is refused.
+
+**Send back:** a screenshot of the mesh density and the lines printed.
+
+### CO-43. `TerrainReleaseNotes`: What changed in this version
+
+**Do and expect:** Run `TerrainReleaseNotes`: the command line shows the title with the version and the list of changes, in English or in French according to Rhino's language.
+
+**Send back:** yes/no, and the language you saw.
+
+### CO-44. `TerrainUnlock`: Release a locked terrain
+
+**Do and expect:** Run `TerrainUnlock` on the terrain locked in the step for `TerrainLock`: "n terrain object(s) unlocked and ungrouped." The objects can be moved again.
+
+**Send back:** the line.
+
+### CO-45. `TerrainUpdate`: Rebuild from the stored job
+
+**Do and expect:** Change a setting with `TerrainSet` (for example `Surface.MaxError=0.5`), run `TerrainUpdate`: the prompt says "Rebuild from the stored job (Enter to rebuild)" with the option EditedObjects (keep objects you edited by hand). Press Enter: the terrain is rebuilt with the new setting in one undo step.
+
+**Send back:** the command history and yes/no for the mesh changing.
+
+### CO-46. `TerrainZones`: Detail zones with their own error bound
+
+**Do and expect:** Draw a closed curve over part of the terrain and run `TerrainZones`. The prompt says how many zones are stored; choose Add, pick the curve and type a finer error such as 0.1 m: "n detail zone(s) stored." After the next build the mesh is denser inside the curve.
+
+**Send back:** a screenshot and the line.
+
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 
 About 40 minutes.
@@ -617,6 +779,12 @@ Use an empty file in metres unless a step says otherwise. For steps with a model
 
 **Send back:** the command-line text of the run.
 
+
+### SU-19. `TerrainSunSeries`: a series of pictures
+
+**Do and expect:** In a file with a box (see the steps above) and a place set, run `TerrainSunSeries`, choose three times of one day and a folder. The line "Making 3 pictures in <folder>" appears, then "3 of 3 pictures saved in <folder>", and the folder holds three images. On a day when the sun does not do what the series asks (for example a night series at the pole in summer) the line says "No pictures: the sun does not do what this series asks on that day." Press Esc during a longer series: "Stopped: n of m pictures saved in <folder>".
+
+**Send back:** the command-line lines and the list of files in the folder.
 
 ## The city: `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport` (CY)
 
