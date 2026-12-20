@@ -1063,3 +1063,120 @@ e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.provenance.json|FD33716
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.report.pdf|83C0DF073EED3A81|module-additions
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.terrahash.json|A3267DA1D8910C81|module-additions
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.terrahash.json|A3267DA1D8910C81|module-additions
+e2e|contours|exit code|CB73DB013ABA95E4|module-additions
+e2e|contours|stdout|9B2F5A2E2D51C5D3|module-additions
+e2e|contours|stderr|486E897A9789DB4E|module-additions
+e2e|contours|only in rebuilt: out/contours.cpg|-|module-additions
+e2e|contours|only in rebuilt: out/contours.dbf|-|module-additions
+e2e|contours|only in rebuilt: out/contours.dxf|-|module-additions
+e2e|contours|only in rebuilt: out/contours.dxf.provenance.json|-|module-additions
+e2e|contours|only in rebuilt: out/contours.dxf.report.html|-|module-additions
+e2e|contours|only in rebuilt: out/contours.geojson|-|module-additions
+e2e|contours|only in rebuilt: out/contours.geojson.provenance.json|-|module-additions
+e2e|contours|only in rebuilt: out/contours.geojson.report.html|-|module-additions
+e2e|contours|only in rebuilt: out/contours.prj|-|module-additions
+e2e|contours|only in rebuilt: out/contours.shp|-|module-additions
+e2e|contours|only in rebuilt: out/contours.shp.provenance.json|-|module-additions
+e2e|contours|only in rebuilt: out/contours.shp.report.html|-|module-additions
+e2e|contours|only in rebuilt: out/contours.shx|-|module-additions
+e2e|build-nurbs|exit code|CB73DB013ABA95E4|module-additions
+e2e|build-nurbs|stdout|6A3AFFE9D61F8BDF|module-additions
+e2e|build-nurbs|stderr|2E6C7A15C3CBB033|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.contract.html|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.contract.pdf|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.obj|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.obj.provenance.json|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.obj.report.html|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.obj.report.pdf|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.obj.terrahash.json|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.report.html|-|module-additions
+e2e|build-nurbs|only in rebuilt: out/Terrain.terrahash.json|-|module-additions
+e2e|build-solid-cleanwalls-off|exit code|CB73DB013ABA95E4|module-additions
+e2e|build-solid-cleanwalls-off|stdout|A23A610ADC7FEFDE|module-additions
+e2e|build-solid-cleanwalls-off|stderr|0155E8F5B8A7E8AD|module-additions
+e2e|build-solid-cleanwalls-off|documented value missing in ORIGINAL: 82,398 faces|4BF5122F344554C5|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.contract.html|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.contract.pdf|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.obj|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.obj.provenance.json|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.obj.report.html|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.obj.report.pdf|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.obj.terrahash.json|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.report.html|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.step|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.step.provenance.json|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.step.report.html|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.step.report.pdf|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.step.terrahash.json|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.stl|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.stl.provenance.json|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.stl.report.html|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.stl.report.pdf|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.stl.terrahash.json|-|module-additions
+e2e|build-solid-cleanwalls-off|only in rebuilt: out/Terrain.terrahash.json|-|module-additions
+e2e|build-solid-default|job JSON|347258CD3C3D8556|module-additions
+e2e|build-solid-default|exit code|CB73DB013ABA95E4|module-additions
+e2e|build-solid-default|stdout|12A677982BDBB098|module-additions
+e2e|build-solid-default|stderr|9A7B1F72785D0631|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.contract.html|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.contract.pdf|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.obj|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.obj.provenance.json|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.obj.report.html|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.obj.report.pdf|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.obj.terrahash.json|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.report.html|-|module-additions
+e2e|build-solid-default|only in rebuilt: out/Terrain.terrahash.json|-|module-additions
+e2e|build-adaptive-0.05-walls-off|job JSON|473BDB36D747B62D|module-additions
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.contract.html|6AE94542F7EEFAB7|module-additions
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.contract.pdf|96135F9EF545BECF|module-additions
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.provenance.json|C2C40097B215E529|attribution
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.report.pdf|96135F9EF545BECF|module-additions
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.terrahash.json|194EAA35D7C28E90|module-additions
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.terrahash.json|194EAA35D7C28E90|module-additions
+e2e|build-adaptive-0.05|job JSON|1B5DE7006CF4C652|module-additions
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.contract.html|2AD79C8E95761F9A|module-additions
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.contract.pdf|342CEF4B352778A1|module-additions
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.provenance.json|F4F7DF9945FD3FCE|attribution
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.report.pdf|342CEF4B352778A1|module-additions
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.terrahash.json|AD6DF7843DFC9665|module-additions
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.terrahash.json|AD6DF7843DFC9665|module-additions
+e2e|sensitivity|job JSON|B09D288D5CACBDAA|module-additions
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.ExportService::ExportMany(Terra.Pipeline.PipelineResult,System.String,System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.Core.ExportUnits)|8E865E52D3678106|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.MosaicExport::Write(Terra.Core.Job,System.String,Terra.Pipeline.MosaicSelection,Terra.Audit.AuditOptions,Terra.Core.Progress)|97554E870C98B5FD|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.MultiArea::Run(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions)|41AFA4CD67697D44|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::RedetailPart(Terra.Pipeline.PipelineResult,Terra.Pipeline.ModelPart,Terra.Core.Aoi,System.Double,System.Boolean,Terra.Core.Progress)|C3D0903166B15645|sensitivity
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::Run(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions,System.String)|656C775D58FEEAE5|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::RunCore(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions,System.String,System.Nullable`1[[System.ValueTuple`3[[Terra.Core.IElevationSource, Terra.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Terra.Audit.AuditReport, Terra.Audit, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[System.Collections.Generic.List`1[[System.IDisposable, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.String)|58CB9DA1AC083A21|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PipelineRunner::RunLod(Terra.Core.Job,Terra.Core.Progress,Terra.Audit.AuditOptions)|0CA99CC062C35FD0|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.PointCloudStage::BuildModel(Terra.IO.PointCloudSet,Terra.Core.Aoi,Terra.Core.Job,Terra.Core.Progress,Terra.Core.BuildLog)|10A30258E625A550|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Reproducibility::RebuildAndCompare(Terra.Core.Job,System.Collections.Generic.IReadOnlyDictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.String,System.Collections.Generic.IReadOnlyDictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.Core.Progress)|544403084082D3E8|sun
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.SectionStage::WriteAll(Terra.Pipeline.PipelineResult,System.String,System.String,System.Double,System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.IO.DxfVersion)|11DAE50C8FB5B017|sensitivity
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.TerraApi::Build(Terra.Core.Job,System.String,System.String)|3274CC580DB0CC7A|sun
+e2e|golden-seam-build|job JSON|2942844047A59259|module-additions
+e2e|golden-seam-build|DIFFERENT out/Terrain.contract.html|E374DAE5E7B2840A|module-additions
+e2e|golden-seam-build|DIFFERENT out/Terrain.contract.pdf|7EA70AF1A63A3B9D|module-additions
+e2e|golden-seam-build|DIFFERENT out/Terrain.obj.report.pdf|7EA70AF1A63A3B9D|module-additions
+e2e|golden-seam-build|DIFFERENT out/Terrain.obj.terrahash.json|3048973F401C3510|module-additions
+e2e|golden-seam-build|DIFFERENT out/Terrain.terrahash.json|3048973F401C3510|module-additions
+e2e|golden-nodata-build|job JSON|8D08E0ABA7A75F41|module-additions
+e2e|golden-nodata-build|DIFFERENT out/Terrain.contract.html|F60E989B5CE9F8A2|module-additions
+e2e|golden-nodata-build|DIFFERENT out/Terrain.contract.pdf|9B2FBA40188753DC|module-additions
+e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.report.pdf|9B2FBA40188753DC|module-additions
+e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.terrahash.json|6319EC9228B93E85|module-additions
+e2e|golden-nodata-build|DIFFERENT out/Terrain.terrahash.json|6319EC9228B93E85|module-additions
+e2e|golden-adaptive-seam|job JSON|774EAA324D61FBB7|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.contract.html|C97AF1AA5DC8CA77|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.contract.pdf|496F5407F7C447BE|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.report.pdf|496F5407F7C447BE|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.terrahash.json|9D59D4ABDFE2B038|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.report.pdf|496F5407F7C447BE|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.terrahash.json|9D59D4ABDFE2B038|module-additions
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.terrahash.json|9D59D4ABDFE2B038|module-additions
+e2e|build-solid-default|DIFFERENT out/Terrain.contract.html|33AB702BB4006448|module-additions
+e2e|build-solid-default|DIFFERENT out/Terrain.contract.pdf|23663890FA0DD1D0|module-additions
+e2e|build-solid-default|DIFFERENT out/Terrain.obj.provenance.json|4B54BF63F8F1DE02|attribution
+e2e|build-solid-default|DIFFERENT out/Terrain.obj.report.pdf|23663890FA0DD1D0|module-additions
+e2e|build-solid-default|DIFFERENT out/Terrain.obj.terrahash.json|A1526B9D6C0DA24A|module-additions
+e2e|build-solid-default|DIFFERENT out/Terrain.terrahash.json|A1526B9D6C0DA24A|module-additions
+e2e|audit-tutorial|stdout|A1771E19F184B9E5|module-additions
