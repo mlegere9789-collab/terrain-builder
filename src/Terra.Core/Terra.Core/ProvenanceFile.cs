@@ -35,6 +35,12 @@ public sealed class ProvenanceFile
 
 	public string DownloadedUtc { get; set; } = "";
 
+	/// <summary>The provider record's own "checked" note when the file was fetched: when and how the endpoint, licence and credit were last compared with the provider. Empty = written from documentation, not verified.</summary>
+	public string RecordChecked { get; set; } = "";
+
+	/// <summary>True when the provider record this credit came from was compared with the provider.</summary>
+	public bool CreditVerified => !string.IsNullOrWhiteSpace(RecordChecked);
+
 	private static readonly JsonSerializerOptions Opts = new JsonSerializerOptions { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
 	public static string PathFor(string dataFile)
@@ -72,18 +78,35 @@ public sealed class ProvenanceFile
 		}
 	}
 
-	/// <summary>The credit line for a set of data files: the distinct credits recorded beside them, joined with "; "; "" when none was recorded.</summary>
-	public static string CreditFor(IEnumerable<string> dataFiles)
+	/// <summary>
+	/// The distinct credits recorded beside a set of data files, each flagged "(credit not verified)" when the provider record it came from was not
+	/// fetched from the provider. Empty when nothing was recorded. Always computed from the files, never from an earlier result.
+	/// </summary>
+	public static List<string> CreditsFor(IEnumerable<string> dataFiles)
 	{
 		List<string> credits = new List<string>();
 		foreach (string f in dataFiles)
 		{
 			ProvenanceFile pf = TryRead(f);
-			if (pf != null && !string.IsNullOrWhiteSpace(pf.Credit) && !credits.Contains(pf.Credit.Trim()))
+			if (pf != null && !string.IsNullOrWhiteSpace(pf.Credit))
 			{
-				credits.Add(pf.Credit.Trim());
+				string c = pf.Credit.Trim();
+				if (!pf.CreditVerified)
+				{
+					c += " " + Terra.Core.Credit.NotVerifiedText;
+				}
+				if (!credits.Contains(c))
+				{
+					credits.Add(c);
+				}
 			}
 		}
-		return string.Join("; ", credits);
+		return credits;
+	}
+
+	/// <summary>The credit line for a set of data files: the distinct credits recorded beside them, joined with "; "; "" when none was recorded.</summary>
+	public static string CreditFor(IEnumerable<string> dataFiles)
+	{
+		return string.Join("; ", CreditsFor(dataFiles));
 	}
 }

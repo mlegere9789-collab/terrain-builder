@@ -46,7 +46,7 @@ public sealed class LayerTree
 			L(LayerRole.ContoursIndex, "Terrain::Contours::Index", "#5C3A1A", 0.35, "Index contours (every fifth)."),
 			L(LayerRole.ContourLabels, "Terrain::Contours::Labels", "#000000", 0.18, "Contour elevations."),
 			L(LayerRole.SpotHeights, "Terrain::Spot heights", "#B22222", 0.18, "Peaks, pits and user points with elevation text."),
-			L(LayerRole.Grid, "Terrain::Grid", "#808080", 0.13, "Map grid lines and labels."),
+			L(LayerRole.Grid, "Terrain::Grid", "#808080", 0.13, "Coordinate grid lines and labels."),
 			L(LayerRole.Footprints, "Terrain::Footprints", "#2E8B57", 0.35, "Building footprints with ground references."),
 			L(LayerRole.Sections, "Terrain::Sections", "#8B0000", 0.5, "Sections and profiles."),
 			L(LayerRole.Annotations, "Terrain::Annotations", "#696969", 0.18, "Legend, scale bar, north arrow, title block."),
@@ -123,7 +123,7 @@ public sealed class LayerTree
 		}
 		foreach (LayerSpec layer in Layers)
 		{
-			if (!Enum.TryParse<LayerRole>(layer.Role, ignoreCase: false, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(layer.Role, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var _))
+			if (!Enum.TryParse<LayerRole>(layer.Role, ignoreCase: false, out var result) || !Compat.EnumIsDefined(result) || int.TryParse(layer.Role, out var _))
 			{
 				list.Add("'" + layer.Role + "' is not a layer role");
 			}

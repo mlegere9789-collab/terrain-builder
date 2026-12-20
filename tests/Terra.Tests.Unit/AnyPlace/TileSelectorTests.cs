@@ -515,7 +515,9 @@ public class TileSelectorTests
 		withKey.ApiKeys[ot.Id] = "abc123";
 		TileSelection ok = await TileSelector.SelectAsync(ot, Around(-1.2921, 36.8219, 5000), withKey);
 		Assert.False(ok.NeedsKey);
-		Assert.Contains("API_Key=abc123", ok.Tiles.Single().Url);
+		// the key itself is never in the stored address: the downloader puts it in for the request only
+		Assert.Contains("API_Key=" + TileDownloader.KeyPlaceholder, ok.Tiles.Single().Url);
+		Assert.DoesNotContain("abc123", ok.Tiles.Single().Url);
 		Assert.Contains("demtype=COP30", ok.Tiles.Single().Url);
 		TileSelection am = await TileSelector.SelectAsync(osm, new GeoBox(179.999, -0.001, -179.999, 0.001), new SelectionContext());
 		Assert.Equal(2, am.Tiles.Count);

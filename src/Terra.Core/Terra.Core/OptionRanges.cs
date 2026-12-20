@@ -48,7 +48,7 @@ public static class OptionRanges
 		["Env.PrivacyDecimals"] = R(0.0, 4.0, "decimals"),
 		["Env.CacheMaxMb"] = R(10.0, 5000.0, "MB"),
 		["Env.TimeoutSeconds"] = R(5.0, 120.0, "seconds"),
-		["Intent.LlmConsentVersion"] = R(0.0, 1000.0),
+		["Intent.LlmConsentVersion"] = R(0.0, 2147483647.0),
 		["Intent.LlmTimeoutSeconds"] = R(3.0, 120.0, "seconds"),
 		["Sun.Latitude"] = R(-90.0, 90.0, "degrees"),
 		["Sun.Longitude"] = R(-180.0, 180.0, "degrees"),

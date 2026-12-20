@@ -144,7 +144,7 @@ public static class DerivedCommands
 		{
 			throw new TerraException(new Msg("E100", Severity.Block, "'" + a[0] + "' needs a job file (.terrajob).", "", "terra " + a[0] + " <job.terrajob> [options]"));
 		}
-		Job job = Job.FromJson(File.ReadAllText(a[1]));
+		Job job = TerraApi.LoadJob(a[1]);
 		string text = Val(a, "--aoi");
 		if (text != null)
 		{
@@ -236,13 +236,13 @@ public static class DerivedCommands
 		using PipelineResult pipelineResult = Load(a);
 		string outDir = OutDir(a);
 		List<Polyline> contours = pipelineResult.Contours;
-		o2.WriteLine(System.FormattableString.Invariant($"{contours.Count} contour lines, {pipelineResult.Derived.ContourSets.Sum((ContourSet s) => s.TotalLength):F1} m long, interval {pipelineResult.Job.Style.ContourInterval:G6} m, index every {pipelineResult.Job.Style.IndexInterval}, smoothing {pipelineResult.Job.Derived.Contours.Smoothing}"));
+		o2.WriteLine($"{contours.Count} contour lines, {pipelineResult.Derived.ContourSets.Sum((ContourSet s) => s.TotalLength):F1} m long, interval {pipelineResult.Job.Style.ContourInterval:G6} m, index every {pipelineResult.Job.Style.IndexInterval}, smoothing {pipelineResult.Job.Derived.Contours.Smoothing}");
 		if (pipelineResult.Derived.ContoursSmoothed)
 		{
 			o2.WriteLine(Messages.W308());
 		}
 		DxfVersion version = ((!(Val(a, "--dxf-version") ?? "r2000").Equals("r12", StringComparison.OrdinalIgnoreCase)) ? DxfVersion.R2000 : DxfVersion.R12);
-		string attribution = pipelineResult.Job.Verify.Attribution;
+		string attribution = pipelineResult.Job.Verify.EffectiveAttribution();
 		string text = OutPath(a, "--shp", outDir, "contours.shp");
 		if (text != null)
 		{
@@ -322,9 +322,9 @@ public static class DerivedCommands
 			}
 		}
 		SectionResult sectionResult = SectionBuilder.Cut(modelPart.Surface.Vertices, modelPart.Surface.Triangles, list);
-		o.WriteLine(System.FormattableString.Invariant($"profile length {sectionResult.PathLength:F3} m, z {sectionResult.MinZ:F3} to {sectionResult.MaxZ:F3} m, ascent {sectionResult.TotalAscent:F3} m, descent {sectionResult.TotalDescent:F3} m, surface length {sectionResult.Length3D:F3} m, {sectionResult.Runs.Count} run(s)") + (sectionResult.HasGaps ? $", {sectionResult.Gaps.Count} gap(s) (outside the data)" : ""));
+		o.WriteLine($"profile length {sectionResult.PathLength:F3} m, z {sectionResult.MinZ:F3} to {sectionResult.MaxZ:F3} m, ascent {sectionResult.TotalAscent:F3} m, descent {sectionResult.TotalDescent:F3} m, surface length {sectionResult.Length3D:F3} m, {sectionResult.Runs.Count} run(s)" + (sectionResult.HasGaps ? $", {sectionResult.Gaps.Count} gap(s) (outside the data)" : ""));
 		DxfVersion version = ((!(Val(a, "--dxf-version") ?? "r2000").Equals("r12", StringComparison.OrdinalIgnoreCase)) ? DxfVersion.R2000 : DxfVersion.R12);
-		string attribution = pipelineResult.Job.Verify.Attribution;
+		string attribution = pipelineResult.Job.Verify.EffectiveAttribution();
 		string text4 = OutPath(a, "--csv", outDir, "profile.csv");
 		if (text4 != null)
 		{
@@ -380,7 +380,7 @@ public static class DerivedCommands
 		}
 		if (Has(a, "--save"))
 		{
-			Job job = Job.FromJson(File.ReadAllText(a[1]));
+			Job job = TerraApi.LoadJob(a[1]);
 			job.Derived.Sections = pipelineResult.Job.Derived.Sections.Select((SectionSpec s) => new SectionSpec
 			{
 				Name = s.Name,
@@ -435,13 +435,13 @@ public static class DerivedCommands
 					.Append(item2.Text)
 					.Append('\n');
 			}
-			File.WriteAllText(text2, Credit.CsvComment(stringBuilder.ToString(), pipelineResult.Job.Verify.Attribution), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+			File.WriteAllText(text2, Credit.CsvComment(stringBuilder.ToString(), pipelineResult.Job.Verify.EffectiveAttribution()), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			Seal(pipelineResult, o, text2, "spot-csv", (File.ReadAllLines(text2).Count((string l) => l.Length > 0 && !l.StartsWith("#", StringComparison.Ordinal)) - 1 == list.Count) ? 0.0 : double.PositiveInfinity);
 		}
 		string text3 = OutPath(a, "--geojson", outDir, "spot_heights.geojson");
 		if (text3 != null)
 		{
-			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.Attribution) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.Attribution)) + ",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}},\"features\":[");
+			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.EffectiveAttribution()) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.EffectiveAttribution())) + ",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}},\"features\":[");
 			for (int i = 0; i < list.Count; i++)
 			{
 				SpotHeight spotHeight = list[i];
@@ -459,7 +459,7 @@ public static class DerivedCommands
 		string text4 = OutPath(a, "--dxf", outDir, "spot_heights.dxf");
 		if (text4 != null)
 		{
-			ContourExport.SpotsToDrawing(list, 1.5, pipelineResult.Job.Verify.Attribution).WriteDxf(text4);
+			ContourExport.SpotsToDrawing(list, 1.5, pipelineResult.Job.Verify.EffectiveAttribution()).WriteDxf(text4);
 			Seal(pipelineResult, o, text4, "spot-dxf", 0.0);
 		}
 		return 0;
@@ -477,8 +477,8 @@ public static class DerivedCommands
 		{
 			string path2 = ((pipelineResult.Parts.Count == 1) ? text : Path.Combine(Path.GetDirectoryName(text) ?? ".", Path.GetFileNameWithoutExtension(text) + $"_{++num}.tif"));
 			double[] array = GridCurvature.ComputeWindow(pipelineResult.Source, part.Surface.Window, kind, curvatureMethod).values.Where(Compat.IsFinite).ToArray();
-			o.WriteLine(System.FormattableString.Invariant($"{part.Name}: {kind.ToString().ToLowerInvariant()} curvature ({curvatureMethod}) 1/m: min {array.Min():G5} max {array.Max():G5} mean {array.Average():G5} over {array.Length:N0} nodes"));
-			GridCurvature.WriteGeoTiff(path2, pipelineResult.Source, part.Surface.Window, kind, curvatureMethod, pipelineResult.Job.Verify.Attribution);
+			o.WriteLine($"{part.Name}: {kind.ToString().ToLowerInvariant()} curvature ({curvatureMethod}) 1/m: min {array.Min():G5} max {array.Max():G5} mean {array.Average():G5} over {array.Length:N0} nodes");
+			GridCurvature.WriteGeoTiff(path2, pipelineResult.Source, part.Surface.Window, kind, curvatureMethod, pipelineResult.Job.Verify.EffectiveAttribution());
 			using GeoTiffSource geoTiffSource = new GeoTiffSource(path2);
 			Seal(pipelineResult, o, path2, "curvature-geotiff", (geoTiffSource.Info.Cols == part.Surface.Window.Cols && geoTiffSource.Info.Rows == part.Surface.Window.Rows) ? 0.0 : double.PositiveInfinity);
 		}
@@ -540,9 +540,9 @@ public static class DerivedCommands
 			num4 = Math.Max(num4, info.Y(window.Row0));
 		}
 		GridOverlayResult gridOverlayResult = GridOverlay.Build(num, num2, num3, num4, grid);
-		o.WriteLine(System.FormattableString.Invariant($"grid interval {gridOverlayResult.Interval:G6} m, {gridOverlayResult.Lines.Count((GridLine l) => l.IsEasting)} easting lines, {gridOverlayResult.Lines.Count((GridLine l) => !l.IsEasting)} northing lines"));
+		o.WriteLine($"grid interval {gridOverlayResult.Interval:G6} m, {gridOverlayResult.Lines.Count((GridLine l) => l.IsEasting)} easting lines, {gridOverlayResult.Lines.Count((GridLine l) => !l.IsEasting)} northing lines");
 		Drawing2D drawing2D = GridOverlay.ToDrawing(gridOverlayResult);
-		drawing2D.Credit = pipelineResult.Job.Verify.Attribution;
+		drawing2D.Credit = pipelineResult.Job.Verify.EffectiveAttribution();
 		string text = OutPath(a, "--svg", outDir, "grid.svg");
 		if (text != null)
 		{
@@ -593,7 +593,7 @@ public static class DerivedCommands
 				StringBuilder stringBuilder2 = stringBuilder;
 				stringBuilder2.Append($"{item.Name.Replace(',', ' ')},{item2.AreaM2.ToString("R", Inv)},{item2.GroundPoints},{item2.MinZ.ToString("R", Inv)},{item2.MaxZ.ToString("R", Inv)},{item2.MeanZ.ToString("R", Inv)},{item2.MeanSlopeDeg.ToString("R", Inv)},{((item2.Plane?.AspectDeg ?? double.NaN).ToString("R", Inv))},{((item2.Plane?.RmsResidual ?? double.NaN).ToString("R", Inv))}\n");
 			}
-			File.WriteAllText(text, Credit.CsvComment(stringBuilder.ToString(), pipelineResult.Job.Verify.Attribution), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+			File.WriteAllText(text, Credit.CsvComment(stringBuilder.ToString(), pipelineResult.Job.Verify.EffectiveAttribution()), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			Seal(pipelineResult, o, text, "footprint-csv", (File.ReadAllLines(text).Count((string l) => l.Length > 0 && !l.StartsWith("#", StringComparison.Ordinal)) - 1 == list2.Count) ? 0.0 : double.PositiveInfinity);
 		}
 		return 0;
@@ -652,7 +652,7 @@ public static class DerivedCommands
 		case "apply":
 		{
 			StylePreset.ImportResult importResult = StylePreset.Load(a[2]);
-			Job job = Job.FromJson(File.ReadAllText(a[3]));
+			Job job = TerraApi.LoadJob(a[3]);
 			importResult.Preset.ApplyTo(job);
 			File.WriteAllText(a[3], job.ToJson());
 			o.WriteLine("applied '" + importResult.Preset.Name + "' to " + a[3]);

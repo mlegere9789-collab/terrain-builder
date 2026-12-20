@@ -23,6 +23,10 @@ public static class ImageryStage
 
 	public static IgnImageryOptions OptionsFor(TextureOptions t)
 	{
+		if (t.ImageryService.Length > 0 && !NetworkGate.IsIgnEndpoint(t.ImageryService))
+		{
+			throw new TerraException(ImageryMessages.E1121(t.ImageryService));
+		}
 		return new IgnImageryOptions
 		{
 			Resolution = t.ImageryResolution,
@@ -64,19 +68,14 @@ public static class ImageryStage
 	public static void SyncCredit(Job job, bool used)
 	{
 		string credit = "IGN - BD ORTHO (Geoplateforme)";
-		string text = job.Verify.Attribution ?? "";
-		bool flag = text.IndexOf(credit, StringComparison.Ordinal) >= 0;
+		bool flag = job.Verify.DerivedCredits().Contains(credit);
 		if (used && !flag)
 		{
-			job.Verify.Attribution = ((text.Length == 0) ? credit : (text.TrimEnd().TrimEnd(';') + "; " + credit));
+			job.Verify.DerivedCredits().Add(credit);
 		}
 		else if (!used && flag)
 		{
-			string[] value = (from p in text.Split(';')
-				select p.Trim() into p
-				where p.Length > 0 && p != credit
-				select p).ToArray();
-			job.Verify.Attribution = string.Join("; ", value);
+			job.Verify.DerivedCredits().RemoveAll((string c) => c == credit);
 		}
 	}
 
@@ -89,10 +88,15 @@ public static class ImageryStage
 			SyncCredit(job, used: false);
 			return;
 		}
-		string text = res.Source.Info.Horizontal ?? "";
-		if (text.Length > 0 && !IsLambert93(text))
+		if (!job.Texture.ImageryOffline)
 		{
-			throw new TerraException(ImageryMessages.E629(text));
+			NetworkGate.Require(NetPurpose.Imagery, new Uri(OptionsFor(job.Texture).WmsUrl).Host);
+		}
+		string text = res.Source.Info.Horizontal ?? "";
+		if (text.Length == 0 || !IsLambert93(text))
+		{
+			// the service answers in Lambert-93 only; an unknown coordinate system is never assumed to be it
+			throw new TerraException(ImageryMessages.E629(text.Length == 0 ? "not known" : text));
 		}
 		Aoi aoi = job.Aoi ?? throw new TerraException(Messages.E130("no area of interest in the job"));
 		double num = Math.Max(0.0, job.DataOps.BufferMeters);
@@ -119,15 +123,7 @@ public static class ImageryStage
 			object obj = ClientFactory?.Invoke();
 			if (obj == null)
 			{
-				obj = new HttpClient(new HttpClientHandler
-				{
-					UseDefaultCredentials = true,
-					UseProxy = true,
-					MaxAutomaticRedirections = 5
-				})
-				{
-					Timeout = TimeSpan.FromSeconds(120.0)
-				};
+				obj = SafeHttp.NewClient(TimeSpan.FromSeconds(120.0), (Uri from, Uri to) => NetworkGate.IsIgnEndpoint(to.AbsoluteUri));
 				httpClient = (HttpClient)obj;
 			}
 			HttpClient http = (HttpClient)obj;

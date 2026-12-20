@@ -7,7 +7,26 @@ namespace Terra.Plugin;
 
 public abstract class TerraCommand : Command
 {
+	/// <summary>
+	/// A library of Terrain Builder that Windows refuses to load (an App Control policy that allows only signed code is the likely reason) fails when a command is
+	/// compiled or first uses it, which is before any of this code can catch it. This method therefore holds only the catch; the work is in <see cref="RunGuarded"/> (AUD-2 B-1).
+	/// </summary>
 	protected sealed override Result RunCommand(RhinoDoc doc, RunMode mode)
+	{
+		try
+		{
+			return RunGuarded(doc, mode);
+		}
+		catch (Exception ex) when (Terra.AppControl.LoadDiagnostic.IsLoadFailure(ex))
+		{
+			System.Reflection.Assembly me = typeof(TerraCommand).Assembly;
+			RhinoApp.WriteLine(Terra.AppControl.LoadDiagnostic.Handle(Terra.AppControl.LoadDiagnostic.FolderOf(me), ex, Rhino.ApplicationSettings.AppearanceSettings.LanguageIdentifier == 1036, Terra.AppControl.LoadDiagnostic.VersionOf(me)));
+			return Result.Failure;
+		}
+	}
+
+	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+	private Result RunGuarded(RhinoDoc doc, RunMode mode)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
@@ -65,6 +84,14 @@ public abstract class TerraCommand : Command
 		{
 			RhinoApp.WriteLine(ex2.Msg.ToString());
 			TerraPlugin.Log(ex2.Msg.ToString());
+			return (Result)3;
+		}
+		catch (Exception ex3) when (Terra.AppControl.LoadDiagnostic.IsLoadFailure(ex3))
+		{
+			// a library of Terrain Builder that Windows or the installation refused at first use: say what happened and what to do, with a report
+			System.Reflection.Assembly me = typeof(TerraCommand).Assembly;
+			RhinoApp.WriteLine(Terra.AppControl.LoadDiagnostic.Handle(Terra.AppControl.LoadDiagnostic.FolderOf(me), ex3, Rhino.ApplicationSettings.AppearanceSettings.LanguageIdentifier == 1036, Terra.AppControl.LoadDiagnostic.VersionOf(me)));
+			TerraPlugin.Log("library could not be loaded: " + ex3);
 			return (Result)3;
 		}
 		catch (Exception ex3)

@@ -45,7 +45,7 @@ public static class ExportService
 	{
 		format = format.ToLowerInvariant();
 		MeshData meshData = new MeshData(part.Vertices, part.Triangles);
-		string header = $"Terrain Builder {res.Job.Plugin}\n{Credit.Line(res.Job.Verify.Attribution)}\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}";
+		string header = $"Terrain Builder {res.Job.Plugin}\n{Credit.Line(res.Job.Verify.EffectiveAttribution())}\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}";
 		double num = 0.0;
 		double num2;
 		if (!(part.Surface.ModeLabel == "ADAPTIVE"))
@@ -132,7 +132,7 @@ public static class ExportService
 		{
 			GridInfo info = res.Source.Info;
 			GridWindow gridWindow = part.Aoi.NodeWindow(info).Intersect(info.Full);
-			GeoTiffWriter.Write(path, res.Source, gridWindow, pixelIsArea: true, 0, res.Job.Verify.Attribution);
+			GeoTiffWriter.Write(path, res.Source, gridWindow, pixelIsArea: true, 0, res.Job.Verify.EffectiveAttribution());
 			using GeoTiffSource geoTiffSource = new GeoTiffSource(path);
 			float[] array = new float[gridWindow.Count];
 			float[] array2 = new float[gridWindow.Count];
@@ -159,7 +159,7 @@ public static class ExportService
 				obj = new bool[window.Count];
 			}
 			bool[] array3 = (bool[])obj;
-			MaskExport.WriteMaskGeoTiff(path, res.Source.Info, window, array3, res.Job.Verify.Attribution);
+			MaskExport.WriteMaskGeoTiff(path, res.Source.Info, window, array3, res.Job.Verify.EffectiveAttribution());
 			using GeoTiffSource geoTiffSource2 = new GeoTiffSource(path);
 			float[] array4 = new float[window.Count];
 			geoTiffSource2.Read(geoTiffSource2.Info.Full, array4);
@@ -176,14 +176,14 @@ public static class ExportService
 		}
 		case "geojson":
 		{
-			File.WriteAllText(path, GisExport.ToGeoJson(ContourExport.ToGis(res.Contours), res.Job.Verify.Attribution, urnName: true, DerivedStage.ModelCrsOf(res)));
+			File.WriteAllText(path, GisExport.ToGeoJson(ContourExport.ToGis(res.Contours), res.Job.Verify.EffectiveAttribution(), urnName: true, DerivedStage.ModelCrsOf(res)));
 			using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(path));
 			int arrayLength = jsonDocument.RootElement.GetProperty("features").GetArrayLength();
 			return Finish(res, part, path, fmt, (arrayLength == res.Contours.Count) ? 0.0 : double.PositiveInfinity, 0.0);
 		}
 		case "shp":
 		{
-			ContourExport.WriteShapefile(path, res.Contours, DerivedStage.ModelCrsOf(res), res.Job.Verify.Attribution);
+			ContourExport.WriteShapefile(path, res.Contours, DerivedStage.ModelCrsOf(res), res.Job.Verify.EffectiveAttribution());
 			List<GisLine> list = GisExport.ReadShapefile(path);
 			double num8 = ((list.Count == res.Contours.Count) ? 0.0 : double.PositiveInfinity);
 			for (int m = 0; m < list.Count && m < res.Contours.Count; m++)
@@ -208,7 +208,7 @@ public static class ExportService
 		}
 		case "contour-dxf":
 		{
-			ContourExport.WriteDxf(path, res.Contours, res.Derived.Labels, DxfVersion.R2000, res.Job.Verify.Attribution);
+			ContourExport.WriteDxf(path, res.Contours, res.Derived.Labels, DxfVersion.R2000, res.Job.Verify.EffectiveAttribution());
 			int num4 = File.ReadLines(path).Count((string l) => l.Trim() == "LWPOLYLINE");
 			return Finish(res, part, path, fmt, (num4 == res.Contours.Count) ? 0.0 : double.PositiveInfinity, 0.0);
 		}
@@ -288,8 +288,8 @@ public static class ExportService
 		var value = new
 		{
 			plugin = res.Job.Plugin,
-			attribution = res.Job.Verify.Attribution,
-			license = Credit.LicenceOf(res.Job.Verify.Attribution),
+			attribution = res.Job.Verify.EffectiveAttribution(),
+			license = Credit.LicenceOf(res.Job.Verify.EffectiveAttribution()),
 			layer = part.LayerName,
 			object_name = part.ObjectName,
 			format = fmt,
@@ -347,7 +347,7 @@ public static class ExportService
 		}));
 		if (part.Verification != null)
 		{
-			File.WriteAllText(text2, ReportWriter.ToHtml(part.Verification, res.Job.Verify.Attribution, res.Log.Lines, derived ? ("Terrain verification report (derived output: " + fmt + ")") : "Terrain verification report (export)", res.Datum, res.Capture));
+			File.WriteAllText(text2, ReportWriter.ToHtml(part.Verification, res.Job.Verify.EffectiveAttribution(), res.Log.Lines, derived ? ("Terrain verification report (derived output: " + fmt + ")") : "Terrain verification report (export)", res.Datum, res.Capture));
 		}
 		if (!derived)
 		{
@@ -367,7 +367,7 @@ public static class ExportService
 	private static (ExportUnits units, string header) Prepare(PipelineResult res, ModelPart part, ExportUnits? units)
 	{
 		ExportUnits exportUnits = (units ?? ExportUnits.Meters).WithModel(res.Transform.Scale, res.Transform.Exaggeration);
-		string item = $"Terrain Builder {res.Job.Plugin}\n{Credit.Line(res.Job.Verify.Attribution)}\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}\n{exportUnits.Stamp}";
+		string item = $"Terrain Builder {res.Job.Plugin}\n{Credit.Line(res.Job.Verify.EffectiveAttribution())}\nLayer {part.LayerName}\nGeometry hash {part.Verification?.GeometryHash}\n{exportUnits.Stamp}";
 		return (units: exportUnits, header: item);
 	}
 
@@ -486,7 +486,7 @@ public static class ExportService
 			{
 				Units = item,
 				Title = part.LayerName,
-				Copyright = Credit.WithLicence(res.Job.Verify.Attribution),
+				Copyright = Credit.WithLicence(res.Job.Verify.EffectiveAttribution()),
 				Description = "Geometry hash " + part.Verification?.GeometryHash,
 				VertexColorsArgb = ((part.Colors.Length == 0) ? null : part.Colors)
 			});
@@ -531,7 +531,7 @@ public static class ExportService
 				Style = ((exportFormat == ExportFormat.StepAdvanced) ? StepBrepStyle.AdvancedBrep : StepBrepStyle.FacetedBrep),
 				Units = item,
 				ProductName = ((part.ObjectName.Length > 0) ? part.ObjectName : part.Name),
-				Description = Credit.Line(res.Job.Verify.Attribution) + "\nGeometry hash " + part.Verification?.GeometryHash
+				Description = Credit.Line(res.Job.Verify.EffectiveAttribution()) + "\nGeometry hash " + part.Verification?.GeometryHash
 			});
 			break;
 		case ExportFormat.Iges:
@@ -539,7 +539,7 @@ public static class ExportService
 			{
 				Units = item,
 				Name = ((part.ObjectName.Length > 0) ? part.ObjectName : part.Name),
-				Description = "Source credit: " + res.Job.Verify.Attribution + "\nGeometry hash " + part.Verification?.GeometryHash
+				Description = "Source credit: " + res.Job.Verify.EffectiveAttribution() + "\nGeometry hash " + part.Verification?.GeometryHash
 			});
 			break;
 		default:

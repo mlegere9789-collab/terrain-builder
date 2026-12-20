@@ -273,6 +273,9 @@ public sealed class CityDialogModel
 	/// <summary>The CRS to use when the files do not name one (never assumed).</summary>
 	public string CrsText { get; set; } = "";
 
+	/// <summary>Systems worth offering for a file that names none (for example the UTM zone of the place or of the Earth anchor point); the person still chooses, nothing is applied.</summary>
+	public List<string> CrsSuggestions { get; } = new List<string>();
+
 	/// <summary>The CRS the files name, when they do.</summary>
 	public string FileCrs { get; set; } = "";
 

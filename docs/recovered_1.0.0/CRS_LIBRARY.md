@@ -1,3 +1,5 @@
+> **Note (audit AUD-1, fix round).** The registry described below was regenerated: it now holds all 852 EPSG geographic CRS and its datum shifts are listed **per datum with their own area of use**, selected like PROJ does, with WGS 84-equivalent frames given a zero shift and a stated accuracy; see `docs/CRS_DATUMS.md`. Vertical CRS carry their datum (units of one height datum convert without a grid, `docs/HEIGHT_GRIDS.md`). The text below is the 1.0.0 description.
+
 # CRS library (G-01)
 
 Pure C# (no native library). Namespace `Terra.Geodesy`.

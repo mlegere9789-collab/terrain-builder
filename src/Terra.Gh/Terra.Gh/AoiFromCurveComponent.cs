@@ -20,8 +20,8 @@ public sealed class AoiFromCurveComponent : TerraComponent
 	{
 		p.AddGenericParameter("Job", "J", "Terrain job", (GH_ParamAccess)0);
 		p.AddCurveParameter("Curve", "C", "Closed planar curve", (GH_ParamAccess)0);
-		p.AddNumberParameter("Origin X", "X", "map X of the model origin", (GH_ParamAccess)0, 0.0);
-		p.AddNumberParameter("Origin Y", "Y", "map Y of the model origin", (GH_ParamAccess)0, 0.0);
+		p.AddNumberParameter("Origin X", "X", "X of the model origin, in the coordinate system of the model", (GH_ParamAccess)0, 0.0);
+		p.AddNumberParameter("Origin Y", "Y", "Y of the model origin, in the coordinate system of the model", (GH_ParamAccess)0, 0.0);
 		p.AddNumberParameter("Scale", "S", "Model units per metre", (GH_ParamAccess)0, 1.0);
 	}
 

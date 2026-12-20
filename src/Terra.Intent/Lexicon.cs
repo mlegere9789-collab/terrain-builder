@@ -36,9 +36,9 @@ public static class Lex
 
 	public static readonly HashSet<string> VerbRemove = S("remove", "delete", "erase", "discard", "drop", "supprime", "supprimer", "enleve", "enlever", "retire", "retirer", "efface", "effacer", "enlevez", "supprimez", "get");
 
-	public static readonly HashSet<string> VerbRotate = S("rotate", "spin", "pivot", "swivel", "pivote", "pivoter", "tourne", "tourner", "turn", "orient", "oriente");
+	public static readonly HashSet<string> VerbRotate = S("rotate", "spin", "pivot", "swivel", "pivote", "pivoter", "tourne", "tourner", "turn", "orient", "oriente", "tournez", "pivotez", "orientez");
 
-	public static readonly HashSet<string> VerbMove = S("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "push", "pousse");
+	public static readonly HashSet<string> VerbMove = S("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "push", "pousse", "deplacez", "decalez", "bougez", "poussez");
 
 	public static readonly HashSet<string> VerbAlign = S("align", "aligne", "aligner", "straighten", "redresse", "redresser", "square", "alignment", "alignement", "parallel", "parallele", "paralleles", "line", "lines");
 

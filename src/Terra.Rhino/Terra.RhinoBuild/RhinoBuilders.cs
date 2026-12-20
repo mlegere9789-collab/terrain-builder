@@ -446,7 +446,7 @@ public static class RhinoBuilders
 		IL_04bb:
 		if (flag2)
 		{
-			brepNote = (part.IsSolid ? System.FormattableString.Invariant($"Brep checked: valid, solid, volume {num4:R} against {num5:R}") : "Brep checked: valid");
+			brepNote = (part.IsSolid ? $"Brep checked: valid, solid, volume {num4:R} against {num5:R}" : "Brep checked: valid");
 			if (output == OutputType.Both || flag)
 			{
 				val3 = val4;
@@ -454,11 +454,13 @@ public static class RhinoBuilders
 			else
 			{
 				val2 = (GeometryBase)(object)val4;
+				((CommonObject)val).Dispose(); // the Brep replaces the mesh: the mesh is not used again (AUD-2 m-9)
 			}
 		}
 		else
 		{
 			list.Add($"{part.Name}: the Brep is not valid, not solid or its volume differs from the verified mesh; the verified mesh was kept instead (IsValid={((CommonObject)val4).IsValid}, IsSolid={val4.IsSolid}).");
+			((CommonObject)val4).Dispose(); // the rejected Brep
 		}
 		goto IL_0591;
 	}
@@ -631,7 +633,7 @@ public static class RhinoBuilders
 		doc.Strings.SetString("Terra.Transform." + jobId, text2);
 		doc.Strings.SetString("Terra.Transform", text2);
 		doc.Strings.SetString("Terra.LastJob", jobId);
-		doc.Strings.SetString("Terra.Attribution", res.Job.Verify.Attribution);
+		doc.Strings.SetString("Terra.Attribution", res.Job.Verify.EffectiveAttribution());
 		foreach (string item6 in list2)
 		{
 			notes?.Invoke(item6);
@@ -663,7 +665,7 @@ public static class RhinoBuilders
 			{
 				ObjectAttributes val = new ObjectAttributes
 				{
-					Name = ObjectNames.For(System.FormattableString.Invariant($"Contour {contour.Level:0.###}"), xf2.Exaggeration),
+					Name = ObjectNames.For($"Contour {contour.Level:0.###}", xf2.Exaggeration),
 					LayerIndex = EnsureLayer(doc, ExagLayer("Terrain::Contours::" + (contour.IsIndex ? "Index" : "Regular"), xf2.Exaggeration), contour.IsIndex ? Color.FromArgb(120, 80, 40) : Color.FromArgb(170, 140, 110)),
 					PlotWeight = (contour.IsIndex ? 0.35 : 0.1),
 					PlotWeightSource = (ObjectPlotWeightSource)1
@@ -693,7 +695,7 @@ public static class RhinoBuilders
 		a.SetUserString("Terra.TopTriangles", p.TopTriangleCount.ToString(CultureInfo.InvariantCulture));
 		a.SetUserString("Terra.Exaggeration", res.Transform.Exaggeration.ToString("R", CultureInfo.InvariantCulture));
 		a.SetUserString("Terra.SourceHashes", string.Join(",", res.Source.Provenance.Sha256));
-		a.SetUserString("Terra.Attribution", res.Job.Verify.Attribution);
+		a.SetUserString("Terra.Attribution", res.Job.Verify.EffectiveAttribution());
 		a.SetUserString("Terra.DiagonalRule", res.Job.Surface.Diagonal.ToString());
 		a.SetUserString("Terra.MeshPrecision", dbl ? "double" : "single");
 	}
@@ -1017,15 +1019,29 @@ public static class RhinoBuilders
 		{
 			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.RhinoBuilders.1", num2 - num));
 		}
-		for (int num3 = doc.Strings.Count - 1; num3 >= 0; num3--)
-		{
-			string key = doc.Strings.GetKey(num3);
-			if (key != null && (key.StartsWith("Terra.Snapshot." + jobId + ".", StringComparison.Ordinal) || key.StartsWith("Terra.Texture." + jobId + ".", StringComparison.Ordinal)))
-			{
-				doc.Strings.Delete(key);
-			}
-		}
 		return num;
+	}
+
+	/// <summary>
+	/// Removes the exact-height snapshot and the embedded photo texture that an EARLIER build of the job left in the document text. A rebuild with the same job id
+	/// must call this BEFORE it adds its own result (AddToDocument writes the new snapshot and texture under the same keys); calling it afterwards wipes what the
+	/// new build has just written. The removal is registered with the undo record.
+	/// </summary>
+	public static int ClearJobDocumentText(RhinoDoc doc, string jobId)
+	{
+		string[] prefixes = DocTextState.JobPrefixes(jobId);
+		List<string> all = new List<string>();
+		for (int i = 0; i < doc.Strings.Count; i++)
+		{
+			all.Add(doc.Strings.GetKey(i));
+		}
+		List<string> keys = DocTextState.KeysWithPrefix(all, prefixes);
+		DocStateUndo.RememberPrefixed(doc, "Terrain Builder snapshot", prefixes);
+		foreach (string key in keys)
+		{
+			doc.Strings.Delete(key);
+		}
+		return keys.Count;
 	}
 
 	public static void SetEarthAnchor(RhinoDoc doc, ModelTransform xf, double originZ, out double lat, out double lon, string sourceCrs)
@@ -1050,6 +1066,7 @@ public static class RhinoBuilders
 		EarthAnchorPoint earthAnchorPoint = doc.EarthAnchorPoint;
 		if ((earthAnchorPoint.EarthBasepointLatitude == 0.0 && earthAnchorPoint.EarthBasepointLongitude == 0.0) || (earthAnchorPoint.Name ?? "").StartsWith("Terrain Builder"))
 		{
+			DocStateUndo.RememberEarthAnchor(doc, "Terrain Builder location");
 			EarthAnchorPoint earthAnchorPoint2 = new EarthAnchorPoint
 			{
 				EarthBasepointLatitude = lat,

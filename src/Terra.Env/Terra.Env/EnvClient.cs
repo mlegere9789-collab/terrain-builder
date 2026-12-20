@@ -64,7 +64,7 @@ internal sealed class LimitedStream : MemoryStream
 /// </summary>
 public sealed class HttpEnvTransport : IEnvTransport
 {
-	private static readonly Lazy<Terra.AnyPlace.HttpBlobGet> Default = new Lazy<Terra.AnyPlace.HttpBlobGet>(() => new Terra.AnyPlace.HttpBlobGet(new System.Net.Http.HttpClient(CreateHandler()) { Timeout = Timeout.InfiniteTimeSpan }));
+	private static readonly Lazy<Terra.AnyPlace.HttpBlobGet> Default = new Lazy<Terra.AnyPlace.HttpBlobGet>(() => new Terra.AnyPlace.HttpBlobGet(new System.Net.Http.HttpClient(CreateHandler()) { Timeout = Timeout.InfiniteTimeSpan }, null, 0, Terra.Core.NetPurpose.Env, () => true));
 
 	private readonly Terra.AnyPlace.IBlobGet _blob;
 
@@ -85,7 +85,7 @@ public sealed class HttpEnvTransport : IEnvTransport
 #if TERRA_NETFX
 		System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072;
 #endif
-		return new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false };
+		return Terra.Core.SafeHttp.NewHandler();
 	}
 
 	public EnvHttpResponse Get(Uri url, string userAgent, int timeoutSeconds, long maxBytes, CancellationToken ct)
@@ -143,7 +143,8 @@ public static class EnvConsent
 		{
 			return EnvAccess.Offline;
 		}
-		return onlineConsent ? EnvAccess.Allowed : EnvAccess.NoConsent;
+		// the one gate of the plug-in: the site report's own switch decides for the site report
+		return Terra.Core.NetworkGate.IsOpen(Terra.Core.NetPurpose.Env, onlineConsent) ? EnvAccess.Allowed : EnvAccess.NoConsent;
 	}
 
 	public static EnvAccess Decide(EnvOptions o)
@@ -324,6 +325,7 @@ public sealed class EnvClient
 		{
 			throw new InvalidOperationException("no transport");
 		}
+		Terra.Core.NetworkGate.Record(Terra.Core.NetPurpose.Env, p.Host);
 		string failure = "";
 		Uri current = uri;
 		EnvProvider owner = p;

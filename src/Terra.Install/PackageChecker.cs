@@ -175,6 +175,7 @@ public static class PackageChecker
 					f.Add(new PackageFinding(true, "P05", "listed in SHA256SUMS but not in the package: " + missing));
 				}
 			}
+			CheckSigning(bytes, f);
 			if (manifest != null && manifest.Icon.Length > 0 && !names.Contains(manifest.Icon))
 			{
 				f.Add(new PackageFinding(true, "P10", "the manifest names the icon " + manifest.Icon + " but it is not in the package"));
@@ -194,6 +195,64 @@ public static class PackageChecker
 			}
 		}
 		return new PackageReport(f, manifest, names, total);
+	}
+
+	/// <summary>
+	/// P11: the signing record exists and is true. P12 (error): the record says "signed" for a file that carries no signature block, or the other way round. P13 (warning): some
+	/// Terra program files are unsigned, so a computer that enforces App Control for Business (signed code only) will refuse the package; the finding says so plainly and never says "signed" for what is not.
+	/// </summary>
+	private static void CheckSigning(Dictionary<string, byte[]> bytes, List<PackageFinding> f)
+	{
+		List<PackageSigning.Record> actual = PackageSigning.Inspect(bytes.Where(x => x.Key != PackageBuilder.SumsName));
+		byte[] sb;
+		if (!bytes.TryGetValue(PackageSigning.EntryName, out sb))
+		{
+			f.Add(new PackageFinding(false, "P11", "no signing record (signing.json) in the package: whether the files are signed is not recorded"));
+		}
+		else
+		{
+			List<PackageSigning.Record> listed = PackageSigning.Parse(Encoding.UTF8.GetString(sb));
+			if (listed == null)
+			{
+				f.Add(new PackageFinding(true, "P11", "signing.json cannot be read"));
+			}
+			else
+			{
+				Dictionary<string, PackageSigning.Record> byPath = new Dictionary<string, PackageSigning.Record>(StringComparer.Ordinal);
+				foreach (PackageSigning.Record r in listed)
+				{
+					if (byPath.ContainsKey(r.Path))
+					{
+						f.Add(new PackageFinding(true, "P12", "signing.json lists " + r.Path + " twice"));
+					}
+					byPath[r.Path] = r;
+				}
+				foreach (PackageSigning.Record a in actual)
+				{
+					PackageSigning.Record l;
+					if (!byPath.TryGetValue(a.Path, out l))
+					{
+						f.Add(new PackageFinding(true, "P12", "signing.json does not list " + a.Path));
+					}
+					else if (!string.Equals(l.State, a.State, StringComparison.Ordinal))
+					{
+						f.Add(new PackageFinding(true, "P12", "signing.json says " + l.Path + " is " + l.State + " but the file is " + a.State));
+					}
+				}
+				foreach (string gone in byPath.Keys.Where(k => !actual.Any(a => a.Path == k)))
+				{
+					f.Add(new PackageFinding(true, "P12", "signing.json lists " + gone + " which is not in the package"));
+				}
+			}
+		}
+		if (actual.Any(a => a.State == PackageSigning.Unsigned))
+		{
+			f.Add(new PackageFinding(false, "P13", PackageSigning.Summary(actual, false)));
+		}
+		else if (actual.Count > 0)
+		{
+			f.Add(new PackageFinding(false, "P13", PackageSigning.Summary(actual, false)));
+		}
 	}
 
 	/// <summary>A path inside a package: relative, forward slashes, no '..', no drive letter, no empty part.</summary>

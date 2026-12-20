@@ -31,6 +31,24 @@ internal sealed class VerticalConversion
 
 	public bool ViaEllipsoid { get; }
 
+	/// <summary>Same vertical datum: same object, same id, same non-empty datum id, or (no ids at all) same name.</summary>
+	internal static bool SameDatum(VerticalCrs a, VerticalCrs b)
+	{
+		if (a == b)
+		{
+			return true;
+		}
+		if (a.Id.Length > 0 && a.Id == b.Id)
+		{
+			return true;
+		}
+		if (a.DatumId.Length > 0 && a.DatumId == b.DatumId)
+		{
+			return true;
+		}
+		return a.Id.Length == 0 && b.Id.Length == 0 && a.Name == b.Name;
+	}
+
 	private static (Side, VerticalCrs?) Classify(ICrs c)
 	{
 		if (!(c is VerticalCrs item))
@@ -71,31 +89,12 @@ internal sealed class VerticalConversion
 		{
 			_dFactor = _dv.UnitToMetre * (double)(_dv.Up ? 1 : (-1));
 		}
-		if (_s == Side.Vertical && _d == Side.Vertical)
+		if (_s == Side.Vertical && _d == Side.Vertical && SameDatum(_sv, _dv))
 		{
-			if (_sv != _dv)
-			{
-				bool num;
-				if (_sv.Id.Length <= 0)
-				{
-					if (_dv.Id.Length != 0)
-					{
-						goto IL_01ce;
-					}
-					num = _sv.Name == _dv.Name;
-				}
-				else
-				{
-					num = _sv.Id == _dv.Id;
-				}
-				if (!num)
-				{
-					goto IL_01ce;
-				}
-			}
+			// same vertical datum (possibly in another unit, or counted downwards): a pure scale, no grid
 			if (_sFactor != _dFactor)
 			{
-				steps.Add($"height unit {_sv.UnitToMetre.ToString(CultureInfo.InvariantCulture)} m -> {_dv.UnitToMetre.ToString(CultureInfo.InvariantCulture)} m");
+				steps.Add($"height unit {_sv.UnitToMetre.ToString(CultureInfo.InvariantCulture)} m -> {_dv.UnitToMetre.ToString(CultureInfo.InvariantCulture)} m (same vertical datum, no grid needed)");
 			}
 			return;
 		}
@@ -103,14 +102,14 @@ internal sealed class VerticalConversion
 		IL_01ce:
 		if (_s == Side.Vertical && (_d == Side.Ellipsoidal || _d == Side.Vertical))
 		{
-			_sModel = model ?? HeightModels.Find(_sv.Id);
+			_sModel = model ?? HeightModels.Find(_sv.Id, _sv.Name);
 			notes.Add($"Height conversion {_sv.Name} -> ellipsoidal with {_sModel.Name}: {_sModel.Description}");
 			steps.Add($"height {_sv.Id} -> ellipsoidal ({_sModel.Name})");
 			ViaEllipsoid = true;
 		}
 		if (_d == Side.Vertical && (_s == Side.Ellipsoidal || _s == Side.Vertical))
 		{
-			_dModel = model ?? HeightModels.Find(_dv.Id);
+			_dModel = model ?? HeightModels.Find(_dv.Id, _dv.Name);
 			notes.Add($"Height conversion ellipsoidal -> {_dv.Name} with {_dModel.Name}: {_dModel.Description}");
 			steps.Add($"height ellipsoidal -> {_dv.Id} ({_dModel.Name})");
 			ViaEllipsoid = true;

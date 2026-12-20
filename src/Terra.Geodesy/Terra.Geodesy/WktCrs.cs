@@ -122,7 +122,8 @@ public static class WktCrs
 		}
 		return new GeographicCrs(geographicCrs.Id, geographicCrs.Name, geographicCrs.Datum with
 		{
-			ToWgs84 = shift
+			ToWgs84 = shift,
+			Operations = null
 		}, geographicCrs.AxisDirections, geographicCrs.AngleUnitDeg, geographicCrs.Is3D, geographicCrs.AreaOfUse, geographicCrs.Notes);
 	}
 
@@ -222,15 +223,20 @@ public static class WktCrs
 				helmertShift = HelmertShift.FromArray(array, "from TOWGS84 in the WKT");
 			}
 		}
+		IReadOnlyList<DatumOperation> operations = null;
 		if (helmertShift == null)
 		{
-			helmertShift = LookupShift(geo, wktNode, text, ellipsoid, authority);
+			helmertShift = LookupShift(geo, wktNode, text, ellipsoid, authority, out operations);
 		}
-		return new GeodeticDatum(text, ellipsoid, primeMeridianDeg, helmertShift);
+		return new GeodeticDatum(text, ellipsoid, primeMeridianDeg, helmertShift)
+		{
+			Operations = operations
+		};
 	}
 
-	private static HelmertShift? LookupShift(WktNode geo, WktNode? datumNode, string datumName, Ellipsoid ell, string? authority)
+	private static HelmertShift? LookupShift(WktNode geo, WktNode? datumNode, string datumName, Ellipsoid ell, string? authority, out IReadOnlyList<DatumOperation>? operations)
 	{
+		operations = null;
 		string[] array = new string[2]
 		{
 			authority,
@@ -240,6 +246,7 @@ public static class WktCrs
 		{
 			if (text != null && text.StartsWith("EPSG:") && CrsRegistry.TryGet(text, out ICrs crs) && crs is GeographicCrs geographicCrs && Math.Abs(geographicCrs.Datum.Ellipsoid.A - ell.A) < 0.001)
 			{
+				operations = geographicCrs.Datum.Operations;
 				return geographicCrs.Datum.ToWgs84;
 			}
 		}
@@ -278,7 +285,7 @@ public static class WktCrs
 		string axis = Axes(n, "EN");
 		bool is3D = n.ChildrenNamed("AXIS").Count() >= 3 || (n.Child("CS")?.Number(1) ?? 2.0) >= 3.0 || (!(n.Name.ToUpperInvariant() == "GEOGRAPHICCRS") && false);
 		double angleUnitDeg2 = AngleUnitDeg(n.ChildrenNamed("AXIS").FirstOrDefault(), angleUnitDeg);
-		return new GeographicCrs(authority ?? "", n.Text(), geodeticDatum, axis, angleUnitDeg2, is3D, null, (!(geodeticDatum.ToWgs84 == null)) ? null : new string[1] { "No datum shift to WGS 84 is known for this WKT datum." });
+		return new GeographicCrs(authority ?? "", n.Text(), geodeticDatum, axis, angleUnitDeg2, is3D, null, geodeticDatum.HasShift ? null : new string[1] { "No datum shift to WGS 84 is known for this WKT datum." });
 	}
 
 	private static VerticalCrs BuildVertical(WktNode n)
@@ -290,7 +297,9 @@ public static class WktCrs
 			num = wktNode.Child("LENGTHUNIT", "UNIT")?.Number(1) ?? num;
 		}
 		bool up = Axes(n, "EN") != null && !n.ChildrenNamed("AXIS").Any((WktNode a) => a.Args.OfType<WktNode>().Any((WktNode c) => Norm(c.Name) == "down") || a.Args.OfType<string>().Skip(1).Any((string s) => Norm(s) == "down"));
-		return new VerticalCrs(n.AuthorityId() ?? "", n.Text(), num, up);
+		WktNode vdatum = n.Child("VDATUM", "VERT_DATUM", "VERTICALDATUM", "VRF", "ENSEMBLE");
+		string datumId = (vdatum == null) ? "" : ("n:" + vdatum.Text());
+		return new VerticalCrs(n.AuthorityId() ?? "", n.Text(), num, up, null, null, datumId);
 	}
 
 	private static string MethodKey(string name)
@@ -588,13 +597,14 @@ public static class WktCrs
 		Projection projection = Projection.Create(text5, dictionary, flag ? Ellipsoid.Sphere(ellipsoid.A) : ellipsoid);
 		List<string> list = new List<string>(geographicCrs.Notes);
 		string text6 = n.AuthorityId();
-		if (geographicCrs.Datum.ToWgs84 == null && text6 != null && CrsRegistry.TryGet(text6, out ICrs crs) && crs is ProjectedCrs projectedCrs && Math.Abs(projectedCrs.Datum.Ellipsoid.A - ellipsoid.A) < 0.001 && projectedCrs.Datum.ToWgs84 != null)
+		if (!geographicCrs.Datum.HasShift && text6 != null && CrsRegistry.TryGet(text6, out ICrs crs) && crs is ProjectedCrs projectedCrs && Math.Abs(projectedCrs.Datum.Ellipsoid.A - ellipsoid.A) < 0.001 && projectedCrs.Datum.HasShift)
 		{
 			geographicCrs = new GeographicCrs(geographicCrs.Id, geographicCrs.Name, geographicCrs.Datum with
 			{
-				ToWgs84 = projectedCrs.Datum.ToWgs84
+				ToWgs84 = projectedCrs.Datum.ToWgs84,
+				Operations = projectedCrs.Datum.Operations
 			}, geographicCrs.AxisDirections, geographicCrs.AngleUnitDeg, geographicCrs.Is3D, geographicCrs.AreaOfUse, geographicCrs.Notes);
-			list.Add("Datum shift taken from the registry entry " + text6 + ": " + projectedCrs.Datum.ToWgs84.Note);
+			list.Add("Datum shift taken from the registry entry " + text6 + ": " + (projectedCrs.Datum.ToWgs84?.Note ?? (projectedCrs.Datum.Operations.Count + " operation(s) by area of use")));
 		}
 		return new ProjectedCrs(n.AuthorityId() ?? "", n.Text(), flag ? new GeographicCrs(geographicCrs.Id, geographicCrs.Name, GeodeticDatum.Wgs84, geographicCrs.AxisDirections, geographicCrs.AngleUnitDeg) : geographicCrs, projection, num, axis, null, flag ? new double?(ellipsoid.A) : null, null, list);
 	}

@@ -16,7 +16,7 @@ internal static class EnvOptionMenu
 {
 	public static LocalizeStringPair Pair(string name)
 	{
-		return new LocalizeStringPair(name, Loc.T("env.opt." + name));
+		return OptionPair.Of(name, Loc.T("env.opt." + name));
 	}
 
 	/// <summary>Shows the menu until Enter. Returns false when cancelled.</summary>
@@ -45,31 +45,31 @@ internal static class EnvOptionMenu
 				if (t == typeof(bool))
 				{
 					var tg = new OptionToggle((bool)v, Loc.T("env.no"), Loc.T("env.yes"));
-					go.AddOptionToggle(Pair(name), ref tg);
+					OptionPair.Added(go.AddOptionToggle(Pair(name), ref tg), name);
 					toggles[name] = tg;
 				}
 				else if (t == typeof(double))
 				{
 					var d = new OptionDouble((double)v);
-					go.AddOptionDouble(Pair(name), ref d);
+					OptionPair.Added(go.AddOptionDouble(Pair(name), ref d, Loc.T("env.opt." + name)), name);
 					doubles[name] = d;
 				}
 				else if (t == typeof(int))
 				{
 					var i = new OptionInteger((int)v);
-					go.AddOptionInteger(Pair(name), ref i);
+					OptionPair.Added(go.AddOptionInteger(Pair(name), ref i, Loc.T("env.opt." + name)), name);
 					ints[name] = i;
 				}
 				else if (t.IsEnum)
 				{
 					string[] values = Enum.GetNames(t);
-					var items = values.Select(n => new LocalizeStringPair(n, Loc.T("env.enum." + t.Name + "." + n))).ToList();
-					int idx = go.AddOptionList(Pair(name), items, Array.IndexOf(values, v.ToString()));
+					var items = values.Select(n => OptionPair.Of(n, Loc.T("env.enum." + t.Name + "." + n))).ToList();
+					int idx = OptionPair.Added(go.AddOptionList(Pair(name), items, Array.IndexOf(values, v.ToString())), name);
 					listIndex[name] = idx;
 				}
 				else
 				{
-					texts[name] = go.AddOption(Pair(name), new LocalizeStringPair(string.IsNullOrEmpty((string)v) ? "none" : (string)v, string.IsNullOrEmpty((string)v) ? Loc.T("env.auto") : (string)v));
+					texts[name] = OptionPair.Added(go.AddOption(Pair(name), OptionPair.Value(string.IsNullOrEmpty((string)v) ? "none" : (string)v, string.IsNullOrEmpty((string)v) ? Loc.T("env.auto") : (string)v)), name);
 				}
 			}
 			GetResult r = go.Get();

@@ -61,18 +61,18 @@ public sealed class TerrainProviders : TerraCommand
 			GetOption go = new GetOption();
 			go.SetCommandPrompt(Loc.T("cmd.prov.prompt"));
 			go.AcceptNothing(true);
-			List<LocalizeStringPair> kindNames = Kinds.Select(k => new LocalizeStringPair(KindKey(k, false), Loc.T("kind." + KindKey(k, true)))).ToList();
-			go.AddOptionList(new LocalizeStringPair("Kind", Loc.T("opt.kind")), kindNames, kindIndex);
+			List<LocalizeStringPair> kindNames = Kinds.Select(k => OptionPair.Of(KindKey(k, false), Loc.T("kind." + KindKey(k, true)))).ToList();
+			go.AddOptionList(OptionPair.Of("Kind", Loc.T("opt.kind")), kindNames, kindIndex);
 			int optProvider = -1;
 			if (list.Count > 0)
 			{
-				List<LocalizeStringPair> names = list.Select((p, i) => new LocalizeStringPair("P" + (i + 1).ToString(CultureInfo.InvariantCulture), "P" + (i + 1).ToString(CultureInfo.InvariantCulture))).ToList();
-				optProvider = go.AddOptionList(new LocalizeStringPair("Provider", Loc.T("opt.provider")), names, providerIndex);
+				List<LocalizeStringPair> names = list.Select((p, i) => OptionPair.Of("P" + (i + 1).ToString(CultureInfo.InvariantCulture), "P" + (i + 1).ToString(CultureInfo.InvariantCulture))).ToList();
+				optProvider = go.AddOptionList(OptionPair.Of("Provider", Loc.T("opt.provider")), names, providerIndex);
 			}
-			int optFind = go.AddOption(new LocalizeStringPair("Find", Loc.T("opt.find")));
-			int optDownload = go.AddOption(new LocalizeStringPair("Download", Loc.T("opt.download")));
-			int optOpen = go.AddOption(new LocalizeStringPair("OpenPage", Loc.T("opt.open")));
-			go.AddOptionToggle(new LocalizeStringPair("OnlineData", Loc.T("opt.onlineData")), ref onlineData);
+			int optFind = go.AddOption(OptionPair.Of("Find", Loc.T("opt.find")));
+			int optDownload = go.AddOption(OptionPair.Of("Download", Loc.T("opt.download")));
+			int optOpen = go.AddOption(OptionPair.Of("OpenPage", Loc.T("opt.open")));
+			go.AddOptionToggle(OptionPair.Of("OnlineData", Loc.T("opt.onlineData")), ref onlineData);
 			PrintList(kind, list, providerIndex, french);
 			GetResult r = go.Get();
 			if (r == GetResult.Nothing || r == GetResult.Cancel)
@@ -179,7 +179,7 @@ public sealed class TerrainProviders : TerraCommand
 			return null;
 		}
 		bool onlineNeeded = p.AccessKind == AccessKind.Stac || p.AccessKind == AccessKind.StaticStac || p.AccessKind == AccessKind.Index || p.AccessKind == AccessKind.Tnm;
-		if (onlineNeeded && !AnyPlaceSettings.OnlineData)
+		if (onlineNeeded && !NetworkGate.IsOpen(NetPurpose.Finder))
 		{
 			RhinoApp.WriteLine(Loc.T("cmd.prov.offline"));
 			return null;
@@ -188,11 +188,11 @@ public sealed class TerrainProviders : TerraCommand
 		{
 			RhinoApp.WriteLine(Loc.F("cmd.prov.searching", p.Name));
 		}
-		string cache = Path.Combine(Path.GetTempPath(), "TerrainBuilder", "finder-cache");
+		string cache = SelectionContext.DefaultCacheFolder();
 		TileSelection sel;
-		using (HttpClientGet http = new HttpClientGet())
+		using (HttpClientGet http = new HttpClientGet(null, ProviderHosts.RedirectAllowed))
 		{
-			SelectionContext ctx = new SelectionContext { OnlineAllowed = AnyPlaceSettings.OnlineData, Http = http, CacheDir = cache };
+			SelectionContext ctx = new SelectionContext { OnlineAllowed = NetworkGate.IsOpen(NetPurpose.Finder), Http = http, CacheDir = cache };
 			sel = RhinoWait.Run((ct, msgs) => TileSelector.SelectAsync(p, plan.Area, ctx, ct, kind));
 		}
 		foreach (Msg w in sel.Warnings)
@@ -213,7 +213,7 @@ public sealed class TerrainProviders : TerraCommand
 
 	private static void Download(RhinoDoc doc, Job job, PlaceFix fix, Provider p, ProviderKind kind, TileSelection sel, bool french)
 	{
-		if (!AnyPlaceSettings.OnlineData)
+		if (!NetworkGate.IsOpen(NetPurpose.Download))
 		{
 			RhinoApp.WriteLine(Loc.T("cmd.prov.offline"));
 			return;
@@ -221,11 +221,10 @@ public sealed class TerrainProviders : TerraCommand
 		(long bytes, int unknown) = sel.Size;
 		string size = (bytes / 1048576.0).ToString("0.#", CultureInfo.InvariantCulture) + " MB" + (unknown > 0 ? " + ?" : "");
 		GetOption confirm = new GetOption();
-		confirm.AcceptNothing(true);
-		confirm.SetCommandPrompt(Loc.F("cmd.prov.confirm", sel.Tiles.Count.ToString(CultureInfo.InvariantCulture), size, p.Name, p.Credit + " / " + p.Licence));
-		confirm.AcceptNothing(true);
-		int yes = confirm.AddOption(new LocalizeStringPair("Yes", Loc.T("opt.yes")));
-		int no = confirm.AddOption(new LocalizeStringPair("No", Loc.T("opt.no")));
+		confirm.SetCommandPrompt(Loc.F("cmd.prov.confirm", sel.Tiles.Count.ToString(CultureInfo.InvariantCulture), size, p.Name, p.Credit + " / " + p.Licence + (string.IsNullOrWhiteSpace(p.Checked) ? " " + Credit.NotVerifiedText : ""), string.Join(", ", ProviderHosts.HostsOfUrls(sel.Tiles.Select(t => t.Url)))));
+		confirm.AcceptNothing(false);
+		int yes = confirm.AddOption(OptionPair.Of("Yes", Loc.T("opt.yes")));
+		int no = confirm.AddOption(OptionPair.Of("No", Loc.T("opt.no")));
 		if (confirm.Get() != GetResult.Option || confirm.OptionIndex() != yes)
 		{
 			return;
@@ -239,7 +238,7 @@ public sealed class TerrainProviders : TerraCommand
 			{
 				DownloadSettings ds = new DownloadSettings
 				{
-					OnlineAllowed = AnyPlaceSettings.OnlineData,
+					OnlineAllowed = NetworkGate.IsOpen(NetPurpose.Download),
 					Http = blob,
 					Folder = folder,
 					OnProgress = pr => msgs.Enqueue(Loc.F("cmd.prov.downloading", pr.Index.ToString(CultureInfo.InvariantCulture), pr.Count.ToString(CultureInfo.InvariantCulture), pr.File))
@@ -270,11 +269,7 @@ public sealed class TerrainProviders : TerraCommand
 		}
 		if (ok > 0)
 		{
-			IReadOnlyList<string> credits = ProviderRegistry.Credits(new[] { p });
-			if (string.IsNullOrWhiteSpace(job.Verify.Attribution))
-			{
-				job.Verify.Attribution = string.Join("; ", credits);
-			}
+			// the credit is not stored in the job: every build reads it again from the record beside each downloaded file
 			PlaceWorkflow.SetChosen(job, kind, p.Id);
 			TerraPlugin.Instance.SaveDefaults(job);
 			RhinoApp.WriteLine(Loc.F("cmd.prov.done", ok.ToString(CultureInfo.InvariantCulture), folder));

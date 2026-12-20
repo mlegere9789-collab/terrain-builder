@@ -1,13 +1,14 @@
 #!/bin/bash
 # Builds the final offline package of Terrain Builder into ./dist:
-#   dist/TerrainBuilder-<v>-recovered-offline/        the folder (net48, net7.0, net8.0 plug-in layouts, cli, docs, tutorial, samples, SHA256SUMS.txt)
-#   dist/TerrainBuilder-<v>-recovered-offline.zip     the same folder as one zip
+#   dist/TerrainBuilder-<v><suffix>-offline/        the folder (net48, net7.0, net8.0 plug-in layouts, cli, docs, tutorial, samples, SHA256SUMS.txt)
+#   dist/TerrainBuilder-<v><suffix>-offline.zip     the same folder as one zip
 #   dist/terrain-builder-<v>-rh8_0-any.yak            the Yak package (Rhino's package manager)
 #   dist/terrain-builder-<v>.rhi                      the Rhino installer package (double-click)
 #   dist/SHA256SUMS                                   checksums of the zip, the .yak and the .rhi
 # and checks every one of them: yakcheck and rhicheck (terra package check: structure, manifest, checksums, safe paths, one .rhp per runtime),
 # packcheck (the offline folder and its zip: required files, every checksum of SHA256SUMS.txt, the zip holds the folder), and an install into a scratch folder.
-# <v> is the <Version> of Directory.Build.props. Nothing is downloaded; the manifest url stays a placeholder until the owner names the project page.
+# <v> is the <Version> of Directory.Build.props, followed by the label <TerraVersionSuffix> in the folder and zip names.
+# Optional signing: TERRA_SIGN_CMD / TERRA_VERIFY_CMD (see scripts/sign_binaries.sh and docs/APP_CONTROL.md); without them the package is UNSIGNED and the checks say so. Nothing is downloaded; the manifest url stays a placeholder until the owner names the project page.
 # usage: scripts/package.sh [--no-build] [--keep]     (--keep leaves dist/ in place; without it the script is meant to be run, checked and followed by rm -rf dist)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -18,7 +19,8 @@ for arg in "$@"; do
 done
 VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
 [ -n "$VERSION" ] || { echo "no <Version> in Directory.Build.props" >&2; exit 1; }
-NAME=TerrainBuilder-$VERSION-recovered-offline
+SUFFIX=$(sed -n 's:.*<TerraVersionSuffix>\(.*\)</TerraVersionSuffix>.*:\1:p' Directory.Build.props | head -1)
+NAME=TerrainBuilder-${VERSION}${SUFFIX}-offline
 OUT=dist/$NAME
 YAK=terrain-builder-$VERSION-rh8_0-any.yak
 RHI=terrain-builder-$VERSION.rhi
@@ -26,8 +28,9 @@ RHI=terrain-builder-$VERSION.rhi
 rm -rf dist; mkdir -p "$OUT"/{cli,net7.0,net8.0,net48,docs}
 R=docs/recovered_1.0.0
 # documents, tutorial, samples
-cp "$R"/README.md "$R"/THIRD-PARTY-NOTICES.md "$R"/manifest.yml "$R"/manual.en.html "$R"/manual.fr.html "$OUT"/
+cp "$R"/README.md "$R"/manifest.yml "$R"/manual.en.html "$R"/manual.fr.html "$OUT"/
 cp -r "$R"/tutorial "$R"/samples "$OUT"/
+cp docs/THIRD-PARTY-NOTICES.md "$OUT"/   # the ONE complete notices file (code, embedded data, services, licence texts); the recovered 1.0.0 one is a subset and is not shipped
 for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
 cp -r "$R"/integration "$OUT"/docs/
 cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones), among them PROVIDER-NOTICES.md and MESSAGE_CODES.md
@@ -47,8 +50,8 @@ cp "$OUT"/net7.0/* "$OUT"/net8.0/
 CLI=src/Terra.Cli/bin/Release/net8.0
 cp "$CLI"/terra "$CLI"/terra.dll "$CLI"/terra.pdb "$CLI"/terra.deps.json "$CLI"/terra.runtimeconfig.json "$OUT"/cli/
 for d in "$CLI"/Terra.*.dll; do b=$(basename "$d" .dll); cp "$d" "$OUT"/cli/; [ -f "$CLI/$b.pdb" ] && cp "$CLI/$b.pdb" "$OUT"/cli/; done
-# one notices file: the recovered 1.0.0 bill of materials, then the notices of the rebuilt modules, then the data they bundle
-{ cat "$R"/THIRD-PARTY-NOTICES.md; printf '\n\n'; cat docs/THIRD-PARTY-NOTICES.md; printf '\n\n'; cat docs/THIRD-PARTY-NOTICES.AnyPlace.md; } > "$OUT"/THIRD-PARTY-NOTICES.md
+# the notices file is the one complete docs/THIRD-PARTY-NOTICES.md (copied above); the optional signing step runs before the checksums are written
+bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package folder: $OUT ($(find "$OUT" -type f | wc -l) files)"
 TERRA="dotnet $OUT/cli/terra.dll"

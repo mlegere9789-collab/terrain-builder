@@ -82,7 +82,7 @@ public class TileDownloaderTests : IDisposable
 
 	private DownloadSettings Settings(FakeBlob blob)
 	{
-		return new DownloadSettings { OnlineAllowed = true, Folder = _dir, Http = blob, MinIntervalSeconds = 0, Delay = (t, c) => Task.CompletedTask };
+		return new DownloadSettings { OnlineAllowed = true, Folder = _dir, Http = blob, MinIntervalSeconds = 0, Delay = (t, c) => Task.CompletedTask, RestrictHosts = false };
 	}
 
 	private static TileRef Tile(string url, byte[] data, bool publishSha = true, long size = long.MinValue, string provider = "ch-swisstopo-swissalti3d")
@@ -299,9 +299,9 @@ public class TileDownloaderTests : IDisposable
 		string a = Path.Combine(_dir, "a.tif");
 		string b = Path.Combine(_dir, "b.tif");
 		string c = Path.Combine(_dir, "c.tif");
-		new ProvenanceFile { Credit = "Credit A" }.Write(a);
-		new ProvenanceFile { Credit = "Credit A" }.Write(b);
-		new ProvenanceFile { Credit = "Credit B" }.Write(c);
+		new ProvenanceFile { Credit = "Credit A", RecordChecked = "2026-12-20 ok" }.Write(a);
+		new ProvenanceFile { Credit = "Credit A", RecordChecked = "2026-12-20 ok" }.Write(b);
+		new ProvenanceFile { Credit = "Credit B", RecordChecked = "2026-12-20 ok" }.Write(c);
 		Assert.Equal("Credit A; Credit B", ProvenanceFile.CreditFor(new[] { a, b, c }));
 		Assert.Equal("", ProvenanceFile.CreditFor(new[] { Path.Combine(_dir, "none.tif") }));
 		File.WriteAllText(ProvenanceFile.PathFor(a), "not json");
@@ -312,7 +312,7 @@ public class TileDownloaderTests : IDisposable
 	public async Task ThePipelineTakesItsCreditFromTheRecordBesideTheFile()
 	{
 		string p = NoCountryDefaultsTests.WriteTile(_dir, "swiss_like.tif", "EPSG:2056", 2600000, 1199000);
-		new ProvenanceFile { Provider = "ch-swisstopo-swissalti3d", Credit = "Source: Federal Office of Topography swisstopo (swissALTI3D)" }.Write(p);
+		new ProvenanceFile { Provider = "ch-swisstopo-swissalti3d", Credit = "Source: Federal Office of Topography swisstopo (swissALTI3D)", RecordChecked = "2026-12-20 items answered" }.Write(p);
 		Job job = Terra.Pipeline.TerraApi.NewJob();
 		Terra.Pipeline.TerraApi.AddSource(job, p);
 		Terra.Pipeline.TerraApi.SetRectangle(job, 2600010, 1199010, 2600050, 1199050);
@@ -321,7 +321,7 @@ public class TileDownloaderTests : IDisposable
 		job.AcknowledgeAllWarnings = true;
 		using (Terra.Pipeline.PipelineResult res = Terra.Pipeline.PipelineRunner.Run(job))
 		{
-			Assert.Equal("Source: Federal Office of Topography swisstopo (swissALTI3D)", res.Job.Verify.Attribution);
+			Assert.Equal("Source: Federal Office of Topography swisstopo (swissALTI3D)", res.Job.Verify.EffectiveAttribution());
 			Assert.Equal("Source: Federal Office of Topography swisstopo (swissALTI3D)", res.Audit.Attribution);
 			Assert.Contains(res.Audit.Items, i => i.Id == "A-16" && i.Status == "INFO");
 		}

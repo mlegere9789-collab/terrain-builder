@@ -64,7 +64,8 @@ public sealed class TerrainRecent : TerraCommand
 					{
 						try
 						{
-							job = Job.FromJson(File.ReadAllText(recentEntry.Path));
+							job = Terra.Pipeline.TerraApi.LoadJob(recentEntry.Path);
+							if (Terra.Pipeline.TerraApi.LastLoadNotice != null) { RhinoApp.WriteLine(Terra.Pipeline.TerraApi.LastLoadNotice.ToString()); }
 						}
 						catch (Exception ex) when (((ex is IOException || ex is JsonException || ex is TerraException) ? 1 : 0) != 0)
 						{

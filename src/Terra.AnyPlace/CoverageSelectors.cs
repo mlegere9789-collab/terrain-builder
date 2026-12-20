@@ -104,7 +104,8 @@ internal static class CoverageSelectors
 			}
 			if (haveKey)
 			{
-				texts["key"] = Uri.EscapeDataString(key);
+				// the key itself never goes into an address that is stored or printed: the downloader puts it in at the moment of the request
+				texts["key"] = TileDownloader.KeyPlaceholder;
 			}
 			string url = TileSelector.Expand(p.Endpoint, nums, texts);
 			list.Add(new TileRef(p.Id + (area.CrossesAntimeridian ? "_part" + n.ToString(CultureInfo.InvariantCulture) : ""), url, p.Id, kind, part, -1, "", "", p.Crs));

@@ -302,7 +302,11 @@ internal static class TinCli
 
 	private static Job LoadJob(string[] a)
 	{
-		Job job = Job.FromJson(File.ReadAllText(a[1]));
+		Job job = TerraApi.LoadJob(a[1]);
+		if (TerraApi.LastLoadNotice != null)
+		{
+			Console.Error.WriteLine(TerraApi.LastLoadNotice.ToString());
+		}
 		Apply(job, a);
 		return job;
 	}

@@ -300,13 +300,14 @@ public class NoCountryDefaultsTests
 			using (PipelineRunner.Run(j1))
 			{
 			}
-			Assert.Equal(Credit.IgnLidarHdCredit, j1.Verify.Attribution);
+			Assert.Equal(Credit.IgnLidarHdCredit, j1.Verify.EffectiveAttribution());
+			Assert.Equal("", j1.Verify.Attribution); // the derived credit is never written into the setting
 			string other = WriteTile(dir, "plain.tif", "EPSG:32631", 500000, 5770000, 40, 0.5);
 			Job j2 = JobFor(other, 500000, 5770000, 40, 0.5);
 			using (PipelineRunner.Run(j2))
 			{
 			}
-			Assert.Equal("", j2.Verify.Attribution);
+			Assert.Equal("", j2.Verify.EffectiveAttribution());
 		}
 		finally
 		{

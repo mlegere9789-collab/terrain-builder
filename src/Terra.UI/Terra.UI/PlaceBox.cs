@@ -76,7 +76,7 @@ public sealed class PlaceBox : Panel
 		_status = new Label { Wrap = WrapMode.Word, TextColor = Color.FromArgb(Accessibility.Palette.HintText) };
 		_plan = new Label { Wrap = WrapMode.Word };
 		_auto = new CheckBox { Text = Loc.F("place.autozone", "?"), ToolTip = Loc.T("place.autozone.tip"), Visible = false };
-		_onlineSearch = new CheckBox { Text = Loc.T("place.online"), ToolTip = Loc.T("place.online.tip"), Checked = host.OnlineSearch };
+		_onlineSearch = new CheckBox { Text = Loc.T("place.online"), ToolTip = Loc.F("place.online.tip", new Uri(new GeocoderOptions().BaseUrl).Host), Checked = host.OnlineSearch };
 		_onlineData = new CheckBox { Text = Loc.T("place.onlinedata"), ToolTip = Loc.T("place.onlinedata.tip"), Checked = host.OnlineData };
 		_side = new NumericStepper { MinValue = 10, MaxValue = 100000, DecimalPlaces = 0, Increment = 50, Value = host.AreaSide, ToolTip = Loc.T("place.side") };
 		_onlineSearch.CheckedChanged += delegate
@@ -152,10 +152,10 @@ public sealed class PlaceBox : Panel
 		_status.Text = "...";
 		try
 		{
-			ResolveOptions ro = new ResolveOptions { OnlineAllowed = _host.OnlineSearch, French = Loc.French };
+			ResolveOptions ro = new ResolveOptions { OnlineAllowed = _host.OnlineSearch, French = Loc.French, SharedThrottle = true };
 			PlaceFix fix = null;
 			string error = null;
-			using (HttpClientGet http = new HttpClientGet())
+			using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => _host.OnlineSearch))
 			{
 				ro.Http = http;
 				try

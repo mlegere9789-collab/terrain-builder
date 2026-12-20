@@ -32,7 +32,7 @@ internal static class GeoCli
 		string text = Opt(a, "--job", "");
 		if (text.Length > 0)
 		{
-			job = Job.FromJson(File.ReadAllText(text));
+			job = Terra.Pipeline.TerraApi.LoadJob(text);
 			aoi = job.Aoi;
 		}
 		string text2 = Opt(a, "--aoi", "");
@@ -117,7 +117,8 @@ internal static class GeoCli
 			{
 				OnlineLookupEnabled = Flag(a, "--online")
 			};
-			using HttpClientGet http = new HttpClientGet();
+			bool onlineLookup = Flag(a, "--online");
+			using HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => onlineLookup);
 			string text2 = Opt(a, "--geocoder-url", "");
 			if (text2.Length > 0)
 			{
@@ -138,25 +139,25 @@ internal static class GeoCli
 		}
 		else
 		{
-			locationFix = LocationParser.Parse(string.Join(" ", a.Skip(1).TakeWhile((string x) => !x.StartsWith("--"))));
+			locationFix = LocationParser.Parse(string.Join(" ", a.Skip(1).TakeWhile((string x) => !x.StartsWith("--"))), Opt(a, "--crs", ""));
 		}
 		Console.WriteLine("format: " + locationFix.Format);
 		Console.WriteLine("latitude " + locationFix.Lat.ToString("0.000000", Inv) + "  longitude " + locationFix.Lon.ToString("0.000000", Inv));
-		Console.WriteLine("Lambert-93 X " + locationFix.X.ToString("0.00", Inv) + "  Y " + locationFix.Y.ToString("0.00", Inv));
+		Console.WriteLine(locationFix.Crs + " X " + locationFix.CrsX.ToString("0.00", Inv) + "  Y " + locationFix.CrsY.ToString("0.00", Inv));
+		if (locationFix.InMetropolitanFrance)
+		{
+			Console.WriteLine("Lambert-93 X " + locationFix.X.ToString("0.00", Inv) + "  Y " + locationFix.Y.ToString("0.00", Inv));
+		}
 		foreach (string note in locationFix.Notes)
 		{
 			Console.WriteLine("note: " + note);
-		}
-		if (!locationFix.InMetropolitanFrance)
-		{
-			Console.WriteLine("note: this position is outside metropolitan France; the Lambert-93 values are given for compatibility only. Use terra place for any place on Earth.");
 		}
 		Aoi aoi = locationFix.ToAoi(num, num);
 		Console.WriteLine($"AOI {num.ToString("0.###", Inv)} m square: {aoi.XMin.ToString("0.00", Inv)},{aoi.YMin.ToString("0.00", Inv)},{aoi.XMax.ToString("0.00", Inv)},{aoi.YMax.ToString("0.00", Inv)}");
 		string text3 = Opt(a, "--job", "");
 		if (text3.Length > 0)
 		{
-			Job job = (File.Exists(text3) ? Job.FromJson(File.ReadAllText(text3)) : new Job());
+			Job job = (File.Exists(text3) ? Terra.Pipeline.TerraApi.LoadJob(text3) : new Job());
 			job.Aoi = aoi;
 			File.WriteAllText(text3, job.ToJson());
 			Console.WriteLine("AOI written to " + text3);

@@ -25,6 +25,10 @@ public sealed class TerrainCity : TerraCommand
 		CityHost host = new CityHost(doc);
 		model.DocumentPointObjects = RhinoCity.CountPointSources(doc);
 		model.LoadProviders();
+		foreach (string suggestion in CrsSuggestionsFor(doc, job))
+		{
+			model.CrsSuggestions.Add(suggestion);
+		}
 		if (doc.Objects.GetSelectedObjects(false, false).Any((RhinoObject o) => RhinoCity.PointSources(doc, new RhinoObject[1] { o }).Count > 0))
 		{
 			model.SourceId = "document";
@@ -42,6 +46,37 @@ public sealed class TerrainCity : TerraCommand
 			return Result.Cancel;
 		}
 		return RunBuild(doc, model, host, job);
+	}
+
+	/// <summary>The systems offered for a file without one: the one already named for the model, then the UTM zone of the place or of the document's Earth anchor point.</summary>
+	private static IEnumerable<string> CrsSuggestionsFor(RhinoDoc doc, Job job)
+	{
+		List<string> list = new List<string>();
+		if (!string.IsNullOrWhiteSpace(job.Place.Crs))
+		{
+			list.Add(job.Place.Crs.Trim());
+		}
+		double lat = double.NaN;
+		double lon = double.NaN;
+		if (Terra.Geodesy.LocationParser.TryParse(job.Place.Position ?? "", out Terra.Geodesy.LocationFix fix, out string _, ""))
+		{
+			lat = fix.Lat;
+			lon = fix.Lon;
+		}
+		else if (doc.EarthAnchorPoint.EarthBasepointLatitude != 0.0 || doc.EarthAnchorPoint.EarthBasepointLongitude != 0.0)
+		{
+			lat = doc.EarthAnchorPoint.EarthBasepointLatitude;
+			lon = doc.EarthAnchorPoint.EarthBasepointLongitude;
+		}
+		if (!double.IsNaN(lat))
+		{
+			string utm = Terra.Geodesy.LocationParser.AutoUtmId(lat, lon);
+			if (!list.Contains(utm))
+			{
+				list.Add(utm);
+			}
+		}
+		return list;
 	}
 
 	/// <summary>The command-line form: source, detail, then the files.</summary>

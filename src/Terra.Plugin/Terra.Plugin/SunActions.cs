@@ -428,7 +428,7 @@ internal static class SunActions
 				RhinoSunApply.Apply(doc, SunHostValues.For(site, shot.UnixSeconds));
 				RhinoApp.Wait();
 				string path = IoPath.Combine(folder, shot.FileName());
-				bool ok = RhinoSunSeries.MakePicture(doc, path, o.ImageWidth, o.ImageHeight, SeriesCapture.Render, out SeriesCapture used);
+				bool ok = RhinoSunSeries.MakePicture(doc, path, o.ImageWidth, o.ImageHeight, SeriesCapture.Render, out SeriesCapture used, out bool needsScriptRunner);
 				if (!ok)
 				{
 					Say(Loc.F("sun.cmd.pictureFailed", shot.Index));
@@ -439,7 +439,7 @@ internal static class SunActions
 					files.Add(shot.FileName());
 					if (used != SeriesCapture.Render)
 					{
-						Say(Loc.T("sun.cmd.viewportUsed"));
+						Say(Loc.T(needsScriptRunner ? "sun.cmd.viewportNotRender" : "sun.cmd.viewportUsed"));
 					}
 				}
 			}

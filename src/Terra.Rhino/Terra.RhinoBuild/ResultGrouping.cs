@@ -64,6 +64,7 @@ public static class ResultGrouping
 				doc.Objects.Lock(item, true);
 			}
 		}
+		DocStateUndo.Remember(doc, "Terrain Builder lock", "Terra.Locked." + jobId);
 		doc.Strings.SetString("Terra.Locked." + jobId, lockThem ? "1" : "0");
 		return list.Count;
 	}
@@ -75,6 +76,7 @@ public static class ResultGrouping
 		{
 			doc.Objects.Unlock(item, true);
 		}
+		DocStateUndo.Remember(doc, "Terrain Builder lock", "Terra.Locked." + jobId);
 		doc.Strings.SetString("Terra.Locked." + jobId, "0");
 		return list.Count;
 	}

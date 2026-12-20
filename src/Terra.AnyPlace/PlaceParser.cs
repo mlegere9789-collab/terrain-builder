@@ -274,25 +274,38 @@ public static class PlaceParser
 		double e = Dbl(m.Groups["e"].Value.Replace(" ", ""));
 		double n = Dbl(m.Groups["n"].Value.Replace(" ", ""));
 		bool hasKeyword = m.Groups["kw"].Success && m.Groups["kw"].Value.Length > 0;
+		string utmReadNote = null;
 		string bandText = m.Groups["band"].Value;
 		string hemiText = m.Groups["hemi"].Success ? m.Groups["hemi"].Value : (m.Groups["hemi2"].Success ? m.Groups["hemi2"].Value : "");
 		bool south;
 		List<Msg> notes = new List<Msg>();
+		if (hemiText.Length == 0 && bandText.Length == 0 && !hasKeyword)
+		{
+			return null;
+		}
+		if (e < 100000.0 || e > 900000.0)
+		{
+			throw new FormatException("a UTM easting is between 100 000 and 900 000 m");
+		}
+		if (n < 0.0 || n > 10000000.0)
+		{
+			throw new FormatException("a UTM northing is between 0 and 10 000 000 m");
+		}
 		if (hemiText.Length > 0)
 		{
 			south = hemiText.StartsWith("s", StringComparison.OrdinalIgnoreCase);
+			if (!UtmZones.NorthingPossible(south, n))
+			{
+				throw new FormatException("UTM northing " + Num.F(n, 0) + " is impossible in the " + (south ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000, south of 80 S: 1 100 000 to 10 000 000); check north / south and the northing");
+			}
 		}
 		else if (bandText.Length > 0)
 		{
-			char band = char.ToUpperInvariant(bandText[0]);
-			if (band == 'N' || band == 'S')
+			// one letter: N or S name the hemisphere with the word UTM and are checked against the northing without it; other letters are latitude bands
+			south = UtmZones.ReadHemisphere(zone, bandText[0], hasKeyword, e, n, out string readNote);
+			if (readNote != null)
 			{
-				// "31N" and "UTM 19S" name the hemisphere (the usual spelling); other letters are latitude bands
-				south = band == 'S';
-			}
-			else
-			{
-				south = !UtmZones.IsNorthernBand(band);
+				utmReadNote = readNote;
 			}
 		}
 		else
@@ -303,26 +316,9 @@ public static class PlaceParser
 			}
 			throw new FormatException("say north or south (for example \"UTM 31 north 500000 5770000\") or give the latitude band letter");
 		}
-		if (e < 100000.0 || e > 900000.0)
-		{
-			throw new FormatException("a UTM easting is between 100 000 and 900 000 m");
-		}
-		if (n < 0.0 || n > 10000000.0)
-		{
-			throw new FormatException("a UTM northing is between 0 and 10 000 000 m");
-		}
 		(double lat, double lon) = UtmGrid.ToLonLat(new UtmGrid.Position(zone, south, e, n));
 		CheckRange(lat, lon);
-		if (bandText.Length > 0 && char.ToUpperInvariant(bandText[0]) != 'N' && char.ToUpperInvariant(bandText[0]) != 'S')
-		{
-			char band = char.ToUpperInvariant(bandText[0]);
-			double bs = UtmZones.BandSouth(band);
-			if (lat < bs - 0.01 || lat > bs + (band == 'X' ? 12.0 : 8.0) + 0.01)
-			{
-				throw new FormatException("the position is not inside latitude band " + band + " (" + Num.F(bs, 0) + " to " + Num.F(bs + (band == 'X' ? 12.0 : 8.0), 0) + " degrees)");
-			}
-		}
-		return Exact(lat, lon, PlaceKind.Utm, "UTM " + zone.ToString(Inv) + (south ? "S" : "N"), 1.0);
+		return Exact(lat, lon, PlaceKind.Utm, "UTM " + zone.ToString(Inv) + (south ? "S" : "N") + (utmReadNote == null ? "" : " (" + utmReadNote + ")"), 1.0);
 	}
 
 	// ------------------------------------------------------------------ latitude / longitude

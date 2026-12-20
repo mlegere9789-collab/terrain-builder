@@ -45,16 +45,20 @@ public static class LocationParser
 
 	private const string BandLetters = "CDEFGHJKLMNPQRSTUVWX";
 
-	public static LocationFix Parse(string text)
+	/// <summary>
+	/// Reads a typed position. A bare pair of large numbers is never taken for a national grid: it is read in <paramref name="projectedCrs"/> (the coordinate system of the
+	/// model, easting then northing) when one is given, and refused otherwise. Latitude/longitude, UTM, "EPSG:code x y" and "Lambert-93 x y" name their own system.
+	/// </summary>
+	public static LocationFix Parse(string text, string projectedCrs = "")
 	{
-		if (TryParse(text, out LocationFix fix, out string error))
+		if (TryParse(text, out LocationFix fix, out string error, projectedCrs))
 		{
 			return fix;
 		}
 		throw new TerraException(GeodesyMessages.E343(error));
 	}
 
-	public static bool TryParse(string text, out LocationFix? fix, out string error)
+	public static bool TryParse(string text, out LocationFix? fix, out string error, string projectedCrs = "")
 	{
 		fix = null;
 		error = "";
@@ -65,7 +69,7 @@ public static class LocationParser
 		}
 		try
 		{
-			fix = Interpret(text);
+			fix = Interpret(text, projectedCrs ?? "");
 			return true;
 		}
 		catch (FormatException ex)
@@ -128,7 +132,7 @@ public static class LocationParser
 		return stringBuilder.ToString().Replace("''", "\"");
 	}
 
-	private static LocationFix Interpret(string raw)
+	private static LocationFix Interpret(string raw, string assumedCrs)
 	{
 		string text = Clean(raw);
 		List<string> notes = new List<string>();
@@ -169,7 +173,7 @@ public static class LocationParser
 		Match match4 = Regex.Match(text, "^(?:e|x|east(?:ing)?)\\s*[:=]?\\s*([\\d.,\\s]+?)\\s*[,;]?\\s*(?:n|y|north(?:ing)?)\\s*[:=]?\\s*([\\d.,\\s]+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match4.Success && TryNum(match4.Groups[1].Value, out var v) && TryNum(match4.Groups[2].Value, out var v2) && Math.Abs(v) > 1000.0 && Math.Abs(v2) > 1000.0)
 		{
-			return Projected(CrsRegistry.Get("EPSG:2154"), v, v2, "Lambert-93 (E/N)", notes, autoOrder: true);
+			return Bare(assumedCrs, v, v2, "E/N", notes);
 		}
 		string text2 = Regex.Replace(text, "(?i)\\b(?:x|e|east(?:ing)?|y|n|north(?:ing)?)\\s*[:=]", " ", RegexOptions.CultureInvariant);
 		if ((!Regex.IsMatch(text2, "[°'\"NSEWnsew]|[a-zA-Z]{3,}", RegexOptions.CultureInvariant) || Regex.IsMatch(text, "(?i)\\b(?:x|y|easting|northing)\\b", RegexOptions.CultureInvariant)) && TryTwoNumbers(text2, out var a, out var b))
@@ -178,9 +182,25 @@ public static class LocationParser
 			{
 				return GeographicOrdered(a, b, "decimal degrees", notes);
 			}
-			return Projected(CrsRegistry.Get("EPSG:2154"), a, b, "Lambert-93 (recognised from the values)", notes, autoOrder: true);
+			return Bare(assumedCrs, a, b, "easting northing", notes);
 		}
 		return ParseGeographicText(text, notes);
+	}
+
+	/// <summary>A bare pair of projected numbers: read in the model's coordinate system when it is known, otherwise refused (never guessed to be a national grid).</summary>
+	private static LocationFix Bare(string assumedCrs, double x, double y, string what, List<string> notes)
+	{
+		if (string.IsNullOrWhiteSpace(assumedCrs))
+		{
+			throw new FormatException("a pair of large numbers needs its coordinate system: write 'EPSG:32631 500000 4800000' or 'UTM 31 north 500000 4800000', or latitude and longitude in degrees");
+		}
+		ICrs crs = CrsRegistry.Get(assumedCrs.Trim());
+		if (crs.Kind == CrsKind.Geographic)
+		{
+			throw new FormatException("the model's coordinate system " + crs.Id + " is in degrees; type latitude and longitude");
+		}
+		notes.Add("Read as " + what + " in " + crs.Id + ", the coordinate system of the model.");
+		return Projected(crs, x, y, crs.Id + " (" + what + ")", notes);
 	}
 
 	private static bool TryTwoNumbers(string s, out double a, out double b)
@@ -285,8 +305,65 @@ public static class LocationParser
 		{
 			throw new FormatException("longitude " + lon.ToString(Inv) + " is outside -180..180");
 		}
+		string utm = AutoUtmId(lat, lon);
+		var (ux, uy, _) = CrsTransformer.Create(CrsRegistry.Get("EPSG:4326"), CrsRegistry.Get(utm)).Transform(lon, lat);
+		(double lx, double ly) = LambertExtra(lat, lon);
+		string desc = $"{lat.ToString("0.000000", Inv)}, {lon.ToString("0.000000", Inv)}  ->  {utm} {ux.ToString("0.00", Inv)}, {uy.ToString("0.00", Inv)}";
+		return new LocationFix(lat, lon, lx, ly, format, desc, notes)
+		{
+			Crs = utm,
+			CrsX = ux,
+			CrsY = uy
+		};
+	}
+
+	/// <summary>The UTM system of a point: its 6-degree zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude. The polar caps use the same formula (UPS is not used).</summary>
+	public static string AutoUtmId(double lat, double lon)
+	{
+		int zone = (int)Math.Floor((lon + 180.0) / 6.0) + 1;
+		if (zone < 1)
+		{
+			zone = 1;
+		}
+		if (zone > 60)
+		{
+			zone = 60;
+		}
+		if (lat >= 56.0 && lat < 64.0 && lon >= 3.0 && lon < 12.0)
+		{
+			zone = 32;
+		}
+		else if (lat >= 72.0 && lat < 84.0)
+		{
+			if (lon >= 0.0 && lon < 9.0)
+			{
+				zone = 31;
+			}
+			else if (lon >= 9.0 && lon < 21.0)
+			{
+				zone = 33;
+			}
+			else if (lon >= 21.0 && lon < 33.0)
+			{
+				zone = 35;
+			}
+			else if (lon >= 33.0 && lon < 42.0)
+			{
+				zone = 37;
+			}
+		}
+		return "EPSG:" + ((lat >= 0.0 ? 32600 : 32700) + zone).ToString(Inv);
+	}
+
+	/// <summary>The Lambert-93 metres of a point, only for a point inside the box of metropolitan France; NaN elsewhere (the system is not meaningful there).</summary>
+	private static (double, double) LambertExtra(double lat, double lon)
+	{
+		if (lat < 41.0 || lat > 51.6 || lon < -5.6 || lon > 10.0)
+		{
+			return (double.NaN, double.NaN);
+		}
 		var (x, y, _) = CrsTransformer.Create(CrsRegistry.Get("EPSG:4258"), CrsRegistry.Get("EPSG:2154")).Transform(lon, lat);
-		return new LocationFix(lat, lon, x, y, format, $"{lat.ToString("0.000000", Inv)} N, {lon.ToString("0.000000", Inv)} E  ->  Lambert-93 {x.ToString("0.00", Inv)}, {y.ToString("0.00", Inv)}", notes);
+		return (x, y);
 	}
 
 	private static LocationFix GeographicOrdered(double a, double b, string format, List<string> notes)
@@ -303,24 +380,8 @@ public static class LocationParser
 		return Geographic(a, b, format, notes);
 	}
 
-	private static LocationFix Projected(ICrs crs, double x, double y, string format, List<string> notes, bool autoOrder = false)
+	private static LocationFix Projected(ICrs crs, double x, double y, string format, List<string> notes)
 	{
-		if (autoOrder)
-		{
-			bool flag = x >= 90000.0 && x <= 1300000.0 && y >= 6040000.0 && y <= 7130000.0;
-			bool flag2 = y >= 90000.0 && y <= 1300000.0 && x >= 6040000.0 && x <= 7130000.0;
-			if (!flag && flag2)
-			{
-				double num = y;
-				y = x;
-				x = num;
-				notes.Add("Northing came first; swapped to (easting, northing).");
-			}
-			else if (!flag)
-			{
-				throw new FormatException("the values are neither latitude/longitude nor Lambert-93 metres of metropolitan France (X 90 000..1 300 000, Y 6 040 000..7 130 000); give a CRS, e.g. 'EPSG:32631 500000 4800000' or 'UTM 31N 500000 4800000'");
-			}
-		}
 		CrsTransformer crsTransformer = CrsTransformer.Create(crs, CrsRegistry.Get("EPSG:4258"), new TransformOptions
 		{
 			AllowBallpark = true
@@ -330,21 +391,17 @@ public static class LocationParser
 		{
 			throw new FormatException("the coordinates are outside the validity of the coordinate system");
 		}
-		double x2 = x;
-		double y2 = y;
-		if (crs.Id != "EPSG:2154")
+		if (crsTransformer.Source.Notes.Any() && crsTransformer.AccuracyM > 0.0)
 		{
-			(double X, double Y, double Z) tuple2 = CrsTransformer.Create(CrsRegistry.Get("EPSG:4258"), CrsRegistry.Get("EPSG:2154")).Transform(num2, num3);
-			double item = tuple2.X;
-			double item2 = tuple2.Y;
-			x2 = item;
-			y2 = item2;
-			if (crsTransformer.Source.Notes.Any() && crsTransformer.AccuracyM > 0.0)
-			{
-				notes.Add("Datum shift accuracy about " + crsTransformer.AccuracyM.ToString("0.#", Inv) + " m.");
-			}
+			notes.Add("Datum shift accuracy about " + crsTransformer.AccuracyM.ToString("0.#", Inv) + " m.");
 		}
-		return new LocationFix(num3, num2, x2, y2, format, $"{crs.Id} {x.ToString("0.###", Inv)}, {y.ToString("0.###", Inv)}  ->  {num3.ToString("0.000000", Inv)} N, {num2.ToString("0.000000", Inv)} E", notes);
+		(double x2, double y2) = crs.Id == "EPSG:2154" ? (x, y) : LambertExtra(num3, num2);
+		return new LocationFix(num3, num2, x2, y2, format, $"{crs.Id} {x.ToString("0.###", Inv)}, {y.ToString("0.###", Inv)}  ->  {num3.ToString("0.000000", Inv)} N, {num2.ToString("0.000000", Inv)} E", notes)
+		{
+			Crs = crs.Id,
+			CrsX = x,
+			CrsY = y
+		};
 	}
 
 	private static LocationFix? ParseUtm(string t, List<string> notes)
@@ -373,27 +430,6 @@ public static class LocationParser
 			throw new FormatException("the UTM hemisphere or latitude band letter is missing");
 		}
 		bool flag2;
-		if (text2.Length > 0)
-		{
-			flag2 = text2.StartsWith("s");
-		}
-		else if (text.Length == 1 && flag && (text == "N" || text == "S"))
-		{
-			flag2 = text == "S";
-		}
-		else
-		{
-			if (text.Length != 1 || !"CDEFGHJKLMNPQRSTUVWX".Contains(text))
-			{
-				throw new FormatException("'" + text + "' is not a UTM latitude band (C-X without I and O) nor a hemisphere (N/S)");
-			}
-			flag2 = string.CompareOrdinal(text, "N") < 0;
-		}
-		if (text.Length == 1 && !flag && (text == "N" || text == "S"))
-		{
-			flag2 = false;
-			notes.Add($"'{text}' without the word UTM was read as the latitude band letter (northern hemisphere). Write 'UTM {num}{text}' or '{num}, south' for the southern hemisphere.");
-		}
 		if (num2 < 100000.0 || num2 > 900000.0)
 		{
 			throw new FormatException("UTM easting " + num2.ToString(Inv) + " is outside 100 000..900 000");
@@ -401,6 +437,23 @@ public static class LocationParser
 		if (num3 < 0.0 || num3 > 10000000.0)
 		{
 			throw new FormatException("UTM northing " + num3.ToString(Inv) + " is outside 0..10 000 000");
+		}
+		if (text2.Length > 0)
+		{
+			flag2 = text2.StartsWith("s");
+			if (!UtmZones.NorthingPossible(flag2, num3))
+			{
+				throw new FormatException("UTM northing " + num3.ToString(Inv) + " is impossible in the " + (flag2 ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000; south: 1 100 000 to 10 000 000). Check north / south and the northing.");
+			}
+		}
+		else
+		{
+			// one letter: a hemisphere (N/S, with or without the word UTM) or a latitude band; ambiguous cases are refused with a question
+			flag2 = UtmZones.ReadHemisphere(num, text[0], flag, num2, num3, out string utmNote);
+			if (utmNote != null)
+			{
+				notes.Add(utmNote);
+			}
 		}
 		return Projected(CrsParser.Utm(num, flag2), num2, num3, $"UTM zone {num}{(flag2 ? "S" : "N")}", notes);
 	}

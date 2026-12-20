@@ -168,7 +168,7 @@ public sealed class IntentDialog : Dialog<DialogAction>
 	private Control BuildLlm()
 	{
 		CheckBox enable = new CheckBox { Text = Loc.T("intent.ui.llm.enable"), Checked = _model.Options.LlmEnabled };
-		CheckBox agree = new CheckBox { Text = Loc.T("intent.ui.llm.consent"), Checked = _model.Options.LlmConsentVersion == LlmDisclosure.Version };
+		CheckBox agree = new CheckBox { Text = Loc.T("intent.ui.llm.consent"), Checked = LlmDisclosure.IsAgreed(_model.Options) };
 		Button show = new Button { Text = Loc.T("intent.ui.llm.what") };
 		show.Click += delegate
 		{

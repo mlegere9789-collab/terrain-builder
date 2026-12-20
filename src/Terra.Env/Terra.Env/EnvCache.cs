@@ -125,6 +125,11 @@ public sealed class EnvCache
 		lock (_lock)
 		{
 			Directory.CreateDirectory(Path.GetDirectoryName(path));
+			string marker = Path.Combine(Folder, MarkerName);
+			if (!File.Exists(marker))
+			{
+				File.WriteAllText(marker, "Saved answers of Terrain Builder's online services. Only files named like ab/<sha256>.json in this folder belong to it.\n", new UTF8Encoding(false));
+			}
 			string tmp = path + ".tmp";
 			File.WriteAllText(tmp, JsonSerializer.Serialize(entry), new UTF8Encoding(false));
 			if (File.Exists(path))
@@ -155,13 +160,54 @@ public sealed class EnvCache
 		}
 	}
 
+	private static readonly System.Text.RegularExpressions.Regex EntryName = new System.Text.RegularExpressions.Regex("^[0-9a-f]{64}\\.json$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	private static readonly System.Text.RegularExpressions.Regex ShardName = new System.Text.RegularExpressions.Regex("^[0-9a-f]{2}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>Name of the file that marks a folder as a cache this class wrote. Not required to read (older caches have none), always written.</summary>
+	public const string MarkerName = ".terrain-envcache";
+
+	/// <summary>
+	/// Only files the cache itself wrote: "ab/ab...64 hex.json" one level below the folder, that parse as an entry of format 1 and whose name is the key of
+	/// the provider and address they hold. Any other file in the folder (a user's own JSON, a saved report) is never listed, counted, pruned or cleared.
+	/// </summary>
 	private IEnumerable<string> Files()
 	{
+		List<string> list = new List<string>();
 		if (!Directory.Exists(Folder))
 		{
-			return new string[0];
+			return list;
 		}
-		return Directory.GetFiles(Folder, "*.json", SearchOption.AllDirectories).OrderBy((string f) => f, StringComparer.Ordinal).ToList();
+		foreach (string shard in Directory.GetDirectories(Folder))
+		{
+			string sn = Path.GetFileName(shard);
+			if (!ShardName.IsMatch(sn))
+			{
+				continue;
+			}
+			foreach (string f in Directory.GetFiles(shard, "*.json", SearchOption.TopDirectoryOnly))
+			{
+				string name = Path.GetFileName(f);
+				if (EntryName.IsMatch(name) && name.StartsWith(sn, StringComparison.Ordinal) && IsOwnEntry(f, name))
+				{
+					list.Add(f);
+				}
+			}
+		}
+		return list.OrderBy((string f) => f, StringComparer.Ordinal).ToList();
+	}
+
+	private static bool IsOwnEntry(string path, string name)
+	{
+		try
+		{
+			EnvCacheEntry e = JsonSerializer.Deserialize<EnvCacheEntry>(File.ReadAllText(path, Encoding.UTF8));
+			return e != null && e.Format == 1 && !string.IsNullOrEmpty(e.ProviderId) && !string.IsNullOrEmpty(e.Url) && Key(e.ProviderId, e.Url) + ".json" == name;
+		}
+		catch (Exception ex) when (ex is JsonException || ex is IOException || ex is UnauthorizedAccessException || ex is UriFormatException || ex is ArgumentException)
+		{
+			return false;
+		}
 	}
 
 	public int Count()
@@ -273,7 +319,7 @@ public sealed class EnvCache
 				{
 					try
 					{
-						if (Directory.GetFileSystemEntries(d).Length == 0)
+						if (ShardName.IsMatch(Path.GetFileName(d)) && Directory.GetFileSystemEntries(d).Length == 0)
 						{
 							Directory.Delete(d);
 						}

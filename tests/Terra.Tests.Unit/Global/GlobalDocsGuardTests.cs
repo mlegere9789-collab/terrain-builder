@@ -328,7 +328,7 @@ public class GlobalDocsGuardTests
 		Assert.Contains("package check", script);
 		Assert.Contains("packcheck", script);
 		Assert.Contains("package install", script);
-		Assert.Contains("THIRD-PARTY-NOTICES.AnyPlace.md", script);
+		Assert.Contains("TerraVersionSuffix", script);
 		// the placeholder address is announced until the owner names the project page: a warning when building, an error when publishing
 		Assert.Contains(m.Validate(true), x => x.Text.Contains(YakManifest.PlaceholderHost));
 	}

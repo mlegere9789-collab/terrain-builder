@@ -10,6 +10,9 @@ namespace Terra.UI;
 
 public sealed class TileMapView : Drawable
 {
+	/// <summary>Name of the coordinate system of the numbers shown under the map (empty when not known; nothing is assumed).</summary>
+	public string CrsLabel { get; set; } = "";
+
 	private enum Mode
 	{
 		None,
@@ -409,7 +412,7 @@ public sealed class TileMapView : Drawable
 			_ = _start;
 		}
 		graphics.DrawText(val, C(Accessibility.Palette.HintText), 6f, (float)(((Control)this).Height - 18), Loc.T((DrawShape == AoiShape.Polygon) ? "tile.click.poly" : "tile.click"));
-		graphics.DrawText(val, C(Accessibility.Palette.HintText), 6f, 4f, _hover ? MapText.Cursor(_cursor.x, _cursor.y) : (Loc.T("map.centre") + " " + MapText.Cursor(_vcx, _vcy)));
+		graphics.DrawText(val, C(Accessibility.Palette.HintText), 6f, 4f, _hover ? MapText.Cursor(_cursor.x, _cursor.y, CrsLabel) : (Loc.T("map.centre") + " " + MapText.Cursor(_vcx, _vcy, CrsLabel)));
 		DrawOverlayMessage(graphics, val, list.Count > 0);
 	}
 

@@ -87,10 +87,9 @@ public sealed class TerrainSectionProbe : TerraCommand
 			}
 			Ui.JobOf(doc, val2.Object(), out string jobId);
 			ModelTransform modelTransform = Ui.TransformOf(doc, jobId, val2.Object());
-			double us = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoUnits.Scale((UnitSystem)4, doc.ModelUnitSystem));
+			double us = ((modelTransform.Scale > 0.0) ? modelTransform.Scale : RhinoUnits.UnitsPerMetre(doc, out bool _));
 			double exag = ((modelTransform.Exaggeration > 0.0) ? modelTransform.Exaggeration : 1.0);
 			GetPoint a = new GetPoint();
-			a.AcceptNothing(true);
 			((GetBaseClass)a).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSectionProbe.1"));
 			if ((int)a.Get() == 8)
 			{
@@ -100,7 +99,6 @@ public sealed class TerrainSectionProbe : TerraCommand
 				Stopwatch sw = Stopwatch.StartNew();
 				double last = -1.0;
 				GetPoint b2 = new GetPoint();
-				b2.AcceptNothing(true);
 				((GetBaseClass)b2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSectionProbe.2"));
 				b2.SetBasePoint(((GetBaseClass)a).Point(), true);
 				b2.DrawLineFromPoint(((GetBaseClass)a).Point(), true);
@@ -118,7 +116,7 @@ public sealed class TerrainSectionProbe : TerraCommand
 						List<(double, double)> list2 = SectionProbe.Profile(mesh, ((GetBaseClass)a).Point(), e.CurrentPoint);
 						conduit.ProbeProfile = list2;
 						(double, double, double, double) tuple2 = SectionProbe.Stats(list2, exag);
-						conduit.ProbeText = System.FormattableString.Invariant($"length {tuple2.Item1 / us:F1} m   up {tuple2.Item2 / us:F1} m   down {tuple2.Item3 / us:F1} m   max slope {tuple2.Item4:F0} %");
+						conduit.ProbeText = $"length {tuple2.Item1 / us:F1} m   up {tuple2.Item2 / us:F1} m   down {tuple2.Item3 / us:F1} m   max slope {tuple2.Item4:F0} %";
 						SectionProbe.DrawGraph(((DrawEventArgs)e).Display, ((DrawEventArgs)e).Viewport.Bounds, list2, conduit.ProbeText);
 					}
 				};

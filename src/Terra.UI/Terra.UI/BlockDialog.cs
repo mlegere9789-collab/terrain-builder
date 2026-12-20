@@ -23,14 +23,15 @@ public sealed class BlockDialog : Dialog<string>
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a4: Expected O, but got Unknown
 		((Window)this).Title = Loc.T("block.title");
+		// resizable, clamped to the screen, and scrolling: a long explanation or many choices never push the buttons off a small screen
 		((Window)this).Resizable = true;
 		((Panel)this).Padding = (Padding)(12);
-		RectangleF workingArea = (Screen.PrimaryScreen != null) ? Screen.PrimaryScreen.WorkingArea : new RectangleF(0f, 0f, 1366f, 768f);
-		WindowPlacement.Rect rect = WindowPlacement.Compute(null, workingArea.X, workingArea.Y, workingArea.Width, workingArea.Height, 380, 240, 540, 380);
+		RectangleF wa = Screen.PrimaryScreen.WorkingArea;
+		WindowPlacement.Rect placement = WindowPlacement.Compute(null, wa.X, wa.Y, wa.Width, wa.Height, 420, 240, 520, 420);
 		((Window)this).AutoSize = false;
-		((Panel)this).MinimumSize = new Size(rect.MinWidth, rect.MinHeight);
-		((Control)this).Size = new Size(rect.Width, rect.Height);
-		((Window)this).Location = new Point(rect.X, rect.Y);
+		((Panel)this).MinimumSize = new Size(placement.MinWidth, placement.MinHeight);
+		((Control)this).Size = new Size(placement.Width, placement.Height);
+		((Window)this).Location = new Point(placement.X, placement.Y);
 		Label val = new Label
 		{
 			Text = explanation,
@@ -41,7 +42,6 @@ public sealed class BlockDialog : Dialog<string>
 			Orientation = (Orientation)1,
 			Spacing = 6
 		};
-		Button abort = null;
 		foreach (BlockFix fix in fixes)
 		{
 			Button val3 = new Button
@@ -57,26 +57,13 @@ public sealed class BlockDialog : Dialog<string>
 			{
 				base.Close(id);
 			};
-			if (fix.Id == "cancel")
+			if (fix.Action == BlockFixAction.Cancel)
 			{
-				abort = val3;
+				((Dialog)this).AbortButton = val3; // Esc takes the way out
 			}
 			val2.Items.Add((StackLayoutItem)((Control)(object)val3));
 		}
-		if (abort == null)
-		{
-			abort = new Button
-			{
-				Text = Loc.T("block.exit")
-			};
-			abort.Click += delegate
-			{
-				base.Close("cancel");
-			};
-			val2.Items.Add((StackLayoutItem)((Control)(object)abort));
-		}
-		((Panel)this).Content = (Control)(object)FormLayout.Scroll((Control)(object)FormLayout.Column((Control)val, (Control)val2));
-		((Dialog)this).AbortButton = abort;
+		((Panel)this).Content = (Control)(object)FormLayout.Scroll(FormLayout.Column((Control)val, (Control)val2));
 		((Window)this).Closed += delegate
 		{
 		};

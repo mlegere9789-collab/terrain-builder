@@ -66,7 +66,7 @@ public static class NurbsPatches
 			NurbsSurface val = NurbsSurface.CreateThroughPoints((IEnumerable<Point3d>)list2, num11, num12, NurbsLayout.PatchDegree(num11, degree), NurbsLayout.PatchDegree(num12, degree), false, false);
 			if (val == null)
 			{
-				throw new TerraException(new Msg("E501", Severity.Block, "NurbsSurface.CreateThroughPoints failed.", $"block {num5}-{num6} x {num3}-{num4}", "Use a mesh mode."));
+				throw new TerraException(new Msg("E501", Severity.Block, "The smooth surface could not be built.", $"block {num5}-{num6} x {num3}-{num4}", "Use a mesh mode."));
 			}
 			int num13 = 0;
 			Point3d val3;

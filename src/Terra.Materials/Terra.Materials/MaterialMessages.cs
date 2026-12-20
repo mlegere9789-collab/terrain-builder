@@ -18,7 +18,7 @@ public static class MaterialMessages
 
 	public static Msg E1302(string id, int size, string reason)
 	{
-		return new Msg("E1302", Severity.Block, "The textures of '" + id + "' could not be baked.", size.ToString(CultureInfo.InvariantCulture) + " px, " + reason, "Choose a smaller texture size in the settings (Materials.TextureSize) or close other programs to free memory.");
+		return new Msg("E1302", Severity.Block, "The textures of '" + id + "' could not be baked.", size.ToString(CultureInfo.InvariantCulture) + " px, " + reason, "Choose a smaller texture size in the settings (\"Texture quality (pixels)\") or close other programs to free memory.");
 	}
 
 	public static Msg E1303(string id, string suggestions)
@@ -28,12 +28,12 @@ public static class MaterialMessages
 
 	public static Msg W1304(int faces)
 	{
-		return new Msg("W1304", Severity.Warn, "A face of a polysurface was picked, but the material was applied to the whole object.", faces.ToString(CultureInfo.InvariantCulture), "Switch on Materials.SplitPickedFaces to split the picked faces off, or extract the faces first with ExtractSrf.");
+		return new Msg("W1304", Severity.Warn, "A face of a polysurface was picked, but the material was applied to the whole object.", faces.ToString(CultureInfo.InvariantCulture), "Switch on \"Split off a picked face\" to split the picked faces off, or extract the faces first with ExtractSrf.");
 	}
 
 	public static Msg W1305(double megabytes)
 	{
-		return new Msg("W1305", Severity.Warn, "The textures embedded in the document make it larger.", megabytes.ToString("0.#", CultureInfo.InvariantCulture) + " MB", "Use a smaller texture size (Materials.TextureSize) or reuse one material on several objects.");
+		return new Msg("W1305", Severity.Warn, "The textures embedded in the document make it larger.", megabytes.ToString("0.#", CultureInfo.InvariantCulture) + " MB", "Use a smaller texture size (\"Texture quality (pixels)\") or reuse one material on several objects.");
 	}
 
 	public static Msg W1306(string previous)

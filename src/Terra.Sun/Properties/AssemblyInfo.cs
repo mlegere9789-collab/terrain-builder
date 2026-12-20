@@ -6,5 +6,3 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyProduct("Terra.Sun")]
 [assembly: AssemblyTitle("Terra.Sun")]
 [assembly: InternalsVisibleTo("Terra.Tests.Unit")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]

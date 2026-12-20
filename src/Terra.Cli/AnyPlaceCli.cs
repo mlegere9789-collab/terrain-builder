@@ -102,7 +102,7 @@ internal static class AnyPlaceCli
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
 		PlaceFix fix;
-		using (HttpClientGet http = new HttpClientGet())
+		using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => online))
 		{
 			fix = PlaceResolver.ResolveAsync(text, new ResolveOptions { OnlineAllowed = online, Http = http, French = Localization.French }).GetAwaiter().GetResult();
 		}
@@ -124,7 +124,7 @@ internal static class AnyPlaceCli
 			string jobPath = Opt(a, "--job", "");
 			if (jobPath.Length > 0)
 			{
-				Job job = File.Exists(jobPath) ? Job.FromJson(File.ReadAllText(jobPath)) : new Job();
+				Job job = File.Exists(jobPath) ? Terra.Pipeline.TerraApi.LoadJob(jobPath) : new Job();
 				PlaceWorkflow.Record(job, fix, text, side, area, true);
 				File.WriteAllText(jobPath, job.ToJson());
 				Console.WriteLine("written to " + jobPath);
@@ -182,11 +182,12 @@ internal static class AnyPlaceCli
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
 		bool online = Flag(a, "--online");
+		NetworkGate.SetOnlineDataSource(() => online);
 		PlaceFix fix = PlaceParser.Parse(text);
 		GeoBox area = GeoBox.Around(fix.Lat, fix.Lon, side, side);
 		ProviderKind kind = Opt(a, "--kind", "").Length > 0 ? KindOf(Opt(a, "--kind", "")) : ProviderKind.None;
 		TileSelection sel;
-		using (HttpClientGet http = new HttpClientGet())
+		using (HttpClientGet http = new HttpClientGet(null, ProviderHosts.RedirectAllowed))
 		{
 			SelectionContext ctx = new SelectionContext { OnlineAllowed = online, Http = http, CacheDir = Opt(a, "--cache", "") };
 			sel = TileSelector.SelectAsync(p, area, ctx, default(System.Threading.CancellationToken), kind).GetAwaiter().GetResult();
@@ -217,12 +218,12 @@ internal static class AnyPlaceCli
 			IReadOnlyList<DownloadOutcome> r;
 			using (HttpBlobGet blob = new HttpBlobGet())
 			{
-				r = TileDownloader.DownloadAsync(sel.Tiles, new DownloadSettings { OnlineAllowed = true, Http = blob, Folder = folder, OnProgress = pr => Console.Error.Write("\r" + pr.Index.ToString(Inv) + "/" + pr.Count.ToString(Inv) + " " + pr.File + "   ") }).GetAwaiter().GetResult();
+				r = TileDownloader.DownloadAsync(sel.Tiles, new DownloadSettings { OnlineAllowed = online, Http = blob, Folder = folder, OnProgress = pr => Console.Error.Write("\r" + pr.Index.ToString(Inv) + "/" + pr.Count.ToString(Inv) + " " + pr.File + "   ") }).GetAwaiter().GetResult();
 			}
 			Console.Error.WriteLine();
 			foreach (DownloadOutcome o in r)
 			{
-				Console.WriteLine(o.State.ToString().PadRight(12) + " " + o.Tile.FileName + (o.Sha256.Length > 0 ? "  sha256 " + o.Sha256 : "") + (o.Problem != null ? "  " + o.Problem : ""));
+				Console.WriteLine(o.State.ToString().PadRight(12) + " " + TileDownloader.StoreName(o.Tile) + (o.Sha256.Length > 0 ? "  sha256 " + o.Sha256 : "") + (o.Problem != null ? "  " + o.Problem : ""));
 			}
 			Console.WriteLine(Credit.Line(string.Join("; ", ProviderRegistry.Credits(new[] { p }))));
 			return r.All(o => o.State == DownloadState.Downloaded || o.State == DownloadState.AlreadyHave) ? 0 : 2;
@@ -235,8 +236,20 @@ internal static class AnyPlaceCli
 		string verb = a.Length > 1 ? a[1] : "help";
 		switch (verb)
 		{
+		case "diagnose":
+		{
+			// the start-up report for a folder of Terrain Builder files (use it when Rhino could not load the plug-in: docs/APP_CONTROL.md)
+			string folder = a.Length > 2 && !a[2].StartsWith("--", StringComparison.Ordinal) ? a[2] : "";
+			if (folder.Length == 0 || !Directory.Exists(folder))
+			{
+				Console.Error.WriteLine("usage: terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
+				return 1;
+			}
+			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr")));
+			return 0;
+		}
 		case "manifest":
-			Console.Write(TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
+			Console.Write(TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
 			return 0;
 		case "build":
 		{
@@ -244,10 +257,10 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir]");
+				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir]");
 				return 1;
 			}
-			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
+			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
 			if (spec.IconFile.Length == 0)
 			{
 				spec.Manifest.Icon = "";

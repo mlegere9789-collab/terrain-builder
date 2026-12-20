@@ -36,7 +36,7 @@ public static class PresetCli
 		case "export":
 			if (list.Count >= 2)
 			{
-				SettingsPreset settingsPreset = SettingsPreset.FromJob(Job.FromJson(File.ReadAllText(list[0])), (Opt(a, "--name").Length > 0) ? Opt(a, "--name") : Path.GetFileNameWithoutExtension(list[1]), Opt(a, "--description"), Opt(a, "--author"));
+				SettingsPreset settingsPreset = SettingsPreset.FromJob(Terra.Pipeline.TerraApi.LoadJob(list[0]), (Opt(a, "--name").Length > 0) ? Opt(a, "--name") : Path.GetFileNameWithoutExtension(list[1]), Opt(a, "--description"), Opt(a, "--author"));
 				settingsPreset.Save(list[1]);
 				Console.WriteLine($"wrote {list[1]}: {settingsPreset.Values.Count} settings");
 				return 0;
@@ -46,7 +46,7 @@ public static class PresetCli
 			if (list.Count >= 2)
 			{
 				SettingsPreset.ImportResult importResult2 = SettingsPreset.Load(list[0]);
-				Job job = Job.FromJson(File.ReadAllText(list[1]));
+				Job job = Terra.Pipeline.TerraApi.LoadJob(list[1]);
 				importResult2.Preset.ApplyTo(job);
 				File.WriteAllText(list[1], job.ToJson());
 				Console.WriteLine($"applied '{importResult2.Preset.Name}' ({importResult2.Preset.Values.Count} settings) to {list[1]}");

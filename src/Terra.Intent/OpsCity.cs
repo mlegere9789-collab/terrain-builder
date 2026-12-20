@@ -306,7 +306,7 @@ public sealed class CityUpdateOp : IntentOperation
 					return StepResult.Fail(OpHelp.B("This session cannot update the city.", "Cette session ne peut pas mettre à jour la ville."));
 				}
 				int n = h.Run(r);
-				return n >= 0 ? StepResult.Done(n, OpHelp.B("City updated.", "Ville mise à jour.")) : StepResult.Fail(OpHelp.B("The city could not be updated.", "La ville n'a pas pu être mise à jour."));
+				return n >= 0 ? StepResult.Done(n, OpHelp.B("The city update starts as soon as this command ends.", "La mise à jour de la ville démarre dès que cette commande est terminée.")) : StepResult.Fail(OpHelp.B("The city update could not be started.", "La mise à jour de la ville n'a pas pu être démarrée."));
 			}
 		});
 	}
@@ -423,7 +423,7 @@ public sealed class CityReportOp : IntentOperation
 					return StepResult.Fail(OpHelp.B("This session cannot show the city report.", "Cette session ne peut pas montrer le rapport de la ville."));
 				}
 				h.Run(r);
-				return StepResult.Done(0, OpHelp.B("Report shown.", "Rapport affiché."));
+				return StepResult.Done(0, OpHelp.B("The city report opens as soon as this command ends.", "Le rapport de la ville s'ouvre dès que cette commande est terminée."));
 			}
 		});
 	}
@@ -470,7 +470,7 @@ public sealed class CityBuildOp : IntentOperation
 					return StepResult.Fail(OpHelp.B("This session cannot build the city.", "Cette session ne peut pas construire la ville."));
 				}
 				int n = h.Run(r);
-				return n >= 0 ? StepResult.Done(n, OpHelp.B("City built.", "Ville construite.")) : StepResult.Fail(OpHelp.B("The city was not built.", "La ville n'a pas été construite."));
+				return n >= 0 ? StepResult.Done(n, OpHelp.B("The city builder opens as soon as this command ends.", "Le constructeur de ville s'ouvre dès que cette commande est terminée.")) : StepResult.Fail(OpHelp.B("The city builder could not be started.", "Le constructeur de ville n'a pas pu être démarré."));
 			}
 		});
 	}

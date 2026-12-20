@@ -144,13 +144,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			}
 			else if (index == num3)
 			{
-				SurfaceOptions surface = job.Surface;
-				surface.Mode = job.Surface.Mode switch
-				{
-					SurfaceMode.ExactGrid => SurfaceMode.AdaptiveTin, 
-					SurfaceMode.AdaptiveTin => SurfaceMode.NurbsPatches, 
-					_ => SurfaceMode.ExactGrid, 
-				};
+				// every surface mode in turn (the old three-way switch sent PointCloudTin back to ExactGrid and could never reach it)
+				job.Surface.Mode = OptionCycle.Next(job.Surface.Mode);
 			}
 			else if (index == num4)
 			{
@@ -169,11 +164,12 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			}
 			else if (index == num5)
 			{
-				job.Surface.Diagonal = (DiagonalRule)((int)(job.Surface.Diagonal + 1) % 5);
+				job.Surface.Diagonal = OptionCycle.Next(job.Surface.Diagonal);
 			}
 			else if (index == num6)
 			{
-				job.Surface.Nodata = (NodataPolicy)((int)(job.Surface.Nodata + 1) % 3);
+				// every gap policy in turn; "OtherSource" only when a fill source file is set (it cannot work without one)
+				job.Surface.Nodata = OptionCycle.Next(job.Surface.Nodata, (NodataPolicy p) => p != NodataPolicy.OtherSource || job.DataOps.Fill.OtherSourcePath.Length > 0);
 			}
 			else if (index == num7)
 			{
@@ -392,7 +388,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 				if (text3 != null)
 				{
 					text = text3;
-					job = Job.FromJson(File.ReadAllText(text));
+					job = Terra.Pipeline.TerraApi.LoadJob(text);
+					if (Terra.Pipeline.TerraApi.LastLoadNotice != null) { RhinoApp.WriteLine(Terra.Pipeline.TerraApi.LastLoadNotice.ToString()); }
 				}
 			}
 		}

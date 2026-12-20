@@ -17,7 +17,6 @@ public sealed class VerifyOptions
 	/// <summary>Credit of the data, written into reports and exports. Empty = taken from the data's provenance when it is recognised (the audit item A-16 says what happens).</summary>
 	public string Attribution { get; set; } = "";
 
-
 	public string[] ReverifyExports { get; set; } = new string[3] { "dxf", "step", "3dm" };
 
 

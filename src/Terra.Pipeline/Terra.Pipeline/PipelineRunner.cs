@@ -137,15 +137,9 @@ public static class PipelineRunner
 			{
 				ao2 = new AuditOptions();
 			}
-			if (string.IsNullOrWhiteSpace(job.Verify.Attribution))
-			{
-				// credit from provenance: the record the data finder wrote beside each downloaded file
-				string recorded = ProvenanceFile.CreditFor(job.Sources.Select((JobSource q) => q.Path));
-				if (recorded.Length > 0)
-				{
-					job.Verify.Attribution = recorded;
-				}
-			}
+			// credit from provenance: the record the data finder wrote beside each downloaded file, recomputed on every run (never stored in the setting)
+			job.Verify.DerivedCredits().Clear();
+			job.Verify.DerivedCredits().AddRange(ProvenanceFile.CreditsFor(job.Sources.Select((JobSource q) => q.Path)));
 			ao2.AllowResampling = job.DataOps.Resample.Policy != ResamplePolicy.Block;
 			PipelinePolicy.ApplyJob(ao2, job);
 			AuditOptions auditOptions = ao2;
@@ -280,9 +274,9 @@ public static class PipelineRunner
 					elevationSource = null;
 				}
 				AuditReport auditReport2 = ((list.Count > 0) ? Auditor.Run(auditInfos, mosaicSource, ao2) : new AuditReport(new List<AuditItem>(), list, null, null, SeamRatioOk: true, ""));
-				if (string.IsNullOrWhiteSpace(job.Verify.Attribution) && !string.IsNullOrWhiteSpace(auditReport2.Attribution))
+				if (string.IsNullOrWhiteSpace(job.Verify.EffectiveAttribution()) && !string.IsNullOrWhiteSpace(auditReport2.Attribution))
 				{
-					job.Verify.Attribution = auditReport2.Attribution;
+					job.Verify.DerivedCredits().Add(auditReport2.Attribution);
 				}
 				if (list5.Count > 0)
 				{
@@ -988,7 +982,7 @@ public static class PipelineRunner
 						string name = LayerScheme.Name(part.Name, part.Surface.ModeLabel, job2.Surface.MaxError, res.Transform.Exaggeration, null);
 						verifyContext = new VerifyContext
 						{
-							Attribution = job2.Verify.Attribution ?? "",
+							Attribution = job2.Verify.EffectiveAttribution() ?? "",
 							Mode = part.Surface.ModeLabel,
 							Tolerance = job2.Verify.Tolerance + part.PrecisionTolerance,
 							PrecisionTolerance = part.PrecisionTolerance,
@@ -1207,7 +1201,7 @@ public static class PipelineRunner
 			}
 			if (geoImage.CrsId != "EPSG:2154" && geoImage.CrsId.Length > 0)
 			{
-				res.Log.Add("photo", "WGS84, ETRS89 and RGF93 are treated as the same datum (they differ by less than a metre in France).");
+				res.Log.Add("photo", "WGS84, ETRS89 and RGF93 are treated as the same datum (they differ by about a metre or less).");
 			}
 			list.Add(geoImage);
 		}
@@ -1326,7 +1320,7 @@ public static class PipelineRunner
 		IReadOnlyList<DiagonalRuleRow> ruleTable = res.RuleTable;
 		return new VerifyContext
 		{
-			Attribution = job.Verify.Attribution ?? "",
+			Attribution = job.Verify.EffectiveAttribution() ?? "",
 			Mode = part.Surface.ModeLabel,
 			Tolerance = job.Verify.Tolerance + part.PrecisionTolerance,
 			PrecisionTolerance = part.PrecisionTolerance,

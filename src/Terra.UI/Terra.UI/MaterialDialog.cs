@@ -93,6 +93,12 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 
 	private TabControl _tabs;
 
+	private readonly Panel _buttonHost = new Panel();
+
+	private StackLayout _materialButtons;
+
+	private StackLayout _skyButtons;
+
 	private bool _loading;
 
 	private string _currentSky;
@@ -117,9 +123,29 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		_tabs = new TabControl();
 		_tabs.Pages.Add(new TabPage { Text = Loc.T("mat.dlg.tab.material"), Content = new Scrollable { Border = BorderType.None, ExpandContentWidth = true, ExpandContentHeight = false, Content = BuildMaterialTab() } });
 		_tabs.Pages.Add(new TabPage { Text = Loc.T("mat.dlg.tab.sky"), Content = new Scrollable { Border = BorderType.None, ExpandContentWidth = true, ExpandContentHeight = false, Content = BuildSkyTab() } });
-		Content = _tabs;
+		// the buttons sit outside the scrolling tabs, so Apply and Close stay in view on a small screen at large text
+		_tabs.SelectedIndexChanged += delegate { ShowButtonsFor(_tabs.SelectedIndex); };
+		Content = new TableLayout
+		{
+			Spacing = new Size(6, 6),
+			Rows =
+			{
+				new TableRow(_tabs) { ScaleHeight = true },
+				new TableRow(_buttonHost)
+			}
+		};
 		_tabs.SelectedIndex = startOnSky ? 1 : 0;
+		ShowButtonsFor(_tabs.SelectedIndex);
 		Load(_o);
+	}
+
+	private void ShowButtonsFor(int tab)
+	{
+		_buttonHost.Content = tab == 1 ? _skyButtons : _materialButtons;
+		if (_closeButtons != null && _closeButtons.Count == 2)
+		{
+			AbortButton = _closeButtons[tab == 1 ? 1 : 0];
+		}
 	}
 
 	private static MaterialOptions Clone(MaterialOptions o)
@@ -143,10 +169,13 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		}
 		if (action == MaterialDialogAction.Close)
 		{
-			AbortButton = b;
+			// Esc closes the window: the Close button of the page that is showing is the abort button (see ShowButtonsFor)
+			(_closeButtons ??= new List<Button>()).Add(b);
 		}
 		return b;
 	}
+
+	private List<Button> _closeButtons;
 
 	private void Finish(MaterialDialogAction action)
 	{
@@ -286,6 +315,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 			Content = new TableLayout { Spacing = new Size(6, 6), Rows = { new TableRow(_vary), new TableRow(_auto), new TableRow(_split), new TableRow(Row("mat.dlg.seed", _seed, "mat.dlg.seed.tip")) } }
 		};
 		StackLayout buttons = new StackLayout { Orientation = Orientation.Horizontal, Spacing = 6 };
+		_materialButtons = buttons; // shown below the scrolling tabs, never inside them
 		buttons.Items.Add(Btn("mat.dlg.apply", MaterialDialogAction.Apply, true));
 		buttons.Items.Add(Btn("mat.dlg.pick", MaterialDialogAction.Pick));
 		buttons.Items.Add(Btn("mat.dlg.undo", MaterialDialogAction.Undo));
@@ -301,7 +331,6 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 				new TableRow(new TableLayout { Spacing = new Size(12, 6), Rows = { new TableRow(new TableCell(left, true), new TableCell(right, false)) } }),
 				new TableRow(settings),
 				new TableRow(more),
-				new TableRow(buttons),
 				new TableRow()
 			}
 		};
@@ -343,6 +372,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 			}
 		};
 		StackLayout buttons = new StackLayout { Orientation = Orientation.Horizontal, Spacing = 6 };
+		_skyButtons = buttons;
 		buttons.Items.Add(Btn("mat.dlg.sky.apply", MaterialDialogAction.ApplySky, false));
 		buttons.Items.Add(Btn("mat.dlg.close", MaterialDialogAction.Close));
 		return new TableLayout
@@ -356,7 +386,6 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 				new TableRow(Row("mat.dlg.sky.size", _skyWidth, "mat.dlg.sky.size.tip")),
 				new TableRow(Row("mat.dlg.sky.exposure", _skyExposure, "mat.dlg.sky.exposure.tip")),
 				new TableRow(_skyLight),
-				new TableRow(buttons),
 				new TableRow()
 			}
 		};

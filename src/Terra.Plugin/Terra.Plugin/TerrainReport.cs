@@ -36,9 +36,9 @@ public sealed class TerrainReport : TerraCommand
 			List<Rhino.UI.LocalizeStringPair> items = new List<Rhino.UI.LocalizeStringPair>();
 			foreach (string n in names)
 			{
-				items.Add(new Rhino.UI.LocalizeStringPair(n, Loc.T("env.enum.EnvAction." + n)));
+				items.Add(OptionPair.Of(n, Loc.T("env.enum.EnvAction." + n)));
 			}
-			int listIndex = get.AddOptionList(new Rhino.UI.LocalizeStringPair("Action", Loc.T("env.opt.Action")), items, Array.IndexOf(names, action.ToString()));
+			int listIndex = OptionPair.Added(get.AddOptionList(OptionPair.Of("Action", Loc.T("env.opt.Action")), items, Array.IndexOf(names, action.ToString())), "Action");
 			while (true)
 			{
 				GetResult r = get.Get();

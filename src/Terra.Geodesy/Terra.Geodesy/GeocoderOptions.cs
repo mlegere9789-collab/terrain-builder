@@ -10,10 +10,13 @@ public sealed class GeocoderOptions
 
 	public bool OnlineLookupEnabled { get; set; }
 
+	/// <summary>Throttle clock and saved answers; null = private to the geocoder. The plug-in passes <see cref="GeocoderState.ProcessWide"/> so the one-request-per-second rule holds across searches.</summary>
+	public GeocoderState State { get; set; }
+
 	public string BaseUrl { get; set; } = "https://nominatim.openstreetmap.org";
 
 
-	public string UserAgent { get; set; } = "TerrainBuilder/1.0.1 (Rhino plug-in; OpenStreetMap Nominatim place search)";
+	public string UserAgent { get; set; } = "TerrainBuilder/" + Terra.Core.ProductVersion.Short + " (Rhino plug-in; OpenStreetMap Nominatim place search)";
 
 
 	public TimeSpan MinInterval { get; set; } = TimeSpan.FromSeconds(1.0);

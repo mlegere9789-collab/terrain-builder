@@ -82,6 +82,15 @@ internal static class PointsCli
 		};
 		bool allowInsecureHttp = Flag(a, "--allow-http");
 		bool offline = Flag(a, "--offline");
+		if (!offline && !Flag(a, "--online"))
+		{
+			Console.Error.WriteLine(NetworkGate.Refused("data.geopf.fr").ToString() + "  (add --online to allow the request, or --offline to use saved copies only)");
+			return 2;
+		}
+		if (!offline)
+		{
+			NetworkGate.SetOnlineDataSource(() => true);
+		}
 		IgnServiceOptions ignServiceOptions = new IgnServiceOptions
 		{
 			AllowInsecureHttp = allowInsecureHttp
@@ -89,6 +98,11 @@ internal static class PointsCli
 		string text3 = Opt(a, "--wfs", "");
 		if (text3 != null && text3.Length > 0)
 		{
+			if (!NetworkGate.IsIgnEndpoint(text3))
+			{
+				Console.Error.WriteLine(ImageryMessages.E1121(text3).ToString());
+				return 2;
+			}
 			ignServiceOptions.WfsUrl = text3;
 		}
 		string text4 = Opt(a, "--layer", "");
@@ -96,10 +110,7 @@ internal static class PointsCli
 		{
 			ignServiceOptions.Layers[ignProduct] = text4;
 		}
-		using HttpClient http = new HttpClient
-		{
-			Timeout = TimeSpan.FromSeconds(120.0)
-		};
+		using HttpClient http = SafeHttp.NewClient(TimeSpan.FromSeconds(120.0), (Uri from, Uri to) => NetworkGate.IsIgnEndpoint(to.AbsoluteUri) || SafeHttp.SameSiteHttps(from, to));
 		string cacheDir = Opt(a, "--cache", Path.Combine((text2.Length > 0) ? text2 : ".", ".terra-index"));
 		string text5 = Opt(a, "--max-rate", "");
 		RequestThrottle throttle = new RequestThrottle((text5 != null && text5.Length > 0) ? double.Parse(text5, CultureInfo.InvariantCulture) : new DownloadOptions().MaxRequestsPerSecond);

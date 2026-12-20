@@ -96,7 +96,7 @@ internal static class FloraCommon
 
 	public static LocalizeStringPair Opt(string english, string key)
 	{
-		return new LocalizeStringPair(english, Loc.T(key));
+		return OptionPair.Of(english, Loc.T(key));
 	}
 
 	/// <summary>Asks for a curve (closed when required). Offers Back and Exit; Enter skips when allowSkip.</summary>

@@ -31,7 +31,7 @@ public class EnvTransportTests
 
 	private static HttpEnvTransport Transport(Stub s)
 	{
-		return new HttpEnvTransport(new HttpBlobGet(new HttpClient(s) { Timeout = System.Threading.Timeout.InfiniteTimeSpan }));
+		return new HttpEnvTransport(new HttpBlobGet(new HttpClient(s) { Timeout = System.Threading.Timeout.InfiniteTimeSpan }, null, 0));
 	}
 
 	private static readonly Uri Url = new Uri("https://api.open-meteo.com/v1/forecast?latitude=1&longitude=2");

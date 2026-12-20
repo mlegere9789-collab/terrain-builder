@@ -28,6 +28,7 @@ instance state and exception type + message).
 | `flora`, `materials`, `city`, `figures` | new options / panel actions / style functions / manual topics / strings | modules Flora, Materials, City, Figures |
 | `sensitivity` | `Surface.SensitivityReport` sentence, report tables built from it (Pipeline reports), sensitivity CLI | wording of the diagonal-sensitivity sentence changed |
 | `w380` | message W380 replaced by I1120 (`PolicyMessages`, `MessageLocalization.TranslatedCodes`) | intended |
+| `geodesy-fix` | `Terra.Geodesy` fuzz (66 items: members whose arguments or results hold a `GeodeticDatum`, a registry or vertical CRS, and the `crs transform` note of the datum accuracy) | audit AUD-1 F-01, F-02, F-03: `GeodeticDatum` gained `Operations` (area-aware datum shifts) and `HasShift`, which the reflection dump lists; the registry is regenerated (852 geographic CRS, per-datum shifts), `VerticalCrs` gained `DatumId`; intended, see `docs/CRS_DATUMS.md` |
 | `module-additions` | files / texts that differ only because the job JSON, the report text or the manual list the new modules (reports, `terrahash.json` `JobSha256`, contract HTML/PDF, OBJ/STL/STEP **headers and credit lines**) | consequence of the above |
 
 The category is a keyword guess made when the line was generated; the authority is the fingerprint. What is NOT different on master and
@@ -50,3 +51,15 @@ of Env, Render, Intent and Plants, so it has to be regenerated once for the whol
 | closed lists | `OptionRanges.Check` refuses a misspelled material, sky, provider id | F14 |
 
 Not changed: every geometry, hash, face count, volume and number of the build, verify and export pipeline (the documented E-1027 results are asserted on every run).
+
+## Fix round A (AUD-3 / AUD-4 / AUD-1 neutrality, provenance and security fixes)
+
+Lines of `IntentionalDiffs.txt` added by this round (category `fixa`), with the reason:
+
+| where | reason |
+|---|---|
+| `e2e` job JSON, provenance JSON, `terrahash.json`, reports (`*.report.pdf`, `contract.*`) of the build scenarios | the credit derived from the data (the IGN LiDAR HD tile names) is no longer written into the job's `Verify.Attribution` setting (AUD-3 M6): the job file keeps what the user typed, and the report/export credit is `Verify.EffectiveAttribution()`, recomputed from the records beside the data at every build. The printed credit text is unchanged. |
+| `fuzz` `Terra.Surface.UnderBuildingResult`, `GroundCoverage.Finish`, `UnderBuildingStage.*` | the result's coordinate system defaults to "not recorded" instead of EPSG:2154, and GeoJSON then carries no `crs` member (AUD-1 F-09) |
+| `fuzz` methods whose output carries a message text (`GeodesyMessages.E343`, `InputMessages.E201`, E175 and others, `Terra.Verify.ReportWriter.ToHtml`) | message texts without raw setting paths, source tags and France-only examples (AUD-4 F15, F5, F11) |
+| `fuzz` `Terra.Geodesy.LocationParser`, `LocationFix`, `ModelCrs.EarthAnchor` | a bare pair of numbers is never read as Lambert-93; positions build the area in their own UTM zone; the Earth-anchor note is written from the model's own system (AUD-3 M1, AUD-4 F2, AUD-1 F-08, F-11) |
+

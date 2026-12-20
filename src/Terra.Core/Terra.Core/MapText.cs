@@ -15,14 +15,20 @@ public static class MapText
 		return num.ToString("F" + decimals, CultureInfo.InvariantCulture);
 	}
 
-	public static string Cursor(double x, double y)
+	private static string Label(string crs)
 	{
-		return F(x, 2) + " E, " + F(y, 2) + " N";
+		return string.IsNullOrWhiteSpace(crs) ? "" : " (" + crs.Trim() + ")";
 	}
 
-	public static string Range(double x0, double x1, double y0, double y1)
+	/// <summary>The cursor position; <paramref name="crs"/> is the coordinate system the numbers are in (shown as its id), empty when it is not known.</summary>
+	public static string Cursor(double x, double y, string crs = "")
 	{
-		return $"{F(x0, 0)} to {F(x1, 0)} E, {F(y0, 0)} to {F(y1, 0)} N";
+		return F(x, 2) + " E, " + F(y, 2) + " N" + Label(crs);
+	}
+
+	public static string Range(double x0, double x1, double y0, double y1, string crs = "")
+	{
+		return $"{F(x0, 0)} to {F(x1, 0)} E, {F(y0, 0)} to {F(y1, 0)} N" + Label(crs);
 	}
 
 	public static string? OverlayKey(bool hasSources, bool hasTiles, bool hasArea)

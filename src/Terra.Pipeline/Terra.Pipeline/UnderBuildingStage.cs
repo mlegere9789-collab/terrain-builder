@@ -99,7 +99,7 @@ public static class UnderBuildingStage
 		crs = (crs ?? "").Trim();
 		if (crs.Length == 0)
 		{
-			return "urn:ogc:def:crs:EPSG::2154";
+			return ""; // not recorded: never written as a national system
 		}
 		if (crs.StartsWith("EPSG:", StringComparison.OrdinalIgnoreCase) && crs.Length > 5 && crs.Skip(5).All(char.IsDigit))
 		{
@@ -112,7 +112,15 @@ public static class UnderBuildingStage
 	{
 		CultureInfo inv = CultureInfo.InvariantCulture;
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.Append("{\"type\":\"FeatureCollection\",\"name\":\"terrain_under_buildings\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":").Append(JsonSerializer.Serialize(CrsName(r.Crs))).Append("}}");
+		stringBuilder.Append("{\"type\":\"FeatureCollection\",\"name\":\"terrain_under_buildings\"");
+		if (CrsName(r.Crs).Length > 0)
+		{
+			stringBuilder.Append(",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":").Append(JsonSerializer.Serialize(CrsName(r.Crs))).Append("}}");
+		}
+		else
+		{
+			stringBuilder.Append(",\"crs_not_recorded\":true");
+		}
 		if (attribution.Length > 0)
 		{
 			stringBuilder.Append(",\"attribution\":").Append(JsonSerializer.Serialize(attribution)).Append(",\"license\":")
