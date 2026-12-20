@@ -45,7 +45,7 @@ internal static class HistoryRebuild
 			ModelTransform modelTransform = Quick.StoredTransform(doc, jobId);
 			if (!RhinoAoi.TryFromCurve(curve, modelTransform, doc.ModelAbsoluteTolerance, out Aoi aoi, out string error))
 			{
-				RhinoApp.WriteLine("Terrain history: " + error);
+				RhinoApp.WriteLine(Loc.F("history.areaError", error));
 				return null;
 			}
 			job.Aoi = aoi;

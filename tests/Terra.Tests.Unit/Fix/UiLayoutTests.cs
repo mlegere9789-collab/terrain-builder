@@ -181,4 +181,16 @@ public class UiLayoutTests
 			Assert.Matches(@"(?i)(exit|close|cancel|abort)", t);
 		}
 	}
+
+	[Fact]
+	public void TheMaterialAndBlockDialogsHaveAnAbortButton_soEscIsAWayOut()
+	{
+		string material = Dialog("MaterialDialog");
+		Assert.Contains("_closeButtons", material);
+		Assert.Contains("AbortButton = _closeButtons[tab == 1 ? 1 : 0]", material);
+		Assert.DoesNotContain("AbortButton = null", material);
+		string block = Dialog("BlockDialog");
+		Assert.Contains("AbortButton = val3", block);
+		Assert.DoesNotContain("AbortButton = null", block);
+	}
 }

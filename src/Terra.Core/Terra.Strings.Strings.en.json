@@ -3414,6 +3414,7 @@
  "wizard.session.busy": "The preview is still reading the data. Try again in a moment.",
  "sun.meshing": "Preparing the model geometry for the sun",
  "render.meshing": "Preparing the model geometry for the picture",
+ "history.areaError": "Terrain history: {0}",
  "history.rebuilding": "Rebuilding the terrain for the moved area curve",
  "history.previewDone": "Terrain history: {0} updated as a quick preview (coarser mesh) because the full build is slow. Run TerrainUpdate for the full-quality terrain.",
  "history.done.verified": "Terrain history: {0} rebuilt for the moved area curve, verified in the headless check. The stamps on the object are from the original build; run TerrainVerify to refresh them.",

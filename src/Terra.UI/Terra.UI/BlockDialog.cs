@@ -57,10 +57,13 @@ public sealed class BlockDialog : Dialog<string>
 			{
 				base.Close(id);
 			};
+			if (fix.Action == BlockFixAction.Cancel)
+			{
+				((Dialog)this).AbortButton = val3; // Esc takes the way out
+			}
 			val2.Items.Add((StackLayoutItem)((Control)(object)val3));
 		}
 		((Panel)this).Content = (Control)(object)FormLayout.Scroll(FormLayout.Column((Control)val, (Control)val2));
-		((Dialog)this).AbortButton = null;
 		((Window)this).Closed += delegate
 		{
 		};

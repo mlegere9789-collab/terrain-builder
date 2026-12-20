@@ -3414,6 +3414,7 @@
  "wizard.session.busy": "L'aperçu lit encore les données. Réessayez dans un instant.",
  "sun.meshing": "Préparation de la géométrie du modèle pour le soleil",
  "render.meshing": "Préparation de la géométrie du modèle pour l'image",
+ "history.areaError": "Historique du terrain : {0}",
  "history.rebuilding": "Reconstruction du terrain pour la courbe de zone déplacée",
  "history.previewDone": "Historique du terrain : {0} mis à jour en aperçu rapide (maillage plus grossier) parce que la construction complète est lente. Lancez TerrainUpdate pour le terrain en pleine qualité.",
  "history.done.verified": "Historique du terrain : {0} reconstruit pour la courbe de zone déplacée, vérifié dans le contrôle sans Rhino. Les marques de l'objet viennent de la construction d'origine ; lancez TerrainVerify pour les rafraîchir.",

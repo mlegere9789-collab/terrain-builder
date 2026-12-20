@@ -4003,7 +4003,8 @@
     "Terra.Tests.Fix.UiLayoutTests.PictureFit_theSmallScreenGetsASmallerPictureThanTheBigOne_andNeverGrowsPastNaturalSize",
     "Terra.Tests.Fix.UiLayoutTests.TheModuleDialogsKeepTheirButtonRowOutsideTheScrollingBody_andOfferExit",
     "Terra.Tests.Fix.UiLayoutTests.TheOnlyInlineDialogIsTheNameThisAreaPrompt",
-    "Terra.Tests.Fix.UiLayoutTests.TheSmallScreenWindowFitsInsideTheScreen_forEveryDialogSizeChoice"
+    "Terra.Tests.Fix.UiLayoutTests.TheSmallScreenWindowFitsInsideTheScreen_forEveryDialogSizeChoice",
+    "Terra.Tests.Fix.UiLayoutTests.TheMaterialAndBlockDialogsHaveAnAbortButton_soEscIsAWayOut"
    ]
   },
   {

@@ -77,7 +77,7 @@ public class HistoryReplayTests
 		Assert.Contains("return LastReplaySkipped;", h);
 		foreach (string lang in new[] { "en", "fr" })
 		{
-			foreach (string k in new[] { "history.rebuilding", "history.previewDone", "history.done.verified", "history.done.unverified", "history.cancelled", "history.failed" })
+			foreach (string k in new[] { "history.areaError", "history.rebuilding", "history.previewDone", "history.done.verified", "history.done.unverified", "history.cancelled", "history.failed" })
 			{
 				Assert.False(string.IsNullOrWhiteSpace(Localization.Table(lang)[k]), lang + " " + k);
 			}

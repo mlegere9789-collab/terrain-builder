@@ -137,12 +137,15 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		_tabs.SelectedIndex = startOnSky ? 1 : 0;
 		ShowButtonsFor(_tabs.SelectedIndex);
 		Load(_o);
-		AbortButton = null;
 	}
 
 	private void ShowButtonsFor(int tab)
 	{
 		_buttonHost.Content = tab == 1 ? _skyButtons : _materialButtons;
+		if (_closeButtons != null && _closeButtons.Count == 2)
+		{
+			AbortButton = _closeButtons[tab == 1 ? 1 : 0];
+		}
 	}
 
 	private static MaterialOptions Clone(MaterialOptions o)
@@ -164,8 +167,15 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		{
 			DefaultButton = b;
 		}
+		if (action == MaterialDialogAction.Close)
+		{
+			// Esc closes the window: the Close button of the page that is showing is the abort button (see ShowButtonsFor)
+			(_closeButtons ??= new List<Button>()).Add(b);
+		}
 		return b;
 	}
+
+	private List<Button> _closeButtons;
 
 	private void Finish(MaterialDialogAction action)
 	{
