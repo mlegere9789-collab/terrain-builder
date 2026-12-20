@@ -103,6 +103,9 @@ public sealed class CityResult
 	public int Processed { get; set; }
 
 	public GroundModel Ground { get; set; }
+
+	/// <summary>After an update: unchanged, changed, added, removed.</summary>
+	public int[] UpdateCounts { get; set; }
 }
 
 /// <summary>M1: finds and models the buildings and other structures of a LiDAR point cloud.</summary>
@@ -115,12 +118,34 @@ public static class CityBuilder
 
 	public static CityResult Build(CityRequest req)
 	{
+		return Run(req, null);
+	}
+
+	/// <summary>
+	/// Re-runs the city on new data and changes only what changed: a building whose points and settings are the same keeps its geometry;
+	/// a new or changed one is made again; an object you edited or locked is kept (with the option on).
+	/// </summary>
+	public static CityResult Update(CityRequest req, CityModel previous)
+	{
+		if (previous == null)
+		{
+			throw new ArgumentNullException("previous");
+		}
+		return Run(req, previous);
+	}
+
+	private static CityResult Run(CityRequest req, CityModel previous)
+	{
 		if (req.Cloud == null || req.Cloud.Count == 0)
 		{
 			throw new TerraException(CityMessages.NoPoints());
 		}
 		CityOptions opt = req.Options ?? new CityOptions();
 		CityCloud c = req.Cloud;
+		if (previous != null)
+		{
+			c.Rebase(previous.OriginX, previous.OriginY, previous.OriginZ);
+		}
 		CityResult res = new CityResult();
 		Action<string, int, int> step = delegate(string s, int d, int t)
 		{
@@ -177,13 +202,20 @@ public static class CityBuilder
 			Credit = req.Credit,
 			Licence = req.Licence
 		};
-		List<CityObject> buildings = BuildObjects(c, blocks, gm, opt, cell, req, step);
-		res.Processed = buildings.Count;
-		model.Objects.AddRange(buildings);
-		step("city.step.structures", 5, 6);
-		List<CityObject> others = StructureFinder.Find(c, spec, gm, opt, cell, blocks, req.Cancelled);
-		res.Processed += others.Count;
-		model.Objects.AddRange(others);
+		if (previous == null)
+		{
+			List<CityObject> buildings = BuildObjects(c, blocks, gm, opt, cell, req, step);
+			res.Processed = buildings.Count;
+			model.Objects.AddRange(buildings);
+			step("city.step.structures", 5, 6);
+			List<CityObject> others = StructureFinder.Find(c, spec, gm, opt, cell, blocks, req.Cancelled);
+			res.Processed += others.Count;
+			model.Objects.AddRange(others);
+		}
+		else
+		{
+			UpdateObjects(c, spec, gm, opt, cell, blocks, previous, model, res, req, step);
+		}
 		AssignIds(model);
 		Summarize(model, rep, res, opt);
 		res.Model = model;
@@ -325,7 +357,7 @@ public static class CityBuilder
 			o.BaseZ = lowest - StructureFinder.DeckThickness;
 			o.Lod = 1;
 			o.Attributes["deckThickness"] = StructureFinder.DeckThickness.ToString("R", CultureInfo.InvariantCulture);
-			o.Fingerprint = Fingerprint(c, b.Points, optHash);
+			o.Fingerprint = Fingerprint(c, b.Points, optHash + "|" + baseZ.ToString("F3", CultureInfo.InvariantCulture));
 			return o;
 		}
 		if (opt.DetectTowers && height >= 10.0 && shortSide <= 8.0 && height / Math.Max(0.5, shortSide) >= 2.5)
@@ -355,7 +387,7 @@ public static class CityBuilder
 		{
 			o.Attributes["facets"] = fit.Detail;
 		}
-		o.Fingerprint = Fingerprint(c, b.Points, optHash);
+		o.Fingerprint = Fingerprint(c, b.Points, optHash + "|" + baseZ.ToString("F3", CultureInfo.InvariantCulture));
 		o.Attributes["roof"] = o.Roof.Type.ToString();
 		return o;
 	}
@@ -452,6 +484,179 @@ public static class CityBuilder
 			sb.Append(h[i].ToString("x2", CultureInfo.InvariantCulture));
 		}
 		return sb.ToString();
+	}
+
+
+	/// <summary>The update path: matches the fresh blocks and structures with the previous objects and regenerates only what changed.</summary>
+	private static void UpdateObjects(CityCloud c, GridSpec spec, GroundModel gm, CityOptions opt, double cell, List<BuildingBlock> blocks, CityModel previous, CityModel model, CityResult res, CityRequest req, Action<string, int, int> step)
+	{
+		string optHash = OptionsHash(opt, cell);
+		HashSet<string> used = new HashSet<string>(StringComparer.Ordinal);
+		List<CityObject> kept = new List<CityObject>();
+		int unchanged = 0;
+		int changed = 0;
+		int added = 0;
+		int keptEdited = 0;
+		// blocks: decide per block
+		List<(BuildingBlock block, CityObject match, string fp)> work = new List<(BuildingBlock, CityObject, string)>();
+		foreach (BuildingBlock b in blocks)
+		{
+			double baseZ = BaseHeight(b.Footprint, gm, opt.BaseMode);
+			string fp = Fingerprint(c, b.Points, optHash + "|" + baseZ.ToString("F3", CultureInfo.InvariantCulture));
+			CityObject match = FindMatch(previous, used, b.Footprint, k => k == CityKind.Building || k == CityKind.Shed || k == CityKind.Tower || k == CityKind.Bridge);
+			if (match != null)
+			{
+				used.Add(match.Id);
+			}
+			work.Add((b, match, fp));
+		}
+		List<(BuildingBlock block, CityObject match, string fp)> todo = work.Where(((BuildingBlock block, CityObject match, string fp) w) => w.match == null || w.match.Fingerprint != w.fp).ToList();
+		CityObject[] fresh = new CityObject[todo.Count];
+		int threads = opt.Threads > 0 ? opt.Threads : Math.Max(1, Environment.ProcessorCount);
+		System.Threading.Tasks.Parallel.For(0, todo.Count, new ParallelOptions { MaxDegreeOfParallelism = threads }, delegate(int k)
+		{
+			fresh[k] = MakeObject(c, todo[k].block, gm, opt, cell, optHash);
+		});
+		step("city.step.roofs", 5, 6);
+		Dictionary<BuildingBlock, CityObject> made = new Dictionary<BuildingBlock, CityObject>();
+		for (int k = 0; k < todo.Count; k++)
+		{
+			made[todo[k].block] = fresh[k];
+		}
+		foreach ((BuildingBlock block, CityObject match, string fp) w in work)
+		{
+			if (w.match != null && w.match.Fingerprint == w.fp)
+			{
+				kept.Add(w.match.Clone());
+				unchanged++;
+				continue;
+			}
+			CityObject f = made[w.block];
+			if (w.match == null)
+			{
+				if (f != null)
+				{
+					kept.Add(f);
+					added++;
+				}
+				continue;
+			}
+			if (w.match.Locked || opt.KeepEdits && w.match.Edited)
+			{
+				CityObject k = w.match.Clone();
+				k.Warnings.Add("stale: the data changed but your edit was kept");
+				kept.Add(k);
+				keptEdited++;
+				continue;
+			}
+			if (f == null)
+			{
+				used.Remove(w.match.Id);
+				continue;
+			}
+			f.Id = w.match.Id;
+			f.Name = w.match.Name;
+			kept.Add(f);
+			changed++;
+		}
+		res.Processed = todo.Count(((BuildingBlock block, CityObject match, string fp) w) => made[w.block] != null);
+		// structures
+		step("city.step.structures", 5, 6);
+		List<CityObject> others = StructureFinder.Find(c, spec, gm, opt, cell, blocks, req.Cancelled);
+		foreach (CityObject o in others)
+		{
+			CityObject match = FindMatch(previous, used, o.Footprint, k => k == o.Kind);
+			if (match != null)
+			{
+				used.Add(match.Id);
+				if (match.Fingerprint == o.Fingerprint)
+				{
+					kept.Add(match.Clone());
+					unchanged++;
+				}
+				else if (match.Locked || opt.KeepEdits && match.Edited)
+				{
+					CityObject k = match.Clone();
+					k.Warnings.Add("stale: the data changed but your edit was kept");
+					kept.Add(k);
+					keptEdited++;
+				}
+				else
+				{
+					o.Id = match.Id;
+					o.Name = match.Name;
+					kept.Add(o);
+					changed++;
+					res.Processed++;
+				}
+			}
+			else
+			{
+				kept.Add(o);
+				added++;
+				res.Processed++;
+			}
+		}
+		// previous objects that were not matched: removed, unless the user edited or locked them
+		int orphans = 0;
+		int removed = 0;
+		foreach (CityObject o in previous.Objects)
+		{
+			if (used.Contains(o.Id))
+			{
+				continue;
+			}
+			if (o.Locked || opt.KeepEdits && o.Edited)
+			{
+				CityObject k = o.Clone();
+				k.Warnings.Add("orphan: no longer found in the new data");
+				kept.Add(k);
+				orphans++;
+			}
+			else
+			{
+				removed++;
+			}
+		}
+		model.Objects.AddRange(kept);
+		res.Messages.Add(CityMessages.Updated(unchanged, changed, added, removed));
+		if (keptEdited > 0)
+		{
+			res.Messages.Add(CityMessages.EditsKept(keptEdited));
+		}
+		if (orphans > 0)
+		{
+			res.Messages.Add(CityMessages.EditedOrphans(orphans));
+		}
+		res.UpdateCounts = new int[4] { unchanged, changed, added, removed };
+	}
+
+	/// <summary>The unmatched previous object whose outline overlaps the given outline most (by centre containment, then nearest centre).</summary>
+	private static CityObject FindMatch(CityModel previous, HashSet<string> used, Polygon fp, Func<CityKind, bool> kindOk)
+	{
+		Pt c = fp.Centroid;
+		CityObject best = null;
+		double bestD = double.MaxValue;
+		foreach (CityObject o in previous.Objects)
+		{
+			if (used.Contains(o.Id) || !kindOk(o.Kind) || o.Footprint == null || o.Footprint.Outer.Length < 3)
+			{
+				continue;
+			}
+			Pt oc = o.Footprint.Centroid;
+			bool overlap = o.Footprint.Contains(c.X, c.Y) || fp.Contains(oc.X, oc.Y);
+			if (!overlap)
+			{
+				continue;
+			}
+			double d = c.Dist(oc);
+			if (d < bestD)
+			{
+				bestD = d;
+				best = o;
+			}
+		}
+		return best;
 	}
 
 	/// <summary>Gives every object a stable id: kind prefix and a running number in south-to-north, west-to-east order.</summary>

@@ -270,6 +270,27 @@ public sealed class CityCloud
 		return (localZ + OriginZ) / VerticalToMetre;
 	}
 
+	/// <summary>Re-expresses the points relative to another origin (the same world position, a different local origin).</summary>
+	public void Rebase(double ox, double oy, double oz)
+	{
+		double dx = OriginX - ox;
+		double dy = OriginY - oy;
+		double dz = OriginZ - oz;
+		if (dx == 0.0 && dy == 0.0 && dz == 0.0)
+		{
+			return;
+		}
+		for (int i = 0; i < Count; i++)
+		{
+			X[i] += dx;
+			Y[i] += dy;
+			Z[i] += dz;
+		}
+		OriginX = ox;
+		OriginY = oy;
+		OriginZ = oz;
+	}
+
 	/// <summary>A copy of the points inside a rectangle (local metres).</summary>
 	public CityCloud Crop(double x0, double y0, double x1, double y1)
 	{

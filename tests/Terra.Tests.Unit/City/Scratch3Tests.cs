@@ -40,3 +40,24 @@ public class Scratch3Tests
 			_o.WriteLine(name + " roof-ground " + (b.Roof.ZAt(p.X, p.Y) - r2.Ground.ZAt(p.X, p.Y)));
 	}
 }
+public class Scratch4Tests
+{
+	private readonly ITestOutputHelper _o;
+	public Scratch4Tests(ITestOutputHelper o) { _o = o; }
+	[Fact] public void WriteAll()
+	{
+		var p = CityFixtures.Places.First(q => q.Id == "us-austin");
+		CityCloud c = CityFixtures.PlaceCloud(p, out SynthScene s);
+		PointSet_ ps = null; _ = ps;
+		CityResult r = CityBuilder.Build(new CityRequest { Cloud = c, Options = new Terra.Core.CityOptions(), Name = "export-test", Credit = "synthetic" });
+		r.Model.Crs = p.Crs; r.Model.HorizontalToMetre = p.UnitToMetre; r.Model.VerticalToMetre = p.UnitToMetre; r.Model.OriginX = p.OriginE * p.UnitToMetre; r.Model.OriginY = p.OriginN * p.UnitToMetre;
+		string dir = "/tmp/cityout"; System.IO.Directory.CreateDirectory(dir);
+		foreach (string f in CityExporter.Formats)
+		{
+			var files = CityExporter.Write(r.Model, f, System.IO.Path.Combine(dir, "city" + CityExporter.Extension(f)));
+			_o.WriteLine(f + " -> " + string.Join(",", files.Select(System.IO.Path.GetFileName)) + " " + files.Sum(x => new System.IO.FileInfo(x).Length) + " bytes");
+		}
+		System.IO.File.WriteAllText(System.IO.Path.Combine(dir, "city.json"), CityModelIo.ToJson(r.Model));
+	}
+}
+class PointSet_ {}
