@@ -866,3 +866,69 @@ e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.report.pdf|587B8313ADEBA9D2|m
 e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.terrahash.json|FC848AD5079CB00B|module-additions
 e2e|golden-adaptive-seam|DIFFERENT out/Terrain.terrahash.json|FC848AD5079CB00B|module-additions
 e2e|golden-audit|stdout|EAD21F5E038ADB6E|attribution
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsFormats::Datum(System.Text.StringBuilder,Terra.Geodesy.GeodeticDatum)|1A514238518922E2|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsParser::Parse(System.String)|BDA744E2F1C640A6|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsRegistry::All()|618777E6F12481DD|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsRegistry::Get(System.String)|55E304B0D4FFBDFD|geodesy-fix
+fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.CrsRegistry::Shift(System.Text.Json.JsonElement)|-|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsRegistry::TryGet(System.String,Terra.Geodesy.ICrs&)|41336BF1BC2019F5|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsTransformer::IsNtf(Terra.Geodesy.GeodeticDatum)|DA028C53361EE323|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.CrsWkt::Geogcs(Terra.Geodesy.GeographicCrs)|C7764DCCAB7836F4|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeoNode::.ctor(Terra.Geodesy.GeographicCrs,System.Boolean)|FA1644544F0D06B4|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeoNode::Describe(System.Boolean)|DB1F5C749BE9F918|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeoNode::FromGeodetic(System.Double,System.Double,System.Double,System.Double&,System.Double&,System.Double&)|F0AAC09CECAC1A52|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeoNode::ToGeodetic(System.Double&,System.Double&,System.Double&,System.Double&,System.Double&,System.Double&)|291BB6E5A593ADD5|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeoNode::get_Datum()|137F90449C253E33|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeoNode::get_Is3D()|7205866A5D558F94|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::.ctor(System.String,System.String,Terra.Geodesy.GeodeticDatum)|89EA78CB39911FE5|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::ToString()|262E8E6B942E6B17|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_AreaOfUse()|3840C552F9409A68|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_AxisDirections()|79C3F5E7C4EE8D8B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_Datum()|643824719E6BABB8|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_Id()|248FC602E888C9ED|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_Kind()|8586CC948DF507B7|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_Name()|E6AC6D32E823A08B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricCrs::get_Notes()|FD347BE40A24B85B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricNode::.ctor(Terra.Geodesy.GeocentricCrs)|50587B69C2E865CD|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricNode::Describe(System.Boolean)|E453424BA4D9420A|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricNode::FromGeodetic(System.Double,System.Double,System.Double,System.Double&,System.Double&,System.Double&)|4125D13724D49632|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricNode::ToGeodetic(System.Double&,System.Double&,System.Double&,System.Double&,System.Double&,System.Double&)|D3BA6EC798E8D57B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricNode::get_Datum()|3C072A3A217E99DA|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeocentricNode::get_Is3D()|1615B73E8B755E5E|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::.ctor(System.String,Terra.Geodesy.Ellipsoid,System.Double,Terra.Geodesy.HelmertShift)|D9558627DB2D9D5C|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::get_Ellipsoid()|A6C1ADE1919A5AE5|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::get_EqualityContract()|9B23E72EB98BD43A|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::get_IsWgs84Compatible()|99C8D58E1750BCCA|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::get_Name()|FCE4A1B29CC7BC1D|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::get_PrimeMeridianDeg()|6F9C1CD7D8E1399A|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::get_ToWgs84()|29AB527100BD419B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::set_Ellipsoid(Terra.Geodesy.Ellipsoid)|6766135B89C42D02|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::set_Name(System.String)|6EAD3549798438A5|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::set_PrimeMeridianDeg(System.Double)|9AF9FAD484F95C9D|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeodeticDatum::set_ToWgs84(Terra.Geodesy.HelmertShift)|214ABCF639A2EF9E|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::.ctor(System.String,System.String,Terra.Geodesy.GeodeticDatum,System.String,System.Double,System.Boolean,System.Double[],System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|0F2A398DB12BA67C|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::ToString()|D56A1BEB65DD1A88|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_AngleUnitDeg()|FAB71AE329B4AC6E|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_AreaOfUse()|6ED784574C95A276|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_AxisDirections()|B316D75FB4C9816E|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_Datum()|5BA13CAA9757C275|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_Id()|15F2F50D95796D22|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_Is3D()|908138EEBFF8DED3|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_Kind()|E95282ECBCBC813A|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_Name()|AB074EE7BEB5DE8B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.GeographicCrs::get_Notes()|66456B2F5FA2646F|geodesy-fix
+fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.HeightModels::Find(System.String)|-|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.ModelCrs::TryResolve(System.String)|BDA744E2F1C640A6|geodesy-fix
+fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.VerticalCrs::.ctor(System.String,System.String,System.Double,System.Boolean,System.Double[],System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|-|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::ToString()|1581B75141445BA4|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_AreaOfUse()|138E2C15EEDF778B|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_AxisDirections()|8FF1F86A2705D47A|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Id()|D6355B345E275629|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Kind()|141B329EBC6F117F|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Name()|3B82687C632FBC75|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Notes()|DF9403F664CCBC31|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_UnitToMetre()|E13E2041EC511534|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Up()|6CF030E11941DABD|geodesy-fix
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.WktCrs::BuildVertical(Terra.Geodesy.WktNode)|5A8FF783899B4657|geodesy-fix
+fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.WktCrs::LookupShift(Terra.Geodesy.WktNode,Terra.Geodesy.WktNode,System.String,Terra.Geodesy.Ellipsoid,System.String)|-|geodesy-fix
+e2e|crs-transform|stderr|FD2DC43993140160|geodesy-fix

@@ -163,9 +163,9 @@ public class GeodesyFixTests
 			Assert.True(Math.Abs(l.Lat - u.Lat) < 2e-6, u.Label + " " + text);
 		}
 		// a band letter that does not fit the northing is refused
-		Assert.False(PlaceParser.TryParse("37T 257422.439 9857710.268", out _, out Msg e1));
+		Assert.False(PlaceParser.TryParse("37T 257422.439 1000000", out _, out Msg e1));
 		Assert.Contains("band", e1.Evidence);
-		Assert.False(LocationParser.TryParse("37T 257422.439 9857710.268", out _, out string e2));
+		Assert.False(LocationParser.TryParse("37T 257422.439 1000000", out _, out string e2));
 		Assert.Contains("band", e2);
 	}
 

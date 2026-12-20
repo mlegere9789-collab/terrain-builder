@@ -27,6 +27,7 @@ instance state and exception type + message).
 | `flora`, `materials`, `city`, `figures` | new options / panel actions / style functions / manual topics / strings | modules Flora, Materials, City, Figures |
 | `sensitivity` | `Surface.SensitivityReport` sentence, report tables built from it (Pipeline reports), sensitivity CLI | wording of the diagonal-sensitivity sentence changed |
 | `w380` | message W380 replaced by I1120 (`PolicyMessages`, `MessageLocalization.TranslatedCodes`) | intended |
+| `geodesy-fix` | `Terra.Geodesy` fuzz (65 members whose arguments or results hold a `GeodeticDatum` or a registry CRS) | audit AUD-1 F-01, F-02, F-03: `GeodeticDatum` gained `Operations` (area-aware datum shifts) and `HasShift`, which the reflection dump lists; the registry is regenerated (852 geographic CRS, per-datum shifts), `VerticalCrs` gained `DatumId`; intended, see `docs/CRS_DATUMS.md` |
 | `module-additions` | files / texts that differ only because the job JSON, the report text or the manual list the new modules (reports, `terrahash.json` `JobSha256`, contract HTML/PDF, OBJ/STL/STEP **headers and credit lines**) | consequence of the above |
 
 The category is a keyword guess made when the line was generated; the authority is the fingerprint. What is NOT different on master and
