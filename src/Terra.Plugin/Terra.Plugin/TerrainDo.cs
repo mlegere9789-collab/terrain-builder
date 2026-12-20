@@ -148,8 +148,8 @@ public sealed class TerrainDo : TerraCommand
 		GetOption go = new GetOption();
 		go.SetCommandPrompt(Loc.T("intent.cmd.confirm"));
 		go.AcceptNothing(true);
-		int iApply = go.AddOption(new LocalizeStringPair("Apply", Loc.T("intent.opt.apply")));
-		int iCancel = go.AddOption(new LocalizeStringPair("Cancel", Loc.T("intent.opt.cancel")));
+		int iApply = go.AddOption(OptionPair.Of("Apply", Loc.T("intent.opt.apply")));
+		int iCancel = go.AddOption(OptionPair.Of("Cancel", Loc.T("intent.opt.cancel")));
 		GetResult r = go.Get();
 		if (r == GetResult.Option && go.OptionIndex() == iApply)
 		{

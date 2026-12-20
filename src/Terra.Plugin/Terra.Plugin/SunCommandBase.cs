@@ -31,9 +31,9 @@ public abstract class SunCommandBase : TerraCommand
 			var items = new List<Rhino.UI.LocalizeStringPair>();
 			foreach (string n in names)
 			{
-				items.Add(new Rhino.UI.LocalizeStringPair(n, Loc.T("sun.enum.SunAction." + n)));
+				items.Add(OptionPair.Of(n, Loc.T("sun.enum.SunAction." + n)));
 			}
-			int listIndex = get.AddOptionList(new Rhino.UI.LocalizeStringPair("Action", Loc.T("sun.opt.Action")), items, Array.IndexOf(names, action.ToString()));
+			int listIndex = OptionPair.Added(get.AddOptionList(OptionPair.Of("Action", Loc.T("sun.opt.Action")), items, Array.IndexOf(names, action.ToString())), "Action");
 			while (true)
 			{
 				GetResult r = get.Get();

@@ -19,11 +19,11 @@ namespace Terra.Plugin;
 /// <summary>Shared prompts of the figure commands.</summary>
 internal static class FigureCommands
 {
-	private static LocalizeStringPair Pair(string english, string key) => new LocalizeStringPair(english, Loc.T(key));
+	private static LocalizeStringPair Pair(string english, string key) => OptionPair.Of(english, Loc.T(key));
 
 	private static List<LocalizeStringPair> List<T>(string group) where T : struct
 	{
-		return Enum.GetValues(typeof(T)).Cast<T>().Select(v => new LocalizeStringPair(v.ToString(), Loc.T("fig." + group + "." + v))).ToList();
+		return Enum.GetValues(typeof(T)).Cast<T>().Select(v => OptionPair.Of(v.ToString(), Loc.T("fig." + group + "." + v))).ToList();
 	}
 
 	/// <summary>The command-line form of TerrainFigure (-TerrainFigure): a short list of options, Enter continues. Everything else is a setting (TerrainSet Figures.*).</summary>
@@ -43,7 +43,7 @@ internal static class FigureCommands
 			go.AcceptNothing(true);
 			int dialogIdx = go.AddOption(Pair("Dialog", "fig.cmd.opt.Dialog"));
 			int kindIdx = go.AddOptionList(Pair("Kind", "fig.cmd.opt.Kind"), List<FigureKind>("kind"), (int)fo.Kind);
-			int presetIdx = go.AddOptionList(Pair("Preset", "fig.cmd.opt.Preset"), FigurePresets.Names.Select(n => new LocalizeStringPair(n, Loc.T("fig.ui.preset." + n))).ToList(), 0);
+			int presetIdx = go.AddOptionList(Pair("Preset", "fig.cmd.opt.Preset"), FigurePresets.Names.Select(n => OptionPair.Of(n, Loc.T("fig.ui.preset." + n))).ToList(), 0);
 			go.AddOptionDouble(Pair("Age", "fig.cmd.opt.Age"), ref age, Loc.T("fig.cmd.prompt.age"));
 			int sexIdx = go.AddOptionList(Pair("Sex", "fig.cmd.opt.Sex"), List<FigureSex>("sex"), (int)fo.Person.Sex);
 			go.AddOptionDouble(Pair("Height", "fig.cmd.opt.Height"), ref height, Loc.T("fig.cmd.prompt.height"));

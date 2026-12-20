@@ -61,18 +61,18 @@ public sealed class TerrainProviders : TerraCommand
 			GetOption go = new GetOption();
 			go.SetCommandPrompt(Loc.T("cmd.prov.prompt"));
 			go.AcceptNothing(true);
-			List<LocalizeStringPair> kindNames = Kinds.Select(k => new LocalizeStringPair(KindKey(k, false), Loc.T("kind." + KindKey(k, true)))).ToList();
-			go.AddOptionList(new LocalizeStringPair("Kind", Loc.T("opt.kind")), kindNames, kindIndex);
+			List<LocalizeStringPair> kindNames = Kinds.Select(k => OptionPair.Of(KindKey(k, false), Loc.T("kind." + KindKey(k, true)))).ToList();
+			go.AddOptionList(OptionPair.Of("Kind", Loc.T("opt.kind")), kindNames, kindIndex);
 			int optProvider = -1;
 			if (list.Count > 0)
 			{
-				List<LocalizeStringPair> names = list.Select((p, i) => new LocalizeStringPair("P" + (i + 1).ToString(CultureInfo.InvariantCulture), "P" + (i + 1).ToString(CultureInfo.InvariantCulture))).ToList();
-				optProvider = go.AddOptionList(new LocalizeStringPair("Provider", Loc.T("opt.provider")), names, providerIndex);
+				List<LocalizeStringPair> names = list.Select((p, i) => OptionPair.Of("P" + (i + 1).ToString(CultureInfo.InvariantCulture), "P" + (i + 1).ToString(CultureInfo.InvariantCulture))).ToList();
+				optProvider = go.AddOptionList(OptionPair.Of("Provider", Loc.T("opt.provider")), names, providerIndex);
 			}
-			int optFind = go.AddOption(new LocalizeStringPair("Find", Loc.T("opt.find")));
-			int optDownload = go.AddOption(new LocalizeStringPair("Download", Loc.T("opt.download")));
-			int optOpen = go.AddOption(new LocalizeStringPair("OpenPage", Loc.T("opt.open")));
-			go.AddOptionToggle(new LocalizeStringPair("OnlineData", Loc.T("opt.onlineData")), ref onlineData);
+			int optFind = go.AddOption(OptionPair.Of("Find", Loc.T("opt.find")));
+			int optDownload = go.AddOption(OptionPair.Of("Download", Loc.T("opt.download")));
+			int optOpen = go.AddOption(OptionPair.Of("OpenPage", Loc.T("opt.open")));
+			go.AddOptionToggle(OptionPair.Of("OnlineData", Loc.T("opt.onlineData")), ref onlineData);
 			PrintList(kind, list, providerIndex, french);
 			GetResult r = go.Get();
 			if (r == GetResult.Nothing || r == GetResult.Cancel)
@@ -223,8 +223,8 @@ public sealed class TerrainProviders : TerraCommand
 		GetOption confirm = new GetOption();
 		confirm.SetCommandPrompt(Loc.F("cmd.prov.confirm", sel.Tiles.Count.ToString(CultureInfo.InvariantCulture), size, p.Name, p.Credit + " / " + p.Licence));
 		confirm.AcceptNothing(false);
-		int yes = confirm.AddOption(new LocalizeStringPair("Yes", Loc.T("opt.yes")));
-		int no = confirm.AddOption(new LocalizeStringPair("No", Loc.T("opt.no")));
+		int yes = confirm.AddOption(OptionPair.Of("Yes", Loc.T("opt.yes")));
+		int no = confirm.AddOption(OptionPair.Of("No", Loc.T("opt.no")));
 		if (confirm.Get() != GetResult.Option || confirm.OptionIndex() != yes)
 		{
 			return;

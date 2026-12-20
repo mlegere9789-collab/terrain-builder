@@ -28,7 +28,7 @@ public sealed class TerrainLocate : TerraCommand
 			GetString gs = new GetString();
 			gs.SetCommandPrompt(Loc.T("cmd.locate.prompt"));
 			gs.AcceptNothing(true);
-			gs.AddOptionToggle(new LocalizeStringPair("OnlineSearch", Loc.T("opt.onlineSearch")), ref online);
+			gs.AddOptionToggle(OptionPair.Of("OnlineSearch", Loc.T("opt.onlineSearch")), ref online);
 			if (job.Place.Text.Length > 0)
 			{
 				gs.SetDefaultString(job.Place.Text);
@@ -118,8 +118,8 @@ public sealed class TerrainLocate : TerraCommand
 			GetOption go = new GetOption();
 			go.SetCommandPrompt(Loc.T("cmd.locate.crs"));
 			go.AcceptNothing(false);
-			int optAuto = go.AddOption(new LocalizeStringPair("AutomaticZone", Loc.T("opt.autoZone")), new LocalizeStringPair(auto.Epsg.Replace(":", ""), auto.Epsg.Replace(":", "")));
-			int optType = go.AddOption(new LocalizeStringPair("TypeCode", Loc.T("opt.typeCode")));
+			int optAuto = go.AddOption(OptionPair.Of("AutomaticZone", Loc.T("opt.autoZone")), OptionPair.Value(auto.Epsg.Replace(":", ""), auto.Epsg.Replace(":", "")));
+			int optType = go.AddOption(OptionPair.Of("TypeCode", Loc.T("opt.typeCode")));
 			GetResult cr = go.Get();
 			if (cr != GetResult.Option)
 			{
