@@ -1,0 +1,40 @@
+# JEU DE DEVELOPPEMENT, FRANCAIS, tour de correction J (QC-5 M2, M3, m7). 30 phrases nouvelles ecrites par le correcteur (ni par l'auditeur, ni tirees des jeux reserves). Les lieux tournent sur les pays. Meme format que dev_fr.txt.
+# M2 : plusieurs groupes de personnes dans une demande gardent leur nombre et leur sorte
+none | ajoute 2 femmes, 3 hommes et un bébé | ACT figure.add_person count=2 sex=Female && figure.add_person count=3 sex=Male && figure.add_person age=0.5
+none | ajoute 4 filles et 2 garçons | ACT figure.add_person count=4 sex=Female && figure.add_person count=2 sex=Male
+none | ajoute un homme, une femme et deux enfants | ACT figure.add_person sex=Male && figure.add_person sex=Female && figure.add_person count=2 age=8
+# M3 : un verbe de mouvement avec une direction deplace la chose selectionnee
+tree | décale l'arbre de 4 m vers l'est | ACT geom.move dx=4
+tree | bouge l'arbre de 3 m vers la droite | ACT geom.move dx=3
+person | déplace la personne de 2 m vers le sud | ACT geom.move dy=-2
+building | déplace le bâtiment de 10 m vers la gauche | ACT geom.move dx=-10
+tree | déplace l'arbre de 2 m | ASK geom.move
+tree | rends l'arbre 3 m plus haut | ACT flora.edit_tree height.add=3
+# m7 : la taille d'une pelouse n'est pas une hauteur de coupe
+none | ajoute une pelouse de 450 m² | ACT flora.add_lawn
+none | ajoute une pelouse de 12 m sur 8 m | ACT flora.add_lawn
+none | crée une pelouse tondue à 40 mm | ACT flora.add_lawn mowHeight=0.04
+# m7 : les ages
+none | ajoute un homme de 45 ans | ACT figure.add_person age=45 sex=Male
+none | ajoute une fille de 7 ans | ACT figure.add_person age=7 sex=Female
+# m7 : couleurs et materiaux sur les surfaces
+building | peins le toit en vert | ACT material.adjust tint=#3E8E41
+building | peins le mur en jaune | ACT material.adjust tint=#E0C341
+wall | rends le mur blanc | ACT material.adjust tint=#F2F2F2
+building | mets de l'ardoise sur le toit | ACT material.apply material=roof-slate
+# m7 : heures ecrites comme des heures sur 24 h
+none | montre le soleil à 11h15 le 21 décembre à Hobart | ACT sun.set time=11:15 date=2026-12-21
+none | mets le soleil à 16h45 le 3 mars à Lima | ACT sun.set time=16:45
+none | mets le soleil à 6 heures le 3 mars à Lima | ASK sun.set
+none | montre le soleil à 00:30 le 1 janvier à Reykjavik | ACT sun.set time=00:30
+# m7 : negation sur une liste
+none | ajoute une femme sans lunettes ni sac à dos | ACT figure.add_person sex=Female glasses=false backpack=false
+person | enlève le chapeau et les lunettes | ACT figure.edit hat=None glasses=false
+none | ajoute un homme sans casquette ni lunettes | ACT figure.add_person sex=Male hat=None glasses=false
+# m7 : coordonnees avec lettres d'hemisphere (O est l'ouest)
+none | va à 27,7172 N, 85,3240 E | ACT place.locate place=27.7172, 85.324
+none | montre le soleil à midi le 21 juin à 14,6928 N, 17,4467 O | ACT sun.set time=12:00 place=14.6928, -17.4467
+# m7 : ou cliquer, et ce que la personne ne fait pas
+none | ajoute une femme à côté du banc | ACT figure.add_person sex=Female
+none | ajoute un homme qui ne court pas | ASK figure.add_person
+none | ajoute 3 chiens près de la porte | ACT figure.add_animal count=3 species=Dog

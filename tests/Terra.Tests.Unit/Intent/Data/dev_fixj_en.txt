@@ -1,0 +1,40 @@
+# DEV SET, ENGLISH, fix round J (QC-5 M2, M3, m7). 30 new phrases written by the fixer (not by the auditor, not from the held-out sets). Places rotate over countries. Same format as dev_en.txt.
+# M2: several groups of people in one request keep their own counts and kinds
+none | add 4 girls, 2 boys and a toddler | ACT figure.add_person count=4 sex=Female && figure.add_person count=2 sex=Male && figure.add_person age=2
+none | add two men, a woman and three kids | ACT figure.add_person count=2 sex=Male && figure.add_person sex=Female && figure.add_person count=3 age=8
+none | add 5 women and 5 men | ACT figure.add_person count=5 sex=Female && figure.add_person count=5 sex=Male
+# M3: a verb of motion with a direction moves the selected thing
+tree | shift the tree 4 m to the east | ACT geom.move dx=4
+tree | move the tree 3 ft to the right | ACT geom.move dx=0.9144
+person | slide the person 1.5 m south | ACT geom.move dy=-1.5
+building | move the building 10 m to the left | ACT geom.move dx=-10
+tree | move the tree 2 m | ASK geom.move
+tree | make the tree 3 m taller | ACT flora.edit_tree height.add=3
+# m7: a lawn's size is not a cutting height
+none | add a lawn of 450 m2 | ACT flora.add_lawn
+none | add a lawn 12 m by 8 m | ACT flora.add_lawn
+none | create a lawn mowed to 40 mm | ACT flora.add_lawn mowHeight=0.04
+# m7: ages with hyphens
+none | add a 45-year-old man | ACT figure.add_person age=45 sex=Male
+none | add a 7-year-old girl | ACT figure.add_person age=7 sex=Female
+# m7: colours and materials on surfaces
+building | paint the roof green | ACT material.adjust tint=#3E8E41
+building | paint the wall yellow | ACT material.adjust tint=#E0C341
+wall | make the wall white | ACT material.adjust tint=#F2F2F2
+building | put slate on the roof | ACT material.apply material=roof-slate
+# m7: clock times written like 24-hour times
+none | show the sun at 11:15 on 21 December in Hobart | ACT sun.set time=11:15 date=2026-12-21
+none | set the sun to 16:45 on 3 March in Lima | ACT sun.set time=16:45
+none | set the sun to 6 on 3 March in Lima | ASK sun.set
+none | show the sun at 00:30 on 1 January in Reykjavik | ACT sun.set time=00:30
+# m7: negation over a list
+none | add a woman with neither glasses nor a backpack | ACT figure.add_person sex=Female glasses=false backpack=false
+person | take off the hat and the glasses | ACT figure.edit hat=None glasses=false
+none | add a man without glasses or a backpack | ACT figure.add_person sex=Male glasses=false backpack=false
+# m7: coordinates with hemisphere letters
+none | go to 27.7172 N, 85.3240 E | ACT place.locate place=27.7172, 85.324
+none | show the sun at noon on 21 June at 14.6928 N, 17.4467 W | ACT sun.set time=12:00 place=14.6928, -17.4467
+# m7: where to click, and what a person is not doing
+none | add a woman beside the bench | ACT figure.add_person sex=Female
+none | add a man who is not running | ASK figure.add_person
+none | add 3 dogs near the gate | ACT figure.add_animal count=3 species=Dog
