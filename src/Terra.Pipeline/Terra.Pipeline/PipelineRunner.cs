@@ -279,6 +279,8 @@ public static class PipelineRunner
 				// the job names the area, the origin and control points in the unit of the data's coordinate system: they become metres here, once (the job is marked)
 				if (converted.Count > 0)
 				{
+					// kept with the handles so that a run that reuses this preparation (RunPrepared, with another copy of the job) converts the coordinates of its own job as well
+					list3.Add(new UnitConversion(converted[0].Factors.Horizontal, converted[0].Factors.Vertical));
 					Aoi areaBefore = job.Aoi;
 					if (JobUnits.ToMetres(job, converted[0].Factors.Horizontal, converted[0].Factors.Vertical) && ReferenceEquals(ao2.AoiArea, areaBefore))
 					{
@@ -482,6 +484,12 @@ public static class PipelineRunner
 		IElevationSource elevationSource = obj.source;
 		AuditReport item = obj.audit;
 		List<IDisposable> item2 = obj.handles;
+		// the data were converted from feet (or another unit) to metres when they were prepared: this job's own coordinates (area, origin, control points) are converted too, once
+		UnitConversion unitConversion = item2.OfType<UnitConversion>().FirstOrDefault();
+		if (unitConversion != null)
+		{
+			JobUnits.ToMetres(job2, unitConversion.Horizontal, unitConversion.Vertical);
+		}
 		bool flag = false;
 		try
 		{
@@ -1481,7 +1489,8 @@ public static class PipelineRunner
 		{
 			using (Cancel.Scope(progress?.Token ?? default(CancellationToken), Budgets.MakeGuard(job.Limits)))
 			{
-				(IElevationSource, AuditReport, List<IDisposable>) value = (prepared.source, prepared.audit, new List<IDisposable>());
+				// the caller owns the handles of its preparation; only the record of what was converted travels with the run, so that this job's own coordinates are converted too
+				(IElevationSource, AuditReport, List<IDisposable>) value = (prepared.source, prepared.audit, new List<IDisposable>(prepared.handles.OfType<UnitConversion>()));
 				return RunCore(job, progress, null, null, value);
 			}
 		}

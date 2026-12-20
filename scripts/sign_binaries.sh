@@ -15,7 +15,7 @@ set -euo pipefail
 
 is_ours() {
   case "$(basename "$1")" in
-    Terra*.dll|Terra*.exe|TerrainBuilder*.dll|TerrainBuilder*.rhp|TerrainBuilder*.gha|terra.dll) return 0 ;;
+    Terra*.dll|Terra*.exe|TerrainBuilder*.dll|TerrainBuilder*.rhp|TerrainBuilder*.gha|terra.dll|terra.exe) return 0 ;;
     *) return 1 ;;
   esac
 }

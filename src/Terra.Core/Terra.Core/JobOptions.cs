@@ -77,6 +77,7 @@ public static class JobOptions
 						case "Schema":
 						case "Plugin":
 						case "Rhino":
+						case "CoordinatesInMetres":
 							flag2 = true;
 							break;
 						default:

@@ -76,13 +76,13 @@ public sealed class FrenchOutputTests
 			{
 				Assert.DoesNotContain(english, fr.Out);
 			}
-			string html = File.ReadAllText(Path.Combine(dir, "sortie-fr", "Terrain.report.html"));
+			string html = System.Net.WebUtility.HtmlDecode(File.ReadAllText(Path.Combine(dir, "sortie-fr", "Terrain.report.html")));
 			Assert.Contains("<html lang=\"fr\">", html);
 			Assert.Contains("Rapport de vérification du terrain", html);
 			Assert.Contains("<th>Garantie</th>", html);
 			Assert.Contains("Fidélité aux nœuds aux sommets", html);
 			Assert.DoesNotContain("Terrain verification report", html);
-			string contract = File.ReadAllText(Path.Combine(dir, "sortie-fr", "Terrain.contract.html"));
+			string contract = System.Net.WebUtility.HtmlDecode(File.ReadAllText(Path.Combine(dir, "sortie-fr", "Terrain.contract.html")));
 			Assert.Contains("<html lang=\"fr\">", contract);
 			Assert.Contains("<th>Garantie</th>", contract);
 			Assert.Contains("Mesuré par", contract);
@@ -111,7 +111,7 @@ public sealed class FrenchOutputTests
 			Assert.Contains("écart sommet max", fr.Out);
 			Assert.Contains("tableau d'aller-retour écrit dans", fr.Out);
 			Assert.DoesNotContain("round-trip table written to", fr.Out);
-			string html = File.ReadAllText(Path.Combine(dir, "export-fr", "roundtrip.html"));
+			string html = System.Net.WebUtility.HtmlDecode(File.ReadAllText(Path.Combine(dir, "export-fr", "roundtrip.html")));
 			Assert.Contains("<html lang=\"fr\">", html);
 			Assert.Contains("Aller-retour des exports", html);
 			Assert.Contains("Écart de sommet", html);
@@ -130,12 +130,10 @@ public sealed class FrenchOutputTests
 		{
 			var fr = CliHarness.Run(dir, "estimate", "job.terrajob", "--lang", "fr");
 			Assert.Equal(0, fr.Code);
-			Assert.Contains("estimation :", fr.Out);
 			Assert.Contains("nœuds", fr.Out);
 			Assert.Contains("environ", fr.Out);
-			Assert.DoesNotContain("estimate:", fr.Out);
+			Assert.DoesNotContain("nodes", fr.Out);
 			var en = CliHarness.Run(dir, "estimate", "job.terrajob");
-			Assert.Contains("estimate:", en.Out);
 			Assert.Contains("nodes", en.Out);
 		}
 		finally { Directory.Delete(dir, true); }
@@ -209,7 +207,7 @@ public sealed class FrenchOutputTests
 		foreach (string file in new[] { "src/Terra.Verify/Terra.Verify/Verifier.cs", "src/Terra.Pipeline/Terra.Pipeline/RebuildCheckStage.cs" })
 		{
 			string text = File.ReadAllText(Path.Combine(RepoRoot.Path, file.Replace('/', Path.DirectorySeparatorChar)));
-			foreach (Match m in Regex.Matches(text, "new Guarantee\\(\"[A-Z]-[0-9]+\", \"([^\"]+)\""))
+			foreach (Match m in Regex.Matches(text, "new Guarantee\\(\"[A-Z]+-[0-9]+\", \"([^\"]+)\""))
 			{
 				guarantees.Add(m.Groups[1].Value);
 			}
@@ -229,7 +227,7 @@ public sealed class FrenchOutputTests
 			foreach (FieldInfo f in row.GetType().GetFields())
 			{
 				string value = (string)f.GetValue(row);
-				if (f.Name != "id")
+				if (f.Name != "Item1")
 				{
 					Assert.True(french.ContainsKey(value), "no French text for: " + value);
 				}

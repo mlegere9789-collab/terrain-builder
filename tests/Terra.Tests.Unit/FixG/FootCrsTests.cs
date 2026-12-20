@@ -109,6 +109,31 @@ public sealed class FootCrsTests
 	}
 
 	[Fact]
+	public void ARunThatReusesAPreparationConvertsItsOwnCopyOfTheJob()
+	{
+		// the wizard prepares on a snapshot of the job and runs another copy of it with the preparation (RunPrepared)
+		string dir = NewDir();
+		try
+		{
+			string ft = Path.Combine(dir, "pieds.tif");
+			string m = Path.Combine(dir, "metres.tif");
+			WriteGrid(ft, "EPSG:2994", IntlFoot, 1312000.0, 800000.0, 2.0);
+			WriteGrid(m, "EPSG:2993", 1.0, 1312000.0 * IntlFoot, 800000.0 * IntlFoot, 2.0 * IntlFoot);
+			var metres = Build(GridJob(m, 1.0, 1312000.0 * IntlFoot, 800000.0 * IntlFoot, 2.0 * IntlFoot));
+			Job snapshot = Job.FromJson(GridJob(ft, 1.0 / IntlFoot, 1312000.0 * IntlFoot, 800000.0 * IntlFoot, 2.0 * IntlFoot).ToJson());
+			Job live = Job.FromJson(snapshot.ToJson());
+			var prepared = PipelineRunner.Prepare(snapshot);
+			Assert.True(snapshot.CoordinatesInMetres == true);
+			Assert.Null(live.CoordinatesInMetres);
+			using PipelineResult res = PipelineRunner.RunPrepared(live, prepared);
+			Assert.True(live.CoordinatesInMetres == true);
+			Assert.InRange(res.Parts[0].Verification.VolumeMesh / metres.Volume, 1.0 - 1E-5, 1.0 + 1E-5);
+			Assert.Equal(metres.Faces, res.Parts[0].Triangles.Length / 3);
+		}
+		finally { Directory.Delete(dir, true); }
+	}
+
+	[Fact]
 	public void TheAuditSaysWhatWasConvertedAndNeverRefusesAFootSystemWithE207()
 	{
 		string dir = NewDir();

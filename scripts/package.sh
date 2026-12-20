@@ -64,7 +64,7 @@ if [ "${TERRA_NO_EXE:-0}" != 1 ]; then
   rm -rf "$WINPUB"
 fi
 # the notices file is the one complete docs/THIRD-PARTY-NOTICES.md (copied above); the optional signing step runs before the checksums are written
-bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
+bash scripts/sign_binaries.sh "$OUT" "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package folder: $OUT ($(find "$OUT" -type f | wc -l) files)"
 TERRA="dotnet $OUT/cli/terra.dll"

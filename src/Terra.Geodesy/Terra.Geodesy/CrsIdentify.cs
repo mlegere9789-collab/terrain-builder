@@ -300,22 +300,31 @@ public static class CrsIdentify
 				return null;
 			}
 		}
-		// no datum code: the words of the datum names decide, but only the words that tell the candidates apart ("HARN", "2011"); the zone and projection words are the same for all of them
+		// no datum code: the words of the datum names decide, but only the words that tell the candidates apart ("HARN", "2011", "WGS84"); the zone and projection words are the same for all of them
 		List<(string Code, string Geog, HashSet<string> Words)> words = hits.Select(h => (h.Code, h.Geog, Words: Tokens(GeographicText(h.Geog) + " " + ProjectedName(h.Code)))).ToList();
 		HashSet<string> wantedWords = Tokens(nameText);
-		var scored = words.Select(w => (w.Code, w.Geog, Score: w.Words.Count(t => words.Any(o => !o.Words.Contains(t)) && wantedWords.Contains(t)))).OrderByDescending(x => x.Score).ThenBy(x => int.TryParse(x.Code, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : int.MaxValue).ToList();
-		if (scored[0].Score - scored[1].Score >= 1)
+		HashSet<string> distinguishing = new HashSet<string>(words.SelectMany(w => w.Words).Where(t => words.Any(o => !o.Words.Contains(t))), StringComparer.Ordinal);
+		if (distinguishing.Any(t => wantedWords.Contains(t)))
 		{
-			return "EPSG:" + scored[0].Code;
+			// the definition uses a word that tells candidates apart: a candidate gains for each such word it has and loses for each such word the definition does not use
+			var byName = words.Select(w => (w.Code, Score: 3 * w.Words.Count(t => distinguishing.Contains(t) && wantedWords.Contains(t)) - w.Words.Count(t => distinguishing.Contains(t) && !wantedWords.Contains(t)))).OrderByDescending(x => x.Score).ThenBy(x => Numeric(x.Code)).ToList();
+			if (byName[0].Score - byName[1].Score >= 1)
+			{
+				return "EPSG:" + byName[0].Code;
+			}
 		}
-		// nothing tells the best candidates apart: when they all give the same coordinates on the ground (the same definition and every datum shift to WGS 84 is the identity, as for the successive
+		// nothing tells the candidates apart: when they all give the same coordinates on the ground (the same definition and every datum shift to WGS 84 is the identity, as for the successive
 		// realisations of one datum) the first one is a faithful name; when a datum shift would make them differ, the definition is kept as it is instead
-		List<(string Code, string Geog, int Score)> top = scored.Where(x => x.Score == scored[0].Score).ToList();
-		if (top.All(x => CrsRegistry.TryGet("EPSG:" + x.Geog, out ICrs g) && g is GeographicCrs gc && gc.Datum.IsWgs84Compatible))
+		if (hits.All(x => CrsRegistry.TryGet("EPSG:" + x.Geog, out ICrs g) && g is GeographicCrs gc && gc.Datum.IsWgs84Compatible))
 		{
-			return "EPSG:" + top[0].Code;
+			return "EPSG:" + hits.OrderBy(x => Numeric(x.Code)).First().Code;
 		}
 		return null;
+	}
+
+	private static int Numeric(string code)
+	{
+		return int.TryParse(code, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : int.MaxValue;
 	}
 
 	/// <summary>The geographic CRS of the registry that this definition describes (by datum code, then datum name), or null.</summary>
