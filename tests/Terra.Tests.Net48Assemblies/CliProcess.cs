@@ -8,6 +8,14 @@ using System.IO;
 /// </summary>
 internal static class Cli
 {
+	/// <summary>Same body as Cli.RequireWritable of the command-line tool (a probe file is written and removed).</summary>
+	internal static void RequireWritable(string folder)
+	{
+		string probe = System.IO.Path.Combine(folder, ".terra-write-test-" + System.Guid.NewGuid().ToString("N"));
+		System.IO.File.WriteAllBytes(probe, new byte[0]);
+		System.IO.File.Delete(probe);
+	}
+
 	public static int Run(string[] args)
 	{
 		string root = AppContext.BaseDirectory;
