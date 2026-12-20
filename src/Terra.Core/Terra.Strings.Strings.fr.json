@@ -2088,5 +2088,6 @@
  "city.roof.Gable": "deux pans",
  "city.roof.Hip": "quatre pans",
  "city.roof.Mansard": "mansarde",
- "city.roof.Complex": "bloc (toit non décrit)"
+ "city.roof.Complex": "bloc (toit non décrit)",
+ "city.cmd.outlinepick": "Sélectionnez la courbe fermée qui borne la zone"
 }

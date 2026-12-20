@@ -2088,5 +2088,6 @@
  "city.roof.Gable": "gable (two slopes)",
  "city.roof.Hip": "hip (four slopes)",
  "city.roof.Mansard": "mansard",
- "city.roof.Complex": "block (roof not described)"
+ "city.roof.Complex": "block (roof not described)",
+ "city.cmd.outlinepick": "Select the closed curve that bounds the area"
 }

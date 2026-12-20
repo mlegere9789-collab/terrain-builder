@@ -773,6 +773,15 @@ public static class CityBuilder
 		rep.Hash = ModelHash(model);
 	}
 
+	/// <summary>The report of a model alone (no points known): counts, roof forms, volume, hash.</summary>
+	public static CityReport ReportOf(CityModel model, CityOptions opt = null)
+	{
+		CityReport rep = new CityReport();
+		CityResult res = new CityResult { Model = model };
+		FinishReport(model, rep, res, opt ?? new CityOptions { Lod = CityLod.Lod1 });
+		return rep;
+	}
+
 	/// <summary>A hash of the geometry of a model (ids, kinds, outlines, roofs to the millimetre).</summary>
 	public static string ModelHash(CityModel m)
 	{

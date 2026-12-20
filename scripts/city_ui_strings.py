@@ -134,6 +134,7 @@ UI = {
  'city.cmd.cancelled': ("The city build was stopped. Nothing was added to the model.", "La construction de la ville a été arrêtée. Rien n'a été ajouté au modèle."),
  'city.cmd.added': ("{0} object(s) added to the model on the layers under Terrain Builder::City.", "{0} objet(s) ajoutés au modèle, sur les calques sous Terrain Builder::City."),
  'city.cmd.replaced': ("{0} object(s) replaced, {1} added, {2} removed.", "{0} objet(s) remplacés, {1} ajoutés, {2} supprimés."),
+ 'city.cmd.outlinepick': ("Select the closed curve that bounds the area", "Sélectionnez la courbe fermée qui borne la zone"),
  'city.cmd.assumed': ("The document has no length unit: metres are assumed.", "Le document n'a pas d'unité de longueur : les mètres sont supposés."),
  'city.cmd.nosource': ("No source of points was given.", "Aucune source de points n'a été donnée."),
  'city.cmd.noaoi': ("No area was picked.", "Aucune zone n'a été choisie."),
