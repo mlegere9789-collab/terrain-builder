@@ -4346,5 +4346,13 @@
  "cli.group.place": "Lieux, coordonnées et altitudes",
  "cli.group.world": "Ville, rapport de site, matériaux, images, langage courant",
  "cli.group.tools": "Paquet",
- "cli.group.dev": "Outils de développement et de test (jamais nécessaires pour construire un terrain)"
+ "cli.group.dev": "Outils de développement et de test (jamais nécessaires pour construire un terrain)",
+ "choice.automatic": "Automatique (le mieux pour le lieu)",
+ "choice.report.html-pdf-json": "Les trois : page web, PDF et fichier de données",
+ "choice.report.html": "Page web seulement",
+ "choice.report.pdf": "PDF seulement",
+ "choice.report.json": "Fichier de données (JSON) seulement",
+ "choice.report.html-pdf": "Page web et PDF",
+ "choice.report.html-json": "Page web et fichier de données",
+ "choice.report.pdf-json": "PDF et fichier de données"
 }

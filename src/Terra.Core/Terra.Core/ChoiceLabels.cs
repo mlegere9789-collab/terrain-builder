@@ -78,6 +78,10 @@ public static class ChoiceLabels
 
 	public static string Text(string path, string value)
 	{
+		if (ChoiceLists.IsClosedList(path) && ChoiceLists.For(path) != null)
+		{
+			return ChoiceLists.Label(path, value);
+		}
 		if (Keys.TryGetValue(path, out Dictionary<string, string> value2) && value2.TryGetValue(value, out var value3))
 		{
 			return Localization.T(value3);
@@ -95,7 +99,7 @@ public static class ChoiceLabels
 			"Style.Materials" => "materials", 
 			"Extras.Printer.Profile" => "printer", 
 			"OverlapRule" => "overlap", 
-			_ => null, 
+			_ => (ChoiceLists.IsClosedList(path) && ChoiceLists.For(path) != null) ? "closed" : null, 
 		};
 	}
 }

@@ -4346,5 +4346,13 @@
  "cli.group.place": "Places, coordinates and heights",
  "cli.group.world": "City, site report, materials, pictures, plain words",
  "cli.group.tools": "Package",
- "cli.group.dev": "Developer and test tools (you never need these to build a terrain)"
+ "cli.group.dev": "Developer and test tools (you never need these to build a terrain)",
+ "choice.automatic": "Automatic (best for the place)",
+ "choice.report.html-pdf-json": "All three: web page, PDF and data file",
+ "choice.report.html": "Web page only",
+ "choice.report.pdf": "PDF only",
+ "choice.report.json": "Data file (JSON) only",
+ "choice.report.html-pdf": "Web page and PDF",
+ "choice.report.html-json": "Web page and data file",
+ "choice.report.pdf-json": "PDF and data file"
 }
