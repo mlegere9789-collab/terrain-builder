@@ -125,7 +125,9 @@ public class PlaceWorkflowTests
 		string f = PlaceWorkflow.DataFolder(Path.Combine("base", "x"), fix, ProviderRegistry.ById("ch-swisstopo-swissalti3d"));
 		Assert.Equal(Path.Combine("base", "x", "terrain-data", "Zurich__CH", "ch-swisstopo-swissalti3d"), f);
 		PlaceFix odd = new PlaceFix(1, 2, PlaceKind.Online, "../../etc: passwd?", 1);
-		Assert.DoesNotContain("..", Path.GetFileName(Path.GetDirectoryName(PlaceWorkflow.DataFolder("b", odd, ProviderRegistry.ById("xx-osm-overpass")))));
+		string oddFolder = PlaceWorkflow.DataFolder("b", odd, ProviderRegistry.ById("xx-osm-overpass"));
+		Assert.StartsWith(Path.GetFullPath("b") + Path.DirectorySeparatorChar, Path.GetFullPath(oddFolder));
+		Assert.Equal(3, oddFolder.Substring("b".Length + 1).Split(Path.DirectorySeparatorChar).Length);
 	}
 
 	[Fact]
