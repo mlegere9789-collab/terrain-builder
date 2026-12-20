@@ -224,26 +224,40 @@ public static class ClauseSplitter
 			{
 				p++;
 			}
-			int and = -1;
+			// the places where a new thing to add starts: "and"/"et" or a comma, then a number or an article ("3 women, 2 men and a child")
+			List<int> cuts = new List<int>();
 			for (int i = p + 1; i < f.Toks.Count - 1; i++)
 			{
 				Tok t = f.Toks[i];
 				Tok nx = f.Toks[i + 1];
-				if (t.Kind == TokKind.Word && (t.Fold == "and" || t.Fold == "et") && (nx.Kind == TokKind.Number || nx.Kind == TokKind.Word && (Articles.Contains(nx.Fold) && nx.Fold != "de" && nx.Fold != "d" || NumberWords.IsNumberWord(nx.Fold))) && !ContinuesNumber(f.Toks, i))
+				bool joiner = t.Kind == TokKind.Word && (t.Fold == "and" || t.Fold == "et") && !ContinuesNumber(f.Toks, i);
+				bool comma = t.IsSym(",") && i > p + 1;
+				if ((joiner || comma) && (nx.Kind == TokKind.Number || nx.Kind == TokKind.Word && (Articles.Contains(nx.Fold) && nx.Fold != "de" && nx.Fold != "d" || NumberWords.IsNumberWord(nx.Fold))))
 				{
-					and = i;
-					break;
+					cuts.Add(i);
 				}
 			}
-			if (and < 0 || !HasHead(f.Toks.Skip(and + 1).ToList()))
+			// a cut is kept when what follows it, up to the next cut, names something that can be added ("and a white shirt" only describes the first)
+			List<int> kept = new List<int>();
+			for (int k = 0; k < cuts.Count; k++)
+			{
+				int end = k + 1 < cuts.Count ? cuts[k + 1] : f.Toks.Count;
+				if (HasHead(f.Toks.Skip(cuts[k] + 1).Take(end - cuts[k] - 1).ToList()))
+				{
+					kept.Add(cuts[k]);
+				}
+			}
+			if (kept.Count == 0)
 			{
 				result.Add(f);
 				continue;
 			}
-			Fragment a = new Fragment { Kind = FragmentKind.Normal, Toks = f.Toks.Take(and).ToList() };
-			Fragment b = new Fragment { Kind = FragmentKind.Normal, InheritedVerb = true, Toks = f.Toks.Take(p).Concat(f.Toks.Skip(and + 1)).Select(Clone).ToList() };
-			result.Add(a);
-			result.Add(b);
+			result.Add(new Fragment { Kind = FragmentKind.Normal, Toks = f.Toks.Take(kept[0]).ToList() });
+			for (int k = 0; k < kept.Count; k++)
+			{
+				int end = k + 1 < kept.Count ? kept[k + 1] : f.Toks.Count;
+				result.Add(new Fragment { Kind = FragmentKind.Normal, InheritedVerb = true, Toks = f.Toks.Take(p).Concat(f.Toks.Skip(kept[k] + 1).Take(end - kept[k] - 1)).Select(Clone).ToList() });
+			}
 		}
 		return result;
 	}
