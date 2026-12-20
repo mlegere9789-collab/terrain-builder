@@ -1,0 +1,122 @@
+using System;
+using System.Globalization;
+
+namespace Terra.AnyPlace;
+
+/// <summary>UTM / UPS zone logic for any point on Earth, with the Norway and Svalbard exceptions.</summary>
+public static class UtmZones
+{
+	/// <summary>Latitude band letters from 80 S to 84 N (I and O are not used); X is 12 degrees high.</summary>
+	public const string BandLetters = "CDEFGHJKLMNPQRSTUVWX";
+
+	public const double UtmSouthLimit = -80.0;
+
+	public const double UtmNorthLimit = 84.0;
+
+	/// <summary>Zone number 1..60 for the position, or 0 where UTM is not defined (polar caps, use UPS).</summary>
+	public static int ZoneFor(double lat, double lon)
+	{
+		if (!Num.Finite(lat) || !Num.Finite(lon))
+		{
+			throw new ArgumentException("Latitude and longitude must be finite numbers.");
+		}
+		if (lat > 90.0 || lat < -90.0)
+		{
+			throw new ArgumentException("Latitude must be between -90 and 90 degrees.");
+		}
+		if (lat > UtmNorthLimit || lat < UtmSouthLimit)
+		{
+			return 0;
+		}
+		lon = Num.WrapLon(lon);
+		int zone = (int)Math.Floor((lon + 180.0) / 6.0) + 1;
+		zone = Num.Clamp(zone, 1, 60);
+		if (lat >= 56.0 && lat < 64.0 && lon >= 3.0 && lon < 12.0)
+		{
+			return 32;
+		}
+		if (lat >= 72.0)
+		{
+			if (lon >= 0.0 && lon < 9.0)
+			{
+				return 31;
+			}
+			if (lon >= 9.0 && lon < 21.0)
+			{
+				return 33;
+			}
+			if (lon >= 21.0 && lon < 33.0)
+			{
+				return 35;
+			}
+			if (lon >= 33.0 && lon < 42.0)
+			{
+				return 37;
+			}
+		}
+		return zone;
+	}
+
+	/// <summary>Latitude band letter C..X, or 'A'/'B' (south polar, by longitude) and 'Y'/'Z' (north polar) outside UTM.</summary>
+	public static char BandFor(double lat, double lon)
+	{
+		lon = Num.WrapLon(lon);
+		if (lat > UtmNorthLimit)
+		{
+			return lon < 0.0 ? 'Y' : 'Z';
+		}
+		if (lat < UtmSouthLimit)
+		{
+			return lon < 0.0 ? 'A' : 'B';
+		}
+		int i = (int)Math.Floor((lat - UtmSouthLimit) / 8.0);
+		return BandLetters[Num.Clamp(i, 0, BandLetters.Length - 1)];
+	}
+
+	public static bool IsNorthernBand(char band)
+	{
+		band = char.ToUpperInvariant(band);
+		return band >= 'N' && band <= 'X' || band == 'Y' || band == 'Z';
+	}
+
+	/// <summary>Central meridian of a zone in degrees.</summary>
+	public static double CentralMeridian(int zone)
+	{
+		if (zone < 1 || zone > 60)
+		{
+			throw new ArgumentOutOfRangeException(nameof(zone), "UTM zones are 1..60.");
+		}
+		return -183.0 + 6.0 * zone;
+	}
+
+	/// <summary>Southern edge latitude of a band letter (C = -80).</summary>
+	public static double BandSouth(char band)
+	{
+		int i = BandLetters.IndexOf(char.ToUpperInvariant(band));
+		if (i < 0)
+		{
+			throw new ArgumentException("Not a UTM latitude band: " + band);
+		}
+		return UtmSouthLimit + 8.0 * i;
+	}
+
+	/// <summary>"32T" style label.</summary>
+	public static string Label(double lat, double lon)
+	{
+		int zone = ZoneFor(lat, lon);
+		if (zone == 0)
+		{
+			return lat > 0.0 ? "UPS North" : "UPS South";
+		}
+		return zone.ToString("00", CultureInfo.InvariantCulture) + BandFor(lat, lon).ToString();
+	}
+
+	/// <summary>Scale factor of the UTM projection at a point (0.9996 on the central meridian); spherical series, good to 1e-6.</summary>
+	public static double ScaleFactor(double lat, double lon, int zone)
+	{
+		double dl = Num.Rad(Num.WrapLon(lon - CentralMeridian(zone)));
+		double c = Math.Cos(Num.Rad(lat));
+		double a = dl * c;
+		return 0.9996 * (1.0 + a * a / 2.0 + a * a * a * a / 24.0 * (5.0 - 4.0 * Math.Tan(Num.Rad(lat)) * Math.Tan(Num.Rad(lat))));
+	}
+}

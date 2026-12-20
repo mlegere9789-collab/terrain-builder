@@ -1,0 +1,142 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Terra.AnyPlace;
+
+/// <summary>What a provider supplies.</summary>
+[Flags]
+public enum ProviderKind
+{
+	None = 0,
+	/// <summary>Point clouds (LAS/LAZ/COPC/EPT).</summary>
+	Lidar = 1,
+	/// <summary>Elevation rasters (terrain or surface models).</summary>
+	Dem = 2,
+	/// <summary>Aerial or satellite images.</summary>
+	Imagery = 4,
+	/// <summary>Building footprints or 3D buildings.</summary>
+	Buildings = 8
+}
+
+/// <summary>How the tiles of a provider are found.</summary>
+public enum AccessKind
+{
+	/// <summary>A STAC API searched with a bounding box (swisstopo, Natural Resources Canada, ...).</summary>
+	Stac,
+	/// <summary>A static STAC catalogue walked from its root (LINZ New Zealand).</summary>
+	StaticStac,
+	/// <summary>Regular tiles named from their coordinates in a projected grid; names computed offline.</summary>
+	Grid,
+	/// <summary>Tiles of 1 or more whole degrees named from their corner (SRTM, Copernicus, 3DEP 1/3 arc-second ...).</summary>
+	DegreeGrid,
+	/// <summary>A published file list or tile index (directory XML, GeoJSON, CSV, WFS) that is read and filtered.</summary>
+	Index,
+	/// <summary>A web coverage service: the area is cut into requests (PDOK AHN, IGN, Poland ...).</summary>
+	Wcs,
+	/// <summary>The USGS National Map products API.</summary>
+	Tnm,
+	/// <summary>Slippy-map tiles z/x/y.</summary>
+	Xyz,
+	/// <summary>A web portal without a machine interface: the plug-in shows the page and reads the files you download.</summary>
+	Portal
+}
+
+/// <summary>Description of one data source. Immutable; loaded from the embedded providers.json.</summary>
+public sealed class Provider
+{
+	public string Id { get; set; } = "";
+
+	public string Name { get; set; } = "";
+
+	public string NameFr { get; set; } = "";
+
+	/// <summary>ISO 3166 alpha-2 codes, or "XX" for world-wide.</summary>
+	public string[] Countries { get; set; } = new string[0];
+
+	/// <summary>Coverage west, south, east, north in degrees (west greater than east crosses the antimeridian).</summary>
+	public double[] Bbox { get; set; } = new double[] { -180, -90, 180, 90 };
+
+	public string[] Kinds { get; set; } = new string[0];
+
+	public string Access { get; set; } = "Portal";
+
+	public string Endpoint { get; set; } = "";
+
+	public Dictionary<string, string> Params { get; set; } = new Dictionary<string, string>();
+
+	/// <summary>Native horizontal coordinate system of the files (authority code); empty when it varies by tile.</summary>
+	public string Crs { get; set; } = "";
+
+	public string VerticalDatum { get; set; } = "";
+
+	/// <summary>Ground sample distance or point spacing in metres (0 = not applicable).</summary>
+	public double ResolutionM { get; set; }
+
+	public string Format { get; set; } = "";
+
+	public string Licence { get; set; } = "";
+
+	public string LicenceUrl { get; set; } = "";
+
+	/// <summary>The credit line to print (provenance); never replaced by another provider's.</summary>
+	public string Credit { get; set; } = "";
+
+	public string Homepage { get; set; } = "";
+
+	/// <summary>True when an account, token or key is needed.</summary>
+	public bool KeyRequired { get; set; }
+
+	public string Note { get; set; } = "";
+
+	public string NoteFr { get; set; } = "";
+
+	/// <summary>"" = endpoint taken from the provider's documentation, not called; otherwise a date and what was called (for example "2026-12-20 items answered").</summary>
+	public string Checked { get; set; } = "";
+
+	public GeoBox Coverage => new GeoBox(Bbox[0], Bbox[1], Bbox[2], Bbox[3]);
+
+	public AccessKind AccessKind
+	{
+		get
+		{
+			AccessKind k;
+			return Enum.TryParse(Access, true, out k) ? k : AccessKind.Portal;
+		}
+	}
+
+	public ProviderKind KindFlags
+	{
+		get
+		{
+			ProviderKind r = ProviderKind.None;
+			foreach (string s in Kinds)
+			{
+				ProviderKind k;
+				if (Enum.TryParse(s, true, out k))
+				{
+					r |= k;
+				}
+			}
+			return r;
+		}
+	}
+
+	public bool IsWorldWide => Countries.Any(c => c == "XX");
+
+	public bool Supplies(ProviderKind kind)
+	{
+		return (KindFlags & kind) != ProviderKind.None;
+	}
+
+	public string Param(string key, string fallback = "")
+	{
+		string v;
+		return Params != null && Params.TryGetValue(key, out v) ? v : fallback;
+	}
+
+	public override string ToString()
+	{
+		return Id + " (" + Name + ")";
+	}
+}
