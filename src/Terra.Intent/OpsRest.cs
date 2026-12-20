@@ -19,6 +19,16 @@ internal static class MaterialBridge
 
 	public static bool MaterialWord(Clause c) => c.Has(MaterialWords);
 
+	/// <summary>A colour word (red, rouge, bleue ...) is in the clause.</summary>
+	public static bool NamesColour(Clause c) => c.Toks.Any(t => t.Kind == TokKind.Word && MaterialNl.ColourOf(t.Fold) != null);
+
+	/// <summary>The request is a material, a colour or a pattern change ("make the roof terracotta", "paint the roof red"): not a question about the shape of a roof.</summary>
+	public static bool IsMaterialRequest(Clause c)
+	{
+		MaterialIntent it = Parse(c);
+		return it.Op == MaterialOp.Apply || it.Op == MaterialOp.Adjust || it.Op == MaterialOp.Clarify && it.Candidates != null && it.Candidates.Count > 1;
+	}
+
 	public static bool OtherNoun(Clause c) => c.Has(OtherDomain);
 
 	public static MaterialIntent Parse(Clause c)
@@ -394,7 +404,7 @@ public sealed class MaterialAdjustOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool vocabulary = c.Has("texture", "textures", "pattern", "motif", "shiny", "shinier", "shine", "glossy", "glossier", "matte", "matt", "rough", "rougher", "smoother", "relief", "bump", "brillant", "brillante", "plus brillant", "brillance", "mat", "lisse", "rugueux", "material", "materiau", "matiere", "brillants", "dull", "duller", "sheen") || c.HasPhrase("plus brillant") || MaterialBridge.Surface(c) && c.Has("green", "vert", "blue", "bleu", "yellow", "jaune", "pink", "rose", "orange", "grey", "gris", "white", "blanc", "black", "noir");
+		bool vocabulary = c.Has("texture", "textures", "pattern", "motif", "shiny", "shinier", "shine", "glossy", "glossier", "matte", "matt", "rough", "rougher", "smoother", "relief", "bump", "brillant", "brillante", "plus brillant", "brillance", "mat", "lisse", "rugueux", "material", "materiau", "matiere", "brillants", "dull", "duller", "sheen") || c.HasPhrase("plus brillant") || MaterialBridge.Surface(c) && MaterialBridge.NamesColour(c);
 		if (!vocabulary || MaterialBridge.OtherNoun(c) || MaterialBridge.RoofShape(c))
 		{
 			return null;
@@ -468,8 +478,8 @@ public sealed class MaterialAdjustOp : IntentOperation
 		}
 		if (call.Has("tint"))
 		{
-			en.Add("tint " + call.Str("tint"));
-			fr.Add("teinte " + call.Str("tint"));
+			en.Add("tint " + MaterialNl.ColourLabel(call.Str("tint"), false));
+			fr.Add("teinte " + MaterialNl.ColourLabel(call.Str("tint"), true));
 		}
 		string scope = MaterialApplyOp.ScopeText(call.Str("scope"), Lang.En), scopeFr = MaterialApplyOp.ScopeText(call.Str("scope"), Lang.Fr);
 		return PlanPart.Of(new PlanStep
