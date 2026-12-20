@@ -12,5 +12,7 @@ public enum WizardAction
 	PickZone,
 	PickRedetail,
 	PickSection,
-	Tutorial
+	Tutorial,
+	/// <summary>"Find data for my place": the data finder (any place on Earth), then back to the wizard.</summary>
+	FindData
 }

@@ -2048,6 +2048,40 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 	}
 
+	private readonly List<FindDataBlock> _findBlocks = new List<FindDataBlock>();
+
+	/// <summary>The stored Online data switch, read and written by the plug-in (the wizard has no settings of its own).</summary>
+	public Func<bool>? OnlineDataGet { get; set; }
+
+	public Action<bool>? OnlineDataSet { get; set; }
+
+	private FindDataBlock MakeFindDataBlock()
+	{
+		FindDataBlock block = new FindDataBlock(() => OnlineDataGet?.Invoke() ?? false, delegate(bool on)
+		{
+			OnlineDataSet?.Invoke(on);
+			RefreshFindData();
+		}, delegate
+		{
+			Finish(WizardAction.FindData);
+		}, delegate
+		{
+			Finish(WizardAction.Download);
+		});
+		_findBlocks.Add(block);
+		return block;
+	}
+
+	/// <summary>Redraws the data cards' "find data" blocks for the job and the files now (QC-4 M-4).</summary>
+	private void RefreshFindData()
+	{
+		bool hasData = ((Collection<IListItem>)(object)((ListControl)_files).Items).Count > 0 || ((Collection<IListItem>)(object)((ListControl)_photos).Items).Count > 0;
+		foreach (FindDataBlock block in _findBlocks)
+		{
+			block.Update(_r.Job, hasData);
+		}
+	}
+
 	private void ShowAllSettings()
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
@@ -3470,15 +3504,6 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			Text = Loc.T("remove")
 		};
-		Button val5 = new Button
-		{
-			Text = Loc.T("download.tiles"),
-			ToolTip = Loc.T("download.tiles.tip")
-		};
-		val5.Click += delegate
-		{
-			Finish(WizardAction.Download);
-		};
 		((TextControl)_ingestCancel).Text = Loc.T("ingest.cancel");
 		_ingestCancel.Click += delegate
 		{
@@ -3574,7 +3599,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			new TableCell((Control)(object)val7, false)
 		}));
 		TableLayout val9 = val8;
-		TableLayout val10 = FormLayout.Column(FormLayout.Bar((Control)val, (Control)val2, (Control)val3, (Control)val4, (Control)val5), FormLayout.Bar((Control)new Label
+		TableLayout val10 = FormLayout.Column((Control)MakeFindDataBlock(), FormLayout.Bar((Control)val, (Control)val2, (Control)val3, (Control)val4), FormLayout.Bar((Control)new Label
 		{
 			Text = Loc.T("recent"),
 			VerticalAlignment = (VerticalAlignment)1
@@ -4124,6 +4149,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 		((TextControl)_quickSummary).Text = ((list.Count == 0) ? Loc.T("quick.nodata") : (((dataSummaryResult.Headline.Count > 0) ? dataSummaryResult.Headline[0] : "") + ((dataSummaryResult.Failures.Count > 0) ? ("  (" + dataSummaryResult.Failures.Count + " " + Loc.T("quick.unusable") + ")") : "")));
 		RefreshFirstRun();
+		RefreshFindData();
 		UpdateBuildState();
 	}
 
@@ -5392,7 +5418,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}));
 		TableLayout val7 = val6;
 		_quickAuditExp = Exp(Loc.T("audit.details"), expanded: false, () => (Control)(object)FormLayout.Column(FormLayout.Bar((Control)accept), (Control)_auditListQuick), bold: false);
-		Control val8 = Card("1", Loc.T("quick.card.data"), (Control)(object)FormLayout.Column(FormLayout.Bar((Control)val3, (Control)val4), (Control)_quickSummary, (Control)val7, (Control)_quickAuditExp));
+		Control val8 = Card("1", Loc.T("quick.card.data"), (Control)(object)FormLayout.Column(FormLayout.Bar((Control)val3, (Control)val4), (Control)MakeFindDataBlock(), (Control)_quickSummary, (Control)val7, (Control)_quickAuditExp));
 		Reg("quick-data", (Control)(object)_quickSummary);
 		ConfigureMap(_mapQuick);
 		Button val9 = new Button
@@ -5652,6 +5678,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				_quickSync = false;
 			}
 		}
+		RefreshFindData();
 		IReadOnlyList<ChangedSetting> readOnlyList = WizardModel.ChangedSettings(_r.Job);
 		((TextControl)_quickDiffer).Text = WizardModel.DifferSentence(readOnlyList.Count, Loc.French);
 		((Control)_quickResetBtn).Enabled = readOnlyList.Count > 0;

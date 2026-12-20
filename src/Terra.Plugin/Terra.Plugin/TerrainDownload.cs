@@ -22,48 +22,29 @@ public sealed class TerrainDownload : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		return DownloadCore(doc);
 	}
 
 	internal static Result DownloadCore(RhinoDoc doc)
 	{
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Expected O, but got Unknown
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Invalid comparison between Unknown and I4
-		//IL_060c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Invalid comparison between Unknown and I4
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0326: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0443: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056b: Unknown result type (might be due to invalid IL or missing references)
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		if (job.Aoi == null)
 		{
 			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.3"));
 			return (Result)3;
 		}
-		// one gate for everything that goes online: the Online data switch, and the area read in its own coordinate system
-		if (!NetworkGate.IsOpen(NetPurpose.Download))
-		{
-			RhinoApp.WriteLine(NetworkGate.Refused("data.geopf.fr").ToString());
-			return (Result)3;
-		}
+		// the area first, then the gate: a person whose area is not in France is told that, not told to switch the internet on for a service that cannot help (QC-4 M-4);
+		// the area is read in its own coordinate system
 		if (!IgnAccess.TryBox(job, out double ignX0, out double ignY0, out double ignX1, out double ignY1, out Msg ignProblem))
 		{
 			RhinoApp.WriteLine(ignProblem.ToString());
 			return (Result)3;
 		}
-		NetworkGate.Record(NetPurpose.Download, "data.geopf.fr");
+		if (DataStartModel.IgnDownloadStep(job, NetworkGate.IsOpen(NetPurpose.Download)) == DataStartModel.IgnStep.RefuseOffline)
+		{
+			RhinoApp.WriteLine(NetworkGate.Refused(NetworkGate.IgnHost).ToString());
+			return (Result)3;
+		}
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.1"));
 		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"), CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
@@ -103,6 +84,7 @@ public sealed class TerrainDownload : TerraCommand
 				IReadOnlyList<IgnTile> tiles;
 				try
 				{
+					NetworkGate.Record(NetPurpose.Download, NetworkGate.IgnHost); // logged when the request is about to be made, not before the person has chosen
 					Task<IReadOnlyList<IgnTile>> task = Task.Run(() => index.QueryAsync(product, ignX0, ignY0, ignX1, ignY1, qcts.Token));
 					while (!task.IsCompleted)
 					{
@@ -236,19 +218,6 @@ public sealed class TerrainDownload : TerraCommand
 
 	private static Result ImageryCore(Job job, double ignX0, double ignY0, double ignX1, double ignY1)
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Expected O, but got Unknown
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Invalid comparison between Unknown and I4
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Invalid comparison between Unknown and I4
-		//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0388: Unknown result type (might be due to invalid IL or missing references)
 		Aoi a = job.Aoi;
 		GetNumber val = new GetNumber();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.2"));
@@ -288,6 +257,7 @@ public sealed class TerrainDownload : TerraCommand
 				Task<ImageryResult> task;
 				try
 				{
+					NetworkGate.Record(NetPurpose.Imagery, NetworkGate.IgnHost); // logged when the request is about to be made
 					task = Task.Run(() => client.FetchAsync(ignX0, ignY0, ignX1, ignY1, delegate(string p)
 					{
 						text = p;
