@@ -108,7 +108,7 @@ public sealed class AffineSource : IElevationSource, IDisposable
 			}
 			int cols2 = (int)num7;
 			int rows2 = (int)num8;
-			Info = new GridInfo(num3, num6, _step, 0.0 - _step, cols2, rows2, raw.Info.NoData, crs, vertical);
+			Info = new GridInfo(num3, num6, _step, -_step, cols2, rows2, raw.Info.NoData, crs, vertical);
 			Description = "re-ordered exactly onto a north-up grid (" + ((RotationDegrees == 0.0) ? "flipped" : ("turned by " + RotationDegrees.ToString("0.###", CultureInfo.InvariantCulture) + " degrees")) + "): every node is a source node, no interpolation";
 			return;
 		}
@@ -136,7 +136,7 @@ public sealed class AffineSource : IElevationSource, IDisposable
 		long num18 = num16 - num15 + 1;
 		_x0 = (double)num13 * _step;
 		_y0 = (double)num16 * _step;
-		Info = new GridInfo(_x0, _y0, _step, 0.0 - _step, (int)num17, (int)num18, raw.Info.NoData, crs, vertical);
+		Info = new GridInfo(_x0, _y0, _step, -_step, (int)num17, (int)num18, raw.Info.NoData, crs, vertical);
 		Description = $"grid rotated by {RotationDegrees.ToString("0.###", CultureInfo.InvariantCulture)} degrees re-gridded north-up to {Info.Cols} x {Info.Rows} nodes of {_step.ToString("G6", CultureInfo.InvariantCulture)} m (bilinear; error at most M x step^2 / 4 for a surface with second derivatives up to M, zero for a plane)";
 	}
 
@@ -169,7 +169,7 @@ public sealed class AffineSource : IElevationSource, IDisposable
 				double num8 = num6 - _c;
 				double num9 = num7 - _f;
 				double num10 = (_e * num8 - _b * num9) / _det - _off;
-				double num11 = ((0.0 - _d) * num8 + _a * num9) / _det - _off;
+				double num11 = ((-_d) * num8 + _a * num9) / _det - _off;
 				int num12 = i * gridWindow.Cols + j;
 				if (Math.Abs(num10 - Math.Round(num10)) < 1E-07)
 				{

@@ -554,7 +554,7 @@ public sealed class Drawing2D
 		double num2 = Math.Max(item4 - item2, 1E-09);
 		double num3 = Math.Max(num, num2) * marginFraction;
 		double v = item - num3;
-		double v2 = 0.0 - (item4 + num3);
+		double v2 = -(item4 + num3);
 		double num4 = num + 2.0 * num3;
 		double num5 = num2 + 2.0 * num3;
 		int value = Math.Max(1, (int)Math.Round((double)widthPx * num5 / num4));
@@ -604,9 +604,9 @@ public sealed class Drawing2D
 							handler.AppendLiteral("<text transform=\"translate(");
 							handler.AppendFormatted(D(drawText.X));
 							handler.AppendLiteral(" ");
-							handler.AppendFormatted(D(0.0 - drawText.Y));
+							handler.AppendFormatted(D(-drawText.Y));
 							handler.AppendLiteral(") rotate(");
-							handler.AppendFormatted(D(0.0 - drawText.RotationDeg));
+							handler.AppendFormatted(D(-drawText.RotationDeg));
 							handler.AppendLiteral(")\" font-size=\"");
 							handler.AppendFormatted(D(drawText.Height));
 							handler.AppendLiteral("\" font-family=\"sans-serif\" fill=\"");
@@ -627,11 +627,11 @@ public sealed class Drawing2D
 						handler.AppendLiteral("<line x1=\"");
 						handler.AppendFormatted(D(drawLine.X0));
 						handler.AppendLiteral("\" y1=\"");
-						handler.AppendFormatted(D(0.0 - drawLine.Y0));
+						handler.AppendFormatted(D(-drawLine.Y0));
 						handler.AppendLiteral("\" x2=\"");
 						handler.AppendFormatted(D(drawLine.X1));
 						handler.AppendLiteral("\" y2=\"");
-						handler.AppendFormatted(D(0.0 - drawLine.Y1));
+						handler.AppendFormatted(D(-drawLine.Y1));
 						handler.AppendLiteral("\"");
 						handler.AppendFormatted(value2);
 						handler.AppendLiteral("/>\n");
@@ -640,7 +640,7 @@ public sealed class Drawing2D
 				}
 				else
 				{
-					stringBuilder.Append(drawPolyline.Closed ? "<polygon" : "<polyline").Append(" points=\"").Append(string.Join(" ", drawPolyline.Points.Select(((double x, double y) q) => D(q.x) + "," + D(0.0 - q.y))))
+					stringBuilder.Append(drawPolyline.Closed ? "<polygon" : "<polyline").Append(" points=\"").Append(string.Join(" ", drawPolyline.Points.Select(((double x, double y) q) => D(q.x) + "," + D(-q.y))))
 						.Append('"')
 						.Append(value2)
 						.Append("/>\n");
@@ -656,7 +656,7 @@ public sealed class Drawing2D
 			handler.AppendLiteral("<text x=\"");
 			handler.AppendFormatted(D(item));
 			handler.AppendLiteral("\" y=\"");
-			handler.AppendFormatted(D(0.0 - (item2 - num3 * 0.5)));
+			handler.AppendFormatted(D(-(item2 - num3 * 0.5)));
 			handler.AppendLiteral("\" font-size=\"");
 			handler.AppendFormatted(D(Math.Max(num, num2) * 0.012));
 			handler.AppendLiteral("\" font-family=\"sans-serif\" fill=\"#666666\" stroke=\"none\" data-layer=\"CREDIT\">");

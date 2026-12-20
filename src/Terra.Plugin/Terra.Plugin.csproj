@@ -3,7 +3,7 @@
     <AssemblyName>TerrainBuilder</AssemblyName>
     <RootNamespace></RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
     <LangVersion>11.0</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>disable</Nullable>

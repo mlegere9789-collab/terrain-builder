@@ -55,31 +55,31 @@ public static class GridCurvature
 		case CurvatureKind.Profile:
 			if (!(num < 1E-24))
 			{
-				return (0.0 - (p * p * r + 2.0 * p * q * s + q * q * t)) / (num * Math.Pow(num2, 1.5));
+				return (-(p * p * r + 2.0 * p * q * s + q * q * t)) / (num * Math.Pow(num2, 1.5));
 			}
 			return 0.0;
 		case CurvatureKind.Plan:
 			if (!(num < 1E-24))
 			{
-				return (0.0 - (q * q * r - 2.0 * p * q * s + p * p * t)) / Math.Pow(num, 1.5);
+				return (-(q * q * r - 2.0 * p * q * s + p * p * t)) / Math.Pow(num, 1.5);
 			}
 			return 0.0;
 		case CurvatureKind.Tangential:
 			if (!(num < 1E-24))
 			{
-				return (0.0 - (q * q * r - 2.0 * p * q * s + p * p * t)) / (num * Math.Sqrt(num2));
+				return (-(q * q * r - 2.0 * p * q * s + p * p * t)) / (num * Math.Sqrt(num2));
 			}
 			return 0.0;
 		case CurvatureKind.Mean:
-			return (0.0 - ((1.0 + q * q) * r - 2.0 * p * q * s + (1.0 + p * p) * t)) / (2.0 * Math.Pow(num2, 1.5));
+			return (-((1.0 + q * q) * r - 2.0 * p * q * s + (1.0 + p * p) * t)) / (2.0 * Math.Pow(num2, 1.5));
 		case CurvatureKind.Gaussian:
 			return (r * t - s * s) / (num2 * num2);
 		case CurvatureKind.Total:
-			return 0.0 - (r + t);
+			return -(r + t);
 		case CurvatureKind.MaxPrincipal:
 		case CurvatureKind.MinPrincipal:
 		{
-			double num3 = (0.0 - ((1.0 + q * q) * r - 2.0 * p * q * s + (1.0 + p * p) * t)) / (2.0 * Math.Pow(num2, 1.5));
+			double num3 = (-((1.0 + q * q) * r - 2.0 * p * q * s + (1.0 + p * p) * t)) / (2.0 * Math.Pow(num2, 1.5));
 			double num4 = (r * t - s * s) / (num2 * num2);
 			double num5 = Math.Sqrt(Math.Max(0.0, num3 * num3 - num4));
 			if (kind != CurvatureKind.MaxPrincipal)

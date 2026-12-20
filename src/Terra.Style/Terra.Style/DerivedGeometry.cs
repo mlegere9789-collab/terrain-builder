@@ -21,7 +21,7 @@ public static class DerivedGeometry
 		{
 			throw new ArgumentException("zero-length section");
 		}
-		double nx = (0.0 - dy) / len;
+		double nx = (-dy) / len;
 		double ny = dx / len;
 		List<((double, double, double), (double, double, double))> list = new List<((double, double, double), (double, double, double))>();
 		List<(double x, double y, double z)> pts;

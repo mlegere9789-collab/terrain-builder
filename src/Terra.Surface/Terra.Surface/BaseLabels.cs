@@ -59,7 +59,7 @@ public static class BaseLabels
 		double i = H / 6.0;
 		List<LabelItem> list = new List<LabelItem>();
 		double num6 = ((lines.Count == 0) ? 0.0 : (lines.Max((string l) => StrokeFont.Measure(l)) * i));
-		double u2 = (0.0 - num4) / 2.0;
+		double u2 = (-num4) / 2.0;
 		double num7 = num5 / 2.0 - ((lines.Count == 0) ? 0.0 : (1.0 * H));
 		for (int j = 0; j < lines.Count; j++)
 		{
@@ -70,7 +70,7 @@ public static class BaseLabels
 		if (o2.ShowNorthArrow)
 		{
 			double ax = u2 + num6 + 1.5 * H;
-			double ay = (0.0 - num5) / 2.0;
+			double ay = (-num5) / 2.0;
 			(double, double, double)[] item = new(double, double, double)[2]
 			{
 				Map(ax, ay),
@@ -89,10 +89,10 @@ public static class BaseLabels
 		}
 		(double, double, double)[] source = new(double, double, double)[4]
 		{
-			Map((0.0 - num4) / 2.0, (0.0 - num5) / 2.0),
-			Map(num4 / 2.0, (0.0 - num5) / 2.0),
+			Map((-num4) / 2.0, (-num5) / 2.0),
+			Map(num4 / 2.0, (-num5) / 2.0),
 			Map(num4 / 2.0, num5 / 2.0),
-			Map((0.0 - num4) / 2.0, num5 / 2.0)
+			Map((-num4) / 2.0, num5 / 2.0)
 		};
 		(double, double, double, double) block = (source.Min(((double, double, double) c) => c.Item1), source.Min(((double, double, double) c) => c.Item2), source.Max(((double, double, double) c) => c.Item1), source.Max(((double, double, double) c) => c.Item2));
 		return new LabelSet

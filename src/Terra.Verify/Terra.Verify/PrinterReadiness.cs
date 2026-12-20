@@ -99,7 +99,7 @@ public static class PrinterReadiness
 			}
 			double num35 = num34 / 2.0 * unitsToMm * unitsToMm;
 			num17 += num35;
-			double num36 = (0.0 - num33) / num34;
+			double num36 = (-num33) / num34;
 			if (!(num36 <= 1E-09) && (!(verts[3 * num22 + 2] <= num15) || !(verts[3 * num23 + 2] <= num15) || !(verts[3 * num24 + 2] <= num15)))
 			{
 				num19 += num35;

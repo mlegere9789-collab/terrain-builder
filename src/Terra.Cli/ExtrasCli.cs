@@ -321,7 +321,7 @@ internal static class ExtrasCli
 				handler.AppendLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"");
 				handler.AppendFormatted(num.ToString("R", CultureInfo.InvariantCulture));
 				handler.AppendLiteral(" ");
-				handler.AppendFormatted((0.0 - num4).ToString("R", CultureInfo.InvariantCulture));
+				handler.AppendFormatted((-num4).ToString("R", CultureInfo.InvariantCulture));
 				handler.AppendLiteral(" ");
 				handler.AppendFormatted((num2 - num).ToString("R", CultureInfo.InvariantCulture));
 				handler.AppendLiteral(" ");
@@ -330,7 +330,7 @@ internal static class ExtrasCli
 				stringBuilder2.Append(ref handler);
 				foreach (IReadOnlyList<(double, double, double)> item2 in list)
 				{
-					stringBuilder.Append("<polyline fill=\"none\" stroke=\"black\" stroke-width=\"" + label.Value.StrokeWidth.ToString("R", CultureInfo.InvariantCulture) + "\" points=\"" + string.Join(" ", item2.Select<(double, double, double), string>(((double x, double y, double z) q) => q.x.ToString("R", CultureInfo.InvariantCulture) + "," + (0.0 - q.y).ToString("R", CultureInfo.InvariantCulture))) + "\"/>\n");
+					stringBuilder.Append("<polyline fill=\"none\" stroke=\"black\" stroke-width=\"" + label.Value.StrokeWidth.ToString("R", CultureInfo.InvariantCulture) + "\" points=\"" + string.Join(" ", item2.Select<(double, double, double), string>(((double x, double y, double z) q) => q.x.ToString("R", CultureInfo.InvariantCulture) + "," + (-q.y).ToString("R", CultureInfo.InvariantCulture))) + "\"/>\n");
 				}
 			}
 			File.WriteAllText(Path.Combine(outDir, label.Key + ".labels.svg"), Credit.SvgDesc(stringBuilder.Append("</svg>\n").ToString(), res.Job.Verify.Attribution));

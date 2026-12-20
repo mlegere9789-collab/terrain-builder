@@ -61,8 +61,8 @@ public static class GcpFit
 					0.0,
 					0.0,
 					0.0,
-					(0.0 - tuple.Item3) * tuple.Item1,
-					(0.0 - tuple.Item3) * tuple.Item2
+					(-tuple.Item3) * tuple.Item1,
+					(-tuple.Item3) * tuple.Item2
 				});
 				list2.Add(tuple.Item3);
 				list.Add(new double[8]
@@ -73,8 +73,8 @@ public static class GcpFit
 					tuple.Item1,
 					tuple.Item2,
 					1.0,
-					(0.0 - tuple.Item4) * tuple.Item1,
-					(0.0 - tuple.Item4) * tuple.Item2
+					(-tuple.Item4) * tuple.Item1,
+					(-tuple.Item4) * tuple.Item2
 				});
 				list2.Add(tuple.Item4);
 			}
@@ -102,12 +102,12 @@ public static class GcpFit
 				{
 					1.0 / sc,
 					0.0,
-					(0.0 - mc) / sc
+					(-mc) / sc
 				},
 				{
 					0.0,
 					1.0 / sc,
-					(0.0 - mr) / sc
+					(-mr) / sc
 				},
 				{ 0.0, 0.0, 1.0 }
 			};

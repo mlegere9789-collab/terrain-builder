@@ -495,7 +495,7 @@ public static class AcisSat
 			(double, double, double) tuple = (rec4.Num(num + 3), rec4.Num(num + 4), rec4.Num(num + 5));
 			if (flag2)
 			{
-				tuple = (0.0 - tuple.Item1, 0.0 - tuple.Item2, 0.0 - tuple.Item3);
+				tuple = (-tuple.Item1, -tuple.Item2, -tuple.Item3);
 			}
 			List<(double, double, double)> list9 = list7.Select(delegate(int vr)
 			{

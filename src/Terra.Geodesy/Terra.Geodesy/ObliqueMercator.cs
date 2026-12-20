@@ -64,7 +64,7 @@ public sealed class ObliqueMercator : MapProjection
 				num6 = Math.Sqrt(num6);
 				if (lat0 < 0.0)
 				{
-					num6 = 0.0 - num6;
+					num6 = -num6;
 				}
 			}
 			num6 += num5;
@@ -80,7 +80,7 @@ public sealed class ObliqueMercator : MapProjection
 		_E = num7;
 		double num8 = Math.Asin(Math.Sin(alpha) / num5);
 		double num9 = (hasGamma ? gamma : alpha);
-		CentralOffset = (0.0 - Math.Asin(0.5 * (num6 - 1.0 / num6) * Math.Tan(num8))) / _B;
+		CentralOffset = (-Math.Asin(0.5 * (num6 - 1.0 / num6) * Math.Tan(num8))) / _B;
 		_singam = Math.Sin(num8);
 		_cosgam = Math.Cos(num8);
 		_sinrot = Math.Sin(num9);
@@ -96,7 +96,7 @@ public sealed class ObliqueMercator : MapProjection
 			_u0 = Math.Abs(_arB * Math.Atan(Math.Sqrt(num5 * num5 - 1.0) / Math.Cos(alpha)));
 			if (lat0 < 0.0)
 			{
-				_u0 = 0.0 - _u0;
+				_u0 = -_u0;
 			}
 		}
 		double num10 = 0.5 * num8;
@@ -140,7 +140,7 @@ public sealed class ObliqueMercator : MapProjection
 		y /= _a;
 		double num = x * _cosrot - y * _sinrot;
 		double num2 = y * _cosrot + x * _sinrot + _u0;
-		double num3 = Math.Exp((0.0 - _brA) * num);
+		double num3 = Math.Exp((-_brA) * num);
 		double num4 = 1.0 / num3;
 		double num5 = 0.5 * (num3 - num4);
 		double num6 = 0.5 * (num3 + num4);
@@ -155,7 +155,7 @@ public sealed class ObliqueMercator : MapProjection
 		{
 			double x2 = _E / Math.Sqrt((1.0 + num8) / (1.0 - num8));
 			phi = MapProjection.Phi2(Math.Pow(x2, 1.0 / _B), _e);
-			lam = (0.0 - 1.0 / _B) * Math.Atan2(num5 * _cosgam - num7 * _singam, Math.Cos(_brA * num2));
+			lam = (-(1.0 / _B)) * Math.Atan2(num5 * _cosgam - num7 * _singam, Math.Cos(_brA * num2));
 		}
 	}
 }

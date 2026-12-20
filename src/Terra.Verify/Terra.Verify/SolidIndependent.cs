@@ -347,8 +347,8 @@ public static class SolidIndependent
 			{
 				double num23 = num2 + spec.PlinthHeight;
 				double plinthWidth = spec.PlinthWidth;
-				double num24 = Math.Cos((0.0 - spec.RotationDeg) * Math.PI / 180.0);
-				double num25 = Math.Sin((0.0 - spec.RotationDeg) * Math.PI / 180.0);
+				double num24 = Math.Cos((-spec.RotationDeg) * Math.PI / 180.0);
+				double num25 = Math.Sin((-spec.RotationDeg) * Math.PI / 180.0);
 				double num26 = double.MaxValue;
 				double num27 = double.MinValue;
 				double num28 = double.MaxValue;
@@ -423,7 +423,7 @@ public static class SolidIndependent
 					}
 					else if (num13 < 0.0)
 					{
-						kahan3.Add((0.0 - num13) / 2.0 * num14);
+						kahan3.Add((-num13) / 2.0 * num14);
 						num9++;
 						double num15 = (v2[3 * num10 + 2] - num2) / spec.Sheet;
 						if (v2[3 * num10 + 2] != v2[3 * num11 + 2] || v2[3 * num10 + 2] != v2[3 * num12 + 2] || Math.Abs(num15 - Math.Round(num15)) > 1E-09 * Math.Max(1.0, Math.Abs(num15)) + slack2 / spec.Sheet || num15 < -1E-09)

@@ -115,12 +115,12 @@ public sealed class CameraModel
 		{
 			Math.Sin(num) * Math.Cos(num2),
 			Math.Cos(num) * Math.Cos(num2),
-			0.0 - Math.Sin(num2)
+			-Math.Sin(num2)
 		};
 		double[] array2 = new double[3]
 		{
 			Math.Cos(num),
-			0.0 - Math.Sin(num),
+			-Math.Sin(num),
 			0.0
 		};
 		double[] array3 = Cross(array, array2);
@@ -131,7 +131,7 @@ public sealed class CameraModel
 		for (int i = 0; i < 3; i++)
 		{
 			array4[i] = array2[i] * num4 + array3[i] * num5;
-			array5[i] = (0.0 - array2[i]) * num5 + array3[i] * num4;
+			array5[i] = (-array2[i]) * num5 + array3[i] * num4;
 		}
 		return new double[9]
 		{
@@ -298,10 +298,10 @@ public sealed class CameraModel
 				0.0,
 				0.0,
 				0.0,
-				(0.0 - num6) * num3,
-				(0.0 - num6) * num4,
-				(0.0 - num6) * num5,
-				0.0 - num6
+				(-num6) * num3,
+				(-num6) * num4,
+				(-num6) * num5,
+				-num6
 			};
 			double[] array7 = new double[12]
 			{
@@ -313,10 +313,10 @@ public sealed class CameraModel
 				num4,
 				num5,
 				1.0,
-				(0.0 - num7) * num3,
-				(0.0 - num7) * num4,
-				(0.0 - num7) * num5,
-				0.0 - num7
+				(-num7) * num3,
+				(-num7) * num4,
+				(-num7) * num5,
+				-num7
 			};
 			for (int m = 0; m < 12; m++)
 			{
@@ -357,19 +357,19 @@ public sealed class CameraModel
 				1.0 / num,
 				0.0,
 				0.0,
-				(0.0 - mc[0]) / num
+				(-mc[0]) / num
 			},
 			{
 				0.0,
 				1.0 / num,
 				0.0,
-				(0.0 - mc[1]) / num
+				(-mc[1]) / num
 			},
 			{
 				0.0,
 				0.0,
 				1.0 / num,
-				(0.0 - mc[2]) / num
+				(-mc[2]) / num
 			},
 			{ 0.0, 0.0, 0.0, 1.0 }
 		};
@@ -427,7 +427,7 @@ public sealed class CameraModel
 			{
 				for (int l = 0; l < 4; l++)
 				{
-					P[k, l] = 0.0 - P[k, l];
+					P[k, l] = -P[k, l];
 				}
 			}
 			for (int m = 0; m < 3; m++)
@@ -442,12 +442,12 @@ public sealed class CameraModel
 		double[] array3 = new double[3];
 		for (int num = 0; num < 3; num++)
 		{
-			array3[num] = 0.0 - (array2[num, 0] * P[0, 3] + array2[num, 1] * P[1, 3] + array2[num, 2] * P[2, 3]);
+			array3[num] = -(array2[num, 0] * P[0, 3] + array2[num, 1] * P[1, 3] + array2[num, 2] * P[2, 3]);
 		}
 		double[,] array4 = (double[,])array.Clone();
 		double[,] a = Linear.Identity3();
 		double num2 = Math.Sqrt(array4[2, 2] * array4[2, 2] + array4[2, 1] * array4[2, 1]);
-		double num3 = (0.0 - array4[2, 2]) / num2;
+		double num3 = (-array4[2, 2]) / num2;
 		double num4 = array4[2, 1] / num2;
 		double[,] b = new double[3, 3]
 		{
@@ -455,7 +455,7 @@ public sealed class CameraModel
 			{
 				0.0,
 				num3,
-				0.0 - num4
+				-num4
 			},
 			{ 0.0, num4, num3 }
 		};
@@ -469,7 +469,7 @@ public sealed class CameraModel
 			{ num3, 0.0, num4 },
 			{ 0.0, 1.0, 0.0 },
 			{
-				0.0 - num4,
+				-num4,
 				0.0,
 				num3
 			}
@@ -477,13 +477,13 @@ public sealed class CameraModel
 		array4 = Linear.Mul3(array4, b2);
 		a = Linear.Mul3(a, b2);
 		num2 = Math.Sqrt(array4[1, 1] * array4[1, 1] + array4[1, 0] * array4[1, 0]);
-		num3 = (0.0 - array4[1, 1]) / num2;
+		num3 = (-array4[1, 1]) / num2;
 		num4 = array4[1, 0] / num2;
 		double[,] b3 = new double[3, 3]
 		{
 			{
 				num3,
-				0.0 - num4,
+				-num4,
 				0.0
 			},
 			{ num4, num3, 0.0 },
@@ -520,7 +520,7 @@ public sealed class CameraModel
 			{
 				for (int num11 = 0; num11 < 3; num11++)
 				{
-					array5[num10, num11] = 0.0 - array5[num10, num11];
+					array5[num10, num11] = -array5[num10, num11];
 				}
 			}
 		}
@@ -690,9 +690,9 @@ public sealed class CameraModel
 				0.0,
 				0.0,
 				0.0,
-				(0.0 - item5) * item3,
-				(0.0 - item5) * item4,
-				0.0 - item5
+				(-item5) * item3,
+				(-item5) * item4,
+				-item5
 			};
 			double[] array9 = new double[9]
 			{
@@ -702,9 +702,9 @@ public sealed class CameraModel
 				item3,
 				item4,
 				1.0,
-				(0.0 - item6) * item3,
-				(0.0 - item6) * item4,
-				0.0 - item6
+				(-item6) * item3,
+				(-item6) * item4,
+				-item6
 			};
 			for (int l = 0; l < 9; l++)
 			{
@@ -752,7 +752,7 @@ public sealed class CameraModel
 		double lam = 2.0 / (Norm(array12) + Norm(array13));
 		if (obj[2] < 0.0)
 		{
-			lam = 0.0 - lam;
+			lam = -lam;
 		}
 		double[] array14 = array12.Select((double x) => x * lam).ToArray();
 		double[] array15 = array13.Select((double x) => x * lam).ToArray();
@@ -820,7 +820,7 @@ public sealed class CameraModel
 				double[] array3 = new double[num];
 				array3[k] = num4;
 				double[] array4 = new double[num];
-				array4[k] = 0.0 - num4;
+				array4[k] = -num4;
 				double[] array5 = ErrOf(Apply(cameraModel, array3));
 				double[] array6 = ErrOf(Apply(cameraModel, array4));
 				for (int l = 0; l < 2 * i; l++)
@@ -856,7 +856,7 @@ public sealed class CameraModel
 				{
 					array9[num10, num10] += num3 * Math.Max(array7[num10, num10], 1E-12);
 				}
-				double[] array10 = Linear.SolveSym(array9, array8.Select((double x) => 0.0 - x).ToArray());
+				double[] array10 = Linear.SolveSym(array9, array8.Select((double x) => -x).ToArray());
 				if (array10 == null)
 				{
 					num3 *= 10.0;

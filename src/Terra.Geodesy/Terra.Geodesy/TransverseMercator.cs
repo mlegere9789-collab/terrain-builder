@@ -61,7 +61,7 @@ public sealed class TransverseMercator : MapProjection
 		{
 			num8 += _gtu[i - 1] * Math.Sin((double)(2 * i) * num7);
 		}
-		_zb = (0.0 - _qn) * (num7 + num8);
+		_zb = (-_qn) * (num7 + num8);
 	}
 
 	private static double Gatg(double[] c, double b)

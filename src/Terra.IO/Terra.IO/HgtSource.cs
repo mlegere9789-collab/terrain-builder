@@ -137,7 +137,7 @@ public sealed class HgtSource : IRawRaster, IElevationSource, IDisposable
 		PlacedBy = text;
 		_file = new SampleFile(path);
 		double num3 = 1.0 / (double)(_n - 1);
-		Info = new GridInfo(num, num2 + 1.0, num3, 0.0 - num3, _n, _n, -32768f, "EPSG:4326", "EPSG:5773");
+		Info = new GridInfo(num, num2 + 1.0, num3, -num3, _n, _n, -32768f, "EPSG:4326", "EPSG:5773");
 		Provenance = new SourceProvenance(new string[1] { path }, new string[1] { Hashing.Sha256File(path) }, new Dictionary<string, string>());
 		FormatName = FormattableString.Invariant($"SRTM HGT {_n} x {_n} samples ({3600.0 / (double)(_n - 1):G3} arc-seconds), south-west corner {num:G} {num2:G} from the {text}");
 	}

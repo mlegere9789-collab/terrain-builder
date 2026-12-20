@@ -64,9 +64,9 @@ public sealed class AlbersEqualArea : MapProjection
 		{
 			if (_n < 0.0)
 			{
-				num = 0.0 - num;
-				x = 0.0 - x;
-				y = 0.0 - y;
+				num = -num;
+				x = -x;
+				y = -y;
 			}
 			double q = (_c - num / _dd * (num / _dd)) / _n;
 			phi = MapProjection.InvQsfn(q, _e, _oneEs);

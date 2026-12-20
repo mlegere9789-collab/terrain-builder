@@ -140,7 +140,7 @@ public static class SpotHeightFinder
 		double[] array = new double[z2.Length];
 		for (int i = 0; i < z2.Length; i++)
 		{
-			array[i] = 0.0 - z2[i];
+			array[i] = -z2[i];
 		}
 		list.AddRange(Collect(array, SpotKind.Pit, o2.MinPitProminence, -1.0));
 		return new SpotHeightResult

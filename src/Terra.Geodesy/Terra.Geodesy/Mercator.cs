@@ -22,12 +22,12 @@ public sealed class Mercator : MapProjection
 	public override void Forward(double lam, double phi, out double x, out double y)
 	{
 		x = _a * _k0 * lam;
-		y = ((_e == 0.0) ? (_a * _k0 * Math.Log(Math.Tan(Math.PI / 4.0 + 0.5 * phi))) : ((0.0 - _a) * _k0 * Math.Log(MapProjection.Tsfn(phi, Math.Sin(phi), _e))));
+		y = ((_e == 0.0) ? (_a * _k0 * Math.Log(Math.Tan(Math.PI / 4.0 + 0.5 * phi))) : ((-_a) * _k0 * Math.Log(MapProjection.Tsfn(phi, Math.Sin(phi), _e))));
 	}
 
 	public override void Inverse(double x, double y, out double lam, out double phi)
 	{
 		lam = x / (_a * _k0);
-		phi = ((_e == 0.0) ? (Math.PI / 2.0 - 2.0 * Math.Atan(Math.Exp((0.0 - y) / (_a * _k0)))) : MapProjection.Phi2(Math.Exp((0.0 - y) / (_a * _k0)), _e));
+		phi = ((_e == 0.0) ? (Math.PI / 2.0 - 2.0 * Math.Atan(Math.Exp((-y) / (_a * _k0)))) : MapProjection.Phi2(Math.Exp((-y) / (_a * _k0)), _e));
 	}
 }

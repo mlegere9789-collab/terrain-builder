@@ -360,7 +360,7 @@ public sealed class HfaSource : IRawRaster, IElevationSource, IDisposable
 			goto IL_0d38;
 			IL_0d38:
 			float noData = num20;
-			Info = new GridInfo(num16, num17, num18, 0.0 - num19, num4, num5, noData, text4, fallbackVertical ?? "");
+			Info = new GridInfo(num16, num17, num18, -num19, num4, num5, noData, text4, fallbackVertical ?? "");
 			Provenance = new SourceProvenance(new string[1] { path2 }, new string[1] { Hashing.Sha256File(path2) }, new Dictionary<string, string>());
 			FormatName = $"Erdas Imagine HFA {num4} x {num5}, {list.Count} layer(s), {((TypeKind[num6] == 'F') ? "float" : ((TypeKind[num6] == 'I') ? "int" : "uint"))}{TypeBits[num6]}, blocks {_blockW} x {_blockH}{(_blocks.Any(((long Off, int Size, bool Valid, int Comp) b) => b.Comp != 0) ? ", compressed" : "")}";
 			(double, double) Coord(ref int p)

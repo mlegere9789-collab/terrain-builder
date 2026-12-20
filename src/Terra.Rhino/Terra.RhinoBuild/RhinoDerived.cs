@@ -54,7 +54,7 @@ public static class RhinoDerived
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		double num = angleDeg * Math.PI / 180.0;
 		Plane plane = default(Plane);
-		plane = new Plane(at, new Vector3d(Math.Cos(num), Math.Sin(num), 0.0), new Vector3d(0.0 - Math.Sin(num), Math.Cos(num), 0.0));
+		plane = new Plane(at, new Vector3d(Math.Cos(num), Math.Sin(num), 0.0), new Vector3d(-Math.Sin(num), Math.Cos(num), 0.0));
 		return RhinoStamp.AddText(doc, text, plane, height, "Arial", j, a, Stamp0, "");
 	}
 

@@ -536,7 +536,7 @@ public sealed class XyzGridSource : IElevationSource
 					i++;
 				}
 			});
-			Info = new GridInfo(minx, maxy, step, 0.0 - step, (int)cols, (int)num11, opt2.NoData, opt2.Horizontal, opt2.Vertical);
+			Info = new GridInfo(minx, maxy, step, -step, (int)cols, (int)num11, opt2.NoData, opt2.Horizontal, opt2.Vertical);
 			_z = z2;
 			Provenance = new SourceProvenance(new string[1] { path2 }, new string[1] { Hashing.Sha256File(path2) }, new Dictionary<string, string>());
 			Report = new XyzReport((delim == '\0') ? ' ' : delim, text, step, (int)cols, (int)num11, i, cols * num11 - i, dup, hasHeader, (xChanges >= yChanges) ? "x" : "y", xDown > xUp, yDown > yUp);

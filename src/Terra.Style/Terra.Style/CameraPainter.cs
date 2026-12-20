@@ -66,9 +66,9 @@ public sealed class CameraPainter : IPixelPainter
 			}
 			if (num12 < 0.0)
 			{
-				num10 = 0.0 - num10;
-				num11 = 0.0 - num11;
-				num12 = 0.0 - num12;
+				num10 = -num10;
+				num11 = -num11;
+				num12 = -num12;
 			}
 			_normals[3 * i] = num10 / num13;
 			_normals[3 * i + 1] = num11 / num13;

@@ -131,7 +131,7 @@ public static class SectionBuilder
 		double[] v2 = v;
 		double dx = p1.x - p0.x;
 		double dy = p1.y - p0.y;
-		double nx = (0.0 - dy) / len;
+		double nx = (-dy) / len;
 		double ny = dx / len;
 		List<(Pt, Pt)> list = new List<(Pt, Pt)>();
 		HashSet<(double, double, double, double, double, double)> hashSet = new HashSet<(double, double, double, double, double, double)>();

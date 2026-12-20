@@ -176,7 +176,7 @@ public static class BreakLineRaster
 		double num = q.x - p.x;
 		double num2 = q.y - p.y;
 		a = (b = default((double, double)));
-		if (!T(0.0 - num, p.x - 0.0) || !T(num, maxC - p.x) || !T(0.0 - num2, p.y - 0.0) || !T(num2, maxR - p.y))
+		if (!T(-num, p.x - 0.0) || !T(num, maxC - p.x) || !T(-num2, p.y - 0.0) || !T(num2, maxR - p.y))
 		{
 			return false;
 		}

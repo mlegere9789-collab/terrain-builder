@@ -37,7 +37,7 @@ public readonly record struct Affine(double A, double B, double C, double D, dou
 
 	public double PixelHeight => Math.Sqrt(B * B + E * E);
 
-	public double RotationDegrees => Math.Atan2(0.0 - D, A) * 180.0 / Math.PI;
+	public double RotationDegrees => Math.Atan2(-D, A) * 180.0 / Math.PI;
 
 	public (double x, double y) ToGround(double col, double row)
 	{
@@ -49,13 +49,13 @@ public readonly record struct Affine(double A, double B, double C, double D, dou
 		double determinant = Determinant;
 		double num = x - C;
 		double num2 = y - F;
-		return (col: (E * num - B * num2) / determinant, row: ((0.0 - D) * num + A * num2) / determinant);
+		return (col: (E * num - B * num2) / determinant, row: ((-D) * num + A * num2) / determinant);
 	}
 
 	public Affine Inverse()
 	{
 		double determinant = Determinant;
-		return new Affine(E / determinant, (0.0 - B) / determinant, (B * F - E * C) / determinant, (0.0 - D) / determinant, A / determinant, (D * C - A * F) / determinant);
+		return new Affine(E / determinant, (-B) / determinant, (B * F - E * C) / determinant, (-D) / determinant, A / determinant, (D * C - A * F) / determinant);
 	}
 
 	public static Affine FromCornerOrigin(double xTopLeftCorner, double yTopLeftCorner, double a, double b, double d, double e)
@@ -66,7 +66,7 @@ public readonly record struct Affine(double A, double B, double C, double D, dou
 	public static Affine FromBounds(double xmin, double ymin, double xmax, double ymax, int width, int height)
 	{
 		double num = (xmax - xmin) / (double)width;
-		double num2 = (0.0 - (ymax - ymin)) / (double)height;
+		double num2 = (-(ymax - ymin)) / (double)height;
 		return new Affine(num, 0.0, xmin + num / 2.0, 0.0, num2, ymax + num2 / 2.0);
 	}
 

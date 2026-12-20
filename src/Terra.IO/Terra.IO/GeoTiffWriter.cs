@@ -70,7 +70,7 @@ public static class GeoTiffWriter
 		list.Add((33550, 12, 3u, F64(new double[3]
 		{
 			info.Dx,
-			0.0 - info.Dy,
+			-info.Dy,
 			0.0
 		})));
 		list.Add((33922, 12, 6u, F64(new double[6] { 0.0, 0.0, 0.0, num5, num6, 0.0 })));

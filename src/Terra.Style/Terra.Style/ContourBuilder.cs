@@ -383,7 +383,7 @@ public static class ContourBuilder
 				list.Add((F(tuple.Item1, tuple2.Item1, tuple3.Item1, tuple4.Item1), F(tuple.Item2, tuple2.Item2, tuple3.Item2, tuple4.Item2), F(tuple.Item3, tuple2.Item3, tuple3.Item3, tuple4.Item3)));
 				double F(double a, double b, double c, double d)
 				{
-					return 0.5 * (2.0 * b + (0.0 - a + c) * u + (2.0 * a - 5.0 * b + 4.0 * c - d) * u2 + (0.0 - a + 3.0 * b - 3.0 * c + d) * u3);
+					return 0.5 * (2.0 * b + (-a + c) * u + (2.0 * a - 5.0 * b + 4.0 * c - d) * u2 + (-a + 3.0 * b - 3.0 * c + d) * u3);
 				}
 			}
 		}

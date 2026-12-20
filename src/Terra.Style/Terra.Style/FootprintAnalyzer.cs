@@ -228,7 +228,7 @@ public static class FootprintAnalyzer
 			num15 += num16 * num16;
 		}
 		double slopeDeg = Math.Atan(Math.Sqrt(num13 * num13 + num14 * num14)) * 180.0 / Math.PI;
-		double aspectDeg = ((num13 == 0.0 && num14 == 0.0) ? double.NaN : ((Math.Atan2(0.0 - num13, 0.0 - num14) * 180.0 / Math.PI % 360.0 + 360.0) % 360.0));
+		double aspectDeg = ((num13 == 0.0 && num14 == 0.0) ? double.NaN : ((Math.Atan2(-num13, -num14) * 180.0 / Math.PI % 360.0 + 360.0) % 360.0));
 		return new GroundPlane(num, num2, num3, num13, num14, slopeDeg, aspectDeg, Math.Sqrt(num15 / (double)count), count);
 	}
 }

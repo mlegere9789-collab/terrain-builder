@@ -572,7 +572,7 @@ public sealed class ExactDelaunay
 		while (heap.Count > 0)
 		{
 			heap.TryPeek(out (int, int, int) element, out (double, int) priority);
-			double num9 = 0.0 - priority.Item1;
+			double num9 = -priority.Item1;
 			if (!_alive[element.Item1] || _ver[element.Item1] != element.Item2)
 			{
 				heap.Dequeue();
@@ -668,7 +668,7 @@ public sealed class ExactDelaunay
 						num12 = item9;
 					}
 				}
-				heap.Enqueue((t, _ver[t], num12), (0.0 - num11, num12));
+				heap.Enqueue((t, _ver[t], num12), (-num11, num12));
 			}
 		}
 	}

@@ -79,7 +79,7 @@ public static class NodataMaskImage
 		double num2 = Math.Abs(grid.Dy) * (double)factor;
 		double num3 = grid.X0 + (double)(factor - 1) * Math.Abs(grid.Dx) / 2.0;
 		double num4 = grid.Y0 - (double)(factor - 1) * Math.Abs(grid.Dy) / 2.0;
-		return string.Join("\n", num.ToString("R", invariantCulture), "0", "0", (0.0 - num2).ToString("R", invariantCulture), num3.ToString("R", invariantCulture), num4.ToString("R", invariantCulture)) + "\n";
+		return string.Join("\n", num.ToString("R", invariantCulture), "0", "0", (-num2).ToString("R", invariantCulture), num3.ToString("R", invariantCulture), num4.ToString("R", invariantCulture)) + "\n";
 	}
 
 	internal static string JsonString(string s)

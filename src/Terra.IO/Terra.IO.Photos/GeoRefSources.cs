@@ -278,7 +278,7 @@ public static class GeoRefSources
 				double num3 = tiePoints[1];
 				double num4 = tiePoints[3];
 				double num5 = tiePoints[4];
-				return (a: new Affine(pixelScale[0], 0.0, num4 + (num - num2) * pixelScale[0], 0.0, 0.0 - pixelScale[1], num5 - (num - num3) * pixelScale[1]), crs: item, notes: list);
+				return (a: new Affine(pixelScale[0], 0.0, num4 + (num - num2) * pixelScale[0], 0.0, -pixelScale[1], num5 - (num - num3) * pixelScale[1]), crs: item, notes: list);
 			}
 			int num6 = tiePoints.Length / 6;
 			if (num6 >= 3)

@@ -422,7 +422,7 @@ public static class TileSplit
 						(tuple5.Item1, tuple5.Item2, baseZ),
 						(tuple5.Item1, tuple5.Item2, topZ),
 						(tuple3.Item1, tuple3.Item2, topZ)
-					}, (x: (0.0 - tuple7.Item1) * num8, y: (0.0 - tuple7.Item2) * num8, z: 0.0));
+					}, (x: (-tuple7.Item1) * num8, y: (-tuple7.Item2) * num8, z: 0.0));
 					meshAssembler.Polygon(new(double, double, double)[4]
 					{
 						(tuple4.Item1, tuple4.Item2, baseZ),

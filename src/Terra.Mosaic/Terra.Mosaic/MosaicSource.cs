@@ -126,7 +126,7 @@ public sealed class MosaicSource : IElevationSource
 		double num5 = list4.Min<(IElevationSource, string)>(((IElevationSource src, string name) t) => t.src.Info.X0);
 		double num6 = list4.Max<(IElevationSource, string)>(((IElevationSource src, string name) t) => t.src.Info.Y0);
 		double num7 = num;
-		double num8 = 0.0 - num;
+		double num8 = -num;
 		double num9 = num5;
 		double num10 = num6;
 		List<TilePlacement> list5 = new List<TilePlacement>();

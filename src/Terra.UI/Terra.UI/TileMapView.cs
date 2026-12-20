@@ -1191,8 +1191,8 @@ public sealed class TileMapView : Drawable
 		else if (Aoi != null)
 		{
 			double num = (e.Shift ? (10.0 * Step) : Step);
-			double num2 = (((int)e.Key == 63) ? (0.0 - num) : (((int)e.Key == 64) ? num : 0.0));
-			double num3 = (((int)e.Key == 61) ? num : (((int)e.Key == 62) ? (0.0 - num) : 0.0));
+			double num2 = (((int)e.Key == 63) ? (-num) : (((int)e.Key == 64) ? num : 0.0));
+			double num3 = (((int)e.Key == 61) ? num : (((int)e.Key == 62) ? (-num) : 0.0));
 			if (num2 != 0.0 || num3 != 0.0)
 			{
 				Aoi = Moved(Aoi, num2, num3);

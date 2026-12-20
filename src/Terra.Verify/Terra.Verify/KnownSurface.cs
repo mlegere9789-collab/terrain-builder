@@ -61,7 +61,7 @@ public sealed class KnownSurface
 	{
 		int num = (int)Math.Round(Length / Step) + 1;
 		int num2 = (int)Math.Round(Width / Step) + 1;
-		GridInfo info = new GridInfo(x0, yTop, Step, 0.0 - Step, num, num2, -9999f, "EPSG:2154", "EPSG:5720");
+		GridInfo info = new GridInfo(x0, yTop, Step, -Step, num, num2, -9999f, "EPSG:2154", "EPSG:5720");
 		double num3 = info.Y(num2 - 1);
 		float[] array = new float[(long)num * (long)num2];
 		for (int i = 0; i < num2; i++)

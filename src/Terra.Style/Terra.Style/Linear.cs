@@ -165,7 +165,7 @@ internal static class Linear
 			{
 				for (int n = 0; n < 3; n++)
 				{
-					array[l, n] = 0.0 - array[l, n];
+					array[l, n] = -array[l, n];
 				}
 			}
 		}

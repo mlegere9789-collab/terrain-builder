@@ -26,13 +26,13 @@ public static class AxisMapping
 			e = v;
 			break;
 		case 'W':
-			e = 0.0 - v;
+			e = -v;
 			break;
 		case 'N':
 			n = v;
 			break;
 		case 'S':
-			n = 0.0 - v;
+			n = -v;
 			break;
 		}
 	}
@@ -48,9 +48,9 @@ public static class AxisMapping
 		return d switch
 		{
 			'E' => e, 
-			'W' => 0.0 - e, 
+			'W' => -e, 
 			'N' => n, 
-			_ => 0.0 - n, 
+			_ => -n, 
 		};
 	}
 }

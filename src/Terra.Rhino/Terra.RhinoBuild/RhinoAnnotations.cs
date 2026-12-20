@@ -246,7 +246,7 @@ public static class RhinoAnnotations
 			val7 = new Point3d(num2 + num6 * 0.5, val3.Y + num7 * 3.5, at.Z);
 			Vector3d val8 = Dir(ang2);
 			Vector3d val9 = default(Vector3d);
-			val9 = new Vector3d(val8.Y, 0.0 - val8.X, 0.0);
+			val9 = new Vector3d(val8.Y, -val8.X, 0.0);
 			Point3d val10 = val7 + val8 * num13;
 			Point3d val11 = val7 - val8 * num13 * 0.6;
 			Add(RhinoStamp.AddPolyline(doc2, (IEnumerable<Point3d>)(object)new Point3d[5]
@@ -297,7 +297,7 @@ public static class RhinoAnnotations
 		static Vector3d Dir(double ang)
 		{
 			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-			return new Vector3d(0.0 - Math.Sin(ang), Math.Cos(ang), 0.0);
+			return new Vector3d(-Math.Sin(ang), Math.Cos(ang), 0.0);
 		}
 		string Txt(string t, Point3d p, double h, TextJustification j = (TextJustification)65537)
 		{

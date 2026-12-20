@@ -39,7 +39,7 @@ public static class CurvatureColors
 		double num = Compat.Clamp(k / scale, -1.0, 1.0);
 		if (!(num >= 0.0))
 		{
-			return Rgb.Lerp(Neutral, Concave, 0.0 - num);
+			return Rgb.Lerp(Neutral, Concave, -num);
 		}
 		return Rgb.Lerp(Neutral, Convex, num);
 	}

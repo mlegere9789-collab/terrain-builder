@@ -77,11 +77,11 @@ public static class SectionExport
 			(s.PathLength, num3 * verticalExaggeration),
 			(0.0, num3 * verticalExaggeration)
 		}, closed: true);
-		int num6 = Math.Max(0, (int)Math.Ceiling(0.0 - Math.Log10(num) - 1E-09));
+		int num6 = Math.Max(0, (int)Math.Ceiling(-Math.Log10(num) - 1E-09));
 		for (double num7 = num2; num7 <= num3 + num * 1E-09; num7 += num)
 		{
-			drawing2D.Line("PROFILE_FRAME", 0.0, num7 * verticalExaggeration, (0.0 - num5) * 0.6, num7 * verticalExaggeration);
-			drawing2D.Text("PROFILE_TEXT", (0.0 - num5) * 0.8, num7 * verticalExaggeration - num5 / 2.0, num5, 0.0, num7.ToString("F" + num6, Inv));
+			drawing2D.Line("PROFILE_FRAME", 0.0, num7 * verticalExaggeration, (-num5) * 0.6, num7 * verticalExaggeration);
+			drawing2D.Text("PROFILE_TEXT", (-num5) * 0.8, num7 * verticalExaggeration - num5 / 2.0, num5, 0.0, num7.ToString("F" + num6, Inv));
 		}
 		for (double num8 = 0.0; num8 <= s.PathLength + num4 * 1E-09; num8 += num4)
 		{

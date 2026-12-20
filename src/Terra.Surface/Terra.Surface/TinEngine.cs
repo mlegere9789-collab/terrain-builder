@@ -1012,7 +1012,7 @@ internal sealed class TinEngine
 		var (num, num2) = ScanTri(t, allowParallel);
 		if (num2 >= 0 && num > _thr)
 		{
-			heap.Enqueue((t, num2), 0.0 - num);
+			heap.Enqueue((t, num2), -num);
 		}
 	}
 
@@ -1121,7 +1121,7 @@ internal sealed class TinEngine
 		while (heap.Count > 0)
 		{
 			heap.TryPeek(out (int, int) element, out double priority);
-			double num12 = 0.0 - priority;
+			double num12 = -priority;
 			if (!Alive[element.Item1])
 			{
 				heap.Dequeue();
@@ -1179,9 +1179,9 @@ internal sealed class TinEngine
 				ScanAndEnqueue(element2.Item1, allowParallel: true);
 				continue;
 			}
-			tinOutput.NextExcess = 0.0 - priority2;
-			tinOutput.NextError = (_uniform ? (0.0 - priority2) : double.NaN);
-			tinOutput.Converged = 0.0 - priority2 <= _thr;
+			tinOutput.NextExcess = -priority2;
+			tinOutput.NextError = (_uniform ? (-priority2) : double.NaN);
+			tinOutput.Converged = -priority2 <= _thr;
 			break;
 		}
 		tinOutput.State = st;

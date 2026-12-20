@@ -64,7 +64,7 @@ public sealed class LocalCrs : ICrs
 		double num = rotationDeg * Math.PI / 180.0;
 		double num2 = Math.Cos(num) * scale;
 		double num3 = Math.Sin(num) * scale;
-		return new LocalCrs(name, parent, num2, 0.0 - num3, num3, num2, originE, originN, zOffset);
+		return new LocalCrs(name, parent, num2, -num3, num3, num2, originE, originN, zOffset);
 	}
 
 	public void ToParent(double x, double y, out double e, out double n)
@@ -79,7 +79,7 @@ public sealed class LocalCrs : ICrs
 		double num2 = e - Tx;
 		double num3 = n - Ty;
 		x = (A22 * num2 - A12 * num3) / num;
-		y = ((0.0 - A21) * num2 + A11 * num3) / num;
+		y = ((-A21) * num2 + A11 * num3) / num;
 	}
 
 	public override string ToString()

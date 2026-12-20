@@ -36,7 +36,7 @@ public sealed class LambertConformalConic : MapProjection
 			double num6 = MapProjection.Tsfn(lat2, sinphi, el.E);
 			_n = Math.Log(num3 / num5) / Math.Log(num4 / num6);
 		}
-		_c = num3 * Math.Pow(num4, 0.0 - _n) / _n;
+		_c = num3 * Math.Pow(num4, -_n) / _n;
 		_rho0 = ((Math.Abs(Math.Abs(lat0) - Math.PI / 2.0) < 1E-10) ? 0.0 : (_c * Math.Pow(MapProjection.Tsfn(lat0, Math.Sin(lat0), el.E), _n)));
 	}
 
@@ -57,9 +57,9 @@ public sealed class LambertConformalConic : MapProjection
 		{
 			if (_n < 0.0)
 			{
-				num = 0.0 - num;
-				x = 0.0 - x;
-				y = 0.0 - y;
+				num = -num;
+				x = -x;
+				y = -y;
 			}
 			phi = MapProjection.Phi2(Math.Pow(num / _c, 1.0 / _n), _e);
 			lam = Math.Atan2(x, y) / _n;

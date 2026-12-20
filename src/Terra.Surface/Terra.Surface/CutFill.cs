@@ -172,7 +172,7 @@ public static class CutFill
 		if (d0 <= 0.0 && d1 <= 0.0 && d2 <= 0.0)
 		{
 			pos = 0.0;
-			neg = 0.0 - num;
+			neg = -num;
 			posArea = 0.0;
 			negArea = ((d0 + d1 + d2 < 0.0) ? A : 0.0);
 			return;
@@ -206,12 +206,12 @@ public static class CutFill
 		{
 			pos = num6;
 			posArea = num5;
-			neg = 0.0 - num7;
+			neg = -num7;
 			negArea = num8;
 		}
 		else
 		{
-			neg = 0.0 - num6;
+			neg = -num6;
 			negArea = num5;
 			pos = num7;
 			posArea = num8;

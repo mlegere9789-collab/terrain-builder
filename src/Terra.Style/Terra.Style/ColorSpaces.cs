@@ -166,13 +166,13 @@ public static class ColorSpaces
 		double num17 = ((num7 * num8 == 0.0) ? (num9 + num10) : ((!(Math.Abs(num9 - num10) <= 180.0)) ? ((num9 + num10 < 360.0) ? ((num9 + num10 + 360.0) / 2.0) : ((num9 + num10 - 360.0) / 2.0)) : ((num9 + num10) / 2.0)));
 		double num18 = Math.PI / 180.0;
 		double num19 = 1.0 - 0.17 * Math.Cos((num17 - 30.0) * num18) + 0.24 * Math.Cos(2.0 * num17 * num18) + 0.32 * Math.Cos((3.0 * num17 + 6.0) * num18) - 0.2 * Math.Cos((4.0 * num17 - 63.0) * num18);
-		double num20 = 30.0 * Math.Exp(0.0 - Math.Pow((num17 - 275.0) / 25.0, 2.0));
+		double num20 = 30.0 * Math.Exp(-Math.Pow((num17 - 275.0) / 25.0, 2.0));
 		double num21 = Math.Pow(num16, 7.0);
 		double num22 = 2.0 * Math.Sqrt(num21 / (num21 + 6103515625.0));
 		double num23 = 1.0 + 0.015 * Math.Pow(num15 - 50.0, 2.0) / Math.Sqrt(20.0 + Math.Pow(num15 - 50.0, 2.0));
 		double num24 = 1.0 + 0.045 * num16;
 		double num25 = 1.0 + 0.015 * num16 * num19;
-		double num26 = (0.0 - Math.Sin(2.0 * num20 * num18)) * num22;
+		double num26 = (-Math.Sin(2.0 * num20 * num18)) * num22;
 		double num27 = num11 / num23;
 		double num28 = num12 / num24;
 		double num29 = num14 / num25;

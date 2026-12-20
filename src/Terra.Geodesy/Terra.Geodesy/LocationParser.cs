@@ -1141,7 +1141,7 @@ public static class LocationParser
 		}
 		if (flag2 || (g.Neg && !numbers[0].HasSign))
 		{
-			num2 = 0.0 - num2;
+			num2 = -num2;
 		}
 		if (Math.Abs(num2) > num + 1E-12)
 		{

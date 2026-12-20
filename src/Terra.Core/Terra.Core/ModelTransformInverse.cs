@@ -11,7 +11,7 @@ public static class ModelTransformInverse
 		double num3 = my / num;
 		if (t.RotationDeg != 0.0)
 		{
-			double num4 = (0.0 - t.RotationDeg) * Math.PI / 180.0;
+			double num4 = (-t.RotationDeg) * Math.PI / 180.0;
 			double num5 = Math.Cos(num4);
 			double num6 = Math.Sin(num4);
 			double num7 = num2 * num5 - num3 * num6;

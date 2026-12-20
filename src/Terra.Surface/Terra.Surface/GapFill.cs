@@ -914,7 +914,7 @@ public static class GapFill
 		double num = 0.0;
 		for (int l = 0; l < nu; l++)
 		{
-			array2[l] = 0.0 - array5[l];
+			array2[l] = -array5[l];
 			array3[l] = array2[l];
 			num += array2[l] * array2[l];
 		}

@@ -1056,7 +1056,7 @@ public static class RhinoBuilders
 				EarthBasepointLongitude = lon,
 				EarthBasepointElevation = originZ,
 				ModelBasePoint = Point3d.Origin,
-				ModelNorth = new Vector3d(0.0 - Math.Sin((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), Math.Cos((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), 0.0),
+				ModelNorth = new Vector3d(-Math.Sin((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), Math.Cos((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), 0.0),
 				ModelEast = new Vector3d(Math.Cos((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), Math.Sin((xf.RotationDeg + gridConvergenceDeg) * Math.PI / 180.0), 0.0),
 				Name = "Terrain Builder origin (" + sourceCrs + " translated)",
 				Description = "Linear approximation: about 8 cm error at 1 km (McNeel). The authoritative CRS transform is in document text Terra.Transform."

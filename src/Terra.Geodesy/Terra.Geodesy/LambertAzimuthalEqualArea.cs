@@ -129,7 +129,7 @@ public sealed class LambertAzimuthalEqualArea : MapProjection
 			{
 				num6 = Math.Sqrt(num3);
 				x = num6 * num2;
-				y = num * ((_mode == Mode.SPole) ? num6 : (0.0 - num6));
+				y = num * ((_mode == Mode.SPole) ? num6 : (-num6));
 			}
 			break;
 		}
@@ -173,7 +173,7 @@ public sealed class LambertAzimuthalEqualArea : MapProjection
 		{
 			if (_mode == Mode.NPole)
 			{
-				y = 0.0 - y;
+				y = -y;
 			}
 			double num5 = x * x + y * y;
 			if (num5 == 0.0)
@@ -185,7 +185,7 @@ public sealed class LambertAzimuthalEqualArea : MapProjection
 			num4 = 1.0 - num5 / _qp;
 			if (_mode == Mode.SPole)
 			{
-				num4 = 0.0 - num4;
+				num4 = -num4;
 			}
 		}
 		lam = Math.Atan2(x, y);

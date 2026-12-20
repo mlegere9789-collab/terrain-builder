@@ -156,7 +156,7 @@ public sealed class WarpedSource : IElevationSource, IDisposable
 		long num13 = num11 - num10 + 1;
 		_kmin = num8;
 		_jmax = num11;
-		Info = new GridInfo((double)num8 * step, (double)num11 * step, step, 0.0 - step, (int)num12, (int)num13, -9999f, targetCrs, info.Vertical);
+		Info = new GridInfo((double)num8 * step, (double)num11 * step, step, -step, (int)num12, (int)num13, -9999f, targetCrs, info.Vertical);
 		string text = (IsGeographic(_from) ? FormattableString.Invariant($"{info.Cols} x {info.Rows} nodes of {Math.Abs(info.Dx):G6} x {Math.Abs(info.Dy):G6} degrees") : FormattableString.Invariant($"{info.Cols} x {info.Rows} nodes of {info.Dx:G6} x {Math.Abs(info.Dy):G6} m"));
 		Description = FormattableString.Invariant($"re-gridded from {text} ({_from}) to {Info.Cols} x {Info.Rows} nodes of {step:G6} m ({_to}), bilinear");
 		void Acc(double sx, double sy)

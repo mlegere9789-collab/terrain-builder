@@ -73,7 +73,7 @@ public static class ProjString
 		{
 			return num;
 		}
-		return 0.0 - num;
+		return -num;
 	}
 
 	public static ICrs Parse(string text)

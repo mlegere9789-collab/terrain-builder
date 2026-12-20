@@ -522,7 +522,7 @@ public sealed class IgnImageryClient
 
 	public static string WorldFileText(double xmin, double ymax, double res)
 	{
-		return string.Join("\n", F(res), "0", "0", F(0.0 - res), F(xmin + res / 2.0), F(ymax - res / 2.0)) + "\n";
+		return string.Join("\n", F(res), "0", "0", F(-res), F(xmin + res / 2.0), F(ymax - res / 2.0)) + "\n";
 		static string F(double v)
 		{
 			return v.ToString("0.0###########", CultureInfo.InvariantCulture);

@@ -570,7 +570,7 @@ public sealed class HdrRasterSource : IRawRaster, IElevationSource, IDisposable
 			}
 			CrsBasis = text2;
 			float num4 = (_noData = p.NoData ?? (-9999f));
-			Info = new GridInfo(num2, num3, value, 0.0 - value2, p.Cols, p.Rows, Compat.IsFinite(num4) ? num4 : (-9999f), text, fallbackVertical ?? "");
+			Info = new GridInfo(num2, num3, value, -value2, p.Cols, p.Rows, Compat.IsFinite(num4) ? num4 : (-9999f), text, fallbackVertical ?? "");
 			Provenance = new SourceProvenance(new string[1] { dataPath }, new string[1] { Hashing.Sha256File(dataPath) }, new Dictionary<string, string> { ["header"] = Path.GetFileName(hdr) });
 			FormatName = $"{(p.Envi ? "ENVI" : "Esri")} {p.Layout} raster {p.Cols} x {p.Rows}, {p.Bands} band(s), {((p.Kind == 'F') ? "float" : ((p.Kind == 'I') ? "int" : "uint"))}{p.Bytes * 8}, {(p.Le ? "little" : "big")} endian";
 		}

@@ -118,11 +118,11 @@ public sealed class TerrainCutFill : TerraCommand
 					if (!(Math.Abs(zAxis.Z) < 1E-09))
 					{
 						zAxis = val7.ZAxis;
-						double num3 = 0.0 - zAxis.X;
+						double num3 = -zAxis.X;
 						zAxis = val7.ZAxis;
 						double b = num3 / zAxis.Z;
 						zAxis = val7.ZAxis;
-						double num4 = 0.0 - zAxis.Y;
+						double num4 = -zAxis.Y;
 						zAxis = val7.ZAxis;
 						double c = num4 / zAxis.Z;
 						design = DesignSurface.Tilted(array[0].Z, b, c, array[0].X, array[0].Y);

@@ -159,7 +159,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			_rawNoData = item.NoData;
 			if (item.Compression == 34887 && item.SampleFormat != 3 && !item.NoData.HasValue)
 			{
-				_lercIntSentinel = ((item.SampleFormat == 2) ? (0.0 - Math.Pow(2.0, Math.Min(item.Bits, 32) - 1)) : (Math.Pow(2.0, Math.Min(item.Bits, 32)) - 1.0));
+				_lercIntSentinel = ((item.SampleFormat == 2) ? (-Math.Pow(2.0, Math.Min(item.Bits, 32) - 1)) : (Math.Pow(2.0, Math.Min(item.Bits, 32)) - 1.0));
 			}
 			float? noData = item.NoData;
 			float num2;
@@ -176,7 +176,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			goto IL_0349;
 			IL_0349:
 			float noData2 = num2;
-			Info = new GridInfo(x, y, item.ScaleX, 0.0 - item.ScaleY, item.Width, item.Height, noData2, crsCode, text);
+			Info = new GridInfo(x, y, item.ScaleX, -item.ScaleY, item.Width, item.Height, noData2, crsCode, text);
 			Provenance = new SourceProvenance(new string[1] { path }, new string[1] { sha256 ?? Hashing.Sha256File(path) }, sidecar ?? new Dictionary<string, string>());
 		}
 		catch
@@ -588,7 +588,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 					array8 = new double[3]
 					{
 						array13[0],
-						0.0 - array13[5],
+						-array13[5],
 						0.0
 					};
 					array9 = new double[6]
@@ -606,7 +606,7 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 		if (array12 == null && array8.Length >= 2 && array9.Length >= 6 && Compat.IsFinite(array8[0]) && Compat.IsFinite(array8[1]) && array8[0] != 0.0 && array8[1] != 0.0 && (array8[0] < 0.0 || array8[1] < 0.0) && array9.Take(6).All((double t) => Compat.IsFinite(t)))
 		{
 			double num44 = array8[0];
-			double num45 = 0.0 - array8[1];
+			double num45 = -array8[1];
 			array12 = new double[6]
 			{
 				num44,

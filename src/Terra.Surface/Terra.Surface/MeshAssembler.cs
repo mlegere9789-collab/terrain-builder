@@ -116,7 +116,7 @@ public sealed class MeshAssembler
 		}
 		if ((num7 >= num5 && num7 >= num6) ? (outward.z < 0.0) : ((num5 >= num6) ? (outward.x < 0.0) : (outward.y < 0.0)))
 		{
-			list2 = list2.Select<(int, double, double), (int, double, double)>(((int id, double x, double y) q) => (id: q.id, 0.0 - q.x, y: q.y)).ToList();
+			list2 = list2.Select<(int, double, double), (int, double, double)>(((int id, double x, double y) q) => (id: q.id, -q.x, y: q.y)).ToList();
 		}
 		List<(int, double, double)> list3 = new List<(int, double, double)>();
 		foreach (var item3 in list2)

@@ -41,7 +41,7 @@ public static class PlinthSolid
 
 	private static (double, double, double) Outward((double x, double y, double z) a, (double x, double y, double z) b)
 	{
-		return (b.y - a.y, 0.0 - (b.x - a.x), 0.0);
+		return (b.y - a.y, -(b.x - a.x), 0.0);
 	}
 
 	private static List<(int s, int e)> StraightRuns(double[] v, List<int> loop)
@@ -146,7 +146,7 @@ public static class PlinthSolid
 					tuple2,
 					(tuple2.Item1, tuple2.Item2, zp),
 					(tuple.Item1, tuple.Item2, zp)
-				}, (x: tuple2.Item2 - tuple.Item2, y: 0.0 - (tuple2.Item1 - tuple.Item1), z: 0.0));
+				}, (x: tuple2.Item2 - tuple.Item2, y: -(tuple2.Item1 - tuple.Item1), z: 0.0));
 			}
 		}
 		int num5 = 0;
@@ -272,7 +272,7 @@ public static class PlinthSolid
 				(b.x, b.y, zp),
 				(b.x, b.y, baseZ),
 				(a.x, a.y, baseZ)
-			}, (x: b.y - a.y, y: 0.0 - (b.x - a.x), z: 0.0));
+			}, (x: b.y - a.y, y: -(b.x - a.x), z: 0.0));
 		}
 	}
 }

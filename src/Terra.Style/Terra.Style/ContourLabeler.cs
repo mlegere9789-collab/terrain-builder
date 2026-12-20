@@ -161,7 +161,7 @@ public static class ContourLabeler
 		double num7 = num;
 		if (surface != null)
 		{
-			double num8 = 0.0 - Math.Sin(num);
+			double num8 = -Math.Sin(num);
 			double num9 = Math.Cos(num);
 			double textHeight = o.TextHeight;
 			if (surface.TrySample(tuple3.Item1 + num8 * textHeight, tuple3.Item2 + num9 * textHeight, out var z) && surface.TrySample(tuple3.Item1 - num8 * textHeight, tuple3.Item2 - num9 * textHeight, out var z2) && z < z2)
@@ -270,7 +270,7 @@ public static class ContourLabeler
 			{
 				(double, double) tuple = array2[j];
 				(double, double) tuple2 = array2[(j + 1) % array2.Length];
-				double num = 0.0 - (tuple2.Item2 - tuple.Item2);
+				double num = -(tuple2.Item2 - tuple.Item2);
 				double num2 = tuple2.Item1 - tuple.Item1;
 				double num3 = double.MaxValue;
 				double num4 = double.MinValue;

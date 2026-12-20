@@ -229,8 +229,8 @@ public static class Buffering
 			if (A > 0.0 && num4 >= 0.0)
 			{
 				double sq = Math.Sqrt(num4);
-				yield return (0.0 - B - sq) / (2.0 * A);
-				yield return (0.0 - B + sq) / (2.0 * A);
+				yield return (-B - sq) / (2.0 * A);
+				yield return (-B + sq) / (2.0 * A);
 			}
 			yield break;
 		}

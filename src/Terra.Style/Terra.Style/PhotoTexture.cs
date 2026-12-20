@@ -93,9 +93,9 @@ public static class PhotoTexture
 				double num6 = array2[3 * l + 2];
 				if (num6 < 0.0)
 				{
-					num4 = 0.0 - num4;
-					num5 = 0.0 - num5;
-					num6 = 0.0 - num6;
+					num4 = -num4;
+					num5 = -num5;
+					num6 = -num6;
 				}
 				flag = cam.TryColorNormal(x, y, verts[3 * l + 2], num4, num5, num6, -1, out r, out g, out b);
 			}

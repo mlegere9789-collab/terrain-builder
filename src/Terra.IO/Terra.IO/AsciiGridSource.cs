@@ -94,7 +94,7 @@ public sealed class AsciiGridSource : IElevationSource
 			}
 			double x = (flag ? num : (num + num3 / 2.0));
 			double y = (flag ? num2 : (num2 + num3 / 2.0)) + (double)(num6 - 1) * num3;
-			Info = new GridInfo(x, y, num3, 0.0 - num3, num5, num6, noData, horizontal, vertical);
+			Info = new GridInfo(x, y, num3, -num3, num5, num6, noData, horizontal, vertical);
 			List<long> list = new List<long>();
 			using (FileStream fileStream = File.OpenRead(path))
 			{

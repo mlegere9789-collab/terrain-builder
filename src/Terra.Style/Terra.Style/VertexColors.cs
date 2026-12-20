@@ -31,7 +31,7 @@ public static class VertexColors
 				if ((uint)(colorMode - 5) <= 4u)
 				{
 					double num2 = curv[j] / cmax;
-					c = ((num2 >= 0.0) ? Rgb.Lerp(new Rgb(240, 240, 240), new Rgb(180, 40, 40), Math.Min(1.0, num2)) : Rgb.Lerp(new Rgb(240, 240, 240), new Rgb(40, 60, 190), Math.Min(1.0, 0.0 - num2)));
+					c = ((num2 >= 0.0) ? Rgb.Lerp(new Rgb(240, 240, 240), new Rgb(180, 40, 40), Math.Min(1.0, num2)) : Rgb.Lerp(new Rgb(240, 240, 240), new Rgb(40, 60, 190), Math.Min(1.0, -num2)));
 				}
 				else
 				{

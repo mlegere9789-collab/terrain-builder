@@ -281,7 +281,7 @@ public sealed class SurferGridSource : IRawRaster, IElevationSource, IDisposable
 			_dataOffset = num;
 			_bytes = num2;
 			_blank = blank;
-			Info = new GridInfo(num9, num6, num18, 0.0 - num19, num5, num4, -9999f, text5, fallbackVertical ?? "");
+			Info = new GridInfo(num9, num6, num18, -num19, num5, num4, -9999f, text5, fallbackVertical ?? "");
 			Provenance = new SourceProvenance(new string[1] { path }, new string[1] { Hashing.Sha256File(path) }, new Dictionary<string, string>());
 			FormatName = FormattableString.Invariant($"Surfer {text} grid {num5} x {num4}, cell {num18:G6} x {num19:G6}");
 		}

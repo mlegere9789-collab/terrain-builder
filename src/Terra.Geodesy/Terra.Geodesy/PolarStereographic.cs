@@ -36,11 +36,11 @@ public sealed class PolarStereographic : MapProjection
 
 	public override void Forward(double lam, double phi, out double x, out double y)
 	{
-		double num = (_north ? phi : (0.0 - phi));
+		double num = (_north ? phi : (-phi));
 		double num2 = ((_e == 0.0) ? Math.Tan(Math.PI / 4.0 - num / 2.0) : MapProjection.Tsfn(num, Math.Sin(num), _e));
 		double num3 = _a * _akm1 * num2;
 		x = num3 * Math.Sin(lam);
-		y = (_north ? ((0.0 - num3) * Math.Cos(lam)) : (num3 * Math.Cos(lam)));
+		y = (_north ? ((-num3) * Math.Cos(lam)) : (num3 * Math.Cos(lam)));
 	}
 
 	public override void Inverse(double x, double y, out double lam, out double phi)
@@ -54,8 +54,8 @@ public sealed class PolarStereographic : MapProjection
 		}
 		else
 		{
-			phi = (_north ? num2 : (0.0 - num2));
-			lam = (_north ? Math.Atan2(x, 0.0 - y) : Math.Atan2(x, y));
+			phi = (_north ? num2 : (-num2));
+			lam = (_north ? Math.Atan2(x, -y) : Math.Atan2(x, y));
 		}
 	}
 }

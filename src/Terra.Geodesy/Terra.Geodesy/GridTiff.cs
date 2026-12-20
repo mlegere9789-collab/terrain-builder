@@ -258,7 +258,7 @@ public static class GridTiff
 					throw new CrsException("The GeoTIFF has no georeferencing (ModelPixelScale / ModelTiepoint).");
 				}
 				num43 = array6[0];
-				num44 = 0.0 - array6[1];
+				num44 = -array6[1];
 				x = array7[3] - array7[0] * num43;
 				y = array7[4] - array7[1] * num44;
 			}

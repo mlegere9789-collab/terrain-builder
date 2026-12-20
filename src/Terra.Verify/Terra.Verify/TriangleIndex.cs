@@ -202,7 +202,7 @@ public sealed class TriangleIndex
 		double num14 = Math.Abs(num10) / Math.Max(1E-300, Math.Sqrt((num8 - num6) * (num8 - num6) + (num9 - num7) * (num9 - num7)));
 		double num15 = Math.Abs(num10) / Math.Max(1E-300, Math.Sqrt((num4 - num8) * (num4 - num8) + (num5 - num9) * (num5 - num9)));
 		double num16 = Math.Abs(num10) / Math.Max(1E-300, Math.Sqrt((num6 - num4) * (num6 - num4) + (num7 - num5) * (num7 - num5)));
-		if (num13 * num14 < 0.0 - slack - 1E-12 || num11 * num15 < 0.0 - slack - 1E-12 || num12 * num16 < 0.0 - slack - 1E-12)
+		if (num13 * num14 < -slack - 1E-12 || num11 * num15 < -slack - 1E-12 || num12 * num16 < -slack - 1E-12)
 		{
 			return false;
 		}
