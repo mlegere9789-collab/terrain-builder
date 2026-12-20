@@ -393,6 +393,13 @@ public static class DerivedCommands
 		return 0;
 	}
 
+	/// <summary>The GeoJSON crs member of the spot heights: the coordinate system of the model, never a national system by default; "crs_not_recorded" when the data state none.</summary>
+	internal static string SpotCrsMember(string crs)
+	{
+		string name = UnderBuildingStage.CrsName(crs);
+		return (name.Length > 0) ? (",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":" + JsonSerializer.Serialize(name) + "}}") : ",\"crs_not_recorded\":true";
+	}
+
 	private static int Spot(string[] a, TextWriter o)
 	{
 		using PipelineResult pipelineResult = Load(a);
@@ -441,7 +448,7 @@ public static class DerivedCommands
 		string text3 = OutPath(a, "--geojson", outDir, "spot_heights.geojson");
 		if (text3 != null)
 		{
-			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.EffectiveAttribution()) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.EffectiveAttribution())) + ",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::2154\"}},\"features\":[");
+			StringBuilder stringBuilder2 = new StringBuilder("{\"type\":\"FeatureCollection\",\"attribution\":" + JsonSerializer.Serialize(pipelineResult.Job.Verify.EffectiveAttribution()) + ",\"license\":" + JsonSerializer.Serialize(Credit.LicenceOf(pipelineResult.Job.Verify.EffectiveAttribution())) + SpotCrsMember(pipelineResult.Source.Info.Horizontal) + ",\"features\":[");
 			for (int i = 0; i < list.Count; i++)
 			{
 				SpotHeight spotHeight = list[i];

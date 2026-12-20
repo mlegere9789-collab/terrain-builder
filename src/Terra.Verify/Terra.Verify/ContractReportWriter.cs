@@ -288,9 +288,7 @@ public static class ContractReportWriter
 		{
 			sb.Append("<h2>Build log</h2><pre>").Append(E(string.Join("\n", m.BuildLog))).Append("</pre>");
 		}
-		sb.Append("<h2>Attribution</h2><p>Source credit: ").Append(E(m.Attribution)).Append(". ")
-			.Append(E(m.License))
-			.Append(".</p></body></html>");
+		sb.Append("<h2>Attribution</h2><p>Source credit: ").Append(E(CreditText(m))).Append(string.IsNullOrWhiteSpace(m.License) ? "." : ". " + E(m.License) + ".").Append("</p></body></html>");
 		return sb.ToString();
 		void Kv(string k, string v)
 		{
@@ -370,10 +368,26 @@ public static class ContractReportWriter
 		});
 	}
 
+	/// <summary>The credit the contract prints: the one recorded for the job, or the "not recorded" text (never an empty credit).</summary>
+	internal static string CreditText(ContractMeta m)
+	{
+		return string.IsNullOrWhiteSpace(m.Attribution) ? Credit.NotRecordedText : m.Attribution;
+	}
+
+	/// <summary>The licence beside the credit, wrapped by <paramref name="before"/> and <paramref name="after"/>; with no licence only <paramref name="whenNone"/> follows the credit.</summary>
+	internal static string LicenceText(ContractMeta m, string before, string after, string whenNone = null)
+	{
+		if (string.IsNullOrWhiteSpace(m.License))
+		{
+			return whenNone ?? after;
+		}
+		return before + m.License + after;
+	}
+
 	public static PdfDocument ToPdf(VerificationReport r, ContractMeta m)
 	{
 		IReadOnlyList<ContractRow> readOnlyList = Rows(r, m);
-		PdfDocument pdfDocument = new PdfDocument(m.Title, "Terrain Builder " + m.PluginVersion + " - " + m.Title, m.Attribution + " (" + m.License + ")")
+		PdfDocument pdfDocument = new PdfDocument(m.Title, "Terrain Builder " + m.PluginVersion + " - " + m.Title, CreditText(m) + LicenceText(m, " (", ")", ""))
 		{
 			CreatedUtc = (m.StampUtc ?? r.StampUtc)
 		};
@@ -434,7 +448,7 @@ public static class ContractReportWriter
 			pdfDocument.AddParagraph(Messages.W307(capture.AcquisitionFrom, capture.AcquisitionTo).Text);
 		}
 		pdfDocument.AddHeading("Attribution");
-		pdfDocument.AddParagraph($"Source credit: {m.Attribution}. {m.License}.");
+		pdfDocument.AddParagraph("Source credit: " + CreditText(m) + LicenceText(m, ". ", "."));
 		return pdfDocument;
 	}
 }

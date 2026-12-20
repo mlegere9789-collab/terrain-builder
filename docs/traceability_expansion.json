@@ -5429,6 +5429,17 @@
     "Terra.Tests.Ux.StartHereTests.TheExamplePlacesTheGuideTypesAreUnderstoodOfflineByThePlaceParser",
     "Terra.Tests.Ux.StartHereTests.TheTesterSectionNamesTheSmokeTestOfTheVerificationFileInItsOrder"
    ]
+  },
+  {
+   "id": "FDIFF-01",
+   "module": "DIFF",
+   "feature": "Found by the differential suite: with no credit recorded the accuracy contract (HTML and PDF), the IGES description and the spot-height GeoJSON say so (not recorded; the coordinate system of the model) instead of printing an empty credit, a footer \"()\" or Lambert-93; a recorded credit prints exactly as 1.0.0 printed it",
+   "tests": [
+    "Terra.Tests.Diff.CreditConsistencyTests.ContractSaysNotRecordedInHtmlAndPdfWhenNoCreditIsNamed",
+    "Terra.Tests.Diff.CreditConsistencyTests.ContractKeepsTheCreditAndLicenceExactlyAsBefore",
+    "Terra.Tests.Diff.CreditConsistencyTests.IgesDescriptionKeepsARecordedCreditAndWrapsTheNotRecordedText",
+    "Terra.Tests.Diff.CreditConsistencyTests.SpotHeightGeoJsonNamesTheCoordinateSystemOfTheModelNotLambert93"
+   ]
   }
  ]
 }
