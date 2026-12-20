@@ -184,7 +184,7 @@ public static class EnvReportWriter
 	{
 		string lang = d.French ? "fr" : "en";
 		StringBuilder sb = new StringBuilder();
-		sb.Append("<!doctype html>\n<html lang=\"").Append(lang).Append("\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>").Append(E(d.Title)).Append("</title>\n<style>").Append(Css).Append("</style></head><body><main>\n");
+		sb.Append("<!doctype html>\n<html lang=\"").Append(lang).Append("\"><head><meta charset=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>").Append(E(d.Title)).Append("</title>\n<style>").Append(Css).Append("</style></head><body><main>\n");
 		sb.Append("<h1>").Append(E(d.Title)).Append("</h1><p class=\"sub\">").Append(E(d.Subtitle)).Append("</p>\n<nav aria-label=\"").Append(d.French ? "Sections" : "Sections").Append("\"><ul>");
 		foreach (RepSection s in d.Sections)
 		{

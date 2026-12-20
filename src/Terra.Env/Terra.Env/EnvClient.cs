@@ -468,6 +468,9 @@ public sealed class EnvGateHttpGet : Terra.Geodesy.IHttpGet
 {
 	private readonly EnvClient _client;
 
+	/// <summary>The message of the gate when it refused or could not answer the last request (no consent, offline mode, network failure), else null.</summary>
+	public Msg LastRefusal { get; private set; }
+
 	public EnvGateHttpGet(EnvClient client)
 	{
 		_client = client;
@@ -482,6 +485,7 @@ public sealed class EnvGateHttpGet : Terra.Geodesy.IHttpGet
 		}
 		catch (TerraException ex)
 		{
+			LastRefusal = ex.Msg;
 			throw new Terra.Geodesy.GeocoderException(ex.Msg.Text);
 		}
 	}

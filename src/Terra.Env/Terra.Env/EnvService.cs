@@ -105,15 +105,25 @@ public static class SiteDataService
 	/// <summary>Finds a place from text: coordinates in any notation, a place of the built-in list, or (when online use is allowed) the online place search, which goes through the same gate as every request. Uses the place module's parser and resolver.</summary>
 	public static EnvPlace FindPlace(EnvClient client, string text, bool french, CancellationToken ct)
 	{
+		// the gate itself decides about consent, offline mode and saved copies, so that a place found online once is also found offline
+		EnvGateHttpGet gate = new EnvGateHttpGet(client);
 		Terra.AnyPlace.ResolveOptions ro = new Terra.AnyPlace.ResolveOptions
 		{
-			OnlineAllowed = EnvConsent.Decide(client.Options.OnlineConsent, client.Options.OfflineMode) == EnvAccess.Allowed,
-			Http = new EnvGateHttpGet(client),
+			OnlineAllowed = true,
+			Http = gate,
 			French = french,
 			Delay = (TimeSpan t, CancellationToken c) => System.Threading.Tasks.Task.CompletedTask
 		};
-		Terra.AnyPlace.PlaceFix fix = Terra.AnyPlace.PlaceResolver.ResolveAsync(text, ro, ct).GetAwaiter().GetResult();
-		return EnvPlace.FromFix(fix, fix.Kind == Terra.AnyPlace.PlaceKind.Online ? EnvPlaceSource.Search : (fix.Kind == Terra.AnyPlace.PlaceKind.Gazetteer ? EnvPlaceSource.Search : EnvPlaceSource.Typed));
+		Terra.AnyPlace.PlaceFix fix;
+		try
+		{
+			fix = Terra.AnyPlace.PlaceResolver.ResolveAsync(text, ro, ct).GetAwaiter().GetResult();
+		}
+		catch (TerraException) when (gate.LastRefusal != null)
+		{
+			throw new TerraException(gate.LastRefusal);
+		}
+		return EnvPlace.FromFix(fix, EnvPlaceSource.Search);
 	}
 
 	public static SiteData Load(EnvPlace place, EnvOptions options, EnvClient client, string documentZone, DateTime nowUtc, CancellationToken ct, Action<string, int, int> progress = null)
