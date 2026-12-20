@@ -367,15 +367,13 @@ public static class GridTiff
 
 	private static ushort Rd16(Span<byte> s, int i, bool le)
 	{
-		ref Span<byte> reference;
+		ref Span<byte> reference = ref s;
 		int num;
 		if (!le)
 		{
-			reference = ref s;
 			num = 2 * i;
 			return BinaryPrimitives.ReadUInt16BigEndian(reference.Slice(num, reference.Length - num));
 		}
-		reference = ref s;
 		num = 2 * i;
 		return BinaryPrimitives.ReadUInt16LittleEndian(reference.Slice(num, reference.Length - num));
 	}
@@ -398,15 +396,13 @@ public static class GridTiff
 
 	private static uint Rd32(Span<byte> s, int i, bool le)
 	{
-		ref Span<byte> reference;
+		ref Span<byte> reference = ref s;
 		int num;
 		if (!le)
 		{
-			reference = ref s;
 			num = 4 * i;
 			return BinaryPrimitives.ReadUInt32BigEndian(reference.Slice(num, reference.Length - num));
 		}
-		reference = ref s;
 		num = 4 * i;
 		return BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(num, reference.Length - num));
 	}
