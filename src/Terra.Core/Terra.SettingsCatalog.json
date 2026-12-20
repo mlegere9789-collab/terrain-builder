@@ -8792,6 +8792,1283 @@
      "gltf"
     ]
    }
+  },
+  {
+   "path": "Figures.Kind",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Kind of figure",
+    "tip": "Which kind of figure the figure window opens on: a person, an animal or a crowd.",
+    "keywords": [
+     "figure",
+     "person",
+     "animal",
+     "crowd",
+     "people"
+    ]
+   },
+   "fr": {
+    "label": "Type de figure",
+    "tip": "Le type de figure sur lequel la fenêtre s'ouvre : personne, animal ou foule.",
+    "keywords": [
+     "figure",
+     "personne",
+     "animal",
+     "foule",
+     "gens"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Detail",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Level of detail",
+    "tip": "How finely figures are modelled. Low is fast and light (about 2,000 triangles), Medium suits most models (about 4,500), High adds fingers and a detailed face (about 10,000).",
+    "keywords": [
+     "detail",
+     "quality",
+     "triangles",
+     "lod",
+     "fast"
+    ]
+   },
+   "fr": {
+    "label": "Niveau de détail",
+    "tip": "Finesse de la modélisation des figures. Faible : rapide et léger (environ 2 000 triangles), Moyen : convient à la plupart des modèles (environ 4 500), Élevé : ajoute les doigts et un visage détaillé (environ 10 000).",
+    "keywords": [
+     "détail",
+     "qualité",
+     "triangles",
+     "rapide"
+    ]
+   }
+  },
+  {
+   "path": "Figures.UseTexture",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Paint textures",
+    "tip": "Paint a texture (skin pores, hair strands, cloth weave) on the figure. Off keeps plain colours, which render fastest.",
+    "keywords": [
+     "texture",
+     "paint",
+     "skin",
+     "cloth"
+    ]
+   },
+   "fr": {
+    "label": "Appliquer des textures",
+    "tip": "Applique une texture (grain de peau, mèches, tissage) sur la figure. Désactivé : couleurs unies, plus rapides à afficher.",
+    "keywords": [
+     "texture",
+     "peau",
+     "tissu"
+    ]
+   }
+  },
+  {
+   "path": "Figures.SnapToGround",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Put on terrain",
+    "tip": "Place each figure on the surface of the terrain model under it instead of at height zero.",
+    "keywords": [
+     "ground",
+     "terrain",
+     "snap",
+     "height",
+     "surface"
+    ]
+   },
+   "fr": {
+    "label": "Poser sur le terrain",
+    "tip": "Pose chaque figure sur la surface du modèle de terrain situé dessous au lieu de la hauteur zéro.",
+    "keywords": [
+     "sol",
+     "terrain",
+     "poser",
+     "hauteur",
+     "surface"
+    ]
+   }
+  },
+  {
+   "path": "Figures.ReuseBlocks",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Share blocks",
+    "tip": "Identical figures share one Rhino block definition, so a crowd of 500 people stays a small file. Switch off to get independent copies.",
+    "keywords": [
+     "block",
+     "instance",
+     "share",
+     "file size"
+    ]
+   },
+   "fr": {
+    "label": "Partager les blocs",
+    "tip": "Les figures identiques partagent une définition de bloc Rhino : une foule de 500 personnes reste un petit fichier. Désactivez pour obtenir des copies indépendantes.",
+    "keywords": [
+     "bloc",
+     "instance",
+     "partager",
+     "taille du fichier"
+    ]
+   }
+  },
+  {
+   "path": "Figures.LayerName",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Layer",
+    "tip": "Layer that receives the figures. It is created if it does not exist; use :: for a sub-layer.",
+    "keywords": [
+     "layer",
+     "sub-layer"
+    ]
+   },
+   "fr": {
+    "label": "Calque",
+    "tip": "Calque qui reçoit les figures. Il est créé s'il n'existe pas ; utilisez :: pour un sous-calque.",
+    "keywords": [
+     "calque",
+     "sous-calque"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Age",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Age",
+    "tip": "Age of the person in years, from 0 to 100. Height, weight, proportions (head size, leg length), posture and grey hair all follow the age. Babies under one year can only lie or sit on the ground.",
+    "keywords": [
+     "age",
+     "years",
+     "child",
+     "adult",
+     "old",
+     "baby"
+    ]
+   },
+   "fr": {
+    "label": "Âge",
+    "tip": "Âge de la personne en années, de 0 à 100. La taille, le poids, les proportions (tête, jambes), la posture et les cheveux gris suivent l'âge. Les bébés de moins d'un an peuvent seulement être allongés ou assis par terre.",
+    "keywords": [
+     "âge",
+     "années",
+     "enfant",
+     "adulte",
+     "vieux",
+     "bébé"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Sex",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Body shape",
+    "tip": "Body shape used for the size tables and the proportions: Female, Male or the average of both. Differences appear gradually from about age 10.",
+    "keywords": [
+     "sex",
+     "gender",
+     "female",
+     "male",
+     "shape"
+    ]
+   },
+   "fr": {
+    "label": "Morphologie",
+    "tip": "Morphologie utilisée pour les tables de taille et les proportions : féminine, masculine ou la moyenne des deux. Les différences apparaissent progressivement vers 10 ans.",
+    "keywords": [
+     "sexe",
+     "genre",
+     "féminin",
+     "masculin",
+     "forme"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.HeightCm",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Height (cm)",
+    "tip": "Exact standing height in centimetres. 0 means: take the height from the percentile below for this age and sex.",
+    "keywords": [
+     "height",
+     "tall",
+     "short",
+     "centimetres",
+     "stature"
+    ]
+   },
+   "fr": {
+    "label": "Taille (cm)",
+    "tip": "Taille exacte debout en centimètres. 0 signifie : prendre la taille du percentile ci-dessous pour cet âge et ce sexe.",
+    "keywords": [
+     "taille",
+     "grand",
+     "petit",
+     "centimètres",
+     "stature"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.HeightPercentile",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Height percentile",
+    "tip": "How tall the person is compared with others of the same age and sex: 50 is typical, 10 is shorter than 9 in 10 people, 90 taller than 9 in 10. Used when the exact height is 0.",
+    "keywords": [
+     "percentile",
+     "height",
+     "typical",
+     "tall"
+    ]
+   },
+   "fr": {
+    "label": "Percentile de taille",
+    "tip": "Taille de la personne par rapport aux autres du même âge et sexe : 50 est typique, 10 est plus petit que 9 personnes sur 10, 90 plus grand que 9 sur 10. Utilisé quand la taille exacte vaut 0.",
+    "keywords": [
+     "percentile",
+     "taille",
+     "typique",
+     "grand"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.BuildPercentile",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Build percentile",
+    "tip": "Build from slim to heavy compared with others of the same age and height (body mass index percentile): 50 is typical. The weight and the girth of body, arms and legs follow.",
+    "keywords": [
+     "build",
+     "weight",
+     "heavy",
+     "slim",
+     "bmi",
+     "mass"
+    ]
+   },
+   "fr": {
+    "label": "Percentile de corpulence",
+    "tip": "Corpulence de mince à forte par rapport aux personnes de même âge et taille (percentile d'indice de masse corporelle) : 50 est typique. Le poids et le tour du corps, des bras et des jambes suivent.",
+    "keywords": [
+     "corpulence",
+     "poids",
+     "fort",
+     "mince",
+     "imc",
+     "masse"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.PopulationScale",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Population height scale",
+    "tip": "Scales the reference height table for populations that are on average shorter (below 1) or taller (above 1) than the reference. 1 keeps the reference; 0.94 gives people 6 percent shorter. Use it, or type the exact height, to match the place you model.",
+    "keywords": [
+     "population",
+     "scale",
+     "average height",
+     "region"
+    ]
+   },
+   "fr": {
+    "label": "Échelle de taille de la population",
+    "tip": "Met à l'échelle la table de tailles de référence pour des populations en moyenne plus petites (moins de 1) ou plus grandes (plus de 1). 1 garde la référence ; 0,94 donne des personnes 6 pour cent plus petites. Utilisez-la, ou saisissez la taille exacte, pour correspondre au lieu modélisé.",
+    "keywords": [
+     "population",
+     "échelle",
+     "taille moyenne",
+     "région"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.SkinShade",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Skin shade",
+    "tip": "Skin shade from 0 (very light) to 1 (very dark); 0, 0.2, 0.4, 0.6, 0.8 and 1 are skin types I to VI.",
+    "keywords": [
+     "skin",
+     "tone",
+     "shade",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Teint",
+    "tip": "Teint de 0 (très clair) à 1 (très foncé) ; 0, 0,2, 0,4, 0,6, 0,8 et 1 correspondent aux phototypes I à VI.",
+    "keywords": [
+     "peau",
+     "teint",
+     "nuance",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.HairColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Hair colour",
+    "tip": "Hair colour: a name such as Black, DarkBrown, Blonde, Ginger, SilverGrey, or a #RRGGBB value.",
+    "keywords": [
+     "hair",
+     "colour",
+     "blonde",
+     "brown"
+    ]
+   },
+   "fr": {
+    "label": "Couleur des cheveux",
+    "tip": "Couleur des cheveux : un nom tel que Black, DarkBrown, Blonde, Ginger, SilverGrey, ou une valeur #RRGGBB.",
+    "keywords": [
+     "cheveux",
+     "couleur",
+     "blond",
+     "brun"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.AutoGrey",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Grey with age",
+    "tip": "Turn the hair grey gradually with age (from about 35 years). Off uses the amount below.",
+    "keywords": [
+     "grey",
+     "gray",
+     "hair",
+     "age"
+    ]
+   },
+   "fr": {
+    "label": "Gris avec l'âge",
+    "tip": "Fait grisonner les cheveux peu à peu avec l'âge (à partir de 35 ans environ). Désactivé : utilise la quantité ci-dessous.",
+    "keywords": [
+     "gris",
+     "cheveux",
+     "âge"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.HairGrey",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Grey hair",
+    "tip": "Amount of grey in the hair from 0 (none) to 1 (white); used when grey-with-age is off.",
+    "keywords": [
+     "grey",
+     "white hair"
+    ]
+   },
+   "fr": {
+    "label": "Cheveux gris",
+    "tip": "Quantité de gris dans les cheveux de 0 (aucun) à 1 (blanc) ; utilisée quand le gris avec l'âge est désactivé.",
+    "keywords": [
+     "gris",
+     "cheveux blancs"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.HairStyle",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Hair style",
+    "tip": "Hair style: bald, buzz cut, short, medium, long, bun, ponytail or curly.",
+    "keywords": [
+     "hair",
+     "style",
+     "bald",
+     "ponytail",
+     "curly"
+    ]
+   },
+   "fr": {
+    "label": "Coiffure",
+    "tip": "Coiffure : chauve, rasée, courte, mi-longue, longue, chignon, queue de cheval ou bouclée.",
+    "keywords": [
+     "cheveux",
+     "coiffure",
+     "chauve",
+     "queue de cheval",
+     "bouclés"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.EyeColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Eye colour",
+    "tip": "Eye colour: a name such as Brown, Blue, Green, Hazel, or a #RRGGBB value.",
+    "keywords": [
+     "eyes",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Couleur des yeux",
+    "tip": "Couleur des yeux : un nom tel que Brown, Blue, Green, Hazel, ou une valeur #RRGGBB.",
+    "keywords": [
+     "yeux",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Top",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Top",
+    "tip": "What is worn on the upper body: plain undershirt, T-shirt, long-sleeved shirt, tank top, jacket or dress.",
+    "keywords": [
+     "shirt",
+     "top",
+     "jacket",
+     "dress",
+     "clothes"
+    ]
+   },
+   "fr": {
+    "label": "Haut",
+    "tip": "Vêtement du haut du corps : maillot de corps simple, T-shirt, chemise à manches longues, débardeur, veste ou robe.",
+    "keywords": [
+     "chemise",
+     "haut",
+     "veste",
+     "robe",
+     "vêtements"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.TopColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Top colour",
+    "tip": "Colour of the top (or dress): a name such as Red, Navy, Olive, or a #RRGGBB value.",
+    "keywords": [
+     "shirt",
+     "colour",
+     "clothes"
+    ]
+   },
+   "fr": {
+    "label": "Couleur du haut",
+    "tip": "Couleur du haut (ou de la robe) : un nom tel que Red, Navy, Olive, ou une valeur #RRGGBB.",
+    "keywords": [
+     "chemise",
+     "couleur",
+     "vêtements"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Bottom",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Bottom",
+    "tip": "What is worn on the legs: underwear only, trousers, shorts or a skirt (ignored for a dress).",
+    "keywords": [
+     "trousers",
+     "pants",
+     "shorts",
+     "skirt",
+     "clothes"
+    ]
+   },
+   "fr": {
+    "label": "Bas",
+    "tip": "Vêtement du bas : sous-vêtement seul, pantalon, short ou jupe (ignoré pour une robe).",
+    "keywords": [
+     "pantalon",
+     "short",
+     "jupe",
+     "vêtements"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.BottomColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Bottom colour",
+    "tip": "Colour of the trousers, shorts or skirt.",
+    "keywords": [
+     "trousers",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Couleur du bas",
+    "tip": "Couleur du pantalon, du short ou de la jupe.",
+    "keywords": [
+     "pantalon",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Shoes",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Footwear",
+    "tip": "Footwear: barefoot, shoes, boots or sandals.",
+    "keywords": [
+     "shoes",
+     "boots",
+     "sandals",
+     "barefoot",
+     "feet"
+    ]
+   },
+   "fr": {
+    "label": "Chaussures",
+    "tip": "Chaussures : pieds nus, chaussures, bottes ou sandales.",
+    "keywords": [
+     "chaussures",
+     "bottes",
+     "sandales",
+     "pieds nus"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.ShoeColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Shoe colour",
+    "tip": "Colour of the shoes, boots or sandals.",
+    "keywords": [
+     "shoes",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Couleur des chaussures",
+    "tip": "Couleur des chaussures, bottes ou sandales.",
+    "keywords": [
+     "chaussures",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Hat",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Hat",
+    "tip": "Head wear: none, cap, woollen hat or wide-brimmed hat.",
+    "keywords": [
+     "hat",
+     "cap",
+     "beanie"
+    ]
+   },
+   "fr": {
+    "label": "Chapeau",
+    "tip": "Couvre-chef : aucun, casquette, bonnet ou chapeau à large bord.",
+    "keywords": [
+     "chapeau",
+     "casquette",
+     "bonnet"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.HatColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Hat colour",
+    "tip": "Colour of the hat: a name such as Grey, Navy, Red, or a #RRGGBB value.",
+    "keywords": [
+     "hat",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Couleur du chapeau",
+    "tip": "Couleur du chapeau : un nom tel que Grey, Navy, Red, ou une valeur #RRGGBB.",
+    "keywords": [
+     "chapeau",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Backpack",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Backpack",
+    "tip": "Add a backpack on the back (not for toddlers lying down).",
+    "keywords": [
+     "backpack",
+     "bag",
+     "rucksack"
+    ]
+   },
+   "fr": {
+    "label": "Sac à dos",
+    "tip": "Ajoute un sac à dos sur le dos.",
+    "keywords": [
+     "sac à dos",
+     "sac"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Glasses",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Glasses",
+    "tip": "Add a pair of glasses with dark frames and lightly tinted lenses.",
+    "keywords": [
+     "glasses",
+     "spectacles"
+    ]
+   },
+   "fr": {
+    "label": "Lunettes",
+    "tip": "Ajoute une paire de lunettes à monture sombre et verres légèrement teintés.",
+    "keywords": [
+     "lunettes"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Posture",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Posture",
+    "tip": "Slouch of the back from 0 (upright) to 1 (strongly bent forward). Old age adds a stoop on its own.",
+    "keywords": [
+     "posture",
+     "slouch",
+     "stoop",
+     "back"
+    ]
+   },
+   "fr": {
+    "label": "Posture",
+    "tip": "Voûte du dos de 0 (droit) à 1 (très penché en avant). La vieillesse ajoute une courbure d'elle-même.",
+    "keywords": [
+     "posture",
+     "voûté",
+     "dos"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Activity",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Activity",
+    "tip": "What the person is doing: one of 31 activities, from standing and walking to kicking a ball, reading, tying a shoe or lying down. An activity the age cannot do is replaced by the nearest possible one, with a note.",
+    "keywords": [
+     "activity",
+     "pose",
+     "walking",
+     "running",
+     "sitting",
+     "reading",
+     "kick",
+     "ball"
+    ]
+   },
+   "fr": {
+    "label": "Activité",
+    "tip": "Ce que fait la personne : l'une des 31 activités, de debout et marche à frapper un ballon, lire, lacer une chaussure ou s'allonger. Une activité impossible à cet âge est remplacée par la plus proche possible, avec une remarque.",
+    "keywords": [
+     "activité",
+     "pose",
+     "marche",
+     "course",
+     "assis",
+     "lecture",
+     "ballon"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Phase",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Moment of the movement",
+    "tip": "Moment within the movement, from 0 to 1: a step of the stride, the swing of the kick, the wave of the hand. Static activities ignore it.",
+    "keywords": [
+     "phase",
+     "moment",
+     "frame",
+     "movement"
+    ]
+   },
+   "fr": {
+    "label": "Moment du mouvement",
+    "tip": "Moment dans le mouvement, de 0 à 1 : un pas de la foulée, l'élan du coup de pied, le geste de la main. Les activités statiques l'ignorent.",
+    "keywords": [
+     "phase",
+     "moment",
+     "mouvement"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.Intensity",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Effort",
+    "tip": "Effort or amplitude of the activity from 0 (gentle) to 1 (vigorous): longer steps, higher jumps, bigger gestures.",
+    "keywords": [
+     "effort",
+     "intensity",
+     "speed",
+     "vigorous"
+    ]
+   },
+   "fr": {
+    "label": "Effort",
+    "tip": "Effort ou amplitude de l'activité de 0 (doux) à 1 (vigoureux) : pas plus longs, sauts plus hauts, gestes plus amples.",
+    "keywords": [
+     "effort",
+     "intensité",
+     "vitesse",
+     "vigoureux"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Person.FacingDeg",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Facing direction",
+    "tip": "Direction the figure faces, in degrees clockwise from the +Y axis of the model (0 = north of the model, 90 = east).",
+    "keywords": [
+     "facing",
+     "direction",
+     "rotate",
+     "orientation"
+    ]
+   },
+   "fr": {
+    "label": "Direction du regard",
+    "tip": "Direction du regard de la figure, en degrés dans le sens horaire depuis l'axe +Y du modèle (0 = nord du modèle, 90 = est).",
+    "keywords": [
+     "regard",
+     "direction",
+     "rotation",
+     "orientation"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.Species",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Species",
+    "tip": "Animal: dog, cat, horse, cow, sheep, deer, rabbit, pigeon, sparrow, crow, duck or gull.",
+    "keywords": [
+     "animal",
+     "dog",
+     "cat",
+     "horse",
+     "bird"
+    ]
+   },
+   "fr": {
+    "label": "Espèce",
+    "tip": "Animal : chien, chat, cheval, vache, mouton, cerf, lapin, pigeon, moineau, corneille, canard ou goéland.",
+    "keywords": [
+     "animal",
+     "chien",
+     "chat",
+     "cheval",
+     "oiseau"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.Pose",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Pose",
+    "tip": "What the animal does: stand, walk, trot, run, sit, lie, sleep, graze, sniff, peck, fly or float. A pose the species cannot take is replaced by the nearest possible one, with a note.",
+    "keywords": [
+     "pose",
+     "walk",
+     "gallop",
+     "fly",
+     "sleep"
+    ]
+   },
+   "fr": {
+    "label": "Pose",
+    "tip": "Ce que fait l'animal : debout, marche, trot, course, assis, couché, endormi, broute, renifle, picore, vole ou flotte. Une pose impossible pour l'espèce est remplacée par la plus proche possible, avec une remarque.",
+    "keywords": [
+     "pose",
+     "marche",
+     "galop",
+     "vol",
+     "sommeil"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.SizeScale",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Size",
+    "tip": "Size compared with a typical adult of the species (1 = typical; 0.4 to 1.8). A dog of 1.3 is a large breed, 0.6 a small one.",
+    "keywords": [
+     "size",
+     "large",
+     "small",
+     "breed"
+    ]
+   },
+   "fr": {
+    "label": "Taille",
+    "tip": "Taille par rapport à un adulte typique de l'espèce (1 = typique ; 0,4 à 1,8). Un chien de 1,3 est de grande race, 0,6 de petite race.",
+    "keywords": [
+     "taille",
+     "grand",
+     "petit",
+     "race"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.Maturity",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Maturity",
+    "tip": "From 0 (newborn: small, big head) to 1 (adult).",
+    "keywords": [
+     "young",
+     "puppy",
+     "foal",
+     "juvenile",
+     "age"
+    ]
+   },
+   "fr": {
+    "label": "Maturité",
+    "tip": "De 0 (nouveau-né : petit, grosse tête) à 1 (adulte).",
+    "keywords": [
+     "jeune",
+     "chiot",
+     "poulain",
+     "âge"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.CoatColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Main colour",
+    "tip": "Main colour of the fur or feathers: a name such as Brown, Black, Grey, Bay, Golden, or a #RRGGBB value.",
+    "keywords": [
+     "coat",
+     "fur",
+     "colour",
+     "feathers"
+    ]
+   },
+   "fr": {
+    "label": "Couleur principale",
+    "tip": "Couleur principale du poil ou des plumes : un nom tel que Brown, Black, Grey, Bay, Golden, ou une valeur #RRGGBB.",
+    "keywords": [
+     "pelage",
+     "poil",
+     "couleur",
+     "plumes"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.SecondaryColour",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Second colour",
+    "tip": "Second colour: belly and socks of dogs and cats, patches of cows, wing tips and tail of birds.",
+    "keywords": [
+     "coat",
+     "patches",
+     "belly",
+     "wing"
+    ]
+   },
+   "fr": {
+    "label": "Seconde couleur",
+    "tip": "Seconde couleur : ventre et chaussettes des chiens et chats, taches des vaches, bouts d'ailes et queue des oiseaux.",
+    "keywords": [
+     "pelage",
+     "taches",
+     "ventre",
+     "aile"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.Phase",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Moment of the movement",
+    "tip": "Moment within the movement from 0 to 1 (a stride of the gait, a wing beat). Still poses ignore it.",
+    "keywords": [
+     "phase",
+     "moment",
+     "gait",
+     "wing beat"
+    ]
+   },
+   "fr": {
+    "label": "Moment du mouvement",
+    "tip": "Moment dans le mouvement de 0 à 1 (une foulée, un battement d'aile). Les poses immobiles l'ignorent.",
+    "keywords": [
+     "phase",
+     "moment",
+     "allure",
+     "battement"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Animal.FacingDeg",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Facing direction",
+    "tip": "Direction the animal faces, in degrees clockwise from the +Y axis of the model.",
+    "keywords": [
+     "facing",
+     "direction",
+     "rotate"
+    ]
+   },
+   "fr": {
+    "label": "Direction du regard",
+    "tip": "Direction vers laquelle l'animal regarde, en degrés dans le sens horaire depuis l'axe +Y du modèle.",
+    "keywords": [
+     "direction",
+     "rotation"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.Count",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Number of people",
+    "tip": "Exact number of people in the crowd. 0 means: use the density and the area.",
+    "keywords": [
+     "crowd",
+     "number",
+     "people",
+     "count"
+    ]
+   },
+   "fr": {
+    "label": "Nombre de personnes",
+    "tip": "Nombre exact de personnes dans la foule. 0 signifie : utiliser la densité et la surface.",
+    "keywords": [
+     "foule",
+     "nombre",
+     "personnes"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.DensityPerSquareMetre",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Density",
+    "tip": "People per square metre of the area when the number is 0. 0.05 is a quiet park, 0.3 a busy square, 1 a packed street, 2 a crush.",
+    "keywords": [
+     "density",
+     "people per square metre",
+     "busy",
+     "quiet"
+    ]
+   },
+   "fr": {
+    "label": "Densité",
+    "tip": "Personnes par mètre carré de la zone quand le nombre vaut 0. 0,05 : parc tranquille, 0,3 : place animée, 1 : rue bondée, 2 : cohue.",
+    "keywords": [
+     "densité",
+     "personnes par mètre carré",
+     "animé",
+     "calme"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.Profile",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Ages in the crowd",
+    "tip": "Age mix of the crowd: mixed ages, young, middle-aged, ageing, children or young adults. The names describe age mixes only; nothing depends on a country.",
+    "keywords": [
+     "age",
+     "demographics",
+     "children",
+     "elderly"
+    ]
+   },
+   "fr": {
+    "label": "Âges dans la foule",
+    "tip": "Répartition des âges dans la foule : âges variés, jeune, d'âge moyen, vieillissante, enfants ou jeunes adultes. Les noms décrivent seulement des répartitions d'âges ; rien ne dépend d'un pays.",
+    "keywords": [
+     "âge",
+     "démographie",
+     "enfants",
+     "personnes âgées"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.Arrangement",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "How they stand",
+    "tip": "How people stand: scattered, walking one way, gathered around the centre or in a queue.",
+    "keywords": [
+     "arrangement",
+     "queue",
+     "flow",
+     "gathering"
+    ]
+   },
+   "fr": {
+    "label": "Disposition",
+    "tip": "Disposition des personnes : dispersées, marchant dans un sens, rassemblées autour du centre ou en file d'attente.",
+    "keywords": [
+     "disposition",
+     "file",
+     "flux",
+     "rassemblement"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.FlowDeg",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Flow direction",
+    "tip": "Direction of the walking flow or the queue, in degrees clockwise from the +Y axis of the model.",
+    "keywords": [
+     "flow",
+     "direction",
+     "queue"
+    ]
+   },
+   "fr": {
+    "label": "Direction du flux",
+    "tip": "Direction du flux de marche ou de la file, en degrés dans le sens horaire depuis l'axe +Y du modèle.",
+    "keywords": [
+     "flux",
+     "direction",
+     "file"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.GroupShare",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Share in groups",
+    "tip": "Share of people who are with someone: pairs, trios and families standing or walking together (0 to 1).",
+    "keywords": [
+     "groups",
+     "families",
+     "pairs"
+    ]
+   },
+   "fr": {
+    "label": "Part en groupes",
+    "tip": "Part des personnes qui sont accompagnées : couples, trios et familles qui se tiennent ou marchent ensemble (0 à 1).",
+    "keywords": [
+     "groupes",
+     "familles",
+     "couples"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.Variants",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Different people",
+    "tip": "How many different people are modelled; the crowd repeats them with different positions, directions and small size differences. More variants look richer but make a bigger file.",
+    "keywords": [
+     "variants",
+     "different",
+     "file size"
+    ]
+   },
+   "fr": {
+    "label": "Personnes différentes",
+    "tip": "Nombre de personnes différentes modélisées ; la foule les répète avec des positions, directions et petites différences de taille variées. Plus de variantes sont plus riches mais alourdissent le fichier.",
+    "keywords": [
+     "variantes",
+     "différentes",
+     "taille du fichier"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.MinSpacing",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Smallest spacing",
+    "tip": "Smallest distance between two people who are not together, in metres. 0.5 is shoulder to shoulder, 1 is comfortable.",
+    "keywords": [
+     "spacing",
+     "distance",
+     "personal space"
+    ]
+   },
+   "fr": {
+    "label": "Espacement minimal",
+    "tip": "Plus petite distance entre deux personnes qui ne sont pas ensemble, en mètres. 0,5 : épaule contre épaule, 1 : confortable.",
+    "keywords": [
+     "espacement",
+     "distance",
+     "espace personnel"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.Seed",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Random seed",
+    "tip": "Number that decides the random choices; the same number gives the same crowd every time. Change it to get another crowd.",
+    "keywords": [
+     "seed",
+     "random",
+     "same"
+    ]
+   },
+   "fr": {
+    "label": "Graine aléatoire",
+    "tip": "Nombre qui décide des choix aléatoires ; le même nombre donne toujours la même foule. Changez-le pour obtenir une autre foule.",
+    "keywords": [
+     "graine",
+     "aléatoire",
+     "même"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.SkinShadeMin",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Lightest skin shade",
+    "tip": "Lightest skin shade drawn for the crowd (0 to 1). Narrow the range between the lightest and darkest values to match the people of the place you model.",
+    "keywords": [
+     "skin",
+     "range",
+     "crowd"
+    ]
+   },
+   "fr": {
+    "label": "Teint le plus clair",
+    "tip": "Teint le plus clair tiré pour la foule (0 à 1). Réduisez l'écart entre les valeurs minimale et maximale pour correspondre aux habitants du lieu modélisé.",
+    "keywords": [
+     "peau",
+     "plage",
+     "foule"
+    ]
+   }
+  },
+  {
+   "path": "Figures.Crowd.SkinShadeMax",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Darkest skin shade",
+    "tip": "Darkest skin shade drawn for the crowd (0 to 1).",
+    "keywords": [
+     "skin",
+     "range",
+     "crowd"
+    ]
+   },
+   "fr": {
+    "label": "Teint le plus foncé",
+    "tip": "Teint le plus foncé tiré pour la foule (0 à 1).",
+    "keywords": [
+     "peau",
+     "plage",
+     "foule"
+    ]
+   }
   }
  ]
 }

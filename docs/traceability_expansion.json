@@ -1433,6 +1433,402 @@
     "Terra.Tests.City.CityDocsTests.ProvenanceAndNoticesCoverTheCityModule",
     "Terra.Tests.City.CityRealDataTests.TheSampleCarriesItsProvenanceAndLicence"
    ]
+  },
+  {
+   "id": "FFIG-01",
+   "module": "M-FIGURES",
+   "feature": "Normal distribution functions and a seeded random generator that gives the same figures on every machine",
+   "tests": [
+    "Terra.Tests.Figures.FigureMathTests.NormalCdfMatchesKnownValues",
+    "Terra.Tests.Figures.FigureMathTests.InverseNormalCdfMatchesKnownValues",
+    "Terra.Tests.Figures.FigureMathTests.InverseNormalCdfInvertsTheCdf",
+    "Terra.Tests.Figures.FigureMathTests.RandomNumbersAreDeterministicAndUniform",
+    "Terra.Tests.Figures.FigureMathTests.NormalDrawsHaveUnitSpread",
+    "Terra.Tests.Figures.FigureMathTests.SameSeedAndKnownFirstValuesNeverChange"
+   ]
+  },
+  {
+   "id": "FFIG-02",
+   "module": "M-FIGURES",
+   "feature": "Vector and quaternion maths of the pose solver",
+   "tests": [
+    "Terra.Tests.Figures.FigureMathTests.QuaternionRotationMatchesAxisAngle",
+    "Terra.Tests.Figures.FigureMathTests.FromToTurnsOneDirectionIntoTheOther",
+    "Terra.Tests.Figures.FigureMathTests.FromAxesRebuildsTheRotation"
+   ]
+  },
+  {
+   "id": "FFIG-03",
+   "module": "M-FIGURES",
+   "feature": "Standing height by age and sex with percentiles (median, spread, inverse), loss of height in old age",
+   "tests": [
+    "Terra.Tests.Figures.FigureAnthropometryTests.MedianStatureFollowsTheReferenceTable",
+    "Terra.Tests.Figures.FigureAnthropometryTests.NeutralIsTheAverageOfBothSexes",
+    "Terra.Tests.Figures.FigureAnthropometryTests.ChildrenGrowMonotonicallyUntilTwenty",
+    "Terra.Tests.Figures.FigureAnthropometryTests.OldAgeLosesHeightAndNeverGainsIt",
+    "Terra.Tests.Figures.FigureAnthropometryTests.PercentileAndStatureAreInverseFunctions",
+    "Terra.Tests.Figures.FigureAnthropometryTests.PercentilesSpreadByTheStandardDeviation"
+   ]
+  },
+  {
+   "id": "FFIG-04",
+   "module": "M-FIGURES",
+   "feature": "Exact height, population height scale and clamped ages",
+   "tests": [
+    "Terra.Tests.Figures.FigureAnthropometryTests.PopulationScaleScalesTheWholeTable",
+    "Terra.Tests.Figures.FigureAnthropometryTests.ExplicitHeightOverridesThePercentile",
+    "Terra.Tests.Figures.FigureAnthropometryTests.AgesAndPercentilesAreClamped"
+   ]
+  },
+  {
+   "id": "FFIG-05",
+   "module": "M-FIGURES",
+   "feature": "Weight from the body-mass-index percentile: mass equals BMI times height squared",
+   "tests": [
+    "Terra.Tests.Figures.FigureAnthropometryTests.MassIsBmiTimesHeightSquared",
+    "Terra.Tests.Figures.FigureAnthropometryTests.HeavierBuildMeansMoreMassForTheSameHeight",
+    "Terra.Tests.Figures.FigureAnthropometryTests.BmiRisesThroughAdulthoodAndFallsInOldAge"
+   ]
+  },
+  {
+   "id": "FFIG-06",
+   "module": "M-FIGURES",
+   "feature": "Age-dependent proportions: head ratio, sitting height, leg length, sex shaping from puberty",
+   "tests": [
+    "Terra.Tests.Figures.FigureAnthropometryTests.BodyProportionsChangeWithAge",
+    "Terra.Tests.Figures.FigureAnthropometryTests.MasculinityFadesInWithPuberty",
+    "Terra.Tests.Figures.FigureRigAndIkTests.ChildProportionsDifferFromAdultProportions"
+   ]
+  },
+  {
+   "id": "FFIG-07",
+   "module": "M-FIGURES",
+   "feature": "Skeleton of 21 joints: forward kinematics, rest pose on the ground at the measured height, constant bone lengths, left-right mirroring",
+   "tests": [
+    "Terra.Tests.Figures.FigureRigAndIkTests.RestPoseStandsOnTheGroundAndIsAsTallAsTheMeasure",
+    "Terra.Tests.Figures.FigureRigAndIkTests.BoneLengthsNeverChangeWhateverThePose",
+    "Terra.Tests.Figures.FigureRigAndIkTests.LeftAndRightJointsMirrorEachOther"
+   ]
+  },
+  {
+   "id": "FFIG-08",
+   "module": "M-FIGURES",
+   "feature": "Joint limits of every joint (a knee never bends backwards) enforced by clamping and by the solver",
+   "tests": [
+    "Terra.Tests.Figures.FigureRigAndIkTests.LimitsAreSaneAndEveryMovableJointHasARange",
+    "Terra.Tests.Figures.FigureRigAndIkTests.ClampBringsAnyPoseInsideTheLimits",
+    "Terra.Tests.Figures.FigureRigAndIkTests.SolverNeverBreaksTheLimitsEvenForAnUnreachableTarget"
+   ]
+  },
+  {
+   "id": "FFIG-09",
+   "module": "M-FIGURES",
+   "feature": "Inverse kinematics (damped least squares with box limits): position, aim, floor goals",
+   "tests": [
+    "Terra.Tests.Figures.FigureRigAndIkTests.SolverReachesATargetWithinTheJointLimits",
+    "Terra.Tests.Figures.FigureRigAndIkTests.FloorGoalKeepsAFootAboveTheGround",
+    "Terra.Tests.Figures.FigureRigAndIkTests.AimGoalTurnsTheHeadToTheTarget",
+    "Terra.Tests.Figures.FigureRigAndIkTests.CholeskySolvesASymmetricSystem"
+   ]
+  },
+  {
+   "id": "FFIG-10",
+   "module": "M-FIGURES",
+   "feature": "Thirty-one activities, each named in English and French; every one at every phase, age and sex reaches its goals within 10 mm and inside the joint limits, deterministically and fast",
+   "tests": [
+    "Terra.Tests.Figures.FigureActivityTests.ThereAreThirtyOneActivitiesWithNamesInBothLanguages",
+    "Terra.Tests.Figures.FigureActivityTests.EveryActivityMeetsItsGoalsAndStaysInsideTheJointLimits",
+    "Terra.Tests.Figures.FigureActivityTests.ActivitiesAreDeterministic",
+    "Terra.Tests.Figures.FigureActivityTests.SolvingAPoseIsFastEnoughForCrowds"
+   ]
+  },
+  {
+   "id": "FFIG-11",
+   "module": "M-FIGURES",
+   "feature": "Feet on the ground: nothing below the floor, standing feet flat and hip width apart, and still poses balanced with the centre of mass over the support",
+   "tests": [
+    "Terra.Tests.Figures.FigureActivityTests.NoPartOfTheBodyGoesBelowTheGroundAndTheFigureTouchesIt",
+    "Terra.Tests.Figures.FigureActivityTests.StandingFeetAreFlatAndHipWidthApart",
+    "Terra.Tests.Figures.FigureActivityTests.StaticPosesAreBalancedOverTheirSupport"
+   ]
+  },
+  {
+   "id": "FFIG-12",
+   "module": "M-FIGURES",
+   "feature": "Walking, jogging and running: opposite legs and arms, longer strides with speed, a flight phase only when running",
+   "tests": [
+    "Terra.Tests.Figures.FigureActivityTests.WalkingSwingsTheLegsInOppositionAndTheArmsAgainstThem",
+    "Terra.Tests.Figures.FigureActivityTests.StridesGetLongerAndHigherWithSpeed",
+    "Terra.Tests.Figures.FigureActivityTests.RunningHasAFlightPhaseAndWalkingDoesNot"
+   ]
+  },
+  {
+   "id": "FFIG-13",
+   "module": "M-FIGURES",
+   "feature": "Kicking, throwing and catching a ball and jumping: the foot meets the ball, the ball is in the hand until release, a jump leaves the ground",
+   "tests": [
+    "Terra.Tests.Figures.FigureActivityTests.TheInstepMeetsTheBallAtTheMomentOfTheKickAndTheBallThenFliesAway",
+    "Terra.Tests.Figures.FigureActivityTests.TheThrownBallIsInTheHandUntilReleaseThenTravelsForward",
+    "Terra.Tests.Figures.FigureActivityTests.TheCaughtBallEndsBetweenTheHands",
+    "Terra.Tests.Figures.FigureActivityTests.AJumpLeavesTheGroundAtTheApexAndLandsAgain"
+   ]
+  },
+  {
+   "id": "FFIG-14",
+   "module": "M-FIGURES",
+   "feature": "Sitting on chair and bench, reading, phone, typing and waving",
+   "tests": [
+    "Terra.Tests.Figures.FigureActivityTests.SittingRestsOnTheSeatWithTheFeetOnTheFloor",
+    "Terra.Tests.Figures.FigureActivityTests.ReadingKeepsTheBookInBothHandsAndTheEyesOnIt",
+    "Terra.Tests.Figures.FigureActivityTests.PhoneCallsTouchTheEarAndTextingHoldsThePhoneWithBothHands",
+    "Terra.Tests.Figures.FigureActivityTests.WavingRaisesOneHandAboveTheHead"
+   ]
+  },
+  {
+   "id": "FFIG-15",
+   "module": "M-FIGURES",
+   "feature": "Lying, sitting on the ground, crouching, kneeling, tying a shoe, yoga tree; posture, age, intensity and phase change the pose",
+   "tests": [
+    "Terra.Tests.Figures.FigureActivityTests.LyingDownIsHorizontalAndSittingOnTheGroundIsLow",
+    "Terra.Tests.Figures.FigureActivityTests.CrouchingKneelingAndTyingAShoeLowerTheBody",
+    "Terra.Tests.Figures.FigureActivityTests.YogaTreeStandsOnOneLegWithTheOtherFootHigh",
+    "Terra.Tests.Figures.FigureActivityTests.PosturAndAgeBendTheBack",
+    "Terra.Tests.Figures.FigureActivityTests.IntensityAndPhaseChangeThePose"
+   ]
+  },
+  {
+   "id": "FFIG-16",
+   "module": "M-FIGURES",
+   "feature": "Activities an age cannot do are replaced by the nearest possible one with a note (babies, toddlers)",
+   "tests": [
+    "Terra.Tests.Figures.FigureSpecTests.ActivitiesAFigureCannotDoAreReplacedWithANote",
+    "Terra.Tests.Figures.FigureSpecTests.ExtremeHeightGetsAWarningButIsDrawnAsAsked"
+   ]
+  },
+  {
+   "id": "FFIG-17",
+   "module": "M-FIGURES",
+   "feature": "Person settings are validated: ranges clamped with one note each, not-a-number and unknown colours refused",
+   "tests": [
+    "Terra.Tests.Figures.FigureSpecTests.OutOfRangeValuesAreClampedWithANoteForEach",
+    "Terra.Tests.Figures.FigureSpecTests.NotANumberIsAnErrorNotASilentFix",
+    "Terra.Tests.Figures.FigureSpecTests.UnknownColourNamesAreRejected"
+   ]
+  },
+  {
+   "id": "FFIG-18",
+   "module": "M-FIGURES",
+   "feature": "A figure is stored as JSON in the object, shared by identical key, edited by absolute and relative changes (older, 20 percent taller)",
+   "tests": [
+    "Terra.Tests.Figures.FigureSpecTests.JsonRoundTripKeepsEverySetting",
+    "Terra.Tests.Figures.FigureSpecTests.CloneIsDeepAndComplete",
+    "Terra.Tests.Figures.FigureSpecTests.TheKeyIgnoresFacingButNotAnythingThatChangesTheMesh",
+    "Terra.Tests.Figures.FigureSpecTests.StampsRoundTripPersonAndAnimal",
+    "Terra.Tests.Figures.FigureSpecTests.StampsOfOtherObjectsAreRefusedWithTheRightCode",
+    "Terra.Tests.Figures.FigureSpecTests.EditorAppliesAbsoluteAndRelativeChanges"
+   ]
+  },
+  {
+   "id": "FFIG-19",
+   "module": "M-FIGURES",
+   "feature": "Presets (adult man and woman, teenager, child, toddler, older person) and surprise-me people",
+   "tests": [
+    "Terra.Tests.Figures.FigureSpecTests.PresetsBuildAndDifferInAgeAndLook",
+    "Terra.Tests.Figures.FigureSpecTests.RandomPeopleAreReproduciblePerSeed"
+   ]
+  },
+  {
+   "id": "FFIG-20",
+   "module": "M-FIGURES",
+   "feature": "Colour names and #RRGGBB, six skin types as a continuous shade, hair that greys with age",
+   "tests": [
+    "Terra.Tests.Figures.FigureSpecTests.ColoursParseNamesAndHexAndLabelsExistInBothLanguages",
+    "Terra.Tests.Figures.FigureSpecTests.LookResolvesSkinHairAndGreying"
+   ]
+  },
+  {
+   "id": "FFIG-21",
+   "module": "M-FIGURES",
+   "feature": "Meshes are watertight, consistently oriented, outward, with unit normals and UVs inside the atlas",
+   "tests": [
+    "Terra.Tests.Figures.FigureMeshTests.EveryClosedShellIsWatertightConsistentlyOrientedAndOutward",
+    "Terra.Tests.Figures.FigureMeshTests.NormalsAreUnitUvsAreInsideTheAtlasAndNothingIsNotANumber",
+    "Terra.Tests.Figures.FigureMeshTests.NormalsPointOutOfTheBody"
+   ]
+  },
+  {
+   "id": "FFIG-22",
+   "module": "M-FIGURES",
+   "feature": "Metric UV atlas with one texel density and a baked colour texture",
+   "tests": [
+    "Terra.Tests.Figures.FigureMeshTests.UvIslandsDoNotOverlapAndShareOneTexelDensity",
+    "Terra.Tests.Figures.FigureMeshTests.TheTextureAtlasCoversEveryTriangleWithItsMaterialColour"
+   ]
+  },
+  {
+   "id": "FFIG-23",
+   "module": "M-FIGURES",
+   "feature": "Mesh size follows the measures: triangle budgets, volume equals mass over density, height, symmetry, child head ratio, build changes girth",
+   "tests": [
+    "Terra.Tests.Figures.FigureMeshTests.TriangleCountsStayInsideTheAdvertisedBudgets",
+    "Terra.Tests.Figures.FigureMeshTests.BareBodyVolumeEqualsMassOverDensityWithinFivePercent",
+    "Terra.Tests.Figures.FigureMeshTests.HeavierBuildsAreBroaderAndLighterOnesNarrower",
+    "Terra.Tests.Figures.FigureMeshTests.TheFigureIsAsTallAsRequestedAndSymmetric",
+    "Terra.Tests.Figures.FigureMeshTests.ChildrenHaveBiggerHeadsThanAdults"
+   ]
+  },
+  {
+   "id": "FFIG-24",
+   "module": "M-FIGURES",
+   "feature": "Clothes, shoes, hats, hair styles and props: every choice builds and changes materials, not the body",
+   "tests": [
+    "Terra.Tests.Figures.FigureMeshTests.ClothesChangeColoursNotTheShapeOfTheBody",
+    "Terra.Tests.Figures.FigureMeshTests.EveryClothingChoiceBuildsAndChangesTheMaterialsUsed",
+    "Terra.Tests.Figures.FigureMeshTests.HairStylesDifferInShape",
+    "Terra.Tests.Figures.FigureMeshTests.PropsAreBuiltWithTheFigureAndSizedToIt"
+   ]
+  },
+  {
+   "id": "FFIG-25",
+   "module": "M-FIGURES",
+   "feature": "Deterministic OBJ and MTL output, appending placed copies, PNG preview renderer, build speed",
+   "tests": [
+    "Terra.Tests.Figures.FigureMeshTests.TheSameSpecGivesTheSameBytesEveryTime",
+    "Terra.Tests.Figures.FigureMeshTests.ObjOutputIsWellFormed",
+    "Terra.Tests.Figures.FigureMeshTests.AppendPlacesCopiesWithRotationScaleAndOffset",
+    "Terra.Tests.Figures.FigureMeshTests.RasterAndPngProduceAValidPicture",
+    "Terra.Tests.Figures.FigureMeshTests.BuildingEachDetailLevelIsFastEnough"
+   ]
+  },
+  {
+   "id": "FFIG-26",
+   "module": "M-FIGURES",
+   "feature": "Twelve species (dog, cat, horse, cow, sheep, deer, rabbit, pigeon, sparrow, crow, duck, gull) with every allowed pose inside limits, on the ground, closed and sized like the species",
+   "tests": [
+    "Terra.Tests.Figures.FigureAnimalTests.TwelveSpeciesWithNamesInBothLanguages",
+    "Terra.Tests.Figures.FigureAnimalTests.EveryAllowedPoseBuildsInsideLimitsAndReachesItsContacts",
+    "Terra.Tests.Figures.FigureAnimalTests.StandingAnimalsHaveTheSizeOfTheirSpecies",
+    "Terra.Tests.Figures.FigureAnimalTests.ShellsAreWatertightAndOutward"
+   ]
+  },
+  {
+   "id": "FFIG-27",
+   "module": "M-FIGURES",
+   "feature": "Animal size and maturity, impossible poses replaced with a note, gaits, galloping flight, flying and floating birds, coats, determinism",
+   "tests": [
+    "Terra.Tests.Figures.FigureAnimalTests.SizeScaleAndMaturityScaleTheAnimal",
+    "Terra.Tests.Figures.FigureAnimalTests.PosesASpeciesCannotTakeAreReplacedWithANote",
+    "Terra.Tests.Figures.FigureAnimalTests.BadAnimalSettingsAreClampedOrRefused",
+    "Terra.Tests.Figures.FigureAnimalTests.GaitsMoveTheLegsAndSittingLowersTheHaunches",
+    "Terra.Tests.Figures.FigureAnimalTests.GallopingHasAFlightPhase",
+    "Terra.Tests.Figures.FigureAnimalTests.BirdsFlyAboveTheGroundAndDucksFloatOnTheWaterline",
+    "Terra.Tests.Figures.FigureAnimalTests.CoatsCarryTheChosenColours",
+    "Terra.Tests.Figures.FigureAnimalTests.AnimalsAreDeterministicAndDetailChangesTheTriangleCount"
+   ]
+  },
+  {
+   "id": "FFIG-28",
+   "module": "M-FIGURES",
+   "feature": "Crowd placement inside any outline with spacing, count or density, seeds, overfull areas and invalid outlines",
+   "tests": [
+    "Terra.Tests.Figures.FigureCrowdTests.EveryoneStandsInsideTheAreaAndKeepsTheirDistance",
+    "Terra.Tests.Figures.FigureCrowdTests.CountOverridesDensityAndDensityGivesAboutTheRightNumber",
+    "Terra.Tests.Figures.FigureCrowdTests.TheSameSeedGivesTheSameCrowdAndAnotherSeedAnotherOne",
+    "Terra.Tests.Figures.FigureCrowdTests.TooManyPeopleForTheAreaGiveANoteAndAsManyAsFit",
+    "Terra.Tests.Figures.FigureCrowdTests.AnInvalidAreaIsRefused",
+    "Terra.Tests.Figures.FigureCrowdTests.BigCrowdsArePlannedQuickly"
+   ]
+  },
+  {
+   "id": "FFIG-29",
+   "module": "M-FIGURES",
+   "feature": "Crowd people: limited variants, age mixes by profile, skin shade range, every variant buildable",
+   "tests": [
+    "Terra.Tests.Figures.FigureCrowdTests.VariantsAreLimitedAndEveryPersonUsesOne",
+    "Terra.Tests.Figures.FigureCrowdTests.AgeMixFollowsTheProfile",
+    "Terra.Tests.Figures.FigureCrowdTests.ProfilesDifferInTheirMedianAge",
+    "Terra.Tests.Figures.FigureCrowdTests.SkinShadesStayInsideTheChosenRange",
+    "Terra.Tests.Figures.FigureCrowdTests.EveryVariantBuildsAndHasAnActivityItsAgeCanDo"
+   ]
+  },
+  {
+   "id": "FFIG-30",
+   "module": "M-FIGURES",
+   "feature": "Crowd arrangements (flow, gathering, queue), groups and the top-view preview",
+   "tests": [
+    "Terra.Tests.Figures.FigureCrowdTests.FlowingCrowdsWalkTheWayTheyAreSentGatheringsFaceTheCentreAndQueuesLineUp",
+    "Terra.Tests.Figures.FigureCrowdTests.GroupsStandTogether",
+    "Terra.Tests.Figures.FigureCrowdTests.PreviewDrawsEachPersonAndTheOutline"
+   ]
+  },
+  {
+   "id": "FFIG-31",
+   "module": "M-FIGURES",
+   "feature": "Figures are put on the terrain surface where one exists and reported where not; polygon helpers",
+   "tests": [
+    "Terra.Tests.Figures.FigureCrowdTests.PlacementUsesTheTerrainWhereItExistsAndReportsTheRest",
+    "Terra.Tests.Figures.FigureCrowdTests.PolygonHelpersMeasureAreaAndInsideness"
+   ]
+  },
+  {
+   "id": "FFIG-32",
+   "module": "M-FIGURES",
+   "feature": "Settings of figures in the job, catalog entries with English and French tips, search, range checks and valid defaults",
+   "tests": [
+    "Terra.Tests.Figures.FigureCatalogTests.TheJobCarriesTheFigureSettingsAndRoundTripsThroughJson",
+    "Terra.Tests.Figures.FigureCatalogTests.EveryFigureOptionIsASettingWithEnglishAndFrenchLabelTipAndKeywords",
+    "Terra.Tests.Figures.FigureCatalogTests.TheSettingsAreFoundByTheirNamesInEnglishAndFrench",
+    "Terra.Tests.Figures.FigureCatalogTests.SettingsAcceptValuesInsideTheirRangeAndRefuseOthersWithAMessage",
+    "Terra.Tests.Figures.FigureCatalogTests.EveryDefaultSettingIsValid"
+   ]
+  },
+  {
+   "id": "FFIG-33",
+   "module": "M-FIGURES",
+   "feature": "English and French everywhere: every choice named, real translations, twelve message codes with matching placeholders, codes documented",
+   "tests": [
+    "Terra.Tests.Figures.FigureCatalogTests.EveryChoiceOfEveryListHasAName",
+    "Terra.Tests.Figures.FigureCatalogTests.FrenchNamesAreRealTranslations",
+    "Terra.Tests.Figures.FigureCatalogTests.MessageCodesHaveEnglishAndFrenchTextWithMatchingPlaceholders",
+    "Terra.Tests.Figures.FigureCatalogTests.EveryMessageOfTheLibraryIsTranslatedWhenFrenchIsOn",
+    "Terra.Tests.Figures.FigureCatalogTests.MessageCodesAreRecordedInTheDocumentation"
+   ]
+  },
+  {
+   "id": "FFIG-34",
+   "module": "M-FIGURES",
+   "feature": "Manual chapter in English and French documenting TerrainFigure, TerrainCrowd and TerrainFigureEdit, with examples from many places and no country default",
+   "tests": [
+    "Terra.Tests.Figures.FigureCatalogTests.TheManualHasAChapterInEnglishAndFrenchThatDocumentsEveryCommand",
+    "Terra.Tests.Figures.FigureCatalogTests.NothingInTheManualOrTheCatalogNamesOneCountryAsTheDefault",
+    "Terra.Tests.Figures.FigureGuardTests.EveryCommandHasAnEnglishNameAndIsDocumented"
+   ]
+  },
+  {
+   "id": "FFIG-35",
+   "module": "M-FIGURES",
+   "feature": "Source guards: no statement hidden by //, invariant culture, option labels, AcceptNothing on every prompt, model units only through RhinoUnits, no literal English prompts, dialog Back/Exit/scroll/size, work off the UI thread, no Rhino in the library",
+   "tests": [
+    "Terra.Tests.Figures.FigureGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+    "Terra.Tests.Figures.FigureGuardTests.TheLibraryHasNoRhinoOrUiDependencyAndIsInvariantCulture",
+    "Terra.Tests.Figures.FigureGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.Figures.FigureGuardTests.AcceptNothing_EveryGetThatOffersEnterAcceptsIt",
+    "Terra.Tests.Figures.FigureGuardTests.ModelUnitScale_NoRawUnitScaleOutsideRhinoUnits",
+    "Terra.Tests.Figures.FigureGuardTests.Localisation_NoLiteralEnglishPromptsInCommandCodeAndEveryKeyExists",
+    "Terra.Tests.Figures.FigureGuardTests.TheDialogHasBackExitScrollBarsAndFitsA1366x768ScreenAt150Percent",
+    "Terra.Tests.Figures.FigureGuardTests.BackgroundWork_CrowdFiguresAreBuiltOffTheUiThreadOnStandaloneData"
+   ]
+  },
+  {
+   "id": "FFIG-36",
+   "module": "M-FIGURES",
+   "feature": "Steps for the owner to verify in Rhino exist, and the traceability rows name real tests",
+   "tests": [
+    "Terra.Tests.Figures.FigureGuardTests.RhinoVerificationStepsExistForTheFiguresModule",
+    "Terra.Tests.Figures.FigureTraceabilityTests.EveryFigureRowNamesRealTests",
+    "Terra.Tests.Figures.FigureTraceabilityTests.EveryFigureTestClassIsTraced",
+    "Terra.Tests.Figures.FigureTraceabilityTests.EveryCommandAndMessageCodeIsCovered"
+   ]
   }
  ],
  "schema": 1,

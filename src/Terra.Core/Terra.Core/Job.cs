@@ -103,6 +103,7 @@ public sealed class Job
 
 
 	public CityOptions City { get; set; } = new CityOptions();
+	public FigureJobOptions Figures { get; set; } = new FigureJobOptions();
 
 
 	public MaterialOptions Materials { get; set; } = new MaterialOptions();

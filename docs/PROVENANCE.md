@@ -136,3 +136,13 @@ Terra.City ships **no third-party** data, meshes, textures or code. It is code a
 | `tests/data/autzen_trim.las` (test only, not shipped in the package; 3.7 MB) | PDAL project test data, https://raw.githubusercontent.com/PDAL/PDAL/master/test/data/las/autzen_trim.las, retrieved 2026-12-20 (a trim of the Autzen Stadium survey, Oregon, USA) | BSD 3-clause (PDAL); credited in docs/THIRD-PARTY-NOTICES.md | `3d351885f3aa03d5ac92358037ba0b850ea4f56f644ffcc56d57cd5d830aaf75` |
 
 A test (`CityRealDataTests.TheSampleCarriesItsProvenanceAndLicence`) fails when the hash no longer matches the file. Details: `tests/data/PROVENANCE.md`.
+## Terra.Figures: people, animals and crowds (2026-12-20)
+
+Terra.Figures ships **no third-party** data, meshes, textures or code. Every figure is generated at run time from the code: body meshes are swept from elliptical sections along the skeleton, textures (optional) are painted by `FigureTexture`, previews by the software renderer `Raster`. Nothing is downloaded and nothing is read from a file other than the two manual chapters embedded in the assembly.
+
+| Item | Origin | Licence |
+|---|---|---|
+| Height and body-mass-index tables by age and sex | Rounded values authored for Terrain Builder that follow the shape of the WHO 2006/2007 growth references and the CDC 2000 charts, joined to an adult reference; tables live in `Anthropometry.cs` and are scaled by the user for any population | same as the plug-in (source code); the statistics they approximate are public |
+| Body segment proportions and masses | Textbook ratios (Drillis and Contini 1966; Dempster 1955, Winter 2009) re-typed as numbers in `HumanRig.cs` and the tests | same as the plug-in |
+| Animal sizes (height, length, mass of twelve species) | Rounded typical adult values authored in `AnimalData.cs` | same as the plug-in |
+| Eto/Rhino shell | compiled against RhinoCommon 8.0.23304.9001; no RhinoCommon code is redistributed | McNeel SDK terms |

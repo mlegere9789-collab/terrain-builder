@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Figures</AssemblyName>
+    <RootNamespace>Terra.Figures</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Terra.Figures.Manual.en.md" WithCulture="false" LogicalName="Terra.Figures.Manual.en.md" />
+    <EmbeddedResource Include="Terra.Figures.Manual.fr.md" WithCulture="false" LogicalName="Terra.Figures.Manual.fr.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>Terra.Tests.Unit</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
