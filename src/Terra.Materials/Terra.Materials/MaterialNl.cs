@@ -159,6 +159,16 @@ public static class MaterialNl
 		}
 		string raw = PrepareNumbers(text);
 		string n = TextNorm.Normalize(raw);
+		// "not brick but slate": what follows the connector is the real request
+		Match but = Regex.Match(n, @"^(.*\b(?:not|dont|never|without|pas|sans|jamais|ne|no)\b.*?)\b(?:but|mais|instead|rather|plutot|sauf)\b(.+)$", RegexOptions.CultureInvariant);
+		if (but.Success && but.Groups[2].Value.Trim().Length > 0)
+		{
+			MaterialIntent right = Parse(but.Groups[2].Value, uiFrench);
+			if (right.Op != MaterialOp.None)
+			{
+				return right;
+			}
+		}
 		it.Normalized = n;
 		List<string> toks = n.Split(' ').ToList();
 		int fr = toks.Count(t => Array.IndexOf(FrenchMarkers, t) >= 0);
@@ -409,7 +419,7 @@ public static class MaterialNl
 		return MaterialScope.Everything;
 	}
 
-	private static readonly string[] Noise = { "make", "makes", "set", "put", "turn", "change", "apply", "give", "use", "paint", "cover", "texture", "please", "can", "you", "could", "would", "want", "need", "like", "to", "the", "a", "an", "of", "it", "this", "that", "these", "those", "selected", "selection", "object", "objects", "surface", "surfaces", "into", "in", "as", "with", "on", "my", "and", "all", "every", "each", "look", "looks", "be", "mets", "mettre", "met", "rends", "rendre", "applique", "appliquer", "transforme", "change", "changer", "peins", "peindre", "couvre", "couvrir", "fais", "faire", "veux", "voudrais", "souhaite", "svp", "stp", "plait", "s", "il", "te", "vous", "le", "la", "les", "un", "une", "des", "du", "de", "en", "avec", "ce", "cette", "ces", "sur", "dans", "au", "aux", "mon", "ma", "mes", "et", "tous", "toutes", "tout", "chaque", "selectionne", "selectionnes", "selectionnee", "selectionnees", "objet", "objets", "surface", "surfaces", "comme", "pour" };
+	private static readonly string[] Noise = { "make", "makes", "set", "put", "turn", "change", "apply", "give", "use", "paint", "cover", "texture", "please", "can", "you", "could", "would", "want", "need", "like", "to", "the", "a", "an", "of", "it", "this", "that", "these", "those", "selected", "selection", "object", "objects", "surface", "surfaces", "into", "in", "as", "with", "on", "my", "and", "all", "every", "each", "look", "looks", "be", "more", "less", "very", "slightly", "bit", "little", "too", "much", "tres", "legerement", "peu", "bien", "encore", "mets", "mettre", "met", "rends", "rendre", "applique", "appliquer", "transforme", "change", "changer", "peins", "peindre", "couvre", "couvrir", "fais", "faire", "veux", "voudrais", "souhaite", "svp", "stp", "plait", "s", "il", "te", "vous", "le", "la", "les", "un", "une", "des", "du", "de", "en", "avec", "ce", "cette", "ces", "sur", "dans", "au", "aux", "mon", "ma", "mes", "et", "tous", "toutes", "tout", "chaque", "selectionne", "selectionnes", "selectionnee", "selectionnees", "objet", "objets", "surface", "surfaces", "comme", "pour" };
 
 	private static readonly string[] SurfaceWords = { "wall", "walls", "facade", "facades", "roof", "roofs", "floor", "floors", "ground", "grounds", "mur", "murs", "toit", "toits", "toiture", "toitures", "sol", "sols", "surface", "plane", "face", "faces" };
 
@@ -418,7 +428,7 @@ public static class MaterialNl
 		// remove adjustment phrases, numbers, and filler; what is left names the material
 		string t = n;
 		t = Regex.Replace(t, @"\b\d+(\.\d+)?\s*(%|percent|pour cent|pourcent|degrees?|degres?|deg|times|fois|x)?\b", " ", RegexOptions.CultureInvariant);
-		t = Regex.Replace(t, @"\b(twice|double|half|bigger|larger|smaller|finer|coarser|shinier|glossier|duller|rougher|flatter|polished|rotate|rotated|rotation|turn the pattern|plus|moins|grand|grande|petit|petite|gros|grosse|brillant|brillante|mat|mate|rugueux|lisse|pivote|pivoter|tourne|reduit|agrandi|relief|size|taille|scale|echelle|degrees|degres)\b", " ", RegexOptions.CultureInvariant);
+		t = Regex.Replace(t, @"\b(twice|double|half|big|large|small|bigger|larger|smaller|finer|coarser|shinier|glossier|duller|rougher|flatter|polished|rotate|rotated|rotation|turn the pattern|plus|moins|grand|grande|petit|petite|gros|grosse|brillant|brillante|mat|mate|rugueux|lisse|pivote|pivoter|tourne|reduit|agrandi|relief|size|taille|scale|echelle|degrees|degres)\b", " ", RegexOptions.CultureInvariant);
 		List<string> keep = new List<string>();
 		List<string> surface = new List<string>();
 		foreach (string w in t.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))

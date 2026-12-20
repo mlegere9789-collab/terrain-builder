@@ -88,6 +88,16 @@ public static class SkyLibrary
 		return All.FirstOrDefault(s => s.Id == t);
 	}
 
+	public static SkySpec Get(string id)
+	{
+		SkySpec s = Find(id);
+		if (s == null)
+		{
+			throw new KeyNotFoundException("No sky with the id '" + id + "'.");
+		}
+		return s;
+	}
+
 	private static SkySpec S(string id, string en, string fr, double elev, double az, double turb, double cloud, double albedo, double exposure, string kwEn, string kwFr, bool moon = false)
 	{
 		return new SkySpec
