@@ -4592,6 +4592,30 @@
     "Terra.Tests.Ux.StringKeyUseGuardTests.TheFourCollidingKeysAndTheirSiblingsNowHaveOneTextEach",
     "Terra.Tests.Ux.StringKeyUseGuardTests.TheGuardFailsOnTheFourOriginalCollisionsAndOnOtherMisuse"
    ]
+  },
+  {
+   "id": "FUX-17",
+   "module": "UX-RESID",
+   "feature": "R2: the manual opens with LiDAR terrain of any place on Earth (IGN is one optional provider); the package manifest and readme, the About lines and the intro paragraph of every guide in docs name no country or provider as the scope",
+   "tests": [
+    "Terra.Tests.Ux.ProductScopeTests.TheManualOpensWithAnyPlaceOnEarthAndNamesNoProviderAsItsScope",
+    "Terra.Tests.Ux.ProductScopeTests.TheIntroLevelPartsOfTheManualNameNoCountryOrProvider",
+    "Terra.Tests.Ux.ProductScopeTests.TheDescriptionsOfThePackageAndThePlugInAreForAnyPlaceOnEarth",
+    "Terra.Tests.Ux.ProductScopeTests.TheFirstParagraphOfEveryGuideInDocsNamesNoCountryOrProviderAsTheScope",
+    "Terra.Tests.Ux.ProductScopeTests.TheDetectorFindsANationalScopeAndLetsAnyPlaceTextsThrough"
+   ]
+  },
+  {
+   "id": "FUX-18",
+   "module": "UX-RESID",
+   "feature": "R3: the manual quotes a setting by its catalogue label through {{label:Path}} (and a window control through {{text:key}}), in English and French, for the core manual and every module chapter; a typed label fails",
+   "tests": [
+    "Terra.Tests.Ux.ManualSettingLabelTests.EverySettingLabelTheManualQuotesIsTheLabelOfTheCatalogue",
+    "Terra.Tests.Ux.ManualSettingLabelTests.TheWarningPolicyIsCalledWhatTheCatalogueCallsIt",
+    "Terra.Tests.Ux.ManualSettingLabelTests.TheManualSourcesUsePlaceholdersForEveryQuotedSettingLabelAndNoPlaceholderIsLeftOver",
+    "Terra.Tests.Ux.ManualSettingLabelTests.EveryPlaceholderTheSourcesUseNamesAnExistingSettingOrString",
+    "Terra.Tests.Ux.ManualSettingLabelTests.LabelsReplacesTheTokensInTheLanguageOfTheManualAndLeavesUnknownOnesAlone"
+   ]
   }
  ],
  "schema": 1,

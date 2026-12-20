@@ -1,6 +1,6 @@
 # Manuel de Terrain Builder {#manual}
 
-Terrain Builder transforme les dalles d'altitude IGN LiDAR HD (ainsi que d'autres données d'altitude, des nuages de points et des photos) en un modèle de terrain 3D vérifié dans Rhino 8. Chaque modèle est accompagné d'un rapport qui indique, chiffres à l'appui, ce qui est exact et ce qui est interpolé. Utilisez la zone de recherche ci-dessus pour trouver un sujet ; appuyez sur F1 dans une page de l'assistant pour ouvrir la section correspondante.
+Terrain Builder construit un modèle de terrain 3D vérifié dans Rhino 8 à partir de nuages de points LiDAR, de rasters d'altitude et de photos de n'importe quel lieu de la Terre : nommez un lieu ou donnez des coordonnées, et les données gardent leur propre système de coordonnées. Le service IGN LiDAR HD de la France est un fournisseur de données facultatif parmi d'autres ; tout fonctionne aussi hors ligne avec les fichiers que vous fournissez. Chaque modèle est accompagné d'un rapport qui indique, chiffres à l'appui, ce qui est exact et ce qui est interpolé. Utilisez la zone de recherche ci-dessus pour trouver un sujet ; appuyez sur F1 dans une page de l'assistant pour ouvrir la section correspondante.
 
 ## Commencer ici {#start-here}
 
@@ -83,7 +83,7 @@ Une simple paire de nombres est toujours lue comme latitude et longitude ; de gr
 
 ## Données {#data}
 
-Les fichiers sont reconnus par leur contenu, jamais par leur extension (les dalles IGN n'en ont pas). Entrées prises en charge :
+Les fichiers sont reconnus par leur contenu, jamais par leur extension (certaines livraisons n'en ont pas, comme les dalles IGN LiDAR HD de la France). Entrées prises en charge :
 
 - **GeoTIFF et BigTIFF** d'altitude (Float16/32/64, Int8/16/32, UInt8/16/32 ; bandes ou tuiles ; non compressé, deflate, LZW, PackBits, avec ou sans prédicteur ; échelle et décalage ; COG), grilles ASCII Esri, grilles XYZ, rasters Esri BIL/FLT et ENVI (avec leur .hdr), grilles Surfer, dalles SRTM HGT et rasters Erdas IMG (voir Formats d'entrée).
 - **Nuages de points** : LAS 1.0 à 1.4 (formats de point 0 à 10), LAZ, COPC.LAZ, PLY, PCD, E57 et texte délimité (XYZ, CSV, TXT, PTS), lus par zone et par classe (sol 2, points virtuels 66 et eau 9 par défaut).
@@ -92,13 +92,13 @@ Les fichiers sont reconnus par leur contenu, jamais par leur extension (les dall
 
 Le géoréférencement est lu à l'intérieur de chaque fichier. Le nom du fichier et le fichier .json ne servent qu'à recouper ; s'ils contredisent le fichier, la construction est bloquée (E203).
 
-L'*assistant de téléchargement IGN* (facultatif, jamais automatique) liste les dalles qui couvrent votre zone d'après l'index des dalles de l'IGN, les télécharge (contrôle de la somme publiée quand le service en fournit une ; le service IGN actuel n'en publie pas : le SHA-256 est enregistré et W606 s'affiche), reprend les téléchargements interrompus et limite son débit de requêtes. Tout fonctionne hors ligne sans lui.
+L'*assistant de téléchargement IGN* (France seulement, facultatif, jamais automatique) liste les dalles qui couvrent votre zone d'après l'index des dalles de l'IGN, les télécharge (contrôle de la somme publiée quand le service en fournit une ; le service IGN actuel n'en publie pas : le SHA-256 est enregistré et W606 s'affiche), reprend les téléchargements interrompus et limite son débit de requêtes. Tout fonctionne hors ligne sans lui.
 
 **Imagerie IGN** (facultative, désactivée par défaut) : cochez *Imagerie IGN* dans la partie Photos de la page Données (ou réglez `Texture.IgnImagery`, ou `terra build job.terrajob --ign-imagery`) et la construction demande au service d'orthophotographies de la Géoplateforme de l'IGN (`data.geopf.fr`, couche WMS `ORTHOIMAGERY.ORTHOPHOTOS`, Lambert-93) votre zone à `Texture.ImageryResolution` mètres par pixel (0,05 à 10, 0,5 par défaut ; les images sources font 0,2 m). Les grandes zones sont découpées en plusieurs requêtes, espacées d'une seconde comme l'exige le service ; chaque réponse est conservée dans un dossier de cache (`Texture.ImageryCacheDir`) avec sa somme SHA-256, de sorte que la construction suivante, et toute construction avec `Texture.ImageryOffline`, n'a pas besoin du réseau. Les images sont drapées exactement comme une photo de votre cru, avec un fichier de calage. Seules les adresses https sont utilisées, Échap annule, et la mention « IGN - BD ORTHO (Geoplateforme) » avec la Licence Ouverte / Etalab 2.0 figure dans le rapport, dans les en-têtes d'export et dans le fichier associé à chaque image. `TerrainDownload` (choix Imagery) et `terra imagery --bbox xmin,ymin,xmax,ymax --out dossier` (aussi `terra download --product imagery`) récupèrent les images sans construire. La couche se change avec `Texture.ImageryLayer` (par exemple `ORTHOIMAGERY.ORTHOPHOTOS.IRC`).
 
 Les sources récentes et favorites sont listées en haut de la page Données.
 
-**Charger le dossier d'export IGN LiDAR HD.** La livraison de l'IGN est un dossier par dalle, contenant la dalle (un GeoTIFF SANS extension, nommé comme `LHD_FXX_1057_6307_MNT_O_0M50_LAMB93_IGN69`) et un fichier `.json` du même nom suivi de `.json`. Appuyez sur *Ajouter un dossier...* (le premier bouton, en gras) et choisissez le dossier principal : il est parcouru avec tous ses sous-dossiers, quelle que soit leur profondeur, et chaque fichier est reconnu par son contenu. Dans *Ajouter des fichiers...* le premier type de fichier est *Tous les fichiers*, de sorte que les dalles sans extension sont listées ; les autres types (*LiDAR / MNT (types connus)*, *Photos*, *Archives (.zip)*) servent seulement à restreindre la liste. Le glisser-déposer de fichiers, de dossiers ou d'archives ZIP sur la page fonctionne aussi.
+**Charger un dossier de livraison (l'exemple de l'export IGN LiDAR HD, France).** La livraison de l'IGN est un dossier par dalle, contenant la dalle (un GeoTIFF SANS extension, nommé comme `LHD_FXX_1057_6307_MNT_O_0M50_LAMB93_IGN69`) et un fichier `.json` du même nom suivi de `.json`. Appuyez sur *Ajouter un dossier...* (le premier bouton, en gras) et choisissez le dossier principal : il est parcouru avec tous ses sous-dossiers, quelle que soit leur profondeur, et chaque fichier est reconnu par son contenu. Dans *Ajouter des fichiers...* le premier type de fichier est *Tous les fichiers*, de sorte que les dalles sans extension sont listées ; les autres types (*LiDAR / MNT (types connus)*, *Photos*, *Archives (.zip)*) servent seulement à restreindre la liste. Le glisser-déposer de fichiers, de dossiers ou d'archives ZIP sur la page fonctionne aussi.
 
 **Ce que dit la page.** Elle décrit ce que vous avez chargé en phrases simples, jamais en JSON brut : par exemple « 14 dalles d'altitude (IGN MNT, grille de 0,5 m, Lambert-93), 55,9 millions de points, tout est en ordre », et pour la dalle choisie « Dalle 1057-6307 | IGN MNT | 0,5 m | acquise du 2021-06-27 au 2021-08-10 | capteur RIEGL VQ-780 II-S | édition 2025-06-20 | 46 313 875 points », avec la mission, les systèmes de coordonnées et d'altitude et la façon dont la classification a été faite. Le fichier de métadonnées est lu pour vous (son champ `metadata` contient un second document JSON ; les entrées absentes sont simplement omises). Un fichier inutilisable a sa propre ligne : son nom, une raison claire et la marche à suivre (le copier de nouveau, le laisser de côté, l'exporter en GeoTIFF...). L'inventaire technique est dans la section repliée *Détails techniques de ce qui a été trouvé*.
 
@@ -149,7 +149,7 @@ Les couleurs sont appliquées aux sommets : rampes hypsométriques (douce, atlas
 
 ## Construire {#build}
 
-Après une construction réussie, les vues de Rhino zooment sur le nouveau terrain (réglage *Zoomer sur le résultat après une construction*, `Document.ZoomAfterBuild`, activé par défaut ; pas depuis un script), et la carte de résultat, à la taille de son contenu et placée pour ne pas couvrir le milieu de la fenêtre de Rhino, donne aussi la taille dans les unités du document (*Taille sur le terrain : environ 1 000 m x 1 000 m.*).
+Après une construction réussie, les vues de Rhino zooment sur le nouveau terrain (réglage *{{label:Document.ZoomAfterBuild}}*, `Document.ZoomAfterBuild`, activé par défaut ; pas depuis un script), et la carte de résultat, à la taille de son contenu et placée pour ne pas couvrir le milieu de la fenêtre de Rhino, donne aussi la taille dans les unités du document (*Taille sur le terrain : environ 1 000 m x 1 000 m.*).
 
 *Construire* exécute la chaîne hors du document Rhino puis ajoute le résultat en une seule étape d'annulation. Le modèle est groupé et peut être verrouillé. Rien n'est marqué VÉRIFIÉ sans que la vérification soit réussie. `Échap` annule en moins d'une seconde et laisse le document inchangé, y compris pendant la conversion du modèle terminé en objets Rhino (maillages, Breps, patchs NURBS) : cette étape indique ce qu'elle fait et depuis combien de temps, avertit au-delà de dix secondes et s'arrête à l'étape suivante avant que rien ne soit modifié dans le document. Le travail natif s'exécute sur un fil secondaire, sur des copies de la géométrie, si bien que la fenêtre de Rhino reste vivante ; un seul appel natif (par exemple un seul `Brep.CreateFromMesh` d'un très grand modèle) ne peut pas être interrompu : après `Échap` la commande revient en moins d'une seconde et cet appel se termine en arrière-plan (un avertissement l'indique, rien n'est ajouté au document et son résultat est jeté). Il en va de même pour les patchs NURBS, pour le maillage d'un Brep désigné (`TerrainSectionProbe`, `TerrainPrinterCheck`, `TerrainCutFill`, `TerrainVerify`) et pour le contrôle d'un fichier écrit par Rhino (`TerrainExport` 3dm, dwg, dxf). Dans Grasshopper, les composants Build et Verify ne bloquent jamais le canevas : ils affichent `working`, calculent sur un fil secondaire et renseignent leurs sorties à la fin ; `Échap`, le passage de `Run` à faux, la modification d'une entrée ou la suppression du composant annulent le travail. Rien n'a été abaissé en silence : avec `Solid.Output = Auto`, un Brep est toujours fait pour les modèles jusqu'à `Solid.AutoBrepMaxFaces` faces (20 000 par défaut), et un avertissement avec le temps à prévoir apparaît avant un Brep de 50 000 faces ou plus ; utilisez `Output = Mesh` pour éviter le Brep. Des budgets de mémoire, de faces et de temps produisent des avertissements en langage clair avant tout calcul lourd.
 
@@ -188,7 +188,7 @@ Les courbes (équidistance, équidistance des maîtresses, altitude de départ) 
 
 ## Sonde {#probe}
 
-`TerrainProbe` indique, pour un point choisi, les coordonnées Lambert-93, la latitude et la longitude et l'altitude IGN69.
+`TerrainProbe` indique, pour un point choisi, ses coordonnées dans le système de coordonnées du modèle, sa latitude et sa longitude et son altitude dans le système d'altitudes des données.
 
 ## Export {#export}
 
@@ -282,8 +282,8 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainLocate` | Dire où : un nom de lieu ou une position n'importe où sur Terre (décimale, DMS, UTM, MGRS, code Plus) ; centre la zone dessus |
 | `TerrainProviders` | Lister les données publiées pour le lieu, trouver les dalles de votre zone et les télécharger (en ligne seulement si Données en ligne est activé) |
 | `TerrainOrigin` | Choix de l'origine du projet |
-| `TerrainHeights` | Gestion des altitudes (IGN69, décalage, ellipsoïdales) |
-| `TerrainDownload` | Assistant facultatif de téléchargement des dalles IGN (MNT, MNS, MNH, nuage de points, ou les orthophotographies Imagery) |
+| `TerrainHeights` | Gestion des altitudes (système d'altitudes, décalage, hauteurs ellipsoïdales) |
+| `TerrainDownload` | Assistant facultatif de téléchargement des dalles IGN (France ; MNT, MNS, MNH, nuage de points, ou les orthophotographies Imagery) |
 | `TerrainRecent` | Sources récentes et favorites |
 | `TerrainAuditSheet` | Fiche d'audit en HTML et PDF |
 | `TerrainTree` | Planter des arbres (une espèce, un point ou toute une zone, rangée ou verger) en blocs partagés |
@@ -610,7 +610,7 @@ Chaque message a un code (une lettre et un nombre). **E** arrête la constructio
 | Code | Ce qu'il dit | Que faire |
 |---|---|---|
 | E101 | Le fichier n'est pas un format d'altitude ou de nuage de points reconnu | Ajoutez un raster GeoTIFF, grille ASCII, BIL, HGT ou IMG, ou un nuage de points LAS, LAZ ou COPC |
-| E201 | Aucun système de coordonnées dans le fichier | Tapez le système de coordonnées dans *Système de coordonnées que vous nommez pour le modèle* (réglage `Place.Crs`), ou cochez *zone de carte automatique* dans la zone *Où ?* ; le plug-in ne devine jamais un pays |
+| E201 | Aucun système de coordonnées dans le fichier | Tapez le système de coordonnées dans *{{label:Place.Crs}}* (réglage `Place.Crs`), ou cochez *zone de carte automatique* dans la zone *Où ?* ; le plug-in ne devine jamais un pays |
 | E203 | Le calage de la dalle, son nom et son fichier associé divergent | Téléchargez à nouveau la dalle, ou retirez le fichier associé qui appartient à une autre dalle |
 | W800 | Le fichier n'indique aucun système de coordonnées | Vérifiez que le système que vous avez nommé est celui des données |
 | W801 | Le nuage de points n'a pas de classification | Utilisez un fichier avec une classe sol, ou assurez-vous que les points sont du sol nu |
@@ -621,14 +621,14 @@ Chaque message a un code (une lettre et un nombre). **E** arrête la constructio
 | W120 | Deux dalles se recouvrent | Acceptez (la règle appliquée est écrite), ou changez la règle de recouvrement |
 | W305 | La zone est loin de l'origine de Rhino | Utilisez une origine locale du modèle (Origine, centre de la zone) |
 | E140 | Trop de faces | Utilisez un niveau de détail adaptatif, choisissez une zone plus petite, ou appuyez sur *Baisser le détail* |
-| E050 / E051 | Des remarques doivent être prises en compte avant la construction, ou sont réglées pour la bloquer | Acceptez-les dans la liste des contrôles, ou corrigez leur cause ; *Traiter les avertissements comme* (réglage `Audit.WarnPolicy`) choisit laquelle |
+| E050 / E051 | Des remarques doivent être prises en compte avant la construction, ou sont réglées pour la bloquer | Acceptez-les dans la liste des contrôles, ou corrigez leur cause ; *{{label:Audit.WarnPolicy}}* (réglage `Audit.WarnPolicy`) choisit laquelle |
 | E402 | La vérification a échoué | Rien n'est marqué vérifié ; ouvrez le rapport pour voir quels nœuds diffèrent |
 | E180 | Le travail enregistré vient d'une version plus récente | Mettez à jour le plug-in dans le Gestionnaire de paquets de Rhino, puis rouvrez le travail |
 | E1040 | Le lieu ou la position n'a pas été compris | Tapez `Valparaíso, Chili`, `-33,05 -71,60`, une position UTM comme `31U 500000 5770000`, ou un plus code |
 | E1041 | Le lieu n'est pas dans la liste intégrée | Ajoutez le pays (`Nom, Pays`), tapez des coordonnées, ou activez la recherche de lieu en ligne |
 | W1046 | La zone est large pour un seul fuseau de carte | Choisissez une zone plus petite, ou nommez un système de coordonnées adapté à toute la zone |
 | E603 | L'index des dalles a répondu dans un format inconnu | Le service a peut-être changé : utilisez un fichier d'index enregistré ou téléchargez les dalles à la main |
-| E1050 | Un service a besoin d'internet et vous ne l'avez pas autorisé | Cochez *Autoriser Terrain Builder à utiliser Internet pour les données du site* dans la fenêtre du rapport de site (réglage `Env.OnlineConsent`) |
+| E1050 | Un service a besoin d'internet et vous ne l'avez pas autorisé | Cochez *{{text:env.opt.OnlineConsent}}* dans la fenêtre du rapport de site, ou activez *{{label:Env.OnlineConsent}}* dans les réglages (réglage `Env.OnlineConsent`) |
 | E1051 | Le mode hors ligne est actif et rien n'est enregistré pour ce lieu | Désactivez le mode hors ligne et autorisez une fois l'usage en ligne ; les réponses sont ensuite enregistrées sur l'ordinateur |
 | W1087 | Le soleil est sous l'horizon au moment choisi | Choisissez une heure où le soleil est levé, ou acceptez l'aspect nocturne |
 | E1081 | La caméra est inutilisable | Choisissez une autre vue, ou éloignez la caméra de sa cible |
@@ -655,7 +655,7 @@ Le journal se trouve dans le dossier ouvert par `TerrainSettings` puis `Log`. Il
 
 ## Crédits et licences {#credits}
 
-Données d'altitude : IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographies, si vous activez l'imagerie IGN : IGN, BD ORTHO (Géoplateforme), Licence Ouverte / Etalab 2.0 ; la mention est écrite dans chaque rapport et chaque export. Le modèle reproduit les données fournies et n'est pas plus précis que sa source. Les composants tiers sont listés dans THIRD-PARTY-NOTICES.md.
+Données d'altitude : le crédit et la licence des données que vous chargez sont écrits dans chaque rapport et chaque export, comme le fournisseur les énonce. La dalle d'exemple du tutoriel est : IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographies, si vous activez l'imagerie IGN : IGN, BD ORTHO (Géoplateforme), Licence Ouverte / Etalab 2.0 ; la mention est écrite dans chaque rapport et chaque export. Le modèle reproduit les données fournies et n'est pas plus précis que sa source. Les composants tiers sont listés dans THIRD-PARTY-NOTICES.md.
 
 Matériaux et ciels : les textures de la bibliothèque de matériaux et les ciels de la série sont générés par Terrain Builder lui-même (motifs procéduraux, modèle de ciel de Preetham) ; ils sont donc libres de droits tiers et publiés sous CC0 1.0 ; rien n'est téléchargé.
 

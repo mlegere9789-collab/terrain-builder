@@ -1,6 +1,6 @@
 # Terrain Builder manual {#manual}
 
-Terrain Builder turns IGN LiDAR HD elevation tiles (and other elevation data, point clouds and photos) into a verified 3D terrain model in Rhino 8. Every model comes with a report that states, with numbers, what is exact and what is interpolated. Use the search box above to find a topic; press F1 in any wizard page to open the matching section.
+Terrain Builder builds a verified 3D terrain model in Rhino 8 from LiDAR point clouds, elevation rasters and photos of any place on Earth: name a place or give coordinates, and the data keeps its own coordinate system. The IGN LiDAR HD service of France is one optional data provider among others; everything also works offline with files you supply. Every model comes with a report that states, with numbers, what is exact and what is interpolated. Use the search box above to find a topic; press F1 in any wizard page to open the matching section.
 
 ## Start here {#start-here}
 
@@ -83,7 +83,7 @@ A bare pair of numbers is always read as latitude and longitude; big projected n
 
 ## Data {#data}
 
-Files are recognised by their content, never by their extension (IGN tiles have none). Supported inputs:
+Files are recognised by their content, never by their extension (some deliveries have none, such as the IGN LiDAR HD tiles of France). Supported inputs:
 
 - **GeoTIFF and BigTIFF** elevation rasters (Float16/32/64, Int8/16/32, UInt8/16/32; strips or tiles; uncompressed, deflate, LZW, PackBits, with or without predictors; scale and offset; COG), Esri ASCII grids, XYZ lattices, Esri BIL/FLT and ENVI rasters (with their .hdr), Surfer grids, SRTM HGT tiles and Erdas IMG rasters (see Input formats).
 - **Point clouds**: LAS 1.0 to 1.4 (point formats 0 to 10), LAZ, COPC.LAZ, PLY, PCD, E57 and delimited text (XYZ, CSV, TXT, PTS), read by area and by class (ground 2, virtual 66 and water 9 by default).
@@ -92,13 +92,13 @@ Files are recognised by their content, never by their extension (IGN tiles have 
 
 The georeference is read from inside each file. The file name and the .json sidecar are only cross-checks; if they disagree with the file the build is blocked (E203).
 
-The *IGN download assistant* (optional, never automatic) lists the tiles that cover your area from the IGN tile index, downloads them (verifying a published checksum when the service gives one; the live IGN service publishes none, so the SHA-256 is recorded and W606 is shown), resumes interrupted downloads and limits its request rate. Everything works offline without it.
+The *IGN download assistant* (France only, optional, never automatic) lists the tiles that cover your area from the IGN tile index, downloads them (verifying a published checksum when the service gives one; the live IGN service publishes none, so the SHA-256 is recorded and W606 is shown), resumes interrupted downloads and limits its request rate. Everything works offline without it.
 
 **IGN imagery** (optional, off by default): tick *IGN imagery* on the Photos part of the Data page (or set `Texture.IgnImagery`, or `terra build job.terrajob --ign-imagery`) and the build asks the IGN Geoplateforme orthophotograph service (`data.geopf.fr`, WMS layer `ORTHOIMAGERY.ORTHOPHOTOS`, Lambert-93) for your area at `Texture.ImageryResolution` metres per pixel (0.05 to 10, default 0.5; the source images are 0.2 m). Large areas are split into several requests, spaced by one second as the service requires; every answer is kept in a cache folder (`Texture.ImageryCacheDir`) with its SHA-256, so the next build, and any build with `Texture.ImageryOffline`, needs no network. The pictures are draped exactly like a photo of your own, with a world file. Only https addresses are used, Escape cancels, and the credit "IGN - BD ORTHO (Geoplateforme)" with the Licence Ouverte / Etalab 2.0 appears in the report, in export headers and in the sidecar next to each picture. `TerrainDownload` (choice Imagery) and `terra imagery --bbox xmin,ymin,xmax,ymax --out folder` (also `terra download --product imagery`) fetch the pictures without building. The layer can be changed with `Texture.ImageryLayer` (for example `ORTHOIMAGERY.ORTHOPHOTOS.IRC`).
 
 Recent sources and favourites are listed at the top of the Data page.
 
-**Loading the IGN LiDAR HD export folder.** The IGN delivery is one folder per tile, each holding the tile (a GeoTIFF with NO file extension, named like `LHD_FXX_1057_6307_MNT_O_0M50_LAMB93_IGN69`) and a `.json` file of the same name plus `.json`. Press *Add folder...* (the first, bold button) and choose the top folder: it is scanned with all its sub-folders, however deep, and every file is recognised by its content. In *Add files...* the first file type is *All files*, so extension-less tiles are listed; the other types (*LiDAR / DEM (known types)*, *Photos*, *Archives (.zip)*) only help to narrow the list. Dropping files, folders or ZIP archives on the page works too.
+**Loading a delivery folder (the example of the IGN LiDAR HD export, France).** The IGN delivery is one folder per tile, each holding the tile (a GeoTIFF with NO file extension, named like `LHD_FXX_1057_6307_MNT_O_0M50_LAMB93_IGN69`) and a `.json` file of the same name plus `.json`. Press *Add folder...* (the first, bold button) and choose the top folder: it is scanned with all its sub-folders, however deep, and every file is recognised by its content. In *Add files...* the first file type is *All files*, so extension-less tiles are listed; the other types (*LiDAR / DEM (known types)*, *Photos*, *Archives (.zip)*) only help to narrow the list. Dropping files, folders or ZIP archives on the page works too.
 
 **What the page tells you.** It describes what you loaded in plain sentences, never as raw JSON: for example "14 elevation tiles (IGN MNT, 0.5 m grid, Lambert-93), 55.9 million points, all fine", and for the tile you select "Tile 1057-6307 | IGN MNT | 0.5 m | acquired 2021-06-27 to 2021-08-10 | sensor RIEGL VQ-780 II-S | edition 2025-06-20 | 46,313,875 points", with the mission, the coordinate and height systems and how the classification was made. The metadata file is read for you (its `metadata` field holds a second JSON document; missing entries are simply left out). A file that cannot be used gets its own row: its name, a plain reason and what to do next (copy it again, leave it out, export it as GeoTIFF...). The technical inventory is in the collapsed section *Technical details of what was found*.
 
@@ -149,7 +149,7 @@ Colours are applied to vertices: hypsometric ramps (soft, classic atlas, gray, h
 
 ## Build {#build}
 
-After a successful build the Rhino views zoom to the new terrain (setting *Zoom to the result after a build*, `Document.ZoomAfterBuild`, on by default; not done from a script), and the result card, sized to its content and placed where it does not cover the middle of the Rhino window, also gives the size in the units of the document (*Size on the ground: about 1,000 m x 1,000 m.*).
+After a successful build the Rhino views zoom to the new terrain (setting *{{label:Document.ZoomAfterBuild}}*, `Document.ZoomAfterBuild`, on by default; not done from a script), and the result card, sized to its content and placed where it does not cover the middle of the Rhino window, also gives the size in the units of the document (*Size on the ground: about 1,000 m x 1,000 m.*).
 
 *Build* runs the pipeline off the Rhino document and then adds the result in one undo step. The model is grouped and can be locked. Nothing is marked VERIFIED unless the verification passes. `Escape` cancels within a second and leaves the document unchanged, also while the finished model is converted to Rhino objects (meshes, Breps, NURBS patches): that step shows what it is doing and how long it has taken, warns when it takes more than ten seconds, and stops at the next step before anything in the document is touched. The native work runs on a worker thread on copies of the geometry, so the Rhino window stays alive; one single native call (for example one `Brep.CreateFromMesh` of a very large model) cannot be interrupted, so after `Escape` the command returns within a second and that call finishes in the background (a warning says so, nothing is added to the document and its result is thrown away). The same holds for the NURBS patches, for the meshing of a picked Brep (`TerrainSectionProbe`, `TerrainPrinterCheck`, `TerrainCutFill`, `TerrainVerify`) and for the check of a file written by Rhino (`TerrainExport` 3dm, dwg, dxf). In Grasshopper the Build and Verify components never block the canvas: they show `working`, compute on a worker thread and set their outputs when it ends; `Escape`, switching `Run` off, changing an input or deleting the component cancels the work. Nothing was lowered silently: with `Solid.Output = Auto` a Brep is still made for models of up to `Solid.AutoBrepMaxFaces` faces (default 20,000), and a warning with the time to expect appears before a Brep of 50,000 faces or more; use `Output = Mesh` to skip the Brep. Budgets for memory, faces and time produce plain-language warnings before heavy work starts.
 
@@ -188,7 +188,7 @@ Contours (interval, index interval, start elevation) are extracted from the exac
 
 ## Probe {#probe}
 
-`TerrainProbe` reports, for a picked point, the Lambert-93 coordinates, latitude and longitude and the IGN69 altitude.
+`TerrainProbe` reports, for a picked point, its coordinates in the coordinate system of the model, its latitude and longitude and its altitude in the height system of the data.
 
 ## Export {#export}
 
@@ -282,8 +282,8 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainLocate` | Say where: a place name or a position anywhere on Earth (decimal, DMS, UTM, MGRS, plus code); centres the area on it |
 | `TerrainProviders` | List the data published for the place, find the tiles of your area and download them (online only when Online data is on) |
 | `TerrainOrigin` | Project origin choices |
-| `TerrainHeights` | Height handling (IGN69, offset, ellipsoidal) |
-| `TerrainDownload` | Optional IGN tile download assistant (MNT, MNS, MNH, point cloud, or the Imagery orthophotographs) |
+| `TerrainHeights` | Height handling (height system, offset, ellipsoidal heights) |
+| `TerrainDownload` | Optional IGN tile download assistant (France; MNT, MNS, MNH, point cloud, or the Imagery orthophotographs) |
 | `TerrainRecent` | Recent sources and favourites |
 | `TerrainAuditSheet` | Audit sheet as HTML and PDF |
 | `TerrainTree` | Plant trees (one species, one point or a whole area, row or orchard) as shared blocks |
@@ -610,7 +610,7 @@ Every message has a code (a letter and a number). **E** stops the build, **W** i
 | Code | What it says | What to do |
 |---|---|---|
 | E101 | The file is not a recognised elevation or point-cloud format | Add a GeoTIFF, ASCII grid, BIL, HGT or IMG raster, or a LAS, LAZ or COPC point cloud |
-| E201 | No coordinate system in the file | Type the coordinate system in *Coordinate system you name for the model* (setting `Place.Crs`), or tick *automatic map zone* in the *Where?* box; the plug-in never guesses a country |
+| E201 | No coordinate system in the file | Type the coordinate system in *{{label:Place.Crs}}* (setting `Place.Crs`), or tick *automatic map zone* in the *Where?* box; the plug-in never guesses a country |
 | E203 | The tile's placement, its name and its companion file disagree | Download the tile again, or remove the companion file that belongs to another tile |
 | W800 | The file states no coordinate system | Check that the coordinate system you named is the one of the data |
 | W801 | The point cloud has no classification | Use a file with a ground class, or make sure the points are bare ground |
@@ -621,14 +621,14 @@ Every message has a code (a letter and a number). **E** stops the build, **W** i
 | W120 | Two tiles overlap | Accept it (the rule that was applied is written), or change the overlap rule |
 | W305 | The area is far from the Rhino origin | Use a local model origin (Origin, centre of the area) |
 | E140 | Too many faces | Use an adaptive detail level, choose a smaller area, or press *Lower the detail* |
-| E050 / E051 | Notes must be acknowledged before the build, or are set to block it | Accept them in the check list, or fix their cause; *Treat warnings as* (setting `Audit.WarnPolicy`) chooses which |
+| E050 / E051 | Notes must be acknowledged before the build, or are set to block it | Accept them in the check list, or fix their cause; *{{label:Audit.WarnPolicy}}* (setting `Audit.WarnPolicy`) chooses which |
 | E402 | Verification failed | Nothing is marked verified; open the report to see which nodes differ |
 | E180 | The saved job comes from a newer version | Update the plug-in in Rhino's Package Manager, then open the job again |
 | E1040 | The place or position was not understood | Type `Utrecht, Netherlands`, `52.0907, 5.1214`, a UTM position such as `31U 500000 5770000`, or a plus code |
 | E1041 | The place is not in the built-in list | Add the country (`Name, Country`), type coordinates, or switch on the online place search |
 | W1046 | The area is wide for one map zone | Choose a smaller area, or name a coordinate system that fits the whole area |
 | E603 | The tile index answered in an unknown format | The service may have changed: use a saved index file or download the tiles by hand |
-| E1050 | A service needs the internet and you have not allowed it | Tick *Allow Terrain Builder to use the internet for site data* in the site report window (setting `Env.OnlineConsent`) |
+| E1050 | A service needs the internet and you have not allowed it | Tick *{{text:env.opt.OnlineConsent}}* in the site report window, or switch on *{{label:Env.OnlineConsent}}* in the settings (setting `Env.OnlineConsent`) |
 | E1051 | Offline mode is on and nothing was saved for this place | Switch offline mode off and allow online use once; the answers are then saved on the computer |
 | W1087 | The sun is below the horizon at the chosen moment | Choose a time when the sun is up, or accept the night look |
 | E1081 | The camera cannot be used | Choose another view, or move the camera away from its target |
@@ -655,7 +655,7 @@ The log is in the folder opened by `TerrainSettings` then `Log`. There is no tel
 
 ## Credits and licences {#credits}
 
-Elevation data: IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographs, when you switch the IGN imagery on: IGN, BD ORTHO (Geoplateforme), Licence Ouverte / Etalab 2.0; the credit is written into every report and export. The model reproduces supplied data and is not more accurate than its source. Third-party components are listed in THIRD-PARTY-NOTICES.md.
+Elevation data: the credit and licence of the data you load are written into every report and export, as the provider states them. The example tile of the tutorial is IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographs, when you switch the IGN imagery on: IGN, BD ORTHO (Geoplateforme), Licence Ouverte / Etalab 2.0; the credit is written into every report and export. The model reproduces supplied data and is not more accurate than its source. Third-party components are listed in THIRD-PARTY-NOTICES.md.
 
 Materials and skies: the textures of the material library and the skies of the sky set are generated by Terrain Builder itself (procedural patterns, Preetham sky model), so they are free of third-party rights and released under CC0 1.0; nothing is downloaded.
 

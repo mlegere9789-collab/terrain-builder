@@ -91,7 +91,8 @@ public class InstallTests : IDisposable
 		YakManifest m = YakManifest.Parse(File.ReadAllText(path));
 		Assert.Equal("terrain-builder", m.Name);
 		Assert.Equal("1.0.0", m.Version);
-		Assert.Contains("ign", m.Keywords);
+		Assert.Contains("elevation", m.Keywords);
+		Assert.DoesNotContain("ign", m.Keywords);
 		Assert.Contains("Audited, verified LiDAR terrain", m.Description);
 		Assert.Equal("https://example.invalid/terrain-builder", m.Url);
 		Assert.DoesNotContain(m.Validate(false), f => f.Error);

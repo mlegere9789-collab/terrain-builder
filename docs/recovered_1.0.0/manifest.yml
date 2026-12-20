@@ -3,7 +3,7 @@ version: 1.0.0
 authors:
 - Terrain Builder
 description: >-
-  Audited, verified LiDAR terrain for Rhino 8. Reads IGN LiDAR HD tiles and other elevation rasters (GeoTIFF, Esri ASCII/BIL/ENVI, Surfer, HGT, Erdas IMG, ...), point clouds (LAS/LAZ/COPC, PLY, PCD, E57, text) and photos, audits them, places tiles by
+  Audited, verified LiDAR terrain for Rhino 8, for any place on Earth. Reads elevation rasters (GeoTIFF, Esri ASCII/BIL/ENVI, Surfer, HGT, Erdas IMG, ...), point clouds (LAS/LAZ/COPC, PLY, PCD, E57, text) and photos, audits them, places tiles by
   exact integer arithmetic, builds an exact-grid or error-bounded adaptive mesh or a closed solid with plinth, stepped or shell base,
   and re-measures what it built against the source (ten guarantees, AC-1 to AC-10). Working title: not a registered product.
   The Rhino-side code has been compiled but not yet run inside Rhino: run TerrainSelfTest and TerrainSpike first.
@@ -12,6 +12,6 @@ url: https://example.invalid/terrain-builder
 keywords:
 - terrain
 - lidar
-- ign
+- elevation
 - geotiff
 - contours
