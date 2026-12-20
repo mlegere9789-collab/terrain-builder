@@ -76,7 +76,36 @@ internal static class AnimalPoser
 		{
 			IkSolver.Solve(c.R, c.P, c.Goals, new List<int>(c.Free), true, 200, 0.01, 5e-5, 80.0, 25.0);
 		}
+		if (Worst(c) > 0.002)
+		{
+			// stuck in a local minimum: start again from the recipe with a weaker pull and more iterations, keep the better
+			Pose first = c.P.Clone();
+			double firstWorst = Worst(c);
+			c.P = seed.Clone();
+			c.Res.Pose = c.P;
+			IkSolver.Solve(c.R, c.P, c.Goals, new List<int>(c.Free), true, 500, 0.004, 5e-5, 120.0, 40.0);
+			if (Worst(c) > firstWorst)
+			{
+				c.P = first;
+			}
+		}
 		c.Res.Residual = Worst(c);
+		if (Environment.GetEnvironmentVariable("FIG_DEBUG") == "1")
+		{
+			WorldPose dw = c.R.Forward(c.P);
+			int gi = 0;
+			foreach (IkGoal g in c.Goals)
+			{
+				double[] rr = new double[g.Dimension];
+				g.Residual(dw, rr, 0);
+				double len = 0;
+				foreach (double q in rr)
+				{
+					len += q * q;
+				}
+				Console.WriteLine("  goal " + gi++ + " " + g.GetType().Name + (g is PositionGoal sp && sp.Soft ? " soft" : "") + " w=" + g.Weight + " err=" + (Math.Sqrt(len) / Math.Max(g.Weight, 1e-9) * 1000).ToString("F1") + " mm");
+			}
+		}
 		c.Res.Pose = c.P;
 		return c.Res;
 	}
@@ -115,6 +144,10 @@ internal static class AnimalPoser
 	private static void Floor(C c, string marker)
 	{
 		c.Goal(new FloorGoal(c.Mi(marker), 0.0));
+		if (marker.StartsWith("PawFront", StringComparison.Ordinal))
+		{
+			c.Goal(new FloorGoal(c.Mi("PawBack" + marker.Substring("PawFront".Length)), 0.0));
+		}
 	}
 
 	// ------------------------------------------------------------------ quadruped
@@ -137,7 +170,10 @@ internal static class AnimalPoser
 		StandSeeds(c, hunched);
 		double yF = BL, yH = -0.03 * BL;
 		c.FreeLegs();
-		c.Goals.Add(new PositionGoal(c.Mi("PelvisPt"), new V3(0, 0, 0), 0.3, true, true, false) { Soft = true });
+		if (pose != AnimalPose.Run && pose != AnimalPose.Trot)
+		{
+			c.Goals.Add(new PositionGoal(c.Mi("PelvisPt"), new V3(0, 0, 0), 0.3, true, true, false) { Soft = true });
+		}
 		switch (pose)
 		{
 		case AnimalPose.Stand:
@@ -150,7 +186,7 @@ internal static class AnimalPoser
 			Cycle(c, hw, yF, yH, 1, 0.20 * W, 0.15 * W, 0.52, new[] { 0.0, 0.0, 0.5, 0.5 });
 			break;
 		case AnimalPose.Run:
-			Cycle(c, hw, yF, yH, 2, 0.20 * W, 0.15 * W, 0.34, new[] { 0.0, 0.08, 0.50, 0.58 });
+			Cycle(c, hw, yF, yH, 2, 0.17 * W, 0.15 * W, 0.34, new[] { 0.0, 0.08, 0.50, 0.58 });
 			break;
 		case AnimalPose.Sit:
 			SitQuad(c, hw, yF, yH);
@@ -243,7 +279,15 @@ internal static class AnimalPoser
 			if (p < duty)
 			{
 				double u = p / duty;
-				Paw(c, markers[i], x, y0 + a * (1 - 2 * u), 0);
+				if (u > 0.8)
+				{
+					// toe-off: the foot is already leaving the ground, so it is a guide rather than a contact
+					Paw(c, markers[i], x, y0 + a * (1 - 1.6 * u), lift * 0.35 * (u - 0.8) / 0.2, 1.0, true);
+				}
+				else
+				{
+					Paw(c, markers[i], x, y0 + a * (1 - 1.6 * u), 0);
+				}
 				Floor(c, "PawFront" + tag);
 			}
 			else
@@ -251,13 +295,26 @@ internal static class AnimalPoser
 				double v = (p - duty) / (1 - duty);
 				double sv = M.Smooth(v);
 				double z = lift * Math.Sin(Math.PI * v) + 0.01 * c.D.Height;
-				Paw(c, markers[i], x, y0 + Lerp(-a, a, sv), z, 1.0, true);
+				Paw(c, markers[i], x, y0 + Lerp(-0.6 * a, a, sv), z, 1.0, true);
 				Floor(c, "PawFront" + tag);
 			}
 			double sw = Math.Sin(Math.PI * 2 * p);
 			string jn = front ? "ElbowF" : "StifleH";
 			double flex = p < duty ? 0.0 : Math.Sin(Math.PI * (p - duty) / (1 - duty));
 			c.Set(jn + (side > 0 ? "R" : "L"), (front ? 12.0 - 60.0 * flex : -58.0 - 40.0 * flex));
+		}
+		bool anyStance = false;
+		for (int i = 0; i < 4; i++)
+		{
+			if ((c.Ph + offsets[i]) % 1.0 < duty)
+			{
+				anyStance = true;
+			}
+		}
+		if (!anyStance)
+		{
+			// all four feet are in the air: the body rises
+			c.Goals.Add(new PositionGoal(c.Mi("PelvisPt"), new V3(0, 0, c.D.HipZ + 0.16 * c.D.Height), 0.9, false, false, true) { Soft = true });
 		}
 		if (kind == 2)
 		{
@@ -464,7 +521,7 @@ internal static class AnimalPoser
 	private static void BirdFly(C c)
 	{
 		double ph = c.Ph;
-		double ang = 32 * Math.Sin(2 * Math.PI * ph) + 10;
+		double ang = 32 * Math.Cos(2 * Math.PI * ph) + 10;
 		c.Set("Body", 8);
 		c.Set("Neck1", 5);
 		c.Set("Neck2", 0);

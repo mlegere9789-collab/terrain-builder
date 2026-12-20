@@ -110,9 +110,9 @@ public static class HumanRig
 			b.Ankle[s] = r.Add("Ankle" + sfx, "Knee" + sfx, new V3(0, 0, -d.Shank), side, A(-50, -25, -15), A(25, 25, 15));
 			b.Toes[s] = r.Add("Toes" + sfx, "Ankle" + sfx, new V3(0, d.FootBallFromAnkle, -(d.AnkleZ - 0.025 * H)), side, A(-5, 0, 0), A(70, 0, 0));
 			// markers
-			r.AddMarker("FootBottom" + sfx, "Ankle" + sfx, new V3(0, -0.12 * d.FootLen, -d.AnkleZ));
+			r.AddMarker("FootBottom" + sfx, "Ankle" + sfx, new V3(0, -0.20 * d.FootLen, -d.AnkleZ));
 			r.AddMarker("BallBottom" + sfx, "Toes" + sfx, new V3(0, 0, -0.025 * H));
-			r.AddMarker("ToeTip" + sfx, "Toes" + sfx, new V3(0, 0.28 * d.FootLen, -0.018 * H));
+			r.AddMarker("ToeTip" + sfx, "Toes" + sfx, new V3(0, 0.28 * d.FootLen, -0.025 * H));
 			r.AddMarker("Grip" + sfx, "Wrist" + sfx, new V3(-side * 0.014 * H, 0.0, -0.46 * d.HandLen));
 			r.AddMarker("Fingertip" + sfx, "Wrist" + sfx, new V3(0, 0, -d.HandLen));
 			r.AddMarker("Palm" + sfx, "Wrist" + sfx, new V3(-side * 0.012 * H, 0, -0.30 * d.HandLen));

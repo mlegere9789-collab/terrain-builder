@@ -105,8 +105,10 @@ public static class AnimalRig
 			r.Add("PawH" + x, "HockH" + x, new V3(0, 0, -d.T3), side, A(-40, -5, -5), A(60, 5, 5));
 			r.AddMarker("PawBottomF" + x, "PawF" + x, new V3(0, 0, -d.PawH));
 			r.AddMarker("PawBottomH" + x, "PawH" + x, new V3(0, 0, -d.PawH));
-			r.AddMarker("PawFrontF" + x, "PawF" + x, new V3(0, 0.45 * d.PawH * 2, -d.PawH));
-			r.AddMarker("PawFrontH" + x, "PawH" + x, new V3(0, 0.45 * d.PawH * 2, -d.PawH));
+			r.AddMarker("PawFrontF" + x, "PawF" + x, new V3(0, 0.55 * d.PawH, -0.926 * d.PawH));
+			r.AddMarker("PawFrontH" + x, "PawH" + x, new V3(0, 0.55 * d.PawH, -0.926 * d.PawH));
+			r.AddMarker("PawBackF" + x, "PawF" + x, new V3(0, -0.40 * d.PawH, -0.85 * d.PawH));
+			r.AddMarker("PawBackH" + x, "PawH" + x, new V3(0, -0.40 * d.PawH, -0.85 * d.PawH));
 			r.AddMarker("PawPtF" + x, "PawF" + x, V3.Zero);
 			r.AddMarker("PawPtH" + x, "PawH" + x, V3.Zero);
 			r.AddMarker("ElbowPt" + x, "ElbowF" + x, V3.Zero);
@@ -150,7 +152,7 @@ public static class AnimalRig
 			Joint tp = r.Joints[r.Index("WTip" + x)];
 			tp.Offset = new V3(side * arm * 0.32, 0, 0);
 			r.Add("HipB" + x, "Body", new V3(side * d.Info.Width * d.S * 0.35, -0.02 * L, -0.30 * d.Info.Depth * d.S), side, A(-100, -40, -40), A(100, 40, 40));
-			double thigh = H * 0.10, tib = H * 0.20, tars = H * 0.17;
+			double thigh = H * 0.12, tib = H * 0.23, tars = H * 0.19;
 			r.Add("KneeB" + x, "HipB" + x, new V3(0, 0, -thigh), side, A(-150, -10, -10), A(10, 10, 10));
 			r.Add("AnkleB" + x, "KneeB" + x, new V3(0, 0, -tib), side, A(-10, -10, -10), A(150, 10, 10));
 			r.Add("ToeB" + x, "AnkleB" + x, new V3(0, 0, -tars), side, A(-60, -5, -5), A(70, 5, 5));

@@ -144,6 +144,24 @@ public static class IkSolver
 	/// </summary>
 	public static IkResult Solve(Rig rig, Pose pose, IList<IkGoal> goals, IList<int> freeJoints, bool rootFree, int maxIterations = 80, double prior = 0.02, double tolerance = 5e-5, double maxDeviationDeg = 70.0, double pelvisDeviationDeg = 20.0)
 	{
+		IkResult res = SolveOnce(rig, pose, goals, freeJoints, rootFree, maxIterations, prior, tolerance, maxDeviationDeg, pelvisDeviationDeg);
+		// a fresh damping state often escapes a stall: repeat while it still improves
+		for (int pass = 0; pass < 2 && res.Residual > Math.Max(tolerance * 4, 1e-3); pass++)
+		{
+			double before = res.Residual;
+			IkResult next = SolveOnce(rig, pose, goals, freeJoints, rootFree, maxIterations, prior, tolerance, maxDeviationDeg, pelvisDeviationDeg);
+			next.Iterations += res.Iterations;
+			res = next;
+			if (before - res.Residual < 1e-6)
+			{
+				break;
+			}
+		}
+		return res;
+	}
+
+	private static IkResult SolveOnce(Rig rig, Pose pose, IList<IkGoal> goals, IList<int> freeJoints, bool rootFree, int maxIterations, double prior, double tolerance, double maxDeviationDeg, double pelvisDeviationDeg)
+	{
 		// variable list: (joint, axis) with room to move, then root x y z
 		List<int> vj = new List<int>();
 		List<int> va = new List<int>();

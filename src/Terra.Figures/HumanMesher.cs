@@ -616,10 +616,10 @@ internal static class HumanMesher
 		double FL = d.FootLen;
 		double aZ = d.AnkleZ;
 		double top = 0.5 * (aZ + 0.012 * H);
-		V3 heel = w.Point(an, new V3(0, -0.20 * FL, -aZ + top * 0.95));
+		V3 heel = w.Point(an, new V3(0, -0.20 * FL, -aZ + top * 0.80));
 		V3 mid = w.Point(an, new V3(0, 0.12 * FL, -aZ + top * 1.05));
-		V3 ball = w.Point(to, new V3(0, 0, -0.025 * H + 0.5 * 0.045 * H));
-		V3 tip = w.Point(to, new V3(0, 0.30 * FL, -0.025 * H + 0.5 * 0.022 * H));
+		V3 ball = w.Point(to, new V3(0, 0, -0.025 * H + 0.5 * 0.046 * H));
+		V3 tip = w.Point(to, new V3(0, 0.28 * FL, -0.025 * H + 0.5 * 0.022 * H));
 		V3[] pts = { heel, mid, ball, tip };
 		Q[] rots = { qa, qa, Q.Slerp(qa, qt, 0.5), qt };
 		double wide = 0.0205 * H;
@@ -642,9 +642,24 @@ internal static class HumanMesher
 		{
 			zones.Add(new Zone(0, 1.0, mSkin, 1.0));
 		}
+		if (shoe && spec.Shoes == FigureShoes.Sandals)
+		{
+			// sandals: bare foot with one strap across the middle of the foot
+			zones.Clear();
+			zones.Add(new Zone(0, 0.40, mSkin, 1.0));
+			zones.Add(new Zone(0.40, 0.52, mShoe, 1.07));
+			zones.Add(new Zone(0.52, 1.0, mSkin, 1.0));
+		}
 		List<Ring> rings = Sweeper.Rings(pts, rots, prof, o.Spacing * 0.8, zones, AxesXZ, out double[] sOf, out int[] zOf);
+		// a shoe is thicker than the foot but its sole stays where the foot's underside was: lift the rings by what they grew
+		for (int i = 0; i < rings.Count; i++)
+		{
+			int zi = zOf[i];
+			double grow = zi >= 0 ? zones[zi].Mul : 1.0;
+			rings[i].C = rings[i].C + rings[i].Ey * (rings[i].Ay - rings[i].Ay / grow);
+		}
 		V3 fwd = qt.Rotate(V3.UnitY);
-		rings = Sweeper.RoundEnds(rings, -qa.Rotate(V3.UnitY), fwd, 0.012 * H, 0.014 * H, 3, out V3? a0, out V3? a1);
+		rings = Sweeper.RoundEnds(rings, -qa.Rotate(V3.UnitY), fwd, 0.0, 0.0, 3, out V3? a0, out V3? a1);
 		int pad = 2;
 		bool sole = shoe;
 		int seg = Math.Max(8, o.Seg);

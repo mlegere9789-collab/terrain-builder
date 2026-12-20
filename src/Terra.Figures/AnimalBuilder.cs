@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Terra.Core;
 
 namespace Terra.Figures;
@@ -98,11 +99,19 @@ public static class AnimalBuilder
 		else if (pr.WaterShare > 0)
 		{
 			FigureMesh low = AnimalMesher.Mesh(f.Body, f.World, f.Spec, FigureDetail.Low, seed);
-			low.Bounds(out V3 lo, out V3 hi);
-			double bodyH = hi.Z - lo.Z;
-			double bodyBottom = lo.Z;
-			// the waterline is z = 0: lower the bird until WaterShare of the body (without legs) is under it
-			double dz = -(bodyBottom + pr.WaterShare * (hi.Z - bodyBottom) * 0.5);
+			ShellInfo body = low.Shells.First(s => s.Name == "Body");
+			double bodyMin = double.MaxValue, bodyMax = double.MinValue;
+			for (int t = body.FirstTriangle; t < body.FirstTriangle + body.TriangleCount; t++)
+			{
+				for (int k = 0; k < 3; k++)
+				{
+					double z = low.Vertex(low.Triangles[t * 3 + k]).Z;
+					bodyMin = Math.Min(bodyMin, z);
+					bodyMax = Math.Max(bodyMax, z);
+				}
+			}
+			// the waterline is z = 0: lower the bird until WaterShare of the height of its body is under it
+			double dz = -(bodyMin + pr.WaterShare * (bodyMax - bodyMin));
 			f.Pose.Root = new V3(f.Pose.Root.X, f.Pose.Root.Y, f.Pose.Root.Z + dz);
 			f.World = f.Body.Rig.Forward(f.Pose);
 		}

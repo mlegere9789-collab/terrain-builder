@@ -82,7 +82,7 @@ internal sealed class Ctx
 		string x = s == 0 ? "R" : "L";
 		Q yaw = Q.RotZ(yawDeg * M.Deg);
 		V3 a = new V3(ax, ay, 0);
-		V3 heel = a + yaw.Rotate(new V3(0, -0.12 * D.FootLen, 0));
+		V3 heel = a + yaw.Rotate(new V3(0, -0.20 * D.FootLen, 0));
 		V3 ball = a + yaw.Rotate(new V3(0, D.FootBallFromAnkle, 0));
 		V3 tip = ball + yaw.Rotate(new V3(0, 0.28 * D.FootLen, 0));
 		switch (mode)
@@ -103,7 +103,7 @@ internal sealed class Ctx
 			Goal(new FloorGoal(Mi("ToeTip" + x), 0.0));
 			break;
 		case FootMode.Toe:
-			Goal(new PositionGoal(Mi("ToeTip" + x), new V3(tip.X, tip.Y, 0.007 * H)));
+			Goal(new PositionGoal(Mi("ToeTip" + x), new V3(tip.X, tip.Y, 0.0)));
 			Goal(new FloorGoal(Mi("FootBottom" + x), 0.0));
 			Goal(new FloorGoal(Mi("BallBottom" + x), 0.0));
 			break;
@@ -158,6 +158,8 @@ internal static partial class ActivitySolver
 		c.Pose0 = c.P.Clone();
 		c.Res.Pose = c.P;
 		c.Res.Static = ActivityRules.IsStatic(spec.Activity);
+		// the body stays near the figure's origin: a hand goal must bend the arm, not carry the whole body away
+		c.Goal(new PositionGoal(c.Mi("PelvisPt"), V3.Zero, 0.25, true, true, false) { Soft = true });
 		switch (spec.Activity)
 		{
 		case FigureActivity.Stand: Stand(c); break;
@@ -224,7 +226,7 @@ internal static partial class ActivitySolver
 		c.P.ClampToLimits(c.R);
 		Pose seed = c.P.Clone();
 		IkResult r = IkSolver.Solve(c.R, c.P, c.Goals, new List<int>(c.Free), c.RootFree, 150, 0.02, 5e-5, 70.0, c.PelvisDev);
-		for (int again = 0; again < 3 && Worst(c) > 0.0012; again++)
+		for (int again = 0; again < 2 && Worst(c) > 0.0012; again++)
 		{
 			IkSolver.Solve(c.R, c.P, c.Goals, new List<int>(c.Free), c.RootFree, 150, 0.01, 5e-5, 70.0, c.PelvisDev);
 		}
@@ -384,9 +386,9 @@ internal static partial class ActivitySolver
 	{
 		PlantFeet(c);
 		double osc = Math.Sin(c.Ph * 2 * Math.PI);
-		c.Side(0, "Shoulder", 12, 100 + 6 * c.I * osc, 10);
-		c.Side(0, "Elbow", 78 + 20 * c.I * osc, 0, 45 + 22 * c.I * osc);
-		c.Side(0, "Wrist", 0, 10 * c.I * osc, 0);
+		c.Side(0, "Shoulder", 12, 95 + 8 * c.I * osc, 80);
+		c.Side(0, "Elbow", 105 + 6 * c.I * osc, 0, 10 * c.I * osc);
+		c.Side(0, "Wrist", 0, 14 * c.I * osc, 0);
 		c.Side(1, "Shoulder", 5, 8, 0);
 		c.Set("Head", 0, 6, -6 * osc);
 		c.Res.Curl[0] = 0.05;

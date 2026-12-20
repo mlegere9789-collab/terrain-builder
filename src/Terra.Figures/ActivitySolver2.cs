@@ -120,7 +120,7 @@ internal static partial class ActivitySolver
 		}
 		else
 		{
-			ankle = new V3(Keys(p, 0.5, 0.075 * H, 0.75, 0.04 * H, 1.0, 0.02 * H), Keys(p, 0.5, 0.03 * H, 0.75, 0.46 * H, 1.0, 0.60 * H), Keys(p, 0.5, ankleZ + 0.05 * H, 0.75, ankleZ + 0.28 * H, 1.0, ankleZ + 0.40 * H));
+			ankle = new V3(Keys(p, 0.5, 0.075 * H, 0.75, 0.04 * H, 1.0, 0.02 * H), Keys(p, 0.5, 0.03 * H, 0.75, 0.44 * H, 1.0, 0.54 * H), Keys(p, 0.5, ankleZ + 0.05 * H, 0.75, ankleZ + 0.26 * H, 1.0, ankleZ + 0.32 * H));
 		}
 		if (p < 0.08)
 		{
@@ -331,7 +331,7 @@ internal static partial class ActivitySolver
 		double seatH = c.D.KneeZ * 0.97;
 		double thigh = c.D.Thigh;
 		double hx = bench ? 0.55 * sc : 0.20 * sc;
-		double hy = bench ? 0.18 * sc : 0.20 * sc;
+		double hy = bench ? Math.Max(0.18 * sc, 0.12 * H) : Math.Max(0.20 * sc, 0.125 * H);
 		double seatY = 0.095 * H;
 		V3 seatTop = new V3(0, seatY, seatH);
 		// start the solver with the pelvis at sitting height so that targets taken from the pose are the seated ones
@@ -434,8 +434,8 @@ internal static partial class ActivitySolver
 	private static void Crouch(Ctx c)
 	{
 		double H = c.H;
-		c.Foot(0, 0.105 * H, 0.0, -14, FootMode.Flat);
-		c.Foot(1, -0.105 * H, 0.0, 14, FootMode.Flat);
+		c.Foot(0, 0.105 * H, 0.0, -14, FootMode.Ball);
+		c.Foot(1, -0.105 * H, 0.0, 14, FootMode.Ball);
 		c.Goal(new PositionGoal(c.Mi("Crotch"), new V3(0, -0.10 * H, 0.105 * H), 0.2, false, true, true) { Soft = true });
 		c.FreeLegs();
 		c.Free.Add(c.J("Pelvis"));
@@ -458,7 +458,7 @@ internal static partial class ActivitySolver
 	{
 		double H = c.H;
 		c.Foot(1, -0.095 * H, 0.290 * H, 6, FootMode.Flat);
-		c.Goal(new PositionGoal(c.Mi("ToeTipR"), new V3(0.095 * H, -0.270 * H, 0.012 * H), 1.0));
+		c.Goal(new PositionGoal(c.Mi("ToeTipR"), new V3(0.095 * H, -0.270 * H, 0.020 * H), 1.0));
 		c.Goal(new FloorGoal(c.Mi("FootBottomR"), 0.0));
 		c.Goal(new FloorGoal(c.Mi("BallBottomR"), 0.0));
 		c.Goal(new PositionGoal(c.Mi("KneeCapR"), new V3(0.095 * H, 0.020 * H, 0.030 * H), 1.0));
@@ -479,8 +479,8 @@ internal static partial class ActivitySolver
 	{
 		double H = c.H;
 		c.Foot(0, 0.100 * H, 0.250 * H, -6, FootMode.Flat);
-		c.Foot(1, -0.100 * H, -0.040 * H, 8, FootMode.Flat);
-		c.Goal(new PositionGoal(c.Mi("Crotch"), new V3(0, -0.12 * H, 0.150 * H), 0.05, false, true, true) { Soft = true });
+		c.Foot(1, -0.100 * H, -0.040 * H, 8, FootMode.Ball);
+		c.Goal(new PositionGoal(c.Mi("Crotch"), new V3(0, -0.12 * H, 0.200 * H), 0.1, false, true, true) { Soft = true });
 		c.FreeLegs();
 		c.Free.Add(c.J("Pelvis"));
 		c.PelvisDev = 35;

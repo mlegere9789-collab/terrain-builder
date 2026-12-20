@@ -218,8 +218,8 @@ internal static class AnimalMesher
 				if (!info.Hooves)
 				{
 					Q pq = w.Rot[j3];
-					V3 pc = w.Pos[j3] + pq.Rotate(new V3(0, 0.30 * d.PawH, -0.45 * d.PawH));
-					PropMeshes.Ellipsoid(mb, (front ? "PawFront" : "PawHind") + x, pc, pq, rl * 1.55, rl * 2.3, d.PawH * 0.55, pattern == 1 ? coat2 : coat, 8, 5);
+					V3 pc = w.Pos[j3] + pq.Rotate(new V3(0, 0.15 * d.PawH, -0.45 * d.PawH));
+					PropMeshes.Ellipsoid(mb, (front ? "PawFront" : "PawHind") + x, pc, pq, rl * 1.55, d.PawH * 0.8, d.PawH * 0.55, pattern == 1 ? coat2 : coat, 8, 5);
 				}
 			}
 		}
@@ -245,7 +245,7 @@ internal static class AnimalMesher
 			V3 rear = w.Pos[Body] + w.Rot[Body].Rotate(new V3(0, -0.24 * L, 0));
 			V3[] pts = { rear, w.Pos[Body], w.Pos[Ch], w.Pos[N1] };
 			Q[] rots = { w.Rot[Body], w.Rot[Body], Bis(Body, Ch), w.Rot[Ch] };
-			Profile prof = new Profile(0.0, wd * 0.45, dp * 0.55, 0.30, wd * 0.95, dp * 0.95, 0.62, wd * 1.0, dp * 1.0, 1.0, wd * 0.55, dp * 0.6);
+			Profile prof = new Profile(0.0, wd * 0.35, dp * 0.43, 0.30, wd * 0.74, dp * 0.74, 0.62, wd * 0.78, dp * 0.78, 1.0, wd * 0.43, dp * 0.47);
 			List<Ring> rings = Sweeper.Rings(pts, rots, prof, sp, null, AxesXZ, out double[] so, out int[] zo);
 			rings = Sweeper.RoundEnds(rings, (pts[1] - pts[0]).Normalized(), (pts[3] - pts[2]).Normalized(), 0.05 * L, 0.0, 3, out V3? a0, out V3? a1);
 			bool belly = info.CoatPattern == 3;
