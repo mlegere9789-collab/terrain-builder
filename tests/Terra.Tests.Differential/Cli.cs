@@ -111,7 +111,7 @@ public static class Cli
                 var ta = Normalize((pdf ? InflatePdf(ba) : Encoding.Latin1.GetString(ba)).Replace(a, "<DIR>").Replace(work ?? a, "<DIR>"));
                 var tb = Normalize((pdf ? InflatePdf(bb) : Encoding.Latin1.GetString(bb)).Replace(b, "<DIR>").Replace(work ?? b, "<DIR>"));
                 if (ta == tb) { info?.Add($"~ {f} (identical after normalising dates/timings)"); continue; }
-                diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(ta, tb), FirstDiff(ta, tb), ta + tb));
+                diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(ta, tb), FirstDiff(ta, tb), FirstDiff(ta, tb) + f));
             }
             else diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(Convert.ToHexString(SHA256.HashData(ba)), Convert.ToHexString(SHA256.HashData(bb))), $"binary, {ba.Length} vs {bb.Length} bytes", f));
         }

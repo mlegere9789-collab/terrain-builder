@@ -54,7 +54,7 @@ public class E2E
     public void OriginalAndRebuiltCliAgree(string name)
     {
         var sc = AllDefs.First(s => s.Name == name);
-        var root = Path.Combine(Path.GetTempPath(), "terra-e2e", name + "-" + Environment.ProcessId);
+        var root = Path.Combine(Path.GetTempPath(), "terra-e2e", name);
         if (Directory.Exists(root)) Directory.Delete(root, true);
         var runs = new Dictionary<string, CliRun>();
         var jobs = new Dictionary<string, string>();
@@ -70,7 +70,7 @@ public class E2E
             Directory.Move(dir, Path.Combine(root, side));
         }
         var problems = new List<Prob>();
-        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, a + b));
+        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, item + detail));
         if (jobs["orig"] != jobs["new"]) P("job JSON", jobs["orig"], jobs["new"]);
         if (runs["orig"].Exit != runs["new"].Exit) P("exit code", runs["orig"].Exit.ToString(), runs["new"].Exit.ToString(), $"{runs["orig"].Exit} vs {runs["new"].Exit}");
         var so = Cli.Normalize(runs["orig"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>")); var sn = Cli.Normalize(runs["new"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>"));
