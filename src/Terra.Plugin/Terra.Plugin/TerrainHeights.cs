@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Rhino;
 using Rhino.Commands;
 using Rhino.Input;
 using Rhino.Input.Custom;
+using Rhino.UI;
 using Terra.Core;
 
 namespace Terra.Plugin;
@@ -30,7 +32,8 @@ public sealed class TerrainHeights : TerraCommand
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainHeights.1"));
 		string[] array = Compat.EnumGetNames<HeightMode>();
-		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), CmdOpt.List((IEnumerable<string>)array), (int)job.Height.Mode);
+		System.Collections.Generic.List<LocalizeStringPair> modeList = array.Select(n => OptionPair.Of(n, ChoiceLabels.Text("Height.Mode", n))).ToList();
+		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), modeList, (int)job.Height.Mode);
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"), CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		((GetBaseClass)val).AcceptNothing(true);
 		while (true)
@@ -60,7 +63,7 @@ public sealed class TerrainHeights : TerraCommand
 				job.Height.Mode = (HeightMode)((GetBaseClass)val).Option().CurrentListOptionIndex;
 			}
 			((GetBaseClass)val).ClearCommandOptions();
-			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), CmdOpt.List((IEnumerable<string>)array), (int)job.Height.Mode);
+			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), modeList, (int)job.Height.Mode);
 			num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"), CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		}
 		TerraPlugin.Instance.SaveDefaults(job);

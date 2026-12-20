@@ -144,38 +144,31 @@ public static class Manual
 		return text.Replace("{{count.settings}}", SettingsCatalog.All.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Replace("{{count.style}}", SettingsCatalog.ForSection(ModelSection.Style).Count().ToString(System.Globalization.CultureInfo.InvariantCulture));
 	}
 
+	/// <summary>The libraries of the product that embed a chapter of the manual (Terra.&lt;Module&gt;.Manual.en.md and .fr.md): a test keeps this list equal to the projects that do.</summary>
+	private static readonly string[] ChapterLibraries = new[] { "Terra.Figures", "Terra.Intent", "Terra.Render" };
+
+	/// <summary>The library that states the network, which the manual quotes.</summary>
+	private const string NetworkLibrary = "Terra.Env";
+
 	/// <summary>
-	/// Every Terra.* library of the product that can be found: those next to Terra.Core.dll (the plug-in or tool folder), those already loaded, and those the
-	/// entry program references (they are inside the one file of a single-file program, where no folder holds them and Assembly.Location is empty). In
-	/// file-name order, each once.
+	/// The libraries of the product that the manual needs, each once, in name order: the ones already loaded, and the ones that carry chapters or the network statement, loaded BY NAME
+	/// (Assembly.Load of the name of a library of the product, from the folder the program itself loads from). No file is loaded by its path: a stray file dropped into the plug-in folder is never
+	/// opened by the manual, and App Control sees only the loads of the libraries the product ships. In a single-file program the libraries are inside the one file and the entry program's references are used.
 	/// </summary>
 	public static IReadOnlyList<Assembly> ShippedTerraAssemblies()
 	{
 		Dictionary<string, Assembly> found = new Dictionary<string, Assembly>(StringComparer.Ordinal);
 		try
 		{
-			string dir = AppContext.BaseDirectory;
-			// Assembly.Location is empty inside a single-file program: handled below (AppContext.BaseDirectory, the loaded and the referenced assemblies)
-#pragma warning disable IL3000
-			string here = typeof(Manual).Assembly.Location;
-#pragma warning restore IL3000
-			if (!string.IsNullOrEmpty(here))
+			foreach (string name in ChapterLibraries.Concat(new[] { NetworkLibrary }))
 			{
-				dir = Path.GetDirectoryName(here);
-			}
-			if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir))
-			{
-				foreach (string file in Directory.GetFiles(dir, "Terra.*.dll").OrderBy((string f) => f, StringComparer.Ordinal))
+				Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, name, StringComparison.Ordinal));
+				try
 				{
-					string name = Path.GetFileNameWithoutExtension(file);
-					Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, name, StringComparison.Ordinal));
-					try
-					{
-						found[name] = loaded ?? Assembly.LoadFrom(file);
-					}
-					catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is FileLoadException)
-					{
-					}
+					found[name] = loaded ?? Assembly.Load(new AssemblyName(name));
+				}
+				catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is FileLoadException)
+				{
 				}
 			}
 			foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())

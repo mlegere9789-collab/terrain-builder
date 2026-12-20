@@ -57,6 +57,12 @@ public static class ChoiceLabels
 			["Brep"] = "output.brep",
 			["Both"] = "output.both"
 		},
+		["Height.Mode"] = new Dictionary<string, string>
+		{
+			["Ign69AsSupplied"] = "h.asis",
+			["EllipsoidalToIgn69"] = "h.ell2ign",
+			["Ign69ToEllipsoidal"] = "h.ign2ell"
+		},
 		["Audit.WarnPolicy"] = new Dictionary<string, string>
 		{
 			["Acknowledge"] = "warn.ack",

@@ -24,6 +24,17 @@ public static class SolidIndependent
 
 	public sealed record Comparison(SolidMeasures? Independent, SolidMeasures Mesh, double VolumeRel, double AreaRel, double CentroidDifference, bool Ok, double VolumeTol = 1E-09, double AreaTol = 1E-09)
 	{
+		/// <summary>The line of <see cref="Describe"/> in French, with the French number format and the French names of the methods and rules.</summary>
+		public string DescribeFrench()
+		{
+			if (Independent == null)
+			{
+				return "mesures indépendantes sans objet (aucune face tournée vers le haut)";
+			}
+			CultureInfo fr = Terra.Core.FrFormat.Culture;
+			return Terra.Core.FrFormat.Invariant($"aire de la surface du maillage {Mesh.Area.ToString("R", fr)} contre indépendante {Independent.Area.ToString("R", fr)} (relative {AreaRel:E2}) ; centre de volume du maillage ({Mesh.Cx:F6} ; {Mesh.Cy:F6} ; {Mesh.Cz:F6}) contre indépendant ({Independent.Cx:F6} ; {Independent.Cy:F6} ; {Independent.Cz:F6}) (écart max {CentroidDifference:E2}) ; méthode : {SolidTextFr.Method(Independent.Method)}{((Independent.Rules.Length > 0) ? (" ; " + SolidTextFr.Rules(Independent.Rules)) : "")}");
+		}
+
 		public string Describe(string inv = "R")
 		{
 			if (Independent == null)

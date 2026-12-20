@@ -131,6 +131,12 @@ public static class Messages
 		return new Msg("E120", Severity.Block, "Mosaic tiles overlap with different values or no overlap rule was chosen.", ev, "Choose an overlap rule.");
 	}
 
+	/// <summary>The evidence of E130 for a job that has no area (in the language of the run).</summary>
+	public static string NoAreaEvidence => Bi.T("no area of interest in the job", "aucune zone d'intérêt dans le job");
+
+	/// <summary>The evidence of E101 for a job whose sources hold no elevation grid (nothing to estimate or measure; a point cloud is measured by the build itself).</summary>
+	public static string NoGridEvidence => Bi.T("no elevation grid among the sources (a point cloud is measured by the build itself)", "aucune grille d'altitude parmi les sources (un nuage de points est mesuré par la construction elle-même)");
+
 	public static Msg E130(string ev)
 	{
 		return new Msg("E130", Severity.Block, "The requested area is empty or outside the data.", ev, "Choose an area that intersects the tiles.");

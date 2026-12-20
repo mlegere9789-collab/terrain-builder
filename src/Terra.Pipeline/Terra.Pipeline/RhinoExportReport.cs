@@ -24,7 +24,9 @@ public static class RhinoExportReport
 	{
 		JobSource jobSource = job.Sources.FirstOrDefault();
 		string horizontal = ((jobSource != null) ? jobSource.Crs : "");
-		string vertical = ((job.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? "EPSG:5720" : ((jobSource != null) ? jobSource.Vertical : ""));
+		// IGN69 only with the grid that comes with Terra; with a grid file the person gave, the height system the source states
+		bool ownGrid = job.Height.Grid.Length > 0 && File.Exists(job.Height.Grid);
+		string vertical = ((job.Height.Mode == HeightMode.Ign69ToEllipsoidal && !ownGrid) ? "EPSG:5720" : ((jobSource != null) ? jobSource.Vertical : ""));
 		return new DatumContext(horizontal, vertical, job.Height.Mode, job.Height.Offset);
 	}
 
@@ -41,6 +43,7 @@ public static class RhinoExportReport
 	public static string ProvenanceJson(Job job, ModelTransform transform, IReadOnlyList<RhinoExportPart> parts, string format, string exporter, bool reverified, string verdict, string detail, DatumContext? datum = null)
 	{
 		DatumContext datumContext = datum ?? DatumOf(job, transform);
+		Dictionary<string, string> portable = ProvenancePaths.MapFor(job, null);
 		bool reimport_passed = verdict.StartsWith("PASS", StringComparison.Ordinal) || !reverified;
 		return JsonSerializer.Serialize(new
 		{
@@ -63,7 +66,7 @@ public static class RhinoExportReport
 			}).ToList(),
 			sources = job.Sources.Select((JobSource s) => new
 			{
-				path = s.Path,
+				path = ProvenancePaths.Of(s.Path, portable),
 				sha256 = s.Sha256
 			}).ToList(),
 			georeferencing = new
@@ -75,7 +78,7 @@ public static class RhinoExportReport
 				datum_notes_en = DatumNotes.Text("en", datumContext),
 				datum_notes_fr = DatumNotes.Text("fr", datumContext)
 			},
-			job = JsonDocument.Parse(job.ToJson()).RootElement
+			job = ProvenancePaths.PortableJob(job, portable)
 		}, new JsonSerializerOptions
 		{
 			WriteIndented = true,

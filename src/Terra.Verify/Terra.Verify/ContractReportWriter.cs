@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Text.Json;
 using Terra.Core;
 using Terra.Surface;
@@ -113,9 +114,51 @@ public static class ContractReportWriter
 	};
 
 	/// <summary>A fixed text of the report in the language of the run.</summary>
+	/// <summary>A value of the report as shown: in French each number written the invariant way ("2,025", "0.001") is written the French way ("2 025", "0,001"), alone or in a list "a / b / c". The JSON keeps the invariant text.</summary>
+	private static string V(string value)
+	{
+		if (!Localization.French || string.IsNullOrEmpty(value))
+		{
+			return value;
+		}
+		string[] parts = value.Split(new[] { " / " }, System.StringSplitOptions.None);
+		for (int i = 0; i < parts.Length; i++)
+		{
+			string p = parts[i];
+			int e = p.IndexOf('E');
+			string head = e > 0 ? p.Substring(0, e) : p;
+			string tail = e > 0 ? p.Substring(e) : "";
+			parts[i] = FrFormat.FromInvariantNumber(head) + tail;
+		}
+		return string.Join(" / ", parts);
+	}
+
 	private static string L(string english)
 	{
-		return Localization.French && French.TryGetValue(english, out string fr) ? fr : english;
+		if (!Localization.French)
+		{
+			return english;
+		}
+		if (French.TryGetValue(english, out string fr))
+		{
+			return fr;
+		}
+		if (english == "nodes with dz = 0")
+		{
+			return "nœuds avec dz = 0";
+		}
+		// the labels of the dz histogram carry their limits ("nodes with dz in (1E-09, 1E-06]"): the words in French, the limits with the French decimal comma
+		Match range = Regex.Match(english, "^nodes with dz in \\((.+), (.+)\\]$", RegexOptions.CultureInvariant);
+		if (range.Success)
+		{
+			return "nœuds avec dz dans (" + V(range.Groups[1].Value) + " ; " + V(range.Groups[2].Value) + "]";
+		}
+		Match over = Regex.Match(english, "^nodes with dz > (.+)$", RegexOptions.CultureInvariant);
+		if (over.Success)
+		{
+			return "nœuds avec dz > " + V(over.Groups[1].Value);
+		}
+		return english;
 	}
 
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -318,7 +361,7 @@ public static class ContractReportWriter
 				.Append("</td><td>");
 			foreach (Metric number in item.Numbers)
 			{
-				sb.Append(E(L(number.Label))).Append(": <b>").Append(E(number.Value))
+				sb.Append(E(L(number.Label))).Append(": <b>").Append(E(V(number.Value)))
 					.Append("</b> ")
 					.Append(E(number.Unit))
 					.Append("<br>");
@@ -505,8 +548,8 @@ public static class ContractReportWriter
 		foreach (ContractRow item in readOnlyList)
 		{
 			pdfDocument.AddHeading(item.Id + "  " + item.Status, 2);
-			pdfDocument.AddParagraph(Bi.T($"Tolerance: {item.Tolerance}. Measured by: {item.MeasuredBy}.", $"Tolérance : {L(item.Tolerance)}. Mesuré par : {L(item.MeasuredBy)}."));
-			pdfDocument.AddTable(new string[3] { L("Quantity"), L("Value"), L("Unit") }, item.Numbers.Select((Metric n) => new string[3] { L(n.Label), n.Value, n.Unit }), new double[3] { 4.0, 3.5, 0.8 });
+			pdfDocument.AddParagraph(Bi.T($"Tolerance: {item.Tolerance}. Measured by: {item.MeasuredBy}.", Terra.Core.FrFormat.Invariant($"Tolérance : {L(item.Tolerance)}. Mesuré par : {L(item.MeasuredBy)}.")));
+			pdfDocument.AddTable(new string[3] { L("Quantity"), L("Value"), L("Unit") }, item.Numbers.Select((Metric n) => new string[3] { L(n.Label), V(n.Value), n.Unit }), new double[3] { 4.0, 3.5, 0.8 });
 		}
 		pdfDocument.AddHeading(L("Versions and hashes"));
 		pdfDocument.AddTable(new string[2] { L("Item"), L("Value") }, new string[7][]
@@ -549,7 +592,7 @@ public static class ContractReportWriter
 		if ((object)capture != null)
 		{
 			pdfDocument.AddHeading(L("Data capture"));
-			pdfDocument.AddParagraph(capture.Describe() + Bi.T($" ({capture.Tiles} tile(s)).", $" ({capture.Tiles} dalle(s))."));
+			pdfDocument.AddParagraph(capture.Describe() + Bi.T($" ({capture.Tiles} tile(s)).", Terra.Core.FrFormat.Invariant($" ({capture.Tiles} dalle(s)).")));
 			pdfDocument.AddParagraph(Messages.W307(capture.AcquisitionFrom, capture.AcquisitionTo).Text);
 		}
 		pdfDocument.AddHeading(L("Attribution"));

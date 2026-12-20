@@ -17,6 +17,7 @@ public static class ContractReports
 	public static ContractMeta Meta(PipelineResult res, ModelPart part, string? rhinoVersion = null)
 	{
 		Job job = res.Job;
+		Dictionary<string, string> portableSources = ProvenancePaths.MapFor(job, res.Source.Provenance.Paths);
 		AuditReport audit = res.Audit;
 		IReadOnlyList<TileInfo> tiles = audit.Tiles;
 		Dictionary<string, IReadOnlyList<Metric>> dictionary = new Dictionary<string, IReadOnlyList<Metric>>();
@@ -24,11 +25,15 @@ public static class ContractReports
 		int num2 = tiles.Count((TileInfo t) => t.Sidecar != null);
 		List<Metric> obj = new List<Metric>
 		{
-			new Metric("source files (tiles)", tiles.Count.ToString(Inv)),
-			new Metric("tiles with a parsed IGN file name", num.ToString(Inv)),
-			new Metric("tiles with a JSON sidecar", num2.ToString(Inv)),
-			new Metric("placement cross-checks possible (name or sidecar present)", tiles.Count((TileInfo t) => t.NameInfo != null || t.Sidecar != null).ToString(Inv))
+			new Metric("source files (tiles)", tiles.Count.ToString(Inv))
 		};
+		// the file-name scheme of the IGN is named only when tiles actually carry such a name (the data are IGN's); for any other data the row would say "0" about a scheme that has nothing to do with them
+		if (num > 0)
+		{
+			obj.Add(new Metric("tiles with a parsed IGN file name", num.ToString(Inv)));
+		}
+		obj.Add(new Metric("tiles with a JSON sidecar", num2.ToString(Inv)));
+		obj.Add(new Metric("placement cross-checks possible (name or sidecar present)", tiles.Count((TileInfo t) => t.NameInfo != null || t.Sidecar != null).ToString(Inv)));
 		double? placementDeviation = audit.PlacementDeviation;
 		obj.Add(new Metric("largest disagreement between embedded tags, name and sidecar", (!placementDeviation.HasValue) ? "no disagreement measurable (0 tiles with both name and sidecar)" : placementDeviation.GetValueOrDefault().ToString("R", Inv), (!audit.PlacementDeviation.HasValue) ? "" : "m"));
 		obj.Add(new Metric("limit", "0.001", "m"));
@@ -106,7 +111,7 @@ public static class ContractReports
 			Attribution = job.Verify.EffectiveAttribution(),
 			CanonicalHash = Reproducibility.CanonicalHash(part),
 			StoredHash = text,
-			Sources = res.Source.Provenance.Paths.Zip(res.Source.Provenance.Sha256, (string p, string h) => (p: p, h: h)).ToList(),
+			Sources = res.Source.Provenance.Paths.Zip(res.Source.Provenance.Sha256, (string p, string h) => (p: ProvenancePaths.Of(p, portableSources), h: h)).ToList(),
 			BuildLog = res.Log.Lines.ToList(),
 			Facts = dictionary,
 			Acknowledged = AcknowledgedList(res),

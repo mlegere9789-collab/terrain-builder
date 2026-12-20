@@ -52,6 +52,11 @@ public static class AoiGeometry
 	/// <summary>Throws E1155 when the outline of a polygon area meets itself.</summary>
 	public static void Require(Aoi aoi)
 	{
+		if (aoi == null)
+		{
+			// a job with no area: the same E130 as the build says, never a NullReferenceException (QC-6 m-1)
+			throw new TerraException(Messages.E130(Messages.NoAreaEvidence));
+		}
 		(double X, double Y)? hit = SelfIntersection(aoi);
 		if (hit.HasValue)
 		{

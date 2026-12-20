@@ -162,7 +162,7 @@ public static class DiagonalRuleTable
 
 	private static string F(double v, string f)
 	{
-		return v.ToString(f, CultureInfo.InvariantCulture);
+		return v.ToString(f, Terra.Core.FrFormat.RunCulture);
 	}
 
 	public static ReportTable ToReportTable(IReadOnlyList<DiagonalRuleRow> rows, DiagonalRule reference = DiagonalRule.BestFit)

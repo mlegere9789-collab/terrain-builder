@@ -52,18 +52,18 @@ public static class AoiImport
 		string note;
 		if (!string.IsNullOrWhiteSpace(assumeCrs))
 		{
-			aoiCrs = AoiCrsResolver.FromName(assumeCrs, modelCrs) ?? throw new TerraException(Err("E171", "The coordinate system '" + assumeCrs + "' is not supported for boundary import.", assumeCrs, "Use EPSG:2154 or a WGS 84 / RGF93 geographic system."));
+			aoiCrs = AoiCrsResolver.FromName(assumeCrs, modelCrs) ?? throw new TerraException(Err("E171", "The coordinate system '" + assumeCrs + "' is not supported for boundary import.", assumeCrs, "Use an EPSG code (for example EPSG:4326 for longitude/latitude, or the code of the coordinate system of the model)."));
 			note = "assumed " + aoiCrs.Name;
 		}
 		else if (File.Exists(path2))
 		{
 			string text = File.ReadAllText(path2);
-			aoiCrs = AoiCrsResolver.FromPrj(text, modelCrs) ?? throw new TerraException(Err("E171", "The shapefile's coordinate system is not supported for boundary import.", (text.Length > 120) ? text.Substring(0, 120) : text, "Re-project to Lambert-93 (EPSG:2154) or WGS 84, or pass the CRS explicitly."));
+			aoiCrs = AoiCrsResolver.FromPrj(text, modelCrs) ?? throw new TerraException(Err("E171", "The shapefile's coordinate system is not supported for boundary import.", (text.Length > 120) ? text.Substring(0, 120) : text, "Re-project the boundary to the coordinate system of the model (" + modelCrs + ") or to WGS 84, or pass the CRS explicitly."));
 			note = ".prj: " + aoiCrs.Name;
 		}
 		else
 		{
-			aoiCrs = AoiCrsResolver.Guess(list.SelectMany((AoiShape2 s) => s.Rings.SelectMany((AoiRing r) => Pairs(r.XY))), modelCrs) ?? throw new TerraException(Err("E171", "No .prj file and the coordinates fit neither Lambert-93 nor longitude/latitude.", path, "Provide a .prj file or pass the CRS explicitly."));
+			aoiCrs = AoiCrsResolver.Guess(list.SelectMany((AoiShape2 s) => s.Rings.SelectMany((AoiRing r) => Pairs(r.XY))), modelCrs) ?? throw new TerraException(Err("E171", "No .prj file and the coordinates fit neither the coordinate system of the model nor longitude/latitude.", path, "Provide a .prj file or pass the CRS explicitly."));
 			note = "no .prj: " + aoiCrs.Name;
 			msgs.Add(new Msg("W360", Severity.Warn, "The shapefile has no .prj file; the coordinate system was guessed from the numbers.", aoiCrs.Name, "Add the .prj file or pass the CRS explicitly."));
 		}
@@ -339,7 +339,7 @@ public static class AoiImport
 				JsonElement value2;
 				JsonElement value3;
 				string text = ((value.TryGetProperty("properties", out value2) && value2.TryGetProperty("name", out value3)) ? (value3.GetString() ?? "") : "");
-				aoiCrs = AoiCrsResolver.FromName(text, modelCrs) ?? throw new TerraException(Err("E171", "The GeoJSON coordinate system is not supported for boundary import.", text, "Use EPSG:2154 or WGS 84 (EPSG:4326)."));
+				aoiCrs = AoiCrsResolver.FromName(text, modelCrs) ?? throw new TerraException(Err("E171", "The GeoJSON coordinate system is not supported for boundary import.", text, "Use an EPSG code, or WGS 84 (EPSG:4326)."));
 				note = "crs member: " + aoiCrs.Name;
 			}
 			int counter = 0;
@@ -383,7 +383,7 @@ public static class AoiImport
 				}
 				else
 				{
-					aoiCrs = AoiCrsResolver.Guess(list, modelCrs) ?? throw new TerraException(Err("E171", "The coordinates are neither longitude/latitude nor Lambert-93.", baseName, "Add a crs member or pass the CRS explicitly."));
+					aoiCrs = AoiCrsResolver.Guess(list, modelCrs) ?? throw new TerraException(Err("E171", "The coordinates are neither longitude/latitude nor in the coordinate system of the model.", baseName, "Add a crs member or pass the CRS explicitly."));
 					note = "no crs member, coordinates too large for longitude/latitude: " + aoiCrs.Name;
 					msgs.Add(new Msg("W361", Severity.Warn, "The GeoJSON file has no crs member and its coordinates are not degrees; they were taken as the coordinate system of the model.", aoiCrs.Name, "Add a crs member or pass the CRS explicitly."));
 				}
@@ -560,7 +560,7 @@ public static class AoiImport
 		{
 			if (!crs.TryToLambert93(xy[2 * i], xy[2 * i + 1], out var x, out var y))
 			{
-				throw new TerraException(Err("E171", "A coordinate cannot be converted to Lambert-93.", $"{label}: {xy[2 * i]}, {xy[2 * i + 1]}", "Check the coordinate system."));
+				throw new TerraException(Err("E171", "A coordinate cannot be converted to the coordinate system of the model.", $"{label}: {xy[2 * i]}, {xy[2 * i + 1]}", "Check the coordinate system."));
 			}
 			array[2 * i] = x;
 			array[2 * i + 1] = y;

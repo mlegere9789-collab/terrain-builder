@@ -13,6 +13,12 @@
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <!-- nothing of git reaches the bytes (QC-6 m-5): in a git working tree the .NET 8 SDK would otherwise embed the untracked generated sources and a source-link record (with the commit) in the .pdb, and the PDB id, the
+         PE time stamp and the MVID follow from that. The package is built in a git clone; a person who unpacks a source archive builds in a directory without .git; both give the same bytes (scripts/repro-check.sh proves it). -->
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
     <!-- THE one place of the product version: <Version>. The informational and file versions of every assembly, the version the plug-in prints and stamps, the package version and the file names
          all come from here (Terra.Core.ProductVersion reads it back from the assembly; scripts/package.sh reads this file). The assembly version stays 1.0.0.0 on purpose: it is part of the type
          names the differential suite compares against the 1.0.0 binaries, and Rhino does not bind plug-ins by assembly version. -->

@@ -68,7 +68,7 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-3. Install from the .rhi file
 
-**Do and expect:** With Rhino 8 closed, double-click `terrain-builder-<version>.rhi`. Rhino's installer asks to install the plug-in; restart Rhino; `TerrainAbout` works. If double-clicking does nothing, say so: this is the one file layout in the package that could not be tried without Rhino, and the `.yak` (CO-2) or `terra package install` (CO-4) do the same job.
+**Do and expect:** With Rhino 8 closed, double-click `terrain-builder-<version>.rhi`. Rhino's installer asks to install the plug-in; restart Rhino; `TerrainAbout` works. The `.rhi` has the same layout and the same files as the `.yak` (the same bytes under two names, by design: the builders know no other layout that Rhino's `.rhi` installer requires). If double-clicking does nothing, say so: this is the one file layout in the package that could not be tried without Rhino, and the `.yak` (CO-2) or `terra package install` (CO-4) do the same job.
 
 **Send back:** yes/no, and what appeared.
 
@@ -411,6 +411,18 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 **Do and expect:** (a) Run `TerrainSun` and apply a date and time: the sun moves and the document's skylight is on (in the Sun and Skylight settings of Rhino the skylight box is ticked); run it again for another moment: nothing complains. (b) Place a person or a tree with `TerrainFigure` or `TerrainTree` twice in the same file: open Rhino's Block Manager (`_BlockManager`): each block name appears once and the second placement uses the same block, with no message about a block that already exists. (c) Draw a closed surface (a box or a polysurface) as ground, run `TerrainTree` or `TerrainLawn` on it: the trees or the lawn appear on it (the plug-in turns the surface into a mesh to find the ground height). (d) Build a terrain with the surface mode *NURBS patches* (Surface page, or `Surface.Mode=NurbsPatches`): a NURBS surface appears in the document and `TerrainVerify` says VERIFIED.
 
 **Send back:** for each of (a) to (d), yes/no and the text of any message; for (b) a screenshot of the Block Manager.
+
+### CO-60. `terra.exe` on a computer that enforces App Control (Windows only)
+
+**Do and expect:** On a Windows computer that enforces App Control for Business (on any other computer write SKIP), unzip the offline folder, open a terminal in it and run `terra.exe --version`, then `terra.exe audit tutorial\Synthetic_UTM35S_metres.tif`. Expected, if the package is signed and the policy trusts the signature: `terra 1.0.1` and the audit lines. If the package is unsigned: Windows refuses `terra.exe` (that is the policy working, say so). Then, whether it started or not, look in `%TEMP%\.net` and in the folder named by the environment variable `DOTNET_BUNDLE_EXTRACT_BASE_DIR` if you have set one. `docs/APP_CONTROL.md` (section 6) says `terra.exe` extracts nothing to disk, so no folder `terra` should appear there; `terra package check-folder` has read that from the file, this step is the only run.
+
+**Send back:** the text printed, whether Windows refused the program (the exact message), and whether a folder named `terra` appears under `%TEMP%\.net`.
+
+### CO-61. The manual keeps the chapters of the other libraries; the height choices read honestly
+
+**Do and expect:** (a) In Rhino 8 run `TerrainHelp` (or `TerrainManual`) and open the manual page: besides the main chapters it has the chapters of the natural-language commands (`TerrainDo`), of the people, animals and crowds, and of rendering. The manual now looks for those libraries by their names instead of opening every `Terra.*.dll` of the plug-in folder, so a chapter missing here is the result to send back. (b) In `TerrainSettings` search *heights*: *What the source heights mean* offers *Heights as supplied (no conversion)* and two conversions whose labels say that the grid that comes with Terra covers France only and that you give your own grid elsewhere; the tip says the same and *Height conversion grid* names the file of your own grid. (c) Run `TerrainHeights`: the *Mode* list shows the same three labels (not words such as Ign69AsSupplied) in English and in French.
+
+**Send back:** yes/no for the three chapters in (a), a screenshot of (b), the command-line text of (c).
 
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 

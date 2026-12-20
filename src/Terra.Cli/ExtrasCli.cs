@@ -112,8 +112,8 @@ internal static class ExtrasCli
 		}
 		if (cutFill.Design == CutFillDesign.None)
 		{
-			Console.Error.WriteLine("give --plane Z, --tilt A,B,C,X0,Y0 or --design FILE");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + Localization.T("cli.err.cutfill"));
+			return 2;
 		}
 		job.Verify.AfterBuild = false;
 		job.Solid.Enabled = false;

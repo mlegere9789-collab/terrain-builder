@@ -180,6 +180,11 @@ public static class PackageChecker
 			{
 				f.Add(new PackageFinding(true, "P10", "the manifest names the icon " + manifest.Icon + " but it is not in the package"));
 			}
+			if (!names.Contains("LICENSE"))
+			{
+				// a person who receives the .yak or the .rhi alone must find the licence text (or the statement that none is chosen) inside it (QC-6 m-2)
+				f.Add(new PackageFinding(true, "P14", "the package has no LICENSE file at its root: whoever gets this file alone has no licence text"));
+			}
 			string fileName = Path.GetFileName(path);
 			if (manifest != null && fileName.EndsWith(".yak", StringComparison.OrdinalIgnoreCase) && !fileName.StartsWith(manifest.Name + "-" + manifest.Version + "-", StringComparison.Ordinal))
 			{

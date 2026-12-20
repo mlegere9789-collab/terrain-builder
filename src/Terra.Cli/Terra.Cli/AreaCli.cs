@@ -15,7 +15,7 @@ public static class AreaCli
 	private static readonly HashSet<string> ValueOptions = new HashSet<string>
 	{
 		"--rect", "--circle", "--regular", "--saved", "--file", "--crs", "--feature", "--e", "--mode", "--diagonal",
-		"--face-budget", "--nodata"
+		"--face-budget", "--nodata", "--model-crs"
 	};
 
 	private static string Opt(string[] a, string n)
@@ -129,7 +129,7 @@ public static class AreaCli
 						e.WriteLine("give the shape of the area: --rect, --circle, --regular, --saved or --file");
 						return 1;
 					}
-					AoiImportResult aoiImportResult = AoiImport.Load(Opt(a, "--file"), (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null);
+					AoiImportResult aoiImportResult = AoiImport.Load(Opt(a, "--file"), (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null, AoiModelCrs.Of(Opt(a, "--model-crs"), job));
 					aoi = aoiImportResult.Aois[Compat.Clamp(int.Parse((Opt(a, "--feature").Length > 0) ? Opt(a, "--feature") : "0", Inv), 0, aoiImportResult.Aois.Count - 1)];
 				}
 				string text2 = Opt(a, "--mode").ToLowerInvariant();

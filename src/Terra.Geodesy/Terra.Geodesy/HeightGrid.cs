@@ -20,6 +20,12 @@ public sealed class HeightGrid : IHeightModel
 		["RAC23"] = ("fr_ign_RAC23.tif", "EPSG:5721")
 	};
 
+	/// <summary>True for the name of a grid that comes with Terra (RAF20, RAC23); any other name is a grid file the person gave.</summary>
+	public static bool IsShipped(string? name)
+	{
+		return !string.IsNullOrEmpty(name) && Embedded.ContainsKey(name);
+	}
+
 	public string Name { get; }
 
 	public string VerticalCrsId { get; }

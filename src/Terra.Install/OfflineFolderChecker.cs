@@ -163,6 +163,24 @@ public static class OfflineFolderChecker
 			{
 				f.Add(new PackageFinding(true, "F02", "terra.exe is not a Windows program (no MZ header)"));
 			}
+			else
+			{
+				// what terra.exe does at run time, read from its own bundle manifest (docs/APP_CONTROL.md, section 6): managed assemblies are read from inside the file, nothing is written to disk
+				// unless the bundle holds a native binary, which the host would extract under %TEMP%\.net\ (or DOTNET_BUNDLE_EXTRACT_BASE_DIR) at the first start
+				BundleInfo bundle = SingleFileBundle.Read(exe);
+				if (bundle == null)
+				{
+					f.Add(new PackageFinding(false, "F10", "terra.exe holds no .NET single-file bundle that this check understands: what it extracts at start-up could not be read"));
+				}
+				else if (bundle.NativeBinaries.Count > 0)
+				{
+					f.Add(new PackageFinding(true, "F11", "terra.exe would write native files to disk at its first start (" + string.Join(", ", bundle.NativeBinaries) + "): docs/APP_CONTROL.md says it extracts nothing; change one or the other"));
+				}
+				else
+				{
+					f.Add(new PackageFinding(false, "F10", "terra.exe holds " + bundle.Assemblies.ToString(System.Globalization.CultureInfo.InvariantCulture) + " managed assemblies (" + bundle.Compressed.ToString(System.Globalization.CultureInfo.InvariantCulture) + " compressed, decompressed into memory) and no native file: nothing is extracted to disk at start-up"));
+				}
+			}
 		}
 	}
 

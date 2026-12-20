@@ -579,7 +579,7 @@ internal static class Cli
 			Console.WriteLine(item.Key);
 			foreach (IngestItem item2 in item.OrderBy<IngestItem, string>((IngestItem i) => i.Path, StringComparer.Ordinal))
 			{
-				Console.WriteLine(System.FormattableString.Invariant($"   {item2.Kind,-10} {Path.GetFileName(item2.Path)}  ({(double)item2.Bytes / 1000000.0:F2} MB)  {item2.Note}"));
+				Console.WriteLine(System.FormattableString.Invariant($"   {item2.Kind,-10} {Path.GetFileName(item2.Path)}  (") + ((double)item2.Bytes / 1000000.0).ToString("F2", Terra.Core.FrFormat.RunCulture) + (Localization.French ? " Mo" : " MB") + System.FormattableString.Invariant($")  {item2.Note}"));
 			}
 		}
 		Console.WriteLine();
@@ -762,7 +762,7 @@ internal static class Cli
 			Console.Error.WriteLine();
 			foreach (ModelPart part2 in pipelineResult.Parts)
 			{
-				Console.WriteLine(Localization.French ? System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  sommets {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  |dz| max {part2.Verification?.Nodes.MaxAbs:G6} m  empreinte {part2.Verification?.GeometryHash.Substring(0, 16)}") : System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  vertices {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  max |dz| {part2.Verification?.Nodes.MaxAbs:G6} m  hash {part2.Verification?.GeometryHash.Substring(0, 16)}"));
+				Console.WriteLine(Localization.French ? Terra.Core.FrFormat.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  sommets {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  |dz| max {part2.Verification?.Nodes.MaxAbs:G6} m  empreinte {part2.Verification?.GeometryHash.Substring(0, 16)}") : System.FormattableString.Invariant($"{part2.LayerName}: {part2.Verification?.StatusBadge}  vertices {part2.Surface.VertexCount:N0}  faces {part2.Triangles.Length / 3:N0}  max |dz| {part2.Verification?.Nodes.MaxAbs:G6} m  hash {part2.Verification?.GeometryHash.Substring(0, 16)}"));
 				foreach (Guarantee guarantee in part2.Verification.Guarantees)
 				{
 					Console.WriteLine($"   {guarantee.Id} {guarantee.Status}  {guarantee.Detail}");
@@ -817,13 +817,13 @@ internal static class Cli
 						goto IL_045f;
 					}
 					ExportResult exportResult = ExportService.Export(res, part, Path.Combine(path, name + text5), text2, UnitsOpt(a));
-					Console.WriteLine(Localization.French ? System.FormattableString.Invariant($"   export {exportResult.Format} : écart max à la relecture {exportResult.ReimportMaxDiff:G6} m (tol. {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}") : System.FormattableString.Invariant($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
+					Console.WriteLine(Localization.French ? Terra.Core.FrFormat.Invariant($"   export {exportResult.Format} : écart max à la relecture {exportResult.ReimportMaxDiff:G6} m (tol. {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}") : System.FormattableString.Invariant($"   export {exportResult.Format}: re-import max diff {exportResult.ReimportMaxDiff:G6} m (tol {exportResult.Tolerance:G6}) {(exportResult.Passed ? "PASS" : "FAIL")}"));
 				}
 				BuildExtras(a, job, pipelineResult, part2, text);
 			}
 			ExtrasCli.Report(pipelineResult, text);
 			TinCli.PrintExtras(pipelineResult);
-			Console.WriteLine(System.FormattableString.Invariant($"{stopwatch.Elapsed.TotalSeconds:F1} s"));
+			Console.WriteLine(stopwatch.Elapsed.TotalSeconds.ToString("F1", Terra.Core.FrFormat.RunCulture) + " s");
 			return (!pipelineResult.Verified) ? 4 : 0;
 		}
 		finally

@@ -17,7 +17,7 @@ public static class RoundTripTable
 		{
 			if (!double.IsInfinity(v))
 			{
-				return v.ToString("G4", CultureInfo.InvariantCulture);
+				return v.ToString("G4", FrFormat.RunCulture);
 			}
 			return "INF";
 		}

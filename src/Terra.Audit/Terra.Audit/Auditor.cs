@@ -16,7 +16,7 @@ public static class Auditor
 {
 	private static string F(double v, int d = 3)
 	{
-		return v.ToString("F" + d, CultureInfo.InvariantCulture);
+		return v.ToString("F" + d, FrFormat.RunCulture);
 	}
 
 	public static AuditReport Run(IReadOnlyList<TileInfo> tiles, MosaicSource? mosaic, AuditOptions opt)
@@ -33,7 +33,7 @@ public static class Auditor
 		}
 		if (ok.Count == tiles.Count)
 		{
-			Add("A-01", "File integrity", "PASS", Bi.T($"{tiles.Count} files: headers valid, strip/tile tables inside file length, dimensions plausible", $"{tiles.Count} fichiers : en-têtes valides, tables de bandes ou de tuiles dans la longueur du fichier, dimensions plausibles"));
+			Add("A-01", "File integrity", "PASS", Bi.T($"{tiles.Count} files: headers valid, strip/tile tables inside file length, dimensions plausible", Terra.Core.FrFormat.Invariant($"{tiles.Count} fichiers : en-têtes valides, tables de bandes ou de tuiles dans la longueur du fichier, dimensions plausibles")));
 		}
 		if (ok.Count == 0)
 		{
@@ -59,7 +59,7 @@ public static class Auditor
 		}
 		if (!items.Any((AuditItem i) => i.Id == "A-02"))
 		{
-			Add("A-02", "Embedded CRS present and recognized", "PASS", Bi.T($"{ok[0].Grid.Horizontal} on all {ok.Count} tiles; basis: {string.Join(" | ", ok.Select((TileInfo t) => t.Header?.CrsBasis ?? "").Distinct())}", $"{ok[0].Grid.Horizontal} sur les {ok.Count} dalles ; base : {string.Join(" | ", ok.Select((TileInfo t) => t.Header?.CrsBasis ?? "").Distinct())}"));
+			Add("A-02", "Embedded CRS present and recognized", "PASS", Bi.T($"{ok[0].Grid.Horizontal} on all {ok.Count} tiles; basis: {string.Join(" | ", ok.Select((TileInfo t) => t.Header?.CrsBasis ?? "").Distinct())}", Terra.Core.FrFormat.Invariant($"{ok[0].Grid.Horizontal} sur les {ok.Count} dalles ; base : {string.Join(" | ", ok.Select((TileInfo t) => t.Header?.CrsBasis ?? "").Distinct())}")));
 		}
 		else if (ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct().Count() > 1)
 		{
@@ -129,7 +129,7 @@ public static class Auditor
 		}
 		else
 		{
-			Add("A-05", "Placement agreement", "PASS", Bi.T($"embedded tags vs file name vs sidecar bounding box agree within {F(num, 6)} m (limit {F(opt2.PlacementTolerance, 4)} m)", $"balises intégrées, nom du fichier et emprise du fichier annexe concordent à {F(num, 6)} m près (limite {F(opt2.PlacementTolerance, 4)} m)"));
+			Add("A-05", "Placement agreement", "PASS", Bi.T($"embedded tags vs file name vs sidecar bounding box agree within {F(num, 6)} m (limit {F(opt2.PlacementTolerance, 4)} m)", Terra.Core.FrFormat.Invariant($"balises intégrées, nom du fichier et emprise du fichier annexe concordent à {F(num, 6)} m près (limite {F(opt2.PlacementTolerance, 4)} m)")));
 		}
 		foreach (TileInfo item3 in ok)
 		{
@@ -152,15 +152,15 @@ public static class Auditor
 		}
 		if (num6 > 1E-06 && opt2.AllowResampling)
 		{
-			Add("A-07", "Grid alignment", "WARN", Bi.T(System.FormattableString.Invariant($"residual {num6:E2} grid steps: off-grid tiles will be resampled by the chosen policy and reported"), System.FormattableString.Invariant($"écart résiduel {num6:E2} pas de grille : les dalles hors grille seront rééchantillonnées selon la règle choisie et signalées")), new Msg("W320", Severity.Warn, "Some tiles are off the common grid and will be resampled.", System.FormattableString.Invariant($"residual {num6:E2} steps"), "Heights at resampled nodes are interpolated, not source nodes."));
+			Add("A-07", "Grid alignment", "WARN", Bi.T(System.FormattableString.Invariant($"residual {num6:E2} grid steps: off-grid tiles will be resampled by the chosen policy and reported"), Terra.Core.FrFormat.Invariant($"écart résiduel {num6:E2} pas de grille : les dalles hors grille seront rééchantillonnées selon la règle choisie et signalées")), new Msg("W320", Severity.Warn, "Some tiles are off the common grid and will be resampled.", System.FormattableString.Invariant($"residual {num6:E2} steps"), "Heights at resampled nodes are interpolated, not source nodes."));
 		}
 		else if (num6 > 1E-06)
 		{
-			Add("A-07", "Grid alignment", "BLOCK", Bi.T(System.FormattableString.Invariant($"residual {num6:E2} grid steps"), System.FormattableString.Invariant($"écart résiduel {num6:E2} pas de grille")), Messages.E205(num6));
+			Add("A-07", "Grid alignment", "BLOCK", Bi.T(System.FormattableString.Invariant($"residual {num6:E2} grid steps"), Terra.Core.FrFormat.Invariant($"écart résiduel {num6:E2} pas de grille")), Messages.E205(num6));
 		}
 		else
 		{
-			Add("A-07", "Grid alignment", "PASS", Bi.T(System.FormattableString.Invariant($"all tiles on integer steps of one grid (max residual {num6:E1} steps)"), System.FormattableString.Invariant($"toutes les dalles sont sur des pas entiers d'une même grille (écart maximal {num6:E1} pas)")));
+			Add("A-07", "Grid alignment", "PASS", Bi.T(System.FormattableString.Invariant($"all tiles on integer steps of one grid (max residual {num6:E1} steps)"), Terra.Core.FrFormat.Invariant($"toutes les dalles sont sur des pas entiers d'une même grille (écart maximal {num6:E1} pas)")));
 		}
 		List<TileInfo> list4 = ok.Where((TileInfo t) => t.NameInfo != null).ToList();
 		object obj = opt2.AoiArea;
@@ -179,7 +179,7 @@ public static class Auditor
 			int num12 = list4.Max((TileInfo t) => t.NameInfo.YKm);
 			if (list5.Count == 0)
 			{
-				Add("A-08", "Missing tiles", "PASS", Bi.T($"{list4.Count} tiles fill the {num10 - num9 + 1} x {num12 - num11 + 1} grid", $"{list4.Count} dalles remplissent la grille de {num10 - num9 + 1} x {num12 - num11 + 1}"));
+				Add("A-08", "Missing tiles", "PASS", Bi.T($"{list4.Count} tiles fill the {num10 - num9 + 1} x {num12 - num11 + 1} grid", Terra.Core.FrFormat.Invariant($"{list4.Count} dalles remplissent la grille de {num10 - num9 + 1} x {num12 - num11 + 1}")));
 			}
 			else
 			{
@@ -196,14 +196,14 @@ public static class Auditor
 					{
 						double num13 = Math.Min(100.0, 100.0 * item5.AoiOverlapFraction);
 						long value2 = (long)(item5.AoiOverlapM2 / (step * step));
-						value = MissingTileMap.Effect(item5, aoi) + Bi.T(System.FormattableString.Invariant($"; about {value2:N0} of its nodes ({F(num13, 1)}%) will be empty"), System.FormattableString.Invariant($" ; environ {value2:N0} de ses nœuds ({F(num13, 1)} %) seront vides"));
+						value = MissingTileMap.Effect(item5, aoi) + Bi.T(System.FormattableString.Invariant($"; about {value2:N0} of its nodes ({F(num13, 1)}%) will be empty"), Terra.Core.FrFormat.Invariant($" ; environ {value2:N0} de ses nœuds ({F(num13, 1)} %) seront vides"));
 						m2 = PolicyMessages.W381(item5.Key, num13);
 					}
 					else
 					{
 						value = MissingTileMap.Effect(item5, aoi);
 					}
-					Add("A-08", "Missing tile " + item5.Key, "WARN", Bi.T($"{list4.Count} of {(num10 - num9 + 1) * (num12 - num11 + 1)} grid positions present; {value}", $"{list4.Count} positions de grille sur {(num10 - num9 + 1) * (num12 - num11 + 1)} présentes ; {value}"), m2);
+					Add("A-08", "Missing tile " + item5.Key, "WARN", Bi.T($"{list4.Count} of {(num10 - num9 + 1) * (num12 - num11 + 1)} grid positions present; {value}", Terra.Core.FrFormat.Invariant($"{list4.Count} positions de grille sur {(num10 - num9 + 1) * (num12 - num11 + 1)} présentes ; {value}")), m2);
 				}
 				HashSet<(int, int)> hashSet = list4.Select((TileInfo t) => (XKm: t.NameInfo.XKm, YKm: t.NameInfo.YKm)).ToHashSet();
 				List<string> list6 = new List<string>();
@@ -231,7 +231,7 @@ public static class Auditor
 				num15 += Overlap(ok[k].Grid, ok[l].Grid);
 			}
 		}
-		Add("A-09", "Overlap or duplicate nodes", (num15 == 0L) ? "PASS" : "WARN", (num15 == 0L) ? Bi.T("no tile shares a node position", "aucune dalle ne partage de position de nœud") : Bi.T(System.FormattableString.Invariant($"{num15:N0} nodes covered by more than one tile; choose an overlap rule"), System.FormattableString.Invariant($"{num15:N0} nœuds couverts par plus d'une dalle ; choisissez une règle de recouvrement")));
+		Add("A-09", "Overlap or duplicate nodes", (num15 == 0L) ? "PASS" : "WARN", (num15 == 0L) ? Bi.T("no tile shares a node position", "aucune dalle ne partage de position de nœud") : Bi.T(System.FormattableString.Invariant($"{num15:N0} nodes covered by more than one tile; choose an overlap rule"), Terra.Core.FrFormat.Invariant($"{num15:N0} nœuds couverts par plus d'une dalle ; choisissez une règle de recouvrement")));
 		bool? seamsExact = null;
 		bool seamRatioOk = true;
 		string text = "";
@@ -253,7 +253,7 @@ public static class Auditor
 				double num19 = (from s in readOnlyList
 					where s.Vertical && s.Pairs > 0
 					select s.InteriorMeanAbs).DefaultIfEmpty(double.NaN).Average();
-				text = Bi.T($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "few samples (ratio limits not applied); " : "")}seam spacing = grid step exactly; mean |dz| across seams vs interior: E-W {F(num16, 4)} vs {F(num17, 4)} m, N-S {F(num18, 4)} vs {F(num19, 4)} m ({readOnlyList.Count} seams)", $"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "peu d'échantillons (limites de rapport non appliquées) ; " : "")}espacement des raccords = pas de grille exactement ; |dz| moyen aux raccords et à l'intérieur : E-O {F(num16, 4)} contre {F(num17, 4)} m, N-S {F(num18, 4)} contre {F(num19, 4)} m ({readOnlyList.Count} raccords)");
+				text = Bi.T($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "few samples (ratio limits not applied); " : "")}seam spacing = grid step exactly; mean |dz| across seams vs interior: E-W {F(num16, 4)} vs {F(num17, 4)} m, N-S {F(num18, 4)} vs {F(num19, 4)} m ({readOnlyList.Count} seams)", Terra.Core.FrFormat.Invariant($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "peu d'échantillons (limites de rapport non appliquées) ; " : "")}espacement des raccords = pas de grille exactement ; |dz| moyen aux raccords et à l'intérieur : E-O {F(num16, 4)} contre {F(num17, 4)} m, N-S {F(num18, 4)} contre {F(num19, 4)} m ({readOnlyList.Count} raccords)"));
 				long num20 = readOnlyList.Where((SeamStat q) => !q.Vertical).Sum((SeamStat q) => q.Pairs);
 				long num21 = readOnlyList.Where((SeamStat q) => q.Vertical).Sum((SeamStat q) => q.Pairs);
 				if (num20 >= 2000 && !double.IsNaN(num16 / num17) && (num16 / num17 < opt2.SeamRatioLow || num16 / num17 > opt2.SeamRatioHigh))
@@ -271,7 +271,7 @@ public static class Auditor
 						double num22 = item6.SeamMeanAbs / item6.InteriorMeanAbs;
 						if (num22 < opt2.SeamRatioLow || num22 > opt2.SeamRatioHigh)
 						{
-							Add("A-10", "Seam outlier " + item6.A + "|" + item6.B, "WARN", Bi.T($"seam {F(item6.SeamMeanAbs, 4)} m vs interior {F(item6.InteriorMeanAbs, 4)} m (limit ratio {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, plug-in defined)", $"raccord {F(item6.SeamMeanAbs, 4)} m contre intérieur {F(item6.InteriorMeanAbs, 4)} m (rapport limite {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, fixé par le plug-in)"));
+							Add("A-10", "Seam outlier " + item6.A + "|" + item6.B, "WARN", Bi.T($"seam {F(item6.SeamMeanAbs, 4)} m vs interior {F(item6.InteriorMeanAbs, 4)} m (limit ratio {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, plug-in defined)", Terra.Core.FrFormat.Invariant($"raccord {F(item6.SeamMeanAbs, 4)} m contre intérieur {F(item6.InteriorMeanAbs, 4)} m (rapport limite {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, fixé par le plug-in)")));
 						}
 					}
 				}
@@ -296,7 +296,7 @@ public static class Auditor
 			num23 += stats.NodataCount;
 			double num24 = 100.0 * (double)stats.NodataCount / (double)item7.Grid.NodeCount;
 			(int, int, int, int) value3 = stats.NodataBox.Value;
-			Add("A-11", "Nodata census: " + item7.Name, "WARN", Bi.T(System.FormattableString.Invariant($"{stats.NodataCount:N0} nodes ({F(num24, 2)}%), bounding box cols {value3.Item1}-{value3.Item3}, rows {value3.Item2}-{value3.Item4}; mask image: {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png"), System.FormattableString.Invariant($"{stats.NodataCount:N0} nœuds ({F(num24, 2)} %), emprise colonnes {value3.Item1}-{value3.Item3}, lignes {value3.Item2}-{value3.Item4} ; image du masque : {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png")), Messages.W302(stats.NodataCount, num24, TileKey(item7)));
+			Add("A-11", "Nodata census: " + item7.Name, "WARN", Bi.T(System.FormattableString.Invariant($"{stats.NodataCount:N0} nodes ({F(num24, 2)}%), bounding box cols {value3.Item1}-{value3.Item3}, rows {value3.Item2}-{value3.Item4}; mask image: {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png"), Terra.Core.FrFormat.Invariant($"{stats.NodataCount:N0} nœuds ({F(num24, 2)} %), emprise colonnes {value3.Item1}-{value3.Item3}, lignes {value3.Item2}-{value3.Item4} ; image du masque : {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png")), Messages.W302(stats.NodataCount, num24, TileKey(item7)));
 		}
 		if (num23 == 0L)
 		{
@@ -307,7 +307,7 @@ public static class Auditor
 			TileStats stats2 = item8.Stats;
 			if (stats2.NanCount > 0)
 			{
-				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", Bi.T(System.FormattableString.Invariant($"{stats2.NanCount:N0} NaN or infinite values"), System.FormattableString.Invariant($"{stats2.NanCount:N0} valeurs NaN ou infinies")), new Msg("E125", Severity.Block, "The file contains NaN or infinite elevations.", item8.Name, "Repair or replace the file."));
+				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", Bi.T(System.FormattableString.Invariant($"{stats2.NanCount:N0} NaN or infinite values"), Terra.Core.FrFormat.Invariant($"{stats2.NanCount:N0} valeurs NaN ou infinies")), new Msg("E125", Severity.Block, "The file contains NaN or infinite elevations.", item8.Name, "Repair or replace the file."));
 			}
 			else if (stats2.Valid > 0 && ((double)stats2.Min < -opt2.ImpossibleZ || (double)stats2.Max > opt2.ImpossibleZ))
 			{
@@ -315,25 +315,25 @@ public static class Auditor
 			}
 			else if (stats2.Valid > 0 && ((double)stats2.Min < opt2.MinPlausibleZ || (double)stats2.Max > opt2.MaxPlausibleZ))
 			{
-				Add("A-12", "Value sanity: " + item8.Name, "WARN", Bi.T($"range {F(stats2.Min, 2)} to {F(stats2.Max, 2)} m outside {opt2.MinPlausibleZ} to {opt2.MaxPlausibleZ}", $"plage de {F(stats2.Min, 2)} à {F(stats2.Max, 2)} m hors de {opt2.MinPlausibleZ} à {opt2.MaxPlausibleZ}"));
+				Add("A-12", "Value sanity: " + item8.Name, "WARN", Bi.T($"range {F(stats2.Min, 2)} to {F(stats2.Max, 2)} m outside {opt2.MinPlausibleZ} to {opt2.MaxPlausibleZ}", Terra.Core.FrFormat.Invariant($"plage de {F(stats2.Min, 2)} à {F(stats2.Max, 2)} m hors de {opt2.MinPlausibleZ} à {opt2.MaxPlausibleZ}")));
 			}
 		}
 		if (!items.Any((AuditItem i) => i.Id == "A-12"))
 		{
-			Add("A-12", "Value sanity", "PASS", Bi.T($"min {F(ok.Min((TileInfo t) => t.Stats.Min), 2)} m, max {F(ok.Max((TileInfo t) => t.Stats.Max), 2)} m, mean {F(ok.Sum((TileInfo t) => t.Stats.Mean * (double)t.Stats.Valid) / (double)Math.Max(1L, ok.Sum((TileInfo t) => t.Stats.Valid)), 2)} m; no NaN or infinity", $"min {F(ok.Min((TileInfo t) => t.Stats.Min), 2)} m, max {F(ok.Max((TileInfo t) => t.Stats.Max), 2)} m, moyenne {F(ok.Sum((TileInfo t) => t.Stats.Mean * (double)t.Stats.Valid) / (double)Math.Max(1L, ok.Sum((TileInfo t) => t.Stats.Valid)), 2)} m ; ni NaN ni infini"));
+			Add("A-12", "Value sanity", "PASS", Bi.T($"min {F(ok.Min((TileInfo t) => t.Stats.Min), 2)} m, max {F(ok.Max((TileInfo t) => t.Stats.Max), 2)} m, mean {F(ok.Sum((TileInfo t) => t.Stats.Mean * (double)t.Stats.Valid) / (double)Math.Max(1L, ok.Sum((TileInfo t) => t.Stats.Valid)), 2)} m; no NaN or infinity", Terra.Core.FrFormat.Invariant($"min {F(ok.Min((TileInfo t) => t.Stats.Min), 2)} m, max {F(ok.Max((TileInfo t) => t.Stats.Max), 2)} m, moyenne {F(ok.Sum((TileInfo t) => t.Stats.Mean * (double)t.Stats.Valid) / (double)Math.Max(1L, ok.Sum((TileInfo t) => t.Stats.Valid)), 2)} m ; ni NaN ni infini")));
 		}
 		long num25 = ok.Sum((TileInfo t) => t.Stats.Spikes);
-		Add("A-13", "Spike and pit detection", (num25 > 0) ? "WARN" : "PASS", Bi.T(System.FormattableString.Invariant($"{num25:N0} isolated nodes differ from all 8 neighbours by more than {F(opt2.SpikeThreshold, 1)} m (reported, never removed)"), System.FormattableString.Invariant($"{num25:N0} nœuds isolés diffèrent de leurs 8 voisins de plus de {F(opt2.SpikeThreshold, 1)} m (signalés, jamais supprimés)")));
+		Add("A-13", "Spike and pit detection", (num25 > 0) ? "WARN" : "PASS", Bi.T(System.FormattableString.Invariant($"{num25:N0} isolated nodes differ from all 8 neighbours by more than {F(opt2.SpikeThreshold, 1)} m (reported, never removed)"), Terra.Core.FrFormat.Invariant($"{num25:N0} nœuds isolés diffèrent de leurs 8 voisins de plus de {F(opt2.SpikeThreshold, 1)} m (signalés, jamais supprimés)")));
 		List<FlatArea> list7 = FlatAreaLabeller.Join(ok);
 		List<FlatArea> list8 = list7.Where((FlatArea f) => f.AreaM2 >= opt2.WaterFlatArea).ToList();
 		if (list8.Count > 0)
 		{
-			Add("A-14", "Water-surface check", "INFO", Bi.T($"{list8.Count} connected flat area(s) near 0 m of at least {F(opt2.WaterFlatArea, 0)} m2: ", $"{list8.Count} zone(s) plane(s) connexe(s) près de 0 m d'au moins {F(opt2.WaterFlatArea, 0)} m2 : ") + string.Join("; ", from f in list8.Take(5)
+			Add("A-14", "Water-surface check", "INFO", Bi.T($"{list8.Count} connected flat area(s) near 0 m of at least {F(opt2.WaterFlatArea, 0)} m2: ", Terra.Core.FrFormat.Invariant($"{list8.Count} zone(s) plane(s) connexe(s) près de 0 m d'au moins {F(opt2.WaterFlatArea, 0)} m2 : ")) + string.Join("; ", from f in list8.Take(5)
 				select $"{F(f.AreaM2, 0)} m2 around {F((f.XMin + f.XMax) / 2.0, 0)}, {F((f.YMin + f.YMax) / 2.0, 0)} ({string.Join("+", f.Tiles)})") + ((list8.Count > 5) ? $"; {list8.Count - 5} more" : "") + ": probable water or sea (not changed)");
 		}
 		else
 		{
-			Add("A-14", "Water-surface check", "PASS", (list7.Count == 0) ? Bi.T("no flat ground near 0 m", "aucun terrain plat près de 0 m") : Bi.T($"no connected flat area near 0 m reaches {F(opt2.WaterFlatArea, 0)} m2 (largest {F(list7[0].AreaM2, 0)} m2)", $"aucune zone plane connexe près de 0 m n'atteint {F(opt2.WaterFlatArea, 0)} m2 (la plus grande : {F(list7[0].AreaM2, 0)} m2)"));
+			Add("A-14", "Water-surface check", "PASS", (list7.Count == 0) ? Bi.T("no flat ground near 0 m", "aucun terrain plat près de 0 m") : Bi.T($"no connected flat area near 0 m reaches {F(opt2.WaterFlatArea, 0)} m2 (largest {F(list7[0].AreaM2, 0)} m2)", Terra.Core.FrFormat.Invariant($"aucune zone plane connexe près de 0 m n'atteint {F(opt2.WaterFlatArea, 0)} m2 (la plus grande : {F(list7[0].AreaM2, 0)} m2)")));
 		}
 		List<DateTime> list9 = ok.SelectMany((TileInfo t) => t.Sidecar?.Fields.Where((KeyValuePair<string, string> f) => f.Key.Contains("acquisition", StringComparison.OrdinalIgnoreCase)).Select((KeyValuePair<string, string> f) => f.Value) ?? Enumerable.Empty<string>()).ToList().SelectMany(ExtractDates)
 			.ToList();
@@ -353,7 +353,7 @@ public static class Auditor
 				long result;
 				return (text2 == null || !long.TryParse(text2, NumberStyles.Integer, CultureInfo.InvariantCulture, out result)) ? 0 : result;
 			});
-			string ev2 = Bi.T(System.FormattableString.Invariant($"acquired {dateTime3:yyyy-MM-dd} to {dateTime2:yyyy-MM-dd}"), System.FormattableString.Invariant($"acquis du {dateTime3:yyyy-MM-dd} au {dateTime2:yyyy-MM-dd}")) + ((F2("code_mission").Length > 0) ? (Bi.T("; mission ", " ; mission ") + F2("code_mission")) : "") + ((F2("date_edition").Length > 0) ? (Bi.T("; edition ", " ; édition ") + F2("date_edition")) : "") + ((num26 > 0) ? Bi.T(System.FormattableString.Invariant($"; {num26:N0} points in the sidecars"), System.FormattableString.Invariant($" ; {num26:N0} points dans les fichiers annexes")) : "") + ((F2("capteur").Length > 0) ? (Bi.T("; sensors ", " ; capteurs ") + F2("capteur")) : "");
+			string ev2 = Bi.T(System.FormattableString.Invariant($"acquired {dateTime3:yyyy-MM-dd} to {dateTime2:yyyy-MM-dd}"), Terra.Core.FrFormat.Invariant($"acquis du {dateTime3:yyyy-MM-dd} au {dateTime2:yyyy-MM-dd}")) + ((F2("code_mission").Length > 0) ? (Bi.T("; mission ", " ; mission ") + F2("code_mission")) : "") + ((F2("date_edition").Length > 0) ? (Bi.T("; edition ", " ; édition ") + F2("date_edition")) : "") + ((num26 > 0) ? Bi.T(System.FormattableString.Invariant($"; {num26:N0} points in the sidecars"), Terra.Core.FrFormat.Invariant($" ; {num26:N0} points dans les fichiers annexes")) : "") + ((F2("capteur").Length > 0) ? (Bi.T("; sensors ", " ; capteurs ") + F2("capteur")) : "");
 			census = new CaptureCensus(dateTime3.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), dateTime2.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), F2("code_mission"), F2("date_edition"), F2("capteur"), num26, ok.Count);
 			Add("A-15", "Capture-date census", ((dateTime2 - dateTime3).TotalDays > 365.0) ? "WARN" : "INFO", ev2, Messages.W307(dateTime3.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), dateTime2.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
 		}
@@ -379,7 +379,7 @@ public static class Auditor
 			{
 				Estimate estimate = Estimator.For(valueOrDefault, opt2.Surface);
 				bool flag3 = estimate.Faces > opt2.Surface.FaceBudget;
-				Add("A-17", "Memory and face estimates", flag3 ? "WARN" : "PASS", Bi.T(System.FormattableString.Invariant($"{estimate.Nodes:N0} nodes, about {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} MB, about {estimate.Seconds:F0} s ({estimate.Basis})"), System.FormattableString.Invariant($"{estimate.Nodes:N0} nœuds, environ {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} Mo, environ {estimate.Seconds:F0} s ({estimate.Basis})")), flag3 ? Messages.W309((double)estimate.Faces / 1000000.0, (double)opt2.Surface.FaceBudget / 1000000.0) : null);
+				Add("A-17", "Memory and face estimates", flag3 ? "WARN" : "PASS", Bi.T(System.FormattableString.Invariant($"{estimate.Nodes:N0} nodes, about {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} MB, about {estimate.Seconds:F0} s ({estimate.Basis})"), Terra.Core.FrFormat.Invariant($"{estimate.Nodes:N0} nœuds, environ {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} Mo, environ {estimate.Seconds:F0} s ({estimate.Basis})")), flag3 ? Messages.W309((double)estimate.Faces / 1000000.0, (double)opt2.Surface.FaceBudget / 1000000.0) : null);
 				goto IL_2422;
 			}
 		}
@@ -389,10 +389,10 @@ public static class Auditor
 		RhinoEnv rhino = opt2.Rhino;
 		if ((object)rhino != null)
 		{
-			Add("A-18", "Rhino environment", "INFO", Bi.T($"Rhino {rhino.Version}, runtime {rhino.Runtime}, platform {rhino.Platform}, units {rhino.Units}, tolerance {rhino.AbsoluteTolerance}", $"Rhino {rhino.Version}, exécution {rhino.Runtime}, plateforme {rhino.Platform}, unités {rhino.Units}, tolérance {rhino.AbsoluteTolerance}"));
+			Add("A-18", "Rhino environment", "INFO", Bi.T($"Rhino {rhino.Version}, runtime {rhino.Runtime}, platform {rhino.Platform}, units {rhino.Units}, tolerance {rhino.AbsoluteTolerance}", Terra.Core.FrFormat.Invariant($"Rhino {rhino.Version}, exécution {rhino.Runtime}, plateforme {rhino.Platform}, unités {rhino.Units}, tolérance {rhino.AbsoluteTolerance}")));
 			double step2 = ok[0].Grid.Step;
-			Add("A-19", "Document tolerance check", (rhino.AbsoluteTolerance > step2 / 10.0) ? "WARN" : "PASS", Bi.T($"absolute tolerance {rhino.AbsoluteTolerance} {rhino.Units}; node step {F(step2)} m (advice: tolerance below one tenth of the step)", $"tolérance absolue {rhino.AbsoluteTolerance} {rhino.Units} ; pas des nœuds {F(step2)} m (conseil : tolérance inférieure au dixième du pas)"));
-			Add("A-20", "Extent versus origin", (rhino.OriginDistanceKm > opt2.FarFromOriginKm) ? "WARN" : "PASS", Bi.T($"area is {F(rhino.OriginDistanceKm, 2)} km from the Rhino origin (limit {opt2.FarFromOriginKm} km)", $"la zone est à {F(rhino.OriginDistanceKm, 2)} km de l'origine de Rhino (limite {opt2.FarFromOriginKm} km)"), (rhino.OriginDistanceKm > opt2.FarFromOriginKm) ? Messages.W305(rhino.OriginDistanceKm) : null);
+			Add("A-19", "Document tolerance check", (rhino.AbsoluteTolerance > step2 / 10.0) ? "WARN" : "PASS", Bi.T($"absolute tolerance {rhino.AbsoluteTolerance} {rhino.Units}; node step {F(step2)} m (advice: tolerance below one tenth of the step)", Terra.Core.FrFormat.Invariant($"tolérance absolue {rhino.AbsoluteTolerance} {rhino.Units} ; pas des nœuds {F(step2)} m (conseil : tolérance inférieure au dixième du pas)")));
+			Add("A-20", "Extent versus origin", (rhino.OriginDistanceKm > opt2.FarFromOriginKm) ? "WARN" : "PASS", Bi.T($"area is {F(rhino.OriginDistanceKm, 2)} km from the Rhino origin (limit {opt2.FarFromOriginKm} km)", Terra.Core.FrFormat.Invariant($"la zone est à {F(rhino.OriginDistanceKm, 2)} km de l'origine de Rhino (limite {opt2.FarFromOriginKm} km)")), (rhino.OriginDistanceKm > opt2.FarFromOriginKm) ? Messages.W305(rhino.OriginDistanceKm) : null);
 		}
 		else
 		{
@@ -449,7 +449,7 @@ public static class Auditor
 				list12.Add(item10.Name + " (unreadable)");
 			}
 		}
-		Add("A-23", "Hash stability", (list12.Count == 0) ? "PASS" : "BLOCK", (list12.Count == 0) ? Bi.T($"{ok.Count} files re-hashed (SHA-256), unchanged", $"{ok.Count} fichiers re-hachés (SHA-256), inchangés") : (Bi.T("changed since loading: ", "modifiés depuis le chargement : ") + string.Join(", ", list12)));
+		Add("A-23", "Hash stability", (list12.Count == 0) ? "PASS" : "BLOCK", (list12.Count == 0) ? Bi.T($"{ok.Count} files re-hashed (SHA-256), unchanged", Terra.Core.FrFormat.Invariant($"{ok.Count} fichiers re-hachés (SHA-256), inchangés")) : (Bi.T("changed since loading: ", "modifiés depuis le chargement : ") + string.Join(", ", list12)));
 		Add("A-24", "Audit report export", "INFO", Bi.T("HTML and PDF audit sheets available; nodata mask images (one PNG per tile with nodata) and the seam statistics can be exported from the report", "feuilles d'audit HTML et PDF disponibles ; les images de masque des sans-données (un PNG par dalle) et les statistiques de raccord peuvent être exportées depuis le rapport"));
 		return new AuditReport(items, tiles, placementDeviation, seamsExact, seamRatioOk, text, null, census)
 		{

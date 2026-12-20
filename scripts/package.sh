@@ -35,11 +35,14 @@ for f in src/Terra.Plugin/Terra.Tutorial.Synthetic_*.tif; do cp "$f" "$OUT/tutor
 cp tools/tutorial/SYNTHETIC.txt "$OUT"/tutorial/
 cp LICENSE "$OUT"/   # the owner has not chosen a licence yet: the file says so (QC-2 F-12)
 cp docs/THIRD-PARTY-NOTICES.md "$OUT"/   # the ONE complete notices file (code, embedded data, services, licence texts); the recovered 1.0.0 one is a subset and is not shipped
-for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
-cp -r "$R"/integration "$OUT"/docs/
-cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones), among them PROVIDER-NOTICES.md and MESSAGE_CODES.md
-# the easy guide (EN + FR) goes at the package root, next to README.md, and only there: it names docs/... paths relative to the root
-for g in START_HERE.md START_HERE.fr.md; do cp "docs/$g" "$OUT"/; rm -f "$OUT/docs/$g"; done
+# the documents: exactly the "ship:" lines of docs/PACKAGE_DOCS.txt (START_HERE*.md to the root, the others to docs/). The audit and QC logs of the recovered first delivery, the fix-round records and the developers' notes
+# are "internal:" there and do not ship (QC-6 m-6); a document that is in docs/ and not in that list fails the test PackageLicenseAndDocsTests.
+while IFS= read -r line; do
+  case "$line" in ship:*) ;; *) continue;; esac
+  f=${line#ship:}; f=${f# }
+  [ -f "docs/$f" ] || { echo "package: docs/PACKAGE_DOCS.txt lists docs/$f, which does not exist" >&2; exit 2; }
+  case "$f" in START_HERE*.md) cp "docs/$f" "$OUT"/;; *) cp "docs/$f" "$OUT/docs/$(basename "$f")";; esac
+done < docs/PACKAGE_DOCS.txt
 # plug-in layouts
 for tfm in net7.0 net48; do
   PLUG=src/Terra.Plugin/bin/Release/$tfm; GH=src/Terra.Gh/bin/Release/$tfm
@@ -82,7 +85,7 @@ bash scripts/sign_binaries.sh "$OUT" "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$
 echo "package folder: $OUT ($(find "$OUT" -type f | wc -l) files)"
 TERRA="dotnet $OUT/cli/terra.dll"
 # Yak (.yak) and Rhino installer (.rhi) packages; the manifest url stays a placeholder until the owner names the project page
-$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs --start-here "$OUT"
+$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --license "$OUT"/LICENSE --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs --start-here "$OUT"
 # the offline zip: the folder, in a fixed order, no extra file attributes
 # every entry gets the same fixed time (the yak and the rhi use 2026-01-01 too) so the zip is byte-identical from run to run; TZ=UTC because the zip format stores local time
 find "$OUT" -exec touch -h -d "2026-01-01 00:00:00 UTC" {} +
@@ -90,6 +93,7 @@ find "$OUT" -exec touch -h -d "2026-01-01 00:00:00 UTC" {} +
 # one list of checksums for the three files that leave the machine
 ( cd dist && sha256sum "$NAME.zip" "$YAK" "$RHI" > SHA256SUMS )
 # ---- checks
+# the .yak and the .rhi carry the LICENSE (terra package check reports P14 as an error when it is missing); the build is reproducible from a git clone and from a source archive (scripts/repro-check.sh)
 echo "== yakcheck and rhicheck"
 $TERRA package check "dist/$YAK" "dist/$RHI"
 echo "== packcheck: the offline folder"

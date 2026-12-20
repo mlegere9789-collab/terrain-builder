@@ -35,7 +35,7 @@ public static class DuplicateTiles
 				TileInfo tileInfo2 = infos[value];
 				drop.Add(num);
 				hashSet.Add(j);
-				list.Add(new AuditItem("I-13", "Same file loaded twice: " + tileInfo.Name, "WARN", Bi.T($"{tileInfo2.Path} and {tileInfo.Path} have identical content (SHA-256 {tileInfo.Sha256.Substring(0, Math.Min(12, tileInfo.Sha256.Length))}); the second copy is left out of the mosaic", $"{tileInfo2.Path} et {tileInfo.Path} ont un contenu identique (SHA-256 {tileInfo.Sha256.Substring(0, Math.Min(12, tileInfo.Sha256.Length))}) ; la seconde copie est laissée hors de la mosaïque"), DuplicateMessages.W394(tileInfo2.Path, tileInfo.Path, tileInfo.Sha256.Substring(0, Math.Min(12, tileInfo.Sha256.Length)))));
+				list.Add(new AuditItem("I-13", "Same file loaded twice: " + tileInfo.Name, "WARN", Bi.T($"{tileInfo2.Path} and {tileInfo.Path} have identical content (SHA-256 {tileInfo.Sha256.Substring(0, Math.Min(12, tileInfo.Sha256.Length))}); the second copy is left out of the mosaic", Terra.Core.FrFormat.Invariant($"{tileInfo2.Path} et {tileInfo.Path} ont un contenu identique (SHA-256 {tileInfo.Sha256.Substring(0, Math.Min(12, tileInfo.Sha256.Length))}) ; la seconde copie est laissée hors de la mosaïque")), DuplicateMessages.W394(tileInfo2.Path, tileInfo.Path, tileInfo.Sha256.Substring(0, Math.Min(12, tileInfo.Sha256.Length)))));
 			}
 		}
 		Dictionary<(int, int, string), List<TileInfo>> dictionary2 = new Dictionary<(int, int, string), List<TileInfo>>();

@@ -98,7 +98,7 @@ public static class ImageryStage
 			// the service answers in Lambert-93 only; an unknown coordinate system is never assumed to be it
 			throw new TerraException(ImageryMessages.E629(text.Length == 0 ? "not known" : text));
 		}
-		Aoi aoi = job.Aoi ?? throw new TerraException(Messages.E130("no area of interest in the job"));
+		Aoi aoi = job.Aoi ?? throw new TerraException(Messages.E130(Messages.NoAreaEvidence));
 		double num = Math.Max(0.0, job.DataOps.BufferMeters);
 		IgnImageryOptions options = OptionsFor(job.Texture);
 		CancellationToken? cancellationToken = progress2?.Token;

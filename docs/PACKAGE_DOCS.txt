@@ -1,0 +1,63 @@
+# Which documents of docs/ go into the package (the offline folder, its zip, the .yak and the .rhi) and which stay in the repository (QC-6 m-6).
+# One line per document, path relative to docs/:   ship: <path>      or      internal: <path> - <one-line reason>
+# scripts/package.sh copies exactly the "ship:" lines (START_HERE*.md to the root of the package, the others to its docs/ folder); nothing else of docs/ is copied.
+# A document that is in docs/ but not in this list fails the test PackageLicenseAndDocsTests, so every new document has to be classified here.
+# The rule: a person who installs Terrain Builder reads what it does and how to use it. The records of how it was made (audit and QC logs, test counts, feature status of an earlier
+# build, notes of the build branches) are the owner's, say things about 1.0.0 that are not claims about this package, and are not shipped.
+ship: START_HERE.md
+ship: START_HERE.fr.md
+ship: ANYPLACE_COVERAGE.md
+ship: APP_CONTROL.md
+ship: CITY.md
+ship: CRS_DATUMS.md
+ship: CRS_NOT_IMPLEMENTED.md
+ship: ENV.md
+ship: FIGURES.md
+ship: FLORA.md
+ship: HEIGHT_GRIDS.md
+ship: INTENT.md
+ship: MATERIALS.md
+ship: MESSAGE_CODES.md
+ship: PLANTS.md
+ship: PROVENANCE.md
+ship: PROVIDER-NOTICES.md
+ship: RENDER.md
+ship: RHINO_VERIFICATION.md
+ship: THIRD-PARTY-NOTICES.md
+ship: THIRD-PARTY-NOTICES.AnyPlace.md
+ship: recovered_1.0.0/CRS_ACCURACY.md
+ship: recovered_1.0.0/CRS_LIBRARY.md
+ship: recovered_1.0.0/DATUM_ACCURACY.md
+ship: recovered_1.0.0/ESTIMATE_ACCURACY.md
+ship: recovered_1.0.0/LIDAR_TYPES.md
+ship: recovered_1.0.0/LOCATION_LOOKUP.md
+internal: AUDIT_FIX_AUD1_FIXD.md - record of an audit fix round (finding numbers, commits)
+internal: QC1_FIX_H.md - record of a QC fix round (finding numbers, commits)
+internal: TESTING.md - how the developers run the test suite and the guards
+internal: INTENT_HELDOUT.md - the held-out phrase sets used to test the natural-language layer
+internal: NEUTRALITY_REVIEW.md - the developers' reading of every place name in the source, with the reason each one stays
+internal: recovered_1.0.0/AUDIT_AND_QC_LOG.md - audit and QC record of version 1.0.0 (test counts and findings of that tree)
+internal: recovered_1.0.0/AUDIT_OF_USER_ZIP.md - audit of one delivery of data of the first client
+internal: recovered_1.0.0/FEATURE_STATUS.md - status table and test counts of the 1.0.0 tree
+internal: recovered_1.0.0/FUZZING.md - report of the fuzzing run on the readers
+internal: recovered_1.0.0/MUTATION_PASS2.md - report of a mutation-testing campaign
+internal: recovered_1.0.0/PLAN_CONFLICTS.md - conflicts found in the plan of 1.0.0
+internal: recovered_1.0.0/PLAN_REQUIREMENTS_MATRIX.md - requirement-by-requirement matrix of the plan of 1.0.0
+internal: recovered_1.0.0/R15_SIMPLIFICATION.md - research note: which simplification algorithm
+internal: recovered_1.0.0/SCALABILITY.md - report of the scalability runs of 1.0.0
+internal: recovered_1.0.0/README.md - the README of 1.0.0 (version 1.0.0, working title); terra package docs writes the README of this version
+internal: recovered_1.0.0/HEIGHT_GRIDS.md - superseded by docs/HEIGHT_GRIDS.md
+internal: recovered_1.0.0/RHINO_VERIFICATION.md - superseded by docs/RHINO_VERIFICATION.md
+internal: recovered_1.0.0/THIRD-PARTY-NOTICES.md - a subset of docs/THIRD-PARTY-NOTICES.md, which is the one complete file
+internal: recovered_1.0.0/integration/crs.md - historical note of a build branch of 1.0.0 (statuses and test counts of that branch)
+internal: recovered_1.0.0/integration/dataops.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/derived.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/formats.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/gaps4.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/inputs.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/net48.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/photos.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/pipeline.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/solids.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/style.md - historical note of a build branch of 1.0.0
+internal: recovered_1.0.0/integration/tin.md - historical note of a build branch of 1.0.0

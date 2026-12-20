@@ -47,7 +47,7 @@ Si le plug-in est publié sur le serveur de paquets de Rhino, tapez `_PackageMan
 
 ### 4.2 Le fichier .rhi
 
-Fermez Rhino. Double-cliquez sur `terrain-builder-<version>.rhi`. Le programme d'installation de Rhino demande s'il faut installer le plug-in. Répondez oui et redémarrez Rhino. Si le double-clic ne fait rien, dites-le dans votre rapport (étape CO-3) : c'est la seule disposition qui n'a pas pu être essayée sans Rhino.
+Fermez Rhino. Double-cliquez sur `terrain-builder-<version>.rhi`. Le programme d'installation de Rhino demande s'il faut installer le plug-in. Répondez oui et redémarrez Rhino. Le `.rhi` et le `.yak` ont la même disposition et les mêmes fichiers (les mêmes octets sous deux noms ; tous deux contiennent la `LICENSE`) : c'est voulu, car les auteurs ne connaissent aucune autre disposition qu'exigerait l'installateur `.rhi` de Rhino. Si le double-clic ne fait rien, dites-le dans votre rapport (étape CO-3) : c'est la seule disposition qui n'a pas pu être essayée sans Rhino, et le `.yak` fait le même travail.
 
 ### 4.3 L'installation manuelle par dossier
 

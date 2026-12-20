@@ -113,7 +113,8 @@ public static class FootprintReader
 	private static CoordinateMode ClassifyCrsName(string name)
 	{
 		string text = name.ToUpperInvariant();
-		if (text.EndsWith("EPSG::2154") || text == "EPSG:2154" || text.EndsWith("EPSG:2154") || text.Contains("LAMBERT"))
+		// the name must say Lambert-93 (or the code 2154): any other "Lambert" (Lambert II, a state-plane or provincial Lambert, Lambert azimuthal ...) is another system and goes through the CRS library
+		if (text.EndsWith("EPSG::2154") || text == "EPSG:2154" || text.EndsWith("EPSG:2154") || System.Text.RegularExpressions.Regex.IsMatch(text, "LAMBERT[-_ ]?93", System.Text.RegularExpressions.RegexOptions.CultureInvariant))
 		{
 			return CoordinateMode.Lambert93;
 		}

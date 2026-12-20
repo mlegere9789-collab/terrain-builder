@@ -315,6 +315,79 @@ public class GlobalSourceGuardTests
 	}
 
 	[Fact]
+	public void NoPlace_EveryAllowListEntryHasAClassAndAOneLineReason()
+	{
+		List<string> bad = new List<string>();
+		foreach (PlaceAllowLists.Entry e in PlaceAllowLists.Entries)
+		{
+			if (!PlaceAllowLists.Classes.ContainsKey(e.Class))
+			{
+				bad.Add(e.File + ": unknown class " + e.Class);
+			}
+			if (e.Reason == null || e.Reason.Length < 25 || e.Reason.Contains("\n") || e.Reason.Contains("\r"))
+			{
+				bad.Add(e.File + ": the reason must be one line of at least 25 characters");
+			}
+			if (e.Words.Length == 0 || e.Words.Distinct().Count() != e.Words.Length)
+			{
+				bad.Add(e.File + ": the words are empty or repeated");
+			}
+		}
+		Assert.Equal(PlaceAllowLists.Entries.Count, PlaceAllowLists.Entries.Select(e => e.File).Distinct().Count());
+		foreach (PlaceAllowLists.ResourceEntry r in PlaceAllowLists.Resources)
+		{
+			if (!PlaceAllowLists.Classes.ContainsKey(r.Class) || r.Reason.Length < 25 || r.Reason.Contains("\n"))
+			{
+				bad.Add(r.File + ": a resource entry needs a class and a one-line reason");
+			}
+		}
+		Assert.True(bad.Count == 0, string.Join("\n", bad));
+	}
+
+	private static int PlaceLines(string path)
+	{
+		string[] lines = System.IO.File.ReadAllLines(path, System.Text.Encoding.UTF8);
+		System.Text.RegularExpressions.Regex rx = new System.Text.RegularExpressions.Regex("\\b(" + string.Join("|", Detectors.PlaceWords.Select(System.Text.RegularExpressions.Regex.Escape)) + ")\\b", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+		return lines.Count(l => rx.IsMatch(l));
+	}
+
+	[Fact]
+	public void NoPlace_TheResourceFilesAreGuardedLikeTheCode()
+	{
+		// string tables, catalogs, manuals, release notes, provider and place data: the number of lines that name a place or a national system is fixed per file, with the reason, so a new mention has to be read and recorded
+		List<string> problems = new List<string>();
+		string src = Repo.Full("src");
+		List<string> files = System.IO.Directory.GetFiles(src, "*", System.IO.SearchOption.AllDirectories)
+			.Where(f => !f.Contains(System.IO.Path.DirectorySeparatorChar + "obj" + System.IO.Path.DirectorySeparatorChar) && !f.Contains(System.IO.Path.DirectorySeparatorChar + "bin" + System.IO.Path.DirectorySeparatorChar))
+			.Where(f => f.EndsWith(".json", StringComparison.Ordinal) || f.EndsWith(".md", StringComparison.Ordinal) || f.EndsWith(".txt", StringComparison.Ordinal) || f.EndsWith(".psv", StringComparison.Ordinal) || f.EndsWith(".csv", StringComparison.Ordinal))
+			.Where(f => !f.EndsWith("project.assets.json", StringComparison.Ordinal) && !f.EndsWith(".nuget.dgspec.json", StringComparison.Ordinal))
+			.ToList();
+		Assert.True(files.Count > 20, "resource files seen: " + files.Count);
+		foreach (string f in files)
+		{
+			string rel = System.IO.Path.GetRelativePath(Repo.Root, f).Replace('\\', '/');
+			int n = PlaceLines(f);
+			PlaceAllowLists.ResourceEntry entry = PlaceAllowLists.Resources.FirstOrDefault(r => r.File == rel);
+			if (n > 0 && entry == null)
+			{
+				problems.Add(rel + ": " + n + " line(s) name a place or a national system and the file is not in PlaceAllowLists.Resources");
+			}
+			else if (entry != null && entry.Lines != n)
+			{
+				problems.Add(rel + ": " + n + " line(s) name a place (the list says " + entry.Lines + "): read the change and update PlaceAllowLists.Resources with its reason");
+			}
+		}
+		foreach (PlaceAllowLists.ResourceEntry r in PlaceAllowLists.Resources)
+		{
+			if (!files.Any(f => System.IO.Path.GetRelativePath(Repo.Root, f).Replace('\\', '/') == r.File))
+			{
+				problems.Add(r.File + ": listed, but not found");
+			}
+		}
+		Assert.True(problems.Count == 0, string.Join("\n", problems));
+	}
+
+	[Fact]
 	public void NoPlace_DetectorFindsPlaceNames()
 	{
 		Assert.NotEmpty(Detectors.PlaceNames(L("var crs = \"EPSG:2154\"; // Lambert-93")));

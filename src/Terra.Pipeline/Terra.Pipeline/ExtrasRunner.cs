@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Terra.Audit;
 using Terra.Core;
+using Terra.Geodesy;
 using Terra.IO;
 using Terra.Surface;
 using Terra.Verify;
@@ -53,7 +54,8 @@ public static class ExtrasRunner
 			num2 = Math.Min(num2, vertices[i + 1]);
 			num4 = Math.Max(num4, vertices[i + 1]);
 		}
-		LabelSet labelSet = BaseLabels.Build(baseLabelOptions, aoi, (x0: num, y0: num2, x1: num3, y1: num4), solid.BaseElevation, -res.Transform.RotationDeg);
+		string coordinateText = CrsShortLabel.Coordinates(CrsShortLabel.Of(res.Source.Info.Horizontal), (aoi.XMin + aoi.XMax) / 2.0, (aoi.YMin + aoi.YMax) / 2.0);
+		LabelSet labelSet = BaseLabels.Build(baseLabelOptions, aoi, (x0: num, y0: num2, x1: num3, y1: num4), solid.BaseElevation, -res.Transform.RotationDeg, LabelReading.FromBelow, coordinateText);
 		res.Extras.Labels[partName] = labelSet.Transform(res.Transform);
 		res.Log.Add("labels", System.FormattableString.Invariant($"{partName}: {string.Join(" | ", labelSet.Lines)}; text height {labelSet.TextHeight:G4} m, stroke {labelSet.StrokeWidth:G3} m"));
 		if (!baseLabelOptions.Engrave)

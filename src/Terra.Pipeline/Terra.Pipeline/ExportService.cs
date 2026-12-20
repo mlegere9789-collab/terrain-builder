@@ -213,7 +213,7 @@ public static class ExportService
 			return Finish(res, part, path, fmt, (num4 == res.Contours.Count) ? 0.0 : double.PositiveInfinity, 0.0);
 		}
 		default:
-			throw new NotSupportedException("Export format '" + format + "' is handled by Rhino's exporters or is not implemented (see docs/FEATURE_STATUS.md).");
+			throw new NotSupportedException("Export format '" + format + "' is handled by Rhino's exporters or is not implemented (the manual lists the export formats).");
 		}
 		MeshData meshData2 = MeshFormats.Read(path);
 		double num13 = num + part.PrecisionSlack;
@@ -285,6 +285,8 @@ public static class ExportService
 		string text = path + ".provenance.json";
 		string text2 = path + ".report.html";
 		bool flag2 = rt == null || !rt.Note.StartsWith("NOT RE-VERIFIED", StringComparison.Ordinal);
+		// no folder of this computer in a file that is sent to others: the sources are shown by name and hash (QC-6 m-7)
+		Dictionary<string, string> portable = ProvenancePaths.MapFor(res.Job, res.Source.Provenance.Paths);
 		var value = new
 		{
 			plugin = res.Job.Plugin,
@@ -320,11 +322,11 @@ public static class ExportService
 			roundtrip = rt,
 			sources = res.Source.Provenance.Paths.Zip(res.Source.Provenance.Sha256, (string p, string h) => new
 			{
-				path = p,
+				path = ProvenancePaths.Of(p, portable),
 				sha256 = h
 			}),
 			transform = res.Transform,
-			job = JsonDocument.Parse(res.Job.ToJson()).RootElement,
+			job = ProvenancePaths.PortableJob(res.Job, portable),
 			photos = ((part.PhotoReport == null) ? null : ((object)JsonDocument.Parse(JsonSerializer.Serialize(part.PhotoReport)).RootElement)),
 			imagery = res.Imagery?.Result,
 			texture_files = part.Atlas?.Tiles.Select((TextureTile t) => t.FileName).ToArray(),

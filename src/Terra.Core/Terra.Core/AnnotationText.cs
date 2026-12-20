@@ -18,7 +18,9 @@ public static class AnnotationText
 			string vertical = (datum.Vertical ?? "").Contains("5720") ? "IGN69 (EPSG:5720)" : (datum.Vertical ?? "");
 			return Localization.F("ann.vert.alt", vertical, offset);
 		}
-		return Localization.F("ann.vert.ellip", offset);
+		string stated = datum.Vertical ?? "";
+		bool french = stated.Length == 0 || stated.Contains("5720") || stated.Contains("5721");
+		return Localization.F(french ? "ann.vert.ellip" : "ann.vert.ellip.generic", offset);
 	}
 
 	public static string ColoursShow(string colourMode)

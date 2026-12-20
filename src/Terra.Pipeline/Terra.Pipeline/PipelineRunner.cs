@@ -517,7 +517,7 @@ public static class PipelineRunner
 		Progress progress2 = progress;
 		if (job2.Aoi == null && !job2.DataOps.AoiFrom.IsSet)
 		{
-			throw new TerraException(Messages.E130("no area of interest in the job"));
+			throw new TerraException(Messages.E130(Messages.NoAreaEvidence));
 		}
 		DataOpsRanges.Check(job2);
 		if (job2.Aoi != null)
@@ -598,7 +598,8 @@ public static class PipelineRunner
 				AoiTools.Resolve(job2, elevationSource, list2);
 			}
 			OriginResult originResult = job2.OriginChoice?.Build(job2.Aoi, job2.Origin);
-			HeightHandling.Applied applied = HeightHandling.Apply(job2.Height, elevationSource);
+			string statedVertical = elevationSource.Info.Vertical ?? "";
+			HeightHandling.Applied applied = HeightHandling.Apply(job2.Height, elevationSource, job2.Aoi);
 			elevationSource = applied.Source;
 			ModelTransform modelTransform = originResult?.Transform ?? ((job2.Origin.OriginX == 0.0 && job2.Origin.OriginY == 0.0) ? job2.Origin with
 			{
@@ -623,7 +624,8 @@ public static class PipelineRunner
 			}
 			ModelCrs.RequireNamed(elevationSource.Info.Horizontal);
 			string horizontal = elevationSource.Info.Horizontal;
-			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? "EPSG:5720" : elevationSource.Info.Vertical);
+			// the altitudes that are converted to ellipsoidal heights are IGN69 ones only with the grid that comes with Terra; with a grid the person gives, they are the height system the data state
+			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? ((applied.Converted != null && !HeightGrid.IsShipped(applied.Converted.Model.Name)) ? statedVertical : "EPSG:5720") : elevationSource.Info.Vertical);
 			HeightMode mode = job2.Height.Mode;
 			double offset = job2.Height.Offset;
 			string model = applied.Converted?.Model.Name;
@@ -775,7 +777,7 @@ public static class PipelineRunner
 						}
 						goto default;
 					default:
-						throw new NotSupportedException($"Surface mode {job2.Surface.Mode} is not implemented in this build (see docs/FEATURE_STATUS.md).");
+						throw new NotSupportedException($"Surface mode {job2.Surface.Mode} is not implemented in this build (the manual lists the surface modes that are).");
 					}
 					surfaceResult = surfaceResult2;
 				}

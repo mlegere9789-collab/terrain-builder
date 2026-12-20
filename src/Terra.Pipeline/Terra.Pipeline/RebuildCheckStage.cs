@@ -96,7 +96,7 @@ public static class RebuildCheckStage
 			}
 			else if (dictionary.TryGetValue(modelPart.Name, out value) && value == geometryHash)
 			{
-				g = new Guarantee("AC-8", "Reproducible geometry", "PASS", Bi.T($"rebuilt a second time from the same job with {num} thread(s) instead of {degree}: identical geometry hash {geometryHash.Substring(0, 16)}... (this machine and build; cross-machine is checked at release gates)", $"reconstruit une seconde fois depuis le même job avec {num} fil(s) au lieu de {degree} : empreinte de géométrie identique {geometryHash.Substring(0, 16)}... (cette machine et cette version ; d'une machine à l'autre, c'est contrôlé aux jalons de livraison)"));
+				g = new Guarantee("AC-8", "Reproducible geometry", "PASS", Bi.T($"rebuilt a second time from the same job with {num} thread(s) instead of {degree}: identical geometry hash {geometryHash.Substring(0, 16)}... (this machine and build; cross-machine is checked at release gates)", Terra.Core.FrFormat.Invariant($"reconstruit une seconde fois depuis le même job avec {num} fil(s) au lieu de {degree} : empreinte de géométrie identique {geometryHash.Substring(0, 16)}... (cette machine et cette version ; d'une machine à l'autre, c'est contrôlé aux jalons de livraison)")));
 			}
 			else
 			{

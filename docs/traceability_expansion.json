@@ -4917,7 +4917,7 @@
    "tests": [
     "Terra.Tests.Fix.AppControlSweepTests.NoSourceFileGeneratesCodeLoadsFromMemoryOrUnpacksNativeCode",
     "Terra.Tests.Fix.AppControlSweepTests.ProcessStartRunsOnlyYakAndTheShellOpenOfADocument",
-    "Terra.Tests.Fix.AppControlSweepTests.TheOnlyNativeCallIsGlobalMemoryStatusEx_andLoadFromIsConfinedToTheManual",
+    "Terra.Tests.Fix.AppControlSweepTests.TheOnlyNativeCallIsGlobalMemoryStatusEx_andNothingIsLoadedFromAPath",
     "Terra.Tests.Fix.AppControlSweepTests.TheRampEditorBindsItsColumnsWithoutExpressionTrees"
    ]
   },
@@ -6118,6 +6118,146 @@
    "tests": [
     "Terra.Tests.Neutral.NoCountryDefaultInIoTests.AnXyzLatticeHasNoVerticalSystemUntilTheJobOrTheFileSaysOne",
     "Terra.Tests.Neutral.NoCountryDefaultInIoTests.TheFileListDescriptionOfARasterNamesNoCoordinateSystem"
+   ]
+  },
+  {
+   "id": "FFIXK-01",
+   "module": "FIX-K",
+   "feature": "QC-6 M-1: the text engraved on the base names the coordinate system of the job (short registry code or short name, degrees for a geographic system), never Lambert-93 for every place",
+   "tests": [
+    "Terra.Tests.FixK.BaseLabelCrsTests.TheEngravedCoordinateTextNamesTheCoordinateSystemOfTheJob",
+    "Terra.Tests.FixK.BaseLabelCrsTests.ACustomCoordinateSystemIsNamedShortlyAndNeutrally",
+    "Terra.Tests.FixK.BaseLabelCrsTests.TheFrenchRunPrintsTheSameCoordinateSystemName",
+    "Terra.Tests.FixK.FixKUnitTests.TheShortLabelOfACoordinateSystemIsItsRegistryCode",
+    "Terra.Tests.FixK.FixKUnitTests.ACustomSystemHasItsShortNameOrTheWordCustomAndNeverAPlace",
+    "Terra.Tests.FixK.FixKUnitTests.TheCoordinatesAreEngravedAsEastingAndNorthingOrAsLongitudeAndLatitude",
+    "Terra.Tests.FixK.FixKUnitTests.TheLabelTextHoldsOnlyCharactersTheEngravingFontCanDraw"
+   ]
+  },
+  {
+   "id": "FFIXK-02",
+   "module": "FIX-K",
+   "feature": "QC-6 M-2: the French-only height conversions stop with E342 naming the grid, its extent and the place when the data lie elsewhere (never E130); the choices are labelled honestly in the settings, the wizard and the Rhino command; a grid the person gives is used without any IGN69 assumption",
+   "tests": [
+    "Terra.Tests.FixK.HeightModeNeutralTests.AFrenchOnlyConversionOnDataElsewhereStopsWithE342NamingTheRealCause",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheFrenchRunSaysTheSameInFrench",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheChoicesAreLabelledHonestlyInBothLanguages",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheSettingTipsDoNotPresentTheFrenchSystemAsTheGeneralOne",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheRhinoCommandOffersTheLocalisedLabelsAndNotTheEnumNames",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheDatumCommandLineKeepsItsFrenchExampleLabelledAndTheHeightCommandStopsOutsideTheGrid",
+    "Terra.Tests.FixK.NeutralityFixesTests.AGridThePersonRegisteredConvertsThePlaceItCoversAndNothingIsCalledIgn69",
+    "Terra.Tests.FixK.NeutralityFixesTests.AGridFileThePersonGivesIsUsedWithoutAssumingIgn69",
+    "Terra.Tests.FixK.NeutralityFixesTests.TheConversionStopsWithE342WhenTheGridDoesNotCoverTheWholeArea"
+   ]
+  },
+  {
+   "id": "FFIXK-03",
+   "module": "FIX-K",
+   "feature": "QC-6 m-1: no verb of the command line ends in an unexpected error on an empty or minimal job, a job without sources, area or files; terra estimate and terra sensitivity say E130 or E101",
+   "tests": [
+    "Terra.Tests.FixK.CliNoCrashTests.TheHelpListsTheVerbsThisSweepRuns",
+    "Terra.Tests.FixK.CliNoCrashTests.TerraEstimateOnAJobWithoutAnAreaIsAUsageErrorAndNotACrash",
+    "Terra.Tests.FixK.CliNoCrashTests.EveryVerbSurvivesAnEmptyOrMinimalJobAndMissingFilesInBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXK-04",
+   "module": "FIX-K",
+   "feature": "QC-6 m-2: the .yak and the .rhi carry the LICENSE (package check P14 refuses a package without it); what the two share is said honestly",
+   "tests": [
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.TheYakAndTheRhiContainTheLicenseFileOfTheRepositoryByteForByte",
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.APackageWithoutALicenseFileIsRefusedByTheBuildAndByTheCheck",
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.TheLicenseOfTheBuildFolderIsTakenWhenNoneIsNamed",
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.TheManifestLicenseFieldPointsAtTheLicenseFileInThePackage",
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.ThePackageDocsSayWhatTheRhiAndTheYakShareAndWhatIsNotVerified"
+   ]
+  },
+  {
+   "id": "FFIXK-05",
+   "module": "FIX-K",
+   "feature": "QC-6 m-3: neutral wording unless the data are IGN: the report row, the ingest layout line, W330, terra height without a model, terra origin",
+   "tests": [
+    "Terra.Tests.FixK.NeutralWordingTests.AVerificationReportOfDataOfAnotherPlaceNamesNoIgn",
+    "Terra.Tests.FixK.NeutralWordingTests.AReportOfIgnNamedTilesStillSaysSoBecauseThenItIsTrue",
+    "Terra.Tests.FixK.NeutralWordingTests.TerraIngestDoesNotCallTheLayoutOfADeliveryIgn",
+    "Terra.Tests.FixK.NeutralWordingTests.TheLowDensityWarningNamesNoAgencyWhoeverSetTheExpectedDensity",
+    "Terra.Tests.FixK.NeutralWordingTests.TerraOriginNamesTheUnitOfTheJobAndNotLambert93",
+    "Terra.Tests.FixK.NeutralWordingTests.TheHeightCommandAndItsHelpDoNotAssumeFrance"
+   ]
+  },
+  {
+   "id": "FFIXK-06",
+   "module": "FIX-K",
+   "feature": "QC-6 m-4: French output has the decimal comma, a no-break space between thousands and the unit after a space everywhere (build, estimate, audit, ingest, reports), and the AC-6 line is French",
+   "tests": [
+    "Terra.Tests.FixK.FrenchNumbersTests.TheFrenchBuildWritesCountsWithANoBreakSpaceAndDecimalsWithAComma",
+    "Terra.Tests.FixK.FrenchNumbersTests.TheAc6LineIsInFrenchWithTheSameFacts",
+    "Terra.Tests.FixK.FrenchNumbersTests.TheOtherFrenchCommandsKeepOneNumberFormat",
+    "Terra.Tests.FixK.FrenchNumbersTests.TheFrenchReportCarriesTheDecimalCommaToo",
+    "Terra.Tests.FixK.FixKUnitTests.TheFrenchNumberFormatHasADecimalCommaAndANoBreakSpace",
+    "Terra.Tests.FixK.FixKUnitTests.TheNumberFormatOfTheRunFollowsTheLanguage",
+    "Terra.Tests.FixK.FixKUnitTests.TheFrenchOfTheSolidMeasurementKeepsEveryNumberAndTranslatesTheSentences"
+   ]
+  },
+  {
+   "id": "FFIXK-07",
+   "module": "FIX-K",
+   "feature": "QC-6 m-5: the build does not depend on git (no source link, no embedded untracked sources) and scripts/repro-check.sh compares a git clone with a source archive",
+   "tests": [
+    "Terra.Tests.FixK.ReproducibleBuildTests.TheBuildDoesNotDependOnGitMetadata",
+    "Terra.Tests.FixK.ReproducibleBuildTests.TheReproCheckComparesAGitCloneWithASourceArchiveByDefault",
+    "Terra.Tests.FixK.ReproducibleBuildTests.ThePackageScriptStatesWhereItBuildsAndTheDocumentsSayWhatIsReproducible"
+   ]
+  },
+  {
+   "id": "FFIXK-08",
+   "module": "FIX-K",
+   "feature": "QC-6 m-6: only the user-facing documents ship (docs/PACKAGE_DOCS.txt classifies every document; the audit and QC logs of 1.0.0 do not)",
+   "tests": [
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.EveryDocumentIsClassifiedAsShippedOrInternalAndTheInternalLogsDoNotShip",
+    "Terra.Tests.FixK.PackageLicenseAndDocsTests.ThePackageScriptCopiesOnlyTheListedDocuments"
+   ]
+  },
+  {
+   "id": "FFIXK-09",
+   "module": "FIX-K",
+   "feature": "QC-6 m-7: the provenance of an export and the reports name no folder of the computer: the file name and the hash, with as many folders as needed to tell two files apart",
+   "tests": [
+    "Terra.Tests.FixK.ProvenancePathTests.TheProvenanceOfAnExportNamesNoFolderOfTheComputer",
+    "Terra.Tests.FixK.ProvenancePathTests.TwoSourcesWithTheSameNameStayDistinguishableWithoutTheirFolders",
+    "Terra.Tests.FixK.ProvenancePathTests.TheProvenanceOfAnExportMadeInsideRhinoIsPortableToo",
+    "Terra.Tests.FixK.FixKUnitTests.ThePortableFormOfAPathIsItsNameWithAsManyFoldersAsAreNeededToTellTwoApart",
+    "Terra.Tests.FixK.FixKUnitTests.ThePortableJobHoldsNoRootedPath"
+   ]
+  },
+  {
+   "id": "FFIXK-10",
+   "module": "FIX-K",
+   "feature": "QC-6 m-8: the manual loads the libraries that carry chapters by name (no Assembly.LoadFrom anywhere); APP_CONTROL.md says what the single-file terra.exe does at run time, read from its bundle manifest and checked by the package check",
+   "tests": [
+    "Terra.Tests.FixK.AppControlManualTests.NoCodeLoadsAnAssemblyFromAPathAnywhereInTheProduct",
+    "Terra.Tests.FixK.AppControlManualTests.TheManualLoadsOnlyTheLibrariesThatEmbedChaptersAndByTheirNames",
+    "Terra.Tests.FixK.AppControlManualTests.TheManualStillFindsTheChaptersOfTheOtherLibraries",
+    "Terra.Tests.FixK.AppControlManualTests.AppControlPageSixSaysWhatTheSingleFileProgramDoesAtRunTime",
+    "Terra.Tests.FixK.SingleFileBundleTests.TheManifestIsReadAndTheKindsOfFilesAreCounted",
+    "Terra.Tests.FixK.SingleFileBundleTests.AFileThatIsNotASingleFileProgramHasNoBundle",
+    "Terra.Tests.FixK.SingleFileBundleTests.TheOfflineFolderCheckReportsWhatTheProgramExtractsAndRefusesANativeBinary"
+   ]
+  },
+  {
+   "id": "FFIXK-11",
+   "module": "FIX-K",
+   "feature": "Neutrality reading of src: every place name is classed and has a reason; instances that applied to any place are fixed (boundary import default, Lambert misclassification, own-grid labels, hints)",
+   "tests": [
+    "Terra.Tests.FixK.NeutralityReviewTests.TheReviewNamesEveryClassAndEveryAllowedFileWithItsReason",
+    "Terra.Tests.FixK.NeutralityReviewTests.EveryFoundAndFixedRowNamesATestThatExists",
+    "Terra.Tests.FixK.NeutralityReviewTests.TheReviewStatesWhatWasReadAndHowManyLines",
+    "Terra.Tests.FixK.NeutralityFixesTests.ABoundaryImportNeverTakesLambert93AsTheModelSystemByDefault",
+    "Terra.Tests.FixK.NeutralityFixesTests.TheBoundaryImportErrorsDoNotNameLambert93AsTheGeneralExpectation",
+    "Terra.Tests.FixK.NeutralityFixesTests.AFootprintFileNamedWithAnotherLambertIsNotTakenForLambert93",
+    "Terra.Tests.FixK.NeutralityFixesTests.TheHintOfTheCoordinateSystemErrorCarriesItsFrenchTextAndANeutralExample",
+    "Terra.Tests.FixK.NeutralityFixesTests.TheTipsOfTheHeightSettingsNameNoAgencyWhereTheyAreGeneral",
+    "Terra.Tests.FixK.NeutralityFixesTests.NoMessageSendsTheReaderToADocumentThatDoesNotShip"
    ]
   }
  ]

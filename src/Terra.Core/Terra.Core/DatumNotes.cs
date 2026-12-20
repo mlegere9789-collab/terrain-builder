@@ -224,7 +224,10 @@ public static class DatumNotes
 	{
 		string v = (c.Vertical ?? "").Trim().ToUpperInvariant();
 		bool ignVertical = v == "EPSG:5720" || v == "5720" || v == "EPSG:5721" || v == "5721" || v.Contains("IGN69") || v.Contains("IGN78");
-		return ignVertical || c.Mode == HeightMode.EllipsoidalToIgn69 || c.Mode == HeightMode.Ign69ToEllipsoidal;
+		// a conversion counts as French only with the grid that comes with Terra (RAF20, RAC23); with a grid the person gave, for any place, only the stated systems are named
+		string model = (c.Model ?? "").Trim().ToUpperInvariant();
+		bool shippedModel = model.Length == 0 || model.StartsWith("RAF", System.StringComparison.Ordinal) || model.StartsWith("RAC", System.StringComparison.Ordinal);
+		return ignVertical || ((c.Mode == HeightMode.EllipsoidalToIgn69 || c.Mode == HeightMode.Ign69ToEllipsoidal) && shippedModel);
 	}
 
 	/// <summary>Notes for data of any other place: nothing about a country is claimed; the stated systems are named, the unstated ones are said to be unstated.</summary>

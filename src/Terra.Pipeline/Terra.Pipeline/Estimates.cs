@@ -339,13 +339,17 @@ public static class Estimates
 		return e with
 		{
 			Seconds = e.Seconds * (1.0 + (adaptive ? AdaptiveRebuildTimeFraction : ExactRebuildTimeFraction)),
-			Basis = e.Basis + Bi.T(System.FormattableString.Invariant($"; includes the second geometry build of the AC-8 reproducibility check (areas up to {RebuildCheckMaxNodes:N0} nodes, Verify.RebuildCheck)"), System.FormattableString.Invariant($" ; inclut la seconde construction de la géométrie du contrôle de reproductibilité AC-8 (zones jusqu'à {RebuildCheckMaxNodes:N0} nœuds, Verify.RebuildCheck)"))
+			Basis = e.Basis + Bi.T(System.FormattableString.Invariant($"; includes the second geometry build of the AC-8 reproducibility check (areas up to {RebuildCheckMaxNodes:N0} nodes, Verify.RebuildCheck)"), Terra.Core.FrFormat.Invariant($" ; inclut la seconde construction de la géométrie du contrôle de reproductibilité AC-8 (zones jusqu'à {RebuildCheckMaxNodes:N0} nœuds, Verify.RebuildCheck)"))
 		};
 	}
 
 	internal static BuildEstimate QuickCore(IElevationSource src, Aoi aoi, SurfaceOptions opt, TinJobOptions? tin = null, bool solid = true, MachineSpeed? speed = null, SolidOptions? solidOptions = null)
 	{
 		AoiGeometry.Require(aoi);
+		if (src == null)
+		{
+			throw new TerraException(Messages.E101(Messages.NoGridEvidence));
+		}
 		GridInfo info = src.Info;
 		GridWindow gridWindow = aoi.NodeWindow(info).Intersect(info.Full);
 		if (gridWindow.IsEmpty)
@@ -824,6 +828,10 @@ public static class Estimates
 	{
 		TinJobOptions tin2 = tin;
 		AoiGeometry.Require(aoi);
+		if (src == null)
+		{
+			throw new TerraException(Messages.E101(Messages.NoGridEvidence));
+		}
 		GridInfo g = src.Info;
 		GridWindow win = aoi.NodeWindow(g).Intersect(g.Full);
 		if (win.IsEmpty)

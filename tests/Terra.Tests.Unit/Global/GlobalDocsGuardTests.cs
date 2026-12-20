@@ -350,9 +350,11 @@ public class GlobalDocsGuardTests
 			File.WriteAllBytes(icon, new byte[] { 0x89, 0x50, 0x4E, 0x47 });
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(PropsVersion(), "https://example.org/terrain-builder"), BuildDir = build, IconFile = icon };
 			spec.Extras["README.md"] = Path.Combine(root, "icon.png");
+			spec.Extras["LICENSE"] = Path.Combine(root, "icon.png");
 			string yak = Path.Combine(root, PackageBuilder.YakFileName(spec));
 			PackageBuilder.Write(spec, yak);
 			PackageSpec rhiSpec = new PackageSpec { Manifest = spec.Manifest, BuildDir = build, IconFile = icon };
+			rhiSpec.Extras["LICENSE"] = Path.Combine(root, "icon.png");
 			string rhi = Path.Combine(root, PackageBuilder.RhiFileName(rhiSpec));
 			PackageBuilder.Write(rhiSpec, rhi);
 			PackageReport ry = PackageChecker.Check(yak);

@@ -76,6 +76,12 @@ public sealed class ConvertedElevationSource : IElevationSource
 		Provenance = new SourceProvenance(inner.Provenance.Paths, inner.Provenance.Sha256, dictionary);
 	}
 
+	/// <summary>True when the height model has a value at this position (x, y in the coordinate system of the data).</summary>
+	public bool Covers(double x, double y)
+	{
+		return TrySeparation(x, y, out _);
+	}
+
 	private bool TrySeparation(double x, double y, out double n)
 	{
 		var (lonDeg, latDeg, _) = _toGeographic.Transform(x, y);

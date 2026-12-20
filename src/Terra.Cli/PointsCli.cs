@@ -44,14 +44,14 @@ internal static class PointsCli
 		string text2 = Opt(a, "--out", "");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine("terra download --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--offline] [--cache <dir>]");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra download --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--offline] [--cache <dir>]");
+			return 2;
 		}
 		double[] array = Nums(text);
 		if (array.Length != 4)
 		{
-			Console.Error.WriteLine("--bbox needs four numbers");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + Localization.T("cli.err.bbox4"));
+			return 2;
 		}
 		double xmin = array[0];
 		double ymin = array[1];
@@ -284,8 +284,8 @@ internal static class PointsCli
 		}
 		if (list.Count == 0)
 		{
-			Console.Error.WriteLine("terra points <file.las|laz|copc.laz|ply|pcd|e57|xyz|csv|txt ...> [--bbox xmin,ymin,xmax,ymax] [--classes 2,66,9] [--set Input.TextColumns=x,y,z,intensity,class ...]");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra points <file.las|laz|copc.laz|ply|pcd|e57|xyz|csv|txt ...> [--bbox xmin,ymin,xmax,ymax] [--classes 2,66,9] [--set Input.TextColumns=x,y,z,intensity,class ...]");
+			return 2;
 		}
 		Job job = new Job();
 		OptionsCli.Apply(job, a);

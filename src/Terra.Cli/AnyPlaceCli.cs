@@ -275,13 +275,28 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--license LICENSE] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
 				return 2;
 			}
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
 			if (spec.IconFile.Length == 0)
 			{
 				spec.Manifest.Icon = "";
+			}
+			// the licence text of the product goes into the package: the file named by --license, else the LICENSE of the build folder (the offline folder has one at its root)
+			string license = Opt(a, "--license", "");
+			if (license.Length == 0 && File.Exists(Path.Combine(build, "LICENSE")))
+			{
+				license = Path.Combine(build, "LICENSE");
+			}
+			if (license.Length > 0)
+			{
+				if (!File.Exists(license))
+				{
+					Console.Error.WriteLine("the licence file does not exist: " + license);
+					return 2;
+				}
+				spec.Extras["LICENSE"] = license;
 			}
 			string notices = Opt(a, "--notices", "");
 			if (notices.Length > 0)

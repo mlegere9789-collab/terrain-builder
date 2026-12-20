@@ -176,6 +176,7 @@ public static class MosaicExport
 			bool flag = num5 == 0.0;
 			string text2 = path + ".provenance.json";
 			string text3 = path + ".report.html";
+			Dictionary<string, string> portable = ProvenancePaths.MapFor(job2, elevationSource.Provenance.Paths);
 			var value = new
 			{
 				plugin = job2.Plugin,
@@ -209,7 +210,7 @@ public static class MosaicExport
 				masked_outside_area = (aoi2 != null && aoi2.Shape != AoiShape.Rectangle),
 				sources = elevationSource.Provenance.Paths.Zip(elevationSource.Provenance.Sha256, (string p, string h) => new
 				{
-					path = p,
+					path = ProvenancePaths.Of(p, portable),
 					sha256 = h
 				}),
 				audit = auditReport.Items.Select((AuditItem i) => new
@@ -219,7 +220,7 @@ public static class MosaicExport
 					status = i.Status,
 					evidence = i.Evidence
 				}),
-				job = JsonDocument.Parse(job2.ToJson()).RootElement
+				job = ProvenancePaths.PortableJob(job2, portable)
 			};
 			File.WriteAllText(text2, JsonSerializer.Serialize(value, new JsonSerializerOptions
 			{

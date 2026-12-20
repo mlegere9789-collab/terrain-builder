@@ -12,7 +12,7 @@ public static class PrinterReadiness
 
 	private static string F(double d, int n = 1)
 	{
-		return d.ToString("F" + n, Inv);
+		return d.ToString("F" + n, Terra.Core.FrFormat.RunCulture);
 	}
 
 	public static ReadinessReport Check(double[] verts, int[] tris, MachineProfile profile, double unitsToMm = 1000.0, int slices = 12, int maxRaster = 700)

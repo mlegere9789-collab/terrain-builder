@@ -295,7 +295,7 @@
    "tier": "more",
    "en": {
     "label": "What the source heights mean",
-    "tip": "Says whether the files hold normal altitudes (IGN69, as LiDAR HD does) or GPS ellipsoid heights, and converts if needed.",
+    "tip": "Says whether the heights in your files are used as they are, or converted between GPS ellipsoid heights and altitudes above sea level with a geoid grid. The grid that comes with Terra covers France only (IGN69 with RAF20); for any other place keep 'as supplied' or give your own grid in Height conversion grid.",
     "keywords": [
      "height",
      "altitude",
@@ -309,7 +309,7 @@
    },
    "fr": {
     "label": "Signification des hauteurs source",
-    "tip": "Indique si les fichiers contiennent des altitudes normales (IGN69, comme LiDAR HD) ou des hauteurs ellipsoïdales GPS, et convertit si besoin.",
+    "tip": "Indique si les hauteurs de vos fichiers sont utilisées telles quelles, ou converties entre hauteurs ellipsoïdales GPS et altitudes au-dessus du niveau de la mer avec une grille de géoïde. La grille livrée avec Terra ne couvre que la France (IGN69 avec RAF20) ; pour tout autre lieu, gardez « telles que fournies » ou donnez votre propre grille dans Grille de conversion des hauteurs.",
     "keywords": [
      "hauteur",
      "altitude",
@@ -351,7 +351,7 @@
    "tier": "more",
    "en": {
     "label": "Height conversion grid",
-    "tip": "Name of the conversion grid (RAF20, RAC23) or the path of a grid file. Empty uses the grid shipped with the plug-in.",
+    "tip": "The file of your own geoid or quasi-geoid grid (GeoTIFF, any place), or the name of a grid that comes with Terra (RAF20, RAC23: France only). Empty: the grid that comes with Terra, which works in France only.",
     "keywords": [
      "grid",
      "raf20",
@@ -362,7 +362,7 @@
    },
    "fr": {
     "label": "Grille de conversion des hauteurs",
-    "tip": "Nom de la grille de conversion (RAF20, RAC23) ou chemin d'un fichier de grille. Vide : grille livrée avec le module.",
+    "tip": "Le fichier de votre propre grille de géoïde ou de quasi-géoïde (GeoTIFF, n'importe quel lieu), ou le nom d'une grille livrée avec Terra (RAF20, RAC23 : France seulement). Vide : la grille livrée avec Terra, qui ne fonctionne qu'en France.",
     "keywords": [
      "grille",
      "raf20",
@@ -378,7 +378,7 @@
    "tier": "more",
    "en": {
     "label": "Smoother height conversion",
-    "tip": "Interpolates the conversion grid in a smoother way than the IGN recommendation. Leave off unless you know you need it.",
+    "tip": "Interpolates the conversion grid in a smoother way than the bilinear interpolation that grid publishers usually recommend. Leave off unless you know you need it.",
     "keywords": [
      "bicubic",
      "interpolation",
@@ -388,7 +388,7 @@
    },
    "fr": {
     "label": "Conversion de hauteurs plus lisse",
-    "tip": "Interpole la grille de conversion plus finement que la recommandation de l'IGN. À laisser désactivé sauf besoin précis.",
+    "tip": "Interpole la grille de conversion plus finement que l'interpolation bilinéaire que les éditeurs de grilles recommandent en général. À laisser désactivé sauf besoin précis.",
     "keywords": [
      "bicubique",
      "interpolation",

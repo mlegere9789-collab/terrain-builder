@@ -146,6 +146,9 @@ public class AppControlTests : IDisposable
 		string icon = Path.Combine(_dir, "icon.png");
 		File.WriteAllBytes(icon, new byte[] { 0x89, 0x50, 0x4E, 0x47, 1 });
 		var spec = new PackageSpec { Manifest = TerrainManifest.For("1.0.1"), BuildDir = build, IconFile = icon };
+		string licenseFile = Path.Combine(_dir, "LICENSE-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+		File.WriteAllText(licenseFile, "licence of the test package");
+		spec.Extras["LICENSE"] = licenseFile;
 		string yak = Path.Combine(_dir, "out-" + Guid.NewGuid().ToString("N").Substring(0, 6), PackageBuilder.YakFileName(spec));
 		PackageBuilder.Write(spec, yak);
 		return yak;
@@ -608,7 +611,7 @@ public class AppControlSweepTests
 	}
 
 	[Fact]
-	public void TheOnlyNativeCallIsGlobalMemoryStatusEx_andLoadFromIsConfinedToTheManual()
+	public void TheOnlyNativeCallIsGlobalMemoryStatusEx_andNothingIsLoadedFromAPath()
 	{
 		var imports = new List<string>();
 		var loadFrom = new List<string>();
@@ -618,13 +621,13 @@ public class AppControlSweepTests
 			{
 				imports.Add(SourceTree.Name(file) + ":" + m.Groups[1].Value + "!" + m.Groups[2].Value);
 			}
-			if (code.Contains("Assembly.LoadFrom(")) loadFrom.Add(SourceTree.Name(file));
+			if (code.Contains("Assembly.LoadFrom(") || code.Contains("Assembly.LoadFile(") || code.Contains("LoadFromAssemblyPath(")) loadFrom.Add(SourceTree.Name(file));
 		}
 		Assert.Equal(new[] { "Compat.cs:kernel32.dll!GlobalMemoryStatusEx" }, imports.Distinct().ToArray());
-		Assert.Equal(new[] { "Manual.cs" }, loadFrom.ToArray());
-		// the manual loads only the Terra libraries that sit next to it, by file
+		// QC-6 m-8: the manual used to call Assembly.LoadFrom on every Terra.*.dll of the plug-in folder; it now loads the libraries that carry chapters by their names
+		Assert.Empty(loadFrom);
 		string manual = SourceTree.Read("src/Terra.Core/Terra.Core/Manual.cs");
-		Assert.Contains("Terra.", manual.Substring(manual.IndexOf("LoadFrom(", StringComparison.Ordinal) - 600, 600));
+		Assert.Contains("Assembly.Load(new AssemblyName(name))", manual);
 	}
 
 	[Fact]

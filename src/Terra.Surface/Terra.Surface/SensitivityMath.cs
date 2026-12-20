@@ -14,6 +14,14 @@ public static class SensitivityMath
 
 	public static SensitivityReport Compute(IElevationSource src, Aoi aoi, int bandRows = 256)
 	{
+		if (aoi == null)
+		{
+			throw new TerraException(Messages.E130(Messages.NoAreaEvidence));
+		}
+		if (src == null)
+		{
+			throw new TerraException(Messages.E101(Messages.NoGridEvidence));
+		}
 		IElevationSource src2 = src;
 		GridInfo info = src2.Info;
 		GridWindow win = aoi.NodeWindow(info).Intersect(info.Full);

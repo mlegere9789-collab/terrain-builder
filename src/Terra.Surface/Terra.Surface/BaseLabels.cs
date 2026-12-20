@@ -10,9 +10,31 @@ public static class BaseLabels
 {
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-	public static string CoordinateText(double e, double n)
+	/// <summary>The centre of the model as engraved. The coordinate system is named by the caller (its short registry code or name, see Terra.Geodesy.CrsShortLabel); without one only the numbers are printed. No system is ever assumed.</summary>
+	public static string CoordinateText(double e, double n, string crsTag = "")
 	{
-		return $"E {e.ToString("F2", Inv)} N {n.ToString("F2", Inv)} L93";
+		string core = $"E {e.ToString("F2", Inv)} N {n.ToString("F2", Inv)}";
+		string tag = Printable(crsTag);
+		return (tag.Length == 0) ? core : (core + " " + tag);
+	}
+
+	/// <summary>The text with every character the engraving font cannot draw (it would be a box) taken out, and no longer than a base can hold.</summary>
+	public static string Printable(string text)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return "";
+		}
+		System.Text.StringBuilder sb = new System.Text.StringBuilder();
+		foreach (char c in text)
+		{
+			if (StrokeFont.Has(c))
+			{
+				sb.Append(c);
+			}
+		}
+		string result = sb.ToString().Trim();
+		return (result.Length > 40) ? result.Substring(0, 40).Trim() : result;
 	}
 
 	public static string ScaleText(double denominator)
@@ -20,7 +42,7 @@ public static class BaseLabels
 		return "1:" + denominator.ToString("0.###", Inv);
 	}
 
-	public static List<string> Content(BaseLabelOptions o, Aoi aoi)
+	public static List<string> Content(BaseLabelOptions o, Aoi aoi, string? coordinateText = null)
 	{
 		List<string> list = new List<string>();
 		string text = ((o.SiteName.Length > 0) ? o.SiteName : aoi.Name);
@@ -34,15 +56,15 @@ public static class BaseLabels
 		}
 		if (o.ShowCoordinates)
 		{
-			list.Add(CoordinateText((aoi.XMin + aoi.XMax) / 2.0, (aoi.YMin + aoi.YMax) / 2.0));
+			list.Add(coordinateText != null ? Printable(coordinateText) : CoordinateText((aoi.XMin + aoi.XMax) / 2.0, (aoi.YMin + aoi.YMax) / 2.0));
 		}
 		return list;
 	}
 
-	public static LabelSet Build(BaseLabelOptions o, Aoi aoi, (double x0, double y0, double x1, double y1) footprint, double baseZ, double rotationDeg = 0.0, LabelReading reading = LabelReading.FromBelow)
+	public static LabelSet Build(BaseLabelOptions o, Aoi aoi, (double x0, double y0, double x1, double y1) footprint, double baseZ, double rotationDeg = 0.0, LabelReading reading = LabelReading.FromBelow, string? coordinateText = null)
 	{
 		BaseLabelOptions o2 = o;
-		List<string> lines = Content(o2, aoi);
+		List<string> lines = Content(o2, aoi, coordinateText);
 		double H = o2.TextHeight;
 		if (!(H > 0.0) || !Compat.IsFinite(H))
 		{

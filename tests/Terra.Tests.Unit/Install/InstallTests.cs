@@ -56,6 +56,9 @@ public class InstallTests : IDisposable
 		File.WriteAllText(notice, "notices " + version);
 		PackageSpec s = new PackageSpec { Manifest = TerrainManifest.For(version), BuildDir = build, IconFile = icon };
 		s.Extras["THIRD-PARTY-NOTICES.md"] = notice;
+		string license = Path.Combine(_dir, "LICENSE-" + version);
+		File.WriteAllText(license, "licence " + version);
+		s.Extras["LICENSE"] = license;
 		return s;
 	}
 

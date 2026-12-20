@@ -314,6 +314,7 @@ internal static class TinCli
 	public static int Estimate(string[] a)
 	{
 		Job job = LoadJob(a);
+		RequireArea(job);
 		using (Par.Scope(job.Limits.MaxDegreeOfParallelism))
 		{
 			var (src, _, list) = PipelineRunner.Prepare(job);
@@ -350,9 +351,19 @@ internal static class TinCli
 		}
 	}
 
+	/// <summary>A job with no area cannot be estimated or measured: E130 (exit 2), the message the build gives, never a crash.</summary>
+	private static void RequireArea(Job job)
+	{
+		if (job.Aoi == null)
+		{
+			throw new TerraException(Messages.E130(Messages.NoAreaEvidence));
+		}
+	}
+
 	public static int Sensitivity(string[] a)
 	{
 		Job job = LoadJob(a);
+		RequireArea(job);
 		var (src, _, list) = PipelineRunner.Prepare(job);
 		try
 		{

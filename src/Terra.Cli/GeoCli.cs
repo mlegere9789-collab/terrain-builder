@@ -42,8 +42,8 @@ internal static class GeoCli
 				select double.Parse(x, Inv)).ToArray();
 			if (array.Length != 4)
 			{
-				Console.Error.WriteLine("--aoi needs xmin,ymin,xmax,ymax (Lambert-93 metres)");
-				return 1;
+				Console.Error.WriteLine(CliHelp.UsagePrefix + Localization.T("cli.origin.aoi"));
+				return 2;
 			}
 			aoi = Aoi.Rect(array[0], array[1], array[2], array[3]);
 		}
@@ -190,7 +190,7 @@ internal static class GeoCli
 	{
 		if (a.Length < 4)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (lon/lat in degrees; converts ellipsoidal h to the height system H; without --model or --grid the French IGN69 system with the RAF20 grid, the only grids shipped)");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (lon/lat in degrees; converts ellipsoidal h to the height system H; without --model or --grid the grid that comes with Terra and covers the point; those grids serve France only (RAF20 for IGN69, RAC23 for IGN78), so for any other place give --model or --grid)");
 			return 2;
 		}
 		double lonDeg = double.Parse(a[1], Inv);
@@ -216,8 +216,23 @@ internal static class GeoCli
 		}
 		else
 		{
-			heightModel = HeightModels.Find("EPSG:5720");
-			Console.WriteLine(Localization.F("cli.height.scope", "EPSG:5720 (IGN69), grid " + heightModel.Name));
+			// no country default: the grid that comes with Terra and covers the point is used, and for any other place the command says so (E342's reason) and how to give a grid
+			heightModel = null;
+			foreach (string shipped in new[] { "EPSG:5720", "EPSG:5721" })
+			{
+				IHeightModel candidate = HeightModels.TryFind(shipped);
+				if (candidate != null && candidate.TryGetSeparation(lonDeg, latDeg, out _))
+				{
+					heightModel = candidate;
+					break;
+				}
+			}
+			if (heightModel == null)
+			{
+				Console.Error.WriteLine(Localization.F("cli.height.nogrid", lonDeg.ToString("0.####", Inv), latDeg.ToString("0.####", Inv)));
+				return 2;
+			}
+			Console.WriteLine(Localization.F("cli.height.scope", heightModel.VerticalCrsId + " (" + heightModel.Name + ")"));
 		}
 		IHeightModel heightModel3 = heightModel;
 		if (!heightModel3.TryGetSeparation(lonDeg, latDeg, out var n))

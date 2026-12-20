@@ -47,7 +47,7 @@ If the plug-in is published in Rhino's package server, type `_PackageManager` in
 
 ### 4.2 The .rhi file
 
-Close Rhino. Double-click `terrain-builder-<version>.rhi`. Rhino's installer asks whether to install the plug-in. Say yes and restart Rhino. If double-clicking does nothing, say so in your report (step CO-3): this is the one layout that could not be tried without Rhino.
+Close Rhino. Double-click `terrain-builder-<version>.rhi`. Rhino's installer asks whether to install the plug-in. Say yes and restart Rhino. The `.rhi` and the `.yak` hold the same layout and the same files (the same bytes under two names; both carry the `LICENSE`): this is by design, because the builders know no other layout that Rhino's `.rhi` installer requires. If double-clicking does nothing, say so in your report (step CO-3): this is the one layout that could not be tried without Rhino, and the `.yak` does the same job.
 
 ### 4.3 The manual folder install
 

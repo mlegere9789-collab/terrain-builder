@@ -357,7 +357,9 @@ public static class DataOpsCommands
 				e.WriteLine(CliHelp.UsagePrefix + "terra aoi import <file.shp|file.geojson> [--crs EPSG:4326] [--job job.terrajob [--name N]]");
 				return 2;
 			}
-			AoiImportResult aoiImportResult2 = AoiImport.Load(list[0], (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null, (Opt(a, "--model-crs").Length > 0) ? Opt(a, "--model-crs") : "EPSG:2154");
+			string importJobPath = Opt(a, "--job");
+			string modelCrs = AoiModelCrs.Of(Opt(a, "--model-crs"), (importJobPath.Length > 0) ? TerraApi.LoadJob(importJobPath) : null);
+			AoiImportResult aoiImportResult2 = AoiImport.Load(list[0], (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null, modelCrs);
 			o.WriteLine($"{aoiImportResult2.Format}: {aoiImportResult2.Aois.Count} area(s); CRS {aoiImportResult2.Crs}");
 			foreach (Msg message in aoiImportResult2.Messages)
 			{
@@ -431,7 +433,7 @@ public static class DataOpsCommands
 				}
 				else if (Opt(a, "--file").Length > 0)
 				{
-					AoiImportResult aoiImportResult = AoiImport.Load(Opt(a, "--file"), (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null, (Opt(a, "--model-crs").Length > 0) ? Opt(a, "--model-crs") : "EPSG:2154");
+					AoiImportResult aoiImportResult = AoiImport.Load(Opt(a, "--file"), (Opt(a, "--crs").Length > 0) ? Opt(a, "--crs") : null, AoiModelCrs.Of(Opt(a, "--model-crs"), job));
 					aoi2 = aoiImportResult.Aois[Compat.Clamp(int.Parse(Opt(a, "--feature", "0"), Inv), 0, aoiImportResult.Aois.Count - 1)];
 				}
 				else

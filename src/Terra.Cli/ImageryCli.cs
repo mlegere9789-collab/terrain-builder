@@ -37,8 +37,8 @@ internal static class ImageryCli
 		string text2 = Opt(a, "--out", "");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine("terra imagery --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] [--out <dir>] [--resolution m_per_px] [--layer NAME] [--service URL] [--offline] [--cache <dir>] [--list]");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra imagery --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] [--out <dir>] [--resolution m_per_px] [--layer NAME] [--service URL] [--offline] [--cache <dir>] [--list]");
+			return 2;
 		}
 		double[] array;
 		try
@@ -47,13 +47,13 @@ internal static class ImageryCli
 		}
 		catch (FormatException)
 		{
-			Console.Error.WriteLine("--bbox needs four numbers");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + Localization.T("cli.err.bbox4"));
+			return 2;
 		}
 		if (array.Length != 4)
 		{
-			Console.Error.WriteLine("--bbox needs four numbers");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + Localization.T("cli.err.bbox4"));
+			return 2;
 		}
 		double xmin = array[0];
 		double ymin = array[1];
@@ -93,8 +93,8 @@ internal static class ImageryCli
 		}
 		catch (FormatException)
 		{
-			Console.Error.WriteLine("--resolution needs a number (metres per pixel)");
-			return 1;
+			Console.Error.WriteLine(CliHelp.UsagePrefix + Localization.T("cli.err.resolution"));
+			return 2;
 		}
 		catch (TerraException ex3)
 		{
