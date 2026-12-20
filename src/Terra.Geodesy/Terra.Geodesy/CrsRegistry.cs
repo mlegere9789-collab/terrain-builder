@@ -348,6 +348,66 @@ public static class CrsRegistry
 		return new ProjectedCrs("EPSG:" + key, e.GetProperty("n").GetString(), geographicCrs, projection, e.TryGetProperty("u", out value5) ? value5.GetDouble() : 1.0, FixAxis(e.GetProperty("ax").GetString()), Area(e), sphereRadius, null, list);
 	}
 
+	/// <summary>The raw registry entries of the projected CRS (code without prefix, entry): for the matching of a CRS DEFINITION to its registry code (<see cref="CrsIdentify"/>). The entries stay valid for the life of the process.</summary>
+	internal static IEnumerable<KeyValuePair<string, JsonElement>> ProjectedEntries()
+	{
+		Load();
+		foreach (JsonProperty item in _proj.EnumerateObject())
+		{
+			yield return new KeyValuePair<string, JsonElement>(item.Name, item.Value);
+		}
+	}
+
+	internal static IEnumerable<KeyValuePair<string, JsonElement>> VerticalEntries()
+	{
+		Load();
+		foreach (JsonProperty item in _vert.EnumerateObject())
+		{
+			yield return new KeyValuePair<string, JsonElement>(item.Name, item.Value);
+		}
+	}
+
+	internal static IEnumerable<KeyValuePair<string, JsonElement>> GeographicEntries()
+	{
+		Load();
+		foreach (JsonProperty item in _geog.EnumerateObject())
+		{
+			yield return new KeyValuePair<string, JsonElement>(item.Name, item.Value);
+		}
+	}
+
+	internal static bool TryGetGeographicEntry(string code, out JsonElement entry)
+	{
+		Load();
+		return _geog.TryGetProperty(code, out entry);
+	}
+
+	/// <summary>The ellipsoid with this EPSG ellipsoid code (7019 GRS 1980 ...), or false.</summary>
+	public static bool TryGetEllipsoid(string code, out Ellipsoid ellipsoid)
+	{
+		Load();
+		ellipsoid = null;
+		if (_ell.TryGetProperty(code, out JsonElement e))
+		{
+			ellipsoid = new Ellipsoid(e[0].GetString(), e[1].GetDouble(), e[2].GetDouble());
+			return true;
+		}
+		return false;
+	}
+
+	/// <summary>The geographic CRS whose datum has this EPSG datum code (6152 gives EPSG:4152, the CRS the registry keeps for that datum), or null.</summary>
+	public static string? GeographicCodeOfDatum(string datumCode)
+	{
+		foreach (KeyValuePair<string, JsonElement> g in GeographicEntries())
+		{
+			if (g.Value.TryGetProperty("dc", out JsonElement dc) && dc.ValueKind == JsonValueKind.String && dc.GetString() == datumCode && (!g.Value.TryGetProperty("dim", out JsonElement dim) || dim.GetInt32() == 2))
+			{
+				return g.Key;
+			}
+		}
+		return null;
+	}
+
 	public static IEnumerable<CrsInfo> All()
 	{
 		Load();

@@ -74,9 +74,9 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-4. Install without Yak
 
-**Do and expect:** In a terminal run `terra package install terrain-builder-<version>-rh8_0-any.yak` (the `terra` tool is in the package folder). It prints the folder it installs into (on Windows below `%APPDATA%\McNeel\Rhinoceros\packages\8.0\terrain-builder\<version>`, on a Mac below `~/Library/Application Support/McNeel/Rhinoceros/packages/8.0/terrain-builder/<version>`). Restart Rhino: the plug-in loads (`TerrainAbout`). `terra package uninstall` removes it.
+**Do and expect:** Unzip `TerrainBuilder-<version><label>-offline.zip` (for this package `TerrainBuilder-1.0.1-recovered-offline.zip`) and open a terminal in the unzipped folder: on **Windows** a Command Prompt, on a **Mac** the Terminal. Run `terra package install <path of>\terrain-builder-<version>-rh8_0-any.yak` (on a Mac `./terra package install <path of>/terrain-builder-<version>-rh8_0-any.yak`). On Windows `terra` is `terra.exe` of that folder, one program that needs nothing installed; if the folder does not hold it, `terra.cmd` does the same but needs the free .NET 8 Runtime from Microsoft. On a Mac it is the script `terra` (if the Mac says permission denied, run `chmod +x terra` once; it needs the .NET 8 Runtime too, not only the one inside Rhino). It prints the folder it installs into (on Windows below `%APPDATA%\McNeel\Rhinoceros\packages\8.0\terrain-builder\<version>`, on a Mac below `~/Library/Application Support/McNeel/Rhinoceros/packages/8.0/terrain-builder/<version>`). Restart Rhino: the plug-in loads (`TerrainAbout`). `terra package uninstall` removes it.
 
-**Send back:** the folder the tool printed and the output of `TerrainAbout`.
+**Send back:** the folder the tool printed, the output of `terra --version` (and which of `terra.exe`, `terra.cmd` or `./terra` you used; on Windows, whether Windows asked for confirmation before running `terra.exe`), and the output of `TerrainAbout`.
 
 ### CO-5. Self-test inside Rhino
 
@@ -1446,7 +1446,7 @@ Use Rhino 8 with a fresh document unless the step says otherwise. Steps EV-3 and
 
 ### EV-17. The command line
 
-**Do and expect:** In a terminal: `terra env --lat 52.09 --lon 5.12` prints a text report with E1050 messages and exit code 3 (nothing is allowed); `terra env --lat 52.09 --lon 5.12 --online --out report` writes the files; `terra env providers` lists the services and the consent text; `terra env cache --clear` empties the saved copies.
+**Do and expect:** In a terminal opened in the unzipped offline folder (Windows: `terra` is `terra.exe` or `terra.cmd`; Mac: `./terra`; see CO-4 for the .NET 8 Runtime they may need): `terra env --lat 52.09 --lon 5.12` prints a text report with E1050 messages and exit code 3 (nothing is allowed); `terra env --lat 52.09 --lon 5.12 --online --out report` writes the files; `terra env providers` lists the services and the consent text; `terra env cache --clear` empties the saved copies.
 
 **Send back:** the output and the exit codes.
 

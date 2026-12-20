@@ -64,7 +64,7 @@ public static class PointCloudAudit
 		List<string> list3 = list2.Select((CloudInfo c) => c.Vertical).Distinct().ToList();
 		if (list2.Count > 0)
 		{
-			list.Add(new AuditItem("A-03", "Vertical datum (point clouds)", (list3.Count == 1 && list3[0].Length > 0) ? "PASS" : ((list3.Count > 1) ? "BLOCK" : "INFO"), (list3.Count > 1) ? ("files declare different vertical systems: " + string.Join(", ", list3.Select((string v) => (v.Length != 0) ? v : "(none)"))) : ((list3[0].Length > 0) ? list3[0] : "not stated in the files; IGN69 (EPSG:5720) is assumed for mainland LiDAR HD"), (list3.Count > 1) ? Messages.E202(string.Join(" vs ", list3)) : null));
+			list.Add(new AuditItem("A-03", "Vertical datum (point clouds)", (list3.Count == 1 && list3[0].Length > 0) ? "PASS" : ((list3.Count > 1) ? "BLOCK" : "INFO"), (list3.Count > 1) ? ("files declare different vertical systems: " + string.Join(", ", list3.Select((string v) => (v.Length != 0) ? v : "(none)"))) : ((list3[0].Length > 0) ? list3[0] : "not stated in the files; heights are used as delivered and no vertical reference is assumed"), (list3.Count > 1) ? Messages.E202(string.Join(" vs ", list3)) : null));
 		}
 		list.AddRange(Census(list2, opt, selected));
 		List<string> list4 = new List<string>();

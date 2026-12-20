@@ -30,6 +30,7 @@ R=docs/recovered_1.0.0
 # documents, tutorial, samples
 cp "$R"/README.md "$R"/manifest.yml "$R"/manual.en.html "$R"/manual.fr.html "$OUT"/
 cp -r "$R"/tutorial "$R"/samples "$OUT"/
+cp LICENSE "$OUT"/   # the owner has not chosen a licence yet: the file says so (QC-2 F-12)
 cp docs/THIRD-PARTY-NOTICES.md "$OUT"/   # the ONE complete notices file (code, embedded data, services, licence texts); the recovered 1.0.0 one is a subset and is not shipped
 for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
 cp -r "$R"/integration "$OUT"/docs/
@@ -50,8 +51,18 @@ done
 cp "$OUT"/net7.0/* "$OUT"/net8.0/
 # command-line tool (net8.0): the tool and every Terra library it loads
 CLI=src/Terra.Cli/bin/Release/net8.0
-cp "$CLI"/terra "$CLI"/terra.dll "$CLI"/terra.pdb "$CLI"/terra.deps.json "$CLI"/terra.runtimeconfig.json "$OUT"/cli/
+cp "$CLI"/terra.dll "$CLI"/terra.pdb "$CLI"/terra.deps.json "$CLI"/terra.runtimeconfig.json "$OUT"/cli/   # NOT the apphost "terra": it is an ELF program of the build machine
 for d in "$CLI"/Terra.*.dll; do b=$(basename "$d" .dll); cp "$d" "$OUT"/cli/; [ -f "$CLI/$b.pdb" ] && cp "$CLI/$b.pdb" "$OUT"/cli/; done
+# how to start the tool on every OS (QC-2 F-01): terra.cmd (Windows) and terra (macOS, Linux) run cli/terra.dll with the .NET 8 runtime; terra.exe is the same tool as ONE self-contained
+# Windows x64 program that needs nothing installed (set TERRA_NO_EXE=1 to leave it out, e.g. without the NuGet runtime pack; the check then says so)
+cp scripts/launchers/terra.cmd scripts/launchers/terra "$OUT"/
+chmod 755 "$OUT"/terra
+if [ "${TERRA_NO_EXE:-0}" != 1 ]; then
+  WINPUB=$(mktemp -d)
+  dotnet publish src/Terra.Cli/Terra.Cli.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false --disable-build-servers -o "$WINPUB"
+  cp "$WINPUB"/terra.exe "$OUT"/terra.exe
+  rm -rf "$WINPUB"
+fi
 # the notices file is the one complete docs/THIRD-PARTY-NOTICES.md (copied above); the optional signing step runs before the checksums are written
 bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
@@ -60,14 +71,16 @@ TERRA="dotnet $OUT/cli/terra.dll"
 # Yak (.yak) and Rhino installer (.rhi) packages; the manifest url stays a placeholder until the owner names the project page
 $TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs --start-here "$OUT"
 # the offline zip: the folder, in a fixed order, no extra file attributes
-( cd dist && find "$NAME" -type f | LC_ALL=C sort | zip -X -q "$NAME.zip" -@ )
+# every entry gets the same fixed time (the yak and the rhi use 2026-01-01 too) so the zip is byte-identical from run to run; TZ=UTC because the zip format stores local time
+find "$OUT" -exec touch -h -d "2026-01-01 00:00:00 UTC" {} +
+( cd dist && find "$NAME" -type f | LC_ALL=C sort | TZ=UTC zip -X -q "$NAME.zip" -@ )
 # one list of checksums for the three files that leave the machine
 ( cd dist && sha256sum "$NAME.zip" "$YAK" "$RHI" > SHA256SUMS )
 # ---- checks
 echo "== yakcheck and rhicheck"
 $TERRA package check "dist/$YAK" "dist/$RHI"
 echo "== packcheck: the offline folder"
-for f in net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md SHA256SUMS.txt; do
+for f in LICENSE net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md SHA256SUMS.txt; do
   [ -f "$OUT/$f" ] || { echo "packcheck: missing $f" >&2; exit 2; }
 done
 for lib in Core Sun Flora Plants Materials Figures City Env AnyPlace Render Intent; do
@@ -78,6 +91,13 @@ for lib in Core Audit AnyPlace Install City Materials Env Render Pipeline; do
 done
 ( cd "$OUT" && sha256sum --quiet -c SHA256SUMS.txt ) || { echo "packcheck: a file of the folder does not match SHA256SUMS.txt" >&2; exit 2; }
 echo "packcheck: $(wc -l < "$OUT/SHA256SUMS.txt") files match SHA256SUMS.txt"
+echo "== packcheck: the offline folder starts on every OS and carries no build-machine path"
+NOEXE=""; [ "${TERRA_NO_EXE:-0}" = 1 ] && NOEXE="--no-exe"
+$TERRA package check-folder "$OUT" --build-root "$PWD" $NOEXE
+# the Python sample takes the DLLs from net7.0/ and the tutorial file from tutorial/ of the same unzipped folder (QC-2 F-14)
+if command -v python3 >/dev/null 2>&1; then
+  python3 -I "$OUT/samples/python/build_e1027.py" --where "$OUT" >/dev/null || { echo "packcheck: samples/python/build_e1027.py does not find its files in the package layout" >&2; exit 2; }
+fi
 echo "== packcheck: the zip"
 ( cd dist && sha256sum --quiet -c SHA256SUMS ) || { echo "packcheck: dist/SHA256SUMS does not match" >&2; exit 2; }
 SCRATCH=$(mktemp -d)

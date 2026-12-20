@@ -30,5 +30,7 @@
     <None Include="Sun/Data/**" CopyToOutputDirectory="PreserveNewest" />
     <!-- datum-shift reference values generated from PROJ (pyproj) by tools/CrsRef/validate_datum.py -->
     <None Include="Geodesy/Data/**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- WKT texts of real coordinate systems in three dialects, written by pyproj (PROJ 9.8.1), with and without their identifiers (FixG) -->
+    <None Include="FixG/Data/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

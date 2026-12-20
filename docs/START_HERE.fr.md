@@ -39,7 +39,7 @@ Rien n'y appartient à un seul pays. Vous dites où, et il travaille avec ce qui
 
 ## 4. Installation
 
-Vous avez l'une de ces trois choses : un paquet `.yak`, un fichier `.rhi`, ou le dossier hors ligne (le dossier décompressé `TerrainBuilder-<version>-offline`). Choisissez une seule façon ; ne les mélangez pas.
+Vous avez l'une de ces trois choses : un paquet `.yak`, un fichier `.rhi`, ou le dossier hors ligne (le dossier décompressé `TerrainBuilder-<version><label>-offline` : `<label>` est vide pour une version publiée et vaut `-recovered` pour cet arbre reconstruit : le nom du fichier zip que vous avez reçu l'indique). Choisissez une seule façon ; ne les mélangez pas.
 
 ### 4.1 Le paquet Yak (Gestionnaire de paquets)
 
@@ -57,7 +57,7 @@ Décompressez le paquet hors ligne **une seule fois**, dans un dossier que vous 
 - `net7.0` pour Rhino 8.0 à 8.19,
 - `net48` pour l'environnement .NET Framework sous Windows.
 
-Redémarrez Rhino. Le même paquet contient `TerrainBuilder.Gh.gha`, les composants Grasshopper (étape CO-16). Un petit outil en ligne de commande, `terra`, est dans le dossier `cli` ; vous n'en avez pas besoin pour utiliser le plug-in.
+Redémarrez Rhino. Le même paquet contient `TerrainBuilder.Gh.gha`, les composants Grasshopper (étape CO-16). Le dossier hors ligne contient aussi un petit outil en ligne de commande, `terra` ; vous n'en avez pas besoin pour utiliser le plug-in. Sous **Windows**, ouvrez une invite de commandes dans ce dossier et tapez `terra help` : cela lance `terra.exe`, un programme unique qui n'a rien besoin d'installer (si le dossier n'a pas de `terra.exe`, `terra.cmd` lance le même outil mais demande le Runtime .NET 8 gratuit de Microsoft). Sur **Mac ou Linux**, tapez `./terra help` (il demande aussi le Runtime .NET 8 ; si le système répond « permission refusée », lancez une fois `chmod +x terra`).
 
 ### 4.4 App Control sous Windows
 

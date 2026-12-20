@@ -3,110 +3,102 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Terra.Geodesy;
 
 namespace Terra.IO;
 
+/// <summary>
+/// The coordinate system a LAS / LAZ / COPC file declares: its OGC WKT record (2112) and its GeoKey records (34735 to 34737).
+/// A definition is recognised by what it is (<see cref="CrsIdentify"/>): an EPSG identifier when it has one, otherwise the registry entry that has the same projection, parameters, ellipsoid and unit
+/// (an ESRI-style WKT without any identifier is the common case), otherwise the definition itself, kept as a custom coordinate system. Nothing is assumed from a country or a place name.
+/// </summary>
 public static class LasCrs
 {
 	public static (string Horizontal, string Vertical, string Basis) Parse(IReadOnlyList<LasVlr> vlrs)
 	{
-		string text = "";
-		string text2 = "";
-		string item = "";
-		LasVlr lasVlr = vlrs.FirstOrDefault((LasVlr x) => x.UserId == "LASF_Projection" && x.RecordId == 2112);
-		if (lasVlr != null)
+		string horizontal = "";
+		string vertical = "";
+		string basis = "";
+		LasVlr wktRecord = vlrs.FirstOrDefault((LasVlr x) => x.UserId == "LASF_Projection" && x.RecordId == 2112);
+		if (wktRecord != null)
 		{
-			string text3 = Encoding.UTF8.GetString(lasVlr.Data).TrimEnd('\0');
-			string text4 = Segment(text3, new string[2] { "PROJCRS[", "PROJCS[" });
-			string text5 = Segment(text3, new string[3] { "VERTCRS[", "VERT_CS[", "VERTICALCRS[" });
-			if (text4 != null)
+			string wkt = Encoding.UTF8.GetString(wktRecord.Data).TrimEnd('\0');
+			string? projected = Segment(wkt, new string[2] { "PROJCRS[", "PROJCS[" });
+			string? geographic = projected == null ? Segment(wkt, new string[5] { "GEOGCRS[", "GEOGCS[", "GEODCRS[", "GEODETICCRS[", "GEOGRAPHICCRS[" }) : null;
+			string? vert = Segment(wkt, new string[3] { "VERTCRS[", "VERT_CS[", "VERTICALCRS[" });
+			string? horizontalText = projected ?? geographic;
+			if (horizontalText != null)
 			{
-				string text6 = LastId(text4);
-				if (text6 != null)
+				CrsIdentification? id = CrsIdentify.FromWkt(horizontalText);
+				if (id != null)
 				{
-					text = "EPSG:" + text6;
-					item = "WKT record";
-				}
-				else if (Regex.IsMatch(text4, "Lambert-93|RGF93", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant) && text4.Contains("Lambert"))
-				{
-					text = "EPSG:2154";
-					item = "WKT record (name)";
+					horizontal = id.Crs;
+					basis = "WKT record" + (id.Matched ? (id.Basis.StartsWith("its own identifier", StringComparison.Ordinal) ? "" : " (" + id.Basis + ")") : " (" + id.Basis + ")");
 				}
 			}
-			if (text5 != null)
+			if (vert != null)
 			{
-				string text7 = LastId(text5);
-				if (text7 != null)
+				CrsIdentification? vid = CrsIdentify.VerticalFromWkt(vert);
+				if (vid != null)
 				{
-					text2 = "EPSG:" + text7;
-				}
-				else if (Regex.IsMatch(text5, "IGN69|NGF", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-				{
-					text2 = "EPSG:5720";
-				}
-			}
-			else if (Regex.IsMatch(text3, "IGN69|NGF-IGN69", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-			{
-				text2 = "EPSG:5720";
-			}
-		}
-		LasVlr lasVlr2 = vlrs.FirstOrDefault((LasVlr x) => x.UserId == "LASF_Projection" && x.RecordId == 34735);
-		if (lasVlr2 != null && lasVlr2.Data.Length >= 8)
-		{
-			int num = BitConverter.ToUInt16(lasVlr2.Data, 6);
-			for (int i = 0; i < num && 8 + 8 * i + 8 <= lasVlr2.Data.Length; i++)
-			{
-				int num2 = BitConverter.ToUInt16(lasVlr2.Data, 8 + 8 * i);
-				ushort num3 = BitConverter.ToUInt16(lasVlr2.Data, 10 + 8 * i);
-				int num4 = BitConverter.ToUInt16(lasVlr2.Data, 14 + 8 * i);
-				if (num3 == 0)
-				{
-					if (num2 == 3072 && num4 != 32767 && text.Length == 0)
-					{
-						text = "EPSG:" + num4;
-						item = "GeoKeyDirectory";
-					}
-					if (num2 == 4096 && num4 != 32767 && text2.Length == 0)
-					{
-						text2 = "EPSG:" + num4;
-					}
+					vertical = vid.Crs;
 				}
 			}
 		}
-		return (Horizontal: text, Vertical: text2, Basis: item);
+		LasVlr keys = vlrs.FirstOrDefault((LasVlr x) => x.UserId == "LASF_Projection" && x.RecordId == 34735);
+		if (keys != null && keys.Data.Length >= 8)
+		{
+			GeoKeyDirectory directory = GeoKeyDirectory.Parse(Shorts(keys.Data), Doubles(vlrs.FirstOrDefault((LasVlr x) => x.UserId == "LASF_Projection" && x.RecordId == 34736)), Ascii(vlrs.FirstOrDefault((LasVlr x) => x.UserId == "LASF_Projection" && x.RecordId == 34737)));
+			int projectedCode = directory.Short(3072, 0);
+			if (horizontal.Length == 0 && projectedCode > 0 && projectedCode != GeoKeyCrs.UserDefined)
+			{
+				horizontal = "EPSG:" + projectedCode;
+				basis = "GeoKeyDirectory";
+			}
+			else if (horizontal.Length == 0 && GeoKeyCrs.IsUserDefinedProjected(directory))
+			{
+				CrsIdentification? id = GeoKeyCrs.Identify(directory, directory.Text(1026), out string _);
+				if (id != null)
+				{
+					horizontal = id.Crs;
+					basis = "GeoKeyDirectory (" + id.Basis + ")";
+				}
+			}
+			int verticalCode = directory.Short(4096, 0);
+			if (vertical.Length == 0 && verticalCode > 0 && verticalCode != GeoKeyCrs.UserDefined)
+			{
+				vertical = "EPSG:" + verticalCode;
+			}
+		}
+		return (Horizontal: horizontal, Vertical: vertical, Basis: basis);
 	}
 
-	private static string? LastId(string seg)
+	private static List<long> Shorts(byte[] data)
 	{
-		// only an identifier that belongs to the segment itself counts: the AUTHORITY of a UNIT (9001 metre, 9002 foot) or of a
-		// datum inside the segment is not the code of the coordinate system
-		string result = null;
-		foreach (Match item in Regex.Matches(seg, "(?:ID|AUTHORITY)\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d+)\"?\\s*\\]", RegexOptions.CultureInvariant))
+		List<long> list = new List<long>(data.Length / 2);
+		for (int i = 0; i + 1 < data.Length; i += 2)
 		{
-			int depth = 0;
-			bool inString = false;
-			for (int k = 0; k < item.Index; k++)
+			list.Add(BitConverter.ToUInt16(data, i));
+		}
+		return list;
+	}
+
+	private static List<double> Doubles(LasVlr? record)
+	{
+		List<double> list = new List<double>();
+		if (record != null)
+		{
+			for (int i = 0; i + 7 < record.Data.Length; i += 8)
 			{
-				char ch = seg[k];
-				if (ch == '"')
-				{
-					inString = !inString;
-				}
-				else if (!inString && ch == '[')
-				{
-					depth++;
-				}
-				else if (!inString && ch == ']')
-				{
-					depth--;
-				}
-			}
-			if (depth == 1)
-			{
-				result = item.Groups[1].Value;
+				list.Add(BitConverter.ToDouble(record.Data, i));
 			}
 		}
-		return result;
+		return list;
+	}
+
+	private static string Ascii(LasVlr? record)
+	{
+		return record == null ? "" : Encoding.ASCII.GetString(record.Data);
 	}
 
 	private static string? Segment(string w, string[] keys)

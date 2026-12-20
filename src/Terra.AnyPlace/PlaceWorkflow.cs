@@ -69,16 +69,23 @@ public static class PlaceWorkflow
 			notes.Insert(0, AnyPlaceMessages.I1047(crs.Epsg, UtmZones.Label(fix.Lat, fix.Lon)));
 		}
 		SourceCrsStatus status = ModelCrs.Classify(crs.Epsg);
+		// a plane in feet (any unit but the metre) is fine: the square is laid out in the unit of that coordinate system and the pipeline converts the job to metres; only a system that is not a plane at all (degrees) is refused
+		double unit = 1.0;
 		if (status == SourceCrsStatus.NotMetric)
 		{
-			throw new TerraException(PolicyMessages.E207(crs.Epsg, "the area around the place"));
+			if (CrsUnits.FactorsOf(crs.Epsg).Horizontal == 1.0 || !(ModelCrs.TryResolve(crs.Epsg) is ICrs named && (named is ProjectedCrs || (named is CompoundCrs compound && compound.Horizontal is ProjectedCrs))))
+			{
+				throw new TerraException(PolicyMessages.E207(crs.Epsg, "the area around the place"));
+			}
+			unit = CrsUnits.FactorsOf(crs.Epsg).Horizontal;
 		}
 		if (status == SourceCrsStatus.Unknown || status == SourceCrsStatus.Missing)
 		{
 			throw new TerraException(GeodesyMessages.E341(crs.Epsg));
 		}
 		(double x, double y) = ModelCrs.FromLonLat(crs.Epsg, fix.Lon, fix.Lat);
-		Aoi aoi = Aoi.Rect(x - sideM / 2.0, y - sideM / 2.0, x + sideM / 2.0, y + sideM / 2.0, "Place");
+		double half = sideM / 2.0 / unit;
+		Aoi aoi = Aoi.Rect(x - half, y - half, x + half, y + half, "Place");
 		return new PlaceArea(aoi, crs, x, y, notes);
 	}
 

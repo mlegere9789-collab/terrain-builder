@@ -20,7 +20,10 @@ internal static class AnyPlaceCli
 	{
 		try
 		{
-			Localization.French = Array.IndexOf(a, "--lang") >= 0 && Opt(a, "--lang", "en").StartsWith("fr", StringComparison.OrdinalIgnoreCase);
+			if (Array.IndexOf(a, "--lang") >= 0)
+			{
+				Localization.French = Opt(a, "--lang", "en").StartsWith("fr", StringComparison.OrdinalIgnoreCase);
+			}
 			switch (a[0])
 			{
 			case "place":
@@ -309,6 +312,23 @@ internal static class AnyPlaceCli
 			}
 			return bad == 0 ? 0 : 2;
 		}
+		case "check-folder":
+		{
+			// the offline folder of the package: runnable entry for every OS, no native program of the build machine, guides that name the entry, no build-machine path in any file
+			string folder = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--build-root", "\u0001"));
+			if (folder == null)
+			{
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package check-folder <offline folder> [--build-root <folder the package was built from>] [--no-exe]");
+				return 2;
+			}
+			List<Terra.Install.PackageFinding> findings = Terra.Install.OfflineFolderChecker.Check(folder, Terra.Install.OfflineFolderChecker.DefaultForbidden(Opt(a, "--build-root", "")), !Flag(a, "--no-exe"));
+			foreach (Terra.Install.PackageFinding finding in findings)
+			{
+				Console.WriteLine((finding.Error ? "ERROR " : "note  ") + finding.Code + " " + finding.Text);
+			}
+			Console.WriteLine(findings.Any(x => x.Error) ? "offline folder: NOT ready to ship" : "offline folder: runnable on Windows, macOS and Linux; no build-machine path in any file");
+			return findings.Any(x => x.Error) ? 2 : 0;
+		}
 		case "install":
 		{
 			string pkg = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--root", "\u0001"));
@@ -336,7 +356,7 @@ internal static class AnyPlaceCli
 			return 0;
 		}
 		default:
-			Console.WriteLine("terra package manifest|build|check|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
+			Console.WriteLine("terra package manifest|build|check|check-folder|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
 			return verb == "help" ? 0 : 1;
 		}
 	}

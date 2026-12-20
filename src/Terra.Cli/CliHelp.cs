@@ -59,7 +59,7 @@ internal static class CliHelp
 		new CliVerb("materials", "world", new[] { "terra materials list [--lang en|fr] [--category Roof] [--search brick]", "terra materials bake <id> <folder>", "terra materials ask \"<request>\"", "terra materials sky <id> <file.hdr>" }),
 		new CliVerb("render", "world", new[] { "terra render image|export|animate|modes [--lat N --lon N] [--date yyyy-MM-dd] [--time HH:mm] [--quality draft|good|best] [--width px] [--lang en|fr]" }),
 		new CliVerb("do", "world", new[] { "terra do \"request\" [--lang en|fr] [--today yyyy-MM-dd] [--site lat,lon] [--select person|tree|lawn|building|wall|roof] [--trace]" }),
-		new CliVerb("package", "tools", new[] { "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png]", "terra package check <file.yak|file.rhi>", "terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]", "terra package uninstall [--root packages-folder] [--version v]" }),
+		new CliVerb("package", "tools", new[] { "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png]", "terra package check <file.yak|file.rhi>", "terra package check-folder <offline folder> [--build-root dir] [--no-exe]", "terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]", "terra package uninstall [--root packages-folder] [--version v]" }),
 		new CliVerb("selftest", "dev", new[] { "terra selftest" }),
 		new CliVerb("bench", "dev", new[] { "terra bench" }),
 		new CliVerb("known-answer", "dev", new[] { "terra known-answer [--nodes 101] [--step 0.5]" }),

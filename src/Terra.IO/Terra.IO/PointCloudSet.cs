@@ -44,6 +44,18 @@ public sealed class PointCloudSet : IDisposable
 				{
 					text2 = "";
 				}
+				// a coordinate system whose unit is not the metre (feet ...): the points are presented in metres from here on, with the metre equivalent of the same projection
+				IPointCloudSource raw = pointCloudSource;
+				Terra.Geodesy.CrsUnitFactors units = Terra.Geodesy.CrsUnits.FactorsOf(text, text2);
+				string originalCrs = "";
+				if (units.NeedsConversion)
+				{
+					originalCrs = text;
+					pointCloudSource = new UnitScaledPointCloud(pointCloudSource, units, text);
+					text = pointCloudSource.Crs;
+					text2 = Terra.Geodesy.CrsUnits.MetreEquivalent(text2);
+					crsBasis += (crsBasis.Length > 0 ? "; " : "") + "converted from " + Terra.Geodesy.CrsUnits.DescribeUnit(units.Horizontal) + " to metres";
+				}
 				PointCensus census2 = null;
 				if (census)
 				{
@@ -51,7 +63,7 @@ public sealed class PointCloudSet : IDisposable
 				}
 				pointCloudSet.Files.Add(pointCloudSource);
 				int classlessAs = ((!pointCloudSource.HasClassification) ? Math.Max(0, Math.Min(255, options?.ClasslessAs ?? 2)) : 0);
-				pointCloudSet.Infos.Add(new CloudInfo(item, fileName, (pointCloudSource as PointCloudFile)?.Header, pointCloudSource.IsCompressedLaz(), pointCloudSource is PointCloudFile pointCloudFile && pointCloudFile.IsCopc, sha, text, crsBasis, text2, census2, name, null, num, pointCloudSource.FormatName, pointCloudSource.PointCount, pointCloudSource.Bounds, flag, pointCloudSource.HasClassification, classlessAs, (pointCloudSource as PlyPointCloud)?.FaceCount ?? 0));
+				pointCloudSet.Infos.Add(new CloudInfo(item, fileName, (raw as PointCloudFile)?.Header, raw.IsCompressedLaz(), raw is PointCloudFile pointCloudFile && pointCloudFile.IsCopc, sha, text, crsBasis, text2, census2, name, null, num, pointCloudSource.FormatName, pointCloudSource.PointCount, pointCloudSource.Bounds, flag, pointCloudSource.HasClassification, classlessAs, (raw as PlyPointCloud)?.FaceCount ?? 0, units.Horizontal, units.Vertical, originalCrs));
 			}
 			catch (TerraException ex)
 			{

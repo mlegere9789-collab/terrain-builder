@@ -7,6 +7,8 @@
          CS8981 lower-case type names of the recovered 1.0.0 code; CS8632 the nullable annotations (?) of files in projects where Nullable is disabled.
          Obsolete-API (CS0618, CS0612), member-hiding (CS0108, CS0114) and unreachable-override (CS0809) warnings are ON: the Rhino layer must not call obsolete RhinoCommon without a reason (see src/Terra.Rhino/Directory.Build.props). -->
     <NoWarn>$(NoWarn);NU1701;NETSDK1138;CS8981;CS8632</NoWarn>
+    <!-- a new call of an obsolete RhinoCommon API, or a member that hides an inherited one by accident, stops the build instead of hiding in a list of warnings -->
+    <WarningsAsErrors>$(WarningsAsErrors);CS0618;CS0612;CS0108;CS0114;CS0809</WarningsAsErrors>
     <!-- reproducible build: the same source gives the same bytes from any clone directory. The repository root is mapped to /_/ so no developer path reaches an assembly, a .pdb or a generated file. -->
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
