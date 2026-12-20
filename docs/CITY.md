@@ -34,7 +34,7 @@ public interface ICityFootprintProvider { string Id { get; } IList<Polygon> Fetc
 
 ## Verification done here
 
-- 700+ unit tests (`tests/Terra.Tests.Unit/City`), traceability rows `FM1-xx` in `docs/traceability_expansion.json`.
+- About 660 unit tests (theory cases counted) (`tests/Terra.Tests.Unit/City`), traceability rows `FM1-xx` in `docs/traceability_expansion.json`.
 - A matrix of 21 labelled places in 13 countries (metres, feet, US survey feet; classified and unclassified; eight scene styles): every object found with its kind, outline overlap at least 0.9 (0.8 unclassified), heights within 0.4 m, roof forms exact, every solid closed.
 - Real LiDAR: a 110,000-point trim of the Autzen survey (Oregon, feet, WKT without an EPSG code, ground-only classes), tests/data/PROVENANCE.md.
 - The exporters were also opened with independent programs once (`scripts/validate_city_exports.py`): ezdxf (DXF audit: 0 errors), trimesh (OBJ, glTF, GLB), IfcOpenShell (IFC4 schema and geometry of every product), cjio (CityJSON 1.1). cjio's `validate` needs the compiled `cjvalpy`, which is not installable here; the structural validation of CityJSON is the in-repo check.
