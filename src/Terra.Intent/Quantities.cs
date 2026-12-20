@@ -1,0 +1,447 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+namespace Terra.Intent;
+
+public enum UnitKind
+{
+	None,
+	Length,
+	Angle,
+	Percent,
+	/// <summary>A span of time that can be an age (years, months, days).</summary>
+	Duration,
+	/// <summary>Hours and minutes of a clock or a span (kept apart from ages).</summary>
+	ShortTime,
+	/// <summary>A plain count: 20 trees, a dozen people.</summary>
+	Count
+}
+
+/// <summary>A number with its unit, converted to SI: metres, degrees, percent as written, years, seconds.</summary>
+public sealed class Quantity
+{
+	public double Value;
+
+	/// <summary>Value in metres, degrees, percent, years or seconds depending on Kind.</summary>
+	public double Si;
+
+	public UnitKind Kind;
+
+	public string UnitText = "";
+
+	/// <summary>Index of the first and last token of the number and its unit.</summary>
+	public int First;
+
+	public int Last;
+
+	public NumberValue Num;
+
+	/// <summary>The number was spelled out (twenty, vingt-cinq).</summary>
+	public bool Spelled;
+
+	/// <summary>Set when the notation could be read two ways (1.500).</summary>
+	public bool Ambiguous;
+
+	public double AlternativeSi = double.NaN;
+
+	/// <summary>Feet and inches (or metres and centimetres) written together.</summary>
+	public bool Compound;
+
+	/// <summary>The inch or foot sign was used (5'10").</summary>
+	public bool PrimeUnits;
+
+	public bool IsInteger => Math.Abs(Value - Math.Round(Value)) < 1e-9;
+
+	public override string ToString() => Value.ToString("R", CultureInfo.InvariantCulture) + " " + UnitText;
+}
+
+/// <summary>Numbers written as words in English and French (up to 999 999).</summary>
+public static class NumberWords
+{
+	private static readonly Dictionary<string, int> Small = new Dictionary<string, int>
+	{
+		{ "zero", 0 }, { "one", 1 }, { "two", 2 }, { "three", 3 }, { "four", 4 }, { "five", 5 }, { "six", 6 }, { "seven", 7 }, { "eight", 8 }, { "nine", 9 }, { "ten", 10 }, { "eleven", 11 }, { "twelve", 12 }, { "thirteen", 13 },
+		{ "fourteen", 14 }, { "fifteen", 15 }, { "sixteen", 16 }, { "seventeen", 17 }, { "eighteen", 18 }, { "nineteen", 19 },
+		{ "un", 1 }, { "une", 1 }, { "deux", 2 }, { "trois", 3 }, { "quatre", 4 }, { "cinq", 5 }, { "sept", 7 }, { "huit", 8 }, { "neuf", 9 }, { "dix", 10 }, { "onze", 11 }, { "douze", 12 }, { "treize", 13 }, { "quatorze", 14 },
+		{ "quinze", 15 }, { "seize", 16 }
+	};
+
+	private static readonly Dictionary<string, int> Tens = new Dictionary<string, int>
+	{
+		{ "twenty", 20 }, { "thirty", 30 }, { "forty", 40 }, { "fifty", 50 }, { "sixty", 60 }, { "seventy", 70 }, { "eighty", 80 }, { "ninety", 90 },
+		{ "vingt", 20 }, { "vingts", 20 }, { "trente", 30 }, { "quarante", 40 }, { "cinquante", 50 }, { "soixante", 60 }
+	};
+
+	public static bool IsNumberWord(string fold)
+	{
+		return Small.ContainsKey(fold) || Tens.ContainsKey(fold) || fold == "hundred" || fold == "thousand" || fold == "cent" || fold == "cents" || fold == "mille" || fold == "dozen" || fold == "douzaine" || fold == "dizaine";
+	}
+
+	/// <summary>Reads a spelled number at the token, returning its value and the number of tokens used. "un/une/one" count only when allowArticle is set (they are also the article).</summary>
+	public static bool TryRead(IList<Tok> toks, int at, bool allowArticle, out double value, out int length)
+	{
+		value = 0;
+		length = 0;
+		if (at >= toks.Count || toks[at].Kind != TokKind.Word)
+		{
+			return false;
+		}
+		int i = at;
+		string first = toks[at].Fold;
+		if (first == "a" && at + 1 < toks.Count && (toks[at + 1].Fold == "dozen" || toks[at + 1].Fold == "hundred" || toks[at + 1].Fold == "thousand"))
+		{
+			i = at + 1;
+		}
+		else if (!IsNumberWord(first))
+		{
+			return false;
+		}
+		if ((first == "un" || first == "une" || first == "one") && !allowArticle)
+		{
+			bool bigNext = at + 1 < toks.Count && (toks[at + 1].Fold == "cent" || toks[at + 1].Fold == "mille" || toks[at + 1].Fold == "douzaine" || toks[at + 1].Fold == "dizaine" || toks[at + 1].Fold == "hundred" || toks[at + 1].Fold == "thousand" || toks[at + 1].Fold == "dozen");
+			if (!bigNext)
+			{
+				return false;
+			}
+		}
+		long total = 0, cur = 0;
+		int lastUsed = at - 1;
+		bool any = false;
+		for (; i < toks.Count; i++)
+		{
+			Tok t = toks[i];
+			if (t.Kind != TokKind.Word)
+			{
+				break;
+			}
+			string w = t.Fold;
+			if ((w == "and" || w == "et") && any && i + 1 < toks.Count && toks[i + 1].Kind == TokKind.Word && IsNumberWord(toks[i + 1].Fold) && toks[i + 1].Fold != "dozen")
+			{
+				continue;
+			}
+			long low = cur % 100;
+			if (Small.TryGetValue(w, out int sv))
+			{
+				if (w == "zero" && any)
+				{
+					break;
+				}
+				bool ok = low == 0 || (low >= 20 && low % 10 == 0 && sv < 10) || ((low == 60 || low == 80) && sv >= 10 && sv < 20);
+				if (!ok)
+				{
+					break;
+				}
+				if ((w == "quatre") && i + 1 < toks.Count && (toks[i + 1].Fold == "vingt" || toks[i + 1].Fold == "vingts") && low == 0)
+				{
+					cur += 80;
+					i++;
+					lastUsed = i;
+					any = true;
+					continue;
+				}
+				cur += sv;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			if (Tens.TryGetValue(w, out int tv))
+			{
+				if (low != 0)
+				{
+					break;
+				}
+				cur += tv;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			if (w == "hundred" || w == "cent" || w == "cents")
+			{
+				if (low != 0 || cur % 1000 >= 100)
+				{
+					break;
+				}
+				long hundreds = cur % 1000;
+				cur = cur - hundreds + (hundreds == 0 ? 1 : hundreds) * 100;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			if (w == "thousand" || w == "mille")
+			{
+				if (total != 0)
+				{
+					break;
+				}
+				total = (cur == 0 ? 1 : cur) * 1000;
+				cur = 0;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			if (w == "dozen" || w == "douzaine")
+			{
+				cur = (cur == 0 ? 1 : cur) * 12;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			if (w == "dizaine")
+			{
+				cur = (cur == 0 ? 1 : cur) * 10;
+				lastUsed = i;
+				any = true;
+				continue;
+			}
+			break;
+		}
+		if (!any)
+		{
+			return false;
+		}
+		value = total + cur;
+		length = lastUsed - at + 1;
+		return length > 0;
+	}
+}
+
+/// <summary>Units of length, angle, percent and time in English and French, with exact factors.</summary>
+public static class UnitTable
+{
+	public const double MetresPerFoot = 0.3048;
+
+	public const double MetresPerInch = 0.0254;
+
+	public const double MetresPerYard = 0.9144;
+
+	private sealed class U
+	{
+		public UnitKind Kind;
+
+		public double Factor;
+
+		public string Name;
+	}
+
+	private static readonly Dictionary<string, U> Units = Build();
+
+	private static Dictionary<string, U> Build()
+	{
+		Dictionary<string, U> d = new Dictionary<string, U>(StringComparer.Ordinal);
+		void Add(UnitKind k, double f, string name, params string[] words)
+		{
+			foreach (string w in words)
+			{
+				d[w] = new U { Kind = k, Factor = f, Name = name };
+			}
+		}
+		Add(UnitKind.Length, 1.0, "m", "m", "metre", "metres", "meter", "meters", "metrique");
+		Add(UnitKind.Length, 0.01, "cm", "cm", "centimetre", "centimetres", "centimeter", "centimeters");
+		Add(UnitKind.Length, 0.001, "mm", "mm", "millimetre", "millimetres", "millimeter", "millimeters");
+		Add(UnitKind.Length, 1000.0, "km", "km", "kilometre", "kilometres", "kilometer", "kilometers");
+		Add(UnitKind.Length, MetresPerFoot, "ft", "ft", "foot", "feet", "pied", "pieds");
+		Add(UnitKind.Length, MetresPerInch, "in", "in", "inch", "inches", "pouce", "pouces");
+		Add(UnitKind.Length, MetresPerYard, "yd", "yd", "yds", "yard", "yards");
+		Add(UnitKind.Angle, 1.0, "deg", "deg", "degs", "degree", "degrees", "degre", "degres");
+		Add(UnitKind.Angle, 180.0 / Math.PI, "rad", "rad", "radian", "radians");
+		Add(UnitKind.Percent, 1.0, "%", "percent", "pourcent", "pourcents", "pct");
+		Add(UnitKind.Duration, 1.0, "years", "year", "years", "yr", "yrs", "an", "ans", "annee", "annees", "yo");
+		Add(UnitKind.Duration, 1.0 / 12.0, "months", "month", "months", "mois");
+		Add(UnitKind.Duration, 1.0 / 52.1775, "weeks", "week", "weeks", "semaine", "semaines");
+		Add(UnitKind.Duration, 1.0 / 365.25, "days", "day", "days", "jour", "jours");
+		Add(UnitKind.ShortTime, 3600.0, "hours", "hour", "hours", "heure", "heures", "hr", "hrs");
+		Add(UnitKind.ShortTime, 60.0, "min", "minute", "minutes", "min", "mn");
+		return d;
+	}
+
+	public static bool IsUnitWord(string fold) => Units.ContainsKey(fold);
+
+	public static bool TryUnit(string fold, out UnitKind kind, out double factor, out string name)
+	{
+		if (Units.TryGetValue(fold, out U u))
+		{
+			kind = u.Kind;
+			factor = u.Factor;
+			name = u.Name;
+			return true;
+		}
+		kind = UnitKind.None;
+		factor = 1;
+		name = "";
+		return false;
+	}
+}
+
+/// <summary>Finds every quantity in the tokens: digits or spelled numbers, with units, compound lengths (5 ft 10 in, 6'2", 1 m 80) and percentages.</summary>
+public static class QuantityFinder
+{
+	public static List<Quantity> Find(IList<Tok> toks)
+	{
+		List<Quantity> result = new List<Quantity>();
+		int i = 0;
+		while (i < toks.Count)
+		{
+			Tok t = toks[i];
+			Quantity q = null;
+			int next = i + 1;
+			if (t.Kind == TokKind.Number)
+			{
+				q = new Quantity { Value = t.Num.Value, Si = t.Num.Value, Num = t.Num, First = i, Last = i, Ambiguous = t.Num.Ambiguous };
+				if (t.Num.Ambiguous)
+				{
+					q.AlternativeSi = t.Num.Alternative;
+				}
+			}
+			else if (t.Kind == TokKind.Word && NumberWords.IsNumberWord(t.Fold) || (t.Kind == TokKind.Word && t.Fold == "a" && i + 1 < toks.Count && (toks[i + 1].Fold == "dozen" || toks[i + 1].Fold == "hundred")))
+			{
+				bool unitNext = false;
+				if (NumberWords.TryRead(toks, i, true, out double v0, out int len0))
+				{
+					unitNext = i + len0 < toks.Count && toks[i + len0].Kind == TokKind.Word && UnitTable.IsUnitWord(toks[i + len0].Fold);
+				}
+				if (NumberWords.TryRead(toks, i, unitNext, out double v, out int len))
+				{
+					q = new Quantity { Value = v, Si = v, First = i, Last = i + len - 1, Spelled = true, Num = new NumberValue { Value = v } };
+					next = i + len;
+				}
+			}
+			if (q == null)
+			{
+				i++;
+				continue;
+			}
+			Attach(toks, q, ref next, result);
+			result.Add(q);
+			i = Math.Max(next, i + 1);
+		}
+		return result;
+	}
+
+	private static void Attach(IList<Tok> toks, Quantity q, ref int next, List<Quantity> result)
+	{
+		int k = q.Last + 1;
+		if (k >= toks.Count)
+		{
+			q.Kind = UnitKind.None;
+			next = k;
+			return;
+		}
+		Tok u = toks[k];
+		if (u.Kind == TokKind.Symbol)
+		{
+			if (u.Raw == "%")
+			{
+				Set(q, UnitKind.Percent, 1.0, "%", k);
+				next = k + 1;
+				return;
+			}
+			if (u.Raw == "\u00B0")
+			{
+				Set(q, UnitKind.Angle, 1.0, "deg", k);
+				next = k + 1;
+				return;
+			}
+			if (u.Raw == "'")
+			{
+				Set(q, UnitKind.Length, UnitTable.MetresPerFoot, "ft", k);
+				q.PrimeUnits = true;
+				next = k + 1;
+				// 6'2" or 6'2
+				if (next < toks.Count && toks[next].Kind == TokKind.Number && toks[next].Num.Value < 12 && !toks[next].Num.Ambiguous)
+				{
+					q.Si += toks[next].Num.Value * UnitTable.MetresPerInch;
+					q.Last = next;
+					q.Compound = true;
+					next++;
+					if (next < toks.Count && toks[next].IsSym("\""))
+					{
+						q.Last = next;
+						next++;
+					}
+				}
+				return;
+			}
+			if (u.Raw == "\"")
+			{
+				Set(q, UnitKind.Length, UnitTable.MetresPerInch, "in", k);
+				q.PrimeUnits = true;
+				next = k + 1;
+				return;
+			}
+			q.Kind = UnitKind.None;
+			next = k;
+			return;
+		}
+		if (u.Kind == TokKind.Word)
+		{
+			// two-word units: per cent / pour cent
+			if ((u.Fold == "per" || u.Fold == "pour") && k + 1 < toks.Count && toks[k + 1].Fold == "cent")
+			{
+				Set(q, UnitKind.Percent, 1.0, "%", k + 1);
+				next = k + 2;
+				return;
+			}
+			if (u.Fold == "x" && false)
+			{
+				return;
+			}
+			if (UnitTable.TryUnit(u.Fold, out UnitKind kind, out double f, out string name))
+			{
+				// "in" before a number or a word is the preposition: only "5 in" followed by nothing numeric is the unit
+				Set(q, kind, f, name, k);
+				next = k + 1;
+				// "years old", "ans"
+				if (kind == UnitKind.Duration && next < toks.Count && (toks[next].Fold == "old" || toks[next].Fold == "of" && false))
+				{
+					q.Last = next;
+					next++;
+				}
+				// compound lengths: 5 ft 10 in, 5 feet 10, 5 pieds 10 pouces, 1 m 80
+				if (kind == UnitKind.Length && (name == "ft" || name == "m") && next < toks.Count && toks[next].Kind == TokKind.Number && !toks[next].Num.Ambiguous && toks[next].Num.Value >= 0 && toks[next].Num.Value < (name == "ft" ? 12 : 100) && !toks[next].Num.HasDecimals)
+				{
+					double add = toks[next].Num.Value;
+					int after = next + 1;
+					double smaller = name == "ft" ? UnitTable.MetresPerInch : 0.01;
+					bool ok = true;
+					if (after < toks.Count && toks[after].Kind == TokKind.Word && UnitTable.TryUnit(toks[after].Fold, out UnitKind k2, out double f2, out string n2))
+					{
+						ok = k2 == UnitKind.Length && f2 < f && !(n2 == "m");
+						if (ok)
+						{
+							smaller = f2;
+							after++;
+						}
+					}
+					else if (after < toks.Count && toks[after].IsSym("\""))
+					{
+						after++;
+					}
+					if (ok)
+					{
+						q.Si += add * smaller;
+						q.Last = after - 1;
+						q.Compound = true;
+						next = after;
+					}
+				}
+				return;
+			}
+		}
+		q.Kind = UnitKind.None;
+		next = k;
+	}
+
+	private static void Set(Quantity q, UnitKind kind, double factor, string name, int lastTok)
+	{
+		q.Kind = kind;
+		q.UnitText = name;
+		q.Si = q.Value * factor;
+		if (!double.IsNaN(q.AlternativeSi))
+		{
+			q.AlternativeSi *= factor;
+		}
+		q.Last = lastTok;
+	}
+}

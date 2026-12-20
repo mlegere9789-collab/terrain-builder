@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Intent</AssemblyName>
+    <RootNamespace>Terra.Intent</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Terra.Intent.Manual.en.md" WithCulture="false" LogicalName="Terra.Intent.Manual.en.md" />
+    <EmbeddedResource Include="Terra.Intent.Manual.fr.md" WithCulture="false" LogicalName="Terra.Intent.Manual.fr.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
+    <ProjectReference Include="../Terra.Figures/Terra.Figures.csproj" />
+    <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
+    <ProjectReference Include="../Terra.Sun/Terra.Sun.csproj" />
+    <ProjectReference Include="../Terra.City/Terra.City.csproj" />
+    <ProjectReference Include="../Terra.AnyPlace/Terra.AnyPlace.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>Terra.Tests.Unit</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

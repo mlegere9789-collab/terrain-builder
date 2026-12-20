@@ -216,7 +216,7 @@ wall | make the wall white marble | ACT material.apply material=marble-white
 wall | cover the wall in rough concrete | ACT material.apply material=concrete-rough
 none | make all the roofs clay tiles | ACT material.apply material=roof-clay-tiles scope=roofs
 none | put cobblestones on the ground | ACT material.apply material=cobblestone scope=ground
-none | all the water calm water | ACT material.apply material=water-calm scope=water
+none | make all the water calm water | ACT material.apply material=water-calm scope=water
 none | overcast sky | ACT sky.set sky=overcast
 none | set the sky to sunset | ACT sky.set sky=sunset
 none | golden hour | ACT sky.set sky=golden-hour

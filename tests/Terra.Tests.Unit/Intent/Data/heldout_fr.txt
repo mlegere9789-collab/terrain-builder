@@ -204,7 +204,7 @@ fence | deplace-le de 50 cm vers l'ouest | ACT geom.move dx=-0.5
 fence | deplace-le de 2 m | ASK geom.move
 fence | mets-le a 50 % de sa taille | ACT geom.scale factor=0.5
 fence | rends-le deux fois plus grand | ACT geom.scale factor=2
-fence | agrandis-le de 50 % | ASK geom.scale
+fence | agrandis-le de 50 % | ACT geom.scale factor=1.5
 none | deplace-le de 2 m vers le nord | ASK geom.move
 # ---------------------------------------------------------------- materiaux et ciel
 wall | mets le mur selectionne en brique rouge | ACT material.apply material=brick-red scope=selection
