@@ -300,6 +300,18 @@ internal static class PersonReader
 		}
 	}
 
+	/// <summary>A colour name in the language. French colour names are written lower case and used after "en" (invariant: "veste en noir", "robe en bleu"), so that no agreement in gender is needed.</summary>
+	internal static string ColourWord(string id, Lang lang)
+	{
+		string w = OpHelp.EnumName("colour", id, lang);
+		return lang == Lang.Fr && !w.StartsWith("#", StringComparison.Ordinal) ? w.ToLowerInvariant() : w;
+	}
+
+	internal static string ColourPhrase(string id, Lang lang)
+	{
+		return (lang == Lang.Fr ? " en " : " ") + ColourWord(id, lang);
+	}
+
 	public static string DescribeSlots(IntentCall call, Lang lang)
 	{
 		bool fr = lang == Lang.Fr;
@@ -322,27 +334,27 @@ internal static class PersonReader
 		}
 		if (call.Has("top"))
 		{
-			parts.Add(OpHelp.EnumName("top", call.Str("top"), lang) + (call.Has("topColour") ? " " + OpHelp.EnumName("colour", call.Str("topColour"), lang) : ""));
+			parts.Add(OpHelp.EnumName("top", call.Str("top"), lang) + (call.Has("topColour") ? ColourPhrase(call.Str("topColour"), lang) : ""));
 		}
 		else if (call.Has("topColour"))
 		{
-			parts.Add((fr ? "haut " : "top ") + call.Str("topColour"));
+			parts.Add((fr ? "haut" : "top") + ColourPhrase(call.Str("topColour"), lang));
 		}
 		if (call.Has("bottom"))
 		{
-			parts.Add(OpHelp.EnumName("bottom", call.Str("bottom"), lang) + (call.Has("bottomColour") ? " " + OpHelp.EnumName("colour", call.Str("bottomColour"), lang) : ""));
+			parts.Add(OpHelp.EnumName("bottom", call.Str("bottom"), lang) + (call.Has("bottomColour") ? ColourPhrase(call.Str("bottomColour"), lang) : ""));
 		}
 		else if (call.Has("bottomColour"))
 		{
-			parts.Add((fr ? "bas " : "bottom ") + call.Str("bottomColour"));
+			parts.Add((fr ? "bas" : "bottom") + ColourPhrase(call.Str("bottomColour"), lang));
 		}
 		if (call.Has("hairColour"))
 		{
-			parts.Add((fr ? "cheveux " : "hair ") + call.Str("hairColour"));
+			parts.Add(fr ? "couleur des cheveux : " + ColourWord(call.Str("hairColour"), lang) : "hair " + call.Str("hairColour"));
 		}
 		if (call.Has("hat"))
 		{
-			parts.Add(call.Str("hat") == "None" ? (fr ? "sans chapeau" : "no hat") : (fr ? "chapeau " : "hat ") + call.Str("hat"));
+			parts.Add(call.Str("hat") == "None" ? (fr ? "sans chapeau" : "no hat") : fr ? OpHelp.EnumName("hat", call.Str("hat"), lang).ToLowerInvariant() : "hat " + call.Str("hat"));
 		}
 		if (call.Has("glasses"))
 		{
@@ -1263,6 +1275,24 @@ public sealed class FigureEditOp : IntentOperation
 			return e.Number != 0 ? (fr ? "lunettes" : "glasses") : (fr ? "sans lunettes" : "no glasses");
 		case "Backpack":
 			return e.Number != 0 ? (fr ? "sac à dos" : "backpack") : (fr ? "sans sac à dos" : "no backpack");
+		case "Sex":
+			return fr ? "sexe : " + (e.Text == "Female" ? "femme" : "homme") : "sex: " + (e.Text == "Female" ? "female" : "male");
+		case "Hat":
+			return fr ? OpHelp.EnumName("hat", e.Text, lang).ToLowerInvariant() : "hat " + e.Text;
+		case "Top":
+			return OpHelp.EnumName("top", e.Text, lang);
+		case "Bottom":
+			return OpHelp.EnumName("bottom", e.Text, lang);
+		case "Shoes":
+			return OpHelp.EnumName("shoes", e.Text, lang);
+		case "TopColour":
+			return (fr ? "haut" : "top") + PersonReader.ColourPhrase(e.Text, lang);
+		case "BottomColour":
+			return (fr ? "bas" : "bottom") + PersonReader.ColourPhrase(e.Text, lang);
+		case "ShoeColour":
+			return (fr ? "chaussures" : "shoes") + PersonReader.ColourPhrase(e.Text, lang);
+		case "HairColour":
+			return fr ? "couleur des cheveux : " + PersonReader.ColourWord(e.Text, lang) : "hair " + e.Text;
 		default:
 			return e.Property + " = " + (e.Text ?? OpHelp.Format(e.Number));
 		}
