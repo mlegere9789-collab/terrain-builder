@@ -324,9 +324,10 @@ public static class GisExport
 				.Append(R(gisLine.Elevation))
 				.Append(",\"index\":")
 				.Append(gisLine.IsIndex ? "true" : "false")
-				.Append("},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[");
-			stringBuilder.Append(string.Join(",", gisLine.Points.Select(((double x, double y, double z) p) => GeoJsonSpace.Position(crs, coordinates, p.x, p.y, p.z))));
-			stringBuilder.Append("]}}");
+				.Append("},\"geometry\":");
+			// a LineString, or a MultiLineString cut at the antimeridian when the line crosses it (RFC 7946 section 3.1.9)
+			stringBuilder.Append(GeoJsonSpace.LineGeometry(crs, coordinates, gisLine.Points));
+			stringBuilder.Append('}');
 		}
 		return stringBuilder.Append("]}").ToString();
 	}

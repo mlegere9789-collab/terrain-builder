@@ -133,21 +133,19 @@ public static class UnderBuildingStage
 			stringBuilder2.Append($"\"id\":{region.Id},\"kind\":\"{region.Kind}\",\"area\":{N(region.Area)},\"perimeter\":{N(region.Perimeter)},\"cells\":{region.Cells},\"buildingFraction\":{N(region.BuildingFraction)},\"zMin\":{N(region.ZMin)},\"zMax\":{N(region.ZMax)},\"zMean\":{N(region.ZMean)}").Append("},\"geometry\":{\"type\":\"MultiPolygon\",\"coordinates\":[");
 			List<double[]> list = region.Rings.Where((double[] x) => !UnderBuildingRegion.IsHole(x)).ToList();
 			List<double[]> list2 = region.Rings.Where(UnderBuildingRegion.IsHole).ToList();
+			bool firstPolygon = true;
 			for (int i = 0; i < list.Count; i++)
 			{
-				if (i > 0)
+				// one polygon, or two when its ring crosses the antimeridian (cut at 180 degrees, RFC 7946 section 3.1.9)
+				foreach (string polygon in GeoJsonSpace.PolygonParts(r.Crs ?? "", coordinates, list[i], list2.Where((double[] hole) => Inside(hole, list[i])).ToList()))
 				{
-					stringBuilder.Append(',');
-				}
-				stringBuilder.Append('[').Append(Ring(list[i], inv, r.Crs ?? "", coordinates));
-				foreach (double[] item in list2)
-				{
-					if (Inside(item, list[i]))
+					if (!firstPolygon)
 					{
-						stringBuilder.Append(',').Append(Ring(item, inv, r.Crs ?? "", coordinates));
+						stringBuilder.Append(',');
 					}
+					firstPolygon = false;
+					stringBuilder.Append(polygon);
 				}
-				stringBuilder.Append(']');
 			}
 			stringBuilder.Append("]}}");
 		}
@@ -161,22 +159,6 @@ public static class UnderBuildingStage
 			}
 			return v.ToString("R", inv);
 		}
-	}
-
-	private static string Ring(double[] xy, CultureInfo inv, string crs, GeoJsonCoordinates coordinates)
-	{
-		StringBuilder stringBuilder = new StringBuilder("[");
-		int num = xy.Length / 2;
-		for (int i = 0; i <= num; i++)
-		{
-			int num2 = i % num;
-			if (i > 0)
-			{
-				stringBuilder.Append(',');
-			}
-			stringBuilder.Append(GeoJsonSpace.Position2(crs, coordinates, xy[2 * num2], xy[2 * num2 + 1]));
-		}
-		return stringBuilder.Append(']').ToString();
 	}
 
 	private static bool Inside(double[] h, double[] outer)
