@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Rhino;
+using Rhino.Commands;
+using Rhino.DocObjects;
+using Rhino.Input.Custom;
+using Terra.Core;
+using Terra.Pipeline;
+using Terra.RhinoBuild;
+
+namespace Terra.Plugin;
+
+public sealed class TerrainContours : TerraCommand
+{
+	public override string EnglishName => "TerrainContours";
+
+	protected override Result Execute(RhinoDoc doc, RunMode mode)
+	{
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Expected O, but got Unknown
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Invalid comparison between Unknown and I4
+		//IL_0261: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0271: Unknown result type (might be due to invalid IL or missing references)
+		string id;
+		Job job = Ui.CurrentJob(doc, out id);
+		if (job == null || id == null)
+		{
+			RhinoApp.WriteLine("No terrain job found.");
+			return (Result)3;
+		}
+		GetNumber val = new GetNumber();
+		((GetBaseClass)val).SetCommandPrompt("Contour interval (m)");
+		((GetBaseClass)val).SetDefaultNumber((job.Style.ContourInterval > 0.0) ? job.Style.ContourInterval : 1.0);
+		val.SetLowerLimit(0.01, false);
+		if ((int)val.Get() != 4)
+		{
+			return (Result)1;
+		}
+		Job job2 = Job.FromJson(job.ToJson());
+		job2.Solid.Enabled = false;
+		job2.Verify.AfterBuild = false;
+		job2.AcknowledgeAllWarnings = true;
+		job2.Style.ContourInterval = ((GetBaseClass)val).Number();
+		job2.Tin = new TinJobOptions();
+		job2.Document = new DocumentOptions();
+		bool flag = job2.Surface.Mode == SurfaceMode.PointCloudTin;
+		if (!flag)
+		{
+			job2.Surface.Mode = SurfaceMode.ExactGrid;
+			job2.Surface.MaxError = 0.0;
+		}
+		job2.Origin = BuildRunner.TransformFor(doc, job2);
+		using PipelineResult pipelineResult = Quick.RunCancellable(job2, BuildRunner.AuditOptionsFor(doc));
+		uint num = doc.BeginUndoRecord("Terrain contours");
+		try
+		{
+			foreach (RhinoObject item in (from o in RhinoBuilders.AllObjects(doc)
+				where o.Attributes.GetUserString("Terra.JobId") == id && o.Attributes.GetUserString("Terra.Kind") == "contour"
+				select o).ToList())
+			{
+				RhinoBuilders.DeleteObject(doc, ((ModelComponent)item).Id);
+			}
+			StampInfo stamp = RhinoStamp.From(pipelineResult, id)with
+			{
+				Status = RhinoStamp.FromDocument(doc, id).Status
+			};
+			List<Guid> list = RhinoBuilders.AddContours(doc, pipelineResult.Contours, pipelineResult.Transform, id, stamp);
+			RhinoApp.WriteLine($"{list.Count} contours added (extracted from the {(flag ? "TIN of the ground points" : "exact-grid surface")}, so every vertex lies on it).");
+		}
+		finally
+		{
+			if (num != 0)
+			{
+				doc.EndUndoRecord(num);
+			}
+		}
+		doc.Views.Redraw();
+		return (Result)0;
+	}
+}

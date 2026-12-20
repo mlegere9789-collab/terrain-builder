@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Geodesy</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="epsg_registry.json.gz" LogicalName="epsg_registry.json.gz" />
+    <EmbeddedResource Include="fr_ign_RAF20.tif" LogicalName="fr_ign_RAF20.tif" />
+    <EmbeddedResource Include="fr_ign_RAC23.tif" LogicalName="fr_ign_RAC23.tif" />
+    <EmbeddedResource Include="fr_ign_gr3df97a.tif" LogicalName="fr_ign_gr3df97a.tif" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+  </ItemGroup>
+</Project>

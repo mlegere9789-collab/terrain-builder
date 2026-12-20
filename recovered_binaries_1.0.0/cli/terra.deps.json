@@ -1,0 +1,166 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "terra/1.0.0": {
+        "dependencies": {
+          "Terra.Audit": "1.0.0",
+          "Terra.Core": "1.0.0",
+          "Terra.Geodesy": "1.0.0",
+          "Terra.IO": "1.0.0",
+          "Terra.Mosaic": "1.0.0",
+          "Terra.Pipeline": "1.0.0",
+          "Terra.Style": "1.0.0",
+          "Terra.Surface": "1.0.0",
+          "Terra.Verify": "1.0.0"
+        },
+        "runtime": {
+          "terra.dll": {}
+        }
+      },
+      "Terra.Audit/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0",
+          "Terra.Geodesy": "1.0.0",
+          "Terra.IO": "1.0.0",
+          "Terra.Mosaic": "1.0.0",
+          "Terra.Surface": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Audit.dll": {}
+        }
+      },
+      "Terra.Core/1.0.0": {
+        "runtime": {
+          "Terra.Core.dll": {}
+        }
+      },
+      "Terra.Geodesy/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Geodesy.dll": {}
+        }
+      },
+      "Terra.IO/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0",
+          "Terra.Geodesy": "1.0.0"
+        },
+        "runtime": {
+          "Terra.IO.dll": {}
+        }
+      },
+      "Terra.Mosaic/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0",
+          "Terra.IO": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Mosaic.dll": {}
+        }
+      },
+      "Terra.Pipeline/1.0.0": {
+        "dependencies": {
+          "Terra.Audit": "1.0.0",
+          "Terra.Core": "1.0.0",
+          "Terra.Geodesy": "1.0.0",
+          "Terra.IO": "1.0.0",
+          "Terra.Mosaic": "1.0.0",
+          "Terra.Style": "1.0.0",
+          "Terra.Surface": "1.0.0",
+          "Terra.Verify": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Pipeline.dll": {}
+        }
+      },
+      "Terra.Style/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0",
+          "Terra.IO": "1.0.0",
+          "Terra.Surface": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Style.dll": {}
+        }
+      },
+      "Terra.Surface/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0",
+          "Terra.Mosaic": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Surface.dll": {}
+        }
+      },
+      "Terra.Verify/1.0.0": {
+        "dependencies": {
+          "Terra.Core": "1.0.0",
+          "Terra.Mosaic": "1.0.0",
+          "Terra.Surface": "1.0.0"
+        },
+        "runtime": {
+          "Terra.Verify.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "terra/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Audit/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Geodesy/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.IO/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Mosaic/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Pipeline/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Style/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Surface/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Terra.Verify/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

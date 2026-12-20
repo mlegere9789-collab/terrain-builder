@@ -1,0 +1,77 @@
+using System;
+using Rhino;
+using Rhino.Commands;
+using Terra.Core;
+
+namespace Terra.Plugin;
+
+public abstract class TerraCommand : Command
+{
+	protected sealed override Result RunCommand(RhinoDoc doc, RunMode mode)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		RhinoDoc doc2 = doc;
+		return Run(mode, () => Execute(doc2, mode));
+	}
+
+	internal static Result Run(RunMode mode, Func<Result> body)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Func<Result> body2 = body;
+		return Guard(delegate
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Invalid comparison between Unknown and I4
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+			Ui.Scripted = (int)mode == 1;
+			try
+			{
+				return body2();
+			}
+			finally
+			{
+				Ui.Scripted = false;
+			}
+		});
+	}
+
+	protected abstract Result Execute(RhinoDoc doc, RunMode mode);
+
+	internal static Result Guard(Func<Result> body)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		try
+		{
+			return body();
+		}
+		catch (OperationCanceledException)
+		{
+			RhinoApp.WriteLine("Cancelled.");
+			return (Result)1;
+		}
+		catch (TerraException ex2)
+		{
+			RhinoApp.WriteLine(ex2.Msg.ToString());
+			TerraPlugin.Log(ex2.Msg.ToString());
+			return (Result)3;
+		}
+		catch (Exception ex3)
+		{
+			RhinoApp.WriteLine("Unexpected error (details are in the log, see TerrainSettings > Log): " + ex3.Message);
+			TerraPlugin.Log("unexpected: " + ex3);
+			return (Result)3;
+		}
+	}
+}

@@ -1,0 +1,113 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using Terra.Core;
+
+namespace Terra.Verify;
+
+public static class ReportWriter
+{
+	private static string E(string s)
+	{
+		return WebUtility.HtmlEncode(s);
+	}
+
+	public static string ToHtml(VerificationReport r, string attribution, IEnumerable<string>? buildLog = null, string? title = null, DatumContext? datum = null, CaptureCensus? capture = null)
+	{
+		StringBuilder stringBuilder = new StringBuilder();
+		stringBuilder.Append("<!doctype html><html><head><meta charset=\"utf-8\"><title>").Append(E(title ?? "Terrain verification report")).Append("</title>");
+		stringBuilder.Append("<style>body{font:14px system-ui,sans-serif;max-width:900px;margin:2em auto;color:#1a2238}h1{font-size:22px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd6e4;padding:4px 8px;text-align:left}th{background:#1a2238;color:#fff}.PASS{color:#1b7f3a;font-weight:600}.FAIL{color:#b3261e;font-weight:700}.NA,.INFO{color:#5b6475}</style></head><body>");
+		stringBuilder.Append("<h1>").Append(E(title ?? "Terrain verification report")).Append("</h1>");
+		stringBuilder.Append("<p><b>Status: ").Append(E(r.StatusBadge)).Append("</b> &middot; mode ")
+			.Append(E(r.Mode))
+			.Append(" &middot; ")
+			.Append(r.StampUtc.ToString("u", CultureInfo.InvariantCulture))
+			.Append("</p>");
+		stringBuilder.Append("<p>This model reproduces the supplied elevation data under the stated rules. It cannot be more accurate than the source. ").Append(E("IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical (RMSE) for the point cloud; the 0.5 m terrain model is already an interpolation of selected ground points. Between source nodes nothing is measured.")).Append("</p>");
+		stringBuilder.Append("<table><tr><th>ID</th><th>Guarantee</th><th>Result</th><th>Evidence</th></tr>");
+		foreach (Guarantee guarantee in r.Guarantees)
+		{
+			stringBuilder.Append("<tr><td>").Append(E(guarantee.Id)).Append("</td><td>")
+				.Append(E(guarantee.Name))
+				.Append("</td><td class=\"")
+				.Append(guarantee.Status)
+				.Append("\">")
+				.Append(guarantee.Status)
+				.Append("</td><td>")
+				.Append(E(guarantee.Detail))
+				.Append("</td></tr>");
+		}
+		stringBuilder.Append("</table>");
+		stringBuilder.Append("<h2>Height differences at source nodes</h2><table><tr><th>Bin (m)</th><th>Nodes</th></tr>");
+		for (int i = 0; i < Verifier.HistogramEdges.Length; i++)
+		{
+			string s = ((i == 0) ? "= 0" : ((i == Verifier.HistogramEdges.Length - 1) ? $"> {Verifier.HistogramEdges[i - 1]:G}" : $"({Verifier.HistogramEdges[i - 1]:G}, {Verifier.HistogramEdges[i]:G}]"));
+			stringBuilder.Append("<tr><td>").Append(E(s)).Append("</td><td>")
+				.Append(r.Nodes.Histogram[i].ToString("N0", CultureInfo.InvariantCulture))
+				.Append("</td></tr>");
+		}
+		stringBuilder.Append("</table>");
+		stringBuilder.Append("<p>Geometry hash (SHA-256): <code>").Append(E(r.GeometryHash)).Append("</code></p>");
+		foreach (string note in r.Notes)
+		{
+			stringBuilder.Append("<p>").Append(E(note)).Append("</p>");
+		}
+		if (r.Tables != null)
+		{
+			foreach (ReportTable table in r.Tables)
+			{
+				stringBuilder.Append("<h2>").Append(E(table.Title)).Append("</h2>");
+				if (table.Caption.Length > 0)
+				{
+					stringBuilder.Append("<p>").Append(E(table.Caption)).Append("</p>");
+				}
+				stringBuilder.Append("<table><tr>");
+				foreach (string item in table.Header)
+				{
+					stringBuilder.Append("<th>").Append(E(item)).Append("</th>");
+				}
+				stringBuilder.Append("</tr>");
+				foreach (IReadOnlyList<string> row in table.Rows)
+				{
+					stringBuilder.Append("<tr>");
+					foreach (string item2 in row)
+					{
+						stringBuilder.Append("<td>").Append(E(item2)).Append("</td>");
+					}
+					stringBuilder.Append("</tr>");
+				}
+				stringBuilder.Append("</table>");
+			}
+		}
+		if (capture != null)
+		{
+			stringBuilder.Append("<h2>Data capture</h2><p>").Append(E(capture.Describe())).Append(" (")
+				.Append(capture.Tiles)
+				.Append(" tile(s)).</p><p>")
+				.Append(E(Messages.W307(capture.AcquisitionFrom, capture.AcquisitionTo).Text))
+				.Append("</p>");
+		}
+		if (buildLog != null)
+		{
+			stringBuilder.Append("<h2>Build log</h2><pre>");
+			foreach (string item3 in buildLog)
+			{
+				stringBuilder.Append(E(item3)).Append('\n');
+			}
+			stringBuilder.Append("</pre>");
+		}
+		stringBuilder.Append(DatumNotes.HtmlBilingual(datum));
+		stringBuilder.Append("<p>Source credit: ").Append(E(attribution)).Append(". Licence Ouverte / Etalab 2.0.</p></body></html>");
+		return stringBuilder.ToString();
+	}
+
+	public static string ToJson(VerificationReport r)
+	{
+		return JsonSerializer.Serialize(r, new JsonSerializerOptions
+		{
+			WriteIndented = true
+		});
+	}
+}

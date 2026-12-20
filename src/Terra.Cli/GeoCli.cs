@@ -1,0 +1,208 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Terra.Core;
+using Terra.Geodesy;
+
+internal static class GeoCli
+{
+	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+
+	private static string Opt(string[] a, string name, string dflt)
+	{
+		int num = Array.IndexOf(a, name);
+		if (num < 0 || num + 1 >= a.Length)
+		{
+			return dflt;
+		}
+		return a[num + 1];
+	}
+
+	private static bool Flag(string[] a, string name)
+	{
+		return Array.IndexOf(a, name) >= 0;
+	}
+
+	public static int Origin(string[] a)
+	{
+		Job job = null;
+		Aoi aoi = null;
+		string text = Opt(a, "--job", "");
+		if (text.Length > 0)
+		{
+			job = Job.FromJson(File.ReadAllText(text));
+			aoi = job.Aoi;
+		}
+		string text2 = Opt(a, "--aoi", "");
+		if (text2.Length > 0)
+		{
+			double[] array = (from x in text2.Split(',')
+				select double.Parse(x, Inv)).ToArray();
+			if (array.Length != 4)
+			{
+				Console.Error.WriteLine("--aoi needs xmin,ymin,xmax,ymax (Lambert-93 metres)");
+				return 1;
+			}
+			aoi = Aoi.Rect(array[0], array[1], array[2], array[3]);
+		}
+		if (aoi == null)
+		{
+			Console.Error.WriteLine("usage: terra origin (--job file.terrajob | --aoi xmin,ymin,xmax,ymax) --mode sw|center|picked|custom|raw [--round 100] [--x X --y Y --z Z] [--write]");
+			return 1;
+		}
+		OriginChoice originChoice = new OriginChoice();
+		OriginChoice originChoice2 = originChoice;
+		string text3 = Opt(a, "--mode", "sw").ToLowerInvariant();
+		OriginMode mode;
+		switch (text3)
+		{
+		case "southwest":
+		case "sw":
+			mode = OriginMode.SouthWestCorner;
+			break;
+		case "center":
+		case "centre":
+			mode = OriginMode.AoiCenter;
+			break;
+		case "picked":
+		case "pick":
+			mode = OriginMode.PickedPoint;
+			break;
+		case "custom":
+			mode = OriginMode.Custom;
+			break;
+		case "lambert93":
+		case "l93":
+		case "raw":
+			mode = OriginMode.Lambert93Raw;
+			break;
+		default:
+			throw new TerraException(GeodesyMessages.E340("unknown --mode " + text3));
+		}
+		originChoice2.Mode = mode;
+		OriginChoice originChoice3 = originChoice;
+		string text4 = Opt(a, "--mode", "sw");
+		bool flag = ((text4 == "center" || text4 == "centre") ? true : false);
+		originChoice3.RoundTo = double.Parse(Opt(a, "--round", flag ? "0" : "100"), Inv);
+		originChoice.X = double.Parse(Opt(a, "--x", "0"), Inv);
+		originChoice.Y = double.Parse(Opt(a, "--y", "0"), Inv);
+		originChoice.Z = double.Parse(Opt(a, "--z", "0"), Inv);
+		OriginChoice originChoice4 = originChoice;
+		OriginResult originResult = originChoice4.Build(aoi, job?.Origin);
+		Console.WriteLine($"origin X={originResult.Transform.OriginX.ToString("0.###", Inv)} Y={originResult.Transform.OriginY.ToString("0.###", Inv)} ZOffset={originResult.Transform.ZOffset.ToString("0.###", Inv)}");
+		foreach (Msg message in originResult.Messages)
+		{
+			Console.WriteLine(message);
+		}
+		if (Flag(a, "--write") && job != null)
+		{
+			job.OriginChoice = originChoice4;
+			job.Origin = originResult.Transform;
+			File.WriteAllText(text, job.ToJson());
+			Console.WriteLine("written to " + text);
+		}
+		return 0;
+	}
+
+	public static int Lookup(string[] a)
+	{
+		string text = Opt(a, "--place", "");
+		double num = double.Parse(Opt(a, "--size", "100"), Inv);
+		LocationFix locationFix;
+		if (text.Length > 0)
+		{
+			GeocoderOptions geocoderOptions = new GeocoderOptions
+			{
+				OnlineLookupEnabled = Flag(a, "--online")
+			};
+			using HttpClientGet http = new HttpClientGet();
+			string text2 = Opt(a, "--geocoder-url", "");
+			if (text2.Length > 0)
+			{
+				geocoderOptions.BaseUrl = text2;
+			}
+			IReadOnlyList<GeoPlace> result = new NominatimGeocoder(http, geocoderOptions).SearchAsync(text).GetAwaiter().GetResult();
+			if (result.Count == 0)
+			{
+				Console.Error.WriteLine("No place found.");
+				return 2;
+			}
+			for (int i = 0; i < result.Count; i++)
+			{
+				Console.WriteLine($"[{i}] {result[i].Name}  ({result[i].Lat.ToString("0.000000", Inv)}, {result[i].Lon.ToString("0.000000", Inv)})");
+			}
+			Console.WriteLine("Geocoding by Nominatim, data (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)");
+			locationFix = result[Compat.Clamp(int.Parse(Opt(a, "--pick", "0"), Inv), 0, result.Count - 1)].ToFix();
+		}
+		else
+		{
+			locationFix = LocationParser.Parse(string.Join(" ", a.Skip(1).TakeWhile((string x) => !x.StartsWith("--"))));
+		}
+		Console.WriteLine("format: " + locationFix.Format);
+		Console.WriteLine("latitude " + locationFix.Lat.ToString("0.000000", Inv) + "  longitude " + locationFix.Lon.ToString("0.000000", Inv));
+		Console.WriteLine("Lambert-93 X " + locationFix.X.ToString("0.00", Inv) + "  Y " + locationFix.Y.ToString("0.00", Inv));
+		foreach (string note in locationFix.Notes)
+		{
+			Console.WriteLine("note: " + note);
+		}
+		if (!locationFix.InMetropolitanFrance)
+		{
+			Console.WriteLine("note: this position is outside metropolitan France, where IGN LiDAR HD is available.");
+		}
+		Aoi aoi = locationFix.ToAoi(num, num);
+		Console.WriteLine($"AOI {num.ToString("0.###", Inv)} m square: {aoi.XMin.ToString("0.00", Inv)},{aoi.YMin.ToString("0.00", Inv)},{aoi.XMax.ToString("0.00", Inv)},{aoi.YMax.ToString("0.00", Inv)}");
+		string text3 = Opt(a, "--job", "");
+		if (text3.Length > 0)
+		{
+			Job job = (File.Exists(text3) ? Job.FromJson(File.ReadAllText(text3)) : new Job());
+			job.Aoi = aoi;
+			File.WriteAllText(text3, job.ToJson());
+			Console.WriteLine("AOI written to " + text3);
+		}
+		return 0;
+	}
+
+	public static int DatumNotesCmd(string[] a)
+	{
+		string text = Opt(a, "--mode", "ign69").ToLowerInvariant();
+		HeightMode heightMode = ((text == "ellipsoidal-to-ign69") ? HeightMode.EllipsoidalToIgn69 : ((text == "ign69-to-ellipsoidal") ? HeightMode.Ign69ToEllipsoidal : HeightMode.Ign69AsSupplied));
+		HeightMode heightMode2 = heightMode;
+		DatumContext context = new DatumContext("EPSG:2154", "EPSG:5720", heightMode2, double.Parse(Opt(a, "--offset", "0"), Inv), (heightMode2 == HeightMode.Ign69AsSupplied) ? null : "RAF20");
+		Console.WriteLine(DatumNotes.Text(Opt(a, "--lang", "en"), context));
+		return 0;
+	}
+
+	public static int Height(string[] a)
+	{
+		if (a.Length < 4)
+		{
+			Console.Error.WriteLine("usage: terra height <lon> <lat> <z> [--to-ellipsoidal] [--grid file]   (lon/lat in degrees, RGF93; default converts ellipsoidal h to IGN69 H)");
+			return 1;
+		}
+		double lonDeg = double.Parse(a[1], Inv);
+		double latDeg = double.Parse(a[2], Inv);
+		double num = double.Parse(a[3], Inv);
+		string text = Opt(a, "--grid", "");
+		IHeightModel heightModel;
+		if (text.Length <= 0)
+		{
+			heightModel = HeightModels.Find("EPSG:5720");
+		}
+		else
+		{
+			IHeightModel heightModel2 = HeightGrid.FromFile(text);
+			heightModel = heightModel2;
+		}
+		IHeightModel heightModel3 = heightModel;
+		if (!heightModel3.TryGetSeparation(lonDeg, latDeg, out var n))
+		{
+			Console.Error.WriteLine("The point is outside the grid.");
+			return 2;
+		}
+		bool flag = Flag(a, "--to-ellipsoidal");
+		Console.WriteLine($"zeta ({heightModel3.Name}) = {n.ToString("0.0000", Inv)} m; {(flag ? "h = H + zeta" : "H = h - zeta")} = {(flag ? (num + n) : (num - n)).ToString("0.0000", Inv)} m");
+		return 0;
+	}
+}

@@ -1,0 +1,60 @@
+using System;
+using System.Globalization;
+
+namespace Terra.Core;
+
+public static class GeodesyMessages
+{
+	private static string F(double v, int d = 3)
+	{
+		return v.ToString("F" + d, CultureInfo.InvariantCulture);
+	}
+
+	public static Msg E340(string what)
+	{
+		return new Msg("E340", Severity.Block, "The project origin is not valid.", what, "Choose a rounding of 1, 10, 100 or 1000 m, or give finite X and Y.");
+	}
+
+	public static Msg E341(string text)
+	{
+		return new Msg("E341", Severity.Block, "This coordinate system definition cannot be used.", text, "Use an EPSG code (for example EPSG:2154), WKT or a PROJ string; see terra crs find.");
+	}
+
+	public static Msg E342(string text)
+	{
+		return new Msg("E342", Severity.Block, "The height conversion cannot be done.", text, "Provide the IGN grid (RAF20) or choose 'IGN69 as supplied'.");
+	}
+
+	public static Msg E343(string text)
+	{
+		return new Msg("E343", Severity.Block, "The position text could not be understood.", text, "Examples: 43.759875, 7.463186 | 43°45'35.55\"N 7°27'47.5\"E | 32T 345678 4812345 | 1059291.97 6305807.22");
+	}
+
+	public static Msg W340(double x, double y)
+	{
+		double num = Math.Max(Math.Abs(x), Math.Abs(y));
+		double num2 = Compat.BitIncrement(num) - num;
+		double v = Compat.BitIncrement((float)num) - (float)num;
+		return new Msg("W340", Severity.Warn, $"Raw Lambert-93 coordinates keep the model {F(num / 1000.0, 0)} km from the Rhino origin. A double keeps only {num2.ToString("0.0e+00", CultureInfo.InvariantCulture)} m resolution there, but single-precision values (meshes, display, many Rhino commands) round to {F(v)} m.", "origin 0,0; largest coordinate " + F(num, 0) + " m", "Use a local origin (the default: south-west corner rounded to 100 m); the transform is stored so Lambert-93 can always be recovered.");
+	}
+
+	public static Msg W341(double distM, string what)
+	{
+		return new Msg("W341", Severity.Warn, $"The chosen origin is {F(distM / 1000.0, 1)} km from the area ({what}); the model sits far from the Rhino origin.", "", "Pick an origin inside or next to the area.");
+	}
+
+	public static Msg W342(double dzMax, string model)
+	{
+		return new Msg("W342", Severity.Warn, $"The {model} correction varies by {F(dzMax * 1000.0, 1)} mm across the source tiles; it is applied node by node, not as one number.", "", "Nothing to do; the report states the conversion.");
+	}
+
+	public static Msg I340(string desc)
+	{
+		return new Msg("I340", Severity.Info, "Origin: " + desc, "", "");
+	}
+
+	public static Msg I341(string desc)
+	{
+		return new Msg("I341", Severity.Info, "Heights: " + desc, "", "");
+	}
+}

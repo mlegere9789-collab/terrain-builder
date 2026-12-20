@@ -1,0 +1,7 @@
+Option Explicit
+' Plan N-02: RhinoScript access. Every Terrain setting is a command option, so a script only needs Rhino.Command.
+Call Main()
+Sub Main()
+  Rhino.Command "-_TerrainSet Surface.MaxError=0.02 Solid.CleanWalls=yes Enter", 0
+  Rhino.Command "-_TerrainBuild Mode AdaptiveTin Enter", 0
+End Sub

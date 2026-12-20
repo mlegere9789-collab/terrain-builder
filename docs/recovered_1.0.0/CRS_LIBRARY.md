@@ -1,0 +1,20 @@
+# CRS library (G-01)
+
+Pure C# (no native library). Namespace `Terra.Geodesy`.
+
+* **Registry** (`CrsRegistry`): `Data/epsg_registry.json.gz`, generated from the EPSG dataset by `tools/CrsRef/gen_registry.py`, holds 5 266 projected CRS (every EPSG projected CRS whose method is implemented: all French Lambert-93, CC42-CC50, NTF Lambert I-IV and Nord/Centre/Sud/Corse, UTM zones in WGS 84 (326xx/327xx), ETRS89 (258xx), national datums, ~1 200 Lambert conformal conic and ~2 650 transverse Mercator national and regional grids, Web Mercator 3857, World Mercator 3395, LAEA 3035, LCC Europe 3034, Dutch RD, Swiss LV95/LV03, British National Grid, Belgian Lambert 2008, Austria Lambert, Poland CS92, SWEREF99 TM, ETRS-TM35FIN, S-JTSK Krovak, polar stereographic ...), 436 geographic CRS (with the best Helmert shift to WGS 84 per datum and area), 298 vertical and 454 compound CRS. Names and codes: `EPSG:2154`, `2154`, `urn:ogc:def:crs:EPSG::2154`, `CRS:84`, `EPSG:2154+5720`, and friendly names (`L93`, `Lambert-93`, `CC48`, `UTM32N`, `IGN69`, `WGS84`). `terra crs find <words>` searches.
+* **Methods**: transverse Mercator (Krueger series, order 6), UTM, Lambert conformal conic 1SP/2SP/west-oriented, Mercator A/B and Pseudo/Web Mercator, Lambert azimuthal equal area, Albers, polar and oblique stereographic, Swiss oblique cylindrical, Hotine oblique Mercator A/B, equidistant cylindrical, Lambert cylindrical equal area, Cassini-Soldner (exact), Krovak.
+* **Datums**: geocentric translation / 7-parameter Helmert (position-vector convention), prime meridians (Paris grads), authalic spheres, user ellipsoids, `+towgs84`, BOUNDCRS. NTF to RGF93 uses EPSG:1193 (3 parameters, accuracy about 2 m, reported in `CrsTransformer.Notes` and `AccuracyM`); a datum without a known shift is refused unless `TransformOptions.AllowBallpark`.
+* **Parsers**: WKT1 (OGC, GDAL, ESRI names), WKT2 (2015 and 2019, BOUNDCRS, ENSEMBLE), PROJ strings (`+proj ... +towgs84 +pm +axis +units +to_meter +vunits`; DMS angles); `CrsFormats.ToProjString` exports.
+* **Local systems**: `LocalCrs.FromOrigin(name, parent, E0, N0, rotationDeg, scale, zOffset)` or a general 2x2 affine map on a projected parent.
+* **Transformation API**: `CrsTransformer.Create(src, dst, options)`; `Transform(x,y,z)`; `TransformInPlace(double[] xyz)` (parallel, thread-count independent); `.Inverse`; `Steps`, `Notes`, `AccuracyM`. Coordinates are x = east/longitude, y = north/latitude by default; `AuthorityAxisOrder = true` uses the EPSG order. Vertical units, up/down and ellipsoidal/orthometric conversion with `IHeightModel` (see `HEIGHT_GRIDS.md`).
+
+## Validation against PROJ
+
+`docs/CRS_ACCURACY.md` (projection mathematics, 5 266 CRS x 1 000 random points x 2 directions, worst 1.9 mm, 5 230 CRS better than 1 micrometre), `docs/DATUM_ACCURACY.md` (189 geographic CRS with Helmert shifts, worst 0.8 micrometre), and the unit-test fixture `tests/Terra.Tests.Unit/Data/crs_fixture.json.gz` (119 pyproj/PROJ cases, 15 CRS in WKT1/WKT2/PROJ-string form). Reproduce: `python3 tools/CrsRef/validate_crs.py --all --n 1000`, `validate_datum.py`, `gen_fixture.py`.
+
+## Optional grid for NTF
+`TransformOptions.PreferGridShifts` (CLI `--grid-shifts`) replaces the 3-parameter NTF shift by IGN's geocentric grid `gr3df97a` (embedded, `Data/fr_ign_gr3df97a.tif`, Etalab 2.0; bilinear, iterated like PROJ's `xyzgridshift grid_ref=output_crs`), verified against PROJ to 1 micrometre forward and inverse (fixture cases "gr3df97a"). The default stays the standard EPSG:1193 3-parameter shift with its accuracy note, as the plan states.
+
+## Limits
+Other datum-shift grids (NTv2 `+nadgrids=file`) are not read; such definitions are refused with an explanation (use `+towgs84`, the EPSG code or `+nadgrids=@null`). Time-dependent (dynamic) frame transformations are not modelled. 80 EPSG projected CRS that use methods outside the list above (polyconic, orthographic, Mollweide, Bonne, Hyperbolic Cassini ...) are not in the registry and say so when requested.

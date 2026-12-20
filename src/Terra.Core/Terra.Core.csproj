@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Core</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Terra.Strings.Strings.en.json" LogicalName="Terra.Strings.Strings.en.json" />
+    <EmbeddedResource Include="Terra.Strings.Strings.fr.json" LogicalName="Terra.Strings.Strings.fr.json" />
+    <EmbeddedResource Include="Terra.SettingsCatalog.json" LogicalName="Terra.SettingsCatalog.json" />
+    <EmbeddedResource Include="Terra.RELEASE_NOTES.md" LogicalName="Terra.RELEASE_NOTES.md" />
+    <EmbeddedResource Include="Terra.Manual.Manual.en.md" LogicalName="Terra.Manual.Manual.en.md" />
+    <EmbeddedResource Include="Terra.Manual.Manual.fr.md" LogicalName="Terra.Manual.Manual.fr.md" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

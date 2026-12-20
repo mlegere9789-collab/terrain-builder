@@ -1,0 +1,562 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terrain Builder — manual</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#4a4a4a;--acc:#0b4f8a;--line:#c9ced6;--code:#f2f4f7}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#eceff3;--mut:#b4bbc6;--acc:#7db8f0;--line:#3a4049;--code:#22262c}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,sans-serif;display:flex;flex-wrap:wrap}
+#toc{width:18rem;max-width:100%;padding:1rem;box-sizing:border-box;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;border-right:1px solid var(--line)}
+#toc ul{list-style:none;margin:0;padding:0}#toc li.l2{margin-left:1rem}#toc a{color:var(--acc)}
+main{flex:1;min-width:18rem;padding:1rem 1.5rem;max-width:60rem}
+h1,h2,h3{line-height:1.25}code,pre{background:var(--code);border-radius:4px;padding:.1em .3em}pre{padding:.7em;overflow:auto}
+table{border-collapse:collapse;margin:.8rem 0;display:block;overflow:auto}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}
+a{color:var(--acc)}a:focus,input:focus{outline:3px solid var(--acc)}
+#q{width:100%;box-sizing:border-box;padding:.5rem;font-size:1rem;margin-bottom:.5rem;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+mark{background:#ffe08a;color:#000}.hide{display:none}#count{color:var(--mut);font-size:.9rem}
+</style></head><body>
+<nav aria-label="search" style="width:100%;padding:.5rem 1rem;box-sizing:border-box;border-bottom:1px solid var(--line)"><label for="q">Search the manual</label><input id="q" type="search" autocomplete="off"> <span id="count" aria-live="polite"></span></nav>
+<nav id="toc"><ul><li class="l1"><a href="#manual">Terrain Builder manual</a></li><li class="l2"><a href="#quick-start">Quick start</a></li><li class="l2"><a href="#wizard-screens">The wizard</a></li><li class="l2"><a href="#panel">The Terrain Builder panel</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#input-formats">Input formats</a></li><li class="l2"><a href="#audit">Audit</a></li><li class="l2"><a href="#area">Area</a></li><li class="l2"><a href="#surface">Surface</a></li><li class="l2"><a href="#solid">Solid</a></li><li class="l2"><a href="#style">Style</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#verify">Verify</a></li><li class="l2"><a href="#update">Update</a></li><li class="l2"><a href="#contours">Contours</a></li><li class="l2"><a href="#sections">Sections and profiles</a></li><li class="l2"><a href="#probe">Probe</a></li><li class="l2"><a href="#export">Export</a></li><li class="l2"><a href="#coordinates">Coordinates and heights</a></li><li class="l2"><a href="#commands">Commands</a></li><li class="l2"><a href="#scripting">Python and scripting</a></li><li class="l2"><a href="#headless">Headless use</a></li><li class="l2"><a href="#accessibility">Accessibility</a></li><li class="l2"><a href="#troubleshooting">Troubleshooting</a></li><li class="l2"><a href="#credits">Credits and licences</a></li><li class="l2"><a href="#settings-reference">Settings reference</a></li></ul></nav>
+<main id="main"><p style="color:var(--mut)">Terrain Builder 1.0.0</p>
+<h1 id="manual">Terrain Builder manual</h1>
+<p>Terrain Builder turns IGN LiDAR HD elevation tiles (and other elevation data, point clouds and photos) into a verified 3D terrain model in Rhino 8. Every model comes with a report that states, with numbers, what is exact and what is interpolated. Use the search box above to find a topic; press F1 in any wizard page to open the matching section.</p>
+<h2 id="quick-start">Quick start</h2>
+<p><strong>Where is it?</strong> Terrain Builder adds a dockable panel to Rhino 8: open the <strong>Panels</strong> menu and choose <strong>Terrain Builder</strong> (or right-click any panel tab). The command <code>TerrainPanel</code> opens the same panel, and the command <code>Terrain</code> opens the guided wizard (a window). See <em>The Terrain Builder panel</em> below.</p>
+<ol>
+<li>Run the command <code>Terrain</code>. The wizard opens on the <strong>quick screen</strong> (Alt+0): three cards and one big <strong>Build</strong> button. <em>1 Your data</em>: <em>Add folder...</em> or <em>Add files...</em> (or drop them anywhere); one line says how the check went (<em>All 24 checks passed</em>, or <em>3 notes - review</em>). <em>2 Your area</em>: the map shows your tiles. One tile of at most 4 million nodes (1 km x 1 km at 0.5 m) is selected for you; for anything larger, or several tiles, no area is guessed: the card says <em>Your data covers 14 square kilometres. Choose your site: select an outline in Rhino, draw on the map, or use one whole tile.</em>, the map is zoomed to the data and Build is disabled (with that reason) until you choose. <em>Use the whole data</em> stays available as an explicit button. <em>Select your site outline in Rhino</em> hides the window so you can pick a closed curve, a surface or draw a rectangle; <em>Draw on the map</em> lets you drag a shape. <em>3 What do you want?</em>: Terrain surface or Solid block for 3D printing, With contour lines, Add photos, and a level of detail (Fast, Balanced, Exact) described in terms of accuracy (&quot;Surface stays within 5 cm of your data. About 31,000 faces, about 2 seconds.&quot;).</li>
+<li>Press <strong>Preview</strong> for a quick coarse mesh in the Rhino viewport, then <strong>Build</strong>. A card tells you the result in words (&quot;Checked: matches your data exactly&quot;) and offers the report and <em>What next?</em> (contour lines, a section, export for 3D printing, save the settings as a preset).</li>
+<li><strong>Customize...</strong> goes to the three steps: <strong>1 Data and area</strong> (Alt+1), <strong>2 Model</strong> (Alt+2), <strong>3 Build</strong> (Alt+3). See <em>The wizard</em> below. Nothing has to be typed anywhere: the optional extras are drop-downs and buttons.</li>
+<li>A BLOCK in the check must be fixed; notes (warnings) are accepted with one question when you build, or one by one in the check list.</li>
+</ol>
+<p>To see the whole thing work on real data, run <code>TerrainTutorial</code>: it builds the 100 m x 100 m solid around Eileen Gray&#39;s villa E-1027 from the data shipped with the plug-in, step by step. If the shipped <code>tutorial</code> folder cannot be found (for example when only the <code>.rhp</code> was copied), the same data is taken from the copy inside the plug-in.</p>
+<h2 id="wizard-screens">The wizard</h2>
+<p><strong>Levels.</strong> The <em>Level</em> list in the header chooses how much is shown: <strong>Beginner</strong> (the quick screen only, with the <em>Customize...</em> link), <strong>Standard</strong> (the quick screen and the three steps) and <strong>Expert</strong> (everything open, with the search box up front). The choice is remembered (plug-in setting <code>wizardLevel</code>); a first run starts as Beginner. Every setting stays reachable at every level through the search.</p>
+<p><strong>Search.</strong> The box in the header (Alt+F, or the <em>Search settings</em> link in Beginner) finds any of the 264 settings in English or French, with or without accents (&quot;ombrage&quot;, &quot;hillshade&quot;, &quot;contour&quot;, &quot;photo&quot;, &quot;base&quot;, &quot;exag&quot;). Choose a result: the wizard goes to its step, opens its section and the <em>More options</em> group around it, scrolls to the control and focuses it. <em>Show every setting as a list</em> opens the flat list of all settings with a filter box.</p>
+<p><strong>Step 1, Data and area (Alt+1).</strong> Left: the file list, <em>Add folder...</em>, <em>Add files...</em>, a plain summary, and the check as ONE line (<em>All 24 checks passed</em> or <em>N notes - review</em>): <em>Review</em> opens the list of checks, where a note can be accepted, fixed (where a fix exists) or read in plain words, and <em>Accept all and continue</em> records all notes as accepted. Right: the tile map (drag a shape; drag the corners; mouse wheel zooms, right-drag pans) and the <em>Area</em> list: <strong>Whole data</strong> (the default), Whole selected tile, Draw on the map, From a Rhino curve or surface, From a file (shapefile, GeoJSON), A saved area; <em>Save this area...</em> asks for a name only when you choose to save. With data and no area, the whole data is selected; an area outside every tile is reported (&quot;This area is outside your data&quot;) and the map always fits the data. Below: <strong>Optional extras</strong> (one line when closed: <em>No extras</em>, or &quot;1 extra area, 2 detail zones&quot;): additional areas, detail zones, local re-detail regions, sections and break lines, each added by a drop-down (draw on the map or pick a Rhino curve; a section by two clicks on the map) and removed with the <em>Remove</em> button of its entry. <strong>Detail zones and re-detail regions</strong> take a detail level instead of a typed error bound: <strong>Fine</strong> = half of the model&#39;s error bound e, <strong>Finer</strong> = a fifth, <strong>Finest</strong> = a tenth, never below 5 mm (for e = 0.05 m: 25 mm, 10 mm, 5 mm). <strong>Exact numbers (optional)</strong> holds the typed corner coordinates, the shape, the position lookup, typed section points and the area settings; nothing in it is needed to build. Then <em>Photos</em>, <em>Check and repair</em> and the file-reading options, collapsed.</p>
+<p><strong>Step 2, Model (Alt+2).</strong> Three sections: <em>Surface (level of detail)</em>, <em>Solid (base, shell, tiles)</em> and <em>Style (colours, contours)</em>. Each shows its common settings first and a <em>More options</em> expander with the rest, split into groups (Style&#39;s 83 settings are grouped as Colours and shading, Water, Photos on the model, Contour lines, Spot heights and so on). Labels are plain language; the technical name is in the tooltip. <em>Edit gradient...</em> (colour ramp), the printer profile, split tiles, labels and the derived products are all here.</p>
+<p><strong>Step 3, Build (Alt+3).</strong> The settings that differ from the recommended ones in plain words (<em>3 settings differ from the recommended ones</em>, with <em>Reset to recommended</em>), the estimate, the verification and report options, <em>Build</em> and <em>Preview</em>, then the export and speed sections.</p>
+<p><strong>The quick screen in detail.</strong> <em>Detail level</em>: <strong>Fast</strong> (the adaptive mesh with e four times the balanced one, at most 2 m), <strong>Balanced</strong> (e is a tenth of the node step, grown for tall relief, 2 cm to 50 cm), <strong>Exact</strong> (every data point is a corner of the surface). The sentence under it gives the accuracy, then the faces, time and memory of the build. If the estimate is too big (amber above 2 million faces or 2 minutes; red above 10 million faces, 10 minutes or the memory budget) a line says so (&quot;This would make about 9,000,000 faces and take about 4 minutes&quot;) with two buttons: <em>Choose a smaller area</em> (the area is shrunk around its centre to about a million faces) and <em>Lower the detail</em>. The guard also looks at the size of the area: amber above 16 million nodes, red above 25 million (the whole 14 km&#178; mosaic of a real export folder is 60 million). <strong>A red guard disables Build</strong> (an amber one only warns), and the sentence says what the estimate is for (<em>This estimate is for your whole data: 5 km x 3 km (15 km&#178;).</em>). <strong>Places with no data</strong> (holes in tiles, missing tiles) are counted inside your area before you build: with none, nothing changes; with small gaps (under 5 % of the nodes and no single hole over 2 % of the area) the gaps are filled by interpolation (<code>Surface.Nodata=Idw</code>, with the maximum fill distance raised to reach the deepest hole), the filled nodes are flagged and shown on their own layer <em>Filled (not data)</em>, and the screen and the result card say so (<em>1.3% of your area had no data. It was filled by interpolation and is shown on its own layer.</em>); with large holes (a missing tile) no terrain is invented: Build is disabled and the card offers <em>Choose a smaller area</em> (the largest rectangle of the data without any hole) and <em>Keep the holes (exact grid)</em> (the detail becomes Exact and the holes stay holes; a solid cannot be closed over holes). <em>Preview</em> shows a coarse mesh of the chosen area in the viewport. Under the Build button a reason is written whenever it is disabled (&quot;Add your data first&quot;). <em>New here?</em> On a first run without data a card offers the example site (<code>TerrainTutorial</code>).</p>
+<p><strong>After a build</strong> the result card shows a badge in words and colour (<em>Checked: matches your data exactly</em> / <em>Checked: within 5 cm of your data</em>, <em>Built, but N checks need attention</em>, <em>Not verified</em>), one line (faces, area, time), <em>Open the report</em>, <em>What next?</em> and the ten checks under <em>Show the ten checks</em>.</p>
+<p><strong>Never frozen.</strong> Reading and checking the tiles, the estimates and the quick plan run in the background: a bar says what is happening (&quot;Reading 14 tiles... 6 of 14&quot;), <em>Cancel</em> stops it at the next file at once, and the buttons that need the result (Build, Preview) are greyed with the reason (&quot;Your data is being checked...&quot;) until it is ready. A result that arrives after you changed the files or the choices is ignored.</p>
+<p><strong>Keyboard.</strong> Alt+0 quick screen, Alt+1 to Alt+3 the steps, Alt+F search, Alt+Left / Alt+Right back and next, F1 help for the current screen, Esc or <em>Exit</em> closes (asking before discarding changes). Enter never builds.</p>
+<h2 id="panel">The Terrain Builder panel</h2>
+<p>The panel is the compact &quot;expert&quot; view for repeat work; the wizard (<code>Terrain</code>) is the guided one for a first build. Open it in any of three ways: the <strong>Panels</strong> menu, then <strong>Terrain Builder</strong>; the command <code>TerrainPanel</code>; or the command <code>Terrain</code> (the wizard, which also tells you where the panel is the first time). It docks, floats and resizes like any Rhino panel, follows Rhino&#39;s light or dark theme and the text size of <code>TerrainSettings</code> (TextSize), and every button has a tool tip and an Alt+letter mnemonic (Tab moves between the buttons).</p>
+<ul>
+<li><strong>Current terrain</strong> (top): the verification badge in words and colour (VERIFIED, UNVERIFIED, FAILED VERIFICATION), the name, mode, maximum error, exaggeration, the first 12 characters of the geometry hash, the number of faces and the plan area of the terrain of the active document. It shows the terrain you selected, otherwise the latest build, and updates after a build, a selection, an undo or any command. It only reads the text stored on the objects; nothing is measured.</li>
+<li><strong>One front door</strong>: six big buttons (<em>Terrain wizard</em>, <em>Update</em>, <em>Verify</em>, <em>Export</em>, <em>Report</em>, <em>Help</em>); every other command is under the collapsed <em>More tools</em> section.</li>
+<li><strong>Buttons</strong>: <em>Terrain wizard...</em> (<code>Terrain</code>); Build (<code>TerrainBuild</code>, <code>TerrainUpdate</code>, <code>TerrainVerify</code>, <code>TerrainRedetail</code>); Inspect (<code>TerrainContours</code>, <code>TerrainSection</code>, <code>TerrainProbe</code>); Output (<code>TerrainExport</code>, <code>TerrainReport</code>); Data (<code>TerrainDownload</code>, <code>TerrainLocate</code>); Tools (<code>TerrainSettings</code>, <code>TerrainSelfTest</code>). Each runs the command exactly as if you had typed it.</li>
+<li><strong>Quick settings</strong>: maximum error, solid on or off, solid base, exaggeration, contour interval and output type, the same editors as the wizard&#39;s <em>Show every setting as a list</em> window. <em>Apply</em> saves them as the defaults of the next build, exactly like <code>TerrainSet</code>.</li>
+<li><strong>A toolbar button</strong> (optional): in Rhino, Tools &gt; Toolbar Layout, create a button and give it the macro <code>! _TerrainPanel</code> (or <code>! _Terrain</code> for the wizard).</li>
+</ul>
+<h2 id="data">Data</h2>
+<p>Files are recognised by their content, never by their extension (IGN tiles have none). Supported inputs:</p>
+<ul>
+<li><strong>GeoTIFF and BigTIFF</strong> elevation rasters (Float16/32/64, Int8/16/32, UInt8/16/32; strips or tiles; uncompressed, deflate, LZW, PackBits, with or without predictors; scale and offset; COG), Esri ASCII grids, XYZ lattices, Esri BIL/FLT and ENVI rasters (with their .hdr), Surfer grids, SRTM HGT tiles and Erdas IMG rasters (see Input formats).</li>
+<li><strong>Point clouds</strong>: LAS 1.0 to 1.4 (point formats 0 to 10), LAZ, COPC.LAZ, PLY, PCD, E57 and delimited text (XYZ, CSV, TXT, PTS), read by area and by class (ground 2, virtual 66 and water 9 by default).</li>
+<li><strong>ZIP archives</strong> and folders, scanned recursively. Archives are extracted safely (no path escapes, size-ratio limit, checksum check).</li>
+<li><strong>Photos and orthophotos</strong>: JPEG, PNG, BMP, GIF, TIFF, JPEG 2000, with their world file or GeoTIFF tags, a typed rectangle, three or four ground control points, or the option &quot;this photo covers exactly the chosen area&quot;.</li>
+</ul>
+<p>The georeference is read from inside each file. The file name and the .json sidecar are only cross-checks; if they disagree with the file the build is blocked (E203).</p>
+<p>The <em>IGN download assistant</em> (optional, never automatic) lists the tiles that cover your area from the IGN tile index, downloads them (verifying a published checksum when the service gives one; the live IGN service publishes none, so the SHA-256 is recorded and W606 is shown), resumes interrupted downloads and limits its request rate. Everything works offline without it.</p>
+<p><strong>IGN imagery</strong> (optional, off by default): tick <em>IGN imagery</em> on the Photos part of the Data page (or set <code>Texture.IgnImagery</code>, or <code>terra build job.terrajob --ign-imagery</code>) and the build asks the IGN Geoplateforme orthophotograph service (<code>data.geopf.fr</code>, WMS layer <code>ORTHOIMAGERY.ORTHOPHOTOS</code>, Lambert-93) for your area at <code>Texture.ImageryResolution</code> metres per pixel (0.05 to 10, default 0.5; the source images are 0.2 m). Large areas are split into several requests, spaced by one second as the service requires; every answer is kept in a cache folder (<code>Texture.ImageryCacheDir</code>) with its SHA-256, so the next build, and any build with <code>Texture.ImageryOffline</code>, needs no network. The pictures are draped exactly like a photo of your own, with a world file. Only https addresses are used, Escape cancels, and the credit &quot;IGN - BD ORTHO (Geoplateforme)&quot; with the Licence Ouverte / Etalab 2.0 appears in the report, in export headers and in the sidecar next to each picture. <code>TerrainDownload</code> (choice Imagery) and <code>terra imagery --bbox xmin,ymin,xmax,ymax --out folder</code> (also <code>terra download --product imagery</code>) fetch the pictures without building. The layer can be changed with <code>Texture.ImageryLayer</code> (for example <code>ORTHOIMAGERY.ORTHOPHOTOS.IRC</code>).</p>
+<p>Recent sources and favourites are listed at the top of the Data page.</p>
+<p><strong>Loading the IGN LiDAR HD export folder.</strong> The IGN delivery is one folder per tile, each holding the tile (a GeoTIFF with NO file extension, named like <code>LHD_FXX_1057_6307_MNT_O_0M50_LAMB93_IGN69</code>) and a <code>.json</code> file of the same name plus <code>.json</code>. Press <em>Add folder...</em> (the first, bold button) and choose the top folder: it is scanned with all its sub-folders, however deep, and every file is recognised by its content. In <em>Add files...</em> the first file type is <em>All files</em>, so extension-less tiles are listed; the other types (<em>LiDAR / DEM (known types)</em>, <em>Photos</em>, <em>Archives (.zip)</em>) only help to narrow the list. Dropping files, folders or ZIP archives on the page works too.</p>
+<p><strong>What the page tells you.</strong> It describes what you loaded in plain sentences, never as raw JSON: for example &quot;14 elevation tiles (IGN MNT, 0.5 m grid, Lambert-93), 55.9 million points, all fine&quot;, and for the tile you select &quot;Tile 1057-6307 | IGN MNT | 0.5 m | acquired 2021-06-27 to 2021-08-10 | sensor RIEGL VQ-780 II-S | edition 2025-06-20 | 46,313,875 points&quot;, with the mission, the coordinate and height systems and how the classification was made. The metadata file is read for you (its <code>metadata</code> field holds a second JSON document; missing entries are simply left out). A file that cannot be used gets its own row: its name, a plain reason and what to do next (copy it again, leave it out, export it as GeoTIFF...). The technical inventory is in the collapsed section <em>Technical details of what was found</em>.</p>
+<p>Each file in the list carries a status that comes from opening it and measuring it (georeference, grid step, nodata, value range), not from its name: PASS (OK), WARN (CHECK, with the reason), BLOCK (BLOCKED) or INFO. While a large ZIP is hashed and extracted the page shows a progress bar and a <em>Cancel</em> button; what was already read stays in the list.</p>
+<h2 id="input-formats">Input formats</h2>
+<p>Every format is recognised by its content. The surface comes from a raster (exact grid or adaptive TIN) or straight from the points (point-cloud TIN); contours, sections, labels and exports follow either one.</p>
+<table><thead><tr><th>Kind</th><th>Formats</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Elevation rasters</td><td>GeoTIFF, BigTIFF, COG; Esri ASCII; XYZ lattice; Esri BIL/FLT and ENVI (data file plus <code>.hdr</code>); Surfer DSAA, DSBB, DSRB; Erdas IMG; SRTM HGT</td><td>The data file of a BIL/FLT/ENVI raster has no signature: it is recognised by the header beside it. A raster in degrees (HGT) or with rectangular cells is re-gridded to square metric cells (W804); <code>Input.RegridStep</code> and <code>Input.RegridCrs</code> set the cell and system.</td></tr>
+<tr><td>Point clouds</td><td>LAS 1.0-1.4 formats 0-10, LAZ, COPC.LAZ, PLY (ascii, binary little or big endian), PCD (ascii, binary, binary_compressed), E57, text (XYZ, CSV, TXT, PTS)</td><td>Class filter: ground 2, virtual 66, water 9 by default (<code>Points.Classes</code>). A file with no classification gets class <code>Input.ClasslessAs</code> (2) and a warning (W801).</td></tr>
+</tbody></table>
+<p>GeoTIFF layouts: compression none, deflate, LZW, PackBits, ZSTD, LERC (versions 1 to 6, lossless float included, with or without a deflate or zstd wrapper) and JPEG (8 and 12 bit, lossless, old-style); predictors 2 and 3; any number of bands. A multi-band file gives the elevation band named by its description (elevation, height, DTM, DEM, MNT...) or else band 1; <code>Input.Band</code> chooses another (0 = automatic), and each band keeps its own scale and offset. A GeoTIFF whose transform is rotated or sheared is turned north-up onto the node lattice: exact for quarter turns and flips, otherwise by bilinear interpolation whose error is at most M x step^2 / 4 for a surface whose second derivatives are at most M (zero for a plane); the audit says so (W804). Erdas IMG layers stored in a spill file (<code>.ige</code>) are read when the <code>.ige</code> sits beside the <code>.img</code>. Lossy JPEG (and LERC written with a maximum error) changes elevations by that loss: use a lossless compression for survey work.</p>
+<p>Coordinate system: read from the file (GeoTIFF keys, LAS keys or WKT, <code>.prj</code>, ENVI map info, Erdas map information, E57 coordinateMetadata, a PLY comment). A file that states none uses the coordinate system of the job source (Lambert-93 by default) and the audit warns (W800). Text clouds are read with <code>Input.TextDelimiter</code>, <code>Input.TextColumns</code> (for example <code>x,y,z,intensity,class</code>), <code>Input.TextHeader</code> and <code>Input.TextSkipLines</code>; by default the delimiter, a header line and the usual column orders are detected. Several files of different formats can be mixed in one job; tiles of one terrain must share one product (MNT, MNS or MNH, T-04) and a source can be declared as MNS or MNH in the job.</p>
+<h2 id="audit">Audit</h2>
+<p>The audit checks every tile before anything is built: format, coordinate system, raster type, nodata, tile grid, overlaps, seams, vertical datum, acquisition dates, point-cloud class census, memory and face estimates. Results are OK, INFO, WARN or BLOCK, each with evidence and a suggested fix. The audit sheet can be exported as HTML and PDF for the project record.</p>
+<p><strong>Reading the page.</strong> Each of the 24 checks (A-01 to A-24) is one row with a plain sentence about what it found (&quot;Heights match across the joins between tiles.&quot;); click a row to see what the check looks at and its technical evidence (numbers, file names). If nothing is a warning or a problem, a single line says &quot;All 24 checks passed&quot; above the table, which stays available. Warnings have a tick box (<em>Acknowledged</em>): the box above the column, <em>Select all / Deselect all</em>, ticks every warning, clears every warning, and shows a mixed state when only some are ticked.</p>
+<p><strong>Fix.</strong> A row whose check has a one-click fix (A-04 resampling, A-09 overlaps, A-11 gaps, A-13 spikes, A-14 water) has an enabled <em>Fix</em> button; the others show a disabled button with the tooltip &quot;nothing to fix, just so you know&quot;. Pressing <em>Fix</em> changes the setting, runs the audit again and the row then reads &quot;Handled by: &lt;what the fix does&gt;&quot;: the data still have the problem, so the finding stays on the page, and the report lists it as handled. <strong>Accept all and continue</strong> acknowledges every warning (the acknowledgements are recorded in the report as always) and goes to the Build page; it is refused while a BLOCK is open.</p>
+<h2 id="area">Area</h2>
+<p>The area of interest (AOI) is always snapped to the node grid, so no partial cells exist. Choose a rectangle, a circle, a polygon, a closed planar Rhino curve or the outline of a Rhino surface (<code>TerrainPickArea</code>), a shapefile or GeoJSON boundary, a whole tile or the whole mosaic, or a latitude/longitude position. You can add a buffer, keep several named areas in one job, and define detail zones with their own error bound. The Area page shows minimum, maximum, mean, area, node count and estimated faces for the current choice.</p>
+<h2 id="surface">Surface</h2>
+<ul>
+<li><strong>Exact grid</strong>: one vertex per source node; every node is reproduced exactly (AC-1). Diagonal rules: best fit (default), fixed NE, fixed NW, alternating, shortest.</li>
+<li><strong>Adaptive TIN</strong>: the fewest triangles that keep every source node within your error bound e (AC-5). e can be given in metres, as a percentage of relief, or as a target face count. Break lines keep roads, walls and ridges as edges; detail zones give a region its own e; a level-of-detail set builds coarse, medium and fine versions. Local re-detail (<code>TerrainRedetail</code>, <code>terra redetail</code>, <code>--redetail</code>) rebuilds only a chosen region at a finer e after the base mesh is built: the region is snapped to whole triangles, its seam to the neighbours keeps the existing vertices, nothing outside it changes, and it is stored in the job (<code>Tin.Redetails</code>), so every update and every <code>terra build</code> reproduces it. Where regions overlap, the finer e wins.</li>
+<li><strong>Point-cloud TIN</strong>: a Delaunay surface straight from the ground points.</li>
+<li><strong>NURBS patches</strong>: smooth patches through the nodes, labelled as between-node deviation. <code>Surface.NurbsBlock</code> sets the patch size and <code>Surface.NurbsOverlap</code> (1 to 8 nodes) the nodes neighbouring patches share: with the default of 1 they share one edge row and column and are joined into one polysurface in Rhino; with a larger overlap they lie over each other and stay separate patches. The same layout is used by the Rhino patches and by STEP and IGES.</li>
+<li><strong>Optional</strong>: quad-dominant mesh, control-point surface, smoothing (the model is then labelled SMOOTHED and AC-1 is reported as intentionally broken).</li>
+</ul>
+<p>Nodata can be left as a void, filled with a constant, or interpolated (linear TIN, inverse distance, minimum curvature, or another source); every filled node is listed and shown on its own layer (the setting <code>Style.Masks.Layer</code>: On by default; Off, not recommended, leaves that layer and the mask exports out, and the report still counts the filled nodes).</p>
+<h2 id="solid">Solid</h2>
+<p>A closed, oriented, manifold solid: flat base, constant-thickness shell, plinth, or stepped/contoured base. The shell is the parallel offset of the surface (constant thickness measured normal to it, in the model you hold, so vertical exaggeration is accounted for; <code>Solid.ShellOffset = Vertical</code> moves the surface straight down instead); its thickness is 5 m by default, 0.1 to 500 m, or a printed thickness in millimetres at the print scale (<code>Solid.ShellThicknessPrintedMm</code>: 2 mm at 1:500 is 1 m of terrain). Where the exact surface normals would make a thick shell fold, the offset directions are smoothed and the report says so. Clean walls (on by default) merge the coplanar wall faces of each straight side, which changes the face count but not the shape (a 200 x 200 cell area: 80,806 faces instead of 82,398 with one wall quad per boundary edge); switch it off in the Solid page, with <code>--no-clean-walls</code> or with <code>Solid.CleanWalls=no</code> to keep every wall quad. Splitting divides the solid into printable blocks with shared exact edges and alignment keys. Printer and CNC readiness checks wall thickness, overhang and size for your machine profile. Cut-and-fill measures the volume between the terrain and a plane or design surface. The terrain-only guarantee means no building geometry is ever added; an MNS-derived context layer is separate and off by default.</p>
+<h2 id="style">Style</h2>
+<p>Colours are applied to vertices: hypsometric ramps (soft, classic atlas, gray, high-contrast, colour-blind-safe, or your own gradient with stops at exact elevations), hillshade, slope classes, curvature, bands, water styling, photo draping. Colour-vision and grayscale previews show how a ramp reads under common deficiencies. Style presets can be saved and shared as small files. <code>TerrainRecolor</code> changes colours without rebuilding geometry.</p>
+<h2 id="build">Build</h2>
+<p>After a successful build the Rhino views zoom to the new terrain (setting <em>Zoom to the result after a build</em>, <code>Document.ZoomAfterBuild</code>, on by default; not done from a script), and the result card, sized to its content and placed where it does not cover the middle of the Rhino window, also gives the size in the units of the document (<em>Size on the ground: about 1,000 m x 1,000 m.</em>).</p>
+<p><em>Build</em> runs the pipeline off the Rhino document and then adds the result in one undo step. The model is grouped and can be locked. Nothing is marked VERIFIED unless the verification passes. <code>Escape</code> cancels within a second and leaves the document unchanged, also while the finished model is converted to Rhino objects (meshes, Breps, NURBS patches): that step shows what it is doing and how long it has taken, warns when it takes more than ten seconds, and stops at the next step before anything in the document is touched. The native work runs on a worker thread on copies of the geometry, so the Rhino window stays alive; one single native call (for example one <code>Brep.CreateFromMesh</code> of a very large model) cannot be interrupted, so after <code>Escape</code> the command returns within a second and that call finishes in the background (a warning says so, nothing is added to the document and its result is thrown away). The same holds for the NURBS patches, for the meshing of a picked Brep (<code>TerrainSectionProbe</code>, <code>TerrainPrinterCheck</code>, <code>TerrainCutFill</code>, <code>TerrainVerify</code>) and for the check of a file written by Rhino (<code>TerrainExport</code> 3dm, dwg, dxf). In Grasshopper the Build and Verify components never block the canvas: they show <code>working</code>, compute on a worker thread and set their outputs when it ends; <code>Escape</code>, switching <code>Run</code> off, changing an input or deleting the component cancels the work. Nothing was lowered silently: with <code>Solid.Output = Auto</code> a Brep is still made for models of up to <code>Solid.AutoBrepMaxFaces</code> faces (default 20,000), and a warning with the time to expect appears before a Brep of 50,000 faces or more; use <code>Output = Mesh</code> to skip the Brep. Budgets for memory, faces and time produce plain-language warnings before heavy work starts.</p>
+<p>Every setting is also a command option, so macros work: <code>-_TerrainBuild MaxError 0.02 Enter</code> (a top-level option), or <code>-_TerrainSet Surface.MaxError=0.02</code> (the <code>Group.Setting=value</code> form). Areas saved by name in the job (the same library as the wizard&#39;s Area page) are the option <code>SavedAreas</code> of <code>TerrainBuild</code>: List, Save, Recall, Delete. <code>TerrainSet</code> changes defaults, and <code>terra build job.terrajob --set Surface.MaxError=0.02</code> runs the same job from the command line.</p>
+<h2 id="verify">Verify</h2>
+<p>The report prints pass or fail with numbers for the ten guarantees:</p>
+<table><thead><tr><th>Id</th><th>Guarantee</th></tr></thead><tbody>
+<tr><td>AC-1</td><td>Every model vertex on a source node has that node&#39;s exact position and height</td></tr>
+<tr><td>AC-2</td><td>Tiles are placed from their embedded georeference; name and sidecar must agree</td></tr>
+<tr><td>AC-3</td><td>Adjacent tiles join with no duplicated or missing node rows</td></tr>
+<tr><td>AC-4</td><td>Nodata is never silently turned into elevation</td></tr>
+<tr><td>AC-5</td><td>The surface between nodes is defined by the chosen mode; adaptive modes keep every node within e</td></tr>
+<tr><td>AC-6</td><td>A solid is closed, oriented and manifold, and its volume equals an independent calculation</td></tr>
+<tr><td>AC-7</td><td>Vertical exaggeration is 1.000 or stamped on every object name, layer and report</td></tr>
+<tr><td>AC-8</td><td>The same inputs produce identical geometry (hash comparison; measured on every build of an area up to 1,000,000 nodes (the owner&#39;s 300 m crop at 0.5 m has 361,201) by a second build with another thread count, <code>Verify.RebuildCheck</code>, <code>Verify.RebuildCheckMaxNodes</code>; the second build adds about a quarter (exact) to a half (adaptive) of the build time, which the estimate includes)</td></tr>
+<tr><td>AC-9</td><td>The report never claims better than the source accuracy</td></tr>
+<tr><td>AC-10</td><td>By default the terrain is ground only</td></tr>
+</tbody></table>
+<p><code>TerrainVerify</code> re-checks selected objects against the original data. <code>Rebuild and compare</code> re-runs the stored job and compares the geometry hash. <em>Re-verify after export</em> re-imports each exported file and measures the round-trip error.</p>
+<h2 id="update">Update</h2>
+<p><code>TerrainUpdate</code> rebuilds the model from the job stored in the document. Objects you edited are kept if you choose KeepEdited. Jobs from older versions of the plug-in are upgraded automatically. Updates of the plug-in itself arrive through Rhino&#39;s package manager (Yak); the release notes are available with <code>TerrainReleaseNotes</code>.</p>
+<h2 id="contours">Contours</h2>
+<p>Contours (interval, index interval, start elevation) are extracted from the exact-grid surface so that they match it, whatever the model&#39;s surface mode: for every raster type (GeoTIFF, Esri ASCII, XYZ, BIL/FLT, ENVI, Surfer, HGT, Erdas) the contours of an adaptive or NURBS build are traced on an exact grid of the same window, so they are line for line the same as those of an exact-grid build; only a model built directly from the ground points of a point cloud (LAS, LAZ, COPC, PLY, PCD, E57, text) with no raster at all keeps its TIN. <code>TerrainContours</code> works on whatever the job was built from. Optional labels follow the downhill direction; smoothing is off by default and stamped when on. Contours can be exported as DXF, Shapefile or GeoJSON in the coordinate system of the data (Lambert-93 for IGN tiles). From the command line: <code>terra contours job.terrajob --interval 1 --index 5 --shp --geojson --dxf</code>.</p>
+<h2 id="sections">Sections and profiles</h2>
+<p><code>TerrainSection</code> cuts the terrain by a plane or curve; <code>TerrainSectionProbe</code> shows a live profile while you drag a line, with length, ascent, descent and steepest slope. Profiles can be exported as 2D drawings. <code>TerrainSection</code> takes any number of sections in one run: pick two points (a vertical plane) or choose <code>Curve</code> and select a curve, and switch the option <code>Multiple</code> to Yes to keep picking sections one after the other (Enter finishes). With <code>SaveInJob</code> (the default when the terrain has a stored job) every section is added to the job&#39;s section list (<code>Derived.Sections</code>): <code>TerrainUpdate</code> and <code>terra build</code> cut them again on every build, the wizard lists them on the Area page, and the Grasshopper Surface component takes them as curves (input <code>Sections</code>). Each section is written as CSV, DXF and SVG with the source credit inside the file and a provenance JSON and HTML report beside it.</p>
+<h2 id="probe">Probe</h2>
+<p><code>TerrainProbe</code> reports, for a picked point, the Lambert-93 coordinates, latitude and longitude and the IGN69 altitude.</p>
+<h2 id="export">Export</h2>
+<p>OBJ (with MTL and UV when a photo is draped), STL binary and ASCII, PLY, 3MF, FBX, DXF (3D faces, and ACIS solids for small models), DWG and 3DM through Rhino, STEP, IGES, GeoTIFF and GeoJSON; contours also as Shapefile. Units and scale are stamped in the file. The source credit (attribution and licence) is written inside every file the plug-in writes; for DWG, 3DM and DXF written by Rhino&#39;s own exporter it is added just before the export as a text object on the layer <code>Terrain::Credit</code> (so it appears in every format), as the document notes and as the document text <code>Terra.Credit</code>, and removed from your document right after, and it is repeated in the provenance JSON and HTML report beside the file. Each export is re-imported and compared with the model; the per-format error is shown.</p>
+<h2 id="coordinates">Coordinates and heights</h2>
+<p>Lambert-93 (EPSG:2154) is built in; any EPSG code or WKT can be used. Choose the project origin: the area&#39;s south-west corner rounded to 1, 10, 100 or 1000 m, its centre, a picked point, custom values, or raw Lambert-93 (with a precision warning). Heights are IGN69 as supplied; you can add a constant offset or convert ellipsoidal heights with the IGN quasi-geoid grid.</p>
+<p><strong>IGN69 versus ellipsoidal heights.</strong> IGN69 altitudes are measured from the French levelling network (roughly mean sea level). GPS heights are measured from the GRS80 ellipsoid. The two differ by the geoid height, about 48 to 53 metres in France. Mixing them shifts a model vertically by that amount.</p>
+<h2 id="commands">Commands</h2>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Terrain</code></td><td>Open the wizard</td></tr>
+<tr><td><code>TerrainPanel</code></td><td>Open the dockable Terrain Builder panel (also in the Panels menu)</td></tr>
+<tr><td><code>TerrainReport</code></td><td>Open the verification report of the current terrain</td></tr>
+<tr><td><code>TerrainBuild</code></td><td>Build with command-line options</td></tr>
+<tr><td><code>TerrainAudit</code></td><td>Audit files without building</td></tr>
+<tr><td><code>TerrainUpdate</code></td><td>Rebuild from the stored job</td></tr>
+<tr><td><code>TerrainVerify</code></td><td>Verify selected objects against the data</td></tr>
+<tr><td><code>TerrainPickArea</code></td><td>Set the area from a Rhino curve or surface</td></tr>
+<tr><td><code>TerrainContours</code></td><td>Add contours</td></tr>
+<tr><td><code>TerrainSection</code></td><td>Section by plane or curve</td></tr>
+<tr><td><code>TerrainSectionProbe</code></td><td>Live profile along a dragged line</td></tr>
+<tr><td><code>TerrainProbe</code></td><td>Coordinates and altitude of a point</td></tr>
+<tr><td><code>TerrainCompare</code></td><td>Ghost overlay and difference map of exact versus adaptive</td></tr>
+<tr><td><code>TerrainDeviation</code></td><td>Per-node difference heat map</td></tr>
+<tr><td><code>TerrainRecolor</code></td><td>Change colours without rebuilding</td></tr>
+<tr><td><code>TerrainRedetail</code></td><td>Rebuild a region at finer detail (stored in the job; only the changed part is replaced; options List, Remove, Clear)</td></tr>
+<tr><td><code>TerrainAnnotate</code></td><td>Legend, scale bar, north arrow, title block</td></tr>
+<tr><td><code>TerrainLock</code> and <code>TerrainUnlock</code></td><td>Group and lock the result</td></tr>
+<tr><td><code>TerrainExport</code></td><td>Export with re-verification</td></tr>
+<tr><td><code>TerrainSet</code></td><td>Change any setting by name</td></tr>
+<tr><td><code>TerrainSettings</code></td><td>Presets, defaults, log, text size</td></tr>
+<tr><td><code>TerrainTutorial</code></td><td>Guided build of the E-1027 example</td></tr>
+<tr><td><code>TerrainHelp</code></td><td>This manual</td></tr>
+<tr><td><code>TerrainReleaseNotes</code></td><td>What changed in this version</td></tr>
+<tr><td><code>TerrainSelfTest</code> and <code>TerrainSpike</code></td><td>Checks that run inside Rhino</td></tr>
+<tr><td><code>TerrainBenchmark</code></td><td>Measure speed for time estimates</td></tr>
+<tr><td><code>TerrainBreakLines</code></td><td>Keep chosen curves as TIN edges</td></tr>
+<tr><td><code>TerrainZones</code></td><td>Detail zones with their own error bound</td></tr>
+<tr><td><code>TerrainFootprint</code></td><td>Ground elevations and slope under a footprint curve</td></tr>
+<tr><td><code>TerrainEstimate</code></td><td>Faces, memory and time for the current settings</td></tr>
+<tr><td><code>TerrainPrinterCheck</code></td><td>Printer and CNC readiness of a solid</td></tr>
+<tr><td><code>TerrainCutFill</code></td><td>Cut and fill against a plane or design surface</td></tr>
+<tr><td><code>TerrainKnownAnswer</code></td><td>Analytic surfaces with exact answers</td></tr>
+<tr><td><code>TerrainRebuildCompare</code></td><td>Rebuild the stored job and compare the geometry hash</td></tr>
+<tr><td><code>TerrainRampEditor</code></td><td>Custom colour gradient editor</td></tr>
+<tr><td><code>TerrainRampCheck</code></td><td>Colour-vision and grayscale check of the ramp</td></tr>
+<tr><td><code>TerrainColourVision</code></td><td>Preview a terrain&#39;s colours under a colour-vision deficiency or in grayscale (the model is not changed)</td></tr>
+<tr><td><code>TerrainStylePreset</code></td><td>Save, import and export style presets</td></tr>
+<tr><td><code>TerrainLocate</code></td><td>Centre the area on a typed position or place</td></tr>
+<tr><td><code>TerrainOrigin</code></td><td>Project origin choices</td></tr>
+<tr><td><code>TerrainHeights</code></td><td>Height handling (IGN69, offset, ellipsoidal)</td></tr>
+<tr><td><code>TerrainDownload</code></td><td>Optional IGN tile download assistant (MNT, MNS, MNH, point cloud, or the Imagery orthophotographs)</td></tr>
+<tr><td><code>TerrainRecent</code></td><td>Recent sources and favourites</td></tr>
+<tr><td><code>TerrainAuditSheet</code></td><td>Audit sheet as HTML and PDF</td></tr>
+<tr><td><code>TerrainAbout</code></td><td>Version and credits</td></tr>
+</tbody></table>
+<h2 id="scripting">Python and scripting</h2>
+<p>The public .NET API is usable from Rhino&#39;s Python: <code>import clr; clr.AddReference(&quot;Terra.Pipeline&quot;)</code>, then <code>from Terra.Pipeline import TerraApi</code>. See the <code>samples</code> folder. Macros and RhinoScript can call every command with its options.</p>
+<p>In Grasshopper the components Source, Audit, Area, Surface, Solid, Style, Build and Verify mirror the wizard pages. Each one has the inputs it needs and, as optional inputs named by their dotted path (<code>Surface.MaxError</code>, <code>Solid.ShellThickness</code>, <code>Style.Water.Color</code> ...), every setting of its group, typed like the setting; an input that is not wired leaves the value of the job. Area takes a rectangle, a circle or a polygon, Surface takes break lines, detail zones and re-detail regions as curves, and Build and Verify output the same verification data, the HTML report and the provenance JSON, so a Grasshopper-built terrain is as auditable as a wizard-built one. <code>Terrain Settings</code> sets any setting by name.</p>
+<h2 id="headless">Headless use</h2>
+<p>The <code>terra</code> command-line tool runs the same pipeline without Rhino: <code>terra ingest &lt;files or folders&gt;</code> (what each file is, by content), <code>terra audit &lt;files&gt; [--crs EPSG:n] [--set Input.TextColumns=x,y,z,class]</code>, <code>terra points &lt;point-cloud files&gt; [--bbox ...] [--classes 2,66,9]</code>, <code>terra build job.terrajob --export contour-dxf,shp,geojson</code>, <code>terra contours job.terrajob</code>, <code>terra export job.terrajob --format obj,stl,step,geotiff</code> (every file is read back and measured; <code>geotiff</code> writes the virtual mosaic as one GeoTIFF for any selection without building a surface: the job&#39;s area, <code>--rect xmin,ymin,xmax,ymax</code>, <code>--aoi name</code>, <code>--aoi-file f</code>, <code>--tiles 1059_6306,...</code>, <code>--window col,row,cols,rows</code>, <code>--whole-mosaic</code>, <code>--mask-aoi</code>, <code>--tif path</code>), <code>terra section job.terrajob</code>, <code>terra batch</code>, <code>terra serve</code> for hosts that call it over HTTP. Every file the tool writes carries the source credit (DXF comment and text, SVG description, CSV comment line, shapefile SOURCE field, GeoTIFF description) and has a provenance JSON and an HTML report beside it; <code>terra imagery --bbox ... --out folder [--resolution 0.5] [--offline]</code> fetches the optional IGN orthophotographs.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>The wizard works from the keyboard: Tab and Shift+Tab move between controls, Alt+0 opens the quick screen, Alt+1 to Alt+3 the steps, Alt+F the settings search, Escape closes, F1 opens help. Text size can be changed with <code>TerrainSettings</code> (75 % to 200 %). Colours meet WCAG contrast ratios and no information is carried by colour alone.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>E101</strong> not a recognised format: choose a GeoTIFF, ASCII grid, BIL/ENVI, Surfer, HGT, Erdas IMG raster or a LAS/LAZ/COPC/PLY/PCD/E57/text point cloud.</li>
+<li><strong>W800</strong> the file has no coordinate system: the job&#39;s is used; set the source&#39;s system if it is another one. <strong>W801</strong> no classification: every point gets <code>Input.ClasslessAs</code>. <strong>W804</strong> the raster was re-gridded. <strong>E802</strong> text columns not understood: set <code>Input.TextColumns</code>. <strong>E805</strong> HGT tile position unknown: set <code>Input.HgtWestLon</code> and <code>Input.HgtSouthLat</code>.</li>
+<li><strong>E203</strong> placement disagrees with the name or sidecar: re-download the tile.</li>
+<li><strong>The build was stopped</strong> (a small window with buttons instead of a code): <strong>E150</strong>, &quot;Your area has N places with no data (x%)&quot;, offers <em>Fill the gaps (recommended)</em> (interpolation, flagged and on its own layer), <em>Keep them as holes</em> (exact grid) and <em>Cancel</em>; the size and time limits (E140, E182 to E185) offer <em>Choose a smaller area</em> and <em>Lower the detail</em>. The chosen fix is applied and the build runs again at once. The command line says the same in plain words, with where on the map the first problem is. Any other code keeps its own text followed by &quot;The build was stopped. Details are in the report.&quot;</li>
+<li><strong>E140</strong> too many faces: use an adaptive mode, raise e, reduce the area or raise the budget.</li>
+<li><strong>Verification failed (E402)</strong>: nothing is marked verified; open the report for the offending nodes.</li>
+</ul>
+<p>The log is in the folder opened by <code>TerrainSettings</code> then <code>Log</code>. There is no telemetry and no network access unless you use the optional download assistant, the optional IGN imagery (<code>Texture.IgnImagery</code>) or place search. The complete list of online accesses is: the IGN tile index and tile download (data.geopf.fr), the IGN orthophotographs (data.geopf.fr), and place search; each is opt-in and never runs by itself.</p>
+<h2 id="credits">Credits and licences</h2>
+<p>Elevation data: IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographs, when you switch the IGN imagery on: IGN, BD ORTHO (Geoplateforme), Licence Ouverte / Etalab 2.0; the credit is written into every report and export. The model reproduces supplied data and is not more accurate than its source. Third-party components are listed in THIRD-PARTY-NOTICES.md.</p>
+
+<h2 id="settings-reference">Settings reference</h2>
+<p>Every setting is a Rhino command option, a field of the .terrajob file, and a <code>--set Setting=value</code> argument of the command line.</p>
+<h3>Origin</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Origin.OriginX</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Origin.OriginY</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Origin.ZOffset</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Origin.Exaggeration</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Origin.RotationDeg</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Origin.Scale</code></td><td>number</td><td><code>1</code></td></tr>
+</tbody></table>
+<h3>OriginChoice</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>OriginChoice.Mode</code></td><td>choice: SouthWestCorner | AoiCenter | PickedPoint | Custom | Lambert93Raw</td><td><code>SouthWestCorner</code></td></tr>
+<tr><td><code>OriginChoice.RoundTo</code></td><td>number</td><td><code>100</code></td></tr>
+<tr><td><code>OriginChoice.X</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>OriginChoice.Y</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>OriginChoice.Z</code></td><td>number</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>Height</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Height.Mode</code></td><td>choice: Ign69AsSupplied | EllipsoidalToIgn69 | Ign69ToEllipsoidal</td><td><code>Ign69AsSupplied</code></td></tr>
+<tr><td><code>Height.Offset</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Height.Grid</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Height.Bicubic</code></td><td>yes/no</td><td><code>false</code></td></tr>
+</tbody></table>
+<h3>Surface</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Surface.Mode</code></td><td>choice: ExactGrid | AdaptiveTin | PointCloudTin | NurbsPatches</td><td><code>ExactGrid</code></td></tr>
+<tr><td><code>Surface.Diagonal</code></td><td>choice: FixedNE | FixedNW | Alternating | Shortest | BestFit</td><td><code>BestFit</code></td></tr>
+<tr><td><code>Surface.MaxError</code></td><td>number</td><td><code>0.02</code></td></tr>
+<tr><td><code>Surface.FaceBudget</code></td><td>integer</td><td><code>2000000</code></td></tr>
+<tr><td><code>Surface.Nodata</code></td><td>choice: Void | Constant | Interpolate | Tin | Idw | MinCurvature | OtherSource</td><td><code>Void</code></td></tr>
+<tr><td><code>Surface.FillConstant</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Surface.MaxFillDistance</code></td><td>number</td><td><code>50</code></td></tr>
+<tr><td><code>Surface.NurbsBlock</code></td><td>integer</td><td><code>33</code></td></tr>
+<tr><td><code>Surface.NurbsDegree</code></td><td>integer</td><td><code>3</code></td></tr>
+<tr><td><code>Surface.NurbsOverlap</code></td><td>integer</td><td><code>1</code></td></tr>
+<tr><td><code>Surface.Smoothing</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Surface.MeshPrecision</code></td><td>choice</td><td><code>Double</code></td></tr>
+</tbody></table>
+<h3>Solid</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Solid.Enabled</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Solid.Output</code></td><td>choice: Auto | Mesh | Brep | Both</td><td><code>Auto</code></td></tr>
+<tr><td><code>Solid.AutoBrepMaxFaces</code></td><td>integer</td><td><code>20000</code></td></tr>
+<tr><td><code>Solid.Base</code></td><td>choice: Flat | Shell | Plinth | Stepped</td><td><code>Flat</code></td></tr>
+<tr><td><code>Solid.BaseElevation</code></td><td>number</td><td><code>auto</code></td></tr>
+<tr><td><code>Solid.BaseDepth</code></td><td>number</td><td><code>auto</code></td></tr>
+<tr><td><code>Solid.ShellThickness</code></td><td>number</td><td><code>5</code></td></tr>
+<tr><td><code>Solid.ShellThicknessPrintedMm</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Solid.ShellOffset</code></td><td>choice</td><td><code>Normal</code></td></tr>
+<tr><td><code>Solid.PlinthWidth</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>Solid.PlinthHeight</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Solid.CleanWalls</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Solid.SplitCols</code></td><td>integer</td><td><code>1</code></td></tr>
+<tr><td><code>Solid.SplitRows</code></td><td>integer</td><td><code>1</code></td></tr>
+<tr><td><code>Solid.SplitSize</code></td><td>number</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>Solid.Extras</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Solid.Extras.LayerThickness</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Solid.Extras.StepMinThickness</code></td><td>number</td><td><code>1</code></td></tr>
+</tbody></table>
+<h3>Solid.Extras.Keys</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Solid.Extras.Keys.Mode</code></td><td>choice</td><td><code>None</code></td></tr>
+<tr><td><code>Solid.Extras.Keys.CountPerEdge</code></td><td>integer</td><td><code>1</code></td></tr>
+<tr><td><code>Solid.Extras.Keys.WidthNodes</code></td><td>integer</td><td><code>6</code></td></tr>
+<tr><td><code>Solid.Extras.Keys.Depth</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>Solid.Extras.Keys.HeightFraction</code></td><td>number</td><td><code>0.5</code></td></tr>
+</tbody></table>
+<h3>Solid.Extras.Labels</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Solid.Extras.Labels.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.SiteName</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Solid.Extras.Labels.ShowScale</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.ScaleDenominator</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.ShowNorthArrow</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.ShowCoordinates</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.TextHeight</code></td><td>number</td><td><code>4</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.Engrave</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.EngraveDepth</code></td><td>number</td><td><code>0.5</code></td></tr>
+<tr><td><code>Solid.Extras.Labels.LineWidthFraction</code></td><td>number</td><td><code>0.14</code></td></tr>
+</tbody></table>
+<h3>Style</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Style.Ramp</code></td><td>text</td><td><code>hypsometric-soft</code></td></tr>
+<tr><td><code>Style.BandInterval</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Style.SunAzimuth</code></td><td>number</td><td><code>315</code></td></tr>
+<tr><td><code>Style.SunAltitude</code></td><td>number</td><td><code>40</code></td></tr>
+<tr><td><code>Style.HillshadeStrength</code></td><td>number</td><td><code>0.35</code></td></tr>
+<tr><td><code>Style.SlopeThresholds</code></td><td>list of numbers or text separated by commas</td><td><code>10,20,30,45</code></td></tr>
+<tr><td><code>Style.SlopeUnit</code></td><td>choice</td><td><code>Degrees</code></td></tr>
+<tr><td><code>Style.SlopeThresholdsPercent</code></td><td>list of numbers or text separated by commas</td><td><code>18,36,58,100</code></td></tr>
+<tr><td><code>Style.SlopeRampJson</code></td><td>text</td><td><code>auto</code></td></tr>
+<tr><td><code>Style.HillshadeMulti</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Style.BakeTexture</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Style.ContourInterval</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Style.IndexInterval</code></td><td>integer</td><td><code>5</code></td></tr>
+<tr><td><code>Style.ColorVision</code></td><td>text</td><td><code>off</code></td></tr>
+<tr><td><code>Style.ColorVisionApplyToModel</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Style.CustomRampJson</code></td><td>text</td><td><code>auto</code></td></tr>
+<tr><td><code>Style.Materials</code></td><td>text</td><td><code>Standard</code></td></tr>
+<tr><td><code>Style.MaterialsJson</code></td><td>text</td><td><code>auto</code></td></tr>
+<tr><td><code>Style.LayersJson</code></td><td>text</td><td><code>auto</code></td></tr>
+</tbody></table>
+<h3>Style.Water</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Style.Water.Source</code></td><td>choice: Off | Mask | NearLevel</td><td><code>Off</code></td></tr>
+<tr><td><code>Style.Water.Color</code></td><td>text</td><td><code>#4F86B5</code></td></tr>
+<tr><td><code>Style.Water.MaterialName</code></td><td>text</td><td><code>Water (glass-like)</code></td></tr>
+<tr><td><code>Style.Water.Transparency</code></td><td>number</td><td><code>0.55</code></td></tr>
+<tr><td><code>Style.Water.Shine</code></td><td>number</td><td><code>0.8</code></td></tr>
+<tr><td><code>Style.Water.Opacity</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Style.Water.ShadeStrength</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Style.Water.Level</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Style.Water.Tolerance</code></td><td>number</td><td><code>0.05</code></td></tr>
+<tr><td><code>Style.Water.MinArea</code></td><td>number</td><td><code>2500</code></td></tr>
+</tbody></table>
+<h3>Style.Masks</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Style.Masks.Layer</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Style.Masks.ColorFilled</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Style.Masks.FilledColor</code></td><td>text</td><td><code>#E000E0</code></td></tr>
+<tr><td><code>Style.Masks.ColorWater</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Style.Masks.WaterColor</code></td><td>text</td><td><code>#3B7FC4</code></td></tr>
+<tr><td><code>Style.Masks.WaterMaterial</code></td><td>text</td><td><code>Water</code></td></tr>
+<tr><td><code>Style.Masks.FilledMaterial</code></td><td>text</td><td><code>Filled data</code></td></tr>
+<tr><td><code>Style.Masks.FilledLayer</code></td><td>text</td><td><code>Filled (not data)</code></td></tr>
+<tr><td><code>Style.Masks.WaterLayer</code></td><td>text</td><td><code>Water</code></td></tr>
+</tbody></table>
+<h3>Verify</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Verify.RebuildCheck</code></td><td>choice: Auto | On | Off</td><td><code>Auto</code></td></tr>
+<tr><td><code>Verify.RebuildCheckMaxNodes</code></td><td>integer</td><td><code>1000000</code></td></tr>
+<tr><td><code>Verify.AfterBuild</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Verify.Tolerance</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Verify.Attribution</code></td><td>text</td><td><code>IGN - Programme LiDAR HD</code></td></tr>
+<tr><td><code>Verify.ReverifyExports</code></td><td>list of numbers or text separated by commas</td><td><code>dxf,step,3dm</code></td></tr>
+<tr><td><code>Verify.ReportFormat</code></td><td>text</td><td><code>html,pdf</code></td></tr>
+<tr><td><code>Verify.OpenReport</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Verify.ReverifyAllBuiltIn</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Verify.LogLevel</code></td><td>choice: Error | Warning | Information | Debug</td><td><code>Information</code></td></tr>
+</tbody></table>
+<h3>Job</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>OverlapRule</code></td><td>text</td><td><code>Ask</code></td></tr>
+<tr><td><code>Acknowledged</code></td><td>List`1</td><td><code></code></td></tr>
+<tr><td><code>AcknowledgeAllWarnings</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>SnapToNodes</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>ColorMode</code></td><td>text</td><td><code>HypsoHillshade</code></td></tr>
+<tr><td><code>PrintScale</code></td><td>number</td><td><code>1</code></td></tr>
+</tbody></table>
+<h3>Audit</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Audit.AcceptedProducts</code></td><td>list of numbers or text separated by commas</td><td><code>MNT</code></td></tr>
+<tr><td><code>Audit.WarnPolicy</code></td><td>choice: Acknowledge | Block | Ignore</td><td><code>Acknowledge</code></td></tr>
+<tr><td><code>Audit.PlacementTolerance</code></td><td>number</td><td><code>0.001</code></td></tr>
+<tr><td><code>Audit.SpikeThreshold</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>Audit.WaterFlatArea</code></td><td>number</td><td><code>2500</code></td></tr>
+</tbody></table>
+<h3>Texture</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Texture.IgnImagery</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Texture.ImageryResolution</code></td><td>number</td><td><code>0.5</code></td></tr>
+<tr><td><code>Texture.ImageryLayer</code></td><td>text</td><td><code>ORTHOIMAGERY.ORTHOPHOTOS</code></td></tr>
+<tr><td><code>Texture.ImageryOffline</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Texture.ImageryCacheDir</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Texture.ImageryService</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Texture.Mode</code></td><td>choice: Off | Replace | Blend</td><td><code>Replace</code></td></tr>
+<tr><td><code>Texture.Opacity</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Texture.ModulateHillshade</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Texture.ExportUv</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Texture.TexturePixelSize</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Texture.MaxTextureSize</code></td><td>integer</td><td><code>4096</code></td></tr>
+<tr><td><code>Texture.MaxTotalPixels</code></td><td>integer</td><td><code>64000000</code></td></tr>
+<tr><td><code>Texture.TextureFormat</code></td><td>text</td><td><code>png</code></td></tr>
+<tr><td><code>Texture.JpegQuality</code></td><td>integer</td><td><code>90</code></td></tr>
+<tr><td><code>Texture.Output</code></td><td>choice: Auto | SourceImage | Atlas</td><td><code>Auto</code></td></tr>
+<tr><td><code>Texture.Overlap</code></td><td>choice: FirstWins | LastWins | Feather | Average</td><td><code>FirstWins</code></td></tr>
+<tr><td><code>Texture.FeatherPixels</code></td><td>number</td><td><code>16</code></td></tr>
+<tr><td><code>Texture.Uncovered</code></td><td>choice: ElevationColors | Transparent | Grey</td><td><code>ElevationColors</code></td></tr>
+<tr><td><code>Texture.Padding</code></td><td>integer</td><td><code>2</code></td></tr>
+<tr><td><code>Texture.MinViewCosine</code></td><td>number</td><td><code>0.12</code></td></tr>
+<tr><td><code>Texture.CameraBlend</code></td><td>text</td><td><code>Blend</code></td></tr>
+<tr><td><code>Texture.CameraBlendPower</code></td><td>number</td><td><code>4</code></td></tr>
+</tbody></table>
+<h3>Document</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Document.GroupResult</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Document.LockResult</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Document.OnlyWhenVerified</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Document.AddLegend</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Document.AddScaleBar</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Document.AddNorthArrow</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Document.AddTitleBlock</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Document.Title</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Document.UseHistory</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Document.AoiCurveId</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Document.ZoomAfterBuild</code></td><td>yes/no</td><td><code>true</code></td></tr>
+</tbody></table>
+<h3>Derived.Contours</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.Contours.Start</code></td><td>number</td><td><code>auto</code></td></tr>
+<tr><td><code>Derived.Contours.Smoothing</code></td><td>choice: Off | Light | Medium</td><td><code>Off</code></td></tr>
+<tr><td><code>Derived.Contours.SmoothingMethod</code></td><td>choice</td><td><code>Chaikin</code></td></tr>
+</tbody></table>
+<h3>Derived.Labels</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.Labels.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Derived.Labels.Spacing</code></td><td>number</td><td><code>50</code></td></tr>
+<tr><td><code>Derived.Labels.TextHeight</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>Derived.Labels.IndexOnly</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Derived.Labels.Decimals</code></td><td>integer</td><td><code>-1</code></td></tr>
+<tr><td><code>Derived.Labels.Orientation</code></td><td>choice</td><td><code>TopUphill</code></td></tr>
+<tr><td><code>Derived.Labels.MaxBendDegrees</code></td><td>number</td><td><code>25</code></td></tr>
+<tr><td><code>Derived.Labels.Clearance</code></td><td>number</td><td><code>0.25</code></td></tr>
+</tbody></table>
+<h3>Derived.Spot</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.Spot.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Derived.Spot.MinPeakProminence</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>Derived.Spot.MinPitProminence</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>Derived.Spot.MinSeparation</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Derived.Spot.MaxPerKind</code></td><td>integer</td><td><code>0</code></td></tr>
+<tr><td><code>Derived.Spot.Decimals</code></td><td>integer</td><td><code>2</code></td></tr>
+<tr><td><code>Derived.Spot.UserPointsXY</code></td><td>list of numbers or text separated by commas</td><td><code>auto</code></td></tr>
+</tbody></table>
+<h3>Derived.Grid</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.Grid.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Derived.Grid.Interval</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Derived.Grid.TargetLines</code></td><td>integer</td><td><code>6</code></td></tr>
+<tr><td><code>Derived.Grid.LabelStyle</code></td><td>choice</td><td><code>Full</code></td></tr>
+<tr><td><code>Derived.Grid.Crosses</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Derived.Grid.TickFraction</code></td><td>number</td><td><code>0.08</code></td></tr>
+</tbody></table>
+<h3>Derived.Curvature</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.Curvature.Kind</code></td><td>choice: Profile | Plan | Tangential | Mean | Gaussian | Total | MaxPrincipal | MinPrincipal</td><td><code>Profile</code></td></tr>
+<tr><td><code>Derived.Curvature.Method</code></td><td>choice</td><td><code>ZevenbergenThorne</code></td></tr>
+<tr><td><code>Derived.Curvature.ClipPercentile</code></td><td>number</td><td><code>98</code></td></tr>
+</tbody></table>
+<h3>Derived</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.Footprints</code></td><td>List`1</td><td><code></code></td></tr>
+</tbody></table>
+<h3>Derived.UnderBuilding</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Derived.UnderBuilding.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Derived.UnderBuilding.CellSize</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Derived.UnderBuilding.MinArea</code></td><td>number</td><td><code>16</code></td></tr>
+<tr><td><code>Derived.UnderBuilding.BuildingClass</code></td><td>integer</td><td><code>6</code></td></tr>
+<tr><td><code>Derived.UnderBuilding.MinBuildingFraction</code></td><td>number</td><td><code>0.25</code></td></tr>
+<tr><td><code>Derived.UnderBuilding.OnlyBuildings</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Derived.UnderBuilding.IncludeNodata</code></td><td>yes/no</td><td><code>true</code></td></tr>
+</tbody></table>
+<h3>Extras.Context</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Extras.Context.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Extras.Context.Sources</code></td><td>List`1</td><td><code></code></td></tr>
+<tr><td><code>Extras.Context.Product</code></td><td>text</td><td><code>MNS</code></td></tr>
+<tr><td><code>Extras.Context.MinHeight</code></td><td>number</td><td><code>1</code></td></tr>
+</tbody></table>
+<h3>Extras.CutFill</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Extras.CutFill.Design</code></td><td>choice: None | Plane | TiltedPlane | Surface</td><td><code>None</code></td></tr>
+<tr><td><code>Extras.CutFill.A</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Extras.CutFill.B</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Extras.CutFill.C</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Extras.CutFill.X0</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Extras.CutFill.Y0</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Extras.CutFill.DesignFile</code></td><td>text</td><td><code></code></td></tr>
+</tbody></table>
+<h3>Extras.Printer</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Extras.Printer.Profile</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Extras.Printer.CustomProfileJson</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Extras.Printer.UnitsToMm</code></td><td>number</td><td><code>1000</code></td></tr>
+</tbody></table>
+<h3>Extras.ControlSurface</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Extras.ControlSurface.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>Extras.ControlSurface.Tolerance</code></td><td>number</td><td><code>0.05</code></td></tr>
+<tr><td><code>Extras.ControlSurface.Degree</code></td><td>integer</td><td><code>3</code></td></tr>
+</tbody></table>
+<h3>Extras.QuadMesh</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Extras.QuadMesh.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+</tbody></table>
+<h3>Extras.Snapshot</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Extras.Snapshot.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+</tbody></table>
+<h3>Points</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Points.Classes</code></td><td>list of numbers or text separated by commas</td><td><code>2,66,9</code></td></tr>
+<tr><td><code>Points.ExcludeWithheld</code></td><td>yes/no</td><td><code>true</code></td></tr>
+<tr><td><code>Points.Margin</code></td><td>number</td><td><code>5</code></td></tr>
+<tr><td><code>Points.LatticeMm</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Points.Thinning</code></td><td>choice: None | Error | GridCell | MinSpacing</td><td><code>None</code></td></tr>
+<tr><td><code>Points.ThinningCell</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>Points.RasterStep</code></td><td>number</td><td><code>0.5</code></td></tr>
+<tr><td><code>Points.MaxCopcLevel</code></td><td>integer</td><td><code>auto</code></td></tr>
+</tbody></table>
+<h3>Input</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Input.TextDelimiter</code></td><td>text</td><td><code>auto</code></td></tr>
+<tr><td><code>Input.TextColumns</code></td><td>text</td><td><code>auto</code></td></tr>
+<tr><td><code>Input.TextHeader</code></td><td>choice: Auto | Yes | No</td><td><code>Auto</code></td></tr>
+<tr><td><code>Input.TextSkipLines</code></td><td>integer</td><td><code>0</code></td></tr>
+<tr><td><code>Input.ClasslessAs</code></td><td>integer</td><td><code>2</code></td></tr>
+<tr><td><code>Input.RegridStep</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Input.RegridCrs</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>Input.HgtWestLon</code></td><td>number</td><td><code>auto</code></td></tr>
+<tr><td><code>Input.HgtSouthLat</code></td><td>number</td><td><code>auto</code></td></tr>
+<tr><td><code>Input.Band</code></td><td>integer</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>DataOps.Smoothing</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.Smoothing.Method</code></td><td>choice: Off | Gaussian | Median | Laplacian</td><td><code>Off</code></td></tr>
+<tr><td><code>DataOps.Smoothing.Strength</code></td><td>number</td><td><code>1</code></td></tr>
+<tr><td><code>DataOps.Smoothing.Iterations</code></td><td>integer</td><td><code>1</code></td></tr>
+</tbody></table>
+<h3>DataOps.Fill</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.Fill.IdwPower</code></td><td>number</td><td><code>2</code></td></tr>
+<tr><td><code>DataOps.Fill.IdwNeighbours</code></td><td>integer</td><td><code>8</code></td></tr>
+<tr><td><code>DataOps.Fill.MinCurvatureMaxIterations</code></td><td>integer</td><td><code>20000</code></td></tr>
+<tr><td><code>DataOps.Fill.MinCurvatureTolerance</code></td><td>number</td><td><code>1E-08</code></td></tr>
+<tr><td><code>DataOps.Fill.MinCurvatureDirectMemoryMB</code></td><td>number</td><td><code>700</code></td></tr>
+<tr><td><code>DataOps.Fill.OtherSourcePath</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>DataOps.Fill.OtherSourceSha256</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>DataOps.Fill.OtherSourceMaxGap</code></td><td>number</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>DataOps.SeaLevel</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.SeaLevel.Detect</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>DataOps.SeaLevel.Flatten</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>DataOps.SeaLevel.ThresholdM</code></td><td>number</td><td><code>0.05</code></td></tr>
+<tr><td><code>DataOps.SeaLevel.MinAreaM2</code></td><td>number</td><td><code>2500</code></td></tr>
+</tbody></table>
+<h3>DataOps.Mesh</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.Mesh.RemoveDegenerate</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>DataOps.Mesh.UnifyNormals</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>DataOps.Mesh.WeldExact</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>DataOps.Mesh.DegenerateArea</code></td><td>number</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>DataOps.Resample</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.Resample.Policy</code></td><td>choice: Block | Nearest | Bilinear | Bicubic</td><td><code>Block</code></td></tr>
+<tr><td><code>DataOps.Resample.TargetStep</code></td><td>number</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>DataOps.Seams</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.Seams.BlendWidth</code></td><td>integer</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>DataOps</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.BufferMeters</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>DataOps.PartName</code></td><td>text</td><td><code>Terrain</code></td></tr>
+<tr><td><code>DataOps.MemoryBudgetMB</code></td><td>number</td><td><code>0</code></td></tr>
+</tbody></table>
+<h3>DataOps.AoiFrom</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>DataOps.AoiFrom.WholeMosaic</code></td><td>yes/no</td><td><code>false</code></td></tr>
+<tr><td><code>DataOps.AoiFrom.Tiles</code></td><td>List`1</td><td><code></code></td></tr>
+<tr><td><code>DataOps.AoiFrom.FilePath</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>DataOps.AoiFrom.FileCrs</code></td><td>text</td><td><code></code></td></tr>
+<tr><td><code>DataOps.AoiFrom.FileFeature</code></td><td>integer</td><td><code>-1</code></td></tr>
+</tbody></table>
+<h3>Tin</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Tin.ErrorMode</code></td><td>choice: Absolute | PercentOfRelief | TargetFaces</td><td><code>Absolute</code></td></tr>
+<tr><td><code>Tin.PercentOfRelief</code></td><td>number</td><td><code>0.5</code></td></tr>
+<tr><td><code>Tin.TargetFaces</code></td><td>integer</td><td><code>100000</code></td></tr>
+<tr><td><code>Tin.TargetFaceTolerance</code></td><td>number</td><td><code>0.02</code></td></tr>
+</tbody></table>
+<h3>Tin.Lod</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Tin.Lod.Enabled</code></td><td>yes/no</td><td><code>false</code></td></tr>
+</tbody></table>
+<h3>Limits</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Limits.MaxDegreeOfParallelism</code></td><td>integer</td><td><code>0</code></td></tr>
+<tr><td><code>Limits.MemoryBudgetMB</code></td><td>integer</td><td><code>0</code></td></tr>
+<tr><td><code>Limits.TimeBudgetSeconds</code></td><td>number</td><td><code>0</code></td></tr>
+<tr><td><code>Limits.AdaptEOnFaceBudget</code></td><td>yes/no</td><td><code>false</code></td></tr>
+</tbody></table>
+<h3>Limits.Chunk</h3><table><thead><tr><th>Setting</th><th>Type</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>Limits.Chunk.Mode</code></td><td>choice: Off | Auto | Fixed</td><td><code>Off</code></td></tr>
+<tr><td><code>Limits.Chunk.BlockNodes</code></td><td>integer</td><td><code>1025</code></td></tr>
+</tbody></table>
+
+</main>
+<script>
+(function(){var q=document.getElementById('q'),main=document.getElementById('main'),cnt=document.getElementById('count');
+var blocks=[].slice.call(main.children);
+function clear(){[].forEach.call(main.querySelectorAll('mark'),function(m){m.replaceWith(document.createTextNode(m.textContent));});main.normalize();}
+function run(){clear();var t=q.value.trim().toLowerCase();var n=0;
+ // a block stays visible with the heading that introduces it
+ var curHead=null,headHit=false;
+ blocks.forEach(function(b){b.classList.remove('hide');});
+ if(t.length<2){cnt.textContent='';return;}
+ var groups=[],g=null;blocks.forEach(function(b){if(/^H[1-4]$/.test(b.tagName)){g={head:b,items:[]};groups.push(g);}else if(g)g.items.push(b);});
+ groups.forEach(function(gr){var hits=gr.items.filter(function(b){return b.textContent.toLowerCase().indexOf(t)>=0;});var hh=gr.head.textContent.toLowerCase().indexOf(t)>=0;
+  gr.items.forEach(function(b){if(!hh&&hits.indexOf(b)<0)b.classList.add('hide');});
+  if(!hh&&hits.length==0)gr.head.classList.add('hide');n+=hits.length+(hh?1:0);});
+ cnt.textContent=n+' result(s)';}
+q.addEventListener('input',run);
+if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+})();
+</script></body></html>

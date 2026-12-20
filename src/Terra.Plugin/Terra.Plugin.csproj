@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TerrainBuilder</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Terra.Tutorial.E-1027_MNT_300m.tif" LogicalName="Terra.Tutorial.E-1027_MNT_300m.tif" />
+    <EmbeddedResource Include="Terra.Probe.copc_small.copc.laz" LogicalName="Terra.Probe.copc_small.copc.laz" />
+    <EmbeddedResource Include="Terra.Panel.ico" LogicalName="Terra.Panel.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Audit/Terra.Audit.csproj" />
+    <ProjectReference Include="../Terra.Pipeline/Terra.Pipeline.csproj" />
+    <ProjectReference Include="../Terra.Verify/Terra.Verify.csproj" />
+    <ProjectReference Include="../Terra.Rhino/Terra.Rhino.csproj" />
+    <ProjectReference Include="../Terra.UI/Terra.UI.csproj" />
+    <ProjectReference Include="../Terra.Style/Terra.Style.csproj" />
+    <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
+    <ProjectReference Include="../Terra.Surface/Terra.Surface.csproj" />
+    <ProjectReference Include="../Terra.IO/Terra.IO.csproj" />
+  </ItemGroup>
+</Project>

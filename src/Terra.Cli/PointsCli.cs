@@ -1,0 +1,295 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using Terra.Audit;
+using Terra.Core;
+using Terra.IO;
+using Terra.IO.Download;
+
+internal static class PointsCli
+{
+	private static string Opt(string[] a, string name, string dflt)
+	{
+		int num = Array.IndexOf(a, name);
+		if (num < 0 || num + 1 >= a.Length)
+		{
+			return dflt;
+		}
+		return a[num + 1];
+	}
+
+	private static bool Flag(string[] a, string name)
+	{
+		return Array.IndexOf(a, name) >= 0;
+	}
+
+	private static double[] Nums(string s)
+	{
+		return (from x in s.Split(',', StringSplitOptions.RemoveEmptyEntries)
+			select double.Parse(x, CultureInfo.InvariantCulture)).ToArray();
+	}
+
+	public static int Download(string[] a)
+	{
+		if (Opt(a, "--product", "").Equals("imagery", StringComparison.OrdinalIgnoreCase))
+		{
+			return ImageryCli.Run(a);
+		}
+		string text = Opt(a, "--bbox", "");
+		string text2 = Opt(a, "--out", "");
+		if (text.Length == 0)
+		{
+			Console.Error.WriteLine("terra download --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--offline] [--cache <dir>]");
+			return 1;
+		}
+		double[] array = Nums(text);
+		if (array.Length != 4)
+		{
+			Console.Error.WriteLine("--bbox needs four numbers");
+			return 1;
+		}
+		double xmin = array[0];
+		double ymin = array[1];
+		double xmax = array[2];
+		double ymax = array[3];
+		bool flag;
+		switch (Opt(a, "--crs", "2154"))
+		{
+		case "4326":
+		case "EPSG:4326":
+		case "wgs84":
+			flag = true;
+			break;
+		default:
+			flag = false;
+			break;
+		}
+		if (flag)
+		{
+			(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(Math.Min(array[1], array[3]), Math.Min(array[0], array[2]), Math.Max(array[1], array[3]), Math.Max(array[0], array[2]));
+		}
+		IgnProduct ignProduct = Opt(a, "--product", "pointcloud").ToLowerInvariant() switch
+		{
+			"mnt" => IgnProduct.Mnt, 
+			"mns" => IgnProduct.Mns, 
+			"mnh" => IgnProduct.Mnh, 
+			_ => IgnProduct.PointCloud, 
+		};
+		bool allowInsecureHttp = Flag(a, "--allow-http");
+		bool offline = Flag(a, "--offline");
+		IgnServiceOptions ignServiceOptions = new IgnServiceOptions
+		{
+			AllowInsecureHttp = allowInsecureHttp
+		};
+		string text3 = Opt(a, "--wfs", "");
+		if (text3 != null && text3.Length > 0)
+		{
+			ignServiceOptions.WfsUrl = text3;
+		}
+		string text4 = Opt(a, "--layer", "");
+		if (text4 != null && text4.Length > 0)
+		{
+			ignServiceOptions.Layers[ignProduct] = text4;
+		}
+		using HttpClient http = new HttpClient
+		{
+			Timeout = TimeSpan.FromSeconds(120.0)
+		};
+		string cacheDir = Opt(a, "--cache", Path.Combine((text2.Length > 0) ? text2 : ".", ".terra-index"));
+		string text5 = Opt(a, "--max-rate", "");
+		RequestThrottle throttle = new RequestThrottle((text5 != null && text5.Length > 0) ? double.Parse(text5, CultureInfo.InvariantCulture) : new DownloadOptions().MaxRequestsPerSecond);
+		IgnTileIndexClient ignTileIndexClient = new IgnTileIndexClient(http, ignServiceOptions, throttle)
+		{
+			CacheDir = cacheDir,
+			Offline = offline
+		};
+		CancellationTokenSource cts = new CancellationTokenSource();
+		try
+		{
+			Console.CancelKeyPress += delegate(object? _, ConsoleCancelEventArgs e)
+			{
+				e.Cancel = true;
+				cts.Cancel();
+			};
+			IReadOnlyList<IgnTile> result;
+			try
+			{
+				result = ignTileIndexClient.QueryAsync(ignProduct, xmin, ymin, xmax, ymax, cts.Token).GetAwaiter().GetResult();
+			}
+			catch (IgnDownloadException ex)
+			{
+				Console.Error.WriteLine(ex.Msg);
+				return 2;
+			}
+			long bytes = result.Sum((IgnTile t) => t.Size.GetValueOrDefault());
+			foreach (IgnTile item in result)
+			{
+				object[] obj = new object[4] { item.Name, null, null, null };
+				long? size = item.Size;
+				object obj2;
+				if (size.HasValue)
+				{
+					long valueOrDefault = size.GetValueOrDefault();
+					obj2 = $"{(double)valueOrDefault / 1000000.0:F1} MB";
+				}
+				else
+				{
+					obj2 = "size unknown";
+				}
+				obj[1] = obj2;
+				obj[2] = ((item.Sha256 != null) ? "sha256 published" : "no published checksum");
+				obj[3] = item.Url;
+				Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0}  {1}  {2}  {3}", obj)));
+			}
+			Console.WriteLine(DownloadMessages.I607(result.Count, bytes));
+			if (result.Count == 0)
+			{
+				return 0;
+			}
+			if (Flag(a, "--list") || text2.Length == 0)
+			{
+				if (text2.Length == 0 && !Flag(a, "--list"))
+				{
+					Console.Error.WriteLine("Nothing downloaded: give --out <dir> to download.");
+				}
+				return 0;
+			}
+			DownloadOptions downloadOptions = new DownloadOptions
+			{
+				AllowInsecureHttp = allowInsecureHttp,
+				Offline = offline
+			};
+			string text6 = Opt(a, "--max-rate", "");
+			if (text6 != null && text6.Length > 0)
+			{
+				downloadOptions.MaxRequestsPerSecond = double.Parse(text6, CultureInfo.InvariantCulture);
+			}
+			string text7 = Opt(a, "--bandwidth", "");
+			if (text7 != null && text7.Length > 0)
+			{
+				downloadOptions.MaxBytesPerSecond = long.Parse(text7, CultureInfo.InvariantCulture);
+			}
+			string text8 = Opt(a, "--attempts", "");
+			if (text8 != null && text8.Length > 0)
+			{
+				downloadOptions.MaxAttempts = int.Parse(text8, CultureInfo.InvariantCulture);
+			}
+			IgnDownloader ignDownloader = new IgnDownloader(http, downloadOptions, null, null, throttle);
+			IReadOnlyList<DownloadResult> result2;
+			try
+			{
+				result2 = ignDownloader.DownloadAsync(result, text2, delegate(DownloadProgress p)
+				{
+					TextWriter error = Console.Error;
+					object[] obj3 = new object[4]
+					{
+						p.Name,
+						p.Phase,
+						(double)p.Bytes / 1000000.0,
+						null
+					};
+					long? total = p.Total;
+					object obj4;
+					if (total.HasValue)
+					{
+						long valueOrDefault2 = total.GetValueOrDefault();
+						obj4 = ((double)valueOrDefault2 / 1000000.0).ToString("F1", CultureInfo.InvariantCulture);
+					}
+					else
+					{
+						obj4 = "?";
+					}
+					obj3[3] = obj4;
+					error.Write(FormattableString.Invariant(FormattableStringFactory.Create("\r{0} {1} {2:F1}/{3} MB   ", obj3)));
+				}, cts.Token).GetAwaiter().GetResult();
+			}
+			catch (OperationCanceledException)
+			{
+				Console.Error.WriteLine("\nCancelled. Partial files (.part) are kept: run the same command again to resume.");
+				return 130;
+			}
+			Console.Error.WriteLine();
+			foreach (DownloadResult item2 in result2)
+			{
+				Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0,-14} {1}  {2:F1} MB  sha256 {3}  {4}{5}", item2.Status, item2.Tile.Name, (double)item2.Bytes / 1000000.0, item2.Sha256 ?? "-", item2.ChecksumVerified ? "verified" : "not verified", (item2.Message != null) ? ("  " + item2.Message) : "")));
+			}
+			Console.WriteLine("Data credit: IGN - Programme LiDAR HD, Licence Ouverte / Etalab 2.0.");
+			return (!result2.All(delegate(DownloadResult r)
+			{
+				DownloadStatus status = r.Status;
+				return (uint)status <= 2u;
+			})) ? 5 : 0;
+		}
+		finally
+		{
+			if (cts != null)
+			{
+				((IDisposable)cts).Dispose();
+			}
+		}
+	}
+
+	public static int Points(string[] a)
+	{
+		List<string> list = new List<string>();
+		for (int j = 1; j < a.Length; j++)
+		{
+			if (a[j].StartsWith("--"))
+			{
+				if (a[j] != "--all-classes")
+				{
+					j++;
+				}
+			}
+			else
+			{
+				list.Add(a[j]);
+			}
+		}
+		if (list.Count == 0)
+		{
+			Console.Error.WriteLine("terra points <file.las|laz|copc.laz|ply|pcd|e57|xyz|csv|txt ...> [--bbox xmin,ymin,xmax,ymax] [--classes 2,66,9] [--set Input.TextColumns=x,y,z,intensity,class ...]");
+			return 1;
+		}
+		Job job = new Job();
+		OptionsCli.Apply(job, a);
+		HashSet<int> hashSet = Opt(a, "--classes", "2,66,9").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToHashSet();
+		using PointCloudSet pointCloudSet = PointCloudSet.Open(list, census: true, default(CancellationToken), job.Input, (string _) => (Crs: "EPSG:2154", Vertical: "EPSG:5720"));
+		foreach (CloudInfo info in pointCloudSet.Infos)
+		{
+			if (info.LoadError != null)
+			{
+				Console.WriteLine($"{info.Name}: {info.LoadError}");
+				continue;
+			}
+			PointBounds value = info.Bounds.Value;
+			Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0}: {1}, {2:N0} points, CRS {3}{4}{5}, extent {6:F2},{7:F2} to {8:F2},{9:F2}, z {10:F2}..{11:F2}, {12}, sha256 {13}...", info.Name, info.Format, info.PointCount, info.Crs, info.CrsAssumed ? " (assumed: the file states none)" : "", (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "", value.MinX, value.MinY, value.MaxX, value.MaxY, value.MinZ, value.MaxZ, info.HasClassification ? "classified" : ("no classification (treated as class " + info.ClasslessAs + ")"), info.Sha256.Substring(0, 16))));
+		}
+		List<AuditItem> list2 = PointCloudAudit.Census(pointCloudSet.Infos.Where((CloudInfo i) => i.LoadError == null).ToList(), new AuditOptions(), hashSet);
+		foreach (AuditItem item in list2)
+		{
+			Console.WriteLine($"{item.Id,-6} {item.Status,-6} {item.Name}: {item.Evidence}");
+		}
+		string text = Opt(a, "--bbox", "");
+		if (text != null && text.Length > 0)
+		{
+			double[] array = Nums(text);
+			PointQuery q = new PointQuery
+			{
+				XMin = array[0],
+				YMin = array[1],
+				XMax = array[2],
+				YMax = array[3],
+				Classes = hashSet
+			};
+			PointSet pointSet = pointCloudSet.Read(q);
+			Console.WriteLine($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box");
+		}
+		return (list2.Any((AuditItem i) => i.Status == "BLOCK") || pointCloudSet.Infos.Any((CloudInfo i) => i.LoadError != null)) ? 2 : 0;
+	}
+}

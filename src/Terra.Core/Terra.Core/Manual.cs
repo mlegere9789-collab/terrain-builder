@@ -1,0 +1,266 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace Terra.Core;
+
+public static class Manual
+{
+	public static readonly IReadOnlyDictionary<string, string> Topics = new Dictionary<string, string>
+	{
+		["tab.data"] = "data",
+		["tab.audit"] = "audit",
+		["tab.area"] = "area",
+		["tab.surface"] = "surface",
+		["tab.solid"] = "solid",
+		["tab.style"] = "style",
+		["tab.build"] = "build",
+		["wizard"] = "quick-start",
+		["Terrain"] = "quick-start",
+		["TerrainAudit"] = "audit",
+		["TerrainBuild"] = "build",
+		["TerrainUpdate"] = "update",
+		["TerrainVerify"] = "verify",
+		["TerrainExport"] = "export",
+		["TerrainContours"] = "contours",
+		["TerrainSection"] = "sections",
+		["TerrainSectionProbe"] = "sections",
+		["TerrainProbe"] = "probe"
+	};
+
+	public static string Markdown(string lang)
+	{
+		Assembly assembly = typeof(Manual).Assembly;
+		using Stream stream = assembly.GetManifestResourceStream("Terra.Manual.Manual." + ((lang == "fr") ? "fr" : "en") + ".md") ?? assembly.GetManifestResourceStream("Terra.Manual.Manual.en.md") ?? throw new InvalidOperationException("Manual resource missing");
+		using StreamReader streamReader = new StreamReader(stream, Encoding.UTF8);
+		return streamReader.ReadToEnd();
+	}
+
+	public static string Slug(string heading)
+	{
+		string input = Regex.Replace(heading.ToLowerInvariant().Normalize(NormalizationForm.FormD), "\\p{M}", "");
+		input = Regex.Replace(input, "[^a-z0-9]+", "-").Trim('-');
+		if (input.Length != 0)
+		{
+			return input;
+		}
+		return "section";
+	}
+
+	public static List<(int Level, string Text, string Slug)> Headings(string md)
+	{
+		List<(int, string, string)> list = new List<(int, string, string)>();
+		HashSet<string> hashSet = new HashSet<string>();
+		string[] array = md.Split('\n');
+		for (int i = 0; i < array.Length; i++)
+		{
+			Match match = Regex.Match(array[i], "^(#{1,4})\\s+(.*?)\\s*(\\{#([a-z0-9-]+)\\})?\\s*$");
+			if (match.Success)
+			{
+				string text = (match.Groups[4].Success ? match.Groups[4].Value : Slug(match.Groups[2].Value));
+				string text2 = text;
+				int num = 2;
+				while (!hashSet.Add(text2))
+				{
+					text2 = text + "-" + num++;
+				}
+				list.Add((match.Groups[1].Length, match.Groups[2].Value, text2));
+			}
+		}
+		return list;
+	}
+
+	private static string Inline(string t)
+	{
+		t = WebUtility.HtmlEncode(t);
+		t = Regex.Replace(t, "`([^`]+)`", "<code>$1</code>");
+		t = Regex.Replace(t, "\\*\\*([^*]+)\\*\\*", "<strong>$1</strong>");
+		t = Regex.Replace(t, "(?<![*\\w])\\*([^*\\s][^*]*)\\*(?![*\\w])", "<em>$1</em>");
+		t = Regex.Replace(t, "\\[([^\\]]+)\\]\\(#([a-z0-9-]+)\\)", "<a href=\"#$2\">$1</a>");
+		return t;
+	}
+
+	public static string Render(string md)
+	{
+		StringBuilder stringBuilder = new StringBuilder();
+		string[] array = md.Replace("\r\n", "\n").Split('\n');
+		HashSet<string> hashSet = new HashSet<string>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			string text = array[i];
+			if (text.StartsWith("```"))
+			{
+				StringBuilder stringBuilder2 = new StringBuilder();
+				i++;
+				while (i < array.Length && !array[i].StartsWith("```"))
+				{
+					stringBuilder2.AppendLine(array[i++]);
+				}
+				stringBuilder.Append("<pre>").Append(WebUtility.HtmlEncode(stringBuilder2.ToString())).AppendLine("</pre>");
+				continue;
+			}
+			Match match = Regex.Match(text, "^(#{1,4})\\s+(.*?)\\s*(\\{#([a-z0-9-]+)\\})?\\s*$");
+			if (match.Success)
+			{
+				string text2 = (match.Groups[4].Success ? match.Groups[4].Value : Slug(match.Groups[2].Value));
+				string text3 = text2;
+				int num = 2;
+				while (!hashSet.Add(text3))
+				{
+					text3 = text2 + "-" + num++;
+				}
+				int length = match.Groups[1].Length;
+				StringBuilder stringBuilder3 = stringBuilder;
+				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(9, 2, stringBuilder3);
+				handler.AppendLiteral("<h");
+				handler.AppendFormatted(length);
+				handler.AppendLiteral(" id=\"");
+				handler.AppendFormatted(text3);
+				handler.AppendLiteral("\">");
+				StringBuilder stringBuilder4 = stringBuilder3.Append(ref handler).Append(Inline(match.Groups[2].Value));
+				StringBuilder.AppendInterpolatedStringHandler handler2 = new StringBuilder.AppendInterpolatedStringHandler(4, 1, stringBuilder4);
+				handler2.AppendLiteral("</h");
+				handler2.AppendFormatted(length);
+				handler2.AppendLiteral(">");
+				stringBuilder4.AppendLine(ref handler2);
+			}
+			else if (Regex.IsMatch(text, "^\\s*[-*]\\s+"))
+			{
+				stringBuilder.AppendLine("<ul>");
+				while (i < array.Length && Regex.IsMatch(array[i], "^\\s*[-*]\\s+"))
+				{
+					stringBuilder.Append("<li>").Append(Inline(Regex.Replace(array[i++], "^\\s*[-*]\\s+", ""))).AppendLine("</li>");
+				}
+				i--;
+				stringBuilder.AppendLine("</ul>");
+			}
+			else if (Regex.IsMatch(text, "^\\s*\\d+[.)]\\s+"))
+			{
+				stringBuilder.AppendLine("<ol>");
+				while (i < array.Length && Regex.IsMatch(array[i], "^\\s*\\d+[.)]\\s+"))
+				{
+					stringBuilder.Append("<li>").Append(Inline(Regex.Replace(array[i++], "^\\s*\\d+[.)]\\s+", ""))).AppendLine("</li>");
+				}
+				i--;
+				stringBuilder.AppendLine("</ol>");
+			}
+			else if (text.TrimStart().StartsWith("|") && i + 1 < array.Length && Regex.IsMatch(array[i + 1], "^\\s*\\|[\\s:|-]+\\|\\s*$"))
+			{
+				string[] source = text.Trim().Trim('|').Split('|');
+				i += 2;
+				stringBuilder.AppendLine(string.Concat("<table><thead><tr>", string.Concat(source.Select((string c) => "<th>" + Inline(c.Trim()) + "</th>")), "</tr></thead><tbody>"));
+				for (; i < array.Length && array[i].TrimStart().StartsWith("|"); i++)
+				{
+					stringBuilder.AppendLine(string.Concat("<tr>", string.Concat(from c in array[i].Trim().Trim('|').Split('|')
+						select "<td>" + Inline(c.Trim()) + "</td>"), "</tr>"));
+				}
+				i--;
+				stringBuilder.AppendLine("</tbody></table>");
+			}
+			else if (!string.IsNullOrWhiteSpace(text))
+			{
+				StringBuilder stringBuilder5 = new StringBuilder(text.Trim());
+				while (i + 1 < array.Length && !string.IsNullOrWhiteSpace(array[i + 1]) && !Regex.IsMatch(array[i + 1], "^(#{1,4}\\s|\\s*[-*]\\s|\\s*\\d+[.)]\\s|```|\\s*\\|)"))
+				{
+					stringBuilder5.Append(' ').Append(array[++i].Trim());
+				}
+				stringBuilder.Append("<p>").Append(Inline(stringBuilder5.ToString())).AppendLine("</p>");
+			}
+		}
+		return stringBuilder.ToString();
+	}
+
+	public static string SettingsReference(bool french)
+	{
+		Job job = new Job();
+		StringBuilder stringBuilder = new StringBuilder();
+		StringBuilder stringBuilder2 = stringBuilder;
+		StringBuilder stringBuilder3 = stringBuilder2;
+		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(33, 1, stringBuilder2);
+		handler.AppendLiteral("<h2 id=\"settings-reference\">");
+		handler.AppendFormatted(french ? "Référence des réglages" : "Settings reference");
+		handler.AppendLiteral("</h2>");
+		stringBuilder3.AppendLine(ref handler);
+		stringBuilder2 = stringBuilder;
+		StringBuilder stringBuilder4 = stringBuilder2;
+		handler = new StringBuilder.AppendInterpolatedStringHandler(7, 1, stringBuilder2);
+		handler.AppendLiteral("<p>");
+		handler.AppendFormatted(french ? "Chaque réglage est une option de commande Rhino, un champ du fichier .terrajob et un argument <code>--set Réglage=valeur</code> de la ligne de commande." : "Every setting is a Rhino command option, a field of the .terrajob file, and a <code>--set Setting=value</code> argument of the command line.");
+		handler.AppendLiteral("</p>");
+		stringBuilder4.AppendLine(ref handler);
+		foreach (string g in JobOptions.Groups)
+		{
+			stringBuilder2 = stringBuilder;
+			StringBuilder stringBuilder5 = stringBuilder2;
+			handler = new StringBuilder.AppendInterpolatedStringHandler(74, 4, stringBuilder2);
+			handler.AppendLiteral("<h3>");
+			handler.AppendFormatted(WebUtility.HtmlEncode(g));
+			handler.AppendLiteral("</h3><table><thead><tr><th>");
+			handler.AppendFormatted(french ? "Réglage" : "Setting");
+			handler.AppendLiteral("</th><th>");
+			handler.AppendFormatted(french ? "Type" : "Type");
+			handler.AppendLiteral("</th><th>");
+			handler.AppendFormatted(french ? "Défaut" : "Default");
+			handler.AppendLiteral("</th></tr></thead><tbody>");
+			stringBuilder5.AppendLine(ref handler);
+			foreach (JobOption item in JobOptions.All.Where((JobOption o) => o.Group == g))
+			{
+				stringBuilder2 = stringBuilder;
+				StringBuilder stringBuilder6 = stringBuilder2;
+				handler = new StringBuilder.AppendInterpolatedStringHandler(62, 3, stringBuilder2);
+				handler.AppendLiteral("<tr><td><code>");
+				handler.AppendFormatted(WebUtility.HtmlEncode(item.Path));
+				handler.AppendLiteral("</code></td><td>");
+				handler.AppendFormatted(WebUtility.HtmlEncode(item.TypeName + ((item.Choices != null && item.Choices.Length > 2) ? (": " + string.Join(" | ", item.Choices)) : "")));
+				handler.AppendLiteral("</td><td><code>");
+				handler.AppendFormatted(WebUtility.HtmlEncode(item.GetText(job)));
+				handler.AppendLiteral("</code></td></tr>");
+				stringBuilder6.AppendLine(ref handler);
+			}
+			stringBuilder.AppendLine("</tbody></table>");
+		}
+		return stringBuilder.ToString();
+	}
+
+	public static string BuildHtml(string lang, string version)
+	{
+		bool flag = lang == "fr";
+		string md = Markdown(lang);
+		string value = Render(md);
+		StringBuilder stringBuilder = new StringBuilder("<nav id=\"toc\"><ul>");
+		StringBuilder stringBuilder2;
+		StringBuilder.AppendInterpolatedStringHandler handler;
+		foreach (var item4 in from h in Headings(md)
+			where h.Level <= 2
+			select h)
+		{
+			int item = item4.Item1;
+			string item2 = item4.Item2;
+			string item3 = item4.Item3;
+			stringBuilder2 = stringBuilder;
+			StringBuilder stringBuilder3 = stringBuilder2;
+			handler = new StringBuilder.AppendInterpolatedStringHandler(35, 3, stringBuilder2);
+			handler.AppendLiteral("<li class=\"l");
+			handler.AppendFormatted(item);
+			handler.AppendLiteral("\"><a href=\"#");
+			handler.AppendFormatted(item3);
+			handler.AppendLiteral("\">");
+			handler.AppendFormatted(WebUtility.HtmlEncode(item2));
+			handler.AppendLiteral("</a></li>");
+			stringBuilder3.Append(ref handler);
+		}
+		stringBuilder2 = stringBuilder;
+		StringBuilder stringBuilder4 = stringBuilder2;
+		handler = new StringBuilder.AppendInterpolatedStringHandler(65, 1, stringBuilder2);
+		handler.AppendLiteral("<li class=\"l2\"><a href=\"#settings-reference\">");
+		handler.AppendFormatted(flag ? "Référence des réglages" : "Settings reference");
+		handler.AppendLiteral("</a></li></ul></nav>");
+		stringBuilder4.Append(ref handler);
+		return $"<!doctype html><html lang=\"{lang}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Terrain Builder {(flag ? "— manuel" : "— manual")}</title>\n<style>\n:root{{--bg:#fff;--fg:#1a1a1a;--mut:#4a4a4a;--acc:#0b4f8a;--line:#c9ced6;--code:#f2f4f7}}\n@media (prefers-color-scheme:dark){{:root{{--bg:#16181c;--fg:#eceff3;--mut:#b4bbc6;--acc:#7db8f0;--line:#3a4049;--code:#22262c}}}}\nbody{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,sans-serif;display:flex;flex-wrap:wrap}}\n#toc{{width:18rem;max-width:100%;padding:1rem;box-sizing:border-box;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;border-right:1px solid var(--line)}}\n#toc ul{{list-style:none;margin:0;padding:0}}#toc li.l2{{margin-left:1rem}}#toc a{{color:var(--acc)}}\nmain{{flex:1;min-width:18rem;padding:1rem 1.5rem;max-width:60rem}}\nh1,h2,h3{{line-height:1.25}}code,pre{{background:var(--code);border-radius:4px;padding:.1em .3em}}pre{{padding:.7em;overflow:auto}}\ntable{{border-collapse:collapse;margin:.8rem 0;display:block;overflow:auto}}th,td{{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}}\na{{color:var(--acc)}}a:focus,input:focus{{outline:3px solid var(--acc)}}\n#q{{width:100%;box-sizing:border-box;padding:.5rem;font-size:1rem;margin-bottom:.5rem;background:var(--bg);color:var(--fg);border:1px solid var(--line)}}\nmark{{background:#ffe08a;color:#000}}.hide{{display:none}}#count{{color:var(--mut);font-size:.9rem}}\n</style></head><body>\n<nav aria-label=\"search\" style=\"width:100%;padding:.5rem 1rem;box-sizing:border-box;border-bottom:1px solid var(--line)\"><label for=\"q\">{(flag ? "Rechercher dans le manuel" : "Search the manual")}</label><input id=\"q\" type=\"search\" autocomplete=\"off\"> <span id=\"count\" aria-live=\"polite\"></span></nav>\n{stringBuilder}\n<main id=\"main\"><p style=\"color:var(--mut)\">Terrain Builder {WebUtility.HtmlEncode(version)}</p>\n{value}\n{SettingsReference(flag)}\n</main>\n<script>\n(function(){{var q=document.getElementById('q'),main=document.getElementById('main'),cnt=document.getElementById('count');\nvar blocks=[].slice.call(main.children);\nfunction clear(){{[].forEach.call(main.querySelectorAll('mark'),function(m){{m.replaceWith(document.createTextNode(m.textContent));}});main.normalize();}}\nfunction run(){{clear();var t=q.value.trim().toLowerCase();var n=0;\n // a block stays visible with the heading that introduces it\n var curHead=null,headHit=false;\n blocks.forEach(function(b){{b.classList.remove('hide');}});\n if(t.length<2){{cnt.textContent='';return;}}\n var groups=[],g=null;blocks.forEach(function(b){{if(/^H[1-4]$/.test(b.tagName)){{g={{head:b,items:[]}};groups.push(g);}}else if(g)g.items.push(b);}});\n groups.forEach(function(gr){{var hits=gr.items.filter(function(b){{return b.textContent.toLowerCase().indexOf(t)>=0;}});var hh=gr.head.textContent.toLowerCase().indexOf(t)>=0;\n  gr.items.forEach(function(b){{if(!hh&&hits.indexOf(b)<0)b.classList.add('hide');}});\n  if(!hh&&hits.length==0)gr.head.classList.add('hide');n+=hits.length+(hh?1:0);}});\n cnt.textContent=n+' {(flag ? "résultat(s)" : "result(s)")}';}}\nq.addEventListener('input',run);\nif(location.hash){{var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}}\n}})();\n</script></body></html>";
+	}
+}

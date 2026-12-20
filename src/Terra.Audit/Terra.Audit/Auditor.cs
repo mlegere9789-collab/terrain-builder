@@ -1,0 +1,517 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using Terra.Core;
+using Terra.Geodesy;
+using Terra.Mosaic;
+using Terra.Surface;
+
+namespace Terra.Audit;
+
+public static class Auditor
+{
+	private static string F(double v, int d = 3)
+	{
+		return v.ToString("F" + d, CultureInfo.InvariantCulture);
+	}
+
+	public static AuditReport Run(IReadOnlyList<TileInfo> tiles, MosaicSource? mosaic, AuditOptions opt)
+	{
+		AuditOptions opt2 = opt;
+		List<AuditItem> items = new List<AuditItem>();
+		List<TileInfo> ok = tiles.Where((TileInfo t) => t.LoadError == null).ToList();
+		foreach (TileInfo tile in tiles)
+		{
+			if (tile.LoadError != null)
+			{
+				Add("A-01", "File integrity: " + tile.Name, "BLOCK", tile.LoadError.Text, tile.LoadError);
+			}
+		}
+		if (ok.Count == tiles.Count)
+		{
+			Add("A-01", "File integrity", "PASS", $"{tiles.Count} files: headers valid, strip/tile tables inside file length, dimensions plausible");
+		}
+		if (ok.Count == 0)
+		{
+			return new AuditReport(items, tiles, null, null, SeamRatioOk: true, "");
+		}
+		foreach (TileInfo item in ok)
+		{
+			switch (ModelCrs.Classify(item.Grid.Horizontal))
+			{
+			case SourceCrsStatus.Missing:
+				Add("A-02", "CRS: " + item.Name, "BLOCK", "no coordinate system in file", Messages.E201(item.Name));
+				break;
+			case SourceCrsStatus.Unknown:
+				Add("A-02", "CRS: " + item.Name, "BLOCK", "unrecognized " + item.Grid.Horizontal + ": not in the CRS library (EPSG:2154 expected for mainland)", Messages.E201(item.Name + ": " + item.Grid.Horizontal));
+				break;
+			case SourceCrsStatus.NotMetric:
+				Add("A-02", "CRS: " + item.Name, "BLOCK", ModelCrs.Describe(item.Grid.Horizontal) + " is not a plane in metres", PolicyMessages.E207(item.Grid.Horizontal, item.Name));
+				break;
+			case SourceCrsStatus.KnownOther:
+				Add("A-02", "CRS: " + item.Name, "WARN", ModelCrs.Describe(item.Grid.Horizontal) + ": known to the CRS library, not the IGN standard EPSG:2154; basis: " + item.Header?.CrsBasis, PolicyMessages.W380(ModelCrs.Describe(item.Grid.Horizontal), item.Name));
+				break;
+			}
+		}
+		if (!items.Any((AuditItem i) => i.Id == "A-02"))
+		{
+			Add("A-02", "Embedded CRS present and recognized", "PASS", $"{ok[0].Grid.Horizontal} on all {ok.Count} tiles; basis: {string.Join(" | ", ok.Select((TileInfo t) => t.Header?.CrsBasis ?? "").Distinct())}");
+		}
+		else if (ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct().Count() > 1)
+		{
+			Add("A-02", "Same CRS on every tile", "BLOCK", "tiles use " + string.Join(" and ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct()), Messages.E201("mixed: " + string.Join(" vs ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct())));
+		}
+		List<string> source = ok.Select((TileInfo t) => VerticalOf(t)).ToList();
+		List<string> list = source.Where((string v) => v.Length > 0).Distinct().ToList();
+		if (list.Count > 1)
+		{
+			Add("A-03", "Vertical datum", "BLOCK", "mixed: " + string.Join(", ", list), Messages.E202(string.Join(" vs ", list)));
+		}
+		else if (list.Count == 0 || source.Any((string v) => v.Length == 0))
+		{
+			Add("A-03", "Vertical datum", "WARN", "not identified on every tile; IGN69 is assumed for mainland LiDAR HD only if stated by the user");
+		}
+		else
+		{
+			Add("A-03", "Vertical datum identified", "PASS", list[0] + " on all tiles (heights are used as delivered; the Height settings convert to ellipsoidal heights with the shipped RAF20 / RAC23 grids, G-03)");
+		}
+		List<double> list2 = ok.Select((TileInfo t) => t.Grid.Step).Distinct().ToList();
+		if (list2.Count > 1)
+		{
+			Add("A-04", "Grid step equal across tiles", "WARN", "steps " + string.Join(" and ", list2.Select((double s) => F(s))) + " m", Messages.W304(list2[0], list2[1]));
+		}
+		else
+		{
+			Add("A-04", "Grid step equal across tiles", (Math.Abs(list2[0] - opt2.ExpectedStep) < 1E-09) ? "PASS" : "INFO", F(list2[0]) + " m on all tiles");
+		}
+		double num = 0.0;
+		bool flag = false;
+		List<string> list3 = new List<string>();
+		foreach (TileInfo item2 in ok)
+		{
+			double num2 = 0.0;
+			if (item2.NameInfo != null)
+			{
+				flag = true;
+				num2 = Math.Max(num2, Math.Max(Math.Abs(item2.Grid.X0 - (double)item2.NameInfo.XKm * 1000.0), Math.Abs(item2.Grid.Y0 - (double)item2.NameInfo.YKm * 1000.0)));
+			}
+			double[] array = item2.Sidecar?.Bbox;
+			if (array != null && array.Length == 4)
+			{
+				flag = true;
+				GridInfo grid = item2.Grid;
+				double num3 = grid.X(grid.Cols - 1);
+				double num4 = grid.Y(grid.Rows - 1);
+				double val = Math.Max(Math.Max(Math.Abs(array[0] - grid.X0), Math.Abs(array[2] - num3)), Math.Max(Math.Abs(array[1] - num4), Math.Abs(array[3] - grid.Y0)));
+				double num5 = grid.Step / 2.0;
+				double val2 = Math.Max(Math.Max(Math.Abs(array[0] - (grid.X0 - num5)), Math.Abs(array[2] - (num3 + num5))), Math.Max(Math.Abs(array[1] - (num4 - num5)), Math.Abs(array[3] - (grid.Y0 + num5))));
+				double val3 = Math.Max(Math.Max(Math.Abs(array[0] - grid.X0), Math.Abs(array[2] - (grid.X0 + (double)grid.Cols * grid.Step))), Math.Max(Math.Abs(array[1] - (grid.Y0 - (double)grid.Rows * grid.Step)), Math.Abs(array[3] - grid.Y0)));
+				num2 = Math.Max(num2, Math.Min(val, Math.Min(val2, val3)));
+			}
+			num = Math.Max(num, num2);
+			if (num2 > opt2.PlacementTolerance)
+			{
+				list3.Add(item2.Name + ": " + F(num2, 4) + " m");
+			}
+		}
+		double? placementDeviation = (flag ? new double?(num) : null);
+		if (!flag)
+		{
+			Add("A-05", "Placement agreement", "INFO", "no file name or sidecar to cross-check; embedded georeference used alone");
+		}
+		else if (list3.Count > 0)
+		{
+			Add("A-05", "Placement agreement", "BLOCK", string.Join("; ", list3), Messages.E203(num, string.Join("; ", list3)));
+		}
+		else
+		{
+			Add("A-05", "Placement agreement", "PASS", $"embedded tags vs file name vs sidecar bounding box agree within {F(num, 6)} m (limit {F(opt2.PlacementTolerance, 4)} m)");
+		}
+		foreach (TileInfo item3 in ok)
+		{
+			if (item3.Header != null && item3.Header.RasterType == RasterType.Unknown)
+			{
+				Add("A-06", "Raster type: " + item3.Name, "BLOCK", "GTRasterType missing", Messages.E204(item3.Name));
+			}
+		}
+		if (!items.Any((AuditItem i) => i.Id == "A-06"))
+		{
+			Add("A-06", "Raster type", "PASS", string.Join(", ", ok.Select((TileInfo t) => (!(t.Header != null)) ? "node-registered text/raw grid" : t.Header.RasterType.ToString()).Distinct()) + " handled explicitly");
+		}
+		GridInfo grid2 = ok[0].Grid;
+		double num6 = 0.0;
+		foreach (TileInfo item4 in ok)
+		{
+			double num7 = (item4.Grid.X0 - grid2.X0) / grid2.Dx;
+			double num8 = (item4.Grid.Y0 - grid2.Y0) / grid2.Dy;
+			num6 = Math.Max(num6, Math.Max(Math.Abs(num7 - Math.Round(num7)), Math.Abs(num8 - Math.Round(num8))));
+		}
+		if (num6 > 1E-06 && opt2.AllowResampling)
+		{
+			Add("A-07", "Grid alignment", "WARN", $"residual {num6:E2} grid steps: off-grid tiles will be resampled by the chosen policy and reported", new Msg("W320", Severity.Warn, "Some tiles are off the common grid and will be resampled.", $"residual {num6:E2} steps", "Heights at resampled nodes are interpolated, not source nodes."));
+		}
+		else if (num6 > 1E-06)
+		{
+			Add("A-07", "Grid alignment", "BLOCK", $"residual {num6:E2} grid steps", Messages.E205(num6));
+		}
+		else
+		{
+			Add("A-07", "Grid alignment", "PASS", $"all tiles on integer steps of one grid (max residual {num6:E1} steps)");
+		}
+		List<TileInfo> list4 = ok.Where((TileInfo t) => t.NameInfo != null).ToList();
+		object obj = opt2.AoiArea;
+		if (obj == null)
+		{
+			double[] aoiBox = opt2.AoiBox;
+			obj = ((aoiBox != null && aoiBox.Length == 4) ? Aoi.Rect(aoiBox[0], aoiBox[1], aoiBox[2], aoiBox[3]) : null);
+		}
+		Aoi aoi = (Aoi)obj;
+		List<MissingTileInfo> list5 = MissingTileMap.Compute(ok, aoi);
+		if (list4.Count > 0)
+		{
+			int num9 = list4.Min((TileInfo t) => t.NameInfo.XKm);
+			int num10 = list4.Max((TileInfo t) => t.NameInfo.XKm);
+			int num11 = list4.Min((TileInfo t) => t.NameInfo.YKm);
+			int num12 = list4.Max((TileInfo t) => t.NameInfo.YKm);
+			if (list5.Count == 0)
+			{
+				Add("A-08", "Missing tiles", "PASS", $"{list4.Count} tiles fill the {num10 - num9 + 1} x {num12 - num11 + 1} grid");
+			}
+			else
+			{
+				double step = ok[0].Grid.Step;
+				foreach (MissingTileInfo item5 in list5)
+				{
+					Msg m2 = Messages.W301(item5.Key);
+					string value;
+					if (aoi == null)
+					{
+						value = "effect on the area: unknown until an area is chosen; the area will be empty wherever it overlaps this tile";
+					}
+					else if (item5.TouchesAoi)
+					{
+						double num13 = Math.Min(100.0, 100.0 * item5.AoiOverlapFraction);
+						long value2 = (long)(item5.AoiOverlapM2 / (step * step));
+						value = MissingTileMap.Effect(item5, aoi) + $"; about {value2:N0} of its nodes ({F(num13, 1)}%) will be empty";
+						m2 = PolicyMessages.W381(item5.Key, num13);
+					}
+					else
+					{
+						value = MissingTileMap.Effect(item5, aoi);
+					}
+					Add("A-08", "Missing tile " + item5.Key, "WARN", $"{list4.Count} of {(num10 - num9 + 1) * (num12 - num11 + 1)} grid positions present; {value}", m2);
+				}
+				HashSet<(int, int)> hashSet = list4.Select((TileInfo t) => (XKm: t.NameInfo.XKm, YKm: t.NameInfo.YKm)).ToHashSet();
+				List<string> list6 = new List<string>();
+				for (int num14 = num12; num14 >= num11; num14--)
+				{
+					StringBuilder stringBuilder = new StringBuilder();
+					for (int j = num9; j <= num10; j++)
+					{
+						stringBuilder.Append(hashSet.Contains((j, num14)) ? '#' : '.');
+					}
+					list6.Add($"{num14}: {stringBuilder}");
+				}
+				Add("A-08m", "Tile map (north up, # present, . missing)", "INFO", string.Join(" | ", list6));
+			}
+		}
+		else
+		{
+			Add("A-08", "Missing tiles", "INFO", "no tile names to build a tile grid from");
+		}
+		long num15 = 0L;
+		for (int k = 0; k < ok.Count; k++)
+		{
+			for (int l = k + 1; l < ok.Count; l++)
+			{
+				num15 += Overlap(ok[k].Grid, ok[l].Grid);
+			}
+		}
+		Add("A-09", "Overlap or duplicate nodes", (num15 == 0L) ? "PASS" : "WARN", (num15 == 0L) ? "no tile shares a node position" : $"{num15:N0} nodes covered by more than one tile; choose an overlap rule");
+		bool? seamsExact = null;
+		bool seamRatioOk = true;
+		string text = "";
+		if (mosaic != null)
+		{
+			IReadOnlyList<SeamStat> readOnlyList = mosaic.SeamStats();
+			if (readOnlyList.Count > 0)
+			{
+				seamsExact = readOnlyList.All((SeamStat s) => s.SpacingExact);
+				double num16 = (from s in readOnlyList
+					where !s.Vertical && s.Pairs > 0
+					select s.SeamMeanAbs).DefaultIfEmpty(double.NaN).Average();
+				double num17 = (from s in readOnlyList
+					where !s.Vertical && s.Pairs > 0
+					select s.InteriorMeanAbs).DefaultIfEmpty(double.NaN).Average();
+				double num18 = (from s in readOnlyList
+					where s.Vertical && s.Pairs > 0
+					select s.SeamMeanAbs).DefaultIfEmpty(double.NaN).Average();
+				double num19 = (from s in readOnlyList
+					where s.Vertical && s.Pairs > 0
+					select s.InteriorMeanAbs).DefaultIfEmpty(double.NaN).Average();
+				text = $"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "few samples (ratio limits not applied); " : "")}seam spacing = grid step exactly; mean |dz| across seams vs interior: E-W {F(num16, 4)} vs {F(num17, 4)} m, N-S {F(num18, 4)} vs {F(num19, 4)} m ({readOnlyList.Count} seams)";
+				long num20 = readOnlyList.Where((SeamStat q) => !q.Vertical).Sum((SeamStat q) => q.Pairs);
+				long num21 = readOnlyList.Where((SeamStat q) => q.Vertical).Sum((SeamStat q) => q.Pairs);
+				if (num20 >= 2000 && !double.IsNaN(num16 / num17) && (num16 / num17 < opt2.SeamRatioLow || num16 / num17 > opt2.SeamRatioHigh))
+				{
+					seamRatioOk = false;
+				}
+				if (num21 >= 2000 && !double.IsNaN(num18 / num19) && (num18 / num19 < opt2.SeamRatioLow || num18 / num19 > opt2.SeamRatioHigh))
+				{
+					seamRatioOk = false;
+				}
+				foreach (SeamStat item6 in readOnlyList)
+				{
+					if (item6.Pairs >= 2000 && item6.InteriorMeanAbs > 0.0)
+					{
+						double num22 = item6.SeamMeanAbs / item6.InteriorMeanAbs;
+						if (num22 < opt2.SeamRatioLow || num22 > opt2.SeamRatioHigh)
+						{
+							Add("A-10", "Seam outlier " + item6.A + "|" + item6.B, "WARN", $"seam {F(item6.SeamMeanAbs, 4)} m vs interior {F(item6.InteriorMeanAbs, 4)} m (limit ratio {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, plug-in defined)");
+						}
+					}
+				}
+				if (!items.Any((AuditItem i) => i.Id == "A-10"))
+				{
+					Add("A-10", "Seam continuity", "PASS", text);
+				}
+			}
+			else
+			{
+				Add("A-10", "Seam continuity", "INFO", "no adjacent tiles");
+			}
+		}
+		else
+		{
+			Add("A-10", "Seam continuity", "INFO", "single tile or no mosaic");
+		}
+		long num23 = 0L;
+		foreach (TileInfo item7 in ok.Where((TileInfo t) => t.Stats.NodataCount > 0))
+		{
+			TileStats stats = item7.Stats;
+			num23 += stats.NodataCount;
+			double num24 = 100.0 * (double)stats.NodataCount / (double)item7.Grid.NodeCount;
+			(int, int, int, int) value3 = stats.NodataBox.Value;
+			Add("A-11", "Nodata census: " + item7.Name, "WARN", $"{stats.NodataCount:N0} nodes ({F(num24, 2)}%), bounding box cols {value3.Item1}-{value3.Item3}, rows {value3.Item2}-{value3.Item4}; mask image: {Path.GetFileNameWithoutExtension(item7.Name)}_nodata_mask.png", Messages.W302(stats.NodataCount, num24, TileKey(item7)));
+		}
+		if (num23 == 0L)
+		{
+			Add("A-11", "Nodata census", "PASS", "no nodata nodes");
+		}
+		foreach (TileInfo item8 in ok)
+		{
+			TileStats stats2 = item8.Stats;
+			if (stats2.NanCount > 0)
+			{
+				Add("A-12", "Value sanity: " + item8.Name, "BLOCK", $"{stats2.NanCount:N0} NaN or infinite values", new Msg("E125", Severity.Block, "The file contains NaN or infinite elevations.", item8.Name, "Repair or replace the file."));
+			}
+			else if (stats2.Valid > 0 && ((double)stats2.Min < opt2.MinPlausibleZ || (double)stats2.Max > opt2.MaxPlausibleZ))
+			{
+				Add("A-12", "Value sanity: " + item8.Name, "WARN", $"range {F(stats2.Min, 2)} to {F(stats2.Max, 2)} m outside {opt2.MinPlausibleZ} to {opt2.MaxPlausibleZ}");
+			}
+		}
+		if (!items.Any((AuditItem i) => i.Id == "A-12"))
+		{
+			Add("A-12", "Value sanity", "PASS", $"min {F(ok.Min((TileInfo t) => t.Stats.Min), 2)} m, max {F(ok.Max((TileInfo t) => t.Stats.Max), 2)} m, mean {F(ok.Sum((TileInfo t) => t.Stats.Mean * (double)t.Stats.Valid) / (double)Math.Max(1L, ok.Sum((TileInfo t) => t.Stats.Valid)), 2)} m; no NaN or infinity");
+		}
+		long num25 = ok.Sum((TileInfo t) => t.Stats.Spikes);
+		Add("A-13", "Spike and pit detection", (num25 > 0) ? "WARN" : "PASS", $"{num25:N0} isolated nodes differ from all 8 neighbours by more than {F(opt2.SpikeThreshold, 1)} m (reported, never removed)");
+		List<FlatArea> list7 = FlatAreaLabeller.Join(ok);
+		List<FlatArea> list8 = list7.Where((FlatArea f) => f.AreaM2 >= opt2.WaterFlatArea).ToList();
+		if (list8.Count > 0)
+		{
+			Add("A-14", "Water-surface check", "INFO", $"{list8.Count} connected flat area(s) near 0 m of at least {F(opt2.WaterFlatArea, 0)} m2: " + string.Join("; ", from f in list8.Take(5)
+				select $"{F(f.AreaM2, 0)} m2 around {F((f.XMin + f.XMax) / 2.0, 0)}, {F((f.YMin + f.YMax) / 2.0, 0)} ({string.Join("+", f.Tiles)})") + ((list8.Count > 5) ? $"; {list8.Count - 5} more" : "") + ": probable water or sea (not changed)");
+		}
+		else
+		{
+			Add("A-14", "Water-surface check", "PASS", (list7.Count == 0) ? "no flat ground near 0 m" : $"no connected flat area near 0 m reaches {F(opt2.WaterFlatArea, 0)} m2 (largest {F(list7[0].AreaM2, 0)} m2)");
+		}
+		List<DateTime> list9 = ok.SelectMany((TileInfo t) => (from f in t.Sidecar?.Fields
+			where f.Key.Contains("acquisition", StringComparison.OrdinalIgnoreCase)
+			select f.Value) ?? Enumerable.Empty<string>()).ToList().SelectMany(ExtractDates)
+			.ToList();
+		CaptureCensus census = null;
+		if (list9.Count == 0)
+		{
+			Add("A-15", "Capture-date census", "INFO", "no acquisition dates in sidecars");
+		}
+		else
+		{
+			DateTime dateTime = list9.Min();
+			DateTime dateTime2 = list9.Max();
+			DateTime dateTime3 = dateTime;
+			long num26 = ok.Sum(delegate(TileInfo t)
+			{
+				string text2 = t.Sidecar?.Fields.FirstOrDefault<KeyValuePair<string, string>>((KeyValuePair<string, string> f) => f.Key.Contains("nombre_points", StringComparison.OrdinalIgnoreCase)).Value;
+				long result;
+				return (text2 == null || !long.TryParse(text2, out result)) ? 0 : result;
+			});
+			string ev2 = $"acquired {dateTime3:yyyy-MM-dd} to {dateTime2:yyyy-MM-dd}" + ((F2("code_mission").Length > 0) ? ("; mission " + F2("code_mission")) : "") + ((F2("date_edition").Length > 0) ? ("; edition " + F2("date_edition")) : "") + ((num26 > 0) ? $"; {num26:N0} points in the sidecars" : "") + ((F2("capteur").Length > 0) ? ("; sensors " + F2("capteur")) : "");
+			census = new CaptureCensus(dateTime3.ToString("yyyy-MM-dd"), dateTime2.ToString("yyyy-MM-dd"), F2("code_mission"), F2("date_edition"), F2("capteur"), num26, ok.Count);
+			Add("A-15", "Capture-date census", ((dateTime2 - dateTime3).TotalDays > 365.0) ? "WARN" : "INFO", ev2, Messages.W307(dateTime3.ToString("yyyy-MM-dd"), dateTime2.ToString("yyyy-MM-dd")));
+		}
+		bool flag2 = ok.Any((TileInfo t) => t.NameInfo != null || (t.Sidecar?.Fields.Values.Any((string v) => v.Contains("IGN", StringComparison.OrdinalIgnoreCase)) ?? false));
+		Add("A-16", "Licence and attribution", flag2 ? "INFO" : "WARN", flag2 ? "IGN origin: credit \"IGN - Programme LiDAR HD\" (Licence Ouverte / Etalab 2.0) will be written into every report and export" : "origin not recognized; licence unknown");
+		GridWindow? aoi2 = opt2.Aoi;
+		if (aoi2.HasValue)
+		{
+			GridWindow valueOrDefault = aoi2.GetValueOrDefault();
+			if (opt2.Surface != null)
+			{
+				Estimate estimate = Estimator.For(valueOrDefault, opt2.Surface);
+				bool flag3 = estimate.Faces > opt2.Surface.FaceBudget;
+				Add("A-17", "Memory and face estimates", flag3 ? "WARN" : "PASS", $"{estimate.Nodes:N0} nodes, about {estimate.Faces:N0} faces, {(double)estimate.MemoryBytes / 1048576.0:F0} MB, about {estimate.Seconds:F0} s ({estimate.Basis})", flag3 ? Messages.W309((double)estimate.Faces / 1000000.0, (double)opt2.Surface.FaceBudget / 1000000.0) : null);
+				goto IL_2422;
+			}
+		}
+		Add("A-17", "Memory and face estimates", "INFO", "choose an area and surface settings to see estimates");
+		goto IL_2422;
+		IL_2422:
+		RhinoEnv rhino = opt2.Rhino;
+		if ((object)rhino != null)
+		{
+			Add("A-18", "Rhino environment", "INFO", $"Rhino {rhino.Version}, runtime {rhino.Runtime}, platform {rhino.Platform}, units {rhino.Units}, tolerance {rhino.AbsoluteTolerance}");
+			double step2 = ok[0].Grid.Step;
+			Add("A-19", "Document tolerance check", (rhino.AbsoluteTolerance > step2 / 10.0) ? "WARN" : "PASS", $"absolute tolerance {rhino.AbsoluteTolerance} {rhino.Units}; node step {F(step2)} m (advice: tolerance below one tenth of the step)");
+			Add("A-20", "Extent versus origin", (rhino.OriginDistanceKm > opt2.FarFromOriginKm) ? "WARN" : "PASS", $"area is {F(rhino.OriginDistanceKm, 2)} km from the Rhino origin (limit {opt2.FarFromOriginKm} km)", (rhino.OriginDistanceKm > opt2.FarFromOriginKm) ? Messages.W305(rhino.OriginDistanceKm) : null);
+		}
+		else
+		{
+			Add("A-18", "Rhino environment", "INFO", "not running inside Rhino");
+			Add("A-19", "Document tolerance check", "INFO", "not running inside Rhino");
+			Add("A-20", "Extent versus origin", "INFO", "not running inside Rhino");
+		}
+		List<string> list10 = (from t in ok
+			where t.NameInfo != null
+			select t.NameInfo.Zone).Distinct().ToList();
+		if (list10.Count > 1)
+		{
+			Add("A-21", "Zone and territory", "BLOCK", "mixed zones " + string.Join(", ", list10), Messages.E202(string.Join(" vs ", list10)));
+		}
+		else if (list10.Any((string z) => !z.Equals("FXX", StringComparison.OrdinalIgnoreCase)))
+		{
+			Add("A-21", "Zone and territory", "WARN", "zone " + list10[0] + " is not mainland (FXX): the vertical system differs");
+		}
+		else
+		{
+			Add("A-21", "Zone and territory", "PASS", (list10.Count == 1) ? ("zone " + list10[0]) : "no zone tokens in names");
+		}
+		List<string> list11 = (from t in ok
+			where t.NameInfo != null
+			select t.NameInfo.Product).Distinct<string>(StringComparer.OrdinalIgnoreCase).OrderBy<string, string>((string x) => x, StringComparer.Ordinal).ToList();
+		if (list11.Count > 1)
+		{
+			Add("T-04", "Mixed product types", "BLOCK", "tiles of " + string.Join(", ", list11) + " are present: " + string.Join("; ", from g in (from t in ok
+					where t.NameInfo != null
+					group t by t.NameInfo.Product).OrderBy<IGrouping<string, TileInfo>, string>((IGrouping<string, TileInfo> g) => g.Key, StringComparer.Ordinal)
+				select g.Key + ": " + string.Join(", ", g.Select((TileInfo t) => TileKey(t)))), PolicyMessages.E206(string.Join(", ", list11)));
+		}
+		foreach (TileInfo item9 in ok.Where((TileInfo t) => t.NameInfo != null && !opt2.AcceptedProducts.Contains<string>(t.NameInfo.Product, StringComparer.OrdinalIgnoreCase)))
+		{
+			Add("A-06b", "Product type: " + item9.Name, "WARN", item9.NameInfo.Product + " is not bare earth", Messages.W303(item9.NameInfo.Product));
+		}
+		if (!items.Any((AuditItem i) => i.Id == "A-06b"))
+		{
+			Add("A-06b", "Product type", "PASS", (list11.Count == 1) ? (list11[0] + " (accepted)") : "MNT (bare earth) or unnamed");
+		}
+		Add("A-22", "Point-cloud class census", "INFO", "no point-cloud input");
+		List<string> list12 = new List<string>();
+		foreach (TileInfo item10 in ok)
+		{
+			try
+			{
+				if (Hashing.Sha256File(item10.Path) != item10.Sha256)
+				{
+					list12.Add(item10.Name);
+				}
+			}
+			catch (IOException)
+			{
+				list12.Add(item10.Name + " (unreadable)");
+			}
+		}
+		Add("A-23", "Hash stability", (list12.Count == 0) ? "PASS" : "BLOCK", (list12.Count == 0) ? $"{ok.Count} files re-hashed (SHA-256), unchanged" : ("changed since loading: " + string.Join(", ", list12)));
+		Add("A-24", "Audit report export", "INFO", "HTML and PDF audit sheets available; nodata mask images (one PNG per tile with nodata) and the seam statistics can be exported from the report");
+		return new AuditReport(items, tiles, placementDeviation, seamsExact, seamRatioOk, text, null, census)
+		{
+			MissingTiles = list5,
+			Seams = (mosaic?.SeamStats() ?? Array.Empty<SeamStat>()),
+			FlatAreas = list7
+		};
+		void Add(string id, string name, string status, string ev, Msg? m = null)
+		{
+			items.Add(new AuditItem(id, name, status, ev, m));
+		}
+		string F2(string key)
+		{
+			string key2 = key;
+			return string.Join(", ", ok.SelectMany((TileInfo t) => (t.Sidecar?.Fields.FirstOrDefault<KeyValuePair<string, string>>((KeyValuePair<string, string> f) => f.Key.Contains(key2, StringComparison.OrdinalIgnoreCase)).Value ?? "").Split(new string[1] { "; " }, StringSplitOptions.RemoveEmptyEntries)).Distinct().OrderBy<string, string>((string x) => x, StringComparer.Ordinal));
+		}
+	}
+
+	private static string TileKey(TileInfo t)
+	{
+		if (!(t.NameInfo != null))
+		{
+			return t.Name;
+		}
+		return $"{t.NameInfo.XKm}_{t.NameInfo.YKm}";
+	}
+
+	private static string VerticalOf(TileInfo t)
+	{
+		if (t.Grid.Vertical.Length > 0)
+		{
+			return t.Grid.Vertical;
+		}
+		string text = t.NameInfo?.Vertical;
+		if (text != null && text.Length > 0)
+		{
+			if (!(text == "IGN69"))
+			{
+				if (text == "IGN78C")
+				{
+					return "EPSG:5721";
+				}
+				return text;
+			}
+			return "EPSG:5720";
+		}
+		return "";
+	}
+
+	private static long Overlap(GridInfo a, GridInfo b)
+	{
+		double x = a.X0;
+		double val = a.X(a.Cols - 1);
+		double x2 = b.X0;
+		double val2 = b.X(b.Cols - 1);
+		double y = a.Y0;
+		double val3 = a.Y(a.Rows - 1);
+		double y2 = b.Y0;
+		double val4 = b.Y(b.Rows - 1);
+		double num = Math.Min(val, val2) - Math.Max(x, x2);
+		double num2 = Math.Min(y, y2) - Math.Max(val3, val4);
+		if (num < -1E-09 || num2 < -1E-09)
+		{
+			return 0L;
+		}
+		return (long)(Math.Round(num / a.Step) + 1.0) * (long)(Math.Round(num2 / a.Step) + 1.0);
+	}
+
+	private static IEnumerable<DateTime> ExtractDates(string s)
+	{
+		foreach (Match item in Regex.Matches(s, "\\d{4}-\\d{2}-\\d{2}"))
+		{
+			if (DateTime.TryParseExact(item.Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var result))
+			{
+				yield return result;
+			}
+		}
+	}
+}

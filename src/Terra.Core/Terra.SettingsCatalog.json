@@ -1,0 +1,6882 @@
+{
+ "version": 1,
+ "settings": [
+  {
+   "path": "Origin.OriginX",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Model origin, east (X)",
+    "tip": "The Lambert-93 easting that becomes X = 0 in the model. Normally set by \"Where the model sits\".",
+    "keywords": [
+     "origin",
+     "easting",
+     "x",
+     "zero point",
+     "offset"
+    ]
+   },
+   "fr": {
+    "label": "Origine du modèle, est (X)",
+    "tip": "Coordonnée est Lambert-93 qui devient X = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
+    "keywords": [
+     "origine",
+     "est",
+     "décalage",
+     "point zéro"
+    ]
+   }
+  },
+  {
+   "path": "Origin.OriginY",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Model origin, north (Y)",
+    "tip": "The Lambert-93 northing that becomes Y = 0 in the model. Normally set by \"Where the model sits\".",
+    "keywords": [
+     "origin",
+     "northing",
+     "y",
+     "zero point",
+     "offset"
+    ]
+   },
+   "fr": {
+    "label": "Origine du modèle, nord (Y)",
+    "tip": "Coordonnée nord Lambert-93 qui devient Y = 0 dans le modèle. Normalement réglée par « Position du modèle ».",
+    "keywords": [
+     "origine",
+     "nord",
+     "décalage",
+     "point zéro"
+    ]
+   }
+  },
+  {
+   "path": "Origin.ZOffset",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Move the model up or down (metres)",
+    "tip": "A height added to every point, for example to put the lowest point at zero. The check measures the model with this offset included.",
+    "keywords": [
+     "z offset",
+     "raise",
+     "lower",
+     "elevation shift",
+     "height offset"
+    ]
+   },
+   "fr": {
+    "label": "Décaler le modèle en hauteur (mètres)",
+    "tip": "Hauteur ajoutée à chaque point, par exemple pour mettre le point le plus bas à zéro. La vérification en tient compte.",
+    "keywords": [
+     "décalage z",
+     "monter",
+     "descendre",
+     "altitude",
+     "décalage vertical"
+    ]
+   }
+  },
+  {
+   "path": "Origin.Exaggeration",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Exaggerate the relief (times)",
+    "tip": "Stretches heights to make gentle terrain easier to see: 1 is true scale, 2 doubles every height. The model is stamped as exaggerated.",
+    "keywords": [
+     "exaggeration",
+     "vertical scale",
+     "z scale",
+     "stretch",
+     "relief",
+     "height factor"
+    ]
+   },
+   "fr": {
+    "label": "Exagérer le relief (fois)",
+    "tip": "Étire les hauteurs pour mieux voir un terrain doux : 1 est l'échelle réelle, 2 double toutes les hauteurs. Le modèle est marqué comme exagéré.",
+    "keywords": [
+     "exagération",
+     "échelle verticale",
+     "relief",
+     "facteur de hauteur",
+     "amplifier"
+    ]
+   }
+  },
+  {
+   "path": "Origin.RotationDeg",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Rotate the model (degrees)",
+    "tip": "Turns the model about its origin, for example to put a long site along the X axis.",
+    "keywords": [
+     "rotation",
+     "rotate",
+     "turn",
+     "angle",
+     "orientation"
+    ]
+   },
+   "fr": {
+    "label": "Faire pivoter le modèle (degrés)",
+    "tip": "Fait tourner le modèle autour de son origine, par exemple pour aligner un site allongé sur l'axe X.",
+    "keywords": [
+     "rotation",
+     "pivoter",
+     "tourner",
+     "angle",
+     "orientation"
+    ]
+   }
+  },
+  {
+   "path": "Origin.Scale",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Resize the whole model (factor)",
+    "tip": "Multiplies every coordinate after all other steps. 1 keeps metres. For a printed model prefer \"Print scale\".",
+    "keywords": [
+     "scale",
+     "factor",
+     "resize",
+     "units",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Redimensionner tout le modèle (facteur)",
+    "tip": "Multiplie toutes les coordonnées en dernier. 1 garde les mètres. Pour une maquette imprimée, préférez « Échelle d'impression ».",
+    "keywords": [
+     "échelle",
+     "facteur",
+     "redimensionner",
+     "unités",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "OriginChoice.Mode",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Where the model sits",
+    "tip": "Chooses the point that becomes the model origin: the south-west corner of the area, its centre, a point you pick, your own numbers, or true Lambert-93 coordinates.",
+    "keywords": [
+     "origin",
+     "placement",
+     "position",
+     "centre",
+     "corner",
+     "lambert",
+     "coordinates",
+     "georeference"
+    ]
+   },
+   "fr": {
+    "label": "Position du modèle",
+    "tip": "Choisit le point qui devient l'origine du modèle : coin sud-ouest de la zone, son centre, un point choisi, vos propres valeurs ou les vraies coordonnées Lambert-93.",
+    "keywords": [
+     "origine",
+     "placement",
+     "position",
+     "centre",
+     "coin",
+     "lambert",
+     "coordonnées",
+     "géoréférence"
+    ]
+   }
+  },
+  {
+   "path": "OriginChoice.RoundTo",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Round the origin to (metres)",
+    "tip": "Rounds the chosen origin to a whole number of metres so neighbouring models line up on the same grid. 0 keeps the exact point.",
+    "keywords": [
+     "round",
+     "snap",
+     "origin",
+     "grid",
+     "align"
+    ]
+   },
+   "fr": {
+    "label": "Arrondir l'origine à (mètres)",
+    "tip": "Arrondit l'origine à un nombre entier de mètres pour que des modèles voisins s'alignent. 0 garde le point exact.",
+    "keywords": [
+     "arrondir",
+     "origine",
+     "grille",
+     "aligner"
+    ]
+   }
+  },
+  {
+   "path": "OriginChoice.X",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Your own origin, east (X)",
+    "tip": "East coordinate used when \"Where the model sits\" is set to your own numbers.",
+    "keywords": [
+     "custom origin",
+     "easting",
+     "x"
+    ]
+   },
+   "fr": {
+    "label": "Votre origine, est (X)",
+    "tip": "Coordonnée est utilisée quand « Position du modèle » est réglée sur vos propres valeurs.",
+    "keywords": [
+     "origine personnalisée",
+     "est"
+    ]
+   }
+  },
+  {
+   "path": "OriginChoice.Y",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Your own origin, north (Y)",
+    "tip": "North coordinate used when \"Where the model sits\" is set to your own numbers.",
+    "keywords": [
+     "custom origin",
+     "northing",
+     "y"
+    ]
+   },
+   "fr": {
+    "label": "Votre origine, nord (Y)",
+    "tip": "Coordonnée nord utilisée quand « Position du modèle » est réglée sur vos propres valeurs.",
+    "keywords": [
+     "origine personnalisée",
+     "nord"
+    ]
+   }
+  },
+  {
+   "path": "OriginChoice.Z",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Your own origin, height (Z)",
+    "tip": "Height used when \"Where the model sits\" is set to your own numbers.",
+    "keywords": [
+     "custom origin",
+     "height",
+     "z",
+     "elevation"
+    ]
+   },
+   "fr": {
+    "label": "Votre origine, hauteur (Z)",
+    "tip": "Hauteur utilisée quand « Position du modèle » est réglée sur vos propres valeurs.",
+    "keywords": [
+     "origine personnalisée",
+     "hauteur",
+     "altitude"
+    ]
+   }
+  },
+  {
+   "path": "Height.Mode",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "What the source heights mean",
+    "tip": "Says whether the files hold normal altitudes (IGN69, as LiDAR HD does) or GPS ellipsoid heights, and converts if needed.",
+    "keywords": [
+     "height",
+     "altitude",
+     "ign69",
+     "ellipsoid",
+     "datum",
+     "geoid",
+     "vertical",
+     "gps"
+    ]
+   },
+   "fr": {
+    "label": "Signification des hauteurs source",
+    "tip": "Indique si les fichiers contiennent des altitudes normales (IGN69, comme LiDAR HD) ou des hauteurs ellipsoïdales GPS, et convertit si besoin.",
+    "keywords": [
+     "hauteur",
+     "altitude",
+     "ign69",
+     "ellipsoïde",
+     "système vertical",
+     "géoïde",
+     "gps"
+    ]
+   }
+  },
+  {
+   "path": "Height.Offset",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Constant height correction (metres)",
+    "tip": "A fixed number of metres added to every height after any datum conversion.",
+    "keywords": [
+     "offset",
+     "correction",
+     "shift",
+     "vertical"
+    ]
+   },
+   "fr": {
+    "label": "Correction de hauteur constante (mètres)",
+    "tip": "Nombre fixe de mètres ajouté à toutes les hauteurs après la conversion éventuelle.",
+    "keywords": [
+     "décalage",
+     "correction",
+     "vertical"
+    ]
+   }
+  },
+  {
+   "path": "Height.Grid",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Height conversion grid",
+    "tip": "Name of the conversion grid (RAF20, RAC23) or the path of a grid file. Empty uses the grid shipped with the plug-in.",
+    "keywords": [
+     "grid",
+     "raf20",
+     "rac23",
+     "geoid",
+     "conversion"
+    ]
+   },
+   "fr": {
+    "label": "Grille de conversion des hauteurs",
+    "tip": "Nom de la grille de conversion (RAF20, RAC23) ou chemin d'un fichier de grille. Vide : grille livrée avec le module.",
+    "keywords": [
+     "grille",
+     "raf20",
+     "rac23",
+     "géoïde",
+     "conversion"
+    ]
+   }
+  },
+  {
+   "path": "Height.Bicubic",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Smoother height conversion",
+    "tip": "Interpolates the conversion grid in a smoother way than the IGN recommendation. Leave off unless you know you need it.",
+    "keywords": [
+     "bicubic",
+     "interpolation",
+     "geoid",
+     "smooth"
+    ]
+   },
+   "fr": {
+    "label": "Conversion de hauteurs plus lisse",
+    "tip": "Interpole la grille de conversion plus finement que la recommandation de l'IGN. À laisser désactivé sauf besoin précis.",
+    "keywords": [
+     "bicubique",
+     "interpolation",
+     "géoïde",
+     "lisse"
+    ]
+   }
+  },
+  {
+   "path": "Surface.Mode",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Surface detail method",
+    "tip": "Exact grid keeps every data point (most faithful, most faces). Adaptive keeps only the points needed for the accuracy you set (far fewer faces). The two others build from a point cloud or smooth patches.",
+    "keywords": [
+     "surface",
+     "mode",
+     "exact",
+     "grid",
+     "adaptive",
+     "tin",
+     "triangles",
+     "mesh",
+     "nurbs",
+     "patches",
+     "detail",
+     "quality"
+    ]
+   },
+   "fr": {
+    "label": "Méthode de détail de la surface",
+    "tip": "Grille exacte garde chaque point (le plus fidèle, le plus de faces). Adaptatif ne garde que les points nécessaires à la précision voulue (beaucoup moins de faces). Les deux autres partent d'un nuage de points ou de carreaux lisses.",
+    "keywords": [
+     "surface",
+     "mode",
+     "exacte",
+     "grille",
+     "adaptatif",
+     "triangles",
+     "maillage",
+     "nurbs",
+     "carreaux",
+     "détail",
+     "qualité"
+    ]
+   }
+  },
+  {
+   "path": "Surface.Diagonal",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "How square cells are split in two",
+    "tip": "Each square cell of the grid is cut into two triangles. This picks the cut direction; the best-fit choice follows the terrain.",
+    "keywords": [
+     "diagonal",
+     "triangles",
+     "split",
+     "quad",
+     "cell",
+     "orientation"
+    ]
+   },
+   "fr": {
+    "label": "Découpe des cellules carrées",
+    "tip": "Chaque cellule carrée est coupée en deux triangles. Choisit le sens de la coupe ; le meilleur ajustement suit le terrain.",
+    "keywords": [
+     "diagonale",
+     "triangles",
+     "découpe",
+     "cellule",
+     "orientation"
+    ]
+   }
+  },
+  {
+   "path": "Surface.MaxError",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "How closely the surface may differ from the data (metres)",
+    "tip": "The largest height difference allowed between the simplified surface and the data. Smaller means more faces and a closer match; 0 keeps every point.",
+    "keywords": [
+     "max error",
+     "tolerance",
+     "accuracy",
+     "precision",
+     "e",
+     "deviation",
+     "simplify",
+     "detail",
+     "fidelity"
+    ]
+   },
+   "fr": {
+    "label": "Écart maximal de la surface aux données (mètres)",
+    "tip": "Plus grand écart de hauteur permis entre la surface simplifiée et les données. Plus petit = plus de faces et un meilleur accord ; 0 garde tous les points.",
+    "keywords": [
+     "erreur maximale",
+     "tolérance",
+     "précision",
+     "écart",
+     "simplifier",
+     "détail",
+     "fidélité"
+    ]
+   }
+  },
+  {
+   "path": "Surface.FaceBudget",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Largest number of faces allowed",
+    "tip": "The build stops with a clear message if the surface would have more faces than this, so a huge area never freezes Rhino.",
+    "keywords": [
+     "face budget",
+     "limit",
+     "faces",
+     "triangles",
+     "polygons",
+     "size",
+     "count",
+     "max"
+    ]
+   },
+   "fr": {
+    "label": "Nombre maximal de faces autorisé",
+    "tip": "La construction s'arrête avec un message clair si la surface aurait plus de faces, pour qu'une très grande zone ne bloque pas Rhino.",
+    "keywords": [
+     "budget de faces",
+     "limite",
+     "faces",
+     "triangles",
+     "polygones",
+     "taille",
+     "nombre"
+    ]
+   }
+  },
+  {
+   "path": "Surface.Nodata",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "What to do where the data has holes",
+    "tip": "Decides how gaps in the data are handled: leave them empty, fill with a constant, or fill by interpolation. Every filled point is flagged and shown on its own layer.",
+    "keywords": [
+     "nodata",
+     "holes",
+     "gaps",
+     "void",
+     "fill",
+     "missing",
+     "interpolate",
+     "water",
+     "no data"
+    ]
+   },
+   "fr": {
+    "label": "Que faire des trous dans les données",
+    "tip": "Décide du traitement des lacunes : les laisser vides, les remplir par une constante ou par interpolation. Chaque point rempli est signalé et placé sur son propre calque.",
+    "keywords": [
+     "nodata",
+     "trous",
+     "lacunes",
+     "vide",
+     "remplir",
+     "manquant",
+     "interpoler",
+     "eau",
+     "sans données"
+    ]
+   }
+  },
+  {
+   "path": "Surface.FillConstant",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Constant used to fill holes (metres)",
+    "tip": "The height given to holes when holes are filled with a constant.",
+    "keywords": [
+     "fill",
+     "constant",
+     "nodata",
+     "height"
+    ]
+   },
+   "fr": {
+    "label": "Constante de remplissage des trous (mètres)",
+    "tip": "Hauteur donnée aux trous quand ils sont remplis par une constante.",
+    "keywords": [
+     "remplissage",
+     "constante",
+     "trous",
+     "hauteur"
+    ]
+   }
+  },
+  {
+   "path": "Surface.MaxFillDistance",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Largest hole to fill (metres)",
+    "tip": "Holes wider than this, measured from valid data, are left empty rather than invented.",
+    "keywords": [
+     "fill distance",
+     "hole size",
+     "nodata",
+     "interpolate",
+     "gap"
+    ]
+   },
+   "fr": {
+    "label": "Plus grand trou à remplir (mètres)",
+    "tip": "Les trous plus larges que cette distance, mesurée depuis les données valides, restent vides plutôt qu'inventés.",
+    "keywords": [
+     "distance de remplissage",
+     "taille du trou",
+     "lacune",
+     "interpoler"
+    ]
+   }
+  },
+  {
+   "path": "Surface.NurbsBlock",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Smooth patch size (points)",
+    "tip": "For smooth-patch surfaces: how many data points one patch covers along each side.",
+    "keywords": [
+     "nurbs",
+     "patch",
+     "block",
+     "size",
+     "smooth surface"
+    ]
+   },
+   "fr": {
+    "label": "Taille d'un carreau lisse (points)",
+    "tip": "Pour les surfaces en carreaux lisses : nombre de points de données couverts par un carreau sur chaque côté.",
+    "keywords": [
+     "nurbs",
+     "carreau",
+     "bloc",
+     "taille",
+     "surface lisse"
+    ]
+   }
+  },
+  {
+   "path": "Surface.NurbsDegree",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Smoothness of patches (degree)",
+    "tip": "Mathematical degree of smooth patches. 3 is the usual choice; higher is smoother but heavier.",
+    "keywords": [
+     "nurbs",
+     "degree",
+     "smoothness",
+     "curve"
+    ]
+   },
+   "fr": {
+    "label": "Lissage des carreaux (degré)",
+    "tip": "Degré mathématique des carreaux lisses. 3 est le choix habituel ; plus haut est plus lisse mais plus lourd.",
+    "keywords": [
+     "nurbs",
+     "degré",
+     "lissage",
+     "courbe"
+    ]
+   }
+  },
+  {
+   "path": "Surface.NurbsOverlap",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Overlap between patches (points)",
+    "tip": "How many data points neighbouring smooth patches share. 1 makes them meet exactly and join into one surface.",
+    "keywords": [
+     "nurbs",
+     "overlap",
+     "patch",
+     "join"
+    ]
+   },
+   "fr": {
+    "label": "Recouvrement des carreaux (points)",
+    "tip": "Nombre de points de données partagés par des carreaux voisins. 1 les fait se rejoindre exactement en une seule surface.",
+    "keywords": [
+     "nurbs",
+     "recouvrement",
+     "carreau",
+     "joindre"
+    ]
+   }
+  },
+  {
+   "path": "Surface.Smoothing",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Smooth the surface (strength)",
+    "tip": "Softens small bumps and noise in the heights. 0 is off. The model is stamped as smoothed because it no longer equals the data.",
+    "keywords": [
+     "smoothing",
+     "smooth",
+     "noise",
+     "denoise",
+     "soften",
+     "filter"
+    ]
+   },
+   "fr": {
+    "label": "Lissage de la surface (force)",
+    "tip": "Adoucit les petites bosses et le bruit des hauteurs. 0 désactive. Le modèle est marqué comme lissé car il ne correspond plus aux données.",
+    "keywords": [
+     "lissage",
+     "lisser",
+     "bruit",
+     "adoucir",
+     "filtre"
+    ]
+   }
+  },
+  {
+   "path": "Surface.MeshPrecision",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Number precision of the mesh",
+    "tip": "Double keeps full precision. Single halves the file size but rounds every coordinate; the check records that rounding.",
+    "keywords": [
+     "precision",
+     "single",
+     "double",
+     "float",
+     "size",
+     "memory"
+    ]
+   },
+   "fr": {
+    "label": "Précision numérique du maillage",
+    "tip": "Double garde toute la précision. Simple réduit la taille de moitié mais arrondit les coordonnées ; la vérification enregistre cet arrondi.",
+    "keywords": [
+     "précision",
+     "simple",
+     "double",
+     "flottant",
+     "taille",
+     "mémoire"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Enabled",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Make a closed solid (block)",
+    "tip": "On builds a watertight block with walls and a base under the terrain, ready for 3D printing. Off builds the top surface only.",
+    "keywords": [
+     "solid",
+     "block",
+     "closed",
+     "watertight",
+     "3d print",
+     "base",
+     "walls",
+     "surface only"
+    ]
+   },
+   "fr": {
+    "label": "Fabriquer un solide fermé (bloc)",
+    "tip": "Activé : construit un bloc étanche avec parois et base sous le terrain, prêt pour l'impression 3D. Désactivé : seulement la surface du dessus.",
+    "keywords": [
+     "solide",
+     "bloc",
+     "fermé",
+     "étanche",
+     "impression 3d",
+     "base",
+     "parois",
+     "surface seule"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Output",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Kind of result in Rhino",
+    "tip": "Auto gives a mesh, plus a smooth Rhino solid when the model is small enough. You can force mesh, Brep (smooth solid) or both.",
+    "keywords": [
+     "output",
+     "mesh",
+     "brep",
+     "polysurface",
+     "type",
+     "result",
+     "solid type"
+    ]
+   },
+   "fr": {
+    "label": "Type de résultat dans Rhino",
+    "tip": "Auto donne un maillage, plus un solide Rhino lisse si le modèle est assez petit. Vous pouvez imposer maillage, Brep (solide lisse) ou les deux.",
+    "keywords": [
+     "sortie",
+     "maillage",
+     "brep",
+     "polysurface",
+     "type",
+     "résultat"
+    ]
+   }
+  },
+  {
+   "path": "Solid.AutoBrepMaxFaces",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Largest model turned into a smooth solid",
+    "tip": "With the Auto result type, models up to this many faces also get a Rhino solid; bigger ones stay meshes because conversion would be slow.",
+    "keywords": [
+     "brep",
+     "auto",
+     "faces",
+     "limit",
+     "mesh",
+     "conversion"
+    ]
+   },
+   "fr": {
+    "label": "Plus grand modèle converti en solide lisse",
+    "tip": "Avec le type Auto, les modèles jusqu'à ce nombre de faces reçoivent aussi un solide Rhino ; les plus gros restent des maillages car la conversion serait lente.",
+    "keywords": [
+     "brep",
+     "auto",
+     "faces",
+     "limite",
+     "maillage",
+     "conversion"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Base",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Base (underside) of the block",
+    "tip": "Flat is a plain flat bottom. Shell hollows the block under the terrain. Plinth adds a raised rim. Stepped builds terraces.",
+    "keywords": [
+     "base",
+     "bottom",
+     "underside",
+     "flat",
+     "shell",
+     "hollow",
+     "plinth",
+     "stepped",
+     "terraces",
+     "type"
+    ]
+   },
+   "fr": {
+    "label": "Base (dessous) du bloc",
+    "tip": "Plat : fond plat simple. Coque : évide le bloc sous le terrain. Socle : ajoute un rebord. Gradins : construit des terrasses.",
+    "keywords": [
+     "base",
+     "fond",
+     "dessous",
+     "plat",
+     "coque",
+     "évidé",
+     "socle",
+     "gradins",
+     "terrasses",
+     "type"
+    ]
+   }
+  },
+  {
+   "path": "Solid.BaseElevation",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Base height (absolute, metres)",
+    "tip": "Puts the flat bottom at exactly this height above sea level. Empty means the depth below the lowest point is used.",
+    "keywords": [
+     "base elevation",
+     "bottom height",
+     "floor",
+     "absolute",
+     "z"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de la base (absolue, mètres)",
+    "tip": "Place le fond plat exactement à cette altitude. Vide : on utilise la profondeur sous le point le plus bas.",
+    "keywords": [
+     "altitude de la base",
+     "hauteur du fond",
+     "plancher",
+     "absolue"
+    ]
+   }
+  },
+  {
+   "path": "Solid.BaseDepth",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Block depth below the lowest point (metres)",
+    "tip": "How far under the lowest terrain point the flat bottom sits. Empty uses 5 m rounded to a whole metre.",
+    "keywords": [
+     "depth",
+     "thickness",
+     "base",
+     "bottom",
+     "below lowest",
+     "block height"
+    ]
+   },
+   "fr": {
+    "label": "Profondeur du bloc sous le point le plus bas (mètres)",
+    "tip": "Distance entre le point le plus bas du terrain et le fond plat. Vide : 5 m arrondis au mètre.",
+    "keywords": [
+     "profondeur",
+     "épaisseur",
+     "base",
+     "fond",
+     "sous le point le plus bas",
+     "hauteur du bloc"
+    ]
+   }
+  },
+  {
+   "path": "Solid.ShellThickness",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Wall thickness of a hollow block (metres)",
+    "tip": "Thickness of the shell when the underside is Shell, in metres of terrain.",
+    "keywords": [
+     "shell",
+     "thickness",
+     "hollow",
+     "wall",
+     "print"
+    ]
+   },
+   "fr": {
+    "label": "Épaisseur de coque d'un bloc creux (mètres)",
+    "tip": "Épaisseur de la coque quand le dessous est Coque, en mètres de terrain.",
+    "keywords": [
+     "coque",
+     "épaisseur",
+     "creux",
+     "paroi",
+     "impression"
+    ]
+   }
+  },
+  {
+   "path": "Solid.ShellThicknessPrintedMm",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Printed wall thickness (millimetres)",
+    "tip": "Gives the shell thickness as it will be on the printed model, converted with the print scale. 0 uses the thickness in metres.",
+    "keywords": [
+     "printed",
+     "thickness",
+     "mm",
+     "shell",
+     "print scale"
+    ]
+   },
+   "fr": {
+    "label": "Épaisseur imprimée de la coque (millimètres)",
+    "tip": "Donne l'épaisseur de la coque telle qu'elle sera sur la maquette imprimée, convertie avec l'échelle d'impression. 0 utilise l'épaisseur en mètres.",
+    "keywords": [
+     "imprimée",
+     "épaisseur",
+     "mm",
+     "coque",
+     "échelle d'impression"
+    ]
+   }
+  },
+  {
+   "path": "Solid.ShellOffset",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "How the hollow follows the terrain",
+    "tip": "Normal keeps the wall the same thickness everywhere, measured at right angles to the surface. Vertical just moves the surface straight down.",
+    "keywords": [
+     "shell",
+     "offset",
+     "normal",
+     "vertical",
+     "thickness"
+    ]
+   },
+   "fr": {
+    "label": "Suivi du terrain par la coque",
+    "tip": "Normal garde la même épaisseur partout, mesurée perpendiculairement à la surface. Vertical décale simplement la surface vers le bas.",
+    "keywords": [
+     "coque",
+     "décalage",
+     "normal",
+     "vertical",
+     "épaisseur"
+    ]
+   }
+  },
+  {
+   "path": "Solid.PlinthWidth",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Plinth rim width (metres)",
+    "tip": "Width of the raised rim when the underside is Plinth.",
+    "keywords": [
+     "plinth",
+     "rim",
+     "width",
+     "border"
+    ]
+   },
+   "fr": {
+    "label": "Largeur du rebord du socle (mètres)",
+    "tip": "Largeur du rebord quand le dessous est Socle.",
+    "keywords": [
+     "socle",
+     "rebord",
+     "largeur",
+     "bordure"
+    ]
+   }
+  },
+  {
+   "path": "Solid.PlinthHeight",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Plinth rim height (metres)",
+    "tip": "Height of the raised rim when the underside is Plinth.",
+    "keywords": [
+     "plinth",
+     "rim",
+     "height",
+     "border"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur du rebord du socle (mètres)",
+    "tip": "Hauteur du rebord quand le dessous est Socle.",
+    "keywords": [
+     "socle",
+     "rebord",
+     "hauteur",
+     "bordure"
+    ]
+   }
+  },
+  {
+   "path": "Solid.CleanWalls",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Tidy the side walls",
+    "tip": "On joins flat wall pieces into fewer, larger faces (same shape, fewer faces). Off keeps one small wall face per data edge.",
+    "keywords": [
+     "clean walls",
+     "walls",
+     "merge",
+     "tidy",
+     "faces",
+     "coplanar",
+     "sides"
+    ]
+   },
+   "fr": {
+    "label": "Simplifier les parois latérales",
+    "tip": "Activé : fusionne les morceaux de paroi plans en moins de grandes faces (même forme, moins de faces). Désactivé : une petite face par arête de données.",
+    "keywords": [
+     "parois propres",
+     "parois",
+     "fusionner",
+     "simplifier",
+     "faces",
+     "côtés"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.LayerThickness",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Terrace layer thickness (metres)",
+    "tip": "For the stepped underside: the height of each terrace layer.",
+    "keywords": [
+     "stepped",
+     "layer",
+     "terrace",
+     "laser cut",
+     "thickness"
+    ]
+   },
+   "fr": {
+    "label": "Épaisseur d'une couche de gradin (mètres)",
+    "tip": "Pour le dessous en gradins : hauteur de chaque couche.",
+    "keywords": [
+     "gradins",
+     "couche",
+     "terrasse",
+     "découpe laser",
+     "épaisseur"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.StepMinThickness",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Thinnest terrace layer (metres)",
+    "tip": "For the stepped underside: layers thinner than this are merged with their neighbour.",
+    "keywords": [
+     "stepped",
+     "minimum",
+     "layer",
+     "terrace"
+    ]
+   },
+   "fr": {
+    "label": "Couche de gradin la plus fine (mètres)",
+    "tip": "Pour le dessous en gradins : les couches plus fines sont fusionnées avec la voisine.",
+    "keywords": [
+     "gradins",
+     "minimum",
+     "couche",
+     "terrasse"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Keys.Mode",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Alignment keys between tiles",
+    "tip": "Adds pins and matching slots on the cut faces so printed tiles snap together in the right place.",
+    "keywords": [
+     "keys",
+     "pins",
+     "slots",
+     "tiles",
+     "alignment",
+     "jigsaw",
+     "dowel"
+    ]
+   },
+   "fr": {
+    "label": "Ergots d'alignement entre dalles",
+    "tip": "Ajoute des ergots et des encoches sur les faces de coupe pour que les dalles imprimées s'emboîtent au bon endroit.",
+    "keywords": [
+     "ergots",
+     "encoches",
+     "dalles",
+     "alignement",
+     "puzzle",
+     "tenons"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Keys.CountPerEdge",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Keys per shared face",
+    "tip": "How many pins or slots are placed on each face shared by two tiles.",
+    "keywords": [
+     "keys",
+     "count",
+     "pins",
+     "tiles"
+    ]
+   },
+   "fr": {
+    "label": "Ergots par face commune",
+    "tip": "Nombre d'ergots ou d'encoches sur chaque face partagée par deux dalles.",
+    "keywords": [
+     "ergots",
+     "nombre",
+     "encoches",
+     "dalles"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Keys.WidthNodes",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Key width (data points)",
+    "tip": "Width of each key along the cut face, counted in data points.",
+    "keywords": [
+     "keys",
+     "width",
+     "pins"
+    ]
+   },
+   "fr": {
+    "label": "Largeur d'un ergot (points de données)",
+    "tip": "Largeur de chaque ergot le long de la face de coupe, en points de données.",
+    "keywords": [
+     "ergots",
+     "largeur"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Keys.Depth",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Key depth (metres)",
+    "tip": "How far each pin sticks into the neighbouring tile.",
+    "keywords": [
+     "keys",
+     "depth",
+     "pins",
+     "length"
+    ]
+   },
+   "fr": {
+    "label": "Profondeur d'un ergot (mètres)",
+    "tip": "Longueur dont chaque ergot pénètre dans la dalle voisine.",
+    "keywords": [
+     "ergots",
+     "profondeur",
+     "longueur"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Keys.HeightFraction",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Key height (share of the thinnest wall)",
+    "tip": "Height of each key as a fraction of the thinnest wall of that face, between 0 and 0.9.",
+    "keywords": [
+     "keys",
+     "height",
+     "fraction",
+     "pins"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur d'un ergot (part de la paroi la plus fine)",
+    "tip": "Hauteur de chaque ergot en fraction de la paroi la plus fine de cette face, entre 0 et 0,9.",
+    "keywords": [
+     "ergots",
+     "hauteur",
+     "fraction"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.Enabled",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Write text on the base",
+    "tip": "Adds site name, scale, north arrow and coordinates as lines on the flat base. Produces curves, and can engrave them.",
+    "keywords": [
+     "label",
+     "text",
+     "title",
+     "name",
+     "base",
+     "engrave",
+     "north arrow",
+     "inscription"
+    ]
+   },
+   "fr": {
+    "label": "Écrire du texte sur la base",
+    "tip": "Ajoute nom du site, échelle, flèche du nord et coordonnées sous forme de traits sur la base plate. Produit des courbes et peut les graver.",
+    "keywords": [
+     "étiquette",
+     "texte",
+     "titre",
+     "nom",
+     "base",
+     "graver",
+     "flèche du nord",
+     "inscription"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.SiteName",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Site name on the base",
+    "tip": "The name written on the base.",
+    "keywords": [
+     "site name",
+     "title",
+     "label"
+    ]
+   },
+   "fr": {
+    "label": "Nom du site sur la base",
+    "tip": "Nom écrit sur la base.",
+    "keywords": [
+     "nom du site",
+     "titre",
+     "étiquette"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.ShowScale",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Show the scale on the base",
+    "tip": "Writes the print scale on the base when a scale is set.",
+    "keywords": [
+     "scale",
+     "label",
+     "base"
+    ]
+   },
+   "fr": {
+    "label": "Afficher l'échelle sur la base",
+    "tip": "Écrit l'échelle d'impression sur la base quand une échelle est définie.",
+    "keywords": [
+     "échelle",
+     "étiquette",
+     "base"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.ScaleDenominator",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Scale written on the base (1:n)",
+    "tip": "The n of 1:n for the scale text. 0 leaves the scale out.",
+    "keywords": [
+     "scale",
+     "denominator",
+     "label"
+    ]
+   },
+   "fr": {
+    "label": "Échelle écrite sur la base (1:n)",
+    "tip": "Le n de 1:n pour le texte de l'échelle. 0 omet l'échelle.",
+    "keywords": [
+     "échelle",
+     "dénominateur",
+     "étiquette"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.ShowNorthArrow",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Show a north arrow on the base",
+    "tip": "Draws a north arrow on the base.",
+    "keywords": [
+     "north arrow",
+     "compass",
+     "label"
+    ]
+   },
+   "fr": {
+    "label": "Afficher une flèche du nord sur la base",
+    "tip": "Dessine une flèche du nord sur la base.",
+    "keywords": [
+     "flèche du nord",
+     "boussole",
+     "étiquette"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.ShowCoordinates",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Show coordinates on the base",
+    "tip": "Writes the coordinates of the area on the base.",
+    "keywords": [
+     "coordinates",
+     "label",
+     "base"
+    ]
+   },
+   "fr": {
+    "label": "Afficher les coordonnées sur la base",
+    "tip": "Écrit les coordonnées de la zone sur la base.",
+    "keywords": [
+     "coordonnées",
+     "étiquette",
+     "base"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.TextHeight",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Base text height (metres)",
+    "tip": "Height of the letters on the base, in metres of terrain.",
+    "keywords": [
+     "text height",
+     "letters",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur du texte de la base (mètres)",
+    "tip": "Hauteur des lettres de la base, en mètres de terrain.",
+    "keywords": [
+     "hauteur du texte",
+     "lettres",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.Engrave",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Engrave the text into the base",
+    "tip": "Cuts the text into the base so it prints as a groove instead of staying a line drawing.",
+    "keywords": [
+     "engrave",
+     "cut",
+     "groove",
+     "text",
+     "base"
+    ]
+   },
+   "fr": {
+    "label": "Graver le texte dans la base",
+    "tip": "Creuse le texte dans la base pour qu'il s'imprime en gravure plutôt qu'en simple tracé.",
+    "keywords": [
+     "graver",
+     "creuser",
+     "gravure",
+     "texte",
+     "base"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.EngraveDepth",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Engraving depth (metres)",
+    "tip": "How deep the text is cut into the base.",
+    "keywords": [
+     "engrave",
+     "depth"
+    ]
+   },
+   "fr": {
+    "label": "Profondeur de gravure (mètres)",
+    "tip": "Profondeur de la gravure dans la base.",
+    "keywords": [
+     "gravure",
+     "profondeur"
+    ]
+   }
+  },
+  {
+   "path": "Solid.Extras.Labels.LineWidthFraction",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Text stroke width",
+    "tip": "Width of the letter strokes as a fraction of the text height.",
+    "keywords": [
+     "stroke",
+     "line width",
+     "text"
+    ]
+   },
+   "fr": {
+    "label": "Épaisseur des traits du texte",
+    "tip": "Épaisseur des traits des lettres en fraction de la hauteur du texte.",
+    "keywords": [
+     "trait",
+     "épaisseur",
+     "texte"
+    ]
+   }
+  },
+  {
+   "path": "Solid.SplitCols",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Split into tiles: columns",
+    "tip": "Cuts the solid into this many tiles from west to east, for printers smaller than the model. 1 means one piece.",
+    "keywords": [
+     "split",
+     "tiles",
+     "columns",
+     "cut",
+     "pieces",
+     "print bed",
+     "divide"
+    ]
+   },
+   "fr": {
+    "label": "Découper en dalles : colonnes",
+    "tip": "Découpe le solide en ce nombre de dalles d'ouest en est, pour les imprimantes plus petites que le modèle. 1 = une seule pièce.",
+    "keywords": [
+     "découper",
+     "dalles",
+     "colonnes",
+     "pièces",
+     "plateau",
+     "diviser"
+    ]
+   }
+  },
+  {
+   "path": "Solid.SplitRows",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Split into tiles: rows",
+    "tip": "Cuts the solid into this many tiles from south to north. 1 means one piece.",
+    "keywords": [
+     "split",
+     "tiles",
+     "rows",
+     "cut",
+     "pieces",
+     "print bed",
+     "divide"
+    ]
+   },
+   "fr": {
+    "label": "Découper en dalles : lignes",
+    "tip": "Découpe le solide en ce nombre de dalles du sud au nord. 1 = une seule pièce.",
+    "keywords": [
+     "découper",
+     "dalles",
+     "lignes",
+     "pièces",
+     "plateau",
+     "diviser"
+    ]
+   }
+  },
+  {
+   "path": "Solid.SplitSize",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Split into tiles of this size",
+    "tip": "Cuts into tiles of a fixed size in model units instead of a number of columns and rows. 0 is off.",
+    "keywords": [
+     "split",
+     "tile size",
+     "cut",
+     "print bed",
+     "maximum size"
+    ]
+   },
+   "fr": {
+    "label": "Découper en dalles de cette taille",
+    "tip": "Découpe en dalles de taille fixe en unités du modèle plutôt qu'en nombre de colonnes et de lignes. 0 = désactivé.",
+    "keywords": [
+     "découper",
+     "taille des dalles",
+     "plateau",
+     "taille maximale"
+    ]
+   }
+  },
+  {
+   "path": "Style.Ramp",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Colour scheme for heights",
+    "tip": "The named colour ramp that paints low to high ground, for example soft hypsometric tints.",
+    "keywords": [
+     "colour",
+     "color",
+     "ramp",
+     "palette",
+     "gradient",
+     "tint",
+     "hypsometric",
+     "scheme",
+     "height colours"
+    ]
+   },
+   "fr": {
+    "label": "Palette de couleurs des hauteurs",
+    "tip": "La palette nommée qui colore le terrain du plus bas au plus haut, par exemple des teintes hypsométriques douces.",
+    "keywords": [
+     "couleur",
+     "palette",
+     "dégradé",
+     "teinte",
+     "hypsométrique",
+     "schéma",
+     "couleurs de hauteur"
+    ]
+   }
+  },
+  {
+   "path": "Style.BandInterval",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Colour bands every (metres)",
+    "tip": "Replaces the smooth colour fade by distinct bands, one per this height step. 0 keeps the smooth fade.",
+    "keywords": [
+     "bands",
+     "steps",
+     "banding",
+     "hypsometric",
+     "colour bands",
+     "layers"
+    ]
+   },
+   "fr": {
+    "label": "Bandes de couleur tous les (mètres)",
+    "tip": "Remplace le dégradé continu par des bandes distinctes, une par pas de hauteur. 0 garde le dégradé continu.",
+    "keywords": [
+     "bandes",
+     "paliers",
+     "étages",
+     "hypsométrique",
+     "bandes de couleur"
+    ]
+   }
+  },
+  {
+   "path": "Style.SunAzimuth",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Light direction (degrees)",
+    "tip": "Where the sun shines from for the shaded relief, clockwise from north. 315 is north-west, the map convention.",
+    "keywords": [
+     "sun",
+     "azimuth",
+     "light",
+     "direction",
+     "hillshade",
+     "shading",
+     "shadow"
+    ]
+   },
+   "fr": {
+    "label": "Direction de la lumière (degrés)",
+    "tip": "D'où vient le soleil pour l'ombrage, dans le sens horaire depuis le nord. 315 est le nord-ouest, la convention des cartes.",
+    "keywords": [
+     "soleil",
+     "azimut",
+     "lumière",
+     "direction",
+     "ombrage",
+     "ombre"
+    ]
+   }
+  },
+  {
+   "path": "Style.SunAltitude",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Light height above the horizon (degrees)",
+    "tip": "How high the sun is for the shaded relief. Low light gives long shadows and strong relief.",
+    "keywords": [
+     "sun",
+     "altitude",
+     "elevation",
+     "light",
+     "hillshade",
+     "shadow"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de la lumière (degrés)",
+    "tip": "Hauteur du soleil pour l'ombrage. Une lumière basse donne de longues ombres et un relief marqué.",
+    "keywords": [
+     "soleil",
+     "altitude",
+     "hauteur",
+     "lumière",
+     "ombrage",
+     "ombre"
+    ]
+   }
+  },
+  {
+   "path": "Style.HillshadeStrength",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Shaded relief strength",
+    "tip": "How much the light and shadow shading darkens and lightens the colours. 0 is flat colours, 1 is strongest.",
+    "keywords": [
+     "hillshade",
+     "shading",
+     "shadow",
+     "relief",
+     "shaded relief",
+     "light",
+     "strength",
+     "intensity"
+    ]
+   },
+   "fr": {
+    "label": "Intensité de l'ombrage du relief",
+    "tip": "Intensité avec laquelle l'ombrage assombrit et éclaircit les couleurs. 0 = couleurs plates, 1 = le plus fort.",
+    "keywords": [
+     "ombrage",
+     "estompage",
+     "ombre",
+     "relief",
+     "lumière",
+     "intensité"
+    ]
+   }
+  },
+  {
+   "path": "Style.SlopeThresholds",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Slope class limits (degrees)",
+    "tip": "The slope angles where the slope map changes colour class, when slope is shown in degrees.",
+    "keywords": [
+     "slope",
+     "classes",
+     "thresholds",
+     "degrees",
+     "steepness"
+    ]
+   },
+   "fr": {
+    "label": "Limites des classes de pente (degrés)",
+    "tip": "Angles de pente où la carte des pentes change de classe de couleur, quand la pente est en degrés.",
+    "keywords": [
+     "pente",
+     "classes",
+     "seuils",
+     "degrés",
+     "raideur"
+    ]
+   }
+  },
+  {
+   "path": "Style.SlopeUnit",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Show slopes in",
+    "tip": "Degrees or percent for the slope map classes.",
+    "keywords": [
+     "slope",
+     "unit",
+     "degrees",
+     "percent"
+    ]
+   },
+   "fr": {
+    "label": "Afficher les pentes en",
+    "tip": "Degrés ou pourcentage pour les classes de la carte des pentes.",
+    "keywords": [
+     "pente",
+     "unité",
+     "degrés",
+     "pourcentage"
+    ]
+   }
+  },
+  {
+   "path": "Style.SlopeThresholdsPercent",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Slope class limits (percent)",
+    "tip": "The slope values where the slope map changes colour class, when slope is shown in percent.",
+    "keywords": [
+     "slope",
+     "classes",
+     "thresholds",
+     "percent",
+     "steepness"
+    ]
+   },
+   "fr": {
+    "label": "Limites des classes de pente (pourcent)",
+    "tip": "Valeurs de pente où la carte des pentes change de classe de couleur, quand la pente est en pourcentage.",
+    "keywords": [
+     "pente",
+     "classes",
+     "seuils",
+     "pourcentage",
+     "raideur"
+    ]
+   }
+  },
+  {
+   "path": "Style.SlopeRampJson",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Custom slope colours",
+    "tip": "A custom colour scale for the slope map, written as JSON. Empty uses the built-in classes.",
+    "keywords": [
+     "slope",
+     "ramp",
+     "custom",
+     "json",
+     "colours"
+    ]
+   },
+   "fr": {
+    "label": "Couleurs de pente personnalisées",
+    "tip": "Échelle de couleurs personnalisée pour la carte des pentes, en JSON. Vide : classes intégrées.",
+    "keywords": [
+     "pente",
+     "palette",
+     "personnalisée",
+     "json",
+     "couleurs"
+    ]
+   }
+  },
+  {
+   "path": "Style.HillshadeMulti",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Light from several directions",
+    "tip": "Blends light from four directions so no ridge disappears in shadow.",
+    "keywords": [
+     "hillshade",
+     "multi",
+     "directions",
+     "shadow",
+     "ridge"
+    ]
+   },
+   "fr": {
+    "label": "Lumière de plusieurs directions",
+    "tip": "Mélange la lumière de quatre directions pour qu'aucune crête ne disparaisse dans l'ombre.",
+    "keywords": [
+     "ombrage",
+     "multiple",
+     "directions",
+     "ombre",
+     "crête"
+    ]
+   }
+  },
+  {
+   "path": "Style.BakeTexture",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Paint colours into a texture image",
+    "tip": "Saves the colouring as a picture wrapped on the model instead of colours on the vertices only.",
+    "keywords": [
+     "texture",
+     "bake",
+     "image",
+     "uv",
+     "colours"
+    ]
+   },
+   "fr": {
+    "label": "Enregistrer les couleurs dans une image de texture",
+    "tip": "Enregistre la coloration sous forme d'image plaquée sur le modèle plutôt que de simples couleurs de sommets.",
+    "keywords": [
+     "texture",
+     "incruster",
+     "image",
+     "uv",
+     "couleurs"
+    ]
+   }
+  },
+  {
+   "path": "Style.ContourInterval",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Contour lines every (metres)",
+    "tip": "Height step between contour lines. 0 draws no contour lines. A good value gives about 10 to 25 lines over the area.",
+    "keywords": [
+     "contour",
+     "contours",
+     "lines",
+     "interval",
+     "isolines",
+     "level",
+     "topographic",
+     "height step"
+    ]
+   },
+   "fr": {
+    "label": "Courbe de niveau tous les (mètres)",
+    "tip": "Pas de hauteur entre les courbes de niveau. 0 : aucune courbe. Une bonne valeur donne environ 10 à 25 courbes sur la zone.",
+    "keywords": [
+     "courbes de niveau",
+     "courbe",
+     "courbes",
+     "intervalle",
+     "isolignes",
+     "niveau",
+     "topographique",
+     "équidistance"
+    ]
+   }
+  },
+  {
+   "path": "Style.IndexInterval",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Thick index contour every n lines",
+    "tip": "Every nth contour is drawn thicker (the index contour), as on printed maps. 5 is the usual choice.",
+    "keywords": [
+     "index",
+     "contour",
+     "thick",
+     "every fifth",
+     "major"
+    ]
+   },
+   "fr": {
+    "label": "Courbe maîtresse toutes les n courbes",
+    "tip": "Une courbe sur n est tracée plus épaisse (courbe maîtresse), comme sur les cartes imprimées. 5 est le choix habituel.",
+    "keywords": [
+     "maîtresse",
+     "épaisse",
+     "une sur cinq",
+     "principale"
+    ]
+   }
+  },
+  {
+   "path": "Style.ColorVision",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Colour-blindness preview",
+    "tip": "Shows how the colours look to people with a colour-vision difference. A preview only; the model keeps its true colours unless you choose to apply it.",
+    "keywords": [
+     "colour blind",
+     "color blind",
+     "daltonism",
+     "accessibility",
+     "cvd",
+     "deuteranopia"
+    ]
+   },
+   "fr": {
+    "label": "Aperçu pour daltoniens",
+    "tip": "Montre l'aspect des couleurs pour les personnes ayant une vision des couleurs différente. Simple aperçu ; le modèle garde ses vraies couleurs sauf si vous l'appliquez.",
+    "keywords": [
+     "daltonisme",
+     "daltonien",
+     "accessibilité",
+     "deutéranopie"
+    ]
+   }
+  },
+  {
+   "path": "Style.ColorVisionApplyToModel",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Apply the colour-blind view to the model",
+    "tip": "Writes the simulated colours into the model instead of keeping them as a preview.",
+    "keywords": [
+     "colour blind",
+     "apply",
+     "model"
+    ]
+   },
+   "fr": {
+    "label": "Appliquer la vue daltonien au modèle",
+    "tip": "Écrit les couleurs simulées dans le modèle au lieu de les garder en aperçu.",
+    "keywords": [
+     "daltonien",
+     "appliquer",
+     "modèle"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Source",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Water: paint water areas",
+    "tip": "Paints water areas: from the detected mask, or where the ground is near a chosen level. Off leaves them as ground.",
+    "keywords": [
+     "water",
+     "lake",
+     "sea",
+     "river",
+     "pond",
+     "blue",
+     "glass",
+     "mask"
+    ]
+   },
+   "fr": {
+    "label": "Eau : colorer les zones d'eau",
+    "tip": "Colore les zones d'eau : à partir du masque détecté ou là où le sol est proche d'un niveau choisi. Désactivé : elles restent du sol.",
+    "keywords": [
+     "eau",
+     "lac",
+     "mer",
+     "rivière",
+     "étang",
+     "bleu",
+     "verre",
+     "masque"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Color",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water: colour",
+    "tip": "Colour of water areas, as a hex code such as #4F86B5.",
+    "keywords": [
+     "water",
+     "colour",
+     "color"
+    ]
+   },
+   "fr": {
+    "label": "Eau : couleur",
+    "tip": "Couleur des zones d'eau, en code hexadécimal comme #4F86B5.",
+    "keywords": [
+     "eau",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.MaterialName",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water material name",
+    "tip": "Name of the Rhino material given to water.",
+    "keywords": [
+     "water",
+     "material",
+     "glass"
+    ]
+   },
+   "fr": {
+    "label": "Nom du matériau de l'eau",
+    "tip": "Nom du matériau Rhino donné à l'eau.",
+    "keywords": [
+     "eau",
+     "matériau",
+     "verre"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Transparency",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water transparency",
+    "tip": "How see-through the water material is, 0 solid to 1 clear.",
+    "keywords": [
+     "water",
+     "transparency",
+     "glass"
+    ]
+   },
+   "fr": {
+    "label": "Transparence de l'eau",
+    "tip": "Degré de transparence du matériau de l'eau, de 0 opaque à 1 clair.",
+    "keywords": [
+     "eau",
+     "transparence",
+     "verre"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Shine",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water shininess",
+    "tip": "How glossy the water material looks.",
+    "keywords": [
+     "water",
+     "shine",
+     "gloss"
+    ]
+   },
+   "fr": {
+    "label": "Brillance de l'eau",
+    "tip": "Aspect brillant du matériau de l'eau.",
+    "keywords": [
+     "eau",
+     "brillance",
+     "brillant"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Opacity",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water colour strength",
+    "tip": "How strongly the water colour covers the ground colours, 0 to 1.",
+    "keywords": [
+     "water",
+     "opacity",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Force de la couleur de l'eau",
+    "tip": "Force avec laquelle la couleur de l'eau recouvre les couleurs du sol, de 0 à 1.",
+    "keywords": [
+     "eau",
+     "opacité",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.ShadeStrength",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Shading on water",
+    "tip": "How much the shaded relief shows on water. 0 keeps water flat.",
+    "keywords": [
+     "water",
+     "shade",
+     "hillshade"
+    ]
+   },
+   "fr": {
+    "label": "Ombrage sur l'eau",
+    "tip": "Part de l'ombrage du relief visible sur l'eau. 0 garde l'eau plate.",
+    "keywords": [
+     "eau",
+     "ombrage",
+     "estompage"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Level",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water level (metres)",
+    "tip": "The height of the water surface, used when water is found by level.",
+    "keywords": [
+     "water",
+     "level",
+     "height",
+     "sea level"
+    ]
+   },
+   "fr": {
+    "label": "Niveau de l'eau (mètres)",
+    "tip": "Altitude de la surface de l'eau, utilisée quand l'eau est repérée par son niveau.",
+    "keywords": [
+     "eau",
+     "niveau",
+     "altitude",
+     "niveau de la mer"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.Tolerance",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water level tolerance (metres)",
+    "tip": "Ground within this height of the water level counts as water.",
+    "keywords": [
+     "water",
+     "tolerance",
+     "level"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance du niveau de l'eau (mètres)",
+    "tip": "Le sol à cette hauteur près du niveau de l'eau compte comme de l'eau.",
+    "keywords": [
+     "eau",
+     "tolérance",
+     "niveau"
+    ]
+   }
+  },
+  {
+   "path": "Style.Water.MinArea",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Smallest water area (square metres)",
+    "tip": "Flat areas smaller than this are not treated as water.",
+    "keywords": [
+     "water",
+     "area",
+     "minimum",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Plus petite zone d'eau (mètres carrés)",
+    "tip": "Les zones plates plus petites que cela ne sont pas traitées comme de l'eau.",
+    "keywords": [
+     "eau",
+     "surface",
+     "minimum",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "Style.CustomRampJson",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Custom height colours",
+    "tip": "Your own colour gradient written as JSON. When set it replaces the named colour scheme.",
+    "keywords": [
+     "custom",
+     "ramp",
+     "gradient",
+     "json",
+     "colours"
+    ]
+   },
+   "fr": {
+    "label": "Couleurs de hauteur personnalisées",
+    "tip": "Votre propre dégradé de couleurs en JSON. S'il est défini, il remplace la palette nommée.",
+    "keywords": [
+     "personnalisé",
+     "palette",
+     "dégradé",
+     "json",
+     "couleurs"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.Layer",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Put filled points on their own layer",
+    "tip": "Keeps points that were filled in (not real data) on a separate layer so they can never be mistaken for measurements. Leave on.",
+    "keywords": [
+     "mask",
+     "layer",
+     "filled",
+     "nodata",
+     "separate"
+    ]
+   },
+   "fr": {
+    "label": "Placer les points remplis sur leur calque",
+    "tip": "Garde les points comblés (qui ne sont pas des mesures) sur un calque séparé pour ne jamais les confondre avec des données réelles. À laisser activé.",
+    "keywords": [
+     "masque",
+     "calque",
+     "rempli",
+     "sans données",
+     "séparé"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.ColorFilled",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Colour filled points",
+    "tip": "Paints filled points in a warning colour so they stand out.",
+    "keywords": [
+     "filled",
+     "colour",
+     "mask",
+     "nodata"
+    ]
+   },
+   "fr": {
+    "label": "Colorer les points remplis",
+    "tip": "Colore les points comblés d'une couleur d'alerte pour qu'ils ressortent.",
+    "keywords": [
+     "rempli",
+     "couleur",
+     "masque",
+     "sans données"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.FilledColor",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Colour of filled points",
+    "tip": "Colour given to filled points, as a hex code.",
+    "keywords": [
+     "filled",
+     "colour",
+     "mask"
+    ]
+   },
+   "fr": {
+    "label": "Couleur des points remplis",
+    "tip": "Couleur donnée aux points comblés, en code hexadécimal.",
+    "keywords": [
+     "rempli",
+     "couleur",
+     "masque"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.ColorWater",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Colour water points",
+    "tip": "Paints detected water points in their own colour.",
+    "keywords": [
+     "water",
+     "colour",
+     "mask"
+    ]
+   },
+   "fr": {
+    "label": "Colorer les points d'eau",
+    "tip": "Colore les points d'eau détectés de leur propre couleur.",
+    "keywords": [
+     "eau",
+     "couleur",
+     "masque"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.WaterColor",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Colour of water points",
+    "tip": "Colour given to detected water points, as a hex code.",
+    "keywords": [
+     "water",
+     "colour",
+     "mask"
+    ]
+   },
+   "fr": {
+    "label": "Couleur des points d'eau",
+    "tip": "Couleur donnée aux points d'eau détectés, en code hexadécimal.",
+    "keywords": [
+     "eau",
+     "couleur",
+     "masque"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.WaterMaterial",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water mask material name",
+    "tip": "Name of the Rhino material for water points.",
+    "keywords": [
+     "water",
+     "material",
+     "mask"
+    ]
+   },
+   "fr": {
+    "label": "Nom du matériau du masque d'eau",
+    "tip": "Nom du matériau Rhino pour les points d'eau.",
+    "keywords": [
+     "eau",
+     "matériau",
+     "masque"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.FilledMaterial",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Filled-data material name",
+    "tip": "Name of the Rhino material for filled points.",
+    "keywords": [
+     "filled",
+     "material",
+     "mask"
+    ]
+   },
+   "fr": {
+    "label": "Nom du matériau des données remplies",
+    "tip": "Nom du matériau Rhino pour les points comblés.",
+    "keywords": [
+     "rempli",
+     "matériau",
+     "masque"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.FilledLayer",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Filled-data layer name",
+    "tip": "Name of the Rhino layer that holds filled points.",
+    "keywords": [
+     "filled",
+     "layer",
+     "name"
+    ]
+   },
+   "fr": {
+    "label": "Nom du calque des données remplies",
+    "tip": "Nom du calque Rhino qui contient les points comblés.",
+    "keywords": [
+     "rempli",
+     "calque",
+     "nom"
+    ]
+   }
+  },
+  {
+   "path": "Style.Masks.WaterLayer",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Water layer name",
+    "tip": "Name of the Rhino layer that holds water points.",
+    "keywords": [
+     "water",
+     "layer",
+     "name"
+    ]
+   },
+   "fr": {
+    "label": "Nom du calque de l'eau",
+    "tip": "Nom du calque Rhino qui contient les points d'eau.",
+    "keywords": [
+     "eau",
+     "calque",
+     "nom"
+    ]
+   }
+  },
+  {
+   "path": "Style.Materials",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Material set",
+    "tip": "Standard has a matte terrain and a satin base, Print uses the printed material everywhere, Presentation is for renders.",
+    "keywords": [
+     "material",
+     "materials",
+     "preset",
+     "print",
+     "presentation",
+     "render"
+    ]
+   },
+   "fr": {
+    "label": "Jeu de matériaux",
+    "tip": "Standard : terrain mat et base satinée ; Impression : matériau imprimé partout ; Présentation : pour les rendus.",
+    "keywords": [
+     "matériau",
+     "matériaux",
+     "préréglage",
+     "impression",
+     "présentation",
+     "rendu"
+    ]
+   }
+  },
+  {
+   "path": "Style.MaterialsJson",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Custom materials",
+    "tip": "Your own material scheme written as JSON. When set it replaces the material set.",
+    "keywords": [
+     "material",
+     "custom",
+     "json"
+    ]
+   },
+   "fr": {
+    "label": "Matériaux personnalisés",
+    "tip": "Votre propre jeu de matériaux en JSON. S'il est défini, il remplace le jeu choisi.",
+    "keywords": [
+     "matériau",
+     "personnalisé",
+     "json"
+    ]
+   }
+  },
+  {
+   "path": "Style.LayersJson",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Custom layers and plot widths",
+    "tip": "Your own layer tree with colours and plot widths written as JSON. Empty uses the standard layers.",
+    "keywords": [
+     "layers",
+     "tree",
+     "plot width",
+     "custom",
+     "json"
+    ]
+   },
+   "fr": {
+    "label": "Calques et épaisseurs de tracé personnalisés",
+    "tip": "Votre propre arbre de calques avec couleurs et épaisseurs de tracé en JSON. Vide : calques standard.",
+    "keywords": [
+     "calques",
+     "arborescence",
+     "épaisseur de tracé",
+     "personnalisé",
+     "json"
+    ]
+   }
+  },
+  {
+   "path": "Verify.RebuildCheck",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Build twice to prove repeatability",
+    "tip": "Auto builds the model a second time on small areas and checks both are identical. On always does it, Off never does.",
+    "keywords": [
+     "rebuild",
+     "repeat",
+     "reproducible",
+     "deterministic",
+     "twice",
+     "ac-8",
+     "check"
+    ]
+   },
+   "fr": {
+    "label": "Construire deux fois pour prouver la répétabilité",
+    "tip": "Auto construit le modèle une seconde fois pour les petites zones et vérifie qu'il est identique. Activé le fait toujours, Désactivé jamais.",
+    "keywords": [
+     "reconstruire",
+     "répéter",
+     "reproductible",
+     "déterministe",
+     "deux fois",
+     "ac-8",
+     "contrôle"
+    ]
+   }
+  },
+  {
+   "path": "Verify.RebuildCheckMaxNodes",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Largest area built twice (points)",
+    "tip": "With Auto, areas up to this many points are built a second time for the repeatability check.",
+    "keywords": [
+     "rebuild",
+     "check",
+     "limit",
+     "nodes"
+    ]
+   },
+   "fr": {
+    "label": "Plus grande zone construite deux fois (points)",
+    "tip": "Avec Auto, les zones jusqu'à ce nombre de points sont construites une seconde fois pour le contrôle de répétabilité.",
+    "keywords": [
+     "reconstruire",
+     "contrôle",
+     "limite",
+     "points"
+    ]
+   }
+  },
+  {
+   "path": "Verify.AfterBuild",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Check the model after building",
+    "tip": "Measures the finished model against the data (closed, correct volume, matching heights) and reports pass or fail. Leave on.",
+    "keywords": [
+     "verify",
+     "check",
+     "verification",
+     "validate",
+     "after build",
+     "pass",
+     "fail",
+     "quality"
+    ]
+   },
+   "fr": {
+    "label": "Vérifier le modèle après construction",
+    "tip": "Mesure le modèle terminé par rapport aux données (fermé, volume correct, hauteurs conformes) et indique réussite ou échec. À laisser activé.",
+    "keywords": [
+     "vérifier",
+     "contrôle",
+     "vérification",
+     "valider",
+     "après construction",
+     "réussite",
+     "échec",
+     "qualité"
+    ]
+   }
+  },
+  {
+   "path": "Verify.Tolerance",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Height tolerance of the check (metres)",
+    "tip": "How far a height may differ from the data and still pass. 0 demands an exact match.",
+    "keywords": [
+     "tolerance",
+     "verify",
+     "check",
+     "deviation",
+     "precision"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance de hauteur du contrôle (mètres)",
+    "tip": "Écart de hauteur toléré par rapport aux données pour réussir. 0 exige une correspondance exacte.",
+    "keywords": [
+     "tolérance",
+     "vérifier",
+     "contrôle",
+     "écart",
+     "précision"
+    ]
+   }
+  },
+  {
+   "path": "Verify.Attribution",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Data credit line",
+    "tip": "The source credit written in the report and in exported files.",
+    "keywords": [
+     "credit",
+     "attribution",
+     "source",
+     "licence",
+     "ign"
+    ]
+   },
+   "fr": {
+    "label": "Mention de la source des données",
+    "tip": "La mention de la source écrite dans le rapport et les fichiers exportés.",
+    "keywords": [
+     "crédit",
+     "attribution",
+     "source",
+     "licence",
+     "ign"
+    ]
+   }
+  },
+  {
+   "path": "Verify.ReverifyExports",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Formats re-read and measured after export",
+    "tip": "Exported files in these formats are read back and measured to prove they match the model.",
+    "keywords": [
+     "export",
+     "reverify",
+     "formats",
+     "dxf",
+     "step",
+     "3dm"
+    ]
+   },
+   "fr": {
+    "label": "Formats relus et mesurés après export",
+    "tip": "Les fichiers exportés dans ces formats sont relus et mesurés pour prouver qu'ils correspondent au modèle.",
+    "keywords": [
+     "export",
+     "revérifier",
+     "formats",
+     "dxf",
+     "step",
+     "3dm"
+    ]
+   }
+  },
+  {
+   "path": "Verify.ReportFormat",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Report file types",
+    "tip": "The report file types written after a build: html, pdf, json (separated by commas).",
+    "keywords": [
+     "report",
+     "html",
+     "pdf",
+     "json",
+     "format",
+     "certificate"
+    ]
+   },
+   "fr": {
+    "label": "Types de fichiers du rapport",
+    "tip": "Types de fichiers du rapport écrits après la construction : html, pdf, json (séparés par des virgules).",
+    "keywords": [
+     "rapport",
+     "html",
+     "pdf",
+     "json",
+     "format",
+     "certificat"
+    ]
+   }
+  },
+  {
+   "path": "Verify.OpenReport",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Open the report when done",
+    "tip": "Opens the HTML report in your browser at the end of a build in Rhino.",
+    "keywords": [
+     "report",
+     "open",
+     "browser",
+     "show"
+    ]
+   },
+   "fr": {
+    "label": "Ouvrir le rapport à la fin",
+    "tip": "Ouvre le rapport HTML dans votre navigateur à la fin d'une construction dans Rhino.",
+    "keywords": [
+     "rapport",
+     "ouvrir",
+     "navigateur",
+     "afficher"
+    ]
+   }
+  },
+  {
+   "path": "Verify.ReverifyAllBuiltIn",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Re-check every export format",
+    "tip": "Also reads back and measures every other built-in export format, not only the ones listed.",
+    "keywords": [
+     "export",
+     "reverify",
+     "all formats"
+    ]
+   },
+   "fr": {
+    "label": "Revérifier tous les formats d'export",
+    "tip": "Relit et mesure aussi tous les autres formats d'export intégrés, pas seulement ceux de la liste.",
+    "keywords": [
+     "export",
+     "revérifier",
+     "tous les formats"
+    ]
+   }
+  },
+  {
+   "path": "Verify.LogLevel",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Detail of the build log",
+    "tip": "Error shows only errors; Information is the normal level; Debug adds every detail.",
+    "keywords": [
+     "log",
+     "verbosity",
+     "debug",
+     "level",
+     "messages"
+    ]
+   },
+   "fr": {
+    "label": "Détail du journal de construction",
+    "tip": "Erreur n'affiche que les erreurs ; Information est le niveau normal ; Débogage ajoute tous les détails.",
+    "keywords": [
+     "journal",
+     "verbosité",
+     "débogage",
+     "niveau",
+     "messages"
+    ]
+   }
+  },
+  {
+   "path": "OverlapRule",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "When two files overlap",
+    "tip": "Which file wins where two tiles cover the same ground: Ask, First, Last, Average, and so on.",
+    "keywords": [
+     "overlap",
+     "tiles",
+     "seam",
+     "conflict",
+     "duplicate",
+     "rule"
+    ]
+   },
+   "fr": {
+    "label": "Quand deux fichiers se chevauchent",
+    "tip": "Quel fichier l'emporte là où deux dalles couvrent le même terrain : Demander, Premier, Dernier, Moyenne, etc.",
+    "keywords": [
+     "chevauchement",
+     "dalles",
+     "raccord",
+     "conflit",
+     "doublon",
+     "règle"
+    ]
+   }
+  },
+  {
+   "path": "Acknowledged",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Warnings you have accepted",
+    "tip": "The list of audit warnings you accepted one by one. They are recorded in the report.",
+    "keywords": [
+     "warnings",
+     "acknowledged",
+     "accepted",
+     "audit"
+    ]
+   },
+   "fr": {
+    "label": "Avertissements acceptés",
+    "tip": "Liste des avertissements d'audit acceptés un par un. Ils figurent dans le rapport.",
+    "keywords": [
+     "avertissements",
+     "acceptés",
+     "audit"
+    ]
+   }
+  },
+  {
+   "path": "AcknowledgeAllWarnings",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "Accept all audit warnings",
+    "tip": "Lets the build continue past every audit warning without asking, still recording them in the report. Blocking problems still stop the build.",
+    "keywords": [
+     "warnings",
+     "accept",
+     "acknowledge",
+     "audit",
+     "continue",
+     "ignore"
+    ]
+   },
+   "fr": {
+    "label": "Accepter tous les avertissements d'audit",
+    "tip": "Laisse la construction continuer malgré tous les avertissements d'audit sans demander, en les consignant dans le rapport. Les problèmes bloquants arrêtent toujours la construction.",
+    "keywords": [
+     "avertissements",
+     "accepter",
+     "audit",
+     "continuer",
+     "ignorer"
+    ]
+   }
+  },
+  {
+   "path": "Audit.AcceptedProducts",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "Kinds of data accepted without a warning",
+    "tip": "Which products are fine: MNT (ground only), MNS (with buildings and trees), MNH (heights above ground). Other products raise a warning.",
+    "keywords": [
+     "product",
+     "mnt",
+     "mns",
+     "mnh",
+     "dtm",
+     "dsm",
+     "ground",
+     "surface model",
+     "accepted"
+    ]
+   },
+   "fr": {
+    "label": "Types de données acceptés sans avertissement",
+    "tip": "Quels produits conviennent : MNT (sol seul), MNS (avec bâtiments et arbres), MNH (hauteurs au-dessus du sol). Les autres produits déclenchent un avertissement.",
+    "keywords": [
+     "produit",
+     "mnt",
+     "mns",
+     "mnh",
+     "sol",
+     "modèle de surface",
+     "accepté"
+    ]
+   }
+  },
+  {
+   "path": "Audit.WarnPolicy",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "What a warning does",
+    "tip": "Acknowledge asks you to accept each warning, Block stops the build on any warning, Ignore carries on and just lists them.",
+    "keywords": [
+     "warnings",
+     "policy",
+     "block",
+     "acknowledge",
+     "ignore",
+     "strict"
+    ]
+   },
+   "fr": {
+    "label": "Effet d'un avertissement",
+    "tip": "Accepter demande de valider chaque avertissement, Bloquer arrête la construction au moindre avertissement, Ignorer continue en les listant.",
+    "keywords": [
+     "avertissements",
+     "politique",
+     "bloquer",
+     "accepter",
+     "ignorer",
+     "strict"
+    ]
+   }
+  },
+  {
+   "path": "Audit.PlacementTolerance",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Position tolerance of files (metres)",
+    "tip": "The largest disagreement allowed between a file's own position, its name and its companion file.",
+    "keywords": [
+     "placement",
+     "tolerance",
+     "georeference",
+     "position",
+     "audit"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance de position des fichiers (mètres)",
+    "tip": "Plus grand désaccord permis entre la position propre d'un fichier, son nom et son fichier associé.",
+    "keywords": [
+     "placement",
+     "tolérance",
+     "géoréférence",
+     "position",
+     "audit"
+    ]
+   }
+  },
+  {
+   "path": "Audit.SpikeThreshold",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Spike height to report (metres)",
+    "tip": "A point this much higher or lower than all its neighbours is reported as a spike or pit. Report only.",
+    "keywords": [
+     "spike",
+     "pit",
+     "outlier",
+     "noise",
+     "audit"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de pic à signaler (mètres)",
+    "tip": "Un point plus haut ou plus bas que tous ses voisins de cette valeur est signalé comme pic ou creux. Rapport seulement.",
+    "keywords": [
+     "pic",
+     "creux",
+     "aberration",
+     "bruit",
+     "audit"
+    ]
+   }
+  },
+  {
+   "path": "Audit.WaterFlatArea",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Flat area that looks like water (square metres)",
+    "tip": "A flat patch near zero metres bigger than this is reported as probable water. Report only.",
+    "keywords": [
+     "water",
+     "flat",
+     "area",
+     "sea",
+     "audit"
+    ]
+   },
+   "fr": {
+    "label": "Zone plate ressemblant à de l'eau (mètres carrés)",
+    "tip": "Une zone plate proche de zéro plus grande que cela est signalée comme eau probable. Rapport seulement.",
+    "keywords": [
+     "eau",
+     "plat",
+     "zone",
+     "mer",
+     "audit"
+    ]
+   }
+  },
+  {
+   "path": "SnapToNodes",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "Keep the area on the data grid",
+    "tip": "On snaps the area edge to data points so the check is exact. Off puts the edge exactly on your line and interpolates the edge heights (labelled).",
+    "keywords": [
+     "snap",
+     "grid",
+     "nodes",
+     "edge",
+     "boundary",
+     "exact",
+     "area"
+    ]
+   },
+   "fr": {
+    "label": "Caler la zone sur la grille de données",
+    "tip": "Activé : cale le bord de la zone sur les points de données pour un contrôle exact. Désactivé : place le bord exactement sur votre tracé et interpole les hauteurs du bord (signalé).",
+    "keywords": [
+     "caler",
+     "grille",
+     "points",
+     "bord",
+     "limite",
+     "exact",
+     "zone"
+    ]
+   }
+  },
+  {
+   "path": "ColorMode",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "What colours the surface",
+    "tip": "Height colours with shaded relief (default), or other colouring such as slope or aspect.",
+    "keywords": [
+     "colour mode",
+     "colouring",
+     "slope",
+     "aspect",
+     "hypsometric",
+     "hillshade"
+    ]
+   },
+   "fr": {
+    "label": "Ce qui colore la surface",
+    "tip": "Couleurs de hauteur avec ombrage (défaut), ou autre coloration comme la pente ou l'exposition.",
+    "keywords": [
+     "mode de couleur",
+     "coloration",
+     "pente",
+     "exposition",
+     "hypsométrique",
+     "ombrage"
+    ]
+   }
+  },
+  {
+   "path": "Texture.IgnImagery",
+   "step": "Data",
+   "tier": "common",
+   "en": {
+    "label": "Photos: download IGN aerial photos",
+    "tip": "Downloads IGN orthophotographs for the area and drapes them on the model. This is the only step that uses the internet; it is off by default.",
+    "keywords": [
+     "photo",
+     "imagery",
+     "orthophoto",
+     "aerial",
+     "ign",
+     "download",
+     "satellite",
+     "online",
+     "texture"
+    ]
+   },
+   "fr": {
+    "label": "Photos : télécharger les photos aériennes IGN",
+    "tip": "Télécharge les orthophotographies IGN de la zone et les plaque sur le modèle. C'est la seule étape qui utilise Internet ; désactivé par défaut.",
+    "keywords": [
+     "photo",
+     "imagerie",
+     "orthophoto",
+     "aérienne",
+     "ign",
+     "télécharger",
+     "satellite",
+     "en ligne",
+     "texture"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ImageryResolution",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Aerial photo sharpness (metres per pixel)",
+    "tip": "Ground size of one pixel of the downloaded photo. IGN photos are 0.2 m, so finer values only make the file bigger.",
+    "keywords": [
+     "photo",
+     "resolution",
+     "pixel",
+     "imagery",
+     "sharpness"
+    ]
+   },
+   "fr": {
+    "label": "Netteté des photos aériennes (mètres par pixel)",
+    "tip": "Taille au sol d'un pixel de la photo téléchargée. Les photos IGN font 0,2 m, donc des valeurs plus fines ne font qu'alourdir le fichier.",
+    "keywords": [
+     "photo",
+     "résolution",
+     "pixel",
+     "imagerie",
+     "netteté"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ImageryLayer",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Aerial photo layer",
+    "tip": "The name of the IGN image layer, for example another year or an infrared photo.",
+    "keywords": [
+     "photo",
+     "layer",
+     "wms",
+     "imagery",
+     "infrared"
+    ]
+   },
+   "fr": {
+    "label": "Couche de photos aériennes",
+    "tip": "Nom de la couche d'images IGN, par exemple une autre année ou une photo infrarouge.",
+    "keywords": [
+     "photo",
+     "couche",
+     "wms",
+     "imagerie",
+     "infrarouge"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ImageryOffline",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Use saved aerial photos only",
+    "tip": "Never uses the internet; only photos already saved on this computer are used, and the build stops with a message if one is missing.",
+    "keywords": [
+     "offline",
+     "cache",
+     "photo",
+     "internet",
+     "imagery"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser seulement les photos déjà enregistrées",
+    "tip": "N'utilise jamais Internet ; seules les photos déjà enregistrées sur cet ordinateur sont utilisées, et la construction s'arrête avec un message s'il en manque.",
+    "keywords": [
+     "hors ligne",
+     "cache",
+     "photo",
+     "internet",
+     "imagerie"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ImageryCacheDir",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Folder for saved aerial photos",
+    "tip": "Where downloaded photos are kept. Empty uses the TerrainBuilder folder of your user profile.",
+    "keywords": [
+     "cache",
+     "folder",
+     "photo",
+     "imagery"
+    ]
+   },
+   "fr": {
+    "label": "Dossier des photos enregistrées",
+    "tip": "Où les photos téléchargées sont conservées. Vide : le dossier TerrainBuilder de votre profil.",
+    "keywords": [
+     "cache",
+     "dossier",
+     "photo",
+     "imagerie"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ImageryService",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Aerial photo service address",
+    "tip": "The web address of the image service. Empty uses the IGN service. Only https addresses are accepted.",
+    "keywords": [
+     "service",
+     "wms",
+     "url",
+     "imagery"
+    ]
+   },
+   "fr": {
+    "label": "Adresse du service de photos aériennes",
+    "tip": "Adresse web du service d'images. Vide : service de l'IGN. Seules les adresses https sont acceptées.",
+    "keywords": [
+     "service",
+     "wms",
+     "url",
+     "imagerie"
+    ]
+   }
+  },
+  {
+   "path": "Texture.Mode",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Photos: how they are applied",
+    "tip": "Replace paints the photo over the colours, Blend mixes the photo with the height colours, Off ignores photos.",
+    "keywords": [
+     "photo",
+     "texture",
+     "mode",
+     "replace",
+     "blend",
+     "image",
+     "drape",
+     "orthophoto"
+    ]
+   },
+   "fr": {
+    "label": "Photos : mode d'application",
+    "tip": "Remplacer peint la photo sur les couleurs, Mélanger la mêle aux couleurs de hauteur, Désactivé ignore les photos.",
+    "keywords": [
+     "photo",
+     "texture",
+     "mode",
+     "remplacer",
+     "mélanger",
+     "image",
+     "plaquer",
+     "orthophoto"
+    ]
+   }
+  },
+  {
+   "path": "Texture.Opacity",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Strength of the photo when blending",
+    "tip": "How much of the photo shows when photos are blended with the colours, 0 to 1.",
+    "keywords": [
+     "photo",
+     "opacity",
+     "blend",
+     "transparency"
+    ]
+   },
+   "fr": {
+    "label": "Force de la photo en mélange",
+    "tip": "Part de la photo visible quand elle est mêlée aux couleurs, de 0 à 1.",
+    "keywords": [
+     "photo",
+     "opacité",
+     "mélange",
+     "transparence"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ModulateHillshade",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Keep relief shading on photos",
+    "tip": "Multiplies the photo by the shaded relief so the shape of the ground stays visible on flat-lit photos.",
+    "keywords": [
+     "photo",
+     "hillshade",
+     "shading",
+     "relief"
+    ]
+   },
+   "fr": {
+    "label": "Garder l'ombrage du relief sur les photos",
+    "tip": "Multiplie la photo par l'ombrage du relief pour que la forme du terrain reste visible sur des photos à éclairage plat.",
+    "keywords": [
+     "photo",
+     "ombrage",
+     "estompage",
+     "relief"
+    ]
+   }
+  },
+  {
+   "path": "Texture.ExportUv",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Write texture coordinates",
+    "tip": "Saves the coordinates that place the photo on the model in OBJ files and the Rhino material.",
+    "keywords": [
+     "uv",
+     "texture",
+     "coordinates",
+     "obj",
+     "export"
+    ]
+   },
+   "fr": {
+    "label": "Écrire les coordonnées de texture",
+    "tip": "Enregistre les coordonnées qui placent la photo sur le modèle dans les fichiers OBJ et le matériau Rhino.",
+    "keywords": [
+     "uv",
+     "texture",
+     "coordonnées",
+     "obj",
+     "export"
+    ]
+   }
+  },
+  {
+   "path": "Texture.TexturePixelSize",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Texture sharpness (metres per pixel)",
+    "tip": "Ground size of one pixel in the saved texture image. 0 uses the finest photo resolution.",
+    "keywords": [
+     "texture",
+     "pixel",
+     "resolution",
+     "sharpness"
+    ]
+   },
+   "fr": {
+    "label": "Netteté de la texture (mètres par pixel)",
+    "tip": "Taille au sol d'un pixel de l'image de texture enregistrée. 0 utilise la meilleure résolution des photos.",
+    "keywords": [
+     "texture",
+     "pixel",
+     "résolution",
+     "netteté"
+    ]
+   }
+  },
+  {
+   "path": "Texture.MaxTextureSize",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Largest texture image side (pixels)",
+    "tip": "Bigger areas are cut into several texture images of at most this width and height.",
+    "keywords": [
+     "texture",
+     "size",
+     "pixels",
+     "maximum",
+     "atlas"
+    ]
+   },
+   "fr": {
+    "label": "Plus grand côté d'une image de texture (pixels)",
+    "tip": "Les grandes zones sont découpées en plusieurs images de texture d'au plus cette largeur et hauteur.",
+    "keywords": [
+     "texture",
+     "taille",
+     "pixels",
+     "maximum",
+     "atlas"
+    ]
+   }
+  },
+  {
+   "path": "Texture.MaxTotalPixels",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Texture memory limit (pixels)",
+    "tip": "Total number of pixels in all texture images, to keep memory use under control.",
+    "keywords": [
+     "texture",
+     "pixels",
+     "memory",
+     "limit"
+    ]
+   },
+   "fr": {
+    "label": "Limite mémoire des textures (pixels)",
+    "tip": "Nombre total de pixels de toutes les images de texture, pour maîtriser la mémoire.",
+    "keywords": [
+     "texture",
+     "pixels",
+     "mémoire",
+     "limite"
+    ]
+   }
+  },
+  {
+   "path": "Texture.TextureFormat",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Texture file type",
+    "tip": "png keeps exact colours, jpeg makes smaller files.",
+    "keywords": [
+     "texture",
+     "png",
+     "jpeg",
+     "format",
+     "file"
+    ]
+   },
+   "fr": {
+    "label": "Type de fichier de texture",
+    "tip": "png garde les couleurs exactes, jpeg donne des fichiers plus petits.",
+    "keywords": [
+     "texture",
+     "png",
+     "jpeg",
+     "format",
+     "fichier"
+    ]
+   }
+  },
+  {
+   "path": "Texture.JpegQuality",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Picture quality of JPEG textures",
+    "tip": "Quality of jpeg textures from 1 to 100. Higher is sharper and bigger.",
+    "keywords": [
+     "jpeg",
+     "quality",
+     "compression",
+     "texture"
+    ]
+   },
+   "fr": {
+    "label": "Qualité d'image des textures JPEG",
+    "tip": "Qualité des textures jpeg de 1 à 100. Plus haut = plus net et plus gros.",
+    "keywords": [
+     "jpeg",
+     "qualité",
+     "compression",
+     "texture"
+    ]
+   }
+  },
+  {
+   "path": "Texture.Output",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "How the texture image is written",
+    "tip": "Auto uses the photo itself when one north-up photo covers the area, otherwise a cropped atlas image.",
+    "keywords": [
+     "texture",
+     "output",
+     "atlas",
+     "source image"
+    ]
+   },
+   "fr": {
+    "label": "Écriture de l'image de texture",
+    "tip": "Auto utilise la photo elle-même quand une seule photo orientée nord couvre la zone, sinon une image atlas recadrée.",
+    "keywords": [
+     "texture",
+     "sortie",
+     "atlas",
+     "image source"
+    ]
+   }
+  },
+  {
+   "path": "Texture.Overlap",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Where photos overlap",
+    "tip": "Which photo shows where two photos cover the same ground: the first, the last, a soft blend, or the average.",
+    "keywords": [
+     "photo",
+     "overlap",
+     "feather",
+     "blend",
+     "seam"
+    ]
+   },
+   "fr": {
+    "label": "Là où des photos se chevauchent",
+    "tip": "Quelle photo s'affiche là où deux photos couvrent le même terrain : la première, la dernière, un fondu ou la moyenne.",
+    "keywords": [
+     "photo",
+     "chevauchement",
+     "fondu",
+     "mélange",
+     "raccord"
+    ]
+   }
+  },
+  {
+   "path": "Texture.FeatherPixels",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Soft edge between photos (pixels)",
+    "tip": "Width of the soft blend at photo edges when overlaps are feathered.",
+    "keywords": [
+     "photo",
+     "feather",
+     "edge",
+     "blend"
+    ]
+   },
+   "fr": {
+    "label": "Bord adouci entre les photos (pixels)",
+    "tip": "Largeur du fondu au bord des photos quand les chevauchements sont adoucis.",
+    "keywords": [
+     "photo",
+     "fondu",
+     "bord",
+     "mélange"
+    ]
+   }
+  },
+  {
+   "path": "Texture.Uncovered",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Where no photo covers the ground",
+    "tip": "Shows the height colours, makes it transparent, or paints it grey.",
+    "keywords": [
+     "photo",
+     "uncovered",
+     "missing",
+     "transparent",
+     "grey"
+    ]
+   },
+   "fr": {
+    "label": "Là où aucune photo ne couvre le terrain",
+    "tip": "Affiche les couleurs de hauteur, le rend transparent ou le peint en gris.",
+    "keywords": [
+     "photo",
+     "non couvert",
+     "manquant",
+     "transparent",
+     "gris"
+    ]
+   }
+  },
+  {
+   "path": "Texture.Padding",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Texture edge padding (pixels)",
+    "tip": "Extra pixels of colour around painted areas so smooth texture filtering never shows the background.",
+    "keywords": [
+     "texture",
+     "padding",
+     "edge",
+     "bleed"
+    ]
+   },
+   "fr": {
+    "label": "Marge de la texture (pixels)",
+    "tip": "Pixels de couleur supplémentaires autour des zones peintes pour que le filtrage ne laisse pas voir l'arrière-plan.",
+    "keywords": [
+     "texture",
+     "marge",
+     "bord",
+     "débord"
+    ]
+   }
+  },
+  {
+   "path": "Texture.MinViewCosine",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Ignore photos seen at a low angle",
+    "tip": "For oblique camera photos, ignores ground seen at a very shallow angle (a smaller number accepts more).",
+    "keywords": [
+     "camera",
+     "oblique",
+     "angle",
+     "photo",
+     "view"
+    ]
+   },
+   "fr": {
+    "label": "Ignorer les photos vues sous un angle rasant",
+    "tip": "Pour les photos obliques d'appareil, ignore le terrain vu sous un angle très rasant (un nombre plus petit en accepte davantage).",
+    "keywords": [
+     "appareil",
+     "oblique",
+     "angle",
+     "photo",
+     "vue"
+    ]
+   }
+  },
+  {
+   "path": "Texture.CameraBlend",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Mixing camera photos",
+    "tip": "Best uses the best-angled photo for each face; Blend mixes all photos that see it, weighted by view angle.",
+    "keywords": [
+     "camera",
+     "blend",
+     "best",
+     "photo",
+     "oblique"
+    ]
+   },
+   "fr": {
+    "label": "Mélange des photos d'appareil",
+    "tip": "Meilleure utilise la photo la mieux orientée pour chaque face ; Mélange combine toutes les photos qui la voient, pondérées par l'angle.",
+    "keywords": [
+     "appareil",
+     "mélange",
+     "meilleure",
+     "photo",
+     "oblique"
+    ]
+   }
+  },
+  {
+   "path": "Texture.CameraBlendPower",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Weight of well-aimed camera photos",
+    "tip": "How strongly a photo seen straight on counts more than one seen at an angle when blending camera photos.",
+    "keywords": [
+     "camera",
+     "blend",
+     "power",
+     "weight"
+    ]
+   },
+   "fr": {
+    "label": "Poids des photos bien orientées",
+    "tip": "Importance d'une photo vue de face par rapport à une photo vue de biais lors du mélange des photos d'appareil.",
+    "keywords": [
+     "appareil",
+     "mélange",
+     "puissance",
+     "poids"
+    ]
+   }
+  },
+  {
+   "path": "PrintScale",
+   "step": "Model.Solid",
+   "tier": "common",
+   "en": {
+    "label": "Print scale (1:n)",
+    "tip": "The n of 1:n for a printed model: 500 means 1 m of terrain becomes 2 mm. Leave at 1 for a model in real size.",
+    "keywords": [
+     "print scale",
+     "scale",
+     "1:n",
+     "3d print",
+     "miniature",
+     "model size",
+     "printed"
+    ]
+   },
+   "fr": {
+    "label": "Échelle d'impression (1:n)",
+    "tip": "Le n de 1:n pour une maquette imprimée : 500 signifie que 1 m de terrain devient 2 mm. Laisser à 1 pour un modèle à taille réelle.",
+    "keywords": [
+     "échelle d'impression",
+     "échelle",
+     "1:n",
+     "impression 3d",
+     "maquette",
+     "taille",
+     "imprimé"
+    ]
+   }
+  },
+  {
+   "path": "Document.GroupResult",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Group the finished result",
+    "tip": "Puts the parts of the finished model in one group in Rhino.",
+    "keywords": [
+     "group",
+     "result",
+     "rhino",
+     "document"
+    ]
+   },
+   "fr": {
+    "label": "Grouper le résultat terminé",
+    "tip": "Place les éléments du modèle terminé dans un seul groupe dans Rhino.",
+    "keywords": [
+     "grouper",
+     "résultat",
+     "rhino",
+     "document"
+    ]
+   }
+  },
+  {
+   "path": "Document.LockResult",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Lock the finished result",
+    "tip": "Locks the finished model in Rhino so it cannot be moved by accident.",
+    "keywords": [
+     "lock",
+     "result",
+     "rhino",
+     "protect"
+    ]
+   },
+   "fr": {
+    "label": "Verrouiller le résultat terminé",
+    "tip": "Verrouille le modèle terminé dans Rhino pour qu'il ne soit pas déplacé par accident.",
+    "keywords": [
+     "verrouiller",
+     "résultat",
+     "rhino",
+     "protéger"
+    ]
+   }
+  },
+  {
+   "path": "Document.OnlyWhenVerified",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Group and lock only if verified",
+    "tip": "Groups and locks only a model that passed the check; a failed model stays loose and editable.",
+    "keywords": [
+     "group",
+     "lock",
+     "verified",
+     "pass"
+    ]
+   },
+   "fr": {
+    "label": "Grouper et verrouiller seulement si vérifié",
+    "tip": "Ne groupe et ne verrouille qu'un modèle ayant réussi le contrôle ; un modèle en échec reste libre et modifiable.",
+    "keywords": [
+     "grouper",
+     "verrouiller",
+     "vérifié",
+     "réussite"
+    ]
+   }
+  },
+  {
+   "path": "Document.ZoomAfterBuild",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Zoom to the result after a build",
+    "tip": "After a build, zooms the Rhino views to the new terrain so you see it at once. Not done when the command is run from a script.",
+    "keywords": [
+     "zoom",
+     "view",
+     "result",
+     "camera"
+    ]
+   },
+   "fr": {
+    "label": "Zoomer sur le résultat après une construction",
+    "tip": "Après une construction, zoome les vues de Rhino sur le nouveau terrain pour le voir aussitôt. Pas fait quand la commande est lancée depuis un script.",
+    "keywords": [
+     "zoom",
+     "vue",
+     "résultat",
+     "caméra"
+    ]
+   }
+  },
+  {
+   "path": "Document.AddLegend",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Add a colour legend",
+    "tip": "Adds the legend of the height colours to the Rhino document.",
+    "keywords": [
+     "legend",
+     "colour key",
+     "rhino"
+    ]
+   },
+   "fr": {
+    "label": "Ajouter une légende des couleurs",
+    "tip": "Ajoute la légende des couleurs de hauteur au document Rhino.",
+    "keywords": [
+     "légende",
+     "clé des couleurs",
+     "rhino"
+    ]
+   }
+  },
+  {
+   "path": "Document.AddScaleBar",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Add a scale bar",
+    "tip": "Adds a scale bar to the Rhino document.",
+    "keywords": [
+     "scale bar",
+     "rhino"
+    ]
+   },
+   "fr": {
+    "label": "Ajouter une barre d'échelle",
+    "tip": "Ajoute une barre d'échelle au document Rhino.",
+    "keywords": [
+     "barre d'échelle",
+     "rhino"
+    ]
+   }
+  },
+  {
+   "path": "Document.AddNorthArrow",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Add a north arrow",
+    "tip": "Adds a north arrow to the Rhino document.",
+    "keywords": [
+     "north arrow",
+     "compass",
+     "rhino"
+    ]
+   },
+   "fr": {
+    "label": "Ajouter une flèche du nord",
+    "tip": "Ajoute une flèche du nord au document Rhino.",
+    "keywords": [
+     "flèche du nord",
+     "boussole",
+     "rhino"
+    ]
+   }
+  },
+  {
+   "path": "Document.AddTitleBlock",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Add a title block",
+    "tip": "Adds a title block with project details to the Rhino document.",
+    "keywords": [
+     "title block",
+     "cartouche",
+     "rhino"
+    ]
+   },
+   "fr": {
+    "label": "Ajouter un cartouche",
+    "tip": "Ajoute un cartouche avec les informations du projet au document Rhino.",
+    "keywords": [
+     "cartouche",
+     "titre",
+     "rhino"
+    ]
+   }
+  },
+  {
+   "path": "Document.Title",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Title for the title block",
+    "tip": "The title written in the title block.",
+    "keywords": [
+     "title",
+     "name"
+    ]
+   },
+   "fr": {
+    "label": "Titre du cartouche",
+    "tip": "Le titre écrit dans le cartouche.",
+    "keywords": [
+     "titre",
+     "nom"
+    ]
+   }
+  },
+  {
+   "path": "Document.UseHistory",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Keep Rhino history",
+    "tip": "Lets the terrain rebuild when you edit the area curve in Rhino.",
+    "keywords": [
+     "history",
+     "update",
+     "rebuild",
+     "curve"
+    ]
+   },
+   "fr": {
+    "label": "Conserver l'historique Rhino",
+    "tip": "Permet de reconstruire le terrain quand vous modifiez la courbe de la zone dans Rhino.",
+    "keywords": [
+     "historique",
+     "mise à jour",
+     "reconstruire",
+     "courbe"
+    ]
+   }
+  },
+  {
+   "path": "Document.AoiCurveId",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Rhino curve the area came from",
+    "tip": "The identifier of the Rhino curve the area was taken from. Filled in automatically.",
+    "keywords": [
+     "curve",
+     "id",
+     "area",
+     "history"
+    ]
+   },
+   "fr": {
+    "label": "Courbe Rhino d'origine de la zone",
+    "tip": "Identifiant de la courbe Rhino dont la zone provient. Rempli automatiquement.",
+    "keywords": [
+     "identifiant",
+     "zone",
+     "historique"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Contours.Start",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "First contour height (metres)",
+    "tip": "The height of the first contour line. Empty starts at the first multiple of the interval above the lowest point.",
+    "keywords": [
+     "contour",
+     "start",
+     "first",
+     "level",
+     "base"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur de la première courbe (mètres)",
+    "tip": "Altitude de la première courbe de niveau. Vide : premier multiple de l'intervalle au-dessus du point le plus bas.",
+    "keywords": [
+     "courbe",
+     "début",
+     "première",
+     "niveau",
+     "base"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Contours.Smoothing",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Smooth the contour lines",
+    "tip": "Rounds the corners of contour lines for a nicer drawing. They then no longer lie exactly on the surface and are labelled smoothed.",
+    "keywords": [
+     "contour",
+     "smooth",
+     "smoothing",
+     "round",
+     "chaikin"
+    ]
+   },
+   "fr": {
+    "label": "Lissage des courbes de niveau",
+    "tip": "Arrondit les angles des courbes pour un plus joli dessin. Elles ne sont alors plus exactement sur la surface et sont signalées comme lissées.",
+    "keywords": [
+     "courbes",
+     "lisser",
+     "lissage",
+     "arrondir",
+     "chaikin"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Contours.SmoothingMethod",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Contour smoothing method",
+    "tip": "The way contour lines are rounded when smoothing is on.",
+    "keywords": [
+     "contour",
+     "smoothing",
+     "method",
+     "chaikin"
+    ]
+   },
+   "fr": {
+    "label": "Méthode de lissage des courbes",
+    "tip": "La manière d'arrondir les courbes quand le lissage est activé.",
+    "keywords": [
+     "courbes",
+     "lissage",
+     "méthode",
+     "chaikin"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.Enabled",
+   "step": "Model.Style",
+   "tier": "common",
+   "en": {
+    "label": "Write heights on contour lines",
+    "tip": "Adds a height number along the contour lines, like a printed map.",
+    "keywords": [
+     "label",
+     "labels",
+     "numbers",
+     "contour",
+     "heights",
+     "text",
+     "annotate"
+    ]
+   },
+   "fr": {
+    "label": "Écrire les altitudes sur les courbes",
+    "tip": "Ajoute un nombre d'altitude le long des courbes de niveau, comme sur une carte imprimée.",
+    "keywords": [
+     "étiquette",
+     "étiquettes",
+     "nombres",
+     "courbes",
+     "altitudes",
+     "texte",
+     "annoter"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.Spacing",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Distance between height labels (metres)",
+    "tip": "About how far apart the height numbers are along each contour line.",
+    "keywords": [
+     "label",
+     "spacing",
+     "distance",
+     "contour"
+    ]
+   },
+   "fr": {
+    "label": "Distance entre les étiquettes d'altitude (mètres)",
+    "tip": "Distance approximative entre les nombres d'altitude le long de chaque courbe.",
+    "keywords": [
+     "étiquette",
+     "espacement",
+     "distance",
+     "courbe"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.TextHeight",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Height of label text (metres)",
+    "tip": "The size of the height numbers, in metres on the ground.",
+    "keywords": [
+     "label",
+     "text",
+     "size",
+     "height"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur du texte des étiquettes (mètres)",
+    "tip": "La taille des nombres d'altitude, en mètres au sol.",
+    "keywords": [
+     "étiquette",
+     "texte",
+     "taille",
+     "hauteur"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.IndexOnly",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Label only the thick contours",
+    "tip": "Writes heights only on the index (thick) contour lines.",
+    "keywords": [
+     "label",
+     "index",
+     "contour"
+    ]
+   },
+   "fr": {
+    "label": "Étiqueter seulement les courbes maîtresses",
+    "tip": "N'écrit les altitudes que sur les courbes maîtresses (épaisses).",
+    "keywords": [
+     "étiquette",
+     "maîtresse",
+     "courbe"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.Decimals",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Decimals in height labels",
+    "tip": "Number of decimals in the numbers. -1 picks just enough for the contour interval.",
+    "keywords": [
+     "label",
+     "decimals",
+     "digits",
+     "precision"
+    ]
+   },
+   "fr": {
+    "label": "Décimales des étiquettes d'altitude",
+    "tip": "Nombre de décimales des nombres. -1 : juste assez pour l'intervalle des courbes.",
+    "keywords": [
+     "étiquette",
+     "décimales",
+     "chiffres",
+     "précision"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.Orientation",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Which way label text reads",
+    "tip": "Top of the digits towards uphill (map convention) or downhill.",
+    "keywords": [
+     "label",
+     "orientation",
+     "uphill",
+     "downhill",
+     "direction"
+    ]
+   },
+   "fr": {
+    "label": "Sens de lecture des étiquettes",
+    "tip": "Haut des chiffres vers l'amont (convention des cartes) ou vers l'aval.",
+    "keywords": [
+     "étiquette",
+     "orientation",
+     "amont",
+     "aval",
+     "sens"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.MaxBendDegrees",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Sharpest bend that takes a label (degrees)",
+    "tip": "Labels are not put where the contour turns more sharply than this along the text.",
+    "keywords": [
+     "label",
+     "bend",
+     "curve",
+     "angle"
+    ]
+   },
+   "fr": {
+    "label": "Courbure maximale pour une étiquette (degrés)",
+    "tip": "Aucune étiquette n'est placée là où la courbe tourne plus brusquement que cela le long du texte.",
+    "keywords": [
+     "étiquette",
+     "courbure",
+     "virage",
+     "angle"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Labels.Clearance",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Space around labels",
+    "tip": "Extra room kept around each label, in text heights, so labels do not touch each other.",
+    "keywords": [
+     "label",
+     "clearance",
+     "space",
+     "overlap"
+    ]
+   },
+   "fr": {
+    "label": "Espace autour des étiquettes",
+    "tip": "Marge conservée autour de chaque étiquette, en hauteurs de texte, pour que les étiquettes ne se touchent pas.",
+    "keywords": [
+     "étiquette",
+     "dégagement",
+     "espace",
+     "chevauchement"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.Enabled",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Mark summits and pits with spot heights",
+    "tip": "Finds the highest and lowest points and writes their height on the model.",
+    "keywords": [
+     "spot height",
+     "peak",
+     "summit",
+     "pit",
+     "point",
+     "prominence"
+    ]
+   },
+   "fr": {
+    "label": "Repérer sommets et creux avec leur altitude",
+    "tip": "Trouve les points les plus hauts et les plus bas et écrit leur altitude sur le modèle.",
+    "keywords": [
+     "cote",
+     "sommet",
+     "creux",
+     "point",
+     "proéminence"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.MinPeakProminence",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Smallest summit worth marking (metres)",
+    "tip": "A summit must stand out by at least this height above its surroundings.",
+    "keywords": [
+     "peak",
+     "prominence",
+     "summit"
+    ]
+   },
+   "fr": {
+    "label": "Plus petit sommet à marquer (mètres)",
+    "tip": "Un sommet doit dépasser son environnement d'au moins cette hauteur.",
+    "keywords": [
+     "sommet",
+     "proéminence"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.MinPitProminence",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Smallest pit worth marking (metres)",
+    "tip": "A pit must be at least this deep below its surroundings.",
+    "keywords": [
+     "pit",
+     "prominence",
+     "depression"
+    ]
+   },
+   "fr": {
+    "label": "Plus petit creux à marquer (mètres)",
+    "tip": "Un creux doit être au moins aussi profond que cette valeur sous son environnement.",
+    "keywords": [
+     "creux",
+     "proéminence",
+     "dépression"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.MinSeparation",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Minimum distance between spot heights (metres)",
+    "tip": "Two spot heights closer than this keep only the more prominent one. 0 is off.",
+    "keywords": [
+     "spot height",
+     "separation",
+     "distance"
+    ]
+   },
+   "fr": {
+    "label": "Distance minimale entre cotes (mètres)",
+    "tip": "Deux cotes plus proches que cela ne gardent que la plus marquée. 0 = désactivé.",
+    "keywords": [
+     "cote",
+     "séparation",
+     "distance"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.MaxPerKind",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Most spot heights of each kind",
+    "tip": "Keeps only this many of the most prominent summits and pits. 0 keeps all.",
+    "keywords": [
+     "spot height",
+     "maximum",
+     "count",
+     "limit"
+    ]
+   },
+   "fr": {
+    "label": "Nombre maximal de cotes de chaque sorte",
+    "tip": "Ne garde que ce nombre de sommets et de creux les plus marqués. 0 garde tout.",
+    "keywords": [
+     "cote",
+     "maximum",
+     "nombre",
+     "limite"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.Decimals",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Decimals in spot heights",
+    "tip": "Number of decimals written in spot heights.",
+    "keywords": [
+     "spot height",
+     "decimals",
+     "precision"
+    ]
+   },
+   "fr": {
+    "label": "Décimales des cotes",
+    "tip": "Nombre de décimales écrites dans les cotes.",
+    "keywords": [
+     "cote",
+     "décimales",
+     "précision"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Spot.UserPointsXY",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Your own spot-height points",
+    "tip": "Coordinates x0,y0,x1,y1,... of points where you want the height written.",
+    "keywords": [
+     "spot height",
+     "points",
+     "custom",
+     "coordinates"
+    ]
+   },
+   "fr": {
+    "label": "Vos propres points de cote",
+    "tip": "Coordonnées x0,y0,x1,y1,... de points où écrire l'altitude.",
+    "keywords": [
+     "cote",
+     "points",
+     "personnalisés",
+     "coordonnées"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Grid.Enabled",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Draw a coordinate grid",
+    "tip": "Draws a Lambert-93 coordinate grid over the model with labels.",
+    "keywords": [
+     "grid",
+     "coordinates",
+     "graticule",
+     "lambert",
+     "lines"
+    ]
+   },
+   "fr": {
+    "label": "Tracer une grille de coordonnées",
+    "tip": "Trace une grille de coordonnées Lambert-93 sur le modèle, avec étiquettes.",
+    "keywords": [
+     "grille",
+     "coordonnées",
+     "quadrillage",
+     "lambert",
+     "lignes"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Grid.Interval",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Grid spacing (metres)",
+    "tip": "Distance between grid lines. 0 picks a round number that gives about the target number of lines.",
+    "keywords": [
+     "grid",
+     "spacing",
+     "interval"
+    ]
+   },
+   "fr": {
+    "label": "Espacement de la grille (mètres)",
+    "tip": "Distance entre les lignes de la grille. 0 choisit un nombre rond donnant environ le nombre de lignes visé.",
+    "keywords": [
+     "grille",
+     "espacement",
+     "intervalle"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Grid.TargetLines",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Aimed number of grid lines",
+    "tip": "Roughly how many grid lines to draw across the shorter side when spacing is automatic.",
+    "keywords": [
+     "grid",
+     "lines",
+     "count"
+    ]
+   },
+   "fr": {
+    "label": "Nombre de lignes de grille visé",
+    "tip": "Nombre approximatif de lignes sur le plus petit côté quand l'espacement est automatique.",
+    "keywords": [
+     "grille",
+     "lignes",
+     "nombre"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Grid.LabelStyle",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Grid label style",
+    "tip": "How much of each coordinate is written on the grid.",
+    "keywords": [
+     "grid",
+     "label",
+     "style",
+     "coordinates"
+    ]
+   },
+   "fr": {
+    "label": "Style des étiquettes de grille",
+    "tip": "Quelle part de chaque coordonnée est écrite sur la grille.",
+    "keywords": [
+     "grille",
+     "étiquette",
+     "style",
+     "coordonnées"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Grid.Crosses",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Crosses instead of full lines",
+    "tip": "Draws small crosses where grid lines meet instead of whole lines.",
+    "keywords": [
+     "grid",
+     "crosses",
+     "ticks"
+    ]
+   },
+   "fr": {
+    "label": "Croix au lieu de lignes complètes",
+    "tip": "Dessine de petites croix aux intersections au lieu de lignes entières.",
+    "keywords": [
+     "grille",
+     "croix",
+     "repères"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Grid.TickFraction",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Grid tick size",
+    "tip": "Length of the grid ticks and text height, as a fraction of the grid spacing.",
+    "keywords": [
+     "grid",
+     "tick",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Taille des repères de grille",
+    "tip": "Longueur des repères et hauteur du texte, en fraction de l'espacement de la grille.",
+    "keywords": [
+     "grille",
+     "repère",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Curvature.Kind",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Kind of curvature map",
+    "tip": "Which way the ground bends is shown: along the slope, across it, mean, and so on.",
+    "keywords": [
+     "curvature",
+     "profile",
+     "plan",
+     "map",
+     "convex",
+     "concave"
+    ]
+   },
+   "fr": {
+    "label": "Type de carte de courbure",
+    "tip": "Quelle courbure du sol est montrée : le long de la pente, en travers, moyenne, etc.",
+    "keywords": [
+     "courbure",
+     "profil",
+     "plan",
+     "carte",
+     "convexe",
+     "concave"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Curvature.Method",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Curvature method",
+    "tip": "The formula used to measure curvature from the heights.",
+    "keywords": [
+     "curvature",
+     "method",
+     "zevenbergen"
+    ]
+   },
+   "fr": {
+    "label": "Méthode de courbure",
+    "tip": "La formule utilisée pour mesurer la courbure à partir des hauteurs.",
+    "keywords": [
+     "courbure",
+     "méthode",
+     "zevenbergen"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Curvature.ClipPercentile",
+   "step": "Model.Style",
+   "tier": "more",
+   "en": {
+    "label": "Curvature colour range (percent)",
+    "tip": "The colour scale is cut at this percentile so a few extreme values do not wash out the map.",
+    "keywords": [
+     "curvature",
+     "clip",
+     "percentile",
+     "colour"
+    ]
+   },
+   "fr": {
+    "label": "Étendue des couleurs de courbure (pourcent)",
+    "tip": "L'échelle de couleurs est coupée à ce centile pour que quelques valeurs extrêmes n'écrasent pas la carte.",
+    "keywords": [
+     "courbure",
+     "coupure",
+     "centile",
+     "couleur"
+    ]
+   }
+  },
+  {
+   "path": "Derived.Footprints",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Building footprint files",
+    "tip": "Files (GeoJSON or Shapefile) of building outlines whose ground height is reported.",
+    "keywords": [
+     "footprints",
+     "buildings",
+     "geojson",
+     "shapefile",
+     "outlines"
+    ]
+   },
+   "fr": {
+    "label": "Fichiers d'emprises de bâtiments",
+    "tip": "Fichiers (GeoJSON ou Shapefile) de contours de bâtiments dont l'altitude du sol est indiquée.",
+    "keywords": [
+     "emprises",
+     "bâtiments",
+     "geojson",
+     "shapefile",
+     "contours"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.Enabled",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Report ground under buildings",
+    "tip": "Finds gaps in the ground data under buildings and reports them.",
+    "keywords": [
+     "buildings",
+     "under",
+     "ground",
+     "gaps",
+     "lidar"
+    ]
+   },
+   "fr": {
+    "label": "Signaler le sol sous les bâtiments",
+    "tip": "Repère les lacunes des données de sol sous les bâtiments et les signale.",
+    "keywords": [
+     "bâtiments",
+     "sous",
+     "sol",
+     "lacunes",
+     "lidar"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.CellSize",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Building analysis cell (metres)",
+    "tip": "Side of the analysis cell. 0 uses the data step.",
+    "keywords": [
+     "buildings",
+     "cell",
+     "size"
+    ]
+   },
+   "fr": {
+    "label": "Cellule d'analyse sous bâtiment (mètres)",
+    "tip": "Côté de la cellule d'analyse. 0 utilise le pas des données.",
+    "keywords": [
+     "bâtiments",
+     "cellule",
+     "taille"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.MinArea",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Smallest gap to report (square metres)",
+    "tip": "Gaps smaller than this are ignored as chance.",
+    "keywords": [
+     "buildings",
+     "gap",
+     "minimum",
+     "area"
+    ]
+   },
+   "fr": {
+    "label": "Plus petite lacune à signaler (mètres carrés)",
+    "tip": "Les lacunes plus petites sont ignorées comme fortuites.",
+    "keywords": [
+     "bâtiments",
+     "lacune",
+     "minimum",
+     "surface"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.BuildingClass",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Point class for buildings",
+    "tip": "The LiDAR point class number that means building (6 is standard).",
+    "keywords": [
+     "buildings",
+     "class",
+     "lidar",
+     "asprs"
+    ]
+   },
+   "fr": {
+    "label": "Classe de points des bâtiments",
+    "tip": "Numéro de classe LiDAR signifiant bâtiment (6 est le standard).",
+    "keywords": [
+     "bâtiments",
+     "classe",
+     "lidar",
+     "asprs"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.MinBuildingFraction",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Share of building points needed",
+    "tip": "A gap counts as under a building when at least this share of its cells holds building points.",
+    "keywords": [
+     "buildings",
+     "fraction",
+     "share"
+    ]
+   },
+   "fr": {
+    "label": "Part de points bâtiment requise",
+    "tip": "Une lacune est dite sous un bâtiment quand au moins cette part de ses cellules contient des points bâtiment.",
+    "keywords": [
+     "bâtiments",
+     "fraction",
+     "part"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.OnlyBuildings",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Report only gaps under buildings",
+    "tip": "Leaves out gaps that have no building points.",
+    "keywords": [
+     "buildings",
+     "only",
+     "gaps"
+    ]
+   },
+   "fr": {
+    "label": "Signaler seulement les lacunes sous bâtiments",
+    "tip": "Omet les lacunes sans point bâtiment.",
+    "keywords": [
+     "bâtiments",
+     "seulement",
+     "lacunes"
+    ]
+   }
+  },
+  {
+   "path": "Derived.UnderBuilding.IncludeNodata",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Include raster no-data regions",
+    "tip": "Also reports the no-data regions of a raster source.",
+    "keywords": [
+     "nodata",
+     "raster",
+     "regions"
+    ]
+   },
+   "fr": {
+    "label": "Inclure les zones sans données du raster",
+    "tip": "Signale aussi les zones sans données d'un raster source.",
+    "keywords": [
+     "sans données",
+     "raster",
+     "zones"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Context.Enabled",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Add surrounding buildings and trees",
+    "tip": "Adds the objects around the site (buildings, trees) from a surface model as separate context geometry.",
+    "keywords": [
+     "context",
+     "buildings",
+     "trees",
+     "surroundings",
+     "mns",
+     "vegetation"
+    ]
+   },
+   "fr": {
+    "label": "Ajouter bâtiments et arbres environnants",
+    "tip": "Ajoute les objets autour du site (bâtiments, arbres) issus d'un modèle de surface comme géométrie de contexte séparée.",
+    "keywords": [
+     "contexte",
+     "bâtiments",
+     "arbres",
+     "environnement",
+     "mns",
+     "végétation"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Context.Sources",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Surface-model files for the context",
+    "tip": "The files of the surface model (MNS) that hold buildings and trees.",
+    "keywords": [
+     "context",
+     "sources",
+     "mns",
+     "files"
+    ]
+   },
+   "fr": {
+    "label": "Fichiers de modèle de surface du contexte",
+    "tip": "Les fichiers du modèle de surface (MNS) contenant bâtiments et arbres.",
+    "keywords": [
+     "contexte",
+     "sources",
+     "mns",
+     "fichiers"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Context.Product",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Context product",
+    "tip": "Which product gives the context objects, normally MNS.",
+    "keywords": [
+     "context",
+     "product",
+     "mns"
+    ]
+   },
+   "fr": {
+    "label": "Produit du contexte",
+    "tip": "Quel produit fournit les objets de contexte, normalement MNS.",
+    "keywords": [
+     "contexte",
+     "produit",
+     "mns"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Context.MinHeight",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Smallest context object (metres)",
+    "tip": "Objects lower than this above the ground are left out.",
+    "keywords": [
+     "context",
+     "height",
+     "minimum"
+    ]
+   },
+   "fr": {
+    "label": "Plus petit objet de contexte (mètres)",
+    "tip": "Les objets plus bas que cela au-dessus du sol sont omis.",
+    "keywords": [
+     "contexte",
+     "hauteur",
+     "minimum"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.Design",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Cut and fill against a design",
+    "tip": "Compares the terrain with a design plane or surface and reports the earth to cut and fill.",
+    "keywords": [
+     "cut",
+     "fill",
+     "earthworks",
+     "design",
+     "volume",
+     "platform"
+    ]
+   },
+   "fr": {
+    "label": "Déblai et remblai par rapport à un projet",
+    "tip": "Compare le terrain à un plan ou une surface de projet et indique les volumes de déblai et de remblai.",
+    "keywords": [
+     "déblai",
+     "remblai",
+     "terrassement",
+     "projet",
+     "volume",
+     "plateforme"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.A",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Design plane slope in X",
+    "tip": "The east-west slope of the design plane.",
+    "keywords": [
+     "cut fill",
+     "plane",
+     "slope"
+    ]
+   },
+   "fr": {
+    "label": "Pente du plan de projet en X",
+    "tip": "La pente est-ouest du plan de projet.",
+    "keywords": [
+     "déblai remblai",
+     "plan",
+     "pente"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.B",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Design plane slope in Y",
+    "tip": "The north-south slope of the design plane.",
+    "keywords": [
+     "cut fill",
+     "plane",
+     "slope"
+    ]
+   },
+   "fr": {
+    "label": "Pente du plan de projet en Y",
+    "tip": "La pente nord-sud du plan de projet.",
+    "keywords": [
+     "déblai remblai",
+     "plan",
+     "pente"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.C",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Design plane height (metres)",
+    "tip": "The height of the design plane at its reference point.",
+    "keywords": [
+     "cut fill",
+     "plane",
+     "height",
+     "level"
+    ]
+   },
+   "fr": {
+    "label": "Hauteur du plan de projet (mètres)",
+    "tip": "La hauteur du plan de projet à son point de référence.",
+    "keywords": [
+     "déblai remblai",
+     "plan",
+     "hauteur",
+     "niveau"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.X0",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Design plane reference east",
+    "tip": "East coordinate of the design plane reference point.",
+    "keywords": [
+     "cut fill",
+     "reference"
+    ]
+   },
+   "fr": {
+    "label": "Référence est du plan de projet",
+    "tip": "Coordonnée est du point de référence du plan de projet.",
+    "keywords": [
+     "déblai remblai",
+     "référence"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.Y0",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Design plane reference north",
+    "tip": "North coordinate of the design plane reference point.",
+    "keywords": [
+     "cut fill",
+     "reference"
+    ]
+   },
+   "fr": {
+    "label": "Référence nord du plan de projet",
+    "tip": "Coordonnée nord du point de référence du plan de projet.",
+    "keywords": [
+     "déblai remblai",
+     "référence"
+    ]
+   }
+  },
+  {
+   "path": "Extras.CutFill.DesignFile",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Design surface file",
+    "tip": "A raster file holding the design surface, when the design is a surface.",
+    "keywords": [
+     "cut fill",
+     "design",
+     "file",
+     "raster"
+    ]
+   },
+   "fr": {
+    "label": "Fichier de la surface de projet",
+    "tip": "Fichier raster contenant la surface de projet, quand le projet est une surface.",
+    "keywords": [
+     "déblai remblai",
+     "projet",
+     "fichier",
+     "raster"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Printer.Profile",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "3D printer profile",
+    "tip": "Picks the settings of a known printer, such as its bed size and units, so the model fits it.",
+    "keywords": [
+     "printer",
+     "3d print",
+     "profile",
+     "bed",
+     "fdm",
+     "resin"
+    ]
+   },
+   "fr": {
+    "label": "Profil d'imprimante 3D",
+    "tip": "Choisit les réglages d'une imprimante connue, comme la taille du plateau et les unités, pour que le modèle y tienne.",
+    "keywords": [
+     "imprimante",
+     "impression 3d",
+     "profil",
+     "plateau",
+     "fdm",
+     "résine"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Printer.CustomProfileJson",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Your own printer profile",
+    "tip": "A printer profile written as JSON. When set it replaces the named profile.",
+    "keywords": [
+     "printer",
+     "custom",
+     "json"
+    ]
+   },
+   "fr": {
+    "label": "Votre propre profil d'imprimante",
+    "tip": "Un profil d'imprimante écrit en JSON. S'il est défini, il remplace le profil nommé.",
+    "keywords": [
+     "imprimante",
+     "personnalisé",
+     "json"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Printer.UnitsToMm",
+   "step": "Model.Solid",
+   "tier": "more",
+   "en": {
+    "label": "Model units to millimetres",
+    "tip": "How many millimetres one model unit is, used when exporting for a printer.",
+    "keywords": [
+     "printer",
+     "units",
+     "mm",
+     "export"
+    ]
+   },
+   "fr": {
+    "label": "Unités du modèle en millimètres",
+    "tip": "Combien de millimètres vaut une unité du modèle, utilisé pour l'export vers une imprimante.",
+    "keywords": [
+     "imprimante",
+     "unités",
+     "mm",
+     "export"
+    ]
+   }
+  },
+  {
+   "path": "Extras.ControlSurface.Enabled",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Make a smooth control surface",
+    "tip": "Fits a smooth surface through the terrain, within a tolerance, for use as a design reference.",
+    "keywords": [
+     "smooth surface",
+     "nurbs",
+     "control",
+     "fit"
+    ]
+   },
+   "fr": {
+    "label": "Créer une surface de contrôle lisse",
+    "tip": "Ajuste une surface lisse au terrain, dans une tolérance, utilisable comme référence de conception.",
+    "keywords": [
+     "surface lisse",
+     "nurbs",
+     "contrôle",
+     "ajustement"
+    ]
+   }
+  },
+  {
+   "path": "Extras.ControlSurface.Tolerance",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Control surface tolerance (metres)",
+    "tip": "How far the smooth surface may be from the terrain.",
+    "keywords": [
+     "smooth surface",
+     "tolerance"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance de la surface de contrôle (mètres)",
+    "tip": "Écart permis entre la surface lisse et le terrain.",
+    "keywords": [
+     "surface lisse",
+     "tolérance"
+    ]
+   }
+  },
+  {
+   "path": "Extras.ControlSurface.Degree",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Control surface smoothness (degree)",
+    "tip": "Mathematical degree of the smooth surface.",
+    "keywords": [
+     "smooth surface",
+     "degree"
+    ]
+   },
+   "fr": {
+    "label": "Lissage de la surface de contrôle (degré)",
+    "tip": "Degré mathématique de la surface lisse.",
+    "keywords": [
+     "surface lisse",
+     "degré"
+    ]
+   }
+  },
+  {
+   "path": "Extras.QuadMesh.Enabled",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Also make a quad mesh",
+    "tip": "Also produces a mesh of four-sided faces for modelling tools that prefer quads.",
+    "keywords": [
+     "quad",
+     "mesh",
+     "four sided"
+    ]
+   },
+   "fr": {
+    "label": "Produire aussi un maillage de quadrilatères",
+    "tip": "Produit aussi un maillage de faces à quatre côtés pour les outils de modélisation qui préfèrent les quads.",
+    "keywords": [
+     "quad",
+     "maillage",
+     "quatre côtés"
+    ]
+   }
+  },
+  {
+   "path": "Extras.Snapshot.Enabled",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Save a snapshot of the job",
+    "tip": "Saves a copy of the inputs and settings next to the result so the build can be repeated later.",
+    "keywords": [
+     "snapshot",
+     "archive",
+     "copy",
+     "reproduce",
+     "save"
+    ]
+   },
+   "fr": {
+    "label": "Enregistrer un instantané du travail",
+    "tip": "Enregistre une copie des données et réglages à côté du résultat pour pouvoir refaire la construction plus tard.",
+    "keywords": [
+     "instantané",
+     "archive",
+     "copie",
+     "reproduire",
+     "enregistrer"
+    ]
+   }
+  },
+  {
+   "path": "Points.Classes",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: classes used",
+    "tip": "Which LiDAR point classes are used as ground: 2 ground, 66 virtual points, 9 water.",
+    "keywords": [
+     "points",
+     "classes",
+     "lidar",
+     "ground",
+     "laz",
+     "las",
+     "cloud",
+     "asprs"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : classes utilisées",
+    "tip": "Quelles classes de points LiDAR servent de sol : 2 sol, 66 points virtuels, 9 eau.",
+    "keywords": [
+     "points",
+     "classes",
+     "lidar",
+     "sol",
+     "laz",
+     "las",
+     "nuage",
+     "asprs"
+    ]
+   }
+  },
+  {
+   "path": "Points.ExcludeWithheld",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: skip withheld points",
+    "tip": "Leaves out points the data producer marked as withheld (unreliable).",
+    "keywords": [
+     "points",
+     "withheld",
+     "cloud"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : ignorer les points retenus",
+    "tip": "Écarte les points que le producteur des données a marqués comme retenus (peu fiables).",
+    "keywords": [
+     "points",
+     "retenus",
+     "nuage"
+    ]
+   }
+  },
+  {
+   "path": "Points.Margin",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: extra points read around the area (metres)",
+    "tip": "Points are read this far beyond the area so the surface is correct right to its edge.",
+    "keywords": [
+     "points",
+     "margin",
+     "edge",
+     "cloud"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : points lus autour de la zone (mètres)",
+    "tip": "Les points sont lus jusqu'à cette distance au-delà de la zone pour que la surface soit juste jusqu'au bord.",
+    "keywords": [
+     "points",
+     "marge",
+     "bord",
+     "nuage"
+    ]
+   }
+  },
+  {
+   "path": "Points.LatticeMm",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: point snapping (millimetres)",
+    "tip": "Points are rounded to this grid before triangulating so the result is exactly reproducible.",
+    "keywords": [
+     "points",
+     "lattice",
+     "snap",
+     "precision"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : arrondi des points (millimètres)",
+    "tip": "Les points sont arrondis à cette grille avant la triangulation pour que le résultat soit exactement reproductible.",
+    "keywords": [
+     "points",
+     "réseau",
+     "arrondi",
+     "précision"
+    ]
+   }
+  },
+  {
+   "path": "Points.Thinning",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: thin out the points",
+    "tip": "Drops points that do not change the surface, to speed up the build.",
+    "keywords": [
+     "points",
+     "thinning",
+     "decimate",
+     "reduce",
+     "cloud"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : alléger les points",
+    "tip": "Supprime les points qui ne changent pas la surface, pour accélérer la construction.",
+    "keywords": [
+     "points",
+     "allègement",
+     "décimer",
+     "réduire",
+     "nuage"
+    ]
+   }
+  },
+  {
+   "path": "Points.ThinningCell",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: thinning cell size (metres)",
+    "tip": "Size of the cell or distance used when thinning by cell or spacing.",
+    "keywords": [
+     "points",
+     "thinning",
+     "cell"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : taille de cellule d'allègement (mètres)",
+    "tip": "Taille de la cellule ou distance utilisée pour l'allègement par cellule ou espacement.",
+    "keywords": [
+     "points",
+     "allègement",
+     "cellule"
+    ]
+   }
+  },
+  {
+   "path": "Points.RasterStep",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: grid step when a grid surface is used (metres)",
+    "tip": "When points are used with a grid surface mode, the grid is made at this spacing.",
+    "keywords": [
+     "points",
+     "raster",
+     "step",
+     "grid",
+     "cloud"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : pas de grille quand une surface en grille est utilisée (mètres)",
+    "tip": "Quand des points servent avec un mode de surface en grille, la grille est faite à cet espacement.",
+    "keywords": [
+     "points",
+     "raster",
+     "pas",
+     "grille",
+     "nuage"
+    ]
+   }
+  },
+  {
+   "path": "Points.MaxCopcLevel",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Point cloud: deepest COPC level to read",
+    "tip": "For COPC files: the finest level of detail to read. Empty reads full detail.",
+    "keywords": [
+     "copc",
+     "level",
+     "detail",
+     "cloud"
+    ]
+   },
+   "fr": {
+    "label": "Nuage de points : niveau COPC le plus fin à lire",
+    "tip": "Pour les fichiers COPC : le niveau de détail le plus fin à lire. Vide : détail complet.",
+    "keywords": [
+     "copc",
+     "niveau",
+     "détail",
+     "nuage"
+    ]
+   }
+  },
+  {
+   "path": "Input.TextDelimiter",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Separator in text point files",
+    "tip": "The character that separates columns in a text point file: comma, semicolon, tab, space. Auto detects it.",
+    "keywords": [
+     "text",
+     "csv",
+     "delimiter",
+     "separator",
+     "xyz",
+     "columns"
+    ]
+   },
+   "fr": {
+    "label": "Séparateur des fichiers de points texte",
+    "tip": "Le caractère qui sépare les colonnes d'un fichier de points texte : virgule, point-virgule, tabulation, espace. Auto le détecte.",
+    "keywords": [
+     "texte",
+     "csv",
+     "séparateur",
+     "délimiteur",
+     "xyz",
+     "colonnes"
+    ]
+   }
+  },
+  {
+   "path": "Input.TextColumns",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Columns of text point files",
+    "tip": "Which columns hold X, Y and Z. Auto finds them.",
+    "keywords": [
+     "text",
+     "csv",
+     "columns",
+     "xyz"
+    ]
+   },
+   "fr": {
+    "label": "Colonnes des fichiers de points texte",
+    "tip": "Quelles colonnes contiennent X, Y et Z. Auto les trouve.",
+    "keywords": [
+     "texte",
+     "csv",
+     "colonnes",
+     "xyz"
+    ]
+   }
+  },
+  {
+   "path": "Input.TextHeader",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Text file starts with column names",
+    "tip": "Says whether the first line is a header. Auto looks at it.",
+    "keywords": [
+     "text",
+     "csv",
+     "header"
+    ]
+   },
+   "fr": {
+    "label": "Le fichier texte commence par des noms de colonnes",
+    "tip": "Indique si la première ligne est un en-tête. Auto la regarde.",
+    "keywords": [
+     "texte",
+     "csv",
+     "en-tête"
+    ]
+   }
+  },
+  {
+   "path": "Input.TextSkipLines",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Lines to skip at the top of a text file",
+    "tip": "Number of lines at the start that are not data.",
+    "keywords": [
+     "text",
+     "skip",
+     "lines",
+     "header"
+    ]
+   },
+   "fr": {
+    "label": "Lignes à ignorer en tête de fichier texte",
+    "tip": "Nombre de lignes au début qui ne sont pas des données.",
+    "keywords": [
+     "texte",
+     "ignorer",
+     "lignes",
+     "en-tête"
+    ]
+   }
+  },
+  {
+   "path": "Input.ClasslessAs",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Class given to unclassified points",
+    "tip": "The point class used for points of a file that has no classification, so they count as ground.",
+    "keywords": [
+     "class",
+     "unclassified",
+     "points",
+     "ground"
+    ]
+   },
+   "fr": {
+    "label": "Classe donnée aux points non classés",
+    "tip": "Classe utilisée pour les points d'un fichier sans classification, afin qu'ils comptent comme sol.",
+    "keywords": [
+     "classe",
+     "non classé",
+     "points",
+     "sol"
+    ]
+   }
+  },
+  {
+   "path": "Input.RegridStep",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Cell size when re-gridding (metres)",
+    "tip": "Cell size of a raster that must be re-gridded (degrees, non-square cells). 0 uses the ground size of its own cells.",
+    "keywords": [
+     "regrid",
+     "resample",
+     "step",
+     "degrees",
+     "cell size"
+    ]
+   },
+   "fr": {
+    "label": "Taille de cellule au rééchantillonnage (mètres)",
+    "tip": "Taille de cellule d'un raster à rééchantillonner (degrés, cellules non carrées). 0 utilise la taille au sol de ses propres cellules.",
+    "keywords": [
+     "rééchantillonner",
+     "pas",
+     "degrés",
+     "taille de cellule"
+    ]
+   }
+  },
+  {
+   "path": "Input.RegridCrs",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Coordinate system for re-gridding",
+    "tip": "The coordinate system of the re-gridded raster. Empty uses Lambert-93 in France, otherwise the UTM zone.",
+    "keywords": [
+     "crs",
+     "projection",
+     "regrid",
+     "epsg",
+     "utm"
+    ]
+   },
+   "fr": {
+    "label": "Système de coordonnées du rééchantillonnage",
+    "tip": "Le système de coordonnées du raster rééchantillonné. Vide : Lambert-93 en France, sinon la zone UTM.",
+    "keywords": [
+     "système de coordonnées",
+     "projection",
+     "rééchantillonner",
+     "epsg",
+     "utm"
+    ]
+   }
+  },
+  {
+   "path": "Input.HgtWestLon",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "SRTM tile west longitude",
+    "tip": "West longitude of the south-west corner of an SRTM tile whose name does not say where it lies.",
+    "keywords": [
+     "srtm",
+     "hgt",
+     "longitude",
+     "tile"
+    ]
+   },
+   "fr": {
+    "label": "Longitude ouest d'une dalle SRTM",
+    "tip": "Longitude ouest du coin sud-ouest d'une dalle SRTM dont le nom n'indique pas l'emplacement.",
+    "keywords": [
+     "srtm",
+     "hgt",
+     "longitude",
+     "dalle"
+    ]
+   }
+  },
+  {
+   "path": "Input.HgtSouthLat",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "SRTM tile south latitude",
+    "tip": "South latitude of the south-west corner of an SRTM tile whose name does not say where it lies.",
+    "keywords": [
+     "srtm",
+     "hgt",
+     "latitude",
+     "tile"
+    ]
+   },
+   "fr": {
+    "label": "Latitude sud d'une dalle SRTM",
+    "tip": "Latitude sud du coin sud-ouest d'une dalle SRTM dont le nom n'indique pas l'emplacement.",
+    "keywords": [
+     "srtm",
+     "hgt",
+     "latitude",
+     "dalle"
+    ]
+   }
+  },
+  {
+   "path": "Input.Band",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Raster band to use",
+    "tip": "Which band of a multi-band raster holds the heights, counted from 1. 0 picks the one described as elevation.",
+    "keywords": [
+     "band",
+     "raster",
+     "multiband",
+     "elevation"
+    ]
+   },
+   "fr": {
+    "label": "Bande du raster à utiliser",
+    "tip": "Quelle bande d'un raster multibande contient les hauteurs, comptée depuis 1. 0 choisit celle décrite comme altitude.",
+    "keywords": [
+     "bande",
+     "raster",
+     "multibande",
+     "altitude"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Smoothing.Method",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Smooth the data before building",
+    "tip": "Softens noise in the source heights with a filter (Gaussian, median, Laplacian). The model is stamped as smoothed.",
+    "keywords": [
+     "smoothing",
+     "filter",
+     "gaussian",
+     "median",
+     "noise",
+     "denoise",
+     "data"
+    ]
+   },
+   "fr": {
+    "label": "Lissage des données avant la construction",
+    "tip": "Adoucit le bruit des hauteurs source avec un filtre (gaussien, médian, laplacien). Le modèle est marqué comme lissé.",
+    "keywords": [
+     "lissage",
+     "filtre",
+     "gaussien",
+     "médian",
+     "bruit",
+     "débruiter",
+     "données"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Smoothing.Strength",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Data smoothing strength",
+    "tip": "Size of the smoothing filter in data points.",
+    "keywords": [
+     "smoothing",
+     "strength",
+     "sigma"
+    ]
+   },
+   "fr": {
+    "label": "Force du lissage des données",
+    "tip": "Taille du filtre de lissage en points de données.",
+    "keywords": [
+     "lissage",
+     "force",
+     "sigma"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Smoothing.Iterations",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Data smoothing passes",
+    "tip": "How many times the Laplacian filter is applied.",
+    "keywords": [
+     "smoothing",
+     "iterations",
+     "passes"
+    ]
+   },
+   "fr": {
+    "label": "Passes de lissage des données",
+    "tip": "Combien de fois le filtre laplacien est appliqué.",
+    "keywords": [
+     "lissage",
+     "itérations",
+     "passes"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.IdwPower",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Hole filling: distance weight",
+    "tip": "How strongly nearer points count more when holes are filled by inverse distance.",
+    "keywords": [
+     "fill",
+     "idw",
+     "power",
+     "interpolation"
+    ]
+   },
+   "fr": {
+    "label": "Remplissage des trous : poids de la distance",
+    "tip": "Importance des points proches lors du remplissage par distance inverse.",
+    "keywords": [
+     "remplissage",
+     "idw",
+     "puissance",
+     "interpolation"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.IdwNeighbours",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Hole filling: points used",
+    "tip": "How many nearest edge points are used for each filled point.",
+    "keywords": [
+     "fill",
+     "idw",
+     "neighbours"
+    ]
+   },
+   "fr": {
+    "label": "Remplissage des trous : points utilisés",
+    "tip": "Combien de points de bord les plus proches servent pour chaque point rempli.",
+    "keywords": [
+     "remplissage",
+     "idw",
+     "voisins"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.MinCurvatureMaxIterations",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Smooth fill: most passes",
+    "tip": "Upper limit of passes of the smooth (thin-plate) hole filling.",
+    "keywords": [
+     "fill",
+     "minimum curvature",
+     "iterations"
+    ]
+   },
+   "fr": {
+    "label": "Remplissage lisse : maximum de passes",
+    "tip": "Limite haute de passes du remplissage lisse (plaque mince).",
+    "keywords": [
+     "remplissage",
+     "courbure minimale",
+     "itérations"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.MinCurvatureTolerance",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Smooth fill: stopping accuracy",
+    "tip": "The smooth hole filling stops when changes become smaller than this.",
+    "keywords": [
+     "fill",
+     "minimum curvature",
+     "tolerance"
+    ]
+   },
+   "fr": {
+    "label": "Remplissage lisse : précision d'arrêt",
+    "tip": "Le remplissage lisse s'arrête quand les changements deviennent plus petits que cette valeur.",
+    "keywords": [
+     "remplissage",
+     "courbure minimale",
+     "tolérance"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.MinCurvatureDirectMemoryMB",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Smooth fill: memory for exact solving (MB)",
+    "tip": "Memory the exact solver may use for one block of holes; bigger blocks are solved by iteration. 0 always iterates.",
+    "keywords": [
+     "fill",
+     "memory",
+     "solver"
+    ]
+   },
+   "fr": {
+    "label": "Remplissage lisse : mémoire pour la résolution exacte (Mo)",
+    "tip": "Mémoire que le solveur exact peut utiliser pour un bloc de trous ; les blocs plus grands sont résolus par itération. 0 itère toujours.",
+    "keywords": [
+     "remplissage",
+     "mémoire",
+     "solveur"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.OtherSourcePath",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Other file to fill holes from",
+    "tip": "A coarser raster used to fill holes when holes are filled from another source.",
+    "keywords": [
+     "fill",
+     "other source",
+     "raster",
+     "srtm"
+    ]
+   },
+   "fr": {
+    "label": "Autre fichier pour combler les trous",
+    "tip": "Raster plus grossier utilisé pour combler les trous quand ils sont comblés depuis une autre source.",
+    "keywords": [
+     "remplissage",
+     "autre source",
+     "raster",
+     "srtm"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.OtherSourceSha256",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Fingerprint of the other fill file",
+    "tip": "Optional SHA-256 fingerprint to prove the fill file is the one you expect.",
+    "keywords": [
+     "fill",
+     "sha256",
+     "checksum"
+    ]
+   },
+   "fr": {
+    "label": "Empreinte de l'autre fichier de remplissage",
+    "tip": "Empreinte SHA-256 facultative pour prouver que le fichier est bien celui attendu.",
+    "keywords": [
+     "remplissage",
+     "sha256",
+     "somme de contrôle"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Fill.OtherSourceMaxGap",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Deepest hole filled from the other file (metres)",
+    "tip": "Holes deeper than this, measured from valid data, are not filled from the other file. 0 is unlimited.",
+    "keywords": [
+     "fill",
+     "other source",
+     "gap"
+    ]
+   },
+   "fr": {
+    "label": "Trou le plus profond comblé depuis l'autre fichier (mètres)",
+    "tip": "Les trous plus profonds, mesurés depuis les données valides, ne sont pas comblés depuis l'autre fichier. 0 = illimité.",
+    "keywords": [
+     "remplissage",
+     "autre source",
+     "lacune"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.SeaLevel.Detect",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Detect sea and lakes",
+    "tip": "Finds large flat areas near zero metres and makes a water mask, needed for painting water.",
+    "keywords": [
+     "sea",
+     "water",
+     "detect",
+     "lake",
+     "mask",
+     "flat"
+    ]
+   },
+   "fr": {
+    "label": "Détecter mer et lacs",
+    "tip": "Repère les grandes zones plates proches de zéro mètre et crée un masque d'eau, nécessaire pour colorer l'eau.",
+    "keywords": [
+     "mer",
+     "eau",
+     "détecter",
+     "lac",
+     "masque",
+     "plat"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.SeaLevel.Flatten",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Flatten sea and lakes to zero",
+    "tip": "Sets the detected water to exactly 0 m. This changes the data and is recorded in the report.",
+    "keywords": [
+     "sea",
+     "flatten",
+     "zero",
+     "water",
+     "level"
+    ]
+   },
+   "fr": {
+    "label": "Aplanir mer et lacs à zéro",
+    "tip": "Met l'eau détectée exactement à 0 m. Cela modifie les données et figure dans le rapport.",
+    "keywords": [
+     "mer",
+     "aplanir",
+     "zéro",
+     "eau",
+     "niveau"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.SeaLevel.ThresholdM",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Near-zero limit for water (metres)",
+    "tip": "A point counts as near zero when its height is within this of 0 m.",
+    "keywords": [
+     "sea",
+     "threshold",
+     "water"
+    ]
+   },
+   "fr": {
+    "label": "Limite de proximité de zéro pour l'eau (mètres)",
+    "tip": "Un point est proche de zéro quand sa hauteur est à moins de cette valeur de 0 m.",
+    "keywords": [
+     "mer",
+     "seuil",
+     "eau"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.SeaLevel.MinAreaM2",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Smallest water area (square metres)",
+    "tip": "A connected flat area must be bigger than this to count as water.",
+    "keywords": [
+     "sea",
+     "water",
+     "area",
+     "minimum"
+    ]
+   },
+   "fr": {
+    "label": "Plus petite zone d'eau (mètres carrés)",
+    "tip": "Une zone plate connexe doit être plus grande que cela pour compter comme eau.",
+    "keywords": [
+     "mer",
+     "eau",
+     "surface",
+     "minimum"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Mesh.RemoveDegenerate",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Remove flat or broken triangles",
+    "tip": "Deletes triangles with no area, which can upset other software.",
+    "keywords": [
+     "mesh",
+     "degenerate",
+     "clean",
+     "repair",
+     "triangles"
+    ]
+   },
+   "fr": {
+    "label": "Supprimer les triangles plats ou cassés",
+    "tip": "Supprime les triangles sans surface, qui peuvent gêner d'autres logiciels.",
+    "keywords": [
+     "maillage",
+     "dégénérés",
+     "nettoyer",
+     "réparer",
+     "triangles"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Mesh.UnifyNormals",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Make all faces point outwards",
+    "tip": "Makes every face of the mesh consistently oriented.",
+    "keywords": [
+     "mesh",
+     "normals",
+     "orientation",
+     "repair"
+    ]
+   },
+   "fr": {
+    "label": "Orienter toutes les faces vers l'extérieur",
+    "tip": "Oriente toutes les faces du maillage de façon cohérente.",
+    "keywords": [
+     "maillage",
+     "normales",
+     "orientation",
+     "réparer"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Mesh.WeldExact",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Merge identical points",
+    "tip": "Joins vertices that have exactly the same coordinates.",
+    "keywords": [
+     "mesh",
+     "weld",
+     "merge",
+     "vertices"
+    ]
+   },
+   "fr": {
+    "label": "Fusionner les points identiques",
+    "tip": "Joint les sommets qui ont exactement les mêmes coordonnées.",
+    "keywords": [
+     "maillage",
+     "souder",
+     "fusionner",
+     "sommets"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Mesh.DegenerateArea",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Smallest triangle area kept (square metres)",
+    "tip": "Triangles with an area not larger than this count as broken. 0 means exactly zero.",
+    "keywords": [
+     "mesh",
+     "degenerate",
+     "area"
+    ]
+   },
+   "fr": {
+    "label": "Plus petite surface de triangle gardée (mètres carrés)",
+    "tip": "Les triangles de surface inférieure ou égale comptent comme cassés. 0 signifie exactement zéro.",
+    "keywords": [
+     "maillage",
+     "dégénéré",
+     "surface"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Resample.Policy",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Mixing files of different grids",
+    "tip": "Block refuses files whose points do not line up. The other choices resample them onto one grid (nearest, bilinear, bicubic).",
+    "keywords": [
+     "resample",
+     "regrid",
+     "mixed",
+     "step",
+     "interpolation",
+     "grid"
+    ]
+   },
+   "fr": {
+    "label": "Mélange de fichiers de grilles différentes",
+    "tip": "Bloquer refuse les fichiers dont les points ne s'alignent pas. Les autres choix les rééchantillonnent sur une seule grille (plus proche, bilinéaire, bicubique).",
+    "keywords": [
+     "rééchantillonner",
+     "mélangé",
+     "pas",
+     "interpolation",
+     "grille"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Resample.TargetStep",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Grid spacing after resampling (metres)",
+    "tip": "Spacing of the common grid when resampling. 0 uses the finest spacing among the files.",
+    "keywords": [
+     "resample",
+     "step",
+     "spacing"
+    ]
+   },
+   "fr": {
+    "label": "Espacement de grille après rééchantillonnage (mètres)",
+    "tip": "Espacement de la grille commune au rééchantillonnage. 0 utilise le plus fin des fichiers.",
+    "keywords": [
+     "rééchantillonner",
+     "pas",
+     "espacement"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.Seams.BlendWidth",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Soften joins between files (points)",
+    "tip": "Blends heights across the join between tiles over this many points. 0 leaves them as they are.",
+    "keywords": [
+     "seam",
+     "join",
+     "blend",
+     "feather",
+     "tiles"
+    ]
+   },
+   "fr": {
+    "label": "Adoucir les raccords entre fichiers (points)",
+    "tip": "Fond les hauteurs au raccord entre dalles sur ce nombre de points. 0 les laisse telles quelles.",
+    "keywords": [
+     "raccord",
+     "jonction",
+     "fondu",
+     "adoucir",
+     "dalles"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.BufferMeters",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Extra margin around the area (metres)",
+    "tip": "Colours and contours are worked out over the area plus this margin, then trimmed, so the edges are right.",
+    "keywords": [
+     "buffer",
+     "margin",
+     "edge",
+     "border"
+    ]
+   },
+   "fr": {
+    "label": "Marge autour de la zone (mètres)",
+    "tip": "Couleurs et courbes sont calculées sur la zone plus cette marge, puis rognées, pour que les bords soient justes.",
+    "keywords": [
+     "tampon",
+     "marge",
+     "bord",
+     "bordure"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.AoiFrom.WholeMosaic",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Use the whole data area",
+    "tip": "Takes the whole extent of your files as the area when you have not drawn one.",
+    "keywords": [
+     "whole",
+     "all",
+     "extent",
+     "mosaic",
+     "area"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser toute l'étendue des données",
+    "tip": "Prend toute l'étendue de vos fichiers comme zone quand vous n'en avez pas tracé.",
+    "keywords": [
+     "tout",
+     "étendue",
+     "mosaïque",
+     "zone"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.AoiFrom.Tiles",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Use these tiles as the area",
+    "tip": "File names or km keys of the tiles whose extent becomes the area.",
+    "keywords": [
+     "tiles",
+     "area",
+     "select"
+    ]
+   },
+   "fr": {
+    "label": "Utiliser ces dalles comme zone",
+    "tip": "Noms de fichiers ou clés kilométriques des dalles dont l'étendue devient la zone.",
+    "keywords": [
+     "dalles",
+     "zone",
+     "sélectionner"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.AoiFrom.FilePath",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Area from a boundary file",
+    "tip": "A shapefile or GeoJSON whose polygon becomes the area.",
+    "keywords": [
+     "shapefile",
+     "geojson",
+     "boundary",
+     "import",
+     "polygon",
+     "area"
+    ]
+   },
+   "fr": {
+    "label": "Zone à partir d'un fichier de limite",
+    "tip": "Un shapefile ou GeoJSON dont le polygone devient la zone.",
+    "keywords": [
+     "shapefile",
+     "geojson",
+     "limite",
+     "importer",
+     "polygone",
+     "zone"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.AoiFrom.FileCrs",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Coordinate system of the boundary file",
+    "tip": "The coordinate system to assume when the boundary file does not say. Empty decides automatically.",
+    "keywords": [
+     "crs",
+     "projection",
+     "epsg",
+     "boundary"
+    ]
+   },
+   "fr": {
+    "label": "Système de coordonnées du fichier de limite",
+    "tip": "Système de coordonnées à supposer quand le fichier de limite ne l'indique pas. Vide : décision automatique.",
+    "keywords": [
+     "système de coordonnées",
+     "projection",
+     "epsg",
+     "limite"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.AoiFrom.FileFeature",
+   "step": "Data",
+   "tier": "more",
+   "en": {
+    "label": "Which polygon of the boundary file",
+    "tip": "The number of the polygon to use, counting from 0 in file order. -1 takes the largest.",
+    "keywords": [
+     "polygon",
+     "feature",
+     "boundary",
+     "index"
+    ]
+   },
+   "fr": {
+    "label": "Quel polygone du fichier de limite",
+    "tip": "Numéro du polygone à utiliser, à partir de 0 dans l'ordre du fichier. -1 prend le plus grand.",
+    "keywords": [
+     "polygone",
+     "entité",
+     "limite",
+     "indice"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.PartName",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Name of the built part",
+    "tip": "The base name given to the model in Rhino and to exported files.",
+    "keywords": [
+     "name",
+     "part",
+     "title",
+     "object"
+    ]
+   },
+   "fr": {
+    "label": "Nom de la pièce construite",
+    "tip": "Le nom de base donné au modèle dans Rhino et aux fichiers exportés.",
+    "keywords": [
+     "nom",
+     "pièce",
+     "titre",
+     "objet"
+    ]
+   }
+  },
+  {
+   "path": "DataOps.MemoryBudgetMB",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Memory warning level (MB)",
+    "tip": "A warning is raised when the estimated memory use exceeds this. 0 means 8192 MB.",
+    "keywords": [
+     "memory",
+     "warning",
+     "limit",
+     "ram"
+    ]
+   },
+   "fr": {
+    "label": "Seuil d'alerte mémoire (Mo)",
+    "tip": "Un avertissement est émis quand la mémoire estimée dépasse cette valeur. 0 signifie 8192 Mo.",
+    "keywords": [
+     "mémoire",
+     "avertissement",
+     "limite",
+     "ram"
+    ]
+   }
+  },
+  {
+   "path": "Tin.ErrorMode",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "How the accuracy is given",
+    "tip": "Absolute uses a number of metres; Percent of relief uses a share of the height range; Target faces aims for a face count.",
+    "keywords": [
+     "accuracy",
+     "error mode",
+     "percent",
+     "relief",
+     "target faces",
+     "tin"
+    ]
+   },
+   "fr": {
+    "label": "Façon d'indiquer la précision",
+    "tip": "Absolue utilise un nombre de mètres ; Pourcentage du relief une part de la plage de hauteurs ; Faces visées cherche un nombre de faces.",
+    "keywords": [
+     "précision",
+     "mode d'erreur",
+     "pourcentage",
+     "relief",
+     "faces visées",
+     "tin"
+    ]
+   }
+  },
+  {
+   "path": "Tin.PercentOfRelief",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Accuracy as a share of the relief (percent)",
+    "tip": "The allowed error as a percent of the height range of the area, when accuracy is given in percent.",
+    "keywords": [
+     "percent",
+     "relief",
+     "accuracy"
+    ]
+   },
+   "fr": {
+    "label": "Précision en part du relief (pourcent)",
+    "tip": "L'erreur permise en pourcentage de la plage de hauteurs de la zone, quand la précision est en pourcentage.",
+    "keywords": [
+     "pourcentage",
+     "relief",
+     "précision"
+    ]
+   }
+  },
+  {
+   "path": "Tin.TargetFaces",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Aimed number of faces",
+    "tip": "The face count the surface is tuned to reach when accuracy is given as a target.",
+    "keywords": [
+     "target",
+     "faces",
+     "count",
+     "budget"
+    ]
+   },
+   "fr": {
+    "label": "Nombre de faces visé",
+    "tip": "Le nombre de faces que la surface cherche à atteindre quand la précision est donnée comme cible.",
+    "keywords": [
+     "cible",
+     "faces",
+     "nombre",
+     "budget"
+    ]
+   }
+  },
+  {
+   "path": "Tin.TargetFaceTolerance",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Accepted miss of the face target",
+    "tip": "How far the achieved face count may be from the target, as a share (0.02 = 2 percent).",
+    "keywords": [
+     "target",
+     "faces",
+     "tolerance"
+    ]
+   },
+   "fr": {
+    "label": "Écart accepté sur le nombre de faces visé",
+    "tip": "Écart permis entre le nombre de faces obtenu et la cible, en part (0,02 = 2 pourcent).",
+    "keywords": [
+     "cible",
+     "faces",
+     "tolérance"
+    ]
+   }
+  },
+  {
+   "path": "Tin.Lod.Enabled",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Also build coarser versions",
+    "tip": "Builds extra, coarser copies of the surface for fast display when working with a big model.",
+    "keywords": [
+     "lod",
+     "levels of detail",
+     "coarse",
+     "display",
+     "fast",
+     "preview"
+    ]
+   },
+   "fr": {
+    "label": "Construire aussi des versions plus grossières",
+    "tip": "Construit des copies plus grossières de la surface pour un affichage rapide avec un gros modèle.",
+    "keywords": [
+     "lod",
+     "niveaux de détail",
+     "grossier",
+     "affichage",
+     "rapide",
+     "aperçu"
+    ]
+   }
+  },
+  {
+   "path": "Limits.MaxDegreeOfParallelism",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Processor cores to use",
+    "tip": "0 uses all cores, 1 runs on one core. The result is identical either way.",
+    "keywords": [
+     "cores",
+     "threads",
+     "parallel",
+     "cpu",
+     "speed"
+    ]
+   },
+   "fr": {
+    "label": "Cœurs de processeur à utiliser",
+    "tip": "0 utilise tous les cœurs, 1 un seul. Le résultat est identique dans les deux cas.",
+    "keywords": [
+     "cœurs",
+     "threads",
+     "parallèle",
+     "processeur",
+     "vitesse"
+    ]
+   }
+  },
+  {
+   "path": "Limits.MemoryBudgetMB",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Memory limit for the build (MB)",
+    "tip": "The build stops cleanly rather than run out of memory. 0 uses 70 percent of what the process may use.",
+    "keywords": [
+     "memory",
+     "limit",
+     "ram",
+     "budget"
+    ]
+   },
+   "fr": {
+    "label": "Limite de mémoire de la construction (Mo)",
+    "tip": "La construction s'arrête proprement plutôt que de manquer de mémoire. 0 utilise 70 pourcent de ce que le processus peut utiliser.",
+    "keywords": [
+     "mémoire",
+     "limite",
+     "ram",
+     "budget"
+    ]
+   }
+  },
+  {
+   "path": "Limits.TimeBudgetSeconds",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Time limit for the build (seconds)",
+    "tip": "The build stops with a message if it takes longer than this. 0 means no limit.",
+    "keywords": [
+     "time",
+     "limit",
+     "timeout",
+     "seconds"
+    ]
+   },
+   "fr": {
+    "label": "Limite de durée de la construction (secondes)",
+    "tip": "La construction s'arrête avec un message si elle dure plus longtemps. 0 = pas de limite.",
+    "keywords": [
+     "durée",
+     "limite",
+     "délai",
+     "secondes"
+    ]
+   }
+  },
+  {
+   "path": "Limits.AdaptEOnFaceBudget",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Coarsen automatically when too big",
+    "tip": "If the surface would exceed the face limit, relaxes the accuracy until it fits instead of stopping.",
+    "keywords": [
+     "adapt",
+     "auto",
+     "face budget",
+     "coarsen",
+     "fit"
+    ]
+   },
+   "fr": {
+    "label": "Alléger automatiquement si trop gros",
+    "tip": "Si la surface dépasse la limite de faces, relâche la précision jusqu'à ce qu'elle tienne au lieu de s'arrêter.",
+    "keywords": [
+     "adapter",
+     "auto",
+     "budget de faces",
+     "alléger",
+     "ajuster"
+    ]
+   }
+  },
+  {
+   "path": "Limits.Chunk.Mode",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Build big areas in blocks",
+    "tip": "Auto or fixed splits a very large area into blocks built one after the other, to keep memory low. Off builds in one go.",
+    "keywords": [
+     "chunk",
+     "blocks",
+     "tiles",
+     "memory",
+     "large",
+     "split"
+    ]
+   },
+   "fr": {
+    "label": "Construire les grandes zones par blocs",
+    "tip": "Auto ou fixe découpe une très grande zone en blocs construits l'un après l'autre pour limiter la mémoire. Désactivé construit d'un coup.",
+    "keywords": [
+     "blocs",
+     "morceaux",
+     "dalles",
+     "mémoire",
+     "grande",
+     "découper"
+    ]
+   }
+  },
+  {
+   "path": "Limits.Chunk.BlockNodes",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Block size (points per side)",
+    "tip": "Side of each block in data points when building in blocks.",
+    "keywords": [
+     "chunk",
+     "block",
+     "size",
+     "nodes"
+    ]
+   },
+   "fr": {
+    "label": "Taille d'un bloc (points par côté)",
+    "tip": "Côté de chaque bloc en points de données quand la construction se fait par blocs.",
+    "keywords": [
+     "blocs",
+     "bloc",
+     "taille",
+     "points"
+    ]
+   }
+  }
+ ]
+}

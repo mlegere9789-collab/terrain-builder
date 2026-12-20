@@ -1,0 +1,3 @@
+E-1027_MNT_300m.tif is a 300 m x 300 m crop (601 x 601 nodes, 0.5 m) of the IGN LiDAR HD MNT tile LHD_FXX_1059_6306 around Eileen Gray's villa E-1027
+(Roquebrune-Cap-Martin), Lambert-93 centre X 1059292, Y 6305807, altitudes IGN69.
+Source: IGN - Programme LiDAR HD, Licence Ouverte / Etalab 2.0. The values are unchanged; only the extent was cut.
