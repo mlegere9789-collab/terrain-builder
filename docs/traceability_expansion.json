@@ -1,1258 +1,1654 @@
 {
- "version": 1,
- "rows": [
-  {
-   "id": "FFLORA-01",
-   "module": "M-FLORA",
-   "feature": "Species table: 91 species of all inhabited continents with English and French names, form, phenology, crown, trunk, climate zones",
-   "tests": [
-    "Terra.Tests.Flora.SpeciesTableTests.Table_has_at_least_90_species_with_unique_ids",
-    "Terra.Tests.Flora.SpeciesTableTests.Species_row_is_internally_consistent",
-    "Terra.Tests.Flora.SpeciesTableTests.Form_leaf_method_combinations_make_sense",
-    "Terra.Tests.Flora.SpeciesTableTests.All_five_climate_families_and_all_origins_are_covered",
-    "Terra.Tests.Flora.SpeciesTableTests.Every_form_phenology_and_leaf_kind_is_present"
-   ]
-  },
-  {
-   "id": "FFLORA-02",
-   "module": "M-FLORA",
-   "feature": "Species search by common name in English or French, Latin name, ignoring accents and case",
-   "tests": [
-    "Terra.Tests.Flora.SpeciesTableTests.Search_finds_species_in_both_languages_ignoring_accents_and_case",
-    "Terra.Tests.Flora.SpeciesTableTests.Search_exact_name_ranks_first",
-    "Terra.Tests.Flora.SpeciesTableTests.Find_accepts_id_or_latin_name_and_rejects_unknown",
-    "Terra.Tests.Flora.SpeciesTableTests.Search_empty_returns_everything_sorted_and_nonsense_returns_nothing"
-   ]
-  },
-  {
-   "id": "FFLORA-03",
-   "module": "M-FLORA",
-   "feature": "Koppen-Geiger climate classification from monthly normals for any place (labelled test matrix on six continents)",
-   "tests": [
-    "Terra.Tests.Flora.KoppenTests.Classify_matches_the_expected_zone",
-    "Terra.Tests.Flora.KoppenTests.Hemisphere_flip_of_a_climate_gives_the_same_zone",
-    "Terra.Tests.Flora.KoppenTests.FromLatitude_gives_the_band_default",
-    "Terra.Tests.Flora.KoppenTests.Preset_climates_classify_back_to_their_zone_in_both_hemispheres"
-   ]
-  },
-  {
-   "id": "FFLORA-04",
-   "module": "M-FLORA",
-   "feature": "Species suitability for a climate zone and recommendation lists",
-   "tests": [
-    "Terra.Tests.Flora.KoppenTests.Species_suitability",
-    "Terra.Tests.Flora.KoppenTests.Related_zone_family_counts_as_related",
-    "Terra.Tests.Flora.KoppenTests.Recommend_returns_suitable_species_best_first",
-    "Terra.Tests.Flora.KoppenTests.Recommend_filters_by_form_and_height"
-   ]
-  },
-  {
-   "id": "FFLORA-05",
-   "module": "M-FLORA",
-   "feature": "Seasons follow the hemisphere: leaves, colour, bare winter trees, evergreen, deciduous conifer, semi-evergreen and dry-season deciduous",
-   "tests": [
-    "Terra.Tests.Flora.SeasonTests.Season_of_follows_hemisphere",
-    "Terra.Tests.Flora.SeasonTests.Representative_date_lies_in_the_requested_season",
-    "Terra.Tests.Flora.SeasonTests.Deciduous_tree_is_bare_in_northern_winter_and_full_in_summer",
-    "Terra.Tests.Flora.SeasonTests.Same_tree_in_the_south_has_opposite_seasons",
-    "Terra.Tests.Flora.SeasonTests.Autumn_leaves_change_colour_before_they_fall",
-    "Terra.Tests.Flora.SeasonTests.Evergreen_keeps_its_leaves_all_year",
-    "Terra.Tests.Flora.SeasonTests.Larch_is_a_deciduous_conifer",
-    "Terra.Tests.Flora.SeasonTests.Semi_evergreen_never_drops_below_its_floor",
-    "Terra.Tests.Flora.SeasonTests.Dry_deciduous_loses_leaves_in_the_dry_season_only",
-    "Terra.Tests.Flora.SeasonTests.Spring_comes_later_at_higher_latitude"
-   ]
-  },
-  {
-   "id": "FFLORA-06",
-   "module": "M-FLORA",
-   "feature": "Blossom and fruit windows by species, latitude and hemisphere; state changes smoothly through the year for every species",
-   "tests": [
-    "Terra.Tests.Flora.SeasonTests.Cherry_blossom_comes_in_spring_in_both_hemispheres",
-    "Terra.Tests.Flora.SeasonTests.Fruit_follows_flowers",
-    "Terra.Tests.Flora.SeasonTests.State_is_bounded_and_changes_smoothly_through_the_year_at_all_latitudes",
-    "Terra.Tests.Flora.SeasonTests.State_key_is_stable_and_distinguishes_looks"
-   ]
-  },
-  {
-   "id": "FFLORA-07",
-   "module": "M-FLORA",
-   "feature": "Height and age relation (Chapman-Richards growth curve)",
-   "tests": [
-    "Terra.Tests.Flora.TreeGrowthTests.Mature_age_gives_ninety_percent_of_typical_height",
-    "Terra.Tests.Flora.TreeGrowthTests.Height_age_is_monotone_and_invertible"
-   ]
-  },
-  {
-   "id": "FFLORA-08",
-   "module": "M-FLORA",
-   "feature": "Parametric stochastic L-system engine with a 3D turtle",
-   "tests": [
-    "Terra.Tests.Flora.LSystemEngineTests.Algae_rule_gives_fibonacci_lengths",
-    "Terra.Tests.Flora.LSystemEngineTests.Stochastic_rules_are_reproducible_by_seed",
-    "Terra.Tests.Flora.LSystemEngineTests.Runaway_growth_is_stopped",
-    "Terra.Tests.Flora.LSystemEngineTests.Turtle_draws_a_straight_trunk_and_a_perpendicular_branch",
-    "Terra.Tests.Flora.LSystemEngineTests.Turtle_rotations_obey_the_right_hand_rule",
-    "Terra.Tests.Flora.LSystemEngineTests.Gravity_tropism_bends_the_heading_downwards_and_up_tropism_upwards",
-    "Terra.Tests.Flora.LSystemEngineTests.Foliage_marker_records_the_position",
-    "Terra.Tests.Flora.LSystemEngineTests.Unbalanced_pop_is_ignored"
-   ]
-  },
-  {
-   "id": "FFLORA-09",
-   "module": "M-FLORA",
-   "feature": "Space colonisation tree growth with pipe-model branch thickness, for every species",
-   "tests": [
-    "Terra.Tests.Flora.TreeGeneratorTests.Skeleton_obeys_the_pipe_model_and_stays_above_ground",
-    "Terra.Tests.Flora.TreeGeneratorTests.Fork_orders_keep_the_trunk_at_zero_and_raise_side_limbs",
-    "Terra.Tests.Flora.TreeGeneratorTests.Skeleton_cache_returns_independent_copies"
-   ]
-  },
-  {
-   "id": "FFLORA-10",
-   "module": "M-FLORA",
-   "feature": "Growth forms: weeping, columnar, conical, palm and multi-stem trees look different",
-   "tests": [
-    "Terra.Tests.Flora.TreeGeneratorTests.Weeping_forms_hang_lower_than_round_ones",
-    "Terra.Tests.Flora.TreeGeneratorTests.Columnar_form_is_slender_and_conical_form_widens_to_the_base",
-    "Terra.Tests.Flora.TreeGeneratorTests.Palms_have_one_unbranched_trunk_and_a_crown_of_fronds",
-    "Terra.Tests.Flora.TreeGeneratorTests.Multistem_trees_have_several_stems_from_the_ground",
-    "Terra.Tests.Flora.TreeGeneratorTests.Crown_scale_changes_width_not_height"
-   ]
-  },
-  {
-   "id": "FFLORA-11",
-   "module": "M-FLORA",
-   "feature": "Every species gives a valid mesh of exactly the requested height, species trunk diameter and crown width",
-   "tests": [
-    "Terra.Tests.Flora.TreeGeneratorTests.Every_species_generates_a_valid_mesh_of_exactly_the_requested_height",
-    "Terra.Tests.Flora.TreeGeneratorTests.Trunk_diameter_follows_the_species_ratio",
-    "Terra.Tests.Flora.TreeGeneratorTests.Crown_width_is_close_to_the_species_ratio",
-    "Terra.Tests.Flora.TreeGeneratorTests.Any_requested_height_is_met_exactly",
-    "Terra.Tests.Flora.TreeGeneratorTests.Rejects_unusable_input"
-   ]
-  },
-  {
-   "id": "FFLORA-12",
-   "module": "M-FLORA",
-   "feature": "Level-of-detail proxies and triangle budgets",
-   "tests": [
-    "Terra.Tests.Flora.TreeGeneratorTests.Levels_of_detail_are_ordered_and_within_budget",
-    "Terra.Tests.Flora.TreeGeneratorTests.Triangle_budget_is_honoured_by_thinning_leaves_and_twigs"
-   ]
-  },
-  {
-   "id": "FFLORA-13",
-   "module": "M-FLORA",
-   "feature": "Season on the mesh: bare wood, leaf growth in spring, needles in winter, blossom, fruit, vigour and autumn vertex colours",
-   "tests": [
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Bare_deciduous_tree_has_no_leaf_triangles_in_winter",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Leaf_count_grows_through_spring",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Evergreen_conifer_keeps_needles_in_winter",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Cherry_has_blossom_triangles_in_spring_only",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Apple_carries_fruit_in_autumn",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Vigour_thins_the_foliage",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Autumn_leaf_colours_are_stored_as_vertex_colours",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.State_override_replaces_the_computed_season"
-   ]
-  },
-  {
-   "id": "FFLORA-14",
-   "module": "M-FLORA",
-   "feature": "Deterministic generation: same seed same tree, other seed other tree, stable OBJ text",
-   "tests": [
-    "Terra.Tests.Flora.TreeGeneratorTests.Generation_is_deterministic_and_seed_dependent",
-    "Terra.Tests.Flora.FloraMathTests.Rng_SplitMix64_matches_reference_sequence",
-    "Terra.Tests.Flora.FloraMathTests.Rng_is_deterministic_and_seed_sensitive",
-    "Terra.Tests.Flora.TreeSeasonMeshTests.Obj_export_is_wellformed_and_deterministic",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Validate_reports_broken_meshes",
-    "Terra.Tests.Flora.GoldenFingerprintTests.Medium_trees_have_the_pinned_fingerprint",
-    "Terra.Tests.Flora.GoldenFingerprintTests.The_pinned_lawn_has_the_pinned_fingerprint"
-   ]
-  },
-  {
-   "id": "FFLORA-15",
-   "module": "M-FLORA",
-   "feature": "Shared block definitions: thousands of trees share a few blocks, scale stays within the tolerance",
-   "tests": [
-    "Terra.Tests.Flora.BlockPlannerTests.Thousand_trees_share_a_small_number_of_blocks",
-    "Terra.Tests.Flora.BlockPlannerTests.Instance_scale_stays_within_the_tolerance",
-    "Terra.Tests.Flora.BlockPlannerTests.Lower_tolerance_makes_more_blocks",
-    "Terra.Tests.Flora.BlockPlannerTests.More_variants_make_more_blocks_but_at_most_the_variant_count_per_class",
-    "Terra.Tests.Flora.BlockPlannerTests.Planning_is_deterministic_and_names_are_stable",
-    "Terra.Tests.Flora.BlockPlannerTests.Same_tree_in_a_different_season_or_detail_uses_a_different_block",
-    "Terra.Tests.Flora.BlockPlannerTests.Block_spec_generates_a_tree_of_the_nominal_height",
-    "Terra.Tests.Flora.BlockPlannerTests.Errors_for_unknown_species_bad_heights_and_too_many_trees",
-    "Terra.Tests.Flora.BlockPlannerTests.Bucket_helpers_are_inverse_and_geometric"
-   ]
-  },
-  {
-   "id": "FFLORA-16",
-   "module": "M-FLORA",
-   "feature": "Tree placement: random with crown clearance, row along a curve, orchard grid, holes, existing trees",
-   "tests": [
-    "Terra.Tests.Flora.TreePlacerTests.Scatter_stays_inside_the_outline_outside_holes_and_respects_spacing",
-    "Terra.Tests.Flora.TreePlacerTests.Scatter_is_deterministic_and_seed_dependent",
-    "Terra.Tests.Flora.TreePlacerTests.Scatter_reports_trees_that_do_not_fit",
-    "Terra.Tests.Flora.TreePlacerTests.Scatter_respects_existing_trees",
-    "Terra.Tests.Flora.TreePlacerTests.Row_places_trees_at_exact_spacing_along_the_line",
-    "Terra.Tests.Flora.TreePlacerTests.Grid_covers_the_square_regularly",
-    "Terra.Tests.Flora.TreePlacerTests.Grid_skips_holes_and_bad_spacing_is_rejected",
-    "Terra.Tests.Flora.TreePlacerTests.Heights_are_within_the_species_range_and_ground_is_sampled",
-    "Terra.Tests.Flora.TreePlacerTests.Trees_over_missing_ground_are_not_planted",
-    "Terra.Tests.Flora.ScalingTests.Five_thousand_trees_are_scattered_quickly_and_never_closer_than_asked",
-    "Terra.Tests.Flora.ScalingTests.A_full_area_stops_in_reasonable_time_and_reports_the_rest",
-    "Terra.Tests.Flora.ScalingTests.Zero_spacing_factor_still_works_with_the_hash"
-   ]
-  },
-  {
-   "id": "FFLORA-17",
-   "module": "M-FLORA",
-   "feature": "TerrainTree planning: points, patterns, ground, climate and height warnings, crowding, limits, speed with a thousand trees",
-   "tests": [
-    "Terra.Tests.Flora.PlantingTests.Random_pattern_plants_the_asked_number_of_trees_with_height_variation",
-    "Terra.Tests.Flora.PlantingTests.Single_tree_gets_exactly_the_requested_height",
-    "Terra.Tests.Flora.PlantingTests.Point_mode_uses_the_ground_and_skips_points_without_terrain",
-    "Terra.Tests.Flora.PlantingTests.Row_pattern_follows_the_line_at_the_spacing",
-    "Terra.Tests.Flora.PlantingTests.Grid_pattern_fills_the_square",
-    "Terra.Tests.Flora.PlantingTests.Holes_are_kept_free",
-    "Terra.Tests.Flora.PlantingTests.Unsuitable_climate_warns_only_when_checking_is_on",
-    "Terra.Tests.Flora.PlantingTests.Unusual_height_warns",
-    "Terra.Tests.Flora.PlantingTests.Crowded_trees_warn",
-    "Terra.Tests.Flora.PlantingTests.Too_many_trees_are_refused",
-    "Terra.Tests.Flora.PlantingTests.Missing_ground_everywhere_is_an_error",
-    "Terra.Tests.Flora.PlantingTests.A_thousand_tree_grove_plans_and_generates_quickly_with_few_blocks"
-   ]
-  },
-  {
-   "id": "FFLORA-18",
-   "module": "M-FLORA",
-   "feature": "Polygon geometry for lawns: area, simplicity, containment, triangulation with holes, conforming refinement",
-   "tests": [
-    "Terra.Tests.Flora.PolygonTests.Signed_area_orientation_and_perimeter",
-    "Terra.Tests.Flora.PolygonTests.IsSimple_rejects_bowtie_degenerate_and_repeated_points",
-    "Terra.Tests.Flora.PolygonTests.Validate_checks_holes",
-    "Terra.Tests.Flora.PolygonTests.Triangulation_covers_exactly_the_polygon",
-    "Terra.Tests.Flora.PolygonTests.Triangulation_with_one_hole_has_the_net_area",
-    "Terra.Tests.Flora.PolygonTests.Triangulation_with_several_holes_including_a_concave_one",
-    "Terra.Tests.Flora.PolygonTests.Refine_limits_edges_keeps_area_and_stays_conforming",
-    "Terra.Tests.Flora.PolygonTests.Refine_on_a_polygon_with_a_hole_keeps_net_area",
-    "Terra.Tests.Flora.PolygonTests.Refine_reports_when_the_triangle_limit_stops_it"
-   ]
-  },
-  {
-   "id": "FFLORA-19",
-   "module": "M-FLORA",
-   "feature": "TerrainLawn mesh: exact area, holes, drape on terrain, mowing stripes, seasonal colour, determinism",
-   "tests": [
-    "Terra.Tests.Flora.LawnBuilderTests.Flat_lawn_has_the_polygon_area_and_a_valid_mesh",
-    "Terra.Tests.Flora.LawnBuilderTests.Lawn_with_hole_has_net_area_and_no_triangle_over_the_hole",
-    "Terra.Tests.Flora.LawnBuilderTests.Lawn_drapes_over_a_tilted_ground_exactly_plus_the_lift",
-    "Terra.Tests.Flora.LawnBuilderTests.Stripes_make_the_light_and_dark_bands_differ_and_zero_strength_removes_them",
-    "Terra.Tests.Flora.LawnBuilderTests.Season_changes_the_mesh_colours",
-    "Terra.Tests.Flora.LawnBuilderTests.Dry_or_cold_lawn_turns_straw_coloured",
-    "Terra.Tests.Flora.LawnBuilderTests.Build_is_deterministic_and_seed_changes_the_patchiness",
-    "Terra.Tests.Flora.LawnBuilderTests.Random_polygons_build_with_exact_area",
-    "Terra.Tests.Flora.LawnBuilderTests.Bad_inputs_give_the_documented_messages",
-    "Terra.Tests.Flora.ScalingTests.Outlines_with_collinear_points_and_huge_offsets_triangulate_exactly",
-    "Terra.Tests.Flora.ScalingTests.A_lawn_at_projected_coordinates_keeps_its_area",
-    "Terra.Tests.Flora.ScalingTests.Lawn_outlines_pasted_closed_with_a_repeated_first_point_are_accepted"
-   ]
-  },
-  {
-   "id": "FFLORA-20",
-   "module": "M-FLORA",
-   "feature": "Grass table (cool and warm season) and seed mixtures with validation, normalisation and climate defaults",
-   "tests": [
-    "Terra.Tests.Flora.GrassTests.Table_has_cool_and_warm_season_grasses",
-    "Terra.Tests.Flora.GrassTests.Grass_row_is_consistent",
-    "Terra.Tests.Flora.GrassTests.For_zone_returns_suitable_grasses_first",
-    "Terra.Tests.Flora.GrassTests.Default_mix_is_valid_for_every_zone",
-    "Terra.Tests.Flora.GrassTests.Mix_validation_covers_every_error",
-    "Terra.Tests.Flora.GrassTests.Normalised_mix_adds_up_to_100",
-    "Terra.Tests.Flora.GrassTests.Mix_text_roundtrip_is_culture_invariant",
-    "Terra.Tests.Flora.LawnBuilderTests.Seed_quantities_follow_rate_area_and_share"
-   ]
-  },
-  {
-   "id": "FFLORA-21",
-   "module": "M-FLORA",
-   "feature": "Lawn care model: FAO-56 radiation, Hargreaves evapotranspiration, effective rain, irrigation systems, greenness, one-third mowing rule",
-   "tests": [
-    "Terra.Tests.Flora.HydroTests.Ra_matches_the_FAO56_worked_example",
-    "Terra.Tests.Flora.HydroTests.Ra_has_sensible_values_across_latitudes_and_seasons",
-    "Terra.Tests.Flora.HydroTests.Ra_is_zero_in_polar_night_and_never_negative",
-    "Terra.Tests.Flora.HydroTests.Hargreaves_grows_with_temperature_range_and_mean_temperature",
-    "Terra.Tests.Flora.HydroTests.Effective_rain_follows_the_scs_formula",
-    "Terra.Tests.Flora.HydroTests.System_efficiencies",
-    "Terra.Tests.Flora.LawnCareTests.Plan_has_twelve_consistent_months",
-    "Terra.Tests.Flora.LawnCareTests.Irrigation_gross_equals_net_over_efficiency_and_raises_greenness",
-    "Terra.Tests.Flora.LawnCareTests.Better_systems_use_less_water_for_the_same_result",
-    "Terra.Tests.Flora.LawnCareTests.Irrigation_target_scales_the_water_linearly",
-    "Terra.Tests.Flora.LawnCareTests.Mowings_follow_the_one_third_rule",
-    "Terra.Tests.Flora.LawnCareTests.Greenness_on_a_date_interpolates_between_months",
-    "Terra.Tests.Flora.LawnCareTests.Summer_needs_more_water_and_mowing_than_winter_in_the_north_and_the_reverse_in_the_south"
-   ]
-  },
-  {
-   "id": "FFLORA-22",
-   "module": "M-FLORA",
-   "feature": "Lawn warnings: steep slopes, dormancy, dry months, cutting height range, mesh limit, unneeded irrigation",
-   "tests": [
-    "Terra.Tests.Flora.LawnBuilderTests.Steep_lawn_warns",
-    "Terra.Tests.Flora.LawnBuilderTests.Warm_grass_in_a_cold_climate_warns_about_dormancy",
-    "Terra.Tests.Flora.LawnBuilderTests.Dry_climate_without_irrigation_warns_and_with_irrigation_does_not",
-    "Terra.Tests.Flora.LawnBuilderTests.Mowing_height_outside_the_tolerated_range_warns",
-    "Terra.Tests.Flora.LawnBuilderTests.Triangle_cap_gives_a_warning_with_the_real_edge_length",
-    "Terra.Tests.Flora.LawnBuilderTests.Irrigation_in_a_wet_climate_says_rain_is_enough"
-   ]
-  },
-  {
-   "id": "FFLORA-23",
-   "module": "M-FLORA",
-   "feature": "Individual grass tufts as shared blocks, capped",
-   "tests": [
-    "Terra.Tests.Flora.LawnBuilderTests.Tufts_are_scattered_inside_the_lawn_outside_holes_and_capped",
-    "Terra.Tests.Flora.LawnBuilderTests.Tuft_mesh_is_a_small_shared_block"
-   ]
-  },
-  {
-   "id": "FFLORA-24",
-   "module": "M-FLORA",
-   "feature": "TerrainFloraEdit: records stored on objects, round trip, newer-format and foreign-text refusal, edit effect classification",
-   "tests": [
-    "Terra.Tests.Flora.FloraRecordTests.Tree_record_roundtrips_every_field",
-    "Terra.Tests.Flora.FloraRecordTests.Lawn_record_roundtrips_including_holes_and_unknown_latitude",
-    "Terra.Tests.Flora.FloraRecordTests.Foreign_text_is_refused_with_E1386",
-    "Terra.Tests.Flora.FloraRecordTests.A_newer_format_is_refused_with_E1389",
-    "Terra.Tests.Flora.FloraRecordTests.Validate_accepts_good_and_rejects_bad_records",
-    "Terra.Tests.Flora.FloraRecordTests.Tree_edit_effects_for_numbers",
-    "Terra.Tests.Flora.FloraRecordTests.Tree_edit_effects_for_class_changes",
-    "Terra.Tests.Flora.FloraRecordTests.Lawn_edit_effects",
-    "Terra.Tests.Flora.FloraRecordTests.Changing_kind_is_a_full_rebuild",
-    "Terra.Tests.Flora.FloraRecordTests.Records_become_specs"
-   ]
-  },
-  {
-   "id": "FFLORA-25",
-   "module": "M-FLORA",
-   "feature": "TerrainFloraEdit on several objects: only changed settings are applied; stored trees are reproduced exactly",
-   "tests": [
-    "Terra.Tests.Flora.FloraEditApplyTests.Only_changed_settings_reach_the_record",
-    "Terra.Tests.Flora.FloraEditApplyTests.Settings_round_trip_through_the_record",
-    "Terra.Tests.Flora.FloraEditApplyTests.Several_objects_share_one_edit",
-    "Terra.Tests.Flora.FloraEditApplyTests.Lawn_edits_map_every_field",
-    "Terra.Tests.Flora.FloraEditApplyTests.Choosing_a_season_clears_an_old_explicit_date",
-    "Terra.Tests.Flora.FloraEditApplyTests.Request_and_block_settings_reproduce_the_stored_tree_exactly",
-    "Terra.Tests.Flora.FloraEditApplyTests.Variant_is_part_of_the_record_and_older_records_without_it_still_load",
-    "Terra.Tests.Flora.FloraEditApplyTests.Fixed_variant_overrides_the_position_hash"
-   ]
-  },
-  {
-   "id": "FFLORA-26",
-   "module": "M-FLORA",
-   "feature": "Settings: 33 options with ranges, defaults, validation errors and JSON persistence",
-   "tests": [
-    "Terra.Tests.Flora.FloraSettingsTests.There_are_33_options_with_unique_paths",
-    "Terra.Tests.Flora.FloraSettingsTests.Default_value_is_accepted_and_returned",
-    "Terra.Tests.Flora.FloraSettingsTests.Range_edges_are_accepted_and_outside_is_refused",
-    "Terra.Tests.Flora.FloraSettingsTests.Integer_options_refuse_fractions",
-    "Terra.Tests.Flora.FloraSettingsTests.Text_options_validate_their_content",
-    "Terra.Tests.Flora.FloraSettingsTests.Json_roundtrip_keeps_changed_values_and_is_sorted",
-    "Terra.Tests.Flora.FloraSettingsTests.Json_from_garbage_values_is_refused_and_unknown_keys_are_ignored",
-    "Terra.Tests.Flora.FloraSettingsTests.Derived_objects_carry_the_settings",
-    "Terra.Tests.Flora.FloraSettingsTests.Season_date_uses_explicit_date_then_chosen_season_then_fallback"
-   ]
-  },
-  {
-   "id": "FFLORA-27",
-   "module": "M-FLORA",
-   "feature": "Settings catalogue: English and French labels, tips and keywords for every setting; search finds settings by any word",
-   "tests": [
-    "Terra.Tests.Flora.SettingsCatalogTests.Catalogue_and_options_match_one_to_one",
-    "Terra.Tests.Flora.SettingsCatalogTests.Every_entry_has_english_and_french_text_keywords_and_a_useful_tip",
-    "Terra.Tests.Flora.SettingsCatalogTests.Labels_are_unique_per_language",
-    "Terra.Tests.Flora.SettingsCatalogTests.Searching_a_settings_own_label_finds_it_first_or_near_first",
-    "Terra.Tests.Flora.SettingsCatalogTests.Search_finds_the_expected_setting",
-    "Terra.Tests.Flora.SettingsCatalogTests.Multi_word_queries_need_every_word"
-   ]
-  },
-  {
-   "id": "FFLORA-28",
-   "module": "M-FLORA",
-   "feature": "Messages E1380 to I1404 with English and French text, arguments preserved, invariant numbers",
-   "tests": [
-    "Terra.Tests.Flora.FloraMessageTests.Codes_are_unique_in_the_allocated_range_and_letter_matches_severity",
-    "Terra.Tests.Flora.FloraMessageTests.Template_has_french_and_matching_placeholders",
-    "Terra.Tests.Flora.FloraMessageTests.Catalogue_entries_exist_in_both_language_files_with_the_same_text",
-    "Terra.Tests.Flora.FloraMessageTests.Every_factory_produces_a_message_that_localises_to_french",
-    "Terra.Tests.Flora.FloraMessageTests.Arguments_survive_localisation",
-    "Terra.Tests.Flora.FloraMessageTests.Numbers_in_messages_use_the_invariant_culture",
-    "Terra.Tests.Flora.FloraMessageTests.Catalogue_entries_in_the_json_files_are_exactly_the_template_keys"
-   ]
-  },
-  {
-   "id": "FFLORA-29",
-   "module": "M-FLORA",
-   "feature": "Dialog model: beginner settings first, dropdown labels in both languages, searchable more-settings, species picker ordered by climate",
-   "tests": [
-    "Terra.Tests.Flora.FloraFormTests.Tree_form_shows_the_beginner_settings_first",
-    "Terra.Tests.Flora.FloraFormTests.Lawn_form_has_mixture_mowing_watering_and_stripes_and_the_season",
-    "Terra.Tests.Flora.FloraFormTests.Every_option_appears_in_exactly_one_place_for_some_mode",
-    "Terra.Tests.Flora.FloraFormTests.Rows_have_labels_tips_and_valid_numeric_ranges_in_both_languages",
-    "Terra.Tests.Flora.FloraFormTests.Choice_labels_differ_between_languages",
-    "Terra.Tests.Flora.FloraFormTests.More_settings_are_searchable_and_the_search_filters_only_uncommon_rows",
-    "Terra.Tests.Flora.FloraFormTests.Species_picker_lists_suited_trees_first_for_a_zone_and_filters_by_query",
-    "Terra.Tests.Flora.FloraSupportTests.Plan_rows_have_twelve_months_and_translated_headers",
-    "Terra.Tests.Flora.FloraSupportTests.Suitability_text_follows_the_rating"
-   ]
-  },
-  {
-   "id": "FFLORA-30",
-   "module": "M-FLORA",
-   "feature": "Dialog fits every screen down to 1366 x 768 at 150 percent, scrolls, resizes, has Back and Exit",
-   "tests": [
-    "Terra.Tests.Flora.FloraSupportTests.Dialog_always_fits_the_screen",
-    "Terra.Tests.Flora.FloraSupportTests.Dialog_is_comfortably_large_on_a_big_screen",
-    "Terra.Tests.Flora.UiLayoutGuardTests.Dialog_scrolls_resizes_and_has_back_and_exit",
-    "Terra.Tests.Flora.UiLayoutGuardTests.Dialog_has_no_fixed_size_larger_than_the_clamped_one",
-    "Terra.Tests.Flora.UiLayoutGuardTests.Layout_constants_fit_a_1366_by_768_screen_at_150_percent",
-    "Terra.Tests.Flora.UiLayoutGuardTests.Every_dialog_string_key_exists_in_both_languages"
-   ]
-  },
-  {
-   "id": "FFLORA-31",
-   "module": "M-FLORA",
-   "feature": "Terrain height sampling on a grid with bilinear interpolation, holes and a sample cap",
-   "tests": [
-    "Terra.Tests.Flora.GroundFieldTests.Bilinear_interpolation_is_exact_for_a_plane",
-    "Terra.Tests.Flora.GroundFieldTests.Quadratic_ground_error_shrinks_with_the_step",
-    "Terra.Tests.Flora.GroundFieldTests.Outside_the_box_and_in_holes_the_result_is_nan_or_filled_from_neighbours",
-    "Terra.Tests.Flora.GroundFieldTests.Sample_count_is_capped_by_growing_the_step",
-    "Terra.Tests.Flora.GroundFieldTests.Progress_is_reported_per_row"
-   ]
-  },
-  {
-   "id": "FFLORA-32",
-   "module": "M-FLORA",
-   "feature": "Leaf-shaped transparency maps generated as PNG",
-   "tests": [
-    "Terra.Tests.Flora.LeafTextureTests.Png_is_valid_and_decodes_to_a_mask",
-    "Terra.Tests.Flora.LeafTextureTests.Png_crc_of_a_chunk_is_correct",
-    "Terra.Tests.Flora.LeafTextureTests.Png_rejects_silly_sizes"
-   ]
-  },
-  {
-   "id": "FFLORA-33",
-   "module": "M-FLORA",
-   "feature": "Works in any document unit and anywhere on Earth: unit table, latitude and zone resolution",
-   "tests": [
-    "Terra.Tests.Flora.FloraSupportTests.Unit_factors",
-    "Terra.Tests.Flora.FloraSupportTests.No_unit_system_has_no_length",
-    "Terra.Tests.Flora.FloraSupportTests.Every_unit_name_of_rhino_with_a_length_is_in_the_table",
-    "Terra.Tests.Flora.FloraSupportTests.Latitude_resolution_order",
-    "Terra.Tests.Flora.FloraSupportTests.Zone_resolution",
-    "Terra.Tests.Flora.ModelUnitScaleGuardTests.No_flora_file_uses_raw_unit_scale_calls",
-    "Terra.Tests.Flora.ModelUnitScaleGuardTests.The_shell_converts_units_only_through_the_library_table"
-   ]
-  },
-  {
-   "id": "FFLORA-34",
-   "module": "M-FLORA",
-   "feature": "Rhino shell rules: every object stamped, heavy work on workers with Esc, option labels, Enter accepted, localised prompts",
-   "tests": [
-    "Terra.Tests.Flora.RhinoStampGuardTests.Every_object_added_by_the_shell_goes_through_the_stamp",
-    "Terra.Tests.Flora.RhinoStampGuardTests.Stamp_for_a_flora_kind_has_every_required_key",
-    "Terra.Tests.Flora.BackgroundWorkGuardTests.Worker_code_never_touches_the_document_or_creates_progress_objects",
-    "Terra.Tests.Flora.BackgroundWorkGuardTests.The_lawn_worker_class_uses_only_standalone_data",
-    "Terra.Tests.Flora.BackgroundWorkGuardTests.Heavy_steps_run_through_the_work_runner_with_escape_support",
-    "Terra.Tests.Flora.OptionLabelGuardTests.Options_have_letter_digit_names_and_localised_labels",
-    "Terra.Tests.Flora.AcceptNothingGuardTests.Every_prompt_that_can_be_ended_with_enter_says_so",
-    "Terra.Tests.Flora.LocalisationGuardTests.Command_code_has_no_literal_english_prompts",
-    "Terra.Tests.Flora.LocalisationGuardTests.Dialog_has_no_literal_english_labels",
-    "Terra.Tests.Flora.LocalisationGuardTests.Every_localisation_key_used_by_flora_code_exists_in_both_languages_and_is_translated",
-    "Terra.Tests.Flora.LocalisationGuardTests.Flora_keys_have_the_same_placeholders_in_english_and_french_and_the_french_is_translated"
-   ]
-  },
-  {
-   "id": "FFLORA-35",
-   "module": "M-FLORA",
-   "feature": "Commands, manual and provenance: three commands follow the naming rules, documented in English and French, assets recorded with hashes",
-   "tests": [
-    "Terra.Tests.Flora.PluginIdentityGuardTests.Command_class_follows_the_naming_and_base_class_rules",
-    "Terra.Tests.Flora.PluginIdentityGuardTests.Command_names_are_unique_across_the_plugin",
-    "Terra.Tests.Flora.PluginIdentityGuardTests.Projects_reference_the_library_and_the_solution_contains_it",
-    "Terra.Tests.Flora.PluginIdentityGuardTests.Embedded_resources_are_present_in_the_built_assembly",
-    "Terra.Tests.Flora.ManualGuardTests.Every_command_is_documented_in_the_command_table_and_the_chapter_in_both_languages",
-    "Terra.Tests.Flora.ManualGuardTests.Chapter_exists_with_the_flora_anchor_in_both_languages_and_in_the_html",
-    "Terra.Tests.Flora.ManualGuardTests.Examples_rotate_over_countries_and_no_example_names_one_country_only",
-    "Terra.Tests.Flora.ProvenanceGuardTests.Provenance_records_the_hash_licence_and_origin_of_each_bundled_table",
-    "Terra.Tests.Flora.ProvenanceGuardTests.Provenance_declares_the_module_free_of_third_party_assets",
-    "Terra.Tests.Flora.ProvenanceGuardTests.The_library_never_downloads_anything"
-   ]
-  },
-  {
-   "id": "FFLORA-36",
-   "module": "M-FLORA",
-   "feature": "Mesh primitives and lawn polygons used by all generators are exact (areas, counts, normals)",
-   "tests": [
-    "Terra.Tests.Flora.MeshPrimitiveTests.Frustum_has_two_triangles_per_side",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Frustum_surface_area_matches_the_cone_formula",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Ellipsoid_area_and_triangle_count",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Cone_and_card",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Append_scales_and_offsets_and_keeps_slots",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Normals_are_unit_length",
-    "Terra.Tests.Flora.MeshPrimitiveTests.Normalise_height_shifts_and_scales"
-   ]
-  },
-  {
-   "id": "FFLORA-37",
-   "module": "M-FLORA",
-   "feature": "Guards that keep the module honest: no statement swallowed by a comment, every test traced, Rhino verification steps numbered with what to send back",
-   "tests": [
-    "Terra.Tests.Flora.CommentSwallowGuardTests.Detector_finds_a_swallowed_statement_and_ignores_ordinary_comments",
-    "Terra.Tests.Flora.CommentSwallowGuardTests.No_flora_source_file_swallows_a_statement",
-    "Terra.Tests.Flora.CommentSwallowGuardTests.Every_flora_source_file_exists_and_is_not_empty",
-    "Terra.Tests.Flora.TraceabilityGateTests.Every_flora_row_names_real_tests",
-    "Terra.Tests.Flora.TraceabilityGateTests.Every_flora_test_class_is_traced_by_at_least_one_row",
-    "Terra.Tests.Flora.TraceabilityGateTests.Every_command_and_every_message_code_is_covered_by_a_row",
-    "Terra.Tests.Flora.VerificationDocGuardTests.Rhino_verification_has_numbered_plain_steps_for_every_command",
-    "Terra.Tests.Flora.PluginIdentityGuardTests.Assembly_has_the_plugin_guid_and_description",
-    "Terra.Tests.Flora.PluginIdentityGuardTests.Library_has_no_rhino_dependency_in_its_sources",
-    "Terra.Tests.Flora.BackgroundWorkGuardTests.Extractor_finds_worker_bodies",
-    "Terra.Tests.Flora.BackgroundWorkGuardTests.Terrain_copies_used_on_workers_are_standalone_duplicates",
-    "Terra.Tests.Flora.RhinoStampGuardTests.Flora_objects_are_not_treated_as_user_drawn",
-    "Terra.Tests.Flora.RhinoStampGuardTests.Records_use_the_documented_user_string_keys",
-    "Terra.Tests.Flora.OptionLabelGuardTests.Option_labels_differ_between_languages",
-    "Terra.Tests.Flora.LocalisationGuardTests.Settings_catalogue_texts_exist_in_both_languages_and_choice_labels_in_the_string_tables",
-    "Terra.Tests.Flora.LocalisationGuardTests.Month_names_exist_in_both_languages",
-    "Terra.Tests.Flora.ManualGuardTests.The_chapter_describes_every_common_setting_by_its_label"
-   ]
-  },
-  {
-   "id": "FMAT-01",
-   "module": "M-MATERIALS",
-   "feature": "At least forty PBR materials across ground, water, masonry, roofs, wood, metal, glass, paving and finishes (82 in the library)",
-   "tests": [
-    "Terra.Tests.Materials.LibraryTests.HasAtLeastFortyMaterials",
-    "Terra.Tests.Materials.LibraryTests.HasEveryFamilyTheSpecNames",
-    "Terra.Tests.Materials.LibraryTests.EveryCategoryHasMaterials",
-    "Terra.Tests.Materials.LibraryTests.PhysicalValuesAreSane"
-   ]
-  },
-  {
-   "id": "FMAT-02",
-   "module": "M-MATERIALS",
-   "feature": "Materials are named in English and French, with unique ids and search words",
-   "tests": [
-    "Terra.Tests.Materials.LibraryTests.IdsAreUniqueSlugs",
-    "Terra.Tests.Materials.LibraryTests.NamesExistInBothLanguagesAndAreUnique",
-    "Terra.Tests.Materials.LibraryTests.FindIsCaseInsensitiveAndGetThrows",
-    "Terra.Tests.Materials.LibraryTests.CloneIsDeep"
-   ]
-  },
-  {
-   "id": "FMAT-03",
-   "module": "M-MATERIALS",
-   "feature": "Real sizes: a brick is 21.5 by 7.5 cm and every brick-like pattern has the true aspect ratio",
-   "tests": [
-    "Terra.Tests.Materials.LibraryTests.RealBrickIsTheRightSize",
-    "Terra.Tests.Materials.LibraryTests.BrickLikePatternsHaveTheRealAspectRatio",
-    "Terra.Tests.Materials.LibraryTests.StaggeredPatternsHaveAnEvenNumberOfRows"
-   ]
-  },
-  {
-   "id": "FMAT-04",
-   "module": "M-MATERIALS",
-   "feature": "Selected wall becomes brick: the default material of each surface kind",
-   "tests": [
-    "Terra.Tests.Materials.LibraryTests.DefaultSurfaceMaterialsMatchTheSpecExample",
-    "Terra.Tests.Materials.UvPlannerTests.ServicePreparesTheWholeDecision"
-   ]
-  },
-  {
-   "id": "FMAT-05",
-   "module": "M-MATERIALS",
-   "feature": "Periodic noise primitives repeat exactly and are reproducible on every machine",
-   "tests": [
-    "Terra.Tests.Materials.NoiseTests.HashIsStableAcrossMachines",
-    "Terra.Tests.Materials.NoiseTests.RandIsInUnitIntervalAndRoughlyUniform",
-    "Terra.Tests.Materials.NoiseTests.ValueNoiseRepeatsExactlyWithItsPeriod",
-    "Terra.Tests.Materials.NoiseTests.ValueNoiseIsContinuousAcrossTheTileEdge",
-    "Terra.Tests.Materials.NoiseTests.FbmStaysPeriodicAndNormalised",
-    "Terra.Tests.Materials.NoiseTests.CellsRepeatAndFindTheNearestPoint",
-    "Terra.Tests.Materials.NoiseTests.CellsWithoutJitterAreAGrid",
-    "Terra.Tests.Materials.NoiseTests.NumericHelpersBehave"
-   ]
-  },
-  {
-   "id": "FMAT-06",
-   "module": "M-MATERIALS",
-   "feature": "Seamless tiles: every texture joins its neighbours without a visible step",
-   "tests": [
-    "Terra.Tests.Materials.TextureTests.TilesJoinWithoutASeam"
-   ]
-  },
-  {
-   "id": "FMAT-07",
-   "module": "M-MATERIALS",
-   "feature": "Normal maps are unit length, face outwards and are flat where the height is flat",
-   "tests": [
-    "Terra.Tests.Materials.TextureTests.NormalMapWrapsAndIsUnitLength",
-    "Terra.Tests.Materials.TextureTests.FlatNormalWhereTheHeightIsFlat"
-   ]
-  },
-  {
-   "id": "FMAT-08",
-   "module": "M-MATERIALS",
-   "feature": "Roughness, height and colour maps are alive and match the designed material",
-   "tests": [
-    "Terra.Tests.Materials.TextureTests.MapsAreAlive",
-    "Terra.Tests.Materials.TextureTests.MeanColourMatchesTheDesignedColour",
-    "Terra.Tests.Materials.TextureTests.GoldenStatisticsOfThreeMaterials"
-   ]
-  },
-  {
-   "id": "FMAT-09",
-   "module": "M-MATERIALS",
-   "feature": "Patterns look right: upright brick courses, overlapping roof tiles",
-   "tests": [
-    "Terra.Tests.Materials.TextureTests.BricksAreHorizontalCoursesAndUpright",
-    "Terra.Tests.Materials.TextureTests.RoofTilesOverlapUpward"
-   ]
-  },
-  {
-   "id": "FMAT-10",
-   "module": "M-MATERIALS",
-   "feature": "Baking is deterministic, seed-controlled and cancellable; different materials differ",
-   "tests": [
-    "Terra.Tests.Materials.TextureTests.BakingIsDeterministic",
-    "Terra.Tests.Materials.TextureTests.DifferentMaterialsGiveDifferentPixels",
-    "Terra.Tests.Materials.TextureTests.BakeHonoursCancellation",
-    "Terra.Tests.Materials.TextureTests.LargeBakeWorks"
-   ]
-  },
-  {
-   "id": "FMAT-11",
-   "module": "M-MATERIALS",
-   "feature": "Style: tint keeps lightness, roughness shift and relief apply, bad values are clamped, options convert",
-   "tests": [
-    "Terra.Tests.Materials.TextureTests.TextureSizesAreSnappedAndStylesSanitised",
-    "Terra.Tests.Materials.TextureTests.OptionsConvertToStyle",
-    "Terra.Tests.Materials.TextureTests.PlacementOnlyStylesDoNotChangeThePixels",
-    "Terra.Tests.Materials.TextureTests.TintKeepsLightnessAndMovesTowardsTheColour",
-    "Terra.Tests.Materials.TextureTests.TintChangesTheBakedColourButNotTheRelief",
-    "Terra.Tests.Materials.TextureTests.RoughnessShiftAndReliefApply"
-   ]
-  },
-  {
-   "id": "FMAT-12",
-   "module": "M-MATERIALS",
-   "feature": "Surface analysis from triangles: level, wall, slope, ceiling, mixed, dominant wall direction, bad triangles skipped",
-   "tests": [
-    "Terra.Tests.Materials.SurfaceAnalysisTests.ClassifyByNormal",
-    "Terra.Tests.Materials.SurfaceAnalysisTests.FloorWallAndRoofAreRecognised",
-    "Terra.Tests.Materials.SurfaceAnalysisTests.ABoxIsMixedWithItsWallYaw",
-    "Terra.Tests.Materials.SurfaceAnalysisTests.DegenerateAndInvalidTrianglesAreSkippedAndCounted",
-    "Terra.Tests.Materials.SurfaceAnalysisTests.BoundsAndCentroid",
-    "Terra.Tests.Materials.SurfaceAnalysisTests.LayerNamesGuessTheKindOfSurface"
-   ]
-  },
-  {
-   "id": "FMAT-13",
-   "module": "M-MATERIALS",
-   "feature": "UV mapping in model units: real brick size in millimetres, metres and feet",
-   "tests": [
-    "Terra.Tests.Materials.UvPlannerTests.ABrickWallHasRealBricksInAnyModelUnit",
-    "Terra.Tests.Materials.UvPlannerTests.ScaleHalvesOrDoublesTheCoordinates",
-    "Terra.Tests.Materials.UvPlannerTests.BadUnitsAreRejected"
-   ]
-  },
-  {
-   "id": "FMAT-14",
-   "module": "M-MATERIALS",
-   "feature": "UV mapping by orientation: right-handed wall frame with V up, roof rows along the eaves, ground anchored on the origin, box mapping",
-   "tests": [
-    "Terra.Tests.Materials.UvPlannerTests.WallFrameIsRightHandedWithVUp",
-    "Terra.Tests.Materials.UvPlannerTests.WallTextureStartsWithAWholeBrickAtTheLowerLeft",
-    "Terra.Tests.Materials.UvPlannerTests.RoofRowsRunAlongTheEavesAndCoursesClimbTheSlope",
-    "Terra.Tests.Materials.UvPlannerTests.GroundIsAnchoredOnTheModelOrigin",
-    "Terra.Tests.Materials.UvPlannerTests.BoxMappingPicksTheProjectionByNormal",
-    "Terra.Tests.Materials.UvPlannerTests.RotationTurnsTheFrameAboutTheNormal",
-    "Terra.Tests.Materials.UvPlannerTests.VertexUvsMatchPointwiseUv"
-   ]
-  },
-  {
-   "id": "FMAT-15",
-   "module": "M-MATERIALS",
-   "feature": "Each object starts its pattern at a stable, different place",
-   "tests": [
-    "Terra.Tests.Materials.UvPlannerTests.EachObjectStartsItsPatternSomewhereElseButStably"
-   ]
-  },
-  {
-   "id": "FMAT-16",
-   "module": "M-MATERIALS",
-   "feature": "Sky set of 14 skies with a physically scaled sun in the right direction and compass convention",
-   "tests": [
-    "Terra.Tests.Materials.SkyTests.TheSetHasAtLeastTwelveSkiesWithBothLanguages",
-    "Terra.Tests.Materials.SkyTests.TheBrightestPointIsTheSunInTheRightDirection",
-    "Terra.Tests.Materials.SkyTests.SunAzimuthIsClockwiseFromNorthWithNorthInTheCentre",
-    "Terra.Tests.Materials.SkyTests.SunEnergyMatchesAClearDay"
-   ]
-  },
-  {
-   "id": "FMAT-17",
-   "module": "M-MATERIALS",
-   "feature": "Sky looks like a sky: blue zenith, warm low sun, flat overcast, clouds, night, lit ground, seamless wrap",
-   "tests": [
-    "Terra.Tests.Materials.SkyTests.EverySkyBakesToFiniteNonNegativeValues",
-    "Terra.Tests.Materials.SkyTests.TheImageHasNoSeamAtTheLeftAndRightEdges",
-    "Terra.Tests.Materials.SkyTests.ClearSkyIsBlueAtTheZenithAndWarmAtLowSun",
-    "Terra.Tests.Materials.SkyTests.OvercastIsFlatAndHasNoSunDisc",
-    "Terra.Tests.Materials.SkyTests.PartlyCloudyHasCloudsAndASun",
-    "Terra.Tests.Materials.SkyTests.NightIsDarkAndHasAMoon",
-    "Terra.Tests.Materials.SkyTests.BelowTheHorizonIsALitGround"
-   ]
-  },
-  {
-   "id": "FMAT-18",
-   "module": "M-MATERIALS",
-   "feature": "Sky controls: exposure, determinism, seeds, rolling to model north, sanitising, cancel, preview",
-   "tests": [
-    "Terra.Tests.Materials.SkyTests.ExposureScalesLinearly",
-    "Terra.Tests.Materials.SkyTests.BakingIsDeterministicAndSeedChangesClouds",
-    "Terra.Tests.Materials.SkyTests.BadValuesAreSanitised",
-    "Terra.Tests.Materials.SkyTests.RollingTurnsTheSky",
-    "Terra.Tests.Materials.SkyTests.BakingCanBeCancelled",
-    "Terra.Tests.Materials.SkyTests.PreviewIsAnImageOfTheRightSize"
-   ]
-  },
-  {
-   "id": "FMAT-19",
-   "module": "M-MATERIALS",
-   "feature": "Radiance HDR writer and reader (run-length coding, black and huge values, damaged files)",
-   "tests": [
-    "Terra.Tests.Materials.HdrFormatTests.RoundTripKeepsValuesWithinTheRgbeQuantisation",
-    "Terra.Tests.Materials.HdrFormatTests.HeaderIsStandard",
-    "Terra.Tests.Materials.HdrFormatTests.BlackAndHugeValues",
-    "Terra.Tests.Materials.HdrFormatTests.BadFilesAreRejectedNotCrashed"
-   ]
-  },
-  {
-   "id": "FMAT-20",
-   "module": "M-MATERIALS",
-   "feature": "Natural-language requests in English and French apply the right material to the right scope",
-   "tests": [
-    "Terra.Tests.Materials.NlTests.ApplyRequests",
-    "Terra.Tests.Materials.NlTests.TheReplyLanguageFollowsTheRequest"
-   ]
-  },
-  {
-   "id": "FMAT-21",
-   "module": "M-MATERIALS",
-   "feature": "Natural-language relative sizes, rotation, shine, relief and colour, with thousands separators and out-of-range refusal",
-   "tests": [
-    "Terra.Tests.Materials.NlTests.SizeRequests",
-    "Terra.Tests.Materials.NlTests.ThousandsSeparatorsAndOutOfRangeSizesAreNeverAppliedBlindly",
-    "Terra.Tests.Materials.NlTests.RotationRequests",
-    "Terra.Tests.Materials.NlTests.ShineReliefAndColourRequests",
-    "Terra.Tests.Materials.NlTests.RelativeAdjustmentsCompound"
-   ]
-  },
-  {
-   "id": "FMAT-22",
-   "module": "M-MATERIALS",
-   "feature": "Natural-language undo, sky and list requests",
-   "tests": [
-    "Terra.Tests.Materials.NlTests.UndoRequests",
-    "Terra.Tests.Materials.NlTests.SkyRequests",
-    "Terra.Tests.Materials.NlTests.ListRequests"
-   ]
-  },
-  {
-   "id": "FMAT-23",
-   "module": "M-MATERIALS",
-   "feature": "Natural language is never confidently wrong: negation, ambiguity and nonsense ask instead of acting",
-   "tests": [
-    "Terra.Tests.Materials.NlTests.NegationNeverAppliesTheNegatedMaterial",
-    "Terra.Tests.Materials.NlTests.NegationOfSomethingElseDoesNotBlockTheRequest",
-    "Terra.Tests.Materials.NlTests.NonsenseIsNeverExecuted",
-    "Terra.Tests.Materials.NlTests.AmbiguousMaterialsAskInsteadOfGuessing",
-    "Terra.Tests.Materials.NlTests.OperationsReachTheHostOnlyWhenConfident"
-   ]
-  },
-  {
-   "id": "FMAT-24",
-   "module": "M-MATERIALS",
-   "feature": "Operation registry for the Intent module with examples that parse as their operation",
-   "tests": [
-    "Terra.Tests.Materials.NlTests.EveryOperationHasExamplesThatParseAsThatOperation"
-   ]
-  },
-  {
-   "id": "FMAT-25",
-   "module": "M-MATERIALS",
-   "feature": "Search finds materials and skies by words in English or French",
-   "tests": [
-    "Terra.Tests.Materials.SearchTests.FindsTheMaterialInEitherLanguage",
-    "Terra.Tests.Materials.SearchTests.NoiseWordsFindNothing",
-    "Terra.Tests.Materials.SearchTests.EveryMaterialIsFoundByItsOwnNames",
-    "Terra.Tests.Materials.SearchTests.PickerFiltersByCategoryAndSearch",
-    "Terra.Tests.Materials.SearchTests.SkySearch"
-   ]
-  },
-  {
-   "id": "FMAT-26",
-   "module": "M-MATERIALS",
-   "feature": "Undo state stored on objects survives save and reopen; session history undo and redo",
-   "tests": [
-    "Terra.Tests.Materials.StampAndHistoryTests.StampRoundTripsMaterialStyleAndPlan",
-    "Terra.Tests.Materials.StampAndHistoryTests.DamagedOrForeignStampsAreRejectedSafely",
-    "Terra.Tests.Materials.StampAndHistoryTests.PreviousMaterialRoundTripsAndRejectsGarbage",
-    "Terra.Tests.Materials.StampAndHistoryTests.HistoryUndoRedoAndCapacity"
-   ]
-  },
-  {
-   "id": "FMAT-27",
-   "module": "M-MATERIALS",
-   "feature": "PNG textures round-trip exactly; PBR pack with glTF description for other renderers",
-   "tests": [
-    "Terra.Tests.Materials.PackTests.PngRoundTripsPixelsExactly",
-    "Terra.Tests.Materials.PackTests.GreyPngsAreSmallerThanColourAndDecode",
-    "Terra.Tests.Materials.PackTests.PngEncoderValidatesInput",
-    "Terra.Tests.Materials.PackTests.PackWritesImagesAndGltfDescription"
-   ]
-  },
-  {
-   "id": "FMAT-28",
-   "module": "M-MATERIALS",
-   "feature": "Lit swatches for the window show relief, shine and transparency",
-   "tests": [
-    "Terra.Tests.Materials.PackTests.SwatchesAreLitAndShowTransparency"
-   ]
-  },
-  {
-   "id": "FMAT-29",
-   "module": "M-MATERIALS",
-   "feature": "Messages E1300-W1314 exist in English and French with arguments, and are documented",
-   "tests": [
-    "Terra.Tests.Materials.MessageTests.EveryMessageHasEnglishAndFrench",
-    "Terra.Tests.Materials.MessageTests.CodesAreInTheReservedRangeAndSeverityMatchesTheLetter",
-    "Terra.Tests.Materials.MessageTests.EveryCodeOfTheModuleIsListedInTheDocument",
-    "Terra.Tests.Materials.MessageTests.TheFactoryListIsComplete"
-   ]
-  },
-  {
-   "id": "FMAT-30",
-   "module": "M-MATERIALS",
-   "feature": "Every UI string has English and French, option names are letters and digits, panel group and buttons",
-   "tests": [
-    "Terra.Tests.Materials.CatalogTests.EveryMaterialKeyUsedInCodeExistsInBothLanguages",
-    "Terra.Tests.Materials.CatalogTests.CatalogsStayInStepAndFrenchIsReallyFrench",
-    "Terra.Tests.Materials.CatalogTests.OptionNamesAreLettersAndDigitsInBothLanguages",
-    "Terra.Tests.Materials.CatalogTests.PanelHasTheMaterialsGroup"
-   ]
-  },
-  {
-   "id": "FMAT-31",
-   "module": "M-MATERIALS",
-   "feature": "Sixteen settings in the searchable catalog with tips, defaults, ranges and job round trip",
-   "tests": [
-    "Terra.Tests.Materials.SettingsTests.EverySettingIsInTheCatalogWithBothLanguages",
-    "Terra.Tests.Materials.SettingsTests.SettingsAreSearchableInBothLanguages",
-    "Terra.Tests.Materials.SettingsTests.DefaultsAreTheDocumentedOnes",
-    "Terra.Tests.Materials.SettingsTests.JobJsonRoundTripsTheOptions",
-    "Terra.Tests.Materials.SettingsTests.OutOfRangeNumbersAreRefused",
-    "Terra.Tests.Materials.SettingsTests.BadTextsAreRefused",
-    "Terra.Tests.Materials.SettingsTests.GoodValuesAreAccepted"
-   ]
-  },
-  {
-   "id": "FMAT-32",
-   "module": "M-MATERIALS",
-   "feature": "Material window rules: sliders, tint list, window sized for 1366x768 at 150 percent",
-   "tests": [
-    "Terra.Tests.Materials.SettingsTests.DialogSlidersMapBothWays",
-    "Terra.Tests.Materials.SettingsTests.TintListMatchesColoursAndIsBilingual",
-    "Terra.Tests.Materials.SettingsTests.TheWindowFitsEveryScreenAndKeepsScrollRoom",
-    "Terra.Tests.Materials.SettingsTests.DescriptionIsInvariantAndBilingual",
-    "Terra.Tests.Materials.GuardTests.TheWindowScrollsResizesAndHasClose"
-   ]
-  },
-  {
-   "id": "FMAT-33",
-   "module": "M-MATERIALS",
-   "feature": "Guards: no swallowed statements, AcceptNothing, no English literals, unit conversion only in RhinoUnits, work on the worker",
-   "tests": [
-    "Terra.Tests.Materials.GuardTests.NoStatementIsSwallowedByALineComment",
-    "Terra.Tests.Materials.GuardTests.EveryGetObjectGetOptionAndGetStringOfferingEnterAcceptsNothing",
-    "Terra.Tests.Materials.GuardTests.PromptsAreCatalogKeysNotEnglishLiterals",
-    "Terra.Tests.Materials.GuardTests.OnlyRhinoUnitsConvertsUnits",
-    "Terra.Tests.Materials.GuardTests.HeavyBakingRunsOnTheWorkerAndProgressIsNeverMadeOnIt"
-   ]
-  },
-  {
-   "id": "FMAT-34",
-   "module": "M-MATERIALS",
-   "feature": "The library is Rhino independent, .NET Framework safe, invariant culture, nothing country specific",
-   "tests": [
-    "Terra.Tests.Materials.GuardTests.TheLibraryIsRhinoIndependentAndNetFrameworkSafe",
-    "Terra.Tests.Materials.GuardTests.RegexesAreCultureInvariant",
-    "Terra.Tests.Materials.GuardTests.NoCityOrCountryIsHardCodedInTheModule",
-    "Terra.Tests.Materials.LibraryTests.NothingIsSpecificToOneCountry"
-   ]
-  },
-  {
-   "id": "FMAT-35",
-   "module": "M-MATERIALS",
-   "feature": "Commands TerrainMaterial and TerrainSky are in the plug-in, the solution and the references",
-   "tests": [
-    "Terra.Tests.Materials.GuardTests.TheCommandsAreRegisteredAndCompiledIn"
-   ]
-  },
-  {
-   "id": "FMAT-36",
-   "module": "M-MATERIALS",
-   "feature": "Manual chapter in English and French lists every material, sky and command, with examples from several countries",
-   "tests": [
-    "Terra.Tests.Materials.DocumentationTests.BothManualsDocumentTheCommandsAndEveryMaterialAndSky",
-    "Terra.Tests.Materials.DocumentationTests.ManualExamplesRotateOverCountries",
-    "Terra.Tests.Materials.DocumentationTests.ManualHeadingsAreTheSameInBothLanguages"
-   ]
-  },
-  {
-   "id": "FMAT-37",
-   "module": "M-MATERIALS",
-   "feature": "Provenance of generated assets and the Rhino verification steps",
-   "tests": [
-    "Terra.Tests.Materials.DocumentationTests.ProvenanceRecordsTheGeneratedAssets",
-    "Terra.Tests.Materials.DocumentationTests.VerificationStepsForRhinoExist"
-   ]
-  },
-  {
-   "id": "FMAT-38",
-   "module": "M-MATERIALS",
-   "feature": "Traceability rows name real tests and every test class of the module is covered",
-   "tests": [
-    "Terra.Tests.Materials.TraceabilityTests.EveryFeatureRowNamesRealTests",
-    "Terra.Tests.Materials.TraceabilityTests.EveryPublicTestMethodOfTheModuleIsReferencedOrIsAHelper"
-   ]
-  },
-  {
-   "id": "FMAT-39",
-   "module": "M-MATERIALS",
-   "feature": "Headless command line: terra materials list, bake, ask, skies, sky",
-   "tests": [
-    "Terra.Tests.Materials.CommandLineTests.ListFiltersAndSpeaksFrench",
-    "Terra.Tests.Materials.CommandLineTests.BakeWritesThePack",
-    "Terra.Tests.Materials.CommandLineTests.AskShowsHowARequestIsUnderstood",
-    "Terra.Tests.Materials.CommandLineTests.SkiesAndSkyFiles",
-    "Terra.Tests.Materials.CommandLineTests.UnknownCommandPrintsUsage"
-   ]
-  }
- ],
- "schema": 1,
- "module": "M2 Sun and shadow (Terra.Sun)",
- "items": [
-  {
-   "id": "F2-01",
-   "title": "NREL SPA solar position for any place and instant, matching pvlib to 1e-8 degree and the NREL worked example",
-   "tests": [
-    "Terra.Tests.Sun.SpaTests.MatchesPvlibToOneHundredMillionthOfADegree",
-    "Terra.Tests.Sun.SpaTests.KnownEphemerisValues"
-   ]
-  },
-  {
-   "id": "F2-02",
-   "title": "Delta T polynomials (years -1999 to 3000 and beyond)",
-   "tests": [
-    "Terra.Tests.Sun.SpaTests.DeltaTMatchesPvlibPolynomials"
-   ]
-  },
-  {
-   "id": "F2-03",
-   "title": "Sunrise, sunset, solar noon, solar midnight as exact roots of the SPA elevation",
-   "tests": [
-    "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
-    "Terra.Tests.Sun.SunEventTests.SunriseIsBeforeNoonBeforeSunsetAtMidLatitudes",
-    "Terra.Tests.Sun.SunEventTests.TransitsAreAboutADayApartAndNoonIsTheHighestPoint",
-    "Terra.Tests.Sun.SpaTests.SunriseSunsetAlgorithmOfThePaperAgreesWithRootFindingWithinSeconds",
-    "Terra.Tests.Sun.SunEventTests.DayLengthChangesWithTheSeasonsAndFlipsInTheSouthernHemisphere",
-    "Terra.Tests.Sun.SunEventTests.LocalTimeAndUtcAreConsistent"
-   ]
-  },
-  {
-   "id": "F2-04",
-   "title": "Civil, nautical, astronomical twilight, blue hour and golden hour times",
-   "tests": [
-    "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
-    "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard"
-   ]
-  },
-  {
-   "id": "F2-05",
-   "title": "Polar day, polar night, midnight sun, poles, antimeridian",
-   "tests": [
-    "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard",
-    "Terra.Tests.Sun.SunEventTests.PolesHaveOneSunriseAndOneSunsetPerYearAroundTheEquinoxes",
-    "Terra.Tests.Sun.SunEventTests.GrazingMidnightSunIsDetected",
-    "Terra.Tests.Sun.SunEventTests.AntimeridianPlacesGetSensibleTimes",
-    "Terra.Tests.Sun.SunEventTests.EquatorHasTwelveHourDays",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.PolesAndTheAntimeridianAreValidPlaces"
-   ]
-  },
-  {
-   "id": "F2-06",
-   "title": "Time zone rules and daylight saving from the bundled IANA database for every zone and any year",
-   "tests": [
-    "Terra.Tests.Sun.TimeZoneTests.EveryBundledZoneMatchesPythonZoneinfoOfTheSameRelease",
-    "Terra.Tests.Sun.TimeZoneTests.LocalTimesAreResolvedLikeZoneinfoIncludingGapsAndOverlaps",
-    "Terra.Tests.Sun.TimeZoneTests.FamousZones",
-    "Terra.Tests.Sun.TimeZoneTests.SpringForwardDayHasTwentyThreeHoursAndTheGapTimeMovesForward",
-    "Terra.Tests.Sun.TimeZoneTests.SamoaSkippedADayInDecember2011",
-    "Terra.Tests.Sun.TimeZoneTests.CaseInsensitiveIdsAndFixedOffsetIds",
-    "Terra.Tests.Sun.TimeZoneTests.NauticalZoneFollowsTheLongitude"
-   ]
-  },
-  {
-   "id": "F2-07",
-   "title": "Time zone for any place: named, nearest representative place, longitude fallback, with confidence",
-   "tests": [
-    "Terra.Tests.Sun.TimeZoneTests.NearestZoneOfWellKnownPlaces",
-    "Terra.Tests.Sun.TimeZoneTests.AustinGetsTheRulesOfCentralTime",
-    "Terra.Tests.Sun.TimeZoneTests.NamedZoneWinsAndOpenSeaFallsBackToTheNauticalZone",
-    "Terra.Tests.Sun.TimeZoneTests.ZoneTabCoordinatesParse",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.ManualPlaceResolvesTheZoneOfAnyCityInTheWorld",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.BadZoneNameFallsBackToTheNearestAndSaysSo",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.OpenSeaUsesTheLongitudeAndWarns",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.DocumentZoneIsUsedWhenTheSettingIsEmpty"
-   ]
-  },
-  {
-   "id": "F2-08",
-   "title": "Shadow casting on document geometry: BVH ray tracing, ground shadow maps, outlines",
-   "tests": [
-    "Terra.Tests.Sun.ShadowTests.BoxMeshIsClosedOrientedAndHasPositiveVolume",
-    "Terra.Tests.Sun.ShadowTests.BvhAgreesWithBruteForceOnRandomTrianglesAndRays",
-    "Terra.Tests.Sun.ShadowTests.ShadowOfABoxHasTheLengthHeightOverTanElevation",
-    "Terra.Tests.Sun.ShadowTests.ShadowOutlineAreaMatchesTheShadowedArea",
-    "Terra.Tests.Sun.ShadowTests.ShadowOutlinesOfAShadowWithAHoleKeepTheHoleClockwise",
-    "Terra.Tests.Sun.ShadowTests.NoShadowAtNightOrFromGeometryBehindTheSun",
-    "Terra.Tests.Sun.ShadowTests.ResultIsIndependentOfThreads"
-   ]
-  },
-  {
-   "id": "F2-09",
-   "title": "Shadows on terrain and shading of faces of document meshes",
-   "tests": [
-    "Terra.Tests.Sun.ShadowTests.ShadowOnTerrainFollowsTheSlope",
-    "Terra.Tests.Sun.ShadowTests.FaceShadingMarksShadowedFacesAndFacesAwayFromTheSun",
-    "Terra.Tests.Sun.SunWizardAndResultTests.PatchesCoverOnlyShadowedCellsAndStayOnTheGround",
-    "Terra.Tests.Sun.ShadowTests.UnweldedShadedCopySitsAboveTheOriginalBySomeOffset"
-   ]
-  },
-  {
-   "id": "F2-10",
-   "title": "Facade and roof sun hours over a day or a period",
-   "tests": [
-    "Terra.Tests.Sun.SunStudyTests.ScheduleSumsToTheLengthOfTheSunnyWindowExactly",
-    "Terra.Tests.Sun.SunStudyTests.MinimumElevationAndHourWindowCutTheSchedule",
-    "Terra.Tests.Sun.SunStudyTests.PolarDayHasTwentyFourHoursAndPolarNightNone",
-    "Terra.Tests.Sun.SunStudyTests.DaylightSavingDaysAreTwentyThreeAndTwentyFiveHoursLong",
-    "Terra.Tests.Sun.SunStudyTests.EastWallOnTheEquatorAtTheEquinoxGetsSixHoursOfMorningSun",
-    "Terra.Tests.Sun.SunStudyTests.SouthFacadeGetsMoreSunInWinterAtMidLatitudesAndNorthFacadeNone",
-    "Terra.Tests.Sun.SunStudyTests.SouthernHemisphereFacadeFacesNorth",
-    "Terra.Tests.Sun.SunStudyTests.RotatingNorthRotatesTheResult",
-    "Terra.Tests.Sun.SunStudyTests.ANeighbourWallReducesTheSunHours",
-    "Terra.Tests.Sun.SunStudyTests.RoofReceivesAllTheSunWhenNothingIsAbove",
-    "Terra.Tests.Sun.SunStudyTests.PeriodStudyAddsDaysAndDailyMeansMatch",
-    "Terra.Tests.Sun.SunStudyTests.ResultDoesNotDependOnTheNumberOfThreads",
-    "Terra.Tests.Sun.SunStudyTests.SamplerCoversTheSurfaceOnceWithTheRightFaces",
-    "Terra.Tests.Sun.SunStudyTests.SummaryAndFractionAreAreaWeighted",
-    "Terra.Tests.Sun.SunWizardAndResultTests.HoursPerTriangleAndMeshColoursFollowTheResult",
-    "Terra.Tests.Sun.SunWizardAndResultTests.HoursReportCountsClassesThatAddUpToAHundredPercent",
-    "Terra.Tests.Sun.SunWizardAndResultTests.ColourRampIsMonotonicInLuminanceAndTheLegendIsNice"
-   ]
-  },
-  {
-   "id": "F2-11",
-   "title": "Study planner: sampling density, time step and ray budget chosen from the model size, with a message when coarsened",
-   "tests": [
-    "Terra.Tests.Sun.SunStudyTests.PlannerCoarsensHugeStudiesAndSaysSo",
-    "Terra.Tests.Sun.SunStudyTests.SpacingAndCellAreChosenFromTheModelSize",
-    "Terra.Tests.Sun.SunStudyTests.LargeSceneBuildsAndTracesQuickly"
-   ]
-  },
-  {
-   "id": "F2-12",
-   "title": "Sun path diagram: data, three projections, SVG, flat and dome geometry, skyline overlay",
-   "tests": [
-    "Terra.Tests.Sun.SunPathTests.ProjectionPutsTheHorizonOnTheUnitCircleAndTheZenithAtTheCentre",
-    "Terra.Tests.Sun.SunPathTests.StereographicIsConformalSoRingsAreAtTanHalfTheZenithAngle",
-    "Terra.Tests.Sun.SunPathTests.ModelHasCurvesForEveryMonthAndTheFourSolarTerms",
-    "Terra.Tests.Sun.SunPathTests.SouthernHemisphereCurvesCulminateInTheNorth",
-    "Terra.Tests.Sun.SunPathTests.PolarSitesDrawWholeDaySpiralsOrNothing",
-    "Terra.Tests.Sun.SunPathTests.SvgIsDeterministicWellFormedAndLocalised",
-    "Terra.Tests.Sun.SunPathTests.SvgOptionsChangeTheDrawing",
-    "Terra.Tests.Sun.SunPathTests.ResultLinesFlatChartLiesInThePlaneAndPointsNorthAlongTheNorthVector",
-    "Terra.Tests.Sun.SunPathTests.ResultLinesDomeLiesOnTheSphereAndAboveTheGround",
-    "Terra.Tests.Sun.ShadowTests.HorizonProfileSeesABuildingAtItsAngle"
-   ]
-  },
-  {
-   "id": "F2-13",
-   "title": "TerrainSun dialog flow: three pages, Back/Next/Exit, validation, live summary, zone list",
-   "tests": [
-    "Terra.Tests.Sun.SunWizardAndResultTests.ThreePagesWithBackAndTheNameOfTheActionOnTheLastButton",
-    "Terra.Tests.Sun.SunWizardAndResultTests.RestoreFinishesOnThePageOfActions",
-    "Terra.Tests.Sun.SunWizardAndResultTests.PagesAreValidatedBeforeMovingOn",
-    "Terra.Tests.Sun.SunWizardAndResultTests.EveryActionShowsOnlyTheFieldsItNeeds",
-    "Terra.Tests.Sun.SunWizardAndResultTests.ManualFieldsAppearOnlyWhenManual",
-    "Terra.Tests.Sun.SunWizardAndResultTests.LiveSummaryDescribesTheSunInBothLanguagesOrTheProblem",
-    "Terra.Tests.Sun.SunWizardAndResultTests.ZoneChoicesPutTheNearestZonesFirstAndListEveryPlaceOnce",
-    "Terra.Tests.Sun.SunGuardTests.UiLayout_DialogScrollsHasBackAndExitAndFitsASmallScreenAtLargeText"
-   ]
-  },
-  {
-   "id": "F2-14",
-   "title": "Rhino sun values: azimuth, altitude, north, standard zone plus daylight saving",
-   "tests": [
-    "Terra.Tests.Sun.SunWizardAndResultTests.HostValuesSplitTheZoneIntoStandardTimeAndSaving",
-    "Terra.Tests.Sun.SunWizardAndResultTests.StandardOffsetIsFoundInBothHemispheres"
-   ]
-  },
-  {
-   "id": "F2-15",
-   "title": "Geo-specific automated realistic-light render series 'Picture n of m': plans, captions, files, manifests",
-   "tests": [
-    "Terra.Tests.Sun.LightSeriesTests.DayStoryTellsTheWholeDayInOrder",
-    "Terra.Tests.Sun.LightSeriesTests.CaptionsCountPicturesInBothLanguages",
-    "Terra.Tests.Sun.LightSeriesTests.FileNamesSortInPictureOrderAndAreSafe",
-    "Terra.Tests.Sun.LightSeriesTests.EqualStepsSpreadEvenlyBetweenSunriseAndSunset",
-    "Terra.Tests.Sun.LightSeriesTests.EveryMinutesStartsOnTheClockGrid",
-    "Terra.Tests.Sun.LightSeriesTests.ClockTimesAreKeptInOrderInTheLocalTimeOfTheZone",
-    "Terra.Tests.Sun.LightSeriesTests.TwelveMonthsGiveNoonOnThe21st",
-    "Terra.Tests.Sun.LightSeriesTests.PolarDayFallsBackToTheHeightOfTheSun",
-    "Terra.Tests.Sun.LightSeriesTests.PolarNightGivesOnlyTheMiddayTwilight",
-    "Terra.Tests.Sun.LightSeriesTests.SummerAtHighLatitudeHasNoBlueHourButStillTellsTheDay",
-    "Terra.Tests.Sun.LightSeriesTests.ManifestsAreStableAndValid",
-    "Terra.Tests.Sun.LightSeriesTests.ClockTimesAcrossTheSpringForwardGapAreMovedForward"
-   ]
-  },
-  {
-   "id": "F2-16",
-   "title": "Light colour temperature, intensity and exposure by sun height",
-   "tests": [
-    "Terra.Tests.Sun.LightSeriesTests.LightGetsWarmerAndWeakerTowardsTheHorizon",
-    "Terra.Tests.Sun.LightModelTests.AirMassMatchesKastenYoungAnchors",
-    "Terra.Tests.Sun.LightModelTests.DirectIntensityIsOneAtTheZenithZeroBelowTheHorizonAndMonotonic",
-    "Terra.Tests.Sun.LightModelTests.ColourTemperatureCurveIsWarmLowAndBlueBelowTheHorizon",
-    "Terra.Tests.Sun.LightModelTests.PlanckianColourOfD65IsNearWhite",
-    "Terra.Tests.Sun.LightModelTests.PlanckianColoursFollowTheLocus",
-    "Terra.Tests.Sun.LightModelTests.KimLocusMatchesTheStandardIlluminantChromaticities",
-    "Terra.Tests.Sun.LightModelTests.ExposureFallsFromBrightSunToTwilight"
-   ]
-  },
-  {
-   "id": "F2-17",
-   "title": "North angle from the Earth anchor, or from model rotation plus CRS grid convergence",
-   "tests": [
-    "Terra.Tests.Sun.SunFrameAndSiteTests.DirectionsOfTheCompassWhenModelYIsNorth",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.NorthAngleIsCounterClockwiseFromModelY",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.SkyAnglesRoundTripThroughModelVectors",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.ModelNorthVectorGivesTheFrameAndMatchesRhinoAnchorConvention",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.GridConvergenceOfLambert93AtMentonMatchesTheDocumentedValue",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.ConvergenceMovesTheSunInTheModelBySameAngle",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.AnchorOfTheRhinoFileIsUsedInAutoMode",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.TerrainBuilderStampGivesPlaceAndNorthWhenThereIsNoAnchor",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.NamedZoneAndManualNorthWin",
-    "Terra.Tests.Sun.SunFrameAndSiteTests.UnknownPlaceIsABlockingMessageNotACountryDefault"
-   ]
-  },
-  {
-   "id": "F2-18",
-   "title": "Southern-hemisphere seasons, solstices, equinoxes and zenith passages",
-   "tests": [
-    "Terra.Tests.Sun.SeasonTests.MatchesPublishedAstronomicalSeasons",
-    "Terra.Tests.Sun.SeasonTests.SouthernHemisphereHasOppositeSeasons",
-    "Terra.Tests.Sun.SeasonTests.SeasonAtADate",
-    "Terra.Tests.Sun.SeasonTests.SolsticeNoonSunHeightsDifferByFortySevenDegreesTilt",
-    "Terra.Tests.Sun.SeasonTests.ZenithPassagesInTheTropics",
-    "Terra.Tests.Sun.LightSeriesTests.FourSeasonsAreNamedForTheHemisphere"
-   ]
-  },
-  {
-   "id": "F2-19",
-   "title": "Date and time input in EN and FR forms, with messages naming the setting",
-   "tests": [
-    "Terra.Tests.Sun.SunInputTests.DatesAreReadInEveryDocumentedForm",
-    "Terra.Tests.Sun.SunInputTests.InvalidDatesAreRejected",
-    "Terra.Tests.Sun.SunInputTests.ClockTimesAreRead",
-    "Terra.Tests.Sun.SunInputTests.InvalidClockTimesAreRejected",
-    "Terra.Tests.Sun.SunInputTests.ReadSettingsGivesDatesAndPeriods",
-    "Terra.Tests.Sun.SunInputTests.ProblemsAreReportedAsMessagesWithTheSettingName",
-    "Terra.Tests.Sun.SunInputTests.SeriesTimesAreNormalised",
-    "Terra.Tests.Sun.SunInputTests.MonthNamesInBothLanguages"
-   ]
-  },
-  {
-   "id": "F2-20",
-   "title": "Settings catalog: 30 Sun.* settings with EN/FR labels, tips, keywords, ranges, presets, groups",
-   "tests": [
-    "Terra.Tests.Sun.SunSettingsTests.EveryPropertyIsAJobOptionWithACatalogEntryAndNoFallbackText",
-    "Terra.Tests.Sun.SunSettingsTests.OptionNamesAreLettersAndDigitsOnly",
-    "Terra.Tests.Sun.SunSettingsTests.SunSettingsAreFoundByTheSettingsSearchInBothLanguages",
-    "Terra.Tests.Sun.SunSettingsTests.DefaultsAreSensibleAndCountryNeutral",
-    "Terra.Tests.Sun.SunSettingsTests.JobJsonRoundTripsTheSunSection",
-    "Terra.Tests.Sun.SunSettingsTests.NumbersAreRangeChecked",
-    "Terra.Tests.Sun.SunSettingsTests.ChoicesAndTextCanBeSetByName",
-    "Terra.Tests.Sun.SunSettingsTests.PlaceSettingsAreProjectSpecificAndStayOutOfPresets",
-    "Terra.Tests.Sun.SunSettingsTests.SunSettingsBelongToTheStyleComponentAndHaveAGroupTitle",
-    "Terra.Tests.Sun.SunSettingsTests.CoreEnumsMirrorTheLibraryEnumsByNameAndOrder",
-    "Terra.Tests.Sun.SunSettingsTests.SettingsReferenceOfTheManualListsTheSunSettings"
-   ]
-  },
-  {
-   "id": "F2-21",
-   "title": "English and French strings and messages 1100-1109",
-   "tests": [
-    "Terra.Tests.Sun.SunLocalisationTests.TheWholeStringTableIsCompleteInBothLanguages",
-    "Terra.Tests.Sun.SunLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
-    "Terra.Tests.Sun.SunLocalisationTests.SeveritiesAndCodesFollowTheLetter",
-    "Terra.Tests.Sun.SunLocalisationTests.LiteralKeysUsedInSourcesAllExist",
-    "Terra.Tests.Sun.SunLocalisationTests.DynamicKeysExistForEveryValue",
-    "Terra.Tests.Sun.SunLocalisationTests.FormatKeysTakeTheArgumentsTheCodePasses",
-    "Terra.Tests.Sun.SunWizardAndResultTests.ReportsAreWordedInBothLanguages"
-   ]
-  },
-  {
-   "id": "F2-22",
-   "title": "Source guards: comments, option labels, AcceptNothing, no English literals, unit table, background work, stamps, net48 APIs, culture, determinism",
-   "tests": [
-    "Terra.Tests.Sun.SunGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
-    "Terra.Tests.Sun.SunGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
-    "Terra.Tests.Sun.SunGuardTests.AcceptNothing_EveryPromptThatOffersEnterAcceptsIt",
-    "Terra.Tests.Sun.SunGuardTests.NoEnglishLiteralInAPromptOrAMessageLine",
-    "Terra.Tests.Sun.SunGuardTests.ModelUnitScale_UnitsComeFromTheOneTable",
-    "Terra.Tests.Sun.SunGuardTests.BackgroundWork_HeavyStepsRunInsideTheWorkerAndProgressIsNotCreatedThere",
-    "Terra.Tests.Sun.SunGuardTests.StampKeys_ObjectsAreAddedOnlyThroughTheStampedHelpers",
-    "Terra.Tests.Sun.SunGuardTests.Net48_TheLibraryUsesOnlyApisThatExistOnNetFramework",
-    "Terra.Tests.Sun.SunGuardTests.InvariantCulture_NumbersAreFormattedAndParsedWithoutTheComputerCulture",
-    "Terra.Tests.Sun.SunGuardTests.Deterministic_OutputBytesDoNotDependOnTheInterfaceLanguageOrTheComputerCulture",
-    "Terra.Tests.Sun.SunGuardTests.PluginAssemblyIdentity_CommandsAreRegisteredByEnglishName"
-   ]
-  },
-  {
-   "id": "F2-23",
-   "title": "Manual chapter EN/FR, commands documented, verification steps, message codes, provenance, traceability",
-   "tests": [
-    "Terra.Tests.Sun.SunDocsTests.ManualHasTheSunChapterInBothLanguages",
-    "Terra.Tests.Sun.SunDocsTests.EveryCommandIsInTheCommandTableInBothLanguagesAndMappedToTheChapter",
-    "Terra.Tests.Sun.SunDocsTests.RhinoVerificationStepsNameEveryCommandAndCoverEveryAction",
-    "Terra.Tests.Sun.SunDocsTests.MessageCodesAndProvenanceAreRecorded",
-    "Terra.Tests.Sun.SunDocsTests.TraceabilityRowsNameRealTestsAndCoverEveryTest"
-   ]
-  }
- ]
+  "version": 1,
+  "rows": [
+    {
+      "id": "FFLORA-01",
+      "module": "M-FLORA",
+      "feature": "Species table: 91 species of all inhabited continents with English and French names, form, phenology, crown, trunk, climate zones",
+      "tests": [
+        "Terra.Tests.Flora.SpeciesTableTests.Table_has_at_least_90_species_with_unique_ids",
+        "Terra.Tests.Flora.SpeciesTableTests.Species_row_is_internally_consistent",
+        "Terra.Tests.Flora.SpeciesTableTests.Form_leaf_method_combinations_make_sense",
+        "Terra.Tests.Flora.SpeciesTableTests.All_five_climate_families_and_all_origins_are_covered",
+        "Terra.Tests.Flora.SpeciesTableTests.Every_form_phenology_and_leaf_kind_is_present"
+      ]
+    },
+    {
+      "id": "FFLORA-02",
+      "module": "M-FLORA",
+      "feature": "Species search by common name in English or French, Latin name, ignoring accents and case",
+      "tests": [
+        "Terra.Tests.Flora.SpeciesTableTests.Search_finds_species_in_both_languages_ignoring_accents_and_case",
+        "Terra.Tests.Flora.SpeciesTableTests.Search_exact_name_ranks_first",
+        "Terra.Tests.Flora.SpeciesTableTests.Find_accepts_id_or_latin_name_and_rejects_unknown",
+        "Terra.Tests.Flora.SpeciesTableTests.Search_empty_returns_everything_sorted_and_nonsense_returns_nothing"
+      ]
+    },
+    {
+      "id": "FFLORA-03",
+      "module": "M-FLORA",
+      "feature": "Koppen-Geiger climate classification from monthly normals for any place (labelled test matrix on six continents)",
+      "tests": [
+        "Terra.Tests.Flora.KoppenTests.Classify_matches_the_expected_zone",
+        "Terra.Tests.Flora.KoppenTests.Hemisphere_flip_of_a_climate_gives_the_same_zone",
+        "Terra.Tests.Flora.KoppenTests.FromLatitude_gives_the_band_default",
+        "Terra.Tests.Flora.KoppenTests.Preset_climates_classify_back_to_their_zone_in_both_hemispheres"
+      ]
+    },
+    {
+      "id": "FFLORA-04",
+      "module": "M-FLORA",
+      "feature": "Species suitability for a climate zone and recommendation lists",
+      "tests": [
+        "Terra.Tests.Flora.KoppenTests.Species_suitability",
+        "Terra.Tests.Flora.KoppenTests.Related_zone_family_counts_as_related",
+        "Terra.Tests.Flora.KoppenTests.Recommend_returns_suitable_species_best_first",
+        "Terra.Tests.Flora.KoppenTests.Recommend_filters_by_form_and_height"
+      ]
+    },
+    {
+      "id": "FFLORA-05",
+      "module": "M-FLORA",
+      "feature": "Seasons follow the hemisphere: leaves, colour, bare winter trees, evergreen, deciduous conifer, semi-evergreen and dry-season deciduous",
+      "tests": [
+        "Terra.Tests.Flora.SeasonTests.Season_of_follows_hemisphere",
+        "Terra.Tests.Flora.SeasonTests.Representative_date_lies_in_the_requested_season",
+        "Terra.Tests.Flora.SeasonTests.Deciduous_tree_is_bare_in_northern_winter_and_full_in_summer",
+        "Terra.Tests.Flora.SeasonTests.Same_tree_in_the_south_has_opposite_seasons",
+        "Terra.Tests.Flora.SeasonTests.Autumn_leaves_change_colour_before_they_fall",
+        "Terra.Tests.Flora.SeasonTests.Evergreen_keeps_its_leaves_all_year",
+        "Terra.Tests.Flora.SeasonTests.Larch_is_a_deciduous_conifer",
+        "Terra.Tests.Flora.SeasonTests.Semi_evergreen_never_drops_below_its_floor",
+        "Terra.Tests.Flora.SeasonTests.Dry_deciduous_loses_leaves_in_the_dry_season_only",
+        "Terra.Tests.Flora.SeasonTests.Spring_comes_later_at_higher_latitude"
+      ]
+    },
+    {
+      "id": "FFLORA-06",
+      "module": "M-FLORA",
+      "feature": "Blossom and fruit windows by species, latitude and hemisphere; state changes smoothly through the year for every species",
+      "tests": [
+        "Terra.Tests.Flora.SeasonTests.Cherry_blossom_comes_in_spring_in_both_hemispheres",
+        "Terra.Tests.Flora.SeasonTests.Fruit_follows_flowers",
+        "Terra.Tests.Flora.SeasonTests.State_is_bounded_and_changes_smoothly_through_the_year_at_all_latitudes",
+        "Terra.Tests.Flora.SeasonTests.State_key_is_stable_and_distinguishes_looks"
+      ]
+    },
+    {
+      "id": "FFLORA-07",
+      "module": "M-FLORA",
+      "feature": "Height and age relation (Chapman-Richards growth curve)",
+      "tests": [
+        "Terra.Tests.Flora.TreeGrowthTests.Mature_age_gives_ninety_percent_of_typical_height",
+        "Terra.Tests.Flora.TreeGrowthTests.Height_age_is_monotone_and_invertible"
+      ]
+    },
+    {
+      "id": "FFLORA-08",
+      "module": "M-FLORA",
+      "feature": "Parametric stochastic L-system engine with a 3D turtle",
+      "tests": [
+        "Terra.Tests.Flora.LSystemEngineTests.Algae_rule_gives_fibonacci_lengths",
+        "Terra.Tests.Flora.LSystemEngineTests.Stochastic_rules_are_reproducible_by_seed",
+        "Terra.Tests.Flora.LSystemEngineTests.Runaway_growth_is_stopped",
+        "Terra.Tests.Flora.LSystemEngineTests.Turtle_draws_a_straight_trunk_and_a_perpendicular_branch",
+        "Terra.Tests.Flora.LSystemEngineTests.Turtle_rotations_obey_the_right_hand_rule",
+        "Terra.Tests.Flora.LSystemEngineTests.Gravity_tropism_bends_the_heading_downwards_and_up_tropism_upwards",
+        "Terra.Tests.Flora.LSystemEngineTests.Foliage_marker_records_the_position",
+        "Terra.Tests.Flora.LSystemEngineTests.Unbalanced_pop_is_ignored"
+      ]
+    },
+    {
+      "id": "FFLORA-09",
+      "module": "M-FLORA",
+      "feature": "Space colonisation tree growth with pipe-model branch thickness, for every species",
+      "tests": [
+        "Terra.Tests.Flora.TreeGeneratorTests.Skeleton_obeys_the_pipe_model_and_stays_above_ground",
+        "Terra.Tests.Flora.TreeGeneratorTests.Fork_orders_keep_the_trunk_at_zero_and_raise_side_limbs",
+        "Terra.Tests.Flora.TreeGeneratorTests.Skeleton_cache_returns_independent_copies"
+      ]
+    },
+    {
+      "id": "FFLORA-10",
+      "module": "M-FLORA",
+      "feature": "Growth forms: weeping, columnar, conical, palm and multi-stem trees look different",
+      "tests": [
+        "Terra.Tests.Flora.TreeGeneratorTests.Weeping_forms_hang_lower_than_round_ones",
+        "Terra.Tests.Flora.TreeGeneratorTests.Columnar_form_is_slender_and_conical_form_widens_to_the_base",
+        "Terra.Tests.Flora.TreeGeneratorTests.Palms_have_one_unbranched_trunk_and_a_crown_of_fronds",
+        "Terra.Tests.Flora.TreeGeneratorTests.Multistem_trees_have_several_stems_from_the_ground",
+        "Terra.Tests.Flora.TreeGeneratorTests.Crown_scale_changes_width_not_height"
+      ]
+    },
+    {
+      "id": "FFLORA-11",
+      "module": "M-FLORA",
+      "feature": "Every species gives a valid mesh of exactly the requested height, species trunk diameter and crown width",
+      "tests": [
+        "Terra.Tests.Flora.TreeGeneratorTests.Every_species_generates_a_valid_mesh_of_exactly_the_requested_height",
+        "Terra.Tests.Flora.TreeGeneratorTests.Trunk_diameter_follows_the_species_ratio",
+        "Terra.Tests.Flora.TreeGeneratorTests.Crown_width_is_close_to_the_species_ratio",
+        "Terra.Tests.Flora.TreeGeneratorTests.Any_requested_height_is_met_exactly",
+        "Terra.Tests.Flora.TreeGeneratorTests.Rejects_unusable_input"
+      ]
+    },
+    {
+      "id": "FFLORA-12",
+      "module": "M-FLORA",
+      "feature": "Level-of-detail proxies and triangle budgets",
+      "tests": [
+        "Terra.Tests.Flora.TreeGeneratorTests.Levels_of_detail_are_ordered_and_within_budget",
+        "Terra.Tests.Flora.TreeGeneratorTests.Triangle_budget_is_honoured_by_thinning_leaves_and_twigs"
+      ]
+    },
+    {
+      "id": "FFLORA-13",
+      "module": "M-FLORA",
+      "feature": "Season on the mesh: bare wood, leaf growth in spring, needles in winter, blossom, fruit, vigour and autumn vertex colours",
+      "tests": [
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Bare_deciduous_tree_has_no_leaf_triangles_in_winter",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Leaf_count_grows_through_spring",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Evergreen_conifer_keeps_needles_in_winter",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Cherry_has_blossom_triangles_in_spring_only",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Apple_carries_fruit_in_autumn",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Vigour_thins_the_foliage",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Autumn_leaf_colours_are_stored_as_vertex_colours",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.State_override_replaces_the_computed_season"
+      ]
+    },
+    {
+      "id": "FFLORA-14",
+      "module": "M-FLORA",
+      "feature": "Deterministic generation: same seed same tree, other seed other tree, stable OBJ text",
+      "tests": [
+        "Terra.Tests.Flora.TreeGeneratorTests.Generation_is_deterministic_and_seed_dependent",
+        "Terra.Tests.Flora.FloraMathTests.Rng_SplitMix64_matches_reference_sequence",
+        "Terra.Tests.Flora.FloraMathTests.Rng_is_deterministic_and_seed_sensitive",
+        "Terra.Tests.Flora.TreeSeasonMeshTests.Obj_export_is_wellformed_and_deterministic",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Validate_reports_broken_meshes",
+        "Terra.Tests.Flora.GoldenFingerprintTests.Medium_trees_have_the_pinned_fingerprint",
+        "Terra.Tests.Flora.GoldenFingerprintTests.The_pinned_lawn_has_the_pinned_fingerprint"
+      ]
+    },
+    {
+      "id": "FFLORA-15",
+      "module": "M-FLORA",
+      "feature": "Shared block definitions: thousands of trees share a few blocks, scale stays within the tolerance",
+      "tests": [
+        "Terra.Tests.Flora.BlockPlannerTests.Thousand_trees_share_a_small_number_of_blocks",
+        "Terra.Tests.Flora.BlockPlannerTests.Instance_scale_stays_within_the_tolerance",
+        "Terra.Tests.Flora.BlockPlannerTests.Lower_tolerance_makes_more_blocks",
+        "Terra.Tests.Flora.BlockPlannerTests.More_variants_make_more_blocks_but_at_most_the_variant_count_per_class",
+        "Terra.Tests.Flora.BlockPlannerTests.Planning_is_deterministic_and_names_are_stable",
+        "Terra.Tests.Flora.BlockPlannerTests.Same_tree_in_a_different_season_or_detail_uses_a_different_block",
+        "Terra.Tests.Flora.BlockPlannerTests.Block_spec_generates_a_tree_of_the_nominal_height",
+        "Terra.Tests.Flora.BlockPlannerTests.Errors_for_unknown_species_bad_heights_and_too_many_trees",
+        "Terra.Tests.Flora.BlockPlannerTests.Bucket_helpers_are_inverse_and_geometric"
+      ]
+    },
+    {
+      "id": "FFLORA-16",
+      "module": "M-FLORA",
+      "feature": "Tree placement: random with crown clearance, row along a curve, orchard grid, holes, existing trees",
+      "tests": [
+        "Terra.Tests.Flora.TreePlacerTests.Scatter_stays_inside_the_outline_outside_holes_and_respects_spacing",
+        "Terra.Tests.Flora.TreePlacerTests.Scatter_is_deterministic_and_seed_dependent",
+        "Terra.Tests.Flora.TreePlacerTests.Scatter_reports_trees_that_do_not_fit",
+        "Terra.Tests.Flora.TreePlacerTests.Scatter_respects_existing_trees",
+        "Terra.Tests.Flora.TreePlacerTests.Row_places_trees_at_exact_spacing_along_the_line",
+        "Terra.Tests.Flora.TreePlacerTests.Grid_covers_the_square_regularly",
+        "Terra.Tests.Flora.TreePlacerTests.Grid_skips_holes_and_bad_spacing_is_rejected",
+        "Terra.Tests.Flora.TreePlacerTests.Heights_are_within_the_species_range_and_ground_is_sampled",
+        "Terra.Tests.Flora.TreePlacerTests.Trees_over_missing_ground_are_not_planted",
+        "Terra.Tests.Flora.ScalingTests.Five_thousand_trees_are_scattered_quickly_and_never_closer_than_asked",
+        "Terra.Tests.Flora.ScalingTests.A_full_area_stops_in_reasonable_time_and_reports_the_rest",
+        "Terra.Tests.Flora.ScalingTests.Zero_spacing_factor_still_works_with_the_hash"
+      ]
+    },
+    {
+      "id": "FFLORA-17",
+      "module": "M-FLORA",
+      "feature": "TerrainTree planning: points, patterns, ground, climate and height warnings, crowding, limits, speed with a thousand trees",
+      "tests": [
+        "Terra.Tests.Flora.PlantingTests.Random_pattern_plants_the_asked_number_of_trees_with_height_variation",
+        "Terra.Tests.Flora.PlantingTests.Single_tree_gets_exactly_the_requested_height",
+        "Terra.Tests.Flora.PlantingTests.Point_mode_uses_the_ground_and_skips_points_without_terrain",
+        "Terra.Tests.Flora.PlantingTests.Row_pattern_follows_the_line_at_the_spacing",
+        "Terra.Tests.Flora.PlantingTests.Grid_pattern_fills_the_square",
+        "Terra.Tests.Flora.PlantingTests.Holes_are_kept_free",
+        "Terra.Tests.Flora.PlantingTests.Unsuitable_climate_warns_only_when_checking_is_on",
+        "Terra.Tests.Flora.PlantingTests.Unusual_height_warns",
+        "Terra.Tests.Flora.PlantingTests.Crowded_trees_warn",
+        "Terra.Tests.Flora.PlantingTests.Too_many_trees_are_refused",
+        "Terra.Tests.Flora.PlantingTests.Missing_ground_everywhere_is_an_error",
+        "Terra.Tests.Flora.PlantingTests.A_thousand_tree_grove_plans_and_generates_quickly_with_few_blocks"
+      ]
+    },
+    {
+      "id": "FFLORA-18",
+      "module": "M-FLORA",
+      "feature": "Polygon geometry for lawns: area, simplicity, containment, triangulation with holes, conforming refinement",
+      "tests": [
+        "Terra.Tests.Flora.PolygonTests.Signed_area_orientation_and_perimeter",
+        "Terra.Tests.Flora.PolygonTests.IsSimple_rejects_bowtie_degenerate_and_repeated_points",
+        "Terra.Tests.Flora.PolygonTests.Validate_checks_holes",
+        "Terra.Tests.Flora.PolygonTests.Triangulation_covers_exactly_the_polygon",
+        "Terra.Tests.Flora.PolygonTests.Triangulation_with_one_hole_has_the_net_area",
+        "Terra.Tests.Flora.PolygonTests.Triangulation_with_several_holes_including_a_concave_one",
+        "Terra.Tests.Flora.PolygonTests.Refine_limits_edges_keeps_area_and_stays_conforming",
+        "Terra.Tests.Flora.PolygonTests.Refine_on_a_polygon_with_a_hole_keeps_net_area",
+        "Terra.Tests.Flora.PolygonTests.Refine_reports_when_the_triangle_limit_stops_it"
+      ]
+    },
+    {
+      "id": "FFLORA-19",
+      "module": "M-FLORA",
+      "feature": "TerrainLawn mesh: exact area, holes, drape on terrain, mowing stripes, seasonal colour, determinism",
+      "tests": [
+        "Terra.Tests.Flora.LawnBuilderTests.Flat_lawn_has_the_polygon_area_and_a_valid_mesh",
+        "Terra.Tests.Flora.LawnBuilderTests.Lawn_with_hole_has_net_area_and_no_triangle_over_the_hole",
+        "Terra.Tests.Flora.LawnBuilderTests.Lawn_drapes_over_a_tilted_ground_exactly_plus_the_lift",
+        "Terra.Tests.Flora.LawnBuilderTests.Stripes_make_the_light_and_dark_bands_differ_and_zero_strength_removes_them",
+        "Terra.Tests.Flora.LawnBuilderTests.Season_changes_the_mesh_colours",
+        "Terra.Tests.Flora.LawnBuilderTests.Dry_or_cold_lawn_turns_straw_coloured",
+        "Terra.Tests.Flora.LawnBuilderTests.Build_is_deterministic_and_seed_changes_the_patchiness",
+        "Terra.Tests.Flora.LawnBuilderTests.Random_polygons_build_with_exact_area",
+        "Terra.Tests.Flora.LawnBuilderTests.Bad_inputs_give_the_documented_messages",
+        "Terra.Tests.Flora.ScalingTests.Outlines_with_collinear_points_and_huge_offsets_triangulate_exactly",
+        "Terra.Tests.Flora.ScalingTests.A_lawn_at_projected_coordinates_keeps_its_area",
+        "Terra.Tests.Flora.ScalingTests.Lawn_outlines_pasted_closed_with_a_repeated_first_point_are_accepted"
+      ]
+    },
+    {
+      "id": "FFLORA-20",
+      "module": "M-FLORA",
+      "feature": "Grass table (cool and warm season) and seed mixtures with validation, normalisation and climate defaults",
+      "tests": [
+        "Terra.Tests.Flora.GrassTests.Table_has_cool_and_warm_season_grasses",
+        "Terra.Tests.Flora.GrassTests.Grass_row_is_consistent",
+        "Terra.Tests.Flora.GrassTests.For_zone_returns_suitable_grasses_first",
+        "Terra.Tests.Flora.GrassTests.Default_mix_is_valid_for_every_zone",
+        "Terra.Tests.Flora.GrassTests.Mix_validation_covers_every_error",
+        "Terra.Tests.Flora.GrassTests.Normalised_mix_adds_up_to_100",
+        "Terra.Tests.Flora.GrassTests.Mix_text_roundtrip_is_culture_invariant",
+        "Terra.Tests.Flora.LawnBuilderTests.Seed_quantities_follow_rate_area_and_share"
+      ]
+    },
+    {
+      "id": "FFLORA-21",
+      "module": "M-FLORA",
+      "feature": "Lawn care model: FAO-56 radiation, Hargreaves evapotranspiration, effective rain, irrigation systems, greenness, one-third mowing rule",
+      "tests": [
+        "Terra.Tests.Flora.HydroTests.Ra_matches_the_FAO56_worked_example",
+        "Terra.Tests.Flora.HydroTests.Ra_has_sensible_values_across_latitudes_and_seasons",
+        "Terra.Tests.Flora.HydroTests.Ra_is_zero_in_polar_night_and_never_negative",
+        "Terra.Tests.Flora.HydroTests.Hargreaves_grows_with_temperature_range_and_mean_temperature",
+        "Terra.Tests.Flora.HydroTests.Effective_rain_follows_the_scs_formula",
+        "Terra.Tests.Flora.HydroTests.System_efficiencies",
+        "Terra.Tests.Flora.LawnCareTests.Plan_has_twelve_consistent_months",
+        "Terra.Tests.Flora.LawnCareTests.Irrigation_gross_equals_net_over_efficiency_and_raises_greenness",
+        "Terra.Tests.Flora.LawnCareTests.Better_systems_use_less_water_for_the_same_result",
+        "Terra.Tests.Flora.LawnCareTests.Irrigation_target_scales_the_water_linearly",
+        "Terra.Tests.Flora.LawnCareTests.Mowings_follow_the_one_third_rule",
+        "Terra.Tests.Flora.LawnCareTests.Greenness_on_a_date_interpolates_between_months",
+        "Terra.Tests.Flora.LawnCareTests.Summer_needs_more_water_and_mowing_than_winter_in_the_north_and_the_reverse_in_the_south"
+      ]
+    },
+    {
+      "id": "FFLORA-22",
+      "module": "M-FLORA",
+      "feature": "Lawn warnings: steep slopes, dormancy, dry months, cutting height range, mesh limit, unneeded irrigation",
+      "tests": [
+        "Terra.Tests.Flora.LawnBuilderTests.Steep_lawn_warns",
+        "Terra.Tests.Flora.LawnBuilderTests.Warm_grass_in_a_cold_climate_warns_about_dormancy",
+        "Terra.Tests.Flora.LawnBuilderTests.Dry_climate_without_irrigation_warns_and_with_irrigation_does_not",
+        "Terra.Tests.Flora.LawnBuilderTests.Mowing_height_outside_the_tolerated_range_warns",
+        "Terra.Tests.Flora.LawnBuilderTests.Triangle_cap_gives_a_warning_with_the_real_edge_length",
+        "Terra.Tests.Flora.LawnBuilderTests.Irrigation_in_a_wet_climate_says_rain_is_enough"
+      ]
+    },
+    {
+      "id": "FFLORA-23",
+      "module": "M-FLORA",
+      "feature": "Individual grass tufts as shared blocks, capped",
+      "tests": [
+        "Terra.Tests.Flora.LawnBuilderTests.Tufts_are_scattered_inside_the_lawn_outside_holes_and_capped",
+        "Terra.Tests.Flora.LawnBuilderTests.Tuft_mesh_is_a_small_shared_block"
+      ]
+    },
+    {
+      "id": "FFLORA-24",
+      "module": "M-FLORA",
+      "feature": "TerrainFloraEdit: records stored on objects, round trip, newer-format and foreign-text refusal, edit effect classification",
+      "tests": [
+        "Terra.Tests.Flora.FloraRecordTests.Tree_record_roundtrips_every_field",
+        "Terra.Tests.Flora.FloraRecordTests.Lawn_record_roundtrips_including_holes_and_unknown_latitude",
+        "Terra.Tests.Flora.FloraRecordTests.Foreign_text_is_refused_with_E1386",
+        "Terra.Tests.Flora.FloraRecordTests.A_newer_format_is_refused_with_E1389",
+        "Terra.Tests.Flora.FloraRecordTests.Validate_accepts_good_and_rejects_bad_records",
+        "Terra.Tests.Flora.FloraRecordTests.Tree_edit_effects_for_numbers",
+        "Terra.Tests.Flora.FloraRecordTests.Tree_edit_effects_for_class_changes",
+        "Terra.Tests.Flora.FloraRecordTests.Lawn_edit_effects",
+        "Terra.Tests.Flora.FloraRecordTests.Changing_kind_is_a_full_rebuild",
+        "Terra.Tests.Flora.FloraRecordTests.Records_become_specs"
+      ]
+    },
+    {
+      "id": "FFLORA-25",
+      "module": "M-FLORA",
+      "feature": "TerrainFloraEdit on several objects: only changed settings are applied; stored trees are reproduced exactly",
+      "tests": [
+        "Terra.Tests.Flora.FloraEditApplyTests.Only_changed_settings_reach_the_record",
+        "Terra.Tests.Flora.FloraEditApplyTests.Settings_round_trip_through_the_record",
+        "Terra.Tests.Flora.FloraEditApplyTests.Several_objects_share_one_edit",
+        "Terra.Tests.Flora.FloraEditApplyTests.Lawn_edits_map_every_field",
+        "Terra.Tests.Flora.FloraEditApplyTests.Choosing_a_season_clears_an_old_explicit_date",
+        "Terra.Tests.Flora.FloraEditApplyTests.Request_and_block_settings_reproduce_the_stored_tree_exactly",
+        "Terra.Tests.Flora.FloraEditApplyTests.Variant_is_part_of_the_record_and_older_records_without_it_still_load",
+        "Terra.Tests.Flora.FloraEditApplyTests.Fixed_variant_overrides_the_position_hash"
+      ]
+    },
+    {
+      "id": "FFLORA-26",
+      "module": "M-FLORA",
+      "feature": "Settings: 33 options with ranges, defaults, validation errors and JSON persistence",
+      "tests": [
+        "Terra.Tests.Flora.FloraSettingsTests.There_are_33_options_with_unique_paths",
+        "Terra.Tests.Flora.FloraSettingsTests.Default_value_is_accepted_and_returned",
+        "Terra.Tests.Flora.FloraSettingsTests.Range_edges_are_accepted_and_outside_is_refused",
+        "Terra.Tests.Flora.FloraSettingsTests.Integer_options_refuse_fractions",
+        "Terra.Tests.Flora.FloraSettingsTests.Text_options_validate_their_content",
+        "Terra.Tests.Flora.FloraSettingsTests.Json_roundtrip_keeps_changed_values_and_is_sorted",
+        "Terra.Tests.Flora.FloraSettingsTests.Json_from_garbage_values_is_refused_and_unknown_keys_are_ignored",
+        "Terra.Tests.Flora.FloraSettingsTests.Derived_objects_carry_the_settings",
+        "Terra.Tests.Flora.FloraSettingsTests.Season_date_uses_explicit_date_then_chosen_season_then_fallback"
+      ]
+    },
+    {
+      "id": "FFLORA-27",
+      "module": "M-FLORA",
+      "feature": "Settings catalogue: English and French labels, tips and keywords for every setting; search finds settings by any word",
+      "tests": [
+        "Terra.Tests.Flora.SettingsCatalogTests.Catalogue_and_options_match_one_to_one",
+        "Terra.Tests.Flora.SettingsCatalogTests.Every_entry_has_english_and_french_text_keywords_and_a_useful_tip",
+        "Terra.Tests.Flora.SettingsCatalogTests.Labels_are_unique_per_language",
+        "Terra.Tests.Flora.SettingsCatalogTests.Searching_a_settings_own_label_finds_it_first_or_near_first",
+        "Terra.Tests.Flora.SettingsCatalogTests.Search_finds_the_expected_setting",
+        "Terra.Tests.Flora.SettingsCatalogTests.Multi_word_queries_need_every_word"
+      ]
+    },
+    {
+      "id": "FFLORA-28",
+      "module": "M-FLORA",
+      "feature": "Messages E1380 to I1404 with English and French text, arguments preserved, invariant numbers",
+      "tests": [
+        "Terra.Tests.Flora.FloraMessageTests.Codes_are_unique_in_the_allocated_range_and_letter_matches_severity",
+        "Terra.Tests.Flora.FloraMessageTests.Template_has_french_and_matching_placeholders",
+        "Terra.Tests.Flora.FloraMessageTests.Catalogue_entries_exist_in_both_language_files_with_the_same_text",
+        "Terra.Tests.Flora.FloraMessageTests.Every_factory_produces_a_message_that_localises_to_french",
+        "Terra.Tests.Flora.FloraMessageTests.Arguments_survive_localisation",
+        "Terra.Tests.Flora.FloraMessageTests.Numbers_in_messages_use_the_invariant_culture",
+        "Terra.Tests.Flora.FloraMessageTests.Catalogue_entries_in_the_json_files_are_exactly_the_template_keys"
+      ]
+    },
+    {
+      "id": "FFLORA-29",
+      "module": "M-FLORA",
+      "feature": "Dialog model: beginner settings first, dropdown labels in both languages, searchable more-settings, species picker ordered by climate",
+      "tests": [
+        "Terra.Tests.Flora.FloraFormTests.Tree_form_shows_the_beginner_settings_first",
+        "Terra.Tests.Flora.FloraFormTests.Lawn_form_has_mixture_mowing_watering_and_stripes_and_the_season",
+        "Terra.Tests.Flora.FloraFormTests.Every_option_appears_in_exactly_one_place_for_some_mode",
+        "Terra.Tests.Flora.FloraFormTests.Rows_have_labels_tips_and_valid_numeric_ranges_in_both_languages",
+        "Terra.Tests.Flora.FloraFormTests.Choice_labels_differ_between_languages",
+        "Terra.Tests.Flora.FloraFormTests.More_settings_are_searchable_and_the_search_filters_only_uncommon_rows",
+        "Terra.Tests.Flora.FloraFormTests.Species_picker_lists_suited_trees_first_for_a_zone_and_filters_by_query",
+        "Terra.Tests.Flora.FloraSupportTests.Plan_rows_have_twelve_months_and_translated_headers",
+        "Terra.Tests.Flora.FloraSupportTests.Suitability_text_follows_the_rating"
+      ]
+    },
+    {
+      "id": "FFLORA-30",
+      "module": "M-FLORA",
+      "feature": "Dialog fits every screen down to 1366 x 768 at 150 percent, scrolls, resizes, has Back and Exit",
+      "tests": [
+        "Terra.Tests.Flora.FloraSupportTests.Dialog_always_fits_the_screen",
+        "Terra.Tests.Flora.FloraSupportTests.Dialog_is_comfortably_large_on_a_big_screen",
+        "Terra.Tests.Flora.UiLayoutGuardTests.Dialog_scrolls_resizes_and_has_back_and_exit",
+        "Terra.Tests.Flora.UiLayoutGuardTests.Dialog_has_no_fixed_size_larger_than_the_clamped_one",
+        "Terra.Tests.Flora.UiLayoutGuardTests.Layout_constants_fit_a_1366_by_768_screen_at_150_percent",
+        "Terra.Tests.Flora.UiLayoutGuardTests.Every_dialog_string_key_exists_in_both_languages"
+      ]
+    },
+    {
+      "id": "FFLORA-31",
+      "module": "M-FLORA",
+      "feature": "Terrain height sampling on a grid with bilinear interpolation, holes and a sample cap",
+      "tests": [
+        "Terra.Tests.Flora.GroundFieldTests.Bilinear_interpolation_is_exact_for_a_plane",
+        "Terra.Tests.Flora.GroundFieldTests.Quadratic_ground_error_shrinks_with_the_step",
+        "Terra.Tests.Flora.GroundFieldTests.Outside_the_box_and_in_holes_the_result_is_nan_or_filled_from_neighbours",
+        "Terra.Tests.Flora.GroundFieldTests.Sample_count_is_capped_by_growing_the_step",
+        "Terra.Tests.Flora.GroundFieldTests.Progress_is_reported_per_row"
+      ]
+    },
+    {
+      "id": "FFLORA-32",
+      "module": "M-FLORA",
+      "feature": "Leaf-shaped transparency maps generated as PNG",
+      "tests": [
+        "Terra.Tests.Flora.LeafTextureTests.Png_is_valid_and_decodes_to_a_mask",
+        "Terra.Tests.Flora.LeafTextureTests.Png_crc_of_a_chunk_is_correct",
+        "Terra.Tests.Flora.LeafTextureTests.Png_rejects_silly_sizes"
+      ]
+    },
+    {
+      "id": "FFLORA-33",
+      "module": "M-FLORA",
+      "feature": "Works in any document unit and anywhere on Earth: unit table, latitude and zone resolution",
+      "tests": [
+        "Terra.Tests.Flora.FloraSupportTests.Unit_factors",
+        "Terra.Tests.Flora.FloraSupportTests.No_unit_system_has_no_length",
+        "Terra.Tests.Flora.FloraSupportTests.Every_unit_name_of_rhino_with_a_length_is_in_the_table",
+        "Terra.Tests.Flora.FloraSupportTests.Latitude_resolution_order",
+        "Terra.Tests.Flora.FloraSupportTests.Zone_resolution",
+        "Terra.Tests.Flora.ModelUnitScaleGuardTests.No_flora_file_uses_raw_unit_scale_calls",
+        "Terra.Tests.Flora.ModelUnitScaleGuardTests.The_shell_converts_units_only_through_the_library_table"
+      ]
+    },
+    {
+      "id": "FFLORA-34",
+      "module": "M-FLORA",
+      "feature": "Rhino shell rules: every object stamped, heavy work on workers with Esc, option labels, Enter accepted, localised prompts",
+      "tests": [
+        "Terra.Tests.Flora.RhinoStampGuardTests.Every_object_added_by_the_shell_goes_through_the_stamp",
+        "Terra.Tests.Flora.RhinoStampGuardTests.Stamp_for_a_flora_kind_has_every_required_key",
+        "Terra.Tests.Flora.BackgroundWorkGuardTests.Worker_code_never_touches_the_document_or_creates_progress_objects",
+        "Terra.Tests.Flora.BackgroundWorkGuardTests.The_lawn_worker_class_uses_only_standalone_data",
+        "Terra.Tests.Flora.BackgroundWorkGuardTests.Heavy_steps_run_through_the_work_runner_with_escape_support",
+        "Terra.Tests.Flora.OptionLabelGuardTests.Options_have_letter_digit_names_and_localised_labels",
+        "Terra.Tests.Flora.AcceptNothingGuardTests.Every_prompt_that_can_be_ended_with_enter_says_so",
+        "Terra.Tests.Flora.LocalisationGuardTests.Command_code_has_no_literal_english_prompts",
+        "Terra.Tests.Flora.LocalisationGuardTests.Dialog_has_no_literal_english_labels",
+        "Terra.Tests.Flora.LocalisationGuardTests.Every_localisation_key_used_by_flora_code_exists_in_both_languages_and_is_translated",
+        "Terra.Tests.Flora.LocalisationGuardTests.Flora_keys_have_the_same_placeholders_in_english_and_french_and_the_french_is_translated"
+      ]
+    },
+    {
+      "id": "FFLORA-35",
+      "module": "M-FLORA",
+      "feature": "Commands, manual and provenance: three commands follow the naming rules, documented in English and French, assets recorded with hashes",
+      "tests": [
+        "Terra.Tests.Flora.PluginIdentityGuardTests.Command_class_follows_the_naming_and_base_class_rules",
+        "Terra.Tests.Flora.PluginIdentityGuardTests.Command_names_are_unique_across_the_plugin",
+        "Terra.Tests.Flora.PluginIdentityGuardTests.Projects_reference_the_library_and_the_solution_contains_it",
+        "Terra.Tests.Flora.PluginIdentityGuardTests.Embedded_resources_are_present_in_the_built_assembly",
+        "Terra.Tests.Flora.ManualGuardTests.Every_command_is_documented_in_the_command_table_and_the_chapter_in_both_languages",
+        "Terra.Tests.Flora.ManualGuardTests.Chapter_exists_with_the_flora_anchor_in_both_languages_and_in_the_html",
+        "Terra.Tests.Flora.ManualGuardTests.Examples_rotate_over_countries_and_no_example_names_one_country_only",
+        "Terra.Tests.Flora.ProvenanceGuardTests.Provenance_records_the_hash_licence_and_origin_of_each_bundled_table",
+        "Terra.Tests.Flora.ProvenanceGuardTests.Provenance_declares_the_module_free_of_third_party_assets",
+        "Terra.Tests.Flora.ProvenanceGuardTests.The_library_never_downloads_anything"
+      ]
+    },
+    {
+      "id": "FFLORA-36",
+      "module": "M-FLORA",
+      "feature": "Mesh primitives and lawn polygons used by all generators are exact (areas, counts, normals)",
+      "tests": [
+        "Terra.Tests.Flora.MeshPrimitiveTests.Frustum_has_two_triangles_per_side",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Frustum_surface_area_matches_the_cone_formula",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Ellipsoid_area_and_triangle_count",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Cone_and_card",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Append_scales_and_offsets_and_keeps_slots",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Normals_are_unit_length",
+        "Terra.Tests.Flora.MeshPrimitiveTests.Normalise_height_shifts_and_scales"
+      ]
+    },
+    {
+      "id": "FFLORA-37",
+      "module": "M-FLORA",
+      "feature": "Guards that keep the module honest: no statement swallowed by a comment, every test traced, Rhino verification steps numbered with what to send back",
+      "tests": [
+        "Terra.Tests.Flora.CommentSwallowGuardTests.Detector_finds_a_swallowed_statement_and_ignores_ordinary_comments",
+        "Terra.Tests.Flora.CommentSwallowGuardTests.No_flora_source_file_swallows_a_statement",
+        "Terra.Tests.Flora.CommentSwallowGuardTests.Every_flora_source_file_exists_and_is_not_empty",
+        "Terra.Tests.Flora.TraceabilityGateTests.Every_flora_row_names_real_tests",
+        "Terra.Tests.Flora.TraceabilityGateTests.Every_flora_test_class_is_traced_by_at_least_one_row",
+        "Terra.Tests.Flora.TraceabilityGateTests.Every_command_and_every_message_code_is_covered_by_a_row",
+        "Terra.Tests.Flora.VerificationDocGuardTests.Rhino_verification_has_numbered_plain_steps_for_every_command",
+        "Terra.Tests.Flora.PluginIdentityGuardTests.Assembly_has_the_plugin_guid_and_description",
+        "Terra.Tests.Flora.PluginIdentityGuardTests.Library_has_no_rhino_dependency_in_its_sources",
+        "Terra.Tests.Flora.BackgroundWorkGuardTests.Extractor_finds_worker_bodies",
+        "Terra.Tests.Flora.BackgroundWorkGuardTests.Terrain_copies_used_on_workers_are_standalone_duplicates",
+        "Terra.Tests.Flora.RhinoStampGuardTests.Flora_objects_are_not_treated_as_user_drawn",
+        "Terra.Tests.Flora.RhinoStampGuardTests.Records_use_the_documented_user_string_keys",
+        "Terra.Tests.Flora.OptionLabelGuardTests.Option_labels_differ_between_languages",
+        "Terra.Tests.Flora.LocalisationGuardTests.Settings_catalogue_texts_exist_in_both_languages_and_choice_labels_in_the_string_tables",
+        "Terra.Tests.Flora.LocalisationGuardTests.Month_names_exist_in_both_languages",
+        "Terra.Tests.Flora.ManualGuardTests.The_chapter_describes_every_common_setting_by_its_label"
+      ]
+    },
+    {
+      "id": "FMAT-01",
+      "module": "M-MATERIALS",
+      "feature": "At least forty PBR materials across ground, water, masonry, roofs, wood, metal, glass, paving and finishes (82 in the library)",
+      "tests": [
+        "Terra.Tests.Materials.LibraryTests.HasAtLeastFortyMaterials",
+        "Terra.Tests.Materials.LibraryTests.HasEveryFamilyTheSpecNames",
+        "Terra.Tests.Materials.LibraryTests.EveryCategoryHasMaterials",
+        "Terra.Tests.Materials.LibraryTests.PhysicalValuesAreSane"
+      ]
+    },
+    {
+      "id": "FMAT-02",
+      "module": "M-MATERIALS",
+      "feature": "Materials are named in English and French, with unique ids and search words",
+      "tests": [
+        "Terra.Tests.Materials.LibraryTests.IdsAreUniqueSlugs",
+        "Terra.Tests.Materials.LibraryTests.NamesExistInBothLanguagesAndAreUnique",
+        "Terra.Tests.Materials.LibraryTests.FindIsCaseInsensitiveAndGetThrows",
+        "Terra.Tests.Materials.LibraryTests.CloneIsDeep"
+      ]
+    },
+    {
+      "id": "FMAT-03",
+      "module": "M-MATERIALS",
+      "feature": "Real sizes: a brick is 21.5 by 7.5 cm and every brick-like pattern has the true aspect ratio",
+      "tests": [
+        "Terra.Tests.Materials.LibraryTests.RealBrickIsTheRightSize",
+        "Terra.Tests.Materials.LibraryTests.BrickLikePatternsHaveTheRealAspectRatio",
+        "Terra.Tests.Materials.LibraryTests.StaggeredPatternsHaveAnEvenNumberOfRows"
+      ]
+    },
+    {
+      "id": "FMAT-04",
+      "module": "M-MATERIALS",
+      "feature": "Selected wall becomes brick: the default material of each surface kind",
+      "tests": [
+        "Terra.Tests.Materials.LibraryTests.DefaultSurfaceMaterialsMatchTheSpecExample",
+        "Terra.Tests.Materials.UvPlannerTests.ServicePreparesTheWholeDecision"
+      ]
+    },
+    {
+      "id": "FMAT-05",
+      "module": "M-MATERIALS",
+      "feature": "Periodic noise primitives repeat exactly and are reproducible on every machine",
+      "tests": [
+        "Terra.Tests.Materials.NoiseTests.HashIsStableAcrossMachines",
+        "Terra.Tests.Materials.NoiseTests.RandIsInUnitIntervalAndRoughlyUniform",
+        "Terra.Tests.Materials.NoiseTests.ValueNoiseRepeatsExactlyWithItsPeriod",
+        "Terra.Tests.Materials.NoiseTests.ValueNoiseIsContinuousAcrossTheTileEdge",
+        "Terra.Tests.Materials.NoiseTests.FbmStaysPeriodicAndNormalised",
+        "Terra.Tests.Materials.NoiseTests.CellsRepeatAndFindTheNearestPoint",
+        "Terra.Tests.Materials.NoiseTests.CellsWithoutJitterAreAGrid",
+        "Terra.Tests.Materials.NoiseTests.NumericHelpersBehave"
+      ]
+    },
+    {
+      "id": "FMAT-06",
+      "module": "M-MATERIALS",
+      "feature": "Seamless tiles: every texture joins its neighbours without a visible step",
+      "tests": [
+        "Terra.Tests.Materials.TextureTests.TilesJoinWithoutASeam"
+      ]
+    },
+    {
+      "id": "FMAT-07",
+      "module": "M-MATERIALS",
+      "feature": "Normal maps are unit length, face outwards and are flat where the height is flat",
+      "tests": [
+        "Terra.Tests.Materials.TextureTests.NormalMapWrapsAndIsUnitLength",
+        "Terra.Tests.Materials.TextureTests.FlatNormalWhereTheHeightIsFlat"
+      ]
+    },
+    {
+      "id": "FMAT-08",
+      "module": "M-MATERIALS",
+      "feature": "Roughness, height and colour maps are alive and match the designed material",
+      "tests": [
+        "Terra.Tests.Materials.TextureTests.MapsAreAlive",
+        "Terra.Tests.Materials.TextureTests.MeanColourMatchesTheDesignedColour",
+        "Terra.Tests.Materials.TextureTests.GoldenStatisticsOfThreeMaterials"
+      ]
+    },
+    {
+      "id": "FMAT-09",
+      "module": "M-MATERIALS",
+      "feature": "Patterns look right: upright brick courses, overlapping roof tiles",
+      "tests": [
+        "Terra.Tests.Materials.TextureTests.BricksAreHorizontalCoursesAndUpright",
+        "Terra.Tests.Materials.TextureTests.RoofTilesOverlapUpward"
+      ]
+    },
+    {
+      "id": "FMAT-10",
+      "module": "M-MATERIALS",
+      "feature": "Baking is deterministic, seed-controlled and cancellable; different materials differ",
+      "tests": [
+        "Terra.Tests.Materials.TextureTests.BakingIsDeterministic",
+        "Terra.Tests.Materials.TextureTests.DifferentMaterialsGiveDifferentPixels",
+        "Terra.Tests.Materials.TextureTests.BakeHonoursCancellation",
+        "Terra.Tests.Materials.TextureTests.LargeBakeWorks"
+      ]
+    },
+    {
+      "id": "FMAT-11",
+      "module": "M-MATERIALS",
+      "feature": "Style: tint keeps lightness, roughness shift and relief apply, bad values are clamped, options convert",
+      "tests": [
+        "Terra.Tests.Materials.TextureTests.TextureSizesAreSnappedAndStylesSanitised",
+        "Terra.Tests.Materials.TextureTests.OptionsConvertToStyle",
+        "Terra.Tests.Materials.TextureTests.PlacementOnlyStylesDoNotChangeThePixels",
+        "Terra.Tests.Materials.TextureTests.TintKeepsLightnessAndMovesTowardsTheColour",
+        "Terra.Tests.Materials.TextureTests.TintChangesTheBakedColourButNotTheRelief",
+        "Terra.Tests.Materials.TextureTests.RoughnessShiftAndReliefApply"
+      ]
+    },
+    {
+      "id": "FMAT-12",
+      "module": "M-MATERIALS",
+      "feature": "Surface analysis from triangles: level, wall, slope, ceiling, mixed, dominant wall direction, bad triangles skipped",
+      "tests": [
+        "Terra.Tests.Materials.SurfaceAnalysisTests.ClassifyByNormal",
+        "Terra.Tests.Materials.SurfaceAnalysisTests.FloorWallAndRoofAreRecognised",
+        "Terra.Tests.Materials.SurfaceAnalysisTests.ABoxIsMixedWithItsWallYaw",
+        "Terra.Tests.Materials.SurfaceAnalysisTests.DegenerateAndInvalidTrianglesAreSkippedAndCounted",
+        "Terra.Tests.Materials.SurfaceAnalysisTests.BoundsAndCentroid",
+        "Terra.Tests.Materials.SurfaceAnalysisTests.LayerNamesGuessTheKindOfSurface"
+      ]
+    },
+    {
+      "id": "FMAT-13",
+      "module": "M-MATERIALS",
+      "feature": "UV mapping in model units: real brick size in millimetres, metres and feet",
+      "tests": [
+        "Terra.Tests.Materials.UvPlannerTests.ABrickWallHasRealBricksInAnyModelUnit",
+        "Terra.Tests.Materials.UvPlannerTests.ScaleHalvesOrDoublesTheCoordinates",
+        "Terra.Tests.Materials.UvPlannerTests.BadUnitsAreRejected"
+      ]
+    },
+    {
+      "id": "FMAT-14",
+      "module": "M-MATERIALS",
+      "feature": "UV mapping by orientation: right-handed wall frame with V up, roof rows along the eaves, ground anchored on the origin, box mapping",
+      "tests": [
+        "Terra.Tests.Materials.UvPlannerTests.WallFrameIsRightHandedWithVUp",
+        "Terra.Tests.Materials.UvPlannerTests.WallTextureStartsWithAWholeBrickAtTheLowerLeft",
+        "Terra.Tests.Materials.UvPlannerTests.RoofRowsRunAlongTheEavesAndCoursesClimbTheSlope",
+        "Terra.Tests.Materials.UvPlannerTests.GroundIsAnchoredOnTheModelOrigin",
+        "Terra.Tests.Materials.UvPlannerTests.BoxMappingPicksTheProjectionByNormal",
+        "Terra.Tests.Materials.UvPlannerTests.RotationTurnsTheFrameAboutTheNormal",
+        "Terra.Tests.Materials.UvPlannerTests.VertexUvsMatchPointwiseUv"
+      ]
+    },
+    {
+      "id": "FMAT-15",
+      "module": "M-MATERIALS",
+      "feature": "Each object starts its pattern at a stable, different place",
+      "tests": [
+        "Terra.Tests.Materials.UvPlannerTests.EachObjectStartsItsPatternSomewhereElseButStably"
+      ]
+    },
+    {
+      "id": "FMAT-16",
+      "module": "M-MATERIALS",
+      "feature": "Sky set of 14 skies with a physically scaled sun in the right direction and compass convention",
+      "tests": [
+        "Terra.Tests.Materials.SkyTests.TheSetHasAtLeastTwelveSkiesWithBothLanguages",
+        "Terra.Tests.Materials.SkyTests.TheBrightestPointIsTheSunInTheRightDirection",
+        "Terra.Tests.Materials.SkyTests.SunAzimuthIsClockwiseFromNorthWithNorthInTheCentre",
+        "Terra.Tests.Materials.SkyTests.SunEnergyMatchesAClearDay"
+      ]
+    },
+    {
+      "id": "FMAT-17",
+      "module": "M-MATERIALS",
+      "feature": "Sky looks like a sky: blue zenith, warm low sun, flat overcast, clouds, night, lit ground, seamless wrap",
+      "tests": [
+        "Terra.Tests.Materials.SkyTests.EverySkyBakesToFiniteNonNegativeValues",
+        "Terra.Tests.Materials.SkyTests.TheImageHasNoSeamAtTheLeftAndRightEdges",
+        "Terra.Tests.Materials.SkyTests.ClearSkyIsBlueAtTheZenithAndWarmAtLowSun",
+        "Terra.Tests.Materials.SkyTests.OvercastIsFlatAndHasNoSunDisc",
+        "Terra.Tests.Materials.SkyTests.PartlyCloudyHasCloudsAndASun",
+        "Terra.Tests.Materials.SkyTests.NightIsDarkAndHasAMoon",
+        "Terra.Tests.Materials.SkyTests.BelowTheHorizonIsALitGround"
+      ]
+    },
+    {
+      "id": "FMAT-18",
+      "module": "M-MATERIALS",
+      "feature": "Sky controls: exposure, determinism, seeds, rolling to model north, sanitising, cancel, preview",
+      "tests": [
+        "Terra.Tests.Materials.SkyTests.ExposureScalesLinearly",
+        "Terra.Tests.Materials.SkyTests.BakingIsDeterministicAndSeedChangesClouds",
+        "Terra.Tests.Materials.SkyTests.BadValuesAreSanitised",
+        "Terra.Tests.Materials.SkyTests.RollingTurnsTheSky",
+        "Terra.Tests.Materials.SkyTests.BakingCanBeCancelled",
+        "Terra.Tests.Materials.SkyTests.PreviewIsAnImageOfTheRightSize"
+      ]
+    },
+    {
+      "id": "FMAT-19",
+      "module": "M-MATERIALS",
+      "feature": "Radiance HDR writer and reader (run-length coding, black and huge values, damaged files)",
+      "tests": [
+        "Terra.Tests.Materials.HdrFormatTests.RoundTripKeepsValuesWithinTheRgbeQuantisation",
+        "Terra.Tests.Materials.HdrFormatTests.HeaderIsStandard",
+        "Terra.Tests.Materials.HdrFormatTests.BlackAndHugeValues",
+        "Terra.Tests.Materials.HdrFormatTests.BadFilesAreRejectedNotCrashed"
+      ]
+    },
+    {
+      "id": "FMAT-20",
+      "module": "M-MATERIALS",
+      "feature": "Natural-language requests in English and French apply the right material to the right scope",
+      "tests": [
+        "Terra.Tests.Materials.NlTests.ApplyRequests",
+        "Terra.Tests.Materials.NlTests.TheReplyLanguageFollowsTheRequest"
+      ]
+    },
+    {
+      "id": "FMAT-21",
+      "module": "M-MATERIALS",
+      "feature": "Natural-language relative sizes, rotation, shine, relief and colour, with thousands separators and out-of-range refusal",
+      "tests": [
+        "Terra.Tests.Materials.NlTests.SizeRequests",
+        "Terra.Tests.Materials.NlTests.ThousandsSeparatorsAndOutOfRangeSizesAreNeverAppliedBlindly",
+        "Terra.Tests.Materials.NlTests.RotationRequests",
+        "Terra.Tests.Materials.NlTests.ShineReliefAndColourRequests",
+        "Terra.Tests.Materials.NlTests.RelativeAdjustmentsCompound"
+      ]
+    },
+    {
+      "id": "FMAT-22",
+      "module": "M-MATERIALS",
+      "feature": "Natural-language undo, sky and list requests",
+      "tests": [
+        "Terra.Tests.Materials.NlTests.UndoRequests",
+        "Terra.Tests.Materials.NlTests.SkyRequests",
+        "Terra.Tests.Materials.NlTests.ListRequests"
+      ]
+    },
+    {
+      "id": "FMAT-23",
+      "module": "M-MATERIALS",
+      "feature": "Natural language is never confidently wrong: negation, ambiguity and nonsense ask instead of acting",
+      "tests": [
+        "Terra.Tests.Materials.NlTests.NegationNeverAppliesTheNegatedMaterial",
+        "Terra.Tests.Materials.NlTests.NegationOfSomethingElseDoesNotBlockTheRequest",
+        "Terra.Tests.Materials.NlTests.NonsenseIsNeverExecuted",
+        "Terra.Tests.Materials.NlTests.AmbiguousMaterialsAskInsteadOfGuessing",
+        "Terra.Tests.Materials.NlTests.OperationsReachTheHostOnlyWhenConfident"
+      ]
+    },
+    {
+      "id": "FMAT-24",
+      "module": "M-MATERIALS",
+      "feature": "Operation registry for the Intent module with examples that parse as their operation",
+      "tests": [
+        "Terra.Tests.Materials.NlTests.EveryOperationHasExamplesThatParseAsThatOperation"
+      ]
+    },
+    {
+      "id": "FMAT-25",
+      "module": "M-MATERIALS",
+      "feature": "Search finds materials and skies by words in English or French",
+      "tests": [
+        "Terra.Tests.Materials.SearchTests.FindsTheMaterialInEitherLanguage",
+        "Terra.Tests.Materials.SearchTests.NoiseWordsFindNothing",
+        "Terra.Tests.Materials.SearchTests.EveryMaterialIsFoundByItsOwnNames",
+        "Terra.Tests.Materials.SearchTests.PickerFiltersByCategoryAndSearch",
+        "Terra.Tests.Materials.SearchTests.SkySearch"
+      ]
+    },
+    {
+      "id": "FMAT-26",
+      "module": "M-MATERIALS",
+      "feature": "Undo state stored on objects survives save and reopen; session history undo and redo",
+      "tests": [
+        "Terra.Tests.Materials.StampAndHistoryTests.StampRoundTripsMaterialStyleAndPlan",
+        "Terra.Tests.Materials.StampAndHistoryTests.DamagedOrForeignStampsAreRejectedSafely",
+        "Terra.Tests.Materials.StampAndHistoryTests.PreviousMaterialRoundTripsAndRejectsGarbage",
+        "Terra.Tests.Materials.StampAndHistoryTests.HistoryUndoRedoAndCapacity"
+      ]
+    },
+    {
+      "id": "FMAT-27",
+      "module": "M-MATERIALS",
+      "feature": "PNG textures round-trip exactly; PBR pack with glTF description for other renderers",
+      "tests": [
+        "Terra.Tests.Materials.PackTests.PngRoundTripsPixelsExactly",
+        "Terra.Tests.Materials.PackTests.GreyPngsAreSmallerThanColourAndDecode",
+        "Terra.Tests.Materials.PackTests.PngEncoderValidatesInput",
+        "Terra.Tests.Materials.PackTests.PackWritesImagesAndGltfDescription"
+      ]
+    },
+    {
+      "id": "FMAT-28",
+      "module": "M-MATERIALS",
+      "feature": "Lit swatches for the window show relief, shine and transparency",
+      "tests": [
+        "Terra.Tests.Materials.PackTests.SwatchesAreLitAndShowTransparency"
+      ]
+    },
+    {
+      "id": "FMAT-29",
+      "module": "M-MATERIALS",
+      "feature": "Messages E1300-W1314 exist in English and French with arguments, and are documented",
+      "tests": [
+        "Terra.Tests.Materials.MessageTests.EveryMessageHasEnglishAndFrench",
+        "Terra.Tests.Materials.MessageTests.CodesAreInTheReservedRangeAndSeverityMatchesTheLetter",
+        "Terra.Tests.Materials.MessageTests.EveryCodeOfTheModuleIsListedInTheDocument",
+        "Terra.Tests.Materials.MessageTests.TheFactoryListIsComplete"
+      ]
+    },
+    {
+      "id": "FMAT-30",
+      "module": "M-MATERIALS",
+      "feature": "Every UI string has English and French, option names are letters and digits, panel group and buttons",
+      "tests": [
+        "Terra.Tests.Materials.CatalogTests.EveryMaterialKeyUsedInCodeExistsInBothLanguages",
+        "Terra.Tests.Materials.CatalogTests.CatalogsStayInStepAndFrenchIsReallyFrench",
+        "Terra.Tests.Materials.CatalogTests.OptionNamesAreLettersAndDigitsInBothLanguages",
+        "Terra.Tests.Materials.CatalogTests.PanelHasTheMaterialsGroup"
+      ]
+    },
+    {
+      "id": "FMAT-31",
+      "module": "M-MATERIALS",
+      "feature": "Sixteen settings in the searchable catalog with tips, defaults, ranges and job round trip",
+      "tests": [
+        "Terra.Tests.Materials.SettingsTests.EverySettingIsInTheCatalogWithBothLanguages",
+        "Terra.Tests.Materials.SettingsTests.SettingsAreSearchableInBothLanguages",
+        "Terra.Tests.Materials.SettingsTests.DefaultsAreTheDocumentedOnes",
+        "Terra.Tests.Materials.SettingsTests.JobJsonRoundTripsTheOptions",
+        "Terra.Tests.Materials.SettingsTests.OutOfRangeNumbersAreRefused",
+        "Terra.Tests.Materials.SettingsTests.BadTextsAreRefused",
+        "Terra.Tests.Materials.SettingsTests.GoodValuesAreAccepted"
+      ]
+    },
+    {
+      "id": "FMAT-32",
+      "module": "M-MATERIALS",
+      "feature": "Material window rules: sliders, tint list, window sized for 1366x768 at 150 percent",
+      "tests": [
+        "Terra.Tests.Materials.SettingsTests.DialogSlidersMapBothWays",
+        "Terra.Tests.Materials.SettingsTests.TintListMatchesColoursAndIsBilingual",
+        "Terra.Tests.Materials.SettingsTests.TheWindowFitsEveryScreenAndKeepsScrollRoom",
+        "Terra.Tests.Materials.SettingsTests.DescriptionIsInvariantAndBilingual",
+        "Terra.Tests.Materials.GuardTests.TheWindowScrollsResizesAndHasClose"
+      ]
+    },
+    {
+      "id": "FMAT-33",
+      "module": "M-MATERIALS",
+      "feature": "Guards: no swallowed statements, AcceptNothing, no English literals, unit conversion only in RhinoUnits, work on the worker",
+      "tests": [
+        "Terra.Tests.Materials.GuardTests.NoStatementIsSwallowedByALineComment",
+        "Terra.Tests.Materials.GuardTests.EveryGetObjectGetOptionAndGetStringOfferingEnterAcceptsNothing",
+        "Terra.Tests.Materials.GuardTests.PromptsAreCatalogKeysNotEnglishLiterals",
+        "Terra.Tests.Materials.GuardTests.OnlyRhinoUnitsConvertsUnits",
+        "Terra.Tests.Materials.GuardTests.HeavyBakingRunsOnTheWorkerAndProgressIsNeverMadeOnIt"
+      ]
+    },
+    {
+      "id": "FMAT-34",
+      "module": "M-MATERIALS",
+      "feature": "The library is Rhino independent, .NET Framework safe, invariant culture, nothing country specific",
+      "tests": [
+        "Terra.Tests.Materials.GuardTests.TheLibraryIsRhinoIndependentAndNetFrameworkSafe",
+        "Terra.Tests.Materials.GuardTests.RegexesAreCultureInvariant",
+        "Terra.Tests.Materials.GuardTests.NoCityOrCountryIsHardCodedInTheModule",
+        "Terra.Tests.Materials.LibraryTests.NothingIsSpecificToOneCountry"
+      ]
+    },
+    {
+      "id": "FMAT-35",
+      "module": "M-MATERIALS",
+      "feature": "Commands TerrainMaterial and TerrainSky are in the plug-in, the solution and the references",
+      "tests": [
+        "Terra.Tests.Materials.GuardTests.TheCommandsAreRegisteredAndCompiledIn"
+      ]
+    },
+    {
+      "id": "FMAT-36",
+      "module": "M-MATERIALS",
+      "feature": "Manual chapter in English and French lists every material, sky and command, with examples from several countries",
+      "tests": [
+        "Terra.Tests.Materials.DocumentationTests.BothManualsDocumentTheCommandsAndEveryMaterialAndSky",
+        "Terra.Tests.Materials.DocumentationTests.ManualExamplesRotateOverCountries",
+        "Terra.Tests.Materials.DocumentationTests.ManualHeadingsAreTheSameInBothLanguages"
+      ]
+    },
+    {
+      "id": "FMAT-37",
+      "module": "M-MATERIALS",
+      "feature": "Provenance of generated assets and the Rhino verification steps",
+      "tests": [
+        "Terra.Tests.Materials.DocumentationTests.ProvenanceRecordsTheGeneratedAssets",
+        "Terra.Tests.Materials.DocumentationTests.VerificationStepsForRhinoExist"
+      ]
+    },
+    {
+      "id": "FMAT-38",
+      "module": "M-MATERIALS",
+      "feature": "Traceability rows name real tests and every test class of the module is covered",
+      "tests": [
+        "Terra.Tests.Materials.TraceabilityTests.EveryFeatureRowNamesRealTests",
+        "Terra.Tests.Materials.TraceabilityTests.EveryPublicTestMethodOfTheModuleIsReferencedOrIsAHelper"
+      ]
+    },
+    {
+      "id": "FMAT-39",
+      "module": "M-MATERIALS",
+      "feature": "Headless command line: terra materials list, bake, ask, skies, sky",
+      "tests": [
+        "Terra.Tests.Materials.CommandLineTests.ListFiltersAndSpeaksFrench",
+        "Terra.Tests.Materials.CommandLineTests.BakeWritesThePack",
+        "Terra.Tests.Materials.CommandLineTests.AskShowsHowARequestIsUnderstood",
+        "Terra.Tests.Materials.CommandLineTests.SkiesAndSkyFiles",
+        "Terra.Tests.Materials.CommandLineTests.UnknownCommandPrintsUsage"
+      ]
+    },
+    {
+      "id": "FFIG-01",
+      "module": "M-FIGURES",
+      "feature": "Normal distribution functions and a seeded random generator that gives the same figures on every machine",
+      "tests": [
+        "Terra.Tests.Figures.FigureMathTests.NormalCdfMatchesKnownValues",
+        "Terra.Tests.Figures.FigureMathTests.InverseNormalCdfMatchesKnownValues",
+        "Terra.Tests.Figures.FigureMathTests.InverseNormalCdfInvertsTheCdf",
+        "Terra.Tests.Figures.FigureMathTests.RandomNumbersAreDeterministicAndUniform",
+        "Terra.Tests.Figures.FigureMathTests.NormalDrawsHaveUnitSpread",
+        "Terra.Tests.Figures.FigureMathTests.SameSeedAndKnownFirstValuesNeverChange"
+      ]
+    },
+    {
+      "id": "FFIG-02",
+      "module": "M-FIGURES",
+      "feature": "Vector and quaternion maths of the pose solver",
+      "tests": [
+        "Terra.Tests.Figures.FigureMathTests.QuaternionRotationMatchesAxisAngle",
+        "Terra.Tests.Figures.FigureMathTests.FromToTurnsOneDirectionIntoTheOther",
+        "Terra.Tests.Figures.FigureMathTests.FromAxesRebuildsTheRotation"
+      ]
+    },
+    {
+      "id": "FFIG-03",
+      "module": "M-FIGURES",
+      "feature": "Standing height by age and sex with percentiles (median, spread, inverse), loss of height in old age",
+      "tests": [
+        "Terra.Tests.Figures.FigureAnthropometryTests.MedianStatureFollowsTheReferenceTable",
+        "Terra.Tests.Figures.FigureAnthropometryTests.NeutralIsTheAverageOfBothSexes",
+        "Terra.Tests.Figures.FigureAnthropometryTests.ChildrenGrowMonotonicallyUntilTwenty",
+        "Terra.Tests.Figures.FigureAnthropometryTests.OldAgeLosesHeightAndNeverGainsIt",
+        "Terra.Tests.Figures.FigureAnthropometryTests.PercentileAndStatureAreInverseFunctions",
+        "Terra.Tests.Figures.FigureAnthropometryTests.PercentilesSpreadByTheStandardDeviation"
+      ]
+    },
+    {
+      "id": "FFIG-04",
+      "module": "M-FIGURES",
+      "feature": "Exact height, population height scale and clamped ages",
+      "tests": [
+        "Terra.Tests.Figures.FigureAnthropometryTests.PopulationScaleScalesTheWholeTable",
+        "Terra.Tests.Figures.FigureAnthropometryTests.ExplicitHeightOverridesThePercentile",
+        "Terra.Tests.Figures.FigureAnthropometryTests.AgesAndPercentilesAreClamped"
+      ]
+    },
+    {
+      "id": "FFIG-05",
+      "module": "M-FIGURES",
+      "feature": "Weight from the body-mass-index percentile: mass equals BMI times height squared",
+      "tests": [
+        "Terra.Tests.Figures.FigureAnthropometryTests.MassIsBmiTimesHeightSquared",
+        "Terra.Tests.Figures.FigureAnthropometryTests.HeavierBuildMeansMoreMassForTheSameHeight",
+        "Terra.Tests.Figures.FigureAnthropometryTests.BmiRisesThroughAdulthoodAndFallsInOldAge"
+      ]
+    },
+    {
+      "id": "FFIG-06",
+      "module": "M-FIGURES",
+      "feature": "Age-dependent proportions: head ratio, sitting height, leg length, sex shaping from puberty",
+      "tests": [
+        "Terra.Tests.Figures.FigureAnthropometryTests.BodyProportionsChangeWithAge",
+        "Terra.Tests.Figures.FigureAnthropometryTests.MasculinityFadesInWithPuberty",
+        "Terra.Tests.Figures.FigureRigAndIkTests.ChildProportionsDifferFromAdultProportions"
+      ]
+    },
+    {
+      "id": "FFIG-07",
+      "module": "M-FIGURES",
+      "feature": "Skeleton of 21 joints: forward kinematics, rest pose on the ground at the measured height, constant bone lengths, left-right mirroring",
+      "tests": [
+        "Terra.Tests.Figures.FigureRigAndIkTests.RestPoseStandsOnTheGroundAndIsAsTallAsTheMeasure",
+        "Terra.Tests.Figures.FigureRigAndIkTests.BoneLengthsNeverChangeWhateverThePose",
+        "Terra.Tests.Figures.FigureRigAndIkTests.LeftAndRightJointsMirrorEachOther"
+      ]
+    },
+    {
+      "id": "FFIG-08",
+      "module": "M-FIGURES",
+      "feature": "Joint limits of every joint (a knee never bends backwards) enforced by clamping and by the solver",
+      "tests": [
+        "Terra.Tests.Figures.FigureRigAndIkTests.LimitsAreSaneAndEveryMovableJointHasARange",
+        "Terra.Tests.Figures.FigureRigAndIkTests.ClampBringsAnyPoseInsideTheLimits",
+        "Terra.Tests.Figures.FigureRigAndIkTests.SolverNeverBreaksTheLimitsEvenForAnUnreachableTarget"
+      ]
+    },
+    {
+      "id": "FFIG-09",
+      "module": "M-FIGURES",
+      "feature": "Inverse kinematics (damped least squares with box limits): position, aim, floor goals",
+      "tests": [
+        "Terra.Tests.Figures.FigureRigAndIkTests.SolverReachesATargetWithinTheJointLimits",
+        "Terra.Tests.Figures.FigureRigAndIkTests.FloorGoalKeepsAFootAboveTheGround",
+        "Terra.Tests.Figures.FigureRigAndIkTests.AimGoalTurnsTheHeadToTheTarget",
+        "Terra.Tests.Figures.FigureRigAndIkTests.CholeskySolvesASymmetricSystem"
+      ]
+    },
+    {
+      "id": "FFIG-10",
+      "module": "M-FIGURES",
+      "feature": "Thirty-one activities, each named in English and French; every one at every phase, age and sex reaches its goals within 10 mm and inside the joint limits, deterministically and fast",
+      "tests": [
+        "Terra.Tests.Figures.FigureActivityTests.ThereAreThirtyOneActivitiesWithNamesInBothLanguages",
+        "Terra.Tests.Figures.FigureActivityTests.EveryActivityMeetsItsGoalsAndStaysInsideTheJointLimits",
+        "Terra.Tests.Figures.FigureActivityTests.ActivitiesAreDeterministic",
+        "Terra.Tests.Figures.FigureActivityTests.SolvingAPoseIsFastEnoughForCrowds"
+      ]
+    },
+    {
+      "id": "FFIG-11",
+      "module": "M-FIGURES",
+      "feature": "Feet on the ground: nothing below the floor, standing feet flat and hip width apart, and still poses balanced with the centre of mass over the support",
+      "tests": [
+        "Terra.Tests.Figures.FigureActivityTests.NoPartOfTheBodyGoesBelowTheGroundAndTheFigureTouchesIt",
+        "Terra.Tests.Figures.FigureActivityTests.StandingFeetAreFlatAndHipWidthApart",
+        "Terra.Tests.Figures.FigureActivityTests.StaticPosesAreBalancedOverTheirSupport"
+      ]
+    },
+    {
+      "id": "FFIG-12",
+      "module": "M-FIGURES",
+      "feature": "Walking, jogging and running: opposite legs and arms, longer strides with speed, a flight phase only when running",
+      "tests": [
+        "Terra.Tests.Figures.FigureActivityTests.WalkingSwingsTheLegsInOppositionAndTheArmsAgainstThem",
+        "Terra.Tests.Figures.FigureActivityTests.StridesGetLongerAndHigherWithSpeed",
+        "Terra.Tests.Figures.FigureActivityTests.RunningHasAFlightPhaseAndWalkingDoesNot"
+      ]
+    },
+    {
+      "id": "FFIG-13",
+      "module": "M-FIGURES",
+      "feature": "Kicking, throwing and catching a ball and jumping: the foot meets the ball, the ball is in the hand until release, a jump leaves the ground",
+      "tests": [
+        "Terra.Tests.Figures.FigureActivityTests.TheInstepMeetsTheBallAtTheMomentOfTheKickAndTheBallThenFliesAway",
+        "Terra.Tests.Figures.FigureActivityTests.TheThrownBallIsInTheHandUntilReleaseThenTravelsForward",
+        "Terra.Tests.Figures.FigureActivityTests.TheCaughtBallEndsBetweenTheHands",
+        "Terra.Tests.Figures.FigureActivityTests.AJumpLeavesTheGroundAtTheApexAndLandsAgain"
+      ]
+    },
+    {
+      "id": "FFIG-14",
+      "module": "M-FIGURES",
+      "feature": "Sitting on chair and bench, reading, phone, typing and waving",
+      "tests": [
+        "Terra.Tests.Figures.FigureActivityTests.SittingRestsOnTheSeatWithTheFeetOnTheFloor",
+        "Terra.Tests.Figures.FigureActivityTests.ReadingKeepsTheBookInBothHandsAndTheEyesOnIt",
+        "Terra.Tests.Figures.FigureActivityTests.PhoneCallsTouchTheEarAndTextingHoldsThePhoneWithBothHands",
+        "Terra.Tests.Figures.FigureActivityTests.WavingRaisesOneHandAboveTheHead"
+      ]
+    },
+    {
+      "id": "FFIG-15",
+      "module": "M-FIGURES",
+      "feature": "Lying, sitting on the ground, crouching, kneeling, tying a shoe, yoga tree; posture, age, intensity and phase change the pose",
+      "tests": [
+        "Terra.Tests.Figures.FigureActivityTests.LyingDownIsHorizontalAndSittingOnTheGroundIsLow",
+        "Terra.Tests.Figures.FigureActivityTests.CrouchingKneelingAndTyingAShoeLowerTheBody",
+        "Terra.Tests.Figures.FigureActivityTests.YogaTreeStandsOnOneLegWithTheOtherFootHigh",
+        "Terra.Tests.Figures.FigureActivityTests.PosturAndAgeBendTheBack",
+        "Terra.Tests.Figures.FigureActivityTests.IntensityAndPhaseChangeThePose"
+      ]
+    },
+    {
+      "id": "FFIG-16",
+      "module": "M-FIGURES",
+      "feature": "Activities an age cannot do are replaced by the nearest possible one with a note (babies, toddlers)",
+      "tests": [
+        "Terra.Tests.Figures.FigureSpecTests.ActivitiesAFigureCannotDoAreReplacedWithANote",
+        "Terra.Tests.Figures.FigureSpecTests.ExtremeHeightGetsAWarningButIsDrawnAsAsked"
+      ]
+    },
+    {
+      "id": "FFIG-17",
+      "module": "M-FIGURES",
+      "feature": "Person settings are validated: ranges clamped with one note each, not-a-number and unknown colours refused",
+      "tests": [
+        "Terra.Tests.Figures.FigureSpecTests.OutOfRangeValuesAreClampedWithANoteForEach",
+        "Terra.Tests.Figures.FigureSpecTests.NotANumberIsAnErrorNotASilentFix",
+        "Terra.Tests.Figures.FigureSpecTests.UnknownColourNamesAreRejected"
+      ]
+    },
+    {
+      "id": "FFIG-18",
+      "module": "M-FIGURES",
+      "feature": "A figure is stored as JSON in the object, shared by identical key, edited by absolute and relative changes (older, 20 percent taller)",
+      "tests": [
+        "Terra.Tests.Figures.FigureSpecTests.JsonRoundTripKeepsEverySetting",
+        "Terra.Tests.Figures.FigureSpecTests.CloneIsDeepAndComplete",
+        "Terra.Tests.Figures.FigureSpecTests.TheKeyIgnoresFacingButNotAnythingThatChangesTheMesh",
+        "Terra.Tests.Figures.FigureSpecTests.StampsRoundTripPersonAndAnimal",
+        "Terra.Tests.Figures.FigureSpecTests.StampsOfOtherObjectsAreRefusedWithTheRightCode",
+        "Terra.Tests.Figures.FigureSpecTests.EditorAppliesAbsoluteAndRelativeChanges"
+      ]
+    },
+    {
+      "id": "FFIG-19",
+      "module": "M-FIGURES",
+      "feature": "Presets (adult man and woman, teenager, child, toddler, older person) and surprise-me people",
+      "tests": [
+        "Terra.Tests.Figures.FigureSpecTests.PresetsBuildAndDifferInAgeAndLook",
+        "Terra.Tests.Figures.FigureSpecTests.RandomPeopleAreReproduciblePerSeed"
+      ]
+    },
+    {
+      "id": "FFIG-20",
+      "module": "M-FIGURES",
+      "feature": "Colour names and #RRGGBB, six skin types as a continuous shade, hair that greys with age",
+      "tests": [
+        "Terra.Tests.Figures.FigureSpecTests.ColoursParseNamesAndHexAndLabelsExistInBothLanguages",
+        "Terra.Tests.Figures.FigureSpecTests.LookResolvesSkinHairAndGreying"
+      ]
+    },
+    {
+      "id": "FFIG-21",
+      "module": "M-FIGURES",
+      "feature": "Meshes are watertight, consistently oriented, outward, with unit normals and UVs inside the atlas",
+      "tests": [
+        "Terra.Tests.Figures.FigureMeshTests.EveryClosedShellIsWatertightConsistentlyOrientedAndOutward",
+        "Terra.Tests.Figures.FigureMeshTests.NormalsAreUnitUvsAreInsideTheAtlasAndNothingIsNotANumber",
+        "Terra.Tests.Figures.FigureMeshTests.NormalsPointOutOfTheBody"
+      ]
+    },
+    {
+      "id": "FFIG-22",
+      "module": "M-FIGURES",
+      "feature": "Metric UV atlas with one texel density and a baked colour texture",
+      "tests": [
+        "Terra.Tests.Figures.FigureMeshTests.UvIslandsDoNotOverlapAndShareOneTexelDensity",
+        "Terra.Tests.Figures.FigureMeshTests.TheTextureAtlasCoversEveryTriangleWithItsMaterialColour"
+      ]
+    },
+    {
+      "id": "FFIG-23",
+      "module": "M-FIGURES",
+      "feature": "Mesh size follows the measures: triangle budgets, volume equals mass over density, height, symmetry, child head ratio, build changes girth",
+      "tests": [
+        "Terra.Tests.Figures.FigureMeshTests.TriangleCountsStayInsideTheAdvertisedBudgets",
+        "Terra.Tests.Figures.FigureMeshTests.BareBodyVolumeEqualsMassOverDensityWithinFivePercent",
+        "Terra.Tests.Figures.FigureMeshTests.HeavierBuildsAreBroaderAndLighterOnesNarrower",
+        "Terra.Tests.Figures.FigureMeshTests.TheFigureIsAsTallAsRequestedAndSymmetric",
+        "Terra.Tests.Figures.FigureMeshTests.ChildrenHaveBiggerHeadsThanAdults"
+      ]
+    },
+    {
+      "id": "FFIG-24",
+      "module": "M-FIGURES",
+      "feature": "Clothes, shoes, hats, hair styles and props: every choice builds and changes materials, not the body",
+      "tests": [
+        "Terra.Tests.Figures.FigureMeshTests.ClothesChangeColoursNotTheShapeOfTheBody",
+        "Terra.Tests.Figures.FigureMeshTests.EveryClothingChoiceBuildsAndChangesTheMaterialsUsed",
+        "Terra.Tests.Figures.FigureMeshTests.HairStylesDifferInShape",
+        "Terra.Tests.Figures.FigureMeshTests.PropsAreBuiltWithTheFigureAndSizedToIt"
+      ]
+    },
+    {
+      "id": "FFIG-25",
+      "module": "M-FIGURES",
+      "feature": "Deterministic OBJ and MTL output, appending placed copies, PNG preview renderer, build speed",
+      "tests": [
+        "Terra.Tests.Figures.FigureMeshTests.TheSameSpecGivesTheSameBytesEveryTime",
+        "Terra.Tests.Figures.FigureMeshTests.ObjOutputIsWellFormed",
+        "Terra.Tests.Figures.FigureMeshTests.AppendPlacesCopiesWithRotationScaleAndOffset",
+        "Terra.Tests.Figures.FigureMeshTests.RasterAndPngProduceAValidPicture",
+        "Terra.Tests.Figures.FigureMeshTests.BuildingEachDetailLevelIsFastEnough"
+      ]
+    },
+    {
+      "id": "FFIG-26",
+      "module": "M-FIGURES",
+      "feature": "Twelve species (dog, cat, horse, cow, sheep, deer, rabbit, pigeon, sparrow, crow, duck, gull) with every allowed pose inside limits, on the ground, closed and sized like the species",
+      "tests": [
+        "Terra.Tests.Figures.FigureAnimalTests.TwelveSpeciesWithNamesInBothLanguages",
+        "Terra.Tests.Figures.FigureAnimalTests.EveryAllowedPoseBuildsInsideLimitsAndReachesItsContacts",
+        "Terra.Tests.Figures.FigureAnimalTests.StandingAnimalsHaveTheSizeOfTheirSpecies",
+        "Terra.Tests.Figures.FigureAnimalTests.ShellsAreWatertightAndOutward"
+      ]
+    },
+    {
+      "id": "FFIG-27",
+      "module": "M-FIGURES",
+      "feature": "Animal size and maturity, impossible poses replaced with a note, gaits, galloping flight, flying and floating birds, coats, determinism",
+      "tests": [
+        "Terra.Tests.Figures.FigureAnimalTests.SizeScaleAndMaturityScaleTheAnimal",
+        "Terra.Tests.Figures.FigureAnimalTests.PosesASpeciesCannotTakeAreReplacedWithANote",
+        "Terra.Tests.Figures.FigureAnimalTests.BadAnimalSettingsAreClampedOrRefused",
+        "Terra.Tests.Figures.FigureAnimalTests.GaitsMoveTheLegsAndSittingLowersTheHaunches",
+        "Terra.Tests.Figures.FigureAnimalTests.GallopingHasAFlightPhase",
+        "Terra.Tests.Figures.FigureAnimalTests.BirdsFlyAboveTheGroundAndDucksFloatOnTheWaterline",
+        "Terra.Tests.Figures.FigureAnimalTests.CoatsCarryTheChosenColours",
+        "Terra.Tests.Figures.FigureAnimalTests.AnimalsAreDeterministicAndDetailChangesTheTriangleCount"
+      ]
+    },
+    {
+      "id": "FFIG-28",
+      "module": "M-FIGURES",
+      "feature": "Crowd placement inside any outline with spacing, count or density, seeds, overfull areas and invalid outlines",
+      "tests": [
+        "Terra.Tests.Figures.FigureCrowdTests.EveryoneStandsInsideTheAreaAndKeepsTheirDistance",
+        "Terra.Tests.Figures.FigureCrowdTests.CountOverridesDensityAndDensityGivesAboutTheRightNumber",
+        "Terra.Tests.Figures.FigureCrowdTests.TheSameSeedGivesTheSameCrowdAndAnotherSeedAnotherOne",
+        "Terra.Tests.Figures.FigureCrowdTests.TooManyPeopleForTheAreaGiveANoteAndAsManyAsFit",
+        "Terra.Tests.Figures.FigureCrowdTests.AnInvalidAreaIsRefused",
+        "Terra.Tests.Figures.FigureCrowdTests.BigCrowdsArePlannedQuickly"
+      ]
+    },
+    {
+      "id": "FFIG-29",
+      "module": "M-FIGURES",
+      "feature": "Crowd people: limited variants, age mixes by profile, skin shade range, every variant buildable",
+      "tests": [
+        "Terra.Tests.Figures.FigureCrowdTests.VariantsAreLimitedAndEveryPersonUsesOne",
+        "Terra.Tests.Figures.FigureCrowdTests.AgeMixFollowsTheProfile",
+        "Terra.Tests.Figures.FigureCrowdTests.ProfilesDifferInTheirMedianAge",
+        "Terra.Tests.Figures.FigureCrowdTests.SkinShadesStayInsideTheChosenRange",
+        "Terra.Tests.Figures.FigureCrowdTests.EveryVariantBuildsAndHasAnActivityItsAgeCanDo"
+      ]
+    },
+    {
+      "id": "FFIG-30",
+      "module": "M-FIGURES",
+      "feature": "Crowd arrangements (flow, gathering, queue), groups and the top-view preview",
+      "tests": [
+        "Terra.Tests.Figures.FigureCrowdTests.FlowingCrowdsWalkTheWayTheyAreSentGatheringsFaceTheCentreAndQueuesLineUp",
+        "Terra.Tests.Figures.FigureCrowdTests.GroupsStandTogether",
+        "Terra.Tests.Figures.FigureCrowdTests.PreviewDrawsEachPersonAndTheOutline"
+      ]
+    },
+    {
+      "id": "FFIG-31",
+      "module": "M-FIGURES",
+      "feature": "Figures are put on the terrain surface where one exists and reported where not; polygon helpers",
+      "tests": [
+        "Terra.Tests.Figures.FigureCrowdTests.PlacementUsesTheTerrainWhereItExistsAndReportsTheRest",
+        "Terra.Tests.Figures.FigureCrowdTests.PolygonHelpersMeasureAreaAndInsideness"
+      ]
+    },
+    {
+      "id": "FFIG-32",
+      "module": "M-FIGURES",
+      "feature": "Settings of figures in the job, catalog entries with English and French tips, search, range checks and valid defaults",
+      "tests": [
+        "Terra.Tests.Figures.FigureCatalogTests.TheJobCarriesTheFigureSettingsAndRoundTripsThroughJson",
+        "Terra.Tests.Figures.FigureCatalogTests.EveryFigureOptionIsASettingWithEnglishAndFrenchLabelTipAndKeywords",
+        "Terra.Tests.Figures.FigureCatalogTests.TheSettingsAreFoundByTheirNamesInEnglishAndFrench",
+        "Terra.Tests.Figures.FigureCatalogTests.SettingsAcceptValuesInsideTheirRangeAndRefuseOthersWithAMessage",
+        "Terra.Tests.Figures.FigureCatalogTests.EveryDefaultSettingIsValid"
+      ]
+    },
+    {
+      "id": "FFIG-33",
+      "module": "M-FIGURES",
+      "feature": "English and French everywhere: every choice named, real translations, twelve message codes with matching placeholders, codes documented",
+      "tests": [
+        "Terra.Tests.Figures.FigureCatalogTests.EveryChoiceOfEveryListHasAName",
+        "Terra.Tests.Figures.FigureCatalogTests.FrenchNamesAreRealTranslations",
+        "Terra.Tests.Figures.FigureCatalogTests.MessageCodesHaveEnglishAndFrenchTextWithMatchingPlaceholders",
+        "Terra.Tests.Figures.FigureCatalogTests.EveryMessageOfTheLibraryIsTranslatedWhenFrenchIsOn",
+        "Terra.Tests.Figures.FigureCatalogTests.MessageCodesAreRecordedInTheDocumentation"
+      ]
+    },
+    {
+      "id": "FFIG-34",
+      "module": "M-FIGURES",
+      "feature": "Manual chapter in English and French documenting TerrainFigure, TerrainCrowd and TerrainFigureEdit, with examples from many places and no country default",
+      "tests": [
+        "Terra.Tests.Figures.FigureCatalogTests.TheManualHasAChapterInEnglishAndFrenchThatDocumentsEveryCommand",
+        "Terra.Tests.Figures.FigureCatalogTests.NothingInTheManualOrTheCatalogNamesOneCountryAsTheDefault",
+        "Terra.Tests.Figures.FigureGuardTests.EveryCommandHasAnEnglishNameAndIsDocumented"
+      ]
+    },
+    {
+      "id": "FFIG-35",
+      "module": "M-FIGURES",
+      "feature": "Source guards: no statement hidden by //, invariant culture, option labels, AcceptNothing on every prompt, model units only through RhinoUnits, no literal English prompts, dialog Back/Exit/scroll/size, work off the UI thread, no Rhino in the library",
+      "tests": [
+        "Terra.Tests.Figures.FigureGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+        "Terra.Tests.Figures.FigureGuardTests.TheLibraryHasNoRhinoOrUiDependencyAndIsInvariantCulture",
+        "Terra.Tests.Figures.FigureGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+        "Terra.Tests.Figures.FigureGuardTests.AcceptNothing_EveryGetThatOffersEnterAcceptsIt",
+        "Terra.Tests.Figures.FigureGuardTests.ModelUnitScale_NoRawUnitScaleOutsideRhinoUnits",
+        "Terra.Tests.Figures.FigureGuardTests.Localisation_NoLiteralEnglishPromptsInCommandCodeAndEveryKeyExists",
+        "Terra.Tests.Figures.FigureGuardTests.TheDialogHasBackExitScrollBarsAndFitsA1366x768ScreenAt150Percent",
+        "Terra.Tests.Figures.FigureGuardTests.BackgroundWork_CrowdFiguresAreBuiltOffTheUiThreadOnStandaloneData"
+      ]
+    },
+    {
+      "id": "FFIG-36",
+      "module": "M-FIGURES",
+      "feature": "Steps for the owner to verify in Rhino exist, and the traceability rows name real tests",
+      "tests": [
+        "Terra.Tests.Figures.FigureGuardTests.RhinoVerificationStepsExistForTheFiguresModule",
+        "Terra.Tests.Figures.FigureTraceabilityTests.EveryFigureRowNamesRealTests",
+        "Terra.Tests.Figures.FigureTraceabilityTests.EveryFigureTestClassIsTraced",
+        "Terra.Tests.Figures.FigureTraceabilityTests.EveryCommandAndMessageCodeIsCovered"
+      ]
+    }
+  ],
+  "schema": 1,
+  "module": "M2 Sun and shadow (Terra.Sun)",
+  "items": [
+    {
+      "id": "F2-01",
+      "title": "NREL SPA solar position for any place and instant, matching pvlib to 1e-8 degree and the NREL worked example",
+      "tests": [
+        "Terra.Tests.Sun.SpaTests.MatchesPvlibToOneHundredMillionthOfADegree",
+        "Terra.Tests.Sun.SpaTests.KnownEphemerisValues"
+      ]
+    },
+    {
+      "id": "F2-02",
+      "title": "Delta T polynomials (years -1999 to 3000 and beyond)",
+      "tests": [
+        "Terra.Tests.Sun.SpaTests.DeltaTMatchesPvlibPolynomials"
+      ]
+    },
+    {
+      "id": "F2-03",
+      "title": "Sunrise, sunset, solar noon, solar midnight as exact roots of the SPA elevation",
+      "tests": [
+        "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
+        "Terra.Tests.Sun.SunEventTests.SunriseIsBeforeNoonBeforeSunsetAtMidLatitudes",
+        "Terra.Tests.Sun.SunEventTests.TransitsAreAboutADayApartAndNoonIsTheHighestPoint",
+        "Terra.Tests.Sun.SpaTests.SunriseSunsetAlgorithmOfThePaperAgreesWithRootFindingWithinSeconds",
+        "Terra.Tests.Sun.SunEventTests.DayLengthChangesWithTheSeasonsAndFlipsInTheSouthernHemisphere",
+        "Terra.Tests.Sun.SunEventTests.LocalTimeAndUtcAreConsistent"
+      ]
+    },
+    {
+      "id": "F2-04",
+      "title": "Civil, nautical, astronomical twilight, blue hour and golden hour times",
+      "tests": [
+        "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
+        "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard"
+      ]
+    },
+    {
+      "id": "F2-05",
+      "title": "Polar day, polar night, midnight sun, poles, antimeridian",
+      "tests": [
+        "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard",
+        "Terra.Tests.Sun.SunEventTests.PolesHaveOneSunriseAndOneSunsetPerYearAroundTheEquinoxes",
+        "Terra.Tests.Sun.SunEventTests.GrazingMidnightSunIsDetected",
+        "Terra.Tests.Sun.SunEventTests.AntimeridianPlacesGetSensibleTimes",
+        "Terra.Tests.Sun.SunEventTests.EquatorHasTwelveHourDays",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.PolesAndTheAntimeridianAreValidPlaces"
+      ]
+    },
+    {
+      "id": "F2-06",
+      "title": "Time zone rules and daylight saving from the bundled IANA database for every zone and any year",
+      "tests": [
+        "Terra.Tests.Sun.TimeZoneTests.EveryBundledZoneMatchesPythonZoneinfoOfTheSameRelease",
+        "Terra.Tests.Sun.TimeZoneTests.LocalTimesAreResolvedLikeZoneinfoIncludingGapsAndOverlaps",
+        "Terra.Tests.Sun.TimeZoneTests.FamousZones",
+        "Terra.Tests.Sun.TimeZoneTests.SpringForwardDayHasTwentyThreeHoursAndTheGapTimeMovesForward",
+        "Terra.Tests.Sun.TimeZoneTests.SamoaSkippedADayInDecember2011",
+        "Terra.Tests.Sun.TimeZoneTests.CaseInsensitiveIdsAndFixedOffsetIds",
+        "Terra.Tests.Sun.TimeZoneTests.NauticalZoneFollowsTheLongitude"
+      ]
+    },
+    {
+      "id": "F2-07",
+      "title": "Time zone for any place: named, nearest representative place, longitude fallback, with confidence",
+      "tests": [
+        "Terra.Tests.Sun.TimeZoneTests.NearestZoneOfWellKnownPlaces",
+        "Terra.Tests.Sun.TimeZoneTests.AustinGetsTheRulesOfCentralTime",
+        "Terra.Tests.Sun.TimeZoneTests.NamedZoneWinsAndOpenSeaFallsBackToTheNauticalZone",
+        "Terra.Tests.Sun.TimeZoneTests.ZoneTabCoordinatesParse",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.ManualPlaceResolvesTheZoneOfAnyCityInTheWorld",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.BadZoneNameFallsBackToTheNearestAndSaysSo",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.OpenSeaUsesTheLongitudeAndWarns",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.DocumentZoneIsUsedWhenTheSettingIsEmpty"
+      ]
+    },
+    {
+      "id": "F2-08",
+      "title": "Shadow casting on document geometry: BVH ray tracing, ground shadow maps, outlines",
+      "tests": [
+        "Terra.Tests.Sun.ShadowTests.BoxMeshIsClosedOrientedAndHasPositiveVolume",
+        "Terra.Tests.Sun.ShadowTests.BvhAgreesWithBruteForceOnRandomTrianglesAndRays",
+        "Terra.Tests.Sun.ShadowTests.ShadowOfABoxHasTheLengthHeightOverTanElevation",
+        "Terra.Tests.Sun.ShadowTests.ShadowOutlineAreaMatchesTheShadowedArea",
+        "Terra.Tests.Sun.ShadowTests.ShadowOutlinesOfAShadowWithAHoleKeepTheHoleClockwise",
+        "Terra.Tests.Sun.ShadowTests.NoShadowAtNightOrFromGeometryBehindTheSun",
+        "Terra.Tests.Sun.ShadowTests.ResultIsIndependentOfThreads"
+      ]
+    },
+    {
+      "id": "F2-09",
+      "title": "Shadows on terrain and shading of faces of document meshes",
+      "tests": [
+        "Terra.Tests.Sun.ShadowTests.ShadowOnTerrainFollowsTheSlope",
+        "Terra.Tests.Sun.ShadowTests.FaceShadingMarksShadowedFacesAndFacesAwayFromTheSun",
+        "Terra.Tests.Sun.SunWizardAndResultTests.PatchesCoverOnlyShadowedCellsAndStayOnTheGround",
+        "Terra.Tests.Sun.ShadowTests.UnweldedShadedCopySitsAboveTheOriginalBySomeOffset"
+      ]
+    },
+    {
+      "id": "F2-10",
+      "title": "Facade and roof sun hours over a day or a period",
+      "tests": [
+        "Terra.Tests.Sun.SunStudyTests.ScheduleSumsToTheLengthOfTheSunnyWindowExactly",
+        "Terra.Tests.Sun.SunStudyTests.MinimumElevationAndHourWindowCutTheSchedule",
+        "Terra.Tests.Sun.SunStudyTests.PolarDayHasTwentyFourHoursAndPolarNightNone",
+        "Terra.Tests.Sun.SunStudyTests.DaylightSavingDaysAreTwentyThreeAndTwentyFiveHoursLong",
+        "Terra.Tests.Sun.SunStudyTests.EastWallOnTheEquatorAtTheEquinoxGetsSixHoursOfMorningSun",
+        "Terra.Tests.Sun.SunStudyTests.SouthFacadeGetsMoreSunInWinterAtMidLatitudesAndNorthFacadeNone",
+        "Terra.Tests.Sun.SunStudyTests.SouthernHemisphereFacadeFacesNorth",
+        "Terra.Tests.Sun.SunStudyTests.RotatingNorthRotatesTheResult",
+        "Terra.Tests.Sun.SunStudyTests.ANeighbourWallReducesTheSunHours",
+        "Terra.Tests.Sun.SunStudyTests.RoofReceivesAllTheSunWhenNothingIsAbove",
+        "Terra.Tests.Sun.SunStudyTests.PeriodStudyAddsDaysAndDailyMeansMatch",
+        "Terra.Tests.Sun.SunStudyTests.ResultDoesNotDependOnTheNumberOfThreads",
+        "Terra.Tests.Sun.SunStudyTests.SamplerCoversTheSurfaceOnceWithTheRightFaces",
+        "Terra.Tests.Sun.SunStudyTests.SummaryAndFractionAreAreaWeighted",
+        "Terra.Tests.Sun.SunWizardAndResultTests.HoursPerTriangleAndMeshColoursFollowTheResult",
+        "Terra.Tests.Sun.SunWizardAndResultTests.HoursReportCountsClassesThatAddUpToAHundredPercent",
+        "Terra.Tests.Sun.SunWizardAndResultTests.ColourRampIsMonotonicInLuminanceAndTheLegendIsNice"
+      ]
+    },
+    {
+      "id": "F2-11",
+      "title": "Study planner: sampling density, time step and ray budget chosen from the model size, with a message when coarsened",
+      "tests": [
+        "Terra.Tests.Sun.SunStudyTests.PlannerCoarsensHugeStudiesAndSaysSo",
+        "Terra.Tests.Sun.SunStudyTests.SpacingAndCellAreChosenFromTheModelSize",
+        "Terra.Tests.Sun.SunStudyTests.LargeSceneBuildsAndTracesQuickly"
+      ]
+    },
+    {
+      "id": "F2-12",
+      "title": "Sun path diagram: data, three projections, SVG, flat and dome geometry, skyline overlay",
+      "tests": [
+        "Terra.Tests.Sun.SunPathTests.ProjectionPutsTheHorizonOnTheUnitCircleAndTheZenithAtTheCentre",
+        "Terra.Tests.Sun.SunPathTests.StereographicIsConformalSoRingsAreAtTanHalfTheZenithAngle",
+        "Terra.Tests.Sun.SunPathTests.ModelHasCurvesForEveryMonthAndTheFourSolarTerms",
+        "Terra.Tests.Sun.SunPathTests.SouthernHemisphereCurvesCulminateInTheNorth",
+        "Terra.Tests.Sun.SunPathTests.PolarSitesDrawWholeDaySpiralsOrNothing",
+        "Terra.Tests.Sun.SunPathTests.SvgIsDeterministicWellFormedAndLocalised",
+        "Terra.Tests.Sun.SunPathTests.SvgOptionsChangeTheDrawing",
+        "Terra.Tests.Sun.SunPathTests.ResultLinesFlatChartLiesInThePlaneAndPointsNorthAlongTheNorthVector",
+        "Terra.Tests.Sun.SunPathTests.ResultLinesDomeLiesOnTheSphereAndAboveTheGround",
+        "Terra.Tests.Sun.ShadowTests.HorizonProfileSeesABuildingAtItsAngle"
+      ]
+    },
+    {
+      "id": "F2-13",
+      "title": "TerrainSun dialog flow: three pages, Back/Next/Exit, validation, live summary, zone list",
+      "tests": [
+        "Terra.Tests.Sun.SunWizardAndResultTests.ThreePagesWithBackAndTheNameOfTheActionOnTheLastButton",
+        "Terra.Tests.Sun.SunWizardAndResultTests.RestoreFinishesOnThePageOfActions",
+        "Terra.Tests.Sun.SunWizardAndResultTests.PagesAreValidatedBeforeMovingOn",
+        "Terra.Tests.Sun.SunWizardAndResultTests.EveryActionShowsOnlyTheFieldsItNeeds",
+        "Terra.Tests.Sun.SunWizardAndResultTests.ManualFieldsAppearOnlyWhenManual",
+        "Terra.Tests.Sun.SunWizardAndResultTests.LiveSummaryDescribesTheSunInBothLanguagesOrTheProblem",
+        "Terra.Tests.Sun.SunWizardAndResultTests.ZoneChoicesPutTheNearestZonesFirstAndListEveryPlaceOnce",
+        "Terra.Tests.Sun.SunGuardTests.UiLayout_DialogScrollsHasBackAndExitAndFitsASmallScreenAtLargeText"
+      ]
+    },
+    {
+      "id": "F2-14",
+      "title": "Rhino sun values: azimuth, altitude, north, standard zone plus daylight saving",
+      "tests": [
+        "Terra.Tests.Sun.SunWizardAndResultTests.HostValuesSplitTheZoneIntoStandardTimeAndSaving",
+        "Terra.Tests.Sun.SunWizardAndResultTests.StandardOffsetIsFoundInBothHemispheres"
+      ]
+    },
+    {
+      "id": "F2-15",
+      "title": "Geo-specific automated realistic-light render series 'Picture n of m': plans, captions, files, manifests",
+      "tests": [
+        "Terra.Tests.Sun.LightSeriesTests.DayStoryTellsTheWholeDayInOrder",
+        "Terra.Tests.Sun.LightSeriesTests.CaptionsCountPicturesInBothLanguages",
+        "Terra.Tests.Sun.LightSeriesTests.FileNamesSortInPictureOrderAndAreSafe",
+        "Terra.Tests.Sun.LightSeriesTests.EqualStepsSpreadEvenlyBetweenSunriseAndSunset",
+        "Terra.Tests.Sun.LightSeriesTests.EveryMinutesStartsOnTheClockGrid",
+        "Terra.Tests.Sun.LightSeriesTests.ClockTimesAreKeptInOrderInTheLocalTimeOfTheZone",
+        "Terra.Tests.Sun.LightSeriesTests.TwelveMonthsGiveNoonOnThe21st",
+        "Terra.Tests.Sun.LightSeriesTests.PolarDayFallsBackToTheHeightOfTheSun",
+        "Terra.Tests.Sun.LightSeriesTests.PolarNightGivesOnlyTheMiddayTwilight",
+        "Terra.Tests.Sun.LightSeriesTests.SummerAtHighLatitudeHasNoBlueHourButStillTellsTheDay",
+        "Terra.Tests.Sun.LightSeriesTests.ManifestsAreStableAndValid",
+        "Terra.Tests.Sun.LightSeriesTests.ClockTimesAcrossTheSpringForwardGapAreMovedForward"
+      ]
+    },
+    {
+      "id": "F2-16",
+      "title": "Light colour temperature, intensity and exposure by sun height",
+      "tests": [
+        "Terra.Tests.Sun.LightSeriesTests.LightGetsWarmerAndWeakerTowardsTheHorizon",
+        "Terra.Tests.Sun.LightModelTests.AirMassMatchesKastenYoungAnchors",
+        "Terra.Tests.Sun.LightModelTests.DirectIntensityIsOneAtTheZenithZeroBelowTheHorizonAndMonotonic",
+        "Terra.Tests.Sun.LightModelTests.ColourTemperatureCurveIsWarmLowAndBlueBelowTheHorizon",
+        "Terra.Tests.Sun.LightModelTests.PlanckianColourOfD65IsNearWhite",
+        "Terra.Tests.Sun.LightModelTests.PlanckianColoursFollowTheLocus",
+        "Terra.Tests.Sun.LightModelTests.KimLocusMatchesTheStandardIlluminantChromaticities",
+        "Terra.Tests.Sun.LightModelTests.ExposureFallsFromBrightSunToTwilight"
+      ]
+    },
+    {
+      "id": "F2-17",
+      "title": "North angle from the Earth anchor, or from model rotation plus CRS grid convergence",
+      "tests": [
+        "Terra.Tests.Sun.SunFrameAndSiteTests.DirectionsOfTheCompassWhenModelYIsNorth",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.NorthAngleIsCounterClockwiseFromModelY",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.SkyAnglesRoundTripThroughModelVectors",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.ModelNorthVectorGivesTheFrameAndMatchesRhinoAnchorConvention",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.GridConvergenceOfLambert93AtMentonMatchesTheDocumentedValue",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.ConvergenceMovesTheSunInTheModelBySameAngle",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.AnchorOfTheRhinoFileIsUsedInAutoMode",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.TerrainBuilderStampGivesPlaceAndNorthWhenThereIsNoAnchor",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.NamedZoneAndManualNorthWin",
+        "Terra.Tests.Sun.SunFrameAndSiteTests.UnknownPlaceIsABlockingMessageNotACountryDefault"
+      ]
+    },
+    {
+      "id": "F2-18",
+      "title": "Southern-hemisphere seasons, solstices, equinoxes and zenith passages",
+      "tests": [
+        "Terra.Tests.Sun.SeasonTests.MatchesPublishedAstronomicalSeasons",
+        "Terra.Tests.Sun.SeasonTests.SouthernHemisphereHasOppositeSeasons",
+        "Terra.Tests.Sun.SeasonTests.SeasonAtADate",
+        "Terra.Tests.Sun.SeasonTests.SolsticeNoonSunHeightsDifferByFortySevenDegreesTilt",
+        "Terra.Tests.Sun.SeasonTests.ZenithPassagesInTheTropics",
+        "Terra.Tests.Sun.LightSeriesTests.FourSeasonsAreNamedForTheHemisphere"
+      ]
+    },
+    {
+      "id": "F2-19",
+      "title": "Date and time input in EN and FR forms, with messages naming the setting",
+      "tests": [
+        "Terra.Tests.Sun.SunInputTests.DatesAreReadInEveryDocumentedForm",
+        "Terra.Tests.Sun.SunInputTests.InvalidDatesAreRejected",
+        "Terra.Tests.Sun.SunInputTests.ClockTimesAreRead",
+        "Terra.Tests.Sun.SunInputTests.InvalidClockTimesAreRejected",
+        "Terra.Tests.Sun.SunInputTests.ReadSettingsGivesDatesAndPeriods",
+        "Terra.Tests.Sun.SunInputTests.ProblemsAreReportedAsMessagesWithTheSettingName",
+        "Terra.Tests.Sun.SunInputTests.SeriesTimesAreNormalised",
+        "Terra.Tests.Sun.SunInputTests.MonthNamesInBothLanguages"
+      ]
+    },
+    {
+      "id": "F2-20",
+      "title": "Settings catalog: 30 Sun.* settings with EN/FR labels, tips, keywords, ranges, presets, groups",
+      "tests": [
+        "Terra.Tests.Sun.SunSettingsTests.EveryPropertyIsAJobOptionWithACatalogEntryAndNoFallbackText",
+        "Terra.Tests.Sun.SunSettingsTests.OptionNamesAreLettersAndDigitsOnly",
+        "Terra.Tests.Sun.SunSettingsTests.SunSettingsAreFoundByTheSettingsSearchInBothLanguages",
+        "Terra.Tests.Sun.SunSettingsTests.DefaultsAreSensibleAndCountryNeutral",
+        "Terra.Tests.Sun.SunSettingsTests.JobJsonRoundTripsTheSunSection",
+        "Terra.Tests.Sun.SunSettingsTests.NumbersAreRangeChecked",
+        "Terra.Tests.Sun.SunSettingsTests.ChoicesAndTextCanBeSetByName",
+        "Terra.Tests.Sun.SunSettingsTests.PlaceSettingsAreProjectSpecificAndStayOutOfPresets",
+        "Terra.Tests.Sun.SunSettingsTests.SunSettingsBelongToTheStyleComponentAndHaveAGroupTitle",
+        "Terra.Tests.Sun.SunSettingsTests.CoreEnumsMirrorTheLibraryEnumsByNameAndOrder",
+        "Terra.Tests.Sun.SunSettingsTests.SettingsReferenceOfTheManualListsTheSunSettings"
+      ]
+    },
+    {
+      "id": "F2-21",
+      "title": "English and French strings and messages 1100-1109",
+      "tests": [
+        "Terra.Tests.Sun.SunLocalisationTests.TheWholeStringTableIsCompleteInBothLanguages",
+        "Terra.Tests.Sun.SunLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
+        "Terra.Tests.Sun.SunLocalisationTests.SeveritiesAndCodesFollowTheLetter",
+        "Terra.Tests.Sun.SunLocalisationTests.LiteralKeysUsedInSourcesAllExist",
+        "Terra.Tests.Sun.SunLocalisationTests.DynamicKeysExistForEveryValue",
+        "Terra.Tests.Sun.SunLocalisationTests.FormatKeysTakeTheArgumentsTheCodePasses",
+        "Terra.Tests.Sun.SunWizardAndResultTests.ReportsAreWordedInBothLanguages"
+      ]
+    },
+    {
+      "id": "F2-22",
+      "title": "Source guards: comments, option labels, AcceptNothing, no English literals, unit table, background work, stamps, net48 APIs, culture, determinism",
+      "tests": [
+        "Terra.Tests.Sun.SunGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+        "Terra.Tests.Sun.SunGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+        "Terra.Tests.Sun.SunGuardTests.AcceptNothing_EveryPromptThatOffersEnterAcceptsIt",
+        "Terra.Tests.Sun.SunGuardTests.NoEnglishLiteralInAPromptOrAMessageLine",
+        "Terra.Tests.Sun.SunGuardTests.ModelUnitScale_UnitsComeFromTheOneTable",
+        "Terra.Tests.Sun.SunGuardTests.BackgroundWork_HeavyStepsRunInsideTheWorkerAndProgressIsNotCreatedThere",
+        "Terra.Tests.Sun.SunGuardTests.StampKeys_ObjectsAreAddedOnlyThroughTheStampedHelpers",
+        "Terra.Tests.Sun.SunGuardTests.Net48_TheLibraryUsesOnlyApisThatExistOnNetFramework",
+        "Terra.Tests.Sun.SunGuardTests.InvariantCulture_NumbersAreFormattedAndParsedWithoutTheComputerCulture",
+        "Terra.Tests.Sun.SunGuardTests.Deterministic_OutputBytesDoNotDependOnTheInterfaceLanguageOrTheComputerCulture",
+        "Terra.Tests.Sun.SunGuardTests.PluginAssemblyIdentity_CommandsAreRegisteredByEnglishName"
+      ]
+    },
+    {
+      "id": "F2-23",
+      "title": "Manual chapter EN/FR, commands documented, verification steps, message codes, provenance, traceability",
+      "tests": [
+        "Terra.Tests.Sun.SunDocsTests.ManualHasTheSunChapterInBothLanguages",
+        "Terra.Tests.Sun.SunDocsTests.EveryCommandIsInTheCommandTableInBothLanguagesAndMappedToTheChapter",
+        "Terra.Tests.Sun.SunDocsTests.RhinoVerificationStepsNameEveryCommandAndCoverEveryAction",
+        "Terra.Tests.Sun.SunDocsTests.MessageCodesAndProvenanceAreRecorded",
+        "Terra.Tests.Sun.SunDocsTests.TraceabilityRowsNameRealTestsAndCoverEveryTest"
+      ]
+    }
+  ]
 }

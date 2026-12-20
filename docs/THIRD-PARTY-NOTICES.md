@@ -8,3 +8,5 @@
 | Kim, Kim, Kim, Kim, Kim, "Design of advanced color temperature control system for HDTV applications", J. Korean Phys. Soc. 41 (2002) | 2002 | published formula | Planckian locus approximation in `LightModel.cs` |
 | Kasten and Young (1989) air mass; Meinel and Meinel (1976) clear-sky direct irradiance | 1989 / 1976 | published formulae | `LightModel.cs` |
 | pvlib-python (fixtures only) | 0.16.2 | BSD-3-Clause | reference values in tests; not shipped |
+| WHO Child Growth Standards (2006) and WHO Growth Reference 5-19 years (2007); CDC 2000 growth charts (United States, public domain) | 2006 / 2007 / 2000 | published statistics (no data file is redistributed) | the shape of the rounded height and body-mass-index medians in `Anthropometry.cs` (Terra.Figures); the numbers in the source are authored, rounded and described as an engineering approximation, not clinical data |
+| Dempster (1955) and Winter (2009) segment mass fractions; Drillis and Contini (1966) body segment length ratios | 1955 / 1966 / 2009 | published tables | proportions of the figure skeleton and the centre-of-mass check in the tests |

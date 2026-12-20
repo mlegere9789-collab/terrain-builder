@@ -2624,7 +2624,7 @@
  "fig.cmd.placedCrowd": "{0:N0} personnes placées en {1:N0} instances de {2:N0} figures.",
  "fig.cmd.updated": "Figure mise à jour.",
  "fig.cmd.cancelled": "Rien n'a été ajouté.",
- "fig.cmd.opt.Dialog": "Fenêtre",
+ "fig.cmd.opt.Dialog": "Fenetre",
  "fig.cmd.opt.Kind": "Type",
  "fig.cmd.opt.Age": "Age",
  "fig.cmd.opt.Sex": "Sexe",

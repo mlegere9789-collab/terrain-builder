@@ -8794,7 +8794,7 @@
    "tier": "more",
    "en": {
     "label": "Hat colour",
-    "tip": "Colour of the hat.",
+    "tip": "Colour of the hat: a name such as Grey, Navy, Red, or a #RRGGBB value.",
     "keywords": [
      "hat",
      "colour"
@@ -8802,7 +8802,7 @@
    },
    "fr": {
     "label": "Couleur du chapeau",
-    "tip": "Couleur du chapeau.",
+    "tip": "Couleur du chapeau : un nom tel que Grey, Navy, Red, ou une valeur #RRGGBB.",
     "keywords": [
      "chapeau",
      "couleur"
@@ -8837,7 +8837,7 @@
    "tier": "more",
    "en": {
     "label": "Glasses",
-    "tip": "Add glasses.",
+    "tip": "Add a pair of glasses with dark frames and lightly tinted lenses.",
     "keywords": [
      "glasses",
      "spectacles"
@@ -8845,7 +8845,7 @@
    },
    "fr": {
     "label": "Lunettes",
-    "tip": "Ajoute des lunettes.",
+    "tip": "Ajoute une paire de lunettes à monture sombre et verres légèrement teintés.",
     "keywords": [
      "lunettes"
     ]

@@ -277,21 +277,6 @@ internal static partial class ActivitySolver
 			}
 		}
 		c.Res.Residual = worst;
-		if (Environment.GetEnvironmentVariable("FIG_DEBUG") == "1")
-		{
-			int gi = 0;
-			foreach (IkGoal g in c.Goals)
-			{
-				double[] rr = new double[g.Dimension];
-				g.Residual(w, rr, 0);
-				double len = 0;
-				foreach (double q in rr)
-				{
-					len += q * q;
-				}
-				Console.WriteLine("  goal " + gi++ + " " + g.GetType().Name + " w=" + g.Weight + " err=" + (Math.Sqrt(len) / Math.Max(g.Weight, 1e-9) * 1000).ToString("F1") + " mm");
-			}
-		}
 		foreach (Action<WorldPose, ActivityResult> a in c.After)
 		{
 			a(w, c.Res);

@@ -90,22 +90,6 @@ internal static class AnimalPoser
 			}
 		}
 		c.Res.Residual = Worst(c);
-		if (Environment.GetEnvironmentVariable("FIG_DEBUG") == "1")
-		{
-			WorldPose dw = c.R.Forward(c.P);
-			int gi = 0;
-			foreach (IkGoal g in c.Goals)
-			{
-				double[] rr = new double[g.Dimension];
-				g.Residual(dw, rr, 0);
-				double len = 0;
-				foreach (double q in rr)
-				{
-					len += q * q;
-				}
-				Console.WriteLine("  goal " + gi++ + " " + g.GetType().Name + (g is PositionGoal sp && sp.Soft ? " soft" : "") + " w=" + g.Weight + " err=" + (Math.Sqrt(len) / Math.Max(g.Weight, 1e-9) * 1000).ToString("F1") + " mm");
-			}
-		}
 		c.Res.Pose = c.P;
 		return c.Res;
 	}
@@ -173,6 +157,20 @@ internal static class AnimalPoser
 		if (pose != AnimalPose.Run && pose != AnimalPose.Trot)
 		{
 			c.Goals.Add(new PositionGoal(c.Mi("PelvisPt"), new V3(0, 0, 0), 0.3, true, true, false) { Soft = true });
+		}
+		if (pose == AnimalPose.Stand || pose == AnimalPose.Walk || pose == AnimalPose.Trot || pose == AnimalPose.Run)
+		{
+			// joints and body must not dip into the ground either (a flexed leg has its elbow or knee low)
+			double m = d.Height;
+			foreach (string x in new[] { "R", "L" })
+			{
+				c.Goal(new FloorGoal(c.Mi("ElbowPt" + x), 0.030 * m));
+				c.Goal(new FloorGoal(c.Mi("KneePt" + x), 0.030 * m));
+				c.Goal(new FloorGoal(c.Mi("CarpusPt" + x), 0.020 * m));
+				c.Goal(new FloorGoal(c.Mi("HockPt" + x), 0.020 * m));
+			}
+			c.Goal(new FloorGoal(c.Mi("Belly"), 0.004));
+			c.Goal(new FloorGoal(c.Mi("Chest"), 0.004));
 		}
 		switch (pose)
 		{

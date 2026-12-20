@@ -112,12 +112,14 @@ public static class AnimalRig
 			r.AddMarker("PawPtF" + x, "PawF" + x, V3.Zero);
 			r.AddMarker("PawPtH" + x, "PawH" + x, V3.Zero);
 			r.AddMarker("ElbowPt" + x, "ElbowF" + x, V3.Zero);
+			r.AddMarker("CarpusPt" + x, "CarpusF" + x, V3.Zero);
+			r.AddMarker("HockPt" + x, "HockH" + x, V3.Zero);
 			r.AddMarker("KneePt" + x, "StifleH" + x, V3.Zero);
 		}
 		r.AddMarker("Nose", "Head", new V3(0, d.Head, -0.02 * d.Head));
 		r.AddMarker("Rump", "Pelvis", new V3(0, -0.10 * BL, 0.0));
-		r.AddMarker("Chest", "Spine2", new V3(0, 0.02 * BL, -d.Depth * 0.9));
-		r.AddMarker("Belly", "Spine1", new V3(0, 0, -d.Depth));
+		r.AddMarker("Chest", "Spine2", new V3(0, 0.02 * BL, -d.Depth * 1.85));
+		r.AddMarker("Belly", "Spine1", new V3(0, 0, -d.Depth * 1.66));
 		r.AddMarker("PelvisPt", "Pelvis", V3.Zero);
 		r.AddMarker("EyeR", "Head", new V3(0.35 * d.HalfWidth, 0.55 * d.Head, 0.30 * d.Head * 0.35));
 		return r;

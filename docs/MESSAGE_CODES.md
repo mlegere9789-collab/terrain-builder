@@ -83,3 +83,24 @@ Codes follow the original allocation (E blocks, W warns, I informs). Text lives 
 | W1107 | warn | a study was made coarser (larger step) to stay under the ray budget | `SunPlanner` |
 | E1108 | block | the year is outside 1 to 6000 | `SunInput` |
 | E1109 | block | nothing in the document can cast a shadow | `TerrainSunStudy` |
+
+## 1320-1339: people, animals and crowds (M-FIGURES, library Terra.Figures)
+
+Codes 1300-1319 belong to Materials and 1380-1409 to Flora, so the figures module takes the free block 1320-1339. The English and French texts are the templates of `FigureMessages` and are mirrored in the string catalogues (`msg.<code>.en/.fixen/.text/.fix`); a test keeps the three in step.
+
+| Code | Severity | Meaning |
+|---|---|---|
+| E1320 | Block | A figure setting has a value that cannot be used (not a number, unknown colour) |
+| E1321 | Block | A name that figures do not understand (preset, editable property, list entry) |
+| E1322 | Block | The crowd area needs a closed outline with at least three corners |
+| E1323 | Block | The selected object is not a Terrain Builder figure |
+| E1324 | Block | The figure stored in the object cannot be read |
+| W1330 | Warn | A setting was outside its range and was changed to the nearest allowed value |
+| W1331 | Warn | An activity or pose is not possible for this age or species; another one is shown |
+| W1332 | Warn | Only some of the requested people fit in the area at the chosen spacing |
+| W1333 | Warn | The typed height is far outside the usual range for the age (still drawn as asked) |
+| W1334 | Warn | Some figures could not be put on the terrain and stay at height zero |
+| I1335 | Info | A figure was built: triangles and parts |
+| I1336 | Info | A crowd was placed: people and different figures |
+
+Codes 1337-1339 are reserved for this module.
