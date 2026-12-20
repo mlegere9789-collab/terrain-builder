@@ -4,7 +4,7 @@ using System.Text;
 namespace Terra.Tests.Differential;
 
 /// <summary>One observed difference between the original 1.0.0 binaries and the rebuilt tree.</summary>
-public sealed record Prob(string Kind, string Scope, string Item, string Fp, string Detail, string Hint)
+public sealed record Prob(string Kind, string Scope, string Item, string Fp, string Detail, string Hint, string Orig = null, string New = null)
 {
     public override string ToString() => $"[{Kind}:{Scope}] {Item} (fp {Fp}) {Detail}";
     /// <summary>Fingerprint of the token-level symmetric difference only: text common to both sides (volatile state, new unrelated fields) cancels out.</summary>
@@ -41,18 +41,37 @@ public static class IntentionalDiffs
         foreach (var l in System.IO.File.ReadAllLines(File))
         {
             if (l.StartsWith('#') || string.IsNullOrWhiteSpace(l)) continue;
-            var p = l.Split('|'); if (p.Length >= 4) set.Add(string.Join("|", p[0], p[1], p[2], p[3]));
+            var p = l.Split('|');
+            if (p.Length >= 5 && p[4].Trim().Length > 0 && p[4].Trim() != Unclassified) set.Add(string.Join("|", p[0], p[1], p[2], p[3])); // a line with no category, or still 'unclassified', is not accepted
         }
         return set;
     }
 
-    public static string Category(string hint)
+    /// <summary>
+    /// Review aid (TERRA_DIFF_DUMP=&lt;dir&gt;): writes the complete normalised original / new content of every difference found,
+    /// one numbered file pair per difference plus an index, so that each can be read and classified. No effect on the verdict.
+    /// </summary>
+    static void DumpFull(Prob p, string key, bool listed)
     {
-        var h = hint ?? "";
-        string[] keys = { "Sun", "Flora", "Materials", "City", "Figures", "Place", "Attribution", "W380", "I1120", "sensitivity" };
-        foreach (var k in keys) if (h.Contains(k, StringComparison.OrdinalIgnoreCase)) return k.ToLowerInvariant();
-        return "module-additions";
+        var dir = Environment.GetEnvironmentVariable("TERRA_DIFF_DUMP");
+        if (string.IsNullOrEmpty(dir)) return;
+        lock (Gate)
+        {
+            Directory.CreateDirectory(dir);
+            var id = Prob.Fingerprint(key, "dump");
+            var baseName = Path.Combine(dir, p.Kind + "-" + id);
+            System.IO.File.WriteAllText(baseName + ".orig.txt", p.Orig ?? "");
+            System.IO.File.WriteAllText(baseName + ".new.txt", p.New ?? "");
+            System.IO.File.AppendAllText(Path.Combine(dir, "index.txt"), key + "|" + id + "|" + (listed ? "listed" : "unlisted") + "\n");
+        }
     }
+
+    /// <summary>
+    /// A line written by TERRA_WRITE_ALLOWLIST=1 is 'unclassified': the category and the reason are decided by reading the difference (tools/classify_diffs.py holds
+    /// the rules that were written that way). A line that is still 'unclassified' is not accepted by <see cref="Load"/>, so a regenerated list cannot silence anything.
+    /// </summary>
+    public static string Category(string hint) => Unclassified;
+    public const string Unclassified = "unclassified";
 
     /// <summary>Returns the problems that are NOT covered by the allow-list (all of them in strict mode).</summary>
     public static List<Prob> Filter(IEnumerable<Prob> problems)
@@ -61,6 +80,7 @@ public static class IntentionalDiffs
         foreach (var p in problems)
         {
             var key = string.Join("|", p.Kind, p.Scope, p.Item, p.Fp);
+            DumpFull(p, key, allowed.Contains(key));
             if (allowed.Contains(key)) continue;
             if (Write && !Strict)
             {

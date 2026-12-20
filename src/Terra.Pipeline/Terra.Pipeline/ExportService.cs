@@ -539,7 +539,7 @@ public static class ExportService
 			{
 				Units = item,
 				Name = ((part.ObjectName.Length > 0) ? part.ObjectName : part.Name),
-				Description = "Source credit: " + res.Job.Verify.EffectiveAttribution() + "\nGeometry hash " + part.Verification?.GeometryHash
+				Description = IgesCreditLines(res.Job.Verify.EffectiveAttribution()) + "\nGeometry hash " + part.Verification?.GeometryHash
 			});
 			break;
 		default:
@@ -552,6 +552,37 @@ public static class ExportService
 		}
 		RoundTripError roundTripError = Measure(res, part, path, exportFormat, item, heightTol, num3 / item.FromMeters + part.PrecisionSlack, text);
 		return Finish(res, part, path, format, roundTripError.MaxNodeDeviation, roundTripError.NodeTolerance, roundTripError);
+	}
+
+	/// <summary>
+	/// The credit lines of an IGES description. A recorded credit is written as before ("Source credit: " + credit); with none recorded the
+	/// "not recorded" text is written in lines of at most 72 characters (an IGES card holds 72, the rest would be cut).
+	/// </summary>
+	public static string IgesCreditLines(string attribution)
+	{
+		if (!string.IsNullOrWhiteSpace(attribution))
+		{
+			return "Source credit: " + attribution;
+		}
+		string[] words = ("Source credit: " + Credit.NotRecordedText).Split(' ');
+		System.Text.StringBuilder sb = new System.Text.StringBuilder();
+		int line = 0;
+		foreach (string w in words)
+		{
+			if (line > 0 && line + 1 + w.Length > 72)
+			{
+				sb.Append('\n');
+				line = 0;
+			}
+			if (line > 0)
+			{
+				sb.Append(' ');
+				line++;
+			}
+			sb.Append(w);
+			line += w.Length;
+		}
+		return sb.ToString();
 	}
 
 	public static bool ShouldReverify(VerifyOptions v, string format)

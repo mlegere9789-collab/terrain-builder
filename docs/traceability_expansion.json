@@ -5431,6 +5431,16 @@
    ]
   },
   {
+   "id": "FDIFF-01",
+   "module": "DIFF",
+   "feature": "Found by the differential suite: with no credit recorded the accuracy contract (HTML and PDF), and the IGES description say so (not recorded) instead of printing an empty credit or a footer \"()\"; a recorded credit prints exactly as 1.0.0 printed it",
+   "tests": [
+    "Terra.Tests.Diff.CreditConsistencyTests.ContractSaysNotRecordedInHtmlAndPdfWhenNoCreditIsNamed",
+    "Terra.Tests.Diff.CreditConsistencyTests.ContractKeepsTheCreditAndLicenceExactlyAsBefore",
+    "Terra.Tests.Diff.CreditConsistencyTests.IgesDescriptionKeepsARecordedCreditAndWrapsTheNotRecordedText"
+   ]
+  },
+  {
    "id": "FFIXF-01",
    "module": "FIX-F",
    "feature": "M1: terra serve --root checks every path of the job (marked [JobPath] and a type walk that fails for a new unmarked text property); Context.Sources, footprints, height grids and zip origins included",

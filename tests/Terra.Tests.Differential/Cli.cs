@@ -84,9 +84,19 @@ public static class Cli
         }
         return sb.ToString();
     }
+    // machine-specific text that both sides print identically on one machine but that differs between machines (fingerprints must not depend on it)
+    static readonly Regex MachineLine = new(@"[^\r\n<>""|]{1,80} / (?:X64|X86|Arm64|Arm) / \.NET [0-9.]+ / \d+ logical processors", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex Runtime = new(@"\.NET (?:Core |Runtime )?\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex HostFields = new(@"(""(?:Os|Architecture|Machine|MachineName|OsVersion)""\s*:\s*)""[^""]*""", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     public static string Normalize(string s, string dirA = null)
     {
         foreach (var r in Volatile) s = r.Replace(s, "<V>");
+        s = MachineLine.Replace(s, "<MACHINE>");
+        s = Runtime.Replace(s, ".NET <RUNTIME>");
+        s = HostFields.Replace(s, "$1\"<HOST>\"");
+        // absolute paths of the clone and of the temporary folder (the source tile of the scenarios lives in the repository)
+        foreach (var root in new[] { Path.GetFullPath(Path.GetTempPath()).TrimEnd('/', '\\'), Repo.Root }) // the temporary folder first: it may lie inside the clone
+            if (root.Length > 3) s = s.Replace(root.Replace('\\', '/'), "<ROOT>").Replace(root, "<ROOT>").Replace(root.Replace("\\", "\\\\"), "<ROOT>");
         return s;
     }
 
@@ -111,9 +121,9 @@ public static class Cli
                 var ta = Normalize((pdf ? InflatePdf(ba) : Encoding.Latin1.GetString(ba)).Replace(a, "<DIR>").Replace(work ?? a, "<DIR>"));
                 var tb = Normalize((pdf ? InflatePdf(bb) : Encoding.Latin1.GetString(bb)).Replace(b, "<DIR>").Replace(work ?? b, "<DIR>"));
                 if (ta == tb) { info?.Add($"~ {f} (identical after normalising dates/timings)"); continue; }
-                diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(ta, tb), FirstDiff(ta, tb), FirstDiff(ta, tb) + f));
+                diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(ta, tb), FirstDiff(ta, tb), FirstDiff(ta, tb) + f, ta, tb));
             }
-            else diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(Convert.ToHexString(SHA256.HashData(ba)), Convert.ToHexString(SHA256.HashData(bb))), $"binary, {ba.Length} vs {bb.Length} bytes", f));
+            else diffs.Add(new Prob("e2e", scope, "DIFFERENT " + f, Prob.Fingerprint(Convert.ToHexString(SHA256.HashData(ba)), Convert.ToHexString(SHA256.HashData(bb))), $"binary, {ba.Length} vs {bb.Length} bytes", f, $"binary {ba.Length} bytes sha256 {Convert.ToHexString(SHA256.HashData(ba))}", $"binary {bb.Length} bytes sha256 {Convert.ToHexString(SHA256.HashData(bb))}"));
         }
         return diffs;
     }

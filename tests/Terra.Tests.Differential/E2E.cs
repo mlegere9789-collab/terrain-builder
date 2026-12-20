@@ -64,13 +64,13 @@ public class E2E
             var jobPath = Path.Combine(dir, "job.terrajob");
             if (sc.Pre != null) Cli.Run(dll, dir, sc.Pre);
             var srcs = sc.SourceDir != null ? new[] { Path.Combine(dir, sc.SourceDir) } : new[] { Repo.Tutorial };
-            jobs[side] = sc.NoJob ? "" : Cli.MakeJob(lib, jobPath, srcs, sc.Rect, sc.Settings);
+            jobs[side] = sc.NoJob ? "" : Cli.Normalize(Cli.MakeJob(lib, jobPath, srcs, sc.Rect, sc.Settings).Replace(Path.Combine(root, "work"), "<DIR>"));
             var args = sc.Args.Select(a => a.Replace("{job}", "job.terrajob").Replace("{src}", sc.SourceDir != null ? Path.Combine(dir, sc.SourceDir) : Repo.Tutorial)).ToArray();
             runs[side] = Cli.Run(dll, dir, args);
             Directory.Move(dir, Path.Combine(root, side));
         }
         var problems = new List<Prob>();
-        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, item + detail));
+        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, item + detail, a, b));
         if (jobs["orig"] != jobs["new"]) P("job JSON", jobs["orig"], jobs["new"]);
         if (runs["orig"].Exit != runs["new"].Exit) P("exit code", runs["orig"].Exit.ToString(), runs["new"].Exit.ToString(), $"{runs["orig"].Exit} vs {runs["new"].Exit}");
         var so = Cli.Normalize(runs["orig"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>")); var sn = Cli.Normalize(runs["new"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>"));
