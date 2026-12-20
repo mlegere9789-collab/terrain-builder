@@ -114,7 +114,7 @@ public sealed class ManualNotesAndStringsTests
 		Assert.Equal(ReleaseNotes.Sections("en").Select(s => ReleaseNotes.VersionOf(s.Key)), ReleaseNotes.Sections("fr").Select(s => ReleaseNotes.VersionOf(s.Key)));
 		string cmd = Read("src/Terra.Plugin/Terra.Plugin/TerrainReleaseNotes.cs");
 		Assert.DoesNotContain("\"1.0.0\"", cmd);
-		Assert.Contains("ProductInfo.Version", cmd);
+		Assert.Contains("ProductVersion.Short", cmd);
 		Assert.Contains("ReleaseNotes.Versions(", cmd);
 	}
 

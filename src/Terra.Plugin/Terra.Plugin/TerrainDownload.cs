@@ -127,31 +127,16 @@ public sealed class TerrainDownload : TerraCommand
 				}
 				foreach (IgnTile item in tiles)
 				{
-					DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(4, 3);
-					defaultInterpolatedStringHandler.AppendFormatted(item.Name);
-					defaultInterpolatedStringHandler.AppendLiteral("  ");
-					long? size = item.Size;
-					object value;
-					if (size.HasValue)
-					{
-						long valueOrDefault = size.GetValueOrDefault();
-						value = System.FormattableString.Invariant($"{(double)valueOrDefault / 1000000.0:F1} MB");
-					}
-					else
-					{
-						value = "size unknown";
-					}
-					defaultInterpolatedStringHandler.AppendFormatted((string?)value);
-					defaultInterpolatedStringHandler.AppendLiteral("  ");
-					defaultInterpolatedStringHandler.AppendFormatted((item.Sha256 != null) ? "checksum published" : "no published checksum");
-					RhinoApp.WriteLine(defaultInterpolatedStringHandler.ToStringAndClear());
+					string sizeText = item.Size.HasValue ? Terra.Core.Localization.F("cmd.dl.sizeMb", (double)item.Size.Value / 1000000.0) : Terra.Core.Localization.T("cmd.dl.sizeUnknown");
+					string checksumText = (item.Sha256 != null) ? Terra.Core.Localization.T("cmd.dl.checksumPublished") : Terra.Core.Localization.T("cmd.dl.noChecksumPublished");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.dl.tileLine", item.Name, sizeText, checksumText));
 				}
 				RhinoApp.WriteLine(DownloadMessages.I607(tiles.Count, tiles.Sum((IgnTile t) => t.Size.GetValueOrDefault())).ToString());
 				if (tiles.Count == 0)
 				{
 					return (Result)0;
 				}
-				string dlDir = Ui.PickFolder("Download the tiles into this folder");
+				string dlDir = Ui.PickFolder(Terra.Core.Localization.T("cmd.dlg.download.folder"));
 				if (dlDir == null)
 				{
 					return (Result)1;
@@ -168,7 +153,7 @@ public sealed class TerrainDownload : TerraCommand
 						string text = "";
 						task2 = Task.Run(() => dl.DownloadAsync(tiles, dlDir, delegate(DownloadProgress p)
 						{
-							dlText = System.FormattableString.Invariant($"{p.Name} {p.Phase} {(double)p.Bytes / 1000000.0:F1} MB");
+							dlText = p.Name + " " + p.Phase + " " + Terra.Core.Localization.F("cmd.dl.sizeMb", (double)p.Bytes / 1000000.0);
 						}, cts.Token));
 						while (!task2.IsCompleted)
 						{
@@ -276,7 +261,7 @@ public sealed class TerrainDownload : TerraCommand
 			return (Result)1;
 		}
 		double imageryResolution = (((int)val2 == 4) ? ((GetBaseClass)val).Number() : job.Texture.ImageryResolution);
-		string text2 = Ui.PickFolder("Download the orthophotographs into this folder (it is also their cache)");
+		string text2 = Ui.PickFolder(Terra.Core.Localization.T("cmd.dlg.imagery.folder"));
 		if (text2 == null)
 		{
 			return (Result)1;

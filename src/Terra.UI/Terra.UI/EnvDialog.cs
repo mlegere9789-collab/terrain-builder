@@ -316,7 +316,7 @@ public sealed class EnvDialog : Dialog<bool>
 		}
 		((CheckBox)_controls["OnlineConsent"]).CheckedChanged += delegate { if (!_loading) { Show(); } };
 		((CheckBox)_controls["OfflineMode"]).CheckedChanged += delegate { if (!_loading) { Show(); } };
-		Label hint = new Label { Text = Loc.F("env.ui.privacy.hint", _model.Options.PrivacyDecimals), Wrap = WrapMode.Word };
+		Label hint = new Label { Text = Loc.T("env.ui.privacy.hint"), Wrap = WrapMode.Word };
 		TextArea statement = new TextArea { ReadOnly = true, Text = _model.Plan(Loc.French).Statement, Wrap = true, Height = 220 };
 		EnvCache cache = new EnvCache(_model.Options.CacheFolder);
 		Label info = new Label { Text = Loc.F("env.ui.cache.info", cache.Count(), (cache.SizeBytes() / 1048576.0).ToString("0.#", CultureInfo.InvariantCulture), cache.Folder), Wrap = WrapMode.Word };

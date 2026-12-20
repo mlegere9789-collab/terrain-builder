@@ -15,6 +15,29 @@ public sealed class IgnDownloader
 {
 	private sealed record PartMeta(string? ETag, string? LastModified, long? Total);
 
+	/// <summary>A tile that goes over its byte cap, or a disk that fills up: the file is dropped and the tile is not tried again.</summary>
+	private sealed class LimitException : Exception
+	{
+		public Msg Problem { get; }
+
+		public LimitException(Msg problem) : base(problem.ToString())
+		{
+			Problem = problem;
+		}
+	}
+
+	/// <summary>The most a tile may have: the announced size plus the slack, or the cap for a tile of unknown size.</summary>
+	public static long CapFor(IgnTile tile, DownloadOptions opt)
+	{
+		return tile.Size.HasValue ? tile.Size.Value + Math.Max(0, opt.SlackBytes) : opt.MaxUnknownBytes;
+	}
+
+	/// <summary>The bytes that must be free before a tile is requested: its announced size plus the space to keep.</summary>
+	public static long SpaceNeeded(IgnTile tile, DownloadOptions opt)
+	{
+		return (tile.Size.HasValue ? tile.Size.Value : 0) + Math.Max(0, opt.KeepFreeBytes);
+	}
+
 	private readonly HttpClient _http;
 
 	private readonly DownloadOptions _opt;
@@ -185,6 +208,11 @@ public sealed class IgnDownloader
 		{
 			File.Delete(final);
 		}
+		long spaceNeeded = SpaceNeeded(tile, _opt) - (File.Exists(part) ? new FileInfo(part).Length : 0);
+		if (_opt.HasSpace != null && !_opt.HasSpace(Math.Max(0, spaceNeeded), outDir))
+		{
+			return new DownloadResult(tile, DownloadStatus.Failed, null, null, 0L, ChecksumVerified: false, 0, DownloadMessages.E601("not enough free disk space (" + SpaceNeeded(tile, _opt).ToString(System.Globalization.CultureInfo.InvariantCulture) + " bytes needed)", name));
+		}
 		Msg last = null;
 		bool resumedAny = false;
 		for (int attempt = 1; attempt <= _opt.MaxAttempts; attempt++)
@@ -275,6 +303,11 @@ public sealed class IgnDownloader
 			{
 				throw;
 			}
+			catch (LimitException limit)
+			{
+				DeletePart(part, meta);
+				return new DownloadResult(tile, DownloadStatus.Failed, null, null, 0L, ChecksumVerified: false, attempt, limit.Problem);
+			}
 			catch (HttpRequestException ex2)
 			{
 				last = DownloadMessages.E601(ex2.Message, name);
@@ -290,7 +323,7 @@ public sealed class IgnDownloader
 			if (attempt < _opt.MaxAttempts)
 			{
 				TimeSpan arg = retryAfter ?? TimeSpan.FromSeconds(Math.Min(_opt.BackoffMax.TotalSeconds, _opt.BackoffBase.TotalSeconds * Math.Pow(2.0, attempt - 1)));
-				progress?.Invoke(new DownloadProgress(name, File.Exists(part) ? new FileInfo(part).Length : 0, tile.Size, attempt, System.FormattableString.Invariant($"retry in {arg.TotalSeconds:F1} s")));
+				progress?.Invoke(new DownloadProgress(name, File.Exists(part) ? new FileInfo(part).Length : 0, tile.Size, attempt, $"retry in {arg.TotalSeconds:F1} s"));
 				await _delay(arg, ct).ConfigureAwait(continueOnCapturedContext: false);
 			}
 		}
@@ -413,11 +446,17 @@ public sealed class IgnDownloader
 			obj = num;
 		}
 		long? totalLen = obj;
-		File.WriteAllText(meta, JsonSerializer.Serialize(new PartMeta(resp.Headers.ETag?.ToString(), resp.Content.Headers.LastModified?.ToString("R", System.Globalization.CultureInfo.InvariantCulture), totalLen)));
+		long cap = CapFor(tile, _opt);
+		if (totalLen.HasValue && totalLen.Value > cap)
+		{
+			throw new LimitException(DownloadMessages.E601("the server announces " + totalLen.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + " bytes, more than the limit of " + cap.ToString(System.Globalization.CultureInfo.InvariantCulture), name));
+		}
+		File.WriteAllText(meta, JsonSerializer.Serialize(new PartMeta(resp.Headers.ETag?.ToString(), resp.Content.Headers.LastModified?.ToString("R"), totalLen)));
 		using Stream net = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(continueOnCapturedContext: false);
 		using FileStream fs = new FileStream(part, mode, FileAccess.Write, FileShare.Read, _opt.BufferSize, FileOptions.Asynchronous);
 		byte[] buf = new byte[_opt.BufferSize];
 		long written = ((mode == FileMode.Append) ? have : 0);
+		long sinceSpaceCheck = 0;
 		try
 		{
 			while (true)
@@ -427,6 +466,19 @@ public sealed class IgnDownloader
 				if (num2 <= 0)
 				{
 					break;
+				}
+				if (written + i > cap)
+				{
+					throw new LimitException(DownloadMessages.E601("the answer is larger than announced (the limit is " + cap.ToString(System.Globalization.CultureInfo.InvariantCulture) + " bytes)", name));
+				}
+				sinceSpaceCheck += i;
+				if (sinceSpaceCheck >= 64L * 1024 * 1024)
+				{
+					sinceSpaceCheck = 0;
+					if (_opt.HasSpace != null && !_opt.HasSpace(Math.Max(0, _opt.KeepFreeBytes), Path.GetDirectoryName(part) ?? "."))
+					{
+						throw new LimitException(DownloadMessages.E601("the disk is full (less than " + Math.Max(0, _opt.KeepFreeBytes).ToString(System.Globalization.CultureInfo.InvariantCulture) + " bytes left)", name));
+					}
 				}
 				await fs.WriteAsync(buf.AsMemory(0, i), ct).ConfigureAwait(continueOnCapturedContext: false);
 				written += i;

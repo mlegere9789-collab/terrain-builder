@@ -167,9 +167,39 @@ public static class ChoiceLists
 		}
 	}
 
+	private static readonly List<Assembly> Registered = new List<Assembly>();
+
+	/// <summary>
+	/// Tells the lists where the owning modules are. The host (the plug-in, the command-line tool) passes the assemblies it already references (for example typeof(Terra.Materials.MaterialChoices).Assembly),
+	/// so nothing is searched for on disk. Without a registration the lists are looked up among the loaded assemblies and then by assembly name (never by file path: App Control forbids loading files by path).
+	/// </summary>
+	public static void Register(Assembly assembly)
+	{
+		if (assembly == null)
+		{
+			return;
+		}
+		lock (Cache)
+		{
+			if (!Registered.Contains(assembly))
+			{
+				Registered.Add(assembly);
+				Cache.Clear();
+			}
+		}
+	}
+
 	private static Type FindType(string assembly, string type)
 	{
-		Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => !a.IsDynamic && string.Equals(a.GetName().Name, assembly, StringComparison.Ordinal));
+		Assembly loaded;
+		lock (Cache)
+		{
+			loaded = Registered.FirstOrDefault(a => string.Equals(a.GetName().Name, assembly, StringComparison.Ordinal));
+		}
+		if (loaded == null)
+		{
+			loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => !a.IsDynamic && string.Equals(a.GetName().Name, assembly, StringComparison.Ordinal));
+		}
 		if (loaded == null)
 		{
 			try

@@ -36,7 +36,7 @@ public sealed class TerrainBreakLines : TerraCommand
 			else if (index == num)
 			{
 				bool cancelled;
-				List<(string, double[], bool)> list = Pick.Curves(doc, "Select curves to keep as TIN edges", Pick.Transform(doc), out cancelled);
+				List<(string, double[], bool)> list = Pick.Curves(doc, Terra.Core.Localization.T("cmd.pick.curves.breaks"), Pick.Transform(doc), out cancelled);
 				if (cancelled)
 				{
 					return (Result)1;
@@ -74,7 +74,7 @@ public sealed class TerrainBreakLines : TerraCommand
 			}
 			else
 			{
-				string text = Ui.OpenPath("Break lines file", "Break lines (*.geojson;*.json;*.wkt;*.csv;*.shp)|*.geojson;*.json;*.wkt;*.csv;*.shp");
+				string text = Ui.OpenPath(Terra.Core.Localization.T("cmd.dlg.breaks.title"), Terra.Core.Localization.T("cmd.dlg.breaks.filter"));
 				if (text == null)
 				{
 					return (Result)1;

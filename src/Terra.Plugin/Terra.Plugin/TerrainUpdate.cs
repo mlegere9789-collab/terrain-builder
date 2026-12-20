@@ -31,7 +31,7 @@ public sealed class TerrainUpdate : TerraCommand
 			return (Result)3;
 		}
 		bool flag = true;
-		OptionToggle val = new OptionToggle(true, "Replace", "KeepEdited");
+		OptionToggle val = new OptionToggle(true, Terra.Core.Localization.T("cmd.val.Replace"), Terra.Core.Localization.T("cmd.val.KeepEdited"));
 		GetOption val2 = new GetOption();
 		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainUpdate.1"));
 		((GetBaseClass)val2).AddOptionToggle(CmdOpt.Pair("EditedObjects"), ref val);

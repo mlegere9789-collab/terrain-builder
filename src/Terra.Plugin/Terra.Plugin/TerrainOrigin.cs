@@ -88,7 +88,7 @@ public sealed class TerrainOrigin : TerraCommand
 				GetNumber val4 = new GetNumber();
 				val4.AcceptNothing(true);
 				double[] array = new double[3];
-				string[] array2 = new string[3] { Terra.Core.Localization.T("cmd.TerrainOrigin.fixX"), Terra.Core.Localization.T("cmd.TerrainOrigin.fixY"), "Z (altitude)" };
+				string[] array2 = new string[3] { Terra.Core.Localization.T("cmd.TerrainOrigin.fixX"), Terra.Core.Localization.T("cmd.TerrainOrigin.fixY"), Terra.Core.Localization.T("cmd.TerrainOrigin.fixZ") };
 				for (int i = 0; i < 3; i++)
 				{
 					((GetBaseClass)val4).SetCommandPrompt(array2[i]);
@@ -112,7 +112,7 @@ public sealed class TerrainOrigin : TerraCommand
 				}
 			}
 			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine((job.OriginChoice == null) ? Terra.Core.Localization.T("cmd.TerrainOrigin.1") : Terra.Core.Localization.T("cmd.TerrainOrigin.2"));
+			RhinoApp.WriteLine((job.OriginChoice == null) ? Terra.Core.Localization.T("cmd.TerrainOrigin.default") : Terra.Core.Localization.T("cmd.TerrainOrigin.stored"));
 			return (Result)0;
 		}
 		return (Result)1;

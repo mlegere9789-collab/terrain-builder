@@ -7,6 +7,7 @@ namespace Terra.Plugin;
 /// <summary>
 /// The option names of the commands: the name stays English letters and digits (it is what macros and scripts type), the label is the name in the language of Rhino
 /// (string table keys cmd.opt.&lt;Name&gt;, letters and digits only so that the label can be typed too).
+/// Names and list items are built by <see cref="OptionPair.Of(string, string)"/>, which compacts both halves to letters and digits; the value after a name is display text and goes through <see cref="OptionPair.Value"/>.
 /// </summary>
 internal static class CmdOpt
 {

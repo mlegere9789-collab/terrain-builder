@@ -54,7 +54,7 @@ public sealed class TerrainContours : TerraCommand
 		}
 		job2.Origin = BuildRunner.TransformFor(doc, job2);
 		using PipelineResult pipelineResult = Quick.RunCancellable(job2, BuildRunner.AuditOptionsFor(doc));
-		uint num = doc.BeginUndoRecord("Terrain contours");
+		uint num = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.contours"));
 		try
 		{
 			foreach (RhinoObject item in (from o in RhinoBuilders.AllObjects(doc)

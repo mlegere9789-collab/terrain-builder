@@ -83,6 +83,8 @@ public sealed class TerraPlugin : PlugIn
 		// the one gate in front of every request that is not the site report, place search or the language model: the stored Online data switch (off unless the user switched it on)
 		Terra.Core.NetworkGate.SetOnlineDataSource(() => AnyPlaceSettings.OnlineData);
 		Accessibility.FontScale = ((PlugIn)this).Settings.GetDouble("uiScale", 1.0);
+		Terra.Core.ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly);
+		Terra.Core.ChoiceLists.Register(typeof(Terra.AnyPlace.ProviderChoices).Assembly);
 		try
 		{
 			string @string = ((PlugIn)this).Settings.GetString("machineSpeed", "");

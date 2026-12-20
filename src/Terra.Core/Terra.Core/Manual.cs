@@ -13,6 +13,8 @@ public static class Manual
 {
 	public static readonly IReadOnlyDictionary<string, string> Topics = new Dictionary<string, string>
 	{
+		["start-here"] = "start-here",
+		["TerrainHelp"] = "start-here",
 		["tab.data"] = "data",
 		["tab.audit"] = "audit",
 		["tab.area"] = "area",
@@ -74,7 +76,33 @@ public static class Manual
 		{
 			sb.Append("\n\n").Append(chapter.Trim()).Append('\n');
 		}
-		return Counts(sb.Replace(StatementToken, NetworkStatementText(l == "fr")).ToString());
+		return Labels(Counts(sb.Replace(StatementToken, NetworkStatementText(l == "fr")).ToString()), l);
+	}
+
+	private static readonly Regex LabelToken = new Regex(@"\{\{(label|text):([A-Za-z0-9_.]+)\}\}", RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Replaces <c>{{label:Group.Setting}}</c> by the label of that setting in the settings catalogue and <c>{{text:key}}</c> by the string-table text of a window or a button, in the language of the manual,
+	/// so the manual quotes a control by the words the product shows and cannot drift from them. A token that names nothing is left as it is (a test finds it).
+	/// </summary>
+	public static string Labels(string text, string lang)
+	{
+		if (text.IndexOf("{{", StringComparison.Ordinal) < 0)
+		{
+			return text;
+		}
+		bool french = lang == "fr";
+		return LabelToken.Replace(text, delegate(Match m)
+		{
+			string name = m.Groups[2].Value;
+			if (m.Groups[1].Value == "label")
+			{
+				SettingEntry entry = SettingsCatalog.Find(name);
+				return (entry == null) ? m.Value : (french ? entry.LabelFr : entry.LabelEn);
+			}
+			IReadOnlyDictionary<string, string> table = Localization.Table(french ? "fr" : "en");
+			return (table.TryGetValue(name, out string value) && value.Length > 0) ? value : m.Value;
+		});
 	}
 
 	/// <summary>Stands for the generated list of every online access in the manuals (see <c>Terra.Env.NetworkStatement</c>).</summary>

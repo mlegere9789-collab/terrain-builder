@@ -64,8 +64,6 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 **Do and expect:** On a machine without Terrain Builder, open a terminal in the folder that holds `terrain-builder-<version>-rh8_0-any.yak` and run Yak, which ships with Rhino 8: on Windows `"C:\Program Files\Rhino 8\System\Yak.exe" install terrain-builder-<version>-rh8_0-any.yak`; on a Mac `/Applications/Rhino\ 8.app/Contents/Resources/bin/yak install terrain-builder-<version>-rh8_0-any.yak`. Restart Rhino, then `TerrainAbout` prints the version. Install a newer version the same way: the old one is replaced.
 
-In this release the file is `terrain-builder-1.0.1-rh8_0-any.yak` and `TerrainAbout` prints the same version.
-
 **Send back:** the output of `TerrainAbout` and what Yak printed.
 
 ### CO-3. Install from the .rhi file
@@ -170,167 +168,211 @@ In this release the file is `terrain-builder-1.0.1-rh8_0-any.yak` and `TerrainAb
 
 **Send back:** a screenshot of the `TerrainBuild` prompt in French, and yes/no for the macro with English names.
 
-### CO-20. `TerrainAnnotate`: Legend, scale bar, north arrow and title block
+### CO-20. Does Rhino load the plug-in? (App Control)
 
-**Do and expect:** Build a terrain, then run `TerrainAnnotate`. The prompt says "Annotations (Enter to add)" with the options Legend, ScaleBar, NorthArrow and TitleBlock (each a toggle, all on by default; the labels follow Rhino's language). Switch one off, press Enter: the line says how many annotation objects were added on the layer "Terrain::Annotations", and they appear beside the terrain. In an empty file it says "No terrain job found in this document."
+Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (Windows only; on a Mac, or on a computer without such a policy, write SKIP for all four). The package you were given may be unsigned (the build can only sign when its builder has a certificate; `terra package check` tells which). These steps find out what really happens. The background and the options are in `docs/APP_CONTROL.md`. Nothing below turns a policy off: do not ask anyone to.
 
-**Send back:** a screenshot of the annotations and the command-line line.
+**Do and expect:** Install the package (Package Manager, or `Yak.exe install terrain-builder-<version>-rh8_0-any.yak`, or the `.rhi`) and start Rhino 8. Type `TerrainAbout`. Expected: a line `Terrain Builder <version> - Rhino ...` and a second line starting with *Code signing:* (or *Signature du code :*) that says how many of the Terrain Builder files carry a signature. If Rhino says at start-up that it could not load the plug-in, or `TerrainAbout` is an unknown command, that is the result: do not retry with other tricks, go on to CO-21.
 
-### CO-21. `TerrainAudit`: Audit the sources without building
+**Send back:** yes/no (does `TerrainAbout` print?), the two lines, and for a failure the exact text of Rhino's message and of Terrain Builder's message if it shows one.
 
-**Do and expect:** Run `TerrainAudit` with sources chosen (after `Terrain`, or with `TerrainBuild` options Sources). One line per audit item is printed: an id such as "A-01", a status (PASS, INFO, WARN or BLOCK), a name and the evidence. A source that cannot be used shows BLOCK with a message code and a way to fix it.
+### CO-21. The start-up report
 
-**Send back:** the printed lines, or a screenshot of the command history.
+**Do and expect:** Type `TerrainDiagnose`. Expected: a short report (English or French as Rhino's language) with the file it names, the folder, how many Terrain Builder files carry a signature, the Event Viewer places to look and what to ask IT for; the last line says where the report was written (on Windows `%LOCALAPPDATA%\TerrainBuilder\startup-report.txt`; on a Mac the last line of the command gives the folder). If the plug-in could not load at all, look for that file by hand (it exists when Terrain Builder's own diagnostic could run), or run `terra package diagnose "<the folder of TerrainBuilder.rhp>"` from the `cli` folder of the package: it makes the same report from the files.
 
-### CO-22. `TerrainAuditSheet`: The audit sheet as HTML and PDF
+**Send back:** the whole report text (or the file).
 
-**Do and expect:** After an audit or a build run `TerrainAuditSheet`. The line "Audit sheet written:" names one or two files (an HTML sheet and a PDF). Open the HTML sheet: it lists every audit item with its status and the credit of the data.
+### CO-22. What Windows recorded
 
-**Send back:** the line, and yes/no for each of the two files opening.
+**Do and expect:** Open Event Viewer, **Applications and Services Logs > Microsoft > Windows > CodeIntegrity > Operational**, and look at the time of the failure (or of the first start of Rhino after the installation). Events numbered **3076**, **3077**, **3033** or **3034** are the ones to look at; they name the file and the policy. There may be none: that is also a result. If your policy uses AppLocker, look in **Applications and Services Logs > Microsoft > Windows > AppLocker**.
 
-### CO-23. `TerrainBenchmark`: Measure this machine for the time estimates
+**Send back:** a screenshot of the events of the failure, or the sentence "no events".
 
-**Do and expect:** Run `TerrainBenchmark`. "Measuring this machine (a few seconds; Escape stops)..." appears, then a line "Benchmark (n s): exact grid ... nodes/s; verification ... nodes/s; adaptive insertion ... vertices/s". Run it again and press Esc during the measure: "Benchmark cancelled; the previous speed is kept."
+### CO-23. After IT has allowed it
 
-**Send back:** both lines.
+**Do and expect:** When your administrator has added a rule (a signer rule for your certificate, or a supplemental policy), restart Windows apps as they ask and repeat CO-20. Expected: `TerrainAbout` prints; then run `TerrainSelfTest` (it ends with `SELF-TEST PASSED`) and open the wizard with `Terrain`.
 
-### CO-24. `TerrainBreakLines`: Keep chosen curves as edges of the TIN
+**Send back:** yes/no for each, and whether a library was refused only later (for example when a command was first used: Terrain Builder names the file in its message then).
 
-**Do and expect:** Draw a polyline over the terrain and run `TerrainBreakLines`. The prompt says how many break lines are stored, with the options Add, Clear and FromFile. Choose Add and pick the polyline: "1 break line(s) stored." Run it again and choose Clear: the count goes back to 0. A break line applies when the surface mode is the adaptive TIN (the command switches it and says so).
+### CO-24. Option names in the scripted menus of every module
 
-**Send back:** the lines printed.
+**Do and expect:** Type `-_TerrainSun`. At the first prompt a list of choices appears (for example *Action*). Press Enter, and when the next prompt lists options, check that every option has a one-word name made of letters and digits (for example `LatitudeDegreesNorth=47.0`, `DistanceBetweenMeasuringPoints=20`), and that none is missing: latitude, longitude, date, time, the series options. Do the same for `-_TerrainSunStudy`, `-_TerrainSunSeries`, `-_TerrainReport`, `-_TerrainEnvCache` and `-_TerrainRenderImage`. Switch Rhino to French and repeat once: the names are French words joined together (`JourDeLEtude`), still letters only. Click a numeric option, type a number, press Enter: the value stays.
 
-### CO-25. `TerrainColourVision`: Preview the colours for colour-blind viewers (the model is not changed)
+**Send back:** a screenshot of one menu in English and one in French, and any option that is missing or cannot be clicked.
 
-**Do and expect:** Select the terrain mesh and run `TerrainColourVision`. Choose a type of vision with the option Vision. The mesh is shown in the simulated colours and the prompt says the model is unchanged; press Enter and the original colours return. A mesh without vertex colours says so.
+### CO-25. A rebuild keeps the exact-height snapshot
 
-**Send back:** a screenshot of the preview and of the terrain after Enter.
+**Do and expect:** Build a terrain with the exact-height snapshot on (*Snapshot* in the wizard) and, if you can, the photo texture embedded. Run `TerrainUpdate` (or rebuild with the same name). Then `TerrainExport` to OBJ after moving the tile files away: it still re-measures against the embedded heights and does **not** print *NOT VERIFIED*. Undo the rebuild: the snapshot of the first build is back.
 
-### CO-26. `TerrainCompare`: Ghost and heat map of exact against adaptive
+**Send back:** the export's command-line text.
 
-**Do and expect:** Build the terrain with the adaptive TIN surface mode (error 0.5 m), select its mesh and run `TerrainCompare`. Choose Ghost, HeatMap or Both: an orange ghost of the exact surface and/or a heat map from blue (0) to red (the error) is shown; Enter removes it.
+### CO-26. Every window on a small screen
 
-**Send back:** a screenshot of each of the three modes.
+**Do and expect:** Do the small-screen test (see *Before you start* at the top of this file) at 1366 x 768 and a scale of 150 %. Open `TerrainFigure` (person), the material window (`TerrainMaterial`), the Sun, Site report, Render, Plants, Flora, City and `TerrainDo` windows, and the block-fix window (build something that fails the audit). In each: everything is reachable by scrolling, the **Exit/Close/Place/Apply buttons are always visible under the scrolling area**, and the figure picture is smaller in a small window and larger when you enlarge the window. In the material window the buttons stay in view on the *Material* and the *Sky* tab.
 
-### CO-27. `TerrainCutFill`: Cut and fill against a design plane or surface
+**Send back:** a screenshot of the figure window and of the material window.
 
-**Do and expect:** Select the terrain, run `TerrainCutFill` and choose Plane: pick a point at the design level. The command line prints the cut and fill volumes (m3) with the areas, the net volume and whether it is an import or an export of earth, and the area that has no design. Repeat with TiltedPlane (three points) and DesignMesh (select a surface).
+### CO-27. The choices of the TerrainBuild options
 
-**Send back:** the printed line for each of the three kinds.
+**Do and expect:** Run `-_TerrainBuild`. Pick *Nodata* repeatedly: it goes Void, Constant, Interpolate, Tin, Idw, MinCurvature, then back to Void (OtherSource appears only after a fill source file is set). Pick *Mode* repeatedly: ExactGrid, AdaptiveTin, PointCloudTin, NurbsPatches, back to ExactGrid.
 
-### CO-28. `TerrainDeviation`: Per-node difference heat map
+**Send back:** the two sequences you see.
 
-**Do and expect:** Select the adaptive terrain mesh and run `TerrainDeviation`; type the colour scale (for example 0.5 m). A heat map from blue (0) to red (the scale) covers the mesh; Enter removes it.
+### CO-28. One version everywhere
 
-**Send back:** a screenshot and the scale you typed.
+**Do and expect:** `TerrainAbout` prints the same version as the package file name (for example `terrain-builder-1.0.1-rh8_0-any.yak` for version 1.0.1), and the text "working title" appears nowhere. `TerrainSelfTest` and the report footers print the same version too.
 
-### CO-29. `TerrainDownload`: The tile download assistant (internet needed, only where its provider has tiles)
+**Send back:** the first line of `TerrainAbout`.
 
-**Do and expect:** Choose an area with `Terrain` or `TerrainLocate` first (without one the command says "Choose an area first"). Run `TerrainDownload`, choose a product with the option Product and answer the questions. The assistant lists the tiles of its provider for the area, downloads them with a progress line per file, verifies each checksum, resumes after an interruption and prints the credit of the data. Outside the area its provider covers it finds nothing and says so; no tile is invented.
+### CO-29. Units of the file
 
-**Send back:** the lines printed, the folder the files went to, and the credit line.
+**Do and expect:** In a file whose units are *None* (new file, set `Units` to none) run a small build: the command line says that metres are assumed. In a file in millimetres or feet the terrain has the right size (a 300 m area is 300 000 mm, 984 ft). Run `TerrainPrinterCheck` in millimetres and in inches: the sizes it quotes agree.
 
-### CO-30. `TerrainEstimate`: Faces, memory and time before building
+**Send back:** the command-line text.
 
-**Do and expect:** Run `TerrainEstimate` after `Terrain` has chosen sources and an area: the line "Estimate:" gives faces, memory and time. In an empty file it says "Choose sources and an area first".
+### CO-30. Document history follows the area curve
 
-**Send back:** the line.
+**Do and expect:** Build a terrain with *Use history* on, then move a grip of the area curve. The terrain follows without freezing Rhino; on a large terrain it follows as a coarser preview and the command line says so (*updated as a quick preview ...*); Esc stops a rebuild and the object keeps its shape; `TerrainUpdate` gives the full-quality terrain.
 
-### CO-31. `TerrainFootprint`: Ground heights and slope under a closed curve
+**Send back:** yes/no and the command-line text.
 
-**Do and expect:** Draw a closed curve over the terrain, select it and run `TerrainFootprint`. The command line prints the lowest, highest and mean ground height and the slope under the curve. With no closed curve selected it says so.
+### CO-31. The project origin: `TerrainOrigin`
 
-**Send back:** the printed lines.
+**Do and expect:** Choose an area (CO-7), then run `TerrainOrigin`. The menu offers `SouthWestCorner`, `AreaCentre`, `PickedPoint`, `CustomXYZ`, `RawCoordinates` and `Default`. Choose `SouthWestCorner`: it asks for the rounding in metres (1, 10, 100 or 1000; 100 is offered, Enter keeps it) and prints `Origin choice stored.`. Build the terrain: the south-west corner of the area lies within one rounding step of the point (0, 0) of the Rhino file. Run `TerrainOrigin` again with `AreaCentre` and 10 m: after the next build the middle of the terrain lies within 10 m of (0, 0). With `PickedPoint` you click a point on the terrain and that point becomes the origin; with `CustomXYZ` the command asks three numbers (X and Y in the coordinate system of the model, and the altitude). With `RawCoordinates` the model keeps the map coordinates and the command prints the warning W340: how far the model then is from the Rhino origin, and that single-precision values round there. `Default` prints `Origin: default (area south-west corner rounded to 100 m).` Esc at any prompt leaves everything as it was.
 
-### CO-32. `TerrainHeights`: How heights are handled
+**Send back:** the command-line text of the `SouthWestCorner` and `RawCoordinates` runs, and the position of the corner of the terrain after the build (select it and read its bounding box).
 
-**Do and expect:** Run `TerrainHeights`. The option Mode is a list of height modes and Offset a constant added to every height. Change them: "Heights: <mode>, offset n m." is printed with a note about the height reference. The next build uses them.
+### CO-32. Height handling: `TerrainHeights`
 
-**Send back:** the line printed, and the mode and offset you chose.
+**Do and expect:** Run `TerrainHeights`. The prompt is `Height handling` with a list `Mode` and a number `Offset`. Set `Offset` to 2.5 and press Enter: the command prints `Heights: <mode>, offset 2.5 m.` followed by a short note on the height system. Build the terrain and probe the same point (`TerrainProbe`) with and without the offset: the height is 2.5 m higher with it. Run `TerrainHeights` again and set `Offset` back to 0. The three modes are the ones the plug-in has height grids for: heights as supplied, ellipsoidal heights converted with the shipped IGN grid, and the reverse; they apply to data of that height system only (other height systems are handled in the settings and with a height grid of your own, see `docs/HEIGHT_GRIDS.md` and the chapter on coordinates and heights in the manual), so with data of another country keep the first mode and only test the offset.
 
-### CO-33. `TerrainKnownAnswer`: Analytic surfaces with exact answers
+**Send back:** the two command-line lines (offset 2.5 and offset 0) and the two probed heights.
 
-**Do and expect:** Run `TerrainKnownAnswer`: a line per analytic surface (plane, sphere, saddle ...) with its result, then "KNOWN ANSWERS: ALL PASS". If the last line says "SEE THE LINES ABOVE", one of the checks failed.
+### CO-33. Detail zones: `TerrainZones`
 
-**Send back:** all the lines if one failed, otherwise the last line.
+**Do and expect:** With a terrain built from an area (CO-7), draw two closed curves on the terrain (one rectangle, one free shape) and an open curve. Run `TerrainZones`: the prompt says `Detail zones: 0 stored`. Choose `Add`, accept the offered maximum vertical error (0.005 m), and select the three curves. The open curve is refused with `<name>: not closed, skipped.`; the command prints `2 detail zone(s) stored.` and, if the surface mode was not the adaptive TIN, says that it was switched to it. Run `TerrainBuild` or `TerrainUpdate`: inside the two curves the mesh is finer than outside. Run `TerrainZones` again and choose `Clear`: `0 detail zone(s) stored.`
 
-### CO-34. `TerrainLock`: Group and lock a built terrain
+**Send back:** the command-line text and a screenshot of the mesh edges (wireframe) with the two zones.
 
-**Do and expect:** Select the terrain objects of a build and run `TerrainLock`: "n terrain object(s) grouped and locked. Use TerrainUnlock to edit them." The objects cannot be moved until they are unlocked.
+### CO-34. Break lines: `TerrainBreakLines`
 
-**Send back:** the line, and yes/no for the objects being locked.
+**Do and expect:** With a terrain built, draw a curve along a ridge, a road edge or a wall foot. Run `TerrainBreakLines`: the prompt says `Break lines: 0 stored`. Choose `Add` and select the curve: `1 break line(s) stored.` and, if needed, the note that the surface mode was switched to the adaptive TIN. Run `TerrainUpdate`: the mesh has edges along the curve (check in wireframe). Choose `FromFile` and open a small GeoJSON, WKT, CSV or Shapefile of lines of your own place; the count grows by the lines of the file; a file that cannot be read gives a message and changes nothing. `Clear` empties the list.
 
-### CO-35. `TerrainOrigin`: The origin of the model
+**Send back:** the command-line text and a screenshot of the edges along the curve.
 
-**Do and expect:** Run `TerrainOrigin`. The options choose the origin: the default (south-west corner of the area rounded to 100 m), SouthWestCorner, AreaCentre, PickedPoint (click a point of the terrain), CustomXYZ (type three numbers) or RawMapCoordinates (map coordinates kept as they are, with a warning that they are large). "Origin choice stored." is printed; the next build puts the model there.
+### CO-35. Footprints: `TerrainFootprint`
 
-**Send back:** the lines printed for two of the choices and the coordinates of the built terrain.
+**Do and expect:** With a terrain built, draw two closed curves on it (for example two building outlines of your own place) and run `TerrainFootprint`. Select them. For each curve the command prints its area, the ground elevation at every corner, the lowest, highest and mean ground, and the mean slope; a file `footprints-<job>.geojson` is written next to the saved file (or in the temporary folder) and the outlines are drawn on the layer `Terrain::Footprints`. Running the command again replaces the outlines instead of doubling them. With no closed curve selected it says `No closed curve selected.`; in a file without a terrain it says that no terrain job was found.
 
-### CO-36. `TerrainPrinterCheck`: Is a terrain solid ready to print or mill
+**Send back:** the printed report of one footprint and the name of the GeoJSON file.
 
-**Do and expect:** Select the terrain solid and run `TerrainPrinterCheck`; choose a machine profile with the option Profile. The command line says whether the solid is closed, its smallest wall and detail against the machine and what to change.
+### CO-36. Compare with the exact surface: `TerrainCompare`
 
-**Send back:** the printed text.
+**Do and expect:** Build a terrain as an adaptive TIN with a maximum error of 0.05 m (CO-7, surface page of the wizard), run `TerrainCompare`, and select the terrain mesh. Choose `Ghost`: an orange copy of the exact surface appears over the model. Press Enter to close. Run it again with `HeatMap`: the mesh is coloured from blue (no difference from the exact surface) to red (a difference of e or more). Choose `Both`. Enter closes the preview and the model is unchanged.
 
-### CO-37. `TerrainRampCheck`: Accessibility of the colour ramp
+**Send back:** a screenshot of the heat map and the command-line text.
 
-**Do and expect:** Run `TerrainRampCheck`. It prints how the colour ramp reads under colour-vision deficiencies and in grayscale and opens a picture of the ramp (`terrain-ramp-check.svg` in the temporary folder) in the browser; the command ends as failed when the ramp does not pass.
+### CO-37. Deviation heat map: `TerrainDeviation`
 
-**Send back:** the text, and yes/no for the picture opening.
+**Do and expect:** With a terrain built, run `TerrainDeviation` and select the terrain. It asks for the colour scale in metres (the default is the maximum error of the build, at least 0.01 m). Enter 0.05: a heat map appears, blue where the model equals the source and red where it differs by 0.05 m or more; the command line says that Enter closes it. After closing, the model and its colours are unchanged. Move one vertex of the terrain up by 1 m by hand and run the command again: that spot is red.
 
-### CO-38. `TerrainRampEditor`: Custom colour gradient
+**Send back:** a screenshot of both heat maps.
 
-**Do and expect:** Run `TerrainRampEditor`: a window with the stops of the ramp, a name, an OK and a Cancel button. Change a stop, press OK: "Custom colour ramp stored." The next `TerrainRecolor` or build uses it. In a macro (`-_TerrainRampEditor`) it says the editor needs a window.
+### CO-38. Recolour without rebuilding: `TerrainRecolor`
 
-**Send back:** a screenshot of the window and the line.
+**Do and expect:** Select a terrain mesh and run `TerrainRecolor`. The options `Ramp`, `Mode`, `Bands` and `ColorVision` show their current value. `Ramp` steps through the six ramps (terrain, soft hypsometric, classic atlas, gray, high contrast, colour-blind safe), `Mode` steps through the colour modes, `Bands` asks for a band interval in metres (0 = off) and `ColorVision` steps through off, protanopia, deuteranopia, tritanopia and grayscale. Press Enter: the colours change at once and the command line says `Recoloured without rebuilding geometry.`; the number of faces, the shape and the stamps of the object do not change (`TerrainVerify` still says VERIFIED). Undo gives the old colours back.
 
-### CO-39. `TerrainRebuildCompare`: The stored job rebuilt and compared with the first build
+**Send back:** a screenshot before and after, and yes/no for Undo and for `TerrainVerify`.
 
-**Do and expect:** Run `TerrainRebuildCompare` on a terrain built in this file. The stored job is rebuilt and the geometry hash is compared with the first build. The report must say the two are identical.
+### CO-39. The ramp editor: `TerrainRampEditor`
 
-**Send back:** the report, especially if it says they differ.
+**Do and expect:** Run `TerrainRampEditor`. A window with a gradient editor opens, with the lowest and highest height of the current terrain (or 0 and 100 when there is none). Change one colour and one position, press OK: the command line says `Custom colour ramp stored.` and that `TerrainRecolor` or the next build uses it. Run `TerrainRecolor`: the ramp is yours. Cancel in the window changes nothing. Run the command from a script or macro (`-_TerrainRampEditor`): it says that the editor needs a window and that `Style.CustomRampJson` can be set with `-_TerrainSet`. The window must fit and scroll on the small screen (see *Before you start*).
 
-### CO-40. `TerrainRecent`: Recent sources and favourites
+**Send back:** a screenshot of the window and of the recoloured terrain, and the macro message.
 
-**Do and expect:** Run `TerrainRecent`. After some builds it lists the recent sources and favourites; choose one: "Loaded into the defaults. Run Terrain or TerrainBuild." On a fresh installation it says "No recent sources yet."
+### CO-40. Is the colour ramp readable by everyone: `TerrainRampCheck`
 
-**Send back:** the list and the line.
+**Do and expect:** Run `TerrainRampCheck`. The command line prints a report on the colour ramp of the current style (with the heights of the current terrain, or 0 to 100 without one): for normal vision and for each kind of colour-vision deficiency, the smallest and the mean colour difference (CIEDE2000) between neighbouring classes, the pair of heights where it is smallest, whether the lightness rises steadily, a verdict, and a final line with the score and PASS or FAIL. A picture `terrain-ramp-check.svg` is written to the temporary folder and opens in the browser. Run it for the ramp `colorblind-safe` and for the ramp `terrain` (choose the ramp with `TerrainRecolor`, option `Ramp`, or in the style settings): the report of a ramp that fails names the heights where two classes are too close.
 
-### CO-41. `TerrainRecolor`: Change the colours without rebuilding
+**Send back:** the report text for two ramps and the picture of one.
 
-**Do and expect:** Select the terrain mesh and run `TerrainRecolor`. The options Ramp, Mode, Bands and ColorVision are listed with their values; change one and press Enter: "Recoloured without rebuilding geometry." The colours change, the mesh does not.
+### CO-41. Preview for colour-vision deficiencies: `TerrainColourVision`
 
-**Send back:** before and after screenshots and the face count from `Properties`.
+**Do and expect:** Select a terrain mesh that has colours and run `TerrainColourVision`. Choose the list `Vision` (protanopia, deuteranopia, tritanopia, grayscale...) and press Enter: the terrain is shown as that viewer would see it, the command line says `Preview: <kind>. The model is unchanged.` and Enter closes it. The original object comes back (it was only hidden) and its colours are as before. On a mesh without vertex colours the command says that there are none to simulate.
 
-### CO-42. `TerrainRedetail`: A finer region inside a coarser terrain
+**Send back:** screenshots of two kinds and the closing state.
 
-**Do and expect:** Draw a closed curve over part of the terrain, run `TerrainRedetail`, pick the curve, give it a name and a finer maximum error such as 0.1 m. "Region ... stored in the job" is printed and only the parts the region changes are replaced (the model is rebuilt as an adaptive TIN first if it was not). The options List, Remove and Clear manage the regions; a second region with the same name is refused.
+### CO-42. Group and lock the result: `TerrainLock`
 
-**Send back:** a screenshot of the mesh density and the lines printed.
+**Do and expect:** With a terrain (and anything else) built by Terrain Builder, run `TerrainLock`. The command line says how many terrain objects were grouped and locked and that `TerrainUnlock` edits them. Try to move the terrain: it is locked and does not move. In a file without a terrain the command says that no terrain job was found.
 
-### CO-43. `TerrainReleaseNotes`: What changed in this version
+**Send back:** the command-line text and yes/no for "could not be moved".
 
-**Do and expect:** Run `TerrainReleaseNotes`: the command line shows the title with the version and the list of changes, in English or in French according to Rhino's language.
+### CO-43. Unlock: `TerrainUnlock`
 
-**Send back:** yes/no, and the language you saw.
+**Do and expect:** After CO-42 run `TerrainUnlock`: the command line says how many terrain objects were unlocked and ungrouped; the terrain can be selected alone and moved (Undo puts it back). A build whose settings ask for grouping and locking the result comes out locked; `TerrainUnlock` opens it the same way.
 
-### CO-44. `TerrainUnlock`: Release a locked terrain
+**Send back:** the command-line text and yes/no for "could be moved".
 
-**Do and expect:** Run `TerrainUnlock` on the terrain locked in the step for `TerrainLock`: "n terrain object(s) unlocked and ungrouped." The objects can be moved again.
+### CO-44. Optional: download tiles from the French national source: `TerrainDownload`
 
-**Send back:** the line.
+**Do and expect:** This step needs the internet and an area in metropolitan France; the command works for no other place. Without the internet, or for another country, do only the first part. First part (offline): with *Online data* off (the default) run `TerrainDownload` with an area chosen: the command refuses and says that online data is off, and nothing is sent. With no area chosen it says to choose one first (`Terrain`, `TerrainPickArea` or `TerrainLocate`). With *Online data* on and an area outside metropolitan France it says that the area is not covered. Second part (France, online): switch *Online data* on, choose a small area (a few hundred metres), run the command and choose the list `Product` (MNT, MNS, MNH, PointCloud or Imagery). It lists the tiles with their sizes and whether a checksum is published, asks for a folder, downloads, and prints the data credit; Esc stops it and the partial files resume the next time. Add the folder in the wizard and build (CO-7).
 
-### CO-45. `TerrainUpdate`: Rebuild from the stored job
+**Send back:** the command-line text of the first part, and (France only) the list of tiles and the credit line.
 
-**Do and expect:** Change a setting with `TerrainSet` (for example `Surface.MaxError=0.5`), run `TerrainUpdate`: the prompt says "Rebuild from the stored job (Enter to rebuild)" with the option EditedObjects (keep objects you edited by hand). Press Enter: the terrain is rebuilt with the new setting in one undo step.
+### CO-45. Check the files before building: `TerrainAudit`
 
-**Send back:** the command history and yes/no for the mesh changing.
+**Do and expect:** Run `TerrainAudit` and choose one or more files of your place (a tile, a LAS/LAZ, a ZIP). Nothing is added to the model. The command line prints one line for every check (id, PASS, WARN, BLOCK or INFO, name and the evidence with numbers) and an HTML report opens in the browser. A file that cannot be used makes a line say BLOCK with its reason and the command ends with an error. Esc or Cancel in the file dialog does nothing.
 
-### CO-46. `TerrainZones`: Detail zones with their own error bound
+**Send back:** the command-line lines and a screenshot of the report.
 
-**Do and expect:** Draw a closed curve over part of the terrain and run `TerrainZones`. The prompt says how many zones are stored; choose Add, pick the curve and type a finer error such as 0.1 m: "n detail zone(s) stored." After the next build the mesh is denser inside the curve.
+### CO-46. The audit sheet: `TerrainAuditSheet`
 
-**Send back:** a screenshot and the line.
+**Do and expect:** After CO-45 or CO-7 run `TerrainAuditSheet`. If the document holds no sources it first asks you to choose files. It then asks where to save an HTML file and writes the sheet (HTML, and a PDF of the same name beside it); the command line says `Audit sheet written:` with the two names and the HTML opens. In both the checks, their status and their evidence are listed, with the Rhino version, the file name, your user name and the version of the plug-in. Cancel in the save dialog writes nothing.
+
+**Send back:** the two file names and a screenshot of the sheet.
+
+### CO-47. Recent sources and favourites: `TerrainRecent`
+
+**Do and expect:** After you have loaded a source or a job (CO-7), run `TerrainRecent`: the list shows the recent sources, with `*` before the pinned ones. With nothing loaded yet the command says `No recent sources yet.` Choose one: the options `Use`, `Pin` (or `Unpin`) and `Remove` appear. `Use` loads it into the defaults and says to run `Terrain` or `TerrainBuild`; `Pin` puts it at the top of the list in the wizard (Data page) too; `Remove` deletes the entry only, never the file. A source whose file has moved says `Cannot open:` and changes nothing.
+
+**Send back:** the command-line text for `Pin` and `Use`.
+
+### CO-48. The estimate before a build: `TerrainEstimate`
+
+**Do and expect:** With sources and an area chosen (CO-7) run `TerrainEstimate`. It prints `Estimate:` with the expected number of faces, the memory and the time, any warning about the limits of your settings, and a note on how far two ways of cutting a grid cell into triangles can differ at most. It builds nothing. Choose a much larger area and run it again: the numbers grow and a warning appears when a limit would be passed. Without sources or an area it says to choose them first.
+
+**Send back:** the printed estimate for a small and a large area, and the time and the faces of the real build for the small area.
+
+### CO-49. Make part of the terrain finer: `TerrainRedetail`
+
+**Do and expect:** With a terrain built, draw a closed curve around a part of it and run `TerrainRedetail`. Select the curve (or a surface), enter a finer maximum error (for example 0.01 m) and a name. The command says that the model is rebuilt as an adaptive TIN where needed and that `Region '<name>' stored in the job`; only the part inside the curve is replaced and its edge to the rest of the terrain is exact (`TerrainVerify` still says VERIFIED). The options `List`, `Remove`, `Clear` and `EditedObjects` list, remove and clear regions; a name that exists already is refused; overlapping regions say that the finer one wins. Selecting the terrain itself says to select the outline instead.
+
+**Send back:** the command-line text, and a screenshot of the mesh edges inside and outside the curve.
+
+### CO-50. Cut and fill: `TerrainCutFill`
+
+**Do and expect:** Select a terrain and run `TerrainCutFill`. Choose `Plane` and pick a point at the design level: the command prints `cut`, `fill` and `net` volumes in m3 with the areas in m2, and the area without a design surface. Choose `TiltedPlane` and pick three points; three points on one line say that they do not define a usable plane. Choose `DesignMesh` and select a mesh or surface of your own. Check with a box: a terrain that is flat at 10 m cut by a plane at 9 m over 100 m x 100 m gives a cut of 10 000 m3 over 10 000 m2 and no fill. In a file in feet or millimetres the printed values are still in m3 and m2.
+
+**Send back:** the printed line of two runs and the result of the flat-terrain check.
+
+### CO-51. Legend, scale bar, north arrow and title block: `TerrainAnnotate`
+
+**Do and expect:** With a terrain built, run `TerrainAnnotate`. The options `Legend`, `ScaleBar`, `NorthArrow` and `TitleBlock` are toggles (all four on); Enter adds them and the command line says how many annotation objects were added on the layer `Terrain::Annotations`. Run it again with `ScaleBar` off: the old annotations are replaced, not doubled. The north arrow follows the north of the model (CO-14) and the scale bar is as long as it says (measure it). Undo removes the annotations in one step.
+
+**Send back:** a screenshot of the annotations and the measured length of the scale bar.
+
+### CO-52. The release notes: `TerrainReleaseNotes`
+
+**Do and expect:** Run `TerrainReleaseNotes`. The command line prints the title, the product name and the version, then the notes of every version, newest first. Start Rhino in French and run it again: the same notes appear in French.
+
+**Send back:** yes/no for the version printed and the language.
+
+### CO-53. The builders' tools: `TerrainKnownAnswer`, `TerrainBenchmark`, `TerrainRebuildCompare`
+
+**Do and expect:** These three are for the people who build the plug-in; run them only if asked, and each changes nothing in your file. `TerrainKnownAnswer` runs the built-in known-answer checks and prints one line for each, then a PASS or FAIL summary. `TerrainBenchmark` measures the speed of your computer for a few seconds (Esc stops it) and prints the time and the rates; the estimates of `TerrainEstimate` use it afterwards. `TerrainRebuildCompare`, with a terrain built (CO-7), rebuilds it from the stored job and compares the geometry fingerprints with the objects in the file: the report says whether they are the same.
+
+**Send back:** the printed text of each.
 
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 
@@ -781,18 +823,23 @@ Use an empty file in metres unless a step says otherwise. For steps with a model
 
 **Send back:** the command-line text of the run.
 
+### SU-19. Series pictures are real renders
 
-### SU-19. `TerrainSunSeries`: a series of pictures
+**Do and expect:** Run `TerrainSunSeries` with the default day story and a picture size of 640 x 360: each picture is a real render (the render window opens and closes), the files `001..` appear in the folder named on the command line, and the series ends with the line "N of M pictures saved in <folder>" **after** the last file exists. Then open **Document Properties > Render** before and after: the render size is the one you had. Run the series again from `TerrainSun` (the window, action *Series*): it uses the active viewport and says so (*Rhino renders pictures only from the TerrainSunSeries command*, then the rest of the sentence).
 
-**Do and expect:** In a file with a box (see the steps above) and a place set, run `TerrainSunSeries`, choose three times of one day and a folder. The line "Making 3 pictures in <folder>" appears, then "3 of 3 pictures saved in <folder>", and the folder holds three images. On a day when the sun does not do what the series asks (for example a night series at the pole in summer) the line says "No pictures: the sun does not do what this series asks on that day." Press Esc during a longer series: "Stopped: n of m pictures saved in <folder>".
+**Send back:** yes/no for each, the folder listing and the command-line text.
 
-**Send back:** the command-line lines and the list of files in the folder.
+### SU-20. Shadows and pictures of a model with many solids
+
+**Do and expect:** In a file with some hundreds of NURBS solids run `TerrainSunStudy` (*Shadows*) and `TerrainRenderImage`: Rhino shows a progress text (*Preparing the model geometry ...*) while it works, Esc cancels it, and the result is the same as before.
+
+**Send back:** how long the preparation took and whether Esc worked.
 
 ## The city: `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport` (CY)
 
 About 50 minutes.
 
-Before you start: open a new file and set **Document Properties > Units** to metres. Have a LAS or LAZ file of any place with LiDAR (a few hundred metres across is enough; classified or not). If you have none, get a small public tile of your own place with `TerrainProviders` (*Find data*), or any small LAS/LAZ sample you can find; a file in feet and without a building class is a good test of the units and of the self-classification.
+Before you start: open a new file and set **Document Properties > Units** to metres. Have a LAS or LAZ file of any place with LiDAR (a few hundred metres across is enough; classified or not). The plug-in ships no LAS or LAZ sample for this section: you supply the file. If you have none, get a small public tile of your own place with `TerrainProviders` (*Find data*), or ask the person who sent you this file for one. A file in feet and without a building class is a good test of the units and of the self-classification; if yours is in metres, skip the feet checks.
 
 ### CY-1. The commands exist
 
@@ -808,7 +855,7 @@ Before you start: open a new file and set **Document Properties > Units** to met
 
 ### CY-3. Add data and the coordinate system
 
-**Do and expect:** Press *Add files...* and choose the file. If the file names its coordinate system the page says "The files name ..."; otherwise it shows a box asking for one: type for example `EPSG:2992` for the Autzen sample (nothing is assumed, and *Next* stays off until one is there).
+**Do and expect:** Press *Add files...* and choose the file. If the file names its coordinate system the page says "The files name ..."; otherwise it shows a box asking for one: type the code of the coordinate system your own file's supplier states (for example `EPSG:32631` for UTM zone 31 north, or the code of the national grid or state plane zone of your place); nothing is assumed, and *Next* stays off until one is there.
 
 **Send back:** what the page said about the coordinate system.
 
@@ -826,7 +873,7 @@ Before you start: open a new file and set **Document Properties > Units** to met
 
 ### CY-6. The advice
 
-**Do and expect:** On page 3 the page lists in plain words what will happen: the units converted (for the feet sample, "converted to metres"), whether the classes are used or worked out, the memory and time, and whether the area will be cut into tiles.
+**Do and expect:** On page 3 the page lists in plain words what will happen: the units converted (if your file is in feet, "converted to metres"), whether the classes are used or worked out, the memory and time, and whether the area will be cut into tiles.
 
 **Send back:** the lines you see.
 
@@ -1162,6 +1209,23 @@ Use a new file in metres unless a step says otherwise. The language itself (numb
 
 **Send back:** yes/no.
 
+### IN-23. Undo and roll-back of a plan
+
+**Do and expect:** Draw a box (A). Type `TerrainDo`, type `plant 3 trees` and, on the plan window, *Apply* (place the points when asked). Then click *Undo* in the window: the trees are gone, **box A is still there**. Now type a request with two steps where the second cannot work (for example `plant 3 trees and make the city of bricks` in a file with no city): Terrain Builder says the first step was taken back and the document is as before; if something could not be taken back it says so and names it, and Rhino's own `Undo` then returns to the state before the command. Apply two plans in one window and press *Undo* once: only the second plan goes.
+
+**Send back:** yes/no for each, and the command-line text of the failed plan.
+
+### IN-24. A step that starts another command
+
+**Do and expect:** In `TerrainDo` type `show the site report` and apply: the message says the report window opens **as soon as this command ends**; after you close the plan window the report window opens.
+
+**Send back:** yes/no.
+
+### IN-25. The whole sentence on the command line
+
+**Do and expect:** `-_TerrainDo` and type `add 10 trees near the river` (with spaces): the plan lists the 10 trees (the whole sentence was read, not only `add`). Same for the question in `TerrainMaterial` (*Ask*).
+
+**Send back:** yes/no.
 
 ## Plants and gardens: `TerrainGarden`, `TerrainGardenSchedule` (PL)
 
@@ -1523,7 +1587,7 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 
 **Do and expect:** `TerrainLook` for Bern 2026-06-21 08:00: the Rhino sun moves (Sun panel shows the date, time, place and manual control on), the background becomes a sky of that moment, the active view switches to *Rendered*, the box casts a shadow. Choose *Raytraced*: the view switches to Raytraced. `TerrainSun` > *Put the Rhino sun back* restores the sun.
 
-**Send back:** whether `Undo` after `TerrainLook` brings the background and the sky lighting back to what they were (they may not: the sky is an environment you can change in the Environment settings).
+**Send back:** whether `Undo` after `TerrainLook` brings the background and the sky lighting back to what they were (they may not: the sky is an environment you can change in the Environment settings). If the sun looks to come from the wrong compass direction in the Rendered view, also send the direction you see (for example "from the south-west") and the place and time you used.
 
 ### RN-22. Levels of detail
 
@@ -1548,123 +1612,3 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 **Do and expect:** `TerrainSettings`, search *neige*, *snow*, *glb*, *flou*: the `Render.…` settings are listed with a tip each and the group *Render and export* / *Rendu et export*; `TerrainSet Render.Quality Best` changes the preselected quality of the next window. Scripted: `-_TerrainRenderImage Action Image Quality Draft Enter` shows the option menu (press Enter) and renders without a window.
 
 **Send back:** what you see.
-
-## More checks of the core: the start-up report and the audit round (CO)
-
-Your laptop enforces App Control for Business, and the package you were given may be unsigned (the build can only sign when its builder has a certificate; `terra package check` tells which). These steps find out what really happens. The background and the options are in `docs/APP_CONTROL.md`. Nothing below turns a policy off: do not ask anyone to.
-
-### CO-47. AC-1. Does Rhino load the plug-in?
-
-**Do and expect:** Install the package (Package Manager, or `Yak.exe install terrain-builder-<version>-rh8_0-any.yak`, or the `.rhi`) and start Rhino 8. Type `TerrainAbout`. Expected: a line `Terrain Builder <version> - Rhino ...` and a second line starting with *Code signing:* (or *Signature du code :*) that says how many of the Terrain Builder files carry a signature. If Rhino says at start-up that it could not load the plug-in, or `TerrainAbout` is an unknown command, that is the result: do not retry with other tricks, go to AC-2.
-
-**Send back:** yes/no (does `TerrainAbout` print?), the two lines, and for a failure the exact text of Rhino's message and of Terrain Builder's message if it shows one.
-
-
-### CO-48. AC-2. The start-up report
-
-**Do and expect:** Type `TerrainDiagnose`. Expected: a short report (English or French as Rhino's language) with the file it names, the folder, how many Terrain Builder files carry a signature, the Event Viewer places to look and what to ask IT for; the last line gives where the report was written (on Windows `%LOCALAPPDATA%\TerrainBuilder\startup-report.txt`; on a Mac the same file in the local application data folder, normally `~/.local/share/TerrainBuilder/startup-report.txt`). If the plug-in could not load at all, look for that file by hand (it exists when Terrain Builder's own diagnostic could run), or run `terra package diagnose "<the folder of TerrainBuilder.rhp>"` from the `cli` folder of the package: it makes the same report from the files.
-
-**Send back:** the whole report text (or the file).
-
-
-### CO-49. AC-3. What Windows recorded
-
-**Do and expect:** Open Event Viewer, **Applications and Services Logs > Microsoft > Windows > CodeIntegrity > Operational**, and look at the time of the failure (or of the first start of Rhino after the installation). Events numbered **3076**, **3077**, **3033** or **3034** are the ones to look at; they name the file and the policy. There may be none: that is also a result. If your policy uses AppLocker, look in **Applications and Services Logs > Microsoft > Windows > AppLocker**.
-
-**Send back:** a screenshot of the events of the failure, or the sentence "no events".
-
-
-### CO-50. AC-4. After IT has allowed it
-
-**Do and expect:** When your administrator has added a rule (a signer rule for your certificate, or a supplemental policy), restart Windows apps as they ask and repeat AC-1. Expected: `TerrainAbout` prints; then run `TerrainSelfTest` (it ends with "SELF-TEST PASSED") and open the wizard with `Terrain`.
-
-**Send back:** yes/no for each, and whether a library was refused only later (for example when a command was first used: Terrain Builder names the file in its message then).
-
-
-
-
-These check what the audit of the Rhino layer found. Nothing here needs the internet. Use any place you like for the models (Utrecht, Valparaíso, Nairobi, Kyoto, Bern, Austin ...).
-
-### CO-51. FX-1. Option names in the scripted menus
-
-**Do and expect:** Type `-_TerrainSun`. At the first prompt a list of choices appears (for example *Action*). Press Enter, and when the next prompt lists options, check that every option has a one-word name made of letters and digits (for example `LatitudeDegreesNorth=47.0`, `DistanceBetweenMeasuringPoints=20`), and that none is missing: latitude, longitude, date, time, the series options. Do the same for `-_TerrainSunStudy`, `-_TerrainSunSeries`, `-_TerrainReport`, `-_TerrainEnvCache` and `-_TerrainRenderImage`. Switch Rhino to French and repeat once: the names are French words joined together (`JourDeLEtude`), still letters only. Click a numeric option, type a number, press Enter: the value stays.
-
-**Send back:** a screenshot of one menu in English and one in French, and any option that is missing or cannot be clicked.
-
-
-### CO-52. FX-2. Natural-language plans: undo and roll-back
-
-**Do and expect:** Draw a box (A). Type `TerrainDo`, type `plant 3 trees` and, on the plan window, *Apply* (place the points when asked). Then click *Undo* in the window: the trees are gone, **box A is still there**. Now type a request with two steps where the second cannot work (for example `plant 3 trees and make the city of bricks` in a file with no city): Terrain Builder says the first step was taken back and the document is as before; if something could not be taken back it says so and names it, and Rhino's own `Undo` then returns to the state before the command. Apply two plans in one window and press *Undo* once: only the second plan goes.
-
-**Send back:** yes/no for each, and the command-line text of the failed plan.
-
-
-### CO-53. FX-3. Steps that start another command
-
-**Do and expect:** In `TerrainDo` type `show the site report` and apply: the message says the report window opens **as soon as this command ends**; after you close the plan window the report window opens.
-
-**Send back:** yes/no.
-
-
-### CO-54. FX-4. Sun series pictures
-
-**Do and expect:** Run `TerrainSunSeries` with the default day story and a picture size of 640 x 360: each picture is a real render (the render window opens and closes), the files `001..` appear in the folder named on the command line, and the series ends with "series done" **after** the last file exists. Then open "Document Properties > Render" before and after: the render size is the one you had. Run the series again from `TerrainSun` (the window, action *Series*): it uses the active viewport and says so ("Rhino renders pictures only from the TerrainSunSeries command ...").
-
-**Send back:** yes/no for each, the folder listing and the command-line text.
-
-
-### CO-55. FX-5. Rebuild keeps the snapshot
-
-**Do and expect:** Build a terrain with the exact-height snapshot on (*Snapshot* in the wizard) and, if you can, the photo texture embedded. Run `TerrainUpdate` (or rebuild with the same name). Then `TerrainExport` to OBJ after moving the tile files away: it still re-measures against the embedded heights and does **not** print *NOT VERIFIED*. Undo the rebuild: the snapshot of the first build is back.
-
-**Send back:** the export's command-line text.
-
-
-### CO-56. FX-6. Small screens (1366 x 768 at 150 % scale)
-
-**Do and expect:** Set Windows to that size and scale. Open `TerrainFigure` (person), the material window (`TerrainMaterial`), the Sun, Site report, Render, Plants, Flora, City and `TerrainDo` windows, and the block-fix window (build something that fails the audit). In each: everything is reachable by scrolling, the **Exit/Close/Place/Apply buttons are always visible under the scrolling area**, and the figure picture is smaller in a small window and larger when you enlarge the window. In the material window the buttons stay in view on the *Material* and the *Sky* tab.
-
-**Send back:** a screenshot of the figure and the material windows.
-
-
-### CO-57. FX-7. TerrainBuild options
-
-**Do and expect:** Run `-_TerrainBuild`. Pick *Nodata* repeatedly: it goes Void, Constant, Interpolate, Tin, Idw, MinCurvature, then back to Void (OtherSource appears only after a fill source file is set). Pick *Mode* repeatedly: ExactGrid, AdaptiveTin, PointCloudTin, NurbsPatches, back.
-
-**Send back:** the two sequences you see.
-
-
-### CO-58. FX-8. TerrainDo on the command line
-
-**Do and expect:** `-_TerrainDo` and type `add 10 trees near the river` (with spaces): the plan lists the 10 trees (the whole sentence was read, not only `add`). Same for the question in `TerrainMaterial` (*Ask*).
-
-**Send back:** yes/no.
-
-
-### CO-59. FX-9. Version
-
-**Do and expect:** `TerrainAbout` prints the same version as the package file name (`terrain-builder-<version>...`), without "working title"; `TerrainSelfTest` and the report footers print it too.
-
-**Send back:** the first line of `TerrainAbout`.
-
-
-### CO-60. FX-10. Units
-
-**Do and expect:** In a file whose units are *None* (new file, `Units` set to none) run a small build: the command line says that metres are assumed. In a file in millimetres or feet the terrain has the right size (a 300 m area is 300 000 mm, 984 ft). Run `TerrainPrinterCheck` in millimetres and in inches: the sizes it quotes agree.
-
-**Send back:** the command-line text.
-
-
-### CO-61. FX-11. History
-
-**Do and expect:** Build a terrain with *Use history* on, then move a grip of the area curve. The terrain follows without freezing Rhino; on a large terrain it follows as a coarser preview and the command line says so (*updated as a quick preview ...*); Esc stops a rebuild and the object keeps its shape; `TerrainUpdate` gives the full-quality terrain.
-
-**Send back:** yes/no and the text.
-
-
-### CO-62. FX-12. Sun and render with many solids
-
-**Do and expect:** In a file with some hundreds of NURBS solids run `TerrainSunStudy` (*Shadows*) and `TerrainRenderImage`: Rhino shows a progress text (*Preparing the model geometry ...*) while it works, Esc cancels it, and the result is the same as before.
-
-**Send back:** how long the preparation took and whether Esc worked.
-

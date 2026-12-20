@@ -45,7 +45,7 @@ public sealed class TerrainZones : TerraCommand
 				}
 				double e = ((GetBaseClass)val2).Number();
 				bool cancelled;
-				List<(string, double[], bool)> list = Pick.Curves(doc, "Select closed curves that outline the zones", Pick.Transform(doc), out cancelled);
+				List<(string, double[], bool)> list = Pick.Curves(doc, Terra.Core.Localization.T("cmd.pick.curves.zones"), Pick.Transform(doc), out cancelled);
 				if (cancelled)
 				{
 					return (Result)1;

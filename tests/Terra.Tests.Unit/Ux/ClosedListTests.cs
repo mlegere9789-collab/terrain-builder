@@ -114,4 +114,25 @@ public sealed class ClosedListTests
 			Assert.False(e.IsFallback, path + " has no catalogue entry");
 		}
 	}
+
+	[Fact]
+	public void TheListsAreFoundWithoutLoadingAnyFileByPath_andARegisteredAssemblyIsUsed()
+	{
+		// App Control forbids loading an assembly from a path: the lookup uses the registered or loaded assemblies, or a load by name
+		string src = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot.Path, "src/Terra.Core/Terra.Core/ChoiceLists.cs"));
+		Assert.DoesNotContain("LoadFrom", src);
+		Assert.DoesNotContain("LoadFile", src);
+		Assert.DoesNotContain("File.Exists", src);
+		ChoiceLists.Register(null); // ignored
+		ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly);
+		ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly); // idempotent
+		ChoiceLists.Register(typeof(Terra.AnyPlace.ProviderChoices).Assembly);
+		Assert.NotEmpty(ChoiceLists.For("Materials.Material"));
+		Assert.NotEmpty(ChoiceLists.For("Materials.Sky"));
+		Assert.NotNull(ChoiceLists.For("Place.LidarSource"));
+		Assert.True(ChoiceLists.Check("Materials.Material", ChoiceLists.For("Materials.Material")[0], out _));
+		string plugin = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot.Path, "src/Terra.Plugin/Terra.Plugin/TerraPlugin.cs"));
+		Assert.Contains("ChoiceLists.Register(typeof(Terra.Materials.MaterialChoices).Assembly)", plugin);
+		Assert.Contains("ChoiceLists.Register(typeof(Terra.AnyPlace.ProviderChoices).Assembly)", plugin);
+	}
 }

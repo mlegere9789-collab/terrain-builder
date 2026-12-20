@@ -1,6 +1,6 @@
 # Terrain Builder (working title) - Rhino 8 LiDAR terrain plug-in, version 1.0.0
 
-Builds terrain meshes and closed solids from IGN LiDAR HD tiles and other elevation rasters (GeoTIFF, Esri ASCII/BIL/ENVI, Surfer, HGT, Erdas IMG, ...), point clouds (LAS/LAZ/COPC, PLY, PCD, E57, text) and photos (see `docs/LIDAR_TYPES.md`), **audits the data first**, places the tiles by exact integer arithmetic, and
+Builds terrain meshes and closed solids for any place on Earth from elevation rasters (GeoTIFF, Esri ASCII/BIL/ENVI, Surfer, HGT, Erdas IMG, ...), point clouds (LAS/LAZ/COPC, PLY, PCD, E57, text) and photos (see `docs/LIDAR_TYPES.md`), **audits the data first**, places the tiles by exact integer arithmetic, and
 then **re-measures what it built against the source** (ten guarantees, AC-1 to AC-10) and writes a verification report. It implements the plan "Rhino 8 LiDAR Terrain Plug-in: Research, Specification
 and Build Plan v1.0" (every feature ID, mandatory or not); `docs/FEATURE_STATUS.md` and `docs/PLAN_REQUIREMENTS_MATRIX.md` give the item-by-item account and `docs/AUDIT_AND_QC_LOG.md` the audits and QC passes.
 

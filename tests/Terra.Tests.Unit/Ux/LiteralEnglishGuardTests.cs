@@ -18,7 +18,7 @@ public sealed class LiteralEnglishGuardTests
 {
 	private static readonly string[] Projects = { "Terra.Plugin", "Terra.Rhino", "Terra.UI", "Terra.Gh" };
 
-	private static IEnumerable<string> Files()
+	internal static IEnumerable<string> Files()
 	{
 		string src = Path.Combine(RepoRoot.Path, "src");
 		foreach (string p in Projects)
@@ -35,7 +35,7 @@ public sealed class LiteralEnglishGuardTests
 		}
 	}
 
-	private sealed record Call(string File, int Line, string Method, string Args);
+	internal sealed record Call(string File, int Line, string Method, string Args);
 
 	/// <summary>The source with comments blanked out (strings kept, same length so offsets agree).</summary>
 	internal static string StripComments(string s)
@@ -82,7 +82,7 @@ public sealed class LiteralEnglishGuardTests
 		return sb.ToString();
 	}
 
-	private static bool StringStart(string s, int i)
+	internal static bool StringStart(string s, int i)
 	{
 		if (s[i] == '"') return true;
 		if (s[i] == '$' && i + 1 < s.Length && (s[i + 1] == '"' || (s[i + 1] == '@' && i + 2 < s.Length && s[i + 2] == '"'))) return true;
@@ -90,7 +90,7 @@ public sealed class LiteralEnglishGuardTests
 		return false;
 	}
 
-	private static int StringEnd(string s, int i)
+	internal static int StringEnd(string s, int i)
 	{
 		bool interp = false, verbatim = false;
 		int j = i;
@@ -122,7 +122,7 @@ public sealed class LiteralEnglishGuardTests
 		return s.Length;
 	}
 
-	private static int HoleEnd(string s, int j)
+	internal static int HoleEnd(string s, int j)
 	{
 		int depth = 0;
 		while (j < s.Length)
@@ -142,7 +142,7 @@ public sealed class LiteralEnglishGuardTests
 		return s.Length;
 	}
 
-	private static string ArgsOf(string s, int open)
+	internal static string ArgsOf(string s, int open)
 	{
 		int depth = 0, j = open;
 		while (j < s.Length)
@@ -161,9 +161,9 @@ public sealed class LiteralEnglishGuardTests
 		return s.Substring(open + 1);
 	}
 
-	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox)\(", RegexOptions.CultureInvariant);
+	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox|Pick\.Curves|Ui\.OpenPath|Ui\.SavePath|Ui\.PickFolder|\.BeginUndoRecord|new OptionToggle)\(", RegexOptions.CultureInvariant);
 
-	private static List<Call> Calls()
+	internal static List<Call> Calls()
 	{
 		List<Call> list = new List<Call>();
 		foreach (string f in Files())
@@ -185,7 +185,7 @@ public sealed class LiteralEnglishGuardTests
 	private static readonly Regex Literal = new Regex(@"\$?@?""((?:[^""\\]|\\.)*)""", RegexOptions.CultureInvariant);
 
 	/// <summary>Strings that are not English words: formats, file extensions, language codes, unit symbols. A literal is English text when it still has a word of three letters after these and the interpolation holes are taken out.</summary>
-	private static readonly HashSet<string> NotEnglish = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "html", "pdf", "json", "csv", "dxf", "svg", "obj", "stl", "step", "png", "txt", "xml", "iges", "ply", "fbx", "terrajob", "terrapreset", "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "dxf-rhino", "short", "contour", "rhino", "kind", "sex", "activity", "species", "pose", "detail", "profile", "arrangement" };
+	private static readonly HashSet<string> NotEnglish = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "html", "pdf", "json", "csv", "dxf", "svg", "obj", "stl", "step", "png", "txt", "xml", "iges", "ply", "fbx", "terrajob", "terrapreset", "terrastyle", "las", "laz", "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "dxf-rhino", "short", "contour", "rhino", "kind", "sex", "activity", "species", "pose", "detail", "profile", "arrangement" };
 
 	/// <summary>Removes the arguments of the helper calls whose arguments are names, not words (CmdOpt.Pair("Name"), the English part of a LocalizeStringPair, the values CmdOpt.Value turns into the language, the items of CmdOpt.List).</summary>
 	private static string StripCalls(string s, string head, bool firstArgOnly = false)
@@ -257,7 +257,7 @@ public sealed class LiteralEnglishGuardTests
 		}
 	}
 
-	private static List<string> EnglishLiterals(string args)
+	internal static List<string> EnglishLiterals(string args)
 	{
 		string stripped = LocCall.Replace(args, "Loc.T(\"\"");
 		// a dynamic key: Loc.T("city.kind." + x)
@@ -269,6 +269,10 @@ public sealed class LiteralEnglishGuardTests
 		stripped = StripCalls(stripped, "OptionPair.Value(");
 		stripped = StripCalls(stripped, "OptionPair.Added(");
 		stripped = StripCalls(stripped, "LocalizeStringPair(", firstArgOnly: true);
+		// OptionPair.Of("EnglishName", Loc.T("label key")): the first argument is the option's scripting name (letters and digits, checked by OptionNamesTests); the label, the second argument, is still searched for literal English
+		stripped = Regex.Replace(stripped, @"OptionPair\.Of\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,", "OptionPair.Of(NAME,");
+		// OptionPair.Value("none", label): the first argument is the English value word (what a script types), the second is the text shown
+		stripped = StripCalls(stripped, "OptionPair.Value(", firstArgOnly: true);
 		// the English name of an option (letters and digits) given together with its localised label
 		stripped = Regex.Replace(stripped, @"LocalizeStringPair\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,", "LocalizeStringPair(NAME,");
 		stripped = Regex.Replace(stripped, @"\b(?:Pair|Opt)\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,\s*""[A-Za-z0-9.]+""\s*\)", "Pair()");
@@ -279,6 +283,7 @@ public sealed class LiteralEnglishGuardTests
 		{
 			string body = text;
 			if (Regex.IsMatch(body, @"^[A-Za-z0-9_.-]*\.[A-Za-z0-9_.-]*$")) continue; // a string table key (or the start of one) given to a helper
+			if (Regex.IsMatch(body, @"^Terrain[A-Za-z]+$")) continue; // the name of a command (an undo record is named after the command that made it)
 			foreach (Match w in Regex.Matches(body, @"[A-Za-z]{3,}"))
 			{
 				if (!NotEnglish.Contains(w.Value))
@@ -305,6 +310,17 @@ public sealed class LiteralEnglishGuardTests
 			}
 		}
 		Assert.True(bad.Count == 0, bad.Count + " literal English prompt(s), message(s) or option(s) in the Rhino layer; put them in the string table (Terra.Strings.Strings.en.json and .fr.json) and use Loc.T/Loc.F, or CmdOpt.Pair for an option:\n" + string.Join("\n", bad.Take(40)));
+	}
+
+	[Fact]
+	public void TheGuardAcceptsTheScriptingNameOfAnOptionPairButStillFlagsEnglishLabelsAndNames()
+	{
+		Assert.Empty(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply\", Loc.T(\"intent.opt.apply\")))"));
+		Assert.Empty(EnglishLiterals("go.AddOption(Pair(name), OptionPair.Value(x == \"\" ? \"none\" : x, x == \"\" ? Loc.T(\"sun.auto\") : x))"));
+		Assert.Single(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply\", \"Apply the plan\"))"));      // a literal English label
+		Assert.Single(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply the plan\", Loc.T(\"k.x\")))"));  // a name that is not letters and digits
+		Assert.Single(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply the plan\"))"));                    // one argument: the text would be shown
+		Assert.Single(EnglishLiterals("go.AddOption(Pair(name), OptionPair.Value(\"none\", \"nothing chosen\"))")); // a literal English display text
 	}
 
 	[Fact]

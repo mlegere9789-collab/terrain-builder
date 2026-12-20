@@ -104,7 +104,7 @@ public sealed class TerrainRecolor : TerraCommand
 				styleOptions.ColorVision = array2[(Array.IndexOf(array2, styleOptions.ColorVision) + 1) % array2.Length];
 			}
 		}
-		uint num5 = doc.BeginUndoRecord("Terrain recolor");
+		uint num5 = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.recolor"));
 		try
 		{
 			ObjRef[] array3 = val.Objects();

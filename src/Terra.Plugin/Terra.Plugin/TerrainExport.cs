@@ -127,7 +127,7 @@ public sealed class TerrainExport : TerraCommand
 			text2 = text3;
 		}
 		string text4 = text2;
-		string text5 = Ui.SavePath("Export terrain", text4, "*." + text4 + "|*." + text4);
+		string text5 = Ui.SavePath(Terra.Core.Localization.T("cmd.dlg.export.title"), text4, "*." + text4 + "|*." + text4);
 		if (text5 == null)
 		{
 			return (Result)1;

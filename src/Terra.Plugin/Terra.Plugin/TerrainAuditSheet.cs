@@ -25,7 +25,7 @@ public sealed class TerrainAuditSheet : TerraCommand
 		}
 		if (job.Sources.Count != 0)
 		{
-			string text = Ui.SavePath("Audit sheet (HTML and PDF are written)", "html", "HTML (*.html)|*.html");
+			string text = Ui.SavePath(Terra.Core.Localization.T("cmd.dlg.auditSheet.title"), "html", Terra.Core.Localization.T("cmd.dlg.html.filter"));
 			if (text != null)
 			{
 				try

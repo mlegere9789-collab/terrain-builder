@@ -67,7 +67,7 @@ public sealed class TerrainProbe : TerraCommand
 			}
 			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error))
 			{
-				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Terra.Core.Localization.T("cmd.TerrainProbe.1") : error);
+				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Terra.Core.Localization.T("cmd.TerrainProbe.unreadable") : error);
 				return (Result)3;
 			}
 			(double X, double Y) tuple = ModelCrs.FromLonLat(text, fix.Lon, fix.Lat);
@@ -162,7 +162,7 @@ public sealed class TerrainProbe : TerraCommand
 				{
 					num12 = 0;
 				}
-				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? Terra.Core.Localization.F("cmd.TerrainProbe.2", num10, num11, info2.X(num10), info2.Y(num11), array2[0]) : Terra.Core.Localization.T("cmd.TerrainProbe.3"));
+				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? Terra.Core.Localization.F("cmd.TerrainProbe.node", num10, num11, info2.X(num10), info2.Y(num11), array2[0]) : Terra.Core.Localization.T("cmd.TerrainProbe.nonode"));
 			}
 			catch (TerraException ex2)
 			{

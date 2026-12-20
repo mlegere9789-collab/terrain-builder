@@ -257,7 +257,7 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir]");
+				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
 				return 1;
 			}
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
@@ -276,6 +276,19 @@ internal static class AnyPlaceCli
 				foreach (string f in Directory.GetFiles(docs, "*", SearchOption.AllDirectories))
 				{
 					spec.Extras["docs/" + f.Substring(docs.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Replace(Path.DirectorySeparatorChar, '/')] = f;
+				}
+			}
+			// the easy guide (English and French) goes at the root of the package, where a person who opens it looks first
+			string startHere = Opt(a, "--start-here", "");
+			if (startHere.Length > 0)
+			{
+				foreach (string g in new[] { "START_HERE.md", "START_HERE.fr.md" })
+				{
+					string gp = Path.Combine(startHere, g);
+					if (File.Exists(gp))
+					{
+						spec.Extras[g] = gp;
+					}
 				}
 			}
 			string yak = Path.Combine(outDir, PackageBuilder.YakFileName(spec));

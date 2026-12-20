@@ -30,7 +30,7 @@ Event Viewer, **Applications and Services Logs > Microsoft > Windows > CodeInteg
 
 ## 5. What to send back
 
-Rhino 8, the command `TerrainDiagnose` (or, when Rhino cannot load the plug-in, `terra package diagnose <the folder of TerrainBuilder.rhp>`): the report text. If Rhino reports that the plug-in could not be loaded: the exact message, the file `startup-report.txt` if it exists, and the Event Viewer entries of section 4 for the time of the failure. The steps are in `docs/RHINO_VERIFICATION.md` (AC-1 to AC-4).
+Rhino 8, the command `TerrainDiagnose` (or, when Rhino cannot load the plug-in, `terra package diagnose <the folder of TerrainBuilder.rhp>`): the report text. If Rhino reports that the plug-in could not be loaded: the exact message, the file `startup-report.txt` if it exists, and the Event Viewer entries of section 4 for the time of the failure. The steps are in `docs/RHINO_VERIFICATION.md` (CO-20 to CO-23).
 
 ## 6. Dynamic code, native code: what the source does
 
@@ -70,7 +70,7 @@ Observateur d'événements, **Journaux des applications et des services > Micros
 
 ## 5. Quoi renvoyer
 
-Rhino 8, la commande `TerrainDiagnose` (ou, quand Rhino ne peut pas charger le plug-in, `terra package diagnose <dossier de TerrainBuilder.rhp>`) : le texte du rapport. Si Rhino signale que le plug-in n'a pas pu être chargé : le message exact, le fichier `startup-report.txt` s'il existe, et les entrées de l'Observateur d'événements de la section 4 à l'heure de l'échec. Les étapes sont dans `docs/RHINO_VERIFICATION.md` (AC-1 à AC-4).
+Rhino 8, la commande `TerrainDiagnose` (ou, quand Rhino ne peut pas charger le plug-in, `terra package diagnose <dossier de TerrainBuilder.rhp>`) : le texte du rapport. Si Rhino signale que le plug-in n'a pas pu être chargé : le message exact, le fichier `startup-report.txt` s'il existe, et les entrées de l'Observateur d'événements de la section 4 à l'heure de l'échec. Les étapes sont dans `docs/RHINO_VERIFICATION.md` (CO-20 à CO-23).
 
 ## 6. Code dynamique, code natif : ce que fait le source
 

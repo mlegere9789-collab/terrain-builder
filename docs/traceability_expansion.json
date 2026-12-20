@@ -3869,6 +3869,7 @@
    "feature": "F6: every prompt, command-line message and option name of the Rhino layer is in the string table with French; option names are letters and digits with ASCII labels; Enter is accepted where a prompt says Enter; a new literal English prompt fails the guard",
    "tests": [
     "Terra.Tests.Ux.LiteralEnglishGuardTests.NoPromptMessageOrOptionOfTheRhinoLayerIsLiteralEnglish",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.TheGuardAcceptsTheScriptingNameOfAnOptionPairButStillFlagsEnglishLabelsAndNames",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.OptionNamesAreLettersAndDigitsAndEveryLabelIsLocalisedWithoutAccents",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryStringKeyUsedByTheRhinoLayerExistsInBothLanguagesWithTheSamePlaceholders",
     "Terra.Tests.Ux.LiteralEnglishGuardTests.TheMovedCommandTextsAreTranslatedNotCopied",
@@ -3950,6 +3951,7 @@
    "feature": "F14: closed lists (materials, skies, data providers, report formats) are drop-downs in the dialog and validated lists in the settings",
    "tests": [
     "Terra.Tests.Ux.ClosedListTests.TheClosedListsAreTheLibrariesTheyNameAndAreFoundByThePath",
+    "Terra.Tests.Ux.ClosedListTests.TheListsAreFoundWithoutLoadingAnyFileByPath_andARegisteredAssemblyIsUsed",
     "Terra.Tests.Ux.ClosedListTests.ATypoInAClosedListIsRefusedWithTheChoicesAndTheRightValueIsKept",
     "Terra.Tests.Ux.ClosedListTests.AProviderSettingTakesAnIdThatSuppliesThatKindOrNothing",
     "Terra.Tests.Ux.ClosedListTests.TheDialogOffersADropDownForEachClosedListWithPlainLabelsInBothLanguages",
@@ -5269,6 +5271,148 @@
    "feature": "The suite runs (1 tests)",
    "tests": [
     "Terra.Tests.SmokeTests.TheSuiteRuns"
+   ]
+  },
+  {
+   "id": "FUX-13",
+   "module": "UX-GUIDE",
+   "feature": "START HERE is truthful: what is online is taken from the code (hosts, switches, defaults off), the free sources it names are registry providers with their own address, no country is claimed as a default, it says first that the Rhino layer was never run, and it shows no source names",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.TheGuideNamesTheNetworkAndHelpCommandsAndTheAboutBoxPrintsTheNetworkStatement",
+    "Terra.Tests.Ux.StartHereTests.NoCountryOrCoordinateSystemIsClaimedAsADefaultAndTheExamplesGoRoundTheWorld",
+    "Terra.Tests.Ux.StartHereTests.TheNetworkPartNamesOnlyHostsOfTheCodeAndEveryHostOfTheSwitchesAndTheDefaultsAreOff",
+    "Terra.Tests.Ux.StartHereTests.TheFreeSourcesTheTesterPartNamesAreProvidersOfTheRegistryWithTheirOwnAddress",
+    "Terra.Tests.Ux.StartHereTests.TheGuideSaysFirstAndPlainlyThatTheRhinoLayerWasNeverRunAndThatTestersAreTheFirst",
+    "Terra.Tests.Ux.StartHereTests.TheGuideShowsNoSourceFileNamesInternalTagsPlanReferencesOrUnverifiedNumbers"
+   ]
+  },
+  {
+   "id": "FUX-14",
+   "module": "UX-GUIDE",
+   "feature": "START HERE ships at the root of the offline folder, the .yak and the .rhi (package.sh, terra package build --start-here) and is the first topic of the manual that TerrainHelp opens",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.ThePackageScriptCopiesTheGuideToThePackageRootBeforeTheChecksumsAndTheYakAndRhiAreBuiltWithIt",
+    "Terra.Tests.Ux.StartHereTests.TheYakAndTheRhiCarryTheGuideAtTheirRootWhenTheCommandLineIsToldWhereItIs",
+    "Terra.Tests.Ux.StartHereTests.TheManualOpensOnStartHereAndTheHelpTopicsPointAtIt"
+   ]
+  },
+  {
+   "id": "FUX-15",
+   "module": "UX-GUIDE",
+   "feature": "TerrainSelfTest prints SELF-TEST PASSED (AUTO-TEST RÉUSSI) as its last line when every check passes, from its own string instead of the format of the first line",
+   "tests": [
+    "Terra.Tests.Ux.StartHereTests.TheSelfTestAndTheOtherWordsTheGuideQuotesAreTheOnesTheProductPrints"
+   ]
+  },
+  {
+   "id": "FUX-16",
+   "module": "UX-RESID",
+   "feature": "R1: one string key is one message: the Rhino layer is scanned for a key used with different argument counts, a prompt and a message sharing a key, Loc.F argument counts that differ from the placeholders and Loc.T texts with placeholders; the collisions of BuildRunner, TerrainSection, TerrainVerify, TerrainProbe, TerrainOrigin and TerrainSettings have their own keys in English and French",
+   "tests": [
+    "Terra.Tests.Ux.StringKeyUseGuardTests.NoStringKeyOfTheRhinoLayerIsSharedByTwoDifferentMessages",
+    "Terra.Tests.Ux.StringKeyUseGuardTests.TheFourCollidingKeysAndTheirSiblingsNowHaveOneTextEach",
+    "Terra.Tests.Ux.StringKeyUseGuardTests.TheGuardFailsOnTheFourOriginalCollisionsAndOnOtherMisuse"
+   ]
+  },
+  {
+   "id": "FUX-17",
+   "module": "UX-RESID",
+   "feature": "R2: the manual opens with LiDAR terrain of any place on Earth (IGN is one optional provider); the package manifest and readme, the About lines and the intro paragraph of every guide in docs name no country or provider as the scope",
+   "tests": [
+    "Terra.Tests.Ux.ProductScopeTests.TheManualOpensWithAnyPlaceOnEarthAndNamesNoProviderAsItsScope",
+    "Terra.Tests.Ux.ProductScopeTests.TheIntroLevelPartsOfTheManualNameNoCountryOrProvider",
+    "Terra.Tests.Ux.ProductScopeTests.TheDescriptionsOfThePackageAndThePlugInAreForAnyPlaceOnEarth",
+    "Terra.Tests.Ux.ProductScopeTests.TheFirstParagraphOfEveryGuideInDocsNamesNoCountryOrProviderAsTheScope",
+    "Terra.Tests.Ux.ProductScopeTests.TheDetectorFindsANationalScopeAndLetsAnyPlaceTextsThrough"
+   ]
+  },
+  {
+   "id": "FUX-18",
+   "module": "UX-RESID",
+   "feature": "R3: the manual quotes a setting by its catalogue label through {{label:Path}} (and a window control through {{text:key}}), in English and French, for the core manual and every module chapter; a typed label fails",
+   "tests": [
+    "Terra.Tests.Ux.ManualSettingLabelTests.EverySettingLabelTheManualQuotesIsTheLabelOfTheCatalogue",
+    "Terra.Tests.Ux.ManualSettingLabelTests.TheWarningPolicyIsCalledWhatTheCatalogueCallsIt",
+    "Terra.Tests.Ux.ManualSettingLabelTests.TheManualSourcesUsePlaceholdersForEveryQuotedSettingLabelAndNoPlaceholderIsLeftOver",
+    "Terra.Tests.Ux.ManualSettingLabelTests.EveryPlaceholderTheSourcesUseNamesAnExistingSettingOrString",
+    "Terra.Tests.Ux.ManualSettingLabelTests.LabelsReplacesTheTokensInTheLanguageOfTheManualAndLeavesUnknownOnesAlone"
+   ]
+  },
+  {
+   "id": "FUX-19",
+   "module": "UX-RESID",
+   "feature": "R4: every command of the plug-in has a numbered step in docs/RHINO_VERIFICATION.md (the fourteen that had none are CO-31 to CO-44, the audit, estimate, redetail, cut and fill, annotate, recent and release-notes commands CO-45 to CO-52, the builders' tools CO-53); the guides cite those steps instead of 'no step yet'",
+   "tests": [
+    "Terra.Tests.Ux.VerificationCoverageTests.EveryCommandOfThePlugInIsNamedByAStepOfTheVerificationFile",
+    "Terra.Tests.Ux.VerificationCoverageTests.TheFourteenCommandsThatHadNoStepNowHaveOneOfTheirOwnWhoseTitleNamesThem",
+    "Terra.Tests.Ux.VerificationCoverageTests.TheGuidesDoNotSayNoStepYetAndNameTheStepsOfTheCommandsThatHadNone"
+   ]
+  },
+  {
+   "id": "FUX-20",
+   "module": "UX-RESID",
+   "feature": "R5: no verification step or guide sends the tester to the Autzen sample (a test file that is not in the package); the city steps say plainly that the tester supplies the LAS/LAZ file and its coordinate system",
+   "tests": [
+    "Terra.Tests.Ux.VerificationCoverageTests.NoStepSendsTheTesterToATestFileThatIsNotInThePackage"
+   ]
+  },
+  {
+   "id": "FRES-01",
+   "module": "RESID",
+   "feature": "R6: the IGN tile downloader has the byte cap (announced size plus slack, 20 GB when unknown) and the free-space check before the request and every 64 MB, like the finder's downloader, and keeps nothing when a limit is hit",
+   "tests": [
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.TheLimitsHaveTheValuesOfTheFinderDownloader",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.AnAnswerThatAnnouncesMoreThanTheCapIsRefusedBeforeAByteIsWritten",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.AnAnswerLargerThanAnnouncedIsStoppedAndNothingIsKept",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.ATileOfUnknownSizeIsStoppedAtItsOwnCap",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.AnAnswerOfTheAnnouncedSizeIsStillDownloaded",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.NoFreeSpaceMeansNoRequestAndNoFile",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.TheDiskFillingUpWhileWritingStopsTheDownloadAtTheNext64MbAndKeepsNothing",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.ASlowFillingDiskIsCheckedEvery64MbWhileTheDownloadGoesOn",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.TheLimitsApplyToEveryTileOfADownloadAndOtherTilesStillGo"
+   ]
+  },
+  {
+   "id": "FRES-02",
+   "module": "RESID",
+   "feature": "R7: TerrainProviders and TerrainLocate build every option through OptionPair.Of with string-table labels in both languages; the literal-English guard has no exception for them and also watches the helpers that show text (curve prompts, file dialogs, undo names, toggle words)",
+   "tests": [
+    "Terra.Tests.Residuals.ProvidersLocateOptionTests.EveryOptionOfTheTwoCommandsIsAnOptionPairWithAStringTableLabelInBothLanguages",
+    "Terra.Tests.Residuals.ProvidersLocateOptionTests.TheLiteralEnglishGuardHasNoExceptionForEitherCommandAndFindsNothingInThem",
+    "Terra.Tests.Residuals.ProvidersLocateOptionTests.TheGuardAlsoWatchesTheHelpersThatShowTextAndTheirTextsAreInTheStringTable"
+   ]
+  },
+  {
+   "id": "FRES-03",
+   "module": "RESID",
+   "feature": "R9: the finder cache and the site-report cache live in the user's profile, never in the temporary folder (real writes with the folders redirected)",
+   "tests": [
+    "Terra.Tests.Residuals.CacheLocationTests.TheDefaultFolderOfTheFinderAndOfTheSiteReportAreInTheUserProfile",
+    "Terra.Tests.Residuals.CacheLocationTests.TheFinderNeverFallsBackToTheTemporaryFolder_andTheSiteReportOnlyWhenThereIsNoProfileAtAll",
+    "Terra.Tests.Residuals.CacheLocationTests.AFinderSearchWritesItsAnswersToTheProfileFolderAndNothingToTheTemporaryFolder",
+    "Terra.Tests.Residuals.CacheLocationTests.TheSiteReportCacheWritesToTheProfileFolderAndNothingToTheTemporaryFolder"
+   ]
+  },
+  {
+   "id": "FRES-04",
+   "module": "RESID",
+   "feature": "R9: the city window's coordinate-system suggestions are decided by a headless helper (UTM zone of the typed place or of the Earth anchor point, the named system first, nothing assumed) and the dialog and command use it",
+   "tests": [
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.ATypedPositionOffersTheUtmZoneOfThePlace",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.WithoutAPositionTheEarthAnchorPointOfTheDocumentIsUsed",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.TheSystemAlreadyNamedForTheModelComesFirstAndIsNotRepeated",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.ThePositionOfTheJobWinsOverTheAnchorAndNothingIsAssumedWhenThereIsNeither",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.NoNationalSystemIsEverOfferedOnItsOwn",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.TheDialogFillsItsDropDownFromTheSuggestionsAndTheCommandAsksTheHelper"
+   ]
+  },
+  {
+   "id": "FRES-05",
+   "module": "RESID",
+   "feature": "The traceability rows of the residuals round name real tests and cover every test of it",
+   "tests": [
+    "Terra.Tests.Residuals.ResidualTraceabilityTests.EveryResidualRowNamesRealTests",
+    "Terra.Tests.Residuals.ResidualTraceabilityTests.EveryResidualTestIsCoveredByARow"
    ]
   }
  ]

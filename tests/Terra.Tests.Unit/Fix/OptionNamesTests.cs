@@ -47,7 +47,7 @@ public class OptionNamesTests
 		Assert.False(OptionNames.IsValid("Jour de l'étude"));
 	}
 
-	private static readonly string[] Families = { "sun.opt.", "render.opt.", "env.opt.", "mat.opt.", "fig.cmd.opt.", "flora.opt.", "plants.opt.", "intent.opt.", "opt." };
+	private static readonly string[] Families = { "cmd.opt.", "sun.opt.", "render.opt.", "env.opt.", "mat.opt.", "fig.cmd.opt.", "flora.opt.", "plants.opt.", "intent.opt.", "opt." };
 
 	[Fact]
 	public void EveryOptionLabelOfTheCatalogsBecomesAValidNameInBothLanguages_andStaysUniqueInsideItsMenu()
@@ -80,7 +80,7 @@ public class OptionNamesTests
 	{
 		// the audit's counts: this documents why the compacting is needed (fails if someone 'fixes' the catalog text instead and drops the compacting)
 		int invalid = 0;
-		foreach (string prefix in new[] { "sun.opt.", "render.opt.", "env.opt." })
+		foreach (string prefix in new[] { "cmd.opt.", "sun.opt.", "render.opt.", "env.opt." })
 		{
 			invalid += Localization.Table("en").Where(kv => kv.Key.StartsWith(prefix, StringComparison.Ordinal)).Count(kv => !OptionNames.IsValid(kv.Value));
 		}
@@ -106,7 +106,7 @@ public class OptionNamesTests
 	public void EveryScriptedOptionNameInTheRhinoLayerIsLettersAndDigits_orComesFromAKnownSafeBuilder()
 	{
 		var call = new Regex(@"\.AddOption(?:Toggle|Double|Integer|List)?\(\s*([^,;]+)", RegexOptions.CultureInvariant);
-		string[] safeStarts = { "OptionPair.", "CmdOpt.Pair(", "Pair(", "Opt(", "FloraCommon.Opt(", "MatOpt.Pair(", "SafeName(", "e.Name", "name", "\"" };
+		string[] safeStarts = { "OptionPair.", "Pair(", "Opt(", "FloraCommon.Opt(", "MatOpt.Pair(", "CmdOpt.Pair(", "CmdOpt.List(", "SafeName(", "e.Name", "name", "\"" };
 		int calls = 0;
 		var bad = new List<string>();
 		foreach ((string file, string text) in Code())
