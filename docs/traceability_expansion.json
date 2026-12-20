@@ -3938,7 +3938,7 @@
    "module": "FIX-A",
    "feature": "AUD-4 F16 a UTM zone letter N or S is read as a hemisphere and said so",
    "tests": [
-    "Terra.Tests.FixA.FixLocationAndCacheTests.AUtmZoneLetterNOrSIsAlwaysReadAsAHemisphereAndSaidSo"
+    "Terra.Tests.FixA.FixLocationAndCacheTests.AUtmZoneLetterSIsNeverGuessedWhenBothReadingsArePossible"
    ]
   },
   {

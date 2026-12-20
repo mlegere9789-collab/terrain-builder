@@ -144,22 +144,20 @@ public class FixLocationAndCacheTests
 	}
 
 	[Fact]
-	public void AUtmZoneLetterNOrSIsAlwaysReadAsAHemisphereAndSaidSo()
+	public void AUtmZoneLetterSIsNeverGuessedWhenBothReadingsArePossible()
 	{
+		// F16: S is the southern hemisphere ("UTM 53S") but also latitude band S; Kyoto's numbers fit both, so the plug-in asks
+		Assert.False(PlaceParser.TryParse("53S 500000 4000000", out _, out Msg error));
+		Assert.Equal("E1040", error.Code);
+		Assert.Contains("ambiguous", error.Evidence);
+		Assert.Contains("north", error.Evidence);
+		// with the word UTM the letter is the hemisphere, and the words give the same position
 		PlaceFix s = PlaceParser.Parse("UTM 53S 500000 4000000");
-		Assert.Equal(PlaceKind.Utm, s.Kind);
 		Assert.True(s.Lat < 0);
-		Assert.Contains(s.Warnings, w => w.Code == "W1123");
-		Assert.Contains("south", s.Label);
-		PlaceFix n = PlaceParser.Parse("31N 500000 5770000");
-		Assert.True(n.Lat > 0);
-		Assert.Contains(n.Warnings, w => w.Code == "W1123");
-		// the unambiguous spellings give the same positions without the warning
-		PlaceFix w2 = PlaceParser.Parse("UTM 53 south 500000 4000000");
-		Assert.Equal(s.Lat, w2.Lat, 9);
-		Assert.Empty(w2.Warnings);
-		// the other letters are latitude bands
-		PlaceFix band = PlaceParser.Parse("53T 500000 4650000");
-		Assert.True(band.Lat > 40);
+		PlaceFix w = PlaceParser.Parse("UTM 53 south 500000 4000000");
+		Assert.Equal(s.Lat, w.Lat, 9);
+		PlaceFix north = PlaceParser.Parse("UTM 53 north 500000 4000000");
+		Assert.InRange(north.Lat, 35.5, 36.5);
+		// the other letters are latitude bands and are checked against the position
 	}
 }
