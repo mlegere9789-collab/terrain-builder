@@ -232,7 +232,7 @@ internal static class GeoCli
 				Console.Error.WriteLine(Localization.F("cli.height.nogrid", lonDeg.ToString("0.####", Inv), latDeg.ToString("0.####", Inv)));
 				return 2;
 			}
-			Console.WriteLine(Localization.F("cli.height.scope", heightModel.VerticalCrsId + " (" + heightModel.Name + ")"));
+			Console.WriteLine(Localization.F("cli.height.scope", (heightModel.VerticalCrsId == "EPSG:5721" ? "EPSG:5721 (IGN78), grid " : "EPSG:5720 (IGN69), grid ") + heightModel.Name));
 		}
 		IHeightModel heightModel3 = heightModel;
 		if (!heightModel3.TryGetSeparation(lonDeg, latDeg, out var n))

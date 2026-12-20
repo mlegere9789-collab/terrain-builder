@@ -35,14 +35,16 @@ for f in src/Terra.Plugin/Terra.Tutorial.Synthetic_*.tif; do cp "$f" "$OUT/tutor
 cp tools/tutorial/SYNTHETIC.txt "$OUT"/tutorial/
 cp LICENSE "$OUT"/   # the owner has not chosen a licence yet: the file says so (QC-2 F-12)
 cp docs/THIRD-PARTY-NOTICES.md "$OUT"/   # the ONE complete notices file (code, embedded data, services, licence texts); the recovered 1.0.0 one is a subset and is not shipped
-# the documents: exactly the "ship:" lines of docs/PACKAGE_DOCS.txt (START_HERE*.md to the root, the others to docs/). The audit and QC logs of the recovered first delivery, the fix-round records and the developers' notes
+# the documents: exactly the "ship:" lines of docs/PACKAGE_DOCS.txt (the others to docs/; START_HERE*.md go to the root just below). The audit and QC logs of the recovered first delivery, the fix-round records and the developers' notes
 # are "internal:" there and do not ship (QC-6 m-6); a document that is in docs/ and not in that list fails the test PackageLicenseAndDocsTests.
 while IFS= read -r line; do
   case "$line" in ship:*) ;; *) continue;; esac
   f=${line#ship:}; f=${f# }
   [ -f "docs/$f" ] || { echo "package: docs/PACKAGE_DOCS.txt lists docs/$f, which does not exist" >&2; exit 2; }
-  case "$f" in START_HERE*.md) cp "docs/$f" "$OUT"/;; *) cp "docs/$f" "$OUT/docs/$(basename "$f")";; esac
+  case "$f" in START_HERE*.md) ;; *) cp "docs/$f" "$OUT/docs/$(basename "$f")";; esac
 done < docs/PACKAGE_DOCS.txt
+# the easy guide (EN + FR) goes at the package root, next to README.md, and only there: it names docs/... paths relative to the root
+for g in START_HERE.md START_HERE.fr.md; do cp "docs/$g" "$OUT"/; done
 # plug-in layouts
 for tfm in net7.0 net48; do
   PLUG=src/Terra.Plugin/bin/Release/$tfm; GH=src/Terra.Gh/bin/Release/$tfm

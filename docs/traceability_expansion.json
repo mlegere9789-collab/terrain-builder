@@ -6257,7 +6257,9 @@
     "Terra.Tests.FixK.NeutralityFixesTests.AFootprintFileNamedWithAnotherLambertIsNotTakenForLambert93",
     "Terra.Tests.FixK.NeutralityFixesTests.TheHintOfTheCoordinateSystemErrorCarriesItsFrenchTextAndANeutralExample",
     "Terra.Tests.FixK.NeutralityFixesTests.TheTipsOfTheHeightSettingsNameNoAgencyWhereTheyAreGeneral",
-    "Terra.Tests.FixK.NeutralityFixesTests.NoMessageSendsTheReaderToADocumentThatDoesNotShip"
+    "Terra.Tests.FixK.NeutralityFixesTests.NoMessageSendsTheReaderToADocumentThatDoesNotShip",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_EveryAllowListEntryHasAClassAndAOneLineReason",
+    "Terra.Tests.Global.GlobalSourceGuardTests.NoPlace_TheResourceFilesAreGuardedLikeTheCode"
    ]
   }
  ]

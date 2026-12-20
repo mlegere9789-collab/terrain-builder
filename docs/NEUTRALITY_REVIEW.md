@@ -4,7 +4,7 @@ Terrain Builder is for every place on Earth. This document is the reading of eve
 
 ## What was read
 
-The words searched are the ones of the guard (`Detectors.PlaceWords`: Lambert, RGF93, EPSG:2154, IGN, Etalab, NGF, France, Paris, Lyon ..., Boston, Utrecht, Zurich, Kyoto, Nairobi, Valparaiso, Austin, Bern ...). **241 lines of C#** in 78 files and **374 lines of resource files** (string tables, settings catalog, manuals, release notes, provider and place data) were read in their context, not counted: each file below was opened at each of its lines. The Rhino layer (`Terra.Plugin`, `Terra.UI`, `Terra.Rhino`, `Terra.Gh`) was read the same way; it keeps no place name except the rotating examples. Words that are not places (the language "French", the species "Platanus x hispanica, London plane", the physics "Lambert diffuse") were read and classed too.
+The words searched are the ones of the guard (`Detectors.PlaceWords`: Lambert, RGF93, EPSG:2154, IGN, Etalab, NGF, France, Paris, Lyon ..., Boston, Utrecht, Zurich, Kyoto, Nairobi, Valparaiso, Austin, Bern ...). **240 lines of C#** in 77 files were read one by one, each in its context (the list was made with the guard's own word list, so the guard and the reading cover the same lines); the Rhino layer (`Terra.Plugin`, `Terra.UI`, `Terra.Rhino`, `Terra.Gh`) was read the same way and keeps no place name except the rotating examples. **374 lines of resource files** were checked as follows: the English string table, the settings catalog, the English manual chapters and the release notes were read line by line; their French twins were compared with them (the guard keeps the counts equal in step, file by file); the provider registry, the place list and the country list are data records of the whole Earth and were read for the fields that could be a default (credit, licence, height system, coverage), not record by record. Words that are not places (the language "French", the species "Platanus x hispanica, London plane", the physics "Lambert diffuse") were read and classed too.
 
 ## The rule used to judge a line
 
@@ -82,7 +82,6 @@ wording or behaviour that applies only when the data name themselves (an IGN til
 | `src/Terra.Core/Terra.Core/Credit.cs` | Etalab, France, IGN | the IGN credit and licence are attached only to data recognised as IGN; every other provider writes its own credit into the data |
 | `src/Terra.Core/Terra.Core/DuplicateMessages.cs` | IGN | W395 names the IGN tile grid: raised only for two files that parse to the same IGN tile name |
 | `src/Terra.IO/Terra.IO/IgnNameParser.cs` | IGN, NGF | the parser of IGN LiDAR HD tile names: it recognises IGN data and never invents it |
-| `src/Terra.IO/Terra.IO/Ingest.cs` | IGN | the ingest report recognises IGN tile names (the product line is written only for names that parse) |
 | `src/Terra.Pipeline/Terra.Pipeline/ContractReports.cs` | IGN | the verification report names the IGN file-name scheme only when tiles actually carry such a name (QC-6 m-3) |
 | `src/Terra.Verify/Terra.Verify/ContractReportWriter.cs` | IGN | the IGN accuracy limits are written into a report only when the credit names IGN (SourceAccuracy.IsIgn) |
 | `src/Terra.Verify/Terra.Verify/SourceAccuracy.cs` | France, IGN | a provider's published accuracy is quoted only for that provider's data (IGN here); any other data get the neutral statement |
@@ -110,7 +109,6 @@ the coordinate-system, datum and height-model registry and the readers of files 
 | `src/Terra.IO/Terra.IO.Photos/GeoRefSources.cs` | EPSG:2154 | the names under which a georeferencing file may say Lambert-93, among the other names it knows |
 | `src/Terra.IO/Terra.IO.Photos/PhotoCrs.cs` | EPSG:2154, Lambert, RGF93 | the photo coordinate systems: Lambert-93 is one of those the photo reader knows, with RGF93 treated as WGS 84 |
 | `src/Terra.IO/Terra.IO/AoiCrsResolver.cs` | France, RGF93 | the boundary reader treats RGF93 as WGS 84 and reads Lambert-93 only when the model is Lambert-93 |
-| `src/Terra.IO/Terra.IO/AoiImport.cs` | EPSG:2154, Lambert, RGF93 | the boundary reader's internal names still say Lambert-93 (TryToLambert93 converts to the model system); its messages are neutral |
 | `src/Terra.IO/Terra.IO/CrsText.cs` | EPSG:2154, Lambert | the reader of the coordinate-system text of a file recognises Lambert-93 among the systems it knows |
 | `src/Terra.IO/Terra.IO/FootprintReader.cs` | EPSG:2154, Lambert, RGF93 | the footprint reader recognises the Lambert-93 name only when the name says Lambert-93, and only for a Lambert-93 model |
 | `src/Terra.IO/Terra.IO/HfaSource.cs` | EPSG:2154, Lambert | the Erdas reader recognises the parameters of Lambert-93 among the projections it decodes |
@@ -125,11 +123,11 @@ a French-only feature or note that is clearly labelled as French (IGN69 notes, t
 
 | File | Words | Why it stays |
 |---|---|---|
-| `src/Terra.Cli/GeoCli.cs` | EPSG:2154, Lambert | terra datumnotes keeps its French IGN69 example (named as such in its help); terra lookup adds Lambert-93 only for a point inside metropolitan France |
+| `src/Terra.Cli/GeoCli.cs` | EPSG:2154, France, Lambert | terra datumnotes keeps its French IGN69 example (named as such in its help); terra lookup adds Lambert-93 only for a point inside metropolitan France |
 | `src/Terra.Core/Terra.Core/DatumNotes.cs` | EPSG:2154, France, IGN, Lambert, NGF, Paris, RGF93 | the long notes about IGN69/IGN78, RAF20 and Lambert-93 are written only for French heights or a French grid (IsFrenchDatum); every other place gets the generic notes |
-| `src/Terra.Core/Terra.Core/GeodesyMessages.cs` | IGN | E342 says the grids that come with Terra serve France only: that is what is true about them |
+| `src/Terra.Core/Terra.Core/GeodesyMessages.cs` | France | E342 says the grids that come with Terra serve France only: that is what is true about them |
 | `src/Terra.Core/Terra.Core/TutorialCatalog.cs` | EPSG:2154, Lambert, RGF93 | the tutorial entry for the REAL example (a villa in France): listed after the two synthetic ones, labelled real data, never the default |
-| `src/Terra.Geodesy/Terra.Geodesy/HeightHandling.cs` | France, IGN | the E342 texts name the grids that come with Terra (RAF20, RAC23, IGN69, IGN78) and say they serve France only: that is what is true about them |
+| `src/Terra.Geodesy/Terra.Geodesy/HeightHandling.cs` | France | the E342 texts name the grids that come with Terra (RAF20, RAC23, IGN69, IGN78) and say they serve France only: that is what is true about them |
 | `src/Terra.Core/Terra.Manual.Manual.en.md` | 33 line(s) | the manual: the IGN download assistant and imagery sections (France only, optional), the French altitude example and the labelled villa tutorial |
 | `src/Terra.Core/Terra.Manual.Manual.fr.md` | 30 line(s) | the French manual: the same sections as the English one |
 | `src/Terra.Core/Terra.RELEASE_NOTES.fr.md` | 3 line(s) | the French release notes: the same lines |

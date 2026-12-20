@@ -545,13 +545,10 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 
 No message code was added. What changed in existing ones:
 
-| Code | Change |
-|---|---|
-| E342 | Also raised when the height grid does not cover the area (it used to end in E130 "the area is empty"); the evidence names the grid, its extent and the middle of the area; the hint is neutral (a grid file of the place, a constant offset, or heights as supplied). |
-| W330 | "expected for these data" instead of "that IGN specifies" (the same text in French). |
-| E130 | A job without an area gives E130 in `terra estimate` and `terra sensitivity` too (evidence in both languages). |
-| E101 | `terra estimate` and `terra sensitivity` on a job whose sources hold no elevation grid. |
-| E201 | `terra aoi import` and `terra aoi area add --file` without a model coordinate system (`--model-crs` or a job that names it). |
+- E342 is also raised when the height grid does not cover the area (it used to end in E130 "the area is empty"); the evidence names the grid, its extent and the middle of the area; the hint is neutral (a grid file of the place, a constant offset, or heights as supplied).
+- W330 says "expected for these data" instead of "that IGN specifies" (the same text in French).
+- E130 is also what `terra estimate` and `terra sensitivity` say for a job without an area (evidence in both languages).
+- E101 is also what they say for a job whose sources hold no elevation grid.
+- E201 is also what `terra aoi import` and `terra aoi area add --file` say when no model coordinate system is named (`--model-crs`, or a job that names it).
 
 Package check findings (not message codes): P14 (error) a package without a `LICENSE` file; F10 (note) what the bundle of `terra.exe` holds; F11 (error) a native binary inside that bundle.
-

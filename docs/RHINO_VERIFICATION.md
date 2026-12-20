@@ -414,9 +414,9 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 
 ### CO-60. `terra.exe` on a computer that enforces App Control (Windows only)
 
-**Do and expect:** On a Windows computer that enforces App Control for Business (on any other computer write SKIP), unzip the offline folder, open a terminal in it and run `terra.exe --version`, then `terra.exe audit tutorial\Synthetic_UTM35S_metres.tif`. Expected, if the package is signed and the policy trusts the signature: `terra 1.0.1` and the audit lines. If the package is unsigned: Windows refuses `terra.exe` (that is the policy working, say so). Then, whether it started or not, look in `%TEMP%\.net` and in the folder named by the environment variable `DOTNET_BUNDLE_EXTRACT_BASE_DIR` if you have set one. `docs/APP_CONTROL.md` (section 6) says `terra.exe` extracts nothing to disk, so no folder `terra` should appear there; `terra package check-folder` has read that from the file, this step is the only run.
+**Do and expect:** On a Windows computer that enforces App Control for Business (on a Mac or any other computer write SKIP: there is no equivalent folder), unzip the offline folder, open a terminal in it and run `terra.exe --version`, then `terra.exe audit tutorial\Synthetic_UTM35S_metres.tif`. Expected, if the package is signed and the policy trusts the signature: `terra 1.0.1` and the audit lines. If the package is unsigned: Windows refuses `terra.exe` (that is the policy working, say so). Then, whether it started or not, look in `%TEMP%\.net` (on a Mac there is no such folder) and in the folder named by the environment variable `DOTNET_BUNDLE_EXTRACT_BASE_DIR` if you have set one. `docs/APP_CONTROL.md` (section 6) says `terra.exe` extracts nothing to disk, so no folder `terra` should appear there; `terra package check-folder` has read that from the file, this step is the only run.
 
-**Send back:** the text printed, whether Windows refused the program (the exact message), and whether a folder named `terra` appears under `%TEMP%\.net`.
+**Send back:** the text printed, whether Windows refused the program (the exact message), and whether a folder named `terra` appears under `%TEMP%\.net` (Windows only; on a Mac write SKIP).
 
 ### CO-61. The manual keeps the chapters of the other libraries; the height choices read honestly
 

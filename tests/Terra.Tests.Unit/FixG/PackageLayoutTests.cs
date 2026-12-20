@@ -47,7 +47,8 @@ public sealed class PackageLayoutTests
 		string dir = GoodFolder();
 		try
 		{
-			Assert.Empty(OfflineFolderChecker.Check(dir, OfflineFolderChecker.DefaultForbidden("/build/root")));
+			// F10 is a note about what the bundle of terra.exe holds (this placeholder is not a bundle): never a problem
+			Assert.Empty(OfflineFolderChecker.Check(dir, OfflineFolderChecker.DefaultForbidden("/build/root")).Where(f => f.Error || f.Code != "F10"));
 		}
 		finally { Directory.Delete(dir, true); }
 	}

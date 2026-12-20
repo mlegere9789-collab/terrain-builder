@@ -44,7 +44,9 @@ public sealed class DatumCliTests
 		(int code, string so, string se) = TestKit.RunTerra("help", "height");
 		string all = so + se;
 		Assert.Contains("--model EPSG:n", all);
-		Assert.Contains("French IGN69", all);
+		// QC-6 m-3: the line no longer presents the French system as the default of any place: it says the grids that come with Terra serve France only
+		Assert.Contains("France only", all);
+		Assert.DoesNotContain("French IGN69", all);
 		(int c2, string so2, string se2) = TestKit.RunTerra("help");
 		Assert.Contains("French IGN69", so2 + se2);
 		(int c3, string so3, string se3) = TestKit.RunTerra("help", "datumnotes");

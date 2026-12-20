@@ -47,18 +47,18 @@ public sealed class NeutralityFixesTests
 	[Fact]
 	public void TheBoundaryImportErrorsDoNotNameLambert93AsTheGeneralExpectation()
 	{
-		string dir = KTestKit.NewFolder("aoi2");
-		try
-		{
-			File.WriteAllText(Path.Combine(dir, "plot.geojson"), Polygon);
-			var r = KTestKit.RunTerra(dir, "aoi", "import", "plot.geojson", "--model-crs", "EPSG:32631", "--crs", "EPSG:99999");
-			Assert.NotEqual(0, r.Code);
-			string all = r.Out + r.Err;
-			Assert.Contains("E171", all);
-			Assert.DoesNotContain("Lambert", all);
-			Assert.DoesNotContain("2154", all);
-		}
-		finally { Directory.Delete(dir, true); }
+		// the reader called directly (the command line wraps its errors in the generic "check the file" of the reader guard)
+		TerraException unknownSystem = Assert.Throws<TerraException>(() => AoiImport.LoadGeoJson(Polygon, "EPSG:99999", "plot", "EPSG:32631"));
+		Assert.Equal("E171", unknownSystem.Msg.Code);
+		string all = unknownSystem.Msg.Text + " " + unknownSystem.Msg.Evidence + " " + unknownSystem.Msg.Fix;
+		Assert.DoesNotContain("Lambert", all);
+		Assert.DoesNotContain("2154", all);
+		Assert.Contains("EPSG", unknownSystem.Msg.Fix);
+		// numbers that are neither degrees nor the model system: the message names the model system, not a French one
+		string metres = Polygon.Replace("5.1200", "1500000").Replace("5.1210", "1500100").Replace("52.0900", "6500000").Replace("52.0908", "6500100");
+		AoiImportResult ok = AoiImport.LoadGeoJson(metres, null, "plot", "EPSG:32631");
+		Assert.Single(ok.Aois);
+		Assert.DoesNotContain("Lambert", ok.Crs + string.Join(" ", ok.Messages.Select(m => m.ToString())));
 	}
 
 	[Fact]
