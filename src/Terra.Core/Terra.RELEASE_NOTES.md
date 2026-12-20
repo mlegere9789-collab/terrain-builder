@@ -1,5 +1,14 @@
 # Release notes
 
+## Sun and shadow (`TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries`)
+
+- Sun position for any place on Earth and any date from the year 1 to 6000 (NREL SPA, checked against pvlib to 1e-8 degree), sunrise, sunset, twilight, blue and golden hour, polar day and night, solstices and equinoxes named for the hemisphere.
+- World time zones and daylight saving from the bundled IANA database (no internet, same on every computer); the zone is taken from the place or named.
+- North from the Rhino Earth anchor or from the Terrain Builder model (rotation plus grid convergence), so shadows have their true direction.
+- Shadows on the ground and on terrain (outlines and a shaded patch), hours of direct sun on facades, roofs or any faces over a day, a season or a year, with colours, legend and a daily table; sun path diagram flat or as a dome, with an SVG picture; the Rhino sun moved to the studied moment (and restorable).
+- A series of pictures in natural light ("Picture 3 of 9" / "Image 3 sur 9"): the story of a day, equal steps, clock times, four seasons, twelve months; sun colour, strength and a suggested exposure for each picture, manifest and contact sheet.
+- 30 new settings `Sun.*` with English and French tips; messages 1100 to 1109.
+
 ## 1.0.0
 
 First release. All 174 feature IDs of the plan are implemented in code; the parts that need Rhino 8 (41 IDs) are compiled but have not been run inside Rhino; see docs/RHINO_VERIFICATION.md.

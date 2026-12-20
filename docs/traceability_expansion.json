@@ -1,0 +1,304 @@
+{
+ "schema": 1,
+ "module": "M2 Sun and shadow (Terra.Sun)",
+ "items": [
+  {
+   "id": "F2-01",
+   "title": "NREL SPA solar position for any place and instant, matching pvlib to 1e-8 degree and the NREL worked example",
+   "tests": [
+    "Terra.Tests.Sun.SpaTests.MatchesPvlibToOneHundredMillionthOfADegree",
+    "Terra.Tests.Sun.SpaTests.KnownEphemerisValues"
+   ]
+  },
+  {
+   "id": "F2-02",
+   "title": "Delta T polynomials (years -1999 to 3000 and beyond)",
+   "tests": [
+    "Terra.Tests.Sun.SpaTests.DeltaTMatchesPvlibPolynomials"
+   ]
+  },
+  {
+   "id": "F2-03",
+   "title": "Sunrise, sunset, solar noon, solar midnight as exact roots of the SPA elevation",
+   "tests": [
+    "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
+    "Terra.Tests.Sun.SunEventTests.SunriseIsBeforeNoonBeforeSunsetAtMidLatitudes",
+    "Terra.Tests.Sun.SunEventTests.TransitsAreAboutADayApartAndNoonIsTheHighestPoint",
+    "Terra.Tests.Sun.SpaTests.SunriseSunsetAlgorithmOfThePaperAgreesWithRootFindingWithinSeconds",
+    "Terra.Tests.Sun.SunEventTests.DayLengthChangesWithTheSeasonsAndFlipsInTheSouthernHemisphere",
+    "Terra.Tests.Sun.SunEventTests.LocalTimeAndUtcAreConsistent"
+   ]
+  },
+  {
+   "id": "F2-04",
+   "title": "Civil, nautical, astronomical twilight, blue hour and golden hour times",
+   "tests": [
+    "Terra.Tests.Sun.SunEventTests.EveryEventIsAnExactRootOfTheSpaElevation",
+    "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard"
+   ]
+  },
+  {
+   "id": "F2-05",
+   "title": "Polar day, polar night, midnight sun, poles, antimeridian",
+   "tests": [
+    "Terra.Tests.Sun.SunEventTests.PolarDayAndPolarNightAtTromsoAndSvalbard",
+    "Terra.Tests.Sun.SunEventTests.PolesHaveOneSunriseAndOneSunsetPerYearAroundTheEquinoxes",
+    "Terra.Tests.Sun.SunEventTests.GrazingMidnightSunIsDetected",
+    "Terra.Tests.Sun.SunEventTests.AntimeridianPlacesGetSensibleTimes",
+    "Terra.Tests.Sun.SunEventTests.EquatorHasTwelveHourDays",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.PolesAndTheAntimeridianAreValidPlaces"
+   ]
+  },
+  {
+   "id": "F2-06",
+   "title": "Time zone rules and daylight saving from the bundled IANA database for every zone and any year",
+   "tests": [
+    "Terra.Tests.Sun.TimeZoneTests.EveryBundledZoneMatchesPythonZoneinfoOfTheSameRelease",
+    "Terra.Tests.Sun.TimeZoneTests.LocalTimesAreResolvedLikeZoneinfoIncludingGapsAndOverlaps",
+    "Terra.Tests.Sun.TimeZoneTests.FamousZones",
+    "Terra.Tests.Sun.TimeZoneTests.SpringForwardDayHasTwentyThreeHoursAndTheGapTimeMovesForward",
+    "Terra.Tests.Sun.TimeZoneTests.SamoaSkippedADayInDecember2011",
+    "Terra.Tests.Sun.TimeZoneTests.CaseInsensitiveIdsAndFixedOffsetIds",
+    "Terra.Tests.Sun.TimeZoneTests.NauticalZoneFollowsTheLongitude"
+   ]
+  },
+  {
+   "id": "F2-07",
+   "title": "Time zone for any place: named, nearest representative place, longitude fallback, with confidence",
+   "tests": [
+    "Terra.Tests.Sun.TimeZoneTests.NearestZoneOfWellKnownPlaces",
+    "Terra.Tests.Sun.TimeZoneTests.AustinGetsTheRulesOfCentralTime",
+    "Terra.Tests.Sun.TimeZoneTests.NamedZoneWinsAndOpenSeaFallsBackToTheNauticalZone",
+    "Terra.Tests.Sun.TimeZoneTests.ZoneTabCoordinatesParse",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.ManualPlaceResolvesTheZoneOfAnyCityInTheWorld",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.BadZoneNameFallsBackToTheNearestAndSaysSo",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.OpenSeaUsesTheLongitudeAndWarns",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.DocumentZoneIsUsedWhenTheSettingIsEmpty"
+   ]
+  },
+  {
+   "id": "F2-08",
+   "title": "Shadow casting on document geometry: BVH ray tracing, ground shadow maps, outlines",
+   "tests": [
+    "Terra.Tests.Sun.ShadowTests.BoxMeshIsClosedOrientedAndHasPositiveVolume",
+    "Terra.Tests.Sun.ShadowTests.BvhAgreesWithBruteForceOnRandomTrianglesAndRays",
+    "Terra.Tests.Sun.ShadowTests.ShadowOfABoxHasTheLengthHeightOverTanElevation",
+    "Terra.Tests.Sun.ShadowTests.ShadowOutlineAreaMatchesTheShadowedArea",
+    "Terra.Tests.Sun.ShadowTests.ShadowOutlinesOfAShadowWithAHoleKeepTheHoleClockwise",
+    "Terra.Tests.Sun.ShadowTests.NoShadowAtNightOrFromGeometryBehindTheSun",
+    "Terra.Tests.Sun.ShadowTests.ResultIsIndependentOfThreads"
+   ]
+  },
+  {
+   "id": "F2-09",
+   "title": "Shadows on terrain and shading of faces of document meshes",
+   "tests": [
+    "Terra.Tests.Sun.ShadowTests.ShadowOnTerrainFollowsTheSlope",
+    "Terra.Tests.Sun.ShadowTests.FaceShadingMarksShadowedFacesAndFacesAwayFromTheSun",
+    "Terra.Tests.Sun.SunWizardAndResultTests.PatchesCoverOnlyShadowedCellsAndStayOnTheGround"
+   ]
+  },
+  {
+   "id": "F2-10",
+   "title": "Facade and roof sun hours over a day or a period",
+   "tests": [
+    "Terra.Tests.Sun.SunStudyTests.ScheduleSumsToTheLengthOfTheSunnyWindowExactly",
+    "Terra.Tests.Sun.SunStudyTests.MinimumElevationAndHourWindowCutTheSchedule",
+    "Terra.Tests.Sun.SunStudyTests.PolarDayHasTwentyFourHoursAndPolarNightNone",
+    "Terra.Tests.Sun.SunStudyTests.DaylightSavingDaysAreTwentyThreeAndTwentyFiveHoursLong",
+    "Terra.Tests.Sun.SunStudyTests.EastWallOnTheEquatorAtTheEquinoxGetsSixHoursOfMorningSun",
+    "Terra.Tests.Sun.SunStudyTests.SouthFacadeGetsMoreSunInWinterAtMidLatitudesAndNorthFacadeNone",
+    "Terra.Tests.Sun.SunStudyTests.SouthernHemisphereFacadeFacesNorth",
+    "Terra.Tests.Sun.SunStudyTests.RotatingNorthRotatesTheResult",
+    "Terra.Tests.Sun.SunStudyTests.ANeighbourWallReducesTheSunHours",
+    "Terra.Tests.Sun.SunStudyTests.RoofReceivesAllTheSunWhenNothingIsAbove",
+    "Terra.Tests.Sun.SunStudyTests.PeriodStudyAddsDaysAndDailyMeansMatch",
+    "Terra.Tests.Sun.SunStudyTests.ResultDoesNotDependOnTheNumberOfThreads",
+    "Terra.Tests.Sun.SunStudyTests.SamplerCoversTheSurfaceOnceWithTheRightFaces",
+    "Terra.Tests.Sun.SunStudyTests.SummaryAndFractionAreAreaWeighted",
+    "Terra.Tests.Sun.SunWizardAndResultTests.HoursPerTriangleAndMeshColoursFollowTheResult",
+    "Terra.Tests.Sun.SunWizardAndResultTests.HoursReportCountsClassesThatAddUpToAHundredPercent",
+    "Terra.Tests.Sun.SunWizardAndResultTests.ColourRampIsMonotonicInLuminanceAndTheLegendIsNice"
+   ]
+  },
+  {
+   "id": "F2-11",
+   "title": "Study planner: sampling density, time step and ray budget chosen from the model size, with a message when coarsened",
+   "tests": [
+    "Terra.Tests.Sun.SunStudyTests.PlannerCoarsensHugeStudiesAndSaysSo",
+    "Terra.Tests.Sun.SunStudyTests.SpacingAndCellAreChosenFromTheModelSize",
+    "Terra.Tests.Sun.SunStudyTests.LargeSceneBuildsAndTracesQuickly"
+   ]
+  },
+  {
+   "id": "F2-12",
+   "title": "Sun path diagram: data, three projections, SVG, flat and dome geometry, skyline overlay",
+   "tests": [
+    "Terra.Tests.Sun.SunPathTests.ProjectionPutsTheHorizonOnTheUnitCircleAndTheZenithAtTheCentre",
+    "Terra.Tests.Sun.SunPathTests.StereographicIsConformalSoRingsAreAtTanHalfTheZenithAngle",
+    "Terra.Tests.Sun.SunPathTests.ModelHasCurvesForEveryMonthAndTheFourSolarTerms",
+    "Terra.Tests.Sun.SunPathTests.SouthernHemisphereCurvesCulminateInTheNorth",
+    "Terra.Tests.Sun.SunPathTests.PolarSitesDrawWholeDaySpiralsOrNothing",
+    "Terra.Tests.Sun.SunPathTests.SvgIsDeterministicWellFormedAndLocalised",
+    "Terra.Tests.Sun.SunPathTests.SvgOptionsChangeTheDrawing",
+    "Terra.Tests.Sun.SunPathTests.ResultLinesFlatChartLiesInThePlaneAndPointsNorthAlongTheNorthVector",
+    "Terra.Tests.Sun.SunPathTests.ResultLinesDomeLiesOnTheSphereAndAboveTheGround",
+    "Terra.Tests.Sun.ShadowTests.HorizonProfileSeesABuildingAtItsAngle"
+   ]
+  },
+  {
+   "id": "F2-13",
+   "title": "TerrainSun dialog flow: three pages, Back/Next/Exit, validation, live summary, zone list",
+   "tests": [
+    "Terra.Tests.Sun.SunWizardAndResultTests.ThreePagesWithBackAndTheNameOfTheActionOnTheLastButton",
+    "Terra.Tests.Sun.SunWizardAndResultTests.RestoreFinishesOnThePageOfActions",
+    "Terra.Tests.Sun.SunWizardAndResultTests.PagesAreValidatedBeforeMovingOn",
+    "Terra.Tests.Sun.SunWizardAndResultTests.EveryActionShowsOnlyTheFieldsItNeeds",
+    "Terra.Tests.Sun.SunWizardAndResultTests.ManualFieldsAppearOnlyWhenManual",
+    "Terra.Tests.Sun.SunWizardAndResultTests.LiveSummaryDescribesTheSunInBothLanguagesOrTheProblem",
+    "Terra.Tests.Sun.SunWizardAndResultTests.ZoneChoicesPutTheNearestZonesFirstAndListEveryPlaceOnce",
+    "Terra.Tests.Sun.SunGuardTests.UiLayout_DialogScrollsHasBackAndExitAndFitsASmallScreenAtLargeText"
+   ]
+  },
+  {
+   "id": "F2-14",
+   "title": "Rhino sun values: azimuth, altitude, north, standard zone plus daylight saving",
+   "tests": [
+    "Terra.Tests.Sun.SunWizardAndResultTests.HostValuesSplitTheZoneIntoStandardTimeAndSaving",
+    "Terra.Tests.Sun.SunWizardAndResultTests.StandardOffsetIsFoundInBothHemispheres"
+   ]
+  },
+  {
+   "id": "F2-15",
+   "title": "Geo-specific automated realistic-light render series 'Picture n of m': plans, captions, files, manifests",
+   "tests": [
+    "Terra.Tests.Sun.LightSeriesTests.DayStoryTellsTheWholeDayInOrder",
+    "Terra.Tests.Sun.LightSeriesTests.CaptionsCountPicturesInBothLanguages",
+    "Terra.Tests.Sun.LightSeriesTests.FileNamesSortInPictureOrderAndAreSafe",
+    "Terra.Tests.Sun.LightSeriesTests.EqualStepsSpreadEvenlyBetweenSunriseAndSunset",
+    "Terra.Tests.Sun.LightSeriesTests.EveryMinutesStartsOnTheClockGrid",
+    "Terra.Tests.Sun.LightSeriesTests.ClockTimesAreKeptInOrderInTheLocalTimeOfTheZone",
+    "Terra.Tests.Sun.LightSeriesTests.TwelveMonthsGiveNoonOnThe21st",
+    "Terra.Tests.Sun.LightSeriesTests.PolarDayFallsBackToTheHeightOfTheSun",
+    "Terra.Tests.Sun.LightSeriesTests.PolarNightGivesOnlyTheMiddayTwilight",
+    "Terra.Tests.Sun.LightSeriesTests.SummerAtHighLatitudeHasNoBlueHourButStillTellsTheDay",
+    "Terra.Tests.Sun.LightSeriesTests.ManifestsAreStableAndValid",
+    "Terra.Tests.Sun.LightSeriesTests.ClockTimesAcrossTheSpringForwardGapAreMovedForward"
+   ]
+  },
+  {
+   "id": "F2-16",
+   "title": "Light colour temperature, intensity and exposure by sun height",
+   "tests": [
+    "Terra.Tests.Sun.LightSeriesTests.LightGetsWarmerAndWeakerTowardsTheHorizon",
+    "Terra.Tests.Sun.LightModelTests.AirMassMatchesKastenYoungAnchors",
+    "Terra.Tests.Sun.LightModelTests.DirectIntensityIsOneAtTheZenithZeroBelowTheHorizonAndMonotonic",
+    "Terra.Tests.Sun.LightModelTests.ColourTemperatureCurveIsWarmLowAndBlueBelowTheHorizon",
+    "Terra.Tests.Sun.LightModelTests.PlanckianColourOfD65IsNearWhite",
+    "Terra.Tests.Sun.LightModelTests.PlanckianColoursFollowTheLocus",
+    "Terra.Tests.Sun.LightModelTests.KimLocusMatchesTheStandardIlluminantChromaticities",
+    "Terra.Tests.Sun.LightModelTests.ExposureFallsFromBrightSunToTwilight"
+   ]
+  },
+  {
+   "id": "F2-17",
+   "title": "North angle from the Earth anchor, or from model rotation plus CRS grid convergence",
+   "tests": [
+    "Terra.Tests.Sun.SunFrameAndSiteTests.DirectionsOfTheCompassWhenModelYIsNorth",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.NorthAngleIsCounterClockwiseFromModelY",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.SkyAnglesRoundTripThroughModelVectors",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.ModelNorthVectorGivesTheFrameAndMatchesRhinoAnchorConvention",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.GridConvergenceOfLambert93AtMentonMatchesTheDocumentedValue",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.ConvergenceMovesTheSunInTheModelBySameAngle",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.AnchorOfTheRhinoFileIsUsedInAutoMode",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.TerrainBuilderStampGivesPlaceAndNorthWhenThereIsNoAnchor",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.NamedZoneAndManualNorthWin",
+    "Terra.Tests.Sun.SunFrameAndSiteTests.UnknownPlaceIsABlockingMessageNotACountryDefault"
+   ]
+  },
+  {
+   "id": "F2-18",
+   "title": "Southern-hemisphere seasons, solstices, equinoxes and zenith passages",
+   "tests": [
+    "Terra.Tests.Sun.SeasonTests.MatchesPublishedAstronomicalSeasons",
+    "Terra.Tests.Sun.SeasonTests.SouthernHemisphereHasOppositeSeasons",
+    "Terra.Tests.Sun.SeasonTests.SeasonAtADate",
+    "Terra.Tests.Sun.SeasonTests.SolsticeNoonSunHeightsDifferByFortySevenDegreesTilt",
+    "Terra.Tests.Sun.SeasonTests.ZenithPassagesInTheTropics",
+    "Terra.Tests.Sun.LightSeriesTests.FourSeasonsAreNamedForTheHemisphere"
+   ]
+  },
+  {
+   "id": "F2-19",
+   "title": "Date and time input in EN and FR forms, with messages naming the setting",
+   "tests": [
+    "Terra.Tests.Sun.SunInputTests.DatesAreReadInEveryDocumentedForm",
+    "Terra.Tests.Sun.SunInputTests.InvalidDatesAreRejected",
+    "Terra.Tests.Sun.SunInputTests.ClockTimesAreRead",
+    "Terra.Tests.Sun.SunInputTests.InvalidClockTimesAreRejected",
+    "Terra.Tests.Sun.SunInputTests.ReadSettingsGivesDatesAndPeriods",
+    "Terra.Tests.Sun.SunInputTests.ProblemsAreReportedAsMessagesWithTheSettingName",
+    "Terra.Tests.Sun.SunInputTests.SeriesTimesAreNormalised",
+    "Terra.Tests.Sun.SunInputTests.MonthNamesInBothLanguages"
+   ]
+  },
+  {
+   "id": "F2-20",
+   "title": "Settings catalog: 30 Sun.* settings with EN/FR labels, tips, keywords, ranges, presets, groups",
+   "tests": [
+    "Terra.Tests.Sun.SunSettingsTests.EveryPropertyIsAJobOptionWithACatalogEntryAndNoFallbackText",
+    "Terra.Tests.Sun.SunSettingsTests.OptionNamesAreLettersAndDigitsOnly",
+    "Terra.Tests.Sun.SunSettingsTests.SunSettingsAreFoundByTheSettingsSearchInBothLanguages",
+    "Terra.Tests.Sun.SunSettingsTests.DefaultsAreSensibleAndCountryNeutral",
+    "Terra.Tests.Sun.SunSettingsTests.JobJsonRoundTripsTheSunSection",
+    "Terra.Tests.Sun.SunSettingsTests.NumbersAreRangeChecked",
+    "Terra.Tests.Sun.SunSettingsTests.ChoicesAndTextCanBeSetByName",
+    "Terra.Tests.Sun.SunSettingsTests.PlaceSettingsAreProjectSpecificAndStayOutOfPresets",
+    "Terra.Tests.Sun.SunSettingsTests.SunSettingsBelongToTheStyleComponentAndHaveAGroupTitle",
+    "Terra.Tests.Sun.SunSettingsTests.CoreEnumsMirrorTheLibraryEnumsByNameAndOrder",
+    "Terra.Tests.Sun.SunSettingsTests.SettingsReferenceOfTheManualListsTheSunSettings"
+   ]
+  },
+  {
+   "id": "F2-21",
+   "title": "English and French strings and messages 1100-1109",
+   "tests": [
+    "Terra.Tests.Sun.SunLocalisationTests.TheWholeStringTableIsCompleteInBothLanguages",
+    "Terra.Tests.Sun.SunLocalisationTests.EveryMessageHasFrenchTextWithTheArgumentsKept",
+    "Terra.Tests.Sun.SunLocalisationTests.SeveritiesAndCodesFollowTheLetter",
+    "Terra.Tests.Sun.SunLocalisationTests.LiteralKeysUsedInSourcesAllExist",
+    "Terra.Tests.Sun.SunLocalisationTests.DynamicKeysExistForEveryValue",
+    "Terra.Tests.Sun.SunLocalisationTests.FormatKeysTakeTheArgumentsTheCodePasses",
+    "Terra.Tests.Sun.SunWizardAndResultTests.ReportsAreWordedInBothLanguages"
+   ]
+  },
+  {
+   "id": "F2-22",
+   "title": "Source guards: comments, option labels, AcceptNothing, no English literals, unit table, background work, stamps, net48 APIs, culture, determinism",
+   "tests": [
+    "Terra.Tests.Sun.SunGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+    "Terra.Tests.Sun.SunGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.Sun.SunGuardTests.AcceptNothing_EveryPromptThatOffersEnterAcceptsIt",
+    "Terra.Tests.Sun.SunGuardTests.NoEnglishLiteralInAPromptOrAMessageLine",
+    "Terra.Tests.Sun.SunGuardTests.ModelUnitScale_UnitsComeFromTheOneTable",
+    "Terra.Tests.Sun.SunGuardTests.BackgroundWork_HeavyStepsRunInsideTheWorkerAndProgressIsNotCreatedThere",
+    "Terra.Tests.Sun.SunGuardTests.StampKeys_ObjectsAreAddedOnlyThroughTheStampedHelpers",
+    "Terra.Tests.Sun.SunGuardTests.Net48_TheLibraryUsesOnlyApisThatExistOnNetFramework",
+    "Terra.Tests.Sun.SunGuardTests.InvariantCulture_NumbersAreFormattedAndParsedWithoutTheComputerCulture",
+    "Terra.Tests.Sun.SunGuardTests.Deterministic_OutputBytesDoNotDependOnTheInterfaceLanguageOrTheComputerCulture",
+    "Terra.Tests.Sun.SunGuardTests.PluginAssemblyIdentity_CommandsAreRegisteredByEnglishName"
+   ]
+  },
+  {
+   "id": "F2-23",
+   "title": "Manual chapter EN/FR, commands documented, verification steps, message codes, provenance, traceability",
+   "tests": [
+    "Terra.Tests.Sun.SunDocsTests.ManualHasTheSunChapterInBothLanguages",
+    "Terra.Tests.Sun.SunDocsTests.EveryCommandIsInTheCommandTableInBothLanguagesAndMappedToTheChapter",
+    "Terra.Tests.Sun.SunDocsTests.RhinoVerificationStepsNameEveryCommandAndCoverEveryAction",
+    "Terra.Tests.Sun.SunDocsTests.MessageCodesAndProvenanceAreRecorded",
+    "Terra.Tests.Sun.SunDocsTests.TraceabilityRowsNameRealTestsAndCoverEveryTest"
+   ]
+  }
+ ]
+}
