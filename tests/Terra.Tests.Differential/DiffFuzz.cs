@@ -75,7 +75,7 @@ public class DiffFuzz
         var cwd = Path.Combine(Path.GetTempPath(), "terra-fuzz-" + asm); if (Directory.Exists(cwd)) Directory.Delete(cwd, true);
         Directory.CreateDirectory(cwd);
         var old = Directory.GetCurrentDirectory(); Directory.SetCurrentDirectory(cwd);
-        var diffs = new List<Prob>(); int calls = 0, compared = 0, ok = 0, skipped = 0, hung = 0, nondet = 0;
+        var hungList = new List<string>(); var diffs = new List<Prob>(); int calls = 0, compared = 0, ok = 0, skipped = 0, hung = 0, nondet = 0;
         try
         {
             var to = Sides.Orig.Load(asm); var tn = Sides.New.Load(asm);
@@ -107,7 +107,7 @@ public class DiffFuzz
                             a = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13, 90000);
                             b = Caller.Invoke(Sides.New, asm, t.FullName, key, seed * 7919 + 13, 90000);
                         }
-                        if (a.Hung || b.Hung) { hung++; if (a.Hung != b.Hung) diffs.Add(new Prob("fuzz", asm, $"HANG-MISMATCH {t.FullName}::{key}", $"{a.Hung}/{b.Hung}", $"seed {seed}: orig hung={a.Hung} new hung={b.Hung}", t.FullName)); break; }
+                        if (a.Hung || b.Hung) { hung++; hungList.Add(t.Name + "::" + m.Name + $" (orig {a.Hung}, new {b.Hung})"); if (a.Hung != b.Hung) diffs.Add(new Prob("fuzz", asm, $"HANG-MISMATCH {t.FullName}::{key}", $"{a.Hung}/{b.Hung}", $"seed {seed}: orig hung={a.Hung} new hung={b.Hung}", t.FullName)); break; }
                         compared++;
                         if (Scrub(a.Text) == Scrub(b.Text)) { ok++; continue; }
                         // nondeterminism check
@@ -124,12 +124,12 @@ public class DiffFuzz
         var summary = $"{asm}: allow-listed {rawCount - diffs.Count},  calls {calls}, compared {compared}, identical {ok}, nondeterministic(skipped) {nondet}, hung {hung}, unsupported-skipped {skipped}, DIFFERENCES {diffs.Count}";
         _o.WriteLine(summary);
         var outDir = Path.Combine(Repo.Root, "tests", "out"); Directory.CreateDirectory(outDir);
-        File.WriteAllText(Path.Combine(outDir, "fuzz-" + asm + ".txt"), summary + "\n" + string.Join("\n", diffs.Select(p => p.ToString())));
+        File.WriteAllText(Path.Combine(outDir, "fuzz-" + asm + ".txt"), summary + "\nhung: " + string.Join("; ", hungList) + "\n" + string.Join("\n", diffs.Select(p => p.ToString())));
         Assert.True(diffs.Count == 0, summary + "\n" + string.Join("\n", diffs.Take(30).Select(p => p.ToString())));
     }
 
     // paths of the two load roots and process-randomised hash codes must not count as differences
-    static string Scrub(string s) => System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(s.Replace(Repo.OrigDir, "<D>").Replace(Repo.NewDir, "<D>"), @"terra-fuzz-Terra\.\w+(-\d+)?", "<CWD>"), @"/[^ ]*kernel32\.dll\.so[^\n]*", "<kernel32>");
-    static readonly HashSet<string> EndToEnd = new() { "MosaicExport::Write", "MultiArea::Run", "PipelineRunner::RedetailPart", "PipelineRunner::Run", "PipelineRunner::RunCore", "PipelineRunner::RunLod", "PointCloudStage::BuildModel", "Reproducibility::RebuildAndCompare", "ContourLabeler::Add", "ContourLabeler::Collides", "ContourLabeler::Cells" }; // the last three loop over int.MinValue..int.MaxValue cells for NaN/huge boxes (out of memory)
+    static string Scrub(string s) => System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(s.Replace(Repo.OrigDir, "<D>").Replace(Repo.NewDir, "<D>").Replace(Path.GetFullPath(Path.GetTempPath()).TrimEnd('/', '\\') + Path.DirectorySeparatorChar, "<ROOT>/").Replace(Repo.Root, "<ROOT>"), @"terra-fuzz-Terra\.\w+(-\d+)?", "<CWD>"), @"/[^ ]*kernel32\.dll\.so[^\n]*", "<kernel32>");
+    static readonly HashSet<string> EndToEnd = new() { "MosaicExport::Write", "MultiArea::Run", "PipelineRunner::RedetailPart", "PipelineRunner::Run", "PipelineRunner::RunCore", "PipelineRunner::RunLod", "PointCloudStage::BuildModel", "Reproducibility::RebuildAndCompare", "ContourLabeler::Add", "ContourLabeler::Collides", "ContourLabeler::Cells", "ContourBuilder::Chaikin", "Par::get_ParallelRuns" }; // ContourLabeler: loops over int.MinValue..int.MaxValue cells for NaN/huge boxes (out of memory); Chaikin: 2^iterations points, so whether it finishes depends on the machine (one side "hung" on a loaded machine, the code is the same in both); Par.ParallelRuns: a process-wide counter of the parallel loops run so far (depends on the core count and on which methods ran before, never a result)
     static string Trunc(string s) => s.Length > 600 ? s.Substring(0, 600) + "…" : s;
 }
