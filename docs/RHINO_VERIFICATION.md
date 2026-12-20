@@ -64,6 +64,8 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 **Do and expect:** On a machine without Terrain Builder, open a terminal in the folder that holds `terrain-builder-<version>-rh8_0-any.yak` and run Yak, which ships with Rhino 8: on Windows `"C:\Program Files\Rhino 8\System\Yak.exe" install terrain-builder-<version>-rh8_0-any.yak`; on a Mac `/Applications/Rhino\ 8.app/Contents/Resources/bin/yak install terrain-builder-<version>-rh8_0-any.yak`. Restart Rhino, then `TerrainAbout` prints the version. Install a newer version the same way: the old one is replaced.
 
+In this release the file is `terrain-builder-1.0.1-rh8_0-any.yak` and `TerrainAbout` prints the same version.
+
 **Send back:** the output of `TerrainAbout` and what Yak printed.
 
 ### CO-3. Install from the .rhi file

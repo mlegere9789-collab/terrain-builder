@@ -174,9 +174,7 @@ public static class ChoiceLists
 		{
 			try
 			{
-				string dir = Path.GetDirectoryName(typeof(ChoiceLists).Assembly.Location);
-				string file = string.IsNullOrEmpty(dir) ? "" : Path.Combine(dir, assembly + ".dll");
-				loaded = File.Exists(file) ? Assembly.LoadFrom(file) : Assembly.Load(new AssemblyName(assembly));
+				loaded = Assembly.Load(new AssemblyName(assembly));
 			}
 			catch (Exception ex) when (ex is FileNotFoundException || ex is FileLoadException || ex is BadImageFormatException || ex is IOException)
 			{
