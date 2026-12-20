@@ -4580,5 +4580,6 @@
  "cmd.terraincontours.grid": "exact-grid surface",
  "cmd.terrainprobe.rot": ", rotation {0:0.###} deg undone",
  "cmd.terraincutfill.import": "import",
- "cmd.terraincutfill.export": "export"
+ "cmd.terraincutfill.export": "export",
+ "block.exit": "Exit"
 }

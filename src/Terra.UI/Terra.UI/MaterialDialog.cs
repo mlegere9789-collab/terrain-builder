@@ -120,7 +120,6 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		Content = _tabs;
 		_tabs.SelectedIndex = startOnSky ? 1 : 0;
 		Load(_o);
-		AbortButton = null;
 	}
 
 	private static MaterialOptions Clone(MaterialOptions o)
@@ -141,6 +140,10 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		if (isDefault)
 		{
 			DefaultButton = b;
+		}
+		if (action == MaterialDialogAction.Close)
+		{
+			AbortButton = b;
 		}
 		return b;
 	}

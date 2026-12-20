@@ -139,12 +139,12 @@ public class SunDocsTests
 		Assert.True(all.Count >= 100, "tests: " + all.Count);
 		var named = new HashSet<string>();
 		var ids = new HashSet<string>();
-		foreach (JsonElement item in doc.RootElement.GetProperty("items").EnumerateArray())
+		foreach (JsonElement item in doc.RootElement.GetProperty("rows").EnumerateArray().Where(r => r.GetProperty("module").GetString() == "M2 Sun"))
 		{
 			string id = item.GetProperty("id").GetString();
 			Assert.Matches("^F2-\\d\\d$", id);
 			Assert.True(ids.Add(id), "duplicate id " + id);
-			Assert.True(item.GetProperty("title").GetString().Length > 20);
+			Assert.True(item.GetProperty("feature").GetString().Length > 20);
 			JsonElement tests = item.GetProperty("tests");
 			Assert.True(tests.GetArrayLength() >= 1, id);
 			foreach (JsonElement t in tests.EnumerateArray())

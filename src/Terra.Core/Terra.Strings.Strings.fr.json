@@ -4580,5 +4580,6 @@
  "cmd.terraincontours.grid": "la surface de grille exacte",
  "cmd.terrainprobe.rot": ", rotation de {0:0.###} deg annulée",
  "cmd.terraincutfill.import": "apport",
- "cmd.terraincutfill.export": "évacuation"
+ "cmd.terraincutfill.export": "évacuation",
+ "block.exit": "Quitter"
 }

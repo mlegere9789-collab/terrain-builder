@@ -23,10 +23,14 @@ public sealed class BlockDialog : Dialog<string>
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a4: Expected O, but got Unknown
 		((Window)this).Title = Loc.T("block.title");
-		((Window)this).Resizable = false;
+		((Window)this).Resizable = true;
 		((Panel)this).Padding = (Padding)(12);
-		((Window)this).AutoSize = true;
-		((Panel)this).MinimumSize = new Size(420, 0);
+		RectangleF workingArea = (Screen.PrimaryScreen != null) ? Screen.PrimaryScreen.WorkingArea : new RectangleF(0f, 0f, 1366f, 768f);
+		WindowPlacement.Rect rect = WindowPlacement.Compute(null, workingArea.X, workingArea.Y, workingArea.Width, workingArea.Height, 380, 240, 540, 380);
+		((Window)this).AutoSize = false;
+		((Panel)this).MinimumSize = new Size(rect.MinWidth, rect.MinHeight);
+		((Control)this).Size = new Size(rect.Width, rect.Height);
+		((Window)this).Location = new Point(rect.X, rect.Y);
 		Label val = new Label
 		{
 			Text = explanation,
@@ -37,6 +41,7 @@ public sealed class BlockDialog : Dialog<string>
 			Orientation = (Orientation)1,
 			Spacing = 6
 		};
+		Button abort = null;
 		foreach (BlockFix fix in fixes)
 		{
 			Button val3 = new Button
@@ -52,10 +57,26 @@ public sealed class BlockDialog : Dialog<string>
 			{
 				base.Close(id);
 			};
+			if (fix.Id == "cancel")
+			{
+				abort = val3;
+			}
 			val2.Items.Add((StackLayoutItem)((Control)(object)val3));
 		}
-		((Panel)this).Content = (Control)(object)FormLayout.Column((Control)val, (Control)val2);
-		((Dialog)this).AbortButton = null;
+		if (abort == null)
+		{
+			abort = new Button
+			{
+				Text = Loc.T("block.exit")
+			};
+			abort.Click += delegate
+			{
+				base.Close("cancel");
+			};
+			val2.Items.Add((StackLayoutItem)((Control)(object)abort));
+		}
+		((Panel)this).Content = (Control)(object)FormLayout.Scroll((Control)(object)FormLayout.Column((Control)val, (Control)val2));
+		((Dialog)this).AbortButton = abort;
 		((Window)this).Closed += delegate
 		{
 		};
