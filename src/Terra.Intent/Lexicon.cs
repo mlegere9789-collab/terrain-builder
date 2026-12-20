@@ -40,6 +40,9 @@ public static class Lex
 
 	public static readonly HashSet<string> VerbMove = S("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "push", "pousse", "deplacez", "decalez", "bougez", "poussez");
 
+	/// <summary>The verbs that move a selected object (a subset of VerbMove: "push" is also used for other things).</summary>
+	public static readonly HashSet<string> VerbMoveObject = S("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
+
 	public static readonly HashSet<string> VerbAlign = S("align", "aligne", "aligner", "straighten", "redresse", "redresser", "square", "alignment", "alignement", "parallel", "parallele", "paralleles", "line", "lines");
 
 	public static readonly HashSet<string> VerbScale = S("scale", "resize", "enlarge", "shrink", "agrandis", "agrandir", "reduis", "reduire", "redimensionne", "rescale", "zoom");

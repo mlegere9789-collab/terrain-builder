@@ -43,6 +43,11 @@ internal static class PlaceFinder
 			{
 				continue;
 			}
+			// coordinates with hemisphere letters: 33.0472 S, 71.6127 W (O is the French west)
+			if (t.Kind == TokKind.Number && !t.Num.Ambiguous && TryHemispheres(c, i, out FoundPlace hemi))
+			{
+				return hemi;
+			}
 			// coordinates: 47.37, 8.54  or  47,37 ; 8,54
 			int latNum = i;
 			bool latNeg = t.Kind == TokKind.Symbol && t.Raw == "-" && i + 1 < c.Toks.Count && c.Toks[i + 1].Kind == TokKind.Number && c.Toks[i + 1].Start == t.End && (i == 0 || c.Toks[i - 1].End != t.Start);
@@ -111,6 +116,86 @@ internal static class PlaceFinder
 			}
 		}
 		return null;
+	}
+
+	private static int Hemisphere(Tok t, bool latitude)
+	{
+		if (t.Kind != TokKind.Word)
+		{
+			return 0;
+		}
+		switch (t.Fold)
+		{
+		case "n":
+		case "north":
+		case "nord":
+			return latitude ? 1 : 0;
+		case "s":
+		case "south":
+		case "sud":
+			return latitude ? -1 : 0;
+		case "e":
+		case "east":
+		case "est":
+			return latitude ? 0 : 1;
+		case "w":
+		case "west":
+		case "o":
+		case "ouest":
+			return latitude ? 0 : -1;
+		}
+		return 0;
+	}
+
+	/// <summary>"33.0472 S, 71.6127 W", "35,01 N 135,77 E", "33.0472°S, 71.6127°W": degrees followed by the letter of the hemisphere.</summary>
+	private static bool TryHemispheres(Clause c, int i, out FoundPlace place)
+	{
+		place = null;
+		int k = i + 1;
+		if (k < c.Toks.Count && c.Toks[k].IsSym("\u00B0"))
+		{
+			k++;
+		}
+		if (k >= c.Toks.Count || c.Toks[k].Kind != TokKind.Word)
+		{
+			return false;
+		}
+		int latSign = Hemisphere(c.Toks[k], true);
+		if (latSign == 0)
+		{
+			return false;
+		}
+		k++;
+		if (k < c.Toks.Count && (c.Toks[k].IsSym(",") || c.Toks[k].IsSym(";")))
+		{
+			k++;
+		}
+		if (k >= c.Toks.Count || c.Toks[k].Kind != TokKind.Number || c.Toks[k].Num.Ambiguous)
+		{
+			return false;
+		}
+		int lonNum = k;
+		k++;
+		if (k < c.Toks.Count && c.Toks[k].IsSym("\u00B0"))
+		{
+			k++;
+		}
+		if (k >= c.Toks.Count)
+		{
+			return false;
+		}
+		int lonSign = Hemisphere(c.Toks[k], false);
+		if (lonSign == 0)
+		{
+			return false;
+		}
+		double lat = latSign * c.Toks[i].Num.Value, lon = lonSign * c.Toks[lonNum].Num.Value;
+		if (Math.Abs(lat) > 90 || Math.Abs(lon) > 180)
+		{
+			return false;
+		}
+		place = new FoundPlace { Text = lat.ToString("0.######", Inv) + ", " + lon.ToString("0.######", Inv), First = i, Last = k, Latitude = lat, Longitude = lon, Label = lat.ToString("0.####", Inv) + ", " + lon.ToString("0.####", Inv) };
+		return true;
 	}
 
 	public static string Join(IList<Tok> toks, int first, int last)

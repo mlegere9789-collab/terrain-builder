@@ -6,20 +6,28 @@ public sealed class Aoi
 {
 	public AoiShape Shape { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double XMin { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double YMin { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double XMax { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double YMax { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.HorizontalPairs)]
 	public double[]? PolygonXY { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double CenterX { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double CenterY { get; init; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double Radius { get; init; }
 
 	public string Name { get; init; } = "AOI";

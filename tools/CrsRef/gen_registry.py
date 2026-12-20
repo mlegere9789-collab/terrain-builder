@@ -66,6 +66,10 @@ DENY = {"ellps", "units", "to_meter", "datum", "no_defs", "type", "towgs84", "pm
         "geoidgrids", "vunits", "vto_meter", "over", "wktext"}
 EQUIV_ACCURACY_M = 2.0       # documented accuracy of a WGS 84-equivalent (null-shift) frame
 FIT_TOLERANCE_M = 1.0        # a fitted operation must reproduce PROJ within 1 m everywhere in its area of use; its accuracy is inflated by the residual
+LOOSE_FIT_TOLERANCE_M = 15.0 # a datum whose ONLY non-grid operation cannot be fitted within FIT_TOLERANCE_M (the Greek datum: a geographic offset applied on the
+                             # Bessel latitude and longitude read on the GRS 80 ellipsoid, then a translation, a pipeline no 7-parameter shift reproduces better
+                             # than 9 m) takes the best 7-parameter fit within this bound; its accuracy is inflated by the residual (6 m and 9 m give 10.8 m), so
+                             # the stated figure is never below the difference to PROJ.  Anything worse stays without an operation (QC-5 m2)
 ARCSEC = math.pi / 180.0 / 3600.0
 
 DB = os.path.join(pyproj.datadir.get_data_dir(), "proj.db")
@@ -325,7 +329,7 @@ def step_key(tr, projected=False):
     return "+".join(steps) + "|" + (ao.name if ao is not None else "")
 
 
-def entry_from(tr, src_ell, stats):
+def entry_from(tr, src_ell, stats, tol=FIT_TOLERANCE_M):
     """One registry operation entry from a PROJ transformer (Helmert, geocentric translation, concatenation = 7-parameter fit), or None."""
     ao = tr.area_of_use
     if ao is None:
@@ -355,7 +359,7 @@ def entry_from(tr, src_ell, stats):
                 stats["skipped"] += 1
                 return None
             kind = "f"
-            if res > FIT_TOLERANCE_M:
+            if res > tol:
                 stats["skipped"] += 1
                 return None
             if acc >= 0:
@@ -424,6 +428,23 @@ def build_ops(rep_code, src_ell, equiv_ok):
             continue
         out.append(e)
         keys.append(k)
+    if not out:
+        # no operation fitted within FIT_TOLERANCE_M: the best fit within LOOSE_FIT_TOLERANCE_M, with its accuracy inflated by the residual, is a stated, honest operation; without it a ballpark of an unstated size remains
+        st2 = {"h": 0, "f": 0, "e": 0, "skipped": 0, "maxres": 0.0}
+        for tr in trs:
+            e = entry_from(tr, src_ell, st2, LOOSE_FIT_TOLERANCE_M)
+            if e is None:
+                continue
+            k = step_key(tr)
+            if k in keys:
+                continue
+            out.append(e)
+            keys.append(k)
+        # the first pass already counted what it skipped; this one adds what it accepted
+        stats["h"] += st2["h"]
+        stats["f"] += st2["f"]
+        stats["skipped"] -= min(stats["skipped"], st2["h"] + st2["f"])
+        stats["maxres"] = max(stats["maxres"], st2["maxres"])
     if not out and equiv_ok:
         out.append([[0, 0, 0, 0, 0, 0, 0], EQUIV_ACCURACY_M, [-180, -90, 180, 90],
                     "WGS 84-equivalent frame (PROJ: ballpark): zero shift, accuracy about %g m" % EQUIV_ACCURACY_M, "e", 0])
@@ -459,6 +480,51 @@ def calibrate_variant(entries, sib_rep, members):
                 e2[3] = (e[3] + " [accuracy raised to %.3g m: PROJ's own result for this prime meridian differs by that much]" % d)[:260]
         out.append(e2)
     return out
+
+
+def calibrate_direction(entries, rep_code, src_ell):
+    """A datum whose ONLY operation is the one Terra applies in both directions: PROJ's list for WGS 84 -> datum can hold another valid operation of the
+    same area (EPSG lists two for ONGD14: 0.1 m and a second one 1.3 m away), so PROJ's result for the opposite direction differs from the inverse of the
+    operation Terra applies.  The stated accuracy is raised to the largest difference PROJ shows in the area, never below it (QC-5 m3).  Datums with several
+    operations are left as they are: which of them PROJ takes at a point depends on the areas, and that is already the order the registry keeps."""
+    if len(entries) != 1 or entries[0][4] == "e" or entries[0][1] < 0:
+        return entries
+    e = list(entries[0])
+    try:
+        t_p = Transformer.from_crs(pyproj.CRS.from_epsg(4979), pyproj.CRS.from_epsg(int(rep_code)).to_3d(), always_xy=True)
+    except Exception:
+        return entries
+    lo, la = sample_points(e[2], 7)
+    h0 = np.zeros_like(lo)
+    # only where PROJ has an operation of its own for the point (an operation with a stated accuracy): the rest of the box of the operation lies outside the area of the datum's CRS, where PROJ itself falls back to a ballpark
+    keep = []
+    for i in range(len(lo)):
+        try:
+            tp = Transformer.from_crs(pyproj.CRS.from_epsg(4979), pyproj.CRS.from_epsg(int(rep_code)).to_3d(), always_xy=True,
+                                      area_of_interest=AreaOfInterest(float(lo[i]) - 0.01, float(la[i]) - 0.01, float(lo[i]) + 0.01, float(la[i]) + 0.01))
+            keep.append(bool(tp.accuracy is not None and tp.accuracy >= 0 and tp.area_of_use is not None))
+        except Exception:
+            keep.append(False)
+    keep = np.array(keep, dtype=bool)
+    if not keep.any():
+        return entries
+    lo, la, h0 = lo[keep], la[keep], h0[keep]
+    qx, qy, qh = t_p.transform(lo, la, h0)
+    qx, qy, qh = np.asarray(qx, dtype=float), np.asarray(qy, dtype=float), np.asarray(qh, dtype=float)
+    ok = np.isfinite(qx) & np.isfinite(qy) & np.isfinite(qh)
+    if not ok.any():
+        return entries
+    lo, la, qx, qy, qh, h0 = lo[ok], la[ok], qx[ok], qy[ok], qh[ok], h0[ok]
+    # the 3D result: the height in the datum's own frame is the one the geocentric position needs
+    X = geocentric(src_ell[0], src_ell[1], qx, qy, qh)
+    Z = apply7(e[0], X, exact=(e[5] & 4) != 0)
+    # PROJ's 2D operations keep the height and give back the latitude and longitude: the comparison is horizontal, on WGS 84
+    glo, gla, _ = Transformer.from_crs(pyproj.CRS.from_epsg(4978), pyproj.CRS.from_epsg(4979), always_xy=True).transform(Z[:, 0], Z[:, 1], Z[:, 2])
+    d = float(np.hypot(((np.asarray(glo) - lo + 180.0) % 360.0 - 180.0) * 111320.0 * np.cos(np.radians(la)), (np.asarray(gla) - la) * 110574.0).max())
+    if d > e[1] and d > 0.05:
+        e[1] = r(math.hypot(e[1], d), 3)
+        e[3] = (e[3] + " [accuracy raised to %.3g m: PROJ's own result for the opposite direction differs by that much]" % d)[:260]
+    return [e]
 
 
 def crs_order(code, keys, projected):
@@ -565,6 +631,7 @@ def main():
         ee = reg["ellipsoids"][geog[rep]["e"]]
         equiv = (abs(ee[1] - 6378137.0) < 0.01 and abs(ee[2] - 298.2572) < 0.001)
         lst, lkeys, st = build_ops(rep, (ee[1], ee[2]), equiv)
+        lst = calibrate_direction(lst, rep, (ee[1], ee[2]))
         for k in ("h", "f", "e", "skipped"):
             stats_all[k] += st[k]
         stats_all["maxres"] = max(stats_all["maxres"], st["maxres"])

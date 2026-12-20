@@ -381,7 +381,8 @@ public sealed class FootCrsTests
 		Assert.Equal(100, job.DataOps.Areas[0].Aoi.YMax);
 		Assert.Equal(50, job.DataOps.SavedAois[0].Aoi.PolygonXY[2]);
 		Assert.Equal(5, job.Extras.CutFill.X0);
-		Assert.Equal(0.75, job.Extras.CutFill.C);
+		// C is a gradient of the design plane (a height per distance), not a level: it follows vertical / horizontal (QC-5 M1, the older test multiplied it by the vertical factor alone)
+		Assert.Equal(1.5, job.Extras.CutFill.C);
 		Assert.Equal(0.5, job.Images[0].Gcps[0].X);
 		Assert.Equal(0.75, job.Images[0].Gcps[0].Z);
 		Assert.Equal(2, job.Images[0].Camera.Position[0]);

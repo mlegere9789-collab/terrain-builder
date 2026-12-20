@@ -1662,3 +1662,9 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 **Do and expect:** `TerrainSettings`, search *neige*, *snow*, *glb*, *flou* in its search box: the `Render.…` settings are listed (hover one to see its tip) under the group *Render and export* / *Rendu et export*; `TerrainSet`, then `Render.Quality=Best` (or just `Render.Quality`, then `Best` when asked) changes the preselected quality of the next window. Scripted: `-_TerrainRenderImage Action Image Quality Draft Enter` shows the option menu (press Enter) and renders without a window.
 
 **Send back:** what you see.
+
+### CO-60. The footprint file is a standard GeoJSON file (QC-5 m6)
+
+**Do and expect:** With a terrain built for a place of your own in any country (for example around Utrecht, Valparaiso, Nairobi or Kyoto), draw a closed curve on it and run `TerrainFootprint`, select the curve. The command works as in CO-35 (the area, the ground heights, the outline on the layer `Terrain::Footprints`). Open the file `footprints-<job>.geojson` that it wrote next to the saved file in a text editor: it must start with `{"type":"FeatureCollection","name":"footprints","sourceCrs":"EPSG:...`, there must be **no** `"crs"` member, and the numbers of the first corner must be a longitude and a latitude of your place (for Utrecht about `5.1` and `52.09`), not metres. Drag the file into a web map viewer (geojson.io, QGIS): the outline must land on your place. Run `TerrainFootprint` again on the same curve: the outline in Rhino is replaced, not doubled, and lies on the same place.
+
+**Send back:** the first 300 characters of the file and whether the outline landed on the right place in the viewer.

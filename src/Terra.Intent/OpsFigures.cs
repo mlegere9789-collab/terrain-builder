@@ -157,11 +157,48 @@ internal static class PersonReader
 					("bench", "On a bench", "Sur un banc", "activity", "SitBench"), ("chair", "On a chair", "Sur une chaise", "activity", "SitChair"), ("ground", "On the ground", "Par terre", "activity", "SitGround"));
 				return p;
 			}
+			if (NegatedActivityCue(c, af, al) >= 0 && !removal)
+			{
+				// "a person who is not walking" says what the person does not do, not what the person does: ask
+				List<(string id, string en, string fr, string slot, string value)> options = new List<(string id, string en, string fr, string slot, string value)>();
+				if (act != FigureActivity.Stand)
+				{
+					options.Add(("stand", "Standing", "Debout", "activity", "Stand"));
+				}
+				if (act != FigureActivity.SitBench)
+				{
+					options.Add(("bench", "Sitting on a bench", "Assis sur un banc", "activity", "SitBench"));
+				}
+				if (act != FigureActivity.SitChair)
+				{
+					options.Add(("chair", "Sitting on a chair", "Assis sur une chaise", "activity", "SitChair"));
+				}
+				if (act != FigureActivity.Walk)
+				{
+					options.Add(("walk", "Walking", "En marche", "activity", "Walk"));
+				}
+				p.Question = OpHelp.Choose("not-activity", "You said what the person does not do. What should the person do instead?", "Vous avez dit ce que la personne ne fait pas. Que doit-elle faire à la place ?", options.ToArray());
+				return p;
+			}
 			p.Set["activity"] = act.ToString();
 			c.Consume(af, al);
 		}
 		ReadClothes(c, p, removal);
 		return p;
+	}
+
+	/// <summary>The index of a "not" / "ne ... pas" that negates the activity found at first..last, or -1.</summary>
+	private static int NegatedActivityCue(Clause c, int first, int last)
+	{
+		for (int k = first - 1; k >= 0 && k >= first - 3; k--)
+		{
+			string f = c.Fold(k);
+			if (c.Toks[k].Kind == TokKind.Word && (f == "not" || f == "never" || f == "isn't" || f == "isnt" || f == "doesn't" || f == "aren't" || f == "ne" || f == "n"))
+			{
+				return k;
+			}
+		}
+		return last + 1 < c.Toks.Count && (c.Fold(last + 1) == "pas" || c.Fold(last + 1) == "jamais") ? first : -1;
 	}
 
 	private static bool IsClothesColour(string f) => Lex.ClothesColours.ContainsKey(f);
@@ -300,6 +337,18 @@ internal static class PersonReader
 		}
 	}
 
+	/// <summary>A colour name in the language. French colour names are written lower case and used after "en" (invariant: "veste en noir", "robe en bleu"), so that no agreement in gender is needed.</summary>
+	internal static string ColourWord(string id, Lang lang)
+	{
+		string w = OpHelp.EnumName("colour", id, lang);
+		return lang == Lang.Fr && !w.StartsWith("#", StringComparison.Ordinal) ? w.ToLowerInvariant() : w;
+	}
+
+	internal static string ColourPhrase(string id, Lang lang)
+	{
+		return (lang == Lang.Fr ? " en " : " ") + ColourWord(id, lang);
+	}
+
 	public static string DescribeSlots(IntentCall call, Lang lang)
 	{
 		bool fr = lang == Lang.Fr;
@@ -322,27 +371,27 @@ internal static class PersonReader
 		}
 		if (call.Has("top"))
 		{
-			parts.Add(OpHelp.EnumName("top", call.Str("top"), lang) + (call.Has("topColour") ? " " + OpHelp.EnumName("colour", call.Str("topColour"), lang) : ""));
+			parts.Add(OpHelp.EnumName("top", call.Str("top"), lang) + (call.Has("topColour") ? ColourPhrase(call.Str("topColour"), lang) : ""));
 		}
 		else if (call.Has("topColour"))
 		{
-			parts.Add((fr ? "haut " : "top ") + call.Str("topColour"));
+			parts.Add((fr ? "haut" : "top") + ColourPhrase(call.Str("topColour"), lang));
 		}
 		if (call.Has("bottom"))
 		{
-			parts.Add(OpHelp.EnumName("bottom", call.Str("bottom"), lang) + (call.Has("bottomColour") ? " " + OpHelp.EnumName("colour", call.Str("bottomColour"), lang) : ""));
+			parts.Add(OpHelp.EnumName("bottom", call.Str("bottom"), lang) + (call.Has("bottomColour") ? ColourPhrase(call.Str("bottomColour"), lang) : ""));
 		}
 		else if (call.Has("bottomColour"))
 		{
-			parts.Add((fr ? "bas " : "bottom ") + call.Str("bottomColour"));
+			parts.Add((fr ? "bas" : "bottom") + ColourPhrase(call.Str("bottomColour"), lang));
 		}
 		if (call.Has("hairColour"))
 		{
-			parts.Add((fr ? "cheveux " : "hair ") + call.Str("hairColour"));
+			parts.Add(fr ? "couleur des cheveux : " + ColourWord(call.Str("hairColour"), lang) : "hair " + call.Str("hairColour"));
 		}
 		if (call.Has("hat"))
 		{
-			parts.Add(call.Str("hat") == "None" ? (fr ? "sans chapeau" : "no hat") : (fr ? "chapeau " : "hat ") + call.Str("hat"));
+			parts.Add(call.Str("hat") == "None" ? (fr ? "sans chapeau" : "no hat") : fr ? OpHelp.EnumName("hat", call.Str("hat"), lang).ToLowerInvariant() : "hat " + call.Str("hat"));
 		}
 		if (call.Has("glasses"))
 		{
@@ -484,8 +533,9 @@ public sealed class FigureAddPersonOp : IntentOperation
 				}
 			}
 		}
-		PersonSlots ps = PersonReader.Read(c, false);
 		IntentCall call = new IntentCall { Operation = Id };
+		OpHelp.ConsumePlaceHint(c, call);
+		PersonSlots ps = PersonReader.Read(c, false);
 		if (ps.Question != null)
 		{
 			return Make(score, call, ps.Question);
@@ -614,6 +664,7 @@ public sealed class FigureAddAnimalOp : IntentOperation
 		IntentCall call = new IntentCall { Operation = Id };
 		call.Set("species", sp.ToString());
 		c.Consume(noun, noun);
+		OpHelp.ConsumePlaceHint(c, call);
 		OpHelp.CountBefore(c, noun, out int count, out Quantity cq);
 		if (cq != null)
 		{
@@ -876,6 +927,10 @@ public sealed class FigureEditOp : IntentOperation
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
 		Subject s = OpHelp.FindSubject(c, env.Context);
+		if (OpHelp.IsMoveRequest(c))
+		{
+			return null;
+		}
 		if (s.Kind != SceneKind.Person && !(s.Kind == SceneKind.Unknown && (s.SelectionEmpty || env.Context.SelectedKinds.Contains(SceneKind.Person))))
 		{
 			return null;
@@ -1259,6 +1314,24 @@ public sealed class FigureEditOp : IntentOperation
 			return e.Number != 0 ? (fr ? "lunettes" : "glasses") : (fr ? "sans lunettes" : "no glasses");
 		case "Backpack":
 			return e.Number != 0 ? (fr ? "sac à dos" : "backpack") : (fr ? "sans sac à dos" : "no backpack");
+		case "Sex":
+			return fr ? "sexe : " + (e.Text == "Female" ? "femme" : "homme") : "sex: " + (e.Text == "Female" ? "female" : "male");
+		case "Hat":
+			return fr ? OpHelp.EnumName("hat", e.Text, lang).ToLowerInvariant() : "hat " + e.Text;
+		case "Top":
+			return OpHelp.EnumName("top", e.Text, lang);
+		case "Bottom":
+			return OpHelp.EnumName("bottom", e.Text, lang);
+		case "Shoes":
+			return OpHelp.EnumName("shoes", e.Text, lang);
+		case "TopColour":
+			return (fr ? "haut" : "top") + PersonReader.ColourPhrase(e.Text, lang);
+		case "BottomColour":
+			return (fr ? "bas" : "bottom") + PersonReader.ColourPhrase(e.Text, lang);
+		case "ShoeColour":
+			return (fr ? "chaussures" : "shoes") + PersonReader.ColourPhrase(e.Text, lang);
+		case "HairColour":
+			return fr ? "couleur des cheveux : " + PersonReader.ColourWord(e.Text, lang) : "hair " + e.Text;
 		default:
 			return e.Property + " = " + (e.Text ?? OpHelp.Format(e.Number));
 		}

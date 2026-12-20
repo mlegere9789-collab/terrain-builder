@@ -217,7 +217,9 @@ public static class MaterialNl
 			it.MaterialId = hits.Count > 0 ? hits[0].Material.Id : null;
 			return it;
 		}
-		if ((skyWord || (skyPreset && topSky >= topMat)) && topSky > 0.0 && (skyWord || topSky > topMat))
+		// "make the wall blue": a surface and a colour alone is a tint on that surface, not the "blue hour" sky
+		bool tintOnSurface = colourOnly && !skyWord && n.Split(' ').Any(w => Array.IndexOf(SurfaceWords, w) >= 0);
+		if (!tintOnSurface && (skyWord || (skyPreset && topSky >= topMat)) && topSky > 0.0 && (skyWord || topSky > topMat))
 		{
 			SkyDecision(n, skies, it);
 			return it;
@@ -291,22 +293,79 @@ public static class MaterialNl
 		return ColourWord(n) != null;
 	}
 
+	/// <summary>The colour a word names (red, rouge, rouges, bleue, blanche, violette), or null. Used by the language layer to know that a request is about a colour.</summary>
+	public static string ColourOf(string word)
+	{
+		string c = ColourKey(word);
+		return c == null ? null : Colours[c];
+	}
+
+	private static readonly string[] FrenchColourNames = { "rouge", "bleu", "vert", "jaune", "blanc", "noir", "gris", "marron", "orange", "rose", "violet", "beige", "creme", "dore", "argent", "turquoise" };
+
+	/// <summary>The name of a tint in English or French ("#B03A2E" is "red" / "rouge"); the hex text itself when no colour word has that value.</summary>
+	public static string ColourLabel(string hex, bool french)
+	{
+		string first = null, fr = null;
+		foreach (KeyValuePair<string, string> kv in Colours)
+		{
+			if (!string.Equals(kv.Value, hex, StringComparison.OrdinalIgnoreCase))
+			{
+				continue;
+			}
+			if (first == null)
+			{
+				first = kv.Key;
+			}
+			if (fr == null && Array.IndexOf(FrenchColourNames, kv.Key) >= 0)
+			{
+				fr = kv.Key;
+			}
+		}
+		if (first == null)
+		{
+			return hex;
+		}
+		return french ? (fr ?? first) : first;
+	}
+
+	private static string ColourKey(string s)
+	{
+		if (s == null || s.Length == 0)
+		{
+			return null;
+		}
+		if (Colours.ContainsKey(s))
+		{
+			return s;
+		}
+		if (s.Length > 3 && s.EndsWith("e", StringComparison.Ordinal) && Colours.ContainsKey(s.Substring(0, s.Length - 1)))
+		{
+			return s.Substring(0, s.Length - 1);
+		}
+		if (s.Length > 3 && s.EndsWith("s", StringComparison.Ordinal) && Colours.ContainsKey(s.Substring(0, s.Length - 1)))
+		{
+			return s.Substring(0, s.Length - 1);
+		}
+		// French feminine forms: blanche (blanc), violette (violet)
+		if (s.Length > 4 && s.EndsWith("he", StringComparison.Ordinal) && Colours.ContainsKey(s.Substring(0, s.Length - 2)))
+		{
+			return s.Substring(0, s.Length - 2);
+		}
+		if (s.Length > 4 && s.EndsWith("te", StringComparison.Ordinal) && Colours.ContainsKey(s.Substring(0, s.Length - 2)))
+		{
+			return s.Substring(0, s.Length - 2);
+		}
+		return null;
+	}
+
 	private static string ColourWord(string n)
 	{
 		foreach (string t in n.Split(' '))
 		{
-			string s = t;
-			if (Colours.ContainsKey(s))
+			string k = ColourKey(t);
+			if (k != null)
 			{
-				return s;
-			}
-			if (s.Length > 3 && s.EndsWith("e", StringComparison.Ordinal) && Colours.ContainsKey(s.Substring(0, s.Length - 1)))
-			{
-				return s.Substring(0, s.Length - 1);
-			}
-			if (s.Length > 3 && s.EndsWith("s", StringComparison.Ordinal) && Colours.ContainsKey(s.Substring(0, s.Length - 1)))
-			{
-				return s.Substring(0, s.Length - 1);
+				return k;
 			}
 		}
 		return null;
@@ -419,7 +478,7 @@ public static class MaterialNl
 		return MaterialScope.Everything;
 	}
 
-	private static readonly string[] Noise = { "make", "makes", "set", "put", "turn", "change", "apply", "give", "use", "paint", "cover", "texture", "please", "can", "you", "could", "would", "want", "need", "like", "to", "the", "a", "an", "of", "it", "this", "that", "these", "those", "selected", "selection", "object", "objects", "surface", "surfaces", "into", "in", "as", "with", "on", "my", "and", "all", "every", "each", "look", "looks", "be", "more", "less", "very", "slightly", "bit", "little", "too", "much", "tres", "legerement", "peu", "bien", "encore", "mets", "mettre", "met", "rends", "rendre", "applique", "appliquer", "transforme", "change", "changer", "peins", "peindre", "couvre", "couvrir", "fais", "faire", "veux", "voudrais", "souhaite", "svp", "stp", "plait", "s", "il", "te", "vous", "le", "la", "les", "un", "une", "des", "du", "de", "en", "avec", "ce", "cette", "ces", "sur", "dans", "au", "aux", "mon", "ma", "mes", "et", "tous", "toutes", "tout", "chaque", "selectionne", "selectionnes", "selectionnee", "selectionnees", "objet", "objets", "surface", "surfaces", "comme", "pour" };
+	private static readonly string[] Noise = { "make", "makes", "set", "put", "turn", "change", "apply", "give", "use", "paint", "cover", "texture", "please", "can", "you", "could", "would", "want", "need", "like", "to", "the", "a", "an", "of", "it", "this", "that", "these", "those", "selected", "selection", "object", "objects", "surface", "surfaces", "into", "in", "as", "with", "on", "my", "and", "all", "every", "each", "look", "looks", "be", "more", "less", "very", "slightly", "bit", "little", "too", "much", "tres", "legerement", "peu", "bien", "encore", "mets", "mettre", "met", "rends", "rendre", "applique", "appliquer", "transforme", "change", "changer", "peins", "peindre", "repeins", "repeindre", "colorie", "colorier", "teins", "teindre", "couvre", "couvrir", "fais", "faire", "veux", "voudrais", "souhaite", "svp", "stp", "plait", "s", "il", "te", "vous", "le", "la", "les", "un", "une", "des", "du", "de", "en", "avec", "ce", "cette", "ces", "sur", "dans", "au", "aux", "mon", "ma", "mes", "et", "tous", "toutes", "tout", "chaque", "selectionne", "selectionnes", "selectionnee", "selectionnees", "objet", "objets", "surface", "surfaces", "comme", "pour" };
 
 	private static readonly string[] SurfaceWords = { "wall", "walls", "facade", "facades", "roof", "roofs", "floor", "floors", "ground", "grounds", "mur", "murs", "toit", "toits", "toiture", "toitures", "sol", "sols", "surface", "plane", "face", "faces" };
 

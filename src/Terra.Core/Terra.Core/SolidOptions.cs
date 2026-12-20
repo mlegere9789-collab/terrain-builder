@@ -15,6 +15,7 @@ public sealed class SolidOptions
 
 	public BaseType Base { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Vertical)]
 	public double? BaseElevation { get; set; }
 
 	public double? BaseDepth { get; set; }

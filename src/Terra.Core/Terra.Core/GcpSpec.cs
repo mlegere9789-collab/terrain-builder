@@ -6,9 +6,12 @@ public sealed class GcpSpec
 
 	public double Row { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double X { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double Y { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Vertical)]
 	public double Z { get; set; }
 }

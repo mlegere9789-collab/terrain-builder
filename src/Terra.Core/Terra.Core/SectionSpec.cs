@@ -11,6 +11,7 @@ public sealed class SectionSpec
 
 	public SectionKind Kind { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.HorizontalPairs)]
 	public double[] PointsXY { get; set; } = Array.Empty<double>();
 
 

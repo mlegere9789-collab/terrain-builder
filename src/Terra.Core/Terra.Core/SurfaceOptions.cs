@@ -15,6 +15,7 @@ public sealed class SurfaceOptions
 
 	public NodataPolicy Nodata { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Vertical)]
 	public double FillConstant { get; set; }
 
 	public double MaxFillDistance { get; set; } = 50.0;

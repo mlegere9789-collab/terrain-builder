@@ -57,6 +57,28 @@ public static class ClauseSplitter
 		return f == "not" || f == "pas" || f == "ne" || f == "never" || f == "jamais" || f == "don't" || f == "dont" || f == "doesn't" || f == "didn't" || f == "can't" || f == "cannot" || f == "won't";
 	}
 
+	/// <summary>"a man with a beanie but no glasses": the "but" opens a description of the same person, not a new request.</summary>
+	private static bool ButNoAccessory(IList<Tok> toks, int i)
+	{
+		if (i + 2 >= toks.Count || toks[i + 1].Kind != TokKind.Word)
+		{
+			return false;
+		}
+		string f = toks[i + 1].Fold;
+		if (!(f == "no" || f == "without" || f == "sans" || f == "pas" || f == "aucun" || f == "aucune" || f == "with" || f == "avec"))
+		{
+			return false;
+		}
+		for (int k = i + 2; k < toks.Count && k <= i + 4; k++)
+		{
+			if (toks[k].Kind == TokKind.Word && Negation.IsAccessoryWord(toks[k].Fold))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static bool IsVerbStart(Tok t) => t.Kind == TokKind.Word && Lex.VerbStarters.Contains(t.Fold);
 
 	private static bool StartsNewRequest(IList<Tok> toks, int i)
@@ -118,7 +140,7 @@ public static class ClauseSplitter
 				drop = true;
 				joiner = t.Fold;
 			}
-			else if (t.Kind == TokKind.Word && Buts.Contains(t.Fold) && cur.Toks.Count > 0)
+			else if (t.Kind == TokKind.Word && Buts.Contains(t.Fold) && cur.Toks.Count > 0 && !ButNoAccessory(toks, i))
 			{
 				boundary = true;
 				drop = true;
@@ -224,26 +246,40 @@ public static class ClauseSplitter
 			{
 				p++;
 			}
-			int and = -1;
+			// the places where a new thing to add starts: "and"/"et" or a comma, then a number or an article ("3 women, 2 men and a child")
+			List<int> cuts = new List<int>();
 			for (int i = p + 1; i < f.Toks.Count - 1; i++)
 			{
 				Tok t = f.Toks[i];
 				Tok nx = f.Toks[i + 1];
-				if (t.Kind == TokKind.Word && (t.Fold == "and" || t.Fold == "et") && (nx.Kind == TokKind.Number || nx.Kind == TokKind.Word && (Articles.Contains(nx.Fold) && nx.Fold != "de" && nx.Fold != "d" || NumberWords.IsNumberWord(nx.Fold))) && !ContinuesNumber(f.Toks, i))
+				bool joiner = t.Kind == TokKind.Word && (t.Fold == "and" || t.Fold == "et") && !ContinuesNumber(f.Toks, i);
+				bool comma = t.IsSym(",") && i > p + 1;
+				if ((joiner || comma) && (nx.Kind == TokKind.Number || nx.Kind == TokKind.Word && (Articles.Contains(nx.Fold) && nx.Fold != "de" && nx.Fold != "d" || NumberWords.IsNumberWord(nx.Fold))))
 				{
-					and = i;
-					break;
+					cuts.Add(i);
 				}
 			}
-			if (and < 0 || !HasHead(f.Toks.Skip(and + 1).ToList()))
+			// a cut is kept when what follows it, up to the next cut, names something that can be added ("and a white shirt" only describes the first)
+			List<int> kept = new List<int>();
+			for (int k = 0; k < cuts.Count; k++)
+			{
+				int end = k + 1 < cuts.Count ? cuts[k + 1] : f.Toks.Count;
+				if (HasHead(f.Toks.Skip(cuts[k] + 1).Take(end - cuts[k] - 1).ToList()))
+				{
+					kept.Add(cuts[k]);
+				}
+			}
+			if (kept.Count == 0)
 			{
 				result.Add(f);
 				continue;
 			}
-			Fragment a = new Fragment { Kind = FragmentKind.Normal, Toks = f.Toks.Take(and).ToList() };
-			Fragment b = new Fragment { Kind = FragmentKind.Normal, InheritedVerb = true, Toks = f.Toks.Take(p).Concat(f.Toks.Skip(and + 1)).Select(Clone).ToList() };
-			result.Add(a);
-			result.Add(b);
+			result.Add(new Fragment { Kind = FragmentKind.Normal, Toks = f.Toks.Take(kept[0]).ToList() });
+			for (int k = 0; k < kept.Count; k++)
+			{
+				int end = k + 1 < kept.Count ? kept[k + 1] : f.Toks.Count;
+				result.Add(new Fragment { Kind = FragmentKind.Normal, InheritedVerb = true, Toks = f.Toks.Take(p).Concat(f.Toks.Skip(kept[k] + 1).Take(end - kept[k] - 1)).Select(Clone).ToList() });
+			}
 		}
 		return result;
 	}
@@ -331,6 +367,10 @@ public static class Negation
 			cueIndex = i + 1;
 			return true;
 		}
+		if ((f == "neither" || f == "no" || f == "ni" || f == "sans" || f == "pas" || f == "without") && OnlyRemovesAccessories(c, i))
+		{
+			return false;
+		}
 		if (CuesEn.Contains(f))
 		{
 			if (f == "without" && !(i + 1 < t.Count && IsGerund(t[i + 1].Fold) || i + 1 < t.Count && (t[i + 1].Fold == "anything" || t[i + 1].Fold == "any")))
@@ -394,30 +434,83 @@ public static class Negation
 
 	private static bool IsInfinitive(string w) => w.Length > 3 && (w.EndsWith("er", StringComparison.Ordinal) || w.EndsWith("ir", StringComparison.Ordinal) || w.EndsWith("re", StringComparison.Ordinal));
 
-	/// <summary>The index of a negation cue that sits just before the word (without a hat, sans lunettes, no glasses, pas de chapeau), or -1.</summary>
+	internal static bool IsAccessoryWord(string f) => Lex.Hats.ContainsKey(f) || Lex.GlassesWords.Contains(f) || Lex.BackpackWords.Contains(f) || f == "sac" || f == "dos";
+
+	/// <summary>
+	/// The index of a negation cue that sits just before the word (without a hat, sans lunettes, no glasses, pas de chapeau), or -1.
+	/// The cue also reaches the later members of a list: "without a hat or glasses", "neither a hat nor glasses", "sans chapeau ni lunettes".
+	/// </summary>
 	public static int CueBefore(Clause c, int wordIndex)
 	{
-		for (int k = wordIndex - 1; k >= 0 && k >= wordIndex - 4; k--)
+		bool crossedAnd = false;
+		for (int k = wordIndex - 1; k >= 0 && k >= wordIndex - 8; k--)
 		{
 			string f = c.Toks[k].Fold;
-			if (f == "without" || f == "sans" || f == "no" || f == "pas" || f == "aucun" || f == "aucune")
+			bool word = c.Toks[k].Kind == TokKind.Word;
+			if (word && (f == "without" || f == "sans" || f == "neither" || f == "nor" || f == "ni"))
 			{
 				return k;
 			}
-			if (f == "with" && k + 1 < c.Toks.Count && c.Toks[k + 1].Fold == "no")
+			if (word && (f == "no" || f == "pas" || f == "aucun" || f == "aucune"))
 			{
-				return k + 1;
+				// "no hat and a red dress": the "no" does not reach what comes after an "and"
+				return crossedAnd ? -1 : k;
 			}
-			if (f == "avec" && k + 1 < c.Toks.Count && (c.Toks[k + 1].Fold == "aucun" || c.Toks[k + 1].Fold == "aucune" || c.Toks[k + 1].Fold == "pas"))
+			if (word && f == "with" && k + 1 < c.Toks.Count && c.Toks[k + 1].Fold == "no")
 			{
-				return k + 1;
+				return crossedAnd ? -1 : k + 1;
 			}
-			if (c.Toks[k].Kind != TokKind.Word || !(Clause.IsFiller(f) || f == "any" || f == "a" || f == "an" || f == "the" || f == "his" || f == "her" || f == "ses" || f == "ses" || f == "de" || f == "d" || f == "pair"))
+			if (word && f == "avec" && k + 1 < c.Toks.Count && (c.Toks[k + 1].Fold == "aucun" || c.Toks[k + 1].Fold == "aucune" || c.Toks[k + 1].Fold == "pas"))
+			{
+				return crossedAnd ? -1 : k + 1;
+			}
+			if (word && (f == "and" || f == "et"))
+			{
+				string after = k + 1 < c.Toks.Count ? c.Toks[k + 1].Fold : "";
+				if (after == "a" || after == "an" || after == "the" || after == "un" || after == "une" || after == "le" || after == "la" || after == "des" || after == "his" || after == "her" || after == "sa" || after == "son" || Lex.ClothesColours.ContainsKey(after))
+				{
+					crossedAnd = true;
+				}
+				continue;
+			}
+			if (word && (f == "or" || f == "ou" || IsAccessoryWord(f)) || c.Toks[k].IsSym(","))
+			{
+				continue;
+			}
+			if (!word || !(Clause.IsFiller(f) || f == "any" || f == "a" || f == "an" || f == "the" || f == "his" || f == "her" || f == "ses" || f == "ses" || f == "de" || f == "d" || f == "pair"))
 			{
 				break;
 			}
 		}
 		return -1;
+	}
+
+	/// <summary>"neither a hat nor glasses", "no hat and no glasses", "sans chapeau ni lunettes" with nothing else: it takes the accessories off, it is not a refusal to act.</summary>
+	private static bool OnlyRemovesAccessories(Clause c, int from)
+	{
+		int accessories = 0;
+		for (int k = from; k < c.Toks.Count; k++)
+		{
+			Tok t = c.Toks[k];
+			if (t.Kind != TokKind.Word)
+			{
+				if (t.IsSym(","))
+				{
+					continue;
+				}
+				return false;
+			}
+			string f = t.Fold;
+			if (IsAccessoryWord(f))
+			{
+				accessories++;
+			}
+			else if (!(f == "neither" || f == "nor" || f == "ni" || f == "no" || f == "pas" || f == "sans" || f == "without" || f == "and" || f == "et" || f == "or" || f == "ou" || f == "a" || f == "an" || f == "the" || f == "de" || f == "d" || f == "un" || f == "une" || f == "le" || f == "la" || f == "les" || f == "any" || f == "aucun" || f == "aucune" || f == "please" || f == "plait" || f == "s" || f == "il" || f == "te"))
+			{
+				return false;
+			}
+		}
+		return accessories >= 2;
 	}
 
 	/// <summary>Negation cues anywhere in the clause that nobody has used.</summary>

@@ -115,10 +115,10 @@ public static class CrsIdentify
 			WktNode? datumNode = baseNode?.Child("DATUM", "TRF", "GEODETICDATUM");
 			string datumCode = CodeOf(datumNode?.AuthorityId());
 			string names = (baseNode?.Text() ?? "") + " " + (datumNode?.Text() ?? "");
-			string? found = FindProjected(projected, datumCode, names);
+			string? found = FindProjected(projected, datumCode, names, out string basis);
 			if (found != null)
 			{
-				how = "matched to " + found + " by its definition";
+				how = basis;
 			}
 			return found;
 		}
@@ -212,8 +212,16 @@ public static class CrsIdentify
 	/// <summary>The registry code ("EPSG:n") of the projected CRS that has the same definition as <paramref name="wanted"/>; null when none, or when several do and nothing tells them apart.</summary>
 	public static string? FindProjected(ProjectedCrs wanted, string datumCode, string nameText)
 	{
+		return FindProjected(wanted, datumCode, nameText, out _);
+	}
+
+	/// <summary>As <see cref="FindProjected(ProjectedCrs,string,string)"/>, and <paramref name="basis"/> says how the entry was chosen, so that the audit's label is true (empty when nothing was found).</summary>
+	public static string? FindProjected(ProjectedCrs wanted, string datumCode, string nameText, out string basis)
+	{
 		List<(string Code, string Geog)> hits = Candidates(wanted);
-		return Choose(hits, wanted, datumCode, nameText);
+		string? code = Choose(hits, wanted, datumCode, nameText, out string how);
+		basis = code == null ? "" : "matched to " + code + " " + how;
+		return code;
 	}
 
 	/// <summary>Every registry code ("EPSG:n") whose definition (method, parameters, ellipsoid, unit, axes) equals that of <paramref name="wanted"/>; they differ at most by their geodetic datum.</summary>
@@ -273,8 +281,9 @@ public static class CrsIdentify
 		return found;
 	}
 
-	private static string? Choose(List<(string Code, string Geog)> hits, ProjectedCrs wanted, string datumCode, string nameText)
+	private static string? Choose(List<(string Code, string Geog)> hits, ProjectedCrs wanted, string datumCode, string nameText, out string how)
 	{
+		how = "by its definition";
 		if (hits.Count == 0)
 		{
 			return null;
@@ -313,11 +322,30 @@ public static class CrsIdentify
 				return "EPSG:" + byName[0].Code;
 			}
 		}
-		// nothing tells the candidates apart: when they all give the same coordinates on the ground (the same definition and every datum shift to WGS 84 is the identity, as for the successive
-		// realisations of one datum) the first one is a faithful name; when a datum shift would make them differ, the definition is kept as it is instead
-		if (hits.All(x => CrsRegistry.TryGet("EPSG:" + x.Geog, out ICrs g) && g is GeographicCrs gc && gc.Datum.IsWgs84Compatible))
+		// nothing tells the candidates apart, so a name may only be given that is true of every one of them:
+		// (a) the candidates are one datum (successive realisations or the two spellings of one system): any of them names the same ground, the first is used;
+		// (b) one candidate is the generic WGS 84 system (EPSG:4326 as its geographic system: UTM zone n on WGS 84, EPSG:326xx / 327xx) and the definition names no datum: the ellipsoid and the projection are WGS 84's
+		//     and that system is the one that claims nothing more than that (a datum's country is never guessed);
+		// (c) otherwise the definition is kept as it is (the caller uses it as a custom system): the lowest code of some country's datum would carry a wrong label, area of use and source system
+		// the definition names a datum that every candidate also names (an ESRI spelling against the registry's names of two realisations of one datum): any of them is a faithful name when they all give the
+		// same coordinates on the ground (every datum shift to WGS 84 is the identity); an anonymous datum ("Unknown") shares no word with any of them and does not take this road
+		HashSet<string> named = Tokens(nameText);
+		if (named.Count > 0 && hits.All(x => Tokens(GeographicText(x.Geog)).Overlaps(named)) && hits.All(x => CrsRegistry.TryGet("EPSG:" + x.Geog, out ICrs g) && g is GeographicCrs gc && gc.Datum.IsWgs84Compatible))
 		{
 			return "EPSG:" + hits.OrderBy(x => Numeric(x.Code)).First().Code;
+		}
+		string firstDatum = GeographicDatumCode(hits[0].Geog);
+		if (firstDatum.Length > 0 && hits.All(x => GeographicDatumCode(x.Geog) == firstDatum))
+		{
+			return "EPSG:" + hits.OrderBy(x => Numeric(x.Code)).First().Code;
+		}
+		// the WGS 84 ellipsoid itself (not the GRS 80 one that merely agrees with it within 0.1 mm: that one belongs to many national datums, none of which is WGS 84)
+		bool wgs84Ellipsoid = wanted.Projection.Ellipsoid.IsSphere == false && Math.Abs(wanted.Projection.Ellipsoid.A - Ellipsoid.Wgs84.A) < 1E-3 && Math.Abs(wanted.Projection.Ellipsoid.InvF - Ellipsoid.Wgs84.InvF) < 5E-7;
+		List<(string Code, string Geog)> generic = hits.Where(x => x.Geog == "4326").ToList();
+		if (datumCode.Length == 0 && wgs84Ellipsoid && generic.Count == 1)
+		{
+			how = "by its projection, parameters and the WGS 84 ellipsoid (the definition names no datum, so the generic WGS 84 system is used)";
+			return "EPSG:" + generic[0].Code;
 		}
 		return null;
 	}

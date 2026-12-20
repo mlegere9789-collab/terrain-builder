@@ -15,10 +15,13 @@ public sealed class OriginChoice
 	public double RoundTo { get; set; } = 100.0;
 
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double X { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Horizontal)]
 	public double Y { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Vertical)]
 	public double Z { get; set; }
 
 	[JsonIgnore]

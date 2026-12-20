@@ -22,6 +22,7 @@ public sealed class CameraSpec
 
 	public double P2 { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Xyz)]
 	public double[]? Position { get; set; }
 
 	public double YawDeg { get; set; }

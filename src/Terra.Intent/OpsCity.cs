@@ -65,7 +65,7 @@ public sealed class CityEditOp : IntentOperation
 	{
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		bool building = s.Kind == SceneKind.Building || s.Kind == SceneKind.Roof;
-		if (!building)
+		if (!building || OpHelp.IsMoveRequest(c))
 		{
 			return null;
 		}
@@ -86,7 +86,7 @@ public sealed class CityEditOp : IntentOperation
 			c.Consume(sf, sl);
 			score = 0.92;
 		}
-		else if (roofWord && s.Kind == SceneKind.Roof && s.Named && c.Has("change", "set", "make", "fais", "change", "mets", "rends", "transforme") && !c.Relatives.Any() && !c.Quantities.Any() && !c.Has("tuiles", "tiles", "ardoise", "slate", "brique", "brick"))
+		else if (roofWord && s.Kind == SceneKind.Roof && s.Named && c.Has("change", "set", "make", "fais", "change", "mets", "rends", "transforme") && !c.Relatives.Any() && !c.Quantities.Any() && !c.Has("tuiles", "tiles", "ardoise", "slate", "brique", "brick") && !MaterialBridge.IsMaterialRequest(c))
 		{
 			// "change the roof": which shape?
 			return Make(0.8, call, OpHelp.Choose("which-roof", "Which roof shape?", "Quelle forme de toit ?", ("flat", "Flat", "Plat", "roof", "Flat"), ("shed", "Shed (one slope)", "Monopente", "roof", "Shed"), ("gable", "Gable (two slopes)", "À deux pans", "roof", "Gable"), ("hip", "Hip", "En croupe", "roof", "Hip"), ("mansard", "Mansard", "Mansarde", "roof", "Mansard")));

@@ -9,7 +9,7 @@ using Terra.Core;
 namespace Terra.Pipeline;
 
 /// <summary>
-/// The folder rule of <c>terra serve --allowed-root</c>: every path the request can make the server read or write (the job path, the output folder and every path
+/// The folder rule of <c>terra serve --root</c>: every path the request can make the server read or write (the job path, the output folder and every path
 /// inside the job: sources, photos, design files, boundary files, caches) must be inside the allowed folder, after symbolic links are followed.
 /// </summary>
 public static class ServerPaths

@@ -2,7 +2,7 @@ using System;
 
 namespace Terra.Core;
 
-public sealed record ModelTransform(double OriginX = 0.0, double OriginY = 0.0, double ZOffset = 0.0, double Exaggeration = 1.0, double RotationDeg = 0.0, double Scale = 1.0)
+public sealed record ModelTransform([property: JobCoordinate(JobCoordinateKind.Horizontal)] double OriginX = 0.0, [property: JobCoordinate(JobCoordinateKind.Horizontal)] double OriginY = 0.0, double ZOffset = 0.0, double Exaggeration = 1.0, double RotationDeg = 0.0, double Scale = 1.0)
 {
 	public bool IsTranslationOnly
 	{

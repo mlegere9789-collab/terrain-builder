@@ -23,6 +23,7 @@ public sealed class WaterStyleOptions
 
 	public double ShadeStrength { get; set; }
 
+	[JobCoordinate(JobCoordinateKind.Vertical)]
 	public double Level { get; set; }
 
 	public double Tolerance { get; set; } = 0.05;

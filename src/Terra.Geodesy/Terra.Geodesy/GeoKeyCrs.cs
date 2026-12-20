@@ -114,10 +114,10 @@ public static class GeoKeyCrs
 		{
 			return null;
 		}
-		string? found = CrsIdentify.FindProjected(crs, datumCode, citation);
+		string? found = CrsIdentify.FindProjected(crs, datumCode, citation, out string basis);
 		if (found != null)
 		{
-			return new CrsIdentification(found, "GeoKeys with a user-defined projection, matched to " + found + " by their definition", true);
+			return new CrsIdentification(found, "GeoKeys with a user-defined projection, " + basis.Replace(" by its ", " by their ").Replace("(the definition names", "(the keys name"), true);
 		}
 		return new CrsIdentification(CrsFormats.ToProjString(crs), "GeoKeys with a user-defined projection (" + crs.Projection.Method + "), used as they are: no registry entry has the same definition", false);
 	}

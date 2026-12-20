@@ -34,42 +34,16 @@ public sealed class TerrainFootprint : TerraCommand
 			return (Result)1;
 		}
 		Terra.Geodesy.ModelCrs.RequireNamed(Ui.SourceCrsCode(doc));
-		StringBuilder stringBuilder = new StringBuilder("{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::" + Ui.SourceCrsCode(doc).Replace("EPSG:", "") + "\"}},\"features\":[");
-		int num = 0;
-		foreach (var item in list)
-		{
-			var (text, array, _) = item;
-			if (!item.Item3 || array.Length < 6)
-			{
-				continue;
-			}
-			List<string> list2 = new List<string>();
-			for (int i = 0; i < array.Length; i += 2)
-			{
-				list2.Add($"[{array[i].ToString("R", CultureInfo.InvariantCulture)},{array[i + 1].ToString("R", CultureInfo.InvariantCulture)}]");
-			}
-			if (list2.Count > 0)
-			{
-				if (list2[0] != list2[list2.Count - 1])
-				{
-					list2.Add(list2[0]);
-				}
-			}
-			if (num++ > 0)
-			{
-				stringBuilder.Append(',');
-			}
-			StringBuilder stringBuilder2 = stringBuilder;
-			stringBuilder2.Append($"{{\"type\":\"Feature\",\"properties\":{{\"name\":\"{text.Replace("\"", "'")}\"}},\"geometry\":{{\"type\":\"Polygon\",\"coordinates\":[[{string.Join(",", list2)}]]}}}}");
-		}
-		stringBuilder.Append("]}");
+		// RFC 7946 like the other writers: longitude and latitude, the model's system named as a foreign member, no legacy crs member (the helper is Rhino-independent and tested)
+		int num;
+		string geoJson = Terra.IO.FootprintGeoJson.Build(Ui.SourceCrsCode(doc), list.Where(((string, double[], bool) c) => c.Item3 && c.Item2.Length >= 6).Select(((string, double[], bool) c) => (c.Item1, c.Item2)), out num);
 		if (num == 0)
 		{
 			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainFootprint.1"));
 			return (Result)3;
 		}
 		string text2 = Path.Combine(BuildRunner.OutputFolder(doc), "footprints-" + jobId + ".geojson");
-		File.WriteAllText(text2, stringBuilder.ToString());
+		File.WriteAllText(text2, geoJson, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 		if (!job.Derived.Footprints.Contains(text2))
 		{
 			job.Derived.Footprints.Add(text2);
