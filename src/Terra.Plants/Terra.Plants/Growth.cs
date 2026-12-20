@@ -35,6 +35,14 @@ public static class PlantGrowth
 	/// <summary>Years to reach about 90 percent of the typical adult height.</summary>
 	public static double MatureYears(PlantSpecies s)
 	{
+		if (s.FloraId.Length > 0)
+		{
+			TreeSpecies tree = SpeciesLibrary.Find(s.FloraId);
+			if (tree != null)
+			{
+				return tree.MatureAge;
+			}
+		}
 		double[] v;
 		switch (s.Form)
 		{
@@ -152,21 +160,29 @@ public static class PlantGrowth
 		return age / FM.Clamp(vigour, 0.3, 1.0);
 	}
 
-	/// <summary>The age in years a plant of a given stock size already has when it is planted.</summary>
-	public static double StockAge(PlantSpecies s, StockSize stock)
+	/// <summary>The share of the adult height a plant of a stock size has when it is planted: woody plants start small, herbaceous plants are sold nearer their final size.</summary>
+	public static double StockFraction(PlantSpecies s, StockSize stock)
 	{
-		double mature = MatureYears(s);
+		bool woody = s.IsWoody || s.Form == PlantForm.Climber;
 		switch (stock)
 		{
 			case StockSize.Seed:
-				return 0.0;
+				return woody ? 0.02 : 0.05;
 			case StockSize.Plug:
-				return Math.Min(0.25, mature * 0.1);
+				return woody ? 0.05 : 0.15;
 			case StockSize.Pot:
-				return Math.Min(1.0, mature * 0.2);
+				return woody ? 0.12 : 0.35;
 			default:
-				return Math.Min(mature * 0.25, s.IsWoody ? 4.0 : 2.0);
+				return woody ? 0.30 : 0.60;
 		}
+	}
+
+	/// <summary>The age in years a plant of a given stock size already has when it is planted (the age at which the growth curve reaches the stock height).</summary>
+	public static double StockAge(PlantSpecies s, StockSize stock)
+	{
+		double h = StockFraction(s, stock) * PlantTraits.HeightTypical(s);
+		double age = AgeForHeight(s, h);
+		return double.IsInfinity(age) ? MatureYears(s) : age;
 	}
 
 	/// <summary>Vigour 0.5 to 1 from how well the plant suits the site (score 0 to 100).</summary>
@@ -204,7 +220,7 @@ public static class PlantGrowth
 		{
 			return typical;
 		}
-		double total = StockAge(s, stock) + ageYears;
+		double total = StockAge(s, stock) / FM.Clamp(vigour, 0.3, 1.0) + ageYears;
 		double h = HeightAtAge(s, Math.Max(total, 0.02), vigour);
 		return Math.Round(Math.Max(0.05, Math.Min(h, typical * 1.1)), 3);
 	}

@@ -74,8 +74,34 @@ public class AdvisorTests
 		irrigated.Irrigated = true;
 		Assert.True(PlantAdvisor.Rate(desert, irrigated).Score >= f.Score);
 		SiteBrief subtropical = Site("Cfa", 33, "NAM");
-		PlantSpecies near = PlantLibrary.All.First((PlantSpecies s) => s.Koppen.Contains("Cwa") && !s.Koppen.Contains("Cfa") && s.ZoneMin <= 8);
+		PlantSpecies near = Synthetic(new[] { "Cwa" });
 		Assert.Contains(PlantAdvisor.Rate(near, subtropical).Notes, (FitNote n) => n.Key == "plants.fit.koppen.near");
+	}
+
+	private static PlantSpecies Synthetic(string[] koppen)
+	{
+		PlantSpecies s = new PlantSpecies();
+		s.Id = "test-plant";
+		s.Latin = "Testus plantus";
+		s.Genus = "Testus";
+		s.Family = "Testaceae";
+		s.NameEn = "Test plant";
+		s.NameFr = "";
+		s.Form = PlantForm.Perennial;
+		s.HeightClass = 3;
+		s.ZoneMin = 3;
+		s.ZoneMax = 11;
+		s.Koppen = koppen;
+		s.Native = new[] { "NAM" };
+		s.Invasive = new string[0];
+		s.Water = WaterNeed.Moderate;
+		s.Sun = SunNeed.Full;
+		s.Growth = GrowthRate.Medium;
+		s.Bloom = new string[0];
+		s.FlowerColour = "";
+		s.Tags = new string[0];
+		s.FloraId = "";
+		return s;
 	}
 
 	[Theory]

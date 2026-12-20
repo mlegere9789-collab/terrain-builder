@@ -189,11 +189,11 @@ public static class GardenSchedule
 		// the plant must finish before the first frost unless it survives frost
 		int latest = D(first, crop.Frost == FrostHardiness.Hardy ? (30 - typ) : -typ);
 		int span = Frost.DaysBetween(start, end);
-		int toLatest = Frost.DaysBetween(start, latest);
+		int toLatest = Frost.SignedDays(start, latest);
 		bool shortSeason = toLatest < 7 && crop.Frost != FrostHardiness.Hardy;
-		if (toLatest < span)
+		if (toLatest < span && !shortSeason)
 		{
-			end = latest;
+			end = toLatest < 0 ? start : latest;
 			span = Math.Max(0, toLatest);
 		}
 		if (shortSeason)

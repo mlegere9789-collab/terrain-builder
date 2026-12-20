@@ -454,6 +454,12 @@ public static class Frost
 		return (((toDoy - fromDoy) % 365) + 365) % 365;
 	}
 
+	/// <summary>Signed number of days from one day of the year to another, the short way round (-182 to 182).</summary>
+	public static int SignedDays(int fromDoy, int toDoy)
+	{
+		return (((toDoy - fromDoy + 182) % 365) + 365) % 365 - 182;
+	}
+
 	/// <summary>Month (1 to 12) a day of the year falls in (non-leap calendar).</summary>
 	public static int MonthOf(int doy)
 	{
