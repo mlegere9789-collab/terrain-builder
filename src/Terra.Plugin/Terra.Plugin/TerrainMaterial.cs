@@ -127,11 +127,14 @@ internal static class MaterialSession
 		int skipped = 0;
 		List<MaterialHistory.Change> changes = new List<MaterialHistory.Change>();
 		HashSet<string> createdNames = new HashSet<string>();
+		HashSet<string> replaced = new HashSet<string>();
 		string lastName = "";
 		string lastOrientation = "";
 		uint rec = doc.BeginUndoRecord(Loc.T("mat.undo.apply"));
 		try
 		{
+			// 1. decide the material and mapping of every object (cheap, no textures yet)
+			List<KeyValuePair<RhinoObject, MaterialPlacement>> plan = new List<KeyValuePair<RhinoObject, MaterialPlacement>>();
 			foreach (RhinoObject obj in objs)
 			{
 				double[] xyz;
@@ -148,20 +151,28 @@ internal static class MaterialSession
 				{
 					Say(m);
 				}
-				MaterialPlacement pp = p;
-				BakedMaterial baked;
+				plan.Add(new KeyValuePair<RhinoObject, MaterialPlacement>(obj, p));
+			}
+			// 2. bake each distinct material once, on a worker thread (Esc cancels)
+			Dictionary<string, BakedMaterial> bakes = new Dictionary<string, BakedMaterial>();
+			foreach (MaterialPlacement distinct in plan.Select(k => k.Value).GroupBy(v => v.Material.Id + "|" + v.Style.PixelKey()).Select(g => g.First()))
+			{
+				MaterialPlacement dp = distinct;
 				try
 				{
-					baked = NativeStage.Run(Loc.F("mat.work.bake", pp.Material.Id), ctx => RhinoMaterials.Bake(pp.Material, pp.Style, () => ctx.IsCancelled));
-				}
-				catch (OperationCanceledException)
-				{
-					throw;
+					bakes[dp.Material.Id + "|" + dp.Style.PixelKey()] = NativeStage.Run(Loc.F("mat.work.bake", dp.Material.Id), ctx => RhinoMaterials.Bake(dp.Material, dp.Style, () => ctx.IsCancelled));
 				}
 				catch (OutOfMemoryException ex)
 				{
-					throw new TerraException(MaterialMessages.E1302(p.Material.Id, style.Size, ex.Message));
+					throw new TerraException(MaterialMessages.E1302(dp.Material.Id, style.Size, ex.Message));
 				}
+			}
+			// 3. create the Rhino materials (found again by name when they exist) and put them on the objects
+			foreach (KeyValuePair<RhinoObject, MaterialPlacement> kv in plan)
+			{
+				RhinoObject obj = kv.Key;
+				MaterialPlacement p = kv.Value;
+				BakedMaterial baked = bakes[p.Material.Id + "|" + p.Style.PixelKey()];
 				bool created;
 				Rhino.Render.RenderMaterial rm = RhinoMaterials.FindOrCreate(doc, baked, out created);
 				if (created)
@@ -171,7 +182,7 @@ internal static class MaterialSession
 				PreviousMaterial prev = RhinoMaterials.Apply(doc, obj, p, baked, rm);
 				if (prev.HadTerraMaterial == false && prev.MaterialIndex >= 0 && !string.IsNullOrEmpty(prev.Name) && !prev.Name.StartsWith(RhinoMaterials.NamePrefix, StringComparison.Ordinal))
 				{
-					Say(MaterialMessages.W1306(prev.Name));
+					replaced.Add(prev.Name);
 				}
 				changes.Add(new MaterialHistory.Change(obj.Id.ToString("N"), prev.Serialize(), p.Material.Id));
 				changed++;
@@ -189,6 +200,10 @@ internal static class MaterialSession
 		if (skipped > 0)
 		{
 			Say(MaterialMessages.W1312(skipped));
+		}
+		if (replaced.Count > 0)
+		{
+			Say(MaterialMessages.W1306(string.Join(", ", replaced.Take(4)) + (replaced.Count > 4 ? ", ..." : "")));
 		}
 		if (createdNames.Count > 0)
 		{
@@ -798,7 +813,7 @@ internal static class SkyCommand
 		SkyImage img = NativeStage.Run(Loc.F("mat.work.sky", s.Id), ctx => SkyBaker.Bake(s, width, () => ctx.IsCancelled));
 		try
 		{
-			RhinoMaterials.SetSky(doc, img, MaterialSession.SkyFolder, lighting, 0.0);
+			RhinoMaterials.SetSky(doc, img, MaterialSession.SkyFolder, lighting);
 		}
 		catch (IOException ex)
 		{

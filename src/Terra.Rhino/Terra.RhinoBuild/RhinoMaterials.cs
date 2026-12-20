@@ -28,6 +28,13 @@ public static class RhinoMaterials
 
 	public const string NamePrefix = "Terra ";
 
+	/// <summary>
+	/// Turns the sky about the vertical axis so that the sun appears in the compass direction the sky says. Rhino's environment
+	/// mapping has not been run by the builder, so this starts at 0 and is the one number to adjust if the verification step
+	/// "sun direction" shows the sun in the wrong place.
+	/// </summary>
+	public const double SkyAzimuthOffsetDeg = 0.0;
+
 	private static readonly object Gate = new object();
 
 	private static readonly List<KeyValuePair<string, BakedMaterial>> Cache = new List<KeyValuePair<string, BakedMaterial>>();
@@ -50,7 +57,8 @@ public static class RhinoMaterials
 		lock (Gate)
 		{
 			Cache.Add(new KeyValuePair<string, BakedMaterial>(key, b));
-			while (Cache.Count > 6)
+			// keep at most 6 bakes and about 128 MB of pixels
+			while (Cache.Count > 6 || (Cache.Count > 1 && Cache.Sum(c => c.Value.MemoryBytes) > 134217728L))
 			{
 				Cache.RemoveAt(0);
 			}
@@ -363,12 +371,25 @@ public static class RhinoMaterials
 		return true;
 	}
 
+	/// <summary>Direction of the model's north in degrees clockwise from the +Y axis (0 when the document has no earth anchor).</summary>
+	public static double ModelNorthDegrees(RhinoDoc doc)
+	{
+		Vector3d n = doc.EarthAnchorPoint.ModelNorth;
+		if (!(n.Length > 1e-9))
+		{
+			return 0.0;
+		}
+		return Math.Atan2(n.X, n.Y) * 180.0 / Math.PI;
+	}
+
 	/// <summary>Writes the sky as a Radiance .hdr in the cache folder and makes it the environment of the document (background, reflections, lighting).</summary>
-	public static string SetSky(RhinoDoc doc, SkyImage img, string cacheFolder, bool useForLighting, double northDeg)
+	public static string SetSky(RhinoDoc doc, SkyImage img, string cacheFolder, bool useForLighting)
 	{
 		Directory.CreateDirectory(cacheFolder);
-		string path = Path.Combine(cacheFolder, "sky-" + img.Spec.Id + "-" + img.Width.ToString(CultureInfo.InvariantCulture) + ".hdr");
-		File.WriteAllBytes(path, img.ToRadianceHdr());
+		double roll = SkyAzimuthOffsetDeg + ModelNorthDegrees(doc);
+		SkyImage placed = Math.Abs(roll) > 1e-9 ? img.Rolled(roll) : img;
+		string path = Path.Combine(cacheFolder, "sky-" + img.Spec.Id + "-" + img.Width.ToString(CultureInfo.InvariantCulture) + "-" + Math.Round(roll).ToString(CultureInfo.InvariantCulture) + "-" + Math.Round(img.Spec.Exposure * 100.0).ToString(CultureInfo.InvariantCulture) + ".hdr");
+		File.WriteAllBytes(path, placed.ToRadianceHdr());
 		SimulatedEnvironment sim = new SimulatedEnvironment();
 		SimulatedTexture simTex = new SimulatedTexture(doc);
 		simTex.Filename = path;

@@ -1,0 +1,416 @@
+{
+ "version": 1,
+ "note": "F-ids of the rebuilt modules; each row names real tests by Namespace.Class.Method",
+ "features": [
+  {
+   "id": "FMAT-01",
+   "module": "M-MATERIALS",
+   "title": "At least forty PBR materials across ground, water, masonry, roofs, wood, metal, glass, paving and finishes (82 in the library)",
+   "tests": [
+    "Terra.Tests.Materials.LibraryTests.HasAtLeastFortyMaterials",
+    "Terra.Tests.Materials.LibraryTests.HasEveryFamilyTheSpecNames",
+    "Terra.Tests.Materials.LibraryTests.EveryCategoryHasMaterials",
+    "Terra.Tests.Materials.LibraryTests.PhysicalValuesAreSane"
+   ]
+  },
+  {
+   "id": "FMAT-02",
+   "module": "M-MATERIALS",
+   "title": "Materials are named in English and French, with unique ids and search words",
+   "tests": [
+    "Terra.Tests.Materials.LibraryTests.IdsAreUniqueSlugs",
+    "Terra.Tests.Materials.LibraryTests.NamesExistInBothLanguagesAndAreUnique",
+    "Terra.Tests.Materials.LibraryTests.FindIsCaseInsensitiveAndGetThrows",
+    "Terra.Tests.Materials.LibraryTests.CloneIsDeep"
+   ]
+  },
+  {
+   "id": "FMAT-03",
+   "module": "M-MATERIALS",
+   "title": "Real sizes: a brick is 21.5 by 7.5 cm and every brick-like pattern has the true aspect ratio",
+   "tests": [
+    "Terra.Tests.Materials.LibraryTests.RealBrickIsTheRightSize",
+    "Terra.Tests.Materials.LibraryTests.BrickLikePatternsHaveTheRealAspectRatio",
+    "Terra.Tests.Materials.LibraryTests.StaggeredPatternsHaveAnEvenNumberOfRows"
+   ]
+  },
+  {
+   "id": "FMAT-04",
+   "module": "M-MATERIALS",
+   "title": "Selected wall becomes brick: the default material of each surface kind",
+   "tests": [
+    "Terra.Tests.Materials.LibraryTests.DefaultSurfaceMaterialsMatchTheSpecExample",
+    "Terra.Tests.Materials.UvPlannerTests.ServicePreparesTheWholeDecision"
+   ]
+  },
+  {
+   "id": "FMAT-05",
+   "module": "M-MATERIALS",
+   "title": "Periodic noise primitives repeat exactly and are reproducible on every machine",
+   "tests": [
+    "Terra.Tests.Materials.NoiseTests.HashIsStableAcrossMachines",
+    "Terra.Tests.Materials.NoiseTests.RandIsInUnitIntervalAndRoughlyUniform",
+    "Terra.Tests.Materials.NoiseTests.ValueNoiseRepeatsExactlyWithItsPeriod",
+    "Terra.Tests.Materials.NoiseTests.ValueNoiseIsContinuousAcrossTheTileEdge",
+    "Terra.Tests.Materials.NoiseTests.FbmStaysPeriodicAndNormalised",
+    "Terra.Tests.Materials.NoiseTests.CellsRepeatAndFindTheNearestPoint",
+    "Terra.Tests.Materials.NoiseTests.CellsWithoutJitterAreAGrid",
+    "Terra.Tests.Materials.NoiseTests.NumericHelpersBehave"
+   ]
+  },
+  {
+   "id": "FMAT-06",
+   "module": "M-MATERIALS",
+   "title": "Seamless tiles: every texture joins its neighbours without a visible step",
+   "tests": [
+    "Terra.Tests.Materials.TextureTests.TilesJoinWithoutASeam"
+   ]
+  },
+  {
+   "id": "FMAT-07",
+   "module": "M-MATERIALS",
+   "title": "Normal maps are unit length, face outwards and are flat where the height is flat",
+   "tests": [
+    "Terra.Tests.Materials.TextureTests.NormalMapWrapsAndIsUnitLength",
+    "Terra.Tests.Materials.TextureTests.FlatNormalWhereTheHeightIsFlat"
+   ]
+  },
+  {
+   "id": "FMAT-08",
+   "module": "M-MATERIALS",
+   "title": "Roughness, height and colour maps are alive and match the designed material",
+   "tests": [
+    "Terra.Tests.Materials.TextureTests.MapsAreAlive",
+    "Terra.Tests.Materials.TextureTests.MeanColourMatchesTheDesignedColour",
+    "Terra.Tests.Materials.TextureTests.GoldenStatisticsOfThreeMaterials"
+   ]
+  },
+  {
+   "id": "FMAT-09",
+   "module": "M-MATERIALS",
+   "title": "Patterns look right: upright brick courses, overlapping roof tiles",
+   "tests": [
+    "Terra.Tests.Materials.TextureTests.BricksAreHorizontalCoursesAndUpright",
+    "Terra.Tests.Materials.TextureTests.RoofTilesOverlapUpward"
+   ]
+  },
+  {
+   "id": "FMAT-10",
+   "module": "M-MATERIALS",
+   "title": "Baking is deterministic, seed-controlled and cancellable; different materials differ",
+   "tests": [
+    "Terra.Tests.Materials.TextureTests.BakingIsDeterministic",
+    "Terra.Tests.Materials.TextureTests.DifferentMaterialsGiveDifferentPixels",
+    "Terra.Tests.Materials.TextureTests.BakeHonoursCancellation",
+    "Terra.Tests.Materials.TextureTests.LargeBakeWorks"
+   ]
+  },
+  {
+   "id": "FMAT-11",
+   "module": "M-MATERIALS",
+   "title": "Style: tint keeps lightness, roughness shift and relief apply, bad values are clamped, options convert",
+   "tests": [
+    "Terra.Tests.Materials.TextureTests.TextureSizesAreSnappedAndStylesSanitised",
+    "Terra.Tests.Materials.TextureTests.OptionsConvertToStyle",
+    "Terra.Tests.Materials.TextureTests.PlacementOnlyStylesDoNotChangeThePixels",
+    "Terra.Tests.Materials.TextureTests.TintKeepsLightnessAndMovesTowardsTheColour",
+    "Terra.Tests.Materials.TextureTests.TintChangesTheBakedColourButNotTheRelief",
+    "Terra.Tests.Materials.TextureTests.RoughnessShiftAndReliefApply"
+   ]
+  },
+  {
+   "id": "FMAT-12",
+   "module": "M-MATERIALS",
+   "title": "Surface analysis from triangles: level, wall, slope, ceiling, mixed, dominant wall direction, bad triangles skipped",
+   "tests": [
+    "Terra.Tests.Materials.SurfaceAnalysisTests.ClassifyByNormal",
+    "Terra.Tests.Materials.SurfaceAnalysisTests.FloorWallAndRoofAreRecognised",
+    "Terra.Tests.Materials.SurfaceAnalysisTests.ABoxIsMixedWithItsWallYaw",
+    "Terra.Tests.Materials.SurfaceAnalysisTests.DegenerateAndInvalidTrianglesAreSkippedAndCounted",
+    "Terra.Tests.Materials.SurfaceAnalysisTests.BoundsAndCentroid",
+    "Terra.Tests.Materials.SurfaceAnalysisTests.LayerNamesGuessTheKindOfSurface"
+   ]
+  },
+  {
+   "id": "FMAT-13",
+   "module": "M-MATERIALS",
+   "title": "UV mapping in model units: real brick size in millimetres, metres and feet",
+   "tests": [
+    "Terra.Tests.Materials.UvPlannerTests.ABrickWallHasRealBricksInAnyModelUnit",
+    "Terra.Tests.Materials.UvPlannerTests.ScaleHalvesOrDoublesTheCoordinates",
+    "Terra.Tests.Materials.UvPlannerTests.BadUnitsAreRejected"
+   ]
+  },
+  {
+   "id": "FMAT-14",
+   "module": "M-MATERIALS",
+   "title": "UV mapping by orientation: right-handed wall frame with V up, roof rows along the eaves, ground anchored on the origin, box mapping",
+   "tests": [
+    "Terra.Tests.Materials.UvPlannerTests.WallFrameIsRightHandedWithVUp",
+    "Terra.Tests.Materials.UvPlannerTests.WallTextureStartsWithAWholeBrickAtTheLowerLeft",
+    "Terra.Tests.Materials.UvPlannerTests.RoofRowsRunAlongTheEavesAndCoursesClimbTheSlope",
+    "Terra.Tests.Materials.UvPlannerTests.GroundIsAnchoredOnTheModelOrigin",
+    "Terra.Tests.Materials.UvPlannerTests.BoxMappingPicksTheProjectionByNormal",
+    "Terra.Tests.Materials.UvPlannerTests.RotationTurnsTheFrameAboutTheNormal",
+    "Terra.Tests.Materials.UvPlannerTests.VertexUvsMatchPointwiseUv"
+   ]
+  },
+  {
+   "id": "FMAT-15",
+   "module": "M-MATERIALS",
+   "title": "Each object starts its pattern at a stable, different place",
+   "tests": [
+    "Terra.Tests.Materials.UvPlannerTests.EachObjectStartsItsPatternSomewhereElseButStably"
+   ]
+  },
+  {
+   "id": "FMAT-16",
+   "module": "M-MATERIALS",
+   "title": "Sky set of 14 skies with a physically scaled sun in the right direction and compass convention",
+   "tests": [
+    "Terra.Tests.Materials.SkyTests.TheSetHasAtLeastTwelveSkiesWithBothLanguages",
+    "Terra.Tests.Materials.SkyTests.TheBrightestPointIsTheSunInTheRightDirection",
+    "Terra.Tests.Materials.SkyTests.SunAzimuthIsClockwiseFromNorthWithNorthInTheCentre",
+    "Terra.Tests.Materials.SkyTests.SunEnergyMatchesAClearDay"
+   ]
+  },
+  {
+   "id": "FMAT-17",
+   "module": "M-MATERIALS",
+   "title": "Sky looks like a sky: blue zenith, warm low sun, flat overcast, clouds, night, lit ground, seamless wrap",
+   "tests": [
+    "Terra.Tests.Materials.SkyTests.EverySkyBakesToFiniteNonNegativeValues",
+    "Terra.Tests.Materials.SkyTests.TheImageHasNoSeamAtTheLeftAndRightEdges",
+    "Terra.Tests.Materials.SkyTests.ClearSkyIsBlueAtTheZenithAndWarmAtLowSun",
+    "Terra.Tests.Materials.SkyTests.OvercastIsFlatAndHasNoSunDisc",
+    "Terra.Tests.Materials.SkyTests.PartlyCloudyHasCloudsAndASun",
+    "Terra.Tests.Materials.SkyTests.NightIsDarkAndHasAMoon",
+    "Terra.Tests.Materials.SkyTests.BelowTheHorizonIsALitGround"
+   ]
+  },
+  {
+   "id": "FMAT-18",
+   "module": "M-MATERIALS",
+   "title": "Sky controls: exposure, determinism, seeds, rolling to model north, sanitising, cancel, preview",
+   "tests": [
+    "Terra.Tests.Materials.SkyTests.ExposureScalesLinearly",
+    "Terra.Tests.Materials.SkyTests.BakingIsDeterministicAndSeedChangesClouds",
+    "Terra.Tests.Materials.SkyTests.BadValuesAreSanitised",
+    "Terra.Tests.Materials.SkyTests.RollingTurnsTheSky",
+    "Terra.Tests.Materials.SkyTests.BakingCanBeCancelled",
+    "Terra.Tests.Materials.SkyTests.PreviewIsAnImageOfTheRightSize"
+   ]
+  },
+  {
+   "id": "FMAT-19",
+   "module": "M-MATERIALS",
+   "title": "Radiance HDR writer and reader (run-length coding, black and huge values, damaged files)",
+   "tests": [
+    "Terra.Tests.Materials.HdrFormatTests.RoundTripKeepsValuesWithinTheRgbeQuantisation",
+    "Terra.Tests.Materials.HdrFormatTests.HeaderIsStandard",
+    "Terra.Tests.Materials.HdrFormatTests.BlackAndHugeValues",
+    "Terra.Tests.Materials.HdrFormatTests.BadFilesAreRejectedNotCrashed"
+   ]
+  },
+  {
+   "id": "FMAT-20",
+   "module": "M-MATERIALS",
+   "title": "Natural-language requests in English and French apply the right material to the right scope",
+   "tests": [
+    "Terra.Tests.Materials.NlTests.ApplyRequests",
+    "Terra.Tests.Materials.NlTests.TheReplyLanguageFollowsTheRequest"
+   ]
+  },
+  {
+   "id": "FMAT-21",
+   "module": "M-MATERIALS",
+   "title": "Natural-language relative sizes, rotation, shine, relief and colour, with thousands separators and out-of-range refusal",
+   "tests": [
+    "Terra.Tests.Materials.NlTests.SizeRequests",
+    "Terra.Tests.Materials.NlTests.ThousandsSeparatorsAndOutOfRangeSizesAreNeverAppliedBlindly",
+    "Terra.Tests.Materials.NlTests.RotationRequests",
+    "Terra.Tests.Materials.NlTests.ShineReliefAndColourRequests",
+    "Terra.Tests.Materials.NlTests.RelativeAdjustmentsCompound"
+   ]
+  },
+  {
+   "id": "FMAT-22",
+   "module": "M-MATERIALS",
+   "title": "Natural-language undo, sky and list requests",
+   "tests": [
+    "Terra.Tests.Materials.NlTests.UndoRequests",
+    "Terra.Tests.Materials.NlTests.SkyRequests",
+    "Terra.Tests.Materials.NlTests.ListRequests"
+   ]
+  },
+  {
+   "id": "FMAT-23",
+   "module": "M-MATERIALS",
+   "title": "Natural language is never confidently wrong: negation, ambiguity and nonsense ask instead of acting",
+   "tests": [
+    "Terra.Tests.Materials.NlTests.NegationNeverAppliesTheNegatedMaterial",
+    "Terra.Tests.Materials.NlTests.NegationOfSomethingElseDoesNotBlockTheRequest",
+    "Terra.Tests.Materials.NlTests.NonsenseIsNeverExecuted",
+    "Terra.Tests.Materials.NlTests.AmbiguousMaterialsAskInsteadOfGuessing",
+    "Terra.Tests.Materials.NlTests.OperationsReachTheHostOnlyWhenConfident"
+   ]
+  },
+  {
+   "id": "FMAT-24",
+   "module": "M-MATERIALS",
+   "title": "Operation registry for the Intent module with examples that parse as their operation",
+   "tests": [
+    "Terra.Tests.Materials.NlTests.EveryOperationHasExamplesThatParseAsThatOperation"
+   ]
+  },
+  {
+   "id": "FMAT-25",
+   "module": "M-MATERIALS",
+   "title": "Search finds materials and skies by words in English or French",
+   "tests": [
+    "Terra.Tests.Materials.SearchTests.FindsTheMaterialInEitherLanguage",
+    "Terra.Tests.Materials.SearchTests.NoiseWordsFindNothing",
+    "Terra.Tests.Materials.SearchTests.EveryMaterialIsFoundByItsOwnNames",
+    "Terra.Tests.Materials.SearchTests.PickerFiltersByCategoryAndSearch",
+    "Terra.Tests.Materials.SearchTests.SkySearch"
+   ]
+  },
+  {
+   "id": "FMAT-26",
+   "module": "M-MATERIALS",
+   "title": "Undo state stored on objects survives save and reopen; session history undo and redo",
+   "tests": [
+    "Terra.Tests.Materials.StampAndHistoryTests.StampRoundTripsMaterialStyleAndPlan",
+    "Terra.Tests.Materials.StampAndHistoryTests.DamagedOrForeignStampsAreRejectedSafely",
+    "Terra.Tests.Materials.StampAndHistoryTests.PreviousMaterialRoundTripsAndRejectsGarbage",
+    "Terra.Tests.Materials.StampAndHistoryTests.HistoryUndoRedoAndCapacity"
+   ]
+  },
+  {
+   "id": "FMAT-27",
+   "module": "M-MATERIALS",
+   "title": "PNG textures round-trip exactly; PBR pack with glTF description for other renderers",
+   "tests": [
+    "Terra.Tests.Materials.PackTests.PngRoundTripsPixelsExactly",
+    "Terra.Tests.Materials.PackTests.GreyPngsAreSmallerThanColourAndDecode",
+    "Terra.Tests.Materials.PackTests.PngEncoderValidatesInput",
+    "Terra.Tests.Materials.PackTests.PackWritesImagesAndGltfDescription"
+   ]
+  },
+  {
+   "id": "FMAT-28",
+   "module": "M-MATERIALS",
+   "title": "Lit swatches for the window show relief, shine and transparency",
+   "tests": [
+    "Terra.Tests.Materials.PackTests.SwatchesAreLitAndShowTransparency"
+   ]
+  },
+  {
+   "id": "FMAT-29",
+   "module": "M-MATERIALS",
+   "title": "Messages E1300-W1314 exist in English and French with arguments, and are documented",
+   "tests": [
+    "Terra.Tests.Materials.MessageTests.EveryMessageHasEnglishAndFrench",
+    "Terra.Tests.Materials.MessageTests.CodesAreInTheReservedRangeAndSeverityMatchesTheLetter",
+    "Terra.Tests.Materials.MessageTests.EveryCodeOfTheModuleIsListedInTheDocument",
+    "Terra.Tests.Materials.MessageTests.TheFactoryListIsComplete"
+   ]
+  },
+  {
+   "id": "FMAT-30",
+   "module": "M-MATERIALS",
+   "title": "Every UI string has English and French, option names are letters and digits, panel group and buttons",
+   "tests": [
+    "Terra.Tests.Materials.CatalogTests.EveryMaterialKeyUsedInCodeExistsInBothLanguages",
+    "Terra.Tests.Materials.CatalogTests.CatalogsStayInStepAndFrenchIsReallyFrench",
+    "Terra.Tests.Materials.CatalogTests.OptionNamesAreLettersAndDigitsInBothLanguages",
+    "Terra.Tests.Materials.CatalogTests.PanelHasTheMaterialsGroup"
+   ]
+  },
+  {
+   "id": "FMAT-31",
+   "module": "M-MATERIALS",
+   "title": "Sixteen settings in the searchable catalog with tips, defaults, ranges and job round trip",
+   "tests": [
+    "Terra.Tests.Materials.SettingsTests.EverySettingIsInTheCatalogWithBothLanguages",
+    "Terra.Tests.Materials.SettingsTests.SettingsAreSearchableInBothLanguages",
+    "Terra.Tests.Materials.SettingsTests.DefaultsAreTheDocumentedOnes",
+    "Terra.Tests.Materials.SettingsTests.JobJsonRoundTripsTheOptions",
+    "Terra.Tests.Materials.SettingsTests.OutOfRangeNumbersAreRefused",
+    "Terra.Tests.Materials.SettingsTests.BadTextsAreRefused",
+    "Terra.Tests.Materials.SettingsTests.GoodValuesAreAccepted"
+   ]
+  },
+  {
+   "id": "FMAT-32",
+   "module": "M-MATERIALS",
+   "title": "Material window rules: sliders, tint list, window sized for 1366x768 at 150 percent",
+   "tests": [
+    "Terra.Tests.Materials.SettingsTests.DialogSlidersMapBothWays",
+    "Terra.Tests.Materials.SettingsTests.TintListMatchesColoursAndIsBilingual",
+    "Terra.Tests.Materials.SettingsTests.TheWindowFitsEveryScreenAndKeepsScrollRoom",
+    "Terra.Tests.Materials.SettingsTests.DescriptionIsInvariantAndBilingual",
+    "Terra.Tests.Materials.GuardTests.TheWindowScrollsResizesAndHasClose"
+   ]
+  },
+  {
+   "id": "FMAT-33",
+   "module": "M-MATERIALS",
+   "title": "Guards: no swallowed statements, AcceptNothing, no English literals, unit conversion only in RhinoUnits, work on the worker",
+   "tests": [
+    "Terra.Tests.Materials.GuardTests.NoStatementIsSwallowedByALineComment",
+    "Terra.Tests.Materials.GuardTests.EveryGetObjectGetOptionAndGetStringOfferingEnterAcceptsNothing",
+    "Terra.Tests.Materials.GuardTests.PromptsAreCatalogKeysNotEnglishLiterals",
+    "Terra.Tests.Materials.GuardTests.OnlyRhinoUnitsConvertsUnits",
+    "Terra.Tests.Materials.GuardTests.HeavyBakingRunsOnTheWorkerAndProgressIsNeverMadeOnIt"
+   ]
+  },
+  {
+   "id": "FMAT-34",
+   "module": "M-MATERIALS",
+   "title": "The library is Rhino independent, .NET Framework safe, invariant culture, nothing country specific",
+   "tests": [
+    "Terra.Tests.Materials.GuardTests.TheLibraryIsRhinoIndependentAndNetFrameworkSafe",
+    "Terra.Tests.Materials.GuardTests.RegexesAreCultureInvariant",
+    "Terra.Tests.Materials.GuardTests.NoCityOrCountryIsHardCodedInTheModule",
+    "Terra.Tests.Materials.LibraryTests.NothingIsSpecificToOneCountry"
+   ]
+  },
+  {
+   "id": "FMAT-35",
+   "module": "M-MATERIALS",
+   "title": "Commands TerrainMaterial and TerrainSky are in the plug-in, the solution and the references",
+   "tests": [
+    "Terra.Tests.Materials.GuardTests.TheCommandsAreRegisteredAndCompiledIn"
+   ]
+  },
+  {
+   "id": "FMAT-36",
+   "module": "M-MATERIALS",
+   "title": "Manual chapter in English and French lists every material, sky and command, with examples from several countries",
+   "tests": [
+    "Terra.Tests.Materials.DocumentationTests.BothManualsDocumentTheCommandsAndEveryMaterialAndSky",
+    "Terra.Tests.Materials.DocumentationTests.ManualExamplesRotateOverCountries",
+    "Terra.Tests.Materials.DocumentationTests.ManualHeadingsAreTheSameInBothLanguages"
+   ]
+  },
+  {
+   "id": "FMAT-37",
+   "module": "M-MATERIALS",
+   "title": "Provenance of generated assets and the Rhino verification steps",
+   "tests": [
+    "Terra.Tests.Materials.DocumentationTests.ProvenanceRecordsTheGeneratedAssets",
+    "Terra.Tests.Materials.DocumentationTests.VerificationStepsForRhinoExist"
+   ]
+  },
+  {
+   "id": "FMAT-38",
+   "module": "M-MATERIALS",
+   "title": "Traceability rows name real tests and every test class of the module is covered",
+   "tests": [
+    "Terra.Tests.Materials.TraceabilityTests.EveryFeatureRowNamesRealTests",
+    "Terra.Tests.Materials.TraceabilityTests.EveryPublicTestMethodOfTheModuleIsReferencedOrIsAHelper"
+   ]
+  }
+ ]
+}

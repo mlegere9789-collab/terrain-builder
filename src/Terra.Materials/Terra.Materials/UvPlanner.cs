@@ -105,12 +105,14 @@ public static class UvPlanner
 			}
 		}
 		Vec3 origin = cen + p.U * minU + p.V * minV + p.Normal * minN;
-		if (o == SurfaceOrientation.Floor || o == SurfaceOrientation.Ceiling)
+		// hilly ground (up-facing faces of every slope, no walls) is ground too: it must line up with its neighbours
+		bool ground = o == SurfaceOrientation.Floor || o == SurfaceOrientation.Ceiling || (o == SurfaceOrientation.Mixed && a.AreaFloor + a.AreaSlope >= 0.9 * a.Area);
+		if (ground)
 		{
-			// level ground keeps one pattern across neighbouring objects: anchor on the model origin
+			// level and hilly ground keep one pattern across neighbouring objects: anchor on the model origin
 			origin = new Vec3(0, 0, 0);
 		}
-		if (st.VaryPerObject && o != SurfaceOrientation.Floor && o != SurfaceOrientation.Ceiling)
+		if (st.VaryPerObject && !ground)
 		{
 			double ou;
 			double ov;

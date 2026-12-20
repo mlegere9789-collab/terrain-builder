@@ -313,6 +313,33 @@ public class UvPlannerTests
 	}
 
 	[Fact]
+	public void HillyGroundIsAnchoredOnTheOriginToo()
+	{
+		// two neighbouring pieces of a hillside: ridges of up-facing slopes of several angles, no walls
+		Func<double, Mesh> hill = x0 =>
+		{
+			Mesh m = new Mesh();
+			m.Quad(new[] { x0, 0.0, 0.0 }, new[] { x0 + 5, 0.0, 0.0 }, new[] { x0 + 5, 5.0, 1.0 }, new[] { x0, 5.0, 1.0 });
+			m.Quad(new[] { x0, 5.0, 1.0 }, new[] { x0 + 5, 5.0, 1.0 }, new[] { x0 + 5, 10.0, 6.0 }, new[] { x0, 10.0, 6.0 });
+			m.Quad(new[] { x0, 10.0, 6.0 }, new[] { x0 + 5, 10.0, 6.0 }, new[] { x0 + 5, 15.0, 6.5 }, new[] { x0, 15.0, 6.5 });
+			return m;
+		};
+		Mesh a = hill(0);
+		Mesh b = hill(5);
+		SurfaceAnalysis sa = SurfaceAnalysis.From(a.P, a.T);
+		Assert.Equal(SurfaceOrientation.Mixed, sa.Orientation);
+		MappingPlan pa = PlanFor(a, "grass-lawn", 1.0, new MaterialStyle { VaryPerObject = true }, "A");
+		MappingPlan pb = PlanFor(b, "grass-lawn", 1.0, new MaterialStyle { VaryPerObject = true }, "B");
+		Assert.Equal(0.0, pa.Origin.X, 9);
+		Assert.Equal(0.0, pb.Origin.Y, 9);
+		double ua, va, ub, vb;
+		pa.Uv(5, 7, 3.5, 0, -0.7, 0.7, out ua, out va);
+		pb.Uv(5, 7, 3.5, 0, -0.7, 0.7, out ub, out vb);
+		Assert.Equal(ua, ub, 12);
+		Assert.Equal(va, vb, 12);
+	}
+
+	[Fact]
 	public void BoxMappingPicksTheProjectionByNormal()
 	{
 		Mesh b = Mesh.Box(8, 5, 6, 30);

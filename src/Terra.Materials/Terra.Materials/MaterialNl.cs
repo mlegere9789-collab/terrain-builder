@@ -452,36 +452,36 @@ public static class MaterialNl
 		// size
 		double f = 1.0;
 		Match m;
-		if (Regex.IsMatch(n, @"\b(twice|two times|2 times|2x|double|deux fois|2 fois)\b.*\b(as )?(big|bigger|large|larger|size|grand|grande|gros|plus grand|plus gros|taille)\b") || Regex.IsMatch(n, @"\b(twice as big|twice as large|double the size|deux fois plus grand|deux fois plus gros|deux fois plus grande)\b"))
+		if (Regex.IsMatch(n, @"\b(twice|two times|2 times|2x|double|deux fois|2 fois)\b.*\b(as )?(big|bigger|large|larger|size|grand|grande|gros|plus grand|plus gros|taille)\b", RegexOptions.CultureInvariant) || Regex.IsMatch(n, @"\b(twice as big|twice as large|double the size|deux fois plus grand|deux fois plus gros|deux fois plus grande)\b", RegexOptions.CultureInvariant))
 		{
 			f = 2.0;
 		}
-		else if (Regex.IsMatch(n, @"\b(half the size|half as big|half as large|moitie moins grand|deux fois plus petit|deux fois plus petite|twice as small)\b") || Regex.IsMatch(n, @"\bhalf\b.*\b(size|big|large|smaller)\b") || Regex.IsMatch(n, @"\bmoitie\b.*\b(taille|grand|petit)\b"))
+		else if (Regex.IsMatch(n, @"\b(half the size|half as big|half as large|moitie moins grand|deux fois plus petit|deux fois plus petite|twice as small)\b", RegexOptions.CultureInvariant) || Regex.IsMatch(n, @"\bhalf\b.*\b(size|big|large|smaller)\b", RegexOptions.CultureInvariant) || Regex.IsMatch(n, @"\bmoitie\b.*\b(taille|grand|petit)\b", RegexOptions.CultureInvariant))
 		{
 			f = 0.5;
 		}
-		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:%|percent|pour cent|pourcent)\s*(bigger|larger|more|greater|plus grand|plus grande|plus gros|plus grosse|de plus)")).Success)
+		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:%|percent|pour cent|pourcent)\s*(bigger|larger|more|greater|plus grand|plus grande|plus gros|plus grosse|de plus)", RegexOptions.CultureInvariant)).Success)
 		{
 			f = 1.0 + Number(m.Groups[1].Value) / 100.0;
 		}
-		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:%|percent|pour cent|pourcent)\s*(smaller|less|finer|plus petit|plus petite|moins|de moins)")).Success)
+		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:%|percent|pour cent|pourcent)\s*(smaller|less|finer|plus petit|plus petite|moins|de moins)", RegexOptions.CultureInvariant)).Success)
 		{
 			f = 1.0 - Number(m.Groups[1].Value) / 100.0;
 		}
-		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:times|x|fois)\s*(bigger|larger|as big|as large|plus grand|plus grande|plus gros|plus grosse)")).Success)
+		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:times|x|fois)\s*(bigger|larger|as big|as large|plus grand|plus grande|plus gros|plus grosse)", RegexOptions.CultureInvariant)).Success)
 		{
 			f = Number(m.Groups[1].Value);
 		}
-		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:times|x|fois)\s*(smaller|as small|plus petit|plus petite)")).Success)
+		else if ((m = Regex.Match(n, @"(\d+(?:\.\d+)?)\s*(?:times|x|fois)\s*(smaller|as small|plus petit|plus petite)", RegexOptions.CultureInvariant)).Success)
 		{
 			double d = Number(m.Groups[1].Value);
 			f = d > 0 ? 1.0 / d : 1.0;
 		}
-		else if (Regex.IsMatch(n, @"\b(bigger|larger|enlarge|plus grand|plus grande|plus gros|plus grosse|agrandi|agrandis|agrandir|coarser)\b"))
+		else if (Regex.IsMatch(n, @"\b(bigger|larger|enlarge|plus grand|plus grande|plus gros|plus grosse|agrandi|agrandis|agrandir|coarser)\b", RegexOptions.CultureInvariant))
 		{
 			f = 1.25;
 		}
-		else if (Regex.IsMatch(n, @"\b(smaller|finer|plus petit|plus petite|reduit|reduis|reduire|moins grand)\b"))
+		else if (Regex.IsMatch(n, @"\b(smaller|finer|plus petit|plus petite|reduit|reduis|reduire|moins grand)\b", RegexOptions.CultureInvariant))
 		{
 			f = 0.8;
 		}
@@ -496,52 +496,52 @@ public static class MaterialNl
 		}
 
 		// rotation
-		if ((m = Regex.Match(n, @"\b(?:rotate|rotated|rotation|turn|spin|pivote|pivoter|pivotez|tourne|tourner)\b[^0-9\-]*(-?\d+(?:\.\d+)?)")).Success || (m = Regex.Match(n, @"(-?\d+(?:\.\d+)?)\s*(?:degrees?|degres?|deg)\b")).Success)
+		if ((m = Regex.Match(n, @"\b(?:rotate|rotated|rotation|turn|spin|pivote|pivoter|pivotez|tourne|tourner)\b[^0-9\-]*(-?\d+(?:\.\d+)?)", RegexOptions.CultureInvariant)).Success || (m = Regex.Match(n, @"(-?\d+(?:\.\d+)?)\s*(?:degrees?|degres?|deg)\b", RegexOptions.CultureInvariant)).Success)
 		{
 			it.RotationDeg = Number(m.Groups[1].Value);
 			if (double.IsNaN(it.RotationDeg))
 			{
 				it.RotationDeg = 0.0;
 			}
-			if (Regex.IsMatch(n, @"\b(counter ?clockwise|anticlockwise|sens inverse|sens anti ?horaire|antihoraire)\b"))
+			if (Regex.IsMatch(n, @"\b(counter ?clockwise|anticlockwise|sens inverse|sens anti ?horaire|antihoraire)\b", RegexOptions.CultureInvariant))
 			{
 				it.RotationDeg = Math.Abs(it.RotationDeg);
 			}
-			else if (Regex.IsMatch(n, @"\b(clockwise|sens horaire|horaire)\b"))
+			else if (Regex.IsMatch(n, @"\b(clockwise|sens horaire|horaire)\b", RegexOptions.CultureInvariant))
 			{
 				it.RotationDeg = -Math.Abs(it.RotationDeg);
 			}
 		}
-		else if (Regex.IsMatch(n, @"\b(rotate|rotated|turn the pattern|spin|pivote|pivoter|tourne le motif|vertical|verticaux|verticales|vertically|verticalement)\b"))
+		else if (Regex.IsMatch(n, @"\b(rotate|rotated|turn the pattern|spin|pivote|pivoter|tourne le motif|vertical|verticaux|verticales|vertically|verticalement)\b", RegexOptions.CultureInvariant))
 		{
 			it.RotationDeg = 90.0;
 			it.RotationAssumed = true;
 		}
 
 		// shine
-		if (Regex.IsMatch(n, @"\b(shinier|glossier|more shiny|more glossy|polished|polish|brillant|plus brillant|plus brillante|plus lisse|poli|polir|glossy|shiny)\b"))
+		if (Regex.IsMatch(n, @"\b(shinier|glossier|more shiny|more glossy|polished|polish|brillant|plus brillant|plus brillante|plus lisse|poli|polir|glossy|shiny)\b", RegexOptions.CultureInvariant))
 		{
 			it.RoughnessShift = -0.2;
 		}
-		else if (Regex.IsMatch(n, @"\b(duller|matte|matt|more matte|more matt|less shiny|plus mat|plus mate|mat|mate|moins brillant|moins brillante|satine)\b"))
+		else if (Regex.IsMatch(n, @"\b(duller|matte|matt|more matte|more matt|less shiny|plus mat|plus mate|mat|mate|moins brillant|moins brillante|satine)\b", RegexOptions.CultureInvariant))
 		{
 			it.RoughnessShift = 0.2;
 		}
-		else if (Regex.IsMatch(n, @"\b(rougher|plus rugueux|plus rugueuse|rugueux|rugueuse)\b"))
+		else if (Regex.IsMatch(n, @"\b(rougher|plus rugueux|plus rugueuse|rugueux|rugueuse)\b", RegexOptions.CultureInvariant))
 		{
 			it.RoughnessShift = 0.2;
 		}
 
 		// relief
-		if (Regex.IsMatch(n, @"\b(no relief|without relief|flat|sans relief|aucun relief|a plat)\b"))
+		if (Regex.IsMatch(n, @"\b(no relief|without relief|flat|sans relief|aucun relief|a plat)\b", RegexOptions.CultureInvariant))
 		{
 			it.ReliefOff = true;
 		}
-		else if (Regex.IsMatch(n, @"\b(flatter|less relief|smoother|moins de relief|moins relief|plus plat|plus plate)\b"))
+		else if (Regex.IsMatch(n, @"\b(flatter|less relief|smoother|moins de relief|moins relief|plus plat|plus plate)\b", RegexOptions.CultureInvariant))
 		{
 			it.ReliefFactor = 0.5;
 		}
-		else if (Regex.IsMatch(n, @"\b(more relief|deeper|stronger bump|more bump|more texture|plus de relief|plus relief|plus profond|plus de texture)\b"))
+		else if (Regex.IsMatch(n, @"\b(more relief|deeper|stronger bump|more bump|more texture|plus de relief|plus relief|plus profond|plus de texture)\b", RegexOptions.CultureInvariant))
 		{
 			it.ReliefFactor = 1.5;
 		}
