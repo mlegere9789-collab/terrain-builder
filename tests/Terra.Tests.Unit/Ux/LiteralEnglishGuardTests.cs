@@ -35,7 +35,7 @@ public sealed class LiteralEnglishGuardTests
 		}
 	}
 
-	private sealed record Call(string File, int Line, string Method, string Args);
+	internal sealed record Call(string File, int Line, string Method, string Args);
 
 	/// <summary>The source with comments blanked out (strings kept, same length so offsets agree).</summary>
 	internal static string StripComments(string s)
@@ -163,7 +163,7 @@ public sealed class LiteralEnglishGuardTests
 
 	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox)\(", RegexOptions.CultureInvariant);
 
-	private static List<Call> Calls()
+	internal static List<Call> Calls()
 	{
 		List<Call> list = new List<Call>();
 		foreach (string f in Files())
@@ -257,7 +257,7 @@ public sealed class LiteralEnglishGuardTests
 		}
 	}
 
-	private static List<string> EnglishLiterals(string args)
+	internal static List<string> EnglishLiterals(string args)
 	{
 		string stripped = LocCall.Replace(args, "Loc.T(\"\"");
 		// a dynamic key: Loc.T("city.kind." + x)
