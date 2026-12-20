@@ -86,7 +86,7 @@ public sealed class TerrainStylePreset : TerraCommand
 					GetString val3 = new GetString();
 					val3.AcceptNothing(true);
 					((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSettings.2"));
-					((GetBaseClass)val3).SetDefaultString("My style");
+					((GetBaseClass)val3).SetDefaultString(Terra.Core.Localization.T("cmd.style.default"));
 					if ((int)val3.GetLiteralString() != 13)
 					{
 						return (Result)1;

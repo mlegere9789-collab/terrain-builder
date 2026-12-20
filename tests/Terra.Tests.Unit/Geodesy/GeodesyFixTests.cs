@@ -70,13 +70,12 @@ public class GeodesyFixTests
 		Assert.Contains("EPSG:5703", ex.Message);
 		Assert.DoesNotContain("IGN69 altitudes needs", ex.Message);
 		Assert.DoesNotContain("place fr_ign_RAF20.tif", ex.Message);
-		Assert.Contains("docs/HEIGHT_GRIDS.md", ex.Message);
-		Assert.True(File.Exists(RepoFile("docs/HEIGHT_GRIDS.md")), "the document the message points to must exist");
-		// every file name the message could point to is real
-		foreach (string rel in new[] { "docs/HEIGHT_GRIDS.md" })
-		{
-			Assert.True(File.Exists(RepoFile(rel)), rel);
-		}
+		// QC-1 N-15 / N-20: an end user message names settings and options, not a programmer call or a repository path
+		Assert.DoesNotContain("HeightModels.Register", ex.Message);
+		Assert.DoesNotContain("docs/", ex.Message);
+		Assert.DoesNotContain("ships only the French", ex.Message);
+		Assert.Contains("--height-grid", ex.Message);
+		Assert.True(File.Exists(RepoFile("docs/HEIGHT_GRIDS.md")), "the document about the height grids must exist");
 		string doc = File.ReadAllText(RepoFile("docs/HEIGHT_GRIDS.md"));
 		Assert.Contains("EGM2008", doc);
 		Assert.Contains("NAVD88", doc);

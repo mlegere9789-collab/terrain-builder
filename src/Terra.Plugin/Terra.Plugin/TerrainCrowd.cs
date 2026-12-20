@@ -54,7 +54,7 @@ public sealed class TerrainCrowd : TerraCommand
 		job.Figures = fo;
 		TerraPlugin.Instance.SaveDefaults(job);
 		List<Msg> messages = new List<Msg>();
-		uint undo = doc.BeginUndoRecord("TerrainCrowd");
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.crowd");
 		try
 		{
 			FigureWork.PlaceCrowd(doc, area, fo, 0.0, messages);

@@ -52,6 +52,21 @@ public static class FloraUnits
 		throw new ArgumentException("document units \"" + unitSystemName + "\" have no length (set the model units in Document Properties first)");
 	}
 
+	/// <summary>
+	/// Model units in one metre for a document whose unit system is Rhino's "custom units" (QC-4 m-4): the scale comes from the document (<paramref name="readOk"/> says it was read, <paramref name="metresPerCustomUnit"/> is
+	/// the value). A scale that could not be read, or is zero, negative or not a number, is NOT taken as metres silently: 1 is returned and <paramref name="assumed"/> is true, so that the caller says "metres assumed".
+	/// </summary>
+	public static double UnitsPerMetreOfCustom(bool readOk, double metresPerCustomUnit, out bool assumed)
+	{
+		assumed = false;
+		if (readOk && metresPerCustomUnit > 0.0 && !double.IsInfinity(metresPerCustomUnit) && !double.IsNaN(metresPerCustomUnit))
+		{
+			return 1.0 / metresPerCustomUnit;
+		}
+		assumed = true;
+		return 1.0;
+	}
+
 	public static bool Known(string unitSystemName)
 	{
 		return unitSystemName != null && Metres.ContainsKey(unitSystemName);

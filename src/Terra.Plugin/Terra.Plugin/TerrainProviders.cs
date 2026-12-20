@@ -27,7 +27,16 @@ public sealed class TerrainProviders : TerraCommand
 
 	private static readonly ProviderKind[] Kinds = PlacePlan.Kinds;
 
+	/// <summary>The files the finder downloaded during this run (the wizard adds them to its job; the defaults never keep file lists).</summary>
+	internal static readonly List<string> DownloadedPaths = new List<string>();
+
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
+	{
+		return Run(doc);
+	}
+
+	/// <summary>The finder itself, callable from the wizard's "Find data for my place" as well as from the command.</summary>
+	internal static Result Run(RhinoDoc doc)
 	{
 		Loc.French = Help.French;
 		bool french = Loc.French;
@@ -254,6 +263,7 @@ public sealed class TerrainProviders : TerraCommand
 			if (o.State == DownloadState.Downloaded || o.State == DownloadState.AlreadyHave)
 			{
 				ok++;
+				DownloadedPaths.Add(o.Path);
 				if (!job.Sources.Any(s => string.Equals(s.Path, o.Path, StringComparison.OrdinalIgnoreCase)))
 				{
 					TerraApi.AddSource(job, o.Path);

@@ -28,19 +28,19 @@ public static class RhinoAoi
 		error = "";
 		if (!crv.IsClosed)
 		{
-			error = "The curve is not closed. Pick a closed curve (or close it first).";
+			error = Terra.Core.Localization.T("rhino.aoi.notclosed");
 			return false;
 		}
 		Plane val = default(Plane);
 		if (!crv.TryGetPlane(out val, Math.Max(tolerance, 1E-06)))
 		{
-			error = "The curve is not planar. Pick a planar closed curve (it is used as seen from above).";
+			error = Terra.Core.Localization.T("rhino.aoi.notplanar");
 			return false;
 		}
 		Vector3d zAxis = val.ZAxis;
 		if (Math.Abs(zAxis.Z) < 0.5)
 		{
-			error = "The curve stands on its side (its plane is nearly vertical). Pick a curve that lies roughly flat, as seen from above.";
+			error = Terra.Core.Localization.T("rhino.aoi.side");
 			return false;
 		}
 		try
@@ -59,7 +59,7 @@ public static class RhinoAoi
 					double item = tuple.X;
 					double item2 = tuple.Y;
 					double num = ((xf.Scale == 0.0) ? 1.0 : xf.Scale);
-					aoi = Aoi.Circle(item, item2, val2.Radius / num, "Rhino circle");
+					aoi = Aoi.Circle(item, item2, val2.Radius / num, Terra.Core.Localization.T("rhino.aoi.circle"));
 					return true;
 				}
 			}
@@ -69,7 +69,7 @@ public static class RhinoAoi
 				PolylineCurve val4 = crv.ToPolyline(0, 0, RhinoMath.ToRadians(2.0), 0.0, 0.0, Math.Max(tolerance, 1E-06) * 0.25, 0.0, 0.0, true);
 				if (val4 == null || !((Curve)val4).TryGetPolyline(out val3))
 				{
-					error = "The curve could not be turned into a polygon.";
+					error = Terra.Core.Localization.T("rhino.aoi.polygon");
 					return false;
 				}
 			}
@@ -81,7 +81,7 @@ public static class RhinoAoi
 				list.Add(item3);
 				list.Add(item4);
 			}
-			aoi = AoiFactory.FromRing(list.ToArray(), "Rhino curve");
+			aoi = AoiFactory.FromRing(list.ToArray(), Terra.Core.Localization.T("rhino.aoi.curve"));
 			return true;
 		}
 		catch (TerraException ex)
@@ -127,7 +127,7 @@ public static class RhinoAoi
 			}
 			if (val == null)
 			{
-				error = "The surface has no closed outline (all edges must join into a loop).";
+				error = Terra.Core.Localization.T("rhino.aoi.nooutline");
 				return false;
 			}
 			return TryFromCurve(val, xf, tolerance, out aoi, out error);
@@ -169,7 +169,7 @@ public static class RhinoAoi
 						return TryFromBrep(made, xf, tolerance, out aoi, out error);
 					}
 				}
-				return Fail(out aoi, out error, "Pick a closed planar curve, a surface or a polysurface.");
+				return Fail(out aoi, out error, Terra.Core.Localization.T("rhino.aoi.pick"));
 			}
 			return TryFromBrep(val2, xf, tolerance, out aoi, out error);
 		}

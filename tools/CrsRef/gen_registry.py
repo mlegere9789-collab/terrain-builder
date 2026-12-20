@@ -15,12 +15,19 @@ geog   every non-deprecated EPSG geographic 2D/3D CRS (datum name, ellipsoid, pr
 vert   vertical CRS (unit, direction, area of use and "dt" = the EPSG vertical datum code: two CRS with the same "dt" are the
        same datum in different units, so converting between them is a pure unit change, no grid needed).
 comp   compound CRS (horizontal, vertical, name).
+geog/proj "oi"   (optional) the datum's operations in the order PROJ lists them for THIS CRS (PROJ restricts and sorts the operations of a
+       CRS by that CRS's own area of use): indices into ops[datum].  The operations not listed follow as a second tier that only applies
+       where no listed one covers the point.  Without "oi" the datum's own order is used.  (audit QC-1 N-1: Accra / TM 1 NW, Carthage ...)
+unsupported   projected CRS that are valid EPSG definitions but use a projection method Terra has not implemented: code -> [name, EPSG
+       method name] (audit QC-1 N-14: reported as "not implemented yet", not as "unknown").
 ops    DATUM SHIFTS TO WGS 84, ONE LIST PER DATUM, EACH ENTRY WITH ITS OWN AREA OF USE.   (fixes audit finding F-01/F-02)
        ops[key] = [ [ [tx,ty,tz,rx,ry,rz,ds], accuracy_m, [west,south,east,north], "EPSG operation name", kind, flags ], ... ]
        Entries are in PROJ's own preference order and Terra selects exactly as PROJ's pj_get_suggested_operation does (src/4D_api.cpp):
        walking the list, the first operation whose area contains the point is taken; a later one replaces it only when it is not an
        offshore area (flags & 1) and has a smaller stated accuracy, or an equal accuracy and a smaller area (and the current one is
-       not a "priority" operation, flags & 2).  No operation contains the point: ballpark (zero shift, accuracy unknown).  West > east means the area crosses the antimeridian.  accuracy -1 = the
+       not a "priority" operation, flags & 2; flags & 4 = PROJ's `exact` Helmert, the full rotation matrix Rz.Ry.Rx instead of the
+       small-angle form: Saba, Sint Eustatius and other operations with rotations of hundreds of arc-seconds).  No operation contains the
+       point: ballpark (the geographic coordinates are kept, accuracy unknown).  West > east means the area crosses the antimeridian.  accuracy -1 = the
        EPSG operation has no stated accuracy.  The parameters are the position-vector Helmert (EPSG 9606; translations in
        metres, rotations in arc-seconds, scale in ppm) that Terra applies in the geocentric domain.
        kind: "h"  the exact parameters of one EPSG Helmert / geocentric-translation operation,
@@ -29,7 +36,11 @@ ops    DATUM SHIFTS TO WGS 84, ONE LIST PER DATUM, EACH ENTRY WITH ITS OWN AREA 
              "e"  WGS 84-equivalent frame (see below): zero shift with a stated accuracy, because PROJ itself only has a
                   ballpark (zero) transformation for it.
        Operations that need a grid file (NADCON, NTv2, OSTN15, RAF, ...) are not included: Terra only ships the French
-       grids, and a Helmert in the same area is listed instead whenever EPSG has one.
+       grids, and a Helmert in the same area is listed instead whenever EPSG has one.  Operations that PROJ finds only as a
+       concatenation through another datum (PD/83 or RD/83 to ETRS89, then ETRS89 to WGS 84; the direct operation needs a grid, so
+       the TransformerGroup of the CRS lists nothing) are looked up with a small area of interest and listed as 7-parameter fits or
+       exact Helmert (audit QC-1 N-1).  The prime-meridian variants of a datum (Monte Mario (Rome), Bogota 1975 (Bogota), ...) share the
+       operations of the Greenwich datum of the same name; their stated accuracy is raised to the difference PROJ itself shows (N-13).
 WGS 84-equivalent frames: a geographic CRS that PROJ transforms to WGS 84 only by a ballpark (zero) offset, whose ellipsoid
        is GRS 1980 / WGS 84 / CGCS2000 (a = 6378137 m, 1/f within 0.001 of 298.2572) and whose prime meridian is Greenwich, is a
        modern geocentric frame (ITRFxx, IGS, ETRS89 realisations, NAD83 realisations, CGCS2000, SIRGAS realisations, the Danish and
@@ -41,13 +52,14 @@ import gzip, json, math, os, sqlite3, sys, warnings, re
 import numpy as np
 import pyproj
 from pyproj.transformer import TransformerGroup, Transformer
+from pyproj.aoi import AreaOfInterest
 
 warnings.simplefilter("ignore")
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_OUT = os.path.join(ROOT, "src", "Terra.Geodesy", "epsg_registry.json.gz")
 
-SUPPORTED = {"tmerc", "lcc", "utm", "aea", "stere", "cass", "omerc", "laea", "sterea", "merc", "krovak", "somerc", "cea", "eqc"}
+SUPPORTED = {"tmerc", "lcc", "utm", "aea", "stere", "cass", "omerc", "laea", "sterea", "merc", "krovak", "somerc", "cea", "eqc", "poly", "eqearth"}
 KEEP = {"proj", "x_0", "y_0", "lat_0", "lon_0", "k", "lat_1", "zone", "lat_2", "south", "k_0", "alpha", "lat_ts", "axis", "gamma",
         "lonc", "no_uoff", "R", "R_A"}
 DENY = {"ellps", "units", "to_meter", "datum", "no_defs", "type", "towgs84", "pm", "a", "b", "rf", "es", "f", "nadgrids",
@@ -62,6 +74,35 @@ DB = os.path.join(pyproj.datadir.get_data_dir(), "proj.db")
 def r(x, n=12):
     v = round(float(x), n)
     return int(v) if v == int(v) and abs(v) < 1e15 else v
+
+
+def west_lcc(cr):
+    """EPSG "Lambert Conic Conformal (West Orientated)" (method 9826, one standard parallel) has no PROJ string in pyproj: the same conic with the easting
+    axis pointing west.  Terra's axis mapping flips the whole easting, so the false easting is stored with the opposite sign
+    (Westing = FE - rho sin(theta)  ==  -(-FE + rho sin(theta)))."""
+    co = cr.coordinate_operation
+    if co is None or co.method_name != "Lambert Conic Conformal (West Orientated)":
+        return None
+    v = {}
+    for p in co.params:
+        n = p.name.lower()
+        f = p.unit_conversion_factor
+        if n.startswith("latitude of natural origin"):
+            v["lat_0"] = p.value * (180.0 / math.pi if p.unit_name == "radian" else 1.0) * (0.9 if p.unit_name == "grad" else 1.0)
+        elif n.startswith("longitude of natural origin"):
+            v["lon_0"] = p.value * (180.0 / math.pi if p.unit_name == "radian" else 1.0) * (0.9 if p.unit_name == "grad" else 1.0)
+        elif n.startswith("scale factor"):
+            v["k_0"] = p.value
+        elif n.startswith("false easting"):
+            v["x_0"] = -p.value * f
+        elif n.startswith("false northing"):
+            v["y_0"] = p.value * f
+    if "lat_0" not in v or "lon_0" not in v:
+        return None
+    v["lat_1"] = v["lat_0"]
+    v.setdefault("k_0", 1.0)
+    v["proj"] = "lcc"
+    return v
 
 
 def area(crs):
@@ -160,7 +201,7 @@ def exact_helmert(defn, src_ell_a, src_ell_rf):
     c0, h, c1 = st
     if c0["inv"] or h["inv"] or not c1["inv"] or c1.get("ellps") != "WGS84":
         return None
-    allowed = ("proj", "inv", "x", "y", "z", "rx", "ry", "rz", "s", "convention")
+    allowed = ("proj", "inv", "x", "y", "z", "rx", "ry", "rz", "s", "convention", "exact")
     if h.get("proj") == "molobadekas":
         allowed += ("px", "py", "pz")
     for k in h:
@@ -202,10 +243,21 @@ def sample_points(bbox, n=7):
     return lo, la.ravel()
 
 
-def apply7(p, X):
+def rot_exact(rx, ry, rz):
+    """PROJ's `exact` rotation (position-vector sign): Rz(rz) . Ry(ry) . Rx(rx); its first-order form is the usual small-angle matrix."""
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Rz @ Ry @ Rx
+
+
+def apply7(p, X, exact=False):
     tx, ty, tz, rx, ry, rz, ds = p
     rx, ry, rz = rx * ARCSEC, ry * ARCSEC, rz * ARCSEC
     k = 1 + ds * 1e-6
+    if exact:
+        return np.array([tx, ty, tz]) + k * (X @ rot_exact(rx, ry, rz).T)
     x, y, z = X[:, 0], X[:, 1], X[:, 2]
     return np.stack([tx + k * (x - rz * y + ry * z), ty + k * (rz * x + y - rx * z), tz + k * (-ry * x + rx * y + z)], axis=1)
 
@@ -245,75 +297,191 @@ def three_d(tr):
         return tr
 
 
-def residual_of_exact(p, src_ell, bbox, tr):
+def residual_of_exact(p, src_ell, bbox, tr, exact=False):
     lo, la = sample_points(bbox, 4)
     h = np.full_like(lo, 150.0)
     X = geocentric(src_ell[0], src_ell[1], lo, la, h)
     olo, ola, oh = three_d(tr).transform(lo, la, h)
     Y = geocentric(6378137.0, 298.257223563, np.array(olo), np.array(ola), np.array(oh))
-    return np.linalg.norm(apply7(p, X) - Y, axis=1).max()
+    return np.linalg.norm(apply7(p, X, exact) - Y, axis=1).max()
 
 
 def tidy(p):
     return [r(v, 6) for v in p]
 
 
+AXIS_SUFFIX = " (with axis order normalized for visualization)"
+
+
+def step_key(tr, projected=False):
+    """Stable identity of a PROJ operation inside its datum: the names of its steps (without the axis swaps and, for a projected CRS, the
+    projection step), and the name of its area of use.  The same operation has the same key whether it was asked for through the datum's
+    geographic CRS or through a projected CRS of that datum."""
+    steps = [o.name for o in (tr.operations or [])]
+    steps = [n for n in steps if not n.startswith("axis order change")]
+    if projected and steps:
+        steps = steps[1:]
+    ao = tr.area_of_use
+    return "+".join(steps) + "|" + (ao.name if ao is not None else "")
+
+
+def entry_from(tr, src_ell, stats):
+    """One registry operation entry from a PROJ transformer (Helmert, geocentric translation, concatenation = 7-parameter fit), or None."""
+    ao = tr.area_of_use
+    if ao is None:
+        return None
+    bbox = [r(ao.west, 6), r(ao.south, 6), r(ao.east, 6), r(ao.north, 6)]
+    defn = tr.definition or ""
+    if re.search(r"grid|deformation|tinshift", defn):
+        stats["skipped"] += 1
+        return None
+    acc = tr.accuracy
+    res = 0.0
+    kind = "h"
+    exact = False
+    if defn.strip().startswith("proj=noop"):
+        p = [0.0] * 7
+    else:
+        p = exact_helmert(defn, src_ell[0], src_ell[1])
+        exact = re.search(r"\bexact\b", defn) is not None
+        if p is not None:
+            res = residual_of_exact(p, src_ell, bbox, tr, exact)
+            if res > 0.01:
+                p = None
+        if p is None:
+            try:
+                p, res = fit7(src_ell, bbox, tr)
+            except Exception:
+                stats["skipped"] += 1
+                return None
+            kind = "f"
+            if res > FIT_TOLERANCE_M:
+                stats["skipped"] += 1
+                return None
+            if acc >= 0:
+                acc = math.hypot(acc, res)
+    stats["maxres"] = max(stats["maxres"], float(res))
+    name = (tr.name or "").replace(AXIS_SUFFIX, "")
+    if name == "pipeline" or not name:
+        name = tr.description.replace(AXIS_SUFFIX, "")
+    if kind == "f" and res >= 0.001:
+        name += " [7-parameter fit, residual %.3g m]" % res
+    flags = (4 if (kind == "h" and exact) else 0) | (1 if "- offshore" in (ao.name or "") else 0) | (2 if re.search(r"NAD83 to NAD83\(HARN\) \((47|48|49|50)\)|GDA94 to WGS 84 \(1\)|GDA2020 to WGS 84 \(2\)", tr.name or "") else 0)
+    stats[kind] += 1
+    return [tidy(p), r(acc, 3), bbox, name[:220], kind, flags]
+
+
+def inner_box(ao):
+    """A small area of interest in the middle of an area of use (PROJ then picks the operation that is valid there)."""
+    w, s, e, n = ao.west, ao.south, ao.east, ao.north
+    if w > e:
+        e += 360.0
+    cx, cy = (w + e) / 2.0, (s + n) / 2.0
+    dx, dy = (e - w) * 0.1, (n - s) * 0.1
+    cx = ((cx + 180.0) % 360.0) - 180.0
+    return AreaOfInterest(cx - dx, cy - dy, cx + dx, cy + dy)
+
+
 def build_ops(rep_code, src_ell, equiv_ok):
     """Ordered operation list for one datum, using its Greenwich-based representative CRS (3D, so PROJ's pipelines are true
-    geocentric operations that keep the height)."""
-    out, stats = [], {"h": 0, "f": 0, "e": 0, "skipped": 0, "maxres": 0.0}
+    geocentric operations that keep the height).  Returns (entries, keys, stats); keys[i] identifies entries[i] (see step_key).
+
+    Operations that PROJ finds only as a concatenation through another datum (PD/83 or RD/83 to ETRS89, then ETRS89 to WGS 84: the
+    direct operation needs a grid, so TransformerGroup lists nothing) are looked up with a small area of interest in the middle of
+    each unavailable operation's area, which is what Transformer.from_crs does for a point there (audit QC-1 N-1)."""
+    out, keys, stats = [], [], {"h": 0, "f": 0, "e": 0, "skipped": 0, "maxres": 0.0}
     try:
         src = pyproj.CRS.from_epsg(int(rep_code)).to_3d()
         grp = TransformerGroup(src, pyproj.CRS.from_epsg(4979), always_xy=True, allow_ballpark=False)
     except Exception:
         grp = None
+        src = None
+    trs = list(grp.transformers) if grp is not None else []
     if grp is not None:
-        for tr in grp.transformers:
-            ao = tr.area_of_use
+        seen = set()
+        for u in grp.unavailable_operations:
+            ao = u.area_of_use
             if ao is None:
                 continue
-            bbox = [r(ao.west, 6), r(ao.south, 6), r(ao.east, 6), r(ao.north, 6)]
-            defn = tr.definition or ""
-            if re.search(r"grid|deformation|tinshift", defn):
-                stats["skipped"] += 1
+            try:
+                t = Transformer.from_crs(src, pyproj.CRS.from_epsg(4979), always_xy=True, area_of_interest=inner_box(ao))
+            except Exception:
                 continue
-            acc = tr.accuracy
-            res = 0.0
-            kind = "h"
-            if defn.strip().startswith("proj=noop"):
-                p = [0.0] * 7
-            else:
-                p = exact_helmert(defn, src_ell[0], src_ell[1])
-                if p is not None:
-                    res = residual_of_exact(p, src_ell, bbox, tr)
-                    if res > 0.01:
-                        p = None
-                if p is None:
-                    try:
-                        p, res = fit7(src_ell, bbox, tr)
-                    except Exception:
-                        stats["skipped"] += 1
-                        continue
-                    kind = "f"
-                    if res > FIT_TOLERANCE_M:
-                        stats["skipped"] += 1
-                        continue
-                    if acc >= 0:
-                        acc = math.hypot(acc, res)
-            stats["maxres"] = max(stats["maxres"], float(res))
-            name = (tr.name or "").replace(" (with axis order normalized for visualization)", "")
-            if name == "pipeline" or not name:
-                name = tr.description.replace(" (with axis order normalized for visualization)", "")
-            if kind == "f" and res >= 0.001:
-                name += " [7-parameter fit, residual %.3g m]" % res
-            flags = (1 if "- offshore" in (ao.name or "") else 0) | (2 if re.search(r"NAD83 to NAD83\(HARN\) \((47|48|49|50)\)|GDA94 to WGS 84 \(1\)|GDA2020 to WGS 84 \(2\)", tr.name or "") else 0)
-            out.append([tidy(p), r(acc, 3), bbox, name[:220], kind, flags])
-            stats[kind] += 1
+            d = t.definition or ""
+            if t.area_of_use is None or d.strip().startswith("proj=noop") or re.search(r"grid|deformation|tinshift", d):
+                continue
+            k = step_key(t)
+            if k in seen:
+                continue
+            seen.add(k)
+            trs.append(t)
+    for tr in trs:
+        e = entry_from(tr, src_ell, stats)
+        if e is None:
+            continue
+        k = step_key(tr)
+        if k in keys:
+            continue
+        out.append(e)
+        keys.append(k)
     if not out and equiv_ok:
         out.append([[0, 0, 0, 0, 0, 0, 0], EQUIV_ACCURACY_M, [-180, -90, 180, 90],
                     "WGS 84-equivalent frame (PROJ: ballpark): zero shift, accuracy about %g m" % EQUIV_ACCURACY_M, "e", 0])
+        keys.append("equiv")
         stats["e"] += 1
-    return out, stats
+    return out, keys, stats
+
+
+def calibrate_variant(entries, sib_rep, members):
+    """A prime-meridian variant of a datum (Monte Mario (Rome), Bogota 1975 (Bogota), Segara (Jakarta) ...) shares the operations of the
+    Greenwich datum of the same name.  PROJ's own result for the variant can differ from that of the Greenwich datum (it may find only
+    a different operation in the WGS 84 -> variant direction), so the stated accuracy is raised to the largest difference PROJ shows
+    inside each operation's area of use: the figure must not be smaller than what an independent implementation gives (audit QC-1 N-13).
+    members = [(geographic CRS code, prime meridian degrees)]."""
+    t_g = Transformer.from_crs(4326, int(sib_rep), always_xy=True)
+    t_m = [(Transformer.from_crs(4326, int(c), always_xy=True), pm) for c, pm in members]
+    out = []
+    for e in entries:
+        e2 = list(e)
+        if e[1] >= 0 and e[4] != "e":
+            lo, la = sample_points(e[2], 5)
+            gx, gy = t_g.transform(lo, la)
+            d = 0.0
+            for t, pm in t_m:
+                mx, my = t.transform(lo, la)
+                dlo = ((np.asarray(mx) + pm - np.asarray(gx) + 180.0) % 360.0) - 180.0
+                dist = np.hypot(dlo * 111320.0 * np.cos(np.radians(la)), (np.asarray(my) - np.asarray(gy)) * 110574.0)
+                dist = dist[np.isfinite(dist)]
+                if dist.size:
+                    d = max(d, float(dist.max()))
+            if d > e[1]:
+                e2[1] = r(math.hypot(e[1], d), 3)
+                e2[3] = (e[3] + " [accuracy raised to %.3g m: PROJ's own result for this prime meridian differs by that much]" % d)[:260]
+        out.append(e2)
+    return out
+
+
+def crs_order(code, keys, projected):
+    """PROJ's own list of operations for THIS CRS (restricted and sorted by the CRS's area of use), as indices into the datum's list
+    `keys`; None when it is the datum's list as it is, or when PROJ lists nothing available for the CRS."""
+    try:
+        cr = pyproj.CRS.from_epsg(int(code))
+        grp = TransformerGroup(cr, pyproj.CRS.from_epsg(4979), always_xy=True, allow_ballpark=False)
+    except Exception:
+        return None
+    idx = []
+    for tr in grp.transformers:
+        try:
+            k = step_key(tr, projected)
+        except Exception:
+            continue
+        if k in keys:
+            i = keys.index(k)
+            if i not in idx:
+                idx.append(i)
+    if not idx or idx == list(range(len(keys))):
+        return None
+    return idx
 
 
 def main():
@@ -325,17 +493,19 @@ def main():
 
     # ---- projected
     proj = {}
+    unsupported = {}
     for (code,) in db.execute("select code from projected_crs where auth_name='EPSG' and deprecated=0 order by cast(code as integer)"):
         code = str(code)
         cr = pyproj.CRS.from_epsg(int(code))
         try:
             pd = cr.to_dict()
         except Exception:
-            continue
-        if pd.get("proj") not in SUPPORTED:
-            continue
+            pd = west_lcc(cr) or {}
         q = {k: v for k, v in pd.items() if k not in DENY}
-        if any(k not in KEEP for k in q):
+        if pd.get("proj") not in SUPPORTED or any(k not in KEEP for k in q):
+            # a valid EPSG projected CRS whose projection method Terra has not implemented: remembered so that the message can say so
+            co = cr.coordinate_operation
+            unsupported[code] = [cr.name, (co.method_name if co is not None else "") or pd.get("proj", "")]
             continue
         g = cr.geodetic_crs
         if g is None or g.to_epsg() is None:
@@ -384,6 +554,8 @@ def main():
         if any(geog[m]["pm"] == 0 for m in members):
             greenwich.setdefault(dname_of[dcode], dcode)
     pending = []
+    keys_of = {}
+    rep_of = {}
     for dcode, members in sorted(datum_members.items(), key=lambda kv: int(kv[0])):
         cand = [m for m in members if geog[m]["pm"] == 0 and geog[m]["dim"] == 2] or [m for m in members if geog[m]["pm"] == 0]
         if not cand:
@@ -392,13 +564,15 @@ def main():
         rep = cand[0]
         ee = reg["ellipsoids"][geog[rep]["e"]]
         equiv = (abs(ee[1] - 6378137.0) < 0.01 and abs(ee[2] - 298.2572) < 0.001)
-        lst, st = build_ops(rep, (ee[1], ee[2]), equiv)
+        lst, lkeys, st = build_ops(rep, (ee[1], ee[2]), equiv)
         for k in ("h", "f", "e", "skipped"):
             stats_all[k] += st[k]
         stats_all["maxres"] = max(stats_all["maxres"], st["maxres"])
         stats_all["datums"] += 1
         if lst:
             ops[dcode] = lst
+            keys_of[dcode] = lkeys
+            rep_of[dcode] = rep
         else:
             stats_all["no_ops"] += 1
         for m in members:
@@ -411,6 +585,11 @@ def main():
         key = sib if sib in ops else None
         if key is None:
             stats_all["no_ops"] += 1
+        else:
+            mem = [(m, geog[m]["pm"]) for m in datum_members[dcode] if geog[m]["dim"] == 2]
+            ops[dcode] = calibrate_variant(ops[sib], rep_of[sib], mem)
+            keys_of[dcode] = keys_of[sib]
+            key = dcode
         for m in datum_members[dcode]:
             geog[m]["o"] = key
     for dcode, members in datum_members.items():
@@ -428,6 +607,25 @@ def main():
     for e in geog.values():
         if e["o"] is None:
             del e["o"]
+    # per-CRS order: PROJ restricts and sorts the operations of a CRS by that CRS's own area of use (a projected CRS differs from its
+    # geographic CRS), and pj_get_suggested_operation walks that list; "oi" = the datum's operations in the CRS's order (audit QC-1 N-1)
+    n_oi = 0
+    for code, e in geog.items():
+        keys = keys_of.get(e.get("o"))
+        if keys and len(keys) > 1:
+            oi = crs_order(code, keys, False)
+            if oi:
+                e["oi"] = oi
+                n_oi += 1
+    for code, e in proj.items():
+        o = geog[e["g"]].get("o")
+        keys = keys_of.get(o)
+        if keys and len(keys) > 1:
+            oi = crs_order(code, keys, True)
+            if oi:
+                e["oi"] = oi
+                n_oi += 1
+    print("per-CRS operation orders: %d" % n_oi)
     # sort ops dict by numeric key for determinism
     reg["ops"] = {k: ops[k] for k in sorted(ops, key=int)}
     reg["geog"] = geog
@@ -459,7 +657,8 @@ def main():
     reg["comp"] = comp
 
     # ---- write (sorted keys, compact): deterministic
-    reg = {k: reg[k] for k in ("about", "proj_version", "comp", "ellipsoids", "ellps", "geog", "ops", "proj", "vert")}
+    reg["unsupported"] = unsupported
+    reg = {k: reg[k] for k in ("about", "proj_version", "comp", "ellipsoids", "ellps", "geog", "ops", "proj", "unsupported", "vert")}
     raw = json.dumps(reg, sort_keys=False, separators=(",", ":"), ensure_ascii=True).encode("ascii")
     with open(outp, "wb") as fh:
         with gzip.GzipFile(fileobj=fh, mode="wb", mtime=0, compresslevel=9) as gz:

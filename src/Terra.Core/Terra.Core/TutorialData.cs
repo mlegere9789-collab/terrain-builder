@@ -14,6 +14,11 @@ public static class TutorialData
 
 	public static IEnumerable<string> Candidates(string startDir, int maxLevels = 8)
 	{
+		return Candidates(startDir, FileName, maxLevels);
+	}
+
+	public static IEnumerable<string> Candidates(string startDir, string fileName, int maxLevels = 8)
+	{
 		if (string.IsNullOrEmpty(startDir))
 		{
 			yield break;
@@ -21,7 +26,7 @@ public static class TutorialData
 		string dir = startDir;
 		for (int i = 0; i <= maxLevels; i++)
 		{
-			yield return Path.Combine(dir, "tutorial", "E-1027_MNT_300m.tif");
+			yield return Path.Combine(dir, "tutorial", fileName);
 			string directoryName = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
 			if (directoryName == null || directoryName.Length == 0)
 			{
@@ -33,7 +38,12 @@ public static class TutorialData
 
 	public static string? FindShipped(string startDir, int maxLevels = 8)
 	{
-		foreach (string item in Candidates(startDir, maxLevels))
+		return FindShipped(startDir, FileName, maxLevels);
+	}
+
+	public static string? FindShipped(string startDir, string fileName, int maxLevels = 8)
+	{
+		foreach (string item in Candidates(startDir, fileName, maxLevels))
 		{
 			try
 			{
@@ -51,7 +61,13 @@ public static class TutorialData
 
 	public static string? Resolve(string startDir, Func<Stream?> embedded, string tempRoot, out string how, int maxLevels = 8)
 	{
-		string text = FindShipped(startDir, maxLevels);
+		return Resolve(startDir, FileName, embedded, tempRoot, out how, maxLevels);
+	}
+
+	/// <summary>The path of a tutorial file: next to the plug-in (folder "tutorial") or, failing that, a copy written from the embedded resource into the temporary folder.</summary>
+	public static string? Resolve(string startDir, string fileName, Func<Stream?> embedded, string tempRoot, out string how, int maxLevels = 8)
+	{
+		string text = FindShipped(startDir, fileName, maxLevels);
 		if (text != null)
 		{
 			how = "shipped";
@@ -66,7 +82,7 @@ public static class TutorialData
 				return null;
 			}
 			string text2 = Path.Combine(tempRoot, "TerrainBuilder", "tutorial");
-			string text3 = Path.Combine(text2, "E-1027_MNT_300m.tif");
+			string text3 = Path.Combine(text2, fileName);
 			Directory.CreateDirectory(text2);
 			if (stream.CanSeek && File.Exists(text3) && new FileInfo(text3).Length == stream.Length)
 			{

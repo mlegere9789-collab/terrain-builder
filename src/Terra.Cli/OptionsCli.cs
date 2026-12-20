@@ -46,7 +46,7 @@ internal static class OptionsCli
 				text = a[i + 1];
 			}
 		}
-		string text2 = Terra.Core.Manual.BuildHtml(lang, typeof(Job).Assembly.GetName().Version?.ToString(3) ?? "1.0.0");
+		string text2 = Terra.Core.Manual.BuildHtml(lang, Terra.Core.ProductVersion.Short);
 		if (text.Length == 0)
 		{
 			Console.Write(text2);

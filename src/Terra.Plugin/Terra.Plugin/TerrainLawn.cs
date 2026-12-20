@@ -141,7 +141,7 @@ public sealed class TerrainLawn : TerraCommand
 		LawnSpec spec = sv.ToLawnSpec(latitude, DateTime.Today, outline, holes, null);
 		FloraRecord rec = FloraObjects.RecordFor(spec, sv, latitude);
 		rec.Seed = spec.Seed;
-		uint undo = doc.BeginUndoRecord(Loc.T("flora.cmd.undo.lawn"));
+		uint undo = UndoRecord.Begin(doc, "flora.cmd.undo.lawn");
 		try
 		{
 			FloraObjects.AddLawn(doc, res, rec, terrain.Stamp, upm);

@@ -286,7 +286,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 						GetString val8 = new GetString();
 						val8.AcceptNothing(true);
 						((GetBaseClass)val8).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainBuild.7"));
-						((GetBaseClass)val8).SetDefaultString("Area " + (job.DataOps.Areas.Count + 2));
+						((GetBaseClass)val8).SetDefaultString(Terra.Core.Localization.F("name.area", job.DataOps.Areas.Count + 2));
 						if ((int)val8.GetLiteralString() == 13)
 						{
 							job.DataOps.Areas.Add(new AreaSpec

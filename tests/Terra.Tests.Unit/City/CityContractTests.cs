@@ -450,7 +450,7 @@ public class CityShellGuardTests
 			Assert.Contains("NativeStage.Run(", text);
 			Assert.Contains("CityBuilder.", text);
 			// the build is inside the worker lambda, the document is touched after it
-			Assert.True(text.IndexOf("NativeStage.Run(", StringComparison.Ordinal) < text.IndexOf("doc.BeginUndoRecord", StringComparison.Ordinal), f);
+			Assert.True(text.IndexOf("NativeStage.Run(", StringComparison.Ordinal) < text.IndexOf("UndoRecord.Begin(doc", StringComparison.Ordinal), f);
 		}
 		foreach (string f in RepoFiles.ShellFiles().Concat(RepoFiles.LibraryFiles().Select((string p) => p.Substring(RepoFiles.Root.Length + 1))))
 		{

@@ -227,6 +227,8 @@ public static class PhotoCrs
 		case "WGS 84":
 			return "EPSG:4326";
 		case "RGF93":
+			// RGF93 is a datum (a frame), not one projection: latitude and longitude on it; the Lambert-93 grid has to be named
+			return "EPSG:4171";
 		case "LAMBERT93":
 		case "LAMBERT-93":
 			return "EPSG:2154";

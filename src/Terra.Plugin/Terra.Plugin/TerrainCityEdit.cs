@@ -34,7 +34,7 @@ public sealed class TerrainCityEdit : TerraCommand
 		}
 		CityEditor editor = new CityEditor(model);
 		bool fromDoc = CityCommands.StoredFromDocument(doc);
-		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.cityEdit"));
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.cityEdit");
 		try
 		{
 			while (true)

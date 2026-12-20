@@ -159,7 +159,7 @@ public static class LocationParser
 			(double, double) tuple2 = TwoNumbers(match2.Groups[2].Value);
 			return Projected(crs, tuple2.Item1, tuple2.Item2, $"EPSG:{num} projected", notes);
 		}
-		Match match3 = Regex.Match(text, "^(?:l\\s*-?\\s*93|lambert\\s*-?\\s*93|rgf\\s*93|lambert93)\\b\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+		Match match3 = Regex.Match(text, "^(?:l\\s*-?\\s*93|lambert\\s*-?\\s*93|lambert93)\\b\\s*[:,;]?\\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 		if (match3.Success)
 		{
 			(double, double) tuple3 = TwoNumbers(match3.Groups[1].Value);
@@ -317,7 +317,7 @@ public static class LocationParser
 		};
 	}
 
-	/// <summary>The grid system of a point: its UTM zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude, or the universal polar stereographic grid beyond 84 N and 80 S. The same answer as <see cref="UtmZones.EpsgFor"/>, so every command gives one grid for one point.</summary>
+	/// <summary>The grid system of a point: its WGS 84 UTM zone (with the Norway and Svalbard exceptions), north or south by the sign of the latitude, and the universal polar stereographic grid (EPSG:5041 / 5042) beyond 84 N and 80 S, where UTM is not defined (the same rule as the pipeline's UtmZones.EpsgFor).</summary>
 	public static string AutoUtmId(double lat, double lon)
 	{
 		return UtmZones.EpsgFor(lat, lon);
@@ -364,7 +364,7 @@ public static class LocationParser
 			notes.Add("Datum shift accuracy about " + crsTransformer.AccuracyM.ToString("0.#", Inv) + " m.");
 		}
 		(double x2, double y2) = crs.Id == "EPSG:2154" ? (x, y) : LambertExtra(num3, num2);
-		return new LocationFix(num3, num2, x2, y2, format, $"{crs.Id} {x.ToString("0.###", Inv)}, {y.ToString("0.###", Inv)}  ->  {num3.ToString("0.000000", Inv)} N, {num2.ToString("0.000000", Inv)} E", notes)
+		return new LocationFix(num3, num2, x2, y2, format, $"{crs.Id} {x.ToString("0.###", Inv)}, {y.ToString("0.###", Inv)}  ->  {Math.Abs(num3).ToString("0.000000", Inv)} {(num3 < 0.0 ? "S" : "N")}, {Math.Abs(num2).ToString("0.000000", Inv)} {(num2 < 0.0 ? "W" : "E")}", notes)
 		{
 			Crs = crs.Id,
 			CrsX = x,

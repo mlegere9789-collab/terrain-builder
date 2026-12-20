@@ -237,7 +237,7 @@ public sealed class ResultDialog : Dialog<string>
 			Title = Loc.T("result.preset"),
 			FileName = "my-terrain-settings.terrapreset"
 		};
-		((FileDialog)val).Filters.Add(new FileFilter("Terrain preset", new string[1] { ".terrapreset" }));
+		((FileDialog)val).Filters.Add(new FileFilter(Loc.T("result.preset.filter"), new string[1] { ".terrapreset" }));
 		if ((int)((CommonDialog)val).ShowDialog((Window)(object)this) != 1)
 		{
 			return;

@@ -81,7 +81,7 @@ public sealed class TerrainFootprint : TerraCommand
 		}
 		string jid = jobId ?? "footprint";
 		RhinoBuilders.UseStyle(job.Style);
-		uint num2 = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.footprints"));
+		uint num2 = UndoRecord.Begin(doc, "cmd.undo.footprints");
 		try
 		{
 			foreach (RhinoObject item2 in (from o in RhinoBuilders.AllObjects(doc)

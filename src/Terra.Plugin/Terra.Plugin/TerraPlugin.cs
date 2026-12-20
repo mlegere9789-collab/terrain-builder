@@ -34,6 +34,32 @@ public sealed class TerraPlugin : PlugIn
 	public static LogLevel CurrentLogLevel { get; set; } = LogLevel.Information;
 
 
+	/// <summary>The settings key of the language choice (auto, en or fr): TerrainSettings, Language.</summary>
+	public const string LanguageSetting = "language";
+
+	/// <summary>True when the plug-in speaks French: the stored choice, or Rhino's language when the choice is "auto" (the default).</summary>
+	public static bool IsFrench
+	{
+		get
+		{
+			string stored = "";
+			try
+			{
+				stored = Instance != null ? ((PlugIn)Instance).Settings.GetString(LanguageSetting, "") : "";
+			}
+			catch (Exception ex) when (ex is InvalidOperationException || ex is NullReferenceException)
+			{
+			}
+			return LanguagePreference.IsFrench(stored, AppearanceSettings.LanguageIdentifier);
+		}
+	}
+
+	/// <summary>Sets the language of the string table from <see cref="IsFrench"/>.</summary>
+	public static void ApplyLanguage()
+	{
+		Terra.Core.Localization.French = IsFrench;
+	}
+
 	public static bool LogRedact
 	{
 		get
@@ -79,7 +105,7 @@ public sealed class TerraPlugin : PlugIn
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
 	private LoadReturnCode Initialize()
 	{
-		Terra.Core.Localization.French = AppearanceSettings.LanguageIdentifier == 1036;
+		ApplyLanguage();
 		// the one gate in front of every request that is not the site report, place search or the language model: the stored Online data switch (off unless the user switched it on)
 		Terra.Core.NetworkGate.SetOnlineDataSource(() => AnyPlaceSettings.OnlineData);
 		Accessibility.FontScale = ((PlugIn)this).Settings.GetDouble("uiScale", 1.0);

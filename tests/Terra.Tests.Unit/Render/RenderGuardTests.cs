@@ -199,7 +199,7 @@ public class RenderGuardTests
 		}
 		// the one document change is the look, inside an undo record
 		string actions = File.ReadAllText(Path.Combine(Root(), "src/Terra.Plugin/Terra.Plugin/RenderActions.cs"));
-		Assert.Contains("BeginUndoRecord(", actions);
+		Assert.Contains("UndoRecord.Begin(", actions);
 		Assert.Contains("EndUndoRecord(", actions);
 	}
 

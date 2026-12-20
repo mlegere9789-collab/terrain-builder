@@ -41,7 +41,7 @@ public sealed class VerifyOutputs
 			int i;
 			for (i = 0; i < meshes.Count; i++)
 			{
-				ctx.Step($"part {i + 1}: re-measuring", i + 1, meshes.Count);
+				ctx.Step(Terra.Core.Localization.F("stage.remeasure", i + 1), i + 1, meshes.Count);
 				(double[] v, int[] t) tuple2 = meshes[i];
 				double[] item = tuple2.v;
 				int[] item2 = tuple2.t;

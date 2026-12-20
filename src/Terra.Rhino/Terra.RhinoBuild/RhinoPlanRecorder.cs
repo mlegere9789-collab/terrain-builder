@@ -152,7 +152,7 @@ public sealed class RhinoPlanRecorder : IDisposable
 				text[key] = _doc.Strings.GetValue(key);
 			}
 		}
-		_journal.AddSideState("the document text", () =>
+		_journal.AddSideState(Terra.Core.Localization.T("plan.side.doctext"), () =>
 		{
 			Dictionary<string, string> now = new Dictionary<string, string>(StringComparer.Ordinal);
 			for (int i = 0; i < _doc.Strings.Count; i++)
@@ -179,7 +179,7 @@ public sealed class RhinoPlanRecorder : IDisposable
 		{
 			Rhino.Render.Sun copy = new Rhino.Render.Sun();
 			copy.CopyFrom(sun);
-			_journal.AddSideState("the Rhino sun", () =>
+			_journal.AddSideState(Terra.Core.Localization.T("plan.side.sun"), () =>
 			{
 				Rhino.Render.Sun live = _doc.Lights.Sun;
 				if (live == null)
@@ -203,7 +203,7 @@ public sealed class RhinoPlanRecorder : IDisposable
 			Name = anchor.Name,
 			Description = anchor.Description
 		};
-		_journal.AddSideState("the earth anchor point", () =>
+		_journal.AddSideState(Terra.Core.Localization.T("plan.side.anchor"), () =>
 		{
 			_doc.EarthAnchorPoint = saved;
 			return true;

@@ -130,7 +130,7 @@ internal static class MaterialSession
 		HashSet<string> replaced = new HashSet<string>();
 		string lastName = "";
 		string lastOrientation = "";
-		uint rec = doc.BeginUndoRecord(Loc.T("mat.undo.apply"));
+		uint rec = UndoRecord.Begin(doc, "mat.undo.apply");
 		try
 		{
 			// 1. decide the material and mapping of every object (cheap, no textures yet)
@@ -248,7 +248,7 @@ internal static class MaterialSession
 			return 0;
 		}
 		int n = 0;
-		uint rec = doc.BeginUndoRecord(Loc.T("mat.undo.restore"));
+		uint rec = UndoRecord.Begin(doc, "mat.undo.restore");
 		try
 		{
 			foreach (RhinoObject o in targets)
@@ -488,7 +488,7 @@ public sealed class TerrainMaterial : TerraCommand
 			o.Seed = seed.CurrentValue;
 			if (r == GetResult.Object)
 			{
-				uint rec = doc.BeginUndoRecord(Loc.T("mat.undo.apply"));
+				uint rec = UndoRecord.Begin(doc, "mat.undo.apply");
 				try
 				{
 					selection = MaterialSession.Expand(doc, go.Objects(), o.SplitPickedFaces);
