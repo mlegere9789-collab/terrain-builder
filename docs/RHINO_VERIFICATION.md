@@ -94,3 +94,42 @@ Use an empty file in metres unless a step says otherwise. For steps with a model
 16. **Other kinds of objects and units.** Make the tall box a block instance, then an extrusion, a polysurface and a SubD box: each must cast the same shadow. Set the units to feet (`Units`) and repeat step 9: the percent in shadow is the same and the area in m2 is correct. Set the model to millimetres and repeat.
 17. **Settings.** Type `TerrainSettings`, search for *time zone*, *fuseau*, *latitude*, *ombre*: the `Sun.…` settings must be listed with a tip each and the group title *Sun and shadow* / *Soleil et ombres*; changing `Sun.StepMinutes` changes the step of the next study; `TerrainSet Sun.Supersample=4` is accepted and `Sun.Supersample=9` is refused with a range message.
 18. **Scripted use.** `-_TerrainSun Action Hours Date 2026-03-21 FirstDate 2026-03-21 LastDate 2026-03-21 Enter` with a selected box runs without a dialog (the option menu shows the settings; press Enter to accept).
+
+
+## The city (M1): `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport`, `TerrainCityReport`
+
+Before you start: open a new file and set **Document Properties > Units** to metres. Have a LAS or LAZ file of any place with LiDAR (a few hundred metres across is enough; classified or not). If you have none, `tests/data/autzen_trim.las` in the source folder is a small public sample (Oregon, in feet; it has no building class, which is a good test of the self-classification).
+
+**CY-1. The commands exist.** Type `Terrain` then Tab: `TerrainCity`, `TerrainCityEdit`, `TerrainCityUpdate`, `TerrainCityExport` and `TerrainCityReport` are listed. Type `TerrainCity` and press Enter. A window titled *Terrain Builder: city* opens on the page *1 Data*. *Send back:* yes/no.
+
+**CY-2. The window fits and scrolls.** Make Windows display scaling 150 percent on a 1366 x 768 screen if you have one (otherwise shrink the window by hand to about 600 x 450). Check: every button (*Back*, *Next*, *Exit*) stays visible, and a scroll bar appears on a page that is taller than the window. *Send back:* the screen size and scale you used, and yes/no.
+
+**CY-3. Add data and the coordinate system.** Press *Add files...* and choose the file. If the file names its coordinate system the page says "The files name ..."; otherwise it shows a box asking for one: type for example `EPSG:2992` for the Autzen sample (nothing is assumed, and *Next* stays off until one is there). *Send back:* what the page said about the coordinate system.
+
+**CY-4. Back, Next and Exit.** Press *Next* (page 2 opens), *Back* (page 1 returns with your file still listed), *Next* twice (page 3 opens, the button now reads *Build the city*). Press *Exit*: because you changed something the window asks *Leave without building?*; press *Stay*, then *Exit* and *Leave*: the command ends and nothing is added to the model. *Send back:* yes/no.
+
+**CY-5. Choose what to build.** On page 2 try each drop-down: the level of detail, the point classes, the base. Tick and untick the five switches. Open *All settings (search)* and type *roof*, then *clôture* (or *fence*): the list narrows to the matching settings and each has a tip. *Send back:* yes/no.
+
+**CY-6. The advice.** On page 3 the page lists in plain words what will happen: the units converted (for the feet sample, "converted to metres"), whether the classes are used or worked out, the memory and time, and whether the area will be cut into tiles. *Send back:* the lines you see.
+
+**CY-7. Build.** Press *Build the city*. A progress line shows each step ("Sorting ground, buildings and plants", "Fitting the roofs" ...); Rhino stays responsive. When it ends the model holds one mesh per building on layers under *Terrain Builder::City* (*Buildings*, *Sheds*, *Towers*, *Walls*, *Fences*, *Bridges* in English Rhino; *Bâtiments*, *Annexes* ... in French), roofs and walls in different colours, and the command line prints the report. *Send back:* the report text and a screenshot.
+
+**CY-8. Are the buildings where the data is?** Build a terrain over the same area first with `Terrain` (same data or a DEM of it) and run `TerrainCity` again, choosing the same coordinate system: the buildings stand on the terrain, wall bottoms touching the ground. In a document with no terrain they start near the document origin. *Send back:* yes/no for both cases.
+
+**CY-9. Undo.** Press Undo once after a build: every city object disappears (and the stored city with it); Redo brings them back. *Send back:* yes/no.
+
+**CY-10. Esc.** Start a build on a big file and press Esc while the progress text runs: it stops within a couple of seconds, nothing is added, Rhino stays responsive. *Send back:* yes/no and how long it took.
+
+**CY-11. Properties of an object.** Select one building and open *Properties > Attribute User Text*: `Terra.City.Id`, `Kind`, `Roof`, `Height`, `BaseZ` are there. *Send back:* yes/no.
+
+**CY-12. Edit.** Run `TerrainCityEdit`, select a building, choose *Height* and type 12: the building becomes 12 m high and only its mesh changes. Then *Roof* then *Hip*, slope 30: the roof becomes a hip roof. *Outline*: select a closed curve you drew: the building takes that outline. *Lock*: a second *Height* now says the object is locked. *Undo* and *Redo* inside the command step back and forth. Press Enter to finish; one Undo of Rhino undoes the whole session. *Send back:* yes/no for each.
+
+**CY-13. Update.** Run `TerrainCityUpdate` straight after a build: the command says 0 replaced, 0 added, 0 removed. Change the data (replace a building's points, or delete a building's point cloud object if the source was the document), run it again: only that building is replaced, the others are not touched (select one of the others before and after and check its mesh id stays the same), and your edits and locks are kept when you answer *Yes* to keeping them. *Send back:* the line the command prints each time.
+
+**CY-14. Export.** Run `TerrainCityExport` once for each of CityJSON, IFC, OBJ, GLTF, GLB and DXF. Open the files: CityJSON in ninja (cityjson.org) or QGIS, IFC in an IFC viewer, OBJ/GLB in Blender or Windows 3D Viewer, DXF with `_Import` in Rhino. Each shows the same buildings, solid, roofs and walls separate. Select two buildings first and choose *Selected*: only those two are in the file. *Send back:* what each viewer showed (screenshot of one) and any viewer that refused a file.
+
+**CY-15. Units.** Repeat CY-7 in a document set to **feet** and then **millimetres**: a 10 m high building is 32.8 ft (or 10 000 mm) high. In a document whose units are *None*, the command says it assumed metres. *Send back:* the measured height in each.
+
+**CY-16. French.** Switch Rhino to French (or run `TerrainSettings` and choose French) and repeat CY-1 to CY-7: every label, tip, option and message is in French, with no English left; option names on the command line are accent-free. *Send back:* a screenshot of page 3 and of the command line.
+
+**CY-17. Save, close, reopen.** Save the file with a city, close Rhino, reopen: `TerrainCityEdit` and `TerrainCityReport` still work on the same city (the city is stored in the file; the sources are remembered for `TerrainCityUpdate`). *Send back:* yes/no.
