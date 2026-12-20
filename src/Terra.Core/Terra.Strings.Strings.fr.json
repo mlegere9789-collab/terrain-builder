@@ -4304,8 +4304,8 @@
  "cli.verb.tiles": "Trouve (et télécharge si demandé) les dalles d'une zone chez un fournisseur",
  "cli.verb.lookup": "Lit une position ou cherche un nom de lieu et fait une zone autour",
  "cli.verb.origin": "Choisit l'origine du modèle d'une zone ou d'un travail",
- "cli.verb.height": "Convertit une altitude entre ellipsoïdale et système national",
- "cli.verb.datumnotes": "Notes sur les altitudes et les systèmes de référence",
+ "cli.verb.height": "Convertit une altitude entre ellipsoïdale et un système de nivellement (IGN69 français avec la grille RAF20 sauf si --model ou --grid est donné)",
+ "cli.verb.datumnotes": "Notes sur les altitudes et les systèmes de référence (l'exemple français IGN69 sauf si --horizontal et --vertical nomment vos systèmes)",
  "cli.verb.city": "Bâtiments et autres structures à partir d'un nuage de points LiDAR",
  "cli.verb.env": "Rapport de site : météo, climat, sol et risques pour un lieu",
  "cli.verb.materials": "Liste, fabrique et demande des matériaux et des ciels",
@@ -4814,5 +4814,8 @@
  "msg.E1156.fixen": "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.",
  "msg.E1156.text": "L'image demande environ {0} de mémoire mais seuls environ {1} sont utilisables.",
  "msg.E1156.fix": "Choisissez une image plus petite : la preuve donne la largeur maximale d'une image de cette forme. Rien n'a été lancé.",
- "render.cli.memory": "Mémoire nécessaire : environ {0}."
+ "render.cli.memory": "Mémoire nécessaire : environ {0}.",
+ "cli.height.scope": "Système de hauteurs : {0}. Les seules grilles de hauteurs fournies avec le programme sont françaises (RAF20 pour l'IGN69, EPSG:5720 ; RAC23 pour l'IGN78, EPSG:5721) ; pour tout autre lieu donnez --model EPSG:n (un système enregistré) ou --grid fichier.",
+ "cli.height.scope.given": "Système de hauteurs : {0}, d'après {1}.",
+ "cli.datumnotes.scope": "Ces notes concernent l'exemple français (altitudes IGN69, Lambert-93, grille RAF20), le seul système national dont les notes sont rédigées en entier ; pour votre lieu donnez --horizontal EPSG:n et --vertical EPSG:n."
 }

@@ -4304,8 +4304,8 @@
  "cli.verb.tiles": "Find (and optionally download) the tiles of an area from a provider",
  "cli.verb.lookup": "Read a position or search a place name and make an area around it",
  "cli.verb.origin": "Choose the model origin of an area or a job",
- "cli.verb.height": "Convert a height between ellipsoidal and the national system",
- "cli.verb.datumnotes": "Notes on heights and datums",
+ "cli.verb.height": "Convert a height between ellipsoidal and a levelling system (French IGN69 with the RAF20 grid unless --model or --grid is given)",
+ "cli.verb.datumnotes": "Notes on heights and datums (the French IGN69 example unless --horizontal and --vertical name your own systems)",
  "cli.verb.city": "Buildings and other structures from a LiDAR point cloud",
  "cli.verb.env": "Site report: weather, climate, soil and hazards for a place",
  "cli.verb.materials": "List, bake and ask for materials and skies",
@@ -4814,5 +4814,8 @@
  "msg.E1156.fixen": "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.",
  "msg.E1156.text": "The picture needs about {0} of memory but only about {1} can be used.",
  "msg.E1156.fix": "Choose a smaller picture: the evidence gives the widest picture of this shape that fits. Nothing was started.",
- "render.cli.memory": "Memory needed: about {0}."
+ "render.cli.memory": "Memory needed: about {0}.",
+ "cli.height.scope": "Height system: {0}. The only height grids that ship with the program are the French ones (RAF20 for IGN69, EPSG:5720; RAC23 for IGN78, EPSG:5721); for any other place give --model EPSG:n (a registered system) or --grid file.",
+ "cli.height.scope.given": "Height system: {0}, from {1}.",
+ "cli.datumnotes.scope": "These notes are for the French example (IGN69 heights, Lambert-93, the RAF20 grid), the only national system whose notes are written out in full; for the place you work in give --horizontal EPSG:n and --vertical EPSG:n."
 }
