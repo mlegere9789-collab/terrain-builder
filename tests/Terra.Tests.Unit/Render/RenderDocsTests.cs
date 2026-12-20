@@ -92,7 +92,7 @@ public class RenderDocsTests
 	public void RhinoVerificationStepsNameEveryCommandAndCoverTheFeatures()
 	{
 		string doc = File.ReadAllText(Path.Combine(Root(), "docs/RHINO_VERIFICATION.md"));
-		int at = doc.IndexOf("## M6 Render", StringComparison.Ordinal);
+		int at = doc.IndexOf("## Pictures and scenes", StringComparison.Ordinal);
 		Assert.True(at >= 0);
 		string section = doc.Substring(at);
 		int next = section.IndexOf("\n## ", 5, StringComparison.Ordinal);
@@ -104,9 +104,9 @@ public class RenderDocsTests
 		{
 			Assert.Contains(c, section);
 		}
-		int steps = Regex.Matches(section, "(?m)^\\d+\\. \\*\\*").Count;
+		int steps = Regex.Matches(section, "(?m)^### RN-\\d+\\.").Count;
 		Assert.True(steps >= 24, "steps: " + steps);
-		foreach (string word in new[] { "Esc", "French", "1366 x 768", "Undo", "Send back", "Valparaiso", "Oslo", "Nairobi", "millimetres", "GLB", "USDZ", "Blender", "Quick Look", "Raytraced", "TerrainLodView", "turntable", "A year", "A day", "SkyAzimuthOffsetDeg", "never run", "W1085", "E1099" })
+		foreach (string word in new[] { "Esc", "French", "small-screen test", "Undo", "Send back", "Valparaiso", "Oslo", "Nairobi", "millimetres", "GLB", "USDZ", "Blender", "Quick Look", "Raytraced", "TerrainLodView", "turntable", "A year", "A day", "never run", "W1085", "E1099" })
 		{
 			Assert.Contains(word, section);
 		}

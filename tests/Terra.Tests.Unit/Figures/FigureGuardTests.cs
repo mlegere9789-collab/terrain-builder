@@ -218,16 +218,16 @@ public class FigureGuardTests
 	public void RhinoVerificationStepsExistForTheFiguresModule()
 	{
 		string doc = Kit.Source("docs/RHINO_VERIFICATION.md");
-		int i = doc.IndexOf("## M-FIGURES", StringComparison.Ordinal);
-		Assert.True(i >= 0, "docs/RHINO_VERIFICATION.md has no M-FIGURES section");
+		int i = doc.IndexOf("## People, animals and crowds", StringComparison.Ordinal);
+		Assert.True(i >= 0, "docs/RHINO_VERIFICATION.md has no People, animals and crowds section");
 		string section = doc.Substring(i);
 		int next = section.IndexOf("\n## ", 5, StringComparison.Ordinal);
 		if (next > 0) section = section.Substring(0, next);
-		Assert.True(Regex.Matches(section, @"^\d+\. \*\*", RegexOptions.Multiline | RegexOptions.CultureInvariant).Count >= 14);
+		Assert.True(Regex.Matches(section, @"^### FG-\d+\.", RegexOptions.Multiline | RegexOptions.CultureInvariant).Count >= 14);
 		foreach (string cmd in new[] { "TerrainFigure", "TerrainCrowd", "TerrainFigureEdit" })
 		{
 			Assert.Contains(cmd, section);
 		}
-		Assert.Contains("1366", section);
+		Assert.Contains("small-screen test", section);
 	}
 }
