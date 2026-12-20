@@ -44,7 +44,7 @@ public class PlaceMatrixTests
 		Assert.Contains(rows, r => r.Label.StartsWith("Bergen") && r.Zone == "32V");
 		Assert.Contains(rows, r => r.Label.StartsWith("Longyearbyen") && r.Zone == "33X");
 		Assert.Contains(rows, r => r.Label.StartsWith("Geographic North Pole") && r.Crs == "EPSG:5041");
-		Assert.Contains(rows, r => r.Label.StartsWith("McMurdo") && r.Crs == "EPSG:5042");
+		Assert.Contains(rows, r => r.Label.StartsWith("Amundsen") && r.Crs == "EPSG:5042"); Assert.Contains(rows, r => r.Label.StartsWith("McMurdo") && r.Crs == "EPSG:32758");
 	}
 
 	[Fact]

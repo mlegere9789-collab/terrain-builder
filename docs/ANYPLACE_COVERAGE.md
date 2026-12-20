@@ -50,6 +50,7 @@ Each row is a place (a labelled test case, not a default): the map zone the plug
 | Taveuni, Fiji (date line) | -16.85, -179.95 | 01K | EPSG:32701 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
 | Chukotka, Russia (date line, west side) | 66, 179.9 | 60W | EPSG:32660 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+7) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
 | McMurdo Station, Antarctica | -77.85, 166.67 | 58C | EPSG:32758 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+6) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws |
+| Amundsen-Scott South Pole Station | -89.99, 0 | UPS South | EPSG:5042 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+4) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws |
 | Geographic North Pole area | 89.95, 10 | UPS North | EPSG:5041 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+4) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws |
 | Bergen, Norway (zone 32V exception) | 60.39, 5.32 | 32V | EPSG:32632 | no-hoydedata (+1) | no-hoydedata (+8) | no-fkb-bygg (+3) | world: xx-sentinel2-aws |
 | South Pacific, open ocean | -40, -140 | 07H | EPSG:32707 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |

@@ -30,6 +30,7 @@ public static class PlaceMatrix
 		("Taveuni, Fiji (date line)", -16.85, -179.95),
 		("Chukotka, Russia (date line, west side)", 66.0, 179.9),
 		("McMurdo Station, Antarctica", -77.85, 166.67),
+		("Amundsen-Scott South Pole Station", -89.99, 0.0),
 		("Geographic North Pole area", 89.95, 10.0),
 		("Bergen, Norway (zone 32V exception)", 60.39, 5.32),
 		("South Pacific, open ocean", -40.0, -140.0)
