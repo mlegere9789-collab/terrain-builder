@@ -78,10 +78,33 @@ public static class LasCrs
 
 	private static string? LastId(string seg)
 	{
+		// only an identifier that belongs to the segment itself counts: the AUTHORITY of a UNIT (9001 metre, 9002 foot) or of a
+		// datum inside the segment is not the code of the coordinate system
 		string result = null;
 		foreach (Match item in Regex.Matches(seg, "(?:ID|AUTHORITY)\\[\\s*\"EPSG\"\\s*,\\s*\"?(\\d+)\"?\\s*\\]"))
 		{
-			result = item.Groups[1].Value;
+			int depth = 0;
+			bool inString = false;
+			for (int k = 0; k < item.Index; k++)
+			{
+				char ch = seg[k];
+				if (ch == '"')
+				{
+					inString = !inString;
+				}
+				else if (!inString && ch == '[')
+				{
+					depth++;
+				}
+				else if (!inString && ch == ']')
+				{
+					depth--;
+				}
+			}
+			if (depth == 1)
+			{
+				result = item.Groups[1].Value;
+			}
 		}
 		return result;
 	}

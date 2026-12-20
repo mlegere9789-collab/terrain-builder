@@ -840,7 +840,8 @@ public class VerificationDocGuardTests
 		string doc = Repo.Read("docs", "RHINO_VERIFICATION.md");
 		int at = doc.IndexOf("## Trees and lawns", StringComparison.Ordinal);
 		Assert.True(at >= 0);
-		string section = doc.Substring(at);
+		int end = doc.IndexOf("\n## ", at + 5, StringComparison.Ordinal);
+		string section = end < 0 ? doc.Substring(at) : doc.Substring(at, end - at);
 		List<int> nums = Regex.Matches(section, @"\*\*FL-(\d+)\.").Cast<Match>().Select((Match m) => int.Parse(m.Groups[1].Value)).ToList();
 		Assert.True(nums.Count >= 15);
 		Assert.Equal(Enumerable.Range(1, nums.Count), nums);

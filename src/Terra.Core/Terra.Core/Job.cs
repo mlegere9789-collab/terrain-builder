@@ -105,6 +105,9 @@ public sealed class Job
 	public LimitsOptions Limits { get; set; } = new LimitsOptions();
 
 
+	public CityOptions City { get; set; } = new CityOptions();
+
+
 	public MaterialOptions Materials { get; set; } = new MaterialOptions();
 
 

@@ -64,6 +64,18 @@ public static class OptionRanges
 		["Input.HgtWestLon"] = R(-180.0, 179.0, "degrees"),
 		["Input.HgtSouthLat"] = R(-90.0, 89.0, "degrees"),
 		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "aerial photographs are rarely finer than 0.1 m; finer values only enlarge them"),
+		["City.CellSize"] = R(0.05, 20.0, "m", off: true, "0 chooses the cell from the point density"),
+		["City.MinHeight"] = R(0.5, 50.0, "m"),
+		["City.MinArea"] = R(1.0, 10000.0, "m2"),
+		["City.SquareAngle"] = R(0.0, 45.0, "degrees", off: true, "0 keeps every edge as measured"),
+		["City.PlaneTolerance"] = R(0.01, 2.0, "m"),
+		["City.MinPlaneArea"] = R(0.5, 500.0, "m2"),
+		["City.FlatSlope"] = R(0.5, 20.0, "degrees"),
+		["City.MergeAngle"] = R(0.5, 20.0, "degrees"),
+		["City.MemoryBudgetMb"] = R(64.0, 1000000.0, "MB"),
+		["City.TileSize"] = R(50.0, 100000.0, "m", off: true, "0 lets the advisor choose"),
+		["City.Threads"] = R(0.0, 256.0, "", off: true, "0 = automatic"),
+		["City.Seed"] = R(0.0, 2147483647.0),
 		["Verify.Tolerance"] = R(0.0, 1E-06, "m"),
 		["Verify.RebuildCheckMaxNodes"] = R(1000.0, 1000000000.0, "nodes"),
 		["Materials.PatternScale"] = R(0.05, 20.0, "", off: false, "1 = true size; 2 = twice as big"),
@@ -79,6 +91,8 @@ public static class OptionRanges
 	private static readonly string[] Products = new string[3] { "MNT", "MNS", "MNH" };
 
 	private static readonly string[] Cvd = new string[6] { "off", "deuteranopia", "protanopia", "tritanopia", "achromatopsia", "grayscale" };
+
+	public static readonly string[] CityFormats = new string[6] { "obj", "gltf", "glb", "ifc", "dxf", "cityjson" };
 
 	private static readonly string[] ReportFormats = new string[3] { "html", "pdf", "json" };
 
@@ -184,6 +198,20 @@ public static class OptionRanges
 					error = ((text3 == null) ? "at least one report format (html, pdf, json) is required." : ("'" + text3 + "' is not a report format; use html, pdf or json."));
 					return false;
 				}
+			}
+			break;
+		case "city.exportformat":
+			if (value is string cityFormat && !CityFormats.Contains(cityFormat.Trim().ToLowerInvariant()))
+			{
+				error = "'" + cityFormat + "' is not a city export format; use " + string.Join(", ", CityFormats) + ".";
+				return false;
+			}
+			break;
+		case "city.provider":
+			if (value is string cityProvider && cityProvider.Any((char ch) => char.IsControl(ch) || ch == '/' || ch == '\\'))
+			{
+				error = "a provider name has no control characters, slashes or backslashes.";
+				return false;
 			}
 			break;
 		case "materials.material":

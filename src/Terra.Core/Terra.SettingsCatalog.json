@@ -8167,6 +8167,633 @@
    }
   },
   {
+   "path": "City.Enabled",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Build the city",
+    "tip": "Whether TerrainCity builds the buildings and other structures. The command switches it on when you press Build.",
+    "keywords": [
+     "city",
+     "buildings",
+     "enable"
+    ]
+   },
+   "fr": {
+    "label": "Construire la ville",
+    "tip": "Indique si TerrainCity construit les bâtiments et autres structures. La commande l'active quand vous appuyez sur Construire.",
+    "keywords": [
+     "ville",
+     "bâtiments",
+     "activer"
+    ]
+   }
+  },
+  {
+   "path": "City.Lod",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Level of detail of the buildings",
+    "tip": "Lod1 makes flat-roofed blocks (fast, always possible). Lod2 fits real roofs (gable, hip, flat, shed, mansard) to the roof points and falls back to a block where the points do not support a roof.",
+    "keywords": [
+     "lod",
+     "roof",
+     "block",
+     "detail",
+     "level of detail"
+    ]
+   },
+   "fr": {
+    "label": "Niveau de détail des bâtiments",
+    "tip": "Lod1 fait des blocs à toit plat (rapide, toujours possible). Lod2 ajuste de vrais toits (deux pans, quatre pans, plat, un pan, mansarde) aux points du toit et revient au bloc là où les points ne permettent pas un toit.",
+    "keywords": [
+     "lod",
+     "toit",
+     "bloc",
+     "détail",
+     "niveau de détail"
+    ]
+   }
+  },
+  {
+   "path": "City.ClassMode",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "How the points are classified",
+    "tip": "Auto uses the classes of the file when it has them (ground, building) and sorts the points by shape and height when it has none. UseFile always trusts the file. SelfClassify ignores the file's classes.",
+    "keywords": [
+     "classes",
+     "classification",
+     "ground",
+     "building",
+     "asprs"
+    ]
+   },
+   "fr": {
+    "label": "Classement des points",
+    "tip": "Auto utilise les classes du fichier quand il en a (sol, bâtiment) et trie les points par forme et hauteur sinon. UseFile fait toujours confiance au fichier. SelfClassify ignore les classes du fichier.",
+    "keywords": [
+     "classes",
+     "classification",
+     "sol",
+     "bâtiment",
+     "asprs"
+    ]
+   }
+  },
+  {
+   "path": "City.CellSize",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Working cell (metres)",
+    "tip": "Size of the grid cell used to find buildings. 0 chooses about two and a half point spacings (0.25 to 2 m). Smaller cells find smaller objects and need more memory.",
+    "keywords": [
+     "cell",
+     "grid",
+     "resolution",
+     "raster"
+    ]
+   },
+   "fr": {
+    "label": "Cellule de travail (mètres)",
+    "tip": "Taille de la cellule de grille utilisée pour trouver les bâtiments. 0 choisit environ deux fois et demie l'espacement des points (0,25 à 2 m). Des cellules plus petites trouvent des objets plus petits et demandent plus de mémoire.",
+    "keywords": [
+     "cellule",
+     "grille",
+     "résolution",
+     "raster"
+    ]
+   }
+  },
+  {
+   "path": "City.MinHeight",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Lowest building (metres above the ground)",
+    "tip": "Anything lower than this is not a building (cars, hedges). Sheds are looked for separately.",
+    "keywords": [
+     "minimum height",
+     "low",
+     "cars",
+     "hedge"
+    ]
+   },
+   "fr": {
+    "label": "Bâtiment le plus bas (mètres au-dessus du sol)",
+    "tip": "Tout ce qui est plus bas n'est pas un bâtiment (voitures, haies). Les annexes sont cherchées à part.",
+    "keywords": [
+     "hauteur minimale",
+     "bas",
+     "voitures",
+     "haie"
+    ]
+   }
+  },
+  {
+   "path": "City.MinArea",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Smallest building (square metres)",
+    "tip": "Objects with a smaller plan area are sheds (or ignored when sheds are off).",
+    "keywords": [
+     "minimum area",
+     "small",
+     "footprint"
+    ]
+   },
+   "fr": {
+    "label": "Plus petit bâtiment (mètres carrés)",
+    "tip": "Les objets dont l'emprise est plus petite sont des annexes (ou ignorés si les annexes sont désactivées).",
+    "keywords": [
+     "surface minimale",
+     "petit",
+     "emprise"
+    ]
+   }
+  },
+  {
+   "path": "City.DetectSheds",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Look for sheds and small buildings",
+    "tip": "Finds small buildings (a few square metres) and gives them their own kind and layer.",
+    "keywords": [
+     "shed",
+     "garden",
+     "small building"
+    ]
+   },
+   "fr": {
+    "label": "Chercher les annexes et petits bâtiments",
+    "tip": "Trouve les petits bâtiments (quelques mètres carrés) et leur donne leur propre type et calque.",
+    "keywords": [
+     "annexe",
+     "abri",
+     "jardin",
+     "petit bâtiment"
+    ]
+   }
+  },
+  {
+   "path": "City.DetectTowers",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Look for towers and chimneys",
+    "tip": "Tall slender buildings and objects (towers, chimneys, masts) become their own kind.",
+    "keywords": [
+     "tower",
+     "chimney",
+     "mast",
+     "tall"
+    ]
+   },
+   "fr": {
+    "label": "Chercher les tours et cheminées",
+    "tip": "Les bâtiments et objets hauts et minces (tours, cheminées, mâts) deviennent un type à part.",
+    "keywords": [
+     "tour",
+     "cheminée",
+     "mât",
+     "haut"
+    ]
+   }
+  },
+  {
+   "path": "City.DetectWalls",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Look for walls",
+    "tip": "Finds solid walls from the points that are not ground, plants or buildings and builds them with their measured height and thickness.",
+    "keywords": [
+     "wall",
+     "masonry",
+     "garden wall"
+    ]
+   },
+   "fr": {
+    "label": "Chercher les murs",
+    "tip": "Trouve les murs pleins parmi les points qui ne sont ni du sol, ni des plantes, ni des bâtiments et les construit avec leur hauteur et épaisseur mesurées.",
+    "keywords": [
+     "mur",
+     "maçonnerie",
+     "mur de jardin"
+    ]
+   }
+  },
+  {
+   "path": "City.DetectFences",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Look for fences",
+    "tip": "Finds fences (thin, see-through) and builds them as thin slabs of their measured height. Their thickness is nominal: the points do not show it.",
+    "keywords": [
+     "fence",
+     "railing",
+     "grid"
+    ]
+   },
+   "fr": {
+    "label": "Chercher les clôtures",
+    "tip": "Trouve les clôtures (minces, ajourées) et les construit comme de fines dalles de leur hauteur mesurée. Leur épaisseur est nominale : les points ne la montrent pas.",
+    "keywords": [
+     "clôture",
+     "grille",
+     "barrière"
+    ]
+   }
+  },
+  {
+   "path": "City.DetectBridges",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Look for bridges",
+    "tip": "Finds bridge decks from class 17 or, without it, from flat elongated decks that meet the ground at their ends.",
+    "keywords": [
+     "bridge",
+     "deck",
+     "viaduct"
+    ]
+   },
+   "fr": {
+    "label": "Chercher les ponts",
+    "tip": "Trouve les tabliers de pont par la classe 17 ou, sans elle, par des tabliers plats et allongés qui rejoignent le sol à leurs extrémités.",
+    "keywords": [
+     "pont",
+     "tablier",
+     "viaduc"
+    ]
+   }
+  },
+  {
+   "path": "City.RegularizeFootprints",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Straighten outlines",
+    "tip": "Makes edges that are nearly parallel or square exactly parallel or square, and snaps each edge to where the points end.",
+    "keywords": [
+     "straighten",
+     "square",
+     "regularize",
+     "outline"
+    ]
+   },
+   "fr": {
+    "label": "Redresser les contours",
+    "tip": "Rend exactement parallèles ou perpendiculaires les arêtes qui le sont presque, et cale chaque arête là où les points s'arrêtent.",
+    "keywords": [
+     "redresser",
+     "équerre",
+     "régulariser",
+     "contour"
+    ]
+   }
+  },
+  {
+   "path": "City.SquareAngle",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Largest turn when straightening (degrees)",
+    "tip": "An edge is turned to the building's main direction only if it is within this angle of it. 0 keeps every edge as measured.",
+    "keywords": [
+     "angle",
+     "tolerance",
+     "square",
+     "parallel"
+    ]
+   },
+   "fr": {
+    "label": "Plus grande rotation au redressement (degrés)",
+    "tip": "Une arête n'est tournée vers la direction principale du bâtiment que si elle en est à cet angle près. 0 garde chaque arête telle que mesurée.",
+    "keywords": [
+     "angle",
+     "tolérance",
+     "équerre",
+     "parallèle"
+    ]
+   }
+  },
+  {
+   "path": "City.PlaneTolerance",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Roof plane tolerance (metres)",
+    "tip": "A roof point belongs to a plane when it is within this distance of it. Raise it for noisy data, lower it for very clean data.",
+    "keywords": [
+     "plane",
+     "ransac",
+     "noise",
+     "tolerance"
+    ]
+   },
+   "fr": {
+    "label": "Tolérance des plans de toit (mètres)",
+    "tip": "Un point de toit appartient à un plan s'il est à cette distance près. Augmentez-la pour des données bruitées, baissez-la pour des données très propres.",
+    "keywords": [
+     "plan",
+     "ransac",
+     "bruit",
+     "tolérance"
+    ]
+   }
+  },
+  {
+   "path": "City.MinPlaneArea",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Smallest roof facet (square metres)",
+    "tip": "Facets smaller than this are ignored (chimneys, skylights).",
+    "keywords": [
+     "facet",
+     "plane",
+     "small"
+    ]
+   },
+   "fr": {
+    "label": "Plus petite facette de toit (mètres carrés)",
+    "tip": "Les facettes plus petites sont ignorées (cheminées, lucarnes).",
+    "keywords": [
+     "facette",
+     "plan",
+     "petit"
+    ]
+   }
+  },
+  {
+   "path": "City.FlatSlope",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Slopes counted as flat (degrees)",
+    "tip": "A roof facet flatter than this is made exactly level.",
+    "keywords": [
+     "flat",
+     "level",
+     "slope"
+    ]
+   },
+   "fr": {
+    "label": "Pentes comptées comme plates (degrés)",
+    "tip": "Une facette de toit plus plate que cela est rendue exactement horizontale.",
+    "keywords": [
+     "plat",
+     "horizontal",
+     "pente"
+    ]
+   }
+  },
+  {
+   "path": "City.MergeAngle",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Facets that are one (degrees)",
+    "tip": "Two roof facets whose normals differ by less than this angle (and that fit together) are one facet.",
+    "keywords": [
+     "merge",
+     "normal",
+     "facet"
+    ]
+   },
+   "fr": {
+    "label": "Facettes qui n'en font qu'une (degrés)",
+    "tip": "Deux facettes de toit dont les normales diffèrent de moins que cet angle (et qui s'ajustent ensemble) n'en font qu'une.",
+    "keywords": [
+     "fusion",
+     "normale",
+     "facette"
+    ]
+   }
+  },
+  {
+   "path": "City.BaseMode",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Where the walls start",
+    "tip": "Lowest: the walls start at the lowest ground along the outline (the building sits on the ground everywhere). Median: at the median ground.",
+    "keywords": [
+     "base",
+     "foundation",
+     "ground level"
+    ]
+   },
+   "fr": {
+    "label": "Où commencent les murs",
+    "tip": "Lowest : les murs commencent au sol le plus bas le long du contour (le bâtiment repose partout sur le sol). Median : au sol médian.",
+    "keywords": [
+     "base",
+     "fondation",
+     "niveau du sol"
+    ]
+   }
+  },
+  {
+   "path": "City.MemoryBudgetMb",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Memory budget (megabytes)",
+    "tip": "The most working memory a city run may plan for. A larger area is cut into tiles to stay within it.",
+    "keywords": [
+     "memory",
+     "ram",
+     "tiles",
+     "budget"
+    ]
+   },
+   "fr": {
+    "label": "Budget mémoire (mégaoctets)",
+    "tip": "La plus grande mémoire de travail qu'une construction de ville peut prévoir. Une zone plus grande est découpée en dalles pour rester dans ce budget.",
+    "keywords": [
+     "mémoire",
+     "ram",
+     "dalles",
+     "budget"
+    ]
+   }
+  },
+  {
+   "path": "City.TileSize",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Tile size (metres)",
+    "tip": "Edge of the tiles when the area is cut up. 0 lets the advisor choose from the memory budget.",
+    "keywords": [
+     "tile",
+     "chunk",
+     "split"
+    ]
+   },
+   "fr": {
+    "label": "Taille des dalles (mètres)",
+    "tip": "Côté des dalles quand la zone est découpée. 0 laisse le conseiller choisir d'après le budget mémoire.",
+    "keywords": [
+     "dalle",
+     "découpage",
+     "morceau"
+    ]
+   }
+  },
+  {
+   "path": "City.KeepEdits",
+   "step": "Model.Surface",
+   "tier": "common",
+   "en": {
+    "label": "Keep what I edited when updating",
+    "tip": "On update, objects you edited or locked keep their edit even if the data changed (they are marked).",
+    "keywords": [
+     "update",
+     "edits",
+     "locked"
+    ]
+   },
+   "fr": {
+    "label": "Garder mes modifications à la mise à jour",
+    "tip": "À la mise à jour, les objets que vous avez modifiés ou verrouillés gardent leur modification même si les données ont changé (ils sont marqués).",
+    "keywords": [
+     "mise à jour",
+     "modifications",
+     "verrouillé"
+    ]
+   }
+  },
+  {
+   "path": "City.Threads",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Worker threads",
+    "tip": "How many threads fit the roofs. 0 uses all processors. The result is the same whatever the number.",
+    "keywords": [
+     "threads",
+     "cpu",
+     "parallel"
+    ]
+   },
+   "fr": {
+    "label": "Fils de calcul",
+    "tip": "Combien de fils ajustent les toits. 0 utilise tous les processeurs. Le résultat est le même quel que soit le nombre.",
+    "keywords": [
+     "fils",
+     "cpu",
+     "parallèle"
+    ]
+   }
+  },
+  {
+   "path": "City.Seed",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Random seed of the roof fit",
+    "tip": "The roof fit samples points at random; the same seed always gives the same roofs.",
+    "keywords": [
+     "seed",
+     "random",
+     "repeatable"
+    ]
+   },
+   "fr": {
+    "label": "Graine aléatoire de l'ajustement des toits",
+    "tip": "L'ajustement des toits échantillonne des points au hasard ; la même graine donne toujours les mêmes toits.",
+    "keywords": [
+     "graine",
+     "aléatoire",
+     "reproductible"
+    ]
+   }
+  },
+  {
+   "path": "City.Provider",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Data provider",
+    "tip": "Name of the data provider used when the points do not come from your own files.",
+    "keywords": [
+     "provider",
+     "portal",
+     "download"
+    ]
+   },
+   "fr": {
+    "label": "Fournisseur de données",
+    "tip": "Nom du fournisseur de données utilisé quand les points ne viennent pas de vos propres fichiers.",
+    "keywords": [
+     "fournisseur",
+     "portail",
+     "téléchargement"
+    ]
+   }
+  },
+  {
+   "path": "City.OnlineConsent",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "Allow the provider to use the network",
+    "tip": "A provider that downloads data only runs when this is on. Nothing is ever downloaded without it.",
+    "keywords": [
+     "online",
+     "network",
+     "consent",
+     "download"
+    ]
+   },
+   "fr": {
+    "label": "Autoriser le fournisseur à utiliser le réseau",
+    "tip": "Un fournisseur qui télécharge des données ne s'exécute que si ceci est activé. Rien n'est jamais téléchargé sans cela.",
+    "keywords": [
+     "en ligne",
+     "réseau",
+     "consentement",
+     "téléchargement"
+    ]
+   }
+  },
+  {
+   "path": "City.ExportFormat",
+   "step": "Model.Surface",
+   "tier": "more",
+   "en": {
+    "label": "File format of the export",
+    "tip": "Format TerrainCityExport proposes: obj, gltf, glb, ifc, dxf or cityjson.",
+    "keywords": [
+     "export",
+     "format",
+     "ifc",
+     "cityjson",
+     "gltf"
+    ]
+   },
+   "fr": {
+    "label": "Format de fichier de l'export",
+    "tip": "Format que propose TerrainCityExport : obj, gltf, glb, ifc, dxf ou cityjson.",
+    "keywords": [
+     "export",
+     "format",
+     "ifc",
+     "cityjson",
+     "gltf"
+    ]
+   }
+  },
+  {
    "path": "Place.Position",
    "step": "Data",
    "tier": "more",

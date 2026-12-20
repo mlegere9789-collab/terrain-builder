@@ -549,3 +549,54 @@ Le journal se trouve dans le dossier ouvert par `TerrainSettings` puis `Log`. Il
 Données d'altitude : IGN, Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Orthophotographies, si vous activez l'imagerie IGN : IGN, BD ORTHO (Géoplateforme), Licence Ouverte / Etalab 2.0 ; la mention est écrite dans chaque rapport et chaque export. Le modèle reproduit les données fournies et n'est pas plus précis que sa source. Les composants tiers sont listés dans THIRD-PARTY-NOTICES.md.
 
 Matériaux et ciels : les textures de la bibliothèque de matériaux et les ciels de la série sont générés par Terrain Builder lui-même (motifs procéduraux, modèle de ciel de Preetham) ; ils sont donc libres de droits tiers et publiés sous CC0 1.0 ; rien n'est téléchargé.
+
+## La ville : bâtiments et autres structures à partir du LiDAR {#city}
+
+`TerrainCity` transforme un nuage de points LiDAR en ville : chaque bâtiment avec son contour, sa hauteur et son toit, plus les annexes, tours, murs, clôtures et ponts. Cela fonctionne pour tout lieu de la Terre couvert par du LiDAR ; aucun pays, aucun système de coordonnées ni aucune langue des données n'est supposé. Il faut quatre choses : un nuage de points (fichiers LAS, LAZ ou COPC, ou nuages de points déjà dans le modèle Rhino), le système de coordonnées des points (lu dans le fichier ; si le fichier n'en nomme aucun, vous en saisissez un, rien n'est supposé), la partie des données voulue (tout, à l'intérieur d'une courbe ou d'un rectangle) et, au choix, un endroit où écrire un fichier.
+
+**Démarrage rapide (n'importe où).** Lancez `TerrainCity`. *1 Données* : choisissez *Fichiers de nuage de points*, appuyez sur *Ajouter des fichiers...* et prenez les dalles, par exemple, d'Utrecht, Valparaíso, Nairobi, Kyoto, Berne ou Austin. La page dit quel système de coordonnées les fichiers nomment (ou en demande un). *2 Que construire* : choisissez *Vrais toits* ou *Blocs* et cochez ce qu'il faut chercher d'autre. *3 Vérifier et construire* : la page dit en mots simples ce qui va se passer (unités converties en mètres, classes utilisées ou calculées, dalles, mémoire et durée) et construit. Les bâtiments apparaissent en un maillage chacun sur des calques sous `Terrain Builder::City`, toits et murs de couleurs différentes ; chaque objet porte son identifiant, son type, sa forme de toit et sa hauteur en texte utilisateur. *Retour* revient d'une page, *Quitter* ferme (en demandant d'abord si vous avez changé quelque chose) ; chaque page défile et la fenêtre tient sur un petit écran avec une mise à l'échelle de 150 %.
+
+**Niveaux de détail.** *Blocs* (LoD1) extrude chaque contour jusqu'à un toit plat à la hauteur du toit. *Vrais toits* (LoD2) ajuste des plans aux points du toit et nomme la forme : plat, un pan, deux pans, quatre pans ou mansarde. Là où les points ne permettent pas un toit (toits en croix, dômes, trop peu de points), le bâtiment est fait en bloc et le rapport dit combien ; rien n'est deviné.
+
+**Classes.** En mode *Automatique*, les classes du fichier sont utilisées quand il en a (sol 2, bâtiment 6, tablier de pont 17, structures 64) ; un fichier qui ne marque que le sol voit ses bâtiments et plantes distingués d'après leur forme ; un fichier sans classes est entièrement classé (filtre morphologique progressif du sol, analyse locale de plans et de lignes, régions de toit). *Toujours utiliser les classes du fichier* et *Ignorer les classes* forcent un choix. Les résultats auto-classés sont bons à environ un espacement de points près sur le contour ; les petits objets (quelques mètres carrés) demandent environ 8 points par mètre carré.
+
+**Unités.** Pieds, pieds US et mètres sont tous gérés : coordonnées et altitudes sont converties en mètres pour le travail, et les exports reviennent aux unités du système de coordonnées (CityJSON et IFC indiquent l'unité). Un fichier en degrés est refusé avec la suggestion d'un système métrique.
+
+**Ce qui est trouvé.** Bâtiments ; annexes (petits bâtiments) ; tours et cheminées (hautes et minces) ; murs (pleins, d'épaisseur mesurée) ; clôtures (minces et ajourées, d'épaisseur nominale car les points ne la montrent pas) ; ponts (par la classe 17 ou, sans elle, par des tabliers plats et allongés qui rejoignent le sol à leurs extrémités). Des maisons en bande sans espace entre elles et de même hauteur de toit forment un seul bloc.
+
+### `TerrainCity` {#city-build}
+
+Construit la ville et la met dans le modèle. En interactif la boîte de dialogue s'ouvre ; en script, la commande demande la source (Fichiers ou Document), le détail (Blocs ou Toits) et le fichier. Le gros du travail se fait en arrière-plan (Échap l'arrête et rien n'est ajouté). Un seul Annuler défait le résultat. La ville est aussi enregistrée dans le document pour que les autres commandes la retrouvent, avec ce à partir de quoi elle a été construite.
+
+### `TerrainCityEdit` {#city-edit}
+
+Sélectionnez un objet puis choisissez ce qu'il faut changer : *Hauteur* (point le plus haut au-dessus de la base), *Egout* (bord de toit le plus bas), *Base*, *Toit* (plat, un pan, deux pans, quatre pans, mansarde, avec une pente), *Pente*, *Contour* (choisir une courbe fermée), *Deplacer*, *Type*, *Verrou*, *Supprimer*, *Reinitialiser*, *Annuler*, *Retablir*. Seul le maillage de cet objet est remplacé. Un objet modifié ou verrouillé garde sa modification quand la ville est mise à jour.
+
+### `TerrainCityUpdate` {#city-update}
+
+Relit les mêmes sources et ne change que ce qui a changé : un bâtiment dont les points et les réglages sont les mêmes n'est pas touché (il n'est même pas recalculé) ; un bâtiment modifié est refait avec son identifiant ; un nouveau est ajouté ; un disparu est retiré. Les objets que vous avez modifiés ou verrouillés sont conservés (marqués *stale* ou *orphan*) quand *Garder mes modifications* est activé. La commande dit combien étaient inchangés, modifiés, nouveaux et supprimés.
+
+### `TerrainCityExport` {#city-export}
+
+Écrit la ville, ou les objets sélectionnés, en CityJSON 1.1 (solides avec surfaces de toit, de mur et de sol, dans les unités du système de coordonnées), IFC4 (bâtiment, toit, mur et dalle avec la conversion de carte), OBJ avec MTL, glTF 2.0 (`.gltf` et binaire `.glb`, axe y vers le haut) ou DXF (3DFACE sur des calques par type et surface). Chaque fichier est relu et vérifié avant d'être conservé ; un fichier qui échoue à sa propre vérification n'est pas écrit.
+
+### `TerrainCityReport` {#city-report}
+
+Affiche le rapport : objets par type, formes de toit, surface d'emprise, volume enclos et empreinte de la géométrie (les mêmes données donnent toujours la même empreinte).
+
+### `terra city` (ligne de commande) {#city-cli}
+
+`terra city FICHIER.laz [autres fichiers] --crs EPSG:25832 --out city.json --export cityjson city.city.json --export ifc city.ifc` construit la ville sans Rhino et affiche le rapport (ajoutez `--french` pour le français). Options : `--lod 1|2`, `--classes auto|file|self`, `--cell mètres`, `--min-height`, `--min-area`, `--no-sheds`, `--no-towers`, `--no-walls`, `--no-fences`, `--no-bridges`, et `--update city.json` pour mettre à jour une ville enregistrée (seuls les bâtiments modifiés sont refaits). Le système de coordonnées est lu dans les fichiers ; `--crs` n'est nécessaire que s'ils n'en nomment aucun (rien n'est supposé). Code de sortie 0 en cas de succès, 2 pour une option erronée, 3 quand la construction est bloquée (le message dit pourquoi).
+
+### Réglages {#city-settings}
+
+Tous les réglages de la ville sont dans la liste des réglages de l'assistant (cherchez « toit », « clôture », « mémoire », « roof », « fence », « memory ») et dans `TerrainSet` sous la forme `City.*`. Les courants sont *Niveau de détail*, *Classement des points*, *Bâtiment le plus bas*, *Plus petit bâtiment* et les interrupteurs *chercher*. Le budget mémoire décide quand une grande zone est découpée en dalles : chaque dalle est construite avec une marge et un bâtiment n'est gardé qu'une fois, dans la dalle qui contient son centre.
+
+### Limites {#city-limits}
+
+- Les toits viennent des points : avec moins d'environ 4 points par mètre carré un bâtiment devient un bloc. Le débord de toit n'est pas modélisé (le contour est le contour du toit).
+- Les toits en croix (un bâtiment en L à deux faîtages), les dômes et les toits courbes sont faits en blocs. Plusieurs niveaux de toit plat sur un même bâtiment font un seul bloc.
+- Des maisons en bande sans espace ne font qu'un bâtiment. Les cours d'au moins 8 mètres carrés sont conservées comme trous.
+- Sans classes, une marche de terrain de plus de 5 m à côté d'un plateau étroit peut être prise pour un bâtiment. Les petits objets issus de données non classées ont un contour bon à environ un espacement de points près.
+- Les clôtures et murs minces ne sont trouvés que là où le fichier les marque (classe 64) ou là où les points forment une longue ligne mince ; l'épaisseur est mesurée pour les murs et nominale pour les clôtures.
+- Les hauteurs sont celles des points : rien sous un bâtiment n'est connu, le sol dessous est donc interpolé à partir des alentours.

@@ -952,6 +952,489 @@
    ]
   },
   {
+   "id": "FM1-01",
+   "module": "M1-CITY",
+   "feature": "Polygon geometry: areas, orientation, hulls, minimum rectangle, simplification, ear-clipping triangulation with holes, canonical clipping",
+   "tests": [
+    "Terra.Tests.City.CityGeometryTests.TriangulateHandlesAHole",
+    "Terra.Tests.City.CityGeometryTests.TriangulateRandomStarPolygonsPreservesArea",
+    "Terra.Tests.City.CityGeometryTests.MinAreaRectRecoversRotatedRectangle",
+    "Terra.Tests.City.CityGeometryTests.ClipLinearGivesIdenticalVerticesOnASharedEdge",
+    "Terra.Tests.City.CityGeometryTests.PolygonNormalizeOrientsOuterCcwAndHolesCw"
+   ]
+  },
+  {
+   "id": "FM1-02",
+   "module": "M1-CITY",
+   "feature": "Ground surface from ground points: exact on a plane, voids filled harmonically, fallback without ground",
+   "tests": [
+    "Terra.Tests.City.CityGridTests.GroundModelIsExactOnAPlaneAndFillsVoids",
+    "Terra.Tests.City.CityGeometryTests.FillVoidsKeepsAPlaneAPlane",
+    "Terra.Tests.City.CityGridTests.GroundModelWithoutGroundFallsBack"
+   ]
+  },
+  {
+   "id": "FM1-03",
+   "module": "M1-CITY",
+   "feature": "M1.1 clustering of building points into blocks: separate neighbours, step-limited connectivity, courtyard holes kept",
+   "tests": [
+    "Terra.Tests.City.CityDetectionTests.TerracedHousesWithGapsStaySeparate",
+    "Terra.Tests.City.CityDetectionTests.TheCourtyardKeepsItsHole",
+    "Terra.Tests.City.CityMorphologyTests.FillHolesFillsSmallEnclosedGapsOnly",
+    "Terra.Tests.City.CityMorphologyTests.LabelFindsSeparateRegionsAndTheFourWayOptionSplitsDiagonals",
+    "Terra.Tests.City.CityMorphologyTests.FillHolesLeavesAGapOpenToTheOutside"
+   ]
+  },
+  {
+   "id": "FM1-04",
+   "module": "M1-CITY",
+   "feature": "M1.1 footprints: boundary tracing, straightening to the wall direction, edges snapped to the points",
+   "tests": [
+    "Terra.Tests.City.CityGridTests.TracerGivesRectangleLShapeHoleAndSeparatesDiagonals",
+    "Terra.Tests.City.CityGridTests.RegularizerTurnsAStaircaseIntoACleanRectangle",
+    "Terra.Tests.City.CityGridTests.DominantAngleOfPointsOfARotatedRectangle",
+    "Terra.Tests.City.CityGridTests.RegularizerKeepsNonRectilinearShapes",
+    "Terra.Tests.City.CityDetectionTests.OutlinesOverlapTheTruth"
+   ]
+  },
+  {
+   "id": "FM1-05",
+   "module": "M1-CITY",
+   "feature": "M1.2 classes anywhere: classes of the file used as they are; ground-only files; complete self-classification checked against known classes",
+   "tests": [
+    "Terra.Tests.City.CityClassifierTests.FileClassesAreUsedAsTheyAre",
+    "Terra.Tests.City.CityClassifierTests.AGroundOnlyFileKeepsItsGroundAndSortsTheRest",
+    "Terra.Tests.City.CityClassifierTests.AFileWithoutAnyClassesIsClassifiedCompletely",
+    "Terra.Tests.City.CityClassifierTests.SelfClassificationAgreesWithTheTruthClasses",
+    "Terra.Tests.City.CityClassifierTests.UseFileTrustsAFileWithoutClassesAndSaysSo"
+   ]
+  },
+  {
+   "id": "FM1-06",
+   "module": "M1-CITY",
+   "feature": "M1.2 point preparation: noise dropped, virtual points never roofs, local coordinates keep the world position, automatic cell follows the point spacing",
+   "tests": [
+    "Terra.Tests.City.CityClassifierTests.NoisePointsAreDroppedAtLoadAndVirtualPointsAreNotRoofs",
+    "Terra.Tests.City.CityClassifierTests.LocalCoordinatesKeepTheWorldPosition",
+    "Terra.Tests.City.CityClassifierTests.TheAutomaticCellFollowsThePointSpacing"
+   ]
+  },
+  {
+   "id": "FM1-07",
+   "module": "M1-CITY",
+   "feature": "M1.2 given outlines (cadastre, map) replace the clustering",
+   "tests": [
+    "Terra.Tests.City.CityProviderTests.GivenFootprintsReplaceTheClustering",
+    "Terra.Tests.City.CityProviderTests.TheShiftToLocalMetresUsesTheCloudUnitsAndOrigin"
+   ]
+  },
+  {
+   "id": "FM1-08",
+   "module": "M1-CITY",
+   "feature": "M1.2 cars, trees and other low or round things are not buildings",
+   "tests": [
+    "Terra.Tests.City.CityDetectionTests.CarsAndTreesAreNotBuildings",
+    "Terra.Tests.City.CityDetectionTests.NothingExtraIsInvented"
+   ]
+  },
+  {
+   "id": "FM1-09",
+   "module": "M1-CITY",
+   "feature": "M1.3 real roofs: every truth object found with its kind and heights within tolerance",
+   "tests": [
+    "Terra.Tests.City.CityDetectionTests.EveryTruthObjectIsFoundWithItsKind",
+    "Terra.Tests.City.CityDetectionTests.HeightsAreRightToTwentyCentimetres",
+    "Terra.Tests.City.CityDetectionTests.RoofFormsAreNamedRight",
+    "Terra.Tests.City.CityDetectionTests.RoofSlopesAreMeasuredToTwoDegrees"
+   ]
+  },
+  {
+   "id": "FM1-10",
+   "module": "M1-CITY",
+   "feature": "M1.3 roof forms from the data (flat, shed, gable, hip, mansard) and noise robustness",
+   "tests": [
+    "Terra.Tests.City.CityDetectionTests.LowNoiseAndHighNoiseBothKeepTheRoofForms",
+    "Terra.Tests.City.CityDetectionTests.SparseDataFallsBackToBlocksInsteadOfWrongRoofs",
+    "Terra.Tests.City.CityDetectionTests.Lod1MakesBlocksWithFlatRoofsAtTheRoofHeight"
+   ]
+  },
+  {
+   "id": "FM1-11",
+   "module": "M1-CITY",
+   "feature": "M1.3 closed manifold solids for every roof form, outline with holes, volumes equal the analytic roof",
+   "tests": [
+    "Terra.Tests.City.RoofMeshTests.EveryRoofTypeMakesAClosedManifoldSolid",
+    "Terra.Tests.City.RoofMeshTests.VolumeMatchesTheAnalyticRoof",
+    "Terra.Tests.City.RoofMeshTests.CourtyardBuildingHasGenusOne",
+    "Terra.Tests.City.RoofMeshTests.LShapedFlatBuildingIsClosedManifold",
+    "Terra.Tests.City.CityDetectionTests.EverySolidIsClosedAndPositive"
+   ]
+  },
+  {
+   "id": "FM1-12",
+   "module": "M1-CITY",
+   "feature": "Parametric roofs (eave, ridge, slope, axis) used by edits and as the truth of the tests",
+   "tests": [
+    "Terra.Tests.City.CityGridTests.RoofFactoryEavesAndRidgesFollowTheirParameters",
+    "Terra.Tests.City.RoofMeshTests.GableRoofRidgeIsHigherThanEaveByTheSlope",
+    "Terra.Tests.City.RoofMeshTests.ShedRoofRisesOverTheWholeWidth",
+    "Terra.Tests.City.RoofMeshTests.HipRoofHasFourFacetsAndFourWallsPlusFloor"
+   ]
+  },
+  {
+   "id": "FM1-13",
+   "module": "M1-CITY",
+   "feature": "Mesh welding and manifold check",
+   "tests": [
+    "Terra.Tests.City.RoofMeshTests.MeshWeldsVerticesWithinTolerance",
+    "Terra.Tests.City.RoofMeshTests.OpenMeshIsNotClosed"
+   ]
+  },
+  {
+   "id": "FM1-14",
+   "module": "M1-CITY",
+   "feature": "M1.4 other structures: sheds, towers, walls, fences, bridges (classified and unclassified)",
+   "tests": [
+    "Terra.Tests.City.CityDetectionTests.EveryTruthObjectIsFoundWithItsKind",
+    "Terra.Tests.City.CityDetectionTests.OutlinesOverlapTheTruth",
+    "Terra.Tests.City.CityDetectionTests.NothingExtraIsInvented"
+   ]
+  },
+  {
+   "id": "FM1-15",
+   "module": "M1-CITY",
+   "feature": "Deterministic results: same bytes on a second run and with another thread count; the seed changes nothing on clean roofs",
+   "tests": [
+    "Terra.Tests.City.CityDetectionTests.SecondRunGivesTheSameBytes",
+    "Terra.Tests.City.CityDetectionTests.TheSeedChangesNothingOnCleanRoofs"
+   ]
+  },
+  {
+   "id": "FM1-16",
+   "module": "M1-CITY",
+   "feature": "Test matrix: 21 places in 13 countries, metres, feet and US survey feet, classified and not",
+   "tests": [
+    "Terra.Tests.City.CityMatrixTests.TheMatrixHasTwentyOnePlacesInThirteenCountries",
+    "Terra.Tests.City.CityMatrixTests.TheMatrixCoversMetresFeetAndUsSurveyFeet",
+    "Terra.Tests.City.CityMatrixTests.EveryObjectOfThePlaceIsFound",
+    "Terra.Tests.City.CityMatrixTests.OutlinesAndHeightsMatchTheTruth",
+    "Terra.Tests.City.CityMatrixTests.RoofsAreRightWhereTheDataAllowsIt"
+   ]
+  },
+  {
+   "id": "FM1-17",
+   "module": "M1-CITY",
+   "feature": "Nothing depends on the place: units converted, CRS recorded, name never in the result, solids closed",
+   "tests": [
+    "Terra.Tests.City.CityMatrixTests.UnitsAreConvertedToMetresAndRecorded",
+    "Terra.Tests.City.CityMatrixTests.ThePlaceNameNeverReachesTheResult",
+    "Terra.Tests.City.CityMatrixTests.EverySolidOfThePlaceIsClosed",
+    "Terra.Tests.City.CityMatrixTests.CityJsonIsWrittenInTheUnitsOfTheCrs"
+   ]
+  },
+  {
+   "id": "FM1-18",
+   "module": "M1-CITY",
+   "feature": "M1.5 editing: height, eave, base, roof form, outline, move, kind, lock, delete, add, reset",
+   "tests": [
+    "Terra.Tests.City.CityEditorTests.SetHeightRaisesTheWholeRoofAndMarksTheEdit",
+    "Terra.Tests.City.CityEditorTests.SetEaveHeightKeepsTheSlopes",
+    "Terra.Tests.City.CityEditorTests.SetRoofMakesEveryFormAndTheSolidStaysClosed",
+    "Terra.Tests.City.CityEditorTests.SetFootprintAcceptsAValidOutlineAndRejectsBadOnes",
+    "Terra.Tests.City.CityEditorTests.MoveShiftsOutlineRoofAndBase",
+    "Terra.Tests.City.CityEditorTests.KindDeleteAndClearEdits",
+    "Terra.Tests.City.CityEditorTests.AddingABuildingGivesAClosedSolidWithAFreshId"
+   ]
+  },
+  {
+   "id": "FM1-19",
+   "module": "M1-CITY",
+   "feature": "M1.5 locked objects refuse edits; unknown ids are reported not thrown; invalid outlines are explained",
+   "tests": [
+    "Terra.Tests.City.CityEditorTests.LockedObjectsRefuseEditsButCanBeUnlocked",
+    "Terra.Tests.City.CityEditorTests.AnUnknownIdIsReportedNotThrown",
+    "Terra.Tests.City.CityEditorTests.SetBaseMovesOnlyTheWallBottoms"
+   ]
+  },
+  {
+   "id": "FM1-20",
+   "module": "M1-CITY",
+   "feature": "M1.5 undo and redo of every edit, including add and delete",
+   "tests": [
+    "Terra.Tests.City.CityEditorTests.UndoAndRedoWalkThroughEveryEdit",
+    "Terra.Tests.City.CityEditorTests.UndoOfAnAddRemovesItAndANewEditClearsRedo",
+    "Terra.Tests.City.CityEditorTests.EditsSurviveTheJsonRoundTrip"
+   ]
+  },
+  {
+   "id": "FM1-21",
+   "module": "M1-CITY",
+   "feature": "M1.5 update re-runs only changed buildings: same data processes nothing; one changed building is remade; added and removed buildings",
+   "tests": [
+    "Terra.Tests.City.CityUpdateTests.UpdatingWithTheSameDataChangesNothingAndProcessesNothing",
+    "Terra.Tests.City.CityUpdateTests.ChangingOneBuildingRemakesOnlyThatOne",
+    "Terra.Tests.City.CityUpdateTests.ARemovedBuildingDisappearsAndKeepsNoId",
+    "Terra.Tests.City.CityUpdateTests.ANewBuildingIsAddedWithoutDisturbingTheOthers",
+    "Terra.Tests.City.CityUpdateTests.ChangingTheSettingsRemakesEveryBuilding"
+   ]
+  },
+  {
+   "id": "FM1-22",
+   "module": "M1-CITY",
+   "feature": "M1.5 update keeps what the user edited or locked and marks it stale or orphan; a different local origin does not look like a change",
+   "tests": [
+    "Terra.Tests.City.CityUpdateTests.AnEditedObjectIsKeptWhenItsDataChangesAndReplacedWhenNot",
+    "Terra.Tests.City.CityUpdateTests.ALockedObjectWhoseDataVanishedIsKeptAndMarkedOrphan",
+    "Terra.Tests.City.CityUpdateTests.ADifferentLocalOriginDoesNotMakeEverythingLookChanged",
+    "Terra.Tests.City.CityUpdateTests.TheUpdateIsMuchFasterThanTheFirstRun"
+   ]
+  },
+  {
+   "id": "FM1-23",
+   "module": "M1-CITY",
+   "feature": "City file and stored city: deterministic JSON, round trip, compact document string, bad files refused with E910",
+   "tests": [
+    "Terra.Tests.City.CityModelIoTests.TheJsonIsDeterministicAndRoundTrips",
+    "Terra.Tests.City.CityModelIoTests.TheStoreCodecPacksAndUnpacksAndIsSmaller",
+    "Terra.Tests.City.CityModelIoTests.ABadCityFileIsRefusedWithE910",
+    "Terra.Tests.City.CityModelIoTests.ABadStoredCityIsRefused",
+    "Terra.Tests.City.CityModelIoTests.SpecialCharactersInNamesSurvive",
+    "Terra.Tests.City.CityModelIoTests.PositionIdsAreStableAndDistinctPerKind"
+   ]
+  },
+  {
+   "id": "FM1-24",
+   "module": "M1-CITY",
+   "feature": "M1.5 export to OBJ with MTL and to glTF/GLB: volume, bounds, nodes, binary layout",
+   "tests": [
+    "Terra.Tests.City.CityExportTests.ObjHoldsTheModelsVolumeAndEveryObject",
+    "Terra.Tests.City.CityExportTests.GltfHoldsTheModelsVolumeBoundsAndNodes",
+    "Terra.Tests.City.CityExportTests.GlbIsTheSameSceneAsGltf",
+    "Terra.Tests.City.CityExportTests.ObjWritesItsMtlNextToIt"
+   ]
+  },
+  {
+   "id": "FM1-25",
+   "module": "M1-CITY",
+   "feature": "M1.5 export to DXF: one 3DFACE per triangle on layers per kind and surface, volume",
+   "tests": [
+    "Terra.Tests.City.CityExportTests.DxfHoldsOneFacePerTriangleOnLayersPerKindAndSurface"
+   ]
+  },
+  {
+   "id": "FM1-26",
+   "module": "M1-CITY",
+   "feature": "M1.5 export to IFC4: structure, georeference with map conversion, feet, unique GlobalIds",
+   "tests": [
+    "Terra.Tests.City.CityExportTests.IfcHasTheStructureTheSchemaNeeds",
+    "Terra.Tests.City.CityExportTests.IfcFeetCrsCarriesAFootUnitAndTheOriginInFeet",
+    "Terra.Tests.City.CityExportTests.IfcWithoutACrsHasNoMapConversion",
+    "Terra.Tests.City.CityExportTests.GlobalIdsAre22CharactersAndDeterministic"
+   ]
+  },
+  {
+   "id": "FM1-27",
+   "module": "M1-CITY",
+   "feature": "M1.5 export to CityJSON 1.1: closed solids, semantics, types, volume, units of the CRS",
+   "tests": [
+    "Terra.Tests.City.CityExportTests.CityJsonSolidsAreClosedAndHaveTheModelsVolume",
+    "Terra.Tests.City.CityExportTests.CityJsonMapsKindsToTypesAndGivesSemantics",
+    "Terra.Tests.City.CityExportTests.CityJsonKeepsTheUnitsOfTheCrsForFeetAndConvertsBackToMetresByTheUnit",
+    "Terra.Tests.City.CityExportTests.FaceMergerKeepsHolesAndSplitsPiecesOfOneFacet"
+   ]
+  },
+  {
+   "id": "FM1-28",
+   "module": "M1-CITY",
+   "feature": "Every export is written, deterministic whatever the object order, checked by an independent reader before it is kept, and the checks can fail",
+   "tests": [
+    "Terra.Tests.City.CityExportTests.EveryFormatIsWrittenAndPassesItsOwnCheck",
+    "Terra.Tests.City.CityExportTests.TheBytesAreTheSameWhenWrittenTwiceAndWhateverTheObjectOrder",
+    "Terra.Tests.City.CityExportTests.TheChecksCatchBrokenFiles",
+    "Terra.Tests.City.CityExportTests.StepArgumentsAreSplitAtTheTopLevelOnly",
+    "Terra.Tests.City.CityExportTests.AnUnknownFormatIsRefusedWithE908AndNothingIsWritten",
+    "Terra.Tests.City.CityExportTests.AnEmptyCityStillWritesAValidFileInEveryFormat",
+    "Terra.Tests.City.CityExportTests.CitiesInFeetExportWholeAndClosed"
+   ]
+  },
+  {
+   "id": "FM1-29",
+   "module": "M1-CITY",
+   "feature": "M1.6 CityGuard memory model (FixedBytes, per point, per cell, per building) calibrated on real allocations; E903 and tile size",
+   "tests": [
+    "Terra.Tests.City.CityGuardTests.TheEstimateGrowsWithPointsAreaAndSelfClassification",
+    "Terra.Tests.City.CityGuardTests.TheBudgetCheckSaysE903OnlyWhenItDoesNotFit",
+    "Terra.Tests.City.CityGuardTests.TheTileSizeKeepsEveryTileInsideTheBudget",
+    "Terra.Tests.City.CityGuardTests.AnAreaThatFitsIsNotTiled",
+    "Terra.Tests.City.CityGuardTests.TheMemoryModelCoversEverythingTheRunAllocatesButNotAbsurdly"
+   ]
+  },
+  {
+   "id": "FM1-30",
+   "module": "M1-CITY",
+   "feature": "M1.6 CityAdvice: plain-language advice from the data (CRS, units, density, classes, memory, tiles) in both languages",
+   "tests": [
+    "Terra.Tests.City.CityAdvisorTests.ACleanDatasetCanRunAndSaysWhatWillHappen",
+    "Terra.Tests.City.CityAdvisorTests.NoCrsBlocksAndGeographicBlocksWithASuggestion",
+    "Terra.Tests.City.CityAdvisorTests.LowDensityFallsBackToBlocksAndMediumDensityWarnsGently",
+    "Terra.Tests.City.CityAdvisorTests.ClassPlansFollowTheFileAndTheOption",
+    "Terra.Tests.City.CityAdvisorTests.AFootFileSaysSoAndABigAreaIsTiled",
+    "Terra.Tests.City.CityAdvisorTests.ATinyBudgetThatNoTileCanMeetBlocks",
+    "Terra.Tests.City.CityAdvisorTests.EveryAdviceSentenceExistsInBothLanguagesAndFillsItsNumbers"
+   ]
+  },
+  {
+   "id": "FM1-31",
+   "module": "M1-CITY",
+   "feature": "M1.6 preflight: units in metres for feet and US survey feet, degrees refused with a UTM suggestion (Norway, Svalbard, antimeridian, poles), no CRS never assumed",
+   "tests": [
+    "Terra.Tests.City.CityPreflightTests.TheUnitOfEveryMatrixCrsIsRead",
+    "Terra.Tests.City.CityPreflightTests.NoCrsAndAnUnknownCrsGiveE201WithNothingAssumed",
+    "Terra.Tests.City.CityPreflightTests.DegreesAreRefusedWithAMetricSuggestion",
+    "Terra.Tests.City.CityPreflightTests.TheMetricSuggestionFollowsTheUtmZonesAndTheirExceptions",
+    "Terra.Tests.City.CityPreflightTests.FeetAreConvertedToMetresAndBackExactly",
+    "Terra.Tests.City.CityPreflightTests.UnitNamesAreReadable"
+   ]
+  },
+  {
+   "id": "FM1-32",
+   "module": "M1-CITY",
+   "feature": "M1.6 tiling for areas that do not fit: each building once, same result as the whole",
+   "tests": [
+    "Terra.Tests.City.CityTilingTests.ThePlanCoversTheAreaWithoutGapsOrOverlaps",
+    "Terra.Tests.City.CityTilingTests.ATiledCityEqualsTheWholeCity",
+    "Terra.Tests.City.CityTilingTests.ABuildingOnATileBorderIsMadeOnce"
+   ]
+  },
+  {
+   "id": "FM1-33",
+   "module": "M1-CITY",
+   "feature": "Provider interface for the place module: memory and file providers, CRS from file, WKT without an EPSG code, consent for the network",
+   "tests": [
+    "Terra.Tests.City.CityProviderTests.TheMemoryProviderCutsToTheArea",
+    "Terra.Tests.City.CityProviderTests.AFileWithItsCrsIsReadAndBuiltEndToEnd",
+    "Terra.Tests.City.CityProviderTests.AFileWithoutACrsNeedsOneAndNothingIsAssumed",
+    "Terra.Tests.City.CityProviderTests.AWktWithoutAnEpsgCodeOfItsOwnIsStillADefinition",
+    "Terra.Tests.City.CityProviderTests.TwoFilesInDifferentSystemsAreRefused",
+    "Terra.Tests.City.CityProviderTests.AProviderThatNeedsTheNetworkDoesNotRunWithoutConsent",
+    "Terra.Tests.City.CityDialogModelTests.RegisteredProvidersAppearAsASourceAndCanBeRemoved"
+   ]
+  },
+  {
+   "id": "FM1-34",
+   "module": "M1-CITY",
+   "feature": "Real LiDAR (Autzen sample, feet, WKT, ground-only classes) builds end to end with provenance recorded",
+   "tests": [
+    "Terra.Tests.City.CityRealDataTests.TheAutzenSampleBuildsFromItsOwnWktInFeet",
+    "Terra.Tests.City.CityRealDataTests.TheSampleCarriesItsProvenanceAndLicence"
+   ]
+  },
+  {
+   "id": "FM1-35",
+   "module": "M1-CITY",
+   "feature": "City report in English and French, of a run or of a stored model; the hash follows the geometry only",
+   "tests": [
+    "Terra.Tests.City.CityReportTextTests.TheReportReadsInBothLanguagesAndCarriesTheNumbers",
+    "Terra.Tests.City.CityReportTextTests.TheReportOfAModelAloneMatchesTheRunsCounts",
+    "Terra.Tests.City.CityReportTextTests.TheHashChangesWithTheGeometryOnly"
+   ]
+  },
+  {
+   "id": "FM1-36",
+   "module": "M1-CITY",
+   "feature": "Settings catalog: 26 City options with tips in both languages, ranges, validation, search, job round trip",
+   "tests": [
+    "Terra.Tests.City.CitySettingsTests.TheJobHasAllCityOptions",
+    "Terra.Tests.City.CitySettingsTests.EveryCityOptionHasACatalogEntryInBothLanguages",
+    "Terra.Tests.City.CitySettingsTests.TheCityOptionsAreFoundBySearchInEnglishAndFrench",
+    "Terra.Tests.City.CitySettingsTests.EveryNumericCityOptionHasARangeThatHoldsItsDefault",
+    "Terra.Tests.City.CitySettingsTests.TheExportFormatAndProviderAreValidated",
+    "Terra.Tests.City.CitySettingsTests.TheJobRoundTripsItsCityOptions",
+    "Terra.Tests.City.CitySettingsTests.SettingsCanBeAppliedByPathLikeAnyOther"
+   ]
+  },
+  {
+   "id": "FM1-37",
+   "module": "M1-CITY",
+   "feature": "Message codes 900 to 939 with English and French text and equal placeholders; codes documented",
+   "tests": [
+    "Terra.Tests.City.CityMessageCatalogTests.EveryCodeIsInTheCatalogWithEnglishAndFrenchText",
+    "Terra.Tests.City.CityMessageCatalogTests.CodesFollowTheirLetter",
+    "Terra.Tests.City.CityMessageCatalogTests.TheCodesDoNotClashWithAnyOtherModule",
+    "Terra.Tests.City.CityMessageCatalogTests.MessagesCarryTheirNumbersAndReadInFrench",
+    "Terra.Tests.City.CityMessageCatalogTests.EveryFactoryProducesItsOwnCode",
+    "Terra.Tests.City.CityMessageCatalogTests.TheMessageCodeDocumentListsEveryCode"
+   ]
+  },
+  {
+   "id": "FM1-38",
+   "module": "M1-CITY",
+   "feature": "Localisation: every city key in English and French, no literal English prompt in the command code, option names letters and digits, manual chapter and topics for every command",
+   "tests": [
+    "Terra.Tests.City.CityLocalisationTests.EveryCityKeyHasEnglishAndFrenchWithTheSamePlaceholders",
+    "Terra.Tests.City.CityLocalisationTests.EveryLiteralKeyUsedInTheCodeExists",
+    "Terra.Tests.City.CityLocalisationTests.TheDynamicKeysExistForEveryValue",
+    "Terra.Tests.City.CityLocalisationTests.NoCommandPromptIsALiteralEnglishString",
+    "Terra.Tests.City.CityLocalisationTests.OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.City.CityLocalisationTests.TheManualDocumentsEveryCityCommandInBothLanguages"
+   ]
+  },
+  {
+   "id": "FM1-39",
+   "module": "M1-CITY",
+   "feature": "Shell guards: AcceptNothing on every prompt, no raw unit scale, heavy steps on the worker, no Rhino in the library, invariant culture, no statement swallowed by a comment",
+   "tests": [
+    "Terra.Tests.City.CityShellGuardTests.EveryPromptThatOffersEnterAcceptsNothing",
+    "Terra.Tests.City.CityShellGuardTests.NoRawUnitScaleOutsideTheUnitTable",
+    "Terra.Tests.City.CityShellGuardTests.HeavyStepsRunOnTheWorkerAndProgressIsNeverCreatedThere",
+    "Terra.Tests.City.CityShellGuardTests.TheCityBuildNeverTouchesRhinoFromTheLibrary",
+    "Terra.Tests.City.CityShellGuardTests.TheLibraryUsesInvariantCultureForEveryFormatAndParse",
+    "Terra.Tests.City.CityShellGuardTests.NoStatementIsSwallowedByALineComment",
+    "Terra.Tests.City.CityShellGuardTests.ObjectsAreAddedOnlyThroughTheStampedHelpers",
+    "Terra.Tests.City.CityShellGuardTests.TheLibraryUsesOnlyApisThatExistOnNetFramework"
+   ]
+  },
+  {
+   "id": "FM1-40",
+   "module": "M1-CITY",
+   "feature": "Dialog rules: pages, Back off on the first page, Exit asks only when something changed, no CRS assumed, consent for the network, advice blocks the build, window fits every screen incl. 1366x768 at 150 %",
+   "tests": [
+    "Terra.Tests.City.CityDialogModelTests.TheDialogStartsOnTheDataPageWithBackOffAndExitAlwaysThere",
+    "Terra.Tests.City.CityDialogModelTests.NextNeedsFilesACrsAndAnArea",
+    "Terra.Tests.City.CityDialogModelTests.NoCrsIsEverAssumed",
+    "Terra.Tests.City.CityDialogModelTests.PagesGoForwardAndBack",
+    "Terra.Tests.City.CityDialogModelTests.ExitAsksOnlyWhenSomethingChanged",
+    "Terra.Tests.City.CityDialogModelTests.TheBuildIsBlockedWhileTheAdviceHasABlock",
+    "Terra.Tests.City.CityDialogModelTests.TheWindowFitsEveryScreen",
+    "Terra.Tests.City.CityDialogModelTests.TheDialogSourceDefinesBackExitAndScrolling",
+    "Terra.Tests.City.CityDialogModelTests.AProviderThatUsesTheNetworkNeedsConsent",
+    "Terra.Tests.City.CityDialogModelTests.TheDocumentSourceNeedsPointsButNoCrs",
+    "Terra.Tests.City.CityDialogModelTests.TheChoicesMapToTheOptionsBothWays",
+    "Terra.Tests.City.CityDialogModelTests.TheSummaryReadsInPlainWordsInBothLanguages",
+    "Terra.Tests.City.CityDialogModelTests.TheAdvancedPageListsEveryCityOptionButEnabled"
+   ]
+  },
+  {
+   "id": "FM1-41",
+   "module": "M1-CITY",
+   "feature": "Commands TerrainCity, TerrainCityEdit, TerrainCityUpdate, TerrainCityExport, TerrainCityReport exist, are documented in the manual and in the Rhino verification steps; terra city on the command line",
+   "tests": [
+    "Terra.Tests.City.CityLocalisationTests.TheManualDocumentsEveryCityCommandInBothLanguages",
+    "Terra.Tests.City.CityDocsTests.TheVerificationStepsAreNumberedAndPlain",
+    "Terra.Tests.City.CityDocsTests.EveryCommandHasAClassAndASourceFile",
+    "Terra.Tests.City.CityDocsTests.TheCommandLineHasACityCommandInTheCliAndTheManual"
+   ]
+  },
+  {
+   "id": "FM1-42",
+   "module": "M1-CITY",
+   "feature": "Provenance, third-party notices and the module document cover the city module",
+   "tests": [
+    "Terra.Tests.City.CityDocsTests.ProvenanceAndNoticesCoverTheCityModule",
+    "Terra.Tests.City.CityRealDataTests.TheSampleCarriesItsProvenanceAndLicence"
+   ]
+  },
+  {
    "id": "FA1-01",
    "module": "A1",
    "feature": "Provider list: 126 providers in 47 countries and the world, every record complete (name EN/FR, kinds, access, https endpoint, licence, credit, coverage, registered CRS)",
