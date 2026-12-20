@@ -575,8 +575,6 @@ bholua|Nepalese paper plant|Daphné du Népal|n=SAS;h=4;z=7-9;t=+semi-evergreen
 x transatlantica|Transatlantic daphne|Daphné transatlantique|n=EUR;z=5-9;t=+semi-evergreen
 gnidium|Flax-leaved daphne|Daphné garou|n=MED;z=8-10;t=+evergreen;c=white;b=su
 tangutica|Tangut daphne|Daphné de Chine|n=EAS;z=6-9;t=+evergreen
-@Pittosporum#extra|Pittosporaceae|shrub|4|8-10|OC+MD|NZL|M|FP|M|2|3|sp|brown|evergreen,hedge|-|L
-turneri|Turner's pittosporum|Pittosporum de Turner|z=8-10;q=L
 @Ruscus|Asparagaceae|shrub|2|7-10|OC+MD|MED|D|PS|S|1|3|wi|green|evergreen,shade-loving,berry,drought-tolerant|-|H
 aculeatus|Butcher's broom|Fragon petit houx|n=EUR,MED;z=7-9
 hypoglossum|Spineless butcher's broom|Fragon à langue|n=MED;z=7-9
