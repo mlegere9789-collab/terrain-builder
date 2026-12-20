@@ -536,7 +536,7 @@ public static class BuildRunner
 					TerraPlugin.Log("conversion failed: " + ex8);
 					return (Result)3;
 				}
-				uint num3 = doc.BeginUndoRecord(keepUnchangedParts ? "Terrain re-detail" : "Terrain build");
+				uint num3 = doc.BeginUndoRecord(keepUnchangedParts ? Terra.Core.Localization.T("cmd.undo.redetail") : Terra.Core.Localization.T("cmd.undo.build"));
 				try
 				{
 					List<Guid> list2;

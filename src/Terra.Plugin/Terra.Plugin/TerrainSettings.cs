@@ -103,7 +103,7 @@ public sealed class TerrainSettings : TerraCommand
 			}
 			else if (index == num7)
 			{
-				string text = Ui.SavePath("Preset file", "terrapreset", "Terrain preset (*.terrapreset)|*.terrapreset");
+				string text = Ui.SavePath(Terra.Core.Localization.T("cmd.dlg.preset.title"), "terrapreset", Terra.Core.Localization.T("cmd.dlg.preset.filter"));
 				if (text == null)
 				{
 					return (Result)1;
@@ -114,7 +114,7 @@ public sealed class TerrainSettings : TerraCommand
 			}
 			else if (index == num8)
 			{
-				string text2 = Ui.OpenPath("Preset file", "Terrain preset (*.terrapreset;*.terrajob)|*.terrapreset;*.terrajob");
+				string text2 = Ui.OpenPath(Terra.Core.Localization.T("cmd.dlg.preset.title"), Terra.Core.Localization.T("cmd.dlg.presetOrJob.filter"));
 				if (text2 == null)
 				{
 					return (Result)1;

@@ -81,7 +81,7 @@ internal static class SunActions
 		{
 			return Result.Failure;
 		}
-		uint undo = doc.BeginUndoRecord("Terrain sun");
+		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.sun"));
 		try
 		{
 			switch (action)

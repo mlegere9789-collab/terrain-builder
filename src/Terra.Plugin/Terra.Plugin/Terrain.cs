@@ -317,7 +317,7 @@ public sealed class Terrain : TerraCommand
 					if (wizardResult.Action == WizardAction.PickSection)
 					{
 						bool cancelled;
-						List<(string, double[], bool)> list = Pick.Curves(doc2, "Select the curve or line that gives the section", Pick.Transform(doc2), out cancelled);
+						List<(string, double[], bool)> list = Pick.Curves(doc2, Terra.Core.Localization.T("cmd.pick.curves.section"), Pick.Transform(doc2), out cancelled);
 						if (!cancelled && list.Count > 0)
 						{
 							double[] item = list[0].Item2;
@@ -335,7 +335,7 @@ public sealed class Terrain : TerraCommand
 					if (wizardResult.Action == WizardAction.PickBreakLines)
 					{
 						bool cancelled2;
-						List<(string, double[], bool)> list2 = Pick.Curves(doc2, "Select curves to keep as TIN edges (roads, walls, ridge lines)", Pick.Transform(doc2), out cancelled2);
+						List<(string, double[], bool)> list2 = Pick.Curves(doc2, Terra.Core.Localization.T("cmd.pick.curves.breaksWithExamples"), Pick.Transform(doc2), out cancelled2);
 						if (cancelled2)
 						{
 							continue;

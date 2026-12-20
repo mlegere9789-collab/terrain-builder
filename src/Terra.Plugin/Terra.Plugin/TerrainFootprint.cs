@@ -28,7 +28,7 @@ public sealed class TerrainFootprint : TerraCommand
 			return (Result)3;
 		}
 		bool cancelled;
-		List<(string, double[], bool)> list = Pick.Curves(doc, "Select closed curves that outline the footprints", Pick.Transform(doc), out cancelled);
+		List<(string, double[], bool)> list = Pick.Curves(doc, Terra.Core.Localization.T("cmd.pick.curves.footprints"), Pick.Transform(doc), out cancelled);
 		if (cancelled)
 		{
 			return (Result)1;
@@ -81,7 +81,7 @@ public sealed class TerrainFootprint : TerraCommand
 		}
 		string jid = jobId ?? "footprint";
 		RhinoBuilders.UseStyle(job.Style);
-		uint num2 = doc.BeginUndoRecord("Terrain footprints");
+		uint num2 = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.footprints"));
 		try
 		{
 			foreach (RhinoObject item2 in (from o in RhinoBuilders.AllObjects(doc)

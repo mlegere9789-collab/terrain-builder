@@ -161,7 +161,7 @@ public sealed class LiteralEnglishGuardTests
 		return s.Substring(open + 1);
 	}
 
-	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox)\(", RegexOptions.CultureInvariant);
+	private static readonly Regex CallStart = new Regex(@"(?:\.SetCommandPrompt|RhinoApp\.WriteLine|RhinoApp\.Write|\.AddOption(?:Toggle|List|Integer|Double|Color)?|Dialogs\.ShowMessage|Dialogs\.ShowMessageBox|Pick\.Curves|Ui\.OpenPath|Ui\.SavePath|Ui\.PickFolder|\.BeginUndoRecord|new OptionToggle)\(", RegexOptions.CultureInvariant);
 
 	internal static List<Call> Calls()
 	{
@@ -185,7 +185,7 @@ public sealed class LiteralEnglishGuardTests
 	private static readonly Regex Literal = new Regex(@"\$?@?""((?:[^""\\]|\\.)*)""", RegexOptions.CultureInvariant);
 
 	/// <summary>Strings that are not English words: formats, file extensions, language codes, unit symbols. A literal is English text when it still has a word of three letters after these and the interpolation holes are taken out.</summary>
-	private static readonly HashSet<string> NotEnglish = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "html", "pdf", "json", "csv", "dxf", "svg", "obj", "stl", "step", "png", "txt", "xml", "iges", "ply", "fbx", "terrajob", "terrapreset", "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "dxf-rhino", "short", "contour", "rhino", "kind", "sex", "activity", "species", "pose", "detail", "profile", "arrangement" };
+	private static readonly HashSet<string> NotEnglish = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "html", "pdf", "json", "csv", "dxf", "svg", "obj", "stl", "step", "png", "txt", "xml", "iges", "ply", "fbx", "terrajob", "terrapreset", "terrastyle", "las", "laz", "shp", "contour-dxf", "objq", "mask", "watermask", "dwg", "dxf-rhino", "short", "contour", "rhino", "kind", "sex", "activity", "species", "pose", "detail", "profile", "arrangement" };
 
 	/// <summary>Removes the arguments of the helper calls whose arguments are names, not words (CmdOpt.Pair("Name"), the English part of a LocalizeStringPair, the values CmdOpt.Value turns into the language, the items of CmdOpt.List).</summary>
 	private static string StripCalls(string s, string head, bool firstArgOnly = false)
@@ -280,6 +280,7 @@ public sealed class LiteralEnglishGuardTests
 		{
 			string body = text;
 			if (Regex.IsMatch(body, @"^[A-Za-z0-9_.-]*\.[A-Za-z0-9_.-]*$")) continue; // a string table key (or the start of one) given to a helper
+			if (Regex.IsMatch(body, @"^Terrain[A-Za-z]+$")) continue; // the name of a command (an undo record is named after the command that made it)
 			foreach (Match w in Regex.Matches(body, @"[A-Za-z]{3,}"))
 			{
 				if (!NotEnglish.Contains(w.Value))

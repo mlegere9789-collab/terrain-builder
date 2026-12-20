@@ -4634,6 +4634,65 @@
    "tests": [
     "Terra.Tests.Ux.VerificationCoverageTests.NoStepSendsTheTesterToATestFileThatIsNotInThePackage"
    ]
+  },
+  {
+   "id": "FRES-01",
+   "module": "RESID",
+   "feature": "R6: the IGN tile downloader has the byte cap (announced size plus slack, 20 GB when unknown) and the free-space check before the request and every 64 MB, like the finder's downloader, and keeps nothing when a limit is hit",
+   "tests": [
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.TheLimitsHaveTheValuesOfTheFinderDownloader",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.AnAnswerThatAnnouncesMoreThanTheCapIsRefusedBeforeAByteIsWritten",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.AnAnswerLargerThanAnnouncedIsStoppedAndNothingIsKept",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.ATileOfUnknownSizeIsStoppedAtItsOwnCap",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.AnAnswerOfTheAnnouncedSizeIsStillDownloaded",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.NoFreeSpaceMeansNoRequestAndNoFile",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.TheDiskFillingUpWhileWritingStopsTheDownloadAtTheNext64MbAndKeepsNothing",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.ASlowFillingDiskIsCheckedEvery64MbWhileTheDownloadGoesOn",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.TheLimitsApplyToEveryTileOfADownloadAndOtherTilesStillGo"
+   ]
+  },
+  {
+   "id": "FRES-02",
+   "module": "RESID",
+   "feature": "R7: TerrainProviders and TerrainLocate build every option through OptionPair.Of with string-table labels in both languages; the literal-English guard has no exception for them and also watches the helpers that show text (curve prompts, file dialogs, undo names, toggle words)",
+   "tests": [
+    "Terra.Tests.Residuals.ProvidersLocateOptionTests.EveryOptionOfTheTwoCommandsIsAnOptionPairWithAStringTableLabelInBothLanguages",
+    "Terra.Tests.Residuals.ProvidersLocateOptionTests.TheLiteralEnglishGuardHasNoExceptionForEitherCommandAndFindsNothingInThem",
+    "Terra.Tests.Residuals.ProvidersLocateOptionTests.TheGuardAlsoWatchesTheHelpersThatShowTextAndTheirTextsAreInTheStringTable"
+   ]
+  },
+  {
+   "id": "FRES-03",
+   "module": "RESID",
+   "feature": "R9: the finder cache and the site-report cache live in the user's profile, never in the temporary folder (real writes with the folders redirected)",
+   "tests": [
+    "Terra.Tests.Residuals.CacheLocationTests.TheDefaultFolderOfTheFinderAndOfTheSiteReportAreInTheUserProfile",
+    "Terra.Tests.Residuals.CacheLocationTests.TheFinderNeverFallsBackToTheTemporaryFolder_andTheSiteReportOnlyWhenThereIsNoProfileAtAll",
+    "Terra.Tests.Residuals.CacheLocationTests.AFinderSearchWritesItsAnswersToTheProfileFolderAndNothingToTheTemporaryFolder",
+    "Terra.Tests.Residuals.CacheLocationTests.TheSiteReportCacheWritesToTheProfileFolderAndNothingToTheTemporaryFolder"
+   ]
+  },
+  {
+   "id": "FRES-04",
+   "module": "RESID",
+   "feature": "R9: the city window's coordinate-system suggestions are decided by a headless helper (UTM zone of the typed place or of the Earth anchor point, the named system first, nothing assumed) and the dialog and command use it",
+   "tests": [
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.ATypedPositionOffersTheUtmZoneOfThePlace",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.WithoutAPositionTheEarthAnchorPointOfTheDocumentIsUsed",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.TheSystemAlreadyNamedForTheModelComesFirstAndIsNotRepeated",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.ThePositionOfTheJobWinsOverTheAnchorAndNothingIsAssumedWhenThereIsNeither",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.NoNationalSystemIsEverOfferedOnItsOwn",
+    "Terra.Tests.Residuals.CityCrsSuggestionTests.TheDialogFillsItsDropDownFromTheSuggestionsAndTheCommandAsksTheHelper"
+   ]
+  },
+  {
+   "id": "FRES-05",
+   "module": "RESID",
+   "feature": "The traceability rows of the residuals round name real tests and cover every test of it",
+   "tests": [
+    "Terra.Tests.Residuals.ResidualTraceabilityTests.EveryResidualRowNamesRealTests",
+    "Terra.Tests.Residuals.ResidualTraceabilityTests.EveryResidualTestIsCoveredByARow"
+   ]
   }
  ],
  "schema": 1,

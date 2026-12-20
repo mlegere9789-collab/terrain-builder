@@ -65,7 +65,7 @@ public sealed class TerrainStylePreset : TerraCommand
 				}
 				else if (index == num2)
 				{
-					string text = Ui.OpenPath("Style preset file", "Style preset (*.terrastyle)|*.terrastyle");
+					string text = Ui.OpenPath(Terra.Core.Localization.T("cmd.dlg.stylePreset.title"), Terra.Core.Localization.T("cmd.dlg.stylePreset.filter"));
 					if (text == null)
 					{
 						return (Result)1;
@@ -88,7 +88,7 @@ public sealed class TerrainStylePreset : TerraCommand
 					{
 						return (Result)1;
 					}
-					string text2 = Ui.SavePath("Style preset file", "terrastyle", "Style preset (*.terrastyle)|*.terrastyle");
+					string text2 = Ui.SavePath(Terra.Core.Localization.T("cmd.dlg.stylePreset.title"), "terrastyle", Terra.Core.Localization.T("cmd.dlg.stylePreset.filter"));
 					if (text2 == null)
 					{
 						return (Result)1;

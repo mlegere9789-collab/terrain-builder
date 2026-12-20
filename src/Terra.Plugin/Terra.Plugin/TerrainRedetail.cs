@@ -62,7 +62,7 @@ public sealed class TerrainRedetail : TerraCommand
 		BuildRunner.PinOrigin(job2, modelTransform);
 		Aoi aoi = null;
 		bool flag = false;
-		OptionToggle val = new OptionToggle(true, "Replace", "KeepEdited");
+		OptionToggle val = new OptionToggle(true, Terra.Core.Localization.T("cmd.val.Replace"), Terra.Core.Localization.T("cmd.val.KeepEdited"));
 		GetObject val2 = new GetObject
 		{
 			GeometryFilter = (ObjectType)2097164,

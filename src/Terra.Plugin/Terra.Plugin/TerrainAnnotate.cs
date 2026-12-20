@@ -46,10 +46,10 @@ public sealed class TerrainAnnotate : TerraCommand
 			return (Result)3;
 		}
 		RhinoAnnotations.Options options = new RhinoAnnotations.Options();
-		OptionToggle val = new OptionToggle(true, "No", "Yes");
-		OptionToggle val2 = new OptionToggle(true, "No", "Yes");
-		OptionToggle val3 = new OptionToggle(true, "No", "Yes");
-		OptionToggle val4 = new OptionToggle(true, "No", "Yes");
+		OptionToggle val = new OptionToggle(true, Terra.Core.Localization.T("opt.no"), Terra.Core.Localization.T("opt.yes"));
+		OptionToggle val2 = new OptionToggle(true, Terra.Core.Localization.T("opt.no"), Terra.Core.Localization.T("opt.yes"));
+		OptionToggle val3 = new OptionToggle(true, Terra.Core.Localization.T("opt.no"), Terra.Core.Localization.T("opt.yes"));
+		OptionToggle val4 = new OptionToggle(true, Terra.Core.Localization.T("opt.no"), Terra.Core.Localization.T("opt.yes"));
 		GetOption val5 = new GetOption();
 		((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainAnnotate.1"));
 		((GetBaseClass)val5).AcceptNothing(true);
@@ -76,7 +76,7 @@ public sealed class TerrainAnnotate : TerraCommand
 		using PipelineResult res = Quick.Surface(doc, job);
 		Ui.CurrentJob(doc, out string jid);
 		RhinoBuilders.UseStyle(job.Style);
-		uint num = doc.BeginUndoRecord("Terrain annotations");
+		uint num = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.annotations"));
 		List<Guid> list;
 		try
 		{

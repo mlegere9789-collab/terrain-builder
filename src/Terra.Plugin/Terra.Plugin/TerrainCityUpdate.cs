@@ -143,7 +143,7 @@ public sealed class TerrainCityUpdate : TerraCommand
 		}
 		CityPlacement pl = RhinoCity.PlacementFor(doc, now, fromDoc);
 		List<KeyValuePair<CityObject, Mesh>> meshes = NativeStage.Run(Loc.T("city.step.rhino"), (WorkContext ctx) => RhinoCity.BuildMeshes(now, now.Objects.Where((CityObject o) => changed.Contains(o.Id)).ToList(), pl, (int n) => ctx.Step(Loc.T("city.step.rhino"), n, changed.Count)));
-		uint undo = doc.BeginUndoRecord("Terrain city update");
+		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.cityUpdate"));
 		try
 		{
 			RhinoCity.Remove(doc, new HashSet<string>(changed.Concat(removed), StringComparer.Ordinal));

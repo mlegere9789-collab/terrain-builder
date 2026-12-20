@@ -308,7 +308,7 @@ internal static class RenderActions
 		SunSite s = SunSiteResolver.Resolve(site);
 		LookPlan plan = LookPlan.Build(s, place.Local, o);
 		string cache = Path.Combine(OutputFolder(doc, o), "sky");
-		uint undo = doc.BeginUndoRecord("Terrain look");
+		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.look"));
 		string[] problems;
 		try
 		{

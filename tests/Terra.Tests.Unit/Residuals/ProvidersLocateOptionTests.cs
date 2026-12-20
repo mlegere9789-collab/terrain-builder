@@ -53,7 +53,7 @@ public sealed class ProvidersLocateOptionTests
 			}
 		}
 		Assert.True(options >= 11, "options in the two commands: " + options);
-		Assert.True(toggles >= 3, "toggles in the two commands: " + toggles);
+		Assert.True(toggles >= 2, "toggles in the two commands: " + toggles);
 	}
 
 	[Fact]
@@ -78,5 +78,43 @@ public sealed class ProvidersLocateOptionTests
 		}
 		Assert.Equal("Oui", fr["opt.yes"]);
 		Assert.Equal("Non", fr["opt.no"]);
+	}
+
+	[Fact]
+	public void TheGuardAlsoWatchesTheHelpersThatShowTextAndTheirTextsAreInTheStringTable()
+	{
+		// the guard reads the helper calls that put words on the screen, not only the prompt and option calls
+		string guard = File.ReadAllText(Path.Combine(RepoRoot.Path, "tests/Terra.Tests.Unit/Ux/LiteralEnglishGuardTests.cs"));
+		foreach (string helper in new[] { "Pick\\.Curves", "Ui\\.OpenPath", "Ui\\.SavePath", "Ui\\.PickFolder", "\\.BeginUndoRecord", "new OptionToggle" })
+		{
+			Assert.Contains(helper, guard);
+		}
+		var all = LiteralEnglishGuardTests.Calls();
+		Assert.True(all.Count(c => c.Method == "Pick.Curves") >= 5, "Pick.Curves calls");
+		Assert.True(all.Count(c => c.Method == "Ui.OpenPath" || c.Method == "Ui.SavePath") >= 8, "file dialogs");
+		Assert.True(all.Count(c => c.Method.EndsWith("BeginUndoRecord", StringComparison.Ordinal)) >= 14, "undo records");
+		Assert.True(all.Count(c => c.Method == "new OptionToggle") >= 14, "toggles");
+		// what they show now comes from the table, in both languages
+		var en = Localization.Table("en");
+		var fr = Localization.Table("fr");
+		string[] keys = en.Keys.Where(k => k.StartsWith("cmd.undo.", StringComparison.Ordinal) || k.StartsWith("cmd.dlg.", StringComparison.Ordinal) || k.StartsWith("cmd.pick.curves.", StringComparison.Ordinal) || k.StartsWith("cmd.dl.", StringComparison.Ordinal) || k.StartsWith("cmd.val.", StringComparison.Ordinal)).ToArray();
+		Assert.True(keys.Length >= 40, "keys: " + keys.Length);
+		foreach (string key in keys)
+		{
+			Assert.True(fr.ContainsKey(key) && fr[key].Length > 0, "French text of " + key);
+		}
+		Assert.Equal("Reprise de détail du terrain", fr["cmd.undo.redetail"]);
+		Assert.Equal("Remplacer", fr["cmd.val.Replace"]);
+		Assert.Matches("^[A-Za-z0-9]+$", fr["cmd.val.KeepEdited"]); // a value typed on the command line: letters and digits
+		Assert.Equal("{0:F1} Mo", fr["cmd.dl.sizeMb"]);
+		// and no command is left with a literal undo name, prompt, file dialog title or toggle word
+		foreach (string f in SourceTree.Files("src/Terra.Plugin"))
+		{
+			string code = LiteralEnglishGuardTests.StripComments(File.ReadAllText(f));
+			Assert.DoesNotMatch("BeginUndoRecord\\(\"Terrain [a-z]", code);
+			Assert.DoesNotMatch("new OptionToggle\\([^;]*\"(Yes|No|Replace|KeepEdited)\"", code);
+			Assert.DoesNotMatch("Pick\\.Curves\\([^,]+, \"", code);
+			Assert.DoesNotMatch("Ui\\.(OpenPath|SavePath|PickFolder)\\(\"", code);
+		}
 	}
 }

@@ -146,7 +146,7 @@ internal static class JobOptionPrompt
 				object obj = item4.Get(job);
 				if (type == typeof(bool))
 				{
-					OptionToggle item = new OptionToggle(obj is bool && (bool)obj, "No", "Yes");
+					OptionToggle item = new OptionToggle(obj is bool && (bool)obj, Terra.Core.Localization.T("opt.no"), Terra.Core.Localization.T("opt.yes"));
 					int key = ((GetBaseClass)val).AddOptionToggle(SafeName(item4.Name, used), ref item);
 					dictionary[key] = (item4, item);
 				}

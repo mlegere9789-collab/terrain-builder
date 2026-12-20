@@ -377,7 +377,7 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 			}
 			else if (index == num13)
 			{
-				string text3 = Ui.OpenPath("Terrain job file", "Terrain job (*.terrajob)|*.terrajob");
+				string text3 = Ui.OpenPath(Terra.Core.Localization.T("cmd.dlg.job.title"), Terra.Core.Localization.T("cmd.dlg.job.filter"));
 				if (text3 != null)
 				{
 					text = text3;
