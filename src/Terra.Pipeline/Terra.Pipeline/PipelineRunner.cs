@@ -335,7 +335,7 @@ public static class PipelineRunner
 					foreach (IGrouping<string, (CrsUnitFactors Factors, string OriginalCrs, string Name)> group in converted.GroupBy(c => c.OriginalCrs, StringComparer.Ordinal))
 					{
 						CrsUnitFactors f = group.First().Factors;
-						unitItems.Add(new AuditItem("A-02", "Length unit converted: " + ModelCrs.Describe(group.Key), "INFO", "the coordinate system counts in " + CrsUnits.DescribeUnit(f.Horizontal) + "; heights in " + CrsUnits.DescribeUnit(f.Vertical) + (f.VerticalStated ? " (stated by the vertical coordinate system)" : " (no vertical coordinate system states another unit)") + ". " + string.Join(", ", group.Select(c => c.Name).Distinct(StringComparer.Ordinal)) + " " + (group.Count() == 1 ? "was" : "were") + " converted to metres when read, and the area, origin and control points of the job, given in that unit, were converted too; everything below is in metres of the same projection"));
+						unitItems.Add(new AuditItem("A-02", "Length unit converted: " + ModelCrs.Describe(group.Key), "INFO", Bi.T("the coordinate system counts in " + CrsUnits.DescribeUnit(f.Horizontal) + "; heights in " + CrsUnits.DescribeUnit(f.Vertical) + (f.VerticalStated ? " (stated by the vertical coordinate system)" : " (no vertical coordinate system states another unit)") + ". " + string.Join(", ", group.Select(c => c.Name).Distinct(StringComparer.Ordinal)) + " " + (group.Count() == 1 ? "was" : "were") + " converted to metres when read, and the area, origin and control points of the job, given in that unit, were converted too; everything below is in metres of the same projection", "le système de coordonnées compte en " + CrsUnits.DescribeUnit(f.Horizontal) + " ; altitudes en " + CrsUnits.DescribeUnit(f.Vertical) + (f.VerticalStated ? " (indiqué par le système altimétrique)" : " (aucun système altimétrique n'indique une autre unité)") + ". " + string.Join(", ", group.Select(c => c.Name).Distinct(StringComparer.Ordinal)) + (group.Count() == 1 ? " a été converti" : " ont été convertis") + " en mètres à la lecture, et la zone, l'origine et les points de contrôle du job, donnés dans cette unité, l'ont été aussi ; tout ce qui suit est en mètres de la même projection")));
 					}
 					auditReport2 = auditReport2 with
 					{
@@ -353,7 +353,7 @@ public static class PipelineRunner
 						string name2 = list[index].Name;
 						if (rasterOpened2.CrsAssumed)
 						{
-							list6.Add(new AuditItem("A-02", "CRS assumed: " + name2, "WARN", rasterOpened2.Format + ": the file has no coordinate system; the job's " + list[index].Grid.Horizontal + " is used", InputMessages.W800(list[index].Grid.Horizontal, name2)));
+							list6.Add(new AuditItem("A-02", "CRS assumed: " + name2, "WARN", rasterOpened2.Format + Bi.T(": the file has no coordinate system; the job's ", " : le fichier n'a pas de système de coordonnées ; celui du job, ") + list[index].Grid.Horizontal + Bi.T(" is used", ", est utilisé"), InputMessages.W800(list[index].Grid.Horizontal, name2)));
 						}
 						if (rasterOpened2.Regrid != null)
 						{
@@ -384,13 +384,13 @@ public static class PipelineRunner
 					.ToList();
 				if (list9.Count > 1 && !auditReport2.Items.Any((AuditItem x) => x.Id == "T-04"))
 				{
-					list7.Add(new AuditItem("T-04", "Mixed product types", "BLOCK", "sources of " + string.Join(", ", list9) + " are present: " + string.Join("; ", from g in (from d in list8
+					list7.Add(new AuditItem("T-04", "Mixed product types", "BLOCK", Bi.T("sources of ", "des sources de types ") + string.Join(", ", list9) + Bi.T(" are present: ", " sont présentes : ") + string.Join("; ", from g in (from d in list8
 							group d by d.Product).OrderBy<IGrouping<string, (string Name, string Product)>, string>((IGrouping<string, (string Name, string Product)> g) => g.Key, StringComparer.Ordinal)
 						select g.Key + ": " + string.Join(", ", g.Select(((string Name, string Product) d) => d.Name))), PolicyMessages.E206(string.Join(", ", list9))));
 				}
 				foreach (var item4 in list8.Where<(string Name, string Product)>(((string Name, string Product) d) => !ao2.AcceptedProducts.Contains<string>(d.Product, StringComparer.OrdinalIgnoreCase)))
 				{
-					list7.Add(new AuditItem("A-06b", "Product type: " + item4.Item1, "WARN", item4.Item2 + " is not bare earth (declared in the job)", Messages.W303(item4.Item2)));
+					list7.Add(new AuditItem("A-06b", "Product type: " + item4.Item1, "WARN", item4.Item2 + Bi.T(" is not bare earth (declared in the job)", " n'est pas du sol nu (déclaré dans le job)"), Messages.W303(item4.Item2)));
 				}
 				if (list7.Count > 0)
 				{
@@ -446,7 +446,7 @@ public static class PipelineRunner
 				{
 					auditReport2 = auditReport2 with
 					{
-						Items = auditReport2.Items.Append(new AuditItem("A-23", "Hash stability (job file)", "BLOCK", "changed since the job was saved: " + string.Join(", ", list10), new Msg("E103", Severity.Block, "A source file changed since the job was saved.", string.Join(", ", list10), "Check the files; update the job's hashes only if you intend to use the new data."))).ToList()
+						Items = auditReport2.Items.Append(new AuditItem("A-23", "Hash stability (job file)", "BLOCK", Bi.T("changed since the job was saved: ", "modifiés depuis l'enregistrement du job : ") + string.Join(", ", list10), new Msg("E103", Severity.Block, "A source file changed since the job was saved.", string.Join(", ", list10), "Check the files; update the job's hashes only if you intend to use the new data."))).ToList()
 					};
 				}
 				auditReport2 = PipelinePolicy.ApplyWarnPolicy(auditReport2, job);

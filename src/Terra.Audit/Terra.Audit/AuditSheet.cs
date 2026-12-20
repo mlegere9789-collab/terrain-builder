@@ -130,7 +130,7 @@ public static class AuditSheet
 			T(info, "check"),
 			T(info, "result"),
 			T(info, "evidence")
-		}, r.Items.Select((AuditItem i) => new string[4] { i.Id, i.Name, i.Status, i.Evidence }), new double[4] { 0.7, 2.6, 0.9, 5.0 }, 2);
+		}, r.Items.Select((AuditItem i) => new string[4] { i.Id, info.Language.StartsWith("fr", StringComparison.OrdinalIgnoreCase) ? AuditNamesFr.Of(i.Name) : i.Name, i.Status, i.Evidence }), new double[4] { 0.7, 2.6, 0.9, 5.0 }, 2);
 		pdfDocument.AddHeading(T(info, "ack"));
 		if (info.Acknowledged.Count == 0)
 		{

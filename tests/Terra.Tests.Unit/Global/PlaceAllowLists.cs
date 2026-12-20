@@ -86,7 +86,6 @@ internal static class PlaceAllowLists
 		["src/Terra.IO/Terra.IO/AoiImport.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
 		["src/Terra.IO/Terra.IO/CrsText.cs"] = new[] { "EPSG:2154", "Lambert" },
 		["src/Terra.IO/Terra.IO/FootprintReader.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
-		["src/Terra.IO/Terra.IO/GeoTiffSource.cs"] = new[] { "EPSG:2154", "Lambert" },
 		["src/Terra.IO/Terra.IO/HfaSource.cs"] = new[] { "EPSG:2154", "Lambert" },
 		["src/Terra.IO/Terra.IO/Lambert93Crs.cs"] = new[] { "EPSG:2154", "Lambert", "RGF93" },
 		["src/Terra.IO/Terra.IO/RasterOpener.cs"] = new[] { "EPSG:2154" },

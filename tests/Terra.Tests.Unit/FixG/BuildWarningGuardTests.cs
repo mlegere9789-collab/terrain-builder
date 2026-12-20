@@ -40,10 +40,12 @@ public sealed class BuildWarningGuardTests
 	public void TheSevenObsoleteRhinoCommonCallsAreReplacedByTheDocumentedApi()
 	{
 		string all = string.Join("\n", Directory.GetFiles(Path.Combine(RepoRoot.Path, "src", "Terra.Rhino"), "*.cs", SearchOption.AllDirectories).Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)).Select(File.ReadAllText));
-		// InstanceDefinitionTable.Find(name, ignoreDeleted) -> Find(name) ("ignoreDeletedInstanceDefinitions is now redundant")
-		Assert.DoesNotContain(".InstanceDefinitions.Find(", string.Join("\n", Regex.Matches(all, @"\.InstanceDefinitions\.Find\([^)]*, true\)").Select(m => m.Value)));
-		Assert.Equal(0, Regex.Matches(all, @"InstanceDefinitions\.Find\([^()]*(?:\([^()]*\))?[^()]*,\s*(?:true|false)\)").Count);
-		Assert.True(Regex.Matches(all, @"InstanceDefinitions\.Find\(").Count >= 4);
+		// InstanceDefinitionTable.Find(name, ignoreDeleted) -> Find(name) ("ignoreDeletedInstanceDefinitions is now redundant"); the lookups by Guid keep their own, current overload
+		foreach (string name in new[] { "blockName", "def.Name", "name", "block.Name" })
+		{
+			Assert.DoesNotContain("InstanceDefinitions.Find(" + name + ", true)", all);
+			Assert.Contains("InstanceDefinitions.Find(" + name + ")", all);
+		}
 		// Mesh.CreateFromBrep(brep) -> CreateFromBrep(brep, MeshingParameters)
 		Assert.DoesNotMatch(@"Mesh\.CreateFromBrep\(\w+\)", all);
 		Assert.Contains("Mesh.CreateFromBrep(b, MeshingParameters.Default)", all);

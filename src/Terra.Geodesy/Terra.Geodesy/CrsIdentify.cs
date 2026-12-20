@@ -301,14 +301,21 @@ public static class CrsIdentify
 			}
 		}
 		// no datum code: the words of the datum names decide, but only the words that tell the candidates apart ("HARN", "2011"); the zone and projection words are the same for all of them
-		List<(string Code, HashSet<string> Words)> words = hits.Select(h => (h.Code, Words: Tokens(GeographicText(h.Geog) + " " + ProjectedName(h.Code)))).ToList();
+		List<(string Code, string Geog, HashSet<string> Words)> words = hits.Select(h => (h.Code, h.Geog, Words: Tokens(GeographicText(h.Geog) + " " + ProjectedName(h.Code)))).ToList();
 		HashSet<string> wantedWords = Tokens(nameText);
-		var scored = words.Select(w =>
+		var scored = words.Select(w => (w.Code, w.Geog, Score: w.Words.Count(t => words.Any(o => !o.Words.Contains(t)) && wantedWords.Contains(t)))).OrderByDescending(x => x.Score).ThenBy(x => int.TryParse(x.Code, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : int.MaxValue).ToList();
+		if (scored[0].Score - scored[1].Score >= 1)
 		{
-			var distinctive = w.Words.Where(t => words.Any(o => !o.Words.Contains(t))).ToList();
-			return (w.Code, Score: distinctive.Count(t => wantedWords.Contains(t)) - distinctive.Count(t => !wantedWords.Contains(t)));
-		}).OrderByDescending(x => x.Score).ThenBy(x => x.Code, StringComparer.Ordinal).ToList();
-		return scored[0].Score - scored[1].Score >= 1 ? "EPSG:" + scored[0].Code : null;
+			return "EPSG:" + scored[0].Code;
+		}
+		// nothing tells the best candidates apart: when they all give the same coordinates on the ground (the same definition and every datum shift to WGS 84 is the identity, as for the successive
+		// realisations of one datum) the first one is a faithful name; when a datum shift would make them differ, the definition is kept as it is instead
+		List<(string Code, string Geog, int Score)> top = scored.Where(x => x.Score == scored[0].Score).ToList();
+		if (top.All(x => CrsRegistry.TryGet("EPSG:" + x.Geog, out ICrs g) && g is GeographicCrs gc && gc.Datum.IsWgs84Compatible))
+		{
+			return "EPSG:" + top[0].Code;
+		}
+		return null;
 	}
 
 	/// <summary>The geographic CRS of the registry that this definition describes (by datum code, then datum name), or null.</summary>

@@ -268,11 +268,11 @@ internal static class TinCli
 	{
 		if (res.Estimate != null)
 		{
-			Console.WriteLine($"estimate: {res.Estimate}");
+			Console.WriteLine(Bi.T("estimate: ", "estimation : ") + res.Estimate);
 		}
 		if (res.Sensitivity != null)
 		{
-			Console.WriteLine($"diagonal sensitivity: {res.Sensitivity}");
+			Console.WriteLine(Bi.T("diagonal sensitivity: ", "sensibilité à la diagonale : ") + res.Sensitivity);
 		}
 		foreach (Msg message in res.Messages)
 		{

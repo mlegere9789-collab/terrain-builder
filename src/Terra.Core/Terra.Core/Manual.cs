@@ -155,7 +155,8 @@ public static class Manual
 		try
 		{
 			string dir = AppContext.BaseDirectory;
-#pragma warning disable IL3000 // empty inside a single-file program: handled below (AppContext.BaseDirectory, the loaded and the referenced assemblies)
+			// Assembly.Location is empty inside a single-file program: handled below (AppContext.BaseDirectory, the loaded and the referenced assemblies)
+#pragma warning disable IL3000
 			string here = typeof(Manual).Assembly.Location;
 #pragma warning restore IL3000
 			if (!string.IsNullOrEmpty(here))
