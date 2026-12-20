@@ -118,7 +118,7 @@ public static class MeshSimplifier
 				crown.Pos[i] = (float)(cx + (crown.Pos[i] - cx) * w);
 				crown.Pos[i + 1] = (float)(cy + (crown.Pos[i + 1] - cy) * w);
 				double cz = lo.Z + trunkH + (h - trunkH) * 0.5;
-				crown.Pos[i + 2] = (float)(cz + (crown.Pos[i + 2] - cz) * 2.0 * (h - trunkH));
+				crown.Pos[i + 2] = (float)(cz + (crown.Pos[i + 2] - cz) * (h - trunkH));
 			}
 			crown.Normals = null;
 			SceneMesh merged = Merge(new[] { trunk, crown }, "tree-proxy", SceneKind.Tree);

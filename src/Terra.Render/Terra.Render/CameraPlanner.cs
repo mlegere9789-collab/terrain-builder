@@ -53,7 +53,7 @@ public static class CameraPlanner
 				c.Kind = CameraKind.Perspective;
 				c.FovDeg = 40.0;
 				c.Target = centre;
-				double dist = radius / Math.Sin(Math.Min(c.FovDeg * 0.5, 40.0 * 0.5 * Math.Min(1.0, aspect)) * Rm.DegToRad) * 0.82;
+				double dist = radius / Math.Sin(Math.Min(c.FovDeg * 0.5, 40.0 * 0.5 * Math.Min(1.0, aspect)) * Rm.DegToRad) * 1.0;
 				double elev = 32.0 * Rm.DegToRad;
 				c.Eye = centre + new V3(toCamera.X * Math.Cos(elev), toCamera.Y * Math.Cos(elev), Math.Sin(elev)) * dist;
 				break;

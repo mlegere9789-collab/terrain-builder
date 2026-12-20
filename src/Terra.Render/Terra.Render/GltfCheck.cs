@@ -85,6 +85,18 @@ public static class GltfCheck
 
 	public static string Check(string json, byte[] bin, IDictionary<string, byte[]> images, bool binary)
 	{
+		try
+		{
+			return CheckCore(json, bin, images, binary);
+		}
+		catch (Exception ex) when (ex is IndexOutOfRangeException || ex is KeyNotFoundException || ex is InvalidOperationException || ex is FormatException || ex is ArgumentException || ex is OverflowException)
+		{
+			return "the file structure is damaged (" + ex.GetType().Name + ")";
+		}
+	}
+
+	private static string CheckCore(string json, byte[] bin, IDictionary<string, byte[]> images, bool binary)
+	{
 		JsonDocument doc;
 		try
 		{

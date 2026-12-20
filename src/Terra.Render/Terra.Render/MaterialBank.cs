@@ -83,13 +83,14 @@ public sealed class MaterialBank
 	{
 		Mat.PbrMaterial pm = Mat.MaterialLibrary.Get(id);
 		Mat.MaterialStyle st = (style ?? new Mat.MaterialStyle()).Sanitised();
-		st.Size = Math.Max(16, Math.Min(2048, TextureSize));
-		string key = "lib:" + pm.Id + "|" + st.PixelKey() + "|" + (UseTextures ? "t" : "f");
+		int want = Math.Max(16, Math.Min(2048, TextureSize));
+		st.Size = Math.Max(256, want);
+		string key = "lib:" + pm.Id + "|" + st.PixelKey() + "|" + (UseTextures ? "t" + want.ToString(System.Globalization.CultureInfo.InvariantCulture) : "f");
 		if (_byKey.TryGetValue(key, out int existing))
 		{
 			return existing;
 		}
-		SceneMaterial sm = Map(pm, UseTextures ? Bake(pm, st) : null);
+		SceneMaterial sm = Map(pm, UseTextures ? Bake(pm, st) : null, want);
 		sm.Name = pm.Id;
 		int index = _scene.AddMaterial(sm);
 		_byKey[key] = index;
@@ -135,7 +136,7 @@ public sealed class MaterialBank
 	}
 
 	/// <summary>Maps a library material (and its baked textures, if any) to a scene material.</summary>
-	public SceneMaterial Map(Mat.PbrMaterial pm, Mat.BakedMaterial baked)
+	public SceneMaterial Map(Mat.PbrMaterial pm, Mat.BakedMaterial baked, int size = 0)
 	{
 		SceneMaterial sm = new SceneMaterial
 		{
@@ -175,16 +176,46 @@ public sealed class MaterialBank
 		if (baked != null)
 		{
 			sm.BaseColor = Col.White;
-			sm.AlbedoTexture = TextureOf("alb:" + baked.Fingerprint(), pm.Id + "_albedo", baked.Size, 3, baked.Albedo, true);
-			sm.NormalTexture = TextureOf("nrm:" + baked.Fingerprint(), pm.Id + "_normal", baked.Size, 3, baked.Normal, false);
-			sm.RoughnessTexture = TextureOf("rgh:" + baked.Fingerprint(), pm.Id + "_roughness", baked.Size, 1, baked.Roughness, false);
+			int target = size > 0 && size < baked.Size ? size : baked.Size;
+			string fp = baked.Fingerprint() + "@" + target.ToString(System.Globalization.CultureInfo.InvariantCulture);
+			sm.AlbedoTexture = Texture("alb:" + fp, () => new SceneTexture { Name = pm.Id + "_albedo", Width = target, Height = target, Channels = 3, Data = Shrink(baked.Albedo, baked.Size, 3, target), Srgb = true });
+			sm.NormalTexture = Texture("nrm:" + fp, () => new SceneTexture { Name = pm.Id + "_normal", Width = target, Height = target, Channels = 3, Data = Shrink(baked.Normal, baked.Size, 3, target), Srgb = false });
+			sm.RoughnessTexture = Texture("rgh:" + fp, () => new SceneTexture { Name = pm.Id + "_roughness", Width = target, Height = target, Channels = 1, Data = Shrink(baked.Roughness, baked.Size, 1, target), Srgb = false });
 		}
 		return sm;
 	}
 
-	private int TextureOf(string key, string name, int size, int channels, byte[] data, bool srgb)
+	/// <summary>Box-filter reduction of a square image to a smaller side that divides it (the same array when the sizes are equal).</summary>
+	public static byte[] Shrink(byte[] data, int size, int channels, int target)
 	{
-		return Texture(key, () => new SceneTexture { Name = name, Width = size, Height = size, Channels = channels, Data = data, Srgb = srgb });
+		if (target >= size)
+		{
+			return data;
+		}
+		byte[] o = new byte[target * target * channels];
+		double k = (double)size / target;
+		int kk = Math.Max(1, (int)Math.Round(k));
+		for (int y = 0; y < target; y++)
+		{
+			for (int x = 0; x < target; x++)
+			{
+				int x0 = (int)(x * k), y0 = (int)(y * k);
+				for (int c = 0; c < channels; c++)
+				{
+					int sum = 0, n = 0;
+					for (int dy = 0; dy < kk && y0 + dy < size; dy++)
+					{
+						for (int dx = 0; dx < kk && x0 + dx < size; dx++)
+						{
+							sum += data[((y0 + dy) * size + x0 + dx) * channels + c];
+							n++;
+						}
+					}
+					o[(y * target + x) * channels + c] = (byte)(sum / Math.Max(1, n));
+				}
+			}
+		}
+		return o;
 	}
 
 	/// <summary>A short stable hash of a text, for ids.</summary>

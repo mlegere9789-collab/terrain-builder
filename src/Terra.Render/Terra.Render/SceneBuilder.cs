@@ -163,7 +163,6 @@ public sealed class SceneBuilder
 			int wallM = Bank.FromLibrary(wallId);
 			int roofM = Bank.FromLibrary(roofId);
 			int floorM = wallM;
-			int glassM = Bank.Custom("window-glass", () => new SceneMaterial { Name = "window-glass", BaseColor = new Col(0.012, 0.02, 0.03), Roughness = 0.02, Ior = 1.52, CanSnow = false });
 			double tileWall = Scene.Materials[wallM].TileMetres, tileRoof = Scene.Materials[roofM].TileMetres;
 			List<float> pos = new List<float>();
 			List<float> uv = new List<float>();
@@ -185,6 +184,7 @@ public sealed class SceneBuilder
 			}
 			if (look.Windows && (o.Kind == Cy.CityKind.Building || o.Kind == Cy.CityKind.Tower))
 			{
+				int glassM = Bank.Custom("window-glass", () => new SceneMaterial { Name = "window-glass", BaseColor = new Col(0.012, 0.02, 0.03), Roughness = 0.02, Ior = 1.52, CanSnow = false });
 				AddWindows(o, pos, uv, idx, mats, glassM, dx, dy, dz);
 			}
 			SceneMesh m = new SceneMesh { Name = o.Id, Kind = SceneKind.Building, Pos = pos.ToArray(), Uv = uv.ToArray(), Indices = idx.ToArray(), TriMaterial = mats.ToArray() };
