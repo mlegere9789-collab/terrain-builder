@@ -1,3 +1,6 @@
 bin/
 obj/
 dist/
+tests/Terra.Tests.Differential/bin/
+tests/Terra.Tests.Differential/obj/
+tests/out/
