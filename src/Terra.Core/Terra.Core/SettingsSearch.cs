@@ -91,7 +91,7 @@ public static class SettingsSearch
 		}
 		bool fr = french ?? Localization.French;
 		string whole = Fold(query).Trim();
-		List<(SearchHit, int)> list = new List<(SearchHit, int)>();
+		List<(SearchHit hit, int order)> list = new List<(SearchHit hit, int order)>();
 		Index[] value = Idx.Value;
 		for (int i = 0; i < value.Length; i++)
 		{

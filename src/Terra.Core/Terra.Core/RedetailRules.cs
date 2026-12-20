@@ -15,7 +15,7 @@ public static class RedetailRules
 	{
 		return (from x in (from x in regions.Select((RedetailRegion r, int i) => (r: r, i: i))
 				orderby x.r.FineError descending
-				select x).ThenBy<(RedetailRegion, int), string>(((RedetailRegion r, int i) x) => x.r.Name, StringComparer.Ordinal).ThenBy<(RedetailRegion, int), string>(((RedetailRegion r, int i) x) => ShapeKey(x.r), StringComparer.Ordinal).ThenBy<(RedetailRegion, int), int>(((RedetailRegion r, int i) x) => x.i)
+				select x).ThenBy(((RedetailRegion r, int i) x) => x.r.Name, StringComparer.Ordinal).ThenBy(((RedetailRegion r, int i) x) => ShapeKey(x.r), StringComparer.Ordinal).ThenBy(((RedetailRegion r, int i) x) => x.i)
 			select x.r).ToList();
 	}
 

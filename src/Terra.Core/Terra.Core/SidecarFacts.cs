@@ -172,23 +172,24 @@ public sealed record SidecarFacts
 		{
 			points = (long)result2;
 		}
-		SidecarFacts sidecarFacts = new SidecarFacts();
-		sidecarFacts.Readable = true;
-		sidecarFacts.Name = Text(new string[1] { "name" });
-		sidecarFacts.TileKey = Text(new string[4] { "coordonnees_NW", "coordonnees_nw", "tile", "dalle" });
-		sidecarFacts.Sensors = SensorList(bag2);
-		sidecarFacts.Mission = Text(new string[2] { "code_mission", "mission" });
-		sidecarFacts.EditionDate = Date(new string[2] { "date_edition", "edition" });
-		sidecarFacts.AcquisitionStart = Date(new string[1] { "date_debut_acquisition" });
-		sidecarFacts.AcquisitionEnd = Date(new string[1] { "date_fin_acquisition" });
-		sidecarFacts.Points = points;
-		sidecarFacts.Acquirer = Text(new string[1] { "moa_acquisition" });
-		sidecarFacts.Contractor = Text(new string[1] { "moe_acquisition" });
-		sidecarFacts.HeightSystem = Text(new string[1] { "systeme_altimetrique" });
-		sidecarFacts.PlaneSystem = Text(new string[1] { "systeme_planimetrique" });
-		sidecarFacts.ClassificationManual = Text(new string[1] { "moe_classement_manuel" });
-		sidecarFacts.ClassificationAutomatic = Text(new string[1] { "moe_classement_automatique" });
-		return sidecarFacts;
+		return new SidecarFacts
+		{
+			Readable = true,
+			Name = Text(new string[1] { "name" }),
+			TileKey = Text(new string[4] { "coordonnees_NW", "coordonnees_nw", "tile", "dalle" }),
+			Sensors = SensorList(bag2),
+			Mission = Text(new string[2] { "code_mission", "mission" }),
+			EditionDate = Date(new string[2] { "date_edition", "edition" }),
+			AcquisitionStart = Date(new string[1] { "date_debut_acquisition" }),
+			AcquisitionEnd = Date(new string[1] { "date_fin_acquisition" }),
+			Points = points,
+			Acquirer = Text(new string[1] { "moa_acquisition" }),
+			Contractor = Text(new string[1] { "moe_acquisition" }),
+			HeightSystem = Text(new string[1] { "systeme_altimetrique" }),
+			PlaneSystem = Text(new string[1] { "systeme_planimetrique" }),
+			ClassificationManual = Text(new string[1] { "moe_classement_manuel" }),
+			ClassificationAutomatic = Text(new string[1] { "moe_classement_automatique" }),
+		};
 		string Date(string[] keys)
 		{
 			string text2 = Text(keys);
