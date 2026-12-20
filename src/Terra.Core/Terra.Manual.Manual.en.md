@@ -272,8 +272,6 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainExport` | Export with re-verification |
 | `TerrainSet` | Change any setting by name |
 | `TerrainSettings` | List of every setting with a search box; presets, defaults, log, text size, language (`-TerrainSettings` shows these options directly) |
-| `TerrainTutorial` | Guided build of the E-1027 example |
-| `TerrainSettings` | Presets, defaults, log, text size |
 | `TerrainTutorial` | Guided build of an example (two synthetic ones, or the real villa) |
 | `TerrainHelp` | This manual |
 | `TerrainReleaseNotes` | What changed in this version |

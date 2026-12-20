@@ -272,8 +272,6 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainExport` | Exporter avec revérification |
 | `TerrainSet` | Changer un réglage par son nom |
 | `TerrainSettings` | Liste de tous les réglages avec une zone de recherche ; préréglages, valeurs par défaut, journal, taille du texte, langue (`-TerrainSettings` affiche directement ces options) |
-| `TerrainTutorial` | Construction guidée de l'exemple E-1027 |
-| `TerrainSettings` | Préréglages, valeurs par défaut, journal, taille du texte |
 | `TerrainTutorial` | Construction guidée d'un exemple (deux synthétiques, ou la villa réelle) |
 | `TerrainHelp` | Ce manuel |
 | `TerrainReleaseNotes` | Ce qui a changé dans cette version |

@@ -5629,6 +5629,8 @@
     "Terra.Tests.Qc1.GeodesyQc1Tests.EveryListedNotImplementedCrsSaysSoAndNamesItsMethod",
     "Terra.Tests.Qc1.GeodesyQc1Tests.TheDocumentListsEveryMethodThatIsNotImplementedYetWithItsCrsCodes",
     "Terra.Tests.Qc1.GeodesyQc1Tests.TheProjectionsImplementedForTheAuditMatchProj",
+    "Terra.Tests.Qc1.CrsSweepTests.PolyconicAndEqualEarthMatchProjAtEveryPointOfTheSweep",
+    "Terra.Tests.Qc1.CrsSweepTests.TheWestOrientatedLambertCrsMatchProj",
     "Terra.Tests.Qc1.CrsSweepTests.EveryCrsOfTheSweepThatTerraCannotDoIsOnTheListOfValidButNotImplementedCrs"
    ]
   },
