@@ -59,13 +59,7 @@ public sealed class TerrainFootprint : TerraCommand
 				stringBuilder.Append(',');
 			}
 			StringBuilder stringBuilder2 = stringBuilder;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(92, 2, stringBuilder2);
-			handler.AppendLiteral("{\"type\":\"Feature\",\"properties\":{\"name\":\"");
-			handler.AppendFormatted(text.Replace("\"", "'"));
-			handler.AppendLiteral("\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[");
-			handler.AppendFormatted(string.Join(",", list2));
-			handler.AppendLiteral("]]}}");
-			stringBuilder2.Append(ref handler);
+			stringBuilder2.Append($"{{\"type\":\"Feature\",\"properties\":{{\"name\":\"{text.Replace("\"", "'")}\"}},\"geometry\":{{\"type\":\"Polygon\",\"coordinates\":[[{string.Join(",", list2)}]]}}}}");
 		}
 		stringBuilder.Append("]}");
 		if (num == 0)

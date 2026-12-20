@@ -128,40 +128,13 @@ public static class NodataMaskImage
 		StringBuilder stringBuilder = new StringBuilder("{");
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(64, 8, stringBuilder2);
-		handler.AppendLiteral("\"tile\":");
-		handler.AppendFormatted(JsonString(t.Name));
-		handler.AppendLiteral(",\"cols\":");
-		handler.AppendFormatted(grid.Cols);
-		handler.AppendLiteral(",\"rows\":");
-		handler.AppendFormatted(grid.Rows);
-		handler.AppendLiteral(",\"x0\":");
-		handler.AppendFormatted(grid.X0.ToString("R", invariantCulture));
-		handler.AppendLiteral(",\"y0\":");
-		handler.AppendFormatted(grid.Y0.ToString("R", invariantCulture));
-		handler.AppendLiteral(",\"step\":");
-		handler.AppendFormatted(grid.Step.ToString("R", invariantCulture));
-		handler.AppendLiteral(",\"nodata\":");
-		handler.AppendFormatted(stats?.NodataCount ?? 0);
-		handler.AppendLiteral(",\"percent\":");
-		handler.AppendFormatted(((grid.NodeCount > 0) ? (100.0 * (double)(stats?.NodataCount ?? 0) / (double)grid.NodeCount) : 0.0).ToString("R", invariantCulture));
-		stringBuilder3.Append(ref handler);
+		stringBuilder3.Append($"\"tile\":{JsonString(t.Name)},\"cols\":{grid.Cols},\"rows\":{grid.Rows},\"x0\":{grid.X0.ToString("R", invariantCulture)},\"y0\":{grid.Y0.ToString("R", invariantCulture)},\"step\":{grid.Step.ToString("R", invariantCulture)},\"nodata\":{(stats?.NodataCount ?? 0)},\"percent\":{((((grid.NodeCount > 0) ? (100.0 * (double)(stats?.NodataCount ?? 0) / (double)grid.NodeCount) : 0.0).ToString("R", invariantCulture)))}");
 		if (tuple.HasValue)
 		{
 			(int, int, int, int) valueOrDefault = tuple.GetValueOrDefault();
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(40, 4, stringBuilder2);
-			handler.AppendLiteral(",\"box\":{\"col0\":");
-			handler.AppendFormatted(valueOrDefault.Item1);
-			handler.AppendLiteral(",\"row0\":");
-			handler.AppendFormatted(valueOrDefault.Item2);
-			handler.AppendLiteral(",\"col1\":");
-			handler.AppendFormatted(valueOrDefault.Item3);
-			handler.AppendLiteral(",\"row1\":");
-			handler.AppendFormatted(valueOrDefault.Item4);
-			handler.AppendLiteral("}");
-			stringBuilder4.Append(ref handler);
+			stringBuilder4.Append($",\"box\":{{\"col0\":{valueOrDefault.Item1},\"row0\":{valueOrDefault.Item2},\"col1\":{valueOrDefault.Item3},\"row1\":{valueOrDefault.Item4}}}");
 		}
 		return stringBuilder.Append("}").ToString();
 	}

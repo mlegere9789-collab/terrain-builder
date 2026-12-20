@@ -176,26 +176,7 @@ public static class PointCloudAudit
 			PointCensus census = item.Census;
 			StringBuilder stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder3 = stringBuilder2;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(161, 9, stringBuilder2);
-			handler.AppendLiteral("<h3>");
-			handler.AppendFormatted(E(item.Name));
-			handler.AppendLiteral("</h3><p>");
-			handler.AppendFormatted(census.Total, "N0");
-			handler.AppendLiteral(" points, ");
-			handler.AppendFormatted(F(census.AreaM2, 0));
-			handler.AppendLiteral(" m2 extent, ");
-			handler.AppendFormatted(F(census.PointsPerM2));
-			handler.AppendLiteral(" points/m2, ");
-			handler.AppendFormatted(census.FirstReturns, "N0");
-			handler.AppendLiteral(" first returns = ");
-			handler.AppendFormatted(F(census.PulsesPerM2));
-			handler.AppendLiteral(" pulses/m2 (IGN specification: at least 10 pulses per m2, 5 above 3,200 m [S1]). Format ");
-			handler.AppendFormatted(E((item.Format.Length > 0) ? item.Format : item.Family));
-			handler.AppendLiteral(", CRS ");
-			handler.AppendFormatted(E(item.Crs));
-			handler.AppendFormatted(item.CrsAssumed ? " (assumed: the file states none)" : "");
-			handler.AppendLiteral(".</p>");
-			stringBuilder3.Append(ref handler);
+			stringBuilder3.Append($"<h3>{E(item.Name)}</h3><p>{census.Total:N0} points, {F(census.AreaM2, 0)} m2 extent, {F(census.PointsPerM2)} points/m2, {census.FirstReturns:N0} first returns = {F(census.PulsesPerM2)} pulses/m2 (IGN specification: at least 10 pulses per m2, 5 above 3,200 m [S1]). Format {((E((item.Format.Length > 0) ? item.Format : item.Family)))}, CRS {E(item.Crs)}{((item.CrsAssumed ? " (assumed: the file states none)" : ""))}.</p>");
 			stringBuilder.Append("<table><tr><th>Class</th><th>Meaning</th><th>Points</th><th>Share</th><th>Per m2</th></tr>");
 			for (int i = 0; i < 256; i++)
 			{
@@ -203,19 +184,7 @@ public static class PointCloudAudit
 				{
 					stringBuilder2 = stringBuilder;
 					StringBuilder stringBuilder4 = stringBuilder2;
-					handler = new StringBuilder.AppendInterpolatedStringHandler(55, 5, stringBuilder2);
-					handler.AppendLiteral("<tr><td>");
-					handler.AppendFormatted(i);
-					handler.AppendLiteral("</td><td>");
-					handler.AppendFormatted(E(PointMessages.ClassName(i)));
-					handler.AppendLiteral("</td><td>");
-					handler.AppendFormatted(census.ByClass[i], "N0");
-					handler.AppendLiteral("</td><td>");
-					handler.AppendFormatted(F(100.0 * (double)census.ByClass[i] / (double)Math.Max(1L, census.Total), 1));
-					handler.AppendLiteral("%</td><td>");
-					handler.AppendFormatted(F((double)census.ByClass[i] / Math.Max(1E-09, census.AreaM2)));
-					handler.AppendLiteral("</td></tr>");
-					stringBuilder4.Append(ref handler);
+					stringBuilder4.Append($"<tr><td>{i}</td><td>{E(PointMessages.ClassName(i))}</td><td>{census.ByClass[i]:N0}</td><td>{F(100.0 * (double)census.ByClass[i] / (double)Math.Max(1L, census.Total), 1)}%</td><td>{F((double)census.ByClass[i] / Math.Max(1E-09, census.AreaM2))}</td></tr>");
 				}
 			}
 			stringBuilder.Append("</table>");
