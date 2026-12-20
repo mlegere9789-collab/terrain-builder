@@ -13,6 +13,8 @@ public static class Manual
 {
 	public static readonly IReadOnlyDictionary<string, string> Topics = new Dictionary<string, string>
 	{
+		["start-here"] = "start-here",
+		["TerrainHelp"] = "start-here",
 		["tab.data"] = "data",
 		["tab.audit"] = "audit",
 		["tab.area"] = "area",

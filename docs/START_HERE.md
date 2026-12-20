@@ -100,6 +100,7 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 |---|---|---|---|
 | Say where my site is | `TerrainLocate` (or the *Where?* box in the panel) | nothing | AP-1 to AP-6 |
 | Find and fetch data for a place | `TerrainProviders` | a place; the internet only for *Find* and *Download* | AP-7 to AP-11 |
+| Download tiles from one national source, IGN France (optional helper) | `TerrainDownload` | the internet and *Online data* on; only for metropolitan France | the manual |
 | Check files before building | `TerrainAudit`, `TerrainAuditSheet`, `TerrainRecent` | your files | CO-7 |
 | Make a terrain | `Terrain` (wizard), `TerrainBuild`, `TerrainPickArea`, `TerrainEstimate` | your data | CO-7 |
 | Check, rebuild or refine a terrain | `TerrainVerify`, `TerrainUpdate`, `TerrainRedetail` | a terrain you built | CO-9, CO-25 |
@@ -114,6 +115,7 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 | A site report (weather, climate, soil, hazards) | `TerrainReport`, `TerrainEnvCache` | a place; the internet only if you allow it | EV-1 to EV-18 |
 | Say it in words | `TerrainDo` | nothing | IN-1 to IN-25 |
 | Settings and help | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | nothing | CO-13 |
+| More control, when you are ready | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | a terrain you built | no step yet: the manual describes them; if you try one, tell us what happened |
 | Check the install | `TerrainAbout`, `TerrainSelfTest`, `TerrainDiagnose`, `TerrainTutorial` | nothing | CO-1, CO-5, CO-8, CO-21 |
 
 **Four commands you can ignore:** `TerrainSpike`, `TerrainKnownAnswer`, `TerrainBenchmark` and `TerrainRebuildCompare`. They are for the people who build the plug-in. You only run one of them if a test step asks you to (for example CO-6 asks for `TerrainSpike`).
@@ -174,7 +176,7 @@ If your code is not here, the manual (`TerrainHelp`, then *Troubleshooting*) and
 
 - **Next to your Rhino file.** When the file is saved, the build writes its exports, reports and provenance files in a folder named after it, ending in `_terrain`. Data you download goes in `terrain-data`, then a folder per place, then a folder per provider, inside that folder; each file has a `.provenance.json` beside it that says the provider, the credit, the licence and a checksum. Pictures go in `TerrainBuilder-render`, sun diagrams and series in `TerrainBuilder-sun`, both next to the Rhino file.
 - **Unsaved file.** Save the file first. If it is not saved, Terrain Builder uses your computer's temporary folder, which is cleared from time to time.
-- **Saved copies of online answers** (site report): a folder named `envcache` inside a `TerrainBuilder` folder of your user profile. `TerrainEnvCache` shows it, opens it or deletes it.
+- **Saved copies of online answers** (site report): a folder `TerrainBuilder/envcache` in your user profile (the full path is shown by `TerrainEnvCache`). `TerrainEnvCache` shows it, opens it or deletes it.
 - **The log.** `TerrainSettings`, then *Log*, opens the folder. The log can contain folder names. Read it before you send it, and cut out what you do not want to share.
 - **Start-up report.** If Rhino could not load the plug-in, `TerrainDiagnose` writes `startup-report.txt` and its last line says where.
 

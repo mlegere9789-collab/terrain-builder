@@ -2,6 +2,16 @@
 
 Terrain Builder transforme les dalles d'altitude IGN LiDAR HD (ainsi que d'autres données d'altitude, des nuages de points et des photos) en un modèle de terrain 3D vérifié dans Rhino 8. Chaque modèle est accompagné d'un rapport qui indique, chiffres à l'appui, ce qui est exact et ce qui est interpolé. Utilisez la zone de recherche ci-dessus pour trouver un sujet ; appuyez sur F1 dans une page de l'assistant pour ouvrir la section correspondante.
 
+## Commencer ici {#start-here}
+
+Vous découvrez Terrain Builder ? Le guide facile est le fichier `START_HERE.fr.md` (anglais : `START_HERE.md`), en haut du dossier du paquet et à la racine des paquets `.yak` et `.rhi`. Il est écrit pour quelqu'un qui n'a jamais utilisé le plug-in, et il se termine par ce que les testeurs doivent renvoyer. En cinq lignes :
+
+1. Installez le plug-in (Gestionnaire de paquets, le fichier `.rhi`, ou `_PlugInManager` avec `TerrainBuilder.rhp`), redémarrez Rhino, puis tapez `TerrainAbout`. Si une version s'affiche, le plug-in s'est chargé ; sinon, voir `docs/APP_CONTROL.md` et l'étape CO-20 de `docs/RHINO_VERIFICATION.md`.
+2. Lancez `TerrainSelfTest`, puis `TerrainTutorial` : tous deux fonctionnent hors ligne.
+3. Lancez `Terrain` et construisez un terrain à partir des données de votre propre lieu, n'importe où sur Terre.
+4. Chaque message a un code (E, W ou I et un nombre) ; voir *Dépannage* plus bas.
+5. Sachez que le côté Rhino du plug-in a été écrit sans exécuter Rhino : les testeurs sont les premiers à l'exécuter, et `docs/RHINO_VERIFICATION.md` liste ce qu'il faut vérifier.
+
 ## Démarrage rapide {#quick-start}
 
 **Où est-il ?** Terrain Builder ajoute un panneau ancrable à Rhino 8 : ouvrez le menu **Panneaux** et choisissez **Terrain Builder** (ou faites un clic droit sur l'onglet d'un panneau). La commande `TerrainPanel` ouvre le même panneau et la commande `Terrain` ouvre l'assistant guidé (une fenêtre). Voir *Le panneau Terrain Builder* ci-dessous.

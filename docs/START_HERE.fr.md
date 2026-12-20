@@ -100,6 +100,7 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 |---|---|---|---|
 | Dire où se trouve mon site | `TerrainLocate` (ou la zone *Où ?* du panneau) | rien | AP-1 à AP-6 |
 | Trouver et récupérer des données pour un lieu | `TerrainProviders` | un lieu ; internet seulement pour *Chercher* et *Telecharger* | AP-7 à AP-11 |
+| Télécharger des dalles d'une source nationale, l'IGN France (aide facultative) | `TerrainDownload` | internet et *Données en ligne* activées ; seulement pour la France métropolitaine | le manuel |
 | Contrôler des fichiers avant de construire | `TerrainAudit`, `TerrainAuditSheet`, `TerrainRecent` | vos fichiers | CO-7 |
 | Faire un terrain | `Terrain` (assistant), `TerrainBuild`, `TerrainPickArea`, `TerrainEstimate` | vos données | CO-7 |
 | Vérifier, reconstruire ou affiner un terrain | `TerrainVerify`, `TerrainUpdate`, `TerrainRedetail` | un terrain que vous avez construit | CO-9, CO-25 |
@@ -114,6 +115,7 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 | Un rapport de site (météo, climat, sol, risques) | `TerrainReport`, `TerrainEnvCache` | un lieu ; internet seulement si vous l'autorisez | EV-1 à EV-18 |
 | Le dire avec des mots | `TerrainDo` | rien | IN-1 à IN-25 |
 | Réglages et aide | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | rien | CO-13 |
+| Plus de contrôle, quand vous êtes prêt | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | un terrain que vous avez construit | pas encore d'étape : le manuel les décrit ; si vous en essayez une, dites-nous ce qui s'est passé |
 | Vérifier l'installation | `TerrainAbout`, `TerrainSelfTest`, `TerrainDiagnose`, `TerrainTutorial` | rien | CO-1, CO-5, CO-8, CO-21 |
 
 **Quatre commandes à ignorer :** `TerrainSpike`, `TerrainKnownAnswer`, `TerrainBenchmark` et `TerrainRebuildCompare`. Elles sont pour les personnes qui construisent le plug-in. Vous n'en lancez une que si une étape de test le demande (par exemple CO-6 demande `TerrainSpike`).
@@ -174,7 +176,7 @@ Si votre code n'est pas ici, le manuel (`TerrainHelp`, puis *Dépannage*) et `do
 
 - **À côté de votre fichier Rhino.** Quand le fichier est enregistré, la construction écrit ses exports, ses rapports et ses fichiers de provenance dans un dossier qui porte son nom et se termine par `_terrain`. Les données que vous téléchargez vont dans `terrain-data`, puis un dossier par lieu, puis un dossier par fournisseur, à l'intérieur de ce dossier ; chaque fichier a à côté de lui un `.provenance.json` qui dit le fournisseur, le crédit, la licence et une somme de contrôle. Les images vont dans `TerrainBuilder-render`, les diagrammes et séries du soleil dans `TerrainBuilder-sun`, tous deux à côté du fichier Rhino.
 - **Fichier non enregistré.** Enregistrez d'abord le fichier. S'il ne l'est pas, Terrain Builder utilise le dossier temporaire de votre ordinateur, qui est vidé de temps en temps.
-- **Copies enregistrées des réponses en ligne** (rapport de site) : un dossier nommé `envcache` dans un dossier `TerrainBuilder` de votre profil utilisateur. `TerrainEnvCache` le montre, l'ouvre ou le supprime.
+- **Copies enregistrées des réponses en ligne** (rapport de site) : un dossier `TerrainBuilder/envcache` dans votre profil utilisateur (le chemin complet est montré par `TerrainEnvCache`). `TerrainEnvCache` le montre, l'ouvre ou le supprime.
 - **Le journal.** `TerrainSettings`, puis *Journal*, ouvre le dossier. Le journal peut contenir des noms de dossiers. Relisez-le avant de l'envoyer et retirez ce que vous ne voulez pas partager.
 - **Rapport de démarrage.** Si Rhino n'a pas pu charger le plug-in, `TerrainDiagnose` écrit `startup-report.txt` et sa dernière ligne dit où.
 

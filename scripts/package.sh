@@ -20,6 +20,8 @@ cp docs/THIRD-PARTY-NOTICES.md "$OUT"/   # the ONE complete notices file (code, 
 for f in "$R"/*.md "$R"/*.png; do b=$(basename "$f"); case "$b" in README.md|THIRD-PARTY-NOTICES.md) ;; *) cp "$f" "$OUT/docs/";; esac; done
 cp -r "$R"/integration "$OUT"/docs/
 cp docs/*.md "$OUT"/docs/   # the rebuilt modules' own documents (they replace same-named recovered ones)
+# the easy guide (EN + FR) goes at the package root, next to README.md, and only there: it names docs/... paths relative to the root
+for g in START_HERE.md START_HERE.fr.md; do cp "docs/$g" "$OUT"/; rm -f "$OUT/docs/$g"; done
 # plug-in layouts
 for tfm in net7.0 net48; do
   PLUG=src/Terra.Plugin/bin/Release/$tfm; GH=src/Terra.Gh/bin/Release/$tfm
@@ -41,5 +43,5 @@ bash scripts/sign_binaries.sh "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package: $OUT ($(find "$OUT" -type f | wc -l) files)"
 # Yak (.yak) and Rhino installer (.rhi) packages, checked; the manifest url stays a placeholder until the owner names the project page
-dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version "$VERSION" --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs
+dotnet "$OUT"/cli/terra.dll package build --build-dir "$OUT" --out dist --version "$VERSION" --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs --start-here "$OUT"
 dotnet "$OUT"/cli/terra.dll package check "dist/terrain-builder-${VERSION}-rh8_0-any.yak" "dist/terrain-builder-${VERSION}.rhi"

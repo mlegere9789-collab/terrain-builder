@@ -2,6 +2,16 @@
 
 Terrain Builder turns IGN LiDAR HD elevation tiles (and other elevation data, point clouds and photos) into a verified 3D terrain model in Rhino 8. Every model comes with a report that states, with numbers, what is exact and what is interpolated. Use the search box above to find a topic; press F1 in any wizard page to open the matching section.
 
+## Start here {#start-here}
+
+New to Terrain Builder? The easy guide is the file `START_HERE.md` (French: `START_HERE.fr.md`), at the top of the package folder and at the root of the `.yak` and `.rhi` packages. It is written for someone who has never used the plug-in, and it ends with what testers should send back. In five lines:
+
+1. Install the plug-in (Package Manager, the `.rhi` file, or `_PlugInManager` with `TerrainBuilder.rhp`), restart Rhino, then type `TerrainAbout`. If it prints a version, the plug-in loaded; if not, see `docs/APP_CONTROL.md` and step CO-20 of `docs/RHINO_VERIFICATION.md`.
+2. Run `TerrainSelfTest`, then `TerrainTutorial`: both work offline.
+3. Run `Terrain` and build a terrain from the data of your own place, anywhere on Earth.
+4. Every message has a code (E, W or I and a number); see *Troubleshooting* below.
+5. Be aware that the Rhino side of the plug-in was written without running Rhino: testers are the first to run it, and `docs/RHINO_VERIFICATION.md` lists what to check.
+
 ## Quick start {#quick-start}
 
 **Where is it?** Terrain Builder adds a dockable panel to Rhino 8: open the **Panels** menu and choose **Terrain Builder** (or right-click any panel tab). The command `TerrainPanel` opens the same panel, and the command `Terrain` opens the guided wizard (a window). See *The Terrain Builder panel* below.
