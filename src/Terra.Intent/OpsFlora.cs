@@ -295,8 +295,17 @@ public sealed class FloraAddLawnOp : IntentOperation
 		}
 		c.Consume(lawn, lawn);
 		c.ConsumeWords("a", "an", "un", "une", "mowed", "tondue", "tondu", "here", "ici");
-		foreach (Quantity q in OpHelp.Free(c, UnitKind.Length))
+		LawnReader.ReadSize(c, call);
+		bool mowWord = c.Has("mowed", "mow", "cut", "cutting", "height", "short", "shorter", "tall", "high", "tondue", "tondu", "tonds", "tondre", "hauteur", "haute", "coupe", "coupee", "courte");
+		foreach (Quantity q in OpHelp.Free(c, UnitKind.Length).Where(x => !c.Consumed.Contains(x.First)))
 		{
+			if (!mowWord && !q.Ambiguous && (q.Si < 0.01 || q.Si > 0.15))
+			{
+				// a length that is far too big for a blade of grass and has no word about cutting: it is a size of the lawn ("20 m long")
+				call.Assumptions.Add(LawnReader.SizeNote(OpHelp.Format(q.Si) + " m"));
+				c.Consume(q.First, q.Last);
+				continue;
+			}
 			if (q.Ambiguous)
 			{
 				return Make(0.9, call, OpHelp.NumberAmbiguity(q, "mowHeight", "m", "m", v => OpHelp.Metres(v, false)));
@@ -345,6 +354,38 @@ public sealed class FloraAddLawnOp : IntentOperation
 
 internal static class LawnReader
 {
+	public static Bilingual SizeNote(string size)
+	{
+		return OpHelp.B("the lawn's size (" + size + ") is not applied: you draw the outline yourself, so draw it to that size", "la taille de la pelouse (" + size + ") n'est pas appliquée : vous dessinez le contour vous-même, dessinez-le à cette taille");
+	}
+
+	/// <summary>A size written with the lawn ("300 m2", "300 square metres", "20 m by 15 m", "20 m sur 15 m"): it is noted and used up, never read as a cutting height.</summary>
+	public static void ReadSize(Clause c, IntentCall call)
+	{
+		foreach (Quantity q in c.Quantities.Where(x => x.Kind == UnitKind.Area && !c.Consumed.Contains(x.First)).ToList())
+		{
+			call.Assumptions.Add(SizeNote(OpHelp.Format(q.Si) + " m²"));
+			c.Consume(q.First, q.Last);
+		}
+		for (int j = 1; j + 1 < c.Toks.Count; j++)
+		{
+			Tok t = c.Toks[j];
+			if (!(t.Kind == TokKind.Word && (t.Fold == "by" || t.Fold == "x" || t.Fold == "sur" || t.Fold == "par" || t.Fold == "times") || t.Kind == TokKind.Symbol && t.Raw == "\u00D7"))
+			{
+				continue;
+			}
+			Quantity left = c.Quantities.FirstOrDefault(q => q.Last == j - 1 && (q.Kind == UnitKind.Length || q.Kind == UnitKind.None) && !q.Ambiguous);
+			Quantity right = c.Quantities.FirstOrDefault(q => q.First == j + 1 && (q.Kind == UnitKind.Length || q.Kind == UnitKind.None) && !q.Ambiguous);
+			if (left == null || right == null || left.Kind == UnitKind.None && right.Kind == UnitKind.None)
+			{
+				continue;
+			}
+			double a = left.Kind == UnitKind.Length ? left.Si : left.Value * (right.Value == 0 ? 1.0 : right.Si / right.Value);
+			double b = right.Kind == UnitKind.Length ? right.Si : right.Value * (left.Value == 0 ? 1.0 : left.Si / left.Value);
+			call.Assumptions.Add(SizeNote(OpHelp.Format(a) + " m × " + OpHelp.Format(b) + " m"));
+			c.Consume(left.First, right.Last);
+		}
+	}
 	public static string Irrigation(Clause c)
 	{
 		if (c.HasPhrase("goutte a goutte"))
