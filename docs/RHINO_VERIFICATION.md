@@ -80,7 +80,7 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-5. Self-test inside Rhino
 
-**Do and expect:** Type `TerrainSelfTest`. Every line says `PASS` and the last line is `SELF-TEST PASSED`. It builds a plane, a paraboloid and a sinusoid solid through the whole pipeline, converts them to Rhino meshes and Breps and checks `IsValid`, `IsClosed`, `IsSolid`, the heights and the volume against an independent value. It also runs the object-history check: if it prints `HISTORY WORKS`, you may set `Document.UseHistory` with `TerrainSet`, pick the area with `TerrainPickArea` and watch the terrain rebuild when you move the area curve.
+**Do and expect:** Type `TerrainSelfTest`. Every line says `PASS` and the last line is `SELF-TEST PASSED` (in a French Rhino: `AUTO-TEST RÉUSSI`). It builds a plane, a paraboloid and a sinusoid solid through the whole pipeline, converts them to Rhino meshes and Breps and checks `IsValid`, `IsClosed`, `IsSolid`, the heights and the volume against an independent value. It also runs the object-history check: if it prints `HISTORY WORKS`, you may set `Document.UseHistory` with `TerrainSet`, pick the area with `TerrainPickArea` and watch the terrain rebuild when you move the area curve.
 
 **Send back:** the whole output of the command (select the command history and copy it).
 
