@@ -6119,6 +6119,106 @@
     "Terra.Tests.Neutral.NoCountryDefaultInIoTests.AnXyzLatticeHasNoVerticalSystemUntilTheJobOrTheFileSaysOne",
     "Terra.Tests.Neutral.NoCountryDefaultInIoTests.TheFileListDescriptionOfARasterNamesNoCoordinateSystem"
    ]
+  },
+  {
+   "id": "FFIXI-01",
+   "module": "QC5",
+   "feature": "QC-5 M1: a job written in the unit of a foot coordinate system (international or US survey foot) converts every coordinate it carries, not only the area, origin and control points: sections, the user's spot points, TIN detail zones, break lines and re-detail regions, image bounds, the cut/fill plane (level, gradients, place) and the elevation settings; [JobCoordinate] on every such number and a walk over the Job type graph on every path that fails when a number is neither marked nor listed with its reason",
+   "tests": [
+    "Terra.Tests.FixI.JobCoordinateTests.EveryNumberOfTheJobIsMarkedAsACoordinateOrListedAsNotOne",
+    "Terra.Tests.FixI.JobCoordinateTests.EveryMarkedCoordinateIsConvertedOnEveryPathThatLeadsToIt",
+    "Terra.Tests.FixI.JobCoordinateTests.AJobInFeetCarriesItsSectionsSpotPointsBreakLinesAndZonesLikeTheSameJobInMetres",
+    "Terra.Tests.FixI.JobCoordinateTests.TheCutFillPlaneIsConvertedByWhatEachNumberIs",
+    "Terra.Tests.FixI.JobCoordinateTests.AJobInMetresIsNotTouchedAndAJobConvertedOnceIsNotConvertedTwice"
+   ]
+  },
+  {
+   "id": "FFIXI-02",
+   "module": "QC5",
+   "feature": "QC-5 m1: an anonymous WKT (no datum name, no identifiers) is matched by definition only when the candidates agree; an anonymous WGS 84 UTM definition is named as the UTM zone on WGS 84 (EPSG:326xx/327xx), never as the lowest code of some country's datum, and the audit says so; otherwise it is kept as a custom system",
+   "tests": [
+    "Terra.Tests.FixI.CrsAnonymousWktTests.AnAnonymousWgs84UtmDefinitionIsNamedAsAUtmZoneOnWgs84NotAsSomeCountrysDatum",
+    "Terra.Tests.FixI.CrsAnonymousWktTests.TheSameAnswerComesFromALasFile",
+    "Terra.Tests.FixI.CrsAnonymousWktTests.ADefinitionThatNamesItsDatumStillMatchesByItsDefinition",
+    "Terra.Tests.FixI.CrsAnonymousWktTests.WhenTheCandidatesDoNotAgreeAndNoneIsTheGenericSystemTheDefinitionIsKeptAsItIs"
+   ]
+  },
+  {
+   "id": "FFIXI-03",
+   "module": "QC5",
+   "feature": "QC-5 m2: the Greek datums (EPSG:4120, 4815) have PROJ's operation as a 7-parameter fit with the accuracy inflated by its 9 m residual (generator and registry); the counts of datums without an operation are corrected",
+   "tests": [
+    "Terra.Tests.FixI.GreekDatumTests.TheGreekDatumConvertsToWgs84WithoutBallparkWithinItsStatedAccuracy",
+    "Terra.Tests.FixI.GreekDatumTests.TheAthensVariantOfTheGreekDatumDoesTheSame",
+    "Terra.Tests.FixI.CrsAboveFiveCentimetresTests.AGreekCrsIsNoLongerABallparkAndItsStatedAccuracyCoversProj"
+   ]
+  },
+  {
+   "id": "FFIXI-04",
+   "module": "QC5",
+   "feature": "QC-5 m3: the sweep with the corners of every area of use finds 20 CRS more than 5 cm from PROJ; each is on a pinned list with its reason and its stated accuracy covers the difference; ONGD14 states the 1.36 m between its two valid operations",
+   "tests": [
+    "Terra.Tests.FixI.CrsAboveFiveCentimetresTests.TheReferenceHoldsEveryCrsWithThreeRandomPointsAndTheFourCornersOfItsArea",
+    "Terra.Tests.FixI.CrsAboveFiveCentimetresTests.EveryCrsMoreThanFiveCentimetresFromProjIsOnTheListAndNoneOnTheListHasHealed",
+    "Terra.Tests.FixI.CrsAboveFiveCentimetresTests.TheDifferenceOfEachListedCrsIsWithinItsDocumentedBoundAndItsAccuracyIsHonest",
+    "Terra.Tests.FixI.CrsAboveFiveCentimetresTests.TheOngdFourteenFamilyNowStatesWhatPersistsBetweenTheTwoValidOperations"
+   ]
+  },
+  {
+   "id": "FFIXI-05",
+   "module": "QC5",
+   "feature": "QC-5 m4: terra serve --root: a build or verify with no outDir is not refused for a path the caller never gave (the server's own work folder is inside the root), a folder the caller gives is still checked, the flag is --root everywhere",
+   "tests": [
+    "Terra.Tests.FixI.ServerRootTests.ABuildOrVerifyWithoutOutDirIsNotRefusedForAPathTheCallerNeverGave",
+    "Terra.Tests.FixI.ServerRootTests.TheServersOwnWorkFolderLiesInsideTheRootWhenNoneIsGiven",
+    "Terra.Tests.FixI.ServerRootTests.AFolderTheCallerGivesIsStillCheckedAgainstTheRoot",
+    "Terra.Tests.FixI.ServerRootTests.TheFlagIsCalledRootEverywhere"
+   ]
+  },
+  {
+   "id": "FFIXI-06",
+   "module": "QC5",
+   "feature": "QC-5 m5: GeoJSON lines and polygons that cross the antimeridian are cut at 180 degrees (MultiLineString, MultiPolygon) as RFC 7946 section 3.1.9 asks, with the crossing latitude and height interpolated, for the contour writer and the terrain-under-buildings writer",
+   "tests": [
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.ALineAcrossTheAntimeridianIsCutAt180WithTheCrossingInterpolated",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.ALineThatDoesNotCrossStaysOneLineStringAndALineThatCrossesSeveralTimesGivesSeveralParts",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.TheNativeVariantIsNotCutBecauseItsPositionsAreNotLongitudes",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.APolygonAcrossTheAntimeridianIsCutIntoOnePolygonOnEachSideWithTheSameArea",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.APolygonThatDoesNotCrossIsOnePolygonInTheFormatOfBefore",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.TheTerrainUnderBuildingsFileCutsItsRegionAtTheAntimeridianToo"
+   ]
+  },
+  {
+   "id": "FFIXI-07",
+   "module": "QC5",
+   "feature": "QC-5 m6: TerrainFootprint writes the same RFC 7946 GeoJSON as the other writers (longitude and latitude, sourceCrs, no legacy crs member, MultiPolygon across the antimeridian) through a Rhino-independent helper that the reader of the program reads back",
+   "tests": [
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.TheFootprintFileIsRfc7946AndReadsBackToTheSamePlaces",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.AFootprintAcrossTheAntimeridianIsAMultiPolygonAndTheOldWriterIsGone"
+   ]
+  },
+  {
+   "id": "FFIXI-08",
+   "module": "QC5",
+   "feature": "QC-5 m8: the grass of the render blends from the tropics to the temperate calendar between 10 and 20 degrees like the trees (one shared function), the subtropical dormancy blends out between 20 and 30 degrees, and the southern calendar is half of the date's own year (365 or 366 days)",
+   "tests": [
+    "Terra.Tests.FixI.SeasonGreennessTests.TheGreennessNeverJumpsWithTheLatitude",
+    "Terra.Tests.FixI.SeasonGreennessTests.TheTropicsStayGreenInEveryMonthAndTheTreesAgreeAboutWhereTheyEnd",
+    "Terra.Tests.FixI.SeasonGreennessTests.BetweenTenAndTwentyDegreesTheGrassBlendsLikeTheTreesDo",
+    "Terra.Tests.FixI.SeasonGreennessTests.TheTemperateSeasonsAreUnchangedAndTheHemispheresAreInAntiphase",
+    "Terra.Tests.FixI.SeasonGreennessTests.TheSouthernCalendarIsHalfOfTheYearOfTheDatesOwnYearLeapOrNot"
+   ]
+  },
+  {
+   "id": "FFIXI-09",
+   "module": "QC5",
+   "feature": "QC-5 m9: the memory a render may use is the FREE memory (total less in use) between a floor of 256 MB and a cap of 16 GB, as its comment says",
+   "tests": [
+    "Terra.Tests.FixI.RenderMemoryFreeTests.TheFreeMemoryIsTheTotalLessWhatIsInUse",
+    "Terra.Tests.FixI.RenderMemoryFreeTests.ABigComputerIsCappedAndAFullOneKeepsAFloorForASmallPicture",
+    "Terra.Tests.FixI.RenderMemoryFreeTests.AFullerComputerAllowsASmallerPicture",
+    "Terra.Tests.FixI.RenderMemoryFreeTests.TheLiveFigureIsBetweenTheFloorAndTheCapAndNeverMoreThanTheMemoryTheProcessMayUse"
+   ]
   }
  ]
 }

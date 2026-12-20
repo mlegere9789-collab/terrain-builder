@@ -74,8 +74,9 @@ public sealed class CrsAnonymousWktTests
 			{
 				// matched only when every candidate is the same datum (so the name cannot be wrong)
 				var wanted = (ProjectedCrs)WktCrs.Build(WktReader.Parse(Utm(lon0, lon0 == -69, grs80)));
-				Assert.True(CrsIdentify.ProjectedCandidates(wanted).Contains(id.Crs));
-				Assert.Contains("datum", id.Basis);
+				var candidates = CrsIdentify.ProjectedCandidates(wanted);
+				Assert.Contains(id.Crs, candidates);
+				Assert.Equal(1, candidates.Select(c => ((ProjectedCrs)CrsRegistry.Get(c)).Base.Datum.Name).Distinct().Count());
 			}
 			else
 			{
