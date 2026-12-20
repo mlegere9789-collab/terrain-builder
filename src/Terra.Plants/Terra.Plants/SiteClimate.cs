@@ -49,7 +49,7 @@ public static class Hardiness
 	public static double LowC(int zone)
 	{
 		double f = -60.0 + 10.0 * (Math.Max(MinZone, Math.Min(MaxZone, zone)) - 1);
-		return Math.Round((f - 32.0) * 5.0 / 9.0, 2);
+		return (f - 32.0) * 5.0 / 9.0;
 	}
 
 	/// <summary>Highest temperature of a zone in Celsius (just below the next zone).</summary>
@@ -77,6 +77,20 @@ public static class KoppenPresets
 	public static MonthlyClimate For(string zone, double latitude)
 	{
 		string z = Koppen.IsValid(zone) ? zone : Flora.Koppen.FromLatitude(FM.Finite(latitude) ? latitude : 45.0);
+		// the polar and very cold classes are written here: the flora presets are too mild in winter for hardiness work
+		switch (z)
+		{
+			case "ET":
+				return Synth(z, -8.0, 14.0, 300.0, 0.15, 6, 6.0, latitude);
+			case "EF":
+				return Synth(z, -22.0, 12.0, 200.0, 0.15, 6, 6.0, latitude);
+			case "Dfd":
+				return Synth(z, -14.0, 31.0, 300.0, 0.15, 6, 12.0, latitude);
+			case "Dwd":
+				return Synth(z, -14.0, 31.0, 250.0, 0.90, 6, 12.0, latitude);
+			case "Dsd":
+				return Synth(z, -13.0, 30.0, 250.0, 0.80, 11, 12.0, latitude);
+		}
 		if (ClimatePresets.Has(z))
 		{
 			return ClimatePresets.ForZone(z, latitude);
@@ -93,21 +107,41 @@ public static class KoppenPresets
 				return WithRain(ClimatePresets.ForZone("Dfb", latitude), ClimatePresets.ForZone("Csb", latitude), 0.7, z);
 			case "Dsc":
 				return WithRain(ClimatePresets.ForZone("Dfc", latitude), ClimatePresets.ForZone("Csb", latitude), 0.6, z);
-			case "Dsd":
-				return WithRain(Shift(ClimatePresets.ForZone("Dfc", latitude), -8.0, z), ClimatePresets.ForZone("Csb", latitude), 0.5, z);
 			case "Dwb":
 				return Shift(ClimatePresets.ForZone("Dwa", latitude), -3.0, z);
 			case "Dwc":
 				return WithRain(ClimatePresets.ForZone("Dfc", latitude), ClimatePresets.ForZone("Dwa", latitude), 0.7, z);
-			case "Dwd":
-				return WithRain(Shift(ClimatePresets.ForZone("Dfc", latitude), -8.0, z), ClimatePresets.ForZone("Dwa", latitude), 0.6, z);
-			case "Dfd":
-				return Shift(ClimatePresets.ForZone("Dfc", latitude), -8.0, z);
-			case "EF":
-				return Shift(ClimatePresets.ForZone("ET", latitude), -15.0, z);
 			default:
 				return ClimatePresets.ForZone("Cfb", latitude);
 		}
+	}
+
+	/// <summary>A synthetic year: annual mean, seasonal amplitude, annual rain, rain seasonality (0 to 0.99), the month of peak rain and the daily range, with the seasons shifted by half a year south of the equator.</summary>
+	private static MonthlyClimate Synth(string zone, double mat, double amp, double map, double k, int peakMonth, double diurnal, double latitude)
+	{
+		MonthlyClimate c = new MonthlyClimate();
+		c.Latitude = latitude;
+		c.Zone = zone;
+		c.TminC = new double[12];
+		c.TmaxC = new double[12];
+		c.PrecipMm = new double[12];
+		int shift = latitude < 0 ? 6 : 0;
+		double[] w = new double[12];
+		double ws = 0;
+		for (int m = 0; m < 12; m++)
+		{
+			int mm = (m + shift) % 12;
+			double mean = mat - amp * Math.Cos(2.0 * Math.PI * (mm + 0.5) / 12.0);
+			c.TminC[m] = Math.Round(mean - diurnal * 0.5, 2);
+			c.TmaxC[m] = Math.Round(mean + diurnal * 0.5, 2);
+			w[m] = 1.0 + k * Math.Cos(2.0 * Math.PI * (mm - peakMonth) / 12.0);
+			ws += w[m];
+		}
+		for (int m = 0; m < 12; m++)
+		{
+			c.PrecipMm[m] = Math.Round(map * w[m] / ws, 1);
+		}
+		return c;
 	}
 
 	private static MonthlyClimate Shift(MonthlyClimate m, double delta, string zone)
@@ -314,8 +348,8 @@ public sealed class FrostInfo
 
 public static class Frost
 {
-	/// <summary>Mean monthly minimum temperature at which frost is taken to become likely on a given day: the estimate is only as good as the monthly data (about two to three weeks).</summary>
-	public const double ThresholdC = 2.0;
+	/// <summary>Mean daily minimum temperature at which the average last spring frost and first autumn frost are taken to fall (about 4 C, from the way frost dates and monthly minimum temperatures line up in temperate climates). The estimate is only as good as the monthly data: expect it to be off by two to three weeks.</summary>
+	public const double ThresholdC = 4.0;
 
 	private static readonly int[] MidDoy = { 15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349 };
 
@@ -516,6 +550,6 @@ public static class LocalSeasons
 		{
 			max3 = Math.Max(max3, c.Monthly.PrecipMm[m] + c.Monthly.PrecipMm[(m + 1) % 12] + c.Monthly.PrecipMm[(m + 2) % 12]);
 		}
-		return FM.Clamp01((max3 / total - 0.25) / 0.75);
+		return FM.Clamp01((max3 / total - 0.25) / 0.5);
 	}
 }

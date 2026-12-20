@@ -331,9 +331,9 @@ public static class GardenAdvisor
 		{
 			ranked = PlantAdvisor.Choose(site, filter, 600, true);
 		}
-		int nStruct = Math.Max(1, (int)Math.Round(count * 0.25));
-		int nUnder = Math.Max(1, (int)Math.Round(count * 0.25));
-		int nMid = Math.Max(1, count - nStruct - nUnder);
+		int nStruct = count >= 3 ? Math.Max(1, (int)Math.Round(count * 0.25)) : (count == 2 ? 1 : 0);
+		int nUnder = count >= 3 ? Math.Max(1, (int)Math.Round(count * 0.25)) : 0;
+		int nMid = count - nStruct - nUnder;
 		Suggestion s = new Suggestion();
 		HashSet<string> genera = new HashSet<string>(StringComparer.Ordinal);
 		HashSet<int> covered = new HashSet<int>();

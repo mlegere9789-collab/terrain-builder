@@ -45,7 +45,7 @@ internal static class PRepo
 }
 
 /// <summary>A place used as a labelled case of the test matrix. The cities are only labels: no code or text depends on any of them.</summary>
-internal sealed class Place
+public sealed class Place
 {
 	public string Name;
 
@@ -85,7 +85,7 @@ internal sealed class Place
 	}
 }
 
-internal static class Places
+public static class Places
 {
 	public static readonly Place[] All =
 	{
