@@ -29,12 +29,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Net48Host.cs" />
+    <Compile Include="CliProcess.cs" />
     <Compile Include="../Terra.Tests.Unit/**/*.cs" Exclude="../Terra.Tests.Unit/obj/**;../Terra.Tests.Unit/bin/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- the command-line tool is a net8.0 program that links the net7.0 libraries: its help table is compiled in (it needs only Terra.Core) and the tests that run the tool in process
+         call a stand-in (CliProcess.cs) that runs the built terra.dll in a child process -->
+    <Compile Include="../../src/Terra.Cli/CliHelp.cs" Link="CliHelp.cs" />
     <EmbeddedResource Include="../Terra.Tests.Unit/AnyPlace/Fixtures/**/*" LogicalName="fx/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="../Terra.Tests.Unit/Sun/Data/**" Link="Sun/Data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- the libraries are built for net48 (their second target) and loaded by the .NET 8 test host -->
     <ProjectReference Include="../../src/Terra.*/Terra.*.csproj" Exclude="../../src/Terra.Cli/*.csproj;../../src/Terra.Gh/*.csproj;../../src/Terra.Plugin/*.csproj" SetTargetFramework="TargetFramework=net48" />
+    <ProjectReference Include="../../src/Terra.Cli/Terra.Cli.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>
