@@ -68,19 +68,10 @@ internal static class CrsCli
 		StringBuilder sb = new StringBuilder();
 		StringBuilder stringBuilder = sb;
 		StringBuilder stringBuilder2 = stringBuilder;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(2, 2, stringBuilder);
-		handler.AppendFormatted((crs.Id.Length > 0) ? crs.Id : "(no authority code)");
-		handler.AppendLiteral("  ");
-		handler.AppendFormatted(crs.Name);
-		stringBuilder2.AppendLine(ref handler);
+		stringBuilder2.AppendLine($"{(((crs.Id.Length > 0) ? crs.Id : "(no authority code)"))}  {crs.Name}");
 		stringBuilder = sb;
 		StringBuilder stringBuilder3 = stringBuilder;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(34, 2, stringBuilder);
-		handler.AppendLiteral("  kind: ");
-		handler.AppendFormatted(crs.Kind);
-		handler.AppendLiteral("; axes (authority order): ");
-		handler.AppendFormatted(crs.AxisDirections);
-		stringBuilder3.AppendLine(ref handler);
+		stringBuilder3.AppendLine($"  kind: {crs.Kind}; axes (authority order): {crs.AxisDirections}");
 		if (!(crs is GeographicCrs geographicCrs))
 		{
 			if (!(crs is ProjectedCrs projectedCrs))
@@ -95,23 +86,7 @@ internal static class CrsCli
 							{
 								stringBuilder = sb;
 								StringBuilder stringBuilder4 = stringBuilder;
-								handler = new StringBuilder.AppendInterpolatedStringHandler(57, 7, stringBuilder);
-								handler.AppendLiteral("  parent: ");
-								handler.AppendFormatted(localCrs.Parent);
-								handler.AppendLiteral("; parent = T + M * local with M=[[");
-								handler.AppendFormatted(localCrs.A11);
-								handler.AppendLiteral(",");
-								handler.AppendFormatted(localCrs.A12);
-								handler.AppendLiteral("],[");
-								handler.AppendFormatted(localCrs.A21);
-								handler.AppendLiteral(",");
-								handler.AppendFormatted(localCrs.A22);
-								handler.AppendLiteral("]] T=(");
-								handler.AppendFormatted(localCrs.Tx);
-								handler.AppendLiteral(",");
-								handler.AppendFormatted(localCrs.Ty);
-								handler.AppendLiteral(")");
-								stringBuilder4.AppendLine(ref handler);
+								stringBuilder4.AppendLine($"  parent: {localCrs.Parent}; parent = T + M * local with M=[[{localCrs.A11},{localCrs.A12}],[{localCrs.A21},{localCrs.A22}]] T=({localCrs.Tx},{localCrs.Ty})");
 							}
 						}
 						else
@@ -124,12 +99,7 @@ internal static class CrsCli
 					{
 						stringBuilder = sb;
 						StringBuilder stringBuilder5 = stringBuilder;
-						handler = new StringBuilder.AppendInterpolatedStringHandler(12, 2, stringBuilder);
-						handler.AppendLiteral("  unit: ");
-						handler.AppendFormatted(verticalCrs.UnitToMetre.ToString("R", Inv));
-						handler.AppendLiteral(" m; ");
-						handler.AppendFormatted(verticalCrs.Up ? "up" : "down");
-						stringBuilder5.AppendLine(ref handler);
+						stringBuilder5.AppendLine($"  unit: {verticalCrs.UnitToMetre.ToString("R", Inv)} m; {((verticalCrs.Up ? "up" : "down"))}");
 					}
 				}
 				else
@@ -141,26 +111,16 @@ internal static class CrsCli
 			{
 				stringBuilder = sb;
 				StringBuilder stringBuilder6 = stringBuilder;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(14, 1, stringBuilder);
-				handler.AppendLiteral("  projection: ");
-				handler.AppendFormatted(projectedCrs.Projection);
-				stringBuilder6.AppendLine(ref handler);
+				stringBuilder6.AppendLine($"  projection: {projectedCrs.Projection}");
 				stringBuilder = sb;
 				StringBuilder stringBuilder7 = stringBuilder;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(10, 1, stringBuilder);
-				handler.AppendLiteral("  unit: ");
-				handler.AppendFormatted(projectedCrs.UnitToMetre.ToString("R", Inv));
-				handler.AppendLiteral(" m");
-				stringBuilder7.AppendLine(ref handler);
+				stringBuilder7.AppendLine($"  unit: {projectedCrs.UnitToMetre.ToString("R", Inv)} m");
 				Datum(projectedCrs.Datum);
 				if (projectedCrs.SphereRadius.HasValue)
 				{
 					stringBuilder = sb;
 					StringBuilder stringBuilder8 = stringBuilder;
-					handler = new StringBuilder.AppendInterpolatedStringHandler(17, 1, stringBuilder);
-					handler.AppendLiteral("  sphere radius: ");
-					handler.AppendFormatted(projectedCrs.SphereRadius);
-					stringBuilder8.AppendLine(ref handler);
+					stringBuilder8.AppendLine($"  sphere radius: {projectedCrs.SphereRadius}");
 				}
 			}
 		}
@@ -169,28 +129,14 @@ internal static class CrsCli
 			Datum(geographicCrs.Datum);
 			stringBuilder = sb;
 			StringBuilder stringBuilder9 = stringBuilder;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(22, 2, stringBuilder);
-			handler.AppendLiteral("  angular unit: ");
-			handler.AppendFormatted(geographicCrs.AngleUnitDeg.ToString("R", Inv));
-			handler.AppendLiteral(" deg; ");
-			handler.AppendFormatted(geographicCrs.Is3D ? "3D (ellipsoidal height)" : "2D");
-			stringBuilder9.AppendLine(ref handler);
+			stringBuilder9.AppendLine($"  angular unit: {geographicCrs.AngleUnitDeg.ToString("R", Inv)} deg; {((geographicCrs.Is3D ? "3D (ellipsoidal height)" : "2D"))}");
 		}
 		double[] areaOfUse = crs.AreaOfUse;
 		if (areaOfUse != null && areaOfUse.Length == 4)
 		{
 			stringBuilder = sb;
 			StringBuilder stringBuilder10 = stringBuilder;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(28, 4, stringBuilder);
-			handler.AppendLiteral("  area of use (W S E N): ");
-			handler.AppendFormatted(areaOfUse[0]);
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted(areaOfUse[1]);
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted(areaOfUse[2]);
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted(areaOfUse[3]);
-			stringBuilder10.AppendLine(ref handler);
+			stringBuilder10.AppendLine($"  area of use (W S E N): {areaOfUse[0]} {areaOfUse[1]} {areaOfUse[2]} {areaOfUse[3]}");
 		}
 		foreach (string note in crs.Notes)
 		{
@@ -200,15 +146,7 @@ internal static class CrsCli
 		void Datum(GeodeticDatum d)
 		{
 			StringBuilder stringBuilder11 = sb;
-			StringBuilder.AppendInterpolatedStringHandler handler2 = new StringBuilder.AppendInterpolatedStringHandler(42, 3, stringBuilder11);
-			handler2.AppendLiteral("  datum: ");
-			handler2.AppendFormatted(d.Name);
-			handler2.AppendLiteral("; ellipsoid ");
-			handler2.AppendFormatted(d.Ellipsoid);
-			handler2.AppendLiteral("; prime meridian ");
-			handler2.AppendFormatted(d.PrimeMeridianDeg.ToString("R", Inv));
-			handler2.AppendLiteral(" deg");
-			stringBuilder11.AppendLine(ref handler2);
+			stringBuilder11.AppendLine($"  datum: {d.Name}; ellipsoid {d.Ellipsoid}; prime meridian {d.PrimeMeridianDeg.ToString("R", Inv)} deg");
 			sb.AppendLine("  shift to WGS 84: " + ((d.ToWgs84 == null) ? "unknown" : (d.ToWgs84.IsIdentity ? "none (equal within the datum's accuracy)" : $"tx={d.ToWgs84.Tx} ty={d.ToWgs84.Ty} tz={d.ToWgs84.Tz} m, rx={d.ToWgs84.Rx} ry={d.ToWgs84.Ry} rz={d.ToWgs84.Rz} arcsec, ds={d.ToWgs84.Ds} ppm; {d.ToWgs84.Note}")));
 		}
 	}

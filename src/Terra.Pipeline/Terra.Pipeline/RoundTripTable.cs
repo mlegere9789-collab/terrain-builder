@@ -43,22 +43,7 @@ public static class RoundTripTable
 		StringBuilder stringBuilder = new StringBuilder();
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(11, 7, stringBuilder2);
-		handler.AppendFormatted<string>("format", -22);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted<string>("result", -11);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted<string>("max vertex dev (m)", -19);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted<string>("volume rel diff", -16);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted<string>("node dev (m)", -13);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted<string>("faces", -9);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted<string>("units", -6);
-		handler.AppendLiteral(" note");
-		stringBuilder3.AppendLine(ref handler);
+		stringBuilder3.AppendLine($"{"format",-22} {"result",-11} {"max vertex dev (m)",-19} {"volume rel diff",-16} {"node dev (m)",-13} {"faces",-9} {"units",-6} note");
 		foreach (ExportResult result in results)
 		{
 			RoundTripError roundTrip = result.RoundTrip;
@@ -66,23 +51,7 @@ public static class RoundTripTable
 			{
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder4 = stringBuilder2;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(7, 8, stringBuilder2);
-				handler.AppendFormatted<string>(roundTrip.Format, -22);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted<string>(Verdict(result), -11);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted<string>(G(roundTrip.MaxVertexDeviation) + " /" + G(roundTrip.VertexTolerance), -19);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted<string>(G(roundTrip.VolumeRelDiff) + " /" + G(roundTrip.VolumeTolerance), -16);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted<string>(G(roundTrip.MaxNodeDeviation) + " /" + G(roundTrip.NodeTolerance), -13);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted<string>(roundTrip.ReimportFaces + "/" + roundTrip.Faces, -9);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted<string>(roundTrip.UnitsStamped ? "ok" : "BAD", -6);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted(roundTrip.Note);
-				stringBuilder4.AppendLine(ref handler);
+				stringBuilder4.AppendLine($"{roundTrip.Format,-22} {Verdict(result),-11} {G(roundTrip.MaxVertexDeviation) + " /" + G(roundTrip.VertexTolerance),-19} {G(roundTrip.VolumeRelDiff) + " /" + G(roundTrip.VolumeTolerance),-16} {G(roundTrip.MaxNodeDeviation) + " /" + G(roundTrip.NodeTolerance),-13} {roundTrip.ReimportFaces + "/" + roundTrip.Faces,-9} {((roundTrip.UnitsStamped ? "ok" : "BAD")),-6} {roundTrip.Note}");
 			}
 		}
 		return stringBuilder.ToString();
@@ -117,38 +86,7 @@ public static class RoundTripTable
 		{
 			RoundTripError roundTrip = item.RoundTrip;
 			StringBuilder stringBuilder2 = stringBuilder;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(101, 15, stringBuilder2);
-			handler.AppendLiteral("<tr><td>");
-			handler.AppendFormatted(E(roundTrip.Format));
-			handler.AppendLiteral("</td><td class=\"");
-			handler.AppendFormatted(Verdict(item).Replace(" ", ""));
-			handler.AppendLiteral("\">");
-			handler.AppendFormatted(Verdict(item));
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(G(roundTrip.MaxVertexDeviation));
-			handler.AppendLiteral(" (");
-			handler.AppendFormatted(G(roundTrip.VertexTolerance));
-			handler.AppendLiteral(")</td><td>");
-			handler.AppendFormatted(G(roundTrip.VolumeRelDiff));
-			handler.AppendLiteral(" (");
-			handler.AppendFormatted(G(roundTrip.VolumeTolerance));
-			handler.AppendLiteral(")</td><td>");
-			handler.AppendFormatted(G(roundTrip.MaxNodeDeviation));
-			handler.AppendLiteral(" (");
-			handler.AppendFormatted(G(roundTrip.NodeTolerance));
-			handler.AppendLiteral(")</td><td>");
-			handler.AppendFormatted(roundTrip.ReimportFaces);
-			handler.AppendLiteral("/");
-			handler.AppendFormatted(roundTrip.Faces);
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(roundTrip.UnitsStamped ? "ok: " : "BAD: ");
-			handler.AppendFormatted(E(roundTrip.UnitsDetail));
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(E(roundTrip.Precision));
-			handler.AppendLiteral(" ");
-			handler.AppendFormatted(E(roundTrip.Note));
-			handler.AppendLiteral("</td></tr>");
-			stringBuilder2.Append(ref handler);
+			stringBuilder2.Append($"<tr><td>{E(roundTrip.Format)}</td><td class=\"{Verdict(item).Replace(" ", "")}\">{Verdict(item)}</td><td>{G(roundTrip.MaxVertexDeviation)} ({G(roundTrip.VertexTolerance)})</td><td>{G(roundTrip.VolumeRelDiff)} ({G(roundTrip.VolumeTolerance)})</td><td>{G(roundTrip.MaxNodeDeviation)} ({G(roundTrip.NodeTolerance)})</td><td>{roundTrip.ReimportFaces}/{roundTrip.Faces}</td><td>{((roundTrip.UnitsStamped ? "ok: " : "BAD: "))}{E(roundTrip.UnitsDetail)}</td><td>{E(roundTrip.Precision)} {E(roundTrip.Note)}</td></tr>");
 		}
 		return stringBuilder.Append("</table><p>").Append(E(Credit.Line(null))).Append("</p></body></html>")
 			.ToString();

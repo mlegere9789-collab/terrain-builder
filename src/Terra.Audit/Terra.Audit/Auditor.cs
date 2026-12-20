@@ -331,9 +331,7 @@ public static class Auditor
 		{
 			Add("A-14", "Water-surface check", "PASS", (list7.Count == 0) ? "no flat ground near 0 m" : $"no connected flat area near 0 m reaches {F(opt2.WaterFlatArea, 0)} m2 (largest {F(list7[0].AreaM2, 0)} m2)");
 		}
-		List<DateTime> list9 = ok.SelectMany((TileInfo t) => (t.Sidecar == null) ? Enumerable.Empty<string>() : (from f in t.Sidecar.Fields
-			where f.Key.Contains("acquisition", StringComparison.OrdinalIgnoreCase)
-			select f.Value)).ToList().SelectMany(ExtractDates)
+		List<DateTime> list9 = ok.SelectMany((TileInfo t) => t.Sidecar?.Fields.Where((KeyValuePair<string, string> f) => f.Key.Contains("acquisition", StringComparison.OrdinalIgnoreCase)).Select((KeyValuePair<string, string> f) => f.Value) ?? Enumerable.Empty<string>()).ToList().SelectMany(ExtractDates)
 			.ToList();
 		CaptureCensus census = null;
 		if (list9.Count == 0)

@@ -4,7 +4,6 @@
     <RootNamespace></RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
-    <LangVersion>11.0</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -28,8 +27,10 @@
     <ProjectReference Include="../Terra.UI/Terra.UI.csproj" />
     <ProjectReference Include="../Terra.Style/Terra.Style.csproj" />
     <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
+    <ProjectReference Include="../Terra.Sun/Terra.Sun.csproj" />
     <ProjectReference Include="../Terra.Surface/Terra.Surface.csproj" />
     <ProjectReference Include="../Terra.IO/Terra.IO.csproj" />
     <ProjectReference Include="../Terra.AnyPlace/Terra.AnyPlace.csproj" />
+    <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
   </ItemGroup>
 </Project>

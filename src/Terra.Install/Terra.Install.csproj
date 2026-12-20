@@ -3,20 +3,11 @@
     <AssemblyName>Terra.Install</AssemblyName>
     <RootNamespace>Terra.Install</RootNamespace>
     <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
-    <LangVersion>11.0</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>1.0.1</Version>
-    <AssemblyVersion>1.0.1.0</AssemblyVersion>
-    <FileVersion>1.0.1.0</FileVersion>
-    <InformationalVersion>1.0.1</InformationalVersion>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Terra.Tests.Unit" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
-    <Reference Include="System.IO.Compression" />
-    <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />

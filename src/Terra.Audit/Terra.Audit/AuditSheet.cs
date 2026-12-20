@@ -177,19 +177,7 @@ public static class AuditSheet
 		foreach (AuditItem item2 in r.Items)
 		{
 			StringBuilder stringBuilder = sb;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(54, 5, stringBuilder);
-			handler.AppendLiteral("<tr><td>");
-			handler.AppendFormatted(E(item2.Id));
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(E(item2.Name));
-			handler.AppendLiteral("</td><td class=\"");
-			handler.AppendFormatted(item2.Status);
-			handler.AppendLiteral("\">");
-			handler.AppendFormatted(item2.Status);
-			handler.AppendLiteral("</td><td>");
-			handler.AppendFormatted(E(item2.Evidence));
-			handler.AppendLiteral("</td></tr>");
-			stringBuilder.Append(ref handler);
+			stringBuilder.Append($"<tr><td>{E(item2.Id)}</td><td>{E(item2.Name)}</td><td class=\"{item2.Status}\">{item2.Status}</td><td>{E(item2.Evidence)}</td></tr>");
 		}
 		sb.Append("</table><h2>").Append(E(T(info2, "ack"))).Append("</h2>");
 		if (info2.Acknowledged.Count == 0)

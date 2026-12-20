@@ -450,23 +450,7 @@ public static class DerivedCommands
 					stringBuilder2.Append(',');
 				}
 				StringBuilder stringBuilder3 = stringBuilder2;
-				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(127, 7, stringBuilder3);
-				handler.AppendLiteral("{\"type\":\"Feature\",\"properties\":{\"kind\":\"");
-				handler.AppendFormatted(spotHeight.Kind);
-				handler.AppendLiteral("\",\"elevation\":");
-				handler.AppendFormatted(spotHeight.Z.ToString("R", Inv));
-				handler.AppendLiteral(",\"text\":\"");
-				handler.AppendFormatted(spotHeight.Text);
-				handler.AppendLiteral("\",\"prominence\":");
-				handler.AppendFormatted(double.IsNaN(spotHeight.Prominence) ? "null" : spotHeight.Prominence.ToString("R", Inv));
-				handler.AppendLiteral("},\"geometry\":{\"type\":\"Point\",\"coordinates\":[");
-				handler.AppendFormatted(spotHeight.X.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(spotHeight.Y.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(spotHeight.Z.ToString("R", Inv));
-				handler.AppendLiteral("]}}");
-				stringBuilder3.Append(ref handler);
+				stringBuilder3.Append($"{{\"type\":\"Feature\",\"properties\":{{\"kind\":\"{spotHeight.Kind}\",\"elevation\":{spotHeight.Z.ToString("R", Inv)},\"text\":\"{spotHeight.Text}\",\"prominence\":{((double.IsNaN(spotHeight.Prominence) ? "null" : spotHeight.Prominence.ToString("R", Inv)))}}},\"geometry\":{{\"type\":\"Point\",\"coordinates\":[{spotHeight.X.ToString("R", Inv)},{spotHeight.Y.ToString("R", Inv)},{spotHeight.Z.ToString("R", Inv)}]}}}}");
 			}
 			File.WriteAllText(text3, stringBuilder2.Append("]}").ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			using JsonDocument jsonDocument = JsonDocument.Parse(File.ReadAllText(text3));
@@ -607,26 +591,7 @@ public static class DerivedCommands
 				FootprintPolygon item = item4.Item1;
 				FootprintReport item2 = item4.Item2;
 				StringBuilder stringBuilder2 = stringBuilder;
-				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(9, 9, stringBuilder2);
-				handler.AppendFormatted(item.Name.Replace(',', ' '));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(item2.AreaM2.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(item2.GroundPoints);
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(item2.MinZ.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(item2.MaxZ.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(item2.MeanZ.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted(item2.MeanSlopeDeg.ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted((item2.Plane?.AspectDeg ?? double.NaN).ToString("R", Inv));
-				handler.AppendLiteral(",");
-				handler.AppendFormatted((item2.Plane?.RmsResidual ?? double.NaN).ToString("R", Inv));
-				handler.AppendLiteral("\n");
-				stringBuilder2.Append(ref handler);
+				stringBuilder2.Append($"{item.Name.Replace(',', ' ')},{item2.AreaM2.ToString("R", Inv)},{item2.GroundPoints},{item2.MinZ.ToString("R", Inv)},{item2.MaxZ.ToString("R", Inv)},{item2.MeanZ.ToString("R", Inv)},{item2.MeanSlopeDeg.ToString("R", Inv)},{((item2.Plane?.AspectDeg ?? double.NaN).ToString("R", Inv))},{((item2.Plane?.RmsResidual ?? double.NaN).ToString("R", Inv))}\n");
 			}
 			File.WriteAllText(text, Credit.CsvComment(stringBuilder.ToString(), pipelineResult.Job.Verify.Attribution), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			Seal(pipelineResult, o, text, "footprint-csv", (File.ReadAllLines(text).Count((string l) => l.Length > 0 && !l.StartsWith("#", StringComparison.Ordinal)) - 1 == list2.Count) ? 0.0 : double.PositiveInfinity);

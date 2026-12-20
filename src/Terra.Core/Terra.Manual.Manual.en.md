@@ -190,6 +190,46 @@ Any EPSG code, WKT or PROJ text can be used; the coordinate system comes from yo
 
 **Altitudes versus ellipsoidal heights (the French example).** IGN69 altitudes are measured from the French levelling network (roughly mean sea level). GPS heights are measured from the GRS80 ellipsoid. The two differ by the geoid height, about 48 to 53 metres in France. Mixing them shifts a model vertically by that amount.
 
+## Trees and lawns {#flora}
+
+Terrain Builder can plant trees and make lawns on the terrain it built (or on any surface or mesh you select). Nothing is downloaded: the species and grass tables are bundled, the lists work for **any place on Earth**, and the seasons follow the model's own position, so a model in Valparaiso is in autumn while one in Utrecht is in spring. Three commands do all the work: `TerrainTree`, `TerrainLawn` and `TerrainFloraEdit`.
+
+### Plant trees: `TerrainTree`
+
+1. **Choose the tree.** A window opens. Type part of a name in the search box (for example *oak*, *cerisier*, *jacaranda* or a Latin name) and pick the species. Trees that suit the climate of your model come first, and a line under the list says whether the chosen tree "suits the climate here". There are 91 species from every inhabited continent: for Utrecht an English oak or a lime, for Kyoto a Japanese cherry or a camphor tree, for Valparaiso a Chilean wine palm or a quillay, for Nairobi a fever tree or a silky oak, for Austin a live oak or a cedar elm.
+2. **Set the size and the season.** The height slider is exact: the tree is drawn exactly that tall, and the line below it gives the usual range of the species and its approximate age. *Season* is **Automatic** (today's date at the place of the model) or Spring, Summer, Autumn or Winter. Deciduous trees are bare in winter, cherries and apples flower, maples turn red, evergreens keep their leaves, palms never lose their fronds; in the southern hemisphere the seasons are reversed automatically.
+3. **Choose the detail.** *High* shows every branch and leaf for close-up pictures, *Medium* suits most models, *Low* and *Simplified* keep big groves light. A forest of 1,000 trees stays small because trees share block definitions (see below).
+4. **Press Next and show where.** On the command line, pick one point per tree (press Enter when done), or select a closed curve for a wooded area, or a curve for a row of trees, depending on the *Planting pattern* (*Random, natural*, *Row along a curve*, *Grid (orchard)*). You can then select closed curves that must stay free of trees (a pond, a building). **Back** returns to the window and **Exit** stops. If the terrain was not made by Terrain Builder, you are asked to select the surface or mesh to stand on.
+
+The trees are placed on the terrain height and grouped on the layer `Terrain::Trees`. They are **instances of shared blocks**: for each species, shape and size class there is one block definition in the document, so a grove of a thousand trees adds only a few dozen definitions and the file stays small. Editing a block (Rhino's Block Manager) changes every tree that uses it. *Size sharing tolerance* (default 5 percent) decides how much a tree may be scaled from its block; *Shapes per species* (default 4) decides how many different branch shapes are made so that a grove does not look copied.
+
+How the trees are made: trees such as pines, spruces, cypresses, poplars and palms are grown by a **parametric L-system** (a rewriting grammar for the trunk, whorls of branches and fronds); broadleaf trees such as oaks, maples and cherries grow by **space colonisation** (branches grow towards random points inside the typical crown shape of the species). Branch thickness follows the **pipe model** (the thickness above a fork adds up to the thickness below it), the trunk has the diameter typical for its height, and the crown has the width typical for the species. The same seed always gives the same tree.
+
+**Messages.** Terrain Builder warns you when a species is not usually grown in the climate of the place (for example a coconut palm in a cold climate), when a height is far outside the usual range, when crowns overlap, and tells you how many blocks were shared.
+
+### Make a lawn: `TerrainLawn`
+
+1. Select the **closed curve** that outlines the lawn, then (optionally) closed curves for **holes** such as flower beds or ponds. Press Enter to skip the holes.
+2. In the window choose the **grass mixture** (for example *ryegrass 60, red fescue 40*; press *Suggest a mixture for this climate* to get grasses that suit your place, cool-season grasses for temperate climates, warm-season grasses such as bermudagrass, zoysia or kikuyu for hot ones), the **cutting height**, the **watering** (none, hose, sprinklers, drip, smart controller) and the visibility of the **mowing stripes**.
+3. The **yearly plan** on the same page updates as you change settings: for each month the rain, the water the grass still needs, the water you would give, how green the lawn is and how often you mow, with the litres per square metre, the cubic metres for the whole lawn and the **seed to buy** for each grass. The plan uses the Hargreaves-Samani evapotranspiration, the FAO-56 solar radiation formula and the one-third mowing rule; the climate figures are typical for the climate zone (Koppen-Geiger, found from the latitude unless you type the zone in *More settings*) and are only a guide.
+4. **Make lawn** builds a mesh that follows the terrain, coloured from the grasses, the season and the stripes, on the layer `Terrain::Lawns`. Optional *Individual grass tufts* add many small shared tufts for close-up pictures.
+
+The window warns when the cutting height is outside what the grasses tolerate, when the lawn would be dry for months without watering, when a warm-season grass would stay dormant for months in your climate, and when a large part of the lawn is steeper than 30 degrees (mowing is unsafe there).
+
+### Change what you made: `TerrainFloraEdit`
+
+Select trees or lawns (all trees, or all lawns; not both at once) and run `TerrainFloraEdit`. The window shows the settings of the first selected object; only the settings you change are applied, to every selected object, so you can change the season of a whole grove or the mowing height of several lawns at once. Only what changed is rebuilt: moving a tree or changing its height within the size tolerance only moves or scales the instance; a new species, season or detail swaps the block; a lawn whose outline or detail changed is meshed again, and one whose watering or cutting height changed only has its plan updated. Everything can be undone with Rhino's Undo. Unused tree blocks are removed.
+
+### The settings
+
+Every setting has a plain label and a tip in both languages. The common ones are shown (species, height, season, detail, count; grass mixture, cutting height, watering, stripes, lawn detail); everything else is under **More settings**, with a **search box** that finds a setting by any word in English or French (try *tonte*, *stripes*, *koppen*, *tolerance*). *Reset to recommended* restores the defaults. The settings you used are remembered for the next time.
+
+### Limits you should know
+
+- The trees are good-looking, botanically plausible models, not scans: the shape of a particular real tree is not reproduced. Leaf cards use a leaf-shaped transparency map; if your Rhino shows square leaves, see the verification notes.
+- The climate figures used for the lawn plan and the climate warnings are typical values for a climate zone, not measurements of your site.
+- The model must have a length unit (Document Properties, Units) and the plug-in must know where it is on Earth: from the terrain, from the document's earth anchor point, or the latitude you type.
+
 ## Commands {#commands}
 
 | Command | Purpose |
@@ -239,7 +279,33 @@ Any EPSG code, WKT or PROJ text can be used; the coordinate system comes from yo
 | `TerrainDownload` | Optional IGN tile download assistant (MNT, MNS, MNH, point cloud, or the Imagery orthophotographs) |
 | `TerrainRecent` | Recent sources and favourites |
 | `TerrainAuditSheet` | Audit sheet as HTML and PDF |
+| `TerrainTree` | Plant trees (one species, one point or a whole area, row or orchard) as shared blocks |
+| `TerrainLawn` | Make a lawn from an outline: grass mixture, mowing stripes, yearly water and mowing plan |
+| `TerrainFloraEdit` | Change selected trees or lawns; only what changed is rebuilt |
 | `TerrainAbout` | Version and credits |
+| `TerrainSun` | Sun position, Rhino sun and sun path diagram for any place and moment (dialog: place and time, what to do, details) |
+| `TerrainSunStudy` | Shadows and hours of direct sun on faces over a day or a period |
+| `TerrainSunSeries` | A series of pictures in natural light through a day, the seasons or the year ("Picture n of m") |
+
+## Sun and shadow {#sun}
+
+Terrain Builder knows where the sun is for any place on Earth and any date from the year 1 to the year 6000. It uses the NREL Solar Position Algorithm (Reda and Andreas 2004; accurate to 0.0003 degrees) and the IANA world time zone database (bundled, no internet needed), so it works the same in Utrecht, Valparaiso, Nairobi, Kyoto, Bern or Austin, in the northern and the southern hemisphere, at the poles and on either side of the date line. Nothing is specific to one country.
+
+**Start with `TerrainSun`.** A dialog with three steps and Back, Next and Exit buttons opens; it scrolls and fits small screens.
+
+1. **Place and time.** By default the place and the direction of north come from the Rhino file: the Earth anchor point (Document Properties, Units, Earth anchor point) or, for a model built by Terrain Builder, the position and rotation it stamped into the file. Choose *Manual* to type a latitude and longitude (for example Bern 46.95, 7.45; Valparaiso -33.05, -71.60; Nairobi -1.29, 36.82). The time zone is chosen from the nearest known place; open the list to name another one, for example `Africa/Nairobi` or `Asia/Tokyo`, or type an offset such as `UTC+05:30`. Summer time and its history come from the database, so a date in the past or in 2040 gets the right clock. Pick the date and drag the time slider; the line under the controls shows the azimuth and height of the sun, sunrise, solar noon, sunset and the length of the day at once. A clock time that does not exist because the clock jumps forward is moved to the time after the jump, and the command says so.
+2. **What to do.** *Set the sun* moves the sun of the Rhino file to that moment (so shaded and rendered views show its light) and prints the position, twilight and golden-hour times; the previous sun is remembered once, and *Restore* puts it back. *Sun path diagram* draws the paths of the sun over the year (21st of each month, the solstices and equinoxes, and the lines of constant clock hour) on layer `Terrain::Sun::Path`, flat on the ground like a map or as a dome around the model, and writes the same diagram as an SVG picture. *Shadows* draws the outline of the shadows of everything visible at that moment on the ground (on the terrain when the file has a Terrain Builder terrain, else on a plane at the lowest point), as curves on `Terrain::Sun::Shadow` plus a shaded patch, and tells how much of the ground is in shadow; objects you selected first also get a copy, a hair above the original, whose faces are coloured by light, shadow and facing away from the sun. *Sun hours* measures how many hours of direct sun every part of the selected objects receives over a day or a period and colours them with a legend. *Series of pictures* makes a series of renderings in natural light.
+3. **Details.** The few settings of the action chosen. Every one is also a setting named `Sun.…` (find them by typing *sun*, *shadow*, *time zone* or *latitude* in the settings search of `TerrainSettings`).
+
+**Sun hours.** Select the walls, roofs or whole buildings to measure (or select nothing to measure every visible object that is not terrain). *Facades* measures the near-vertical faces, *Upward faces* the roofs and ground, *All faces* every face. The sun counts above the chosen height (0 degrees by default) and inside the daily window (for example 9 to 17 for office hours). Give a first and a last day for a season or a whole year; *use every n-th day* trades time for accuracy. The measuring points and time steps are chosen from the size of the model so that a study finishes in a few minutes; if the request would shoot more than 120 million rays, the step is made coarser and a message says so. Esc cancels; nothing is added to the document until the calculation has finished. The result is a colour map on the faces, a legend, the share of the area for each class of hours on the command line, and a table of the hours of each day next to the Rhino file (folder `TerrainBuilder-sun`).
+
+**Series of pictures.** *The story of a day* makes up to nine pictures: blue hour, sunrise, golden hour, mid-morning, solar noon, mid-afternoon, golden hour, sunset, blue hour; other kinds are equal steps between sunrise and sunset, every so many minutes, chosen clock times, the four seasons (solstices and equinoxes, named for the hemisphere: December is the summer solstice in Valparaiso) or the twelve months. Where the sun does not do what a picture asks (no sunset in the polar day, no blue hour in a bright northern summer night) that picture is left out or replaced by the height of the sun, and the command says so; nothing is invented. For each picture the sun of the file is moved, the picture is rendered with the renderer of the file at the requested size and saved as `picture-03-of-09_2026-06-21_18-45_sunset.png`; the command line shows *Picture 3 of 9*. The folder also holds `series.json`, `series.csv` and `contact-sheet.html` with the sun direction, colour temperature and a suggested exposure of every picture. Esc stops the series after the picture in progress.
+
+**North.** The angle of north is the counter-clockwise angle from the model's +Y axis to true north. For a model built by Terrain Builder it is the rotation of the model plus the grid convergence of the map projection at the site (about +3.2 degrees at Menton in Lambert-93, zero on the central meridian), so shadows keep their true direction even when the projection is not aligned with north. If the file has no Earth anchor and no Terrain Builder model, +Y is taken as north and a warning says so.
+
+**Limits, honestly.** The sun is a point: shadows have sharp edges (no penumbra), and the soft edge of the ground shadow map is only the average of a few test rays. The horizon is flat unless you model the surrounding terrain and buildings. Refraction uses the standard atmosphere at the height of the site. Dates before 1972 use the clock of the time zone database (which for some places before 1900 is the local mean time); the difference between Earth rotation time and clock time is predicted beyond 2025 and moves the sun by less than 0.001 degrees. The automatic time zone is the zone of the nearest representative place of the database, which can be wrong within a few tens of kilometres of a zone border: check it, or name the zone. Colour temperature, intensity and exposure of the series are engineering approximations for choosing render settings, not measurements. Sunrise and sunset use the standard definition (the centre of the sun 0.833 degrees below the horizon); the sun-hours study counts the centre of the sun above 0 degrees.
+
+**Commands.** `TerrainSun` (dialog; the action starts on *Set the sun*), `TerrainSunStudy` (starts on *Sun hours*), `TerrainSunSeries` (starts on *Series of pictures*). Scripted, `-_TerrainSun` takes the action and the settings as command-line options, for example `-_TerrainSun Action Hours Date 2026-03-21 FirstDate 2026-03-21 LastDate 2026-03-21 Enter`.
 
 ## Python and scripting {#scripting}
 

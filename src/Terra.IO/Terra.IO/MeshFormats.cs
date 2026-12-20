@@ -175,22 +175,14 @@ public static class MeshFormats
 		}
 		StringBuilder stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder3 = stringBuilder2;
-		StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(70, 1, stringBuilder2);
-		handler.AppendLiteral("element vertex ");
-		handler.AppendFormatted(num);
-		handler.AppendLiteral("\nproperty double x\nproperty double y\nproperty double z\n");
-		stringBuilder3.Append(ref handler);
+		stringBuilder3.Append($"element vertex {num}\nproperty double x\nproperty double y\nproperty double z\n");
 		if (argb != null)
 		{
 			stringBuilder.Append("property uchar red\nproperty uchar green\nproperty uchar blue\n");
 		}
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder4 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(64, 1, stringBuilder2);
-		handler.AppendLiteral("element face ");
-		handler.AppendFormatted(m.Triangles.Length / 3);
-		handler.AppendLiteral("\nproperty list uchar int vertex_indices\nend_header\n");
-		stringBuilder4.Append(ref handler);
+		stringBuilder4.Append($"element face {m.Triangles.Length / 3}\nproperty list uchar int vertex_indices\nend_header\n");
 		binaryWriter.Write(Encoding.ASCII.GetBytes(stringBuilder.ToString()));
 		for (int j = 0; j < num; j++)
 		{

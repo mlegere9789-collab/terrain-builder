@@ -1,0 +1,16 @@
+# Terra.Flora lawn grass table. Authored for Terra Builder from general turf-science knowledge (no third-party dataset, no copied text). Pipe separated.
+# id|latin|en|fr|season|colour|mowMinMm|mowMaxMm|optTempLowC|optTempHighC|drought|shade|traffic|seedGperM2|kc|peakGrowthMmPerWeek|zones
+poa-pratensis|Poa pratensis|Kentucky bluegrass|Pâturin des prés|Cool|3F8F3F|30|70|15|24|0.45|0.35|0.60|15|0.80|22|Cfb,Dfb,Dfa,Cfa,Dfc
+lolium-perenne|Lolium perenne|Perennial ryegrass|Ray-grass anglais|Cool|2F8A3A|25|60|15|24|0.35|0.40|0.90|30|0.85|30|Cfb,Csb,Cfa,Dfb
+festuca-arundinacea|Festuca arundinacea|Tall fescue|Fétuque élevée|Cool|4E8F3A|40|90|15|24|0.80|0.55|0.75|35|0.80|28|Cfa,Cfb,Csa,Csb,Dfa,BSk
+festuca-rubra|Festuca rubra|Red fescue|Fétuque rouge|Cool|5E9A4A|25|60|13|22|0.55|0.85|0.40|20|0.70|15|Cfb,Dfb,Dfc,Csb,ET
+agrostis-capillaris|Agrostis capillaris|Browntop bent|Agrostide capillaire|Cool|3FA04A|10|35|13|22|0.30|0.45|0.45|8|0.85|18|Cfb,Dfb,Cfc
+trifolium-repens|Trifolium repens|White clover|Trèfle blanc|Cool|3D9A4A|30|80|15|25|0.50|0.50|0.35|8|0.90|20|Cfb,Cfa,Dfb,Csb,Cwb
+cynodon-dactylon|Cynodon dactylon|Bermudagrass|Chiendent pied-de-poule|Warm|4F9A3A|12|45|25|35|0.85|0.15|0.90|10|0.60|40|Cfa,Csa,Cwa,BSh,Aw,BWh,Af
+zoysia-japonica|Zoysia japonica|Japanese lawn grass|Zoysia du Japon|Warm|5A9A40|20|50|24|33|0.70|0.55|0.70|15|0.60|18|Cfa,Cwa,Dfa,Csa
+stenotaphrum-secundatum|Stenotaphrum secundatum|St. Augustine grass|Gazon de Saint-Augustin|Warm|2F7F3A|40|90|24|32|0.50|0.75|0.45|0|0.65|30|Cfa,Aw,Af,Am,Csb
+paspalum-vaginatum|Paspalum vaginatum|Seashore paspalum|Paspalum maritime|Warm|3A8F3F|15|50|25|33|0.75|0.45|0.60|10|0.65|32|Aw,Af,Cfa,Csa,BSh
+pennisetum-clandestinum|Cenchrus clandestinus|Kikuyu grass|Kikuyu|Warm|4FA03A|25|60|20|30|0.70|0.40|0.85|10|0.70|45|Cfb,Cwb,Csb,Aw,Cfa
+buchloe-dactyloides|Bouteloua dactyloides|Buffalograss|Herbe à bison|Warm|8AAA5A|50|100|25|35|0.95|0.10|0.55|20|0.45|12|BSk,BSh,Cfa,Dfa
+eremochloa-ophiuroides|Eremochloa ophiuroides|Centipedegrass|Herbe mille-pattes|Warm|8BB04A|25|60|24|32|0.40|0.45|0.30|6|0.60|12|Cfa,Cwa,Aw
+axonopus-fissifolius|Axonopus fissifolius|Carpetgrass|Herbe tapis|Warm|7DB04A|25|60|24|32|0.30|0.50|0.40|12|0.70|20|Af,Am,Aw,Cfa

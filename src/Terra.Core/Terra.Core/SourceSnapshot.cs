@@ -127,7 +127,7 @@ public static class SourceSnapshot
 			}
 		}
 		using MemoryStream memoryStream = new MemoryStream();
-		using (DeflateStream deflateStream = new DeflateStream(memoryStream, CompressionLevel.SmallestSize, leaveOpen: true))
+		using (DeflateStream deflateStream = new DeflateStream(memoryStream, Compat.SmallestSize, leaveOpen: true))
 		{
 			deflateStream.Write(array);
 		}

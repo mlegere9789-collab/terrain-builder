@@ -57,28 +57,13 @@ public static class CrsWkt
 				string value = ((projectedCrs.UnitToMetre == 1.0) ? "UNIT[\"Meter\",1.0]" : ("UNIT[\"Unit\"," + N(projectedCrs.UnitToMetre) + "]"));
 				string method = pr.Method;
 				StringBuilder stringBuilder2;
-				StringBuilder.AppendInterpolatedStringHandler handler;
 				if ((method == "utm" || method == "tmerc") ? true : false)
 				{
 					double value2;
 					double v = ((pr.Method == "utm") ? 0.9996 : (pr.Parameters.TryGetValue("k_0", out value2) ? value2 : P("k", 1.0)));
 					stringBuilder2 = stringBuilder;
 					StringBuilder stringBuilder3 = stringBuilder2;
-					handler = new StringBuilder.AppendInterpolatedStringHandler(183, 6, stringBuilder2);
-					handler.AppendLiteral("PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",");
-					handler.AppendFormatted(N(pr.X0));
-					handler.AppendLiteral("],PARAMETER[\"False_Northing\",");
-					handler.AppendFormatted(N(pr.Y0));
-					handler.AppendLiteral("],PARAMETER[\"Central_Meridian\",");
-					handler.AppendFormatted(N(pr.Lon0 * 180.0 / Math.PI));
-					handler.AppendLiteral("],PARAMETER[\"Scale_Factor\",");
-					handler.AppendFormatted(N(v));
-					handler.AppendLiteral("],PARAMETER[\"Latitude_Of_Origin\",");
-					handler.AppendFormatted(N(P("lat_0")));
-					handler.AppendLiteral("],");
-					handler.AppendFormatted(value);
-					handler.AppendLiteral("]");
-					stringBuilder3.Append(ref handler);
+					stringBuilder3.Append($"PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",{N(pr.X0)}],PARAMETER[\"False_Northing\",{N(pr.Y0)}],PARAMETER[\"Central_Meridian\",{N(pr.Lon0 * 180.0 / Math.PI)}],PARAMETER[\"Scale_Factor\",{N(v)}],PARAMETER[\"Latitude_Of_Origin\",{N(P("lat_0"))}],{value}]");
 					return stringBuilder.ToString();
 				}
 				if (!(pr.Method == "lcc") || !pr.Parameters.ContainsKey("lat_1"))
@@ -87,23 +72,7 @@ public static class CrsWkt
 				}
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder4 = stringBuilder2;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(228, 7, stringBuilder2);
-				handler.AppendLiteral("PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",");
-				handler.AppendFormatted(N(pr.X0));
-				handler.AppendLiteral("],PARAMETER[\"False_Northing\",");
-				handler.AppendFormatted(N(pr.Y0));
-				handler.AppendLiteral("],PARAMETER[\"Central_Meridian\",");
-				handler.AppendFormatted(N(pr.Lon0 * 180.0 / Math.PI));
-				handler.AppendLiteral("],PARAMETER[\"Standard_Parallel_1\",");
-				handler.AppendFormatted(N(P("lat_1")));
-				handler.AppendLiteral("],PARAMETER[\"Standard_Parallel_2\",");
-				handler.AppendFormatted(N(P("lat_2", P("lat_1"))));
-				handler.AppendLiteral("],PARAMETER[\"Latitude_Of_Origin\",");
-				handler.AppendFormatted(N(P("lat_0")));
-				handler.AppendLiteral("],");
-				handler.AppendFormatted(value);
-				handler.AppendLiteral("]");
-				stringBuilder4.Append(ref handler);
+				stringBuilder4.Append($"PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",{N(pr.X0)}],PARAMETER[\"False_Northing\",{N(pr.Y0)}],PARAMETER[\"Central_Meridian\",{N(pr.Lon0 * 180.0 / Math.PI)}],PARAMETER[\"Standard_Parallel_1\",{N(P("lat_1"))}],PARAMETER[\"Standard_Parallel_2\",{N(P("lat_2", P("lat_1")))}],PARAMETER[\"Latitude_Of_Origin\",{N(P("lat_0"))}],{value}]");
 				return stringBuilder.ToString();
 			}
 			return "LOCAL_CS[\"" + Safe(crsId) + "\",UNIT[\"Meter\",1.0]]";
