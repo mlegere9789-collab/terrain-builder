@@ -266,6 +266,10 @@ public sealed class LiteralEnglishGuardTests
 		stripped = StripCalls(stripped, "CmdOpt.Value(");
 		stripped = StripCalls(stripped, "CmdOpt.List(");
 		stripped = StripCalls(stripped, "LocalizeStringPair(", firstArgOnly: true);
+		// OptionPair.Of("EnglishName", Loc.T("label key")): the first argument is the option's scripting name (letters and digits, checked by OptionNamesTests); the label, the second argument, is still searched for literal English
+		stripped = Regex.Replace(stripped, @"OptionPair\.Of\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,", "OptionPair.Of(NAME,");
+		// OptionPair.Value("none", label): the first argument is the English value word (what a script types), the second is the text shown
+		stripped = StripCalls(stripped, "OptionPair.Value(", firstArgOnly: true);
 		// the English name of an option (letters and digits) given together with its localised label
 		stripped = Regex.Replace(stripped, @"LocalizeStringPair\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,", "LocalizeStringPair(NAME,");
 		stripped = Regex.Replace(stripped, @"\b(?:Pair|Opt)\(\s*""[A-Za-z][A-Za-z0-9]*""\s*,\s*""[A-Za-z0-9.]+""\s*\)", "Pair()");
@@ -302,6 +306,17 @@ public sealed class LiteralEnglishGuardTests
 			}
 		}
 		Assert.True(bad.Count == 0, bad.Count + " literal English prompt(s), message(s) or option(s) in the Rhino layer; put them in the string table (Terra.Strings.Strings.en.json and .fr.json) and use Loc.T/Loc.F, or CmdOpt.Pair for an option:\n" + string.Join("\n", bad.Take(40)));
+	}
+
+	[Fact]
+	public void TheGuardAcceptsTheScriptingNameOfAnOptionPairButStillFlagsEnglishLabelsAndNames()
+	{
+		Assert.Empty(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply\", Loc.T(\"intent.opt.apply\")))"));
+		Assert.Empty(EnglishLiterals("go.AddOption(Pair(name), OptionPair.Value(x == \"\" ? \"none\" : x, x == \"\" ? Loc.T(\"sun.auto\") : x))"));
+		Assert.Single(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply\", \"Apply the plan\"))"));      // a literal English label
+		Assert.Single(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply the plan\", Loc.T(\"k.x\")))"));  // a name that is not letters and digits
+		Assert.Single(EnglishLiterals("go.AddOption(OptionPair.Of(\"Apply the plan\"))"));                    // one argument: the text would be shown
+		Assert.Single(EnglishLiterals("go.AddOption(Pair(name), OptionPair.Value(\"none\", \"nothing chosen\"))")); // a literal English display text
 	}
 
 	[Fact]
