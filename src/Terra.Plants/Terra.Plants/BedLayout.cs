@@ -255,6 +255,11 @@ public static class BedLayout
 			Plan pl = new Plan();
 			pl.Species = sp;
 			pl.Spacing = PlantTraits.Spacing(sp, density);
+			if (IsUnderstory(sp))
+			{
+				// tiny plants are placed as clumps, one object about every 30 cm
+				pl.Spacing = Math.Max(pl.Spacing, 0.3);
+			}
 			pl.Share = Math.Max(0.0, e.Weight);
 			pl.Target = Math.Max(0, e.Count);
 			pl.Understory = IsUnderstory(sp);
@@ -428,43 +433,35 @@ public static class BedLayout
 				}
 			}
 		}
-		// understory fills what is left
+		// understory: patches of low plants under and between the main planting; each kind covers its share of the bed
+		double allShare = plans.Sum((Plan p) => Math.Max(0.0, p.Share));
 		foreach (Plan pl in plans.Where((Plan p) => p.Understory).OrderByDescending((Plan p) => p.Spacing).ThenBy((Plan p) => p.Species.Id, StringComparer.Ordinal))
 		{
-			int count = 0;
-			double share = Math.Max(0.0, pl.Share);
-			List<Vec2> candidates = Candidates(input, pl, a, dir, normal, dmin, dmax, bx0, bx1, by0, by1, rng.Fork(pl.Species.Id), 1);
-			double understoryShare = plans.Where((Plan p) => p.Understory).Sum((Plan p) => Math.Max(0.0, p.Share));
-			double cap = pl.Target > 0 ? pl.Target : double.MaxValue;
-			double frac = understoryShare <= 0 ? 1.0 : share / understoryShare;
-			int index = 0;
-			foreach (Vec2 p in candidates)
+			List<Vec2> inside = Candidates(input, pl, a, dir, normal, dmin, dmax, bx0, bx1, by0, by1, rng.Fork(pl.Species.Id), 1).Where((Vec2 p) => Inside(p, input.Outline, holes) && DistanceToEdges(p, input.Outline, holes) >= buffer).ToList();
+			double share = allShare <= 0 ? 1.0 : Math.Max(0.0, pl.Share) / allShare;
+			double wanted = pl.Target > 0 ? pl.Target : Math.Ceiling(res.Area * share / (pl.Spacing * pl.Spacing * 0.866));
+			if (inside.Count == 0 || wanted <= 0)
 			{
-				if (count >= cap)
+				continue;
+			}
+			double fraction = Math.Min(1.0, wanted * 1.1 / inside.Count);
+			ulong patchSeed = input.Seed + 101 + (ulong)(FM.Hash(pl.Species.Id) % 1000);
+			double scale = Math.Max(1.5, pl.Spacing * 6.0);
+			List<KeyValuePair<double, Vec2>> scored = inside.Select((Vec2 p) => new KeyValuePair<double, Vec2>(Noise(p.X / scale, p.Y / scale, patchSeed), p)).ToList();
+			List<KeyValuePair<double, Vec2>> ranked = scored.OrderByDescending((KeyValuePair<double, Vec2> kv) => kv.Key).ThenBy((KeyValuePair<double, Vec2> kv) => kv.Value.Y).ThenBy((KeyValuePair<double, Vec2> kv) => kv.Value.X).ToList();
+			int take = (int)Math.Ceiling(fraction * inside.Count);
+			int count = 0;
+			foreach (KeyValuePair<double, Vec2> kv in ranked.Take(take))
+			{
+				if (pl.Target > 0 && count >= pl.Target)
 				{
 					break;
 				}
-				index++;
-				if (!Inside(p, input.Outline, holes) || DistanceToEdges(p, input.Outline, holes) < buffer)
+				if (!fits(pl, kv.Value))
 				{
 					continue;
 				}
-				// several understory plants share the bed by taking turns in a fixed pattern
-				if (plans.Count((Plan x) => x.Understory) > 1)
-				{
-					double pick = Hash01((int)Math.Floor(p.X * 100), (int)Math.Floor(p.Y * 100), input.Seed + 31);
-					int slot = plans.Where((Plan x) => x.Understory).OrderBy((Plan x) => x.Species.Id, StringComparer.Ordinal).ToList().FindIndex((Plan x) => x.Species.Id == pl.Species.Id);
-					double lo = plans.Where((Plan x) => x.Understory).OrderBy((Plan x) => x.Species.Id, StringComparer.Ordinal).Take(slot).Sum((Plan x) => Math.Max(0.0, x.Share)) / Math.Max(1e-9, understoryShare);
-					if (pick < lo || pick >= lo + frac)
-					{
-						continue;
-					}
-				}
-				if (!fits(pl, p))
-				{
-					continue;
-				}
-				add(pl, p, depth(p));
+				add(pl, kv.Value, depth(kv.Value));
 				count++;
 				if (placed.Count > input.MaxPlants)
 				{

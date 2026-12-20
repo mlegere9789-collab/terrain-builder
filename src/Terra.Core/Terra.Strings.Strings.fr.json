@@ -3527,5 +3527,6 @@
  "plants.units.none": "Le modèle n'a pas d'unité de longueur. Définissez d'abord les unités du modèle dans les propriétés du document.",
  "plants.block.description": "Forme de plante partagée de Terrain Plantes",
  "plants.layer.beds": "Massifs",
- "plants.format.invariant": "Les dates des fichiers suivent la forme ISO année-mois-jour."
+ "plants.format.invariant": "Les dates des fichiers suivent la forme ISO année-mois-jour.",
+ "plants.msg.noroom": "pas de place pour : {0}"
 }

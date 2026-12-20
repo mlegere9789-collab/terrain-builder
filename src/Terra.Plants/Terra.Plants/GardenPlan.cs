@@ -118,6 +118,9 @@ public sealed class GardenPlan
 
 	/// <summary>Estimated water need of the whole bed over the year in cubic metres (zero when irrigation is not planned).</summary>
 	public double YearlyWaterM3;
+
+	/// <summary>Chosen kinds that got no place in the bed (it was too small for them).</summary>
+	public int NotPlaced;
 }
 
 public static class GardenPlanner
@@ -237,7 +240,9 @@ public static class GardenPlanner
 			water += def.Sum() * area / 1000.0;
 		}
 		plan.YearlyWaterM3 = Math.Round(water, 2);
-		plan.Messages.Add(PlantsMessages.Placed(plan.Instances.Count, species.Count, plan.Blocks.Count));
+		List<string> noRoom = species.Where((PlantSpecies sp) => plan.Counts[sp.Id] == 0).Select((PlantSpecies sp) => sp.Name(Localization.French)).ToList();
+		plan.NotPlaced = noRoom.Count;
+		plan.Messages.Add(PlantsMessages.Placed(plan.Instances.Count, species.Count - noRoom.Count, plan.Blocks.Count, noRoom.Count == 0 ? "" : string.Format(CultureInfo.InvariantCulture, Localization.T("plants.msg.noroom"), string.Join(", ", noRoom))));
 		return plan;
 	}
 

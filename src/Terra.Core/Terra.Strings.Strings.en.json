@@ -3527,5 +3527,6 @@
  "plants.units.none": "The model has no length unit. Set the model units in Document Properties first.",
  "plants.block.description": "Terrain Plants shared plant shape",
  "plants.layer.beds": "Garden beds",
- "plants.format.invariant": "Dates in files follow the ISO form year-month-day."
+ "plants.format.invariant": "Dates in files follow the ISO form year-month-day.",
+ "plants.msg.noroom": "no room for: {0}"
 }

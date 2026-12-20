@@ -258,6 +258,7 @@ D = {
     'opt.back': ('Back', 'Retour'),
     'opt.exit': ('Exit', 'Quitter'),
     'units.none': ('The model has no length unit. Set the model units in Document Properties first.', "Le modèle n'a pas d'unité de longueur. Définissez d'abord les unités du modèle dans les propriétés du document."),
+    'msg.noroom': ('no room for: {0}', 'pas de place pour : {0}'),
     'block.description': ('Terrain Plants shared plant shape', 'Forme de plante partagée de Terrain Plantes'),
     'layer.beds': ('Garden beds', 'Massifs'),
     'format.invariant': ('Dates in files follow the ISO form year-month-day.', 'Les dates des fichiers suivent la forme ISO année-mois-jour.'),

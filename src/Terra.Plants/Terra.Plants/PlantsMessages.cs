@@ -161,9 +161,9 @@ public static class PlantsMessages
 		return Make("W1076", "", s.NameEn, regionName);
 	}
 
-	public static Msg Placed(int plants, int kinds, int blocks)
+	public static Msg Placed(int plants, int kinds, int blocks, string evidence = "")
 	{
-		return Make("I1077", "", plants.ToString(CultureInfo.InvariantCulture), kinds.ToString(CultureInfo.InvariantCulture), blocks.ToString(CultureInfo.InvariantCulture));
+		return Make("I1077", evidence, plants.ToString(CultureInfo.InvariantCulture), kinds.ToString(CultureInfo.InvariantCulture), blocks.ToString(CultureInfo.InvariantCulture));
 	}
 
 	public static Msg CalendarReady(int tasks, int plants)
