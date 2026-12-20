@@ -36,6 +36,10 @@ public static class DatumNotes
 	{
 		DatumContext datumContext = context ?? new DatumContext();
 		bool num = NormalizeLanguage(lang) == "fr";
+		if (!IsFrenchDatum(datumContext))
+		{
+			return Generic(num, datumContext);
+		}
 		List<string> list = new List<string>();
 		bool flag = datumContext.Vertical == "EPSG:5721";
 		if (num)
@@ -213,6 +217,51 @@ public static class DatumNotes
 		{
 			return v.ToString(f, CultureInfo.InvariantCulture);
 		}
+	}
+
+	/// <summary>True when the heights are French levelling altitudes (IGN69, IGN78) or an IGN grid conversion was asked for; the long France-specific notes then apply.</summary>
+	public static bool IsFrenchDatum(DatumContext c)
+	{
+		string v = (c.Vertical ?? "").Trim().ToUpperInvariant();
+		bool ignVertical = v == "EPSG:5720" || v == "5720" || v == "EPSG:5721" || v == "5721" || v.Contains("IGN69") || v.Contains("IGN78");
+		return ignVertical || c.Mode == HeightMode.EllipsoidalToIgn69 || c.Mode == HeightMode.Ign69ToEllipsoidal;
+	}
+
+	/// <summary>Notes for data of any other place: nothing about a country is claimed; the stated systems are named, the unstated ones are said to be unstated.</summary>
+	private static IReadOnlyList<string> Generic(bool french, DatumContext c)
+	{
+		List<string> list = new List<string>();
+		string vert = string.IsNullOrWhiteSpace(c.Vertical) ? "" : c.Vertical.Trim();
+		string horiz = string.IsNullOrWhiteSpace(c.Horizontal) ? "" : c.Horizontal.Trim();
+		if (french)
+		{
+			list.Add(vert.Length > 0 ? "Les altitudes de ce modèle sont celles des fichiers source, dans le système vertical " + vert + " ; le module ne les convertit pas." : "Les altitudes de ce modèle sont celles des fichiers source ; leur référence verticale n'est pas indiquée dans les données et le module ne les convertit pas.");
+			list.Add("Un récepteur GNSS donne une hauteur ellipsoïdale h (au-dessus de l'ellipsoïde WGS 84 / GRS 80). L'altitude H au-dessus du géoïde s'en déduit par H = h − N, où N est l'ondulation du géoïde donnée par le modèle national ou mondial : confondre une hauteur ellipsoïdale et une altitude peut fausser les cotes de plusieurs dizaines de mètres.");
+			list.Add(horiz.Length > 0 ? "Les coordonnées planimétriques sont dans le système " + horiz + " ; le module les convertit en latitude et longitude avec sa bibliothèque de systèmes de coordonnées (les changements de datum sont listés par 'terra crs info')." : "Le système de coordonnées planimétriques n'est pas indiqué ; le module refuse de le deviner (erreur E201).");
+			if (c.Offset != 0.0)
+			{
+				list.Add("Un décalage vertical constant de " + c.Offset.ToString("0.###", CultureInfo.InvariantCulture) + " m a été ajouté : les cotes du modèle ne sont plus celles des données.");
+			}
+			if (c.OriginZ != 0.0)
+			{
+				list.Add("L'origine verticale du modèle est placée à la cote " + c.OriginZ.ToString("0.###", CultureInfo.InvariantCulture) + " m (Z = 0 dans Rhino).");
+			}
+		}
+		else
+		{
+			list.Add(vert.Length > 0 ? "Heights in this model are those of the source files, in the vertical system " + vert + "; the plug-in does not convert them." : "Heights in this model are those of the source files; their vertical reference is not stated in the data and the plug-in does not convert them.");
+			list.Add("A GNSS receiver reports an ellipsoidal height h (above the WGS 84 / GRS 80 ellipsoid). The altitude H above the geoid follows from H = h − N, where N is the geoid undulation given by the national or global model: mistaking an ellipsoidal height for an altitude can be wrong by tens of metres.");
+			list.Add(horiz.Length > 0 ? "Horizontal coordinates are in " + horiz + "; the plug-in converts positions to latitude and longitude through its coordinate reference system library (datum shifts are listed by 'terra crs info')." : "The horizontal coordinate system is not stated; the plug-in refuses to guess it (error E201).");
+			if (c.Offset != 0.0)
+			{
+				list.Add("A constant vertical offset of " + c.Offset.ToString("0.###", CultureInfo.InvariantCulture) + " m was added: model heights are no longer those of the data.");
+			}
+			if (c.OriginZ != 0.0)
+			{
+				list.Add("The vertical origin of the model is at height " + c.OriginZ.ToString("0.###", CultureInfo.InvariantCulture) + " m (Z = 0 in Rhino).");
+			}
+		}
+		return list;
 	}
 
 	public static string Text(string lang, DatumContext? context = null, string style = "report")

@@ -32,7 +32,7 @@ public static class GisExport
 		return true;
 	}
 
-	public static List<string> WriteShapefile(string path, IReadOnlyList<GisLine> lines, string crs = "EPSG:2154", string? credit = null, Action<string>? note = null)
+	public static List<string> WriteShapefile(string path, IReadOnlyList<GisLine> lines, string crs = "", string? credit = null, Action<string>? note = null)
 	{
 		string text = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)) ?? ".", Path.GetFileNameWithoutExtension(path));
 		List<GisLine> list = lines.Where((GisLine l) => l.Points.Count >= 2).ToList();
@@ -294,7 +294,7 @@ public static class GisExport
 		return list2;
 	}
 
-	public static string ToGeoJson(IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "EPSG:2154")
+	public static string ToGeoJson(IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "")
 	{
 		string text = crs ?? "";
 		int num = text.IndexOf('+');
@@ -311,7 +311,7 @@ public static class GisExport
 		if (attribution.Length > 0)
 		{
 			stringBuilder.Append("\"attribution\":").Append(JsonSerializer.Serialize(attribution)).Append(",\"license\":")
-				.Append(JsonSerializer.Serialize("Licence Ouverte / Etalab 2.0"))
+				.Append(JsonSerializer.Serialize(Credit.LicenceOf(attribution)))
 				.Append(',');
 		}
 		stringBuilder.Append("\"features\":[");
@@ -333,7 +333,7 @@ public static class GisExport
 		return stringBuilder.Append("]}").ToString();
 	}
 
-	public static void WriteGeoJson(string path, IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "EPSG:2154")
+	public static void WriteGeoJson(string path, IReadOnlyList<GisLine> lines, string attribution = "", bool urnName = true, string crs = "")
 	{
 		File.WriteAllText(path, ToGeoJson(lines, attribution, urnName, crs), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 	}

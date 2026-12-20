@@ -69,8 +69,8 @@ public static class RoundTripTable
 				Reverified = r.Reverified,
 				verdict = Verdict(r),
 				roundtrip = r.RoundTrip,
-				attribution = "IGN - Programme LiDAR HD",
-				license = "Licence Ouverte / Etalab 2.0"
+				attribution = "",
+				license = ""
 			}, new JsonSerializerOptions
 		{
 			WriteIndented = true,

@@ -33,6 +33,7 @@ public sealed class TerrainFootprint : TerraCommand
 		{
 			return (Result)1;
 		}
+		Terra.Geodesy.ModelCrs.RequireNamed(Ui.SourceCrsCode(doc));
 		StringBuilder stringBuilder = new StringBuilder("{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"urn:ogc:def:crs:EPSG::" + Ui.SourceCrsCode(doc).Replace("EPSG:", "") + "\"}},\"features\":[");
 		int num = 0;
 		foreach (var item in list)

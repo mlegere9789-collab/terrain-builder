@@ -1,0 +1,250 @@
+AD|AND|Andorra|Andorre|
+AE|ARE|United Arab Emirates|Émirats arabes unis|UAE;Emirates
+AF|AFG|Afghanistan|Afghanistan|
+AG|ATG|Antigua and Barbuda|Antigua-et-Barbuda|
+AI|AIA|Anguilla|Anguilla|
+AL|ALB|Albania|Albanie|
+AM|ARM|Armenia|Arménie|
+AO|AGO|Angola|Angola|
+AQ|ATA|Antarctica|Antarctique|
+AR|ARG|Argentina|Argentine|
+AS|ASM|American Samoa|Samoa américaines|
+AT|AUT|Austria|Autriche|Österreich
+AU|AUS|Australia|Australie|
+AW|ABW|Aruba|Aruba|
+AX|ALA|Åland Islands|Îles Åland|Aland
+AZ|AZE|Azerbaijan|Azerbaïdjan|
+BA|BIH|Bosnia and Herzegovina|Bosnie-Herzégovine|Bosnia
+BB|BRB|Barbados|Barbade|
+BD|BGD|Bangladesh|Bangladesh|
+BE|BEL|Belgium|Belgique|België;Belgien
+BF|BFA|Burkina Faso|Burkina Faso|
+BG|BGR|Bulgaria|Bulgarie|
+BH|BHR|Bahrain|Bahreïn|
+BI|BDI|Burundi|Burundi|
+BJ|BEN|Benin|Bénin|
+BL|BLM|Saint Barthélemy|Saint-Barthélemy|
+BM|BMU|Bermuda|Bermudes|
+BN|BRN|Brunei|Brunéi|Brunei Darussalam
+BO|BOL|Bolivia|Bolivie|
+BQ|BES|Caribbean Netherlands|Pays-Bas caribéens|Bonaire
+BR|BRA|Brazil|Brésil|Brasil
+BS|BHS|Bahamas|Bahamas|
+BT|BTN|Bhutan|Bhoutan|
+BV|BVT|Bouvet Island|Île Bouvet|
+BW|BWA|Botswana|Botswana|
+BY|BLR|Belarus|Biélorussie|Belorussia
+BZ|BLZ|Belize|Belize|
+CA|CAN|Canada|Canada|
+CC|CCK|Cocos (Keeling) Islands|Îles Cocos|
+CD|COD|Democratic Republic of the Congo|République démocratique du Congo|DR Congo;DRC;Congo-Kinshasa
+CF|CAF|Central African Republic|République centrafricaine|
+CG|COG|Republic of the Congo|Congo|Congo-Brazzaville
+CH|CHE|Switzerland|Suisse|Schweiz;Svizzera;Svizra
+CI|CIV|Côte d'Ivoire|Côte d'Ivoire|Ivory Coast;Cote d'Ivoire
+CK|COK|Cook Islands|Îles Cook|
+CL|CHL|Chile|Chili|
+CM|CMR|Cameroon|Cameroun|
+CN|CHN|China|Chine|PRC;People's Republic of China
+CO|COL|Colombia|Colombie|
+CR|CRI|Costa Rica|Costa Rica|
+CU|CUB|Cuba|Cuba|
+CV|CPV|Cape Verde|Cap-Vert|Cabo Verde
+CW|CUW|Curaçao|Curaçao|Curacao
+CX|CXR|Christmas Island|Île Christmas|
+CY|CYP|Cyprus|Chypre|
+CZ|CZE|Czechia|Tchéquie|Czech Republic;République tchèque;Česko
+DE|DEU|Germany|Allemagne|Deutschland
+DJ|DJI|Djibouti|Djibouti|
+DK|DNK|Denmark|Danemark|Danmark
+DM|DMA|Dominica|Dominique|
+DO|DOM|Dominican Republic|République dominicaine|
+DZ|DZA|Algeria|Algérie|
+EC|ECU|Ecuador|Équateur|
+EE|EST|Estonia|Estonie|Eesti
+EG|EGY|Egypt|Égypte|
+EH|ESH|Western Sahara|Sahara occidental|
+ER|ERI|Eritrea|Érythrée|
+ES|ESP|Spain|Espagne|España
+ET|ETH|Ethiopia|Éthiopie|
+FI|FIN|Finland|Finlande|Suomi
+FJ|FJI|Fiji|Fidji|
+FK|FLK|Falkland Islands|Îles Malouines|Malvinas
+FM|FSM|Micronesia|Micronésie|
+FO|FRO|Faroe Islands|Îles Féroé|Faeroe
+FR|FRA|France|France|
+GA|GAB|Gabon|Gabon|
+GB|GBR|United Kingdom|Royaume-Uni|UK;Great Britain;Britain;England;Scotland;Wales;Northern Ireland;Angleterre;Écosse;Ecosse;Pays de Galles
+GD|GRD|Grenada|Grenade|
+GE|GEO|Georgia|Géorgie|
+GF|GUF|French Guiana|Guyane|Guyane française
+GG|GGY|Guernsey|Guernesey|
+GH|GHA|Ghana|Ghana|
+GI|GIB|Gibraltar|Gibraltar|
+GL|GRL|Greenland|Groenland|
+GM|GMB|Gambia|Gambie|
+GN|GIN|Guinea|Guinée|
+GP|GLP|Guadeloupe|Guadeloupe|
+GQ|GNQ|Equatorial Guinea|Guinée équatoriale|
+GR|GRC|Greece|Grèce|Hellas
+GS|SGS|South Georgia and the South Sandwich Islands|Géorgie du Sud-et-les Îles Sandwich du Sud|
+GT|GTM|Guatemala|Guatemala|
+GU|GUM|Guam|Guam|
+GW|GNB|Guinea-Bissau|Guinée-Bissau|
+GY|GUY|Guyana|Guyana|
+HK|HKG|Hong Kong|Hong Kong|
+HM|HMD|Heard Island and McDonald Islands|Îles Heard-et-MacDonald|
+HN|HND|Honduras|Honduras|
+HR|HRV|Croatia|Croatie|Hrvatska
+HT|HTI|Haiti|Haïti|
+HU|HUN|Hungary|Hongrie|Magyarország
+ID|IDN|Indonesia|Indonésie|
+IE|IRL|Ireland|Irlande|Éire
+IL|ISR|Israel|Israël|
+IM|IMN|Isle of Man|Île de Man|
+IN|IND|India|Inde|
+IO|IOT|British Indian Ocean Territory|Territoire britannique de l'océan Indien|
+IQ|IRQ|Iraq|Irak|
+IR|IRN|Iran|Iran|
+IS|ISL|Iceland|Islande|Ísland
+IT|ITA|Italy|Italie|Italia
+JE|JEY|Jersey|Jersey|
+JM|JAM|Jamaica|Jamaïque|
+JO|JOR|Jordan|Jordanie|
+JP|JPN|Japan|Japon|Nippon;Nihon
+KE|KEN|Kenya|Kenya|
+KG|KGZ|Kyrgyzstan|Kirghizistan|
+KH|KHM|Cambodia|Cambodge|
+KI|KIR|Kiribati|Kiribati|
+KM|COM|Comoros|Comores|
+KN|KNA|Saint Kitts and Nevis|Saint-Christophe-et-Niévès|
+KP|PRK|North Korea|Corée du Nord|
+KR|KOR|South Korea|Corée du Sud|Korea;Republic of Korea
+KW|KWT|Kuwait|Koweït|
+KY|CYM|Cayman Islands|Îles Caïmans|
+KZ|KAZ|Kazakhstan|Kazakhstan|
+LA|LAO|Laos|Laos|
+LB|LBN|Lebanon|Liban|
+LC|LCA|Saint Lucia|Sainte-Lucie|
+LI|LIE|Liechtenstein|Liechtenstein|
+LK|LKA|Sri Lanka|Sri Lanka|
+LR|LBR|Liberia|Libéria|
+LS|LSO|Lesotho|Lesotho|
+LT|LTU|Lithuania|Lituanie|Lietuva
+LU|LUX|Luxembourg|Luxembourg|
+LV|LVA|Latvia|Lettonie|Latvija
+LY|LBY|Libya|Libye|
+MA|MAR|Morocco|Maroc|
+MC|MCO|Monaco|Monaco|
+MD|MDA|Moldova|Moldavie|
+ME|MNE|Montenegro|Monténégro|
+MF|MAF|Saint Martin (French part)|Saint-Martin|
+MG|MDG|Madagascar|Madagascar|
+MH|MHL|Marshall Islands|Îles Marshall|
+MK|MKD|North Macedonia|Macédoine du Nord|Macedonia
+ML|MLI|Mali|Mali|
+MM|MMR|Myanmar|Myanmar|Burma;Birmanie
+MN|MNG|Mongolia|Mongolie|
+MO|MAC|Macao|Macao|Macau
+MP|MNP|Northern Mariana Islands|Îles Mariannes du Nord|
+MQ|MTQ|Martinique|Martinique|
+MR|MRT|Mauritania|Mauritanie|
+MS|MSR|Montserrat|Montserrat|
+MT|MLT|Malta|Malte|
+MU|MUS|Mauritius|Maurice|
+MV|MDV|Maldives|Maldives|
+MW|MWI|Malawi|Malawi|
+MX|MEX|Mexico|Mexique|México
+MY|MYS|Malaysia|Malaisie|
+MZ|MOZ|Mozambique|Mozambique|
+NA|NAM|Namibia|Namibie|
+NC|NCL|New Caledonia|Nouvelle-Calédonie|
+NE|NER|Niger|Niger|
+NF|NFK|Norfolk Island|Île Norfolk|
+NG|NGA|Nigeria|Nigéria|
+NI|NIC|Nicaragua|Nicaragua|
+NL|NLD|Netherlands|Pays-Bas|Holland;The Netherlands;Nederland
+NO|NOR|Norway|Norvège|Norge
+NP|NPL|Nepal|Népal|
+NR|NRU|Nauru|Nauru|
+NU|NIU|Niue|Niué|
+NZ|NZL|New Zealand|Nouvelle-Zélande|Aotearoa
+OM|OMN|Oman|Oman|
+PA|PAN|Panama|Panama|
+PE|PER|Peru|Pérou|Perú
+PF|PYF|French Polynesia|Polynésie française|
+PG|PNG|Papua New Guinea|Papouasie-Nouvelle-Guinée|
+PH|PHL|Philippines|Philippines|
+PK|PAK|Pakistan|Pakistan|
+PL|POL|Poland|Pologne|Polska
+PM|SPM|Saint Pierre and Miquelon|Saint-Pierre-et-Miquelon|
+PN|PCN|Pitcairn Islands|Îles Pitcairn|
+PR|PRI|Puerto Rico|Porto Rico|
+PS|PSE|Palestine|Palestine|
+PT|PRT|Portugal|Portugal|
+PW|PLW|Palau|Palaos|
+PY|PRY|Paraguay|Paraguay|
+QA|QAT|Qatar|Qatar|
+RE|REU|Réunion|La Réunion|Reunion
+RO|ROU|Romania|Roumanie|România
+RS|SRB|Serbia|Serbie|
+RU|RUS|Russia|Russie|Russian Federation
+RW|RWA|Rwanda|Rwanda|
+SA|SAU|Saudi Arabia|Arabie saoudite|
+SB|SLB|Solomon Islands|Îles Salomon|
+SC|SYC|Seychelles|Seychelles|
+SD|SDN|Sudan|Soudan|
+SE|SWE|Sweden|Suède|Sverige
+SG|SGP|Singapore|Singapour|
+SH|SHN|Saint Helena|Sainte-Hélène|
+SI|SVN|Slovenia|Slovénie|Slovenija
+SJ|SJM|Svalbard and Jan Mayen|Svalbard et Jan Mayen|Svalbard
+SK|SVK|Slovakia|Slovaquie|Slovensko
+SL|SLE|Sierra Leone|Sierra Leone|
+SM|SMR|San Marino|Saint-Marin|
+SN|SEN|Senegal|Sénégal|
+SO|SOM|Somalia|Somalie|
+SR|SUR|Suriname|Suriname|
+SS|SSD|South Sudan|Soudan du Sud|
+ST|STP|São Tomé and Príncipe|Sao Tomé-et-Principe|Sao Tome
+SV|SLV|El Salvador|Salvador|
+SX|SXM|Sint Maarten|Saint-Martin (partie néerlandaise)|
+SY|SYR|Syria|Syrie|
+SZ|SWZ|Eswatini|Eswatini|Swaziland
+TC|TCA|Turks and Caicos Islands|Îles Turques-et-Caïques|
+TD|TCD|Chad|Tchad|
+TF|ATF|French Southern Territories|Terres australes françaises|
+TG|TGO|Togo|Togo|
+TH|THA|Thailand|Thaïlande|
+TJ|TJK|Tajikistan|Tadjikistan|
+TK|TKL|Tokelau|Tokelau|
+TL|TLS|Timor-Leste|Timor oriental|East Timor
+TM|TKM|Turkmenistan|Turkménistan|
+TN|TUN|Tunisia|Tunisie|
+TO|TON|Tonga|Tonga|
+TR|TUR|Türkiye|Turquie|Turkey
+TT|TTO|Trinidad and Tobago|Trinité-et-Tobago|
+TV|TUV|Tuvalu|Tuvalu|
+TW|TWN|Taiwan|Taïwan|
+TZ|TZA|Tanzania|Tanzanie|
+UA|UKR|Ukraine|Ukraine|
+UG|UGA|Uganda|Ouganda|
+UM|UMI|United States Minor Outlying Islands|Îles mineures éloignées des États-Unis|
+US|USA|United States|États-Unis|USA;US;United States of America;America;Etats-Unis
+UY|URY|Uruguay|Uruguay|
+UZ|UZB|Uzbekistan|Ouzbékistan|
+VA|VAT|Vatican City|Vatican|Holy See
+VC|VCT|Saint Vincent and the Grenadines|Saint-Vincent-et-les-Grenadines|
+VE|VEN|Venezuela|Venezuela|
+VG|VGB|British Virgin Islands|Îles Vierges britanniques|
+VI|VIR|U.S. Virgin Islands|Îles Vierges des États-Unis|
+VN|VNM|Vietnam|Viêt Nam|Viet Nam
+VU|VUT|Vanuatu|Vanuatu|
+WF|WLF|Wallis and Futuna|Wallis-et-Futuna|
+WS|WSM|Samoa|Samoa|
+XK|XKX|Kosovo|Kosovo|
+YE|YEM|Yemen|Yémen|
+YT|MYT|Mayotte|Mayotte|
+ZA|ZAF|South Africa|Afrique du Sud|RSA
+ZM|ZMB|Zambia|Zambie|
+ZW|ZWE|Zimbabwe|Zimbabwe|

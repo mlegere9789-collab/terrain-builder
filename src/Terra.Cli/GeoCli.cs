@@ -149,7 +149,7 @@ internal static class GeoCli
 		}
 		if (!locationFix.InMetropolitanFrance)
 		{
-			Console.WriteLine("note: this position is outside metropolitan France, where IGN LiDAR HD is available.");
+			Console.WriteLine("note: this position is outside metropolitan France; the Lambert-93 values are given for compatibility only. Use terra place for any place on Earth.");
 		}
 		Aoi aoi = locationFix.ToAoi(num, num);
 		Console.WriteLine($"AOI {num.ToString("0.###", Inv)} m square: {aoi.XMin.ToString("0.00", Inv)},{aoi.YMin.ToString("0.00", Inv)},{aoi.XMax.ToString("0.00", Inv)},{aoi.YMax.ToString("0.00", Inv)}");

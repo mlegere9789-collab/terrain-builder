@@ -135,7 +135,7 @@ public static class SectionAuthoring
 			string text2 = stem2 + "." + ext;
 			File.WriteAllText(text2, text, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 			int num = countBack(text2);
-			bool flag = DerivedOutput.HasCredit(text2, string.IsNullOrWhiteSpace(credit) ? "IGN - Programme LiDAR HD" : credit.Trim());
+			bool flag = (string.IsNullOrWhiteSpace(credit) || DerivedOutput.HasCredit(text2, credit.Trim()));
 			bool flag2 = num == profile2.Count && flag;
 			string detail = $"{profile2.Count} profile point(s) written, {num} read back, source credit {(flag ? "inside the file" : "MISSING")}";
 			RhinoExportReport.Write(text2, json, xf2, parts2, format, exporter2, reverified: true, flag2 ? "PASS" : "FAIL", detail);

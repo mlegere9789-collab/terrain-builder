@@ -14,6 +14,10 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
   </ItemGroup>
   <ItemGroup>
+    <!-- recorded real answers of public services, used as test fixtures (AnyPlace) -->
+    <EmbeddedResource Include="AnyPlace/Fixtures/**/*" LogicalName="fx/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- every library project is referenced by glob so new modules (Terra.City, Terra.Sun ...) are picked up automatically -->
     <ProjectReference Include="../../src/Terra.*/Terra.*.csproj" Exclude="../../src/Terra.Cli/*.csproj;../../src/Terra.Gh/*.csproj;../../src/Terra.Plugin/*.csproj" />
   </ItemGroup>

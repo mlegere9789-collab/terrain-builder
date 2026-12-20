@@ -44,7 +44,7 @@ public sealed class GeoImage
 
 	public IPixelMap? Map { get; init; }
 
-	public string CrsId { get; init; } = "EPSG:2154";
+	public string CrsId { get; init; } = "";
 
 
 	public IPhotoCrs? Crs { get; init; }

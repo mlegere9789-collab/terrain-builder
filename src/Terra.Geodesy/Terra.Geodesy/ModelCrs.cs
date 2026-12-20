@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using Terra.Core;
 
 namespace Terra.Geodesy;
 
@@ -22,6 +23,15 @@ public static class ModelCrs
 			return true;
 		}
 		return false;
+	}
+
+	/// <summary>No country default: a missing coordinate system is error E201, never silently Lambert-93.</summary>
+	public static void RequireNamed(string? crsId)
+	{
+		if (string.IsNullOrWhiteSpace(crsId))
+		{
+			throw new TerraException(Messages.E201("no coordinate system was given for this position"));
+		}
 	}
 
 	public static ICrs? TryResolve(string? id)
@@ -118,7 +128,8 @@ public static class ModelCrs
 
 	public static (double Lon, double Lat) ToLonLat(string crsId, double x, double y)
 	{
-		if (string.IsNullOrWhiteSpace(crsId) || IsLambert93(crsId))
+		RequireNamed(crsId);
+		if (IsLambert93(crsId))
 		{
 			(double LatDeg, double LonDeg) tuple = Lambert93.Inverse(x, y);
 			var (item, _) = tuple;
@@ -130,7 +141,8 @@ public static class ModelCrs
 
 	public static (double X, double Y) FromLonLat(string crsId, double lon, double lat)
 	{
-		if (string.IsNullOrWhiteSpace(crsId) || IsLambert93(crsId))
+		RequireNamed(crsId);
+		if (IsLambert93(crsId))
 		{
 			return Lambert93.Forward(lat, lon);
 		}

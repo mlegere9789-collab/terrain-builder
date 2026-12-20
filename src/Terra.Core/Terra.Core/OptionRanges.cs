@@ -12,6 +12,7 @@ public static class OptionRanges
 		["Audit.PlacementTolerance"] = R(0.0001, 0.1, "m"),
 		["Audit.SpikeThreshold"] = R(0.1, 50.0, "m"),
 		["Audit.WaterFlatArea"] = R(1000.0, 1000000.0, "m2"),
+		["Place.AreaSide"] = R(10.0, 100000.0, "m", off: false, "side of the square area around the place"),
 		["Origin.Exaggeration"] = R(0.1, 20.0),
 		["Origin.RotationDeg"] = R(-180.0, 180.0, "degrees"),
 		["Origin.Scale"] = R(1E-09, 1000000000.0, "", off: false, "model scale, applied last"),
@@ -74,7 +75,7 @@ public static class OptionRanges
 		["Input.RegridStep"] = R(0.001, 10000.0, "m", off: true, "0 = the ground size of the raster's own cells"),
 		["Input.HgtWestLon"] = R(-180.0, 179.0, "degrees"),
 		["Input.HgtSouthLat"] = R(-90.0, 89.0, "degrees"),
-		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "IGN orthophotographs are 0.2 m; finer values only enlarge them"),
+		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "aerial photographs are rarely finer than 0.1 m; finer values only enlarge them"),
 		["City.CellSize"] = R(0.05, 20.0, "m", off: true, "0 chooses the cell from the point density"),
 		["City.MinHeight"] = R(0.5, 50.0, "m"),
 		["City.MinArea"] = R(1.0, 10000.0, "m2"),
@@ -89,6 +90,29 @@ public static class OptionRanges
 		["City.Seed"] = R(0.0, 2147483647.0),
 		["Verify.Tolerance"] = R(0.0, 1E-06, "m"),
 		["Verify.RebuildCheckMaxNodes"] = R(1000.0, 1000000000.0, "nodes"),
+		["Figures.Person.Age"] = R(0.0, 100.0, "years"),
+		["Figures.Person.HeightCm"] = R(40.0, 240.0, "cm", off: true, "0 takes the height from the percentile"),
+		["Figures.Person.HeightPercentile"] = R(0.1, 99.9, "percentile"),
+		["Figures.Person.BuildPercentile"] = R(0.1, 99.9, "percentile"),
+		["Figures.Person.PopulationScale"] = R(0.8, 1.2, "times the reference height"),
+		["Figures.Person.SkinShade"] = R(0.0, 1.0),
+		["Figures.Person.HairGrey"] = R(0.0, 1.0),
+		["Figures.Person.Posture"] = R(0.0, 1.0),
+		["Figures.Person.Phase"] = R(0.0, 1.0),
+		["Figures.Person.Intensity"] = R(0.0, 1.0),
+		["Figures.Person.FacingDeg"] = R(-360.0, 360.0, "degrees"),
+		["Figures.Animal.SizeScale"] = R(0.4, 1.8),
+		["Figures.Animal.Maturity"] = R(0.0, 1.0),
+		["Figures.Animal.Phase"] = R(0.0, 1.0),
+		["Figures.Animal.FacingDeg"] = R(-360.0, 360.0, "degrees"),
+		["Figures.Crowd.Count"] = R(1.0, 20000.0, "people", off: true, "0 uses the density"),
+		["Figures.Crowd.DensityPerSquareMetre"] = R(0.001, 4.0, "people per m2"),
+		["Figures.Crowd.FlowDeg"] = R(-360.0, 360.0, "degrees"),
+		["Figures.Crowd.GroupShare"] = R(0.0, 1.0),
+		["Figures.Crowd.Variants"] = R(1.0, 200.0, "different people"),
+		["Figures.Crowd.MinSpacing"] = R(0.2, 3.0, "m"),
+		["Figures.Crowd.SkinShadeMin"] = R(0.0, 1.0),
+		["Figures.Crowd.SkinShadeMax"] = R(0.0, 1.0),
 		["Materials.PatternScale"] = R(0.05, 20.0, "", off: false, "1 = true size; 2 = twice as big"),
 		["Materials.Rotation"] = R(-360.0, 360.0, "degrees"),
 		["Materials.TintStrength"] = R(0.0, 1.0),
@@ -222,6 +246,27 @@ public static class OptionRanges
 			if (value is string cityProvider && cityProvider.Any((char ch) => char.IsControl(ch) || ch == '/' || ch == '\\'))
 			{
 				error = "a provider name has no control characters, slashes or backslashes.";
+				return false;
+			}
+			break;
+		case "figures.person.haircolour":
+		case "figures.person.eyecolour":
+		case "figures.person.topcolour":
+		case "figures.person.bottomcolour":
+		case "figures.person.shoecolour":
+		case "figures.person.hatcolour":
+		case "figures.animal.coatcolour":
+		case "figures.animal.secondarycolour":
+			if (value is string colour && !FigureColours.TryParse(colour, out int _))
+			{
+				error = "'" + colour + "' is not a colour name (for example Blue, Brown, SilverGrey) or a #RRGGBB value.";
+				return false;
+			}
+			break;
+		case "figures.layername":
+			if (value is string layer && (layer.Trim().Length == 0 || layer.Length > 200))
+			{
+				error = "the layer name must be 1 to 200 characters.";
 				return false;
 			}
 			break;

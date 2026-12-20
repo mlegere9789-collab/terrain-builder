@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terra.Core;
+using Terra.Geodesy;
 using Terra.IO;
 using Terra.Style;
 using Terra.Surface;
@@ -120,10 +121,7 @@ public static class DerivedStage
 
 	internal static string ModelCrsOf(PipelineResult res)
 	{
-		if (res.Source.Info.Horizontal.Length <= 0)
-		{
-			return "EPSG:2154";
-		}
+		ModelCrs.RequireNamed(res.Source.Info.Horizontal);
 		return res.Source.Info.Horizontal;
 	}
 

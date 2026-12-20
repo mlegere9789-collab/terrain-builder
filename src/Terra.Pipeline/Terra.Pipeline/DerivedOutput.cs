@@ -1,3 +1,4 @@
+using Terra.Core;
 using System;
 using System.IO;
 using System.Linq;
@@ -89,7 +90,8 @@ public static class DerivedOutput
 		string @string = Encoding.GetEncoding("ISO-8859-1").GetString(bytes);
 		if (@string.IndexOf(attribution, StringComparison.Ordinal) >= 0)
 		{
-			return @string.IndexOf("Licence Ouverte / Etalab 2.0", StringComparison.Ordinal) >= 0;
+			string licence = Credit.LicenceOf(attribution);
+			return licence.Length == 0 || @string.IndexOf(licence, StringComparison.Ordinal) >= 0;
 		}
 		return false;
 	}

@@ -7,7 +7,7 @@ public static class PanelActions
 {
 	public static readonly string[] Groups = new string[7] { "wizard", "build", "inspect", "materials", "output", "data", "tools" };
 
-	public static readonly IReadOnlyList<PanelAction> All = new PanelAction[17]
+	public static readonly IReadOnlyList<PanelAction> All = new PanelAction[18]
 	{
 		new PanelAction("wizard", "Terrain", "wizard", Primary: true, Front: true),
 		new PanelAction("build", "TerrainBuild", "build"),
@@ -23,6 +23,7 @@ public static class PanelActions
 		new PanelAction("report", "TerrainReport", "output", Primary: false, Front: true),
 		new PanelAction("download", "TerrainDownload", "data"),
 		new PanelAction("locate", "TerrainLocate", "data"),
+		new PanelAction("providers", "TerrainProviders", "data"),
 		new PanelAction("settings", "TerrainSettings", "tools"),
 		new PanelAction("selftest", "TerrainSelfTest", "tools"),
 		new PanelAction("help", "TerrainHelp", "tools", Primary: false, Front: true)
