@@ -240,18 +240,16 @@ public sealed class FrenchOutputTests
 		{
 			Assert.True(french.ContainsKey(m.Groups[1].Value), "no French label for: " + m.Groups[1].Value);
 		}
-		foreach (var kv in french)
-		{
-			Assert.NotEqual(kv.Key, kv.Value == kv.Key && kv.Key.Length > 14 ? "" : kv.Key.Substring(0, 0));
-		}
+		Assert.True(french.Count >= 100, "French texts: " + french.Count);
 	}
 
 	[Fact]
-	public void TheHelpAndTheManualSayWhichOutputFollowsTheLanguageFlag()
+	public void TheHelpSaysThatTheLanguageFlagCoversTheTablesAndTheReports()
 	{
-		var help = CliHarness.Run(CliHarness.NewFolder("hl"), "help", "audit", "--lang", "fr");
-		Assert.Equal(0, help.Code);
-		var all = CliHarness.Run(CliHarness.NewFolder("hl2"), "help");
+		var all = CliHarness.Run(CliHarness.NewFolder("hl"), "help");
 		Assert.Contains("--lang en|fr", all.Out);
+		Assert.Contains("reports", all.Out);
+		var fr = CliHarness.Run(CliHarness.NewFolder("hl2"), "help", "--lang", "fr");
+		Assert.Contains("rapports", fr.Out);
 	}
 }
