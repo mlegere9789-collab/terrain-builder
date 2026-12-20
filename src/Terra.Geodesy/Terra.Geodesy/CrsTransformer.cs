@@ -270,6 +270,10 @@ public sealed class CrsTransformer
 			{
 				result = Math.Max(result, double.IsNaN(d.ToWgs84.AccuracyM) ? 0.0 : d.ToWgs84.AccuracyM);
 			}
+			else if (!d.HasShift)
+			{
+				return double.NaN;
+			}
 		}
 		return result;
 	}

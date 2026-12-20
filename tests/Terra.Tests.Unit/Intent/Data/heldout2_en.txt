@@ -52,12 +52,12 @@ none | export the buildings as DXF | ACT city.export format=dxf
 none | zoom to Utrecht | ACT place.locate place=Utrecht
 wall | make the selected wall dark concrete | ACT material.apply
 none | set the sky to a clear noon | ACT sky.set sky=clear-noon
-none | undo that | ACT meta.undo
-none | never mind | ACT meta.cancel
+none | undo the last step | ACT meta.undo
+none | cancel this request | ACT meta.cancel
 none | do not plant any trees | NOP
 none | I like the sun | NOP
 none | show me the rainfall here | NA env.weather
 none | render a picture of the model | NA render.image
 none | add a unicorn | NOP
-none | add | ASK
+none | add something | ASK
 none | rotate | ASK

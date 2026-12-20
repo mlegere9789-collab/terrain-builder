@@ -3948,11 +3948,10 @@
   {
    "id": "FM1-44",
    "module": "M1-CITY",
-   "feature": "A tile whose data cut a building longer than the tile margin is rebuilt with a larger margin so the building is made once and whole; the margin is configurable (City.TileMargin) and an unreachable one is reported (audit F-16)",
+   "feature": "A tile whose data cut a building longer than the tile margin is rebuilt with a larger margin so the building is made once and whole; the margin and its cap are parameters of CityTiler.Build and an unreachable one is reported (audit F-16)",
    "tests": [
     "Terra.Tests.City.CityTilingLargeBuildingTests.ABuildingLongerThanTheMarginIsBuiltOnceAndWhole",
-    "Terra.Tests.City.CityTilingLargeBuildingTests.TheTileMarginIsConfigurable_AndAnUnreachableOneIsReported",
-    "Terra.Tests.City.CityTilingLargeBuildingTests.TheMarginSettingExistsInTheCatalogAndTheRanges"
+    "Terra.Tests.City.CityTilingLargeBuildingTests.TheTileMarginIsConfigurable_AndAnUnreachableOneIsReported"
    ]
   },
   {

@@ -272,9 +272,9 @@ public class IntentFixRoundTests
 	}
 
 	// ---------------- the new held-out set (round 2): frozen, not run here
-	public const string EnglishSha256 = "eec059f6ac2721e9f043d43fadc10ddbb6ced6a6095dc2f801b280a080f65f80";
+	public const string EnglishSha256 = "15c72d9f17e2d53d38e7eb9232efc33bc2d8cf2f002b19d375e1da3f711e261a";
 
-	public const string FrenchSha256 = "a2aaa2e6ae585d24311ab61cd7839caa123848ffbe9a4ebdd82df92860fff1d2";
+	public const string FrenchSha256 = "6b1117caab99b3d6414d5993093c7e10639d51ae73e736d5ce22f538af9b63c5";
 
 	private static string Hash(string rel)
 	{

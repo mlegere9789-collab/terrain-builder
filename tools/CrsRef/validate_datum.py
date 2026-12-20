@@ -162,8 +162,8 @@ CONVERGENCE = [(32660, 179.9999999, 66.0), (32601, -179.9999999, 66.0), (32660, 
                (32601, -180.0, 10.0), (32660, 177.0, 0.5), (32701, -179.99999, -17.0), (32760, 179.99999, -17.0), (32760, 178.0, -17.0),
                (32637, 36.82, -1.29), (32633, 15.0, 52.0), (32610, -122.4, 37.8), (3832, 179.9999999, 10.0)]
 UTM = [(32737, 36.0, -2.0, "Nairobi band"), (32737, 36.82, -1.2864, "Nairobi"), (32618, -74.0, 40.7, "New York"), (32756, 151.2, -33.9, "Sydney"),
-       (32633, 13.4, 52.5, "Berlin"), (32719, -70.6, -33.4, "Santiago"), (32631, 2.35, 48.85, "Paris"), (32648, 100.5, 13.75, "Bangkok"),
-       (32605, -155.5, 19.7, "Hawaii"), (32660, 179.9, -17.0, "Fiji south of the antimeridian"), (32635, 25.0, 80.0, "Svalbard-ish north")]
+       (32633, 13.4, 52.5, "Berlin"), (32719, -70.6, -33.4, "Santiago"), (32631, 2.35, 48.85, "Paris"), (32647, 100.5, 13.75, "Bangkok"),
+       (32605, -155.5, 19.7, "Hawaii"), (32760, 179.9, -17.0, "Fiji south of the antimeridian"), (32635, 25.0, 80.0, "Svalbard-ish north")]
 
 
 def main():
@@ -210,8 +210,11 @@ def main():
         fwd = Transformer.from_crs("EPSG:4326", crs, always_xy=False if False else True)
         try:
             x, y = fwd.transform(lon, lat)
-            back = Transformer.from_crs(crs, "EPSG:4326", always_xy=True, allow_ballpark=True)
-            plon, plat = back.transform(x, y)
+            # PROJ restricts and sorts the operations of a PROJECTED CRS by that CRS's own area of use; Terra selects by the point, like PROJ does
+            # for the geographic CRS of the datum, so the reference goes through the geographic base CRS: projection inverse, then datum shift
+            geo = crs.geodetic_crs if crs.is_projected else crs
+            back = Transformer.from_crs(geo, "EPSG:4326", always_xy=True, allow_ballpark=True)
+            plon, plat = back.transform(*Transformer.from_crs(crs, geo, always_xy=True).transform(x, y))
         except Exception as ex:
             print("scenario skipped", code, ex)
             continue
@@ -219,7 +222,7 @@ def main():
         res, o = terra_like(reg, str(g), *( (plon, plat) if False else Transformer.from_crs(crs, crs.geodetic_crs, always_xy=True).transform(x, y)))
         nd = 4 if crs.is_projected else 10
         x, y = round(x, nd), round(y, nd)
-        plon, plat = back.transform(x, y)
+        plon, plat = back.transform(*Transformer.from_crs(crs, geo, always_xy=True).transform(x, y))
         res, o = terra_like(reg, str(g), *Transformer.from_crs(crs, crs.geodetic_crs, always_xy=True).transform(x, y))
         scenarios.append([label, code, x, y, round(plon, 9), round(plat, 9),
                           None if o is None else o[1], None if o is None else o[3][:70], None if o is None else o[4]])

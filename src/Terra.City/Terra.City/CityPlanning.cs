@@ -254,7 +254,7 @@ public static class CityAdvisor
 		a.Estimate = CityGuard.Estimate(f.Points, area, a.Cell, -1, self);
 		if (a.Estimate.Megabytes > opt.MemoryBudgetMb)
 		{
-			double margin = Math.Max(60.0, opt.TileMargin);
+			double margin = 60.0;
 			double tile = opt.TileSize > 0.0 ? opt.TileSize : CityGuard.TileSize(area, f.Points, a.Cell, opt.MemoryBudgetMb, margin, self);
 			a.TileSize = tile;
 			CityEstimate te = CityGuard.Estimate((long)(a.PointsPerM2 * (tile + 2 * margin) * (tile + 2 * margin)), (tile + 2 * margin) * (tile + 2 * margin), a.Cell, -1, self);
@@ -520,13 +520,14 @@ public static class CityTiler
 	/// Builds a city tile by tile. <paramref name="load"/> returns the points inside a rectangle (local metres of <paramref name="cloud"/>);
 	/// only one tile's points are in working memory at a time.
 	/// </summary>
-	public static CityResult Build(CityCloud cloud, CityOptions opt, double size, double margin, CityRequest template)
+	public static CityResult Build(CityCloud cloud, CityOptions opt, double size, double margin, CityRequest template, double maxMargin = 0.0)
 	{
 		cloud.Bounds(out double x0, out double y0, out double _, out double x1, out double y1, out double _);
 		// the margin is a MINIMUM: a building longer than the margin would be cut at the edge of a tile's data and its truncated copy
-		// would have a displaced centre (kept twice or not at all), so a tile whose data cut a building is rebuilt with a larger margin
-		double minMargin = Math.Max(margin, (opt != null && opt.TileMargin > 0.0) ? opt.TileMargin : 0.0);
-		double maxMargin = Math.Max(minMargin, Math.Max(4.0 * minMargin, size));
+		// would have a displaced centre (kept twice or not at all), so a tile whose data cut a building is rebuilt with a larger margin,
+		// up to maxMargin (default: four times the margin, or the tile size when that is larger)
+		double minMargin = margin;
+		maxMargin = Math.Max(minMargin, maxMargin > 0.0 ? maxMargin : Math.Max(4.0 * minMargin, size));
 		List<Tile> tiles = Plan(x0, y0, x1, y1, size, minMargin);
 		CityResult total = new CityResult();
 		CityModel model = null;

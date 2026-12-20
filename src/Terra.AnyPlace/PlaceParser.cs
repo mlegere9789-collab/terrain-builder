@@ -279,6 +279,10 @@ public static class PlaceParser
 		string hemiText = m.Groups["hemi"].Success ? m.Groups["hemi"].Value : (m.Groups["hemi2"].Success ? m.Groups["hemi2"].Value : "");
 		bool south;
 		List<Msg> notes = new List<Msg>();
+		if (hemiText.Length == 0 && bandText.Length == 0 && !hasKeyword)
+		{
+			return null;
+		}
 		if (e < 100000.0 || e > 900000.0)
 		{
 			throw new FormatException("a UTM easting is between 100 000 and 900 000 m");

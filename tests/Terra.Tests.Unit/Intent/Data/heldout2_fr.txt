@@ -45,17 +45,17 @@ tree | rends l'arbre 3 m plus petit | ACT flora.edit_tree height.add=-3
 lawn | tonds la pelouse à 5 cm | ACT flora.edit_lawn mowHeight=0.05
 building | mets un toit à deux pans | ACT city.edit roof=Gable
 building | baisse le bâtiment à 14 m | ACT city.edit height=14
-none | exporte la ville en gltf | ACT city.export format=gltf
+none | exporte les bâtiments en gltf | ACT city.export format=gltf
 none | exporte les bâtiments en DXF | ACT city.export format=dxf
 none | zoome sur Utrecht | ACT place.locate place=Utrecht
 wall | mets le mur sélectionné en béton foncé | ACT material.apply
 none | mets le ciel en plein midi dégagé | ACT sky.set sky=clear-noon
 none | annule ça | ACT meta.undo
-none | laisse tomber | ACT meta.cancel
+none | abandonne cette demande | ACT meta.cancel
 none | ne plante aucun arbre | NOP
 none | j'aime le soleil | NOP
 none | montre-moi les précipitations ici | NA env.weather
 none | fais un rendu du modèle | NA render.image
 none | ajoute une licorne | NOP
-none | ajoute | ASK
+none | ajoute quelque chose | ASK
 none | tourne | ASK

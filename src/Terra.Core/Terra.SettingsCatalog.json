@@ -9462,31 +9462,6 @@
    }
   },
   {
-   "path": "City.TileMargin",
-   "step": "Model.Surface",
-   "tier": "more",
-   "en": {
-    "label": "Tile margin (metres)",
-    "tip": "Extra data read around each tile so a building on a tile edge is built whole. A tile whose data cut a building is rebuilt with a larger margin automatically; 0 uses the standard 60 m.",
-    "keywords": [
-     "tile",
-     "margin",
-     "border",
-     "large building"
-    ]
-   },
-   "fr": {
-    "label": "Marge des dalles (mètres)",
-    "tip": "Données supplémentaires lues autour de chaque dalle pour qu'un bâtiment sur un bord de dalle soit construit entier. Une dalle dont les données coupent un bâtiment est refaite automatiquement avec une marge plus grande ; 0 utilise les 60 m habituels.",
-    "keywords": [
-     "dalle",
-     "marge",
-     "bord",
-     "grand bâtiment"
-    ]
-   }
-  },
-  {
    "path": "City.KeepEdits",
    "step": "Model.Surface",
    "tier": "common",

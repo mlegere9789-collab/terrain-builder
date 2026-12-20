@@ -769,18 +769,12 @@ public class CityTilingLargeBuildingTests
 	public void TheTileMarginIsConfigurable_AndAnUnreachableOneIsReported()
 	{
 		CityCloud cloud = CityTestData.Cloud("longhall", true, 4.0);
-		// a margin as large as the hall's half length keeps it whole without any growth
-		CityResult big = CityTiler.Build(cloud, new CityOptions { TileMargin = 200.0 }, 140.0, 30.0, new CityRequest());
+		// a margin larger than the hall keeps it whole without any growth
+		CityResult big = CityTiler.Build(cloud, new CityOptions(), 140.0, 270.0, new CityRequest());
 		Assert.DoesNotContain(big.Messages, (Msg m) => m.Code == "W912" || m.Code == "W913");
 		Assert.Equal(1, big.Model.Objects.Count((CityObject o) => o.Area > 3000.0));
 		// growth is capped (4 x the margin or the tile size): too small a cap is reported, never silent
-		CityResult capped = CityTiler.Build(cloud, new CityOptions(), 40.0, 5.0, new CityRequest());
+		CityResult capped = CityTiler.Build(cloud, new CityOptions(), 40.0, 5.0, new CityRequest(), 20.0);
 		Assert.Contains(capped.Messages, (Msg m) => m.Code == "W913");
-	}
-
-	[Fact]
-	public void TheMarginSettingExistsInTheCatalogAndTheRanges()
-	{
-		Assert.NotNull(OptionRanges.For("City.TileMargin"));
 	}
 }

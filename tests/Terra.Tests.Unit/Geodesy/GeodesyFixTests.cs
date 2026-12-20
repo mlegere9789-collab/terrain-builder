@@ -217,7 +217,7 @@ public class GeodesyFixTests
 		Assert.True(Mgrs.LooksLikeMgrs("37MBU 12345 12345"));
 		(double lat, double lon, double acc) = Mgrs.Parse("31UDQ 48251 11932");
 		Assert.InRange(lat, 48.8, 48.9);
-		Assert.InRange(lon, 2.3, 2.4);
+		Assert.InRange(lon, 2.29, 2.30);
 		Assert.True(acc <= 1.0);
 	}
 

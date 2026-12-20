@@ -90,9 +90,6 @@ public sealed class CityOptions
 	/// <summary>Tile edge in metres when the area is cut into tiles; 0 lets the advisor choose.</summary>
 	public double TileSize { get; set; }
 
-	/// <summary>Least margin (metres) read around each tile; 0 means the standard 60 m. A tile that cuts a building is rebuilt with a larger margin automatically (up to four times this, or the tile size).</summary>
-	public double TileMargin { get; set; }
-
 	/// <summary>Keep buildings the user has edited when the city is updated.</summary>
 	public bool KeepEdits { get; set; } = true;
 
