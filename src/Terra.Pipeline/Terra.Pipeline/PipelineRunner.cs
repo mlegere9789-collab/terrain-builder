@@ -137,6 +137,15 @@ public static class PipelineRunner
 			{
 				ao2 = new AuditOptions();
 			}
+			if (string.IsNullOrWhiteSpace(job.Verify.Attribution))
+			{
+				// credit from provenance: the record the data finder wrote beside each downloaded file
+				string recorded = ProvenanceFile.CreditFor(job.Sources.Select((JobSource q) => q.Path));
+				if (recorded.Length > 0)
+				{
+					job.Verify.Attribution = recorded;
+				}
+			}
 			ao2.AllowResampling = job.DataOps.Resample.Policy != ResamplePolicy.Block;
 			PipelinePolicy.ApplyJob(ao2, job);
 			AuditOptions auditOptions = ao2;
@@ -176,7 +185,7 @@ public static class PipelineRunner
 						RasterOpened rasterOpened;
 						try
 						{
-							rasterOpened = RasterOpener.Open(source2.Path, fileKind, source2.Crs, source2.Vertical, job.Input);
+							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input);
 						}
 						catch (TerraException e) when (fileKind == FileKind.Xyz && XyzGridSource.IsNotLattice(e))
 						{
@@ -239,7 +248,7 @@ public static class PipelineRunner
 					{
 						string p2 = p;
 						JobSource jobSource3 = cloudJs.FirstOrDefault((JobSource c) => c.Path == p2);
-						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: jobSource3.Crs, Vertical: jobSource3.Vertical);
+						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: (jobSource3.Crs.Length > 0) ? jobSource3.Crs : (job.Place.Crs ?? ""), Vertical: jobSource3.Vertical);
 					});
 					list3.Add(clouds);
 				}
@@ -271,6 +280,10 @@ public static class PipelineRunner
 					elevationSource = null;
 				}
 				AuditReport auditReport2 = ((list.Count > 0) ? Auditor.Run(auditInfos, mosaicSource, ao2) : new AuditReport(new List<AuditItem>(), list, null, null, SeamRatioOk: true, ""));
+				if (string.IsNullOrWhiteSpace(job.Verify.Attribution) && !string.IsNullOrWhiteSpace(auditReport2.Attribution))
+				{
+					job.Verify.Attribution = auditReport2.Attribution;
+				}
 				if (list5.Count > 0)
 				{
 					auditReport2 = auditReport2 with
@@ -501,7 +514,8 @@ public static class PipelineRunner
 					text = PolicyMessages.W384("1:" + job2.PrintScale.ToString("0.###", CultureInfo.InvariantCulture)).ToString();
 				}
 			}
-			string horizontal = ((elevationSource.Info.Horizontal.Length > 0) ? elevationSource.Info.Horizontal : "EPSG:2154");
+			ModelCrs.RequireNamed(elevationSource.Info.Horizontal);
+			string horizontal = elevationSource.Info.Horizontal;
 			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? "EPSG:5720" : elevationSource.Info.Vertical);
 			HeightMode mode = job2.Height.Mode;
 			double offset = job2.Height.Offset;
@@ -974,6 +988,7 @@ public static class PipelineRunner
 						string name = LayerScheme.Name(part.Name, part.Surface.ModeLabel, job2.Surface.MaxError, res.Transform.Exaggeration, null);
 						verifyContext = new VerifyContext
 						{
+							Attribution = job2.Verify.Attribution ?? "",
 							Mode = part.Surface.ModeLabel,
 							Tolerance = job2.Verify.Tolerance + part.PrecisionTolerance,
 							PrecisionTolerance = part.PrecisionTolerance,
@@ -1175,7 +1190,7 @@ public static class PipelineRunner
 				Bounds = bounds2,
 				FitTo = (item.FitToArea ? tuple : null),
 				Crs = item.Crs,
-				ModelCrs = ((res.Source.Info.Horizontal.Length > 0) ? res.Source.Info.Horizontal : "EPSG:2154"),
+				ModelCrs = DerivedStage.ModelCrsOf(res),
 				Area = ((aoi == null) ? null : new(double, double, double, double)?((aoi.XMin, aoi.YMin, aoi.XMax, aoi.YMax))),
 				Gcps = ((gcps != null && gcps.Count > 0) ? item.Gcps.Select((GcpSpec g) => new Gcp(g.Col, g.Row, g.X, g.Y)).ToList() : null),
 				GcpModel = (Enum.TryParse<GcpModel>(item.GcpModel, ignoreCase: true, out var result) ? result : GcpModel.Auto),
@@ -1311,6 +1326,7 @@ public static class PipelineRunner
 		IReadOnlyList<DiagonalRuleRow> ruleTable = res.RuleTable;
 		return new VerifyContext
 		{
+			Attribution = job.Verify.Attribution ?? "",
 			Mode = part.Surface.ModeLabel,
 			Tolerance = job.Verify.Tolerance + part.PrecisionTolerance,
 			PrecisionTolerance = part.PrecisionTolerance,
@@ -1737,7 +1753,7 @@ public static class PipelineRunner
 		List<string> list = new List<string>();
 		if (res.Sensitivity != null)
 		{
-			list.Add(res.Sensitivity?.ToString() + ". At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. IGN's own model is a TIN of selected points, not of the grid nodes, so no diagonal rule can recover IGN's original surface; the rule only decides which of the two grid surfaces is built.");
+			list.Add(res.Sensitivity?.ToString() + ". At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. A source model built from selected points (a TIN) rather than from the grid nodes cannot be recovered by any diagonal rule; the rule only decides which of the two grid surfaces is built.");
 		}
 		if (part.Surface.Tin != null)
 		{

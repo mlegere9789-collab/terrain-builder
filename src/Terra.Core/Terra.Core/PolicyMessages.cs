@@ -16,7 +16,7 @@ public static class PolicyMessages
 
 	public static Msg E207(string crs, string ev = "")
 	{
-		return new Msg("E207", Severity.Block, "The coordinate system " + crs + " is not a plane in metres, so the node grid, areas and volumes cannot be trusted.", ev, "Re-project the data to a projected metric system such as Lambert-93 or UTM.");
+		return new Msg("E207", Severity.Block, "The coordinate system " + crs + " is not a plane in metres, so the node grid, areas and volumes cannot be trusted.", ev, "Re-project the data to a projected metric system such as UTM or your national grid.");
 	}
 
 	public static Msg E051(int n, string list)
@@ -29,9 +29,10 @@ public static class PolicyMessages
 		return new Msg("E302", Severity.Block, "The terrain is not ground only: the source includes buildings, vegetation or heights above ground.", ev, "Use the bare-earth MNT, or select only the ground classes 2, 66 and 9; nothing is marked verified.");
 	}
 
-	public static Msg W380(string crs, string ev = "")
+	/// <summary>The data are in a coordinate system the library knows; the model is built in it (no country is preferred).</summary>
+	public static Msg I1120(string crs, string ev = "")
 	{
-		return new Msg("W380", Severity.Warn, "The data are in " + crs + ", not in Lambert-93 (EPSG:2154).", ev, "The model is built in that system; give the area, photos and boundaries in it too, and check the Earth anchor.");
+		return new Msg("I1120", Severity.Info, "The data are in " + crs + "; the model is built in that system.", ev, "Give the area, photos and boundaries in the same system, and check the Earth anchor.");
 	}
 
 	public static Msg W381(string tile, double percent)

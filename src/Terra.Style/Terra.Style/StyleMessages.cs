@@ -16,7 +16,7 @@ public static class StyleMessages
 
 	public static Msg E703(string why)
 	{
-		return new Msg("E703", Severity.Block, "The footprint file cannot be read.", why, "Use a GeoJSON or Shapefile with polygon footprints in Lambert-93 (EPSG:2154).");
+		return new Msg("E703", Severity.Block, "The footprint file cannot be read.", why, "Use a GeoJSON or Shapefile with polygon footprints, with a crs member or a .prj file, or in the coordinate system of the model.");
 	}
 
 	public static Msg E704(string why)

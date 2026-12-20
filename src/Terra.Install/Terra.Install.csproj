@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.Install</AssemblyName>
+    <RootNamespace>Terra.Install</RootNamespace>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Terra.Tests.Unit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+  </ItemGroup>
+</Project>

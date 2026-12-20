@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Terra.AnyPlace</AssemblyName>
+    <RootNamespace>Terra.AnyPlace</RootNamespace>
+    <TargetFrameworks>$(TerraLibTargets)</TargetFrameworks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\providers.json" LogicalName="Terra.AnyPlace.providers.json" />
+    <EmbeddedResource Include="Data\countries.txt" LogicalName="Terra.AnyPlace.countries.txt" />
+    <EmbeddedResource Include="Data\gazetteer.txt" LogicalName="Terra.AnyPlace.gazetteer.txt" />
+    <EmbeddedResource Include="Data\country_outlines.json.gz" LogicalName="Terra.AnyPlace.country_outlines.json.gz" />
+    <InternalsVisibleTo Include="Terra.Tests.Unit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
+  </ItemGroup>
+</Project>

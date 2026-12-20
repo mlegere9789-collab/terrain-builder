@@ -167,7 +167,7 @@ public static class DiagonalRuleTable
 
 	public static ReportTable ToReportTable(IReadOnlyList<DiagonalRuleRow> rows, DiagonalRule reference = DiagonalRule.BestFit)
 	{
-		return new ReportTable("Diagonal sensitivity per rule", $"Each grid cell can be split along either diagonal. For every rule: the volume under the surface it builds (above the lowest node of the area), its surface area, and how it differs from the reference rule {reference}: cells triangulated differently and the largest height difference at a cell centre. " + "At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. IGN's own model is a TIN of selected points, not of the grid nodes, so no diagonal rule can recover IGN's original surface; the rule only decides which of the two grid surfaces is built.", new string[8]
+		return new ReportTable("Diagonal sensitivity per rule", $"Each grid cell can be split along either diagonal. For every rule: the volume under the surface it builds (above the lowest node of the area), its surface area, and how it differs from the reference rule {reference}: cells triangulated differently and the largest height difference at a cell centre. " + "At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. A source model built from selected points (a TIN) rather than from the grid nodes cannot be recovered by any diagonal rule; the rule only decides which of the two grid surfaces is built.", new string[8]
 		{
 			"Rule",
 			"Volume (m3)",

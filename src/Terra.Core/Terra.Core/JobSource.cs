@@ -14,9 +14,11 @@ public sealed class JobSource
 	public string Product { get; set; } = "MNT";
 
 
-	public string Crs { get; set; } = "EPSG:2154";
+	/// <summary>Coordinate system to use when a file states none. Empty = none assumed (the audit then blocks with E201).</summary>
+	public string Crs { get; set; } = "";
 
 
-	public string Vertical { get; set; } = "EPSG:5720";
+	/// <summary>Height system to use when a file states none. Empty = none assumed.</summary>
+	public string Vertical { get; set; } = "";
 
 }

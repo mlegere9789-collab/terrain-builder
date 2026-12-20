@@ -248,6 +248,12 @@ internal static class Cli
 			case "lookup":
 				result = GeoCli.Lookup(a);
 				break;
+			case "place":
+			case "providers":
+			case "tiles":
+			case "package":
+				result = AnyPlaceCli.Run(a);
+				break;
 			case "height":
 				result = GeoCli.Height(a);
 				break;
@@ -519,7 +525,7 @@ internal static class Cli
 
 	private static int Help()
 	{
-		Console.WriteLine("terra golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack|materials|city  (see source headers; TinCommands.cs lists the build flags)");
+		Console.WriteLine("terra place|providers|tiles|package|golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack|materials|city  (see source headers; TinCommands.cs lists the build flags)");
 		return 1;
 	}
 

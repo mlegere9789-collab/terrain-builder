@@ -28,4 +28,14 @@ public static class RhinoUnits
 	{
 		return doc.ModelUnitSystem.ToString();
 	}
+
+	/// <summary>Model units per metre (1000 for a document in millimetres, 1 for metres, 3.28 for feet); used by the figures module.</summary>
+	public static double ModelUnitsPerMetre(RhinoDoc doc)
+	{
+		return UnitsPerMetre(doc, out bool _);
+	}
+
+	public static double ToModel(RhinoDoc doc, double metres) => metres * ModelUnitsPerMetre(doc);
+
+	public static double ToMetres(RhinoDoc doc, double modelUnits) => modelUnits / ModelUnitsPerMetre(doc);
 }

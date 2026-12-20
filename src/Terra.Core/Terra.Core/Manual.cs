@@ -31,11 +31,18 @@ public static class Manual
 		["TerrainSection"] = "sections",
 		["TerrainSectionProbe"] = "sections",
 		["TerrainProbe"] = "probe",
+		["TerrainLocate"] = "any-place",
+		["TerrainProviders"] = "any-place",
+		["TerrainPanel"] = "panel",
+		["TerrainReport"] = "panel",
 		["TerrainCity"] = "city-build",
 		["TerrainCityEdit"] = "city-edit",
 		["TerrainCityUpdate"] = "city-update",
 		["TerrainCityExport"] = "city-export",
 		["TerrainCityReport"] = "city-report",
+		["TerrainFigure"] = "figures",
+		["TerrainCrowd"] = "figures",
+		["TerrainFigureEdit"] = "figures",
 		["TerrainMaterial"] = "materials",
 		["TerrainSky"] = "materials",
 		["TerrainTree"] = "flora",
@@ -49,9 +56,77 @@ public static class Manual
 	public static string Markdown(string lang)
 	{
 		Assembly assembly = typeof(Manual).Assembly;
-		using Stream stream = assembly.GetManifestResourceStream("Terra.Manual.Manual." + ((lang == "fr") ? "fr" : "en") + ".md") ?? assembly.GetManifestResourceStream("Terra.Manual.Manual.en.md") ?? throw new InvalidOperationException("Manual resource missing");
+		string l = (lang == "fr") ? "fr" : "en";
+		using Stream stream = assembly.GetManifestResourceStream("Terra.Manual.Manual." + l + ".md") ?? assembly.GetManifestResourceStream("Terra.Manual.Manual.en.md") ?? throw new InvalidOperationException("Manual resource missing");
 		using StreamReader streamReader = new StreamReader(stream, Encoding.UTF8);
-		return streamReader.ReadToEnd();
+		StringBuilder sb = new StringBuilder(streamReader.ReadToEnd());
+		foreach (string chapter in ModuleChapters(l))
+		{
+			sb.Append("\n\n").Append(chapter.Trim()).Append('\n');
+		}
+		return sb.ToString();
+	}
+
+	private static readonly Regex ChapterName = new Regex("^Terra\\.[A-Za-z0-9]+\\.Manual\\.(en|fr)\\.md$", RegexOptions.CultureInvariant);
+
+	private static readonly Dictionary<string, List<string>> ChapterCache = new Dictionary<string, List<string>>();
+
+	/// <summary>
+	/// Chapters that other Terra libraries ship as embedded resources named Terra.&lt;Module&gt;.Manual.&lt;en|fr&gt;.md
+	/// (found next to Terra.Core.dll, so they appear in the manual whether or not the library has been used yet), in file-name order.
+	/// </summary>
+	public static IReadOnlyList<string> ModuleChapters(string lang)
+	{
+		lock (ChapterCache)
+		{
+			if (ChapterCache.TryGetValue(lang, out List<string> cached))
+			{
+				return cached;
+			}
+			List<string> list = new List<string>();
+			try
+			{
+				string dir = Path.GetDirectoryName(typeof(Manual).Assembly.Location);
+				List<Assembly> assemblies = new List<Assembly>();
+				if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir))
+				{
+					foreach (string file in Directory.GetFiles(dir, "Terra.*.dll").OrderBy((string f) => f, StringComparer.Ordinal))
+					{
+						string name = Path.GetFileNameWithoutExtension(file);
+						if (name == "Terra.Core")
+						{
+							continue;
+						}
+						Assembly loaded = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => !a.IsDynamic && string.Equals(a.GetName().Name, name, StringComparison.Ordinal));
+						try
+						{
+							assemblies.Add(loaded ?? Assembly.LoadFrom(file));
+						}
+						catch (Exception ex) when (ex is IOException || ex is BadImageFormatException || ex is FileLoadException)
+						{
+						}
+					}
+				}
+				foreach (Assembly a in assemblies)
+				{
+					foreach (string res in a.GetManifestResourceNames().OrderBy((string r) => r, StringComparer.Ordinal))
+					{
+						Match m = ChapterName.Match(res);
+						if (m.Success && m.Groups[1].Value == lang)
+						{
+							using Stream s = a.GetManifestResourceStream(res);
+							using StreamReader r = new StreamReader(s, Encoding.UTF8);
+							list.Add(r.ReadToEnd());
+						}
+					}
+				}
+			}
+			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is NotSupportedException)
+			{
+			}
+			ChapterCache[lang] = list;
+			return list;
+		}
 	}
 
 	public static string Slug(string heading)

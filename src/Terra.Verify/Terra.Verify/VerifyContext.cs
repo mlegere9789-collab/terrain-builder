@@ -8,6 +8,10 @@ public sealed class VerifyContext
 	public string Mode { get; init; } = "EXACT";
 
 
+	/// <summary>The credit of the data (Verify.Attribution): decides whose published accuracy figures a report may quote.</summary>
+	public string Attribution { get; init; } = "";
+
+
 	public double Tolerance { get; init; }
 
 	public double PrecisionTolerance { get; init; }

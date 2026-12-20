@@ -39,9 +39,37 @@ The panel is the compact "expert" view for repeat work; the wizard (`Terrain`) i
 
 - **Current terrain** (top): the verification badge in words and colour (VERIFIED, UNVERIFIED, FAILED VERIFICATION), the name, mode, maximum error, exaggeration, the first 12 characters of the geometry hash, the number of faces and the plan area of the terrain of the active document. It shows the terrain you selected, otherwise the latest build, and updates after a build, a selection, an undo or any command. It only reads the text stored on the objects; nothing is measured.
 - **One front door**: six big buttons (*Terrain wizard*, *Update*, *Verify*, *Export*, *Report*, *Help*); every other command is under the collapsed *More tools* section.
-- **Buttons**: *Terrain wizard...* (`Terrain`); Build (`TerrainBuild`, `TerrainUpdate`, `TerrainVerify`, `TerrainRedetail`); Inspect (`TerrainContours`, `TerrainSection`, `TerrainProbe`); Output (`TerrainExport`, `TerrainReport`); Data (`TerrainDownload`, `TerrainLocate`); Tools (`TerrainSettings`, `TerrainSelfTest`). Each runs the command exactly as if you had typed it.
+- **Buttons**: *Terrain wizard...* (`Terrain`); Build (`TerrainBuild`, `TerrainUpdate`, `TerrainVerify`, `TerrainRedetail`); Inspect (`TerrainContours`, `TerrainSection`, `TerrainProbe`); Output (`TerrainExport`, `TerrainReport`); Data (`TerrainDownload`, `TerrainLocate`, `TerrainProviders`); Tools (`TerrainSettings`, `TerrainSelfTest`). Each runs the command exactly as if you had typed it.
 - **Quick settings**: maximum error, solid on or off, solid base, exaggeration, contour interval and output type, the same editors as the wizard's *Show every setting as a list* window. *Apply* saves them as the defaults of the next build, exactly like `TerrainSet`.
 - **A toolbar button** (optional): in Rhino, Tools > Toolbar Layout, create a button and give it the macro `! _TerrainPanel` (or `! _Terrain` for the wizard).
+
+## Any place on Earth {#any-place}
+
+Terrain Builder works for any place that has elevation or LiDAR data: nothing in it is tied to one country. You say **where**, the plug-in tells you which data is published there, you fetch it (or load your own files), and every report carries the credit and licence of the data you actually used.
+
+**Say where.** In the panel, the *Where?* box at the top (or the command `TerrainLocate`) understands, without internet:
+
+| You type | Example |
+|---|---|
+| A place and its country | `Utrecht, Netherlands` - `Valparaíso, Chile` - `Nairobi, Kenya` - `Kyoto, Japan` - `Bern, Switzerland` - `Austin, United States` |
+| Latitude and longitude, decimal or with N S E W (or O for west) | `52.0907, 5.1214` - `33.0472 S 71.6127 W` - `N35.0116 E135.7681` |
+| Degrees, minutes, seconds | `35°0'41.76"N 135°46'5.16"E` |
+| UTM | `31U 500000 5770000` - `UTM 19 south 263000 6370000` |
+| MGRS | `18S UJ 23387 07396` |
+| A plus code (Open Location Code) | `8FVC9G8F+6X` - or short, with a place: `9G8F+6X Zürich` |
+| A map link or `EPSG:code x y` | `https://www.openstreetmap.org/#map=16/-1.2921/36.8219` - `EPSG:28992 155000 463000` |
+
+A bare pair of numbers is always read as latitude and longitude; big projected numbers are never guessed to belong to a country. The built-in list holds about 360 cities and landmarks on every continent (centre of town, good to about a kilometre). A name that is not in the list can be searched online (OpenStreetMap Nominatim) only if you tick *Online place search*; the text you typed is the only thing sent. The result says what was understood and how exact it is.
+
+**What you see.** The country, the map zone, and for each kind of data (LiDAR point clouds, elevation, buildings, images) the providers listed for the place, national ones first, then world-wide ones such as Copernicus GLO-30. A provider marked *web page* has no automatic interface: open its page, download the files of your area and add them with *Add files*. One marked *key* needs a free account or key. The list is in `src/Terra.AnyPlace/Data/providers.json` and the coverage of the test places is in `docs/ANYPLACE_COVERAGE.md`.
+
+**Find and download.** `TerrainProviders` (button *Find data...*) asks the chosen provider which tiles cover your area (*Find*), shows how many and how large, and downloads them after you confirm (*Download*). This is the only step that uses the internet and it works only when *Online data* is on (off by default). Downloads are https only, spaced out, resumable, checked against the published checksum when there is one (a file that fails is deleted), and each file gets a `.provenance.json` beside it with its provider, credit, licence, address and SHA-256. The credit written into your reports is read from these files; it is never filled in with another country's provider. If the credit is not recorded, the reports say so and audit item A-16 warns.
+
+**Coordinate systems.** There is no default country and no default projection. The model's coordinate system is, in this order: the one you name (`Place.Crs`), the one stated by your data, or, only if you tick it, the *automatic map zone* of the place: the UTM zone of the centre of the area (with the Norway and Svalbard zone exceptions, and the polar grid beyond 84 N and 80 S). Without any of these the plug-in stops with error **E201** and says so. An area that crosses the 180 degree meridian or is wider than its zone gets a warning. Geographic rasters (such as Copernicus tiles in degrees) are re-gridded into the place's own UTM zone.
+
+**Limits, honestly.** The addresses of the providers come from their own documentation; the `checked` field of each record says whether the address was actually called when the list was made, and the first search shows the service's real answer. A service can change or disappear, a provider's coverage box is a rectangle, and some data need an account. Portal pages and the national portals of many countries cannot be driven automatically.
+
+**Installing and updating.** Terrain Builder is a Rhino package. With Rhino 8 open: run `_PackageManager`, search *Terrain Builder* and install; or from a command prompt `yak install terrain-builder`; or double-click the `.rhi` file; or `terra package install terrain-builder-<version>-rh8_0-any.yak`, which unpacks it into your own packages folder and removes older versions (`terra package uninstall` removes it). Restart Rhino afterwards. The package carries the .NET Framework and .NET builds, so it works on either Rhino 8 runtime.
 
 ## Data {#data}
 
@@ -158,9 +186,9 @@ OBJ (with MTL and UV when a photo is draped), STL binary and ASCII, PLY, 3MF, FB
 
 ## Coordinates and heights {#coordinates}
 
-Lambert-93 (EPSG:2154) is built in; any EPSG code or WKT can be used. Choose the project origin: the area's south-west corner rounded to 1, 10, 100 or 1000 m, its centre, a picked point, custom values, or raw Lambert-93 (with a precision warning). Heights are IGN69 as supplied; you can add a constant offset or convert ellipsoidal heights with the IGN quasi-geoid grid.
+Any EPSG code, WKT or PROJ text can be used; the coordinate system comes from your data, from the one you name, or from the automatic map zone you ask for (see *Any place on Earth*), never from a country default. Choose the project origin: the area's south-west corner rounded to 1, 10, 100 or 1000 m, its centre, a picked point, custom values, or the raw map coordinates (with a precision warning). Heights are used as supplied, in the vertical system the data state; you can add a constant offset, and for French IGN69 data convert ellipsoidal heights with the IGN quasi-geoid grid.
 
-**IGN69 versus ellipsoidal heights.** IGN69 altitudes are measured from the French levelling network (roughly mean sea level). GPS heights are measured from the GRS80 ellipsoid. The two differ by the geoid height, about 48 to 53 metres in France. Mixing them shifts a model vertically by that amount.
+**Altitudes versus ellipsoidal heights (the French example).** IGN69 altitudes are measured from the French levelling network (roughly mean sea level). GPS heights are measured from the GRS80 ellipsoid. The two differ by the geoid height, about 48 to 53 metres in France. Mixing them shifts a model vertically by that amount.
 
 ## Trees and lawns {#flora}
 
@@ -244,7 +272,8 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainRampCheck` | Colour-vision and grayscale check of the ramp |
 | `TerrainColourVision` | Preview a terrain's colours under a colour-vision deficiency or in grayscale (the model is not changed) |
 | `TerrainStylePreset` | Save, import and export style presets |
-| `TerrainLocate` | Centre the area on a typed position or place |
+| `TerrainLocate` | Say where: a place name or a position anywhere on Earth (decimal, DMS, UTM, MGRS, plus code); centres the area on it |
+| `TerrainProviders` | List the data published for the place, find the tiles of your area and download them (online only when Online data is on) |
 | `TerrainOrigin` | Project origin choices |
 | `TerrainHeights` | Height handling (IGN69, offset, ellipsoidal) |
 | `TerrainDownload` | Optional IGN tile download assistant (MNT, MNS, MNH, point cloud, or the Imagery orthophotographs) |

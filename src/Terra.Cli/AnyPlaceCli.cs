@@ -1,0 +1,328 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Terra.AnyPlace;
+using Terra.Core;
+using Terra.Geodesy;
+using Terra.Install;
+
+/// <summary>terra place | providers | tiles | package: the data finder and the installer without Rhino.</summary>
+internal static class AnyPlaceCli
+{
+	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+
+	public static int Run(string[] a)
+	{
+		try
+		{
+			Localization.French = Array.IndexOf(a, "--lang") >= 0 && Opt(a, "--lang", "en").StartsWith("fr", StringComparison.OrdinalIgnoreCase);
+			switch (a[0])
+			{
+			case "place":
+				return Place(a);
+			case "providers":
+				return Providers(a);
+			case "tiles":
+				return Tiles(a);
+			default:
+				return Package(a);
+			}
+		}
+		catch (TerraException ex)
+		{
+			Console.Error.WriteLine(ex.Msg.ToString());
+			return 2;
+		}
+	}
+
+	private static string Opt(string[] a, string name, string dflt)
+	{
+		int i = Array.IndexOf(a, name);
+		return i < 0 || i + 1 >= a.Length ? dflt : a[i + 1];
+	}
+
+	private static bool Flag(string[] a, string name)
+	{
+		return Array.IndexOf(a, name) >= 0;
+	}
+
+	/// <summary>The positional words after the verb, without options and their values.</summary>
+	private static string Text(string[] a, int skip, params string[] optionsWithValue)
+	{
+		List<string> words = new List<string>();
+		for (int i = skip; i < a.Length; i++)
+		{
+			if (a[i].StartsWith("--", StringComparison.Ordinal))
+			{
+				if (optionsWithValue.Contains(a[i]))
+				{
+					i++;
+				}
+				continue;
+			}
+			words.Add(a[i]);
+		}
+		return string.Join(" ", words);
+	}
+
+	private static ProviderKind KindOf(string s)
+	{
+		switch ((s ?? "").ToLowerInvariant())
+		{
+		case "lidar":
+			return ProviderKind.Lidar;
+		case "buildings":
+			return ProviderKind.Buildings;
+		case "imagery":
+		case "images":
+			return ProviderKind.Imagery;
+		default:
+			return ProviderKind.Dem;
+		}
+	}
+
+	private static int Place(string[] a)
+	{
+		if (a.Length >= 2 && a[1] == "matrix")
+		{
+			Console.Write(PlaceMatrix.ToMarkdown());
+			return 0;
+		}
+		string text = Text(a, 1, "--side", "--lang", "--crs");
+		if (text.Length == 0)
+		{
+			Console.Error.WriteLine("usage: terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
+			return 1;
+		}
+		double side = double.Parse(Opt(a, "--side", "500"), Inv);
+		bool online = Flag(a, "--online");
+		PlaceFix fix;
+		using (HttpClientGet http = new HttpClientGet())
+		{
+			fix = PlaceResolver.ResolveAsync(text, new ResolveOptions { OnlineAllowed = online, Http = http, French = Localization.French }).GetAwaiter().GetResult();
+		}
+		PlacePlan plan = PlacePlan.For(fix, side);
+		Console.WriteLine(plan.Describe(Localization.French));
+		foreach (Msg w in plan.Warnings)
+		{
+			Console.WriteLine(w.ToString());
+		}
+		string crs = Opt(a, "--crs", "");
+		if (crs.Length > 0 || Flag(a, "--auto"))
+		{
+			PlaceArea area = PlaceWorkflow.AreaFor(fix, side, crs, "", Flag(a, "--auto"));
+			foreach (Msg n in area.Notes)
+			{
+				Console.WriteLine(n.ToString());
+			}
+			Console.WriteLine("AOI " + side.ToString("0.###", Inv) + " m square in " + area.Crs.Epsg + ": " + area.Aoi.XMin.ToString("0.00", Inv) + "," + area.Aoi.YMin.ToString("0.00", Inv) + "," + area.Aoi.XMax.ToString("0.00", Inv) + "," + area.Aoi.YMax.ToString("0.00", Inv));
+			string jobPath = Opt(a, "--job", "");
+			if (jobPath.Length > 0)
+			{
+				Job job = File.Exists(jobPath) ? Job.FromJson(File.ReadAllText(jobPath)) : new Job();
+				PlaceWorkflow.Record(job, fix, text, side, area, true);
+				File.WriteAllText(jobPath, job.ToJson());
+				Console.WriteLine("written to " + jobPath);
+			}
+		}
+		else
+		{
+			Console.WriteLine(Localization.T("place.nocrs"));
+		}
+		if (fix.Kind == PlaceKind.Online)
+		{
+			Console.WriteLine(GeocoderOptions.AttributionText);
+		}
+		return 0;
+	}
+
+	private static int Providers(string[] a)
+	{
+		string country = Opt(a, "--country", "").ToUpperInvariant();
+		string kind = Opt(a, "--kind", "");
+		bool json = Flag(a, "--json");
+		IEnumerable<Provider> list = ProviderRegistry.All;
+		if (country.Length > 0)
+		{
+			list = list.Where(p => p.Countries.Contains(country, StringComparer.OrdinalIgnoreCase) || p.IsWorldWide);
+		}
+		if (kind.Length > 0)
+		{
+			ProviderKind k = KindOf(kind);
+			list = list.Where(p => p.Supplies(k));
+		}
+		list = list.OrderBy(p => p.IsWorldWide ? 1 : 0).ThenBy(p => p.Id, StringComparer.Ordinal).ToList();
+		if (json)
+		{
+			Console.WriteLine(JsonSerializer.Serialize(list.Select(p => new { p.Id, p.Name, p.Countries, p.Kinds, p.Access, p.Endpoint, p.Crs, p.ResolutionM, p.Licence, p.Credit, p.Checked }), new JsonSerializerOptions { WriteIndented = true }));
+			return 0;
+		}
+		foreach (Provider p in list)
+		{
+			Console.WriteLine(p.Id.PadRight(36) + " " + string.Join("+", p.Kinds).PadRight(22) + " " + p.Access.PadRight(10) + " " + (p.Checked.Length > 0 ? "checked " + p.Checked : "from documentation") + " | " + p.Name);
+		}
+		Console.WriteLine(list.Count().ToString(Inv) + " providers");
+		return 0;
+	}
+
+	private static int Tiles(string[] a)
+	{
+		string id = Opt(a, "--provider", "");
+		Provider p = ProviderRegistry.ById(id);
+		string text = Text(a, 1, "--provider", "--side", "--kind", "--out", "--cache", "--folder", "--lang");
+		if (p == null || text.Length == 0)
+		{
+			Console.Error.WriteLine("usage: terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]\n       (terra providers lists the ids)");
+			return 1;
+		}
+		double side = double.Parse(Opt(a, "--side", "500"), Inv);
+		bool online = Flag(a, "--online");
+		PlaceFix fix = PlaceParser.Parse(text);
+		GeoBox area = GeoBox.Around(fix.Lat, fix.Lon, side, side);
+		ProviderKind kind = Opt(a, "--kind", "").Length > 0 ? KindOf(Opt(a, "--kind", "")) : ProviderKind.None;
+		TileSelection sel;
+		using (HttpClientGet http = new HttpClientGet())
+		{
+			SelectionContext ctx = new SelectionContext { OnlineAllowed = online, Http = http, CacheDir = Opt(a, "--cache", "") };
+			sel = TileSelector.SelectAsync(p, area, ctx, default(System.Threading.CancellationToken), kind).GetAwaiter().GetResult();
+		}
+		foreach (Msg w in sel.Warnings)
+		{
+			Console.WriteLine(w.ToString());
+		}
+		Console.WriteLine(PlaceWorkflow.DescribeSelection(sel, Localization.French));
+		foreach (TileRef t in sel.Tiles)
+		{
+			Console.WriteLine(t.Id + "  " + (t.SizeBytes >= 0 ? t.SizeBytes.ToString(Inv) + " bytes" : "size unknown") + "  " + t.Url);
+		}
+		string outPath = Opt(a, "--out", "");
+		if (outPath.Length > 0)
+		{
+			File.WriteAllText(outPath, JsonSerializer.Serialize(new { provider = p.Id, credit = p.Credit, licence = p.Licence, tiles = sel.Tiles.Select(t => new { t.Id, t.Url, t.SizeBytes, t.Sha256, t.Date, t.Crs }) }, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+			Console.WriteLine("written to " + outPath);
+		}
+		if (Flag(a, "--download"))
+		{
+			if (!online)
+			{
+				Console.WriteLine(AnyPlaceMessages.W1044("").ToString());
+				return 2;
+			}
+			string folder = Opt(a, "--folder", PlaceWorkflow.DataFolder(Directory.GetCurrentDirectory(), fix, p));
+			IReadOnlyList<DownloadOutcome> r;
+			using (HttpBlobGet blob = new HttpBlobGet())
+			{
+				r = TileDownloader.DownloadAsync(sel.Tiles, new DownloadSettings { OnlineAllowed = true, Http = blob, Folder = folder, OnProgress = pr => Console.Error.Write("\r" + pr.Index.ToString(Inv) + "/" + pr.Count.ToString(Inv) + " " + pr.File + "   ") }).GetAwaiter().GetResult();
+			}
+			Console.Error.WriteLine();
+			foreach (DownloadOutcome o in r)
+			{
+				Console.WriteLine(o.State.ToString().PadRight(12) + " " + o.Tile.FileName + (o.Sha256.Length > 0 ? "  sha256 " + o.Sha256 : "") + (o.Problem != null ? "  " + o.Problem : ""));
+			}
+			Console.WriteLine(Credit.Line(string.Join("; ", ProviderRegistry.Credits(new[] { p }))));
+			return r.All(o => o.State == DownloadState.Downloaded || o.State == DownloadState.AlreadyHave) ? 0 : 2;
+		}
+		return 0;
+	}
+
+	private static int Package(string[] a)
+	{
+		string verb = a.Length > 1 ? a[1] : "help";
+		switch (verb)
+		{
+		case "manifest":
+			Console.Write(TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
+			return 0;
+		case "build":
+		{
+			string build = Opt(a, "--build-dir", "");
+			string outDir = Opt(a, "--out", ".");
+			if (build.Length == 0)
+			{
+				Console.Error.WriteLine("usage: terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png] [--notices THIRD-PARTY-NOTICES.md] [--docs dir]");
+				return 1;
+			}
+			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", "1.0.1"), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
+			if (spec.IconFile.Length == 0)
+			{
+				spec.Manifest.Icon = "";
+			}
+			string notices = Opt(a, "--notices", "");
+			if (notices.Length > 0)
+			{
+				spec.Extras["THIRD-PARTY-NOTICES.md"] = notices;
+			}
+			string docs = Opt(a, "--docs", "");
+			if (docs.Length > 0 && Directory.Exists(docs))
+			{
+				foreach (string f in Directory.GetFiles(docs, "*", SearchOption.AllDirectories))
+				{
+					spec.Extras["docs/" + f.Substring(docs.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Replace(Path.DirectorySeparatorChar, '/')] = f;
+				}
+			}
+			string yak = Path.Combine(outDir, PackageBuilder.YakFileName(spec));
+			string rhi = Path.Combine(outDir, PackageBuilder.RhiFileName(spec));
+			string h1 = PackageBuilder.Write(spec, yak);
+			string h2 = PackageBuilder.Write(spec, rhi);
+			File.WriteAllText(Path.Combine(outDir, "SHA256SUMS"), h1 + "  " + Path.GetFileName(yak) + "\n" + h2 + "  " + Path.GetFileName(rhi) + "\n", new UTF8Encoding(false));
+			Console.WriteLine(yak + "\n" + rhi + "\nSHA256SUMS written");
+			return CheckOne(yak, false) + CheckOne(rhi, false) == 0 ? 0 : 2;
+		}
+		case "check":
+		{
+			bool publish = Flag(a, "--publish");
+			int bad = 0;
+			foreach (string f in a.Skip(2).Where(x => !x.StartsWith("--", StringComparison.Ordinal)))
+			{
+				bad += CheckOne(f, publish);
+			}
+			return bad == 0 ? 0 : 2;
+		}
+		case "install":
+		{
+			string pkg = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--root", "\u0001"));
+			if (pkg == null)
+			{
+				Console.Error.WriteLine("usage: terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]");
+				return 1;
+			}
+			string root = Opt(a, "--root", LocalInstaller.DefaultPackagesRoot());
+			InstallResult r = LocalInstaller.Install(pkg, root, Flag(a, "--keep-old"));
+			Console.WriteLine("installed " + r.Version + " into " + r.Folder + (r.RemovedVersions.Count > 0 ? "; removed " + string.Join(", ", r.RemovedVersions) : "") + ". Restart Rhino.");
+			return 0;
+		}
+		case "uninstall":
+		{
+			string root = Opt(a, "--root", LocalInstaller.DefaultPackagesRoot());
+			bool gone = LocalInstaller.Uninstall(root, TerrainManifest.PackageName, Opt(a, "--version", null));
+			Console.WriteLine(gone ? "removed" : "nothing to remove");
+			return 0;
+		}
+		case "status":
+		{
+			string root = Opt(a, "--root", LocalInstaller.DefaultPackagesRoot());
+			Console.WriteLine(root + ": " + (LocalInstaller.InstalledVersions(root, TerrainManifest.PackageName).DefaultIfEmpty("no version installed").Aggregate((x, y) => x + ", " + y)));
+			return 0;
+		}
+		default:
+			Console.WriteLine("terra package manifest|build|check|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
+			return verb == "help" ? 0 : 1;
+		}
+	}
+
+	private static int CheckOne(string file, bool publish)
+	{
+		PackageReport r = PackageChecker.Check(file, publish);
+		foreach (PackageFinding f in r.Findings)
+		{
+			Console.WriteLine(Path.GetFileName(file) + ": " + f);
+		}
+		Console.WriteLine(Path.GetFileName(file) + ": " + (r.Ok ? "OK" : "FAILED") + " (" + r.Entries.Count.ToString(Inv) + " files, " + (r.UncompressedBytes / 1048576.0).ToString("0.#", Inv) + " MB)");
+		return r.Ok ? 0 : 1;
+	}
+}

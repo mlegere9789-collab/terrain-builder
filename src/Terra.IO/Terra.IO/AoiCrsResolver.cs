@@ -8,8 +8,9 @@ namespace Terra.IO;
 
 public static class AoiCrsResolver
 {
-	public static IAoiCrs? FromEpsg(int code, string modelCrs = "EPSG:2154")
+	public static IAoiCrs? FromEpsg(int code, string modelCrs = "")
 	{
+		ModelCrs.RequireNamed(modelCrs);
 		if (ModelCrs.IsLambert93(modelCrs))
 		{
 			IAoiCrs aoiCrs = code switch
@@ -34,8 +35,9 @@ public static class AoiCrsResolver
 		return new RegistryCrs(text, modelCrs, ModelCrs.Describe(text) + " converted to " + modelCrs);
 	}
 
-	public static IAoiCrs? FromName(string s, string modelCrs = "EPSG:2154")
+	public static IAoiCrs? FromName(string s, string modelCrs = "")
 	{
+		ModelCrs.RequireNamed(modelCrs);
 		if (string.IsNullOrWhiteSpace(s))
 		{
 			return null;
@@ -57,8 +59,9 @@ public static class AoiCrsResolver
 		return FromEpsg(int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture), modelCrs);
 	}
 
-	public static IAoiCrs? FromPrj(string wkt, string modelCrs = "EPSG:2154")
+	public static IAoiCrs? FromPrj(string wkt, string modelCrs = "")
 	{
+		ModelCrs.RequireNamed(modelCrs);
 		IAoiCrs aoiCrs = FromPrjBuiltIn(wkt, modelCrs);
 		if (ModelCrs.IsLambert93(modelCrs) && aoiCrs != null)
 		{
@@ -152,8 +155,9 @@ public static class AoiCrsResolver
 		return false;
 	}
 
-	public static IAoiCrs? Guess(IEnumerable<(double a, double b)> pts, string modelCrs = "EPSG:2154")
+	public static IAoiCrs? Guess(IEnumerable<(double a, double b)> pts, string modelCrs = "")
 	{
+		ModelCrs.RequireNamed(modelCrs);
 		bool flag = true;
 		bool flag2 = true;
 		int num = 0;
