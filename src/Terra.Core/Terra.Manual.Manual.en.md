@@ -254,7 +254,7 @@ Every application is one step in Rhino's Undo list. In addition, the option **Un
 
 ### Command line {#materials-commands}
 
-`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in TerrainSettings under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.Scale 1.5`).
+`TerrainMaterial` options: Material (an id or a few words), Window, Ask, Undo, Sky, Scale, Rotation, Tint, Shine, Relief, Quality, Vary, Auto, Split, Seed, Export. The same settings are in the wizard and in TerrainSettings under Colours and shading, Materials and sky, and can be changed with `TerrainSet` (for example `Materials.PatternScale 1.5`).
 
 ### Examples from around the world {#materials-examples}
 

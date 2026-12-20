@@ -50,7 +50,7 @@ internal static class MaterialSession
 
 	public static MaterialOptions Copy(MaterialOptions o)
 	{
-		return new MaterialOptions { Material = o.Material, Scale = o.Scale, Rotation = o.Rotation, Tint = o.Tint, TintStrength = o.TintStrength, RoughnessShift = o.RoughnessShift, Relief = o.Relief, TextureSize = o.TextureSize, VaryPerObject = o.VaryPerObject, AutoPick = o.AutoPick, SplitPickedFaces = o.SplitPickedFaces, Seed = o.Seed, Sky = o.Sky, SkyWidth = o.SkyWidth, SkyExposure = o.SkyExposure, SkyLighting = o.SkyLighting };
+		return new MaterialOptions { Material = o.Material, PatternScale = o.PatternScale, Rotation = o.Rotation, Tint = o.Tint, TintStrength = o.TintStrength, RoughnessShift = o.RoughnessShift, Relief = o.Relief, TextureSize = o.TextureSize, VaryPerObject = o.VaryPerObject, AutoPick = o.AutoPick, SplitPickedFaces = o.SplitPickedFaces, Seed = o.Seed, Sky = o.Sky, SkyWidth = o.SkyWidth, SkyExposure = o.SkyExposure, SkyLighting = o.SkyLighting };
 	}
 
 	public static void Say(Msg m)
@@ -332,7 +332,7 @@ internal static class MaterialSession
 			MaterialOptions o = Copy(_o);
 			o.Material = material.Id;
 			o.AutoPick = false;
-			o.Scale = style.Scale;
+			o.PatternScale = style.Scale;
 			o.Rotation = style.RotationDeg;
 			o.Tint = style.Tint;
 			o.TintStrength = style.TintStrength;
@@ -375,7 +375,7 @@ internal static class MaterialSession
 				MaterialStyle ns = change(st);
 				o.Material = m.Id;
 				o.AutoPick = false;
-				o.Scale = ns.Scale;
+				o.PatternScale = ns.Scale;
 				o.Rotation = ns.RotationDeg;
 				o.Tint = ns.Tint;
 				o.TintStrength = ns.TintStrength;
@@ -431,7 +431,7 @@ public sealed class TerrainMaterial : TerraCommand
 		OptionToggle vary = new OptionToggle(o.VaryPerObject, Loc.T("mat.off"), Loc.T("mat.on"));
 		OptionToggle auto = new OptionToggle(o.AutoPick, Loc.T("mat.off"), Loc.T("mat.on"));
 		OptionToggle split = new OptionToggle(o.SplitPickedFaces, Loc.T("mat.off"), Loc.T("mat.on"));
-		OptionDouble scale = new OptionDouble(o.Scale, 0.05, 20.0);
+		OptionDouble scale = new OptionDouble(o.PatternScale, 0.05, 20.0);
 		OptionDouble rotation = new OptionDouble(o.Rotation, -360.0, 360.0);
 		OptionDouble shine = new OptionDouble(o.RoughnessShift, -0.5, 0.5);
 		OptionDouble relief = new OptionDouble(o.Relief, 0.0, 3.0);
@@ -463,7 +463,7 @@ public sealed class TerrainMaterial : TerraCommand
 			go.AddOptionInteger(MatOpt.Pair("Seed", "mat.opt.seed"), ref seed);
 			int iExport = go.AddOption(MatOpt.Pair("Export", "mat.opt.export"));
 			GetResult r = go.GetMultiple(1, 0);
-			o.Scale = scale.CurrentValue;
+			o.PatternScale = scale.CurrentValue;
 			o.Rotation = rotation.CurrentValue;
 			o.RoughnessShift = shine.CurrentValue;
 			o.Relief = relief.CurrentValue;

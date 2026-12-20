@@ -10,7 +10,7 @@ public sealed class MaterialOptions
 	public string Material { get; set; } = "brick-red";
 
 	/// <summary>Size of the texture pattern relative to real life: 1 = true size, 2 = twice as big.</summary>
-	public double Scale { get; set; } = 1.0;
+	public double PatternScale { get; set; } = 1.0;
 
 	/// <summary>Turns the pattern on the surface, in degrees.</summary>
 	public double Rotation { get; set; }

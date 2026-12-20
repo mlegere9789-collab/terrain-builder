@@ -50,7 +50,7 @@ public sealed class MaterialStyle
 		{
 			Tint = o.Tint ?? "",
 			TintStrength = o.TintStrength,
-			Scale = o.Scale,
+			Scale = o.PatternScale,
 			RotationDeg = o.Rotation,
 			RoughnessShift = o.RoughnessShift,
 			Relief = o.Relief,

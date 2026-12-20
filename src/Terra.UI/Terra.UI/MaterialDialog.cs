@@ -127,7 +127,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 	{
 		return new MaterialOptions
 		{
-			Material = o.Material, Scale = o.Scale, Rotation = o.Rotation, Tint = o.Tint, TintStrength = o.TintStrength, RoughnessShift = o.RoughnessShift, Relief = o.Relief, TextureSize = o.TextureSize, VaryPerObject = o.VaryPerObject, AutoPick = o.AutoPick, SplitPickedFaces = o.SplitPickedFaces, Seed = o.Seed, Sky = o.Sky, SkyWidth = o.SkyWidth, SkyExposure = o.SkyExposure, SkyLighting = o.SkyLighting
+			Material = o.Material, PatternScale = o.PatternScale, Rotation = o.Rotation, Tint = o.Tint, TintStrength = o.TintStrength, RoughnessShift = o.RoughnessShift, Relief = o.Relief, TextureSize = o.TextureSize, VaryPerObject = o.VaryPerObject, AutoPick = o.AutoPick, SplitPickedFaces = o.SplitPickedFaces, Seed = o.Seed, Sky = o.Sky, SkyWidth = o.SkyWidth, SkyExposure = o.SkyExposure, SkyLighting = o.SkyLighting
 		};
 	}
 
@@ -400,7 +400,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		_loading = true;
 		try
 		{
-			_scale.Value = DialogModel.SliderFromScale(o.Scale);
+			_scale.Value = DialogModel.SliderFromScale(o.PatternScale);
 			_rotation.Value = (int)Math.Round(Math.Max(-180.0, Math.Min(180.0, o.Rotation)));
 			_rough.Value = DialogModel.SliderFromRoughness(o.RoughnessShift);
 			_relief.Value = DialogModel.SliderFromRelief(o.Relief);
@@ -434,7 +434,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		{
 			return;
 		}
-		_o.Scale = DialogModel.ScaleFromSlider(_scale.Value);
+		_o.PatternScale = DialogModel.ScaleFromSlider(_scale.Value);
 		_o.Rotation = _rotation.Value;
 		_o.RoughnessShift = DialogModel.RoughnessFromSlider(_rough.Value);
 		_o.Relief = DialogModel.ReliefFromSlider(_relief.Value);

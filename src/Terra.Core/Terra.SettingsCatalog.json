@@ -6908,7 +6908,7 @@
    }
   },
   {
-   "path": "Materials.Scale",
+   "path": "Materials.PatternScale",
    "step": "Model.Style",
    "tier": "common",
    "en": {

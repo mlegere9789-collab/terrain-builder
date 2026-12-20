@@ -295,7 +295,7 @@ public class TextureTests
 	[Fact]
 	public void OptionsConvertToStyle()
 	{
-		MaterialOptions o = new MaterialOptions { Scale = 2, Rotation = 30, Tint = "#112233", TintStrength = 0.3, TextureSize = MaterialTextureSize.Px512, Seed = 5, VaryPerObject = false, Relief = 2, RoughnessShift = -0.1 };
+		MaterialOptions o = new MaterialOptions { PatternScale = 2, Rotation = 30, Tint = "#112233", TintStrength = 0.3, TextureSize = MaterialTextureSize.Px512, Seed = 5, VaryPerObject = false, Relief = 2, RoughnessShift = -0.1 };
 		MaterialStyle s = MaterialStyle.From(o);
 		Assert.Equal(512, s.Size);
 		Assert.Equal(2.0, s.Scale);

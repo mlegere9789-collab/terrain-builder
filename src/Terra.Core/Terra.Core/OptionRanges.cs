@@ -49,7 +49,7 @@ public static class OptionRanges
 		["Texture.ImageryResolution"] = R(0.05, 10.0, "m/px", off: false, "IGN orthophotographs are 0.2 m; finer values only enlarge them"),
 		["Verify.Tolerance"] = R(0.0, 1E-06, "m"),
 		["Verify.RebuildCheckMaxNodes"] = R(1000.0, 1000000000.0, "nodes"),
-		["Materials.Scale"] = R(0.05, 20.0, "", off: false, "1 = true size; 2 = twice as big"),
+		["Materials.PatternScale"] = R(0.05, 20.0, "", off: false, "1 = true size; 2 = twice as big"),
 		["Materials.Rotation"] = R(-360.0, 360.0, "degrees"),
 		["Materials.TintStrength"] = R(0.0, 1.0),
 		["Materials.RoughnessShift"] = R(-0.5, 0.5),

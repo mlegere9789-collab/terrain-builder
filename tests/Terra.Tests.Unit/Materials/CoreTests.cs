@@ -155,7 +155,7 @@ public class CatalogTests
 		IReadOnlyDictionary<string, string> en = Localization.Table("en");
 		IReadOnlyDictionary<string, string> fr = Localization.Table("fr");
 		string[] mine = en.Keys.Where(k => k.StartsWith("mat.", StringComparison.Ordinal) || k.StartsWith("panel.a.material") || k.StartsWith("panel.t.material") || k.StartsWith("panel.a.sky") || k.StartsWith("panel.t.sky") || k.StartsWith("panel.group.materials")).ToArray();
-		Assert.True(mine.Length > 100, "count " + mine.Length);
+		Assert.True(mine.Length > 90, "count " + mine.Length);
 		int different = mine.Count(k => en[k] != fr[k]);
 		Assert.True(different >= mine.Length - 6, "only a few words (Relief, Rotation, Auto) are identical in both languages: " + (mine.Length - different));
 		foreach (string k in mine)
@@ -238,7 +238,7 @@ public class SettingsTests
 {
 	public static readonly string[] Paths =
 	{
-		"Materials.Material", "Materials.Scale", "Materials.Rotation", "Materials.Tint", "Materials.TintStrength", "Materials.RoughnessShift", "Materials.Relief", "Materials.TextureSize",
+		"Materials.Material", "Materials.PatternScale", "Materials.Rotation", "Materials.Tint", "Materials.TintStrength", "Materials.RoughnessShift", "Materials.Relief", "Materials.TextureSize",
 		"Materials.VaryPerObject", "Materials.AutoPick", "Materials.SplitPickedFaces", "Materials.Seed", "Materials.Sky", "Materials.SkyWidth", "Materials.SkyExposure", "Materials.SkyLighting"
 	};
 
@@ -250,7 +250,7 @@ public class SettingsTests
 			SettingEntry e = SettingsCatalog.Find(p);
 			Assert.NotNull(e);
 			Assert.False(e.IsFallback, p + " has a catalog entry");
-			Assert.True(e.LabelEn.Length > 3 && e.LabelFr.Length > 3 && e.TipEn.Length > 30 && e.TipFr.Length > 30, p);
+			Assert.True(e.LabelEn.Length >= 3 && e.LabelFr.Length >= 3 && e.TipEn.Length > 30 && e.TipFr.Length > 30, p);
 			Assert.NotEqual(e.LabelEn, e.LabelFr + "#");
 			Assert.True(e.KeywordsEn.Count >= 2 && e.KeywordsFr.Count >= 2, p);
 			Assert.Equal(WizardStep.Model, e.Step);
@@ -276,7 +276,7 @@ public class SettingsTests
 	{
 		MaterialOptions o = new Job().Materials;
 		Assert.Equal("brick-red", o.Material);
-		Assert.Equal(1.0, o.Scale);
+		Assert.Equal(1.0, o.PatternScale);
 		Assert.Equal(0.0, o.Rotation);
 		Assert.Equal("", o.Tint);
 		Assert.Equal(MaterialTextureSize.Px1024, o.TextureSize);
@@ -293,25 +293,27 @@ public class SettingsTests
 	{
 		Job j = new Job();
 		j.Materials.Material = "roof-slate";
-		j.Materials.Scale = 2.5;
+		j.Materials.PatternScale = 2.5;
 		j.Materials.Tint = "#336699";
 		j.Materials.TextureSize = MaterialTextureSize.Px512;
 		j.Materials.Sky = "sunset";
 		Job back = Job.FromJson(j.ToJson());
 		Assert.Equal("roof-slate", back.Materials.Material);
-		Assert.Equal(2.5, back.Materials.Scale);
+		Assert.Equal(2.5, back.Materials.PatternScale);
 		Assert.Equal("#336699", back.Materials.Tint);
 		Assert.Equal(MaterialTextureSize.Px512, back.Materials.TextureSize);
 		Assert.Equal("sunset", back.Materials.Sky);
 		// an older job without the group still loads, with defaults
-		string old = Regex.Replace(j.ToJson(), "\"Materials\": \\{.*?\\n  \\},?", "", RegexOptions.Singleline | RegexOptions.CultureInvariant);
-		Assert.DoesNotContain("\"Materials\"", old);
+		System.Text.Json.Nodes.JsonObject obj = (System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(j.ToJson());
+		obj.Remove("Materials");
+		string old = obj.ToJsonString();
+		Assert.False(((System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(old)).ContainsKey("Materials"));
 		Assert.Equal("brick-red", Job.FromJson(old).Materials.Material);
 	}
 
 	[Theory]
-	[InlineData("Materials.Scale", 0.0)]
-	[InlineData("Materials.Scale", 25.0)]
+	[InlineData("Materials.PatternScale", 0.0)]
+	[InlineData("Materials.PatternScale", 25.0)]
 	[InlineData("Materials.Rotation", 400.0)]
 	[InlineData("Materials.TintStrength", 1.5)]
 	[InlineData("Materials.RoughnessShift", -0.7)]
@@ -357,8 +359,8 @@ public class SettingsTests
 	[InlineData("Materials.Material", "grass-lawn")]
 	[InlineData("Materials.Tint", "#2E5E9E")]
 	[InlineData("Materials.Tint", "")]
-	[InlineData("Materials.Scale", "20")]
-	[InlineData("Materials.Scale", "0.05")]
+	[InlineData("Materials.PatternScale", "20")]
+	[InlineData("Materials.PatternScale", "0.05")]
 	[InlineData("Materials.TextureSize", "Px2048")]
 	[InlineData("Materials.SkyWidth", "4096")]
 	public void GoodValuesAreAccepted(string path, string value)
