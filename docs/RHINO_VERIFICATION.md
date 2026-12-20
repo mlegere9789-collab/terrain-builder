@@ -162,6 +162,11 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 **Send back:** the command-line text and the Undo list before and after.
 
+### CO-19. Command-line options in your language
+
+**Do and expect:** Start Rhino in French. Run `TerrainBuild`: the prompt, the lines it prints and the option names are in French (for example *Zone*, *ErreurMax*, *Solide*, *Courbes*, and *Oui* or *Non* after an option), and Enter starts the build. Type the first letters of a French option name to choose it. Then run the same command from a macro with the English names: `-_TerrainBuild Area ...` or `-_TerrainSet Surface.MaxError=0.05` still works, because the English name is always accepted. Do the same in an English Rhino: the names are the English ones. Option names have only letters and digits, no accents.
+
+**Send back:** a screenshot of the `TerrainBuild` prompt in French, and yes/no for the macro with English names.
 
 ## Any place on Earth: the *Where?* box, `TerrainLocate`, `TerrainProviders` (AP)
 
