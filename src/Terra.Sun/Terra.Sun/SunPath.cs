@@ -8,11 +8,11 @@ namespace Terra.Sun;
 /// <summary>How the sky hemisphere is flattened onto a disc of radius 1 with north up and east to the right (as a map of the ground seen from above).</summary>
 public enum SkyProjection
 {
-	/// <summary>Radius proportional to the zenith angle (equal spacing of elevations).</summary>
-	Equidistant,
 	/// <summary>Stereographic: radius = tan(zenith / 2); conformal, shapes are preserved, the horizon is at radius 1.</summary>
 	Stereographic,
-	/// <summary>Orthographic: radius = cos(elevation), as the sky looks from the side.</summary>
+	/// <summary>Radius proportional to the zenith angle (equal spacing of elevations).</summary>
+	Equidistant,
+	/// <summary>Orthographic: radius = sin(zenith) = cos(elevation), as the sky looks from the side.</summary>
 	Orthographic,
 }
 

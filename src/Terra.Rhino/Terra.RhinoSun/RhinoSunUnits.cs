@@ -2,7 +2,7 @@ using Rhino;
 
 namespace Terra.RhinoSun;
 
-/// <summary>Metres per model unit for the document's unit system, from a fixed table (never from RhinoMath.UnitScale, so that the value is the same in every Rhino version and testable without Rhino).</summary>
+/// <summary>Metres per model unit for the document's unit system, from a fixed table (never from the RhinoCommon scale helper, so that the value is the same in every Rhino version and testable without Rhino).</summary>
 public static class RhinoSunUnits
 {
 	/// <summary>Metres in one unit of the system; 1 for None/Unset or any system not in the table.</summary>

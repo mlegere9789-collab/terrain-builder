@@ -7,15 +7,15 @@ namespace Terra.Sun;
 /// <summary>The colour scale of sun-hour maps and shadow shading, and the "nice" class limits of their legend.</summary>
 public static class SunColors
 {
-	// dark blue (no sun) - teal - yellow - orange - red (most sun); chosen to stay distinguishable in grayscale and for the common colour-vision deficiencies (luminance rises monotonically)
+	// deep blue (no sun) - blue - green - yellow - pale yellow (most sun). The luminance rises monotonically, so the map still reads in grayscale and for the common colour-vision deficiencies.
 	private static readonly double[] Stops = { 0.0, 0.25, 0.5, 0.75, 1.0 };
 	private static readonly int[][] Rgb =
 	{
-		new[] { 28, 40, 110 },
-		new[] { 40, 120, 160 },
-		new[] { 250, 220, 90 },
-		new[] { 245, 150, 50 },
-		new[] { 200, 50, 30 },
+		new[] { 25, 30, 90 },
+		new[] { 45, 110, 170 },
+		new[] { 110, 190, 120 },
+		new[] { 245, 215, 80 },
+		new[] { 255, 245, 190 },
 	};
 
 	/// <summary>Colour for a value between 0 and 1.</summary>
