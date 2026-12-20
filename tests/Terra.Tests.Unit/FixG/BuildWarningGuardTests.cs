@@ -65,7 +65,7 @@ public sealed class BuildWarningGuardTests
 	public void TheRhinoProjectNoLongerReferencesTheSameDrawingPackageTwice()
 	{
 		string csproj = Read("src/Terra.Rhino/Terra.Rhino.csproj");
-		Assert.Equal(1, Regex.Matches(csproj, "Include=\"System.Drawing.Common\"").Count);
+		Assert.Single(Regex.Matches(csproj, "Include=\"System.Drawing.Common\""));
 	}
 
 	[Fact]
