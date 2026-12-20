@@ -11,6 +11,7 @@ public sealed class TreeSlot
 
 	public Fl.TreeSpec Spec { get; set; }
 
+	/// <summary>Position and rotation of the tree in metres, without the scale that brings the shared mesh to the exact height.</summary>
 	public Mat4 Transform { get; set; }
 
 	public string Source { get; set; } = "";
@@ -52,8 +53,8 @@ public static class SceneSeasons
 				Fl.TreeSpec spec = t.Spec.Clone();
 				spec.Date = place.Local.Date;
 				spec.Latitude = place.Latitude;
-				int mesh = b.TreeMesh(spec);
-				c.Instances[t.InstanceIndex] = new SceneInstance { Mesh = mesh, Transform = t.Transform, Name = spec.SpeciesId, Source = t.Source };
+				int mesh = b.TreeMeshQuantised(spec, out double scale);
+				c.Instances[t.InstanceIndex] = new SceneInstance { Mesh = mesh, Transform = t.Transform * Mat4.Scale(scale, scale, scale), Name = spec.SpeciesId, Source = t.Source };
 			}
 		}
 		if (grass)

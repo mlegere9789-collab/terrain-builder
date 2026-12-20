@@ -171,21 +171,7 @@ public static class SeasonLook
 			return;
 		}
 		SceneMaterial mat = scene.Materials[bestMat];
-		Col c = mat.BaseColor;
-		if (mat.AlbedoTexture >= 0)
-		{
-			SceneTexture t = scene.Textures[mat.AlbedoTexture];
-			double r = 0, g = 0, b = 0;
-			int n = Math.Max(1, t.Width * t.Height / 64);
-			for (int i = 0; i < n; i++)
-			{
-				int p = (i * 64 % (t.Width * t.Height)) * t.Channels;
-				r += Rm.SrgbToLinear(t.Data[p] / 255.0);
-				g += Rm.SrgbToLinear(t.Data[p + 1] / 255.0);
-				b += Rm.SrgbToLinear(t.Data[p + 2] / 255.0);
-			}
-			c = new Col(c.R * r / n, c.G * g / n, c.B * b / n);
-		}
+		Col c = SceneBuilder.AverageColour(scene, mat);
 		double luma = Math.Max(c.Luma, 1e-3);
 		scene.Sky.GroundAlbedo = Rm.Clamp(luma * 1.6, 0.05, 0.9);
 		scene.Sky.GroundTint = c / luma;

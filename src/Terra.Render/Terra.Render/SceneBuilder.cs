@@ -85,12 +85,36 @@ public sealed class SceneBuilder
 		return d;
 	}
 
-	/// <summary>A very large flat ground (a few kilometres across) just below z, so that the land seems to go on to the horizon. It has a flat colour from the given library material and carries snow like the terrain.</summary>
+	/// <summary>The mean linear colour of a material as it looks: the base colour times the average of its colour texture, if it has one.</summary>
+	public static Col AverageColour(RenderScene scene, SceneMaterial m)
+	{
+		Col c = m.BaseColor;
+		if (m.AlbedoTexture >= 0 && m.AlbedoTexture < scene.Textures.Count)
+		{
+			SceneTexture t = scene.Textures[m.AlbedoTexture];
+			double r = 0, g = 0, bl = 0;
+			int pixels = t.Width * t.Height;
+			int n = Math.Max(1, pixels / 64);
+			for (int i = 0; i < n; i++)
+			{
+				int p = (i * 64 % pixels) * t.Channels;
+				r += Rm.SrgbToLinear(t.Data[p] / 255.0);
+				g += Rm.SrgbToLinear(t.Data[p + 1] / 255.0);
+				bl += Rm.SrgbToLinear(t.Data[p + 2] / 255.0);
+			}
+			c = new Col(c.R * r / n, c.G * g / n, c.B * bl / n);
+		}
+		return c;
+	}
+
+	/// <summary>A very large flat ground (a few kilometres across) just below z, so that the land seems to go on to the horizon. It has the average colour of the library material and carries snow and the seasonal tint like the terrain.</summary>
 	public SceneInstance AddGroundPlane(double z, double halfSizeMetres, string materialId = "grass-lawn")
 	{
+		int tm = Bank.FromLibrary(materialId);
 		Mat.PbrMaterial pm = Mat.MaterialLibrary.Get(materialId);
-		string key = "ground-plane:" + pm.Id;
-		int mi = Bank.Custom(key, () => new SceneMaterial { Name = "far-ground", TerraId = pm.Id, BaseColor = new Col(Rm.SrgbToLinear(pm.Color.R), Rm.SrgbToLinear(pm.Color.G), Rm.SrgbToLinear(pm.Color.B)), Roughness = Math.Max(0.8, pm.Roughness), SeasonalGround = materialId.StartsWith("grass-", StringComparison.Ordinal) });
+		Col average = AverageColour(Scene, Scene.Materials[tm]);
+		string key = "ground-plane:" + pm.Id + ":" + (Bank.UseTextures ? "t" : "f");
+		int mi = Bank.Custom(key, () => new SceneMaterial { Name = "far-ground", TerraId = pm.Id, BaseColor = average, Roughness = Scene.Materials[tm].Roughness, Sheen = Scene.Materials[tm].Sheen, SheenColor = Scene.Materials[tm].SheenColor, SheenRoughness = Scene.Materials[tm].SheenRoughness, SeasonalGround = materialId.StartsWith("grass-", StringComparison.Ordinal) });
 		SceneMesh m = Prims.Quad("far-ground", -halfSizeMetres, -halfSizeMetres, halfSizeMetres, halfSizeMetres, z, mi, SceneKind.Terrain);
 		m.Uv = null;
 		m.Backdrop = true;
@@ -333,11 +357,27 @@ public sealed class SceneBuilder
 		return mi;
 	}
 
-	/// <summary>Places a tree (rotated about Z by yawDeg) and returns its instance.</summary>
+	/// <summary>Trees are built at heights on a ladder of steps of 10 percent and scaled the last few percent by the instance, so that a forest of trees of many heights needs only a few meshes (and builds in seconds, not minutes).</summary>
+	public static double NominalHeight(double height)
+	{
+		double step = Math.Log(1.1);
+		return Math.Round(Math.Exp(Math.Round(Math.Log(Math.Max(height, 0.05)) / step) * step), 2);
+	}
+
+	/// <summary>The shared mesh of a tree of this look at the nearest rung of the height ladder, and the scale that brings it to the exact height.</summary>
+	public int TreeMeshQuantised(Fl.TreeSpec spec, out double scale)
+	{
+		Fl.TreeSpec q = spec.Clone();
+		q.Height = NominalHeight(spec.Height);
+		scale = spec.Height / q.Height;
+		return TreeMesh(q);
+	}
+
+	/// <summary>Places a tree (rotated about Z by yawDeg) and returns its instance. The mesh is shared with trees of nearly the same height.</summary>
 	public SceneInstance AddTree(Fl.TreeSpec spec, double x, double y, double z, double yawDeg = 0.0, string source = "")
 	{
-		int mesh = TreeMesh(spec);
-		Mat4 xf = Mat4.Translation(x, y, z) * Mat4.RotationZ(yawDeg * Rm.DegToRad);
+		int mesh = TreeMeshQuantised(spec, out double scale);
+		Mat4 xf = Mat4.Translation(x, y, z) * Mat4.RotationZ(yawDeg * Rm.DegToRad) * Mat4.Scale(scale, scale, scale);
 		return Scene.AddInstance(mesh, xf, spec.SpeciesId, source);
 	}
 

@@ -86,7 +86,7 @@ public static class SceneSource
 		double cell = Math.Max(4.0, Math.Max(x1 - x0, y1 - y0) / 40.0);
 		int nx = (int)Math.Ceiling((x1 - x0 + 2 * pad) / cell), ny = (int)Math.Ceiling((y1 - y0 + 2 * pad) / cell);
 		b.AddTerrain("ground", x0 - pad, y0 - pad, cell, nx, ny, (x, y) => z0 - 0.05, "grass-lawn");
-		b.AddGroundPlane(z0 - 0.3, 20000.0);
+		b.AddGroundPlane(z0 - 0.07, 20000.0);
 		b.AddCity(model, new CityLook { Windows = plan.Windows });
 		return scene;
 	}

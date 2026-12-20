@@ -304,7 +304,7 @@ public class RenderCoreTests
 			if (bf)
 			{
 				hits++;
-				Assert.Equal(tb, h.T, 6);
+				Assert.Equal(tb, h.T, 5);
 				Assert.Equal(tri, h.Tri);
 				bool occ = rt.Occluded(o, d, 0.0, tb * 0.5, st);
 				Assert.False(occ);

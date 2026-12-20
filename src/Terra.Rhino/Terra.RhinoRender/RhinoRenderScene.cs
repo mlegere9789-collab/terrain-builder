@@ -231,9 +231,9 @@ public static class RhinoRenderScene
 			spec.Date = c.Place.Local.Date;
 			spec.Latitude = c.Place.Latitude;
 			spec.Lod = c.Plan.Preset == QualityPreset.Draft ? TreeLod.Low : (c.Plan.Preset == QualityPreset.Good ? TreeLod.Medium : TreeLod.High);
-			int mesh = c.Builder.TreeMesh(spec);
+			int mesh = c.Builder.TreeMeshQuantised(spec, out double heightScale);
 			Mat4 metric = Metric(c, xf);
-			c.Builder.Scene.AddInstance(mesh, metric, spec.SpeciesId, inst.Id.ToString());
+			c.Builder.Scene.AddInstance(mesh, metric * Mat4.Scale(heightScale, heightScale, heightScale), spec.SpeciesId, inst.Id.ToString());
 			c.Trees.Add(new TreeSlot { InstanceIndex = c.Builder.Scene.Instances.Count - 1, Spec = spec, Transform = metric, Source = inst.Id.ToString() });
 			Track(c, new Point3d(xf.M03, xf.M13, xf.M23));
 			c.Objects++;
