@@ -18,5 +18,6 @@
     <ProjectReference Include="../Terra.Materials/Terra.Materials.csproj" />
     <ProjectReference Include="../Terra.Flora/Terra.Flora.csproj" />
     <ProjectReference Include="../Terra.City/Terra.City.csproj" />
+    <ProjectReference Include="../Terra.Figures/Terra.Figures.csproj" />
   </ItemGroup>
 </Project>
