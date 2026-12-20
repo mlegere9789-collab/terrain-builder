@@ -226,9 +226,22 @@ internal static class OpHelp
 		return q;
 	}
 
+	/// <summary>A number for a sentence: the decimal point is a mark that <see cref="Bilingual"/> turns into a point (English) or a comma (French). Only for text that is wrapped in a Bilingual.</summary>
 	public static string Format(double v, int decimals = 2)
 	{
-		return Math.Round(v, decimals).ToString("0.##", CultureInfo.InvariantCulture);
+		return Math.Round(v, decimals).ToString("0.##", CultureInfo.InvariantCulture).Replace('.', Bilingual.DecimalMark);
+	}
+
+	/// <summary>A quantity as the person wrote it, for a question: the digits as typed (decimal comma in French) and the unit in the language of the sentence ("-3 years" / "-3 ans").</summary>
+	public static string QuantityText(Quantity q, bool fr)
+	{
+		string digits = q.Text.Length > 0 ? q.Text : TextTools.Num(q.Value);
+		if (fr)
+		{
+			digits = digits.Replace('.', ',');
+		}
+		string unit = fr ? UnitTable.LocalName(q.UnitText) : q.UnitText;
+		return digits + (unit.Length > 0 ? " " + unit : "");
 	}
 
 	public static string Metres(double v, bool fr)

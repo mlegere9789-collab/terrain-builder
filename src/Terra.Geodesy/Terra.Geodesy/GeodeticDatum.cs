@@ -14,6 +14,12 @@ public sealed record GeodeticDatum(string Name, Ellipsoid Ellipsoid, double Prim
 	/// <summary>Area-aware shifts to WGS 84 (registry datums), in PROJ's order; null for datums defined by a WKT / PROJ string.</summary>
 	public IReadOnlyList<DatumOperation>? Operations { get; init; }
 
+	/// <summary>
+	/// How many of <see cref="Operations"/> (from the start) are the list PROJ gives for the CRS this datum object belongs to (restricted and sorted by that CRS's area of use);
+	/// the others are only used where none of those covers a point (a point outside the CRS's area of use). -1 = all of them.
+	/// </summary>
+	public int PrimaryOperationCount { get; init; } = -1;
+
 	/// <summary>True when there is any shift to WGS 84 (single or area-aware).</summary>
 	public bool HasShift
 	{
@@ -47,10 +53,10 @@ public sealed record GeodeticDatum(string Name, Ellipsoid Ellipsoid, double Prim
 		}
 	}
 
-	/// <summary>The shift that applies at this position (degrees), or null when no known operation covers it (a ballpark, zero shift, applies then).</summary>
+	/// <summary>The shift that applies at this position (degrees), or null when no known operation covers it (a ballpark applies then: the latitude and longitude are kept).</summary>
 	public DatumOperation? Resolve(double lonDeg, double latDeg)
 	{
-		return (Operations == null || Operations.Count == 0) ? null : DatumOperation.Select(Operations, lonDeg, latDeg);
+		return (Operations == null || Operations.Count == 0) ? null : DatumOperation.Select(Operations, lonDeg, latDeg, PrimaryOperationCount);
 	}
 
 	public static readonly GeodeticDatum Wgs84 = new GeodeticDatum("World Geodetic System 1984", Terra.Geodesy.Ellipsoid.Wgs84, 0.0, HelmertShift.Identity);
@@ -78,5 +84,6 @@ public sealed record GeodeticDatum(string Name, Ellipsoid Ellipsoid, double Prim
 		PrimeMeridianDeg = original.PrimeMeridianDeg;
 		ToWgs84 = original.ToWgs84;
 		Operations = original.Operations;
+		PrimaryOperationCount = original.PrimaryOperationCount;
 	}
 }

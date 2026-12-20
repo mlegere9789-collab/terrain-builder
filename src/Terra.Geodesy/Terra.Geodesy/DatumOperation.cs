@@ -27,6 +27,13 @@ public sealed class DatumOperation
 
 	public bool IsPriority { get; }
 
+	/// <summary>PROJ's `exact` Helmert: the full rotation matrix instead of the small-angle form (operations with rotations of hundreds of arc-seconds, such as the Saba and Sint Eustatius shifts).</summary>
+	public bool IsExact { get; }
+
+	private readonly double[] _m = new double[9];
+
+	private readonly double[] _mInv = new double[9];
+
 	internal double PseudoArea { get; }
 
 	public double AccuracyM => (Accuracy < 0.0) ? double.NaN : Accuracy;
@@ -39,6 +46,7 @@ public sealed class DatumOperation
 		Kind = kind;
 		IsOffshore = (flags & 1) != 0;
 		IsPriority = (flags & 2) != 0;
+		IsExact = (flags & 4) != 0;
 		Shift = shift with
 		{
 			Note = name,
@@ -53,6 +61,75 @@ public sealed class DatumOperation
 			e += 2.0 * Math.PI;
 		}
 		PseudoArea = (e - w) * (Math.Sin(n) - Math.Sin(s));
+		BuildMatrix();
+	}
+
+	/// <summary>
+	/// The matrix of PROJ's `exact` Helmert, (1 + ds) Rz.Ry.Rx (position-vector convention), and its inverse (the transposed rotation over 1 + ds: exact).
+	/// The other operations use <see cref="HelmertShift"/> as it is: its forward is the small-angle form and its inverse the transposed matrix, which is what EPSG and PROJ define
+	/// (so the result equals PROJ's; for rotations of tens of arc-seconds a round trip is open by the size of the squared rotation, about 0.1 m, inside the stated accuracy).
+	/// </summary>
+	private void BuildMatrix()
+	{
+		if (!IsExact)
+		{
+			return;
+		}
+		const double arcSec = 4.84813681109536E-06;
+		double rx = Shift.Rx * arcSec;
+		double ry = Shift.Ry * arcSec;
+		double rz = Shift.Rz * arcSec;
+		double k = 1.0 + Shift.Ds * 1E-06;
+		double cx = Math.Cos(rx), sx = Math.Sin(rx), cy = Math.Cos(ry), sy = Math.Sin(ry), cz = Math.Cos(rz), sz = Math.Sin(rz);
+		double[] r = new double[9]
+		{
+			cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx,
+			sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx,
+			-sy, cy * sx, cy * cx
+		};
+		for (int i = 0; i < 9; i++)
+		{
+			_m[i] = k * r[i];
+		}
+		for (int row = 0; row < 3; row++)
+		{
+			for (int col = 0; col < 3; col++)
+			{
+				_mInv[row * 3 + col] = r[col * 3 + row] / k;
+			}
+		}
+	}
+
+	/// <summary>Applies the operation (datum ellipsoid to WGS 84, geocentric metres).</summary>
+	public void Forward(ref double x, ref double y, ref double z)
+	{
+		if (!IsExact)
+		{
+			Shift.Forward(ref x, ref y, ref z);
+			return;
+		}
+		double nx = Shift.Tx + _m[0] * x + _m[1] * y + _m[2] * z;
+		double ny = Shift.Ty + _m[3] * x + _m[4] * y + _m[5] * z;
+		double nz = Shift.Tz + _m[6] * x + _m[7] * y + _m[8] * z;
+		x = nx;
+		y = ny;
+		z = nz;
+	}
+
+	/// <summary>The inverse of <see cref="Forward"/> (PROJ's: exact for an exact Helmert, the transposed small-angle matrix otherwise).</summary>
+	public void Inverse(ref double x, ref double y, ref double z)
+	{
+		if (!IsExact)
+		{
+			Shift.Inverse(ref x, ref y, ref z);
+			return;
+		}
+		double px = x - Shift.Tx;
+		double py = y - Shift.Ty;
+		double pz = z - Shift.Tz;
+		x = _mInv[0] * px + _mInv[1] * py + _mInv[2] * pz;
+		y = _mInv[3] * px + _mInv[4] * py + _mInv[5] * pz;
+		z = _mInv[6] * px + _mInv[7] * py + _mInv[8] * pz;
 	}
 
 	/// <summary>Does the area of use contain this position (degrees)?  Antimeridian-aware.</summary>
@@ -103,12 +180,26 @@ public sealed class DatumOperation
 		return new double[2] { lon, (area[1] + area[3]) / 2.0 };
 	}
 
-	/// <summary>Port of the selection rule of PROJ's pj_get_suggested_operation (src/4D_api.cpp).</summary>
-	internal static DatumOperation? Select(System.Collections.Generic.IReadOnlyList<DatumOperation> ops, double lonDeg, double latDeg)
+	/// <summary>
+	/// Port of the selection rule of PROJ's pj_get_suggested_operation (src/4D_api.cpp).  The first <paramref name="primary"/> operations are PROJ's list for the CRS;
+	/// the rest (a second tier, in the datum's own order) is only consulted when none of them covers the point.  primary &lt; 0 = all are primary.
+	/// </summary>
+	internal static DatumOperation? Select(System.Collections.Generic.IReadOnlyList<DatumOperation> ops, double lonDeg, double latDeg, int primary = -1)
+	{
+		int n = (primary < 0 || primary > ops.Count) ? ops.Count : primary;
+		DatumOperation first = SelectRange(ops, lonDeg, latDeg, 0, n);
+		if (first != null || n >= ops.Count)
+		{
+			return first;
+		}
+		return SelectRange(ops, lonDeg, latDeg, n, ops.Count);
+	}
+
+	private static DatumOperation? SelectRange(System.Collections.Generic.IReadOnlyList<DatumOperation> ops, double lonDeg, double latDeg, int from, int to)
 	{
 		DatumOperation best = null;
 		double bestAccuracy = double.MaxValue;
-		for (int i = 0; i < ops.Count; i++)
+		for (int i = from; i < to; i++)
 		{
 			DatumOperation op = ops[i];
 			if (!op.Contains(lonDeg, latDeg))

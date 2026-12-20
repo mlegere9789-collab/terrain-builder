@@ -12,7 +12,7 @@ public static class CrsParser
 		["LAMBERT93"] = "EPSG:2154",
 		["LAMBERT-93"] = "EPSG:2154",
 		["L93"] = "EPSG:2154",
-		["RGF93"] = "EPSG:2154",
+		["RGF93"] = "EPSG:4171",
 		["LAMBERT 93"] = "EPSG:2154",
 		["WGS84"] = "EPSG:4326",
 		["WGS 84"] = "EPSG:4326",
