@@ -178,7 +178,7 @@ public sealed class TerrainGarden : TerraCommand
 		}, delegate(WorkProgress p) { return p.Step == "ground" ? PlantsText.F("plants.cmd.ground", Math.Max(1, p.Done), Math.Max(1, p.Total)) : PlantsText.F("plants.cmd.working", p.Done, p.Total); });
 		GardenPlan plan = g.Plan;
 		string bedId = Guid.NewGuid().ToString("N").Substring(0, 12);
-		uint undo = doc.BeginUndoRecord(Loc.T("plants.cmd.undo"));
+		uint undo = UndoRecord.Begin(doc, "plants.cmd.undo");
 		int created = 0;
 		try
 		{

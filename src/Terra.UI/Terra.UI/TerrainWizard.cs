@@ -2051,6 +2051,48 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 	}
 
+	private readonly List<FindDataBlock> _findBlocks = new List<FindDataBlock>();
+
+	/// <summary>The stored Online data switch, read and written by the plug-in (the wizard has no settings of its own).</summary>
+	public Func<bool>? OnlineDataGet { get; set; }
+
+	public Action<bool>? OnlineDataSet { get; set; }
+
+	private FindDataBlock MakeFindDataBlock()
+	{
+		FindDataBlock block = new FindDataBlock(() => OnlineDataGet?.Invoke() ?? false, delegate(bool on)
+		{
+			OnlineDataSet?.Invoke(on);
+			RefreshFindData();
+		}, delegate
+		{
+			Finish(WizardAction.FindData);
+		}, delegate
+		{
+			Finish(WizardAction.Download);
+		});
+		_findBlocks.Add(block);
+		return block;
+	}
+
+	/// <summary>Redraws the data cards' "find data" blocks for the job and the files now (QC-4 M-4).</summary>
+	private void RefreshFindData()
+	{
+		bool hasData = ((Collection<IListItem>)(object)((ListControl)_files).Items).Count > 0 || ((Collection<IListItem>)(object)((ListControl)_photos).Items).Count > 0;
+		foreach (FindDataBlock block in _findBlocks)
+		{
+			block.Update(_r.Job, hasData);
+		}
+	}
+
+	/// <summary>The name of an area shape in the language of the wizard (Rectangle, Circle, Polygon).</summary>
+	private static string ShapeWord(AoiShape shape)
+	{
+		string key = shape.ToString().ToLowerInvariant();
+		string word = Loc.T(key == "rectangle" ? "rect" : key);
+		return word == key || word == "rect" ? shape.ToString() : word;
+	}
+
 	private void ShowAllSettings()
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
@@ -2082,41 +2124,9 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
 		if (Collect())
 		{
-			SettingsPanel settingsPanel = new SettingsPanel(_r.Job);
-			Dialog dlg = new Dialog
-			{
-				Title = Loc.T("all.settings.list"),
-				Resizable = true,
-				Padding = (Padding)(8),
-				Content = (Control)(object)settingsPanel,
-				MinimumSize = new Size(640, 420)
-			};
-			Button val = new Button
-			{
-				Text = Loc.T("close")
-			};
-			val.Click += delegate
-			{
-				((Window)dlg).Close();
-			};
-			Dialog obj = dlg;
-			TableLayout val2 = new TableLayout();
-			val2.Spacing = new Size(4, 6);
-			val2.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
-			{
-				new TableCell((Control)(object)settingsPanel, true)
-			})
-			{
-				ScaleHeight = true
-			});
-			val2.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
-			{
-				new TableCell((Control)(object)val, false)
-			}));
-			((Panel)obj).Content = (Control)(object)val2;
-			RectangleF workingArea = (((Window)this).Screen ?? Screen.PrimaryScreen).WorkingArea;
-			((Control)dlg).Size = new Size((int)Math.Min(900f, workingArea.Width - 80f), (int)Math.Min(640f, workingArea.Height - 120f));
-			dlg.ShowModal((Control)(object)this);
+			SettingsDialog settingsDialog = new SettingsDialog(_r.Job, this, withMore: false);
+			SettingsPanel settingsPanel = settingsDialog.Panel;
+			settingsDialog.ShowModal((Control)(object)this);
 			if (!settingsPanel.Apply(out var changed))
 			{
 				((TextControl)_status).Text = settingsPanel.Error;
@@ -3072,7 +3082,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				Changed();
 			}));
 		_redetailEntries.Set(from z in _redetailList.ToList()
-			select ((string, Action))(System.FormattableString.Invariant($"{z.Name}  ({((z.Region != null) ? z.Region.Shape.ToString() : "")}, {WizardUi.DetailName(WizardUi.DetailOf(z.FineError, e), Loc.French)}, e = {z.FineError:0.###} m)"), delegate
+			select ((string, Action))(System.FormattableString.Invariant($"{z.Name}  ({((z.Region != null) ? ShapeWord(z.Region.Shape) : "")}, {WizardUi.DetailName(WizardUi.DetailOf(z.FineError, e), Loc.French)}, e = {z.FineError:0.###} m)"), delegate
 			{
 				_redetailList.Remove(z);
 				RefreshExtras();
@@ -3505,15 +3515,6 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			Text = Loc.T("remove")
 		};
-		Button val5 = new Button
-		{
-			Text = Loc.T("download.tiles"),
-			ToolTip = Loc.T("download.tiles.tip")
-		};
-		val5.Click += delegate
-		{
-			Finish(WizardAction.Download);
-		};
 		((TextControl)_ingestCancel).Text = Loc.T("ingest.cancel");
 		_ingestCancel.Click += delegate
 		{
@@ -3609,7 +3610,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			new TableCell((Control)(object)val7, false)
 		}));
 		TableLayout val9 = val8;
-		TableLayout val10 = FormLayout.Column(FormLayout.Bar((Control)val, (Control)val2, (Control)val3, (Control)val4, (Control)val5), FormLayout.Bar((Control)new Label
+		TableLayout val10 = FormLayout.Column((Control)MakeFindDataBlock(), FormLayout.Bar((Control)val, (Control)val2, (Control)val3, (Control)val4), FormLayout.Bar((Control)new Label
 		{
 			Text = Loc.T("recent"),
 			VerticalAlignment = (VerticalAlignment)1
@@ -4042,7 +4043,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				}
 				catch (Exception ex2) when (((ex2 is IOException || ex2 is UnauthorizedAccessException || ex2 is InvalidDataException || ex2 is TerraException) ? 1 : 0) != 0)
 				{
-					fileStatus = new FileStatus("BLOCK", "cannot be read", "", "", ex2.Message);
+					fileStatus = new FileStatus("BLOCK", Loc.T("file.cannotread"), "", "", ex2.Message);
 				}
 				DataFileInfo dataFileInfo = null;
 				try
@@ -4159,6 +4160,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 		((TextControl)_quickSummary).Text = ((list.Count == 0) ? Loc.T("quick.nodata") : (((dataSummaryResult.Headline.Count > 0) ? dataSummaryResult.Headline[0] : "") + ((dataSummaryResult.Failures.Count > 0) ? ("  (" + dataSummaryResult.Failures.Count + " " + Loc.T("quick.unusable") + ")") : "")));
 		RefreshFirstRun();
+		RefreshFindData();
 		UpdateBuildState();
 	}
 
@@ -5427,7 +5429,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}));
 		TableLayout val7 = val6;
 		_quickAuditExp = Exp(Loc.T("audit.details"), expanded: false, () => (Control)(object)FormLayout.Column(FormLayout.Bar((Control)accept), (Control)_auditListQuick), bold: false);
-		Control val8 = Card("1", Loc.T("quick.card.data"), (Control)(object)FormLayout.Column(FormLayout.Bar((Control)val3, (Control)val4), (Control)_quickSummary, (Control)val7, (Control)_quickAuditExp));
+		Control val8 = Card("1", Loc.T("quick.card.data"), (Control)(object)FormLayout.Column(FormLayout.Bar((Control)val3, (Control)val4), (Control)MakeFindDataBlock(), (Control)_quickSummary, (Control)val7, (Control)_quickAuditExp));
 		Reg("quick-data", (Control)(object)_quickSummary);
 		ConfigureMap(_mapQuick);
 		Button val9 = new Button
@@ -5687,6 +5689,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				_quickSync = false;
 			}
 		}
+		RefreshFindData();
 		IReadOnlyList<ChangedSetting> readOnlyList = WizardModel.ChangedSettings(_r.Job);
 		((TextControl)_quickDiffer).Text = WizardModel.DifferSentence(readOnlyList.Count, Loc.French);
 		((Control)_quickResetBtn).Enabled = readOnlyList.Count > 0;

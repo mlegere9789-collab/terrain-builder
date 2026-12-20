@@ -20,7 +20,8 @@ public static class RhinoUnits
 	public static double UnitsPerMetre(UnitSystem us, out bool assumed)
 	{
 		assumed = false;
-		if (us == UnitSystem.None || us == UnitSystem.Unset || us == UnitSystem.Angstroms || us == UnitSystem.Nanometers)
+		// "custom units" carry their scale in the document, which this overload cannot see: the document overload reads it; here the unit is unknown and metres are assumed, loudly
+		if (us == UnitSystem.None || us == UnitSystem.Unset || us == UnitSystem.Angstroms || us == UnitSystem.Nanometers || us == UnitSystem.CustomUnits)
 		{
 			assumed = true;
 			return 1.0;
@@ -42,7 +43,19 @@ public static class RhinoUnits
 			assumed = false;
 			return 1.0;
 		}
+		if (doc.ModelUnitSystem == UnitSystem.CustomUnits)
+		{
+			// the document's own scale ("1 unit = x metres"); never silently metres (QC-4 m-4)
+			bool read = doc.GetCustomUnitSystem(true, out string _, out double metresPerCustomUnit);
+			return FloraUnits.UnitsPerMetreOfCustom(read, metresPerCustomUnit, out assumed);
+		}
 		return UnitsPerMetre(doc.ModelUnitSystem, out assumed);
+	}
+
+	/// <summary>Metres in one model unit of the document (the document's own scale for custom units).</summary>
+	public static double MetresPerUnit(RhinoDoc doc)
+	{
+		return 1.0 / UnitsPerMetre(doc, out bool _);
 	}
 
 	/// <summary>Millimetres in one model unit (what the printer check needs). A unitless document is taken as metres.</summary>

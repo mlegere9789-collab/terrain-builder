@@ -6,6 +6,12 @@ namespace Terra.RhinoSun;
 public static class RhinoSunUnits
 {
 	/// <summary>Metres in one unit of the system; 1 for None/Unset or any system not in the table.</summary>
+	/// <summary>Metres in one model unit of the document, including the scale of custom units (QC-4 m-4).</summary>
+	public static double MetresPerUnit(RhinoDoc doc)
+	{
+		return Terra.RhinoBuild.RhinoUnits.MetresPerUnit(doc);
+	}
+
 	public static double MetresPerUnit(UnitSystem u)
 	{
 		// the one table of the plug-in (RhinoUnits); this class keeps its name for the sun code

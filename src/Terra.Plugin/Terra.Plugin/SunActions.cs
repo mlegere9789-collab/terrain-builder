@@ -81,7 +81,7 @@ internal static class SunActions
 		{
 			return Result.Failure;
 		}
-		uint undo = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.sun"));
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.sun");
 		try
 		{
 			switch (action)
@@ -140,7 +140,7 @@ internal static class SunActions
 		Vec3 min, max;
 		Bounds(meshes, out min, out max);
 		bool any = meshes.Count > 0;
-		double diag = any ? (max - min).Length : 10.0 / Math.Max(1e-9, RhinoSunUnits.MetresPerUnit(doc.ModelUnitSystem));
+		double diag = any ? (max - min).Length : 10.0 / Math.Max(1e-9, RhinoSunUnits.MetresPerUnit(doc));
 		Vec3 center = any ? new Vec3(0.5 * (min.X + max.X), 0.5 * (min.Y + max.Y), o.PathStyle == SunPathStyle.Dome ? 0.5 * (min.Z + max.Z) : min.Z) : new Vec3(0, 0, 0);
 		double radius = Math.Max(diag * 0.75, 1e-6);
 		int year = parsed.Date.Year;
@@ -231,7 +231,7 @@ internal static class SunActions
 			return Result.Nothing;
 		}
 		Vec3 dir = site.Frame.SunDirection(pos);
-		double units = RhinoSunUnits.MetresPerUnit(doc.ModelUnitSystem);
+		double units = RhinoSunUnits.MetresPerUnit(doc);
 		SceneStats stats = RhinoSunGeometry.Stats(casters, new TriMesh[0], SurfaceKind.All);
 		double cell = SunPlanner.CellFor(stats, o);
 		int ss = Math.Max(1, Math.Min(6, o.Supersample));
@@ -352,7 +352,7 @@ internal static class SunActions
 		List<SamplePoint> samples = work.Samples;
 		SunSchedule schedule = work.Schedule;
 		SunHoursResult result = work.Result;
-		double units = RhinoSunUnits.MetresPerUnit(doc.ModelUnitSystem);
+		double units = RhinoSunUnits.MetresPerUnit(doc);
 		Say(SunReport.Hours(result, samples, French));
 		foreach (string line in SunReport.HoursClasses(result, samples, units, French))
 		{

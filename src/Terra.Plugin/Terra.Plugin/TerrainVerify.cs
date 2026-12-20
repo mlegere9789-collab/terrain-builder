@@ -69,7 +69,7 @@ public sealed class TerrainVerify : TerraCommand
 			(elevationSource, auditReport, list2) = PipelineRunner.Prepare(job, BuildRunner.AuditOptionsFor(doc));
 			if (elevationSource == null)
 			{
-				throw new TerraException(Messages.E101("the source tiles cannot be used"));
+				throw new TerraException(Messages.E101(Terra.Core.Localization.T("cmd.verify.cantuse")));
 			}
 		}
 		catch (TerraException ex)
@@ -179,7 +179,7 @@ public sealed class TerrainVerify : TerraCommand
 					PlacementDeviation = auditReport?.PlacementDeviation,
 					SeamsExact = auditReport?.SeamsExact,
 					SeamRatioOk = (auditReport?.SeamRatioOk ?? true),
-					SeamDetail = (auditReport?.SeamDetail ?? "source snapshot embedded in the document"),
+					SeamDetail = (auditReport?.SeamDetail ?? Terra.Core.Localization.T("cmd.verify.snapshot")),
 					NodataNodes = num8,
 					ExpectGenusZero = (job.Solid.Enabled && job.Solid.Base != BaseType.Shell && aoi.Shape != AoiShape.Polygon),
 					ProductIsGround = !(auditReport?.Items.Any((AuditItem i) => i.Id == "A-06b" && i.Status == "WARN") ?? false),

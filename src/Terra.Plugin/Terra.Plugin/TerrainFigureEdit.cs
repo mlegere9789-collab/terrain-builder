@@ -62,7 +62,7 @@ public sealed class TerrainFigureEdit : TerraCommand
 		Transform old = inst.InstanceXform;
 		Point3d at = new Point3d(old.M03, old.M13, old.M23);
 		List<Msg> messages = new List<Msg>();
-		uint undo = doc.BeginUndoRecord("TerrainFigureEdit");
+		uint undo = UndoRecord.Begin(doc, "cmd.undo.figureedit");
 		try
 		{
 			// a new instance keeps the position and the height of the old one

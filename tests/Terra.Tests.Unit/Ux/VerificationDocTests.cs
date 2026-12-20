@@ -222,7 +222,7 @@ public sealed class VerificationDocTests
 		"All N checks passed", "N notes - review", "N file(s) in <folder>", "Planted N plants in the bed", "The garden calendar has N tasks", "swisstopo swissALTI3D ...: N tile(s), X MB",
 		"Found: Utrecht, NL - 52.09070, 5.12140 (known place, accurate to about 1.5 km)", "Country: Netherlands (NL)", "Automatic map zone: EPSG:32631 (WGS 84 / UTM zone 31N)",
 		"Source credit: Contains modified Copernicus DEM GLO-30 data ...", "Use the automatic map zone (EPSG:32632)", "Pays : Japon (JP)", "Zone de carte automatique",
-		"Checked: matches your data exactly", "within 5 cm of your data", "Same random seed", "Render and export", "Rendu et export", "New here? Type a place...",
+		"Checked: matches your data exactly", "within 5 cm of your data", "Rhino > Settings", "Undo TerrainBuild", "Custom units", "Same random seed", "Render and export", "Rendu et export", "New here? Type a place...",
 	};
 
 	[Fact]

@@ -76,7 +76,7 @@ public sealed class TerrainAnnotate : TerraCommand
 		using PipelineResult res = Quick.Surface(doc, job);
 		Ui.CurrentJob(doc, out string jid);
 		RhinoBuilders.UseStyle(job.Style);
-		uint num = doc.BeginUndoRecord(Terra.Core.Localization.T("cmd.undo.annotations"));
+		uint num = UndoRecord.Begin(doc, "cmd.undo.annotations");
 		List<Guid> list;
 		try
 		{

@@ -14,8 +14,8 @@ The Rhino parts of Terrain Builder were compiled against RhinoCommon 8.0.23304.9
 
 - Rhino 8 (Windows or Mac), with Terrain Builder installed (step CO-1), and the panel open: **Panels > Terrain Builder** (in a French Rhino: *Panneaux*).
 - A new file with **Document Properties > Units** set to metres, unless a step says otherwise.
-- **Small-screen test** (several steps ask for it): make the screen small and the text big, and check that nothing is cut off. Windows: *Settings > System > Display*, resolution 1366 x 768 and scale 150 %. Mac: *System Settings > Displays*, choose the *Larger text* scaled resolution. On any computer, even without changing the screen: in Rhino run `TerrainSettings` and set *TextSize* to 150 %, then shrink the window by hand to about 600 x 450. The whole window must stay on the screen, the content must scroll (a scroll bar) rather than be cut, and the buttons *Back*, *Next* and *Exit* must stay reachable.
-- The commands and windows follow Rhino's language; to test French start Rhino in French (*Tools > Options > Appearance > Language*, then restart).
+- **Small-screen test** (several steps ask for it): make the screen small and the text big, and check that nothing is cut off. Windows: *Settings > System > Display*, resolution 1366 x 768 and scale 150 %. Mac: *System Settings > Displays*, choose the *Larger text* scaled resolution. On any computer, even without changing the screen: in Rhino run `TerrainSettings`, press *Presets, log, text size and language...*, choose *TextSize* and set it to 150 %, then drag the edge of the wizard window to make it as small as it will go (its smallest size is 760 x 520 pixels, or 90 % of the screen when the screen is smaller; it does not shrink below that). The whole window must stay on the screen, the content must scroll (a scroll bar) rather than be cut, and the buttons *Back*, *Next* and *Exit* must stay reachable.
+- The commands and windows follow Rhino's language; to test French either run `TerrainSettings`, press *Presets, log, text size and language...*, choose *Language* and then *French* (no restart needed, the panel title changes at the next start), or start Rhino in French (Windows: *Tools > Options > Appearance > Language*, then restart; on a Mac use the *Language* entry of *Rhino > Settings*, then restart).
 - No step needs data from one particular country. Where a step needs a terrain, use the data of your own place (any elevation tile or LiDAR file; `TerrainProviders` finds some) or the example the plug-in ships with (`TerrainTutorial`).
 
 ## The smoke test (about 40 minutes)
@@ -56,7 +56,7 @@ About 60 minutes for the whole section. These are the first things a beginner do
 
 ### CO-1. Install and first load
 
-**Do and expect:** Close Rhino. Unzip the package once into a permanent folder and always install from there (installing the same plug-in from several unzipped copies can make Rhino answer "ID already in use"). Either run `_PackageManager` in Rhino 8, search *Terrain Builder*, press *Install* and restart Rhino; or run `_PlugInManager`, press *Install...*, choose `TerrainBuilder.rhp` from the folder of your runtime (`net8.0` for Rhino 8.20 and newer, `net7.0` for 8.0 to 8.19, `net48` for the .NET Framework runtime on Windows) and restart Rhino. After the restart, type `TerrainAbout`: it prints the product name, its version, the Rhino version and the runtime in use. The *Panels* menu lists *Terrain Builder*. Known load errors and what they mean: "Object reference not set to an instance of an object" means the plug-in has no identity (a build error, report it); "ID already in use" means Rhino already holds this plug-in from another copy (close Rhino completely, delete the older unzipped folders, reopen, install once).
+**Do and expect:** Close Rhino. Unzip the package once into a permanent folder and always install from there (installing the same plug-in from several unzipped copies can make Rhino answer "ID already in use"). Either run `_PackageManager` in Rhino 8, search *Terrain Builder*, press *Install* and restart Rhino; or run `_PlugInManager`, press *Install...*, choose `TerrainBuilder.rhp` from the folder `net8.0` (try `net7.0` if Rhino refuses it: the two folders hold the same files; which .NET each Rhino 8 release uses is McNeel's statement and is not checked here; `net48` is for the optional .NET Framework runtime on Windows) and restart Rhino. After the restart, type `TerrainAbout`: it prints the product name, its version, the Rhino version and the runtime in use. The *Panels* menu lists *Terrain Builder*. Known load errors and what they mean: "Object reference not set to an instance of an object" means the plug-in has no identity (a build error, report it); "ID already in use" means Rhino already holds this plug-in from another copy (close Rhino completely, delete the older unzipped folders, reopen, install once).
 
 **Send back:** the text printed by `TerrainAbout`; for any error dialog, its exact text and, if there is a *Details* button, the text behind it.
 
@@ -130,13 +130,13 @@ Then run `TerrainTutorial` twice more and pick `SyntheticMetres`, then `Syntheti
 
 ### CO-13. Settings, presets and the panel quick settings
 
-**Do and expect:** `TerrainSettings` opens the settings list: type a word (for example *contour*) in the search box and the matching settings are listed with a tip each; changing a setting changes the next build. `TerrainSet` with `List` prints every setting; `TerrainSet Surface.MaxError=0.05` sets one. In the panel change *Max error* in the quick settings, press *Apply*, then run `TerrainSet` > `List`: the new value is the default. `TerrainStylePreset` saves the style as a preset and loads it again. *Reset to recommended* on step 3 of the wizard puts the changed settings back.
+**Do and expect:** `TerrainSettings` opens a window with the list of every setting and a search box (the same list as the wizard's *Show every setting as a list*): type a word (for example *contour*) in the search box and the matching settings are listed (hover a setting to see its tip); changing a setting and closing the window changes the next build. Press its button *Presets, log, text size and language...*: the command line then offers *AllSettings*, *SavePreset*, *LoadPreset*, *ResetDefaults*, *Log*, *LogLevel*, *LogRedact*, *ExportPreset*, *ImportPreset*, *TextSize* and *Language*; typed with a dash, `-TerrainSettings` shows that same list of options at once and opens no window (say if the window opens instead: the dash form is meant for scripts). `TerrainSet` with `List` prints every setting; `TerrainSet Surface.MaxError=0.05` sets one, and `TerrainSet Surface.MaxError` alone asks for the value. In the panel change *Max error* in the quick settings, press *Apply*, then run `TerrainSet` > `List`: the new value is the default. `TerrainStylePreset` saves the style as a preset and loads it again. *Reset to recommended* on step 3 of the wizard puts the changed settings back.
 
 **Send back:** yes/no for each.
 
 ### CO-14. The Earth anchor and north
 
-**Do and expect:** After a build, open *Document Properties > Units > Earth anchor point*: the latitude and longitude of the model origin are filled in, and the north direction is the model rotation plus the grid convergence of the map projection at the site (zero on the central meridian of the map zone, a few degrees at the edge of a zone; the sign is positive east of the meridian in the northern hemisphere). Check the sign with Rhino's compass in a top view: true north must lie slightly west of +Y when the site is east of the central meridian of its zone (northern hemisphere).
+**Do and expect:** After a build, run the Rhino command `EarthAnchorPoint` (a window with the latitude, longitude and elevation; the same data is also on a page of *Document Properties*): the latitude and longitude of the model origin are filled in, and the north direction is the model rotation plus the grid convergence of the map projection at the site (zero on the central meridian of the map zone, a few degrees at the edge of a zone; the sign is positive east of the meridian in the northern hemisphere). Check the sign with Rhino's compass in a top view: true north must lie slightly west of +Y when the site is east of the central meridian of its zone (northern hemisphere).
 
 **Send back:** the place, the latitude and longitude shown, the north angle and what the compass shows.
 
@@ -154,13 +154,13 @@ Then run `TerrainTutorial` twice more and pick `SyntheticMetres`, then `Syntheti
 
 ### CO-17. Keyboard, language and text size
 
-**Do and expect:** In the wizard Alt+1, Alt+2 and Alt+3 open the three steps, Alt+F searches the settings, F1 opens the manual at the matching section, Esc closes (with a question after changes). `TerrainSettings` > *TextSize* scales the text from 75 to 200 %. Start Rhino in French: the wizard, the panel, the messages and the prompts of the commands are in French with no English left, and numbers in the messages use the decimal comma.
+**Do and expect:** In the wizard Alt+1, Alt+2 and Alt+3 open the three steps, Alt+F searches the settings, F1 opens the manual at the matching section, Esc closes (with a question after changes). `TerrainSettings`, the button *Presets, log, text size and language...*, then *TextSize* scales the text from 75 to 200 %. Start Rhino in French: the wizard, the panel, the messages and the prompts of the commands are in French with no English left, and numbers in the messages use the decimal comma.
 
 **Send back:** any English text you still see in French, as a screenshot.
 
 ### CO-18. Esc, Undo and a big model
 
-**Do and expect:** Build a model of more than 100,000 faces with *Output* set to *Both* (or a NURBS model). The command line forecasts that converting this many faces to a Brep can take minutes; press Esc during the conversion: within a second it says the conversion was stopped and the document was not changed (the one Brep call that cannot be interrupted finishes in the background and its result is thrown away); the Undo list shows no new record, no object or layer appears, and a second `TerrainBuild` right afterwards works and gives the same hash as an uncancelled build. After 10 seconds without Esc it says the step is taking long. One Undo after a complete build removes the whole terrain in one step, and the zoom is not an undo step.
+**Do and expect:** Build a model of more than 100,000 faces with *Output* set to *Both* (or a NURBS model). The command line forecasts that converting this many faces to a Brep can take minutes; press Esc during the conversion: within a second it says the conversion was stopped and the document was not changed (the one Brep call that cannot be interrupted finishes in the background and its result is thrown away); the Undo list shows no new record, no object or layer appears, and a second `TerrainBuild` right afterwards works and gives the same hash as an uncancelled build. After 10 seconds without Esc it says the step is taking long. One Undo after a complete build removes the whole terrain in one step, and the zoom is not an undo step. Look at the *Edit* menu before that Undo: Rhino names the step after the command (for example *Undo TerrainBuild*), because a command is one undo record and the plug-in cannot rename it from inside; say what it shows.
 
 **Send back:** the command-line text and the Undo list before and after.
 
@@ -376,13 +376,31 @@ Steps CO-20 to CO-23 are for a computer that enforces App Control for Business (
 
 **Send back:** the printed text of each.
 
-### CO-54. Undo of a first build takes the stored snapshot out of the document
+### CO-54. A first visit from any place: Find data for my place, Online data, the IGN button
+
+**Do and expect:** On a computer that has never run Terrain Builder (or after *Reset to recommended* and deleting nothing else), run `Terrain` and press *Later* at the offer of the tutorial. The data card of the quick screen (and the Data step) shows a sentence about adding files or finding data, the button *Find data for my place...*, the check box *Online data (allow the internet to find and download files)* with the sentence about what is sent, and **no** IGN button. Hover the check box: the tip says that only the rectangle of your area is sent, never your files. Press *Find data for my place...*: a window with the *Where?* box opens; type `Nairobi, Kenya` (or a town of your own), press *Go*, then *Centre the area here*, then *Show the data for this place*: the command history lists the elevation, LiDAR, building and image data for the place and, with *Online data* off, says that nothing is sent and where to tick it. Tick *Online data* (in the wizard, or in the window) and try *Find* on a provider: it searches. Back in the wizard the area is the one you centred. Now choose an area inside metropolitan France (for example with the tutorial's data): the button *Download tiles from IGN France (France only)...* appears; with an area elsewhere it is gone. With *Online data* off and an area in France, pressing it says that online access is off, not the other way round.
+
+**Send back:** a screenshot of the data card before and after you typed a place, and the command-line text of the list.
+
+### CO-55. The settings list, the language and the dash form
+
+**Do and expect:** Run `TerrainSettings`: a window opens with the list of every setting and a search box. Type `contour`, then `fuseau`, then `neige`: matching settings are listed under their groups; hover one to see its tip. Change *Max error* to a different value, close the window with *Close*: the command line says the settings were saved as defaults. Run `TerrainSet` and type `Surface.MaxError` alone: it asks for the value; type `Surface.MaxError=0.05` too. Run `TerrainSettings` again and press *Presets, log, text size and language...*: the command line offers *AllSettings*, *SavePreset*, *LoadPreset*, *ResetDefaults*, *Log*, *LogLevel*, *LogRedact*, *ExportPreset*, *ImportPreset*, *TextSize* and *Language*. Choose *Language*, then *French*: the next window and message are French; choose *Auto* to follow Rhino again. Finally type `-TerrainSettings` (with the dash): the same options appear at once and no window opens.
+
+**Send back:** yes/no for each, and what `-TerrainSettings` did.
+
+### CO-56. Esc at the first offer, the live progress line, a custom-unit file and the contour default
+
+**Do and expect:** (a) On a computer that has never run `Terrain` (the offer of the tutorial is made only once), run `Terrain` and press Esc at the offer: the command ends and no wizard opens; run `Terrain` again: the offer comes back. Choose *Later* once: the wizard opens and the offer does not come back. (b) Run a build of a few minutes: the progress ("Reading the data 12 %, about 40 s left (Esc cancels)") changes in place on the command prompt line, and the command history does not fill with one line per percent. (c) In *Document Properties > Units* choose *Custom units* with 0.3048 metres per unit and run `TerrainBuild`: the model is built at the right size (a 100 m area is about 328 units across) and no "metres assumed" line appears; with a custom unit whose scale Rhino cannot give, the line "...so metres are assumed" appears. (d) Build a terrain with 600 m of relief and run `TerrainContours`: the default interval offered is 20 or 25 or similar, not 1; a value you type is kept.
+
+**Send back:** what happened for each of (a) to (d), and the command-line text of (b) and (c).
+
+### CO-57. Undo of a first build takes the stored snapshot out of the document
 
 **Do and expect:** In a new Rhino file, switch the setting `Extras.Snapshot.Enabled` on (`TerrainSettings`, search "snapshot") and build any small terrain once with `TerrainBuild` (a first build: no earlier build of the same job is in the file). Run `_DocumentProperties`, page "Document User Text", and note the entries that start with `Terra.Snapshot.` (and `Terra.Texture.` if you built with a photo texture). Then press Undo once. Expected: the terrain is gone **and** the `Terra.Snapshot.` / `Terra.Texture.` entries are gone from the document text (they can be megabytes); Redo brings both back. Do the same with a second build of the same area (a rebuild): one Undo returns to the first build's snapshot entries, a second Undo to none.
 
 **Send back:** the list of `Terra.` entries before the first Undo and after it.
 
-### CO-55. The coordinate-system box of the settings is a list you can search and type in
+### CO-58. The coordinate-system box of the settings is a list you can search and type in
 
 **Do and expect:** Run `Terrain` (the wizard) or `TerrainSettings` and find *Coordinate system you name for the model* (`Place.Crs`; type "coordinate system" in the search box). Expected: a drop-down with a text area, not a plain text box. Type `utm zone 19s`: after a moment the list shows systems whose name has those words, `EPSG:32719  WGS 84 / UTM zone 19S` among them; pick one and the text shows the name under the box. Type `EPSG:32737` and press Tab: accepted, the name appears. Type `EPSG:99999` and apply: a red sentence says it is not a coordinate system Terra knows, and the value is not kept. Type `EPSG:6244`: the sentence says it is valid but its projection method "Colombia Urban" is not implemented yet. Empty text is accepted (the files' own system is used). In a French Rhino every sentence is French. The box and its list stay fully visible at 1366 x 768 and 150 %.
 
@@ -414,7 +432,7 @@ Before you start: Rhino 8 open, **Panels > Terrain Builder** open. The first fou
 
 ### AP-4. French
 
-**Do and expect:** Run `SetLanguage` (or Rhino's language setting) to French, restart Rhino, open the panel: the box is titled *Où ?*, the button *Aller*, the options *Recherche de lieu en ligne* and *Données en ligne*, the area label *Côté de la zone (m)*. Type `Kyoto, Japon`: the answer is in French (*lieu connu*, *Pays : Japon (JP)*, *Zone de carte automatique*).
+**Do and expect:** Set the language to French (`TerrainSettings`, its button *Presets, log, text size and language...*, *Language*, *French*; or Rhino's own language setting and a restart), open the panel: the box is titled *Où ?*, the button *Aller*, the options *Recherche de lieu en ligne* and *Données en ligne*, the area label *Côté de la zone (m)*. Type `Kyoto, Japon`: the answer is in French (*lieu connu*, *Pays : Japon (JP)*, *Zone de carte automatique*).
 
 **Send back:** a screenshot.
 
@@ -517,7 +535,7 @@ Before you start: open a new file, set **Document Properties > Units** to metres
 
 ### FL-7. Seasons and hemisphere
 
-**Do and expect:** In *Document Properties > Units > Earth anchor point* set the latitude to 52 (north) and the longitude to 5, then plant an *English oak* with Season *Automatic* in July and again with *Winter*: the winter tree is bare. Now set the latitude to -33 (south) and plant with *Automatic*: in July the tree is bare (it is winter there), in January it is in leaf (change the computer date or use *Tree.Date* in *More settings*). Plant a *Japanese cherry* with Season *Spring* and detail *High*: pink blossom on a nearly bare crown. Plant a *Red maple* with Season *Autumn*: red leaves.
+**Do and expect:** In the Rhino command `EarthAnchorPoint` (a window with the latitude, longitude and elevation; the same data is also on a page of *Document Properties*) set the latitude to 52 (north) and the longitude to 5, then plant an *English oak* with Season *Automatic* in July and again with *Winter*: the winter tree is bare. Now set the latitude to -33 (south) and plant with *Automatic*: in July the tree is bare (it is winter there), in January it is in leaf (change the computer date or use *Tree.Date* in *More settings*). Plant a *Japanese cherry* with Season *Spring* and detail *High*: pink blossom on a nearly bare crown. Plant a *Red maple* with Season *Autumn*: red leaves.
 
 **Send back:** a screenshot of each.
 
@@ -718,7 +736,7 @@ Everything below was compiled against RhinoCommon 8.0.23304.9001 and its decisio
 
 ### MA-20. Settings
 
-**Do and expect:** Open `TerrainSettings` or the wizard, Style step, **Materials and sky**: the settings of the group. Type `brick` in the settings search: the material setting is found. Set `Materials.PatternScale` to 2 with `TerrainSet` and run `TerrainMaterial`: the bricks are twice as big.
+**Do and expect:** Open `TerrainSettings` or the wizard, Style step, **Materials and sky**: the settings of the group. Type `brick` in the settings search: the material setting is found. Set `Materials.PatternScale` to 2 with `TerrainSet` (type `Materials.PatternScale=2`) and run `TerrainMaterial`: the bricks are twice as big.
 
 **Send back:** found yes or no, and the size result.
 
@@ -815,7 +833,7 @@ Use an empty file in metres unless a step says otherwise. For steps with a model
 
 ### SU-15. French
 
-**Do and expect:** Rhino menu *Tools > Options > Appearance > Language*: Français, restart Rhino. Run `TerrainSun`: every label, button, hint, message and the SVG/CSV/manifest text must be in French ("Étape 1 sur 3 : Lieu et heure", "Retour/Suivant/Quitter", "Image 3 sur 9").
+**Do and expect:** Set the language to French (`TerrainSettings`, its button *Presets, log, text size and language...*, *Language*, *French*; or Rhino's language setting, Windows *Tools > Options > Appearance > Language*, Mac the *Language* entry of *Rhino > Settings*, then restart Rhino). Run `TerrainSun`: every label, button, hint, message and the SVG/CSV/manifest text must be in French ("Étape 1 sur 3 : Lieu et heure", "Retour/Suivant/Quitter", "Image 3 sur 9").
 
 **Send back:** any English text you see.
 
@@ -827,7 +845,7 @@ Use an empty file in metres unless a step says otherwise. For steps with a model
 
 ### SU-17. Settings
 
-**Do and expect:** Type `TerrainSettings`, search for *time zone*, *fuseau*, *latitude*, *ombre*: the `Sun.…` settings must be listed with a tip each and the group title *Sun and shadow* / *Soleil et ombres*; changing `Sun.StepMinutes` changes the step of the next study; `TerrainSet Sun.Supersample=4` is accepted and `Sun.Supersample=9` is refused with a range message.
+**Do and expect:** Type `TerrainSettings`, search for *time zone*, *fuseau*, *latitude*, *ombre* in its search box: the `Sun.…` settings must be listed (hover one to see its tip) under the group title *Sun and shadow* / *Soleil et ombres*; changing `Sun.StepMinutes` changes the step of the next study; `TerrainSet Sun.Supersample=4` is accepted and `Sun.Supersample=9` is refused with a range message.
 
 **Send back:** yes/no for each of the four settings checks, and the error text of `Sun.Supersample=9`.
 
@@ -863,7 +881,7 @@ Before you start: open a new file and set **Document Properties > Units** to met
 
 ### CY-2. The window fits and scrolls
 
-**Do and expect:** Do the small-screen test (see *Before you start* at the top of this file; otherwise shrink the window by hand to about 600 x 450). Check: every button (*Back*, *Next*, *Exit*) stays visible, and a scroll bar appears on a page that is taller than the window.
+**Do and expect:** Do the small-screen test (see *Before you start* at the top of this file; otherwise drag the window edge to make it as small as it will go: 760 x 520 pixels at the smallest, or 90 % of a small screen). Check: every button (*Back*, *Next*, *Exit*) stays visible, and a scroll bar appears on a page that is taller than the window.
 
 **Send back:** the screen size and scale you used, and yes/no.
 
@@ -947,7 +965,7 @@ Before you start: open a new file and set **Document Properties > Units** to met
 
 ### CY-16. French
 
-**Do and expect:** Switch Rhino to French (or run `TerrainSettings` and choose French) and repeat CY-1 to CY-7: every label, tip, option and message is in French, with no English left; option names on the command line are accent-free.
+**Do and expect:** Switch Rhino to French (the quickest way, the same on Windows and Mac: run `TerrainSettings`, press *Presets, log, text size and language...*, choose *Language*, then *French*; or change Rhino's own language: Windows *Tools > Options > Appearance > Language*, Mac the *Language* entry of *Rhino > Settings*) and repeat CY-1 to CY-7: every label, tip, option and message is in French, with no English left; option names on the command line are accent-free.
 
 **Send back:** a screenshot of page 3 and of the command line.
 
@@ -1062,7 +1080,7 @@ Use a new file in metres unless a step says otherwise. Everything in the library
 
 ### FG-17. Settings
 
-**Do and expect:** Open `TerrainSettings` or the wizard settings list and search `grey hair`, `percentile`, `chien`, `densité`: the `Figures.…` settings are found, each with a tip. `TerrainSet Figures.Person.Age=500` is refused with a range message; `TerrainSet Figures.Person.Age=61` is accepted and the next window opens with 61. Colours as `#336699` are accepted, `Plaid` is refused.
+**Do and expect:** Open `TerrainSettings` (or the wizard's settings list) and search `grey hair`, `percentile`, `chien`, `densité` in the search box: the `Figures.…` settings are found (hover one to see its tip). `TerrainSet Figures.Person.Age=500` is refused with a range message; `TerrainSet Figures.Person.Age=61` is accepted and the next window opens with 61. Colours as `#336699` are accepted, `Plaid` is refused.
 
 **Send back:** the list of settings found by the search, and the error text of a refused value.
 
@@ -1099,7 +1117,7 @@ Use a new file in metres unless a step says otherwise. The language itself (numb
 
 ### IN-2. The example changes and names other places
 
-**Do and expect:** Leave the box empty for 30 seconds: the example under it must change at least three times, and over a minute or two you should see sentences naming Valparaiso, Nairobi, Bern, Utrecht, Perth, Austin, Kyoto or Cusco. Press *Another example* and *Use this example*: the box fills. Switch Rhino to French (Tools > Options > Appearance) and run it again: all labels, examples and the help are French.
+**Do and expect:** Leave the box empty for 30 seconds: the example under it must change at least three times, and over a minute or two you should see sentences naming Valparaiso, Nairobi, Bern, Utrecht, Perth, Austin, Kyoto or Cusco. Press *Another example* and *Use this example*: the box fills. Switch to French (`TerrainSettings`, *Language*, *French*) and run it again: all labels, examples and the help are French.
 
 **Send back:** the places you saw.
 
@@ -1406,7 +1424,7 @@ Use Rhino 8 with a fresh document unless the step says otherwise. Steps EV-3 and
 
 ### EV-8. The Earth anchor point
 
-**Do and expect:** In *Document Properties > Units > Earth anchor point* set a latitude, longitude and elevation (metres). Run `TerrainReport` with *From the Rhino file*: the place and the elevation are those of the anchor, the elevation service is not asked (the *Network use* section lists four addresses, none for the elevation), and the weather addresses contain `&elevation=`. With no anchor and no Terrain Builder model the window says the place is not known and asks for coordinates.
+**Do and expect:** In the Rhino command `EarthAnchorPoint` (a window with the latitude, longitude and elevation; the same data is also on a page of *Document Properties*) set a latitude, longitude and elevation (metres). Run `TerrainReport` with *From the Rhino file*: the place and the elevation are those of the anchor, the elevation service is not asked (the *Network use* section lists four addresses, none for the elevation), and the weather addresses contain `&elevation=`. With no anchor and no Terrain Builder model the window says the place is not known and asks for coordinates.
 
 **Send back:** the command-line text.
 
@@ -1617,12 +1635,12 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 
 ### RN-24. French
 
-**Do and expect:** Rhino menu *Tools > Options > Appearance > Language*: Français, restart Rhino. Run `TerrainRenderImage`: every label, hint, button, estimate, message and the command-line text are in French ("Étape 1 sur 3 : Lieu et moment", "Retour/Suivant/Quitter", "Durée estimée").
+**Do and expect:** Set the language to French (`TerrainSettings`, its button *Presets, log, text size and language...*, *Language*, *French*; or Rhino's language setting and a restart). Run `TerrainRenderImage`: every label, hint, button, estimate, message and the command-line text are in French ("Étape 1 sur 3 : Lieu et moment", "Retour/Suivant/Quitter", "Durée estimée").
 
 **Send back:** any English text you find.
 
 ### RN-25. Settings and scripts
 
-**Do and expect:** `TerrainSettings`, search *neige*, *snow*, *glb*, *flou*: the `Render.…` settings are listed with a tip each and the group *Render and export* / *Rendu et export*; `TerrainSet Render.Quality Best` changes the preselected quality of the next window. Scripted: `-_TerrainRenderImage Action Image Quality Draft Enter` shows the option menu (press Enter) and renders without a window.
+**Do and expect:** `TerrainSettings`, search *neige*, *snow*, *glb*, *flou* in its search box: the `Render.…` settings are listed (hover one to see its tip) under the group *Render and export* / *Rendu et export*; `TerrainSet`, then `Render.Quality=Best` (or just `Render.Quality`, then `Best` when asked) changes the preselected quality of the next window. Scripted: `-_TerrainRenderImage Action Image Quality Draft Enter` shows the option menu (press Enter) and renders without a window.
 
 **Send back:** what you see.

@@ -168,7 +168,7 @@ public static class RhinoExtrasObjects
 				{
 					Color color = Html(job.Style.Masks.FilledColor, Color.Magenta);
 					int material = RhinoBuilders.EnsureMaterial(doc, job.Style.Masks.FilledMaterial, color);
-					Keep(AddMesh(doc, val, Attr(doc, dataOps.FilledLayer, color, jobId, "filled-data", part.Name + " FILLED (not source data)", material), RhinoStamp.ForPart(res, part, jobId)));
+					Keep(AddMesh(doc, val, Attr(doc, dataOps.FilledLayer, color, jobId, "filled-data", part.Name + " " + Terra.Core.Localization.T("obj.filled"), material), RhinoStamp.ForPart(res, part, jobId)));
 				}
 			}
 			if (dataOps.WaterFace != null && dataOps.WaterFace.Any((bool b) => b))
@@ -212,7 +212,7 @@ public static class RhinoExtrasObjects
 					{
 						list.Add(list[0]);
 					}
-					Keep(AddPolyline(doc, list, Attr(doc, layer2, Color.Peru, jobId, "stack-outline", $"{value4} sheet {layer.Index + 1} {(outline.IsHole ? "hole" : "outline")}")));
+					Keep(AddPolyline(doc, list, Attr(doc, layer2, Color.Peru, jobId, "stack-outline", Terra.Core.Localization.F("obj.sheet", value4, (layer.Index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), Terra.Core.Localization.T(outline.IsHole ? "obj.hole" : "obj.outline")))));
 				}
 				if (layer.Triangles.Length != 0)
 				{
@@ -252,7 +252,7 @@ public static class RhinoExtrasObjects
 			Brep val4 = ((Rhino.Geometry.Surface)val3).ToBrep();
 			if (val4 != null)
 			{
-				Keep(AddBrep(doc, val4, Attr(doc, "Terrain::Control surface (APPROXIMATING)", Color.Orange, jobId, "control-surface", System.FormattableString.Invariant($"{value6} {"APPROXIMATING"} max deviation {controlSurface.MaxDeviation:0.###}"))));
+				Keep(AddBrep(doc, val4, Attr(doc, "Terrain::Control surface (APPROXIMATING)", Color.Orange, jobId, "control-surface", Terra.Core.Localization.F("obj.control", value6, controlSurface.MaxDeviation.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)))));
 			}
 		}
 		foreach (KeyValuePair<string, QuadMesh> quad in extras.Quads)
@@ -278,7 +278,7 @@ public static class RhinoExtrasObjects
 			}
 			val5.Normals.ComputeNormals();
 			val5.Compact();
-			Keep(AddMesh(doc, val5, Attr(doc, "Terrain::Quad mesh", Color.CadetBlue, jobId, "quad-mesh", text + " quad mesh (exact at nodes)")));
+			Keep(AddMesh(doc, val5, Attr(doc, "Terrain::Quad mesh", Color.CadetBlue, jobId, "quad-mesh", Terra.Core.Localization.F("obj.quad", text))));
 		}
 		if (extras.CutFillTotal != null)
 		{
@@ -331,7 +331,7 @@ public static class RhinoExtrasObjects
 				}
 				if (val6.Faces.Count > 0)
 				{
-					Keep(AddMesh(doc, val6, Attr(doc, "Terrain::Cut and fill", Color.Red, jobId, "cut-fill", System.FormattableString.Invariant($"{value9} cut {cutFillResult.Cut:0.###} m3 fill {cutFillResult.Fill:0.###} m3 vs {cutFillResult.Design}"))));
+					Keep(AddMesh(doc, val6, Attr(doc, "Terrain::Cut and fill", Color.Red, jobId, "cut-fill", Terra.Core.Localization.F("obj.cutfill", value9, cutFillResult.Cut.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), cutFillResult.Fill.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), cutFillResult.Design.ToString()))));
 				}
 			}
 		}
