@@ -369,7 +369,7 @@ public static class EnvReport
 			s.Blocks.Add(Missing(d, "hazards", f));
 			return s;
 		}
-		RepTable tb = new RepTable();
+		RepTable tb = new RepTable { AlignLeft = true };
 		tb.Head.AddRange(new[] { f.T("env.col.hazard"), f.T("env.col.level"), f.T("env.col.basis") });
 		foreach (HazardItem h in d.Hazards)
 		{
@@ -434,7 +434,7 @@ public static class EnvReport
 	private static RepSection Sources(SiteData d, EnvFormat f)
 	{
 		RepSection s = new RepSection { Id = "sources", Title = f.T("env.sec.sources") };
-		RepTable tb = new RepTable();
+		RepTable tb = new RepTable { AlignLeft = true };
 		tb.Head.AddRange(new[] { f.T("env.col.topic"), f.T("env.col.provider"), f.T("env.col.state"), f.T("env.col.licence") });
 		foreach (TopicStatus t in d.Topics)
 		{

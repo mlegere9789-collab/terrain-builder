@@ -2664,7 +2664,8 @@
     "Terra.Tests.Env.EnvReportTests.TheFrenchReportOfEveryPlaceIsCompleteAndFrench",
     "Terra.Tests.Env.EnvReportTests.TheHtmlOfEveryPlaceIsWellFormedAndSelfContained",
     "Terra.Tests.Env.EnvReportTests.TheFrenchHtmlDeclaresFrench",
-    "Terra.Tests.Env.EnvReportTests.TheTextOfTheHtmlEscapesWhatItMust"
+    "Terra.Tests.Env.EnvReportTests.TheTextOfTheHtmlEscapesWhatItMust",
+    "Terra.Tests.Env.EnvReportTests.TablesOfWordsAreLeftAlignedInTextAndHtml_TablesOfNumbersAreNot"
    ]
   },
   {

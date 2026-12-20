@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml.Linq;
 using Terra.Core;
@@ -436,6 +437,26 @@ public class EnvReportTests
 	}
 
 	// ----------------------------------------------------------------- other files
+	[Fact]
+	public void TablesOfWordsAreLeftAlignedInTextAndHtml_TablesOfNumbersAreNot()
+	{
+		RepDoc doc = EnvReport.Build(Data("Valparaiso"), false);
+		string text = EnvReportWriter.ToText(doc);
+		string[] lines = text.Split('\n');
+		int head = Array.FindIndex(lines, l => l.TrimStart().StartsWith("Hazard ") && l.Contains("Level") && l.Contains("Basis"));
+		Assert.True(head > 0);
+		int levelCol = lines[head].IndexOf("Level", StringComparison.Ordinal);
+		int basisCol = lines[head].IndexOf("Basis", StringComparison.Ordinal);
+		for (int i = head + 2; i < head + 9; i++)
+		{
+			Assert.True(lines[i].Length > basisCol && lines[i][basisCol] != ' ' && lines[i][basisCol - 1] == ' ', "basis not aligned left on line " + i);
+			Assert.NotEqual(' ', lines[i][levelCol]);
+		}
+		string html = EnvReportWriter.ToHtml(doc);
+		Assert.Equal(2, Regex.Matches(html, "<table class=\"words\">").Count);
+		Assert.Contains("<table><caption>Monthly figures", html);
+	}
+
 	[Fact]
 	public void TheJsonHasTheDocumentedKeysAndInvariantNumbers()
 	{

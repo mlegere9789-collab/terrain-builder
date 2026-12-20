@@ -42,6 +42,9 @@ public sealed class RepTable : RepBlock
 {
 	public string Caption { get; set; } = "";
 
+	/// <summary>True for tables of words (every column is left aligned); false for tables of numbers (first column left, the others right).</summary>
+	public bool AlignLeft { get; set; }
+
 	public List<string> Head { get; set; } = new List<string>();
 
 	public List<List<string>> Rows { get; set; } = new List<List<string>>();
@@ -133,7 +136,7 @@ public static class EnvReportWriter
 							}
 						}
 					}
-					Func<List<string>, string> fmt = (List<string> row) => "  " + string.Join("  ", Enumerable.Range(0, cols).Select((int c) => c == 0 ? (c < row.Count ? row[c] : "").PadRight(w[c]) : (c < row.Count ? row[c] : "").PadLeft(w[c]))).TrimEnd();
+					Func<List<string>, string> fmt = (List<string> row) => "  " + string.Join("  ", Enumerable.Range(0, cols).Select((int c) => c == 0 || t.AlignLeft ? (c < row.Count ? row[c] : "").PadRight(w[c]) : (c < row.Count ? row[c] : "").PadLeft(w[c]))).TrimEnd();
 					sb.Append(fmt(t.Head)).Append('\n');
 					sb.Append("  ").Append(new string('-', Math.Max(1, w.Sum() + 2 * (cols - 1)))).Append('\n');
 					foreach (List<string> row in t.Rows)
@@ -174,7 +177,7 @@ public static class EnvReportWriter
 		+ "body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:62rem;margin:0 auto;padding:1rem}"
 		+ "h1{font-size:1.6rem;margin:.4rem 0}h2{font-size:1.25rem;margin:1.6rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}.sub{color:var(--mut);margin:.2rem 0 1rem}"
 		+ "nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.5rem 0}nav a{color:var(--acc)}"
-		+ "table{border-collapse:collapse;margin:.6rem 0;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.25rem .55rem;text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}caption{text-align:left;font-weight:600;padding:.2rem 0}"
+		+ "table{border-collapse:collapse;margin:.6rem 0;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.25rem .55rem;text-align:right;vertical-align:top}th:first-child,td:first-child,.words th,.words td{text-align:left}caption{text-align:left;font-weight:600;padding:.2rem 0}"
 		+ "dl{display:grid;grid-template-columns:minmax(10rem,18rem) 1fr;gap:.2rem .9rem;margin:.6rem 0}dt{color:var(--mut)}dd{margin:0}"
 		+ ".p{margin:.5rem 0}.warn{background:var(--warnbg);color:var(--warn);padding:.4rem .6rem;border-left:4px solid var(--warn)}.block{background:var(--blkbg);color:var(--blk);padding:.4rem .6rem;border-left:4px solid var(--blk)}.info{background:var(--infobg);color:var(--info);padding:.4rem .6rem;border-left:4px solid var(--info)}.note{color:var(--mut);font-size:.95rem}"
 		+ ".chart{max-width:100%;height:auto;color:var(--fg)}figure{margin:.8rem 0}figcaption{color:var(--mut);font-size:.9rem}footer{margin-top:2rem;color:var(--mut);font-size:.9rem}"
@@ -212,7 +215,7 @@ public static class EnvReportWriter
 				}
 				else if (b is RepTable t)
 				{
-					sb.Append("<table>");
+					sb.Append(t.AlignLeft ? "<table class=\"words\">" : "<table>");
 					if (t.Caption.Length > 0)
 					{
 						sb.Append("<caption>").Append(E(t.Caption)).Append("</caption>");

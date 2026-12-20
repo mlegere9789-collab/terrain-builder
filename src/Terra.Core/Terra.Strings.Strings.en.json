@@ -1691,7 +1691,7 @@
  "panel.a.export": "&Export",
  "panel.t.export": "Export with re-verification (command TerrainExport).",
  "panel.a.report": "&Report",
- "panel.t.report": "Open the verification report of the current terrain (command TerrainReport).",
+ "panel.t.report": "Make the site report: place, time zone, sun, weather, climate, soil and hazards (command TerrainReport). Its window can also open the verification report of the last terrain build.",
  "panel.a.download": "Download &tiles",
  "panel.t.download": "Download IGN tiles for an area (command TerrainDownload).",
  "panel.a.locate": "&Locate",

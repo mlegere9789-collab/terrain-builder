@@ -88,3 +88,5 @@ add('env.cache.cleared', '{0} saved file(s) were deleted.', '{0} fichier(s) enre
 add('env.cache.confirm', 'Delete the {0} saved answer(s) of the online services?', 'Supprimer les {0} réponse(s) enregistrée(s) des services en ligne ?')
 add('env.cache.opened', 'Opened {0}.', '{0} ouvert.')
 add('env.cache.empty', 'Nothing is saved yet.', 'Rien n\'est encore enregistré.')
+# the tooltip of the panel button that runs TerrainReport
+add('panel.t.report', 'Make the site report: place, time zone, sun, weather, climate, soil and hazards (command TerrainReport). Its window can also open the verification report of the last terrain build.', 'Établir le rapport de site : lieu, fuseau horaire, soleil, météo, climat, sol et aléas (commande TerrainReport). Sa fenêtre peut aussi ouvrir le rapport de vérification de la dernière construction du terrain.')

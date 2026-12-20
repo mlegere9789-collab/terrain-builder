@@ -61,7 +61,7 @@ ROWS = [
  ('Report files: names by place, formats, folder created, no files without a folder',
   'EnvServiceTests', ['TheFilesAreWrittenUnderTheNameOfThePlace', 'TheFormatChoosesTheFiles', 'NoOutputFolderMeansNoFiles']),
  ('Report in English and French for every place: complete sections, no placeholders, no NaN; well-formed self-contained HTML with working anchors; escaping',
-  'EnvReportTests', ['TheEnglishReportOfEveryPlaceIsComplete', 'TheFrenchReportOfEveryPlaceIsCompleteAndFrench', 'TheHtmlOfEveryPlaceIsWellFormedAndSelfContained', 'TheFrenchHtmlDeclaresFrench', 'TheTextOfTheHtmlEscapesWhatItMust']),
+  'EnvReportTests', ['TheEnglishReportOfEveryPlaceIsComplete', 'TheFrenchReportOfEveryPlaceIsCompleteAndFrench', 'TheHtmlOfEveryPlaceIsWellFormedAndSelfContained', 'TheFrenchHtmlDeclaresFrench', 'TheTextOfTheHtmlEscapesWhatItMust', 'TablesOfWordsAreLeftAlignedInTextAndHtml_TablesOfNumbersAreNot']),
  ('Reports are deterministic and independent of the interface language and the computer culture; decimal comma in French, point in English; units imperial or metric',
   'EnvReportTests', ['TheSameDataGivesTheSameBytesEveryTime', 'TheReportDoesNotDependOnTheInterfaceLanguageOrTheComputerCulture', 'TheFrenchReportUsesTheDecimalCommaAndTheEnglishOneThePoint', 'ImperialUnitsAreConvertedInTheReportButNotInTheData', 'FahrenheitIsExact', 'InchesAreExact', 'SpeedsAndLengthsConvert', 'TheFormatterNeverPrintsNegativeZero']),
  ('Credits and licences come from the provenance of the providers whose data is in the report; use notes; no credit for parts not loaded',
