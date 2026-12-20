@@ -48,6 +48,8 @@ public static class Manual
 		["TerrainTree"] = "flora",
 		["TerrainLawn"] = "flora",
 		["TerrainFloraEdit"] = "flora",
+		["TerrainGarden"] = "plants",
+		["TerrainGardenSchedule"] = "plants",
 		["TerrainSun"] = "sun",
 		["TerrainSunStudy"] = "sun",
 		["TerrainSunSeries"] = "sun"
