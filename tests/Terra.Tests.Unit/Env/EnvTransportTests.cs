@@ -13,6 +13,7 @@ using Xunit;
 namespace Terra.Tests.Env;
 
 /// <summary>The real transport code (HttpEnvTransport over the place module's HttpBlobGet and System.Net.Http) driven through an in-process message handler: no socket is opened and no byte leaves the machine, but the real HTTP client code reads status and body, limits the size, times out, and refuses what it must.</summary>
+[Collection(TimingCollection.Name)]
 public class EnvTransportTests
 {
 	private sealed class Stub : HttpMessageHandler
