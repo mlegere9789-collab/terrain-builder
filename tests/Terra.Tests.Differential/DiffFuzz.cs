@@ -72,7 +72,7 @@ public class DiffFuzz
     public void EveryMethodFamily(string asm)
     {
         int seeds = int.TryParse(Environment.GetEnvironmentVariable("TERRA_FUZZ_SEEDS"), out var s) ? s : 10;
-        var cwd = Path.Combine(Path.GetTempPath(), "terra-fuzz-" + asm + "-" + Environment.ProcessId);
+        var cwd = Path.Combine(Path.GetTempPath(), "terra-fuzz-" + asm); if (Directory.Exists(cwd)) Directory.Delete(cwd, true);
         Directory.CreateDirectory(cwd);
         var old = Directory.GetCurrentDirectory(); Directory.SetCurrentDirectory(cwd);
         var diffs = new List<Prob>(); int calls = 0, compared = 0, ok = 0, skipped = 0, hung = 0, nondet = 0;
@@ -90,6 +90,7 @@ public class DiffFuzz
                     if (m.IsGenericMethodDefinition || m.IsAbstract) continue;
                     if (m.GetCustomAttribute<CompilerGeneratedAttribute>() != null && !m.Name.StartsWith("get_") && !m.Name.StartsWith("set_")) continue;
                     if (m.Name.Contains("<") || m.Name == "GetHashCode") continue;
+                    if (EndToEnd.Contains(t.Name + "::" + m.Name)) continue; // whole-pipeline entry points: exercised (with real data) by E2E; with random jobs their text embeds temp paths/timings
                     if (Hazard.Any(h => m.Name.Contains(h, StringComparison.OrdinalIgnoreCase) || t.Name.Contains(h, StringComparison.OrdinalIgnoreCase))) continue;
                     if (m.GetParameters().Any(p => p.ParameterType.IsByRefLike || p.ParameterType.IsPointer || typeof(Delegate).IsAssignableFrom(p.ParameterType))) { skipped++; continue; }
                     var key = Caller.Key(m);
@@ -112,7 +113,7 @@ public class DiffFuzz
                         // nondeterminism check
                         var a2 = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13);
                         if (a2.Text != a.Text) { nondet++; break; }
-                        diffs.Add(new Prob("fuzz", asm, $"DIFF {t.FullName}::{key}", Prob.Fingerprint(Scrub(a.Text), Scrub(b.Text)), $"seed {seed}\n   orig: {Trunc(a.Text)}\n   new : {Trunc(b.Text)}", t.FullName + a.Text + b.Text));
+                        diffs.Add(new Prob("fuzz", asm, $"DIFF {t.FullName}::{key}", Prob.DiffFingerprint(Scrub(a.Text), Scrub(b.Text)), $"seed {seed}\n   orig: {Trunc(a.Text)}\n   new : {Trunc(b.Text)}", t.FullName + a.Text + b.Text));
                         break;
                     }
                 }
@@ -128,6 +129,7 @@ public class DiffFuzz
     }
 
     // paths of the two load roots and process-randomised hash codes must not count as differences
-    static string Scrub(string s) => System.Text.RegularExpressions.Regex.Replace(s.Replace(Repo.OrigDir, "<D>").Replace(Repo.NewDir, "<D>"), @"/[^ ]*kernel32\.dll\.so[^\n]*", "<kernel32>");
+    static string Scrub(string s) => System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(s.Replace(Repo.OrigDir, "<D>").Replace(Repo.NewDir, "<D>"), @"terra-fuzz-Terra\.\w+(-\d+)?", "<CWD>"), @"/[^ ]*kernel32\.dll\.so[^\n]*", "<kernel32>");
+    static readonly HashSet<string> EndToEnd = new() { "MosaicExport::Write", "MultiArea::Run", "PipelineRunner::RedetailPart", "PipelineRunner::Run", "PipelineRunner::RunCore", "PipelineRunner::RunLod", "PointCloudStage::BuildModel", "Reproducibility::RebuildAndCompare", "ContourLabeler::Add", "ContourLabeler::Collides", "ContourLabeler::Cells" }; // the last three loop over int.MinValue..int.MaxValue cells for NaN/huge boxes (out of memory)
     static string Trunc(string s) => s.Length > 600 ? s.Substring(0, 600) + "…" : s;
 }

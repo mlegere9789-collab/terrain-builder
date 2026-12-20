@@ -25,7 +25,7 @@ public sealed class TerrainSet : TerraCommand
 		while (true)
 		{
 			GetString val = new GetString();
-			((GetBaseClass)val).SetCommandPrompt("Setting=value (for example Surface.MaxError=0.05), List to show all, Enter to finish");
+			((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainSet.1"));
 			((GetBaseClass)val).AcceptNothing(true);
 			GetResult literalString = val.GetLiteralString();
 			if ((int)literalString == 2)
@@ -47,7 +47,7 @@ public sealed class TerrainSet : TerraCommand
 				RhinoApp.WriteLine(error);
 				return (Result)3;
 			}
-			RhinoApp.WriteLine("OK " + text);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSet.2", text));
 		}
 		TerraPlugin.Instance.SaveDefaults(job);
 		return (Result)0;

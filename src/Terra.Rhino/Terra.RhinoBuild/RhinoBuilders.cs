@@ -1015,7 +1015,7 @@ public static class RhinoBuilders
 		}
 		if (num < num2)
 		{
-			RhinoApp.WriteLine($"Warning: {num2 - num} old object(s) could not be deleted; check for objects that other plug-ins protect.");
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.RhinoBuilders.1", num2 - num));
 		}
 		for (int num3 = doc.Strings.Count - 1; num3 >= 0; num3--)
 		{

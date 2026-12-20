@@ -843,14 +843,14 @@ public class VerificationDocGuardTests
 		Assert.True(at >= 0);
 		int end = doc.IndexOf("\n## ", at + 5, StringComparison.Ordinal);
 		string section = end < 0 ? doc.Substring(at) : doc.Substring(at, end - at);
-		List<int> nums = Regex.Matches(section, @"\*\*FL-(\d+)\.").Cast<Match>().Select((Match m) => int.Parse(m.Groups[1].Value)).ToList();
+		List<int> nums = Regex.Matches(section, @"### FL-(\d+)\.").Cast<Match>().Select((Match m) => int.Parse(m.Groups[1].Value)).ToList();
 		Assert.True(nums.Count >= 15);
 		Assert.Equal(Enumerable.Range(1, nums.Count), nums);
 		foreach (string c in new string[] { "TerrainTree", "TerrainLawn", "TerrainFloraEdit" })
 		{
 			Assert.Contains(c, section);
 		}
-		Assert.Equal(nums.Count, Regex.Matches(section, @"\*Send back:\*").Count);
+		Assert.Equal(nums.Count, Regex.Matches(section, @"\*\*Send back:\*\*").Count);
 		foreach (string must in new string[] { "Rendered", "Undo", "Esc", "feet", "French", "BlockManager", "Back", "Exit" })
 		{
 			Assert.Contains(must, section);
