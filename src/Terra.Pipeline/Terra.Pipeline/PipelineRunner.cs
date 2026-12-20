@@ -424,6 +424,17 @@ public static class PipelineRunner
 			throw new TerraException(Messages.E130("no area of interest in the job"));
 		}
 		DataOpsRanges.Check(job2);
+		if (job2.Aoi != null)
+		{
+			AoiGeometry.Require(job2.Aoi);
+		}
+		foreach (AreaSpec area in job2.DataOps.Areas)
+		{
+			if (area.Aoi != null)
+			{
+				AoiGeometry.Require(area.Aoi);
+			}
+		}
 		if (previousHash == null)
 		{
 			Dictionary<string, string> expectedHashes = job2.ExpectedHashes;

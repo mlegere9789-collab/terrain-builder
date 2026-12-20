@@ -304,6 +304,7 @@ public static class AoiTools
 		{
 			aoi = WholeMosaic(info);
 		}
+		AoiGeometry.Require(aoi);
 		job.Aoi = aoi;
 		return aoi;
 	}

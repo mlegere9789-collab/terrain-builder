@@ -4805,5 +4805,9 @@
  "msg.E1154.fix": "Type the latitude between -90 and 90 and the longitude between -180 and 180 in decimal degrees (south and west are negative).",
  "render.cli.placeUsed": "Place: latitude {0}, longitude {1} ({2}); time zone {3}; local time {4}.",
  "render.cli.basis.typed": "given by you",
- "render.cli.basis.model": "found from the coordinate system of the city file"
+ "render.cli.basis.model": "found from the coordinate system of the city file",
+ "msg.E1155.en": "The outline of the area crosses or touches itself.",
+ "msg.E1155.fixen": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight).",
+ "msg.E1155.text": "The outline of the area crosses or touches itself.",
+ "msg.E1155.fix": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight)."
 }

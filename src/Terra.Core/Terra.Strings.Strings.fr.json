@@ -4805,5 +4805,9 @@
  "msg.E1154.fix": "Tapez la latitude entre -90 et 90 et la longitude entre -180 et 180 en degrés décimaux (le sud et l'ouest sont négatifs).",
  "render.cli.placeUsed": "Lieu : latitude {0}, longitude {1} ({2}) ; fuseau {3} ; heure locale {4}.",
  "render.cli.basis.typed": "donné par vous",
- "render.cli.basis.model": "trouvé d'après le système de coordonnées du fichier de ville"
+ "render.cli.basis.model": "trouvé d'après le système de coordonnées du fichier de ville",
+ "msg.E1155.en": "The outline of the area crosses or touches itself.",
+ "msg.E1155.fixen": "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight).",
+ "msg.E1155.text": "Le contour de la zone se croise ou se touche lui-même.",
+ "msg.E1155.fix": "Redessinez le contour pour que ses côtés ne se croisent ni ne se touchent (pas de nœud papillon, pas de huit)."
 }

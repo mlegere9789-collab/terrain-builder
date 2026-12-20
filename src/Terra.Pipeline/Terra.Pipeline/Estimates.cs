@@ -345,6 +345,7 @@ public static class Estimates
 
 	internal static BuildEstimate QuickCore(IElevationSource src, Aoi aoi, SurfaceOptions opt, TinJobOptions? tin = null, bool solid = true, MachineSpeed? speed = null, SolidOptions? solidOptions = null)
 	{
+		AoiGeometry.Require(aoi);
 		GridInfo info = src.Info;
 		GridWindow gridWindow = aoi.NodeWindow(info).Intersect(info.Full);
 		if (gridWindow.IsEmpty)
@@ -822,6 +823,7 @@ public static class Estimates
 	internal static BuildEstimate PilotCore(IElevationSource src, Aoi aoi, SurfaceOptions opt, TinJobOptions? tin = null, bool solid = true, int pilotNodes = 250000, MachineSpeed? speed = null, SolidOptions? solidOptions = null)
 	{
 		TinJobOptions tin2 = tin;
+		AoiGeometry.Require(aoi);
 		GridInfo g = src.Info;
 		GridWindow win = aoi.NodeWindow(g).Intersect(g.Full);
 		if (win.IsEmpty)

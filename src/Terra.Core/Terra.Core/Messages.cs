@@ -136,6 +136,12 @@ public static class Messages
 		return new Msg("E130", Severity.Block, "The requested area is empty or outside the data.", ev, "Choose an area that intersects the tiles.");
 	}
 
+	/// <summary>The outline of a polygon area meets itself (E1155).</summary>
+	public static Msg E1155(string name, double x, double y)
+	{
+		return new Msg("E1155", Severity.Block, "The outline of the area crosses or touches itself.", name + " near " + x.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + ", " + y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), "Draw the outline again so that its edges do not cross or touch (no bow-tie, no figure of eight).");
+	}
+
 	public static Msg E140(long faces, long budget)
 	{
 		return new Msg("E140", Severity.Block, $"Estimated {N(faces)} faces exceeds the hard budget of {N(budget)}.", "", "Use an adaptive mode, raise the error bound, reduce the area or raise the budget.");
