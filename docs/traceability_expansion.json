@@ -2242,6 +2242,241 @@
     "Terra.Tests.Install.InstallTests.DefaultFoldersAreMcNeelsPackageFolders",
     "Terra.Tests.Install.InstallTests.VersionOrder"
    ]
+  },
+  {
+   "id": "FM4-01",
+   "module": "M4-INTENT",
+   "feature": "Numbers in both notations: thousands separators (1,000 / 1 000 / narrow no-break space), decimal comma, ambiguous 1.500 reported not guessed, number words in English and French, feet and inches, percent, degrees, ages",
+   "tests": [
+    "Terra.Tests.Intent.NumberNotationTests.Numbers_are_read_with_the_separators_of_both_languages",
+    "Terra.Tests.Intent.NumberNotationTests.A_notation_that_can_mean_two_things_is_reported_never_guessed_silently",
+    "Terra.Tests.Intent.NumberNotationTests.English_thousands_with_a_comma_are_not_ambiguous",
+    "Terra.Tests.Intent.NumberNotationTests.English_number_words",
+    "Terra.Tests.Intent.NumberNotationTests.French_number_words",
+    "Terra.Tests.Intent.NumberNotationTests.The_article_is_not_a_number_unless_a_unit_follows",
+    "Terra.Tests.Intent.NumberNotationTests.Lengths_with_feet_and_inches_become_exact_metres",
+    "Terra.Tests.Intent.NumberNotationTests.Percent_angle_and_age_units",
+    "Terra.Tests.Intent.NumberNotationTests.The_unit_conversion_factors_are_exact",
+    "Terra.Tests.Intent.NumberNotationTests.Formatting_and_parsing_never_depend_on_the_computers_culture"
+   ]
+  },
+  {
+   "id": "FM4-02",
+   "module": "M4-INTENT",
+   "feature": "Times of day (5.30 pm, 17h30, noon, half past 4, quarter to 6, midi et demi) with the morning-or-evening question, impossible times, dates in words and digits, ambiguous 03/04/2026, solstices by hemisphere and local date",
+   "tests": [
+    "Terra.Tests.Intent.TimeAndDateTests.English_times",
+    "Terra.Tests.Intent.TimeAndDateTests.French_times",
+    "Terra.Tests.Intent.TimeAndDateTests.A_time_without_morning_or_evening_asks",
+    "Terra.Tests.Intent.TimeAndDateTests.French_hours_without_a_marker_ask_too",
+    "Terra.Tests.Intent.TimeAndDateTests.Impossible_times_are_flagged",
+    "Terra.Tests.Intent.TimeAndDateTests.English_dates",
+    "Terra.Tests.Intent.TimeAndDateTests.French_dates",
+    "Terra.Tests.Intent.TimeAndDateTests.An_English_date_that_could_be_day_first_or_month_first_is_ambiguous",
+    "Terra.Tests.Intent.TimeAndDateTests.The_32nd_of_a_month_is_not_a_date",
+    "Terra.Tests.Intent.TimeAndDateTests.Solstices_follow_the_hemisphere_and_the_local_date"
+   ]
+  },
+  {
+   "id": "FM4-03",
+   "module": "M4-INTENT",
+   "feature": "Relative quantities in English and French: 2 years older, 20 percent taller, twice as old, half as tall, deux fois moins grand, 2 ans de plus, by-forms, missing amount, unit that does not fit",
+   "tests": [
+    "Terra.Tests.Intent.RelativeQuantityTests.English_relative_quantities",
+    "Terra.Tests.Intent.RelativeQuantityTests.French_relative_quantities",
+    "Terra.Tests.Intent.RelativeQuantityTests.A_comparative_without_an_amount_needs_one",
+    "Terra.Tests.Intent.RelativeQuantityTests.A_unit_that_does_not_fit_the_word_is_flagged",
+    "Terra.Tests.Intent.RelativeQuantityTests.The_absolute_form_is_not_taken_for_a_relative_one"
+   ]
+  },
+  {
+   "id": "FM4-04",
+   "module": "M4-INTENT",
+   "feature": "Negation never turned into the opposite action: refusals in both languages, without/sans on accessories, exclusions (not an oak, pas un chat), a refusal beside a real request, never mind",
+   "tests": [
+    "Terra.Tests.Intent.NegationTests.A_refusal_is_never_carried_out_as_if_it_were_a_request",
+    "Terra.Tests.Intent.NegationTests.Words_that_look_like_a_refusal_but_are_not_are_not_treated_as_one",
+    "Terra.Tests.Intent.NegationTests.Without_and_sans_before_an_accessory_set_it_off",
+    "Terra.Tests.Intent.NegationTests.An_exclusion_removes_a_choice_without_cancelling_the_request",
+    "Terra.Tests.Intent.NegationTests.A_negated_clause_beside_a_real_one_leaves_the_real_one",
+    "Terra.Tests.Intent.NegationTests.A_negation_the_operation_did_not_use_prevents_a_confident_answer",
+    "Terra.Tests.Intent.NegationTests.Never_mind_is_not_a_refusal_it_is_the_cancel_request"
+   ]
+  },
+  {
+   "id": "FM4-05",
+   "module": "M4-INTENT",
+   "feature": "Operation registry over all modules, honest stand-ins for Environment, Plants and Render, replacement by IIntentModule registration, discovery by reflection, request form needed for a stand-in",
+   "tests": [
+    "Terra.Tests.Intent.OperationRegistryTests.Every_module_that_exists_has_operations_and_the_missing_ones_are_honest_stand_ins",
+    "Terra.Tests.Intent.OperationRegistryTests.Operation_ids_are_unique_and_every_operation_has_names_and_examples_in_both_languages",
+    "Terra.Tests.Intent.OperationRegistryTests.A_module_that_registers_a_real_operation_replaces_the_stand_in",
+    "Terra.Tests.Intent.OperationRegistryTests.Modules_are_found_by_reflection_in_the_loaded_Terra_assemblies",
+    "Terra.Tests.Intent.OperationRegistryTests.Stand_in_answers_say_which_module_is_missing_and_that_nothing_was_done",
+    "Terra.Tests.Intent.OperationRegistryTests.A_sentence_that_only_mentions_the_weather_is_not_a_request_for_a_weather_report"
+   ]
+  },
+  {
+   "id": "FM4-06",
+   "module": "M4-INTENT",
+   "feature": "Parsing behaviour: relative edits, previews with old and new values, selection questions, implausible values ask, species questions, hemisphere never assumed, sun answers computed, merging and conflicts, language detection, validation of every call",
+   "tests": [
+    "Terra.Tests.Intent.ParsingBehaviourTests.Relative_quantities_become_add_and_scale_slots",
+    "Terra.Tests.Intent.ParsingBehaviourTests.The_edit_of_a_person_shows_the_old_and_new_age_before_anything_changes",
+    "Terra.Tests.Intent.ParsingBehaviourTests.A_pronoun_with_nothing_selected_asks_to_select_first",
+    "Terra.Tests.Intent.ParsingBehaviourTests.The_wrong_kind_of_selection_is_named_in_the_question",
+    "Terra.Tests.Intent.ParsingBehaviourTests.An_implausible_value_asks_instead_of_acting",
+    "Terra.Tests.Intent.ParsingBehaviourTests.A_general_tree_name_asks_which_tree_and_lists_the_species",
+    "Terra.Tests.Intent.ParsingBehaviourTests.No_country_is_assumed_when_a_season_needs_the_hemisphere",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Questions_about_the_sun_are_answered_with_the_sun_module",
+    "Terra.Tests.Intent.ParsingBehaviourTests.The_position_of_the_sun_is_computed_for_the_place_and_clock",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Several_edits_of_one_object_are_merged_but_two_different_values_are_a_conflict",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Undo_cannot_be_combined_with_another_request",
+    "Terra.Tests.Intent.ParsingBehaviourTests.The_language_is_found_from_the_words",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Accents_case_and_curly_apostrophes_do_not_change_the_meaning",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Empty_and_symbol_only_requests_do_nothing",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Every_parsed_call_passes_the_validation_of_its_operation",
+    "Terra.Tests.Intent.ParsingBehaviourTests.Validation_rejects_unknown_slots_ranges_and_types"
+   ]
+  },
+  {
+   "id": "FM4-07",
+   "module": "M4-INTENT",
+   "feature": "Action plans: shown first, confirmed before applying, one undo record, rollback of a failed plan, undo of the whole plan, questions answered with options or typed text, retry after selecting, help, two-language plan text",
+   "tests": [
+    "Terra.Tests.Intent.PlanAndSessionTests.A_plan_is_shown_first_and_only_a_confirmed_plan_runs",
+    "Terra.Tests.Intent.PlanAndSessionTests.A_plan_that_was_not_shown_or_not_confirmed_cannot_be_applied",
+    "Terra.Tests.Intent.PlanAndSessionTests.A_plan_that_fails_half_way_is_taken_back_whole",
+    "Terra.Tests.Intent.PlanAndSessionTests.Undo_takes_the_last_applied_plan_back_in_one_go_and_a_read_only_plan_is_not_undoable",
+    "Terra.Tests.Intent.PlanAndSessionTests.A_question_is_answered_with_one_of_its_options_and_then_planned",
+    "Terra.Tests.Intent.PlanAndSessionTests.A_free_answer_fills_the_missing_species",
+    "Terra.Tests.Intent.PlanAndSessionTests.The_choice_between_two_readings_reruns_the_request_as_the_chosen_operation",
+    "Terra.Tests.Intent.PlanAndSessionTests.A_selection_the_document_changes_after_the_request_is_read_again_by_retry",
+    "Terra.Tests.Intent.PlanAndSessionTests.The_help_lists_the_operations_and_marks_the_missing_modules",
+    "Terra.Tests.Intent.PlanAndSessionTests.Every_operation_that_can_be_planned_builds_a_two_language_plan",
+    "Terra.Tests.Intent.PlanAndSessionTests.The_plan_of_a_rotation_names_the_angle_and_goes_through_the_geometry_service"
+   ]
+  },
+  {
+   "id": "FM4-08",
+   "module": "M4-INTENT",
+   "feature": "Geometry on plain numbers: smallest enclosing rectangle of points, direction of a part, axis difference with wrap-around, bounds-only boxes",
+   "tests": [
+    "Terra.Tests.Intent.PlanOrientationTests.The_smallest_rectangle_finds_the_direction_of_a_rotated_box",
+    "Terra.Tests.Intent.PlanOrientationTests.The_box_ignores_points_inside_it_and_handles_degenerate_input",
+    "Terra.Tests.Intent.PlanOrientationTests.An_axis_has_no_arrow_so_the_turn_is_never_more_than_a_right_angle",
+    "Terra.Tests.Intent.PlanOrientationTests.The_bounds_of_an_axis_aligned_box_give_x_or_y"
+   ]
+  },
+  {
+   "id": "FM4-09",
+   "module": "M4-INTENT",
+   "feature": "RotateToPeers: dominant, local (curved fence) and line methods, wrap-around at 180 degrees, already aligned, named failures, offset reported but the part never moved, independent of peer order",
+   "tests": [
+    "Terra.Tests.Intent.RotateToPeersTests.A_part_that_is_a_little_off_turns_to_the_direction_the_others_share",
+    "Terra.Tests.Intent.RotateToPeersTests.The_result_does_line_up_after_the_turn_for_any_direction_of_the_fence",
+    "Terra.Tests.Intent.RotateToPeersTests.An_already_aligned_part_is_left_alone",
+    "Terra.Tests.Intent.RotateToPeersTests.The_wrap_around_of_axes_is_handled_179_and_1_degrees_are_two_degrees_apart",
+    "Terra.Tests.Intent.RotateToPeersTests.Posts_without_a_direction_give_the_line_through_their_centres",
+    "Terra.Tests.Intent.RotateToPeersTests.A_curved_fence_is_followed_locally_through_the_nearest_neighbours",
+    "Terra.Tests.Intent.RotateToPeersTests.Failures_are_named_and_never_guess",
+    "Terra.Tests.Intent.RotateToPeersTests.The_offset_from_the_line_is_reported_but_the_part_is_never_moved",
+    "Terra.Tests.Intent.RotateToPeersTests.The_result_is_the_same_whatever_the_order_of_the_peers"
+   ]
+  },
+  {
+   "id": "FM4-10",
+   "module": "M4-INTENT",
+   "feature": "Finding the other parts of a fence: group, layer, name stem, nearest, narrowing by noun, geometry of an item from its outline",
+   "tests": [
+    "Terra.Tests.Intent.PeerResolverTests.The_group_comes_before_the_layer_before_the_name_before_proximity",
+    "Terra.Tests.Intent.PeerResolverTests.The_noun_narrows_the_peers_when_it_matches_some_of_them",
+    "Terra.Tests.Intent.PeerResolverTests.Name_stems_ignore_numbers_and_separators",
+    "Terra.Tests.Intent.PeerResolverTests.The_geometry_of_an_item_comes_from_its_outline_or_its_position"
+   ]
+  },
+  {
+   "id": "FM4-11",
+   "module": "M4-INTENT",
+   "feature": "Optional online language model: off by default, consent version, https only, key from the environment and never in the body, nothing sent for understood or refused requests, answers validated, failures ignored, plan still previewed",
+   "tests": [
+    "Terra.Tests.Intent.LlmFrontEndTests.Nothing_is_sent_unless_every_condition_holds",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_default_settings_send_nothing_and_ship_no_key",
+    "Terra.Tests.Intent.LlmFrontEndTests.A_request_the_grammar_understood_is_never_sent_and_neither_is_a_refusal",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_body_holds_only_the_sentence_the_catalogue_the_date_and_the_language",
+    "Terra.Tests.Intent.LlmFrontEndTests.A_valid_answer_becomes_a_probable_plan_that_still_needs_confirmation",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_model_may_name_a_module_that_is_not_built_and_gets_the_honest_answer",
+    "Terra.Tests.Intent.LlmFrontEndTests.A_service_that_fails_leaves_the_built_in_answer_and_never_throws",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_http_client_refuses_an_address_that_is_not_https",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_disclosure_says_what_is_sent_and_what_is_not_in_both_languages_and_names_the_service",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_consent_switches_work_together_and_withdrawing_consent_switches_the_model_off",
+    "Terra.Tests.Intent.LlmFrontEndTests.The_llm_options_are_kept_out_of_shared_presets_and_have_catalog_entries_in_both_languages",
+    "Terra.Tests.Intent.LlmFrontEndTests.An_answer_that_breaks_the_rules_is_ignored_and_nothing_is_planned"
+   ]
+  },
+  {
+   "id": "FM4-12",
+   "module": "M4-INTENT",
+   "feature": "Examples that rotate over countries and fit the selection, every example understood in both languages, window model (use example, understand, back, confidence words)",
+   "tests": [
+    "Terra.Tests.Intent.ExamplesAndWindowModelTests.Every_example_is_understood_in_both_languages_and_names_the_operation_it_claims",
+    "Terra.Tests.Intent.ExamplesAndWindowModelTests.The_examples_rotate_over_many_countries_and_never_favour_one",
+    "Terra.Tests.Intent.ExamplesAndWindowModelTests.The_example_that_follows_fits_what_is_selected_and_the_cycle_visits_every_example",
+    "Terra.Tests.Intent.ExamplesAndWindowModelTests.The_window_model_follows_the_conversation",
+    "Terra.Tests.Intent.ExamplesAndWindowModelTests.The_confidence_words_follow_the_band"
+   ]
+  },
+  {
+   "id": "FM4-13",
+   "module": "M4-INTENT",
+   "feature": "Messages 1110-1119 and interface strings exist in English and French with the same placeholders, French text found through the catalogue",
+   "tests": [
+    "Terra.Tests.Intent.MessageAndStringTests.Every_message_code_has_english_and_french_text_with_the_same_placeholders",
+    "Terra.Tests.Intent.MessageAndStringTests.The_message_factories_use_the_catalogue_templates_so_the_french_text_is_found",
+    "Terra.Tests.Intent.MessageAndStringTests.Every_ui_string_exists_in_both_languages_and_the_french_is_not_a_copy_of_the_english"
+   ]
+  },
+  {
+   "id": "FM4-14",
+   "module": "M4-INTENT",
+   "feature": "Source guards of the module: comment swallow, no Rhino in the library, invariant culture, no country built in, option labels, AcceptNothing, model unit scale, localisation, window Back/Exit/scroll at 1366x768 at 150 percent, worker-thread network, manual, verification steps, message codes, operation docs",
+   "tests": [
+    "Terra.Tests.Intent.IntentGuardTests.CommentSwallow_NoStatementHidesBehindADoubleSlash",
+    "Terra.Tests.Intent.IntentGuardTests.TheLibraryHasNoRhinoOrUiDependencyAndIsInvariantCulture",
+    "Terra.Tests.Intent.IntentGuardTests.NoCountryOrPlaceIsBuiltIntoTheLibrary",
+    "Terra.Tests.Intent.IntentGuardTests.OptionLabel_OptionNamesAreLettersAndDigitsAndLabelsAreLocalised",
+    "Terra.Tests.Intent.IntentGuardTests.AcceptNothing_EveryGetThatOffersEnterAcceptsIt",
+    "Terra.Tests.Intent.IntentGuardTests.ModelUnitScale_NoRawUnitScaleOutsideRhinoUnits",
+    "Terra.Tests.Intent.IntentGuardTests.Localisation_NoLiteralEnglishPromptsInCommandCodeAndEveryKeyExists",
+    "Terra.Tests.Intent.IntentGuardTests.TheDialogHasBackExitScrollBarsAndFitsA1366x768ScreenAt150Percent",
+    "Terra.Tests.Intent.IntentGuardTests.BackgroundWork_NothingSlowRunsOnTheWindowThreadAndRhinoIsNeverTouchedFromAWorker",
+    "Terra.Tests.Intent.IntentGuardTests.TheCommandIsDocumentedInBothLanguagesAndTheHelpTopicExists",
+    "Terra.Tests.Intent.IntentGuardTests.RhinoVerificationStepsExistForTheIntentModule",
+    "Terra.Tests.Intent.IntentGuardTests.TheMessageCodesAreDocumented",
+    "Terra.Tests.Intent.IntentGuardTests.TheOperationsAreDocumentedAndEveryExpectedStubIsListed"
+   ]
+  },
+  {
+   "id": "FM4-15",
+   "module": "M4-INTENT",
+   "feature": "Dev sets (200 English and 166 French phrases at the time of writing): every phrase gives the expected plan, question, nothing or not-available-yet, no plan is shown as confident and wrong, every operation covered",
+   "tests": [
+    "Terra.Tests.Intent.IntentDevSetTests.DevReport",
+    "Terra.Tests.Intent.IntentDevSetTests2.The_dev_sets_pass_completely_and_no_plan_is_confidently_wrong",
+    "Terra.Tests.Intent.IntentDevSetTests2.The_dev_sets_cover_every_operation_and_every_kind_of_decision"
+   ]
+  },
+  {
+   "id": "FM4-16",
+   "module": "M4-INTENT",
+   "feature": "Held-out sets of more than 300 phrases per language written before the parser: frozen by SHA-256, well formed, balanced, first run recorded in the docs, regression tripwire on request",
+   "tests": [
+    "Terra.Tests.Intent.IntentHeldOutTests.The_held_out_sets_are_frozen",
+    "Terra.Tests.Intent.IntentHeldOutTests.Each_held_out_set_has_at_least_300_phrases_and_is_well_formed_and_balanced",
+    "Terra.Tests.Intent.IntentHeldOutTests.The_first_run_is_recorded_in_the_docs_with_the_exact_counts",
+    "Terra.Tests.Intent.IntentHeldOutTests.Regression_tripwire_when_asked",
+    "Terra.Tests.Intent.IntentHeldOutRun.WriteReportWhenAsked"
+   ]
   }
  ],
  "schema": 1,

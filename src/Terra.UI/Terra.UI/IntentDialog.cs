@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Eto.Drawing;
 using Eto.Forms;
 using Terra.Core;
@@ -28,6 +29,8 @@ public sealed class IntentDialog : Dialog<DialogAction>
 	private readonly StackLayout _result = new StackLayout { Orientation = Orientation.Vertical, Spacing = 6, Padding = new Padding(4) };
 
 	private readonly Label _llmState = new Label { Wrap = WrapMode.Word };
+
+	private readonly Label _busy = new Label { Wrap = WrapMode.Word, Visible = false, Font = Eto.Drawing.SystemFonts.Bold() };
 
 	private readonly UITimer _timer = new UITimer { Interval = 8.0 };
 
@@ -130,6 +133,7 @@ public sealed class IntentDialog : Dialog<DialogAction>
 				new TableRow(row3),
 				new TableRow(row1),
 				new TableRow(row2),
+				new TableRow(_busy),
 				new TableRow(scroll) { ScaleHeight = true },
 				new TableRow(llm),
 				new TableRow(Buttons())
@@ -214,6 +218,28 @@ public sealed class IntentDialog : Dialog<DialogAction>
 			return;
 		}
 		_model.Text = _box.Text;
+		if (_assist != null && _assist.State == LlmState.Ready)
+		{
+			// the online helper may take seconds: ask on a worker thread and keep the window alive
+			IntentContext snapshot = _model.Context();
+			string text = _model.Text;
+			_busy.Text = Loc.T("intent.ui.waiting");
+			_busy.Visible = true;
+			if (_apply != null)
+			{
+				_apply.Enabled = false;
+			}
+			Task.Run(() => _model.Session.Submit(text, snapshot)).ContinueWith(t => Application.Instance.AsyncInvoke(delegate
+			{
+				_busy.Visible = false;
+				if (t.Status == TaskStatus.RanToCompletion)
+				{
+					_model.ShowView(t.Result);
+				}
+				Refresh();
+			}));
+			return;
+		}
 		_model.Understand();
 		Refresh();
 	}

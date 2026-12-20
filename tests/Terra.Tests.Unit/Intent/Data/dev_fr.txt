@@ -162,3 +162,6 @@ none | efface tout | ASK
 none | ajoute-le | ASK
 none | ajoute une dizaine de personnes | ACT figure.add_person count=10
 none | montre-moi le rendu temps reel | NA render.look
+none | construis les batiments a partir des donnees lidar | ACT city.build
+wall | pivote la texture de 30 degres | ACT material.adjust
+none | retablis le materiau precedent | ACT material.undo

@@ -195,3 +195,7 @@ none | add it | ASK
 none | paint it blue | ASK
 none | add about a dozen people | ACT figure.add_crowd count=12
 none | show me a real-time look | NA render.look
+none | build the city from the lidar points | ACT city.build
+wall | rotate the texture 30 degrees | ACT material.adjust
+wall | make the wall glossier | ACT material.adjust
+none | restore the previous material | ACT material.undo

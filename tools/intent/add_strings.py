@@ -44,6 +44,7 @@ put("intent.ui.llm.consent", "I have read what is sent and I agree", "J'ai lu ce
 put("intent.ui.llm.enable", "Use the online language model when the built-in grammar does not understand", "Utiliser le modèle de langage en ligne quand la grammaire intégrée ne comprend pas")
 put("intent.ui.llm.body", "The exact text that would be sent (without your key):", "Le texte exact qui serait envoyé (sans votre clé) :")
 put("intent.ui.llm.sent", "Requests sent so far: {0}", "Demandes envoyées jusqu'ici : {0}")
+put("intent.ui.waiting", "Asking the online language model...", "Consultation du modèle de langage en ligne...")
 put("intent.cmd.prompt", "Type your request (Enter alone shows how)", "Tapez votre demande (Entrée seule montre comment)")
 put("intent.cmd.confirm", "Apply the plan?", "Appliquer le plan ?")
 put("intent.cmd.select", "Select the objects to work on, then press Enter", "Sélectionnez les objets sur lesquels travailler, puis appuyez sur Entrée")

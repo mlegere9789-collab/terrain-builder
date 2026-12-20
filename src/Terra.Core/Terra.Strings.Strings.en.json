@@ -3240,5 +3240,6 @@
  "msg.E1119.en": "The plan could not be carried out: {0}.",
  "msg.E1119.fixen": "Nothing was changed.",
  "msg.E1119.text": "The plan could not be carried out: {0}.",
- "msg.E1119.fix": "Nothing was changed."
+ "msg.E1119.fix": "Nothing was changed.",
+ "intent.ui.waiting": "Asking the online language model..."
 }

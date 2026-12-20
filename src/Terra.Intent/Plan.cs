@@ -180,8 +180,8 @@ public sealed class ActionPlan
 			o.Error = new Bilingual("This plan was already used.", "Ce plan a déjà été utilisé.");
 			return o;
 		}
-		bool record = ChangesDocument;
-		if (record)
+		bool recorded = ChangesDocument;
+		if (recorded)
 		{
 			host.BeginPlan(Request);
 		}
@@ -205,7 +205,7 @@ public sealed class ActionPlan
 				if (r == null || !r.Ok)
 				{
 					o.Error = r?.Message ?? new Bilingual("A step failed.", "Une étape a échoué.");
-					if (record && o.StepsRun > 0)
+					if (recorded && o.StepsRun > 0)
 					{
 						host.UndoPlan();
 						o.Messages.Add(new Bilingual("The steps already done were taken back; nothing was changed.", "Les étapes déjà faites ont été annulées ; rien n'a été modifié."));
@@ -225,7 +225,7 @@ public sealed class ActionPlan
 		}
 		finally
 		{
-			if (record)
+			if (recorded)
 			{
 				host.EndPlan();
 			}

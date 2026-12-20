@@ -239,10 +239,15 @@ public sealed class IntentSession
 	/// <summary>Reads a request; the view says what happens next (a plan to confirm, a question, nothing).</summary>
 	public SessionView Submit(string text)
 	{
+		return Submit(text, Ctx);
+	}
+
+	/// <summary>The same with the document facts read beforehand (the window reads them on its own thread, then asks on a worker thread).</summary>
+	public SessionView Submit(string text, IntentContext ctx)
+	{
 		_lastText = text ?? "";
 		Plan = null;
 		Pending = null;
-		IntentContext ctx = Ctx;
 		ParseResult r = _engine.Parse(_lastText, ctx);
 		SessionView llmNote = null;
 		if (Assist != null && Assist.State == LlmState.Ready && (r.Decision == Decision.Nothing && r.Code != "W1111" || r.Decision == Decision.Ask && r.Band == Band.Low))
@@ -257,7 +262,7 @@ public sealed class IntentSession
 				llmNote = new SessionView { Notes = { new Bilingual("The language model's answer was not usable and was ignored: " + string.Join("; ", ans.Rejected), "La réponse du modèle de langage était inutilisable et a été ignorée : " + string.Join(" ; ", ans.Rejected)) } };
 			}
 		}
-		SessionView v = Show(r);
+		SessionView v = Show(r, ctx);
 		if (llmNote != null)
 		{
 			v.Notes.AddRange(llmNote.Notes);
@@ -273,6 +278,11 @@ public sealed class IntentSession
 
 	private SessionView Show(ParseResult r)
 	{
+		return Show(r, Ctx);
+	}
+
+	private SessionView Show(ParseResult r, IntentContext ctx)
+	{
 		_last = r;
 		SessionView v = new SessionView { Parse = r, Notes = r.Notes.ToList(), Code = r.Code };
 		Lang lang = r.Language;
@@ -284,7 +294,7 @@ public sealed class IntentSession
 				{
 					return Meta(r, v);
 				}
-				PlanBuild b = _engine.BuildPlan(r, Ctx);
+				PlanBuild b = _engine.BuildPlan(r, ctx);
 				if (b.Question != null)
 				{
 					Pending = b.Question;

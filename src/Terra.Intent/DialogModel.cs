@@ -66,6 +66,13 @@ public sealed class IntentDialogModel
 		return View;
 	}
 
+	/// <summary>Reads the request with document facts that were read beforehand, so that it may run on a worker thread.</summary>
+	public SessionView Understand(IntentContext snapshot)
+	{
+		View = Session.Submit(Text, snapshot);
+		return View;
+	}
+
 	public SessionView Choose(int option)
 	{
 		View = Session.Choose(option);
