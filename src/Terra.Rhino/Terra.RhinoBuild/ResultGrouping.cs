@@ -54,7 +54,7 @@ public static class ResultGrouping
 			}
 			if (i >= 50)
 			{
-				RhinoApp.WriteLine("The result could not be grouped (group names are taken); it is still tagged with its job.");
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.ResultGrouping.1"));
 			}
 		}
 		if (lockThem)

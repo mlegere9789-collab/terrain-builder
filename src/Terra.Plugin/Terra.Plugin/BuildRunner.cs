@@ -332,7 +332,7 @@ public static class BuildRunner
 			flag = text == null;
 			if (!flag)
 			{
-				RhinoApp.WriteLine("All objects of the result are replaced (the job differs from the stored one in: " + text + ").");
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.1", text));
 			}
 		}
 		AuditOptions ao = AuditOptionsFor(doc, job2);
@@ -408,7 +408,7 @@ public static class BuildRunner
 			RhinoApp.WriteLine();
 			if (ex2 is OperationCanceledException)
 			{
-				RhinoApp.WriteLine("Terrain build cancelled; the document was not changed.");
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.2"));
 				return (Result)1;
 			}
 			if (ex2 is TerraException ex3)
@@ -427,12 +427,12 @@ public static class BuildRunner
 			}
 			if (ex2 is NotSupportedException ex4)
 			{
-				RhinoApp.WriteLine("Not implemented in this build: " + ex4.Message);
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.3", ex4.Message));
 				return (Result)3;
 			}
 			if (ex2 != null)
 			{
-				RhinoApp.WriteLine("Unexpected error (the document was not changed): " + ex2.Message);
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.4", ex2.Message));
 				TerraPlugin.Log("unexpected: " + ex2);
 				return (Result)3;
 			}
@@ -449,7 +449,7 @@ public static class BuildRunner
 				}
 				catch (Exception ex6) when (!(ex6 is OperationCanceledException))
 				{
-					RhinoApp.WriteLine("Unexpected error (the document was not changed): " + ex6.Message);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.4", ex6.Message));
 					TerraPlugin.Log("unexpected: " + ex6);
 					return (Result)3;
 				}
@@ -517,7 +517,7 @@ public static class BuildRunner
 							}
 						}
 					});
-					RhinoApp.WriteLine("Adding the objects to the document (one undo step)...");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.5"));
 				}
 				catch (OperationCanceledException)
 				{
@@ -553,12 +553,12 @@ public static class BuildRunner
 						}
 						else
 						{
-							RhinoApp.WriteLine("History is on but the area curve no longer exists; the terrain is built without history.");
+							RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.6"));
 						}
 					}
 					RhinoBuilders.AddToDocument(doc, pipelineResult, jobId, asBrep ? OutputType.Brep : job2.Solid.Output, job2.Style.ContourInterval > 0.0, delegate(string s)
 					{
-						RhinoApp.WriteLine("WARNING: " + s);
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.7", s));
 					}, history, keepParts, readOnlyDictionary);
 					if (list != null)
 					{
@@ -610,12 +610,12 @@ public static class BuildRunner
 					}
 					else if (document.GroupResult || document.LockResult)
 					{
-						RhinoApp.WriteLine("Not grouped or locked: " + documentActions.Reason + ".");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.8", documentActions.Reason));
 					}
 				}
 				catch (Exception ex10) when (!(ex10 is OperationCanceledException))
 				{
-					RhinoApp.WriteLine("The document could not be updated completely (" + ex10.Message + "). Use Undo to return to the state before this build.");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.9", ex10.Message));
 					TerraPlugin.Log("document update failed: " + ex10);
 					return (Result)3;
 				}
@@ -636,14 +636,14 @@ public static class BuildRunner
 				}
 				foreach (ModelPart part in pipelineResult.Parts)
 				{
-					RhinoApp.WriteLine($"{part.LayerName}: {part.Verification?.StatusBadge ?? "UNVERIFIED"}; vertices {part.Surface.VertexCount:N0}, faces {part.Triangles.Length / 3:N0}");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.10", part.LayerName, part.Verification?.StatusBadge ?? "UNVERIFIED", part.Surface.VertexCount, part.Triangles.Length / 3));
 				}
 				if (replaceJobId2 != null)
 				{
-					RhinoApp.WriteLine($"Replaced {value2} object(s); kept {keptEdited} edited object(s)." + (flag ? $" {num2} object(s) of {keptPartNames.Count} unchanged part(s) were left in place ({string.Join(", ", keptPartNames)}); replaced part(s): {string.Join(", ", from p in pipelineResult.Parts
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.11", value2, keptEdited, (flag ? Terra.Core.Localization.F("cmd.BuildRunner.kept", num2, keptPartNames.Count, string.Join(", ", keptPartNames), string.Join(", ", from p in pipelineResult.Parts
 						select p.Name into n
 						where !keptPartNames.Contains(n)
-						select n)}." : ""));
+						select n)) : "")));
 				}
 				if (pipelineResult.Parts.Any((ModelPart p) => p.Verification != null))
 				{
@@ -660,7 +660,7 @@ public static class BuildRunner
 						try
 						{
 							File.WriteAllText(text4, ReportWriter.ToHtml(item5.Verification, job2.Verify.Attribution, pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
-							RhinoApp.WriteLine("Report: " + text4);
+							RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.12", text4));
 							if (job2.Verify.OpenReport && !Ui.Scripted && !flag3)
 							{
 								OpenInBrowser(text4);
@@ -668,13 +668,13 @@ public static class BuildRunner
 						}
 						catch (Exception ex11) when (((ex11 is IOException || ex11 is UnauthorizedAccessException) ? 1 : 0) != 0)
 						{
-							RhinoApp.WriteLine("The report could not be written: " + ex11.Message);
+							RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.13", ex11.Message));
 						}
 						try
 						{
 							foreach (string item6 in ContractReports.Write(pipelineResult, item5, Path.Combine(path, "terrain-contract-" + jobId + text3), Compat.SplitTrimmed(job2.Verify.ReportFormat, ',', removeEmpty: true)))
 							{
-								RhinoApp.WriteLine("Contract report: " + item6);
+								RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.14", item6));
 							}
 						}
 						catch (Exception ex12) when (((ex12 is TerraException || ex12 is IOException || ex12 is UnauthorizedAccessException) ? 1 : 0) != 0)
@@ -689,7 +689,7 @@ public static class BuildRunner
 				}
 				else
 				{
-					RhinoApp.WriteLine("Verification was switched off: this model is UNVERIFIED.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.15"));
 				}
 				foreach (string item7 in pipelineResult.Log.Lines.Where((string l) => l.StartsWith("tin:") || l.StartsWith("estimate") || l.StartsWith("lod")))
 				{
@@ -705,7 +705,7 @@ public static class BuildRunner
 				}
 				if (pipelineResult.Extras.TerrainOnly != null)
 				{
-					RhinoApp.WriteLine("Terrain only: " + pipelineResult.Extras.TerrainOnly.Detail);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.16", pipelineResult.Extras.TerrainOnly.Detail));
 				}
 				foreach (ModelPart part2 in pipelineResult.Parts)
 				{
@@ -889,7 +889,7 @@ public static class BuildRunner
 				val.SetUserString("Terra.Part", modelPart2.Name);
 				RhinoStamp.AddBrep(doc, item, val, RhinoStamp.ForPart(res, modelPart2, jobId), "nurbs");
 			}
-			RhinoApp.WriteLine($"{modelPart2.Name}: {patchReport2.Patches} NURBS patch(es), joined into one polysurface: {patchReport2.Joined}, naked edges {patchReport2.NakedEdges}; every node lies on the surface within {patchReport2.MaxNodeResidual:G3}; between-node deviation up to {patchReport2.MaxBetweenNodeDeviation:G3} (an estimate; the exact mesh is the verified geometry).");
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.BuildRunner.17", modelPart2.Name, patchReport2.Patches, patchReport2.Joined, patchReport2.NakedEdges, patchReport2.MaxNodeResidual, patchReport2.MaxBetweenNodeDeviation));
 		}
 	}
 }

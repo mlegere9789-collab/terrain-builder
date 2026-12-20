@@ -9,7 +9,7 @@ public sealed class TerrainSelfTest : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		RhinoApp.WriteLine($"Terrain Builder {Terra.Core.ProductInfo.Version}; Rhino {RhinoApp.Version}; runtime {TerraPlugin.RuntimeDescription}");
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainSelfTest.1", Terra.Core.ProductInfo.Version, RhinoApp.Version, TerraPlugin.RuntimeDescription));
 		SelfTestReport selfTestReport = SelfTest.Run(doc);
 		foreach (string line in selfTestReport.Lines)
 		{

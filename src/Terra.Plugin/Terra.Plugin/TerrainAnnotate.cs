@@ -42,7 +42,7 @@ public sealed class TerrainAnnotate : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		RhinoAnnotations.Options options = new RhinoAnnotations.Options();
@@ -51,12 +51,12 @@ public sealed class TerrainAnnotate : TerraCommand
 		OptionToggle val3 = new OptionToggle(true, "No", "Yes");
 		OptionToggle val4 = new OptionToggle(true, "No", "Yes");
 		GetOption val5 = new GetOption();
-		((GetBaseClass)val5).SetCommandPrompt("Annotations (Enter to add)");
+		((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainAnnotate.1"));
 		((GetBaseClass)val5).AcceptNothing(true);
-		((GetBaseClass)val5).AddOptionToggle("Legend", ref val);
-		((GetBaseClass)val5).AddOptionToggle("ScaleBar", ref val2);
-		((GetBaseClass)val5).AddOptionToggle("NorthArrow", ref val3);
-		((GetBaseClass)val5).AddOptionToggle("TitleBlock", ref val4);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("Legend"), ref val);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("ScaleBar"), ref val2);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("NorthArrow"), ref val3);
+		((GetBaseClass)val5).AddOptionToggle(CmdOpt.Pair("TitleBlock"), ref val4);
 		while (true)
 		{
 			GetResult val6 = val5.Get();
@@ -95,7 +95,7 @@ public sealed class TerrainAnnotate : TerraCommand
 				doc.EndUndoRecord(num);
 			}
 		}
-		RhinoApp.WriteLine($"{list.Count} annotation object(s) added on layer Terrain::Annotations.");
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainAnnotate.3", list.Count));
 		return (Result)0;
 	}
 }

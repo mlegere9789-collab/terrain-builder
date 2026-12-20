@@ -47,7 +47,7 @@ public sealed class TerrainAuditSheet : TerraCommand
 					File.WriteAllText(text, AuditSheet.ToHtml(item, info));
 					string text2 = Path.ChangeExtension(text, ".pdf");
 					AuditSheet.ToPdf(item, info).Save(text2);
-					RhinoApp.WriteLine("Audit sheet written: " + text + " and " + text2);
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainAuditSheet.1", text, text2));
 					Ui.Open(text);
 				}
 				catch (TerraException ex)

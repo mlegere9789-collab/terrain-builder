@@ -36,14 +36,14 @@ public sealed class TerrainPrinterCheck : TerraCommand
 		{
 			GeometryFilter = (ObjectType)48
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select the terrain solid");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainPrinterCheck.1"));
 		val.EnablePreSelect(true, true);
 		if ((int)val.Get() == 12)
 		{
 			GetOption val2 = new GetOption();
-			((GetBaseClass)val2).SetCommandPrompt("Machine profile");
+			((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainPrinterCheck.2"));
 			string[] source = MachineProfile.Presets.Select((MachineProfile p) => p.Name).ToArray();
-			((GetBaseClass)val2).AddOptionList("Profile", (IEnumerable<string>)source.Select((string n) => new string(n.Where(char.IsLetterOrDigit).ToArray())).ToArray(), 0);
+			((GetBaseClass)val2).AddOptionList(CmdOpt.Pair("Profile"),CmdOpt.List((IEnumerable<string>)source.Select((string n) => new string(n.Where(char.IsLetterOrDigit).ToArray())).ToArray()), 0);
 			((GetBaseClass)val2).AcceptNothing(true);
 			GetResult val3 = val2.Get();
 			if ((int)val3 != 1)

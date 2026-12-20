@@ -32,13 +32,13 @@ public sealed class TerrainOrigin : TerraCommand
 		//IL_01a7: Invalid comparison between Unknown and I4
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Project origin");
-		int num = ((GetBaseClass)val).AddOption("SouthWestCorner");
-		int num2 = ((GetBaseClass)val).AddOption("AreaCentre");
-		int num3 = ((GetBaseClass)val).AddOption("PickedPoint");
-		int num4 = ((GetBaseClass)val).AddOption("CustomXYZ");
-		((GetBaseClass)val).AddOption("RawLambert93");
-		int num5 = ((GetBaseClass)val).AddOption("Default");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.1"));
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("SouthWestCorner"));
+		int num2 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("AreaCentre"));
+		int num3 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("PickedPoint"));
+		int num4 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("CustomXYZ"));
+		((GetBaseClass)val).AddOption(CmdOpt.Pair("RawLambert93"));
+		int num5 = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Default"));
 		if ((int)val.Get() == 3)
 		{
 			int index = ((GetBaseClass)val).Option().Index;
@@ -67,7 +67,7 @@ public sealed class TerrainOrigin : TerraCommand
 			else if (index == num3)
 			{
 				GetPoint val2 = new GetPoint();
-				((GetBaseClass)val2).SetCommandPrompt("Pick the origin on the terrain");
+				((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.2"));
 				if ((int)val2.Get() != 8)
 				{
 					return (Result)1;
@@ -124,8 +124,8 @@ public sealed class TerrainOrigin : TerraCommand
 			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006b: Invalid comparison between Unknown and I4
 			GetOption val5 = new GetOption();
-			((GetBaseClass)val5).SetCommandPrompt("Round to (metres)");
-			((GetBaseClass)val5).AddOptionList("Metres", (IEnumerable<string>)new string[4] { "1", "10", "100", "1000" }, 2);
+			((GetBaseClass)val5).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainOrigin.3"));
+			((GetBaseClass)val5).AddOptionList(CmdOpt.Pair("Metres"),CmdOpt.List((IEnumerable<string>)new string[4] { "1", "10", "100", "1000" }), 2);
 			((GetBaseClass)val5).AcceptNothing(true);
 			GetResult val6 = val5.Get();
 			if ((int)val6 == 1)

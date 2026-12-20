@@ -30,7 +30,7 @@ internal static class Ui
 		}
 		catch (Exception)
 		{
-			RhinoApp.WriteLine("Open this file in a browser: " + path);
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.Ui.5", path));
 		}
 	}
 
@@ -310,25 +310,25 @@ internal static class Ui
 		aoi = null;
 		string text = CrsLabel(RhinoDoc.ActiveDoc);
 		GetNumber val = new GetNumber();
-		((GetBaseClass)val).SetCommandPrompt(text + " X min");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.1", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;
 		}
 		double xmin = ((GetBaseClass)val).Number();
-		((GetBaseClass)val).SetCommandPrompt(text + " Y min");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.2", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;
 		}
 		double ymin = ((GetBaseClass)val).Number();
-		((GetBaseClass)val).SetCommandPrompt(text + " X max");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.3", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;
 		}
 		double xmax = ((GetBaseClass)val).Number();
-		((GetBaseClass)val).SetCommandPrompt(text + " Y max");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.F("cmd.Ui.4", text));
 		if ((int)val.Get() != 4)
 		{
 			return false;

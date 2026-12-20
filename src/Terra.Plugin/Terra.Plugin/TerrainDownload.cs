@@ -49,12 +49,12 @@ public sealed class TerrainDownload : TerraCommand
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		if (job.Aoi == null)
 		{
-			RhinoApp.WriteLine("Choose an area first (Terrain, TerrainPickArea or TerrainLocate).");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.3"));
 			return (Result)3;
 		}
 		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt("Product");
-		((GetBaseClass)val).AddOptionList("Product", (IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }, 0);
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.1"));
+		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"),CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
 		((GetBaseClass)val).AcceptNothing(true);
 		GetResult val2 = val.Get();
 		if ((int)val2 == 1)
@@ -114,7 +114,7 @@ public sealed class TerrainDownload : TerraCommand
 				}
 				catch (OperationCanceledException)
 				{
-					RhinoApp.WriteLine("Tile search cancelled.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.4"));
 					return (Result)1;
 				}
 				finally
@@ -183,12 +183,12 @@ public sealed class TerrainDownload : TerraCommand
 					}
 					if (task2.IsFaulted)
 					{
-						RhinoApp.WriteLine("\nThe download failed: " + task2.Exception.GetBaseException().Message + " Partial files are kept and resume next time.");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainDownload.5", task2.Exception.GetBaseException().Message));
 						return (Result)3;
 					}
 					if (task2.IsCanceled)
 					{
-						RhinoApp.WriteLine("\nDownload stopped; partial files are kept and resume next time.");
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.6"));
 						return (Result)1;
 					}
 					int num2 = 0;
@@ -206,16 +206,16 @@ public sealed class TerrainDownload : TerraCommand
 					}
 					if (num2 > 0 && num2 == task2.Result.Count)
 					{
-						RhinoApp.WriteLine("No tile could be downloaded. Check the network (a proxy that needs a password is a common cause); partial files are kept and resume next time.");
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.7"));
 						return (Result)3;
 					}
 					if (num2 > 0)
 					{
-						RhinoApp.WriteLine($"{num2} tile(s) failed; run the command again to resume.");
+						RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainDownload.8", num2));
 					}
 					new RecentStore().Touch(dlDir, RecentKind.Folder);
 					TerraPlugin.Instance.LastDownloadFolder = dlDir;
-					RhinoApp.WriteLine("Data credit: IGN - Programme LiDAR HD, Licence Ouverte / Etalab 2.0. Add the folder in the wizard or with TerrainBuild Folder.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.9"));
 					return (Result)0;
 				}
 				finally
@@ -261,7 +261,7 @@ public sealed class TerrainDownload : TerraCommand
 		//IL_0388: Unknown result type (might be due to invalid IL or missing references)
 		Aoi a = job.Aoi;
 		GetNumber val = new GetNumber();
-		((GetBaseClass)val).SetCommandPrompt("Ground resolution in metres per pixel (0.05 to 10; the source images are 0.2 m)");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.2"));
 		val.SetLowerLimit(0.05, false);
 		val.SetUpperLimit(10.0, false);
 		((GetBaseClass)val).SetDefaultNumber(job.Texture.ImageryResolution);
@@ -327,7 +327,7 @@ public sealed class TerrainDownload : TerraCommand
 				}
 				if (task.IsCanceled)
 				{
-					RhinoApp.WriteLine("\nImagery download stopped; the pictures already fetched stay in the folder.");
+					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.10"));
 					return (Result)1;
 				}
 				if (task.IsFaulted)
@@ -335,7 +335,7 @@ public sealed class TerrainDownload : TerraCommand
 					Exception baseException = task.Exception.GetBaseException();
 					if (baseException is OperationCanceledException)
 					{
-						RhinoApp.WriteLine("\nImagery download stopped.");
+						RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.11"));
 						return (Result)1;
 					}
 					RhinoApp.WriteLine((baseException is IgnDownloadException ex) ? ("\n" + ex.Msg) : ("\nThe imagery download failed: " + baseException.Message));
@@ -344,13 +344,13 @@ public sealed class TerrainDownload : TerraCommand
 				ImageryResult result = task.Result;
 				foreach (ImageryImage image in result.Images)
 				{
-					RhinoApp.WriteLine($"{Path.GetFileName(image.Path)}  {image.Width} x {image.Height}  sha256 {image.Sha256}");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainDownload.12", Path.GetFileName(image.Path), image.Width, image.Height, image.Sha256));
 				}
 				foreach (Msg message in result.Messages)
 				{
 					RhinoApp.WriteLine(message.ToString());
 				}
-				RhinoApp.WriteLine("Data credit: " + result.CreditLine + ". To drape it, tick \"IGN imagery\" on the Photos page of the wizard (the folder is the cache), or add the pictures as photos.");
+				RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainDownload.13", result.CreditLine));
 				new RecentStore().Touch(text2, RecentKind.Folder);
 				job.Texture.ImageryCacheDir = text2;
 				TerraPlugin.Instance.SaveDefaults(job);

@@ -24,7 +24,7 @@ public sealed class TerrainFootprint : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		if (job == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		bool cancelled;
@@ -65,7 +65,7 @@ public sealed class TerrainFootprint : TerraCommand
 		stringBuilder.Append("]}");
 		if (num == 0)
 		{
-			RhinoApp.WriteLine("No closed curve selected.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainFootprint.1"));
 			return (Result)3;
 		}
 		string text2 = Path.Combine(BuildRunner.OutputFolder(doc), "footprints-" + jobId + ".geojson");

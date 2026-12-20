@@ -44,7 +44,7 @@ public sealed class TerrainRecolor : TerraCommand
 		{
 			GeometryFilter = (ObjectType)32
 		};
-		((GetBaseClass)val).SetCommandPrompt("Select terrain meshes to recolour (geometry is not changed)");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRecolor.1"));
 		val.EnablePreSelect(true, true);
 		val.GetMultiple(1, 0);
 		if ((int)((GetBaseClass)val).CommandResult() != 0)
@@ -58,15 +58,15 @@ public sealed class TerrainRecolor : TerraCommand
 		ColorMode result;
 		ColorMode colorMode = ((job != null && Enum.TryParse<ColorMode>(job.ColorMode, ignoreCase: true, out result)) ? result : ColorMode.HypsoHillshade);
 		GetOption val2 = new GetOption();
-		((GetBaseClass)val2).SetCommandPrompt("Recolour options (Enter to apply)");
+		((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRecolor.2"));
 		((GetBaseClass)val2).AcceptNothing(true);
 		while (true)
 		{
 			((GetBaseClass)val2).ClearCommandOptions();
-			int num = ((GetBaseClass)val2).AddOption("Ramp", styleOptions.Ramp);
-			int num2 = ((GetBaseClass)val2).AddOption("Mode", colorMode.ToString());
-			int num3 = ((GetBaseClass)val2).AddOption("Bands", styleOptions.BandInterval.ToString("0.###"));
-			int num4 = ((GetBaseClass)val2).AddOption("ColorVision", styleOptions.ColorVision);
+			int num = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Ramp"),CmdOpt.Value(styleOptions.Ramp));
+			int num2 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Mode"),CmdOpt.Value(colorMode.ToString()));
+			int num3 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("Bands"),CmdOpt.Value(styleOptions.BandInterval.ToString("0.###")));
+			int num4 = ((GetBaseClass)val2).AddOption(CmdOpt.Pair("ColorVision"),CmdOpt.Value(styleOptions.ColorVision));
 			GetResult val3 = val2.Get();
 			if ((int)val3 == 2)
 			{
@@ -90,7 +90,7 @@ public sealed class TerrainRecolor : TerraCommand
 			else if (index == num3)
 			{
 				GetNumber val4 = new GetNumber();
-				((GetBaseClass)val4).SetCommandPrompt("Band interval in metres (0 = off)");
+				((GetBaseClass)val4).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainRecolor.3"));
 				val4.SetLowerLimit(0.0, false);
 				if ((int)val4.Get() == 4)
 				{
@@ -188,7 +188,7 @@ public sealed class TerrainRecolor : TerraCommand
 			}
 		}
 		doc.Views.Redraw();
-		RhinoApp.WriteLine("Recoloured without rebuilding geometry.");
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainRecolor.4"));
 		return (Result)0;
 	}
 }

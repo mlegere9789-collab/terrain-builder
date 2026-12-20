@@ -353,7 +353,7 @@ public static class RhinoExtrasObjects
 				doc.Strings.SetString("Terra.Texture." + jobId + "." + part2.Name, text4);
 				if (text4.Length > 20000000)
 				{
-					RhinoApp.WriteLine($"Note: the stored photo texture of {part2.Name} is {(double)text4.Length / 1000000.0:F0} MB of document text; every save of the .3dm carries it. Use a smaller texture size to shrink it.");
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.RhinoExtrasObjects.1", part2.Name, (double)text4.Length / 1000000.0));
 				}
 			}
 		}
