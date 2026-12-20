@@ -8,6 +8,13 @@
 - **Install.** `terra package build|check|install|uninstall` makes and checks the `.yak` and `.rhi` packages (reproducible byte for byte, checksummed) and installs without Yak into Rhino 8's packages folder.
 - **Fixed.** The audit crashed for any tile without a sidecar file (a decompiler artefact in the capture-date check).
 
+## 1.0.1 rebuild: one rule set for the whole plug-in
+
+- **English and French on the command line.** Every prompt, option and message of the 1.0.0 commands (`TerrainBuild`, `TerrainExport`, `TerrainSection` ...) now comes from the string tables in both languages, options carry a localised label, and every prompt accepts Enter.
+- **Numbers and dates are written the same on every computer.** Reports, audit lines and files no longer change their decimal separator or thousands separator with the language of Windows; regular expressions no longer depend on the computer's culture.
+- **No national default left.** The map cursor, the wizard summary, the Grasshopper component descriptions and the layer list no longer say "Lambert-93" whatever the data are in; a point cloud without a coordinate system stops with E201 instead of being taken for one country's system; the raw-coordinates origin option is now called `RawMapCoordinates` (it was `RawLambert93`).
+- **Fixed.** The height range offered to the colour-ramp editor counted a tile with no valid node as heights of 0 m and stretched the range. The "build stopped" window can be closed with Esc, scrolls and fits a small screen.
+
 
 ## 1.0.1 rebuild: materials and sky
 
