@@ -13,6 +13,30 @@ public class ScratchTests
 	public ScratchTests(ITestOutputHelper o) { _o = o; }
 
 	[Theory]
+	[InlineData("rows", true)]
+	[InlineData("courtyard", true)]
+	[InlineData("detached", true)]
+	[InlineData("highrise", true)]
+	[InlineData("mansard", true)]
+	[InlineData("village", true)]
+	[InlineData("hillside", true)]
+	[InlineData("canal", true)]
+	[InlineData("detached", false)]
+	[InlineData("canal", false)]
+	[InlineData("village", false)]
+	public void Full(string style, bool classified)
+	{
+		SynthScene s = CityFixtures.BuildScene(style, 5, 0.02, 0.01);
+		CityCloud c = CityFixtures.ToCloud(s, new SynthOptions { Density = 10, Classified = classified, GroundOnly = !classified });
+		var sw = System.Diagnostics.Stopwatch.StartNew();
+		CityResult r = CityBuilder.Build(new CityRequest { Cloud = c, Options = new Terra.Core.CityOptions() });
+		_o.WriteLine($"{style} classified={classified} {sw.ElapsedMilliseconds} ms objects {r.Report.Objects} b{r.Report.Buildings} s{r.Report.Sheds} t{r.Report.Towers} w{r.Report.Walls} f{r.Report.Fences} br{r.Report.Bridges} class mode {r.Classes.Mode} lod1fb {r.Report.Lod1Fallbacks}");
+		foreach (var m in CityEval.Compare(s, r.Model).Matches)
+			_o.WriteLine($"{m.Truth.Name,-14} {m.Truth.Kind,-8} {m.Truth.Roof,-8} -> {(m.Found == null ? "MISSING" : m.Found.Id + " " + m.Found.Kind + " " + m.Found.Roof.Type)} iou {m.Iou:F3} top {m.TopError:F2} base {m.BaseError:F2}");
+		foreach (var e in CityEval.Compare(s, r.Model).Extra) _o.WriteLine("EXTRA " + e.Id + " " + e.Kind + " area " + e.Area);
+	}
+
+	[Theory]
 	[InlineData("rows")]
 	[InlineData("courtyard")]
 	[InlineData("detached")]
