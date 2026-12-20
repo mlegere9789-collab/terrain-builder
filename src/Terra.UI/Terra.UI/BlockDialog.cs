@@ -23,10 +23,15 @@ public sealed class BlockDialog : Dialog<string>
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a4: Expected O, but got Unknown
 		((Window)this).Title = Loc.T("block.title");
-		((Window)this).Resizable = false;
+		// resizable, clamped to the screen, and scrolling: a long explanation or many choices never push the buttons off a small screen
+		((Window)this).Resizable = true;
 		((Panel)this).Padding = (Padding)(12);
-		((Window)this).AutoSize = true;
-		((Panel)this).MinimumSize = new Size(420, 0);
+		RectangleF wa = Screen.PrimaryScreen.WorkingArea;
+		WindowPlacement.Rect placement = WindowPlacement.Compute(null, wa.X, wa.Y, wa.Width, wa.Height, 420, 240, 520, 420);
+		((Window)this).AutoSize = false;
+		((Panel)this).MinimumSize = new Size(placement.MinWidth, placement.MinHeight);
+		((Control)this).Size = new Size(placement.Width, placement.Height);
+		((Window)this).Location = new Point(placement.X, placement.Y);
 		Label val = new Label
 		{
 			Text = explanation,
@@ -54,7 +59,7 @@ public sealed class BlockDialog : Dialog<string>
 			};
 			val2.Items.Add((StackLayoutItem)((Control)(object)val3));
 		}
-		((Panel)this).Content = (Control)(object)FormLayout.Column((Control)val, (Control)val2);
+		((Panel)this).Content = (Control)(object)FormLayout.Scroll(FormLayout.Column((Control)val, (Control)val2));
 		((Dialog)this).AbortButton = null;
 		((Window)this).Closed += delegate
 		{
