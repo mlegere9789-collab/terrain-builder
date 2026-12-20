@@ -185,7 +185,7 @@ public static class PipelineRunner
 						RasterOpened rasterOpened;
 						try
 						{
-							rasterOpened = RasterOpener.Open(source2.Path, fileKind, source2.Crs, source2.Vertical, job.Input);
+							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input);
 						}
 						catch (TerraException e) when (fileKind == FileKind.Xyz && XyzGridSource.IsNotLattice(e))
 						{
@@ -248,7 +248,7 @@ public static class PipelineRunner
 					{
 						string p2 = p;
 						JobSource jobSource3 = cloudJs.FirstOrDefault((JobSource c) => c.Path == p2);
-						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: jobSource3.Crs, Vertical: jobSource3.Vertical);
+						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: (jobSource3.Crs.Length > 0) ? jobSource3.Crs : (job.Place.Crs ?? ""), Vertical: jobSource3.Vertical);
 					});
 					list3.Add(clouds);
 				}

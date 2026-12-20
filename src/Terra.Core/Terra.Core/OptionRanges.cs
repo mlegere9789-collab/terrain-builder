@@ -12,6 +12,7 @@ public static class OptionRanges
 		["Audit.PlacementTolerance"] = R(0.0001, 0.1, "m"),
 		["Audit.SpikeThreshold"] = R(0.1, 50.0, "m"),
 		["Audit.WaterFlatArea"] = R(1000.0, 1000000.0, "m2"),
+		["Place.AreaSide"] = R(10.0, 100000.0, "m", off: false, "side of the square area around the place"),
 		["Origin.Exaggeration"] = R(0.1, 20.0),
 		["Origin.RotationDeg"] = R(-180.0, 180.0, "degrees"),
 		["Origin.Scale"] = R(1E-09, 1000000000.0, "", off: false, "model scale, applied last"),
