@@ -152,7 +152,7 @@ public class FloraRecordTests
 	}
 
 	[Theory]
-	[InlineData("height", 8.5, 8.7, EditEffect.Transform)]
+	[InlineData("height", 8.5, 8.6, EditEffect.Transform)]
 	[InlineData("height", 8.5, 12.0, EditEffect.Block)]
 	[InlineData("x", 12.5, 20.0, EditEffect.Transform)]
 	[InlineData("rotation", 33, 90, EditEffect.Transform)]
@@ -307,8 +307,9 @@ public class FloraSettingsTests
 		if (o.Type == OptionType.Number || o.Type == OptionType.Integer)
 		{
 			s.Set(path, FM.Inv(o.Min));
-			s.Set(path, FM.Inv(o.Max));
 			Assert.Equal(o.Min, s.Num(path));
+			s.Set(path, FM.Inv(o.Max));
+			Assert.Equal(o.Max, s.Num(path));
 			Assert.Equal("E1388", Assert.Throws<TerraException>(() => s.Set(path, FM.Inv(o.Max + 1))).Msg.Code);
 			Assert.Equal("E1388", Assert.Throws<TerraException>(() => s.Set(path, FM.Inv(o.Min - 1))).Msg.Code);
 			Assert.Equal("E1388", Assert.Throws<TerraException>(() => s.Set(path, "abc")).Msg.Code);
