@@ -193,7 +193,7 @@ public static class RasterOpener
 	{
 		try
 		{
-			RasterOpened rasterOpened = Open(path, kind, "EPSG:2154", "EPSG:5720", new InputFormatOptions());
+			RasterOpened rasterOpened = Open(path, kind, "", "", new InputFormatOptions(), "", probeOnly: true);
 			try
 			{
 				GridInfo info = rasterOpened.Source.Info;

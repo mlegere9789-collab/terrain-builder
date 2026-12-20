@@ -18,7 +18,7 @@ public sealed class XyzOptions
 	public string Horizontal { get; set; } = "";
 
 
-	public string Vertical { get; set; } = "EPSG:5720";
+	public string Vertical { get; set; } = "";
 
 
 	public float NoData { get; set; } = -9999f;

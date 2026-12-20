@@ -6110,6 +6110,15 @@
     "Terra.Tests.FixG.CliExitCodeTests.AnOutputFolderThatCannotBeWrittenIsRefusedBeforeTheBuildNotAfterIt",
     "Terra.Tests.FixG.CliExitCodeTests.TheHelpDocumentsEveryExitCodeAndShortVersionFlagWorks"
    ]
+  },
+  {
+   "id": "FDIFF-02",
+   "module": "DIFF",
+   "feature": "Found by the differential suite: an XYZ lattice has no default vertical system (it was the French IGN69) and the file-list description of a raster is made without any coordinate system (it used the French Lambert-93 and IGN69), so no input is given a system it did not state",
+   "tests": [
+    "Terra.Tests.Neutral.NoCountryDefaultInIoTests.AnXyzLatticeHasNoVerticalSystemUntilTheJobOrTheFileSaysOne",
+    "Terra.Tests.Neutral.NoCountryDefaultInIoTests.TheFileListDescriptionOfARasterNamesNoCoordinateSystem"
+   ]
   }
  ]
 }
