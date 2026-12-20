@@ -79,7 +79,7 @@ E2E_BY_SCOPE = [
     (r'manual-en', 'stdout', 'modules-text+neutral-wording+ux-text'),
     (r'options', 'stdout', 'modules-text+credit-not-defaulted'),
     (r'audit-tutorial|build-.*|sensitivity', 'stdout', 'neutral-wording'),
-    (r'golden-audit', 'stdout', 'credit-not-defaulted'),
+    (r'golden-audit|export-all-formats', 'stdout', 'credit-not-defaulted'),
     (r'crs-transform', 'stderr', 'datum-shifts'),
 ]
 GEO = [(r'.*', 'datum-shifts')]
@@ -167,6 +167,10 @@ for line in open(listfile, encoding='utf-8'):
         cat = 'unclassified'
     n += 1
     out.append(key + '|' + cat)
+# the lines come from parallel tests in any order: the file is kept sorted (comments first) so that it is the same bytes on every run
+head = [l for l in out if l.startswith('#')]
+body = sorted(set(l for l in out if l and not l.startswith('#')))
+out = head + body
 open(listfile, 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
 c = collections.Counter(l.split('|')[-1] for l in out if l and not l.startswith('#'))
 print('classified %d lines' % n)

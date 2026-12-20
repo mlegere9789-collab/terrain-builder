@@ -64,7 +64,7 @@ public class E2E
             var jobPath = Path.Combine(dir, "job.terrajob");
             if (sc.Pre != null) Cli.Run(dll, dir, sc.Pre);
             var srcs = sc.SourceDir != null ? new[] { Path.Combine(dir, sc.SourceDir) } : new[] { Repo.Tutorial };
-            jobs[side] = sc.NoJob ? "" : Cli.MakeJob(lib, jobPath, srcs, sc.Rect, sc.Settings);
+            jobs[side] = sc.NoJob ? "" : Cli.Normalize(Cli.MakeJob(lib, jobPath, srcs, sc.Rect, sc.Settings).Replace(Path.Combine(root, "work"), "<DIR>"));
             var args = sc.Args.Select(a => a.Replace("{job}", "job.terrajob").Replace("{src}", sc.SourceDir != null ? Path.Combine(dir, sc.SourceDir) : Repo.Tutorial)).ToArray();
             runs[side] = Cli.Run(dll, dir, args);
             Directory.Move(dir, Path.Combine(root, side));
