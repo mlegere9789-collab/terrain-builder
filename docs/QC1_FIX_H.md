@@ -1,6 +1,6 @@
 # QC-1 fix round, part H: N-1 to N-6, N-8 to N-20 and the datums without an operation
 
-Branch `fixh` (from master 1151b0a). QC-1 (`/home/user/audits/QC-1.md`) re-verified the four audits on master 1151b0a and listed N-1 to N-20; N-7 (`Job.Height.Grid` in the server's path walk) belongs to the CLI and server branch (`fixf`). Every other item is FIXED below, each with a regression test of the module `QC1` (`tests/Terra.Tests.Unit/Qc1`, traceability rows `FQC1-01` to `FQC1-17`).
+Branch `fixh` (from master 1151b0a). QC-1 (the QC-1 report) re-verified the four audits on master 1151b0a and listed N-1 to N-20; N-7 (`Job.Height.Grid` in the server's path walk) belongs to the CLI and server branch (`fixf`). Every other item is FIXED below, each with a regression test of the module `QC1` (`tests/Terra.Tests.Unit/Qc1`, traceability rows `FQC1-01` to `FQC1-17`).
 
 | Id | Status | What was wrong | What it does now | Tests |
 |---|---|---|---|---|
