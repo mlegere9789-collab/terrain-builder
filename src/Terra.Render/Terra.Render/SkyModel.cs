@@ -26,6 +26,9 @@ public sealed class SkySettings
 
 	public Col UniformRadiance { get; set; } = Col.White;
 
+	/// <summary>Colour of the ground below the horizon (multiplies the lit ground radiance); set from the terrain so that the horizon looks like the land.</summary>
+	public Col GroundTint { get; set; } = Col.White;
+
 	/// <summary>Switch the sun disc off (sky only).</summary>
 	public bool NoSun { get; set; }
 
@@ -145,7 +148,7 @@ public sealed class SkyModel
 			SkyIrradianceHorizontal = Col.Lerp(ed * _skyScale, _overcastTint * ocE, _cloud);
 		}
 		Col eh = SunIrradiance * sinE + SkyIrradianceHorizontal;
-		_ground = _s.NoSky ? Col.Black : eh * (_s.GroundAlbedo / Rm.Pi);
+		_ground = _s.NoSky ? Col.Black : eh * _s.GroundTint * (_s.GroundAlbedo / Rm.Pi);
 	}
 
 	/// <summary>Direct normal irradiance in W/m2 for a clear sky, scaled for turbidity (2.5 is the reference of the Meinel relation).</summary>

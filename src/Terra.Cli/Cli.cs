@@ -338,6 +338,9 @@ internal static class Cli
 			case "materials":
 				result = MaterialsCli.Run(a);
 				break;
+			case "render":
+				result = RenderCli.Run(a);
+				break;
 			default:
 				result = Help();
 				break;

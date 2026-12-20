@@ -130,6 +130,9 @@ public sealed class SceneMesh
 	/// <summary>Snow cover 0..1 per vertex, or null for none.</summary>
 	public float[] Snow { get; set; }
 
+	/// <summary>A backdrop such as the far ground: drawn and lit, but ignored when the size of the scene is measured (views, level of detail).</summary>
+	public bool Backdrop { get; set; }
+
 	/// <summary>The level of detail this mesh stands for (0 full).</summary>
 	public int Lod { get; set; }
 
@@ -375,6 +378,17 @@ public sealed class RenderScene
 	/// <summary>Exposure compensation in stops added to the automatic exposure.</summary>
 	public double ExposureEv { get; set; }
 
+	/// <summary>A new scene object that shares the meshes, materials and textures but has its own camera, sky, sun and place (cheap; used by animations).</summary>
+	public RenderScene ShallowCopy()
+	{
+		RenderScene c = new RenderScene { Name = Name, Place = Place, Sky = Sky.Clone(), SunDirection = SunDirection, NorthAngleDeg = NorthAngleDeg, Camera = Camera.Clone(), ExposureEv = ExposureEv };
+		c.Materials.AddRange(Materials);
+		c.Textures.AddRange(Textures);
+		c.Meshes.AddRange(Meshes);
+		c.Instances.AddRange(Instances);
+		return c;
+	}
+
 	public int AddMaterial(SceneMaterial m)
 	{
 		Materials.Add(m);
@@ -440,7 +454,7 @@ public sealed class RenderScene
 		foreach (SceneInstance inst in Instances)
 		{
 			SceneMesh m = Meshes[inst.Mesh];
-			if (m.VertexCount == 0)
+			if (m.VertexCount == 0 || m.Backdrop)
 			{
 				continue;
 			}
