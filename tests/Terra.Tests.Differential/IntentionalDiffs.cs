@@ -41,7 +41,8 @@ public static class IntentionalDiffs
         foreach (var l in System.IO.File.ReadAllLines(File))
         {
             if (l.StartsWith('#') || string.IsNullOrWhiteSpace(l)) continue;
-            var p = l.Split('|'); if (p.Length >= 4) set.Add(string.Join("|", p[0], p[1], p[2], p[3]));
+            var p = l.Split('|');
+            if (p.Length >= 5 && p[4].Trim().Length > 0 && p[4].Trim() != Unclassified) set.Add(string.Join("|", p[0], p[1], p[2], p[3])); // a line with no category, or still 'unclassified', is not accepted
         }
         return set;
     }
@@ -65,13 +66,12 @@ public static class IntentionalDiffs
         }
     }
 
-    public static string Category(string hint)
-    {
-        var h = hint ?? "";
-        string[] keys = { "Sun", "Flora", "Materials", "City", "Figures", "Place", "Attribution", "W380", "I1120", "sensitivity" };
-        foreach (var k in keys) if (h.Contains(k, StringComparison.OrdinalIgnoreCase)) return k.ToLowerInvariant();
-        return "module-additions";
-    }
+    /// <summary>
+    /// A line written by TERRA_WRITE_ALLOWLIST=1 is 'unclassified': the category and the reason are decided by reading the difference (tools/classify_diffs.py holds
+    /// the rules that were written that way). A line that is still 'unclassified' is not accepted by <see cref="Load"/>, so a regenerated list cannot silence anything.
+    /// </summary>
+    public static string Category(string hint) => Unclassified;
+    public const string Unclassified = "unclassified";
 
     /// <summary>Returns the problems that are NOT covered by the allow-list (all of them in strict mode).</summary>
     public static List<Prob> Filter(IEnumerable<Prob> problems)
