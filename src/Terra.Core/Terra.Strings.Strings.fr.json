@@ -3411,6 +3411,7 @@
  "diag.line.unsigned": "Signature du code : {0} fichiers de Terrain Builder sur {1} portent une signature. Là où une stratégie de sécurité (App Control for Business) n'autorise que du code signé, ces fichiers sont refusés : lancez TerrainDiagnose pour le rapport et lisez docs/APP_CONTROL.md.",
  "diag.line.signed": "Signature du code : les {1} fichiers de Terrain Builder portent une signature ({0} comptées ; sa validité et la confiance de votre stratégie ne sont pas vérifiées ici).",
  "units.assumed": "Le document n'a pas d'unité de longueur utilisable ({0}) : des mètres sont supposés. Réglez d'abord les unités du modèle dans Propriétés du document si ce n'est pas juste.",
+ "wizard.session.busy": "L'aperçu lit encore les données. Réessayez dans un instant.",
  "intent.undo.stayed": "Impossible d'annuler :",
  "intent.undo.name": "Terrain Do",
  "intent.place.set": "Lieu de travail réglé sur {0} ({1}). Utilisez TerrainLocate pour obtenir des données.",
