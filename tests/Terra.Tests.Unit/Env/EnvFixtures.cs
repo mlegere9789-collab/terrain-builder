@@ -48,7 +48,7 @@ internal sealed class FixturePlace
 
 	public double Dir(DateTime d)
 	{
-		return (WindFromDeg + 30 * ((d.DayOfYear % 3) - 1) + 360) % 360;
+		return (WindFromDeg + (d.DayOfYear % 3 == 0 ? 30 : 0)) % 360;
 	}
 
 	public double Radiation(DateTime d)
@@ -168,7 +168,7 @@ internal static class Fx
 		sb.Append(Layer("sand", "g/kg", "%", 10, p.SandPct * n, p.SandPct * n, p.SandPct * n)).Append(",");
 		sb.Append(Layer("silt", "g/kg", "%", 10, p.SiltPct * n, p.SiltPct * n, p.SiltPct * n)).Append(",");
 		sb.Append(Layer("phh2o", "pH*10", "pH", 10, p.Ph * n, p.Ph * n, p.Ph * n)).Append(",");
-		sb.Append(Layer("soc", "dg/kg", "g/kg", 10, p.Soc / 10.0 * n, p.Soc / 10.0 * n, p.Soc / 10.0 * n)).Append(",");
+		sb.Append(Layer("soc", "dg/kg", "g/kg", 10, p.Soc * n, p.Soc * n, p.Soc * n)).Append(",");
 		sb.Append(Layer("bdod", "cg/cm³", "kg/dm³", 100, 1.3 * n, 1.35 * n, 1.4 * n)).Append(",");
 		sb.Append(Layer("cec", "mmol(c)/kg", "cmol(c)/kg", 10, 20 * n, 18 * n, 16 * n)).Append(",");
 		sb.Append(Layer("nitrogen", "cg/kg", "g/kg", 100, 2.0 * n, 1.5 * n, 1.0 * n));
