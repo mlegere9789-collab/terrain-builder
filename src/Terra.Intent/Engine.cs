@@ -202,14 +202,22 @@ public sealed class IntentSession
 
 	private string _lastText = "";
 
+	private readonly Func<IIntentHost> _hostFactory;
+
 	public IntentSession(IntentEngine engine, IIntentHost host, Func<IntentContext> context)
+		: this(engine, () => host, context)
+	{
+	}
+
+	/// <summary>The host is made again for every plan, so that it sees the selection as it is at that moment.</summary>
+	public IntentSession(IntentEngine engine, Func<IIntentHost> hostFactory, Func<IntentContext> context)
 	{
 		_engine = engine;
-		Host = host;
+		_hostFactory = hostFactory;
 		ContextProvider = context;
 	}
 
-	public IIntentHost Host { get; }
+	public IIntentHost Host => _hostFactory();
 
 	public Func<IntentContext> ContextProvider { get; }
 
@@ -223,6 +231,9 @@ public sealed class IntentSession
 
 	public IntentEngine Engine => _engine;
 
+	/// <summary>The optional online helper; null or off means nothing is ever sent.</summary>
+	public LlmAssist Assist { get; set; }
+
 	private IntentContext Ctx => ContextProvider();
 
 	/// <summary>Reads a request; the view says what happens next (a plan to confirm, a question, nothing).</summary>
@@ -231,8 +242,27 @@ public sealed class IntentSession
 		_lastText = text ?? "";
 		Plan = null;
 		Pending = null;
-		ParseResult r = _engine.Parse(_lastText, Ctx);
-		return Show(r);
+		IntentContext ctx = Ctx;
+		ParseResult r = _engine.Parse(_lastText, ctx);
+		SessionView llmNote = null;
+		if (Assist != null && Assist.State == LlmState.Ready && (r.Decision == Decision.Nothing && r.Code != "W1111" || r.Decision == Decision.Ask && r.Band == Band.Low))
+		{
+			LlmResponseReader.Reading ans = Assist.TryAssist(_lastText, _engine.Registry, ctx, r, System.Threading.CancellationToken.None);
+			if (ans != null && ans.Result.Decision != Decision.Nothing)
+			{
+				r = ans.Result;
+			}
+			else if (ans != null)
+			{
+				llmNote = new SessionView { Notes = { new Bilingual("The language model's answer was not usable and was ignored: " + string.Join("; ", ans.Rejected), "La réponse du modèle de langage était inutilisable et a été ignorée : " + string.Join(" ; ", ans.Rejected)) } };
+			}
+		}
+		SessionView v = Show(r);
+		if (llmNote != null)
+		{
+			v.Notes.AddRange(llmNote.Notes);
+		}
+		return v;
 	}
 
 	/// <summary>The same request again, after the person changed the selection.</summary>
@@ -404,7 +434,7 @@ public sealed class IntentSession
 		}
 		ActionPlan plan = Plan;
 		plan.Confirm();
-		PlanOutcome o = plan.Apply(Host);
+		PlanOutcome o = plan.Apply(_hostFactory());
 		SessionView v = new SessionView { Plan = plan };
 		if (!o.Ok)
 		{
@@ -453,7 +483,7 @@ public sealed class IntentSession
 				p.Cancel();
 				continue;
 			}
-			if (p.Undo(Host))
+			if (p.Undo(_hostFactory()))
 			{
 				return new SessionView { Kind = ViewKind.Undone, Message = new Bilingual("Taken back: " + p.Request, "Annulé : " + p.Request), Plan = p, Code = "I1116" };
 			}

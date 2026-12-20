@@ -36,6 +36,8 @@ public static class OptionRanges
 		["Style.BandInterval"] = R(0.001, 1000000.0, "m", off: true, "1 mm to any interval"),
 		["Style.SunAzimuth"] = R(0.0, 360.0, "degrees"),
 		["Style.SunAltitude"] = R(5.0, 90.0, "degrees"),
+		["Intent.LlmConsentVersion"] = R(0.0, 1000.0),
+		["Intent.LlmTimeoutSeconds"] = R(3.0, 120.0, "seconds"),
 		["Sun.Latitude"] = R(-90.0, 90.0, "degrees"),
 		["Sun.Longitude"] = R(-180.0, 180.0, "degrees"),
 		["Sun.ElevationM"] = R(-500.0, 9000.0, "m"),

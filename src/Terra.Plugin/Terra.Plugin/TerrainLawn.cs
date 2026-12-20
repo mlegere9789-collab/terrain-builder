@@ -131,7 +131,7 @@ public sealed class TerrainLawn : TerraCommand
 		}
 	}
 
-	private static Result Build(RhinoDoc doc, FloraSettings s, List<Vec2> outline, List<List<Vec2>> holes, FloraTerrain terrain, double latitude, double upm)
+	internal static Result Build(RhinoDoc doc, FloraSettings s, List<Vec2> outline, List<List<Vec2>> holes, FloraTerrain terrain, double latitude, double upm)
 	{
 		LawnResult res = FloraCommon.Work(delegate(WorkContext ctx)
 		{

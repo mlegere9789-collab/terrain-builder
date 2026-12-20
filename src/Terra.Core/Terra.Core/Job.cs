@@ -112,6 +112,9 @@ public sealed class Job
 	public MaterialOptions Materials { get; set; } = new MaterialOptions();
 
 
+	public IntentOptions Intent { get; set; } = new IntentOptions();
+
+
 	public string ToJson()
 	{
 		return JsonSerializer.Serialize(this, Opts);

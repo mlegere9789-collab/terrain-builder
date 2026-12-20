@@ -50,7 +50,8 @@ public static class Manual
 		["TerrainFloraEdit"] = "flora",
 		["TerrainSun"] = "sun",
 		["TerrainSunStudy"] = "sun",
-		["TerrainSunSeries"] = "sun"
+		["TerrainSunSeries"] = "sun",
+		["TerrainDo"] = "natural-language"
 	};
 
 	public static string Markdown(string lang)

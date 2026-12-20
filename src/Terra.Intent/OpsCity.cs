@@ -198,7 +198,7 @@ public sealed class CityEditOp : IntentOperation
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
-		CityRequest r = new CityRequest { Action = "edit", Roof = call.Str("roof"), Delete = call.Bool("delete"), AllObjects = call.Str("scope") == "all" };
+		CityIntentRequest r = new CityIntentRequest { Action = "edit", Roof = call.Str("roof"), Delete = call.Bool("delete"), AllObjects = call.Str("scope") == "all" };
 		if (call.Has("lock"))
 		{
 			r.Lock = call.Bool("lock");
@@ -293,7 +293,7 @@ public sealed class CityUpdateOp : IntentOperation
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
-		CityRequest r = new CityRequest { Action = "update" };
+		CityIntentRequest r = new CityIntentRequest { Action = "update" };
 		return PlanPart.Of(new PlanStep
 		{
 			Operation = Id,
@@ -365,7 +365,7 @@ public sealed class CityExportOp : IntentOperation
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
-		CityRequest r = new CityRequest { Action = "export", Format = call.Str("format") };
+		CityIntentRequest r = new CityIntentRequest { Action = "export", Format = call.Str("format") };
 		return PlanPart.Of(new PlanStep
 		{
 			Operation = Id,
@@ -409,7 +409,7 @@ public sealed class CityReportOp : IntentOperation
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
-		CityRequest r = new CityRequest { Action = "report" };
+		CityIntentRequest r = new CityIntentRequest { Action = "report" };
 		return PlanPart.Of(new PlanStep
 		{
 			Operation = Id,
@@ -456,7 +456,7 @@ public sealed class CityBuildOp : IntentOperation
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
-		CityRequest r = new CityRequest { Action = "build" };
+		CityIntentRequest r = new CityIntentRequest { Action = "build" };
 		return PlanPart.Of(new PlanStep
 		{
 			Operation = Id,

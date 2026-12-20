@@ -104,7 +104,7 @@ public interface ISunIntentHost
 	bool Run(SunRequest request);
 }
 
-public sealed class CityRequest
+public sealed class CityIntentRequest
 {
 	/// <summary>edit, update, export, report or build.</summary>
 	public string Action = "";
@@ -125,7 +125,7 @@ public sealed class CityRequest
 
 public interface ICityIntentHost
 {
-	int Run(CityRequest request);
+	int Run(CityIntentRequest request);
 }
 
 public interface IPlaceIntentHost
