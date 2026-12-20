@@ -185,7 +185,7 @@ E = blocks that part, W = warns and goes on, I = information. The English and Fr
 | E1050 | Block | an online service was needed and online use is not allowed (no permission) | `EnvClient` |
 | E1051 | Block | offline mode is on and no saved copy exists for the topic | `EnvClient` |
 | E1052 | Block | the answer of a service could not be understood (not JSON, not the documented shape, out of range) | `EnvApis` readers |
-| E1053 | Block | the place cannot be used (outside the Earth, not known, no name) | `EnvPlaceResolver`, `EnvSiteDataService` |
+| E1053 | Block | the place cannot be used (outside the Earth, not known, no name) | `EnvPlaceResolver`, `SiteDataService` |
 | E1054 | Block | a service did not answer (no connection, time-out, HTTP status, redirect, empty answer) | `EnvClient` |
 | E1055 | Block | a request was refused before it was sent (not https, host or path not of a registered provider) | `EnvClient` |
 | W1056 | Warn | the data of a topic is a saved copy of an earlier date (offline, no permission or the service failed) | `EnvClient` |

@@ -64,21 +64,36 @@ internal sealed class LimitedStream : MemoryStream
 /// </summary>
 public sealed class HttpEnvTransport : IEnvTransport
 {
-	private static readonly System.Net.Http.HttpClient Http = Create();
+	private static readonly Lazy<Terra.AnyPlace.HttpBlobGet> Default = new Lazy<Terra.AnyPlace.HttpBlobGet>(() => new Terra.AnyPlace.HttpBlobGet(new System.Net.Http.HttpClient(CreateHandler()) { Timeout = Timeout.InfiniteTimeSpan }));
 
-	private static readonly Terra.AnyPlace.HttpBlobGet Blob = new Terra.AnyPlace.HttpBlobGet(Http);
+	private readonly Terra.AnyPlace.IBlobGet _blob;
 
-	private static System.Net.Http.HttpClient Create()
+	public HttpEnvTransport()
+	{
+		_blob = Default.Value;
+	}
+
+	/// <summary>For tests and hosts that bring their own HTTP stack (an in-process handler); the real one is <see cref="CreateHandler"/>.</summary>
+	internal HttpEnvTransport(Terra.AnyPlace.IBlobGet blob)
+	{
+		_blob = blob;
+	}
+
+	/// <summary>The handler of the real client: no automatic redirects (a redirect is a failure), the system proxy.</summary>
+	internal static System.Net.Http.HttpClientHandler CreateHandler()
 	{
 #if TERRA_NETFX
 		System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072;
 #endif
-		System.Net.Http.HttpClientHandler h = new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false };
-		return new System.Net.Http.HttpClient(h) { Timeout = Timeout.InfiniteTimeSpan };
+		return new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false };
 	}
 
 	public EnvHttpResponse Get(Uri url, string userAgent, int timeoutSeconds, long maxBytes, CancellationToken ct)
 	{
+		if (url == null || url.Scheme != Uri.UriSchemeHttps)
+		{
+			throw new EnvTransportException("the address is not https");
+		}
 		using (CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(ct))
 		{
 			timeout.CancelAfter(TimeSpan.FromSeconds(Math.Max(1, timeoutSeconds)));
@@ -87,7 +102,7 @@ public sealed class HttpEnvTransport : IEnvTransport
 				using (LimitedStream ms = new LimitedStream(maxBytes))
 				{
 					Dictionary<string, string> headers = new Dictionary<string, string> { ["User-Agent"] = userAgent, ["Accept"] = "application/json" };
-					Terra.AnyPlace.BlobResult r = Blob.GetAsync(url, headers, 0, ms, timeout.Token).GetAwaiter().GetResult();
+					Terra.AnyPlace.BlobResult r = _blob.GetAsync(url, headers, 0, ms, timeout.Token).GetAwaiter().GetResult();
 					if (r.Status == 495)
 					{
 						throw new EnvTransportException("the service answered from an address that is not https");

@@ -42,7 +42,7 @@ E1050 to I1059, see `docs/MESSAGE_CODES.md`; `EnvMessages` fills the catalog tex
 - About 840 unit tests (theory cases counted) in `tests/Terra.Tests.Unit/Env`, traceability rows `FM3-xx` in `docs/traceability_expansion.json`.
 - A matrix of 15 labelled places on all inhabited continents, both hemispheres, the equator, the polar circle and both sides of the antimeridian (Utrecht, Valparaiso, Nairobi, Kyoto, Bern, Austin, Tromso, Singapore, Ulaanbaatar, Cairo, Reykjavik, Perth, Auckland, Suva, Taveuni): each has a synthetic climate whose Koppen class is known by construction and checked, and the whole run (place, five services, report in both languages) is made against a fixture network.
 - No test uses the network. The consent gate is tested with a transport that fails the test when reached (no permission, offline mode, every provider).
-- The real transport is tested against a loopback listener (status, body, size limit, redirects not followed, timeout).
+- The real transport code (the shared HTTP layer of the place module and System.Net.Http) is tested through an in-process message handler (status, body, size limit, redirects not followed, time-out, cancel, https only).
 
 ## Limits imposed by data or by the method (honest list)
 
