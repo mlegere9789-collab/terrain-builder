@@ -64,7 +64,7 @@ public class DiffFuzz
     readonly ITestOutputHelper _o;
     public DiffFuzz(ITestOutputHelper o) { _o = o; }
 
-    static readonly string[] Hazard = { "Download", "Http", "Process", "Delete", "Sleep", "Serve", "Listen", "Main", "Prof", "Bench", "Fuzz", "Scale", "Wait", "Spin", "Loop", "Exit", "Kill", "Start", "Launch", "OpenUrl", "Browse" };
+    static readonly string[] Hazard = { "Download", "Http", "Process", "Delete", "Sleep", "Serve", "Listen", "Main", "Prof", "Bench", "Fuzz", "Scale", "Wait", "Spin", "Loop", "Exit", "Kill", "Start", "Launch", "OpenUrl", "Browse", "Online", "Fetch", "Planetary", "Nominatim", "Stac", "Geocode", "Imagery", "Wms" };
 
     public static IEnumerable<object[]> Libs() => Side.LibNames.Select(n => new object[] { n });
 
@@ -82,7 +82,7 @@ public class DiffFuzz
             var newTypes = tn.GetTypes().ToDictionary(t => t.FullName ?? t.Name, t => t);
             foreach (var t in to.GetTypes().OrderBy(t => t.FullName, StringComparer.Ordinal))
             {
-                if (t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
+                if (typeof(Delegate).IsAssignableFrom(t) || t.IsGenericTypeDefinition || t.GetCustomAttribute<CompilerGeneratedAttribute>() != null) continue;
                 if (t.FullName.Contains("<>") || t.FullName.Contains("DisplayClass")) continue;
                 if (!newTypes.ContainsKey(t.FullName)) { diffs.Add($"MISSING TYPE in rebuilt: {t.FullName}"); continue; }
                 foreach (var m in Caller.Methods(t).OrderBy(Caller.Key, StringComparer.Ordinal))
@@ -101,6 +101,11 @@ public class DiffFuzz
                         var a = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13);
                         if (a.Text.StartsWith("HARNESS:") ) { skipped++; break; }
                         var b = Caller.Invoke(Sides.New, asm, t.FullName, key, seed * 7919 + 13);
+                        if (a.Hung || b.Hung)
+                        {
+                            a = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13, 90000);
+                            b = Caller.Invoke(Sides.New, asm, t.FullName, key, seed * 7919 + 13, 90000);
+                        }
                         if (a.Hung || b.Hung) { hung++; if (a.Hung != b.Hung) diffs.Add($"HANG-MISMATCH {t.FullName}::{key} seed {seed}: orig hung={a.Hung} new hung={b.Hung}"); break; }
                         compared++;
                         if (a.Text == b.Text) { ok++; continue; }

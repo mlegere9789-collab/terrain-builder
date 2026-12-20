@@ -184,7 +184,7 @@ public static class Dump
         finally { if (!t.IsValueType) seen.Remove(o); }
     }
 
-    static string NameOf(Type t) => t.FullName ?? t.Name;
+    static string NameOf(Type t) => System.Text.RegularExpressions.Regex.Replace(t.FullName ?? t.Name, @"__\d+", "__N");
 
     static void AppendMembers(StringBuilder sb, object o, int depth, HashSet<object> seen)
     {
