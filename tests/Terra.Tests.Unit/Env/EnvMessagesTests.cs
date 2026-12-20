@@ -110,7 +110,7 @@ public class EnvMessagesTests
 		bool before = Localization.French;
 		try
 		{
-			Msg[] all = { EnvMessages.Offline("soil"), EnvMessages.StaleCopy("weather", "2026-03-04", "no consent"), EnvMessages.Summary(1, 2, 3), EnvMessages.ZoneGuess("Asia/Tokyo", 40.0) };
+			Msg[] all = { EnvMessages.Summary(1, 2, 3), EnvMessages.ZoneGuess("Asia/Tokyo", 40.0), EnvMessages.BadPlace("x"), EnvMessages.NoConsent("A", "b.example") };
 			foreach (Msg m in all)
 			{
 				Localization.French = true;
@@ -123,6 +123,25 @@ public class EnvMessagesTests
 		{
 			Localization.French = before;
 		}
+	}
+
+	[Theory]
+	[InlineData("elevation", "Altitude")]
+	[InlineData("weather", "Météo")]
+	[InlineData("climate", "Climat")]
+	[InlineData("soil", "Sol")]
+	[InlineData("hazards", "Aléas (séismes)")]
+	[InlineData("place search", "Recherche de lieu")]
+	public void TheTopicNamesOfTheOfflineAndStaleMessagesAreTranslated(string topic, string french)
+	{
+		string off = EnvMessages.Format(EnvMessages.Offline(topic), true);
+		Assert.Contains("(thème : " + french + ")", off);
+		Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(off, french).Count);
+		string stale = EnvMessages.Format(EnvMessages.StaleCopy(topic, "2026-01-02", "no consent"), true);
+		Assert.Contains("thème " + french, stale);
+		Assert.Contains("2026-01-02", stale);
+		Assert.Contains("no consent", stale);
+		Assert.Contains("(topic: " + topic + ")", EnvMessages.Format(EnvMessages.Offline(topic), false));
 	}
 
 	[Fact]

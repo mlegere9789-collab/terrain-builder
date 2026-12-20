@@ -252,3 +252,11 @@ public sealed class EnvDialogModel
 		return list;
 	}
 }
+
+/// <summary>What TerrainEnvCache does with the saved answers of the online services.</summary>
+public enum EnvCacheAction
+{
+	Show,
+	Clear,
+	Open,
+}

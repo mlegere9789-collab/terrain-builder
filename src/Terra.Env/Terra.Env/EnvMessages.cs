@@ -96,6 +96,7 @@ public static class EnvMessages
 	{
 		string text = m.Text;
 		string fix = m.Fix;
+		string evidence = m.Evidence;
 		if (french)
 		{
 			IReadOnlyDictionary<string, string> fr = Localization.Table("fr");
@@ -116,6 +117,23 @@ public static class EnvMessages
 				{
 					continue;
 				}
+				if (m.Code == "E1051" || m.Code == "W1056")
+				{
+					string word = match.Groups["n0"].Value;
+					string key = "env.topic." + word;
+					if (word.Length > 0 && fr.ContainsKey(key))
+					{
+						text = System.Text.RegularExpressions.Regex.Replace(frTemplate, "\\{0\\}", fr[key].Replace("$", "$$"));
+						text = System.Text.RegularExpressions.Regex.Replace(text, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
+						fix = m.Fix;
+						if (fr.TryGetValue("msg." + m.Code + ".fix" + sfx, out string ff2) && ff2.Length > 0)
+						{
+							fix = ff2;
+						}
+						evidence = fr[key];
+						break;
+					}
+				}
 				text = System.Text.RegularExpressions.Regex.Replace(frTemplate, "\\{(\\d+)\\}", (System.Text.RegularExpressions.Match x) => match.Groups["n" + x.Groups[1].Value].Success ? match.Groups["n" + x.Groups[1].Value].Value : x.Value);
 				string fixEn = en.TryGetValue("msg." + m.Code + ".fixen" + sfx, out string fe) ? fe : "";
 				if (fr.TryGetValue("msg." + m.Code + ".fix" + sfx, out string ff) && ff.Length > 0)
@@ -126,6 +144,6 @@ public static class EnvMessages
 			}
 		}
 		string sev = french ? (m.Severity == Severity.Info ? "INFO" : (m.Severity == Severity.Warn ? "AVERTISSEMENT" : "BLOCAGE")) : m.Severity.ToString().ToUpperInvariant();
-		return "[" + m.Code + " " + sev + "] " + text + (m.Evidence.Length > 0 ? " (" + m.Evidence + ")" : "") + (fix.Length > 0 ? (french ? " Correction : " : " Fix: ") + fix : "");
+		return "[" + m.Code + " " + sev + "] " + text + (evidence.Length > 0 ? " (" + evidence + ")" : "") + (fix.Length > 0 ? (french ? " Correction : " : " Fix: ") + fix : "");
 	}
 }

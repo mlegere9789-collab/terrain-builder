@@ -114,7 +114,7 @@ public static class EnvReport
 		RepSection s = new RepSection { Id = "summary", Title = f.T("env.sec.summary") };
 		RepFacts k = new RepFacts();
 		EnvPlace p = d.Place;
-		k.Add(f.T("env.k.place"), placeName + " (" + f.Latitude(p.Latitude) + ", " + f.Longitude(p.Longitude) + ")");
+		k.Add(f.T("env.k.place"), string.IsNullOrWhiteSpace(p.Name) ? placeName : placeName + " (" + f.Latitude(p.Latitude) + ", " + f.Longitude(p.Longitude) + ")");
 		k.Add(f.T("env.k.elevation"), double.IsNaN(d.ElevationM) ? f.T("env.val.unknown") : f.Length(d.ElevationM));
 		k.Add(f.T("env.k.zone"), d.Clock.ZoneId + " (" + d.Clock.OffsetText + ")");
 		string kz = d.Climate != null && d.Climate.Koppen.Length > 0 ? d.Climate.Koppen + ": " + KoppenName(d.Climate.Koppen, f) : f.F("env.val.rough", d.RoughClimateZone, KoppenName(d.RoughClimateZone, f));
@@ -140,9 +140,9 @@ public static class EnvReport
 			k.Add(f.T("env.k.hazards"), top == HazardLevel.None ? f.T("env.val.nohazard") : f.T("env.level." + top) + ": " + names);
 		}
 		s.Blocks.Add(k);
-		foreach (Msg m in d.Messages.Where((Msg x) => x.Code != "I1059"))
+		foreach (Msg m in d.Messages.Where((Msg x) => x.Severity == Severity.Warn))
 		{
-			s.Blocks.Add(Para(EnvMessages.Format(m, f.French), m.Severity == Severity.Block ? ParaKind.Block : ParaKind.Warn));
+			s.Blocks.Add(Para(EnvMessages.Format(m, f.French), ParaKind.Warn));
 		}
 		foreach (Msg m in d.Messages.Where((Msg x) => x.Code == "I1059"))
 		{
