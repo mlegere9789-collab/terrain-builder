@@ -100,6 +100,7 @@ public static class OptionRanges
 		["City.MergeAngle"] = R(0.5, 20.0, "degrees"),
 		["City.MemoryBudgetMb"] = R(64.0, 1000000.0, "MB"),
 		["City.TileSize"] = R(50.0, 100000.0, "m", off: true, "0 lets the advisor choose"),
+		["City.TileMargin"] = R(10.0, 5000.0, "m", off: true, "0 uses the standard 60 m"),
 		["City.Threads"] = R(0.0, 256.0, "", off: true, "0 = automatic"),
 		["City.Seed"] = R(0.0, 2147483647.0),
 		["Verify.Tolerance"] = R(0.0, 1E-06, "m"),

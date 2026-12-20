@@ -248,6 +248,8 @@ public class CityMessageCatalogTests
 			["W909"] = CityMessages.NoBuildings(),
 			["W910"] = CityMessages.EditedOrphans(1),
 			["W911"] = CityMessages.BridgesFromShape(),
+			["W912"] = CityMessages.TileMarginRaised(240),
+			["W913"] = CityMessages.TileMarginTooSmall(2, 240),
 			["I900"] = CityMessages.Built(3, 2, 1000),
 			["I901"] = CityMessages.Updated(1, 2, 3, 4),
 			["I902"] = CityMessages.Exported("a.obj", 3),

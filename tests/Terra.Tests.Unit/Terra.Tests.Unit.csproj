@@ -24,5 +24,7 @@
   <ItemGroup>
     <!-- reference data of the Sun module (pvlib fixtures, timezone and solstice tables) -->
     <None Include="Sun/Data/**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- datum-shift reference values generated from PROJ (pyproj) by tools/CrsRef/validate_datum.py -->
+    <None Include="Geodesy/Data/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

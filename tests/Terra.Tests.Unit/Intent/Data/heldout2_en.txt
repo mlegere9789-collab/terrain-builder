@@ -1,0 +1,63 @@
+# HELD-OUT SET, ROUND 2, ENGLISH. Written in the fix round (after audit AUD-1) from the audit's finding classes and from fresh wordings, BEFORE the fixes were final and WITHOUT running the parser on it. Frozen by SHA-256 (docs/INTENT_HELDOUT.md). Same format as heldout_en.txt.
+fence | spin it by -45 degrees | ACT geom.rotate angle=-45
+fence | rotate it by minus 15 degrees | ACT geom.rotate angle=-15
+fence | rotate it 90 degrees to the right | ACT geom.rotate angle=-90
+fence | turn it right 45 degrees | ACT geom.rotate angle=-45
+fence | turn it 10 degrees leftwards | ACT geom.rotate angle=10
+fence | rotate it 25 degrees counterclockwise | ACT geom.rotate angle=25
+fence | rotate it -25 degrees counterclockwise | ASK geom.rotate
+fence | turn it 20 degrees to the left on the screen | ASK geom.rotate
+fence | move it -3 ft east | ACT geom.move dx=-0.9144
+person | set her height to minus 2 m | ASK
+person | make him -10 cm shorter | ASK figure.edit
+person | set his age to -20 | ASK
+tree | make the tree -4 m taller | ASK
+building | raise the building by -2 m | ASK city.edit
+none | add a crowd of -40 people | ASK
+none | add one hundred and sixty people | ACT figure.add_crowd count=160
+none | place two hundred and five people here | ACT figure.add_crowd count=205
+none | add a crowd of a thousand and fifty people | ACT figure.add_crowd count=1050
+none | add three hundred and thirty people walking | ACT figure.add_crowd count=330
+none | plant half a dozen ginkgos | ACT flora.add_tree species=ginkgo-biloba count=6
+none | add a crowd of half a dozen kids | ACT figure.add_crowd count=6 profile=Children
+none | add half a dozen women | ACT figure.add_person sex=Female count=6
+none | add a crowd of 40-60 people | ACT figure.add_crowd count=50
+none | add 5-6 people | ASK
+none | plant 10-20 olive trees | ACT flora.add_tree species=olea-europaea count=15
+none | add a man of 1m95 | ACT figure.add_person sex=Male height=1.95
+none | add a girl 1m10 tall | ACT figure.add_person sex=Female height=1.1
+person | set her height to 1m72 | ACT figure.edit height=1.72
+site | put the sun at sunrise on 15 september | ACT sun.set date=2026-09-15
+site | show the sun at sunset on 1 may | ACT sun.set date=2026-05-01
+site | set the sun to 24:00 on 31 december | ACT sun.set time=00:00 date=2027-01-01
+none | put the sun at sunset | ASK
+site | set the sun to just after sunrise | ASK
+person | make her half as old | ACT figure.edit age.scale=0.5
+person | make him one third as tall | ACT figure.edit height.scale=0.3333
+none | go to -1.9442, 30.0619 | ACT place.locate place=-1.9442, 30.0619
+none | locate -34.6037, -58.3816 | ACT place.locate place=-34.6037, -58.3816
+none | add two cats | ACT figure.add_animal species=Cat count=2
+none | add a woman sitting on a bench | ACT figure.add_person sex=Female activity=SitBench
+none | add a boy of 9 running | ACT figure.add_person sex=Male age=9 activity=Run
+none | add a dog sleeping | ACT figure.add_animal species=Dog pose=Sleep
+person | make him 5 years older | ACT figure.edit age.add=5
+person | make her 15 percent taller | ACT figure.edit height.scale=1.15
+person | give him a white shirt | ACT figure.edit top=TShirt topColour=White
+tree | make the tree 3 m shorter | ACT flora.edit_tree height.add=-3
+lawn | mow the lawn to 5 cm | ACT flora.edit_lawn mowHeight=0.05
+building | make the roof a gable roof | ACT city.edit roof=Gable
+building | lower the building to 14 m | ACT city.edit height=14
+none | export the city as gltf | ACT city.export format=gltf
+none | export the buildings as DXF | ACT city.export format=dxf
+none | zoom to Utrecht | ACT place.locate place=Utrecht
+wall | make the selected wall dark concrete | ACT material.apply
+none | set the sky to a clear noon | ACT sky.set sky=clear-noon
+none | undo that | ACT meta.undo
+none | never mind | ACT meta.cancel
+none | do not plant any trees | NOP
+none | I like the sun | NOP
+none | show me the rainfall here | NA env.weather
+none | render a picture of the model | NA render.image
+none | add a unicorn | NOP
+none | add | ASK
+none | rotate | ASK

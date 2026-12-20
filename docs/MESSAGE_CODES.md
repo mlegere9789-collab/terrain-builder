@@ -151,6 +151,8 @@ Range reserved for the city module: E/W/I 900 to 939. The ranges named in the co
 | W909 | Warn | No building found |
 | W910 | Warn | Edited objects no longer match the new data |
 | W911 | Warn | No bridge deck class: bridges found from their shape |
+| W912 | Warn | Tile margin raised so that buildings longer than the margin are built whole (audit F-16) |
+| W913 | Warn | Buildings longer than the largest tile margin may be cut at a tile edge (audit F-16) |
 | I900 | Info | City built: buildings, other structures, points |
 | I901 | Info | City updated: unchanged, changed, new, removed |
 | I902 | Info | Exported to a file |

@@ -4261,5 +4261,13 @@
  "plants.block.description": "Forme de plante partagée de Terrain Plantes",
  "plants.layer.beds": "Massifs",
  "plants.format.invariant": "Les dates des fichiers suivent la forme ISO année-mois-jour.",
- "plants.msg.noroom": "pas de place pour : {0}"
+ "plants.msg.noroom": "pas de place pour : {0}",
+ "msg.W912.en": "Some buildings are longer than the tile margin: the margin was raised to {0} m for the tiles that cut them, so they were built whole.",
+ "msg.W912.fixen": "Nothing to do; set City.TileMargin to raise the margin for every tile at once.",
+ "msg.W912.text": "Certains bâtiments sont plus longs que la marge des dalles : la marge a été portée à {0} m pour les dalles qui les coupaient, ils ont donc été construits entiers.",
+ "msg.W912.fix": "Rien à faire ; réglez City.TileMargin pour augmenter la marge de toutes les dalles.",
+ "msg.W913.en": "{0} building(s) are longer than the largest tile margin ({1} m): they may be cut at a tile edge.",
+ "msg.W913.fixen": "Raise City.TileMargin or the tile size, or build the area without tiles.",
+ "msg.W913.text": "{0} bâtiment(s) sont plus longs que la plus grande marge de dalle ({1} m) : ils peuvent être coupés au bord d'une dalle.",
+ "msg.W913.fix": "Augmentez City.TileMargin ou la taille des dalles, ou construisez la zone sans dalles."
 }

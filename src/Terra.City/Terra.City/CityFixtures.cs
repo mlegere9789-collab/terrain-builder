@@ -276,7 +276,7 @@ public static class CityFixtures
 		return t;
 	}
 
-	/// <summary>Builds the scene of a style ("rows", "courtyard", "detached", "highrise", "mansard", "village", "hillside", "canal").</summary>
+	/// <summary>Builds the scene of a style ("rows", "courtyard", "detached", "highrise", "mansard", "village", "hillside", "canal", "longhall").</summary>
 	public static SynthScene BuildScene(string style, int seed, double slopeX = 0.0, double slopeY = 0.0)
 	{
 		CityRng rng = new CityRng(seed);
@@ -428,10 +428,19 @@ public static class CityFixtures
 			AddTrees(s, rng, 5);
 			break;
 		}
+		case "longhall":
+		{
+			// one industrial hall 260 m long (longer than a tile margin) and a house: the case of an object cut by a tile edge
+			s.X1 = 420.0;
+			s.Y1 = 120.0;
+			s.Truth.Add(Rect(210.0, 60.0, 0.0, 260.0, 36.0, 12.0, RoofType.Flat, 0.0, g(210.0, 60.0), "hall"));
+			s.Truth.Add(Rect(30.0, 100.0, 0.0, 11.0, 8.5, 3.2, RoofType.Gable, 30.0, g(30.0, 100.0), "house"));
+			break;
+		}
 		default:
 			throw new ArgumentException("unknown fixture style " + style);
 		}
-		if (style != "canal" && style != "village" && rng.Double() < 2.0)
+		if (style != "canal" && style != "village" && style != "longhall" && rng.Double() < 2.0)
 		{
 			// a mast or chimney-like tower in every other scene
 			double tx = 8.0 + rng.Double() * 8.0;

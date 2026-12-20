@@ -113,7 +113,11 @@ public static class IfcWriter
 			int crs = e.Add("IFCPROJECTEDCRS(" + S(m.Crs) + ",$,$,$,$,$,#" + mapUnit + ")");
 			double ex = m.OriginX / m.HorizontalToMetre;
 			double ny = m.OriginY / m.HorizontalToMetre;
-			double h = m.OriginZ;
+			// IfcMapConversion has ONE map unit (IfcProjectedCRS.MapUnit) for eastings, northings and height, and the scale applies to all three
+			// local axes, so the height is given in that same unit: the model's z origin is in metres (F-10: it was written as metres next to
+			// a foot map unit, which put the model 40 ft instead of 40 m high). With a vertical unit unlike the horizontal one the height is
+			// still expressed in the map unit, which is the only unit the IFC can state.
+			double h = m.OriginZ / m.HorizontalToMetre;
 			// local coordinates are in metres, the map in CRS units: the scale is the factor from metres to map units
 			e.Add("IFCMAPCONVERSION(#" + ctx + ",#" + crs + "," + D(ex) + "," + D(ny) + "," + D(h) + ",1.,0.," + D(1.0 / m.HorizontalToMetre) + ")");
 		}

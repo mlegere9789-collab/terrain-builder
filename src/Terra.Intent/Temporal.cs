@@ -17,6 +17,9 @@ public sealed class ClockReading
 	/// <summary>The clock text was impossible (25:70).</summary>
 	public bool Impossible;
 
+	/// <summary>"24:00" is the end of the day: 00:00 of the NEXT day (F-15).</summary>
+	public bool NextDay;
+
 	public int First;
 
 	public int Last;
@@ -201,6 +204,7 @@ public static class Temporal
 		if (hour == 0 || hour >= 13)
 		{
 			c.Minutes = (hour % 24) * 60 + minute;
+			c.NextDay = hour == 24;
 			return c;
 		}
 		c.NeedsMeridiem = true;

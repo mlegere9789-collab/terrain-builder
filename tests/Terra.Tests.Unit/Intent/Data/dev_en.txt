@@ -199,3 +199,45 @@ none | build the city from the lidar points | ACT city.build
 wall | rotate the texture 30 degrees | ACT material.adjust
 wall | make the wall glossier | ACT material.adjust
 none | restore the previous material | ACT material.undo
+# --- fix round (audit AUD-1 F-04..F-07, F-14, F-15): every phrase the audit found, plus neighbours. Dev set: the parser is tuned against it.
+fence | rotate it -30 degrees | ACT geom.rotate angle=-30
+fence | rotate it minus 30 degrees | ACT geom.rotate angle=-30
+fence | rotate it negative 30 degrees | ACT geom.rotate angle=-30
+fence | rotate it 30 degrees | ACT geom.rotate angle=30
+fence | turn it 30 degrees to the right | ACT geom.rotate angle=-30
+fence | rotate it 30 degrees right | ACT geom.rotate angle=-30
+fence | turn it to the right by 20 degrees | ACT geom.rotate angle=-20
+fence | turn it 30 degrees to the left | ACT geom.rotate angle=30
+fence | rotate it 15 degrees left | ACT geom.rotate angle=15
+fence | rotate it -30 degrees clockwise | ASK geom.rotate
+fence | rotate it -30 degrees to the left | ASK geom.rotate
+fence | turn it 30 degrees to my right | ASK geom.rotate
+fence | rotate it 30 degrees to the right of the screen | ASK geom.rotate
+fence | move it -2 m north | ACT geom.move dy=-2
+person | set his height to -1.75 m | ASK
+person | make her -3 years older | ASK figure.edit
+person | set her age to -3 | ASK
+person | make him -5 cm taller | ASK figure.edit
+none | add a crowd of -5 people | ASK
+none | add -3 men | ASK figure.add_person
+none | add a crowd of one hundred and twenty people | ACT figure.add_crowd count=120
+none | add a crowd of two hundred and fifty people | ACT figure.add_crowd count=250
+none | add a crowd of a hundred and fifty people | ACT figure.add_crowd count=150
+none | add a crowd of half a dozen people | ACT figure.add_crowd count=6
+none | add half a dozen men | ACT figure.add_person sex=Male count=6
+none | add a crowd of a dozen people | ACT figure.add_crowd count=12
+none | add a man 1m80 | ACT figure.add_person sex=Male height=1.8
+none | add a man 2m10 | ACT figure.add_person sex=Male height=2.1
+none | add a woman of 1m65 | ACT figure.add_person sex=Female height=1.65
+none | add a crowd of 20-30 people | ACT figure.add_crowd count=25
+none | add 2-3 people | ASK
+none | plant 2-3 trees | ASK
+person | make him 20-30 percent taller | ACT figure.edit height.scale=1.25
+site | show the sun at sunrise on 21 december | ACT sun.set date=2026-12-21 time=08:13
+site | set the sun at sunset on 21 june | ACT sun.set date=2026-06-21 time=21:29
+none | set the sun at sunrise | ASK
+site | show the sun after sunset | ASK
+site | set the sun at 24:00 | ACT sun.set time=00:00 date=2026-03-16
+site | set the sun at 24:00 on 21 june | ACT sun.set time=00:00 date=2026-06-22
+none | go to -33.0472, -71.6127 | ACT place.locate place=-33.0472, -71.6127
+none | zoom to -1.2864, 36.8172 | ACT place.locate place=-1.2864, 36.8172

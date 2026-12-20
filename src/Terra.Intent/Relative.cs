@@ -219,7 +219,8 @@ public static class RelativeFinder
 					double factor = sign > 0 ? mult : 1.0 / mult;
 					if (toks[p].Fold == "half" || toks[p].Fold == "moitie" || toks[p].Fold == "demi")
 					{
-						factor = sign > 0 ? 0.5 : 2.0;
+						// "moitié moins grand" / "half as short": half as much (0.5); "moitié plus grand": half as much again (1.5). It used to be 2 for "moins" (F-06).
+						factor = sign > 0 ? 1.5 : 0.5;
 					}
 					r = new RelativeChange { Dim = ci.Dim, Mode = RelMode.Scale, Value = factor, First = p, Last = compLast, Word = t.Fold };
 				}

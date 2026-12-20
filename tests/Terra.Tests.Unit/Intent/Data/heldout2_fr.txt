@@ -1,0 +1,61 @@
+# JEU RESERVE, TOUR 2, FRANCAIS. Ecrit pendant le tour de corrections (apres l'audit AUD-1) a partir des classes de defauts de l'audit et de formulations nouvelles, SANS avoir lance l'analyseur dessus. Fige par SHA-256 (docs/INTENT_HELDOUT.md). Meme format que heldout_fr.txt.
+fence | pivote-le de -45 degrés | ACT geom.rotate angle=-45
+fence | tourne-le de moins 15 degrés | ACT geom.rotate angle=-15
+fence | tourne-le de 90 degrés vers la droite | ACT geom.rotate angle=-90
+fence | tournez-le de 10 degrés vers la gauche | ACT geom.rotate angle=10
+fence | tourne-le de 20 degrés dans le sens des aiguilles d'une montre | ACT geom.rotate angle=-20
+fence | tourne-le de 25 degrés dans le sens anti-horaire | ACT geom.rotate angle=25
+fence | tourne-le de -25 degrés dans le sens anti-horaire | ASK geom.rotate
+fence | tourne-le de 20 degrés à gauche sur l'écran | ASK geom.rotate
+fence | déplace-le de -3 pieds vers l'est | ACT geom.move dx=-0.9144
+person | règle sa taille à moins 2 m | ASK
+person | rends-le de -10 cm plus petit | ASK figure.edit
+person | mets son âge à -20 ans | ASK
+none | ajoute une foule de -40 personnes | ASK
+none | ajoute cent soixante personnes | ACT figure.add_crowd count=160
+none | place deux cent cinq personnes ici | ACT figure.add_crowd count=205
+none | ajoute quatre-vingt-quinze personnes | ACT figure.add_crowd count=95
+none | ajoute mille deux cents personnes | ACT figure.add_crowd count=1200
+none | ajoute une foule de trois cent trente personnes | ACT figure.add_crowd count=330
+none | plante une demi-douzaine de ginkgos | ACT flora.add_tree species=ginkgo-biloba count=6
+none | ajoute une demi-douzaine de femmes | ACT figure.add_person sex=Female count=6
+none | ajoute une foule de 40-60 personnes | ACT figure.add_crowd count=50
+none | ajoute 5-6 personnes | ASK
+none | ajoute un homme de 1m95 | ACT figure.add_person sex=Male height=1.95
+none | ajoute une fille de 1m10 | ACT figure.add_person sex=Female height=1.1
+person | il fait 1m85 | ACT figure.edit height=1.85
+person | mets-la à 1m72 | ACT figure.edit height=1.72
+person | rends-la moitié moins vieille | ACT figure.edit age.scale=0.5
+tree | rends l'arbre moitié plus haut | ACT flora.edit_tree height.scale=1.5
+person | rends-le trois fois moins grand | ACT figure.edit height.scale=0.3333
+site | mets le soleil au lever du soleil le 15 septembre | ACT sun.set date=2026-09-15
+site | place le soleil au coucher du soleil le 1er mai | ACT sun.set date=2026-05-01
+site | mets le soleil à 24 h le 31 décembre | ACT sun.set time=00:00 date=2027-01-01
+none | mets le soleil au coucher | ASK
+none | va à -1,9442 ; 30,0619 | ACT place.locate place=-1.9442, 30.0619
+none | zoome sur -34,6037 ; -58,3816 | ACT place.locate place=-34.6037, -58.3816
+none | ajoute deux chats | ACT figure.add_animal species=Cat count=2
+none | ajoute une femme assise sur un banc | ACT figure.add_person sex=Female activity=SitBench
+none | ajoute un garçon de 9 ans qui court | ACT figure.add_person sex=Male age=9 activity=Run
+none | ajoute un chien qui dort | ACT figure.add_animal species=Dog pose=Sleep
+person | rends-le 5 ans plus vieux | ACT figure.edit age.add=5
+person | rends-la 15 % plus grande | ACT figure.edit height.scale=1.15
+person | donne-lui une chemise blanche | ACT figure.edit top=TShirt topColour=White
+tree | rends l'arbre 3 m plus petit | ACT flora.edit_tree height.add=-3
+lawn | tonds la pelouse à 5 cm | ACT flora.edit_lawn mowHeight=0.05
+building | mets un toit à deux pans | ACT city.edit roof=Gable
+building | baisse le bâtiment à 14 m | ACT city.edit height=14
+none | exporte la ville en gltf | ACT city.export format=gltf
+none | exporte les bâtiments en DXF | ACT city.export format=dxf
+none | zoome sur Utrecht | ACT place.locate place=Utrecht
+wall | mets le mur sélectionné en béton foncé | ACT material.apply
+none | mets le ciel en plein midi dégagé | ACT sky.set sky=clear-noon
+none | annule ça | ACT meta.undo
+none | laisse tomber | ACT meta.cancel
+none | ne plante aucun arbre | NOP
+none | j'aime le soleil | NOP
+none | montre-moi les précipitations ici | NA env.weather
+none | fais un rendu du modèle | NA render.image
+none | ajoute une licorne | NOP
+none | ajoute | ASK
+none | tourne | ASK

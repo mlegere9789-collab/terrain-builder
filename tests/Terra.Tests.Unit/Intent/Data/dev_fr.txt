@@ -165,3 +165,37 @@ none | montre-moi le rendu temps reel | NA render.look
 none | construis les batiments a partir des donnees lidar | ACT city.build
 wall | pivote la texture de 30 degres | ACT material.adjust
 none | retablis le materiau precedent | ACT material.undo
+# --- tour de corrections (audit AUD-1 F-04..F-07, F-14, F-15) : toutes les phrases trouvées par l'audit, plus des voisines. Jeu de développement.
+fence | tourne-le de -30 degrés | ACT geom.rotate angle=-30
+fence | tourne-le de moins 30 degrés | ACT geom.rotate angle=-30
+fence | tourne-le de 30 degrés | ACT geom.rotate angle=30
+fence | tourne-le de 30 degrés vers la droite | ACT geom.rotate angle=-30
+fence | tourne-le de 30 degrés à droite | ACT geom.rotate angle=-30
+fence | tourne-le de 15 degrés vers la gauche | ACT geom.rotate angle=15
+fence | tourne-le de 15 degrés à gauche | ACT geom.rotate angle=15
+fence | tourne-le de -30 degrés dans le sens horaire | ASK geom.rotate
+fence | tourne-le de 30 degrés vers ma droite | ASK geom.rotate
+person | rends-le moitié moins grand | ACT figure.edit height.scale=0.5
+person | rends-le à moitié moins vieux | ACT figure.edit age.scale=0.5
+person | rends-le moitié plus grand | ACT figure.edit height.scale=1.5
+person | rends-le deux fois moins grand | ACT figure.edit height.scale=0.5
+none | ajoute un homme de 1m80 | ACT figure.add_person sex=Male height=1.8
+person | fais-le mesurer 1m75 | ACT figure.edit height=1.75
+person | il mesure 1m75 | ACT figure.edit height=1.75
+person | rends-la 1m60 | ACT figure.edit height=1.6
+none | ajoute une femme de 1m65 | ACT figure.add_person sex=Female height=1.65
+person | règle sa taille à -1,75 m | ASK
+person | rends-la -3 ans plus vieille | ASK figure.edit
+none | ajoute une foule de -5 personnes | ASK
+none | ajoute une foule de trois cent vingt et un personnes | ACT figure.add_crowd count=321
+none | ajoute une foule de vingt et une personnes | ACT figure.add_crowd count=21
+none | ajoute une foule de deux cent cinquante personnes | ACT figure.add_crowd count=250
+none | ajoute une demi-douzaine de personnes | ACT figure.add_person count=6
+none | ajoute une foule de 20-30 personnes | ACT figure.add_crowd count=25
+none | ajoute 2-3 personnes | ASK
+site | mets le soleil au lever du soleil le 21 décembre | ACT sun.set date=2026-12-21 time=08:13
+site | mets le soleil au coucher du soleil le 21 juin | ACT sun.set date=2026-06-21 time=21:29
+none | mets le soleil au lever du soleil | ASK
+site | mets le soleil à 24:00 | ACT sun.set time=00:00 date=2026-03-16
+site | mets le soleil à 24 h le 21 juin | ACT sun.set time=00:00 date=2026-06-22
+none | zoome sur -33,0472 ; -71,6127 | ACT place.locate place=-33.0472, -71.6127
