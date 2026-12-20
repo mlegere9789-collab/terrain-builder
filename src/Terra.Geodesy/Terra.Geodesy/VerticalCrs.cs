@@ -33,8 +33,16 @@ public sealed class VerticalCrs : ICrs
 
 	public double[]? AreaOfUse { get; }
 
-	public VerticalCrs(string id, string name, double unitToMetre = 1.0, bool up = true, double[]? area = null, IEnumerable<string>? notes = null)
+	/// <summary>
+	/// The vertical datum (EPSG datum code, or "n:" + datum name when only a name is known; "" when unknown).  Two vertical CRS with the
+	/// same non-empty DatumId are the same datum in different units / directions (NAVD88 height in metres, ftUS, ft): converting between
+	/// them is a pure scale and needs no grid (F-03).
+	/// </summary>
+	public string DatumId { get; }
+
+	public VerticalCrs(string id, string name, double unitToMetre = 1.0, bool up = true, double[]? area = null, IEnumerable<string>? notes = null, string datumId = "")
 	{
+		DatumId = datumId ?? "";
 		Id = id;
 		Name = name;
 		UnitToMetre = unitToMetre;

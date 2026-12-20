@@ -308,7 +308,7 @@ public class DocumentationTests
 		{
 			section = section.Substring(0, nextHeading.Index + 5);
 		}
-		MatchCollection steps = Regex.Matches(section, @"^(\d+)\. ", RegexOptions.Multiline | RegexOptions.CultureInvariant);
+		MatchCollection steps = Regex.Matches(section, @"^### MA-(\d+)\. ", RegexOptions.Multiline | RegexOptions.CultureInvariant);
 		Assert.True(steps.Count >= 12, "steps " + steps.Count);
 		for (int i = 0; i < steps.Count; i++)
 		{

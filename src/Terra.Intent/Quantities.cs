@@ -55,6 +55,19 @@ public sealed class Quantity
 	/// <summary>The inch or foot sign was used (5'10").</summary>
 	public bool PrimeUnits;
 
+	/// <summary>A minus sign, "minus", "moins" or "negative" stood in front of the number: Value and Si carry the sign (F-04).</summary>
+	public bool Negative;
+
+	/// <summary>"20-30": the quantity is the middle of a range; the two ends are kept (F-15).</summary>
+	public bool IsRange;
+
+	public double RangeLow = double.NaN;
+
+	public double RangeHigh = double.NaN;
+
+	/// <summary>"half a dozen", "une demi-douzaine": spelled out as a phrase, value 6.</summary>
+	public bool IsHalfDozen;
+
 	public bool IsInteger => Math.Abs(Value - Math.Round(Value)) < 1e-9;
 
 	public override string ToString() => Value.ToString("R", CultureInfo.InvariantCulture) + " " + UnitText;
@@ -280,6 +293,48 @@ public static class UnitTable
 /// <summary>Finds every quantity in the tokens: digits or spelled numbers, with units, compound lengths (5 ft 10 in, 6'2", 1 m 80) and percentages.</summary>
 public static class QuantityFinder
 {
+	private static readonly string[] NegativeWords = { "minus", "negative", "negatif", "negative", "moins" };
+
+	/// <summary>
+	/// Is the number that starts at token <paramref name="i"/> written with a sign?  Returns the index of the first token of the sign
+	/// (the hyphen or the word) or -1.  A hyphen glued to the number and NOT glued to a number or a word before it is a minus sign
+	/// ("rotate it -30 degrees", "(-5 m)"); "20-30" and "30-degree" are not.
+	/// </summary>
+	private static int SignAt(IList<Tok> toks, int i)
+	{
+		if (i < 1)
+		{
+			return -1;
+		}
+		Tok sign = toks[i - 1];
+		if (sign.Kind == TokKind.Symbol && sign.Raw == "-" && sign.End == toks[i].Start)
+		{
+			if (i - 2 >= 0 && toks[i - 2].End == sign.Start && (toks[i - 2].Kind == TokKind.Number || toks[i - 2].Kind == TokKind.Word || toks[i - 2].Kind == TokKind.Clock))
+			{
+				return -1;
+			}
+			return i - 1;
+		}
+		if (sign.Kind == TokKind.Word && Array.IndexOf(NegativeWords, sign.Fold) >= 0)
+		{
+			if (sign.Fold == "moins")
+			{
+				// "au moins 3 arbres" (at least), "deux fois moins", "pas moins de", "de moins": comparatives, not a sign
+				string before = i - 2 >= 0 ? toks[i - 2].Fold : "";
+				if (before == "au" || before == "fois" || before == "pas" || before == "plus" || before == "ou" || before == "tout" || before == "le" || before == "la")
+				{
+					return -1;
+				}
+				if (i + 1 < toks.Count && (toks[i + 1].Fold == "de" || toks[i + 1].Fold == "d"))
+				{
+					return -1;
+				}
+			}
+			return i - 1;
+		}
+		return -1;
+	}
+
 	public static List<Quantity> Find(IList<Tok> toks)
 	{
 		List<Quantity> result = new List<Quantity>();
@@ -296,6 +351,18 @@ public static class QuantityFinder
 				{
 					q.AlternativeSi = t.Num.Alternative;
 				}
+			}
+			else if (t.Kind == TokKind.Word && (t.Fold == "half" && i + 2 < toks.Count && toks[i + 1].Fold == "a" && toks[i + 2].Fold == "dozen" || t.Fold == "half" && i + 1 < toks.Count && toks[i + 1].Fold == "dozen" || t.Fold == "demi" && i + 1 < toks.Count && toks[i + 1].Fold == "douzaine"))
+			{
+				// "half a dozen" is 6, not 12 (F-14); "une demi-douzaine" too
+				int len = (t.Fold == "half" && toks[i + 1].Fold == "a") ? 3 : 2;
+				int first = i;
+				if (t.Fold == "demi" && i > 0 && (toks[i - 1].Fold == "une" || toks[i - 1].Fold == "un"))
+				{
+					first = i - 1;
+				}
+				q = new Quantity { Value = 6, Si = 6, First = first, Last = i + len - 1, Spelled = true, IsHalfDozen = true, Num = new NumberValue { Value = 6 }, Text = string.Join(" ", toks.Skip(first).Take(i + len - first).Select(x => x.Raw)) };
+				next = i + len;
 			}
 			else if (t.Kind == TokKind.Word && NumberWords.IsNumberWord(t.Fold) || (t.Kind == TokKind.Word && t.Fold == "a" && i + 1 < toks.Count && (toks[i + 1].Fold == "dozen" || toks[i + 1].Fold == "hundred")))
 			{
@@ -315,11 +382,67 @@ public static class QuantityFinder
 				i++;
 				continue;
 			}
+			int signAt = SignAt(toks, q.First);
+			if (signAt >= 0 && !q.IsHalfDozen)
+			{
+				q.Negative = true;
+				q.Value = -q.Value;
+				q.Si = -q.Si;
+				if (!double.IsNaN(q.AlternativeSi))
+				{
+					q.AlternativeSi = -q.AlternativeSi;
+				}
+				if (q.Num != null)
+				{
+					q.Num = new NumberValue { Value = -q.Num.Value, Alternative = double.IsNaN(q.Num.Alternative) ? double.NaN : -q.Num.Alternative, HasDecimals = q.Num.HasDecimals, Grouped = q.Num.Grouped, DecimalDigits = q.Num.DecimalDigits };
+				}
+				q.Text = "-" + q.Text;
+				q.First = signAt;
+			}
 			Attach(toks, q, ref next, result);
+			// a range: "20-30 people", "2-3 m", "20 to 30 trees": the quantity is the middle, both ends are kept
+			if (!q.Negative && q.Kind == UnitKind.None && !q.Ambiguous && next < toks.Count && IsRangeJoin(toks, next) && next + 1 < toks.Count && toks[next + 1].Kind == TokKind.Number && !toks[next + 1].Num.Ambiguous && q.First == q.Last)
+			{
+				int hiIdx = next + 1;
+				double lo = q.Value;
+				double hi = toks[hiIdx].Num.Value;
+				Quantity high = new Quantity { Value = hi, Si = hi, Num = toks[hiIdx].Num, First = hiIdx, Last = hiIdx, Text = toks[hiIdx].Raw };
+				int after = hiIdx + 1;
+				Attach(toks, high, ref after, result);
+				if (hi > lo)
+				{
+					double f = high.Value == 0 ? 1.0 : high.Si / high.Value;
+					q = new Quantity
+					{
+						Value = (lo + hi) / 2.0,
+						Si = (lo + hi) / 2.0 * f,
+						First = q.First,
+						Last = high.Last,
+						Kind = high.Kind,
+						UnitText = high.UnitText,
+						IsRange = true,
+						RangeLow = lo * f,
+						RangeHigh = hi * f,
+						Num = new NumberValue { Value = (lo + hi) / 2.0 },
+						Text = q.Text + "-" + high.Text
+					};
+					next = after;
+				}
+			}
 			result.Add(q);
 			i = Math.Max(next, i + 1);
 		}
 		return result;
+	}
+
+	private static bool IsRangeJoin(IList<Tok> toks, int k)
+	{
+		Tok t = toks[k];
+		if (t.Kind == TokKind.Symbol && t.Raw == "-" && k > 0 && k + 1 < toks.Count && toks[k - 1].End == t.Start && toks[k + 1].Start == t.End)
+		{
+			return true;
+		}
+		return false;
 	}
 
 	private static void Attach(IList<Tok> toks, Quantity q, ref int next, List<Quantity> result)

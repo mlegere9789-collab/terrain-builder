@@ -155,7 +155,7 @@ public sealed class TerrainProviders : TerraCommand
 		{
 			Provider p = list[i];
 			string name = french && p.NameFr.Length > 0 ? p.NameFr : p.Name;
-			RhinoApp.WriteLine((i == current ? " > P" : "   P") + (i + 1).ToString(CultureInfo.InvariantCulture) + "  " + name + (p.ResolutionM > 0 ? " (" + p.ResolutionM.ToString("0.##", CultureInfo.InvariantCulture) + " m)" : "") + "  [" + p.AccessKind + (p.KeyRequired ? ", key" : "") + "]  " + p.Licence);
+			RhinoApp.WriteLine((i == current ? " > P" : "   P") + (i + 1).ToString(CultureInfo.InvariantCulture) + "  " + name + (p.ResolutionM > 0 ? " (" + p.ResolutionM.ToString("0.##", CultureInfo.InvariantCulture) + " m)" : "") + "  [" + p.AccessKind + (p.KeyRequired ? Terra.Core.Localization.T("cmd.prov.keyneeded") : "") + "]  " + p.Licence);
 		}
 		Provider cur = list[Math.Min(current, list.Count - 1)];
 		RhinoApp.WriteLine("  " + Loc.F("cmd.prov.credit", cur.Credit));

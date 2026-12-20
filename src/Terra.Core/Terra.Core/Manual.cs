@@ -74,7 +74,7 @@ public static class Manual
 		{
 			sb.Append("\n\n").Append(chapter.Trim()).Append('\n');
 		}
-		return sb.Replace(StatementToken, NetworkStatementText(l == "fr")).ToString();
+		return Counts(sb.Replace(StatementToken, NetworkStatementText(l == "fr")).ToString());
 	}
 
 	/// <summary>Stands for the generated list of every online access in the manuals (see <c>Terra.Env.NetworkStatement</c>).</summary>
@@ -109,6 +109,16 @@ public static class Manual
 		{
 		}
 		return french ? "La liste complète des accès en ligne est dans la boîte « À propos » (TerrainAbout)." : "The complete list of online accesses is in the About box (TerrainAbout).";
+	}
+
+	/// <summary>Replaces the count placeholders of the manual text ({{count.settings}}, {{count.style}}) by the numbers computed from the settings catalogue, so a number in the manual cannot drift from the product.</summary>
+	public static string Counts(string text)
+	{
+		if (text.IndexOf("{{count.", StringComparison.Ordinal) < 0)
+		{
+			return text;
+		}
+		return text.Replace("{{count.settings}}", SettingsCatalog.All.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)).Replace("{{count.style}}", SettingsCatalog.ForSection(ModelSection.Style).Count().ToString(System.Globalization.CultureInfo.InvariantCulture));
 	}
 
 	private static readonly Regex ChapterName = new Regex("^Terra\\.[A-Za-z0-9]+\\.Manual\\.(en|fr)\\.md$", RegexOptions.CultureInvariant);

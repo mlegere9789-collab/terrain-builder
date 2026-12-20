@@ -19,7 +19,7 @@ public sealed class TerrainKnownAnswer : TerraCommand
 			RhinoApp.WriteLine(item.ToString());
 		}
 		bool num = list.All((KnownAnswers.Row r) => r.ToString().Contains("PASS", StringComparison.OrdinalIgnoreCase));
-		RhinoApp.WriteLine(num ? "KNOWN ANSWERS: ALL PASS" : "KNOWN ANSWERS: SEE THE LINES ABOVE");
+		RhinoApp.WriteLine(num ? Terra.Core.Localization.T("cmd.TerrainKnownAnswer.1") : Terra.Core.Localization.T("cmd.TerrainKnownAnswer.2"));
 		if (num)
 		{
 			return (Result)0;

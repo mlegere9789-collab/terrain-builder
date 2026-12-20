@@ -9,10 +9,10 @@ public sealed class TerrainAbout : TerraCommand
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		RhinoApp.WriteLine($"Terrain Builder (working title) {"1.0.0"} - Rhino {RhinoApp.Version} - {TerraPlugin.RuntimeDescription}");
-		RhinoApp.WriteLine(Terra.UI.Loc.T("about.credit"));
-		RhinoApp.WriteLine(Terra.Env.NetworkStatement.Short(Terra.UI.Loc.French));
-		RhinoApp.WriteLine("Third-party: RhinoCommon and Eto (McNeel, MIT). See THIRD-PARTY-NOTICES.md. The terrain model reproduces supplied data and is not more accurate than its source.");
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainAbout.1", Terra.Core.ProductInfo.Name, Terra.Core.ProductInfo.Version, RhinoApp.Version, TerraPlugin.RuntimeDescription));
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAbout.2"));
+		RhinoApp.WriteLine(Terra.Env.NetworkStatement.Short(Terra.Core.Localization.French));
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAbout.3"));
 		return (Result)0;
 	}
 }

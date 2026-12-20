@@ -79,6 +79,106 @@ public static class UtmZones
 		return band >= 'N' && band <= 'X' || band == 'Y' || band == 'Z';
 	}
 
+	/// <summary>Largest northing of a point in the northern hemisphere that UTM covers (84 N is 9 327 000 m at the equator-most zone edge; this allows a little slack).</summary>
+	public const double MaxNorthernNorthing = 9350000.0;
+
+	/// <summary>Smallest northing of a point in the southern hemisphere that UTM covers (80 S is 1 116 000 m).</summary>
+	public const double MinSouthernNorthing = 1100000.0;
+
+	/// <summary>Is this northing possible in this hemisphere inside UTM (84 N .. 80 S)?  A northern northing above 9.35 million or a southern one below 1.1 million lies in the polar caps, where UPS is used.</summary>
+	public static bool NorthingPossible(bool south, double northing)
+	{
+		if (south)
+		{
+			return northing >= MinSouthernNorthing && northing <= 10000000.0;
+		}
+		return northing >= 0.0 && northing <= MaxNorthernNorthing;
+	}
+
+	/// <summary>
+	/// Decides the hemisphere of a UTM reference written with one letter after the zone ("37S 257000 9858000", "UTM 37S ...", "18T ...").
+	/// A letter C..X except N and S is a latitude band (C..M south, P..X north) and the band is checked against the position.
+	/// N is the northern hemisphere.  S is ambiguous without the word UTM: it is the southern hemisphere in the usual spelling of a
+	/// UTM zone ("UTM 37S") but also a latitude band (32 to 40 degrees north); it is resolved by which reading gives a possible northing,
+	/// and when BOTH are possible this throws a FormatException that asks the user to say north or south.  Impossible northings are rejected.
+	/// </summary>
+	/// <param name="note">Set when the reading involved an assumption the user should know about.</param>
+	public static bool ReadHemisphere(int zone, char letter, bool keyword, double easting, double northing, out string note)
+	{
+		note = null;
+		letter = char.ToUpperInvariant(letter);
+		if (letter == 'N')
+		{
+			RequirePossible(false, northing, zone);
+			return false;
+		}
+		if (letter == 'S')
+		{
+			bool hemisphereOk = NorthingPossible(true, northing);
+			if (keyword)
+			{
+				RequirePossible(true, northing, zone);
+				return true;
+			}
+			bool bandOk = NorthingPossible(false, northing) && BandContainsPosition('S', zone, easting, northing);
+			if (hemisphereOk && bandOk)
+			{
+				throw new FormatException("'" + zone.ToString(CultureInfo.InvariantCulture) + "S' is ambiguous: it can be the southern hemisphere of UTM zone " + zone.ToString(CultureInfo.InvariantCulture)
+					+ " or latitude band S (32 to 40 degrees north). Write 'UTM " + zone.ToString(CultureInfo.InvariantCulture) + " south " + FormatNum(easting) + " " + FormatNum(northing) + "' or 'UTM " + zone.ToString(CultureInfo.InvariantCulture) + " north ...'");
+			}
+			if (hemisphereOk)
+			{
+				note = "'" + zone.ToString(CultureInfo.InvariantCulture) + "S' was read as the southern hemisphere of UTM zone " + zone.ToString(CultureInfo.InvariantCulture)
+					+ " because northing " + FormatNum(northing) + " is impossible for latitude band S (32 to 40 degrees north).";
+				return true;
+			}
+			if (bandOk)
+			{
+				note = "'" + zone.ToString(CultureInfo.InvariantCulture) + "S' was read as latitude band S (northern hemisphere, 32 to 40 degrees north) because northing " + FormatNum(northing) + " is impossible in the southern hemisphere.";
+				return false;
+			}
+			throw new FormatException("northing " + FormatNum(northing) + " is not possible for '" + zone.ToString(CultureInfo.InvariantCulture) + "S': southern hemisphere needs 1 100 000 to 10 000 000, latitude band S (northern) 3 500 000 to 4 500 000 (about). Say north or south explicitly.");
+		}
+		if (BandLetters.IndexOf(letter) < 0)
+		{
+			throw new FormatException("'" + letter + "' is not a UTM latitude band (C-X without I and O) nor a hemisphere (N/S)");
+		}
+		bool south = !IsNorthernBand(letter);
+		RequirePossible(south, northing, zone);
+		if (!BandContainsPosition(letter, zone, easting, northing))
+		{
+			throw new FormatException("the position is not inside latitude band " + letter + " (" + BandSouth(letter).ToString("0", CultureInfo.InvariantCulture) + " to "
+				+ (BandSouth(letter) + (letter == 'X' ? 12.0 : 8.0)).ToString("0", CultureInfo.InvariantCulture) + " degrees); check the band letter or the northing");
+		}
+		return south;
+	}
+
+	private static string FormatNum(double v)
+	{
+		return v.ToString("0.###", CultureInfo.InvariantCulture);
+	}
+
+	private static void RequirePossible(bool south, double northing, int zone)
+	{
+		if (!NorthingPossible(south, northing))
+		{
+			throw new FormatException("UTM northing " + FormatNum(northing) + " is impossible in the " + (south ? "southern" : "northern") + " hemisphere ("
+				+ (south ? "1 100 000 to 10 000 000, south of 80 S is UPS" : "0 to 9 350 000, north of 84 N is UPS") + "). Check the hemisphere (north / south) and the northing.");
+		}
+	}
+
+	private static bool BandContainsPosition(char band, int zone, double easting, double northing)
+	{
+		bool south = !IsNorthernBand(band);
+		if (!NorthingPossible(south, northing))
+		{
+			return false;
+		}
+		double lat = CrsTransformer.Create(CrsRegistry.UtmCode(zone, south), "EPSG:4326").Transform(easting, northing).Y;
+		double bs = BandSouth(band);
+		return lat >= bs - 0.01 && lat <= bs + (band == 'X' ? 12.0 : 8.0) + 0.01;
+	}
+
 	/// <summary>Central meridian of a zone in degrees.</summary>
 	public static double CentralMeridian(int zone)
 	{

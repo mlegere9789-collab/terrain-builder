@@ -745,3 +745,36 @@ public class CityReportTextTests
 		Assert.NotEqual(h, CityBuilder.ModelHash(m));
 	}
 }
+
+public class CityTilingLargeBuildingTests
+{
+	/// <summary>F-16: a 260 m hall is longer than the 30 m tile margin; its truncated copies used to be kept twice or displaced.</summary>
+	[Fact]
+	public void ABuildingLongerThanTheMarginIsBuiltOnceAndWhole()
+	{
+		CityCloud cloud = CityTestData.Cloud("longhall", true, 4.0);
+		CityResult whole = CityBuilder.Build(new CityRequest { Cloud = cloud, Options = new CityOptions() });
+		CityObject hall = whole.Model.Objects.OrderByDescending((CityObject o) => o.Area).First();
+		Assert.True(hall.Area > 7000.0, "the fixture hall is found whole: " + hall.Area);
+		CityResult tiled = CityTiler.Build(cloud, new CityOptions(), 140.0, 30.0, new CityRequest());
+		Assert.Equal(whole.Model.Objects.Count, tiled.Model.Objects.Count);
+		CityObject tHall = tiled.Model.Objects.OrderByDescending((CityObject o) => o.Area).First();
+		Assert.True(tHall.Footprint.Centroid.Dist(hall.Footprint.Centroid) < 1.0, "the tiled hall has the same centre as the whole one");
+		Assert.True(Math.Abs(tHall.Area - hall.Area) / hall.Area < 0.03, "tiled area " + tHall.Area + " vs " + hall.Area);
+		Assert.Equal(1, tiled.Model.Objects.Count((CityObject o) => o.Area > 3000.0));
+		Assert.Contains(tiled.Messages, (Msg m) => m.Code == "W912");
+	}
+
+	[Fact]
+	public void TheTileMarginIsConfigurable_AndAnUnreachableOneIsReported()
+	{
+		CityCloud cloud = CityTestData.Cloud("longhall", true, 4.0);
+		// a margin larger than the hall keeps it whole without any growth
+		CityResult big = CityTiler.Build(cloud, new CityOptions(), 140.0, 270.0, new CityRequest());
+		Assert.DoesNotContain(big.Messages, (Msg m) => m.Code == "W912" || m.Code == "W913");
+		Assert.Equal(1, big.Model.Objects.Count((CityObject o) => o.Area > 3000.0));
+		// growth is capped (4 x the margin or the tile size): too small a cap is reported, never silent
+		CityResult capped = CityTiler.Build(cloud, new CityOptions(), 40.0, 5.0, new CityRequest(), 20.0);
+		Assert.Contains(capped.Messages, (Msg m) => m.Code == "W913");
+	}
+}

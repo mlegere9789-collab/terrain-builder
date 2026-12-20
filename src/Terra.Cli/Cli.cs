@@ -204,9 +204,73 @@ internal static class Cli
 		return (!pipelineResult.Verified) ? 4 : 0;
 	}
 
-	public static int Run(string[] a)
+	/// <summary>True when the standard error shows technical details (a stack trace) instead of a clean message: terra --debug or the variable TERRA_DEBUG.</summary>
+	private static bool DebugMode(string[] a)
 	{
+		return Array.IndexOf(a, "--debug") >= 0 || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("TERRA_DEBUG"));
+	}
+
+	public static int Run(string[] args)
+	{
+		bool debug = DebugMode(args);
+		string[] a = args.Where((string x) => x != "--debug").ToArray();
+		string verb = (a.Length > 0) ? a[0] : "help";
 		try
+		{
+			string[] normalised = CliHelp.NormaliseLanguage(a, out bool? _, out string langError);
+			if (normalised == null)
+			{
+				Console.Error.WriteLine(langError);
+				return 2;
+			}
+			a = normalised;
+			verb = (a.Length > 0) ? a[0] : "help";
+			if (CliHelp.WantsVersion(a))
+			{
+				return CliHelp.Version(Console.Out);
+			}
+			if (CliHelp.WantsHelp(a))
+			{
+				return CliHelp.Show(a, Console.Out);
+			}
+			if (!CliHelp.IsKnown(verb))
+			{
+				Console.Error.WriteLine(Localization.F("cli.help.unknown", verb));
+				Console.Error.WriteLine(Localization.T("cli.help.seeall"));
+				return 2;
+			}
+			return RunVerb(a);
+		}
+		catch (TerraException ex)
+		{
+			Console.Error.WriteLine(ex.Msg);
+			return 2;
+		}
+		catch (OperationCanceledException)
+		{
+			Console.Error.WriteLine(Localization.T("cli.cancelled"));
+			return 130;
+		}
+		catch (NotSupportedException ex3)
+		{
+			Console.Error.WriteLine(Localization.F("cli.notimplemented", ex3.Message));
+			return 3;
+		}
+		catch (Exception ex4) when (!debug)
+		{
+			string clean = CliHelp.Describe(verb, ex4);
+			if (clean != null)
+			{
+				Console.Error.WriteLine(clean);
+				return 2;
+			}
+			Console.Error.WriteLine(Localization.F("cli.err.unexpected", verb, ex4.GetType().Name + ": " + ex4.Message.Replace("\r", "").Split('\n')[0]));
+			return 1;
+		}
+	}
+
+	private static int RunVerb(string[] a)
+	{
 		{
 			if (a.Length != 0 && DerivedCommands.Commands.Contains(a[0]))
 			{
@@ -352,21 +416,6 @@ internal static class Cli
 				break;
 			}
 			return result;
-		}
-		catch (TerraException ex)
-		{
-			Console.Error.WriteLine(ex.Msg);
-			return 2;
-		}
-		catch (OperationCanceledException)
-		{
-			Console.Error.WriteLine("Cancelled.");
-			return 130;
-		}
-		catch (NotSupportedException ex3)
-		{
-			Console.Error.WriteLine("Not implemented in this build: " + ex3.Message);
-			return 3;
 		}
 	}
 
@@ -534,8 +583,7 @@ internal static class Cli
 
 	private static int Help()
 	{
-		Console.WriteLine("terra place|providers|tiles|package|golden|audit|build|export|rebuild-compare|report|section|points|download|estimate|sensitivity|redetail|fit-estimator|selftest|bench|contours|profile|spot|curvature|grid|footprint|rampcheck|style|known-answer|printer|cutfill|snapshot|stack|materials|city|env|render|do  (see source headers; TinCommands.cs lists the build flags)");
-		return 1;
+		return CliHelp.Show(new string[] { "help" }, Console.Out);
 	}
 
 	private static string Opt(string[] a, string name, string dflt)

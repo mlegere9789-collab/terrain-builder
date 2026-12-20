@@ -96,18 +96,18 @@ public class CityDocsTests
 	public void TheVerificationStepsAreNumberedAndPlain()
 	{
 		string doc = RepoFiles.Read("docs/RHINO_VERIFICATION.md");
-		int at = doc.IndexOf("## The city (M1)", StringComparison.Ordinal);
+		int at = doc.IndexOf("## The city:", StringComparison.Ordinal);
 		Assert.True(at >= 0);
 		int next = doc.IndexOf("\n## ", at + 10, StringComparison.Ordinal);
 		string section = next < 0 ? doc.Substring(at) : doc.Substring(at, next - at);
-		List<int> nums = Regex.Matches(section, @"\*\*CY-(\d+)\.").Cast<Match>().Select((Match m) => int.Parse(m.Groups[1].Value)).ToList();
+		List<int> nums = Regex.Matches(section, @"### CY-(\d+)\.").Cast<Match>().Select((Match m) => int.Parse(m.Groups[1].Value)).ToList();
 		Assert.True(nums.Count >= 15);
 		Assert.Equal(Enumerable.Range(1, nums.Count), nums);
 		foreach (string c in new string[5] { "TerrainCity", "TerrainCityEdit", "TerrainCityUpdate", "TerrainCityExport", "TerrainCityReport" })
 		{
 			Assert.Contains(c, section);
 		}
-		Assert.Equal(nums.Count, Regex.Matches(section, @"\*Send back:\*").Count);
+		Assert.Equal(nums.Count, Regex.Matches(section, @"\*\*Send back:\*\*").Count);
 		foreach (string must in new string[] { "Undo", "Esc", "feet", "French", "Back", "Exit", "scroll", "CityJSON", "IFC" })
 		{
 			Assert.Contains(must, section);

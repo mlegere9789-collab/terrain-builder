@@ -22,6 +22,10 @@ public static class CrsRegistry
 
 	private static JsonElement _comp;
 
+	private static JsonElement _ops;
+
+	private static readonly Dictionary<string, IReadOnlyList<DatumOperation>> OpsCache = new Dictionary<string, IReadOnlyList<DatumOperation>>(StringComparer.Ordinal);
+
 	private static JsonElement _ell;
 
 	private static JsonElement _ellps;
@@ -48,6 +52,7 @@ public static class CrsRegistry
 			_geog = rootElement.GetProperty("geog");
 			_vert = rootElement.GetProperty("vert");
 			_comp = rootElement.GetProperty("comp");
+			_ops = rootElement.GetProperty("ops");
 			_ell = rootElement.GetProperty("ellipsoids");
 			_ellps = rootElement.GetProperty("ellps");
 			_doc = jsonDocument;
@@ -224,41 +229,84 @@ public static class CrsRegistry
 		return "EN";
 	}
 
-	private static HelmertShift? Shift(JsonElement e)
+	/// <summary>The area-aware datum shifts of the datum with this key (generated per datum by tools/CrsRef/gen_registry.py).</summary>
+	private static IReadOnlyList<DatumOperation>? OperationsFor(JsonElement geog)
 	{
-		if (!e.TryGetProperty("tw", out var value) || value.ValueKind != JsonValueKind.Array)
+		if (!geog.TryGetProperty("o", out var key) || key.ValueKind != JsonValueKind.String)
 		{
 			return null;
 		}
-		double[] p = (from x in value.EnumerateArray()
-			select x.GetDouble()).ToArray();
-		JsonElement value2;
-		string note = (e.TryGetProperty("twn", out value2) ? value2.GetString() : "");
-		JsonElement value3;
-		double acc = (e.TryGetProperty("twa", out value3) ? value3.GetDouble() : double.NaN);
-		return HelmertShift.FromArray(p, note, acc);
+		string k = key.GetString();
+		if (OpsCache.TryGetValue(k, out var cached))
+		{
+			return cached;
+		}
+		if (!_ops.TryGetProperty(k, out var list))
+		{
+			return null;
+		}
+		List<DatumOperation> result = new List<DatumOperation>();
+		foreach (JsonElement item in list.EnumerateArray())
+		{
+			double[] p = item[0].EnumerateArray().Select((JsonElement x) => x.GetDouble()).ToArray();
+			double acc = item[1].GetDouble();
+			double[] area = item[2].EnumerateArray().Select((JsonElement x) => x.GetDouble()).ToArray();
+			result.Add(new DatumOperation(HelmertShift.FromArray(p), acc, area, item[3].GetString(), item[4].GetString(), item[5].GetInt32()));
+		}
+		OpsCache[k] = result;
+		return result;
+	}
+
+	/// <summary>The one shift that is valid at the centre of the CRS's area of use, or null when no operation covers that point.</summary>
+	private static HelmertShift? ShiftAtCentre(IReadOnlyList<DatumOperation>? ops, double[]? area)
+	{
+		if (ops == null || ops.Count == 0)
+		{
+			return null;
+		}
+		if (area == null || area.Length < 4 || double.IsNaN(area[0]))
+		{
+			return ops.Count == 1 ? ops[0].Shift : null;
+		}
+		double[] c = DatumOperation.Centre(area);
+		DatumOperation op = DatumOperation.Select(ops, c[0], c[1]);
+		return op?.Shift;
+	}
+
+	private static string ShiftNote(IReadOnlyList<DatumOperation> ops, HelmertShift? centre)
+	{
+		if (centre == null)
+		{
+			return "Datum shift to WGS 84: " + ops.Count.ToString(CultureInfo.InvariantCulture) + " operation(s), each valid only inside its own area of use; where none covers a point a ballpark (zero) shift applies and the accuracy is not stated.";
+		}
+		return "Datum shift to WGS 84: " + ops.Count.ToString(CultureInfo.InvariantCulture) + " operation(s) by area of use; at the centre of this CRS: " + centre.Note + (double.IsNaN(centre.AccuracyM) ? "" : (" (accuracy about " + centre.AccuracyM.ToString("0.##", CultureInfo.InvariantCulture) + " m)"));
 	}
 
 	private static GeographicCrs BuildGeographic(string key, JsonElement e)
 	{
-		HelmertShift helmertShift = Shift(e);
-		GeodeticDatum datum = new GeodeticDatum(e.GetProperty("d").GetString(), Ell(e.GetProperty("e").GetString()), e.GetProperty("pm").GetDouble(), helmertShift);
-		List<string> list = new List<string>();
-		if (helmertShift != null && !helmertShift.IsIdentity)
+		IReadOnlyList<DatumOperation> ops = OperationsFor(e);
+		double[] area = Area(e);
+		HelmertShift centre = ShiftAtCentre(ops, area);
+		GeodeticDatum datum = new GeodeticDatum(e.GetProperty("d").GetString(), Ell(e.GetProperty("e").GetString()), e.GetProperty("pm").GetDouble(), centre)
 		{
-			list.Add("Datum shift to WGS 84: " + helmertShift.Note + (double.IsNaN(helmertShift.AccuracyM) ? "" : (" (accuracy about " + helmertShift.AccuracyM.ToString("0.##", CultureInfo.InvariantCulture) + " m)")));
-		}
-		if (helmertShift == null)
+			Operations = ops
+		};
+		List<string> list = new List<string>();
+		if (ops == null)
 		{
 			list.Add("No Helmert shift to WGS 84 is known for this datum: transformations to other datums need AllowBallpark.");
 		}
-		return new GeographicCrs("EPSG:" + key, e.GetProperty("n").GetString(), datum, e.GetProperty("ax").GetString(), e.GetProperty("u").GetDouble(), e.GetProperty("dim").GetInt32() == 3, Area(e), list);
+		else if (!datum.IsWgs84Compatible)
+		{
+			list.Add(ShiftNote(ops, centre));
+		}
+		return new GeographicCrs("EPSG:" + key, e.GetProperty("n").GetString(), datum, e.GetProperty("ax").GetString(), e.GetProperty("u").GetDouble(), e.GetProperty("dim").GetInt32() == 3, area, list);
 	}
 
 	private static VerticalCrs BuildVertical(string key, JsonElement e)
 	{
 		bool up = !string.Equals(e.GetProperty("ax").GetString(), "down", StringComparison.OrdinalIgnoreCase);
-		return new VerticalCrs("EPSG:" + key, e.GetProperty("n").GetString(), e.GetProperty("u").GetDouble(), up, Area(e));
+		return new VerticalCrs("EPSG:" + key, e.GetProperty("n").GetString(), e.GetProperty("u").GetDouble(), up, Area(e), null, e.TryGetProperty("dt", out var dt) ? dt.GetString() : "");
 	}
 
 	private static ICrs BuildProjected(string key, JsonElement e)
@@ -291,19 +339,13 @@ public static class CrsRegistry
 			dictionary["lonc"] = value4 + geographicCrs.Datum.PrimeMeridianDeg;
 		}
 		Projection projection = Projection.Create(@string, dictionary, el);
-		HelmertShift helmertShift = Shift(e);
 		List<string> list = new List<string>(geographicCrs.Notes);
-		if (helmertShift != null && !helmertShift.IsIdentity)
-		{
-			list.RemoveAll((string n) => n.StartsWith("Datum shift"));
-			list.Add("Datum shift to WGS 84: " + helmertShift.Note + (double.IsNaN(helmertShift.AccuracyM) ? "" : (" (accuracy about " + helmertShift.AccuracyM.ToString("0.##", CultureInfo.InvariantCulture) + " m)")));
-		}
 		if (sphereRadius.HasValue)
 		{
 			list.Add("The projection is defined on a sphere: geodetic latitudes are used directly on it, as EPSG defines it.");
 		}
 		JsonElement value5;
-		return new ProjectedCrs("EPSG:" + key, e.GetProperty("n").GetString(), geographicCrs, projection, e.TryGetProperty("u", out value5) ? value5.GetDouble() : 1.0, FixAxis(e.GetProperty("ax").GetString()), Area(e), sphereRadius, helmertShift, list);
+		return new ProjectedCrs("EPSG:" + key, e.GetProperty("n").GetString(), geographicCrs, projection, e.TryGetProperty("u", out value5) ? value5.GetDouble() : 1.0, FixAxis(e.GetProperty("ax").GetString()), Area(e), sphereRadius, null, list);
 	}
 
 	public static IEnumerable<CrsInfo> All()

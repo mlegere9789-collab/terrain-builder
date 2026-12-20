@@ -4001,6 +4001,294 @@
    "tests": [
     "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheServerRootCoversEveryPathInsideTheJobAndFollowsLinks"
    ]
+  },
+  {
+   "id": "FM4-17",
+   "module": "M4-INTENT",
+   "feature": "A minus sign, \"minus\", \"moins\" or \"negative\" before a number is kept on the quantity into the call; a negative where a positive is required (age, height, count) or a sign that contradicts a comparative asks a question instead of planning the positive value (audit F-04)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.A_minus_sign_is_kept_and_a_negative_where_a_positive_is_needed_asks",
+    "Terra.Tests.Intent.IntentFixRoundTests.The_audit_phrases_no_longer_plan_the_unsigned_value",
+    "Terra.Tests.Intent.IntentFixRoundTests.The_signed_quantity_is_read_by_the_quantity_finder",
+    "Terra.Tests.Intent.IntentFixRoundTests.Au_moins_and_deux_fois_moins_are_comparatives_not_signs",
+    "Terra.Tests.Intent.IntentFixRoundTests.Coordinates_keep_their_minus_signs"
+   ]
+  },
+  {
+   "id": "FM4-18",
+   "module": "M4-INTENT",
+   "feature": "\"To the right / à droite\" is clockwise seen from above (a negative angle), left is counter-clockwise; a sign together with a direction word, or left/right tied to a camera or screen, asks; the convention is documented (audit F-05)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.Right_is_clockwise_seen_from_above_and_left_is_counter_clockwise",
+    "Terra.Tests.Intent.IntentFixRoundTests.Left_or_right_tied_to_a_camera_or_given_with_a_sign_asks",
+    "Terra.Tests.Intent.IntentFixRoundTests.The_rotation_convention_is_documented"
+   ]
+  },
+  {
+   "id": "FM4-19",
+   "module": "M4-INTENT",
+   "feature": "French \"moitié moins grand / à moitié moins vieux\" halves, \"moitié plus\" is one and a half, \"deux fois moins\" divides (audit F-06)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.Moitie_moins_halves",
+    "Terra.Tests.Intent.IntentFixRoundTests.Au_moins_and_deux_fois_moins_are_comparatives_not_signs"
+   ]
+  },
+  {
+   "id": "FM4-20",
+   "module": "M4-INTENT",
+   "feature": "Metres and centimetres written together (\"1m80\", \"2m10\", \"1m05\") are one length; \"50m2\" is not split (audit F-07)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.Metres_and_centimetres_written_together_are_read_as_one_length",
+    "Terra.Tests.Intent.IntentFixRoundTests.A_square_metre_is_not_split_into_metres_and_centimetres"
+   ]
+  },
+  {
+   "id": "FM4-21",
+   "module": "M4-INTENT",
+   "feature": "A spelled number with \"and/et\" (\"one hundred and twenty\", \"trois cent vingt et un\") is one number and \"half a dozen / demi-douzaine\" is 6, while \"add a woman and a man\" still splits (audit F-14)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.A_spelled_number_with_and_is_one_number_and_half_a_dozen_is_six",
+    "Terra.Tests.Intent.IntentFixRoundTests.Half_a_dozen_is_six_for_people_and_trees_in_both_languages",
+    "Terra.Tests.Intent.IntentFixRoundTests.And_between_two_requests_still_splits"
+   ]
+  },
+  {
+   "id": "FM4-22",
+   "module": "M4-INTENT",
+   "feature": "\"At sunrise / sunset / au lever du soleil\" is resolved with the sun module for the place and the day, with a stated assumption; no place, \"after sunset\" or a polar day asks (audit F-15)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.At_sunrise_the_sun_module_gives_the_time_for_the_place_and_the_day",
+    "Terra.Tests.Intent.IntentFixRoundTests.The_time_of_sunset_depends_on_the_place_and_the_season",
+    "Terra.Tests.Intent.IntentFixRoundTests.Sunrise_without_a_place_or_after_sunset_asks",
+    "Terra.Tests.Intent.IntentFixRoundTests.Sunrise_where_the_sun_does_not_rise_asks_instead_of_inventing_a_time"
+   ]
+  },
+  {
+   "id": "FM4-23",
+   "module": "M4-INTENT",
+   "feature": "24:00 is 00:00 of the next day with a stated assumption, and a range such as 20-30 is read as its middle with a stated assumption or asks when the middle is not a whole number (audit F-15)",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.Twenty_four_hundred_is_midnight_at_the_end_of_the_day",
+    "Terra.Tests.Intent.IntentFixRoundTests.A_range_is_read_as_its_middle_with_a_stated_assumption_or_asks_when_the_middle_is_not_whole"
+   ]
+  },
+  {
+   "id": "FM4-24",
+   "module": "M4-INTENT",
+   "feature": "Second held-out round: more than 100 new EN and FR phrases, frozen by SHA-256, run once after the fixes and recorded in docs/INTENT_HELDOUT.md",
+   "tests": [
+    "Terra.Tests.Intent.IntentFixRoundTests.The_round_two_held_out_sets_are_frozen_well_formed_and_new",
+    "Terra.Tests.Intent.IntentFixRoundTests.Write_round_two_report_when_asked"
+   ]
+  },
+  {
+   "id": "FM1-43",
+   "module": "M1-CITY",
+   "feature": "Every exporter (OBJ, glTF, DXF, IFC, CityJSON) places the model at the same world position whatever the CRS length unit (metre, foot, US survey foot, plan and height units that differ); IFC OrthogonalHeight is in the map unit (audit F-10)",
+   "tests": [
+    "Terra.Tests.City.CityExportUnitsTests.Obj_PlacesTheModelAtItsWorldPosition",
+    "Terra.Tests.City.CityExportUnitsTests.Dxf_PlacesTheModelAtItsWorldPosition",
+    "Terra.Tests.City.CityExportUnitsTests.Gltf_PlacesTheModelAtItsWorldPosition",
+    "Terra.Tests.City.CityExportUnitsTests.Ifc_PlacesTheModelAtItsWorldPosition",
+    "Terra.Tests.City.CityExportUnitsTests.CityJson_PlacesTheModelAtItsWorldPosition"
+   ]
+  },
+  {
+   "id": "FM1-44",
+   "module": "M1-CITY",
+   "feature": "A tile whose data cut a building longer than the tile margin is rebuilt with a larger margin so the building is made once and whole; the margin and its cap are parameters of CityTiler.Build and an unreachable one is reported (audit F-16)",
+   "tests": [
+    "Terra.Tests.City.CityTilingLargeBuildingTests.ABuildingLongerThanTheMarginIsBuiltOnceAndWhole",
+    "Terra.Tests.City.CityTilingLargeBuildingTests.TheTileMarginIsConfigurable_AndAnUnreachableOneIsReported"
+   ]
+  },
+  {
+   "id": "FGEO-01",
+   "module": "M-GEODESY",
+   "feature": "Datum shifts to WGS 84 are listed per datum with their own area of use and selected like PROJ does; the stated accuracy is that of the operation that covers the point, never of one valid elsewhere (audit F-01, F-17)",
+   "tests": [
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.AllReferencePoints_MatchProjWithinTheirTolerance",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.Scenarios_AgreeWithProj_AndStateTheAccuracyOfTheOperationActuallyUsed",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.Pulkovo_Siberia_UsesTheSiberianOperationNotTheCubaStyleSingleShift",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.Nad27_OperationDependsOnWhereThePointIs",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.SelectionRule_PrefersLowerAccuracy_ThenSmallerArea_AndIgnoresOffshoreReplacement",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.Area_CrossingTheAntimeridian_IsHandled",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.ReferenceFile_IsLabelledAsGeneratedFromProj"
+   ]
+  },
+  {
+   "id": "FGEO-02",
+   "module": "M-GEODESY",
+   "feature": "WGS 84-equivalent frames (CGCS2000, NAD83 realisations, ETRS89 realisations, SIRGAS, ...) transform with a documented accuracy, every CRS whose datum has a shift can be geolocated, and a datum without any shift still asks for a ballpark and says so (audit F-02)",
+   "tests": [
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.Wgs84EquivalentFrames_TransformWithoutThrowing_AndStateAnAccuracy",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.Cgcs2000_Grid_RoundTripsAndHasNoShift",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.ModelCrs_CanGeolocateEveryCrsThatHasAShift",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.DatumWithoutAnyKnownShift_StillAsksForBallparkAndSaysSo",
+    "Terra.Tests.Geodesy.GeodesyFixTests.Geolocation_WorksForAChineseNationalGrid_AndStatesTheAccuracy"
+   ]
+  },
+  {
+   "id": "FGEO-03",
+   "module": "M-GEODESY",
+   "feature": "Vertical conversions between units of one vertical datum need no grid; a missing height model message is built from the height system and points to docs/HEIGHT_GRIDS.md, which exists (audit F-03)",
+   "tests": [
+    "Terra.Tests.Geodesy.GeodesyFixTests.SameVerticalDatum_OtherUnit_IsAPureScale_NoGridNeeded",
+    "Terra.Tests.Geodesy.GeodesyFixTests.VerticalCrs_CarryTheirDatum_AndOnlyTheSameDatumIsAScale",
+    "Terra.Tests.Geodesy.GeodesyFixTests.MissingHeightModel_MessageIsBuiltFromTheHeightSystem_AndReferencesFilesThatExist",
+    "Terra.Tests.Geodesy.GeodesyFixTests.French_IgnHeights_StillConvertWithTheBundledGrids"
+   ]
+  },
+  {
+   "id": "FGEO-04",
+   "module": "M-GEODESY",
+   "feature": "Grid convergence is continuous across the antimeridian and matches PROJ (audit F-12)",
+   "tests": [
+    "Terra.Tests.Geodesy.GeodesyFixTests.GridConvergence_MatchesProj_AlsoAtTheAntimeridian",
+    "Terra.Tests.Geodesy.GeodesyFixTests.GridConvergence_JustWestAndEastOfTheAntimeridian_HaveOppositeSigns"
+   ]
+  },
+  {
+   "id": "FGEO-05",
+   "module": "M-GEODESY",
+   "feature": "UTM positions: impossible northings are rejected, a lone N/S letter is read by which reading is possible and asks when both are, band letters are checked, an MGRS reference needs its square letters (audit F-13)",
+   "tests": [
+    "Terra.Tests.Geodesy.GeodesyFixTests.UtmWithTheKeyword_ReadsTheHemisphere_InBothParsers_AndMatchesProj",
+    "Terra.Tests.Geodesy.GeodesyFixTests.UtmWithABandLetter_IsCheckedAgainstTheBand",
+    "Terra.Tests.Geodesy.GeodesyFixTests.NairobiWrittenTheNaturalWay_37S_IsTheSouthernHemisphere_WithANote",
+    "Terra.Tests.Geodesy.GeodesyFixTests.ImpossibleNorthings_AreRejected_InBothParsers",
+    "Terra.Tests.Geodesy.GeodesyFixTests.AmbiguousLoneS_AsksInsteadOfGuessing",
+    "Terra.Tests.Geodesy.GeodesyFixTests.Mgrs_NeedsAFullGridReference_ZoneAndBandAloneAreNotMgrs"
+   ]
+  },
+  {
+   "id": "FGEO-06",
+   "module": "M-GEODESY",
+   "feature": "A position outside the area of use of its CRS is detected (ModelCrs.OutsideAreaOfUse)",
+   "tests": [
+    "Terra.Tests.Geodesy.GeodesyFixTests.OutsideAreaOfUse_FlagsALambert93PositionInChile_AndNotNairobiInUtm37S"
+   ]
+  },
+  {
+   "id": "FUX-01",
+   "module": "UX-FIX",
+   "feature": "F4: Intent chapter and release notes say that site report, weather, soil, hazards, plants and rendering requests open the matching window",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheIntentChapterSaysWhatTheCodeDoes"
+   ]
+  },
+  {
+   "id": "FUX-02",
+   "module": "UX-FIX",
+   "feature": "F6: every prompt, command-line message and option name of the Rhino layer is in the string table with French; option names are letters and digits with ASCII labels; Enter is accepted where a prompt says Enter; a new literal English prompt fails the guard",
+   "tests": [
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.NoPromptMessageOrOptionOfTheRhinoLayerIsLiteralEnglish",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.OptionNamesAreLettersAndDigitsAndEveryLabelIsLocalisedWithoutAccents",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryStringKeyUsedByTheRhinoLayerExistsInBothLanguagesWithTheSamePlaceholders",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.TheMovedCommandTextsAreTranslatedNotCopied",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.EveryPromptThatMentionsEnterAcceptsEnter",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.EveryMovedCommandTextFormatsInBothLanguages"
+   ]
+  },
+  {
+   "id": "FUX-03",
+   "module": "UX-FIX",
+   "feature": "F7: docs/RHINO_VERIFICATION.md has one id scheme, send-back on every step, the core steps, any-OS paths, no source names, expected values computed with the Sun module",
+   "tests": [
+    "Terra.Tests.Ux.VerificationDocTests.OneIdSchemeOnePatternAndEveryStepSaysWhatToSendBack",
+    "Terra.Tests.Ux.VerificationDocTests.NoSourceFileNamesInternalTagsOrPlanReferencesAreShownToTheReader",
+    "Terra.Tests.Ux.VerificationDocTests.EveryWindowsOnlyPathHasAMacWayOnTheSameLine",
+    "Terra.Tests.Ux.VerificationDocTests.TheCoreStepsCoverInstallSelfTestWizardBuildVerifyAndExport",
+    "Terra.Tests.Ux.VerificationDocTests.EveryNumberTheSunStepsExpectIsComputedWithTheSunModule",
+    "Terra.Tests.Ux.VerificationDocTests.EveryButtonOrLabelNamedInItalicsIsARealOneOrIsListed",
+    "Terra.Tests.Ux.VerificationDocTests.TheFixedLabelsAreTheRealOnes"
+   ]
+  },
+  {
+   "id": "FUX-04",
+   "module": "UX-FIX",
+   "feature": "F8: counts in the manual and the release notes are computed from the catalogues and libraries",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCountsOfTheSettingsInTheManualAreComputedFromTheCatalogue",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCountsInTheReleaseNotesAreComputedFromTheModules"
+   ]
+  },
+  {
+   "id": "FUX-05",
+   "module": "UX-FIX",
+   "feature": "F9: release notes sectioned by version in English and French and shown by TerrainReleaseNotes; one version source; no working title",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheReleaseNotesAreSectionedByVersionInBothLanguagesAndTheCommandShowsThem",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.OneVersionSourceIsUsedWhereTheUserSeesTheVersion"
+   ]
+  },
+  {
+   "id": "FUX-06",
+   "module": "UX-FIX",
+   "feature": "F10: the Commands table of the manual is one table with every command; developer tools have their own table",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheCommandsTableIsOneTableAndListsEveryCommandOfThePluginInBothLanguages"
+   ]
+  },
+  {
+   "id": "FUX-07",
+   "module": "UX-FIX",
+   "feature": "F12: terra help per command, --version, one --lang flag with --french as alias, clean messages with usage instead of stack traces",
+   "tests": [
+    "Terra.Tests.Ux.CliHelpTests.EveryVerbOfTheDispatcherIsInTheHelpTableAndTheTableHasNoOtherVerb",
+    "Terra.Tests.Ux.CliHelpTests.HelpListsEveryCommandWithASummaryInBothLanguages",
+    "Terra.Tests.Ux.CliHelpTests.EveryCommandHasUsageLinesStartingWithItsName",
+    "Terra.Tests.Ux.CliHelpTests.NoCommandAndHelpFlagsPrintTheListAndSucceed",
+    "Terra.Tests.Ux.CliHelpTests.VersionIsPrintedFromTheOneVersionSource",
+    "Terra.Tests.Ux.CliHelpTests.ACommandWithoutItsFileGivesACleanMessageAndTheUsage",
+    "Terra.Tests.Ux.CliHelpTests.AMissingFileAndABadNumberGiveACleanMessageNotAStackTrace",
+    "Terra.Tests.Ux.CliHelpTests.AnUnknownCommandSaysSoAndSuggestsTheClosestOne",
+    "Terra.Tests.Ux.CliHelpTests.TheDebugFlagKeepsTheTechnicalDetails",
+    "Terra.Tests.Ux.CliHelpTests.OneLanguageFlagWorksForEveryCommandAndFrenchIsAnAlias",
+    "Terra.Tests.Ux.CliHelpTests.TheLanguageFlagIsGivenToEachCommandInTheSpellingItsParserReads",
+    "Terra.Tests.Ux.CliHelpTests.TheSourceNoLongerPointsToTheSourceCode"
+   ]
+  },
+  {
+   "id": "FUX-08",
+   "module": "UX-FIX",
+   "feature": "F13: the French manual uses the decimal comma",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheFrenchManualUsesTheDecimalCommaForNumbersAndKeepsVersionNumbers"
+   ]
+  },
+  {
+   "id": "FUX-09",
+   "module": "UX-FIX",
+   "feature": "F14: closed lists (materials, skies, data providers, report formats) are drop-downs in the dialog and validated lists in the settings",
+   "tests": [
+    "Terra.Tests.Ux.ClosedListTests.TheClosedListsAreTheLibrariesTheyNameAndAreFoundByThePath",
+    "Terra.Tests.Ux.ClosedListTests.ATypoInAClosedListIsRefusedWithTheChoicesAndTheRightValueIsKept",
+    "Terra.Tests.Ux.ClosedListTests.AProviderSettingTakesAnIdThatSuppliesThatKindOrNothing",
+    "Terra.Tests.Ux.ClosedListTests.TheDialogOffersADropDownForEachClosedListWithPlainLabelsInBothLanguages",
+    "Terra.Tests.Ux.ClosedListTests.TheDialogRowBuildsADropDownFromTheClosedLists",
+    "Terra.Tests.Ux.ClosedListTests.EveryClosedListSettingExistsAsAStringSettingWithATip"
+   ]
+  },
+  {
+   "id": "FUX-10",
+   "module": "UX-FIX",
+   "feature": "F17: plurals settled from the numbers; plug-in wording in French; labels without the unexplained e; ASCII panel mnemonics",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.PluralsFollowTheNearestNumber",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.NoMessageOrStringShowsAnUnresolvedPluralMark",
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.FrenchSaysPlugInWhereEnglishDoesAndTheLabelsExplainTheErrorBound",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.FrenchPanelMnemonicsAreAsciiLetters"
+   ]
+  },
+  {
+   "id": "FUX-11",
+   "module": "UX-FIX",
+   "feature": "F18: the troubleshooting chapter covers the first messages a beginner meets and says how to report a problem",
+   "tests": [
+    "Terra.Tests.Ux.ManualNotesAndStringsTests.TheTroubleshootingChapterCoversTheFirstMessagesAndEveryCodeItNamesExists"
+   ]
   }
  ],
  "schema": 1,

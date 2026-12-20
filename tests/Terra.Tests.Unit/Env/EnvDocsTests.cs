@@ -112,11 +112,11 @@ public class EnvDocsTests
 	public void TheVerificationStepsAreNumberedAndPlain()
 	{
 		string doc = Read("docs/RHINO_VERIFICATION.md");
-		string section = Section(doc, "## Site data and report (M3 Env)", "## ");
-		List<int> nums = Regex.Matches(section, @"\*\*EV-(\d+)\.").Cast<Match>().Select(m => int.Parse(m.Groups[1].Value)).ToList();
+		string section = Section(doc, "## Site data and report", "## ");
+		List<int> nums = Regex.Matches(section, @"### EV-(\d+)\.").Cast<Match>().Select(m => int.Parse(m.Groups[1].Value)).ToList();
 		Assert.True(nums.Count >= 15);
 		Assert.Equal(Enumerable.Range(1, nums.Count), nums);
-		Assert.Equal(nums.Count, Regex.Matches(section, @"\*Send back:\*").Count);
+		Assert.Equal(nums.Count, Regex.Matches(section, @"\*\*Send back:\*\*").Count);
 		foreach (string c in new[] { "TerrainReport", "TerrainEnvCache", "terra env" })
 		{
 			Assert.Contains(c, section);
@@ -125,7 +125,7 @@ public class EnvDocsTests
 		{
 			Assert.Contains(must, section);
 		}
-		Assert.Contains("never run", Section(doc, "## Site data and report (M3 Env)", "## ").Replace("nothing in this module was ever run", "never run"));
+		Assert.Contains("never run", Section(doc, "## Site data and report", "## ").Replace("nothing in this module was ever run", "never run"));
 	}
 
 	[Fact]

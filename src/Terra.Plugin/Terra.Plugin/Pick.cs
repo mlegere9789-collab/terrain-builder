@@ -74,7 +74,7 @@ internal static class Pick
 		{
 			return modelTransform;
 		}
-		RhinoApp.WriteLine("No terrain has been built in this document yet: curve coordinates are read in the coordinate system of the model (times the document unit scale). Build the terrain first, or draw the curve over it, to place the area where the terrain appears.");
+		RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.Pick.1"));
 		return BuildRunner.TransformFor(doc, TerraPlugin.Instance.LoadDefaults());
 	}
 }

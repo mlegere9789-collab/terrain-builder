@@ -430,27 +430,6 @@ public static class LocationParser
 			throw new FormatException("the UTM hemisphere or latitude band letter is missing");
 		}
 		bool flag2;
-		if (text2.Length > 0)
-		{
-			flag2 = text2.StartsWith("s");
-		}
-		else if (text.Length == 1 && flag && (text == "N" || text == "S"))
-		{
-			flag2 = text == "S";
-		}
-		else
-		{
-			if (text.Length != 1 || !"CDEFGHJKLMNPQRSTUVWX".Contains(text))
-			{
-				throw new FormatException("'" + text + "' is not a UTM latitude band (C-X without I and O) nor a hemisphere (N/S)");
-			}
-			flag2 = string.CompareOrdinal(text, "N") < 0;
-		}
-		if (text.Length == 1 && !flag && (text == "N" || text == "S"))
-		{
-			flag2 = false;
-			notes.Add($"'{text}' without the word UTM was read as the latitude band letter (northern hemisphere). Write 'UTM {num}{text}' or '{num}, south' for the southern hemisphere.");
-		}
 		if (num2 < 100000.0 || num2 > 900000.0)
 		{
 			throw new FormatException("UTM easting " + num2.ToString(Inv) + " is outside 100 000..900 000");
@@ -458,6 +437,23 @@ public static class LocationParser
 		if (num3 < 0.0 || num3 > 10000000.0)
 		{
 			throw new FormatException("UTM northing " + num3.ToString(Inv) + " is outside 0..10 000 000");
+		}
+		if (text2.Length > 0)
+		{
+			flag2 = text2.StartsWith("s");
+			if (!UtmZones.NorthingPossible(flag2, num3))
+			{
+				throw new FormatException("UTM northing " + num3.ToString(Inv) + " is impossible in the " + (flag2 ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000; south: 1 100 000 to 10 000 000). Check north / south and the northing.");
+			}
+		}
+		else
+		{
+			// one letter: a hemisphere (N/S, with or without the word UTM) or a latitude band; ambiguous cases are refused with a question
+			flag2 = UtmZones.ReadHemisphere(num, text[0], flag, num2, num3, out string utmNote);
+			if (utmNote != null)
+			{
+				notes.Add(utmNote);
+			}
 		}
 		return Projected(CrsParser.Utm(num, flag2), num2, num3, $"UTM zone {num}{(flag2 ? "S" : "N")}", notes);
 	}

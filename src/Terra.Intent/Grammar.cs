@@ -90,7 +90,7 @@ public static class ClauseSplitter
 			string joiner = "";
 			if (t.Kind == TokKind.Symbol && (t.Raw == "." || t.Raw == "!" || t.Raw == "?" || t.Raw == ";"))
 			{
-				bool coordinates = t.Raw == ";" && i > 0 && i + 1 < n && toks[i - 1].Kind == TokKind.Number && toks[i + 1].Kind == TokKind.Number;
+				bool coordinates = t.Raw == ";" && i > 0 && i + 1 < n && toks[i - 1].Kind == TokKind.Number && (toks[i + 1].Kind == TokKind.Number || (toks[i + 1].IsSym("-") && i + 2 < n && toks[i + 2].Kind == TokKind.Number));
 				boundary = i + 1 < n && !coordinates;
 				drop = true;
 				if (coordinates)
@@ -229,7 +229,7 @@ public static class ClauseSplitter
 			{
 				Tok t = f.Toks[i];
 				Tok nx = f.Toks[i + 1];
-				if (t.Kind == TokKind.Word && (t.Fold == "and" || t.Fold == "et") && (nx.Kind == TokKind.Number || nx.Kind == TokKind.Word && (Articles.Contains(nx.Fold) && nx.Fold != "de" && nx.Fold != "d" || NumberWords.IsNumberWord(nx.Fold))))
+				if (t.Kind == TokKind.Word && (t.Fold == "and" || t.Fold == "et") && (nx.Kind == TokKind.Number || nx.Kind == TokKind.Word && (Articles.Contains(nx.Fold) && nx.Fold != "de" && nx.Fold != "d" || NumberWords.IsNumberWord(nx.Fold))) && !ContinuesNumber(f.Toks, i))
 				{
 					and = i;
 					break;
@@ -246,6 +246,26 @@ public static class ClauseSplitter
 			result.Add(b);
 		}
 		return result;
+	}
+
+	/// <summary>"one hundred and twenty people", "trois cent vingt et un personnes": the "and" is inside the number, not between two requests (F-14).</summary>
+	private static bool ContinuesNumber(List<Tok> toks, int andIndex)
+	{
+		int start = andIndex - 1;
+		while (start >= 0 && toks[start].Kind == TokKind.Word && (NumberWords.IsNumberWord(toks[start].Fold) || (start < andIndex - 1 && (toks[start].Fold == "and" || toks[start].Fold == "et")) || toks[start].Fold == "a" && start + 1 < toks.Count && (toks[start + 1].Fold == "hundred" || toks[start + 1].Fold == "dozen" || toks[start + 1].Fold == "thousand")))
+		{
+			start--;
+		}
+		start++;
+		if (start >= andIndex)
+		{
+			return false;
+		}
+		if (!NumberWords.TryRead(toks, start, true, out double _, out int length))
+		{
+			return false;
+		}
+		return start + length > andIndex + 1;
 	}
 
 	/// <summary>The second part of "add a dog and a cat" must name something that can be added; "and a white shirt" only describes the first.</summary>

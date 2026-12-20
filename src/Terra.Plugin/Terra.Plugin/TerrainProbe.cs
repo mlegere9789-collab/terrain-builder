@@ -46,10 +46,10 @@ public sealed class TerrainProbe : TerraCommand
 		Job job = Ui.CurrentJob(doc, out jobId);
 		ModelTransform modelTransform = Ui.TransformOf(doc, jobId);
 		GetPoint val = new GetPoint();
-		((GetBaseClass)val).SetCommandPrompt("Pick a point on the terrain, or choose Coordinates to jump to a position");
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainProbe.1"));
 		string text = doc.Strings.GetValue("Terra.SourceCrs");
 		Terra.Geodesy.ModelCrs.RequireNamed(text);
-		int num = ((GetBaseClass)val).AddOption("Coordinates");
+		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Coordinates"));
 		GetResult val2 = val.Get();
 		double num2;
 		double num3;
@@ -58,14 +58,14 @@ public sealed class TerrainProbe : TerraCommand
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
 		{
 			GetString val3 = new GetString();
-			((GetBaseClass)val3).SetCommandPrompt(Terra.UI.Loc.F("probe.position.prompt", text));
+			((GetBaseClass)val3).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainProbe.2", text));
 			if ((int)val3.GetLiteralString() != 13)
 			{
 				return (Result)1;
 			}
-			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error, text))
+			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error))
 			{
-				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? "That position could not be read." : error);
+				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? Terra.Core.Localization.T("cmd.TerrainProbe.1") : error);
 				return (Result)3;
 			}
 			(double X, double Y) tuple = ModelCrs.FromLonLat(text, fix.Lon, fix.Lat);
@@ -134,7 +134,7 @@ public sealed class TerrainProbe : TerraCommand
 			(num2, num3, num4) = modelTransform.Invert(val4.X, val4.Y, val4.Z);
 		}
 		var (value, value2) = ModelCrs.ToLonLat(text, num2, num3);
-		RhinoApp.WriteLine($"Rhino ({val4.X:F4}, {val4.Y:F4}, {val4.Z:F4}) -> {text} X {num2:F3} Y {num3:F3}; lat {value2:F7} lon {value:F7}; altitude {num4:F3} m (exaggeration {modelTransform.Exaggeration:0.###}{((modelTransform.RotationDeg != 0.0) ? $", rotation {modelTransform.RotationDeg:0.###} deg undone" : "")})");
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainProbe.3", val4.X, val4.Y, val4.Z, text, num2, num3, value2, value, num4, modelTransform.Exaggeration, ((modelTransform.RotationDeg != 0.0) ? Terra.Core.Localization.F("cmd.probe.rotation", modelTransform.RotationDeg) : "")));
 		if (job != null)
 		{
 			List<IDisposable> list2 = null;
@@ -160,7 +160,7 @@ public sealed class TerrainProbe : TerraCommand
 				{
 					num12 = 0;
 				}
-				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? $"Nearest source node (col {num10}, row {num11}) at ({info2.X(num10):F2}, {info2.Y(num11):F2}): {array2[0]} m" : "No source node with data at that position (outside the tiles or nodata).");
+				RhinoApp.WriteLine((num12 != 0 && array2[0] != info2.NoData && !float.IsNaN(array2[0])) ? Terra.Core.Localization.F("cmd.TerrainProbe.2", num10, num11, info2.X(num10), info2.Y(num11), array2[0]) : Terra.Core.Localization.T("cmd.TerrainProbe.3"));
 			}
 			catch (TerraException ex2)
 			{

@@ -25,14 +25,34 @@ internal static class GeometryReader
 		return null;
 	}
 
+	/// <summary>
+	/// Rotation convention of the language layer (documented in docs/INTENT.md): an angle is counter-clockwise as seen from ABOVE (plan view)
+	/// when positive. "to the right", "à droite", "vers la droite" mean clockwise as seen from above (a negative angle); "to the left",
+	/// "à gauche" mean counter-clockwise. When the request ties left or right to a camera, a screen or a view the layer asks (F-05).
+	/// </summary>
+	public static bool HasRightWord(Clause c)
+	{
+		return (c.Has("right", "rightwards", "rightward", "droite") && !c.HasPhrase("right angle") && !c.HasPhrase("all right") && !c.HasPhrase("right now") && !c.HasPhrase("right away")) && !HasLeftWord(c);
+	}
+
+	public static bool HasLeftWord(Clause c)
+	{
+		return c.Has("left", "leftwards", "leftward", "gauche");
+	}
+
+	public static bool CameraRelative(Clause c)
+	{
+		return c.Has("camera", "screen", "viewport", "view", "ecran", "vue", "viewer", "spectateur") || c.HasPhrase("my right") || c.HasPhrase("my left") || c.HasPhrase("your right") || c.HasPhrase("your left") || c.HasPhrase("ma droite") || c.HasPhrase("ma gauche") || c.HasPhrase("votre droite") || c.HasPhrase("votre gauche");
+	}
+
 	public static bool Clockwise(Clause c)
 	{
-		return (c.Has("clockwise", "horaire") || c.HasPhrase("sens des aiguilles d une montre") || c.HasPhrase("sens des aiguilles")) && !CounterClockwise(c);
+		return (c.Has("clockwise", "horaire") || c.HasPhrase("sens des aiguilles d une montre") || c.HasPhrase("sens des aiguilles") || HasRightWord(c)) && !CounterClockwise(c);
 	}
 
 	public static bool CounterClockwise(Clause c)
 	{
-		return c.Has("counterclockwise", "anticlockwise", "counter-clockwise", "trigonometrique", "antihoraire") || c.HasPhrase("counter clockwise") || c.HasPhrase("anti horaire") || c.HasPhrase("anti clockwise") || c.HasPhrase("sens inverse") || c.HasPhrase("sens trigonometrique") || c.HasPhrase("contraire des aiguilles");
+		return c.Has("counterclockwise", "anticlockwise", "counter-clockwise", "trigonometrique", "antihoraire") || c.HasPhrase("counter clockwise") || c.HasPhrase("anti horaire") || c.HasPhrase("anti clockwise") || c.HasPhrase("sens inverse") || c.HasPhrase("sens trigonometrique") || c.HasPhrase("contraire des aiguilles") || HasLeftWord(c);
 	}
 }
 
@@ -188,7 +208,7 @@ public sealed class RotateOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = c.Has("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn");
+		bool verb = c.Has("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn", "tournez", "pivotez");
 		if (!verb || c.Has("face", "facing", "regarde", "regardent", "texture", "motif", "pattern") || c.Has("person", "personne", "tree", "arbre", "sun", "soleil"))
 		{
 			return null;
@@ -199,14 +219,14 @@ public sealed class RotateOp : IntentOperation
 		}
 		IntentCall call = new IntentCall { Operation = Id };
 		List<Quantity> angles = c.Quantities.Where(q => q.Kind == UnitKind.Angle).ToList();
-		int vi = c.IndexOfWord("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn");
+		int vi = c.IndexOfWord("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn", "tournez", "pivotez");
 		c.Consume(vi, vi);
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		if (s.NounIndex >= 0)
 		{
 			c.Consume(s.NounIndex, s.NounIndex);
 		}
-		c.ConsumeWords("it", "la", "le", "the", "l", "selected", "selection", "selectionne", "selectionnee", "object", "objet", "by", "de", "d", "of", "to", "a", "this", "ce", "cette", "part", "piece", "clockwise", "counterclockwise", "anticlockwise", "horaire", "anti", "dans", "sens", "le", "trigonometrique", "des", "aiguilles", "montre", "une", "en");
+		c.ConsumeWords("it", "la", "le", "the", "l", "selected", "selection", "selectionne", "selectionnee", "object", "objet", "by", "de", "d", "of", "to", "a", "this", "ce", "cette", "part", "piece", "clockwise", "counterclockwise", "anticlockwise", "horaire", "anti", "dans", "sens", "le", "trigonometrique", "des", "aiguilles", "montre", "une", "en", "left", "right", "rightwards", "leftwards", "droite", "gauche", "vers", "toward", "towards");
 		if (angles.Count == 0)
 		{
 			return Make(0.8, call, OpHelp.Choose("how-many-degrees", "By how many degrees? For example 45 degrees, or 45 degrees clockwise.", "De combien de degrés ? Par exemple 45 degrés, ou 45 degrés dans le sens horaire."));
@@ -222,9 +242,29 @@ public sealed class RotateOp : IntentOperation
 		}
 		c.Consume(q.First, q.Last);
 		double angle = q.Si;
+		bool hand = GeometryReader.HasRightWord(c) || GeometryReader.HasLeftWord(c);
+		bool turnWord = GeometryReader.Clockwise(c) || GeometryReader.CounterClockwise(c);
+		if (q.Negative && turnWord)
+		{
+			// "-30 degrees clockwise": a sign and a direction word both give the direction
+			double mag = Math.Abs(angle);
+			return Make(0.85, call, OpHelp.Choose("angle-sign-and-word", "\"" + q.Text + " degrees\" has a minus sign and also names a direction. Which way?", "« " + q.Text + " degrés » a un signe moins et nomme aussi un sens. Dans quel sens ?",
+				("cw", OpHelp.Format(mag) + " degrees clockwise", OpHelp.Format(mag) + " degrés dans le sens horaire", "angle", TextTools.Num(-mag)), ("ccw", OpHelp.Format(mag) + " degrees counter-clockwise", OpHelp.Format(mag) + " degrés dans le sens anti-horaire", "angle", TextTools.Num(mag))));
+		}
+		if (hand && GeometryReader.CameraRelative(c))
+		{
+			double mag = Math.Abs(angle);
+			bool right = GeometryReader.HasRightWord(c);
+			return Make(0.85, call, OpHelp.Choose("left-right-from-where", "Left and right depend on where you stand. Seen from above (plan view), right is clockwise. Which way do you want to turn it?", "La gauche et la droite dépendent d'où l'on regarde. Vu de dessus (vue en plan), la droite est le sens horaire. Dans quel sens voulez-vous la tourner ?",
+				("cw", OpHelp.Format(mag) + " degrees clockwise seen from above" + (right ? " (right)" : ""), OpHelp.Format(mag) + " degrés dans le sens horaire vu de dessus" + (right ? " (droite)" : ""), "angle", TextTools.Num(-mag)), ("ccw", OpHelp.Format(mag) + " degrees counter-clockwise seen from above" + (right ? "" : " (left)"), OpHelp.Format(mag) + " degrés dans le sens anti-horaire vu de dessus" + (right ? "" : " (gauche)"), "angle", TextTools.Num(mag))));
+		}
 		if (GeometryReader.Clockwise(c))
 		{
-			angle = -angle;
+			angle = -Math.Abs(angle);
+		}
+		else if (GeometryReader.CounterClockwise(c))
+		{
+			angle = Math.Abs(angle);
 		}
 		if (Math.Abs(angle) > 3600)
 		{
@@ -275,13 +315,13 @@ public sealed class MoveOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = c.Has("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger");
+		bool verb = c.Has("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
 		if (!verb || c.Has("sun", "soleil", "person", "personne", "tree", "arbre"))
 		{
 			return null;
 		}
 		IntentCall call = new IntentCall { Operation = Id };
-		int vi = c.IndexOfWord("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger");
+		int vi = c.IndexOfWord("move", "shift", "slide", "nudge", "translate", "deplace", "deplacer", "decale", "decaler", "bouge", "bouger", "deplacez", "decalez", "bougez");
 		c.Consume(vi, vi);
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		if (s.NounIndex >= 0)

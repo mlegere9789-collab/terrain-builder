@@ -279,6 +279,16 @@ public static class Tokenizer
 					j++;
 				}
 				string w = s.Substring(i, j - i);
+				// "1m80", "2m10": metres and centimetres written together (F-07): the word "m80" after a glued number is "m" then 80
+				if (w.Length == 3 && (w[0] == 'm' || w[0] == 'M') && char.IsDigit(w[1]) && char.IsDigit(w[2]) && list.Count > 0 && list[list.Count - 1].Kind == TokKind.Number && list[list.Count - 1].End == i && list[list.Count - 1].Num.Value < 100.0 && !list[list.Count - 1].Num.HasDecimals)
+				{
+					AddWord(list, s, i, i + 1, false, false);
+					Tok cm = Plain(s, i + 1, j);
+					cm.Index = list.Count;
+					list.Add(cm);
+					i = j;
+					continue;
+				}
 				int apos = w.IndexOf('\'');
 				if (apos > 0 && Array.IndexOf(Elisions, TextTools.Fold(w.Substring(0, apos))) >= 0)
 				{

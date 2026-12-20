@@ -1,0 +1,57 @@
+HELD-OUT ROUND 2 EN: 54 of 62 right (87.1 %)
+  Right: 54
+  WrongAct: 1
+  WrongAsk: 3
+  WrongNothing: 4
+  WrongUnavailable: 0
+  ConfidentlyWrong: 0
+  plans shown as confident: 36, of which wrong: 1
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:20 [none] add three hundred and thirty people walking => ACT figure.add_crowd count=330
+      WrongAct: expected figure.add_crowd, got figure.add_person activity=Walk count=330
+      trace: figure.add_person score 0.90
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:36 [person] make him one third as tall => ACT figure.edit height.scale=0.3333
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: make him one third as tall
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:49 [building] lower the building to 14 m => ACT city.edit height=14
+      WrongAsk: expected a plan, got Ask  ?how-much-building
+      trace: city.edit score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:53 [wall] make the selected wall dark concrete => ACT material.apply
+      WrongAsk: expected a plan, got Ask  ?closest-material
+      trace: material.apply score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:56 [none] cancel this request => ACT meta.cancel
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: cancel this request
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:58 [none] I like the sun => NOP
+      WrongAsk: expected nothing, got Ask  ?when-sun
+      trace: sun.set score 0.75
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:59 [none] show me the rainfall here => NA env.weather
+      WrongNothing: expected 'not available yet' for env.weather, got Nothing 
+      trace: no operation fits: show me the rainfall here
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_en.txt:62 [none] add something => ASK
+      WrongNothing: expected a question, got Nothing 
+      trace: no operation fits: add something
+
+HELD-OUT ROUND 2 FR: 55 of 60 right (91.7 %)
+  Right: 55
+  WrongAct: 0
+  WrongAsk: 2
+  WrongNothing: 3
+  WrongUnavailable: 0
+  ConfidentlyWrong: 0
+  plans shown as confident: 37, of which wrong: 0
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_fr.txt:5 [fence] tournez-le de 10 degrés vers la gauche => ACT geom.rotate angle=10
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: tournez le de 10 degrés vers la gauche
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_fr.txt:51 [wall] mets le mur sélectionné en béton foncé => ACT material.apply
+      WrongAsk: expected a plan, got Ask  ?closest-material
+      trace: material.apply score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_fr.txt:54 [none] abandonne cette demande => ACT meta.cancel
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: abandonne cette demande
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_fr.txt:56 [none] j'aime le soleil => NOP
+      WrongAsk: expected nothing, got Ask  ?when-sun
+      trace: sun.set score 0.75
+  - tests/Terra.Tests.Unit/Intent/Data/heldout2_fr.txt:57 [none] montre-moi les précipitations ici => NA env.weather
+      WrongNothing: expected 'not available yet' for env.weather, got Nothing 
+      trace: no operation fits: montre moi les précipitations ici
+

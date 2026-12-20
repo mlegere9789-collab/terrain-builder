@@ -1,19 +1,56 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace Terra.Geodesy;
 
+/// <summary>
+/// A geodetic datum.  <see cref="ToWgs84"/> is ONE Helmert shift (what a WKT TOWGS84 or a +towgs84 gives).  Datums that come from the
+/// registry also carry <see cref="Operations"/>: every EPSG shift to WGS 84 with its own area of use (F-01); then ToWgs84 is only the
+/// shift that is valid at the centre of the CRS's area of use (null when none covers it), and transformations use <see cref="Resolve"/>.
+/// </summary>
 public sealed record GeodeticDatum(string Name, Ellipsoid Ellipsoid, double PrimeMeridianDeg = 0.0, HelmertShift? ToWgs84 = null)
 {
+	/// <summary>Area-aware shifts to WGS 84 (registry datums), in PROJ's order; null for datums defined by a WKT / PROJ string.</summary>
+	public IReadOnlyList<DatumOperation>? Operations { get; init; }
+
+	/// <summary>True when there is any shift to WGS 84 (single or area-aware).</summary>
+	public bool HasShift
+	{
+		get
+		{
+			if (ToWgs84 == null)
+			{
+				if (Operations != null)
+				{
+					return Operations.Count > 0;
+				}
+				return false;
+			}
+			return true;
+		}
+	}
+
 	public bool IsWgs84Compatible
 	{
 		get
 		{
+			if (Operations != null && Operations.Count > 0)
+			{
+				return Operations.All((DatumOperation o) => o.Shift.IsIdentity);
+			}
 			if (ToWgs84 != null)
 			{
 				return ToWgs84.IsIdentity;
 			}
 			return false;
 		}
+	}
+
+	/// <summary>The shift that applies at this position (degrees), or null when no known operation covers it (a ballpark, zero shift, applies then).</summary>
+	public DatumOperation? Resolve(double lonDeg, double latDeg)
+	{
+		return (Operations == null || Operations.Count == 0) ? null : DatumOperation.Select(Operations, lonDeg, latDeg);
 	}
 
 	public static readonly GeodeticDatum Wgs84 = new GeodeticDatum("World Geodetic System 1984", Terra.Geodesy.Ellipsoid.Wgs84, 0.0, HelmertShift.Identity);
@@ -40,5 +77,6 @@ public sealed record GeodeticDatum(string Name, Ellipsoid Ellipsoid, double Prim
 		Ellipsoid = original.Ellipsoid;
 		PrimeMeridianDeg = original.PrimeMeridianDeg;
 		ToWgs84 = original.ToWgs84;
+		Operations = original.Operations;
 	}
 }

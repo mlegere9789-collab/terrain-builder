@@ -61,6 +61,6 @@ public static class Localization
 
 	public static string F(string key, params object[] args)
 	{
-		return string.Format(CultureInfo.CurrentCulture, T(key), args);
+		return Plurals.Resolve(string.Format(CultureInfo.CurrentCulture, T(key), args), French);
 	}
 }

@@ -31,6 +31,20 @@ English and French, any place on Earth. A request is turned into an **operation 
 6. The best operation wins; two operations within 0.1 of each other become the question *"your request could mean two things"*. Calls of an operation that can merge (an edit with two changes) become one; two different values for one slot are a conflict question.
 7. The confidence is `trigger x coverage x margin x flags`. *Coverage* is 1 when every content word was explained, 0.75 with one unexplained word, 0.6 with two, 0.45 with more. A negation word nobody used halves it. At 0.85 or more the plan is shown as *confident*, from 0.55 as *probable* (with a warning), below that a question is asked. The bands only change the wording: **every plan is shown and confirmed**.
 
+## Numbers, signs, directions and moments (audit fix round)
+
+These rules were added after the audit AUD-1 found plans that were confidently wrong. Each has tests in `IntentFixRoundTests` and phrases in the dev sets.
+
+* **Signs.** A hyphen glued to a number and not glued to a number or word before it (`-30`), `minus`, `negative`, French `moins` directly before a number (not `au moins 3`, `deux fois moins`) is a sign: `Quantity.Negative`, and the value keeps it into the call (`rotate it -30 degrees` is `angle=-30`, a clockwise turn; `move it -2 m north` is 2 m south). Where the value cannot be negative (a height, an age, a count) or the sign contradicts a comparative (`make her -3 years older`), the layer **asks** and offers the positive reading; it never plans the value without its sign. A hyphen between two numbers (`20-30`) is a range, not a sign.
+* **Ranges.** `20-30 people` is read as its middle (25) with an assumption shown with the plan ("The range 20-30 was read as its middle, 25"); when the middle is not a whole number where a whole number is needed (`2-3 people`) the layer asks "2 or 3?".
+* **Left and right.** An angle is positive when it turns **counter-clockwise as seen from above** (plan view). `to the right`, `right`, `à droite`, `vers la droite` mean **clockwise as seen from above** (a negative angle); `left`, `à gauche` counter-clockwise. A sign together with a direction word (`-30 degrees clockwise`) asks, and so does left or right tied to a camera, a screen, a view or "my" side (`to my right`, `à ma droite`): from there the answer is not the same, so the question offers both turns.
+* **Comparatives.** `half`/`moitié`/`demi` with `less`, `moins`: half as much (x 0.5); with `more`, `plus`: half as much again (x 1.5). `deux fois moins grand` divides by two, `trois fois moins` by three.
+* **Lengths.** `1m80`, `2m10`, `1m05` are metres and centimetres (a glued number, then `m`, then exactly two digits); `50m2` is not split.
+* **Spelled numbers.** `one hundred and twenty`, `trois cent vingt et un` are one number (the clause splitter no longer cuts at that `and`/`et`); `half a dozen` and `une demi-douzaine` are 6.
+* **Moments of the sun.** `at sunrise`, `at sunset`, `au lever du soleil`, `au coucher du soleil`, `at solar noon` are resolved with the sun module for the place of the sentence (or of the document) and the day (today when none is given): the time is put in the call and the assumption is shown ("Sunrise in Bern on 2026-12-21 is 08:13 local time"). No place, `after sunset`, or a day on which the sun does not rise or set (polar day or night) asks.
+* **24:00** is the end of the day: 00:00 of the **next** day, stated in an assumption. `00:00` is the start of the day.
+* **Coordinates** keep their signs: `go to -33.0472, -71.6127` (also `-33,0472 ; -71,6127`).
+
 ## Operations
 
 Every operation has an id, a name and examples in English and French, a list of values with types and ranges (`SlotSpec`), a matcher, and a planner. Values are in metres, degrees, years; dates `yyyy-MM-dd`, times `HH:mm`; a number value may be relative (`age.add`, `height.scale`).
@@ -80,7 +94,7 @@ Off by default. `LlmGate.Check` is evaluated every time: switched on, consent to
 
 ## Held-out sets
 
-`tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt` (302 phrases) and `heldout_fr.txt` (307) were written before the parser existed and are frozen by SHA-256 (`IntentHeldOutTests`). The first run is recorded in `docs/INTENT_HELDOUT.md`. The parser was developed and fixed on `dev_en.txt` and `dev_fr.txt` only.
+`tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt` (302 phrases) and `heldout_fr.txt` (307) were written before the parser existed and are frozen by SHA-256 (`IntentHeldOutTests`). The first run is recorded in `docs/INTENT_HELDOUT.md`. A second, new held-out round (`heldout2_en.txt`, `heldout2_fr.txt`, 124 phrases written during the fix round) is frozen by its own SHA-256 and was run once after the fixes were final; both rounds and their honest results are in `docs/INTENT_HELDOUT.md`. The parser was developed and fixed on `dev_en.txt` and `dev_fr.txt` only.
 
 ## Trying it without Rhino
 
@@ -88,4 +102,4 @@ Off by default. `LlmGate.Check` is evaluated every time: switched on, consent to
 
 ## What is not verified
 
-The Rhino layer (`RhinoIntent.cs`, `IntentHosts.cs`, `TerrainDo.cs`, `IntentDialog.cs`) compiles against RhinoCommon 8.0.23304.9001 and has never been run: the owner runs the steps of `docs/RHINO_VERIFICATION.md`, section M4-INTENT. The online language model was only tested against a fake client; no network call is made by any test. The grammar is rule-based: it covers the operations above and the phrasings of the dev and held-out sets, not all of English and French.
+The Rhino layer (`RhinoIntent.cs`, `IntentHosts.cs`, `TerrainDo.cs`, `IntentDialog.cs`) compiles against RhinoCommon 8.0.23304.9001 and has never been run: the owner runs the steps of `docs/RHINO_VERIFICATION.md`, section "Say it in words". The online language model was only tested against a fake client; no network call is made by any test. The grammar is rule-based: it covers the operations above and the phrasings of the dev and held-out sets, not all of English and French.

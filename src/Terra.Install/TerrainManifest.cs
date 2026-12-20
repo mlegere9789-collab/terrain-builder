@@ -14,7 +14,7 @@ public static class TerrainManifest
 			Version = version,
 			Url = url,
 			Icon = "icon.png",
-			License = "Proprietary (working title; see THIRD-PARTY-NOTICES.md for the libraries)",
+			License = "Proprietary (see THIRD-PARTY-NOTICES.md for the libraries)",
 			Description = "Audited, verified LiDAR terrain for Rhino 8, for any place on Earth. Type a place or coordinates, see the elevation, LiDAR, building and image data published there, "
 				+ "audit it, place the tiles by exact integer arithmetic, and build an exact-grid or error-bounded mesh or a closed solid, then re-measure the model against the source (ten guarantees). "
 				+ "Reads GeoTIFF and other elevation rasters, LAS/LAZ/COPC point clouds and photos in any coordinate system; the credit and licence of the data are written into every report and export. "

@@ -35,6 +35,8 @@ public static class CityMessages
 		["W909"] = Severity.Warn,
 		["W910"] = Severity.Warn,
 		["W911"] = Severity.Warn,
+		["W912"] = Severity.Warn,
+		["W913"] = Severity.Warn,
 		["I900"] = Severity.Info,
 		["I901"] = Severity.Info,
 		["I902"] = Severity.Info,
@@ -142,6 +144,16 @@ public static class CityMessages
 	public static Msg Tiled(int tiles, double size)
 	{
 		return Make("W906", "", I(tiles), N(size, 0));
+	}
+
+	public static Msg TileMarginRaised(double margin)
+	{
+		return Make("W912", "", N(margin, 0));
+	}
+
+	public static Msg TileMarginTooSmall(int buildings, double margin)
+	{
+		return Make("W913", "", I(buildings), N(margin, 0));
 	}
 
 	public static Msg EditsKept(int n)

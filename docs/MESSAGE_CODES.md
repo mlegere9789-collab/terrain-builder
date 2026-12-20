@@ -151,6 +151,8 @@ Range reserved for the city module: E/W/I 900 to 939. The ranges named in the co
 | W909 | Warn | No building found |
 | W910 | Warn | Edited objects no longer match the new data |
 | W911 | Warn | No bridge deck class: bridges found from their shape |
+| W912 | Warn | Tile margin raised so that buildings longer than the margin are built whole (audit F-16) |
+| W913 | Warn | Buildings longer than the largest tile margin may be cut at a tile edge (audit F-16) |
 | I900 | Info | City built: buildings, other structures, points |
 | I901 | Info | City updated: unchanged, changed, new, removed |
 | I902 | Info | Exported to a file |
@@ -277,7 +279,6 @@ A bad place, date or time reuses the sun codes `E1104`, `E1105` and `E1108`.
 | I1120 | info | the data are in {crs}; the model is built in that system | `PolicyMessages` |
 | E1121 | block | the imagery service address is not on the IGN geoplatform | `ImageryStage.OptionsFor`, `terra imagery` |
 | W1122 | warn | a job or preset file asked for online access; it was ignored (a file cannot switch the network on) | `Job.FromForeignJson`, `TerraApi.LoadJob` |
-| W1123 | warn | the letter N or S after a UTM zone was read as the hemisphere, not as a latitude band | `PlaceParser` |
 | E1124 | block | the coordinate system of the area is not named, so it cannot be sent to the IGN service | `IgnAccess.TryBox`, `TerrainDownload` |
 | E1125 | block | the area is not in metropolitan France, which is all the IGN service covers | `IgnAccess.TryBox`, `TerrainDownload` |
 

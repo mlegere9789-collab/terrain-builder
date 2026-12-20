@@ -44,12 +44,28 @@ internal static class PlaceFinder
 				continue;
 			}
 			// coordinates: 47.37, 8.54  or  47,37 ; 8,54
-			if (t.Kind == TokKind.Number && i + 2 < c.Toks.Count && (c.Toks[i + 1].IsSym(",") || c.Toks[i + 1].IsSym(";")) && c.Toks[i + 2].Kind == TokKind.Number && !t.Num.Ambiguous)
+			int latNum = i;
+			bool latNeg = t.Kind == TokKind.Symbol && t.Raw == "-" && i + 1 < c.Toks.Count && c.Toks[i + 1].Kind == TokKind.Number && c.Toks[i + 1].Start == t.End && (i == 0 || c.Toks[i - 1].End != t.Start);
+			if (latNeg)
 			{
-				double lat = t.Num.Value, lon = c.Toks[i + 2].Num.Value;
-				if (Math.Abs(lat) <= 90 && Math.Abs(lon) <= 180 && (t.Num.HasDecimals || c.Toks[i + 2].Num.HasDecimals))
+				latNum = i + 1;
+			}
+			if (c.Toks[latNum].Kind == TokKind.Number && latNum + 2 < c.Toks.Count && (c.Toks[latNum + 1].IsSym(",") || c.Toks[latNum + 1].IsSym(";")) && !c.Toks[latNum].Num.Ambiguous)
+			{
+				// a minus sign belongs to the number (south and west are negative): -33.0472, -71.6127 (F-04)
+				int lonNum = latNum + 2;
+				bool lonNeg = c.Toks[lonNum].Kind == TokKind.Symbol && c.Toks[lonNum].Raw == "-" && lonNum + 1 < c.Toks.Count && c.Toks[lonNum + 1].Kind == TokKind.Number && c.Toks[lonNum + 1].Start == c.Toks[lonNum].End;
+				if (lonNeg)
 				{
-					return new FoundPlace { Text = lat.ToString("0.######", Inv) + ", " + lon.ToString("0.######", Inv), First = i, Last = i + 2, Latitude = lat, Longitude = lon, Label = lat.ToString("0.####", Inv) + ", " + lon.ToString("0.####", Inv) };
+					lonNum++;
+				}
+				if (c.Toks[lonNum].Kind == TokKind.Number)
+				{
+					double lat = (latNeg ? -1 : 1) * c.Toks[latNum].Num.Value, lon = (lonNeg ? -1 : 1) * c.Toks[lonNum].Num.Value;
+					if (Math.Abs(lat) <= 90 && Math.Abs(lon) <= 180 && (c.Toks[latNum].Num.HasDecimals || c.Toks[lonNum].Num.HasDecimals))
+					{
+						return new FoundPlace { Text = lat.ToString("0.######", Inv) + ", " + lon.ToString("0.######", Inv), First = i, Last = lonNum, Latitude = lat, Longitude = lon, Label = lat.ToString("0.####", Inv) + ", " + lon.ToString("0.####", Inv) };
+					}
 				}
 			}
 			if (i == 0 || t.Kind != TokKind.Word || !Starters.Contains(c.Fold(i - 1)) && !(c.Toks[i - 1].IsSym(",") && false))
@@ -144,6 +160,59 @@ internal static class SunReader
 		public FoundPlace Place;
 
 		public Question Question;
+
+		/// <summary>What was assumed (24:00 as 00:00 of the next day, the time of sunrise at the place ...), shown with the plan.</summary>
+		public List<Bilingual> Notes = new List<Bilingual>();
+	}
+
+	/// <summary>"sunrise", "sunset", "solar noon" (and the French lever / coucher du soleil, midi solaire) named as a moment: "", "sunrise", "sunset" or "noon".</summary>
+	public static string EventWord(Clause c)
+	{
+		if (c.Has("sunrise") || c.HasPhrase("lever du soleil") || c.HasPhrase("au lever") || c.HasPhrase("sun rise") || c.HasPhrase("sunup"))
+		{
+			return "sunrise";
+		}
+		if (c.Has("sunset", "sundown") || c.HasPhrase("coucher du soleil") || c.HasPhrase("au coucher") || c.HasPhrase("sun set") && !c.HasPhrase("set the sun"))
+		{
+			return "sunset";
+		}
+		if (c.HasPhrase("solar noon") || c.HasPhrase("midi solaire"))
+		{
+			return "noon";
+		}
+		return "";
+	}
+
+	/// <summary>Resolves "at sunrise" with the sun module for the place and the day (F-15). Returns a question when it cannot (no place, polar day or night, "after sunset").</summary>
+	public static Question EventTime(Clause c, ParseEnv env, Reading r, string ev, out string time)
+	{
+		time = "";
+		double lat = r.Place != null ? r.Place.Latitude : env.Context.Latitude;
+		double lon = r.Place != null ? r.Place.Longitude : env.Context.Longitude;
+		if (double.IsNaN(lat) || double.IsNaN(lon))
+		{
+			return Questions.Missing("which-place", "For which place? Give a city, for example Kyoto, or a latitude and longitude.", "Pour quel lieu ? Donnez une ville, par exemple Kyoto, ou une latitude et une longitude.");
+		}
+		if (c.Has("after", "before", "around", "apres", "avant", "vers") && !c.HasPhrase("vers le") )
+		{
+			return OpHelp.Choose("when-sun-offset", "At what time exactly? " + ev + " is a moment of the day that depends on the place; say \"at " + ev + "\" or give a clock time.", "À quelle heure exactement ? Le " + (ev == "sunrise" ? "lever" : ev == "sunset" ? "coucher" : "midi solaire") + " dépend du lieu ; dites « au " + (ev == "sunrise" ? "lever" : ev == "sunset" ? "coucher" : "midi solaire") + " » ou donnez une heure.");
+		}
+		DateTime date = r.Date.Length > 0 ? DateTime.ParseExact(r.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture) : env.Today.Date;
+		Observer obs = Observer.At(lat, lon);
+		ZoneChoice zc = TimeZoneDb.Choose(lat, lon);
+		SunDay day = SunEvents.ForDay(obs, zc.Zone, date);
+		SunEvent e = ev == "sunrise" ? day.Sunrise : ev == "sunset" ? day.Sunset : day.SolarNoon;
+		if (e == null || ev != "noon" && (day.State == SunDayState.PolarDay || day.State == SunDayState.PolarNight))
+		{
+			bool night = day.State == SunDayState.PolarNight;
+			return OpHelp.Choose("no-sun-event", "On " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + " the sun " + (night ? "does not rise" : "does not set") + " at that place (polar " + (night ? "night" : "day") + "), so there is no " + ev + ". Give a clock time instead.", "Le " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ", le soleil " + (night ? "ne se lève pas" : "ne se couche pas") + " à cet endroit (" + (night ? "nuit" : "jour") + " polaire), il n'y a donc pas de " + (ev == "sunrise" ? "lever" : "coucher") + ". Donnez plutôt une heure.");
+		}
+		DateTime local = e.Local.AddSeconds(30);
+		time = local.ToString("HH:mm", CultureInfo.InvariantCulture);
+		string place = r.Place != null ? r.Place.Text : (env.Context.SiteName ?? "");
+		string d = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+		r.Notes.Add(OpHelp.B(char.ToUpperInvariant(ev[0]) + ev.Substring(1) + (place.Length > 0 ? " in " + place : "") + " on " + d + " is " + time + " local time (" + zc.Zone.Id + "); the sun is put there.", (ev == "sunrise" ? "Le lever du soleil" : ev == "sunset" ? "Le coucher du soleil" : "Le midi solaire") + (place.Length > 0 ? " à " + place : "") + " le " + d + " est à " + time + " heure locale (" + zc.Zone.Id + ") ; le soleil est placé là."));
+		return null;
 	}
 
 	public static Reading Read(Clause c, ParseEnv env, bool wantTime)
@@ -162,6 +231,7 @@ internal static class SunReader
 		double lat = r.Place != null ? r.Place.Latitude : ctx.Latitude;
 		double lon = r.Place != null ? r.Place.Longitude : ctx.Longitude;
 		// times
+		bool nextDay = false;
 		List<ClockReading> clocks = c.Clocks.ToList();
 		if (wantTime)
 		{
@@ -205,6 +275,7 @@ internal static class SunReader
 				return r;
 			}
 			r.Time = k.Text;
+			nextDay = k.NextDay;
 			c.Consume(k.First, k.Last);
 			if (k.First > 0 && (c.Fold(k.First - 1) == "at" || c.Fold(k.First - 1) == "to" || c.Fold(k.First - 1) == "a" || c.Fold(k.First - 1) == "vers"))
 			{
@@ -268,6 +339,21 @@ internal static class SunReader
 				{
 					c.Consume(k, k);
 				}
+			}
+		}
+		if (nextDay)
+		{
+			// "24:00" is the end of the day: 00:00 of the following day (F-15)
+			if (resolved.Count == 0)
+			{
+				resolved.Add(env.Today.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+			}
+			if (resolved.Count == 1)
+			{
+				DateTime d0 = DateTime.ParseExact(resolved[0], "yyyy-MM-dd", CultureInfo.InvariantCulture);
+				string d1 = d0.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+				r.Notes.Add(OpHelp.B("24:00 is the end of " + resolved[0] + ": it was read as 00:00 on " + d1 + ".", "24:00 est la fin du " + resolved[0] + " : lu comme 00:00 le " + d1 + "."));
+				resolved[0] = d1;
 			}
 		}
 		if (resolved.Count == 1)
@@ -341,6 +427,22 @@ public sealed class SunSetOp : IntentOperation
 		{
 			return Make(0.9, call, r.Question);
 		}
+		string moment = r.Time.Length == 0 ? SunReader.EventWord(c) : "";
+		if (verb < 0 && r.Time.Length == 0 && moment.Length == 0)
+		{
+			// "I like the sun", "the sun is bright today": the sun is mentioned, no time and no verb: nothing is asked for
+			return null;
+		}
+		if (moment.Length > 0)
+		{
+			Question eq = SunReader.EventTime(c, env, r, moment, out string evTime);
+			c.ConsumeWords("sunrise", "sunset", "sundown", "sunup", "lever", "coucher", "du", "au", "solar", "solaire", "noon", "midi", "rise", "set");
+			if (eq != null)
+			{
+				return Make(0.85, call, eq);
+			}
+			r.Time = evTime;
+		}
 		if (r.Time.Length > 0)
 		{
 			call.Set("time", r.Time);
@@ -349,6 +451,7 @@ public sealed class SunSetOp : IntentOperation
 		{
 			call.Set("date", r.Date);
 		}
+		call.Assumptions.AddRange(r.Notes);
 		if (r.DateFrom.Length > 0)
 		{
 			return Make(0.8, call, OpHelp.Choose("one-day", "The sun is set for one moment. Give one day, or ask for a sun study over the period.", "Le soleil se place à un seul moment. Donnez un jour, ou demandez une étude d'ensoleillement sur la période."));

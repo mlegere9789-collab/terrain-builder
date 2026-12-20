@@ -489,18 +489,53 @@ public static class CityTiler
 	}
 
 	/// <summary>
+	/// True when the object reaches an edge of the tile's cropped data (so it may be truncated there) AND touches the tile proper:
+	/// objects only in the margin ring are the neighbour's business, and edges that lie outside the whole cloud cut nothing.
+	/// </summary>
+	internal static bool IsCutByCrop(CityObject o, Tile t, double margin, double cx0, double cy0, double cx1, double cy1)
+	{
+		const double eps = 1.5;
+		double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+		foreach (Pt p in o.Footprint.Outer.Concat(o.Line ?? new Pt[0]))
+		{
+			minX = Math.Min(minX, p.X);
+			minY = Math.Min(minY, p.Y);
+			maxX = Math.Max(maxX, p.X);
+			maxY = Math.Max(maxY, p.Y);
+		}
+		if (minX > maxX)
+		{
+			return false;
+		}
+		bool touchesCore = maxX >= t.X0 && minX <= t.X1 && maxY >= t.Y0 && minY <= t.Y1;
+		if (!touchesCore)
+		{
+			return false;
+		}
+		double ex0 = t.X0 - margin, ey0 = t.Y0 - margin, ex1 = t.X1 + margin, ey1 = t.Y1 + margin;
+		return (minX <= ex0 + eps && ex0 > cx0 + eps) || (maxX >= ex1 - eps && ex1 < cx1 - eps) || (minY <= ey0 + eps && ey0 > cy0 + eps) || (maxY >= ey1 - eps && ey1 < cy1 - eps);
+	}
+
+	/// <summary>
 	/// Builds a city tile by tile. <paramref name="load"/> returns the points inside a rectangle (local metres of <paramref name="cloud"/>);
 	/// only one tile's points are in working memory at a time.
 	/// </summary>
-	public static CityResult Build(CityCloud cloud, CityOptions opt, double size, double margin, CityRequest template)
+	public static CityResult Build(CityCloud cloud, CityOptions opt, double size, double margin, CityRequest template, double maxMargin = 0.0)
 	{
 		cloud.Bounds(out double x0, out double y0, out double _, out double x1, out double y1, out double _);
-		List<Tile> tiles = Plan(x0, y0, x1, y1, size, margin);
+		// the margin is a MINIMUM: a building longer than the margin would be cut at the edge of a tile's data and its truncated copy
+		// would have a displaced centre (kept twice or not at all), so a tile whose data cut a building is rebuilt with a larger margin,
+		// up to maxMargin (default: four times the margin, or the tile size when that is larger)
+		double minMargin = margin;
+		maxMargin = Math.Max(minMargin, maxMargin > 0.0 ? maxMargin : Math.Max(4.0 * minMargin, size));
+		List<Tile> tiles = Plan(x0, y0, x1, y1, size, minMargin);
 		CityResult total = new CityResult();
 		CityModel model = null;
 		ClassifyReport firstClasses = null;
 		long points = 0L;
 		int done = 0;
+		double raisedTo = 0.0;
+		int stillCut = 0;
 		foreach (Tile t in tiles)
 		{
 			template.Progress?.Invoke(new CityProgress("city.step.tile", done++, tiles.Count));
@@ -508,22 +543,47 @@ public static class CityTiler
 			{
 				throw new OperationCanceledException();
 			}
-			CityCloud part = cloud.Crop(t.MarginX0, t.MarginY0, t.MarginX1, t.MarginY1);
-			if (part.Count < 50)
+			double m = minMargin;
+			CityCloud part;
+			CityResult r;
+			List<CityObject> found;
+			while (true)
+			{
+				part = cloud.Crop(t.X0 - m, t.Y0 - m, t.X1 + m, t.Y1 + m);
+				if (part.Count < 50)
+				{
+					r = null;
+					found = null;
+					break;
+				}
+				CityRequest req = new CityRequest
+				{
+					Cloud = part,
+					Options = opt,
+					Name = template.Name,
+					Credit = template.Credit,
+					Licence = template.Licence,
+					Cancelled = template.Cancelled
+				};
+				r = CityBuilder.Build(req);
+				found = r.Model.Objects.ToList();
+				int cut = found.Count((CityObject o) => IsCutByCrop(o, t, m, x0, y0, x1, y1));
+				if (cut == 0)
+				{
+					break;
+				}
+				if (m >= maxMargin)
+				{
+					stillCut += cut;
+					break;
+				}
+				m = Math.Min(maxMargin, m * 2.0);
+				raisedTo = Math.Max(raisedTo, m);
+			}
+			if (r == null)
 			{
 				continue;
 			}
-			CityRequest req = new CityRequest
-			{
-				Cloud = part,
-				Options = opt,
-				Name = template.Name,
-				Credit = template.Credit,
-				Licence = template.Licence,
-				Cancelled = template.Cancelled
-			};
-			CityResult r = CityBuilder.Build(req);
-			List<CityObject> found = r.Model.Objects.ToList();
 			if (model == null)
 			{
 				model = r.Model;
@@ -543,17 +603,25 @@ public static class CityTiler
 			}
 			points += part.Count;
 			total.Processed += r.Processed;
-			foreach (Msg m in r.Messages)
+			foreach (Msg msg in r.Messages)
 			{
-				if (!total.Messages.Any((Msg q) => q.Code == m.Code))
+				if (!total.Messages.Any((Msg q) => q.Code == msg.Code))
 				{
-					total.Messages.Add(m);
+					total.Messages.Add(msg);
 				}
 			}
 		}
 		if (model == null)
 		{
 			throw new TerraException(CityMessages.NoPoints());
+		}
+		if (raisedTo > 0.0)
+		{
+			total.Messages.Add(CityMessages.TileMarginRaised(raisedTo));
+		}
+		if (stillCut > 0)
+		{
+			total.Messages.Add(CityMessages.TileMarginTooSmall(stillCut, maxMargin));
 		}
 		CityBuilder.AssignIds(model);
 		total.Model = model;

@@ -13,12 +13,12 @@ public sealed class TerrainUnlock : TerraCommand
 		Ui.CurrentJob(doc, out string jobId);
 		if (jobId == null)
 		{
-			RhinoApp.WriteLine("No terrain job found in this document.");
+			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainAnnotate.2"));
 			return (Result)3;
 		}
 		int value = ResultGrouping.Unlock(doc, jobId);
 		ResultGrouping.Ungroup(doc, jobId);
-		RhinoApp.WriteLine($"{value} terrain object(s) unlocked and ungrouped.");
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainUnlock.1", value));
 		doc.Views.Redraw();
 		return (Result)0;
 	}

@@ -296,7 +296,7 @@ public static class IntentParser
 		for (int i = 1; i < c.Toks.Count; i++)
 		{
 			Tok t = c.Toks[i];
-			if (t.Kind == TokKind.Word && !(Clause.IsFiller(t.Fold) || Lex.Pronouns.Contains(t.Fold) || Lex.ClothesColours.ContainsKey(t.Fold) || t.Fold == "red" || t.Fold == "rouge"))
+			if (t.Kind == TokKind.Word && !(Clause.IsFiller(t.Fold) || Lex.Pronouns.Contains(t.Fold) || Lex.ClothesColours.ContainsKey(t.Fold) || t.Fold == "red" || t.Fold == "rouge" || t.Fold == "something" || t.Fold == "anything" || t.Fold == "quelque" || t.Fold == "chose" || t.Fold == "quelquechose"))
 			{
 				return false;
 			}
@@ -405,6 +405,16 @@ public static class IntentParser
 			o.UnavailableId = final.Op.Id;
 			return o;
 		}
+		if (final.Question != null && final.Question.Id.StartsWith("count", StringComparison.Ordinal))
+		{
+			// "2-3 people": the middle is not a whole number: ask which end (F-15)
+			Quantity rq = c.Quantities.FirstOrDefault(x => x.IsRange && x.Kind == UnitKind.None && Math.Abs(x.Value - Math.Round(x.Value)) > 1e-9);
+			if (rq != null)
+			{
+				string loS = TextTools.Num(Math.Floor(rq.Value)), hiS = TextTools.Num(Math.Ceiling(rq.Value));
+				final.Question = OpHelp.Choose("range-whole", "\"" + rq.Text + "\" is a range. How many exactly: " + loS + " or " + hiS + "?", "« " + rq.Text + " » est une fourchette. Combien exactement : " + loS + " ou " + hiS + " ?", ("low", loS, loS, "count", loS), ("high", hiS, hiS, "count", hiS));
+			}
+		}
 		if (final.Question != null)
 		{
 			o.Question = final.Question;
@@ -414,6 +424,15 @@ public static class IntentParser
 			{
 				o.Question.Code = "W1110";
 			}
+			return o;
+		}
+		Question quantityQuestion = QuantityGuard.Check(c, final);
+		if (quantityQuestion != null)
+		{
+			o.Question = quantityQuestion;
+			o.Question.Partial = final.Call;
+			o.Question.Source = c.Text;
+			res.Trace.Add("a signed or ranged quantity: " + quantityQuestion.Id);
 			return o;
 		}
 		List<int> cues = Negation.UnclaimedCues(c);
@@ -501,5 +520,113 @@ public static class Questions
 	public static Question Missing(string id, string en, string fr)
 	{
 		return new Question { Id = id, Code = "W1110", Text = new Bilingual(en, fr) };
+	}
+}
+
+
+/// <summary>
+/// Signs and ranges (F-04, F-15). A minus sign is kept on the number all the way into the call; where the slot cannot be negative (a height,
+/// an age, a count) or the comparative contradicts it ("-3 years older") the layer asks instead of planning. "20-30" is a range: the middle
+/// is used with a stated assumption when it is a whole number where a whole number is needed, otherwise the person chooses.
+/// </summary>
+internal static class QuantityGuard
+{
+	private static bool Same(string slotValue, double v)
+	{
+		if (!double.TryParse(slotValue, NumberStyles.Float, CultureInfo.InvariantCulture, out double d))
+		{
+			return false;
+		}
+		return Math.Abs(Math.Abs(d) - Math.Abs(v)) <= 1e-6 + 1e-6 * Math.Abs(v);
+	}
+
+	public static Question Check(Clause c, OpMatch final)
+	{
+		foreach (Quantity q in c.Quantities)
+		{
+			if (!q.Negative && !q.IsRange)
+			{
+				continue;
+			}
+			bool matched = false;
+			bool rangeNoted = false;
+			string digits = q.Text.TrimStart('-');
+			foreach (KeyValuePair<string, string> kv in final.Call.Slots.ToList())
+			{
+				string plain = Math.Abs(q.Value).ToString("0.######", CultureInfo.InvariantCulture);
+				if (digits.Length > 0 && kv.Value != null && (kv.Value.IndexOf(digits, StringComparison.Ordinal) >= 0 || kv.Value.IndexOf(plain, StringComparison.Ordinal) >= 0) && !double.TryParse(kv.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double _))
+				{
+					matched = true;
+				}
+				string key = kv.Key;
+				string baseKey = key;
+				bool add = key.EndsWith(".add", StringComparison.Ordinal);
+				bool scale = key.EndsWith(".scale", StringComparison.Ordinal);
+				if (add || scale)
+				{
+					baseKey = key.Substring(0, key.LastIndexOf('.'));
+				}
+				SlotSpec spec = final.Op.Slots.FirstOrDefault(sp => sp.Key == baseKey);
+				if (spec == null || spec.Type != SlotType.Number && spec.Type != SlotType.Integer || scale)
+				{
+					continue;
+				}
+				double val = q.Si;
+				if (!Same(kv.Value, val) && !Same(kv.Value, q.Value))
+				{
+					continue;
+				}
+				matched = true;
+				double.TryParse(kv.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double slotVal);
+				string pretty = q.Text.Length > 0 ? q.Text + (q.UnitText.Length > 0 ? " " + q.UnitText : "") : TextTools.Num(q.Value);
+				if (q.Negative && add)
+				{
+					// "make her -3 years older": the sign and the comparative disagree
+					double mag = Math.Abs(slotVal);
+					return OpHelp.Choose("negative-relative", "\"" + pretty + "\" has a minus sign and a comparative that disagree. Which do you mean?", "« " + pretty + " » a un signe moins et un comparatif qui se contredisent. Que voulez-vous dire ?",
+						("up", "Increase by " + OpHelp.Format(mag), "Augmenter de " + OpHelp.Format(mag), key, TextTools.Num(mag)), ("down", "Decrease by " + OpHelp.Format(mag), "Diminuer de " + OpHelp.Format(mag), key, TextTools.Num(-mag)));
+				}
+				if (q.Negative && !add && spec.Min >= 0)
+				{
+					double mag = Math.Abs(slotVal);
+					string what = baseKey == "angle" ? "angle" : baseKey;
+					return OpHelp.Choose("negative-not-allowed", "A " + what + " cannot be negative (" + pretty + "). Did you mean " + OpHelp.Format(mag) + "?", "Une valeur de " + what + " ne peut pas être négative (" + pretty + "). Vouliez-vous dire " + OpHelp.Format(mag) + " ?",
+						("positive", OpHelp.Format(mag), OpHelp.Format(mag), key, TextTools.Num(mag)));
+				}
+				if (q.IsRange && !add)
+				{
+					bool whole = spec.Type == SlotType.Integer;
+					double lo = q.RangeLow, hi = q.RangeHigh;
+					double f = q.Value == 0 ? 1.0 : q.Si / q.Value;
+					if (whole && Math.Abs(slotVal - Math.Round(slotVal)) > 1e-9)
+					{
+						string loS = TextTools.Num(Math.Floor(slotVal)), hiS = TextTools.Num(Math.Ceiling(slotVal));
+						return OpHelp.Choose("range-whole", "\"" + q.Text + "\" is a range. How many exactly: " + loS + " or " + hiS + "?", "« " + q.Text + " » est une fourchette. Combien exactement : " + loS + " ou " + hiS + " ?",
+							("low", loS, loS, key, loS), ("high", hiS, hiS, key, hiS));
+					}
+					final.Call.Assumptions.Add(OpHelp.B("The range " + q.Text + " was read as its middle, " + OpHelp.Format(slotVal) + ".", "La fourchette " + q.Text + " a été lue comme son milieu, " + OpHelp.Format(slotVal) + "."));
+					rangeNoted = true;
+				}
+			}
+			if (q.IsRange && !rangeNoted && c.Consumed.Contains(q.Last))
+			{
+				string mid = OpHelp.Format(q.Value) + (q.UnitText.Length > 0 ? " " + q.UnitText : "");
+				final.Call.Assumptions.Add(OpHelp.B("The range " + q.Text + " was read as its middle, " + mid + ".", "La fourchette " + q.Text + " a été lue comme son milieu, " + mid + "."));
+			}
+			if (q.Negative && !matched && c.Consumed.Contains(q.Last))
+			{
+				// the operation took the number but dropped it (a count of -3 is no count): never plan something else instead
+				double mag = Math.Abs(q.Value);
+				SlotSpec countSpec = final.Op.Slots.FirstOrDefault(sp => sp.Key == "count" && sp.Min >= 0);
+				string pretty = q.Text;
+				if (countSpec != null && !final.Call.Has("count"))
+				{
+					return OpHelp.Choose("negative-count", "\"" + pretty + "\" cannot be a number of things. Did you mean " + OpHelp.Format(mag) + "?", "« " + pretty + " » ne peut pas être un nombre d'éléments. Vouliez-vous dire " + OpHelp.Format(mag) + " ?",
+						("positive", OpHelp.Format(mag), OpHelp.Format(mag), "count", TextTools.Num(mag)));
+				}
+				return OpHelp.Choose("negative-unused", "There is a minus sign in \"" + pretty + "\" but a negative number does not fit this request. Please say it again without the minus sign, or in other words.", "Il y a un signe moins dans « " + pretty + " » mais un nombre négatif ne convient pas à cette demande. Dites-le à nouveau sans le signe moins, ou autrement.");
+			}
+		}
+		return null;
 	}
 }

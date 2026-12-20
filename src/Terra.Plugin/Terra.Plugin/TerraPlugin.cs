@@ -17,7 +17,7 @@ public sealed class TerraPlugin : PlugIn
 {
 	public const string PanelIconResource = "Terra.Panel.ico";
 
-	public const string BuildVersion = "1.0.0";
+	public static string BuildVersion => ProductInfo.Version;
 
 	public static TerraPlugin Instance { get; private set; } = null;
 

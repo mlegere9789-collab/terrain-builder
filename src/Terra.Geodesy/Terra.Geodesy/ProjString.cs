@@ -374,7 +374,7 @@ public static class ProjString
 		}
 		if (dictionary.TryGetValue("geoidgrids", out var value18) && value18 != null)
 		{
-			throw new CrsException("+geoidgrids=" + value18 + " is not read from PROJ strings; use a compound CRS such as EPSG:2154+5720 with the IGN grid (see docs/HEIGHT_GRIDS.md).");
+			throw new CrsException("+geoidgrids=" + value18 + " is not read from PROJ strings; use a compound CRS (a horizontal CRS plus a vertical CRS, for example EPSG:6339+5703) and register the grid for that height system with HeightModels.Register (see docs/HEIGHT_GRIDS.md).");
 		}
 		return crs;
 	}

@@ -25,6 +25,10 @@ public sealed class CrsTransformer
 
 	private readonly bool _datumChange;
 
+	private readonly bool _srcAreaOps;
+
+	private readonly bool _dstAreaOps;
+
 	private readonly GeocentricGridShift? _grid;
 
 	private readonly bool _gridForward;
@@ -76,20 +80,22 @@ public sealed class CrsTransformer
 		_steps.Add(_src.Describe(source: true));
 		GeodeticDatum datum = _src.Datum;
 		GeodeticDatum datum2 = _dst.Datum;
-		bool num = datum == datum2 || (datum.IsWgs84Compatible && datum2.IsWgs84Compatible) || (datum.Name == datum2.Name && datum.Ellipsoid.Equals(datum2.Ellipsoid) && datum.PrimeMeridianDeg == datum2.PrimeMeridianDeg);
-		double num2 = 0.0;
-		if (!num)
+		bool same = datum == datum2 || (datum.IsWgs84Compatible && datum2.IsWgs84Compatible && EllipsoidsAgree(datum.Ellipsoid, datum2.Ellipsoid)) || (datum.Name == datum2.Name && datum.Ellipsoid.Equals(datum2.Ellipsoid) && datum.PrimeMeridianDeg == datum2.PrimeMeridianDeg);
+		double accuracy = 0.0;
+		_srcAreaOps = AreaOps(datum);
+		_dstAreaOps = AreaOps(datum2);
+		if (!same)
 		{
 			_datumChange = true;
-			if ((datum.ToWgs84 == null && !datum.IsWgs84Compatible) || (datum2.ToWgs84 == null && !datum2.IsWgs84Compatible))
+			if ((!datum.HasShift && !datum.IsWgs84Compatible) || (!datum2.HasShift && !datum2.IsWgs84Compatible))
 			{
-				string text = ((datum.ToWgs84 == null) ? datum.Name : datum2.Name);
+				string text = (!datum.HasShift) ? datum.Name : datum2.Name;
 				if (!o.AllowBallpark)
 				{
 					throw new CrsException($"No datum shift to WGS 84 is known for '{text}', so {src.Name} cannot be transformed to {dst.Name} without guessing. Set TransformOptions.AllowBallpark (terra --ballpark) to assume a zero shift (error of up to several hundred metres), or give a +towgs84 definition.");
 				}
-				_notes.Add("Ballpark transformation: no datum shift known for '" + text + "'; a zero shift was assumed (error can reach hundreds of metres).");
-				num2 = double.NaN;
+				_notes.Add("Ballpark transformation: no datum shift known for '" + text + "'; a zero shift was assumed (error can reach hundreds of metres, accuracy not stated).");
+				accuracy = double.NaN;
 			}
 			_toWgs = datum.ToWgs84 ?? HelmertShift.Identity;
 			_fromWgs = datum2.ToWgs84 ?? HelmertShift.Identity;
@@ -102,33 +108,32 @@ public sealed class CrsTransformer
 					_notes.Add("NTF <-> RGF93 with IGN grid " + _grid.Name + " (geocentric translations, bilinear): " + _grid.Description);
 					_steps.Add($"grid shift {_grid.Name} ({(_gridForward ? "NTF -> RGF93" : "RGF93 -> NTF")})");
 					AccuracyM = 1.0;
-					num2 = double.NaN;
+					accuracy = double.NaN;
 				}
 			}
-			if (!double.IsNaN(num2))
+			if (!double.IsNaN(accuracy) && _grid == null)
 			{
-				HelmertShift[] array = ((_grid != null) ? Array.Empty<HelmertShift>() : new HelmertShift[2] { datum.ToWgs84, datum2.ToWgs84 });
-				foreach (HelmertShift helmertShift in array)
-				{
-					if (helmertShift != null && !helmertShift.IsIdentity)
-					{
-						num2 = Math.Max(num2, double.IsNaN(helmertShift.AccuracyM) ? 0.0 : helmertShift.AccuracyM);
-						_notes.Add("Datum shift: " + ((helmertShift.Note.Length > 0) ? helmertShift.Note : "Helmert"));
-					}
-				}
-				if (datum.IsWgs84Compatible)
-				{
-					_ = datum2.IsWgs84Compatible;
-				}
+				accuracy = ReferenceAccuracy(datum, datum2, src, dst, _notes);
 			}
 			if (_grid == null)
 			{
 				_steps.Add("datum " + datum.Name + " -> WGS 84 -> " + datum2.Name);
 			}
 		}
+		else if (datum.Operations != null || datum2.Operations != null)
+		{
+			// WGS 84-equivalent frames: no shift, but the frames only agree within the stated accuracy of the equivalence
+			double a1 = EquivalenceAccuracy(datum);
+			double a2 = EquivalenceAccuracy(datum2);
+			accuracy = Math.Max(a1, a2);
+			if (accuracy > 0.0 && !(datum == datum2))
+			{
+				_notes.Add("The two frames are treated as equal to WGS 84 (EPSG gives no shift); they agree within about " + accuracy.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " m.");
+			}
+		}
 		if (_grid == null)
 		{
-			AccuracyM = num2;
+			AccuracyM = accuracy;
 		}
 		_vert = new VerticalConversion(src, dst, o.HeightModel, _notes, _steps);
 		_steps.Add(_dst.Describe(source: false));
@@ -151,6 +156,144 @@ public sealed class CrsTransformer
 		return new CrsTransformer(CrsParser.Parse(source), CrsParser.Parse(target), options ?? new TransformOptions());
 	}
 
+	/// <summary>GRS 80 and WGS 84 differ by 0.1 mm: equal frames. A frame with another ellipsoid (GSK-2011, 0.5 m smaller) is not "the same" even with a zero shift.</summary>
+	private static bool EllipsoidsAgree(Ellipsoid a, Ellipsoid b)
+	{
+		return Math.Abs(a.A - b.A) < 0.01 && Math.Abs(a.B - b.B) < 0.01;
+	}
+
+	private static bool AreaOps(GeodeticDatum d)
+	{
+		return d.Operations != null && d.Operations.Count > 0 && !d.IsWgs84Compatible;
+	}
+
+	private static double EquivalenceAccuracy(GeodeticDatum d)
+	{
+		if (d.Operations == null || d.Operations.Count == 0)
+		{
+			return 0.0;
+		}
+		double a = 0.0;
+		foreach (DatumOperation op in d.Operations)
+		{
+			if (!double.IsNaN(op.AccuracyM))
+			{
+				a = Math.Max(a, op.AccuracyM);
+			}
+		}
+		return a;
+	}
+
+	private static double[]? ReferencePoint(ICrs crs)
+	{
+		double[] area = crs.AreaOfUse;
+		if (area == null || area.Length < 4 || double.IsNaN(area[0]) || double.IsNaN(area[1]) || double.IsNaN(area[2]) || double.IsNaN(area[3]))
+		{
+			return (crs is CompoundCrs c) ? ReferencePoint(c.Horizontal) : null;
+		}
+		return DatumOperation.Centre(area);
+	}
+
+	/// <summary>Accuracy of the datum shift at the centre of the area of use (source CRS first, else target); NaN = not stated / ballpark.</summary>
+	private static double ReferenceAccuracy(GeodeticDatum a, GeodeticDatum b, ICrs src, ICrs dst, List<string> notes)
+	{
+		double[] reference = ReferencePoint(src) ?? ReferencePoint(dst);
+		double result = 0.0;
+		foreach (GeodeticDatum d in new GeodeticDatum[2] { a, b })
+		{
+			if (d.IsWgs84Compatible)
+			{
+				result = Math.Max(result, EquivalenceAccuracy(d));
+				continue;
+			}
+			if (d.Operations == null || d.Operations.Count == 0)
+			{
+				HelmertShift single = d.ToWgs84;
+				if (single != null && !single.IsIdentity)
+				{
+					notes.Add("Datum shift: " + ((single.Note.Length > 0) ? single.Note : "Helmert"));
+					result = Math.Max(result, double.IsNaN(single.AccuracyM) ? 0.0 : single.AccuracyM);
+				}
+				continue;
+			}
+			DatumOperation op = (reference == null) ? null : d.Resolve(reference[0], reference[1]);
+			if (op == null)
+			{
+				notes.Add("Datum '" + d.Name + "': no known operation covers the centre of the area of use of this CRS, so only a ballpark (zero) shift is available there and the accuracy is not stated; operations that do apply inside their own areas are used wherever a point falls inside one.");
+				result = double.NaN;
+			}
+			else
+			{
+				notes.Add("Datum shift: " + op.Name + " (valid in " + AreaText(op.AreaOfUse) + ")" + (double.IsNaN(op.AccuracyM) ? ", accuracy not stated" : (", accuracy about " + op.AccuracyM.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " m")));
+				result = (double.IsNaN(result) || double.IsNaN(op.AccuracyM)) ? double.NaN : Math.Max(result, op.AccuracyM);
+			}
+		}
+		return result;
+	}
+
+	private static string AreaText(double[] a)
+	{
+		System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+		return "lon " + a[0].ToString("0.##", inv) + ".." + a[2].ToString("0.##", inv) + ", lat " + a[1].ToString("0.##", inv) + ".." + a[3].ToString("0.##", inv);
+	}
+
+	/// <summary>Accuracy of the datum shift at one position (degrees, in the source datum): NaN when the point is covered by no known operation or the operation states none.</summary>
+	public double AccuracyAt(double lonDeg, double latDeg)
+	{
+		if (!_datumChange)
+		{
+			return AccuracyM;
+		}
+		if (_grid != null)
+		{
+			return AccuracyM;
+		}
+		double result = 0.0;
+		GeodeticDatum s = _src.Datum;
+		GeodeticDatum t = _dst.Datum;
+		foreach (GeodeticDatum d in new GeodeticDatum[2] { s, t })
+		{
+			if (d.IsWgs84Compatible)
+			{
+				result = Math.Max(result, EquivalenceAccuracy(d));
+			}
+			else if (d.Operations != null && d.Operations.Count > 0)
+			{
+				DatumOperation op = d.Resolve(lonDeg, latDeg);
+				if (op == null || double.IsNaN(op.AccuracyM))
+				{
+					return double.NaN;
+				}
+				result = Math.Max(result, op.AccuracyM);
+			}
+			else if (d.ToWgs84 != null && !d.ToWgs84.IsIdentity)
+			{
+				result = Math.Max(result, double.IsNaN(d.ToWgs84.AccuracyM) ? 0.0 : d.ToWgs84.AccuracyM);
+			}
+			else if (!d.HasShift)
+			{
+				return double.NaN;
+			}
+		}
+		return result;
+	}
+
+	/// <summary>The datum operation actually used for a position in the source datum (null: ballpark / none).</summary>
+	public DatumOperation? SourceOperationAt(double lonDeg, double latDeg)
+	{
+		return _src.Datum.Resolve(lonDeg, latDeg);
+	}
+
+	private HelmertShift SourceShift(double lon, double lat)
+	{
+		if (!_srcAreaOps)
+		{
+			return _toWgs;
+		}
+		DatumOperation op = _src.Datum.Resolve(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI);
+		return op?.Shift ?? HelmertShift.Identity;
+	}
+
 	private static bool IsNtf(GeodeticDatum d)
 	{
 		return d.Name.StartsWith("Nouvelle Triangulation Francaise", StringComparison.Ordinal);
@@ -170,6 +313,7 @@ public sealed class CrsTransformer
 		if (_datumChange)
 		{
 			bool num = !double.IsNaN(z2) && (_src.Is3D || _dst.Is3D || _vert.ViaEllipsoid);
+			Ellipsoid outEll = _dstEll;
 			double x2;
 			double y2;
 			double z3;
@@ -186,11 +330,34 @@ public sealed class CrsTransformer
 			}
 			else
 			{
-				_srcEll.ToCartesian(lon, lat, double.IsNaN(z2) ? 0.0 : z2, out x2, out y2, out z3);
-				_toWgs.Forward(ref x2, ref y2, ref z3);
-				_fromWgs.Inverse(ref x2, ref y2, ref z3);
+				double hh = double.IsNaN(z2) ? 0.0 : z2;
+				if (_srcAreaOps && _src.Datum.Resolve(lon * 180.0 / Math.PI, lat * 180.0 / Math.PI) == null)
+				{
+					// no known operation covers this point: PROJ's "ballpark geographic offset", the geographic coordinates are kept as they are
+					Ellipsoid.Wgs84.ToCartesian(lon, lat, hh, out x2, out y2, out z3);
+				}
+				else
+				{
+					_srcEll.ToCartesian(lon, lat, hh, out x2, out y2, out z3);
+					SourceShift(lon, lat).Forward(ref x2, ref y2, ref z3);
+				}
+				HelmertShift back = _fromWgs;
+				if (_dstAreaOps)
+				{
+					Ellipsoid.Wgs84.ToGeodetic(x2, y2, z3, out var wl, out var wp, out var _);
+					DatumOperation dop = _dst.Datum.Resolve(wl * 180.0 / Math.PI, wp * 180.0 / Math.PI);
+					if (dop == null)
+					{
+						outEll = Ellipsoid.Wgs84;
+					}
+					back = dop?.Shift ?? HelmertShift.Identity;
+				}
+				if (!ReferenceEquals(outEll, Ellipsoid.Wgs84) || !_dstAreaOps)
+				{
+					back.Inverse(ref x2, ref y2, ref z3);
+				}
 			}
-			_dstEll.ToGeodetic(x2, y2, z3, out lon, out lat, out var h2);
+			outEll.ToGeodetic(x2, y2, z3, out lon, out lat, out var h2);
 			if (num)
 			{
 				z2 = h2;

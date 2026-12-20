@@ -36,12 +36,6 @@ public static class AnyPlaceMessages
 		return new Msg("W1044", Severity.Warn, "This step needs the internet and was not started because online access is off.", host, "Switch on online access in the settings (Online data), or load files yourself.");
 	}
 
-	/// <summary>A single letter N or S after a UTM zone number was read as the hemisphere.</summary>
-	public static Msg W1123(string letter, string hemisphere)
-	{
-		return new Msg("W1123", Severity.Warn, "The letter " + letter + " after the UTM zone was read as the " + hemisphere + " hemisphere, not as a latitude band.", letter, "Write the word north or south (for example UTM 53 south 500000 4000000) to be explicit; the latitude bands N and S are not used in this form.");
-	}
-
 	/// <summary>A data service gave an answer that cannot be used.</summary>
 	public static Msg E1045(string provider, string why)
 	{
