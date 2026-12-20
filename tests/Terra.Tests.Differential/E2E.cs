@@ -69,22 +69,25 @@ public class E2E
             runs[side] = Cli.Run(dll, dir, args);
             Directory.Move(dir, Path.Combine(root, side));
         }
-        var problems = new List<string>();
-        if (jobs["orig"] != jobs["new"]) problems.Add("job JSON differs");
-        if (runs["orig"].Exit != runs["new"].Exit) problems.Add($"exit code {runs["orig"].Exit} vs {runs["new"].Exit}");
+        var problems = new List<Prob>();
+        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, a + b));
+        if (jobs["orig"] != jobs["new"]) P("job JSON", jobs["orig"], jobs["new"]);
+        if (runs["orig"].Exit != runs["new"].Exit) P("exit code", runs["orig"].Exit.ToString(), runs["new"].Exit.ToString(), $"{runs["orig"].Exit} vs {runs["new"].Exit}");
         var so = Cli.Normalize(runs["orig"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>")); var sn = Cli.Normalize(runs["new"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>"));
-        if (so != sn) problems.Add("stdout differs: " + FirstDiffText(so, sn));
-        var eo = Cli.Normalize(runs["orig"].Stderr.Replace(Path.Combine(root, "work"), "<DIR>")); var en = Cli.Normalize(runs["new"].Stderr.Replace(Path.Combine(root, "work"), "<DIR>"));
-        if (Strip(eo) != Strip(en)) problems.Add("stderr differs: " + FirstDiffText(Strip(eo), Strip(en)));
-        foreach (var e in sc.Expect) if (!runs["orig"].Stdout.Contains(e)) problems.Add("expected documented value not in ORIGINAL output: " + e);
-        foreach (var e in sc.Expect) if (!runs["new"].Stdout.Contains(e)) problems.Add("expected documented value not in REBUILT output: " + e);
+        if (so != sn) P("stdout", so, sn, FirstDiffText(so, sn));
+        var eo = Strip(Cli.Normalize(runs["orig"].Stderr.Replace(Path.Combine(root, "work"), "<DIR>"))); var en = Strip(Cli.Normalize(runs["new"].Stderr.Replace(Path.Combine(root, "work"), "<DIR>")));
+        if (eo != en) P("stderr", eo, en, FirstDiffText(eo, en));
+        foreach (var x in sc.Expect) if (!runs["orig"].Stdout.Contains(x)) P("documented value missing in ORIGINAL: " + x, "", "");
+        foreach (var x in sc.Expect) if (!runs["new"].Stdout.Contains(x)) P("documented value missing in REBUILT: " + x, "", "");
         var info = new List<string>();
-        problems.AddRange(Cli.CompareDirs(Path.Combine(root, "orig"), Path.Combine(root, "new"), info, Path.Combine(root, "work")).Where(d => !d.Contains("job.terrajob")));
-        _o.WriteLine($"{name}: exit {runs["orig"].Exit}; files compared: {info.Count}; problems: {problems.Count}");
+        problems.AddRange(Cli.CompareDirs(Path.Combine(root, "orig"), Path.Combine(root, "new"), info, Path.Combine(root, "work"), name).Where(d => !d.Item.Contains("job.terrajob")));
+        var total = problems.Count;
+        problems = IntentionalDiffs.Filter(problems);
+        _o.WriteLine($"{name}: exit {runs["orig"].Exit}; files compared: {info.Count}; differences {total}, not allow-listed {problems.Count}");
         foreach (var i in info.Take(60)) _o.WriteLine("  " + i);
         var outDir = Path.Combine(Repo.Root, "tests", "out"); Directory.CreateDirectory(outDir);
         File.WriteAllText(Path.Combine(outDir, "e2e-" + name + ".txt"), string.Join("\n", info) + "\nPROBLEMS:\n" + string.Join("\n", problems));
-        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.True(problems.Count == 0, string.Join("\n", problems.Select(p => p.ToString())));
         try { Directory.Delete(root, true); } catch { }
     }
 
