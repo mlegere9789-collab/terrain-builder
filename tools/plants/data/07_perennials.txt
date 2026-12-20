@@ -173,7 +173,7 @@ caryophyllus|Carnation|Oeillet des fleuristes|n=MED;z=6-9
 chinensis|China pink|Oeillet de Chine|n=EAS;f=biennial;h=2;z=3-8
 superbus|Large pink|Oeillet superbe|n=EUR;h=3;z=3-8
 alpinus|Alpine pink|Oeillet des Alpes|n=EUR;h=1;z=3-8
-armeria|Deptford pink|Oeillet velu|n=EUR;f=annual;h=3;z=3-8
+armeria|Deptford pink|Oeillet velu|n=EUR;f=annual;h=3
 @Dicentra|Papaveraceae|perennial|3|3-9|OC+CC|EAS|M|PS|S|3|2|sp|pink|shade-loving,toxic,cottage|-|H
 spectabilis|Bleeding heart|Cœur-de-Marie|z=3-9
 eximia|Fringed bleeding heart|Dicentra éxime|n=NAM;h=2;z=3-9
@@ -487,7 +487,7 @@ rhoeas|Field poppy|Coquelicot|n=EUR,MED,WAS;f=annual;h=3;z=1-13;t=+weedy
 commutatum|Ladybird poppy|Pavot de Mésopotamie|n=WAS;f=annual;h=3;z=1-13
 atlanticum|Atlas poppy|Pavot de l'Atlas|n=MED;h=3;z=5-9;c=orange
 alpinum|Alpine poppy|Pavot des Alpes|n=EUR;h=1;z=3-8
-radicatum|Arctic poppy|Pavot arctique|n=BOR;h=1;z=1-5;c=yellow
+radicatum|Arctic poppy|Pavot arctique|n=BOR;h=1;z=1-5;c=yellow;k=PO+SA
 @Penstemon|Plantaginaceae|perennial|3|3-9|ST+CC+AR+MD|NAM|D|F|F|3|3|su|red|drought-tolerant,hummingbird,cut-flower|-|H
 digitalis|Foxglove beardtongue|Penstemon digitale|n=NAM;z=3-8;c=white;h=4
 barbatus|Beardlip penstemon|Penstemon barbu|n=NAM;z=3-9;c=red
@@ -616,7 +616,7 @@ x lempergii|Lemperg's soapwort|Saponaire de Lemperg|n=EUR;z=5-8
 x urbium|London pride|Désespoir des peintres|n=EUR;h=2;z=6-8
 stolonifera|Strawberry begonia|Saxifrage stolonifère|n=EAS;h=2;z=6-9;i=NAM
 paniculata|Encrusted saxifrage|Saxifrage paniculée|n=EUR;z=2-7
-oppositifolia|Purple saxifrage|Saxifrage à feuilles opposées|n=EUR,BOR;z=2-6
+oppositifolia|Purple saxifrage|Saxifrage à feuilles opposées|n=EUR,BOR;z=1-6;k=PO+SA+OC
 fortunei|Fortune's saxifrage|Saxifrage de Fortune|n=EAS;h=2;z=5-8;b=au
 @Scabiosa|Caprifoliaceae|perennial|3|3-9|OC+CC+MD|EUR|D|F|F|3|3|su|blue|cut-flower,drought-tolerant,meadow|-|H
 columbaria|Small scabious|Scabieuse colombaire|n=EUR;z=4-9
@@ -633,7 +633,7 @@ uniflora|Sea campion|Silène maritime|n=EUR;h=2;z=3-8;t=+coastal
 armeria|Sweet William catchfly|Silène arméria|n=EUR;f=annual;h=3;z=1-13
 schafta|Moss campion|Silène de Schafta|n=WAS;h=1;z=4-8
 virginica|Fire pink|Silène de Virginie|n=NAM;h=2;z=4-8;c=red
-acaulis|Moss campion (alpine)|Silène acaule|n=EUR,BOR;h=1;z=2-6
+acaulis|Moss campion (alpine)|Silène acaule|n=EUR,BOR;h=1;z=1-6;k=PO+SA+OC
 @Sisyrinchium|Iridaceae|perennial|2|3-9|OC+CC+ST+MD|NAM|M|FP|M|3|2|sp|blue|rock,cottage,evergreen|-|M
 angustifolium|Blue-eyed grass|Bermudienne à feuilles étroites|z=3-9
 striatum|Satin flower|Bermudienne striée|n=SAN;z=7-9;c=yellow
@@ -715,7 +715,7 @@ difformis|Intermediate periwinkle|Pervenche à fleurs inégales|n=MED;h=2;z=7-9
 @Viola|Violaceae|perennial|1|3-9|OC+CC+MD|EUR|M|PS|M|3|2|sp|purple|groundcover,fragrant,edible-flower,self-seeding|-|H
 odorata|Sweet violet|Violette odorante|n=EUR,MED;z=4-9
 cornuta|Horned violet|Violette cornue|n=EUR;z=5-9
-tricolor|Wild pansy|Pensée sauvage|n=EUR;f=annual;h=1;z=3-8
+tricolor|Wild pansy|Pensée sauvage|n=EUR;f=annual;h=1
 x wittrockiana|Garden pansy|Pensée des jardins|n=EUR;f=annual;h=1;z=1-13;c=mixed
 labradorica|Labrador violet|Violette du Labrador|n=NAM;z=3-8
 sororia|Common blue violet|Violette sororia|n=NAM;z=3-9

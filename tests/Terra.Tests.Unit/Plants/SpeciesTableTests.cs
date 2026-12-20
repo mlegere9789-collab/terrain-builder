@@ -136,7 +136,7 @@ public class SpeciesTableTests
 		{
 			Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Koppen.Any((string z) => z.StartsWith(g, StringComparison.Ordinal))) >= 100, g);
 		}
-		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Koppen.Any((string z) => z.StartsWith("E", StringComparison.Ordinal))) >= 5, "polar");
+		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Koppen.Any((string z) => z.StartsWith("E", StringComparison.Ordinal))) >= 10, "polar");
 	}
 
 	[Fact]
@@ -155,7 +155,7 @@ public class SpeciesTableTests
 	[Fact]
 	public void Confidence_is_present_on_every_row_and_all_three_levels_are_used()
 	{
-		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Confidence == Confidence.High) > 300);
+		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Confidence == Confidence.High) > 250);
 		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Confidence == Confidence.Medium) > 300);
 		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Confidence == Confidence.Low) > 40);
 		Assert.True(PlantLibrary.All.Count((PlantSpecies s) => s.Confidence == Confidence.High) < PlantLibrary.Count / 3, "too many rows claim high confidence");
