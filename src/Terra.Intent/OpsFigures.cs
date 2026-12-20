@@ -157,11 +157,48 @@ internal static class PersonReader
 					("bench", "On a bench", "Sur un banc", "activity", "SitBench"), ("chair", "On a chair", "Sur une chaise", "activity", "SitChair"), ("ground", "On the ground", "Par terre", "activity", "SitGround"));
 				return p;
 			}
+			if (NegatedActivityCue(c, af, al) >= 0 && !removal)
+			{
+				// "a person who is not walking" says what the person does not do, not what the person does: ask
+				List<(string id, string en, string fr, string slot, string value)> options = new List<(string id, string en, string fr, string slot, string value)>();
+				if (act != FigureActivity.Stand)
+				{
+					options.Add(("stand", "Standing", "Debout", "activity", "Stand"));
+				}
+				if (act != FigureActivity.SitBench)
+				{
+					options.Add(("bench", "Sitting on a bench", "Assis sur un banc", "activity", "SitBench"));
+				}
+				if (act != FigureActivity.SitChair)
+				{
+					options.Add(("chair", "Sitting on a chair", "Assis sur une chaise", "activity", "SitChair"));
+				}
+				if (act != FigureActivity.Walk)
+				{
+					options.Add(("walk", "Walking", "En marche", "activity", "Walk"));
+				}
+				p.Question = OpHelp.Choose("not-activity", "You said what the person does not do. What should the person do instead?", "Vous avez dit ce que la personne ne fait pas. Que doit-elle faire à la place ?", options.ToArray());
+				return p;
+			}
 			p.Set["activity"] = act.ToString();
 			c.Consume(af, al);
 		}
 		ReadClothes(c, p, removal);
 		return p;
+	}
+
+	/// <summary>The index of a "not" / "ne ... pas" that negates the activity found at first..last, or -1.</summary>
+	private static int NegatedActivityCue(Clause c, int first, int last)
+	{
+		for (int k = first - 1; k >= 0 && k >= first - 3; k--)
+		{
+			string f = c.Fold(k);
+			if (c.Toks[k].Kind == TokKind.Word && (f == "not" || f == "never" || f == "isn't" || f == "isnt" || f == "doesn't" || f == "aren't" || f == "ne" || f == "n"))
+			{
+				return k;
+			}
+		}
+		return last + 1 < c.Toks.Count && (c.Fold(last + 1) == "pas" || c.Fold(last + 1) == "jamais") ? first : -1;
 	}
 
 	private static bool IsClothesColour(string f) => Lex.ClothesColours.ContainsKey(f);
