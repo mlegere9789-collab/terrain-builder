@@ -3913,7 +3913,8 @@
     "Terra.Tests.Fix.AppControlTests.TheSigningScript_addsThePathAtTheEndWhenTheCommandHasNoPlaceholder_andHandlesSpacesInPaths",
     "Terra.Tests.Fix.AppControlTests.TheSigningScript_runsTheCommandOncePerTerrainFile_andNeverOnThirdPartyFiles",
     "Terra.Tests.Fix.AppControlTests.TheSigningScript_stopsWhenTheSigningCommandOrTheVerifyCommandFails",
-    "Terra.Tests.Fix.AppControlTests.TheSigningScript_withNoCommand_changesNothing_andSaysThePackageIsUnsigned"
+    "Terra.Tests.Fix.AppControlTests.TheSigningScript_withNoCommand_changesNothing_andSaysThePackageIsUnsigned",
+    "Terra.Tests.Fix.AppControlTests.AMissingOrBrokenDataFileOfTheUserIsNotALibraryLoadFailure_butAMissingLibraryIs"
    ]
   },
   {

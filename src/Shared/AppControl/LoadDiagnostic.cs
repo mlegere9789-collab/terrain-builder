@@ -82,18 +82,47 @@ namespace Terra.AppControl
 			return best;
 		}
 
-		/// <summary>True for exceptions that mean "an assembly could not be loaded" (the diagnostic is meant for these).</summary>
+		/// <summary>
+		/// True for exceptions that mean "an assembly could not be loaded" (the diagnostic is meant for these). A FileNotFoundException or BadImageFormatException about a data file
+		/// of the user (a tile, a photo) is not one: only those that name an assembly (a name with ", Version=" or a program file extension) count.
+		/// </summary>
 		public static bool IsLoadFailure(Exception ex)
 		{
 			int guard = 0;
 			for (Exception e = ex; e != null && guard < 8; e = e.InnerException, guard++)
 			{
-				if (e is FileLoadException || e is FileNotFoundException || e is BadImageFormatException || e is TypeLoadException || e is System.Reflection.ReflectionTypeLoadException)
+				if (e is FileLoadException || e is TypeLoadException || e is System.Reflection.ReflectionTypeLoadException)
+				{
+					return true;
+				}
+				if ((e is FileNotFoundException || e is BadImageFormatException) && NamesAnAssembly(e))
 				{
 					return true;
 				}
 			}
 			return false;
+		}
+
+		private static bool NamesAnAssembly(Exception e)
+		{
+			string name = null;
+			FileNotFoundException fn = e as FileNotFoundException;
+			BadImageFormatException bi = e as BadImageFormatException;
+			if (fn != null)
+			{
+				name = fn.FileName;
+			}
+			else if (bi != null)
+			{
+				name = bi.FileName;
+			}
+			string text = ((name ?? "") + " " + (e.Message ?? "")).ToLowerInvariant();
+			if (text.IndexOf(", version=", StringComparison.Ordinal) >= 0 || text.IndexOf("could not load file or assembly", StringComparison.Ordinal) >= 0 || text.IndexOf("impossible de charger le fichier ou l'assembly", StringComparison.Ordinal) >= 0)
+			{
+				return true;
+			}
+			string ext = string.IsNullOrEmpty(name) ? "" : Path.GetExtension(name).ToLowerInvariant();
+			return ext == ".dll" || ext == ".rhp" || ext == ".gha" || ext == ".exe";
 		}
 
 		/// <summary>The name of the file the exception is about, when it says (FileLoadException, FileNotFoundException and BadImageFormatException carry it).</summary>

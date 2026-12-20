@@ -86,6 +86,14 @@ public abstract class TerraCommand : Command
 			TerraPlugin.Log(ex2.Msg.ToString());
 			return (Result)3;
 		}
+		catch (Exception ex3) when (Terra.AppControl.LoadDiagnostic.IsLoadFailure(ex3))
+		{
+			// a library of Terrain Builder that Windows or the installation refused at first use: say what happened and what to do, with a report
+			System.Reflection.Assembly me = typeof(TerraCommand).Assembly;
+			RhinoApp.WriteLine(Terra.AppControl.LoadDiagnostic.Handle(Terra.AppControl.LoadDiagnostic.FolderOf(me), ex3, Rhino.ApplicationSettings.AppearanceSettings.LanguageIdentifier == 1036, Terra.AppControl.LoadDiagnostic.VersionOf(me)));
+			TerraPlugin.Log("library could not be loaded: " + ex3);
+			return (Result)3;
+		}
 		catch (Exception ex3)
 		{
 			RhinoApp.WriteLine("Unexpected error (details are in the log, see TerrainSettings > Log): " + ex3.Message);

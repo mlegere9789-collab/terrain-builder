@@ -398,6 +398,18 @@ public class AppControlTests : IDisposable
 		Assert.Equal("", LoadDiagnostic.FileOf(new InvalidOperationException("x")));
 	}
 
+	[Fact]
+	public void AMissingOrBrokenDataFileOfTheUserIsNotALibraryLoadFailure_butAMissingLibraryIs()
+	{
+		Assert.False(LoadDiagnostic.IsLoadFailure(new FileNotFoundException("Could not find file 'C:\\tiles\\a.tif'.", "C:\\tiles\\a.tif")));
+		Assert.False(LoadDiagnostic.IsLoadFailure(new BadImageFormatException("not a valid image", "photo.jpg")));
+		Assert.True(LoadDiagnostic.IsLoadFailure(new FileNotFoundException("Could not load file or assembly 'Terra.Sun, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. The system cannot find the file specified.", "Terra.Sun, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null")));
+		Assert.True(LoadDiagnostic.IsLoadFailure(new FileNotFoundException("not found", "Terra.Sun.dll")));
+		Assert.True(LoadDiagnostic.IsLoadFailure(new BadImageFormatException("bad", "Terra.Sun.dll")));
+		Assert.True(LoadDiagnostic.IsLoadFailure(new FileLoadException("x", "Terra.Core")));
+		Assert.True(LoadDiagnostic.IsLoadFailure(new FileNotFoundException("Impossible de charger le fichier ou l'assembly 'Terra.Sun'.", "Terra.Sun")));
+	}
+
 	private string Folder(bool signed)
 	{
 		string d = Path.Combine(_dir, "plug-" + Guid.NewGuid().ToString("N").Substring(0, 6));
@@ -523,6 +535,7 @@ public class AppControlTests : IDisposable
 		string cmd = SourceTree.Code(SourceTree.Path_("src/Terra.Plugin/Terra.Plugin/TerraCommand.cs"));
 		Assert.Contains("LoadDiagnostic.IsLoadFailure(ex)", cmd);
 		Assert.Contains("RunGuarded(", cmd);
+		Assert.Contains("catch (Exception ex3) when (Terra.AppControl.LoadDiagnostic.IsLoadFailure(ex3))", cmd); // a library refused at first use inside a command
 		Assert.Contains("class TerrainDiagnose", SourceTree.Read("src/Terra.Plugin/Terra.Plugin/TerrainDiagnose.cs"));
 		foreach (string lang in new[] { "en", "fr" })
 		{

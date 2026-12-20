@@ -99,7 +99,7 @@ public class RebuildDocTextTests
 		{
 			string text = SourceTree.Code(f);
 			string name = SourceTree.Name(f);
-			if (name == "DocStateUndo.cs") continue;
+			if (name == "DocStateUndo.cs" || name == "RhinoPlanRecorder.cs") continue; // the undo helpers write the text back themselves
 			int w = Regex.Matches(text, @"Strings\.(SetString|Delete)\(").Count;
 			if (w == 0) continue;
 			writes += w;
