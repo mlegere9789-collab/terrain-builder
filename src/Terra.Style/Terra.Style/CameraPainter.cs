@@ -33,7 +33,6 @@ public sealed class CameraPainter : IPixelPainter
 	{
 		int[] tris2 = tris;
 		double[] verts2 = verts;
-		base._002Ector();
 		CameraPainter cameraPainter = this;
 		_photos = photos;
 		_verts = verts2;

@@ -23,7 +23,6 @@ public sealed class DepthBuffer
 	public DepthBuffer(CameraModel cam, double[] verts, int[] tris, int triCount, int maxSide = 2048)
 	{
 		CameraModel cam2 = cam;
-		base._002Ector();
 		_scale = Math.Min(1.0, (double)maxSide / (double)Math.Max(cam2.Width, cam2.Height));
 		_w = Math.Max(1, (int)Math.Ceiling((double)cam2.Width * _scale));
 		_h = Math.Max(1, (int)Math.Ceiling((double)cam2.Height * _scale));

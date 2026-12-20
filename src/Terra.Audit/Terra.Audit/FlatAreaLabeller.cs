@@ -147,7 +147,7 @@ public static class FlatAreaLabeller
 				}
 			}
 		}
-		Dictionary<int, (long, double, double, double, double, SortedSet<string>, double)> dictionary = new Dictionary<int, (long, double, double, double, double, SortedSet<string>, double)>();
+		Dictionary<int, (long nodes, double x0, double y0, double x1, double y1, SortedSet<string> tiles, double cell)> dictionary = new Dictionary<int, (long nodes, double x0, double y0, double x1, double y1, SortedSet<string> tiles, double cell)>();
 		for (int n = 0; n < list.Count; n++)
 		{
 			GridInfo grid3 = list[n].Grid;

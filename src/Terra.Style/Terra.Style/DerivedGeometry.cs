@@ -84,7 +84,7 @@ public static class DerivedGeometry
 				return (pa.x + num4 * (pb.x - pa.x), pa.y + num4 * (pb.y - pa.y), pa.z + num4 * (pb.z - pa.z));
 			}
 		}
-		List<(double, double)> item3 = (from p in list2.SelectMany<((double, double, double), (double, double, double)), (double, double, double)>((((double x, double y, double z) a, (double x, double y, double z) b) s) => new(double, double, double)[2] { s.a, s.b }).OrderBy(Along).ToList()
+		List<(double, double)> item3 = (from p in list2.SelectMany<((double x, double y, double z), (double x, double y, double z)), (double x, double y, double z)>((((double x, double y, double z) a, (double x, double y, double z) b) s) => new(double x, double y, double z)[2] { s.a, s.b }).OrderBy(Along).ToList()
 			select (Along(p), z: p.z)).ToList();
 		return (lines: list2.Select<((double, double, double), (double, double, double)), Polyline>((((double x, double y, double z) a, (double x, double y, double z) b) s) => new Polyline(0.0, IsIndex: false, new List<(double, double, double)> { s.a, s.b }, Closed: false)).ToList(), profile: item3);
 		double Along((double x, double y, double z) p)
