@@ -116,7 +116,7 @@ canadensis|Canada wildrye|Élyme du Canada|n=NAM;h=4;z=3-9
 @Imperata|Poaceae|grass|3|5-9|ST+TR|EAS|M|F|F|1|2|su|white|ornamental-grass,invasive-risk|-|H
 cylindrica|Japanese blood grass|Herbe du Japon rouge|n=EAS;z=5-9;t=+red-foliage;i=NAM,AUS
 @Arundo|Poaceae|grass|6|6-10|MD+ST+AR|MED|W|F|F|1|2|su|brown|architectural,wet-tolerant,invasive-risk|-|H
-donax|Giant reed|Canne de Provence|n=MED;z=6-10;i=NAM,AUS,AFS,SAN,MED
+donax|Giant reed|Canne de Provence|n=MED;z=6-10;i=NAM,AUS,AFS,SAN
 @Phragmites|Poaceae|grass|6|3-10|OC+CC+MD+ST|COS|W|F|F|1|3|su|brown|wet-tolerant,architectural,aquatic-edge|-|H
 australis|Common reed|Roseau commun|n=COS;z=3-10;i=NAM
 @Typha|Typhaceae|aquatic|5|3-10|OC+CC+MD+ST+TR|COS|W|F|F|1|3|su|brown|aquatic,wet-tolerant,wildlife|-|H

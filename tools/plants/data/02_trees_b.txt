@@ -139,7 +139,7 @@ laurifolia|Laurel oak||n=NAM;z=7-10;k=ST;t=+semi-evergreen
 ilex|Holm oak|Chêne vert|n=MED;z=7-10;k=MD+OC+ST;w=D;t=-deciduous,+evergreen
 suber|Cork oak|Chêne-liège|n=MED;z=8-10;k=MD+OC;w=D;t=-deciduous,+evergreen,cork
 coccifera|Kermes oak|Chêne kermès|n=MED;h=4;z=7-10;f=shrub;k=MD;w=D;t=-deciduous,+evergreen
-cerris|Turkey oak|Chêne chevelu|n=MED,EUR,WAS;z=6-8;k=MD+OC+ST;w=D;i=EUR
+cerris|Turkey oak|Chêne chevelu|n=MED,WAS;z=6-8;k=MD+OC+ST;w=D;i=EUR
 pubescens|Downy oak|Chêne pubescent|n=MED,EUR;z=5-9;k=MD+OC+CC
 frainetto|Hungarian oak|Chêne de Hongrie|n=EUR,MED;z=5-8
 pyrenaica|Pyrenean oak|Chêne tauzin|n=MED,EUR;z=6-9;k=MD+OC

@@ -18,7 +18,7 @@ globulus|Blue gum|Eucalyptus commun|z=8-10;k=MD+OC+ST;i=MED,AFS,SAN,NAM
 camaldulensis|River red gum|Eucalyptus rouge|z=8-11;k=AR+MD+ST+TR;w=M;i=MED,AFS,NAM
 viminalis|Manna gum||z=8-10;k=OC+MD
 gunnii|Cider gum|Gommier cidre|n=AUS;h=6;z=7-10;k=OC+MD;t=+grey-foliage
-pauciflora|Snow gum|Gommier des neiges|n=AUS;h=5;z=7-9;k=OC+SA
+pauciflora|Snow gum|Gommier des neiges|n=AUS;h=5;z=7-9;k=OC
 niphophila|Alpine snow gum||n=AUS;h=5;z=7-9;k=OC;t=+snake-bark
 dalrympleana|Mountain gum||z=7-9;k=OC;t=+peeling-bark
 citriodora|Lemon-scented gum||n=AUS;z=9-11;k=ST+TR;t=+fragrant-leaf
@@ -139,7 +139,7 @@ campanulata|African tulip tree|Tulipier du Gabon|z=10-12;i=PAC,SAT,CAM,AUS
 @Grevillea|Proteaceae|tree|6|9-11|OC+MD+ST|AUS|M|F|F|3|3|sp|yellow|evergreen,ornamental,shade-tree|-|H
 robusta|Silky oak||z=9-11;k=OC+ST+TR+MD;i=AFS,PAC
 @Lagerstroemia|Lythraceae|tree|4|7-10|ST+MD+OC+TR|SAS|M|F|M|2|1|su|pink|deciduous,ornamental,small-tree|-|H
-indica|Crape myrtle|Lilas des Indes|z=7-10;n=EAS,SAS;h=4;f=shrub
+indica|Crape myrtle|Lilas des Indes|z=7-10;n=EAS,SAS;h=4
 speciosa|Queen's crape myrtle||n=SAS,SEA;h=5;z=10-12;k=TR;f=tree
 fauriei|Japanese crape myrtle||n=EAS;h=5;z=6-9;f=tree
 @Quillaja|Quillajaceae|tree|5|8-10|MD+OC|SAN|D|F|S|3|2|su|white|evergreen,drought-tolerant|-|M
@@ -270,8 +270,8 @@ alba|White frangipani|Frangipanier blanc|z=10-12
 @Nothofagus|Nothofagaceae|tree|7|7-9|OC+MD+SA|SAN|W|FP|M|1|3|sp|green|shade-tree,long-lived|-|M
 obliqua|Roble|Roble|z=7-9;t=+deciduous;k=OC
 dombeyi|Coigüe|Coigüe|z=8-9;t=+evergreen;k=OC
-antarctica|Ñire|Ñire|h=5;z=6-8;t=+deciduous;k=OC+SA
-pumilio|Lenga|Lenga|z=6-8;t=+deciduous;k=OC+SA
+antarctica|Ñire|Ñire|h=5;z=6-8;t=+deciduous;k=OC
+pumilio|Lenga|Lenga|z=6-8;t=+deciduous;k=OC
 alpina|Rauli|Rauli|z=7-9;t=+deciduous;k=OC
 cunninghamii|Myrtle beech||n=AUS;z=8-9;t=+evergreen;k=OC
 menziesii|Silver beech||n=NZL;z=7-9;t=+evergreen;k=OC

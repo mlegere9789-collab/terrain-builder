@@ -507,7 +507,7 @@ virginiana|Jumpseed|Renouée de Virginie|n=NAM;h=3;z=3-8;s=PS
 @Reynoutria|Polygonaceae|perennial|5|3-9|OC+CC+ST|EAS|M|FP|F|3|3|su|white|weedy,invasive-risk|-|H
 japonica|Japanese knotweed|Renouée du Japon|z=3-9;i=EUR,NAM,AUS,NZL
 sachalinensis|Giant knotweed|Renouée de Sakhaline|n=EAS;h=6;z=3-8;i=EUR,NAM
-x bohemica|Bohemian knotweed|Renouée de Bohême|n=EUR;z=3-9;i=EUR,NAM
+x bohemica|Bohemian knotweed|Renouée de Bohême|n=EAS;z=3-9;i=EUR,NAM
 @Phlox|Polemoniaceae|perennial|3|3-9|OC+CC+ST|NAM|M|FP|M|3|3|su|pink|fragrant,cut-flower,cottage|-|H
 paniculata|Garden phlox|Phlox paniculé|z=3-8;h=4
 subulata|Moss phlox|Phlox mousse|h=1;z=3-9;t=+groundcover,evergreen;b=sp

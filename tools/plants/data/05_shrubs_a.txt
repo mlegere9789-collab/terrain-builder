@@ -175,7 +175,7 @@ catawbiense|Catawba rhododendron|Rhododendron de Catawba|n=NAM;z=4-8;c=purple
 maximum|Rosebay rhododendron|Rhododendron maximum|n=NAM;h=5;z=3-7;c=white;b=su
 macrophyllum|Pacific rhododendron|Rhododendron du Pacifique|n=NAM;h=5;z=6-8;k=OC
 occidentale|Western azalea|Azalée occidentale|n=NAM;z=6-9;t=+deciduous;c=white
-luteum|Yellow azalea|Azalée jaune|n=WAS,EUR;z=5-8;t=+deciduous,fragrant,toxic;c=yellow;i=EUR
+luteum|Yellow azalea|Azalée jaune|n=WAS;z=5-8;t=+deciduous,fragrant,toxic;c=yellow;i=EUR
 japonicum|Japanese azalea|Azalée du Japon|n=EAS;z=5-8;t=+deciduous;c=orange
 molle|Chinese azalea|Azalée de Chine|n=EAS;z=5-8;t=+deciduous;c=yellow
 mucronulatum|Korean rhododendron|Rhododendron de Corée|n=EAS;z=4-7;t=+deciduous;b=wi;c=pink

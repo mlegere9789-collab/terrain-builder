@@ -40,6 +40,17 @@ CROPKINDS = set('veg herb fruit nut grain pulse'.split())
 KINDMAP = {'veg': 'vegetable', 'herb': 'herb', 'fruit': 'fruit', 'nut': 'nut', 'grain': 'grain', 'pulse': 'pulse'}
 
 
+PROBLEMS = []
+
+
+def soft(msg):
+    """A data problem: stops the build, or, with LINT=1, is collected so that all can be fixed in one pass."""
+    if os.environ.get('LINT'):
+        PROBLEMS.append(msg)
+    else:
+        die(msg)
+
+
 def die(msg):
     sys.stderr.write('ERROR: ' + msg + '\n')
     sys.exit(1)
@@ -110,6 +121,31 @@ def crop(spec, where):
     if days not in ('0', '1', '2', '3', '4'):
         die('%s: crop days class %r' % (where, days))
     return '%s:%s:%s:%s:%s' % (KINDMAP[kind], season, frost, method, days)
+
+
+def consistent(klist, zlo, zhi, form):
+    """True when the climate classes and the hardiness range do not contradict each other."""
+    if form in ('annual', 'biennial'):
+        return True
+    if zlo >= 8 and any(z[0] in 'DE' for z in klist):
+        return False
+    if zlo >= 6 and any(z[0] == 'E' or z in ('Dfc', 'Dfd', 'Dwc', 'Dwd', 'Dsc', 'Dsd') for z in klist):
+        return False
+    return True
+
+
+def consistent_climates(klist, zlo, zhi, form):
+    """Drops the classes a plant cannot grow in because of its cold limit, so the two fields agree. Never leaves the list empty."""
+    if form in ('annual', 'biennial'):
+        return klist
+    out = list(klist)
+    if zlo >= 8:
+        out = [z for z in out if z[0] not in 'DE']
+    elif zlo >= 6:
+        out = [z for z in out if not (z[0] == 'E' or z in ('Dfc', 'Dfd', 'Dwc', 'Dwd', 'Dsc', 'Dsd'))]
+    if zhi <= 6:
+        out = [z for z in out if z[0] != 'A']
+    return out if out else list(klist)
 
 
 def slug(latin):
@@ -243,9 +279,18 @@ def main():
             if not 1 <= hc <= 8:
                 die('%s: height class' % where)
             zlo, zhi = zones(ov['z'], where) if 'z' in ov else (g['zlo'], g['zhi'])
-            k = ','.join(expand_climates(ov['k'], where)) if 'k' in ov else g['k']
+            if form == 'annual' and 'z' not in ov:
+                zlo, zhi = 1, 13  # an annual is grown as an annual in any hardiness zone
+            k_list = expand_climates(ov['k'], where) if 'k' in ov else g['k'].split(',')
+            if 'k' not in ov:
+                k_list = consistent_climates(k_list, zlo, zhi, form)
+            elif not consistent(k_list, zlo, zhi, form):
+                soft('%s: climate list contradicts the hardiness zones %d-%d' % (where, zlo, zhi))
+            k = ','.join(k_list)
             n = regions(ov['n'], where) if 'n' in ov else g['n']
             inv = regions(ov.get('i', '-'), where)
+            if inv != '-' and set(n.split(',')) & set(inv.split(',')):
+                soft('%s: a plant cannot be native and invasive in the same region (%s)' % (where, latin))
             w = ov.get('w', g['w'])
             s = ov.get('s', g['s'])
             gr = ov.get('g', g['g'])
@@ -255,7 +300,7 @@ def main():
             col = ov.get('c', g['c'])
             tags = apply_tags(g['t'], ov['t']) if 't' in ov else list(g['t'])
             cr = crop(ov['r'], where) if 'r' in ov else g['r']
-            q = ov.get('q', g['q'])
+            q = ov['q'] if 'q' in ov else ('M' if g['q'] == 'H' else g['q'])
             if w not in ('D', 'M', 'W') or gr not in ('S', 'M', 'F') or not re.fullmatch(r'[FPS]{1,3}', s):
                 die('%s: bad w/g/s override' % where)
             if col != '-' and col not in COLOURS:
@@ -266,6 +311,19 @@ def main():
             rows[sid] = [sid, latin, g['genus'], g['family'], en, fr, form, str(hc), str(zlo), str(zhi), k, n, inv, w, s, gr,
                          str(poll), str(hab), bl, col, ','.join(tags) if tags else '-', cr, fl, q]
             order.append(sid)
+    # confidence H only for the Terra.Flora trees, crops of a reliable genus and the well known list
+    wk = set()
+    for line in open(os.path.join(SRC, 'well_known.lst'), encoding='utf-8'):
+        line = line.strip()
+        if line and not line.startswith('#'):
+            wk.add(slug(line))
+    missing_wk = [x for x in wk if x not in rows]
+    if missing_wk:
+        die('well_known.lst names not in the table: ' + ', '.join(sorted(missing_wk)))
+    for sid in order:
+        r = rows[sid]
+        if r[23] == 'M' and sid in wk:
+            r[23] = 'H'
     # link Flora tree ids by Latin name
     used = {}
     for sid in order:
@@ -282,6 +340,7 @@ def main():
         r = rows[sid]
         if r[22] != '-':
             used[r[22]] = sid
+            r[23] = 'H'
     all_flora = [c.split('|')[0] for c in open(FLORA, encoding='utf-8').read().split('\n') if c and not c.startswith('#')]
     missing = [f for f in all_flora if f not in used and f != 'id']
     if missing:
@@ -297,6 +356,9 @@ def main():
     forms = {}
     for r in rows.values():
         forms[r[6]] = forms.get(r[6], 0) + 1
+    if PROBLEMS:
+        print('\n'.join(PROBLEMS))
+        sys.exit(1)
     print('species: %d, genera: %d' % (len(rows), len(set(r[2] for r in rows.values()))))
     print('forms: ' + ', '.join('%s %d' % kv for kv in sorted(forms.items())))
     print('flora links: %d' % len(used))

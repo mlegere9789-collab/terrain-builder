@@ -224,7 +224,7 @@ nobilis|Wollemi pine|Pin de Wollemi|z=8-10
 @Podocarpus#conifers|Podocarpaceae|conifer|5|8-11|OC+ST+MD|EAS|M|FP|S|0|3|-|-|evergreen,hedge,ornamental|-|M
 macrophyllus|Buddhist pine|Podocarpus du Japon|z=8-11;t=+hedge,topiary
 totara|Totara||n=NZL;h=6;z=8-10;k=OC
-nivalis|Alpine totara||n=NZL;h=3;f=shrub;z=6-9;k=OC+SA
+nivalis|Alpine totara||n=NZL;h=3;f=shrub;z=6-9;k=OC
 gracilior|African fern pine||n=AFE;z=9-11;k=TR+ST+MD;t=+hedge
 elongatus|Breede River yellowwood||n=AFS;z=9-11;k=MD+ST
 @Dacrycarpus|Podocarpaceae|conifer|7|9-11|OC+ST|NZL|W|F|M|0|3|-|-|evergreen,wet-tolerant|-|L
