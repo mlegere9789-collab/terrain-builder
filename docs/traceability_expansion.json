@@ -199,7 +199,10 @@
     "Terra.Tests.Flora.TreePlacerTests.Grid_covers_the_square_regularly",
     "Terra.Tests.Flora.TreePlacerTests.Grid_skips_holes_and_bad_spacing_is_rejected",
     "Terra.Tests.Flora.TreePlacerTests.Heights_are_within_the_species_range_and_ground_is_sampled",
-    "Terra.Tests.Flora.TreePlacerTests.Trees_over_missing_ground_are_not_planted"
+    "Terra.Tests.Flora.TreePlacerTests.Trees_over_missing_ground_are_not_planted",
+    "Terra.Tests.Flora.ScalingTests.Five_thousand_trees_are_scattered_quickly_and_never_closer_than_asked",
+    "Terra.Tests.Flora.ScalingTests.A_full_area_stops_in_reasonable_time_and_reports_the_rest",
+    "Terra.Tests.Flora.ScalingTests.Zero_spacing_factor_still_works_with_the_hash"
    ]
   },
   {
@@ -250,7 +253,10 @@
     "Terra.Tests.Flora.LawnBuilderTests.Dry_or_cold_lawn_turns_straw_coloured",
     "Terra.Tests.Flora.LawnBuilderTests.Build_is_deterministic_and_seed_changes_the_patchiness",
     "Terra.Tests.Flora.LawnBuilderTests.Random_polygons_build_with_exact_area",
-    "Terra.Tests.Flora.LawnBuilderTests.Bad_inputs_give_the_documented_messages"
+    "Terra.Tests.Flora.LawnBuilderTests.Bad_inputs_give_the_documented_messages",
+    "Terra.Tests.Flora.ScalingTests.Outlines_with_collinear_points_and_huge_offsets_triangulate_exactly",
+    "Terra.Tests.Flora.ScalingTests.A_lawn_at_projected_coordinates_keeps_its_area",
+    "Terra.Tests.Flora.ScalingTests.Lawn_outlines_pasted_closed_with_a_repeated_first_point_are_accepted"
    ]
   },
   {

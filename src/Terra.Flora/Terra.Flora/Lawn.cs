@@ -159,6 +159,9 @@ public static class LawnBuilder
 	public static LawnResult Build(LawnSpec s)
 	{
 		LawnResult res = new LawnResult();
+		// a closed Rhino curve repeats its first point at the end: that is normal input, not an error
+		s.Outer = Poly.Clean(s.Outer);
+		s.Holes = s.Holes.Select((List<Vec2> h) => Poly.Clean(h)).ToList();
 		IList<IList<Vec2>> holes = s.Holes.Select((List<Vec2> h) => (IList<Vec2>)h).ToList();
 		string why = Poly.Validate(s.Outer, holes);
 		if (why != null)

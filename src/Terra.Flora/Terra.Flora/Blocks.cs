@@ -248,6 +248,11 @@ public static class TreePlacer
 	/// <summary>Plants up to count trees at random inside the outline (holes excluded) so that no two crowns are closer than spacingFactor times the sum of their crown radii (0 = may touch centres, 1 = crowns just touch). Trees that do not fit are counted in Skipped.</summary>
 	public static Result Scatter(IList<Vec2> outer, IList<IList<Vec2>> holes, int count, Mix mix, ulong seed, double spacingFactor, Func<double, double, double> ground, IEnumerable<PlantRequest> existing = null)
 	{
+		outer = Poly.Clean(outer);
+		if (holes != null)
+		{
+			holes = holes.Select((IList<Vec2> h) => (IList<Vec2>)Poly.Clean(h)).ToList();
+		}
 		string why = Poly.Validate(outer, holes);
 		if (why != null)
 		{
@@ -265,6 +270,41 @@ public static class TreePlacer
 		{
 			placed.AddRange(existing);
 		}
+		// spatial hash: any conflicting tree lies within one cell of the candidate
+		double maxR = 0;
+		foreach (KeyValuePair<string, double> kv in mix.Species)
+		{
+			TreeSpecies sp = SpeciesLibrary.Get(kv.Key);
+			double hmax = (mix.BaseHeight > 0 ? mix.BaseHeight : sp.HeightMax) * Math.Max(mix.HeightFactorMax, 1.0);
+			maxR = Math.Max(maxR, 0.5 * sp.CrownRatio * Math.Min(hmax, 120.0));
+		}
+		foreach (PlantRequest q in placed)
+		{
+			maxR = Math.Max(maxR, CrownRadius(q));
+		}
+		double cell = Math.Max(1e-6, 2.0 * maxR * Math.Max(spacingFactor, 0.0));
+		Dictionary<long, List<PlantRequest>> grid = new Dictionary<long, List<PlantRequest>>();
+		Func<double, double, long> keyOf = delegate(double x, double y)
+		{
+			long cx = (long)Math.Floor(x / cell);
+			long cy = (long)Math.Floor(y / cell);
+			return (cx & 0xFFFFFFFFL) | (cy << 32);
+		};
+		Action<PlantRequest> put = delegate(PlantRequest t)
+		{
+			long k = keyOf(t.Position.X, t.Position.Y);
+			List<PlantRequest> l;
+			if (!grid.TryGetValue(k, out l))
+			{
+				l = new List<PlantRequest>();
+				grid[k] = l;
+			}
+			l.Add(t);
+		};
+		foreach (PlantRequest q in placed)
+		{
+			put(q);
+		}
 		int attempts = 0;
 		int maxAttempts = Math.Max(2000, count * 60);
 		while (res.Trees.Count < count && attempts++ < maxAttempts)
@@ -281,18 +321,32 @@ public static class TreePlacer
 			}
 			double rc = CrownRadius(c);
 			bool ok = true;
-			foreach (PlantRequest q in placed)
+			long cx0 = (long)Math.Floor(c.Position.X / cell);
+			long cy0 = (long)Math.Floor(c.Position.Y / cell);
+			for (long dx = -1; dx <= 1 && ok; dx++)
 			{
-				double d = Math.Sqrt((q.Position.X - c.Position.X) * (q.Position.X - c.Position.X) + (q.Position.Y - c.Position.Y) * (q.Position.Y - c.Position.Y));
-				if (d < spacingFactor * (rc + CrownRadius(q)))
+				for (long dy = -1; dy <= 1 && ok; dy++)
 				{
-					ok = false;
-					break;
+					List<PlantRequest> l;
+					if (!grid.TryGetValue(((cx0 + dx) & 0xFFFFFFFFL) | ((cy0 + dy) << 32), out l))
+					{
+						continue;
+					}
+					foreach (PlantRequest q in l)
+					{
+						double d = Math.Sqrt((q.Position.X - c.Position.X) * (q.Position.X - c.Position.X) + (q.Position.Y - c.Position.Y) * (q.Position.Y - c.Position.Y));
+						if (d < spacingFactor * (rc + CrownRadius(q)))
+						{
+							ok = false;
+							break;
+						}
+					}
 				}
 			}
 			if (ok)
 			{
 				placed.Add(c);
+				put(c);
 				res.Trees.Add(c);
 			}
 		}
@@ -338,6 +392,11 @@ public static class TreePlacer
 	/// <summary>Plants trees on a regular grid inside the outline.</summary>
 	public static Result Grid(IList<Vec2> outer, IList<IList<Vec2>> holes, double spacing, Mix mix, ulong seed, Func<double, double, double> ground)
 	{
+		outer = Poly.Clean(outer);
+		if (holes != null)
+		{
+			holes = holes.Select((IList<Vec2> h) => (IList<Vec2>)Poly.Clean(h)).ToList();
+		}
 		string why = Poly.Validate(outer, holes);
 		if (why != null)
 		{

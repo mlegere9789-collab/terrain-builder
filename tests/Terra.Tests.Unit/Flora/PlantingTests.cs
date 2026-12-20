@@ -277,3 +277,94 @@ public class TreePlacerTests
 		Assert.Equal(0, TreePlacer.CountCrowded(new[] { a, c }));
 	}
 }
+
+public class ScalingTests
+{
+	[Fact]
+	public void Five_thousand_trees_are_scattered_quickly_and_never_closer_than_asked()
+	{
+		TreePlacer.Mix mix = new TreePlacer.Mix().Add("quercus-robur", 1).Add("tilia-cordata", 1);
+		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+		TreePlacer.Result r = TreePlacer.Scatter(Shapes.Square(3000), null, 5000, mix, 4UL, 0.5, null);
+		Assert.True(sw.Elapsed.TotalSeconds < 10, "took " + sw.Elapsed);
+		Assert.Equal(5000, r.Trees.Count);
+		// check the spacing rule with an independent brute-force test on a sample
+		Rng rng = new Rng(1UL);
+		for (int n = 0; n < 400; n++)
+		{
+			int i = rng.Int(0, r.Trees.Count);
+			for (int j = 0; j < r.Trees.Count; j += 7)
+			{
+				if (i == j)
+				{
+					continue;
+				}
+				double d = Vec2.Distance(new Vec2(r.Trees[i].Position.X, r.Trees[i].Position.Y), new Vec2(r.Trees[j].Position.X, r.Trees[j].Position.Y));
+				Assert.True(d >= 0.5 * (TreePlacer.CrownRadius(r.Trees[i]) + TreePlacer.CrownRadius(r.Trees[j])) - 1e-9);
+			}
+		}
+	}
+
+	[Fact]
+	public void A_full_area_stops_in_reasonable_time_and_reports_the_rest()
+	{
+		TreePlacer.Mix mix = new TreePlacer.Mix().Add("quercus-robur", 1);
+		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+		TreePlacer.Result r = TreePlacer.Scatter(Shapes.Square(300), null, 3000, mix, 2UL, 1.0, null);
+		Assert.True(sw.Elapsed.TotalSeconds < 15, "took " + sw.Elapsed);
+		Assert.True(r.Skipped > 2000);
+		Assert.Equal(3000, r.Trees.Count + r.Skipped);
+	}
+
+	[Fact]
+	public void Zero_spacing_factor_still_works_with_the_hash()
+	{
+		TreePlacer.Mix mix = new TreePlacer.Mix().Add("tilia-cordata", 1);
+		TreePlacer.Result r = TreePlacer.Scatter(Shapes.Square(50), null, 100, mix, 2UL, 0.0, null);
+		Assert.Equal(100, r.Trees.Count);
+	}
+
+	[Fact]
+	public void Outlines_with_collinear_points_and_huge_offsets_triangulate_exactly()
+	{
+		List<Vec2> sq = new List<Vec2> { new Vec2(0, 0), new Vec2(5, 0), new Vec2(10, 0), new Vec2(10, 5), new Vec2(10, 10), new Vec2(5, 10), new Vec2(0, 10), new Vec2(0, 5) };
+		foreach (double off in new double[] { 0, 1e3, 6.3e6, -2.5e6 })
+		{
+			List<Vec2> p = sq.Select((Vec2 v) => new Vec2(v.X + off, v.Y + off * 0.37)).ToList();
+			Poly.Triangulate(p, null, out List<Vec2> verts, out List<int> tris);
+			double area = 0;
+			for (int i = 0; i < tris.Count; i += 3)
+			{
+				area += Math.Abs(Poly.SignedArea(new List<Vec2> { verts[tris[i]], verts[tris[i + 1]], verts[tris[i + 2]] }));
+			}
+			Assert.Equal(100.0, area, 3);
+		}
+	}
+
+	[Fact]
+	public void A_lawn_at_projected_coordinates_keeps_its_area()
+	{
+		LawnSpec s = new LawnSpec();
+		s.Outer = Shapes.LShape().Select((Vec2 v) => new Vec2(v.X + 1059200, v.Y + 6305700)).ToList();
+		s.Mix = LawnMix.Single("lolium-perenne");
+		s.MaxEdge = 2;
+		s.StripeStrength = 0;
+		s.Ground = (double x, double y) => 100 + 0.01 * (x - 1059200);
+		LawnResult r = LawnBuilder.Build(s);
+		Assert.Equal(256.0, r.Area, 6);
+		Assert.Equal(256.0, r.Mesh.SurfaceArea() * Math.Cos(Math.Atan(0.01)), 1);
+	}
+
+	[Fact]
+	public void Lawn_outlines_pasted_closed_with_a_repeated_first_point_are_accepted()
+	{
+		List<Vec2> p = Shapes.Square(10);
+		p.Add(p[0]);
+		LawnSpec s = new LawnSpec { Outer = p, Mix = LawnMix.Single("lolium-perenne"), MaxEdge = 3, StripeStrength = 0 };
+		Assert.Equal(100.0, LawnBuilder.Build(s).Area, 9);
+		List<Vec2> q = Shapes.Square(10);
+		q.Add(q[0]);
+		Assert.Equal(10, TreePlacer.Scatter(q, null, 10, new TreePlacer.Mix().Add("tilia-cordata", 1), 1UL, 0.0, null).Trees.Count);
+		Assert.Equal(1, TreePlacer.Grid(q, null, 10, new TreePlacer.Mix().Add("tilia-cordata", 1), 1UL, null).Trees.Count);
+	}
+}
