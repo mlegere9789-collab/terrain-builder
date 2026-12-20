@@ -320,7 +320,7 @@ public sealed class FMesh
 		return p;
 	}
 
-	/// <summary>Deterministic fingerprint (SHA-256 of rounded coordinates and indices).</summary>
+	/// <summary>Deterministic fingerprint (SHA-256 of rounded coordinates, indices, slots and vertex colours).</summary>
 	public string Fingerprint()
 	{
 		StringBuilder sb = new StringBuilder();
@@ -336,6 +336,10 @@ public sealed class FMesh
 		foreach (byte s in TriSlot)
 		{
 			sb.Append((char)('a' + s));
+		}
+		foreach (int c in Color)
+		{
+			sb.Append(c.ToString("x", CultureInfo.InvariantCulture)).Append(',');
 		}
 		using (SHA256 sha = SHA256.Create())
 		{

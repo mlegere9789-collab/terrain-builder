@@ -348,7 +348,7 @@ public static class LawnCare
 	public static double GreennessOn(LawnPlan plan, DateTime date)
 	{
 		int d = date.DayOfYear;
-		int m = 0;
+		int m = 11;
 		for (int i = 0; i < 12; i++)
 		{
 			if (d >= MidDay[i])
