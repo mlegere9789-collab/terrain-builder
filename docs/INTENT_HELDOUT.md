@@ -17,18 +17,18 @@ The files are frozen by SHA-256 (`IntentHeldOutTests.The_held_out_sets_are_froze
 
 The raw output is kept in `docs/INTENT_HELDOUT_FIRST_RUN.txt`.
 
-| Set | Right | Share | Wrong: plan instead of question/nothing | Wrong: question instead of plan | Wrong: nothing instead of plan or question | Plans shown as confident | of which wrong |
+| Set | Right | Share | Plan with wrong values | Plan shown as confident where a question or nothing was expected | Question where a plan was expected | Nothing where a plan or a question was expected | "Not available yet" where nothing was expected |
 |---|---|---|---|---|---|---|---|
-| English | 293 of 302 | 97.0 % | 0 | 3 | 4 | 199 | 1 |
-| French | 295 of 307 | 96.1 % | 0 | 7 | 4 | 204 | 1 |
+| English | 293 of 302 | 97.0 % | 0 | 1 | 3 | 4 | 1 |
+| French | 295 of 307 | 96.1 % | 0 | 1 | 7 | 4 | 0 |
 
-**The two confidently wrong plans** were the same mistake in both languages: `change the jacket` and `change la veste` produced an edit that set the jacket to a jacket (a plan that changes nothing), where a question *"change it to what?"* was expected. No plan with a wrong operation or a wrong value was shown as confident.
+**The two confidently wrong plans** were the same mistake in both languages: `change the jacket` and `change la veste` produced an edit that set the jacket to a jacket (a plan that changes nothing), where a question *"change it to what?"* was expected. No plan with a wrong operation or a wrong value was shown; none of the 19 other misses would have changed the document: each was a question, an answer or no action where something else was expected (some were plain misreadings, such as `never mind` read as a refusal).
 
 **The other misses** were: a lidar-provider question where the place came after `cover/couvrent` (the place was not found); `put cobblestones on the ground` and `toute l'eau en eau calme` with nothing selected (the material module reads "the ground" as the selection, the set expected all the ground); `never mind` read as a refusal; `which plants suit my garden` read as a planting request (the noun `plants` was taken for the verb); `the weather is nice` taken for a request for a weather report; `delete everything`, `add`, `make it red` and their French versions answered "not understood" instead of asking; `mets le soleil a 8 h 15 le 2026-07-04` asked "morning or evening?" (this held-out expectation is inconsistent with `soleil a 9 h | ASK` in the same set: both are ambiguous, the parser is consistent, the expectation is not); `zoome sur 47,37 ; 8,54` cut at the semicolon; `passe au rendu temps reel` listed the wrong stand-in; `ajoute n'importe quel chien` asked because `n'importe quel` was unexplained; `ajoute une douzaine de personnes` was read as one person.
 
 ## How honest this number is
 
-The set was written by the same agent that wrote the parser, in the same session, so the phrasings are the ones that agent thinks of; that makes 97 % an **optimistic** estimate of how a stranger's phrases would fare. A real held-out set needs someone else to write it. What the set does show is that the parser did not meet these phrases already tuned to them (it failed 21 of 609 on the first sight) and that its mistakes were mostly caution rather than error.
+The set was written by the same agent that wrote the parser, in the same session, so the phrasings are the ones that agent thinks of; that makes 97 % an **optimistic** estimate of how a stranger's phrases would fare. A real held-out set needs someone else to write it. What the set does show is that the parser did not meet these phrases already tuned to them (it missed 21 of 609 on first sight) and that its mistakes were mostly caution rather than error.
 
 ## What was done afterwards (dev set only)
 

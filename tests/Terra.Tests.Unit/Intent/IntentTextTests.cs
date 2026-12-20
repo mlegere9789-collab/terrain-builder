@@ -468,10 +468,10 @@ public class NegationTests
 	}
 
 	[Theory]
-	[InlineData("stop the irrigation", "lawn")]
-	[InlineData("arrête l'arrosage", "lawn")]
-	[InlineData("n'importe quel chien", "none")]
-	public void Words_that_look_like_a_refusal_but_are_not_are_not_treated_as_one(string text, string ctx)
+	[InlineData("stop the irrigation")]
+	[InlineData("arrête l'arrosage")]
+	[InlineData("n'importe quel chien")]
+	public void Words_that_look_like_a_refusal_but_are_not_are_not_treated_as_one(string text)
 	{
 		Assert.False(Negation.IsProhibition(IntentParser.BuildClause(Tokenizer.Tokenize(text, TextTools.Detect(text, Lang.En)), Lang.En, new IntentContext(), 0), out int cue));
 	}

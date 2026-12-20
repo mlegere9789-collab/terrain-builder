@@ -104,7 +104,7 @@ public class IntentGuardTests
 				Assert.DoesNotContain(bad, text);
 			}
 		}
-		Assert.Equal(new IntentContext().Latitude, double.NaN);
+		Assert.True(double.IsNaN(new IntentContext().Latitude));
 		Assert.True(double.IsNaN(new IntentContext().Longitude));
 	}
 

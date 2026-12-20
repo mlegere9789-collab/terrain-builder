@@ -82,6 +82,10 @@ Off by default. `LlmGate.Check` is evaluated every time: switched on, consent to
 
 `tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt` (302 phrases) and `heldout_fr.txt` (307) were written before the parser existed and are frozen by SHA-256 (`IntentHeldOutTests`). The first run is recorded in `docs/INTENT_HELDOUT.md`. The parser was developed and fixed on `dev_en.txt` and `dev_fr.txt` only.
 
+## Trying it without Rhino
+
+`terra do "make the selected building 3 m taller" --select building` (and `--lang fr`, `--today 2026-03-15`, `--site 46.95,7.45`, `--trace`) prints how a request is understood, the confidence band, the question or the plan text in the language of the request. Nothing is applied.
+
 ## What is not verified
 
 The Rhino layer (`RhinoIntent.cs`, `IntentHosts.cs`, `TerrainDo.cs`, `IntentDialog.cs`) compiles against RhinoCommon 8.0.23304.9001 and has never been run: the owner runs the steps of `docs/RHINO_VERIFICATION.md`, section M4-INTENT. The online language model was only tested against a fake client; no network call is made by any test. The grammar is rule-based: it covers the operations above and the phrasings of the dev and held-out sets, not all of English and French.

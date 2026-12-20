@@ -2459,7 +2459,7 @@
   {
    "id": "FM4-15",
    "module": "M4-INTENT",
-   "feature": "Dev sets (200 English and 166 French phrases at the time of writing): every phrase gives the expected plan, question, nothing or not-available-yet, no plan is shown as confident and wrong, every operation covered",
+   "feature": "Dev sets (200 English and 166 French phrases): every phrase gives the expected plan, question, nothing or not-available-yet, no plan is shown as confident and wrong, every operation covered",
    "tests": [
     "Terra.Tests.Intent.IntentDevSetTests.DevReport",
     "Terra.Tests.Intent.IntentDevSetTests2.The_dev_sets_pass_completely_and_no_plan_is_confidently_wrong",
