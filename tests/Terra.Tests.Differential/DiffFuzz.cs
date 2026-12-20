@@ -113,7 +113,7 @@ public class DiffFuzz
                         // nondeterminism check
                         var a2 = Caller.Invoke(Sides.Orig, asm, t.FullName, key, seed * 7919 + 13);
                         if (a2.Text != a.Text) { nondet++; break; }
-                        diffs.Add(new Prob("fuzz", asm, $"DIFF {t.FullName}::{key}", Prob.DiffFingerprint(Scrub(a.Text), Scrub(b.Text)), $"seed {seed}\n   orig: {Trunc(a.Text)}\n   new : {Trunc(b.Text)}", t.FullName + a.Text + b.Text));
+                        diffs.Add(new Prob("fuzz", asm, $"DIFF {t.FullName}::{key}", Prob.DiffFingerprint(Scrub(a.Text), Scrub(b.Text)), $"seed {seed}\n   orig: {Trunc(a.Text)}\n   new : {Trunc(b.Text)}", t.FullName + a.Text + b.Text, Scrub(a.Text), Scrub(b.Text)));
                         break;
                     }
                 }

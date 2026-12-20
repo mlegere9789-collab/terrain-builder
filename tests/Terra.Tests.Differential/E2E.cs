@@ -70,7 +70,7 @@ public class E2E
             Directory.Move(dir, Path.Combine(root, side));
         }
         var problems = new List<Prob>();
-        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, item + detail));
+        void P(string item, string a, string b, string detail = "") => problems.Add(new Prob("e2e", name, item, Prob.Fingerprint(a, b), detail, item + detail, a, b));
         if (jobs["orig"] != jobs["new"]) P("job JSON", jobs["orig"], jobs["new"]);
         if (runs["orig"].Exit != runs["new"].Exit) P("exit code", runs["orig"].Exit.ToString(), runs["new"].Exit.ToString(), $"{runs["orig"].Exit} vs {runs["new"].Exit}");
         var so = Cli.Normalize(runs["orig"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>")); var sn = Cli.Normalize(runs["new"].Stdout.Replace(Path.Combine(root, "work"), "<DIR>"));
