@@ -143,7 +143,7 @@ public static class MosaicExport
 				elevationSource2 = elevationSource3;
 			}
 			IElevationSource elevationSource4 = elevationSource2;
-			string attribution = job2.Verify.Attribution;
+			string attribution = job2.Verify.EffectiveAttribution;
 			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)) ?? ".");
 			GeoTiffWriter.Write(path, elevationSource4, gridWindow, pixelIsArea: true, 0, attribution);
 			double num5 = 0.0;

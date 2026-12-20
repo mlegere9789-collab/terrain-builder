@@ -118,7 +118,7 @@ public static class BatchRunner
 				JobRunSummary jobRunSummary;
 				try
 				{
-					jobRunSummary = JobRunner.Build(Job.FromJson(File.ReadAllText(text2)), text3, text4, opt2.Exports, null, new Progress
+					jobRunSummary = JobRunner.Build(TerraApi.LoadJob(text2), text3, text4, opt2.Exports, null, new Progress
 					{
 						Token = opt2.Token
 					}, "build", stringBuilder);

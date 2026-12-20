@@ -119,7 +119,8 @@ public sealed class TerrainSettings : TerraCommand
 				{
 					return (Result)1;
 				}
-				Job j = Job.FromJson(File.ReadAllText(text2));
+				Job j = Terra.Pipeline.TerraApi.LoadJob(text2);
+				if (Terra.Pipeline.TerraApi.LastLoadNotice != null) { RhinoApp.WriteLine(Terra.Pipeline.TerraApi.LastLoadNotice.ToString()); }
 				TerraPlugin.Instance.SaveDefaults(j);
 				string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(text2);
 				TerraPlugin.Instance.SavePreset(fileNameWithoutExtension, j);

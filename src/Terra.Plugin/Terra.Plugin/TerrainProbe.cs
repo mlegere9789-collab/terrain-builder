@@ -58,12 +58,12 @@ public sealed class TerrainProbe : TerraCommand
 		if ((int)val2 == 3 && ((GetBaseClass)val).Option().Index == num)
 		{
 			GetString val3 = new GetString();
-			((GetBaseClass)val3).SetCommandPrompt("Position (for example 45.1234 5.6789, or 1059262 6305777)");
+			((GetBaseClass)val3).SetCommandPrompt(Loc.F("probe.position.prompt", text));
 			if ((int)val3.GetLiteralString() != 13)
 			{
 				return (Result)1;
 			}
-			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error))
+			if (!LocationParser.TryParse(((GetBaseClass)val3).StringResult(), out LocationFix fix, out string error, text))
 			{
 				RhinoApp.WriteLine(string.IsNullOrEmpty(error) ? "That position could not be read." : error);
 				return (Result)3;
@@ -134,7 +134,7 @@ public sealed class TerrainProbe : TerraCommand
 			(num2, num3, num4) = modelTransform.Invert(val4.X, val4.Y, val4.Z);
 		}
 		var (value, value2) = ModelCrs.ToLonLat(text, num2, num3);
-		RhinoApp.WriteLine($"Rhino ({val4.X:F4}, {val4.Y:F4}, {val4.Z:F4}) -> {text} X {num2:F3} Y {num3:F3}; lat {value2:F7} lon {value:F7}; IGN69 altitude {num4:F3} m (exaggeration {modelTransform.Exaggeration:0.###}{((modelTransform.RotationDeg != 0.0) ? $", rotation {modelTransform.RotationDeg:0.###} deg undone" : "")})");
+		RhinoApp.WriteLine($"Rhino ({val4.X:F4}, {val4.Y:F4}, {val4.Z:F4}) -> {text} X {num2:F3} Y {num3:F3}; lat {value2:F7} lon {value:F7}; altitude {num4:F3} m (exaggeration {modelTransform.Exaggeration:0.###}{((modelTransform.RotationDeg != 0.0) ? $", rotation {modelTransform.RotationDeg:0.###} deg undone" : "")})");
 		if (job != null)
 		{
 			List<IDisposable> list2 = null;

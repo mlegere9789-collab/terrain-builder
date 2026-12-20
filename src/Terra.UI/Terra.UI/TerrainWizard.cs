@@ -3166,7 +3166,8 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		};
 		go.Click += delegate
 		{
-			if (!LocationParser.TryParse(((TextControl)_position).Text ?? "", out LocationFix fix, out string error2))
+			string modelCrs = _r.Job.Place.Crs ?? "";
+			if (!LocationParser.TryParse(((TextControl)_position).Text ?? "", out LocationFix fix, out string error2, modelCrs))
 			{
 				((TextControl)_status).Text = (string.IsNullOrEmpty(error2) ? Loc.T("area.position.bad") : error2);
 			}
@@ -3174,7 +3175,12 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			{
 				double num = ((_aoi != null) ? (_aoi.XMax - _aoi.XMin) : 100.0);
 				double num2 = ((_aoi != null) ? (_aoi.YMax - _aoi.YMin) : 100.0);
-				SetAoi(fix.ToAoi((num > 0.0) ? num : 100.0, (num2 > 0.0) ? num2 : 100.0));
+				// the area is built in the coordinate system of the model; when none is named yet, in the UTM zone of the position (and that becomes the model's)
+				SetAoi(fix.ToAoi((num > 0.0) ? num : 100.0, (num2 > 0.0) ? num2 : 100.0, "AOI", modelCrs));
+				if (string.IsNullOrWhiteSpace(modelCrs) && fix.Crs.Length > 0)
+				{
+					_r.Job.Place.Crs = fix.Crs;
+				}
 				((TextControl)_status).Text = fix.Description + ((fix.Notes.Count > 0) ? (". " + string.Join(" ", fix.Notes)) : "");
 			}
 		};

@@ -112,18 +112,33 @@ internal static class ImageryCli
 			textureOptions.ImageryService = text5;
 		}
 		textureOptions.ImageryOffline = Flag(a, "--offline");
+		if (!textureOptions.ImageryOffline && !Flag(a, "--online"))
+		{
+			Console.Error.WriteLine(NetworkGate.Refused("data.geopf.fr").ToString() + "  (add --online to allow the request, or --offline to use saved copies only)");
+			return 2;
+		}
+		if (!textureOptions.ImageryOffline)
+		{
+			NetworkGate.SetOnlineDataSource(() => true);
+		}
 		string text6 = Opt(a, "--cache", text2);
 		if (text6.Length > 0)
 		{
 			textureOptions.ImageryCacheDir = text6;
 		}
-		IgnImageryOptions ignImageryOptions = ImageryStage.OptionsFor(textureOptions);
+		IgnImageryOptions ignImageryOptions;
+		try
+		{
+			ignImageryOptions = ImageryStage.OptionsFor(textureOptions);
+		}
+		catch (TerraException ex4)
+		{
+			Console.Error.WriteLine(ex4.Msg.ToString());
+			return 2;
+		}
 		ignImageryOptions.AllowInsecureHttp = Flag(a, "--allow-http");
 		bool flag2 = Flag(a, "--list") || text2.Length == 0;
-		using HttpClient http = new HttpClient
-		{
-			Timeout = TimeSpan.FromSeconds(120.0)
-		};
+		using HttpClient http = SafeHttp.NewClient(TimeSpan.FromSeconds(120.0), (Uri from, Uri to) => NetworkGate.IsIgnEndpoint(to.AbsoluteUri) || SafeHttp.SameSiteHttps(from, to));
 		IgnImageryClient ignImageryClient = new IgnImageryClient(http, ignImageryOptions);
 		CancellationTokenSource cts = new CancellationTokenSource();
 		try

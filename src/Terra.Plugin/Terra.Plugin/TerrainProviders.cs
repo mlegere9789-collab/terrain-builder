@@ -269,11 +269,7 @@ public sealed class TerrainProviders : TerraCommand
 		}
 		if (ok > 0)
 		{
-			IReadOnlyList<string> credits = ProviderRegistry.Credits(new[] { p });
-			if (string.IsNullOrWhiteSpace(job.Verify.Attribution))
-			{
-				job.Verify.Attribution = string.Join("; ", credits);
-			}
+			// the credit is not stored in the job: every build reads it again from the record beside each downloaded file
 			PlaceWorkflow.SetChosen(job, kind, p.Id);
 			TerraPlugin.Instance.SaveDefaults(job);
 			RhinoApp.WriteLine(Loc.F("cmd.prov.done", ok.ToString(CultureInfo.InvariantCulture), folder));

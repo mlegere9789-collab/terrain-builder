@@ -72,7 +72,7 @@ public static class UnderBuildingCommand
 		{
 			throw new TerraException(new Msg("E100", Severity.Block, "'underbuilding' needs a job file (.terrajob).", "", "terra underbuilding <job.terrajob> [options]"));
 		}
-		Job job = Job.FromJson(File.ReadAllText(a2[1]));
+		Job job = TerraApi.LoadJob(a2[1]);
 		job.Derived.UnderBuilding.Enabled = true;
 		Apply(job, a2);
 		string text = Path.Combine(Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "terra-ub-" + Guid.NewGuid().ToString("N"))).FullName, "job.terrajob");
@@ -99,28 +99,28 @@ public static class UnderBuildingCommand
 			string text2 = Out("--geojson", "under_buildings.geojson");
 			if (text2 != null)
 			{
-				UnderBuildingStage.WriteGeoJson(text2, underBuilding, job.Verify.Attribution);
+				UnderBuildingStage.WriteGeoJson(text2, underBuilding, job.Verify.EffectiveAttribution);
 				DerivedOutput.Seal(pipelineResult, text2, "underbuilding-geojson", 0.0);
 				w.WriteLine("wrote " + text2);
 			}
 			string text3 = Out("--csv", "under_buildings.csv");
 			if (text3 != null)
 			{
-				File.WriteAllText(text3, Credit.CsvComment(UnderBuildingStage.ToCsv(underBuilding), job.Verify.Attribution), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+				File.WriteAllText(text3, Credit.CsvComment(UnderBuildingStage.ToCsv(underBuilding), job.Verify.EffectiveAttribution), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 				DerivedOutput.Seal(pipelineResult, text3, "underbuilding-csv", 0.0);
 				w.WriteLine("wrote " + text3);
 			}
 			string text4 = Out("--dxf", "under_buildings.dxf");
 			if (text4 != null)
 			{
-				UnderBuildingStage.ToDrawing(underBuilding).WithCredit(job.Verify.Attribution).WriteDxf(text4);
+				UnderBuildingStage.ToDrawing(underBuilding).WithCredit(job.Verify.EffectiveAttribution).WriteDxf(text4);
 				DerivedOutput.Seal(pipelineResult, text4, "underbuilding-dxf", 0.0);
 				w.WriteLine("wrote " + text4);
 			}
 			string text5 = Out("--svg", "under_buildings.svg");
 			if (text5 != null)
 			{
-				UnderBuildingStage.ToDrawing(underBuilding).WithCredit(job.Verify.Attribution).WriteSvg(text5);
+				UnderBuildingStage.ToDrawing(underBuilding).WithCredit(job.Verify.EffectiveAttribution).WriteSvg(text5);
 				DerivedOutput.Seal(pipelineResult, text5, "underbuilding-svg", 0.0);
 				w.WriteLine("wrote " + text5);
 			}

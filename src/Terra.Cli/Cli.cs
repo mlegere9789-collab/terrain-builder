@@ -40,7 +40,7 @@ internal static class Cli
 
 	private static int ExportCmd(string[] a)
 	{
-		Job job = Job.FromJson(File.ReadAllText(a[1]));
+		Job job = TerraApi.LoadJob(a[1]);
 		OptionsCli.Apply(job, a);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
@@ -134,7 +134,7 @@ internal static class Cli
 
 	private static int RebuildCompareCmd(string[] a)
 	{
-		Job job = Job.FromJson(File.ReadAllText(a[1]));
+		Job job = TerraApi.LoadJob(a[1]);
 		string text = Opt(a, "--hash", "");
 		if (text.Length == 0)
 		{
@@ -167,7 +167,7 @@ internal static class Cli
 
 	private static int ReportCmd(string[] a)
 	{
-		Job job = Job.FromJson(File.ReadAllText(a[1]));
+		Job job = TerraApi.LoadJob(a[1]);
 		string text = Opt(a, "--out", "out");
 		Directory.CreateDirectory(text);
 		using PipelineResult pipelineResult = PipelineRunner.Run(job);
@@ -186,7 +186,7 @@ internal static class Cli
 			Operator = Opt(a, "--operator", ""),
 			PluginVersion = job.Plugin,
 			RhinoVersion = ((job.Rhino.Length > 0) ? job.Rhino : "n/a (headless)"),
-			Attribution = job.Verify.Attribution,
+			Attribution = job.Verify.EffectiveAttribution,
 			Acknowledged = job.Acknowledged,
 			Language = Opt(a, "--lang", "en"),
 			CreatedUtc = DateTime.UtcNow
@@ -663,7 +663,7 @@ internal static class Cli
 
 	private static int Build(string[] a)
 	{
-		Job job = Job.FromJson(File.ReadAllText(a[1]));
+		Job job = TerraApi.LoadJob(a[1]);
 		ExtrasCli.ApplyOverrides(job, a);
 		PhotoCli.Apply(job, a);
 		TinCli.Apply(job, a);
@@ -712,7 +712,7 @@ internal static class Cli
 						Console.WriteLine("   photo: " + item2);
 					}
 				}
-				File.WriteAllText(Path.Combine(text, part2.Name + ".report.html"), ReportWriter.ToHtml(part2.Verification, job.Verify.Attribution, pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
+				File.WriteAllText(Path.Combine(text, part2.Name + ".report.html"), ReportWriter.ToHtml(part2.Verification, job.Verify.EffectiveAttribution, pipelineResult.Log.Lines, null, pipelineResult.Datum, pipelineResult.Capture));
 				string[] array = Opt(a, "--export", "").Split(',', StringSplitOptions.RemoveEmptyEntries);
 				foreach (string text2 in array)
 				{

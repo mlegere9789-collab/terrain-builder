@@ -80,11 +80,11 @@ public sealed class BuildOutputs : IDisposable
 			buildOutputs.Transform = JsonSerializer.Serialize(res.Transform);
 			buildOutputs.Reports.AddRange(from q in res.Parts
 				where q.Verification != null
-				select ReportWriter.ToHtml(q.Verification, job2.Verify.Attribution, res.Log.Lines, null, res.Datum, res.Capture));
+				select ReportWriter.ToHtml(q.Verification, job2.Verify.EffectiveAttribution, res.Log.Lines, null, res.Datum, res.Capture));
 			buildOutputs.Provenance = JsonSerializer.Serialize(new
 			{
 				plugin = job2.Plugin,
-				attribution = job2.Verify.Attribution,
+				attribution = job2.Verify.EffectiveAttribution,
 				transform = res.Transform,
 				job = JsonDocument.Parse(job2.ToJson()).RootElement,
 				sources = res.Source.Provenance.Paths.Zip(res.Source.Provenance.Sha256, (string path, string sha) => new

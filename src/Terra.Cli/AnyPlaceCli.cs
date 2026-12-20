@@ -124,7 +124,7 @@ internal static class AnyPlaceCli
 			string jobPath = Opt(a, "--job", "");
 			if (jobPath.Length > 0)
 			{
-				Job job = File.Exists(jobPath) ? Job.FromJson(File.ReadAllText(jobPath)) : new Job();
+				Job job = File.Exists(jobPath) ? Terra.Pipeline.TerraApi.LoadJob(jobPath) : new Job();
 				PlaceWorkflow.Record(job, fix, text, side, area, true);
 				File.WriteAllText(jobPath, job.ToJson());
 				Console.WriteLine("written to " + jobPath);

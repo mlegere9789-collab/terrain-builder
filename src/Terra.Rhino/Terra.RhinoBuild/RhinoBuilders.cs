@@ -631,7 +631,7 @@ public static class RhinoBuilders
 		doc.Strings.SetString("Terra.Transform." + jobId, text2);
 		doc.Strings.SetString("Terra.Transform", text2);
 		doc.Strings.SetString("Terra.LastJob", jobId);
-		doc.Strings.SetString("Terra.Attribution", res.Job.Verify.Attribution);
+		doc.Strings.SetString("Terra.Attribution", res.Job.Verify.EffectiveAttribution);
 		foreach (string item6 in list2)
 		{
 			notes?.Invoke(item6);
@@ -693,7 +693,7 @@ public static class RhinoBuilders
 		a.SetUserString("Terra.TopTriangles", p.TopTriangleCount.ToString(CultureInfo.InvariantCulture));
 		a.SetUserString("Terra.Exaggeration", res.Transform.Exaggeration.ToString("R", CultureInfo.InvariantCulture));
 		a.SetUserString("Terra.SourceHashes", string.Join(",", res.Source.Provenance.Sha256));
-		a.SetUserString("Terra.Attribution", res.Job.Verify.Attribution);
+		a.SetUserString("Terra.Attribution", res.Job.Verify.EffectiveAttribution);
 		a.SetUserString("Terra.DiagonalRule", res.Job.Surface.Diagonal.ToString());
 		a.SetUserString("Terra.MeshPrecision", dbl ? "double" : "single");
 	}

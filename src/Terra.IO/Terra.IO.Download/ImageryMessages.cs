@@ -57,4 +57,10 @@ public static class ImageryMessages
 	{
 		return new Msg("E629", Severity.Block, "The IGN imagery is requested in Lambert-93 (EPSG:2154) but the elevation data is in " + crs + ".", "", "Use a photo with a world file instead, or switch the IGN imagery off.");
 	}
+
+	/// <summary>The imagery service address is not on the national mapping agency's geoplatform.</summary>
+	public static Msg E1121(string url)
+	{
+		return new Msg("E1121", Severity.Block, "The imagery service address is not one this plug-in is allowed to contact.", url, "Leave the service address empty to use the default, or use an https address on the geoplatform.");
+	}
 }

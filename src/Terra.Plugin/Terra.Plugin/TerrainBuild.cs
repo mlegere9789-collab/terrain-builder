@@ -385,7 +385,8 @@ public sealed class TerrainBuild : TerrainHistoryCommand
 				if (text3 != null)
 				{
 					text = text3;
-					job = Job.FromJson(File.ReadAllText(text));
+					job = Terra.Pipeline.TerraApi.LoadJob(text);
+					if (Terra.Pipeline.TerraApi.LastLoadNotice != null) { RhinoApp.WriteLine(Terra.Pipeline.TerraApi.LastLoadNotice.ToString()); }
 				}
 			}
 		}

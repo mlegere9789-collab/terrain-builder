@@ -162,7 +162,7 @@ public static class ExtrasRunner
 			return;
 		}
 		GridWindow gridWindow = job.Aoi.NodeWindow(source.Info).Intersect(source.Info.Full);
-		byte[] data = SourceSnapshot.Encode(source, gridWindow, job.Aoi, source.Provenance.Sha256, job.Verify.Attribution);
+		byte[] data = SourceSnapshot.Encode(source, gridWindow, job.Aoi, source.Provenance.Sha256, job.Verify.EffectiveAttribution);
 		SnapshotSource snapshotSource = SourceSnapshot.Decode(data);
 		float[] array2 = new float[gridWindow.Count];
 		source.Read(gridWindow, array2);

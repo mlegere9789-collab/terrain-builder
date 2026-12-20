@@ -76,6 +76,9 @@ public sealed class SettingsPreset
 		case "Document.AoiCurveId":
 		case "DataOps.PartName":
 		case "Env.OnlineConsent":
+		case "City.OnlineConsent":
+		case "Texture.IgnImagery":
+		case "Texture.ImageryService":
 		case "Env.OfflineMode":
 		case "Env.PlaceMode":
 		case "Env.Latitude":
@@ -243,6 +246,10 @@ public sealed class SettingsPreset
 	{
 		foreach (KeyValuePair<string, string> value in Values)
 		{
+			if (IsProjectSpecific(value.Key))
+			{
+				continue; // a preset never carries a network switch, an endpoint or a place, whatever object it was built from
+			}
 			if (!JobOptions.TrySet(job, value.Key, value.Value, out string error))
 			{
 				throw new TerraException(E707(error));

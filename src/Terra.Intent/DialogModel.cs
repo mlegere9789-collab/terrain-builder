@@ -159,7 +159,14 @@ public sealed class IntentDialogModel
 	/// <summary>The person agrees to the current "what is sent" text. Only then, together with the switch, can anything be sent.</summary>
 	public void GiveConsent(bool agreed)
 	{
-		Options.LlmConsentVersion = agreed ? LlmDisclosure.Version : 0;
+		if (agreed)
+		{
+			LlmDisclosure.Agree(Options);
+		}
+		else
+		{
+			Options.LlmConsentVersion = 0;
+		}
 		if (!agreed)
 		{
 			Options.LlmEnabled = false;

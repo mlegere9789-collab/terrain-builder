@@ -341,7 +341,7 @@ public sealed class TerraServer : IDisposable
 				JsonNode jsonNode = jsonObject["job"];
 				if (jsonNode != null && jsonNode is JsonObject)
 				{
-					job = Job.FromJson(jsonNode.ToJsonString());
+					job = TerraApi.JobFromJson(jsonNode.ToJsonString());
 					name = "request";
 				}
 				else
@@ -359,7 +359,7 @@ public sealed class TerraServer : IDisposable
 						Send(c, 404, Err("E100", "Job file not found: " + text3));
 						return;
 					}
-					job = Job.FromJson(File.ReadAllText(text3));
+					job = TerraApi.LoadJob(text3);
 					name = Path.GetFileNameWithoutExtension(text3);
 				}
 			}

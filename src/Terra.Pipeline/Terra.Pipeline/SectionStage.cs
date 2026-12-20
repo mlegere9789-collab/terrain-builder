@@ -105,7 +105,7 @@ public static class SectionStage
 		Directory.CreateDirectory(dir);
 		HashSet<string> hashSet = new HashSet<string>((formats ?? new string[3] { "csv", "dxf", "svg" }).Select((string f) => f.ToLowerInvariant()));
 		List<string> list = new List<string>();
-		string attribution = res.Job.Verify.Attribution;
+		string attribution = res.Job.Verify.EffectiveAttribution;
 		foreach (SectionProduct section in res.Derived.Sections)
 		{
 			string text = Path.Combine(dir, prefix + "_" + FileSafe(section.Name));

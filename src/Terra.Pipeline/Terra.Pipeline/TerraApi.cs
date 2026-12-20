@@ -18,9 +18,16 @@ public static class TerraApi
 		return new Job();
 	}
 
+	/// <summary>The notice of the last file or request read by <see cref="LoadJob"/> / <see cref="JobFromJson"/> (which online settings it carried and were ignored); null when none.</summary>
+	public static Msg? LastLoadNotice { get; private set; }
+
+	/// <summary>Reads a job file. Network switches and endpoints in a file are ignored (see <see cref="JobNetworkFlags"/>).</summary>
 	public static Job LoadJob(string path)
 	{
-		return Job.FromJson(File.ReadAllText(path));
+		Msg? notice;
+		Job job = Job.FromForeignJson(File.ReadAllText(path), out notice);
+		LastLoadNotice = notice;
+		return job;
 	}
 
 	public static void SaveJob(Job job, string path)
@@ -35,7 +42,10 @@ public static class TerraApi
 
 	public static Job JobFromJson(string json)
 	{
-		return Job.FromJson(json);
+		Msg? notice;
+		Job job = Job.FromForeignJson(json, out notice);
+		LastLoadNotice = notice;
+		return job;
 	}
 
 	public static void AddSource(Job job, string pathOrFolderOrZip)
@@ -130,7 +140,7 @@ public static class TerraApi
 		string text2 = Path.Combine(outDir, "verification-report.html");
 		if (pipelineResult.Parts.Count > 0 && pipelineResult.Parts[0].Verification != null)
 		{
-			File.WriteAllText(text2, ReportWriter.ToHtml(pipelineResult.Parts[0].Verification, pipelineResult.Job.Verify.Attribution, pipelineResult.Log.Lines, null, null, pipelineResult.Capture));
+			File.WriteAllText(text2, ReportWriter.ToHtml(pipelineResult.Parts[0].Verification, pipelineResult.Job.Verify.EffectiveAttribution, pipelineResult.Log.Lines, null, null, pipelineResult.Capture));
 		}
 		return new BuildSummary
 		{
