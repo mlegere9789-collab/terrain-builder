@@ -6,6 +6,7 @@ public sealed class HeightOptions
 
 	public double Offset { get; set; }
 
+	[JobPath(NameOrPath = true)]
 	public string Grid { get; set; } = "";
 
 

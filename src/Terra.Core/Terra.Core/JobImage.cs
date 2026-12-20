@@ -4,12 +4,14 @@ namespace Terra.Core;
 
 public sealed class JobImage
 {
+	[JobPath]
 	public string Path { get; set; } = "";
 
 
 	public string Sha256 { get; set; } = "";
 
 
+	[JobPath]
 	public string Origin { get; set; } = "";
 
 

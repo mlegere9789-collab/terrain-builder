@@ -101,6 +101,7 @@ public sealed class EnvOptions
 	public EnvReportFormat ReportFormat { get; set; }
 
 	/// <summary>Folder of the saved copies of online answers; empty uses the default folder of the user profile.</summary>
+	[JobPath]
 	public string CacheFolder { get; set; } = "";
 
 	/// <summary>Largest size of the saved copies, in megabytes; the oldest are removed beyond it.</summary>
@@ -113,6 +114,7 @@ public sealed class EnvOptions
 	public int TimeoutSeconds { get; set; } = 20;
 
 	/// <summary>Where reports are written; empty puts them next to the Rhino file (or in the temporary folder for an unsaved file).</summary>
+	[JobPath]
 	public string ReportFolder { get; set; } = "";
 
 	/// <summary>Open the HTML report in the browser when it is written.</summary>

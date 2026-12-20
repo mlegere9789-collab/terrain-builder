@@ -2,9 +2,11 @@ namespace Terra.Core;
 
 public sealed class JobSource
 {
+	[JobPath]
 	public string Origin { get; set; } = "";
 
 
+	[JobPath]
 	public string Path { get; set; } = "";
 
 
