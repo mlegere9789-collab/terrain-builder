@@ -277,7 +277,7 @@ public sealed class RemainingFixesTests
 		{
 			string text = Read(g);
 			Assert.Contains("TerrainBuilder-<version><label>-offline", text);
-			Assert.Contains("TerrainBuilder-" + version + suffix + "-offline", text);
+			Assert.Contains("TerrainBuilder-<version>" + suffix + "-offline", text);
 			Assert.DoesNotMatch(@"8\.20", text);
 			Assert.DoesNotMatch(@"8\.19", text);
 			Assert.Contains("TerrainAbout", text);

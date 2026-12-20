@@ -4972,5 +4972,7 @@
  "ann.vexag": "   vertical x{0}",
  "cmd.style.default": "My style",
  "rb.anchor.desc": "Linear approximation: about 8 cm error at 1 km (McNeel). The authoritative CRS transform is in document text Terra.Transform.",
- "result.preset.filter": "Terrain preset"
+ "result.preset.filter": "Terrain preset",
+ "cmd.BuildRunner.nostoredjob": "the stored job is missing",
+ "cmd.BuildRunner.badstoredjob": "the stored job cannot be read"
 }

@@ -39,7 +39,7 @@ Nothing in it belongs to one country. You say where, and it works with what is p
 
 ## 4. Install
 
-You have one of three things: a `.yak` package, a `.rhi` file, or the offline folder (the unzipped offline folder, named `TerrainBuilder-<version><label>-offline`; for this build `TerrainBuilder-1.0.1-recovered-offline`, because the label `-recovered` says the source was recovered from the binaries of the first delivery). Pick one way; do not mix them.
+You have one of three things: a `.yak` package, a `.rhi` file, or the offline folder (the unzipped offline folder, named `TerrainBuilder-<version><label>-offline`; for this build the label is `-recovered`, so the folder is `TerrainBuilder-<version>-recovered-offline`; the label says the source was recovered from the binaries of the first delivery). Pick one way; do not mix them.
 
 ### 4.1 The Yak package (Package Manager)
 

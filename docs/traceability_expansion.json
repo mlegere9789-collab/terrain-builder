@@ -5572,6 +5572,15 @@
    "tests": [
     "Terra.Tests.Qc4.RemainingFixesTests.NoCountryNameStandsAloneInTheLabelsOfTheRhinoLayer"
    ]
+  },
+  {
+   "id": "FQC4-15",
+   "module": "QC4",
+   "feature": "The rows of the QC-4 fix round name tests that exist, and every test of the round is named by a row",
+   "tests": [
+    "Terra.Tests.Qc4.Qc4TraceabilityTests.EveryQc4RowNamesRealTests",
+    "Terra.Tests.Qc4.Qc4TraceabilityTests.EveryQc4TestIsCoveredByARow"
+   ]
   }
  ]
 }

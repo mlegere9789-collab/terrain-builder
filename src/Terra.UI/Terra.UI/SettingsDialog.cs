@@ -45,8 +45,10 @@ public sealed class SettingsDialog : Dialog<string>
 		buttons.Items.Add(new StackLayoutItem(close));
 		TableLayout layout = new TableLayout { Spacing = new Size(4, 6) };
 		layout.Rows.Add(new TableRow(new TableCell(hint, true)));
+		// the list keeps a usable height of its own; the whole window scrolls on a small screen, so the buttons are never lost
+		Panel.MinimumSize = new Size(300, 300);
 		layout.Rows.Add(new TableRow(new TableCell(Panel, true)) { ScaleHeight = true });
 		layout.Rows.Add(new TableRow(new TableCell(buttons, true)));
-		((Panel)this).Content = layout;
+		((Panel)this).Content = FormLayout.Scroll(layout);
 	}
 }

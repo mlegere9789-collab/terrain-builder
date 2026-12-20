@@ -4972,5 +4972,7 @@
  "ann.vexag": "   vertical x{0}",
  "cmd.style.default": "Mon style",
  "rb.anchor.desc": "Approximation linéaire : environ 8 cm d'erreur à 1 km (McNeel). La transformation de système de coordonnées qui fait foi est dans le texte du document Terra.Transform.",
- "result.preset.filter": "Préréglage de terrain"
+ "result.preset.filter": "Préréglage de terrain",
+ "cmd.BuildRunner.nostoredjob": "le travail enregistré est introuvable",
+ "cmd.BuildRunner.badstoredjob": "le travail enregistré est illisible"
 }

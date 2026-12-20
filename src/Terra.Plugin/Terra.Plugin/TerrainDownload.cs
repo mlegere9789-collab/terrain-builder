@@ -33,7 +33,7 @@ public sealed class TerrainDownload : TerraCommand
 			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.3"));
 			return (Result)3;
 		}
-		// the area first, then the gate: a person whose area is not in France is told that, not told to switch the internet on for a service that cannot help (QC-4 M-4);
+		// the area first, then the gate: a person whose area is outside what this service covers is told that, not told to switch the internet on for a service that cannot help (QC-4 M-4);
 		// the area is read in its own coordinate system
 		if (!IgnAccess.TryBox(job, out double ignX0, out double ignY0, out double ignX1, out double ignY1, out Msg ignProblem))
 		{

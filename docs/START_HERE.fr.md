@@ -39,7 +39,7 @@ Rien n'y appartient à un seul pays. Vous dites où, et il travaille avec ce qui
 
 ## 4. Installation
 
-Vous avez l'une de ces trois choses : un paquet `.yak`, un fichier `.rhi`, ou le dossier hors ligne (le dossier hors ligne décompressé, nommé `TerrainBuilder-<version><label>-offline` ; pour cette version `TerrainBuilder-1.0.1-recovered-offline`, car l'étiquette `-recovered` indique que le code source a été récupéré à partir des binaires de la première livraison). Choisissez une seule façon ; ne les mélangez pas.
+Vous avez l'une de ces trois choses : un paquet `.yak`, un fichier `.rhi`, ou le dossier hors ligne (le dossier hors ligne décompressé, nommé `TerrainBuilder-<version><label>-offline` ; pour cette version l'étiquette est `-recovered`, donc le dossier est `TerrainBuilder-<version>-recovered-offline` ; l'étiquette indique que le code source a été récupéré à partir des binaires de la première livraison). Choisissez une seule façon ; ne les mélangez pas.
 
 ### 4.1 Le paquet Yak (Gestionnaire de paquets)
 
