@@ -65,7 +65,7 @@ public sealed class CityEditOp : IntentOperation
 	{
 		Subject s = OpHelp.FindSubject(c, env.Context);
 		bool building = s.Kind == SceneKind.Building || s.Kind == SceneKind.Roof;
-		if (!building)
+		if (!building || OpHelp.IsMoveRequest(c))
 		{
 			return null;
 		}

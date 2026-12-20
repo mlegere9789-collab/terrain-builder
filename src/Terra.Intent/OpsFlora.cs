@@ -582,6 +582,10 @@ public sealed class FloraEditTreeOp : IntentOperation
 		{
 			return null;
 		}
+		if (OpHelp.IsMoveRequest(c))
+		{
+			return null;
+		}
 		if (OpHelp.HasAny(c, Lex.VerbPlant) || OpHelp.HasAny(c, Lex.VerbAdd) && !OpHelp.IsDefiniteBefore(c, s.NounIndex < 0 ? 0 : s.NounIndex) && treeNoun)
 		{
 			return null;

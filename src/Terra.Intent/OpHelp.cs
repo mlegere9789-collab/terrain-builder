@@ -33,6 +33,12 @@ internal static class OpHelp
 {
 	public static Bilingual B(string en, string fr) => new Bilingual(en, fr);
 
+	/// <summary>The request moves something ("move the tree 2 m west"): the objects' own edit operations leave it to geom.move.</summary>
+	public static bool IsMoveRequest(Clause c)
+	{
+		return IndexOfAny(c, Lex.VerbMoveObject) >= 0;
+	}
+
 	public static bool HasAny(Clause c, HashSet<string> set)
 	{
 		return IndexOfAny(c, set) >= 0;

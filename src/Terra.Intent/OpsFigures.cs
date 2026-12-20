@@ -876,6 +876,10 @@ public sealed class FigureEditOp : IntentOperation
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
 		Subject s = OpHelp.FindSubject(c, env.Context);
+		if (OpHelp.IsMoveRequest(c))
+		{
+			return null;
+		}
 		if (s.Kind != SceneKind.Person && !(s.Kind == SceneKind.Unknown && (s.SelectionEmpty || env.Context.SelectedKinds.Contains(SceneKind.Person))))
 		{
 			return null;
