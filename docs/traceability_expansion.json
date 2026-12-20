@@ -4444,7 +4444,21 @@
   {
    "id": "FT-01",
    "module": "M-TEST FOUNDATION",
-   "feature": "Global identity, manual, Rhino verification, notices, package and dialog layout guards (13 tests)",
+   "feature": "Audit Height Range Tests (7 tests)",
+   "tests": [
+    "Terra.Tests.Global.AuditHeightRangeTests.NoAuditGivesNoRange",
+    "Terra.Tests.Global.AuditHeightRangeTests.AnAuditWithoutTilesOrWithANullTileListGivesNoRange",
+    "Terra.Tests.Global.AuditHeightRangeTests.TheRangeIsTheLowestAndHighestHeightOfTheLoadedTiles",
+    "Terra.Tests.Global.AuditHeightRangeTests.TilesThatFailedOrHaveNoStatisticsAreLeftOut",
+    "Terra.Tests.Global.AuditHeightRangeTests.ATileWithNoValidNodeDoesNotPullTheRangeDownToZero",
+    "Terra.Tests.Global.AuditHeightRangeTests.NonFiniteStatisticsAreIgnored",
+    "Terra.Tests.Global.AuditHeightRangeTests.NegativeHeightsBelowSeaLevelAreKept"
+   ]
+  },
+  {
+   "id": "FT-02",
+   "module": "M-TEST FOUNDATION",
+   "feature": "Global identity, manual, Rhino verification, notices, package and dialog layout guards (14 tests)",
    "tests": [
     "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_TheAssemblyAndThePlugInShareOneGuidAndEveryCommandIsRegisteredByItsEnglishName",
     "Terra.Tests.Global.GlobalDocsGuardTests.PluginAssemblyIdentity_DetectorFindsABadCommand",
@@ -4454,6 +4468,7 @@
     "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_EveryCommandHasANumberedStepOfAPlainLanguageDocument",
     "Terra.Tests.Global.GlobalDocsGuardTests.RhinoVerification_DetectorFindsACommandWithoutAStep",
     "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_ListEveryProviderOfBothRegistriesWithTheCreditOfItsRecord",
+    "Terra.Tests.Global.GlobalDocsGuardTests.ProviderNotices_DetectorFindsAProviderWithoutARowOrWithAnotherCredit",
     "Terra.Tests.Global.GlobalDocsGuardTests.Notices_EveryBundledDataFileIsRecordedWithItsOriginAndLicence",
     "Terra.Tests.Global.GlobalDocsGuardTests.YakManifest_TheManifestAndTheBuildScriptAgreeWithTheProductVersion",
     "Terra.Tests.Global.GlobalDocsGuardTests.RhiPackage_YakAndRhiBuiltFromOneLayoutPassTheCheckerAndAgree",
@@ -4462,18 +4477,20 @@
    ]
   },
   {
-   "id": "FT-02",
+   "id": "FT-03",
    "module": "M-TEST FOUNDATION",
-   "feature": "Global localisation guards: string tables, keys asked for, settings catalogs (4 tests)",
+   "feature": "Global localisation guards: string tables, keys asked for, settings catalogs (6 tests)",
    "tests": [
     "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_EnglishAndFrenchHaveTheSameKeysPlaceholdersAndNoUntranslatedSentence",
     "Terra.Tests.Global.GlobalLocalisationGuardTests.StringTables_DetectorFindsEachKindOfProblem",
     "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_EveryKeyTheCodeAsksForExistsInBothTables",
-    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_EverySettingHasALabelATipAndKeywordsInBothLanguagesAndPathsAreUnique"
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_EverySettingHasALabelATipAndKeywordsInBothLanguagesAndPathsAreUnique",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.SettingsCatalogs_DetectorFindsEachKindOfProblem",
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.LocKeys_DetectorReadsKeysAndPrefixes"
    ]
   },
   {
-   "id": "FT-03",
+   "id": "FT-04",
    "module": "M-TEST FOUNDATION",
    "feature": "Global source guards over all of src/: the lexer, comment swallow, stamps, worker threads, unit scale, options, Enter on prompts, English literals, culture, places (25 tests)",
    "tests": [
@@ -4505,7 +4522,7 @@
    ]
   },
   {
-   "id": "FT-04",
+   "id": "FT-05",
    "module": "M-TEST FOUNDATION",
    "feature": "Message code audit: allocation table, shared codes, documentation of every code, catalog texts (12 tests)",
    "tests": [
@@ -4524,7 +4541,7 @@
    ]
   },
   {
-   "id": "FT-05",
+   "id": "FT-06",
    "module": "M-TEST FOUNDATION",
    "feature": "Traceability gate over docs/traceability_expansion.json (3 tests)",
    "tests": [
@@ -4534,7 +4551,7 @@
    ]
   },
   {
-   "id": "FT-06",
+   "id": "FT-07",
    "module": "M-TEST FOUNDATION",
    "feature": "The suite runs (1 tests)",
    "tests": [
