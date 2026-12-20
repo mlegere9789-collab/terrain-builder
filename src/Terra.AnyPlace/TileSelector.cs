@@ -87,7 +87,7 @@ public static class TileSelector
 		return ProviderKind.None;
 	}
 
-	internal static string KindWord(ProviderKind k)
+	public static string KindWord(ProviderKind k)
 	{
 		switch (k)
 		{

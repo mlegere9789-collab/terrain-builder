@@ -39,9 +39,37 @@ Le panneau est la vue « expert » compacte pour le travail répété ; l'assist
 
 - **Terrain actuel** (en haut) : le badge de vérification en mots et en couleur (VÉRIFIÉ, NON VÉRIFIÉ, VÉRIFICATION ÉCHOUÉE), le nom, le mode, l'erreur maximale, l'exagération, les 12 premiers caractères de l'empreinte de la géométrie, le nombre de faces et la surface en plan du terrain du document actif. Il montre le terrain sélectionné, sinon la dernière construction, et se met à jour après une construction, une sélection, une annulation ou n'importe quelle commande. Il ne lit que le texte enregistré sur les objets ; rien n'est mesuré.
 - **Une seule porte d'entrée** : six grands boutons (*Assistant Terrain*, *Mettre à jour*, *Vérifier*, *Exporter*, *Rapport*, *Aide*) ; toutes les autres commandes sont sous la section repliée *Plus d'outils*.
-- **Boutons** : *Assistant Terrain...* (`Terrain`) ; Construction (`TerrainBuild`, `TerrainUpdate`, `TerrainVerify`, `TerrainRedetail`) ; Inspection (`TerrainContours`, `TerrainSection`, `TerrainProbe`) ; Sortie (`TerrainExport`, `TerrainReport`) ; Données (`TerrainDownload`, `TerrainLocate`) ; Outils (`TerrainSettings`, `TerrainSelfTest`). Chacun lance la commande exactement comme si vous l'aviez saisie.
+- **Boutons** : *Assistant Terrain...* (`Terrain`) ; Construction (`TerrainBuild`, `TerrainUpdate`, `TerrainVerify`, `TerrainRedetail`) ; Inspection (`TerrainContours`, `TerrainSection`, `TerrainProbe`) ; Sortie (`TerrainExport`, `TerrainReport`) ; Données (`TerrainDownload`, `TerrainLocate`, `TerrainProviders`) ; Outils (`TerrainSettings`, `TerrainSelfTest`). Chacun lance la commande exactement comme si vous l'aviez saisie.
 - **Réglages rapides** : erreur maximale, solide activé ou non, base du solide, exagération, intervalle des courbes de niveau et type de sortie, les mêmes éditeurs que la fenêtre *Afficher tous les réglages en liste* de l'assistant. *Appliquer* les enregistre comme valeurs par défaut de la prochaine construction, exactement comme `TerrainSet`.
 - **Un bouton de barre d'outils** (facultatif) : dans Rhino, Outils > Disposition des barres d'outils, créez un bouton et donnez-lui la macro `! _TerrainPanel` (ou `! _Terrain` pour l'assistant).
+
+## N'importe quel lieu de la Terre {#any-place}
+
+Terrain Builder fonctionne pour tout lieu qui a des données d'altitude ou de LiDAR : rien n'y est lié à un seul pays. Vous dites **où**, le module vous dit quelles données y sont publiées, vous les récupérez (ou vous chargez vos propres fichiers), et chaque rapport porte la mention et la licence des données réellement utilisées.
+
+**Dire où.** Dans le panneau, la case *Où ?* en haut (ou la commande `TerrainLocate`) comprend, sans internet :
+
+| Vous tapez | Exemple |
+|---|---|
+| Un lieu et son pays | `Utrecht, Pays-Bas` - `Valparaíso, Chili` - `Nairobi, Kenya` - `Kyoto, Japon` - `Berne, Suisse` - `Austin, États-Unis` |
+| Latitude et longitude, décimales ou avec N S E W (ou O pour l'ouest) | `52.0907, 5.1214` - `33.0472 S 71.6127 O` - `N35.0116 E135.7681` |
+| Degrés, minutes, secondes | `35°0'41.76"N 135°46'5.16"E` |
+| UTM | `31U 500000 5770000` - `UTM 19 sud 263000 6370000` |
+| MGRS | `18S UJ 23387 07396` |
+| Un code Plus (Open Location Code) | `8FVC9G8F+6X` - ou court, avec un lieu : `9G8F+6X Zurich` |
+| Un lien de carte ou `EPSG:code x y` | `https://www.openstreetmap.org/#map=16/-1.2921/36.8219` - `EPSG:28992 155000 463000` |
+
+Une simple paire de nombres est toujours lue comme latitude et longitude ; de grands nombres projetés ne sont jamais supposés appartenir à un pays. La liste intégrée contient environ 360 villes et sites de tous les continents (centre-ville, à un kilomètre près). Un nom absent de la liste peut être cherché en ligne (OpenStreetMap Nominatim) seulement si vous cochez *Recherche de lieu en ligne* ; le texte tapé est la seule chose envoyée. Le résultat dit ce qui a été compris et avec quelle précision.
+
+**Ce que vous voyez.** Le pays, le fuseau de carte et, pour chaque type de données (nuages de points LiDAR, altitudes, bâtiments, images), les fournisseurs listés pour le lieu, nationaux d'abord, puis mondiaux comme Copernicus GLO-30. Un fournisseur marqué *page web* n'a pas d'interface automatique : ouvrez sa page, téléchargez les fichiers de votre zone et ajoutez-les avec *Ajouter des fichiers*. Un fournisseur marqué *clé* demande un compte ou une clé gratuits. La liste est dans `src/Terra.AnyPlace/Data/providers.json` et la couverture des lieux d'essai dans `docs/ANYPLACE_COVERAGE.md`.
+
+**Chercher et télécharger.** `TerrainProviders` (bouton *Chercher des données...*) demande au fournisseur choisi quelles dalles couvrent votre zone (*Chercher*), montre combien et de quelle taille, et les télécharge après confirmation (*Télécharger*). C'est la seule étape qui utilise internet et elle ne fonctionne que si *Données en ligne* est activé (désactivé par défaut). Les téléchargements sont en https uniquement, espacés, reprenables, vérifiés contre l'empreinte publiée quand il y en a une (un fichier qui échoue est supprimé), et chaque fichier reçoit à côté un `.provenance.json` avec son fournisseur, sa mention, sa licence, son adresse et son SHA-256. La mention écrite dans vos rapports est lue dans ces fichiers ; elle n'est jamais remplie avec le fournisseur d'un autre pays. Si la mention n'est pas enregistrée, les rapports le disent et le point d'audit A-16 avertit.
+
+**Systèmes de coordonnées.** Il n'y a ni pays ni projection par défaut. Le système du modèle est, dans cet ordre : celui que vous nommez (`Place.Crs`), celui qu'indiquent vos données, ou, seulement si vous la cochez, le *fuseau de carte automatique* du lieu : le fuseau UTM du centre de la zone (avec les exceptions de la Norvège et du Svalbard, et la grille polaire au-delà de 84 N et 80 S). Sans l'un de ces choix le module s'arrête avec l'erreur **E201** et le dit. Une zone qui franchit le méridien 180 ou qui dépasse son fuseau reçoit un avertissement. Les rasters géographiques (comme les dalles Copernicus en degrés) sont rééchantillonnés dans le fuseau UTM du lieu.
+
+**Limites, honnêtement.** Les adresses des fournisseurs viennent de leur propre documentation ; le champ `checked` de chaque fiche dit si l'adresse a réellement été appelée lors de l'établissement de la liste, et la première recherche montre la vraie réponse du service. Un service peut changer ou disparaître, la zone de couverture d'un fournisseur est un rectangle, et certaines données demandent un compte. Les pages web et les portails nationaux de nombreux pays ne peuvent pas être pilotés automatiquement.
+
+**Installer et mettre à jour.** Terrain Builder est un paquet Rhino. Rhino 8 ouvert : lancez `_PackageManager`, cherchez *Terrain Builder* et installez ; ou en ligne de commande `yak install terrain-builder` ; ou double-cliquez le fichier `.rhi` ; ou `terra package install terrain-builder-<version>-rh8_0-any.yak`, qui le décompresse dans votre propre dossier de paquets et supprime les versions plus anciennes (`terra package uninstall` le retire). Redémarrez ensuite Rhino. Le paquet contient les versions .NET Framework et .NET, il fonctionne donc avec les deux environnements d'exécution de Rhino 8.
 
 ## Données {#data}
 
@@ -158,9 +186,9 @@ OBJ (avec MTL et UV si une photo est drapée), STL binaire et ASCII, PLY, 3MF, F
 
 ## Coordonnées et altitudes {#coordinates}
 
-Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utilisé. Choisissez l'origine du projet : le coin sud-ouest de la zone arrondi à 1, 10, 100 ou 1000 m, son centre, un point choisi, des valeurs personnalisées, ou le Lambert-93 brut (avec avertissement de précision). Les altitudes sont en IGN69 telles que fournies ; vous pouvez ajouter un décalage constant ou convertir des hauteurs ellipsoïdales avec la grille de quasi-géoïde de l'IGN.
+Tout code EPSG, texte WKT ou PROJ peut être utilisé ; le système de coordonnées vient de vos données, de celui que vous nommez ou du fuseau de carte automatique que vous demandez (voir *N'importe quel lieu de la Terre*), jamais d'un pays par défaut. Choisissez l'origine du projet : le coin sud-ouest de la zone arrondi à 1, 10, 100 ou 1000 m, son centre, un point choisi, des valeurs personnalisées, ou les coordonnées cartographiques brutes (avec avertissement de précision). Les altitudes sont utilisées telles que fournies, dans le système vertical qu'indiquent les données ; vous pouvez ajouter un décalage constant et, pour des données françaises en IGN69, convertir des hauteurs ellipsoïdales avec la grille de quasi-géoïde de l'IGN.
 
-**IGN69 et hauteurs ellipsoïdales.** Les altitudes IGN69 se mesurent depuis le réseau de nivellement français (à peu près le niveau moyen de la mer). Les hauteurs GPS se mesurent depuis l'ellipsoïde GRS80. Les deux diffèrent de la hauteur du géoïde, d'environ 48 à 53 mètres en France. Les mélanger décale un modèle verticalement de cette valeur.
+**Altitudes et hauteurs ellipsoïdales (l'exemple français).** Les altitudes IGN69 se mesurent depuis le réseau de nivellement français (à peu près le niveau moyen de la mer). Les hauteurs GPS se mesurent depuis l'ellipsoïde GRS80. Les deux diffèrent de la hauteur du géoïde, d'environ 48 à 53 mètres en France. Les mélanger décale un modèle verticalement de cette valeur.
 
 ## Commandes {#commands}
 
@@ -204,7 +232,8 @@ Le Lambert-93 (EPSG:2154) est intégré ; tout code EPSG ou WKT peut être utili
 | `TerrainRampCheck` | Contrôle daltonisme et niveaux de gris de la palette |
 | `TerrainColourVision` | Aperçu des couleurs du terrain avec un daltonisme ou en niveaux de gris (le modèle n'est pas modifié) |
 | `TerrainStylePreset` | Enregistrer, importer et exporter des préréglages de style |
-| `TerrainLocate` | Centrer la zone sur une position ou un lieu saisi |
+| `TerrainLocate` | Dire où : un nom de lieu ou une position n'importe où sur Terre (décimale, DMS, UTM, MGRS, code Plus) ; centre la zone dessus |
+| `TerrainProviders` | Lister les données publiées pour le lieu, trouver les dalles de votre zone et les télécharger (en ligne seulement si Données en ligne est activé) |
 | `TerrainOrigin` | Choix de l'origine du projet |
 | `TerrainHeights` | Gestion des altitudes (IGN69, décalage, ellipsoïdales) |
 | `TerrainDownload` | Assistant facultatif de téléchargement des dalles IGN (MNT, MNS, MNH, nuage de points, ou les orthophotographies Imagery) |

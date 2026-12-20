@@ -108,7 +108,7 @@ public sealed class PlacePlan
 		{
 			sb.AppendLine((french ? "Systèmes utilisés par les fournisseurs du pays : " : "Systems used by the providers of the country: ") + string.Join(", ", NativeCrs));
 		}
-		sb.AppendLine(string.Format(CultureInfo.InvariantCulture, french ? "Zone : {0:0.#} m x {0:0.#} m ({1})" : "Area: {0:0.#} m x {0:0.#} m ({1})", SideM, Area.ToString()));
+		sb.AppendLine(string.Format(CultureInfo.InvariantCulture, french ? "Étendue : {0:0.#} m x {0:0.#} m ({1})" : "Area: {0:0.#} m x {0:0.#} m ({1})", SideM, Area.ToString()));
 		foreach (ProviderKind k in Kinds)
 		{
 			IReadOnlyList<Provider> list = Providers[k];

@@ -115,6 +115,7 @@ public class PlaceResolverTests
 		Assert.Contains("Zone de carte automatique : " + crs, fr);
 		Assert.Contains("Country: ", en);
 		Assert.Contains("Pays : ", fr);
+		Assert.Contains("Étendue : ", fr);
 		Assert.DoesNotContain("IGN", crs == "EPSG:32631" && country == "NL" ? en : "");
 	}
 

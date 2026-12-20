@@ -155,7 +155,7 @@ public static class PlaceWorkflow
 	public static string DescribeSelection(TileSelection s, bool french)
 	{
 		(long bytes, int unknown) = s.Size;
-		string size = bytes >= 1048576L ? (bytes / 1048576.0).ToString("0.#", CultureInfo.InvariantCulture) + " MB" : (bytes / 1024.0).ToString("0.#", CultureInfo.InvariantCulture) + " kB";
+		string size = bytes <= 0 && unknown > 0 ? "" : (bytes >= 1048576L ? (bytes / 1048576.0).ToString("0.#", CultureInfo.InvariantCulture) + " MB" : (bytes / 1024.0).ToString("0.#", CultureInfo.InvariantCulture) + " kB");
 		string name = french && s.Provider.NameFr.Length > 0 ? s.Provider.NameFr : s.Provider.Name;
 		if (s.PortalUrl.Length > 0)
 		{
@@ -165,8 +165,8 @@ public static class PlaceWorkflow
 		{
 			return name + (french ? " : aucune dalle trouvée pour cette zone." : ": no tile found for this area.");
 		}
-		return name + ": " + s.Tiles.Count.ToString(CultureInfo.InvariantCulture) + (french ? " dalle(s), " : " tile(s), ") + size
-			+ (unknown > 0 ? (french ? " + " + unknown.ToString(CultureInfo.InvariantCulture) + " de taille inconnue" : " + " + unknown.ToString(CultureInfo.InvariantCulture) + " of unknown size") : "")
+		string unknownText = unknown > 0 ? (size.Length > 0 ? " + " : "") + unknown.ToString(CultureInfo.InvariantCulture) + (french ? " de taille inconnue" : " of unknown size") : "";
+		return name + ": " + s.Tiles.Count.ToString(CultureInfo.InvariantCulture) + (french ? " dalle(s), " : " tile(s), ") + size + unknownText
 			+ (s.Truncated ? (french ? " (liste incomplète : limite atteinte)" : " (list incomplete: a limit was reached)") : "");
 	}
 }

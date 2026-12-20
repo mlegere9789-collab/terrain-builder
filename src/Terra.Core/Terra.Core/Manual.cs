@@ -30,7 +30,11 @@ public static class Manual
 		["TerrainContours"] = "contours",
 		["TerrainSection"] = "sections",
 		["TerrainSectionProbe"] = "sections",
-		["TerrainProbe"] = "probe"
+		["TerrainProbe"] = "probe",
+		["TerrainLocate"] = "any-place",
+		["TerrainProviders"] = "any-place",
+		["TerrainPanel"] = "panel",
+		["TerrainReport"] = "panel"
 	};
 
 	public static string Markdown(string lang)

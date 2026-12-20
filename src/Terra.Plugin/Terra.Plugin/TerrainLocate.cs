@@ -1,139 +1,163 @@
 using System;
-using System.Collections.Generic;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
+using System.Globalization;
 using Rhino;
 using Rhino.Commands;
 using Rhino.Input;
 using Rhino.Input.Custom;
+using Rhino.UI;
+using Terra.AnyPlace;
 using Terra.Core;
 using Terra.Geodesy;
 using Terra.UI;
 
 namespace Terra.Plugin;
 
+/// <summary>Centres the area on a place typed by name or position, anywhere on Earth. Names not in the built-in list go online only if you switched online place search on.</summary>
 public sealed class TerrainLocate : TerraCommand
 {
 	public override string EnglishName => "TerrainLocate";
 
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Expected O, but got Unknown
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Invalid comparison between Unknown and I4
-		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0201: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0204: Invalid comparison between Unknown and I4
-		//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Expected O, but got Unknown
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Invalid comparison between Unknown and I4
-		//IL_023d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0244: Expected O, but got Unknown
-		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0279: Invalid comparison between Unknown and I4
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
 		Loc.French = Help.French;
-		GetString val = new GetString();
-		((GetBaseClass)val).SetCommandPrompt("Position (for example 43.759875, 7.463186  or  43°45'35.6\"N 7°27'47.5\"E  or  1059291.96 6305807.22), or a place name with the Online option");
-		int num = ((GetBaseClass)val).AddOption("Online");
-		GetResult literalString = val.GetLiteralString();
 		Job job = TerraPlugin.Instance.LoadDefaults();
-		LocationFix locationFix = null;
-		if ((int)literalString == 3 && ((GetBaseClass)val).Option().Index == num)
+		OptionToggle online = new OptionToggle(AnyPlaceSettings.OnlineSearch, Loc.T("opt.no"), Loc.T("opt.yes"));
+		string text = null;
+		while (text == null)
 		{
-			GetString val2 = new GetString();
-			((GetBaseClass)val2).SetCommandPrompt("Place name (sent to OpenStreetMap Nominatim; Geocoding by Nominatim, data (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright))");
-			if ((int)val2.GetLiteralString() != 13)
+			GetString gs = new GetString();
+			gs.SetCommandPrompt(Loc.T("cmd.locate.prompt"));
+			gs.AcceptNothing(true);
+			gs.AddOptionToggle(new LocalizeStringPair("OnlineSearch", Loc.T("opt.onlineSearch")), ref online);
+			if (job.Place.Text.Length > 0)
 			{
-				return (Result)1;
+				gs.SetDefaultString(job.Place.Text);
 			}
-			try
+			GetResult r = gs.GetLiteralString();
+			if (r == GetResult.Option)
 			{
-				CancellationTokenSource pcts;
-				using (HttpClientGet http = new HttpClientGet())
+				AnyPlaceSettings.OnlineSearch = online.CurrentValue;
+				continue;
+			}
+			if (r == GetResult.String)
+			{
+				text = gs.StringResult();
+			}
+			else if (r == GetResult.Nothing && job.Place.Text.Length > 0)
+			{
+				text = job.Place.Text;
+			}
+			else
+			{
+				return Result.Cancel;
+			}
+		}
+		bool onlineAllowed = online.CurrentValue;
+		bool french = Loc.French;
+		PlaceFix fix;
+		using (HttpClientGet http = new HttpClientGet())
+		{
+			if (onlineAllowed)
+			{
+				RhinoApp.WriteLine(Loc.T("cmd.locate.searching"));
+			}
+			string typed = text;
+			fix = RhinoWait.Run((ct, msgs) => PlaceResolver.ResolveAsync(typed, new ResolveOptions { OnlineAllowed = onlineAllowed, Http = http, French = french }, ct));
+		}
+		if (fix.Alternatives.Count > 0)
+		{
+			RhinoApp.WriteLine("1) " + fix.Describe(french));
+			for (int i = 0; i < fix.Alternatives.Count; i++)
+			{
+				RhinoApp.WriteLine((i + 2).ToString(CultureInfo.InvariantCulture) + ") " + fix.Alternatives[i].Describe(french));
+			}
+			GetInteger gi = new GetInteger();
+			gi.SetCommandPrompt(Loc.T("cmd.locate.pick"));
+			gi.SetDefaultInteger(1);
+			gi.SetLowerLimit(1, false);
+			gi.SetUpperLimit(fix.Alternatives.Count + 1, false);
+			gi.AcceptNothing(true);
+			GetResult gr = gi.Get();
+			if (gr == GetResult.Cancel)
+			{
+				return Result.Cancel;
+			}
+			int pick = gr == GetResult.Number ? (int)gi.Number() : 1;
+			if (pick >= 2)
+			{
+				fix = fix.Alternatives[pick - 2];
+			}
+		}
+		foreach (Msg w in fix.Warnings)
+		{
+			RhinoApp.WriteLine(w.ToString());
+		}
+		GetNumber gn = new GetNumber();
+		gn.SetCommandPrompt(Loc.T("cmd.locate.side"));
+		gn.SetDefaultNumber(job.Place.AreaSide);
+		gn.SetLowerLimit(10.0, false);
+		gn.SetUpperLimit(100000.0, false);
+		gn.AcceptNothing(true);
+		GetResult sr = gn.Get();
+		if (sr == GetResult.Cancel)
+		{
+			return Result.Cancel;
+		}
+		double side = sr == GetResult.Number ? gn.Number() : job.Place.AreaSide;
+		string dataCrs = Ui.SourceCrsCode(doc);
+		PlaceArea area;
+		bool nameIt = false;
+		try
+		{
+			area = PlaceWorkflow.AreaFor(fix, side, job.Place.Crs, dataCrs, false);
+		}
+		catch (TerraException ex) when (ex.Msg.Code == "E201")
+		{
+			CrsChoice auto = CrsResolver.AutoUtm(fix.Lat, fix.Lon);
+			RhinoApp.WriteLine(Loc.T("place.nocrs"));
+			GetOption go = new GetOption();
+			go.SetCommandPrompt(Loc.T("cmd.locate.crs"));
+			go.AcceptNothing(false);
+			int optAuto = go.AddOption(new LocalizeStringPair("AutomaticZone", Loc.T("opt.autoZone")), new LocalizeStringPair(auto.Epsg.Replace(":", ""), auto.Epsg.Replace(":", "")));
+			int optType = go.AddOption(new LocalizeStringPair("TypeCode", Loc.T("opt.typeCode")));
+			GetResult cr = go.Get();
+			if (cr != GetResult.Option)
+			{
+				return Result.Cancel;
+			}
+			string named = "";
+			bool autoRequested = false;
+			if (go.OptionIndex() == optAuto)
+			{
+				autoRequested = true;
+			}
+			else
+			{
+				GetString gc = new GetString();
+				gc.SetCommandPrompt(Loc.T("cmd.locate.crs.prompt"));
+				gc.AcceptNothing(false);
+				if (gc.GetLiteralString() != GetResult.String)
 				{
-					NominatimGeocoder geo = new NominatimGeocoder(http, new GeocoderOptions
-					{
-						OnlineLookupEnabled = true
-					});
-					string query = ((GetBaseClass)val2).StringResult();
-					pcts = new CancellationTokenSource();
-					try
-					{
-						RhinoApp.EscapeKeyPressed += OnPlaceEsc;
-						IReadOnlyList<GeoPlace> result;
-						try
-						{
-							Task<IReadOnlyList<GeoPlace>> task = Task.Run(() => geo.SearchAsync(query, pcts.Token));
-							while (!task.IsCompleted)
-							{
-								RhinoApp.Wait();
-								Thread.Sleep(50);
-							}
-							result = task.GetAwaiter().GetResult();
-						}
-						finally
-						{
-							RhinoApp.EscapeKeyPressed -= OnPlaceEsc;
-						}
-						if (result.Count == 0)
-						{
-							RhinoApp.WriteLine("No place found.");
-							return (Result)3;
-						}
-						locationFix = result[0].ToFix();
-						RhinoApp.WriteLine($"Found: {result[0]}");
-					}
-					finally
-					{
-						if (pcts != null)
-						{
-							((IDisposable)pcts).Dispose();
-						}
-					}
+					return Result.Cancel;
 				}
-				void OnPlaceEsc(object? s, EventArgs e)
-				{
-					pcts.Cancel();
-				}
+				named = gc.StringResult();
 			}
-			catch (Exception ex) when (((ex is TerraException || ex is HttpRequestException || ex is TaskCanceledException) ? 1 : 0) != 0)
-			{
-				RhinoApp.WriteLine("Place search failed: " + ex.Message);
-				return (Result)3;
-			}
+			area = PlaceWorkflow.AreaFor(fix, side, named, "", autoRequested);
+			nameIt = true;
 		}
-		else
+		PlaceWorkflow.Record(job, fix, text, side, area, nameIt);
+		TerraPlugin.Instance.SaveDefaults(job);
+		foreach (Msg n in area.Notes)
 		{
-			if ((int)literalString != 13)
-			{
-				return (Result)1;
-			}
-			if (!LocationParser.TryParse(((GetBaseClass)val).StringResult(), out LocationFix fix, out string error))
-			{
-				RhinoApp.WriteLine(error?.ToString() ?? "Position not understood.");
-				return (Result)3;
-			}
-			locationFix = fix;
+			RhinoApp.WriteLine(n.ToString());
 		}
-		GetNumber val3 = new GetNumber();
-		((GetBaseClass)val3).SetCommandPrompt("Side of the square area in metres");
-		((GetBaseClass)val3).SetDefaultNumber(100.0);
-		val3.SetLowerLimit(1.0, false);
-		if ((int)val3.Get() == 4)
+		RhinoApp.WriteLine(Loc.F("place.recorded", fix.Describe(french)));
+		RhinoApp.WriteLine(Loc.F("place.centred", area.Aoi.XMin.ToString("F1", CultureInfo.InvariantCulture), area.Aoi.XMax.ToString("F1", CultureInfo.InvariantCulture), area.Aoi.YMin.ToString("F1", CultureInfo.InvariantCulture), area.Aoi.YMax.ToString("F1", CultureInfo.InvariantCulture), area.Crs.Epsg));
+		if (fix.Kind == PlaceKind.Online)
 		{
-			job.Aoi = locationFix.ToAoi(((GetBaseClass)val3).Number(), ((GetBaseClass)val3).Number());
-			job.Document.AoiCurveId = "";
-			TerraPlugin.Instance.SaveDefaults(job);
-			RhinoApp.WriteLine($"{locationFix.Description}. {Ui.CrsLabel(doc)} X {locationFix.X:F2} Y {locationFix.Y:F2}. Area X {job.Aoi.XMin:F1}..{job.Aoi.XMax:F1}, Y {job.Aoi.YMin:F1}..{job.Aoi.YMax:F1}. {string.Join(" ", locationFix.Notes)}");
-			return (Result)0;
+			RhinoApp.WriteLine(Loc.T("place.credit.nominatim"));
 		}
-		return (Result)1;
+		RhinoApp.WriteLine(Loc.T("cmd.locate.next"));
+		return Result.Success;
 	}
 }

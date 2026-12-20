@@ -4,7 +4,7 @@
   {
    "id": "xx-copernicus-glo30",
    "name": "Copernicus DEM GLO-30 (30 m, world)",
-   "nameFr": "Copernicus DEM GLO-30 (30 m, world)",
+   "nameFr": "Copernicus DEM GLO-30 (30 m, monde)",
    "countries": [
     "XX"
    ],
@@ -41,7 +41,7 @@
   {
    "id": "xx-copernicus-glo90",
    "name": "Copernicus DEM GLO-90 (90 m, world)",
-   "nameFr": "Copernicus DEM GLO-90 (90 m, world)",
+   "nameFr": "Copernicus DEM GLO-90 (90 m, monde)",
    "countries": [
     "XX"
    ],
@@ -77,7 +77,7 @@
   {
    "id": "xx-srtm-skadi",
    "name": "SRTM 1 arc-second (30 m, 60 N to 56 S)",
-   "nameFr": "SRTM 1 arc-second (30 m, 60 N to 56 S)",
+   "nameFr": "SRTM 1 seconde d'arc (30 m, de 60 N à 56 S)",
    "countries": [
     "XX"
    ],
@@ -113,7 +113,7 @@
   {
    "id": "xx-aws-terrain-terrarium",
    "name": "AWS Terrain Tiles (Terrarium PNG, zoom 0-15)",
-   "nameFr": "AWS Terrain Tiles (Terrarium PNG, zoom 0-15)",
+   "nameFr": "AWS tuiles de terrain (Terrarium PNG, zoom 0-15)",
    "countries": [
     "XX"
    ],
@@ -150,7 +150,7 @@
   {
    "id": "xx-opentopography-globaldem",
    "name": "OpenTopography Global DEM API (COP30, SRTM, NASADEM, ALOS)",
-   "nameFr": "OpenTopography Global DEM API (COP30, SRTM, NASADEM, ALOS)",
+   "nameFr": "OpenTopography API MNT mondial (COP30, SRTM, NASADEM, ALOS)",
    "countries": [
     "XX"
    ],
@@ -187,7 +187,7 @@
   {
    "id": "xx-opentopography-lidar",
    "name": "OpenTopography point clouds (research LiDAR surveys)",
-   "nameFr": "OpenTopography point clouds (research LiDAR surveys)",
+   "nameFr": "OpenTopography nuages de points (relevés LiDAR de recherche)",
    "countries": [
     "XX"
    ],
@@ -221,7 +221,7 @@
   {
    "id": "xx-nasadem",
    "name": "NASADEM (30 m, 60 N to 56 S)",
-   "nameFr": "NASADEM (30 m, 60 N to 56 S)",
+   "nameFr": "NASADEM (30 m, de 60 N à 56 S)",
    "countries": [
     "XX"
    ],
@@ -289,7 +289,7 @@
   {
    "id": "xx-fabdem",
    "name": "FABDEM (bare-earth 30 m, University of Bristol)",
-   "nameFr": "FABDEM (bare-earth 30 m, University of Bristol)",
+   "nameFr": "FABDEM (terrain nu 30 m, University of Bristol)",
    "countries": [
     "XX"
    ],
@@ -357,7 +357,7 @@
   {
    "id": "xx-gebco",
    "name": "GEBCO global grid (15 arc-second, land and sea)",
-   "nameFr": "GEBCO global grid (15 arc-second, land and sea)",
+   "nameFr": "GEBCO grille mondiale (15 seconde d'arc, terre et mer)",
    "countries": [
     "XX"
    ],
@@ -391,7 +391,7 @@
   {
    "id": "xx-sentinel2-aws",
    "name": "Sentinel-2 L2A imagery (10 m, STAC on AWS)",
-   "nameFr": "Sentinel-2 L2A imagery (10 m, STAC on AWS)",
+   "nameFr": "Sentinel-2 L2A imagerie (10 m, STAC sur AWS)",
    "countries": [
     "XX"
    ],
@@ -429,7 +429,7 @@
   {
    "id": "xx-osm-overpass",
    "name": "OpenStreetMap buildings (Overpass API)",
-   "nameFr": "OpenStreetMap buildings (Overpass API)",
+   "nameFr": "OpenStreetMap bâtiments (API Overpass)",
    "countries": [
     "XX"
    ],
@@ -465,7 +465,7 @@
   {
    "id": "xx-overture-buildings",
    "name": "Overture Maps buildings",
-   "nameFr": "Overture Maps buildings",
+   "nameFr": "Overture Maps bâtiments",
    "countries": [
     "XX"
    ],
@@ -499,7 +499,7 @@
   {
    "id": "xx-ms-buildings",
    "name": "Microsoft Global ML Building Footprints",
-   "nameFr": "Microsoft Global ML Building Footprints",
+   "nameFr": "Microsoft Global ML Emprises de bâtiments",
    "countries": [
     "XX"
    ],
@@ -533,7 +533,7 @@
   {
    "id": "xx-google-open-buildings",
    "name": "Google Open Buildings (Africa, South and South-East Asia, Latin America)",
-   "nameFr": "Google Open Buildings (Africa, South and South-East Asia, Latin America)",
+   "nameFr": "Google Open Bâtiments (Afrique, Asie du Sud et du Sud-Est, Amérique latine)",
    "countries": [
     "XX"
    ],
@@ -567,7 +567,7 @@
   {
    "id": "fr-ign-lidarhd",
    "name": "IGN LiDAR HD point clouds",
-   "nameFr": "IGN LiDAR HD point clouds",
+   "nameFr": "IGN LiDAR HD nuages de points",
    "countries": [
     "FR"
    ],
@@ -609,7 +609,7 @@
   {
    "id": "fr-ign-lidarhd-mnt",
    "name": "IGN LiDAR HD terrain model (MNT 0.5 m)",
-   "nameFr": "IGN LiDAR HD terrain model (MNT 0.5 m)",
+   "nameFr": "IGN LiDAR HD modèle de terrain (MNT 0.5 m)",
    "countries": [
     "FR"
    ],
@@ -651,7 +651,7 @@
   {
    "id": "fr-ign-rgealti",
    "name": "IGN RGE ALTI (1 m / 5 m terrain model)",
-   "nameFr": "IGN RGE ALTI (1 m / 5 m terrain model)",
+   "nameFr": "IGN RGE ALTI (1 m / 5 m modèle de terrain)",
    "countries": [
     "FR"
    ],
@@ -693,7 +693,7 @@
   {
    "id": "fr-ign-bdtopo",
    "name": "IGN BD TOPO buildings",
-   "nameFr": "IGN BD TOPO buildings",
+   "nameFr": "IGN BD TOPO bâtiments",
    "countries": [
     "FR"
    ],
@@ -732,7 +732,7 @@
   {
    "id": "fr-ign-orthohr",
    "name": "IGN orthophotos (BD ORTHO 20 cm)",
-   "nameFr": "IGN orthophotos (BD ORTHO 20 cm)",
+   "nameFr": "IGN orthophotographiegraphies (BD ORTHO 20 cm)",
    "countries": [
     "FR"
    ],
@@ -813,7 +813,7 @@
   {
    "id": "ch-swisstopo-surface3d-pointcloud",
    "name": "swisstopo swissSURFACE3D point cloud",
-   "nameFr": "swisstopo swissSURFACE3D point cloud",
+   "nameFr": "swisstopo swissSURFACE3D nuage de points",
    "countries": [
     "CH",
     "LI"
@@ -852,7 +852,7 @@
   {
    "id": "ch-swisstopo-surface3d-raster",
    "name": "swisstopo swissSURFACE3D Raster (surface model 0.5 m)",
-   "nameFr": "swisstopo swissSURFACE3D Raster (surface model 0.5 m)",
+   "nameFr": "swisstopo swissSURFACE3D Raster (modèle de surface 0.5 m)",
    "countries": [
     "CH",
     "LI"
@@ -930,7 +930,7 @@
   {
    "id": "ch-swisstopo-swissimage",
    "name": "swisstopo SWISSIMAGE 10 cm orthophoto",
-   "nameFr": "swisstopo SWISSIMAGE 10 cm orthophoto",
+   "nameFr": "swisstopo SWISSIMAGE 10 cm orthophotographie",
    "countries": [
     "CH",
     "LI"
@@ -969,7 +969,7 @@
   {
    "id": "nl-pdok-ahn-dtm",
    "name": "AHN terrain model 0.5 m (PDOK web coverage)",
-   "nameFr": "AHN terrain model 0.5 m (PDOK web coverage)",
+   "nameFr": "AHN modèle de terrain 0.5 m (PDOK couverture web)",
    "countries": [
     "NL"
    ],
@@ -1011,7 +1011,7 @@
   {
    "id": "nl-pdok-ahn-dsm",
    "name": "AHN surface model 0.5 m (PDOK web coverage)",
-   "nameFr": "AHN surface model 0.5 m (PDOK web coverage)",
+   "nameFr": "AHN modèle de surface 0.5 m (PDOK couverture web)",
    "countries": [
     "NL"
    ],
@@ -1053,7 +1053,7 @@
   {
    "id": "nl-ahn-pointcloud",
    "name": "AHN point clouds (AHN4/AHN5)",
-   "nameFr": "AHN point clouds (AHN4/AHN5)",
+   "nameFr": "AHN nuages de points (AHN4/AHN5)",
    "countries": [
     "NL"
    ],
@@ -1087,7 +1087,7 @@
   {
    "id": "nl-3dbag",
    "name": "3DBAG buildings (LoD 1.3 / 2.2)",
-   "nameFr": "3DBAG buildings (LoD 1.3 / 2.2)",
+   "nameFr": "3DBAG bâtiments (LoD 1.3 / 2.2)",
    "countries": [
     "NL"
    ],
@@ -1123,7 +1123,7 @@
   {
    "id": "be-flanders-dhmv",
    "name": "Flanders Digital Height Model (DHMV II, 1 m) and point cloud",
-   "nameFr": "Flanders Digital Height Model (DHMV II, 1 m) and point cloud",
+   "nameFr": "Flanders Modèle numérique de hauteur (DHMV II, 1 m) et nuage de points",
    "countries": [
     "BE"
    ],
@@ -1158,7 +1158,7 @@
   {
    "id": "be-wallonia-lidar",
    "name": "Wallonia LiDAR (DTM/DSM and point cloud)",
-   "nameFr": "Wallonia LiDAR (DTM/DSM and point cloud)",
+   "nameFr": "Wallonia LiDAR (DTM/DSM et nuage de points)",
    "countries": [
     "BE"
    ],
@@ -1185,7 +1185,7 @@
    "homepage": "https://geoportail.wallonie.be/",
    "keyRequired": false,
    "note": "Download from the Walloon geoportal.",
-   "noteFr": "",
+   "noteFr": "Téléchargez sur le géoportail wallon.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -1193,7 +1193,7 @@
   {
    "id": "be-brussels-urbis",
    "name": "Brussels UrbIS buildings and DTM",
-   "nameFr": "Brussels UrbIS buildings and DTM",
+   "nameFr": "Brussels UrbIS bâtiments et DTM",
    "countries": [
     "BE"
    ],
@@ -1263,7 +1263,7 @@
   {
    "id": "de-nrw-dgm1",
    "name": "North Rhine-Westphalia DGM1 (terrain model 1 m)",
-   "nameFr": "North Rhine-Westphalia DGM1 (terrain model 1 m)",
+   "nameFr": "North Rhine-Westphalia DGM1 (modèle de terrain 1 m)",
    "countries": [
     "DE"
    ],
@@ -1304,7 +1304,7 @@
   {
    "id": "de-nrw-dom1",
    "name": "North Rhine-Westphalia DOM1 (surface model 1 m)",
-   "nameFr": "North Rhine-Westphalia DOM1 (surface model 1 m)",
+   "nameFr": "North Rhine-Westphalia DOM1 (modèle de surface 1 m)",
    "countries": [
     "DE"
    ],
@@ -1345,7 +1345,7 @@
   {
    "id": "de-nrw-lidar",
    "name": "North Rhine-Westphalia laser scan point clouds (3D-Messdaten)",
-   "nameFr": "North Rhine-Westphalia laser scan point clouds (3D-Messdaten)",
+   "nameFr": "North Rhine-Westphalia laser scan nuages de points (3D-Messdaten)",
    "countries": [
     "DE"
    ],
@@ -1386,7 +1386,7 @@
   {
    "id": "de-nrw-lod2",
    "name": "North Rhine-Westphalia LoD2 buildings",
-   "nameFr": "North Rhine-Westphalia LoD2 buildings",
+   "nameFr": "North Rhine-Westphalia LoD2 bâtiments",
    "countries": [
     "DE"
    ],
@@ -1427,7 +1427,7 @@
   {
    "id": "de-bb-geobasis",
    "name": "Brandenburg Geobasis (DGM, point clouds, LoD2)",
-   "nameFr": "Brandenburg Geobasis (DGM, point clouds, LoD2)",
+   "nameFr": "Brandenburg Geobasis (DGM, nuages de points, LoD2)",
    "countries": [
     "DE"
    ],
@@ -1462,7 +1462,7 @@
   {
    "id": "de-be-fisbroker",
    "name": "Berlin FIS-Broker (DGM1, point clouds, 3D buildings)",
-   "nameFr": "Berlin FIS-Broker (DGM1, point clouds, 3D buildings)",
+   "nameFr": "Berlin FIS-Broker (DGM1, nuages de points, 3D bâtiments)",
    "countries": [
     "DE"
    ],
@@ -1532,7 +1532,7 @@
   {
    "id": "de-sn-geosn",
    "name": "Saxony GeoSN (DGM1, point clouds)",
-   "nameFr": "Saxony GeoSN (DGM1, point clouds)",
+   "nameFr": "Saxony GeoSN (DGM1, nuages de points)",
    "countries": [
     "DE"
    ],
@@ -1943,7 +1943,7 @@
    "homepage": "https://gdz.bkg.bund.de/",
    "keyRequired": false,
    "note": "Coarse national model for regions without state LiDAR.",
-   "noteFr": "",
+   "noteFr": "Modèle national grossier pour les régions sans LiDAR de Land.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -1951,7 +1951,7 @@
   {
    "id": "de-bkg-lod2",
    "name": "Germany-wide LoD2 buildings (LoD2-DE, BKG)",
-   "nameFr": "Germany-wide LoD2 buildings (LoD2-DE, BKG)",
+   "nameFr": "Germany-wide LoD2 bâtiments (LoD2-DE, BKG)",
    "countries": [
     "DE"
    ],
@@ -1985,7 +1985,7 @@
   {
    "id": "at-bev-als",
    "name": "Austria ALS terrain model 1 m (BEV)",
-   "nameFr": "Austria ALS terrain model 1 m (BEV)",
+   "nameFr": "Austria ALS modèle de terrain 1 m (BEV)",
    "countries": [
     "AT"
    ],
@@ -2012,7 +2012,7 @@
    "homepage": "https://data.bev.gv.at/",
    "keyRequired": false,
    "note": "Free download of the airborne laser scanning terrain model; some provinces also publish point clouds.",
-   "noteFr": "",
+   "noteFr": "Téléchargement libre du modèle de terrain issu du scanner laser aéroporté ; certaines provinces publient aussi des nuages de points.",
    "checked": "",
    "model": "terrain",
    "priority": 50
@@ -2020,7 +2020,7 @@
   {
    "id": "at-wien-ogd",
    "name": "Vienna open data (terrain and surface model, buildings)",
-   "nameFr": "Vienna open data (terrain and surface model, buildings)",
+   "nameFr": "Vienna open data (modèle de terrain et de surface, bâtiments)",
    "countries": [
     "AT"
    ],
@@ -2126,7 +2126,7 @@
   {
    "id": "es-cnig-mdt",
    "name": "Spain MDT02 / MDT05 terrain model (CNIG)",
-   "nameFr": "Spain MDT02 / MDT05 terrain model (CNIG)",
+   "nameFr": "Spain MDT02 / MDT05 modèle de terrain (CNIG)",
    "countries": [
     "ES",
     "AD"
@@ -2153,7 +2153,7 @@
    "homepage": "https://centrodedescargas.cnig.es/CentroDescargas/",
    "keyRequired": false,
    "note": "Sheets named by the MTN50 index; download from the CNIG Download Centre.",
-   "noteFr": "",
+   "noteFr": "Feuilles nommées d'après l'index MTN50 ; téléchargez depuis le Centre de téléchargement du CNIG.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -2161,7 +2161,7 @@
   {
    "id": "es-pnoa-lidar",
    "name": "Spain PNOA-LiDAR point clouds (CNIG)",
-   "nameFr": "Spain PNOA-LiDAR point clouds (CNIG)",
+   "nameFr": "Spain PNOA-LiDAR nuages de points (CNIG)",
    "countries": [
     "ES",
     "AD"
@@ -2188,7 +2188,7 @@
    "homepage": "https://centrodedescargas.cnig.es/CentroDescargas/",
    "keyRequired": false,
    "note": "2 km x 2 km colour-coded LAZ files.",
-   "noteFr": "",
+   "noteFr": "Fichiers LAZ colorisés de 2 km x 2 km.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -2196,7 +2196,7 @@
   {
    "id": "es-icgc-catalonia",
    "name": "Catalonia ICGC LiDAR and terrain models",
-   "nameFr": "Catalonia ICGC LiDAR and terrain models",
+   "nameFr": "Catalonia ICGC LiDAR et modèles de terrain",
    "countries": [
     "ES"
    ],
@@ -2232,7 +2232,7 @@
   {
    "id": "pt-dgt-lidar",
    "name": "Portugal DGT LiDAR and terrain model",
-   "nameFr": "Portugal DGT LiDAR and terrain model",
+   "nameFr": "Portugal DGT LiDAR et modèle de terrain",
    "countries": [
     "PT"
    ],
@@ -2259,7 +2259,7 @@
    "homepage": "https://www.dgterritorio.gov.pt/",
    "keyRequired": false,
    "note": "Mainland coverage is partial; check the DGT catalogue.",
-   "noteFr": "",
+   "noteFr": "La couverture du continent est partielle ; consultez le catalogue de la DGT.",
    "checked": "",
    "model": "",
    "priority": 90
@@ -2267,7 +2267,7 @@
   {
    "id": "gb-scotland-lidar-phase-1-dtm",
    "name": "Scotland LiDAR phase 1 terrain model (1 m, 10 km tiles)",
-   "nameFr": "Scotland LiDAR phase 1 terrain model (1 m, 10 km tiles)",
+   "nameFr": "Scotland LiDAR phase 1 modèle de terrain (1 m, 10 km dalles)",
    "countries": [
     "GB"
    ],
@@ -2309,7 +2309,7 @@
   {
    "id": "gb-scotland-lidar-phase-2-dtm",
    "name": "Scotland LiDAR phase 2 terrain model (1 m, 10 km tiles)",
-   "nameFr": "Scotland LiDAR phase 2 terrain model (1 m, 10 km tiles)",
+   "nameFr": "Scotland LiDAR phase 2 modèle de terrain (1 m, 10 km dalles)",
    "countries": [
     "GB"
    ],
@@ -2351,7 +2351,7 @@
   {
    "id": "gb-scotland-lidar-phase-3-dtm",
    "name": "Scotland LiDAR phase 3 terrain model (0.5 m, 5 km tiles)",
-   "nameFr": "Scotland LiDAR phase 3 terrain model (0.5 m, 5 km tiles)",
+   "nameFr": "Scotland LiDAR phase 3 modèle de terrain (0.5 m, 5 km dalles)",
    "countries": [
     "GB"
    ],
@@ -2393,7 +2393,7 @@
   {
    "id": "gb-scotland-lidar-phase-4-dtm",
    "name": "Scotland LiDAR phase 4 terrain model (0.5 m, 5 km tiles)",
-   "nameFr": "Scotland LiDAR phase 4 terrain model (0.5 m, 5 km tiles)",
+   "nameFr": "Scotland LiDAR phase 4 modèle de terrain (0.5 m, 5 km dalles)",
    "countries": [
     "GB"
    ],
@@ -2435,7 +2435,7 @@
   {
    "id": "gb-scotland-lidar-phase-1-laz",
    "name": "Scotland LiDAR phase 1 point clouds (1 km tiles)",
-   "nameFr": "Scotland LiDAR phase 1 point clouds (1 km tiles)",
+   "nameFr": "Scotland LiDAR phase 1 nuages de points (1 km dalles)",
    "countries": [
     "GB"
    ],
@@ -2477,7 +2477,7 @@
   {
    "id": "gb-ea-lidar",
    "name": "England Environment Agency LiDAR (terrain/surface models and point clouds)",
-   "nameFr": "England Environment Agency LiDAR (terrain/surface models and point clouds)",
+   "nameFr": "England Environment Agency LiDAR (terrain/modèle de surfaces et nuages de points)",
    "countries": [
     "GB"
    ],
@@ -2547,7 +2547,7 @@
   {
    "id": "gb-os-openmap-local",
    "name": "Ordnance Survey OpenMap Local (buildings)",
-   "nameFr": "Ordnance Survey OpenMap Local (buildings)",
+   "nameFr": "Ordnance Survey OpenMap Local (bâtiments)",
    "countries": [
     "GB"
    ],
@@ -2616,7 +2616,7 @@
   {
    "id": "ie-gsi-lidar",
    "name": "Ireland Geological Survey LiDAR and Dublin LiDAR",
-   "nameFr": "Ireland Geological Survey LiDAR and Dublin LiDAR",
+   "nameFr": "Ireland Geological Survey LiDAR et Dublin LiDAR",
    "countries": [
     "IE"
    ],
@@ -2643,7 +2643,7 @@
    "homepage": "https://data.gov.ie/",
    "keyRequired": false,
    "note": "Partial coverage (coasts, Dublin, selected surveys).",
-   "noteFr": "",
+   "noteFr": "Couverture partielle (côtes, Dublin, relevés choisis).",
    "checked": "",
    "model": "",
    "priority": 90
@@ -2651,7 +2651,7 @@
   {
    "id": "dk-dataforsyningen-dhm",
    "name": "Denmark terrain and surface model 0.4 m (DHM)",
-   "nameFr": "Denmark terrain and surface model 0.4 m (DHM)",
+   "nameFr": "Denmark modèle de terrain et de surface 0.4 m (DHM)",
    "countries": [
     "DK"
    ],
@@ -2686,7 +2686,7 @@
   {
    "id": "dk-bbr-buildings",
    "name": "Denmark building register (BBR) and 3D buildings",
-   "nameFr": "Denmark building register (BBR) and 3D buildings",
+   "nameFr": "Denmark building register (BBR) et 3D bâtiments",
    "countries": [
     "DK"
    ],
@@ -2720,7 +2720,7 @@
   {
    "id": "no-hoydedata",
    "name": "Norway terrain model 1 m and LiDAR (hoydedata.no)",
-   "nameFr": "Norway terrain model 1 m and LiDAR (hoydedata.no)",
+   "nameFr": "Norway modèle de terrain 1 m et LiDAR (hoydedata.no)",
    "countries": [
     "NO"
    ],
@@ -2755,7 +2755,7 @@
   {
    "id": "no-svalbard-npolar",
    "name": "Svalbard terrain models (Norwegian Polar Institute)",
-   "nameFr": "Svalbard terrain models (Norwegian Polar Institute)",
+   "nameFr": "Svalbard modèles de terrain (Norwegian Polar Institute)",
    "countries": [
     "SJ",
     "NO"
@@ -2782,7 +2782,7 @@
    "homepage": "https://data.npolar.no/",
    "keyRequired": false,
    "note": "UTM zones 33X, 35X and 31X are used on Svalbard; the plug-in picks the right one.",
-   "noteFr": "",
+   "noteFr": "Les fuseaux UTM 33X, 35X et 31X servent au Svalbard ; le module choisit le bon.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -2790,7 +2790,7 @@
   {
    "id": "no-fkb-bygg",
    "name": "Norway FKB buildings",
-   "nameFr": "Norway FKB buildings",
+   "nameFr": "Norway FKB bâtiments",
    "countries": [
     "NO"
    ],
@@ -2824,7 +2824,7 @@
   {
    "id": "se-lantmateriet-hojd",
    "name": "Sweden terrain model 1 m and laser data (Lantmäteriet)",
-   "nameFr": "Sweden terrain model 1 m and laser data (Lantmäteriet)",
+   "nameFr": "Sweden modèle de terrain 1 m et laser data (Lantmäteriet)",
    "countries": [
     "SE"
    ],
@@ -2859,7 +2859,7 @@
   {
    "id": "fi-nls-laser",
    "name": "Finland National Land Survey laser scanning and 2 m terrain model",
-   "nameFr": "Finland National Land Survey laser scanning and 2 m terrain model",
+   "nameFr": "Finland National Land Survey laser scanning et 2 m modèle de terrain",
    "countries": [
     "FI"
    ],
@@ -2894,7 +2894,7 @@
   {
    "id": "ee-maaamet",
    "name": "Estonia Land Board LiDAR and terrain model",
-   "nameFr": "Estonia Land Board LiDAR and terrain model",
+   "nameFr": "Estonia Land Board LiDAR et modèle de terrain",
    "countries": [
     "EE"
    ],
@@ -3033,7 +3033,7 @@
   {
    "id": "pl-gugik-nmt",
    "name": "Poland terrain model (GUGiK NMT, web coverage)",
-   "nameFr": "Poland terrain model (GUGiK NMT, web coverage)",
+   "nameFr": "Poland modèle de terrain (GUGiK NMT, couverture web)",
    "countries": [
     "PL"
    ],
@@ -3075,7 +3075,7 @@
   {
    "id": "pl-gugik-lidar",
    "name": "Poland LiDAR point clouds (GUGiK)",
-   "nameFr": "Poland LiDAR point clouds (GUGiK)",
+   "nameFr": "Poland LiDAR nuages de points (GUGiK)",
    "countries": [
     "PL"
    ],
@@ -3101,7 +3101,7 @@
    "homepage": "https://www.geoportal.gov.pl/",
    "keyRequired": false,
    "note": "Order or download by sheet from Geoportal.",
-   "noteFr": "",
+   "noteFr": "Commande ou téléchargement par feuille sur Geoportal.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -3109,7 +3109,7 @@
   {
    "id": "cz-cuzk-dmr5g",
    "name": "Czechia DMR 5G terrain and DMP 1G surface model (ČÚZK)",
-   "nameFr": "Czechia DMR 5G terrain and DMP 1G surface model (ČÚZK)",
+   "nameFr": "Czechia DMR 5G terrain et DMP 1G modèle de surface (ČÚZK)",
    "countries": [
     "CZ"
    ],
@@ -3144,7 +3144,7 @@
   {
    "id": "sk-zbgis",
    "name": "Slovakia DMR 3.5 terrain model and LiDAR (ZBGIS)",
-   "nameFr": "Slovakia DMR 3.5 terrain model and LiDAR (ZBGIS)",
+   "nameFr": "Slovakia DMR 3.5 modèle de terrain et LiDAR (ZBGIS)",
    "countries": [
     "SK"
    ],
@@ -3214,7 +3214,7 @@
   {
    "id": "hu-fomi",
    "name": "Hungary terrain model (FÖMI / Lechner)",
-   "nameFr": "Hungary terrain model (FÖMI / Lechner)",
+   "nameFr": "Hungary modèle de terrain (FÖMI / Lechner)",
    "countries": [
     "HU"
    ],
@@ -3240,7 +3240,7 @@
    "homepage": "https://www.fomi.hu/",
    "keyRequired": false,
    "note": "Check the licence of each product before use.",
-   "noteFr": "",
+   "noteFr": "Vérifiez la licence de chaque produit avant de l'utiliser.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -3248,7 +3248,7 @@
   {
    "id": "hr-dgu",
    "name": "Croatia DGU terrain and LiDAR (State Geodetic Administration)",
-   "nameFr": "Croatia DGU terrain and LiDAR (State Geodetic Administration)",
+   "nameFr": "Croatia DGU terrain et LiDAR (État Geodetic Administration)",
    "countries": [
     "HR"
    ],
@@ -3275,7 +3275,7 @@
    "homepage": "https://geoportal.dgu.hr/",
    "keyRequired": false,
    "note": "Some products are charged.",
-   "noteFr": "",
+   "noteFr": "Certains produits sont payants.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -3283,7 +3283,7 @@
   {
    "id": "us-usgs-3dep-ept",
    "name": "USGS 3DEP LiDAR point clouds (EPT on AWS)",
-   "nameFr": "USGS 3DEP LiDAR point clouds (EPT on AWS)",
+   "nameFr": "USGS 3DEP LiDAR nuages de points (EPT on AWS)",
    "countries": [
     "US"
    ],
@@ -3322,7 +3322,7 @@
   {
    "id": "us-usgs-3dep-dem1m",
    "name": "USGS 3DEP 1 m terrain model (National Map API)",
-   "nameFr": "USGS 3DEP 1 m terrain model (National Map API)",
+   "nameFr": "USGS 3DEP 1 m modèle de terrain (National Map API)",
    "countries": [
     "US"
    ],
@@ -3360,7 +3360,7 @@
   {
    "id": "us-usgs-3dep-dem13",
    "name": "USGS 3DEP 1/3 arc-second terrain model (about 10 m)",
-   "nameFr": "USGS 3DEP 1/3 arc-second terrain model (about 10 m)",
+   "nameFr": "USGS 3DEP 1/3 seconde d'arc modèle de terrain (about 10 m)",
    "countries": [
     "US"
    ],
@@ -3397,7 +3397,7 @@
   {
    "id": "us-naip",
    "name": "USDA NAIP aerial imagery (0.6 m, STAC)",
-   "nameFr": "USDA NAIP aerial imagery (0.6 m, STAC)",
+   "nameFr": "USDA NAIP imagerie aérienne (0.6 m, STAC)",
    "countries": [
     "US"
    ],
@@ -3427,7 +3427,7 @@
    "homepage": "https://planetarycomputer.microsoft.com/dataset/naip",
    "keyRequired": false,
    "note": "Asset links need the free Planetary Computer signing step.",
-   "noteFr": "",
+   "noteFr": "Les liens des fichiers demandent l'étape gratuite de signature de Planetary Computer.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -3435,7 +3435,7 @@
   {
    "id": "us-ms-buildings",
    "name": "Microsoft US Building Footprints",
-   "nameFr": "Microsoft US Building Footprints",
+   "nameFr": "Microsoft US Emprises de bâtiments",
    "countries": [
     "US"
    ],
@@ -3504,7 +3504,7 @@
   {
    "id": "us-wa-dnr-lidar",
    "name": "Washington State LiDAR Portal",
-   "nameFr": "Washington State LiDAR Portal",
+   "nameFr": "Washington État LiDAR Portal",
    "countries": [
     "US"
    ],
@@ -3609,7 +3609,7 @@
   {
    "id": "ca-nrcan-hrdem",
    "name": "Canada HRDEM (high-resolution terrain and surface model, STAC)",
-   "nameFr": "Canada HRDEM (high-resolution terrain and surface model, STAC)",
+   "nameFr": "Canada HRDEM (high-resolution modèle de terrain et de surface, STAC)",
    "countries": [
     "CA"
    ],
@@ -3717,7 +3717,7 @@
   {
    "id": "ca-on-geohub-lidar",
    "name": "Ontario LiDAR-derived terrain and point clouds (GeoHub)",
-   "nameFr": "Ontario LiDAR-derived terrain and point clouds (GeoHub)",
+   "nameFr": "Ontario LiDAR-derived terrain et nuages de points (GeoHub)",
    "countries": [
     "CA"
    ],
@@ -3787,7 +3787,7 @@
   {
    "id": "ca-ms-buildings",
    "name": "Microsoft Canada Building Footprints",
-   "nameFr": "Microsoft Canada Building Footprints",
+   "nameFr": "Microsoft Canada Emprises de bâtiments",
    "countries": [
     "CA"
    ],
@@ -3958,7 +3958,7 @@
   {
    "id": "cl-ciren-lidar",
    "name": "Chile LiDAR surveys (CIREN / IDE Chile)",
-   "nameFr": "Chile LiDAR surveys (CIREN / IDE Chile)",
+   "nameFr": "Chile LiDAR relevés (CIREN / IDE Chile)",
    "countries": [
     "CL"
    ],
@@ -3993,7 +3993,7 @@
   {
    "id": "co-igac-mdt",
    "name": "Colombia IGAC terrain models",
-   "nameFr": "Colombia IGAC terrain models",
+   "nameFr": "Colombia IGAC modèles de terrain",
    "countries": [
     "CO"
    ],
@@ -4027,7 +4027,7 @@
   {
    "id": "pe-ign-mdt",
    "name": "Peru terrain models (IGN / MINAM)",
-   "nameFr": "Peru terrain models (IGN / MINAM)",
+   "nameFr": "Peru modèles de terrain (IGN / MINAM)",
    "countries": [
     "PE"
    ],
@@ -4061,7 +4061,7 @@
   {
    "id": "au-ga-elvis",
    "name": "Australia ELVIS (Geoscience Australia elevation: LiDAR, DEM)",
-   "nameFr": "Australia ELVIS (Geoscience Australia elevation: LiDAR, DEM)",
+   "nameFr": "Australia ELVIS (Geoscience Australia altitudes: LiDAR, DEM)",
    "countries": [
     "AU"
    ],
@@ -4096,7 +4096,7 @@
   {
    "id": "au-nsw-spatial",
    "name": "New South Wales Spatial Services LiDAR and DEM",
-   "nameFr": "New South Wales Spatial Services LiDAR and DEM",
+   "nameFr": "New South Wales Spatial Services LiDAR et DEM",
    "countries": [
     "AU"
    ],
@@ -4131,7 +4131,7 @@
   {
    "id": "au-ms-buildings",
    "name": "Microsoft Australia Building Footprints",
-   "nameFr": "Microsoft Australia Building Footprints",
+   "nameFr": "Microsoft Australia Emprises de bâtiments",
    "countries": [
     "AU"
    ],
@@ -4165,7 +4165,7 @@
   {
    "id": "nz-linz-elevation",
    "name": "New Zealand LINZ elevation (LiDAR-derived DEM, static STAC)",
-   "nameFr": "New Zealand LINZ elevation (LiDAR-derived DEM, static STAC)",
+   "nameFr": "New Zealand LINZ altitudes (LiDAR-derived DEM, STAC statique)",
    "countries": [
     "NZ"
    ],
@@ -4204,7 +4204,7 @@
   {
    "id": "nz-linz-imagery",
    "name": "New Zealand LINZ aerial imagery (static STAC)",
-   "nameFr": "New Zealand LINZ aerial imagery (static STAC)",
+   "nameFr": "New Zealand LINZ imagerie aérienne (STAC statique)",
    "countries": [
     "NZ"
    ],
@@ -4268,7 +4268,7 @@
    "homepage": "https://data.linz.govt.nz/layer/101290-nz-building-outlines/",
    "keyRequired": true,
    "note": "Free LINZ account.",
-   "noteFr": "",
+   "noteFr": "Compte LINZ gratuit.",
    "checked": "",
    "model": "",
    "priority": 50
@@ -4276,7 +4276,7 @@
   {
    "id": "jp-gsi-dem",
    "name": "Japan GSI elevation tiles (DEM5A/DEM10B PNG, zoom to 15)",
-   "nameFr": "Japan GSI elevation tiles (DEM5A/DEM10B PNG, zoom to 15)",
+   "nameFr": "Japan GSI altitudes dalles (DEM5A/DEM10B PNG, zoom to 15)",
    "countries": [
     "JP"
    ],
@@ -4348,7 +4348,7 @@
   {
    "id": "jp-shizuoka-pointcloud",
    "name": "Shizuoka prefecture LiDAR point clouds",
-   "nameFr": "Shizuoka prefecture LiDAR point clouds",
+   "nameFr": "Shizuoka prefecture LiDAR nuages de points",
    "countries": [
     "JP"
    ],
@@ -4382,7 +4382,7 @@
   {
    "id": "kr-ngii",
    "name": "South Korea NGII terrain models",
-   "nameFr": "South Korea NGII terrain models",
+   "nameFr": "South Korea NGII modèles de terrain",
    "countries": [
     "KR"
    ],
@@ -4416,7 +4416,7 @@
   {
    "id": "tw-moi-dem",
    "name": "Taiwan 20 m digital terrain model (MOI)",
-   "nameFr": "Taiwan 20 m digital terrain model (MOI)",
+   "nameFr": "Taiwan 20 m digital modèle de terrain (MOI)",
    "countries": [
     "TW"
    ],
@@ -4450,7 +4450,7 @@
   {
    "id": "hk-landsd-dtm",
    "name": "Hong Kong Lands Department terrain and 3D data",
-   "nameFr": "Hong Kong Lands Department terrain and 3D data",
+   "nameFr": "Hong Kong Lands Department terrain et 3D data",
    "countries": [
     "HK"
    ],
@@ -4520,7 +4520,7 @@
   {
    "id": "za-ngi",
    "name": "South Africa NGI elevation (Chief Directorate: National Geo-spatial Information)",
-   "nameFr": "South Africa NGI elevation (Chief Directorate: National Geo-spatial Information)",
+   "nameFr": "South Africa NGI altitudes (Chief Directorate: National Geo-spatial Information)",
    "countries": [
     "ZA"
    ],

@@ -141,6 +141,7 @@ public class PlaceWorkflowTests
 		TileSelection some = new TileSelection(p, a, new[] { new TileRef("a", "https://x/a", p.Id, ProviderKind.Dem, null, 2097152), new TileRef("b", "https://x/b", p.Id, ProviderKind.Dem, null, -1) }, new Msg[0], 1, true);
 		string en = PlaceWorkflow.DescribeSelection(some, false);
 		Assert.Contains("2 tile(s), 2 MB + 1 of unknown size", en);
+		Assert.Contains("1 tile(s), 1 of unknown size", PlaceWorkflow.DescribeSelection(new TileSelection(p, a, new[] { new TileRef("b", "https://x/b", p.Id, ProviderKind.Dem, null, -1) }, new Msg[0], 1, false), false));
 		Assert.Contains("list incomplete", en);
 		Assert.Contains("1 de taille inconnue", PlaceWorkflow.DescribeSelection(some, true));
 		TileSelection portal = new TileSelection(ProviderRegistry.ById("de-by-opengeodata"), a, new TileRef[0], new Msg[0], 0, false, "https://geodaten.bayern.de/opengeodata/");

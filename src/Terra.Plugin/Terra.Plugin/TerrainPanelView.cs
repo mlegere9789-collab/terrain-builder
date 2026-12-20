@@ -346,6 +346,7 @@ public sealed class TerrainPanelView : Panel
 			Padding = new Padding(8),
 			Spacing = new Size(6, 6)
 		};
+		AddRow(val3, (Control?)(object)new PlaceBox(new PanelPlaceHost()));
 		AddRow(val3, (Control?)(object)Heading(Loc.T("panel.job")));
 		AddRow(val3, (Control?)(object)_badge);
 		AddRow(val3, (Control?)(object)_oneLine);
