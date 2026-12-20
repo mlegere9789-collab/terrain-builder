@@ -27,6 +27,7 @@ public static class ContractReportWriter
 		["Nodata is never silently turned into elevation; every filled or voided node is reported"] = "Un sans-donnée n'est jamais transformé en altitude sans le dire ; chaque nœud comblé ou laissé vide est signalé",
 		["Count and map of nodata nodes before and after"] = "Décompte et carte des nœuds sans donnée avant et après",
 		["Exact counts"] = "Décomptes exacts",
+		["0.001 m"] = "0,001 m",
 		["The surface between nodes is defined by the chosen mode and the plug-in states which; adaptive modes keep every source node within the error bound e"] = "La surface entre les nœuds est définie par le mode choisi et le plug-in dit lequel ; les modes adaptatifs gardent chaque nœud de la source à moins de l'erreur e",
 		["Maximum absolute height difference at all source nodes"] = "Écart d'altitude absolu maximal à tous les nœuds de la source",
 		["Less than or equal to e"] = "Inférieur ou égal à e",

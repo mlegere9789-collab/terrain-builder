@@ -271,9 +271,9 @@ public static class PipelineRunner
 						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: (jobSource3.Crs.Length > 0) ? jobSource3.Crs : (job.Place.Crs ?? ""), Vertical: jobSource3.Vertical);
 					});
 					list3.Add(clouds);
-					foreach (CloudInfo convertedCloud in clouds.Infos.Where((CloudInfo c) => c.UnitsConverted))
+					foreach (CloudUnits convertedCloud in clouds.Conversions)
 					{
-						converted.Add((new CrsUnitFactors(convertedCloud.HorizontalUnit, convertedCloud.VerticalUnit, VerticalStated: false), convertedCloud.OriginalCrs, convertedCloud.Name));
+						converted.Add((new CrsUnitFactors(convertedCloud.Horizontal, convertedCloud.Vertical, VerticalStated: false), convertedCloud.OriginalCrs, Path.GetFileName(convertedCloud.Path)));
 					}
 				}
 				// the job names the area, the origin and control points in the unit of the data's coordinate system: they become metres here, once (the job is marked)

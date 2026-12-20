@@ -710,7 +710,7 @@ internal static class Cli
 		}
 		foreach (AuditItem item4 in item.Items)
 		{
-			Console.WriteLine(item4.Line);
+			Console.WriteLine(item4.Line());
 		}
 		string text3 = Path.Combine(Path.GetTempPath(), "terra-audit.html");
 		File.WriteAllText(text3, AuditReportWriter.ToHtml(item));

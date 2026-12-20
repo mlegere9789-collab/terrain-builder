@@ -293,10 +293,10 @@ public sealed class FootCrsTests
 			{
 				CloudInfo info = set.Infos[0];
 				Assert.Equal("EPSG:2994@m", info.Crs);
-				Assert.True(info.UnitsConverted);
-				Assert.Equal("EPSG:2994", info.OriginalCrs);
-				Assert.Equal(IntlFoot, info.HorizontalUnit, 12);
-				Assert.Equal(IntlFoot, info.VerticalUnit, 12);
+				CloudUnits units = Assert.Single(set.Conversions);
+				Assert.Equal("EPSG:2994", units.OriginalCrs);
+				Assert.Equal(IntlFoot, units.Horizontal, 12);
+				Assert.Equal(IntlFoot, units.Vertical, 12);
 				Assert.Contains("converted from international foot (0.3048 m) to metres", info.CrsBasis);
 				// the extent is in metres
 				Assert.InRange(info.Bounds.Value.MinX, 1312000.0 * IntlFoot - 0.01, 1312000.0 * IntlFoot + 1.0);

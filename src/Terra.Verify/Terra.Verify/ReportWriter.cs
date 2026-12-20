@@ -30,7 +30,7 @@ public static class ReportWriter
 		foreach (Guarantee guarantee in r.Guarantees)
 		{
 			stringBuilder.Append("<tr><td>").Append(E(guarantee.Id)).Append("</td><td>")
-				.Append(E(guarantee.ShownName))
+				.Append(E(guarantee.ShownName()))
 				.Append("</td><td class=\"")
 				.Append(guarantee.Status)
 				.Append("\">")

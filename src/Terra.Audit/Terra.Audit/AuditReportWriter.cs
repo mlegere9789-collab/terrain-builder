@@ -16,7 +16,7 @@ public static class AuditReportWriter
 		{
 			stringBuilder2 = stringBuilder;
 			StringBuilder stringBuilder4 = stringBuilder2;
-			stringBuilder4.Append($"<tr><td>{E(item.Id)}</td><td>{E(item.ShownName)}</td><td class=\"{item.Status}\">{item.Status}</td><td>{E(item.Evidence)}</td></tr>");
+			stringBuilder4.Append($"<tr><td>{E(item.Id)}</td><td>{E(item.ShownName())}</td><td class=\"{item.Status}\">{item.Status}</td><td>{E(item.Evidence)}</td></tr>");
 		}
 		stringBuilder.Append("</table>").Append(PointCloudAudit.HtmlSection(r.Clouds)).Append("<p>" + E(Credit.Line(r.Attribution)) + ".</p></body></html>");
 		return stringBuilder.ToString();

@@ -113,7 +113,7 @@ public static class TerraApi
 		{
 			item2.Dispose();
 		}
-		return item.Items.Select((AuditItem i) => $"{i.Id} {i.Status} {i.ShownName}: {i.Evidence}").ToArray();
+		return item.Items.Select((AuditItem i) => $"{i.Id} {i.Status} {i.ShownName()}: {i.Evidence}").ToArray();
 	}
 
 	public static BuildSummary Build(Job job, string outDir, string formats = "")

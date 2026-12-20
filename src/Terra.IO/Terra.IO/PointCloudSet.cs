@@ -14,6 +14,9 @@ public sealed class PointCloudSet : IDisposable
 
 	public List<CloudInfo> Infos { get; } = new List<CloudInfo>();
 
+	/// <summary>The files whose own coordinates were in a unit other than the metre (feet ...) and are presented in metres.</summary>
+	public List<CloudUnits> Conversions { get; } = new List<CloudUnits>();
+
 
 	public static PointCloudSet Open(IEnumerable<string> paths, bool census = true, CancellationToken ct = default(CancellationToken), InputFormatOptions? options = null, Func<string, (string? Crs, string? Vertical)>? defaults = null)
 	{
@@ -63,7 +66,11 @@ public sealed class PointCloudSet : IDisposable
 				}
 				pointCloudSet.Files.Add(pointCloudSource);
 				int classlessAs = ((!pointCloudSource.HasClassification) ? Math.Max(0, Math.Min(255, options?.ClasslessAs ?? 2)) : 0);
-				pointCloudSet.Infos.Add(new CloudInfo(item, fileName, (raw as PointCloudFile)?.Header, raw.IsCompressedLaz(), raw is PointCloudFile pointCloudFile && pointCloudFile.IsCopc, sha, text, crsBasis, text2, census2, name, null, num, pointCloudSource.FormatName, pointCloudSource.PointCount, pointCloudSource.Bounds, flag, pointCloudSource.HasClassification, classlessAs, (raw as PlyPointCloud)?.FaceCount ?? 0, units.Horizontal, units.Vertical, originalCrs));
+				pointCloudSet.Infos.Add(new CloudInfo(item, fileName, (raw as PointCloudFile)?.Header, raw.IsCompressedLaz(), raw is PointCloudFile pointCloudFile && pointCloudFile.IsCopc, sha, text, crsBasis, text2, census2, name, null, num, pointCloudSource.FormatName, pointCloudSource.PointCount, pointCloudSource.Bounds, flag, pointCloudSource.HasClassification, classlessAs, (raw as PlyPointCloud)?.FaceCount ?? 0));
+				if (units.NeedsConversion)
+				{
+					pointCloudSet.Conversions.Add(new CloudUnits(item, units.Horizontal, units.Vertical, originalCrs));
+				}
 			}
 			catch (TerraException ex)
 			{

@@ -9,7 +9,7 @@ public sealed record Guarantee(string Id, string Name, string Status, string Det
 	public bool Failed => Status == "FAIL";
 
 	/// <summary>The guarantee's name as a person reads it: English, or French in a French run. The English name stays the key.</summary>
-	public string ShownName => Localization.French ? GuaranteeNamesFr.Of(Name) : Name;
+	public string ShownName() => Localization.French ? GuaranteeNamesFr.Of(Name) : Name;
 }
 
 /// <summary>The French names of the guarantees (AC-1 to AC-10 and the optional B-07 and S-04).</summary>

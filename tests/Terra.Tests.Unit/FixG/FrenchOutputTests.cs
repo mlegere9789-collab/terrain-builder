@@ -168,11 +168,11 @@ public sealed class FrenchOutputTests
 		try
 		{
 			Localization.French = false;
-			Assert.Equal("Vertical datum", item.ShownName);
+			Assert.Equal("Vertical datum", item.ShownName());
 			Localization.French = true;
-			Assert.Equal("Référence altimétrique", item.ShownName);
+			Assert.Equal("Référence altimétrique", item.ShownName());
 			Assert.Equal("Vertical datum", item.Name);
-			Assert.Equal("Système de coordonnées : tuile.tif", new AuditItem("A-02", "CRS: tuile.tif", "PASS", "x").ShownName);
+			Assert.Equal("Système de coordonnées : tuile.tif", new AuditItem("A-02", "CRS: tuile.tif", "PASS", "x").ShownName());
 			Assert.Equal("Quelque chose d'inconnu", AuditNamesFr.Of("Quelque chose d'inconnu"));
 		}
 		finally { Localization.French = old; }
