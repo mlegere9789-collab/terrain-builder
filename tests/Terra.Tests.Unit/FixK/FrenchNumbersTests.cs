@@ -124,6 +124,23 @@ public sealed class FrenchNumbersTests
 	}
 
 	[Fact]
+	public void ThePlaceLineAndThePointCensusUseTheFrenchFormat()
+	{
+		string dir = KTestKit.NewFolder("fn4");
+		try
+		{
+			var place = KTestKit.RunTerra(dir, "place", "Utrecht, Netherlands", "--lang", "fr");
+			Assert.Equal(0, place.Code);
+			Assert.Contains("précision environ 1,5 km", place.Out);
+			Assert.DoesNotContain("accurate to", place.Out);
+			string las = Path.Combine(KTestKit.Root, "tests", "data", "autzen_trim.las");
+			var points = KTestKit.RunTerra(dir, "points", las, "--crs", "EPSG:2994", "--lang", "fr");
+			Assert.Matches("110" + Nbsp + "000 points sur 61" + Nbsp + "\\d{3} m2 = \\d+,\\d\\d points/m2", points.Out);
+		}
+		finally { Directory.Delete(dir, true); }
+	}
+
+	[Fact]
 	public void TheFrenchReportCarriesTheDecimalCommaToo()
 	{
 		string dir = KTestKit.NewFolder("fn3");

@@ -64,7 +64,9 @@ public sealed class PlaceFix
 	{
 		CultureInfo inv = CultureInfo.InvariantCulture;
 		string pos = Lat.ToString("F5", inv) + ", " + Lon.ToString("F5", inv);
-		string acc = AccuracyM >= 1000.0 ? (AccuracyM / 1000.0).ToString("0.#", inv) + " km" : AccuracyM.ToString("0.#", inv) + " m";
+		// the accuracy is read by a person: a French line has the decimal comma ("1,5 km"); the position stays in the invariant notation that the place box accepts back
+		CultureInfo shown = french ? Terra.Core.FrFormat.Culture : inv;
+		string acc = AccuracyM >= 1000.0 ? (AccuracyM / 1000.0).ToString("0.#", shown) + " km" : AccuracyM.ToString("0.#", shown) + " m";
 		string how = Kind switch
 		{
 			PlaceKind.Gazetteer => french ? "lieu connu" : "known place",
