@@ -232,6 +232,92 @@ public class RenderCoreTests
 		Assert.InRange(e / sky.SunIrradiance.G, 0.97, 1.03);
 	}
 
+	private static bool BruteForce(float[] p, int[] idx, V3 o, V3 d, double tMax, out double best, out int tri)
+	{
+		best = tMax;
+		tri = -1;
+		for (int t = 0; t < idx.Length / 3; t++)
+		{
+			V3 a = new V3(p[3 * idx[3 * t]], p[3 * idx[3 * t] + 1], p[3 * idx[3 * t] + 2]);
+			V3 b = new V3(p[3 * idx[3 * t + 1]], p[3 * idx[3 * t + 1] + 1], p[3 * idx[3 * t + 1] + 2]);
+			V3 c = new V3(p[3 * idx[3 * t + 2]], p[3 * idx[3 * t + 2] + 1], p[3 * idx[3 * t + 2] + 2]);
+			V3 e1 = b - a, e2 = c - a, pv = V3.Cross(d, e2);
+			double det = V3.Dot(e1, pv);
+			if (Math.Abs(det) < 1e-18)
+			{
+				continue;
+			}
+			V3 tv = o - a;
+			double u = V3.Dot(tv, pv) / det;
+			if (u < 0 || u > 1)
+			{
+				continue;
+			}
+			V3 qv = V3.Cross(tv, e1);
+			double v = V3.Dot(d, qv) / det;
+			if (v < 0 || u + v > 1)
+			{
+				continue;
+			}
+			double tt = V3.Dot(e2, qv) / det;
+			if (tt > 0 && tt < best)
+			{
+				best = tt;
+				tri = t;
+			}
+		}
+		return tri >= 0;
+	}
+
+	[Fact]
+	public void TheBvhFindsTheSameNearestHitAsBruteForceOnARandomTriangleSoup()
+	{
+		Random rnd = new Random(11);
+		int n = 3000;
+		float[] pos = new float[n * 9];
+		int[] idx = new int[n * 3];
+		for (int t = 0; t < n; t++)
+		{
+			double cx = rnd.NextDouble() * 100 - 50, cy = rnd.NextDouble() * 100 - 50, cz = rnd.NextDouble() * 40;
+			for (int k = 0; k < 3; k++)
+			{
+				pos[9 * t + 3 * k] = (float)(cx + rnd.NextDouble() * 6 - 3);
+				pos[9 * t + 3 * k + 1] = (float)(cy + rnd.NextDouble() * 6 - 3);
+				pos[9 * t + 3 * k + 2] = (float)(cz + rnd.NextDouble() * 6 - 3);
+				idx[3 * t + k] = 3 * t + k;
+			}
+		}
+		RenderScene s = new RenderScene();
+		s.AddMaterial(new SceneMaterial());
+		s.AddObject(SceneMesh.Create("soup", SceneKind.Other, pos, idx, 0));
+		RtScene rt = RtScene.Build(s);
+		Assert.Equal(n, rt.TriangleCount);
+		RtStack st = new RtStack();
+		int hits = 0, shadowed = 0;
+		for (int i = 0; i < 1500; i++)
+		{
+			V3 o = new V3(rnd.NextDouble() * 140 - 70, rnd.NextDouble() * 140 - 70, rnd.NextDouble() * 60 - 10);
+			V3 d = new V3(rnd.NextDouble() - 0.5, rnd.NextDouble() - 0.5, rnd.NextDouble() - 0.5).Unit();
+			bool bf = BruteForce(rt.P, rt.Idx, o, d, 1e9, out double tb, out int tri);
+			bool fast = rt.Closest(o, d, 0.0, 1e9, st, out RtHit h);
+			Assert.Equal(bf, fast);
+			if (bf)
+			{
+				hits++;
+				Assert.Equal(tb, h.T, 6);
+				Assert.Equal(tri, h.Tri);
+				bool occ = rt.Occluded(o, d, 0.0, tb * 0.5, st);
+				Assert.False(occ);
+				Assert.True(rt.Occluded(o, d, 0.0, tb * 1.01, st));
+				shadowed++;
+			}
+		}
+		Assert.True(hits > 100 && hits < 1500, "rays that hit: " + hits);
+		Assert.True(shadowed == hits);
+		// the box of the scene encloses everything
+		Assert.True(rt.Min.X <= rt.P.Where((v, i) => i % 3 == 0).Min() + 1e-3 && rt.Radius > 10.0);
+	}
+
 	[Fact]
 	public void SameSeedGivesTheSamePictureForAnyNumberOfThreadsAndOtherSeedsDiffer()
 	{

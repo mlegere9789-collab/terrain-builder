@@ -35,6 +35,7 @@ public sealed class RenderDialog : Dialog<bool>
 	private Panel _moreRows;
 	private bool _loading;
 	private string _search = "";
+	private long? _triangleGuess;
 
 	public RenderAction Action => _model.Action;
 
@@ -133,7 +134,11 @@ public sealed class RenderDialog : Dialog<bool>
 			_live.Text = _model.Page == RenderPage.Action ? "" : _model.LiveSummary(_site(_model.Sun), Loc.French);
 			if (_model.Page == RenderPage.Details && _model.NeedsQuality)
 			{
-				_model.SceneTriangles = _triangles();
+				if (!_triangleGuess.HasValue)
+				{
+					_triangleGuess = _triangles();
+				}
+				_model.SceneTriangles = _triangleGuess.Value;
 				_model.EstimatePhrase(out string key, out string value, _aspect);
 				_estimate.Text = Loc.F("render.ui.estimate", Loc.F(key, value), _model.SceneTriangles.ToString("N0", CultureInfo.CurrentCulture));
 			}

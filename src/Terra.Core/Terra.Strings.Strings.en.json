@@ -390,7 +390,7 @@
  "render.cmd.animating": "Animation",
  "render.cmd.exporting": "Writing the file",
  "render.cmd.saved": "Saved {0}",
- "render.cmd.look.done": "The view now shows the look of the chosen place and moment. Undo restores the previous look of the sun and the sky only through TerrainSun > Restore.",
+ "render.cmd.look.done": "The view now shows the look of the chosen place and moment. TerrainSun > Restore brings the previous sun back; the sky is an environment you can change in the Rhino environments panel.",
  "render.cmd.look.partly": "The look was set, but some parts could not be applied (see above).",
  "render.cmd.look.noSun": "This document has no sun object to move.",
  "render.cmd.look.noMode": "The view mode was not found in this Rhino.",

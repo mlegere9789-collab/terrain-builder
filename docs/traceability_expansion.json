@@ -2279,11 +2279,12 @@
   {
    "id": "FM6-04",
    "module": "M6 Render",
-   "feature": "Analytic scenes: Lambert plane under the sun, shadows, energy of the sun disc",
+   "feature": "Analytic scenes: Lambert plane under the sun, shadows, energy of the sun disc, and the acceleration structure against brute force",
    "tests": [
     "Terra.Tests.RenderTests.RenderCoreTests.LambertPlaneUnderTheSunHasRadianceAlbedoOverPiTimesIrradiance",
     "Terra.Tests.RenderTests.RenderCoreTests.ABoxCastsAShadowAwayFromTheSunThatIsBlackForDirectLightAndFaintWithBounces",
-    "Terra.Tests.RenderTests.RenderCoreTests.TheSunDiscCarriesTheIrradianceOfTheSun"
+    "Terra.Tests.RenderTests.RenderCoreTests.TheSunDiscCarriesTheIrradianceOfTheSun",
+    "Terra.Tests.RenderTests.RenderCoreTests.TheBvhFindsTheSameNearestHitAsBruteForceOnARandomTriangleSoup"
    ]
   },
   {

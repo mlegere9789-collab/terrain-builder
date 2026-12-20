@@ -67,7 +67,7 @@ for k, e, f in [("pickAction", "What to make (Enter to continue)", "Que faire (E
                 ("estimate", "Estimated time: {0}. The scene has {1} triangles.", "Durée estimée : {0}. La scène a {1} triangles."),
                 ("rendering", "Rendering", "Rendu en cours"), ("animating", "Animation", "Animation en cours"), ("exporting", "Writing the file", "Écriture du fichier"),
                 ("saved", "Saved {0}", "Enregistré : {0}"),
-                ("look.done", "The view now shows the look of the chosen place and moment. Undo restores the previous look of the sun and the sky only through TerrainSun > Restore.", "La vue montre maintenant l'aspect du lieu et du moment choisis. Pour retrouver le soleil d'avant, utilisez TerrainSun > Restaurer."),
+                ("look.done", "The view now shows the look of the chosen place and moment. TerrainSun > Restore brings the previous sun back; the sky is an environment you can change in the Rhino environments panel.", "La vue montre maintenant l'aspect du lieu et du moment choisis. TerrainSun > Restaurer ramène le soleil précédent ; le ciel est un environnement que vous pouvez changer dans le panneau Environnements de Rhino."),
                 ("look.partly", "The look was set, but some parts could not be applied (see above).", "L'aspect a été réglé, mais certaines parties n'ont pas pu être appliquées (voir ci-dessus)."),
                 ("look.noSun", "This document has no sun object to move.", "Ce document n'a pas d'objet soleil à déplacer."),
                 ("look.noMode", "The view mode was not found in this Rhino.", "Le mode d'affichage est introuvable dans ce Rhino."),

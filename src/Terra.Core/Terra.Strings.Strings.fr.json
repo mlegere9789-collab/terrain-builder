@@ -390,7 +390,7 @@
  "render.cmd.animating": "Animation en cours",
  "render.cmd.exporting": "Écriture du fichier",
  "render.cmd.saved": "Enregistré : {0}",
- "render.cmd.look.done": "La vue montre maintenant l'aspect du lieu et du moment choisis. Pour retrouver le soleil d'avant, utilisez TerrainSun > Restaurer.",
+ "render.cmd.look.done": "La vue montre maintenant l'aspect du lieu et du moment choisis. TerrainSun > Restaurer ramène le soleil précédent ; le ciel est un environnement que vous pouvez changer dans le panneau Environnements de Rhino.",
  "render.cmd.look.partly": "L'aspect a été réglé, mais certaines parties n'ont pas pu être appliquées (voir ci-dessus).",
  "render.cmd.look.noSun": "Ce document n'a pas d'objet soleil à déplacer.",
  "render.cmd.look.noMode": "Le mode d'affichage est introuvable dans ce Rhino.",
