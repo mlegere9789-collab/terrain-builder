@@ -7,6 +7,18 @@ namespace Terra.Tests.Differential;
 public sealed record Prob(string Kind, string Scope, string Item, string Fp, string Detail, string Hint)
 {
     public override string ToString() => $"[{Kind}:{Scope}] {Item} (fp {Fp}) {Detail}";
+    /// <summary>Fingerprint of the token-level symmetric difference only: text common to both sides (volatile state, new unrelated fields) cancels out.</summary>
+    public static string DiffFingerprint(string a, string b)
+    {
+        var sep = new[] { ';', ',', '(', ')', '[', ']', '{', '}', '=', '\n' };
+        var ca = new Dictionary<string, int>(); var cb = new Dictionary<string, int>();
+        foreach (var t in a.Split(sep, StringSplitOptions.RemoveEmptyEntries)) ca[t] = ca.GetValueOrDefault(t) + 1;
+        foreach (var t in b.Split(sep, StringSplitOptions.RemoveEmptyEntries)) cb[t] = cb.GetValueOrDefault(t) + 1;
+        var d = new List<string>();
+        foreach (var k in ca.Keys.Union(cb.Keys)) { int x = ca.GetValueOrDefault(k), y = cb.GetValueOrDefault(k); if (x != y) d.Add(k + ":" + (y - x)); }
+        d.Sort(StringComparer.Ordinal);
+        return Fingerprint(string.Join("\n", d), "tokens");
+    }
     public static string Fingerprint(string a, string b) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(a + "\u0001" + b)))[..16];
 }
 
