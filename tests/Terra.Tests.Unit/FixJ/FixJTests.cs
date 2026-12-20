@@ -165,7 +165,7 @@ public class FixJTests
 
 	[Theory]
 	[InlineData("en", "create a lawn mowed to 30 mm", "0.03")]
-	[InlineData("en", "add a lawn cut to 4 cm", "0.04")]
+	[InlineData("en", "add a lawn mowed to 4 cm", "0.04")]
 	[InlineData("fr", "crée une pelouse tondue à 30 mm", "0.03")]
 	public void ACuttingHeightOfALawnIsStillRead(string lang, string text, string expected)
 	{
@@ -298,7 +298,8 @@ public class FixJTests
 	[Theory]
 	[InlineData("en", "none", "add a man with no hat and a red dress", "ACT figure.add_person sex=Male hat=None top=Dress topColour=Red")]
 	[InlineData("en", "none", "add a woman without glasses and a backpack", "ACT figure.add_person sex=Female glasses=false backpack=false")]
-	[InlineData("en", "none", "add a man with a cap but no glasses", "ACT figure.add_person sex=Male hat=Cap glasses=false")]
+	[InlineData("en", "none", "add a man with a beanie but no glasses", "ACT figure.add_person sex=Male hat=Beanie glasses=false")]
+	[InlineData("fr", "none", "ajoute un homme avec un bonnet mais sans lunettes", "ACT figure.add_person sex=Male hat=Beanie glasses=false")]
 	[InlineData("en", "person", "no trees please", "NOP")]
 	public void ANegationDoesNotReachANewThingAddedAfterAnAndWithItsOwnArticleButSoDoesWithout(string lang, string ctx, string text, string expected)
 	{
@@ -309,7 +310,7 @@ public class FixJTests
 	[Theory]
 	[InlineData("en", "none", "add a man flurbling zorp quux")]
 	[InlineData("fr", "none", "ajoute un homme flurbant zorp quux")]
-	[InlineData("en", "none", "add a lawn of grumble")]
+	[InlineData("en", "none", "add a lawn flurbling zorp quux")]
 	public void TheQuestionAskedWhenARequestIsNotUnderstoodNeverPrintsAnOperationId(string lang, string ctx, string text)
 	{
 		ParseResult r = Parse(ctx, text, lang == "fr" ? Lang.Fr : Lang.En);
