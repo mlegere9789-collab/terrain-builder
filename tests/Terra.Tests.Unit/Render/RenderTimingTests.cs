@@ -19,14 +19,34 @@ public class RenderTimingTests
 		plan.Samples = 16;
 		RtScene rt = RtScene.Build(s);
 		SkyModel sky = s.BuildSky();
-		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
-		PathTracer.Render(s, rt, sky, plan.ToSettings(1, 2), CancellationToken.None, null);
-		double real = sw.Elapsed.TotalSeconds;
-		double model = RenderEstimator.Estimate(s.TriangleCount, plan, 2) - RenderEstimator.SetupSeconds(s.TriangleCount);
-		double probe = RenderEstimator.Probe(s, rt, sky, plan, 2);
-		Assert.InRange(model / real, 1.0 / 3.5, 3.5);
-		Assert.InRange(probe / real, 1.0 / 3.0, 3.0);
-		Assert.True(RenderEstimator.PathsPerSecondPerThread > 1000.0);
+		// the machine is not ours alone: load only ever makes a measurement slower, so the best of three is the one that says what the code costs,
+		// and the calibration of the estimator is taken the same way (best of three) just before the picture it is compared with
+		double best = 0.0;
+		for (int i = 0; i < 3; i++)
+		{
+			RenderEstimator.SetCalibrationForTests(0.0);
+			best = Math.Max(best, RenderEstimator.PathsPerSecondPerThread);
+		}
+		RenderEstimator.SetCalibrationForTests(best);
+		double real = double.MaxValue;
+		try
+		{
+			for (int i = 0; i < 3; i++)
+			{
+				System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+				PathTracer.Render(s, rt, sky, plan.ToSettings(1, 2), CancellationToken.None, null);
+				real = Math.Min(real, sw.Elapsed.TotalSeconds);
+			}
+			double model = RenderEstimator.Estimate(s.TriangleCount, plan, 2) - RenderEstimator.SetupSeconds(s.TriangleCount);
+			double probe = RenderEstimator.Probe(s, rt, sky, plan, 2);
+			Assert.InRange(model / real, 1.0 / 3.5, 3.5);
+			Assert.InRange(probe / real, 1.0 / 3.0, 3.0);
+			Assert.True(RenderEstimator.PathsPerSecondPerThread > 1000.0);
+		}
+		finally
+		{
+			RenderEstimator.SetCalibrationForTests(0.0);
+		}
 	}
 
 	[Fact]
