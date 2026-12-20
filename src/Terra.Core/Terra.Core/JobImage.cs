@@ -15,6 +15,7 @@ public sealed class JobImage
 	public string Origin { get; set; } = "";
 
 
+	[JobCoordinate(JobCoordinateKind.HorizontalPairs)]
 	public double[]? Bounds { get; set; }
 
 	public bool FitToArea { get; set; }

@@ -17,5 +17,6 @@ public sealed class SpotHeightOptions
 	public int Decimals { get; set; } = 2;
 
 
+	[JobCoordinate(JobCoordinateKind.HorizontalPairs)]
 	public double[]? UserPointsXY { get; set; }
 }

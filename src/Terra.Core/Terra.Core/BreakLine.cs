@@ -8,6 +8,7 @@ public sealed class BreakLine
 	public string Name { get; init; } = "break";
 
 
+	[JobCoordinate(JobCoordinateKind.HorizontalPairs)]
 	public double[] XY { get; init; } = Array.Empty<double>();
 
 
