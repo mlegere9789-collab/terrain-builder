@@ -39,6 +39,17 @@ def sides(a, b):
 
 JOB_MARK = re.compile(r'TERRAIN_LLM_API_KEY|Terrain Builder::Figures|Terra\.Core\.(?:Sun|City|Figure|Material|Env|Render|Intent|Place)Options')
 OLD_DEFAULTS = {'"EPSG:2154"', '"EPSG:5720"', '"IGN - Programme LiDAR HD"', 'd:4024000000000000', '"Licence Ouverte / Etalab 2.0"'}
+# fix round S (QC10-13): the three names of HeightMode carried the name of one country's height system (Ign69AsSupplied, EllipsoidalToIgn69, Ign69ToEllipsoidal); they are AsSupplied, EllipsoidalToGeoid and GeoidToEllipsoidal now.
+# A removed old name is explained only when its neutral name is on the new side of the same difference (the job still reads the old names: HeightModeNames.LegacyNames).
+HEIGHT_RENAME = {'Ign69AsSupplied': 'AsSupplied', 'EllipsoidalToIgn69': 'EllipsoidalToGeoid', 'Ign69ToEllipsoidal': 'GeoidToEllipsoidal'}
+HEIGHT_OLD = re.compile(r'^(?:HeightMode\.)?"?(Ign69AsSupplied|EllipsoidalToIgn69|Ign69ToEllipsoidal)"?$')
+
+
+def renamed_height_mode(r, add):
+    m = HEIGHT_OLD.match(r)
+    return bool(m) and any(HEIGHT_RENAME[m.group(1)] in a for a in add)
+
+
 IGN_CREDIT = re.compile(r'IGN - Programme LiDAR HD|Licence Ouverte')
 
 # (scope regex, Type or Type::member regex, category); the first rule that matches wins. 'JOB' = the job-dump family (checked, see above).
@@ -120,7 +131,7 @@ def job_tags(item, orig, new):
     # counts of members and hashes of the job JSON move with the new groups: allowed only when the groups are there
     ver = any('1.0.1' in a for a in add) and any(re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) for r in rem)
     isver = lambda r: ver and re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) is not None and len(r) < 40
-    bad = [r for r in rem if r not in OLD_DEFAULTS and not IGN_CREDIT.search(r) and not isver(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
+    bad = [r for r in rem if r not in OLD_DEFAULTS and not renamed_height_mode(r, add) and not IGN_CREDIT.search(r) and not isver(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
     if bad:
         sys.stderr.write('job-dump difference removes more than the old defaults: %s %s\n' % (item[:80], bad[:3]))
         return None
@@ -129,6 +140,7 @@ def job_tags(item, orig, new):
     if any(r in ('"EPSG:2154"', '"EPSG:5720"') for r in rem): tags.append('crs-not-defaulted')
     if any(IGN_CREDIT.search(r) for r in rem): tags.append('credit-not-defaulted')
     if 'd:4024000000000000' in rem: tags.append('audit-policy')
+    if any(renamed_height_mode(r, add) for r in rem): tags.append('height-conversion')
     if ver: tags.append('version-stamp')
     if not tags:
         sys.stderr.write('job-dump difference with no recognised cause: %s\n' % item[:80])
