@@ -236,6 +236,49 @@ internal static class MKit
 		return worst;
 	}
 
+	/// <summary>A closed, outward-oriented box (12 triangles, 8 vertices).</summary>
+	public static (double[] v, int[] t) Box(double x0, double y0, double z0, double x1, double y1, double z1)
+	{
+		double[] v = { x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1 };
+		int[] t =
+		{
+			0, 2, 1, 0, 3, 2,   // bottom (normal -z)
+			4, 5, 6, 4, 6, 7,   // top (+z)
+			0, 1, 5, 0, 5, 4,   // south (-y)
+			1, 2, 6, 1, 6, 5,   // east (+x)
+			2, 3, 7, 2, 7, 6,   // north (+y)
+			3, 0, 4, 3, 4, 7,   // west (-x)
+		};
+		return (v, t);
+	}
+
+	/// <summary>An upside-down square pyramid: a flat top of side s at height h and the apex at height 0 below its centre. Closed and outward-oriented.</summary>
+	public static (double[] v, int[] t) InvertedPyramid(double s, double h)
+	{
+		double[] v = { 0, 0, h, s, 0, h, s, s, h, 0, s, h, s / 2, s / 2, 0 };
+		int[] t =
+		{
+			0, 1, 2, 0, 2, 3,   // the top, counter-clockwise seen from above
+			0, 4, 1, 1, 4, 2, 2, 4, 3, 3, 4, 0,   // the four sloping sides, outward (and downward)
+		};
+		return (v, t);
+	}
+
+	/// <summary>Moves, rotates about z and scales a mesh: the metamorphic transformation of the property tests.</summary>
+	public static double[] Transform(double[] v, double dx, double dy, double dz, double rotationDeg, double scale)
+	{
+		double[] r = new double[v.Length];
+		double a = rotationDeg * Math.PI / 180.0, c = Math.Cos(a), s = Math.Sin(a);
+		for (int i = 0; i < v.Length; i += 3)
+		{
+			double x = v[i], y = v[i + 1], z = v[i + 2];
+			r[i] = (c * x - s * y) * scale + dx;
+			r[i + 1] = (s * x + c * y) * scale + dy;
+			r[i + 2] = z * scale + dz;
+		}
+		return r;
+	}
+
 	public static (double[] v, int[] t) Copy(double[] v, int[] t) => ((double[])v.Clone(), (int[])t.Clone());
 
 	public static string Inv(double d) => d.ToString("R", CultureInfo.InvariantCulture);
