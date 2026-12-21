@@ -133,7 +133,7 @@ Two faults of the set, found afterwards and left in it (it is frozen): **eight o
 
 ## The one run (after the fixes of the audit findings were final)
 
-Raw output: `docs/INTENT_HELDOUT_ROUND4_RUN.txt`. Run once, with the parser as it was before the four lexicon rules of the next section (commit `be2f4e4`, see the git log).
+Raw output: `docs/INTENT_HELDOUT_ROUND4_RUN.txt`. Run once, with the parser as it was before the four lexicon rules of the next section (commit `ddafca5`).
 
 | Set | Right | Share | Plan with another operation or value | A question where a plan was expected | Nothing where a plan was expected | Plan shown as confident where a question was expected |
 |---|---|---|---|---|---|---|
