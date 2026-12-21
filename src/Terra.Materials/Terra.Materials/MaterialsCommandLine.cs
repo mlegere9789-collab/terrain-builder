@@ -60,13 +60,13 @@ public static class MaterialsCommandLine
 				return Sky(a, output);
 			default:
 				error.WriteLine(Usage);
-				return 1;
+				return 2;
 			}
 		}
 		catch (ArgumentException ex)
 		{
 			error.WriteLine(ex.Message);
-			return 1;
+			return 2;
 		}
 	}
 

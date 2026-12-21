@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Terra.Core;
+using Terra.Intent;
 
 /// <summary>One command of the terra tool: its name, the group it is listed under and its usage lines (the words of the summary are in the string table under cli.verb.&lt;name&gt;).</summary>
 internal sealed record CliVerb(string Name, string Group, string[] Usage);
@@ -166,7 +167,27 @@ internal static class CliHelp
 		{
 			sb.Append("  ").AppendLine(u);
 		}
+		if (v.Name == "do")
+		{
+			sb.Append(OperationList());
+		}
 		sb.Append(Localization.T("cli.help.langline"));
+		return sb.ToString();
+	}
+
+	/// <summary>The operations of "terra do" with a one-line help (the name of the operation in the language of the run) and an example in English and in French each (fix round Q).</summary>
+	public static string OperationList()
+	{
+		StringBuilder sb = new StringBuilder();
+		sb.AppendLine();
+		sb.AppendLine(Localization.F("cli.help.do.ops", OperationRegistry.CreateFull().All.Count));
+		foreach (IntentOperation op in OperationRegistry.CreateFull().All)
+		{
+			sb.Append("  ").Append(op.Id.PadRight(24)).AppendLine(Localization.French ? op.Name.Fr : op.Name.En);
+			sb.Append("      ").Append(Localization.T("cli.help.do.en")).Append(' ').AppendLine(op.ExamplesEn.FirstOrDefault() ?? "");
+			sb.Append("      ").Append(Localization.T("cli.help.do.fr")).Append(' ').AppendLine(op.ExamplesFr.FirstOrDefault() ?? "");
+		}
+		sb.AppendLine();
 		return sb.ToString();
 	}
 

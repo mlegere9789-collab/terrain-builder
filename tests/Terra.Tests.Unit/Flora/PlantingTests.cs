@@ -344,7 +344,7 @@ public class ScalingTests
 	[Fact]
 	public void A_lawn_at_projected_coordinates_keeps_its_area()
 	{
-		LawnSpec s = new LawnSpec { Latitude = 47 };
+		LawnSpec s = new LawnSpec { Latitude = 47, Zone = "Cfb" };
 		s.Outer = Shapes.LShape().Select((Vec2 v) => new Vec2(v.X + 1059200, v.Y + 6305700)).ToList();
 		s.Mix = LawnMix.Single("lolium-perenne");
 		s.MaxEdge = 2;
@@ -360,7 +360,7 @@ public class ScalingTests
 	{
 		List<Vec2> p = Shapes.Square(10);
 		p.Add(p[0]);
-		LawnSpec s = new LawnSpec { Latitude = 47, Outer = p, Mix = LawnMix.Single("lolium-perenne"), MaxEdge = 3, StripeStrength = 0 };
+		LawnSpec s = new LawnSpec { Latitude = 47, Zone = "Cfb", Outer = p, Mix = LawnMix.Single("lolium-perenne"), MaxEdge = 3, StripeStrength = 0 };
 		Assert.Equal(100.0, LawnBuilder.Build(s).Area, 9);
 		List<Vec2> q = Shapes.Square(10);
 		q.Add(q[0]);

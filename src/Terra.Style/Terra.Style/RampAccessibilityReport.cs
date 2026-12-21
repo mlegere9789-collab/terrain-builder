@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Terra.Core;
 
 namespace Terra.Style;
 
@@ -42,20 +43,15 @@ public sealed class RampAccessibilityReport
 
 	public string ToText()
 	{
+		// the language of the run (fix round Q): French numbers and words with --lang fr, the same text as before in English
 		StringBuilder stringBuilder = new StringBuilder();
-		CultureInfo invariantCulture = CultureInfo.InvariantCulture;
-		StringBuilder stringBuilder2 = stringBuilder;
-		StringBuilder stringBuilder3 = stringBuilder2;
-		stringBuilder3.AppendLine($"Ramp '{RampName}', {Classes} classes; minimum CIEDE2000 between adjacent classes (pass >= {PassDeltaE.ToString("0.#", invariantCulture)}, warn >= {WarnDeltaE.ToString("0.#", invariantCulture)}):");
+		CultureInfo culture = FrFormat.RunCulture;
+		stringBuilder.AppendLine(Localization.F("cli.ramp.head", RampName, Classes, PassDeltaE.ToString("0.#", culture), WarnDeltaE.ToString("0.#", culture)));
 		foreach (RampConditionResult result in Results)
 		{
-			stringBuilder2 = stringBuilder;
-			StringBuilder stringBuilder4 = stringBuilder2;
-			stringBuilder4.AppendLine($"  {result.Condition,-14} min {result.MinDeltaE.ToString("0.00", invariantCulture),6}  mean {result.MeanDeltaE.ToString("0.00", invariantCulture),6}  worst pair at {result.WorstFromZ.ToString("0.###", invariantCulture)} and {result.WorstToZ.ToString("0.###", invariantCulture)} m  {((result.LightnessMonotone ? "lightness monotone" : "lightness NOT monotone"))}  {result.Verdict}");
+			stringBuilder.AppendLine("  " + result.Condition.ToString().PadRight(14) + " " + Localization.F("cli.ramp.row", result.MinDeltaE.ToString("0.00", culture).PadLeft(6), result.MeanDeltaE.ToString("0.00", culture).PadLeft(6), result.WorstFromZ.ToString("0.###", culture), result.WorstToZ.ToString("0.###", culture), Localization.T(result.LightnessMonotone ? "cli.ramp.monotone" : "cli.ramp.notmonotone"), result.Verdict));
 		}
-		stringBuilder2 = stringBuilder;
-		StringBuilder stringBuilder5 = stringBuilder2;
-		stringBuilder5.AppendLine($"Score (worst condition): {Score.ToString("0.00", invariantCulture)}  {((Passed ? "PASS" : "FAIL"))}");
+		stringBuilder.AppendLine(Localization.F("cli.ramp.score", Score.ToString("0.00", culture), Passed ? "PASS" : "FAIL"));
 		return stringBuilder.ToString();
 	}
 

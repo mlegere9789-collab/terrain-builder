@@ -56,18 +56,20 @@ public class KoppenTests
 	}
 
 	[Theory]
-	[InlineData(0, "Af")]
-	[InlineData(15, "Aw")]
-	[InlineData(30, "Cfa")]
-	[InlineData(45, "Cfb")]
-	[InlineData(55, "Dfb")]
-	[InlineData(65, "Dfc")]
-	[InlineData(80, "ET")]
-	[InlineData(-45, "Cfb")]
-	public void FromLatitude_gives_the_band_default(double lat, string zone)
+	[InlineData(-33.05, -71.62, "Csb")]    // Valparaiso
+	[InlineData(-33.87, 151.2, "Cfa")]     // Sydney: the same latitude band, another climate
+	[InlineData(52.09, 5.12, "Cfb")]       // Utrecht
+	[InlineData(30.27, -97.74, "Cfa")]     // Austin
+	[InlineData(1.35, 103.82, "Af")]       // Singapore
+	[InlineData(-1.29, 36.82, "Cfb")]      // Nairobi
+	public void ZoneAt_reads_the_world_map_by_the_place_and_the_latitude_guess_is_gone(double lat, double lon, string zone)
 	{
-		Assert.Equal(zone, Koppen.FromLatitude(lat));
-		Assert.True(Koppen.IsValid(Koppen.FromLatitude(lat)));
+		Assert.Equal(zone, Koppen.ZoneAt(lat, lon));
+		Assert.True(Koppen.IsValid(Koppen.ZoneAt(lat, lon)));
+		Assert.Null(typeof(Koppen).GetMethod("FromLatitude"));
+		Assert.Equal("", Koppen.ZoneAt(lat, double.NaN));
+		Assert.Equal("", Koppen.ZoneAt(double.NaN, lon));
+		Assert.Equal("", Koppen.ZoneAt(95.0, lon));
 	}
 
 	[Fact]
@@ -173,9 +175,19 @@ public class KoppenTests
 	}
 
 	[Fact]
-	public void Unknown_zone_falls_back_to_the_latitude_band()
+	public void An_unknown_zone_is_refused_and_a_valid_class_without_a_row_takes_the_row_of_its_nearest_class()
 	{
-		Assert.Equal(Koppen.FromLatitude(50), ClimatePresets.ForZone("Zzz", 50).Zone);
+		Assert.Equal("E1211", Assert.Throws<Terra.Core.TerraException>(() => ClimatePresets.ForZone("Zzz", 50)).Msg.Code);
+		Assert.Equal("E1211", Assert.Throws<Terra.Core.TerraException>(() => ClimatePresets.ForZone("", 50)).Msg.Code);
+		Assert.Equal("E1211", Assert.Throws<Terra.Core.TerraException>(() => ClimatePresets.ForZone(null, 50)).Msg.Code);
+		foreach (string zone in Koppen.Known)
+		{
+			MonthlyClimate c = ClimatePresets.ForZone(zone, 40);
+			Assert.Equal(zone, c.Zone);
+			Assert.Null(c.Validate());
+		}
+		// the nearest class of the same family has the same numbers
+		Assert.Equal(ClimatePresets.ForZone("Dfc", 40).TminC, ClimatePresets.ForZone("Dwc", 40).TminC);
 	}
 }
 

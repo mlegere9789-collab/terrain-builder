@@ -93,7 +93,7 @@ public class MiscQc1Tests
 	[InlineData("+proj=utm +zone=19 +south +datum=WGS84", true)]
 	[InlineData("EPSG:99999", false)]
 	[InlineData("banana", false)]
-	[InlineData("EPSG:27701", false)]                           // valid but not implemented yet
+	[InlineData("EPSG:27701", true)]                            // WGS 84 / Equi7 Africa: was "valid but not implemented yet" until fix round Q
 	[InlineData("+proj=nothing", false)]
 	[InlineData("PROJCS[\"broken\"", false)]
 	public void WhatIsTypedInTheDropDownIsCheckedBeforeItIsAccepted(string typed, bool acceptable)
@@ -112,14 +112,13 @@ public class MiscQc1Tests
 	}
 
 	[Fact]
-	public void NothingTypedMeansTheFilesOwnSystemAndANotImplementedSystemSaysSo()
+	public void NothingTypedMeansTheFilesOwnSystemAndTheFormerlyNotImplementedSystemsAreValid()
 	{
 		CrsCheck empty = CrsChoices.Check("  ");
 		Assert.Equal(CrsCheckKind.Empty, empty.Kind);
 		Assert.True(empty.Acceptable);
 		CrsCheck ni = CrsChoices.Check("EPSG:27701");
-		Assert.Equal(CrsCheckKind.NotImplemented, ni.Kind);
-		Assert.Equal("Azimuthal Equidistant", ni.Method);
+		Assert.Equal(CrsCheckKind.Valid, ni.Kind);   // implemented in fix round Q: nothing is "not implemented" any more
 		Assert.Equal("EPSG:27701", ni.Id);
 		Assert.Equal(CrsCheckKind.Unknown, CrsChoices.Check("EPSG:99999").Kind);
 		Assert.Equal(CrsCheckKind.Unreadable, CrsChoices.Check("+proj=nothing").Kind);

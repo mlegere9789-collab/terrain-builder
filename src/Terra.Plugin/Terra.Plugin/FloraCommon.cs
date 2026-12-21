@@ -218,11 +218,12 @@ internal static class FloraCommon
 		return terrain == null ? FloraPick.Exit : FloraPick.Done;
 	}
 
-	public static FloraDialogContext Context(FloraMode mode, double latitude)
+	public static FloraDialogContext Context(FloraMode mode, double latitude, double longitude = double.NaN)
 	{
 		FloraDialogContext c = new FloraDialogContext();
 		c.Mode = mode;
 		c.Latitude = latitude;
+		c.Longitude = longitude;
 		c.Today = DateTime.Today;
 		return c;
 	}

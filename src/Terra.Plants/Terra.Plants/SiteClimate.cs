@@ -81,15 +81,36 @@ internal static class SiteLatitude
 		}
 		return latitude;
 	}
+
+	/// <summary>
+	/// The climate class of a site: the one given when it is a Koppen class, else the class of the place from the bundled world map (latitude and longitude). A place with no longitude, or in the open sea, has none:
+	/// the answer is the E1211 refusal "climate not known", which asks for a class; the class is never guessed from the latitude (fix round Q).
+	/// </summary>
+	public static string Climate(string koppen, double latitude, double longitude, out bool fromMap)
+	{
+		fromMap = false;
+		if (Flora.Koppen.IsValid(koppen))
+		{
+			return koppen;
+		}
+		double lat = Require(latitude);
+		string z = Flora.Koppen.ZoneAt(lat, longitude);
+		if (z.Length == 0)
+		{
+			throw PlantsErrors.Of(Terra.Core.PolicyMessages.E1211((string.IsNullOrEmpty(koppen) ? "no class" : "class \"" + koppen + "\"") + ", latitude " + lat.ToString("0.##", CultureInfo.InvariantCulture) + (FM.Finite(longitude) ? ", longitude " + longitude.ToString("0.##", CultureInfo.InvariantCulture) : ", no longitude")));
+		}
+		fromMap = true;
+		return z;
+	}
 }
 
 /// <summary>Koppen presets for the climate classes the flora presets do not cover, derived from the nearest preset by shifting temperatures or rainfall. Approximate by construction.</summary>
 public static class KoppenPresets
 {
 	/// <summary>Monthly normals for any of the 30 Koppen classes at a latitude (the southern hemisphere has its seasons shifted by half a year).</summary>
-	public static MonthlyClimate For(string zone, double latitude)
+	public static MonthlyClimate For(string zone, double latitude, double longitude = double.NaN)
 	{
-		string z = Koppen.IsValid(zone) ? zone : Flora.Koppen.FromLatitude(SiteLatitude.Require(latitude));
+		string z = SiteLatitude.Climate(zone, latitude, longitude, out _);
 		// the polar and very cold classes are written here: the flora presets are too mild in winter for hardiness work
 		switch (z)
 		{
@@ -215,9 +236,9 @@ public sealed class KoppenPresetClimate : ISiteClimate
 	{
 		Latitude = latitude;
 		Longitude = longitude;
-		Koppen = Flora.Koppen.IsValid(koppen) ? koppen : Flora.Koppen.FromLatitude(SiteLatitude.Require(latitude));
-		GuessedZone = !Flora.Koppen.IsValid(koppen);
-		Monthly = KoppenPresets.For(Koppen, latitude);
+		Koppen = SiteLatitude.Climate(koppen, latitude, longitude, out bool fromMap);
+		ZoneFromMap = fromMap;
+		Monthly = KoppenPresets.For(Koppen, latitude, longitude);
 		ExtremeMinC = KoppenPresets.ExtremeMinEstimate(Monthly, Koppen);
 	}
 
@@ -233,10 +254,10 @@ public sealed class KoppenPresetClimate : ISiteClimate
 
 	public bool IsMeasured => false;
 
-	/// <summary>True when the class was taken from the latitude because none was given.</summary>
-	public bool GuessedZone { get; }
+	/// <summary>True when the class was read from the world map by the place (latitude and longitude) because none was given. It is never taken from the latitude alone.</summary>
+	public bool ZoneFromMap { get; }
 
-	public string Source => GuessedZone ? "preset-from-latitude" : "koppen-preset";
+	public string Source => ZoneFromMap ? "preset-from-map" : "koppen-preset";
 }
 
 /// <summary>A site climate where the person states the hardiness zone directly (and optionally the Koppen class); monthly normals come from the Koppen preset.</summary>
@@ -250,8 +271,8 @@ public sealed class ExplicitZoneClimate : ISiteClimate
 		}
 		Latitude = latitude;
 		Longitude = longitude;
-		Koppen = Flora.Koppen.IsValid(koppen) ? koppen : Flora.Koppen.FromLatitude(SiteLatitude.Require(latitude));
-		Monthly = KoppenPresets.For(Koppen, latitude);
+		Koppen = SiteLatitude.Climate(koppen, latitude, longitude, out _);
+		Monthly = KoppenPresets.For(Koppen, latitude, longitude);
 		ExtremeMinC = Hardiness.MidC(hardinessZone);
 	}
 

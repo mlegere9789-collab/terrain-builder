@@ -10,10 +10,11 @@ public sealed class Projection
 {
 	private readonly MapProjection _core;
 
-	public static readonly string[] SupportedMethods = new string[18]
+	public static readonly string[] SupportedMethods = new string[29]
 	{
 		"utm", "tmerc", "lcc", "merc", "webmerc", "laea", "aea", "stere", "sterea", "somerc",
-		"eqc", "cea", "cass", "omerc", "krovak", "poly", "eqearth", "col_urban"
+		"eqc", "cea", "cass", "omerc", "krovak", "poly", "eqearth", "col_urban", "aeqd", "mod_krovak",
+		"nzmg", "labrd", "ortho", "bonne", "bonne_south", "stere_c", "lcc_nearconformal", "tunisia_mining", "tmerczoned"
 	};
 
 	public string Method { get; }
@@ -152,7 +153,50 @@ public sealed class Projection
 			core = new CylindricalEqualArea(el, Rad(p, "lat_ts"), K0(p), Has(p, "lat_ts"));
 			break;
 		case "cass":
-			core = new CassiniSoldner(el, num);
+			core = Has(p, "hyperbolic") ? new HyperbolicCassini(el, num) : new CassiniSoldner(el, num);
+			break;
+		case "aeqd":
+			core = new AzimuthalEquidistant(el, num, Has(p, "guam"));
+			break;
+		case "mod_krovak":
+			core = new ModifiedKrovak(el, Has(p, "lat_0") ? num : 0.8639379797371932, (Has(p, "k") || Has(p, "k_0")) ? K0(p) : 0.9999, x, y);
+			if (!Has(p, "lon_0"))
+			{
+				lon = 0.43342343091192514;
+			}
+			break;
+		case "nzmg":
+			core = new NewZealandMapGrid(Has(p, "lat_0") ? num : -41.0 * Math.PI / 180.0);
+			if (!Has(p, "lon_0"))
+			{
+				lon = 173.0 * Math.PI / 180.0;
+			}
+			break;
+		case "labrd":
+			if (!Has(p, "azi") && !Has(p, "alpha"))
+			{
+				throw new CrsException("Laborde Oblique Mercator needs the azimuth of the initial line (azi).");
+			}
+			core = new LabordeObliqueMercator(el, num, Rad(p, Has(p, "azi") ? "azi" : "alpha"), K0(p));
+			break;
+		case "ortho":
+			core = new LocalOrthographic(el, num, Rad(p, "alpha"), K0(p));
+			break;
+		case "bonne":
+		case "bonne_south":
+			core = new Bonne(el, Has(p, "lat_1") ? Rad(p, "lat_1") : num, method == "bonne_south", x, y);
+			break;
+		case "stere_c":
+			core = new PolarStereographicVariantC(el, Rad(p, "lat_ts"));
+			break;
+		case "lcc_nearconformal":
+			core = new LambertNearConformal(el, num, K0(p));
+			break;
+		case "tunisia_mining":
+			core = new TunisiaMiningGrid(num);
+			break;
+		case "tmerczoned":
+			core = new TransverseMercatorZoned(el, num, K0(p), D(p, "width", 6.0));
 			break;
 		case "poly":
 			core = new Polyconic(el, num);

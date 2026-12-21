@@ -64,6 +64,7 @@ public static class AuditNamesFr
 		("Raster type: ", "Type de raster : "),
 		("Raster re-gridded: ", "Raster rééchantillonné sur une grille : "),
 		("Missing tile ", "Dalle manquante "),
+		("Gap between tiles ", "Trou entre les dalles "),
 		("Seam outlier ", "Raccord aberrant "),
 		("Nodata census: ", "Recensement des sans-données : "),
 		("Value sanity: ", "Plausibilité des valeurs : "),

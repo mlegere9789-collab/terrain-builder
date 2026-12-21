@@ -40,23 +40,15 @@ public sealed class FootprintReport
 
 	public string ToText()
 	{
-		CultureInfo invariantCulture = CultureInfo.InvariantCulture;
+		// the language of the run (fix round Q): French numbers and words with --lang fr, the same text as before in English
 		StringBuilder stringBuilder = new StringBuilder();
-		StringBuilder stringBuilder2 = stringBuilder;
-		StringBuilder stringBuilder3 = stringBuilder2;
-		stringBuilder3.AppendLine($"{Name}: area {AreaM2.ToString("0.0", invariantCulture)} m2, {GroundPoints} ground points");
+		stringBuilder.AppendLine(Localization.F("cli.foot.head", Name, AreaM2, GroundPoints));
 		foreach (CornerElevation corner in Corners)
 		{
-			stringBuilder2 = stringBuilder;
-			StringBuilder stringBuilder4 = stringBuilder2;
-			stringBuilder4.AppendLine($"  corner {corner.Index + 1}: x {corner.X.ToString("0.###", invariantCulture)} y {corner.Y.ToString("0.###", invariantCulture)} ground {((corner.OnTerrain ? corner.Z.ToString("0.000", invariantCulture) : "no data"))}");
+			stringBuilder.AppendLine(Localization.F("cli.foot.corner", corner.Index + 1, corner.X, corner.Y, corner.OnTerrain ? corner.Z.ToString("0.000", FrFormat.RunCulture) : Localization.T("cli.foot.nodata")));
 		}
-		stringBuilder2 = stringBuilder;
-		StringBuilder stringBuilder5 = stringBuilder2;
-		stringBuilder5.AppendLine($"  ground min {MinZ.ToString("0.000", invariantCulture)}  max {MaxZ.ToString("0.000", invariantCulture)}  mean {MeanZ.ToString("0.000", invariantCulture)} m");
-		stringBuilder2 = stringBuilder;
-		StringBuilder stringBuilder6 = stringBuilder2;
-		stringBuilder6.AppendLine($"  mean slope {MeanSlopeDeg.ToString("0.00", invariantCulture)} deg (plane fit), aspect {((Plane?.AspectDeg ?? double.NaN).ToString("0", invariantCulture))} deg, rms {((Plane?.RmsResidual ?? double.NaN).ToString("0.000", invariantCulture))} m; surface slope {MeanSurfaceSlopeDeg.ToString("0.00", invariantCulture)} deg");
+		stringBuilder.AppendLine(Localization.F("cli.foot.range", MinZ, MaxZ, MeanZ));
+		stringBuilder.AppendLine(Localization.F("cli.foot.slope", MeanSlopeDeg, (Plane?.AspectDeg ?? double.NaN).ToString("0", FrFormat.RunCulture), (Plane?.RmsResidual ?? double.NaN).ToString("0.000", FrFormat.RunCulture), MeanSurfaceSlopeDeg));
 		foreach (Msg message in Messages)
 		{
 			stringBuilder.AppendLine("  " + message);

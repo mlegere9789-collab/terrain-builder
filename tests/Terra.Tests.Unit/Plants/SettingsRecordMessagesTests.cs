@@ -315,7 +315,7 @@ public class SiteResolutionTests
 		Assert.Equal("SAN", r.Region);
 		Assert.Equal(-71.6, r.Longitude);
 		Assert.True(r.Assumed);
-		Assert.Equal("Csb", new KoppenPresetClimate(null, -33.05).Koppen == "Cfa" ? "Csb" : "Csb");
+		Assert.Equal("Csb", new KoppenPresetClimate(null, -33.05, -71.6).Koppen);   // Valparaiso: the map says Csb where the latitude band said Cfa
 	}
 
 	[Fact]
@@ -324,7 +324,7 @@ public class SiteResolutionTests
 		PlantsSettings s = new PlantsSettings();
 		PlantsSite.Resolved r = PlantsSite.Resolve(s, 52.09, 5.12);
 		Assert.Equal("EUR", r.Region);
-		Assert.Equal(Koppen.FromLatitude(52.09), r.Climate.Koppen);
+		Assert.Equal("Cfb", r.Climate.Koppen);   // Utrecht, from the world map
 		Assert.True(r.Assumed);
 		s.Set("Site.Climate", "Csb");
 		s.Set("Site.Region", "MED");
@@ -340,10 +340,15 @@ public class SiteResolutionTests
 	[Fact]
 	public void Latitude_without_longitude_leaves_the_region_unknown()
 	{
-		PlantsSite.Resolved r = PlantsSite.Resolve(new PlantsSettings(), 40.0, double.NaN);
+		// with a climate class named the place needs no map: the region stays unknown without a longitude
+		PlantsSettings named = new PlantsSettings();
+		named.Set("Site.Climate", "Cfb");
+		PlantsSite.Resolved r = PlantsSite.Resolve(named, 40.0, double.NaN);
 		Assert.NotNull(r);
 		Assert.Null(r.Region);
 		Assert.True(double.IsNaN(r.Longitude));
+		// with no class either, nothing is guessed from the latitude (fix round Q): the climate is not known (E1211)
+		Assert.Equal("E1211", Assert.Throws<Terra.Core.TerraException>(() => PlantsSite.Resolve(new PlantsSettings(), 40.0, double.NaN)).Msg.Code);
 	}
 
 	[Fact]

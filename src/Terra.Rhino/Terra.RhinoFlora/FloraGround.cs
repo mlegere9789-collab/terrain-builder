@@ -23,6 +23,9 @@ public sealed class FloraTerrain : IDisposable
 	/// <summary>Latitude of the terrain centre when the model knows its coordinate system; NaN otherwise.</summary>
 	public double Latitude = double.NaN;
 
+	/// <summary>Longitude of the terrain centre when the model knows its coordinate system; NaN otherwise (with the latitude it gives the climate class of the place).</summary>
+	public double Longitude = double.NaN;
+
 	public void Dispose()
 	{
 		foreach (Mesh m in Meshes)
@@ -114,31 +117,40 @@ public static class FloraGround
 		if (!string.IsNullOrEmpty(first.Attributes.GetUserString("Terra.JobId")))
 		{
 			t.Stamp = RhinoStamp.FromObject(first);
-			t.Latitude = LatitudeOf(doc, first.Attributes.GetUserString("Terra.JobId"), t.Box);
+			(double lon, double lat) = LonLatOf(doc, first.Attributes.GetUserString("Terra.JobId"), t.Box);
+			t.Latitude = lat;
+			t.Longitude = lon;
 		}
 		return t;
 	}
 
-	private static double LatitudeOf(RhinoDoc doc, string jobId, BoundingBox box)
+	private static (double Lon, double Lat) LonLatOf(RhinoDoc doc, string jobId, BoundingBox box)
 	{
 		try
 		{
 			string crs = doc.Strings.GetValue("Terra.SourceCrs");
 			if (string.IsNullOrEmpty(crs))
 			{
-				return double.NaN;
+				return (double.NaN, double.NaN);
 			}
 			string json = doc.Strings.GetValue("Terra.Transform." + jobId) ?? doc.Strings.GetValue("Terra.Transform");
 			ModelTransform tr = string.IsNullOrEmpty(json) ? new ModelTransform() : System.Text.Json.JsonSerializer.Deserialize<ModelTransform>(json);
 			Point3d c = box.Center;
 			var (x, y, z) = tr.Invert(c.X, c.Y, c.Z);
 			var (lon, lat) = Terra.Geodesy.ModelCrs.ToLonLat(crs, x, y);
-			return (Math.Abs(lat) <= 90) ? lat : double.NaN;
+			return (Math.Abs(lat) <= 90) ? (lon, lat) : (double.NaN, double.NaN);
 		}
 		catch (Exception)
 		{
-			return double.NaN;
+			return (double.NaN, double.NaN);
 		}
+	}
+
+	/// <summary>Longitude to use for a document: terrain location, then the document's earth anchor point; NaN when unknown. With the latitude it gives the climate class of the place (world map).</summary>
+	public static double SiteLongitude(RhinoDoc doc, FloraTerrain terrain)
+	{
+		EarthAnchorPoint anchor = doc.EarthAnchorPoint;
+		return FloraSite.Longitude(double.NaN, terrain == null ? double.NaN : terrain.Longitude, anchor.EarthBasepointLongitude, anchor.EarthBasepointLatitude);
 	}
 
 	/// <summary>Latitude to use for a document: terrain location, then the document's earth anchor point; NaN when unknown.</summary>

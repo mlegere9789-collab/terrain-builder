@@ -42,6 +42,8 @@ The data providers and online services (licence and credit of each, generated fr
 
 **Code ported into the .NET Framework 4.8 build (own polyfills).** `src/Terra.Surface/Polyfills/PriorityQueue.cs` is a port of `System.Collections.Generic.PriorityQueue<TElement,TPriority>` (dotnet/runtime, MIT, Copyright (c) .NET Foundation and Contributors; MIT text in part D). `Compat.Cbrt` is the FreeBSD msun / Sun fdlibm `cbrt` algorithm (Copyright (C) 1993 by Sun Microsystems, Inc.: "Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is preserved") and `Compat.Asinh` / `Compat.Atanh` follow the fdlibm formulas; they are used only on .NET Framework. `Int128.cs`, `ZLibStream.cs`, `RandomAccess.cs` and the rest of `Terra.Core/Polyfills` are original code.
 
+**Map projections ported from PROJ (fix round Q).** `ModifiedKrovak.cs` (the polynomial correction of the S-JTSK/05 realisation, the constants C1 to C10), `NewZealandMapGrid.cs` (the complex polynomials), `LabordeObliqueMercator.cs`, `HyperbolicCassini.cs`, `LocalOrthographic.cs` and the Guam formulas of `AzimuthalEquidistant.cs` in `src/Terra.Geodesy/Terra.Geodesy` follow the algorithms and take the coefficients of the projections `mod_krovak`, `nzmg`, `labrd`, `cass +hyperbolic`, `ortho` and `aeqd +guam` of PROJ (https://github.com/OSGeo/PROJ, MIT licence, Copyright (c) 2000 Frank Warmerdam and the PROJ contributors; the NZMG and Laborde series are those of Gerald Evenden's PROJ.4), written in C# from the published formulas of the EPSG Guidance Note 7-2 (IOGP, 373-07-02) as PROJ implements them. Its licence is the MIT text of part D5. `GeodesicSolver.cs` is written from the integrals of C. F. F. Karney, "Algorithms for geodesics", Journal of Geodesy 87 (2013) 43-55, and uses no code of GeographicLib; Karney's algorithm as built into PROJ is the reference of its tests (`Geodesy/Data/geodesic_reference_karney.csv`, written by `tools/CrsRef/gen_geodesic_reference.py`; the numbers are not copyrightable).
+
 **Open Location Code (plus codes), MGRS, UTM zones, Ordnance Survey grid references, slippy-map tile numbering, glTF/USD/APNG, the Yak package layout.** `PlusCode.cs` re-implements the Open Location Code specification (https://github.com/google/open-location-code, Apache License 2.0; the algorithm is re-implemented, no code is copied, the official test values are used in the tests); the other items are implemented from public specifications and documentation, with no third-party code.
 
 ### A2. Data embedded in the assemblies
@@ -353,3 +355,13 @@ Apache License
 
 ---
 This notices file was assembled by the builder; a licence review by a person has not been done. Licence names are those of the projects' public pages as known when the file was written; where a statement could not be checked it says so.
+
+### D5. MIT (PROJ: the projection algorithms of `Terra.Geodesy` listed in part A1, "Map projections ported from PROJ")
+
+Copyright (c) 2000-2026 Frank Warmerdam and the PROJ contributors, and (for the `aeqd`, `labrd` and `nzmg` projections) Copyright (c) 1995 Gerald Evenden.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -89,7 +89,7 @@ public static class UnderBuildingCommand
 			UnderBuildingResult underBuilding = pipelineResult.Derived.UnderBuilding;
 			if (underBuilding == null)
 			{
-				w.WriteLine("nothing analysed: the area does not touch the elevation model.");
+				w.WriteLine(Localization.T("cli.derived.underbuilding.none"));
 				return 2;
 			}
 			foreach (string item in underBuilding.ToLines())
@@ -101,35 +101,35 @@ public static class UnderBuildingCommand
 			{
 				UnderBuildingStage.WriteGeoJson(text2, underBuilding, job.Verify.EffectiveAttribution());
 				DerivedOutput.Seal(pipelineResult, text2, "underbuilding-geojson", 0.0);
-				w.WriteLine("wrote " + text2);
+				w.WriteLine(Localization.F("cli.derived.wrote", text2));
 			}
 			string text2n = Out("--geojson-native", "under_buildings.native.geojson");
 			if (text2n != null)
 			{
 				UnderBuildingStage.WriteGeoJson(text2n, underBuilding, job.Verify.EffectiveAttribution(), Terra.IO.GeoJsonCoordinates.Native);
 				DerivedOutput.Seal(pipelineResult, text2n, "underbuilding-geojson-native", 0.0);
-				w.WriteLine("wrote " + text2n);
+				w.WriteLine(Localization.F("cli.derived.wrote", text2n));
 			}
 			string text3 = Out("--csv", "under_buildings.csv");
 			if (text3 != null)
 			{
 				File.WriteAllText(text3, Credit.CsvComment(UnderBuildingStage.ToCsv(underBuilding), job.Verify.EffectiveAttribution()), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 				DerivedOutput.Seal(pipelineResult, text3, "underbuilding-csv", 0.0);
-				w.WriteLine("wrote " + text3);
+				w.WriteLine(Localization.F("cli.derived.wrote", text3));
 			}
 			string text4 = Out("--dxf", "under_buildings.dxf");
 			if (text4 != null)
 			{
 				UnderBuildingStage.ToDrawing(underBuilding).WithCredit(job.Verify.EffectiveAttribution()).WriteDxf(text4);
 				DerivedOutput.Seal(pipelineResult, text4, "underbuilding-dxf", 0.0);
-				w.WriteLine("wrote " + text4);
+				w.WriteLine(Localization.F("cli.derived.wrote", text4));
 			}
 			string text5 = Out("--svg", "under_buildings.svg");
 			if (text5 != null)
 			{
 				UnderBuildingStage.ToDrawing(underBuilding).WithCredit(job.Verify.EffectiveAttribution()).WriteSvg(text5);
 				DerivedOutput.Seal(pipelineResult, text5, "underbuilding-svg", 0.0);
-				w.WriteLine("wrote " + text5);
+				w.WriteLine(Localization.F("cli.derived.wrote", text5));
 			}
 			return 0;
 		}

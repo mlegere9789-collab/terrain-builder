@@ -58,6 +58,9 @@ public sealed class FloraRecord
 
 	public double Latitude = double.NaN;
 
+	/// <summary>Longitude of the lawn's place when it was made (NaN = not known): with the latitude it gives the climate class from the world map when no zone is named.</summary>
+	public double Longitude = double.NaN;
+
 	public string Detail = "medium";
 
 	public double CrownScale = 1;
@@ -183,6 +186,8 @@ public sealed class FloraRecord
 					w.WriteString("date", Date);
 					w.WriteNumber("lat", FM.Finite(Latitude) ? Latitude : 0.0);
 					w.WriteBoolean("latSet", FM.Finite(Latitude));
+					w.WriteNumber("lon", FM.Finite(Longitude) ? Longitude : 0.0);
+					w.WriteBoolean("lonSet", FM.Finite(Longitude));
 					w.WriteString("seed", Seed.ToString(CultureInfo.InvariantCulture));
 				}
 				w.WriteEndObject();
@@ -259,6 +264,8 @@ public sealed class FloraRecord
 					r.Season = e.GetProperty("season").GetString();
 					r.Date = e.GetProperty("date").GetString();
 					r.Latitude = e.GetProperty("latSet").GetBoolean() ? e.GetProperty("lat").GetDouble() : double.NaN;
+					// records written before fix round Q have no longitude: the climate then comes from the zone they name
+					r.Longitude = e.TryGetProperty("lonSet", out JsonElement lonSet) && lonSet.GetBoolean() && e.TryGetProperty("lon", out JsonElement lon) ? lon.GetDouble() : double.NaN;
 					r.Seed = ulong.Parse(e.GetProperty("seed").GetString(), CultureInfo.InvariantCulture);
 				}
 				return r;
@@ -380,15 +387,16 @@ public static class FloraEdit
 		return colourChanged ? EditEffect.Recolour : EditEffect.PlanOnly;
 	}
 
-	public static LawnSpec ToSpec(FloraRecord r, Func<double, double, double> ground, double latitudeFallback, DateTime today)
+	public static LawnSpec ToSpec(FloraRecord r, Func<double, double, double> ground, double latitudeFallback, DateTime today, double longitudeFallback = double.NaN)
 	{
 		FloraSettings s = new FloraSettings();
 		LawnSpec l = new LawnSpec();
 		l.Outer = r.Outer.ToList();
 		l.Holes = r.Holes.Select((List<Vec2> h) => h.ToList()).ToList();
 		l.Latitude = FM.Finite(r.Latitude) ? r.Latitude : latitudeFallback;
+		l.Longitude = FM.Finite(r.Longitude) ? r.Longitude : longitudeFallback;
 		l.Zone = r.Zone;
-		l.Mix = r.Mix.Length == 0 ? LawnMix.DefaultFor(r.Zone.Length == 0 ? Koppen.FromLatitude(l.Latitude) : r.Zone) : LawnMix.FromText(r.Mix);
+		l.Mix = r.Mix.Length == 0 ? LawnMix.DefaultFor(FloraSite.Zone(r.Zone, l.Latitude, l.Longitude)) : LawnMix.FromText(r.Mix);
 		l.Care.MowHeightMm = r.MowHeight;
 		l.Care.IrrigationTarget = r.IrrigationTarget;
 		l.Care.Irrigation = (IrrigationSystem)Enum.Parse(typeof(IrrigationSystem), r.Irrigation.Length == 0 ? "None" : char.ToUpperInvariant(r.Irrigation[0]) + r.Irrigation.Substring(1));

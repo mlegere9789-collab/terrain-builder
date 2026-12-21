@@ -219,6 +219,13 @@ public static class FloraMessages
 		return Make("E1405", "");
 	}
 
+	/// <summary>No climate class can be told for the site (E1211): none was given and the world map has no land at the place, or the longitude is not known.</summary>
+	public static Msg ClimateUnknown(string zone, double latitude)
+	{
+		string place = (string.IsNullOrEmpty(zone) ? "no zone" : "zone \"" + zone + "\"") + (FM.Finite(latitude) ? ", latitude " + N(latitude, 2) : ", no latitude");
+		return PolicyMessages.E1211(place);
+	}
+
 	public static Msg TropicsAllYear(TreeSpecies s, double latitude)
 	{
 		return Make("I1406", "", s.NameEn, N(latitude, 2));
