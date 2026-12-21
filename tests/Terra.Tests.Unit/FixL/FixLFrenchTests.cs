@@ -43,7 +43,7 @@ public sealed class FixLFrenchTests
 		if (threeDecimalMetres)
 		{
 			// a length of a profile or a section has three decimals ("80,000 m"): a French decimal that looks like an English thousands comma to the check below; the tests of those verbs match its exact shape
-			t = Regex.Replace(t, @"(?<![\d,])\d{1,3},\d{3}(?= m\b| à )", "0,000", RegexOptions.CultureInvariant);
+			t = Regex.Replace(t, @"(?<![\d,])\d{1,3},\d{3}(?= m\b| à | et )", "0,000", RegexOptions.CultureInvariant);
 		}
 		foreach (string line in t.Split('\n'))
 		{
