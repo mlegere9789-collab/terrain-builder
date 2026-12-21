@@ -125,7 +125,7 @@ public sealed class FixSAnyPlaceMatrixTests
 	{
 		List<Site> sites = Sites();
 		Assert.True(sites.Count >= 40, "sites: " + sites.Count);
-		Assert.True(sites.Select(x => x.Country).Distinct().Count() >= 28);
+		Assert.True(sites.Select(x => x.Country).Distinct().Count() >= 30);
 		foreach (string enc in new[] { "g12", "w1", "w2", "esri", "laz", "copc", "tif", "nocrs" }) { Assert.Contains(sites, x => x.Enc == enc); }
 		Assert.Contains(sites, x => x.HUnit > 0.3048 && x.HUnit < 0.3049 && Math.Abs(x.HUnit - 1200.0 / 3937.0) < 1e-12);    // US survey foot
 		Assert.Contains(sites, x => Math.Abs(x.HUnit - 0.3048) < 1e-12);                                                       // international foot
