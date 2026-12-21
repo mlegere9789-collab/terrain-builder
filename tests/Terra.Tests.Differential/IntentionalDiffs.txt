@@ -252,7 +252,7 @@ e2e|golden-seam-build|DIFFERENT out/Terrain.report.html|D953C003F7E81036|credit-
 e2e|golden-seam-build|DIFFERENT out/Terrain.terrahash.json|3BD2E90E4D462BFA|modules-settings+version-stamp
 e2e|golden-seam-build|job JSON|CCD69B4533F9DB89|modules-settings+crs-not-defaulted+credit-not-defaulted+height-conversion+version-stamp
 e2e|height|stdout|9A55ADC4FD209D2C|neutral-wording
-e2e|manual-en|stdout|4E4638C010552B53|modules-text+neutral-wording+ux-text+version-stamp
+e2e|manual-en|stdout|EC6D38BF61D31BA3|modules-text+neutral-wording+ux-text+version-stamp
 e2e|options|stdout|DC773327C2FC8C4D|modules-text+credit-not-defaulted
 e2e|sensitivity|job JSON|4C2D18BDBB6109D4|modules-settings+crs-not-defaulted+credit-not-defaulted+height-conversion+version-stamp
 e2e|sensitivity|stdout|8312605834FD9658|neutral-wording
@@ -462,11 +462,11 @@ fuzz|Terra.Core|DIFF Terra.Core.JobSource::set_Sha256(System.String)|CCE6192669B
 fuzz|Terra.Core|DIFF Terra.Core.JobSource::set_Vertical(System.String)|5585C085607B9ED9|crs-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Check(Terra.Core.Job)|86C1A2463F3E2C69|modules-settings+credit-not-defaulted+height-conversion+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Find(Terra.Core.Job)|86C1A2463F3E2C69|modules-settings+credit-not-defaulted+height-conversion+version-stamp
-fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|35988886ED1BF0BF|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|4B060520E733CF9D|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|BD674B44E8725C25|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|D7EBF92C4BC082E3|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|D747F84AB1330CDC|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|91A15FE646F6BE06|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|D4412B22F6D982A8|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|237CF0D75EECFCB4|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|6C6D84A8618E7B1C|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|B0C0FE5E23811F55|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::SettingsReference(System.Boolean)|5BF694861AB74FF2|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.MessageLocalization::get_TranslatedCodes()|9B410B76198D90D6|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Messages::E201(System.String)|0444F0E56E364A9A|neutral-wording
