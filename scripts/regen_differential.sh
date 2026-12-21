@@ -32,6 +32,9 @@ command -v python3 >/dev/null || die "python3 is not installed (classify_diffs.p
 [ -d recovered_binaries_1.0.0 ] || [ -n "${TERRA_ORIG_DIR:-}" ] || die "the original 1.0.0 binaries (recovered_binaries_1.0.0, or TERRA_ORIG_DIR) are absent: the suite would skip, nothing can be recorded"
 [ "${TERRA_SKIP_DIFFERENTIAL:-}" = "1" ] && die "TERRA_SKIP_DIFFERENTIAL=1 is set: unset it"
 
+echo "== self-test of the guards of the classifier (a rule must reject an altered number: tests/Terra.Tests.Differential/tools/test_classify_diffs.py)"
+python3 "$(dirname "$TOOL")/test_classify_diffs.py" 2>/dev/null || die "the self-test of the classifier's guards failed: a rule no longer rejects what it must reject (run it without 2>/dev/null to see which)"
+
 echo "== building ($CONF)"
 dotnet build tests/Terra.Tests.Differential -c "$CONF" --disable-build-servers -m:1 -v q || die "the build failed"
 
