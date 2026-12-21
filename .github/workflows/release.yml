@@ -57,7 +57,6 @@ jobs:
           HAVE_VAULT: ${{ vars.KEYVAULT_NAME != '' }}
           HAVE_VAULT_CERT: ${{ vars.KEYVAULT_CERTIFICATE != '' }}
           HAVE_STORETYPE: ${{ vars.TERRA_SIGN_STORETYPE != '' }}
-          HAVE_KEYSTORE: ${{ vars.TERRA_SIGN_KEYSTORE != '' }}
         run: |
           fail() { echo "::error title=Release package::$1"; echo "$1"; echo "See docs/SIGNING_SETUP.md (section: the GitHub route). Nothing was built."; exit 1; }
           need() { [ "${!1}" = "true" ] || fail "$2"; }

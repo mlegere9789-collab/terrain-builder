@@ -137,7 +137,12 @@ echo "C passed: Artifact Signing route (jsign TRUSTEDSIGNING) against a local st
   grep -q "Unable to retrieve DigiCert ONE certificate 'throwaway-keypair'" <<<"$out1" || { echo "test-signing: D: jsign did not take the DigiCert ONE shape: $out1" >&2; exit 1; }
   out2="$(java -jar "$JAR" --storetype ESIGNER --storepass env:TERRA_SHAPE_ESIGNER --keypass env:TERRA_SHAPE_TOTP --alias throwaway-credential --alg SHA-256 "$work/pkgD.dll" 2>&1 || true)"
   grep -q "Authentication failed with SSL.com" <<<"$out2" || { echo "test-signing: D: jsign did not take the eSigner shape: $out2" >&2; exit 1; }
+  export TERRA_SHAPE_TOKEN="throwaway-token"
+  out3="$(java -jar "$JAR" --storetype AZUREKEYVAULT --keystore throwaway-vault --storepass env:TERRA_SHAPE_TOKEN --alias throwaway-certificate --alg SHA-256 "$work/pkgD.dll" 2>&1 || true)"
+  grep -q "Unable to retrieve Azure Key Vault certificate 'throwaway-certificate'" <<<"$out3" || { echo "test-signing: D: jsign did not take the Azure Key Vault shape: $out3" >&2; exit 1; }
+  out4="$(java -jar "$JAR" --storetype SIGNPATH --keystore throwaway-organisation --storepass env:TERRA_SHAPE_TOKEN --alias project/policy --alg SHA-256 "$work/pkgD.dll" 2>&1 || true)"
+  grep -q "Unable to retrieve the SignPath signing policies" <<<"$out4" || { echo "test-signing: D: jsign did not take the SignPath shape: $out4" >&2; exit 1; }
 )
-echo "D passed: the DigiCert ONE and SSL.com eSigner argument shapes are accepted by jsign (the services themselves were not reached)."
-echo "SIGNING TEST PASSED: A: $signed files of four kinds (.dll, .rhp, .gha, .exe) signed with a timestamp, the third-party library left alone, a changed file caught, a wrong password stopped at the dry run; B: a throwaway CA's certificate read back from the block; C: the Artifact Signing route against a local stand-in, with a service principal and with a placeholder token; D: the DigiCert ONE and eSigner argument shapes accepted by jsign."
+echo "D passed: the DigiCert ONE, SSL.com eSigner, Azure Key Vault and SignPath argument shapes are accepted by jsign (the services themselves were not reached)."
+echo "SIGNING TEST PASSED: A: $signed files of four kinds (.dll, .rhp, .gha, .exe) signed with a timestamp, the third-party library left alone, a changed file caught, a wrong password stopped at the dry run; B: a throwaway CA's certificate read back from the block; C: the Artifact Signing route against a local stand-in, with a service principal and with a placeholder token; D: the DigiCert ONE, eSigner, Azure Key Vault and SignPath argument shapes accepted by jsign."
 echo "This certificate is self-signed: no App Control or Smart App Control policy trusts it. It proves the plumbing only (docs/SIGNING_SETUP.md)."
