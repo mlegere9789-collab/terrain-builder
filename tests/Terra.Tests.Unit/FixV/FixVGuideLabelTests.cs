@@ -282,6 +282,44 @@ public sealed class FixVGuideLabelTests
 		Assert.True(bad.Count == 0, "the French guide names the English option; a French Rhino lists the French name (typing the English name also works, CO-19): " + string.Join(" ; ", bad));
 	}
 
+	/// <summary>Names in code spans of the guides that are Rhino's own commands and properties, a name the tester types, or a part of a user-text key; reviewed one by one.</summary>
+	private static readonly string[] NotOurNames =
+	{
+		"BlockManager", "Box", "Dir", "Distance", "DocumentProperties", "EarthAnchorPoint", "Explode", "ExtrudeCrv", "Insert", "IsClosed", "IsSolid", "IsValid", "PackageManager", "PlanarSrf", "PlugInManager",
+		"PointsOn", "Properties", "Rotate", "RunScript", "SelAll", "SetDotNetRuntime", "ShrinkWrap",   // Rhino's own commands, properties and object states
+		"BaseZ",                                                                                         // the last part of the user-text key Terra.City.BaseZ
+		"JourDeLEtude", "Longyearbyen", "Plaid", "What"                                                   // a name the tester types (a settings name made of French words, a place, a pattern word, a word of a sentence)
+	};
+
+	[Theory]
+	[InlineData("docs/RHINO_VERIFICATION.md")]
+	[InlineData("docs/RHINO_VERIFICATION.fr.md")]
+	public void EveryNameInCodeOfAGuideIsAnOptionCommandOrValueOfTheProductOrIsOnTheReviewedListOfOthers(string doc)
+	{
+		HashSet<string> known = new HashSet<string>(StringComparer.Ordinal);
+		foreach (string l in new[] { "en", "fr" })
+		{
+			foreach (string v in Localization.Table(l).Values)
+			{
+				if (Regex.IsMatch(v, "^[A-Za-z0-9]+$", RegexOptions.CultureInvariant)) { known.Add(v); }
+			}
+		}
+		foreach (string f in Directory.GetFiles(Path.Combine(Terra.Tests.FixK.KTestKit.Root, "src"), "*.cs", SearchOption.AllDirectories))
+		{
+			string p = f.Replace('\\', '/');
+			if (p.Contains("/obj/") || p.Contains("/bin/")) { continue; }
+			string text = File.ReadAllText(f);
+			foreach (Match m in Regex.Matches(text, "\"([A-Za-z][A-Za-z0-9._-]{1,60})\"", RegexOptions.CultureInvariant)) { known.Add(m.Groups[1].Value); }
+			foreach (Match m in Regex.Matches(text, "class (Terrain\\w+)", RegexOptions.CultureInvariant)) { known.Add(m.Groups[1].Value); }
+		}
+		List<string> unknown = new List<string>();
+		foreach (string name in Regex.Matches(Read(doc), "`-?_?([A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*)`", RegexOptions.CultureInvariant).Cast<Match>().Select(m => m.Groups[1].Value).Distinct())
+		{
+			if (!known.Contains(name) && !NotOurNames.Contains(name)) { unknown.Add(name); }
+		}
+		Assert.True(unknown.Count == 0, doc + ": names in code that are not an option, command or value of the product and not on the reviewed list: " + string.Join(", ", unknown));
+	}
+
 	[Fact]
 	public void EveryCommandOptionOrSettingNamedInAGuideExistsInTheProduct()
 	{

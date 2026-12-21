@@ -8184,6 +8184,7 @@
    "tests": [
     "Terra.Tests.FixV.FixVGuideLabelTests.EveryCommandOptionOrSettingNamedInAGuideExistsInTheProduct",
     "Terra.Tests.FixV.FixVGuideLabelTests.EveryLabelQuotedInAGuideIsALabelOfTheInterfaceInThatLanguageOrIsOnTheReviewedList",
+    "Terra.Tests.FixV.FixVGuideLabelTests.EveryNameInCodeOfAGuideIsAnOptionCommandOrValueOfTheProductOrIsOnTheReviewedListOfOthers",
     "Terra.Tests.FixV.FixVGuideLabelTests.TheFrenchGuidesNameTheFrenchOptionNamesNotTheEnglishOnes",
     "Terra.Tests.FixV.FixVGuideLabelTests.TheFrenchGuidesQuoteNoEnglishMessageOfTheProductExceptWhereTheReportOrAnEnglishRhinoIsMeant",
     "Terra.Tests.FixV.FixVGuideLabelTests.TheThirteenFrenchLabelsOfTheAuditAreNoLongerInTheFrenchGuideAndTheOneEnglishSlipIsGone"

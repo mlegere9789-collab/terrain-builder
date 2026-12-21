@@ -512,7 +512,15 @@ public sealed class FixVProductTests
 
 	private static string CrsCli_Describe(string id)
 	{
-		return global::CrsCli.Describe(CrsParser.Parse(id));
+		string dir = Terra.Tests.FixU.FixUKit.NewDir("v-crs6244");
+		try
+		{
+			return Terra.Tests.FixG.CliHarness.Run(dir, "crs", "info", id).Out;
+		}
+		finally
+		{
+			Terra.Tests.FixU.FixUKit.TryDelete(dir);
+		}
 	}
 
 	[Fact]
