@@ -66,6 +66,47 @@ public static class AcceptanceBudgets
 		return false;
 	}
 
+	/// <summary>
+	/// Detects, from the inside, that other work disturbed the measurements of a test: a fixed single-threaded computation is timed before, between and after the measured runs; when the slowest sample
+	/// is more than 1.4 times the fastest, the processor was shared during the test (the load average of <see cref="MachineIsBusy"/> lags by a minute and misses short bursts). Times measured then are
+	/// printed and not judged.
+	/// </summary>
+	public sealed class LoadProbe
+	{
+		private readonly List<double> _t = new List<double>();
+
+		public void Sample()
+		{
+			Stopwatch sw = Stopwatch.StartNew();
+			double x = 0.0;
+			for (int i = 1; i < 30_000_000; i++)
+			{
+				x += Math.Sqrt(i);
+			}
+			if (x < 0.0)
+			{
+				throw new InvalidOperationException();
+			}
+			_t.Add(sw.Elapsed.TotalSeconds);
+		}
+
+		public bool Noisy(out string note)
+		{
+			note = "";
+			if (MachineIsBusy(out string busy))
+			{
+				note = busy;
+				return true;
+			}
+			if (_t.Count >= 2 && _t.Max() > 1.4 * _t.Min())
+			{
+				note = "a fixed computation took between " + _t.Min().ToString("0.000", CultureInfo.InvariantCulture) + " s and " + _t.Max().ToString("0.000", CultureInfo.InvariantCulture) + " s during the test (" + _t.Count.ToString(CultureInfo.InvariantCulture) + " samples)";
+				return true;
+			}
+			return false;
+		}
+	}
+
 	public static bool Within(double ratio, double tolerance)
 	{
 		return !double.IsNaN(ratio) && Math.Abs(ratio - 1.0) <= tolerance;

@@ -48,4 +48,8 @@
     <ProjectReference Include="../../src/Terra.*/Terra.*.csproj" Exclude="../../src/Terra.Cli/*.csproj;../../src/Terra.Gh/*.csproj;../../src/Terra.Plugin/*.csproj" SetTargetFramework="TargetFramework=net48" />
     <ProjectReference Include="../../src/Terra.Cli/Terra.Cli.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- build order only: CalibratedTimeEstimatesHoldInAFreshProcess runs the benchmark program (tests/Terra.Bench) as a child process -->
+    <ProjectReference Include="../Terra.Bench/Terra.Bench.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>

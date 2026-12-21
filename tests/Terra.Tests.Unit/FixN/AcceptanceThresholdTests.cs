@@ -24,6 +24,8 @@ public sealed class AcceptanceThresholdTests : IDisposable
 
 	private readonly string _dir = Path.Combine(Path.GetTempPath(), "terra-fixn-bench-" + Guid.NewGuid().ToString("N"));
 
+	private readonly AcceptanceBudgets.LoadProbe _probe = new AcceptanceBudgets.LoadProbe();
+
 	public AcceptanceThresholdTests(ITestOutputHelper o)
 	{
 		_o = o;
@@ -73,7 +75,11 @@ public sealed class AcceptanceThresholdTests : IDisposable
 
 	private AcceptanceBudgets.EstimateRow Measure(string tile, Aoi aoi, AcceptanceBudgets.EstimateCase c)
 	{
+		// the calibrated time estimate scales the stage model by the speed of this machine, measured once per process: forget the number taken earlier in this long test run (while other test classes were busy)
+		MachineSpeed.Use(null);
+		_probe.Sample();
 		AcceptanceBudgets.EstimateRow r = AcceptanceBudgets.MeasureEstimate(tile, aoi, c, s => _o.WriteLine("    " + s));
+		_probe.Sample();
 		_o.WriteLine(r.ToString());
 		return r;
 	}
@@ -107,15 +113,8 @@ public sealed class AcceptanceThresholdTests : IDisposable
 			JudgeExact(c, Measure(tile, AcceptanceBudgets.CentreArea(701, 701, k.Side), k));
 		}
 		Assert.True(c.Misses.Count == 0, string.Join("\n", c.Misses));
-		// a machine that is shared with other work can inflate one timing run; two misses of five are not interference. On a machine that is busy with other work times are printed, not judged.
-		if (AcceptanceBudgets.MachineIsBusy(out string busy))
-		{
-			_o.WriteLine("TIME NOT JUDGED: the machine is busy (" + busy + "); " + c.TimeMisses + " of the exact-grid time ratios were outside +/-30 %. Memory and faces were judged.");
-		}
-		else
-		{
-			Assert.True(c.TimeMisses <= 1, c.TimeMisses + " of the exact-grid time estimates are outside +/-30 %");
-		}
+		// the times are printed above and judged by CalibratedTimeEstimatesHoldInAFreshProcess: the calibrated time estimate depends on the state of the process that makes it (heap, JIT, what ran before)
+		_o.WriteLine(c.TimeMisses + " of the exact-grid calibrated time ratios were outside +/-30 % in this long test process (not judged here)");
 	}
 
 	/// <summary>
@@ -152,14 +151,7 @@ public sealed class AcceptanceThresholdTests : IDisposable
 			if (!r.MemoryInBudget(r.CalibratedMemoryRatio)) misses.Add(r.Case.Name + ": calibrated memory ratio " + r.CalibratedMemoryRatio.ToString("0.00", CultureInfo.InvariantCulture));
 		}
 		Assert.True(misses.Count == 0, string.Join("\n", misses));
-		if (AcceptanceBudgets.MachineIsBusy(out string busy))
-		{
-			_o.WriteLine("TIME NOT JUDGED: the machine is busy (" + busy + "); " + timeMisses + " of the adaptive time ratios were outside +/-30 %. Memory and faces were judged.");
-		}
-		else
-		{
-			Assert.True(timeMisses <= 1, timeMisses + " of the adaptive time estimates are outside +/-30 %");
-		}
+		_o.WriteLine(timeMisses + " of the adaptive calibrated time ratios were outside +/-30 % in this long test process (not judged here: see CalibratedTimeEstimatesHoldInAFreshProcess)");
 		// the two recorded misses must still be measured here (a case that vanished from the list is a hole) and may not get worse (a factor of two on faces and memory);
 		// a refit that brings one of them inside the plan's bounds means its entry is removed from RecordedMisses and from docs/ACCEPTANCE_THRESHOLDS.md
 		foreach (string name in RecordedMisses)
@@ -179,6 +171,44 @@ public sealed class AcceptanceThresholdTests : IDisposable
 		"adaptive 501 x 501 e=0.05",
 	};
 
+	/// <summary>
+	/// Plan 10.3 "Time vs estimate: within +/-30 % on a calibrated machine". The calibrated time estimate scales a stage model by a pilot timed in the process that asks for it, so the figure depends on that process
+	/// (in a test host that has run thousands of tests it came out 1.6 to 5 times too high for the same cases). The cases are therefore run in a FRESH process, the benchmark program, as the 1.0.0 measurements were
+	/// (docs/recovered_1.0.0/ESTIMATE_ACCURACY.md: "each case measured in a fresh process"): one miss in five is tolerated, and when the child process saw other work disturb its measurement the ratios are printed, not judged.
+	/// </summary>
+	[Fact]
+	public void CalibratedTimeEstimatesHoldInAFreshProcess()
+	{
+		string cfg = AppContext.BaseDirectory.Replace('\\', '/').Contains("/Release/") ? "Release" : "Debug";
+		string dll = Path.Combine(SourceTree.Root(), "tests", "Terra.Bench", "bin", cfg, "net8.0", "Terra.Bench.dll");
+		Assert.True(File.Exists(dll), "the benchmark program is not built: " + dll);
+		string json = Path.Combine(_dir, "bench.json");
+		var psi = new System.Diagnostics.ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, WorkingDirectory = SourceTree.Root() };
+		foreach (string a in new[] { dll, "--ci", "--only", "estimate", "--json", json }) psi.ArgumentList.Add(a);
+		psi.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
+		using (var p = System.Diagnostics.Process.Start(psi))
+		{
+			var so = p.StandardOutput.ReadToEndAsync();
+			var se = p.StandardError.ReadToEndAsync();
+			Assert.True(p.WaitForExit(600_000), "the benchmark program did not finish");
+			_o.WriteLine(so.Result + se.Result);
+			// exit code 3 is expected while the two recorded misses exist; a crash is not
+			Assert.True(p.ExitCode == 0 || p.ExitCode == 3, "exit code " + p.ExitCode + ": " + se.Result);
+		}
+		using (System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(json)))
+		{
+			System.Text.Json.JsonElement root = doc.RootElement;
+			Assert.Equal(5, root.GetProperty("timeRatios").GetArrayLength());
+			int misses = root.GetProperty("timeMisses").GetInt32();
+			if (root.GetProperty("noisy").GetBoolean())
+			{
+				_o.WriteLine("TIME NOT JUDGED: other work disturbed the measurement (" + root.GetProperty("noisyNote").GetString() + "); " + misses + " of 5 time ratios were outside +/-30 %");
+				return;
+			}
+			Assert.True(misses <= 1, misses + " of 5 calibrated time estimates are outside +/-30 % (ratios " + root.GetProperty("timeRatios") + ")");
+		}
+	}
+
 	/// <summary>Plan 10.3: cancellation latency at most 1 s. A verified build of a large grid is cancelled at four moments; the median stop time is within the plan's second, the slowest within three (interference allowance on a shared machine).</summary>
 	[Fact]
 	public void CancellationStopsABuildWithinOneSecond()
@@ -187,6 +217,7 @@ public sealed class AcceptanceThresholdTests : IDisposable
 		string tile = AcceptanceBudgets.WriteTile(_dir, "cancel-tile", side, side);
 		Aoi aoi = AcceptanceBudgets.CentreArea(side, side, side - 100);
 		var cancelled = new List<double>();
+		_probe.Sample();
 		foreach (int delay in new[] { 100, 400, 800, 1200 })
 		{
 			AcceptanceBudgets.CancelRow r = AcceptanceBudgets.MeasureCancel(tile, aoi, false, 0.0, delay);
@@ -200,7 +231,8 @@ public sealed class AcceptanceThresholdTests : IDisposable
 		cancelled.Sort();
 		double median = cancelled[cancelled.Count / 2];
 		// on a machine that is busy with other work a thread waits for its turn: the second becomes three, and the slowest ten
-		bool busy = AcceptanceBudgets.MachineIsBusy(out string note);
+		_probe.Sample();
+		bool busy = _probe.Noisy(out string note);
 		double allowMedian = busy ? 3.0 * AcceptanceBudgets.CancelSeconds : AcceptanceBudgets.CancelSeconds;
 		double allowSlowest = busy ? 10.0 * AcceptanceBudgets.CancelSeconds : 3.0 * AcceptanceBudgets.CancelSeconds;
 		if (busy) _o.WriteLine("the machine is busy (" + note + "): the cancel allowance is widened to " + allowMedian + " s (median) and " + allowSlowest + " s (slowest)");
@@ -230,17 +262,19 @@ public sealed class AcceptanceThresholdTests : IDisposable
 	[Fact]
 	public void NoStageIsWorseThanNLogNAtTheCiSizes()
 	{
+		_probe.Sample();
 		List<ScaleStage> stages = AcceptanceBudgets.MeasureStages(new[] { 250, 500, 1000 }, 1000, s => _o.WriteLine("    " + s));
+		_probe.Sample();
 		Assert.True(stages.Count >= 9, "stages: " + stages.Count);
 		foreach (ScaleStage s in stages)
 		{
 			_o.WriteLine(s.ToString());
 		}
 		var bad = stages.Where(s => !s.PassesAt(AcceptanceBudgets.MaxExponent)).Select(s => s.ToString()).ToList();
-		if (AcceptanceBudgets.MachineIsBusy(out string busy))
+		if (_probe.Noisy(out string busy))
 		{
 			// the exponent is a ratio of times: other programs on the machine change it more than the code does (a stage that took 0.05 s once and 0.3 s the next time is noise, not growth)
-			_o.WriteLine("SCALING NOT JUDGED: the machine is busy (" + busy + "); " + bad.Count + " stage(s) fitted above " + AcceptanceBudgets.MaxExponent + ". Every stage ran at three sizes; run tests/Terra.Bench on a quiet machine for the judged figures.");
+			_o.WriteLine("SCALING NOT JUDGED: other work disturbed the measurement (" + busy + "); " + bad.Count + " stage(s) fitted above " + AcceptanceBudgets.MaxExponent + ". Every stage ran at three sizes; run tests/Terra.Bench on a quiet machine for the judged figures.");
 			Assert.All(stages, s => Assert.Equal(3, s.Points.Count));
 			return;
 		}

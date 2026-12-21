@@ -518,6 +518,7 @@
    "tests": [
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
     "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]"
    ],
    "rhino": [
@@ -1258,7 +1259,8 @@
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05-walls-off]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]",
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
    ],
    "rhino": []
   },
@@ -1421,7 +1423,8 @@
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
    ],
    "rhino": []
   },
@@ -1982,6 +1985,7 @@
    "tests": [
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
     "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]"
    ],
    "rhino": [
@@ -2536,7 +2540,8 @@
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
    ],
    "rhino": [
     "CO-48"
@@ -2619,7 +2624,8 @@
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
    ],
    "rhino": [
     "CO-53"

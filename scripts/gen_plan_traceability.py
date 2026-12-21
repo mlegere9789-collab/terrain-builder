@@ -48,7 +48,7 @@ def U(*classes):
 
 
 TH = "Terra.Tests.FixN.AcceptanceThresholdTests."
-ESTIMATE = [TH + "ExactGridEstimatesMeetTheBudgetsOfSection103", TH + "AdaptiveEstimatesMeetTheBudgetsOfSection103"]
+ESTIMATE = [TH + "ExactGridEstimatesMeetTheBudgetsOfSection103", TH + "AdaptiveEstimatesMeetTheBudgetsOfSection103", TH + "CalibratedTimeEstimatesHoldInAFreshProcess"]
 CANCEL = [TH + "CancellationStopsABuildWithinOneSecond", TH + "ACancelRequestedBeforeTheBuildStopsItAtTheFirstCheckpoint"]
 SCALE = [TH + "NoStageIsWorseThanNLogNAtTheCiSizes", TH + "AStreamedMosaicOfThirtySixMillionNodesIsCountedExactly"]
 COV = "Terra.Tests.FixN.PlanCoverageTests."

@@ -6507,9 +6507,10 @@
   {
    "id": "FFIXN-02",
    "module": "FIX-N",
-   "feature": "Exact-grid estimates against the build, on the real tutorial terrain and a synthetic terrain: faces exact, memory within 20 %, time within 30 % (one miss tolerated on a shared machine)",
+   "feature": "Estimates against the build, on the real tutorial terrain and a synthetic terrain: exact-grid faces exact and memory within 20 %; the calibrated time estimates within 30 % judged in a fresh process (one miss in five tolerated, and nothing judged when other work disturbed the measurement)",
    "tests": [
-    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103"
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
    ]
   },
   {

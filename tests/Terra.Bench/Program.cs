@@ -13,7 +13,7 @@ namespace Terra.Bench;
 ///
 ///   dotnet run --project tests/Terra.Bench -c Release -- [--ci | --standard | --full] [--only estimate,cancel,scale,mosaic] [--json result.json]
 ///
-///   --ci        the sizes the unit tests use (a few minutes in all)
+///   --ci        the five estimate cases and the sizes the unit tests use (a few minutes in all)
 ///   --standard  (default) the CI sizes plus the 1 to 4 million node stages
 ///   --full      adds the larger estimate cases, the stages up to 4 million nodes with the adaptive TIN, and the streamed mosaics of plan GD8 (5 x 5 tiles = 100 million nodes and
 ///               12 x 12 tiles = 576 million nodes, 10.3 times the 55.9 million of the first data set): about ten minutes
@@ -24,6 +24,15 @@ namespace Terra.Bench;
 /// </summary>
 public static class Program
 {
+	// what the estimate part measured, written to the JSON file for the unit test that judges the times in this fresh process
+	private static readonly List<double> TimeRatios = new List<double>();
+
+	private static bool _noisy;
+
+	private static string _noisyNote = "";
+
+	private static int _timeMisses;
+
 	public static int Main(string[] args)
 	{
 		string mode = args.Contains("--full") ? "full" : args.Contains("--ci") ? "ci" : "standard";
@@ -83,7 +92,7 @@ public static class Program
 		}
 		if (json != null)
 		{
-			File.WriteAllText(json, "{\n  \"mode\": \"" + mode + "\",\n  \"breaches\": [" + string.Join(", ", breaches.Select(b => "\"" + b.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"")) + "],\n  \"ok\": " + (breaches.Count == 0 ? "true" : "false") + "\n}\n", new UTF8Encoding(false));
+			File.WriteAllText(json, "{\n  \"mode\": \"" + mode + "\",\n  \"timeMisses\": " + _timeMisses.ToString(CultureInfo.InvariantCulture) + ",\n  \"noisy\": " + (_noisy ? "true" : "false") + ",\n  \"noisyNote\": \"" + _noisyNote.Replace("\"", "'") + "\",\n  \"timeRatios\": [" + string.Join(", ", TimeRatios.Select(x => x.ToString("0.000", CultureInfo.InvariantCulture))) + "],\n  \"breaches\": [" + string.Join(", ", breaches.Select(b => "\"" + b.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"")) + "],\n  \"ok\": " + (breaches.Count == 0 ? "true" : "false") + "\n}\n", new UTF8Encoding(false));
 		}
 		return breaches.Count == 0 ? 0 : 3;
 	}
@@ -100,9 +109,13 @@ public static class Program
 		say("== Estimate against the build (plan 10.3: memory +/-20 %, time +/-30 %; faces)");
 		int timeMisses = 0;
 		int rows = 0;
+		var probe = new AcceptanceBudgets.LoadProbe();
 		void One(string tile, Terra.Core.Aoi aoi, AcceptanceBudgets.EstimateCase c)
 		{
+			probe.Sample();
 			AcceptanceBudgets.EstimateRow r = AcceptanceBudgets.MeasureEstimate(tile, aoi, c, s => say("    " + s));
+			probe.Sample();
+			TimeRatios.Add(r.CalibratedTimeRatio);
 			rows++;
 			say("  " + r);
 			if (!r.FacesInBudget(r.CalibratedFaces)) breaches.Add(c.Name + ": calibrated faces " + r.CalibratedFaces.ToString(CultureInfo.InvariantCulture) + " against " + r.ActualFaces.ToString(CultureInfo.InvariantCulture));
@@ -111,11 +124,12 @@ public static class Program
 			if (!r.TimeInBudget(r.CalibratedTimeRatio)) { timeMisses++; say("  time miss: " + c.Name + " ratio " + r.CalibratedTimeRatio.ToString("0.00", CultureInfo.InvariantCulture)); }
 		}
 		string tutorial = AcceptanceBudgets.TutorialTile();
+		bool ci = mode == "ci";
 		if (tutorial != null)
 		{
 			using (Terra.IO.GeoTiffSource src = new Terra.IO.GeoTiffSource(tutorial))
 			{
-				foreach (AcceptanceBudgets.EstimateCase c in AcceptanceBudgets.TutorialEstimateCases)
+				foreach (AcceptanceBudgets.EstimateCase c in ci ? AcceptanceBudgets.CiCases(false) : AcceptanceBudgets.TutorialEstimateCases)
 				{
 					One(tutorial, AcceptanceBudgets.CentreArea(src.Info, c.Side), c);
 				}
@@ -125,7 +139,7 @@ public static class Program
 		{
 			say("  (the tutorial tile is not here: run this program inside a checkout of the repository to include the real-terrain cases)");
 		}
-		List<AcceptanceBudgets.EstimateCase> cases = new List<AcceptanceBudgets.EstimateCase>(AcceptanceBudgets.CiEstimateCases);
+		List<AcceptanceBudgets.EstimateCase> cases = new List<AcceptanceBudgets.EstimateCase>(ci ? AcceptanceBudgets.CiCases(true) : AcceptanceBudgets.CiEstimateCases);
 		if (mode == "full")
 		{
 			cases.AddRange(AcceptanceBudgets.FullEstimateCases);
@@ -136,6 +150,9 @@ public static class Program
 		{
 			One(synthetic, AcceptanceBudgets.CentreArea(side, side, c.Side), c);
 		}
+		_timeMisses = timeMisses;
+		_noisy = probe.Noisy(out _noisyNote);
+		if (_noisy) say("  NOTE: other work disturbed the measurement (" + _noisyNote + "): the time ratios above are inflated by it.");
 		if (timeMisses > 1) breaches.Add(timeMisses.ToString(CultureInfo.InvariantCulture) + " of " + rows.ToString(CultureInfo.InvariantCulture) + " calibrated time estimates are outside +/-30 % (one miss is tolerated on a machine shared with other work)");
 	}
 

@@ -37,4 +37,8 @@
     <!-- WKT texts of real coordinate systems in three dialects, written by pyproj (PROJ 9.8.1), with and without their identifiers (FixG) -->
     <None Include="FixG/Data/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- build order only: CalibratedTimeEstimatesHoldInAFreshProcess runs the benchmark program (tests/Terra.Bench) as a child process -->
+    <ProjectReference Include="../Terra.Bench/Terra.Bench.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>
