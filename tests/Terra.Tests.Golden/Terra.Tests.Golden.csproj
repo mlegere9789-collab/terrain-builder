@@ -19,6 +19,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../Terra.Tests.Unit/FixM/MKit.cs" Link="MKit.cs" />
+    <Compile Include="../Terra.Tests.Unit/Fix/SourceTree.cs" Link="SourceTree.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />

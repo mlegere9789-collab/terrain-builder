@@ -91,6 +91,7 @@ public class VerifierFaultTests
 	// ---- the five faults of the plan, and one more --------------------------------------------------------------------------------------------
 
 	[Theory]
+	[InlineData(0.25, 0.0)]   // half a pixel: the plan's own example of a shifted tile
 	[InlineData(0.5, 0.0)]    // a whole cell east
 	[InlineData(0.0, 0.5)]    // a whole cell north
 	[InlineData(0.01, 0.01)]  // a centimetre: far below a cell, still above the exact-grid tolerance of zero
