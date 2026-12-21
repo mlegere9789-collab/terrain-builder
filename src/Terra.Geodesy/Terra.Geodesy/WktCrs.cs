@@ -354,6 +354,10 @@ public static class WktCrs
 		case "standardparallel":
 		case "latitudeofstandardparallel":
 			return "lat_ts";
+		case "initiallongitude":
+			return "lon_0";
+		case "zonewidth":
+			return "width";
 		case "azimuthofinitialline":
 		case "azimuthatprojectioncentre":
 		case "azimuthatprojectioncenter":
@@ -573,8 +577,53 @@ public static class WktCrs
 		case "krovak":
 			text5 = "krovak";
 			break;
+		case "krovakmodified":
+		case "krovakmodifiednorthorientated":
+			text5 = "mod_krovak";
+			break;
+		case "azimuthalequidistant":
+		case "modifiedazimuthalequidistant":
+		case "azimuthalequidistantspherical":
+			text5 = "aeqd";
+			break;
+		case "guamprojection":
+			text5 = "aeqd";
+			dictionary["guam"] = 1.0;
+			break;
+		case "newzealandmapgrid":
+			text5 = "nzmg";
+			break;
+		case "labordeobliquemercator":
+			text5 = "labrd";
+			break;
+		case "hyperboliccassinisoldner":
+			text5 = "cass";
+			dictionary["hyperbolic"] = 1.0;
+			break;
+		case "localorthographic":
+		case "orthographic":
+			text5 = "ortho";
+			break;
+		case "bonne":
+			text5 = "bonne";
+			break;
+		case "bonnesouthorientated":
+			text5 = "bonne_south";
+			break;
+		case "polarstereographicvariantc":
+			text5 = "stere_c";
+			break;
+		case "lambertconicnearconformal":
+			text5 = "lcc_nearconformal";
+			break;
+		case "tunisiamininggrid":
+			text5 = "tunisia_mining";
+			break;
+		case "transversemercatorzonedgridsystem":
+			text5 = "tmerczoned";
+			break;
 		default:
-			throw new CrsException("The projection method '" + text + "' is not implemented. Supported: transverse Mercator (incl. UTM, Gauss-Krueger), Lambert conformal conic 1SP/2SP, Mercator A/B, Web Mercator, Lambert azimuthal equal area, Albers, polar / oblique stereographic, equidistant cylindrical, Cassini-Soldner, Hotine oblique Mercator A/B, Swiss oblique cylindrical, Krovak.");
+			throw new CrsException("The projection method '" + text + "' is not implemented. Supported: transverse Mercator (incl. UTM, Gauss-Krueger), Lambert conformal conic 1SP/2SP, Mercator A/B, Web Mercator, Lambert azimuthal equal area, Albers, polar / oblique stereographic, equidistant cylindrical, Cassini-Soldner, Hotine oblique Mercator A/B, Swiss oblique cylindrical, Krovak and modified Krovak, azimuthal equidistant (also Guam and modified), New Zealand Map Grid, Laborde, hyperbolic Cassini-Soldner, orthographic (also local), Bonne (also south orientated), polar stereographic variant C, Lambert conic near-conformal, Tunisia mining grid, zoned transverse Mercator.");
 		}
 		if (text5 == "tmerc" && !dictionary.ContainsKey("k_0"))
 		{
