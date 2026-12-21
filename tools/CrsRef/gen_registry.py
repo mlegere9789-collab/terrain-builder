@@ -59,9 +59,9 @@ warnings.simplefilter("ignore")
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_OUT = os.path.join(ROOT, "src", "Terra.Geodesy", "epsg_registry.json.gz")
 
-SUPPORTED = {"tmerc", "lcc", "utm", "aea", "stere", "cass", "omerc", "laea", "sterea", "merc", "krovak", "somerc", "cea", "eqc", "poly", "eqearth"}
+SUPPORTED = {"tmerc", "lcc", "utm", "aea", "stere", "cass", "omerc", "laea", "sterea", "merc", "krovak", "somerc", "cea", "eqc", "poly", "eqearth", "col_urban"}
 KEEP = {"proj", "x_0", "y_0", "lat_0", "lon_0", "k", "lat_1", "zone", "lat_2", "south", "k_0", "alpha", "lat_ts", "axis", "gamma",
-        "lonc", "no_uoff", "R", "R_A"}
+        "lonc", "no_uoff", "R", "R_A", "h_0"}
 DENY = {"ellps", "units", "to_meter", "datum", "no_defs", "type", "towgs84", "pm", "a", "b", "rf", "es", "f", "nadgrids",
         "geoidgrids", "vunits", "vto_meter", "over", "wktext"}
 EQUIV_ACCURACY_M = 2.0       # documented accuracy of a WGS 84-equivalent (null-shift) frame

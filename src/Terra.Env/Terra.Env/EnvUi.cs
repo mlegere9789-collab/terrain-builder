@@ -222,7 +222,7 @@ public sealed class EnvDialogModel
 		return o.ElevationMode == EnvElevationMode.Manual;
 	}
 
-	public static readonly string[] DataFields = { "IncludeElevation", "IncludeWeather", "IncludeClimate", "IncludeSoil", "IncludeHazards", "OnlineConsent", "OfflineMode", "PrivacyDecimals", "Units" };
+	public static readonly string[] DataFields = { "IncludeElevation", "IncludeWeather", "IncludeClimate", "IncludeSoil", "IncludeHazards", "OnlineConsent", "AutoFetch", "OfflineMode", "PrivacyDecimals", "Units" };
 
 	public static readonly string[] ReportFields = { "ReportFormat", "OpenReport", "StoreInDocument", "AddNoteToModel" };
 

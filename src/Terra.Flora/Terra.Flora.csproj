@@ -11,6 +11,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Terra.Flora.species.psv" LogicalName="Terra.Flora.species.psv" />
     <EmbeddedResource Include="Terra.Flora.grass.psv" LogicalName="Terra.Flora.grass.psv" />
+    <EmbeddedResource Include="koppen_geiger_0p5deg.bin.gz" LogicalName="koppen_geiger_0p5deg.bin.gz" />
     <EmbeddedResource Include="Terra.Flora.SettingsCatalog.json" LogicalName="Terra.Flora.SettingsCatalog.json" />
   </ItemGroup>
   <ItemGroup>

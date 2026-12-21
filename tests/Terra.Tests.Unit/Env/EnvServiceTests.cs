@@ -89,7 +89,7 @@ public class EnvServiceTests
 			Assert.Equal(0, res.Data.Log.Count(l => l.Outcome == "network"));
 			string text = File.ReadAllText(res.Files.Single(f => f.EndsWith(".txt") || f.EndsWith(".html")));
 			Assert.Contains("E1050", text);
-			Assert.Contains("rough guess", text);
+			Assert.Contains("bundled world map", text);
 			Assert.Contains("Nothing was sent over the network", text);
 		}
 	}

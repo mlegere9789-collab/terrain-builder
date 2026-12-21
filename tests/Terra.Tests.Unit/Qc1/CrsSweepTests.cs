@@ -318,6 +318,6 @@ public class CrsSweepTests
 		{
 			Assert.DoesNotContain(code.ToString(CultureInfo.InvariantCulture), known);
 		}
-		Assert.True(known.Count >= 50 && known.Count < 80, "not implemented: " + known.Count);
+		Assert.True(known.Count >= 20 && known.Count < 80, "not implemented: " + known.Count);
 	}
 }

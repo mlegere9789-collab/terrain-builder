@@ -4550,6 +4550,82 @@
    "checked": "",
    "model": "",
    "priority": 50
+  },
+  {
+   "id": "nl-pdok-ahn-dtm-tiles",
+   "name": "AHN terrain model 0.5 m, tile files (COG GeoTIFF)",
+   "nameFr": "AHN modèle de terrain 0,5 m, dalles (GeoTIFF COG)",
+   "countries": [
+    "NL"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "access": "Index",
+   "endpoint": "https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/dtm_05m.xml",
+   "params": {
+    "indexFormat": "atom-inspire",
+    "fileMatch": "\\.tif$",
+    "maxDepth": "2"
+   },
+   "crs": "EPSG:28992",
+   "verticalDatum": "NAP (EPSG:5709)",
+   "resolutionM": 0.5,
+   "format": "COG GeoTIFF",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Actueel Hoogtebestand Nederland (AHN), Rijkswaterstaat, via PDOK",
+   "homepage": "https://www.ahn.nl/",
+   "keyRequired": false,
+   "note": "Whole sheets of 6.25 km by 5 km, hundreds of MB each: use the web coverage service (nl-pdok-ahn-dtm) for a small area.",
+   "noteFr": "Feuilles entières de 6,25 km sur 5 km, plusieurs centaines de Mo chacune : pour une petite zone utilisez le service de couverture (nl-pdok-ahn-dtm).",
+   "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets (fix round O); tile finding read through the plug-in code",
+   "model": "terrain",
+   "priority": 60
+  },
+  {
+   "id": "nl-pdok-ahn-dsm-tiles",
+   "name": "AHN surface model 0.5 m, tile files (COG GeoTIFF)",
+   "nameFr": "AHN modèle de surface 0,5 m, dalles (GeoTIFF COG)",
+   "countries": [
+    "NL"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "bbox": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "access": "Index",
+   "endpoint": "https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/dsm_05m.xml",
+   "params": {
+    "indexFormat": "atom-inspire",
+    "fileMatch": "\\.tif$",
+    "maxDepth": "2"
+   },
+   "crs": "EPSG:28992",
+   "verticalDatum": "NAP (EPSG:5709)",
+   "resolutionM": 0.5,
+   "format": "COG GeoTIFF",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Actueel Hoogtebestand Nederland (AHN), Rijkswaterstaat, via PDOK",
+   "homepage": "https://www.ahn.nl/",
+   "keyRequired": false,
+   "note": "Whole sheets of 6.25 km by 5 km, hundreds of MB each: use the web coverage service (nl-pdok-ahn-dsm) for a small area.",
+   "noteFr": "Feuilles entières de 6,25 km sur 5 km, plusieurs centaines de Mo chacune : pour une petite zone utilisez le service de couverture (nl-pdok-ahn-dsm).",
+   "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets (fix round O); tile finding read through the plug-in code",
+   "model": "terrain",
+   "priority": 60
   }
  ]
 }

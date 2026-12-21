@@ -4,7 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
+using GeoBox = Terra.AnyPlace.GeoBox;
+using Provider = Terra.AnyPlace.Provider;
+using ProviderKind = Terra.AnyPlace.ProviderKind;
 using Terra.Core;
+using Terra.Geodesy;
 using Terra.IO.Download;
 using Terra.Pipeline;
 
@@ -37,7 +41,7 @@ internal static class ImageryCli
 		string text2 = Opt(a, "--out", "");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra imagery --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] [--out <dir>] [--resolution m_per_px] [--layer NAME] [--service URL] [--offline] [--cache <dir>] [--list]");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra imagery --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] [--out <dir>] [--resolution m_per_px] [--layer NAME] [--service URL] [--offline] [--cache <dir>] [--list]");
 			return 2;
 		}
 		double[] array;
@@ -59,22 +63,24 @@ internal static class ImageryCli
 		double ymin = array[1];
 		double xmax = array[2];
 		double ymax = array[3];
-		bool flag;
-		switch (Opt(a, "--crs", "2154"))
+		GeoBox? geoBox = PlaceDownload.BoxOf(Opt(a, "--crs", ""), array, out string boxProblem);
+		if (!geoBox.HasValue)
 		{
-		case "4326":
-		case "EPSG:4326":
-		case "wgs84":
-			flag = true;
-			break;
-		default:
-			flag = false;
-			break;
+			Console.Error.WriteLine(boxProblem);
+			return 2;
 		}
-		if (flag)
+		Provider chosen = PlaceDownload.Choose(a, geoBox.Value, ProviderKind.Imagery, out string chooseProblem);
+		if (chosen == null)
 		{
-			(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(Math.Min(array[1], array[3]), Math.Min(array[0], array[2]), Math.Max(array[1], array[3]), Math.Max(array[0], array[2]));
+			Console.Error.WriteLine(chooseProblem);
+			return 2;
 		}
+		if (!PlaceDownload.IsIgnService(chosen))
+		{
+			return PlaceDownload.Generic(a, chosen, geoBox.Value, ProviderKind.Imagery);
+		}
+		Console.WriteLine(Localization.F("cli.download.provider", chosen.Id, chosen.Name, chosen.Crs));
+		(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(geoBox.Value.South, geoBox.Value.West, geoBox.Value.North, geoBox.Value.East);
 		TextureOptions textureOptions = new TextureOptions
 		{
 			IgnImagery = true

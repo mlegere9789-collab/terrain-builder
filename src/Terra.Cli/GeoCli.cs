@@ -170,27 +170,57 @@ internal static class GeoCli
 		string lang = Opt(a, "--lang", "en");
 		string horizontal = Opt(a, "--horizontal", "");
 		string vertical = Opt(a, "--vertical", "");
-		if (horizontal.Length > 0 || vertical.Length > 0)
+		double offset = double.Parse(Opt(a, "--offset", "0"), Inv);
+		string mode = Opt(a, "--mode", "").ToLowerInvariant();
+		HeightMode heightMode = (mode == "ellipsoidal-to-orthometric" || mode == "ellipsoidal-to-ign69") ? HeightMode.EllipsoidalToIgn69 : ((mode == "orthometric-to-ellipsoidal" || mode == "ign69-to-ellipsoidal") ? HeightMode.Ign69ToEllipsoidal : HeightMode.Ign69AsSupplied);
+		string lon = Opt(a, "--lon", "");
+		string lat = Opt(a, "--lat", "");
+		string table = lang.Equals("fr", StringComparison.OrdinalIgnoreCase) ? "fr" : "en";
+		if (lon.Length > 0 && lat.Length > 0)
+		{
+			// the place decides which height model is named: a national one that comes with Terra where one serves the country, otherwise the world geoid
+			IHeightModel model = HeightModels.ForPlace(double.Parse(lon, Inv), double.Parse(lat, Inv));
+			if (heightMode == HeightMode.Ign69AsSupplied && mode.Length == 0)
+			{
+				heightMode = HeightMode.EllipsoidalToIgn69;
+			}
+			DatumContext forPlace = new DatumContext(horizontal, vertical.Length > 0 ? vertical : model.VerticalCrsId, heightMode, offset, heightMode == HeightMode.Ign69AsSupplied ? null : model.Name);
+			Console.WriteLine(Localization.F("cli.datumnotes.place", model.VerticalCrsId, model.Name));
+			Console.WriteLine(DatumNotes.Text(lang, forPlace));
+			return 0;
+		}
+		if (horizontal.Length > 0 || vertical.Length > 0 || heightMode != HeightMode.Ign69AsSupplied)
 		{
 			// the systems of the user's own place: the notes name them and claim nothing about a country
-			DatumContext own = new DatumContext(horizontal, vertical, HeightMode.Ign69AsSupplied, double.Parse(Opt(a, "--offset", "0"), Inv), null);
+			DatumContext own = new DatumContext(horizontal, vertical, heightMode, offset, null);
 			Console.WriteLine(DatumNotes.Text(lang, own));
 			return 0;
 		}
-		string text = Opt(a, "--mode", "ign69").ToLowerInvariant();
-		HeightMode heightMode = ((text == "ellipsoidal-to-ign69") ? HeightMode.EllipsoidalToIgn69 : ((text == "ign69-to-ellipsoidal") ? HeightMode.Ign69ToEllipsoidal : HeightMode.Ign69AsSupplied));
-		HeightMode heightMode2 = heightMode;
-		DatumContext context = new DatumContext("EPSG:2154", "EPSG:5720", heightMode2, double.Parse(Opt(a, "--offset", "0"), Inv), (heightMode2 == HeightMode.Ign69AsSupplied) ? null : "RAF20");
-		Console.WriteLine(Localization.Table(lang.Equals("fr", StringComparison.OrdinalIgnoreCase) ? "fr" : "en")["cli.datumnotes.scope"]);
-		Console.WriteLine(DatumNotes.Text(lang, context));
+		// no place and no system named: the general notes, which name no country
+		Console.WriteLine(Localization.Table(table)["cli.datumnotes.scope"]);
+		Console.WriteLine(DatumNotes.Text(lang, new DatumContext()));
 		return 0;
 	}
 
 	public static int Height(string[] a)
 	{
+		if (Flag(a, "--list"))
+		{
+			var nums = a.Skip(1).Where((string x) => double.TryParse(x, System.Globalization.NumberStyles.Float, Inv, out _)).ToList();
+			if (nums.Count < 2)
+			{
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height --list <lon> <lat>");
+				return 2;
+			}
+			foreach (string line in GridsCli.ListLines(double.Parse(nums[0], Inv), double.Parse(nums[1], Inv), Localization.French))
+			{
+				Console.WriteLine(line);
+			}
+			return 0;
+		}
 		if (a.Length < 4)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (lon/lat in degrees; converts ellipsoidal h to the height system H; without --model or --grid the grid that comes with Terra and covers the point; those grids serve France only (RAF20 for IGN69, RAC23 for IGN78), so for any other place give --model or --grid)");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (lon/lat in degrees; converts ellipsoidal h to the height system H; without --model or --grid the place decides: the national grid that comes with Terra where one serves the country, otherwise the world geoid EGM96, accuracy about 0.5 to 1 m)");
 			return 2;
 		}
 		double lonDeg = double.Parse(a[1], Inv);
@@ -204,6 +234,23 @@ internal static class GeoCli
 			heightModel = HeightGrid.FromFile(text, modelId.Length > 0 ? modelId : "EPSG:5720");
 			Console.WriteLine(Localization.F("cli.height.scope.given", heightModel.VerticalCrsId, text));
 		}
+		else if (Opt(a, "--method", "").Length > 0)
+		{
+			string wanted = Opt(a, "--method", "");
+			HeightMethod method = HeightMethods.Find(wanted, lonDeg, latDeg);
+			if (method == null)
+			{
+				Console.Error.WriteLine(Localization.F("cli.height.method.none", wanted, lonDeg.ToString("0.####", Inv), latDeg.ToString("0.####", Inv)));
+				return 2;
+			}
+			heightModel = method.Grid != null ? GeoidStore.TryLoad(method.Grid) : HeightModels.TryFind(method.VerticalCrs);
+			if (heightModel == null)
+			{
+				Console.Error.WriteLine(Localization.F("cli.height.method.download", method.Id, (method.Bytes / 1048576.0).ToString("0.0", Inv)));
+				return 2;
+			}
+			Console.WriteLine(Localization.F("cli.height.scope.given", heightModel.VerticalCrsId, heightModel.Name));
+		}
 		else if (modelId.Length > 0)
 		{
 			heightModel = HeightModels.TryFind(modelId);
@@ -216,23 +263,9 @@ internal static class GeoCli
 		}
 		else
 		{
-			// no country default: the grid that comes with Terra and covers the point is used, and for any other place the command says so (E342's reason) and how to give a grid
-			heightModel = null;
-			foreach (string shipped in new[] { "EPSG:5720", "EPSG:5721" })
-			{
-				IHeightModel candidate = HeightModels.TryFind(shipped);
-				if (candidate != null && candidate.TryGetSeparation(lonDeg, latDeg, out _))
-				{
-					heightModel = candidate;
-					break;
-				}
-			}
-			if (heightModel == null)
-			{
-				Console.Error.WriteLine(Localization.F("cli.height.nogrid", lonDeg.ToString("0.####", Inv), latDeg.ToString("0.####", Inv)));
-				return 2;
-			}
-			Console.WriteLine(Localization.F("cli.height.scope", (heightModel.VerticalCrsId == "EPSG:5721" ? "EPSG:5721 (IGN78), grid " : "EPSG:5720 (IGN69), grid ") + heightModel.Name));
+			// the place decides: the national model that comes with Terra where one serves the country, otherwise the world geoid EGM96; nothing is a default elsewhere
+			heightModel = HeightModels.ForPlace(lonDeg, latDeg);
+			Console.WriteLine(Localization.F("cli.height.scope", heightModel.VerticalCrsId, heightModel.Name));
 		}
 		IHeightModel heightModel3 = heightModel;
 		if (!heightModel3.TryGetSeparation(lonDeg, latDeg, out var n))

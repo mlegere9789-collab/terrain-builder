@@ -7,6 +7,7 @@
 ship: START_HERE.md
 ship: START_HERE.fr.md
 ship: ANYPLACE_COVERAGE.md
+ship: PROVIDER_AUTOMATION.md
 ship: APP_CONTROL.md
 ship: CITY.md
 ship: CRS_DATUMS.md

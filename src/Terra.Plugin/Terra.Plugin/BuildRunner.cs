@@ -700,6 +700,8 @@ public static class BuildRunner
 				{
 					RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.BuildRunner.15"));
 				}
+				// site data after the build (off until the person agrees once): the site report is written without running TerrainReport
+				EnvAutoRun.AfterBuild(doc, job2, pipelineResult.Parts.Any());
 				foreach (string item7 in pipelineResult.Log.Lines.Where((string l) => l.StartsWith("tin:") || l.StartsWith("estimate") || l.StartsWith("lod")))
 				{
 					RhinoApp.WriteLine(item7);

@@ -15,7 +15,10 @@ lines = ["# Valid EPSG coordinate systems that Terra does not implement yet", ""
          "asking for one gives the message *\"... is a valid EPSG definition, but it uses the projection method '<method>', which Terra has not implemented yet\"*, not *unknown*. "
          "Use the UTM zone of the place (or any implemented system) for the model instead, or give the definition as a WKT / PROJ string that uses an implemented method." % (reg["proj_version"], len(reg["unsupported"])),
          "",
-         "Implemented since the second audit (QC-1 N-14), each checked against PROJ points: American Polyconic (EPSG:5472, 5530, 5880, 29101), Equal Earth (EPSG:8857, 8858, 8859), Lambert Conic Conformal (West Orientated) (15 CRS, for example EPSG:2218).",
+         "Implemented since the second audit (QC-1 N-14), each checked against PROJ points: American Polyconic (EPSG:5472, 5530, 5880, 29101), Equal Earth (EPSG:8857, 8858, 8859), Lambert Conic Conformal (West Orientated) (15 CRS, for example EPSG:2218). "
+         "Implemented in fix round O (2026-12-21), checked against PROJ at 160 points to 5 cm: Colombia Urban (32 CRS, EPSG:6244 to 6275). "
+         "What remains and why: Azimuthal Equidistant (7, Equi7) and Guam Projection (1) and Modified Azimuthal Equidistant (1) need PROJ's geodesic algorithm (ellipsoidal azimuthal equidistant is computed with the geodesic inverse; a closed form differs by decimetres over the thousands of kilometres of Equi7); Krovak Modified (4) needs the polynomial correction of the Czech modified Krovak and the Ferro prime meridian; "
+         "New Zealand Map Grid (1) is a complex polynomial; Laborde Oblique Mercator (2), Hyperbolic Cassini-Soldner (1) and Local Orthographic (1) have PROJ formulas that were not ported in this round; Bonne (South Orientated) (2), Polar Stereographic variant C (2), Lambert Conic Near-Conformal (1), Tunisia Mining Grid (1) and Transverse Mercator Zoned Grid System (2) have no PROJ string at all, so no independent reference exists to check a port against. None of these was ported in this round: they are listed, not claimed.",
          "",
          "| Method | CRS | Codes |", "|---|---|---|"]
 for method in sorted(by, key=lambda m: (-len(by[m]), m)):

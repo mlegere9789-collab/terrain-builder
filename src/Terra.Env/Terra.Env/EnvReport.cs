@@ -117,7 +117,7 @@ public static class EnvReport
 		k.Add(f.T("env.k.place"), string.IsNullOrWhiteSpace(p.Name) ? placeName : placeName + " (" + f.Latitude(p.Latitude) + ", " + f.Longitude(p.Longitude) + ")");
 		k.Add(f.T("env.k.elevation"), double.IsNaN(d.ElevationM) ? f.T("env.val.unknown") : f.Length(d.ElevationM));
 		k.Add(f.T("env.k.zone"), d.Clock.ZoneId + " (" + d.Clock.OffsetText + ")");
-		string kz = d.Climate != null && d.Climate.Koppen.Length > 0 ? d.Climate.Koppen + ": " + KoppenName(d.Climate.Koppen, f) : f.F("env.val.rough", d.RoughClimateZone, KoppenName(d.RoughClimateZone, f));
+		string kz = d.Climate != null && d.Climate.Koppen.Length > 0 ? d.Climate.Koppen + ": " + KoppenName(d.Climate.Koppen, f) : (d.RoughClimateZone.Length > 0 ? f.F("env.val.rough", d.RoughClimateZone, KoppenName(d.RoughClimateZone, f)) : f.T("env.val.roughnone"));
 		k.Add(f.T("env.k.koppen"), kz);
 		if (d.Climate != null)
 		{
@@ -256,7 +256,7 @@ public static class EnvReport
 		if (c == null)
 		{
 			s.Blocks.Add(Missing(d, "climate", f));
-			s.Blocks.Add(Para(f.F("env.climate.rough", d.RoughClimateZone, KoppenName(d.RoughClimateZone, f)), ParaKind.Info));
+			s.Blocks.Add(Para(d.RoughClimateZone.Length > 0 ? f.F("env.climate.rough", d.RoughClimateZone, KoppenName(d.RoughClimateZone, f)) : f.T("env.climate.roughnone"), ParaKind.Info));
 			return s;
 		}
 		RepFacts k = new RepFacts();

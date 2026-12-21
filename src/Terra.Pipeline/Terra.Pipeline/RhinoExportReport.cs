@@ -24,9 +24,8 @@ public static class RhinoExportReport
 	{
 		JobSource jobSource = job.Sources.FirstOrDefault();
 		string horizontal = ((jobSource != null) ? jobSource.Crs : "");
-		// IGN69 only with the grid that comes with Terra; with a grid file the person gave, the height system the source states
-		bool ownGrid = job.Height.Grid.Length > 0 && File.Exists(job.Height.Grid);
-		string vertical = ((job.Height.Mode == HeightMode.Ign69ToEllipsoidal && !ownGrid) ? "EPSG:5720" : ((jobSource != null) ? jobSource.Vertical : ""));
+		// the height system the source states; when it states none, the report says so (the model that served the place is named in the datum context of the build, never assumed here)
+		string vertical = (jobSource != null) ? jobSource.Vertical : "";
 		return new DatumContext(horizontal, vertical, job.Height.Mode, job.Height.Offset);
 	}
 

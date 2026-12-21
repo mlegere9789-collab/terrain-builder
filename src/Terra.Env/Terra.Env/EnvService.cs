@@ -74,7 +74,7 @@ public sealed class SiteData
 
 	public IReadOnlyList<EnvRequestRecord> Log { get; set; } = new List<EnvRequestRecord>();
 
-	/// <summary>Koppen zone from the latitude alone, used (and marked as a rough guess) when no climate was loaded.</summary>
+	/// <summary>Koppen zone read from the bundled coarse world map (0.5 degree cells) when no climate was loaded; empty when the map has no land near the place.</summary>
 	public string RoughClimateZone { get; set; } = "";
 
 	public TopicStatus Topic(string id)
@@ -256,7 +256,8 @@ public static class SiteDataService
 		data.Clock = EnvTimezone.Resolve(place, o.TimeZone, serviceZone, documentZone, nowUtc);
 		data.Messages.AddRange(data.Clock.Messages);
 		data.Sun = EnvSun.Compute(place, data.Clock, data.ElevationM);
-		data.RoughClimateZone = Terra.Flora.Koppen.FromLatitude(place.Latitude);
+		// the zone from the bundled Koppen-Geiger map (0.5 degree cells), by where the place is; "" when the map has no land near it (never a guess from the latitude)
+		data.RoughClimateZone = Terra.Flora.KoppenMap.LookupNear(place.Latitude, place.Longitude);
 		progress?.Invoke(Steps[5], done++, total);
 		List<TopicStatus> missing = data.Topics.Where((TopicStatus t) => t.State == TopicState.Unavailable).ToList();
 		if (missing.Count > 0)

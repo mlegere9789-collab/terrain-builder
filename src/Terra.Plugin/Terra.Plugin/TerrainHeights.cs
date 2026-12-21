@@ -6,7 +6,9 @@ using Rhino.Commands;
 using Rhino.Input;
 using Rhino.Input.Custom;
 using Rhino.UI;
+using Terra.AnyPlace;
 using Terra.Core;
+using Terra.Geodesy;
 
 namespace Terra.Plugin;
 
@@ -31,9 +33,30 @@ public sealed class TerrainHeights : TerraCommand
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainHeights.1"));
+		((GetBaseClass)val).AcceptNothing(true);
 		string[] array = Compat.EnumGetNames<HeightMode>();
 		System.Collections.Generic.List<LocalizeStringPair> modeList = array.Select(n => OptionPair.Of(n, ChoiceLabels.Text("Height.Mode", n))).ToList();
+		// only the methods that cover the place of the model, with the accuracy their source states: the world geoid, the national grid of the country, others by download
+		IReadOnlyList<HeightMethod> methods = MethodsOfPlace(job);
+		List<LocalizeStringPair> methodList = new List<LocalizeStringPair> { OptionPair.Of("M0", Terra.Core.Localization.T("heights.method.auto")) };
+		for (int i = 0; i < methods.Count; i++)
+		{
+			methodList.Add(OptionPair.Of("M" + (i + 1).ToString(CultureInfo.InvariantCulture), methods[i].Id + " - " + methods[i].AccuracyIn(Help.French) + " - " + HeightMethods.StatusText(methods[i], Help.French)));
+		}
+		int methodIndex = 0;
+		for (int i = 0; i < methods.Count; i++)
+		{
+			if (string.Equals(methods[i].Id, job.Height.Grid, System.StringComparison.OrdinalIgnoreCase))
+			{
+				methodIndex = i + 1;
+			}
+		}
+		if (methods.Count > 0)
+		{
+			RhinoApp.WriteLine(Terra.Core.Localization.T("heights.method.header"));
+		}
 		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), modeList, (int)job.Height.Mode);
+		int methodOption = methods.Count > 0 ? ((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Method"), methodList, methodIndex) : -1;
 		int num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"), CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		((GetBaseClass)val).AcceptNothing(true);
 		while (true)
@@ -47,7 +70,20 @@ public sealed class TerrainHeights : TerraCommand
 			{
 				return (Result)1;
 			}
-			if (((GetBaseClass)val).Option().Index == num)
+			if (methodOption >= 0 && ((GetBaseClass)val).Option().Index == methodOption)
+			{
+				int pick = ((GetBaseClass)val).Option().CurrentListOptionIndex;
+				if (pick == 0)
+				{
+					job.Height.Grid = "";
+				}
+				else if (EnsureReady(methods[pick - 1]))
+				{
+					job.Height.Grid = methods[pick - 1].Id;
+				}
+				methodIndex = string.IsNullOrEmpty(job.Height.Grid) ? 0 : pick;
+			}
+			else if (((GetBaseClass)val).Option().Index == num)
 			{
 				GetNumber val3 = new GetNumber();
 				val3.AcceptNothing(true);
@@ -64,10 +100,61 @@ public sealed class TerrainHeights : TerraCommand
 			}
 			((GetBaseClass)val).ClearCommandOptions();
 			((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Mode"), modeList, (int)job.Height.Mode);
+			methodOption = methods.Count > 0 ? ((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Method"), methodList, methodIndex) : -1;
 			num = ((GetBaseClass)val).AddOption(CmdOpt.Pair("Offset"), CmdOpt.Value(job.Height.Offset.ToString("0.###", CultureInfo.InvariantCulture)));
 		}
 		TerraPlugin.Instance.SaveDefaults(job);
 		RhinoApp.WriteLine(Terra.Core.Localization.F("cmd.TerrainHeights.3", job.Height.Mode, job.Height.Offset, DatumNotes.Text(Help.French ? "fr" : "en", null, "short")));
 		return (Result)0;
+	}
+
+	/// <summary>The height methods that cover the middle of the area of the job (empty when the job has no area or no named coordinate system).</summary>
+	private static IReadOnlyList<HeightMethod> MethodsOfPlace(Job job)
+	{
+		Terra.AnyPlace.GeoBox? box = DownloadRouting.AreaOf(job, out Msg problem);
+		if (!box.HasValue)
+		{
+			return new HeightMethod[0];
+		}
+		return HeightMethods.ForPlace(box.Value.CenterLon, box.Value.CenterLat);
+	}
+
+	/// <summary>A grid that is not on this computer is downloaded only when the person agrees (the size and the host are shown) and Online data is on; the file is checked against the published SHA-256 before it is kept.</summary>
+	private static bool EnsureReady(HeightMethod m)
+	{
+		if (m.Status != HeightMethodStatus.DownloadNeeded)
+		{
+			return true;
+		}
+		if (!NetworkGate.IsOpen(NetPurpose.Download))
+		{
+			RhinoApp.WriteLine(NetworkGate.Refused(GeoidStore.Host).ToString());
+			return false;
+		}
+		string question = Terra.Core.Localization.F("heights.method.confirm", m.Id, (m.Bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture), GeoidStore.Host);
+		if (Rhino.UI.Dialogs.ShowMessage(question, Terra.Core.Localization.T("heights.method.confirm.title"), Rhino.UI.ShowMessageButton.YesNo, Rhino.UI.ShowMessageIcon.Question) != Rhino.UI.ShowMessageResult.Yes)
+		{
+			return false;
+		}
+		try
+		{
+			using (HttpGridFetch fetch = new HttpGridFetch())
+			{
+				System.Threading.Tasks.Task<HeightGrid> task = System.Threading.Tasks.Task.Run(() => GeoidStore.DownloadAsync(m.Grid, true, fetch));
+				while (!task.IsCompleted)
+				{
+					RhinoApp.Wait();
+					System.Threading.Thread.Sleep(50);
+				}
+				task.GetAwaiter().GetResult();
+			}
+			RhinoApp.WriteLine(Terra.Core.Localization.F("heights.method.done", m.Id));
+			return true;
+		}
+		catch (System.Exception ex) when (ex is CrsException || ex is System.Net.Http.HttpRequestException || ex is System.IO.IOException || ex is TerraException)
+		{
+			RhinoApp.WriteLine(Terra.Core.Localization.F("heights.method.failed", m.Id, ex.Message));
+			return false;
+		}
 	}
 }
