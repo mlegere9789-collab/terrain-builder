@@ -7564,6 +7564,90 @@
     "Terra.Tests.FixQ.FixQDocsTests.TheRoundDocumentNamesEveryFindingAndTheTestingDocumentNoLongerCallsTheThreeAuditGapsNotDefects",
     "Terra.Tests.FixQ.FixQDocsTests.TheVerificationStepsOfThisRoundAreCo73ToCo75InBothLanguages"
    ]
+  },
+  {
+   "id": "FFIXS-01",
+   "module": "FIX-S",
+   "feature": "Finding B-1: a projected + vertical target on a legacy datum takes the geoid off once, in the WGS 84 frame, and a 2D end leaves z as it is; every combination of horizontal datum shift x vertical datum x 2D / 3D / compound end agrees with PROJ on a 428-row sweep; the grid registered for one unit of a height system serves the others (m-6)",
+   "tests": [
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.TheReferenceHasEveryKindAndEnoughRows",
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.EveryCombinationOfDatumShiftHeightSystemAndDimension_MatchesProj",
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.A2dEnd_NeverChangesZ",
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.LegacyDatumCompound_TheAuditsExactCase_Utrecht",
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.NapAndOtherLegacyVerticalSystems_UseTheGridOnceAtTheWgs84Position",
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.HeightsInUsSurveyFeet_AreTheMetreHeightOverTheFootOfTheSurvey_AcrossDatumsAnd2dEnds",
+    "Terra.Tests.FixS.FixSVerticalPipelineTests.AGridRegisteredForOneUnitServesTheSameHeightSystemInTheOtherUnits"
+   ]
+  },
+  {
+   "id": "FFIXS-02",
+   "module": "FIX-S",
+   "feature": "Finding B-2 and m-3: the unit factor and the map scale of the IFC are written with every digit, the US survey foot is named as such, every place that names or converts a foot is audited, and the height system is stated in CityJSON and IFC",
+   "tests": [
+    "Terra.Tests.FixS.FixSUnitFilesTests.Ifc_StatesTheUnitFactorExactly_AndTheMapOriginLandsWithin_HalfAMillimetre",
+    "Terra.Tests.FixS.FixSUnitFilesTests.TheOldRoundedFactorWouldHaveMovedTexasByMetres",
+    "Terra.Tests.FixS.FixSUnitFilesTests.CityJson_VerticesAndUnitNamesAgreeWithTheMetreModel",
+    "Terra.Tests.FixS.FixSUnitFilesTests.EveryPlaceThatNamesALengthUnit_TellsTheTwoFeetApart",
+    "Terra.Tests.FixS.FixSUnitFilesTests.TheHeightSystemIsStatedInCityJsonAndIfc"
+   ]
+  },
+  {
+   "id": "FFIXS-03",
+   "module": "FIX-S",
+   "feature": "Finding M-1: the roof of a building does not depend on where it stands: 50 random placements of a gable at 25 degrees and of a flat roof, 20 of each other form, give the same form, LOD and heights",
+   "tests": [
+    "Terra.Tests.FixS.FixSRoofInvarianceTests.TheSameBuildingGivesTheSameRoofAtEveryPlace"
+   ]
+  },
+  {
+   "id": "FFIXS-04",
+   "module": "FIX-S",
+   "feature": "Findings M-2, M-3 and m-2: the STL of a surface with walls passes its own read-back; the area of a job is read in the unit of the CRS by build, obj, geotiff, contours, spot, curvature and grid; obj, stl and geotiff are written together for a point-cloud job",
+   "tests": [
+    "Terra.Tests.FixS.FixSExportTests.StlOfASteepSurface_PassesItsOwnReadBack_WhenTheGeometryIsExact",
+    "Terra.Tests.FixS.FixSExportTests.TheAreaOfAFootJobIsReadInFeetByEveryCommand_GeoTiffIncluded",
+    "Terra.Tests.FixS.FixSExportTests.GeoTiffWithObjAndStlOnAPointCloudJob_IsWritten_InMetresAndInFeet"
+   ]
+  },
+  {
+   "id": "FFIXS-05",
+   "module": "FIX-S",
+   "feature": "Finding M-4 and m-4: every projected and geographic system of the registry (6,198) is recognised from its own WKT in five dialects (WKT1, ESRI, WKT2, and the first and last without identifiers), by identifier, definition, name and datum name",
+   "tests": [
+    "Terra.Tests.FixS.FixSWktRoundTripTests.TheFixtureHoldsEveryProjectedGeographicAndCompoundCrsOfTheRegistry",
+    "Terra.Tests.FixS.FixSWktRoundTripTests.EveryCrsOfTheRegistryIsRecognisedFromItsOwnWkt"
+   ]
+  },
+  {
+   "id": "FFIXS-06",
+   "module": "FIX-S",
+   "feature": "Minor findings m-1, m-3 (GeoTIFF), m-7 and m-8: ingest of point clouds exits 0, the GeoTIFF states the height system, Height.Mode has neutral names and still reads the old ones, a COPC without header bounds is read from its octree cube",
+   "tests": [
+    "Terra.Tests.FixS.FixSMinorTests.IngestOfAFolderOfPointCloudsOnly_ExitsZero_AndANonDataFolderStillFails",
+    "Terra.Tests.FixS.FixSMinorTests.HeightModeNamesAreNeutral_OldJobFilesAndSettingsStillRead_AndNewFilesWriteTheNewNames",
+    "Terra.Tests.FixS.FixSMinorTests.TheVerticalCodeOfAGeoTiffIsTheHeightSystemInTheUnitOfTheFile",
+    "Terra.Tests.FixS.FixSMinorTests.AGeoTiffExportStatesTheHeightSystemItsHeightsAreIn",
+    "Terra.Tests.FixS.FixSMinorTests.ACopcWhoseHeaderBoundsAreZero_IsReadFromItsOctreeCube_NotAsACloudOfZeroSize"
+   ]
+  },
+  {
+   "id": "FFIXS-07",
+   "module": "FIX-S",
+   "feature": "The any-place guarantee kept tested: 43 synthetic sites on every continent, in metric and foot systems, compound systems, ESRI WKT without identifiers, user-defined systems and eight encodings, against PROJ values recorded in a fixture",
+   "tests": [
+    "Terra.Tests.FixS.FixSAnyPlaceMatrixTests.TheMatrixCoversEveryContinentTheEncodingsAndTheUnits",
+    "Terra.Tests.FixS.FixSAnyPlaceMatrixTests.EverySiteIsIdentifiedBuiltVerifiedAndMatchesItsGroundAndPROJ"
+   ]
+  },
+  {
+   "id": "FFIXS-08",
+   "module": "FIX-S",
+   "feature": "Fix round S documents: verification steps CO-90 to CO-92 in both languages, the round document, the differential notes and the PROJ references with their generators",
+   "tests": [
+    "Terra.Tests.FixS.FixSDocsTests.TheVerificationStepsOfThisRoundAreCo90ToCo92InBothLanguages",
+    "Terra.Tests.FixS.FixSDocsTests.TheRoundDocumentNamesEveryFindingAndTheDifferentialNotesListWhatChanges",
+    "Terra.Tests.FixS.FixSDocsTests.TheReferencesWrittenByPROJAreInTheTestOutputAndSaySoAndTheGeneratorsAreInTheRepository"
+   ]
   }
  ]
 }
