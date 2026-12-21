@@ -278,7 +278,9 @@ public class InstallTests : IDisposable
 	public void SizeWarningAndPublishingPlaceholder()
 	{
 		PackageSpec s = MakeSpec();
-		File.WriteAllBytes(Path.Combine(s.BuildDir, "net7.0", "big.bin"), new byte[61 * 1024 * 1024]);
+		byte[] big = new byte[61 * 1024 * 1024];
+		new Random(7).NextBytes(big);   // an ordinary package does not hold 61 MB of zeros (a zip of that expands a thousand times: the checker refuses it, P17); random bytes are what a package of that size holds
+		File.WriteAllBytes(Path.Combine(s.BuildDir, "net7.0", "big.bin"), big);
 		string p = Build(s);
 		PackageReport r = PackageChecker.Check(p);
 		Assert.True(r.Ok);

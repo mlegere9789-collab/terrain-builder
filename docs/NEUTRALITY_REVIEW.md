@@ -135,8 +135,8 @@ a French-only feature or note that is clearly labelled as French (IGN69 notes, t
 | `src/Terra.Geodesy/Terra.Geodesy/LocalHeightRegions.cs` | France | the choice by place between the national grids that come with Terra and the world geoid; a comment names the country of the grid, which is chosen only inside its outline |
 | `src/Terra.Core/Terra.Manual.Manual.en.md` | 33 line(s) | the manual: the IGN download assistant and imagery sections (France only, optional), the French altitude example and the labelled villa tutorial |
 | `src/Terra.Core/Terra.Manual.Manual.fr.md` | 30 line(s) | the French manual: the same sections as the English one |
-| `src/Terra.Core/Terra.RELEASE_NOTES.fr.md` | 3 line(s) | the French release notes: the same lines |
-| `src/Terra.Core/Terra.RELEASE_NOTES.md` | 4 line(s) | the release notes name the neutrality work itself (no country default any more) and the optional IGN services |
+| `src/Terra.Core/Terra.RELEASE_NOTES.fr.md` | 4 line(s) | the French release notes: the same lines |
+| `src/Terra.Core/Terra.RELEASE_NOTES.md` | 5 line(s) | the release notes name the neutrality work itself (no country default any more), the optional IGN services and the border places of the national height model (fix round T) |
 
 ### Class `synthetic`
 

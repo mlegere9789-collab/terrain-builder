@@ -155,8 +155,8 @@ public static class GeoidCatalog
 	}
 
 	/// <summary>
-	/// Finds the country locator of Terra.AnyPlace without a project reference: among the assemblies already loaded, then by name, then next to this assembly (a host such as Rhino
-	/// loads a plug-in's libraries from the plug-in folder, which is not the folder the default probing searches).
+	/// Finds the country locator of Terra.AnyPlace without a project reference: among the assemblies already loaded (a host such as Rhino loads a plug-in's libraries from the plug-in folder,
+	/// which the default probing does not search, but they are in the application domain once the plug-in has used them), then by name. Nothing is loaded from a path (App Control, docs/APP_CONTROL.md).
 	/// </summary>
 	internal static Func<double, double, string> DiscoverLocator()
 	{
@@ -175,15 +175,6 @@ public static class GeoidCatalog
 			if (t == null)
 			{
 				t = Type.GetType("Terra.AnyPlace.CountryLocator, Terra.AnyPlace", false);
-			}
-			if (t == null)
-			{
-				string dir = Path.GetDirectoryName(typeof(GeoidCatalog).Assembly.Location);
-				string file = string.IsNullOrEmpty(dir) ? null : Path.Combine(dir, "Terra.AnyPlace.dll");
-				if (file != null && System.IO.File.Exists(file))
-				{
-					t = System.Reflection.Assembly.LoadFrom(file).GetType("Terra.AnyPlace.CountryLocator", false);
-				}
 			}
 			m = t == null ? null : t.GetMethod("Locate", new[] { typeof(double), typeof(double) });
 		}

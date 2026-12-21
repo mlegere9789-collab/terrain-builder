@@ -312,6 +312,51 @@ public static class RhinoRenderScene
 		return !string.IsNullOrEmpty(inst.Attributes.GetUserString(FloraRecord.UserKeyData)) || !string.IsNullOrEmpty(inst.Attributes.GetUserString(FigureStamp.KeyKind));
 	}
 
+	/// <summary>
+	/// Meshes the breps, extrusions, surfaces and SubD of the objects (and of the block definitions) on a worker thread, from standalone copies made here on the UI thread, with progress and Esc.
+	/// The slow part of collecting the scene no longer freezes Rhino (AUD-2 m-1); AddGeometry then finds the meshes by object id.
+	/// </summary>
+	private static void PreMesh(Context c, List<RhinoObject> list, MeshingParameters mp)
+	{
+		var copies = MakeCopies(list);
+		if (copies.Count == 0)
+		{
+			return;
+		}
+		try
+		{
+			Dictionary<Guid, List<Mesh>> made = Terra.RhinoBuild.NativeStage.Run(Terra.Core.Localization.T("render.meshing"), ctx =>
+			{
+				var res = new Dictionary<Guid, List<Mesh>>();
+				try
+				{
+					for (int i = 0; i < copies.Count; i++)
+					{
+						ctx.Step("render geometry", i, copies.Count);
+						res[copies[i].Key] = MeshesOfCopy(copies[i].Value, mp);
+					}
+				}
+				catch
+				{
+					DisposeAll(res);
+					throw;
+				}
+				return res;
+			}, discarded => DisposeAll(discarded));
+			foreach (KeyValuePair<Guid, List<Mesh>> kv in made)
+			{
+				c.PreMeshed[kv.Key] = kv.Value;
+			}
+		}
+		finally
+		{
+			foreach (KeyValuePair<Guid, GeometryBase> kv in copies)
+			{
+				kv.Value.Dispose();
+			}
+		}
+	}
+
 	/// <summary>Standalone copies (made on the UI thread) of the objects and block-definition objects whose geometry must be meshed: breps, extrusions, surfaces and SubD, once per object id.</summary>
 	private static List<KeyValuePair<Guid, GeometryBase>> MakeCopies(List<RhinoObject> list)
 	{
@@ -368,51 +413,6 @@ public static class RhinoRenderScene
 			throw;
 		}
 		return res;
-	}
-
-	/// <summary>
-	/// Meshes the breps, extrusions, surfaces and SubD of the objects (and of the block definitions) on a worker thread, from standalone copies made here on the UI thread, with progress and Esc.
-	/// The slow part of collecting the scene no longer freezes Rhino (AUD-2 m-1); AddGeometry then finds the meshes by object id.
-	/// </summary>
-	private static void PreMesh(Context c, List<RhinoObject> list, MeshingParameters mp)
-	{
-		var copies = MakeCopies(list);
-		if (copies.Count == 0)
-		{
-			return;
-		}
-		try
-		{
-			Dictionary<Guid, List<Mesh>> made = Terra.RhinoBuild.NativeStage.Run(Terra.Core.Localization.T("render.meshing"), ctx =>
-			{
-				var res = new Dictionary<Guid, List<Mesh>>();
-				try
-				{
-					for (int i = 0; i < copies.Count; i++)
-					{
-						ctx.Step("render geometry", i, copies.Count);
-						res[copies[i].Key] = MeshesOfCopy(copies[i].Value, mp);
-					}
-				}
-				catch
-				{
-					DisposeAll(res);
-					throw;
-				}
-				return res;
-			}, discarded => DisposeAll(discarded));
-			foreach (KeyValuePair<Guid, List<Mesh>> kv in made)
-			{
-				c.PreMeshed[kv.Key] = kv.Value;
-			}
-		}
-		finally
-		{
-			foreach (KeyValuePair<Guid, GeometryBase> kv in copies)
-			{
-				kv.Value.Dispose();
-			}
-		}
 	}
 
 	private static void DisposeAll(Dictionary<Guid, List<Mesh>> meshes)
