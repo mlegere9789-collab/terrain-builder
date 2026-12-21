@@ -179,7 +179,11 @@ public static class KoppenPresets
 		return r;
 	}
 
-	/// <summary>Estimated average annual extreme minimum temperature from monthly normals: the coldest monthly mean minimum minus a margin that grows with continentality and latitude class. It is an estimate good to about one hardiness zone; a measured value from Terra.Env replaces it.</summary>
+	/// <summary>
+	/// Estimated average annual extreme minimum temperature from monthly normals: the coldest monthly mean minimum minus a margin that depends on the first letter of the climate class. Every place of a class gets the same number,
+	/// so the estimate is only as good as the class is uniform: it is typically within <see cref="SiteClimates.EstimateZoneError"/> hardiness zones and can be 4 off (cold continental, high latitude, high mountains; see docs/PLANTS.md).
+	/// A measured value (the site report of Terra.Env, or a zone typed in the settings) replaces it.
+	/// </summary>
 	public static double ExtremeMinEstimate(MonthlyClimate m, string koppen)
 	{
 		double coldest = m.TminC.Min();
@@ -305,11 +309,11 @@ public sealed class MeasuredClimate : ISiteClimate
 /// <summary>Creates the site climate to use from what is known: a measured climate wins, then an explicit class or zone, then the latitude band.</summary>
 public static class SiteClimates
 {
-	public static ISiteClimate Resolve(string koppen, int hardinessZone, double latitude, double longitude, MonthlyClimate measured = null)
+	public static ISiteClimate Resolve(string koppen, int hardinessZone, double latitude, double longitude, MonthlyClimate measured = null, double measuredExtremeMinC = double.NaN)
 	{
 		if (measured != null)
 		{
-			return new MeasuredClimate(measured, double.NaN, longitude);
+			return new MeasuredClimate(measured, measuredExtremeMinC, longitude);
 		}
 		if (hardinessZone > 0)
 		{
@@ -321,6 +325,15 @@ public static class SiteClimates
 	public static int ZoneOf(ISiteClimate c)
 	{
 		return Hardiness.ZoneOf(c.ExtremeMinC);
+	}
+
+	/// <summary>How many hardiness zones the estimate from a climate class alone is typically off (QC-8 M7). A site report or a typed zone is not estimated and has no error of this kind.</summary>
+	public const int EstimateZoneError = 2;
+
+	/// <summary>The error, in hardiness zones, to allow for the zone of this climate: <see cref="EstimateZoneError"/> for a class preset, 0 for a measured climate or a typed zone.</summary>
+	public static int ZoneUncertainty(ISiteClimate c)
+	{
+		return c is KoppenPresetClimate ? EstimateZoneError : 0;
 	}
 
 	public static bool IsNorth(ISiteClimate c)
