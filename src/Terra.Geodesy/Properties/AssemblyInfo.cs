@@ -7,3 +7,4 @@ using System.Runtime.Versioning;
 [assembly: AssemblyConfiguration("Release")]
 [assembly: AssemblyProduct("Terra.Geodesy")]
 [assembly: AssemblyTitle("Terra.Geodesy")]
+[assembly: InternalsVisibleTo("Terra.Tests.Unit")]

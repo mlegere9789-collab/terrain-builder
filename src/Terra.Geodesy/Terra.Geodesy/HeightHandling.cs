@@ -55,6 +55,11 @@ public static class HeightHandling
 				if (userGrid)
 				{
 					heightModel = HeightGrid.FromFile(o.Grid, text3);
+					if (text3.Length == 0)
+					{
+						// the data state no height system: the grid's own statement (or "unknown": never a country's system) is what is recorded
+						text3 = heightModel.VerticalCrsId;
+					}
 				}
 				else
 				{
@@ -93,9 +98,11 @@ public static class HeightHandling
 		bool flag = o.Mode == HeightMode.EllipsoidalToIgn69;
 		ConvertedElevationSource convertedElevationSource = new ConvertedElevationSource(source, heightModel, flag, flag ? text3 : "EPSG:9781");
 		RequireCoverage(convertedElevationSource, heightModel, source.Info, aoi);
+		bool unknownSystem = text3.Length == 0;
 		string system = (text3 == "EPSG:5721") ? "IGN78 (Corsica)" : ((text3 == "EPSG:5720") ? "IGN69" : ((text3 == HeightModels.WorldVerticalCrsId) ? "EGM96" : "orthometric"));
-		string stand = (stated.Length > 0 && !userGrid && heightModel.VerticalCrsId != statedId) ? (" - an approximation of " + statedId + ": the model gives " + heightModel.VerticalCrsId + ", the two differ by decimetres to more than a metre") : "";
-		string text4 = (flag ? ("ellipsoidal heights converted to " + system + " altitudes") : (system + " altitudes converted to ellipsoidal heights")) + $" with {heightModel.Name} (N from {convertedElevationSource.SeparationRange.Min.ToString("0.000", CultureInfo.InvariantCulture)} to {convertedElevationSource.SeparationRange.Max.ToString("0.000", CultureInfo.InvariantCulture)} m over the data){stand}{text}";
+		string heightsOf = unknownSystem ? "heights of an unknown vertical system (the grid states none)" : system + " altitudes";
+		string stand = (stated.Length > 0 && !userGrid && !unknownSystem && heightModel.VerticalCrsId != statedId) ? (" - an approximation of " + statedId + ": the model gives " + heightModel.VerticalCrsId + ", the two differ by decimetres to more than a metre") : "";
+		string text4 = (flag ? ("ellipsoidal heights converted to " + heightsOf) : (heightsOf + " converted to ellipsoidal heights")) + $" with {heightModel.Name} (N from {convertedElevationSource.SeparationRange.Min.ToString("0.000", CultureInfo.InvariantCulture)} to {convertedElevationSource.SeparationRange.Max.ToString("0.000", CultureInfo.InvariantCulture)} m over the data){stand}{text}";
 		if (convertedElevationSource.SeparationRange.Max - convertedElevationSource.SeparationRange.Min > 0.001)
 		{
 			list.Add(GeodesyMessages.W342(convertedElevationSource.SeparationRange.Max - convertedElevationSource.SeparationRange.Min, heightModel.Name));

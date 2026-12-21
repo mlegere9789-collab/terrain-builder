@@ -148,6 +148,56 @@ public static class GeoidCatalog
 
 	private static Func<double, double, string> _auto;
 
+	/// <summary>The country at a place (see <see cref="CountryResolver"/>), "" when unknown.</summary>
+	internal static string CountryOf(double lonDeg, double latDeg)
+	{
+		return CountryAt(lonDeg, latDeg);
+	}
+
+	/// <summary>
+	/// Finds the country locator of Terra.AnyPlace without a project reference: among the assemblies already loaded, then by name, then next to this assembly (a host such as Rhino
+	/// loads a plug-in's libraries from the plug-in folder, which is not the folder the default probing searches).
+	/// </summary>
+	internal static Func<double, double, string> DiscoverLocator()
+	{
+		System.Reflection.MethodInfo m = null;
+		try
+		{
+			Type t = null;
+			foreach (System.Reflection.Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+			{
+				if (string.Equals(a.GetName().Name, "Terra.AnyPlace", StringComparison.Ordinal))
+				{
+					t = a.GetType("Terra.AnyPlace.CountryLocator", false);
+					break;
+				}
+			}
+			if (t == null)
+			{
+				t = Type.GetType("Terra.AnyPlace.CountryLocator, Terra.AnyPlace", false);
+			}
+			if (t == null)
+			{
+				string dir = Path.GetDirectoryName(typeof(GeoidCatalog).Assembly.Location);
+				string file = string.IsNullOrEmpty(dir) ? null : Path.Combine(dir, "Terra.AnyPlace.dll");
+				if (file != null && System.IO.File.Exists(file))
+				{
+					t = System.Reflection.Assembly.LoadFrom(file).GetType("Terra.AnyPlace.CountryLocator", false);
+				}
+			}
+			m = t == null ? null : t.GetMethod("Locate", new[] { typeof(double), typeof(double) });
+		}
+		catch (Exception)
+		{
+			m = null;
+		}
+		if (m == null)
+		{
+			return null;
+		}
+		return (lo, la) => (string)m.Invoke(null, new object[] { la, lo }) ?? "";
+	}
+
 	private static string CountryAt(double lonDeg, double latDeg)
 	{
 		Func<double, double, string> f = CountryResolver;
@@ -155,18 +205,13 @@ public static class GeoidCatalog
 		{
 			if (_auto == null)
 			{
-				try
-				{
-					Type t = Type.GetType("Terra.AnyPlace.CountryLocator, Terra.AnyPlace", false);
-					var m = t == null ? null : t.GetMethod("Locate", new[] { typeof(double), typeof(double) });
-					_auto = m == null ? (Func<double, double, string>)((lo, la) => "") : (lo, la) => (string)m.Invoke(null, new object[] { la, lo }) ?? "";
-				}
-				catch (Exception)
-				{
-					_auto = (lo, la) => "";
-				}
+				_auto = DiscoverLocator();
 			}
 			f = _auto;
+			if (f == null)
+			{
+				return "";
+			}
 		}
 		try
 		{

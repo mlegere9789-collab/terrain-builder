@@ -223,7 +223,27 @@ public sealed class HeightGrid : IHeightModel
 		return p1 + 0.5 * t * (p2 - p0 + t * (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3 + t * (3.0 * (p1 - p2) + p3 - p0)));
 	}
 
-	public static HeightGrid FromFile(string path, string verticalCrsId = "EPSG:5720", string? name = null)
+	/// <summary>The vertical system of a grid that does not state one: no country's system is ever assumed (QC10-04).</summary>
+	public const string UnknownVertical = "";
+
+	/// <summary>True when the grid's height system is not known (a grid file of the person's own that states none).</summary>
+	public bool VerticalIsUnknown => string.IsNullOrEmpty(VerticalCrsId);
+
+	/// <summary>The same grid under another vertical CRS id (the values are shared, not copied).</summary>
+	internal HeightGrid WithVertical(string verticalCrsId)
+	{
+		return new HeightGrid(Name, verticalCrsId, Description, Lon0, Lat0, DLon, DLat, Cols, Rows, _v, _noData)
+		{
+			Sha256 = Sha256,
+			Interpolation = Interpolation
+		};
+	}
+
+	/// <summary>
+	/// Reads a grid file. <paramref name="verticalCrsId"/> is the height system the grid gives when the caller knows it; when it is empty the grid's own metadata is read
+	/// (the "target_crs_epsg_code" item of the GDAL metadata of a PROJ-data GeoTIFF) and, when the file states nothing, the system stays unknown (<see cref="UnknownVertical"/>).
+	/// </summary>
+	public static HeightGrid FromFile(string path, string verticalCrsId = UnknownVertical, string? name = null)
 	{
 		string text = Path.GetExtension(path).ToLowerInvariant();
 		string sha = Compat.ToHexString(Compat.Sha256(File.ReadAllBytes(path))).ToLowerInvariant();
@@ -277,6 +297,10 @@ public sealed class HeightGrid : IHeightModel
 			num2 += r.Dy / 2.0;
 		}
 		// grids stored as integers (the Canadian ones, in millimetres) carry SCALE and OFFSET in the GDAL metadata: value = stored * scale + offset
+		if (string.IsNullOrEmpty(verticalCrsId))
+		{
+			verticalCrsId = MetadataVertical(r.Metadata);
+		}
 		double scale = MetadataNumber(r.Metadata, "scale", 1.0);
 		double offset = MetadataNumber(r.Metadata, "offset", 0.0);
 		bool scaled = scale != 1.0 || offset != 0.0;
@@ -298,6 +322,17 @@ public sealed class HeightGrid : IHeightModel
 		{
 			Sha256 = sha
 		};
+	}
+
+	/// <summary>The height system a grid states about itself: "EPSG:n" from the GDAL metadata item "target_crs_epsg_code" (PROJ-data grids), or "" when it states none.</summary>
+	internal static string MetadataVertical(string metadata)
+	{
+		if (string.IsNullOrEmpty(metadata))
+		{
+			return UnknownVertical;
+		}
+		System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(metadata, "<Item[^>]*name=\"target_crs_epsg_code\"[^>]*>\\s*([0-9]{3,6})\\s*</Item>", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+		return m.Success ? "EPSG:" + m.Groups[1].Value : UnknownVertical;
 	}
 
 	/// <summary>The number of the GDAL metadata item with this role ("scale", "offset") for sample 0, or the default when there is none.</summary>
@@ -462,19 +497,29 @@ public sealed class HeightGrid : IHeightModel
 		yield return Path.Combine(Directory.GetCurrentDirectory(), "Data");
 	}
 
+	/// <summary>
+	/// A grid by name. The names of the grids that come with Terra (RAF20, RAC23, EGM96) are always served from the program itself (hash-checked at build time), never from a file that happens to
+	/// carry the name in a data folder. Any other name is looked up in the grid folders; the height system of such a grid is the one of the catalogue when the file IS the catalogue's file
+	/// (same SHA-256), otherwise the one the file states itself, otherwise unknown (never a country's: QC10-04, QC10-15).
+	/// </summary>
 	public static HeightGrid? TryLoadDefault(string name)
 	{
-		(string, string) value;
-		string verticalCrsId = (Embedded.TryGetValue(name, out value) ? value.Item2 : "EPSG:5720");
+		if (string.IsNullOrEmpty(name))
+		{
+			return null;
+		}
+		if (Embedded.TryGetValue(name, out (string, string) value2))
+		{
+			return LoadEmbedded(name, value2);
+		}
 		foreach (string item in SearchFolders())
 		{
 			if (!Directory.Exists(item))
 			{
 				continue;
 			}
-			string[] array = new string[5]
+			string[] array = new string[4]
 			{
-				"fr_ign_" + name + ".tif",
 				name + ".tif",
 				name + ".gtx",
 				name + ".mnt",
@@ -485,26 +530,33 @@ public sealed class HeightGrid : IHeightModel
 				string path2 = Path.Combine(item, path);
 				if (File.Exists(path2))
 				{
-					return FromFile(path2, verticalCrsId, name);
+					HeightGrid found = FromFile(path2, UnknownVertical, name);
+					GeoidGrid listed = GeoidCatalog.ByFile(Path.GetFileName(path2)) ?? GeoidCatalog.ByFile(name);
+					if (listed != null && listed.VerticalCrs.Length > 0 && string.Equals(listed.Sha256, found.Sha256, StringComparison.OrdinalIgnoreCase))
+					{
+						return found.WithVertical(listed.VerticalCrs);
+					}
+					return found;
 				}
-			}
-		}
-		if (Embedded.TryGetValue(name, out (string, string) value2))
-		{
-			using (Stream stream = typeof(HeightGrid).Assembly.GetManifestResourceStream(value2.Item1))
-			{
-				if (stream == null)
-				{
-					return null;
-				}
-				MemoryStream memoryStream = new MemoryStream();
-				stream.CopyTo(memoryStream);
-				memoryStream.Position = 0L;
-				string sha = Compat.ToHexString(Compat.Sha256(memoryStream.ToArray())).ToLowerInvariant();
-				memoryStream.Position = 0L;
-				return FromGeoTiff(memoryStream, value2.Item2, name, sha);
 			}
 		}
 		return null;
+	}
+
+	private static HeightGrid? LoadEmbedded(string name, (string Resource, string VerticalCrs) value)
+	{
+		using (Stream stream = typeof(HeightGrid).Assembly.GetManifestResourceStream(value.Resource))
+		{
+			if (stream == null)
+			{
+				return null;
+			}
+			MemoryStream memoryStream = new MemoryStream();
+			stream.CopyTo(memoryStream);
+			memoryStream.Position = 0L;
+			string sha = Compat.ToHexString(Compat.Sha256(memoryStream.ToArray())).ToLowerInvariant();
+			memoryStream.Position = 0L;
+			return FromGeoTiff(memoryStream, value.VerticalCrs, name, sha);
+		}
 	}
 }
