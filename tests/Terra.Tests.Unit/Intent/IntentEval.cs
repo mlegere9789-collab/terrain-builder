@@ -188,8 +188,21 @@ internal static class IntentEval
 				ctx.Longitude = 7.45;
 				ctx.SiteName = "Bern";
 				break;
+			case "siteS":
+				ctx.Latitude = -33.05;
+				ctx.Longitude = -71.62;
+				ctx.SiteName = "Valparaiso";
+				break;
 			default:
-				if (t.StartsWith("lat=", StringComparison.Ordinal))
+				if (t.StartsWith("at=", StringComparison.Ordinal))
+				{
+					// at=lat;lon;Name  (a place of the document anywhere on Earth)
+					string[] parts = t.Substring(3).Split(';');
+					ctx.Latitude = double.Parse(parts[0], CultureInfo.InvariantCulture);
+					ctx.Longitude = double.Parse(parts[1], CultureInfo.InvariantCulture);
+					ctx.SiteName = parts.Length > 2 ? parts[2] : "";
+				}
+				else if (t.StartsWith("lat=", StringComparison.Ordinal))
 				{
 					ctx.Latitude = double.Parse(t.Substring(4), CultureInfo.InvariantCulture);
 				}
@@ -232,6 +245,11 @@ internal static class IntentEval
 
 	private static bool SameValue(string expected, string actual)
 	{
+		// "~HH:MM" in an expected value: the actual clock time must be within 2 minutes (sunrise and sunset values)
+		if (expected.StartsWith("~", StringComparison.Ordinal) && TimeSpan.TryParse(expected.Substring(1), CultureInfo.InvariantCulture, out TimeSpan et) && TimeSpan.TryParse(actual.Trim(), CultureInfo.InvariantCulture, out TimeSpan at))
+		{
+			return Math.Abs((et - at).TotalMinutes) <= 2.0;
+		}
 		if (string.Equals(expected.Trim(), actual.Trim(), StringComparison.OrdinalIgnoreCase))
 		{
 			return true;

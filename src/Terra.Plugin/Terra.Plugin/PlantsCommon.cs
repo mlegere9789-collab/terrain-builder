@@ -24,6 +24,32 @@ internal static class PlantsCommon
 {
 	private const string SettingsKey = "plants.settings";
 
+	/// <summary>The site of the plants: the measured climate of the site report that is saved in the file when it is for this place (QC-8 M7), else the estimate from the climate class.</summary>
+	public static PlantsSite.Resolved ResolveSite(RhinoDoc doc, PlantsSettings s, double latitude, double longitude)
+	{
+		MonthlyClimate monthly = null;
+		double extremeMin = double.NaN;
+		try
+		{
+			Terra.Env.EnvDocSummary summary = Terra.RhinoSite.RhinoEnvStore.Load(doc);
+			if (summary != null && summary.TryMeasuredAt(latitude, longitude, 25.0, out monthly, out extremeMin))
+			{
+				RhinoApp.WriteLine(Loc.F("plants.cmd.measuredclimate", summary.Name, summary.HardinessZone));
+			}
+			else
+			{
+				monthly = null;
+				extremeMin = double.NaN;
+			}
+		}
+		catch (Exception ex) when (ex is InvalidOperationException || ex is System.Text.Json.JsonException || ex is FormatException)
+		{
+			monthly = null;
+			extremeMin = double.NaN;
+		}
+		return PlantsSite.Resolve(s, latitude, longitude, monthly, extremeMin);
+	}
+
 	public static PlantsSettings Load()
 	{
 		try

@@ -145,7 +145,7 @@ public class RenderCliTests
 			string gltf = File.ReadAllText(Path.Combine(d, "gltf", "scene.gltf"));
 			Assert.Contains("\"timeZone\":\"Asia/Tokyo\"", gltf);
 			Assert.Contains("2026-10-25T10:00:00", gltf);
-			Assert.True(Directory.Exists(Path.Combine(d, "gltf", "textures")));
+			Assert.True(Directory.Exists(Path.Combine(d, "gltf", "scene_textures")));
 			// the lod switch makes the file smaller
 			Assert.Equal(0, Run(out string so2, out _, "export", "--lat", "52.09", "--lon", "5.12", "--format", "glb", "--lod", "--out", Path.Combine(d, "lod"), "--quality", "good"));
 			Assert.Equal(0, Run(out _, out _, "export", "--lat", "52.09", "--lon", "5.12", "--format", "glb", "--out", Path.Combine(d, "full"), "--quality", "good"));

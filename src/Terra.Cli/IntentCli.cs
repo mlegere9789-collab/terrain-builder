@@ -36,8 +36,14 @@ internal static class IntentCli
 					break;
 				}
 			case "--select":
-				ctx.Scene.Add(Selected(a[++i]));
-				break;
+				{
+					SceneItem picked = Selected(a[++i]);
+					if (picked != null)
+					{
+						ctx.Scene.Add(picked);
+					}
+					break;
+				}
 			case "--trace":
 				trace = true;
 				break;
@@ -48,7 +54,7 @@ internal static class IntentCli
 		}
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra do \"request\" [--lang en|fr] [--today yyyy-MM-dd] [--site lat,lon] [--select person|tree|lawn|building|wall|roof] [--trace]");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra do \"request\" [--lang en|fr] [--today yyyy-MM-dd] [--site lat,lon] [--select none|person|tree|lawn|building|wall|roof] [--trace]");
 			return 2;
 		}
 		ctx.Today = today;
@@ -83,6 +89,10 @@ internal static class IntentCli
 		if (r.Decision == Decision.Unavailable)
 		{
 			Console.WriteLine("  " + engine.UnavailableText(r).Get(lang));
+		}
+		if (r.Decision == Decision.Nothing)
+		{
+			Console.WriteLine("  " + IntentSession.NotUnderstood.Get(lang));
 		}
 		if (r.Decision == Decision.Act)
 		{
@@ -154,8 +164,12 @@ internal static class IntentCli
 			return new SceneItem { Id = "w", Kind = SceneKind.Wall, Selected = true };
 		case "roof":
 			return new SceneItem { Id = "r", Kind = SceneKind.Roof, Selected = true };
+		case "none":
+		case "aucun":
+		case "aucune":
+			return null;
 		default:
-			throw new ArgumentException("unknown selection " + kind);
+			throw new ArgumentException(Localization.F("cli.intent.unknownselection", kind));
 		}
 	}
 }

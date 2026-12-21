@@ -49,7 +49,12 @@ public class AdvisorTests
 		Assert.False(f.Excluded);
 		Assert.Contains(f.Notes, (FitNote n) => n.Key == "plants.fit.cold1" && n.Points == -25);
 		PlantSpecies two = PlantLibrary.All.First((PlantSpecies s) => s.ZoneMin == zone + 2 && s.Koppen.Contains("Cfb"));
-		Assert.True(PlantAdvisor.Rate(two, site).Excluded);
+		// QC-8 M7: a zone estimated from the class alone can be two zones off, so two zones too tender is marked down but not excluded; a measured zone excludes
+		Assert.False(PlantAdvisor.Rate(two, site).Excluded);
+		SiteBrief measured = new SiteBrief { Climate = new MeasuredClimate(((KoppenPresetClimate)site.Climate).Monthly, site.Climate.ExtremeMinC, 5.1), Region = "EUR" };
+		Assert.True(PlantAdvisor.Rate(two, measured).Excluded);
+		PlantSpecies three = PlantLibrary.All.First((PlantSpecies s) => s.ZoneMin == zone + 3);
+		Assert.True(PlantAdvisor.Rate(three, site).Excluded);
 	}
 
 	[Fact]

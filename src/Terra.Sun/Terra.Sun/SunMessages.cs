@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using Terra.Core;
 
@@ -14,9 +15,48 @@ public static class SunMessages
 		return new Msg("W1100", Severity.Warn, "The time zone was taken as " + zone + " from the place (" + F(km, 0) + " km from its reference place).", "", "Check it in TerrainSun, or set \"Time zone\".");
 	}
 
+	/// <summary>The zone comes from the legal zone boundaries but a zone with another clock lies within <paramref name="borderKm"/> km (QC-8 M2).</summary>
+	public static Msg W1220(string zone, double borderKm)
+	{
+		return new Msg("W1220", Severity.Warn, "The time zone was taken as " + zone + " from the zone boundaries, but a zone with another clock lies within " + F(borderKm, 0) + " km, so it may be wrong.", "", "Check it in TerrainSun, or set \"Time zone\".");
+	}
+
+	/// <summary>The wall-clock time does not exist in the zone (the clocks jump forward) and the moment just after the jump is used (QC-8 m6).</summary>
+	public static Msg W1223(string local, string zone, string used)
+	{
+		return new Msg("W1223", Severity.Warn, "The local time " + local + " does not exist in " + zone + " that day (the clocks go forward); " + used + " is used.", "", "Give a time before or after the clock change.");
+	}
+
+	/// <summary>The wall-clock time happens twice (the clocks go back) and the first one (summer time) is used (QC-8 m6).</summary>
+	public static Msg W1224(string local, string zone)
+	{
+		return new Msg("W1224", Severity.Warn, "The local time " + local + " happens twice in " + zone + " that day (the clocks go back); the first one, before the change, is used.", "", "Give a time before or after the clock change if you mean the second one.");
+	}
+
+	/// <summary>The warnings for a wall-clock time at a zone: a time in the gap or in the overlap of a clock change (empty for an ordinary time).</summary>
+	public static System.Collections.Generic.List<Msg> LocalTimeWarnings(ZoneInfo zone, DateTime local)
+	{
+		System.Collections.Generic.List<Msg> list = new System.Collections.Generic.List<Msg>();
+		if (zone == null)
+		{
+			return list;
+		}
+		LocalTimeKind kind = zone.Classify(local, out long[] _);
+		string text = local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+		if (kind == LocalTimeKind.Gap)
+		{
+			list.Add(W1223(text, zone.Id, zone.ToLocal(zone.ToUnix(local)).ToString("HH:mm", CultureInfo.InvariantCulture)));
+		}
+		else if (kind == LocalTimeKind.Ambiguous)
+		{
+			list.Add(W1224(text, zone.Id));
+		}
+		return list;
+	}
+
 	public static Msg W1101(string offset)
 	{
-		return new Msg("W1101", Severity.Warn, "No time zone is known for this place; the clock follows the longitude (" + offset + ").", "", "Set \"Time zone\" to your zone, for example Europe/Zurich.");
+		return new Msg("W1101", Severity.Warn, "No time zone is known for this place; the clock used is " + offset + " (the whole-hour zone of the longitude, or the zone of the station at the pole).", "", "Set \"Time zone\" to your zone, for example Europe/Zurich.");
 	}
 
 	public static Msg I1102(string date)

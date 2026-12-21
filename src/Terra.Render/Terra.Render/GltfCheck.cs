@@ -274,13 +274,15 @@ public static class GltfCheck
 				JsonElement im = imgs[i];
 				if (im.TryGetProperty("uri", out JsonElement uri))
 				{
-					if (images == null || !images.ContainsKey(uri.GetString()))
+					// the uri is percent-encoded ("site%201_textures/x.png"); the files are listed by their real names
+					string imageKey = Uri.UnescapeDataString(uri.GetString());
+					if (images == null || !images.ContainsKey(imageKey))
 					{
 						return "image " + i.ToString(CultureInfo.InvariantCulture) + " names a file that is not written";
 					}
-					if (!IsPng(images[uri.GetString()]))
+					if (!IsPng(images[imageKey]))
 					{
-						return "image " + uri.GetString() + " is not a PNG";
+						return "image " + imageKey + " is not a PNG";
 					}
 				}
 				else

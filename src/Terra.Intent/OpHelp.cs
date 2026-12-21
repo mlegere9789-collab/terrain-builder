@@ -64,7 +64,7 @@ internal static class OpHelp
 		return sb.ToString();
 	}
 
-	private static readonly string[] PlaceStarts = { "near", "nearby", "beside", "next to", "close to", "in front of", "behind", "opposite", "around", "at the foot of", "pres de", "pres du", "pres d", "a cote de", "a cote du", "a cote d", "devant", "derriere", "en face de", "en face du", "autour de", "autour du", "au pied de", "au pied du" };
+	private static readonly string[] PlaceStarts = { "near", "nearby", "beside", "next to", "close to", "in front of", "behind", "opposite", "around", "at the foot of", "pres de", "pres du", "pres d", "a cote de", "a cote du", "a cote d", "devant", "derriere", "en face de", "en face du", "autour de", "autour du", "au pied de", "au pied du", "along", "alongside", "le long de", "le long du", "le long des", "le long d", "on the", "on a", "sur le", "sur la", "sur les", "sur l" };
 
 	private static readonly HashSet<string> PlaceStops = new HashSet<string>(StringComparer.Ordinal) { "with", "wearing", "who", "that", "which", "and", "or", "but", "avec", "qui", "et", "ou", "mais", "en", "sans", "without", "in", "on", "sitting", "walking", "standing", "assis", "assise", "debout" };
 
@@ -169,6 +169,131 @@ internal static class OpHelp
 			}
 		}
 		return false;
+	}
+
+	/// <summary>What a word before a noun says about how many (QC-8 M4): nothing, "a couple of" / "a pair of" (two), none at all (zero), a vague amount ("some", "a flock of", "plusieurs") or a number too big to name ("a million").</summary>
+	public enum CountWordKind
+	{
+		None,
+		Pair,
+		Zero,
+		Vague,
+		Huge
+	}
+
+	private static readonly HashSet<string> PairWords = new HashSet<string>(StringComparer.Ordinal) { "pair", "couple", "paire", "duo" };
+
+	private static readonly HashSet<string> VagueWords = new HashSet<string>(StringComparer.Ordinal)
+	{
+		"some", "several", "many", "few", "lots", "lot", "bunch", "handful", "flock", "herd", "pack", "group", "gang", "swarm", "troop", "tons", "plenty", "numerous",
+		"quelques", "plusieurs", "beaucoup", "troupeau", "groupe", "meute", "bande", "horde", "troupe", "tas", "foule", "essaim", "nombreux", "nombreuses", "paquet"
+	};
+
+	private static readonly HashSet<string> HugeWords = new HashSet<string>(StringComparer.Ordinal) { "million", "millions", "billion", "billions", "milliard", "milliards", "trillion" };
+
+	/// <summary>
+	/// Looks at the up to four words before a noun for a quantity word that is not a number: "a couple of", "a pair of", "no", "some", "several", "a flock of", "a million". Returns the kind and the first and last token
+	/// of the phrase (to consume), or <see cref="CountWordKind.None"/> when there is none (a numeral is read by <see cref="CountBefore"/>, which is looked at first).
+	/// </summary>
+	public static CountWordKind CountWord(Clause c, int nounIndex, out int first, out int last)
+	{
+		first = last = -1;
+		for (int k = nounIndex - 1; k >= 0 && k >= nounIndex - 4; k--)
+		{
+			if (c.Toks[k].Kind != TokKind.Word)
+			{
+				return CountWordKind.None;
+			}
+			string f = c.Toks[k].Fold;
+			CountWordKind kind = PairWords.Contains(f) ? CountWordKind.Pair : HugeWords.Contains(f) ? CountWordKind.Huge : VagueWords.Contains(f) ? CountWordKind.Vague : f == "no" || f == "aucun" || f == "aucune" || f == "zero" ? CountWordKind.Zero : CountWordKind.None;
+			if (kind == CountWordKind.None)
+			{
+				if (f == "add" || f == "put" || f == "place" || f == "plant" || f == "ajoute" || f == "mets" || f == "ajouter" || f == "show" || f == "montre")
+				{
+					return CountWordKind.None;
+				}
+				continue;
+			}
+			first = k;
+			last = k;
+			if (k + 1 < nounIndex && (c.Fold(k + 1) == "of" || c.Fold(k + 1) == "de" || c.Fold(k + 1) == "d"))
+			{
+				last = k + 1;
+			}
+			string before = k > 0 ? c.Fold(k - 1) : "";
+			if (before == "a" || before == "an" || before == "un" || before == "une" || before == "the")
+			{
+				first = k - 1;
+			}
+			return kind;
+		}
+		return CountWordKind.None;
+	}
+
+	/// <summary>A message of a module in both languages: the English text and the French text from the message catalog (QC-8 m3: a French plan showed the English warning text).</summary>
+	public static Bilingual FromMsg(Msg m)
+	{
+		return new Bilingual(MessageLocalization.Localize(m, false).Text, MessageLocalization.Localize(m, true).Text);
+	}
+
+	/// <summary>A message with its code, evidence and fix, as <see cref="Msg.ToString"/> writes it, in both languages.</summary>
+	public static Bilingual FromMsgFull(Msg m)
+	{
+		return new Bilingual(Describe(MessageLocalization.Localize(m, false), false), Describe(MessageLocalization.Localize(m, true), true));
+	}
+
+	private static string Describe(Msg msg, bool french)
+	{
+		string sev = french ? (msg.Severity == Severity.Info ? "INFO" : msg.Severity == Severity.Warn ? "AVERTISSEMENT" : "BLOCAGE") : msg.Severity.ToString().ToUpperInvariant();
+		return "[" + msg.Code + " " + sev + "] " + msg.Text + (msg.Evidence.Length > 0 ? " (" + msg.Evidence + ")" : "") + (msg.Fix.Length == 0 ? "" : (french ? " Correction : " : " Fix: ") + msg.Fix);
+	}
+
+	/// <summary>"How many dogs?" with a free answer: the next message that is a number fills the count (QC-8 M4).</summary>
+	public static Question AskCount(string nounEn, string nounFr, int max, string why = "")
+	{
+		Question q = Choose("how-many", (why.Length > 0 ? why + " " : "") + "How many " + nounEn + "? Give a whole number from 1 to " + max.ToString(CultureInfo.InvariantCulture) + ", for example 3.", (why.Length > 0 ? why + " " : "") + "Combien de " + nounFr + " ? Donnez un nombre entier de 1 à " + max.ToString(CultureInfo.InvariantCulture) + ", par exemple 3.");
+		q.FreeSlot = "count";
+		return q;
+	}
+
+	/// <summary>Words that start a place or a manner of placing, not a name: along, near, beside, le long, autour, dans ...</summary>
+	public static bool IsPlaceWord(string fold)
+	{
+		switch (fold)
+		{
+		case "along":
+		case "long":
+		case "near":
+		case "pres":
+		case "beside":
+		case "next":
+		case "around":
+		case "autour":
+		case "behind":
+		case "derriere":
+		case "between":
+		case "entre":
+		case "across":
+		case "inside":
+		case "outside":
+		case "dehors":
+		case "dans":
+		case "sur":
+		case "sous":
+		case "under":
+		case "above":
+		case "on":
+		case "at":
+		case "in":
+		case "by":
+		case "devant":
+		case "front":
+		case "beyond":
+		case "alongside":
+			return true;
+		default:
+			return false;
+		}
 	}
 
 	public static bool IsDefiniteBefore(Clause c, int idx)

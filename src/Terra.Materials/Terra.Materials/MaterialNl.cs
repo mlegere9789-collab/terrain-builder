@@ -371,6 +371,13 @@ public static class MaterialNl
 		return null;
 	}
 
+	/// <summary>The tint (a colour as hex) that a request asks for on top of a material: the colour word of the request when the material does not already have that colour, else null (QC-8 m2: "corrugated steel painted black").</summary>
+	public static string TintFor(string request, PbrMaterial m)
+	{
+		string colour = ColourWord(TextNorm.Normalize(request ?? ""));
+		return colour != null && !PhrasesContain(m, colour) ? Colours[colour] : null;
+	}
+
 	private static bool PhrasesContain(PbrMaterial m, string colour)
 	{
 		List<string> words = new List<string> { m.NameEn, m.NameFr, m.Id };

@@ -81,7 +81,7 @@ public sealed class TerrainGardenSchedule : TerraCommand
 			return Result.Cancel;
 		}
 		s = dr.Settings;
-		PlantsSite.Resolved site = PlantsSite.Resolve(s, firstBed.Latitude, firstBed.Longitude);
+		PlantsSite.Resolved site = PlantsCommon.ResolveSite(doc, s, firstBed.Latitude, firstBed.Longitude);
 		if (site == null)
 		{
 			RhinoApp.WriteLine(Loc.T("plants.cmd.noclimate"));

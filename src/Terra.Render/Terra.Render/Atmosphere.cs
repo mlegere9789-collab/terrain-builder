@@ -115,6 +115,7 @@ public sealed class SunPlacing
 			r.Messages.Add(SunMessages.E1108(p.Local.Year));
 			return r;
 		}
+		r.Messages.AddRange(SunMessages.LocalTimeWarnings(site.Zone, p.Local));
 		long unix = site.Zone.ToUnix(p.Local);
 		r.UnixSeconds = unix;
 		r.Position = Solar.At(site.Observer, unix);

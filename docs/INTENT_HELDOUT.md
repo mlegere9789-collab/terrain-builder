@@ -111,3 +111,41 @@ A general rule per class: the settings operation yields to the build operation; 
 **What this does not show.** It does not show that every way of saying these things is understood: the grammar is a rule set, and a phrasing it does not know gives "I did not understand" or a question, never an action. In the first run no negation and no ambiguous request was acted on (0 confidently wrong); the negation and ambiguity phrases in the set (`do not build the terrain`, `never export the terrain`, `don't hide the contours`, `do not render anything` and their French equivalents) did nothing, and the ambiguous ones (`export the terrain` without a format, `hide everything`, a negative exaggeration) asked, as intended.
 
 **Still to do by the owner.** Write 40 or more phrases of your own per language for the terrain commands (`build`, `audit`, `contours`, `export`, `undo`, `hide the trees`, `set the exaggeration to 3`), put them in the same file format (see the header of `heldout3_en.txt`), run `terra do "<phrase>"` on each, and send the misses back. That is the only honest measure.
+
+---
+
+# Fourth round (fix round R, after audit QC-8)
+
+## Why a fourth round
+
+Audit QC-8 wrote 80 fresh phrases (8 countries, English and French) and measured **47 right plans of 80 (58.8 %)**, 23 questions and 10 "not understood", none with a wrong operation or a wrong value, but 2 plans shown as confident that dropped the stated moment ("render at sunset") and several that planned one figure for "0", "some" or "a flock". Those 80 phrases are now a **dev set** (`dev_qc8_en.txt`, `dev_qc8_fr.txt`, with the context and the expected result written by the fix agent after reading the answers; all 80 are right now, which measures nothing about new phrases; the expectation of 14 of them was changed by the fix agent where reading the answer showed that a question was the right answer: an ambiguous tree name such as `acacia` or `cherry`, a material that is not in the library such as `polished concrete`, the French `8 h` that is morning or evening, the sun-path animation that is a render animation). The parser was changed with general rules only (counts, moments of the sun, sizes and lengths, undo steps, "cover with a lawn", "along", the verb "use", species synonyms, animals the library does not have ...).
+
+## How the new set was made, and what is wrong with it
+
+`heldout4_en.txt` and `heldout4_fr.txt` hold **50 phrases each, 100 in all**, over the Netherlands, Chile, Kenya, Japan, Switzerland, the USA, Australia and Iceland (places named in the phrases, or the document's place for the sun words). They were **written by the fix agent that then changed the parser**, before it touched the parser or the lexicon in that round and without running the parser on them, so this is **not a stranger's set** and the result is optimistic in the way the first round's was. Frozen by SHA-256 (`IntentHeldOut4Tests`):
+
+| File | SHA-256 |
+|---|---|
+| `heldout4_en.txt` | `ef60769d57eb8aecf9bd8e528318b36b4d9db80e64273d0ddf990666109f8cbd` |
+| `heldout4_fr.txt` | `02f22df14cac5bdfdb055413837deef9d80102f6bd64084ec489f757131b9175` |
+
+Two faults of the set, found afterwards and left in it (it is frozen): **eight of the 100 phrases are not new** (seven one-liners that an earlier set already held: `thanks`, `merci`, `add a dog but not a cat`, `make the wall white marble`, `export the city as gltf`, `exporte la ville en gltf`, `exporte le terrain en stl`; and `use weathered cedar wood for the wall`, which was taken from the QC-8 phrases), and **the author's expectation was wrong for the Chilean wine palm** (written as a question because the author believed the species was not in the library; it is, so the plan is right). The test lists the eight.
+
+## The one run (after the fixes of the audit findings were final)
+
+Raw output: `docs/INTENT_HELDOUT_ROUND4_RUN.txt`. Run once, with the parser as it was before the four lexicon rules of the next section (commit `ddafca5`).
+
+| Set | Right | Share | Plan with another operation or value | A question where a plan was expected | Nothing where a plan was expected | Plan shown as confident where a question was expected |
+|---|---|---|---|---|---|---|
+| English | 43 of 50 | 86.0 % | 2 | 3 | 2 | 0 |
+| French | 41 of 50 | 82.0 % | 2 | 3 | 3 | 1 |
+| **Both** | **84 of 100** | **84.0 %** | 4 | 6 | 5 | 1 |
+
+On the **92 phrases that no earlier set held: 77 right (83.7 %)**. No plan changed the document wrongly.
+
+The 16 misses, read one by one: **five are expectations that the author got wrong or too strict** (the Chilean wine palm in English and in French, where the plan is right; `Valparaíso` written with its accent against an expected `Valparaiso`; and `how long are the shadows ... in Bern on 21 June` / `quelle est la longueur des ombres ... à Berne`, where the parser answers with a sun query (the length of the shadow per metre of height) and the author had written a shadow study). **Eleven are real misses**: two questions about words the plan cannot use (`a lawn of alpine grass`, `une pelouse d'herbe alpine`: a lawn has no grass species), two questions about a material that is not in the library (`weathered cedar wood`), two questions about words nobody explained (`twelve people waiting at the tram stop in Utrecht`, `douze personnes qui attendent à la gare de Kyoto`), and five requests that were **not understood at all**: `make the grass 6 cm tall`, `create the buildings from the point cloud` and `crée les bâtiments à partir du nuage de points`, `rends la vue aérienne en 4k` (the French imperative `rends` was never a render verb) and `emmène-moi à 35,68 ; 139,69`.
+
+## What was done afterwards, and what it means
+
+General rules were added for the four gaps behind the five requests that were not understood (a height asked of the grass is a cutting height; `create` and `cree` build the city; `rends la vue / l'image` renders unless a comparison follows; `take me to`, `bring me to`, `emmène-moi` locate), and tested with **new** wordings in `dev_fixr_en.txt` and `dev_fixr_fr.txt`, not with the held-out phrases. **Round four is therefore spent as well**: a later score on it measures memory. The honest figure for phrases a stranger might write is the one above, **about 84 %**, taken from a set the same agent wrote; QC-8's own 80 phrases from a different author gave 58.8 % before the fixes.
+

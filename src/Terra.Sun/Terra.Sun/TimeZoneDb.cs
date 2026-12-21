@@ -36,6 +36,8 @@ public enum ZoneChoiceKind
 	NearestZone,
 	/// <summary>Whole-hour offset from the longitude, no daylight saving; used when no zone is known (open sea, no data).</summary>
 	LongitudeOffset,
+	/// <summary>The zone whose legal boundary polygon contains the place (QC-8 M2); correct to about 1 km of a border, see <see cref="ZoneChoice.BorderKm"/>.</summary>
+	Boundary,
 }
 
 /// <summary>The result of choosing a time zone for a place.</summary>
@@ -48,14 +50,20 @@ public sealed class ZoneChoice
 	/// <summary>False when a different zone is nearly as close (within 40 km or 25 % of the distance) and has another UTC offset: the guess may be wrong and the user should confirm it.</summary>
 	public bool Confident { get; }
 	public ZoneAnchor Anchor { get; }
+	/// <summary>For <see cref="ZoneChoiceKind.Boundary"/>: the distance in kilometres (3, 8 or 20, the radius of the first probe ring that met a zone with another clock) to a zone border; 0 when no such zone lies within 20 km or for the other kinds.</summary>
+	public double BorderKm { get; }
 
-	internal ZoneChoice(ZoneInfo zone, ZoneChoiceKind kind, double distanceKm, bool confident, ZoneAnchor anchor)
+	/// <summary>True when the zone comes from the place itself (the boundary polygon, or the nearest reference place) and not from a name or the longitude.</summary>
+	public bool FromPlace => Kind == ZoneChoiceKind.NearestZone || Kind == ZoneChoiceKind.Boundary;
+
+	internal ZoneChoice(ZoneInfo zone, ZoneChoiceKind kind, double distanceKm, bool confident, ZoneAnchor anchor, double borderKm = 0.0)
 	{
 		Zone = zone;
 		Kind = kind;
 		DistanceKm = distanceKm;
 		Confident = confident;
 		Anchor = anchor;
+		BorderKm = borderKm;
 	}
 }
 
@@ -295,8 +303,59 @@ public static class TimeZoneDb
 		return 6371.0088 * 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(Math.Max(0.0, 1.0 - a)));
 	}
 
-	/// <summary>Chooses a time zone for a place: the named zone when given, else the zone of the nearest representative place of the tz database, else the nautical zone when no anchor lies within 1500 km.
-	/// "At" decides which instant the offset comparison uses (default 2026-06-01 and 2026-12-01 both).</summary>
+	/// <summary>Instants used to compare two zones: a winter, a spring, a summer and an autumn day of 2026, so that a difference in the start of summer time shows too.</summary>
+	private static readonly long[] CompareInstants =
+	{
+		SunTime.ToUnix(new DateTime(2026, 1, 15, 12, 0, 0)), SunTime.ToUnix(new DateTime(2026, 4, 15, 12, 0, 0)),
+		SunTime.ToUnix(new DateTime(2026, 7, 15, 12, 0, 0)), SunTime.ToUnix(new DateTime(2026, 10, 15, 12, 0, 0))
+	};
+
+	private static readonly double[] ProbeRadiiKm = { 3.0, 8.0, 20.0 };
+
+	private static bool SameClock(ZoneInfo a, ZoneInfo b)
+	{
+		if (ReferenceEquals(a, b))
+		{
+			return true;
+		}
+		foreach (long t in CompareInstants)
+		{
+			if (a.OffsetAt(t) != b.OffsetAt(t))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/// <summary>The radius (km) of the first ring around the place on which a land zone with another clock than <paramref name="zone"/> is found, or 0 when none lies within 20 km.</summary>
+	private static double BorderDistanceKm(double latitude, double longitude, ZoneInfo zone)
+	{
+		double cosLat = Math.Max(0.05, Math.Cos(latitude * Math.PI / 180.0));
+		foreach (double r in ProbeRadiiKm)
+		{
+			double dLat = r / 111.195, dLon = r / (111.195 * cosLat);
+			for (int k = 0; k < 8; k++)
+			{
+				double a = k * Math.PI / 4.0;
+				double la = Math.Max(-90.0, Math.Min(90.0, latitude + dLat * Math.Sin(a)));
+				string id = TimeZoneGrid.Lookup(la, longitude + dLon * Math.Cos(a));
+				if (id == null)
+				{
+					continue;
+				}
+				ZoneInfo other = Find(id);
+				if (other != null && !SameClock(zone, other))
+				{
+					return r;
+				}
+			}
+		}
+		return 0.0;
+	}
+
+	/// <summary>Chooses a time zone for a place: the named zone when given, else the zone whose legal boundary contains the place (QC-8 M2), else the zone of the nearest representative place of the tz database (the open sea near a coast), else the nautical zone when no anchor lies within 1500 km.
+	/// The choice is "not certain" (<see cref="ZoneChoice.Confident"/> false) when a land zone with another clock lies within 20 km.</summary>
 	public static ZoneChoice Choose(double latitude, double longitude, string namedId = null)
 	{
 		ZoneInfo named = Find(namedId);
@@ -304,6 +363,42 @@ public static class TimeZoneDb
 		{
 			return new ZoneChoice(named, ZoneChoiceKind.Named, 0, true, null);
 		}
+		// the geographic poles belong to no legal zone: the south pole station keeps New Zealand time, the north pole is on the whole-hour zone of its (arbitrary) longitude 0 (QC-8 m10)
+		if (!double.IsNaN(latitude) && latitude <= -89.9)
+		{
+			return new ZoneChoice(Find("Pacific/Auckland") ?? Nautical(longitude), ZoneChoiceKind.LongitudeOffset, 0, false, null);
+		}
+		if (!double.IsNaN(latitude) && latitude >= 89.9)
+		{
+			return new ZoneChoice(Nautical(0.0), ZoneChoiceKind.LongitudeOffset, 0, false, null);
+		}
+		string gridId = TimeZoneGrid.Lookup(latitude, longitude);
+		ZoneInfo gz = gridId != null ? Find(gridId) : null;
+		if (gz != null)
+		{
+			double border = BorderDistanceKm(latitude, longitude, gz);
+			ZoneAnchor near = null;
+			double nearKm = double.MaxValue;
+			foreach (ZoneAnchor a in Db.Value.Anchors)
+			{
+				if (a.Id != gz.Id)
+				{
+					continue;
+				}
+				double km = DistanceKm(latitude, longitude, a.Latitude, a.Longitude);
+				if (km < nearKm)
+				{
+					nearKm = km;
+					near = a;
+				}
+			}
+			return new ZoneChoice(gz, ZoneChoiceKind.Boundary, near != null ? nearKm : 0.0, border <= 0.0, near, border);
+		}
+		return ChooseByNearestPlace(latitude, longitude);
+	}
+
+	private static ZoneChoice ChooseByNearestPlace(double latitude, double longitude)
+	{
 		var ranked = Db.Value.Anchors.Select(a => new { a, km = DistanceKm(latitude, longitude, a.Latitude, a.Longitude) }).OrderBy(x => x.km).ThenBy(x => x.a.Id, StringComparer.Ordinal).Take(8).ToList();
 		if (ranked.Count == 0 || ranked[0].km > 1500.0)
 		{

@@ -217,7 +217,7 @@ public sealed class TerrainBuildOp : TerrainCommandOp
 
 	public override IReadOnlyList<SlotSpec> Slots => new[]
 	{
-		new SlotSpec("solid", SlotType.Bool), new SlotSpec("exaggeration", SlotType.Number).Range(0.01, 100), new SlotSpec("error", SlotType.Number).Range(0, 1000).In("m"), new SlotSpec("surface", SlotType.Choice).Of("exact", "adaptive")
+		new SlotSpec("solid", SlotType.Bool), new SlotSpec("exaggeration", SlotType.Number).Range(0.01, 100), new SlotSpec("error", SlotType.Number).Range(0, 1000).In("m"), new SlotSpec("surface", SlotType.Choice).Of("exact", "adaptive"), new SlotSpec("baseDepth", SlotType.Number).Range(0.001, 100000).In("m")
 	};
 
 	protected override bool NeedsPick => true;

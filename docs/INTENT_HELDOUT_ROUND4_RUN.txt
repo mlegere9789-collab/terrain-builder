@@ -1,0 +1,65 @@
+ALL 100: 84 right; the 92 phrases that no earlier set held: 77 right (83.7 %); confidently wrong among the 100: 1
+HELD-OUT 4 EN: 43 of 50 right (86.0 %)
+  Right: 43
+  WrongAct: 2
+  WrongAsk: 3
+  WrongNothing: 2
+  WrongUnavailable: 0
+  ConfidentlyWrong: 0
+  plans shown as confident: 36, of which wrong: 1
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:8 [none] add twelve people waiting at the tram stop in Utrecht => ACT figure.add_crowd count=12
+      WrongAsk: expected a plan, got Ask  ?confirm
+      trace: figure.add_crowd score 0.80 / unexplained: waiting tram stop Utrecht
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:27 [none] how long are the shadows at noon in Bern on 21 June => ACT sun.study kind=shadows date=2026-06-21 place=Bern
+      WrongAct: expected sun.study, got sun.query date=2026-06-21 place=Bern time=12:00 what=shadow
+      trace: sun.query score 0.93
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:30 [none] plant a Chilean wine palm beside the terrace in Valparaiso => ASK flora.add_tree
+      WrongAct: expected a question, got Act flora.add_tree species=jubaea-chilensis
+      trace: flora.add_tree score 0.95 / unexplained: Valparaiso
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:32 [none] add a lawn of alpine grass => ACT flora.add_lawn
+      WrongAsk: expected a plan, got Ask  ?confirm
+      trace: flora.add_lawn score 0.90 / unexplained: alpine grass
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:33 [lawn] make the grass 6 cm tall => ACT flora.edit_lawn mowHeight=0.06
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: make the grass 6 cm tall
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:34 [wall] use weathered cedar wood for the wall => ACT material.apply
+      WrongAsk: expected a plan, got Ask  ?closest-material
+      trace: material.apply score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_en.txt:42 [none] create the buildings from the point cloud => ACT city.build
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: create the buildings from the point cloud
+HELD-OUT 4 FR: 41 of 50 right (82.0 %)
+  Right: 41
+  WrongAct: 2
+  WrongAsk: 3
+  WrongNothing: 3
+  WrongUnavailable: 0
+  ConfidentlyWrong: 1
+  plans shown as confident: 36, of which wrong: 3
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:8 [none] ajoute douze personnes qui attendent à la gare de Kyoto => ACT figure.add_crowd count=12
+      WrongAsk: expected a plan, got Ask  ?confirm
+      trace: figure.add_crowd score 0.80 / unexplained: attendent gare Kyoto
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:18 [none] rends la vue aérienne en 4k => ACT render.image width=3840 view=aerial
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: rends la vue aérienne en 4 k
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:22 [none] fais un rendu à Valparaíso au coucher du soleil le 21 décembre => ACT render.image place=Valparaiso date=2026-12-21 time=~20:54
+      WrongAct: slot place: expected Valparaiso, got Valparaíso in render.image date=2026-12-21 place=Valparaíso time=20:55
+      trace: render.image score 0.92
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:27 [none] quelle est la longueur des ombres à midi à Berne le 21 juin => ACT sun.study kind=shadows date=2026-06-21 place=Berne
+      WrongAct: expected sun.study, got sun.query date=2026-06-21 place=Berne time=12:00 what=shadow
+      trace: sun.query score 0.93
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:30 [none] plante un palmier du Chili à côté de la terrasse à Valparaíso => ASK flora.add_tree
+      ConfidentlyWrong: expected a question, got Act flora.add_tree species=jubaea-chilensis
+      trace: flora.add_tree score 0.95
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:32 [none] crée une pelouse d'herbe alpine => ACT flora.add_lawn
+      WrongAsk: expected a plan, got Ask  ?confirm
+      trace: flora.add_lawn score 0.90 / unexplained: herbe alpine
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:34 [wall] utilise du bois de cèdre patiné pour le mur => ACT material.apply
+      WrongAsk: expected a plan, got Ask  ?closest-material
+      trace: material.apply score 0.85
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:42 [none] crée les bâtiments à partir du nuage de points => ACT city.build
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: crée les bâtiments à partir du nuage de points
+  - tests/Terra.Tests.Unit/Intent/Data/heldout4_fr.txt:45 [none] emmène-moi à 35,68 ; 139,69 => ACT place.locate
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: emmène moi à 35,68 ; 139,69
