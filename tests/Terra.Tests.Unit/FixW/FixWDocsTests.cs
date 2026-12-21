@@ -17,7 +17,8 @@ namespace Terra.Tests.FixW;
 /// </summary>
 public sealed class FixWDocsTests
 {
-	private static string Doc(string rel) => SourceTree.Read(rel);
+	// the French parts use no-break spaces before : ; ? ! and inside « »: compared as plain spaces
+	private static string Doc(string rel) => SourceTree.Read(rel).Replace('\u00a0', ' ').Replace('\u202f', ' ');
 
 	// ------------------------------------------------------------------ the Windows dialogs (QC9-03), the checksums (QC9-01), the two Rhino risks (QC9-10)
 
