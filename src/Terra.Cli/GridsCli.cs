@@ -39,6 +39,17 @@ public static class GridsCli
 		return HeightMethods.StatusText(m, fr);
 	}
 
+	/// <summary>The name of a country of the catalogue in the language asked (the catalogue gives English names; a name that is not an ISO name is kept as it is).</summary>
+	private static string CountryName(string english, bool fr)
+	{
+		if (!fr)
+		{
+			return english;
+		}
+		Terra.AnyPlace.Country c = Terra.AnyPlace.Countries.All.FirstOrDefault(x => string.Equals(x.NameEn, english, StringComparison.OrdinalIgnoreCase));
+		return c != null ? c.NameFr : english;
+	}
+
 	/// <summary>The lines of the list of methods for a place, in the language asked.</summary>
 	public static IReadOnlyList<string> ListLines(double lon, double lat, bool fr)
 	{
@@ -50,7 +61,7 @@ public static class GridsCli
 		foreach (HeightMethod m in HeightMethods.ForPlace(lon, lat))
 		{
 			string scope = t[m.Scope == "world" ? "cli.grids.scope.world" : "cli.grids.scope.national"];
-			lines.Add(m.Id + " | " + m.VerticalCrs + " " + m.VerticalName + " | " + scope + (m.Country.Length > 0 ? " (" + m.Country + ")" : "") + " | " + m.AccuracyIn(fr) + " | " + StatusText(m, fr));
+			lines.Add(m.Id + " | " + m.VerticalCrs + " " + m.VerticalNameIn(fr) + " | " + scope + (m.Country.Length > 0 ? " (" + CountryName(m.Country, fr) + ")" : "") + " | " + m.AccuracyIn(fr) + " | " + StatusText(m, fr));
 		}
 		lines.Add(t["cli.grids.list.footer"]);
 		return lines;

@@ -56,6 +56,12 @@ public static class SbomWriter
 		["Terra.Cli"] = "The terra command-line tool implementation assembly",
 	};
 
+	/// <summary>
+	/// What this SBOM covers and what it does not (written into its metadata, QC10-16): the components are program files and the data sets built into them; the other files of the package are not components,
+	/// and are covered by the checksum list instead.
+	/// </summary>
+	public const string Scope = "Components: every program file of the package (.dll, .rhp, .gha, .exe) with its SHA-256, and the data sets built into the programs (from THIRD-PARTY-NOTICES.md). Not components: documentation, launchers, configuration files, debugging symbols and the tutorial rasters, which are not code and add no library; every file of the package, program or not, is listed with its SHA-256 in SHA256SUMS at the package root, which terra package check compares with the package (P05).";
+
 	/// <summary>True for a file that is a program of the package (what the SBOM lists with a hash).</summary>
 	public static bool IsProgramFile(string path)
 	{
@@ -318,7 +324,8 @@ public static class SbomWriter
 		sb.Append("  \"version\": 1,\n");
 		sb.Append("  \"metadata\": {\n");
 		sb.Append("    \"tools\": {\"components\": [{\"type\": \"application\", \"name\": \"terra package sbom\", \"version\": ").Append(Q(version)).Append(", \"description\": \"Made by the package builder from the files of the package folder and THIRD-PARTY-NOTICES.md. No time stamp is written so that the same package gives the same bytes.\"}]},\n");
-		sb.Append("    \"component\": {\"type\": \"application\", \"bom-ref\": \"terrain-builder\", \"name\": \"Terrain Builder\", \"version\": ").Append(Q(version)).Append(", \"description\": \"Rhino 8 plug-in that builds verified solid terrain models from LiDAR and elevation data for any place on Earth\", \"licenses\": [{\"license\": {\"name\": \"All rights reserved; licence to be chosen by the owner (see LICENSE)\"}}]}\n");
+		sb.Append("    \"component\": {\"type\": \"application\", \"bom-ref\": \"terrain-builder\", \"name\": \"Terrain Builder\", \"version\": ").Append(Q(version)).Append(", \"description\": \"Rhino 8 plug-in that builds verified solid terrain models from LiDAR and elevation data for any place on Earth\", \"licenses\": [{\"license\": {\"name\": \"All rights reserved; licence to be chosen by the owner (see LICENSE)\"}}],\n");
+		sb.Append("      \"properties\": [{\"name\": \"terra:sbom-scope\", \"value\": ").Append(Q(Scope)).Append("}]}\n");
 		sb.Append("  },\n");
 		sb.Append("  \"components\": [").Append(body).Append("\n  ],\n");
 		sb.Append("  \"dependencies\": [{\"ref\": \"terrain-builder\", \"dependsOn\": [");

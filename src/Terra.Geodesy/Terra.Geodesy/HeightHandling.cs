@@ -107,6 +107,10 @@ public static class HeightHandling
 		{
 			list.Add(GeodesyMessages.W342(convertedElevationSource.SeparationRange.Max - convertedElevationSource.SeparationRange.Min, heightModel.Name));
 		}
+		if (unknownSystem && heightModel is HeightGrid)
+		{
+			list.Add(GeodesyMessages.W1260(heightModel.Name));
+		}
 		list.Add(GeodesyMessages.I341(text4));
 		return new Applied(convertedElevationSource, o.Offset, text4, list, convertedElevationSource);
 	}

@@ -28,6 +28,14 @@ internal sealed class LiveRenderHost : ILiveSource, IDisposable
 	private bool _dirty = true;
 	private DateTime _lastChange = DateTime.MinValue;
 
+	/// <summary>How long the last rebuild of the scene took (meshing and collecting), in milliseconds: the document must be quiet for a multiple of it before the next one (QC10-09).</summary>
+	private double _lastRebuildMs;
+
+	/// <summary>The rebuild in progress (the meshing runs on a worker thread), the plan it was started with, and how long it has taken.</summary>
+	private RhinoRenderScene.PendingCollect _pending;
+	private QualityPlan _pendingPlan;
+	private System.Diagnostics.Stopwatch _rebuild = new System.Diagnostics.Stopwatch();
+
 	public LiveRenderHost(RhinoDoc doc, RenderOptions o, PlaceRequest place)
 	{
 		_doc = doc;
@@ -42,24 +50,45 @@ internal sealed class LiveRenderHost : ILiveSource, IDisposable
 		RhinoDoc.LayerTableEvent += OnTable;
 	}
 
+	// the Rhino document events are static: they fire for every open document, so an edit in another document does not restart this picture (QC10-09)
 	private void OnChanged(object sender, RhinoObjectEventArgs e)
 	{
-		Touch();
+		if (e.TheObject == null || e.TheObject.Document == _doc)
+		{
+			Touch();
+		}
 	}
 
 	private void OnChanged(object sender, RhinoModifyObjectAttributesEventArgs e)
 	{
-		Touch();
+		if (e.Document == _doc)
+		{
+			Touch();
+		}
 	}
 
 	private void OnChanged(object sender, RhinoReplaceObjectEventArgs e)
 	{
-		Touch();
+		if (e.Document == _doc)
+		{
+			Touch();
+		}
 	}
 
-	private void OnTable(object sender, EventArgs e)
+	private void OnTable(object sender, Rhino.DocObjects.Tables.MaterialTableEventArgs e)
 	{
-		Touch();
+		if (e.Document == _doc)
+		{
+			Touch();
+		}
+	}
+
+	private void OnTable(object sender, Rhino.DocObjects.Tables.LayerTableEventArgs e)
+	{
+		if (e.Document == _doc)
+		{
+			Touch();
+		}
 	}
 
 	private void Touch()
@@ -70,6 +99,8 @@ internal sealed class LiveRenderHost : ILiveSource, IDisposable
 
 	public void Dispose()
 	{
+		_pending?.Dispose();
+		_pending = null;
 		RhinoDoc.AddRhinoObject -= OnChanged;
 		RhinoDoc.DeleteRhinoObject -= OnChanged;
 		RhinoDoc.UndeleteRhinoObject -= OnChanged;
@@ -90,7 +121,22 @@ internal sealed class LiveRenderHost : ILiveSource, IDisposable
 		}
 		System.Drawing.Size size = view.ActiveViewport.Size;
 		double aspect = size.Height > 0 ? (double)size.Width / size.Height : 16.0 / 9.0;
-		if (_cs == null || (_dirty && (DateTime.UtcNow - _lastChange).TotalMilliseconds > 500.0))
+		// the scene is read again in two steps (QC10-09): the document is read and the meshing is started on a worker thread, and the timer goes on; when the meshing is done the scene is built from the
+		// document objects (on this thread, quickly). While a rebuild is pending the picture of the last complete scene goes on.
+		if (_pending != null && _pending.IsCompleted)
+		{
+			CollectedScene cs = RhinoRenderScene.Finish(_pending);
+			_pending = null;
+			_lastRebuildMs = _rebuild.Elapsed.TotalMilliseconds;
+			if (cs.Objects == 0 || cs.Scene.Instances.Count == 0)
+			{
+				return null;
+			}
+			_cs = cs;
+			_plan = _pendingPlan;
+			_revision++;
+		}
+		else if (_pending == null && LiveRebuildPolicy.ShouldRebuild(_cs != null, _dirty, (DateTime.UtcNow - _lastChange).TotalMilliseconds, _lastRebuildMs))
 		{
 			List<RhinoObject> objs = RenderActions.Targets(_doc);
 			if (objs.Count == 0)
@@ -98,16 +144,15 @@ internal sealed class LiveRenderHost : ILiveSource, IDisposable
 				return null;
 			}
 			RenderOptions live = Live(_o);
-			QualityPlan plan = RenderSetup.PlanOf(live, aspect);
-			CollectedScene cs = RhinoRenderScene.Collect(_doc, objs, live, _place, plan);
-			if (cs.Objects == 0 || cs.Scene.Instances.Count == 0)
-			{
-				return null;
-			}
-			_cs = cs;
-			_plan = plan;
-			_revision++;
+			_pendingPlan = RenderSetup.PlanOf(live, aspect);
+			_rebuild = System.Diagnostics.Stopwatch.StartNew();
 			_dirty = false;
+			_pending = RhinoRenderScene.Begin(_doc, objs, live, _place, _pendingPlan, background: true);
+		}
+		if (_cs == null)
+		{
+			// the first scene is still being made: nothing to show yet
+			return null;
 		}
 		double a;
 		RenderCamera cam = RhinoRenderScene.CameraOf(view.ActiveViewport, _cs, out a);

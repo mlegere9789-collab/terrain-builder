@@ -1,0 +1,27 @@
+# N = geoid height in metres from PROJ 9.8.1 vgridshift (bilinear) at the place of the case; the model is the one the conversion uses there (EGM96 or the fixture grid). h = H + N.
+name,lon,lat,model,N
+UTM north (Utrecht),5.12,52.09,EGM96,43.324223
+UTM south (Valparaiso),-71.62,-33.05,EGM96,20.959541
+UTM south (Nairobi),36.82,-1.29,EGM96,-16.062370
+Geographic CRS in degrees (Kyoto),135.77,35.01,EGM96,36.622732
+Polar stereographic south (Ross Island),166.67,-77.85,EGM96,-53.381543
+Polar stereographic north (Greenland),-45.0,70.0,EGM96,39.310608
+Lambert (Brussels),4.35,50.85,EGM96,45.457675
+LAEA (Madrid),-3.7,40.42,EGM96,51.819483
+Hotine/EOV (Budapest),19.04,47.5,EGM96,43.856275
+Gauss-Kruger (Wuhan),114.3,30.6,EGM96,-14.653093
+Plane rectangular (Kyoto),135.77,35.01,jp_gsi_gsigeo2011.tif,37.295468
+UTM SIRGAS (Sao Paulo),-46.63,-23.55,EGM96,-2.309157
+Polyconic (Brasilia),-47.9,-15.8,EGM96,-12.643514
+UTM north; NAVD88 (Mexico City),-99.13,19.43,mx_inegi_ggm10.tif,-5.487970
+UTM south; SA LLD (Cape Town),18.42,-33.92,za_cdngi_sageoid2010.tif,30.795901
+EGM96 stated (Nairobi),36.82,-1.29,EGM96,-16.062370
+Border: Geneva (Switzerland),6.14,46.2,EGM96,49.762928
+Border: Basel (Switzerland),7.58,47.56,EGM96,48.872381
+Border: Kehl (Germany),7.82,48.57,EGM96,48.513334
+Border: Luxembourg (south-west),5.9,49.5,EGM96,47.665413
+Border: Irun (Spain),-1.79,43.34,EGM96,49.596116
+Border: Ventimiglia (Italy),7.6,43.79,EGM96,48.704567
+Border: Monaco,7.42,43.74,EGM96,48.745429
+Border: Andorra la Vella,1.52,42.51,EGM96,52.811937
+Border: Mouscron (Belgium),3.22,50.74,EGM96,44.793081

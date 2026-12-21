@@ -32,6 +32,7 @@
     <Compile Include="CliProcess.cs" />
     <!-- the acceptance budgets of plan 10.3 (shared with tests/Terra.Bench), used by FixN/AcceptanceThresholdTests -->
     <Compile Include="../Terra.Bench/AcceptanceBudgets.cs" Link="FixN/AcceptanceBudgets.cs" />
+    <Compile Include="../Shared/VerificationStepBlocks.cs" Link="Shared/VerificationStepBlocks.cs" />
     <Compile Include="../Terra.Tests.Unit/**/*.cs" Exclude="../Terra.Tests.Unit/obj/**;../Terra.Tests.Unit/bin/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- the command-line tool is a net8.0 program that links the net7.0 libraries: its help table is compiled in (it needs only Terra.Core) and the tests that run the tool in process
          call a stand-in (CliProcess.cs) that runs the built terra.dll in a child process -->

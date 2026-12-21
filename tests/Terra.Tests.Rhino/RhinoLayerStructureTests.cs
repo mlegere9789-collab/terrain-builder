@@ -138,8 +138,8 @@ public class RhinoLayerStructureTests
 		Assert.True(heads.Count >= 257, "steps: " + heads.Count);
 		foreach (IGrouping<string, (int Pos, string Prefix, int N)> g in heads.GroupBy(h => h.Prefix))
 		{
-			int[] nums = g.Select(h => h.N).ToArray();
-			Assert.Equal(Enumerable.Range(1, nums.Max()).ToArray(), nums.OrderBy(x => x).ToArray());   // 1..n, none missing, none twice
+			// every block of the numbers runs from its own start, none missing, none twice (the one rule, shared with the unit tests)
+			global::Terra.Tests.Shared.VerificationStepBlocks.AssertNoHoles(g.Key, g.Select(h => h.N));
 		}
 		for (int i = 0; i < heads.Count; i++)
 		{

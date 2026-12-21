@@ -16,7 +16,7 @@ The sweep standard of `docs/QC5_FIXI.md` (3 random points and the 4 corners of t
 | Modified Azimuthal Equidistant (EPSG 9832) | `aeqd` | 3295 | PROJ (`aeqd`, which uses the geodesic), 10 points |
 | Krovak Modified and Krovak Modified (North Orientated) (EPSG 1042 and 1043) | `mod_krovak` | 5224, 5515, 5225, 5516 | PROJ (`mod_krovak`), 40 points; the Krovak projection and the polynomial correction C1 to C10 of the Guidance Note, the Ferro prime meridian of 5224 and 5225 through the registry |
 | New Zealand Map Grid (EPSG 9811) | `nzmg` | 27200 | PROJ (`nzmg`), 10 points; the complex polynomials of the Guidance Note |
-| Laborde Oblique Mercator (EPSG 9813) | `labrd` | 8441, 29701 | PROJ (`labrd`), 20 points (the round trip of the method itself is open by 4.1 cm, PROJ's too); 29701 has the Paris prime meridian and grads in the registry |
+| Laborde Oblique Mercator (EPSG 9813) | `labrd` | 8441, 29701 | PROJ (`labrd`), 20 points (the round trip of the method itself is open by about 5 cm - 4.1 cm on these 20 points, 5.14 cm on the 200 points of the independent review QC-10 - and PROJ's own round trip is open by the same amount on the same points); 29701 has the Paris prime meridian and grads in the registry |
 | Hyperbolic Cassini-Soldner (EPSG 9833) | `cass + hyperbolic` | 3139 | PROJ (`cass +hyperbolic`), 10 points; the unit is the link, the axes are northing, easting |
 | Local Orthographic (EPSG 1130) | `ortho (alpha, k_0)` | 10622 | PROJ (`ortho +alpha +k`), 10 points; the unit is the US survey foot |
 | Bonne (South Orientated) (EPSG 9828) | `bonne_south` | 2963, 5017 | PROJ `bonne` with the axes southing, westing, 20 points; no PROJ string exists for the EPSG method itself |

@@ -52,6 +52,26 @@ public sealed class HeightMethod
 	}
 
 	public string AccuracyText => AccuracyIn(false);
+
+	/// <summary>The name of the height system in the language asked: the registry names end in "height" ("NAP height", "EGM96 height"), which French writes in front ("altitude NAP"); any other name is kept as the registry gives it.</summary>
+	public string VerticalNameIn(bool french)
+	{
+		if (!french || VerticalName.Length == 0)
+		{
+			return VerticalName;
+		}
+		const string h = " height";
+		if (VerticalName.EndsWith(h, StringComparison.Ordinal) && VerticalName.Length > h.Length)
+		{
+			return "altitude " + VerticalName.Substring(0, VerticalName.Length - h.Length);
+		}
+		const string d = " depth";
+		if (VerticalName.EndsWith(d, StringComparison.Ordinal) && VerticalName.Length > d.Length)
+		{
+			return "profondeur " + VerticalName.Substring(0, VerticalName.Length - d.Length);
+		}
+		return VerticalName;
+	}
 	public HeightMethodStatus Status { get; init; }
 	public long Bytes { get; init; }
 	public GeoidGrid Grid { get; init; }
@@ -139,7 +159,7 @@ public static class HeightMethods
 		case HeightMethodStatus.Ready:
 			return t["cli.grids.status.ready"];
 		default:
-			return string.Format(CultureInfo.InvariantCulture, t["cli.grids.status.download"], (m.Bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture));
+			return string.Format(CultureInfo.InvariantCulture, t["cli.grids.status.download"], (m.Bytes / 1048576.0).ToString("0.0", french ? Terra.Core.FrFormat.Culture : CultureInfo.InvariantCulture));
 		}
 	}
 

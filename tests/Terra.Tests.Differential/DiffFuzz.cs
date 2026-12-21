@@ -130,7 +130,7 @@ public class DiffFuzz
         _o.WriteLine(summary);
         var outDir = Repo.OutDir;
         File.WriteAllText(Path.Combine(outDir, "fuzz-" + asm + ".txt"), summary + "\nhung: " + string.Join("; ", hungList) + "\n" + string.Join("\n", diffs.Select(p => p.ToString())));
-        Assert.True(diffs.Count == 0, summary + "\n" + string.Join("\n", diffs.Take(30).Select(p => p.ToString())));
+        Assert.True(diffs.Count == 0, summary + "\n" + string.Join("\n", diffs.Take(30).Select(p => p.ToString())) + (diffs.Count == 0 ? "" : IntentionalDiffs.Explain(diffs.Count)));
     }
 
     // paths of the two load roots and process-randomised hash codes must not count as differences

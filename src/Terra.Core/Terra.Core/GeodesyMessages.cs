@@ -43,6 +43,12 @@ public static class GeodesyMessages
 		return new Msg("W341", Severity.Warn, $"The chosen origin is {F(distM / 1000.0, 1)} km from the area ({what}); the model sits far from the Rhino origin.", "", "Pick an origin inside or next to the area.");
 	}
 
+	/// <summary>W1260 (fix round T, QC10-04): the grid the person gave does not state its height system and the data state none either.</summary>
+	public static Msg W1260(string grid)
+	{
+		return CatalogMessage.Make("W1260", Severity.Warn, grid);
+	}
+
 	public static Msg W342(double dzMax, string model)
 	{
 		return new Msg("W342", Severity.Warn, $"The {model} correction varies by {F(dzMax * 1000.0, 1)} mm across the source tiles; it is applied node by node, not as one number.", "", "Nothing to do; the report states the conversion.");

@@ -187,3 +187,25 @@ public interface ILayerIntentHost
 	/// <summary>Sets the visibility of every layer of the group; returns how many layers changed (0 when the group has none in this document).</summary>
 	int SetVisible(string group, bool visible);
 }
+
+/// <summary>A layer of a group that was not changed, and why (QC10-18).</summary>
+public sealed class LayerSkip
+{
+	public LayerSkip(string path, bool isCurrent)
+	{
+		Path = path;
+		IsCurrent = isCurrent;
+	}
+
+	public string Path { get; }
+
+	/// <summary>True when the layer is the current layer of the document, which Rhino does not hide; false when Rhino refused the change for another reason.</summary>
+	public bool IsCurrent { get; }
+}
+
+/// <summary>A layer host that says which layers it could not change (Rhino never hides the current layer), so that the plan can tell the person instead of reporting a smaller count.</summary>
+public interface ILayerIntentHostDetail : ILayerIntentHost
+{
+	/// <summary>Like <see cref="ILayerIntentHost.SetVisible(string, bool)"/>; the layers that were asked to change and did not are added to <paramref name="notChanged"/>.</summary>
+	int SetVisible(string group, bool visible, IList<LayerSkip> notChanged);
+}

@@ -87,7 +87,7 @@ public class E2E
         foreach (var i in info.Take(60)) _o.WriteLine("  " + i);
         var outDir = Repo.OutDir;
         File.WriteAllText(Path.Combine(outDir, "e2e-" + name + ".txt"), string.Join("\n", info) + "\nPROBLEMS:\n" + string.Join("\n", problems));
-        Assert.True(problems.Count == 0, string.Join("\n", problems.Select(p => p.ToString())));
+        Assert.True(problems.Count == 0, string.Join("\n", problems.Select(p => p.ToString())) + (problems.Count == 0 ? "" : IntentionalDiffs.Explain(problems.Count)));
         try { Directory.Delete(root, true); } catch { }
     }
 

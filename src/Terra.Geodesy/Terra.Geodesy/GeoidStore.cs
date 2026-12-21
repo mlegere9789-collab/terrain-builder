@@ -19,6 +19,11 @@ public sealed class HttpGridFetch : IGridFetch, IDisposable
 {
 	private readonly HttpClient _http = SafeHttp.NewClient(TimeSpan.FromMinutes(20.0));
 
+	private long _received;
+
+	/// <summary>Bytes of the answer received so far (for a progress line); read from another thread.</summary>
+	public long BytesReceived => System.Threading.Interlocked.Read(ref _received);
+
 	public async Task<byte[]> GetBytesAsync(Uri url, long maxBytes, CancellationToken ct)
 	{
 		using (HttpResponseMessage r = await _http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
@@ -27,7 +32,7 @@ public sealed class HttpGridFetch : IGridFetch, IDisposable
 			{
 				throw new CrsException("The server answered " + (int)r.StatusCode + " for " + url.Host + ".");
 			}
-			return await SafeHttp.ReadCappedAsync(r.Content, maxBytes, ct).ConfigureAwait(false);
+			return await SafeHttp.ReadCappedAsync(r.Content, maxBytes, ct, n => System.Threading.Interlocked.Exchange(ref _received, n)).ConfigureAwait(false);
 		}
 	}
 
@@ -167,13 +172,34 @@ public static class GeoidStore
 			throw new CrsException("The downloaded file " + g.File + " does not match the checksum of the catalogue (" + bytes.LongLength + " bytes, SHA-256 " + sha.Substring(0, 12) + "...) and was not kept.");
 		}
 		Directory.CreateDirectory(Folder);
-		string tmp = PathOf(g) + ".part";
-		File.WriteAllBytes(tmp, bytes);
-		if (File.Exists(PathOf(g)))
+		// a file name of its own: two programs that fetch the same grid at once each write their own part and the second to finish replaces the first's file (QC10-10)
+		string tmp = PathOf(g) + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".part";
+		try
 		{
-			File.Delete(PathOf(g));
+			File.WriteAllBytes(tmp, bytes);
+			if (File.Exists(PathOf(g)))
+			{
+				File.Delete(PathOf(g));
+			}
+			File.Move(tmp, PathOf(g));
 		}
-		File.Move(tmp, PathOf(g));
+		catch (IOException) when (TryLoad(g) != null)
+		{
+			// another process put the same grid there first: its file passed the same check, so it is used
+		}
+		finally
+		{
+			try
+			{
+				if (File.Exists(tmp))
+				{
+					File.Delete(tmp);
+				}
+			}
+			catch (IOException)
+			{
+			}
+		}
 		HeightGrid loaded = TryLoad(g);
 		if (loaded == null)
 		{

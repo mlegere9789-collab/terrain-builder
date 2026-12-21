@@ -261,12 +261,19 @@ public sealed class TerrainDownload : TerraCommand
 			}
 			catch (OperationCanceledException)
 			{
-				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.4"));
-				return (Result)1;
+				// Esc is a cancel; a timeout of the HTTP client is also an OperationCanceledException and is said to be one (QC10-10)
+				RhinoApp.WriteLine(cts.IsCancellationRequested ? Terra.Core.Localization.T("cmd.TerrainDownload.4") : DownloadFailureMessages.E1261(provider.Id).ToString());
+				return cts.IsCancellationRequested ? (Result)1 : (Result)3;
 			}
 			catch (TerraException ex)
 			{
 				RhinoApp.WriteLine(ex.Msg.ToString());
+				return (Result)3;
+			}
+			catch (Exception ex) when (ex is System.Text.Json.JsonException || ex is System.Xml.XmlException || ex is System.Net.Http.HttpRequestException || ex is IOException)
+			{
+				// an index answer that is not JSON or XML, or a connection that failed: a message, not an exception out of the command
+				RhinoApp.WriteLine(DownloadFailureMessages.E1263(provider.Id, ex.Message).ToString());
 				return (Result)3;
 			}
 			foreach (Msg w in sel.Warnings)
@@ -317,8 +324,18 @@ public sealed class TerrainDownload : TerraCommand
 			}
 			catch (OperationCanceledException)
 			{
+				if (!cts.IsCancellationRequested)
+				{
+					RhinoApp.WriteLine(DownloadFailureMessages.E1261(provider.Id).ToString());
+					return (Result)3;
+				}
 				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.6"));
 				return (Result)1;
+			}
+			catch (Exception ex) when (ex is System.Text.Json.JsonException || ex is System.Xml.XmlException || ex is System.Net.Http.HttpRequestException || ex is IOException)
+			{
+				RhinoApp.WriteLine(DownloadFailureMessages.E1263(provider.Id, ex.Message).ToString());
+				return (Result)3;
 			}
 			int failed = 0;
 			foreach (Terra.AnyPlace.DownloadOutcome o in outcomes)

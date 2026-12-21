@@ -26,6 +26,10 @@
     <ProjectReference Include="../../src/Terra.Cli/Terra.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- the one rule for the numbering of the owner-run steps, shared with tests/Terra.Tests.Rhino -->
+    <Compile Include="../Shared/VerificationStepBlocks.cs" Link="Shared/VerificationStepBlocks.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- the acceptance budgets of plan 10.3 and the code that measures them: one file, shared with the benchmark project tests/Terra.Bench -->
     <Compile Include="../Terra.Bench/AcceptanceBudgets.cs" Link="FixN/AcceptanceBudgets.cs" />
   </ItemGroup>

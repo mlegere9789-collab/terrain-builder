@@ -136,25 +136,50 @@ public sealed class TerrainHeights : TerraCommand
 		{
 			return false;
 		}
+		// Esc stops the download (as it does in TerrainDownload), and the line under the command prompt shows how much has arrived (QC10-10)
+		System.Threading.CancellationTokenSource cts = new System.Threading.CancellationTokenSource();
+		System.EventHandler onEsc = (object s, System.EventArgs e) => cts.Cancel();
 		try
 		{
+			RhinoApp.EscapeKeyPressed += onEsc;
 			using (HttpGridFetch fetch = new HttpGridFetch())
 			{
-				System.Threading.Tasks.Task<HeightGrid> task = System.Threading.Tasks.Task.Run(() => GeoidStore.DownloadAsync(m.Grid, true, fetch));
+				System.Threading.Tasks.Task<HeightGrid> task = System.Threading.Tasks.Task.Run(() => GeoidStore.DownloadAsync(m.Grid, true, fetch, cts.Token));
+				string shown = "";
 				while (!task.IsCompleted)
 				{
 					RhinoApp.Wait();
 					System.Threading.Thread.Sleep(50);
+					string line = Terra.Core.Localization.F("heights.method.progress", m.Id, (fetch.BytesReceived / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture), (m.Bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture));
+					if (line != shown)
+					{
+						shown = line;
+						RhinoApp.SetCommandPrompt(shown);
+					}
 				}
+				RhinoApp.SetCommandPrompt("");
 				task.GetAwaiter().GetResult();
 			}
 			RhinoApp.WriteLine(Terra.Core.Localization.F("heights.method.done", m.Id));
 			return true;
 		}
+		catch (System.OperationCanceledException)
+		{
+			// a cancel is the person's Esc; a timeout of the HTTP client is also an OperationCanceledException, and says so
+			RhinoApp.SetCommandPrompt("");
+			RhinoApp.WriteLine(cts.IsCancellationRequested ? Terra.Core.Localization.F("heights.method.cancelled", m.Id) : DownloadFailureMessages.E1261(m.Id).ToString());
+			return false;
+		}
 		catch (System.Exception ex) when (ex is CrsException || ex is System.Net.Http.HttpRequestException || ex is System.IO.IOException || ex is TerraException)
 		{
+			RhinoApp.SetCommandPrompt("");
 			RhinoApp.WriteLine(Terra.Core.Localization.F("heights.method.failed", m.Id, ex.Message));
 			return false;
+		}
+		finally
+		{
+			RhinoApp.EscapeKeyPressed -= onEsc;
+			cts.Dispose();
 		}
 	}
 }

@@ -61,11 +61,11 @@ public sealed class LiveRenderWindow : Form
 	private readonly object _sync = new object();
 	private readonly CancellationTokenSource _closing = new CancellationTokenSource();
 	private CancellationTokenSource _pass = new CancellationTokenSource();
-	private ProgressiveSession _session;
+	private volatile ProgressiveSession _session;
 	private LiveInput _pending;
 	private volatile bool _paused;
 	private DateTime? _localOverride;
-	private ProgressiveFrame _last;
+	private volatile ProgressiveFrame _last;
 	private bool _syncingSlider;
 	private readonly int[] _targets = { 16, 64, 256 };
 
@@ -200,9 +200,13 @@ public sealed class LiveRenderWindow : Form
 				}
 			}
 		}
-		catch (InvalidOperationException)
+		catch (Exception ex) when (!(ex is OutOfMemoryException))
 		{
-			// the document is busy: ask again at the next tick
+			// the document is busy or changed under the read: ask again at the next tick; a failure that is not "busy" is said in the window, not lost in the timer
+			if (!(ex is InvalidOperationException))
+			{
+				_status.Text = Loc.F("live.failed", ex.Message);
+			}
 		}
 		ProgressiveFrame f = _last;
 		if (f != null)
@@ -253,8 +257,9 @@ public sealed class LiveRenderWindow : Form
 			{
 				// the view moved or the window closed: the next loop starts the new picture
 			}
-			catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException || ex is OutOfMemoryException)
+			catch (Exception ex)
 			{
+				// any other failure of a pass (a null in a half-built scene, an out-of-range index) must not end the worker without a word: the window says so and waits (QC10-08)
 				_paused = true;
 				string text = ex.Message;
 				Application.Instance.AsyncInvoke(delegate { _status.Text = Loc.F("live.failed", text); });
@@ -264,12 +269,32 @@ public sealed class LiveRenderWindow : Form
 
 	private void Show(ProgressiveFrame f)
 	{
+		if (_closing.IsCancellationRequested)
+		{
+			// the window was closed after this frame was queued: nothing to draw on
+			return;
+		}
 		Bitmap bmp = new Bitmap(f.Width, f.Height, PixelFormat.Format24bppRgb);
 		using (BitmapData data = bmp.Lock())
 		{
-			for (int y = 0; y < f.Height; y++)
+			// the byte order and the row order of a bitmap are the platform's (QC10-06): read from what Eto translates, never assumed
+			int argb(byte r, byte g, byte b) => unchecked((int)(0xFF000000u | ((uint)r << 16) | ((uint)g << 8) | b));
+			if (ChannelOrder.TryFromTranslated(data.TranslateArgbToData(argb(255, 0, 0)), data.TranslateArgbToData(argb(0, 255, 0)), data.TranslateArgbToData(argb(0, 0, 255)), data.TranslateArgbToData(argb(0, 0, 0)), data.BytesPerPixel, out ChannelOrder order))
 			{
-				Marshal.Copy(f.Srgb8, y * f.Width * 3, data.Data + y * data.ScanWidth, f.Width * 3);
+				byte[] raw = new byte[(long)data.ScanWidth * f.Height];
+				FrameBytes.Fill(f.Srgb8, f.Width, f.Height, order, data.ScanWidth, data.Flipped, raw);
+				Marshal.Copy(raw, 0, data.Data, raw.Length);
+			}
+			else
+			{
+				for (int y = 0; y < f.Height; y++)
+				{
+					for (int x = 0; x < f.Width; x++)
+					{
+						int i = (y * f.Width + x) * 3;
+						data.SetPixel(x, y, Color.FromArgb(f.Srgb8[i], f.Srgb8[i + 1], f.Srgb8[i + 2]));
+					}
+				}
 			}
 		}
 		_view.Image = bmp;
@@ -278,7 +303,8 @@ public sealed class LiveRenderWindow : Form
 
 	private void SavePicture()
 	{
-		ProgressiveFrame f = _session?.Current();
+		// the last picture the worker finished: the session itself belongs to the worker thread (QC10-08)
+		ProgressiveFrame f = _last;
 		if (f == null)
 		{
 			return;

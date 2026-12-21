@@ -15,6 +15,10 @@
     <RootNamespace>Terra.Tests.Rhino</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <!-- the one rule for the numbering of the owner-run steps, shared with tests/Terra.Tests.Unit -->
+    <Compile Include="../Shared/VerificationStepBlocks.cs" Link="Shared/VerificationStepBlocks.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
     <PackageReference Include="xunit" Version="2.7.0" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />

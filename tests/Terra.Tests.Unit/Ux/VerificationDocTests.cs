@@ -45,11 +45,8 @@ public sealed class VerificationDocTests
 		{
 			var mine = steps.Where(s => s.Prefix == prefix).Select(s => s.Number).ToList();
 			Assert.True(mine.Count >= 13, prefix + " has " + mine.Count);
-			// the core steps CO-80 and above (the plan features that had no step, docs/traceability.json) are a second block, also without a hole
-			var first = mine.Where(n => prefix != "CO" || n < 80).ToList();
-			var second = mine.Where(n => prefix == "CO" && n >= 80).ToList();
-			Assert.Equal(Enumerable.Range(1, first.Count), first);
-			Assert.Equal(Enumerable.Range(80, second.Count), second);
+			// the core steps run in blocks (CO-1.., CO-80.., CO-90..), each without a hole: the one rule is tests/Shared/VerificationStepBlocks.cs
+			global::Terra.Tests.Shared.VerificationStepBlocks.AssertNoHoles(prefix, mine);
 		}
 		Assert.Equal(Prefixes.OrderBy(p => p), steps.Select(s => s.Prefix).Distinct().OrderBy(p => p));
 		foreach (Step s in steps)

@@ -231,8 +231,9 @@ internal static class GeoCli
 		IHeightModel heightModel;
 		if (text.Length > 0)
 		{
-			heightModel = HeightGrid.FromFile(text, modelId.Length > 0 ? modelId : "EPSG:5720");
-			Console.WriteLine(Localization.F("cli.height.scope.given", heightModel.VerticalCrsId, text));
+			// the system of the file is the one named with --model, else the one the file states itself, else unknown: never a country's (QC10-04)
+			heightModel = HeightGrid.FromFile(text, modelId);
+			Console.WriteLine(Localization.F("cli.height.scope.given", heightModel.VerticalCrsId.Length > 0 ? heightModel.VerticalCrsId : Localization.T("cli.height.unknownsystem"), text));
 		}
 		else if (Opt(a, "--method", "").Length > 0)
 		{
@@ -270,11 +271,12 @@ internal static class GeoCli
 		IHeightModel heightModel3 = heightModel;
 		if (!heightModel3.TryGetSeparation(lonDeg, latDeg, out var n))
 		{
-			Console.Error.WriteLine("The point is outside the grid.");
+			Console.Error.WriteLine(Localization.T("cli.height.outside"));
 			return 2;
 		}
 		bool flag = Flag(a, "--to-ellipsoidal");
-		Console.WriteLine($"zeta ({heightModel3.Name}) = {n.ToString("0.0000", Inv)} m; {(flag ? "h = H + zeta" : "H = h - zeta")} = {(flag ? (num + n) : (num - n)).ToString("0.0000", Inv)} m");
+		// the numbers are written the way of the language of the run (decimal comma in French)
+		Console.WriteLine(Localization.F(flag ? "cli.height.result.up" : "cli.height.result.down", heightModel3.Name, n.ToString("0.0000", FrFormat.RunCulture), (flag ? (num + n) : (num - n)).ToString("0.0000", FrFormat.RunCulture)));
 		return 0;
 	}
 }

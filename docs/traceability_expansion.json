@@ -7194,7 +7194,7 @@
    "feature": "LiDAR/elevation from anywhere: 26 synthetic tiles in 26 places and 23 coordinate systems with 12 height systems run through audit, build with the ten guarantees, OBJ/STL export and the height modes; national datums name the grid to fetch or use the one that is ready",
    "tests": [
     "Terra.Tests.FixO.WorldMatrixTests.EveryPlaceRunsThroughAuditBuildVerifyExportAndTheHeightModes",
-    "Terra.Tests.FixO.WorldMatrixTests.TheMatrixHoldsTwentySixPlacesInTwentyThreeCoordinateSystemsAndTwelveHeightSystems"
+    "Terra.Tests.FixO.WorldMatrixTests.TheMatrixHoldsThirtyFivePlacesInTwentyEightCoordinateSystemsAndTwelveHeightSystems"
    ]
   },
   {

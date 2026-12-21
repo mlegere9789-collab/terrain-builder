@@ -265,7 +265,8 @@ public sealed class FixTHeightRegionTests : IDisposable
 		(double x, double y) = ModelCrs.FromLonLat("EPSG:32654", 139.7, 35.7);
 		var info = new GridInfo(x, y + 20.0, 2.0, -2.0, 11, 11, -9999f, "EPSG:32654", "");
 		var src = new ArraySource(info, Enumerable.Repeat(100f, 11 * 11).ToArray());
-		foreach (HeightMode mode in new[] { HeightMode.EllipsoidalToIgn69, HeightMode.Ign69ToEllipsoidal })
+		// the two conversion modes by their position (1 = ellipsoidal to height system, 2 = height system to ellipsoidal): the names of the enum change in fix round S
+		foreach (HeightMode mode in new[] { (HeightMode)1, (HeightMode)2 })
 		{
 			var o = new HeightOptions { Mode = mode, Grid = "tokyogeoid" };
 			HeightHandling.Applied a = HeightHandling.Apply(o, src, Aoi.Rect(x + 4, y + 4, x + 16, y + 16));

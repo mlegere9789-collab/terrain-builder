@@ -105,6 +105,32 @@ public static class SafeHttp
 	}
 
 	/// <summary>Reads the whole body but stops with an exception when it is larger than <paramref name="maxBytes"/> (declared or actual).</summary>
+	/// <summary>The same, and <paramref name="onBytes"/> is told how many bytes have arrived so far after each block (for a progress line of a large download).</summary>
+	public static async Task<byte[]> ReadCappedAsync(HttpContent content, long maxBytes, CancellationToken ct, Action<long> onBytes)
+	{
+		long? declared = content.Headers.ContentLength;
+		if (declared.HasValue && declared.Value > maxBytes)
+		{
+			throw new HttpRequestException("the answer is larger than the limit of " + maxBytes.ToString(CultureInfo.InvariantCulture) + " bytes");
+		}
+		using (Stream s = await content.ReadAsStreamAsync().ConfigureAwait(false))
+		using (MemoryStream ms = new MemoryStream())
+		{
+			byte[] buf = new byte[81920];
+			int n;
+			while ((n = await s.ReadAsync(buf, 0, buf.Length, ct).ConfigureAwait(false)) > 0)
+			{
+				if (ms.Length + n > maxBytes)
+				{
+					throw new HttpRequestException("the answer is larger than the limit of " + maxBytes.ToString(CultureInfo.InvariantCulture) + " bytes");
+				}
+				ms.Write(buf, 0, n);
+				onBytes?.Invoke(ms.Length);
+			}
+			return ms.ToArray();
+		}
+	}
+
 	public static async Task<byte[]> ReadCappedAsync(HttpContent content, long maxBytes, CancellationToken ct)
 	{
 		long? declared = content.Headers.ContentLength;

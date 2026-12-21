@@ -45,7 +45,7 @@ public sealed class CollectedScene
 /// </summary>
 public static class RhinoRenderScene
 {
-	private sealed class Context
+	internal sealed class Context
 	{
 		public RhinoDoc Doc;
 		public double Mpu;
@@ -107,6 +107,78 @@ public static class RhinoRenderScene
 
 	public static CollectedScene Collect(RhinoDoc doc, IEnumerable<RhinoObject> objects, RenderOptions o, PlaceRequest place, QualityPlan plan)
 	{
+		PendingCollect p = Begin(doc, objects, o, place, plan, background: false);
+		return Finish(p);
+	}
+
+	/// <summary>
+	/// A collection of the scene in progress. With <c>background: true</c> the meshing of the breps and surfaces runs on a worker thread, from standalone copies, while the caller (the timer of the live window) goes on:
+	/// ask <see cref="IsCompleted"/> and call <see cref="Finish"/> on the UI thread when it is true (QC10-09: the live window no longer waits for the meshing of a large terrain after every edit).
+	/// </summary>
+	public sealed class PendingCollect : IDisposable
+	{
+		internal CollectedScene Res;
+		internal Context C;
+		internal List<RhinoObject> List;
+		internal RenderScene Scene;
+		internal RenderOptions Options;
+		internal MeshingParameters Mp;
+		internal List<KeyValuePair<Guid, GeometryBase>> Copies;
+		internal System.Threading.Tasks.Task<Dictionary<Guid, List<Mesh>>> Meshing;
+		internal bool Done;
+
+		/// <summary>True when nothing is being meshed any more (or nothing had to be): <see cref="Finish"/> will not wait.</summary>
+		public bool IsCompleted => Meshing == null || Meshing.IsCompleted;
+
+		/// <summary>Releases what is held without finishing (the window was closed while the meshing ran): the copies and the meshes made are disposed when the worker is done.</summary>
+		public void Dispose()
+		{
+			if (Done)
+			{
+				return;
+			}
+			Done = true;
+			System.Threading.Tasks.Task<Dictionary<Guid, List<Mesh>>> t = Meshing;
+			List<KeyValuePair<Guid, GeometryBase>> copies = Copies;
+			Context c = C;
+			Action cleanup = delegate
+			{
+				try
+				{
+					if (t != null && t.Status == System.Threading.Tasks.TaskStatus.RanToCompletion)
+					{
+						DisposeAll(t.Result);
+					}
+				}
+				finally
+				{
+					if (copies != null)
+					{
+						foreach (KeyValuePair<Guid, GeometryBase> kv in copies)
+						{
+							kv.Value.Dispose();
+						}
+					}
+					if (c != null)
+					{
+						DisposeAll(c.PreMeshed);
+					}
+				}
+			};
+			if (t != null && !t.IsCompleted)
+			{
+				t.ContinueWith(_ => cleanup(), System.Threading.Tasks.TaskScheduler.Default);
+			}
+			else
+			{
+				cleanup();
+			}
+		}
+	}
+
+	/// <summary>The first part of the collection, on the UI thread: reads the document, makes standalone copies of what must be meshed and, with <paramref name="background"/>, starts the meshing on a worker thread and returns at once.</summary>
+	public static PendingCollect Begin(RhinoDoc doc, IEnumerable<RhinoObject> objects, RenderOptions o, PlaceRequest place, QualityPlan plan, bool background)
+	{
 		List<RhinoObject> list = objects.Where(x => x != null && x.IsValid).ToList();
 		CollectedScene res = new CollectedScene();
 		double upm = RhinoUnits.UnitsPerMetre(doc, out bool assumed);
@@ -124,7 +196,7 @@ public static class RhinoRenderScene
 		res.Scene = scene;
 		if (!sp.Ok)
 		{
-			return res;
+			return new PendingCollect { Res = res, Done = true, Scene = scene };
 		}
 		Context c = new Context
 		{
@@ -137,10 +209,55 @@ public static class RhinoRenderScene
 			Plan = plan,
 		};
 		MeshingParameters mp = MeshingParameters.FastRenderMesh;
+		PendingCollect p = new PendingCollect { Res = res, C = c, List = list, Scene = scene, Options = o, Mp = mp };
 		try
 		{
-			PreMesh(c, list, mp);
-			foreach (RhinoObject r in list)
+			if (background)
+			{
+				p.Copies = MakeCopies(list);
+				if (p.Copies.Count > 0)
+				{
+					List<KeyValuePair<Guid, GeometryBase>> copies = p.Copies;
+					p.Meshing = System.Threading.Tasks.Task.Run(() => MeshAll(copies, mp));
+				}
+			}
+			else
+			{
+				PreMesh(c, list, mp);
+			}
+		}
+		catch
+		{
+			p.Dispose();
+			throw;
+		}
+		return p;
+	}
+
+	/// <summary>The second part of the collection, on the UI thread, once <see cref="PendingCollect.IsCompleted"/>: takes the meshes and builds the scene from the document objects.</summary>
+	public static CollectedScene Finish(PendingCollect p)
+	{
+		if (p.Done)
+		{
+			return p.Res;
+		}
+		Context c = p.C;
+		RenderScene scene = p.Scene;
+		RenderOptions o = p.Options;
+		CollectedScene res = p.Res;
+		MeshingParameters mp = p.Mp;
+		try
+		{
+			if (p.Meshing != null)
+			{
+				Dictionary<Guid, List<Mesh>> made = p.Meshing.GetAwaiter().GetResult();
+				p.Meshing = null;
+				foreach (KeyValuePair<Guid, List<Mesh>> kv in made)
+				{
+					c.PreMeshed[kv.Key] = kv.Value;
+				}
+			}
+			foreach (RhinoObject r in p.List)
 			{
 				AddObject(c, r, Transform.Identity, mp, 0);
 			}
@@ -148,6 +265,15 @@ public static class RhinoRenderScene
 		finally
 		{
 			DisposeAll(c.PreMeshed);
+			if (p.Copies != null)
+			{
+				foreach (KeyValuePair<Guid, GeometryBase> kv in p.Copies)
+				{
+					kv.Value.Dispose();
+				}
+				p.Copies = null;
+			}
+			p.Done = true;
 		}
 		if (c.Objects == 0)
 		{
@@ -186,11 +312,8 @@ public static class RhinoRenderScene
 		return !string.IsNullOrEmpty(inst.Attributes.GetUserString(FloraRecord.UserKeyData)) || !string.IsNullOrEmpty(inst.Attributes.GetUserString(FigureStamp.KeyKind));
 	}
 
-	/// <summary>
-	/// Meshes the breps, extrusions, surfaces and SubD of the objects (and of the block definitions) on a worker thread, from standalone copies made here on the UI thread, with progress and Esc.
-	/// The slow part of collecting the scene no longer freezes Rhino (AUD-2 m-1); AddGeometry then finds the meshes by object id.
-	/// </summary>
-	private static void PreMesh(Context c, List<RhinoObject> list, MeshingParameters mp)
+	/// <summary>Standalone copies (made on the UI thread) of the objects and block-definition objects whose geometry must be meshed: breps, extrusions, surfaces and SubD, once per object id.</summary>
+	private static List<KeyValuePair<Guid, GeometryBase>> MakeCopies(List<RhinoObject> list)
 	{
 		var copies = new List<KeyValuePair<Guid, GeometryBase>>();
 		var seen = new HashSet<Guid>();
@@ -225,6 +348,35 @@ public static class RhinoRenderScene
 				copies.Add(new KeyValuePair<Guid, GeometryBase>(obj.Id, g.Duplicate()));
 			}
 		}
+		return copies;
+	}
+
+	/// <summary>Meshes the copies (any thread: they belong to no document).</summary>
+	private static Dictionary<Guid, List<Mesh>> MeshAll(List<KeyValuePair<Guid, GeometryBase>> copies, MeshingParameters mp)
+	{
+		var res = new Dictionary<Guid, List<Mesh>>();
+		try
+		{
+			for (int i = 0; i < copies.Count; i++)
+			{
+				res[copies[i].Key] = MeshesOfCopy(copies[i].Value, mp);
+			}
+		}
+		catch
+		{
+			DisposeAll(res);
+			throw;
+		}
+		return res;
+	}
+
+	/// <summary>
+	/// Meshes the breps, extrusions, surfaces and SubD of the objects (and of the block definitions) on a worker thread, from standalone copies made here on the UI thread, with progress and Esc.
+	/// The slow part of collecting the scene no longer freezes Rhino (AUD-2 m-1); AddGeometry then finds the meshes by object id.
+	/// </summary>
+	private static void PreMesh(Context c, List<RhinoObject> list, MeshingParameters mp)
+	{
+		var copies = MakeCopies(list);
 		if (copies.Count == 0)
 		{
 			return;

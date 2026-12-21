@@ -24,6 +24,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1150-1169 | Terra.Audit, Terra.Core, Terra.Render, Terra.Pipeline, Terra.IO, Terra.Cli, Terra.Flora, Terra.Plants | QC-3 fix round (fix agent F): see the last section |
 | 1170-1189 | Terra.Render | fix round L: I1170 used (the scene format taken from the extension of the file name of `terra render export`), 1171-1189 reserved |
 | 1190-1209 | Terra.Env | fix round O (fix agent O): I1190, W1191, W1192 used (automatic site data fetch), the rest reserved |
+| 1260-1279 | Terra.Core | fix round T (fix agent T, QC-10): W1260 (a height grid that states no height system), E1261 (a download that did not finish in time), E1263 (an answer of a service that cannot be read) used, the rest reserved |
 | 1210-1219 | Terra.Core, Terra.Audit, Terra.Flora, Terra.Plants | fix round Q (fix agent Q): E1210 (tiles in different coordinate systems), E1211 (climate not known), W1212 (a gap between two data tiles) used, the rest reserved |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
@@ -573,6 +574,16 @@ Package check findings (not message codes): P14 (error) a package without a `LIC
 | W1192 | Warn | The automatic site data fetch stopped with an error; the model is not affected | `EnvAutoRun` |
 
 No other new code: the height conversion (G-03) keeps E342, the download routing keeps E130 and E201, the live preview of the render uses the existing 1080-1099 texts.
+
+## 1260-1279 fix round T (fix agent T, audit QC-10)
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| W1260 | Warn | The height grid that was given (or found by name) does not state its height system and the data state none: the converted heights are recorded as heights of an unknown vertical system, never as a country's | `HeightHandling.Apply`, `GeodesyMessages.W1260` |
+| E1261 | Block | A download did not finish in time: the server did not answer (a timeout of the HTTP client, which is not a cancel by the person) | `DownloadFailureMessages.E1261`, `TerrainHeights`, `TerrainDownload` |
+| E1263 | Block | The answer of the service for a download is not readable (not JSON or XML) or the connection failed, said as a message instead of an error out of the command | `DownloadFailureMessages.E1263`, `TerrainDownload` |
+
+1262 and 1264 to 1279 are reserved.
 
 ## 1210-1219 fix round Q (fix agent Q)
 

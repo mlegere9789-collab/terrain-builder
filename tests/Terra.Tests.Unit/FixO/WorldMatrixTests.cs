@@ -78,11 +78,11 @@ public sealed class WorldMatrixTests
 	}
 
 	[Fact]
-	public void TheMatrixHoldsTwentySixPlacesInTwentyThreeCoordinateSystemsAndTwelveHeightSystems()
+	public void TheMatrixHoldsThirtyFivePlacesInTwentyEightCoordinateSystemsAndTwelveHeightSystems()
 	{
 		var cases = Cases();
-		Assert.Equal(26, cases.Count);
-		Assert.True(cases.Select(c => c.Crs).Distinct().Count() >= 22);
+		Assert.Equal(35, cases.Count);   // 26 places of fix round O and the 9 border places of fix round T (QC10-03)
+		Assert.True(cases.Select(c => c.Crs).Distinct().Count() >= 28);
 		Assert.True(cases.Select(c => c.Vertical).Where(v => v.Length > 0).Distinct().Count() >= 11);
 		foreach (string must in new[] { "EPSG:32631", "EPSG:32719", "EPSG:2277", "EPSG:28992", "EPSG:4326", "EPSG:3031", "EPSG:3413", "EPSG:31370", "EPSG:27700", "EPSG:2193", "EPSG:2056", "EPSG:3035", "EPSG:23700", "EPSG:4547", "EPSG:6674", "EPSG:5880", "EPSG:3338", "EPSG:28992+5709" })
 		{

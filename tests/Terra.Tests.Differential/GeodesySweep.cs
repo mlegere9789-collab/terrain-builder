@@ -91,7 +91,7 @@ public class GeodesySweep
         _o.WriteLine(summary);
         var outDir = Repo.OutDir;
         File.WriteAllText(Path.Combine(outDir, "geodesy-sweep.txt"), summary + "\n" + string.Join("\n", problems.Select(p => p.ToString())));
-        Assert.True(problems.Count == 0, summary + "\n" + string.Join("\n", problems.Take(30).Select(p => p.ToString())));
+        Assert.True(problems.Count == 0, summary + "\n" + string.Join("\n", problems.Take(30).Select(p => p.ToString())) + (problems.Count == 0 ? "" : IntentionalDiffs.Explain(problems.Count)));
     }
 
     /// <summary>The magnitude class of one difference between the original and the rebuilt result (angles in degrees, projected systems in their unit).</summary>

@@ -229,7 +229,7 @@ public sealed class ProgressiveSession
 {
 	private RenderScene _scene;
 	private QualityPlan _plan;
-	private ProgressiveState _state;
+	private volatile ProgressiveState _state;
 	private LodResult _lod;
 	private RtScene _rt;
 	private readonly int _seed;

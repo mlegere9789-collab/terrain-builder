@@ -258,7 +258,7 @@ public sealed class AcceptanceThresholdTests : IDisposable
 		}
 	}
 
-	/// <summary>Plan 10.3 "Scalability": every stage that touches each node or face, at 62,500 to 1,000,000 nodes, is not worse than n log n (fitted exponent at most 1.25).</summary>
+	/// <summary>Plan 10.3 "Scalability": every stage that touches each node or face, at 62,500 to 1,000,000 nodes, is not worse than n log n. This test fails a stage only above 1.5 (the plan's 1.25 plus 0.25 for the noise of a shared machine); the plan's own figure, 1.25, is judged by the quiet run of tests/Terra.Bench (docs/ACCEPTANCE_THRESHOLDS.md).</summary>
 	[Fact]
 	public void NoStageIsWorseThanNLogNAtTheCiSizes()
 	{

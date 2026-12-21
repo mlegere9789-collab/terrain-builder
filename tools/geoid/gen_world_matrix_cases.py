@@ -31,6 +31,16 @@ C = [
  ("UTM north, NAVD88 (Mexico City)", "EPSG:32614", "EPSG:5703", -99.13, 19.43, "ready:mx_inegi_ggm10.tif"),
  ("UTM south, SA LLD (Cape Town)", "EPSG:32734", "EPSG:9279", 18.42, -33.92, "ready:za_cdngi_sageoid2010.tif"),
  ("EGM96 stated (Nairobi)", "EPSG:32737", "EPSG:5773", 36.82, -1.29, "ok"),
+ # BORDER places (QC10-03): the land of a neighbour of the country whose national model comes with Terra, a few kilometres from it. The place decides: the world geoid, never the national model of the neighbour
+ ("Border: Geneva (Switzerland)", "EPSG:2056", "", 6.14, 46.20, "ok"),
+ ("Border: Basel (Switzerland)", "EPSG:2056", "", 7.58, 47.56, "ok"),
+ ("Border: Kehl (Germany)", "EPSG:25832", "", 7.82, 48.57, "ok"),
+ ("Border: Luxembourg (south-west)", "EPSG:2169", "", 5.90, 49.50, "ok"),
+ ("Border: Irun (Spain)", "EPSG:25830", "", -1.79, 43.34, "ok"),
+ ("Border: Ventimiglia (Italy)", "EPSG:32632", "", 7.60, 43.79, "ok"),
+ ("Border: Monaco", "EPSG:32632", "", 7.42, 43.74, "ok"),
+ ("Border: Andorra la Vella", "EPSG:32631", "", 1.52, 42.51, "ok"),
+ ("Border: Mouscron (Belgium)", "EPSG:3812", "", 3.22, 50.74, "ok"),
 ]
 rows = ['name,crs,vertical,lon,lat,x,y,cell,model_crs,expect']
 for name, crs, vert, lon, lat, exp in C:

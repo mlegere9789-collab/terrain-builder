@@ -73,6 +73,19 @@ public static class IntentionalDiffs
     public static string Category(string hint) => Unclassified;
     public const string Unclassified = "unclassified";
 
+    /// <summary>The command that records intended differences (after reading them). Named in every failure of the suite (QC10-01), so that a person who sees it red knows what to do and what not to do.</summary>
+    public const string RegenerateCommand = "scripts/regen_differential.sh";
+
+    /// <summary>The text that ends every failure message of the suite: what the failure means and the exact command, with the rule that the differences are READ before they are recorded.</summary>
+    public static string Explain(int count)
+    {
+        return "\n\nTHE DIFFERENTIAL SUITE FAILED: " + count + " difference(s) between master and the 1.0.0 binaries are not in tests/Terra.Tests.Differential/IntentionalDiffs.txt." +
+               "\nA difference you did not intend is a regression: fix the code. A difference you DID intend (a new message, a new method, a fix of an old behaviour) is recorded after READING it, with ONE command:" +
+               "\n    " + RegenerateCommand + "        (dump, classify, prune, then a second unmodified run that must pass; about 20 minutes; see tests/Terra.Tests.Differential/IntentionalDiffs.md)" +
+               "\nIt stops, and leaves the lines 'unclassified' (not accepted), on a difference that no rule of tools/classify_diffs.py explains: read that one and write its rule, never silence it." +
+               "\nThe suite skips with a message when the original binaries are absent or TERRA_SKIP_DIFFERENTIAL=1 is set.";
+    }
+
     /// <summary>Returns the problems that are NOT covered by the allow-list (all of them in strict mode).</summary>
     public static List<Prob> Filter(IEnumerable<Prob> problems)
     {

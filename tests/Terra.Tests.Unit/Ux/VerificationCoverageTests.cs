@@ -87,11 +87,8 @@ public sealed class VerificationCoverageTests
 		}
 		// one numbering, no gaps: the steps of the core section run from 1 without a hole
 		var co = steps.Where(s => s.Id.StartsWith("CO-", StringComparison.Ordinal)).Select(s => int.Parse(s.Id.Substring(3), System.Globalization.CultureInfo.InvariantCulture)).ToList();
-		// (the steps CO-80 and above were added for the plan features that had none, see docs/traceability.json: they form a second block, also without a hole)
-		var first = co.Where(n => n < 80).ToList();
-		var second = co.Where(n => n >= 80).ToList();
-		Assert.Equal(Enumerable.Range(1, first.Count), first);
-		Assert.Equal(Enumerable.Range(80, second.Count), second);
+		// (the steps CO-80 and above form further blocks, each without a hole: the one rule is tests/Shared/VerificationStepBlocks.cs)
+		global::Terra.Tests.Shared.VerificationStepBlocks.AssertNoHoles("CO", co);
 		Assert.True(co.Count >= 53, "core steps: " + co.Count);
 	}
 

@@ -693,6 +693,30 @@ public sealed class TerrainLayersOp : IntentOperation
 		return Make(0.96, call);
 	}
 
+	/// <summary>The sentence that names the layers that were asked to change and did not, and why (empty when there are none).</summary>
+	internal static Bilingual LayerSkipText(IList<LayerSkip> skipped)
+	{
+		if (skipped == null || skipped.Count == 0)
+		{
+			return OpHelp.B("", "");
+		}
+		List<string> current = skipped.Where(x => x.IsCurrent).Select(x => x.Path).ToList();
+		List<string> other = skipped.Where(x => !x.IsCurrent).Select(x => x.Path).ToList();
+		string en = "";
+		string fr = "";
+		if (current.Count > 0)
+		{
+			en += " Not hidden: " + string.Join(", ", current) + " (the current layer cannot be hidden; make another layer current first).";
+			fr += " Non masqué : " + string.Join(", ", current) + " (le calque courant ne peut pas être masqué ; rendez d'abord un autre calque courant).";
+		}
+		if (other.Count > 0)
+		{
+			en += " Not changed: " + string.Join(", ", other) + " (Rhino refused the change).";
+			fr += " Non modifié : " + string.Join(", ", other) + " (Rhino a refusé la modification).";
+		}
+		return OpHelp.B(en, fr);
+	}
+
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
 		string group = call.Str("group");
@@ -710,12 +734,16 @@ public sealed class TerrainLayersOp : IntentOperation
 				{
 					return StepResult.Fail(OpHelp.B("This session cannot show or hide layers.", "Cette session ne peut pas afficher ou masquer des calques."));
 				}
-				int n = h.SetVisible(group, visible);
-				if (n <= 0)
+				List<LayerSkip> skipped = new List<LayerSkip>();
+				int n = h is ILayerIntentHostDetail detail ? detail.SetVisible(group, visible, skipped) : h.SetVisible(group, visible);
+				Bilingual why = LayerSkipText(skipped);
+				if (n <= 0 && skipped.Count == 0)
 				{
 					return StepResult.Done(0, OpHelp.B("There is no layer of that kind in this document; nothing changed.", "Il n'y a aucun calque de ce genre dans ce document ; rien n'a changé."));
 				}
-				return StepResult.Done(n, OpHelp.B(n.ToString(CultureInfo.InvariantCulture) + " layer(s) " + (visible ? "shown" : "hidden") + ".", n.ToString(CultureInfo.InvariantCulture) + " calque(s) " + (visible ? "affiché(s)" : "masqué(s)") + "."));
+				string countEn = n.ToString(CultureInfo.InvariantCulture) + " layer(s) " + (visible ? "shown" : "hidden") + ".";
+				string countFr = n.ToString(CultureInfo.InvariantCulture) + " calque(s) " + (visible ? "affiché(s)" : "masqué(s)") + ".";
+				return StepResult.Done(n, OpHelp.B(countEn + why.En, countFr + why.Fr));
 			}
 		});
 	}

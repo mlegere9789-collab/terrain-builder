@@ -602,7 +602,7 @@ internal sealed class SettingsIntentHost : ISettingsIntentHost
 }
 
 /// <summary>Shows or hides the layers of Terrain Builder by group (<see cref="LayerGroups"/> decides which layers; this only changes them). The change goes through the layer table, so the plan's own undo sees it.</summary>
-internal sealed class LayerIntentHost : ILayerIntentHost
+internal sealed class LayerIntentHost : ILayerIntentHostDetail
 {
 	private readonly RhinoDoc _doc;
 
@@ -612,6 +612,12 @@ internal sealed class LayerIntentHost : ILayerIntentHost
 	}
 
 	public int SetVisible(string group, bool visible)
+	{
+		return SetVisible(group, visible, new List<LayerSkip>());
+	}
+
+	/// <summary>Rhino does not hide the current layer, and Layers.Modify says so by returning false: the layers that did not change are named to the caller (QC10-18).</summary>
+	public int SetVisible(string group, bool visible, IList<LayerSkip> notChanged)
 	{
 		Dictionary<string, int> indexOf = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 		for (int i = 0; i < _doc.Layers.Count; i++)
@@ -623,6 +629,7 @@ internal sealed class LayerIntentHost : ILayerIntentHost
 			}
 		}
 		int changed = 0;
+		int current = _doc.Layers.CurrentLayerIndex;
 		foreach (LayerGroups.Change change in LayerGroups.Plan(group, visible, indexOf.Keys))
 		{
 			int index = indexOf[change.Path];
@@ -635,6 +642,10 @@ internal sealed class LayerIntentHost : ILayerIntentHost
 			if (_doc.Layers.Modify(layer, index, true))
 			{
 				changed++;
+			}
+			else
+			{
+				notChanged.Add(new LayerSkip(change.Path, !change.Visible && index == current));
 			}
 		}
 		_doc.Views.Redraw();

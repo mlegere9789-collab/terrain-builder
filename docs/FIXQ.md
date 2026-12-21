@@ -12,7 +12,7 @@ Branch `fixq`, from master e9f08f7. Every finding has tests that failed before t
 
 ## Results of the last run (branch head)
 
-`tests/Terra.Tests.Unit`: 7,822 tests, 0 failed, on net8.0 and (`scripts/test-net48.sh`, the net48 builds of the libraries) 7,822, 0 failed; `Terra.Tests.Golden` 93, `Terra.Tests.Property` 28, `Terra.Tests.Rhino` (structure only) 11, 0 failed. Terrain.sln builds with 0 errors for net7.0 and net48 (the Rhino, plug-in and UI layers are compiled, not run). The tests of the new code were also run once against the registry of master: 12 of the 17 tests of the first version of `Terra.Tests.FixQ` failed there (the other 5 test code that did not exist).
+`tests/Terra.Tests.Unit`: 7,822 tests, 0 failed, on net8.0 and (`scripts/test-net48.sh`, the net48 builds of the libraries) 7,822, 0 failed; `Terra.Tests.Golden` 93, `Terra.Tests.Property` 28, `Terra.Tests.Rhino` (structure only) 11 tests of which **10 passed and 1 failed** (the review QC-10 found it: the numbering guard of that project did not know the second block of owner steps from CO-80, which fix round N had allowed in the unit tests only; this sentence used to say "0 failed", which was not true; fix round T put the rule in one file, `tests/Shared/VerificationStepBlocks.cs`, used by both projects). Terrain.sln builds with 0 errors for net7.0 and net48 (the Rhino, plug-in and UI layers are compiled, not run). The tests of the new code were also run once against the registry of master: 12 of the 17 tests of the first version of `Terra.Tests.FixQ` failed there (the other 5 test code that did not exist).
 
 ## Found and fixed on the way
 
@@ -27,7 +27,7 @@ Branch `fixq`, from master e9f08f7. Every finding has tests that failed before t
 ## Limits
 
 * The Guidance Note's own worked examples of the other methods were not used: the same note could not be read (the EPSG site is not reachable here); PROJ (9.8.1, no grids) is the reference for them. A figure that was remembered and did not match the implementation to 1 cm was not used in a test (Guam, Yap, New Zealand Map Grid).
-* The Laborde inverse is a series: its round trip is open by up to 4.1 cm in Madagascar, exactly as PROJ's (`worst round trip` of the sweep).
+* The Laborde inverse is a series: its round trip is open by up to about 5 cm in Madagascar (4.1 cm on the 20 points of this round's reference, 5.14 cm on the 200 random points of the independent review QC-10; PROJ's own round trip on the same points is the same 5.14 cm: the inverse of the method is a series) (`worst round trip` of the sweep).
 * The azimuthal equidistant is singular at the antipode of its centre, as the projection is; a point within a fraction of a degree of it is answered by the root finder, which cannot fail to converge, but the azimuth of such a point is ill-conditioned by nature.
 * Near-antipodal and near-equatorial lines are answered by `GeodesicSolver` to 1 micrometre in the 1,152 test lines; no claim is made beyond them.
 * The registry file differs from the committed one in its compressed bytes (the compressor of this machine), not in its content: the decompressed JSON of the regeneration without the change equals the committed file, byte for byte.
