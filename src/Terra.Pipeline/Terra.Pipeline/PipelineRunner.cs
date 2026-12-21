@@ -625,7 +625,7 @@ public static class PipelineRunner
 			ModelCrs.RequireNamed(elevationSource.Info.Horizontal);
 			string horizontal = elevationSource.Info.Horizontal;
 			// the heights that are converted to ellipsoidal ones are those of the height system of the model that served the place (a national model or the world geoid that come with Terra); with a grid the person gives, the height system the data state
-			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? ((applied.Converted != null) ? (HeightGrid.IsShipped(applied.Converted.Model.Name) ? applied.Converted.Model.VerticalCrsId : statedVertical) : statedVertical) : elevationSource.Info.Vertical);
+			string vertical = ((job2.Height.Mode == HeightMode.GeoidToEllipsoidal) ? ((applied.Converted != null) ? (HeightGrid.IsShipped(applied.Converted.Model.Name) ? applied.Converted.Model.VerticalCrsId : statedVertical) : statedVertical) : elevationSource.Info.Vertical);
 			HeightMode mode = job2.Height.Mode;
 			double offset = job2.Height.Offset;
 			string model = applied.Converted?.Model.Name;
@@ -685,7 +685,7 @@ public static class PipelineRunner
 			{
 				res.Messages.Add(Messages.W305(res.OriginDistanceKm));
 			}
-			res.Messages.AddRange(applied.Messages.Where((Msg m) => m.Severity != 0 || job2.Height.Mode != HeightMode.Ign69AsSupplied));
+			res.Messages.AddRange(applied.Messages.Where((Msg m) => m.Severity != 0 || job2.Height.Mode != HeightMode.AsSupplied));
 			res.Log.Add("heights", applied.Description + ((applied.Converted != null && applied.Converted.Model is HeightGrid heightGrid && heightGrid.Sha256.Length > 0) ? ("; grid sha256 " + heightGrid.Sha256.Substring(0, 16)) : ""));
 			res.Messages.AddRange(list2);
 			ImageryStage.Resolve(res, progress2);

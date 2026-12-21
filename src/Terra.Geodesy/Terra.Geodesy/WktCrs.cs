@@ -210,7 +210,9 @@ public static class WktCrs
 		WktNode wktNode3 = geo.Child("PRIMEM", "PRIMEMERIDIAN") ?? wktNode?.Child("PRIMEM", "PRIMEMERIDIAN");
 		if (wktNode3 != null)
 		{
-			primeMeridianDeg = wktNode3.Number(1).GetValueOrDefault() * AngleUnitDeg(wktNode3, angleUnitDeg);
+			// WKT1 as GDAL, PROJ and ESRI write it states the prime meridian in DEGREES whatever the unit of the geographic system (a grad system has PRIMEM["Paris",2.33722917]); WKT2 gives its own unit
+			double pmDefault = geo.Name.Equals("GEOGCS", StringComparison.OrdinalIgnoreCase) ? 1.0 : angleUnitDeg;
+			primeMeridianDeg = wktNode3.Number(1).GetValueOrDefault() * AngleUnitDeg(wktNode3, pmDefault);
 		}
 		string text = wktNode?.Text() ?? geo.Text();
 		HelmertShift helmertShift = null;
@@ -264,6 +266,20 @@ public static class WktCrs
 			if (text2.Contains("nouvelletriangulationfrancaise") || text2 == "ntf" || text2.Contains("ntf"))
 			{
 				return GeodeticDatum.Ntf.ToWgs84;
+			}
+			// no identifier in the definition: the datum NAME (EPSG or ESRI spelling) says which registry datum it is, and with it the shift to WGS 84 (QC-11 M-4)
+			string datumCode = CrsNames.DatumCode(datumName);
+			if (datumCode.Length > 0)
+			{
+				foreach (KeyValuePair<string, System.Text.Json.JsonElement> g in CrsRegistry.GeographicEntries())
+				{
+					if (g.Value.TryGetProperty("dc", out System.Text.Json.JsonElement dc) && dc.ValueKind == System.Text.Json.JsonValueKind.String && dc.GetString() == datumCode
+						&& CrsRegistry.TryGet("EPSG:" + g.Key, out ICrs named) && named is GeographicCrs namedGeo && Math.Abs(namedGeo.Datum.Ellipsoid.A - ell.A) < 0.001 && (namedGeo.Datum.ToWgs84 != null || namedGeo.Datum.Operations != null))
+					{
+						operations = namedGeo.Datum.Operations;
+						return namedGeo.Datum.ToWgs84;
+					}
+				}
 			}
 			if (ell.Equals(Ellipsoid.Grs80))
 			{
@@ -365,6 +381,7 @@ public static class WktCrs
 			return "alpha";
 		case "rectifiedgridangle":
 		case "anglefromrectifiedtoskewgrid":
+		case "xyplanerotation":
 			return "gamma";
 		default:
 			return null;
@@ -399,6 +416,11 @@ public static class WktCrs
 		foreach (WktNode item in enumerable)
 		{
 			string text2 = Canon(item.Text());
+			// Lambert conic conformal 1SP variant B has TWO latitudes: the natural origin (the standard parallel) and the false origin (where the grid starts); both used to read as the latitude of origin
+			if (text2 == "lat_0" && Norm(item.Text()) == "latitudeofnaturalorigin" && (MethodKey(text) == "lambertconicconformal1spvariantb" || MethodKey(text) == "lambertconformalconic1spvariantb"))
+			{
+				text2 = "lat_1";
+			}
 			if (text2 == null)
 			{
 				if (!(Norm(item.Text()) == "auxiliaryspheretype"))
@@ -436,11 +458,11 @@ public static class WktCrs
 		case "lambertconformalconic2sp":
 		case "lambertconicconformal2sp":
 		case "lambertconicconformal2spbelgium":
+		case "lambertconformalconic2spbelgium":
 			text5 = "lcc";
 			break;
 		case "lambertconformalconic1sp":
 		case "lambertconicconformal1sp":
-		case "lambertconicconformal1spvariantb":
 		{
 			text5 = "lcc";
 			if (dictionary.TryGetValue("lat_0", out var value3))
@@ -450,6 +472,12 @@ public static class WktCrs
 			dictionary.Remove("lat_2");
 			break;
 		}
+		case "lambertconicconformal1spvariantb":
+		case "lambertconformalconic1spvariantb":
+			// the standard parallel is the latitude of the natural origin (read above as lat_1), the grid starts at the false origin (lat_0)
+			text5 = "lcc";
+			dictionary.Remove("lat_2");
+			break;
 		case "lambertconicconformalwestorientated":
 		{
 			text5 = "lcc";
@@ -487,7 +515,19 @@ public static class WktCrs
 			break;
 		case "albersequalarea":
 		case "albersconicequalarea":
+		case "albers":
 			text5 = "aea";
+			break;
+		case "polyconic":
+		case "americanpolyconic":
+			text5 = "poly";
+			break;
+		case "equalearth":
+			text5 = "eqearth";
+			break;
+		case "behrmann":
+			text5 = "cea";
+			dictionary["lat_ts"] = 30.0;
 			break;
 		case "polarstereographicvarianta":
 			text5 = "stere";
@@ -545,6 +585,7 @@ public static class WktCrs
 			}
 			break;
 		case "cassinisoldner":
+		case "cassini":
 			text5 = "cass";
 			break;
 		case "cylindricalequalarea":
@@ -560,11 +601,14 @@ public static class WktCrs
 		}
 		case "hotineobliquemercator":
 		case "hotineobliquemercatorvarianta":
+		case "hotineobliquemercatorazimuthnaturalorigin":
+		case "rectifiedskeworthomorphicnaturalorigin":
 			text5 = "omerc";
 			dictionary["no_uoff"] = 1.0;
 			MoveLon(dictionary);
 			break;
 		case "hotineobliquemercatorazimuthcenter":
+		case "rectifiedskeworthomorphiccenter":
 		case "obliquemercator":
 		case "hotineobliquemercatorvariantb":
 			text5 = "omerc";

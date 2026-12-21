@@ -24,7 +24,7 @@ public static class HeightHandling
 			throw new TerraException(GeodesyMessages.E342("the constant offset is not a finite number"));
 		}
 		string text = ((o.Offset != 0.0) ? (", constant offset " + o.Offset.ToString("0.###", CultureInfo.InvariantCulture) + " m added") : "");
-		if (o.Mode == HeightMode.Ign69AsSupplied)
+		if (o.Mode == HeightMode.AsSupplied)
 		{
 			string vertical = source.Info.Vertical ?? "";
 			string text2 = ((vertical == "EPSG:5720") ? "IGN69 normal altitudes used as supplied" : ((vertical == "EPSG:5721") ? "IGN78 normal altitudes used as supplied" : ("heights used as supplied (" + ((vertical.Length > 0) ? ("vertical system " + vertical) : "vertical reference not stated") + ")"))) + text;
@@ -90,7 +90,7 @@ public static class HeightHandling
 		{
 			heightGrid.Interpolation = (o.Bicubic ? GridInterpolation.Bicubic : GridInterpolation.Bilinear);
 		}
-		bool flag = o.Mode == HeightMode.EllipsoidalToIgn69;
+		bool flag = o.Mode == HeightMode.EllipsoidalToGeoid;
 		ConvertedElevationSource convertedElevationSource = new ConvertedElevationSource(source, heightModel, flag, flag ? text3 : "EPSG:9781");
 		RequireCoverage(convertedElevationSource, heightModel, source.Info, aoi);
 		string system = (text3 == "EPSG:5721") ? "IGN78 (Corsica)" : ((text3 == "EPSG:5720") ? "IGN69" : ((text3 == HeightModels.WorldVerticalCrsId) ? "EGM96" : "orthometric"));

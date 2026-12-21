@@ -165,10 +165,10 @@ public sealed class RemainingFixesTests
 	[Fact]
 	public void TheTextOnTheDrawingFollowsTheLanguageAndNamesNoCountryByDefault()
 	{
-		var generic = new DatumContext("EPSG:32631", "EPSG:5773", HeightMode.Ign69AsSupplied, 0.0);
-		var shifted = new DatumContext("EPSG:32631", "EPSG:5773", HeightMode.Ign69AsSupplied, 1.5);
-		var france = new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.Ign69AsSupplied, 0.0);
-		var ellips = new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.Ign69ToEllipsoidal, -0.25);
+		var generic = new DatumContext("EPSG:32631", "EPSG:5773", HeightMode.AsSupplied, 0.0);
+		var shifted = new DatumContext("EPSG:32631", "EPSG:5773", HeightMode.AsSupplied, 1.5);
+		var france = new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.AsSupplied, 0.0);
+		var ellips = new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.GeoidToEllipsoidal, -0.25);
 		WithLanguage(false, () =>
 		{
 			Assert.Equal("altitudes EPSG:5773", AnnotationText.Vertical(generic));

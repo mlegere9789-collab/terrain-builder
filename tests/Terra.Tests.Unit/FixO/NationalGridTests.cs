@@ -298,7 +298,7 @@ public sealed class NationalGridTests
 			(double lon, double lat) = ModelCrs.ToLonLat("EPSG:32614", x + 10, y + 10);
 			Assert.InRange(lon, -99.5, -98.9);
 			var aoi = Aoi.Rect(x + 4, y + 4, x + 16, y + 16);
-			var o = new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69 };
+			var o = new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid };
 			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(o, Heights("EPSG:32614", "EPSG:5703", x, y), aoi));
 			Assert.Equal("E342", ex.Msg.Code);
 			Assert.Contains("mx_inegi_ggm10.tif", ex.Msg.Evidence);
@@ -328,16 +328,16 @@ public sealed class NationalGridTests
 			(double x, double y) = (360000.0, 6340000.0);   // Valparaiso, UTM 19 south
 			var aoi = Aoi.Rect(x + 4, y + 4, x + 16, y + 16);
 			// a national system with no grid for Chile: refused, and EGM96 offered by name
-			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69 }, Heights("EPSG:32719", "EPSG:5703", x, y), aoi));
+			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid }, Heights("EPSG:32719", "EPSG:5703", x, y), aoi));
 			Assert.Equal("E342", ex.Msg.Code);
 			Assert.Contains("choose EGM96", ex.Msg.Evidence);
 			// chosen by name it is used and the description says it is an approximation
-			var named = new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69, Grid = "EGM96" };
+			var named = new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid, Grid = "EGM96" };
 			HeightHandling.Applied applied = HeightHandling.Apply(named, Heights("EPSG:32719", "EPSG:5703", x, y), aoi);
 			Assert.Contains("approximation of EPSG:5703", applied.Description);
 			Assert.Equal("EPSG:5773", applied.Source.Info.Vertical);
 			// a catalogue file name that is not downloaded is named, with its size
-			var notYet = new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69, Grid = "us_noaa_g2018u0.tif" };
+			var notYet = new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid, Grid = "us_noaa_g2018u0.tif" };
 			var ex2 = Assert.Throws<TerraException>(() => HeightHandling.Apply(notYet, Heights("EPSG:32719", "", x, y), aoi));
 			Assert.Contains("has not been downloaded", ex2.Msg.Evidence);
 			Assert.Contains("cdn.proj.org", ex2.Msg.Evidence);

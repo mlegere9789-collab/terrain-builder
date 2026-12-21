@@ -27,8 +27,8 @@ public sealed class HeightModeNeutralTests
 	}
 
 	[Theory]
-	[InlineData("EllipsoidalToIgn69")]
-	[InlineData("Ign69ToEllipsoidal")]
+	[InlineData("EllipsoidalToGeoid")]
+	[InlineData("GeoidToEllipsoidal")]
 	public void AConversionOnDataElsewhereWorksWithTheWorldGeoidAndNamesNoFrenchGrid(string mode)
 	{
 		var r = BuildWith(mode);
@@ -44,7 +44,7 @@ public sealed class HeightModeNeutralTests
 	[Fact]
 	public void TheFrenchRunSaysTheSameInFrench()
 	{
-		var r = BuildWith("EllipsoidalToIgn69", "fr");
+		var r = BuildWith("EllipsoidalToGeoid", "fr");
 		string all = r.Out + r.Err;
 		Assert.True(r.Code == 0, all);
 		Assert.DoesNotContain("E342", all);
@@ -61,20 +61,20 @@ public sealed class HeightModeNeutralTests
 			foreach (bool fr in new[] { false, true })
 			{
 				Localization.French = fr;
-				string asIs = ChoiceLabels.Text("Height.Mode", "Ign69AsSupplied");
-				string toAlt = ChoiceLabels.Text("Height.Mode", "EllipsoidalToIgn69");
-				string toEll = ChoiceLabels.Text("Height.Mode", "Ign69ToEllipsoidal");
+				string asIs = ChoiceLabels.Text("Height.Mode", "AsSupplied");
+				string toAlt = ChoiceLabels.Text("Height.Mode", "EllipsoidalToGeoid");
+				string toEll = ChoiceLabels.Text("Height.Mode", "GeoidToEllipsoidal");
 				// the plain choice is neutral
 				Assert.DoesNotContain("IGN", asIs);
-				Assert.NotEqual(OptionNames.Humanize("Ign69AsSupplied"), asIs);
+				Assert.NotEqual(OptionNames.Humanize("AsSupplied"), asIs);
 				// the two conversions say that the model is chosen by the place, and name the world model; no country is named
 				foreach (string label in new[] { toAlt, toEll })
 				{
 					Assert.DoesNotContain("France", label);
 					Assert.DoesNotContain("IGN", label);
 					Assert.Contains("EGM96", label);
-					Assert.NotEqual(OptionNames.Humanize("EllipsoidalToIgn69"), label);
-					Assert.NotEqual(OptionNames.Humanize("Ign69ToEllipsoidal"), label);
+					Assert.NotEqual(OptionNames.Humanize("EllipsoidalToGeoid"), label);
+					Assert.NotEqual(OptionNames.Humanize("GeoidToEllipsoidal"), label);
 				}
 				Assert.NotEqual(toAlt, toEll);
 			}

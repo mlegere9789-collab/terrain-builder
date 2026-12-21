@@ -13,7 +13,7 @@ public static class AnnotationText
 	public static string Vertical(DatumContext datum)
 	{
 		string offset = datum.Offset != 0.0 ? Localization.F("ann.vert.offset", datum.Offset.ToString("+0.###;-0.###", CultureInfo.InvariantCulture)) : "";
-		if (datum.Mode != HeightMode.Ign69ToEllipsoidal)
+		if (datum.Mode != HeightMode.GeoidToEllipsoidal)
 		{
 			string vertical = (datum.Vertical ?? "").Contains("5720") ? "IGN69 (EPSG:5720)" : (datum.Vertical ?? "");
 			return Localization.F("ann.vert.alt", vertical, offset);
