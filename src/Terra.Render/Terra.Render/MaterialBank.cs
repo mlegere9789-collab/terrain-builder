@@ -168,7 +168,7 @@ public sealed class MaterialBank
 			TerraId = pm.Id,
 			Metallic = pm.Metallic,
 			Roughness = pm.Roughness,
-			Ior = pm.Ior,
+			Ior = Mat.MaterialIor.Effective(pm.Ior),
 			Transmission = Rm.Sat(pm.Transparency),
 			Thin = pm.Category == Mat.MaterialCategory.Glass || pm.Category == Mat.MaterialCategory.Water || pm.Transparency > 0.0,
 			NormalScale = Math.Min(pm.Relief, 3.0),
