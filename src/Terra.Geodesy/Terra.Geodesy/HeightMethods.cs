@@ -128,6 +128,21 @@ public static class HeightMethods
 		return new HeightMethod { Id = id, Name = name, VerticalCrs = vertical, VerticalName = vname, Scope = scope, Country = country, AccuracyM = acc, AccuracyKind = kind, Status = HeightMethodStatus.Bundled };
 	}
 
+	/// <summary>"built in", "ready (already downloaded)" or "needs a download of N MB (with your consent)", in the language asked.</summary>
+	public static string StatusText(HeightMethod m, bool french)
+	{
+		IReadOnlyDictionary<string, string> t = Terra.Core.Localization.Table(french ? "fr" : "en");
+		switch (m.Status)
+		{
+		case HeightMethodStatus.Bundled:
+			return t["cli.grids.status.bundled"];
+		case HeightMethodStatus.Ready:
+			return t["cli.grids.status.ready"];
+		default:
+			return string.Format(CultureInfo.InvariantCulture, t["cli.grids.status.download"], (m.Bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture));
+		}
+	}
+
 	/// <summary>Every method that covers the place, the one the program picks first at the top: a national grid that comes with the program or is already downloaded, then the world geoid EGM96 (built in), then the downloadable ones (best accuracy first).</summary>
 	public static IReadOnlyList<HeightMethod> ForPlace(double lonDeg, double latDeg)
 	{

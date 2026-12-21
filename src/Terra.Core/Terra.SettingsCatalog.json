@@ -2500,6 +2500,35 @@
    }
   },
   {
+   "path": "Sun.SeriesRenderer",
+   "step": "Build",
+   "tier": "more",
+   "en": {
+    "label": "Renderer of the series pictures",
+    "tip": "Which renderer makes the pictures of a light series: the one of Rhino, or the Terra path tracer, which needs no Rhino renderer. The Terra one is processor rendering: it takes seconds to minutes per picture, and shows the sky, the sun, the trees and the snow of the place and moment.",
+    "keywords": [
+     "series",
+     "renderer",
+     "terra",
+     "path tracer",
+     "pictures",
+     "lighting"
+    ]
+   },
+   "fr": {
+    "label": "Moteur de rendu des images de la série",
+    "tip": "Quel moteur fait les images d'une série d'éclairages : celui de Rhino, ou le moteur Terra (tracé de chemins), qui n'a pas besoin du moteur de Rhino. Celui de Terra calcule sur le processeur : de quelques secondes à quelques minutes par image, avec le ciel, le soleil, les arbres et la neige du lieu et du moment.",
+    "keywords": [
+     "série",
+     "moteur",
+     "terra",
+     "tracé de chemins",
+     "images",
+     "éclairage"
+    ]
+   }
+  },
+  {
    "path": "Sun.ImageWidth",
    "step": "Model.Style",
    "tier": "more",

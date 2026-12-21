@@ -18,6 +18,9 @@ public abstract class RenderCommandBase : TerraCommand
 {
 	protected abstract RenderAction DefaultAction { get; }
 
+	/// <summary>True for a command that asks nothing and runs with the saved settings (the one-click realistic view).</summary>
+	protected virtual bool OneClick => false;
+
 	protected override Result Execute(RhinoDoc doc, RunMode mode)
 	{
 		Loc.French = Help.French;
@@ -25,6 +28,12 @@ public abstract class RenderCommandBase : TerraCommand
 		RenderOptions o = job.Render;
 		SunOptions sun = job.Sun;
 		RenderAction action = DefaultAction;
+		if (OneClick)
+		{
+			Result done = RenderActions.Run(doc, action, o, sun);
+			TerraPlugin.Instance.SaveDefaults(job);
+			return done;
+		}
 		if (Ui.Scripted)
 		{
 			var get = new GetOption();
@@ -116,4 +125,22 @@ public sealed class TerrainLodView : RenderCommandBase
 	public override string EnglishName => "TerrainLodView";
 
 	protected override RenderAction DefaultAction => RenderAction.LodView;
+}
+
+/// <summary>A picture of the active Rhino view that gets sharper while you look at it: it starts again when you move the view or change the sun, and it is progressive rendering on the processor, not a real-time engine.</summary>
+public sealed class TerrainRenderLive : RenderCommandBase
+{
+	public override string EnglishName => "TerrainRenderLive";
+
+	protected override RenderAction DefaultAction => RenderAction.Live;
+}
+
+/// <summary>One click: the sun for the place and the date, a clean sky, automatic exposure and textures, the Rhino view in that light and the live picture.</summary>
+public sealed class TerrainRealistic : RenderCommandBase
+{
+	public override string EnglishName => "TerrainRealistic";
+
+	protected override RenderAction DefaultAction => RenderAction.Realistic;
+
+	protected override bool OneClick => true;
 }

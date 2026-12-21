@@ -317,6 +317,8 @@ Every setting has a plain label and a tip in both languages. The common ones are
 | `TerrainExportScene` | The model as a GLB, glTF, USDZ or USDA file |
 | `TerrainLook` | The sun and sky of a moment in the Rhino file, shown Rendered or Raytraced |
 | `TerrainLodView` | Colour every object by the level of detail the render would give it |
+| `TerrainRenderLive` | A picture of the active Rhino view that gets sharper while you look (progressive rendering on the processor) |
+| `TerrainRealistic` | One click: the sun for the place and the date, a clean sky, automatic exposure, then the live picture |
 | `TerrainDo` | Say what you want in plain English or French; a plan is shown first and applied only after you confirm |
 
 ### Checks and developer tools {#commands-tools}

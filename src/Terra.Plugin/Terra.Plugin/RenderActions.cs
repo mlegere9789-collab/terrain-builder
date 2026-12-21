@@ -39,7 +39,7 @@ internal static class RenderActions
 		return Loc.F("render.time." + unit, Rm.Inv(v, "0.#"));
 	}
 
-	private static List<RhinoObject> Targets(RhinoDoc doc)
+	internal static List<RhinoObject> Targets(RhinoDoc doc)
 	{
 		List<RhinoObject> selected = doc.Objects.GetSelectedObjects(false, false).Where(o => o.ObjectType != ObjectType.Annotation).ToList();
 		return selected.Count > 0 ? selected : RhinoRenderScene.Visible(doc).ToList();
@@ -83,8 +83,41 @@ internal static class RenderActions
 			case RenderAction.Export: return Export(doc, o, place);
 			case RenderAction.Animation: return Animation(doc, o, place);
 			case RenderAction.LodView: return LodView(doc, o, place);
+			case RenderAction.Live: return LiveRender.Open(doc, o, place);
+			case RenderAction.Realistic: return Realistic(doc, o, sun, site);
 			default: return Image(doc, o, place);
 		}
+	}
+
+	/// <summary>
+	/// The one-click realistic view: the options of RealisticPreset, the sun for the place and the date (a warm afternoon sun about 40 degrees high where the sun gets that high), the Rhino view in that light (as TerrainLook) and the live picture.
+	/// Nothing is asked: the place and the date come from the model and the settings.
+	/// </summary>
+	private static Result Realistic(RhinoDoc doc, RenderOptions o, SunOptions sun, SiteInputs site)
+	{
+		RealisticPreset.Apply(o);
+		SunSite s = SunSiteResolver.Resolve(site);
+		if (!s.Ok)
+		{
+			Say(s.Error.ToString());
+			return Result.Failure;
+		}
+		SunInput.Parsed p = SunInput.Read(sun, DateTime.Today);
+		if (!p.Ok)
+		{
+			Say(p.Error.ToString());
+			return Result.Failure;
+		}
+		RealisticLight light = RealisticPreset.PickLight(s, p.Date);
+		sun.Time = light.Local.ToString("HH:mm", CultureInfo.InvariantCulture);
+		PlaceRequest place = RenderSetup.PlaceOf(s, light.Local, o);
+		Say(Loc.F(light.SunIsUp ? "realistic.picked" : "realistic.nosun", p.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), sun.Time, Rm.Inv(light.ElevationDeg, "0.#")));
+		Result look = Look(doc, o, site, place);
+		if (look != Result.Success)
+		{
+			return look;
+		}
+		return LiveRender.Open(doc, o, place);
 	}
 
 	private static double ViewAspect(RhinoDoc doc)

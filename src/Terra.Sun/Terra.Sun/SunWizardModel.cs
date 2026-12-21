@@ -59,7 +59,7 @@ public sealed class SunWizardModel
 			case SunAction.Shadows: return new[] { "CellSize", "Supersample" };
 			case SunAction.Hours: return new[] { "FirstDate", "LastDate", "DayStride", "StepMinutes", "MinElevationDeg", "FromHour", "ToHour", "Surfaces", "SampleSpacing" };
 			case SunAction.Restore: return new string[0];
-			default: return new[] { "SeriesKind", "SeriesCount", "SeriesMinutes", "SeriesTimes", "ImageWidth", "ImageHeight" };
+			default: return new[] { "SeriesKind", "SeriesCount", "SeriesMinutes", "SeriesTimes", "SeriesRenderer", "ImageWidth", "ImageHeight" };
 		}
 	}
 
@@ -68,10 +68,10 @@ public sealed class SunWizardModel
 	{
 		switch (k)
 		{
-			case SunSeriesKind.EqualSteps: return new[] { "SeriesKind", "SeriesCount", "ImageWidth", "ImageHeight" };
-			case SunSeriesKind.EveryMinutes: return new[] { "SeriesKind", "SeriesMinutes", "ImageWidth", "ImageHeight" };
-			case SunSeriesKind.ClockTimes: return new[] { "SeriesKind", "SeriesTimes", "ImageWidth", "ImageHeight" };
-			default: return new[] { "SeriesKind", "ImageWidth", "ImageHeight" };
+			case SunSeriesKind.EqualSteps: return new[] { "SeriesKind", "SeriesCount", "SeriesRenderer", "ImageWidth", "ImageHeight" };
+			case SunSeriesKind.EveryMinutes: return new[] { "SeriesKind", "SeriesMinutes", "SeriesRenderer", "ImageWidth", "ImageHeight" };
+			case SunSeriesKind.ClockTimes: return new[] { "SeriesKind", "SeriesTimes", "SeriesRenderer", "ImageWidth", "ImageHeight" };
+			default: return new[] { "SeriesKind", "SeriesRenderer", "ImageWidth", "ImageHeight" };
 		}
 	}
 

@@ -6601,6 +6601,59 @@
     "Terra.Tests.FixO.EnvAutoFetchTests.TheSameSiteIsFetchedOncePerSessionAndAgainWhenTheSiteOrTheTopicsChange",
     "Terra.Tests.FixO.EnvAutoFetchTests.TheSettingsMessagesAndTheWizardAreWiredInBothLanguages"
    ]
+  },
+  {
+   "id": "FFIXO-11",
+   "module": "FIX-O",
+   "feature": "ADD6: progressive CPU picture (live preview core): sample schedule, reduction ladder, pass sizing, centre-out blocks, restart rules table (camera/sun restart, exposure redraws, geometry rebuilds), accumulation, cancel, determinism",
+   "tests": [
+    "Terra.Tests.FixO.ProgressiveRenderTests.ABigPictureShowsAReducedPreviewFirst",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ACameraOrSunChangeRestartsAnExposureChangeOnlyRedrawsAndAGeometryChangeRebuilds",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ACancelledPassChangesNothingAndTheSameSeedGivesTheSamePicture",
+    "Terra.Tests.FixO.ProgressiveRenderTests.MoreSamplesMakeAQuieterPicture",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheBlocksAreShownFromTheMiddleOutAndEveryBlockOnce",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheLadderShowsAReducedPictureFirstOnlyWhenTheReducedPictureIsBigEnough",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ThePassSizeFollowsTheTimeOfTheLastPassAndNeverRunsAway",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ThePictureImprovesPassByPassAndEndsOnTheTargetWithAPlausibleBrightness",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheRestartRulesFollowOneTable",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheScheduleStartsQuicklyDoublesAndEndsExactlyOnTheTarget"
+   ]
+  },
+  {
+   "id": "FFIXO-12",
+   "module": "FIX-O",
+   "feature": "ADD6/ADD3: one-click realistic view (afternoon sun near 40 degrees where it gets that high, else the highest; polar night said plainly; clean sky, auto exposure, textures, seasons); the sun series can use the Terra renderer; live window and commands wired EN+FR",
+   "tests": [
+    "Terra.Tests.FixO.RealisticPresetTests.InThePolarNightTheAnswerSaysTheSunDoesNotRiseAndChoosesTheHighestMoment",
+    "Terra.Tests.FixO.RealisticPresetTests.TheLightIsTheAfternoonSunNear40DegreesWhereTheSunGetsThatHighOtherwiseTheHighest",
+    "Terra.Tests.FixO.RealisticPresetTests.TheOptionsOfThePresetAreCleanSkyAutomaticExposureTexturesAndSeasons",
+    "Terra.Tests.FixO.RealisticPresetTests.TheSeriesCanBeMadeByTheTerraRendererAndTheLiveWindowAndRealisticViewAreWiredInBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXO-13",
+   "module": "FIX-O",
+   "feature": "A1.b: automatic tile finding from INSPIRE download feeds (ATOM): a real PDOK feed (CC0) cut to sheets, georss footprints, two levels, loop and depth limits, no footprint warning, XML and DOCTYPE refusal, foreign hosts, online switch; two new NL providers",
+   "tests": [
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.AFeedOfFeedsIsFollowedOneLevelAndTheGeorssFootprintsFilterTheEntries",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.AFeedThatIsNotXmlOrCarriesADoctypeIsRefusedWithE1045AndAForeignHostIsNeverAsked",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.AnAreaOutsideTheFeedAndOutsideTheCountryFindsNothingAndSaysWhy",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.EntriesWithNoFootprintAreListedWithAWarningAndALoopOrADeepFeedIsStopped",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.TheNewProvidersAreRecordedWithTheirLicenceCreditAndHonestCheckedLine",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.TheRealPdokFeedGivesTheSheetsOfTheAreaWithTheirSizeAndFootprint",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.WithoutTheOnlineSwitchNothingIsRequested"
+   ]
+  },
+  {
+   "id": "FFIXO-14",
+   "module": "FIX-O",
+   "feature": "Fix round O documents: every provider listed once with what is automatic and what was never contacted; verification steps CO-67 to CO-72; message codes inside 1190-1209; the height and render documents state the limits",
+   "tests": [
+    "Terra.Tests.FixO.FixODocsTests.TheHeightDocumentSaysWhatEgm96CanDoAndWhatItCannotAndNamesTheCatalogueCountries",
+    "Terra.Tests.FixO.FixODocsTests.TheNewMessageCodesStayInsideTheAllocatedRangeAndAreListed",
+    "Terra.Tests.FixO.FixODocsTests.TheProviderDocumentNamesEveryProviderOnceAndSaysWhatWasNeverContacted",
+    "Terra.Tests.FixO.FixODocsTests.TheVerificationStepsOfThisRoundAreCo67ToCo72AndTheirTextsAreInTheDocument"
+   ]
   }
  ]
 }

@@ -36,15 +36,7 @@ public static class GridsCli
 
 	public static string StatusText(HeightMethod m, bool fr)
 	{
-		switch (m.Status)
-		{
-		case HeightMethodStatus.Bundled:
-			return Localization.Table(fr ? "fr" : "en")["cli.grids.status.bundled"];
-		case HeightMethodStatus.Ready:
-			return Localization.Table(fr ? "fr" : "en")["cli.grids.status.ready"];
-		default:
-			return string.Format(Inv, Localization.Table(fr ? "fr" : "en")["cli.grids.status.download"], (m.Bytes / 1048576.0).ToString("0.0", Inv));
-		}
+		return HeightMethods.StatusText(m, fr);
 	}
 
 	/// <summary>The lines of the list of methods for a place, in the language asked.</summary>

@@ -11,6 +11,8 @@ Terrain Builder dessine le modèle comme le montrerait une photographie : le sol
 | `TerrainExportScene` | Le modèle en fichier GLB, glTF, USDZ ou USDA (matériaux, soleil, caméra, animation en option) |
 | `TerrainLook` | Place le soleil et le ciel du moment choisi dans le fichier Rhino et affiche la vue en Rendu ou en Lancer de rayons |
 | `TerrainLodView` | Colore chaque objet selon le niveau de détail que le rendu lui donnerait depuis cette vue |
+| `TerrainRenderLive` | Une image de la vue Rhino active qui s'affine pendant que vous la regardez (progressive, sur le processeur) |
+| `TerrainRealistic` | Un clic : le soleil du lieu et de la date, un ciel dégagé, l'exposition automatique, puis l'image vivante |
 
 **Démarrage rapide.** Lancez `TerrainRenderImage`. L'étape 1 demande le lieu et le moment (les mêmes questions que `TerrainSun` : *Auto* prend le lieu dans le point d'ancrage terrestre de Rhino ou dans le modèle Terrain Builder, ou saisissez latitude et longitude ; le fuseau horaire est trouvé pour vous). L'étape 2 demande ce qu'il faut faire. L'étape 3 montre la *Qualité* avec la durée estimée avant le départ : *Brouillon* prend de quelques secondes à une minute et reste un peu granuleux, *Bon* convient à la plupart des images, *Excellent* est pour l'image finale et peut prendre une heure pour une grande image. *Retour* revient d'une étape et *Quitter* ferme sans rien faire. L'image est enregistrée en PNG dans le dossier `TerrainBuilder-render` à côté du fichier Rhino et s'ouvre dans votre programme d'images. Exemple : Berne le 21 juin à 15 h donne un soleil haut au sud et des ombres courtes ; Valparaiso le 21 juin à 15 h donne un soleil bas au nord et de longues ombres, car juin est l'hiver là-bas.
 

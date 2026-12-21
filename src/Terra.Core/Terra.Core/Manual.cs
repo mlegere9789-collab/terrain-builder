@@ -62,6 +62,8 @@ public static class Manual
 		["TerrainExportScene"] = "render",
 		["TerrainLook"] = "render",
 		["TerrainLodView"] = "render",
+		["TerrainRenderLive"] = "render",
+		["TerrainRealistic"] = "render",
 		["TerrainDo"] = "natural-language"
 	};
 

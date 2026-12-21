@@ -78,3 +78,10 @@ Première version. Les 174 identifiants de fonctions du cahier des charges sont 
 - Sans interface : outil en ligne de commande `terra`, exécution par lots et service HTTP local.
 
 Les mises à jour arrivent par le gestionnaire de paquets de Rhino (Yak). Les travaux enregistrés par les versions précédentes s'ouvrent et sont mis à niveau automatiquement.
+
+## 1.0.1 : Tour de corrections O : altitudes partout, données du site, image vivante
+
+- **Les altitudes fonctionnent pour tout lieu de la Terre.** Le géoïde mondial EGM96 (NGA, grille de 15 minutes d'arc, domaine public, précision d'environ 0,5 à 1 m) est livré avec le module : la conversion entre hauteurs ellipsoïdales et altitudes marche partout sans rien fournir ; une grille nationale est choisie selon le lieu là où elle est livrée (France) ou proposée par le catalogue de 163 grilles nationales de 31 pays, téléchargée seulement avec votre accord depuis cdn.proj.org et vérifiée par son SHA-256. `terra grids`, `terra height --list` et l'option *Méthode* de `TerrainHeights` ne montrent que ce qui s'applique au lieu, avec la précision que donne la source.
+- **Données du site après une construction.** *Récupérer les données du site automatiquement* : désactivé tant que vous n'avez pas accepté une fois ; ensuite le rapport de site est écrit après chaque construction. La zone climatique hors ligne est lue sur une carte mondiale livrée (Valparaiso est Csb), jamais devinée d'après la latitude.
+- **Une image vivante.** `TerrainRenderLive` et `TerrainRealistic` (rendu progressif sur le processeur ; pas un moteur temps réel), et la série d'éclairages peut utiliser le moteur Terra.
+- **Tous les pays.** `terra download` et `terra imagery` lisent la boîte dans le système de coordonnées que vous nommez et laissent le lieu choisir le fournisseur ; l'auto-test construit dans un fuseau UTM ; les flux de téléchargement INSPIRE (ATOM) trouvent les feuilles automatiquement (les Pays-Bas d'abord).

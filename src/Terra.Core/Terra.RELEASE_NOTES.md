@@ -78,3 +78,10 @@ First release. All 174 feature IDs of the specification are implemented in code;
 - Headless: `terra` command-line tool, batch runner and local HTTP service.
 
 Updates arrive through Rhino's package manager (Yak). Jobs saved by earlier builds open and are upgraded automatically.
+
+## 1.0.1: Fix round O: heights anywhere, site data, live picture
+
+- **Heights work for any place on Earth.** The world geoid EGM96 (NGA, 15 arc-minute grid, public domain, accuracy about 0.5 to 1 m) comes with the plug-in, so ellipsoidal and orthometric heights convert out of the box everywhere; a national grid is chosen by the place where one ships (France) or is offered from the catalogue of 163 national grids of 31 countries, downloaded only with your consent from cdn.proj.org and checked against its SHA-256. `terra grids`, `terra height --list` and the *Method* option of `TerrainHeights` show only what applies to the place, with the accuracy the source states.
+- **Site data after a build.** *Fetch site data automatically*: off until you agree once; then the site report is written after each build. The offline climate zone is read from a bundled world map (Valparaiso is Csb), never guessed from the latitude.
+- **A live picture.** `TerrainRenderLive` and `TerrainRealistic` (progressive rendering on the processor; not a real-time engine), and the sun series can use the Terra renderer.
+- **Any country.** `terra download` and `terra imagery` read the box in the coordinate system you name and let the place choose the provider; the self-test builds in a UTM zone; INSPIRE download feeds (ATOM) find sheets automatically (the Netherlands first).

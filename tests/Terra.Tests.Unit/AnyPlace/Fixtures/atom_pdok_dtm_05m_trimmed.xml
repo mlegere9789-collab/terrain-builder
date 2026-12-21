@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="https://service.pdok.nl/atom/style/style.xsl" type="text/xsl" media="screen"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:georss="http://www.georss.org/georss" xml:lang="nl">
+ <id>https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/dtm_05m.xml</id>
+ <title>Digital Terrain Model (DTM) 0,5m</title>
+ <subtitle>Het AHN DTM is bedoeld als maaiveldbestand, waarbij alle punten geclassificeerd als &#39;maaiveld&#39; tot een raster zijn herbemonsterd op basis van een Squared IDW methode. Punten geclassificeerd in een andere klasse (niet-maaiveld objecten als bomen, gebouwen, bruggen, water en andere objecten) zijn niet gebruikt in de herbemonstering. Er zijn geen verdere bewerkingen uitgevoerd.</subtitle>
+ <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/dtm_05m.xml" rel="self" hreflang="nl"></link>
+ <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/index.xml" rel="up" type="application/atom+xml" hreflang="nl" title="Top Atom Download Service Feed"></link>
+ <link href="https://www.nationaalgeoregister.nl/geonetwork/srv/dut/csw?service=CSW&amp;version=2.0.2&amp;request=GetRecordById&amp;outputschema=http://www.isotc211.org/2005/gmd&amp;elementsetname=full&amp;id=41daef8b-155e-4608-b49c-c87ea45d931c" rel="describedby" type="application/xml" hreflang="nl" title="dataset metadata in het NGR (XML)"></link>
+ <link href="https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/41daef8b-155e-4608-b49c-c87ea45d931c" rel="describedby" type="text/html" hreflang="nl" title="dataset metadata in het NGR (HTML)"></link>
+ <link href="https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/41daef8b-155e-4608-b49c-c87ea45d931c" rel="related" type="text/html" hreflang="nl" title="dataset metadata in het NGR (HTML)"></link>
+ <rights>https://creativecommons.org/publicdomain/zero/1.0/deed.nl</rights>
+ <updated>2023-04-12T00:00:00Z</updated>
+ <author>
+  <name>RWS</name>
+  <email>servicedesk-data@rws.nl</email>
+ </author>
+ <entry>
+  <id>https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/dtm_05m_epsg28992_tif.xml</id>
+  <title>Digital Terrain Model (DTM) 0,5m - Kaartbladen - EPSG:28992 - Cloud Optimized Geotiff (COG)</title>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/kaartbladindex.json" rel="index" type="application/json" hreflang="nl" length="1093256" title="Digital Terrain Model (DTM) 0,5m Kaartbladen EPSG:28992 Cloud Optimized Geotiff (COG) - kaartbladindex.json"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_31HZ2.tif" rel="section" type="image/tiff" hreflang="nl" length="385220381" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_31HZ2" bbox="5.095350 52.037968 5.168587 52.094301"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_07DN1.tif" rel="section" type="image/tiff" hreflang="nl" length="427959715" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_07DN1" bbox="6.509883 53.211892 6.586270 53.268766"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_69AZ2.tif" rel="section" type="image/tiff" hreflang="nl" length="276686744" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_69AZ2" bbox="5.670889 50.801851 5.742241 50.858226"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_65DN1.tif" rel="section" type="image/tiff" hreflang="nl" length="445964427" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_65DN1" bbox="3.586125 51.462691 3.660269 51.519936"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_01GN2.tif" rel="section" type="image/tiff" hreflang="nl" length="3211812" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_01GN2" bbox="5.537694 53.442287 5.613233 53.498559"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_01HN2.tif" rel="section" type="image/tiff" hreflang="nl" length="159464041" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_01HN2" bbox="5.688179 53.441910 5.763913 53.498276"></link>
+  <link href="https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_01CZ1.tif" rel="section" type="image/tiff" hreflang="nl" length="58487057" title="Digital Terrain Model (DTM) 0,5m EPSG:28992 Cloud Optimized Geotiff (COG) - Kaartblad M_01CZ1" bbox="5.161480 53.386132 5.236919 53.442405"></link>
+ </entry>
+</feed>

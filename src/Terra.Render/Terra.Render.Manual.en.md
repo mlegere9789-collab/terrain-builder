@@ -11,6 +11,8 @@ Terrain Builder can draw the model as a photograph would show it: the sun and th
 | `TerrainExportScene` | The model as a GLB, glTF, USDZ or USDA file (materials, sun, camera, optional animation) |
 | `TerrainLook` | Puts the sun and the sky of the chosen moment into the Rhino file and shows the view Rendered or Raytraced |
 | `TerrainLodView` | Colours every object by the level of detail the render would give it from this view |
+| `TerrainRenderLive` | A picture of the active Rhino view that gets sharper while you look at it (progressive, on the processor) |
+| `TerrainRealistic` | One click: the sun for the place and the date, a clean sky, automatic exposure, then the live picture |
 
 **Quick start.** Run `TerrainRenderImage`. Step 1 asks for the place and the moment (the same questions as `TerrainSun`: *Auto* takes the place from the Rhino Earth anchor or from the Terrain Builder model, or type a latitude and longitude; the time zone is found for you). Step 2 asks what to make. Step 3 shows the *Quality* with the estimated time before you start: *Draft* takes seconds to a minute and is a little grainy, *Good* suits most pictures, *Best* is for the final image and can take an hour for a large picture. *Back* goes one step back and *Exit* closes without doing anything. The picture is saved as a PNG in the folder `TerrainBuilder-render` next to the Rhino file and opens in your image program. Example: Bern on 21 June at 15:00 gives a high sun in the south and short shadows; Valparaiso on 21 June at 15:00 gives a low sun in the north and long shadows, because June is winter there.
 

@@ -317,6 +317,8 @@ Chaque réglage a un libellé clair et une aide dans les deux langues. Les régl
 | `TerrainExportScene` | Le modèle en fichier GLB, glTF, USDZ ou USDA |
 | `TerrainLook` | Le soleil et le ciel d'un moment dans le fichier Rhino, en vue Rendu ou Raytracé |
 | `TerrainLodView` | Colorer chaque objet selon le niveau de détail que le rendu lui donnerait |
+| `TerrainRenderLive` | Une image de la vue Rhino active qui s'affine pendant que vous regardez (rendu progressif sur le processeur) |
+| `TerrainRealistic` | Un clic : le soleil du lieu et de la date, un ciel dégagé, l'exposition automatique, puis l'image vivante |
 | `TerrainDo` | Dites ce que vous voulez en langage courant ; un plan est montré d'abord et appliqué seulement après votre confirmation |
 
 ### Contrôles et outils de développement {#commands-tools}

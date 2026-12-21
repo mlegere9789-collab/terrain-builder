@@ -14,6 +14,10 @@ public enum RenderAction
 	Export,
 	Look,
 	LodView,
+	/// <summary>A picture that improves while the view is looked at (progressive CPU rendering of the active Rhino view).</summary>
+	Live,
+	/// <summary>One click: the sun for the place and date, a clean sky, automatic exposure, textures, then the live picture.</summary>
+	Realistic,
 }
 
 /// <summary>The pages of the render dialog.</summary>
@@ -60,6 +64,8 @@ public sealed class RenderWizardModel
 			case RenderAction.Animation: return new[] { "AnimationKind", "AnimationFrames", "Quality", "ImageWidth", "View", "OpenWhenDone" };
 			case RenderAction.Export: return new[] { "ExportFormat", "ExportLod", "ExportAnimation", "AnimationKind", "Snow" };
 			case RenderAction.Look: return new[] { "LookMode", "LookSun", "LookSky", "CloudCover", "Snow" };
+			case RenderAction.Live: return new[] { "Quality", "ImageWidth", "CloudCover", "Snow", "ExposureEv" };
+			case RenderAction.Realistic: return new[] { "CloudCover", "Snow", "ExposureEv" };
 			default: return new[] { "Quality", "TriangleBudgetMillions" };
 		}
 	}
@@ -82,6 +88,10 @@ public sealed class RenderWizardModel
 			case RenderAction.Look:
 				all = new List<string> { "Turbidity", "SeasonalGrass", "ExposureEv" };
 				break;
+			case RenderAction.Live:
+			case RenderAction.Realistic:
+				all = new List<string> { "Turbidity", "SeasonalGrass", "Textures", "GroundPlane", "LensRadiusM", "Seed", "Threads", "TriangleBudgetMillions" };
+				break;
 			default:
 				all = new List<string> { "ViewAzimuthDeg", "OutputFolder" };
 				break;
@@ -97,7 +107,7 @@ public sealed class RenderWizardModel
 	public bool CanBack => Page != RenderPage.PlaceAndTime;
 
 	/// <summary>Looking at the scene only needs the place and time.</summary>
-	public bool NeedsQuality => Action == RenderAction.Image || Action == RenderAction.Animation || Action == RenderAction.LodView;
+	public bool NeedsQuality => Action == RenderAction.Image || Action == RenderAction.Animation || Action == RenderAction.LodView || Action == RenderAction.Live;
 
 	public bool IsLastPage(RenderPage p) => p == RenderPage.Details;
 
