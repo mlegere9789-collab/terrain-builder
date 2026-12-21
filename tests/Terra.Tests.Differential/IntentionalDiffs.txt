@@ -193,7 +193,7 @@ e2e|golden-seam-build|DIFFERENT out/Terrain.report.html|6D8A3481BA8F9014|credit-
 e2e|golden-seam-build|DIFFERENT out/Terrain.terrahash.json|E8D801FBBB6FF21C|modules-settings+version-stamp
 e2e|golden-seam-build|job JSON|16820A6CDC83AF60|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|height|stdout|1F4297BCA9C723DA|neutral-wording
-e2e|manual-en|stdout|A50E17C8EDFEE230|modules-text+neutral-wording+ux-text+version-stamp
+e2e|manual-en|stdout|7D570D7679A67CD1|modules-text+neutral-wording+ux-text+version-stamp
 e2e|options|stdout|0CA54E5158A7A300|modules-text+credit-not-defaulted
 e2e|sensitivity|job JSON|CD1021A6F34D2969|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|sensitivity|stdout|8312605834FD9658|neutral-wording
@@ -376,14 +376,14 @@ fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Check(Terra.Core.Job)|4F7C7474E756
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Find(Terra.Core.Job)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|3238194729AE2602|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|3D56C6745088BE93|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|174734BE9EC7C5E2|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|70B667145FDC4D4E|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|6E14184A45CC82E1|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|AE7C6BFC07AEEDA6|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|FB4989E92066E06F|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|1D092907CCC2B78C|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::SettingsReference(System.Boolean)|C59068A114A3AAAA|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.MessageLocalization::get_TranslatedCodes()|7DA6BE9EB70B36F7|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.MessageLocalization::get_TranslatedCodes()|9100885D1B3ABD59|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Messages::E201(System.String)|0444F0E56E364A9A|neutral-wording
-fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_Front()|A3A72A4F968464E0|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_More()|A47527391EAE8A07|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_Front()|1895355282348579|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_More()|392FF47D74981A01|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.PointMessages::W330(System.Double,System.Double,System.String)|DE39AD4912C9C061|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.PolicyMessages::E207(System.String,System.String)|3CC168684584CF41|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.RedetailRules::Find(Terra.Core.Job)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
