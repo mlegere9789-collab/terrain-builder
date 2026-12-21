@@ -80,7 +80,7 @@ public static class Cli
                 sb.Append("<<inflated>>").Append(Encoding.Latin1.GetString(o.ToArray()));
             }
             catch { sb.Append(latin, start, end - start); }
-            pos = end;
+            pos = end + "endstream".Length; // past the keyword: searching on from "endstream" finds the "stream" inside it and every stream after the first went uninflated (compared as compressed bytes)
         }
         return sb.ToString();
     }
@@ -92,6 +92,7 @@ public static class Cli
     static readonly Regex PlainDate = new(@"(?<![0-9A-Za-z.-])(?:19|20)\d{2}-\d{2}-\d{2}(?![0-9A-Za-z-])", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     static readonly Regex JobHashJson = new(@"(""JobSha256""\s*:\s*"")[0-9a-fA-F]{64}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     static readonly Regex JobHashHtml = new(@"(Job SHA-256</td><td><code>)[0-9a-fA-F]{64}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex JobHashPdf = new(@"(\(Job SHA-256\)[\s\S]{0,160}?\()[0-9a-fA-F]{64}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     static readonly Regex OutFolder = new(@"terra-differential-\d+", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     public static string Normalize(string s, string dirA = null)
     {
@@ -100,6 +101,7 @@ public static class Cli
         s = PlainDate.Replace(s, "<DATE>");
         s = JobHashJson.Replace(s, "$1<JOBSHA256>");
         s = JobHashHtml.Replace(s, "$1<JOBSHA256>");
+        s = JobHashPdf.Replace(s, "$1<JOBSHA256>");
         s = MachineLine.Replace(s, "<MACHINE>");
         s = Runtime.Replace(s, ".NET <RUNTIME>");
         s = HostFields.Replace(s, "$1\"<HOST>\"");

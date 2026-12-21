@@ -68,7 +68,7 @@ public sealed class DifferentialSuiteTests
 		}
 		// the normaliser removes what depends on the day and on the folder, so the allow-list holds anywhere
 		string cli = File.ReadAllText(Path.Combine(dir, "Cli.cs"));
-		foreach (string needle in new[] { "PlainDate", "JobHashJson", "JobHashHtml", "OutFolder" })
+		foreach (string needle in new[] { "PlainDate", "JobHashJson", "JobHashHtml", "JobHashPdf", "OutFolder", "pos = end + \"endstream\".Length" })
 		{
 			Assert.Contains(needle, cli);
 		}
