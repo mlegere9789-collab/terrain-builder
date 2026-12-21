@@ -110,14 +110,18 @@ public static class SunSiteResolver
 		else if (!string.IsNullOrWhiteSpace(named))
 		{
 			// a name that is not a zone: fall back to the nearest and tell
-			site.ZoneSource = zc.Kind == ZoneChoiceKind.NearestZone ? SiteSource.Nearest : SiteSource.Longitude;
+			site.ZoneSource = zc.FromPlace ? SiteSource.Nearest : SiteSource.Longitude;
 		}
 		else
 		{
-			site.ZoneSource = zc.Kind == ZoneChoiceKind.NearestZone ? SiteSource.Nearest : SiteSource.Longitude;
+			site.ZoneSource = zc.FromPlace ? SiteSource.Nearest : SiteSource.Longitude;
 		}
 		site.Zone = zc.Zone;
-		if (zc.Kind == ZoneChoiceKind.NearestZone && !zc.Confident)
+		if (zc.Kind == ZoneChoiceKind.Boundary && !zc.Confident)
+		{
+			msgs.Add(SunMessages.W1220(zc.Zone.Id, zc.BorderKm));
+		}
+		else if (zc.Kind == ZoneChoiceKind.NearestZone && !zc.Confident)
 		{
 			msgs.Add(SunMessages.W1100(zc.Zone.Id, zc.DistanceKm));
 		}

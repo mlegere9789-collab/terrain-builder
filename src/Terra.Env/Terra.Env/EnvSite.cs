@@ -16,6 +16,8 @@ public enum ZoneSource
 	Document,
 	NearestPlace,
 	Longitude,
+	/// <summary>The legal zone boundary that contains the place (QC-8 M2).</summary>
+	Boundary,
 }
 
 /// <summary>The clock of the site: its zone, how that zone was chosen, and the local time now.</summary>
@@ -90,7 +92,15 @@ public static class EnvTimezone
 			zone = ch.Zone;
 			c.DistanceKm = ch.DistanceKm;
 			c.Confident = ch.Confident;
-			if (ch.Kind == ZoneChoiceKind.NearestZone)
+			if (ch.Kind == ZoneChoiceKind.Boundary)
+			{
+				c.Source = ZoneSource.Boundary;
+				if (!ch.Confident)
+				{
+					c.Messages.Add(SunMessages.W1220(zone.Id, ch.BorderKm));
+				}
+			}
+			else if (ch.Kind == ZoneChoiceKind.NearestZone)
 			{
 				c.Source = ZoneSource.NearestPlace;
 				if (!ch.Confident)

@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Terra.Sun/Terra.Sun.tzdata.bin" WithCulture="false" LogicalName="Terra.Sun.tzdata.bin" />
+    <EmbeddedResource Include="Terra.Sun/Terra.Sun.tzgrid.bin" WithCulture="false" LogicalName="Terra.Sun.tzgrid.bin" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
