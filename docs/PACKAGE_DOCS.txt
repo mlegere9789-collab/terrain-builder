@@ -33,6 +33,7 @@ ship: recovered_1.0.0/LIDAR_TYPES.md
 ship: recovered_1.0.0/LOCATION_LOOKUP.md
 internal: AUDIT_FIX_AUD1_FIXD.md - record of an audit fix round (finding numbers, commits)
 internal: QC1_FIX_H.md - record of a QC fix round (finding numbers, commits)
+internal: QC5_FIXI.md - record of a QC fix round (finding numbers, commits)
 internal: TESTING.md - how the developers run the test suite and the guards
 internal: INTENT_HELDOUT.md - the held-out phrase sets used to test the natural-language layer
 internal: NEUTRALITY_REVIEW.md - the developers' reading of every place name in the source, with the reason each one stays
