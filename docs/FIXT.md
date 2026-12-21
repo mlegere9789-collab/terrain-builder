@@ -1,6 +1,6 @@
 # Fix round T (fix agent T): the regression review QC-10 of the fix rounds I to Q
 
-Branch `fixt`, from master 1e19480 (and merged with master at the head of fix round R). The review is `/home/user/audits/QC-10.md`: 0 blockers, 6 major findings (QC10-01 to QC10-06) and 12 minor ones (QC10-07 to QC10-18). Every finding below is FIXED with a test that failed on the code of master before the fix, or says why it is not this round's. The rows are FFIXT-01 to FFIXT-10 of `docs/traceability_expansion.json` (`tools/fixt/gen_traceability.py`); the steps that only Rhino can settle are CO-93 to CO-95 of `docs/RHINO_VERIFICATION.md` (English and French). Message codes: 1260-1279 (W1260, E1261, E1263). The Rhino layer was compiled, never run; each Rhino-side change names the step that checks it.
+Branch `fixt`, from master 1e19480 (and merged with master at the head of fix round R). The review is the independent regression review QC-10: 0 blockers, 6 major findings (QC10-01 to QC10-06) and 12 minor ones (QC10-07 to QC10-18). Every finding below is FIXED with a test that failed on the code of master before the fix, or says why it is not this round's. The rows are FFIXT-01 to FFIXT-10 of `docs/traceability_expansion.json` (`tools/fixt/gen_traceability.py`); the steps that only Rhino can settle are CO-93 to CO-95 of `docs/RHINO_VERIFICATION.md` (English and French). Message codes: 1260-1279 (W1260, E1261, E1263). The Rhino layer was compiled, never run; each Rhino-side change names the step that checks it.
 
 | Finding | Status | What | Tests |
 |---|---|---|---|
