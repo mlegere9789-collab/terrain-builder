@@ -301,6 +301,36 @@ public static class ExportCommon
 		return "unit of " + metresPerUnit.ToString("R", CultureInfo.InvariantCulture) + " metres";
 	}
 
+	/// <summary>
+	/// The coordinate systems a model is in, as identifiers a file format can state: the plan system, and the height system when one is known (a compound plan CRS, or the vertical CRS the points were stated in).
+	/// An empty string means "not stated" (QC-11 m-3: the height system used to be dropped from every export, so a model in NAP or NAVD88 metres was delivered without saying so).
+	/// </summary>
+	public static (string PlanId, string VerticalId, string VerticalName) CrsParts(CityModel m)
+	{
+		string plan = m.Crs ?? "";
+		string vId = "";
+		string vName = "";
+		try
+		{
+			Terra.Geodesy.ICrs c = string.IsNullOrWhiteSpace(plan) ? null : Terra.Geodesy.ModelCrs.TryResolve(plan);
+			if (c is Terra.Geodesy.CompoundCrs compound)
+			{
+				plan = compound.Horizontal.Id;
+				vId = compound.Vertical.Id;
+				vName = compound.Vertical.Name;
+			}
+			if (vId.Length == 0 && !string.IsNullOrWhiteSpace(m.VerticalCrs) && Terra.Geodesy.ModelCrs.TryResolve(m.VerticalCrs) is Terra.Geodesy.VerticalCrs v)
+			{
+				vId = v.Id;
+				vName = v.Name;
+			}
+		}
+		catch (Terra.Geodesy.CrsException)
+		{
+		}
+		return (plan, vId, vName);
+	}
+
 	public static string Header(CityModel m)
 	{
 		StringBuilder sb = new StringBuilder();

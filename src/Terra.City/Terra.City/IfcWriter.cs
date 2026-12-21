@@ -88,6 +88,35 @@ public static class IfcWriter
 		return s;
 	}
 
+	/// <summary>A real with every digit that identifies it (the shortest round-trip form): the unit factor and the scale of the map conversion must not be rounded (QC-11 B-2: 0.304801 for the US survey foot put the origin 1.2 m east and 3.9 m north of its place in Texas).</summary>
+	private static string Exact(double v)
+	{
+		string s = v.ToString("R", CultureInfo.InvariantCulture);
+		if (s.IndexOf('E') >= 0 && s.IndexOf('.') < 0)
+		{
+			s = s.Replace("E", ".E");
+		}
+		else if (s.IndexOf('.') < 0)
+		{
+			s += ".";
+		}
+		return s;
+	}
+
+	/// <summary>The name of a length unit given as metres per unit, as the file states it: the international foot and the US survey foot differ by 2 parts per million, which is metres at the size of a state plane coordinate.</summary>
+	internal static string MapUnitName(double metresPerUnit)
+	{
+		if (Math.Abs(metresPerUnit - 1200.0 / 3937.0) < 1E-9)
+		{
+			return "US survey foot";
+		}
+		if (Math.Abs(metresPerUnit - 0.3048) < 1E-9)
+		{
+			return "foot";
+		}
+		return "unit of " + metresPerUnit.ToString("R", CultureInfo.InvariantCulture) + " metres";
+	}
+
 	public static string ToIfc(CityModel m)
 	{
 		Ent e = new Ent();
@@ -109,8 +138,11 @@ public static class IfcWriter
 		// georeference: map unit in the CRS's own unit (metre or foot)
 		if (!string.IsNullOrEmpty(m.Crs))
 		{
-			int mapUnit = feet ? e.Add("IFCCONVERSIONBASEDUNIT(#" + e.Add("IFCDIMENSIONALEXPONENTS(1,0,0,0,0,0,0)") + ",.LENGTHUNIT.,'foot',#" + e.Add("IFCMEASUREWITHUNIT(IFCLENGTHMEASURE(" + D(m.HorizontalToMetre) + "),#" + uLen + ")") + ")") : uLen;
-			int crs = e.Add("IFCPROJECTEDCRS(" + S(m.Crs) + ",$,$,$,$,$,#" + mapUnit + ")");
+			int mapUnit = feet ? e.Add("IFCCONVERSIONBASEDUNIT(#" + e.Add("IFCDIMENSIONALEXPONENTS(1,0,0,0,0,0,0)") + ",.LENGTHUNIT.,'" + MapUnitName(m.HorizontalToMetre) + "',#" + e.Add("IFCMEASUREWITHUNIT(IFCLENGTHMEASURE(" + Exact(m.HorizontalToMetre) + "),#" + uLen + ")") + ")") : uLen;
+			(string planId, string vertId, string vertName) = ExportCommon.CrsParts(m);
+			// IfcProjectedCRS.VerticalDatum states the height system the heights are in (QC-11 m-3); its words go into the description
+			string vDescription = vertId.Length == 0 ? "$" : S("Height system: " + (vertName.Length > 0 ? vertName + " (" + vertId + ")" : vertId));
+			int crs = e.Add("IFCPROJECTEDCRS(" + S(planId) + "," + vDescription + ",$," + (vertId.Length == 0 ? "$" : S(vertId)) + ",$,$,#" + mapUnit + ")");
 			double ex = m.OriginX / m.HorizontalToMetre;
 			double ny = m.OriginY / m.HorizontalToMetre;
 			// IfcMapConversion has ONE map unit (IfcProjectedCRS.MapUnit) for eastings, northings and height, and the scale applies to all three
@@ -119,7 +151,7 @@ public static class IfcWriter
 			// still expressed in the map unit, which is the only unit the IFC can state.
 			double h = m.OriginZ / m.HorizontalToMetre;
 			// local coordinates are in metres, the map in CRS units: the scale is the factor from metres to map units
-			e.Add("IFCMAPCONVERSION(#" + ctx + ",#" + crs + "," + D(ex) + "," + D(ny) + "," + D(h) + ",1.,0.," + D(1.0 / m.HorizontalToMetre) + ")");
+			e.Add("IFCMAPCONVERSION(#" + ctx + ",#" + crs + "," + D(ex) + "," + D(ny) + "," + D(h) + ",1.,0.," + Exact(1.0 / m.HorizontalToMetre) + ")");
 		}
 		List<int> buildings = new List<int>();
 		List<(int building, List<int> elements)> contain = new List<(int, List<int>)>();

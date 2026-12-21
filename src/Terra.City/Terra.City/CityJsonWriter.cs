@@ -153,10 +153,18 @@ public static class CityJsonWriter
 		sb.Append("{\"type\":\"CityJSON\",\"version\":\"1.1\",\"transform\":{\"scale\":[").Append(ExportCommon.N(Scale)).Append(',').Append(ExportCommon.N(Scale)).Append(',').Append(ExportCommon.N(Scale)).Append("],\"translate\":[");
 		sb.Append(tx.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(ty.ToString("R", CultureInfo.InvariantCulture)).Append(',').Append(tz.ToString("R", CultureInfo.InvariantCulture)).Append("]}");
 		sb.Append(",\"metadata\":{\"title\":\"").Append(Esc(m.Name)).Append("\"");
-		string epsg = EpsgNumber(m.Crs);
+		(string planId, string vertId, string vertName) = ExportCommon.CrsParts(m);
+		string epsg = EpsgNumber(planId);
+		string vEpsg = EpsgNumber(vertId);
 		if (epsg.Length > 0)
 		{
-			sb.Append(",\"referenceSystem\":\"https://www.opengis.net/def/crs/EPSG/0/").Append(epsg).Append('"');
+			const string Base = "https://www.opengis.net/def/crs/EPSG/0/";
+			// a height system that is known goes into the reference system as the OGC compound URL (plan + height), never dropped
+			sb.Append(",\"referenceSystem\":\"").Append(vEpsg.Length > 0 ? "https://www.opengis.net/def/crs-compound?1=" + Base + epsg + "&2=" + Base + vEpsg : Base + epsg).Append('"');
+		}
+		if (vertId.Length > 0)
+		{
+			sb.Append(",\"verticalReferenceSystem\":\"").Append(Esc(vertName.Length > 0 ? vertName + " (" + vertId + ")" : vertId)).Append('"');
 		}
 		sb.Append(",\"horizontalUnit\":\"").Append(ExportCommon.UnitName(m.HorizontalToMetre)).Append("\",\"verticalUnit\":\"").Append(ExportCommon.UnitName(m.VerticalToMetre)).Append("\",\"unitNote\":\"vertices, extent, heights and areas of the objects are in these units (heights and thicknesses in the vertical or horizontal unit, areas in the square of the horizontal unit)\"");
 		sb.Append(",\"geographicalExtent\":[").Append(string.Join(",", new double[6] { minX, minY, minZ, maxX, maxY, maxZ }.Select((double v) => v.ToString("0.###", CultureInfo.InvariantCulture)))).Append(']');
