@@ -21,7 +21,10 @@ public sealed class LawnSpec
 	/// <summary>NaN = not given (refused unless the zone or the climate is given: no place is assumed).</summary>
 	public double Latitude = double.NaN;
 
-	/// <summary>Climate zone used for presets and warnings (empty = from latitude).</summary>
+	/// <summary>NaN = not given: the zone is then the one named or none (E1211), never a guess from the latitude.</summary>
+	public double Longitude = double.NaN;
+
+	/// <summary>Climate zone used for presets and warnings (empty = the class of the place from the world map, by latitude and longitude).</summary>
 	public string Zone = "";
 
 	public MonthlyClimate Climate;
@@ -182,7 +185,7 @@ public static class LawnBuilder
 		{
 			throw FloraErrors.Of(FloraMessages.NoLatitude());
 		}
-		string zone = string.IsNullOrEmpty(s.Zone) ? (s.Climate != null && !string.IsNullOrEmpty(s.Climate.Zone) ? s.Climate.Zone : Koppen.FromLatitude(s.Latitude)) : s.Zone;
+		string zone = string.IsNullOrEmpty(s.Zone) ? (s.Climate != null && !string.IsNullOrEmpty(s.Climate.Zone) ? s.Climate.Zone : Koppen.ZoneAt(s.Latitude, s.Longitude)) : s.Zone;
 		MonthlyClimate climate = s.Climate ?? ClimatePresets.ForZone(zone, s.Latitude);
 		string cw = climate.Validate();
 		if (cw != null)

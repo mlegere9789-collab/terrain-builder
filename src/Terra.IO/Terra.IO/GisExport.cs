@@ -140,7 +140,7 @@ public static class GisExport
 		WriteDbf(text + ".dbf", list, (credit == null) ? null : Credit.Ascii(credit));
 		if (!ModelCrsIsL93(crs) && !CrsWkt.IsResolvable(crs))
 		{
-			note?.Invoke($"the coordinate system '{crs}' is not in the CRS library: {Path.GetFileName(text)}.prj is a local (unnamed) system, which GIS software reads as unknown; give the file a coordinate system there");
+			note?.Invoke(Terra.Core.Localization.F("gis.note.prj", crs, Path.GetFileName(text)));
 		}
 		File.WriteAllText(text + ".prj", ModelCrsIsL93(crs) ? "PROJCS[\"RGF93_v1_Lambert_93\",GEOGCS[\"GCS_RGF_1993_v1\",DATUM[\"D_RGF_1993_v1\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"false_easting\",700000.0],PARAMETER[\"false_northing\",6600000.0],PARAMETER[\"central_meridian\",3.0],PARAMETER[\"standard_parallel_1\",49.0],PARAMETER[\"standard_parallel_2\",44.0],PARAMETER[\"latitude_of_origin\",46.5],UNIT[\"Meter\",1.0]]" : CrsWkt.ToEsriWkt(crs), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 		File.WriteAllText(text + ".cpg", "UTF-8", new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));

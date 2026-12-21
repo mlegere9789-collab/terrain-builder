@@ -293,7 +293,7 @@ public static class ProjString
 				unitToMetre = value11;
 			}
 			Dictionary<string, double> dictionary2 = new Dictionary<string, double>(StringComparer.Ordinal);
-			string[] array2 = new string[8] { "lat_0", "lon_0", "lat_1", "lat_2", "lat_ts", "lonc", "alpha", "gamma" };
+			string[] array2 = new string[10] { "lat_0", "lon_0", "lat_1", "lat_2", "lat_ts", "lonc", "alpha", "gamma", "azi", "width" };
 			foreach (string key in array2)
 			{
 				if (dictionary.TryGetValue(key, out var value12) && value12 != null)
@@ -316,6 +316,14 @@ public static class ProjString
 			if (dictionary.ContainsKey("no_uoff") || dictionary.ContainsKey("no_off"))
 			{
 				dictionary2["no_uoff"] = 1.0;
+			}
+			if (dictionary.ContainsKey("guam"))
+			{
+				dictionary2["guam"] = 1.0;
+			}
+			if (dictionary.ContainsKey("hyperbolic"))
+			{
+				dictionary2["hyperbolic"] = 1.0;
 			}
 			if (dictionary2.TryGetValue("lon_0", out var value14) && num4 != 0.0)
 			{
@@ -346,7 +354,7 @@ public static class ProjString
 			{
 				sphereRadius = el.A;
 			}
-			if (text4 == "krovak" && !dictionary.ContainsKey("axis"))
+			if ((text4 == "krovak" || text4 == "mod_krovak") && !dictionary.ContainsKey("axis"))
 			{
 				text3 = "EN";
 			}

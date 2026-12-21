@@ -244,7 +244,7 @@ public class CommandLineTests
 		Assert.DoesNotContain("brick-red", o);
 		Assert.Equal(0, Run(out o, out e, "list", "--search", "brique rouge"));
 		Assert.StartsWith("brick-red", o);
-		Assert.Equal(1, Run(out o, out e, "list", "--category", "nope"));
+		Assert.Equal(2, Run(out o, out e, "list", "--category", "nope"));
 		Assert.Contains("Unknown category", e);
 	}
 
@@ -259,10 +259,10 @@ public class CommandLineTests
 			Assert.True(System.IO.File.Exists(System.IO.Path.Combine(dir, "roof-slate_albedo.png")));
 			Assert.True(System.IO.File.Exists(System.IO.Path.Combine(dir, "roof-slate.material.json")));
 			Assert.Contains("fingerprint ", o);
-			Assert.Equal(1, Run(out o, out e, "bake", "roof-slate", dir, "--size", "abc"));
+			Assert.Equal(2, Run(out o, out e, "bake", "roof-slate", dir, "--size", "abc"));
 			Assert.Contains("not a number", e);
-			Assert.Equal(1, Run(out o, out e, "bake", "roof-slate", dir, "--tint", "blue"));
-			Assert.Equal(1, Run(out o, out e, "bake", "roof-slate"));
+			Assert.Equal(2, Run(out o, out e, "bake", "roof-slate", dir, "--tint", "blue"));
+			Assert.Equal(2, Run(out o, out e, "bake", "roof-slate"));
 			Assert.Throws<Terra.Core.TerraException>(() => Run(out o, out e, "bake", "roof-slat", dir));
 		}
 		finally
@@ -284,7 +284,7 @@ public class CommandLineTests
 		Assert.Contains("scale 2", o);
 		Assert.Equal(3, Run(out o, out e, "ask", "ne mets pas de brique", "--lang", "fr"));
 		Assert.Contains("question ", o);
-		Assert.Equal(1, Run(out o, out e, "ask"));
+		Assert.Equal(2, Run(out o, out e, "ask"));
 	}
 
 	[Fact]
@@ -320,7 +320,7 @@ public class CommandLineTests
 	public void UnknownCommandPrintsUsage()
 	{
 		string o, e;
-		Assert.Equal(1, Run(out o, out e, "frobnicate"));
+		Assert.Equal(2, Run(out o, out e, "frobnicate"));
 		Assert.Contains("terra materials bake", e);
 	}
 }

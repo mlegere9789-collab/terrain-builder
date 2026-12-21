@@ -42,12 +42,14 @@ public sealed class TerrainTree : TerraCommand
 			int step = 1;
 			PlantingInput input = null;
 			double latitude = double.NaN;
+			double longitude = double.NaN;
 			while (true)
 			{
 				if (step == 1)
 				{
 					latitude = FloraGround.SiteLatitude(doc, terrain, s.Num("Tree.Latitude"));
-					FloraDialogContext ctx = FloraCommon.Context(FloraMode.Tree, latitude);
+					longitude = FloraGround.SiteLongitude(doc, terrain);
+					FloraDialogContext ctx = FloraCommon.Context(FloraMode.Tree, latitude, longitude);
 					FloraDialogResult dr = FloraCommon.Ask(s, ctx);
 					if (dr == null)
 					{
@@ -68,6 +70,7 @@ public sealed class TerrainTree : TerraCommand
 					input = new PlantingInput();
 					input.Settings = s;
 					input.Latitude = latitude;
+					input.Longitude = longitude;
 					input.Today = DateTime.Today;
 					input.Seed = (ulong)(DateTime.UtcNow.Ticks & 0x7FFFFFFF);
 					FloraPick p = PickPlaces(s, upm, input);

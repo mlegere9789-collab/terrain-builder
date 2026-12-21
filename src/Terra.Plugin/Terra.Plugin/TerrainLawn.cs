@@ -33,6 +33,7 @@ public sealed class TerrainLawn : TerraCommand
 			List<Vec2> outline = null;
 			List<List<Vec2>> holes = new List<List<Vec2>>();
 			double latitude = double.NaN;
+			double longitude = double.NaN;
 			while (true)
 			{
 				if (step == 1)
@@ -93,7 +94,8 @@ public sealed class TerrainLawn : TerraCommand
 						continue;
 					}
 					latitude = FloraGround.SiteLatitude(doc, terrain, s.Num("Tree.Latitude"));
-					FloraDialogContext ctx = FloraCommon.Context(FloraMode.Lawn, latitude);
+					longitude = FloraGround.SiteLongitude(doc, terrain);
+					FloraDialogContext ctx = FloraCommon.Context(FloraMode.Lawn, latitude, longitude);
 					ctx.TitleKey = "flora.lawn.title";
 					ctx.IntroKey = "flora.lawn.intro";
 					ctx.NextKey = "flora.button.make";
@@ -120,7 +122,7 @@ public sealed class TerrainLawn : TerraCommand
 					break;
 				}
 			}
-			return Build(doc, s, outline, holes, terrain, latitude, upm);
+			return Build(doc, s, outline, holes, terrain, latitude, upm, longitude);
 		}
 		finally
 		{
@@ -131,15 +133,15 @@ public sealed class TerrainLawn : TerraCommand
 		}
 	}
 
-	internal static Result Build(RhinoDoc doc, FloraSettings s, List<Vec2> outline, List<List<Vec2>> holes, FloraTerrain terrain, double latitude, double upm)
+	internal static Result Build(RhinoDoc doc, FloraSettings s, List<Vec2> outline, List<List<Vec2>> holes, FloraTerrain terrain, double latitude, double upm, double longitude = double.NaN)
 	{
 		LawnResult res = FloraCommon.Work(delegate(WorkContext ctx)
 		{
-			return LawnWork.Build(s, outline, holes, terrain, latitude, upm, DateTime.Today, ctx);
+			return LawnWork.Build(s, outline, holes, terrain, latitude, upm, DateTime.Today, ctx, longitude);
 		}, delegate(WorkProgress p) { return p.Step == "ground" ? FloraText.F("flora.cmd.ground", p.Done, p.Total) : Loc.T("flora.cmd.working.lawn"); });
 		FloraSettings sv = s;
-		LawnSpec spec = sv.ToLawnSpec(latitude, DateTime.Today, outline, holes, null);
-		FloraRecord rec = FloraObjects.RecordFor(spec, sv, latitude);
+		LawnSpec spec = sv.ToLawnSpec(latitude, DateTime.Today, outline, holes, null, longitude);
+		FloraRecord rec = FloraObjects.RecordFor(spec, sv, latitude, longitude);
 		rec.Seed = spec.Seed;
 		uint undo = UndoRecord.Begin(doc, "flora.cmd.undo.lawn");
 		try
@@ -167,9 +169,9 @@ public sealed class TerrainLawn : TerraCommand
 /// <summary>The worker-thread part of making a lawn: terrain sampling and meshing. It touches no Rhino document and only uses standalone mesh copies.</summary>
 internal static class LawnWork
 {
-	public static LawnResult Build(FloraSettings s, List<Vec2> outline, List<List<Vec2>> holes, FloraTerrain terrain, double latitude, double upm, DateTime today, WorkContext ctx)
+	public static LawnResult Build(FloraSettings s, List<Vec2> outline, List<List<Vec2>> holes, FloraTerrain terrain, double latitude, double upm, DateTime today, WorkContext ctx, double longitude = double.NaN)
 	{
-		LawnSpec spec = s.ToLawnSpec(latitude, today, outline, holes, null);
+		LawnSpec spec = s.ToLawnSpec(latitude, today, outline, holes, null, longitude);
 		spec.Seed = 1;
 		double x0 = outline.Min((Vec2 p) => p.X);
 		double x1 = outline.Max((Vec2 p) => p.X);

@@ -122,14 +122,14 @@ public class ClimateTests
 	}
 
 	[Fact]
-	public void Unknown_class_is_taken_from_the_latitude_band_and_flagged()
+	public void Unknown_class_is_read_from_the_world_map_by_the_place_and_flagged()
 	{
-		KoppenPresetClimate c = new KoppenPresetClimate(null, 48.0);
-		Assert.True(c.GuessedZone);
+		KoppenPresetClimate c = new KoppenPresetClimate(null, 48.0, 5.0);   // north-east France
+		Assert.True(c.ZoneFromMap);
 		Assert.Equal("Cfb", c.Koppen);
-		Assert.Equal("preset-from-latitude", c.Source);
+		Assert.Equal("preset-from-map", c.Source);
 		KoppenPresetClimate known = new KoppenPresetClimate("Csb", 48.0, 5.0);
-		Assert.False(known.GuessedZone);
+		Assert.False(known.ZoneFromMap);
 		Assert.Equal("koppen-preset", known.Source);
 		Assert.False(known.IsMeasured);
 		Assert.Equal(5.0, known.Longitude);
@@ -170,7 +170,7 @@ public class ClimateTests
 		Assert.True(SiteClimates.Resolve("Cfb", 6, 50, 5, preset).IsMeasured);
 		Assert.Equal("explicit-zone", SiteClimates.Resolve("Cfb", 6, 50, 5).Source);
 		Assert.Equal("koppen-preset", SiteClimates.Resolve("Cfb", 0, 50, 5).Source);
-		Assert.Equal("preset-from-latitude", SiteClimates.Resolve(null, 0, 50, 5).Source);
+		Assert.Equal("preset-from-map", SiteClimates.Resolve(null, 0, 50, 5).Source);
 		Assert.Equal("OC", SiteClimates.Group(new KoppenPresetClimate("Cfb", 50)));
 		Assert.True(SiteClimates.IsNorth(new KoppenPresetClimate("Cfb", 50)));
 		Assert.False(SiteClimates.IsNorth(new KoppenPresetClimate("Cfb", -50)));

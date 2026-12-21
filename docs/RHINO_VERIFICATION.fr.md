@@ -1722,6 +1722,24 @@ La couche Rhino de ce module n'a jamais été exécutée : elle a été compilé
 
 **Renvoyer :** le fournisseur nommé en (a) pour deux pays, les dalles énumérées aux Pays-Bas (noms et tailles), si le téléchargement a écrit des fichiers lisibles, et lesquels des fournisseurs de votre pays vous avez essayés.
 
+### CO-73. Le climat d'une pelouse, d'arbres et d'un jardin vient du lieu, et n'est jamais deviné à partir de la latitude (ronde de correction Q, constat 2)
+
+**Faire et attendre :** (a) Ouvrez un modèle dont Terrain connaît le lieu (un terrain construit à partir de données avec un système de coordonnées, ou le point d'ancrage terrestre du document réglé) à Valparaiso, au Chili, lancez `TerrainLawn`, dessinez un contour fermé et lisez la ligne « Zone climatique lue sur la carte du monde pour ce lieu : Csb » au-dessus du plan dans la fenêtre. Faites de même dans un modèle à Utrecht (Cfb), à Kyoto (Cfa) et à Nairobi : chaque lieu donne sa propre classe, et deux lieux de même latitude (Valparaiso et Sydney) en donnent de différentes. (b) Dans un fichier Rhino sans aucun lieu (fichier neuf, point d'ancrage en 0, 0, aucun terrain construit par Terrain), lancez `TerrainLawn` : la fenêtre demande la latitude ; une fois saisie, le plan dit « Climat inconnu : choisissez une zone climatique ci-dessus (elle est lue sur la carte du monde d'après le lieu, jamais devinée à partir de la latitude) » et n'affiche aucun tableau ; choisissez une zone dans la liste « Zone climatique » et le plan apparaît. Laissez la zone vide et appuyez sur Créer : la ligne de commande dit « Le climat du site n'est pas connu. » avec la correction « Nommez la classe climatique du site ... ». (c) `TerrainTree` avec le contrôle du climat activé, dans le modèle de (b) avec seulement une latitude saisie : aucun avertissement « n'est pas cultivé habituellement dans cette zone climatique » (le climat est inconnu) ; la même plantation dans le modèle d'Utrecht de (a) avec une espèce des tropiques l'affiche. (d) `TerrainGarden` dans le modèle de (b) : le même refus « Le climat du site n'est pas connu. » ; dans le modèle de Valparaiso la ligne du climat nomme Csb. (e) Sélectionnez une pelouse faite lors d'une ancienne session et changez sa hauteur de tonte avec `TerrainFloraEdit` : elle est reconstruite sans question ; faites une pelouse neuve dans le modèle de Valparaiso, enregistrez, rouvrez et modifiez-la : toujours Csb.
+
+**Renvoyer :** les lignes de climat de (a) pour les quatre lieux essayés, le texte du plan de (b) avant et après le choix d'une zone, le texte de ligne de commande des refus de (b) et (d), et si (c) a averti dans le modèle d'Utrecht seulement.
+
+### CO-74. Les commandes de géométrie dérivée parlent français quand Rhino le fait (ronde de correction Q, constat 3)
+
+**Faire et attendre :** (a) Rhino réglé en français, lancez `TerrainContours`, acceptez l'équidistance proposée, puis `TerrainSection` avec une ligne à travers le terrain et `TerrainSectionProbe` sur le terrain : chaque ligne affichée est en français, les nombres ont la virgule décimale (« longueur 80,0 m, montée 7,7 m, descente 7,6 m »), il ne reste ni « Section end », ni « ascent », ni « contour lines », et un pluriel s'accorde avec son nombre (« 1 coupe enregistrée », « 3 coupes enregistrées »). (b) Rhino en anglais, les mêmes commandes affichent le texte anglais comme avant. (c) Dans un terminal ouvert dans le dossier de votre job, `terra contours job.terrajob --lang fr`, `terra spot job.terrajob --lang fr` et `terra profile job.terrajob --from x,y --to x,y --lang fr` (coordonnées dans vos données) affichent du français avec la virgule décimale et « écrit : fichier » pour les fichiers ; `terra materials` sans argument, `terra aoi list` sans job et `terra recent nonsense` affichent chacune leur usage et se terminent par le code 2 (`echo %errorlevel%` sous Windows, `echo $?` ailleurs).
+
+**Renvoyer :** les lignes françaises de (a), un oui/non pour (b), la sortie des trois commandes de (c) et les trois codes de sortie.
+
+### CO-75. L'audit nomme un trou entre dalles, juge un raccord court, et refuse des dalles de deux systèmes de coordonnées avec son propre texte (ronde de correction Q, constat 4) ; un système de coordonnées qui était « non implémenté »
+
+**Faire et attendre :** (a) Ajoutez deux dalles d'altitude de la même grille coupées à un nœud d'écart (la seconde commence deux pas après la fin de la première ; deux dalles voisines de n'importe quel téléchargement national, dont vous retirez une colonne de nœuds avec un outil SIG, font l'affaire) et lancez `TerrainAudit` : la règle A-08 liste « Trou entre les dalles A | B : 1 nœud(s) (x m) manquant(s) entre les deux dalles », et A-10 dit « aucune dalle adjacente ; 1 paire(s) de dalles sont séparées par un trou de quelques nœuds ». (b) Deux dalles qui se touchent, la seconde relevée de 3 m (une falaise au raccord) et moins de 2 000 nœuds le long du raccord : A-10 affiche un avertissement « Raccord aberrant ... sur n paires » et la construction est refusée à AC-3 ; les mêmes dalles sans la marche de 3 m donnent A-10 PASS. (c) Deux dalles dans des fuseaux UTM différents (par exemple EPSG:32631 et EPSG:32632) : l'audit bloque avec « Les dalles utilisent des systèmes de coordonnées différents : EPSG:32631 et EPSG:32632 ; reprojetez-les dans un seul système. » et la correction dit quoi faire ; il ne dit plus « Aucun système de coordonnées dans le fichier ». (d) Dans l'assistant, tapez EPSG:27704 (WGS 84 / Equi7 Europe) dans « Système de coordonnées que vous imposez au modèle » pour un lieu en Europe : il est accepté comme système valide (il était « valide, mais non implémenté »), le modèle se construit, et `TerrainProbe` sur un point donne des coordonnées en mètres qui concordent avec `terra crs transform` du même point.
+
+**Renvoyer :** les lignes d'audit de (a) à (c) en anglais et en français, si (b) a été refusé à AC-3, et le message obtenu pour (d).
+
 ### CO-76. Le fuseau horaire suit la frontière légale, et un changement d'heure est signalé (ronde de correction R, QC-8 M2 et m6)
 
 **Faire et attendre :** (a) Ouvrez un nouveau modèle, réglez *Lieu de l'étude solaire* sur Manuel dans `TerrainSun` et saisissez, l'un après l'autre, Pékin (39,90 ; 116,40), Delhi (28,61 ; 77,21), Mumbai (19,08 ; 72,88), Chiraz (29,59 ; 52,58) et Austin (30,27 ; -97,74), avec *Fuseau horaire* vide. Attendu : la ligne de commande nomme Asia/Shanghai (UTC+8), Asia/Kolkata (UTC+5:30, pour Delhi comme pour Mumbai), Asia/Tehran (UTC+3:30) et America/Chicago, et **aucun** avertissement de fuseau. (b) Saisissez Raxaul (26,98 ; 84,85), à 3 km du Népal : le fuseau est Asia/Kolkata **avec l'avertissement W1220** (un fuseau avec une autre heure se trouve à quelques kilomètres) et la boîte de dialogue vous laisse saisir le fuseau. (c) Pour un lieu d'Europe, choisissez un jour de changement d'heure, par exemple le 2026-03-29 à 02:30 à Utrecht (52,09 ; 5,12) : la ligne dit que l'heure n'existe pas et laquelle est utilisée (W1223) ; le 2026-10-25 à 02:30 dit qu'elle se produit deux fois et que la première est utilisée (W1224). (d) `TerrainRenderImage` aux mêmes lieux et heures donne les mêmes avertissements, et une image dont les ombres pointent là où est le soleil à cette heure légale.
@@ -1739,3 +1757,48 @@ La couche Rhino de ce module n'a jamais été exécutée : elle a été compilé
 **Faire et attendre :** (a) Lancez deux fois `TerrainExportScene` dans le même dossier vide, une fois pour un modèle et une fois pour un autre lieu ou une autre heure, en choisissant les deux fois le format glTF et les noms « premier » et « second ». Attendu : le dossier contient `premier.gltf`, `premier.bin`, `premier_textures`, `second.gltf`, `second.bin`, `second_textures` (pas de `scene.bin`), et les deux s'ouvrent dans un visualiseur glTF (Visionneuse 3D de Windows, Blender ou https://gltf-viewer.donmccurdy.com/) avec leur propre géométrie et leurs propres textures. Un nom avec une espace ou un accent (par exemple "Valparaíso 1") fonctionne aussi. (b) Ouvrez `TerrainRenderLive` et laissez-le dix minutes sur une vue en orbitant de temps en temps ; observez la mémoire de Rhino dans le Gestionnaire des tâches de Windows. Attendu : elle reste stable (elle ne croît pas à chaque image).
 
 **Renvoyer :** la liste du dossier de (a), une capture des deux fichiers dans le visualiseur, et la mémoire de Rhino au départ et après dix minutes de (b).
+## Étapes pour les fonctions du plan qui n'avaient pas d'étape (CO-80 à CO-86)
+
+Ces sept étapes ont été ajoutées avec la matrice de traçabilité du plan (`docs/traceability.json`) : elles couvrent les fonctions du plan (section 6) qui ne se vérifient que dans Rhino et pour lesquelles aucune étape n'existait. Comme toutes les étapes de ce fichier, elles sont exécutées dans Rhino 8 par le propriétaire ; rien de tout cela n'a encore été exécuté.
+
+### CO-80. La carte des dalles de l'assistant : couleurs, une dalle absente, nodata, clic pour inspecter
+
+**Faire et attendre :** Dans un terminal du paquet hors ligne, écrivez 14 dalles inventées : `terra golden golden-tiles --tile-nodes 500` (sous Windows `terra.cmd golden golden-tiles --tile-nodes 500` ; les fichiers sont marqués synthétiques ; une dalle de la disposition 3 x 5 manque et une dalle contient un bloc de nodata). Dans Rhino lancez `Terrain`, ajoutez le dossier `golden-tiles` à la page 1 Vos données puis allez à 2 Votre zone. Attendu : la carte montre chaque dalle comme un rectangle coloré selon sa plage d'altitude, la position manquante dessinée autrement (hachurée ou cernée, pas comme une donnée), la dalle avec nodata signalée, et un clic sur une dalle écrit son nom et ses faits (taille, plage, nombre de nodata) dans la ligne sous la carte. Déplacez et zoomez la carte et dessinez une zone à cheval sur deux dalles.
+
+**Renvoyer :** une capture de la carte après un clic sur la dalle avec nodata, et oui/non pour chacun : couleurs selon l'altitude, la dalle absente dessinée autrement, le nodata signalé, la ligne du clic.
+
+### CO-81. Les nœuds remplis ne sont jamais pris pour des données
+
+**Faire et attendre :** Avec les dalles de CO-80, choisissez une zone qui couvre la dalle au bloc de nodata (l'audit dit laquelle : la ligne « Nodata census »), réglez la règle de nodata sur un remplissage (la règle Nodata de la page Surface : remplissage par interpolation, ou une constante) et construisez. Attendu : la région remplie a une autre couleur (magenta par défaut, `#E000E0`), le calque `Terrain::Filled (not data)` existe, le rapport dit combien de nœuds ont été remplis, et `TerrainVerify` dit toujours VERIFIED (garantie AC-4 : chaque nœud rempli est signalé). Avec la règle Laisser vide la même zone se construit avec un trou et sans calque de nœuds remplis.
+
+**Renvoyer :** une capture du modèle avec la région remplie, la liste des calques, et la ligne AC-4 de `TerrainVerify`.
+
+### CO-82. Objets natifs et leur texte utilisateur
+
+**Faire et attendre :** Après une construction, sélectionnez le terrain, ouvrez Propriétés > Texte utilisateur des attributs. Attendu : les entrées `Terra.JobId`, `Terra.GeometryHash`, `Terra.Verification`, `Terra.Mode`, `Terra.MaxError`, `Terra.Exaggeration` et `Terra.SourceHashes` y sont, avec l'identifiant du travail, l'empreinte de géométrie de 64 caractères, l'état (`VERIFIED`), le mode de surface, la borne d'erreur, l'exagération verticale et les empreintes des sources. Le terrain est un maillage ordinaire (ou un Brep) : déplacez-le, mettez-le à l'échelle, faites-lui `_Explode` ou `_ShrinkWrap` avec les outils propres de Rhino sans aucun message du plug-in, puis annulez.
+
+**Renvoyer :** une capture de la liste du texte utilisateur et oui/non pour « modifié avec les outils propres de Rhino ».
+
+### CO-83. Modifications protégées : une mise à jour ne détruit pas ce que vous avez changé
+
+**Faire et attendre :** Construisez un terrain, puis déplacez à la main un sommet du maillage du terrain (`_PointsOn`, faites glisser un point). Lancez `TerrainUpdate`. Attendu : la ligne de commande dit combien d'objets que vous aviez modifiés à la main ont été conservés (et, si vous avez choisi de les remplacer, lesquels) ; votre maillage modifié est toujours là à côté du nouveau terrain, jamais supprimé en silence. Annuler restaure l'état d'avant la mise à jour en une seule étape.
+
+**Renvoyer :** le texte de la ligne de commande de la mise à jour et une capture du panneau Calques avant et après.
+
+### CO-84. Matériaux et calques Rhino du résultat
+
+**Faire et attendre :** Après une construction ouvrez le panneau Calques et le panneau Matériaux. Attendu : le résultat est sur les calques du schéma de calques (`Terrain::...`), chacun avec une couleur, et les objets du terrain portent un matériau Rhino (les couleurs de la rampe) que vous pouvez changer dans Rhino sans reconstruire. Si le modèle a un calque d'eau, son matériau est de type verre. Lancez `TerrainRecolor` (CO-38) : les couleurs changent et l'attribution du matériau reste.
+
+**Renvoyer :** une capture des panneaux Calques et Matériaux, et oui/non pour le calque d'eau (ou « pas d'eau dans ce modèle »).
+
+### CO-85. Thème clair et sombre
+
+**Faire et attendre :** Passez l'apparence de Rhino en Sombre (Rhino 8 : Outils, Options, Apparence, Couleurs ; ou le mode sombre de Windows / macOS quand Rhino le suit), redémarrez Rhino s'il le demande, et ouvrez `Terrain`, le panneau (Panneaux, Terrain Builder), `TerrainSettings` et la carte de résultat. Attendu : chaque fenêtre suit le thème : texte lisible sur son fond, aucun bloc blanc sur une fenêtre sombre ni texte sombre sur fond sombre, le badge VERIFIED et la carte lisibles. Repassez en Clair et recommencez.
+
+**Renvoyer :** une capture de l'assistant en Sombre et en Clair, et tout texte difficile à lire.
+
+### CO-86. Le travail est enregistré avant chaque construction
+
+**Faire et attendre :** Enregistrez le fichier Rhino (pour qu'il ait un nom), lancez la construction d'une grande zone et appuyez sur Échap après une seconde. Ouvrez le dossier `<nom du fichier>_terrain` à côté du fichier enregistré (pour un fichier non enregistré le dossier temporaire). Attendu : un fichier `last-build.terrajob` s'y trouve, écrit au début de la construction, bien que la construction ait été arrêtée. Ouvrez un terminal et lancez `terra build last-build.terrajob --out check` (sous Windows `terra.cmd`) : il construit le même modèle à partir du travail enregistré.
+
+**Renvoyer :** oui/non pour le fichier, son heure de modification, et la dernière ligne de la sortie de `terra build`.

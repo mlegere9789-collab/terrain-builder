@@ -92,7 +92,7 @@ public sealed class TerrainFloraEdit : TerraCommand
 		FloraKind kind = records[0].Kind;
 		FloraSettings before = FloraEdit.ToSettings(records[0]);
 		FloraSettings after = FloraEdit.ToSettings(records[0]);
-		FloraDialogContext ctx = FloraCommon.Context(kind == FloraKind.Tree ? FloraMode.Tree : FloraMode.Lawn, FM.Finite(records[0].Latitude) ? records[0].Latitude : FloraGround.SiteLatitude(doc, null, double.NaN));
+		FloraDialogContext ctx = FloraCommon.Context(kind == FloraKind.Tree ? FloraMode.Tree : FloraMode.Lawn, FM.Finite(records[0].Latitude) ? records[0].Latitude : FloraGround.SiteLatitude(doc, null, double.NaN), FM.Finite(records[0].Longitude) ? records[0].Longitude : FloraGround.SiteLongitude(doc, null));
 		ctx.TitleKey = "flora.edit.title";
 		ctx.IntroKey = "flora.edit.intro";
 		ctx.NextKey = "flora.button.apply";
@@ -110,11 +110,11 @@ public sealed class TerrainFloraEdit : TerraCommand
 			return Result.Cancel;
 		}
 		after = dr.Settings;
-		return ApplyEdits(doc, selected, records, kind, before, after, dr.Latitude, upm);
+		return ApplyEdits(doc, selected, records, kind, before, after, dr.Latitude, upm, ctx.Longitude);
 	}
 
 	/// <summary>Changes the selected trees or lawns from the settings before to the settings after. Used by the dialog above and by the natural-language commands.</summary>
-	internal static Result ApplyEdits(RhinoDoc doc, List<RhinoObject> selected, List<FloraRecord> records, FloraKind kind, FloraSettings before, FloraSettings after, double dialogLatitude, double upm)
+	internal static Result ApplyEdits(RhinoDoc doc, List<RhinoObject> selected, List<FloraRecord> records, FloraKind kind, FloraSettings before, FloraSettings after, double dialogLatitude, double upm, double dialogLongitude = double.NaN)
 	{
 		List<Item> items = new List<Item>();
 		for (int i = 0; i < selected.Count; i++)
@@ -139,7 +139,8 @@ public sealed class TerrainFloraEdit : TerraCommand
 			double latFallback = dialogLatitude;
 			foreach (Item it in work.Where((Item x) => x.Effect == EditEffect.Block))
 			{
-				BlockSettings bs = FloraEdit.ToBlockSettings(it.New, FM.Finite(latFallback) ? latFallback : 45.0, DateTime.Today);
+				// no latitude is assumed: a tree whose place is not known is refused by the planner (E1405), as in TerrainTree
+				BlockSettings bs = FloraEdit.ToBlockSettings(it.New, latFallback, DateTime.Today);
 				BlockPlan plan = BlockPlanner.Plan(new PlantRequest[] { FloraEdit.ToRequest(it.New) }, bs);
 				it.Block = plan.Blocks[0];
 				it.Instance = plan.Instances[0];
@@ -155,7 +156,8 @@ public sealed class TerrainFloraEdit : TerraCommand
 					return Result.Cancel;
 				}
 			}
-			double lat = FM.Finite(latFallback) ? latFallback : 45.0;
+			double lat = latFallback;
+			double lon = FM.Finite(dialogLongitude) ? dialogLongitude : FloraGround.SiteLongitude(doc, terrain);
 			Dictionary<string, FMesh> meshes = new Dictionary<string, FMesh>(StringComparer.Ordinal);
 			FloraTerrain terr = terrain;
 			FloraCommon.Work(delegate(WorkContext ctx2)
@@ -182,7 +184,7 @@ public sealed class TerrainFloraEdit : TerraCommand
 							double h = terr.HeightAt(x * upm, y * upm);
 							return double.IsNaN(h) ? double.NaN : h / upm;
 						});
-						LawnSpec spec = FloraEdit.ToSpec(r, field.AsFunc(), lat, DateTime.Today);
+						LawnSpec spec = FloraEdit.ToSpec(r, field.AsFunc(), lat, DateTime.Today, lon);
 						it.Lawn = LawnBuilder.Build(spec);
 					}
 				}

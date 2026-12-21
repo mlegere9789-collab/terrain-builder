@@ -190,7 +190,7 @@ public static class FloraObjects
 
 	// ------------------------------------------------------------------ lawns
 
-	public static FloraRecord RecordFor(LawnSpec spec, FloraSettings fs, double latitude)
+	public static FloraRecord RecordFor(LawnSpec spec, FloraSettings fs, double latitude, double longitude = double.NaN)
 	{
 		FloraRecord r = new FloraRecord();
 		r.Kind = FloraKind.Lawn;
@@ -208,6 +208,7 @@ public static class FloraObjects
 		r.Season = fs.Get("Tree.Season");
 		r.Date = fs.Get("Tree.Date");
 		r.Latitude = latitude;
+		r.Longitude = longitude;
 		r.Seed = spec.Seed;
 		return r;
 	}

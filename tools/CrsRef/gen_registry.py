@@ -59,9 +59,10 @@ warnings.simplefilter("ignore")
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_OUT = os.path.join(ROOT, "src", "Terra.Geodesy", "epsg_registry.json.gz")
 
-SUPPORTED = {"tmerc", "lcc", "utm", "aea", "stere", "cass", "omerc", "laea", "sterea", "merc", "krovak", "somerc", "cea", "eqc", "poly", "eqearth", "col_urban"}
+SUPPORTED = {"tmerc", "lcc", "utm", "aea", "stere", "cass", "omerc", "laea", "sterea", "merc", "krovak", "somerc", "cea", "eqc", "poly", "eqearth", "col_urban",
+             "aeqd", "mod_krovak", "nzmg", "labrd", "ortho", "bonne_south", "stere_c", "lcc_nearconformal", "tunisia_mining", "tmerczoned"}
 KEEP = {"proj", "x_0", "y_0", "lat_0", "lon_0", "k", "lat_1", "zone", "lat_2", "south", "k_0", "alpha", "lat_ts", "axis", "gamma",
-        "lonc", "no_uoff", "R", "R_A", "h_0"}
+        "lonc", "no_uoff", "R", "R_A", "h_0", "azi", "guam", "hyperbolic", "width"}
 DENY = {"ellps", "units", "to_meter", "datum", "no_defs", "type", "towgs84", "pm", "a", "b", "rf", "es", "f", "nadgrids",
         "geoidgrids", "vunits", "vto_meter", "over", "wktext"}
 EQUIV_ACCURACY_M = 2.0       # documented accuracy of a WGS 84-equivalent (null-shift) frame
@@ -107,6 +108,40 @@ def west_lcc(cr):
     v.setdefault("k_0", 1.0)
     v["proj"] = "lcc"
     return v
+
+
+# EPSG methods for which PROJ has no projection string: the parameters come from the EPSG conversion itself, under the names Terra's
+# Projection.Create reads (degrees for angles, metres for lengths).  Reference for each: tests/Terra.Tests.Unit/FixQ (the EPSG Guidance Note 7-2
+# worked examples where they could be had, and PROJ's own implementation of the underlying method).
+EPSG_ONLY_METHODS = {
+    "Bonne (South Orientated)": ("bonne_south", {"latitude of natural origin": "lat_0", "longitude of natural origin": "lon_0", "false easting": "x_0", "false northing": "y_0"}),
+    "Polar Stereographic (variant C)": ("stere_c", {"latitude of standard parallel": "lat_ts", "longitude of origin": "lon_0", "easting at false origin": "x_0", "northing at false origin": "y_0"}),
+    "Lambert Conic Near-Conformal": ("lcc_nearconformal", {"latitude of natural origin": "lat_0", "longitude of natural origin": "lon_0", "scale factor at natural origin": "k_0",
+                                                           "false easting": "x_0", "false northing": "y_0"}),
+    "Tunisia Mining Grid": ("tunisia_mining", {"latitude of false origin": "lat_0", "longitude of false origin": "lon_0", "easting at false origin": "x_0", "northing at false origin": "y_0"}),
+    "Transverse Mercator Zoned Grid System": ("tmerczoned", {"latitude of natural origin": "lat_0", "initial longitude": "lon_0", "zone width": "width",
+                                                             "scale factor at natural origin": "k_0", "false easting": "x_0", "false northing": "y_0"}),
+}
+
+
+def epsg_only(cr):
+    co = cr.coordinate_operation
+    spec = EPSG_ONLY_METHODS.get(co.method_name) if co is not None else None
+    if spec is None:
+        return None
+    proj, names = spec
+    v = {"proj": proj}
+    for p in co.params:
+        key = names.get(p.name.lower())
+        if key is None:
+            return None
+        if p.unit_category == "angular":
+            v[key] = r(p.value * p.unit_conversion_factor * 180.0 / math.pi, 12)
+        elif p.unit_category == "linear":
+            v[key] = r(p.value * p.unit_conversion_factor, 6)
+        else:
+            v[key] = r(p.value, 12)
+    return v if len(v) == len(names) + 1 else None
 
 
 def area(crs):
@@ -458,9 +493,11 @@ def calibrate_variant(entries, sib_rep, members):
     Greenwich datum of the same name.  PROJ's own result for the variant can differ from that of the Greenwich datum (it may find only
     a different operation in the WGS 84 -> variant direction), so the stated accuracy is raised to the largest difference PROJ shows
     inside each operation's area of use: the figure must not be smaller than what an independent implementation gives (audit QC-1 N-13).
-    members = [(geographic CRS code, prime meridian degrees)]."""
+    members = [(geographic CRS code, prime meridian degrees, angular unit in degrees)].  PROJ answers in the CRS's own angular unit (grads for the Paris variants of
+    NTF, Tananarive and Carthage): the answer is converted to degrees first (fix round Q: before, the grad figures were compared with degrees and the stated accuracy of
+    those three datums became 620 km)."""
     t_g = Transformer.from_crs(4326, int(sib_rep), always_xy=True)
-    t_m = [(Transformer.from_crs(4326, int(c), always_xy=True), pm) for c, pm in members]
+    t_m = [(Transformer.from_crs(4326, int(c), always_xy=True), pm, un) for c, pm, un in members]
     out = []
     for e in entries:
         e2 = list(e)
@@ -468,8 +505,9 @@ def calibrate_variant(entries, sib_rep, members):
             lo, la = sample_points(e[2], 5)
             gx, gy = t_g.transform(lo, la)
             d = 0.0
-            for t, pm in t_m:
+            for t, pm, un in t_m:
                 mx, my = t.transform(lo, la)
+                mx, my = np.asarray(mx) * un, np.asarray(my) * un
                 dlo = ((np.asarray(mx) + pm - np.asarray(gx) + 180.0) % 360.0) - 180.0
                 dist = np.hypot(dlo * 111320.0 * np.cos(np.radians(la)), (np.asarray(my) - np.asarray(gy)) * 110574.0)
                 dist = dist[np.isfinite(dist)]
@@ -566,7 +604,7 @@ def main():
         try:
             pd = cr.to_dict()
         except Exception:
-            pd = west_lcc(cr) or {}
+            pd = west_lcc(cr) or epsg_only(cr) or {}
         q = {k: v for k, v in pd.items() if k not in DENY}
         if pd.get("proj") not in SUPPORTED or any(k not in KEEP for k in q):
             # a valid EPSG projected CRS whose projection method Terra has not implemented: remembered so that the message can say so
@@ -653,7 +691,7 @@ def main():
         if key is None:
             stats_all["no_ops"] += 1
         else:
-            mem = [(m, geog[m]["pm"]) for m in datum_members[dcode] if geog[m]["dim"] == 2]
+            mem = [(m, geog[m]["pm"], geog[m]["u"]) for m in datum_members[dcode] if geog[m]["dim"] == 2]
             ops[dcode] = calibrate_variant(ops[sib], rep_of[sib], mem)
             keys_of[dcode] = keys_of[sib]
             key = dcode

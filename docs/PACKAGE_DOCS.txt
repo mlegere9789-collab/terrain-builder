@@ -24,6 +24,7 @@ ship: PROVENANCE.md
 ship: PROVIDER-NOTICES.md
 ship: RENDER.md
 ship: RHINO_VERIFICATION.md
+ship: SIGNING_SETUP.md
 ship: RHINO_VERIFICATION.fr.md
 ship: THIRD-PARTY-NOTICES.md
 ship: THIRD-PARTY-NOTICES.AnyPlace.md
@@ -36,6 +37,7 @@ ship: recovered_1.0.0/LOCATION_LOOKUP.md
 internal: AUDIT_FIX_AUD1_FIXD.md - record of an audit fix round (finding numbers, commits)
 internal: QC1_FIX_H.md - record of a QC fix round (finding numbers, commits)
 internal: QC5_FIXI.md - record of a QC fix round (finding numbers, commits)
+internal: FIXQ.md - record of fix round Q (finding numbers, what was checked against what, limits)
 internal: TESTING.md - how the developers run the test suite and the guards
 internal: RHINO_TESTS.md - why no test runs inside Rhino on the build machine and what stands in for it (a developer document)
 internal: INTENT_HELDOUT.md - the held-out phrase sets used to test the natural-language layer
@@ -65,3 +67,5 @@ internal: recovered_1.0.0/integration/pipeline.md - historical note of a build b
 internal: recovered_1.0.0/integration/solids.md - historical note of a build branch of 1.0.0
 internal: recovered_1.0.0/integration/style.md - historical note of a build branch of 1.0.0
 internal: recovered_1.0.0/integration/tin.md - historical note of a build branch of 1.0.0
+internal: TRACEABILITY.md - which tests protect each requirement of the plan (generated from traceability.json)
+internal: ACCEPTANCE_THRESHOLDS.md - how the developers hold the plan's performance thresholds (benchmarks, measured misses)

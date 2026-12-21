@@ -80,7 +80,7 @@ public static class Cli
                 sb.Append("<<inflated>>").Append(Encoding.Latin1.GetString(o.ToArray()));
             }
             catch { sb.Append(latin, start, end - start); }
-            pos = end;
+            pos = end + "endstream".Length; // past the keyword: searching on from "endstream" finds the "stream" inside it and every stream after the first went uninflated (compared as compressed bytes)
         }
         return sb.ToString();
     }
@@ -88,9 +88,20 @@ public static class Cli
     static readonly Regex MachineLine = new(@"[^\r\n<>""|]{1,80} / (?:X64|X86|Arm64|Arm) / \.NET [0-9.]+ / \d+ logical processors", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     static readonly Regex Runtime = new(@"\.NET (?:Core |Runtime )?\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     static readonly Regex HostFields = new(@"(""(?:Os|Architecture|Machine|MachineName|OsVersion)""\s*:\s*)""[^""]*""", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    // the calendar date a report carries ("2026-12-21" in a PDF footer) and the SHA-256 of the job file, which hashes the absolute path of the source: neither is a property of the code
+    static readonly Regex PlainDate = new(@"(?<![0-9A-Za-z.-])(?:19|20)\d{2}-\d{2}-\d{2}(?![0-9A-Za-z-])", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex JobHashJson = new(@"(""JobSha256""\s*:\s*"")[0-9a-fA-F]{64}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex JobHashHtml = new(@"(Job SHA-256</td><td><code>)[0-9a-fA-F]{64}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex JobHashPdf = new(@"(\(Job SHA-256\)[\s\S]{0,160}?\()[0-9a-fA-F]{64}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    static readonly Regex OutFolder = new(@"terra-differential-\d+", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     public static string Normalize(string s, string dirA = null)
     {
+        s = OutFolder.Replace(s, "terra-differential"); // the output folder of one test process carries its process id
         foreach (var r in Volatile) s = r.Replace(s, "<V>");
+        s = PlainDate.Replace(s, "<DATE>");
+        s = JobHashJson.Replace(s, "$1<JOBSHA256>");
+        s = JobHashHtml.Replace(s, "$1<JOBSHA256>");
+        s = JobHashPdf.Replace(s, "$1<JOBSHA256>");
         s = MachineLine.Replace(s, "<MACHINE>");
         s = Runtime.Replace(s, ".NET <RUNTIME>");
         s = HostFields.Replace(s, "$1\"<HOST>\"");

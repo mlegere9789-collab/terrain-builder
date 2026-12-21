@@ -278,7 +278,7 @@ public static class DataOpsCommands
 		catch (Exception ex2) when (((ex2 is ArgumentException || ex2 is FormatException || ex2 is KeyNotFoundException || ex2 is InvalidOperationException || ex2 is IOException || ex2 is JsonException || ex2 is IndexOutOfRangeException) ? 1 : 0) != 0)
 		{
 			e.WriteLine("terra " + a[0] + ": " + ex2.Message);
-			return 1;
+			return 2;
 		}
 	}
 
@@ -392,7 +392,7 @@ public static class DataOpsCommands
 			if (list.Count < 1)
 			{
 				e.WriteLine(CliHelp.UsagePrefix + "terra aoi " + text + " <job.terrajob> ...");
-				return 1;
+				return 2;
 			}
 			string path = list[0];
 			Job job = TerraApi.LoadJob(path);
@@ -454,7 +454,7 @@ public static class DataOpsCommands
 				if (!AoiLibrary.Remove(job, list[1]))
 				{
 					e.WriteLine("no saved AOI named '" + list[1] + "'");
-					return 1;
+					return 2;
 				}
 				File.WriteAllText(path, job.ToJson());
 				o.WriteLine("removed '" + list[1] + "'");

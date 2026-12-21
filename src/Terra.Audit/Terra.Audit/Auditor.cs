@@ -63,7 +63,7 @@ public static class Auditor
 		}
 		else if (ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct().Count() > 1)
 		{
-			Add("A-02", "Same CRS on every tile", "BLOCK", Bi.T("tiles use " + string.Join(" and ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct()), "les dalles utilisent " + string.Join(" et ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct())), Messages.E201("mixed: " + string.Join(" vs ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct())));
+			Add("A-02", "Same CRS on every tile", "BLOCK", Bi.T("tiles use " + string.Join(" and ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct()), "les dalles utilisent " + string.Join(" et ", ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct())), PolicyMessages.E1210(ok.Select((TileInfo t) => t.Grid.Horizontal).Distinct().ToList()));
 		}
 		List<string> source = ok.Select((TileInfo t) => VerticalOf(t)).ToList();
 		List<string> list = source.Where((string v) => v.Length > 0).Distinct().ToList();
@@ -223,6 +223,13 @@ public static class Auditor
 		{
 			Add("A-08", "Missing tiles", "INFO", Bi.T("no tile names to build a tile grid from", "aucun nom de dalle pour construire une grille de dalles"));
 		}
+		// a strip of missing nodes between two data tiles (a one-node gap included) is not a missing tile of the name grid: it is found from the extents of the tiles
+		foreach (TileGap gap in TileGaps.Find(ok))
+		{
+			string axisEn = gap.Horizontal ? "east-west" : "north-south";
+			string axisFr = gap.Horizontal ? "est-ouest" : "nord-sud";
+			Add("A-08", "Gap between tiles " + gap.A + " | " + gap.B, "WARN", Bi.T(System.FormattableString.Invariant($"{gap.Nodes} node(s) ({F(gap.Metres, 1)} m) missing between the two tiles, {axisEn}, along {gap.SharedNodes:N0} nodes: the area there has no data"), Terra.Core.FrFormat.Invariant($"{gap.Nodes} nœud(s) ({F(gap.Metres, 1)} m) manquant(s) entre les deux dalles, {axisFr}, sur {gap.SharedNodes:N0} nœuds : la zone n'a pas de données à cet endroit")), PolicyMessages.W1212(gap.A, gap.B, gap.Nodes, gap.Metres));
+		}
 		long num15 = 0L;
 		for (int k = 0; k < ok.Count; k++)
 		{
@@ -253,25 +260,23 @@ public static class Auditor
 				double num19 = (from s in readOnlyList
 					where s.Vertical && s.Pairs > 0
 					select s.InteriorMeanAbs).DefaultIfEmpty(double.NaN).Average();
-				text = Bi.T($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "few samples (ratio limits not applied); " : "")}seam spacing = grid step exactly; mean |dz| across seams vs interior: E-W {F(num16, 4)} vs {F(num17, 4)} m, N-S {F(num18, 4)} vs {F(num19, 4)} m ({readOnlyList.Count} seams)", Terra.Core.FrFormat.Invariant($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "peu d'échantillons (limites de rapport non appliquées) ; " : "")}espacement des raccords = pas de grille exactement ; |dz| moyen aux raccords et à l'intérieur : E-O {F(num16, 4)} contre {F(num17, 4)} m, N-S {F(num18, 4)} contre {F(num19, 4)} m ({readOnlyList.Count} raccords)"));
+				text = Bi.T($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "few samples (all of them are used, the ratio limits are widened; " + SeamLimits(readOnlyList.Sum((SeamStat q) => q.Pairs), opt2) + "); " : "")}seam spacing = grid step exactly; mean |dz| across seams vs interior: E-W {F(num16, 4)} vs {F(num17, 4)} m, N-S {F(num18, 4)} vs {F(num19, 4)} m ({readOnlyList.Count} seams)", Terra.Core.FrFormat.Invariant($"{((readOnlyList.Sum((SeamStat q) => q.Pairs) < 2000) ? "peu d'échantillons (tous sont utilisés, les limites de rapport sont élargies ; " + SeamLimits(readOnlyList.Sum((SeamStat q) => q.Pairs), opt2) + ") ; " : "")}espacement des raccords = pas de grille exactement ; |dz| moyen aux raccords et à l'intérieur : E-O {F(num16, 4)} contre {F(num17, 4)} m, N-S {F(num18, 4)} contre {F(num19, 4)} m ({readOnlyList.Count} raccords)"));
 				long num20 = readOnlyList.Where((SeamStat q) => !q.Vertical).Sum((SeamStat q) => q.Pairs);
 				long num21 = readOnlyList.Where((SeamStat q) => q.Vertical).Sum((SeamStat q) => q.Pairs);
-				if (num20 >= 2000 && !double.IsNaN(num16 / num17) && (num16 / num17 < opt2.SeamRatioLow || num16 / num17 > opt2.SeamRatioHigh))
+				if (OutOfLimits(num16, num17, num20, opt2))
 				{
 					seamRatioOk = false;
 				}
-				if (num21 >= 2000 && !double.IsNaN(num18 / num19) && (num18 / num19 < opt2.SeamRatioLow || num18 / num19 > opt2.SeamRatioHigh))
+				if (OutOfLimits(num18, num19, num21, opt2))
 				{
 					seamRatioOk = false;
 				}
 				foreach (SeamStat item6 in readOnlyList)
 				{
-					if (item6.Pairs >= 2000 && item6.InteriorMeanAbs > 0.0)
+					if (OutOfLimits(item6.SeamMeanAbs, item6.InteriorMeanAbs, item6.Pairs, opt2))
 					{
-						double num22 = item6.SeamMeanAbs / item6.InteriorMeanAbs;
-						if (num22 < opt2.SeamRatioLow || num22 > opt2.SeamRatioHigh)
 						{
-							Add("A-10", "Seam outlier " + item6.A + "|" + item6.B, "WARN", Bi.T($"seam {F(item6.SeamMeanAbs, 4)} m vs interior {F(item6.InteriorMeanAbs, 4)} m (limit ratio {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, plug-in defined)", Terra.Core.FrFormat.Invariant($"raccord {F(item6.SeamMeanAbs, 4)} m contre intérieur {F(item6.InteriorMeanAbs, 4)} m (rapport limite {opt2.SeamRatioLow}-{opt2.SeamRatioHigh}, fixé par le plug-in)")));
+							Add("A-10", "Seam outlier " + item6.A + "|" + item6.B, "WARN", Bi.T(System.FormattableString.Invariant($"seam {F(item6.SeamMeanAbs, 4)} m vs interior {F(item6.InteriorMeanAbs, 4)} m over {item6.Pairs:N0} pairs (limit ratio {SeamLimits(item6.Pairs, opt2)}, plug-in defined)"), Terra.Core.FrFormat.Invariant($"raccord {F(item6.SeamMeanAbs, 4)} m contre intérieur {F(item6.InteriorMeanAbs, 4)} m sur {item6.Pairs:N0} paires (rapport limite {SeamLimits(item6.Pairs, opt2)}, fixé par le plug-in)")));
 						}
 					}
 				}
@@ -282,7 +287,8 @@ public static class Auditor
 			}
 			else
 			{
-				Add("A-10", "Seam continuity", "INFO", Bi.T("no adjacent tiles", "aucune dalle adjacente"));
+				int separated = TileGaps.Find(ok).Count;
+				Add("A-10", "Seam continuity", (separated > 0) ? "WARN" : "INFO", (separated > 0) ? Bi.T(System.FormattableString.Invariant($"no adjacent tiles; {separated} pair(s) of tiles are cut apart by a gap of a few nodes (see A-08): there is no seam to compare"), Terra.Core.FrFormat.Invariant($"aucune dalle adjacente ; {separated} paire(s) de dalles sont séparées par un trou de quelques nœuds (voir A-08) : il n'y a pas de raccord à comparer")) : Bi.T("no adjacent tiles", "aucune dalle adjacente"));
 			}
 		}
 		else
@@ -467,6 +473,40 @@ public static class Auditor
 			string key2 = key;
 			return string.Join(", ", ok.SelectMany((TileInfo t) => (t.Sidecar?.Fields.FirstOrDefault<KeyValuePair<string, string>>((KeyValuePair<string, string> f) => f.Key.Contains(key2, StringComparison.OrdinalIgnoreCase)).Value ?? "").Split(new string[1] { "; " }, StringSplitOptions.RemoveEmptyEntries)).Distinct().OrderBy<string, string>((string x) => x, StringComparer.Ordinal));
 		}
+	}
+
+	/// <summary>The number of sample pairs of a seam above which the ratio limits are those of the options; with fewer pairs every pair is used and the limits are widened by the square root of the shortfall, so that a short seam is judged as strictly as a long one (fix round Q; before, a seam of fewer than 2,000 pairs was never judged).</summary>
+	private const long SeamFullPairs = 2000L;
+
+	/// <summary>A seam of fewer pairs than this is not judged: the mean of three nodes says nothing.</summary>
+	private const long SeamMinPairs = 4L;
+
+	private static (double Low, double High) SeamRatioLimits(long pairs, AuditOptions o)
+	{
+		double w = (pairs >= SeamFullPairs) ? 1.0 : Math.Sqrt((double)SeamFullPairs / (double)Math.Max(1L, pairs));
+		return (Math.Max(0.0, 1.0 - (1.0 - o.SeamRatioLow) * w), 1.0 + (o.SeamRatioHigh - 1.0) * w);
+	}
+
+	private static string SeamLimits(long pairs, AuditOptions o)
+	{
+		(double lo, double hi) = SeamRatioLimits(pairs, o);
+		return F(lo, 2) + "-" + F(hi, 2);
+	}
+
+	/// <summary>True when the mean step across a seam is out of the limits against the mean step inside the tiles; a flat interior and a step at the seam is an infinite ratio.</summary>
+	private static bool OutOfLimits(double seam, double interior, long pairs, AuditOptions o)
+	{
+		if (pairs < SeamMinPairs || double.IsNaN(seam) || double.IsNaN(interior))
+		{
+			return false;
+		}
+		if (!(interior > 0.0))
+		{
+			return seam > 1E-9;
+		}
+		(double lo, double hi) = SeamRatioLimits(pairs, o);
+		double ratio = seam / interior;
+		return ratio < lo || ratio > hi;
 	}
 
 	private static string TileKey(TileInfo t)

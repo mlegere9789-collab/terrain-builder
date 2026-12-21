@@ -1692,6 +1692,7 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 **Do and expect:** Type `TerrainManual`: it asks for a topic exactly like `TerrainHelp` (press Enter for the start of the manual) and opens the manual in the browser, in the language of Rhino. Type `TerrainManual` then a topic such as `panel`: the manual opens at that chapter. `TerrainHelp` still works.
 
 **Send back:** yes/no for each, and the text printed on the command line.
+
 ### CO-67. Site data fetched automatically after a build (fix round O, M3.a)
 
 **Do and expect:** (a) Open `TerrainSettings`, search *Fetch site data automatically*: it is **off**, and *Allow the internet for site data* is off. Build any terrain (any place of your own). Nothing goes on the network and no site report appears. (b) Switch *Fetch site data automatically* on (in the settings, in the wizard's data card, or in the `TerrainReport` window). Build again: **one** window asks, in your language, whether to fetch the site data after each build, lists the services that are contacted and says that only the rounded coordinates are sent; its three answers are *Yes* (always), *No* (never) and *Cancel* (not now). Answer *Yes*: after the build the site report is written next to the Rhino file and the command line says so (message I1190); the report opens only if you run `TerrainReport` yourself. Build again at the same place: nothing is fetched again in this session. (c) In `TerrainSettings` both *Fetch site data automatically* and *Allow the internet for site data* are now on: switch the second off and build: nothing is fetched. (d) Switch both on, tick *Work offline*, build: nothing is fetched. (e) In a file with no place (no Earth anchor, a model whose place cannot be found) build with the setting on: the message W1191 says the place is unknown and nothing is fetched. (f) Change Rhino to French and repeat (b): the window and the messages are in French.
@@ -1728,6 +1729,24 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 
 **Send back:** the provider named in (a) for two countries, the sheets listed in the Netherlands (names and sizes), whether the download wrote readable files, and which providers of your country you tried.
 
+### CO-73. The climate of a lawn, trees and a garden comes from the place, and is never guessed from the latitude (fix round Q, finding 2)
+
+**Do and expect:** (a) Open a model whose place Terrain knows (a terrain built from data with a coordinate system, or the document's Earth anchor point set) in Valparaiso, Chile, run `TerrainLawn`, draw a closed outline, and read the line "Climate zone read from the world map for this place: Csb" above the plan in the dialog. Do the same in a model in Utrecht (Cfb), Kyoto (Cfa) and Nairobi: each place gives its own class, and two places at the same latitude (Valparaiso and Sydney) give different ones. (b) In a Rhino file with no place at all (new file, Earth anchor at 0, 0, no terrain built by Terrain), run `TerrainLawn`: the dialog asks for the latitude; once you type one the plan says "Climate not known: choose a climate zone above (it is read from the world map by the place, never guessed from the latitude)" and shows no table; choose a zone in the "Climate zone" list and the plan appears. Leave the zone empty and press Make: the command line says "The climate of the site is not known." with the fix "Name the climate class of the site ...". (c) `TerrainTree` with the climate check on, in the model of (b) with only a latitude typed: no "not usually grown in this climate" warning is shown (the climate is unknown), and the same planting in the Utrecht model of (a) with a species of the tropics shows it. (d) `TerrainGarden` in the model of (b): the same refusal "The climate of the site is not known."; in the Valparaiso model the climate line names Csb. (e) Select a lawn made in an older session and change its mowing height with `TerrainFloraEdit`: it is rebuilt without any question; make a new lawn in the Valparaiso model, save, reopen and edit it: still Csb.
+
+**Send back:** the climate lines of (a) for the four places you tried, the plan text of (b) before and after you chose a zone, the command-line text of the refusals of (b) and (d), and whether (c) warned in the Utrecht model only.
+
+### CO-74. The derived-geometry commands speak French when Rhino does (fix round Q, finding 3)
+
+**Do and expect:** (a) With Rhino's language set to French, run `TerrainContours`, accept the default interval, then `TerrainSection` with one line across the terrain and `TerrainSectionProbe` on the terrain: every line they print is French, the numbers use the decimal comma ("longueur 80,0 m, montée 7,7 m, descente 7,6 m"), there is no "Section end", "ascent" or "contour lines" left, and a plural agrees with its number ("1 section enregistrée", "3 sections enregistrées"). (b) With Rhino in English the same commands print the English text as before. (c) In a terminal opened in the folder of your job, `terra contours job.terrajob --lang fr`, `terra spot job.terrajob --lang fr` and `terra profile job.terrajob --from x,y --to x,y --lang fr` (coordinates inside your data) print French with the decimal comma and "écrit : file" for the files; `terra materials` with no argument, `terra aoi list` with no job and `terra recent nonsense` each print their usage and exit with code 2 (`echo %errorlevel%` on Windows, `echo $?` elsewhere).
+
+**Send back:** the French lines of (a), a yes/no for (b), the output of the three commands of (c) and the three exit codes.
+
+### CO-75. The audit names a gap between tiles, judges a short seam, and refuses tiles of two coordinate systems with their own text (fix round Q, finding 4); a coordinate system that used to be "not implemented"
+
+**Do and expect:** (a) Add two elevation tiles of the same grid that are cut one node apart (the second starts two steps after the end of the first; two neighbouring tiles of any national download, with a column of nodes removed from one with any GIS tool, do it) and run `TerrainAudit`: rule A-08 lists "Gap between tiles A | B: 1 node(s) (x m) missing between the two tiles", and A-10 says "no adjacent tiles; 1 pair(s) of tiles are cut apart by a gap of a few nodes". In French the names read "Trou entre les dalles". (b) Two tiles that touch, with the second raised by 3 m (a cliff at the join) and fewer than 2,000 nodes along the join: A-10 shows a warning "Seam outlier ... over n pairs" and the build is refused at AC-3; the same tiles without the 3 m step show A-10 PASS. (c) Two tiles in different UTM zones (for example EPSG:32631 and EPSG:32632): the audit blocks with "The tiles use different coordinate systems: EPSG:32631 and EPSG:32632; reproject them to one system." and the fix names what to do; it no longer says "No coordinate system found in the file". (d) In the wizard, type EPSG:27704 (WGS 84 / Equi7 Europe) in "Coordinate system you name for the model" for a place in Europe: it is accepted as a valid system (it was "valid, but not implemented"), the model builds, and `TerrainProbe` on a point gives coordinates in metres that agree with `terra crs transform` of the same point.
+
+**Send back:** the audit lines of (a) to (c) in English and in French, whether (b) was refused at AC-3, and the message you got for (d).
+
 ### CO-76. The time zone follows the legal border, and a clock change is said (fix round R, QC-8 M2 and m6)
 
 **Do and expect:** (a) Open a new model, set *Place of the sun study* to Manual in `TerrainSun` and enter, one after the other, Beijing (39.90, 116.40), Delhi (28.61, 77.21), Mumbai (19.08, 72.88), Shiraz (29.59, 52.58) and Austin (30.27, -97.74), with *Time zone* empty. Expected: the command line names Asia/Shanghai (UTC+8), Asia/Kolkata (UTC+5:30, for both Delhi and Mumbai), Asia/Tehran (UTC+3:30) and America/Chicago, and **no** time-zone warning. (b) Enter Raxaul (26.98, 84.85), which is 3 km from Nepal: the zone is Asia/Kolkata **with the warning W1220** (a zone with another clock lies within a few kilometres) and the dialog lets you type the zone. (c) For a place in Europe pick a day with a clock change, for example 2026-03-29 at 02:30 in Utrecht (52.09, 5.12): the line says the time does not exist and which time is used (W1223); 2026-10-25 at 02:30 says it happens twice and that the first one is used (W1224). (d) `TerrainRenderImage` at the same places and times gives the same warnings, and a picture whose shadows point where the sun is at that legal time.
@@ -1745,3 +1764,48 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 **Do and expect:** (a) Run `TerrainExportScene` twice into the same empty folder, once for one model and once for another place or another time, choosing the glTF format both times and the names "first" and "second". Expected: the folder holds `first.gltf`, `first.bin`, `first_textures`, `second.gltf`, `second.bin`, `second_textures` (no `scene.bin`), and both open in a glTF viewer (Windows 3D Viewer, Blender or https://gltf-viewer.donmccurdy.com/) with their own geometry and textures. A name with a space or an accent (for example "Valparaíso 1") works too. (b) Open `TerrainRenderLive` and leave it on a view for ten minutes while orbiting the view now and then; watch the memory use of Rhino in the Windows Task Manager. Expected: it stays flat (it does not grow with every picture).
 
 **Send back:** the folder listing of (a), a screenshot of both files in the viewer, and the Rhino memory at the start and after ten minutes of (b).
+## Steps for plan features that had no step (CO-80 to CO-86)
+
+These seven steps were added with the plan traceability matrix (`docs/traceability.json`): they cover the Rhino-only features of the plan (section 6) for which no earlier step existed. Like every step of this file they are run in Rhino 8 by the owner; nothing here has been run yet.
+
+### CO-80. The tile map of the wizard: colours, a missing tile, nodata, click to inspect
+
+**Do and expect:** In a terminal of the offline package write 14 invented tiles: `terra golden golden-tiles --tile-nodes 500` (on Windows `terra.cmd golden golden-tiles --tile-nodes 500`; the files are labelled synthetic; one tile of the 3 x 5 layout is missing and one tile holds a block of nodata). In Rhino run `Terrain`, add the folder `golden-tiles` on page *1 Your data* and go to *2 Your area*. Expected: the map shows each tile as a rectangle coloured by its elevation range, the missing position drawn differently (hatched or outlined, not as data), the tile with nodata marked, and a click on a tile writes its name and facts (size, range, nodata count) in the line under the map. Pan and zoom the map and draw an area across two tiles.
+
+**Send back:** a screenshot of the map after a click on the tile with nodata, and yes/no for each of: colours by elevation, the missing tile drawn differently, the nodata marked, the click line.
+
+### CO-81. Filled nodes are never mistaken for data
+
+**Do and expect:** With the tiles of CO-80, choose an area that covers the tile with the nodata block (the audit says which tile: the "Nodata census" line), set the nodata rule to a fill (the Nodata rule on the Surface page: fill by interpolation, or a constant) and build. Expected: the filled region is a different colour (default magenta, `#E000E0`), the layer `Terrain::Filled (not data)` exists, the report names how many nodes were filled, and `TerrainVerify` still says VERIFIED (guarantee AC-4: every filled node is reported). With the rule *Leave void* the same area builds with a hole and no layer of filled nodes.
+
+**Send back:** a screenshot of the model with the filled region, the layer list, and the AC-4 line of `TerrainVerify`.
+
+### CO-82. Native objects and their user text
+
+**Do and expect:** After a build select the terrain, open *Properties > Attribute User Text*. Expected: the entries `Terra.JobId`, `Terra.GeometryHash`, `Terra.Verification`, `Terra.Mode`, `Terra.MaxError`, `Terra.Exaggeration` and `Terra.SourceHashes` are there, with the job id, the 64-character geometry hash, the status (`VERIFIED`), the surface mode, the error bound, the vertical exaggeration and the source hashes. The terrain is an ordinary mesh (or Brep): move it, scale it, `_Explode` or `_ShrinkWrap` it with Rhino's own tools without any message from the plug-in, then Undo.
+
+**Send back:** a screenshot of the user text list and yes/no for "edited with Rhino's own tools".
+
+### CO-83. Protected edits: an update does not destroy what you changed
+
+**Do and expect:** Build a terrain, then move one vertex of the terrain mesh by hand (`_PointsOn`, drag one point). Run `TerrainUpdate`. Expected: the command line says how many objects you had edited by hand and were kept (and, if you chose to replace them, which); your edited mesh is still there next to the new terrain, never silently deleted. Undo restores the state before the update in one step.
+
+**Send back:** the command-line text of the update and a screenshot of the Layers panel before and after.
+
+### CO-84. Rhino materials and layers of the result
+
+**Do and expect:** After a build open the Layers panel and the Materials panel. Expected: the result sits on the layers of the layer scheme (`Terrain::...`), each with a colour, and the terrain objects carry a Rhino material (the colours of the ramp) that you can change in Rhino without rebuilding. If the model has a water layer, its material is glass-like. Run `TerrainRecolor` (CO-38): the colours change and the material assignment stays.
+
+**Send back:** a screenshot of the Layers and Materials panels, and yes/no for the water layer (or "no water in this model").
+
+### CO-85. Light and dark theme
+
+**Do and expect:** Switch Rhino's appearance to Dark (Rhino 8: Tools, Options, Appearance, Colors; or the Windows / macOS dark mode when Rhino follows it), restart Rhino if it asks, and open `Terrain`, the panel (Panels, Terrain Builder), `TerrainSettings` and the result card. Expected: every window follows the theme: text readable against its background, no white block on a dark window and no dark text on a dark one, the VERIFIED badge and the map readable. Switch back to Light and repeat.
+
+**Send back:** a screenshot of the wizard in Dark and in Light, and any text that is hard to read.
+
+### CO-86. The job is saved before every build
+
+**Do and expect:** Save the Rhino file (so that it has a name), start a build of a large area and press Esc after a second. Open the folder `<file name>_terrain` next to the saved file (for an unsaved file the temporary folder). Expected: a file `last-build.terrajob` is there, written when the build started, although the build was stopped. Open a terminal and run `terra build last-build.terrajob --out check` (on Windows `terra.cmd`): it builds the same model from the saved job.
+
+**Send back:** yes/no for the file, its modification time, and the last line of the `terra build` output.

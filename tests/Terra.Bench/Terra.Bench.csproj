@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The performance and memory benchmarks with budgets of plan 5.2 and 10.3: run it with dotnet run, project tests/Terra.Bench, configuration Release. Its AcceptanceBudgets.cs is also compiled into Terra.Tests.Unit, which runs the CI-size cases. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <LangVersion>11.0</LangVersion>
+    <RootNamespace>Terra.Bench</RootNamespace>
+    <AssemblyName>Terra.Bench</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../../src/Terra.IO/Terra.IO.csproj" />
+    <ProjectReference Include="../../src/Terra.Pipeline/Terra.Pipeline.csproj" />
+  </ItemGroup>
+</Project>

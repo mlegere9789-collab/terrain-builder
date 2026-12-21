@@ -150,35 +150,31 @@ public class GeodesyQc1Tests
 		Assert.Equal("EPSG:2154", Terra.IO.Photos.PhotoCrs.Canonical("Lambert-93"));
 	}
 
-	// ---------------------------------------------------------------- N-14: valid but not implemented is not unknown
+	// ---------------------------------------------------------------- N-14: valid but not implemented is not unknown (since fix round Q no EPSG projected CRS is left in that state)
 	[Fact]
-	public void AValidProjectionMethodThatIsNotImplementedIsReportedAsNotImplementedWithItsName()
+	public void NoValidEpsgProjectedCrsIsLeftThatTerraHasNotImplemented()
 	{
-		CrsException ex = Assert.Throws<CrsException>(() => CrsRegistry.Get("EPSG:27701"));   // WGS 84 / Equi7 Africa: method "Azimuthal Equidistant"
-		Assert.Contains("not implemented yet", ex.Message);
-		Assert.Contains("Azimuthal Equidistant", ex.Message);
-		Assert.DoesNotContain("Unknown coordinate system", ex.Message);
-		Assert.Throws<CrsException>(() => CrsParser.Parse("EPSG:27701"));
+		Assert.True(CrsRegistry.TryGet("EPSG:27701", out ICrs _));   // WGS 84 / Equi7 Africa: method "Azimuthal Equidistant", implemented in fix round Q
+		Assert.False(CrsRegistry.TryGetNotImplemented("EPSG:27701", out _, out _));
+		Assert.Empty(CrsRegistry.NotImplementedCodes());
 		CrsException unknown = Assert.Throws<CrsException>(() => CrsRegistry.Get("EPSG:99999"));
 		Assert.Contains("Unknown coordinate system", unknown.Message);
 		Assert.DoesNotContain("not implemented yet", unknown.Message);
 	}
 
 	[Fact]
-	public void EveryListedNotImplementedCrsSaysSoAndNamesItsMethod()
+	public void TheNotImplementedWayOfSayingItIsKeptForAFutureEpsgReleaseAndTheRegistryHasTheEmptyTable()
 	{
-		IReadOnlyList<string> codes = CrsRegistry.NotImplementedCodes();
-		Assert.True(codes.Count >= 20);
-		foreach (string code in codes)
-		{
-			Assert.True(CrsRegistry.TryGetNotImplemented("EPSG:" + code, out string name, out string method), code);
-			Assert.NotEqual("", name);
-			Assert.NotEqual("", method);
-			Assert.False(CrsRegistry.TryGet("EPSG:" + code, out ICrs _), code + " is implemented and still listed");
-			CrsException ex = Assert.Throws<CrsException>(() => CrsRegistry.Get("EPSG:" + code));
-			Assert.Contains(method, ex.Message);
-			Assert.Contains("not implemented yet", ex.Message);
-		}
+		// the message and the CrsCheckKind stay in the code (a newer EPSG dataset may bring a method Terra lacks); the shipped registry has the table, and it is empty
+		Assert.True(Enum.IsDefined(typeof(CrsCheckKind), CrsCheckKind.NotImplemented));
+		string registry = SourceTree.Read("tools/CrsRef/gen_registry.py");
+		Assert.Contains("unsupported", registry);
+		using var fs = File.OpenRead(SourceTree.Path_("src/Terra.Geodesy/epsg_registry.json.gz"));
+		using var gz = new System.IO.Compression.GZipStream(fs, System.IO.Compression.CompressionMode.Decompress);
+		using System.Text.Json.JsonDocument doc = System.Text.Json.JsonDocument.Parse(gz);
+		System.Text.Json.JsonElement table = doc.RootElement.GetProperty("unsupported");
+		Assert.Equal(System.Text.Json.JsonValueKind.Object, table.ValueKind);
+		Assert.Empty(table.EnumerateObject());
 	}
 
 	[Fact]

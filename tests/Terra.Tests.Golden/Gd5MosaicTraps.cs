@@ -71,15 +71,16 @@ public class Gd5MosaicTraps : IDisposable
 	}
 
 	[Fact]
-	public void TilesInDifferentZones_AreBlocked_E201_AndTheMessageNamesBothSystems()
+	public void TilesInDifferentZones_AreBlocked_E1210_AndTheMessageNamesBothSystems()
 	{
 		string left = Left();
 		string other = _kit.Tif("zone2", GoldenKit.Tile(41, 101, 0.5, GoldenKit.X0 + 30, GoldenKit.YTop, Plane, crs: "EPSG:32632"));
 		TerraException ex = Assert.Throws<TerraException>(() => GoldenKit.Build(new[] { left, other }, Rect, GoldenKit.Exact));
-		Assert.Equal("E201", ex.Msg.Code);
+		Assert.Equal("E1210", ex.Msg.Code);   // fix round Q: it was E201, the text of a file with no coordinate system
 		Assert.Contains("EPSG:32631", ex.Msg.Evidence);
 		Assert.Contains("EPSG:32632", ex.Msg.Evidence);
-		Assert.Contains("mixed", ex.Msg.Evidence);
+		Assert.Equal("The tiles use different coordinate systems: EPSG:32631 and EPSG:32632; reproject them to one system.", ex.Msg.Text);
+		Assert.Contains("Reproject", ex.Msg.Fix);
 	}
 
 	[Fact]

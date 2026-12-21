@@ -60,7 +60,7 @@ Restart Rhino. The same package holds `TerrainBuilder.Gh.gha`, the Grasshopper c
 
 ### 4.4 Windows App Control
 
-Some Windows computers (usually at work or at school) only run programs that are signed by a publisher the administrator trusts. This is called **App Control for Business** (it used to be called WDAC). The Terrain Builder files are **not signed**, and we have never run them on a computer that enforces such a policy. If Rhino refuses to load the plug-in, do not look for a way round the policy. Read `docs/APP_CONTROL.md`: it says what to ask your administrator for, and where Windows records what it refused. You can also run `TerrainDiagnose` (if the plug-in loaded) to get a short report that names the files and their signature state.
+Some Windows computers (usually at work or at school) only run programs that are signed by a publisher the administrator trusts. This is called **App Control for Business** (it used to be called WDAC). Unless your copy was built with a signing certificate (`TerrainAbout` tells how many files carry a signature; `docs/SIGNING_SETUP.md` explains how the owner does it), the Terrain Builder files are **not signed**, and we have never run them on a computer that enforces such a policy. If Rhino refuses to load the plug-in, do not look for a way round the policy. Read `docs/APP_CONTROL.md`: it says what to ask your administrator for, and where Windows records what it refused. You can also run `TerrainDiagnose` (if the plug-in loaded) to get a short report that names the files and their signature state.
 
 ### 4.5 Does Rhino load the plug-in?
 

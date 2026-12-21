@@ -50,11 +50,11 @@ public class E2E
         };
     }
 
-    [Theory, MemberData(nameof(Scenarios))]
+    [DiffTheory, MemberData(nameof(Scenarios))]
     public void OriginalAndRebuiltCliAgree(string name)
     {
         var sc = AllDefs.First(s => s.Name == name);
-        var root = Path.Combine(Repo.Root, "tests", "out", "e2e-work", name);
+        var root = Path.Combine(Repo.OutDir, "e2e-work", name);
         if (Directory.Exists(root)) Directory.Delete(root, true);
         var runs = new Dictionary<string, CliRun>();
         var jobs = new Dictionary<string, string>();
@@ -85,7 +85,7 @@ public class E2E
         problems = IntentionalDiffs.Filter(problems);
         _o.WriteLine($"{name}: exit {runs["orig"].Exit}; files compared: {info.Count}; differences {total}, not allow-listed {problems.Count}");
         foreach (var i in info.Take(60)) _o.WriteLine("  " + i);
-        var outDir = Path.Combine(Repo.Root, "tests", "out"); Directory.CreateDirectory(outDir);
+        var outDir = Repo.OutDir;
         File.WriteAllText(Path.Combine(outDir, "e2e-" + name + ".txt"), string.Join("\n", info) + "\nPROBLEMS:\n" + string.Join("\n", problems));
         Assert.True(problems.Count == 0, string.Join("\n", problems.Select(p => p.ToString())));
         try { Directory.Delete(root, true); } catch { }

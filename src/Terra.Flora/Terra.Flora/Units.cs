@@ -96,14 +96,35 @@ public static class FloraSite
 		return double.NaN;
 	}
 
-	/// <summary>The climate zone to use: the explicit one when valid, else the rough zone of the latitude; "" (unknown) when there is neither. A latitude is never assumed.</summary>
-	public static string Zone(string explicitZone, double latitude)
+	/// <summary>Chooses the longitude to use, the way <see cref="Latitude"/> chooses the latitude: the model's own location, then the document's earth anchor point (when it is not the 0,0 default); NaN when unknown.</summary>
+	public static double Longitude(double settingLongitude, double modelLongitude, double anchorLongitude, double anchorLatitude)
+	{
+		if (FM.Finite(settingLongitude) && Math.Abs(settingLongitude) <= 360)
+		{
+			return settingLongitude;
+		}
+		if (FM.Finite(modelLongitude) && Math.Abs(modelLongitude) <= 360)
+		{
+			return modelLongitude;
+		}
+		if (FM.Finite(anchorLatitude) && FM.Finite(anchorLongitude) && Math.Abs(anchorLongitude) <= 360 && !(anchorLatitude == 0.0 && anchorLongitude == 0.0))
+		{
+			return anchorLongitude;
+		}
+		return double.NaN;
+	}
+
+	/// <summary>
+	/// The climate zone to use: the explicit one when valid, else the class of the place from the world map (latitude and longitude); "" (unknown) when there is neither a zone nor a place on land.
+	/// Nothing is assumed: with no longitude the answer is unknown and the caller asks for a zone (fix round Q).
+	/// </summary>
+	public static string Zone(string explicitZone, double latitude, double longitude = double.NaN)
 	{
 		if (!string.IsNullOrEmpty(explicitZone) && Koppen.IsValid(explicitZone))
 		{
 			return explicitZone;
 		}
-		return FM.Finite(latitude) && Math.Abs(latitude) <= 90.0 ? Koppen.FromLatitude(latitude) : "";
+		return Koppen.ZoneAt(latitude, longitude);
 	}
 
 	public static bool ZoneWasGuessed(string explicitZone)

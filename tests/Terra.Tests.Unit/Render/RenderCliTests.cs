@@ -102,7 +102,7 @@ public class RenderCliTests
 	[Fact]
 	public void ErrorsAreReportedWithCodesAndExitCodes()
 	{
-		Assert.Equal(1, Run(out _, out string usage));
+		Assert.Equal(2, Run(out _, out string usage));   // a usage error is 2 for every verb (fix round Q)
 		Assert.Contains("terra render", usage);
 		Assert.Equal(2, Run(out _, out string e1, "image", "--bogus"));
 		Assert.Contains("--bogus", e1);

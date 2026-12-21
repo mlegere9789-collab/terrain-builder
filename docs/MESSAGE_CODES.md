@@ -25,6 +25,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1170-1189 | Terra.Render | fix round L: I1170 used (the scene format taken from the extension of the file name of `terra render export`), 1171-1189 reserved |
 | 1190-1209 | Terra.Env | fix round O (fix agent O): I1190, W1191, W1192 used (automatic site data fetch), the rest reserved |
 | 1220-1239 | Terra.Sun, Terra.City, Terra.Render | fix round R (fix agent R, QC-8): W1220, W1223, W1224 (Sun), W1221, E1222 (City), E1225 (Render) used, the rest reserved |
+| 1210-1219 | Terra.Core, Terra.Audit, Terra.Flora, Terra.Plants | fix round Q (fix agent Q): E1210 (tiles in different coordinate systems), E1211 (climate not known), W1212 (a gap between two data tiles) used, the rest reserved |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
 | 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, E1405 (latitude not known), I1406 and I1407 (leaf calendar of the tropics) used, 1408-1409 reserved |
@@ -587,3 +588,12 @@ No other new code: the height conversion (G-03) keeps E342, the download routing
 | E1225 | Block | A render option typed on the command line (`--turbidity`, `--cloud`, `--exposure`, `--elev`, `--north`, `--aspect`, `--azimuth`, `--albedo`) is outside its range | `RenderCommandLine` |
 
 1226 to 1239 are reserved.
+## 1210-1219 fix round Q (fix agent Q)
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| E1210 | Block | The tiles use different coordinate systems: A and B (two systems named in the sentence; three or more are listed, second text); reproject them to one system. It was E201, whose text is the one for a file with no system | `PolicyMessages.E1210`, audit rule A-02 |
+| E1211 | Block | The climate of the site is not known: no climate class was named and the bundled world map has no land at the place (or the longitude is not known); it is never guessed from the latitude | `PolicyMessages.E1211`, `ClimatePresets.ForZone`, `LawnBuilder`, `SiteLatitude.Climate` (Plants) |
+| W1212 | Warn | Tiles A and B leave a gap of n node(s) (m metres) between them: the area there has no data, a solid cannot be closed over it | `PolicyMessages.W1212`, audit rule A-08 (`TileGaps`) |
+
+Everything else of this round reused existing codes: the audit rule A-10 now judges seams of fewer than 2,000 pairs (no new code, the item is a WARN as before), the French output of the derived-geometry verbs and the exit code 2 for usage errors of `materials`, `aoi` and `recent` have no code.

@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Terra.Core;
 
@@ -53,5 +55,27 @@ public static class PolicyMessages
 	public static Msg W384(string chosen)
 	{
 		return new Msg("W384", Severity.Warn, "Print scale " + chosen + " was given together with a model scale; the model scale was kept.", chosen, "Set either the print scale or the model scale, not both.");
+	}
+	/// <summary>The tiles are in different coordinate systems (fix round Q; before, the audit said E201, whose text is the one for a file with no system). Two systems are named in the sentence; more are listed.</summary>
+	public static Msg E1210(IReadOnlyList<string> systems)
+	{
+		const string fix = "Reproject the tiles to one coordinate system (for example the UTM zone of the place) before adding them, or build each coordinate system in its own model.";
+		if (systems.Count == 2)
+		{
+			return new Msg("E1210", Severity.Block, "The tiles use different coordinate systems: " + systems[0] + " and " + systems[1] + "; reproject them to one system.", systems[0] + " vs " + systems[1], fix);
+		}
+		return new Msg("E1210", Severity.Block, "The tiles use " + systems.Count.ToString(CultureInfo.InvariantCulture) + " different coordinate systems: " + string.Join(", ", systems) + "; reproject them to one system.", string.Join(" vs ", systems), fix);
+	}
+
+	/// <summary>No climate class can be told for the site: none was given and the world map has no land at the place (or no longitude is known). Nothing is guessed from the latitude (fix round Q).</summary>
+	public static Msg E1211(string place)
+	{
+		return new Msg("E1211", Severity.Block, "The climate of the site is not known.", place, "Name the climate class of the site (a Koppen class such as Cfb), or give the latitude and the longitude of a place on land: the climate is read from a world map by where the place is, and it is never guessed from the latitude.");
+	}
+
+	/// <summary>Two data tiles are cut apart by a strip of missing nodes (fix round Q: audit A-08).</summary>
+	public static Msg W1212(string a, string b, int nodes, double metres)
+	{
+		return new Msg("W1212", Severity.Warn, "Tiles " + a + " and " + b + " leave a gap of " + nodes.ToString(CultureInfo.InvariantCulture) + " node(s) (" + F(metres, 1) + " m) between them.", a + " | " + b, "Add the data that fills the strip, or choose an area on one side of it; a solid cannot be closed over a gap and a surface keeps the void.");
 	}
 }

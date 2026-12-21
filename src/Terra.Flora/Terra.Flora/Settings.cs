@@ -356,24 +356,29 @@ public sealed class FloraSettings
 		return b;
 	}
 
-	public LawnSpec ToLawnSpec(double latitude, DateTime fallbackDate, IEnumerable<Vec2> outline, IEnumerable<IEnumerable<Vec2>> holes, Func<double, double, double> ground)
+	public LawnSpec ToLawnSpec(double latitude, DateTime fallbackDate, IEnumerable<Vec2> outline, IEnumerable<IEnumerable<Vec2>> holes, Func<double, double, double> ground, double longitude = double.NaN)
 	{
-		LawnSpec l = ToLawnSpec(latitude, fallbackDate);
+		LawnSpec l = ToLawnSpec(latitude, fallbackDate, longitude);
 		l.Outer = outline.ToList();
 		l.Holes = holes.Select((IEnumerable<Vec2> h) => h.ToList()).ToList();
 		l.Ground = ground;
 		return l;
 	}
 
-	public LawnSpec ToLawnSpec(double latitude, DateTime fallbackDate)
+	/// <summary>
+	/// The lawn of these settings at a place. The climate zone is the setting Lawn.ClimateZone, else the class of the place from the world map (latitude and longitude); with neither the zone stays unknown, and
+	/// building the lawn asks for one (E1211): the latitude alone never gives a climate (fix round Q).
+	/// </summary>
+	public LawnSpec ToLawnSpec(double latitude, DateTime fallbackDate, double longitude = double.NaN)
 	{
 		LawnSpec l = new LawnSpec();
 		string zone = Get("Lawn.ClimateZone");
 		l.Zone = zone;
 		l.Latitude = latitude;
+		l.Longitude = longitude;
 		l.Date = SeasonDate(latitude, fallbackDate);
 		string mix = Get("Lawn.Mix");
-		l.Mix = mix.Length == 0 ? LawnMix.DefaultFor(zone.Length == 0 ? Koppen.FromLatitude(latitude) : zone) : LawnMix.FromText(mix);
+		l.Mix = mix.Length == 0 ? LawnMix.DefaultFor(FloraSite.Zone(zone, latitude, longitude)) : LawnMix.FromText(mix);
 		l.Care.MowHeightMm = Num("Lawn.MowHeight");
 		l.Care.Irrigation = Irrigation;
 		l.Care.IrrigationTarget = Num("Lawn.IrrigationTarget");

@@ -264,7 +264,7 @@ internal sealed class FloraIntentHost : IFloraIntentHost
 				RhinoApp.WriteLine(Loc.T("flora.lat.unknown"));
 				return 0;
 			}
-			PlantingInput input = new PlantingInput { Settings = s, Latitude = latitude, Today = DateTime.Today, Seed = (ulong)(DateTime.UtcNow.Ticks & 0x7FFFFFFF) };
+			PlantingInput input = new PlantingInput { Settings = s, Latitude = latitude, Longitude = FloraGround.SiteLongitude(_doc, terrain), Today = DateTime.Today, Seed = (ulong)(DateTime.UtcNow.Ticks & 0x7FFFFFFF) };
 			if (TerrainTree.PickPlaces(s, upm, input) != FloraPick.Done)
 			{
 				return 0;
@@ -322,7 +322,7 @@ internal sealed class FloraIntentHost : IFloraIntentHost
 				FloraCommon.Say(FloraMessages.BadOutline(bad));
 				return 0;
 			}
-			return TerrainLawn.Build(_doc, s, outline, holes, terrain, latitude, upm) == Result.Success ? 1 : 0;
+			return TerrainLawn.Build(_doc, s, outline, holes, terrain, latitude, upm, FloraGround.SiteLongitude(_doc, terrain)) == Result.Success ? 1 : 0;
 		}
 		finally
 		{
@@ -375,7 +375,7 @@ internal sealed class FloraIntentHost : IFloraIntentHost
 					after.Set("Lawn.Irrigation", r.Irrigation);
 				}
 			}
-			Result res = TerrainFloraEdit.ApplyEdits(_doc, new List<RhinoObject> { obj }, new List<FloraRecord> { rec }, kind, before, after, lat, upm);
+			Result res = TerrainFloraEdit.ApplyEdits(_doc, new List<RhinoObject> { obj }, new List<FloraRecord> { rec }, kind, before, after, lat, upm, FloraGround.SiteLongitude(_doc, null));
 			if (res == Result.Success)
 			{
 				n++;

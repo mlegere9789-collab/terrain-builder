@@ -266,6 +266,31 @@ internal static class AnyPlaceCli
 			}
 			return 0;
 		}
+		case "sbom":
+		{
+			// the software bill of materials (CycloneDX 1.5 JSON) of an offline package folder: made from its files and from THIRD-PARTY-NOTICES.md
+			string folder = Opt(a, "--folder", "");
+			string notices = Opt(a, "--notices", "");
+			string output = Opt(a, "--out", "");
+			if (folder.Length == 0 || notices.Length == 0 || !Directory.Exists(folder) || !File.Exists(notices))
+			{
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package sbom --folder <offline folder> --notices <THIRD-PARTY-NOTICES.md> [--version <the product version>] [--out <file; default: <folder>/sbom.cdx.json>]");
+				return 2;
+			}
+			try
+			{
+				string json = SbomWriter.BuildFromFolder(folder, Opt(a, "--version", ProductVersion.Short), File.ReadAllText(notices, Encoding.UTF8));
+				string target = output.Length > 0 ? output : Path.Combine(folder, SbomWriter.FileName);
+				File.WriteAllText(target, json, new UTF8Encoding(false));
+				Console.WriteLine(target + " (CycloneDX " + SbomWriter.Spec + ", " + json.Split('\n').Count(x => x.StartsWith("    {\"type\"", StringComparison.Ordinal)).ToString(Inv) + " components)");
+				return 0;
+			}
+			catch (InvalidDataException ex)
+			{
+				Console.Error.WriteLine(ex.Message);
+				return 2;
+			}
+		}
 		case "manifest":
 			Console.Write(TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")).ToYaml());
 			return 0;
@@ -275,7 +300,7 @@ internal static class AnyPlaceCli
 			string outDir = Opt(a, "--out", ".");
 			if (build.Length == 0)
 			{
-				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--license LICENSE] [--notices THIRD-PARTY-NOTICES.md] [--docs dir] [--start-here dir]");
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version <the product version>] [--out dir] [--url https://...] [--icon icon.png] [--license LICENSE] [--notices THIRD-PARTY-NOTICES.md] [--sbom sbom.cdx.json] [--docs dir] [--start-here dir]");
 				return 2;
 			}
 			PackageSpec spec = new PackageSpec { Manifest = TerrainManifest.For(Opt(a, "--version", ProductVersion.Short), Opt(a, "--url", "https://example.invalid/terrain-builder")), BuildDir = build, IconFile = Opt(a, "--icon", "") };
@@ -302,6 +327,17 @@ internal static class AnyPlaceCli
 			if (notices.Length > 0)
 			{
 				spec.Extras["THIRD-PARTY-NOTICES.md"] = notices;
+			}
+			// the software bill of materials made for this build (terra package sbom): shipped inside the package and listed in its SHA256SUMS
+			string sbom = Opt(a, "--sbom", "");
+			if (sbom.Length > 0)
+			{
+				if (!File.Exists(sbom))
+				{
+					Console.Error.WriteLine("the SBOM file does not exist: " + sbom);
+					return 2;
+				}
+				spec.Extras[SbomWriter.FileName] = sbom;
 			}
 			string docs = Opt(a, "--docs", "");
 			if (docs.Length > 0 && Directory.Exists(docs))
@@ -330,15 +366,16 @@ internal static class AnyPlaceCli
 			string h2 = PackageBuilder.Write(spec, rhi);
 			File.WriteAllText(Path.Combine(outDir, "SHA256SUMS"), h1 + "  " + Path.GetFileName(yak) + "\n" + h2 + "  " + Path.GetFileName(rhi) + "\n", new UTF8Encoding(false));
 			Console.WriteLine(yak + "\n" + rhi + "\nSHA256SUMS written");
-			return CheckOne(yak, false) + CheckOne(rhi, false) == 0 ? 0 : 2;
+			return CheckOne(yak, false, false, sbom.Length > 0) + CheckOne(rhi, false, false, sbom.Length > 0) == 0 ? 0 : 2;
 		}
 		case "check":
 		{
 			bool publish = Flag(a, "--publish");
+			bool requireSigned = Flag(a, "--require-signed");
 			int bad = 0;
 			foreach (string f in a.Skip(2).Where(x => !x.StartsWith("--", StringComparison.Ordinal)))
 			{
-				bad += CheckOne(f, publish);
+				bad += CheckOne(f, publish, requireSigned, !Flag(a, "--no-sbom"));
 			}
 			return bad == 0 ? 0 : 2;
 		}
@@ -348,10 +385,10 @@ internal static class AnyPlaceCli
 			string folder = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--build-root", "\u0001"));
 			if (folder == null)
 			{
-				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package check-folder <offline folder> [--build-root <folder the package was built from>] [--no-exe]");
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package check-folder <offline folder> [--build-root <folder the package was built from>] [--no-exe] [--no-sbom]");
 				return 2;
 			}
-			List<Terra.Install.PackageFinding> findings = Terra.Install.OfflineFolderChecker.Check(folder, Terra.Install.OfflineFolderChecker.DefaultForbidden(Opt(a, "--build-root", "")), !Flag(a, "--no-exe"));
+			List<Terra.Install.PackageFinding> findings = Terra.Install.OfflineFolderChecker.Check(folder, Terra.Install.OfflineFolderChecker.DefaultForbidden(Opt(a, "--build-root", "")), !Flag(a, "--no-exe"), !Flag(a, "--no-sbom"));
 			foreach (Terra.Install.PackageFinding finding in findings)
 			{
 				Console.WriteLine((finding.Error ? "ERROR " : "note  ") + finding.Code + " " + finding.Text);
@@ -386,14 +423,14 @@ internal static class AnyPlaceCli
 			return 0;
 		}
 		default:
-			Console.WriteLine("terra package manifest|build|check|check-folder|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
+			Console.WriteLine("terra package manifest|build|sbom|check|check-folder|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
 			return verb == "help" ? 0 : 1;
 		}
 	}
 
-	private static int CheckOne(string file, bool publish)
+	private static int CheckOne(string file, bool publish, bool requireSigned = false, bool requireSbom = false)
 	{
-		PackageReport r = PackageChecker.Check(file, publish);
+		PackageReport r = PackageChecker.Check(file, publish, null, requireSigned, requireSbom);
 		foreach (PackageFinding f in r.Findings)
 		{
 			Console.WriteLine(Path.GetFileName(file) + ": " + f);

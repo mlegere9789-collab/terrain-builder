@@ -72,7 +72,7 @@ public class DiffFuzz
 
     public static IEnumerable<object[]> Libs() => Side.LibNames.Select(n => new object[] { n });
 
-    [Theory, MemberData(nameof(Libs))]
+    [DiffTheory, MemberData(nameof(Libs))]
     public void EveryMethodFamily(string asm)
     {
         int seeds = int.TryParse(Environment.GetEnvironmentVariable("TERRA_FUZZ_SEEDS"), out var s) ? s : 10;
@@ -100,7 +100,7 @@ public class DiffFuzz
                     if (m.GetParameters().Any(p => p.ParameterType.IsByRefLike || p.ParameterType.IsPointer || typeof(Delegate).IsAssignableFrom(p.ParameterType))) { skipped++; continue; }
                     var key = Caller.Key(m);
                     if (Caller.Find(newTypes[t.FullName], key) == null) { diffs.Add(new Prob("fuzz", asm, $"MISSING METHOD {t.FullName}::{key}", "-", "", t.FullName)); continue; }
-                    try { File.WriteAllText(Path.Combine(Repo.Root, "tests", "out", "current-" + asm + ".txt"), t.FullName + "::" + key); } catch { }
+                    try { File.WriteAllText(Path.Combine(Repo.OutDir, "current-" + asm + ".txt"), t.FullName + "::" + key); } catch { }
                     for (int seed = 1; seed <= seeds; seed++)
                     {
                         calls++;
@@ -128,7 +128,7 @@ public class DiffFuzz
         var rawCount = diffs.Count; diffs = IntentionalDiffs.Filter(diffs);
         var summary = $"{asm}: allow-listed {rawCount - diffs.Count},  calls {calls}, compared {compared}, identical {ok}, nondeterministic(skipped) {nondet}, hung {hung}, unsupported-skipped {skipped}, DIFFERENCES {diffs.Count}";
         _o.WriteLine(summary);
-        var outDir = Path.Combine(Repo.Root, "tests", "out"); Directory.CreateDirectory(outDir);
+        var outDir = Repo.OutDir;
         File.WriteAllText(Path.Combine(outDir, "fuzz-" + asm + ".txt"), summary + "\nhung: " + string.Join("; ", hungList) + "\n" + string.Join("\n", diffs.Select(p => p.ToString())));
         Assert.True(diffs.Count == 0, summary + "\n" + string.Join("\n", diffs.Take(30).Select(p => p.ToString())));
     }

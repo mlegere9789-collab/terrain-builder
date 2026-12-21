@@ -60,7 +60,7 @@ Redémarrez Rhino. Le même paquet contient `TerrainBuilder.Gh.gha`, les composa
 
 ### 4.4 App Control sous Windows
 
-Certains ordinateurs Windows (souvent au travail ou à l'école) n'exécutent que des programmes signés par un éditeur que l'administrateur approuve. Cela s'appelle **App Control for Business** (anciennement WDAC). Les fichiers de Terrain Builder ne sont **pas signés**, et nous ne les avons jamais exécutés sur un ordinateur qui applique une telle règle. Si Rhino refuse de charger le plug-in, ne cherchez pas à contourner la règle. Lisez `docs/APP_CONTROL.md` : il dit ce qu'il faut demander à votre administrateur et où Windows note ce qu'il a refusé. Vous pouvez aussi lancer `TerrainDiagnose` (si le plug-in s'est chargé) pour obtenir un court rapport qui nomme les fichiers et l'état de leur signature.
+Certains ordinateurs Windows (souvent au travail ou à l'école) n'exécutent que des programmes signés par un éditeur que l'administrateur approuve. Cela s'appelle **App Control for Business** (anciennement WDAC). Sauf si votre exemplaire a été fabriqué avec un certificat de signature (`TerrainAbout` dit combien de fichiers portent une signature ; `docs/SIGNING_SETUP.md` explique comment le propriétaire s'y prend), les fichiers de Terrain Builder ne sont **pas signés**, et nous ne les avons jamais exécutés sur un ordinateur qui applique une telle règle. Si Rhino refuse de charger le plug-in, ne cherchez pas à contourner la règle. Lisez `docs/APP_CONTROL.md` : il dit ce qu'il faut demander à votre administrateur et où Windows note ce qu'il a refusé. Vous pouvez aussi lancer `TerrainDiagnose` (si le plug-in s'est chargé) pour obtenir un court rapport qui nomme les fichiers et l'état de leur signature.
 
 ### 4.5 Rhino charge-t-il le plug-in ?
 

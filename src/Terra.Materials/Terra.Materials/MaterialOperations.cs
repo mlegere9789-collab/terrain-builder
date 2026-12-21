@@ -49,10 +49,10 @@ public static class MaterialOperations
 {
 	public static readonly IReadOnlyList<MaterialOperation> All = new[]
 	{
-		new MaterialOperation("material.apply", "Put a material on surfaces", "Mettre un matériau sur des surfaces", new[] { "make the selected wall red brick", "roof in slate tiles, twice as big", "all the ground grass" }, new[] { "mets le mur sélectionné en brique rouge", "toit en ardoise, deux fois plus grand", "tout le sol en gazon" }),
-		new MaterialOperation("material.adjust", "Change size, rotation, shine, relief or colour", "Changer la taille, la rotation, la brillance, le relief ou la couleur", new[] { "20 percent smaller", "rotate 45 degrees", "make it shinier", "make the wall green" }, new[] { "20 pour cent plus petit", "pivote de 45 degrés", "plus brillant", "mets le mur en vert" }),
-		new MaterialOperation("material.undo", "Undo the last material change", "Annuler le dernier changement de matériau", new[] { "undo", "restore the previous material" }, new[] { "annule", "rétablis le matériau précédent" }),
-		new MaterialOperation("material.list", "List the materials", "Lister les matériaux", new[] { "show me brick options", "list the materials" }, new[] { "montre les options de brique", "liste les matériaux" }),
+		new MaterialOperation("material.apply", "Put a material on surfaces", "Mettre un matériau sur des surfaces", new[] { "make the selected wall red brick", "put slate on the roof", "all the ground grass" }, new[] { "mets le mur sélectionné en brique rouge", "mets de l'ardoise sur le toit", "tout le sol en gazon" }),
+		new MaterialOperation("material.adjust", "Change size, rotation, shine, relief or colour", "Changer la taille, la rotation, la brillance, le relief ou la couleur", new[] { "make the pattern 20 percent smaller", "rotate the pattern 45 degrees", "make it shinier", "make the wall green" }, new[] { "motif 20 pour cent plus petit", "pivote le motif de 45 degrés", "plus brillant", "mets le mur en vert" }),
+		new MaterialOperation("material.undo", "Undo the last material change", "Annuler le dernier changement de matériau", new[] { "undo the last material change", "restore the previous material" }, new[] { "annule le dernier changement de matériau", "rétablis le matériau précédent" }),
+		new MaterialOperation("material.list", "List the materials", "Lister les matériaux", new[] { "what brick options are there", "list the materials" }, new[] { "quelles options de brique existent", "liste les matériaux" }),
 		new MaterialOperation("sky.set", "Set the sky", "Choisir le ciel", new[] { "overcast sky", "set the sky to sunset", "golden hour" }, new[] { "ciel couvert", "mets le ciel au coucher du soleil", "heure dorée" })
 	};
 
