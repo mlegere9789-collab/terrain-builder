@@ -283,7 +283,7 @@ public sealed class SbomTests : IDisposable
 		string sh = SourceTree.Read("scripts/package.sh");
 		int sign = sh.IndexOf("scripts/sign_binaries.sh \"$OUT\"", StringComparison.Ordinal);
 		int sbom = sh.IndexOf("package sbom --folder", StringComparison.Ordinal);
-		int sums = sh.IndexOf("> SHA256SUMS.txt", StringComparison.Ordinal);
+		int sums = sh.IndexOf("pytool sums \"$OUT\"", StringComparison.Ordinal);
 		int build = sh.IndexOf("package build --build-dir", StringComparison.Ordinal);
 		Assert.True(sign > 0 && sbom > sign && sums > sbom && build > sums, "order: sign " + sign + ", sbom " + sbom + ", sums " + sums + ", build " + build);
 		Assert.Contains("--sbom \"$OUT\"/sbom.cdx.json", sh);

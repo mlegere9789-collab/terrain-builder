@@ -47,16 +47,24 @@ public sealed class FixWScriptTests : IDisposable
 		{
 			foreach (var kv in env) psi.Environment[kv.Key] = kv.Value;
 		}
-		using (var p = Process.Start(psi))
+		try
 		{
-			var so = p.StandardOutput.ReadToEndAsync();
-			var se = p.StandardError.ReadToEndAsync();
-			if (!p.WaitForExit(seconds * 1000))
+			using (var p = Process.Start(psi))
 			{
-				try { p.Kill(true); } catch (InvalidOperationException) { }
-				return (-999, "TIMEOUT\n" + so.Result);
+				var so = p.StandardOutput.ReadToEndAsync();
+				var se = p.StandardError.ReadToEndAsync();
+				if (!p.WaitForExit(seconds * 1000))
+				{
+					try { p.Kill(true); } catch (InvalidOperationException) { }
+					return (-999, "TIMEOUT\n" + so.Result);
+				}
+				return (p.ExitCode, so.Result + se.Result);
 			}
-			return (p.ExitCode, so.Result + se.Result);
+		}
+		catch (System.ComponentModel.Win32Exception ex)
+		{
+			// the program does not exist on this computer
+			return (-1, ex.Message);
 		}
 	}
 
@@ -360,6 +368,7 @@ public sealed class FixWScriptTests : IDisposable
 		Assert.True(r.code == 0, r.output);
 		Assert.Contains("B passed", r.output);
 		Assert.Contains("C passed", r.output);
+		Assert.Contains("D passed", r.output);
 		Assert.Contains("SIGNING TEST PASSED", r.output);
 	}
 

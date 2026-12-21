@@ -142,16 +142,16 @@ public sealed class SigningAndReleaseTests : IDisposable
 		string s = Script("scripts/sign_binaries.sh");
 		var sign = Bash(s, new Dictionary<string, string> { ["TERRA_SIGN_ROUTE"] = "signtool", ["TERRA_SIGN_PFX"] = "c.pfx", ["TERRA_SIGN_PFX_PASSWORD"] = "x" }, "--print");
 		Assert.Equal(0, sign.code);
-		Assert.Contains("signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f \"$TERRA_SIGN_PFX\" /p \"$TERRA_SIGN_PFX_PASSWORD\" {file}", sign.output);
-		Assert.Contains("signtool verify /pa {file}", sign.output);
+		Assert.Contains("\"$TERRA_SIGNTOOL\" sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f \"$TERRA_SIGN_PFX\" /p \"$TERRA_SIGN_PFX_PASSWORD\" {file}", sign.output);
+		Assert.Contains("\"$TERRA_SIGNTOOL\" verify /pa {file}", sign.output);
 		Assert.DoesNotContain("c.pfx", sign.output.Replace("TERRA_SIGN_PFX", ""));
 		var store = Bash(s, new Dictionary<string, string> { ["TERRA_SIGN_ROUTE"] = "signtool", ["TERRA_SIGN_THUMBPRINT"] = "AB12" }, "--print");
 		Assert.Contains("/sha1 \"$TERRA_SIGN_THUMBPRINT\"", store.output);
 		var az = Bash(s, new Dictionary<string, string> { ["TERRA_SIGN_ROUTE"] = "artifact-signing", ["TERRA_SIGN_ARTIFACT_ENDPOINT"] = "https://eus.codesigning.azure.net", ["TERRA_SIGN_ARTIFACT_ACCOUNT"] = "acct", ["TERRA_SIGN_ARTIFACT_PROFILE"] = "prof" }, "--print");
 		Assert.Contains("sign code artifact-signing --artifact-signing-endpoint \"$TERRA_SIGN_ARTIFACT_ENDPOINT\"", az.output);
-		Assert.Contains("--timestamp-url http://timestamp.digicert.com --timestamp-digest SHA256 {file}", az.output);
+		Assert.Contains("--timestamp-url http://timestamp.acs.microsoft.com --timestamp-digest SHA256 {file}", az.output);
 		var js = Bash(s, new Dictionary<string, string> { ["TERRA_SIGN_ROUTE"] = "jsign", ["TERRA_SIGN_KEYSTORE"] = "k.p12", ["TERRA_SIGN_STOREPASS"] = "pw", ["TERRA_SIGN_JSIGN"] = "java -jar jsign.jar" }, "--print");
-		Assert.Contains("java -jar jsign.jar --keystore \"$TERRA_SIGN_KEYSTORE\" --storetype PKCS12 --storepass \"$TERRA_SIGN_STOREPASS\" --alg SHA-256 --tsaurl http://timestamp.digicert.com --tsmode RFC3161 {file}", js.output);
+		Assert.Contains("java -jar jsign.jar --keystore \"$TERRA_SIGN_KEYSTORE\" --storetype PKCS12 --storepass env:TERRA_SIGN_STOREPASS --alg SHA-256 --tsaurl http://timestamp.digicert.com --tsmode RFC3161 {file}", js.output);
 		Assert.DoesNotContain("pw", js.output.Replace("STOREPASS", "").Replace("jsign.jar", ""));
 		// no timestamp can only be asked for with the word none, and a custom command wins over the route
 		var none = Bash(s, new Dictionary<string, string> { ["TERRA_SIGN_ROUTE"] = "jsign", ["TERRA_SIGN_KEYSTORE"] = "k", ["TERRA_SIGN_STOREPASS"] = "p", ["TERRA_SIGN_TIMESTAMP_URL"] = "none" }, "--print");

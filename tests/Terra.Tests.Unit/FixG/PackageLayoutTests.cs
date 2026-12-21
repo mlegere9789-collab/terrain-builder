@@ -178,7 +178,7 @@ public sealed class PackageLayoutTests
 		Assert.Contains("cp scripts/launchers/terra.cmd scripts/launchers/terra \"$OUT\"/", sh);
 		Assert.Contains("-r win-x64 --self-contained -p:PublishSingleFile=true", sh);
 		Assert.DoesNotContain("cp \"$CLI\"/terra \"$CLI\"/terra.dll", sh);
-		Assert.Contains("package check-folder \"$OUT\" --build-root \"$PWD\"", sh);
+		Assert.Contains("package check-folder \"$OUT\" --build-root \"$BUILD_ROOT\"", sh);
 		Assert.True(sh.IndexOf("package check-folder", StringComparison.Ordinal) < sh.IndexOf("echo \"== packcheck: the zip\"", StringComparison.Ordinal));
 		foreach (string f in new[] { "terra.cmd", "cli/terra.dll", "LICENSE" })
 		{

@@ -42,6 +42,7 @@ internal: FIXT.md - record of fix round T (the regression review QC-10: finding 
 internal: FIXS.md - record of fix round S (the any-place matrix of QC-11: finding numbers, what was checked against what, limits)
 internal: FIXU.md - record of fix round U (audit QC-7: finding numbers, what was changed, the tests, limits)
 internal: FIXR.md - record of fix round R (audit QC-8: finding numbers, commits, tests, what was run before the fix, limits)
+internal: FIXW.md - record of fix round W (the release and install path QC-9: finding numbers, what was changed, the tests, what was run and what was not)
 internal: TESTING.md - how the developers run the test suite and the guards
 internal: RHINO_TESTS.md - why no test runs inside Rhino on the build machine and what stands in for it (a developer document)
 internal: INTENT_HELDOUT.md - the held-out phrase sets used to test the natural-language layer

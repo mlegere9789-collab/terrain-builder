@@ -582,7 +582,7 @@ public sealed class StartHereTests
 		Assert.Contains("START_HERE.md", sh);
 		Assert.Contains("START_HERE.fr.md", sh);
 		int copy = sh.IndexOf("START_HERE.md", StringComparison.Ordinal);
-		int sums = sh.IndexOf("find . -type f ! -name SHA256SUMS.txt", StringComparison.Ordinal);
+		int sums = sh.IndexOf("pytool sums \"$OUT\"", StringComparison.Ordinal);
 		int build = sh.IndexOf("package build", StringComparison.Ordinal);
 		Assert.True(copy > 0 && sums > copy && build > sums, "the guide must be in the folder before its checksums are made and before the packages are built");
 		Assert.Contains("cp \"docs/$g\" \"$OUT\"/", sh);

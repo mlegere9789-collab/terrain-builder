@@ -80,9 +80,9 @@ public sealed class FixTDocsTests
 					Assert.True(signs, "the secret " + secret + " is given to a step that does not sign: " + b.Split('\n')[0]);
 				}
 			}
-			if (b.Contains("secrets.TERRA_SIGN_PFX_BASE64 }}"))
+			if (b.Contains("secrets.TERRA_SIGN_PFX_BASE64 }}") && !b.Contains("!= ''"))
 			{
-				Assert.StartsWith("name: Prepare the key", b);
+				Assert.True(b.StartsWith("name: Prepare the key", StringComparison.Ordinal) || b.StartsWith("name: Import the certificate", StringComparison.Ordinal), "the key file is given to a step that does not prepare the key: " + b.Split('\n')[0]);
 			}
 		}
 		// inside that step the dotnet processes run without the secrets
@@ -117,7 +117,8 @@ public sealed class FixTDocsTests
 		}
 		// the text is true: the package builder lists every file of the package in SHA256SUMS.txt, the data files included
 		string pkg = Read("scripts/package.sh");
-		Assert.Contains("find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt", pkg);
+		Assert.Contains("pytool sums \"$OUT\"", pkg);
+		Assert.Contains("if rel == SUMS:", Read("scripts/pkgtools.py"));   // every file but the list itself
 		// and the files that are not programs are not components
 		Assert.DoesNotContain("README.md", json);
 		Assert.DoesNotContain("\"name\": \"terra.cmd\"", json);

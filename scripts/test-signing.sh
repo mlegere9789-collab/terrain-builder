@@ -128,5 +128,16 @@ mkdir -p "$work/pkgC2"; cp "$work/probe.dll" "$work/pkgC2/Terra.Core.dll"; : > "
 grep -q "POST sign account=throwaway-account profile=throwaway-profile bearer_ok=True" "$work/fake.log" || { echo "test-signing: C2: the placeholder was not sent as the bearer token" >&2; exit 1; }
 if grep -q "POST token" "$work/fake.log"; then echo "test-signing: C2: a token was requested although a password was given" >&2; exit 1; fi
 echo "C passed: Artifact Signing route (jsign TRUSTEDSIGNING) against a local stand-in: token fetched with the service principal, account/profile and bearer token sent, .dll and .rhp signed with a timestamp."
-echo "SIGNING TEST PASSED: A: $signed files of four kinds (.dll, .rhp, .gha, .exe) signed with a timestamp, the third-party library left alone, a changed file caught, a wrong password stopped at the dry run; B: a throwaway CA's certificate read back from the block; C: the Artifact Signing route against a local stand-in, with a service principal and with a placeholder token."
+# ---- D: the argument shapes of two more services of docs/SIGNING_SETUP.md section 4.4 (DigiCert ONE, SSL.com eSigner): jsign must accept them and get as far as asking the service (the service is not reachable here: a dead proxy makes it fail at once, and the message names the step it was at)
+(
+  export JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=9 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=9" _JAVA_OPTIONS=
+  cp "$work/probe.dll" "$work/pkgD.dll"
+  export TERRA_SHAPE_ONE="throwaway-api-key|$work/test.p12|$PASS" TERRA_SHAPE_ESIGNER="throwaway-user|throwaway-password" TERRA_SHAPE_TOTP="THROWAWAYTOTPSECRET=="
+  out1="$(java -jar "$JAR" --storetype DIGICERTONE --storepass env:TERRA_SHAPE_ONE --alias throwaway-keypair --alg SHA-256 "$work/pkgD.dll" 2>&1 || true)"
+  grep -q "Unable to retrieve DigiCert ONE certificate 'throwaway-keypair'" <<<"$out1" || { echo "test-signing: D: jsign did not take the DigiCert ONE shape: $out1" >&2; exit 1; }
+  out2="$(java -jar "$JAR" --storetype ESIGNER --storepass env:TERRA_SHAPE_ESIGNER --keypass env:TERRA_SHAPE_TOTP --alias throwaway-credential --alg SHA-256 "$work/pkgD.dll" 2>&1 || true)"
+  grep -q "Authentication failed with SSL.com" <<<"$out2" || { echo "test-signing: D: jsign did not take the eSigner shape: $out2" >&2; exit 1; }
+)
+echo "D passed: the DigiCert ONE and SSL.com eSigner argument shapes are accepted by jsign (the services themselves were not reached)."
+echo "SIGNING TEST PASSED: A: $signed files of four kinds (.dll, .rhp, .gha, .exe) signed with a timestamp, the third-party library left alone, a changed file caught, a wrong password stopped at the dry run; B: a throwaway CA's certificate read back from the block; C: the Artifact Signing route against a local stand-in, with a service principal and with a placeholder token; D: the DigiCert ONE and eSigner argument shapes accepted by jsign."
 echo "This certificate is self-signed: no App Control or Smart App Control policy trusts it. It proves the plumbing only (docs/SIGNING_SETUP.md)."

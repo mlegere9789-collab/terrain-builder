@@ -8151,6 +8151,133 @@
     "Terra.Tests.FixU.FixUDocsTests.TheRoundDocument_NamesEveryFindingOfTheAudit_AndTheDifferencesAgainst100AreListed",
     "Terra.Tests.FixU.FixUDocsTests.TheTraceabilityRowsOfTheRound_ExistAndEveryTestOfTheRoundIsNamedByOne"
    ]
+  },
+  {
+   "id": "FFIXW-01",
+   "module": "FIX-W",
+   "feature": "QC9-01: terra package check-folder reads SHA256SUMS.txt (every listed file present with its hash, no unlisted file, a line that is not a checksum line or names a path outside the folder is refused), requires every file a package holds (the licence, the plug-in libraries of the three layouts, the documents), compares the hash of SHA256SUMS.txt with a value from outside, and refuses each mutation of the review; the required lists equal the projects and the ship list; the Windows checksum how-to is in both guides",
+   "tests": [
+    "Terra.Tests.FixW.FixWDocsTests.TheGuidesTellAWindowsUserHowToCheckTheChecksums_AndWhatTheCheckCannotDo",
+    "Terra.Tests.FixW.FixWFolderTests.AChangedChecksumFile_IsRefused",
+    "Terra.Tests.FixW.FixWFolderTests.AChangedFile_IsRefused",
+    "Terra.Tests.FixW.FixWFolderTests.ACompleteFolderWithItsChecksumsPasses_AndPrintsTheHashOfTheChecksumFile",
+    "Terra.Tests.FixW.FixWFolderTests.ADeletedChecksumFile_IsRefused",
+    "Terra.Tests.FixW.FixWFolderTests.ADeletedLicence_IsRefused_EvenWhenTheListIsMadeToAgree",
+    "Terra.Tests.FixW.FixWFolderTests.ADeletedPluginLibraryOfOneLayout_IsRefused_EvenWhenAnotherLayoutHoldsTheSameBytes",
+    "Terra.Tests.FixW.FixWFolderTests.ALineThatIsNotAHashAndAPath_APathThatLeavesTheFolder_AndAListedTwice_AreRefused",
+    "Terra.Tests.FixW.FixWFolderTests.AnExtraFile_IsRefused",
+    "Terra.Tests.FixW.FixWFolderTests.ChecksumFilesWrittenOnWindows_CrLf_CapitalLetters_BinaryMarker_NoDotSlash_AreRead",
+    "Terra.Tests.FixW.FixWFolderTests.TheCommandCheckFolder_SaysSoAndStopsWithExitCode2_ForEachMutation",
+    "Terra.Tests.FixW.FixWFolderTests.TheHashOfTheChecksumFileGivenFromOutside_IsComparedAndTheMismatchRefused",
+    "Terra.Tests.FixW.FixWFolderTests.ThePluginLayoutsAndTheNet48SupportLibraries_MatchWhatPackageShCopies",
+    "Terra.Tests.FixW.FixWFolderTests.TheRequiredDocuments_AreExactlyTheShipLinesOfThePackageDocsList",
+    "Terra.Tests.FixW.FixWFolderTests.TheRequiredPluginAndCliLibraries_AreExactlyTheProjectsOfTheSolution"
+   ]
+  },
+  {
+   "id": "FFIXW-02",
+   "module": "FIX-W",
+   "feature": "QC9-02: the licence texts of the .NET runtime inside terra.exe ship with the package (copied from the runtime package the publish used, with the SBOM pointing at them and recording their hash), every section of the runtime notice has a row in THIRD-PARTY-NOTICES.md, every assembly inside terra.exe is ours or covered by the runtime notice",
+   "tests": [
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.ABundleHoldingAnAssemblyThatIsNeitherOursNorTheRuntimes_IsRefused",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.ASectionOfTheRuntimesNoticeThatTheNoticesDoNotName_StopsThePackage",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.EveryAssemblyOfTheRuntimePackThatTerraExeCanHold_IsCoveredByTheNoticeRule",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.EverySectionOfTheRuntimesNoticeFileHasARowInTheNotices_AndEveryRuntimeRowHasASection",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.PackageSh_TakesTheTextsFromTheRuntimePackageThatThePublishUsed_AndPassesItsVersionToTheSbom",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheBundleManifestNamesItsAssemblies",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheNameRule_CoversTheFrameworkAssembliesAndNotOurOwnOrForeignOnes",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheReviewedCopyIsTheFileOfTheRuntimePackageOfThatVersionWhenThePackageIsInTheCache",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheRowsAreExactlyWhatTheGeneratorWritesFromTheReviewedNoticeFile",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheRuntimeNoticeAndLicenceAreRequiredWhenTerraExeIsInThePackage_AndNotOtherwise",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheRuntimeRowNamesTheNoticeFilesAndTheRuleForWhichAssembliesItCovers",
+    "Terra.Tests.FixW.FixWRuntimeNoticeTests.TheSbomRecordsTheRuntimeNoticeAndItsHash_AndANoticeThatWasChangedIsFound"
+   ]
+  },
+  {
+   "id": "FFIXW-03",
+   "module": "FIX-W",
+   "feature": "QC9-03: the guides say what Windows may show for a downloaded zip (Mark of the Web, SmartScreen, Unblock before extracting, installing through Rhino, what a signature changes), in both languages, and that the authors never saw the dialogs; owner step CO-96",
+   "tests": [
+    "Terra.Tests.FixW.FixWDocsTests.TheGuidesSayWhatWindowsMayShowForADownloadedZip_InBothLanguages_AndThatNobodySawIt"
+   ]
+  },
+  {
+   "id": "FFIXW-04",
+   "module": "FIX-W",
+   "feature": "QC9-04: docs/SIGNING_SETUP.md takes a non-expert on Windows to a signed package: the routes and who each is for, the GitHub workflow with the exact secrets and variables (every one the workflow reads is documented), the certificate options and costs said to be approximate, the assistant route, the Windows PC prerequisites and scripts/package.ps1, WSL removed as a route, what was and was not tested; the workflow is pinned, least-privilege and runs on Windows too; its shell steps run in six scenarios; the Artifact Signing route and the PKCS#12 routes are exercised end to end against throwaway keys and a local stand-in",
+   "tests": [
+    "Terra.Tests.FixW.FixWDocsTests.EverySecretAndVariableTheWorkflowReads_IsDocumentedInTheSigningSetUp",
+    "Terra.Tests.FixW.FixWDocsTests.TheBuildPrerequisitesAreListed_AndWslIsNoLongerARoute",
+    "Terra.Tests.FixW.FixWDocsTests.TheScriptsAreShellcheckClean",
+    "Terra.Tests.FixW.FixWDocsTests.TheSigningSetUp_GivesANonExpertTheRoutes_InBothLanguages_WithTheSameSections",
+    "Terra.Tests.FixW.FixWDocsTests.TheWindowsEntryPoint_ChecksItsPrerequisitesAndNamesWhereToGetEach_AndNeverUsesTheWslBash",
+    "Terra.Tests.FixW.FixWDocsTests.TheWorkflowPassesActionlint_AndItsShellStepsPassShellcheckWhenThatIsInstalled",
+    "Terra.Tests.FixW.FixWDocsTests.TheWorkflow_PinsEveryAction_KeepsSecretsOutOfTheShellText_AndGivesWriteAccessToTheReleaseJobOnly",
+    "Terra.Tests.FixW.FixWScriptTests.ACheckOfTheZipAndOfTheListOfChecksums_FindsEveryMutation",
+    "Terra.Tests.FixW.FixWScriptTests.PackageSh_UsesNeitherZipNorUnzipNorSha256sumNorTouch",
+    "Terra.Tests.FixW.FixWScriptTests.TheAzureTokenRequest_SendsTheFormFields_ReadsTheToken_AndRefusesWhatIsWrong",
+    "Terra.Tests.FixW.FixWScriptTests.TheDryRunOnItsOwn_StopsBeforeAnyBuild_AndSaysWhatIsMissing",
+    "Terra.Tests.FixW.FixWScriptTests.TheEndToEndSigningTest_NowAlsoCoversAThrowawayAuthority_AndTheArtifactSigningRouteAgainstAStandIn",
+    "Terra.Tests.FixW.FixWScriptTests.TheSearchForPython_SkipsTheStoreStub_AndStopsWithAPlainMessageWhenThereIsNone",
+    "Terra.Tests.FixW.FixWScriptTests.TheShellStepsOfTheWorkflow_RunInSixScenarios_WithoutLeakingASecret",
+    "Terra.Tests.FixW.FixWScriptTests.TheSigntoolRoute_RunsTheDocumentedCommandLine_WithTheToolFoundByName",
+    "Terra.Tests.FixW.FixWScriptTests.TheZipIsTheSameBytesEveryRun_KeepsTheExecutableBitOfTerra_AndIsCheckedWithoutUnzip"
+   ]
+  },
+  {
+   "id": "FFIXW-05",
+   "module": "FIX-W",
+   "feature": "QC9-05: the address a release may carry is https, a real host name with a dot, not a number, not a name reserved for examples or local use (case does not matter); package.sh stops before any build for each address the review found accepted",
+   "tests": [
+    "Terra.Tests.FixW.FixWScriptTests.PackageSh_StopsBeforeAnyBuild_ForTheAddressesTheReviewFoundAccepted",
+    "Terra.Tests.FixW.FixWScriptTests.TheReleaseAddressRule_RefusesWhatTheReviewFound_AndAcceptsARealProjectPage"
+   ]
+  },
+  {
+   "id": "FFIXW-06",
+   "module": "FIX-W",
+   "feature": "QC9-06: docs/APP_CONTROL.md writes no count of assemblies that the build can contradict; the check prints the measured numbers (note F10)",
+   "tests": [
+    "Terra.Tests.FixW.FixWDocsTests.TheAppControlPage_NoLongerWritesNumbersThatTheBuildCanContradict"
+   ]
+  },
+  {
+   "id": "FFIXW-07",
+   "module": "FIX-W",
+   "feature": "QC9-07: the scripts and the guide say exactly what reading a signature back verifies (digest, the signature calculation with the signer's public key, the chain inside the block, expiry) and what it does not (trust, revocation, the time of the timestamp); the reader does these checks and is tested on throwaway-signed files and on the ten libraries Microsoft signed",
+   "tests": [
+    "Terra.Tests.FixW.FixWSigningTests.AChangedSignatureValue_ACertificateThatDoesNotBelong_AndAChangedFile_AreEachRefusedForTheirOwnReason",
+    "Terra.Tests.FixW.FixWSigningTests.ASelfSignedSignature_HasNoCertificateInItsBlock_AndTheOutputSaysThatItIsNotTheSamePromise",
+    "Terra.Tests.FixW.FixWSigningTests.ASignatureWithACertificateChain_IsReadBack_SignerChainAndCalculation",
+    "Terra.Tests.FixW.FixWSigningTests.AnExpiredCertificateWithoutATimestampFails_WithOneItPasses_AndOneNotYetValidFails",
+    "Terra.Tests.FixW.FixWSigningTests.TheNet48LibrariesThatMicrosoftSigned_AreReadWithoutAnyError_ByTheSameCode",
+    "Terra.Tests.FixW.FixWSigningTests.TheWordsOfTheScriptsAndTheGuide_SayWhatIsReadBackAndWhatIsNot"
+   ]
+  },
+  {
+   "id": "FFIXW-08",
+   "module": "FIX-W",
+   "feature": "QC9-08: the jsign route gives passwords through jsign's env: syntax and never on a command line; the Azure token request keeps its secret out of every command line and log",
+   "tests": [
+    "Terra.Tests.FixW.FixWScriptTests.TheJsignRoute_GivesPasswordsThroughTheEnvironment_NeverOnTheCommandLine"
+   ]
+  },
+  {
+   "id": "FFIXW-09",
+   "module": "FIX-W",
+   "feature": "QC9-09: no shipped document carries an internal id (a QC, audit or finding number, or the name of a fix round)",
+   "tests": [
+    "Terra.Tests.FixW.FixWDocsTests.NoShippedDocumentCarriesAnInternalId_AFindingNumber_OrTheNameOfAFixRound",
+    "Terra.Tests.FixW.FixWDocsTests.ThePackageTextsGeneratedForTheRoot_ReadmeAndManifest_CarryNoInternalIdEither"
+   ]
+  },
+  {
+   "id": "FFIXW-10",
+   "module": "FIX-W",
+   "feature": "QC9-10: the two Rhino risks (yak install of a file on disk; the net7.0 and net8.0 folders with one plug-in identity) are named in both guides and have an owner step (CO-97) that says what to send back",
+   "tests": [
+    "Terra.Tests.FixW.FixWDocsTests.TheTwoRhinoRisksAreNamedInTheGuidesAndHaveOwnerSteps_InBothLanguages"
+   ]
   }
  ]
 }

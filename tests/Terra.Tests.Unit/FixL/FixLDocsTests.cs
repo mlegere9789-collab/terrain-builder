@@ -227,7 +227,8 @@ public sealed class FixLDocsTests
 		Assert.Contains("ship: RHINO_VERIFICATION.fr.md", list);
 		Assert.Contains("ship: RHINO_VERIFICATION.md", list);
 		string script = Read("scripts/package.sh");
-		Assert.Contains("docs/RHINO_VERIFICATION.fr.md", script);
+		Assert.Contains("RHINO_VERIFICATION.fr.md", string.Join(" ", Terra.Install.PackageContents.Docs));   // package check-folder requires it in the folder
+		Assert.Contains("package check-folder", script);
 		string readme = Read("src/Terra.Cli/PackageDocs.cs");
 		Assert.Contains("RHINO_VERIFICATION.fr.md", readme);
 		Assert.True(File.Exists(IntentEval.Source("docs/RHINO_VERIFICATION.fr.md")));
