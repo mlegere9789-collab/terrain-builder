@@ -116,7 +116,7 @@ public sealed class WorldMatrixTests
 			Assert.Contains("VERIFIED", asis.Out);
 			Assert.True(Directory.GetFiles(Path.Combine(dir, "out_asis"), "*.obj", SearchOption.AllDirectories).Any(), c.Name + ": no OBJ");
 			Assert.True(Directory.GetFiles(Path.Combine(dir, "out_asis"), "*.stl", SearchOption.AllDirectories).Any(), c.Name + ": no STL");
-			foreach (string mode in new[] { "EllipsoidalToIgn69", "Ign69ToEllipsoidal" })
+			foreach (string mode in new[] { "EllipsoidalToGeoid", "GeoidToEllipsoidal" })
 			{
 				if (c.Expect.StartsWith("ready:", StringComparison.Ordinal))
 				{

@@ -126,6 +126,13 @@ public static class PipelineRunner
 		return ingestResult;
 	}
 
+	/// <summary>The text of the audit row "Mosaic" when the tiles cannot be joined: the message in the language of the run, with its evidence (fix round U: the row used the English text in a French run).</summary>
+	internal static string MosaicRowText(Msg m)
+	{
+		Msg shown = MessageLocalization.Localize(m);
+		return shown.Text + ((shown.Evidence.Length > 0) ? (" (" + shown.Evidence + ")") : "");
+	}
+
 	public static (IElevationSource source, AuditReport audit, List<IDisposable> handles) Prepare(Job job, AuditOptions? ao = null, CancellationToken ct = default(CancellationToken), Action<int, int>? onSource = null)
 	{
 		AuditOptions ao2 = ao;
@@ -303,7 +310,7 @@ public static class PipelineRunner
 					catch (TerraException ex2)
 					{
 						AuditReport auditReport = Auditor.Run(auditInfos, null, ao2);
-						List<AuditItem> items = auditReport.Items.Concat(list5).Append(new AuditItem("A-07", "Mosaic", "BLOCK", ex2.Msg.Text + ((ex2.Msg.Evidence.Length > 0) ? (" (" + ex2.Msg.Evidence + ")") : ""), ex2.Msg)).ToList();
+						List<AuditItem> items = auditReport.Items.Concat(list5).Append(new AuditItem("A-07", "Mosaic", "BLOCK", MosaicRowText(ex2.Msg), ex2.Msg)).ToList();
 						return (source: null, audit: new AuditReport(items, list, auditReport.PlacementDeviation, auditReport.SeamsExact, auditReport.SeamRatioOk, auditReport.SeamDetail), handles: list3);
 					}
 				}
@@ -625,7 +632,7 @@ public static class PipelineRunner
 			ModelCrs.RequireNamed(elevationSource.Info.Horizontal);
 			string horizontal = elevationSource.Info.Horizontal;
 			// the heights that are converted to ellipsoidal ones are those of the height system of the model that served the place (a national model or the world geoid that come with Terra); with a grid the person gives, the height system the data state
-			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? ((applied.Converted != null) ? (HeightGrid.IsShipped(applied.Converted.Model.Name) ? applied.Converted.Model.VerticalCrsId : statedVertical) : statedVertical) : elevationSource.Info.Vertical);
+			string vertical = ((job2.Height.Mode == HeightMode.GeoidToEllipsoidal) ? ((applied.Converted != null) ? (HeightGrid.IsShipped(applied.Converted.Model.Name) ? applied.Converted.Model.VerticalCrsId : statedVertical) : statedVertical) : elevationSource.Info.Vertical);
 			HeightMode mode = job2.Height.Mode;
 			double offset = job2.Height.Offset;
 			string model = applied.Converted?.Model.Name;
@@ -685,7 +692,7 @@ public static class PipelineRunner
 			{
 				res.Messages.Add(Messages.W305(res.OriginDistanceKm));
 			}
-			res.Messages.AddRange(applied.Messages.Where((Msg m) => m.Severity != 0 || job2.Height.Mode != HeightMode.Ign69AsSupplied));
+			res.Messages.AddRange(applied.Messages.Where((Msg m) => m.Severity != 0 || job2.Height.Mode != HeightMode.AsSupplied));
 			res.Log.Add("heights", applied.Description + ((applied.Converted != null && applied.Converted.Model is HeightGrid heightGrid && heightGrid.Sha256.Length > 0) ? ("; grid sha256 " + heightGrid.Sha256.Substring(0, 16)) : ""));
 			res.Messages.AddRange(list2);
 			ImageryStage.Resolve(res, progress2);

@@ -181,6 +181,11 @@ public static class DerivedCommands
 		{
 			job.Style.ContourInterval = double.Parse(text2, Inv);
 		}
+		if (a[0] == "contours" && (!(job.Style.ContourInterval > 0.0) || double.IsInfinity(job.Style.ContourInterval)))
+		{
+			// no line can be drawn at an interval of 0 or less (the job's own interval may be 0): say so before the build, not after writing empty files
+			throw new TerraException(CliUsageMessages.E1282(job.Style.ContourInterval));
+		}
 		string text3 = Val(a, "--index");
 		if (text3 != null)
 		{
@@ -649,6 +654,14 @@ public static class DerivedCommands
 		return 0;
 	}
 
+	private static void RequireArgs(string[] a, int count)
+	{
+		if (a.Length < count || a.Skip(2).Take(count - 2).Any((string x) => x.StartsWith("--", StringComparison.Ordinal)))
+		{
+			throw new TerraException(StyleMessages.E702(L("cli.derived.err.styleusage")));
+		}
+	}
+
 	private static int StyleCmd(string[] a, TextWriter o)
 	{
 		switch ((a.Length > 1) ? a[1] : "list")
@@ -660,11 +673,13 @@ public static class DerivedCommands
 			}
 			return 0;
 		case "export":
+			RequireArgs(a, 4);
 			(StylePresetLibrary.Find(a[2]) ?? throw new TerraException(StyleMessages.E702(L("cli.derived.err.preset", a[2])))).Save(a[3]);
 			o.WriteLine(L("cli.derived.wrote", a[3]));
 			return 0;
 		case "validate":
 		{
+			RequireArgs(a, 3);
 			StylePreset.ImportResult importResult2 = StylePreset.Load(a[2]);
 			o.WriteLine(L("cli.derived.style.valid", importResult2.Preset.Name));
 			if (importResult2.Warning != null)
@@ -675,6 +690,7 @@ public static class DerivedCommands
 		}
 		case "apply":
 		{
+			RequireArgs(a, 4);
 			StylePreset.ImportResult importResult = StylePreset.Load(a[2]);
 			Job job = TerraApi.LoadJob(a[3]);
 			importResult.Preset.ApplyTo(job);

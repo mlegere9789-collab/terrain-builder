@@ -272,6 +272,12 @@ public static class JobOptions
 				error = "'" + text2 + "' is not yes/no (use true, false, yes, no, on or off).";
 				return false;
 			}
+			if (type2 == typeof(HeightMode) && HeightModeNames.TryParse(text2, out HeightMode legacyMode))
+			{
+				// the names before 1.2 (Ign69AsSupplied ...) and the command-line spellings still work
+				value = legacyMode;
+				return true;
+			}
 			if (type2.IsEnum)
 			{
 				if (Compat.EnumTryParse(type2, text2, ignoreCase: true, out object result) && Enum.GetNames(type2).Any((string n) => n.Equals(text2, StringComparison.OrdinalIgnoreCase)))

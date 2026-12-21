@@ -1803,6 +1803,28 @@ Ces sept étapes ont été ajoutées avec la matrice de traçabilité du plan (`
 
 **Renvoyer :** oui/non pour le fichier, son heure de modification, et la dernière ligne de la sortie de `terra build`.
 
+## Étapes pour les contrôles « partout dans le monde » du tour S (CO-90 à CO-92)
+
+Ces trois étapes ont été ajoutées avec le tour de corrections S (la matrice indépendante « partout dans le monde », QC-11). Le reste de ce tour est réglé par des tests qui tournent sans Rhino ; voici ce que seul Rhino peut montrer. Comme toutes les étapes de ce fichier, vous les exécutez dans Rhino 8 ; rien n'a encore été exécuté ici.
+
+### CO-90. Le mode des hauteurs a des noms neutres, et un ancien travail s'ouvre toujours (tour S, m-7)
+
+**Faire et attendre :** (a) Lancez `TerrainHeights` : la liste *Mode* montre trois libellés simples (hauteurs telles que fournies ; hauteurs ellipsoïdales vers altitudes au-dessus du géoïde ; altitudes au-dessus du géoïde vers hauteurs ellipsoïdales), en anglais et en français, et aucun mot propre à un pays (pas de « Ign69 »). (b) Dans un terminal, ouvrez un fichier de travail écrit par une version antérieure (`"Height": { "Mode": "Ign69ToEllipsoidal" }` ou `"EllipsoidalToIgn69"` ; n'importe quel éditeur de texte peut en écrire un) avec `terra build ancien.terrajob --out check` : il se construit, et le travail que Rhino montre avec `TerrainSettings` a le même mode sélectionné ; enregistrez le travail depuis Rhino et ouvrez le fichier : le mode est écrit `GeoidToEllipsoidal` (ou `EllipsoidalToGeoid`). (c) Dans un modèle à Kyoto, Valparaíso ou Nairobi, réglez le mode sur hauteurs ellipsoïdales vers altitudes au-dessus du géoïde et construisez : le rapport nomme le géoïde mondial EGM96 (ou une grille nationale que vous avez récupérée pour le lieu) et jamais une grille française.
+
+**Renvoyer :** une capture de la liste Mode en anglais et en français, la première ligne de la construction de (b) et le texte du mode du travail enregistré, et la ligne du nom du modèle du rapport pour le lieu essayé en (c).
+
+### CO-91. Un GeoTIFF et un OBJ d'une zone donnée en pieds, et un toit qui ne dépend pas de l'endroit où se trouve le bâtiment (tour S, M-3 et M-1)
+
+**Faire et attendre :** (a) Ouvrez un semis LiDAR ou une grille d'altitudes d'un lieu dont le système de coordonnées compte en pieds (un plan d'État américain en pieds, par exemple le Texas ou l'Oregon, ou tout système en pieds de votre pays) ; dans `Terrain`, choisissez une zone en tapant ses limites dans l'unité de ce système, construisez, puis utilisez `TerrainExport` pour écrire ensemble l'OBJ et le GeoTIFF : les deux sont écrits (avant ce tour le GeoTIFF disait « la zone demandée est vide ou hors des données »), le GeoTIFF s'ouvre dans QGIS ou par `_Import` de Rhino au même endroit que le modèle, et sa largeur en mètres est la largeur tapée multipliée par 0,3048 (0,3048006 pour le pied américain d'arpentage). (b) Lancez `TerrainCity` deux fois sur la même dalle LiDAR : les maisons de même sorte et de même taille donnent la même forme de toit à chaque fois et dans toutes les parties de la dalle (toits à deux pentes à deux pentes, toits plats plats) ; aucune maison simple n'est un bloc plat étiqueté « forme de toit non prise en charge (toit en croix ou courbe) » alors que sa voisine de même forme est à deux pentes.
+
+**Renvoyer :** les deux noms de fichier de (a), la largeur en mètres lue dans QGIS (ou dans Rhino) et la largeur tapée, et pour (b) le nombre de bâtiments par forme de toit des deux exécutions.
+
+### CO-92. Le STL d'une surface avec des murs, et le système d'altitudes dans les fichiers (tour S, M-2 et m-3)
+
+**Faire et attendre :** (a) Construisez un terrain à partir d'un modèle numérique de surface (un MNS avec des bâtiments, une carrière ou une falaise : tout fichier de votre pays où les bâtiments sont des blocs en relief) et écrivez `TerrainExport` en STL et en OBJ : les deux disent PASS dans le tableau d'aller-retour, et le STL ne se termine plus par « Export check failed: re-imported file differs by 0.0000xx m ». (b) Construisez un modèle à partir de données dont les hauteurs sont données dans un système d'altitudes (NAP, N2000, NAVD88, EGM96 ...), écrivez le GeoTIFF avec `TerrainExport` et ouvrez-le dans QGIS : ses propriétés nomment le système vertical (VerticalCSTypeGeoKey) ou son système composé. (c) Lancez `TerrainCity` sur une dalle LiDAR de ce lieu et exportez en CityJSON : le `referenceSystem` du fichier est l'adresse composée du système plan et du système d'altitudes ; ouvrez l'IFC dans une visionneuse si vous en avez une : la conversion cartographique donne l'unité du système plan, qui est le pied américain d'arpentage pour un plan d'État en pieds américains.
+
+**Renvoyer :** les lignes d'aller-retour de (a), le système vertical que QGIS montre en (b), et la ligne `referenceSystem` de (c).
+
 ## Étapes de la ronde de correction T (CO-93 à CO-95)
 
 Ces trois étapes ont été ajoutées avec la ronde de correction T (la revue de régression QC-10). Tout le reste de cette ronde est réglé par des tests qui tournent sans Rhino ; ce sont les parties que seul Rhino peut montrer. Comme toutes les étapes de ce fichier, elles sont exécutées dans Rhino 8 par le propriétaire ; rien ici n'a encore été exécuté.

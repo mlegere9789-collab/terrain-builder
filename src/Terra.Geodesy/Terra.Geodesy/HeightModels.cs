@@ -70,6 +70,14 @@ public static class HeightModels
 					return heightGrid;
 				}
 			}
+			// the same height system in another unit (NAVD88 in metres, US survey feet, international feet) is served by the same grid (QC-11 m-6)
+			foreach (string same in HeightMethods.SameDatumIds(verticalCrsId))
+			{
+				if (same != verticalCrsId && Models.TryGetValue(same, out IHeightModel sameModel))
+				{
+					return sameModel;
+				}
+			}
 			return null;
 		}
 	}

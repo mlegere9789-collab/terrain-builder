@@ -1810,6 +1810,28 @@ These seven steps were added with the plan traceability matrix (`docs/traceabili
 
 **Send back:** yes/no for the file, its modification time, and the last line of the `terra build` output.
 
+## Steps for the any-place checks of fix round S (CO-90 to CO-92)
+
+These three steps were added with fix round S (the independent any-place matrix, QC-11). The rest of that round is settled by tests that run without Rhino; these are the parts only Rhino can show. Like every step of this file they are run in Rhino 8 by the owner; nothing here has been run yet.
+
+### CO-90. The height mode has neutral names, and an old job still opens (fix round S, m-7)
+
+**Do and expect:** (a) Run `TerrainHeights`: the *Mode* list shows three plain labels (heights as supplied; ellipsoidal heights to heights above the geoid; heights above the geoid to ellipsoidal heights), in English and in French, and no word of one country (no "Ign69"). (b) In a terminal open a job file that an earlier version wrote (`"Height": { "Mode": "Ign69ToEllipsoidal" }` or `"EllipsoidalToIgn69"` in it; any text editor can write one) with `terra build old.terrajob --out check`: it builds, and the job that Rhino shows with `TerrainSettings` has the same mode selected; save the job from Rhino and open the file: the mode is written as `GeoidToEllipsoidal` (or `EllipsoidalToGeoid`). (c) In a model in Kyoto, Valparaiso or Nairobi set the mode to ellipsoidal heights to heights above the geoid and build: the report names the world geoid EGM96 (or a national grid you have fetched for the place) and never a French grid.
+
+**Send back:** a screenshot of the Mode list in English and in French, the first line of the build of (b) and the Mode text of the saved job, and the model name line of the report for the place you tried in (c).
+
+### CO-91. A GeoTIFF and an OBJ of an area given in feet, and a roof that does not depend on where the building stands (fix round S, M-3 and M-1)
+
+**Do and expect:** (a) Open LiDAR or an elevation grid of a place whose coordinate system counts in feet (a US state plane in feet, for example Texas or Oregon, or any system in feet of your country); in `Terrain` choose an area by typing its limits in the unit of that system, build, then use `TerrainExport` to write the OBJ and the GeoTIFF together: both are written (before this round the GeoTIFF said "the requested area is empty or outside the data"), the GeoTIFF opens in QGIS or Rhino's `_Import` in the same place as the model, and its width in metres is the width you typed times 0.3048 (0.3048006 for the US survey foot). (b) Run `TerrainCity` on the same LiDAR tile twice: the houses of one kind and size give the same roof form each time and in every part of the tile (gable roofs gable, flat roofs flat); no plain house is a flat block labelled "roof form not supported (cross or curved roof)" while its neighbour of the same shape is a gable.
+
+**Send back:** the two file names of (a), the width in metres read in QGIS (or in Rhino) and the width you typed, and for (b) the number of buildings by roof form of both runs.
+
+### CO-92. The STL of a surface with walls, and the height system in the files (fix round S, M-2 and m-3)
+
+**Do and expect:** (a) Build a terrain from a digital surface model (a DSM with buildings, a quarry or a cliff: any file of your country that holds buildings as raised blocks) and write `TerrainExport` as STL and as OBJ: both say PASS in the round-trip table, and the STL no longer ends with "Export check failed: re-imported file differs by 0.0000xx m". (b) Build a model from data whose heights are stated in a height system (NAP, N2000, NAVD88, EGM96 ...), write the GeoTIFF with `TerrainExport`, and open it in QGIS: its properties name the vertical system (VerticalCSTypeGeoKey) or its compound system. (c) Run `TerrainCity` on a LiDAR tile of that place and export CityJSON: the `referenceSystem` in the file is the compound address of the plan and the height system; open the IFC in a viewer if you have one: the map conversion states the unit of the plan system, which is the US survey foot for a state plane in US feet.
+
+**Send back:** the round-trip lines of (a), the vertical system QGIS shows for (b), and the `referenceSystem` line of (c).
+
 ## Steps of fix round T (CO-93 to CO-95)
 
 These three steps were added with fix round T (the regression review QC-10). Everything else of that round is settled by tests that run without Rhino; these are the parts only Rhino can show. Like every step of this file they are run in Rhino 8 by the owner; nothing here has been run yet.

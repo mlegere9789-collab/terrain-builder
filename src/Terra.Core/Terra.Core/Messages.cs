@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Terra.Core;
 
@@ -36,9 +39,48 @@ public static class Messages
 		return new Msg("E201", Severity.Block, "No coordinate system found in the file.", ev, "Type the coordinate system in \"Coordinate system you name for the model\", or tick the automatic map zone in the Where? box.");
 	}
 
+	private const string E202Fix = "Use tiles that share one height system, convert the heights of the others to it in your GIS software before adding them, or build each height system in its own model.";
+
+	/// <summary>Tiles in different height systems, the systems not named (the caller had no names to give). Fix round U: the 1.0.0 text named two French systems for every user.</summary>
 	public static Msg E202(string ev = "")
 	{
-		return new Msg("E202", Severity.Block, "Tiles use different height systems (IGN69 and IGN78C).", ev, "Do not mix mainland and Corsican tiles.");
+		return new Msg("E202", Severity.Block, "The tiles use different height systems.", ev, E202Fix);
+	}
+
+	/// <summary>
+	/// Tiles in different height systems, named: <paramref name="pairs"/> are (height system, tile) for every tile that states one; the systems are listed in the order they first appear and
+	/// <paramref name="describe"/> turns an identifier (an EPSG code) into the label shown (code and name). The evidence says which tiles carry each system (fix round U, QC-7 M-1).
+	/// </summary>
+	public static Msg E202(IEnumerable<(string system, string tile)> pairs, Func<string, string> describe = null)
+	{
+		List<string> order = new List<string>();
+		Dictionary<string, List<string>> tiles = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+		foreach ((string system, string tile) in pairs)
+		{
+			if (!tiles.TryGetValue(system, out List<string> list))
+			{
+				order.Add(system);
+				tiles[system] = list = new List<string>();
+			}
+			list.Add(tile);
+		}
+		if (order.Count < 2)
+		{
+			return E202(string.Join(", ", order));
+		}
+		List<string> labels = order.Select((string s) => (describe == null) ? s : describe(s)).ToList();
+		string evidence = string.Join("; ", order.Select((string s, int i) => labels[i] + ": " + TileList(tiles[s])));
+		if (labels.Count == 2)
+		{
+			return new Msg("E202", Severity.Block, "The tiles use different height systems: " + labels[0] + " and " + labels[1] + "; they cannot be mixed in one model.", evidence, E202Fix);
+		}
+		return new Msg("E202", Severity.Block, "The tiles use " + labels.Count.ToString(CultureInfo.InvariantCulture) + " different height systems: " + string.Join(", ", labels) + "; they cannot be mixed in one model.", evidence, E202Fix);
+	}
+
+	private static string TileList(List<string> names)
+	{
+		const int shown = 4;
+		return (names.Count <= shown) ? string.Join(", ", names) : (string.Join(", ", names.Take(shown)) + " +" + (names.Count - shown).ToString(CultureInfo.InvariantCulture) + " more");
 	}
 
 	public static Msg E203(double x, string ev = "")

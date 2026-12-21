@@ -30,7 +30,8 @@ public static class VertexColors
 				Rgb c;
 				if ((uint)(colorMode - 5) <= 4u)
 				{
-					double num2 = curv[j] / cmax;
+					// the Laplacian is the mean of the neighbours minus the height: positive in a hollow. Convex ground (a ridge, a summit) is red and concave ground blue, as in the curvature maps and their legend (fix round U, QC-7 M-2: the colours were swapped)
+					double num2 = -curv[j] / cmax;
 					c = ((num2 >= 0.0) ? Rgb.Lerp(new Rgb(240, 240, 240), new Rgb(180, 40, 40), Math.Min(1.0, num2)) : Rgb.Lerp(new Rgb(240, 240, 240), new Rgb(40, 60, 190), Math.Min(1.0, -num2)));
 				}
 				else

@@ -86,12 +86,12 @@ public static class VerticalDatum
 		string text = (IsEllipsoidal(from) ? to : (IsEllipsoidal(to) ? from : null));
 		if (text == null)
 		{
-			reason = $"Conversion between two normal-altitude systems ({from} to {to}) goes through the ellipsoid and needs a grid for each; only ellipsoidal <-> IGN69 / IGN78 is provided.";
+			reason = $"Conversion between two normal-altitude systems ({from} to {to}) goes through the ellipsoid and needs a grid for each; Terra converts between ellipsoidal heights and one height system at a time (the grids that come with it serve the world geoid EGM96, EPSG:5773, and two national systems, EPSG:5720 and EPSG:5721).";
 			return false;
 		}
 		if (HeightModels.TryFind(text) == null)
 		{
-			reason = "No conversion grid is available for " + text + ". IGN69 (EPSG:5720) uses RAF20 and IGN78 Corsica (EPSG:5721) RAC23; place the grid next to the plug-in or in TERRA_GRID_DIR.";
+			reason = "No conversion grid is available for " + text + ". Give the grid file of this height system (the Height settings, or the folder named by TERRA_GRID_DIR), or list what exists for your place with terra grids list --lon X --lat Y.";
 			return false;
 		}
 		return true;

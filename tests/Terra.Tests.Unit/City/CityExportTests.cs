@@ -271,7 +271,9 @@ public class CityExportTests : IDisposable
 		string ifc = IfcWriter.ToIfc(m);
 		Assert.Equal("", ExportChecks.Ifc(ifc));
 		Assert.Contains("IFCCONVERSIONBASEDUNIT(", ifc);
-		Assert.Contains("'foot'", ifc);
+		// EPSG:2272 is in US survey feet: the unit is named so (QC-11 B-2: it used to be called 'foot', the international foot, with 0.304801 as its factor)
+		Assert.Contains("'US survey foot'", ifc);
+		Assert.DoesNotContain("'foot'", ifc);
 		string east = (m.OriginX / m.HorizontalToMetre).ToString("0.######", CultureInfo.InvariantCulture);
 		Assert.Contains(east, ifc);
 	}

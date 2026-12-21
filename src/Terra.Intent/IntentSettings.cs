@@ -15,6 +15,22 @@ public static class IntentSettings
 {
 	public static readonly string[] TerrainSettingIds = { "exaggeration", "contour-interval", "accuracy", "solid", "base", "surface" };
 
+	/// <summary>The French word of a choice slot value of the plant plan ("shade" is "ombre"): the French line of a plan named the value in English (fix round U, QC-7 m-8). A value with no entry is shown as it is.</summary>
+	public static string FrChoice(string slot, string value)
+	{
+		string key = slot + ":" + value;
+		return FrChoices.TryGetValue(key, out string fr) ? fr : value;
+	}
+
+	private static readonly Dictionary<string, string> FrChoices = new Dictionary<string, string>(StringComparer.Ordinal)
+	{
+		["light:shade"] = "ombre", ["light:part"] = "mi-ombre", ["light:full"] = "plein soleil",
+		["moisture:dry"] = "sec", ["moisture:moderate"] = "modérée", ["moisture:wet"] = "humide",
+		["soil:acid"] = "acide", ["soil:neutral"] = "neutre", ["soil:alkaline"] = "alcalin",
+		["style:drifts"] = "massifs", ["style:rows"] = "rangs", ["style:grid"] = "quadrillage", ["style:scatter"] = "semis épars",
+		["goal:Pollinators"] = "pollinisateurs", ["goal:Wildlife"] = "faune", ["goal:Food"] = "plantes comestibles", ["goal:LowWater"] = "peu d'eau", ["goal:Fragrance"] = "parfum", ["goal:Colour"] = "couleur", ["goal:Screening"] = "écran de verdure", ["goal:Shade"] = "ombrage",
+	};
+
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
 	private static SettingChange J(string path, string value, string en, string fr)
@@ -149,16 +165,16 @@ public static class IntentSettings
 			{
 				if (Get(key).Length > 0)
 				{
-					list.Add(P("Site." + char.ToUpperInvariant(key[0]) + key.Substring(1), Get(key), key + " " + Get(key), (key == "light" ? "lumière " : key == "moisture" ? "humidité " : "sol ") + Get(key)));
+					list.Add(P("Site." + char.ToUpperInvariant(key[0]) + key.Substring(1), Get(key), key + " " + Get(key), (key == "light" ? "lumière " : key == "moisture" ? "humidité " : "sol ") + FrChoice(key, Get(key))));
 				}
 			}
 			if (Get("style").Length > 0)
 			{
-				list.Add(P("Layout.Style", Get("style"), "layout " + Get("style"), "disposition " + Get("style")));
+				list.Add(P("Layout.Style", Get("style"), "layout " + Get("style"), "disposition " + FrChoice("style", Get("style"))));
 			}
 			if (Get("goal").Length > 0)
 			{
-				list.Add(P("Goals." + Get("goal"), "true", "goal: " + Get("goal"), "objectif : " + Get("goal")));
+				list.Add(P("Goals." + Get("goal"), "true", "goal: " + Get("goal"), "objectif : " + FrChoice("goal", Get("goal"))));
 			}
 			if (Get("count").Length > 0)
 			{

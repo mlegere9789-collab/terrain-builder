@@ -136,6 +136,45 @@ public static class GeoKeyCrs
 	public sealed record GeoKeyBlock(IReadOnlyList<int> Directory, IReadOnlyList<double> Doubles, string Ascii);
 
 	/// <summary>
+	/// The EPSG code for the VerticalCSTypeGeoKey (4096) of a file whose heights are in the unit the grid states: the vertical system itself when the heights are in its own unit; for the metre equivalent that a
+	/// converted foot system carries ("EPSG:6360@m") the metre system of the same height datum (NAVD88 in metres), because the file's heights are metres. 0 when no height system is stated or none is known in that
+	/// unit: nothing is written then (QC-11 m-3: the stated vertical datum used to be dropped from every GeoTIFF).
+	/// </summary>
+	public static int VerticalCode(string? verticalCrs)
+	{
+		if (string.IsNullOrWhiteSpace(verticalCrs))
+		{
+			return 0;
+		}
+		string text = verticalCrs.Trim();
+		bool metres = text.EndsWith(LengthUnits.MetreSuffix, StringComparison.OrdinalIgnoreCase);
+		string id = metres ? text.Substring(0, text.Length - LengthUnits.MetreSuffix.Length) : text;
+		string? digits = CrsRegistry.NormalizeCode(id);
+		if (digits == null || digits.IndexOf('+') >= 0 || !int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out int own))
+		{
+			return 0;
+		}
+		string epsg = "EPSG:" + digits;
+		if (!(ModelCrs.TryResolve(epsg) is VerticalCrs v))
+		{
+			return 0;
+		}
+		if (!metres || Math.Abs(v.UnitToMetre - 1.0) < 1E-12)
+		{
+			return own;
+		}
+		// the same height datum counted in metres
+		foreach (string other in HeightMethods.SameDatumIds(epsg).OrderBy(x => x, StringComparer.Ordinal))
+		{
+			if (other != epsg && CrsRegistry.TryGet(other, out ICrs c) && c is VerticalCrs vc && Math.Abs(vc.UnitToMetre - 1.0) < 1E-12 && vc.Up == v.Up && int.TryParse(other.Replace("EPSG:", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out int code))
+			{
+				return code;
+			}
+		}
+		return 0;
+	}
+
+	/// <summary>
 	/// The user-defined GeoKeys that describe <paramref name="crsId"/> (a WKT or PROJ text, or any CRS that is not a plain EPSG code), so that a file written in a custom coordinate system carries it and not a
 	/// "no coordinate system" mark. Null when the system is an EPSG code (written as such by the caller), is not a projected one, or uses a projection method GeoTIFF keys cannot express here.
 	/// </summary>

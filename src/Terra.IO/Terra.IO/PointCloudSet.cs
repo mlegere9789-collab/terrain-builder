@@ -98,7 +98,7 @@ public sealed class PointCloudSet : IDisposable
 		PointSet pointSet = new PointSet();
 		foreach (IPointCloudSource file in Files)
 		{
-			if (file.Bounds.Meets(q))
+			if (file.Bounds.Meets(q) || (file is PointCloudFile unbounded && unbounded.BoundsUnknown))
 			{
 				pointSet.AddRange(file.Read(q, ct));
 			}

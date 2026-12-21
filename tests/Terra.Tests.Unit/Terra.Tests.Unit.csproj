@@ -40,6 +40,8 @@
     <None Include="Geodesy/Data/**" CopyToOutputDirectory="PreserveNewest" />
     <!-- WKT texts of real coordinate systems in three dialects, written by pyproj (PROJ 9.8.1), with and without their identifiers (FixG) -->
     <None Include="FixG/Data/**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- PROJ references and synthetic any-place fixtures of fix round S (QC-11) -->
+    <None Include="FixS/Data/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- build order only: CalibratedTimeEstimatesHoldInAFreshProcess runs the benchmark program (tests/Terra.Bench) as a child process -->

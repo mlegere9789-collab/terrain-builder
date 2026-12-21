@@ -172,7 +172,7 @@ internal static class GeoCli
 		string vertical = Opt(a, "--vertical", "");
 		double offset = double.Parse(Opt(a, "--offset", "0"), Inv);
 		string mode = Opt(a, "--mode", "").ToLowerInvariant();
-		HeightMode heightMode = (mode == "ellipsoidal-to-orthometric" || mode == "ellipsoidal-to-ign69") ? HeightMode.EllipsoidalToIgn69 : ((mode == "orthometric-to-ellipsoidal" || mode == "ign69-to-ellipsoidal") ? HeightMode.Ign69ToEllipsoidal : HeightMode.Ign69AsSupplied);
+		HeightMode heightMode = HeightModeNames.TryParse(mode, out HeightMode parsedMode) ? parsedMode : HeightMode.AsSupplied;
 		string lon = Opt(a, "--lon", "");
 		string lat = Opt(a, "--lat", "");
 		string table = lang.Equals("fr", StringComparison.OrdinalIgnoreCase) ? "fr" : "en";
@@ -180,16 +180,16 @@ internal static class GeoCli
 		{
 			// the place decides which height model is named: a national one that comes with Terra where one serves the country, otherwise the world geoid
 			IHeightModel model = HeightModels.ForPlace(double.Parse(lon, Inv), double.Parse(lat, Inv));
-			if (heightMode == HeightMode.Ign69AsSupplied && mode.Length == 0)
+			if (heightMode == HeightMode.AsSupplied && mode.Length == 0)
 			{
-				heightMode = HeightMode.EllipsoidalToIgn69;
+				heightMode = HeightMode.EllipsoidalToGeoid;
 			}
-			DatumContext forPlace = new DatumContext(horizontal, vertical.Length > 0 ? vertical : model.VerticalCrsId, heightMode, offset, heightMode == HeightMode.Ign69AsSupplied ? null : model.Name);
+			DatumContext forPlace = new DatumContext(horizontal, vertical.Length > 0 ? vertical : model.VerticalCrsId, heightMode, offset, heightMode == HeightMode.AsSupplied ? null : model.Name);
 			Console.WriteLine(Localization.F("cli.datumnotes.place", model.VerticalCrsId, model.Name));
 			Console.WriteLine(DatumNotes.Text(lang, forPlace));
 			return 0;
 		}
-		if (horizontal.Length > 0 || vertical.Length > 0 || heightMode != HeightMode.Ign69AsSupplied)
+		if (horizontal.Length > 0 || vertical.Length > 0 || heightMode != HeightMode.AsSupplied)
 		{
 			// the systems of the user's own place: the notes name them and claim nothing about a country
 			DatumContext own = new DatumContext(horizontal, vertical, heightMode, offset, null);

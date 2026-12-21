@@ -96,7 +96,7 @@ public sealed class NeutralityFixesTests
 			HeightGrid mine = new HeightGrid("my-geoid", "EPSG:5703", "a grid the person gave", 20.0, -30.0, 10.0, 10.0, 2, 2, new float[] { 10f, 10f, 10f, 10f });
 			HeightModels.Register(mine);
 			ArraySource src = Altitudes("EPSG:32735", "EPSG:5703");
-			var o = new HeightOptions { Mode = HeightMode.Ign69ToEllipsoidal };
+			var o = new HeightOptions { Mode = HeightMode.GeoidToEllipsoidal };
 			HeightHandling.Applied applied = HeightHandling.Apply(o, src);
 			Assert.DoesNotContain("IGN", applied.Description);
 			Assert.Contains("my-geoid", applied.Description);
@@ -105,13 +105,13 @@ public sealed class NeutralityFixesTests
 			Assert.Equal(110f, node[0], 3);   // h = H + N
 			Assert.Equal(applied.Source.Info.Vertical == "EPSG:5720", false);
 			// the notes of the report do not claim a French system either
-			var datum = new DatumContext("EPSG:32735", "EPSG:5703", HeightMode.Ign69ToEllipsoidal, 0.0, "my-geoid");
+			var datum = new DatumContext("EPSG:32735", "EPSG:5703", HeightMode.GeoidToEllipsoidal, 0.0, "my-geoid");
 			Assert.False(DatumNotes.IsFrenchDatum(datum));
 			Assert.DoesNotContain("IGN", DatumNotes.Text("en", datum));
-			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.Ign69ToEllipsoidal, 0.0, "RAF20")));
+			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.GeoidToEllipsoidal, 0.0, "RAF20")));
 			// a conversion with no model named says nothing French (the place chooses the model; the model is named in the context when it is French)
-			Assert.False(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToIgn69, 0.0, null)));
-			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToIgn69, 0.0, "RAF20")));
+			Assert.False(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToGeoid, 0.0, null)));
+			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToGeoid, 0.0, "RAF20")));
 			// the drawing sheet says "from altitudes", not "from IGN69 altitudes"
 			foreach (bool fr in new[] { false, true })
 			{
@@ -134,7 +134,7 @@ public sealed class NeutralityFixesTests
 			string path = Path.Combine(dir, "my-region-geoid.txt");
 			File.WriteAllText(path, "20 30 -30 -20 10 10\n5 5\n5 5\n");
 			ArraySource src = Altitudes("EPSG:32735", "");
-			var o = new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69, Grid = path };
+			var o = new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid, Grid = path };
 			HeightHandling.Applied applied = HeightHandling.Apply(o, src, Aoi.Rect(420004, 7210004, 420016, 7210016));
 			Assert.DoesNotContain("IGN69", applied.Description);
 			Assert.Contains("my-region-geoid", applied.Description);
@@ -156,7 +156,7 @@ public sealed class NeutralityFixesTests
 			HeightGrid narrow = new HeightGrid("narrow", "EPSG:5703", "a narrow grid", 20.0, -30.0, 5.0, 10.0, 2, 2, new float[] { 10f, 10f, 10f, 10f });
 			HeightModels.Register(narrow);
 			ArraySource src = Altitudes("EPSG:32735", "EPSG:5703");
-			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(new HeightOptions { Mode = HeightMode.Ign69ToEllipsoidal }, src, Aoi.Rect(420004, 7210004, 420016, 7210016)));
+			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(new HeightOptions { Mode = HeightMode.GeoidToEllipsoidal }, src, Aoi.Rect(420004, 7210004, 420016, 7210016)));
 			Assert.Equal("E342", ex.Msg.Code);
 			Assert.Contains("narrow", ex.Msg.Evidence);
 			Assert.Contains("does not cover", ex.Msg.Evidence);

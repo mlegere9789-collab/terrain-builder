@@ -149,7 +149,7 @@ public sealed class WorldGeoidTests
 	[InlineData("EPSG:32654", 560000.0, 3880000.0, 135.0, 35.0)]     // Kyoto (UTM 54 north)
 	public void HeightsWithNoStatedSystemAreConvertedWithTheWorldGeoidAnywhere(string crs, double x0, double y0, double lon, double lat)
 	{
-		var o = new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69 };
+		var o = new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid };
 		HeightHandling.Applied applied = HeightHandling.Apply(o, Heights(crs, "", x0, y0), Aoi.Rect(x0 + 4, y0 + 4, x0 + 16, y0 + 16));
 		Assert.Contains("EGM96", applied.Description);
 		Assert.DoesNotContain("IGN", applied.Description);
@@ -161,7 +161,7 @@ public sealed class WorldGeoidTests
 		Assert.Equal(100.0 - n, node[0], 2);
 		Assert.InRange(Math.Abs(n), 0.0, 110.0);
 		// and back: altitudes stated as EGM96 heights become ellipsoidal ones with the same model
-		HeightHandling.Applied back = HeightHandling.Apply(new HeightOptions { Mode = HeightMode.Ign69ToEllipsoidal }, Heights(crs, "EPSG:5773", x0, y0), Aoi.Rect(x0 + 4, y0 + 4, x0 + 16, y0 + 16));
+		HeightHandling.Applied back = HeightHandling.Apply(new HeightOptions { Mode = HeightMode.GeoidToEllipsoidal }, Heights(crs, "EPSG:5773", x0, y0), Aoi.Rect(x0 + 4, y0 + 4, x0 + 16, y0 + 16));
 		float[] up = new float[1];
 		back.Source.Read(new GridWindow(5, 5, 1, 1), up);
 		Assert.Equal(100.0 + n, up[0], 2);
@@ -170,7 +170,7 @@ public sealed class WorldGeoidTests
 	[Fact]
 	public void FrenchHeightsWithNoStatedSystemStillUseTheNationalGridBecauseThePlaceIsFrance()
 	{
-		var o = new HeightOptions { Mode = HeightMode.EllipsoidalToIgn69 };
+		var o = new HeightOptions { Mode = HeightMode.EllipsoidalToGeoid };
 		// Lambert-93 coordinates of central Paris: RAF20 is chosen by the place
 		HeightHandling.Applied applied = HeightHandling.Apply(o, Heights("EPSG:2154", "", 652000.0, 6862000.0), Aoi.Rect(652004, 6862004, 652016, 6862016));
 		Assert.Contains("RAF20", applied.Description);
@@ -183,7 +183,7 @@ public sealed class WorldGeoidTests
 		HeightModels.Clear();
 		try
 		{
-			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(new HeightOptions { Mode = HeightMode.Ign69ToEllipsoidal }, Heights("EPSG:32719", "EPSG:5703", 360000.0, 6340000.0), Aoi.Rect(360004, 6340004, 360016, 6340016)));
+			var ex = Assert.Throws<TerraException>(() => HeightHandling.Apply(new HeightOptions { Mode = HeightMode.GeoidToEllipsoidal }, Heights("EPSG:32719", "EPSG:5703", 360000.0, 6340000.0), Aoi.Rect(360004, 6340004, 360016, 6340016)));
 			Assert.Equal("E342", ex.Msg.Code);
 			Assert.Contains("EPSG:5703", ex.Msg.Evidence);
 			Assert.Contains("EPSG:5773", ex.Msg.Evidence);
