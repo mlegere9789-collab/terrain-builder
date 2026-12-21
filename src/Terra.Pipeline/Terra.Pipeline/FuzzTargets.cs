@@ -12,6 +12,12 @@ public static class FuzzTargets
 {
 	public const int HdrSeedDataBytes = 6724;
 
+	/// <summary>
+	/// The model system the footprint and area readers are given while they are fuzzed. No coordinate system is assumed any more, so without one these readers refuse every
+	/// position at once (E201) and the fuzz would never get past that first line; a metre grid (any UTM zone will do: it is only a label here) lets valid seeds through to the real parsing.
+	/// </summary>
+	public const string FuzzModelCrs = "EPSG:32631";
+
 	public static IReadOnlyList<FuzzTarget> All { get; } = new FuzzTarget[40]
 	{
 		new FuzzTarget("las", ".las", Points, new string[1] { ".las" }),
@@ -38,16 +44,16 @@ public static class FuzzTargets
 		}, new string[3] { ".xyz", ".txt", ".csv" }),
 		new FuzzTarget("shp", ".shp", delegate(string p)
 		{
-			AoiImport.Load(p);
+			AoiImport.Load(p, null, FuzzModelCrs);
 		}, new string[1] { ".shp" }),
 		new FuzzTarget("footprint-shp", ".shp", delegate(string p)
 		{
-			FootprintReader.Read(p);
+			FootprintReader.Read(p, FuzzModelCrs);
 		}, new string[1] { ".shp" }),
 		new FuzzTarget("geojson", ".geojson", delegate(string p)
 		{
-			FootprintReader.Read(p);
-			AoiImport.Load(p);
+			FootprintReader.Read(p, FuzzModelCrs);
+			AoiImport.Load(p, null, FuzzModelCrs);
 		}, new string[2] { ".geojson", ".json" }),
 		new FuzzTarget("breaklines", ".csv", delegate(string p)
 		{

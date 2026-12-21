@@ -637,8 +637,17 @@ public static class FbxFormat
 		return new FbxModel(new MeshData(list2.ToArray(), list3.ToArray()), array2, new FbxReport(num, flag, num7, upAxis, num8, num9, num10, hasColors, list2.Count / 3, list3.Count / 3, num17, list), fbxNode);
 	}
 
-	private static FbxNode? ReadNode(byte[] b, ref int pos, List<string> errors)
+	/// <summary>The deepest node nesting that is read. A scene is about 6 levels deep (Objects, Geometry, LayerElementColor ...); each level is a recursive call, so a file of nested empty nodes would otherwise overflow the stack of the host program.</summary>
+	private const int MaxNodeDepth = 64;
+
+	private static FbxNode? ReadNode(byte[] b, ref int pos, List<string> errors, int depth = 0)
 	{
+		if (depth > MaxNodeDepth)
+		{
+			errors.Add($"nodes are nested more than {MaxNodeDepth} levels deep at {pos}");
+			pos = b.Length;
+			return null;
+		}
 		int value = pos;
 		if (pos + 13 > b.Length)
 		{
@@ -663,8 +672,13 @@ public static class FbxFormat
 		FbxNode fbxNode = new FbxNode(Encoding.ASCII.GetString(b, pos + 13, num4));
 		int num5 = pos + 13 + num4;
 		int num6 = num5 + (int)num3;
+		bool stopProps = false;
 		for (uint num7 = 0u; num7 < num2; num7++)
 		{
+			if (stopProps)
+			{
+				break;
+			}
 			if (num5 >= b.Length)
 			{
 				errors.Add("property list runs past the end");
@@ -722,14 +736,46 @@ public static class FbxFormat
 				uint num9 = BitConverter.ToUInt32(b, num5 + 4);
 				int num10 = (int)BitConverter.ToUInt32(b, num5 + 8);
 				num5 += 12;
+				// the element count and the stored length come from the file: neither may ask for more memory than the data can fill (a flipped bit in the count used to allocate gigabytes)
+				long elementBytes = (c == 'd' || c == 'l') ? 8L : ((c == 'f' || c == 'i') ? 4L : 1L);
+				long expected = (long)num8 * elementBytes;
+				if (num8 < 0 || num10 < 0 || num5 + (long)num10 > b.Length || (num9 == 1 ? expected > 1032L * num10 + 1024L : expected > num10))
+				{
+					errors.Add($"array property of {(uint)num8} elements does not fit its {num10} stored bytes in node {fbxNode.Name}");
+					num5 = num6;
+					stopProps = true;
+					break;
+				}
 				byte[] array = b.AsSpan(num5, num10).ToArray();
 				num5 += num10;
 				if (num9 == 1)
 				{
+					if (array.Length < 2)
+					{
+						errors.Add("compressed array property too short in node " + fbxNode.Name);
+						stopProps = true;
+						break;
+					}
 					using MemoryStream stream = new MemoryStream(array, 2, array.Length - 2);
 					using DeflateStream deflateStream = new DeflateStream(stream, CompressionMode.Decompress);
 					using MemoryStream memoryStream = new MemoryStream();
-					deflateStream.CopyTo(memoryStream);
+					// at most the declared size is read: a stream that inflates beyond it is not what the header says
+					byte[] chunk = new byte[65536];
+					int got;
+					while ((got = deflateStream.Read(chunk, 0, chunk.Length)) > 0)
+					{
+						memoryStream.Write(chunk, 0, got);
+						if (memoryStream.Length > expected)
+						{
+							break;
+						}
+					}
+					if (memoryStream.Length < expected)
+					{
+						errors.Add($"array property of {num8} elements inflates to only {memoryStream.Length} bytes in node {fbxNode.Name}");
+						stopProps = true;
+						break;
+					}
 					array = memoryStream.ToArray();
 				}
 				switch (c)
@@ -774,6 +820,7 @@ public static class FbxFormat
 			default:
 				errors.Add($"unknown property type '{c}' in node {fbxNode.Name}");
 				num5 = num6;
+				stopProps = true;   // the rest of the list cannot be read (an unknown type has no length): without this stop a node that claims four billion properties loops, and logs an error for each, until memory runs out
 				break;
 			}
 		}
@@ -792,7 +839,7 @@ public static class FbxFormat
 					break;
 				}
 				int pos2 = num5;
-				FbxNode fbxNode2 = ReadNode(b, ref pos2, errors);
+				FbxNode fbxNode2 = ReadNode(b, ref pos2, errors, depth + 1);
 				num5 = pos2;
 				if (fbxNode2 == null)
 				{

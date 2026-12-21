@@ -763,8 +763,15 @@ public static class StepFormat
 		return (text, items);
 	}
 
-	private static Node ParseList(string s, ref int p)
+	/// <summary>The deepest nesting of parenthesised lists in one entity. Real STEP entities nest 4 or 5 levels (a list of lists of references); the parser recurses once per level, so an unbounded depth overflows the stack of the host program.</summary>
+	private const int MaxListDepth = 64;
+
+	private static Node ParseList(string s, ref int p, int depth = 0)
 	{
+		if (depth > MaxListDepth)
+		{
+			throw new FormatException("lists nested more than " + MaxListDepth + " levels deep");
+		}
 		Node node = new Node
 		{
 			Kind = "l"
@@ -783,20 +790,20 @@ public static class StepFormat
 			}
 			else
 			{
-				node.Items.Add(ParseValue(s, ref p));
+				node.Items.Add(ParseValue(s, ref p, depth + 1));
 			}
 		}
 		p++;
 		return node;
 	}
 
-	private static Node ParseValue(string s, ref int p)
+	private static Node ParseValue(string s, ref int p, int depth = 0)
 	{
 		char c = s[p];
 		switch (c)
 		{
 		case '(':
-			return ParseList(s, ref p);
+			return ParseList(s, ref p, depth);
 		case '\'':
 		{
 			StringBuilder stringBuilder = new StringBuilder();

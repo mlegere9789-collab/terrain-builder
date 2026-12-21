@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Golden-dataset acceptance tests (plan 10.4, GD1 to GD10) of the 1.0.0 core, with the plan's thresholds (10.3).
+    The datasets are generated here (analytic surfaces, cliffs, nodata patterns, mixed steps, hostile files, large mosaics): none is real data except the
+    1.0.0 tutorial sample, which the unit suite asserts (Original100SampleTests). The whole project runs in well under three minutes.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <LangVersion>11.0</LangVersion>
+    <RootNamespace>Terra.Tests.Golden</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Terra.Tests.Unit/FixM/MKit.cs" Link="MKit.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+    <ProjectReference Include="../../src/Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../../src/Terra.Surface/Terra.Surface.csproj" />
+    <ProjectReference Include="../../src/Terra.Mosaic/Terra.Mosaic.csproj" />
+    <ProjectReference Include="../../src/Terra.IO/Terra.IO.csproj" />
+    <ProjectReference Include="../../src/Terra.Verify/Terra.Verify.csproj" />
+    <ProjectReference Include="../../src/Terra.Audit/Terra.Audit.csproj" />
+    <ProjectReference Include="../../src/Terra.Pipeline/Terra.Pipeline.csproj" />
+  </ItemGroup>
+</Project>
