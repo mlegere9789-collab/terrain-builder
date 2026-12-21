@@ -813,7 +813,8 @@
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[height]"
    ],
    "rhino": [
-    "CO-32"
+    "CO-32",
+    "CO-90"
    ]
   },
   {
@@ -2703,13 +2704,16 @@
    "title": "GeoTIFF of the AOI",
    "basis": [
     "unit",
-    "differential"
+    "differential",
+    "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
     "Terra.Tests.Property.ExchangePropertyTests.TheElevationFile_RoundTripsThroughTheGeoTiffWriter_NodeForNode_WithItsGeoreference"
    ],
-   "rhino": []
+   "rhino": [
+    "CO-91"
+   ]
   },
   {
    "id": "X-06",
@@ -2878,14 +2882,17 @@
    "title": "Export round-trip",
    "basis": [
     "unit",
-    "differential"
+    "differential",
+    "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
     "Terra.Tests.Property.ExchangePropertyTests.ARoundTrippedFile_IsTheSameBytesWhenWrittenAgain_ForEveryFormat"
    ],
-   "rhino": []
+   "rhino": [
+    "CO-92"
+   ]
   },
   {
    "id": "Q-07",
