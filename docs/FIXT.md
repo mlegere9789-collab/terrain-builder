@@ -30,9 +30,11 @@ Branch `fixt`, from master 1e19480 (and merged with master at the head of fix ro
 * `Terra.Tests.Property` 28 of 28, `Terra.Tests.Golden` 93 of 93.
 * `Terra.Tests.Differential`: regenerated with `scripts/regen_differential.sh` (the first run stopped on one difference no rule explained, `SourceSnapshot.Unpack` for an empty snapshot: a regression of the new bound, fixed in the code; the second run listed 7 changed fingerprints of 1,121 lines, all read, and the confirmation run of the whole suite against the list was green).
 * The failing-first runs: the hostile-file tests of `FixTInflateTests` run against the readers of master measured 2,048 MB allocated for the 0.5 MB FBX and 384 MB for the TIFF window; on this branch they allocate 0 to 1 MB (refused before the allocation; the stored city that inflates to 300 MB allocates 130 MB, bounded). A probe of the border places, the bare-name grid and the shipped-name file against the code of master failed 8 of its 9 cases (Andorra la Vella was not affected there: it lies outside the outline by more than the allowance).
-* net48 (`scripts/test-net48.sh`): see the end of this section.
+* net48 (`scripts/test-net48.sh`, the whole suite on the net48 builds of the libraries): 8,234 tests, 8,230 passed, 3 failed: the same two numbering guards (CO-90 to CO-92 are fix round S's) and the race above, which is fixed and re-run (see the end of this section).
 
 ## Found while fixing
+
+* **A race in my own first version of the grid download** (found by the net48 run of the tests, which failed once in 8,234): a second download of the same grid deleted the file that the first had just placed and was reading. A file that is already in the folder is now never deleted to make room (the bytes of the download passed the checksum of the catalogue, so a file that another process put there first is the same file); a damaged file of the name is replaced. The test now runs 40 rounds of two downloads at once: it failed in round 7 on the first version and passes on the second.
 
 * The LAZ chunk table claimed any number of chunks (an adaptive arithmetic decoder gives many entries per byte): capped at 4,194,304 (`LazChunkDecoder.MaxChunks`).
 * `terra height --grid file` labelled the file IGN69 when no `--model` was given (the same defect as QC10-04 in the command line).
