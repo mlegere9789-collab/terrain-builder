@@ -640,14 +640,30 @@ public static class FbxFormat
 	/// <summary>The deepest node nesting that is read. A scene is about 6 levels deep (Objects, Geometry, LayerElementColor ...); each level is a recursive call, so a file of nested empty nodes would otherwise overflow the stack of the host program.</summary>
 	private const int MaxNodeDepth = 64;
 
-	private static FbxNode? ReadNode(byte[] b, ref int pos, List<string> errors, int depth = 0)
+	[ThreadStatic]
+	private static int _nodeDepth;
+
+	private static FbxNode? ReadNode(byte[] b, ref int pos, List<string> errors)
 	{
-		if (depth > MaxNodeDepth)
+		if (_nodeDepth >= MaxNodeDepth)
 		{
 			errors.Add($"nodes are nested more than {MaxNodeDepth} levels deep at {pos}");
 			pos = b.Length;
 			return null;
 		}
+		_nodeDepth++;
+		try
+		{
+			return ReadNodeCore(b, ref pos, errors);
+		}
+		finally
+		{
+			_nodeDepth--;
+		}
+	}
+
+	private static FbxNode? ReadNodeCore(byte[] b, ref int pos, List<string> errors)
+	{
 		int value = pos;
 		if (pos + 13 > b.Length)
 		{
@@ -839,7 +855,7 @@ public static class FbxFormat
 					break;
 				}
 				int pos2 = num5;
-				FbxNode fbxNode2 = ReadNode(b, ref pos2, errors, depth + 1);
+				FbxNode fbxNode2 = ReadNode(b, ref pos2, errors);
 				num5 = pos2;
 				if (fbxNode2 == null)
 				{
