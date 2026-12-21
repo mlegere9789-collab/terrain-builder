@@ -386,6 +386,7 @@ EXTRA = {
     "DG-04": FM("DerivedGeometryTests", "Summits_", "SpotHeights_", "UserSpotHeights_"),
     "DG-05": FM("DerivedGeometryTests", "Grid_", "GridInterval_"),
     "DG-06": FU(SS, "AFootprintOn", "AFootprintPartly"),
+    "DG-07": FU("FixUCoverageTests"),
     "F-04": FM("TileSplitTests", "Redetail_"),
     "X-02": PR("ExchangePropertyTests", "SingleAndTextFormats"),
     "X-03": FM("WriterRoundTripTests", "Step_", "Iges_"),

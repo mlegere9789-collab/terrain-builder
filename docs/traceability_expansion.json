@@ -7895,8 +7895,10 @@
   {
    "id": "FFIXU-07",
    "module": "FIX-U",
-   "feature": "QC-7 M-2: known-answer tests of the surface and solid extras: quad mesh, control surface, smoothing, mesh quality, shell, plinth, stepped base, cut and fill, sea level, chunked build, LOD set, NURBS patches",
+   "feature": "QC-7 M-2: known-answer tests of the surface and solid extras: quad mesh, control surface, smoothing, mesh quality, shell, plinth, stepped base, cut and fill, sea level, chunked build, LOD set, NURBS patches, terrain under buildings",
    "tests": [
+    "Terra.Tests.FixU.FixUCoverageTests.AGapWithBuildingPointsOverIt_IsTerrainUnderABuilding_AndOneWithNothingOverItIsNot",
+    "Terra.Tests.FixU.FixUCoverageTests.TheHeightsOfTheModelUnderTheGap_AreReported_AndNodataInTheElevationGridIsAGapToo",
     "Terra.Tests.FixU.FixUNurbsTests.TheInterpolatingSurface_OfAPlane_IsThatPlaneBetweenTheNodesToo_AndSmallGridsLowerTheDegree",
     "Terra.Tests.FixU.FixUNurbsTests.TheInterpolatingSurface_PassesThroughEveryNodeOfItsPatch",
     "Terra.Tests.FixU.FixUNurbsTests.ThePatchLayoutRefusesAPatchTooSmallOrAnOverlapTooBig",

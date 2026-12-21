@@ -5347,6 +5347,6 @@
  "msg.E1281.fix": "Give the file or folder name first, or put the output after --out.",
  "msg.E1282.en": "The contour interval is {0} m, so no contour line can be drawn.",
  "msg.E1282.text": "The contour interval is {0} m, so no contour line can be drawn.",
- "msg.E1282.fixen": "Give a positive interval in metres, for example --interval 5, or set the contour interval of the job (Style.ContourInterval).",
- "msg.E1282.fix": "Give a positive interval in metres, for example --interval 5, or set the contour interval of the job (Style.ContourInterval)."
+ "msg.E1282.fixen": "Give a positive interval in metres, for example --interval 5, or set the contour interval in the Style settings of the job.",
+ "msg.E1282.fix": "Give a positive interval in metres, for example --interval 5, or set the contour interval in the Style settings of the job."
 }

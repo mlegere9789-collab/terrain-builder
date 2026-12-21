@@ -34,8 +34,8 @@ msg("E1280", "{0} is not an option of terra {1}.", "{0} n'est pas une option de 
 msg("E1281", "The name \"{0}\" looks like an option, so terra {1} does not use it as a file or folder name.", "Le nom « {0} » ressemble à une option : terra {1} ne l'utilise pas comme nom de fichier ou de dossier.",
     "Give the file or folder name first, or put the output after --out.", "Donnez d'abord le nom du fichier ou du dossier, ou placez la sortie après --out.")
 msg("E1282", "The contour interval is {0} m, so no contour line can be drawn.", "L'intervalle des courbes de niveau est de {0} m : aucune courbe ne peut être tracée.",
-    "Give a positive interval in metres, for example --interval 5, or set the contour interval of the job (Style.ContourInterval).",
-    "Donnez un intervalle positif en mètres, par exemple --interval 5, ou réglez l'intervalle des courbes du job (Style.ContourInterval).")
+    "Give a positive interval in metres, for example --interval 5, or set the contour interval in the Style settings of the job.",
+    "Donnez un intervalle positif en mètres, par exemple --interval 5, ou réglez l'intervalle des courbes dans les réglages de style du job.")
 
 # ---- QC-7 m-7, m-4: summaries of the help
 S["cli.verb.datumnotes"] = ("Notes on heights and datums: general, or for the place you name (--lon and --lat, or --horizontal and --vertical)",

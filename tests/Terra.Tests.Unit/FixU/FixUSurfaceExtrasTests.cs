@@ -821,3 +821,107 @@ public sealed class FixUNurbsTests
 		Assert.Throws<ArgumentException>(() => NurbsGrid.Interpolate(Points(1, 2, plane), 1, 2, 3));
 	}
 }
+
+/// <summary>DG-07: terrain under buildings. A region is where the point cloud holds no ground point; the ones with building points over them are marked as terrain interpolated under a building.</summary>
+public sealed class FixUCoverageTests
+{
+	// a 30 x 24 m site of 1 m cells (x0 = 1000, y1 = 2000): ground points at every cell centre except in the holes the test cuts out
+	private static PointSet Site(Func<int, int, bool> hole, Func<int, int, bool> roof)
+	{
+		PointSet ps = new PointSet();
+		for (int row = 0; row < 24; row++)
+		{
+			for (int col = 0; col < 30; col++)
+			{
+				double x = 1000.0 + col + 0.5, y = 2000.0 - row - 0.5;
+				if (hole(col, row))
+				{
+					if (roof(col, row))
+					{
+						ps.Add(x, y, 15.0, 6, 1, 1, 100);          // the roof of a building
+					}
+				}
+				else
+				{
+					ps.Add(x, y, 10.0, 2, 1, 1, 100);            // the ground
+				}
+			}
+		}
+		return ps;
+	}
+
+	[Fact]
+	public void AGapWithBuildingPointsOverIt_IsTerrainUnderABuilding_AndOneWithNothingOverItIsNot()
+	{
+		CoverageGrid grid = new CoverageGrid(1000.0, 2000.0, 1.0, 30, 24);
+		// a 10 x 6 m building (columns 10 to 19, rows 12 to 17) with a roof; a 5 x 5 m bare hole (columns 22 to 26, rows 3 to 7) with nothing in it; a 3 x 3 m hole (9 m2) that is too small to report
+		Func<int, int, bool> building = (c, r) => c >= 10 && c <= 19 && r >= 12 && r <= 17;
+		Func<int, int, bool> bare = (c, r) => c >= 22 && c <= 26 && r >= 3 && r <= 7;
+		Func<int, int, bool> tiny = (c, r) => c >= 2 && c <= 4 && r >= 19 && r <= 21;
+		PointSet ps = Site((c, r) => building(c, r) || bare(c, r) || tiny(c, r), building);
+		UnderBuildingResult res = GroundCoverage.FromPoints(ps, new HashSet<int> { 2, 9 }, 6, grid, null, null, new UnderBuildingOptions { MinArea = 16.0, MinBuildingFraction = 0.25 });
+		Assert.Equal(30L * 24L, res.CellsAnalysed - 0 > 0 ? res.CellsAnalysed : -1);          // every cell between the ground points is looked at (the extent of the ground points covers the whole site)
+		Assert.Equal(60 + 25 + 9, res.CellsInGaps);
+		Assert.Equal(1, res.DiscardedSmall);                                                  // the 9 m2 hole
+		Assert.Equal(2, res.Regions.Count);
+		UnderBuildingRegion under = res.Regions.Single(r => r.Kind == "UnderBuilding");
+		Assert.Equal(60, under.Cells);
+		Assert.Equal(60.0, under.Area, 9);
+		Assert.Equal(1.0, under.BuildingFraction, 12);
+		Assert.Equal(1010.0, under.XMin, 9);
+		Assert.Equal(1020.0, under.XMax, 9);
+		Assert.Equal(2000.0 - 18.0, under.YMin, 9);
+		Assert.Equal(2000.0 - 12.0, under.YMax, 9);
+		Assert.Equal(1015.0, under.CentroidX, 9);
+		Assert.Equal(2000.0 - 15.0, under.CentroidY, 9);
+		Assert.Equal(32.0, under.Perimeter, 9);                                               // 2 x (10 + 6)
+		UnderBuildingRegion nothing = res.Regions.Single(r => r.Kind == "NoGroundPoints");
+		Assert.Equal(25.0, nothing.Area, 9);
+		Assert.Equal(0.0, nothing.BuildingFraction, 12);
+		Assert.Equal(20.0, nothing.Perimeter, 9);
+		Assert.Contains("terrain interpolated under a building", under.ToText());
+		Assert.Contains("no ground point (no building point either)", nothing.ToText());
+		Assert.Equal(85.0, res.GapArea, 9);
+		// a smaller minimum area keeps the 9 m2 hole too; an area filter takes out what lies outside it
+		UnderBuildingResult all = GroundCoverage.FromPoints(ps, new HashSet<int> { 2, 9 }, 6, grid, null, null, new UnderBuildingOptions { MinArea = 1.0 });
+		Assert.Equal(3, all.Regions.Count);
+		UnderBuildingResult leftHalf = GroundCoverage.FromPoints(ps, new HashSet<int> { 2, 9 }, 6, grid, (x, y) => x < 1021.0, null, new UnderBuildingOptions { MinArea = 16.0 });
+		Assert.Equal(new[] { 60.0 }, leftHalf.Regions.Select(r => r.Area).ToArray());
+	}
+
+	[Fact]
+	public void TheHeightsOfTheModelUnderTheGap_AreReported_AndNodataInTheElevationGridIsAGapToo()
+	{
+		CoverageGrid grid = new CoverageGrid(0.0, 20.0, 1.0, 20, 20);
+		float[] z = new float[400];
+		for (int r = 0; r < 20; r++)
+		{
+			for (int c = 0; c < 20; c++)
+			{
+				z[r * 20 + c] = 50.0f + c;                                   // the model rises 1 m per column
+			}
+		}
+		for (int r = 5; r < 10; r++)
+		{
+			for (int c = 6; c < 12; c++)
+			{
+				z[r * 20 + c] = -9999f;                                      // nodata: 6 columns x 5 rows
+			}
+		}
+		UnderBuildingResult res = GroundCoverage.FromNodata(z, -9999f, grid, null, new UnderBuildingOptions { MinArea = 16.0 });
+		UnderBuildingRegion g = Assert.Single(res.Regions);
+		Assert.Equal("NoData", g.Kind);
+		Assert.Equal(30, g.Cells);
+		Assert.Equal(30.0, g.Area, 9);
+		Assert.Equal(400L, res.CellsAnalysed);
+		Assert.Equal(30L, res.CellsInGaps);
+		Assert.Equal(9.0, g.CentroidX, 9);                                    // columns 6..11: centres 6.5 .. 11.5
+		Assert.Equal(20.0 - 7.5, g.CentroidY, 9);                              // rows 5..9: centres 5.5 .. 9.5 from the top
+		Assert.Equal("elevation grid (nodata nodes)", res.Origin);
+		Assert.Throws<ArgumentException>(() => GroundCoverage.FromNodata(new float[10], -9999f, grid, null, new UnderBuildingOptions()));
+		// a grid with no point of ground at all says so and compares nothing
+		UnderBuildingResult none = GroundCoverage.FromPoints(new PointSet(), new HashSet<int> { 2 }, 6, grid, null, null, new UnderBuildingOptions());
+		Assert.Empty(none.Regions);
+		Assert.Contains(none.Notes, n => n.Contains("no ground point"));
+	}
+}

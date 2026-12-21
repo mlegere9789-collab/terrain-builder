@@ -2332,12 +2332,15 @@
    "priority": "C",
    "title": "Terrain under building",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUCoverageTests.AGapWithBuildingPointsOverIt_IsTerrainUnderABuilding_AndOneWithNothingOverItIsNot",
+    "Terra.Tests.FixU.FixUCoverageTests.TheHeightsOfTheModelUnderTheGap_AreReported_AndNodataInTheElevationGridIsAGapToo"
    ],
    "rhino": [
     "CO-35"

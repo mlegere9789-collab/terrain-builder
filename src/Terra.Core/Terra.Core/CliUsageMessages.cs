@@ -20,6 +20,6 @@ public static class CliUsageMessages
 	/// <summary>The contour interval is 0 or less: no line can be drawn and no empty file is written.</summary>
 	public static Msg E1282(double interval)
 	{
-		return new Msg("E1282", Severity.Block, "The contour interval is " + interval.ToString("0.###", CultureInfo.InvariantCulture) + " m, so no contour line can be drawn.", "", "Give a positive interval in metres, for example --interval 5, or set the contour interval of the job (Style.ContourInterval).");
+		return new Msg("E1282", Severity.Block, "The contour interval is " + interval.ToString("0.###", CultureInfo.InvariantCulture) + " m, so no contour line can be drawn.", "", "Give a positive interval in metres, for example --interval 5, or set the contour interval in the Style settings of the job.");
 	}
 }
