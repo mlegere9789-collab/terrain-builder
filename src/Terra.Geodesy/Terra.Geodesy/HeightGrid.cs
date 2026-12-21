@@ -17,7 +17,9 @@ public sealed class HeightGrid : IHeightModel
 	public static readonly IReadOnlyDictionary<string, (string Resource, string VerticalCrs)> Embedded = new Dictionary<string, (string, string)>(StringComparer.OrdinalIgnoreCase)
 	{
 		["RAF20"] = ("fr_ign_RAF20.tif", "EPSG:5720"),
-		["RAC23"] = ("fr_ign_RAC23.tif", "EPSG:5721")
+		["RAC23"] = ("fr_ign_RAC23.tif", "EPSG:5721"),
+		// the world model: NGA EGM96 on its 15' grid (public domain), embedded so that no place needs a file (G-03)
+		["EGM96"] = ("world_nga_EGM96_15.tif", "EPSG:5773")
 	};
 
 	/// <summary>True for the name of a grid that comes with Terra (RAF20, RAC23); any other name is a grid file the person gave.</summary>
@@ -50,6 +52,9 @@ public sealed class HeightGrid : IHeightModel
 
 
 	public double LonMax => Lon0 + (double)(Cols - 1) * DLon;
+
+	/// <summary>True when the nodes go round the whole Earth in longitude (a world grid whose last column is one step short of 360 degrees), so a point between the last and the first column is interpolated, not refused.</summary>
+	public bool WrapsLongitude => Math.Abs((double)Cols * DLon - 360.0) < 1E-6;
 
 	public double LatMax => Lat0 + (double)(Rows - 1) * DLat;
 
@@ -93,6 +98,10 @@ public sealed class HeightGrid : IHeightModel
 	public bool TryGetSeparation(double lonDeg, double latDeg, out double n)
 	{
 		n = 0.0;
+		if (WrapsLongitude)
+		{
+			return TryGetWrapped(lonDeg, latDeg, out n);
+		}
 		double num = (lonDeg - Lon0) / DLon;
 		double num2 = (latDeg - Lat0) / DLat;
 		if (num < 0.0 || num > (double)(Cols - 1) + 1E-09)
@@ -157,6 +166,58 @@ public sealed class HeightGrid : IHeightModel
 		return true;
 	}
 
+	/// <summary>The same interpolation for a grid that goes round the Earth: columns wrap (the column after the last is the first), rows do not (the first and last rows are the poles).</summary>
+	private bool TryGetWrapped(double lonDeg, double latDeg, out double n)
+	{
+		n = 0.0;
+		if (double.IsNaN(lonDeg) || double.IsNaN(latDeg) || double.IsInfinity(lonDeg) || double.IsInfinity(latDeg))
+		{
+			return false;
+		}
+		double x = (lonDeg - Lon0) / DLon;
+		x -= Math.Floor(x / Cols) * Cols;
+		double y = (latDeg - Lat0) / DLat;
+		if (y < -1E-9 || y > (double)(Rows - 1) + 1E-9)
+		{
+			return false;
+		}
+		y = Compat.Clamp(y, 0.0, Rows - 1);
+		int c0 = (int)Math.Floor(x);
+		if (c0 >= Cols)
+		{
+			c0 = 0;
+			x = 0.0;
+		}
+		int r0 = Math.Min((int)Math.Floor(y), Rows - 2);
+		double fx = x - c0;
+		double fy = y - r0;
+		int c1 = (c0 + 1) % Cols;
+		float a = NodeValue(c0, r0);
+		float b = NodeValue(c1, r0);
+		float c = NodeValue(c0, r0 + 1);
+		float d = NodeValue(c1, r0 + 1);
+		if (Bad(a) || Bad(b) || Bad(c) || Bad(d))
+		{
+			return false;
+		}
+		if (Interpolation == GridInterpolation.Bicubic && r0 >= 1 && r0 + 2 < Rows)
+		{
+			Span<double> rows = stackalloc double[4];
+			for (int j = 0; j < 4; j++)
+			{
+				double v0 = NodeValue((c0 - 1 + Cols) % Cols, r0 - 1 + j);
+				double v1 = NodeValue(c0, r0 - 1 + j);
+				double v2 = NodeValue(c1, r0 - 1 + j);
+				double v3 = NodeValue((c0 + 2) % Cols, r0 - 1 + j);
+				rows[j] = Cubic(v0, v1, v2, v3, fx);
+			}
+			n = Cubic(rows[0], rows[1], rows[2], rows[3], fy);
+			return true;
+		}
+		n = (1.0 - fx) * (1.0 - fy) * (double)a + fx * (1.0 - fy) * (double)b + (1.0 - fx) * fy * (double)c + fx * fy * (double)d;
+		return true;
+	}
+
 	private static double Cubic(double p0, double p1, double p2, double p3, double t)
 	{
 		return p1 + 0.5 * t * (p2 - p0 + t * (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3 + t * (3.0 * (p1 - p2) + p3 - p0)));
@@ -215,6 +276,10 @@ public sealed class HeightGrid : IHeightModel
 			num += r.Dx / 2.0;
 			num2 += r.Dy / 2.0;
 		}
+		// grids stored as integers (the Canadian ones, in millimetres) carry SCALE and OFFSET in the GDAL metadata: value = stored * scale + offset
+		double scale = MetadataNumber(r.Metadata, "scale", 1.0);
+		double offset = MetadataNumber(r.Metadata, "offset", 0.0);
+		bool scaled = scale != 1.0 || offset != 0.0;
 		float[] array = new float[(long)r.Cols * (long)r.Rows];
 		bool flag = r.Dy < 0.0;
 		for (int i = 0; i < r.Rows; i++)
@@ -222,16 +287,29 @@ public sealed class HeightGrid : IHeightModel
 			for (int j = 0; j < r.Cols; j++)
 			{
 				int num3 = (flag ? (r.Rows - 1 - i) : i);
-				array[(long)i * (long)r.Cols + j] = r.Data[((long)num3 * (long)r.Cols + j) * r.Bands];
+				float stored = r.Data[((long)num3 * (long)r.Cols + j) * r.Bands];
+				array[(long)i * (long)r.Cols + j] = scaled ? (float)((double)stored * scale + offset) : stored;
 			}
 		}
 		double dLat = Math.Abs(r.Dy);
 		double lat = (flag ? (num2 + (double)(r.Rows - 1) * r.Dy) : num2);
 		string text = string.Join(" ", new string[2] { r.Description, r.Copyright }.Where((string x) => x.Length > 0));
-		return new HeightGrid(name, verticalCrsId, (text.Length > 0) ? text : name, num, lat, r.Dx, dLat, r.Cols, r.Rows, array, r.NoData ?? (-9999f))
+		return new HeightGrid(name, verticalCrsId, (text.Length > 0) ? text : name, num, lat, r.Dx, dLat, r.Cols, r.Rows, array, r.NoData.HasValue ? (scaled ? (float)((double)r.NoData.Value * scale + offset) : r.NoData.Value) : (-9999f))
 		{
 			Sha256 = sha
 		};
+	}
+
+	/// <summary>The number of the GDAL metadata item with this role ("scale", "offset") for sample 0, or the default when there is none.</summary>
+	internal static double MetadataNumber(string metadata, string role, double fallback)
+	{
+		if (string.IsNullOrEmpty(metadata))
+		{
+			return fallback;
+		}
+		System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(metadata, "<Item[^>]*role=\"" + role + "\"[^>]*>([^<]*)</Item>", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+		double v;
+		return m.Success && double.TryParse(m.Groups[1].Value.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out v) ? v : fallback;
 	}
 
 	public static HeightGrid FromGtx(string path, string verticalCrsId, string name)

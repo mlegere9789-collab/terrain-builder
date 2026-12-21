@@ -121,7 +121,7 @@ public sealed class RenderPlaceTests : IDisposable
 		Assert.Equal(File.ReadAllBytes(Path.Combine(_dir, "nairobi.png")), File.ReadAllBytes(Path.Combine(_dir, "nairobi2.png")));
 		(int c3, string so3, _) = Run(new[] { "image", "--french", "--demo", "--lat", "52.09", "--lon", "5.12", "--out", Path.Combine(_dir, "utrecht.png") }.Concat(Tiny).ToArray());
 		Assert.Equal(0, c3);
-		Assert.Contains("Lieu : latitude 52.09, longitude 5.12 (donné par vous)", so3);
+		Assert.Contains("Lieu : latitude 52,09, longitude 5,12 (donné par vous)", so3);
 		Assert.Contains("Europe/Amsterdam", so3);
 	}
 

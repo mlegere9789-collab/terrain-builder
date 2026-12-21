@@ -251,6 +251,21 @@ public sealed class Terrain : TerraCommand
 					{
 						AnyPlaceSettings.OnlineData = on;
 					},
+					AutoFetchGet = () => TerraPlugin.Instance.LoadDefaults().Env.AutoFetch,
+					AutoFetchSet = delegate(bool on)
+					{
+						// switching on is the person's own act in the wizard; the internet permission is asked once, after the first build (EnvAutoRun)
+						Job defaults = TerraPlugin.Instance.LoadDefaults();
+						if (on)
+						{
+							defaults.Env.AutoFetch = true;
+						}
+						else
+						{
+							Terra.Env.EnvAutoFetch.Decline(defaults.Env);
+						}
+						TerraPlugin.Instance.SaveDefaults(defaults);
+					},
 					RecentTouched = delegate(string p, bool isJob)
 					{
 						recents.Touch(p, isJob ? RecentKind.Job : RecentKind.Folder);
@@ -391,7 +406,11 @@ public sealed class Terrain : TerraCommand
 					if (wizardResult.Action == WizardAction.FindData)
 					{
 						// the data finder works for any place on Earth: ask the place, list what is published, bring the result back into the wizard (QC-4 M-4)
-						FindDataFlow.Run(doc2, job);
+						if (!FindDataFlow.Run(doc2, job))
+						{
+							TerraPlugin.Instance.SaveDefaults(job);
+							return (Result)1;
+						}
 						continue;
 					}
 					if (wizardResult.Action == WizardAction.Download)
@@ -444,8 +463,24 @@ public sealed class Terrain : TerraCommand
 						}
 						(int, int, int, int)? mainWindow2 = obj;
 						ResultDialog resultDialog = new ResultDialog(lastOutcome, wizardResult.Job, ((PlugIn)TerraPlugin.Instance).Settings.GetString("wizardPlacement", ""), mainWindow2);
-						string pressed = ((Dialog<string>)(object)resultDialog).ShowModal((Control)(object)RhinoEtoApp.MainWindow) ?? "done";
-						if (pressed == "report")
+						string pressed = ((Dialog<string>)(object)resultDialog).ShowModal((Control)(object)RhinoEtoApp.MainWindow) ?? DialogNav.ExitName;
+						if (pressed == DialogNav.BackName)
+						{
+							// Back: the wizard opens again with the same settings, to change something and build again
+							job = wizardResult.Job;
+							session = new WizardSession(doc2);
+							continue;
+						}
+						if (pressed.StartsWith(ResultDialog.ToolPrefix, StringComparison.Ordinal))
+						{
+							// a tool of "add to your terrain": it starts when this command has finished
+							string tool = pressed.Substring(ResultDialog.ToolPrefix.Length);
+							if (PanelActions.All.Any((PanelAction a) => a.Command == tool))
+							{
+								ScriptLauncher.Defer("_" + tool);
+							}
+						}
+						else if (pressed == "report")
 						{
 							if (BuildRunner.LastReport != null)
 							{

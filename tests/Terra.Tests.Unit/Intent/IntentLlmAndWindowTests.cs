@@ -405,12 +405,12 @@ public class MessageAndStringTests
 		{
 			Localization.French = true;
 			string text = IntentMessages.E1112("Rapport", "Environment").ToString();
-			Assert.Contains("n'est pas encore disponible", text);
+			Assert.Contains("n'est pas disponible dans cette session", text);
 			Assert.Contains("BLOCAGE", text);
 			Assert.Contains("1112", text);
 			Assert.Contains("Le plan n'a pas pu être exécuté : boum", IntentMessages.E1119("boum").ToString());
 			Localization.French = false;
-			Assert.Contains("is not available yet", IntentMessages.E1112("Rapport", "Environment").ToString());
+			Assert.Contains("is not available in this session", IntentMessages.E1112("Rapport", "Environment").ToString());
 		}
 		finally
 		{

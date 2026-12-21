@@ -15,6 +15,7 @@ public static class Manual
 	{
 		["start-here"] = "start-here",
 		["TerrainHelp"] = "start-here",
+		["TerrainManual"] = "start-here",
 		["tab.data"] = "data",
 		["tab.audit"] = "audit",
 		["tab.area"] = "area",
@@ -62,6 +63,8 @@ public static class Manual
 		["TerrainExportScene"] = "render",
 		["TerrainLook"] = "render",
 		["TerrainLodView"] = "render",
+		["TerrainRenderLive"] = "render",
+		["TerrainRealistic"] = "render",
 		["TerrainDo"] = "natural-language"
 	};
 

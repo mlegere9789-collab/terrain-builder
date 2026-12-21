@@ -8,6 +8,9 @@ namespace Terra.UI;
 
 public sealed class ResultDialog : Dialog<string>
 {
+	/// <summary>The text a closed card returns when a tool of the picker was started: this prefix and the command name ("tool:TerrainCity").</summary>
+	public const string ToolPrefix = "tool:";
+
 	private readonly BuildOutcome _o;
 
 	private readonly Job _job;
@@ -75,10 +78,14 @@ public sealed class ResultDialog : Dialog<string>
 		_job = job;
 		bool french = Loc.French;
 		((Window)this).Title = Loc.T("result.title");
-		((Window)this).Resizable = false;
+		// the card scrolls and is clamped to the screen: with the "add to your terrain" choice it can be taller than a small screen at 150 % text size
+		((Window)this).Resizable = true;
 		((Panel)this).Padding = (Padding)(12);
-		((Window)this).AutoSize = true;
-		((Panel)this).MinimumSize = new Size(380, 0);
+		((Window)this).AutoSize = false;
+		RectangleF screenArea = Screen.PrimaryScreen.WorkingArea;
+		WindowPlacement.Rect cardSize = WindowPlacement.Compute(null, screenArea.X, screenArea.Y, screenArea.Width, screenArea.Height, 380, 300, 460, 620);
+		((Panel)this).MinimumSize = new Size(cardSize.MinWidth, cardSize.MinHeight);
+		((Control)this).Size = new Size(cardSize.Width, cardSize.Height);
 		ResultLevel resultLevel = ResultCard.Level(outcome);
 		int num = resultLevel switch
 		{
@@ -143,13 +150,24 @@ public sealed class ResultDialog : Dialog<string>
 			Content = (Control)(object)content,
 			Expanded = false
 		};
+		// Back returns to the wizard (to change something and build again); Exit leaves; Esc is Exit, as Done was
 		Button val7 = new Button
 		{
-			Text = Loc.T("result.done")
+			Text = Loc.T(DialogNav.ExitKey),
+			ToolTip = Loc.T(DialogNav.ExitTipKey)
 		};
 		val7.Click += delegate
 		{
-			((Dialog<string>)(object)resultDialog).Close("done");
+			((Dialog<string>)(object)resultDialog).Close(DialogNav.ExitName);
+		};
+		Button backButton = new Button
+		{
+			Text = Loc.T(DialogNav.BackKey),
+			ToolTip = Loc.T(DialogNav.BackTipKey)
+		};
+		backButton.Click += delegate
+		{
+			((Dialog<string>)(object)resultDialog).Close(DialogNav.BackName);
 		};
 		((Dialog)this).AbortButton = val7;
 		Label val8 = new Label
@@ -164,12 +182,36 @@ public sealed class ResultDialog : Dialog<string>
 			Wrap = (WrapMode)1,
 			Visible = (ResultCard.GapLine(outcome, french).Length > 0)
 		};
-		((Panel)this).Content = (Control)(object)FormLayout.Column((Control)val, (Control)val2, (Control)val8, (Control)val9, FormLayout.Bar((Control)val3), (Control)new Label
+		ToolPickerView picker = new ToolPickerView(afterBuild: true, delegate(PanelAction chosen)
+		{
+			((Dialog<string>)(object)resultDialog).Close(ToolPrefix + chosen.Command);
+		});
+		TableLayout cardBody = FormLayout.Column((Control)val, (Control)val2, (Control)val8, (Control)val9, FormLayout.Bar((Control)val3), (Control)new Label
 		{
 			Text = Loc.T("result.next"),
 			Font = SystemFonts.Bold((float?)null, (FontDecoration)0),
 			TextColor = Color.FromArgb(Accessibility.Palette.Navy)
-		}, (Control)val4, (Control)val6, FormLayout.Bar((Control)val7));
+		}, (Control)val4, (Control)new Label
+		{
+			Text = Loc.T("tools.after"),
+			Font = SystemFonts.Bold((float?)null, (FontDecoration)0),
+			TextColor = Color.FromArgb(Accessibility.Palette.Navy)
+		}, (Control)new Label
+		{
+			Text = Loc.T("tools.after.hint"),
+			Wrap = (WrapMode)1,
+			TextColor = Color.FromArgb(Accessibility.Palette.HintText)
+		}, (Control)picker, (Control)val6);
+		TableLayout cardLayout = new TableLayout
+		{
+			Spacing = new Size(4, 8)
+		};
+		cardLayout.Rows.Add(new TableRow(new TableCell((Control)FormLayout.Scroll((Control)cardBody), true))
+		{
+			ScaleHeight = true
+		});
+		cardLayout.Rows.Add(new TableRow(new TableCell(FormLayout.Bar((Control)backButton, (Control)val7), true)));
+		((Panel)this).Content = (Control)cardLayout;
 		val6.ExpandedChanged += delegate
 		{
 			Application.Instance.AsyncInvoke((Action)delegate
@@ -177,7 +219,7 @@ public sealed class ResultDialog : Dialog<string>
 				//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 				try
 				{
-					((Control)resultDialog).Size = new Size(-1, -1);
+					((Control)resultDialog).Size = new Size(cardSize.Width, cardSize.Height);
 				}
 				catch (Exception ex2) when (((ex2 is InvalidOperationException || ex2 is NotSupportedException) ? 1 : 0) != 0)
 				{

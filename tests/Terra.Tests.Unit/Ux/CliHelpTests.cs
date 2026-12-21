@@ -14,24 +14,27 @@ public sealed class CliHelpTests
 {
 	private static (int code, string output, string error) RunTerra(params string[] args)
 	{
-		TextWriter oldOut = Console.Out;
-		TextWriter oldErr = Console.Error;
-		bool oldFrench = Localization.French;
-		StringWriter o = new StringWriter();
-		StringWriter e = new StringWriter();
-		try
+		lock (Terra.Tests.FixM.ConsoleGate.Lock)
 		{
-			Console.SetOut(o);
-			Console.SetError(e);
-			Localization.French = false;
-			int code = global::Cli.Run(args);
-			return (code, o.ToString(), e.ToString());
-		}
-		finally
-		{
-			Console.SetOut(oldOut);
-			Console.SetError(oldErr);
-			Localization.French = oldFrench;
+			TextWriter oldOut = Console.Out;
+			TextWriter oldErr = Console.Error;
+			bool oldFrench = Localization.French;
+			StringWriter o = new StringWriter();
+			StringWriter e = new StringWriter();
+			try
+			{
+				Console.SetOut(o);
+				Console.SetError(e);
+				Localization.French = false;
+				int code = global::Cli.Run(args);
+				return (code, o.ToString(), e.ToString());
+			}
+			finally
+			{
+				Console.SetOut(oldOut);
+				Console.SetError(oldErr);
+				Localization.French = oldFrench;
+			}
 		}
 	}
 

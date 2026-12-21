@@ -17,7 +17,8 @@ namespace Terra.Plugin;
 internal static class FindDataFlow
 {
 	/// <summary>Runs inside the Terrain command, after the wizard window has closed. <paramref name="job"/> is the wizard's job and receives the result.</summary>
-	public static void Run(RhinoDoc doc, Job job)
+	/// <returns>False when the person pressed Exit (the wizard then ends too); true otherwise (the wizard opens again).</returns>
+	public static bool Run(RhinoDoc doc, Job job)
 	{
 		Loc.French = Help.French;
 		TerraPlugin.Instance.SaveDefaults(job);
@@ -27,18 +28,19 @@ internal static class FindDataFlow
 		// the "Find data..." button of the box inside this window closes it; the finder below is what that button asks for (a command cannot be started from inside a running command)
 		host.CloseDialog = delegate
 		{
-			dlg.Close(true);
+			dlg.Close(PlaceDialog.Go);
 		};
-		if (!dlg.ShowModal(RhinoEtoApp.MainWindow))
+		string left = dlg.ShowModal(RhinoEtoApp.MainWindow);
+		if (left != PlaceDialog.Go)
 		{
-			return;
+			return !DialogNav.EndsTool(left);
 		}
 		Job after = TerraPlugin.Instance.LoadDefaults();
 		bool movedTo = !string.Equals(before.Place.Position, after.Place.Position, StringComparison.Ordinal);
 		if (!PlaceWorkflow.TryReadPosition(after.Place.Position, out _, out _))
 		{
 			RhinoApp.WriteLine(Loc.T("cmd.prov.noplace"));
-			return;
+			return true;
 		}
 		TerrainProviders.DownloadedPaths.Clear();
 		TerrainProviders.Run(doc);
@@ -57,7 +59,9 @@ internal static class FindDataFlow
 				TerraApi.AddSource(job, path);
 			}
 		}
+		return true;
 	}
+
 	/// <summary>The settings and the job of the panel's "Where?" box, with one difference: the button that runs TerrainProviders closes the window, because the finder is run by the flow right after it.</summary>
 	private sealed class DialogHost : IPlaceHost
 	{

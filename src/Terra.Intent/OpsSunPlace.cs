@@ -491,6 +491,11 @@ public sealed class SunSetOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
+		if (c.Has("plants", "plant", "plantes", "plante", "garden", "gardens", "jardin", "jardins", "flowers", "fleurs", "shrubs", "arbustes"))
+		{
+			// the shade of a garden is a question for the plant tools, not a sun study
+			return null;
+		}
 		bool sun = c.Has("sun", "soleil", "light", "lumiere");
 		if (!sun || SunReader.IsQuestion(c) || c.Has("sunrise", "sunset", "rise", "rises", "lever", "coucher", "path") && !c.Has("set", "put", "mets", "place", "show", "montre"))
 		{
@@ -635,6 +640,11 @@ public sealed class SunStudyOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
+		if (c.Has("plants", "plant", "plantes", "plante", "garden", "gardens", "jardin", "jardins", "flowers", "fleurs", "shrubs", "arbustes"))
+		{
+			// the shade of a garden is a question for the plant tools, not a sun study
+			return null;
+		}
 		bool shadows = c.Has("shadow", "shadows", "ombre", "ombres");
 		bool hours = c.HasPhrase("sun hours") || c.HasPhrase("hours of sun") || c.HasPhrase("heures d ensoleillement") || c.HasPhrase("heures de soleil") || c.Has("ensoleillement", "sunlight", "insolation") || c.HasPhrase("hours of sunlight") || c.HasPhrase("d heures de soleil");
 		if (!shadows && !hours || SunReader.IsQuestion(c) && !(c.Has("combien", "how") && hours) || c.Has("series", "serie"))
@@ -702,6 +712,11 @@ public sealed class SunSeriesOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
+		if (c.Has("plants", "plant", "plantes", "plante", "garden", "gardens", "jardin", "jardins", "flowers", "fleurs", "shrubs", "arbustes"))
+		{
+			// the shade of a garden is a question for the plant tools, not a sun study
+			return null;
+		}
 		bool series = c.Has("series", "serie", "sequence");
 		bool light = c.Has("light", "lumiere", "sun", "soleil", "pictures", "images", "photos");
 		if (!series || !light || SunReader.IsQuestion(c))
@@ -759,6 +774,11 @@ public sealed class SunQueryOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
+		if (c.Has("plants", "plant", "plantes", "plante", "garden", "gardens", "jardin", "jardins", "flowers", "fleurs", "shrubs", "arbustes"))
+		{
+			// the shade of a garden is a question for the plant tools, not a sun study
+			return null;
+		}
 		string what = null;
 		if (c.Has("sunrise", "lever") && !c.Has("sky", "ciel") || c.HasPhrase("sun rise") || c.HasPhrase("sun rises") || c.HasPhrase("soleil se leve") || c.HasPhrase("soleil se lever") || c.HasPhrase("sun come up"))
 		{

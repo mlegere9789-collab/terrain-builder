@@ -43,8 +43,11 @@ public sealed class TriangleIndex
 			int num5 = t[3 * i];
 			int num6 = t[3 * i + 1];
 			int num7 = t[3 * i + 2];
-			if (FaceOrientation.ProjectedArea2(v, num5, num6, num7) <= 0.0)
+			double num5Area = FaceOrientation.ProjectedArea2(v, num5, num6, num7);
+			if (!(num5Area > 0.0) || double.IsInfinity(num5Area))
 			{
+				// not an upward face, or a face whose coordinates are not finite numbers (NaN compares false with <= 0, so it used to slip through and overflow the cell grid below):
+				// it covers no node, and the verifier reports the non-finite coordinates themselves (AC-5)
 				continue;
 			}
 			list.Add(i);

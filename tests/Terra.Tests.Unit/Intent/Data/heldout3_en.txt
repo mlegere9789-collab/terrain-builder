@@ -1,0 +1,65 @@
+# HELD-OUT SET, ROUND 3, ENGLISH: the new operations of fix round L (terrain commands in words, and the slots of the environment, plants and render operations). Written by the same agent that wrote the operations (fix agent L), from the operation specification, BEFORE the parser was run on it and before any of these operations had a test. Frozen by SHA-256 (docs/INTENT_HELDOUT.md). Format: situation | phrase | expected. Run against OperationRegistry.CreateFull().
+none | build the terrain | ACT terrain.build
+none | please make the terrain model with a solid base | ACT terrain.build solid=true
+none | create the model as a surface only | ACT terrain.build solid=false
+none | build the terrain with a vertical exaggeration of 2 | ACT terrain.build exaggeration=2
+none | generate the terrain to within 5 cm | ACT terrain.build error=0.05
+none | build the model using every data point | ACT terrain.build surface=exact
+none | update the terrain | ACT terrain.update
+none | refresh the model | ACT terrain.update
+none | audit my data | ACT terrain.audit
+none | inspect the input files | ACT terrain.audit
+none | verify the terrain | ACT terrain.verify
+none | validate the model | ACT terrain.verify
+none | draw contour lines every 5 m | ACT terrain.contours interval=5
+none | add contours at 2 m intervals | ACT terrain.contours interval=2
+none | make the contours | ACT terrain.contours
+none | show contour lines with an interval of 25 cm | ACT terrain.contours interval=0.25
+none | export the terrain as STL | ACT terrain.export format=stl
+none | save the model as a STEP file | ACT terrain.export format=step
+none | export to 3MF | ACT terrain.export format=3mf
+none | export the terrain | ASK
+none | write the terrain to IGES | ACT terrain.export format=iges
+none | what is the elevation here | ACT terrain.probe
+none | probe the height at a point | ACT terrain.probe
+none | set the exaggeration to 3 | ACT terrain.set setting=exaggeration value=3
+none | change the contour interval to 10 m | ACT terrain.set setting=contour-interval value=10
+none | turn the solid off | ACT terrain.set setting=solid value=false
+none | use a shell base | ACT terrain.set setting=base value=shell
+none | set the accuracy to 10 cm | ACT terrain.set setting=accuracy value=0.1
+none | undo the terrain build | ACT terrain.undo
+none | redo | ACT terrain.redo
+none | hide the contours | ACT terrain.layers group=contours visible=false
+none | show the grid | ACT terrain.layers group=grid visible=true
+none | turn off the trees layer | ACT terrain.layers group=trees visible=false
+none | hide the people | ACT terrain.layers group=people visible=false
+none | hide everything | ASK
+none | open the settings | ACT terrain.settings
+none | do not build the terrain | NOP
+none | never export the terrain | NOP
+none | don't hide the contours | NOP
+none | set the exaggeration to minus 2 | ASK
+none | give me the site report for Nairobi | ACT env.report place=Nairobi
+none | what is the weather in Valparaiso | ACT env.weather place=Valparaiso
+none | what is the soil in Utrecht | ACT env.soil place=Utrecht
+none | is there a flood risk in Kyoto | ACT env.hazards place=Kyoto
+none | give me the site report in imperial units | ACT env.report units=imperial
+none | give me the site report as json | ACT env.report format=json
+none | which plants suit a shady garden | ACT plants.suggest light=shade
+none | which plants grow in dry soil | ACT plants.suggest moisture=dry
+none | design a garden for pollinators with 12 plants | ACT plants.garden goal=pollinators count=12
+none | design a garden in rows | ACT plants.garden style=rows
+none | recommend plants for alkaline soil | ACT plants.suggest soil=alkaline
+none | render an image in 4K | ACT render.image width=3840
+none | render an image at 1920 x 1080 | ACT render.image width=1920 height=1080
+none | render a final quality picture | ACT render.image quality=best
+none | render a draft image from street level | ACT render.image quality=draft view=street
+site | render an image at 5 pm | ACT render.image time=17:00
+none | render an image at noon on 21 june in Bern | ACT render.image time=12:00 date=2026-06-21 place=Bern
+none | make a turntable animation of 60 frames | ACT render.animation kind=turntable frames=60
+none | render an animation of the seasons | ACT render.animation kind=year
+none | export the scene as GLB | ACT render.export format=glb
+none | export the scene to USDZ | ACT render.export format=usdz
+none | switch to the raytraced real time look | ACT render.look mode=raytraced
+none | do not render anything | NOP
+none | render a picture 3000 pixels wide | ACT render.image width=3000

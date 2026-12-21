@@ -22,7 +22,7 @@ public static class GeodesyMessages
 
 	public static Msg E342(string text)
 	{
-		return new Msg("E342", Severity.Block, "The height conversion cannot be done.", text, "Give a geoid or quasi-geoid grid file that covers the area (setting Height, Grid), add a constant offset instead, or choose 'heights as supplied'. The grids that come with Terra serve France only.");
+		return new Msg("E342", Severity.Block, "The height conversion cannot be done.", text, "Give a geoid or quasi-geoid grid file that covers the area (setting Height, Grid), choose a model listed for your place (terra grids list --lon X --lat Y), add a constant offset instead, or choose 'heights as supplied'. The world geoid EGM96 comes with Terra and serves every place (accuracy about 0.5 to 1 m).");
 	}
 
 	public static Msg E343(string text)

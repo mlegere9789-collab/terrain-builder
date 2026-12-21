@@ -6,6 +6,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Security;
 using System.Text;
+using System.Xml;
 using System.Xml.Linq;
 using Terra.Core;
 
@@ -146,6 +147,26 @@ public static class ThreeMfFormat
 		}
 	}
 
+	/// <summary>The deepest nesting a 3MF part may have: a model is 7 levels deep (model, resources, object, mesh, vertices, vertex), so 64 is generous.</summary>
+	private const int MaxXmlDepth = 64;
+
+	/// <summary>XDocument.Parse, after a linear pass that refuses a part nested deeper than <see cref="MaxXmlDepth"/> (building 100,000 nested elements takes the LINQ to XML parser longer than anyone waits).</summary>
+	private static XDocument ParseBounded(string xml)
+	{
+		XmlReaderSettings settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null };
+		using (XmlReader reader = XmlReader.Create(new StringReader(xml), settings))
+		{
+			while (reader.Read())
+			{
+				if (reader.Depth > MaxXmlDepth)
+				{
+					throw new InvalidDataException("the XML part is nested more than " + MaxXmlDepth + " levels deep");
+				}
+			}
+		}
+		return XDocument.Parse(xml);
+	}
+
 	private static string Esc(string s)
 	{
 		return SecurityElement.Escape(s) ?? "";
@@ -186,7 +207,7 @@ public static class ThreeMfFormat
 			}
 			else
 			{
-				XElement xElement = XDocument.Parse(text2).Root.Elements().FirstOrDefault((XElement e) => (string?)e.Attribute("Type") == "http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel");
+				XElement xElement = ParseBounded(text2).Root.Elements().FirstOrDefault((XElement e) => (string?)e.Attribute("Type") == "http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel");
 				if (xElement == null)
 				{
 					list.Add("no 3dmodel relationship");
@@ -202,7 +223,7 @@ public static class ThreeMfFormat
 				list.Add("missing model part " + text3);
 				return new ThreeMfModel(new MeshData(Array.Empty<double>(), Array.Empty<int>()), null, new ThreeMfReport("", 0, 0, 0, 0, 0, 0, list, dictionary));
 			}
-			XElement root = XDocument.Parse(text4).Root;
+			XElement root = ParseBounded(text4).Root;
 			XNamespace xNamespace = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02";
 			XNamespace xNamespace2 = "http://schemas.microsoft.com/3dmanufacturing/material/2015/02";
 			if (root.Name != xNamespace + "model")

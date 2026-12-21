@@ -38,6 +38,11 @@ public sealed class RampEditorDialog : Dialog<string?>
 
 	private readonly TextBox _name = new TextBox();
 
+	/// <summary>What the window returns when Exit was pressed: not a ramp, so a caller that does not know it never stores it. <see cref="IsExit"/> tells it apart.</summary>
+	public const string ExitSentinel = "\u0001exit";
+
+	public static bool IsExit(string? returned) => string.Equals(returned, ExitSentinel, StringComparison.Ordinal);
+
 	private readonly Label _msg = new Label();
 
 	private readonly Label _cvd = new Label();
@@ -231,11 +236,21 @@ public sealed class RampEditorDialog : Dialog<string?>
 		};
 		Button val6 = new Button
 		{
-			Text = Loc.T("cancel")
+			Text = Loc.T(DialogNav.BackKey),
+			ToolTip = Loc.T(DialogNav.BackTipKey)
 		};
 		val6.Click += delegate
 		{
 			base.Close((string)null);
+		};
+		Button exitButton = new Button
+		{
+			Text = Loc.T(DialogNav.ExitKey),
+			ToolTip = Loc.T(DialogNav.ExitTipKey)
+		};
+		exitButton.Click += delegate
+		{
+			base.Close(ExitSentinel);
 		};
 		_ok.Click += delegate
 		{
@@ -264,7 +279,7 @@ public sealed class RampEditorDialog : Dialog<string?>
 		});
 		val8.Rows.Add(new TableRow((TableCell[])(object)new TableCell[1]
 		{
-			new TableCell(FormLayout.Bar((Control)_ok, (Control)val6), false)
+			new TableCell(FormLayout.Bar((Control)_ok, (Control)val6, (Control)exitButton), false)
 		}));
 		((Panel)this).Content = (Control)(object)val8;
 		Refresh();

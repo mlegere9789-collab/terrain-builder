@@ -109,7 +109,9 @@ public sealed class NeutralityFixesTests
 			Assert.False(DatumNotes.IsFrenchDatum(datum));
 			Assert.DoesNotContain("IGN", DatumNotes.Text("en", datum));
 			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "EPSG:5720", HeightMode.Ign69ToEllipsoidal, 0.0, "RAF20")));
-			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToIgn69, 0.0, null)));
+			// a conversion with no model named says nothing French (the place chooses the model; the model is named in the context when it is French)
+			Assert.False(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToIgn69, 0.0, null)));
+			Assert.True(DatumNotes.IsFrenchDatum(new DatumContext("EPSG:2154", "", HeightMode.EllipsoidalToIgn69, 0.0, "RAF20")));
 			// the drawing sheet says "from altitudes", not "from IGN69 altitudes"
 			foreach (bool fr in new[] { false, true })
 			{

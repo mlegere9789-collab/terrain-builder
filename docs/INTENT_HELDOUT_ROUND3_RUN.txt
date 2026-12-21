@@ -1,0 +1,34 @@
+HELD-OUT ROUND 3 EN: 60 of 64 right (93.8 %)
+  Right: 60
+  WrongAct: 0
+  WrongAsk: 3
+  WrongNothing: 1
+  WrongUnavailable: 0
+  ConfidentlyWrong: 0
+  plans shown as confident: 52, of which wrong: 0
+  - tests/Terra.Tests.Unit/Intent/Data/heldout3_en.txt:3 [none] please make the terrain model with a solid base => ACT terrain.build solid=true
+      WrongAsk: expected a plan, got Ask  ?which-operation
+      trace: terrain.build score 0.96, next terrain.set 0.96
+  - tests/Terra.Tests.Unit/Intent/Data/heldout3_en.txt:17 [none] show contour lines with an interval of 25 cm => ACT terrain.contours interval=0.25
+      WrongAsk: expected a plan, got Ask  ?which-operation
+      trace: terrain.contours score 0.96, next terrain.layers 0.96
+  - tests/Terra.Tests.Unit/Intent/Data/heldout3_en.txt:30 [none] undo the terrain build => ACT terrain.undo
+      WrongAsk: expected a plan, got Ask  ?which-operation
+      trace: terrain.build score 0.96, next terrain.undo 0.96
+  - tests/Terra.Tests.Unit/Intent/Data/heldout3_en.txt:52 [none] recommend plants for alkaline soil => ACT plants.suggest soil=alkaline
+      WrongNothing: expected a plan, got Nothing 
+      trace: no operation fits: recommend plants for alkaline soil
+HELD-OUT ROUND 3 FR: 62 of 64 right (96.9 %)
+  Right: 62
+  WrongAct: 0
+  WrongAsk: 2
+  WrongNothing: 0
+  WrongUnavailable: 0
+  ConfidentlyWrong: 0
+  plans shown as confident: 54, of which wrong: 0
+  - tests/Terra.Tests.Unit/Intent/Data/heldout3_fr.txt:17 [none] montre les courbes de niveau avec une équidistance de 25 cm => ACT terrain.contours interval=0.25
+      WrongAsk: expected a plan, got Ask  ?which-operation
+      trace: terrain.contours score 0.96, next terrain.layers 0.96
+  - tests/Terra.Tests.Unit/Intent/Data/heldout3_fr.txt:52 [none] recommande des plantes pour un sol calcaire => ACT plants.suggest soil=alkaline
+      WrongAsk: expected a plan, got Ask  ?closest-material
+      trace: material.apply score 0.85

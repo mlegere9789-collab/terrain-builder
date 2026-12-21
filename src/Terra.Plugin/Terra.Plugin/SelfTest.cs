@@ -32,7 +32,7 @@ public static class SelfTest
 {
 	public static ArraySource Surface(int cols, int rows, Func<double, double, double> f)
 	{
-		GridInfo info = new GridInfo(1059000.0, 6306000.0, 0.5, -0.5, cols, rows, -9999f, "EPSG:2154", "EPSG:5720");
+		GridInfo info = new GridInfo(500000.0, 5700000.0, 0.5, -0.5, cols, rows, -9999f, "EPSG:32631", "");
 		float[] array = new float[(long)cols * (long)rows];
 		for (int i = 0; i < rows; i++)
 		{
@@ -74,9 +74,9 @@ public static class SelfTest
 		bool ok = true;
 		(string, Func<double, double, double>, double)[] array = new(string, Func<double, double, double>, double)[3]
 		{
-			("plane z=10 + 0.1 x", (double x, double y) => 10.0 + 0.1 * (x - 1059000.0), 0.0),
-			("paraboloid", (double x, double y) => 5.0 + 0.002 * ((x - 1059025.0) * (x - 1059025.0) + (y - 6305975.0) * (y - 6305975.0)), 0.0),
-			("sinusoid", (double x, double y) => 20.0 + 4.0 * Math.Sin((x - 1059000.0) * 0.2) * Math.Cos((y - 6306000.0) * 0.15), 0.0)
+			("plane z=10 + 0.1 x", (double x, double y) => 10.0 + 0.1 * (x - 500000.0), 0.0),
+			("paraboloid", (double x, double y) => 5.0 + 0.002 * ((x - 500025.0) * (x - 500025.0) + (y - 5699975.0) * (y - 5699975.0)), 0.0),
+			("sinusoid", (double x, double y) => 20.0 + 4.0 * Math.Sin((x - 500000.0) * 0.2) * Math.Cos((y - 5700000.0) * 0.15), 0.0)
 		};
 		for (int i = 0; i < array.Length; i++)
 		{
@@ -308,8 +308,8 @@ public static class SelfTest
 		{
 			Mesh val = new Mesh();
 			val.Vertices.UseDoublePrecisionVertices = true;
-			double num = 1059291.123456789;
-			double num2 = 6305807.987654321;
+			double num = 500291.123456789;
+			double num2 = 5699807.987654321;
 			double num3 = 12.345678912345;
 			val.Vertices.Add(num, num2, num3);
 			val.Vertices.Add(num + 1.0, num2, num3);
@@ -353,7 +353,7 @@ public static class SelfTest
 				string item = NativeStage.Run(System.FormattableString.Invariant($"R-03/R-04 {target2:N0} faces"), delegate(WorkContext ctx)
 				{
 					int num7 = (int)Math.Ceiling(Math.Sqrt((double)target2 / 2.0)) + 1;
-					ArraySource arraySource3 = Surface(num7, num7, (double px, double py) => 20.0 + 6.0 * Math.Sin((px - 1059000.0) * 0.07) + 4.0 * Math.Cos((py - 6305900.0) * 0.05));
+					ArraySource arraySource3 = Surface(num7, num7, (double px, double py) => 20.0 + 6.0 * Math.Sin((px - 500000.0) * 0.07) + 4.0 * Math.Cos((py - 5699900.0) * 0.05));
 					Aoi aoi3 = Aoi.Rect(arraySource3.Info.X0, arraySource3.Info.Y(num7 - 1), arraySource3.Info.X(num7 - 1), arraySource3.Info.Y0);
 					Stopwatch stopwatch2 = Stopwatch.StartNew();
 					SolidResult solid3;
@@ -411,7 +411,7 @@ public static class SelfTest
 					//IL_0140: Unknown result type (might be due to invalid IL or missing references)
 					//IL_0145: Unknown result type (might be due to invalid IL or missing references)
 					int num4 = (int)Math.Ceiling(Math.Sqrt((double)target / 2.0)) + 1;
-					ArraySource arraySource2 = Surface(num4, num4, (double px, double py) => 20.0 + 3.0 * Math.Sin((px - 1059000.0) * 0.07) + 2.0 * Math.Cos((py - 6305900.0) * 0.05));
+					ArraySource arraySource2 = Surface(num4, num4, (double px, double py) => 20.0 + 3.0 * Math.Sin((px - 500000.0) * 0.07) + 2.0 * Math.Cos((py - 5699900.0) * 0.05));
 					Aoi aoi2 = Aoi.Rect(arraySource2.Info.X0, arraySource2.Info.Y(num4 - 1), arraySource2.Info.X(num4 - 1), arraySource2.Info.Y0);
 					SolidResult solid2;
 					ModelPart modelPart2 = Part(arraySource2, aoi2, out solid2);
@@ -456,7 +456,7 @@ public static class SelfTest
 		}
 		try
 		{
-			ArraySource arraySource = Surface(41, 41, (double px, double py) => 12.0 + 0.03 * (px - 1059000.0));
+			ArraySource arraySource = Surface(41, 41, (double px, double py) => 12.0 + 0.03 * (px - 500000.0));
 			Aoi aoi = Aoi.Rect(arraySource.Info.X0, arraySource.Info.Y(40), arraySource.Info.X(40), arraySource.Info.Y0);
 			SolidResult solid;
 			ModelPart modelPart = Part(arraySource, aoi, out solid);
@@ -510,6 +510,9 @@ public static class SelfTest
 		{
 			double num = VerticalDatum.Convert("EPSG:4979", "EPSG:5720", 2.35, 48.85, 100.0);
 			list.Add(System.FormattableString.Invariant($"R-01 IGN altimetric conversion (RAF20, bilinear) in this runtime: h = 100 m at Paris gives H = {num:F4} m (PROJ vgridshift: 56.2045); {((Math.Abs(num - 56.2045) < 0.0005) ? "MATCHES" : "DIFFERS")}"));
+			// the world geoid that comes with Terra, at a place that is not French (PROJ vgridshift on the same NGA grid: N = 20.9595 m)
+			double world = VerticalDatum.Convert("EPSG:4979", "EPSG:5773", -71.62, -33.05, 100.0);
+			list.Add(System.FormattableString.Invariant($"R-01b world geoid (EGM96, bilinear) in this runtime: h = 100 m at longitude -71.62, latitude -33.05 gives H = {world:F4} m (PROJ vgridshift: 79.0405); {((Math.Abs(world - 79.0405) < 0.0005) ? "MATCHES" : "DIFFERS")}"));
 		}
 		catch (Exception ex) when (((ex is CrsException || ex is TerraException || ex is IOException) ? 1 : 0) != 0)
 		{

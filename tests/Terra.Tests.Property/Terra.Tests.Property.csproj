@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Property-based, metamorphic and mutation-style tests of the 1.0.0 core (plan sections 5.2b and 10.5b).
+    No framework beyond xunit: a seeded generator (Gen.cs) draws the cases, every failure message names the seed, and the same seed always draws the same case.
+    The kit of analytic surfaces and independent mesh measures is the one of the unit suite (linked, not copied).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <LangVersion>11.0</LangVersion>
+    <RootNamespace>Terra.Tests.Property</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Terra.Tests.Unit/FixM/MKit.cs" Link="MKit.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../../src/Terra.Surface/Terra.Surface.csproj" />
+    <ProjectReference Include="../../src/Terra.Mosaic/Terra.Mosaic.csproj" />
+    <ProjectReference Include="../../src/Terra.IO/Terra.IO.csproj" />
+    <ProjectReference Include="../../src/Terra.Verify/Terra.Verify.csproj" />
+    <ProjectReference Include="../../src/Terra.Style/Terra.Style.csproj" />
+    <ProjectReference Include="../../src/Terra.Pipeline/Terra.Pipeline.csproj" />
+  </ItemGroup>
+</Project>

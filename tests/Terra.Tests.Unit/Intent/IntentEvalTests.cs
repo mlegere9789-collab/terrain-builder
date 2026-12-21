@@ -35,7 +35,7 @@ public class IntentDevSetTests2
 	[Fact]
 	public void The_dev_sets_cover_every_operation_and_every_kind_of_decision()
 	{
-		List<EvalCase> cases = IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_en.txt", "en").Concat(IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_fr.txt", "fr")).ToList();
+		List<EvalCase> cases = IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_en.txt", "en").Concat(IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_fr.txt", "fr")).Concat(IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_fixl_en.txt", "en")).Concat(IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_fixl_fr.txt", "fr")).ToList();
 		HashSet<string> ops = new HashSet<string>(cases.SelectMany(c => Regex.Matches(c.Expected, @"(?<![\w.])([a-z]+\.[a-z_]+)(?=\s|$)").Cast<Match>().Select(m => m.Groups[1].Value)));
 		foreach (IntentOperation op in OperationRegistry.CreateDefault().All.Where(o => o.Availability == Availability.Available && o.Id != "material.undo"))
 		{

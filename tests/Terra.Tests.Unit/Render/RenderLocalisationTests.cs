@@ -28,7 +28,7 @@ public class RenderLocalisationTests
 		RenderMessages.E1080(), RenderMessages.E1081("the camera and its target are at the same place"), RenderMessages.E1082("fbx", "format", "gltf, glb"), RenderMessages.E1083("a.glb", "an index is outside the vertices"), RenderMessages.E1084("size 5 x 5"),
 		RenderMessages.W1085(1200000, 400000), RenderMessages.W1086(), RenderMessages.W1087(-8.2), RenderMessages.W1088(3), RenderMessages.I1089(1280, 720, 48, 12.3),
 		RenderMessages.I1090(4, 120000, 9), RenderMessages.W1091(), RenderMessages.I1092(), RenderMessages.W1093(45), RenderMessages.E1094("access denied"),
-		RenderMessages.I1095(24, "frames"), RenderMessages.I1096(63), RenderMessages.W1097(7), RenderMessages.W1098(14.5), RenderMessages.E1099(80),
+		RenderMessages.I1095(24, "frames"), RenderMessages.I1096(63), RenderMessages.W1097(7), RenderMessages.W1098(14.5), RenderMessages.E1099(80), RenderMessages.I1170("glb", ".glb"),
 	};
 
 	[Fact]
@@ -40,13 +40,14 @@ public class RenderLocalisationTests
 	[Fact]
 	public void EveryCodeOf1080To1099IsUsedOnceAndHasATemplate()
 	{
-		Assert.Equal(20, AllMessages.Length);
-		Assert.Equal(20, RenderMessages.Templates.Count);
+		Assert.Equal(21, AllMessages.Length);
+		Assert.Equal(21, RenderMessages.Templates.Count);
 		Assert.Equal(AllMessages.Select(m => m.Code).OrderBy(x => x), RenderMessages.Templates.Select(t => t.Code).OrderBy(x => x));
 		Assert.All(RenderMessages.Templates, t =>
 		{
 			int n = int.Parse(t.Code.Substring(1), System.Globalization.CultureInfo.InvariantCulture);
-			Assert.InRange(n, 1080, 1099);
+			// 1170 is the one code of fix round L (the scene format taken from the file extension)
+			Assert.True(n >= 1080 && n <= 1099 || n == 1170, t.Code);
 		});
 		Assert.Equal(RenderMessages.Templates.Count, RenderMessages.Templates.Select(t => t.Code).Distinct().Count());
 		Assert.Throws<ArgumentException>(() => RenderMessages.Make("E1000", ""));
@@ -76,7 +77,8 @@ public class RenderLocalisationTests
 			Assert.Contains("AVERTISSEMENT", RenderMessages.W1087(-8.2).ToString());
 			Assert.Contains("BLOCAGE", RenderMessages.E1080().ToString());
 			Assert.Contains("« fbx »", RenderMessages.E1082("fbx", "format", "gltf, glb").ToString());
-			Assert.Contains("8.2", RenderMessages.W1087(-8.2).ToString());
+			// the French sentence writes the number the French way (it said 8.2 before fix round L)
+			Assert.Contains("8,2", RenderMessages.W1087(-8.2).ToString());
 			Assert.Contains("63", RenderMessages.I1096(63).ToString());
 		}
 		finally

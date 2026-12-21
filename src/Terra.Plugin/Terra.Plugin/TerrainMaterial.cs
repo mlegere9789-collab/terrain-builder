@@ -452,6 +452,8 @@ public sealed class TerrainMaterial : TerraCommand
 		OptionDouble relief = new OptionDouble(o.Relief, 0.0, 3.0);
 		OptionInteger seed = new OptionInteger(o.Seed, 0, int.MaxValue);
 		string[] sizeNames = { "256", "512", "1024", "2048" };
+		// Back in the window returns here: the line where surfaces are picked, with its options
+		pickLoop:
 		while (true)
 		{
 			GetObject go = new GetObject();
@@ -557,6 +559,12 @@ public sealed class TerrainMaterial : TerraCommand
 		{
 			MaterialDialog dlg = new MaterialDialog(o, selection.Count, false);
 			MaterialDialogResult res = dlg.ShowModal(RhinoEtoApp.MainWindow);
+			if (res != null && res.Action == MaterialDialogAction.Back)
+			{
+				o = res.Options;
+				openWindow = false;
+				goto pickLoop;
+			}
 			if (res == null || res.Action == MaterialDialogAction.Close)
 			{
 				if (res != null)

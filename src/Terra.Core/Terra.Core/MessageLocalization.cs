@@ -71,7 +71,8 @@ public static class MessageLocalization
 				string text = Regex.Replace(value, "\\{(\\d+)\\}", delegate(Match x)
 				{
 					Group group = match.Groups["n" + x.Groups[1].Value];
-					return (group == null || !group.Success) ? x.Value : group.Value;
+					// the numbers of a message are written with the invariant format when the message is made ("110,000", "1.8"); the French sentence shows them the French way ("110 000", "1,8")
+					return (group == null || !group.Success) ? x.Value : FrenchPhrases.Translate(FrFormat.FromInvariantNumber(group.Value));
 				}, RegexOptions.CultureInvariant);
 				string fix = m.Fix;
 				if (readOnlyDictionary.TryGetValue("msg." + m.Code + ".fix" + item, out var value2) && readOnlyDictionary2.TryGetValue("msg." + m.Code + ".fixen" + item, out var value3) && value3 == m.Fix)

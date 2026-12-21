@@ -27,7 +27,7 @@ public sealed class TerrainSettings : TerraCommand
 			while (true)
 			{
 				SettingsDialog dlg = new SettingsDialog(defaults, RhinoEtoApp.MainWindow, withMore: true);
-				pressed = dlg.ShowModal(RhinoEtoApp.MainWindow) ?? "close";
+				pressed = dlg.ShowModal(RhinoEtoApp.MainWindow) ?? DialogNav.BackName;
 				if (dlg.Panel.Apply(out bool changed))
 				{
 					if (changed)

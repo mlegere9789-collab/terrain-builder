@@ -53,7 +53,7 @@ internal static class EnvActions
 		{
 			Say(m.ToString());
 		}
-		string koppen = d.Climate != null && d.Climate.Koppen.Length > 0 ? d.Climate.Koppen : d.RoughClimateZone;
+		string koppen = d.Climate != null && d.Climate.Koppen.Length > 0 ? d.Climate.Koppen : (d.RoughClimateZone.Length > 0 ? d.RoughClimateZone : Loc.T("env.val.unknown"));
 		Say(Loc.F("env.cmd.summary", d.Place.Slug(), d.Clock.ZoneId, koppen));
 		foreach (string f in res.Files)
 		{

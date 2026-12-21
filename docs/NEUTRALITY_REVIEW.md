@@ -52,7 +52,6 @@ a provider registry record, client, message or button of a data service that cov
 | `src/Terra.AnyPlace/IndexSelectors.cs` | IGN | the WFS tile-index selector of the IGN LiDAR HD provider |
 | `src/Terra.AnyPlace/Provider.cs` | IGN | a documentation comment that lists IGN among the web coverage services |
 | `src/Terra.City/Terra.City/CityCloud.cs` | IGN | documentation of the LiDAR HD classification codes 64-67 that the IGN adds |
-| `src/Terra.Cli/CliHelp.cs` | France, IGN, Valparaiso | the usage lines: the IGN (France) download and imagery verbs say so in their own summary, and the examples rotate (Valparaiso) |
 | `src/Terra.Cli/PointsCli.cs` | Etalab, IGN | terra download is the IGN (France) tile download verb: its credit line is the IGN one |
 | `src/Terra.Core/Terra.Core/NetworkGate.cs` | IGN | the host and the address check of the IGN clients, documented as such |
 | `src/Terra.IO/Terra.IO.Download/DownloadMessages.cs` | Etalab, IGN | the messages of the IGN tile download assistant (France only) |
@@ -64,10 +63,10 @@ a provider registry record, client, message or button of a data service that cov
 | `src/Terra.Pipeline/Terra.Pipeline/IgnAccess.cs` | EPSG:2154, France, IGN, Lambert | what the IGN services need from a job: the area in Lambert-93 and inside metropolitan France, with errors E1124 and E1125 |
 | `src/Terra.Pipeline/Terra.Pipeline/ImageryStage.cs` | EPSG:2154, IGN, Lambert, RGF93 | the IGN imagery stage (France only; it refuses a job whose coordinate system is not named) |
 | `src/Terra.UI/Terra.UI/FindDataBlock.cs` | France, IGN | the IGN France download button of the data block, shown only inside France |
-| `src/Terra.AnyPlace/Data/providers.json` | 94 line(s) | the provider registry: one record per data service of a country (IGN among 126 providers), each with its own credit, licence and coverage |
-| `src/Terra.Core/Terra.SettingsCatalog.json` | 26 line(s) | the settings catalog: the IGN imagery settings (labelled France only), the height-conversion tips that say the grids serve France only, and the rotating examples of the tips |
-| `src/Terra.Core/Terra.Strings.Strings.en.json` | 63 line(s) | the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, the French-only height conversions, and the rotating examples |
-| `src/Terra.Core/Terra.Strings.Strings.fr.json` | 64 line(s) | the French string table: the same lines as the English one, in French |
+| `src/Terra.AnyPlace/Data/providers.json` | 94 line(s) | the provider registry: one record per data service of a country (IGN among 128 providers), each with its own credit, licence and coverage |
+| `src/Terra.Core/Terra.SettingsCatalog.json` | 22 line(s) | the settings catalog: the IGN imagery settings (labelled France only) and the rotating examples of the tips |
+| `src/Terra.Core/Terra.Strings.Strings.en.json` | 56 line(s) | the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, and the rotating examples |
+| `src/Terra.Core/Terra.Strings.Strings.fr.json` | 57 line(s) | the French string table: the same lines as the English one, in French |
 
 ### Class `recogniser`
 
@@ -123,11 +122,17 @@ a French-only feature or note that is clearly labelled as French (IGN69 notes, t
 
 | File | Words | Why it stays |
 |---|---|---|
-| `src/Terra.Cli/GeoCli.cs` | EPSG:2154, France, Lambert | terra datumnotes keeps its French IGN69 example (named as such in its help); terra lookup adds Lambert-93 only for a point inside metropolitan France |
+| `src/Terra.Cli/GeoCli.cs` | Lambert | terra lookup adds Lambert-93 only for a point inside metropolitan France |
 | `src/Terra.Core/Terra.Core/DatumNotes.cs` | EPSG:2154, France, IGN, Lambert, NGF, Paris, RGF93 | the long notes about IGN69/IGN78, RAF20 and Lambert-93 are written only for French heights or a French grid (IsFrenchDatum); every other place gets the generic notes |
-| `src/Terra.Core/Terra.Core/GeodesyMessages.cs` | France | E342 says the grids that come with Terra serve France only: that is what is true about them |
 | `src/Terra.Core/Terra.Core/TutorialCatalog.cs` | EPSG:2154, Lambert, RGF93 | the tutorial entry for the REAL example (a villa in France): listed after the two synthetic ones, labelled real data, never the default |
-| `src/Terra.Geodesy/Terra.Geodesy/HeightHandling.cs` | France | the E342 texts name the grids that come with Terra (RAF20, RAC23, IGN69, IGN78) and say they serve France only: that is what is true about them |
+| `src/Terra.Geodesy/Terra.Geodesy/HeightHandling.cs` | France | the E342 texts name the national grids that come with Terra (RAF20, RAC23, IGN69, IGN78) beside the world geoid EGM96, and say which place each serves: that is what is true about them |
+| `src/Terra.Cli/CliHelp.cs` | Valparaiso | the usage lines: the examples rotate over places (Valparaiso) |
+| `src/Terra.Flora/Terra.Flora/KoppenMap.cs` | Valparaiso | a comment names a labelled test place of the map (Valparaiso is Csb; the old latitude guess said Cfa) |
+| `src/Terra.AnyPlace/DownloadRouting.cs` | IGN | the providers that the IGN-specific downloader serves are recognised by their id (fr-ign-*); every other provider of the registry goes through the neutral tile finder |
+| `src/Terra.Cli/PlaceDownload.cs` | IGN | terra download and terra imagery send a request to the IGN downloader only when the registry chose an IGN provider for the place |
+| `src/Terra.Geodesy/Terra.Geodesy/HeightMethods.cs` | France, IGN, NGF | the list of height methods of a place names the two national grids that come with Terra (RAF20, RAC23) and their height systems; each is listed only for a place inside its country's outline |
+| `src/Terra.Geodesy/Terra.Geodesy/LocalHeightRegionData.cs` | France | the outlines (Natural Earth, public domain) of the two places where a national grid that comes with Terra is chosen by the place; generated by tools/geoid/gen_local_regions.py |
+| `src/Terra.Geodesy/Terra.Geodesy/LocalHeightRegions.cs` | France | the choice by place between the national grids that come with Terra and the world geoid; a comment names the country of the grid, which is chosen only inside its outline |
 | `src/Terra.Core/Terra.Manual.Manual.en.md` | 33 line(s) | the manual: the IGN download assistant and imagery sections (France only, optional), the French altitude example and the labelled villa tutorial |
 | `src/Terra.Core/Terra.Manual.Manual.fr.md` | 30 line(s) | the French manual: the same sections as the English one |
 | `src/Terra.Core/Terra.RELEASE_NOTES.fr.md` | 3 line(s) | the French release notes: the same lines |
@@ -139,12 +144,12 @@ generated test data, benchmarks and self-tests: the coordinate system of a gener
 
 | File | Words | Why it stays |
 |---|---|---|
-| `src/Terra.Cli/Cli.cs` | EPSG:2154, IGN | the synthetic tiles of the dev verbs (bench, scale, golden, selftest) carry an arbitrary coordinate system, and the text says "Synthetic: not IGN data" |
+| `src/Terra.Cli/Cli.cs` | IGN | the dev verbs (bench, scale, golden, selftest) build synthetic tiles in a UTM zone; the golden tiles are NAMED like IGN tiles to exercise the IGN name reader, and the text says "Synthetic: not IGN data" |
 | `src/Terra.Pipeline/Terra.Pipeline/ExportService.cs` | EPSG:2154 | a documentation comment about a synthetic grid of the export read-back self-check |
 | `src/Terra.Pipeline/Terra.Pipeline/FuzzTargets.cs` | EPSG:2154 | the fuzzing targets feed readers with generated files that need some coordinate system |
 | `src/Terra.Pipeline/Terra.Pipeline/MachineSpeed.cs` | EPSG:2154 | the machine-speed benchmark builds a synthetic grid with an arbitrary coordinate system |
 | `src/Terra.Pipeline/Terra.Pipeline/ScalingBench.cs` | EPSG:2154 | the scaling benchmark builds synthetic tiles with an arbitrary coordinate system |
-| `src/Terra.Plugin/Terra.Plugin/SelfTest.cs` | EPSG:2154, IGN, Paris | the self-test builds synthetic grids and checks the French RAF20 conversion against a PROJ value (R-01), labelled as such |
+| `src/Terra.Plugin/Terra.Plugin/SelfTest.cs` | IGN, Paris | the self-test builds synthetic grids in a UTM zone and checks the French RAF20 conversion (R-01) and the world geoid (R-01b) against PROJ values, labelled as such |
 | `src/Terra.Verify/Terra.Verify/KnownSurface.cs` | EPSG:2154 | the analytic surfaces of the known-answer checks are written on a synthetic grid with an arbitrary coordinate system |
 
 ### Class `technique`
@@ -164,10 +169,10 @@ Each row is an occurrence that applied to any place. The test fails on the code 
 | # | What applied to any place | How it is fixed | Test |
 |---|---|---|---|
 | 1 | The engraved base label printed `L93` for every coordinate system (QC-6 M-1) | The label prints the short code of the job's coordinate system (`EPSG:32735`), its short name, or `custom CRS`; degrees for a geographic system; nothing if none is named | `Terra.Tests.FixK.BaseLabelCrsTests.TheEngravedCoordinateTextNamesTheCoordinateSystemOfTheJob` |
-| 2 | The height conversions offered by `Height.Mode` were presented as general and, for data elsewhere, ended in E130 (QC-6 M-2) | E342 names the grid, its extent and the place; labels, tips and the Rhino command say the grid that comes with Terra serves France only and point to the grid the person gives | `Terra.Tests.FixK.HeightModeNeutralTests.AFrenchOnlyConversionOnDataElsewhereStopsWithE342NamingTheRealCause` |
+| 2 | The height conversions offered by `Height.Mode` were presented as general and, for data elsewhere, ended in E130 (QC-6 M-2); then still only France converted out of the box (G-03) | the world geoid EGM96 comes with Terra and the place chooses the model (a national grid only inside its country's outline); labels, tips and the Rhino command say so and name no country | `Terra.Tests.FixK.HeightModeNeutralTests.AConversionOnDataElsewhereWorksWithTheWorldGeoidAndNamesNoFrenchGrid` |
 | 3 | The labels of `Height.Mode` read `Ign69 as supplied` ... in the wizard, the settings and the Rhino command | Localised honest labels from the string table (EN and FR) in all three places | `Terra.Tests.FixK.HeightModeNeutralTests.TheChoicesAreLabelledHonestlyInBothLanguages` |
 | 4 | The tips of `Height.Mode` and `Height.Grid` said `IGN69, as LiDAR HD does` and named only the French grids | Tips say what the conversion is, that the grid that comes with Terra covers France only, and that a grid file of the place can be given | `Terra.Tests.FixK.HeightModeNeutralTests.TheSettingTipsDoNotPresentTheFrenchSystemAsTheGeneralOne` |
-| 5 | `terra height` without `--model` or `--grid` assumed IGN69 and RAF20 for any point (QC-6 m-3) | The grid that comes with Terra and covers the point is used; for any other point the command says no shipped grid covers it and how to give one | `Terra.Tests.FixK.HeightModeNeutralTests.TheDatumCommandLineKeepsItsFrenchExampleLabelledAndTheHeightCommandStopsOutsideTheGrid` |
+| 5 | `terra height` without `--model` or `--grid` assumed IGN69 and RAF20 for any point (QC-6 m-3) | The grid that comes with Terra and covers the point is used; for any other point the command says no shipped grid covers it and how to give one | `Terra.Tests.FixK.HeightModeNeutralTests.TheHeightCommandWorksAtAnyPlaceAndChoosesTheNationalGridOnlyInsideItsCountry` |
 | 6 | `terra origin --aoi` said `(Lambert-93 metres)` and exited 1 (QC-6 m-3) | The message names the unit of the job's own system and the exit code is 2, localised | `Terra.Tests.FixK.NeutralWordingTests.TerraOriginNamesTheUnitOfTheJobAndNotLambert93` |
 | 7 | W330 said `that IGN specifies` whoever set the expected density (QC-6 m-3) | `expected for these data` (EN and FR) | `Terra.Tests.FixK.NeutralWordingTests.TheLowDensityWarningNamesNoAgencyWhoeverSetTheExpectedDensity` |
 | 8 | Every verification report had the row `tiles with a parsed IGN file name: 0` (QC-6 m-3) | The row exists only when tiles do carry an IGN name | `Terra.Tests.FixK.NeutralWordingTests.AVerificationReportOfDataOfAnotherPlaceNamesNoIgn` |
@@ -185,7 +190,7 @@ Each row is an occurrence that applied to any place. The test fails on the code 
 ## Read and left (judgement calls)
 
 - **`OriginMode.Lambert93Raw`, `OriginChoice.Lambert93()`, `IAoiCrs.TryToLambert93`, `PhotoCrs.Lambert93Crs`**: internal identifiers of 1.0.0 that job files and the differential suite name; the text a person sees is neutral ("Raw map coordinates (precision warning)", "the model coordinate system"). Renaming them would break saved jobs. Kept, listed in the allow-list reason of their file.
-- **`terra datumnotes` without arguments** prints the French IGN69 example: its help and its first line say it is the French example and tell how to name your own systems (`--horizontal`, `--vertical`). Labelled, kept.
+- **`terra datumnotes` without arguments** prints the general notes, which name no country; with `--lon X --lat Y` it names the model the place chooses; the long French notes appear only for French heights or a French grid (fix O, G-03).
 - **Credits and licences**: `Credit.cs` attaches the IGN credit and its licence only to data recognised as IGN (tile name or sidecar); nothing is written for other data (`Credit.LicenceOf` returns the empty text).
 - **`SourceAccuracy`**: the IGN accuracy limits (50 cm, 10 cm) are quoted only when the credit names IGN; any other data get the neutral statement.
 - **The expected pulse density of 10 per m2** applies only to point clouds whose names parse as IGN tile names and only when none is stated.

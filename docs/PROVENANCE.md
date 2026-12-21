@@ -154,7 +154,7 @@ Bundled data files, with origin, licence, date (2026-12-20) and SHA-256. `AnyPla
 
 | File | Origin | Licence | SHA-256 |
 |---|---|---|---|
-| `providers.json` | compiled for this plug-in from each provider's public documentation (see THIRD-PARTY-NOTICES.AnyPlace.md); generated from tools/anyplace data tables | facts; not copyrightable (each record names the provider's own licence) | 9ee77d18a062126677ea6973fd9acb2fdea6b7c54a569f653be0c1ff062d9dde |
+| `providers.json` | compiled for this plug-in from each provider's public documentation (see THIRD-PARTY-NOTICES.AnyPlace.md); generated from tools/anyplace data tables | facts; not copyrightable (each record names the provider's own licence) | 8b01c7fd9ec63dc854806d5ee9996b6c17b268f677b1c3d8119f2fda35f95084 |
 | `countries.txt` | compiled from ISO 3166-1 codes and common names (English, French) | facts; not copyrightable | 17db1c9d115552d98c95a867cddbc0809c2c09c47bf239ff0d076413d73ed53d |
 | `gazetteer.txt` | compiled from public geographic knowledge: town centres to about 0.01 degree | facts; not copyrightable | 8429353e7e082e8e6fbfa64282e0cc5a67b5784a26cbf1f0993219e91d002750 |
 | `country_outlines.json.gz` | Natural Earth 1:50m Admin 0 - Countries, https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson (source file SHA-256 3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb), fetched 2026-12-20, simplified by tools/anyplace/make_country_outlines.py | public domain (Natural Earth); credit: Made with Natural Earth | b32c987aad8f0f1b149bb10012546c2f5d16979dcb8d4e510add0c1f66bcc443 |
@@ -189,13 +189,13 @@ Terra.Env ships **no third-party data file**. It reads answers of online service
 | Service | Address (code: `EnvProviders.cs`) | Licence as published by the provider | Credit printed in reports | Checked |
 |---|---|---|---|---|
 | Open-Meteo forecast | https://api.open-meteo.com/v1/forecast | CC BY 4.0, free for non-commercial use (https://open-meteo.com/en/license, https://open-meteo.com/en/terms) | Weather data by Open-Meteo.com (CC BY 4.0) | documentation only, not called |
-| Open-Meteo archive (ERA5) | https://archive-api.open-meteo.com/v1/archive | CC BY 4.0; ERA5 under the Copernicus licence | Weather data by Open-Meteo.com (CC BY 4.0). Contains modified Copernicus Climate Change Service information (ERA5) | documentation only, not called |
+| Open-Meteo archive (ERA5) | https://archive-api.open-meteo.com/v1/archive | CC BY 4.0; ERA5 under the Copernicus licence | Weather data by Open-Meteo.com (CC BY 4.0). Contains modified Copernicus Climate Change Service information (ERA5) | **called live on 2026-12-21: HTTP 200**, ten years of daily data for Valparaiso (-33.05, -71.62) read by `terra env --online`, climate zone Csb, mean 14.4 degrees; the other rows were not called |
 | Open-Meteo elevation | https://api.open-meteo.com/v1/elevation | CC BY 4.0; Copernicus DEM GLO-90 | Elevation: Copernicus DEM GLO-90 (DLR, Airbus, European Union and ESA) via Open-Meteo.com (CC BY 4.0) | documentation only, not called |
-| OpenStreetMap Nominatim | https://nominatim.openstreetmap.org/search | ODbL 1.0 (https://www.openstreetmap.org/copyright), usage policy https://operations.osmfoundation.org/policies/nominatim/ | Place search: (c) OpenStreetMap contributors (ODbL) | the place module's existing use; not called here |
+| OpenStreetMap Nominatim | https://nominatim.openstreetmap.org/search | ODbL 1.0 (https://www.openstreetmap.org/copyright), usage policy https://operations.osmfoundation.org/policies/nominatim/ | Place search: (c) OpenStreetMap contributors (ODbL) | answered HTTP 200 to a plain request on 2026-12-21 (curl, not read by the module); the other rows were not called |
 | ISRIC SoilGrids 2.0 | https://rest.isric.org/soilgrids/v2.0/ | CC BY 4.0 | SoilGrids 2.0, ISRIC - World Soil Information (CC BY 4.0) | documentation only, not called |
 | USGS earthquake catalogue (FDSN event service) | https://earthquake.usgs.gov/fdsnws/event/1/ | public domain (U.S. Government work) | Earthquake catalogue: U.S. Geological Survey (public domain) | documentation only, not called |
 
-**Honest note.** The build machine's network allows none of these hosts (every request was refused with HTTP 403 by the proxy), so no answer of any service was ever read by the builder. The addresses and the shape of the answers (field names, units, the `d_factor` scaling of SoilGrids, GeoJSON of USGS, `daily` arrays of Open-Meteo) are written from the providers' public documentation as known to the builder. The licence and credit lines above were **not re-fetched**: re-read each provider's terms page before a release. Open-Meteo's free service is for non-commercial use; the consent text and every report say so.
+**Honest note (updated 2026-12-21, fix round O).** The build machine's proxy allows two of these hosts: `archive-api.open-meteo.com` (HTTP 200; the module read a real answer once, see the table) and `nominatim.openstreetmap.org` (HTTP 200 to a plain request). It refuses the other four (`api.open-meteo.com` for the forecast and the elevation, `rest.isric.org`, `earthquake.usgs.gov`: every request ends in HTTP 403 from the proxy), so no answer of weather, elevation, soil or earthquake services was ever read by the builder. The addresses and the shape of the answers (field names, units, the `d_factor` scaling of SoilGrids, GeoJSON of USGS, `daily` arrays of Open-Meteo) are written from the providers' public documentation as known to the builder. The licence and credit lines above were **not re-fetched**: re-read each provider's terms page before a release. Open-Meteo's free service is for non-commercial use; the consent text and every report say so.
 
 **Test fixtures** (`tests/Terra.Tests.Unit/Env/EnvFixtures.cs`): everything is authored for the tests, labelled FIXTURE in the file, and is **not** recorded service output. Weather, climate, soil and earthquake answers for 15 places are generated from smooth seasonal curves with known analytic means (a Koppen class is built in for each place) in the documented shape of each service. No file is bundled and no hash applies.
 
@@ -220,3 +220,19 @@ Recovered from the delivered 1.0.0 plug-in (their generating scripts were lost w
 | `Terra.Tutorial.Synthetic_Albers_metres.tif` | SYNTHETIC tile (the same kind of invented terrain, GDA94 / Australian Albers, an Albers equal-area conic grid in metres, 110 x 110 pixels of 1 m), generated by `tools/tutorial/gen_synthetic_tiles.py`; not a real place; used by the second example of the tutorial | CC0 1.0 (made for Terrain Builder) | 5ea7779b7390ba829094a634f31a58317c5c1045a76778e33a056fb55da682dd |
 | `Terra.Probe.copc_small.copc.laz` | 73 KB LAS 1.4 / COPC reader probe: 4,600 points, 21 nodes, 128 m extent, lazperf writer; origin not recorded, credited as IGN LiDAR HD derived data as a precaution; point checksum `ReaderProbe.CopcPointsSha256` | Licence Ouverte / Etalab 2.0 | 31e225cc754366605f69a0f0f3eea43de4299aea92f02706ee6d3b57d30c3d90 |
 | `Terra.Panel.ico` | panel and tool-bar icon drawn for the plug-in | the plug-in's own | d3d12c75f719e41dac4b349093bef208ad7c7673aa76ed55934d132ae74b4bc9 |
+
+## Terra.Geodesy: world geoid (2026-12-21)
+
+| File | Source | Licence | SHA-256 |
+|---|---|---|---|
+| `src/Terra.Geodesy/world_nga_EGM96_15.tif` | PROJ-data `us_nga/us_nga_egm96_15.tif` (https://raw.githubusercontent.com/OSGeo/PROJ-data/master/us_nga/us_nga_egm96_15.tif), the NGA EGM96 geoid, 15 arc-minute grid, 1440 x 721 float32 nodes, DEFLATE + floating-point predictor, tiled GeoTIFF; file metadata: "Derived from work by NGA. Public Domain" | Public Domain (NGA) | `db493027562c9b004d7220fa881f5603adada4e1c5029b933fa7de4547b0e78d` |
+| `src/Terra.Geodesy/Terra.Geodesy/LocalHeightRegionData.cs` | outlines of mainland France and Corsica from the Natural Earth 1:50m country outlines of Terra.AnyPlace (public domain), by `tools/geoid/gen_local_regions.py` | Public Domain | - |
+| `tests/Terra.Tests.Unit/Geodesy/Data/world_geoid_proj_reference.csv` | 93 independent reference values computed by PROJ 9.8.1 (pyproj 3.8.0, `vgridshift` on the same grid) with `tools/geoid/gen_world_geoid_reference.py` | test data | - |
+
+## Terra.Flora: Koppen-Geiger world map (2026-12-21)
+
+| File | Source | Licence | SHA-256 |
+|---|---|---|---|
+| `src/Terra.Flora/koppen_geiger_0p5deg.bin.gz` | PyPI `kgcpy` 1.1.8 (fetched 2026-12-21), file `kgcpy/kmz_int_reshape.png`: the 100 arc-second Koppen-Geiger map of Rubel et al. 2016 (12960 x 6480 pixels, classes 1..32, 32 = ocean); reduced to 0.5 degree cells (most frequent land class of 18 x 18 pixels, 0 = no land) by `tools/koppen/gen_koppen_map.py` | BSD 3-Clause (package licence) | `0e51aef0d075a956637d920396df8f654f6a53c8a753c2810ac952569cf330ed` |
+
+Not used: the Beck et al. 2018 map (CC BY 4.0, figshare / gloh2o.org) could not be fetched here (the hosts are blocked in the build environment). Known differences between the maps: Oslo and Nairobi come out Cfb here (Dfb and Cwb in other maps), Beijing BSk (Dwa elsewhere); the report says the map is coarse.

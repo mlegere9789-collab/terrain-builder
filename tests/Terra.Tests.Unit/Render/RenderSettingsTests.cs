@@ -168,7 +168,7 @@ public class RenderSettingsTests
 		Assert.Equal(Enum.GetNames(typeof(RenderAnimation)), Enum.GetNames(typeof(AnimationKind)));
 		Assert.Equal(Enum.GetNames(typeof(RenderView)).Skip(1), Enum.GetNames(typeof(ViewKind)));
 		Assert.Equal(Enum.GetNames(typeof(RenderExportFormat)).Select(n => n.ToLowerInvariant()).OrderBy(x => x), SceneExporter.Formats.OrderBy(x => x));
-		Assert.Equal(Enum.GetNames(typeof(RenderAction)), new[] { "Image", "Animation", "Export", "Look", "LodView" });
+		Assert.Equal(Enum.GetNames(typeof(RenderAction)), new[] { "Image", "Animation", "Export", "Look", "LodView", "Live", "Realistic" });
 		Assert.Equal(ViewKind.Street, RenderSetup.ViewOf(RenderView.Street));
 		Assert.Null(RenderSetup.ViewOf(RenderView.Current));
 		Assert.Equal(QualityPreset.Best, RenderSetup.PresetOf(RenderQuality.Best));

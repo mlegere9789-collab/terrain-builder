@@ -61,7 +61,7 @@ internal static class PackageDocs
 				sb.Append("**Start with `START_HERE.md`** (English) or `START_HERE.fr.md` (français), in this folder: what it is, how to install it, what to try first, and how to report a problem. The full manual is `manual.en.html` / `manual.fr.html` (also `TerrainHelp` in Rhino).\n\n");
 				sb.Append("## What has and has not been run\n\n");
 				sb.Append("- The Rhino-independent core (reading, audit, surfaces, solids, verification, exports, coordinate systems, the data finder, sun, plants, city, site report, materials, rendering) is covered by automatic tests that run without Rhino.\n");
-				sb.Append("- The Rhino layer (commands, windows, panel, Grasshopper components, objects, undo) is compiled against RhinoCommon 8.0.23304.9001 but **has never been run inside Rhino by its builders**. `docs/RHINO_VERIFICATION.md` lists every step that only Rhino can settle, with what to send back.\n");
+				sb.Append("- The Rhino layer (commands, windows, panel, Grasshopper components, objects, undo) is compiled against RhinoCommon 8.0.23304.9001 but **has never been run inside Rhino by its builders**. `docs/RHINO_VERIFICATION.md` (in French: `docs/RHINO_VERIFICATION.fr.md`, same step numbers) lists every step that only Rhino can settle, with what to send back.\n");
 				sb.Append("- Windows 11 and macOS are both intended. Neither has been tried by the builders. On a Mac the plug-in runs on Rhino's .NET runtime and has not been loaded there.\n\n");
 				sb.Append("## What is in this folder\n\n");
 				sb.Append("| Path | What it is |\n|---|---|\n");
@@ -81,7 +81,7 @@ internal static class PackageDocs
 				sb.Append("**Commencez par `START_HERE.fr.md`** (français) ou `START_HERE.md` (English), dans ce dossier : ce que c'est, comment l'installer, quoi essayer d'abord et comment signaler un problème. Le manuel complet est `manual.fr.html` / `manual.en.html` (et `TerrainHelp` dans Rhino).\n\n");
 				sb.Append("## Ce qui a été exécuté et ce qui ne l'a pas été\n\n");
 				sb.Append("- Le noyau indépendant de Rhino (lecture, contrôle, surfaces, solides, vérification, exports, systèmes de coordonnées, chercheur de données, soleil, plantes, ville, rapport de site, matériaux, rendu) est couvert par des tests automatiques qui s'exécutent sans Rhino.\n");
-				sb.Append("- La couche Rhino (commandes, fenêtres, panneau, composants Grasshopper, objets, annulation) est compilée avec RhinoCommon 8.0.23304.9001 mais **n'a jamais été exécutée dans Rhino par ses auteurs**. `docs/RHINO_VERIFICATION.md` liste chaque étape que seul Rhino peut trancher, avec ce qu'il faut renvoyer.\n");
+				sb.Append("- La couche Rhino (commandes, fenêtres, panneau, composants Grasshopper, objets, annulation) est compilée avec RhinoCommon 8.0.23304.9001 mais **n'a jamais été exécutée dans Rhino par ses auteurs**. `docs/RHINO_VERIFICATION.fr.md` (en anglais : `docs/RHINO_VERIFICATION.md`, mêmes numéros d'étape) liste chaque étape que seul Rhino peut trancher, avec ce qu'il faut renvoyer.\n");
 				sb.Append("- Windows 11 et macOS sont tous deux visés. Aucun des deux n'a été essayé par les auteurs. Sur Mac, le plug-in s'exécute sur l'environnement .NET de Rhino et n'y a pas été chargé.\n\n");
 				sb.Append("## Contenu de ce dossier\n\n");
 				sb.Append("| Chemin | Ce que c'est |\n|---|---|\n");

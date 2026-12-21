@@ -21,6 +21,12 @@ public sealed class FindDataBlock : Panel
 
 	private readonly CheckBox _online;
 
+	private readonly CheckBox _autoFetch;
+
+	private readonly Func<bool>? _getAuto;
+
+	private readonly Action<bool>? _setAuto;
+
 	private readonly Button _ign;
 
 	private readonly Func<bool> _getOnline;
@@ -29,8 +35,10 @@ public sealed class FindDataBlock : Panel
 
 	private bool _syncing;
 
-	public FindDataBlock(Func<bool> getOnline, Action<bool> setOnline, Action find, Action ignDownload)
+	public FindDataBlock(Func<bool> getOnline, Action<bool> setOnline, Action find, Action ignDownload, Func<bool>? getAuto = null, Action<bool>? setAuto = null)
 	{
+		_getAuto = getAuto;
+		_setAuto = setAuto;
 		_getOnline = getOnline;
 		_setOnline = setOnline;
 		_hint = new Label { Wrap = WrapMode.Word, TextColor = Color.FromArgb(Accessibility.Palette.HintText) };
@@ -49,6 +57,15 @@ public sealed class FindDataBlock : Panel
 				Update(_lastJob, _lastHasData);
 			}
 		};
+		// site data after the build (off until the person agrees): shown only where the plug-in can store the choice
+		_autoFetch = new CheckBox { Text = Loc.T("wizard.autofetch"), ToolTip = Loc.T("wizard.autofetch.tip"), Visible = getAuto != null && setAuto != null };
+		_autoFetch.CheckedChanged += delegate
+		{
+			if (!_syncing)
+			{
+				_setAuto?.Invoke(_autoFetch.Checked == true);
+			}
+		};
 		_ign = new Button { Text = Loc.T("download.tiles"), ToolTip = Loc.T("download.tiles.tip") };
 		_ign.Click += delegate
 		{
@@ -61,6 +78,7 @@ public sealed class FindDataBlock : Panel
 		col.Items.Add(_hint);
 		col.Items.Add(bar);
 		col.Items.Add(_online);
+		col.Items.Add(_autoFetch);
 		col.Items.Add(_consent);
 		Content = col;
 		Update(null, false);
@@ -95,6 +113,15 @@ public sealed class FindDataBlock : Panel
 		try
 		{
 			_online.Checked = card.OnlineOn;
+			bool auto = false;
+			try
+			{
+				auto = _getAuto != null && _getAuto();
+			}
+			catch (Exception ex) when (ex is InvalidOperationException || ex is NullReferenceException)
+			{
+			}
+			_autoFetch.Checked = auto;
 		}
 		finally
 		{

@@ -10,7 +10,10 @@ namespace Terra.UI;
 
 public enum MaterialDialogAction
 {
+	/// <summary>Exit: leave the window and the command.</summary>
 	Close,
+	/// <summary>Back: leave the window and return to the options of the command (the line where surfaces are picked).</summary>
+	Back,
 	Apply,
 	Pick,
 	Undo,
@@ -166,9 +169,9 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		{
 			DefaultButton = b;
 		}
-		if (action == MaterialDialogAction.Close)
+		if (action == MaterialDialogAction.Back)
 		{
-			// Esc closes the window: the Close button of the page that is showing is the abort button (see ShowButtonsFor)
+			// Esc goes back: the Back button of the page that is showing is the abort button (see ShowButtonsFor)
 			(_closeButtons ??= new List<Button>()).Add(b);
 		}
 		return b;
@@ -319,6 +322,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		buttons.Items.Add(Btn("mat.dlg.pick", MaterialDialogAction.Pick));
 		buttons.Items.Add(Btn("mat.dlg.undo", MaterialDialogAction.Undo));
 		buttons.Items.Add(Btn("mat.dlg.export", MaterialDialogAction.Export));
+		buttons.Items.Add(Btn("mat.dlg.back", MaterialDialogAction.Back));
 		buttons.Items.Add(Btn("mat.dlg.close", MaterialDialogAction.Close));
 		return new TableLayout
 		{
@@ -373,6 +377,7 @@ public sealed class MaterialDialog : Dialog<MaterialDialogResult>
 		StackLayout buttons = new StackLayout { Orientation = Orientation.Horizontal, Spacing = 6 };
 		_skyButtons = buttons;
 		buttons.Items.Add(Btn("mat.dlg.sky.apply", MaterialDialogAction.ApplySky, false));
+		buttons.Items.Add(Btn("mat.dlg.back", MaterialDialogAction.Back));
 		buttons.Items.Add(Btn("mat.dlg.close", MaterialDialogAction.Close));
 		return new TableLayout
 		{

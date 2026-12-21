@@ -36,6 +36,37 @@ public static class SceneExporter
 		}
 	}
 
+	/// <summary>The format the file name asks for (".glb" gives "glb"), or null when the extension is not one of <see cref="Formats"/>.</summary>
+	public static string FormatOfPath(string path)
+	{
+		string ext = (Path.GetExtension(path ?? "") ?? "").ToLowerInvariant();
+		foreach (string f in Formats)
+		{
+			if (ExtensionOf(f) == ext)
+			{
+				return f;
+			}
+		}
+		return null;
+	}
+
+	/// <summary>An explicit --format always wins; without it the extension of the file name decides, and glTF is the last resort. <paramref name="fromExtension"/> is true when the extension decided.</summary>
+	public static string ChooseFormat(string explicitFormat, string path, out bool fromExtension)
+	{
+		fromExtension = false;
+		if (!string.IsNullOrEmpty(explicitFormat))
+		{
+			return explicitFormat.ToLowerInvariant();
+		}
+		string byPath = FormatOfPath(path);
+		if (byPath != null)
+		{
+			fromExtension = true;
+			return byPath;
+		}
+		return "gltf";
+	}
+
 	/// <summary>Exports to the path (the extension is added or corrected from the format). With simplify the scene is first reduced to the triangle budget by the level-of-detail planner.</summary>
 	public static Result Export(RenderScene scene, string format, string path, bool simplify, long triangleBudget, GltfOptions gltf = null, UsdOptions usd = null)
 	{

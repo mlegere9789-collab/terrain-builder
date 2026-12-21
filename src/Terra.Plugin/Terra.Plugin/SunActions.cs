@@ -411,6 +411,18 @@ internal static class SunActions
 		Directory.CreateDirectory(folder);
 		bool hadPrevious = RhinoSunApply.CanRestore(doc);
 		var files = new List<string>();
+		// the pictures by the Terra path tracer when the person chose it: no Rhino renderer is needed
+		SeriesTerra terra = null;
+		if (o.SeriesRenderer == SunSeriesRenderer.Terra)
+		{
+			terra = SeriesTerra.Begin(doc, o, site, shots[0].Local, out string terraProblem);
+			if (terra == null)
+			{
+				Say(terraProblem);
+				return Result.Failure;
+			}
+			Say(Loc.F("sun.cmd.seriesTerra", terra.Samples));
+		}
 		Say(Loc.F("sun.cmd.seriesStart", shots.Count, folder));
 		bool escaped = false;
 		EventHandler onEsc = (s, e) => escaped = true;
@@ -428,6 +440,20 @@ internal static class SunActions
 				RhinoSunApply.Apply(doc, SunHostValues.For(site, shot.UnixSeconds));
 				RhinoApp.Wait();
 				string path = IoPath.Combine(folder, shot.FileName());
+				if (terra != null)
+				{
+					bool made = terra.Make(shot.Local, path, out string why);
+					if (!made)
+					{
+						Say(Loc.F("sun.cmd.seriesTerraFailed", shot.Index, why ?? ""));
+						files.Add("");
+					}
+					else
+					{
+						files.Add(shot.FileName());
+					}
+					continue;
+				}
 				bool ok = RhinoSunSeries.MakePicture(doc, path, o.ImageWidth, o.ImageHeight, SeriesCapture.Render, out SeriesCapture used, out bool needsScriptRunner);
 				if (!ok)
 				{

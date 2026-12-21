@@ -7,6 +7,7 @@
 ship: START_HERE.md
 ship: START_HERE.fr.md
 ship: ANYPLACE_COVERAGE.md
+ship: PROVIDER_AUTOMATION.md
 ship: APP_CONTROL.md
 ship: CITY.md
 ship: CRS_DATUMS.md
@@ -24,6 +25,7 @@ ship: PROVIDER-NOTICES.md
 ship: RENDER.md
 ship: RHINO_VERIFICATION.md
 ship: SIGNING_SETUP.md
+ship: RHINO_VERIFICATION.fr.md
 ship: THIRD-PARTY-NOTICES.md
 ship: THIRD-PARTY-NOTICES.AnyPlace.md
 ship: recovered_1.0.0/CRS_ACCURACY.md
@@ -36,6 +38,7 @@ internal: AUDIT_FIX_AUD1_FIXD.md - record of an audit fix round (finding numbers
 internal: QC1_FIX_H.md - record of a QC fix round (finding numbers, commits)
 internal: QC5_FIXI.md - record of a QC fix round (finding numbers, commits)
 internal: TESTING.md - how the developers run the test suite and the guards
+internal: RHINO_TESTS.md - why no test runs inside Rhino on the build machine and what stands in for it (a developer document)
 internal: INTENT_HELDOUT.md - the held-out phrase sets used to test the natural-language layer
 internal: NEUTRALITY_REVIEW.md - the developers' reading of every place name in the source, with the reason each one stays
 internal: recovered_1.0.0/AUDIT_AND_QC_LOG.md - audit and QC record of version 1.0.0 (test counts and findings of that tree)

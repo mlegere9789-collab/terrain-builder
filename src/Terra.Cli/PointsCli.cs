@@ -7,7 +7,11 @@ using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Terra.Audit;
+using GeoBox = Terra.AnyPlace.GeoBox;
+using Provider = Terra.AnyPlace.Provider;
+using ProviderKind = Terra.AnyPlace.ProviderKind;
 using Terra.Core;
+using Terra.Geodesy;
 using Terra.IO;
 using Terra.IO.Download;
 
@@ -44,7 +48,7 @@ internal static class PointsCli
 		string text2 = Opt(a, "--out", "");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra download --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--offline] [--cache <dir>]");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra download --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--online] [--cache <dir>]");
 			return 2;
 		}
 		double[] array = Nums(text);
@@ -57,22 +61,26 @@ internal static class PointsCli
 		double ymin = array[1];
 		double xmax = array[2];
 		double ymax = array[3];
-		bool flag;
-		switch (Opt(a, "--crs", "2154"))
+		// the box is read in the coordinate system the person names (no default), the place decides the provider, and the provider's own system is used for its service
+		GeoBox? geoBox = PlaceDownload.BoxOf(Opt(a, "--crs", ""), array, out string boxProblem);
+		if (!geoBox.HasValue)
 		{
-		case "4326":
-		case "EPSG:4326":
-		case "wgs84":
-			flag = true;
-			break;
-		default:
-			flag = false;
-			break;
+			Console.Error.WriteLine(boxProblem);
+			return 2;
 		}
-		if (flag)
+		ProviderKind wanted = PlaceDownload.KindOf(Opt(a, "--product", "pointcloud"));
+		Provider chosen = PlaceDownload.Choose(a, geoBox.Value, wanted, out string chooseProblem);
+		if (chosen == null)
 		{
-			(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(Math.Min(array[1], array[3]), Math.Min(array[0], array[2]), Math.Max(array[1], array[3]), Math.Max(array[0], array[2]));
+			Console.Error.WriteLine(chooseProblem);
+			return 2;
 		}
+		if (!PlaceDownload.IsIgnService(chosen))
+		{
+			return PlaceDownload.Generic(a, chosen, geoBox.Value, wanted);
+		}
+		Console.WriteLine(Localization.F("cli.download.provider", chosen.Id, chosen.Name, chosen.Crs));
+		(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(geoBox.Value.South, geoBox.Value.West, geoBox.Value.North, geoBox.Value.East);
 		IgnProduct ignProduct = Opt(a, "--product", "pointcloud").ToLowerInvariant() switch
 		{
 			"mnt" => IgnProduct.Mnt, 
@@ -312,12 +320,19 @@ internal static class PointsCli
 				missingCrs++;
 			}
 			PointBounds value = info.Bounds.Value;
-			Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0}: {1}, {2:N0} points, CRS {3}{4}{5}, extent {6:F2},{7:F2} to {8:F2},{9:F2}, z {10:F2}..{11:F2}, {12}, sha256 {13}...", info.Name, info.Format, info.PointCount, (info.Crs.Length > 0) ? info.Crs : ((wktName.Length > 0) ? ("defined in the file by a WKT text without an EPSG code: " + wktName) : "none (the file states none)"), info.CrsAssumed ? " (named by you: the file states none)" : "", (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "", value.MinX, value.MinY, value.MaxX, value.MaxY, value.MinZ, value.MaxZ, info.HasClassification ? "classified" : ("no classification (treated as class " + info.ClasslessAs + ")"), info.Sha256.Substring(0, 16))));
+			string crsText = (info.Crs.Length > 0) ? info.Crs : ((wktName.Length > 0) ? (Localization.French ? ("défini dans le fichier par un texte WKT sans code EPSG : " + wktName) : ("defined in the file by a WKT text without an EPSG code: " + wktName)) : (Localization.French ? "aucun (le fichier n'en indique pas)" : "none (the file states none)"));
+			string classText = info.HasClassification ? (Localization.French ? "classé" : "classified") : (Localization.French ? ("sans classification (traité comme classe " + info.ClasslessAs + ")") : ("no classification (treated as class " + info.ClasslessAs + ")"));
+			string assumed = info.CrsAssumed ? (Localization.French ? " (nommé par vous : le fichier n'en indique pas)" : " (named by you: the file states none)") : "";
+			string vertical = (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "";
+			string pointsLine = Localization.French
+				? FrFormat.Invariant($"{info.Name} : {info.Format}, {info.PointCount:N0} points, SCR {crsText}{assumed}{vertical}, étendue {value.MinX:F2} ; {value.MinY:F2} à {value.MaxX:F2} ; {value.MaxY:F2}, z {value.MinZ:F2}..{value.MaxZ:F2}, {classText}, sha256 {info.Sha256.Substring(0, 16)}...")
+				: FormattableString.Invariant($"{info.Name}: {info.Format}, {info.PointCount:N0} points, CRS {crsText}{assumed}{vertical}, extent {value.MinX:F2},{value.MinY:F2} to {value.MaxX:F2},{value.MaxY:F2}, z {value.MinZ:F2}..{value.MaxZ:F2}, {classText}, sha256 {info.Sha256.Substring(0, 16)}...");
+			Console.WriteLine(pointsLine);
 		}
 		List<AuditItem> list2 = PointCloudAudit.Census(pointCloudSet.Infos.Where((CloudInfo i) => i.LoadError == null).ToList(), new AuditOptions(), hashSet);
 		foreach (AuditItem item in list2)
 		{
-			Console.WriteLine($"{item.Id,-6} {item.Status,-6} {item.Name}: {item.Evidence}");
+			Console.WriteLine($"{item.Id,-6} {item.Status,-6} {(Localization.French ? AuditNamesFr.Of(item.Name) : item.Name)}: {item.Evidence}");
 		}
 		if (missingCrs > 0)
 		{
@@ -337,7 +352,7 @@ internal static class PointsCli
 				Classes = hashSet
 			};
 			PointSet pointSet = pointCloudSet.Read(q);
-			Console.WriteLine(System.FormattableString.Invariant($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box"));
+			Console.WriteLine(Localization.French ? FrFormat.Invariant($"{pointSet.Count:N0} points des classes {string.Join(",", hashSet.OrderBy((int x) => x))} dans la boîte") : System.FormattableString.Invariant($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box"));
 		}
 		return (list2.Any((AuditItem i) => i.Status == "BLOCK") || pointCloudSet.Infos.Any((CloudInfo i) => i.LoadError != null)) ? 2 : 0;
 	}

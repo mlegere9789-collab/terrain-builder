@@ -1,0 +1,105 @@
+# JEU DE DÉVELOPPEMENT DE LA RONDE DE CORRECTION L, FRANÇAIS : phrases écrites pendant la construction des opérations du terrain et des valeurs des modules (le jeu réservé de la ronde 3 est à part et n'a pas été joué pendant cette écriture). Les résultats attendus sont ceux de l'analyseur, vérifiés un à un. Joué avec OperationRegistry.CreateFull().
+none | construis le terrain maintenant | ACT terrain.build
+none | crée le modèle du terrain avec un bloc plein | ACT terrain.build solid=true
+none | génère un modèle en surface seule | ACT terrain.build solid=false
+none | fais le modèle avec le relief exagéré 4 fois | ACT terrain.build exaggeration=4
+none | fais le terrain à 2 cm de précision | ACT terrain.build error=0.02
+none | actualise le terrain | ACT terrain.update
+none | reconstruis le modèle depuis les données | ACT terrain.update
+none | lance un audit de mes fichiers | ACT terrain.audit
+none | contrôle mes données | ACT terrain.audit
+none | vérifie que le modèle est correct | ACT terrain.verify
+none | contrôle le terrain | ACT terrain.verify
+none | trace des courbes de niveau avec un pas de 1 m | ACT terrain.contours interval=1
+none | dessine les courbes de niveau tous les 10 mètres | ACT terrain.contours interval=10
+none | exporte le modèle en obj | ACT terrain.export format=obj
+none | enregistre le terrain en dxf | ACT terrain.export format=dxf
+none | écris le terrain en geotiff | ACT terrain.export format=geotiff
+none | exporte le modèle en fichier Rhino 3dm | ACT terrain.export format=3dm
+none | quelle est la cote ici | ACT terrain.probe
+none | règle l'exagération verticale à 1,5 | ACT terrain.set setting=exaggeration value=1.5
+none | règle l'équidistance des courbes à 2 m | ACT terrain.set setting=contour-interval value=2
+none | active le solide | ACT terrain.set setting=solid value=true
+none | utilise une base en gradins | ACT terrain.set setting=base value=Stepped
+none | passe à la surface adaptative | ACT terrain.set setting=surface value=AdaptiveTin
+none | annule la dernière commande de Rhino | ACT terrain.undo
+none | rétablis | ACT terrain.redo
+none | affiche les coupes | ACT terrain.layers group=sections visible=true
+none | masque le calque des bâtiments | ACT terrain.layers group=buildings visible=false
+none | cache les cotes | ACT terrain.layers group=spot-heights visible=false
+none | affiche les étiquettes | ACT terrain.layers group=labels visible=true
+none | affiche tous les calques | ACT terrain.layers group=all visible=true
+none | ouvre les options | ACT terrain.settings
+none | combien de pluie à Berne | ACT env.weather place=Berne
+none | rapport du site pour Kyoto en unités impériales | ACT env.report place=Kyoto units=imperial
+none | donne-moi le sol de Nairobi | ACT env.soil place=Nairobi
+none | risque sismique à Valparaiso | ACT env.hazards place=Valparaiso
+none | quelles plantes pour un jardin ensoleillé | ACT plants.suggest light=full
+none | quelles plantes aiment l'ombre humide | ACT plants.suggest light=shade moisture=wet
+none | dessine un jardin de 8 plantes avec des papillons | ACT plants.garden count=8 goal=Pollinators
+none | fais un rendu en 2560 x 1440 | ACT render.image height=1440 width=2560
+none | fais un rendu de la meilleure qualité | ACT render.image quality=best
+none | fais un rendu panoramique | ACT render.image view=panorama
+none | fais un rendu à 9 h le 1er juillet à Kyoto | ASK
+none | fais une animation de l'année de 36 images | ACT render.animation frames=36 kind=year
+none | exporte la scène en gltf | ACT render.export format=gltf
+none | utilise l'aspect en lancer de rayons | ACT render.look mode=raytraced
+none | peux-tu construire le terrain | ACT terrain.build
+none | je voudrais le terrain en solide | ACT terrain.build solid=true
+none | fais un modèle de terrain en surface seulement s'il te plaît | ACT terrain.build solid=false
+none | construis-le avec une exagération de 2,5 | ACT terrain.build exaggeration=2.5
+none | mets le modèle à jour | ACT terrain.update
+none | contrôle les fichiers que j'ai chargés | ACT terrain.audit
+none | fais un audit | ACT terrain.audit
+none | le terrain est-il valide ? vérifie-le | ACT terrain.verify
+none | trace des courbes de niveau tous les 2,5 m | ACT terrain.contours interval=2.5
+none | fais des courbes de niveau | ACT terrain.contours
+none | je veux les courbes à 50 cm d'intervalle | ACT terrain.contours interval=0.5
+none | exporte le terrain en PLY | ACT terrain.export format=ply
+none | enregistre le modèle en 3dm | ACT terrain.export format=3dm
+none | exporte-le en stl | ACT terrain.export format=stl
+none | quelle altitude ici | ACT terrain.probe
+none | sonde le terrain | ACT terrain.probe
+none | mets l'équidistance à 5 | ACT terrain.set setting=contour-interval value=5
+none | change la base en plinthe | ACT terrain.set setting=base value=Plinth
+none | mets la surface en grille exacte | ACT terrain.set setting=surface value=ExactGrid
+none | règle la précision à 5 cm | ACT terrain.set setting=accuracy value=0.05
+none | active le solide | ACT terrain.set setting=solid value=true
+none | cache les pelouses | ACT terrain.layers group=lawns visible=false
+none | affiche l'eau | ACT terrain.layers group=water visible=true
+none | masque le calque du soleil | ACT terrain.layers group=sun visible=false
+none | active les emprises | ACT terrain.layers group=footprints visible=true
+none | arrête d'exporter | NOP
+none | annule la construction | ACT terrain.undo
+none | annule le dernier export | ACT terrain.undo
+none | refais la dernière commande | ACT terrain.redo
+none | ouvre la fenêtre des réglages | ACT terrain.settings
+none | donne-moi la météo de Kyoto | ACT env.weather place=Kyoto
+none | quel est le climat ici | ACT env.weather
+none | rapport du site en texte | ACT env.report format=text
+none | le sol est-il acide ici | ACT env.soil
+none | aléas à Nairobi | ACT env.hazards place=Nairobi
+none | quelles plantes aiment le sol sec et calcaire | ACT plants.suggest moisture=dry soil=alkaline
+none | plantes pour la mi-ombre en touffes | ACT plants.suggest light=part style=drifts
+none | dessine un jardin de 20 plantes pour les pollinisateurs à Utrecht | ACT plants.garden count=20 goal=Pollinators place=Utrecht
+none | fais un rendu en 3840 x 2160 en brouillon | ACT render.image height=2160 quality=draft width=3840
+none | fais un rendu vu d'en haut à midi | ACT render.image time=12:00 view=aerial
+none | fais un rendu panoramique | ACT render.image view=panorama
+none | anime la journée en 30 images | ACT render.animation frames=30 kind=day
+none | fais un tour de table | ACT render.animation kind=turntable
+none | exporte la scène en usda | ACT render.export format=usda
+none | aspect temps réel en lancer de rayons | ACT render.look mode=raytraced
+none | crée le modèle de terrain avec un socle plein | ACT terrain.build solid=true
+none | montre les courbes de niveau tous les 2 m | ACT terrain.contours interval=2
+none | affiche les courbes avec un intervalle de 50 cm | ACT terrain.contours interval=0.5
+none | annule la mise à jour du terrain | ACT terrain.undo
+none | suggère des plantes pour un sol acide | ACT plants.suggest soil=acid
+none | conseille des plantes pour un jardin sec | ACT plants.suggest moisture=dry
+none | ouvre les options | ACT terrain.settings
+none | rends le terrain précis à 2 cm | ACT terrain.build error=0.02
+none | donne l'altitude ici | ACT terrain.probe
+none | cache les courbes | ACT terrain.layers group=contours visible=false
+none | montre les courbes | ACT terrain.layers group=contours visible=true
+none | rendu en 4K vu d'en haut à 15 h le 21 juin à Reykjavik | ACT render.image date=2026-06-21 place=Reykjavik time=15:00 view=aerial width=3840
+none | rapport du site pour Québec en métrique | ACT env.report place=Québec units=metric
+none | annule la dernière étape du terrain | ACT terrain.undo

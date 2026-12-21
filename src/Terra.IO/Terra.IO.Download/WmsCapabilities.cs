@@ -85,7 +85,7 @@ public sealed class WmsCapabilities
 		XDocument xDocument;
 		try
 		{
-			xDocument = XDocument.Parse(xml);
+			xDocument = ParseBounded(xml);
 		}
 		catch (XmlException)
 		{
@@ -166,7 +166,7 @@ public sealed class WmsCapabilities
 	{
 		try
 		{
-			XElement xElement = XDocument.Parse(xml).Descendants().FirstOrDefault((XElement x) => x.Name.LocalName == "ServiceException");
+			XElement xElement = ParseBounded(xml).Descendants().FirstOrDefault((XElement x) => x.Name.LocalName == "ServiceException");
 			if (xElement == null)
 			{
 				return null;
@@ -179,6 +179,25 @@ public sealed class WmsCapabilities
 		{
 			return null;
 		}
+	}
+
+	/// <summary>
+	/// XDocument.Parse after a linear pass that refuses an answer nested deeper than 64 levels: a capabilities document is about 8 levels deep, and building 100,000 nested elements takes the
+	/// LINQ to XML parser longer than anyone waits (a hostile service could otherwise hold the plug-in). It throws the XmlException the callers already turn into "the answer is not XML".
+	/// </summary>
+	private static XDocument ParseBounded(string xml)
+	{
+		using (XmlReader reader = XmlReader.Create(new System.IO.StringReader(xml), new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null }))
+		{
+			while (reader.Read())
+			{
+				if (reader.Depth > 64)
+				{
+					throw new XmlException("the XML is nested more than 64 levels deep");
+				}
+			}
+		}
+		return XDocument.Parse(xml);
 	}
 
 	private static string Short(string s)

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Terra.Tests.Rhino (plan 5.2b and 10.5e). The plan asks for Rhino geometry and UI tests run inside Rhino with Rhino.Testing. Rhino 8 runs on Windows and macOS only and needs a licence,
+    so no test can run INSIDE Rhino on the build machine, and none claims to. What can be tested without Rhino is the structure of the Rhino layer, and that is what these tests do:
+    they read the C# sources of Terra.Plugin, Terra.Rhino, Terra.UI and Terra.Gh as text (nothing is loaded, nothing needs RhinoCommon) and check the command set, the pinned RhinoCommon,
+    the separation of the Rhino layer from the libraries, and that every command and every Rhino-only behaviour is covered by a numbered, well-formed step of the owner-run
+    verification (docs/RHINO_VERIFICATION.md). What the Rhino layer does when it runs is settled only by those steps: see docs/RHINO_TESTS.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <LangVersion>11.0</LangVersion>
+    <RootNamespace>Terra.Tests.Rhino</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
+  </ItemGroup>
+</Project>

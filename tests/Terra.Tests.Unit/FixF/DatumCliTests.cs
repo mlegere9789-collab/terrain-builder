@@ -8,18 +8,17 @@ namespace Terra.Tests.FixF;
 public sealed class DatumCliTests
 {
 	[Fact]
-	public void HeightWithoutAModelNamesTheFrenchSystemItUsesAndSaysItIsTheOnlyOneShipped()
+	public void HeightWithoutAModelNamesTheModelThePlaceChoseAndHowToUseAnother()
 	{
 		(int code, string so, string se) = TestKit.RunTerra("height", "2.35", "48.85", "100");
 		Assert.True(code == 0, so + se);
-		Assert.Contains("Height system: EPSG:5720 (IGN69)", so);
-		Assert.Contains("only height grids that ship with the program are the French ones", so);
+		Assert.Contains("Height system: EPSG:5720, model RAF20 (chosen by the place of the point", so);
 		Assert.Contains("--model EPSG:n", so);
 		Assert.Contains("zeta (", so);
 		(int c2, string so2, _) = TestKit.RunTerra(true, "height", "2.35", "48.85", "100");
 		Assert.Equal(0, c2);
-		Assert.Contains("Système de hauteurs : EPSG:5720 (IGN69)", so2);
-		Assert.Contains("seules grilles de hauteurs fournies", so2);
+		Assert.Contains("Système de hauteurs : EPSG:5720, modèle RAF20 (choisi selon le lieu du point", so2);
+		Assert.Contains("--model EPSG:n", so2);
 	}
 
 	[Fact]
@@ -39,22 +38,23 @@ public sealed class DatumCliTests
 	}
 
 	[Fact]
-	public void TheHelpLineNamesTheFrenchDefaultAndTheOptionForAnyOtherSystem()
+	public void TheHelpLineSaysThePlaceDecidesAndNamesTheOptionForAnyOtherSystem()
 	{
 		(int code, string so, string se) = TestKit.RunTerra("help", "height");
 		string all = so + se;
 		Assert.Contains("--model EPSG:n", all);
-		// QC-6 m-3: the line no longer presents the French system as the default of any place: it says the grids that come with Terra serve France only
-		Assert.Contains("France only", all);
+		// the line does not present a country's system as the default of any place: the place decides (G-03)
+		Assert.Contains("the place decides", all);
 		Assert.DoesNotContain("French IGN69", all);
+		Assert.DoesNotContain("France only", all);
 		(int c2, string so2, string se2) = TestKit.RunTerra("help");
-		Assert.Contains("French IGN69", so2 + se2);
+		Assert.Contains("grids", so2 + se2);
 		(int c3, string so3, string se3) = TestKit.RunTerra("help", "datumnotes");
 		Assert.Contains("--horizontal EPSG:n --vertical EPSG:n", so3 + se3);
 	}
 
 	[Fact]
-	public void DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultSaysItIsTheFrenchExample()
+	public void DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultAreTheGeneralNotes()
 	{
 		(int code, string so, string se) = TestKit.RunTerra("datumnotes", "--horizontal", "EPSG:32719", "--vertical", "EPSG:5703");
 		Assert.True(code == 0, so + se);
@@ -65,9 +65,9 @@ public sealed class DatumCliTests
 		Assert.DoesNotContain("Lambert-93", so);
 		(int c2, string so2, _) = TestKit.RunTerra("datumnotes");
 		Assert.Equal(0, c2);
-		Assert.StartsWith("These notes are for the French example", so2);
+		Assert.StartsWith("These are the general notes: they name no country", so2);
 		(int c3, string so3, _) = TestKit.RunTerra(true, "datumnotes", "--lang", "fr");
 		Assert.Equal(0, c3);
-		Assert.StartsWith("Ces notes concernent l'exemple français", so3);
+		Assert.StartsWith("Ce sont les notes générales : elles ne nomment aucun pays", so3);
 	}
 }

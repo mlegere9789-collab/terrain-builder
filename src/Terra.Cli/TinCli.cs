@@ -322,12 +322,12 @@ internal static class TinCli
 			{
 				Stopwatch stopwatch = Stopwatch.StartNew();
 				BuildEstimate buildEstimate = Estimates.Quick(src, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, null, job.Solid);
-				Console.WriteLine($"quick ({stopwatch.ElapsedMilliseconds} ms): {buildEstimate}");
+				Console.WriteLine($"{(Localization.French ? "rapide" : "quick")} ({stopwatch.ElapsedMilliseconds} ms): {buildEstimate}");
 				if (Has(a, "--pilot"))
 				{
 					stopwatch.Restart();
 					BuildEstimate value = Estimates.Pilot(src, job.Aoi, job.Surface, job.Tin, job.Solid.Enabled, 250000, null, job.Solid);
-					Console.WriteLine($"pilot ({stopwatch.ElapsedMilliseconds} ms): {value}");
+					Console.WriteLine($"{(Localization.French ? "pilote" : "pilot")} ({stopwatch.ElapsedMilliseconds} ms): {value}");
 				}
 				if (Has(a, "--calibrated"))
 				{
@@ -368,7 +368,7 @@ internal static class TinCli
 		try
 		{
 			Console.WriteLine(SensitivityMath.Compute(src, job.Aoi));
-			Console.WriteLine("At a cell centre the two possible triangulations of a grid cell differ by |z00 + z11 - z10 - z01| / 2. A source model built from selected points (a TIN) rather than from the grid nodes cannot be recovered by any diagonal rule; the rule only decides which of the two grid surfaces is built.");
+			Console.WriteLine(Localization.T("cli.sensitivity.note"));
 			return 0;
 		}
 		finally

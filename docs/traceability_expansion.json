@@ -5599,10 +5599,10 @@
    "module": "FIX-F",
    "feature": "m10: terra height and terra datumnotes say which national registry they cover and take any other system by name",
    "tests": [
-    "Terra.Tests.FixF.DatumCliTests.HeightWithoutAModelNamesTheFrenchSystemItUsesAndSaysItIsTheOnlyOneShipped",
+    "Terra.Tests.FixF.DatumCliTests.HeightWithoutAModelNamesTheModelThePlaceChoseAndHowToUseAnother",
     "Terra.Tests.FixF.DatumCliTests.AnotherHeightSystemIsAskedByNameAndRefusedPlainlyWhenNoGridIsRegisteredForIt",
-    "Terra.Tests.FixF.DatumCliTests.TheHelpLineNamesTheFrenchDefaultAndTheOptionForAnyOtherSystem",
-    "Terra.Tests.FixF.DatumCliTests.DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultSaysItIsTheFrenchExample"
+    "Terra.Tests.FixF.DatumCliTests.TheHelpLineSaysThePlaceDecidesAndNamesTheOptionForAnyOtherSystem",
+    "Terra.Tests.FixF.DatumCliTests.DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultAreTheGeneralNotes"
    ]
   },
   {
@@ -6139,12 +6139,12 @@
    "module": "FIX-K",
    "feature": "QC-6 M-2: the French-only height conversions stop with E342 naming the grid, its extent and the place when the data lie elsewhere (never E130); the choices are labelled honestly in the settings, the wizard and the Rhino command; a grid the person gives is used without any IGN69 assumption",
    "tests": [
-    "Terra.Tests.FixK.HeightModeNeutralTests.AFrenchOnlyConversionOnDataElsewhereStopsWithE342NamingTheRealCause",
+    "Terra.Tests.FixK.HeightModeNeutralTests.AConversionOnDataElsewhereWorksWithTheWorldGeoidAndNamesNoFrenchGrid",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheFrenchRunSaysTheSameInFrench",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheChoicesAreLabelledHonestlyInBothLanguages",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheSettingTipsDoNotPresentTheFrenchSystemAsTheGeneralOne",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheRhinoCommandOffersTheLocalisedLabelsAndNotTheEnumNames",
-    "Terra.Tests.FixK.HeightModeNeutralTests.TheDatumCommandLineKeepsItsFrenchExampleLabelledAndTheHeightCommandStopsOutsideTheGrid",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheHeightCommandWorksAtAnyPlaceAndChoosesTheNationalGridOnlyInsideItsCountry",
     "Terra.Tests.FixK.NeutralityFixesTests.AGridThePersonRegisteredConvertsThePlaceItCoversAndNothingIsCalledIgn69",
     "Terra.Tests.FixK.NeutralityFixesTests.AGridFileThePersonGivesIsUsedWithoutAssumingIgn69",
     "Terra.Tests.FixK.NeutralityFixesTests.TheConversionStopsWithE342WhenTheGridDoesNotCoverTheWholeArea"
@@ -6493,6 +6493,796 @@
     "Terra.Tests.FixJ.FixJTests.TheFrenchDevPhrasesOfThisRoundAreAllRight",
     "Terra.Tests.FixJ.FixJTests.TheSetsHaveThirtyPhrasesEachAndRotateOverPlaces",
     "Terra.Tests.FixJ.FixJTests.DevReport"
+   ]
+  },
+  {
+   "id": "FFIXL-01",
+   "module": "FIX-L",
+   "feature": "S2 / 8.1 / M101.c: the dockable panel has a group and plain-named buttons for the city, materials, trees and garden, people and animals, sun, site report, render and the words command; a two-drop-down tool picker (panel and the finish card of the wizard) starts them; decisions are headless",
+   "tests": [
+    "Terra.Tests.FixL.FixLUiTests.ThePanelHasAGroupForEveryModuleWithPlainNamesInBothLanguages",
+    "Terra.Tests.FixL.FixLUiTests.EveryCommandOfThePanelIsARegisteredCommandOfThePlugIn",
+    "Terra.Tests.FixL.FixLUiTests.ThePickerChoosesByPositionAndNeverStartsAStrayChoice",
+    "Terra.Tests.FixL.FixLUiTests.TheFinishCardOffersWhatToAddToTheTerrainInThisOrder",
+    "Terra.Tests.FixL.FixLUiTests.ThePanelAndTheFinishCardUseThePickerAndTheCardScrollsAndIsClampedToTheScreen"
+   ]
+  },
+  {
+   "id": "FFIXL-02",
+   "module": "FIX-L",
+   "feature": "S2 / 8.1: every single-page window (material, settings list, place search, ramp editor, result card) offers Back and Exit, long ones scroll, and the callers read Back and Exit the way the windows return them",
+   "tests": [
+    "Terra.Tests.FixL.FixLUiTests.DialogNavNamesTheWaysOutAndTreatsAnythingUnknownAsBack",
+    "Terra.Tests.FixL.FixLUiTests.EverySinglePageWindowOffersBackAndExitAndNotOnlyCloseOrCancel",
+    "Terra.Tests.FixL.FixLUiTests.TheCallersReadBackAndExitTheWayTheWindowsReturnThem",
+    "Terra.Tests.FixL.FixLUiTests.TheWindowGuardOfTheUiLibraryStillCoversEveryDialogAndTheTextsAreInBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXL-03",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: the core terrain operations in words (build, update, audit, verify, contours, export, probe, settings, set, undo, redo, layers) with slots, English and French, registered with examples that are understood",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.EveryTerrainOperationIsRegisteredWithExamplesInBothLanguagesAndEachExampleIsUnderstood",
+    "Terra.Tests.FixL.FixLIntentTests.TheTerrainOperationsReadTheirValues",
+    "Terra.Tests.FixL.FixLIntentTests.TwoRequestsForTheSameCommandAreOneStep",
+    "Terra.Tests.FixL.FixLIntentTests.RhinosOwnUndoAndTheUndoOfTheLastPlanDoNotCollide",
+    "Terra.Tests.FixL.FixLIntentTests.TheCommandsOfTheOtherModulesAreNotTakenByTheTerrain",
+    "Terra.Tests.FixL.FixLIntentTests.TheRhinoShellOfTheNewHostsIsInThePlugInAndTheOperationsAreInTheHelp"
+   ]
+  },
+  {
+   "id": "FFIXL-04",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: negation asks nothing into action, ambiguity and impossible values ask and never act",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.ARefusalNeverActs",
+    "Terra.Tests.FixL.FixLIntentTests.AnAmbiguousOrImpossibleValueAsksAndNeverActs"
+   ]
+  },
+  {
+   "id": "FFIXL-05",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: environment, plants and render operations carry their values (place, units, time, date, size, view, light, moisture, soil, count) into the window or command; real in the full registry, honest stand-ins in the default one, stale wording gone",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.TheModuleOperationsAreRealInTheFullRegistryAndStandInsInTheDefaultOne",
+    "Terra.Tests.FixL.FixLIntentTests.TheStaleWordingIsGoneAndASessionWithoutTheModuleSaysItHonestly",
+    "Terra.Tests.FixL.FixLIntentTests.TheModuleOperationsCarryTheirValuesInsteadOfDroppingThem",
+    "Terra.Tests.FixL.FixLIntentTests.TheSizeTheTimeAndThePlaceOfARenderReachTheSettingsTheWindowOpensWith",
+    "Terra.Tests.FixL.FixLIntentTests.TheSiteReportOpensForTheChosenPlaceAndUnits",
+    "Terra.Tests.FixL.FixLIntentTests.ThePlantSettingsReceiveTheLightTheGoalTheStyleAndTheCount",
+    "Terra.Tests.FixL.FixLIntentTests.EverySettingTheSlotsCanProduceIsAcceptedByTheSettingsRulesAndTheMappingHasNoDeadPath",
+    "Terra.Tests.FixL.FixLIntentTests.ThePlantChoicesOfTheMappingAreTheOnesOfThePlantTools"
+   ]
+  },
+  {
+   "id": "FFIXL-06",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: the plans of the terrain operations apply settings, start the command with its answers, change layers by group and never hide a layer that holds other things",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.BuildPutsItsValuesIntoTheSettingsThenStartsTheCommand",
+    "Terra.Tests.FixL.FixLIntentTests.ExactSurfaceKeepsEveryPointAndZeroError",
+    "Terra.Tests.FixL.FixLIntentTests.ContoursAndExportPassTheirAnswersToTheCommand",
+    "Terra.Tests.FixL.FixLIntentTests.ChangingASettingSavesItAndStartsNothing",
+    "Terra.Tests.FixL.FixLIntentTests.LayersAreShownAndHiddenByGroup",
+    "Terra.Tests.FixL.FixLIntentTests.TheLayerGroupsPickTheLayersOfTheGroupAndNeverHideWhatHoldsOtherThings",
+    "Terra.Tests.FixL.FixLIntentTests.TheMacrosAreTheCommandsOfThePlugInThatExist"
+   ]
+  },
+  {
+   "id": "FFIXL-07",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: `terra do` (command line) and TerrainDo use the same full registry with the Environment, Plants and Render modules",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.TheWordsCommandAndTheCommandLineUseTheSameFullRegistry",
+    "Terra.Tests.FixL.FixLIntentTests.TheCommandLineKnowsTheEnvironmentPlantsAndRenderModulesLikeTheWordsCommand"
+   ]
+  },
+  {
+   "id": "FFIXL-08",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: held-out round 3 (written by the fixer): frozen by SHA-256, well formed, new, its one run recorded; dev sets of round L all right and nothing confidently wrong; earlier dev sets still pass",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.TheRoundThreeHeldOutSetsAreFrozenWellFormedAndNewAndTheirOneRunIsRecorded",
+    "Terra.Tests.FixL.FixLIntentTests.RoundThreeRunWhenAsked",
+    "Terra.Tests.FixL.FixLIntentTests.TheRoundLDevSetsAreAllRightAndNothingIsConfidentlyWrong",
+    "Terra.Tests.FixL.FixLIntentTests.TheEarlierDevSetsStillPassWithTheNewOperationsRegistered"
+   ]
+  },
+  {
+   "id": "FFIXL-09",
+   "module": "FIX-L",
+   "feature": "8.4d / Y-04: every French-capable command-line output is French in numbers, units and words (run with --lang fr on real fixtures); English keeps its format and fixes its own plurals",
+   "tests": [
+    "Terra.Tests.FixL.FixLFrenchTests.EveryFrenchCapableOutputOfTheCommandLineIsFrenchInNumbersAndWords",
+    "Terra.Tests.FixL.FixLFrenchTests.TheEnglishRunsKeepTheirEnglishFormatAndFixTheirOwnPlurals",
+    "Terra.Tests.FixL.FixLFrenchTests.TheMissingPartsOfTheSiteReportAreNamedInFrenchWithTheirTopicWords",
+    "Terra.Tests.FixL.FixLFrenchTests.TheIngestNotesAreFrenchForAPersonAndStayEnglishForTheProgram"
+   ]
+  },
+  {
+   "id": "FFIXL-10",
+   "module": "FIX-L",
+   "feature": "8.4d / Y-04: French plural marks and numbers inside messages: plural marks follow the number before them, catalog marks are well formed, known English fragments (units, class plans) are translated with French numbers, sentences use the language of the run and not the culture of the computer",
+   "tests": [
+    "Terra.Tests.FixL.FixLFrenchTests.ThePluralMarksFollowTheNumberBeforeThemInBothLanguages",
+    "Terra.Tests.FixL.FixLFrenchTests.TheFrenchOfTheKnownEnglishFragmentsKeepsItsNumbers",
+    "Terra.Tests.FixL.FixLFrenchTests.TheNumbersOfAMessageAreWrittenTheFrenchWayInTheFrenchSentence",
+    "Terra.Tests.FixL.FixLFrenchTests.TheSentencesOfTheLanguageOfTheRunFormatTheirNumbersWithoutTheCultureOfTheComputer",
+    "Terra.Tests.FixL.FixLFrenchTests.TheFrenchPluralMarksOfTheCatalogAreWellFormed"
+   ]
+  },
+  {
+   "id": "FFIXL-11",
+   "module": "FIX-L",
+   "feature": "S3: RHINO_VERIFICATION.fr.md has the same steps in the same order with the same commands and shape, is listed in START_HERE, PACKAGE_DOCS.txt and package.sh; CO-63..CO-66 are in both guides",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TheFrenchVerificationGuideHasTheSameStepsInTheSameOrderWithTheSameCommandsAndShape",
+    "Terra.Tests.FixL.FixLDocsTests.TheFrenchVerificationGuideIsListedInThePackageDocumentsAndCopiedByThePackageScript",
+    "Terra.Tests.FixL.FixLDocsTests.TheNewVerificationStepsOfThisRoundAreInBothGuides"
+   ]
+  },
+  {
+   "id": "FFIXL-12",
+   "module": "FIX-L",
+   "feature": "S3: TerrainManual is a registered command that runs the same as TerrainHelp and is documented; every Terrain* name in the shipped docs and manuals is a registered command",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TerrainManualIsARegisteredCommandThatRunsTheSameAsTerrainHelpAndIsDocumented",
+    "Terra.Tests.FixL.FixLDocsTests.EveryTerrainNameInTheShippedDocumentsAndManualsIsARegisteredCommand"
+   ]
+  },
+  {
+   "id": "FFIXL-13",
+   "module": "FIX-L",
+   "feature": "Finding 5: `terra render export` takes the format from the file extension when --format is absent and says what it wrote",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TheExtensionOfTheFileNameDecidesTheSceneFormatWhenNoFormatIsGiven",
+    "Terra.Tests.FixL.FixLDocsTests.RenderExportWritesWhatTheExtensionAsksForAndSaysSo"
+   ]
+  },
+  {
+   "id": "FFIXL-14",
+   "module": "FIX-L",
+   "feature": "Finding 6 and message codes: the recovered FEATURE_STATUS.md says at the top that it is not the status of this tree; the codes 1170-1189 of this round are documented in their range",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TheRecoveredFeatureStatusSaysAtTheTopThatItIsNotTheStatusOfThisTree",
+    "Terra.Tests.FixL.FixLDocsTests.TheMessageCodesOfThisRoundAreDocumentedAndInTheirRange"
+   ]
+  },
+  {
+   "id": "FFIXM-01",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: the exact-grid triangulator, the flat-base solid builder (closed-form face counts 2nm + 3B - 2 and 2nm + B + 2C - 2, Euler 2, closed oriented manifold) and the adaptive TIN (error bound at every node, monotone in e, deterministic), known-answer on plane, paraboloid, sinusoid, saddle and steps",
+   "tests": [
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ANodataNodeLeavesAVoid_WithoutItsFourCellsAndWithoutAVertexAtTheNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ANodataNodeTouchingTheBorderAndTheAllNodataGridAreHandled",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_AnAreaInsideTheGridTakesOnlyItsNodes",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ConstantFillMakesTheHoleAFlatPatch_AndFlagsExactlyTheFilledNodes",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Paraboloid_VolumeIsTheIntegralPlusTheDerivedInterpolationExcess_ForEveryDiagonalRule",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Plane_HasTwoTrianglesPerCell_AndTheExactAreaAndVolume_ForEveryDiagonalRule",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_RefusesAMeshAboveTheFaceBudget_AndAnAreaOutsideTheData",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Saddle_VolumeIsExactlyTheIntegral_BecauseTheInterpolationExcessCancels",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Sinusoid_VolumeErrorFallsByFourWhenTheStepIsHalved_AndTendsToTheClosedFormIntegral",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Steps_VolumeIsTheTrapezoidSumAlongTheStairs",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_VerticesSitAtTheNodeCoordinatesWithTheNodeHeights",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_ACircularAreaGivesAClosedSolidWhoseFaceCountIsTopPlusBoundaryFormula",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_BaseElevationAtOrAboveTheLowestPointIsRefused_E410_AndANonFiniteOneE412",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_DefaultBaseIsFiveMetresBelowTheLowestPointRoundedDown_AndADepthIsRelativeToTheLowestPoint",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_FlatBase_FaceCountFollowsTheClosedFormula_AndIsAClosedOrientedManifoldOfEulerTwo",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_VolumeDoesNotDependOnWhetherWallsAreMerged",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_ATighterErrorNeverUsesFewerFaces_AndAnErrorAboveTheReliefUsesTheMinimum",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_IsDeterministic_SameInputSameBytes",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_KeepsASharpCliff_WithinTheErrorBoundAtEveryNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_OfAParaboloid_StaysWithinTheRequestedErrorAtEverySourceNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_OfAPlane_KeepsOnlyTheBorderRing_AndReproducesThePlaneExactly",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_RefusesANegativeOrNonFiniteError_E171",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_RefusesNodata_E150_AndAnAreaSmallerThanOneCell_E130",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_TargetFacesModeLandsWithinTheTolerance_AndPercentOfReliefScalesTheError"
+   ]
+  },
+  {
+   "id": "FFIXM-02",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: the tile mosaic: placement, tile-order independence, the six overlap rules and per-seam choices, resampling policies, seam statistics and blending, refusals E120 E121 E123 E201 E202 E205",
+   "tests": [
+    "Terra.Tests.FixM.MosaicTests.AMissingTile_IsListedAndReadsAsNodata",
+    "Terra.Tests.FixM.MosaicTests.ASeamChoice_OverridesTheGlobalRuleForThatSeamOnly",
+    "Terra.Tests.FixM.MosaicTests.ATileOffTheGrid_IsRefusedByDefault_E205_AndResampledOnRequest_WithAWarning",
+    "Terra.Tests.FixM.MosaicTests.ATileOnAnotherStep_IsRefusedByDefault_AndResampledToTheFinestStepWhenAsked",
+    "Terra.Tests.FixM.MosaicTests.AWindowReadOfTheMosaicEqualsTheSameWindowOfTheWholeRead",
+    "Terra.Tests.FixM.MosaicTests.FourAdjacentTiles_FormTheWholeSceneAtEveryNode_InAnyInputOrder",
+    "Terra.Tests.FixM.MosaicTests.NewestEditionAndHighestDensity_NeedTheirMetadata_E121_AndThenChooseByIt",
+    "Terra.Tests.FixM.MosaicTests.NodataInATile_StaysNodataInTheMosaic_AndAnOverlappingTileCanFillIt",
+    "Terra.Tests.FixM.MosaicTests.OverlapRuleNames_ParseAndAnUnknownNameIsRefused",
+    "Terra.Tests.FixM.MosaicTests.OverlapRules_PickTheDocumentedTileOrTheMean",
+    "Terra.Tests.FixM.MosaicTests.OverlapWithNoRule_IsRefused_E120_AndNamesTheTiles",
+    "Terra.Tests.FixM.MosaicTests.ResamplePolicies_ReproduceALinearSurfaceAtNodesBetweenSourceNodes",
+    "Terra.Tests.FixM.MosaicTests.SeamBlending_AWidthLargerThanHalfATileIsRefused_E123",
+    "Terra.Tests.FixM.MosaicTests.SeamBlending_RemovesTheJumpAtTheSeamAndLeavesTheRestAlone_AndSaysSo",
+    "Terra.Tests.FixM.MosaicTests.SeamStatistics_OfAContinuousPlane_ShowTheSeamIsAsSmoothAsTheInterior",
+    "Terra.Tests.FixM.MosaicTests.SeamStatistics_OfAStepAcrossTheSeam_ReportTheStepSize",
+    "Terra.Tests.FixM.MosaicTests.TileMetadata_IsReadFromTheSidecarInTheDocumentedDateFormats",
+    "Terra.Tests.FixM.MosaicTests.TilesInDifferentCoordinateSystemsOrHeightSystemsAreRefused_E201_E202",
+    "Terra.Tests.FixM.MosaicTests.TilesOnTheSameGridButOffsetBlocksStillGetTheirOwnPlace"
+   ]
+  },
+  {
+   "id": "FFIXM-03",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: nodata handling and the gap fills (constant, onion-peel interpolation, inverse distance, TIN, minimum curvature, another source): holes punched in analytic surfaces are refilled, valid nodes are never touched, the report counts are exact",
+   "tests": [
+    "Terra.Tests.FixM.GapFillTests.AHoleLargerThanTheMaximumGap_IsSkippedAndCounted_WhileASmallOneIsFilled",
+    "Terra.Tests.FixM.GapFillTests.AHoleOnTheBorder_IsFilledByInverseDistanceWhereTheTriangulationDoesNotReach",
+    "Terra.Tests.FixM.GapFillTests.ANodataFreeGrid_IsReportedAsNothingToFill_AndAFillMethodThatIsNotInterpolatingIsRefused",
+    "Terra.Tests.FixM.GapFillTests.FillFromAnotherSource_UsesItsBilinearHeights_AndLeavesWhatItDoesNotCover",
+    "Terra.Tests.FixM.GapFillTests.HolesOutsideTheAreaMask_AreLeftAlone",
+    "Terra.Tests.FixM.GapFillTests.Idw_ReproducesAPlaneAtAnIsolatedNode_AndReportsTheHole",
+    "Terra.Tests.FixM.GapFillTests.Idw_StaysInsideTheRangeOfTheSurroundingValues_ForAWideHole",
+    "Terra.Tests.FixM.GapFillTests.MinimumCurvature_FillsABowlCloserThanInverseDistance_AndCloseToTheBowlItself",
+    "Terra.Tests.FixM.GapFillTests.Nodata_AMaximumDistance_LeavesTheDeeperNodesVoid",
+    "Terra.Tests.FixM.GapFillTests.Nodata_ConstantPolicy_FillsEveryHoleNodeWithinTheDistanceWithTheConstant_AndNothingElse",
+    "Terra.Tests.FixM.GapFillTests.Nodata_Interpolate_ReproducesAPlaneAtAnIsolatedNode_AndAveragesTheRingElsewhere",
+    "Terra.Tests.FixM.GapFillTests.Nodata_NaNCountsAsNodata_AndAFullGridReportsNothingToFill",
+    "Terra.Tests.FixM.GapFillTests.TinAndMinimumCurvature_ReproduceAPlaneInAWideHole"
+   ]
+  },
+  {
+   "id": "FFIXM-04",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: derived geometry: contours (levels, closed circles, Chaikin and Catmull-Rom smoothing), sections and profiles (exact on planes, gaps, ascent and descent), spot heights (summits, prominence, thresholds), the coordinate grid (1-2-5 intervals, lines, ticks)",
+   "tests": [
+    "Terra.Tests.FixM.DerivedGeometryTests.ContourSmoothing_ChaikinCutsCornersByTheDocumentedRule_AndCatmullRomPassesThroughItsPoints",
+    "Terra.Tests.FixM.DerivedGeometryTests.ContourSmoothing_LightAndMediumSmoothTheLineAndTheSetSaysSo",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_OfAFlatSurface_AreNone_AndTheSetHashIsStableAndSensitive",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_OfAParaboloid_AreClosedCirclesOfTheRightRadius_AndLieOnTheMesh",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_OfATiltedPlane_AreStraightLinesAtTheRightPlaces_WithTheLevelAsHeight",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_StartOptionShiftsTheLevels_AndAnIntervalOfNothingIsRefused",
+    "Terra.Tests.FixM.DerivedGeometryTests.GridInterval_IsOneTwoFiveOrTenTimesAPowerOfTen",
+    "Terra.Tests.FixM.DerivedGeometryTests.GridInterval_OfNothingIsOne",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_DrawingHasALayerPerKindAndAClosedFrame",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_KilometreLabels_DivideByAThousand_AndAnAutomaticIntervalIsNice",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_LinesFallOnMultiplesOfTheInterval_WithOneTickAndLabelPerLine",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_RefusesAnEmptyExtent_AndAFlood_OfLines_E602",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_AlongAPlane_IsALineWithTheExactAscentLengthAndHeights",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_Csv_HasOneRowPerProfilePointInInvariantFormat",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_RefusesAPathWithoutTwoDistinctFinitePoints_E704_AndSkipsRepeatedPoints",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_ThatLeavesTheTerrain_HasAGapForTheStretchWithNoData",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_ThroughABowl_DescendsThenAscendsByTheSameAmount",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_ThroughAnL_ShapedPath_IsOneContinuousRunWhoseLengthIsTheSumOfTheLegs",
+    "Terra.Tests.FixM.DerivedGeometryTests.SpotHeights_ApplyTheProminenceThresholdsTheSeparationTheCapAndTheDecimals",
+    "Terra.Tests.FixM.DerivedGeometryTests.SpotHeights_OfAPlaneAndOfAFlatSurface_AreAtMostTheCornerSummit",
+    "Terra.Tests.FixM.DerivedGeometryTests.SpotHeights_PitsAreThePeaksOfTheInvertedSurface",
+    "Terra.Tests.FixM.DerivedGeometryTests.Summits_OfTwoPyramids_AreTheApexesWithTheirKnownProminence",
+    "Terra.Tests.FixM.DerivedGeometryTests.UserSpotHeights_AreReadOffTheSurface_AndPointsOutsideAreCounted"
+   ]
+  },
+  {
+   "id": "FFIXM-05",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: colour ramps (interpolation, bands, presets), the colour spaces against published values (CIELAB D65, Oklab, CIEDE2000 against the Sharma reference table), colour-vision simulation, the ramp accessibility check and ramp definitions",
+   "tests": [
+    "Terra.Tests.FixM.ColorRampTests.ColourVisionMatrices_KeepNeutralGreysNeutral_BecauseEveryRowSumsToOne",
+    "Terra.Tests.FixM.ColorRampTests.ColourVision_AchromatopsiaGivesGreys_NoneChangesNothing_AndZeroSeverityChangesNothing",
+    "Terra.Tests.FixM.ColorRampTests.DeltaE2000_MatchesTheSharmaReferenceTable",
+    "Terra.Tests.FixM.ColorRampTests.DeltaE2000_OfAColourWithItself_IsZero_AndBlackToWhiteIsOneHundred",
+    "Terra.Tests.FixM.ColorRampTests.LabAndOklab_RoundTripEveryCornerAndSomeMidtones_WithinOneStep",
+    "Terra.Tests.FixM.ColorRampTests.Presets_SpanTheHeightRangeExactly_FromTheirFirstToTheirLastColour",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_AConstantRamp_HasZeroStepAndFails_AndALightnessReversalIsReported",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_AMinimumStepGradesPassWarnFail_AtTheThresholds",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_OfAGreyRamp_UsesTheClassMiddlesAndPassesInEveryCondition",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_Reports_AreReadable_Text_Json_AndSvg",
+    "Terra.Tests.FixM.ColorRampTests.RampDefinition_RefusesWhatCannotBeARamp",
+    "Terra.Tests.FixM.ColorRampTests.RampDefinition_RelativeStopsFollowTheHeightRange_AndEditsDoNotChangeTheOriginal",
+    "Terra.Tests.FixM.ColorRampTests.RampDefinition_RoundTripsThroughJson_AndBuildsTheSameColours",
+    "Terra.Tests.FixM.ColorRampTests.RampLibrary_NamesAreAllResolvable_AndALegendSamplesTheRamp",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_Banded_GivesEveryHeightInABandTheColourOfTheBandMiddle",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_Hex_ParsesWithAndWithoutTheHash_AndWritesUppercase",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_InterpolatesLinearlyBetweenStops_AndClampsOutsideThem",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_SortsItsStops_AndNeedsAtLeastTwo",
+    "Terra.Tests.FixM.ColorRampTests.SrgbToLab_MatchesThePublishedD65Values_OfTheCornersOfTheCube",
+    "Terra.Tests.FixM.ColorRampTests.SrgbTransfer_IsTheStandardCurve_AndRoundTripsEveryByte",
+    "Terra.Tests.FixM.ColorRampTests.TerrainPreset_PutsItsStopsAtTheDocumentedFractionsOfTheRange"
+   ]
+  },
+  {
+   "id": "FFIXM-06",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: tile splitting for printing (every triangle in one tile, watertight joins, volumes add up) with alignment keys (pins and slots of equal volume) and local re-detail of an adaptive model",
+   "tests": [
+    "Terra.Tests.FixM.TileSplitTests.Keys_AreNotPlannedWithoutTheModeOrWithASingleTile_AndImpossibleKeysAreRefused_E783",
+    "Terra.Tests.FixM.TileSplitTests.Keys_PinsOnOneTileAreMatchedByEqualSlotsInItsNeighbour_SoTheTotalVolumeIsUnchanged",
+    "Terra.Tests.FixM.TileSplitTests.Partition_GivesEveryTriangleToExactlyOneTile_AndKeepsTheTilesWatertightAtTheirJoins",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_DoesNothing_WhenTheErrorIsNotFinerOrTheModelIsNotAdaptive_AndSaysWhy",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_EveryNodeUnderAReplacedTriangleMeetsTheFinerBound",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_RebuildsOnlyTheRegion_FinerThanBefore_AndLeavesTheRestOfTheModelUntouched",
+    "Terra.Tests.FixM.TileSplitTests.TileSolid_MergedWallsKeepTheVolume_AndABaseAboveTheLowestPointIsRefused",
+    "Terra.Tests.FixM.TileSplitTests.TileSolids_AreClosedOrientedManifolds_AndTheirVolumesAddUpToTheWholeSolid"
+   ]
+  },
+  {
+   "id": "FFIXM-07",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: the printer-readiness check: size, volume, overhang area, thickness, wall and gap analysis, layer count and split suggestions against the preset machines, custom profiles, distance transform and thin-feature counting",
+   "tests": [
+    "Terra.Tests.FixM.PrinterReadinessTests.ABlockThatFitsOnlyWhenTurned_IsAccepted_AndSaysSo_AndATallOneIsRefusedForItsHeight",
+    "Terra.Tests.FixM.PrinterReadinessTests.ABlockTooBigForTheMachine_IsRefused_WithTheSmallestSplitThatFits",
+    "Terra.Tests.FixM.PrinterReadinessTests.ARouterAndALaserCutter_AreJudgedByTheirOwnRules",
+    "Terra.Tests.FixM.PrinterReadinessTests.ASmallFlatBlock_IsReady_AndItsSizeVolumeAndLayersAreTheClosedFormValues",
+    "Terra.Tests.FixM.PrinterReadinessTests.ASolidThinnerThanTheMachineLimits_IsGradedBelowAndAboveTheMinimumsTopToBottom",
+    "Terra.Tests.FixM.PrinterReadinessTests.AThinStandingWall_IsGradedByItsWidthInHorizontalSlices",
+    "Terra.Tests.FixM.PrinterReadinessTests.AnOpenMesh_IsNotAWatertightSolid_AndTheVerdictIsNotReady",
+    "Terra.Tests.FixM.PrinterReadinessTests.AnUpsideDownPyramid_HasAnOverhangOfTheExactSurfaceArea_AndARouterCannotMillIt",
+    "Terra.Tests.FixM.PrinterReadinessTests.CustomProfiles_RoundTripThroughJson_AndImpossibleOnesAreRefused_E787",
+    "Terra.Tests.FixM.PrinterReadinessTests.Edt2D_GivesTheSquaredDistanceToTheNearestFeaturePixel",
+    "Terra.Tests.FixM.PrinterReadinessTests.MachinePresets_AreAllValid_FindableByANamePrefix_AndBuildFromTheOptions",
+    "Terra.Tests.FixM.PrinterReadinessTests.ReadinessText_ListsTheVerdictTheSizeAndEveryFinding",
+    "Terra.Tests.FixM.PrinterReadinessTests.TheLayerCountWarnsBelowTenLayers",
+    "Terra.Tests.FixM.PrinterReadinessTests.TheSameModelInMetresAndInMillimetres_GivesTheSameReport_WhenTheUnitFactorIsGiven",
+    "Terra.Tests.FixM.PrinterReadinessTests.ThinCount_FindsTheThinStripButNotTheThickSquare_AndIgnoresTheRoundedCornersOfTheSquare"
+   ]
+  },
+  {
+   "id": "FFIXM-08",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f and 10.3 export round trip: the STEP (three schemas, two styles), IGES, 3MF and FBX writers: file structure checked without the reader, then read back to the same solid, units, colours, determinism, refusals E431 E432",
+   "tests": [
+    "Terra.Tests.FixM.WriterRoundTripTests.Fbx_AsciiFile_HasTheHeaderComment_AndReadsBackTheSameSolid_WithColours",
+    "Terra.Tests.FixM.WriterRoundTripTests.Fbx_BinaryAndAsciiAreDeterministic_AndGarbageIsNotAnFbxFile",
+    "Terra.Tests.FixM.WriterRoundTripTests.Fbx_BinaryFile_StartsWithTheKaydaraMagicAndTheVersion_AndReadsBackTheSameSolid",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_FileIsMadeOfEightyColumnRecords_WithSectionLettersAndATerminateRecordThatCountsThem",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_IsDeterministic_AndRefusesAnEmptyOrOversizedMesh",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_TetrahedronAndTerrain_ReadBackAsTheSameSolid_WithTheirUnitNamed",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_WritesRealNumbersWithADecimalPoint",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_AFileThatIsCutShort_ReportsErrors_InsteadOfInventingASolid",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_AReversedClosedMesh_IsWrittenOutwardOriented_SoTheVolumeIsPositive",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_AnOpenMesh_IsWrittenAsAnOpenShell_AndNamesWithQuotesAreEscaped",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_IsDeterministic_RefusesNothingToWrite_E432_AndTooManyFaces_E431",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_Tetrahedron_HasTheExactVolumeOneSixth_AndTheFileHasTheStandardFrame",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_WritesAValidFile_ThatReadsBackAsTheSameSolid_ForEverySchemaAndStyle",
+    "Terra.Tests.FixM.WriterRoundTripTests.ThreeMf_AReversedClosedMesh_IsWrittenOutward_AndTheFileIsDeterministic",
+    "Terra.Tests.FixM.WriterRoundTripTests.ThreeMf_IsAZipWithTheThreeRequiredParts_AndAModelFileThatCarriesTheMeshAndTheUnit",
+    "Terra.Tests.FixM.WriterRoundTripTests.ThreeMf_ReadsBackTheSameSolid_WithItsUnitMetadataAndColours"
+   ]
+  },
+  {
+   "id": "FFIXM-09",
+   "module": "FIX-M",
+   "feature": "1.0.0 core, plan 10.5a / M0.f: the recent-items store, the batch runner (expansion, per-job results, exit codes, stop on error, parallel equals sequential, cancellation) and the fuzzer (SplitMix64 known answers, deterministic mutation, failure kinds, hang detection)",
+   "tests": [
+    "Terra.Tests.FixM.SessionToolsTests.BatchExpand_TakesFoldersJobFilesAndListFiles_InOrder_WithoutDuplicates_AndRefusesWhatIsMissing",
+    "Terra.Tests.FixM.SessionToolsTests.BatchRun_ACancelledBatchRunsNothingFurther",
+    "Terra.Tests.FixM.SessionToolsTests.BatchRun_AFailingJobIsReported_AndTheOthersStillRun_ExitSix",
+    "Terra.Tests.FixM.SessionToolsTests.BatchRun_BuildsEveryJob_WritesALogAResultAndASummary_AndExitsZero",
+    "Terra.Tests.FixM.SessionToolsTests.BatchRun_ParallelJobsGiveTheSameResultsAsOneAtATime",
+    "Terra.Tests.FixM.SessionToolsTests.BatchRun_StopOnErrorSkipsTheJobsAfterTheFailure_AndNothingToRunExitsSeven",
+    "Terra.Tests.FixM.SessionToolsTests.FuzzerMutate_NeverChangesItsInput_IsDeterministic_AndReallyChangesTheBytes",
+    "Terra.Tests.FixM.SessionToolsTests.FuzzerRng_IsSplitMix64_TheKnownOutputsOfSeedZero",
+    "Terra.Tests.FixM.SessionToolsTests.Fuzzer_AReaderThatNeverReturns_IsReportedAsAHang_AndTheRunStopsAfterThree",
+    "Terra.Tests.FixM.SessionToolsTests.Fuzzer_AReaderThatRefusesBadInputCleanly_IsFine_AndEveryFileIsCounted",
+    "Terra.Tests.FixM.SessionToolsTests.Fuzzer_FindsAnUncaughtExceptionTheAllocationBlowUpAndARefusedSeed_AndSavesTheFailingFile",
+    "Terra.Tests.FixM.SessionToolsTests.Fuzzer_NeedsSeedFiles_AndEveryTargetNamesItsReaderAndItsExtension",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_ACorruptFile_IsSetAsideAsBad_AndTheStoreStartsEmptyWithoutThrowing",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_ExistsChecksFilesAndFoldersByKind_AndTheDefaultPathIsPerUser",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_OnlyTheNewestMaxRecentUnpinnedItemsAreKept_AndPinnedOnesNeverFallOut",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_PinUnpinRemoveAndClear_DoWhatTheyAreCalled",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_RelativePathsAreStoredAsFullPaths_SoTheSameFileIsOneItem",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_SurvivesARestart_SavesAtomically_AndReturnsCopies",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_TheSamePathOfADifferentKindIsAnotherItem_AndTheListCanBeFilteredByKind",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_TouchingAnItem_RecordsItsTitleUseCountAndTime_AndListsTheNewestFirst"
+   ]
+  },
+  {
+   "id": "FFIXM-10",
+   "module": "FIX-M",
+   "feature": "Plan 10.4a / M0.f: the documented 1.0.0 results asserted directly on the shipped tutorial tile, clearly labelled as the ORIGINAL 1.0.0 SAMPLE and not a default place: 82,398 faces, Euler 2, volume 199151.53137083226, hash c6866ad2d47d5b55; 80,806 faces, hash 3a28da455502a211; the nodata census figures on a labelled synthetic replica (the owner's 14 tiles are not in the repository)",
+   "tests": [
+    "Terra.Tests.FixM.Original100SampleTests.TheNodataCensusReproducesThe1_0_0AuditFigures_OnASyntheticReplica",
+    "Terra.Tests.FixM.Original100SampleTests.TheSampleAudit_ReportsTheDocumentedNumbers_NoNodata_AndTheElevationRange",
+    "Terra.Tests.FixM.Original100SampleTests.TheSampleFile_IsTheOriginalCrop_601By601NodesOfHalfAMetre_AndItsBytesAreUnchanged",
+    "Terra.Tests.FixM.Original100SampleTests.TheSampleSolid_WithOneWallQuadPerEdge_Has82398Faces_EulerTwo_TheDocumentedVolumeAndHash",
+    "Terra.Tests.FixM.Original100SampleTests.TheSampleSolid_WithTheDefaultCleanWalls_Has80806Faces_TheSameVolume_AndTheDocumentedHash",
+    "Terra.Tests.FixM.Original100SampleTests.TheTenGuaranteesOfTheSampleBuild_AreAllPassOrNotApplicable_WithTheSingleTileOnesNA"
+   ]
+  },
+  {
+   "id": "FFIXM-11",
+   "module": "FIX-M",
+   "feature": "Plan 10.5d fault injection (previously dead code): a shifted tile (half a pixel included), a dropped vertex, a flipped face, a duplicated node, swapped axes and a lifted vertex are each refused by the verifier; the fault helpers do what they are named",
+   "tests": [
+    "Terra.Tests.FixM.VerifierFaultTests.ADroppedVertex_LeavesAHoleThatTheTopologyAndTheGuaranteesCatch",
+    "Terra.Tests.FixM.VerifierFaultTests.ADuplicatedNode_IsFlagged_AsDuplicateVerticesAndAnOpenSurface",
+    "Terra.Tests.FixM.VerifierFaultTests.AFlippedFace_BreaksTheOrientationAndTheSolid",
+    "Terra.Tests.FixM.VerifierFaultTests.ALiftedVertex_IsFlagged_ByTheNodeFidelityGuarantees_AndATolerancePastTheLimitIsRefusedNotAccepted",
+    "Terra.Tests.FixM.VerifierFaultTests.AShiftedTile_IsFlagged",
+    "Terra.Tests.FixM.VerifierFaultTests.SwappedAxes_MirrorTheModel_AndAreFlagged",
+    "Terra.Tests.FixM.VerifierFaultTests.TheFaultHelpers_DoWhatTheyAreNamed_AndNeverChangeTheirInput"
+   ]
+  },
+  {
+   "id": "FFIXM-12",
+   "module": "FIX-M",
+   "feature": "Plan 10.5d / 10.5b mutation-style checks of the ten acceptance guarantees AC-1 to AC-10: each can fail and each can pass for the right reason; a tolerance past the limit is refused; one failure alone makes the report unverified; rotation, scale and offset are verified against the same transform of the source",
+   "tests": [
+    "Terra.Tests.FixM.VerifierFaultTests.AC1_NodeFidelityAtVertices_FailsOnALiftedVertex_PassesWithinTolerance_IsNotApplicableWithoutVerticesOnNodes_AndRefusesAnImpossibleTolerance",
+    "Terra.Tests.FixM.VerifierFaultTests.AC2_PlacementAgreement_IsNotApplicableWithoutACrossCheck_AndFailsAboveAMillimetre",
+    "Terra.Tests.FixM.VerifierFaultTests.AC3_SeamlessJoins_NeedBothExactSeamsAndAGoodRatio",
+    "Terra.Tests.FixM.VerifierFaultTests.AC4_NodataNeverSilentlyElevation_FailsWhenTheModelCoversAHoleNobodyFilled_AndPassesWhenFillingIsFlaggedAndCounted",
+    "Terra.Tests.FixM.VerifierFaultTests.AC5_SurfaceWithinEOfEverySourceNode_ChecksTheModeAndTheBound",
+    "Terra.Tests.FixM.VerifierFaultTests.AC6_ClosedOrientedManifoldSolid_IsASolidRuleForSolidsAndAHeightFieldRuleForSurfaces",
+    "Terra.Tests.FixM.VerifierFaultTests.AC7_ExaggerationStamp_IsRequiredExactlyWhenTheHeightIsExaggerated",
+    "Terra.Tests.FixM.VerifierFaultTests.AC8_Reproducibility_RecordsTheHash_PassesOnTheSameHash_AndFailsOnAnyChange",
+    "Terra.Tests.FixM.VerifierFaultTests.AC9_NeverClaimsBetterThanTheSource_AndAC10_GroundOnlyFailsForAnyOtherProduct",
+    "Terra.Tests.FixM.VerifierFaultTests.ARotatedAndScaledModel_IsVerifiedAgainstTheTransformedSource_AndNotAgainstTheOriginalOne",
+    "Terra.Tests.FixM.VerifierFaultTests.TheGoodSolid_IsVerified_WithEveryGuaranteePassOrNotApplicable",
+    "Terra.Tests.FixM.VerifierFaultTests.TheVerdict_IsVerifiedOnlyWhenNoGuaranteeFails_AndOneFailureIsEnough"
+   ]
+  },
+  {
+   "id": "FFIXM-13",
+   "module": "FIX-M",
+   "feature": "Plan 10.5b property and metamorphic tests: translation, scale, rotation and diagonal-rule invariance of volume and area, the plane volume identity, node reproduction to the bit, tile-order independence and split-and-merge identity of mosaics, overlap-rule consistency, resampling idempotence, a damaged vertex always refused, hash change on any coordinate change, thread-count independence, monotone TIN error bound",
+   "tests": [
+    "Terra.Tests.Property.GeometryPropertyTests.AMosaicOfAnyTilingInAnyOrder_IsTheWholeSurface_AtEveryNode",
+    "Terra.Tests.Property.GeometryPropertyTests.ATopVertexSlidSideways_OnATiltedSurface_IsRefusedToo",
+    "Terra.Tests.Property.GeometryPropertyTests.AnySingleCoordinateChangeOfAnyVertex_ChangesTheGeometryHash",
+    "Terra.Tests.Property.GeometryPropertyTests.AnySingleDamagedTopVertex_MakesTheVerifierRefuseTheModel",
+    "Terra.Tests.Property.GeometryPropertyTests.BilinearResamplingOfAPlane_IsThePlaneAtTheNewNodes_AnywhereInsideTheOldOnes",
+    "Terra.Tests.Property.GeometryPropertyTests.BuildingTheMosaicOfFourTiles_EqualsBuildingTheWhole_AndSplittingTheWholeEqualsTheFourBuilds",
+    "Terra.Tests.Property.GeometryPropertyTests.OverlappingTilesWithTheSameValues_GiveTheSameMosaicWhicheverRuleIsChosen",
+    "Terra.Tests.Property.GeometryPropertyTests.ResamplingOntoTheSameLattice_IsTheIdentity_ForEveryPolicy",
+    "Terra.Tests.Property.GeometryPropertyTests.ResamplingTwiceOntoTheSameCoarserLattice_GivesTheSameAsOnce",
+    "Terra.Tests.Property.GeometryPropertyTests.RotationScaleAndOffsetOfTheModel_AreVerifiedAgainstTheSameTransformOfTheSource",
+    "Terra.Tests.Property.GeometryPropertyTests.Scaling_TheWholeSceneByK_ScalesVolumeByKCubedAndAreaByKSquared_AndKeepsTheTriangulation",
+    "Terra.Tests.Property.GeometryPropertyTests.TheAdaptiveTin_NeverExceedsItsErrorBound_AndASmallerBoundNeverGivesFewerFacesOrALargerError",
+    "Terra.Tests.Property.GeometryPropertyTests.TheExactGrid_ReproducesEverySourceNodeToTheBit_ForAnySceneRuleAndAreaInside",
+    "Terra.Tests.Property.GeometryPropertyTests.TheGeometryHash_DoesNotDependOnHowManyThreadsBuildTheModel",
+    "Terra.Tests.Property.GeometryPropertyTests.TheVolumeOfAPlaneIsTheMeanHeightTimesTheAreaWhateverTheDiagonalRule",
+    "Terra.Tests.Property.GeometryPropertyTests.Translation_OfTheGridInPlan_NeverChangesTheModelsShape",
+    "Terra.Tests.Property.GeometryPropertyTests.Translation_OfTheHeightsAndTheBaseTogether_ChangesNothingButTheLevel"
+   ]
+  },
+  {
+   "id": "FFIXM-14",
+   "module": "FIX-M",
+   "feature": "Plan 10.5b and 10.3: export / read-back round trips of every format on random solids within each format's documented precision, and the GeoTIFF elevation round trip with its georeference",
+   "tests": [
+    "Terra.Tests.Property.ExchangePropertyTests.ARoundTrippedFile_IsTheSameBytesWhenWrittenAgain_ForEveryFormat",
+    "Terra.Tests.Property.ExchangePropertyTests.LosslessFormats_ReadBackTheSameVerticesToTheBit_OBJ_PLY_STEP_IGES_3MF_FBX_STLascii",
+    "Terra.Tests.Property.ExchangePropertyTests.SingleAndTextFormats_ReadBackWithinTheirDocumentedPrecision_STL_DXF",
+    "Terra.Tests.Property.ExchangePropertyTests.TheElevationFile_RoundTripsThroughTheGeoTiffWriter_NodeForNode_WithItsGeoreference"
+   ]
+  },
+  {
+   "id": "FFIXM-15",
+   "module": "FIX-M",
+   "feature": "Plan 10.5b properties of the derived products, gap fills and colour ramps: contour level shift, points on the surface, sections along any line of a plane, summits are local maxima, grid intervals, fills never touch valid nodes and are idempotent, ramp colours between their stops",
+   "tests": [
+    "Terra.Tests.Property.DerivedPropertyTests.ARampColourIsAlwaysBetweenTheColoursOfItsTwoNeighbouringStops_AndIsContinuousAtEveryStop",
+    "Terra.Tests.Property.DerivedPropertyTests.ASectionAlongAnyLineOfAPlane_IsExactlyThePlane",
+    "Terra.Tests.Property.DerivedPropertyTests.EveryContourPointLiesOnTheSurfaceAtItsLevel_ForAnySceneAndInterval",
+    "Terra.Tests.Property.DerivedPropertyTests.FillingGaps_NeverChangesAValidNode_FillsEveryHoleWithinTheGap_AndASecondFillDoesNothing",
+    "Terra.Tests.Property.DerivedPropertyTests.GridIntervals_AreOneTwoFiveTenTimesAPowerOfTen_AndGridLinesAreWholeMultiples",
+    "Terra.Tests.Property.DerivedPropertyTests.RaisingTheSurfaceByWholeIntervals_RaisesEveryContourByThatAmount_AndMovesNoPoint",
+    "Terra.Tests.Property.DerivedPropertyTests.SummitsOfARandomBumpyField_AreTheLocalMaxima_WithProminenceAtMostTheirHeightAboveTheLowest"
+   ]
+  },
+  {
+   "id": "FFIXM-16",
+   "module": "FIX-M",
+   "feature": "Plan 10.4a GD1: what exists in the repository (the tutorial crop) meets the GD1 acceptance; the owner's 14 tiles are stated as absent; T-I02 content detection of files with no extension",
+   "tests": [
+    "Terra.Tests.Golden.Gd1Tests.T_I02_FilesWithNoExtension_AreRecognisedByTheirContent",
+    "Terra.Tests.Golden.Gd1Tests.TheOwnersFourteenTiles_AreNotInTheRepository_AndTheReadmeSaysSo",
+    "Terra.Tests.Golden.Gd1Tests.TheTutorialCrop_IsTheOnlyRealTile_AndItMeetsTheGd1Acceptance_AC1Exact_Euler2_OneBlock"
+   ]
+  },
+  {
+   "id": "FFIXM-17",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD2 analytic surfaces on a 0.5 m grid: node difference 0, Euler 2, volume within the integral bound, independent volume within 1e-9, identical hash on repeated builds at every thread count, adaptive builds within e, the known-answer set for every diagonal rule",
+   "tests": [
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheAdaptiveSolid_IsWithinTheRequestedErrorAtEveryNode_AndMuchSmallerThanTheExactOne",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheBuiltSolid_ReproducesEveryNodeToTheBit_HasEulerTwo_AndTheExactIntegralWithinItsBound",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheGeometryHash_IsTheSameOnEveryRepeatedBuildAndAtEveryThreadCount",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheKnownAnswerSet_PassesForEverySurfaceAndEveryDiagonalRule_AtTwoGridSizes",
+    "Terra.Tests.Golden.Gd2AnalyticTests.ThePlaneAndTheSaddle_HaveTheirVolumesExactly_ToTheRoundingOfTheSummation",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheThreeDiagonalRules_AgreeOnAPlane_AndDifferOnABowlByLessThanTheDocumentedBound"
+   ]
+  },
+  {
+   "id": "FFIXM-18",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD3 cliff and step edges: exact and adaptive builds of cliffs, terraces, ridges and spikes within the bound, the triangulation sensitivity of a diagonal cliff with derived values",
+   "tests": [
+    "Terra.Tests.Golden.Gd3CliffTests.ADiagonalCliff_IsWhereTheTwoTriangulationsDisagree_ByTheDerivedAmounts",
+    "Terra.Tests.Golden.Gd3CliffTests.ATallThinWall_AndASingleSpike_AreReproducedExactly_AndTheAuditReportsTheSpike",
+    "Terra.Tests.Golden.Gd3CliffTests.ATenMetreCliff_IsKeptByTheExactGridAndByTheAdaptiveTin_AtEveryErrorBound",
+    "Terra.Tests.Golden.Gd3CliffTests.TheTerraces_KeepEveryRiser_WhenTheErrorBoundIsBelowTheRiser_AndMayDropThemAboveIt"
+   ]
+  },
+  {
+   "id": "FFIXM-19",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD4 nodata patterns (single node, strip, large block, edge, corner, all) under every gap policy: filled and flagged or refused, never invented; derived face counts; the maximum fill distance",
+   "tests": [
+    "Terra.Tests.Golden.Gd4NodataTests.ATileWithNoDataAtAll_IsRefused_E130_UnderEveryPolicy",
+    "Terra.Tests.Golden.Gd4NodataTests.AnEdgeOrCornerGap_IsJustASmallerModel_WithTheDerivedFaceCount",
+    "Terra.Tests.Golden.Gd4NodataTests.AnInteriorGap_CannotBeClosedIntoASolidWithoutAFill_E401_NothingIsInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.EveryFillPolicy_ClosesEveryPattern_FlagsTheFilledNodes_AndTheVerifierCountsThemAsFilledNotInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.TheMaximumFillDistance_DecidesWhetherALargeGapIsFilled"
+   ]
+  },
+  {
+   "id": "FFIXM-20",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD5 and GD6: mixed step sizes and off-grid tiles are blocked by default and resampled on request with a warning; tiles in different zones or vertical datums are blocked",
+   "tests": [
+    "Terra.Tests.Golden.Gd5MosaicTraps.ATileOffTheGridByAQuarterStep_IsBlockedByDefault_AndResampledOnRequest_ForEveryPolicy",
+    "Terra.Tests.Golden.Gd5MosaicTraps.ATileOnAnotherStep_IsBlockedByDefault_AndResampledToTheFinestStepOnRequest",
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentVerticalDatums_AreBlocked_E202_AnUnnamedDatumJoinsAnyOther",
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentZones_AreBlocked_E201_AndTheMessageNamesBothSystems"
+   ]
+  },
+  {
+   "id": "FFIXM-21",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD7 corrupted, truncated and hostile files: every reader gives a correct result or a clean refusal within bounded time and memory (truncation, flipped header bytes, impossible size fields, nesting bombs, reference loops, thousands of mutated files)",
+   "tests": [
+    "Terra.Tests.Golden.Gd7HostileFileTests.EmptyOneByteAndTruncatedFiles_AreRefusedCleanly_ByEveryReader",
+    "Terra.Tests.Golden.Gd7HostileFileTests.EveryByteOfTheHeaderFlippedInTurn_IsNeverACrash",
+    "Terra.Tests.Golden.Gd7HostileFileTests.MutatedValidFiles_ThousandsOfThem_NeverCrashAReader",
+    "Terra.Tests.Golden.Gd7HostileFileTests.NestingBombs_AndAZipThatLies_AreRefusedCleanly",
+    "Terra.Tests.Golden.Gd7HostileFileTests.SizeFieldsThatClaimTheImpossible_AreRefusedWithoutAllocatingForThem",
+    "Terra.Tests.Golden.Gd7HostileFileTests.TheLasFileOfTheRepository_SurvivesTruncationAtEveryHeaderOffset",
+    "Terra.Tests.Golden.Gd7HostileFileTests.TheSeeds_AreValidFiles_EveryReaderAccepts"
+   ]
+  },
+  {
+   "id": "FFIXM-22",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD8 large synthetic mosaics up to 100 million nodes: placement without storage, windows equal the formula, the cost of an area does not grow with the mosaic, missing tiles are listed",
+   "tests": [
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.AHundredMillionNodeMosaic_IsPlacedInstantly_AndAnyWindowOfItIsTheFormula",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.AMosaicWithMissingTiles_ListsThemAll_AndReadsNodataThere",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.BuildingASmallAreaInsideTheHugeMosaic_CostsTheAreaNotTheMosaic_AndIsVerified",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.TheCostOfAnAreaDoesNotGrowWithTheMosaic_ThePlanScalabilityRule"
+   ]
+  },
+  {
+   "id": "FFIXM-23",
+   "module": "FIX-M",
+   "feature": "Plan 10.4b GD9 and GD10: PixelIsPoint and PixelIsArea twins describe the same nodes and build the same model, the raster-type key decides placement; a one-node overlap is asked about and any rule gives the one-tile model, a one-node gap is never bridged, seam statistics report a jump",
+   "tests": [
+    "Terra.Tests.Golden.Gd9Gd10Tests.AOneNodeGap_IsNeverBridged_TheSolidIsRefused_AndASurfaceBuildKeepsTheVoidAndCountsIt",
+    "Terra.Tests.Golden.Gd9Gd10Tests.AOneNodeOverlap_IsAskedAbout_E120_AndAnyChosenRuleGivesTheSameModelAsOneTile",
+    "Terra.Tests.Golden.Gd9Gd10Tests.AbuttingTiles_HaveASeamSpacingEqualToTheGridStep_AndAJumpAtTheSeamIsReported",
+    "Terra.Tests.Golden.Gd9Gd10Tests.BuildingFromEitherTwin_GivesTheSameModel_ToTheBit",
+    "Terra.Tests.Golden.Gd9Gd10Tests.TheRasterTypeKeyAloneDecidesTheNodePositions_FlippingItMovesTheModelByExactlyHalfAPixel",
+    "Terra.Tests.Golden.Gd9Gd10Tests.TheTwins_DifferByHalfAPixelInTheirTiePoint_AndByTheRasterTypeKey_ButDescribeTheSameNodes",
+    "Terra.Tests.Golden.Gd9Gd10Tests.TwoTilesOfDifferentRasterType_LieOnOneGrid_AndMakeASeamlessMosaic"
+   ]
+  },
+  {
+   "id": "FFIXM-24",
+   "module": "FIX-M",
+   "feature": "Plan 5.2b / 10.5e Terra.Tests.Rhino: structure tests of the Rhino layer that need no Rhino (74 commands, guarded base, pinned RhinoCommon, libraries free of Rhino, two runtimes, every command named in a well-formed owner step, the owner steps numbered without gaps); what cannot be tested inside Rhino is documented",
+   "tests": [
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.EveryCommandClassIsSealed_AndDerivesFromTheGuardedBase_ThatCatchesALibraryWindowsRefusesToLoad",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.EveryCommandIsNamedInAnOwnerRunVerificationStep_OrTheManual",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.RhinoCommon_IsPinnedToOneVersion_InEveryProjectThatUsesIt_AndOnlyThere",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheCommandsOfThePlugin_AreNamedTerrainSomething_AreUnique_AndThereAreSeventyFourOrMore",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheDocument_ThatExplainsWhyThereAreNoTestsInsideRhino_ExistsAndSaysWhatCoversTheirPlace",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheLibraries_NeverTouchRhino_SoEveryDecisionIsTestableHeadless",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheOwnerRunSteps_AreNumberedWithoutGaps_AndEachSaysWhatToDoAndWhatToSendBack",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.ThePlugin_HasOnePlugInClass_WithAGuid_AndTheAssemblyIsNamedForRhino",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheRhinoLayerFiles_AreAccountedFor_WithTheirSize_SoAGrowingUntestedShellIsSeen",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheRhinoLayer_ReachesTheLibrariesOnlyThroughProjectReferences_AndEveryRhinoProjectBuildsForBothRhinoRuntimes",
+    "Terra.Tests.Rhino.RhinoLayerStructureTests.TheVerificationSteps_NameOnlyCommandsThatExist"
+   ]
+  },
+  {
+   "id": "FFIXM-25",
+   "module": "FIX-M",
+   "feature": "Bug found by the fault-injection tests: the verifier threw an OverflowException (in the triangle index) when a vertex had a NaN or infinite x or y, instead of reporting the non-finite coordinate as a failure of AC-5; a triangle whose coordinates are not finite now covers no node and the report names the non-finite coordinates",
+   "tests": [
+    "Terra.Tests.FixM.VerifierFaultTests.AC5_SurfaceWithinEOfEverySourceNode_ChecksTheModeAndTheBound"
+   ]
+  },
+  {
+   "id": "FFIXM-26",
+   "module": "FIX-M",
+   "feature": "Bugs found by the hostile-file dataset (GD7): the FBX reader allocated gigabytes for a damaged array count, looped billions of times on a damaged property count and overflowed the stack on nested nodes; the 3MF reader hung on deeply nested XML; the STEP reader overflowed the stack on nested lists; the footprint and area fuzz targets refused every valid seed (no model system); each is now a clean refusal within bounds",
+   "tests": [
+    "Terra.Tests.FixM.ReaderHardeningTests.Fbx_ANodeThatClaimsFourBillionProperties_StopsAtTheFirstOneItCannotRead",
+    "Terra.Tests.FixM.ReaderHardeningTests.Fbx_AnArrayThatClaimsMoreElementsThanItsDataHolds_IsAnErrorNotAnAllocation",
+    "Terra.Tests.FixM.ReaderHardeningTests.Fbx_NodesNestedMoreThanSixtyFourLevels_AreReportedNotRecursedInto",
+    "Terra.Tests.FixM.ReaderHardeningTests.Step_ListsNestedMoreThanSixtyFourLevels_AreAParseErrorOfThatEntity_NotAStackOverflow",
+    "Terra.Tests.FixM.ReaderHardeningTests.TheFuzzTargetsForFootprintsAndAreas_GetAModelSystem_SoAValidSeedReachesTheRealParser",
+    "Terra.Tests.FixM.ReaderHardeningTests.ThreeMf_APartNestedMoreThanSixtyFourLevels_IsRefusedAtOnce_E104",
+    "Terra.Tests.Golden.Gd7HostileFileTests.EveryByteOfTheHeaderFlippedInTurn_IsNeverACrash",
+    "Terra.Tests.Golden.Gd7HostileFileTests.MutatedValidFiles_ThousandsOfThem_NeverCrashAReader",
+    "Terra.Tests.Golden.Gd7HostileFileTests.NestingBombs_AndAZipThatLies_AreRefusedCleanly",
+    "Terra.Tests.Golden.Gd7HostileFileTests.TheSeeds_AreValidFiles_EveryReaderAccepts"
+   ]
+  },
+  {
+   "id": "FFIXM-27",
+   "module": "FIX-M",
+   "feature": "The traceability gate follows the tests of the property, golden-dataset and Rhino-structure projects (they are separate assemblies, found in their sources)",
+   "tests": [
+    "Terra.Tests.FixM.ReaderHardeningTests.E57_AnXmlSectionNestedMoreThanSixtyFourLevels_IsRefusedAtOnce_AndAnOrdinaryOneIsStillRead",
+    "Terra.Tests.FixM.ReaderHardeningTests.WmsCapabilities_AnAnswerNestedMoreThanSixtyFourLevels_IsNotXml_AndANormalOneIsParsed",
+    "Terra.Tests.FixM.TraceabilityOfOtherProjectsTests.TheGateSeesTheTestsOfThePropertyGoldenAndRhinoProjects"
+   ]
+  },
+  {
+   "id": "FFIXO-01",
+   "module": "FIX-O",
+   "feature": "G-03: the world geoid EGM96 (NGA 15' grid, public domain) is built in: values equal PROJ at 93 points worldwide incl. poles, antimeridian, ocean; NGA anchors; wraps at the antimeridian",
+   "tests": [
+    "Terra.Tests.FixO.WorldGeoidTests.TheEmbeddedWorldGridAgreesWithProjAtNinetyThreePointsWorldwideIncludingPolesAntimeridianAndOcean",
+    "Terra.Tests.FixO.WorldGeoidTests.TheWorldGridGivesTheValuesNgaPublishesForTheEgm96Anchors",
+    "Terra.Tests.FixO.WorldGeoidTests.TheWorldGridWrapsAtTheAntimeridianInsteadOfRefusingTheLastQuarterDegree"
+   ]
+  },
+  {
+   "id": "FFIXO-02",
+   "module": "FIX-O",
+   "feature": "G-03: the place chooses the height model (national grid inside its country's outline, else the world geoid); no country is a default; heights with no stated system convert anywhere",
+   "tests": [
+    "Terra.Tests.FixO.WorldGeoidTests.AFrenchLocalGridAndTheWorldGridAgreeWithinTheWorldModelAccuracyOverFrance",
+    "Terra.Tests.FixO.WorldGeoidTests.ANationalHeightSystemWithNoGridIsRefusedByNameAndNeverReplacedByTheWorldModelSilently",
+    "Terra.Tests.FixO.WorldGeoidTests.FrenchHeightsWithNoStatedSystemStillUseTheNationalGridBecauseThePlaceIsFrance",
+    "Terra.Tests.FixO.WorldGeoidTests.HeightsWithNoStatedSystemAreConvertedWithTheWorldGeoidAnywhere",
+    "Terra.Tests.FixO.WorldGeoidTests.ThePlaceChoosesTheModelAndNothingIsADefault"
+   ]
+  },
+  {
+   "id": "FFIXO-03",
+   "module": "FIX-O",
+   "feature": "G-03: terra height / terra datumnotes follow the place in both languages; the world accuracy is stated; the grid and its hash are recorded",
+   "tests": [
+    "Terra.Tests.FixO.WorldGeoidTests.TheDatumNotesWithoutArgumentsNameNoCountryAndWithAPlaceNameThatPlacesModel",
+    "Terra.Tests.FixO.WorldGeoidTests.TheHeightCommandUsesThePlaceInBothLanguagesAndTheWorldAccuracyIsStatedHonestly",
+    "Terra.Tests.FixO.WorldGeoidTests.TheWorldGridIsTheNgaFileOfThePublicDomainAndItsHashIsRecorded"
+   ]
+  },
+  {
+   "id": "FFIXO-04",
+   "module": "FIX-O",
+   "feature": "G-03: catalogue of 163 PROJ-data national and regional height grids (31 countries) with size, SHA-256 and https address; chosen by place and by country; no foreign national grid offered; accuracy as stated",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.NavdInFeetUsesTheSameGridAsNavdInMetresBecauseItIsTheSameDatum",
+    "Terra.Tests.FixO.NationalGridTests.TheCatalogueHoldsTheNationalGridsOfThirtyOneCountriesWithAHashAndAnHttpsAddressOnTheProjCdn",
+    "Terra.Tests.FixO.NationalGridTests.TheCommandListsTheMethodsOfAPlaceInBothLanguagesAndRefusesADownloadWithoutConsent",
+    "Terra.Tests.FixO.NationalGridTests.TheMethodsOfAPlaceCarryTheirStatedAccuracyAndTheirSizeAndNothingBetterThanTheSource",
+    "Terra.Tests.FixO.NationalGridTests.ThePlaceOffersTheNationalGridOfItsOwnCountry",
+    "Terra.Tests.FixO.NationalGridTests.ThePlacesWithNoNationalGridGetTheWorldModelsAndNeverAForeignNationalOne"
+   ]
+  },
+  {
+   "id": "FFIXO-05",
+   "module": "FIX-O",
+   "feature": "G-03: real national grids (South Africa, Japan, Mexico) read like PROJ reads them at 90 points; integer grids with SCALE/OFFSET (Canada) are read in metres",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.AnIntegerGridWithScaleAndOffsetInItsMetadataIsReadInMetres",
+    "Terra.Tests.FixO.NationalGridTests.ThreeRealNationalGridsReadLikeProjDoesAtNinetyPoints"
+   ]
+  },
+  {
+   "id": "FFIXO-06",
+   "module": "FIX-O",
+   "feature": "G-03: a national grid is downloaded only with consent, from cdn.proj.org over https, kept only when its size and SHA-256 match, and a damaged cached file is never used",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.ADownloadWithTheWrongBytesOrFromAnotherHostIsRefusedAndNothingIsKept",
+    "Terra.Tests.FixO.NationalGridTests.AGridIsDownloadedOnlyWithConsentFromTheProjCdnAndOnlyWhenItsHashMatches"
+   ]
+  },
+  {
+   "id": "FFIXO-07",
+   "module": "FIX-O",
+   "feature": "G-03: a stated national height system uses its downloaded grid, asks for the download when missing, EGM96 stands in only by name (said to be an approximation); every vertical datum of the registry resolves to a method",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.ANameInTheGridSettingChoosesTheMethodAndEgm96StandsInForANationalSystemOnlyWhenNamed",
+    "Terra.Tests.FixO.NationalGridTests.AStatedNationalHeightSystemUsesItsDownloadedGridAndAskForTheDownloadWhenItIsMissing",
+    "Terra.Tests.FixO.NationalGridTests.EveryVerticalDatumTheRegistryKnowsResolvesToAMethodForThePlaceItIsUsedIn"
+   ]
+  },
+  {
+   "id": "FFIXO-08",
+   "module": "FIX-O",
+   "feature": "LiDAR/elevation from anywhere: 26 synthetic tiles in 26 places and 23 coordinate systems with 12 height systems run through audit, build with the ten guarantees, OBJ/STL export and the height modes; national datums name the grid to fetch or use the one that is ready",
+   "tests": [
+    "Terra.Tests.FixO.WorldMatrixTests.EveryPlaceRunsThroughAuditBuildVerifyExportAndTheHeightModes",
+    "Terra.Tests.FixO.WorldMatrixTests.TheMatrixHoldsTwentySixPlacesInTwentyThreeCoordinateSystemsAndTwelveHeightSystems"
+   ]
+  },
+  {
+   "id": "FFIXO-09",
+   "module": "FIX-O",
+   "feature": "M3.a: the climate zone offline comes from a bundled Koppen-Geiger world map (Rubel et al. 2016, 0.5 degree, BSD-3) by place; Valparaiso is Csb, open sea is unknown, nothing is guessed from the latitude; licence and limits recorded",
+   "tests": [
+    "Terra.Tests.FixO.KoppenMapTests.ASiteIsClassifiedByWhereItIs",
+    "Terra.Tests.FixO.KoppenMapTests.TheDocumentsRecordTheMapItsLicenceAndItsLimits",
+    "Terra.Tests.FixO.KoppenMapTests.TheLatitudeOnlyGuessIsGoneFromTheSiteReportAndTheOpenSeaIsUnknown",
+    "Terra.Tests.FixO.KoppenMapTests.TheMapHasTheNamesOfEveryClassAndLandAndSeaInPlausibleShares"
+   ]
+  },
+  {
+   "id": "FFIXO-10",
+   "module": "FIX-O",
+   "feature": "ADD8/M3.a: site data fetched automatically after a build only after the person agrees once (remembered, visible and revocable in Settings and in the wizard, EN+FR); never offline, after a failed build or without a place; once per site per session",
+   "tests": [
+    "Terra.Tests.FixO.EnvAutoFetchTests.NoAndNotNowAreRespectedAndRevokingSwitchesBothOff",
+    "Terra.Tests.FixO.EnvAutoFetchTests.NothingHappensUntilThePersonSwitchesItOnAndTheDefaultIsOff",
+    "Terra.Tests.FixO.EnvAutoFetchTests.OfflineModeAFailedBuildAndAMissingPlaceNeverFetch",
+    "Terra.Tests.FixO.EnvAutoFetchTests.SwitchedOnWithoutThePermissionItAsksOnceAndAYesRemembersBothSettings",
+    "Terra.Tests.FixO.EnvAutoFetchTests.TheRunOptionsAreACopyThatDoesNotOpenTheBrowserAndLeavesThePersonsOptionsAlone",
+    "Terra.Tests.FixO.EnvAutoFetchTests.TheSameSiteIsFetchedOncePerSessionAndAgainWhenTheSiteOrTheTopicsChange",
+    "Terra.Tests.FixO.EnvAutoFetchTests.TheSettingsMessagesAndTheWizardAreWiredInBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXO-11",
+   "module": "FIX-O",
+   "feature": "ADD6: progressive CPU picture (live preview core): sample schedule, reduction ladder, pass sizing, centre-out blocks, restart rules table (camera/sun restart, exposure redraws, geometry rebuilds), accumulation, cancel, determinism",
+   "tests": [
+    "Terra.Tests.FixO.ProgressiveRenderTests.ABigPictureShowsAReducedPreviewFirst",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ACameraOrSunChangeRestartsAnExposureChangeOnlyRedrawsAndAGeometryChangeRebuilds",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ACancelledPassChangesNothingAndTheSameSeedGivesTheSamePicture",
+    "Terra.Tests.FixO.ProgressiveRenderTests.MoreSamplesMakeAQuieterPicture",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheBlocksAreShownFromTheMiddleOutAndEveryBlockOnce",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheLadderShowsAReducedPictureFirstOnlyWhenTheReducedPictureIsBigEnough",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ThePassSizeFollowsTheTimeOfTheLastPassAndNeverRunsAway",
+    "Terra.Tests.FixO.ProgressiveRenderTests.ThePictureImprovesPassByPassAndEndsOnTheTargetWithAPlausibleBrightness",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheRestartRulesFollowOneTable",
+    "Terra.Tests.FixO.ProgressiveRenderTests.TheScheduleStartsQuicklyDoublesAndEndsExactlyOnTheTarget"
+   ]
+  },
+  {
+   "id": "FFIXO-12",
+   "module": "FIX-O",
+   "feature": "ADD6/ADD3: one-click realistic view (afternoon sun near 40 degrees where it gets that high, else the highest; polar night said plainly; clean sky, auto exposure, textures, seasons); the sun series can use the Terra renderer; live window and commands wired EN+FR",
+   "tests": [
+    "Terra.Tests.FixO.RealisticPresetTests.InThePolarNightTheAnswerSaysTheSunDoesNotRiseAndChoosesTheHighestMoment",
+    "Terra.Tests.FixO.RealisticPresetTests.TheLightIsTheAfternoonSunNear40DegreesWhereTheSunGetsThatHighOtherwiseTheHighest",
+    "Terra.Tests.FixO.RealisticPresetTests.TheOptionsOfThePresetAreCleanSkyAutomaticExposureTexturesAndSeasons",
+    "Terra.Tests.FixO.RealisticPresetTests.TheSeriesCanBeMadeByTheTerraRendererAndTheLiveWindowAndRealisticViewAreWiredInBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXO-13",
+   "module": "FIX-O",
+   "feature": "A1.b: automatic tile finding from INSPIRE download feeds (ATOM): a real PDOK feed (CC0) cut to sheets, georss footprints, two levels, loop and depth limits, no footprint warning, XML and DOCTYPE refusal, foreign hosts, online switch; two new NL providers",
+   "tests": [
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.AFeedOfFeedsIsFollowedOneLevelAndTheGeorssFootprintsFilterTheEntries",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.AFeedThatIsNotXmlOrCarriesADoctypeIsRefusedWithE1045AndAForeignHostIsNeverAsked",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.AnAreaOutsideTheFeedAndOutsideTheCountryFindsNothingAndSaysWhy",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.EntriesWithNoFootprintAreListedWithAWarningAndALoopOrADeepFeedIsStopped",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.TheNewProvidersAreRecordedWithTheirLicenceCreditAndHonestCheckedLine",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.TheRealPdokFeedGivesTheSheetsOfTheAreaWithTheirSizeAndFootprint",
+    "Terra.Tests.AnyPlace.AtomTileFinderTests.WithoutTheOnlineSwitchNothingIsRequested"
+   ]
+  },
+  {
+   "id": "FFIXO-14",
+   "module": "FIX-O",
+   "feature": "Fix round O documents: every provider listed once with what is automatic and what was never contacted; verification steps CO-67 to CO-72; message codes inside 1190-1209; the height and render documents state the limits",
+   "tests": [
+    "Terra.Tests.FixO.FixODocsTests.TheHeightDocumentSaysWhatEgm96CanDoAndWhatItCannotAndNamesTheCatalogueCountries",
+    "Terra.Tests.FixO.FixODocsTests.TheNewMessageCodesStayInsideTheAllocatedRangeAndAreListed",
+    "Terra.Tests.FixO.FixODocsTests.TheProviderDocumentNamesEveryProviderOnceAndSaysWhatWasNeverContacted",
+    "Terra.Tests.FixO.FixODocsTests.TheVerificationStepsOfThisRoundAreCo67ToCo72AndTheirTextsAreInTheDocument"
+   ]
+  },
+  {
+   "id": "FFIXO-15",
+   "module": "FIX-O",
+   "feature": "S1: Colombia Urban (EPSG method 1052, 32 CRS) implemented from the PROJ formulas and checked against PROJ at 160 points to 5 cm forward and back; the remaining not-implemented list is regenerated with the reasons",
+   "tests": [
+    "Terra.Tests.FixO.ColombiaUrbanTests.TheHeightOfTheProjectionPlaneScalesTheGridAndZeroIsTheTransverseCase",
+    "Terra.Tests.FixO.ColombiaUrbanTests.TheProjectionAgreesWithProjToFiveCentimetresAtOneHundredAndSixtyPointsForwardAndBack",
+    "Terra.Tests.FixO.ColombiaUrbanTests.ThirtyTwoUrbanGridsAreRegisteredAndNoLongerReportedAsNotImplemented"
    ]
   },
   {

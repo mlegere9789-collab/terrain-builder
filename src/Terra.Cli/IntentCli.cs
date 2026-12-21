@@ -53,24 +53,28 @@ internal static class IntentCli
 		}
 		ctx.Today = today;
 		ctx.Lang = lang;
-		IntentEngine engine = new IntentEngine();
+		IntentEngine engine = new IntentEngine(OperationRegistry.CreateFull());
 		ParseResult r = engine.Parse(text, ctx);
 		if (!langGiven)
 		{
 			lang = r.Language;
 		}
-		Console.WriteLine("language: " + (r.Language == Lang.Fr ? "fr" : "en") + "  decision: " + r.Decision + "  confidence: " + r.Confidence.ToString("0.00", CultureInfo.InvariantCulture) + " (" + r.Band + ")");
+		bool fr = lang == Lang.Fr;
+		string confidence = r.Confidence.ToString("0.00", fr ? FrFormat.Culture : CultureInfo.InvariantCulture);
+		Console.WriteLine(fr
+			? "langue : " + (r.Language == Lang.Fr ? "fr" : "en") + "  décision : " + FrDecision(r.Decision) + "  confiance : " + confidence + " (" + FrBand(r.Band) + ")"
+			: "language: " + (r.Language == Lang.Fr ? "fr" : "en") + "  decision: " + r.Decision + "  confidence: " + confidence + " (" + r.Band + ")");
 		foreach (IntentCall c in r.Calls)
 		{
 			Console.WriteLine("  " + c);
 		}
 		foreach (Bilingual n in r.Notes)
 		{
-			Console.WriteLine("  note: " + n.Get(lang));
+			Console.WriteLine((fr ? "  remarque : " : "  note: ") + n.Get(lang));
 		}
 		if (r.Decision == Decision.Ask && r.Question != null)
 		{
-			Console.WriteLine("  question: " + r.Question.Text.Get(lang));
+			Console.WriteLine((fr ? "  question : " : "  question: ") + r.Question.Text.Get(lang));
 			for (int i = 0; i < r.Question.Options.Count; i++)
 			{
 				Console.WriteLine("    " + (i + 1).ToString(CultureInfo.InvariantCulture) + ". " + r.Question.Options[i].Label.Get(lang));
@@ -89,11 +93,11 @@ internal static class IntentCli
 			}
 			else if (b.Question != null)
 			{
-				Console.WriteLine("  question: " + b.Question.Text.Get(lang));
+				Console.WriteLine((fr ? "  question : " : "  question: ") + b.Question.Text.Get(lang));
 			}
 			else if (b.Error != null)
 			{
-				Console.WriteLine("  cannot plan: " + b.Error.Get(lang));
+				Console.WriteLine((fr ? "  impossible à planifier : " : "  cannot plan: ") + b.Error.Get(lang));
 			}
 		}
 		if (trace)
@@ -104,6 +108,34 @@ internal static class IntentCli
 			}
 		}
 		return r.Decision == Decision.Act ? 0 : 3;
+	}
+
+	private static string FrDecision(Decision d)
+	{
+		switch (d)
+		{
+		case Decision.Act:
+			return "agir";
+		case Decision.Ask:
+			return "demander";
+		case Decision.Unavailable:
+			return "indisponible";
+		default:
+			return "rien";
+		}
+	}
+
+	private static string FrBand(Band b)
+	{
+		switch (b)
+		{
+		case Band.Confident:
+			return "sûr";
+		case Band.Probable:
+			return "probable";
+		default:
+			return "faible";
+		}
 	}
 
 	private static SceneItem Selected(string kind)

@@ -150,7 +150,8 @@ public sealed class ManualNotesAndStringsTests
 		Assert.DoesNotContain("modules still being built", notes);
 		Assert.DoesNotContain("pas encore disponible", ReleaseNotes.TextFor("fr"));
 		// the host really opens those windows
-		string host = Read("src/Terra.Plugin/Terra.Plugin/IntentHosts.cs");
+		// the macros are in TerrainMacros (the words layer) and the host runs them with ScriptLauncher.Defer
+		string host = Read("src/Terra.Plugin/Terra.Plugin/IntentHosts.cs") + Read("src/Terra.Intent/OpsTerrain.cs");
 		Assert.Contains("_TerrainReport", host);
 		Assert.Contains("_TerrainGarden", host);
 		Assert.Contains("_TerrainRenderImage", host);

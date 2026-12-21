@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
@@ -16,10 +17,73 @@ public class TraceabilityGateTests
 {
 	private const RegexOptions Opt = RegexOptions.CultureInvariant;
 
-	/// <summary>Every public test method of the suite as Namespace.Class.Method (nested classes use +).</summary>
+	/// <summary>The other test projects of the repository (property, golden-dataset and Rhino-layer tests). They are separate assemblies, so their tests are found in their source files (a file-scoped namespace, then each class, then each method that follows a Fact or Theory attribute).</summary>
+	private static readonly string[] OtherTestProjects = { "Terra.Tests.Property", "Terra.Tests.Golden", "Terra.Tests.Rhino" };
+
+	/// <summary>Every test of the other test projects as Namespace.Class.Method, read from their sources.</summary>
+	internal static SortedSet<string> OtherProjectTests()
+	{
+		SortedSet<string> set = new SortedSet<string>(StringComparer.Ordinal);
+		foreach (string project in OtherTestProjects)
+		{
+			string dir = Repo.Full("tests/" + project);
+			if (!Directory.Exists(dir))
+			{
+				continue;
+			}
+			foreach (string file in Directory.GetFiles(dir, "*.cs", SearchOption.AllDirectories).OrderBy(f => f, StringComparer.Ordinal))
+			{
+				if (file.Contains(System.IO.Path.DirectorySeparatorChar + "obj" + System.IO.Path.DirectorySeparatorChar) || file.Contains(System.IO.Path.DirectorySeparatorChar + "bin" + System.IO.Path.DirectorySeparatorChar))
+				{
+					continue;
+				}
+				string text = File.ReadAllText(file);
+				Match ns = Regex.Match(text, @"^namespace\s+([\w.]+)\s*;", RegexOptions.Multiline | RegexOptions.CultureInvariant);
+				if (!ns.Success)
+				{
+					continue;
+				}
+				string cls = null;
+				bool pending = false;
+				foreach (string raw in text.Split('\n'))
+				{
+					string line = raw.Trim();
+					Match c = Regex.Match(line, @"^(?:public|internal)\s+(?:sealed\s+|static\s+|abstract\s+)*class\s+(\w+)", RegexOptions.CultureInvariant);
+					if (c.Success)
+					{
+						cls = c.Groups[1].Value;
+						pending = false;
+						continue;
+					}
+					if (line.StartsWith("[Fact", StringComparison.Ordinal) || line.StartsWith("[Theory", StringComparison.Ordinal) || (line.StartsWith("[", StringComparison.Ordinal) && (line.Contains("Fact]") || line.Contains("Fact,") || line.Contains("Theory]") || line.Contains("Theory,"))))
+					{
+						pending = true;
+						continue;
+					}
+					if (pending)
+					{
+						Match m = Regex.Match(line, @"^public\s+(?:async\s+)?(?:void|Task)\s+(\w+)\s*\(", RegexOptions.CultureInvariant);
+						if (m.Success && cls != null)
+						{
+							set.Add(ns.Groups[1].Value + "." + cls + "." + m.Groups[1].Value);
+							pending = false;
+						}
+						else if (!line.StartsWith("[", StringComparison.Ordinal) && line.Length > 0)
+						{
+							pending = false;
+						}
+					}
+				}
+			}
+		}
+		return set;
+	}
+
+	/// <summary>Every public test method of the suite as Namespace.Class.Method (nested classes use +), the tests of the other test projects included.</summary>
 	internal static SortedSet<string> AllTests()
 	{
 		SortedSet<string> all = new SortedSet<string>(StringComparer.Ordinal);
+		all.UnionWith(OtherProjectTests());
 		foreach (Type t in typeof(TraceabilityGateTests).Assembly.GetTypes())
 		{
 			if (t.Namespace == null || !t.Namespace.StartsWith("Terra.Tests", StringComparison.Ordinal))

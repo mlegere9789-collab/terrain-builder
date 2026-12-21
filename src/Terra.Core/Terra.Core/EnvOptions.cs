@@ -46,6 +46,12 @@ public sealed class EnvOptions
 	/// <summary>Work only from the copies saved on this computer; overrides the consent.</summary>
 	public bool OfflineMode { get; set; }
 
+	/// <summary>
+	/// Fetch the site data (soil, weather, climate, hazards, time zone) and write the site report right after each successful build, without running TerrainReport.
+	/// Off until the person agrees once (the window that asks sets this and <see cref="OnlineConsent"/>; both stay visible in the settings and can be switched off there).
+	/// </summary>
+	public bool AutoFetch { get; set; }
+
 	public EnvPlaceMode PlaceMode { get; set; }
 
 	/// <summary>Degrees north, used when PlaceMode is Manual.</summary>

@@ -10,10 +10,10 @@ public sealed class Projection
 {
 	private readonly MapProjection _core;
 
-	public static readonly string[] SupportedMethods = new string[17]
+	public static readonly string[] SupportedMethods = new string[18]
 	{
 		"utm", "tmerc", "lcc", "merc", "webmerc", "laea", "aea", "stere", "sterea", "somerc",
-		"eqc", "cea", "cass", "omerc", "krovak", "poly", "eqearth"
+		"eqc", "cea", "cass", "omerc", "krovak", "poly", "eqearth", "col_urban"
 	};
 
 	public string Method { get; }
@@ -159,6 +159,9 @@ public sealed class Projection
 			break;
 		case "eqearth":
 			core = new EqualEarth(el);
+			break;
+		case "col_urban":
+			core = new ColombiaUrban(el, num, Has(p, "h_0") ? p["h_0"] : 0.0);
 			break;
 		case "omerc":
 		{

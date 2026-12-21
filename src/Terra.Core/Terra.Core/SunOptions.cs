@@ -26,6 +26,15 @@ public enum SunSurfaces
 	All,
 }
 
+/// <summary>The renderer that makes the pictures of a light series (ADD3, fix round O).</summary>
+public enum SunSeriesRenderer
+{
+	/// <summary>The renderer of the Rhino document (Render command, then the render window is saved).</summary>
+	Rhino,
+	/// <summary>The Terra path tracer (CPU): no Rhino renderer, plug-in or licence is needed; the sky and sun are those of the place and the moment, trees and snow follow the season.</summary>
+	Terra
+}
+
 /// <summary>How the pictures of a light series are chosen (mirrors Terra.Sun.SeriesKind).</summary>
 public enum SunSeriesKind
 {
@@ -129,6 +138,9 @@ public sealed class SunOptions
 
 	/// <summary>Clock times of a ClockTimes series, separated by commas, for example 09:00,12:00,18:30.</summary>
 	public string SeriesTimes { get; set; } = "09:00,12:00,15:00,18:00";
+
+	/// <summary>Which renderer makes the pictures of a series: the one of Rhino (default) or the Terra path tracer, which works without Rhino's own renderer.</summary>
+	public SunSeriesRenderer SeriesRenderer { get; set; }
 
 	/// <summary>Width in pixels of the pictures of a series.</summary>
 	public int ImageWidth { get; set; } = 1600;

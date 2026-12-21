@@ -109,7 +109,7 @@ public sealed class IntentEngine
 		foreach (string id in r.Unavailable.Distinct())
 		{
 			NotYetOp stub = Registry.Find(id) as NotYetOp;
-			parts.Add(stub != null ? stub.Honest() : new Bilingual(id + " is not available yet.", id + " n'est pas encore disponible."));
+			parts.Add(stub != null ? stub.Honest() : new Bilingual(id + " is not available in this session.", id + " n'est pas disponible dans cette session."));
 		}
 		return Bilingual.Join(" ", parts);
 	}

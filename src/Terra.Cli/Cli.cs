@@ -334,6 +334,9 @@ internal static class Cli
 			case "height":
 				result = GeoCli.Height(a);
 				break;
+			case "grids":
+				result = GridsCli.Run(a);
+				break;
 			case "datumnotes":
 				result = GeoCli.DatumNotesCmd(a);
 				break;
@@ -515,7 +518,7 @@ internal static class Cli
 	private static int Prof()
 	{
 		int num = 201;
-		GridInfo info = new GridInfo(1059000.0, 6306000.0, 0.5, -0.5, num, num, -9999f, "EPSG:2154", "EPSG:5720");
+		GridInfo info = new GridInfo(500000.0, 5700000.0, 0.5, -0.5, num, num, -9999f, "EPSG:32631", "");
 		float[] array = new float[(long)num * (long)num];
 		for (int i = 0; i < num; i++)
 		{
@@ -579,7 +582,7 @@ internal static class Cli
 			Console.WriteLine(item.Key);
 			foreach (IngestItem item2 in item.OrderBy<IngestItem, string>((IngestItem i) => i.Path, StringComparer.Ordinal))
 			{
-				Console.WriteLine(System.FormattableString.Invariant($"   {item2.Kind,-10} {Path.GetFileName(item2.Path)}  (") + ((double)item2.Bytes / 1000000.0).ToString("F2", Terra.Core.FrFormat.RunCulture) + (Localization.French ? " Mo" : " MB") + System.FormattableString.Invariant($")  {item2.Note}"));
+				Console.WriteLine(System.FormattableString.Invariant($"   {Terra.IO.IngestNotes.KindName(item2.Kind, Localization.French),-10} {Path.GetFileName(item2.Path)}  (") + ((double)item2.Bytes / 1000000.0).ToString("F2", Terra.Core.FrFormat.RunCulture) + (Localization.French ? " Mo" : " MB") + System.FormattableString.Invariant($")  {Terra.IO.IngestNotes.ForDisplay(item2.Note, Localization.French)}"));
 			}
 		}
 		Console.WriteLine();
@@ -624,7 +627,7 @@ internal static class Cli
 				{
 					continue;
 				}
-				GridInfo info = new GridInfo((double)i * 1000.0, (double)num3 * 1000.0, 0.5, -0.5, num, num, -9999f, "EPSG:2154", "EPSG:5720");
+				GridInfo info = new GridInfo((double)i * 1000.0, (double)num3 * 1000.0, 0.5, -0.5, num, num, -9999f, "EPSG:32631", "");
 				float[] array = new float[(long)num * (long)num];
 				for (int j = 0; j < num; j++)
 				{
@@ -840,17 +843,17 @@ internal static class Cli
 		bool ok = true;
 		(string, Func<double, double, double>)[] array = new(string, Func<double, double, double>)[4]
 		{
-			("plane", (double x, double y) => 10.0 + 0.1 * (x - 1059000.0)),
-			("paraboloid", (double x, double y) => 5.0 + 0.002 * ((x - 1059025.0) * (x - 1059025.0) + (y - 6305975.0) * (y - 6305975.0))),
-			("sinusoid", (double x, double y) => 20.0 + 4.0 * Math.Sin((x - 1059000.0) * 0.2) * Math.Cos((y - 6306000.0) * 0.15)),
-			("saddle", (double x, double y) => 10.0 + 0.003 * ((x - 1059025.0) * (x - 1059025.0) - (y - 6305975.0) * (y - 6305975.0)))
+			("plane", (double x, double y) => 10.0 + 0.1 * (x - 500000.0)),
+			("paraboloid", (double x, double y) => 5.0 + 0.002 * ((x - 500025.0) * (x - 500025.0) + (y - 5699975.0) * (y - 5699975.0))),
+			("sinusoid", (double x, double y) => 20.0 + 4.0 * Math.Sin((x - 500000.0) * 0.2) * Math.Cos((y - 5700000.0) * 0.15)),
+			("saddle", (double x, double y) => 10.0 + 0.003 * ((x - 500025.0) * (x - 500025.0) - (y - 5699975.0) * (y - 5699975.0)))
 		};
 		for (int i = 0; i < array.Length; i++)
 		{
 			(string, Func<double, double, double>) tuple = array[i];
 			string item = tuple.Item1;
 			Func<double, double, double> item2 = tuple.Item2;
-			GridInfo info = new GridInfo(1059000.0, 6306000.0, 0.5, -0.5, 101, 101, -9999f, "EPSG:2154", "EPSG:5720");
+			GridInfo info = new GridInfo(500000.0, 5700000.0, 0.5, -0.5, 101, 101, -9999f, "EPSG:32631", "");
 			float[] array2 = new float[10201];
 			for (int j = 0; j < 101; j++)
 			{
@@ -913,7 +916,7 @@ internal static class Cli
 		int[] array = new int[6] { 101, 201, 301, 501, 1001, 2001 };
 		foreach (int num in array)
 		{
-			GridInfo info = new GridInfo(1059000.0, 6306000.0, 0.5, -0.5, num, num, -9999f, "EPSG:2154", "EPSG:5720");
+			GridInfo info = new GridInfo(500000.0, 5700000.0, 0.5, -0.5, num, num, -9999f, "EPSG:32631", "");
 			float[] array2 = new float[(long)num * (long)num];
 			for (int j = 0; j < num; j++)
 			{

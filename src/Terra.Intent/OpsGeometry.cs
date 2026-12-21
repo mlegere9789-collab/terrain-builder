@@ -83,6 +83,11 @@ public sealed class RotateToPeersOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
+		if (c.Has("turn", "switch") && c.Has("on", "off") && !c.Quantities.Any(q => q.Kind == UnitKind.Angle))
+		{
+			// "turn the solid on", "switch the grid off": a switch, not a rotation
+			return null;
+		}
 		bool line = c.HasPhrase("line up") || c.HasPhrase("line it up") || c.HasPhrase("lined up") || c.HasPhrase("in line") || c.HasPhrase("dans l alignement") || c.HasPhrase("en ligne avec") || c.HasPhrase("dans le prolongement");
 		bool align = OpHelp.HasAny(c, Lex.VerbAlign) && !c.Has("lines") || c.Has("straighten", "redresse", "parallel", "parallele", "paralleles", "alignement");
 		bool others = OpHelp.HasAny(c, Lex.NounOthers) || c.Has("fence", "cloture", "posts", "poteaux", "panels", "panneaux", "peers", "neighbours", "neighbors");
@@ -218,6 +223,11 @@ public sealed class RotateOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
+		if (c.Has("turn", "switch") && c.Has("on", "off") && !c.Quantities.Any(q => q.Kind == UnitKind.Angle))
+		{
+			// "turn the solid on", "switch the grid off": a switch, not a rotation
+			return null;
+		}
 		bool verb = c.Has("rotate", "spin", "pivot", "pivote", "pivoter", "tourne", "tourner", "turn", "tournez", "pivotez");
 		if (!verb || c.Has("face", "facing", "regarde", "regardent", "texture", "motif", "pattern") || c.Has("person", "personne", "tree", "arbre", "sun", "soleil"))
 		{
