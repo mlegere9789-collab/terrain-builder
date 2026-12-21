@@ -9,12 +9,11 @@ namespace Terra.Tests.FixF;
 /// <summary>Shared helpers of the QC-3 fix tests: run the terra command in-process, write small grids and jobs.</summary>
 internal static class TestKit
 {
-	private static readonly object Gate = new object();
 
 	/// <summary>Runs <c>terra args</c> in this process; returns the exit code and what was written to stdout and stderr.</summary>
 	public static (int code, string output, string error) RunTerra(bool french, params string[] args)
 	{
-		lock (Gate)
+		lock (Terra.Tests.FixM.ConsoleGate.Lock)
 		{
 			TextWriter oldOut = Console.Out;
 			TextWriter oldErr = Console.Error;

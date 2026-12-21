@@ -200,6 +200,22 @@ public sealed class E57PointCloud : ScannedPointCloud
 			}
 			byte[] array2 = new byte[num3];
 			ReadLogical(fileStream, Logical(num2), array2, 0, (int)num3);
+			// the XML of an E57 file is about 8 levels deep; a section nested far deeper takes the LINQ to XML loader longer than anyone waits (100,000 levels did not finish in 20 s),
+			// so a linear pass over it refuses such a section first
+			using (XmlReader depthScan = XmlReader.Create(new MemoryStream(array2), new XmlReaderSettings
+			{
+				DtdProcessing = DtdProcessing.Prohibit,
+				XmlResolver = null
+			}))
+			{
+				while (depthScan.Read())
+				{
+					if (depthScan.Depth > 64)
+					{
+						throw new TerraException(Messages.E101(base.Path + ": the E57 XML section is nested more than 64 levels deep"));
+					}
+				}
+			}
 			XDocument xDocument;
 			using (XmlReader reader = XmlReader.Create(new MemoryStream(array2), new XmlReaderSettings
 			{

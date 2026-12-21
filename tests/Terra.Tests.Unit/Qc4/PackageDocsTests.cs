@@ -151,9 +151,14 @@ public sealed class PackageDocsTests
 		bool was = Localization.French;
 		try
 		{
-			Console.SetOut(new StringWriter());
-			int code = global::Cli.Run(new[] { "package", "docs", "--out", dir });
-			Console.SetOut(oldOut);
+			int code;
+			lock (Terra.Tests.FixM.ConsoleGate.Lock)
+			{
+				oldOut = Console.Out;
+				Console.SetOut(new StringWriter());
+				try { code = global::Cli.Run(new[] { "package", "docs", "--out", dir }); }
+				finally { Console.SetOut(oldOut); }
+			}
 			Assert.Equal(0, code);
 			foreach (string f in new[] { "README.md", "README.fr.md", "manifest.yml", "manual.en.html", "manual.fr.html" })
 			{
@@ -162,15 +167,18 @@ public sealed class PackageDocsTests
 			Assert.Contains("Terrain Builder " + Version, File.ReadAllText(Path.Combine(dir, "manual.en.html")));
 			Assert.DoesNotContain("\r\n", File.ReadAllText(Path.Combine(dir, "README.md")));
 			string manualOut = Path.Combine(dir, "m.html");
-			Console.SetOut(new StringWriter());
-			Assert.Equal(0, global::Cli.Run(new[] { "manual", "--lang", "en", "--out", manualOut }));
-			Console.SetOut(oldOut);
+			lock (Terra.Tests.FixM.ConsoleGate.Lock)
+			{
+				TextWriter keep = Console.Out;
+				Console.SetOut(new StringWriter());
+				try { Assert.Equal(0, global::Cli.Run(new[] { "manual", "--lang", "en", "--out", manualOut })); }
+				finally { Console.SetOut(keep); }
+			}
 			Assert.Contains("Terrain Builder " + Version, File.ReadAllText(manualOut));
 			Assert.DoesNotContain("Terrain Builder 1.0.0", File.ReadAllText(manualOut));
 		}
 		finally
 		{
-			Console.SetOut(oldOut);
 			Localization.French = was;
 			try { Directory.Delete(dir, true); } catch (IOException) { }
 		}
