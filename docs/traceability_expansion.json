@@ -7610,6 +7610,7 @@
     "Terra.Tests.FixT.FixTInflateTests.ImageTiff_AHalfMegabyteStripThatClaimsHalfAGigabyte_IsRefusedWhenAWindowIsRead",
     "Terra.Tests.FixT.FixTInflateTests.ImageTiff_AWholeImageOfMoreThanAFileMayUse_IsNotAllocatedFromAHeader",
     "Terra.Tests.FixT.FixTInflateTests.Laz_ABlockThatClaimsMorePointsThanItsBytesCanHold_IsRefusedBeforeItsOutputIsAllocated",
+    "Terra.Tests.FixT.FixTInflateTests.Laz_AChunkTableThatClaimsBillionsOfChunksIsRefusedBeforeItsListIsFilled",
     "Terra.Tests.FixT.FixTInflateTests.Package_AnArchiveWhoseEntriesExpandBeyondWhatThePackageMayHold_IsAFindingNotAMemoryError",
     "Terra.Tests.FixT.FixTInflateTests.Png_ASmallFileThatDeclaresTwelveThousandSquarePixels_IsRefusedByTheDecoderOfTheDocuments",
     "Terra.Tests.FixT.FixTInflateTests.Png_AnOrdinaryImageIsStillDecoded",

@@ -9,6 +9,7 @@ using Terra.Geodesy;
 using Terra.IO;
 using Terra.IO.Imaging;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Terra.Tests.FixT;
 
@@ -22,7 +23,20 @@ public sealed class FixTInflateTests : IDisposable
 	private readonly string _dir = Path.Combine(Path.GetTempPath(), "terra-fixt-inflate-" + Guid.NewGuid().ToString("N").Substring(0, 8));
 	private const long Mb = 1024 * 1024;
 
-	public FixTInflateTests() { Directory.CreateDirectory(_dir); }
+	private readonly ITestOutputHelper _o;
+
+	public FixTInflateTests(ITestOutputHelper o)
+	{
+		_o = o;
+		Directory.CreateDirectory(_dir);
+	}
+
+	/// <summary>The reading thread allocated less than <paramref name="limitMb"/> MB; the number is printed (it is the figure of docs/FIXT.md).</summary>
+	private void Check(long allocated, long limitMb, string what = "")
+	{
+		_o.WriteLine("ALLOCATED " + (allocated / Mb) + " MB (limit " + limitMb + " MB) " + what);
+		Assert.True(allocated < limitMb * Mb, "allocated " + allocated / Mb + " MB");
+	}
 
 	public void Dispose()
 	{
@@ -105,7 +119,7 @@ public sealed class FixTInflateTests : IDisposable
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.False(m.Report.Valid);
 		Assert.Contains(m.Report.Errors, e => e.Contains("decompression bomb"));
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	[Fact]
@@ -208,7 +222,7 @@ public sealed class FixTInflateTests : IDisposable
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.NotNull(caught);
 		Assert.Contains("decompression bomb", caught.Message);
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	[Fact]
@@ -221,7 +235,7 @@ public sealed class FixTInflateTests : IDisposable
 		var ex = Assert.Throws<CrsException>(() => HeightGrid.FromGeoTiff(p, "EPSG:5773", "bomb"));
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.Contains("decompression bomb", ex.Message);
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	[Fact]
@@ -241,7 +255,7 @@ public sealed class FixTInflateTests : IDisposable
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.NotNull(caught);
 		Assert.Contains("decompression bomb", caught.Message);
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	[Fact]
@@ -255,7 +269,7 @@ public sealed class FixTInflateTests : IDisposable
 		var ex = Assert.Throws<TerraException>(() => Raster.ReadAll(s));
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.Contains("whole image", ex.Message);
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	// ---- PNG ------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -292,7 +306,7 @@ public sealed class FixTInflateTests : IDisposable
 		var ex = Assert.Throws<InflateLimitException>(() => PngDecoder.Decode(png));
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.Contains("decompression bomb", ex.Message);
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	[Fact]
@@ -319,7 +333,7 @@ public sealed class FixTInflateTests : IDisposable
 		}
 		catch (Exception ex) when (ex is TerraException || ex is InvalidDataException || ex is IOException) { }
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 	}
 
 	// ---- 3MF ------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -360,7 +374,7 @@ public sealed class FixTInflateTests : IDisposable
 		long before = GC.GetAllocatedBytesForCurrentThread();
 		var ex = Assert.Throws<TerraException>(() => ThreeMfFormat.Read(p));
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-		Assert.True(allocated < 200 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 200);
 		Assert.Contains("3dmodel", ex.Message);
 	}
 
@@ -409,6 +423,19 @@ public sealed class FixTInflateTests : IDisposable
 	}
 
 	[Fact]
+	public void Laz_AChunkTableThatClaimsBillionsOfChunksIsRefusedBeforeItsListIsFilled()
+	{
+		byte[] table = new byte[64];
+		BitConverter.GetBytes(0u).CopyTo(table, 0);
+		BitConverter.GetBytes(4_000_000_000u).CopyTo(table, 4);
+		long before = GC.GetAllocatedBytesForCurrentThread();
+		var ex = Assert.Throws<InvalidDataException>(() => Terra.IO.Laz.LazChunkDecoder.ReadChunkTable(new Terra.IO.Laz.LazVlr(), table, 100, 1_000_000));
+		Assert.Contains("claims 4000000000 chunks", ex.Message);
+		Assert.True(GC.GetAllocatedBytesForCurrentThread() - before < 10 * Mb);
+		Assert.Equal(4194304u, Terra.IO.Laz.LazChunkDecoder.MaxChunks);
+	}
+
+	[Fact]
 	public void Package_AnArchiveWhoseEntriesExpandBeyondWhatThePackageMayHold_IsAFindingNotAMemoryError()
 	{
 		string p = Path.Combine(_dir, "pkg-1.0.0-rh8_0-any.yak");
@@ -426,7 +453,7 @@ public sealed class FixTInflateTests : IDisposable
 		Terra.Install.PackageReport report = Terra.Install.PackageChecker.Check(p);
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 		Assert.Contains(report.Findings, f => f.Code == "P17");
-		Assert.True(allocated < 400 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 400);
 	}
 
 	[Fact]
@@ -442,7 +469,7 @@ public sealed class FixTInflateTests : IDisposable
 		long before = GC.GetAllocatedBytesForCurrentThread();
 		Assert.Throws<TerraException>(() => Terra.City.CityStoreCodec.Unpack(text));
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-		Assert.True(allocated < 250 * Mb, "allocated " + allocated / Mb + " MB");
+		Check(allocated, 250);
 	}
 
 	[Fact]
@@ -461,7 +488,7 @@ public sealed class FixTInflateTests : IDisposable
 		var res = new IngestResult();
 		Ingest.ExtractZip(zipPath, Path.Combine(_dir, "cache"), res);
 		long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-		Assert.True(allocated < 50 * Mb, "allocated " + allocated / Mb + " MB to extract 80 MB");
+		Check(allocated, 50, "extracting 80 MB");
 		Assert.Single(res.Zips);
 		Assert.Equal(80L * Mb, res.Zips[0].UncompressedBytes);
 	}

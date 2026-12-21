@@ -176,6 +176,9 @@ public static class LazChunkDecoder
 		}
 	}
 
+	/// <summary>The most chunks a table may list: 4,194,304 chunks of the usual 50,000 points are 200 billion points, far beyond any file; the list of them takes about 100 MB.</summary>
+	public const uint MaxChunks = 4194304u;
+
 	public static List<ChunkEntry> ReadChunkTable(LazVlr vlr, byte[] tableBytes, long firstChunkOffset, long totalPoints)
 	{
 		if (tableBytes.Length < 8)
@@ -183,6 +186,11 @@ public static class LazChunkDecoder
 			throw new InvalidDataException("LAZ chunk table is truncated");
 		}
 		uint num = BinaryPrimitives.ReadUInt32LittleEndian(tableBytes.AsSpan(4));
+		// the count is a field of the file: an adaptive arithmetic decoder can give many entries per byte, so a table that claims billions would fill the list until memory ends (QC10-05)
+		if (num > MaxChunks)
+		{
+			throw new InvalidDataException("the LAZ chunk table claims " + num.ToString(System.Globalization.CultureInfo.InvariantCulture) + " chunks (the most that is read is " + MaxChunks.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")");
+		}
 		ArithmeticDecoder arithmeticDecoder = new ArithmeticDecoder(tableBytes, 8, tableBytes.Length);
 		arithmeticDecoder.ReadInitBytes();
 		IntegerDecompressor integerDecompressor = new IntegerDecompressor(32u, 2u).Init();
