@@ -29,6 +29,14 @@ Tested here (Linux, no internet, throwaway keys, nothing is a trust claim):
 
 Not tested, nowhere: anything on Windows (`package.ps1`, Git Bash, `signtool`, the `sign` tool, `signtool verify`, `Get-AuthenticodeSignature`, what Windows says about the zip), the workflow on GitHub itself, any real certificate or real Azure, DigiCert or SSL.com service, any real timestamp server, the placeholder-token route with the real proxy of the assistant's environment, SmartScreen, Smart App Control and App Control. These are in the guides as such; CO-96 and CO-97 and the Windows job of the workflow are how they get tested.
 
+## What was run (all on the final tree except where said)
+
+- `dotnet test tests/Terra.Tests.Unit` with `TERRA_JSIGN_JAR` set and PyYAML installed (so the end-to-end signing test and the workflow-steps test ran): 8,746 passed, 0 failed, 0 skipped (12 min 42 s). 57 of these are the tests of this round (`tests/Terra.Tests.Unit/FixW`).
+- `scripts/test-net48.sh` (the same unit tests against the net48 builds of the libraries): 8,746 passed, 0 failed, 0 skipped (35 min), run on the tree before the last commit (which only added two key-store shapes to `scripts/test-signing.sh` and two sentences to the guide).
+- Golden 93, Property 28, Rhino 11: all passed.
+- `scripts/package.sh` three times: twice unsigned (identical: zip `c9be3c0d7e7e2d927dd6f21cf026566292ceaf543b6b37e81bdedcb9033a2c37`, yak = rhi `c3d0f2cae1af4dab12308cb1ccbaf05815b19e127e2e638776e5004919cdc825`, `SHA256SUMS.txt` of the folder `dd443a47009144746d91112ac4d313a3d49c77a285586c798c630917c6dfb35f`, all 180 files of `dist/`), once signed (release mode, `--require-signed`, a throwaway authority and timestamp server).
+- The mutations of the review on the real built folder with the real `terra package check-folder`: a changed first character of SHA256SUMS.txt, a deleted SHA256SUMS.txt, an extra file, a deleted LICENSE, a deleted `net7.0/Terra.Sun.dll`, a deleted runtime notice file: each exits 2 with its own F-code.
+
 ## What the owner must do
 
 1. Get a certificate that Windows trusts (`docs/SIGNING_SETUP.md` section 2: Microsoft's Artifact Signing if open to you, or a cloud signing service of a certificate authority).
