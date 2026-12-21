@@ -31,7 +31,7 @@ public class GeodesySweep
         catch (TargetInvocationException e) { var x = e.InnerException; return "EX " + x.GetType().FullName + ": " + x.Message; }
     }
 
-    [Fact]
+    [DiffFact]
     public void EveryRegistryCrsConvertsToWgs84AndBackIdentically()
     {
         var mo = Sides.Orig.Type("Terra.Geodesy", "Terra.Geodesy.ModelCrs"); var mn = Sides.New.Type("Terra.Geodesy", "Terra.Geodesy.ModelCrs");
@@ -89,7 +89,7 @@ public class GeodesySweep
         var raw = problems.Count; problems = IntentionalDiffs.Filter(problems);
         var summary = $"CRS sweep: {all.Count} registry entries, {total} points, with no difference at all {same}, both sides refuse the same way {errorsBothSides} operations; classes of difference {raw}: " + string.Join("; ", classes.Select(kv => kv.Key + " = " + kv.Value.Count)) + $"; not allow-listed {problems.Count}";
         _o.WriteLine(summary);
-        var outDir = Path.Combine(Repo.Root, "tests", "out"); Directory.CreateDirectory(outDir);
+        var outDir = Repo.OutDir;
         File.WriteAllText(Path.Combine(outDir, "geodesy-sweep.txt"), summary + "\n" + string.Join("\n", problems.Select(p => p.ToString())));
         Assert.True(problems.Count == 0, summary + "\n" + string.Join("\n", problems.Take(30).Select(p => p.ToString())));
     }

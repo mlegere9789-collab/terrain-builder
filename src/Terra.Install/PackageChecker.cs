@@ -36,7 +36,7 @@ public static class PackageChecker
 
 	public const long MaxBytes = 400L * 1024 * 1024;
 
-	public static PackageReport Check(string path, bool forPublishing = false, IEnumerable<string> requiredRuntimes = null)
+	public static PackageReport Check(string path, bool forPublishing = false, IEnumerable<string> requiredRuntimes = null, bool requireSigned = false, bool requireSbom = false)
 	{
 		List<PackageFinding> f = new List<PackageFinding>();
 		YakManifest manifest = null;
@@ -175,7 +175,9 @@ public static class PackageChecker
 					f.Add(new PackageFinding(true, "P05", "listed in SHA256SUMS but not in the package: " + missing));
 				}
 			}
-			CheckSigning(bytes, f);
+			CheckSigning(bytes, f, requireSigned);
+			// P15/P16: the software bill of materials is in the package and describes exactly the program files that are in it (it is also listed in SHA256SUMS like every file)
+			f.AddRange(SbomChecker.Check(bytes, "P15", "P16", strictBothWays: false, requireSbom: requireSbom));
 			if (manifest != null && manifest.Icon.Length > 0 && !names.Contains(manifest.Icon))
 			{
 				f.Add(new PackageFinding(true, "P10", "the manifest names the icon " + manifest.Icon + " but it is not in the package"));
@@ -206,7 +208,7 @@ public static class PackageChecker
 	/// P11: the signing record exists and is true. P12 (error): the record says "signed" for a file that carries no signature block, or the other way round. P13 (warning): some
 	/// Terra program files are unsigned, so a computer that enforces App Control for Business (signed code only) will refuse the package; the finding says so plainly and never says "signed" for what is not.
 	/// </summary>
-	private static void CheckSigning(Dictionary<string, byte[]> bytes, List<PackageFinding> f)
+	private static void CheckSigning(Dictionary<string, byte[]> bytes, List<PackageFinding> f, bool requireSigned)
 	{
 		List<PackageSigning.Record> actual = PackageSigning.Inspect(bytes.Where(x => x.Key != PackageBuilder.SumsName));
 		byte[] sb;
@@ -252,7 +254,8 @@ public static class PackageChecker
 		}
 		if (actual.Any(a => a.State == PackageSigning.Unsigned))
 		{
-			f.Add(new PackageFinding(false, "P13", PackageSigning.Summary(actual, false)));
+			// a release that must be signed (terra package check --require-signed) fails here; an ordinary developer build only says so
+			f.Add(new PackageFinding(requireSigned, "P13", PackageSigning.Summary(actual, false)));
 		}
 		else if (actual.Count > 0)
 		{

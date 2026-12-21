@@ -8,7 +8,12 @@ What runs here, how, and what each guard protects. Rhino never runs in this repo
 |---|---|
 | The unit suite (net8.0 host, the libraries built for net7.0) | `dotnet test tests/Terra.Tests.Unit -c Release` |
 | The same suite against the **net48 builds** of every library | `scripts/test-net48.sh` |
-| The offline package, checked | `scripts/package.sh` (then `rm -rf dist`) |
+| The offline package, checked | `scripts/package.sh` (then `rm -rf dist`); a release: `scripts/package.sh --release --manifest-url https://... --require-signed` (`docs/SIGNING_SETUP.md`) |
+| The differential suite (the recovered 1.0.0 binaries against the rebuilt tree), part of the solution | `dotnet test Terrain.sln` runs it; alone: `dotnet test tests/Terra.Tests.Differential -c Release`; it skips with a message when `recovered_binaries_1.0.0` is absent or `TERRA_SKIP_DIFFERENTIAL=1`; strict mode and regeneration of its allow-list: `tests/Terra.Tests.Differential/IntentionalDiffs.md` |
+| The performance budgets of plan 10.3 | CI sizes: the tests of `FixN/AcceptanceThresholdTests.cs`; the plan's large sizes: `dotnet run --project tests/Terra.Bench -c Release -- --full` (about ten minutes; exit code 3 when a budget is breached); numbers: `docs/ACCEPTANCE_THRESHOLDS.md` |
+| The independent numpy reference | `python3 -I tests/Terra.RefPy/run_reference.py --terra "dotnet src/Terra.Cli/bin/Release/net8.0/terra.dll"`; run by `FixN/RefPyTests.cs` when `python3` with numpy is on the PATH (or `TERRA_PYTHON`), skipped with a message otherwise; `tests/Terra.RefPy/README.md` |
+| The signing plumbing, end to end with a throwaway certificate | `TERRA_JSIGN_JAR=/path/jsign-7.1.jar scripts/test-signing.sh` (needs Java, openssl, python3); the same test runs from `FixN/SigningAndReleaseTests.cs` when `TERRA_JSIGN_JAR` is set |
+| The plan traceability matrix | `python3 scripts/gen_plan_traceability.py` writes `docs/traceability.json` and `docs/TRACEABILITY.md`; the gate is `FixN/PlanTraceabilityGateTests.cs` |
 
 `dotnet build Terrain.sln -c Release --disable-build-servers -m:1` builds everything; run one dotnet process at a time.
 

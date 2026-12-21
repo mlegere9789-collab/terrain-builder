@@ -23,6 +23,7 @@ ship: PROVENANCE.md
 ship: PROVIDER-NOTICES.md
 ship: RENDER.md
 ship: RHINO_VERIFICATION.md
+ship: SIGNING_SETUP.md
 ship: THIRD-PARTY-NOTICES.md
 ship: THIRD-PARTY-NOTICES.AnyPlace.md
 ship: recovered_1.0.0/CRS_ACCURACY.md
@@ -62,3 +63,5 @@ internal: recovered_1.0.0/integration/pipeline.md - historical note of a build b
 internal: recovered_1.0.0/integration/solids.md - historical note of a build branch of 1.0.0
 internal: recovered_1.0.0/integration/style.md - historical note of a build branch of 1.0.0
 internal: recovered_1.0.0/integration/tin.md - historical note of a build branch of 1.0.0
+internal: TRACEABILITY.md - which tests protect each requirement of the plan (generated from traceability.json)
+internal: ACCEPTANCE_THRESHOLDS.md - how the developers hold the plan's performance thresholds (benchmarks, measured misses)

@@ -8,15 +8,56 @@
 # and checks every one of them: yakcheck and rhicheck (terra package check: structure, manifest, checksums, safe paths, one .rhp per runtime),
 # packcheck (the offline folder and its zip: required files, every checksum of SHA256SUMS.txt, the zip holds the folder), and an install into a scratch folder.
 # <v> is the <Version> of Directory.Build.props, followed by the label <TerraVersionSuffix> in the folder and zip names.
-# Optional signing: TERRA_SIGN_CMD / TERRA_VERIFY_CMD (see scripts/sign_binaries.sh and docs/APP_CONTROL.md); without them the package is UNSIGNED and the checks say so. Nothing is downloaded; the manifest url stays a placeholder until the owner names the project page.
-# usage: scripts/package.sh [--no-build] [--keep]     (--keep leaves dist/ in place; without it the script is meant to be run, checked and followed by rm -rf dist)
+# and sbom.cdx.json (CycloneDX 1.5: name, version, SHA-256, licence and purpose of every program file and every library or data set of the third-party notices), made from the files
+# of the folder after signing, shipped in the folder, the zip, the .yak and the .rhi, listed in SHA256SUMS.txt and checked by `terra package check` (P15, P16) and `check-folder` (F12-F14).
+# Optional signing: set the environment of ONE route (TERRA_SIGN_ROUTE=signtool|artifact-signing|jsign, see scripts/sign_binaries.sh and docs/SIGNING_SETUP.md) or TERRA_SIGN_CMD / TERRA_VERIFY_CMD;
+# when one is set, a dry run signs a throwaway file BEFORE the long build and stops with a plain message if the command does not work. Without any, the package is UNSIGNED and the checks say so.
+# Nothing is downloaded. The manifest url (https://example.invalid/terrain-builder) is a clearly flagged PLACEHOLDER in a developer build; --release refuses to run without a real one.
+# usage: scripts/package.sh [--no-build] [--keep] [--release [--manifest-url https://...] [--require-signed]]
+#   --keep            leaves dist/ in place; without it the script is meant to be run, checked and followed by rm -rf dist
+#   --release         a package meant to leave the machine: needs a real manifest url (--manifest-url or TERRA_MANIFEST_URL, https, not the placeholder) and says so loudly if it is unsigned
+#   --manifest-url U  the project page written into manifest.yml, README and the .yak/.rhi manifest
+#   --require-signed  (with or without --release) the package check fails when any Terrain Builder program file is unsigned
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
-NOBUILD=0
-for arg in "$@"; do
-  case "$arg" in --no-build) NOBUILD=1;; --keep) ;; *) echo "unknown option $arg" >&2; exit 64;; esac
+NOBUILD=0; RELEASE=0; REQUIRE_SIGNED=0
+MANIFEST_URL="${TERRA_MANIFEST_URL:-}"
+PLACEHOLDER_URL="https://example.invalid/terrain-builder"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --no-build) NOBUILD=1;;
+    --keep) ;;
+    --release) RELEASE=1;;
+    --require-signed) REQUIRE_SIGNED=1;;
+    --manifest-url) shift; [ $# -gt 0 ] || { echo "package: --manifest-url needs an address (https://...)" >&2; exit 64; }; MANIFEST_URL="$1";;
+    --manifest-url=*) MANIFEST_URL="${1#--manifest-url=}";;
+    *) echo "unknown option $1" >&2; exit 64;;
+  esac
+  shift
 done
+if [ "$RELEASE" = 1 ]; then
+  REQUIRE_SIGNED=${REQUIRE_SIGNED}
+  case "$MANIFEST_URL" in
+    "") echo "package: --release needs the real project address for the manifest: give --manifest-url https://... or set TERRA_MANIFEST_URL. The address in a developer build is the placeholder $PLACEHOLDER_URL and must never be shipped. Nothing was built." >&2; exit 65;;
+    https://*) ;;
+    *) echo "package: the manifest address must start with https:// (got: $MANIFEST_URL). Nothing was built." >&2; exit 65;;
+  esac
+  case "$MANIFEST_URL" in
+    *example.invalid*|*example.com*|*example.org*|*localhost*|*127.0.0.1*) echo "package: the manifest address $MANIFEST_URL is a placeholder or a local address, not a real project page. Nothing was built." >&2; exit 65;;
+  esac
+fi
+if [ -z "$MANIFEST_URL" ]; then
+  MANIFEST_URL="$PLACEHOLDER_URL"
+  echo "package: DEVELOPER BUILD: the manifest address is the placeholder $PLACEHOLDER_URL (give --release --manifest-url https://... for a package that is to be shipped)."
+fi
+# the signing command is tried on a throwaway file now, before the long build: a wrong password, a missing tool or an unreachable timestamp server stops here, in seconds
+if [ -n "${TERRA_SIGN_ROUTE:-}" ] || [ -n "${TERRA_SIGN_CMD:-}" ]; then
+  bash "$(dirname "$0")/sign_binaries.sh" --check
+elif [ "$RELEASE" = 1 ]; then
+  echo "package: WARNING: this is a release build and no signing is configured (TERRA_SIGN_ROUTE / TERRA_SIGN_CMD): the program files will be UNSIGNED. See docs/SIGNING_SETUP.md." >&2
+  [ "$REQUIRE_SIGNED" = 0 ] || { echo "package: --require-signed was given and no signing is configured. Nothing was built." >&2; exit 65; }
+fi
 VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
 [ -n "$VERSION" ] || { echo "no <Version> in Directory.Build.props" >&2; exit 1; }
 SUFFIX=$(sed -n 's:.*<TerraVersionSuffix>\(.*\)</TerraVersionSuffix>.*:\1:p' Directory.Build.props | head -1)
@@ -72,7 +113,7 @@ if [ "${TERRA_NO_EXE:-0}" != 1 ]; then
   rm -rf "$WINPUB"
 fi
 # the texts at the root, generated from the current product: README.md and README.fr.md (version, platforms, network statement generated by Terra.Env.NetworkStatement), manifest.yml, manual.en.html, manual.fr.html
-dotnet "$OUT/cli/terra.dll" package docs --out "$OUT" --version "$VERSION"
+dotnet "$OUT/cli/terra.dll" package docs --out "$OUT" --version "$VERSION" --url "$MANIFEST_URL"
 # nothing stale may be at the root: the recovered first delivery said "IGN only", "working title" and its own version number
 for f in README.md README.fr.md manifest.yml manual.en.html manual.fr.html START_HERE.md START_HERE.fr.md; do
   for stale in "IGN only" "working title" "Working title" "example.invalid/terrain-builder-1" "Not built or tested for macOS" "no network access unless you use the optional download assistant"; do
@@ -83,11 +124,13 @@ done
 grep -qE "^version: '?$VERSION'?\s*$" "$OUT/manifest.yml" || { echo "package: manifest.yml does not carry version $VERSION" >&2; exit 2; }
 # the notices file is the one complete docs/THIRD-PARTY-NOTICES.md (copied above); the optional signing step runs before the checksums are written
 bash scripts/sign_binaries.sh "$OUT" "$OUT/net48" "$OUT/net7.0" "$OUT/net8.0" "$OUT/cli"
+# the software bill of materials, from the files as they are now (after signing) and from the notices; a shipped third-party file the notices do not describe stops the build
+dotnet "$OUT/cli/terra.dll" package sbom --folder "$OUT" --notices docs/THIRD-PARTY-NOTICES.md --version "$VERSION"
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS.txt | sort | xargs sha256sum > SHA256SUMS.txt )
 echo "package folder: $OUT ($(find "$OUT" -type f | wc -l) files)"
 TERRA="dotnet $OUT/cli/terra.dll"
 # Yak (.yak) and Rhino installer (.rhi) packages; the manifest url stays a placeholder until the owner names the project page
-$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --license "$OUT"/LICENSE --notices docs/THIRD-PARTY-NOTICES.md --docs "$OUT"/docs --start-here "$OUT"
+$TERRA package build --build-dir "$OUT" --version "$VERSION" --out dist --url "$MANIFEST_URL" --license "$OUT"/LICENSE --notices docs/THIRD-PARTY-NOTICES.md --sbom "$OUT"/sbom.cdx.json --docs "$OUT"/docs --start-here "$OUT"
 # the offline zip: the folder, in a fixed order, no extra file attributes
 # every entry gets the same fixed time (the yak and the rhi use 2026-01-01 too) so the zip is byte-identical from run to run; TZ=UTC because the zip format stores local time
 find "$OUT" -exec touch -h -d "2026-01-01 00:00:00 UTC" {} +
@@ -97,9 +140,10 @@ find "$OUT" -exec touch -h -d "2026-01-01 00:00:00 UTC" {} +
 # ---- checks
 # the .yak and the .rhi carry the LICENSE (terra package check reports P14 as an error when it is missing); the build is reproducible from a git clone and from a source archive (scripts/repro-check.sh)
 echo "== yakcheck and rhicheck"
-$TERRA package check "dist/$YAK" "dist/$RHI"
+SIGNFLAG=""; [ "$REQUIRE_SIGNED" = 1 ] && SIGNFLAG="--require-signed"
+$TERRA package check $SIGNFLAG "dist/$YAK" "dist/$RHI"
 echo "== packcheck: the offline folder"
-for f in LICENSE net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md README.fr.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md SHA256SUMS.txt; do
+for f in LICENSE sbom.cdx.json net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md README.fr.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md SHA256SUMS.txt; do
   [ -f "$OUT/$f" ] || { echo "packcheck: missing $f" >&2; exit 2; }
 done
 for lib in Core Sun Flora Plants Materials Figures City Env AnyPlace Render Intent; do

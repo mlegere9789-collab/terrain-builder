@@ -41,7 +41,7 @@ public static class OfflineFolderChecker
 	}
 
 	/// <summary>Checks the folder. <paramref name="requireExe"/>: terra.exe, the self-contained Windows program, must be there too (the guides say it is); false only when the build left it out on purpose.</summary>
-	public static List<PackageFinding> Check(string folder, IEnumerable<string> forbidden, bool requireExe = true)
+	public static List<PackageFinding> Check(string folder, IEnumerable<string> forbidden, bool requireExe = true, bool requireSbom = false)
 	{
 		List<PackageFinding> f = new List<PackageFinding>();
 		if (!Directory.Exists(folder))
@@ -71,6 +71,22 @@ public static class OfflineFolderChecker
 			{
 				f.Add(new PackageFinding(true, "F03", rel + " is a native program of the build machine (ELF or Mach-O): it runs on one operating system only and no guide documents it; ship the framework-dependent cli/terra.dll with the launchers"));
 			}
+		}
+		// F12/F13: the software bill of materials describes exactly the program files of the folder; F14: it is listed in SHA256SUMS.txt like every file
+		Dictionary<string, byte[]> sbomInput = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+		foreach (string path in files)
+		{
+			string rel = Relative(root, path);
+			if (rel == SbomWriter.FileName || SbomWriter.IsProgramFile(rel))
+			{
+				sbomInput[rel] = File.ReadAllBytes(path);
+			}
+		}
+		f.AddRange(SbomChecker.Check(sbomInput, "F12", "F13", strictBothWays: true, requireSbom: requireSbom));
+		string sums = Path.Combine(root, "SHA256SUMS.txt");
+		if (sbomInput.ContainsKey(SbomWriter.FileName) && File.Exists(sums) && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  ./" + SbomWriter.FileName, StringComparison.Ordinal) < 0 && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  " + SbomWriter.FileName, StringComparison.Ordinal) < 0)
+		{
+			f.Add(new PackageFinding(true, "F14", SbomWriter.FileName + " is not listed in SHA256SUMS.txt"));
 		}
 		foreach (string guide in GuidesThatNameTheEntry)
 		{

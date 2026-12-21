@@ -1,0 +1,2814 @@
+{
+ "version": 1,
+ "schema": 1,
+ "source": "docs/plan/Terrain_Plugin_Plan_1.pdf, feature tables of sections 6.1 to 6.16 (174 IDs; the IDs, priorities and titles are those of docs/recovered_1.0.0/PLAN_REQUIREMENTS_MATRIX.md)",
+ "gate": "tests/Terra.Tests.Unit/FixN/PlanTraceabilityGateTests.cs",
+ "ids": [
+  {
+   "id": "I-01",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Multi-file and folder import",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": [
+    "CO-7"
+   ]
+  },
+  {
+   "id": "I-02",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Content-based file detection",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": [],
+   "note": "the 14 golden tiles have no extension: the audit identifies them by content"
+  },
+  {
+   "id": "I-03",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Embedded georeference first",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]"
+   ],
+   "rhino": [],
+   "note": "the numpy reference writes its own GeoTIFFs; Terra places them from the embedded georeference"
+  },
+  {
+   "id": "I-04",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Tolerant IGN name parser",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": [],
+   "note": "no direct unit test of the name parser: the differential audit of the golden set reads names of the plan's layout (the missing tile is found from names)"
+  },
+  {
+   "id": "I-05",
+   "section": "6.1",
+   "priority": "S",
+   "title": "Sidecar JSON reader",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "I-06",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Product-type guard",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "I-07",
+   "section": "6.1",
+   "priority": "S",
+   "title": "Other raster formats",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": [],
+   "note": "float32 strip GeoTIFF written by the numpy reference is read exactly; the other formats are protected by the differential fuzz of the readers only"
+  },
+  {
+   "id": "I-08",
+   "section": "6.1",
+   "priority": "S",
+   "title": "Point-cloud input",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixF.PointsCliTests.*",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "I-09",
+   "section": "6.1",
+   "priority": "C",
+   "title": "IGN download assistant",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.AnyPlace.TileDownloaderTests.*",
+    "Terra.Tests.FixA.FixDownloadTests.*",
+    "Terra.Tests.Residuals.IgnDownloaderLimitTests.*"
+   ],
+   "rhino": [
+    "CO-44"
+   ]
+  },
+  {
+   "id": "I-10",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Checksums",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "I-11",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Windowed reading",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AStreamedMosaicOfThirtySixMillionNodesIsCountedExactly",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": [],
+   "note": "a 36-million-node mosaic is read window by window and counted exactly, in constant memory"
+  },
+  {
+   "id": "I-12",
+   "section": "6.1",
+   "priority": "C",
+   "title": "Recent sources and favorites",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [
+    "CO-47"
+   ],
+   "note": "RecentStore has no unit test of its own yet"
+  },
+  {
+   "id": "I-13",
+   "section": "6.1",
+   "priority": "M",
+   "title": "Duplicate and overlap detection",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "A-01",
+   "section": "6.2",
+   "priority": "M",
+   "title": "File integrity",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-02",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Embedded CRS present and recognized",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-03",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Vertical datum identified",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-04",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Grid step equal across tiles",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-05",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Placement agreement",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-06",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Raster type",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-07",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Grid alignment",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-08",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Missing tiles",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-09",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Overlap or duplicate nodes",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-10",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Seam continuity",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-11",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Nodata census",
+   "basis": [
+    "reference",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]"
+   ],
+   "rhino": [
+    "CO-45"
+   ],
+   "note": "the audit's nodata count equals the count in a numpy-written fixture (check A1)"
+  },
+  {
+   "id": "A-12",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Value sanity",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Global.AuditHeightRangeTests.*",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-13",
+   "section": "6.2",
+   "priority": "S",
+   "title": "Spike and pit detection",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-14",
+   "section": "6.2",
+   "priority": "S",
+   "title": "Water-surface check",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-15",
+   "section": "6.2",
+   "priority": "S",
+   "title": "Capture-date census",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-16",
+   "section": "6.2",
+   "priority": "M",
+   "title": "License and attribution",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Diff.CreditConsistencyTests.*",
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.*",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-17",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Memory and face estimates",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]"
+   ],
+   "rhino": [
+    "CO-48"
+   ],
+   "note": "the plan's +/-20 % memory and +/-30 % time (10.3); two adaptive cases are recorded as outside the bound in docs/ACCEPTANCE_THRESHOLDS.md"
+  },
+  {
+   "id": "A-18",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Rhino environment check",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ],
+   "note": "needs Rhino: the line is absent headless"
+  },
+  {
+   "id": "A-19",
+   "section": "6.2",
+   "priority": "S",
+   "title": "Document tolerance check",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ],
+   "note": "needs Rhino: the line is absent headless"
+  },
+  {
+   "id": "A-20",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Extent versus origin",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ],
+   "note": "needs Rhino: the line is absent headless"
+  },
+  {
+   "id": "A-21",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Zone and territory check",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-22",
+   "section": "6.2",
+   "priority": "S",
+   "title": "Point-cloud class census",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-23",
+   "section": "6.2",
+   "priority": "M",
+   "title": "Hash stability",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-45"
+   ]
+  },
+  {
+   "id": "A-24",
+   "section": "6.2",
+   "priority": "S",
+   "title": "Audit report export",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": [
+    "CO-46"
+   ]
+  },
+  {
+   "id": "G-01",
+   "section": "6.3",
+   "priority": "M",
+   "title": "CRS library",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Qc1.CrsSweepTests.*",
+    "Terra.Tests.FixG.CrsDefinitionTests.*",
+    "Terra.Tests.Geodesy.GeodesyFixTests.*",
+    "Terra.Tests.Geodesy.DatumAreaOfUseTests.*",
+    "Terra.Tests.FixI.CrsAboveFiveCentimetresTests.*",
+    "Terra.Tests.Differential.GeodesySweep.EveryRegistryCrsConvertsToWgs84AndBackIdentically",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[crs-info]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[crs-info-wkt]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[crs-find]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[crs-transform]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[crs-transform-grid]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[crs-transform-utm]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "G-02",
+   "section": "6.3",
+   "priority": "M",
+   "title": "Project origin choices",
+   "basis": [
+    "reference",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [
+    "CO-31"
+   ],
+   "note": "the numpy reference recovers the origin translation from the OBJ and checks every node against it"
+  },
+  {
+   "id": "G-03",
+   "section": "6.3",
+   "priority": "S",
+   "title": "Height handling",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixK.HeightModeNeutralTests.*",
+    "Terra.Tests.FixF.DatumCliTests.*",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[height]"
+   ],
+   "rhino": [
+    "CO-32"
+   ]
+  },
+  {
+   "id": "G-04",
+   "section": "6.3",
+   "priority": "M",
+   "title": "Earth anchor",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-14"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "G-05",
+   "section": "6.3",
+   "priority": "M",
+   "title": "Round-trip coordinates",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.GeodesySweep.EveryRegistryCrsConvertsToWgs84AndBackIdentically"
+   ],
+   "rhino": [
+    "CO-12",
+    "CO-14"
+   ],
+   "note": "the coordinate round trip of every CRS is compared with 1.0.0; the probe itself is Rhino"
+  },
+  {
+   "id": "G-06",
+   "section": "6.3",
+   "priority": "S",
+   "title": "Rotation",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [
+    "CO-31"
+   ]
+  },
+  {
+   "id": "G-07",
+   "section": "6.3",
+   "priority": "M",
+   "title": "Units and scale",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Fix.UnitsTests.*"
+   ],
+   "rhino": [
+    "CO-29",
+    "CO-56"
+   ]
+  },
+  {
+   "id": "G-08",
+   "section": "6.3",
+   "priority": "M",
+   "title": "Vertical exaggeration",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [
+    "CO-7"
+   ],
+   "note": "AC-7 (exaggeration) is one line of every verification report"
+  },
+  {
+   "id": "G-09",
+   "section": "6.3",
+   "priority": "C",
+   "title": "Location lookup",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.AnyPlace.PlaceParserTests.*",
+    "Terra.Tests.AnyPlace.PlaceResolverTests.*"
+   ],
+   "rhino": [
+    "AP-2",
+    "AP-3"
+   ]
+  },
+  {
+   "id": "G-10",
+   "section": "6.3",
+   "priority": "S",
+   "title": "Datum notes",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[datumnotes]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Geodesy]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "B-01",
+   "section": "6.4",
+   "priority": "M",
+   "title": "Rectangle by dragging, typing corners, or center and size",
+   "basis": [
+    "reference",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [
+    "CO-7"
+   ],
+   "note": "typed and computed rectangles; the drag handles are Rhino"
+  },
+  {
+   "id": "B-02",
+   "section": "6.4",
+   "priority": "S",
+   "title": "Polygon and circle",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixF.AoiShapeTests.*",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "B-03",
+   "section": "6.4",
+   "priority": "S",
+   "title": "Pick Rhino curve or surface",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-7",
+    "CO-30"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "B-04",
+   "section": "6.4",
+   "priority": "M",
+   "title": "Whole tile(s)",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-7"
+   ],
+   "note": "no direct test of whole-tile selection"
+  },
+  {
+   "id": "B-05",
+   "section": "6.4",
+   "priority": "S",
+   "title": "Buffer / margin",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [
+    "CO-7"
+   ]
+  },
+  {
+   "id": "B-06",
+   "section": "6.4",
+   "priority": "S",
+   "title": "Multiple AOIs",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-7"
+   ],
+   "note": "multi-area runs are exercised by the fuzz only; creating the Rhino objects is Rhino"
+  },
+  {
+   "id": "B-07",
+   "section": "6.4",
+   "priority": "S",
+   "title": "Detail zones",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": [
+    "CO-33"
+   ]
+  },
+  {
+   "id": "B-08",
+   "section": "6.4",
+   "priority": "C",
+   "title": "AOI from file",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixF.GeoJsonTests.*",
+    "Terra.Tests.FixI.GeoJsonAntimeridianTests.*",
+    "Terra.Tests.FixF.AntimeridianTests.*",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+   ],
+   "rhino": [
+    "CO-35"
+   ]
+  },
+  {
+   "id": "B-09",
+   "section": "6.4",
+   "priority": "M",
+   "title": "Preview and statistics",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-7",
+    "CO-48"
+   ]
+  },
+  {
+   "id": "B-10",
+   "section": "6.4",
+   "priority": "S",
+   "title": "Save and recall AOIs",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-7"
+   ]
+  },
+  {
+   "id": "T-01",
+   "section": "6.5",
+   "priority": "M",
+   "title": "Exact placement",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]"
+   ],
+   "rhino": [],
+   "note": "mosaic placement of tiles of three frames, a missing tile and a nodata block equals the numpy placement node for node"
+  },
+  {
+   "id": "T-02",
+   "section": "6.5",
+   "priority": "S",
+   "title": "Resampling policies",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "T-03",
+   "section": "6.5",
+   "priority": "S",
+   "title": "Overlap resolution",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "T-04",
+   "section": "6.5",
+   "priority": "M",
+   "title": "Mixed product types",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "T-05",
+   "section": "6.5",
+   "priority": "C",
+   "title": "Seam smoothing",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "T-06",
+   "section": "6.5",
+   "priority": "M",
+   "title": "Tile-order independence",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]"
+   ],
+   "rhino": [],
+   "note": "the same tiles read in the opposite order give the same file"
+  },
+  {
+   "id": "T-07",
+   "section": "6.5",
+   "priority": "S",
+   "title": "Mosaic export",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "T-08",
+   "section": "6.5",
+   "priority": "M",
+   "title": "Tile map view",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-80"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "V-01",
+   "section": "6.6",
+   "priority": "M",
+   "title": "Leave void",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]"
+   ],
+   "rhino": [],
+   "note": "nodata is carried through, never filled, unless a rule says so"
+  },
+  {
+   "id": "V-02",
+   "section": "6.6",
+   "priority": "M",
+   "title": "Fill with constant",
+   "basis": [
+    "unit"
+   ],
+   "tests": [
+    "Terra.Tests.FixF.FillValueTests.*"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "V-03",
+   "section": "6.6",
+   "priority": "S",
+   "title": "Fill by interpolation",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "V-04",
+   "section": "6.6",
+   "priority": "C",
+   "title": "Fill from another source",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "V-05",
+   "section": "6.6",
+   "priority": "M",
+   "title": "Mask layer",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-81"
+   ]
+  },
+  {
+   "id": "V-06",
+   "section": "6.6",
+   "priority": "C",
+   "title": "Sea-level flattening option",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "V-07",
+   "section": "6.6",
+   "priority": "M",
+   "title": "Report",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]",
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-01",
+   "section": "6.7",
+   "priority": "M",
+   "title": "Exact grid mesh",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [],
+   "note": "OBJ topology, every source node a vertex at its exact position and height"
+  },
+  {
+   "id": "S-02",
+   "section": "6.7",
+   "priority": "M",
+   "title": "Diagonal-sensitivity report",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[sensitivity]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-03",
+   "section": "6.7",
+   "priority": "M",
+   "title": "Adaptive TIN",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05-walls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-04",
+   "section": "6.7",
+   "priority": "S",
+   "title": "Break-line preservation",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": [
+    "CO-34"
+   ]
+  },
+  {
+   "id": "S-05",
+   "section": "6.7",
+   "priority": "S",
+   "title": "Detail by region",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": [
+    "CO-33",
+    "CO-49"
+   ]
+  },
+  {
+   "id": "S-06",
+   "section": "6.7",
+   "priority": "S",
+   "title": "Point-cloud TIN",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixF.PointsCliTests.*"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-07",
+   "section": "6.7",
+   "priority": "S",
+   "title": "NURBS patches",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-nurbs]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": [
+    "CO-59"
+   ],
+   "note": "the NURBS patch plan is headless; the NURBS surface itself is Rhino"
+  },
+  {
+   "id": "S-08",
+   "section": "6.7",
+   "priority": "C",
+   "title": "Control-point surface",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-09",
+   "section": "6.7",
+   "priority": "C",
+   "title": "Quad-dominant mesh",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-10",
+   "section": "6.7",
+   "priority": "C",
+   "title": "Smoothing",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-11",
+   "section": "6.7",
+   "priority": "M",
+   "title": "Mesh quality tools",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-12",
+   "section": "6.7",
+   "priority": "M",
+   "title": "Double-precision vertices",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [],
+   "note": "vertex heights in the OBJ equal the float32 source heights exactly"
+  },
+  {
+   "id": "S-13",
+   "section": "6.7",
+   "priority": "S",
+   "title": "Level-of-detail set",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "S-14",
+   "section": "6.7",
+   "priority": "M",
+   "title": "Face budget",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-01",
+   "section": "6.8",
+   "priority": "M",
+   "title": "Closed mesh solid",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-02",
+   "section": "6.8",
+   "priority": "M",
+   "title": "Brep solid",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-5",
+    "CO-18"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "L-03",
+   "section": "6.8",
+   "priority": "M",
+   "title": "Flat base",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-04",
+   "section": "6.8",
+   "priority": "S",
+   "title": "Constant-thickness shell",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": [
+    "CO-5"
+   ]
+  },
+  {
+   "id": "L-05",
+   "section": "6.8",
+   "priority": "S",
+   "title": "Plinth",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-06",
+   "section": "6.8",
+   "priority": "C",
+   "title": "Stepped or contoured base",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-07",
+   "section": "6.8",
+   "priority": "S",
+   "title": "Clean walls",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [],
+   "note": "80,806 faces with clean walls, 82,398 without: the two counts differ by the wall rule"
+  },
+  {
+   "id": "L-08",
+   "section": "6.8",
+   "priority": "S",
+   "title": "Split into tiles",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-09",
+   "section": "6.8",
+   "priority": "C",
+   "title": "Printer and CNC readiness",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-10",
+   "section": "6.8",
+   "priority": "M",
+   "title": "Volume, area, centroid",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [],
+   "note": "the volume of the OBJ by the divergence theorem equals the prism volume of the source grid"
+  },
+  {
+   "id": "L-11",
+   "section": "6.8",
+   "priority": "C",
+   "title": "Cut and fill",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-50"
+   ]
+  },
+  {
+   "id": "L-12",
+   "section": "6.8",
+   "priority": "C",
+   "title": "Text labels on base",
+   "basis": [
+    "unit"
+   ],
+   "tests": [
+    "Terra.Tests.FixK.BaseLabelCrsTests.*"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "L-13",
+   "section": "6.8",
+   "priority": "M",
+   "title": "Terrain-only guarantee",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [],
+   "note": "every report prints the terrain-only line"
+  },
+  {
+   "id": "C-01",
+   "section": "6.9",
+   "priority": "M",
+   "title": "Hypsometric ramps",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-39"
+   ]
+  },
+  {
+   "id": "C-02",
+   "section": "6.9",
+   "priority": "M",
+   "title": "Banded colors",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-38"
+   ]
+  },
+  {
+   "id": "C-03",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Slope map",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-38"
+   ]
+  },
+  {
+   "id": "C-04",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Aspect map",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-38"
+   ]
+  },
+  {
+   "id": "C-05",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Hillshade",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-38"
+   ]
+  },
+  {
+   "id": "C-06",
+   "section": "6.9",
+   "priority": "C",
+   "title": "Curvature maps",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-38"
+   ]
+  },
+  {
+   "id": "C-07",
+   "section": "6.9",
+   "priority": "M",
+   "title": "Vertex colors",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-38"
+   ]
+  },
+  {
+   "id": "C-08",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Texture draping",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-25"
+   ]
+  },
+  {
+   "id": "C-09",
+   "section": "6.9",
+   "priority": "M",
+   "title": "Rhino materials",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-84"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "C-10",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Water styling",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-84"
+   ]
+  },
+  {
+   "id": "C-11",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Legend and scale bar",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-51"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "C-12",
+   "section": "6.9",
+   "priority": "M",
+   "title": "Layer scheme",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-84"
+   ]
+  },
+  {
+   "id": "C-13",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Color-blind and grayscale checks",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-40",
+    "CO-41"
+   ]
+  },
+  {
+   "id": "C-14",
+   "section": "6.9",
+   "priority": "S",
+   "title": "Style presets",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[options]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-13"
+   ]
+  },
+  {
+   "id": "DG-01",
+   "section": "6.10",
+   "priority": "M",
+   "title": "Contours",
+   "basis": [
+    "reference",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]"
+   ],
+   "rhino": [
+    "CO-11"
+   ],
+   "note": "total contour length per level between the two diagonal choices of a numpy marching-triangles reference"
+  },
+  {
+   "id": "DG-02",
+   "section": "6.10",
+   "priority": "S",
+   "title": "Contour labelling",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-11"
+   ]
+  },
+  {
+   "id": "DG-03",
+   "section": "6.10",
+   "priority": "S",
+   "title": "Sections and profiles",
+   "basis": [
+    "reference",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-11"
+   ],
+   "note": "profile heights equal the TIN of the source grid; the section area above a datum equals the reference's"
+  },
+  {
+   "id": "DG-04",
+   "section": "6.10",
+   "priority": "C",
+   "title": "Spot heights",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "DG-05",
+   "section": "6.10",
+   "priority": "S",
+   "title": "Grid lines and coordinates ticks",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "DG-06",
+   "section": "6.10",
+   "priority": "C",
+   "title": "Footprint reference",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-35"
+   ]
+  },
+  {
+   "id": "DG-07",
+   "section": "6.10",
+   "priority": "C",
+   "title": "Terrain under building",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-35"
+   ]
+  },
+  {
+   "id": "P-01",
+   "section": "6.11",
+   "priority": "M",
+   "title": "Fast preview",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-7",
+    "CO-30"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "P-02",
+   "section": "6.11",
+   "priority": "M",
+   "title": "Live estimates",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]"
+   ],
+   "rhino": [
+    "CO-48"
+   ]
+  },
+  {
+   "id": "P-03",
+   "section": "6.11",
+   "priority": "M",
+   "title": "Elevation probe",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-12"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "P-04",
+   "section": "6.11",
+   "priority": "S",
+   "title": "Compare modes",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-36"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "P-05",
+   "section": "6.11",
+   "priority": "M",
+   "title": "Deviation heat map",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-37"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "P-06",
+   "section": "6.11",
+   "priority": "C",
+   "title": "Section probe",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-11"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "P-07",
+   "section": "6.11",
+   "priority": "M",
+   "title": "Light and dark theme",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-85"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "F-01",
+   "section": "6.12",
+   "priority": "M",
+   "title": "Native objects",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-82",
+    "CO-8"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "F-02",
+   "section": "6.12",
+   "priority": "M",
+   "title": "Object metadata",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-82"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "F-03",
+   "section": "6.12",
+   "priority": "M",
+   "title": "Update from job",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Fix.HistoryReplayTests.*",
+    "Terra.Tests.Fix.PlanUndoTests.*"
+   ],
+   "rhino": [
+    "CO-30",
+    "CO-25"
+   ],
+   "note": "the replay and undo POLICY is tested headless; the document update is Rhino"
+  },
+  {
+   "id": "F-04",
+   "section": "6.12",
+   "priority": "S",
+   "title": "Local re-detail",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-49"
+   ]
+  },
+  {
+   "id": "F-05",
+   "section": "6.12",
+   "priority": "M",
+   "title": "Protected edits",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-83"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "F-06",
+   "section": "6.12",
+   "priority": "M",
+   "title": "Layer-level re-coloring",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-38"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "F-07",
+   "section": "6.12",
+   "priority": "S",
+   "title": "Group and lock",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-42",
+    "CO-43"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "F-08",
+   "section": "6.12",
+   "priority": "C",
+   "title": "History records",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Fix.HistoryReplayTests.*"
+   ],
+   "rhino": [
+    "CO-5",
+    "CO-30"
+   ]
+  },
+  {
+   "id": "F-09",
+   "section": "6.12",
+   "priority": "M",
+   "title": "Boolean-ready",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-5"
+   ],
+   "rhinoOnly": true,
+   "note": "the self-test runs Boolean unions and differences on the result"
+  },
+  {
+   "id": "F-10",
+   "section": "6.12",
+   "priority": "S",
+   "title": "Snapshot of source",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": [
+    "CO-25",
+    "CO-57"
+   ]
+  },
+  {
+   "id": "X-01",
+   "section": "6.13",
+   "priority": "M",
+   "title": "Native .3dm",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-10"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "X-02",
+   "section": "6.13",
+   "priority": "M",
+   "title": "DXF/DWG",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]"
+   ],
+   "rhino": [
+    "CO-10"
+   ],
+   "note": "the DXF writer is headless; DWG is Rhino"
+  },
+  {
+   "id": "X-03",
+   "section": "6.13",
+   "priority": "S",
+   "title": "STEP and IGES",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]"
+   ],
+   "rhino": [
+    "CO-10"
+   ]
+  },
+  {
+   "id": "X-04",
+   "section": "6.13",
+   "priority": "M",
+   "title": "Mesh formats",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [
+    "CO-10"
+   ]
+  },
+  {
+   "id": "X-05",
+   "section": "6.13",
+   "priority": "S",
+   "title": "GeoTIFF of the AOI",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "X-06",
+   "section": "6.13",
+   "priority": "C",
+   "title": "Contours to GIS",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]",
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "X-07",
+   "section": "6.13",
+   "priority": "M",
+   "title": "Re-verify after export",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures"
+   ],
+   "rhino": [],
+   "note": "the OBJ is read back and every node compared"
+  },
+  {
+   "id": "X-08",
+   "section": "6.13",
+   "priority": "M",
+   "title": "Provenance sidecar",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixK.ProvenancePathTests.*"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "X-09",
+   "section": "6.13",
+   "priority": "M",
+   "title": "Attribution",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Diff.CreditConsistencyTests.*"
+   ],
+   "rhino": [
+    "CO-10"
+   ]
+  },
+  {
+   "id": "Q-01",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Node re-sampling check",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05]"
+   ],
+   "rhino": [],
+   "note": "AC-1: every source node is a vertex at its exact height"
+  },
+  {
+   "id": "Q-02",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Topology check",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [],
+   "note": "AC-6 topology: every edge in two faces, Euler 2"
+  },
+  {
+   "id": "Q-03",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Volume cross-check",
+   "basis": [
+    "reference",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": [],
+   "note": "AC-6 volume: independent calculation"
+  },
+  {
+   "id": "Q-04",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Seam check",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Q-05",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Hash and reproducibility",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
+    "Terra.Tests.FixK.ReproducibleBuildTests.*"
+   ],
+   "rhino": [],
+   "note": "AC-8: a second build with another thread count gives the same hash in every verified build"
+  },
+  {
+   "id": "Q-06",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Export round-trip",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Q-07",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Contract report",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Q-08",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Status badge",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Q-09",
+   "section": "6.14",
+   "priority": "M",
+   "title": "Self-test command",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.PlanCoverageTests.TheBuiltInSelfTestPassesOnThePlansAnalyticSurfaces"
+   ],
+   "rhino": [
+    "CO-5"
+   ],
+   "note": "the headless self-test; the Rhino half is CO-5"
+  },
+  {
+   "id": "Q-10",
+   "section": "6.14",
+   "priority": "S",
+   "title": "Known-answer library",
+   "basis": [
+    "unit",
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[known-answer]",
+    "Terra.Tests.FixN.PlanCoverageTests.TheKnownAnswerLibraryPassesOnItsAnalyticSurfaces"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Z-01",
+   "section": "6.15",
+   "priority": "M",
+   "title": "Parallel computation",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [],
+   "note": "AC-8 rebuilds with 1 thread and with 4 and compares hashes in every verified build"
+  },
+  {
+   "id": "Z-02",
+   "section": "6.15",
+   "priority": "M",
+   "title": "Budgets and guards",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+   ],
+   "rhino": [
+    "CO-48"
+   ]
+  },
+  {
+   "id": "Z-03",
+   "section": "6.15",
+   "priority": "M",
+   "title": "Cancellation",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CancellationStopsABuildWithinOneSecond",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ACancelRequestedBeforeTheBuildStopsItAtTheFirstCheckpoint",
+    "Terra.Tests.Fix.ThreadingAndDisposeTests.*"
+   ],
+   "rhino": [
+    "CO-7",
+    "CO-18"
+   ],
+   "note": "cancel latency at most 1 s (the median of four cancel moments; the benchmark project is strict)"
+  },
+  {
+   "id": "Z-04",
+   "section": "6.15",
+   "priority": "M",
+   "title": "Crash-safe logging",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+   ],
+   "rhino": [
+    "CO-13",
+    "CO-55"
+   ]
+  },
+  {
+   "id": "Z-05",
+   "section": "6.15",
+   "priority": "M",
+   "title": "Autosave of jobs",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-86"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "Z-06",
+   "section": "6.15",
+   "priority": "S",
+   "title": "Chunked build",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Z-07",
+   "section": "6.15",
+   "priority": "S",
+   "title": "Benchmark command",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
+    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103"
+   ],
+   "rhino": [
+    "CO-53"
+   ]
+  },
+  {
+   "id": "Z-08",
+   "section": "6.15",
+   "priority": "M",
+   "title": "Fuzz-hardened readers",
+   "basis": [
+    "differential"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "N-01",
+   "section": "6.16",
+   "priority": "M",
+   "title": "Command-line options",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Fix.OptionNamesTests.*",
+    "Terra.Tests.Fix.OptionCycleTests.*"
+   ],
+   "rhino": [
+    "CO-19",
+    "CO-24",
+    "CO-27"
+   ]
+  },
+  {
+   "id": "N-02",
+   "section": "6.16",
+   "priority": "S",
+   "title": "Python and RhinoScript access",
+   "basis": [
+    "unit"
+   ],
+   "tests": [
+    "Terra.Tests.Fix.ScriptSyncTests.*"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "N-03",
+   "section": "6.16",
+   "priority": "S",
+   "title": "Grasshopper components",
+   "basis": [
+    "rhino"
+   ],
+   "tests": [],
+   "rhino": [
+    "CO-16"
+   ],
+   "rhinoOnly": true
+  },
+  {
+   "id": "N-04",
+   "section": "6.16",
+   "priority": "C",
+   "title": "Headless batch",
+   "basis": [
+    "unit"
+   ],
+   "tests": [
+    "Terra.Tests.FixI.ServerRootTests.*",
+    "Terra.Tests.FixF.ServerSurfaceTests.*"
+   ],
+   "rhino": []
+  },
+  {
+   "id": "Y-01",
+   "section": "6.16",
+   "priority": "M",
+   "title": "Settings and presets",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Qc4.SettingsCommandTests.*",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[options]"
+   ],
+   "rhino": [
+    "CO-13",
+    "CO-55"
+   ]
+  },
+  {
+   "id": "Y-02",
+   "section": "6.16",
+   "priority": "M",
+   "title": "Update path",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Install.InstallTests.*",
+    "Terra.Tests.FixG.PackageLayoutTests.*"
+   ],
+   "rhino": [
+    "CO-2",
+    "CO-3",
+    "CO-4"
+   ]
+  },
+  {
+   "id": "Y-03",
+   "section": "6.16",
+   "priority": "M",
+   "title": "Help",
+   "basis": [
+    "unit",
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Qc1.TutorialTests.*",
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[manual-en]"
+   ],
+   "rhino": [
+    "CO-8",
+    "CO-62"
+   ]
+  },
+  {
+   "id": "Y-04",
+   "section": "6.16",
+   "priority": "S",
+   "title": "Localization",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Global.GlobalLocalisationGuardTests.*",
+    "Terra.Tests.FixG.FrenchOutputTests.*",
+    "Terra.Tests.Ux.LiteralEnglishGuardTests.*"
+   ],
+   "rhino": [
+    "CO-17"
+   ]
+  },
+  {
+   "id": "Y-05",
+   "section": "6.16",
+   "priority": "M",
+   "title": "Accessibility",
+   "basis": [
+    "differential",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+   ],
+   "rhino": [
+    "CO-17",
+    "CO-40",
+    "CO-41"
+   ],
+   "note": "the colour-vision and grayscale maths is headless; keyboard use and 150 % scaling are Rhino"
+  },
+  {
+   "id": "Y-06",
+   "section": "6.16",
+   "priority": "M",
+   "title": "Privacy",
+   "basis": [
+    "unit",
+    "rhino"
+   ],
+   "tests": [
+    "Terra.Tests.FixA.FixNetworkTests.*",
+    "Terra.Tests.Env.EnvServiceTests.*"
+   ],
+   "rhino": [
+    "CO-54"
+   ]
+  }
+ ]
+}

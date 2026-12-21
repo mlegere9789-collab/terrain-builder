@@ -1668,3 +1668,49 @@ The Rhino layer of this module has never run: it was compiled against RhinoCommo
 **Do and expect:** (a) In Rhino 8 run `TerrainHelp` (or `TerrainManual`) and open the manual page: besides the main chapters it has the chapters of the natural-language commands (`TerrainDo`), of the people, animals and crowds, and of rendering. The manual now looks for those libraries by their names instead of opening every `Terra.*.dll` of the plug-in folder, so a chapter missing here is the result to send back. (b) In `TerrainSettings` search *heights*: *What the source heights mean* offers *Heights as supplied (no conversion)* and two conversions whose labels say that the grid that comes with Terra covers France only and that you give your own grid elsewhere; the tip says the same and *Height conversion grid* names the file of your own grid. (c) Run `TerrainHeights`: the *Mode* list shows the same three labels (not words such as Ign69AsSupplied) in English and in French.
 
 **Send back:** yes/no for the three chapters in (a), a screenshot of (b), the command-line text of (c).
+
+## Steps for plan features that had no step (CO-80 to CO-86)
+
+These seven steps were added with the plan traceability matrix (`docs/traceability.json`): they cover the Rhino-only features of the plan (section 6) for which no earlier step existed. Like every step of this file they are run in Rhino 8 by the owner; nothing here has been run yet.
+
+### CO-80. The tile map of the wizard: colours, a missing tile, nodata, click to inspect
+
+**Do and expect:** In a terminal of the offline package write 14 invented tiles: `terra golden golden-tiles --tile-nodes 500` (on Windows `terra.cmd golden golden-tiles --tile-nodes 500`; the files are labelled synthetic; one tile of the 3 x 5 layout is missing and one tile holds a block of nodata). In Rhino run `Terrain`, add the folder `golden-tiles` on page *1 Your data* and go to *2 Your area*. Expected: the map shows each tile as a rectangle coloured by its elevation range, the missing position drawn differently (hatched or outlined, not as data), the tile with nodata marked, and a click on a tile writes its name and facts (size, range, nodata count) in the line under the map. Pan and zoom the map and draw an area across two tiles.
+
+**Send back:** a screenshot of the map after a click on the tile with nodata, and yes/no for each of: colours by elevation, the missing tile drawn differently, the nodata marked, the click line.
+
+### CO-81. Filled nodes are never mistaken for data
+
+**Do and expect:** With the tiles of CO-80, choose an area that covers the tile with the nodata block (the audit says which tile: *Nodata census*), set the nodata rule to a fill (*Surface page > Nodata*: fill by interpolation, or a constant) and build. Expected: the filled region is a different colour (default magenta, `#E000E0`), the layer `Terrain::Filled (not data)` exists, the report names how many nodes were filled, and `TerrainVerify` still says VERIFIED (guarantee AC-4: every filled node is reported). With the rule *Leave void* the same area builds with a hole and no layer of filled nodes.
+
+**Send back:** a screenshot of the model with the filled region, the layer list, and the AC-4 line of `TerrainVerify`.
+
+### CO-82. Native objects and their user text
+
+**Do and expect:** After a build select the terrain, open *Properties > Attribute User Text*. Expected: the entries `Terra.JobId`, `Terra.GeometryHash`, `Terra.Verification`, `Terra.Mode`, `Terra.MaxError`, `Terra.Exaggeration` and `Terra.SourceHashes` are there, with the job id, the 64-character geometry hash, the status (`VERIFIED`), the surface mode, the error bound, the vertical exaggeration and the source hashes. The terrain is an ordinary mesh (or Brep): move it, scale it, `_Explode` or `_ShrinkWrap` it with Rhino's own tools without any message from the plug-in, then Undo.
+
+**Send back:** a screenshot of the user text list and yes/no for "edited with Rhino's own tools".
+
+### CO-83. Protected edits: an update does not destroy what you changed
+
+**Do and expect:** Build a terrain, then move one vertex of the terrain mesh by hand (`_PointsOn`, drag one point). Run `TerrainUpdate`. Expected: the command line says how many objects you had edited by hand and were kept (and, if you chose to replace them, which); your edited mesh is still there next to the new terrain, never silently deleted. Undo restores the state before the update in one step.
+
+**Send back:** the command-line text of the update and a screenshot of the Layers panel before and after.
+
+### CO-84. Rhino materials and layers of the result
+
+**Do and expect:** After a build open the Layers panel and the Materials panel. Expected: the result sits on the layers of the layer scheme (`Terrain::...`), each with a colour, and the terrain objects carry a Rhino material (the colours of the ramp) that you can change in Rhino without rebuilding. If the model has a water layer, its material is glass-like. Run `TerrainRecolor` (CO-38): the colours change and the material assignment stays.
+
+**Send back:** a screenshot of the Layers and Materials panels, and yes/no for the water layer (or "no water in this model").
+
+### CO-85. Light and dark theme
+
+**Do and expect:** Switch Rhino's appearance to Dark (Rhino 8: *Tools > Options > Appearance > Colors*, or the Windows / macOS dark mode when Rhino follows it), restart Rhino if it asks, and open `Terrain`, the panel (*Panels > Terrain Builder*), `TerrainSettings` and the result card. Expected: every window follows the theme: text readable against its background, no white block on a dark window and no dark text on a dark one, the VERIFIED badge and the map readable. Switch back to Light and repeat.
+
+**Send back:** a screenshot of the wizard in Dark and in Light, and any text that is hard to read.
+
+### CO-86. The job is saved before every build
+
+**Do and expect:** Save the Rhino file (so that it has a name), start a build of a large area and press Esc after a second. Open the folder `<file name>_terrain` next to the saved file (for an unsaved file the temporary folder). Expected: a file `last-build.terrajob` is there, written when the build started, although the build was stopped. Open a terminal and run `terra build last-build.terrajob --out check` (on Windows `terra.cmd`): it builds the same model from the saved job.
+
+**Send back:** yes/no for the file, its modification time, and the last line of the `terra build` output.

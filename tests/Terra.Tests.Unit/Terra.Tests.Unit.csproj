@@ -26,6 +26,10 @@
     <ProjectReference Include="../../src/Terra.Cli/Terra.Cli.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- the acceptance budgets of plan 10.3 and the code that measures them: one file, shared with the benchmark project tests/Terra.Bench -->
+    <Compile Include="../Terra.Bench/AcceptanceBudgets.cs" Link="FixN/AcceptanceBudgets.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- reference data of the Sun module (pvlib fixtures, timezone and solstice tables) -->
     <None Include="Sun/Data/**" CopyToOutputDirectory="PreserveNewest" />
     <!-- datum-shift reference values generated from PROJ (pyproj) by tools/CrsRef/validate_datum.py -->

@@ -28,7 +28,22 @@ TERRA_DIFF_DUMP=/tmp/dump TERRA_WRITE_ALLOWLIST=1 dotnet test tests/Terra.Tests.
 python3 tests/Terra.Tests.Differential/tools/classify_diffs.py /tmp/dump tests/Terra.Tests.Differential/IntentionalDiffs.txt --prune
 ```
 `--prune` (only with the dump of a FULL run) drops the lines whose difference no longer exists with that content: a difference whose content changed has a new fingerprint, so its old line is stale and its new line is appended as `unclassified`.
-`dotnet test tests/Terra.Tests.Differential` needs `dotnet build tests/Terra.Tests.Differential -c Release` first (the project is not part of `Terrain.sln`).
+## Running it (it is part of `Terrain.sln`)
+
+`dotnet test Terrain.sln` builds and runs this suite with the others. What a normal developer needs to know:
+
+* **It writes nothing into the repository.** Work folders, the per-scenario result texts, the fuzz and sweep summaries go to a temporary folder `terra-differential-<process id>` and are deleted when the run ends
+  (a failed scenario keeps its work folder as evidence; folders older than a day are removed at the next run). `TERRA_DIFF_OUT=<folder>` keeps everything in a folder of your choice.
+  The only file of the suite that is ever written inside the repository is `IntentionalDiffs.txt`, and only when you ask with `TERRA_WRITE_ALLOWLIST=1`.
+* **It skips, with a plain message, when it cannot run**: the original binaries (`recovered_binaries_1.0.0/cli/terra.dll`, or the folder named by `TERRA_ORIG_DIR`) are missing, the rebuilt command-line tool is not built,
+  or `TERRA_SKIP_DIFFERENTIAL=1` is set. The skip reason is printed in the test output (`Differential suite skipped: ...`); nothing fails.
+* **The configuration follows the build**: `dotnet test Terrain.sln` (Debug) compares the Debug libraries, `-c Release` the Release ones.
+* **Time**: about 7 minutes on a 4-core machine (the 25 end-to-end scenarios dominate; the fuzz takes about 3 minutes, the sweep a few seconds).
+* **Nothing in a fingerprint depends on the machine, the clone, the day or the run.** Besides the timings, the machine line and the paths, the normaliser replaces the calendar date a report prints (`2026-12-21` in a PDF footer)
+  and the SHA-256 of the job file (`"JobSha256"` of the `.terrahash.json` files, `Job SHA-256` of the contract page): the job file holds the absolute path of its source, so its hash is a property of the folder the suite ran in, not of the code.
+  The list of 1,065 lines was regenerated with this normaliser (90 lines of the E2E part changed fingerprint and nothing else; each was classified by `classify_diffs.py` and its content rules).
+
+Strict mode (the recovered tag, nothing allowed) and regeneration are unchanged: `TERRA_STRICT=1 dotnet test tests/Terra.Tests.Differential` and the commands above.
 
 `classify_diffs.py` holds the rules written after reading the differences of the round below. It stops (exit 1) on a difference that no rule explains, and the job-dump rules also
 check that such a difference only ADDS fields (new modules) and removes the old country defaults (EPSG:2154, EPSG:5720, the IGN credit, 10 pulses/m2). The E2E rules check the CONTENT too
