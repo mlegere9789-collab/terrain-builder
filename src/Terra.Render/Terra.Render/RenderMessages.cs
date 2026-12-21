@@ -23,12 +23,12 @@ public static class RenderMessages
 		("W1086", Severity.Warn, "Textures were left out to save time and memory: surfaces show flat colours.", "Choose Good or Best quality for the full materials."),
 		("W1087", Severity.Warn, "The sun is {0} degrees below the horizon: the picture shows twilight or night.", "Choose a time of day when the sun is up, or accept the night look."),
 		("W1088", Severity.Warn, "{0} objects have no usable geometry and were skipped.", "Check that the objects are meshes, surfaces or solids."),
-		("I1089", Severity.Info, "Picture finished: {0} x {1} pixels, {2} samples, {3} seconds.", ""),
+		("I1089", Severity.Info, "Picture finished: {0} x {1} pixels, {2} samples, {3} second(s).", ""),
 		("I1090", Severity.Info, "Scene exported: {0} file(s), {1} triangle(s), {2} material(s).", ""),
 		("I1170", Severity.Info, "The file name ends in {1}, so the scene is written as {0} (add --format to choose another).", ""),
 		("W1091", Severity.Warn, "The scene has no ground: objects float over the ground colour of the sky.", "Add the terrain, or tick the ground plane."),
 		("I1092", Severity.Info, "The render was cancelled; no file was written.", ""),
-		("W1093", Severity.Warn, "The estimate is {0} minutes; this will take a while.", "Try the Draft quality first, or a smaller picture."),
+		("W1093", Severity.Warn, "The estimate is {0} minute(s); this will take a while.", "Try the Draft quality first, or a smaller picture."),
 		("E1094", Severity.Block, "The file or folder cannot be written: {0}.", "Choose a folder you can write to and a free file name."),
 		("I1095", Severity.Info, "Animation finished: {0} pictures in {1}.", ""),
 		("I1096", Severity.Info, "Snow covers {0} percent of the ground at this place and date.", ""),
@@ -45,6 +45,7 @@ public static class RenderMessages
 			string v = args[i] is double d ? d.ToString("0.##", CultureInfo.InvariantCulture) : Convert.ToString(args[i], CultureInfo.InvariantCulture);
 			s = s.Replace("{" + i.ToString(CultureInfo.InvariantCulture) + "}", v);
 		}
+		// the marks "(s)" stay in the text: MessageLocalization settles them once the language is known ("1 second(s)" is "1 second", "3 second(s)" is "3 seconds")
 		return s;
 	}
 

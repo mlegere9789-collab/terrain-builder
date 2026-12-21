@@ -126,7 +126,9 @@ public sealed class FixLFrenchTests
 			Assert.Contains("Altitude, Météo, Climat, Sol, Aléas (séismes)", env);
 			Assert.DoesNotContain("elevation, weather", env);
 			string modes = Run(f, "render", "modes");
-			Assert.Contains("environ 30 secondes", modes);
+			// the estimates are measured on this computer, so the numbers differ from run to run: only the words and the plural are fixed
+			Assert.Matches(@"environ \d+ secondes", modes);
+			Assert.Matches(@"environ \d+ minutes", modes);
 			string image = Run(f, "render", "image", "--out", "r.png", "--lat", "47.37", "--lon", "8.54", "--quality", "draft", "--width", "160");
 			Assert.Contains("latitude 47,37, longitude 8,54", image);
 			Assert.Contains("environ 1 seconde.", image);

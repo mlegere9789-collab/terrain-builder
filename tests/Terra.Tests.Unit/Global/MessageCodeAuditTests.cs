@@ -54,7 +54,7 @@ public class MessageCodeAuditTests
 			{
 				continue;
 			}
-			string[] cells = l.Trim().Trim('|').Split('|').Select(c => c.Trim()).ToArray();
+			string[] cells = Regex.Split(l.Trim().Trim('|'), @"(?<!\\)\|").Select(c => c.Trim()).ToArray();
 			if (cells.Length < 2)
 			{
 				continue;

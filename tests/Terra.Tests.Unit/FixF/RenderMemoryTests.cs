@@ -101,7 +101,7 @@ public sealed class RenderMemoryTests : IDisposable
 		Assert.Matches(@"Memory needed: about \d+ MB\.", so);
 		(int c2, string so2, _) = Run("image", "--french", "--demo", "--lat", "35.01", "--lon", "135.77", "--quality", "draft", "--width", "64", "--threads", "2", "--out", Path.Combine(_dir, "k2.png"));
 		Assert.Equal(0, c2);
-		Assert.Matches(@"Mémoire nécessaire : environ \d+ MB\.", so2);
+		Assert.Matches(@"Mémoire nécessaire : environ \d+ Mo\.", so2);
 	}
 
 	[Fact]

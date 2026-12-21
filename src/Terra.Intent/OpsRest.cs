@@ -887,7 +887,7 @@ public sealed class NotYetOp : IntentOperation
 			return false;
 		}
 		string f = c.Fold(i);
-		// a noun phrase with no verb and no "is" ("site report for Kyoto in imperial units", "earthquake risk at Valparaiso") is a short way to ask for it; "the weather is nice" is not
+		// a noun phrase with no verb and no "is" ("site report for a town in imperial units", "earthquake risk at a named place") is a short way to ask for it; "the weather is nice" is not
 		int start = i;
 		while (start < c.Toks.Count - 1 && c.Toks[start].Kind == TokKind.Word && (c.Fold(start) == "the" || c.Fold(start) == "le" || c.Fold(start) == "la" || c.Fold(start) == "les" || c.Fold(start) == "l" || c.Fold(start) == "un" || c.Fold(start) == "une" || c.Fold(start) == "des" || c.Fold(start) == "my" || c.Fold(start) == "mon" || c.Fold(start) == "ma"))
 		{
