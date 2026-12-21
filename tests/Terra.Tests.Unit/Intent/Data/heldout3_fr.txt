@@ -1,0 +1,65 @@
+# JEU DE PHRASES RÉSERVÉ, ROUND 3, FRANÇAIS : les nouvelles opérations de la ronde de correction L (les commandes du terrain en mots, et les valeurs des opérations environnement, plantes et rendu). Écrit par le même agent que celui qui a écrit les opérations (agent L), d'après la spécification des opérations, AVANT d'avoir lancé l'analyseur dessus et avant qu'aucune de ces opérations ait un test. Figé par SHA-256 (docs/INTENT_HELDOUT.md). Format : situation | phrase | attendu. Joué avec OperationRegistry.CreateFull().
+none | construis le terrain | ACT terrain.build
+none | fais le modèle du terrain avec un socle plein | ACT terrain.build solid=true
+none | génère le modèle en surface seulement | ACT terrain.build solid=false
+none | construis le terrain avec une exagération verticale de 2 | ACT terrain.build exaggeration=2
+none | crée le terrain à 5 cm près | ACT terrain.build error=0.05
+none | construis le modèle avec tous les points de données | ACT terrain.build surface=exact
+none | mets à jour le terrain | ACT terrain.update
+none | actualise le modèle | ACT terrain.update
+none | audite mes données | ACT terrain.audit
+none | inspecte les fichiers d'entrée | ACT terrain.audit
+none | vérifie le terrain | ACT terrain.verify
+none | valide le modèle | ACT terrain.verify
+none | trace les courbes de niveau tous les 5 m | ACT terrain.contours interval=5
+none | ajoute des courbes de niveau avec un intervalle de 2 m | ACT terrain.contours interval=2
+none | fais les courbes de niveau | ACT terrain.contours
+none | montre les courbes de niveau avec une équidistance de 25 cm | ACT terrain.contours interval=0.25
+none | exporte le terrain en STL | ACT terrain.export format=stl
+none | enregistre le modèle au format STEP | ACT terrain.export format=step
+none | exporte en 3MF | ACT terrain.export format=3mf
+none | exporte le terrain | ASK
+none | écris le terrain en IGES | ACT terrain.export format=iges
+none | quelle est l'altitude ici | ACT terrain.probe
+none | sonde la hauteur en un point | ACT terrain.probe
+none | mets l'exagération à 3 | ACT terrain.set setting=exaggeration value=3
+none | change l'équidistance des courbes à 10 m | ACT terrain.set setting=contour-interval value=10
+none | désactive le solide | ACT terrain.set setting=solid value=false
+none | utilise un socle en coque | ACT terrain.set setting=base value=shell
+none | règle la précision à 10 cm | ACT terrain.set setting=accuracy value=0.1
+none | annule la construction du terrain | ACT terrain.undo
+none | refais | ACT terrain.redo
+none | cache les courbes de niveau | ACT terrain.layers group=contours visible=false
+none | affiche la grille | ACT terrain.layers group=grid visible=true
+none | masque le calque des arbres | ACT terrain.layers group=trees visible=false
+none | cache les personnages | ACT terrain.layers group=people visible=false
+none | cache tout | ASK
+none | ouvre les réglages | ACT terrain.settings
+none | ne construis pas le terrain | NOP
+none | n'exporte jamais le terrain | NOP
+none | ne cache pas les courbes de niveau | NOP
+none | mets l'exagération à moins 2 | ASK
+none | donne-moi le rapport du site pour Nairobi | ACT env.report place=Nairobi
+none | quel temps fait-il à Valparaiso | ACT env.weather place=Valparaiso
+none | quel est le sol à Utrecht | ACT env.soil place=Utrecht
+none | y a-t-il un risque d'inondation à Kyoto | ACT env.hazards place=Kyoto
+none | donne-moi le rapport du site en unités impériales | ACT env.report units=imperial
+none | donne-moi le rapport du site en json | ACT env.report format=json
+none | quelles plantes conviennent à un jardin à l'ombre | ACT plants.suggest light=shade
+none | quelles plantes poussent en sol sec | ACT plants.suggest moisture=dry
+none | dessine un jardin pour les pollinisateurs avec 12 plantes | ACT plants.garden goal=pollinators count=12
+none | dessine un jardin en rangées | ACT plants.garden style=rows
+none | recommande des plantes pour un sol calcaire | ACT plants.suggest soil=alkaline
+none | fais un rendu en 4K | ACT render.image width=3840
+none | fais un rendu en 1920 x 1080 | ACT render.image width=1920 height=1080
+none | fais un rendu en qualité finale | ACT render.image quality=best
+none | fais un rendu brouillon à hauteur d'yeux | ACT render.image quality=draft view=street
+site | fais un rendu à 17 h | ACT render.image time=17:00
+none | fais un rendu à midi le 21 juin à Berne | ACT render.image time=12:00 date=2026-06-21 place=Berne
+none | fais une animation en rotation de 60 images | ACT render.animation kind=turntable frames=60
+none | fais une animation des saisons | ACT render.animation kind=year
+none | exporte la scène en GLB | ACT render.export format=glb
+none | exporte la scène en USDZ | ACT render.export format=usdz
+none | passe à l'aspect temps réel en lancer de rayons | ACT render.look mode=raytraced
+none | ne fais aucun rendu | NOP
+none | fais un rendu large de 3000 pixels | ACT render.image width=3000
