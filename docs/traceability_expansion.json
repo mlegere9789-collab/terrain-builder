@@ -32,7 +32,7 @@
    "tests": [
     "Terra.Tests.Flora.KoppenTests.Classify_matches_the_expected_zone",
     "Terra.Tests.Flora.KoppenTests.Hemisphere_flip_of_a_climate_gives_the_same_zone",
-    "Terra.Tests.Flora.KoppenTests.FromLatitude_gives_the_band_default",
+    "Terra.Tests.Flora.KoppenTests.ZoneAt_reads_the_world_map_by_the_place_and_the_latitude_guess_is_gone",
     "Terra.Tests.Flora.KoppenTests.Preset_climates_classify_back_to_their_zone_in_both_hemispheres"
    ]
   },
@@ -3478,7 +3478,7 @@
     "Terra.Tests.Plants.ClimateTests.Derived_presets_classify_into_the_same_climate_family",
     "Terra.Tests.Plants.ClimateTests.Southern_hemisphere_presets_are_shifted_by_half_a_year",
     "Terra.Tests.Plants.ClimateTests.Warmer_climates_get_higher_hardiness_zones",
-    "Terra.Tests.Plants.ClimateTests.Unknown_class_is_taken_from_the_latitude_band_and_flagged",
+    "Terra.Tests.Plants.ClimateTests.Unknown_class_is_read_from_the_world_map_by_the_place_and_flagged",
     "Terra.Tests.Plants.ClimateTests.Explicit_zone_climate_uses_the_zone_and_validates_it",
     "Terra.Tests.Plants.ClimateTests.Measured_climate_classifies_the_data_and_prefers_a_measured_extreme_minimum",
     "Terra.Tests.Plants.ClimateTests.Extreme_minimum_estimate_grows_with_continentality"
@@ -4410,7 +4410,7 @@
     "Terra.Tests.Flora.KoppenTests.Classify_rejects_wrong_array_sizes",
     "Terra.Tests.Flora.KoppenTests.Known_zones_are_unique_and_valid",
     "Terra.Tests.Flora.KoppenTests.Preset_hemispheres_are_six_months_apart",
-    "Terra.Tests.Flora.KoppenTests.Unknown_zone_falls_back_to_the_latitude_band"
+    "Terra.Tests.Flora.KoppenTests.An_unknown_zone_is_refused_and_a_valid_class_without_a_row_takes_the_row_of_its_nearest_class"
    ]
   },
   {
@@ -5825,8 +5825,8 @@
    "module": "QC1",
    "feature": "Valid but unimplemented projections are reported as not implemented yet with the method name (N-14); polyconic, Equal Earth and west-orientated Lambert conic implemented against PROJ; the rest listed in docs/CRS_NOT_IMPLEMENTED.md",
    "tests": [
-    "Terra.Tests.Qc1.GeodesyQc1Tests.AValidProjectionMethodThatIsNotImplementedIsReportedAsNotImplementedWithItsName",
-    "Terra.Tests.Qc1.GeodesyQc1Tests.EveryListedNotImplementedCrsSaysSoAndNamesItsMethod",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.NoValidEpsgProjectedCrsIsLeftThatTerraHasNotImplemented",
+    "Terra.Tests.Qc1.GeodesyQc1Tests.TheNotImplementedWayOfSayingItIsKeptForAFutureEpsgReleaseAndTheRegistryHasTheEmptyTable",
     "Terra.Tests.Qc1.GeodesyQc1Tests.TheDocumentListsEveryMethodThatIsNotImplementedYetWithItsCrsCodes",
     "Terra.Tests.Qc1.GeodesyQc1Tests.TheProjectionsImplementedForTheAuditMatchProj",
     "Terra.Tests.Qc1.CrsSweepTests.PolyconicAndEqualEarthMatchProjAtEveryPointOfTheSweep",
@@ -5937,7 +5937,7 @@
    "tests": [
     "Terra.Tests.Qc1.MiscQc1Tests.TheDropDownSearchesTheWholeRegistryByWordsOrByCode",
     "Terra.Tests.Qc1.MiscQc1Tests.WhatIsTypedInTheDropDownIsCheckedBeforeItIsAccepted",
-    "Terra.Tests.Qc1.MiscQc1Tests.NothingTypedMeansTheFilesOwnSystemAndANotImplementedSystemSaysSo",
+    "Terra.Tests.Qc1.MiscQc1Tests.NothingTypedMeansTheFilesOwnSystemAndTheFormerlyNotImplementedSystemsAreValid",
     "Terra.Tests.Qc1.MiscQc1Tests.ThePlaceCrsSettingUsesTheDropDownRowAndItsTextsExistInBothLanguages"
    ]
   },
@@ -7020,7 +7020,7 @@
     "Terra.Tests.Golden.Gd5MosaicTraps.ATileOffTheGridByAQuarterStep_IsBlockedByDefault_AndResampledOnRequest_ForEveryPolicy",
     "Terra.Tests.Golden.Gd5MosaicTraps.ATileOnAnotherStep_IsBlockedByDefault_AndResampledToTheFinestStepOnRequest",
     "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentVerticalDatums_AreBlocked_E202_AnUnnamedDatumJoinsAnyOther",
-    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentZones_AreBlocked_E201_AndTheMessageNamesBothSystems"
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentZones_AreBlocked_E1210_AndTheMessageNamesBothSystems"
    ]
   },
   {
@@ -7283,6 +7283,95 @@
     "Terra.Tests.FixO.ColombiaUrbanTests.TheHeightOfTheProjectionPlaneScalesTheGridAndZeroIsTheTransverseCase",
     "Terra.Tests.FixO.ColombiaUrbanTests.TheProjectionAgreesWithProjToFiveCentimetresAtOneHundredAndSixtyPointsForwardAndBack",
     "Terra.Tests.FixO.ColombiaUrbanTests.ThirtyTwoUrbanGridsAreRegisteredAndNoLongerReportedAsNotImplemented"
+   ]
+  },
+  {
+   "id": "FFIXQ-01",
+   "module": "FIX-Q",
+   "feature": "Finding 1: the geodesic problems (direct and inverse on the auxiliary sphere with Karney's integrals), checked against Karney's algorithm (pyproj Geod) at 1,152 lines of three ellipsoids to 1 micrometre; the equator, the meridians, the poles and the near-antipodal pairs",
+   "tests": [
+    "Terra.Tests.FixQ.GeodesicSolverTests.TheDirectProblemAgreesWithKarneyToTenMicrometres",
+    "Terra.Tests.FixQ.GeodesicSolverTests.TheDirectProblemUndoesTheInverseProblemOnRandomPairs",
+    "Terra.Tests.FixQ.GeodesicSolverTests.TheEquatorIsAGeodesicOfLengthATimesTheLongitudeAndAMeridianOfTheMeridianArc",
+    "Terra.Tests.FixQ.GeodesicSolverTests.TheInverseProblemAgreesWithKarneyToTenMicrometresInDistanceAndAMillimetreInAzimuthTimesDistance",
+    "Terra.Tests.FixQ.GeodesicSolverTests.TheLineWhoseEndsAreOnTheSamePointIsOfZeroLength"
+   ]
+  },
+  {
+   "id": "FFIXQ-02",
+   "module": "FIX-Q",
+   "feature": "Finding 1: the 26 EPSG projected CRS that were \"valid but not implemented\" (azimuthal equidistant, Guam, modified azimuthal equidistant, modified Krovak, New Zealand Map Grid, Laborde, hyperbolic Cassini-Soldner, local orthographic, Bonne south orientated, polar stereographic variant C, Lambert near-conformal, Tunisia mining grid, zoned transverse Mercator) are registered and agree with PROJ (278 points) or the worked example of the Guidance Note to 5 cm; WKT and PROJ strings read the methods",
+   "tests": [
+    "Terra.Tests.FixQ.FixQProjectionTests.AWktOrAProjStringWithTheMethodGivesTheSameAnswerAsTheRegistry",
+    "Terra.Tests.FixQ.FixQProjectionTests.BonneSouthOrientatedCountsSouthAndWestAndIsTheMirrorOfBonne",
+    "Terra.Tests.FixQ.FixQProjectionTests.LambertConicNearConformalReproducesTheWorkedExampleOfGuidanceNote7Dash2",
+    "Terra.Tests.FixQ.FixQProjectionTests.PolarStereographicVariantCReproducesTheWorkedExampleOfGuidanceNote7Dash2",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheAxisOrdersAreThoseOfTheEpsgDefinitions",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheFalseOriginsMapToTheirFalseCoordinates",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheGuamAndHyperbolicVariantsAreFlaggedInTheParametersOfTheirProjection",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheModifiedKrovakIsTheKrovakWithTheFalseOriginAndTheEtrs89PolynomialCorrectionOfAtMostAFewDecimetres",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheTunisiaMiningGridIsTheRectangularGridOfTheGuidanceNote",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheTwentyFourCrsThatProjCanComputeAgreeWithItToFiveCentimetresForwardAndBack",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheTwentySixCrsAreRegisteredAndNothingIsReportedAsNotImplementedAnyMore",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheZonedTransverseMercatorPutsTheZoneNumberIntoTheMillionsOfTheEasting"
+   ]
+  },
+  {
+   "id": "FFIXQ-03",
+   "module": "FIX-Q",
+   "feature": "Finding 2: no climate from the latitude: Koppen.FromLatitude is gone, the class is read from the world map by the place (the longitude is threaded to the lawn, the planting, the record, the dialog, Plants and the demonstration scene), with no place and no class the climate is not known (E1211)",
+   "tests": [
+    "Terra.Tests.FixQ.FixQClimateTests.NoSourceFileCallsTheLatitudeOnlyGuessAnyMore",
+    "Terra.Tests.FixQ.FixQClimateTests.TheFloraLawnTakesItsClimateFromTheMapByLatitudeAndLongitudeOrFromANamedZoneAndRefusesToGuess",
+    "Terra.Tests.FixQ.FixQClimateTests.TheLongitudeTravelsWithTheSettingsTheRecordAndTheSite",
+    "Terra.Tests.FixQ.FixQClimateTests.ThePlantingClimateCheckUsesThePlaceOfTheSite",
+    "Terra.Tests.FixQ.FixQClimateTests.ThePlantsClimateOfASiteIsTheClassOfItsPlaceAndNotOfItsLatitude",
+    "Terra.Tests.FixQ.FixQClimateTests.WithNoLongitudeAndNoClassTheClimateIsNotKnownAndThePlantsAskForAClass"
+   ]
+  },
+  {
+   "id": "FFIXQ-04",
+   "module": "FIX-Q",
+   "feature": "Finding 3: the derived-geometry verbs (contours, spot, profile, section, curvature, grid, rampcheck) print French words and numbers with --lang fr and the same English as before; a usage error of materials, aoi, recent (and render) is exit code 2",
+   "tests": [
+    "Terra.Tests.FixL.FixLFrenchTests.TheDerivedGeometryVerbsAreFrenchToo",
+    "Terra.Tests.FixQ.FixQCliTests.AUsageErrorIsExitCodeTwoForMaterialsAoiAndRecentLikeForEveryOtherVerb"
+   ]
+  },
+  {
+   "id": "FFIXQ-05",
+   "module": "FIX-Q",
+   "feature": "Finding 4: audit A-08 names a gap between data tiles (a one-node gap included, W1212), A-10 judges a seam of any number of sample pairs, tiles of different coordinate systems are refused with E1210 and its own text in both languages",
+   "tests": [
+    "Terra.Tests.Golden.FixQAuditTests.AJumpAtTheSeamIsFlaggedWhateverTheNumberOfSamplePairs",
+    "Terra.Tests.Golden.FixQAuditTests.ANorthSouthGapIsNamedToo",
+    "Terra.Tests.Golden.FixQAuditTests.ASmoothShortSeamIsNotFlagged",
+    "Terra.Tests.Golden.FixQAuditTests.AnEastWestGapOfSeveralNodesIsNamedWithItsSizeAndTheSeamCheckSaysThereIsNoSeam",
+    "Terra.Tests.Golden.FixQAuditTests.TheGapMessageW1212ExistsInBothLanguages",
+    "Terra.Tests.Golden.FixQAuditTests.TilesInDifferentCoordinateSystemsAreRefusedWithE1210AndTheTextNamesBothAndSaysWhatToDo",
+    "Terra.Tests.Golden.FixQAuditTests.TilesThatTouchOrOverlapOrAreAWholeTileApartAreNotGaps"
+   ]
+  },
+  {
+   "id": "FFIXQ-06",
+   "module": "FIX-Q",
+   "feature": "Finding 5: every phrase of the natural-language manuals goes through the parser, every operation has an English and a French example that the engine understands as that operation, and terra help do lists the operations with a one-line help and the two examples",
+   "tests": [
+    "Terra.Tests.FixQ.FixQCliTests.EveryOperationOfTheFullRegistryHasExamplesInBothLanguagesThatItUnderstands",
+    "Terra.Tests.FixQ.FixQCliTests.EveryPhraseOfTheNaturalLanguageManualsIsRunThroughTheParserOnceMore",
+    "Terra.Tests.FixQ.FixQCliTests.TheHelpOfDoListsEveryOperationWithAOneLineHelpAndAnExampleInEachLanguage"
+   ]
+  },
+  {
+   "id": "FFIXQ-07",
+   "module": "FIX-Q",
+   "feature": "Fix round Q documents: verification steps CO-73 to CO-75 in both languages, message codes inside 1210-1219, the list of implemented coordinate systems, the testing, differential and notices documents",
+   "tests": [
+    "Terra.Tests.FixQ.FixQDocsTests.TheDifferentialDocumentListsWhatThisRoundChangesAndTheNoticesNameTheCodeTakenFromProj",
+    "Terra.Tests.FixQ.FixQDocsTests.TheDocumentOfTheCoordinateSystemsThatAreNotImplementedSaysThereAreNoneAndListsTheTwentySixOfThisRound",
+    "Terra.Tests.FixQ.FixQDocsTests.TheNewMessageCodesStayInsideTheAllocatedRangeAndAreListedWithTheirTextsInBothLanguages",
+    "Terra.Tests.FixQ.FixQDocsTests.TheRoundDocumentNamesEveryFindingAndTheTestingDocumentNoLongerCallsTheThreeAuditGapsNotDefects",
+    "Terra.Tests.FixQ.FixQDocsTests.TheVerificationStepsOfThisRoundAreCo73ToCo75InBothLanguages"
    ]
   }
  ]

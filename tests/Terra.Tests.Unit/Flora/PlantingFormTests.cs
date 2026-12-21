@@ -108,6 +108,8 @@ public class PlantingTests
 		FloraSettings s = Settings("cocos-nucifera", 3, 12);
 		PlantingInput i = Input(s);
 		i.Latitude = 52;
+		Assert.DoesNotContain(Planting.Plan(i).Messages, (Msg m) => m.Code == "W1390");   // a latitude alone gives no climate (fix round Q): the check stays silent
+		i.Longitude = 5.12;   // Utrecht: the world map says Cfb
 		Assert.Contains(Planting.Plan(i).Messages, (Msg m) => m.Code == "W1390");
 		s.Set("Tree.ClimateCheck", "false");
 		Assert.DoesNotContain(Planting.Plan(i).Messages, (Msg m) => m.Code == "W1390");
@@ -549,8 +551,10 @@ public class FloraSupportTests
 	public void Zone_resolution()
 	{
 		Assert.Equal("Aw", FloraSite.Zone("Aw", 50));
-		Assert.Equal(Koppen.FromLatitude(50), FloraSite.Zone("", 50));
-		Assert.Equal(Koppen.FromLatitude(50), FloraSite.Zone("Nonsense", 50));
+		Assert.Equal("Cfb", FloraSite.Zone("", 52.09, 5.12));          // Utrecht: the class of the place from the world map
+		Assert.Equal("Csb", FloraSite.Zone("Nonsense", -33.05, -71.62)); // Valparaiso
+		Assert.Equal("", FloraSite.Zone("", 50));                       // no longitude: unknown, never guessed from the latitude
+		Assert.Equal("", FloraSite.Zone("Nonsense", 50));
 		Assert.Equal("", FloraSite.Zone("", double.NaN));
 		Assert.True(FloraSite.ZoneWasGuessed(""));
 		Assert.False(FloraSite.ZoneWasGuessed("Cfb"));

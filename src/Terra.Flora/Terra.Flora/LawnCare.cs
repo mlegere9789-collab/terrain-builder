@@ -116,14 +116,27 @@ public static class ClimatePresets
 		return zone != null && Rows.ContainsKey(zone);
 	}
 
-	/// <summary>Monthly normals for a zone at a latitude (the hemisphere flips the seasons). Unknown zones fall back to the zone of the latitude band.</summary>
+	/// <summary>The classes the table has no row for, each with the preset of the nearest class of the same climate family (an approximation, said as such): they are valid Koppen classes, so they are not "unknown".</summary>
+	private static readonly Dictionary<string, string> NearestPreset = new Dictionary<string, string>(StringComparer.Ordinal)
+	{
+		["Csc"] = "Csb", ["Cwc"] = "Cwb", ["Dsa"] = "Dfa", ["Dsb"] = "Dfb", ["Dsc"] = "Dfc", ["Dsd"] = "Dfc", ["Dwb"] = "Dwa", ["Dwc"] = "Dfc", ["Dwd"] = "Dfc", ["Dfd"] = "Dfc", ["EF"] = "ET"
+	};
+
+	/// <summary>
+	/// Monthly normals for a zone at a latitude (the hemisphere flips the seasons). A valid Koppen class without a row of its own takes the row of the nearest class of its family. A zone that is not a Koppen class
+	/// ("" included) is refused with E1211: no climate is guessed from the latitude (fix round Q).
+	/// </summary>
 	public static MonthlyClimate ForZone(string zone, double latitude)
 	{
-		string z = Has(zone) ? zone : (Has(Koppen.FromLatitude(latitude)) ? Koppen.FromLatitude(latitude) : "Cfb");
+		string z = Has(zone) ? zone : ((zone != null && NearestPreset.TryGetValue(zone, out string near)) ? near : null);
+		if (z == null)
+		{
+			throw FloraErrors.Of(FloraMessages.ClimateUnknown(zone, latitude));
+		}
 		Row r = Rows[z];
 		MonthlyClimate c = new MonthlyClimate();
 		c.Latitude = latitude;
-		c.Zone = z;
+		c.Zone = zone;   // the class asked for; a class without a row of its own is described by the row of its nearest class
 		c.TminC = new double[12];
 		c.TmaxC = new double[12];
 		c.PrecipMm = new double[12];

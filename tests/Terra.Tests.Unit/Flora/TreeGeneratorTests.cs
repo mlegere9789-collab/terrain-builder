@@ -664,7 +664,7 @@ public class GoldenFingerprintTests
 	[Fact]
 	public void The_pinned_lawn_has_the_pinned_fingerprint()
 	{
-		LawnSpec l = new LawnSpec { Latitude = 47 };
+		LawnSpec l = new LawnSpec { Latitude = 47, Zone = "Cfb" };
 		l.Outer = Shapes.LShape();
 		l.Mix = LawnMix.Single("lolium-perenne");
 		l.Ground = (double x, double y) => 0.1 * x;

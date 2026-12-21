@@ -15,6 +15,12 @@ public static class DerivedCommands
 {
 	private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
+	/// <summary>A line of the command in the language of the run (fix round Q: the derived-geometry verbs print French with --lang fr, numbers included).</summary>
+	private static string L(string key, params object[] args)
+	{
+		return Localization.F(key, args);
+	}
+
 	public static readonly string[] Commands = new string[10] { "contours", "profile", "section", "spot", "curvature", "grid", "footprint", "rampcheck", "style", "underbuilding" };
 
 	public static int Run(string[] a, TextWriter o)
@@ -101,7 +107,7 @@ public static class DerivedCommands
 
 	private static SectionSpec SectionOf(string text, SectionKind kind, int number)
 	{
-		string name = ((kind == SectionKind.Plane) ? $"Plane {number}" : $"Curve {number}");
+		string name = L((kind == SectionKind.Plane) ? "cli.derived.section.plane" : "cli.derived.section.curve", number);
 		string text2 = text;
 		int num = text.IndexOf(':');
 		if (num > 0)
@@ -113,7 +119,7 @@ public static class DerivedCommands
 			select double.Parse(s, Inv)).ToList() : PathOf(text2).SelectMany(((double x, double y) p) => new double[2] { p.x, p.y }).ToList());
 		if (kind == SectionKind.Plane && list.Count != 4)
 		{
-			throw new TerraException(StyleMessages.E704("'" + text + "': a plane is x0,y0,x1,y1"));
+			throw new TerraException(StyleMessages.E704(L("cli.derived.err.plane", text)));
 		}
 		return new SectionSpec
 		{
@@ -128,7 +134,7 @@ public static class DerivedCommands
 		string[] array = Compat.SplitTrimmed(s, ',', removeEmpty: false);
 		if (array.Length != 2)
 		{
-			throw new TerraException(StyleMessages.E704("'" + s + "' is not x,y"));
+			throw new TerraException(StyleMessages.E704(L("cli.derived.err.pair", s)));
 		}
 		return (x: double.Parse(array[0], Inv), y: double.Parse(array[1], Inv));
 	}
@@ -142,7 +148,7 @@ public static class DerivedCommands
 	{
 		if (a.Length < 2 || a[1].StartsWith("--"))
 		{
-			throw new TerraException(new Msg("E100", Severity.Block, "'" + a[0] + "' needs a job file (.terrajob).", "", "terra " + a[0] + " <job.terrajob> [options]"));
+			throw new TerraException(new Msg("E100", Severity.Block, L("cli.derived.err.needjob", a[0]), "", "terra " + a[0] + " <job.terrajob> [options]"));
 		}
 		Job job = TerraApi.LoadJob(a[1]);
 		string text = Val(a, "--aoi");
@@ -152,7 +158,7 @@ public static class DerivedCommands
 				select double.Parse(x, Inv)).ToArray();
 			if (array.Length != 4)
 			{
-				throw new TerraException(Messages.E130("--aoi needs xmin,ymin,xmax,ymax"));
+				throw new TerraException(Messages.E130(L("cli.derived.err.aoi")));
 			}
 			job.Aoi = Aoi.Rect(array[0], array[1], array[2], array[3]);
 		}
@@ -220,7 +226,7 @@ public static class DerivedCommands
 	private static void Seal(PipelineResult res, TextWriter o, string path, string format, double diff)
 	{
 		ExportResult exportResult = DerivedOutput.Seal(res, path, format, diff);
-		o.WriteLine("wrote " + path + (exportResult.Passed ? "" : "  (READ-BACK DID NOT MATCH)"));
+		o.WriteLine(L(exportResult.Passed ? "cli.derived.wrote" : "cli.derived.wrote.bad", path));
 	}
 
 	private static string OutDir(string[] a)
@@ -236,7 +242,7 @@ public static class DerivedCommands
 		using PipelineResult pipelineResult = Load(a);
 		string outDir = OutDir(a);
 		List<Polyline> contours = pipelineResult.Contours;
-		o2.WriteLine(System.FormattableString.Invariant($"{contours.Count} contour lines, {pipelineResult.Derived.ContourSets.Sum((ContourSet s) => s.TotalLength):F1} m long, interval {pipelineResult.Job.Style.ContourInterval:G6} m, index every {pipelineResult.Job.Style.IndexInterval}, smoothing {pipelineResult.Job.Derived.Contours.Smoothing}"));
+		o2.WriteLine(L("cli.derived.contours", contours.Count, pipelineResult.Derived.ContourSets.Sum((ContourSet s) => s.TotalLength), pipelineResult.Job.Style.ContourInterval, pipelineResult.Job.Style.IndexInterval, L("cli.derived.smoothing." + pipelineResult.Job.Derived.Contours.Smoothing)));
 		if (pipelineResult.Derived.ContoursSmoothed)
 		{
 			o2.WriteLine(Messages.W308());
@@ -248,11 +254,11 @@ public static class DerivedCommands
 		{
 			List<string> list = ContourExport.WriteShapefile(text, contours, DerivedStage.ModelCrsOf(pipelineResult), attribution, delegate(string m)
 			{
-				o2.WriteLine("note: " + m);
+				o2.WriteLine(L("cli.derived.note", m));
 			});
 			foreach (string item in list.Skip(1))
 			{
-				o2.WriteLine("wrote " + item);
+				o2.WriteLine(L("cli.derived.wrote", item));
 			}
 			List<GisLine> list2 = GisExport.ReadShapefile(text);
 			Seal(pipelineResult, o2, list[0], "shp", (list2.Count == contours.Count) ? 0.0 : double.PositiveInfinity);
@@ -286,7 +292,7 @@ public static class DerivedCommands
 		}
 		if (pipelineResult.Derived.Labels.Count > 0)
 		{
-			o2.WriteLine($"{pipelineResult.Derived.Labels.Count} labels placed");
+			o2.WriteLine(L("cli.derived.labels", pipelineResult.Derived.Labels.Count));
 		}
 		return 0;
 	}
@@ -311,7 +317,7 @@ public static class DerivedCommands
 					goto IL_0062;
 				}
 			}
-			throw new TerraException(StyleMessages.E704("give --from x,y --to x,y or --path \"x,y;x,y;...\""));
+			throw new TerraException(StyleMessages.E704(L("cli.derived.err.profile")));
 		}
 		obj = PathOf(text);
 		goto IL_0062;
@@ -320,7 +326,7 @@ public static class DerivedCommands
 		using PipelineResult pipelineResult = Load(a);
 		string outDir = OutDir(a);
 		double verticalExaggeration = Num(a, "--vexag", 1.0);
-		ModelPart modelPart = pipelineResult.Parts.FirstOrDefault((ModelPart p) => p.Surface.Vertices.Length != 0) ?? throw new TerraException(Messages.E130("no terrain"));
+		ModelPart modelPart = pipelineResult.Parts.FirstOrDefault((ModelPart p) => p.Surface.Vertices.Length != 0) ?? throw new TerraException(Messages.E130(L("cli.derived.err.noterrain")));
 		foreach (ModelPart part in pipelineResult.Parts)
 		{
 			if (new TerrainSampler(part.Surface.Vertices, part.Surface.Triangles).TrySample(list[0].Item1, list[0].Item2, out var _))
@@ -330,7 +336,7 @@ public static class DerivedCommands
 			}
 		}
 		SectionResult sectionResult = SectionBuilder.Cut(modelPart.Surface.Vertices, modelPart.Surface.Triangles, list);
-		o.WriteLine(System.FormattableString.Invariant($"profile length {sectionResult.PathLength:F3} m, z {sectionResult.MinZ:F3} to {sectionResult.MaxZ:F3} m, ascent {sectionResult.TotalAscent:F3} m, descent {sectionResult.TotalDescent:F3} m, surface length {sectionResult.Length3D:F3} m, {sectionResult.Runs.Count} run(s)") + (sectionResult.HasGaps ? $", {sectionResult.Gaps.Count} gap(s) (outside the data)" : ""));
+		o.WriteLine(L("cli.derived.profile", sectionResult.PathLength, sectionResult.MinZ, sectionResult.MaxZ, sectionResult.TotalAscent, sectionResult.TotalDescent, sectionResult.Length3D, sectionResult.Runs.Count) + (sectionResult.HasGaps ? L("cli.derived.profile.gaps", sectionResult.Gaps.Count) : ""));
 		DxfVersion version = ((!(Val(a, "--dxf-version") ?? "r2000").Equals("r12", StringComparison.OrdinalIgnoreCase)) ? DxfVersion.R2000 : DxfVersion.R12);
 		string attribution = pipelineResult.Job.Verify.EffectiveAttribution();
 		string text4 = OutPath(a, "--csv", outDir, "profile.csv");
@@ -361,12 +367,12 @@ public static class DerivedCommands
 		string dir = OutDir(a);
 		if (pipelineResult.Derived.Sections.Count == 0)
 		{
-			throw new TerraException(StyleMessages.E704("the job has no sections: give --plane or --curve, or add them to Derived.Sections"));
+			throw new TerraException(StyleMessages.E704(L("cli.derived.err.nosections")));
 		}
 		foreach (SectionProduct section in pipelineResult.Derived.Sections)
 		{
 			SectionResult result = section.Result;
-			o.WriteLine($"{section.Name} ({section.Kind}): length {result.PathLength.ToString("F3", Inv)} m" + ((result.Runs.Count == 0) ? ", outside the terrain" : ($", z {result.MinZ.ToString("F3", Inv)} to {result.MaxZ.ToString("F3", Inv)} m, ascent {result.TotalAscent.ToString("F3", Inv)} m, descent {result.TotalDescent.ToString("F3", Inv)} m, surface length {result.Length3D.ToString("F3", Inv)} m, {result.Runs.Count} run(s)" + (result.HasGaps ? $", {result.Gaps.Count} gap(s)" : ""))));
+			o.WriteLine(L("cli.derived.section.head", section.Name, L("cli.derived.kind." + section.Kind), result.PathLength) + ((result.Runs.Count == 0) ? L("cli.derived.section.outside") : (L("cli.derived.section.stats", result.MinZ, result.MaxZ, result.TotalAscent, result.TotalDescent, result.Length3D, result.Runs.Count) + (result.HasGaps ? L("cli.derived.section.gaps", result.Gaps.Count) : ""))));
 		}
 		List<string> list = new List<string>();
 		string[] array = new string[3] { "csv", "svg", "dxf" };
@@ -384,7 +390,7 @@ public static class DerivedCommands
 		DxfVersion dxf = ((!(Val(a, "--dxf-version") ?? "r2000").Equals("r12", StringComparison.OrdinalIgnoreCase)) ? DxfVersion.R2000 : DxfVersion.R12);
 		foreach (string item in SectionStage.WriteAll(pipelineResult, dir, "section", Num(a, "--vexag", 1.0), list, dxf))
 		{
-			o.WriteLine("wrote " + item);
+			o.WriteLine(L("cli.derived.wrote", item));
 		}
 		if (Has(a, "--save"))
 		{
@@ -396,7 +402,7 @@ public static class DerivedCommands
 				PointsXY = (double[])s.PointsXY.Clone()
 			}).ToList();
 			File.WriteAllText(a[1], job.ToJson());
-			o.WriteLine($"{job.Derived.Sections.Count} section(s) saved in {a[1]}");
+			o.WriteLine(L("cli.derived.section.saved", job.Derived.Sections.Count, a[1]));
 		}
 		return 0;
 	}
@@ -421,10 +427,10 @@ public static class DerivedCommands
 		{
 			list.AddRange(SpotHeightFinder.Find(pipelineResult.Source, part.Surface.Window, spot, new TerrainSampler(part.Surface.Vertices, part.Surface.Triangles)).Spots);
 		}
-		o.WriteLine($"{list.Count((SpotHeight s) => s.Kind == SpotKind.Peak)} peaks, {list.Count((SpotHeight s) => s.Kind == SpotKind.Pit)} pits, {list.Count((SpotHeight s) => s.Kind == SpotKind.User)} user points");
+		o.WriteLine(L("cli.derived.spot.summary", list.Count((SpotHeight s) => s.Kind == SpotKind.Peak), list.Count((SpotHeight s) => s.Kind == SpotKind.Pit), list.Count((SpotHeight s) => s.Kind == SpotKind.User)));
 		foreach (SpotHeight item in list)
 		{
-			o.WriteLine($"{item.Kind,-5} {item.X.ToString("F2", Inv)} {item.Y.ToString("F2", Inv)} z {item.Text}" + (double.IsNaN(item.Prominence) ? "" : (" prominence " + item.Prominence.ToString("F2", Inv))));
+			o.WriteLine(L("cli.derived.spot.line", L("cli.derived.spotkind." + item.Kind).PadRight(5), item.X, item.Y, Localization.French ? FrFormat.FromInvariantNumber(item.Text) : item.Text) + (double.IsNaN(item.Prominence) ? "" : L("cli.derived.spot.prominence", item.Prominence)));
 		}
 		string text2 = OutPath(a, "--csv", outDir, "spot_heights.csv");
 		if (text2 != null)
@@ -495,7 +501,7 @@ public static class DerivedCommands
 		{
 			string path2 = ((pipelineResult.Parts.Count == 1) ? text : Path.Combine(Path.GetDirectoryName(text) ?? ".", Path.GetFileNameWithoutExtension(text) + $"_{++num}.tif"));
 			double[] array = GridCurvature.ComputeWindow(pipelineResult.Source, part.Surface.Window, kind, curvatureMethod).values.Where(Compat.IsFinite).ToArray();
-			o.WriteLine(System.FormattableString.Invariant($"{part.Name}: {kind.ToString().ToLowerInvariant()} curvature ({curvatureMethod}) 1/m: min {array.Min():G5} max {array.Max():G5} mean {array.Average():G5} over {array.Length:N0} nodes"));
+			o.WriteLine(L("cli.derived.curvature", part.Name, L("cli.derived.curvkind." + kind.ToString().ToLowerInvariant()), curvatureMethod, array.Min(), array.Max(), array.Average(), array.Length));
 			GridCurvature.WriteGeoTiff(path2, pipelineResult.Source, part.Surface.Window, kind, curvatureMethod, pipelineResult.Job.Verify.EffectiveAttribution());
 			using GeoTiffSource geoTiffSource = new GeoTiffSource(path2);
 			Seal(pipelineResult, o, path2, "curvature-geotiff", (geoTiffSource.Info.Cols == part.Surface.Window.Cols && geoTiffSource.Info.Rows == part.Surface.Window.Rows) ? 0.0 : double.PositiveInfinity);
@@ -528,7 +534,7 @@ public static class DerivedCommands
 		case "minprincipal":
 			return CurvatureKind.MinPrincipal;
 		default:
-			throw new TerraException(new Msg("E100", Severity.Block, "Unknown curvature kind '" + s + "'.", "", "Use profile, plan, tangential, mean, gaussian, total, max or min."));
+			throw new TerraException(new Msg("E100", Severity.Block, L("cli.derived.err.curvkind", s), "", L("cli.derived.err.curvkind.fix")));
 		}
 	}
 
@@ -558,7 +564,7 @@ public static class DerivedCommands
 			num4 = Math.Max(num4, info.Y(window.Row0));
 		}
 		GridOverlayResult gridOverlayResult = GridOverlay.Build(num, num2, num3, num4, grid);
-		o.WriteLine(System.FormattableString.Invariant($"grid interval {gridOverlayResult.Interval:G6} m, {gridOverlayResult.Lines.Count((GridLine l) => l.IsEasting)} easting lines, {gridOverlayResult.Lines.Count((GridLine l) => !l.IsEasting)} northing lines"));
+		o.WriteLine(L("cli.derived.grid", gridOverlayResult.Interval, gridOverlayResult.Lines.Count((GridLine l) => l.IsEasting), gridOverlayResult.Lines.Count((GridLine l) => !l.IsEasting)));
 		Drawing2D drawing2D = GridOverlay.ToDrawing(gridOverlayResult);
 		drawing2D.Credit = pipelineResult.Job.Verify.EffectiveAttribution();
 		string text = OutPath(a, "--svg", outDir, "grid.svg");
@@ -578,7 +584,7 @@ public static class DerivedCommands
 
 	private static int Footprint(string[] a, TextWriter o)
 	{
-		string path = Val(a, "--file") ?? throw new TerraException(StyleMessages.E703("give --file <footprints.geojson|.shp>"));
+		string path = Val(a, "--file") ?? throw new TerraException(StyleMessages.E703(L("cli.derived.err.footfile")));
 		using PipelineResult pipelineResult = Load(a);
 		string outDir = OutDir(a);
 		List<FootprintPolygon> list = FootprintReader.Read(path, DerivedStage.ModelCrsOf(pipelineResult));
@@ -628,13 +634,13 @@ public static class DerivedCommands
 		if (text2 != null)
 		{
 			File.WriteAllText(text2, rampAccessibilityReport.ToSvg(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-			o.WriteLine("wrote " + text2);
+			o.WriteLine(L("cli.derived.wrote", text2));
 		}
 		string text3 = Val(a, "--json");
 		if (text3 != null)
 		{
 			File.WriteAllText(text3, rampAccessibilityReport.ToJson(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-			o.WriteLine("wrote " + text3);
+			o.WriteLine(L("cli.derived.wrote", text3));
 		}
 		if (!rampAccessibilityReport.Passed)
 		{
@@ -654,13 +660,13 @@ public static class DerivedCommands
 			}
 			return 0;
 		case "export":
-			(StylePresetLibrary.Find(a[2]) ?? throw new TerraException(StyleMessages.E702("no bundled preset '" + a[2] + "'"))).Save(a[3]);
-			o.WriteLine("wrote " + a[3]);
+			(StylePresetLibrary.Find(a[2]) ?? throw new TerraException(StyleMessages.E702(L("cli.derived.err.preset", a[2])))).Save(a[3]);
+			o.WriteLine(L("cli.derived.wrote", a[3]));
 			return 0;
 		case "validate":
 		{
 			StylePreset.ImportResult importResult2 = StylePreset.Load(a[2]);
-			o.WriteLine("valid: " + importResult2.Preset.Name);
+			o.WriteLine(L("cli.derived.style.valid", importResult2.Preset.Name));
 			if (importResult2.Warning != null)
 			{
 				o.WriteLine(importResult2.Warning);
@@ -673,7 +679,7 @@ public static class DerivedCommands
 			Job job = TerraApi.LoadJob(a[3]);
 			importResult.Preset.ApplyTo(job);
 			File.WriteAllText(a[3], job.ToJson());
-			o.WriteLine("applied '" + importResult.Preset.Name + "' to " + a[3]);
+			o.WriteLine(L("cli.derived.style.applied", importResult.Preset.Name, a[3]));
 			if (importResult.Warning != null)
 			{
 				o.WriteLine(importResult.Warning);
@@ -681,7 +687,7 @@ public static class DerivedCommands
 			return 0;
 		}
 		default:
-			throw new TerraException(StyleMessages.E702("use: style list | export <name> <file> | validate <file> | apply <file> <job>"));
+			throw new TerraException(StyleMessages.E702(L("cli.derived.err.styleusage")));
 		}
 	}
 }

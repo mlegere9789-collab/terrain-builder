@@ -5,7 +5,7 @@ namespace Terra.Geodesy;
 /// <summary>
 /// Tunisia Mining Grid (EPSG method 9816): the grid of the Tunisian mining concessions, a plain rectangular grid on the longitude and latitude in grads,
 /// 0.012185 grad of longitude per kilometre of easting and, per kilometre of northing, 0.010015 grad of latitude north of the false origin and 0.01002 grad
-/// south of it (Guidance Note 7-2, method 9816, used with the Paris prime meridian by EPSG:22300). The projection is not conformal and has no ellipsoid
+/// south of it (Guidance Note 7-2, method 9816, used with a prime meridian other than Greenwich by its EPSG definition). The projection is not conformal and has no ellipsoid
 /// parameter; the coordinates are in metres here (the CRS counts kilometres).
 /// </summary>
 public sealed class TunisiaMiningGrid : MapProjection

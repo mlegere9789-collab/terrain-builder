@@ -37,6 +37,9 @@ public sealed class FloraDialogContext
 	/// <summary>Latitude known from the model, NaN when the dialog has to ask.</summary>
 	public double Latitude = double.NaN;
 
+	/// <summary>Longitude known from the model, NaN when not known: with the latitude it gives the climate class of the place from the world map; without it the zone has to be chosen (fix round Q).</summary>
+	public double Longitude = double.NaN;
+
 	public DateTime Today = DateTime.Today;
 
 	/// <summary>Lawn area in square metres for the yearly water volume (0 when not known yet).</summary>
@@ -253,9 +256,15 @@ public sealed class FloraDialog : Dialog<FloraDialogResult>
 		return _ctx.Latitude;
 	}
 
+	/// <summary>The longitude of the model's place; the dialog only asks for a latitude (a typed latitude has no longitude, so the zone then comes from the climate-zone choice or stays unknown).</summary>
+	private double LongitudeNow()
+	{
+		return (_lat != null && !double.IsNaN(_lat.Value)) ? double.NaN : _ctx.Longitude;
+	}
+
 	private string ZoneNow()
 	{
-		return FloraSite.Zone(_s.Get("Lawn.ClimateZone"), LatitudeNow());
+		return FloraSite.Zone(_s.Get("Lawn.ClimateZone"), LatitudeNow(), LongitudeNow());
 	}
 
 	private Control BuildRow(FormRow row)
@@ -390,7 +399,7 @@ public sealed class FloraDialog : Dialog<FloraDialogResult>
 	{
 		bool was = _loading;
 		_loading = true;
-		string zone = FloraSite.Zone("", LatitudeNow());
+		string zone = FloraSite.Zone("", LatitudeNow(), LongitudeNow());
 		List<KeyValuePair<TreeSpecies, string>> items = FloraForm.SpeciesItems(_speciesSearch.Text, zone, Localization.French);
 		_speciesList.Items.Clear();
 		int sel = -1;
@@ -422,7 +431,7 @@ public sealed class FloraDialog : Dialog<FloraDialogResult>
 			return;
 		}
 		_speciesInfo.Text = FloraText.SpeciesInfo(sp);
-		_speciesSuit.Text = FloraText.Suitability(sp, FloraSite.Zone("", LatitudeNow()));
+		_speciesSuit.Text = FloraText.Suitability(sp, FloraSite.Zone("", LatitudeNow(), LongitudeNow()));
 		_heightHint.Text = FloraText.F("flora.height.range", sp.HeightMin, sp.HeightMax) + "; " + FloraText.F("flora.height.age", Math.Round(TreeGrowth.AgeForHeight(sp, _s.Num("Tree.Height")) is double a && !double.IsInfinity(a) ? a : sp.MatureAge * 2.0));
 	}
 
@@ -548,9 +557,24 @@ public sealed class FloraDialog : Dialog<FloraDialogResult>
 	{
 		try
 		{
-			LawnSpec spec = _s.ToLawnSpec(double.IsNaN(LatitudeNow()) ? 45.0 : LatitudeNow(), _ctx.Today);
+			double lat = LatitudeNow();
 			string zone = ZoneNow();
-			MonthlyClimate climate = ClimatePresets.ForZone(zone, double.IsNaN(LatitudeNow()) ? 45.0 : LatitudeNow());
+			if (double.IsNaN(lat))
+			{
+				// no place is assumed: the plan waits for the latitude
+				_planSummary.Text = Localization.T("flora.plan.needlat");
+				_planHost.Content = null;
+				return;
+			}
+			if (zone.Length == 0)
+			{
+				// the climate is read from the world map by the place; with no longitude and no chosen zone it is unknown, and it is never guessed from the latitude
+				_planSummary.Text = Localization.T("flora.zone.unknown");
+				_planHost.Content = null;
+				return;
+			}
+			LawnSpec spec = _s.ToLawnSpec(lat, _ctx.Today, LongitudeNow());
+			MonthlyClimate climate = ClimatePresets.ForZone(zone, lat);
 			LawnPlan plan = LawnCare.Plan(spec.Mix, climate, spec.Care);
 			double area = _ctx.AreaM2;
 			string water = FloraText.F("flora.plan.water", Math.Round(plan.AnnualIrrigationGrossMm, 0), Math.Round(plan.AnnualWaterM3(Math.Max(area, 1.0)), 1));

@@ -25,6 +25,9 @@ public sealed class PlantingInput
 	/// <summary>NaN = not given (refused: no place is assumed).</summary>
 	public double Latitude = double.NaN;
 
+	/// <summary>NaN = not given: the climate check then needs the zone setting (the zone is never guessed from the latitude).</summary>
+	public double Longitude = double.NaN;
+
 	public DateTime Today = DateTime.Today;
 
 	public ulong Seed = 1;
@@ -125,7 +128,7 @@ public static class Planting
 		}
 		if (s.Bool("Tree.ClimateCheck"))
 		{
-			string zone = FloraSite.Zone(s.Get("Lawn.ClimateZone"), input.Latitude);
+			string zone = FloraSite.Zone(s.Get("Lawn.ClimateZone"), input.Latitude, input.Longitude);
 			if (SpeciesAdvisor.Rate(sp, zone) == Suitability.None)
 			{
 				plan.Messages.Add(FloraMessages.Unsuitable(sp, zone));

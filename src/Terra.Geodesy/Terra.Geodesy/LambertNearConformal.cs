@@ -3,7 +3,7 @@ using System;
 namespace Terra.Geodesy;
 
 /// <summary>
-/// Lambert Conic Near-Conformal (EPSG method 9817): the Lambert conic with the cone made near-conformal by a cubic term in the meridian distance
+/// Conic Near-Conformal (EPSG method 9817): the conic projection with the cone made near-conformal by a cubic term in the meridian distance
 /// (Guidance Note 7-2, method 9817; the projection of the Levant zones, EPSG:22700 Deir ez Zor / Levant Zone).
 /// <code>m = S - S0;  M = k0 (m + A m3);  r = r0 - M;  theta = (lambda - lambda0) sin(phi0);  E = FE + r sin(theta);  N = FN + M + r sin(theta) tan(theta / 2)</code>
 /// with S(phi) the meridian distance in the series of the third flattening n, r0 = k0 nu0 / tan(phi0) and A = 1 / (6 rho0 nu0).
@@ -30,7 +30,7 @@ public sealed class LambertNearConformal : MapProjection
 	{
 		if (Math.Abs(lat0) < 1E-10 || Math.Abs(Math.Abs(lat0) - Math.PI / 2.0) < 1E-10)
 		{
-			throw new CrsException("Lambert conic near-conformal: the latitude of natural origin must not be on the equator or at a pole.");
+			throw new CrsException("Conic near-conformal: the latitude of natural origin must not be on the equator or at a pole.");
 		}
 		double a = el.A;
 		double es = el.E2;

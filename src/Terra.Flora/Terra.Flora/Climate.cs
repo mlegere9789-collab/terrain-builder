@@ -101,35 +101,17 @@ public static class Koppen
 		return first + second + third;
 	}
 
-	/// <summary>Rough zone from latitude only, for places with no climate data: the cool-temperate default of that latitude band.</summary>
-	public static string FromLatitude(double latitude)
+	/// <summary>
+	/// The climate class of a place, read from the bundled world map (<see cref="KoppenMap"/>) by where the place is; a coast takes the nearest land within a degree. "" (unknown) when the latitude or the
+	/// longitude is not known or the place is open sea. The class is never guessed from the latitude (fix round Q: the band guess gave a wrong class on coasts whose climate differs from the rest of their latitude).
+	/// </summary>
+	public static string ZoneAt(double latitude, double longitude)
 	{
-		double a = Math.Abs(latitude);
-		if (a < 10)
+		if (!FM.Finite(latitude) || !FM.Finite(longitude) || Math.Abs(latitude) > 90.0)
 		{
-			return "Af";
+			return "";
 		}
-		if (a < 23)
-		{
-			return "Aw";
-		}
-		if (a < 35)
-		{
-			return "Cfa";
-		}
-		if (a < 50)
-		{
-			return "Cfb";
-		}
-		if (a < 62)
-		{
-			return "Dfb";
-		}
-		if (a < 70)
-		{
-			return "Dfc";
-		}
-		return "ET";
+		return KoppenMap.LookupNear(latitude, longitude);
 	}
 
 	public static bool IsValid(string zone)

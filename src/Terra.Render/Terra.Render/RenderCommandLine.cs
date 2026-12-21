@@ -323,7 +323,7 @@ public static class RenderCommandLine
 					return Animate(a, output, error);
 				default:
 					error.WriteLine(T(UsageKey));
-					return 1;
+					return 2;
 			}
 		}
 		catch (ArgumentException ex)

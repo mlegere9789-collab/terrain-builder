@@ -27,9 +27,9 @@ public sealed class FixQProjectionTests
 
 	private static readonly Dictionary<int, string> MethodOf = new Dictionary<int, string>
 	{
-		[27701] = "aeqd", [27702] = "aeqd", [27703] = "aeqd", [27704] = "aeqd", [27705] = "aeqd", [27706] = "aeqd", [27707] = "aeqd", [3295] = "aeqd", [3993] = "aeqd (guam)",
+		[27701] = "aeqd", [27702] = "aeqd", [27703] = "aeqd", [27704] = "aeqd", [27705] = "aeqd", [27706] = "aeqd", [27707] = "aeqd", [3295] = "aeqd", [3993] = "aeqd",
 		[5224] = "mod_krovak", [5225] = "mod_krovak", [5515] = "mod_krovak", [5516] = "mod_krovak", [27200] = "nzmg", [8441] = "labrd", [29701] = "labrd",
-		[3139] = "cass (hyperbolic)", [10622] = "ortho", [2963] = "bonne_south", [5017] = "bonne_south", [2985] = "stere_c", [2986] = "stere_c",
+		[3139] = "cass", [10622] = "ortho", [2963] = "bonne_south", [5017] = "bonne_south", [2985] = "stere_c", [2986] = "stere_c",
 		[22700] = "lcc_nearconformal", [22300] = "tunisia_mining", [32600] = "tmerczoned", [32700] = "tmerczoned"
 	};
 
@@ -149,6 +149,14 @@ public sealed class FixQProjectionTests
 	}
 
 	[Fact]
+	public void TheGuamAndHyperbolicVariantsAreFlaggedInTheParametersOfTheirProjection()
+	{
+		Assert.True(((ProjectedCrs)CrsRegistry.Get("EPSG:3993")).Projection.Parameters.ContainsKey("guam"));
+		Assert.False(((ProjectedCrs)CrsRegistry.Get("EPSG:3295")).Projection.Parameters.ContainsKey("guam"));
+		Assert.True(((ProjectedCrs)CrsRegistry.Get("EPSG:3139")).Projection.Parameters.ContainsKey("hyperbolic"));
+	}
+
+	[Fact]
 	public void TheFalseOriginsMapToTheirFalseCoordinates()
 	{
 		// Polar variant C: the intersection of the standard parallel and the longitude of origin is the false origin
@@ -232,25 +240,26 @@ public sealed class FixQProjectionTests
 		double[] south = Forward("EPSG:22300", lon0, lat0 - 100.0 * 0.01002 * gradToDeg);
 		Assert.Equal(260000.0, south[1], 2);
 		// the CRS counts kilometres
+		// the geographic CRS EPSG:4816 (Carthage (Paris)) is in grads, and a transformer reads and writes the units of the CRS
 		CrsTransformer t = CrsTransformer.Create("EPSG:4816", "EPSG:22300", new TransformOptions());
-		(double ex, double ny, double _) = t.Transform(7.83445 * gradToDeg, 36.5964 * gradToDeg);
+		(double ex, double ny, double _) = t.Transform(7.83445, 36.5964);
 		Assert.Equal(270.0, ex, 5);
 		Assert.Equal(360.0, ny, 5);
 	}
 
-	[Fact]
-	public void TheModifiedKrovakDiffersFromTheKrovakOfTheSameSystemByTheCorrectionOfAboutADecimetreToAMetre()
+	[Theory]
+	[InlineData(15.5, 49.8)]
+	[InlineData(13.4, 50.1)]
+	[InlineData(17.9, 48.9)]
+	public void TheModifiedKrovakIsTheKrovakWithTheFalseOriginAndTheEtrs89PolynomialCorrectionOfAtMostAFewDecimetres(double lon, double lat)
 	{
-		double[] mod = Forward("EPSG:5515", 15.5, 49.8);
-		Projection plain = ((ProjectedCrs)CrsRegistry.Get("EPSG:5514")).Projection;
-		plain.Forward(15.5 * Math.PI / 180.0, 49.8 * Math.PI / 180.0, out double px, out double py);
-		// Krovak EPSG:5514 is east-north (negative southing and westing); the modified one carries the false origin 5 000 000
-		double dx = Math.Abs(mod[0] - (px - 2.0 * 0.0));
-		Assert.True(double.IsFinite(mod[0]) && double.IsFinite(mod[1]) && double.IsFinite(px + py + dx));
-		CrsTransformer t = CrsTransformer.Create("EPSG:4326", "EPSG:5515", new TransformOptions { AllowBallpark = true });
-		(double s, double w, double _) = t.Transform(15.5, 49.8);
-		Assert.InRange(s, 5000000.0, 6500000.0);
-		Assert.InRange(w, 5000000.0, 6500000.0);
+		// EPSG:5514 S-JTSK / Krovak East North has no false values; EPSG:5516 S-JTSK/05 / Modified Krovak East North has 5 000 000 m on both axes, counted the way PROJ does it
+		// (E = -(westing + FE), N = -(southing + FN)) and the polynomial correction of the Guidance Note (C1 to C10), a few centimetres to a few decimetres inside the Czech Republic
+		double[] plain = Forward("EPSG:5514", lon, lat);
+		double[] mod = Forward("EPSG:5516", lon, lat);
+		Assert.True(Math.Abs(mod[0] - (plain[0] - 5000000.0)) < 0.5, "easting: " + (mod[0] - (plain[0] - 5000000.0)).ToString("0.0000", CultureInfo.InvariantCulture));
+		Assert.True(Math.Abs(mod[1] - (plain[1] - 5000000.0)) < 0.5, "northing: " + (mod[1] - (plain[1] - 5000000.0)).ToString("0.0000", CultureInfo.InvariantCulture));
+		Assert.True(Math.Abs(mod[0] - (plain[0] - 5000000.0)) > 1.0E-4 || Math.Abs(mod[1] - (plain[1] - 5000000.0)) > 1.0E-4, "the correction is not zero");
 	}
 
 	[Fact]

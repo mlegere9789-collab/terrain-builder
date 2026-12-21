@@ -86,7 +86,7 @@ public static class DemoScene
 		}
 		b.AddCity(city, new CityLook { Windows = plan.Windows });
 		// trees that suit the climate
-		string zone = Fl.Koppen.FromLatitude(place.Latitude);
+		string zone = Fl.Koppen.ZoneAt(place.Latitude, place.Longitude);   // "" (open sea or no longitude): no class, every species of the list is offered (fix round Q: the class is never guessed from the latitude)
 		List<Fl.TreeSpecies> species = Fl.SpeciesAdvisor.Recommend(zone, null, 40.0);
 		if (species.Count == 0)
 		{

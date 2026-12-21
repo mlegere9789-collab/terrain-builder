@@ -37,9 +37,14 @@ public sealed class FixLFrenchTests
 	/// <summary>English words that must not appear in French output (a word that is the same in both languages, such as "points", is not on the list).</summary>
 	private static readonly Regex EnglishWords = new Regex(@"\b(extent|point cloud|per square|seconds?|buildings?|sheds?|towers?|fences|bridges|international (foot|feet)|US survey|unclassified|classified|vegetation|elevation|weather|climate|soil|hazards|samples|first returns|pulses|withheld|quick|pilot|metres|square metres|cubic metres|ground)\b", RegexOptions.CultureInvariant);
 
-	private static void AssertFrench(string what, string text)
+	private static void AssertFrench(string what, string text, bool threeDecimalMetres = false)
 	{
 		string t = WithoutMachineTokens(text);
+		if (threeDecimalMetres)
+		{
+			// a length of a profile or a section has three decimals ("80,000 m"): a French decimal that looks like an English thousands comma to the check below; the tests of those verbs match its exact shape
+			t = Regex.Replace(t, @"(?<![\d,])\d{1,3},\d{3}(?= m\b| à )", "0,000", RegexOptions.CultureInvariant);
+		}
 		foreach (string line in t.Split('\n'))
 		{
 			Match dot = Regex.Match(line, @"\d\.\d", RegexOptions.CultureInvariant);
@@ -74,12 +79,17 @@ public sealed class FixLFrenchTests
 
 	private static string Run(Fixtures f, params string[] args)
 	{
+		return RunWith(f, false, args);
+	}
+
+	private static string RunWith(Fixtures f, bool threeDecimalMetres, params string[] args)
+	{
 		string[] withLang = args.Concat(new[] { "--lang", "fr" }).ToArray();
 		var r = FixLKit.Run(f.Dir, withLang);
 		// 2 is the code the ingest listing returns for a file that has no coordinate system in it (the same in English)
 		Assert.True(r.Code == 0 || r.Code == 2 || r.Code == 3 || r.Code == 4, string.Join(" ", args) + " exited " + r.Code + ": " + r.Out + r.Err);
 		string all = r.Out + r.Err;
-		AssertFrench(string.Join(" ", args), all);
+		AssertFrench(string.Join(" ", args), all, threeDecimalMetres);
 		return all;
 	}
 
@@ -141,6 +151,61 @@ public sealed class FixLFrenchTests
 			Run(f, "do", "give me the site report for Bern");
 			Run(f, "do", "exporte le terrain en STL");
 			Run(f, "do", "design a garden for pollinators with 12 plants");
+		}
+		finally
+		{
+			FixLKit.Delete(f.Dir);
+		}
+	}
+
+	/// <summary>Fix round Q, finding 3: the derived-geometry verbs (contours, spot, profile, section, curvature, grid, rampcheck and the "wrote" lines) print French numbers and words with --lang fr, and the same English as before without it.</summary>
+	[Fact]
+	public void TheDerivedGeometryVerbsAreFrenchToo()
+	{
+		Fixtures f = Prepare();
+		try
+		{
+			string contours = Run(f, "contours", f.Job, "--out", "co", "--interval", "1", "--labels", "--svg");
+			Assert.Matches(@"\d+ courbes? de niveau, \d+,\d m de long, équidistance 1 m, courbe maîtresse toutes les \d+, lissage ", contours);
+			Assert.Contains("écrit : ", contours);
+			Assert.Matches(@"\d+ étiquettes? placées?", contours);
+			Assert.DoesNotContain("wrote", contours);
+			string spot = Run(f, "spot", f.Job, "--out", "so", "--csv", "--prominence", "0.5");
+			Assert.Matches(@"\d+ sommets?, \d+ cuvettes?, \d+ points? de l'utilisateur", spot);
+			Assert.Contains("sommet ", spot);
+			Assert.Matches(@"z 10\d,\d+", spot);
+			Assert.Contains("proéminence ", spot);
+			string profile = RunWith(f, true, "profile", f.Job, "--from", "420020,7210060", "--to", "420100,7210060", "--out", "po", "--csv");
+			Assert.Matches(@"profil : longueur 80,000 m, z de 10\d,\d{3} à 10\d,\d{3} m, montée \d+,\d{3} m, descente \d+,\d{3} m, longueur sur la surface \d+,\d{3} m, 1 tronçon", profile);
+			string section = RunWith(f, true, "section", f.Job, "--plane", "420020,7210060,420100,7210060", "--curve", "420020,7210020;420060,7210060;420100,7210100", "--out", "se");
+			Assert.Contains("Plan 1 (plan) : longueur 80,000 m", section);
+			Assert.Contains("Courbe 2 (courbe) : longueur ", section);
+			Assert.Matches(@"montée \d+,\d{3} m, descente", section);
+			string curvature = Run(f, "curvature", f.Job, "--out", "cu", "--kind", "mean");
+			Assert.Matches(@"courbure moyenne \(\w+\) 1/m : min -?[\d,]+(E[+-]\d+)? max ", curvature);
+			Assert.Contains("moyenne ", curvature);
+			Assert.Contains(" nœuds", curvature);
+			string grid = Run(f, "grid", f.Job, "--out", "gr", "--grid-interval", "20", "--svg");
+			Assert.Matches(@"équidistance de la grille 20 m, \d+ lignes? d'abscisse, \d+ lignes? d'ordonnée", grid);
+			string ramp = Run(f, "rampcheck", "--ramp", "terrain", "--classes", "6");
+			Assert.Contains("Rampe « terrain », 6 classes", ramp);
+			Assert.Matches(@"min +\d,\d\d  moyenne +\d,\d\d  pire paire à", ramp);
+			Assert.Contains("Score (pire condition) : ", ramp);
+			// a usage error is French too, and its code is 2
+			var bad = FixLKit.Run(f.Dir, "section", f.Job, "--plane", "1,2,3", "--lang", "fr");
+			Assert.Equal(2, bad.Code);
+			Assert.Contains("un plan s'écrit x0,y0,x1,y1", bad.Out + bad.Err);
+			var noJob = FixLKit.Run(f.Dir, "contours", "--lang", "fr");
+			Assert.Equal(2, noJob.Code);
+			Assert.Contains("a besoin d'un fichier de job", noJob.Out + noJob.Err);
+			AssertFrench("section usage", bad.Out + bad.Err);
+			// the English run keeps the English words and the English numbers
+			string en = FixLKit.Run(f.Dir, "contours", f.Job, "--out", "coe", "--interval", "1", "--svg").Out;
+			Assert.Matches(@"\d+ contour lines, \d+\.\d m long, interval 1 m, index every \d+, smoothing ", en);
+			Assert.Contains("wrote ", en);
+			string enSpot = FixLKit.Run(f.Dir, "spot", f.Job, "--out", "soe", "--prominence", "0.5").Out;
+			Assert.Matches(@"\d+ peaks, \d+ pits, \d+ user points", enSpot);
+			Assert.Matches(@"Peak  \d+\.\d\d \d+\.\d\d z 10\d\.\d+", enSpot);
 		}
 		finally
 		{

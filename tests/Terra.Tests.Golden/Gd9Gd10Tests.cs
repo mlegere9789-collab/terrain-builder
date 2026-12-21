@@ -177,6 +177,11 @@ public class Gd9Gd10Tests : IDisposable
 	public void AOneNodeGap_IsNeverBridged_TheSolidIsRefused_AndASurfaceBuildKeepsTheVoidAndCountsIt()
 	{
 		Tiles(out string a, out string b, overlapNodes: 0, gapNodes: 1);   // A ends at column 60, B starts at column 62: column 61 is missing
+		Job gapJob = TerraApi.NewJob();
+		TerraApi.AddSource(gapJob, a);
+		TerraApi.AddSource(gapJob, b);
+		string[] gapAudit = TerraApi.Audit(gapJob);
+		Assert.Contains(gapAudit, l => l.StartsWith("A-08 WARN", StringComparison.Ordinal) && l.Contains("Gap between tiles") && l.Contains("1 node(s) (0.5 m) missing between the two tiles, east-west"));   // fix round Q: the audit names it
 		Assert.Equal("E401", GoldenKit.Code(() => GoldenKit.Build(new[] { a, b }, Rect, GoldenKit.Exact + ";OverlapRule=First").Dispose()));
 		using PipelineResult r = GoldenKit.Build(new[] { a, b }, Rect, "Surface.Mode=ExactGrid;Solid.Enabled=false;AcknowledgeAllWarnings=true;Style.ContourInterval=0;OverlapRule=First");
 		VerificationReport v = GoldenKit.Verification(r);
@@ -207,15 +212,15 @@ public class Gd9Gd10Tests : IDisposable
 		using PipelineResult ok = GoldenKit.Build(new[] { a, b }, Rect, GoldenKit.Exact);
 		GoldenKit.AssertAccepted(ok, 0.0, "abutting tiles");
 		Assert.Equal("PASS", GoldenKit.Status(GoldenKit.Verification(ok), "AC-3"));   // seamless joins: the seam is as smooth as the interior
-		// the same tiles with the right-hand one 3 m higher: a cliff at the seam. With only 101 sample pairs the audit says so ("few samples, ratio limits not applied") and still prints the numbers
+		// the same tiles with the right-hand one 3 m higher: a cliff at the seam. With only 101 sample pairs it used to be shown and not judged (fix round Q: every pair is used and the limits are widened for the few pairs, so the cliff is flagged)
 		Tiles(out string a2, out string b2, overlapNodes: 0, gapNodes: 0, jump: 3.0, tag: "_jump");
 		Job jumped = TerraApi.NewJob();
 		TerraApi.AddSource(jumped, a2);
 		TerraApi.AddSource(jumped, b2);
 		string few = TerraApi.Audit(jumped).First(l => l.StartsWith("A-10", StringComparison.Ordinal));
-		Assert.Contains("few samples (ratio limits not applied)", few);
-		Assert.Contains("E-W 3.0625 vs 0.0625 m", few);   // seam |dz| = step slope 0.0625 + the 3 m jump, against 0.0625 inside the tiles
-		// with 2,001 sample pairs along the seam (the size of a real tile edge) the ratio limits apply and the jump is flagged
+		Assert.StartsWith("A-10 WARN", few);
+		Assert.Contains("seam 3.0625 m vs interior 0.0625 m over 101 pairs", few);   // seam |dz| = step slope 0.0625 + the 3 m jump, against 0.0625 inside the tiles
+		// with 2,001 sample pairs along the seam (the size of a real tile edge) the ratio limits are those of the options and the jump is flagged
 		ArraySource tallA = GoldenKit.Tile(21, 2001, 0.5, GoldenKit.X0, GoldenKit.YTop, Plane), tallB = GoldenKit.Tile(20, 2001, 0.5, GoldenKit.X0 + 21 * 0.5, GoldenKit.YTop, (x, y) => Plane(x, y) + 3.0);
 		Job tall = TerraApi.NewJob();
 		TerraApi.AddSource(tall, _kit.Tif("tallA", tallA));

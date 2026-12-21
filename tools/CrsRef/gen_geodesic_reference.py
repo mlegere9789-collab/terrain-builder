@@ -42,12 +42,14 @@ for name, (a, rf) in ELL.items():
         pairs.append((la, lo, -la + off * rnd.uniform(-1, 1), lon_wrap(lo + 180.0 + off * rnd.uniform(-1, 1))))
     pairs += [(1e-9, 0.0, -1e-9, 90.0), (0.0, 0.0, 1e-3, 90.0), (1e-9, 10.0, -1e-9, 179.0), (0.0, 20.0, 0.0, 199.5), (0.0, 20.0, 0.0, 199.9), (0.0, 0.0, 0.0, 179.9), (0.0, 0.0, 0.0, -90.0), (0.0, 0.0, 0.0, 0.0001)]
     for la1, lo1, la2, lo2 in pairs:
-        az1, az2, s = g.inv(lo1, la1, lo2, la2)
+        az1, back, s = g.inv(lo1, la1, lo2, la2)
+        az2 = lon_wrap(back + 180.0)   # pyproj returns the back azimuth (the direction from the second point to the first): the arrival azimuth is half a circle from it
         rows.append(("inv", name, la1, lo1, la2, lo2, s, az1, az2))
     for _ in range(150):
         la1, lo1 = rnd.uniform(-89, 89), rnd.uniform(-180, 180)
         az, s = rnd.uniform(-180, 180), rnd.choice((rnd.uniform(1, 1000), rnd.uniform(1e3, 3e5), rnd.uniform(3e5, 1.9e7)))
-        lo2, la2, az2 = g.fwd(lo1, la1, az, s)
+        lo2, la2, back = g.fwd(lo1, la1, az, s)
+        az2 = lon_wrap(back + 180.0)
         rows.append(("dir", name, la1, lo1, az, s, la2, lo2, az2))
 
 with open(sys.argv[1], "w", newline="\n") as f:
