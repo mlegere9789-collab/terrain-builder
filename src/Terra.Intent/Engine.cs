@@ -331,10 +331,13 @@ public sealed class IntentSession
 			return v;
 		default:
 			v.Kind = ViewKind.Nothing;
-			v.Message = r.Notes.Count > 0 ? Bilingual.Join(" ", r.Notes) : new Bilingual("I did not understand the request; nothing was changed. Try one of the examples.", "Je n'ai pas compris la demande ; rien n'a été modifié. Essayez l'un des exemples.");
+			v.Message = r.Notes.Count > 0 ? Bilingual.Join(" ", r.Notes) : NotUnderstood;
 			return v;
 		}
 	}
+
+	/// <summary>What the person is told when nothing in the request could be used (also printed by <c>terra do</c>, QC-8 m1).</summary>
+	public static readonly Bilingual NotUnderstood = new Bilingual("I did not understand the request; nothing was changed. Try one of the examples (say \"help\" to see them).", "Je n'ai pas compris la demande ; rien n'a été modifié. Essayez l'un des exemples (dites « aide » pour les voir).");
 
 	private SessionView Meta(ParseResult r, SessionView v)
 	{
@@ -342,7 +345,7 @@ public sealed class IntentSession
 		switch (call.Operation)
 		{
 		case "meta.undo":
-			return Undo();
+			return Undo(call.Has("count") ? (int)call.Num("count") : 1);
 		case "meta.cancel":
 			Plan = null;
 			Pending = null;
@@ -479,6 +482,34 @@ public sealed class IntentSession
 	}
 
 	/// <summary>Takes back the last applied plan.</summary>
+	/// <summary>Takes back the last <paramref name="count"/> plans one after the other (QC-8 M4: "undo the last two things" took back one). Stops when there is nothing more to undo and says how many were taken back.</summary>
+	public SessionView Undo(int count)
+	{
+		if (count <= 1)
+		{
+			return Undo();
+		}
+		List<string> taken = new List<string>();
+		SessionView last = null;
+		for (int i = 0; i < count; i++)
+		{
+			SessionView v = Undo();
+			if (v.Kind != ViewKind.Undone)
+			{
+				if (taken.Count == 0)
+				{
+					return v;
+				}
+				break;
+			}
+			taken.Add(v.Plan.Request);
+			last = v;
+		}
+		string list = string.Join("; ", taken);
+		last.Message = new Bilingual("Taken back " + taken.Count + (taken.Count < count ? " of " + count + " (there is nothing more to undo)" : "") + ": " + list, "Annulé " + taken.Count + (taken.Count < count ? " sur " + count + " (il n'y a rien d'autre à annuler)" : "") + " : " + list);
+		return last;
+	}
+
 	public SessionView Undo()
 	{
 		for (int i = _applied.Count - 1; i >= 0; i--)

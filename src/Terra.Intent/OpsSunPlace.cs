@@ -257,6 +257,14 @@ internal static class SunReader
 		{
 			return "sunrise";
 		}
+		if (c.Has("dawn", "daybreak", "aube") || c.HasPhrase("first light") || c.HasPhrase("premiere lumiere") || c.HasPhrase("point du jour"))
+		{
+			return "dawn";
+		}
+		if (c.Has("dusk", "nightfall", "crepuscule") || c.HasPhrase("last light") || c.HasPhrase("tombee de la nuit") || c.HasPhrase("derniere lumiere"))
+		{
+			return "dusk";
+		}
 		if (c.Has("sunset", "sundown") || c.HasPhrase("coucher du soleil") || c.HasPhrase("au coucher") || c.HasPhrase("sun set") && !c.HasPhrase("set the sun"))
 		{
 			return "sunset";
@@ -268,8 +276,49 @@ internal static class SunReader
 		return "";
 	}
 
-	/// <summary>Resolves "at sunrise" with the sun module for the place and the day (F-15). Returns a question when it cannot (no place, polar day or night, "after sunset").</summary>
-	public static Question EventTime(Clause c, ParseEnv env, Reading r, string ev, out string time)
+	/// <summary>A clock time that does not exist or happens twice at the place on that day (a clock change) is said in the plan (QC-8 m6).</summary>
+	internal static void ClockChangeNotes(ParseEnv env, Reading r)
+	{
+		if (r.Time.Length == 0 || r.Date.Length == 0)
+		{
+			return;
+		}
+		double lat = r.Place != null ? r.Place.Latitude : env.Context.Latitude;
+		double lon = r.Place != null ? r.Place.Longitude : env.Context.Longitude;
+		if (double.IsNaN(lat) || double.IsNaN(lon))
+		{
+			return;
+		}
+		if (!DateTime.TryParseExact(r.Date + " " + r.Time, "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime local))
+		{
+			return;
+		}
+		foreach (Msg m in SunMessages.LocalTimeWarnings(TimeZoneDb.Choose(lat, lon).Zone, local))
+		{
+			r.Notes.Add(OpHelp.FromMsg(m));
+		}
+	}
+
+	/// <summary>The English and French names of a sun event, as a noun phrase that starts a sentence.</summary>
+	internal static Bilingual EventName(string ev)
+	{
+		switch (ev)
+		{
+		case "sunrise":
+			return new Bilingual("Sunrise", "Le lever du soleil");
+		case "sunset":
+			return new Bilingual("Sunset", "Le coucher du soleil");
+		case "dawn":
+			return new Bilingual("Dawn (the start of civil twilight, the sun 6 degrees below the horizon)", "L'aube (début du crépuscule civil, soleil à 6 degrés sous l'horizon)");
+		case "dusk":
+			return new Bilingual("Dusk (the end of civil twilight, the sun 6 degrees below the horizon)", "Le crépuscule (fin du crépuscule civil, soleil à 6 degrés sous l'horizon)");
+		default:
+			return new Bilingual("Solar noon", "Le midi solaire");
+		}
+	}
+
+	/// <summary>Resolves "at sunrise" with the sun module for the place and the day (F-15). Returns a question when it cannot (no place, polar day or night, "after sunset"). <paramref name="forRender"/> words the note for a picture instead of the sun of the model.</summary>
+	public static Question EventTime(Clause c, ParseEnv env, Reading r, string ev, out string time, bool forRender = false)
 	{
 		time = "";
 		double lat = r.Place != null ? r.Place.Latitude : env.Context.Latitude;
@@ -286,18 +335,40 @@ internal static class SunReader
 		Observer obs = Observer.At(lat, lon);
 		ZoneChoice zc = TimeZoneDb.Choose(lat, lon);
 		SunDay day = SunEvents.ForDay(obs, zc.Zone, date);
-		SunEvent e = ev == "sunrise" ? day.Sunrise : ev == "sunset" ? day.Sunset : day.SolarNoon;
+		SunEvent e = ev == "sunrise" ? day.Sunrise : ev == "sunset" ? day.Sunset : ev == "dawn" ? day.First(SunEventKind.CivilDawn) : ev == "dusk" ? day.First(SunEventKind.CivilDusk) : day.SolarNoon;
 		if (e == null || ev != "noon" && (day.State == SunDayState.PolarDay || day.State == SunDayState.PolarNight))
 		{
 			bool night = day.State == SunDayState.PolarNight;
-			return OpHelp.Choose("no-sun-event", "On " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + " the sun " + (night ? "does not rise" : "does not set") + " at that place (polar " + (night ? "night" : "day") + "), so there is no " + ev + ". Give a clock time instead.", "Le " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ", le soleil " + (night ? "ne se lève pas" : "ne se couche pas") + " à cet endroit (" + (night ? "nuit" : "jour") + " polaire), il n'y a donc pas de " + (ev == "sunrise" ? "lever" : "coucher") + ". Donnez plutôt une heure.");
+			Bilingual evName = EventName(ev);
+			return OpHelp.Choose("no-sun-event", "On " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + " the sun " + (night ? "does not rise" : "does not set") + " at that place (polar " + (night ? "night" : "day") + "), so there is no " + ev + ". Give a clock time instead.", "Le " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ", le soleil " + (night ? "ne se lève pas" : "ne se couche pas") + " à cet endroit (" + (night ? "nuit" : "jour") + " polaire), il n'y a donc pas de " + (ev == "sunrise" ? "lever" : ev == "sunset" ? "coucher" : ev == "dawn" ? "aube" : "crépuscule") + ". Donnez plutôt une heure.");
 		}
 		DateTime local = e.Local.AddSeconds(30);
 		time = local.ToString("HH:mm", CultureInfo.InvariantCulture);
 		string place = r.Place != null ? r.Place.Text : (env.Context.SiteName ?? "");
 		string d = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-		r.Notes.Add(OpHelp.B(char.ToUpperInvariant(ev[0]) + ev.Substring(1) + (place.Length > 0 ? " in " + place : "") + " on " + d + " is " + time + " local time (" + zc.Zone.Id + "); the sun is put there.", (ev == "sunrise" ? "Le lever du soleil" : ev == "sunset" ? "Le coucher du soleil" : "Le midi solaire") + (place.Length > 0 ? " à " + place : "") + " le " + d + " est à " + time + " heure locale (" + zc.Zone.Id + ") ; le soleil est placé là."));
+		Bilingual name = EventName(ev);
+		r.Notes.Add(OpHelp.B(name.En + (place.Length > 0 ? " in " + place : "") + " on " + d + " is " + time + " local time (" + zc.Zone.Id + "); " + (forRender ? "the picture is made for that time." : "the sun is put there."), name.Fr + (place.Length > 0 ? " à " + place : "") + " le " + d + " est à " + time + " heure locale (" + zc.Zone.Id + ") ; " + (forRender ? "l'image est faite pour cette heure." : "le soleil est placé là.")));
 		return null;
+	}
+
+	private static readonly HashSet<string> SizeOrLengthWords = new HashSet<string>(StringComparer.Ordinal)
+	{
+		"k", "p", "px", "s", "sec", "secs", "second", "seconds", "seconde", "secondes", "min", "mins", "minute", "minutes", "fps", "pixels", "pixel", "frames", "frame", "images", "image", "photogrammes"
+	};
+
+	/// <summary>A number with a unit that is a picture size or a length of time ("4k", "1080p", "10 seconds") is never a clock time (QC-8 M6).</summary>
+	internal static bool IsSizeOrLength(Clause c, Quantity q)
+	{
+		int next = q.Last + 1;
+		if (next >= c.Toks.Count)
+		{
+			return false;
+		}
+		if (c.Toks[next].Kind == TokKind.Word && SizeOrLengthWords.Contains(c.Toks[next].Fold))
+		{
+			return true;
+		}
+		return c.Toks[next].IsSym("-") && next + 1 < c.Toks.Count && c.Toks[next + 1].Kind == TokKind.Word && SizeOrLengthWords.Contains(c.Toks[next + 1].Fold);
 	}
 
 	public static Reading Read(Clause c, ParseEnv env, bool wantTime)
@@ -323,10 +394,11 @@ internal static class SunReader
 			// a bare number after "to", "at", "à": a time of day without morning or evening
 			foreach (Quantity q in c.Quantities)
 			{
-				if (q.Kind == UnitKind.None && q.IsInteger && q.Value >= 0 && q.Value <= 24 && q.First > 0 && !clocks.Any(k => k.First <= q.First && k.Last >= q.Last) && !c.Dates.Any(d => d.First <= q.First && d.Last >= q.Last))
+				if (q.Kind == UnitKind.None && q.IsInteger && q.Value >= 0 && q.Value <= 24 && q.First > 0 && !c.Consumed.Contains(q.First) && !IsSizeOrLength(c, q) && !clocks.Any(k => k.First <= q.First && k.Last >= q.Last) && !c.Dates.Any(d => d.First <= q.First && d.Last >= q.Last))
 				{
 					string p = c.Fold(q.First - 1);
-					if (p == "to" || p == "at" || p == "a" || p == "vers" || p == "around")
+					// "a" is the French "a" (at) only in a French sentence: "make a 10 second animation" has an article
+					if (p == "to" || p == "at" || p == "a" && c.Lang == Lang.Fr || p == "vers" || p == "around")
 					{
 						clocks.Add(new ClockReading { First = q.First, Last = q.Last, NeedsMeridiem = true, Hour12 = (int)q.Value, Minute = 0 });
 					}
@@ -532,6 +604,10 @@ public sealed class SunSetOp : IntentOperation
 				return Make(0.85, call, eq);
 			}
 			r.Time = evTime;
+		}
+		if (moment.Length == 0)
+		{
+			SunReader.ClockChangeNotes(env, r);
 		}
 		if (r.Time.Length > 0)
 		{
@@ -769,7 +845,7 @@ public sealed class SunQueryOp : IntentOperation
 
 	public override IReadOnlyList<SlotSpec> Slots => new[]
 	{
-		new SlotSpec("what", SlotType.Choice).Of("position", "sunrise", "sunset", "noon", "daylength"), new SlotSpec("date", SlotType.Date), new SlotSpec("time", SlotType.Time), new SlotSpec("place", SlotType.Text)
+		new SlotSpec("what", SlotType.Choice).Of("position", "sunrise", "sunset", "noon", "daylength", "shadow"), new SlotSpec("date", SlotType.Date), new SlotSpec("time", SlotType.Time), new SlotSpec("place", SlotType.Text)
 	};
 
 	public override OpMatch Match(Clause c, ParseEnv env)
@@ -792,9 +868,13 @@ public sealed class SunQueryOp : IntentOperation
 		{
 			what = "noon";
 		}
-		else if (c.HasPhrase("day length") || c.HasPhrase("length of the day") || c.HasPhrase("duree du jour") || c.HasPhrase("longueur du jour") || c.HasPhrase("how long is the day") || c.HasPhrase("combien dure le jour") || c.HasPhrase("daylight hours") && SunReader.IsQuestion(c))
+		else if (c.HasPhrase("day length") || c.HasPhrase("length of the day") || c.HasPhrase("duree du jour") || c.HasPhrase("longueur du jour") || c.HasPhrase("how long is the day") || c.HasPhrase("combien dure le jour") || (c.HasPhrase("daylight hours") || c.HasPhrase("hours of daylight") || c.HasPhrase("heures de jour") || c.HasPhrase("heures de clarte") || c.HasPhrase("heures de lumiere du jour") || c.HasPhrase("duree du jour")) && SunReader.IsQuestion(c))
 		{
 			what = "daylength";
+		}
+		else if ((c.Has("shadow", "shadows", "ombre", "ombres") && (c.HasPhrase("how long") || c.HasPhrase("length of") || c.HasPhrase("longueur") || c.HasPhrase("shadow length") || c.HasPhrase("how far")) || c.HasPhrase("shadow length") || c.HasPhrase("longueur de l ombre") || c.HasPhrase("longueur des ombres")) && !c.Has("study", "etude", "series", "serie", "hours", "heures"))
+		{
+			what = "shadow";
 		}
 		else if ((c.HasPhrase("where is the sun") || c.HasPhrase("ou est le soleil") || c.HasPhrase("position of the sun") || c.HasPhrase("position du soleil") || c.HasPhrase("sun position")) && true)
 		{
@@ -809,10 +889,30 @@ public sealed class SunQueryOp : IntentOperation
 		{
 			return null;
 		}
-		SunReader.Reading r = SunReader.Read(c, env, what == "position");
+		SunReader.Reading r = SunReader.Read(c, env, what == "position" || what == "shadow");
 		IntentCall call = new IntentCall { Operation = Id };
 		call.Set("what", what);
-		c.ConsumeWords("when", "where", "what", "how", "quand", "ou", "quel", "quelle", "a", "does", "do", "is", "the", "sun", "soleil", "rise", "rises", "set", "sets", "sunrise", "sunset", "time", "long", "day", "of", "solar", "noon", "length", "at", "on", "in", "se", "leve", "couche", "t", "il", "est", "est", "heure", "lever", "coucher", "du", "midi", "solaire", "duree", "jour", "le", "la", "l", "combien", "dure", "longueur", "position", "go", "come", "up", "down", "daylight", "hours", "est-il", "de");
+		if (what == "shadow" && r.Date.Length == 0 && r.Question == null)
+		{
+			// "at 5 pm in August": a month without a day is its middle (QC-8: the shadow question was not understood at all)
+			for (int i = 0; i < c.Toks.Count; i++)
+			{
+				int month = c.Toks[i].Kind == TokKind.Word ? Temporal.MonthOf(c.Toks[i].Fold) : 0;
+				if (month > 0 && !c.Consumed.Contains(i))
+				{
+					r.Date = new DateTime(env.Today.Year, month, 15).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+					r.Notes.Add(OpHelp.B("A month without a day was taken as its middle, " + r.Date + ".", "Un mois sans jour a été pris pour son milieu, le " + r.Date + "."));
+					c.Consume(i, i);
+					if (i > 0 && (c.Fold(i - 1) == "in" || c.Fold(i - 1) == "en" || c.Fold(i - 1) == "au" || c.Fold(i - 1) == "during"))
+					{
+						c.Consume(i - 1, i - 1);
+					}
+					break;
+				}
+			}
+		}
+		call.Assumptions.AddRange(r.Notes);
+		c.ConsumeWords("when", "where", "what", "how", "quand", "ou", "quel", "quelle", "a", "does", "do", "is", "the", "sun", "soleil", "rise", "rises", "set", "sets", "sunrise", "sunset", "time", "long", "day", "of", "solar", "noon", "length", "at", "on", "in", "se", "leve", "couche", "t", "il", "est", "est", "heure", "lever", "coucher", "du", "midi", "solaire", "duree", "jour", "le", "la", "l", "combien", "dure", "longueur", "position", "go", "come", "up", "down", "daylight", "hours", "est-il", "de", "shadow", "shadows", "ombre", "ombres", "longueur", "des", "length", "are", "far", "heures", "clarte", "many", "much", "est-ce");
 		if (r.Question != null)
 		{
 			return Make(0.9, call, r.Question);
@@ -825,7 +925,7 @@ public sealed class SunQueryOp : IntentOperation
 		{
 			call.Set("time", r.Time);
 		}
-		else if (what == "position")
+		else if (what == "position" || what == "shadow")
 		{
 			return Make(0.85, call, OpHelp.Choose("when-sun", "At what time?", "À quelle heure ?"));
 		}
@@ -848,7 +948,7 @@ public sealed class SunQueryOp : IntentOperation
 		{
 			if (!PlaceParser.TryParse(call.Str("place"), out PlaceFix fix, out Msg err))
 			{
-				return PlanPart.Fail(OpHelp.B(err.Text, err.Text));
+				return PlanPart.Fail(OpHelp.FromMsg(err));
 			}
 			lat = fix.Lat;
 			lon = fix.Lon;
@@ -883,8 +983,23 @@ public static class SunAnswer
 		SunDay day = SunEvents.ForDay(obs, zone, date);
 		string place = label.Length > 0 ? label : lat.ToString("0.###", CultureInfo.InvariantCulture) + ", " + lon.ToString("0.###", CultureInfo.InvariantCulture);
 		string d = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-		string zoneNote = " (" + zone.Id + (zc.Confident ? "" : "; zone chosen from the nearest place, check it near a border") + ")";
-		string zoneNoteFr = " (" + zone.Id + (zc.Confident ? "" : " ; fuseau choisi d'après le lieu le plus proche, à vérifier près d'une frontière") + ")";
+		bool boundary = zc.Kind == ZoneChoiceKind.Boundary;
+		string zoneNote = " (" + zone.Id + (zc.Confident ? "" : boundary ? "; a zone with another clock lies within " + zc.BorderKm.ToString("0", CultureInfo.InvariantCulture) + " km, check it" : "; zone chosen from the nearest place, check it near a border") + ")";
+		string zoneNoteFr = " (" + zone.Id + (zc.Confident ? "" : boundary ? " ; un fuseau avec une autre heure se trouve à moins de " + zc.BorderKm.ToString("0", CultureInfo.InvariantCulture) + " km, à vérifier" : " ; fuseau choisi d'après le lieu le plus proche, à vérifier près d'une frontière") + ")";
+		if (what == "shadow")
+		{
+			DateTime at = date.Date.Add(TimeSpan.Parse(time, CultureInfo.InvariantCulture));
+			SunPosition sp = Solar.AtLocal(obs, zone, at);
+			if (sp.Elevation <= 0.5)
+			{
+				return new Bilingual("In " + place + " on " + d + " at " + time + " the sun is at " + sp.Elevation.ToString("0.0", CultureInfo.InvariantCulture) + "° (not above the horizon), so there is no useful shadow" + zoneNote + ".", "À " + place + " le " + d + " à " + time + ", le soleil est à " + sp.Elevation.ToString("0.0", CultureInfo.InvariantCulture) + "° (pas au-dessus de l'horizon), il n'y a donc pas d'ombre utile" + zoneNoteFr + ".");
+			}
+			double per = 1.0 / Math.Tan(sp.Elevation * Math.PI / 180.0);
+			double dir = (sp.Azimuth + 180.0) % 360.0;
+			string f1 = per.ToString("0.0", CultureInfo.InvariantCulture), f2 = (1.75 * per).ToString("0.0", CultureInfo.InvariantCulture), f3 = (10.0 * per).ToString("0.0", CultureInfo.InvariantCulture);
+			return new Bilingual("In " + place + " on " + d + " at " + time + " the sun is " + sp.Elevation.ToString("0.0", CultureInfo.InvariantCulture) + "° high: every metre of height casts " + f1 + " m of shadow (a 1.75 m person " + f2 + " m, a 10 m building " + f3 + " m), pointing to azimuth " + dir.ToString("0", CultureInfo.InvariantCulture) + "° (clockwise from true north)" + zoneNote + ".",
+				"À " + place + " le " + d + " à " + time + ", le soleil est à " + sp.Elevation.ToString("0.0", CultureInfo.InvariantCulture) + "° : chaque mètre de hauteur donne " + f1 + " m d'ombre (une personne de 1,75 m " + f2 + " m, un bâtiment de 10 m " + f3 + " m), orientée à l'azimut " + dir.ToString("0", CultureInfo.InvariantCulture) + "° (dans le sens horaire depuis le nord vrai)" + zoneNoteFr + ".");
+		}
 		if (what == "position")
 		{
 			DateTime local = date.Date.Add(TimeSpan.Parse(time, CultureInfo.InvariantCulture));
@@ -1082,7 +1197,7 @@ public sealed class PlaceProvidersOp : IntentOperation
 	{
 		if (!PlaceParser.TryParse(call.Str("place"), out PlaceFix fix, out Msg err))
 		{
-			return PlanPart.Fail(OpHelp.B(err.Text, err.Text));
+			return PlanPart.Fail(OpHelp.FromMsg(err));
 		}
 		string kind = call.Str("what");
 		ProviderKind[] kinds = kind == "lidar" ? new[] { ProviderKind.Lidar } : kind == "dem" ? new[] { ProviderKind.Dem } : kind == "imagery" ? new[] { ProviderKind.Imagery } : kind == "buildings" ? new[] { ProviderKind.Buildings } : new[] { ProviderKind.Lidar, ProviderKind.Dem, ProviderKind.Imagery, ProviderKind.Buildings };

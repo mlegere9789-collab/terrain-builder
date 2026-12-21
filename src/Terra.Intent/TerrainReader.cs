@@ -86,6 +86,25 @@ internal static class TerrainReader
 			call.Set("solid", "true");
 			c.ConsumeWords("base", "socle", "plein", "pleine", "closed", "ferme", "watertight", "etanche", "with", "avec");
 		}
+		// "with a 50 cm base": the depth of the solid under the lowest point of the terrain (QC-8 dev set)
+		int baseAt = c.IndexOfWord("base", "socle");
+		if (baseAt >= 0 && !call.Has("baseDepth") && !c.HasPhrase("without base") && !c.HasPhrase("sans base") && !c.HasPhrase("sans socle"))
+		{
+			foreach (Quantity bq in c.Quantities.Where(x => x.Kind == UnitKind.Length && !x.Negative && !c.Consumed.Contains(x.First) && (Math.Abs(x.Last - baseAt) <= 3 || Math.Abs(x.First - baseAt) <= 3)))
+			{
+				if (bq.Si > 0.0 && bq.Si <= 100000.0)
+				{
+					call.Set("baseDepth", bq.Si);
+					Use(c, bq);
+					c.ConsumeWords("base", "socle", "a", "an", "with", "avec", "of", "de", "d", "thick", "thickness", "epaisseur", "depth", "profondeur", "une", "un", "deep");
+					if (!call.Has("solid"))
+					{
+						call.Set("solid", "true");
+					}
+				}
+				break;
+			}
+		}
 		// exaggeration
 		int cue = c.IndexOfWord("exaggeration", "exageration", "exaggerate", "exagere", "exagerer", "exaggerated", "exageree");
 		if (cue < 0 && c.HasPhrase("vertical scale"))

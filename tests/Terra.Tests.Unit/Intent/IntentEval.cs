@@ -188,8 +188,21 @@ internal static class IntentEval
 				ctx.Longitude = 7.45;
 				ctx.SiteName = "Bern";
 				break;
+			case "siteS":
+				ctx.Latitude = -33.05;
+				ctx.Longitude = -71.62;
+				ctx.SiteName = "Valparaiso";
+				break;
 			default:
-				if (t.StartsWith("lat=", StringComparison.Ordinal))
+				if (t.StartsWith("at=", StringComparison.Ordinal))
+				{
+					// at=lat;lon;Name  (a place of the document anywhere on Earth)
+					string[] parts = t.Substring(3).Split(';');
+					ctx.Latitude = double.Parse(parts[0], CultureInfo.InvariantCulture);
+					ctx.Longitude = double.Parse(parts[1], CultureInfo.InvariantCulture);
+					ctx.SiteName = parts.Length > 2 ? parts[2] : "";
+				}
+				else if (t.StartsWith("lat=", StringComparison.Ordinal))
 				{
 					ctx.Latitude = double.Parse(t.Substring(4), CultureInfo.InvariantCulture);
 				}
