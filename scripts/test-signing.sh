@@ -118,6 +118,15 @@ done
 grep -q "POST token tenant=00000000-aaaa-bbbb-cccc-000000000000 scope=https://codesigning.azure.net/.default form_ok=True" "$work/fake.log" || { echo "test-signing: C: the token request was not what Azure expects" >&2; exit 1; }
 grep -q "POST sign account=throwaway-account profile=throwaway-profile bearer_ok=True" "$work/fake.log" || { echo "test-signing: C: the signing request did not name the account and profile with the token" >&2; exit 1; }
 if grep -q "throwaway-secret" "$work/fake.log"; then echo "test-signing: C: the secret reached the log" >&2; exit 1; fi
+# C2: the placeholder-token shape of docs/SIGNING_SETUP.md section 5: no Azure sign-in at all, a placeholder in TERRA_SIGN_STOREPASS; jsign must send exactly that text as its bearer token (a proxy that replaces it would find it there)
+mkdir -p "$work/pkgC2"; cp "$work/probe.dll" "$work/pkgC2/Terra.Core.dll"; : > "$work/fake.log"
+(
+  unset AZURE_TENANT_ID AZURE_CLIENT_ID AZURE_CLIENT_SECRET AZURE_AUTHORITY_HOST TERRA_SIGN_KEYPASS
+  export TERRA_SIGN_STORETYPE=TRUSTEDSIGNING TERRA_SIGN_KEYSTORE="http://127.0.0.1:$FPORT" TERRA_SIGN_ALIAS=throwaway-account/throwaway-profile TERRA_SIGN_STOREPASS=fake-token-placeholder
+  bash "$HERE/sign_binaries.sh" "$work/pkgC2" 2>&1 | grep -v '^Picked up'
+)
+grep -q "POST sign account=throwaway-account profile=throwaway-profile bearer_ok=True" "$work/fake.log" || { echo "test-signing: C2: the placeholder was not sent as the bearer token" >&2; exit 1; }
+if grep -q "POST token" "$work/fake.log"; then echo "test-signing: C2: a token was requested although a password was given" >&2; exit 1; fi
 echo "C passed: Artifact Signing route (jsign TRUSTEDSIGNING) against a local stand-in: token fetched with the service principal, account/profile and bearer token sent, .dll and .rhp signed with a timestamp."
-echo "SIGNING TEST PASSED: A: $signed files of four kinds (.dll, .rhp, .gha, .exe) signed with a timestamp, the third-party library left alone, a changed file caught, a wrong password stopped at the dry run; B: a throwaway CA's certificate read back from the block; C: the Artifact Signing route against a local stand-in."
+echo "SIGNING TEST PASSED: A: $signed files of four kinds (.dll, .rhp, .gha, .exe) signed with a timestamp, the third-party library left alone, a changed file caught, a wrong password stopped at the dry run; B: a throwaway CA's certificate read back from the block; C: the Artifact Signing route against a local stand-in, with a service principal and with a placeholder token."
 echo "This certificate is self-signed: no App Control or Smart App Control policy trusts it. It proves the plumbing only (docs/SIGNING_SETUP.md)."

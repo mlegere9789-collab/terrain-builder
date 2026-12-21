@@ -292,8 +292,9 @@ public static class SbomWriter
 				}
 			}
 			n2++;
-			bool bundled = n.Name.IndexOf("runtime and base class libraries", StringComparison.OrdinalIgnoreCase) >= 0 || n.Use.IndexOf(RuntimeNotices.BundledMarker, StringComparison.OrdinalIgnoreCase) >= 0;
-			kind = bundled ? "framework" : (n.Version == "embedded data" ? "data" : "library");
+			bool runtimeRow = n.Name.IndexOf("runtime and base class libraries", StringComparison.OrdinalIgnoreCase) >= 0;
+			bool bundled = runtimeRow || n.Use.IndexOf(RuntimeNotices.BundledMarker, StringComparison.OrdinalIgnoreCase) >= 0;
+			kind = runtimeRow ? "framework" : (n.Version == "embedded data" ? "data" : "library");
 			where = bundled ? "bundled inside terra.exe (its SHA-256 above covers it); no separate file"
 				: n.Version == "embedded data" ? "embedded as a resource of a Terrain Builder assembly (the assembly's SHA-256 above covers it); no separate file"
 				: "compiled into the Terrain Builder assemblies or used as a published method (see the notices); no separate file";

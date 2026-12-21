@@ -98,7 +98,7 @@ public static class OfflineFolderChecker
 		}
 		f.AddRange(SbomChecker.Check(sbomInput, "F12", "F13", strictBothWays: true, requireSbom: requireSbom));
 		string sums = Path.Combine(root, "SHA256SUMS.txt");
-		if (sbomInput.ContainsKey(SbomWriter.FileName) && File.Exists(sums) && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  ./" + SbomWriter.FileName, StringComparison.Ordinal) < 0 && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  " + SbomWriter.FileName, StringComparison.Ordinal) < 0)
+		if ((options == null || !options.RequireChecksums) && sbomInput.ContainsKey(SbomWriter.FileName) && File.Exists(sums) && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  ./" + SbomWriter.FileName, StringComparison.Ordinal) < 0 && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  " + SbomWriter.FileName, StringComparison.Ordinal) < 0)
 		{
 			f.Add(new PackageFinding(true, "F14", SbomWriter.FileName + " is not listed in SHA256SUMS.txt"));
 		}

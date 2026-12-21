@@ -74,6 +74,42 @@ If `TerrainAbout` prints, the plug-in loaded. If Rhino says at start-up that it 
 
 The language of the commands and windows follows Rhino's language. To change it, change Rhino's language and restart Rhino (step CO-17).
 
+### 4.6 What Windows may show when you open a downloaded file (nobody who wrote this has seen it)
+
+Windows marks a file that comes from the internet (a browser download, a mail attachment, a file from a chat or a cloud drive) with a hidden label, the *Mark of the Web*. Everything that *Extract all* unzips from a marked zip is marked too. What the mark leads to depends on the computer and on its settings, and cannot be predicted from here. These are the possibilities that Microsoft's documentation describes:
+
+- Explorer may show **Open File - Security Warning** ("The publisher could not be verified") when you start `terra.exe` or another program of the folder.
+- **Microsoft Defender SmartScreen** may show a blue window, **Windows protected your PC**. *More info* then shows a **Run anyway** button; on some computers the choice is not offered.
+- **Smart App Control** (when it is on) and **App Control for Business** (when a policy is set) may refuse unsigned program files without any button to override: part 4.4 and `docs/APP_CONTROL.md`.
+- **Rhino** may refuse to load `TerrainBuilder.rhp`, or a library next to it, that still carries the mark: the message says that access is refused, and `TerrainDiagnose` explains it (step CO-21).
+
+What you can do, from the simplest:
+1. **Unblock the zip before you extract it.** Right-click the `.zip` file > *Properties*. If the *General* tab has a line **Security: This file came from another computer and might be blocked to help protect this computer**, tick **Unblock** and press *OK*, then extract. If the box is not there, the file is not marked. In PowerShell the same is `Unblock-File -Path .\<name of the zip>.zip`. Do this **before** extracting: files that were already extracted keep their mark.
+2. **Or install through Rhino and not through the zip:** `_PackageManager`, search *terrain-builder* (part 4.1). Rhino itself puts the files in place; we expect that Windows has no reason to mark files that a program wrote, but we have not tried it.
+3. **Or, if you are the owner,** build a signed package (`docs/SIGNING_SETUP.md`).
+
+What a **signed** package changes: with a signature from a certificate that Windows trusts, Smart App Control and App Control can allow the program files, and the dialogs name the publisher instead of "unknown publisher". What it does not change: a publisher that Windows has not seen before can still get the SmartScreen question for a while (Microsoft's reputation system; nobody can say how long), and a marked file still carries its mark.
+
+**The authors have never seen any of these dialogs**: they have never run Terrain Builder on Windows. This part is what the documentation says. Step CO-96 of `docs/RHINO_VERIFICATION.md` asks you to look, and to tell us what really appears.
+
+### 4.7 Check that the files are the ones that were published
+
+The release comes with `SHA256SUMS`, a text file with one *checksum* per released file. A checksum is a long number computed from a file: if one byte changes, the number changes. Windows computes it without any extra program. Do this **before** you unzip:
+
+- PowerShell: `Get-FileHash -Algorithm SHA256 .\TerrainBuilder-<version><label>-offline.zip`. Compare the `Hash` it prints with the line for that zip in `SHA256SUMS` (capital or small letters do not matter).
+- Command Prompt: `certutil -hashfile TerrainBuilder-<version><label>-offline.zip SHA256`. The long number on the second line is the checksum.
+
+After unzipping, check the whole folder with the tool that is in it: open a terminal in the folder and type `terra.exe package check-folder .` (Windows) or `./terra package check-folder .` (Mac, Linux). It reads `SHA256SUMS.txt` inside the folder and says if a file was changed, deleted or added, and if a file that every package holds (the licence, the plug-in libraries of the three layouts, the guides) is missing. On its last lines it prints the checksum of `SHA256SUMS.txt` itself: compare it with the line that ends in `/SHA256SUMS.txt` in the release's `SHA256SUMS` (or give it to the tool: `--sums-sha256 <that value>`); then you know that the folder is the published one. **What it cannot do:** a list of checksums inside the folder it describes only shows that the folder is complete and consistent. Against someone who changed both the files and the list, only the comparison with the published value and the signatures of the program files help. (`sha256sum` does not exist on Windows: use the two commands above.)
+
+### 4.8 Two install questions only Rhino can answer
+
+Two things in the way this plug-in is installed could not be tried without Rhino. We name them instead of hiding them:
+
+1. **Installing a `.yak` file that is on your disk with Yak** (`yak install <the file>`, part 4.1). Yak is made for packages that come from Rhino's server; we have not seen it accept a package file from a folder, and it may need another form of the command.
+2. **Two folders with the same plug-in.** The package holds a `net7.0` and a `net8.0` folder with the same files, and so the same plug-in identity (its GUID), next to `net48`. Rhino should load one of them, for the runtime it uses; we do not know whether it accepts two folders with one identity without a message such as "ID already in use" or a second entry in its plug-in list.
+
+Step CO-97 of `docs/RHINO_VERIFICATION.md` asks you to look at exactly that and says what to send back. If either goes wrong, your report is the result we need (part 12).
+
 ## 5. Your first ten minutes
 
 All of this is meant to work offline. Do it in this order, in a new Rhino file whose units are metres (*Document Properties > Units*).
