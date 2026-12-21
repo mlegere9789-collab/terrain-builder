@@ -423,6 +423,22 @@ public sealed class FixTInflateTests : IDisposable
 	}
 
 	[Fact]
+	public void SourceSnapshot_ASmallPayloadThatDeclaresATwentyThousandSquareGridOfHeightsIsRefusedAndAZeroSizeIsStillEmpty()
+	{
+		var unpack = typeof(SourceSnapshot).GetMethod("Unpack", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+		Assert.NotNull(unpack);
+		byte[] payload = DeflateZeros(1L << 20);
+		long before = GC.GetAllocatedBytesForCurrentThread();
+		var ex = Assert.Throws<System.Reflection.TargetInvocationException>(() => unpack.Invoke(null, new object[] { payload, 20000, 20000 }));
+		Assert.IsType<TerraException>(ex.InnerException);
+		Assert.Contains("decompression bomb", ex.InnerException.Message);
+		Check(GC.GetAllocatedBytesForCurrentThread() - before, 50);
+		// a snapshot with no cells is what it always was: empty, not a refusal
+		float[] none = (float[])unpack.Invoke(null, new object[] { payload, 0, 5 });
+		Assert.Empty(none);
+	}
+
+	[Fact]
 	public void Laz_AChunkTableThatClaimsBillionsOfChunksIsRefusedBeforeItsListIsFilled()
 	{
 		byte[] table = new byte[64];

@@ -7755,6 +7755,7 @@
     "Terra.Tests.FixT.FixTInflateTests.Png_ASmallFileThatDeclaresTwelveThousandSquarePixels_IsRefusedByTheDecoderOfTheDocuments",
     "Terra.Tests.FixT.FixTInflateTests.Png_AnOrdinaryImageIsStillDecoded",
     "Terra.Tests.FixT.FixTInflateTests.Png_TheStreamingReaderOfImagesNeverHoldsTheWholeImage",
+    "Terra.Tests.FixT.FixTInflateTests.SourceSnapshot_ASmallPayloadThatDeclaresATwentyThousandSquareGridOfHeightsIsRefusedAndAZeroSizeIsStillEmpty",
     "Terra.Tests.FixT.FixTInflateTests.TheLimitsAreAFixedMultipleOfTheSizeOfTheFileWithAFlatAllowanceAndAnAbsoluteCap",
     "Terra.Tests.FixT.FixTInflateTests.ThreeMf_ASmallArchiveWhoseModelPartExpandsAHundredAndTwentyThousandTimes_IsRefusedAndAllocatesLittle",
     "Terra.Tests.FixT.FixTInflateTests.Zip_AnEntryThatExpandsBeyondWhatTheDirectoryDeclares_IsStoppedWhenExtractingAnArchiveOfData"

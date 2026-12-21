@@ -137,7 +137,7 @@ public static class SourceSnapshot
 	private static float[] Unpack(byte[] payload, int W, int H)
 	{
 		long cells = (long)W * H;
-		if (W <= 0 || H <= 0 || cells * 4L > InflateBudget.PartLimit(payload.Length))
+		if (cells > 0 && cells * 4L > InflateBudget.PartLimit(payload.Length))
 		{
 			throw new TerraException(SolidMessages.E788("the stored size of the heights is not possible for their compressed bytes: " + InflateBudget.PartRefusal(cells * 4L, payload.Length, "the heights")));
 		}
