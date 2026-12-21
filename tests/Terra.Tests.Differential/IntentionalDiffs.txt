@@ -1,199 +1,199 @@
 # Allow-list of the INTENTIONAL differences of master against the 1.0.0 binaries (see IntentionalDiffs.md).
 # kind|scope|item|fingerprint|category   (fingerprint: SHA-256 of the normalised content; machine, clone path, dates and timings are normalised away)
 e2e|audit-tutorial|stdout|FDBBFF54358AFF5F|neutral-wording
-e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.contract.html|783BD8C287EFCF56|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.contract.pdf|7EC36E8232ADA385|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.provenance.json|23EB9DCFDAF3ACE9|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.contract.html|1FE0158014EE2070|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.contract.pdf|F550951A88AE24E3|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.provenance.json|1FA107FE1303AB3F|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.report.html|F26CF2EDE6D4CE6D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.report.pdf|7EC36E8232ADA385|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.terrahash.json|036862C6AEC591A8|modules-settings+version-stamp
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.report.pdf|F550951A88AE24E3|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj.terrahash.json|592F619C34BF0019|modules-settings+version-stamp
 e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.obj|E5E4A43F7F4043D6|credit-not-defaulted+version-stamp
 e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.report.html|D7C1D91640375CEF|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.terrahash.json|036862C6AEC591A8|modules-settings+version-stamp
+e2e|build-adaptive-0.05-walls-off|DIFFERENT out/Terrain.terrahash.json|592F619C34BF0019|modules-settings+version-stamp
 e2e|build-adaptive-0.05-walls-off|job JSON|5095BE53AD97063C|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|build-adaptive-0.05-walls-off|stdout|756F600AF3CD5A95|neutral-wording
-e2e|build-adaptive-0.05|DIFFERENT out/Terrain.contract.html|5496D303EEF52E4F|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-adaptive-0.05|DIFFERENT out/Terrain.contract.pdf|926CF16FB87DDF78|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.provenance.json|DB521F95EBF1573C|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.contract.html|E8FCEF4CA862DA89|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.contract.pdf|784839B43644752D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.provenance.json|AE3855E240C6CE7E|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.report.html|5D505D997CB23DAE|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.report.pdf|926CF16FB87DDF78|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.terrahash.json|4625317AF10BF7FE|modules-settings+version-stamp
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.report.pdf|784839B43644752D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj.terrahash.json|093E47FDDDAB2122|modules-settings+version-stamp
 e2e|build-adaptive-0.05|DIFFERENT out/Terrain.obj|BB657F38C4038C56|credit-not-defaulted+version-stamp
 e2e|build-adaptive-0.05|DIFFERENT out/Terrain.report.html|CF8AEB8B90895C9E|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-adaptive-0.05|DIFFERENT out/Terrain.terrahash.json|4625317AF10BF7FE|modules-settings+version-stamp
+e2e|build-adaptive-0.05|DIFFERENT out/Terrain.terrahash.json|093E47FDDDAB2122|modules-settings+version-stamp
 e2e|build-adaptive-0.05|job JSON|134715DC53A69BC8|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|build-adaptive-0.05|stdout|439924A266D69C56|neutral-wording
-e2e|build-nurbs|DIFFERENT out/Terrain.contract.html|6A74591414817825|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-nurbs|DIFFERENT out/Terrain.contract.pdf|4E62988904141EDC|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-nurbs|DIFFERENT out/Terrain.obj.provenance.json|2E34715F67F1FE73|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-nurbs|DIFFERENT out/Terrain.contract.html|043D7C88EF646D86|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|build-nurbs|DIFFERENT out/Terrain.contract.pdf|92A314ECCE8D8B65|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-nurbs|DIFFERENT out/Terrain.obj.provenance.json|4A298A0318F32FEB|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-nurbs|DIFFERENT out/Terrain.obj.report.html|27DEB874825C0A54|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-nurbs|DIFFERENT out/Terrain.obj.report.pdf|4E62988904141EDC|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-nurbs|DIFFERENT out/Terrain.obj.terrahash.json|2E8C8A4D60AC8FB2|modules-settings+version-stamp
+e2e|build-nurbs|DIFFERENT out/Terrain.obj.report.pdf|92A314ECCE8D8B65|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-nurbs|DIFFERENT out/Terrain.obj.terrahash.json|ACA9CAEC3D7091C2|modules-settings+version-stamp
 e2e|build-nurbs|DIFFERENT out/Terrain.obj|DEF3182C6E130CB1|credit-not-defaulted+version-stamp
 e2e|build-nurbs|DIFFERENT out/Terrain.report.html|D56574CA78F933B1|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-nurbs|DIFFERENT out/Terrain.terrahash.json|2E8C8A4D60AC8FB2|modules-settings+version-stamp
+e2e|build-nurbs|DIFFERENT out/Terrain.terrahash.json|ACA9CAEC3D7091C2|modules-settings+version-stamp
 e2e|build-nurbs|job JSON|07AD7D029DB637C2|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|build-nurbs|stdout|E8D141CC55CD2BF8|neutral-wording
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.contract.html|5775C6FBDCC90669|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.contract.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.provenance.json|1E0EC6B564FEA892|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.contract.html|1B9900906F32C082|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.contract.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.provenance.json|4D2BE42F4C965804|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.obj|A651EBEE6319F4F6|credit-not-defaulted+version-stamp
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.report.html|330CF5D476F691A6|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.provenance.json|D335BAA198783EF2|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.provenance.json|9E2537D77F92C7D9|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.step|73CA292CB638CFCC|credit-not-defaulted
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.provenance.json|A45876BB79C57923|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.provenance.json|C42C015E9F9A9C18|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
-e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.stl.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
+e2e|build-solid-cleanwalls-off|DIFFERENT out/Terrain.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|build-solid-cleanwalls-off|job JSON|CD1021A6F34D2969|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|build-solid-cleanwalls-off|stdout|5ED53CBE7A997F4A|neutral-wording
-e2e|build-solid-default|DIFFERENT out/Terrain.contract.html|A53A9D0C928437DD|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-default|DIFFERENT out/Terrain.contract.pdf|3126E00659C6A781|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-solid-default|DIFFERENT out/Terrain.obj.provenance.json|CC96314F326489E9|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-default|DIFFERENT out/Terrain.contract.html|C53AA2C096A79C7B|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|build-solid-default|DIFFERENT out/Terrain.contract.pdf|93734A3BB52E5D0E|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-default|DIFFERENT out/Terrain.obj.provenance.json|D5C134D0DD464507|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|build-solid-default|DIFFERENT out/Terrain.obj.report.html|27DEB874825C0A54|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-default|DIFFERENT out/Terrain.obj.report.pdf|3126E00659C6A781|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|build-solid-default|DIFFERENT out/Terrain.obj.terrahash.json|4B48C7695994E21A|modules-settings+version-stamp
+e2e|build-solid-default|DIFFERENT out/Terrain.obj.report.pdf|93734A3BB52E5D0E|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|build-solid-default|DIFFERENT out/Terrain.obj.terrahash.json|407E28A10FC921EC|modules-settings+version-stamp
 e2e|build-solid-default|DIFFERENT out/Terrain.obj|DEF3182C6E130CB1|credit-not-defaulted+version-stamp
 e2e|build-solid-default|DIFFERENT out/Terrain.report.html|D56574CA78F933B1|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|build-solid-default|DIFFERENT out/Terrain.terrahash.json|4B48C7695994E21A|modules-settings+version-stamp
+e2e|build-solid-default|DIFFERENT out/Terrain.terrahash.json|407E28A10FC921EC|modules-settings+version-stamp
 e2e|build-solid-default|job JSON|37C1830F37E2049C|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|build-solid-default|stdout|E8D141CC55CD2BF8|neutral-wording
 e2e|contours|DIFFERENT out/contours.dbf|12BA23BB49560594|credit-not-defaulted
-e2e|contours|DIFFERENT out/contours.dxf.provenance.json|203665524EAFBDA9|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|contours|DIFFERENT out/contours.dxf.provenance.json|DCCF18ED72F43BEA|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|contours|DIFFERENT out/contours.dxf.report.html|1BD0536B97E4B13C|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
 e2e|contours|DIFFERENT out/contours.dxf|8681B417B22D3BFB|credit-not-defaulted
-e2e|contours|DIFFERENT out/contours.geojson.provenance.json|CADABA88F8246C01|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|contours|DIFFERENT out/contours.geojson.provenance.json|8087AE567F8864D1|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|contours|DIFFERENT out/contours.geojson.report.html|CC45E4F1122B9458|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
 e2e|contours|DIFFERENT out/contours.geojson|DA5CD61266DAF89C|geojson-rfc7946
-e2e|contours|DIFFERENT out/contours.shp.provenance.json|074C06D7FADC1612|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|contours|DIFFERENT out/contours.shp.provenance.json|3255B842583245B5|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|contours|DIFFERENT out/contours.shp.report.html|7FF78990BC6BD712|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
 e2e|contours|job JSON|A601D330C263FDA9|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|crs-transform|stderr|FD2DC43993140160|datum-shifts
 e2e|datumnotes|stdout|12CD7E89C588452A|neutral-wording
 e2e|estimate|job JSON|CD1021A6F34D2969|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.3mf.provenance.json|E93BBB652F1AA597|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.3mf.provenance.json|7BCB3A44521E6875|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.3mf.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.3mf.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.3mf.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.3mf.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.3mf.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.3mf|A7B55BE7BBBBF6DA|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain.dxf.provenance.json|91A7A4202ACC7B82|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.dxf.provenance.json|5EE7E48B421971D0|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.dxf.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.dxf.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.dxf.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.fbx.provenance.json|FC23B06B6DEBFDAC|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.dxf.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.dxf.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.fbx.provenance.json|525D14825B66CA12|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.fbx.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.fbx.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.fbx.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.geojson.provenance.json|C32CDF754DE9D735|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.fbx.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.fbx.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.geojson.provenance.json|D20AEF909A510989|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.geojson.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.geojson.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.geojson.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.geojson.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.geojson.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.geojson|845B065E596A1A41|geojson-rfc7946
-e2e|export-all-formats|DIFFERENT out/Terrain.igs.provenance.json|3FC6B134C4196040|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.igs.provenance.json|6BAAE388DDE14319|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.igs.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.igs.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.igs.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.igs.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.igs.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.igs|9BCB4F0EA68D078E|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain.obj.provenance.json|1E0EC6B564FEA892|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.obj.provenance.json|4D2BE42F4C965804|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.obj.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.obj.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.obj.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.obj.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.obj.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.obj|A651EBEE6319F4F6|credit-not-defaulted+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.ply.provenance.json|3158AE4880CF4ED2|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.ply.provenance.json|7686B75244354F99|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.ply.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.ply.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.ply.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.ply.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.ply.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.ply|3E108E4A1CACBE37|credit-not-defaulted+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.stl.provenance.json|A45876BB79C57923|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.stl.provenance.json|C42C015E9F9A9C18|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.stl.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.stl.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.stl.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.stp.provenance.json|9F5D35CF2E8C4303|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.stl.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.stl.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.stp.provenance.json|FB294FF2591D296D|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.stp.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain.stp.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain.stp.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.stp.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.stp.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.stp|73CA292CB638CFCC|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain.tif.provenance.json|8DC2225AF675F492|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain.tif.provenance.json|74D13EB4B626AFD6|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain.tif.report.html|B3C29841BA692D7F|credit-not-defaulted+crs-not-defaulted+neutral-wording+localisation
 e2e|export-all-formats|DIFFERENT out/Terrain.tif|F5A75AC48E2EC695|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.provenance.json|DC860C0BBC63C296|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.provenance.json|9241FE4454501A0C|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_adv.stp|197CAC2BCE2E82A3|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.provenance.json|D1D91059DEC4A69A|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.provenance.json|CE653D8A0D3B9347|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ap203.stp|F31A5CBDD6002411|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.provenance.json|38D48E4924F9E76B|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.provenance.json|D75B59FAA9FD3241|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ap242.stp|31580A49503390DC|credit-not-defaulted
-e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.provenance.json|3FBFD134A6E45ECE|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.provenance.json|8B64434AA9C38103|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ascii.fbx|7FBD7B378651B7AE|credit-not-defaulted+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.provenance.json|591332BCF0F2FF3B|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.provenance.json|6A4684AAC4C198A8|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.provenance.json|82384ADEC3F62BF8|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_ascii.stl.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.provenance.json|38F999F8E1E92229|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.report.html|7CAF944E7A4DEE5A|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.report.pdf|41A6701898F4D45F|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.terrahash.json|FDA713F492065A29|modules-settings+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.report.pdf|DE09CB3A86C3B1D9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply.terrahash.json|8D72126DF18B5F35|modules-settings+version-stamp
 e2e|export-all-formats|DIFFERENT out/Terrain_bin.ply|8362528F6D032F6C|credit-not-defaulted+version-stamp
 e2e|export-all-formats|DIFFERENT out/roundtrip.html|8FF8888E760BD724|credit-not-defaulted+localisation
 e2e|export-all-formats|DIFFERENT out/roundtrip.json|217E87B448262B98|credit-not-defaulted
 e2e|export-all-formats|DIFFERENT out/roundtrip.pdf|B1BD5DA6489CB791|credit-not-defaulted
 e2e|export-all-formats|job JSON|CD1021A6F34D2969|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|export-all-formats|stdout|96FD22ED97BB5A5D|credit-not-defaulted
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.contract.html|AF3EB226F01DD5AC|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.contract.pdf|D9AB089303167979|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.provenance.json|AB66D8AB117EC73F|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.contract.html|FC2871D64302C67F|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.contract.pdf|4CB6C8E68C610611|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.provenance.json|FAE5279DFA011A46|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.report.html|F41CD40DFC4A58A3|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.report.pdf|D9AB089303167979|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.terrahash.json|B8F49B76B6FEC661|modules-settings+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.report.pdf|4CB6C8E68C610611|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj.terrahash.json|53EAF2E5F5B0EAEA|modules-settings+version-stamp
 e2e|golden-adaptive-seam|DIFFERENT out/Terrain.obj|A0DECD48F194E382|credit-not-defaulted+version-stamp
 e2e|golden-adaptive-seam|DIFFERENT out/Terrain.report.html|52CF897557F5139D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.provenance.json|72BB659AD6BDBCE3|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.provenance.json|75D9DC1AFC5D6956|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.report.html|F41CD40DFC4A58A3|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.report.pdf|D9AB089303167979|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.terrahash.json|B8F49B76B6FEC661|modules-settings+version-stamp
-e2e|golden-adaptive-seam|DIFFERENT out/Terrain.terrahash.json|B8F49B76B6FEC661|modules-settings+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.report.pdf|4CB6C8E68C610611|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.stl.terrahash.json|53EAF2E5F5B0EAEA|modules-settings+version-stamp
+e2e|golden-adaptive-seam|DIFFERENT out/Terrain.terrahash.json|53EAF2E5F5B0EAEA|modules-settings+version-stamp
 e2e|golden-adaptive-seam|job JSON|82D4633FF7DDE520|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
-e2e|golden-audit|stdout|39A40C95F0CB4A2A|credit-not-defaulted
-e2e|golden-nodata-build|DIFFERENT out/Terrain.contract.html|FE9C293DCEE6DF49|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-nodata-build|DIFFERENT out/Terrain.contract.pdf|E22C71DAEAE36471|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.provenance.json|B1B399D9BD6EB778|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|golden-audit|stdout|0206AB7C3B788B41|credit-not-defaulted
+e2e|golden-nodata-build|DIFFERENT out/Terrain.contract.html|F9C92A1F09A8E87B|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|golden-nodata-build|DIFFERENT out/Terrain.contract.pdf|38F7861D6B43DF9D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.provenance.json|B76E007147D26FBA|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.report.html|09CB81BB9D131D79|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.report.pdf|E22C71DAEAE36471|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.terrahash.json|6E4041D67526F487|modules-settings+version-stamp
+e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.report.pdf|38F7861D6B43DF9D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-nodata-build|DIFFERENT out/Terrain.obj.terrahash.json|F242A7010364A410|modules-settings+version-stamp
 e2e|golden-nodata-build|DIFFERENT out/Terrain.obj|5BFA50B0219DC938|credit-not-defaulted+version-stamp
 e2e|golden-nodata-build|DIFFERENT out/Terrain.report.html|C9915E70273BFEB7|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-nodata-build|DIFFERENT out/Terrain.terrahash.json|6E4041D67526F487|modules-settings+version-stamp
+e2e|golden-nodata-build|DIFFERENT out/Terrain.terrahash.json|F242A7010364A410|modules-settings+version-stamp
 e2e|golden-nodata-build|job JSON|ED06043DD6B0E00C|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
-e2e|golden-seam-build|DIFFERENT out/Terrain.contract.html|5C7B3B96A89555FC|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-seam-build|DIFFERENT out/Terrain.contract.pdf|6F06A691BE7D7EE9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-seam-build|DIFFERENT out/Terrain.obj.provenance.json|E324A2035D39CD44|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+version-stamp
+e2e|golden-seam-build|DIFFERENT out/Terrain.contract.html|BAAB5F3968235BE8|modules-settings+credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
+e2e|golden-seam-build|DIFFERENT out/Terrain.contract.pdf|75485DD5F099BD3D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-seam-build|DIFFERENT out/Terrain.obj.provenance.json|3133C5392599595E|modules-settings+crs-not-defaulted+credit-not-defaulted+neutral-wording+portable-paths+version-stamp
 e2e|golden-seam-build|DIFFERENT out/Terrain.obj.report.html|55DAEA5106552FAD|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-seam-build|DIFFERENT out/Terrain.obj.report.pdf|6F06A691BE7D7EE9|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
-e2e|golden-seam-build|DIFFERENT out/Terrain.obj.terrahash.json|4FEE02FDF06AA3D3|modules-settings+version-stamp
+e2e|golden-seam-build|DIFFERENT out/Terrain.obj.report.pdf|75485DD5F099BD3D|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp
+e2e|golden-seam-build|DIFFERENT out/Terrain.obj.terrahash.json|E8D801FBBB6FF21C|modules-settings+version-stamp
 e2e|golden-seam-build|DIFFERENT out/Terrain.obj|1246B27ECC58C06C|credit-not-defaulted+version-stamp
 e2e|golden-seam-build|DIFFERENT out/Terrain.report.html|6D8A3481BA8F9014|credit-not-defaulted+crs-not-defaulted+neutral-wording+version-stamp+localisation
-e2e|golden-seam-build|DIFFERENT out/Terrain.terrahash.json|4FEE02FDF06AA3D3|modules-settings+version-stamp
+e2e|golden-seam-build|DIFFERENT out/Terrain.terrahash.json|E8D801FBBB6FF21C|modules-settings+version-stamp
 e2e|golden-seam-build|job JSON|16820A6CDC83AF60|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|height|stdout|1F4297BCA9C723DA|neutral-wording
-e2e|manual-en|stdout|E34C8376C5FF09C0|modules-text+neutral-wording+ux-text+version-stamp
+e2e|manual-en|stdout|A50E17C8EDFEE230|modules-text+neutral-wording+ux-text+version-stamp
 e2e|options|stdout|0CA54E5158A7A300|modules-text+credit-not-defaulted
 e2e|sensitivity|job JSON|CD1021A6F34D2969|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 e2e|sensitivity|stdout|8312605834FD9658|neutral-wording
@@ -275,17 +275,19 @@ fuzz|Terra.Core|DIFF Terra.Core.AreaTools::Remove(Terra.Core.Job,System.String)|
 fuzz|Terra.Core|DIFF Terra.Core.AsyncKeys::ForAudit(Terra.Core.Job)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.AsyncKeys::ForJob(Terra.Core.Job)|ABF22FC890F73CAA|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.AsyncKeys::ForPlan(Terra.Core.Job,System.String)|ABF22FC890F73CAA|modules-settings+credit-not-defaulted+version-stamp
+fuzz|Terra.Core|DIFF Terra.Core.ChoiceLabels::AllKeys()|8220195FAA2E4D48|height-conversion
 fuzz|Terra.Core|DIFF Terra.Core.Credit::Ascii(System.String)|32F1079ABFD935AF|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.Credit::CsvComment(System.String,System.String)|9106E4C255EB07A7|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.Credit::DxfComment(System.String,System.String)|1A4CAD428B579EA1|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.Credit::Line(System.String)|32F1079ABFD935AF|credit-not-defaulted
-fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::Html(System.String,Terra.Core.DatumContext)|2EC3EA60193ECC83|neutral-wording
+fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::Html(System.String,Terra.Core.DatumContext)|CCDA3EFA593E6D54|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::HtmlBilingual(Terra.Core.DatumContext)|1DBED8C368B4678E|neutral-wording
-fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::Paragraphs(System.String,Terra.Core.DatumContext)|73601891983F00AF|neutral-wording
-fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::Text(System.String,Terra.Core.DatumContext,System.String)|7C9E8141B1509922|neutral-wording
+fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::Paragraphs(System.String,Terra.Core.DatumContext)|9E949F57529D523B|neutral-wording
+fuzz|Terra.Core|DIFF Terra.Core.DatumNotes::Text(System.String,Terra.Core.DatumContext,System.String)|71B94FCC6F8E48AB|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.FirstRun::Explain(System.Boolean)|9498A753DF648F1A|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.FirstRun::ShouldOffer(Terra.Core.Job)|4F7C7474E7569334|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.GeodesyMessages::E341(System.String)|B2B3F2C0BB0ABAC5|neutral-wording
+fuzz|Terra.Core|DIFF Terra.Core.GeodesyMessages::E342(System.String)|4257DB79DBF5BD68|height-conversion
 fuzz|Terra.Core|DIFF Terra.Core.GeodesyMessages::E343(System.String)|7E1866EC0701D5B8|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.GeodesyMessages::W340(System.Double,System.Double)|D82A805D8C4F5B77|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.GeometryFingerprint::JobHash(Terra.Core.Job)|B8EBDED7652745B7|modules-settings+credit-not-defaulted+version-stamp
@@ -374,24 +376,24 @@ fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Check(Terra.Core.Job)|4F7C7474E756
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Find(Terra.Core.Job)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|3238194729AE2602|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|3D56C6745088BE93|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|CCE1956CB3672BC6|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|4002F1F67479022E|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|68F0AA841F07B1AE|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|174734BE9EC7C5E2|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|70B667145FDC4D4E|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|6E14184A45CC82E1|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::SettingsReference(System.Boolean)|C59068A114A3AAAA|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.MessageLocalization::get_TranslatedCodes()|7DA6BE9EB70B36F7|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Messages::E201(System.String)|0444F0E56E364A9A|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_Front()|A3A72A4F968464E0|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_More()|A47527391EAE8A07|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.PointMessages::W330(System.Double,System.Double,System.String)|52EFEC484CB98A44|neutral-wording
+fuzz|Terra.Core|DIFF Terra.Core.PointMessages::W330(System.Double,System.Double,System.String)|DE39AD4912C9C061|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.PolicyMessages::E207(System.String,System.String)|3CC168684584CF41|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.RedetailRules::Find(Terra.Core.Job)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.ReleaseNotes::For(System.String)|5ED539829AF1BABF|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.ReleaseNotes::get_Text()|1C09E116F5962501|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::Build()|D8561B90EE345332|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::Build()|1D855268E7D0388E|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::ForSection(Terra.Core.ModelSection)|2044BF6998510F64|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::ForStep(Terra.Core.WizardStep)|ED68894F0EBBA597|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::LoadRaw()|B47B7A87FC35F509|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::get_All()|D8561B90EE345332|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::LoadRaw()|6D8F902480D53BC0|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::get_All()|1D855268E7D0388E|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::get_Common()|AA5B86780DD7A14B|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::get_RawCount()|C12CE7B54CC4DCB3|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsPreset::ApplyTo(Terra.Core.Job)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
@@ -420,12 +422,12 @@ fuzz|Terra.Core|DIFF Terra.Core.VerifyOptions::set_ReportFormat(System.String)|4
 fuzz|Terra.Core|DIFF Terra.Core.VerifyOptions::set_ReverifyAllBuiltIn(System.Boolean)|41B38EB35F53045F|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.VerifyOptions::set_ReverifyExports(System.String[])|41B38EB35F53045F|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.VerifyOptions::set_Tolerance(System.Double)|41B38EB35F53045F|credit-not-defaulted
-fuzz|Terra.Core|DIFF Terra.Core.WizardModel::Build()|75BC21C90D305E3E|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.WizardModel::Build()|FCB7407E48AEFE13|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.WizardModel::ChangedSettings(Terra.Core.Job)|4F7C7474E7569334|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.WizardModel::ResetToDefaults(Terra.Core.Job)|4F7C7474E7569334|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.WizardModel::Step(Terra.Core.StepId)|41EB3120AA03657D|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.WizardModel::get_NumberedSteps()|75BC21C90D305E3E|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.WizardModel::get_Steps()|75BC21C90D305E3E|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.WizardModel::get_NumberedSteps()|FCB7407E48AEFE13|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.WizardModel::get_Steps()|FCB7407E48AEFE13|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.WizardUi::DefaultsAreBuildable(Terra.Core.Job,Terra.Core.Aoi,System.String&)|4F7C7474E7569334|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.WizardUi::ExtrasSummary(Terra.Core.Job,System.Boolean)|4F7C7474E7569334|modules-text
 fuzz|Terra.Core|MISSING METHOD Terra.Core.MapText::Cursor(System.Double,System.Double)|-|neutral-wording
@@ -516,6 +518,7 @@ fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_UnitToMetre()|BEC23EBE4CC
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_Up()|BEC23EBE4CC6509E|datum-shifts
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.WktCrs::BuildVertical(Terra.Geodesy.WktNode)|CBCC2B8AC8A35594|datum-shifts
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.CrsRegistry::Shift(System.Text.Json.JsonElement)|-|datum-shifts
+fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.HeightHandling::Apply(Terra.Core.HeightOptions,Terra.Core.IElevationSource)|-|height-conversion
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.HeightModels::Find(System.String)|-|datum-shifts
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.LocationParser::Interpret(System.String)|-|positions
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.LocationParser::Parse(System.String)|-|positions
@@ -523,6 +526,7 @@ fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.LocationParser::Projected(Terra.
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.LocationParser::TryParse(System.String,Terra.Geodesy.LocationFix&,System.String&)|-|positions
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.VerticalCrs::.ctor(System.String,System.String,System.Double,System.Boolean,System.Double[],System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|-|datum-shifts
 fuzz|Terra.Geodesy|MISSING METHOD Terra.Geodesy.WktCrs::LookupShift(Terra.Geodesy.WktNode,Terra.Geodesy.WktNode,System.String,Terra.Geodesy.Ellipsoid,System.String)|-|datum-shifts
+fuzz|Terra.IO|DIFF Terra.IO.AoiImport::LoadGeoJson(System.String,System.String,System.String,System.String)|629BF387D5E22951|crs-not-defaulted
 fuzz|Terra.IO|DIFF Terra.IO.Download.IgnServiceOptions::.ctor()|BAD6C52BED93A392|version-stamp
 fuzz|Terra.IO|DIFF Terra.IO.Download.IgnServiceOptions::get_Layers()|BAD6C52BED93A392|version-stamp
 fuzz|Terra.IO|DIFF Terra.IO.Download.IgnServiceOptions::get_MaxRedirects()|BAD6C52BED93A392|version-stamp
@@ -666,22 +670,23 @@ fuzz|Terra.IO|DIFF Terra.IO.TextPointCloud::ParseDelimiter(System.String,System.
 fuzz|Terra.IO|DIFF Terra.IO.TextPointCloud::ParseRole(System.String)|B4943DEE2750C36B|neutral-wording
 fuzz|Terra.IO|DIFF Terra.IO.WorldFile::Parse(System.String,System.String)|3FA8721DA53202FB|neutral-wording
 fuzz|Terra.IO|DIFF Terra.IO.WorldFile::ParseAffine(System.String,System.String)|3FA8721DA53202FB|neutral-wording
-fuzz|Terra.IO|DIFF Terra.IO.XyzGridSource::.ctor(System.String,Terra.IO.XyzOptions)|C6392E871BF03C6E|crs-not-defaulted+ux-text
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::.ctor()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_ColumnOrder()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Delimiter()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Horizontal()|D11D7F922114D866|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_MinFill()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_NoData()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Step()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Tolerance()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Vertical()|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_ColumnOrder(System.String)|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Delimiter(System.Nullable`1[[System.Char, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_MinFill(System.Double)|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_NoData(System.Single)|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Step(System.Nullable`1[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|5585C085607B9ED9|crs-not-defaulted
-fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Tolerance(System.Double)|5585C085607B9ED9|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzGridSource::.ctor(System.String,Terra.IO.XyzOptions)|82201E00CC55E876|crs-not-defaulted+ux-text
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::.ctor()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_ColumnOrder()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Delimiter()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Horizontal()|72FA68A0716EB9EB|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_MinFill()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_NoData()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Step()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Tolerance()|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::get_Vertical()|4BE7A0FA04C690D3|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_ColumnOrder(System.String)|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Delimiter(System.Nullable`1[[System.Char, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Horizontal(System.String)|14D9035432618ADF|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_MinFill(System.Double)|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_NoData(System.Single)|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Step(System.Nullable`1[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|CCE6192669B64E53|crs-not-defaulted
+fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Tolerance(System.Double)|CCE6192669B64E53|crs-not-defaulted
 fuzz|Terra.IO|DIFF Terra.IO.XyzOptions::set_Vertical(System.String)|5585C085607B9ED9|crs-not-defaulted
 fuzz|Terra.IO|MISSING METHOD Terra.IO.GisExport::ToGeoJson(System.Collections.Generic.IReadOnlyList`1[[Terra.IO.GisLine, Terra.IO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.Boolean,System.String)|-|geojson-rfc7946
 fuzz|Terra.IO|MISSING METHOD Terra.IO.GisExport::WriteGeoJson(System.String,System.Collections.Generic.IReadOnlyList`1[[Terra.IO.GisLine, Terra.IO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.Boolean,System.String)|-|geojson-rfc7946
@@ -830,8 +835,8 @@ fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Reproducibility::MakeHashFile(Terra.Pipe
 fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Reproducibility::StoreHashes(Terra.Core.Job,Terra.Pipeline.PipelineResult)|17028DA7F5113BFF|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
 fuzz|Terra.Pipeline|DIFF Terra.Pipeline.Reproducibility::WriteHashFile(System.String,Terra.Pipeline.PipelineResult,Terra.Pipeline.ModelPart)|CCE6192669B64E53|crs-not-defaulted
 fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::DatumOf(Terra.Core.Job,Terra.Core.ModelTransform)|17028DA7F5113BFF|modules-settings+crs-not-defaulted+credit-not-defaulted+version-stamp
-fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::ProvenanceJson(Terra.Core.Job,Terra.Core.ModelTransform,System.Collections.Generic.IReadOnlyList`1[[Terra.Pipeline.RhinoExportPart, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.String,System.Boolean,System.String,System.String,Terra.Core.DatumContext)|4F0104AC8B22B2C1|modules-settings+credit-not-defaulted+version-stamp
-fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::ToHtml(Terra.Core.Job,Terra.Core.ModelTransform,System.Collections.Generic.IReadOnlyList`1[[Terra.Pipeline.RhinoExportPart, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.String,System.Boolean,System.String,System.String,Terra.Core.DatumContext,System.String)|4021604444663056|credit-not-defaulted
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::ProvenanceJson(Terra.Core.Job,Terra.Core.ModelTransform,System.Collections.Generic.IReadOnlyList`1[[Terra.Pipeline.RhinoExportPart, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.String,System.Boolean,System.String,System.String,Terra.Core.DatumContext)|694AD3CC8D7B61B4|modules-settings+credit-not-defaulted+version-stamp+neutral-wording
+fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RhinoExportReport::ToHtml(Terra.Core.Job,Terra.Core.ModelTransform,System.Collections.Generic.IReadOnlyList`1[[Terra.Pipeline.RhinoExportPart, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.String,System.String,System.Boolean,System.String,System.String,Terra.Core.DatumContext,System.String)|459D3BB31C342182|credit-not-defaulted
 fuzz|Terra.Pipeline|DIFF Terra.Pipeline.RoundTripTable::ToHtml(System.Collections.Generic.IEnumerable`1[[Terra.Pipeline.ExportResult, Terra.Pipeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]])|763ED5B9D21CA1C7|credit-not-defaulted
 fuzz|Terra.Pipeline|DIFF Terra.Pipeline.SectionStage::Combined(Terra.Pipeline.PipelineResult)|CCE6192669B64E53|crs-not-defaulted
 fuzz|Terra.Pipeline|DIFF Terra.Pipeline.SectionStage::Run(Terra.Pipeline.PipelineResult)|CCE6192669B64E53|crs-not-defaulted
@@ -951,6 +956,9 @@ fuzz|Terra.Surface|DIFF Terra.Surface.UnderBuildingResult::set_CellsInGaps(Syste
 fuzz|Terra.Surface|DIFF Terra.Surface.UnderBuildingResult::set_DiscardedSmall(System.Int32)|5585C085607B9ED9|crs-not-defaulted
 fuzz|Terra.Surface|DIFF Terra.Surface.UnderBuildingResult::set_Grid(Terra.Surface.CoverageGrid)|5585C085607B9ED9|crs-not-defaulted
 fuzz|Terra.Surface|DIFF Terra.Surface.UnderBuildingResult::set_Origin(System.String)|5585C085607B9ED9|crs-not-defaulted
+fuzz|Terra.Surface|MISSING METHOD Terra.Surface.BaseLabels::Build(Terra.Core.BaseLabelOptions,Terra.Core.Aoi,System.ValueTuple`4[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.Double,System.Double,Terra.Surface.LabelReading)|-|base-label
+fuzz|Terra.Surface|MISSING METHOD Terra.Surface.BaseLabels::Content(Terra.Core.BaseLabelOptions,Terra.Core.Aoi)|-|base-label
+fuzz|Terra.Surface|MISSING METHOD Terra.Surface.BaseLabels::CoordinateText(System.Double,System.Double)|-|base-label
 fuzz|Terra.Verify|DIFF Terra.Verify.ContractMeta::.ctor()|BFD3918CB271D837|credit-not-defaulted+neutral-wording
 fuzz|Terra.Verify|DIFF Terra.Verify.ContractMeta::get_Acknowledged()|BFD3918CB271D837|credit-not-defaulted+neutral-wording
 fuzz|Terra.Verify|DIFF Terra.Verify.ContractMeta::get_Attribution()|EF95CA0F2731EDC8|credit-not-defaulted+neutral-wording

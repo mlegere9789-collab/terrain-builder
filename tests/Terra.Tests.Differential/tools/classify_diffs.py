@@ -14,12 +14,17 @@ rules below. The rules were written after READING the differences (see Intention
 
 Categories (reason, fix round and finding in IntentionalDiffs.md):
   credit-not-defaulted  crs-not-defaulted  neutral-wording  audit-policy  datum-shifts  positions  modules-settings  modules-text  ux-text
-  version-stamp  localisation  geojson-rfc7946  robustness  additions
+  version-stamp  localisation  geojson-rfc7946  robustness  additions  portable-paths  height-conversion  base-label
 combined with '+' when one difference has several causes.
-"""
-import collections, os, re, sys
 
-dump, listfile = sys.argv[1], sys.argv[2]
+    --prune   drops the lines of the list that the (complete) dump no longer contains: a difference whose content changed has a new fingerprint, its old line is stale.
+              Only use it with the dump of a full run: a partial run would drop every line it did not reach.
+"""
+import collections, difflib, os, re, sys, zlib
+
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+PRUNE = '--prune' in sys.argv
+dump, listfile = args[0], args[1]
 sep = re.compile(r'[;,()\[\]{}=\n]')
 
 
@@ -38,6 +43,12 @@ IGN_CREDIT = re.compile(r'IGN - Programme LiDAR HD|Licence Ouverte')
 
 # (scope regex, Type or Type::member regex, category); the first rule that matches wins. 'JOB' = the job-dump family (checked, see above).
 FUZZ = [
+    # fix K (QC-6): the label of a base names the coordinate system (no more 'L93'), the height conversions say which system they convert and E342 names the cause
+    (r'Terra\.Surface', r'BaseLabels', 'base-label'),
+    (r'Terra\.Geodesy', r'HeightHandling', 'height-conversion'),
+    (r'Terra\.Core', r'ChoiceLabels::AllKeys|GeodesyMessages::E342', 'height-conversion'),
+    (r'Terra\.IO', r'AoiImport', 'crs-not-defaulted'),
+    (r'Terra\.Pipeline', r'RhinoExportReport::ProvenanceJson', 'PROVJSON'),
     (r'Terra\.Geodesy', r'LocationParser|LocationFix|GeoPlace|ModelCrs::EarthAnchor', 'positions'),
     (r'Terra\.Geodesy', r'Projection::Create', 'additions'),
     (r'Terra\.Geodesy', r'.', 'datum-shifts'),
@@ -100,6 +111,134 @@ E2E_BY_SCOPE = [
 GEO = [(r'.*', 'datum-shifts')]
 
 
+def job_tags(item, orig, new):
+    rem, add = sides(orig, new)
+    mod = bool(JOB_MARK.search(' '.join(add)))
+    # counts of members and hashes of the job JSON move with the new groups: allowed only when the groups are there
+    ver = any('1.0.1' in a for a in add) and any(re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) for r in rem)
+    isver = lambda r: ver and re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) is not None and len(r) < 40
+    bad = [r for r in rem if r not in OLD_DEFAULTS and not IGN_CREDIT.search(r) and not isver(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
+    if bad:
+        sys.stderr.write('job-dump difference removes more than the old defaults: %s %s\n' % (item[:80], bad[:3]))
+        return None
+    tags = []
+    if mod: tags.append('modules-settings')
+    if any(r in ('"EPSG:2154"', '"EPSG:5720"') for r in rem): tags.append('crs-not-defaulted')
+    if any(IGN_CREDIT.search(r) for r in rem): tags.append('credit-not-defaulted')
+    if 'd:4024000000000000' in rem: tags.append('audit-policy')
+    if ver: tags.append('version-stamp')
+    if not tags:
+        sys.stderr.write('job-dump difference with no recognised cause: %s\n' % item[:80])
+        return None
+    return '+'.join(tags)
+
+
+# ---- E2E content guards -------------------------------------------------------------------------------------------------------------------------------------------
+# The file-name rules above say WHICH causes a report/provenance file may have; these guards check the CONTENT: no number may be removed or changed except what the intended
+# changes explain (product version 1.0.0, the old IGN/Lambert-93/IGN69 defaults and their statements, the size of a file that carries the credit text), and no geometry hash,
+# face count or volume may move. A number that is only present on the original side is a regression until proven otherwise.
+NUM = re.compile(r'(?<![0-9A-Za-z_.])\d+(?:\.\d+)*(?![0-9A-Za-z_])')
+# numbers that may disappear: the version, EPSG:2154 / 5720 (+ the 69 of IGN69), the Etalab licence number, the IGN accuracy limits 0.5 / 0.50 / 0.10 m of the AC-9 statement
+NUM_OK = {'1.0.0', '2154', '5720', '69', '2.0', '0.5', '0.50', '0.10', '0'}
+HEXHASH = re.compile(r'\b[0-9a-f]{64}\b')
+
+
+def numbers(lines):
+    c = collections.Counter()
+    for l in lines:
+        l = HEXHASH.sub('H', l)
+        l = re.sub(r'&#\d+;', "'", l)  # an HTML entity (&#39;) is not a number
+        l = re.sub(r'limits of 50 cm horizontal and 10 cm vertical', 'limits of IGN', l)  # the IGN statement of AC-9 (quoted only for IGN credits)
+        c.update(NUM.findall(l))
+    return c
+
+
+def changed_lines(a, b):
+    ra, rb = [], []
+    for l in difflib.unified_diff(a, b, lineterm='', n=0):
+        if l.startswith(('---', '+++', '@@')):
+            continue
+        (ra if l[0] == '-' else rb).append(l[1:])
+    return ra, rb
+
+
+def number_guard(item, ra, rb, ign_statements=0):
+    """removed-only numbers must be in NUM_OK, plus the 50 and the 10 of "IGN specifies absolute accuracy limits of 50 cm horizontal and 10 cm vertical" once per statement that went away"""
+    left = numbers(ra) - numbers(rb)
+    bad = [k for k in left if k not in NUM_OK and not (k in ('50', '10') and left[k] <= ign_statements)]
+    if bad:
+        sys.stderr.write('e2e difference removes numbers that no intended change explains: %s %s\n' % (item[:90], bad[:6]))
+        return False
+    return True
+
+
+BYTES = re.compile(r'"Bytes": (\d+)')
+NOTES = re.compile(r'"(?:datum_notes_(?:en|fr)|Note)": "(?:[^"\\]|\\.)*"')
+PATHLINE = re.compile(r'^\s*"(?:Path|path|Origin)": "(?:<DIR>|<ROOT>)[^"]*",?$')
+
+
+def e2e_text_guard(scope, item, orig, new):
+    """returns the extra category tags, or None when the content is not explained"""
+    extra = []
+    ol, nl = orig.split('\n'), new.split('\n')
+    ra, rb = changed_lines(ol, nl)
+    if item.endswith('.provenance.json') or item.endswith('.terrahash.json'):
+        if any(PATHLINE.match(l) for l in ra):
+            extra.append('portable-paths')
+        # the portable paths: what remains of a path must be its last segment
+        ra = [l for l in ra if not PATHLINE.match(l)]
+        rb = [l for l in rb if not re.match(r'^\s*"(?:Path|path|Origin)": "[^"/<>]*",?$', l)]
+        # the sizes of the files that carry the credit text change by the length of that text and nothing else
+        ba = [int(m.group(1)) for l in ra for m in [BYTES.search(l)] if m]
+        bb = [int(m.group(1)) for l in rb for m in [BYTES.search(l)] if m]
+        if len(ba) != len(bb) or any(abs(x - y) > 400 for x, y in zip(ba, bb)):
+            sys.stderr.write('e2e: Bytes changed by more than the credit text: %s %s %s\n' % (item[:80], ba[:3], bb[:3]))
+            return None
+        ra = [BYTES.sub('"Bytes": B', l) for l in ra]
+        rb = [BYTES.sub('"Bytes": B', l) for l in rb]
+        # IGES: the number of 72-character description cards follows the wrapped credit text (S record count)
+        ra = [re.sub(r'S\d+ G', 'S# G', l) for l in ra]
+        rb = [re.sub(r'S\d+ G', 'S# G', l) for l in rb]
+        # the datum notes are prose (IGN wording removed for data that name no such system); their numbers are not checked as results
+        ra = [NOTES.sub('"-": "-"', l) for l in ra]
+        rb = [NOTES.sub('"-": "-"', l) for l in rb]
+        # a geometry hash, face count, volume or Euler number must not be on a removed line
+        for l in ra:
+            if re.search(r'GeometryHash|Faces|Volume|Euler|VertexCount|FaceCount|Triangles', l):
+                sys.stderr.write('e2e: a geometry figure is on a removed line: %s %s\n' % (item[:80], l.strip()[:80]))
+                return None
+    elif item.endswith('contract.html'):
+        pass
+    elif item == 'stdout' and scope == 'golden-audit':
+        allowed = re.compile(r'^A-\d+\s+INFO\s+(?:Layout:|Licence and attribution: IGN origin)')
+        if not all(allowed.match(l) for l in ra):
+            sys.stderr.write('e2e: audit lines changed beyond the layout and IGN-origin lines: %s\n' % item[:80])
+            return None
+        return extra
+    else:
+        return extra
+    if not number_guard(item, ra, rb):
+        return None
+    return extra
+
+
+def pdf_strings(text):
+    """the strings shown by the PDF: the harness has already inflated the content streams (<<inflated>>), so the text operators are plain"""
+    return [m.group(1) for m in re.finditer(r'\((.*)\) Tj', text)]
+
+
+def e2e_pdf_guard(item, orig, new):
+    """the text of the PDF (every shown string) is compared as a multiset: the strings only on the original side may carry no number but the intended ones"""
+    o, n = collections.Counter(pdf_strings(orig)), collections.Counter(pdf_strings(new))
+    if not o or not n:
+        sys.stderr.write('e2e: no text found in the PDF: %s\n' % item[:90])
+        return False
+    ra = [k for k in o for _ in range(o[k] - n[k]) if o[k] > n[k]]
+    rb = [k for k in n for _ in range(n[k] - o[k]) if n[k] > o[k]]
+    stmt = orig.count('IGN specifies absolute accuracy limits') - new.count('IGN specifies absolute accuracy limits')
+    return number_guard(item, ra, rb, max(stmt, 0))
+
+
 def category(kind, scope, item, orig, new):
     if kind == 'geo-sweep':
         return 'datum-shifts'
@@ -116,6 +255,15 @@ def category(kind, scope, item, orig, new):
                     break
         if cat is None:
             return None
+        if item.endswith('.pdf') and re.search(r'(?:report|contract)\.pdf$', item):
+            if not e2e_pdf_guard(item, orig, new):
+                return None
+        elif re.search(r'\.provenance\.json$|\.terrahash\.json$|contract\.html$', item) or (item == 'stdout' and scope == 'golden-audit'):
+            extra = e2e_text_guard(scope, item, orig, new)
+            if extra is None:
+                return None
+            if extra:
+                cat += '+' + '+'.join(extra)
         # fix round G: the product version 1.0.0 -> 1.0.1 in job, hashes, reports and file headers; the HTML pages carry a lang attribute
         if re.search(r'1\.0\.0', orig) and re.search(r'1\.0\.1', new) and orig.count('1.0.0') > new.count('1.0.0'):
             cat += '+version-stamp'
@@ -136,25 +284,30 @@ def category(kind, scope, item, orig, new):
                 # a member that is gone (a setter that became a computed property, an optional parameter): the cause is that of its family
                 return 'api-signature' if cat in ('modules-text', 'JOB') else cat.replace('+neutral-wording', '')
             if cat == 'JOB':
+                return job_tags(item, orig, new)
+            if cat == 'PROVJSON':
+                # the datum notes are text of their own (own-grid height descriptions, no IGN wording for data that are not French); everything else is checked as a job dump
+                strip = lambda t: re.sub(r'"datum_notes_(?:en|fr)": "(?:[^"\\]|\\.)*"', '"datum_notes": "-"', t)
                 rem, add = sides(orig, new)
-                mod = bool(JOB_MARK.search(' '.join(add)))
-                # counts of members and hashes of the job JSON move with the new groups: allowed only when the groups are there
-                ver = any('1.0.1' in a for a in add) and any(re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) for r in rem)
-                isver = lambda r: ver and re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) is not None and len(r) < 40
-                bad = [r for r in rem if r not in OLD_DEFAULTS and not IGN_CREDIT.search(r) and not isver(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
-                if bad:
-                    sys.stderr.write('job-dump difference removes more than the old defaults: %s %s\n' % (item[:80], bad[:3]))
+                if not any('Datum notes' in r or 'Heights in this model' in r for r in rem):
+                    sys.stderr.write('provenance JSON: no datum-note change where one was expected: %s\n' % item[:80])
                     return None
-                tags = []
-                if mod: tags.append('modules-settings')
-                if any(r in ('"EPSG:2154"', '"EPSG:5720"') for r in rem): tags.append('crs-not-defaulted')
-                if any(IGN_CREDIT.search(r) for r in rem): tags.append('credit-not-defaulted')
-                if 'd:4024000000000000' in rem: tags.append('audit-policy')
-                if ver: tags.append('version-stamp')
-                if not tags:
-                    sys.stderr.write('job-dump difference with no recognised cause: %s\n' % item[:80])
+                tags = job_tags(item, strip(orig), strip(new))
+                return None if tags is None else tags + '+neutral-wording'
+            if cat == 'height-conversion':
+                rem, add = sides(orig, new)
+                if kindword.startswith('MISSING'):
+                    return cat
+                if not (any(re.search(r'h\.asis|heights as supplied', a) for a in add) and not any(re.search(r'EPSG:\d+', r) for r in add)):
+                    sys.stderr.write('height-conversion difference without the new labels/text: %s\n' % item[:80])
                     return None
-                return '+'.join(tags)
+                return cat
+            if cat == 'crs-not-defaulted' and name.startswith('AoiImport'):
+                rem, add = sides(orig, new)
+                if not (any('Check the file' in r for r in rem) and any('EPSG' in a for a in add)):
+                    sys.stderr.write('AoiImport difference other than the E201 hint: %s\n' % item[:80])
+                    return None
+                return cat
             if cat == 'harness':
                 return None
             if cat == 'crs-not-defaulted':
@@ -177,7 +330,7 @@ for line in open(os.path.join(dump, 'index.txt'), encoding='utf-8'):
     key = '|'.join(p[:4])
     idx[key] = p[4]
 
-out, bad, n = [], [], 0
+out, bad, n, pruned = [], [], 0, 0
 for line in open(listfile, encoding='utf-8'):
     if line.startswith('#') or not line.strip():
         out.append(line.rstrip('\n'))
@@ -185,6 +338,9 @@ for line in open(listfile, encoding='utf-8'):
     p = line.rstrip('\n').split('|')
     key = '|'.join(p[:4])
     if key not in idx:
+        if PRUNE:
+            pruned += 1
+            continue
         out.append(line.rstrip('\n'))
         continue
     kind, scope, item = p[0], p[1], p[2]
@@ -204,6 +360,8 @@ out = head + body
 open(listfile, 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
 c = collections.Counter(l.split('|')[-1] for l in out if l and not l.startswith('#'))
 print('classified %d lines' % n)
+if PRUNE:
+    print('pruned %d stale lines (their difference no longer exists with that content)' % pruned)
 for k, v in sorted(c.items()):
     print('%5d  %s' % (v, k))
 if bad:
