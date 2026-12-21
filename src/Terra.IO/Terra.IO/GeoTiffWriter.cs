@@ -50,6 +50,13 @@ public static class GeoTiffWriter
 		};
 		// a coordinate system without an EPSG code of its own (a definition read from a file's WKT, the metre equivalent of a foot-based one ...) is written as user-defined GeoKeys, never as "no coordinate system"
 		Terra.Geodesy.GeoKeyCrs.GeoKeyBlock custom = item == 0 ? Terra.Geodesy.GeoKeyCrs.Encode(info.Horizontal, pixelIsArea ? 1 : 2) : null;
+		// the height system the heights are in (VerticalCSTypeGeoKey): a model in NAP, N2000 or NAVD88 metres is delivered saying so
+		int verticalCode = Terra.Geodesy.GeoKeyCrs.VerticalCode(info.Vertical);
+		if (verticalCode > 0)
+		{
+			list2[3] = 4;
+			list2.AddRange(new[] { 4096, 0, 1, verticalCode });
+		}
 		byte[] bytes = Encoding.ASCII.GetBytes(info.NoData.ToString("0.###", CultureInfo.InvariantCulture) + "\0");
 		list.Add((256, 4, 1u, U32(new long[1] { cols })));
 		list.Add((257, 4, 1u, U32(new long[1] { rows })));
@@ -78,7 +85,13 @@ public static class GeoTiffWriter
 		list.Add((33922, 12, 6u, F64(new double[6] { 0.0, 0.0, 0.0, num5, num6, 0.0 })));
 		if (custom != null)
 		{
-			list.Add((34735, 3, (uint)custom.Directory.Count, U16(System.Linq.Enumerable.ToArray(custom.Directory))));
+			List<int> directory = new List<int>(custom.Directory);
+			if (verticalCode > 0 && directory.Count >= 4)
+			{
+				directory[3] = directory[3] + 1;
+				directory.AddRange(new[] { 4096, 0, 1, verticalCode });
+			}
+			list.Add((34735, 3, (uint)directory.Count, U16(directory.ToArray())));
 			list.Add((34736, 12, (uint)custom.Doubles.Count, F64(System.Linq.Enumerable.ToArray(custom.Doubles))));
 			byte[] citationBytes = Encoding.ASCII.GetBytes(custom.Ascii + "\0");
 			list.Add((34737, 2, (uint)citationBytes.Length, citationBytes));

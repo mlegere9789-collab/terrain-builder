@@ -55,9 +55,18 @@ public static class MosaicExport
 			selection = new MosaicSelection();
 		}
 		List<Msg> messages = new List<Msg>();
+		bool wasInMetres = job2.CoordinatesInMetres == true;
+		Aoi? jobAoiBefore = job2.Aoi;
 		var (elevationSource, auditReport, list) = PipelineRunner.Prepare(job2, ao);
 		try
 		{
+			// The area of a selection is read in the unit of the data's coordinate system, like every other command (build, obj, drawings): Prepare converted the job's own coordinates to metres,
+			// the selection that was copied from the job before is converted the same way (QC-11 M-3: a foot job asked for obj and geotiff together failed with E130 on the second).
+			UnitConversion? unitConversion = list.OfType<UnitConversion>().FirstOrDefault();
+			if (!wasInMetres && job2.CoordinatesInMetres == true && selection.Aoi != null)
+			{
+				selection = selection with { Aoi = ReferenceEquals(selection.Aoi, jobAoiBefore) ? job2.Aoi : JobUnits.Scale(selection.Aoi, unitConversion?.Horizontal ?? 1.0) };
+			}
 			if (auditReport.HasBlock)
 			{
 				AuditItem auditItem = auditReport.Items.First((AuditItem i) => i.Status == "BLOCK");

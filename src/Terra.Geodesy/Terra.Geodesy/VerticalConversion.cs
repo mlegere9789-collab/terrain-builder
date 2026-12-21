@@ -31,6 +31,22 @@ internal sealed class VerticalConversion
 
 	public bool ViaEllipsoid { get; }
 
+	/// <summary>The source is a 3D ellipsoidal CRS (geographic 3D or geocentric).</summary>
+	public bool SrcEllipsoidal => _s == Side.Ellipsoidal;
+
+	public bool DstEllipsoidal => _d == Side.Ellipsoidal;
+
+	/// <summary>The source / target carries a vertical CRS (a compound CRS, a vertical CRS or a local CRS of a compound one).</summary>
+	public bool SrcVertical => _s == Side.Vertical;
+
+	public bool DstVertical => _d == Side.Vertical;
+
+	/// <summary>
+	/// Both ends have a height (ellipsoidal or in a vertical CRS). When either end is a 2D CRS the height passes through unchanged, as PROJ does (QC-11 B-1): the
+	/// 3D datum shift never touches it, and no unit or geoid is applied to a height that the other end cannot state.
+	/// </summary>
+	public bool Carries => _s != Side.None && _d != Side.None;
+
 	/// <summary>Same vertical datum: same object, same id, same non-empty datum id, or (no ids at all) same name.</summary>
 	internal static bool SameDatum(VerticalCrs a, VerticalCrs b)
 	{

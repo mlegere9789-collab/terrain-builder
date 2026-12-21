@@ -61,7 +61,7 @@ public static class DatumNotes
 			object obj2;
 			switch (datumContext.Mode)
 			{
-			case HeightMode.EllipsoidalToIgn69:
+			case HeightMode.EllipsoidalToGeoid:
 			{
 				obj3 = $"Dans ce modèle, les hauteurs des fichiers source ont été traitées comme des hauteurs ellipsoïdales puis converties en altitudes {(flag ? "IGN78" : "IGN69")} avec la grille {datumContext.Model ?? "IGN"} (H = h − ζ, nœud par nœud";
 				double? separationMin = datumContext.SeparationMin;
@@ -79,7 +79,7 @@ public static class DatumNotes
 				obj4 = "";
 				goto IL_01e2;
 			}
-			case HeightMode.Ign69ToEllipsoidal:
+			case HeightMode.GeoidToEllipsoidal:
 			{
 				obj = new string[5]
 				{
@@ -146,7 +146,7 @@ public static class DatumNotes
 			object obj6;
 			switch (datumContext.Mode)
 			{
-			case HeightMode.EllipsoidalToIgn69:
+			case HeightMode.EllipsoidalToGeoid:
 			{
 				obj7 = $"In this model the heights of the source files were treated as ellipsoidal and converted to {(flag ? "IGN78" : "IGN69")} altitudes with the {datumContext.Model ?? "IGN"} grid (H = h − ζ, node by node";
 				double? separationMin = datumContext.SeparationMin;
@@ -164,7 +164,7 @@ public static class DatumNotes
 				obj8 = "";
 				goto IL_04c5;
 			}
-			case HeightMode.Ign69ToEllipsoidal:
+			case HeightMode.GeoidToEllipsoidal:
 			{
 				obj5 = new string[5]
 				{
@@ -227,7 +227,7 @@ public static class DatumNotes
 		// a conversion counts as French only with the grid that comes with Terra (RAF20, RAC23); with a grid the person gave, for any place, only the stated systems are named
 		string model = (c.Model ?? "").Trim().ToUpperInvariant();
 		bool shippedModel = model.StartsWith("RAF", System.StringComparison.Ordinal) || model.StartsWith("RAC", System.StringComparison.Ordinal);
-		return ignVertical || ((c.Mode == HeightMode.EllipsoidalToIgn69 || c.Mode == HeightMode.Ign69ToEllipsoidal) && shippedModel);
+		return ignVertical || ((c.Mode == HeightMode.EllipsoidalToGeoid || c.Mode == HeightMode.GeoidToEllipsoidal) && shippedModel);
 	}
 
 	/// <summary>Notes for data of any other place: nothing about a country is claimed; the stated systems are named, the unstated ones are said to be unstated.</summary>
@@ -270,11 +270,11 @@ public static class DatumNotes
 	/// <summary>The paragraph for a height conversion done with the model named in the context (any place); null when none was done.</summary>
 	private static string? Conversion(bool french, DatumContext c, string vert)
 	{
-		if (c.Mode != HeightMode.EllipsoidalToIgn69 && c.Mode != HeightMode.Ign69ToEllipsoidal)
+		if (c.Mode != HeightMode.EllipsoidalToGeoid && c.Mode != HeightMode.GeoidToEllipsoidal)
 		{
 			return null;
 		}
-		bool toOrtho = c.Mode == HeightMode.EllipsoidalToIgn69;
+		bool toOrtho = c.Mode == HeightMode.EllipsoidalToGeoid;
 		string model = string.IsNullOrWhiteSpace(c.Model) ? (french ? "du lieu" : "of the place") : c.Model.Trim();
 		string range = "";
 		if (c.SeparationMin.HasValue && c.SeparationMax.HasValue)

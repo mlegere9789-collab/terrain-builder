@@ -59,9 +59,9 @@ public static class ChoiceLabels
 		},
 		["Height.Mode"] = new Dictionary<string, string>
 		{
-			["Ign69AsSupplied"] = "h.asis",
-			["EllipsoidalToIgn69"] = "h.ell2ign",
-			["Ign69ToEllipsoidal"] = "h.ign2ell"
+			["AsSupplied"] = "h.asis",
+			["EllipsoidalToGeoid"] = "h.ell2ign",
+			["GeoidToEllipsoidal"] = "h.ign2ell"
 		},
 		["Audit.WarnPolicy"] = new Dictionary<string, string>
 		{

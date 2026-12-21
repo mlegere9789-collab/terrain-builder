@@ -38,40 +38,89 @@ public static class CrsIdentify
 			return null;
 		}
 		WktNode node;
-		ICrs crs;
 		try
 		{
 			node = WktReader.Parse(wkt.Trim());
-			crs = WktCrs.Build(node);
 		}
 		catch (CrsException)
 		{
 			return null;
 		}
 		string text = Regex.Replace(wkt.Trim(), @"\s+", " ", RegexOptions.CultureInvariant);
-		if (crs is CompoundCrs compound)
+		string upper = node.Name.ToUpperInvariant();
+		if (upper == "COMPD_CS" || upper == "COMPOUNDCRS")
 		{
-			WktNode hNode = node.Children.FirstOrDefault(c => !IsVerticalNode(c.Name));
+			WktNode hNode = node.Children.FirstOrDefault(c => !IsVerticalNode(c.Name) && IsCrsNode(c.Name));
 			WktNode vNode = node.Children.FirstOrDefault(c => IsVerticalNode(c.Name));
-			string? h = hNode == null ? null : MatchHorizontal(hNode, compound.Horizontal, out _);
-			string? v = vNode == null ? null : MatchVertical(vNode, compound.Vertical, out _);
+			string? own = RegistryId(node);
+			if (own != null && CrsRegistry.TryGet(own, out ICrs ownCrs) && ownCrs is CompoundCrs)
+			{
+				return new CrsIdentification(own, "its own identifier " + own, true);
+			}
+			string? h = hNode == null ? null : MatchHorizontal(hNode, TryBuild(hNode), out _);
+			string? v = vNode == null ? null : MatchVertical(vNode, TryBuild(vNode) as VerticalCrs, out _);
 			if (h != null && v != null)
 			{
 				return new CrsIdentification(h + "+" + v.Substring("EPSG:".Length), "matched to " + h + " + " + v + " by its definition", true);
 			}
-			return new CrsIdentification(text, "compound definition used as it is", false);
+			return TryBuild(node) != null ? new CrsIdentification(text, "compound definition used as it is", false) : null;
 		}
+		// the system's own identifier first: a registry system that this library implements is recognised by its code even when the WKT names a projection method the WKT reader lacks (QC-11 M-4)
+		ICrs? crs = TryBuild(node);
 		string? code;
 		string how;
-		if (crs is VerticalCrs vertical)
+		if (IsVerticalNode(node.Name))
 		{
-			code = MatchVertical(node, vertical, out how);
+			code = MatchVertical(node, crs as VerticalCrs, out how);
 		}
 		else
 		{
 			code = MatchHorizontal(node, crs, out how);
 		}
-		return code != null ? new CrsIdentification(code, how, true) : new CrsIdentification(text, "definition used as it is (no registry entry has the same definition)", false);
+		if (code != null)
+		{
+			return new CrsIdentification(code, how, true);
+		}
+		return crs != null ? new CrsIdentification(text, "definition used as it is (no registry entry has the same definition)", false) : null;
+	}
+
+	/// <summary>The system the node describes, or null when this library cannot build it (a projection method it lacks, a malformed node): the node can still be recognised by its identifier or its name.</summary>
+	private static ICrs? TryBuild(WktNode node)
+	{
+		try
+		{
+			return WktCrs.Build(node);
+		}
+		catch (CrsException)
+		{
+			return null;
+		}
+	}
+
+	private static bool IsCrsNode(string n)
+	{
+		switch (n.ToUpperInvariant())
+		{
+		case "PROJCS":
+		case "PROJCRS":
+		case "PROJECTEDCRS":
+		case "GEOGCS":
+		case "GEOGCRS":
+		case "GEODCRS":
+		case "GEODETICCRS":
+		case "GEOGRAPHICCRS":
+		case "BOUNDCRS":
+			return true;
+		default:
+			return false;
+		}
+	}
+
+	/// <summary>"EPSG:n" when the node carries an EPSG identifier that is in the registry, else null.</summary>
+	private static string? RegistryId(WktNode node)
+	{
+		string? id = node.AuthorityId();
+		return id != null && id.StartsWith("EPSG:", StringComparison.Ordinal) && CrsRegistry.TryGet(id, out _) ? id : null;
 	}
 
 	/// <summary>The identification of a vertical-CRS WKT (VERT_CS / VERTCRS / VERTICALCRS) alone, or null when the text is not one.</summary>
@@ -99,8 +148,8 @@ public static class CrsIdentify
 		return u == "VERT_CS" || u == "VERTCRS" || u == "VERTICALCRS";
 	}
 
-	/// <summary>"EPSG:n" for a registry entry of the same definition, or null.</summary>
-	private static string? MatchHorizontal(WktNode node, ICrs crs, out string how)
+	/// <summary>"EPSG:n" for a registry entry of the same definition, or null. <paramref name="crs"/> is null when the library cannot build the system (an unimplemented method): the identifier or the name alone then decide.</summary>
+	private static string? MatchHorizontal(WktNode node, ICrs? crs, out string how)
 	{
 		how = "";
 		string? id = node.AuthorityId();
@@ -109,24 +158,57 @@ public static class CrsIdentify
 			how = "its own identifier " + id;
 			return id;
 		}
-		if (crs is ProjectedCrs projected)
+		bool projectedNode = node.Name.Equals("PROJCS", StringComparison.OrdinalIgnoreCase) || node.Name.Equals("PROJCRS", StringComparison.OrdinalIgnoreCase) || node.Name.Equals("PROJECTEDCRS", StringComparison.OrdinalIgnoreCase);
+		if (projectedNode)
 		{
 			WktNode? baseNode = node.Child("GEOGCS", "BASEGEOGCRS", "BASEGEODCRS");
 			WktNode? datumNode = baseNode?.Child("DATUM", "TRF", "GEODETICDATUM");
 			string datumCode = CodeOf(datumNode?.AuthorityId());
-			string names = (baseNode?.Text() ?? "") + " " + (datumNode?.Text() ?? "");
-			string? found = FindProjected(projected, datumCode, names, out string basis);
-			if (found != null)
+			if (datumCode.Length == 0 && datumNode != null)
 			{
-				how = basis;
+				// no identifier (ESRI dialect, writers that drop them): the datum NAME gives the datum code, when it names one datum only
+				datumCode = CrsNames.DatumCode(datumNode.Text());
+			}
+			string names = (baseNode?.Text() ?? "") + " " + (datumNode?.Text() ?? "");
+			string? found = null;
+			if (crs is ProjectedCrs projected)
+			{
+				found = FindProjected(projected, datumCode, names, node.Text(), out string basis);
+				if (found != null)
+				{
+					how = basis;
+				}
+			}
+			else if (crs == null)
+			{
+				found = FindProjectedByName(node, out string basis);
+				if (found != null)
+				{
+					how = basis;
+				}
 			}
 			return found;
 		}
-		if (crs is GeographicCrs geographic)
+		if (crs == null || crs is GeographicCrs)
 		{
 			WktNode? datumNode = node.Child("DATUM", "TRF", "GEODETICDATUM");
 			string datumCode = CodeOf(datumNode?.AuthorityId());
-			string? found = FindGeographic(geographic, datumCode, node.Text() + " " + (datumNode?.Text() ?? ""));
+			if (datumCode.Length == 0 && datumNode != null)
+			{
+				datumCode = CrsNames.DatumCode(datumNode.Text());
+			}
+			GeographicCrs? geographic = crs as GeographicCrs;
+			string? found = geographic == null ? null : FindGeographic(geographic, datumCode, node.Text() + " " + (datumNode?.Text() ?? ""));
+			if (found == null && geographic != null)
+			{
+				// the geographic system itself by its name (EPSG "NZGD2000", ESRI "GCS_NZGD_2000") when it is the only one of that name and the datum agrees
+				IReadOnlyList<string> byName = CrsNames.GeographicCodes(node.Text());
+				List<string> fit = byName.Where(c => CrsRegistry.TryGet("EPSG:" + c, out ICrs g) && g is GeographicCrs gg && !gg.Is3D == !geographic.Is3D && SameAxisOrder(gg, geographic) && (datumCode.Length == 0 || GeographicDatumCode(c) == datumCode)).ToList();
+				if (fit.Count == 1)
+				{
+					found = "EPSG:" + fit[0];
+				}
+			}
 			if (found != null)
 			{
 				how = "matched to " + found + " by its datum";
@@ -134,6 +216,34 @@ public static class CrsIdentify
 			return found;
 		}
 		return null;
+	}
+
+	private static bool SameAxisOrder(GeographicCrs a, GeographicCrs b)
+	{
+		return a.AxisDirections == b.AxisDirections;
+	}
+
+	/// <summary>The registry system that this node's name stands for, when the library cannot build the definition: the name (EPSG or ESRI spelling) must be that of exactly one projected system of the same length unit.</summary>
+	private static string? FindProjectedByName(WktNode node, out string how)
+	{
+		how = "";
+		IReadOnlyList<string> byName = CrsNames.ProjectedCodes(node.Text());
+		// the length unit of a WKT1 node is its own UNIT, of a WKT2 node the unit of its first axis
+		double unit = node.Child("LENGTHUNIT", "UNIT")?.Number(1) ?? node.ChildrenNamed("AXIS").FirstOrDefault()?.Child("LENGTHUNIT", "UNIT")?.Number(1) ?? 1.0;
+		var fit = new List<string>();
+		foreach (string code in byName)
+		{
+			if (CrsRegistry.TryGet("EPSG:" + code, out ICrs c) && c is ProjectedCrs pc && Math.Abs(pc.UnitToMetre - unit) <= ScaleTol)
+			{
+				fit.Add(code);
+			}
+		}
+		if (fit.Count != 1)
+		{
+			return null;
+		}
+		how = "matched to EPSG:" + fit[0] + " by its name (the projection method is not one this library builds from text)";
+		return "EPSG:" + fit[0];
 	}
 
 	private static string? MatchVertical(WktNode node, VerticalCrs vertical, out string how)
@@ -144,6 +254,10 @@ public static class CrsIdentify
 		{
 			how = "its own identifier " + id;
 			return id;
+		}
+		if (vertical == null)
+		{
+			return null;
 		}
 		WktNode? datumNode = node.Child("VDATUM", "VERT_DATUM", "VERTICALDATUM", "VRF");
 		string datumCode = CodeOf(datumNode?.AuthorityId());
@@ -218,10 +332,82 @@ public static class CrsIdentify
 	/// <summary>As <see cref="FindProjected(ProjectedCrs,string,string)"/>, and <paramref name="basis"/> says how the entry was chosen, so that the audit's label is true (empty when nothing was found).</summary>
 	public static string? FindProjected(ProjectedCrs wanted, string datumCode, string nameText, out string basis)
 	{
+		return FindProjected(wanted, datumCode, nameText, "", out basis);
+	}
+
+	/// <summary>As above, with the NAME of the projected system itself (the EPSG name or the ESRI alias): of several registry systems that share a definition the one with that name is the one meant.</summary>
+	public static string? FindProjected(ProjectedCrs wanted, string datumCode, string nameText, string crsName, out string basis)
+	{
+		basis = "";
+		if (crsName.Length > 0)
+		{
+			// The NAME (EPSG spelling, or the ESRI alias that ArcGIS writes) is exact evidence once the definition agrees: it tells apart the systems that share a definition (NAD83 / NAD83(HARN) ...),
+			// the two axis orders of one projection, and the realisations of one datum, which no parameter tells apart (QC-11 M-4, m-4).
+			IReadOnlyList<string> byName = CrsNames.ProjectedCodes(crsName);
+			if (byName.Count > 0)
+			{
+				List<(string Code, string Geog)> loose = Candidates(wanted, ignoreAxis: true).Where(h => byName.Contains(h.Code)).ToList();
+				if (loose.Count == 1)
+				{
+					basis = "matched to EPSG:" + loose[0].Code + " by its definition and its name";
+					return "EPSG:" + loose[0].Code;
+				}
+				if (loose.Count == 0)
+				{
+					string? byNameOnly = NameOnly(wanted, byName);
+					if (byNameOnly != null)
+					{
+						basis = "matched to " + byNameOnly + " by its name (its parameters are written another way than the registry's)";
+						return byNameOnly;
+					}
+				}
+			}
+		}
 		List<(string Code, string Geog)> hits = Candidates(wanted);
-		string? code = Choose(hits, wanted, datumCode, nameText, out string how);
+		string? code = Choose(hits, wanted, datumCode, nameText, crsName, out string how);
 		basis = code == null ? "" : "matched to " + code + " " + how;
 		return code;
+	}
+
+	/// <summary>
+	/// The one registry system of this name when no definition could be compared: the unit and the ellipsoid agree, and (when it is the same projection method) the parameters do. A projection that the registry writes in another form
+	/// (an oblique Mercator written as a Hotine one, an azimuthal equal-area system on the authalic sphere, a grid counted from a prime meridian other than Greenwich, the Mercator of the web) is told by its name. Null when the name is ambiguous or anything disagrees.
+	/// </summary>
+	private static string? NameOnly(ProjectedCrs wanted, IReadOnlyList<string> byName)
+	{
+		string? found = null;
+		foreach (string code in byName)
+		{
+			if (!CrsRegistry.TryGet("EPSG:" + code, out ICrs c) || !(c is ProjectedCrs reg))
+			{
+				continue;
+			}
+			if (Math.Abs(reg.UnitToMetre - wanted.UnitToMetre) > ScaleTol)
+			{
+				continue;
+			}
+			bool authalic = reg.Projection.Parameters.ContainsKey("R_A");
+			if (!authalic && Math.Abs(reg.Projection.Ellipsoid.A - wanted.Projection.Ellipsoid.A) > 1E-3)
+			{
+				continue;
+			}
+			if (found != null)
+			{
+				return null;
+			}
+			if (reg.Projection.Method == wanted.Projection.Method && wanted.Datum.PrimeMeridianDeg == 0.0 && !authalic)
+			{
+				// the same method written the same way: the parameters must be the same, or this is another system that carries the name
+				Dictionary<string, double> a = Normalise(wanted.Projection.Method, wanted.Projection.Parameters.ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal), out _);
+				Dictionary<string, double> b = Normalise(reg.Projection.Method, reg.Projection.Parameters.ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal), out _);
+				if (!SameParameters(a, b))
+				{
+					continue;
+				}
+			}
+			found = "EPSG:" + code;
+		}
+		return found;
 	}
 
 	/// <summary>Every registry code ("EPSG:n") whose definition (method, parameters, ellipsoid, unit, axes) equals that of <paramref name="wanted"/>; they differ at most by their geodetic datum.</summary>
@@ -230,7 +416,7 @@ public static class CrsIdentify
 		return Candidates(wanted).Select(h => "EPSG:" + h.Code).ToList();
 	}
 
-	private static List<(string Code, string Geog)> Candidates(ProjectedCrs wanted)
+	private static List<(string Code, string Geog)> Candidates(ProjectedCrs wanted, bool ignoreAxis = false)
 	{
 		string method = wanted.Projection.Method;
 		Dictionary<string, double> wantedParams = Normalise(method, wanted.Projection.Parameters.ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal), out string wantedMethod);
@@ -263,7 +449,7 @@ public static class CrsIdentify
 				continue;
 			}
 			string axis = e.GetProperty("ax").GetString();
-			if (axis.Length == 2 && axis[0] != axis[1] && !SameAxis(axis, wanted.AxisDirections))
+			if (!ignoreAxis && axis.Length == 2 && axis[0] != axis[1] && !SameAxis(axis, wanted.AxisDirections))
 			{
 				continue;
 			}
@@ -281,7 +467,7 @@ public static class CrsIdentify
 		return found;
 	}
 
-	private static string? Choose(List<(string Code, string Geog)> hits, ProjectedCrs wanted, string datumCode, string nameText, out string how)
+	private static string? Choose(List<(string Code, string Geog)> hits, ProjectedCrs wanted, string datumCode, string nameText, string crsName, out string how)
 	{
 		how = "by its definition";
 		if (hits.Count == 0)
@@ -291,6 +477,21 @@ public static class CrsIdentify
 		if (hits.Count == 1)
 		{
 			return "EPSG:" + hits[0].Code;
+		}
+		// several registry entries with this definition: the one that has the NAME of the system (EPSG name or ESRI alias) is the one meant, whatever the datum words say
+		if (crsName.Length > 0)
+		{
+			IReadOnlyList<string> byName = CrsNames.ProjectedCodes(crsName);
+			List<(string Code, string Geog)> sameName = hits.Where(h => byName.Contains(h.Code)).ToList();
+			if (sameName.Count == 1)
+			{
+				how = "by its definition and its name";
+				return "EPSG:" + sameName[0].Code;
+			}
+			if (sameName.Count > 1)
+			{
+				hits = sameName;
+			}
 		}
 		// several registry entries with this definition: they differ by their datum (NAD83, NAD83(HARN), NAD83(2011) ...): the datum code of the definition, then the names
 		if (datumCode.Length > 0)

@@ -310,7 +310,7 @@ public static class Ingest
 			using PointCloudFile pointCloudFile = PointCloudFile.Open(path);
 			LasHeader header = pointCloudFile.Header;
 			string value = (pointCloudFile.IsCopc ? "COPC" : (pointCloudFile.IsCompressed ? "LAZ" : "LAS"));
-			return new IngestItem(path, InputKind.PointCloud, System.FormattableString.Invariant($"{value} {header.VersionMajor}.{header.VersionMinor} point cloud, format {header.PointFormat}, {header.PointCount:N0} points, extent {header.MinX:F0},{header.MinY:F0} to {header.MaxX:F0},{header.MaxY:F0}"), origin, len);
+			return new IngestItem(path, InputKind.PointCloud, System.FormattableString.Invariant($"{value} {header.VersionMajor}.{header.VersionMinor} point cloud, format {header.PointFormat}, {header.PointCount:N0} points, extent {pointCloudFile.Bounds.MinX:F0},{pointCloudFile.Bounds.MinY:F0} to {pointCloudFile.Bounds.MaxX:F0},{pointCloudFile.Bounds.MaxY:F0}"), origin, len);
 		}
 		catch (TerraException ex)
 		{

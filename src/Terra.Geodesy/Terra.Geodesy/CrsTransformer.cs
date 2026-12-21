@@ -370,80 +370,139 @@ public sealed class CrsTransformer
 		return first;
 	}
 
+	/// <summary>
+	/// Source geodetic position to the WGS 84-compatible frame (the frame the vertical grids are defined in). <paramref name="h"/> is the ellipsoidal height carried through the shift
+	/// (0 when the height is not an ellipsoidal one: a 2D position or a height above a vertical datum).
+	/// </summary>
+	private void ToFrame(double lon, double lat, double h, out double lonW, out double latW, out double hW)
+	{
+		double x2;
+		double y2;
+		double z3;
+		if (_grid != null)
+		{
+			if (_gridForward)
+			{
+				_grid.NtfToRgf93(_srcEll, _dstEll, lon, lat, h, out x2, out y2, out z3);
+				_dstEll.ToGeodetic(x2, y2, z3, out lonW, out latW, out hW);
+			}
+			else
+			{
+				// the source already is the WGS 84-compatible frame
+				lonW = lon;
+				latW = lat;
+				hW = h;
+			}
+			return;
+		}
+		DatumOperation srcOp = _srcAreaOps ? ResolveForward(lon, lat) : null;
+		if (_srcNoOp || (_srcAreaOps && srcOp == null))
+		{
+			// no known operation covers this point: PROJ's "ballpark geographic offset", the geographic coordinates are kept as they are
+			Ellipsoid.Wgs84.ToCartesian(lon, lat, h, out x2, out y2, out z3);
+		}
+		else
+		{
+			_srcEll.ToCartesian(lon, lat, h, out x2, out y2, out z3);
+			if (srcOp != null)
+			{
+				srcOp.Forward(ref x2, ref y2, ref z3);
+			}
+			else
+			{
+				_toWgs.Forward(ref x2, ref y2, ref z3);
+			}
+		}
+		Ellipsoid.Wgs84.ToGeodetic(x2, y2, z3, out lonW, out latW, out hW);
+	}
+
+	/// <summary>The WGS 84-compatible frame to the target geodetic position; <paramref name="hW"/> is the ellipsoidal height in that frame (0 for a 2D or vertical-CRS target).</summary>
+	private void FromFrame(double lonW, double latW, double hW, out double lon, out double lat, out double h)
+	{
+		if (_grid != null)
+		{
+			if (_gridForward)
+			{
+				lon = lonW;
+				lat = latW;
+				h = hW;
+			}
+			else
+			{
+				_grid.Rgf93ToNtf(_srcEll, lonW, latW, hW, out double gx, out double gy, out double gz);
+				_dstEll.ToGeodetic(gx, gy, gz, out lon, out lat, out h);
+			}
+			return;
+		}
+		Ellipsoid.Wgs84.ToCartesian(lonW, latW, hW, out double x2, out double y2, out double z3);
+		Ellipsoid outEll = _dstEll;
+		if (_dstNoOp)
+		{
+			// no operation at all for the target datum: the geographic coordinates are kept (ballpark), nothing is shifted back
+			outEll = Ellipsoid.Wgs84;
+		}
+		else if (_dstAreaOps)
+		{
+			DatumOperation dop = ResolveForInverse(x2, y2, z3);
+			if (dop == null)
+			{
+				outEll = Ellipsoid.Wgs84;
+			}
+			else
+			{
+				dop.Inverse(ref x2, ref y2, ref z3);
+			}
+		}
+		else
+		{
+			_fromWgs.Inverse(ref x2, ref y2, ref z3);
+		}
+		outEll.ToGeodetic(x2, y2, z3, out lon, out lat, out h);
+	}
+
 	public void Apply(ref double x, ref double y, ref double z)
 	{
 		_src.ToGeodetic(ref x, ref y, ref z, out var lon, out var lat, out var h);
 		double z2 = (_src.Is3D ? h : z);
-		z2 = _vert.Pre(lon, lat, z2);
-		if (_datumChange)
+		bool carries = _vert.Carries;
+		if (!_datumChange)
 		{
-			bool num = !double.IsNaN(z2) && (_src.Is3D || _dst.Is3D || _vert.ViaEllipsoid);
-			Ellipsoid outEll = _dstEll;
-			double x2;
-			double y2;
-			double z3;
-			if (_grid != null)
+			if (carries)
 			{
-				if (_gridForward)
-				{
-					_grid.NtfToRgf93(_srcEll, _dstEll, lon, lat, double.IsNaN(z2) ? 0.0 : z2, out x2, out y2, out z3);
-				}
-				else
-				{
-					_grid.Rgf93ToNtf(_srcEll, lon, lat, double.IsNaN(z2) ? 0.0 : z2, out x2, out y2, out z3);
-				}
+				z2 = _vert.Post(lon, lat, _vert.Pre(lon, lat, z2));
+			}
+			_dst.FromGeodetic(lon, lat, z2, out x, out y, out z);
+			return;
+		}
+		// A datum shift. Heights above a vertical datum are tied to the WGS 84-compatible frame (that is where the geoid grids are defined and what PROJ does): the geoid is
+		// applied at the position in that frame and never inside the 3D shift to a legacy ellipsoid, which would take the geoid off twice (QC-11 B-1). An ellipsoidal height is carried
+		// through the 3D shift only when BOTH ends are ellipsoidal (or an ellipsoidal end meets a vertical CRS, whose height is rebuilt from it); a 2D end leaves z as it is.
+		bool zIsNumber = !double.IsNaN(z2);
+		double hIn = (carries && _vert.SrcEllipsoidal && zIsNumber) ? z2 : 0.0;
+		ToFrame(lon, lat, hIn, out double lonW, out double latW, out double hW);
+		double zOut = z2;
+		double hFrame = 0.0;
+		if (carries && zIsNumber)
+		{
+			if (_vert.SrcVertical)
+			{
+				hW = _vert.Pre(lonW, latW, z2);
+			}
+			if (_vert.DstVertical)
+			{
+				zOut = _vert.Post(lonW, latW, hW);
 			}
 			else
 			{
-				double hh = double.IsNaN(z2) ? 0.0 : z2;
-				DatumOperation srcOp = _srcAreaOps ? ResolveForward(lon, lat) : null;
-				if (_srcNoOp || (_srcAreaOps && srcOp == null))
-				{
-					// no known operation covers this point: PROJ's "ballpark geographic offset", the geographic coordinates are kept as they are
-					Ellipsoid.Wgs84.ToCartesian(lon, lat, hh, out x2, out y2, out z3);
-				}
-				else
-				{
-					_srcEll.ToCartesian(lon, lat, hh, out x2, out y2, out z3);
-					if (srcOp != null)
-					{
-						srcOp.Forward(ref x2, ref y2, ref z3);
-					}
-					else
-					{
-						_toWgs.Forward(ref x2, ref y2, ref z3);
-					}
-				}
-				if (_dstNoOp)
-				{
-					// no operation at all for the target datum: the geographic coordinates are kept (ballpark), nothing is shifted back
-					outEll = Ellipsoid.Wgs84;
-				}
-				else if (_dstAreaOps)
-				{
-					DatumOperation dop = ResolveForInverse(x2, y2, z3);
-					if (dop == null)
-					{
-						outEll = Ellipsoid.Wgs84;
-					}
-					else
-					{
-						dop.Inverse(ref x2, ref y2, ref z3);
-					}
-				}
-				else
-				{
-					_fromWgs.Inverse(ref x2, ref y2, ref z3);
-				}
-			}
-			outEll.ToGeodetic(x2, y2, z3, out lon, out lat, out var h2);
-			if (num)
-			{
-				z2 = h2;
+				hFrame = hW;
 			}
 		}
-		z2 = _vert.Post(lon, lat, z2);
-		_dst.FromGeodetic(lon, lat, z2, out x, out y, out z);
+		FromFrame(lonW, latW, hFrame, out lon, out lat, out double hOut);
+		if (carries && zIsNumber && !_vert.DstVertical)
+		{
+			zOut = hOut;
+		}
+		_dst.FromGeodetic(lon, lat, zOut, out x, out y, out z);
 	}
 
 	public void TransformInPlace(double[] coords, int stride = 3)
