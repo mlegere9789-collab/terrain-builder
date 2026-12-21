@@ -20,6 +20,9 @@ internal sealed class RampRow : SettingRow
 
 	public Func<string?, string?>? EditRamp { get; set; }
 
+	/// <summary>Called when the person pressed Exit in the ramp window: the tool that holds this row (the wizard) leaves too.</summary>
+	public Action? ExitRequested { get; set; }
+
 	public override string Text
 	{
 		get
@@ -83,6 +86,11 @@ internal sealed class RampRow : SettingRow
 		_edit.Click += delegate
 		{
 			string text2 = EditRamp?.Invoke(_customJson);
+			if (RampEditorDialog.IsExit(text2))
+			{
+				ExitRequested?.Invoke();
+				return;
+			}
 			if (text2 != null)
 			{
 				_customJson = text2;

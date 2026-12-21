@@ -93,7 +93,7 @@ La liste *Niveau* de l'en-tête de l'assistant (**Débutant**, **Standard**, **E
 
 ## 6. Les tâches principales
 
-Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le manuel (`TerrainHelp`) les liste toutes ; ce tableau est la carte. Chaque tâche nomme les étapes de `docs/RHINO_VERIFICATION.md` qui la vérifient.
+Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le manuel (`TerrainHelp`) les liste toutes ; ce tableau est la carte. Chaque tâche nomme les étapes de `docs/RHINO_VERIFICATION.fr.md` (la même liste en anglais, avec les mêmes numéros d'étape, est `docs/RHINO_VERIFICATION.md`) qui la vérifient.
 
 | Je veux... | Commandes | Il faut | Vérifié par |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 | Images et fichiers de scène 3D | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` | un modèle, un lieu et un moment | RN-1 à RN-25 |
 | Un rapport de site (météo, climat, sol, risques) | `TerrainReport`, `TerrainEnvCache` | un lieu ; internet seulement si vous l'autorisez | EV-1 à EV-18 |
 | Le dire avec des mots | `TerrainDo` | rien | IN-1 à IN-25 |
-| Réglages et aide | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | rien | CO-13, CO-52 |
+| Réglages et aide | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp` (ou `TerrainManual`, la même commande), `TerrainReleaseNotes` | rien | CO-13, CO-52 |
 | Plus de contrôle, quand vous êtes prêt | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | un terrain que vous avez construit | CO-31 à CO-43 |
 | Vérifier l'installation | `TerrainAbout`, `TerrainSelfTest`, `TerrainDiagnose`, `TerrainTutorial` | rien | CO-1, CO-5, CO-8, CO-21 |
 
@@ -248,7 +248,7 @@ Vous testez la couche Rhino, que personne n'a encore exécutée (partie 1). Vous
 
 ### 13.2 Quoi lancer
 
-Ouvrez `docs/RHINO_VERIFICATION.md`. C'est la liste maîtresse et ce guide ne la répète pas. Faites dans cet ordre :
+Ouvrez `docs/RHINO_VERIFICATION.fr.md` (la même liste en anglais est `docs/RHINO_VERIFICATION.md`, mêmes numéros d'étape). C'est la liste maîtresse et ce guide ne la répète pas. Faites dans cet ordre :
 
 1. **Le test de fumée** (environ 40 minutes) : CO-1, CO-5, CO-7, CO-9, CO-10, AP-2, FL-4, MA-2, SU-3 et RN-3, dans cet ordre. Chaque étape dit exactement où cliquer, ce que vous devez voir et ce qu'il faut renvoyer.
 2. **Sous Windows avec App Control**, CO-20 à CO-23, même si rien ne semblait aller mal.

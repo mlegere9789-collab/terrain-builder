@@ -1,3 +1,9 @@
+> **READ THIS FIRST. This is the recovered document of version 1.0.0, kept as a historical record. It is not the status of this tree.**
+>
+> * The status letters below (**T** = "tested", **C**, **P**, **N**) and the test counts were written for the 1.0.0 source tree. The test classes and test names it quotes (for example `DataLoadingTests.*`, `IngestTests.*`, `PipelineTests.*`) refer to tests of that tree, **most of which are not in this repository**: the 1.0.0 tests were lost with the disk they were on and only the 1.0.0 program files could be recovered. A "T" here therefore does **not** mean that a test in this tree exercises the row.
+> * The real traceability of this tree is `docs/traceability_expansion.json`: every row names tests that exist and that the test `TraceabilityGate` checks on every run. The 1.0.0 behaviours themselves are compared with the recovered 1.0.0 programs by the differential suite `tests/Terra.Tests.Differential` (allow-list: `tests/Terra.Tests.Differential/IntentionalDiffs.md`).
+> * This file is not shipped (`docs/PACKAGE_DOCS.txt` lists it as `internal:`).
+
 # Feature status against the plan (Rhino 8 LiDAR Terrain Plug-in, plan v1.0)
 
 Regenerated from the independent traceability audit 2 (<work-folder>/audit_traceability2.md, snapshot commit 96d8840) by reading the code and the tests; the earlier status tables were not reused. Every one of the 174 plan feature IDs is listed. Nothing is hidden: where the plan asks for something this build does not do, the row says so.

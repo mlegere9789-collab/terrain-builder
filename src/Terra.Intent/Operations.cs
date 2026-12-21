@@ -322,6 +322,19 @@ public sealed class OperationRegistry
 		return r;
 	}
 
+	/// <summary>
+	/// The registry of a session that has the tools of every module: the operations of <see cref="CreateDefault"/> with the site data, plant and render operations wired to their windows (the stand-ins are replaced).
+	/// The command <c>TerrainDo</c> and <c>terra do</c> both use it, so that the two agree.
+	/// </summary>
+	public static OperationRegistry CreateFull()
+	{
+		OperationRegistry r = CreateDefault();
+		r.RegisterModule(new EnvironmentCommandModule());
+		r.RegisterModule(new RenderCommandModule());
+		r.RegisterModule(new PlantsCommandModule());
+		return r;
+	}
+
 	public IEnumerable<IntentOperation> Available => All.Where(o => o.Availability == Availability.Available);
 
 	public IEnumerable<string> Modules => All.Select(o => o.Module).Distinct();

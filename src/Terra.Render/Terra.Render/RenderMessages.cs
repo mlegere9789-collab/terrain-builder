@@ -25,6 +25,7 @@ public static class RenderMessages
 		("W1088", Severity.Warn, "{0} objects have no usable geometry and were skipped.", "Check that the objects are meshes, surfaces or solids."),
 		("I1089", Severity.Info, "Picture finished: {0} x {1} pixels, {2} samples, {3} seconds.", ""),
 		("I1090", Severity.Info, "Scene exported: {0} file(s), {1} triangle(s), {2} material(s).", ""),
+		("I1170", Severity.Info, "The file name ends in {1}, so the scene is written as {0} (add --format to choose another).", ""),
 		("W1091", Severity.Warn, "The scene has no ground: objects float over the ground colour of the sky.", "Add the terrain, or tick the ground plane."),
 		("I1092", Severity.Info, "The render was cancelled; no file was written.", ""),
 		("W1093", Severity.Warn, "The estimate is {0} minutes; this will take a while.", "Try the Draft quality first, or a smaller picture."),
@@ -80,7 +81,10 @@ public static class RenderMessages
 
 	public static Msg I1089(int w, int h, int spp, double seconds) => Make("I1089", "", w.ToString(CultureInfo.InvariantCulture), h.ToString(CultureInfo.InvariantCulture), spp.ToString(CultureInfo.InvariantCulture), seconds.ToString("0.#", CultureInfo.InvariantCulture));
 
-	public static Msg I1090(int files, long triangles, int materials) => Make("I1090", "", files.ToString(CultureInfo.InvariantCulture), triangles.ToString(CultureInfo.InvariantCulture), materials.ToString(CultureInfo.InvariantCulture));
+	public static Msg I1090(int files, long triangles, int materials) => Make("I1090", "", files.ToString(CultureInfo.InvariantCulture), triangles.ToString("N0", CultureInfo.InvariantCulture), materials.ToString(CultureInfo.InvariantCulture));
+
+	/// <summary>The scene format was taken from the extension of the file name (render export without --format).</summary>
+	public static Msg I1170(string format, string extension) => Make("I1170", "", format, extension);
 
 	public static Msg W1091() => Make("W1091", "");
 

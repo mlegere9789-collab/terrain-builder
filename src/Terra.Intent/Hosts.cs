@@ -152,3 +152,38 @@ public interface IModuleIntentHost
 {
 	bool Run(string operationId, IDictionary<string, string> slots, out string message);
 }
+
+/// <summary>A command of the plug-in that a request in words starts (build, audit, export ...). <see cref="Macro"/> is exactly what Rhino runs, with the values of the request as the answers to the command's prompts.</summary>
+public sealed class TerrainRequest
+{
+	/// <summary>The operation id (terrain.build, terrain.export ...).</summary>
+	public string Action = "";
+
+	public string Macro = "";
+
+	public SortedDictionary<string, string> Slots = new SortedDictionary<string, string>(StringComparer.Ordinal);
+}
+
+public interface ITerrainIntentHost
+{
+	/// <summary>Starts the command when the plan has finished (a running command cannot start another one). False with a message when it cannot be started.</summary>
+	bool Run(TerrainRequest request, out string message);
+}
+
+/// <summary>The saved settings of the plug-in: the job defaults every dialog starts from, and the settings of the plant tools. A request in words that carries a value (a size, a time, a place) writes it here before the window opens.</summary>
+public interface ISettingsIntentHost
+{
+	Job Load();
+
+	void Save(Job job);
+
+	/// <summary>Sets settings of the plant tools (path, value); false with the reason when one is refused.</summary>
+	bool SetPlants(IList<KeyValuePair<string, string>> settings, out string error);
+}
+
+/// <summary>Shows and hides the layers of Terrain Builder by the plain names of <see cref="LayerGroups"/>.</summary>
+public interface ILayerIntentHost
+{
+	/// <summary>Sets the visibility of every layer of the group; returns how many layers changed (0 when the group has none in this document).</summary>
+	int SetVisible(string group, bool visible);
+}

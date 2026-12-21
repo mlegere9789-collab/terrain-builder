@@ -45,6 +45,9 @@ internal sealed class PluginIntentHost : IIntentHost
 		_services[typeof(IPlaceIntentHost)] = new PlaceIntentHost();
 		_services[typeof(IGeometryIntentHost)] = new RhinoGeometryHost(doc);
 		_services[typeof(IModuleIntentHost)] = new ModuleCommandHost();
+		_services[typeof(ITerrainIntentHost)] = new TerrainCommandHost();
+		_services[typeof(ISettingsIntentHost)] = new SettingsIntentHost();
+		_services[typeof(ILayerIntentHost)] = new LayerIntentHost(doc);
 	}
 
 	public T Service<T>() where T : class
@@ -531,25 +534,110 @@ internal sealed class PlaceIntentHost : IPlaceIntentHost
 	}
 }
 
-/// <summary>Runs the command of a module that has its own window: the site report for the environment operations.</summary>
+/// <summary>Runs the command of a module that has its own window (the site report, the garden tools, the render commands). The values of the request were put into the saved settings before, so the window opens with them.</summary>
 internal sealed class ModuleCommandHost : IModuleIntentHost
 {
 	public bool Run(string operationId, IDictionary<string, string> slots, out string message)
 	{
-		if (operationId.StartsWith("env.", StringComparison.Ordinal))
+		string command = TerrainMacros.MacroFor(operationId, slots);
+		if (command.Length == 0)
 		{
-			bool ok = ScriptLauncher.Defer("_TerrainReport");
-			message = ok ? Loc.T("intent.module.reportOpened") : Loc.T("intent.module.reportFailed");
-			return ok;
+			message = Loc.T("intent.module.unknown");
+			return false;
 		}
-		string command = operationId.StartsWith("plants.", StringComparison.Ordinal) ? "_TerrainGarden" : operationId == "render.image" ? "_TerrainRenderImage" : operationId == "render.animation" ? "_TerrainRenderAnimation" : operationId == "render.export" ? "_TerrainExportScene" : operationId == "render.look" ? "_TerrainLook" : "";
-		if (command.Length > 0)
+		bool ran = ScriptLauncher.Defer(command);
+		message = ran ? Loc.T(operationId.StartsWith("env.", StringComparison.Ordinal) ? "intent.module.reportOpened" : "intent.module.opened") : Loc.T(operationId.StartsWith("env.", StringComparison.Ordinal) ? "intent.module.reportFailed" : "intent.module.failed");
+		return ran;
+	}
+}
+
+/// <summary>Starts a command of the plug-in for the terrain itself (build, audit, export ...) when the plan has finished; a running command cannot start another one.</summary>
+internal sealed class TerrainCommandHost : ITerrainIntentHost
+{
+	public bool Run(TerrainRequest request, out string message)
+	{
+		if (request.Macro.Length == 0)
 		{
-			bool ran = ScriptLauncher.Defer(command);
-			message = ran ? Loc.T("intent.module.opened") : Loc.T("intent.module.failed");
-			return ran;
+			message = Loc.T("intent.module.unknown");
+			return false;
 		}
-		message = Loc.T("intent.module.unknown");
-		return false;
+		bool ran = ScriptLauncher.Defer(request.Macro);
+		message = ran ? Loc.F("intent.terrain.started", request.Macro.TrimStart('_')) : Loc.T("intent.module.failed");
+		return ran;
+	}
+}
+
+/// <summary>The saved settings of the plug-in: the job defaults and the settings of the plant tools.</summary>
+internal sealed class SettingsIntentHost : ISettingsIntentHost
+{
+	public Job Load()
+	{
+		return TerraPlugin.Instance.LoadDefaults();
+	}
+
+	public void Save(Job job)
+	{
+		TerraPlugin.Instance.SaveDefaults(job);
+	}
+
+	public bool SetPlants(IList<KeyValuePair<string, string>> settings, out string error)
+	{
+		error = "";
+		Terra.Plants.PlantsSettings plants = PlantsCommon.Load();
+		try
+		{
+			foreach (KeyValuePair<string, string> kv in settings)
+			{
+				plants.Set(kv.Key, kv.Value);
+			}
+		}
+		catch (Exception ex) when (ex is TerraException || ex is KeyNotFoundException)
+		{
+			error = ex is TerraException te ? te.Msg.ToString() : ex.Message;
+			return false;
+		}
+		PlantsCommon.Save(plants);
+		return true;
+	}
+}
+
+/// <summary>Shows or hides the layers of Terrain Builder by group (<see cref="LayerGroups"/> decides which layers; this only changes them). The change goes through the layer table, so the plan's own undo sees it.</summary>
+internal sealed class LayerIntentHost : ILayerIntentHost
+{
+	private readonly RhinoDoc _doc;
+
+	public LayerIntentHost(RhinoDoc doc)
+	{
+		_doc = doc;
+	}
+
+	public int SetVisible(string group, bool visible)
+	{
+		Dictionary<string, int> indexOf = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+		for (int i = 0; i < _doc.Layers.Count; i++)
+		{
+			Layer layer = _doc.Layers[i];
+			if (layer != null && !layer.IsDeleted && !string.IsNullOrEmpty(layer.FullPath))
+			{
+				indexOf[layer.FullPath] = i;
+			}
+		}
+		int changed = 0;
+		foreach (LayerGroups.Change change in LayerGroups.Plan(group, visible, indexOf.Keys))
+		{
+			int index = indexOf[change.Path];
+			Layer layer = _doc.Layers[index];
+			if (layer.IsVisible == change.Visible)
+			{
+				continue;
+			}
+			layer.IsVisible = change.Visible;
+			if (_doc.Layers.Modify(layer, index, true))
+			{
+				changed++;
+			}
+		}
+		_doc.Views.Redraw();
+		return changed;
 	}
 }

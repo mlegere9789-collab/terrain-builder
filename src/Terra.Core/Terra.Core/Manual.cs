@@ -15,6 +15,7 @@ public static class Manual
 	{
 		["start-here"] = "start-here",
 		["TerrainHelp"] = "start-here",
+		["TerrainManual"] = "start-here",
 		["tab.data"] = "data",
 		["tab.audit"] = "audit",
 		["tab.area"] = "area",

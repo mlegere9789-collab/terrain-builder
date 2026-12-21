@@ -312,12 +312,19 @@ internal static class PointsCli
 				missingCrs++;
 			}
 			PointBounds value = info.Bounds.Value;
-			Console.WriteLine(FormattableString.Invariant(FormattableStringFactory.Create("{0}: {1}, {2:N0} points, CRS {3}{4}{5}, extent {6:F2},{7:F2} to {8:F2},{9:F2}, z {10:F2}..{11:F2}, {12}, sha256 {13}...", info.Name, info.Format, info.PointCount, (info.Crs.Length > 0) ? info.Crs : ((wktName.Length > 0) ? ("defined in the file by a WKT text without an EPSG code: " + wktName) : "none (the file states none)"), info.CrsAssumed ? " (named by you: the file states none)" : "", (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "", value.MinX, value.MinY, value.MaxX, value.MaxY, value.MinZ, value.MaxZ, info.HasClassification ? "classified" : ("no classification (treated as class " + info.ClasslessAs + ")"), info.Sha256.Substring(0, 16))));
+			string crsText = (info.Crs.Length > 0) ? info.Crs : ((wktName.Length > 0) ? (Localization.French ? ("défini dans le fichier par un texte WKT sans code EPSG : " + wktName) : ("defined in the file by a WKT text without an EPSG code: " + wktName)) : (Localization.French ? "aucun (le fichier n'en indique pas)" : "none (the file states none)"));
+			string classText = info.HasClassification ? (Localization.French ? "classé" : "classified") : (Localization.French ? ("sans classification (traité comme classe " + info.ClasslessAs + ")") : ("no classification (treated as class " + info.ClasslessAs + ")"));
+			string assumed = info.CrsAssumed ? (Localization.French ? " (nommé par vous : le fichier n'en indique pas)" : " (named by you: the file states none)") : "";
+			string vertical = (info.Vertical.Length > 0) ? (" + " + info.Vertical) : "";
+			string pointsLine = Localization.French
+				? FrFormat.Invariant($"{info.Name} : {info.Format}, {info.PointCount:N0} points, SCR {crsText}{assumed}{vertical}, étendue {value.MinX:F2} ; {value.MinY:F2} à {value.MaxX:F2} ; {value.MaxY:F2}, z {value.MinZ:F2}..{value.MaxZ:F2}, {classText}, sha256 {info.Sha256.Substring(0, 16)}...")
+				: FormattableString.Invariant($"{info.Name}: {info.Format}, {info.PointCount:N0} points, CRS {crsText}{assumed}{vertical}, extent {value.MinX:F2},{value.MinY:F2} to {value.MaxX:F2},{value.MaxY:F2}, z {value.MinZ:F2}..{value.MaxZ:F2}, {classText}, sha256 {info.Sha256.Substring(0, 16)}...");
+			Console.WriteLine(pointsLine);
 		}
 		List<AuditItem> list2 = PointCloudAudit.Census(pointCloudSet.Infos.Where((CloudInfo i) => i.LoadError == null).ToList(), new AuditOptions(), hashSet);
 		foreach (AuditItem item in list2)
 		{
-			Console.WriteLine($"{item.Id,-6} {item.Status,-6} {item.Name}: {item.Evidence}");
+			Console.WriteLine($"{item.Id,-6} {item.Status,-6} {(Localization.French ? AuditNamesFr.Of(item.Name) : item.Name)}: {item.Evidence}");
 		}
 		if (missingCrs > 0)
 		{
@@ -337,7 +344,7 @@ internal static class PointsCli
 				Classes = hashSet
 			};
 			PointSet pointSet = pointCloudSet.Read(q);
-			Console.WriteLine(System.FormattableString.Invariant($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box"));
+			Console.WriteLine(Localization.French ? FrFormat.Invariant($"{pointSet.Count:N0} points des classes {string.Join(",", hashSet.OrderBy((int x) => x))} dans la boîte") : System.FormattableString.Invariant($"{pointSet.Count:N0} points of classes {string.Join(",", hashSet.OrderBy((int x) => x))} in the box"));
 		}
 		return (list2.Any((AuditItem i) => i.Status == "BLOCK") || pointCloudSet.Infos.Any((CloudInfo i) => i.LoadError != null)) ? 2 : 0;
 	}

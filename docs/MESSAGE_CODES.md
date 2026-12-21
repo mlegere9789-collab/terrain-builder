@@ -22,6 +22,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1110-1119 | Terra.Intent | M4 natural language: 1110-1119 used |
 | 1120-1139 | Terra.Core, Terra.IO, Terra.Pipeline | audit-fix round (shared by the base libraries): I1120, E1121, W1122, E1124, E1125 used, the rest reserved |
 | 1150-1169 | Terra.Audit, Terra.Core, Terra.Render, Terra.Pipeline, Terra.IO, Terra.Cli, Terra.Flora, Terra.Plants | QC-3 fix round (fix agent F): see the last section |
+| 1170-1189 | Terra.Render | fix round L: I1170 used (the scene format taken from the extension of the file name of `terra render export`), 1171-1189 reserved |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
 | 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, E1405 (latitude not known), I1406 and I1407 (leaf calendar of the tropics) used, 1408-1409 reserved |
@@ -217,7 +218,7 @@ The English and French texts are the templates of `IntentMessages` and are mirro
 |---|---|---|---|
 | W1110 | Warn | The request was not understood well enough to act; nothing was changed. | La demande n'a pas été assez bien comprise pour agir ; rien n'a été modifié. |
 | W1111 | Warn | The request says not to do something; nothing was changed. | La demande dit de ne pas faire quelque chose ; rien n'a été modifié. |
-| E1112 | Block | {0} is not available yet: the {1} module is still being built. | {0} n'est pas encore disponible : le module {1} est en cours de construction. |
+| E1112 | Block | {0} is not available in this session: the {1} tools are not connected here. | {0} n'est pas disponible dans cette session : les outils {1} ne sont pas connectés ici. |
 | W1113 | Warn | The number {0} can be read two ways. | Le nombre {0} peut se lire de deux façons. |
 | E1114 | Block | Nothing suitable is selected: {0}. | Rien de convenable n'est sélectionné : {0}. |
 | I1115 | Info | A plan of {0} step(s) is ready; nothing changes until you confirm. | Un plan de {0} étape(s) est prêt ; rien ne change avant votre confirmation. |
@@ -540,6 +541,14 @@ W1044 (online access is off) is also raised by the single network gate (`Network
 | I1406 | info | A tree keeps its leaves all year near the equator: the cold-winter calendar does not apply (assumption) | `BlockPlanner` |
 | I1407 | info | A tree loses its leaves in the dry months of the rainfall given for a tropical site | `BlockPlanner` |
 | W1158 | warn | The moon is {0} degrees below the horizon: it gives no light and the picture is dark. | `SunPlacing.Apply` (--moon) |
+
+## 1170-1189 fix round L (fix agent L)
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| I1170 | info | The file name of `terra render export --out` ends in .glb, .gltf, .usda or .usdz and no `--format` was given, so the scene is written in the format the extension names. | `RenderCommandLine` (export), `SceneExporter.ChooseFormat` |
+
+Everything else of this round reused existing codes or has no code: the French number formats and plurals of the existing messages (W900-W913 and I900-I903 of the city module, W1058 of the site report, I1089 and I1090 of the render module) changed only their French text, the terrain operations of the natural-language layer answer with the questions and plans of the codes 1110-1119, and the windows that gained Back and Exit have no message.
 
 ## QC-6 fix round (fix agent K): no new code
 

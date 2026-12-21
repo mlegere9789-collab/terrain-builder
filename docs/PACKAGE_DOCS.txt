@@ -23,6 +23,7 @@ ship: PROVENANCE.md
 ship: PROVIDER-NOTICES.md
 ship: RENDER.md
 ship: RHINO_VERIFICATION.md
+ship: RHINO_VERIFICATION.fr.md
 ship: THIRD-PARTY-NOTICES.md
 ship: THIRD-PARTY-NOTICES.AnyPlace.md
 ship: recovered_1.0.0/CRS_ACCURACY.md

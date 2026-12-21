@@ -37,10 +37,8 @@ public sealed class TerrainDo : TerraCommand
 		{
 			lang = Lang.Fr;
 		}
-		IntentEngine engine = new IntentEngine();
-		engine.Registry.RegisterModule(new EnvironmentCommandModule());
-		engine.Registry.RegisterModule(new RenderCommandModule());
-		engine.Registry.RegisterModule(new PlantsCommandModule());
+		// the same registry as "terra do": the site data, plant and render operations are wired to their windows
+		IntentEngine engine = new IntentEngine(OperationRegistry.CreateFull());
 		engine.DiscoverModules();
 		Func<IntentContext> context = () => RhinoIntentScene.Read(doc, Loc.French ? Lang.Fr : Lang.En);
 		IntentSession session = new IntentSession(engine, () => new PluginIntentHost(doc), context);

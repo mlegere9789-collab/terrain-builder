@@ -78,3 +78,36 @@ One plan used another operation than expected (`add three hundred and thirty peo
 ## What was done afterwards, and what it means
 
 General rules were added for those classes (formal imperatives of rotate and move, more cancel phrases, `something` and `anything` as no object, a sun mention with no verb and no time is not a request, rainfall and precipitation as weather words, `lower ... to N m` as an absolute height) and tested with **new** wordings in the dev sets (`lower the building to 12 m`, `cancel this`, `I love the sun`, `show me the rainfall for this site`, `add anything`, `tournez-le de 25 degrés ...`, ...), not with the round-two phrases. **Round two is therefore spent too**: any later score on it measures memory. The honest figure for phrases a stranger might write, from a set the parser had not met, is the one above: **about 89 %** right and **no plan with a wrong value** and none shown as confident where a question or nothing was expected, from a set written by the same agent that wrote the fixes (see the first round's remarks on how optimistic that is). The 14 audit classes were written into the set on purpose, so the share of the *other* phrases (the ordinary mix) is the better estimate of generalisation: 109 of 122 overall, and 13 misses: 12 were a question or nothing where something else was expected (nothing would have been applied), and one was a plan with another operation than expected, shown for confirmation like every plan.
+
+# Round 3 (fix round L): the terrain commands in words and the slots of the three modules
+
+| File | SHA-256 |
+|---|---|
+| `heldout3_en.txt` | `233d5edc4568fd5644c4130a91d1209ad1a57a4bb87cb5b5b7977a2789b3dc5e` |
+| `heldout3_fr.txt` | `6eae1a2dd29dcc1e8d8554dd99cc4135a72a474e7bbdf8975da7fa02e691f11b` |
+
+**Who wrote them, and what that means.** The 64 + 64 phrases were written by the fixer (fix agent L), the same agent that then wrote the operations (`terrain.build`, `terrain.update`, `terrain.audit`, `terrain.verify`, `terrain.contours`, `terrain.export`, `terrain.probe`, `terrain.settings`, `terrain.set`, `terrain.undo`, `terrain.redo`, `terrain.layers`) and the slots of the environment, plants and render operations. They were written from the specification **before** any operation existed and before the parser was run on them, but by the author of the grammar: they share its blind spots. They are not independent. Treat the numbers as optimistic and as a check that the operations behave on a second wording, not as a measure of what other people will type. The independent measure is a set written by someone else; the owner is asked to write one (see below).
+
+Raw first-run output: `docs/INTENT_HELDOUT_ROUND3_RUN.txt`.
+
+## The one run (before any fix of this round's misses)
+
+| Set | Right | Share | Plan with another operation | A question where a plan was expected | Nothing where a plan was expected | Confidently wrong |
+|---|---|---|---|---|---|---|
+| English | 60 of 64 | 93.8 % | 0 | 3 | 1 | 0 |
+| French | 62 of 64 | 96.9 % | 0 | 2 | 0 | 0 |
+| **Both** | **122 of 128** | **95.3 %** | 0 | 5 | 1 | 0 |
+
+The misses, all safe (a question or nothing, never a wrong action):
+
+* `please make the terrain model with a solid base` (asked: "build" or "set" the solid setting?), `undo the terrain build` (build against undo);
+* `show contour lines with an interval of 25 cm` and `montre les courbes de niveau avec une équidistance de 25 cm` (contours against show-the-layer);
+* `recommend plants for alkaline soil` (nothing: "recommend" was not a request opener) and `recommande des plantes pour un sol calcaire` (the material operation took it as a closest-material question).
+
+## What was done afterwards, and what it means
+
+A general rule per class: the settings operation yields to the build operation; the layers operation yields when a spacing or a length is present; the build operation yields to undo and redo; `recommend/suggest/advise` (and the French verbs) open a request; the material operation no longer takes plant and garden words; `display/affiche` are contour verbs. They were tested with **new** wordings (`display the contour lines every 20 cm`, `undo the terrain update`, `suggest plants for a sandy dry garden`, `affiche les courbes avec un intervalle de 50 cm`, ...) in `dev_fixl_en.txt` and `dev_fixl_fr.txt`, never with the held-out phrases. The round-3 sets are **spent**: a later score measures memory. Setting `INTENT_HELDOUT3_OUT=<file>` when running the test `RoundThreeRunWhenAsked` writes a fresh score to that file on request; the normal test run does not run them, and the SHA-256 above is checked by a test, so the files cannot be edited quietly.
+
+**What this does not show.** It does not show that every way of saying these things is understood: the grammar is a rule set, and a phrasing it does not know gives "I did not understand" or a question, never an action. In the first run no negation and no ambiguous request was acted on (0 confidently wrong); the negation and ambiguity phrases in the set (`do not build the terrain`, `never export the terrain`, `don't hide the contours`, `do not render anything` and their French equivalents) did nothing, and the ambiguous ones (`export the terrain` without a format, `hide everything`, a negative exaggeration) asked, as intended.
+
+**Still to do by the owner.** Write 40 or more phrases of your own per language for the terrain commands (`build`, `audit`, `contours`, `export`, `undo`, `hide the trees`, `set the exaggeration to 3`), put them in the same file format (see the header of `heldout3_en.txt`), run `terra do "<phrase>"` on each, and send the misses back. That is the only honest measure.

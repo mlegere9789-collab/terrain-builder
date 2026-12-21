@@ -1923,7 +1923,11 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			SettingRow settingRow = ((item.Path == "Style.Ramp") ? new RampRow(item)
 			{
-				EditRamp = (string? json) => EditRamp?.Invoke(json, DataHeightRange())
+				EditRamp = (string? json) => EditRamp?.Invoke(json, DataHeightRange()),
+				ExitRequested = delegate
+				{
+					Exit();
+				}
 			} : ((item.Path == "Place.Crs") ? new CrsRow(item)
 			{
 				Suggest = () => Terra.City.CityCrsSuggestions.For(_r.Job.Place.Crs, _r.Job.Place.Position, 0.0, 0.0)
@@ -2126,7 +2130,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			SettingsDialog settingsDialog = new SettingsDialog(_r.Job, this, withMore: false);
 			SettingsPanel settingsPanel = settingsDialog.Panel;
-			settingsDialog.ShowModal((Control)(object)this);
+			string leftBy = settingsDialog.ShowModal((Control)(object)this);
 			if (!settingsPanel.Apply(out var changed))
 			{
 				((TextControl)_status).Text = settingsPanel.Error;
@@ -2135,6 +2139,11 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			{
 				LoadAll(_r.Job);
 				Changed();
+			}
+			if (DialogNav.EndsTool(leftBy))
+			{
+				// Exit in the list of settings leaves the wizard too (with the usual question when something changed)
+				Exit();
 			}
 		}
 	}

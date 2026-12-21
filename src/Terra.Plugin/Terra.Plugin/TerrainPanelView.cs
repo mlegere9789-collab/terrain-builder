@@ -357,6 +357,9 @@ public sealed class TerrainPanelView : Panel
 			((Control)val4).Height = 34;
 			AddRow(val3, (Control?)(object)val4);
 		}
+		// "What do you want to do?": the city, trees, lawns, garden, people, sun, site report, pictures, materials and the words command, in two drop-down lists
+		AddRow(val3, (Control?)(object)Heading(Loc.T("tools.title")));
+		AddRow(val3, (Control?)(object)new ToolPickerView(afterBuild: false, Run));
 		TableLayout val5 = new TableLayout
 		{
 			Padding = new Padding(2),

@@ -59,9 +59,14 @@ Every operation has an id, a name and examples in English and French, a list of 
 | AnyPlace | `place.locate`, `place.providers` |
 | Geometry | `geom.rotate_to_peers`, `geom.rotate`, `geom.move`, `geom.scale` |
 | Intent | `meta.undo`, `meta.cancel`, `meta.help` |
+| Terrain | `terrain.build`, `terrain.update`, `terrain.audit`, `terrain.verify`, `terrain.contours`, `terrain.export`, `terrain.probe`, `terrain.settings`, `terrain.set`, `terrain.undo`, `terrain.redo`, `terrain.layers` (`OpsTerrain.cs`; the values are read by `TerrainReader.cs`, checked by `IntentSettings.Validate` with `JobOptions.TrySet`, and the plan runs through `ISettingsIntentHost`, `ITerrainIntentHost` (the command is started with `ScriptLauncher.Defer`, so the command's own prompts are answered by the macro) and `ILayerIntentHost` (`LayerGroups.Plan`: hiding never hides a layer that holds something else)) |
 | Environment | `env.report`, `env.weather`, `env.soil`, `env.hazards`: honest stand-ins in the library; `EnvironmentCommandModule` replaces them with operations that open the site report (`TerrainReport`), and `TerrainDo` registers it because the Environment module is built |
 | Plants | `plants.suggest`, `plants.garden`: stand-ins in the library; `PlantsCommandModule` wires them to `TerrainGarden`, and `TerrainDo` registers it because the Plants module is built |
 | Render | `render.image`, `render.animation`, `render.export`, `render.look`: stand-ins in the library; `RenderCommandModule` wires them to `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene` and `TerrainLook`, and `TerrainDo` registers it because the Render module is built |
+
+### The values (slots) of the module operations
+
+`env.*`, `plants.*` and `render.*` carry what the sentence says into the window or command they open (`ModuleReaders.cs`, applied by `IntentSettings.ForModule`): the place, units, format and number of days for the site report; light, moisture, soil, style, goal, count and place for the plants; width and height (also `4K`, `1920x1080`, `1500 pixels wide`), quality, view (`from above` is the aerial view), kind, frames, format, mode, and the time, date and place read by the sun reader for the render. A value is validated like in the settings list before the plan is shown; an invalid or out-of-range one is refused with its range and nothing is changed. `terra do` (the command line) registers the same modules as `TerrainDo` (`OperationRegistry.CreateFull()`), so both answer alike.
 
 ### Adding the operations of a module that is built later (Environment, Plants, Render: all three are now wired by `EnvironmentCommandModule`, `PlantsCommandModule`, `RenderCommandModule`; the text below is the general way for any later module)
 
@@ -75,7 +80,7 @@ public sealed class EnvIntentModule : IIntentModule
 }
 ```
 
-Each `IntentOperation` gives `Id` (use the id of the stand-in: `env.report`, `env.weather`, `env.soil`, `env.hazards`, `plants.suggest`, `plants.garden`, `render.image`, `render.animation`, `render.export`, `render.look`), `Match` (read the `Clause`: `c.Has("site")`, `c.Quantities`, `c.Dates` ...), `Slots`, and `Plan` (steps whose `Run` asks `host.Service<IYourHost>()`). `TerrainDo` calls `IntentEngine.DiscoverModules()` when it starts: every `IIntentModule` found in the loaded `Terra.*` assemblies is registered, and a real operation **replaces** the stand-in with the same id. A stand-in never replaces a real operation. A build without a module keeps the stand-ins, which recognise the request and answer *"... is not available yet: the Render module is still being built. Nothing was done."*; they do not guess something else.
+Each `IntentOperation` gives `Id` (use the id of the stand-in: `env.report`, `env.weather`, `env.soil`, `env.hazards`, `plants.suggest`, `plants.garden`, `render.image`, `render.animation`, `render.export`, `render.look`), `Match` (read the `Clause`: `c.Has("site")`, `c.Quantities`, `c.Dates` ...), `Slots`, and `Plan` (steps whose `Run` asks `host.Service<IYourHost>()`). `TerrainDo` calls `IntentEngine.DiscoverModules()` when it starts: every `IIntentModule` found in the loaded `Terra.*` assemblies is registered, and a real operation **replaces** the stand-in with the same id. A stand-in never replaces a real operation. A build without a module keeps the stand-ins, which recognise the request and answer *"... is not available in this session: the Render tools are not connected here. Nothing was done."*; they do not guess something else.
 
 ## Plans, undo, questions
 

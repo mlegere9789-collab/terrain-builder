@@ -20,7 +20,7 @@ public static class IntentMessages
 
 	public static Msg E1112(string what, string module)
 	{
-		return new Msg("E1112", Severity.Block, what + " is not available yet: the " + module + " module is still being built.", module, "Nothing was done; the other parts of the request are not affected.");
+		return new Msg("E1112", Severity.Block, what + " is not available in this session: the " + module + " tools are not connected here.", module, "Nothing was done; the other parts of the request are not affected.");
 	}
 
 	public static Msg W1113(string text)

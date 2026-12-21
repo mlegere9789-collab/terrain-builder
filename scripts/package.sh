@@ -99,7 +99,7 @@ find "$OUT" -exec touch -h -d "2026-01-01 00:00:00 UTC" {} +
 echo "== yakcheck and rhicheck"
 $TERRA package check "dist/$YAK" "dist/$RHI"
 echo "== packcheck: the offline folder"
-for f in LICENSE net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md README.fr.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md SHA256SUMS.txt; do
+for f in LICENSE net48/TerrainBuilder.rhp net7.0/TerrainBuilder.rhp net8.0/TerrainBuilder.rhp net48/TerrainBuilder.Gh.gha net7.0/TerrainBuilder.Gh.gha net48/Terra.Core.dll cli/terra.dll README.md README.fr.md THIRD-PARTY-NOTICES.md manual.en.html manual.fr.html manifest.yml docs/MESSAGE_CODES.md docs/PROVIDER-NOTICES.md docs/RHINO_VERIFICATION.md docs/RHINO_VERIFICATION.fr.md SHA256SUMS.txt; do
   [ -f "$OUT/$f" ] || { echo "packcheck: missing $f" >&2; exit 2; }
 done
 for lib in Core Sun Flora Plants Materials Figures City Env AnyPlace Render Intent; do

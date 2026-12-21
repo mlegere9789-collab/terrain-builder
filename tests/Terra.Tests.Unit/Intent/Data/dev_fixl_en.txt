@@ -1,0 +1,105 @@
+# DEV SET OF FIX ROUND L, ENGLISH: phrases written while the terrain operations and the module slots were built (the held-out round 3 is separate and was not run on while this was written). Expected results are what the parser gave, checked by reading each one. Run against OperationRegistry.CreateFull().
+none | construct the terrain now | ACT terrain.build
+none | create the terrain model with a solid block base | ACT terrain.build solid=true
+none | generate a surface-only model | ACT terrain.build solid=false
+none | build the model with the relief exaggerated 4 times | ACT terrain.build exaggeration=4
+none | make the terrain accurate to 2 cm | ACT terrain.build error=0.02
+none | refresh the terrain | ACT terrain.update
+none | rebuild the model from the data | ACT terrain.update
+none | run an audit of my files | ACT terrain.audit
+none | check my data | ACT terrain.audit
+none | verify the model is correct | ACT terrain.verify
+none | check the terrain | ACT terrain.verify
+none | trace contours at 1 m spacing | ACT terrain.contours interval=1
+none | draw the contour lines every 10 metres | ACT terrain.contours interval=10
+none | export the model to obj | ACT terrain.export format=obj
+none | save the terrain as dxf | ACT terrain.export format=dxf
+none | write the terrain as a geotiff | ACT terrain.export format=geotiff
+none | export the model to a Rhino 3dm file | ACT terrain.export format=3dm
+none | what is the altitude here | ACT terrain.probe
+none | set the vertical exaggeration to 1.5 | ACT terrain.set setting=exaggeration value=1.5
+none | set the contour interval to 2 m | ACT terrain.set setting=contour-interval value=2
+none | enable the solid | ACT terrain.set setting=solid value=true
+none | use a stepped base | ACT terrain.set setting=base value=Stepped
+none | switch to the adaptive surface | ACT terrain.set setting=surface value=AdaptiveTin
+none | undo the last Rhino command | ACT terrain.undo
+none | redo that | ACT terrain.redo
+none | show the sections | ACT terrain.layers group=sections visible=true
+none | hide the buildings layer | ACT terrain.layers group=buildings visible=false
+none | hide the spot heights | ACT terrain.layers group=spot-heights visible=false
+none | display the labels | ACT terrain.layers group=labels visible=true
+none | show all layers | ACT terrain.layers group=all visible=true
+none | open the options | ACT terrain.settings
+none | what is the rainfall at Bern | ACT env.weather place=Bern
+none | site report for Kyoto in imperial units | ACT env.report place=Kyoto units=imperial
+none | give me the soil of Nairobi | ACT env.soil place=Nairobi
+none | earthquake risk at Valparaiso | ACT env.hazards place=Valparaiso
+none | plants for a sunny garden | ACT plants.suggest light=full
+none | which plants suit wet shade | ACT plants.suggest light=shade moisture=wet
+none | design a garden of 8 plants with butterflies | ACT plants.garden count=8 goal=Pollinators
+none | render an image at 2560 x 1440 | ACT render.image height=1440 width=2560
+none | render a best quality picture | ACT render.image quality=best
+none | render a panorama | ACT render.image view=panorama
+none | render an image at 9 am on 1 july in Kyoto | ACT render.image date=2026-07-01 place=Kyoto time=09:00
+none | make a year animation of 36 frames | ACT render.animation frames=36 kind=year
+none | export the scene as gltf | ACT render.export format=gltf
+none | use the raytraced look | ACT render.look mode=raytraced
+none | could you build me the terrain | ACT terrain.build
+none | I would like the terrain built as a solid | ACT terrain.build solid=true
+none | make a terrain model, surface only please | ACT terrain.build solid=false
+none | build it with an exaggeration of 2.5 | ACT terrain.build exaggeration=2.5
+none | update the model please | ACT terrain.update
+none | check the files I loaded | ACT terrain.audit
+none | perform an audit | ACT terrain.audit
+none | is the terrain valid? verify it | ACT terrain.verify
+none | draw contours every 2.5 m | ACT terrain.contours interval=2.5
+none | make contour lines | ACT terrain.contours
+none | I want the contours at 50 cm intervals | ACT terrain.contours interval=0.5
+none | export the terrain to PLY | ACT terrain.export format=ply
+none | save the model as 3dm | ACT terrain.export format=3dm
+none | export it as stl | ACT terrain.export format=stl
+none | what altitude is it here | ACT terrain.probe
+none | probe the terrain | ACT terrain.probe
+none | set the contour interval to 5 | ACT terrain.set setting=contour-interval value=5
+none | change the base to plinth | ACT terrain.set setting=base value=Plinth
+none | set the surface to exact grid | ACT terrain.set setting=surface value=ExactGrid
+none | set accuracy to 5 cm | ACT terrain.set setting=accuracy value=0.05
+none | turn the solid on | ACT terrain.set setting=solid value=true
+none | hide the lawns | ACT terrain.layers group=lawns visible=false
+none | show the water | ACT terrain.layers group=water visible=true
+none | hide the sun layer | ACT terrain.layers group=sun visible=false
+none | turn on the footprints | ACT terrain.layers group=footprints visible=true
+none | don't build the terrain | NOP
+none | stop exporting | NOP
+none | undo the build | ACT terrain.undo
+none | undo the last export | ACT terrain.undo
+none | redo the last command | ACT terrain.redo
+none | open the settings window | ACT terrain.settings
+none | give me the weather at Kyoto | ACT env.weather place=Kyoto
+none | what is the climate here | ACT env.weather
+none | site report as text | ACT env.report format=text
+none | is the soil acidic here | ACT env.soil
+none | hazards at Nairobi | ACT env.hazards place=Nairobi
+none | which plants like dry alkaline soil | ACT plants.suggest moisture=dry soil=alkaline
+none | plants for part shade in drifts | ACT plants.suggest light=part style=drifts
+none | design a garden with 20 plants for pollinators in Utrecht | ACT plants.garden count=20 goal=Pollinators place=Utrecht
+none | render an image at 3840 x 2160 in draft quality | ACT render.image height=2160 quality=draft width=3840
+none | render the view from above at noon | ACT render.image time=12:00 view=aerial
+none | render a panorama at night | ACT render.image view=panorama
+none | animate the day in 30 frames | ACT render.animation frames=30 kind=day
+none | make a turntable | ACT render.animation kind=turntable
+none | export the scene as usda | ACT render.export format=usda
+none | real time look raytraced | ACT render.look mode=raytraced
+none | please create the terrain model with a solid base | ACT terrain.build solid=true
+none | show the contours at 1 m intervals | ACT terrain.contours interval=1
+none | display the contour lines every 20 cm | ACT terrain.contours interval=0.2
+none | undo the terrain update | ACT terrain.undo
+none | undo the export | ACT terrain.undo
+none | suggest plants for a sandy dry garden | ACT plants.suggest moisture=dry
+none | recommend plants for acid soil | ACT plants.suggest soil=acid
+none | give me the elevation here | ACT terrain.probe
+none | tell me the height at this point | ACT terrain.probe
+none | suggest plants for a dry acid soil in full sun | ACT plants.suggest light=full moisture=dry soil=acid
+none | site report for Quito in metric | ACT env.report place=Quito units=metric
+none | render 4K from above at 15:00 on June 21 in Reykjavik | ACT render.image date=2026-06-21 place=Reykjavik time=15:00 view=aerial width=3840
+none | undo the last terrain step | ACT terrain.undo

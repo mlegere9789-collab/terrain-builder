@@ -579,7 +579,7 @@ internal static class Cli
 			Console.WriteLine(item.Key);
 			foreach (IngestItem item2 in item.OrderBy<IngestItem, string>((IngestItem i) => i.Path, StringComparer.Ordinal))
 			{
-				Console.WriteLine(System.FormattableString.Invariant($"   {item2.Kind,-10} {Path.GetFileName(item2.Path)}  (") + ((double)item2.Bytes / 1000000.0).ToString("F2", Terra.Core.FrFormat.RunCulture) + (Localization.French ? " Mo" : " MB") + System.FormattableString.Invariant($")  {item2.Note}"));
+				Console.WriteLine(System.FormattableString.Invariant($"   {Terra.IO.IngestNotes.KindName(item2.Kind, Localization.French),-10} {Path.GetFileName(item2.Path)}  (") + ((double)item2.Bytes / 1000000.0).ToString("F2", Terra.Core.FrFormat.RunCulture) + (Localization.French ? " Mo" : " MB") + System.FormattableString.Invariant($")  {Terra.IO.IngestNotes.ForDisplay(item2.Note, Localization.French)}"));
 			}
 		}
 		Console.WriteLine();

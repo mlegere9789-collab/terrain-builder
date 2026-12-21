@@ -345,7 +345,7 @@ public sealed class CityExportOp : IntentOperation
 		}
 		bool cityNoun = c.Has("city", "ville", "buildings", "batiments");
 		bool cityOnlyFormat = fmt == "cityjson" || fmt == "ifc" || fmt == "dxf";
-		if (!cityNoun && !cityOnlyFormat || c.Has("scene") || c.Has("report", "rapport"))
+		if (!cityNoun && !cityOnlyFormat || !cityNoun && TW.Noun(c) || c.Has("scene") || c.Has("report", "rapport"))
 		{
 			return null;
 		}

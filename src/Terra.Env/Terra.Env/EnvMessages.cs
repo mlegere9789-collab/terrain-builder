@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using Terra.Core;
 
@@ -105,7 +106,7 @@ public static class EnvMessages
 				return firstGroupOverride;
 			}
 			Group g = match.Groups["n" + x.Groups[1].Value];
-			return g.Success ? g.Value : x.Value;
+			return g.Success ? FrFormat.FromInvariantNumber(g.Value) : x.Value;
 		});
 	}
 
@@ -145,6 +146,11 @@ public static class EnvMessages
 						topic = word;
 						evidence = word;
 					}
+				}
+				if (m.Code == "W1058")
+				{
+					// "elevation, weather, soil": the list of the missing parts is written with the French names of the topics, not the English ids
+					topic = string.Join(", ", match.Groups["n0"].Value.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries).Select(id => fr.TryGetValue("env.topic." + id, out string word) ? word : id));
 				}
 				text = Fill(frTemplate, match, topic);
 				if (fr.TryGetValue("msg." + m.Code + ".fix" + sfx, out string ff) && ff.Length > 0)

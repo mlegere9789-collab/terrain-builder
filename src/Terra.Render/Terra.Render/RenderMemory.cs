@@ -151,6 +151,13 @@ public static class RenderMemory
 		return RenderInputMessages.E1156(Describe(need), Describe(have), LargestWidth(plan, hdr));
 	}
 
+	/// <summary>"640 Mo", "5,6 Go" for a French reader (the units of the French text of the product), "640 MB", "5.6 GB" otherwise.</summary>
+	public static string Describe(long bytes, bool french)
+	{
+		string text = Describe(bytes);
+		return french ? FrFormat.FromInvariantNumber(text.Substring(0, text.Length - 3)) + (text.EndsWith("GB", StringComparison.Ordinal) ? " Go" : " Mo") : text;
+	}
+
 	/// <summary>"640 MB", "5.6 GB".</summary>
 	public static string Describe(long bytes)
 	{

@@ -50,10 +50,10 @@ public static class PointCloudAudit
 				list.Add(new AuditItem("A-02", "CRS: " + item3.Name, "BLOCK", Bi.T("unrecognized " + item3.Crs + ": not in the CRS library", "système " + item3.Crs + " non reconnu : il n'est pas dans la bibliothèque"), Messages.E201(item3.Name + ": " + item3.Crs)));
 				break;
 			case SourceCrsStatus.NotMetric:
-				list.Add(new AuditItem("A-02", "CRS: " + item3.Name, "BLOCK", Bi.T(ModelCrs.Describe(item3.Crs) + " is not a plane in metres", ModelCrs.Describe(item3.Crs) + " n'est pas un plan en mètres"), PolicyMessages.E207(item3.Crs, item3.Name)));
+				list.Add(new AuditItem("A-02", "CRS: " + item3.Name, "BLOCK", Bi.T(ModelCrs.Describe(item3.Crs) + " is not a plane in metres", Terra.Core.FrenchPhrases.CrsName(ModelCrs.Describe(item3.Crs)) + " n'est pas un plan en mètres"), PolicyMessages.E207(item3.Crs, item3.Name)));
 				break;
 			case SourceCrsStatus.KnownOther:
-				list.Add(new AuditItem("A-02", "CRS: " + item3.Name, "INFO", Bi.T(ModelCrs.Describe(item3.Crs) + ": known to the CRS library", ModelCrs.Describe(item3.Crs) + " : connu de la bibliothèque"), PolicyMessages.I1120(ModelCrs.Describe(item3.Crs), item3.Name)));
+				list.Add(new AuditItem("A-02", "CRS: " + item3.Name, "INFO", Bi.T(ModelCrs.Describe(item3.Crs) + ": known to the CRS library", Terra.Core.FrenchPhrases.CrsName(ModelCrs.Describe(item3.Crs)) + " : connu de la bibliothèque"), PolicyMessages.I1120(ModelCrs.Describe(item3.Crs), item3.Name)));
 				break;
 			}
 		}
@@ -100,7 +100,7 @@ public static class PointCloudAudit
 			double num = ((j.MinZ > 3200.0) ? (spec / 2.0) : spec);
 			string value = string.Join("; ", from i in Enumerable.Range(0, 256)
 				where j.ByClass[i] > 0
-				select System.FormattableString.Invariant($"{i} {PointMessages.ClassName(i)}: {j.ByClass[i]:N0} ({F(100.0 * (double)j.ByClass[i] / (double)Math.Max(1L, j.Total), 1)}%, {F((double)j.ByClass[i] / Math.Max(1E-09, j.AreaM2))}/m2)"));
+				select FrFormat.ForRun($"{i} {PointMessages.ClassName(i)}: {j.ByClass[i]:N0} ({F(100.0 * (double)j.ByClass[i] / (double)Math.Max(1L, j.Total), 1)}{(Localization.French ? "\u00a0%" : "%")}, {F((double)j.ByClass[i] / Math.Max(1E-09, j.AreaM2))}/m2)"));
 			long num2 = selected.Sum((int i) => (i < 0 || i >= 256) ? 0 : j.ByClass[i]);
 			string evidence = Localization.French ? Terra.Core.FrFormat.Invariant($"{j.Total:N0} points sur {j.AreaM2:N0} m2 = {F(j.PointsPerM2)} points/m2 ; premiers retours (impulsions) {j.FirstReturns:N0} = {F(j.PulsesPerM2)} impulsions/m2{((num > 0.0) ? $" (spécification {F(num, 0)} par m2 [S1])" : "")} ; classes choisies ({text}) : {num2:N0} points = {F((double)num2 / Math.Max(1E-09, j.AreaM2))}/m2 ; retenus {j.Withheld:N0} ; classes : {value}") : System.FormattableString.Invariant($"{j.Total:N0} points over {F(j.AreaM2, 0)} m2 = {F(j.PointsPerM2)} points/m2; first returns (pulses) {j.FirstReturns:N0} = {F(j.PulsesPerM2)} pulses/m2{((num > 0.0) ? $" (specification {F(num, 0)} per m2 [S1])" : "")}; selected classes ({text}): {num2:N0} points = {F((double)num2 / Math.Max(1E-09, j.AreaM2))}/m2; withheld {j.Withheld:N0}; classes: {value}");
 			Msg message = null;

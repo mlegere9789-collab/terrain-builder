@@ -9,6 +9,6 @@ public static class Bi
 {
 	public static string T(string english, string french)
 	{
-		return Localization.French ? french : english;
+		return Localization.French ? Plurals.Resolve(french, true) : english;
 	}
 }

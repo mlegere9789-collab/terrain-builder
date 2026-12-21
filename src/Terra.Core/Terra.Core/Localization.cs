@@ -61,6 +61,7 @@ public static class Localization
 
 	public static string F(string key, params object[] args)
 	{
-		return Plurals.Resolve(string.Format(CultureInfo.CurrentCulture, T(key), args), French);
+		// the numbers of a sentence follow the language of the run (French: "110\u00a0000", "1,8"; English: "110,000", "1.8") and never the culture of the computer
+		return Plurals.Resolve(string.Format(FrFormat.RunCulture, T(key), args), French);
 	}
 }

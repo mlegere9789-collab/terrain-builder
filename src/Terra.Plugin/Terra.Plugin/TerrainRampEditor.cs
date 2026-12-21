@@ -72,7 +72,7 @@ public sealed class TerrainRampEditor : TerraCommand
 			return (Result)3;
 		}
 		string text = ((Dialog<string>)(object)new RampEditorDialog(start, zmin, zmax)).ShowModal((Control)(object)RhinoEtoApp.MainWindow);
-		if (text != null)
+		if (text != null && !RampEditorDialog.IsExit(text))
 		{
 			job.Style.CustomRampJson = text;
 			TerraPlugin.Instance.SaveDefaults(job);

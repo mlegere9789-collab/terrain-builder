@@ -162,10 +162,10 @@ public class OperationRegistryTests
 		ParseResult r = e.Parse("render an image", ctx);
 		Assert.Equal(Decision.Unavailable, r.Decision);
 		Bilingual text = e.UnavailableText(r);
-		Assert.Contains("not available yet", text.En);
+		Assert.Contains("not available in this session", text.En);
 		Assert.Contains("Render", text.En);
 		Assert.Contains("Nothing was done", text.En);
-		Assert.Contains("pas encore disponible", text.Fr);
+		Assert.Contains("pas disponible dans cette session", text.Fr);
 		Assert.Contains("Rien n'a été fait", text.Fr);
 		Assert.Equal("E1112", r.Code);
 	}
@@ -539,8 +539,8 @@ public class PlanAndSessionTests
 		Assert.Equal(ViewKind.Info, v.Kind);
 		Assert.Contains("Plant trees", v.Message.En);
 		Assert.Contains("Planter des arbres", v.Message.Fr);
-		Assert.Contains("(not available yet)", v.Message.En);
-		Assert.Contains("(pas encore disponible)", v.Message.Fr);
+		Assert.Contains("(not available in this session)", v.Message.En);
+		Assert.Contains("(pas disponible dans cette session)", v.Message.Fr);
 		SessionView t = s.Submit("help me with trees");
 		Assert.Contains("Plant trees", t.Message.En);
 		Assert.DoesNotContain("Add a person", t.Message.En);

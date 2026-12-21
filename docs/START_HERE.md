@@ -93,7 +93,7 @@ The *Level* list in the wizard header (**Beginner**, **Standard**, **Expert**) d
 
 ## 6. The main jobs
 
-The plug-in has many commands. You need only a few of them. The manual (`TerrainHelp`) lists every one; this table is the map. Each job names the steps of `docs/RHINO_VERIFICATION.md` that check it.
+The plug-in has many commands. You need only a few of them. The manual (`TerrainHelp`) lists every one; this table is the map. Each job names the steps of `docs/RHINO_VERIFICATION.md` that check it (the same list in French, with the same step numbers, is `docs/RHINO_VERIFICATION.fr.md`).
 
 | I want to... | Commands | Needs | Checked by |
 |---|---|---|---|
@@ -113,7 +113,7 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 | Pictures and 3D scene files | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` | a model, a place and a moment | RN-1 to RN-25 |
 | A site report (weather, climate, soil, hazards) | `TerrainReport`, `TerrainEnvCache` | a place; the internet only if you allow it | EV-1 to EV-18 |
 | Say it in words | `TerrainDo` | nothing | IN-1 to IN-25 |
-| Settings and help | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | nothing | CO-13, CO-52 |
+| Settings and help | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp` (or `TerrainManual`, the same command), `TerrainReleaseNotes` | nothing | CO-13, CO-52 |
 | More control, when you are ready | `TerrainOrigin`, `TerrainHeights`, `TerrainZones`, `TerrainBreakLines`, `TerrainFootprint`, `TerrainCompare`, `TerrainDeviation`, `TerrainRecolor`, `TerrainRampEditor`, `TerrainRampCheck`, `TerrainColourVision`, `TerrainLock`, `TerrainUnlock` | a terrain you built | CO-31 to CO-43 |
 | Check the install | `TerrainAbout`, `TerrainSelfTest`, `TerrainDiagnose`, `TerrainTutorial` | nothing | CO-1, CO-5, CO-8, CO-21 |
 
@@ -248,7 +248,7 @@ You are testing the Rhino layer, which nobody has run before (part 1). You do no
 
 ### 13.2 What to run
 
-Open `docs/RHINO_VERIFICATION.md`. It is the master list and this guide does not repeat it. Do in this order:
+Open `docs/RHINO_VERIFICATION.md` (the same list in French is `docs/RHINO_VERIFICATION.fr.md`, with the same step numbers). It is the master list and this guide does not repeat it. Do in this order:
 
 1. **The smoke test** (about 40 minutes): CO-1, CO-5, CO-7, CO-9, CO-10, AP-2, FL-4, MA-2, SU-3 and RN-3, in that order. Each step says exactly what to click, what you should see, and what to send back.
 2. **On Windows with App Control**, CO-20 to CO-23, even if nothing seemed wrong.

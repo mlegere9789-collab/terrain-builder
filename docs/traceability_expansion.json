@@ -6494,6 +6494,160 @@
     "Terra.Tests.FixJ.FixJTests.TheSetsHaveThirtyPhrasesEachAndRotateOverPlaces",
     "Terra.Tests.FixJ.FixJTests.DevReport"
    ]
+  },
+  {
+   "id": "FFIXL-01",
+   "module": "FIX-L",
+   "feature": "S2 / 8.1 / M101.c: the dockable panel has a group and plain-named buttons for the city, materials, trees and garden, people and animals, sun, site report, render and the words command; a two-drop-down tool picker (panel and the finish card of the wizard) starts them; decisions are headless",
+   "tests": [
+    "Terra.Tests.FixL.FixLUiTests.ThePanelHasAGroupForEveryModuleWithPlainNamesInBothLanguages",
+    "Terra.Tests.FixL.FixLUiTests.EveryCommandOfThePanelIsARegisteredCommandOfThePlugIn",
+    "Terra.Tests.FixL.FixLUiTests.ThePickerChoosesByPositionAndNeverStartsAStrayChoice",
+    "Terra.Tests.FixL.FixLUiTests.TheFinishCardOffersWhatToAddToTheTerrainInThisOrder",
+    "Terra.Tests.FixL.FixLUiTests.ThePanelAndTheFinishCardUseThePickerAndTheCardScrollsAndIsClampedToTheScreen"
+   ]
+  },
+  {
+   "id": "FFIXL-02",
+   "module": "FIX-L",
+   "feature": "S2 / 8.1: every single-page window (material, settings list, place search, ramp editor, result card) offers Back and Exit, long ones scroll, and the callers read Back and Exit the way the windows return them",
+   "tests": [
+    "Terra.Tests.FixL.FixLUiTests.DialogNavNamesTheWaysOutAndTreatsAnythingUnknownAsBack",
+    "Terra.Tests.FixL.FixLUiTests.EverySinglePageWindowOffersBackAndExitAndNotOnlyCloseOrCancel",
+    "Terra.Tests.FixL.FixLUiTests.TheCallersReadBackAndExitTheWayTheWindowsReturnThem",
+    "Terra.Tests.FixL.FixLUiTests.TheWindowGuardOfTheUiLibraryStillCoversEveryDialogAndTheTextsAreInBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXL-03",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: the core terrain operations in words (build, update, audit, verify, contours, export, probe, settings, set, undo, redo, layers) with slots, English and French, registered with examples that are understood",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.EveryTerrainOperationIsRegisteredWithExamplesInBothLanguagesAndEachExampleIsUnderstood",
+    "Terra.Tests.FixL.FixLIntentTests.TheTerrainOperationsReadTheirValues",
+    "Terra.Tests.FixL.FixLIntentTests.TwoRequestsForTheSameCommandAreOneStep",
+    "Terra.Tests.FixL.FixLIntentTests.RhinosOwnUndoAndTheUndoOfTheLastPlanDoNotCollide",
+    "Terra.Tests.FixL.FixLIntentTests.TheCommandsOfTheOtherModulesAreNotTakenByTheTerrain",
+    "Terra.Tests.FixL.FixLIntentTests.TheRhinoShellOfTheNewHostsIsInThePlugInAndTheOperationsAreInTheHelp"
+   ]
+  },
+  {
+   "id": "FFIXL-04",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: negation asks nothing into action, ambiguity and impossible values ask and never act",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.ARefusalNeverActs",
+    "Terra.Tests.FixL.FixLIntentTests.AnAmbiguousOrImpossibleValueAsksAndNeverActs"
+   ]
+  },
+  {
+   "id": "FFIXL-05",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: environment, plants and render operations carry their values (place, units, time, date, size, view, light, moisture, soil, count) into the window or command; real in the full registry, honest stand-ins in the default one, stale wording gone",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.TheModuleOperationsAreRealInTheFullRegistryAndStandInsInTheDefaultOne",
+    "Terra.Tests.FixL.FixLIntentTests.TheStaleWordingIsGoneAndASessionWithoutTheModuleSaysItHonestly",
+    "Terra.Tests.FixL.FixLIntentTests.TheModuleOperationsCarryTheirValuesInsteadOfDroppingThem",
+    "Terra.Tests.FixL.FixLIntentTests.TheSizeTheTimeAndThePlaceOfARenderReachTheSettingsTheWindowOpensWith",
+    "Terra.Tests.FixL.FixLIntentTests.TheSiteReportOpensForTheChosenPlaceAndUnits",
+    "Terra.Tests.FixL.FixLIntentTests.ThePlantSettingsReceiveTheLightTheGoalTheStyleAndTheCount",
+    "Terra.Tests.FixL.FixLIntentTests.EverySettingTheSlotsCanProduceIsAcceptedByTheSettingsRulesAndTheMappingHasNoDeadPath",
+    "Terra.Tests.FixL.FixLIntentTests.ThePlantChoicesOfTheMappingAreTheOnesOfThePlantTools"
+   ]
+  },
+  {
+   "id": "FFIXL-06",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: the plans of the terrain operations apply settings, start the command with its answers, change layers by group and never hide a layer that holds other things",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.BuildPutsItsValuesIntoTheSettingsThenStartsTheCommand",
+    "Terra.Tests.FixL.FixLIntentTests.ExactSurfaceKeepsEveryPointAndZeroError",
+    "Terra.Tests.FixL.FixLIntentTests.ContoursAndExportPassTheirAnswersToTheCommand",
+    "Terra.Tests.FixL.FixLIntentTests.ChangingASettingSavesItAndStartsNothing",
+    "Terra.Tests.FixL.FixLIntentTests.LayersAreShownAndHiddenByGroup",
+    "Terra.Tests.FixL.FixLIntentTests.TheLayerGroupsPickTheLayersOfTheGroupAndNeverHideWhatHoldsOtherThings",
+    "Terra.Tests.FixL.FixLIntentTests.TheMacrosAreTheCommandsOfThePlugInThatExist"
+   ]
+  },
+  {
+   "id": "FFIXL-07",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: `terra do` (command line) and TerrainDo use the same full registry with the Environment, Plants and Render modules",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.TheWordsCommandAndTheCommandLineUseTheSameFullRegistry",
+    "Terra.Tests.FixL.FixLIntentTests.TheCommandLineKnowsTheEnvironmentPlantsAndRenderModulesLikeTheWordsCommand"
+   ]
+  },
+  {
+   "id": "FFIXL-08",
+   "module": "FIX-L",
+   "feature": "M4.b / ADD4: held-out round 3 (written by the fixer): frozen by SHA-256, well formed, new, its one run recorded; dev sets of round L all right and nothing confidently wrong; earlier dev sets still pass",
+   "tests": [
+    "Terra.Tests.FixL.FixLIntentTests.TheRoundThreeHeldOutSetsAreFrozenWellFormedAndNewAndTheirOneRunIsRecorded",
+    "Terra.Tests.FixL.FixLIntentTests.RoundThreeRunWhenAsked",
+    "Terra.Tests.FixL.FixLIntentTests.TheRoundLDevSetsAreAllRightAndNothingIsConfidentlyWrong",
+    "Terra.Tests.FixL.FixLIntentTests.TheEarlierDevSetsStillPassWithTheNewOperationsRegistered"
+   ]
+  },
+  {
+   "id": "FFIXL-09",
+   "module": "FIX-L",
+   "feature": "8.4d / Y-04: every French-capable command-line output is French in numbers, units and words (run with --lang fr on real fixtures); English keeps its format and fixes its own plurals",
+   "tests": [
+    "Terra.Tests.FixL.FixLFrenchTests.EveryFrenchCapableOutputOfTheCommandLineIsFrenchInNumbersAndWords",
+    "Terra.Tests.FixL.FixLFrenchTests.TheEnglishRunsKeepTheirEnglishFormatAndFixTheirOwnPlurals",
+    "Terra.Tests.FixL.FixLFrenchTests.TheMissingPartsOfTheSiteReportAreNamedInFrenchWithTheirTopicWords",
+    "Terra.Tests.FixL.FixLFrenchTests.TheIngestNotesAreFrenchForAPersonAndStayEnglishForTheProgram"
+   ]
+  },
+  {
+   "id": "FFIXL-10",
+   "module": "FIX-L",
+   "feature": "8.4d / Y-04: French plural marks and numbers inside messages: plural marks follow the number before them, catalog marks are well formed, known English fragments (units, class plans) are translated with French numbers, sentences use the language of the run and not the culture of the computer",
+   "tests": [
+    "Terra.Tests.FixL.FixLFrenchTests.ThePluralMarksFollowTheNumberBeforeThemInBothLanguages",
+    "Terra.Tests.FixL.FixLFrenchTests.TheFrenchOfTheKnownEnglishFragmentsKeepsItsNumbers",
+    "Terra.Tests.FixL.FixLFrenchTests.TheNumbersOfAMessageAreWrittenTheFrenchWayInTheFrenchSentence",
+    "Terra.Tests.FixL.FixLFrenchTests.TheSentencesOfTheLanguageOfTheRunFormatTheirNumbersWithoutTheCultureOfTheComputer",
+    "Terra.Tests.FixL.FixLFrenchTests.TheFrenchPluralMarksOfTheCatalogAreWellFormed"
+   ]
+  },
+  {
+   "id": "FFIXL-11",
+   "module": "FIX-L",
+   "feature": "S3: RHINO_VERIFICATION.fr.md has the same steps in the same order with the same commands and shape, is listed in START_HERE, PACKAGE_DOCS.txt and package.sh; CO-63..CO-66 are in both guides",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TheFrenchVerificationGuideHasTheSameStepsInTheSameOrderWithTheSameCommandsAndShape",
+    "Terra.Tests.FixL.FixLDocsTests.TheFrenchVerificationGuideIsListedInThePackageDocumentsAndCopiedByThePackageScript",
+    "Terra.Tests.FixL.FixLDocsTests.TheNewVerificationStepsOfThisRoundAreInBothGuides"
+   ]
+  },
+  {
+   "id": "FFIXL-12",
+   "module": "FIX-L",
+   "feature": "S3: TerrainManual is a registered command that runs the same as TerrainHelp and is documented; every Terrain* name in the shipped docs and manuals is a registered command",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TerrainManualIsARegisteredCommandThatRunsTheSameAsTerrainHelpAndIsDocumented",
+    "Terra.Tests.FixL.FixLDocsTests.EveryTerrainNameInTheShippedDocumentsAndManualsIsARegisteredCommand"
+   ]
+  },
+  {
+   "id": "FFIXL-13",
+   "module": "FIX-L",
+   "feature": "Finding 5: `terra render export` takes the format from the file extension when --format is absent and says what it wrote",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TheExtensionOfTheFileNameDecidesTheSceneFormatWhenNoFormatIsGiven",
+    "Terra.Tests.FixL.FixLDocsTests.RenderExportWritesWhatTheExtensionAsksForAndSaysSo"
+   ]
+  },
+  {
+   "id": "FFIXL-14",
+   "module": "FIX-L",
+   "feature": "Finding 6 and message codes: the recovered FEATURE_STATUS.md says at the top that it is not the status of this tree; the codes 1170-1189 of this round are documented in their range",
+   "tests": [
+    "Terra.Tests.FixL.FixLDocsTests.TheRecoveredFeatureStatusSaysAtTheTopThatItIsNotTheStatusOfThisTree",
+    "Terra.Tests.FixL.FixLDocsTests.TheMessageCodesOfThisRoundAreDocumentedAndInTheirRange"
+   ]
   }
  ]
 }

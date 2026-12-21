@@ -50,10 +50,10 @@ public static class Auditor
 				Add("A-02", "CRS: " + item.Name, "BLOCK", Bi.T("unrecognized " + item.Grid.Horizontal + ": not in the CRS library", "système " + item.Grid.Horizontal + " non reconnu : il n'est pas dans la bibliothèque"), Messages.E201(item.Name + ": " + item.Grid.Horizontal));
 				break;
 			case SourceCrsStatus.NotMetric:
-				Add("A-02", "CRS: " + item.Name, "BLOCK", Bi.T(ModelCrs.Describe(item.Grid.Horizontal) + " is not a plane in metres", ModelCrs.Describe(item.Grid.Horizontal) + " n'est pas un plan en mètres"), PolicyMessages.E207(item.Grid.Horizontal, item.Name));
+				Add("A-02", "CRS: " + item.Name, "BLOCK", Bi.T(ModelCrs.Describe(item.Grid.Horizontal) + " is not a plane in metres", Terra.Core.FrenchPhrases.CrsName(ModelCrs.Describe(item.Grid.Horizontal)) + " n'est pas un plan en mètres"), PolicyMessages.E207(item.Grid.Horizontal, item.Name));
 				break;
 			case SourceCrsStatus.KnownOther:
-				Add("A-02", "CRS: " + item.Name, "INFO", Bi.T(ModelCrs.Describe(item.Grid.Horizontal) + ": known to the CRS library; basis: " + item.Header?.CrsBasis, ModelCrs.Describe(item.Grid.Horizontal) + " : connu de la bibliothèque ; base : " + item.Header?.CrsBasis), PolicyMessages.I1120(ModelCrs.Describe(item.Grid.Horizontal), item.Name));
+				Add("A-02", "CRS: " + item.Name, "INFO", Bi.T(ModelCrs.Describe(item.Grid.Horizontal) + ": known to the CRS library; basis: " + item.Header?.CrsBasis, Terra.Core.FrenchPhrases.CrsName(ModelCrs.Describe(item.Grid.Horizontal)) + " : connu de la bibliothèque ; base : " + item.Header?.CrsBasis), PolicyMessages.I1120(ModelCrs.Describe(item.Grid.Horizontal), item.Name));
 				break;
 			}
 		}

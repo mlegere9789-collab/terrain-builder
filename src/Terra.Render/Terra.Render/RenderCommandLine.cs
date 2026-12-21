@@ -38,7 +38,8 @@ public static class RenderCommandLine
 		public bool Snow = true;
 		public string Out = "";
 		public string Hdr = "";
-		public string Format = "gltf";
+		/// <summary>Empty until --format is given: then the extension of --out decides (scene.glb writes a GLB), and glTF is the default only when the extension says nothing.</summary>
+		public string Format = "";
 		public bool Lod;
 		public int Frames = 24;
 		public double Fps = 24.0;
@@ -54,7 +55,13 @@ public static class RenderCommandLine
 		{
 			s = s.Replace("{" + i.ToString(CultureInfo.InvariantCulture) + "}", Convert.ToString(a[i], CultureInfo.InvariantCulture));
 		}
-		return s;
+		return Plurals.Resolve(s, Localization.French);
+	}
+
+	/// <summary>A number written with the invariant format, in the number format of the language of the run ("47.37" is "47,37" in French).</summary>
+	private static string Num(string invariantNumber)
+	{
+		return Localization.French ? FrFormat.FromInvariantNumber(invariantNumber) : invariantNumber;
 	}
 
 	private static double D(string s, string name)
@@ -285,10 +292,10 @@ public static class RenderCommandLine
 			return;
 		}
 		ScenePlace p = scene.Place;
-		o.WriteLine(T("render.cli.placeUsed", Rm.Inv(p.Latitude, "0.####"), Rm.Inv(p.Longitude, "0.####"), T("render.cli.basis." + (p.Basis == "model" ? "model" : "typed")), p.TimeZone, p.Local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)));
+		o.WriteLine(T("render.cli.placeUsed", Num(Rm.Inv(p.Latitude, "0.####")), Num(Rm.Inv(p.Longitude, "0.####")), T("render.cli.basis." + (p.Basis == "model" ? "model" : "typed")), p.TimeZone, p.Local.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)));
 		if (HasMoon(scene))
 		{
-			o.WriteLine(T("render.cli.moon", Rm.Inv(p.MoonAzimuthDeg, "0"), Rm.Inv(p.MoonElevationDeg, "0.#"), Rm.Inv(p.MoonIlluminatedFraction * 100.0, "0")));
+			o.WriteLine(T("render.cli.moon", Rm.Inv(p.MoonAzimuthDeg, "0"), Num(Rm.Inv(p.MoonElevationDeg, "0.#")), Rm.Inv(p.MoonIlluminatedFraction * 100.0, "0")));
 		}
 	}
 
@@ -338,7 +345,7 @@ public static class RenderCommandLine
 	private static string Phrase(double seconds)
 	{
 		RenderEstimator.Describe(seconds, out string unit, out double v);
-		return T("render.time." + unit, Rm.Inv(v, "0.#"));
+		return T("render.time." + unit, Num(Rm.Inv(v, "0.#")));
 	}
 
 	private static int Modes(Args a, TextWriter o)
@@ -436,7 +443,7 @@ public static class RenderCommandLine
 		}
 		PrintPlace(scene, o);
 		o.WriteLine(T("render.cli.estimate", Phrase(RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
-		o.WriteLine(T("render.cli.memory", RenderMemory.Describe(RenderMemory.Bytes(plan, a.Hdr.Length > 0))));
+		o.WriteLine(T("render.cli.memory", RenderMemory.Describe(RenderMemory.Bytes(plan, a.Hdr.Length > 0), Localization.French)));
 		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);
@@ -466,7 +473,12 @@ public static class RenderCommandLine
 		List<Msg> msgs = new List<Msg>();
 		RenderScene scene = SceneOf(a, plan, msgs);
 		PrintPlace(scene, o);
-		SceneExporter.Result r = SceneExporter.Export(scene, a.Format, a.Out, a.Lod, plan.TriangleBudget);
+		string format = SceneExporter.ChooseFormat(a.Format, a.Out, out bool fromExtension);
+		if (fromExtension)
+		{
+			msgs.Add(RenderMessages.I1170(format, Path.GetExtension(a.Out)));
+		}
+		SceneExporter.Result r = SceneExporter.Export(scene, format, a.Out, a.Lod, plan.TriangleBudget);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);
 		if (!r.Ok)

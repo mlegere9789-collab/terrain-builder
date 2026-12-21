@@ -271,6 +271,11 @@ public sealed class MaterialApplyOp : IntentOperation
 		{
 			return null;
 		}
+		if (c.Has("plants", "plant", "plantes", "plante", "garden", "gardens", "jardin", "jardins", "flowers", "fleurs") || c.Has("settings", "setting", "options", "reglages", "reglage", "parametres") || c.Has("build", "construct", "construis", "construire", "create", "generate", "cree", "genere") && c.Has("terrain", "relief", "maquette"))
+		{
+			// "open the settings window", "build the terrain with a solid block base": commands of the terrain, not a material
+			return null;
+		}
 		MaterialIntent it = MaterialBridge.Parse(c);
 		if (it.Op != MaterialOp.Apply && !(it.Op == MaterialOp.Clarify && it.Candidates.Count > 1 && string.IsNullOrEmpty(it.Tint)))
 		{
@@ -557,7 +562,7 @@ public sealed class MaterialListOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		if (!c.Has("material", "materials", "materiau", "materiaux", "matiere", "matieres", "options", "catalogue", "catalog", "library", "bibliotheque") || !c.Has("list", "liste", "lister", "show", "montre", "montrer", "affiche", "afficher", "what", "which", "quels", "quelles"))
+		if (!(c.Has("material", "materials", "materiau", "materiaux", "matiere", "matieres", "catalogue", "catalog", "library", "bibliotheque") || c.Has("options") && c.Has("what", "which", "quels", "quelles")) || !c.Has("list", "liste", "lister", "show", "montre", "montrer", "affiche", "afficher", "what", "which", "quels", "quelles"))
 		{
 			return null;
 		}
@@ -667,7 +672,7 @@ public sealed class MetaUndoOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		if (!OpHelp.HasAny(c, Lex.VerbUndo) || c.Has("material", "materials", "materiau", "matiere") || c.Toks.Count > 5)
+		if (!OpHelp.HasAny(c, Lex.VerbUndo) || c.Has("material", "materials", "materiau", "matiere") || c.Toks.Count > 5 || TerrainUndoOp.Targets(c))
 		{
 			return null;
 		}
@@ -795,7 +800,7 @@ public static class HelpText
 				sb.Append("  - ").Append(op.Name.Get(lang));
 				if (op.Availability == Availability.NotYet)
 				{
-					sb.Append(fr ? " (pas encore disponible)" : " (not available yet)");
+					sb.Append(fr ? " (pas disponible dans cette session)" : " (not available in this session)");
 				}
 				else if (ex.Length > 0)
 				{
@@ -858,7 +863,11 @@ public sealed class NotYetOp : IntentOperation
 		return m;
 	}
 
-	private static readonly HashSet<string> Openers = new HashSet<string>(StringComparer.Ordinal) { "when", "where", "what", "how", "which", "who", "is", "are", "do", "does", "can", "could", "would", "please", "give", "show", "tell", "make", "design", "render", "export", "switch", "get", "need", "want", "i", "quel", "quelle", "quels", "quelles", "quand", "ou", "comment", "combien", "est", "y", "peux", "pouvez", "donne", "montre", "dis", "fais", "dessine", "passe", "exporte", "je", "il", "affiche", "a", "ai", "veux", "voudrais", "mets", "cree", "genere", "lance", "start", "run", "any", "est-ce", "ya", "faut" };
+	private static readonly HashSet<string> Openers = new HashSet<string>(StringComparer.Ordinal) { "when", "where", "what", "how", "which", "who", "is", "are", "do", "does", "can", "could", "would", "please", "give", "show", "tell", "make", "design", "render", "export", "switch", "get", "need", "want", "i", "quel", "quelle", "quels", "quelles", "quand", "ou", "comment", "combien", "est", "y", "peux", "pouvez", "donne", "montre", "dis", "fais", "dessine", "passe", "exporte", "je", "il", "affiche", "a", "ai", "veux", "voudrais", "mets", "cree", "genere", "lance", "start", "run", "any", "est-ce", "ya", "faut", "recommend", "recommande", "recommander", "suggest", "suggere", "propose", "conseille", "advise", "animate", "anime", "animer", "animez", "use", "utilise", "utiliser", "switch", "give", "pass" };
+
+	private static readonly HashSet<string> NounStarters = new HashSet<string>(StringComparer.Ordinal) { "rendu", "alea", "aleas", "sol", "real", "realtime", "temps", "look", "aspect", "raytraced", "site", "rapport", "report", "weather", "meteo", "forecast", "previsions", "prevision", "soil", "flood", "earthquake", "earthquakes", "seisme", "seismes", "hazards", "hazard", "risque", "risques", "climate", "climat", "rainfall", "rain", "pluie", "temperature", "temperatures", "wind", "vent", "plants", "plantes", "garden", "jardin" };
+
+	private static readonly HashSet<string> Copulas = new HashSet<string>(StringComparer.Ordinal) { "is", "are", "was", "were", "be", "been", "will", "est", "sont", "etait", "etaient", "sera", "seront", "serait" };
 
 	/// <summary>A sentence that only mentions the weather is not a request for a weather report.</summary>
 	public static bool IsRequest(Clause c)
@@ -878,14 +887,41 @@ public sealed class NotYetOp : IntentOperation
 			return false;
 		}
 		string f = c.Fold(i);
+		// a noun phrase with no verb and no "is" ("site report for Kyoto in imperial units", "earthquake risk at Valparaiso") is a short way to ask for it; "the weather is nice" is not
+		int start = i;
+		while (start < c.Toks.Count - 1 && c.Toks[start].Kind == TokKind.Word && (c.Fold(start) == "the" || c.Fold(start) == "le" || c.Fold(start) == "la" || c.Fold(start) == "les" || c.Fold(start) == "l" || c.Fold(start) == "un" || c.Fold(start) == "une" || c.Fold(start) == "des" || c.Fold(start) == "my" || c.Fold(start) == "mon" || c.Fold(start) == "ma"))
+		{
+			start++;
+		}
+		string head = c.Fold(start);
+		bool questionForm = c.HasPhrase("est il") || c.HasPhrase("est ce") || c.HasPhrase("sont ils");
+		if (!Openers.Contains(f) && NounStarters.Contains(head) && (questionForm || !c.Toks.Any(t => t.Kind == TokKind.Word && Copulas.Contains(t.Fold))) && c.Toks.Count <= 18 && !c.Toks.Any(t => t.Kind == TokKind.Word && Lex.VerbStarters.Contains(t.Fold)))
+		{
+			return true;
+		}
 		return Openers.Contains(f) && !(f == "il" && c.Fold(i + 1) == "fait" && c.Fold(i + 2) != "quel") && !(f == "a" && false) || c.Toks.Any(t => t.Kind == TokKind.Word && Lex.VerbStarters.Contains(t.Fold));
 	}
 
 	internal Func<Clause, bool> Gate => _gate;
 
+	private static string ModuleNameFr(string module)
+	{
+		switch (module)
+		{
+		case "Environment":
+			return "du site (météo, climat, sol, risques)";
+		case "Plants":
+			return "des plantes et du jardin";
+		case "Render":
+			return "de rendu";
+		default:
+			return module;
+		}
+	}
+
 	public Bilingual Honest()
 	{
-		return new Bilingual("\"" + _name.En + "\" is not available yet: the " + _module + " module is still being built. Nothing was done.", "« " + _name.Fr + " » n'est pas encore disponible : le module " + _module + " est en cours de construction. Rien n'a été fait.");
+		return new Bilingual("\"" + _name.En + "\" is not available in this session: the " + _module + " tools are not connected here. Nothing was done.", "« " + _name.Fr + " » n'est pas disponible dans cette session : les outils " + ModuleNameFr(_module) + " n'y sont pas connectés. Rien n'a été fait.");
 	}
 }
 
@@ -905,6 +941,9 @@ public sealed class ModuleCommandOp : IntentOperation
 		_plan = plan;
 	}
 
+	/// <summary>The values of the request that this operation carries into its window: place, time, size, species, light ...</summary>
+	public override IReadOnlyList<SlotSpec> Slots => ModuleReaders.SlotsOf(Id);
+
 	public override string Id => _like.Id;
 
 	public override string Module => _like.Module;
@@ -921,20 +960,42 @@ public sealed class ModuleCommandOp : IntentOperation
 		{
 			return null;
 		}
+		IntentCall call = new IntentCall { Operation = Id };
+		Question q = ModuleReaders.Read(Id, c, env, call);
 		c.Consume(0, c.Toks.Count - 1);
-		return Make(0.92);
+		return Make(0.92, call, q);
 	}
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
 		string id = Id;
+		List<SettingChange> changes = IntentSettings.ForModule(id, call.Slots);
+		string invalid = IntentSettings.Validate(changes);
+		if (invalid != null)
+		{
+			return PlanPart.Fail(OpHelp.B("A value of the request cannot be used: " + invalid + ".", "Une valeur de la demande est inutilisable : " + invalid + "."));
+		}
+		Bilingual text = changes.Count == 0 ? _plan : new Bilingual(_plan.En + " " + IntentSettings.Describe(changes), _plan.Fr + " " + IntentSettings.DescribeFr(changes));
 		return PlanPart.Of(new PlanStep
 		{
 			Operation = id,
 			ReadOnly = true,
-			Text = _plan,
+			Text = text,
 			Run = host =>
 			{
+				if (changes.Count > 0)
+				{
+					ISettingsIntentHost sh = host.Service<ISettingsIntentHost>();
+					if (sh == null)
+					{
+						return StepResult.Fail(OpHelp.B("This session cannot change the settings.", "Cette session ne peut pas changer les réglages."));
+					}
+					string err = IntentSettings.ApplyTo(sh, changes);
+					if (err != null)
+					{
+						return StepResult.Fail(OpHelp.B("A setting was refused: " + err + ".", "Un réglage a été refusé : " + err + "."));
+					}
+				}
 				IModuleIntentHost h = host.Service<IModuleIntentHost>();
 				if (h == null)
 				{
@@ -1065,10 +1126,23 @@ public static class BuiltinOperations
 		yield return new MaterialUndoOp();
 		yield return new MaterialListOp();
 		yield return new SkySetOp();
+		// the terrain itself: build, update, audit, verify, contours, export, probe, settings, undo, redo, layers
+		yield return new TerrainBuildOp();
+		yield return new TerrainUpdateOp();
+		yield return new TerrainAuditOp();
+		yield return new TerrainVerifyOp();
+		yield return new TerrainContoursOp();
+		yield return new TerrainExportOp();
+		yield return new TerrainProbeOp();
+		yield return new TerrainSettingsWindowOp();
+		yield return new TerrainUndoOp();
+		yield return new TerrainRedoOp();
+		yield return new TerrainSetOp();
+		yield return new TerrainLayersOp();
 		yield return new MetaUndoOp();
 		yield return new MetaCancelOp();
 		yield return new MetaHelpOp();
-		// the modules that are still being built: they answer "not available yet" until they register the real operation
+		// stand-ins of the modules that may be missing from a session: they say so honestly until the real operation is registered
 		foreach (IntentOperation stub in Stubs())
 		{
 			yield return stub;
@@ -1081,13 +1155,13 @@ public static class BuiltinOperations
 	{
 		yield return new NotYetOp("env.report", "Environment", new Bilingual("Site report", "Rapport du site"), new[] { "give me the site report" }, new[] { "donne-moi le rapport du site" }, c => (c.Has("site") || c.Has("terrain", "lieu")) && c.Has("report", "rapport") && !c.Has("city", "ville"));
 		yield return new NotYetOp("env.weather", "Environment", new Bilingual("Weather and climate of the site", "Météo et climat du site"), new[] { "what is the weather like here" }, new[] { "quel temps fait-il ici" }, c => c.Has("weather", "meteo", "climate", "climat", "temperature", "rain", "pluie", "precipitation", "precipitations", "rainfall", "pluviometrie", "snowfall", "wind", "vent") || c.HasPhrase("quel temps") || c.HasPhrase("temps fait"));
-		yield return new NotYetOp("env.soil", "Environment", new Bilingual("Soil of the site", "Sol du site"), new[] { "what is the soil here" }, new[] { "quel est le sol ici" }, c => c.Has("soil", "soils", "pedologie") || c.Has("sol") && c.Has("quel", "quelle", "quels", "ici") || c.HasPhrase("type de sol"));
-		yield return new NotYetOp("env.hazards", "Environment", new Bilingual("Natural hazards of the site", "Risques naturels du site"), new[] { "is there a flood risk" }, new[] { "y a-t-il un risque d'inondation" }, c => c.Has("flood", "inondation", "hazard", "hazards", "earthquake", "seisme", "landslide", "glissement", "risque", "risques") || c.HasPhrase("flood risk"));
-		yield return new NotYetOp("plants.suggest", "Plants", new Bilingual("Suggest plants for the place", "Suggérer des plantes pour le lieu"), new[] { "which plants suit my garden" }, new[] { "quelles plantes conviennent à mon jardin" }, c => c.Has("plants", "plantes", "flowers", "fleurs", "shrubs", "arbustes") && c.Has("which", "what", "suit", "grow", "quelles", "quels", "conviennent", "poussent", "choose", "choisir", "recommend", "recommande"));
+		yield return new NotYetOp("env.soil", "Environment", new Bilingual("Soil of the site", "Sol du site"), new[] { "what is the soil here" }, new[] { "quel est le sol ici" }, c => (c.Has("soil", "soils", "pedologie") || c.Has("sol") && (c.Has("quel", "quelle", "quels", "ici", "donne", "montre", "affiche", "dis", "renseigne", "decris", "analyse") || c.Has("est") && c.Has("il")) || c.HasPhrase("type de sol")) && !c.Has("plants", "plant", "plantes", "plante", "garden", "jardin", "flowers", "fleurs"));
+		yield return new NotYetOp("env.hazards", "Environment", new Bilingual("Natural hazards of the site", "Risques naturels du site"), new[] { "is there a flood risk" }, new[] { "y a-t-il un risque d'inondation" }, c => c.Has("flood", "inondation", "hazard", "hazards", "earthquake", "seisme", "landslide", "glissement", "risque", "risques", "alea", "aleas") || c.HasPhrase("flood risk"));
+		yield return new NotYetOp("plants.suggest", "Plants", new Bilingual("Suggest plants for the place", "Suggérer des plantes pour le lieu"), new[] { "which plants suit my garden" }, new[] { "quelles plantes conviennent à mon jardin" }, c => c.Has("plants", "plantes", "flowers", "fleurs", "shrubs", "arbustes") && (c.Has("which", "what", "suit", "grow", "quelles", "quels", "conviennent", "poussent", "choose", "choisir", "recommend", "recommande", "like", "love", "aiment", "prefer", "preferent") || c.Has("for", "pour") && !c.Has("add", "put", "place", "plant", "ajoute", "plante", "mets", "pose", "insert", "design", "dessine", "plan", "concois", "amenage", "layout", "create", "cree", "draw")));
 		yield return new NotYetOp("plants.garden", "Plants", new Bilingual("Design a garden", "Dessiner un jardin"), new[] { "design a garden for me" }, new[] { "dessine-moi un jardin" }, c => c.Has("garden", "jardin") && c.Has("design", "plan", "dessine", "concois", "conçois", "amenage", "layout", "create", "cree") && !c.Has("lawn", "pelouse"));
 		yield return new NotYetOp("render.image", "Render", new Bilingual("Render an image", "Faire un rendu"), new[] { "render an image" }, new[] { "fais un rendu" }, c => (c.Has("render", "rendu") && !c.Has("export", "exporte", "animation", "look") && !c.HasPhrase("temps reel") && !c.HasPhrase("real time")) && !c.Has("rends", "turntable") || c.HasPhrase("photo realistic") || c.HasPhrase("photorealistic"));
-		yield return new NotYetOp("render.animation", "Render", new Bilingual("Render an animation", "Faire une animation"), new[] { "make a turntable animation" }, new[] { "fais une animation en rotation" }, c => c.Has("animation", "turntable", "video") || c.HasPhrase("en rotation") && c.Has("animation"));
-		yield return new NotYetOp("render.export", "Render", new Bilingual("Export the scene (glTF, USDZ)", "Exporter la scène (glTF, USDZ)"), new[] { "export the scene as glTF", "export to USDZ" }, new[] { "exporte la scène en glTF", "exporte en USDZ" }, c => c.Has("export", "exporte", "exporter") && (c.Has("scene", "usdz", "usda", "gltf", "glb", "obj") && !c.Has("city", "ville", "buildings", "batiments", "cityjson", "ifc", "dxf")));
-		yield return new NotYetOp("render.look", "Render", new Bilingual("Real-time look", "Aspect en temps réel"), new[] { "switch to the real-time look" }, new[] { "passe au rendu temps réel" }, c => c.HasPhrase("real time") || c.HasPhrase("realtime") || c.HasPhrase("temps reel"));
+		yield return new NotYetOp("render.animation", "Render", new Bilingual("Render an animation", "Faire une animation"), new[] { "make a turntable animation" }, new[] { "fais une animation en rotation" }, c => c.Has("animation", "turntable", "video", "animate", "animer", "anime", "animez") || c.HasPhrase("tour de table") || c.HasPhrase("en rotation") && c.Has("animation"));
+		yield return new NotYetOp("render.export", "Render", new Bilingual("Export the scene (glTF, USDZ)", "Exporter la scène (glTF, USDZ)"), new[] { "export the scene as glTF", "export to USDZ" }, new[] { "exporte la scène en glTF", "exporte en USDZ" }, c => c.Has("export", "exporte", "exporter") && (c.Has("scene", "usdz", "usda", "gltf", "glb", "obj") && !c.Has("city", "ville", "buildings", "batiments", "cityjson", "ifc", "dxf") && !(c.Has("obj") && !c.Has("scene", "usdz", "usda", "gltf", "glb") && TW.Noun(c))));
+		yield return new NotYetOp("render.look", "Render", new Bilingual("Real-time look", "Aspect en temps réel"), new[] { "switch to the real-time look" }, new[] { "passe au rendu temps réel" }, c => c.HasPhrase("real time") || c.HasPhrase("realtime") || c.HasPhrase("temps reel") || c.Has("look", "aspect") && c.Has("raytraced", "raytracing", "rendered") || c.Has("look", "aspect") && (c.HasPhrase("lancer de rayons") || c.HasPhrase("ray traced")));
 	}
 }
