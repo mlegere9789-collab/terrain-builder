@@ -156,7 +156,7 @@ public sealed class FixTInflateTests : IDisposable
 	// ---- TIFF (GeoTIFF elevation reader, grid reader, image reader) -------------------------------------------------------------------------------------------------------------------
 
 	/// <summary>A classic little-endian TIFF with one deflate strip that holds all rows (zeros of the declared size), and the GeoTIFF tags of a north-up raster.</summary>
-	private static byte[] Tiff(int width, int height, int bits, int samples, int sampleFormat, byte[] strip)
+	private static byte[] Tiff(int width, int height, int bits, int samples, int sampleFormat, byte[] strip, int compression = 8)
 	{
 		var ms = new MemoryStream();
 		var w = new BinaryWriter(ms);
@@ -174,7 +174,7 @@ public sealed class FixTInflateTests : IDisposable
 		tags.Add((256, 4, 1, (uint)width));
 		tags.Add((257, 4, 1, (uint)height));
 		tags.Add((258, 3, 1, (uint)bits));
-		tags.Add((259, 3, 1, 8));
+		tags.Add((259, 3, 1, (uint)compression));
 		tags.Add((262, 3, 1, (uint)(samples == 3 ? 2 : 1)));
 		tags.Add((273, 4, 1, (uint)stripOff));
 		tags.Add((277, 3, 1, (uint)samples));
@@ -223,6 +223,30 @@ public sealed class FixTInflateTests : IDisposable
 		Assert.NotNull(caught);
 		Assert.Contains("decompression bomb", caught.Message);
 		Check(allocated, 200);
+	}
+
+	[Theory]
+	[InlineData(5)]       // LZW
+	[InlineData(32773)]   // PackBits
+	[InlineData(50000)]   // zstd
+	[InlineData(34887)]   // LERC
+	[InlineData(7)]       // JPEG
+	public void GeoTiff_EveryCompressedKindOfChunkIsBoundedByItsOwnSizeBeforeAnythingIsAllocated(int compression)
+	{
+		int w = 8192, h = 16384;
+		byte[] file = Tiff(w, h, 32, 1, 3, TiffStrip(4L * 1024 * 1024), compression);
+		string p = Write("bomb" + compression + ".tif", file);
+		long before = GC.GetAllocatedBytesForCurrentThread();
+		Exception caught = null;
+		try
+		{
+			using var src = new GeoTiffSource(p);
+			src.Read(new GridWindow(0, 0, 16, 16), new float[256]);
+		}
+		catch (TerraException ex) { caught = ex; }
+		Check(GC.GetAllocatedBytesForCurrentThread() - before, 200, "compression " + compression);
+		// refused, whatever the reason: either the compression is not read for this layout, or the chunk claims more than its bytes can hold
+		Assert.NotNull(caught);
 	}
 
 	[Fact]

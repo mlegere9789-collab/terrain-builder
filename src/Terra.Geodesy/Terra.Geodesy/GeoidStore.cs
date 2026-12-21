@@ -174,18 +174,35 @@ public static class GeoidStore
 		Directory.CreateDirectory(Folder);
 		// a file name of its own: two programs that fetch the same grid at once each write their own part and the second to finish replaces the first's file (QC10-10)
 		string tmp = PathOf(g) + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".part";
+		string dest = PathOf(g);
 		try
 		{
 			File.WriteAllBytes(tmp, bytes);
-			if (File.Exists(PathOf(g)))
+			// a file that is already there is never deleted to make room: the bytes of this download passed the size and SHA-256 of the catalogue, so a checked file that another process put there
+			// first is the same file; deleting it and moving ours in would leave a moment when the grid is missing for a process that is reading it (found by the net48 run of the tests)
+			if (!File.Exists(dest))
 			{
-				File.Delete(PathOf(g));
+				try
+				{
+					File.Move(tmp, dest);
+				}
+				catch (IOException)
+				{
+					// the other process won the race; its file is read below and replaced only if it is not intact
+				}
 			}
-			File.Move(tmp, PathOf(g));
-		}
-		catch (IOException) when (TryLoad(g) != null)
-		{
-			// another process put the same grid there first: its file passed the same check, so it is used
+			if (TryLoad(g) == null && File.Exists(tmp))
+			{
+				// a file of that name that is not the catalogue's (damaged, or another file): replaced by the checked bytes
+				try
+				{
+					File.Delete(dest);
+				}
+				catch (IOException)
+				{
+				}
+				File.Move(tmp, dest);
+			}
 		}
 		finally
 		{

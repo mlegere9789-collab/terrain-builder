@@ -464,22 +464,47 @@ public sealed class FixTGridStoreTests : IDisposable
 	public async Task TwoDownloadsOfTheSameGridAtOnceDoNotShareAPartFileAndBothSucceed()
 	{
 		GeoidGrid g = GeoidCatalog.ByFile("jp_gsi_gsigeo2011.tif");
-		var gate = new TaskCompletionSource<bool>();
-		var fetch = new FixTFetch { Bytes = Jp(), Gate = gate };
-		Task<HeightGrid> a = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
-		Task<HeightGrid> b = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
-		while (Volatile.Read(ref fetch.Calls) < 2)
+		byte[] bytes = Jp();
+		// the race is a matter of a few microseconds: many rounds, each in an empty folder (the first version, which deleted a file to make room for its own, failed about one round in five)
+		for (int round = 0; round < 40; round++)
 		{
-			await Task.Delay(10);
+			string folder = Path.Combine(_grids, "r" + round);
+			Directory.CreateDirectory(folder);
+			Environment.SetEnvironmentVariable("TERRA_GRID_DIR", folder);
+			GeoidStore.ForgetLoaded();
+			var gate = new TaskCompletionSource<bool>();
+			var fetch = new FixTFetch { Bytes = bytes, Gate = gate };
+			Task<HeightGrid> a = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
+			Task<HeightGrid> b = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
+			while (Volatile.Read(ref fetch.Calls) < 2)
+			{
+				await Task.Delay(1);
+			}
+			gate.SetResult(true);
+			HeightGrid ga = await a;
+			HeightGrid gb = await b;
+			Assert.NotNull(ga);
+			Assert.NotNull(gb);
+			Assert.True(GeoidStore.IsCached(g));
+			Assert.Empty(Directory.GetFiles(folder, "*.part"));
+			Assert.Equal(new[] { "jp_gsi_gsigeo2011.tif" }, Directory.GetFiles(folder).Select(Path.GetFileName).ToArray());
 		}
-		gate.SetResult(true);
-		HeightGrid ga = await a;
-		HeightGrid gb = await b;
-		Assert.NotNull(ga);
-		Assert.NotNull(gb);
-		Assert.True(GeoidStore.IsCached(g));
+	}
+
+	[Fact]
+	public async Task ADamagedFileOfTheNameOfAGridIsReplacedByTheCheckedDownload()
+	{
+		GeoidGrid g = GeoidCatalog.ByFile("jp_gsi_gsigeo2011.tif");
+		byte[] bytes = Jp();
+		byte[] damaged = (byte[])bytes.Clone();
+		damaged[damaged.Length / 2] ^= 0x5A;
+		File.WriteAllBytes(GeoidStore.PathOf(g), damaged);
+		GeoidStore.ForgetLoaded();
+		Assert.Null(GeoidStore.TryLoad(g));
+		HeightGrid hg = await GeoidStore.DownloadAsync(g, true, new FixTFetch { Bytes = bytes });
+		Assert.NotNull(hg);
+		Assert.Equal(bytes, File.ReadAllBytes(GeoidStore.PathOf(g)));
 		Assert.Empty(Directory.GetFiles(_grids, "*.part"));
-		Assert.Equal(new[] { "jp_gsi_gsigeo2011.tif" }, Directory.GetFiles(_grids).Select(Path.GetFileName).ToArray());
 	}
 
 	[Fact]

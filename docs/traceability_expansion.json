@@ -7746,6 +7746,7 @@
     "Terra.Tests.FixT.FixTInflateTests.Fbx_AnHonestCompressedArrayIsStillRead",
     "Terra.Tests.FixT.FixTInflateTests.Fbx_ManyArraysThatEachFitButTogetherPassWhatTheFileMayInflateTo_AreStoppedByTheBudgetOfTheFile",
     "Terra.Tests.FixT.FixTInflateTests.GeoTiff_AHalfMegabyteStripThatClaimsHalfAGigabyte_IsRefusedWithoutTheAllocation",
+    "Terra.Tests.FixT.FixTInflateTests.GeoTiff_EveryCompressedKindOfChunkIsBoundedByItsOwnSizeBeforeAnythingIsAllocated",
     "Terra.Tests.FixT.FixTInflateTests.GridTiff_ADeflateGridWhoseHeaderDeclaresMoreThanTheFileCanHold_IsRefusedAsAGridError",
     "Terra.Tests.FixT.FixTInflateTests.ImageTiff_AHalfMegabyteStripThatClaimsHalfAGigabyte_IsRefusedWhenAWindowIsRead",
     "Terra.Tests.FixT.FixTInflateTests.ImageTiff_AWholeImageOfMoreThanAFileMayUse_IsNotAllocatedFromAHeader",
@@ -7792,6 +7793,7 @@
    "feature": "QC10-10: a height grid download shows its progress, Esc cancels it, a timeout is not called a cancel (E1261), an unreadable answer is a message (E1263), two downloads of one grid do not share a part file, a cancelled or failed one leaves nothing; the messages W1260, E1261, E1263 in both languages",
    "tests": [
     "Terra.Tests.FixT.FixTGridStoreTests.ACancelledOrFailedDownloadLeavesNoPartFileAndNoGrid",
+    "Terra.Tests.FixT.FixTGridStoreTests.ADamagedFileOfTheNameOfAGridIsReplacedByTheCheckedDownload",
     "Terra.Tests.FixT.FixTGridStoreTests.TwoDownloadsOfTheSameGridAtOnceDoNotShareAPartFileAndBothSucceed",
     "Terra.Tests.FixT.FixTMiscTests.TheHttpFetchReportsHowManyBytesHaveArrivedAndTheCommandsWireEscAndTheTimeoutMessage",
     "Terra.Tests.FixT.FixTMiscTests.TheNewMessagesHaveTheirTextsInBothLanguagesWithTheirNumbers"
