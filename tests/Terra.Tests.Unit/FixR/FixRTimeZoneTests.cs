@@ -95,4 +95,33 @@ public class FixRTimeZoneTests
 		Assert.Equal(zone, c.Zone.Id);
 		Assert.True(c.Confident, c.Zone.Id + " is said to be sure");
 	}
+
+	[Fact]
+	public void WriteTheMeasuredNumbersWhenAsked()
+	{
+		string outPath = Environment.GetEnvironmentVariable("FIXR_TZ_OUT");
+		if (string.IsNullOrEmpty(outPath))
+		{
+			return;
+		}
+		List<Row> rows = Rows();
+		System.Text.StringBuilder sb = new System.Text.StringBuilder();
+		foreach ((string label, Func<Row, bool> take) in new (string, Func<Row, bool>)[] { ("cities of 300,000 people or more", r => r.Name.StartsWith("city:", StringComparison.Ordinal)), ("random land points", r => r.Name == "land") })
+		{
+			List<Row> set = rows.Where(take).ToList();
+			int wrongClock = 0, wrongZoneId = 0, flagged = 0, wrongAndFlagged = 0, wrongAndSilent = 0;
+			foreach (Row r in set)
+			{
+				ZoneChoice c = TimeZoneDb.Choose(r.Lat, r.Lon);
+				bool wrong = !ClockIsRight(c, r);
+				wrongClock += wrong ? 1 : 0;
+				wrongZoneId += c.Zone.Id != r.Zone ? 1 : 0;
+				flagged += c.Confident ? 0 : 1;
+				wrongAndFlagged += wrong && !c.Confident ? 1 : 0;
+				wrongAndSilent += wrong && c.Confident ? 1 : 0;
+			}
+			sb.AppendLine(label + ": " + set.Count + " places; wrong clock (UTC offset on 2026-06-21 or 2026-12-21): " + wrongClock + "; different zone id from timezonefinder: " + wrongZoneId + "; flagged as not certain: " + flagged + "; wrong and flagged: " + wrongAndFlagged + "; wrong and silent: " + wrongAndSilent);
+		}
+		File.WriteAllText(outPath, sb.ToString());
+	}
 }

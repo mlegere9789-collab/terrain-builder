@@ -7314,7 +7314,8 @@
     "Terra.Tests.FixR.FixRTimeZoneGridTests.TheOpenSeaStillFallsBackToTheLongitudeClock",
     "Terra.Tests.FixR.FixRTimeZoneGridTests.TheSouthPoleHasAClockAndTheAntimeridianWorks",
     "Terra.Tests.FixR.FixRTimeZoneGridTests.TheBundledGridNamesOnlyZonesOfTheBundledTzDatabaseAndIsSmall",
-    "Terra.Tests.FixR.FixRTimeZoneGridTests.TheLookupIsFast"
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.TheLookupIsFast",
+    "Terra.Tests.FixR.FixRTimeZoneTests.WriteTheMeasuredNumbersWhenAsked"
    ]
   },
   {
