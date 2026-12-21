@@ -60,7 +60,7 @@ public class EnvServiceTests
 			using (TempDir dir2 = new TempDir())
 			{
 				EnvRunResult off = EnvRunner.Run(Run.Request(p, new ForbiddenTransport(), dir2, o => o.OnlineConsent = false), CancellationToken.None);
-				Assert.Equal(ZoneSource.NearestPlace, off.Data.Clock.Source);
+				Assert.Equal(ZoneSource.Boundary, off.Data.Clock.Source);
 				long unix = new DateTimeOffset(Fx.Now).ToUnixTimeSeconds();
 				Assert.Equal(Terra.Sun.TimeZoneDb.Find(p.Zone).OffsetAt(unix), off.Data.Clock.OffsetSeconds);
 			}

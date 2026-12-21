@@ -201,7 +201,7 @@ public sealed class ActionPlan
 				}
 				catch (TerraException ex)
 				{
-					r = StepResult.Fail(new Bilingual(ex.Msg.ToString(), ex.Msg.ToString()));
+					r = StepResult.Fail(OpHelp.FromMsgFull(ex.Msg));
 				}
 				catch (OperationCanceledException)
 				{

@@ -120,6 +120,8 @@ public static class ProgressivePlan
 	/// </summary>
 	public static int[] Schedule(int totalSamples, int maxPass = 16)
 	{
+		// QC-8 m11: a pass size of 0 or less made every pass empty and the loop never ended
+		maxPass = Math.Max(1, maxPass);
 		List<int> list = new List<int>();
 		int done = 0;
 		int next = 1;

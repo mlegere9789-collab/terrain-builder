@@ -174,7 +174,12 @@ public static class BlockFinder
 				double alpha = mine.Count >= 8 ? FootprintRegularizer.DominantAngle(c, mine) : 0.0;
 				Polygon poly = new Polygon();
 				poly.Outer = FootprintRegularizer.Regularize(raw.Outer, spec.Cell, o.SquareAngle, alpha, o.Regularize);
-				if (o.Regularize && mine.Count >= 20)
+				Pt[] round = o.Regularize && mine.Count >= 40 ? FootprintRegularizer.RoundFromPoints(c, mine, Math.Abs(Poly.SignedArea(raw.Outer))) : null;
+				if (round != null)
+				{
+					poly.Outer = round;
+				}
+				else if (o.Regularize && mine.Count >= 20)
 				{
 					Pt[] rect = FootprintRegularizer.RectangleFromPoints(c, mine, alpha, Poly.SignedArea(raw.Outer), spec.Cell);
 					if (rect != null)
@@ -197,7 +202,7 @@ public static class BlockFinder
 					continue;
 				}
 				Polygon snapped = poly;
-				if (o.Snap && mine.Count >= 20)
+				if (o.Snap && mine.Count >= 20 && round == null)
 				{
 					snapped = FootprintRegularizer.SnapToPoints(poly, c, mine, spec.Cell);
 				}

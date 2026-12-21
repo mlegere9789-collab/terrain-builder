@@ -90,7 +90,8 @@ public sealed class FloraAddTreeOp : IntentOperation
 			return null;
 		}
 		IntentCall call = new IntentCall { Operation = Id };
-		double score = plant ? 0.95 : 0.88;
+		// a tree named in full ("put a Chilean wine palm on the terrace") outranks a material reading of the place it goes (QC-8)
+		double score = plant ? 0.95 : sp != null && sp.Candidates.Count == 1 && !MaterialBridge.MaterialWord(c) ? 0.96 : 0.88;
 		int verb = plant ? OpHelp.IndexOfAny(c, Lex.VerbPlant) : OpHelp.IndexOfAny(c, Lex.VerbAdd);
 		c.Consume(verb, verb);
 		int anchor = sp != null ? sp.Last : treeNoun;
@@ -106,6 +107,20 @@ public sealed class FloraAddTreeOp : IntentOperation
 		{
 			int first = sp != null ? sp.First : anchor;
 			OpHelp.CountBefore(c, first, out int count, out Quantity cq);
+			if (cq == null)
+			{
+				OpHelp.CountWordKind cw = OpHelp.CountWord(c, first, out int cwFirst, out int cwLast);
+				if (cw == OpHelp.CountWordKind.Pair)
+				{
+					c.Consume(cwFirst, cwLast);
+					call.Set("count", 2);
+				}
+				else if (cw != OpHelp.CountWordKind.None)
+				{
+					c.Consume(cwFirst, cwLast);
+					return Make(score, call, OpHelp.AskCount("trees", "arbres", 5000));
+				}
+			}
 			if (cq != null)
 			{
 				c.Consume(cq.First, cq.Last);
@@ -130,6 +145,8 @@ public sealed class FloraAddTreeOp : IntentOperation
 					c.Consume(k, k);
 				}
 			}
+			// "along the canal", "on the terrace": where to put the trees is picked on the screen (said in the plan)
+			OpHelp.ConsumePlaceHint(c, call);
 		}
 		foreach (Quantity q in OpHelp.Free(c, UnitKind.Length))
 		{
@@ -193,6 +210,11 @@ public sealed class FloraAddTreeOp : IntentOperation
 		{
 			if (c.Consumed.Contains(j) || c.Toks[j].Kind != TokKind.Word)
 			{
+				break;
+			}
+			if (OpHelp.IsPlaceWord(c.Fold(j)))
+			{
+				// "along the canal", "le long du canal": where to plant, not a variety
 				break;
 			}
 			if (!Clause.IsFiller(c.Fold(j)) && !Lex.Seasons.ContainsKey(c.Fold(j)) && !UnitTable.IsUnitWord(c.Fold(j)))
@@ -275,7 +297,7 @@ public sealed class FloraAddLawnOp : IntentOperation
 		{
 			return null;
 		}
-		bool create = OpHelp.HasAny(c, Lex.VerbAdd) || c.Has("make", "create", "fais", "cree", "plant", "plante", "faire", "creer", "build");
+		bool create = OpHelp.HasAny(c, Lex.VerbAdd) || c.Has("make", "create", "fais", "cree", "plant", "plante", "faire", "creer", "build", "cover", "couvre", "couvrir", "couvrez", "recouvre", "recouvrir", "seed", "engazonne", "engazonner");
 		if (!create || OpHelp.HasAny(c, Lex.VerbMow) || OpHelp.HasAny(c, Lex.VerbWater) && !c.Has("with", "avec"))
 		{
 			if (!(create && c.Has("mowed", "tondue", "tondu") && !OpHelp.HasAny(c, Lex.VerbWater)))
@@ -288,7 +310,7 @@ public sealed class FloraAddLawnOp : IntentOperation
 			return null;
 		}
 		IntentCall call = new IntentCall { Operation = Id };
-		int verb = c.IndexOfWord("add", "create", "make", "put", "place", "ajoute", "fais", "cree", "mets", "pose", "plant", "plante", "faire", "creer", "build");
+		int verb = c.IndexOfWord("add", "create", "make", "put", "place", "ajoute", "fais", "cree", "mets", "pose", "plant", "plante", "faire", "creer", "build", "cover", "couvre", "couvrir", "couvrez", "recouvre", "recouvrir", "seed", "engazonne", "engazonner");
 		if (verb >= 0)
 		{
 			c.Consume(verb, verb);
@@ -453,6 +475,11 @@ public sealed class FloraEditLawnOp : IntentOperation
 		bool stop = LawnReader.StopsIrrigation(c);
 		c.Consumed.Clear();
 		bool lawnNoun = s.Kind == SceneKind.Lawn && s.Named;
+		// "make the grass 6 cm tall", "rends l'herbe haute de 6 cm": a height asked of the grass is a cutting height
+		if (!mow && !water && !stop && lawnNoun && OpHelp.HasAny(c, Lex.VerbMake) && c.Has("tall", "high", "long", "short", "shorter", "haute", "haut", "longue", "courte", "courts", "plus") && OpHelp.Free(c, UnitKind.Length).Count > 0)
+		{
+			mow = true;
+		}
 		bool lawnSel = !s.Named && s.Kind == SceneKind.Lawn;
 		if (!(mow || water || stop) || !(lawnNoun || lawnSel))
 		{
@@ -473,7 +500,7 @@ public sealed class FloraEditLawnOp : IntentOperation
 		{
 			c.Consume(s.NounIndex, s.NounIndex);
 		}
-		c.ConsumeWords("it", "la", "le", "the", "l", "to", "a", "at", "by", "de", "d");
+		c.ConsumeWords("it", "la", "le", "the", "l", "to", "a", "at", "by", "de", "d", "make", "fais", "rends", "rendre", "set", "mets", "tall", "high", "long", "haute", "haut", "longue");
 		foreach (RelativeChange r in c.Relatives.Where(x => x.Dim == Dim.Height || x.Dim == Dim.Size))
 		{
 			if (r.NeedsValue)
@@ -609,6 +636,26 @@ public sealed class FloraEditTreeOp : IntentOperation
 
 	public override bool CanMerge => true;
 
+	/// <summary>The season names in French (QC-8 m3: a French plan said "saison winter").</summary>
+	internal static string SeasonFr(string season)
+	{
+		switch (season)
+		{
+		case "spring":
+			return "printemps";
+		case "summer":
+			return "été";
+		case "autumn":
+			return "automne";
+		case "winter":
+			return "hiver";
+		case "auto":
+			return "selon la date";
+		default:
+			return season;
+		}
+	}
+
 	public override IReadOnlyList<SlotSpec> Slots => new[]
 	{
 		new SlotSpec("height", SlotType.Number).Range(0.5, 120).In("m").Rel(), new SlotSpec("species", SlotType.Choice).Of(SpeciesLibrary.Ids.ToArray()), new SlotSpec("season", SlotType.Choice).Of("auto", "spring", "summer", "autumn", "winter"), new SlotSpec("scope", SlotType.Choice).Of("all")
@@ -743,7 +790,7 @@ public sealed class FloraEditTreeOp : IntentOperation
 				break;
 			case "season":
 				en.Add("season " + kv.Value);
-				fr.Add("saison " + kv.Value);
+				fr.Add("saison " + SeasonFr(kv.Value));
 				break;
 			}
 		}

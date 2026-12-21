@@ -29,7 +29,7 @@ public class EnvSiteTests
 		Terra.Sun.ZoneInfo expected = Terra.Sun.TimeZoneDb.Find(p.Zone);
 		long unix = new DateTimeOffset(Fx.Now).ToUnixTimeSeconds();
 		Assert.Equal(expected.OffsetAt(unix), c.OffsetSeconds);
-		Assert.Equal(ZoneSource.NearestPlace, c.Source);
+		Assert.Equal(ZoneSource.Boundary, c.Source);
 	}
 
 	[Fact]
@@ -44,10 +44,10 @@ public class EnvSiteTests
 	[InlineData("", "America/Santiago", "Asia/Tokyo", "Europe/Zurich", "America/Santiago", ZoneSource.WeatherService)]
 	[InlineData("", "", "Asia/Tokyo", "Europe/Zurich", "Asia/Tokyo", ZoneSource.PlaceSearch)]
 	[InlineData("", "", "", "Europe/Zurich", "Europe/Zurich", ZoneSource.Document)]
-	[InlineData("", "", "", "", "Europe/Amsterdam", ZoneSource.NearestPlace)]
-	[InlineData("Not/AZone", "", "", "", "Europe/Amsterdam", ZoneSource.NearestPlace)]
+	[InlineData("", "", "", "", "Europe/Amsterdam", ZoneSource.Boundary)]
+	[InlineData("Not/AZone", "", "", "", "Europe/Amsterdam", ZoneSource.Boundary)]
 	[InlineData("", "Not/AZone", "Asia/Tokyo", "", "Asia/Tokyo", ZoneSource.PlaceSearch)]
-	[InlineData("  ", " ", "", "", "Europe/Amsterdam", ZoneSource.NearestPlace)]
+	[InlineData("  ", " ", "", "", "Europe/Amsterdam", ZoneSource.Boundary)]
 	public void TheOrderOfTrustIsSettingsServiceSearchDocumentNearest(string settings, string service, string hint, string doc, string expected, ZoneSource source)
 	{
 		SiteClock c = EnvTimezone.Resolve(P(52.09, 5.12, hint), settings, service, doc, Fx.Now);

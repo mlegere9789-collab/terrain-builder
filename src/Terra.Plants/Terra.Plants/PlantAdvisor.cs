@@ -180,11 +180,19 @@ public static class PlantAdvisor
 		if (zone < s.ZoneMin)
 		{
 			int d = s.ZoneMin - zone;
+			int error = SiteClimates.ZoneUncertainty(c);
 			if (d == 1)
 			{
 				score -= 25;
 				f.NeedsWinterProtection = true;
 				f.Notes.Add(new FitNote("plants.fit.cold1", -25, zone, s.ZoneMin));
+			}
+			else if (d <= error && s.Koppen.Contains(c.Koppen))
+			{
+				// QC-8 M7: a zone worked out from the climate class alone can be this far off, so a plant of the site's own climate class is not ruled out for cold; it is marked down and the note says why
+				score -= 45;
+				f.NeedsWinterProtection = true;
+				f.Notes.Add(new FitNote("plants.fit.cold.estimated", -45, zone, s.ZoneMin, error));
 			}
 			else
 			{
@@ -419,7 +427,8 @@ public static class PlantAdvisor
 	{
 		IEnumerable<PlantSpecies> src = pool ?? PlantLibrary.All;
 		List<PlantFit> fits = src.Select((PlantSpecies s) => Rate(s, site)).ToList();
-		return fits.OrderBy((PlantFit x) => x.Excluded ? 1 : 0).ThenByDescending((PlantFit x) => x.Rank).ThenBy((PlantFit x) => x.Species.Id, StringComparer.Ordinal).ToList();
+		// QC-8 m4: hundreds of plants tie at the top score; among equals the plants that are native to the place come first, then the ones that feed pollinators and wildlife, and only then the name
+		return fits.OrderBy((PlantFit x) => x.Excluded ? 1 : 0).ThenByDescending((PlantFit x) => x.Rank).ThenByDescending((PlantFit x) => StatusIn(x.Species, site.Region) == NativeStatus.Native ? 1 : 0).ThenByDescending((PlantFit x) => x.Species.Pollinator + x.Species.Habitat).ThenBy((PlantFit x) => x.Species.Id, StringComparer.Ordinal).ToList();
 	}
 
 	/// <summary>The plants worth planting: suitable (not excluded, at least Marginal when allowMarginal) and matching the form and crop filters, best first.</summary>

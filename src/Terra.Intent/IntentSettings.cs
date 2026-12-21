@@ -52,6 +52,9 @@ public static class IntentSettings
 		case "base":
 			yield return J("Solid.Base", value, "the base is " + value, "la base est " + (value == "Flat" ? "plate" : value == "Shell" ? "en coque" : value == "Plinth" ? "en socle" : "en gradins"));
 			break;
+		case "base-depth":
+			yield return J("Solid.BaseDepth", value, "the solid goes " + Metres(value, false) + " below the lowest point", "le solide descend de " + Metres(value, true) + " sous le point le plus bas");
+			break;
 		case "surface":
 			yield return J("Surface.Mode", value, value == "ExactGrid" ? "the surface keeps every data point (exact grid)" : "the surface keeps only the points it needs (adaptive)", value == "ExactGrid" ? "la surface garde chaque point de données (grille exacte)" : "la surface ne garde que les points nécessaires (adaptatif)");
 			break;
@@ -86,6 +89,13 @@ public static class IntentSettings
 		if (Get("error").Length > 0)
 		{
 			foreach (SettingChange c in ForTerrainSet("accuracy", Get("error")))
+			{
+				yield return c;
+			}
+		}
+		if (Get("baseDepth").Length > 0)
+		{
+			foreach (SettingChange c in ForTerrainSet("base-depth", Get("baseDepth")))
 			{
 				yield return c;
 			}
@@ -184,6 +194,12 @@ public static class IntentSettings
 			if (Get("frames").Length > 0)
 			{
 				list.Add(J("Render.AnimationFrames", Get("frames"), Get("frames") + " frames", Get("frames") + " images"));
+			}
+			else if (Get("duration").Length > 0 && double.TryParse(Get("duration"), NumberStyles.Float, Inv, out double seconds))
+			{
+				// a length in seconds becomes pictures at the default 24 per second (QC-8 M6)
+				int pictures = Math.Max(2, (int)Math.Round(seconds * ModuleReaders.DefaultFps));
+				list.Add(J("Render.AnimationFrames", pictures.ToString(Inv), seconds.ToString("0.##", Inv) + " seconds (" + pictures.ToString(Inv) + " pictures at 24 per second)", seconds.ToString("0.##", Inv).Replace('.', ',') + " secondes (" + pictures.ToString(Inv) + " images à 24 par seconde)"));
 			}
 			if (Get("format").Length > 0)
 			{

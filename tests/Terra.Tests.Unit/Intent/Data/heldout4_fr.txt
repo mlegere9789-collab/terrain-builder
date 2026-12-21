@@ -1,0 +1,56 @@
+# JEU DE PHRASES RÉSERVÉ, TOUR 4, FRANÇAIS (tour de correction R, après l'audit QC-8). 50 phrases écrites par l'agent de correction (le même qui corrige ensuite l'analyseur : ce n'est donc PAS un jeu écrit par un étranger) AVANT toute modification de l'analyseur ou du lexique dans ce tour et sans avoir lancé l'analyseur dessus. Pays en rotation : Pays-Bas, Chili, Kenya, Japon, Suisse, États-Unis, Australie, Islande. Figé par SHA-256 (docs/INTENT_HELDOUT.md). Meme format que heldout_fr.txt ; une valeur ~HH:MM veut dire "à 2 minutes près" (levers/couchers calculés avec ephem et timezonefinder avant le lancement).
+# ---------------------------------------------------------------- nombres de figures (QC-8 M4)
+none | ajoute une paire de chiens près du portail | ACT figure.add_animal species=Dog count=2
+none | ajoute zéro personne | ASK
+none | mets quelques canards sur l'étang | ASK
+none | ajoute un couple de lapins dans le jardin | ACT figure.add_animal species=Rabbit count=2
+none | ajoute un troupeau de moutons sur la colline | ASK
+none | ajoute douze personnes qui attendent à la gare de Kyoto | ACT figure.add_crowd count=12
+none | ajoute un garçon de neuf ans | ACT figure.add_person age=9 sex=Male
+none | ajoute une femme de 1,72 m | ACT figure.add_person sex=Female height=1.72
+person | rends-le plus grand de 20 cm | ACT figure.edit height.add=0.2
+person | donne-lui quatre-vingt-dix ans | ACT figure.edit age=90
+none | ajoute une girafe près de la fontaine | ASK
+none | annule les deux dernières actions | ACT meta.undo count=2
+# ---------------------------------------------------------------- rendu et soleil (M5, M6)
+none | fais un rendu au coucher du soleil à Kyoto le 15 mars | ACT render.image place=Kyoto date=2026-03-15 time=~18:04
+none | fais un rendu au lever du soleil à Utrecht le 23 septembre | ACT render.image place=Utrecht date=2026-09-23 time=~07:27
+none | rends la vue aérienne en 4k | ACT render.image width=3840 view=aerial
+none | fais une animation de 10 secondes de la journée | ACT render.animation kind=day duration=10
+none | fais un rendu en 1280 par 720 en qualité brouillon | ACT render.image width=1280 height=720 quality=draft
+none | fais un rendu à midi le 21 juin à Perth | ACT render.image time=12:00 date=2026-06-21 place=Perth
+none | fais un rendu à Valparaíso au coucher du soleil le 21 décembre | ACT render.image place=Valparaiso date=2026-12-21 time=~20:54
+site | place le soleil au coucher du soleil le 4 juillet | ACT sun.set date=2026-07-04 time=~21:27
+site | fais un rendu en hiver | ACT render.image date=2026-12-21
+none | à quelle heure le soleil se lève-t-il à Nairobi | ACT sun.query what=sunrise place=Nairobi
+none | combien d'heures de jour y a-t-il à Reykjavik le 21 décembre | ACT sun.query what=daylength place=Reykjavik date=2026-12-21
+none | quelle est la longueur des ombres à midi à Berne le 21 juin | ACT sun.study kind=shadows date=2026-06-21 place=Berne
+# ---------------------------------------------------------------- arbres, pelouses, matériaux
+none | plante trois tilleuls le long de la rue | ACT flora.add_tree count=3
+none | plante un palmier du Chili à côté de la terrasse à Valparaíso | ASK flora.add_tree
+none | plante un baobab près de Nairobi | ACT flora.add_tree species=adansonia-digitata
+none | crée une pelouse d'herbe alpine | ACT flora.add_lawn
+lawn | coupe l'herbe à 6 cm | ACT flora.edit_lawn mowHeight=0.06
+wall | utilise du bois de cèdre patiné pour le mur | ACT material.apply
+roof | mets des tuiles rouges en terre cuite sur le toit | ACT material.apply material=roof-clay-tiles
+wall | fais le mur en marbre blanc | ACT material.apply material=marble-white
+# ---------------------------------------------------------------- ville, terrain, lieux
+building | rends le bâtiment plus haut de 8 m | ACT city.edit height.add=8
+building | donne un toit plat au bâtiment | ACT city.edit roof=Flat
+building | mets la hauteur du bâtiment à 30 pieds | ACT city.edit height=9.144
+none | exporte la ville en gltf | ACT city.export format=gltf
+none | crée les bâtiments à partir du nuage de points | ACT city.build
+none | trace des courbes de niveau tous les 2 mètres | ACT terrain.contours interval=2
+none | va à Berne | ACT place.locate place=Berne
+none | emmène-moi à 35,68 ; 139,69 | ACT place.locate
+none | cache les étiquettes | ACT terrain.layers group=labels visible=false
+none | exporte le terrain en STL | ACT terrain.export format=stl
+none | quel temps fait-il à Kyoto | ACT env.weather
+none | quelles plantes pousseraient dans un coin ombragé et humide | ACT plants.suggest light=shade moisture=wet
+none | ciel dégagé s'il te plaît | ACT sky.set sky=clear-noon
+fence | déplace-la de 3 mètres vers le nord | ACT geom.move dy=3
+fence | fais-la tourner de 30 degrés dans le sens horaire | ACT geom.rotate angle=-30
+# ---------------------------------------------------------------- pas des demandes
+none | merci | NOP
+none | quelle est la capitale du Kenya | NOP
+none | ajoute un chien mais pas de chat | ACT figure.add_animal species=Dog

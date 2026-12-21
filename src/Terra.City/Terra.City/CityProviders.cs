@@ -72,6 +72,9 @@ public sealed class CityPointBatch
 
 	/// <summary>True when the provider says the points carry ASPRS classes.</summary>
 	public bool Classified { get; set; }
+
+	/// <summary>Messages of the provider itself (a typed coordinate system that replaced the one of a file); the runner puts them in front of the result's messages.</summary>
+	public List<Msg> Messages { get; set; } = new List<Msg>();
 }
 
 /// <summary>
@@ -194,7 +197,10 @@ public sealed class MemoryPointProvider : ICityPointProvider
 	}
 }
 
-/// <summary>LAS, LAZ and COPC files on disk. The CRS comes from each file (or from <see cref="CrsOverride"/> when the file has none).</summary>
+/// <summary>
+/// LAS, LAZ and COPC files on disk. The CRS comes from <see cref="CrsOverride"/> when one was typed, else from each file. A typed code is checked first (an unknown one is refused as such, E1222) and always wins:
+/// it is the person's word against a record in the file that is wrong more often than people think; when the file names a different system the result says so (W1221) with both codes.
+/// </summary>
 public sealed class FilePointProvider : ICityPointProvider
 {
 	private readonly IList<string> _files;
@@ -205,7 +211,7 @@ public sealed class FilePointProvider : ICityPointProvider
 
 	public bool NeedsNetwork => false;
 
-	/// <summary>Used when a file has no coordinate system inside (nothing is ever assumed).</summary>
+	/// <summary>The coordinate system that was typed (an EPSG code or a definition): it is used for every file and wins over the one inside a file; "" when none was typed. Nothing is ever assumed.</summary>
 	public string CrsOverride { get; set; } = "";
 
 	public string Credit { get; set; } = "";
@@ -238,6 +244,17 @@ public sealed class FilePointProvider : ICityPointProvider
 		return false;
 	}
 
+	/// <summary>True when two coordinate system texts name the same system: the same EPSG number (written EPSG:n or n), else the same text without case and spaces.</summary>
+	internal static bool SameCrs(string a, string b)
+	{
+		string na = Terra.Geodesy.CrsRegistry.NormalizeCode(a), nb = Terra.Geodesy.CrsRegistry.NormalizeCode(b);
+		if (na != null && nb != null)
+		{
+			return string.Equals(na, nb, StringComparison.OrdinalIgnoreCase);
+		}
+		return string.Equals(string.Concat((a ?? "").Where(c => !char.IsWhiteSpace(c))), string.Concat((b ?? "").Where(c => !char.IsWhiteSpace(c))), StringComparison.OrdinalIgnoreCase);
+	}
+
 	/// <summary>The WKT record of a LAS file ("" when it has none).</summary>
 	public static string WktOf(PointCloudFile p)
 	{
@@ -255,6 +272,11 @@ public sealed class FilePointProvider : ICityPointProvider
 	{
 		CityPointBatch batch = new CityPointBatch();
 		int n = 0;
+		string typed = (CrsOverride ?? "").Trim();
+		if (typed.Length > 0 && Terra.Geodesy.ModelCrs.TryResolve(typed) == null)
+		{
+			throw new TerraException(CityCrsMessages.UnknownCrs(typed));
+		}
 		foreach (string f in _files)
 		{
 			ct.ThrowIfCancellationRequested();
@@ -281,9 +303,13 @@ public sealed class FilePointProvider : ICityPointProvider
 					// a WKT without an EPSG code of its own is still a definition (it is resolved from its parameters)
 					crs = WktOf(p);
 				}
-				if (string.IsNullOrWhiteSpace(crs))
+				if (typed.Length > 0)
 				{
-					crs = CrsOverride;
+					if (!string.IsNullOrWhiteSpace(crs) && !SameCrs(crs, typed) && !batch.Messages.Any(m => m.Code == "W1221"))
+					{
+						batch.Messages.Add(CityCrsMessages.CrsOverridden(crs, typed));
+					}
+					crs = typed;
 				}
 				if (!string.IsNullOrWhiteSpace(batch.Crs) && !string.IsNullOrWhiteSpace(crs) && !string.Equals(batch.Crs, crs, StringComparison.OrdinalIgnoreCase))
 				{
@@ -328,7 +354,7 @@ public static class CityRunner
 			}
 		};
 		CityPointBatch batch = provider.Fetch(area, fo, ct);
-		List<Msg> pre = new List<Msg>();
+		List<Msg> pre = new List<Msg>(batch.Messages);
 		CityCloud cloud = CityPreflight.ToCloud(batch.Points, batch.Crs, batch.VerticalCrs, pre);
 		CityRequest req = new CityRequest
 		{

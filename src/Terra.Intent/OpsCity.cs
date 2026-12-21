@@ -196,6 +196,45 @@ public sealed class CityEditOp : IntentOperation
 		return Make(score, call);
 	}
 
+	/// <summary>The roof shapes in words, English and French (QC-8 m3: a French plan said "toit Flat").</summary>
+	internal static string RoofNameEn(string shape)
+	{
+		switch (shape)
+		{
+		case "Flat":
+			return "flat";
+		case "Shed":
+			return "shed (one slope)";
+		case "Gable":
+			return "gable (two slopes)";
+		case "Hip":
+			return "hip";
+		case "Mansard":
+			return "mansard";
+		default:
+			return shape.ToLowerInvariant();
+		}
+	}
+
+	internal static string RoofNameFr(string shape)
+	{
+		switch (shape)
+		{
+		case "Flat":
+			return "plat";
+		case "Shed":
+			return "monopente";
+		case "Gable":
+			return "à deux pans";
+		case "Hip":
+			return "en croupe";
+		case "Mansard":
+			return "mansardé";
+		default:
+			return shape.ToLowerInvariant();
+		}
+	}
+
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
 		CityIntentRequest r = new CityIntentRequest { Action = "edit", Roof = call.Str("roof"), Delete = call.Bool("delete"), AllObjects = call.Str("scope") == "all" };
@@ -224,8 +263,8 @@ public sealed class CityEditOp : IntentOperation
 				fr.Add("hauteur × " + OpHelp.Format(call.Num("height.scale")));
 				break;
 			case "roof":
-				en.Add("roof " + kv.Value);
-				fr.Add("toit " + kv.Value);
+				en.Add("roof " + RoofNameEn(kv.Value));
+				fr.Add("toit " + RoofNameFr(kv.Value));
 				break;
 			case "delete":
 				en.Add("delete it");
@@ -443,14 +482,14 @@ public sealed class CityBuildOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = OpHelp.HasAny(c, Lex.VerbBuild) && c.Has("build", "construct", "generate", "extract", "construis", "construire", "genere", "extrais");
+		bool verb = OpHelp.HasAny(c, Lex.VerbBuild) && c.Has("build", "construct", "generate", "extract", "create", "construis", "construire", "genere", "extrais", "cree", "creer", "creez");
 		bool noun = c.Has("buildings", "batiments", "city", "ville");
 		bool source = c.Has("lidar", "points", "cloud", "nuage", "data", "donnees", "las", "laz", "scan");
 		if (!verb || !noun || !source)
 		{
 			return null;
 		}
-		c.ConsumeWords("build", "construct", "generate", "extract", "construis", "construire", "genere", "extrais", "the", "les", "le", "la", "buildings", "batiments", "city", "ville", "from", "a", "partir", "du", "de", "des", "point", "points", "cloud", "nuage", "lidar", "data", "donnees", "d");
+		c.ConsumeWords("build", "construct", "generate", "extract", "create", "cree", "creer", "creez", "construis", "construire", "genere", "extrais", "the", "les", "le", "la", "buildings", "batiments", "city", "ville", "from", "a", "partir", "du", "de", "des", "point", "points", "cloud", "nuage", "lidar", "data", "donnees", "d");
 		return Make(0.92);
 	}
 

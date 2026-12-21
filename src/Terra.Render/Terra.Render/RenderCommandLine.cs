@@ -74,6 +74,17 @@ public static class RenderCommandLine
 		return v;
 	}
 
+	/// <summary>Reads a number and refuses it when it is outside the range (E1225).</summary>
+	private static double Ranged(string s, string name, double low, double high)
+	{
+		double v = D(s, name);
+		if (v < low || v > high)
+		{
+			throw new TerraException(RenderOptionMessages.E1225(name, v, low, high));
+		}
+		return v;
+	}
+
 	private static int I(string s, string name)
 	{
 		int v;
@@ -144,13 +155,13 @@ public static class RenderCommandLine
 						break;
 					}
 				case "--elev":
-					r.Place.ElevationM = D(Next(), o);
+					r.Place.ElevationM = Ranged(Next(), o, -500.0, 9000.0);
 					break;
 				case "--tz":
 					r.Place.TimeZone = Next();
 					break;
 				case "--north":
-					r.Place.NorthAngleDeg = D(Next(), o);
+					r.Place.NorthAngleDeg = Ranged(Next(), o, -360.0, 360.0);
 					r.Place.NorthTyped = true;
 					break;
 				case "--date":
@@ -176,13 +187,13 @@ public static class RenderCommandLine
 						break;
 					}
 				case "--turbidity":
-					r.Place.Turbidity = D(Next(), o);
+					r.Place.Turbidity = Ranged(Next(), o, 1.7, 10.0);
 					break;
 				case "--cloud":
-					r.Place.CloudCover = D(Next(), o);
+					r.Place.CloudCover = Ranged(Next(), o, 0.0, 1.0);
 					break;
 				case "--albedo":
-					r.Place.GroundAlbedo = D(Next(), o);
+					r.Place.GroundAlbedo = Ranged(Next(), o, 0.0, 1.0);
 					break;
 				case "--moon":
 					r.Place.Moon = true;
@@ -200,14 +211,18 @@ public static class RenderCommandLine
 					{
 						string v = Next();
 						string[] p = v.Split(':');
-						r.Aspect = p.Length == 2 ? D(p[0], o) / D(p[1], o) : D(v, o);
+						r.Aspect = p.Length == 2 ? D(p[0], o) / Math.Max(1E-12, Math.Abs(D(p[1], o))) : D(v, o);
+						if (!(r.Aspect >= 0.05 && r.Aspect <= 20.0))
+						{
+							throw new TerraException(RenderOptionMessages.E1225(o, r.Aspect, 0.05, 20.0));
+						}
 						break;
 					}
 				case "--view":
 					r.View = Enum2<ViewKind>(Next(), "view");
 					break;
 				case "--azimuth":
-					r.Azimuth = D(Next(), o);
+					r.Azimuth = Ranged(Next(), o, -360.0, 360.0);
 					break;
 				case "--seed":
 					r.Seed = I(Next(), o);
@@ -216,7 +231,7 @@ public static class RenderCommandLine
 					r.Threads = I(Next(), o);
 					break;
 				case "--exposure":
-					r.Exposure = D(Next(), o);
+					r.Exposure = Ranged(Next(), o, -8.0, 8.0);
 					break;
 				case "--snow":
 					r.Snow = Next().ToLowerInvariant() != "off";
@@ -231,8 +246,24 @@ public static class RenderCommandLine
 					r.Format = Next().ToLowerInvariant();
 					break;
 				case "--lod":
-					r.Lod = true;
-					break;
+					{
+						// "--lod" alone switches the simplification on; "--lod 0" / "--lod off" switches it off (QC-8 m7: "--lod 0" answered "Unknown option 0.")
+						r.Lod = true;
+						if (i + 1 < a.Length && !a[i + 1].StartsWith("-", StringComparison.Ordinal) && a[i + 1].Length <= 5)
+						{
+							string v = a[i + 1].ToLowerInvariant();
+							if (v == "0" || v == "off" || v == "no" || v == "false" || v == "non")
+							{
+								r.Lod = false;
+								i++;
+							}
+							else if (v == "1" || v == "on" || v == "yes" || v == "true" || v == "oui")
+							{
+								i++;
+							}
+						}
+						break;
+					}
 				case "--frames":
 					r.Frames = I(Next(), o);
 					break;

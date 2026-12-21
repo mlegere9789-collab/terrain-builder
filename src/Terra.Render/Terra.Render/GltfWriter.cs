@@ -40,6 +40,12 @@ public sealed class GltfOptions
 	public List<SunKey> SunPath { get; } = new List<SunKey>();
 
 	public string AnimationName { get; set; } = "Terrain animation";
+
+	/// <summary>File name of the binary buffer that the .gltf points to (QC-8 M3: it is named after the .gltf by <see cref="GltfWriter.Write"/> so that two exports into one folder never share a buffer).</summary>
+	public string BufferName { get; set; } = "scene.bin";
+
+	/// <summary>Folder (next to the .gltf) that holds the images; named after the .gltf by <see cref="GltfWriter.Write"/>.</summary>
+	public string TextureFolder { get; set; } = "textures";
 }
 
 /// <summary>The files of a glTF export: the json text, the binary buffer, the images and, for the binary form, the finished .glb.</summary>
@@ -269,7 +275,7 @@ public static class GltfWriter
 
 	public static GltfResult Build(RenderScene scene, GltfOptions opt)
 	{
-		ExportPlan plan = ExportPlan.Build(scene);
+		ExportPlan plan = ExportPlan.Build(scene, opt.TextureFolder);
 		ExportAssets assets = plan.Assets;
 		Bin bin = new Bin();
 		List<string> viewJson = new List<string>();
@@ -374,7 +380,7 @@ public static class GltfWriter
 			}
 			else
 			{
-				imageJson.Add("{\"uri\":" + Quote(img.Key) + ",\"mimeType\":\"image/png\"}");
+				imageJson.Add("{\"uri\":" + Quote(UriPath(img.Key)) + ",\"mimeType\":\"image/png\"}");
 			}
 		}
 		List<string> textureJson = new List<string>();
@@ -657,7 +663,7 @@ public static class GltfWriter
 		j.Append(",\"buffers\":[{\"byteLength\":").Append(totalLen.ToString(CultureInfo.InvariantCulture));
 		if (!opt.Binary)
 		{
-			j.Append(",\"uri\":\"scene.bin\"");
+			j.Append(",\"uri\":").Append(Quote(UriPath(opt.BufferName)));
 		}
 		j.Append("}]}");
 		GltfResult res = new GltfResult { Json = j.ToString(), Buffer = bin.Data.ToArray(), Images = assets.Images, Nodes = nodeJson.Count, Primitives = primCount, Triangles = plan.InstancedTriangles };
@@ -666,6 +672,17 @@ public static class GltfWriter
 			res.Glb = Pack(res.Json, res.Buffer);
 		}
 		return res;
+	}
+
+	/// <summary>A relative file path as a glTF uri: each segment percent-encoded (a file named "site 1.gltf" has the buffer "site%201.bin").</summary>
+	internal static string UriPath(string path)
+	{
+		string[] parts = path.Split('/');
+		for (int i = 0; i < parts.Length; i++)
+		{
+			parts[i] = Uri.EscapeDataString(parts[i]);
+		}
+		return string.Join("/", parts);
 	}
 
 	private static string Quote(string s)
@@ -723,15 +740,19 @@ public static class GltfWriter
 		return o.ToArray();
 	}
 
-	/// <summary>Writes the scene to a .gltf (with scene.bin and textures/ next to it) or a .glb; returns the files written. Checks the result before keeping it.</summary>
+	/// <summary>Writes the scene to a .gltf (with &lt;name&gt;.bin and &lt;name&gt;_textures/ next to it) or a .glb; returns the files written. Checks the result before keeping it.</summary>
 	public static IReadOnlyList<string> Write(RenderScene scene, string path, GltfOptions opt)
 	{
 		GltfOptions o = opt;
 		string lower = path.ToLowerInvariant();
 		bool glb = lower.EndsWith(".glb", StringComparison.Ordinal);
-		if (glb != o.Binary)
+		string stem = Path.GetFileNameWithoutExtension(path);
+		// QC-8 M3: the buffer and the images of a .gltf are named after it, so that an export never overwrites the data of an earlier one in the same folder
+		string bufferName = stem + ".bin";
+		string textureFolder = stem + "_textures";
+		if (glb != o.Binary || (!glb && (o.BufferName != bufferName || o.TextureFolder != textureFolder)))
 		{
-			o = new GltfOptions { Binary = glb, IncludeSun = opt.IncludeSun, IncludeCamera = opt.IncludeCamera, AnimationName = opt.AnimationName };
+			o = new GltfOptions { Binary = glb, IncludeSun = opt.IncludeSun, IncludeCamera = opt.IncludeCamera, AnimationName = opt.AnimationName, BufferName = bufferName, TextureFolder = textureFolder };
 			o.CameraPath.AddRange(opt.CameraPath);
 			o.SunPath.AddRange(opt.SunPath);
 		}
@@ -752,7 +773,7 @@ public static class GltfWriter
 		}
 		File.WriteAllText(path, r.Json, new UTF8Encoding(false));
 		files.Add(path);
-		string bin = Path.Combine(dir, "scene.bin");
+		string bin = Path.Combine(dir, o.BufferName);
 		File.WriteAllBytes(bin, r.Buffer);
 		files.Add(bin);
 		foreach (KeyValuePair<string, byte[]> img in r.Images)

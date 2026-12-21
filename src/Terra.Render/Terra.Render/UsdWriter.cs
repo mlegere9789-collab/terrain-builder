@@ -19,6 +19,9 @@ public sealed class UsdOptions
 
 	/// <summary>Frames per second of the animation time codes.</summary>
 	public double FramesPerSecond { get; set; } = 24.0;
+
+	/// <summary>Folder of the images next to a .usda; <see cref="UsdWriter.Write"/> names it after the file (QC-8 M3). Inside a .usdz the images are always in "textures".</summary>
+	public string TextureFolder { get; set; } = "textures";
 }
 
 public sealed class UsdResult
@@ -98,7 +101,7 @@ public static class UsdWriter
 
 	public static UsdResult Build(RenderScene scene, UsdOptions opt, bool imagesInFolder)
 	{
-		ExportPlan plan = ExportPlan.Build(scene);
+		ExportPlan plan = ExportPlan.Build(scene, imagesInFolder ? opt.TextureFolder : "textures");
 		ExportAssets assets = plan.Assets;
 		string prefix = imagesInFolder ? "./" : "";
 		SkyModel sky = scene.BuildSky();
@@ -355,7 +358,15 @@ public static class UsdWriter
 			files.Add(path);
 			return files;
 		}
-		UsdResult res = Build(scene, opt, true);
+		UsdOptions o = opt;
+		string folder = Path.GetFileNameWithoutExtension(path) + "_usd_textures";
+		if (o.TextureFolder != folder)
+		{
+			o = new UsdOptions { IncludeSun = opt.IncludeSun, IncludeCamera = opt.IncludeCamera, FramesPerSecond = opt.FramesPerSecond, TextureFolder = folder };
+			o.CameraPath.AddRange(opt.CameraPath);
+			o.SunPath.AddRange(opt.SunPath);
+		}
+		UsdResult res = Build(scene, o, true);
 		string bad = UsdCheck.Check(res.Usda, res.Images.Keys);
 		if (bad != null)
 		{

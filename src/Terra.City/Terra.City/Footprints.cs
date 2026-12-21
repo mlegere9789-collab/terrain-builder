@@ -287,8 +287,118 @@ public static class FootprintRegularizer
 		{
 			return null;
 		}
+		// QC-8 M8: the traced cells reach about half a cell beyond the true edge, so a U or an L with a wide notch can still fill 90 % of its rectangle as cells. The points tell better: in blocks of two cells
+		// (at least 1.5 m) a rectangle has a return in nearly every block, a U with an 8 m notch in about 80 %.
+		if (cellArea > 0.0 && OccupiedShare(us, vs, u0, u1, v0, v1, Math.Max(2.0 * cell, 1.5)) < 0.93)
+		{
+			return null;
+		}
 		Func<double, double, Pt> back = (double u, double v) => new Pt(u * ca - v * sa, u * sa + v * ca);
 		return new Pt[4] { back(u0, v0), back(u1, v0), back(u1, v1), back(u0, v1) };
+	}
+
+	/// <summary>The share of the blocks of a rectangle (blocks of <paramref name="block"/> metres) that hold at least one point.</summary>
+	internal static double OccupiedShare(IList<double> us, IList<double> vs, double u0, double u1, double v0, double v1, double block)
+	{
+		int nu = Math.Max(1, (int)Math.Round((u1 - u0) / block));
+		int nv = Math.Max(1, (int)Math.Round((v1 - v0) / block));
+		bool[] seen = new bool[nu * nv];
+		int occupied = 0;
+		for (int i = 0; i < us.Count; i++)
+		{
+			int iu = (int)Math.Floor((us[i] - u0) / (u1 - u0) * nu), iv = (int)Math.Floor((vs[i] - v0) / (v1 - v0) * nv);
+			if (iu < 0 || iu >= nu || iv < 0 || iv >= nv)
+			{
+				continue;
+			}
+			int k = iv * nu + iu;
+			if (!seen[k])
+			{
+				seen[k] = true;
+				occupied++;
+			}
+		}
+		return occupied / (double)(nu * nv);
+	}
+
+	/// <summary>The share of the area of a convex hull of uniformly scattered points that the hull misses is about <c>3.35 / n^(2/3)</c> (n = number of points; measured by simulation on discs and ellipses from 100 to 12,000 points, constant within 3 %).</summary>
+	internal const double HullMissingConstant = 3.35;
+
+	/// <summary>
+	/// The plan of a round building (silo, round tower, gazebo, oval hall) from its points (QC-8 M8: a 4 m radius disc became a 4-corner box with 13 % too much area).
+	/// The plan is round when the convex hull of the points fills at most 90 % of its smallest bounding rectangle (a rectangle fills 100 %, a disc or an ellipse 78.5 %, a regular hexagon 83 %)
+	/// and the traced cells fill the hull (a T, an L or a U leave gaps and are rectilinear). The outline is the hull, enlarged by the share that a hull of this many scattered points misses,
+	/// resampled to between 16 and 48 corners and scaled so that its area is exactly that corrected area. Null when the plan is not round.
+	/// </summary>
+	public static Pt[] RoundFromPoints(CityCloud c, IList<int> pts, double cellArea)
+	{
+		if (pts.Count < 40)
+		{
+			return null;
+		}
+		int step = Math.Max(1, pts.Count / 30000);
+		List<Pt> xy = new List<Pt>(pts.Count / step + 1);
+		for (int i = 0; i < pts.Count; i += step)
+		{
+			xy.Add(new Pt(c.X[pts[i]], c.Y[pts[i]]));
+		}
+		Pt[] hull = Poly.ConvexHull(xy);
+		if (hull.Length < 8)
+		{
+			return null;
+		}
+		hull = Poly.Ccw(hull);
+		double hullArea = Math.Abs(Poly.SignedArea(hull));
+		OrientedRect rect = Poly.MinAreaRect(hull);
+		double rectArea = rect.Length * rect.Width;
+		if (hullArea < 1E-6 || rectArea < 1E-6 || hullArea / rectArea > 0.90 || cellArea > 0.0 && cellArea / hullArea < 0.88)
+		{
+			return null;
+		}
+		// a curved outline is well resolved by the hull of its points: many short edges (an L, a T or a U has a few long ones, and a hexagon or octagon too few corners to be told from a chamfered box)
+		double hullPerimeter = Poly.Perimeter(hull);
+		double longest = 0.0;
+		for (int i = 0; i < hull.Length; i++)
+		{
+			longest = Math.Max(longest, hull[i].Dist(hull[(i + 1) % hull.Length]));
+		}
+		if (hull.Length < 12 || longest > 0.2 * hullPerimeter)
+		{
+			return null;
+		}
+		double n = xy.Count * (double)step;
+		double target = hullArea / Math.Max(0.75, 1.0 - HullMissingConstant * Math.Pow(n, -2.0 / 3.0));
+		double perimeter = Poly.Perimeter(hull);
+		int m = Math.Max(16, Math.Min(48, (int)Math.Round(perimeter / 1.0)));
+		Pt[] ring = new Pt[m];
+		int seg = 0;
+		double acc = 0.0;
+		double segLen = (hull[1 % hull.Length] - hull[0]).Length;
+		for (int k = 0; k < m; k++)
+		{
+			double want = perimeter * k / m;
+			while (acc + segLen < want && seg < hull.Length - 1)
+			{
+				acc += segLen;
+				seg++;
+				segLen = (hull[(seg + 1) % hull.Length] - hull[seg]).Length;
+			}
+			double t = segLen > 1E-12 ? (want - acc) / segLen : 0.0;
+			Pt a = hull[seg], b = hull[(seg + 1) % hull.Length];
+			ring[k] = new Pt(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t);
+		}
+		double ringArea = Math.Abs(Poly.SignedArea(ring));
+		if (ringArea < 1E-9)
+		{
+			return null;
+		}
+		Pt centre = Poly.Centroid(ring);
+		double scale = Math.Sqrt(target / ringArea);
+		for (int k = 0; k < m; k++)
+		{
+			ring[k] = new Pt(centre.X + (ring[k].X - centre.X) * scale, centre.Y + (ring[k].Y - centre.Y) * scale);
+		}
+		return Poly.Ccw(ring);
 	}
 
 	public static Pt[] Regularize(Pt[] ring, double cell, double squareAngleDeg, double dominantDeg, bool regularize)

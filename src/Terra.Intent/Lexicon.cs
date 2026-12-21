@@ -111,6 +111,19 @@ public static class Lex
 		{ "femme", FigureSex.Female }, { "femmes", FigureSex.Female }, { "fille", FigureSex.Female }, { "filles", FigureSex.Female }, { "feminin", FigureSex.Female }, { "gamine", FigureSex.Female }, { "she", FigureSex.Female }
 	};
 
+	/// <summary>Animals people ask for that the figure library does not have (QC-8 m1: "add a zebra" answered nothing at all). The answer names the animals that exist.</summary>
+	public static readonly HashSet<string> UnsupportedAnimals = new HashSet<string>(StringComparer.Ordinal)
+	{
+		"zebra", "zebras", "zebre", "zebres", "giraffe", "giraffes", "girafe", "girafes", "kangaroo", "kangaroos", "kangourou", "kangourous", "lion", "lions", "lionne", "tiger", "tigers", "tigre", "tigres",
+		"elephant", "elephants", "bear", "bears", "ours", "ourse", "wolf", "wolves", "loup", "loups", "fox", "foxes", "renard", "renards", "monkey", "monkeys", "singe", "singes", "goat", "goats", "chevre", "chevres",
+		"pig", "pigs", "porc", "porcs", "cochon", "cochons", "chicken", "chickens", "poule", "poules", "poulet", "poulets", "hen", "hens", "rooster", "roosters", "coq", "goose", "geese", "oie", "oies", "swan", "swans", "cygne", "cygnes",
+		"owl", "owls", "hibou", "hiboux", "chouette", "eagle", "eagles", "aigle", "aigles", "camel", "camels", "chameau", "chameaux", "llama", "llamas", "lama", "lamas", "alpaca", "alpacas", "donkey", "donkeys", "ane", "anes", "mule",
+		"mice", "mouse", "souris", "rat", "rats", "squirrel", "squirrels", "ecureuil", "ecureuils", "hedgehog", "hedgehogs", "herisson", "herissons", "frog", "frogs", "grenouille", "grenouilles", "snake", "snakes", "serpent", "serpents",
+		"fish", "poisson", "poissons", "turtle", "turtles", "tortue", "tortues", "penguin", "penguins", "pingouin", "pingouins", "manchot", "manchots", "koala", "koalas", "panda", "pandas", "bison", "buffalo", "buffle", "buffles",
+		"hippo", "hippos", "rhino", "rhinos", "rhinoceros", "crocodile", "crocodiles", "dolphin", "dolphins", "dauphin", "dauphins", "whale", "whales", "baleine", "baleines", "seal", "seals", "phoque", "phoques", "ostrich", "autruche", "autruches",
+		"parrot", "parrots", "perroquet", "perroquets", "flamingo", "flamingos", "flamant", "flamants", "peacock", "peacocks", "paon", "paons", "turkey", "turkeys", "dinde", "dindes", "swan", "bat", "bats", "chauve", "gorilla", "gorille", "gorilles"
+	};
+
 	public static readonly Dictionary<string, AnimalSpecies> AnimalWords = new Dictionary<string, AnimalSpecies>(StringComparer.Ordinal)
 	{
 		{ "dog", AnimalSpecies.Dog }, { "dogs", AnimalSpecies.Dog }, { "puppy", AnimalSpecies.Dog }, { "chien", AnimalSpecies.Dog }, { "chiens", AnimalSpecies.Dog }, { "chiot", AnimalSpecies.Dog }, { "chienne", AnimalSpecies.Dog },
@@ -393,6 +406,17 @@ public static class Lex
 			if (frw.Length > 1)
 			{
 				Add(frw[0], sp.Id);
+			}
+		}
+		// the same tree under other common names (QC-8: "linden trees" was not known although "lime" and "tilleul" are)
+		foreach (KeyValuePair<string, string> alias in new Dictionary<string, string> { { "linden", "lime" }, { "basswood", "lime" }, { "limetree", "lime" } })
+		{
+			if (d.TryGetValue(alias.Value, out List<string> ids))
+			{
+				foreach (string id in ids.ToList())
+				{
+					Add(alias.Key, id);
+				}
 			}
 		}
 		return d;

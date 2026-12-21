@@ -37,7 +37,7 @@ internal static class ModuleReaders
 		case "render.image":
 			return Render(new[] { new SlotSpec("width", SlotType.Integer).Range(16, 16384).In("px"), new SlotSpec("height", SlotType.Integer).Range(16, 16384).In("px"), new SlotSpec("quality", SlotType.Choice).Of("draft", "good", "best"), new SlotSpec("view", SlotType.Choice).Of("current", "aerial", "top", "street", "panorama") });
 		case "render.animation":
-			return Render(new[] { new SlotSpec("kind", SlotType.Choice).Of("turntable", "year", "day"), new SlotSpec("frames", SlotType.Integer).Range(2, 1000), new SlotSpec("quality", SlotType.Choice).Of("draft", "good", "best"), new SlotSpec("width", SlotType.Integer).Range(16, 16384).In("px") });
+			return Render(new[] { new SlotSpec("kind", SlotType.Choice).Of("turntable", "year", "day"), new SlotSpec("frames", SlotType.Integer).Range(2, 1000), new SlotSpec("duration", SlotType.Number).Range(0.25, MaxDurationSeconds).In("s"), new SlotSpec("quality", SlotType.Choice).Of("draft", "good", "best"), new SlotSpec("width", SlotType.Integer).Range(16, 16384).In("px") });
 		case "render.export":
 			return new[] { new SlotSpec("format", SlotType.Choice).Of("gltf", "glb", "usdz", "usda"), new SlotSpec("time", SlotType.Time), new SlotSpec("date", SlotType.Date), new SlotSpec("place", SlotType.Text) };
 		case "render.look":
@@ -45,6 +45,12 @@ internal static class ModuleReaders
 		}
 		return new SlotSpec[0];
 	}
+
+	/// <summary>The longest animation that can be asked for in seconds: the 1000 pictures of the frames slot at the default of 24 pictures per second.</summary>
+	public const double MaxDurationSeconds = 41.0;
+
+	/// <summary>Pictures per second that "a 10 second animation" is worked out with (the default of the render settings).</summary>
+	public const double DefaultFps = 24.0;
 
 	private static SlotSpec[] Render(SlotSpec[] own)
 	{
@@ -76,6 +82,46 @@ internal static class ModuleReaders
 		}
 		if (withTime)
 		{
+			if (r.Question != null)
+			{
+				return;
+			}
+			// QC-8 M5: "at sunset", "at dawn", "in the morning", "in winter" are carried into the plan, never dropped
+			bool fromTo = r.Time.Length == 0 && call.Operation == "render.animation" && (c.Has("sunrise", "lever") && c.Has("sunset", "coucher"));
+			if (fromTo)
+			{
+				// "animate the sun from sunrise to sunset": the animation of a day, which runs between the two
+				if (!call.Has("kind"))
+				{
+					call.Set("kind", "day");
+				}
+				ConsumeEventWords(c);
+				r.Notes.Add(OpHelp.B("An animation of a day runs from sunrise to sunset.", "Une animation d'une journée va du lever au coucher du soleil."));
+			}
+			else if (r.Time.Length == 0)
+			{
+				string moment = SunReader.EventWord(c);
+				if (moment.Length > 0)
+				{
+					Question eq = SunReader.EventTime(c, env, r, moment, out string evTime, true);
+					if (eq != null)
+					{
+						question = eq;
+						return;
+					}
+					r.Time = evTime;
+					ConsumeEventWords(c);
+				}
+				else
+				{
+					ReadDayPart(c, r);
+				}
+			}
+			if (r.Date.Length == 0 && r.DateFrom.Length == 0)
+			{
+				ReadSeason(c, env, r);
+			}
+			SunReader.ClockChangeNotes(env, r);
 			if (r.Time.Length > 0)
 			{
 				call.Set("time", r.Time);
@@ -86,6 +132,76 @@ internal static class ModuleReaders
 			}
 			call.Assumptions.AddRange(r.Notes);
 		}
+	}
+
+	private static void ConsumeEventWords(Clause c)
+	{
+		c.ConsumeWords("sunrise", "sunset", "sundown", "sunup", "dawn", "daybreak", "dusk", "nightfall", "lever", "coucher", "du", "au", "soleil", "aube", "crepuscule", "l", "at", "in", "en", "a", "la", "le", "the", "sun", "rise", "set", "first", "last", "light", "tombee", "de", "nuit", "premiere", "derniere", "lumiere", "point", "jour", "from", "to", "path", "course", "depuis");
+	}
+
+	/// <summary>"in the morning", "this afternoon", "le soir": a time of the day without a clock time becomes a stated default (09:00, 15:00, 19:00) that the plan names as an assumption (QC-8 M5).</summary>
+	private static void ReadDayPart(Clause c, SunReader.Reading r)
+	{
+		string part = c.Has("morning", "matin", "matinee") || c.HasPhrase("early morning") ? "morning"
+			: c.Has("afternoon") || c.HasPhrase("apres midi") ? "afternoon"
+			: c.Has("evening", "soir", "soiree") ? "evening" : "";
+		if (part.Length == 0)
+		{
+			return;
+		}
+		string time = part == "morning" ? "09:00" : part == "afternoon" ? "15:00" : "19:00";
+		r.Time = time;
+		if (part == "afternoon")
+		{
+			c.ConsumeWords("afternoon", "apres", "midi", "l", "in", "the", "this", "cet", "dans", "en", "a", "au");
+		}
+		else
+		{
+			c.ConsumeWords("morning", "matin", "matinee", "evening", "soir", "soiree", "early", "in", "the", "this", "ce", "le", "la", "au", "en", "dans", "a", "l", "cet", "cette");
+		}
+		r.Notes.Add(OpHelp.B("\"" + (part == "morning" ? "In the morning" : part == "afternoon" ? "In the afternoon" : "In the evening") + "\" was taken as " + time + " (say a clock time, or \"at sunrise\" / \"at sunset\", for another).", "\"" + (part == "morning" ? "Le matin" : part == "afternoon" ? "L'après-midi" : "Le soir") + "\" a été pris pour " + time + " (donnez une heure, ou « au lever » / « au coucher du soleil », pour une autre)."));
+	}
+
+	/// <summary>"in winter", "en été": the day of the solstice (summer, winter) or equinox (spring, autumn) of the year, in the hemisphere of the place (QC-8 M5).</summary>
+	private static void ReadSeason(Clause c, ParseEnv env, SunReader.Reading r)
+	{
+		string season = "";
+		int at = -1;
+		for (int i = 0; i < c.Toks.Count; i++)
+		{
+			if (c.Toks[i].Kind == TokKind.Word && !c.Consumed.Contains(i))
+			{
+				string s = Temporal.SeasonOf(c.Toks[i].Fold);
+				if (s.Length > 0 && !(c.Toks[i].Fold == "fall" && !(i > 0 && (c.Fold(i - 1) == "in" || c.Fold(i - 1) == "the"))))
+				{
+					season = s;
+					at = i;
+					break;
+				}
+			}
+		}
+		if (season.Length == 0)
+		{
+			return;
+		}
+		double lat = r.Place != null ? r.Place.Latitude : env.Context.Latitude;
+		double lon = r.Place != null ? r.Place.Longitude : env.Context.Longitude;
+		if (double.IsNaN(lat))
+		{
+			return;
+		}
+		bool solstice = season == "summer" || season == "winter";
+		Terra.Sun.SolarTerm term = Temporal.TermFor(season, solstice, lat >= 0);
+		DateTime date = Temporal.TermDate(env.Today.Year, term, lat, lon);
+		r.Date = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+		c.Consume(at, at);
+		if (at > 0 && (c.Fold(at - 1) == "in" || c.Fold(at - 1) == "en" || c.Fold(at - 1) == "au" || c.Fold(at - 1) == "the" || c.Fold(at - 1) == "durant" || c.Fold(at - 1) == "during" || c.Fold(at - 1) == "pendant"))
+		{
+			c.Consume(at - 1, at - 1);
+		}
+		string nameEn = season, nameFr = season == "summer" ? "l'été" : season == "winter" ? "l'hiver" : season == "spring" ? "le printemps" : "l'automne";
+		string termEn = solstice ? "solstice" : "equinox", termFr = solstice ? "solstice" : "équinoxe";
+		r.Notes.Add(OpHelp.B("\"" + char.ToUpperInvariant(nameEn[0]) + nameEn.Substring(1) + "\" was taken as the " + (lat >= 0 ? "northern" : "southern") + " hemisphere " + season + " " + termEn + ", " + r.Date + " (say a date for another day).", "« " + nameFr + " » a été pris pour le " + termFr + " " + (season == "summer" ? "d'été" : season == "winter" ? "d'hiver" : season == "spring" ? "de printemps" : "d'automne") + " de l'hémisphère " + (lat >= 0 ? "nord" : "sud") + ", le " + r.Date + " (donnez une date pour un autre jour)."));
 	}
 
 	private static Question Env(Clause c, ParseEnv env, IntentCall call)
@@ -243,6 +359,11 @@ internal static class ModuleReaders
 				call.Set("kind", kind);
 				c.ConsumeWords("turntable", "spin", "orbit", "rotation", "rotating", "tournante", "tour", "en", "all", "around", "seasons", "season", "year", "saisons", "saison", "annee", "yearly", "day", "journee", "daylight", "jour", "of", "the", "des", "de", "la", "d", "une", "a", "an");
 			}
+			Question durationQuestion = ReadDuration(c, call);
+			if (durationQuestion != null)
+			{
+				return durationQuestion;
+			}
 			for (int i = 0; i + 1 < c.Toks.Count; i++)
 			{
 				if (c.Toks[i].Kind == TokKind.Number && !c.Toks[i].Num.HasDecimals && !c.Consumed.Contains(i) && (c.Fold(i + 1) == "frames" || c.Fold(i + 1) == "frame" || c.Fold(i + 1) == "images" || c.Fold(i + 1) == "image" || c.Fold(i + 1) == "pictures" || c.Fold(i + 1) == "photogrammes"))
@@ -299,6 +420,69 @@ internal static class ModuleReaders
 		}
 		Place(c, env, call, true, out Question q);
 		return q;
+	}
+
+	/// <summary>
+	/// "a 10 second animation", "10-second", "10 s", "une animation de 10 secondes", "a 2 minute film", "half a minute": the length of an animation (QC-8 M6: it was read as 10 o'clock).
+	/// Returns a question when the length is out of reach (more than 41 seconds at 24 pictures per second, or less than a quarter of a second).
+	/// </summary>
+	private static Question ReadDuration(Clause c, IntentCall call)
+	{
+		for (int i = 0; i < c.Toks.Count; i++)
+		{
+			if (c.Consumed.Contains(i))
+			{
+				continue;
+			}
+			double seconds = -1.0;
+			int last = i;
+			if (c.Toks[i].Kind == TokKind.Number)
+			{
+				int j = i + 1;
+				if (j < c.Toks.Count && c.Toks[j].IsSym("-"))
+				{
+					j++;
+				}
+				if (j < c.Toks.Count && c.Toks[j].Kind == TokKind.Word)
+				{
+					string u = c.Toks[j].Fold;
+					double mult = u == "second" || u == "seconds" || u == "seconde" || u == "secondes" || u == "sec" || u == "secs" || u == "s" ? 1.0 : u == "minute" || u == "minutes" || u == "min" || u == "mins" || u == "mn" ? 60.0 : 0.0;
+					if (mult > 0.0)
+					{
+						seconds = c.Toks[i].Num.Value * mult;
+						last = j;
+					}
+				}
+			}
+			else if (c.Toks[i].Kind == TokKind.Word && (c.Fold(i) == "half" || c.Fold(i) == "demi" || c.Fold(i) == "demie") && i + 1 < c.Toks.Count)
+			{
+				int j = i + 1;
+				if (c.Fold(j) == "a" || c.Fold(j) == "une" || c.Fold(j) == "un")
+				{
+					j++;
+				}
+				if (j < c.Toks.Count && (c.Fold(j) == "minute" || c.Fold(j) == "minutes"))
+				{
+					seconds = 30.0;
+					last = j;
+				}
+			}
+			if (seconds < 0.0)
+			{
+				continue;
+			}
+			c.Consume(i, last);
+			c.ConsumeWords("long", "longue", "de", "d", "of", "a", "an", "une", "un", "film", "video", "clip");
+			if (seconds < 0.25 || seconds > MaxDurationSeconds)
+			{
+				Question q = OpHelp.Choose("animation-length", "An animation can last from a quarter of a second to " + OpHelp.Format(MaxDurationSeconds, 0) + " seconds (" + OpHelp.Format(Math.Floor(MaxDurationSeconds * DefaultFps), 0) + " pictures at " + OpHelp.Format(DefaultFps, 0) + " per second); " + OpHelp.Format(seconds) + " seconds is out of that range. How long should it be?", "Une animation dure de un quart de seconde à " + OpHelp.Format(MaxDurationSeconds, 0) + " secondes (" + OpHelp.Format(Math.Floor(MaxDurationSeconds * DefaultFps), 0) + " images à " + OpHelp.Format(DefaultFps, 0) + " par seconde) ; " + OpHelp.Format(seconds) + " secondes sortent de cette plage. Quelle durée voulez-vous ?");
+				q.FreeSlot = "duration";
+				return q;
+			}
+			call.Set("duration", seconds);
+			return null;
+		}
+		return null;
 	}
 
 	private static void ReadSize(Clause c, IntentCall call)

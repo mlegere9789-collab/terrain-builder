@@ -62,7 +62,7 @@ public sealed class TerrainGarden : TerraCommand
 					}
 					s = dr.Settings;
 					PlantsCommon.Save(s);
-					site = PlantsSite.Resolve(s, FM.Finite(dr.Latitude) ? dr.Latitude : lat, FM.Finite(dr.Longitude) ? dr.Longitude : lon);
+					site = PlantsCommon.ResolveSite(doc, s, FM.Finite(dr.Latitude) ? dr.Latitude : lat, FM.Finite(dr.Longitude) ? dr.Longitude : lon);
 					if (site == null)
 					{
 						RhinoApp.WriteLine(Loc.T("plants.cmd.noclimate"));

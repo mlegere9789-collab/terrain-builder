@@ -31,13 +31,51 @@ public sealed class RoofFit
 /// </summary>
 public static class RoofFitter
 {
+	/// <summary>Half a metre: the cell of the top-surface filter.</summary>
+	private const double TopCell = 0.5;
+
+	/// <summary>How far below the highest return of its cell a return may be and still belong to the roof.</summary>
+	private const double TopBand = 0.4;
+
+	/// <summary>
+	/// The returns of a building that belong to its roof: in every cell of half a metre the returns within 0.4 m of the highest one. Facade returns (a mobile survey, a steep flight line, walls classed with the roof) lie
+	/// below the roof in the cells at its edge and are left out; without this a building whose walls gave many more returns than its roof (QC-8 m8: 17 times more) was fitted on the walls and became a block.
+	/// The order of the returns is kept (deterministic).
+	/// </summary>
+	internal static List<int> TopSurface(CityCloud c, IList<int> candidate)
+	{
+		Dictionary<long, double> top = new Dictionary<long, double>();
+		foreach (int i in candidate)
+		{
+			long key = Key(c.X[i], c.Y[i]);
+			if (!top.TryGetValue(key, out double z) || c.Z[i] > z)
+			{
+				top[key] = c.Z[i];
+			}
+		}
+		List<int> keep = new List<int>(candidate.Count);
+		foreach (int i in candidate)
+		{
+			if (c.Z[i] >= top[Key(c.X[i], c.Y[i])] - TopBand)
+			{
+				keep.Add(i);
+			}
+		}
+		return keep;
+	}
+
+	private static long Key(double x, double y)
+	{
+		return ((long)Math.Floor(x / TopCell) << 32) ^ (uint)(int)Math.Floor(y / TopCell);
+	}
+
 	public static RoofFit Fit(CityCloud c, Polygon footprint, IList<int> candidate, CityOptions opt, int seed)
 	{
 		RoofFit fit = new RoofFit();
 		List<int> pts = new List<int>();
 		List<int> interior = new List<int>();
 		Polygon inner = footprint;
-		foreach (int i in candidate)
+		foreach (int i in TopSurface(c, candidate))
 		{
 			if (footprint.Contains(c.X[i], c.Y[i]) || Poly.DistToRing(new Pt(c.X[i], c.Y[i]), footprint.Outer) < 0.3)
 			{

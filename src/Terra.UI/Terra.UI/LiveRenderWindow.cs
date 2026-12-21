@@ -48,6 +48,9 @@ public sealed class LiveRenderWindow : Form
 {
 	private readonly ILiveSource _source;
 	private readonly ImageView _view = new ImageView();
+
+	/// <summary>The bitmap that the view shows now; the one it replaces is disposed (QC-8 m9: each pass left a native bitmap behind).</summary>
+	private Bitmap _shown;
 	private readonly Label _status = new Label { Wrap = WrapMode.Word };
 	private readonly Label _hint = new Label { Wrap = WrapMode.Word };
 	private readonly Label _timeLabel = new Label();
@@ -170,6 +173,9 @@ public sealed class LiveRenderWindow : Form
 			{
 				_pass.Cancel();
 			}
+			_view.Image = null;
+			_shown?.Dispose();
+			_shown = null;
 		};
 	}
 
@@ -272,8 +278,11 @@ public sealed class LiveRenderWindow : Form
 				Marshal.Copy(f.Srgb8, y * f.Width * 3, data.Data + y * data.ScanWidth, f.Width * 3);
 			}
 		}
+		Bitmap old = _shown;
+		_shown = bmp;
 		_view.Image = bmp;
 		_view.Size = new Size(f.Width, f.Height);
+		old?.Dispose();
 	}
 
 	private void SavePicture()

@@ -315,6 +315,11 @@ public static class PlantRegions
 		{
 			return "BOR";
 		}
+		// the north Atlantic islands are not Europe for plants (QC-8 m5: Silver fir was shown as native in Iceland): Iceland, the Faroes and Greenland are boreal
+		if (la >= 62.8 && la <= 66.6 && lo >= -25 && lo <= -12 || la >= 61.2 && la <= 62.5 && lo >= -8 && lo <= -6 || la >= 59.5 && lo >= -60 && lo <= -10)
+		{
+			return "BOR";
+		}
 		if (la >= 29 && la <= 46 && lo >= -10 && lo <= 36)
 		{
 			return "MED";

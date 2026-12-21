@@ -124,7 +124,7 @@ internal static class CityCli
 				CityModel previous = CityModelIo.FromJson(File.ReadAllText(update, Encoding.UTF8));
 				CityFetchOptions fo = new CityFetchOptions();
 				CityPointBatch batch = prov.Fetch(new CityArea(-1E15, -1E15, 1E15, 1E15, crs), fo, CancellationToken.None);
-				List<Msg> pre = new List<Msg>();
+				List<Msg> pre = new List<Msg>(batch.Messages);
 				CityCloud cloud = CityPreflight.ToCloud(batch.Points, batch.Crs, batch.VerticalCrs, pre);
 				template.Cloud = cloud;
 				template.Options = opt;

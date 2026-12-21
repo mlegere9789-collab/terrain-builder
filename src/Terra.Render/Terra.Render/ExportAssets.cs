@@ -77,9 +77,10 @@ public sealed class ExportAssets
 		return s + "-" + index.ToString(CultureInfo.InvariantCulture);
 	}
 
-	public static ExportAssets Build(RenderScene scene)
+	public static ExportAssets Build(RenderScene scene, string folder = "textures")
 	{
 		ExportAssets a = new ExportAssets();
+		string dir = string.IsNullOrEmpty(folder) ? "textures" : folder.TrimEnd('/');
 		for (int i = 0; i < scene.Materials.Count; i++)
 		{
 			SceneMaterial m = scene.Materials[i];
@@ -88,14 +89,14 @@ public sealed class ExportAssets
 			if (m.AlbedoTexture >= 0 && m.AlbedoTexture < scene.Textures.Count)
 			{
 				SceneTexture t = scene.Textures[m.AlbedoTexture];
-				string f = "textures/" + stem + "_albedo.png";
+				string f = dir + "/" + stem + "_albedo.png";
 				a.Images[f] = Png.Encode(t.Data, t.Width, t.Height, t.Channels, null);
 				em.AlbedoFile = f;
 			}
 			if (m.NormalTexture >= 0 && m.NormalTexture < scene.Textures.Count)
 			{
 				SceneTexture t = scene.Textures[m.NormalTexture];
-				string f = "textures/" + stem + "_normal.png";
+				string f = dir + "/" + stem + "_normal.png";
 				a.Images[f] = Png.Encode(t.Data, t.Width, t.Height, t.Channels, null);
 				em.NormalFile = f;
 			}
@@ -110,14 +111,14 @@ public sealed class ExportAssets
 					rgb[3 * p + 1] = t.Data[p * t.Channels];
 					rgb[3 * p + 2] = metal;
 				}
-				string f = "textures/" + stem + "_metallicroughness.png";
+				string f = dir + "/" + stem + "_metallicroughness.png";
 				a.Images[f] = Png.Encode(rgb, t.Width, t.Height, 3, null);
 				em.RoughnessFile = f;
 			}
 			if (m.Cutout != CutoutKind.None)
 			{
 				Fl.LeafKind lk = m.Cutout == CutoutKind.Needle ? Fl.LeafKind.Needle : (m.Cutout == CutoutKind.Frond ? Fl.LeafKind.Frond : Fl.LeafKind.Broad);
-				string f = "textures/leaf-" + m.Cutout.ToString().ToLowerInvariant() + ".png";
+				string f = dir + "/leaf-" + m.Cutout.ToString().ToLowerInvariant() + ".png";
 				if (!a.Images.ContainsKey(f))
 				{
 					a.Images[f] = Fl.LeafTexture.Png(lk, 128);

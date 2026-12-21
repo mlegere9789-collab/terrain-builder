@@ -1,0 +1,41 @@
+# JEU DE DEVELOPPEMENT, QC-8 jeu 1 (80 phrases ecrites par l'auditeur, 8 pays). Elles etaient neuves pour QC-8 et sont des phrases de developpement depuis le tour de correction R : l'analyseur a ete corrige avec elles.
+at=52.09;5.12;Utrecht | mets le soleil à 15 h 30 le 21 juin | ACT sun.set
+at=52.09;5.12;Utrecht | à quelle heure le soleil se couche-t-il aujourd'hui | ACT sun.query
+at=52.09;5.12;Utrecht | plante trois tilleuls le long du canal | ACT flora.add_tree count=3
+at=52.09;5.12;Utrecht,roof | mets de la tuile rouge sur le toit | ACT material.apply
+at=52.09;5.12;Utrecht | ajoute un chien à côté du banc | ACT figure.add_animal
+at=-33.05;-71.62;Valparaiso | montre les ombres sur la colline au solstice d'hiver | ACT sun.study
+at=-33.05;-71.62;Valparaiso | mets un palmier du Chili sur la terrasse | ACT flora.add_tree
+at=-33.05;-71.62;Valparaiso | ajoute une femme grande avec un manteau rouge | ACT figure.add_person
+at=-33.05;-71.62;Valparaiso | trace des courbes de niveau tous les 5 mètres | ACT terrain.contours
+at=-33.05;-71.62;Valparaiso | fais un rendu au coucher du soleil | ACT render.image
+at=-1.29;36.82;Nairobi | mets le soleil à midi le 1er mars | ACT sun.set
+at=-1.29;36.82;Nairobi | plante un baobab et un acacia | ASK flora.add_tree
+at=-1.29;36.82;Nairobi | ajoute une foule de 40 personnes au marché | ACT figure.add_crowd
+at=-1.29;36.82;Nairobi | montre les pluies et le climat de ce site | ACT env.weather
+at=-1.29;36.82;Nairobi | mets un zèbre et deux girafes dans le parc | ASK figure.add_animal
+at=35.01;135.77;Kyoto | plante 12 cerisiers en rangée | ASK flora.add_tree
+at=35.01;135.77;Kyoto,wall | utilise du cèdre patiné pour le mur | ASK material.apply
+at=35.01;135.77;Kyoto | construis les bâtiments à partir du nuage de points lidar en LOD 2 | ACT city.build
+at=35.01;135.77;Kyoto | exporte la ville en cityjson | ACT city.export
+at=35.01;135.77;Kyoto | anime la course du soleil du lever au coucher le 15 avril | ACT render.animation kind=day
+at=46.95;7.45;Bern | construis le terrain avec une base de 50 cm | ACT terrain.build
+at=46.95;7.45;Bern | exporte le modèle en 3dm | ACT terrain.export
+at=46.95;7.45;Bern | couvre la prairie d'une pelouse alpine | ASK flora.add_lawn
+at=46.95;7.45;Bern | ajoute un vieil homme avec une canne | ACT figure.add_person
+at=46.95;7.45;Bern | utilise un ciel couvert | ACT sky.set
+at=30.27;-97.74;Austin | quelle est la longueur des ombres à 17 h en août | ACT sun.query
+at=30.27;-97.74;Austin | plante un chêne vert et un pacanier | ACT flora.add_tree && flora.add_tree
+at=30.27;-97.74;Austin | mets du béton poli au sol | ASK material.apply
+at=30.27;-97.74;Austin,person | rends-le plus grand de 5 cm | ACT figure.edit
+at=30.27;-97.74;Austin | quels risques naturels menacent ce lieu | ACT env.hazards
+at=-31.95;115.86;Perth | mets le soleil à 8 h le 25 décembre | ASK sun.set
+at=-31.95;115.86;Perth | ajoute un eucalyptus et un banksia | ASK flora.add_tree
+at=-31.95;115.86;Perth | ajoute un kangourou | ASK figure.add_animal
+at=-31.95;115.86;Perth | fais une animation de 10 secondes du soleil au cours de la journée | ACT render.animation
+at=-31.95;115.86;Perth | quelles plantes conviennent à mon jardin ici | ACT plants.suggest
+at=64.15;-21.94;Reykjavik | combien d'heures de jour le 21 décembre | ACT sun.query
+at=64.15;-21.94;Reykjavik | ajoute trois enfants qui jouent | ACT figure.add_person
+at=64.15;-21.94;Reykjavik | plante un bouleau et un sorbier | ASK flora.add_tree
+at=64.15;-21.94;Reykjavik | montre le type de sol du site | ACT env.soil
+at=64.15;-21.94;Reykjavik,wall | mets de la tôle ondulée peinte en noir sur les murs | ACT material.apply

@@ -24,6 +24,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1150-1169 | Terra.Audit, Terra.Core, Terra.Render, Terra.Pipeline, Terra.IO, Terra.Cli, Terra.Flora, Terra.Plants | QC-3 fix round (fix agent F): see the last section |
 | 1170-1189 | Terra.Render | fix round L: I1170 used (the scene format taken from the extension of the file name of `terra render export`), 1171-1189 reserved |
 | 1190-1209 | Terra.Env | fix round O (fix agent O): I1190, W1191, W1192 used (automatic site data fetch), the rest reserved |
+| 1220-1239 | Terra.Sun, Terra.City, Terra.Render | fix round R (fix agent R, QC-8): W1220, W1223, W1224 (Sun), W1221, E1222 (City), E1225 (Render) used, the rest reserved |
 | 1210-1219 | Terra.Core, Terra.Audit, Terra.Flora, Terra.Plants | fix round Q (fix agent Q): E1210 (tiles in different coordinate systems), E1211 (climate not known), W1212 (a gap between two data tiles) used, the rest reserved |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
@@ -37,6 +38,7 @@ A code defined in one library and used by another through the first library's me
 
 | Code | Defined by | Also used by | Why |
 |---|---|---|---|
+| W1220 | Terra.Sun | Terra.Env | "the time zone comes from the zone boundaries but a zone with another clock lies within a few kilometres": the site report resolves its clock with the same boundary data and says the same thing |
 | E1104 | Terra.Sun | Terra.Render | "the place of the model is not known": a picture of the sun and a rendering need the same place, so the render module asks the sun module's resolver and returns the same message |
 | E1105 | Terra.Sun | Terra.Render, Terra.Intent | "a typed date or time is invalid": the render module and the natural-language module read dates through the sun module's parser |
 | E1108 | Terra.Sun | Terra.Render | "the year is outside 1 to 6000": same parser |
@@ -574,6 +576,18 @@ Package check findings (not message codes): P14 (error) a package without a `LIC
 
 No other new code: the height conversion (G-03) keeps E342, the download routing keeps E130 and E201, the live preview of the render uses the existing 1080-1099 texts.
 
+## 1220-1239 fix round R (fix agent R, audit QC-8)
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| W1220 | Warn | The time zone comes from the legal zone boundaries, but a land zone with another clock (another UTC offset on one of four reference days) lies within 3, 8 or 20 km, so the zone may be wrong | `SunSiteResolver`, `EnvSite` |
+| W1221 | Warn | The point-cloud file names a coordinate system of its own and a different one was typed (`terra city --crs`): the typed one is used | `FilePointProvider` |
+| E1222 | Block | The coordinate system that was typed is not a known code (it used to answer "no coordinate system found") | `FilePointProvider` |
+| W1223 | Warn | The local time does not exist at the place that day (the clocks go forward); the moment after the jump is used | `SunPlacing`, the natural-language sun and render plans |
+| W1224 | Warn | The local time happens twice that day (the clocks go back); the first one is used | `SunPlacing`, the natural-language sun and render plans |
+| E1225 | Block | A render option typed on the command line (`--turbidity`, `--cloud`, `--exposure`, `--elev`, `--north`, `--aspect`, `--azimuth`, `--albedo`) is outside its range | `RenderCommandLine` |
+
+1226 to 1239 are reserved.
 ## 1210-1219 fix round Q (fix agent Q)
 
 | Code | Severity | Meaning | Where |

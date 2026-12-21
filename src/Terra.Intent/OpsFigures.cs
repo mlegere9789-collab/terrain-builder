@@ -513,6 +513,12 @@ public sealed class FigureAddPersonOp : IntentOperation
 		}
 		// many people with nothing individual to say are a crowd
 		OpHelp.CountBefore(c, noun, out int count, out Quantity cq);
+		OpHelp.CountWordKind cw = OpHelp.CountWordKind.None;
+		int cwFirst = -1, cwLast = -1;
+		if (add && cq == null)
+		{
+			cw = OpHelp.CountWord(c, noun, out cwFirst, out cwLast);
+		}
 		double score = add ? 0.9 : 0.55;
 		int verb = OpHelp.IndexOfAny(c, Lex.VerbAdd);
 		if (verb >= 0)
@@ -549,6 +555,21 @@ public sealed class FigureAddPersonOp : IntentOperation
 		{
 			return Make(score, call, OpHelp.NumberAmbiguity(cq, "count", "", "", v => OpHelp.Format(v)));
 		}
+		// QC-8 M4: zero, a vague amount and a million are asked about, a couple and a pair are two
+		if (cw == OpHelp.CountWordKind.Pair)
+		{
+			c.Consume(cwFirst, cwLast);
+			count = 2;
+		}
+		else if (cw != OpHelp.CountWordKind.None)
+		{
+			c.Consume(cwFirst, cwLast);
+			return Make(score, call, OpHelp.AskCount("people", "personnes", 5000, cw == OpHelp.CountWordKind.Zero ? "Nobody cannot be added." : ""));
+		}
+		else if (add && cq != null && cq.IsInteger && count < 1)
+		{
+			return Make(score, call, OpHelp.AskCount("people", "personnes", 5000, "Zero people cannot be added."));
+		}
 		if (count > 1)
 		{
 			if (cq != null && !cq.IsInteger)
@@ -584,7 +605,7 @@ public sealed class FigureAddPersonOp : IntentOperation
 		}
 		catch (TerraException ex)
 		{
-			return PlanPart.Fail(OpHelp.B(ex.Msg.ToString(), ex.Msg.ToString()));
+			return PlanPart.Fail(OpHelp.FromMsgFull(ex.Msg));
 		}
 		int count = call.Has("count") ? (int)call.Num("count") : 1;
 		string d = PersonReader.DescribeSlots(call, Lang.En), dfr = PersonReader.DescribeSlots(call, Lang.Fr);
@@ -607,7 +628,7 @@ public sealed class FigureAddPersonOp : IntentOperation
 		PlanPart part = PlanPart.Of(step);
 		foreach (Msg m in messages)
 		{
-			part.Warnings.Add(OpHelp.B(m.Text, m.Text));
+			part.Warnings.Add(OpHelp.FromMsg(m));
 		}
 		return part;
 	}
@@ -630,6 +651,33 @@ public sealed class FigureAddAnimalOp : IntentOperation
 		new SlotSpec("count", SlotType.Integer).Range(1, 500), new SlotSpec("species", SlotType.Choice).Of(Enum.GetNames(typeof(AnimalSpecies))), new SlotSpec("pose", SlotType.Choice).Of(Enum.GetNames(typeof(AnimalPose)))
 	};
 
+	/// <summary>"add a zebra": the library has twelve animals; a request for another one is answered with the list, not with nothing (QC-8 m1).</summary>
+	private OpMatch UnsupportedAnimal(Clause c)
+	{
+		int u = -1;
+		for (int i = 0; i < c.Toks.Count; i++)
+		{
+			if (c.Toks[i].Kind == TokKind.Word && Lex.UnsupportedAnimals.Contains(c.Toks[i].Fold) && !c.Excluded.Contains(c.Toks[i].Fold))
+			{
+				u = i;
+				break;
+			}
+		}
+		if (u < 0 || !OpHelp.HasAny(c, Lex.VerbAdd) || OpHelp.HasAny(c, Lex.VerbRemove))
+		{
+			return null;
+		}
+		string word = c.Toks[u].Raw;
+		string[] names = Enum.GetNames(typeof(AnimalSpecies));
+		(string id, string en, string fr, string slot, string value)[] options = names.Select(n => (n.ToLowerInvariant(), OpHelp.EnumName("species", n, Lang.En), OpHelp.EnumName("species", n, Lang.Fr), "species", n)).ToArray();
+		string listEn = string.Join(", ", options.Select(o => o.en.ToLowerInvariant()));
+		string listFr = string.Join(", ", options.Select(o => o.fr.ToLowerInvariant()));
+		Question q = OpHelp.Choose("which-animal", "I cannot draw \"" + word + "\" yet. These animals are available: " + listEn + ". Which one do you want?", "Je ne sais pas encore dessiner « " + word + " ». Ces animaux existent : " + listFr + ". Lequel voulez-vous ?", options);
+		IntentCall call = new IntentCall { Operation = Id };
+		c.Consume(u, u);
+		return Make(0.8, call, q);
+	}
+
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
 		int noun = -1;
@@ -644,7 +692,7 @@ public sealed class FigureAddAnimalOp : IntentOperation
 		}
 		if (noun < 0)
 		{
-			return null;
+			return UnsupportedAnimal(c);
 		}
 		if (c.Excluded.Contains(c.Toks[noun].Fold) || Lex.NounCrowd.Count > 0 && OpHelp.HasAny(c, Lex.NounCrowd) && false)
 		{
@@ -673,9 +721,27 @@ public sealed class FigureAddAnimalOp : IntentOperation
 			{
 				return Make(score, call, OpHelp.NumberAmbiguity(cq, "count", "", "", v => OpHelp.Format(v)));
 			}
+			if (cq.IsInteger && count < 1)
+			{
+				return Make(score, call, OpHelp.AskCount("animals", "animaux", 500, "Zero animals cannot be added."));
+			}
 			if (count > 1)
 			{
 				call.Set("count", count);
+			}
+		}
+		else if (add)
+		{
+			OpHelp.CountWordKind cw = OpHelp.CountWord(c, noun, out int cwFirst, out int cwLast);
+			if (cw == OpHelp.CountWordKind.Pair)
+			{
+				c.Consume(cwFirst, cwLast);
+				call.Set("count", 2);
+			}
+			else if (cw != OpHelp.CountWordKind.None)
+			{
+				c.Consume(cwFirst, cwLast);
+				return Make(score, call, OpHelp.AskCount("animals", "animaux", 500, cw == OpHelp.CountWordKind.Zero ? "Nothing cannot be added." : ""));
 			}
 		}
 		for (int k = noun - 1; k >= 0 && k >= noun - 3; k--)
@@ -1175,12 +1241,12 @@ public sealed class FigureEditOp : IntentOperation
 				PersonSpecs.Normalize(o, msgs);
 				foreach (Msg m in msgs)
 				{
-					part.Warnings.Add(OpHelp.B(m.Text, m.Text));
+					part.Warnings.Add(OpHelp.FromMsg(m));
 				}
 			}
 			catch (TerraException ex)
 			{
-				return PlanPart.Fail(OpHelp.B(ex.Msg.ToString(), ex.Msg.ToString()));
+				return PlanPart.Fail(OpHelp.FromMsgFull(ex.Msg));
 			}
 		}
 		string who = people.Count > 1 ? people.Count + " selected people" : "the selected person";

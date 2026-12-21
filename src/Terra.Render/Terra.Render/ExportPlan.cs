@@ -35,9 +35,9 @@ public sealed class ExportPlan
 
 	public long Triangles { get; set; }
 
-	public static ExportPlan Build(RenderScene scene)
+	public static ExportPlan Build(RenderScene scene, string textureFolder = "textures")
 	{
-		ExportPlan p = new ExportPlan { Scene = scene, Assets = ExportAssets.Build(scene) };
+		ExportPlan p = new ExportPlan { Scene = scene, Assets = ExportAssets.Build(scene, textureFolder) };
 		p.MeshSlot = new int[scene.Meshes.Count];
 		for (int i = 0; i < p.MeshSlot.Length; i++)
 		{

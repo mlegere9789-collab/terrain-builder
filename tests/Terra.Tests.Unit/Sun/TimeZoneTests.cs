@@ -148,9 +148,10 @@ public class TimeZoneTests
 	public void NearestZoneOfWellKnownPlaces(double lat, double lon, string zone)
 	{
 		ZoneChoice c = TimeZoneDb.Choose(lat, lon);
-		Assert.Equal(ZoneChoiceKind.NearestZone, c.Kind);
+		// fix round R (QC-8 M2): the zone is the one whose legal boundary contains the place (it was the zone of the nearest listed place)
+		Assert.Equal(ZoneChoiceKind.Boundary, c.Kind);
 		Assert.Equal(zone, c.Zone.Id);
-		Assert.True(c.Confident, "distance " + c.DistanceKm);
+		Assert.True(c.Confident, "border " + c.BorderKm + " km");
 	}
 
 	[Fact]

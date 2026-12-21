@@ -48,7 +48,13 @@ public static class MessageLocalization
 
 	public static Msg Localize(Msg m)
 	{
-		if (!Localization.French)
+		return Localize(m, Localization.French);
+	}
+
+	/// <summary>The message in English or in French whatever the language of the session is (the natural-language layer keeps both texts of a plan).</summary>
+	public static Msg Localize(Msg m, bool french)
+	{
+		if (!french)
 		{
 			return Plurals.HasMark(m.Text) || Plurals.HasMark(m.Fix) || Plurals.HasMark(m.Evidence) ? m with
 			{

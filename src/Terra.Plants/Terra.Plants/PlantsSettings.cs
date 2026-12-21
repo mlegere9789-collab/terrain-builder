@@ -389,7 +389,7 @@ public static class PlantsSite
 	}
 
 	/// <summary>Chooses the climate, region and position from the settings and the model's own position (terrain coordinate system or the document's earth anchor). Returns null when no latitude is known at all; the dialog then asks.</summary>
-	public static Resolved Resolve(PlantsSettings s, double modelLatitude, double modelLongitude, MonthlyClimate measured = null)
+	public static Resolved Resolve(PlantsSettings s, double modelLatitude, double modelLongitude, MonthlyClimate measured = null, double measuredExtremeMinC = double.NaN)
 	{
 		double lat = s.Num("Site.Latitude");
 		double lon = s.Num("Site.Longitude");
@@ -415,7 +415,7 @@ public static class PlantsSite
 		string cls = s.Get("Site.Climate");
 		int hardy = s.Int("Site.Hardiness");
 		bool classGiven = cls != "auto";
-		r.Climate = SiteClimates.Resolve(classGiven ? cls : null, hardy, lat, r.Longitude, measured);
+		r.Climate = SiteClimates.Resolve(classGiven ? cls : null, hardy, lat, r.Longitude, measured, measuredExtremeMinC);
 		string region = s.Get("Site.Region");
 		r.Region = region != "auto" ? region : PlantRegions.Of(lat, r.Longitude);
 		r.Assumed = (!classGiven && measured == null) || (region == "auto" && measured == null);

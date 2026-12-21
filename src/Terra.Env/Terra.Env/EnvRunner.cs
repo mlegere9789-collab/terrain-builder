@@ -159,6 +159,9 @@ public sealed class EnvDocSummary
 
 	public string HardinessZone { get; set; } = "";
 
+	/// <summary>The average annual extreme minimum temperature of the record in degrees Celsius (what the hardiness zone comes from); NaN when the summary is from an older version or the climate was not loaded. The plant tools use it as the measured value (QC-8 M7).</summary>
+	public double ExtremeMinC { get; set; } = double.NaN;
+
 	public double MeanTempC { get; set; } = double.NaN;
 
 	public double PrecipAnnualMm { get; set; } = double.NaN;
@@ -185,6 +188,31 @@ public sealed class EnvDocSummary
 		return c.Validate() == null ? c : null;
 	}
 
+	/// <summary>
+	/// The measured climate of this summary for a site: its monthly normals and its average annual minimum, when the summary has them and its place is within <paramref name="radiusKm"/> of the site (QC-8 M7: the plant tools used the estimate from the
+	/// climate class although the site report of the same file held the measured record). False (and null / NaN) otherwise.
+	/// </summary>
+	public bool TryMeasuredAt(double latitude, double longitude, double radiusKm, out Terra.Flora.MonthlyClimate monthly, out double extremeMinC)
+	{
+		monthly = null;
+		extremeMinC = double.NaN;
+		if (double.IsNaN(latitude) || double.IsNaN(longitude) || double.IsNaN(Latitude) || double.IsNaN(Longitude) || double.IsNaN(ExtremeMinC))
+		{
+			return false;
+		}
+		if (HazardAnalysis.DistanceKm(latitude, longitude, Latitude, Longitude) > radiusKm)
+		{
+			return false;
+		}
+		monthly = ToMonthlyClimate();
+		if (monthly == null)
+		{
+			return false;
+		}
+		extremeMinC = ExtremeMinC;
+		return true;
+	}
+
 	public static EnvDocSummary From(SiteData d)
 	{
 		return new EnvDocSummary
@@ -196,6 +224,7 @@ public sealed class EnvDocSummary
 			TimeZone = d.Clock.ZoneId,
 			Koppen = d.Climate != null ? d.Climate.Koppen : "",
 			HardinessZone = d.Climate != null ? d.Climate.HardinessZone : "",
+			ExtremeMinC = d.Climate != null && !double.IsNaN(d.Climate.AnnualMinMeanC) ? Math.Round(d.Climate.AnnualMinMeanC, 2) : double.NaN,
 			MeanTempC = d.Climate != null ? d.Climate.MeanTempC : double.NaN,
 			PrecipAnnualMm = d.Climate != null ? d.Climate.PrecipAnnualMm : double.NaN,
 			SoilTexture = d.Soil != null ? d.Soil.Texture : "",
@@ -228,6 +257,14 @@ public sealed class EnvDocSummary
 				w.WriteString("timeZone", TimeZone);
 				w.WriteString("koppen", Koppen);
 				w.WriteString("hardinessZone", HardinessZone);
+				if (double.IsNaN(ExtremeMinC))
+				{
+					w.WriteNull("extremeMinC");
+				}
+				else
+				{
+					w.WriteNumber("extremeMinC", Math.Round(ExtremeMinC, 2));
+				}
 				if (double.IsNaN(MeanTempC))
 				{
 					w.WriteNull("meanTempC");
@@ -299,6 +336,7 @@ public sealed class EnvDocSummary
 					TimeZone = str("timeZone"),
 					Koppen = str("koppen"),
 					HardinessZone = str("hardinessZone"),
+					ExtremeMinC = num("extremeMinC"),
 					MeanTempC = num("meanTempC"),
 					PrecipAnnualMm = num("precipAnnualMm"),
 					SoilTexture = str("soilTexture"),

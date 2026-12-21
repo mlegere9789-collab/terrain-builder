@@ -212,7 +212,7 @@ internal static class MaterialBridge
 
 	private static bool LexAny(string f)
 	{
-		return f == "all" || f == "every" || f == "each" || f == "everything" || f == "tous" || f == "toutes" || f == "tout" || f == "toute" || f == "chaque" || f == "put" || f == "cover" || f == "recouvre" || f == "couvre" || f == "paint" || f == "peins" || f == "apply" || f == "applique" || f == "with" || f == "avec" || f == "en" || f == "twice" || f == "bigger" || f == "smaller" || f == "plus" || f == "moins" || f == "fois" || f == "times" || f == "percent" || f == "mettre";
+		return f == "all" || f == "every" || f == "each" || f == "everything" || f == "tous" || f == "toutes" || f == "tout" || f == "toute" || f == "chaque" || f == "put" || f == "use" || f == "using" || f == "utilise" || f == "utiliser" || f == "utilisez" || f == "utilisons" || f == "painted" || f == "peint" || f == "peinte" || f == "peints" || f == "peintes" || f == "coloured" || f == "colored" || f == "colore" || f == "cover" || f == "recouvre" || f == "couvre" || f == "paint" || f == "peins" || f == "apply" || f == "applique" || f == "with" || f == "avec" || f == "en" || f == "twice" || f == "bigger" || f == "smaller" || f == "plus" || f == "moins" || f == "fois" || f == "times" || f == "percent" || f == "mettre";
 	}
 
 	public static void ConsumeAll(Clause c)
@@ -293,6 +293,23 @@ public sealed class MaterialApplyOp : IntentOperation
 		PbrMaterial chosen = MaterialLibrary.Find(it.MaterialId);
 		string stray = "";
 		bool grounded = chosen == null || MaterialBridge.Grounded(c, chosen, out stray);
+		if (!grounded)
+		{
+			// another of the closest materials may explain every word of the request (a colour word is a tint on it): "corrugated steel painted black" is corrugated steel, tinted black (QC-8 m2)
+			foreach (string id in it.Candidates.Take(4))
+			{
+				PbrMaterial alt = MaterialLibrary.Find(id);
+				if (alt != null && alt.Id != chosen.Id && MaterialBridge.Grounded(c, alt, out string _))
+				{
+					chosen = alt;
+					it.MaterialId = alt.Id;
+					call.Set("material", alt.Id);
+					it.Tint = MaterialNl.TintFor(c.Text, alt);
+					grounded = true;
+					break;
+				}
+			}
+		}
 		if (!grounded)
 		{
 			Question near = MaterialBridge.Options(it, c.Lang == Lang.Fr);
@@ -670,21 +687,46 @@ public sealed class MetaUndoOp : IntentOperation
 
 	public override string[] ExamplesFr => new[] { "annule", "annule ça" };
 
+	/// <summary>The most steps that one request takes back.</summary>
+	public const int MaxSteps = 20;
+
+	public override IReadOnlyList<SlotSpec> Slots => new[] { new SlotSpec("count", SlotType.Integer).Range(1, MaxSteps) };
+
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		if (!OpHelp.HasAny(c, Lex.VerbUndo) || c.Has("material", "materials", "materiau", "matiere") || c.Toks.Count > 5 || TerrainUndoOp.Targets(c))
+		if (!OpHelp.HasAny(c, Lex.VerbUndo) || c.Has("material", "materials", "materiau", "matiere") || c.Toks.Count > 7 || TerrainUndoOp.Targets(c))
 		{
 			return null;
 		}
 		int v = OpHelp.IndexOfAny(c, Lex.VerbUndo);
 		c.Consume(v, v);
-		c.ConsumeWords("that", "it", "ca", "cela", "last", "dernier", "derniere", "the", "le", "la", "please", "change", "changement", "action", "plan", "tout");
-		return Make(0.95);
+		IntentCall call = new IntentCall { Operation = Id };
+		// "undo the last two things", "annule les 3 derniers changements" (QC-8 M4)
+		Quantity steps = c.Quantities.FirstOrDefault(x => x.Kind == UnitKind.None && x.First > v);
+		if (steps != null)
+		{
+			c.Consume(steps.First, steps.Last);
+			if (!steps.IsInteger || steps.Value < 1 || steps.Value > MaxSteps)
+			{
+				call.Set("count", steps.Value);
+				c.ConsumeWords("last", "dernier", "derniers", "derniere", "dernieres", "the", "le", "la", "les", "things", "thing", "steps", "step", "changes", "change", "actions", "action", "choses", "chose", "changements", "etapes", "etape", "modifications", "requests", "demandes", "plans");
+				Question bad = OpHelp.Choose("undo-count", "I can take back from 1 to " + MaxSteps + " steps at once; " + OpHelp.Format(steps.Value) + " is outside that. How many?", "Je peux annuler de 1 à " + MaxSteps + " étapes à la fois ; " + OpHelp.Format(steps.Value) + " est hors de cette plage. Combien ?");
+				bad.FreeSlot = "count";
+				return Make(0.9, call, bad);
+			}
+			if (steps.Value > 1)
+			{
+				call.Set("count", steps.Value);
+			}
+		}
+		c.ConsumeWords("that", "it", "ca", "cela", "last", "dernier", "derniers", "derniere", "dernieres", "the", "le", "la", "les", "please", "change", "changes", "changement", "changements", "action", "actions", "plan", "plans", "tout", "things", "thing", "steps", "step", "choses", "chose", "etapes", "etape", "modifications", "requests", "demandes");
+		return Make(0.95, call);
 	}
 
 	public override PlanPart Plan(IntentCall call, IntentContext ctx)
 	{
-		return PlanPart.Of(new PlanStep { Operation = Id, ReadOnly = true, Text = OpHelp.B("Take back the last plan that was applied.", "Annuler le dernier plan appliqué."), Run = host => StepResult.Done(0, OpHelp.B("Done.", "Fait.")) });
+		int n = call.Has("count") ? (int)call.Num("count") : 1;
+		return PlanPart.Of(new PlanStep { Operation = Id, ReadOnly = true, Text = n > 1 ? OpHelp.B("Take back the last " + n + " plans that were applied.", "Annuler les " + n + " derniers plans appliqués.") : OpHelp.B("Take back the last plan that was applied.", "Annuler le dernier plan appliqué."), Run = host => StepResult.Done(0, OpHelp.B("Done.", "Fait.")) });
 	}
 }
 
@@ -1159,7 +1201,7 @@ public static class BuiltinOperations
 		yield return new NotYetOp("env.hazards", "Environment", new Bilingual("Natural hazards of the site", "Risques naturels du site"), new[] { "is there a flood risk" }, new[] { "y a-t-il un risque d'inondation" }, c => c.Has("flood", "inondation", "hazard", "hazards", "earthquake", "seisme", "landslide", "glissement", "risque", "risques", "alea", "aleas") || c.HasPhrase("flood risk"));
 		yield return new NotYetOp("plants.suggest", "Plants", new Bilingual("Suggest plants for the place", "Suggérer des plantes pour le lieu"), new[] { "which plants suit my garden" }, new[] { "quelles plantes conviennent à mon jardin" }, c => c.Has("plants", "plantes", "flowers", "fleurs", "shrubs", "arbustes") && (c.Has("which", "what", "suit", "grow", "quelles", "quels", "conviennent", "poussent", "choose", "choisir", "recommend", "recommande", "like", "love", "aiment", "prefer", "preferent") || c.Has("for", "pour") && !c.Has("add", "put", "place", "plant", "ajoute", "plante", "mets", "pose", "insert", "design", "dessine", "plan", "concois", "amenage", "layout", "create", "cree", "draw")));
 		yield return new NotYetOp("plants.garden", "Plants", new Bilingual("Design a garden", "Dessiner un jardin"), new[] { "design a garden for me" }, new[] { "dessine-moi un jardin" }, c => c.Has("garden", "jardin") && c.Has("design", "plan", "dessine", "concois", "conçois", "amenage", "layout", "create", "cree") && !c.Has("lawn", "pelouse"));
-		yield return new NotYetOp("render.image", "Render", new Bilingual("Render an image", "Faire un rendu"), new[] { "render an image" }, new[] { "fais un rendu" }, c => (c.Has("render", "rendu") && !c.Has("export", "exporte", "animation", "look") && !c.HasPhrase("temps reel") && !c.HasPhrase("real time")) && !c.Has("rends", "turntable") || c.HasPhrase("photo realistic") || c.HasPhrase("photorealistic"));
+		yield return new NotYetOp("render.image", "Render", new Bilingual("Render an image", "Faire un rendu"), new[] { "render an image" }, new[] { "fais un rendu" }, c => (c.Has("render", "rendu") && !c.Has("export", "exporte", "animation", "look") && !c.HasPhrase("temps reel") && !c.HasPhrase("real time")) && !c.Has("rends", "turntable") || c.HasPhrase("photo realistic") || c.HasPhrase("photorealistic") || c.Has("rends", "rendez") && c.Has("vue", "image", "scene", "paysage", "panorama") && !c.Has("plus", "moins", "fois", "aussi", "trop", "export", "exporte", "animation"));
 		yield return new NotYetOp("render.animation", "Render", new Bilingual("Render an animation", "Faire une animation"), new[] { "make a turntable animation" }, new[] { "fais une animation en rotation" }, c => c.Has("animation", "turntable", "video", "animate", "animer", "anime", "animez") || c.HasPhrase("tour de table") || c.HasPhrase("en rotation") && c.Has("animation"));
 		yield return new NotYetOp("render.export", "Render", new Bilingual("Export the scene (glTF, USDZ)", "Exporter la scène (glTF, USDZ)"), new[] { "export the scene as glTF", "export to USDZ" }, new[] { "exporte la scène en glTF", "exporte en USDZ" }, c => c.Has("export", "exporte", "exporter") && (c.Has("scene", "usdz", "usda", "gltf", "glb", "obj") && !c.Has("city", "ville", "buildings", "batiments", "cityjson", "ifc", "dxf") && !(c.Has("obj") && !c.Has("scene", "usdz", "usda", "gltf", "glb") && TW.Noun(c))));
 		yield return new NotYetOp("render.look", "Render", new Bilingual("Real-time look", "Aspect en temps réel"), new[] { "switch to the real-time look" }, new[] { "passe au rendu temps réel" }, c => c.HasPhrase("real time") || c.HasPhrase("realtime") || c.HasPhrase("temps reel") || c.Has("look", "aspect") && c.Has("raytraced", "raytracing", "rendered") || c.Has("look", "aspect") && (c.HasPhrase("lancer de rayons") || c.HasPhrase("ray traced")));
