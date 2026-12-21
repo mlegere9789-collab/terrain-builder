@@ -430,21 +430,21 @@ fuzz|Terra.Core|DIFF Terra.Core.JobSource::set_Sha256(System.String)|CCE6192669B
 fuzz|Terra.Core|DIFF Terra.Core.JobSource::set_Vertical(System.String)|5585C085607B9ED9|crs-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Check(Terra.Core.Job)|C5673F3F0E7E848E|modules-settings+credit-not-defaulted+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Find(Terra.Core.Job)|C5673F3F0E7E848E|modules-settings+credit-not-defaulted+version-stamp
-fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|3238194729AE2602|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|3D56C6745088BE93|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|76273A0D636E7AA5|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|35988886ED1BF0BF|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|4B060520E733CF9D|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|09FBF5A1AECC5DCA|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|7F857AC48EDB148F|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|79B84C4470406ECE|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::SettingsReference(System.Boolean)|C864965FF8BC4D6C|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.MessageLocalization::get_TranslatedCodes()|DC7C21154F7EDB00|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.MessageLocalization::get_TranslatedCodes()|4B15347D9BBBA2DC|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Messages::E201(System.String)|0444F0E56E364A9A|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_Front()|1895355282348579|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.PanelActions::get_More()|392FF47D74981A01|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.PointMessages::W330(System.Double,System.Double,System.String)|DE39AD4912C9C061|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.PolicyMessages::E207(System.String,System.String)|3CC168684584CF41|neutral-wording
 fuzz|Terra.Core|DIFF Terra.Core.RedetailRules::Find(Terra.Core.Job)|C5673F3F0E7E848E|modules-settings+credit-not-defaulted+version-stamp
-fuzz|Terra.Core|DIFF Terra.Core.ReleaseNotes::For(System.String)|D944F42139706084|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.ReleaseNotes::get_Text()|94A8467A8E866E62|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.ReleaseNotes::For(System.String)|4116AD342C247133|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.ReleaseNotes::get_Text()|0DEB435EF85E57BC|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::Build()|429889C3A22F88F7|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::ForSection(Terra.Core.ModelSection)|9B1CF78FC2B290CF|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.SettingsCatalog::ForStep(Terra.Core.WizardStep)|E63392148E708422|modules-text
@@ -562,7 +562,7 @@ fuzz|Terra.Geodesy|DIFF Terra.Geodesy.LocationParser::Geographic(System.Double,S
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.LocationParser::GeographicOrdered(System.Double,System.Double,System.String,System.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|EE47D1B09EE24AB9|positions
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.ModelCrs::EarthAnchor(System.String,System.Double,System.Double,System.Double)|878C14AEECF3DAF7|positions
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.ModelCrs::TryResolve(System.String)|686A65051DCF3F35|datum-shifts
-fuzz|Terra.Geodesy|DIFF Terra.Geodesy.Projection::Create(System.String,System.Collections.Generic.IReadOnlyDictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.Geodesy.Ellipsoid)|92A573144C6E0500|additions
+fuzz|Terra.Geodesy|DIFF Terra.Geodesy.Projection::Create(System.String,System.Collections.Generic.IReadOnlyDictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],Terra.Geodesy.Ellipsoid)|F92760A9B951E24E|additions
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::ToString()|BEC23EBE4CC6509E|datum-shifts
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_AreaOfUse()|BEC23EBE4CC6509E|datum-shifts
 fuzz|Terra.Geodesy|DIFF Terra.Geodesy.VerticalCrs::get_AxisDirections()|BEC23EBE4CC6509E|datum-shifts
