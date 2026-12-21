@@ -150,7 +150,7 @@ public static class GeoKeyCrs
 		bool metres = text.EndsWith(LengthUnits.MetreSuffix, StringComparison.OrdinalIgnoreCase);
 		string id = metres ? text.Substring(0, text.Length - LengthUnits.MetreSuffix.Length) : text;
 		string? digits = CrsRegistry.NormalizeCode(id);
-		if (digits == null || digits.Contains('+') || !int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out int own))
+		if (digits == null || digits.IndexOf('+') >= 0 || !int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out int own))
 		{
 			return 0;
 		}
