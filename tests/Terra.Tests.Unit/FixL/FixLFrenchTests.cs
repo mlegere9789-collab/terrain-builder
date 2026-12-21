@@ -167,7 +167,7 @@ public sealed class FixLFrenchTests
 			Assert.Contains("0.3048", city);
 			string image = FixLKit.Run(f.Dir, "render", "image", "--out", "r.png", "--lat", "47.37", "--lon", "8.54", "--quality", "draft", "--width", "160").Out;
 			Assert.Contains("about 1 second.", image);
-			Assert.DoesNotContain("1 seconds", image);
+			Assert.DoesNotMatch(new Regex(@"(?<![\d.,])1 seconds"), image);
 			Assert.Contains("latitude 47.37, longitude 8.54", image);
 		}
 		finally

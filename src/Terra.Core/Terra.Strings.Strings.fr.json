@@ -4825,7 +4825,6 @@
  "cli.err.resolution": "--resolution demande un nombre (mètres par pixel).",
  "cli.err.cutfill": "Donnez --plane Z, --tilt A,B,C,X0,Y0 ou --design FICHIER.",
  "cli.origin.aoi": "--aoi demande xmin,ymin,xmax,ymax (en mètres, dans le système de coordonnées de vos données).",
- "cli.height.nogrid": "Aucune grille de hauteurs livrée avec Terra ne couvre la longitude {0}, latitude {1} : elles ne servent que la France (RAF20 pour l'IGN69, EPSG:5720 ; RAC23 pour l'IGN78, EPSG:5721). Donnez --grid <fichier> (une grille de géoïde de votre lieu) ou --model EPSG:n (un système de hauteurs enregistré).",
  "cli.datumnotes.scope": "Ce sont les notes générales : elles ne nomment aucun pays. Pour votre lieu donnez --lon X --lat Y (le modèle de hauteurs est choisi selon le lieu) ou --horizontal EPSG:n et --vertical EPSG:n.",
  "msg.E1405.en": "The latitude of the site is not known.",
  "msg.E1405.fixen": "Type the latitude of the site: the seasons, the leaves and the climate zone depend on it, and no place is assumed.",
