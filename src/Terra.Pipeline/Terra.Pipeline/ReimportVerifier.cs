@@ -58,6 +58,28 @@ public static class ReimportVerifier
 		};
 	}
 
+	/// <summary>The steepest gradient (rise over run, in the units of the vertices) of the first <paramref name="count"/> triangles. A triangle with no horizontal extent (a vertical sliver) is skipped; the result is capped at 1000.</summary>
+	public static double MaxSlope(double[] v, int[] tris, int count)
+	{
+		double max = 0.0;
+		count = Math.Min(count, tris.Length / 3);
+		for (int t = 0; t < count; t++)
+		{
+			int a = 3 * tris[3 * t], b = 3 * tris[3 * t + 1], c = 3 * tris[3 * t + 2];
+			double ux = v[b] - v[a], uy = v[b + 1] - v[a + 1], uz = v[b + 2] - v[a + 2];
+			double wx = v[c] - v[a], wy = v[c + 1] - v[a + 1], wz = v[c + 2] - v[a + 2];
+			double det = ux * wy - uy * wx;
+			if (Math.Abs(det) < 1E-12)
+			{
+				continue;
+			}
+			double gx = (uz * wy - wz * uy) / det;
+			double gy = (ux * wz - wx * uz) / det;
+			max = Math.Max(max, Math.Sqrt(gx * gx + gy * gy));
+		}
+		return Math.Min(max, 1000.0);
+	}
+
 	public static RoundTripError Measure(ReimportModel m, string formatName, string path, long bytes, MeshData back, ExportUnits u, double heightTol, double vertexFileTolMeters, string precision, bool unitsOk, string unitsDetail, string note = "")
 	{
 		double factor = 1.0 / u.FromMeters;
@@ -76,7 +98,9 @@ public static class ReimportVerifier
 			double num6 = MeshCompare.SurfaceArea(m2);
 			num5 = 1E-12 + ((vertexFileTolMeters > 0.0 && num2 != 0.0) ? (1.02 * vertexFileTolMeters * num6 / Math.Abs(num2)) : 0.0);
 		}
-		double num7 = heightTol + vertexFileTolMeters / Verifier.HeightFactor(m.Transform);
+		// A node is read from the re-imported mesh at its own x,y: a coordinate rounded by the file (binary32) moves the point sideways by up to the vertex tolerance, and on a steep face that
+		// is a height error of slope times that tolerance (QC-11 M-2: a DSM with 11 m building walls over one-metre cells failed its own STL read-back by 0.00008 m with an exact mesh).
+		double num7 = heightTol + vertexFileTolMeters * (1.0 + MaxSlope(m.Vertices, m.Triangles, m.IsSolid ? m.TopTriangleCount : m.Triangles.Length / 3)) / Verifier.HeightFactor(m.Transform);
 		int[] array = ((m.IsSolid && m.TopTriangleCount * 3 <= meshData.Triangles.Length) ? Compat.SliceTo(meshData.Triangles, 3 * m.TopTriangleCount) : meshData.Triangles);
 		NodeCheck nodeCheck;
 		if (m.Points != null)
