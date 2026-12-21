@@ -15,11 +15,10 @@ public sealed class WorkingFolderCollection
 /// <summary>Runs the terra command line in-process from a given working folder with the console captured.</summary>
 internal static class CliHarness
 {
-	private static readonly object Gate = new object();
 
 	public static (int Code, string Out, string Err) Run(string workingFolder, params string[] args)
 	{
-		lock (Gate)
+		lock (Terra.Tests.FixM.ConsoleGate.Lock)
 		{
 			TextWriter oldOut = Console.Out;
 			TextWriter oldErr = Console.Error;
