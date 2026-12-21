@@ -5599,10 +5599,10 @@
    "module": "FIX-F",
    "feature": "m10: terra height and terra datumnotes say which national registry they cover and take any other system by name",
    "tests": [
-    "Terra.Tests.FixF.DatumCliTests.HeightWithoutAModelNamesTheFrenchSystemItUsesAndSaysItIsTheOnlyOneShipped",
+    "Terra.Tests.FixF.DatumCliTests.HeightWithoutAModelNamesTheModelThePlaceChoseAndHowToUseAnother",
     "Terra.Tests.FixF.DatumCliTests.AnotherHeightSystemIsAskedByNameAndRefusedPlainlyWhenNoGridIsRegisteredForIt",
-    "Terra.Tests.FixF.DatumCliTests.TheHelpLineNamesTheFrenchDefaultAndTheOptionForAnyOtherSystem",
-    "Terra.Tests.FixF.DatumCliTests.DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultSaysItIsTheFrenchExample"
+    "Terra.Tests.FixF.DatumCliTests.TheHelpLineSaysThePlaceDecidesAndNamesTheOptionForAnyOtherSystem",
+    "Terra.Tests.FixF.DatumCliTests.DatumnotesForYourOwnSystemsClaimsNothingAboutACountryAndTheDefaultAreTheGeneralNotes"
    ]
   },
   {
@@ -6139,12 +6139,12 @@
    "module": "FIX-K",
    "feature": "QC-6 M-2: the French-only height conversions stop with E342 naming the grid, its extent and the place when the data lie elsewhere (never E130); the choices are labelled honestly in the settings, the wizard and the Rhino command; a grid the person gives is used without any IGN69 assumption",
    "tests": [
-    "Terra.Tests.FixK.HeightModeNeutralTests.AFrenchOnlyConversionOnDataElsewhereStopsWithE342NamingTheRealCause",
+    "Terra.Tests.FixK.HeightModeNeutralTests.AConversionOnDataElsewhereWorksWithTheWorldGeoidAndNamesNoFrenchGrid",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheFrenchRunSaysTheSameInFrench",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheChoicesAreLabelledHonestlyInBothLanguages",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheSettingTipsDoNotPresentTheFrenchSystemAsTheGeneralOne",
     "Terra.Tests.FixK.HeightModeNeutralTests.TheRhinoCommandOffersTheLocalisedLabelsAndNotTheEnumNames",
-    "Terra.Tests.FixK.HeightModeNeutralTests.TheDatumCommandLineKeepsItsFrenchExampleLabelledAndTheHeightCommandStopsOutsideTheGrid",
+    "Terra.Tests.FixK.HeightModeNeutralTests.TheHeightCommandWorksAtAnyPlaceAndChoosesTheNationalGridOnlyInsideItsCountry",
     "Terra.Tests.FixK.NeutralityFixesTests.AGridThePersonRegisteredConvertsThePlaceItCoversAndNothingIsCalledIgn69",
     "Terra.Tests.FixK.NeutralityFixesTests.AGridFileThePersonGivesIsUsedWithoutAssumingIgn69",
     "Terra.Tests.FixK.NeutralityFixesTests.TheConversionStopsWithE342WhenTheGridDoesNotCoverTheWholeArea"
@@ -6493,6 +6493,88 @@
     "Terra.Tests.FixJ.FixJTests.TheFrenchDevPhrasesOfThisRoundAreAllRight",
     "Terra.Tests.FixJ.FixJTests.TheSetsHaveThirtyPhrasesEachAndRotateOverPlaces",
     "Terra.Tests.FixJ.FixJTests.DevReport"
+   ]
+  },
+  {
+   "id": "FFIXO-01",
+   "module": "FIX-O",
+   "feature": "G-03: the world geoid EGM96 (NGA 15' grid, public domain) is built in: values equal PROJ at 93 points worldwide incl. poles, antimeridian, ocean; NGA anchors; wraps at the antimeridian",
+   "tests": [
+    "Terra.Tests.FixO.WorldGeoidTests.TheEmbeddedWorldGridAgreesWithProjAtNinetyThreePointsWorldwideIncludingPolesAntimeridianAndOcean",
+    "Terra.Tests.FixO.WorldGeoidTests.TheWorldGridGivesTheValuesNgaPublishesForTheEgm96Anchors",
+    "Terra.Tests.FixO.WorldGeoidTests.TheWorldGridWrapsAtTheAntimeridianInsteadOfRefusingTheLastQuarterDegree"
+   ]
+  },
+  {
+   "id": "FFIXO-02",
+   "module": "FIX-O",
+   "feature": "G-03: the place chooses the height model (national grid inside its country's outline, else the world geoid); no country is a default; heights with no stated system convert anywhere",
+   "tests": [
+    "Terra.Tests.FixO.WorldGeoidTests.AFrenchLocalGridAndTheWorldGridAgreeWithinTheWorldModelAccuracyOverFrance",
+    "Terra.Tests.FixO.WorldGeoidTests.ANationalHeightSystemWithNoGridIsRefusedByNameAndNeverReplacedByTheWorldModelSilently",
+    "Terra.Tests.FixO.WorldGeoidTests.FrenchHeightsWithNoStatedSystemStillUseTheNationalGridBecauseThePlaceIsFrance",
+    "Terra.Tests.FixO.WorldGeoidTests.HeightsWithNoStatedSystemAreConvertedWithTheWorldGeoidAnywhere",
+    "Terra.Tests.FixO.WorldGeoidTests.ThePlaceChoosesTheModelAndNothingIsADefault"
+   ]
+  },
+  {
+   "id": "FFIXO-03",
+   "module": "FIX-O",
+   "feature": "G-03: terra height / terra datumnotes follow the place in both languages; the world accuracy is stated; the grid and its hash are recorded",
+   "tests": [
+    "Terra.Tests.FixO.WorldGeoidTests.TheDatumNotesWithoutArgumentsNameNoCountryAndWithAPlaceNameThatPlacesModel",
+    "Terra.Tests.FixO.WorldGeoidTests.TheHeightCommandUsesThePlaceInBothLanguagesAndTheWorldAccuracyIsStatedHonestly",
+    "Terra.Tests.FixO.WorldGeoidTests.TheWorldGridIsTheNgaFileOfThePublicDomainAndItsHashIsRecorded"
+   ]
+  },
+  {
+   "id": "FFIXO-04",
+   "module": "FIX-O",
+   "feature": "G-03: catalogue of 163 PROJ-data national and regional height grids (31 countries) with size, SHA-256 and https address; chosen by place and by country; no foreign national grid offered; accuracy as stated",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.NavdInFeetUsesTheSameGridAsNavdInMetresBecauseItIsTheSameDatum",
+    "Terra.Tests.FixO.NationalGridTests.TheCatalogueHoldsTheNationalGridsOfThirtyOneCountriesWithAHashAndAnHttpsAddressOnTheProjCdn",
+    "Terra.Tests.FixO.NationalGridTests.TheCommandListsTheMethodsOfAPlaceInBothLanguagesAndRefusesADownloadWithoutConsent",
+    "Terra.Tests.FixO.NationalGridTests.TheMethodsOfAPlaceCarryTheirStatedAccuracyAndTheirSizeAndNothingBetterThanTheSource",
+    "Terra.Tests.FixO.NationalGridTests.ThePlaceOffersTheNationalGridOfItsOwnCountry",
+    "Terra.Tests.FixO.NationalGridTests.ThePlacesWithNoNationalGridGetTheWorldModelsAndNeverAForeignNationalOne"
+   ]
+  },
+  {
+   "id": "FFIXO-05",
+   "module": "FIX-O",
+   "feature": "G-03: real national grids (South Africa, Japan, Mexico) read like PROJ reads them at 90 points; integer grids with SCALE/OFFSET (Canada) are read in metres",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.AnIntegerGridWithScaleAndOffsetInItsMetadataIsReadInMetres",
+    "Terra.Tests.FixO.NationalGridTests.ThreeRealNationalGridsReadLikeProjDoesAtNinetyPoints"
+   ]
+  },
+  {
+   "id": "FFIXO-06",
+   "module": "FIX-O",
+   "feature": "G-03: a national grid is downloaded only with consent, from cdn.proj.org over https, kept only when its size and SHA-256 match, and a damaged cached file is never used",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.ADownloadWithTheWrongBytesOrFromAnotherHostIsRefusedAndNothingIsKept",
+    "Terra.Tests.FixO.NationalGridTests.AGridIsDownloadedOnlyWithConsentFromTheProjCdnAndOnlyWhenItsHashMatches"
+   ]
+  },
+  {
+   "id": "FFIXO-07",
+   "module": "FIX-O",
+   "feature": "G-03: a stated national height system uses its downloaded grid, asks for the download when missing, EGM96 stands in only by name (said to be an approximation); every vertical datum of the registry resolves to a method",
+   "tests": [
+    "Terra.Tests.FixO.NationalGridTests.ANameInTheGridSettingChoosesTheMethodAndEgm96StandsInForANationalSystemOnlyWhenNamed",
+    "Terra.Tests.FixO.NationalGridTests.AStatedNationalHeightSystemUsesItsDownloadedGridAndAskForTheDownloadWhenItIsMissing",
+    "Terra.Tests.FixO.NationalGridTests.EveryVerticalDatumTheRegistryKnowsResolvesToAMethodForThePlaceItIsUsedIn"
+   ]
+  },
+  {
+   "id": "FFIXO-08",
+   "module": "FIX-O",
+   "feature": "LiDAR/elevation from anywhere: 26 synthetic tiles in 26 places and 23 coordinate systems with 12 height systems run through audit, build with the ten guarantees, OBJ/STL export and the height modes; national datums name the grid to fetch or use the one that is ready",
+   "tests": [
+    "Terra.Tests.FixO.WorldMatrixTests.EveryPlaceRunsThroughAuditBuildVerifyExportAndTheHeightModes",
+    "Terra.Tests.FixO.WorldMatrixTests.TheMatrixHoldsTwentySixPlacesInTwentyThreeCoordinateSystemsAndTwelveHeightSystems"
    ]
   }
  ]

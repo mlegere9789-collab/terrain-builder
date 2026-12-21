@@ -20,7 +20,7 @@ internal static class CliHelp
 		new CliVerb("audit", "data", new[] { "terra audit <files or folders> [--crs EPSG:n] [--set Input.TextColumns=x,y,z,class] [--masks dir]" }),
 		new CliVerb("points", "data", new[] { "terra points <point-cloud files> [--bbox xmin,ymin,xmax,ymax] [--classes 2,66,9] [--crs EPSG:n] [--out file]" }),
 		new CliVerb("crop", "data", new[] { "terra crop --in <folder> --bbox xmin,ymin,xmax,ymax --out file.tif" }),
-		new CliVerb("download", "data", new[] { "terra download --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--offline] [--cache <dir>]   (queries the IGN France tile index)" }),
+		new CliVerb("download", "data", new[] { "terra download --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--online] [--cache <dir>]   (the place decides the provider)" }),
 		new CliVerb("imagery", "data", new[] { "terra imagery --bbox xmin,ymin,xmax,ymax --out folder [--resolution 0.5] [--crs EPSG:n] [--offline] [--list]" }),
 		new CliVerb("crs", "data", new[] { "terra crs info <crs>", "terra crs transform <from> <to> [x y [z]] [options]" }),
 		new CliVerb("build", "build", new[] { "terra build job.terrajob [--out dir] [--export contour-dxf,shp,geojson] [--set Path=value]..." }),

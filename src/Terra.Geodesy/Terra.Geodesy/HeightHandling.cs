@@ -34,6 +34,18 @@ public static class HeightHandling
 		// a grid file the user gives serves any place and any height system: nothing French is assumed with it
 		bool userGrid = o.Grid.Length > 0 && File.Exists(o.Grid);
 		string stated = source.Info.Vertical ?? "";
+		// "EPSG:6360@m" is the same height system counted in metres (the data were converted from feet): the model is looked up under the system itself
+		string statedId = stated.IndexOf('@') > 0 ? stated.Substring(0, stated.IndexOf('@')) : stated;
+		if (stated.Length == 0)
+		{
+			// a compound coordinate system (plan + height, "EPSG:28992+5709") states the height system itself
+			string fromCompound = VerticalOfCompound(source.Info.Horizontal);
+			if (fromCompound.Length > 0)
+			{
+				stated = fromCompound;
+				statedId = fromCompound;
+			}
+		}
 		string text3 = stated;
 		IHeightModel heightModel;
 		try
@@ -55,10 +67,10 @@ public static class HeightHandling
 			{
 				// the data state their height system: the model of that system (a registered one, one that comes with Terra, one downloaded earlier, or the world geoid for EPSG:5773)
 				(double Lon, double Lat)? where = PlaceOf(source.Info, aoi);
-				IHeightModel known = where.HasValue ? (HeightMethods.TryModel(stated, where.Value.Lon, where.Value.Lat)) : HeightModels.TryFind(stated);
+				IHeightModel known = where.HasValue ? (HeightMethods.TryModel(statedId, where.Value.Lon, where.Value.Lat)) : HeightModels.TryFind(statedId);
 				if (known == null)
 				{
-					throw new TerraException(GeodesyMessages.E342(NoModelText(stated, where)));
+					throw new TerraException(GeodesyMessages.E342(NoModelText(statedId, where)));
 				}
 				heightModel = known;
 			}
@@ -82,7 +94,7 @@ public static class HeightHandling
 		ConvertedElevationSource convertedElevationSource = new ConvertedElevationSource(source, heightModel, flag, flag ? text3 : "EPSG:9781");
 		RequireCoverage(convertedElevationSource, heightModel, source.Info, aoi);
 		string system = (text3 == "EPSG:5721") ? "IGN78 (Corsica)" : ((text3 == "EPSG:5720") ? "IGN69" : ((text3 == HeightModels.WorldVerticalCrsId) ? "EGM96" : "orthometric"));
-		string stand = (stated.Length > 0 && !userGrid && heightModel.VerticalCrsId != stated) ? (" - an approximation of " + stated + ": the model gives " + heightModel.VerticalCrsId + ", the two differ by decimetres to more than a metre") : "";
+		string stand = (stated.Length > 0 && !userGrid && heightModel.VerticalCrsId != statedId) ? (" - an approximation of " + statedId + ": the model gives " + heightModel.VerticalCrsId + ", the two differ by decimetres to more than a metre") : "";
 		string text4 = (flag ? ("ellipsoidal heights converted to " + system + " altitudes") : (system + " altitudes converted to ellipsoidal heights")) + $" with {heightModel.Name} (N from {convertedElevationSource.SeparationRange.Min.ToString("0.000", CultureInfo.InvariantCulture)} to {convertedElevationSource.SeparationRange.Max.ToString("0.000", CultureInfo.InvariantCulture)} m over the data){stand}{text}";
 		if (convertedElevationSource.SeparationRange.Max - convertedElevationSource.SeparationRange.Min > 0.001)
 		{
@@ -90,6 +102,23 @@ public static class HeightHandling
 		}
 		list.Add(GeodesyMessages.I341(text4));
 		return new Applied(convertedElevationSource, o.Offset, text4, list, convertedElevationSource);
+	}
+
+	private static string VerticalOfCompound(string crsText)
+	{
+		if (string.IsNullOrWhiteSpace(crsText))
+		{
+			return "";
+		}
+		try
+		{
+			CompoundCrs cc = CrsParser.Parse(crsText) as CompoundCrs;
+			return cc != null && cc.Vertical != null ? cc.Vertical.Id : "";
+		}
+		catch (Exception ex) when (ex is CrsException || ex is ArgumentException)
+		{
+			return "";
+		}
 	}
 
 	private static IHeightModel NamedCatalogueGrid(string name)
@@ -125,8 +154,20 @@ public static class HeightHandling
 					"le système altimétrique '" + stated + "' n'a pas de modèle prêt, mais la grille " + m.Grid.File + " (" + MegaBytes(m.Grid.Bytes) + " Mo, " + m.AccuracyIn(true) + ", " + m.Grid.Country + ") couvre ce lieu et peut être téléchargée depuis " + GeoidStore.Host + " avec votre accord : terra grids get " + m.Grid.File + " --online. " + tail);
 			}
 		}
-		return Bi.T("the height system '" + stated + "' has no conversion grid that comes with Terra (they serve EPSG:5720, IGN69 mainland France, EPSG:5721, IGN78 Corsica, and EPSG:5773, EGM96, the world geoid) and none is known for this place in the catalogue of the PROJ-data distribution. " + tail,
-			"le système altimétrique '" + stated + "' n'a pas de grille de conversion livrée avec Terra (elles servent EPSG:5720, IGN69 France métropolitaine, EPSG:5721, IGN78 Corse, et EPSG:5773, EGM96, le géoïde mondial) et aucune n'est connue pour ce lieu dans le catalogue de la distribution PROJ-data. " + tail);
+		// the grids of the place that belong to ANOTHER height system (the country's official one, for example): named, so that a wrong stated system is noticed
+		string others = "";
+		string othersFr = "";
+		if (where.HasValue)
+		{
+			var near = GeoidCatalog.At(where.Value.Lon, where.Value.Lat).Where(g => g.Countries.Count > 0).Take(3).ToList();
+			if (near.Count > 0)
+			{
+				others = " At this place the catalogue has grids of other height systems: " + string.Join("; ", near.Select(g => g.File + " (" + g.VerticalName + ")")) + " (terra grids list --lon X --lat Y).";
+				othersFr = " À ce lieu le catalogue a des grilles d'autres systèmes de hauteurs : " + string.Join(" ; ", near.Select(g => g.File + " (" + g.VerticalName + ")")) + " (terra grids list --lon X --lat Y).";
+			}
+		}
+		return Bi.T("the height system '" + stated + "' has no conversion grid that comes with Terra (they serve EPSG:5720, IGN69 mainland France, EPSG:5721, IGN78 Corsica, and EPSG:5773, EGM96, the world geoid) and none is known for this place in the catalogue of the PROJ-data distribution." + others + " " + tail,
+			"le système altimétrique '" + stated + "' n'a pas de grille de conversion livrée avec Terra (elles servent EPSG:5720, IGN69 France métropolitaine, EPSG:5721, IGN78 Corse, et EPSG:5773, EGM96, le géoïde mondial) et aucune n'est connue pour ce lieu dans le catalogue de la distribution PROJ-data." + othersFr + " " + tail);
 	}
 
 	/// <summary>Longitude and latitude of the middle of the area (the part of it on the data), or null when the coordinate system of the data is not named.</summary>

@@ -7,7 +7,11 @@ using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Terra.Audit;
+using GeoBox = Terra.AnyPlace.GeoBox;
+using Provider = Terra.AnyPlace.Provider;
+using ProviderKind = Terra.AnyPlace.ProviderKind;
 using Terra.Core;
+using Terra.Geodesy;
 using Terra.IO;
 using Terra.IO.Download;
 
@@ -44,7 +48,7 @@ internal static class PointsCli
 		string text2 = Opt(a, "--out", "");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra download --bbox xmin,ymin,xmax,ymax [--crs 2154|4326] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--offline] [--cache <dir>]");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra download --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--online] [--cache <dir>]");
 			return 2;
 		}
 		double[] array = Nums(text);
@@ -57,22 +61,26 @@ internal static class PointsCli
 		double ymin = array[1];
 		double xmax = array[2];
 		double ymax = array[3];
-		bool flag;
-		switch (Opt(a, "--crs", "2154"))
+		// the box is read in the coordinate system the person names (no default), the place decides the provider, and the provider's own system is used for its service
+		GeoBox? geoBox = PlaceDownload.BoxOf(Opt(a, "--crs", ""), array, out string boxProblem);
+		if (!geoBox.HasValue)
 		{
-		case "4326":
-		case "EPSG:4326":
-		case "wgs84":
-			flag = true;
-			break;
-		default:
-			flag = false;
-			break;
+			Console.Error.WriteLine(boxProblem);
+			return 2;
 		}
-		if (flag)
+		ProviderKind wanted = PlaceDownload.KindOf(Opt(a, "--product", "pointcloud"));
+		Provider chosen = PlaceDownload.Choose(a, geoBox.Value, wanted, out string chooseProblem);
+		if (chosen == null)
 		{
-			(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(Math.Min(array[1], array[3]), Math.Min(array[0], array[2]), Math.Max(array[1], array[3]), Math.Max(array[0], array[2]));
+			Console.Error.WriteLine(chooseProblem);
+			return 2;
 		}
+		if (!PlaceDownload.IsIgnService(chosen))
+		{
+			return PlaceDownload.Generic(a, chosen, geoBox.Value, wanted);
+		}
+		Console.WriteLine(Localization.F("cli.download.provider", chosen.Id, chosen.Name, chosen.Crs));
+		(xmin, ymin, xmax, ymax) = IgnTileIndexClient.BoxFromWgs84(geoBox.Value.South, geoBox.Value.West, geoBox.Value.North, geoBox.Value.East);
 		IgnProduct ignProduct = Opt(a, "--product", "pointcloud").ToLowerInvariant() switch
 		{
 			"mnt" => IgnProduct.Mnt, 

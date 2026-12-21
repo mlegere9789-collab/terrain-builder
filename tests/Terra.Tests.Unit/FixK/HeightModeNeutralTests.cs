@@ -6,8 +6,8 @@ using Xunit;
 namespace Terra.Tests.FixK;
 
 /// <summary>
-/// QC-6 M-2: the two height conversions that come with Terra serve France only (IGN69 with RAF20, IGN78 with RAC23). For data anywhere else, choosing one stops with E342 that names the real cause (the grid does not
-/// cover the place), never with E130 ("the area is empty"); the choices are labelled honestly in the settings, the wizard and the command line, and the neutral path (a grid file the user gives, a constant offset) is named.
+/// QC-6 M-2, redone for G-03 (fix agent O): a height conversion on data of any place works out of the box with the model the PLACE chooses (the world geoid EGM96 outside the countries whose national grid ships), is never an
+/// error about a French grid, and is labelled honestly (and neutrally) in the settings, the wizard and the command line.
 /// </summary>
 [Collection("WorkingFolder")]
 public sealed class HeightModeNeutralTests
@@ -29,33 +29,27 @@ public sealed class HeightModeNeutralTests
 	[Theory]
 	[InlineData("EllipsoidalToIgn69")]
 	[InlineData("Ign69ToEllipsoidal")]
-	public void AFrenchOnlyConversionOnDataElsewhereStopsWithE342NamingTheRealCause(string mode)
+	public void AConversionOnDataElsewhereWorksWithTheWorldGeoidAndNamesNoFrenchGrid(string mode)
 	{
 		var r = BuildWith(mode);
-		Assert.NotEqual(0, r.Code);
 		string all = r.Out + r.Err;
-		Assert.Contains("E342", all);
+		Assert.True(r.Code == 0, all);
+		Assert.DoesNotContain("E342", all);
 		Assert.DoesNotContain("E130", all);
-		Assert.DoesNotContain("empty or outside the data", all);
-		Assert.Contains("RAF20", all);                 // the grid is named
-		Assert.Contains("does not cover", all);        // the cause is named
-		Assert.Matches(@"longitude 2\d\.\d+", all);    // the place (UTM zone 35 south, 27 degrees east)
-		Assert.Matches(@"latitude -2\d\.\d+", all);
-		Assert.Contains("Height", all);                // and what to do: a grid of the user, or the heights as supplied
-		Assert.DoesNotContain("Provide the IGN grid", all);
+		Assert.DoesNotContain("RAF20", all);
+		Assert.DoesNotContain("IGN69", all);
+		Assert.Contains("EGM96", all);                 // the model the place chose is named
 	}
 
 	[Fact]
 	public void TheFrenchRunSaysTheSameInFrench()
 	{
 		var r = BuildWith("EllipsoidalToIgn69", "fr");
-		Assert.NotEqual(0, r.Code);
 		string all = r.Out + r.Err;
-		Assert.Contains("E342", all);
-		Assert.DoesNotContain("E130", all);
-		Assert.Contains("ne couvre pas", all);
-		Assert.Contains("RAF20", all);
-		Assert.DoesNotContain("Fournissez la grille IGN", all);
+		Assert.True(r.Code == 0, all);
+		Assert.DoesNotContain("E342", all);
+		Assert.DoesNotContain("RAF20", all);
+		Assert.Contains("EGM96", all);
 	}
 
 	[Fact]
@@ -73,11 +67,12 @@ public sealed class HeightModeNeutralTests
 				// the plain choice is neutral
 				Assert.DoesNotContain("IGN", asIs);
 				Assert.NotEqual(OptionNames.Humanize("Ign69AsSupplied"), asIs);
-				// the two conversions say that the grid that comes with Terra is French, and that the user may give another
+				// the two conversions say that the model is chosen by the place, and name the world model; no country is named
 				foreach (string label in new[] { toAlt, toEll })
 				{
-					Assert.Contains("France", label);
-					Assert.Contains(fr ? "grille" : "grid", label);
+					Assert.DoesNotContain("France", label);
+					Assert.DoesNotContain("IGN", label);
+					Assert.Contains("EGM96", label);
 					Assert.NotEqual(OptionNames.Humanize("EllipsoidalToIgn69"), label);
 					Assert.NotEqual(OptionNames.Humanize("Ign69ToEllipsoidal"), label);
 				}
@@ -101,8 +96,9 @@ public sealed class HeightModeNeutralTests
 				{
 					string tip = e.Tip();
 					Assert.DoesNotContain("LiDAR HD", tip);
-					Assert.Contains("France", tip);
-					Assert.Contains(fr ? "grille" : "grid", tip);
+					Assert.DoesNotContain("France", tip);
+					Assert.DoesNotContain("IGN", tip);
+					Assert.Contains("EGM96", tip);
 				}
 				finally { Localization.French = old; }
 			}
@@ -118,20 +114,18 @@ public sealed class HeightModeNeutralTests
 	}
 
 	[Fact]
-	public void TheDatumCommandLineKeepsItsFrenchExampleLabelledAndTheHeightCommandStopsOutsideTheGrid()
+	public void TheHeightCommandWorksAtAnyPlaceAndChoosesTheNationalGridOnlyInsideItsCountry()
 	{
 		string dir = KTestKit.NewFolder("hc");
 		try
 		{
-			// Nairobi: no grid that comes with Terra covers it; the command says so and names the way out (a grid file, a model)
+			// Nairobi: no national grid ships; the place chooses the world geoid
 			var r = KTestKit.RunTerra(dir, "height", "36.82", "-1.29", "1700");
-			Assert.Equal(2, r.Code);
-			string all = r.Out + r.Err;
-			Assert.DoesNotContain("The point is outside the grid.", all);
+			Assert.Equal(0, r.Code);
+			Assert.Contains("zeta (EGM96)", r.Out);
 			Assert.DoesNotContain("IGN69", r.Out);
-			Assert.Contains("--grid", all);
-			Assert.Contains("RAF20", all);
-			// a French point still works with the grid that covers it
+			Assert.DoesNotContain("RAF20", r.Out);
+			// a French point uses the national grid that covers it
 			var ok = KTestKit.RunTerra(dir, "height", "2.35", "48.85", "100");
 			Assert.Equal(0, ok.Code);
 			Assert.Contains("zeta (RAF20)", ok.Out);

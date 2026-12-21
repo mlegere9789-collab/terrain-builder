@@ -295,7 +295,7 @@
    "tier": "more",
    "en": {
     "label": "What the source heights mean",
-    "tip": "Says whether the heights in your files are used as they are, or converted between GPS ellipsoid heights and altitudes above sea level with a geoid grid. The grid that comes with Terra covers France only (IGN69 with RAF20); for any other place keep 'as supplied' or give your own grid in Height conversion grid.",
+    "tip": "Says whether the heights in your files are used as they are, or converted between GPS ellipsoid heights and altitudes above the geoid (roughly sea level). The model is chosen by the place of your data: the world geoid EGM96 that comes with Terra works everywhere (accuracy about 0.5 to 1 m); a national grid (listed for your place in Height conversion grid, downloaded only with your consent) is more accurate where one exists.",
     "keywords": [
      "height",
      "altitude",
@@ -309,7 +309,7 @@
    },
    "fr": {
     "label": "Signification des hauteurs source",
-    "tip": "Indique si les hauteurs de vos fichiers sont utilisées telles quelles, ou converties entre hauteurs ellipsoïdales GPS et altitudes au-dessus du niveau de la mer avec une grille de géoïde. La grille livrée avec Terra ne couvre que la France (IGN69 avec RAF20) ; pour tout autre lieu, gardez « telles que fournies » ou donnez votre propre grille dans Grille de conversion des hauteurs.",
+    "tip": "Indique si les hauteurs de vos fichiers sont utilisées telles quelles, ou converties entre hauteurs ellipsoïdales GPS et altitudes au-dessus du géoïde (à peu près le niveau de la mer). Le modèle est choisi selon le lieu de vos données : le géoïde mondial EGM96 livré avec Terra fonctionne partout (précision d'environ 0,5 à 1 m) ; une grille nationale (proposée pour votre lieu dans Grille de conversion des hauteurs, téléchargée seulement avec votre accord) est plus précise là où il en existe une.",
     "keywords": [
      "hauteur",
      "altitude",
@@ -351,24 +351,30 @@
    "tier": "more",
    "en": {
     "label": "Height conversion grid",
-    "tip": "The file of your own geoid or quasi-geoid grid (GeoTIFF, any place), or the name of a grid that comes with Terra (RAF20, RAC23: France only). Empty: the grid that comes with Terra, which works in France only.",
+    "tip": "Which model converts the heights. Empty: chosen by the place (a national grid that is already downloaded, otherwise the world geoid EGM96). Or the name EGM96, or the file name of a national grid listed for your place (terra grids list --lon X --lat Y; downloaded only with your consent), or the path of your own geoid grid file (GeoTIFF, any place).",
     "keywords": [
-     "grid",
-     "raf20",
-     "rac23",
+     "conversion",
+     "download",
+     "egm96",
      "geoid",
-     "conversion"
+     "grid",
+     "national",
+     "rac23",
+     "raf20"
     ]
    },
    "fr": {
     "label": "Grille de conversion des hauteurs",
-    "tip": "Le fichier de votre propre grille de géoïde ou de quasi-géoïde (GeoTIFF, n'importe quel lieu), ou le nom d'une grille livrée avec Terra (RAF20, RAC23 : France seulement). Vide : la grille livrée avec Terra, qui ne fonctionne qu'en France.",
+    "tip": "Quel modèle convertit les hauteurs. Vide : choisi selon le lieu (une grille nationale déjà téléchargée, sinon le géoïde mondial EGM96). Ou le nom EGM96, ou le nom de fichier d'une grille nationale proposée pour votre lieu (terra grids list --lon X --lat Y ; téléchargée seulement avec votre accord), ou le chemin de votre propre fichier de grille de géoïde (GeoTIFF, n'importe quel lieu).",
     "keywords": [
+     "conversion",
+     "egm96",
      "grille",
-     "raf20",
-     "rac23",
      "géoïde",
-     "conversion"
+     "nationale",
+     "rac23",
+     "raf20",
+     "téléchargement"
     ]
    }
   },
