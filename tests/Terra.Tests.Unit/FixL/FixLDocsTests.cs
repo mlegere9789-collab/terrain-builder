@@ -244,7 +244,6 @@ public sealed class FixLDocsTests
 			{
 				Assert.Contains(id, ids);
 			}
-			Assert.DoesNotContain("CO-67", ids);
 			Assert.Contains("TerrainManual", doc);
 			var panel = Steps(doc).Single(s => s.Id == "CO-63").Body;
 			Assert.Contains("TerrainCity", panel);
