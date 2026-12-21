@@ -10,13 +10,15 @@
    "priority": "M",
    "title": "Multi-file and folder import",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixU.FixUAuditTests.AFolderIsScannedRecursively_FilesAreFoundByContent_AndWhatIsNotElevationDataIsIgnored"
    ],
    "rhino": [
     "CO-7"
@@ -28,11 +30,13 @@
    "priority": "M",
    "title": "Content-based file detection",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.Golden.Gd1Tests.T_I02_FilesWithNoExtension_AreRecognisedByTheirContent"
    ],
    "rhino": [],
    "note": "the 14 golden tiles have no extension: the audit identifies them by content"
@@ -60,11 +64,14 @@
    "priority": "M",
    "title": "Tolerant IGN name parser",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.TheTileNameParser_ReadsTheZoneTheKilometreSquareTheProductTheSystemsAndTheExtraTokens",
+    "Terra.Tests.FixU.FixUStyleStoreTests.TheTileNameParser_RefusesWhatIsNotATileName"
    ],
    "rhino": [],
    "note": "no direct unit test of the name parser: the differential audit of the golden set reads names of the plan's layout (the missing tile is found from names)"
@@ -75,12 +82,14 @@
    "priority": "S",
    "title": "Sidecar JSON reader",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixM.MosaicTests.TileMetadata_IsReadFromTheSidecarInTheDocumentedDateFormats"
    ],
    "rhino": []
   },
@@ -90,12 +99,14 @@
    "priority": "M",
    "title": "Product-type guard",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUAuditTests.TheProductGuard_AcceptsTheBareEarthModel_WarnsOnASurfaceModel_AndBlocksAMixOfBoth"
    ],
    "rhino": []
   },
@@ -126,7 +137,9 @@
    ],
    "tests": [
     "Terra.Tests.FixF.PointsCliTests.*",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixU.FixUMiscTests.PointCloudInput_IsReadByAreaAndByClass_AndTheDefaultClassesAreTheGroundOnes",
+    "Terra.Tests.FixU.FixUMiscTests.ATerrainBuiltFromTheGroundPoints_FollowsTheGroundNotTheRoofNorTheTrees"
    ],
    "rhino": []
   },
@@ -154,12 +167,15 @@
    "priority": "M",
    "title": "Checksums",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.TheChecksum_IsTheStandardSha256_OfTheBytesOfTheFile",
+    "Terra.Tests.FixU.FixUAuditTests.EveryFileIsChecksummedWithSha256_TheSumIsRecorded_AndRehashingTheSameFilesIsStable"
    ],
    "rhino": []
   },
@@ -174,7 +190,12 @@
    ],
    "tests": [
     "Terra.Tests.FixN.AcceptanceThresholdTests.AStreamedMosaicOfThirtySixMillionNodesIsCountedExactly",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixM.MosaicTests.AWindowReadOfTheMosaicEqualsTheSameWindowOfTheWholeRead",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.AHundredMillionNodeMosaic_IsPlacedInstantly_AndAnyWindowOfItIsTheFormula",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.BuildingASmallAreaInsideTheHugeMosaic_CostsTheAreaNotTheMosaic_AndIsVerified",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.TheCostOfAnAreaDoesNotGrowWithTheMosaic_ThePlanScalabilityRule",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.AMosaicWithMissingTiles_ListsThemAll_AndReadsNodataThere"
    ],
    "rhino": [],
    "note": "a 36-million-node mosaic is read window by window and counted exactly, in constant memory"
@@ -185,11 +206,20 @@
    "priority": "C",
    "title": "Recent sources and favorites",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_TouchingAnItem_RecordsItsTitleUseCountAndTime_AndListsTheNewestFirst",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_TheSamePathOfADifferentKindIsAnotherItem_AndTheListCanBeFilteredByKind",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_OnlyTheNewestMaxRecentUnpinnedItemsAreKept_AndPinnedOnesNeverFallOut",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_PinUnpinRemoveAndClear_DoWhatTheyAreCalled",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_SurvivesARestart_SavesAtomically_AndReturnsCopies",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_ACorruptFile_IsSetAsideAsBad_AndTheStoreStartsEmptyWithoutThrowing",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_ExistsChecksFilesAndFoldersByKind_AndTheDefaultPathIsPerUser",
+    "Terra.Tests.FixM.SessionToolsTests.Recent_RelativePathsAreStoredAsFullPaths_SoTheSameFileIsOneItem"
    ],
    "rhino": [
     "CO-47"
@@ -202,11 +232,14 @@
    "priority": "M",
    "title": "Duplicate and overlap detection",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixM.MosaicTests.OverlapWithNoRule_IsRefused_E120_AndNamesTheTiles",
+    "Terra.Tests.Golden.Gd9Gd10Tests.AOneNodeOverlap_IsAskedAbout_E120_AndAnyChosenRuleGivesTheSameModelAsOneTile"
    ],
    "rhino": []
   },
@@ -216,13 +249,15 @@
    "priority": "M",
    "title": "File integrity",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.ATruncatedFile_IsBlockedByTheIntegrityCheck_AndAnIntactOneIsNot"
    ],
    "rhino": [
     "CO-45"
@@ -234,13 +269,17 @@
    "priority": "M",
    "title": "Embedded CRS present and recognized",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentZones_AreBlocked_E1210_AndTheMessageNamesBothSystems",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TilesInDifferentCoordinateSystems_AreRefusedWithE1210_NotTheTextOfAMissingSystem",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheAuditOfTilesInTwoCoordinateSystems_SaysE1210OnTheMosaicRow_AndTheRowIsFrenchInAFrenchRun"
    ],
    "rhino": [
     "CO-45"
@@ -252,13 +291,29 @@
    "priority": "M",
    "title": "Vertical datum identified",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentVerticalDatums_AreBlocked_E202_AnUnnamedDatumJoinsAnyOther",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.NavdAgainstOrdnanceDatum_NamesBothSystemsByCodeAndName_AndTheTileOfEach",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.WorldGeoidAgainstANationalDatum_IsNamedTheSameWay_InTheOrderTheTilesAreSorted",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TwoTilesOfTheSameName_AreBothListedUnderTheirOwnSystem",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.ThreeSystems_AreCountedAndListed_AndManyTilesOfOneSystemAreAbbreviated",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.ATileThatStatesNoHeightSystem_JoinsAnyOther_ButCannotHideAClashBetweenTwoOthers",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheSameHeightSystemOnEveryTile_IsAccepted",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheFrenchText_NamesTheSameSystems_AndTheFixIsFrench",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.AMessageWithNoNamesToGive_StillSaysNothingFrench_InBothLanguages",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheAuditOfTwoGeoTiffsWithOtherHeightSystems_BlocksAndNamesThem_InEnglishAndInFrench",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheBuildOfTwoGeoTiffsWithOtherHeightSystems_StopsWithTheNamedMessage",
+    "Terra.Tests.FixU.FixUNeutralityTests.NoGenericMessageOfTheCatalogue_NamesANationalAgencySystemOrTerritory",
+    "Terra.Tests.FixU.FixUNeutralityTests.TheLabelledCodes_AreReallyInTheCatalogue_SoTheListCannotGoStale",
+    "Terra.Tests.FixU.FixUNeutralityTests.TheFrenchHeightWords_AreOnlyInTheFilesLabelledForThem",
+    "Terra.Tests.FixU.FixUNeutralityTests.TheWordsGuard_SeesTheTextThatWasInMessagesCs_AtBcd4b95"
    ],
    "rhino": [
     "CO-45"
@@ -270,13 +325,15 @@
    "priority": "M",
    "title": "Grid step equal across tiles",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.Gd5MosaicTraps.ATileOnAnotherStep_IsBlockedByDefault_AndResampledToTheFinestStepOnRequest"
    ],
    "rhino": [
     "CO-45"
@@ -288,13 +345,15 @@
    "priority": "M",
    "title": "Placement agreement",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.PlacementAgreement_PassesWhenTheNameTheFileAndTheSidecarAgree_AndBlocksAtHalfAMetre_E203"
    ],
    "rhino": [
     "CO-45"
@@ -306,13 +365,21 @@
    "priority": "M",
    "title": "Raster type",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.Gd9Gd10Tests.TheTwins_DifferByHalfAPixelInTheirTiePoint_AndByTheRasterTypeKey_ButDescribeTheSameNodes",
+    "Terra.Tests.Golden.Gd9Gd10Tests.TheRasterTypeKeyAloneDecidesTheNodePositions_FlippingItMovesTheModelByExactlyHalfAPixel",
+    "Terra.Tests.Golden.Gd9Gd10Tests.BuildingFromEitherTwin_GivesTheSameModel_ToTheBit",
+    "Terra.Tests.Golden.Gd9Gd10Tests.TwoTilesOfDifferentRasterType_LieOnOneGrid_AndMakeASeamlessMosaic",
+    "Terra.Tests.Golden.Gd9Gd10Tests.AOneNodeOverlap_IsAskedAbout_E120_AndAnyChosenRuleGivesTheSameModelAsOneTile",
+    "Terra.Tests.Golden.Gd9Gd10Tests.AOneNodeGap_IsNeverBridged_TheSolidIsRefused_AndASurfaceBuildKeepsTheVoidAndCountsIt",
+    "Terra.Tests.Golden.Gd9Gd10Tests.AbuttingTiles_HaveASeamSpacingEqualToTheGridStep_AndAJumpAtTheSeamIsReported"
    ],
    "rhino": [
     "CO-45"
@@ -324,13 +391,15 @@
    "priority": "M",
    "title": "Grid alignment",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.Gd5MosaicTraps.ATileOffTheGridByAQuarterStep_IsBlockedByDefault_AndResampledOnRequest_ForEveryPolicy"
    ],
    "rhino": [
     "CO-45"
@@ -342,13 +411,23 @@
    "priority": "M",
    "title": "Missing tiles",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.FixQAuditTests.AnEastWestGapOfSeveralNodesIsNamedWithItsSizeAndTheSeamCheckSaysThereIsNoSeam",
+    "Terra.Tests.Golden.FixQAuditTests.ANorthSouthGapIsNamedToo",
+    "Terra.Tests.Golden.FixQAuditTests.TilesThatTouchOrOverlapOrAreAWholeTileApartAreNotGaps",
+    "Terra.Tests.Golden.FixQAuditTests.TheGapMessageW1212ExistsInBothLanguages",
+    "Terra.Tests.Golden.FixQAuditTests.AJumpAtTheSeamIsFlaggedWhateverTheNumberOfSamplePairs",
+    "Terra.Tests.Golden.FixQAuditTests.ASmoothShortSeamIsNotFlagged",
+    "Terra.Tests.Golden.FixQAuditTests.TilesInDifferentCoordinateSystemsAreRefusedWithE1210AndTheTextNamesBothAndSaysWhatToDo",
+    "Terra.Tests.FixM.MosaicTests.AMissingTile_IsListedAndReadsAsNodata",
+    "Terra.Tests.Golden.Gd8LargeMosaicTests.AMosaicWithMissingTiles_ListsThemAll_AndReadsNodataThere"
    ],
    "rhino": [
     "CO-45"
@@ -360,13 +439,15 @@
    "priority": "M",
    "title": "Overlap or duplicate nodes",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixM.MosaicTests.OverlapWithNoRule_IsRefused_E120_AndNamesTheTiles"
    ],
    "rhino": [
     "CO-45"
@@ -378,13 +459,18 @@
    "priority": "M",
    "title": "Seam continuity",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.FixQAuditTests.AJumpAtTheSeamIsFlaggedWhateverTheNumberOfSamplePairs",
+    "Terra.Tests.Golden.FixQAuditTests.ASmoothShortSeamIsNotFlagged",
+    "Terra.Tests.FixM.MosaicTests.SeamStatistics_OfAContinuousPlane_ShowTheSeamIsAsSmoothAsTheInterior",
+    "Terra.Tests.FixM.MosaicTests.SeamStatistics_OfAStepAcrossTheSeam_ReportTheStepSize"
    ],
    "rhino": [
     "CO-45"
@@ -396,6 +482,7 @@
    "priority": "M",
    "title": "Nodata census",
    "basis": [
+    "unit",
     "reference",
     "differential",
     "rhino"
@@ -403,7 +490,13 @@
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]",
+    "Terra.Tests.FixM.Original100SampleTests.TheNodataCensusReproducesThe1_0_0AuditFigures_OnASyntheticReplica",
+    "Terra.Tests.Golden.Gd4NodataTests.EveryFillPolicy_ClosesEveryPattern_FlagsTheFilledNodes_AndTheVerifierCountsThemAsFilledNotInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.AnInteriorGap_CannotBeClosedIntoASolidWithoutAFill_E401_NothingIsInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.AnEdgeOrCornerGap_IsJustASmallerModel_WithTheDerivedFaceCount",
+    "Terra.Tests.Golden.Gd4NodataTests.ATileWithNoDataAtAll_IsRefused_E130_UnderEveryPolicy",
+    "Terra.Tests.Golden.Gd4NodataTests.TheMaximumFillDistance_DecidesWhetherALargeGapIsFilled"
    ],
    "rhino": [
     "CO-45"
@@ -436,13 +529,15 @@
    "priority": "S",
    "title": "Spike and pit detection",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.Golden.Gd3CliffTests.ATallThinWall_AndASingleSpike_AreReproducedExactly_AndTheAuditReportsTheSpike"
    ],
    "rhino": [
     "CO-45"
@@ -454,13 +549,15 @@
    "priority": "S",
    "title": "Water-surface check",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.TheWaterCheck_FlagsALargeFlatAreaNearZero_AsProbableWater_AndLeavesTheDataAlone"
    ],
    "rhino": [
     "CO-45"
@@ -472,13 +569,15 @@
    "priority": "S",
    "title": "Capture-date census",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.TheCaptureCensus_ReadsTheAcquisitionDatesOfTheSidecars_AndWarnsOverAYear"
    ],
    "rhino": [
     "CO-45"
@@ -583,13 +682,15 @@
    "priority": "M",
    "title": "Zone and territory check",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.TilesOfTwoTerritories_AreBlocked_AndTheMessageNamesTheTwoZonesAndTheirTiles_NotACountry"
    ],
    "rhino": [
     "CO-45"
@@ -619,13 +720,15 @@
    "priority": "M",
    "title": "Hash stability",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-audit]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.EveryFileIsChecksummedWithSha256_TheSumIsRecorded_AndRehashingTheSameFilesIsStable"
    ],
    "rhino": [
     "CO-45"
@@ -637,12 +740,14 @@
    "priority": "S",
    "title": "Audit report export",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.TheAuditSheet_ListsEveryItemAndTheStatusOfEach_InHtmlAndInPdf"
    ],
    "rhino": [
     "CO-46"
@@ -749,11 +854,14 @@
    "priority": "S",
    "title": "Rotation",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.Property.GeometryPropertyTests.RotationScaleAndOffsetOfTheModel_AreVerifiedAgainstTheSameTransformOfTheSource",
+    "Terra.Tests.FixM.VerifierFaultTests.ARotatedAndScaledModel_IsVerifiedAgainstTheTransformedSource_AndNotAgainstTheOriginalOne"
    ],
    "rhino": [
     "CO-31"
@@ -782,12 +890,17 @@
    "priority": "M",
    "title": "Vertical exaggeration",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.FixU.FixUMiscTests.TheModelTransform_MultipliesHeightsByTheExaggeration_AfterTheOffset_AndLeavesTheGroundPlanAlone",
+    "Terra.Tests.FixU.FixUMiscTests.AnExaggeratedModel_IsStretchedInHeightByExactlyTheFactor_StampedOnItsNames_AndStillVerified",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.LayerNames_CarryTheModeTheErrorTheExaggerationAndTheVerificationStatus",
+    "Terra.Tests.FixM.VerifierFaultTests.AC7_ExaggerationStamp_IsRequiredExactlyWhenTheHeightIsExaggerated"
    ],
    "rhino": [
     "CO-7"
@@ -884,12 +997,14 @@
    "priority": "M",
    "title": "Whole tile(s)",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUAreaTests.TheWholeMosaicArea_IsTheRectangleOfEveryNode_AndATileAreaIsThatTileExactly"
    ],
    "rhino": [
     "CO-7"
@@ -902,11 +1017,14 @@
    "priority": "S",
    "title": "Buffer / margin",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.FixU.FixUAreaTests.ABuffer_GrowsARectangleOnEverySide_ACircleByItsRadius_AndZeroChangesNothing",
+    "Terra.Tests.FixU.FixUAreaTests.TheColoursAtTheEdgeOfTheArea_ComeFromTheBufferedSurface_SoTheyDoNotShowAnEdgeEffect"
    ],
    "rhino": [
     "CO-7"
@@ -935,11 +1053,13 @@
    "priority": "S",
    "title": "Detail zones",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUAreaTests.ADetailZone_KeepsItsOwnTighterBound_AndTheRestOfTheModelTheLooserOne"
    ],
    "rhino": [
     "CO-33"
@@ -971,12 +1091,14 @@
    "priority": "M",
    "title": "Preview and statistics",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[estimate]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUAreaTests.TheAreaStatistics_AreTheNodeCountsTheHeightsTheAreaAndTheFacesOfTheExactSurface"
    ],
    "rhino": [
     "CO-7",
@@ -989,12 +1111,14 @@
    "priority": "S",
    "title": "Save and recall AOIs",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUAreaTests.SavedAreas_AreStoredInTheJobByName_RecalledExactly_AndSurviveTheJobFile"
    ],
    "rhino": [
     "CO-7"
@@ -1006,13 +1130,16 @@
    "priority": "M",
    "title": "Exact placement",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]",
+    "Terra.Tests.FixM.MosaicTests.FourAdjacentTiles_FormTheWholeSceneAtEveryNode_InAnyInputOrder",
+    "Terra.Tests.Property.GeometryPropertyTests.AMosaicOfAnyTilingInAnyOrder_IsTheWholeSurface_AtEveryNode"
    ],
    "rhino": [],
    "note": "mosaic placement of tiles of three frames, a missing tile and a nodata block equals the numpy placement node for node"
@@ -1023,10 +1150,17 @@
    "priority": "S",
    "title": "Resampling policies",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]",
+    "Terra.Tests.FixM.MosaicTests.ResamplePolicies_ReproduceALinearSurfaceAtNodesBetweenSourceNodes",
+    "Terra.Tests.Property.GeometryPropertyTests.ResamplingOntoTheSameLattice_IsTheIdentity_ForEveryPolicy",
+    "Terra.Tests.Golden.Gd5MosaicTraps.ATileOffTheGridByAQuarterStep_IsBlockedByDefault_AndResampledOnRequest_ForEveryPolicy",
+    "Terra.Tests.Golden.Gd5MosaicTraps.ATileOnAnotherStep_IsBlockedByDefault_AndResampledToTheFinestStepOnRequest",
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentZones_AreBlocked_E1210_AndTheMessageNamesBothSystems",
+    "Terra.Tests.Golden.Gd5MosaicTraps.TilesInDifferentVerticalDatums_AreBlocked_E202_AnUnnamedDatumJoinsAnyOther"
    ],
    "rhino": []
   },
@@ -1036,10 +1170,12 @@
    "priority": "S",
    "title": "Overlap resolution",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]",
+    "Terra.Tests.FixM.MosaicTests.OverlapRules_PickTheDocumentedTileOrTheMean"
    ],
    "rhino": []
   },
@@ -1049,12 +1185,14 @@
    "priority": "M",
    "title": "Mixed product types",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[audit-tutorial]",
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Audit]",
+    "Terra.Tests.FixU.FixUAuditTests.TheProductGuard_AcceptsTheBareEarthModel_WarnsOnASurfaceModel_AndBlocksAMixOfBoth"
    ],
    "rhino": []
   },
@@ -1064,10 +1202,13 @@
    "priority": "C",
    "title": "Seam smoothing",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]",
+    "Terra.Tests.FixM.MosaicTests.SeamBlending_RemovesTheJumpAtTheSeamAndLeavesTheRestAlone_AndSaysSo",
+    "Terra.Tests.FixM.MosaicTests.SeamBlending_AWidthLargerThanHalfATileIsRefused_E123"
    ],
    "rhino": []
   },
@@ -1077,12 +1218,14 @@
    "priority": "M",
    "title": "Tile-order independence",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]",
+    "Terra.Tests.FixM.MosaicTests.FourAdjacentTiles_FormTheWholeSceneAtEveryNode_InAnyInputOrder"
    ],
    "rhino": [],
    "note": "the same tiles read in the opposite order give the same file"
@@ -1122,12 +1265,20 @@
    "priority": "M",
    "title": "Leave void",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ANodataNodeLeavesAVoid_WithoutItsFourCellsAndWithoutAVertexAtTheNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ANodataNodeTouchingTheBorderAndTheAllNodataGridAreHandled",
+    "Terra.Tests.Golden.Gd4NodataTests.EveryFillPolicy_ClosesEveryPattern_FlagsTheFilledNodes_AndTheVerifierCountsThemAsFilledNotInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.AnInteriorGap_CannotBeClosedIntoASolidWithoutAFill_E401_NothingIsInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.AnEdgeOrCornerGap_IsJustASmallerModel_WithTheDerivedFaceCount",
+    "Terra.Tests.Golden.Gd4NodataTests.ATileWithNoDataAtAll_IsRefused_E130_UnderEveryPolicy",
+    "Terra.Tests.Golden.Gd4NodataTests.TheMaximumFillDistance_DecidesWhetherALargeGapIsFilled"
    ],
    "rhino": [],
    "note": "nodata is carried through, never filled, unless a rule says so"
@@ -1151,10 +1302,15 @@
    "priority": "S",
    "title": "Fill by interpolation",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]",
+    "Terra.Tests.FixM.GapFillTests.Nodata_Interpolate_ReproducesAPlaneAtAnIsolatedNode_AndAveragesTheRingElsewhere",
+    "Terra.Tests.FixM.GapFillTests.Idw_ReproducesAPlaneAtAnIsolatedNode_AndReportsTheHole",
+    "Terra.Tests.FixM.GapFillTests.Idw_StaysInsideTheRangeOfTheSurroundingValues_ForAWideHole",
+    "Terra.Tests.FixM.GapFillTests.TinAndMinimumCurvature_ReproduceAPlaneInAWideHole"
    ],
    "rhino": []
   },
@@ -1164,10 +1320,12 @@
    "priority": "C",
    "title": "Fill from another source",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]",
+    "Terra.Tests.FixM.GapFillTests.FillFromAnotherSource_UsesItsBilinearHeights_AndLeavesWhatItDoesNotCover"
    ],
    "rhino": []
   },
@@ -1193,10 +1351,12 @@
    "priority": "C",
    "title": "Sea-level flattening option",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Mosaic]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.SeaLevelDetection_FindsTheLargeNearZeroAreas_AndFlatteningSetsThemToExactlyZero"
    ],
    "rhino": []
   },
@@ -1206,12 +1366,18 @@
    "priority": "M",
    "title": "Report",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-nodata-build]",
-    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures"
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Golden.Gd4NodataTests.EveryFillPolicy_ClosesEveryPattern_FlagsTheFilledNodes_AndTheVerifierCountsThemAsFilledNotInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.AnInteriorGap_CannotBeClosedIntoASolidWithoutAFill_E401_NothingIsInvented",
+    "Terra.Tests.Golden.Gd4NodataTests.AnEdgeOrCornerGap_IsJustASmallerModel_WithTheDerivedFaceCount",
+    "Terra.Tests.Golden.Gd4NodataTests.ATileWithNoDataAtAll_IsRefused_E130_UnderEveryPolicy",
+    "Terra.Tests.Golden.Gd4NodataTests.TheMaximumFillDistance_DecidesWhetherALargeGapIsFilled"
    ],
    "rhino": []
   },
@@ -1221,12 +1387,31 @@
    "priority": "M",
    "title": "Exact grid mesh",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Plane_HasTwoTrianglesPerCell_AndTheExactAreaAndVolume_ForEveryDiagonalRule",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_VerticesSitAtTheNodeCoordinatesWithTheNodeHeights",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Paraboloid_VolumeIsTheIntegralPlusTheDerivedInterpolationExcess_ForEveryDiagonalRule",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Saddle_VolumeIsExactlyTheIntegral_BecauseTheInterpolationExcessCancels",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Sinusoid_VolumeErrorFallsByFourWhenTheStepIsHalved_AndTendsToTheClosedFormIntegral",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_Steps_VolumeIsTheTrapezoidSumAlongTheStairs",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ANodataNodeLeavesAVoid_WithoutItsFourCellsAndWithoutAVertexAtTheNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ANodataNodeTouchingTheBorderAndTheAllNodataGridAreHandled",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_ConstantFillMakesTheHoleAFlatPatch_AndFlagsExactlyTheFilledNodes",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_RefusesAMeshAboveTheFaceBudget_AndAnAreaOutsideTheData",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_AnAreaInsideTheGridTakesOnlyItsNodes",
+    "Terra.Tests.Property.GeometryPropertyTests.TheExactGrid_ReproducesEverySourceNodeToTheBit_ForAnySceneRuleAndAreaInside",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheBuiltSolid_ReproducesEveryNodeToTheBit_HasEulerTwo_AndTheExactIntegralWithinItsBound",
+    "Terra.Tests.Golden.Gd2AnalyticTests.ThePlaneAndTheSaddle_HaveTheirVolumesExactly_ToTheRoundingOfTheSummation",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheGeometryHash_IsTheSameOnEveryRepeatedBuildAndAtEveryThreadCount",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheAdaptiveSolid_IsWithinTheRequestedErrorAtEveryNode_AndMuchSmallerThanTheExactOne",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheKnownAnswerSet_PassesForEverySurfaceAndEveryDiagonalRule_AtTwoGridSizes",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheThreeDiagonalRules_AgreeOnAPlane_AndDifferOnABowlByLessThanTheDocumentedBound"
    ],
    "rhino": [],
    "note": "OBJ topology, every source node a vertex at its exact position and height"
@@ -1237,11 +1422,14 @@
    "priority": "M",
    "title": "Diagonal-sensitivity report",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[sensitivity]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheThreeDiagonalRules_AgreeOnAPlane_AndDifferOnABowlByLessThanTheDocumentedBound",
+    "Terra.Tests.Golden.Gd3CliffTests.ADiagonalCliff_IsWhereTheTwoTriangulationsDisagree_ByTheDerivedAmounts"
    ],
    "rhino": []
   },
@@ -1258,11 +1446,19 @@
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05-walls-off]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_OfAPlane_KeepsOnlyTheBorderRing_AndReproducesThePlaneExactly",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_OfAParaboloid_StaysWithinTheRequestedErrorAtEverySourceNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_ATighterErrorNeverUsesFewerFaces_AndAnErrorAboveTheReliefUsesTheMinimum",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_KeepsASharpCliff_WithinTheErrorBoundAtEveryNode",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_RefusesNodata_E150_AndAnAreaSmallerThanOneCell_E130",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_RefusesANegativeOrNonFiniteError_E171",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_TargetFacesModeLandsWithinTheTolerance_AndPercentOfReliefScalesTheError",
+    "Terra.Tests.FixM.SurfaceCoreTests.Tin_IsDeterministic_SameInputSameBytes",
+    "Terra.Tests.Property.GeometryPropertyTests.TheAdaptiveTin_NeverExceedsItsErrorBound_AndASmallerBoundNeverGivesFewerFacesOrALargerError",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheAdaptiveSolid_IsWithinTheRequestedErrorAtEveryNode_AndMuchSmallerThanTheExactOne"
    ],
-   "rhino": []
+   "rhino": [],
+   "note": "adaptive TIN: the error bound at every node is tested directly (FixM, Golden, Property); the differential scenarios prove it is unchanged"
   },
   {
    "id": "S-04",
@@ -1270,11 +1466,13 @@
    "priority": "S",
    "title": "Break-line preservation",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ABreakLine_AlongARidge_KeepsItsEdgesInTheAdaptiveSurface_WhereTheErrorBoundWouldDropThem"
    ],
    "rhino": [
     "CO-34"
@@ -1286,11 +1484,15 @@
    "priority": "S",
    "title": "Detail by region",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_RebuildsOnlyTheRegion_FinerThanBefore_AndLeavesTheRestOfTheModelUntouched",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_EveryNodeUnderAReplacedTriangleMeetsTheFinerBound",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_DoesNothing_WhenTheErrorIsNotFinerOrTheModelIsNotAdaptive_AndSaysWhy"
    ],
    "rhino": [
     "CO-33",
@@ -1318,12 +1520,17 @@
    "priority": "S",
    "title": "NURBS patches",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-nurbs]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUNurbsTests.ThePatchRanges_CoverEveryNode_ShareTheirOverlap_AndEachHasAtLeastThreeNodes",
+    "Terra.Tests.FixU.FixUNurbsTests.ThePatchLayoutRefusesAPatchTooSmallOrAnOverlapTooBig",
+    "Terra.Tests.FixU.FixUNurbsTests.TheInterpolatingSurface_PassesThroughEveryNodeOfItsPatch",
+    "Terra.Tests.FixU.FixUNurbsTests.TheInterpolatingSurface_OfAPlane_IsThatPlaneBetweenTheNodesToo_AndSmallGridsLowerTheDegree"
    ],
    "rhino": [
     "CO-59"
@@ -1336,10 +1543,13 @@
    "priority": "C",
    "title": "Control-point surface",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheControlSurface_ReproducesAPlaneAndAParaboloid_AndItsReportedDeviationIsTheMeasuredOne",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheControlSurface_OfAWavySurface_MeetsItsToleranceWithFewerControlPointsThanNodes_AndTheDeviationIsMeasuredIndependently"
    ],
    "rhino": []
   },
@@ -1349,10 +1559,13 @@
    "priority": "C",
    "title": "Quad-dominant mesh",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheQuadMeshOfAGrid_HasOneQuadPerCell_EachOfTheAreaOfACell_CounterClockwiseSeenFromAbove",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheQuadMesh_IsExactAtEveryNode_LeavesNoQuadOverAHole_AndRoundTripsThroughObj"
    ],
    "rhino": []
   },
@@ -1362,10 +1575,17 @@
    "priority": "C",
    "title": "Smoothing",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.Smoothing_IsOffByDefault_AndNeverChangesAConstantOrAnInteriorPlane",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.GaussianSmoothingOfASpike_LowersItByTheSeparableKernelWeight_AndSpreadsItsHeight",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MedianSmoothing_RemovesASpikeCompletely_AndKeepsAStraightEdgeExactly_WhereGaussianBlursIt",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.LaplacianSmoothing_MovesANodeTowardsTheMeanOfItsEightNeighboursByTheStrength",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.Smoothing_LeavesNodataAlone_AndDoesNotUseItAsAHeight",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheSmoothingReport_CountsAndMeasuresTheChange_AndSaysSMOOTHED"
    ],
    "rhino": []
   },
@@ -1375,10 +1595,14 @@
    "priority": "M",
    "title": "Mesh quality tools",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MeshQuality_WeldsExactlyCoincidentVerticesOnly",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MeshQuality_RemovesDegenerateTriangles_AndSaysHowManyOfEachKind",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MeshQuality_UnifiesNormals_SoAClosedSolidIsOutwardWithPositiveVolume"
    ],
    "rhino": []
   },
@@ -1404,10 +1628,13 @@
    "priority": "S",
    "title": "Level-of-detail set",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheLodSet_HasACoarseMediumAndFineSurface_EachWithinItsOwnBound_WithMoreFacesAsTheBoundTightens",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.ALodSetWithTwoLevelsOfTheSameName_OrNoBound_IsRefused_E187"
    ],
    "rhino": []
   },
@@ -1424,7 +1651,8 @@
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
     "Terra.Tests.FixN.AcceptanceThresholdTests.ExactGridEstimatesMeetTheBudgetsOfSection103",
     "Terra.Tests.FixN.AcceptanceThresholdTests.AdaptiveEstimatesMeetTheBudgetsOfSection103",
-    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess"
+    "Terra.Tests.FixN.AcceptanceThresholdTests.CalibratedTimeEstimatesHoldInAFreshProcess",
+    "Terra.Tests.FixM.SurfaceCoreTests.ExactGrid_RefusesAMeshAboveTheFaceBudget_AndAnAreaOutsideTheData"
    ],
    "rhino": []
   },
@@ -1434,13 +1662,21 @@
    "priority": "M",
    "title": "Closed mesh solid",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_FlatBase_FaceCountFollowsTheClosedFormula_AndIsAClosedOrientedManifoldOfEulerTwo",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheBuiltSolid_ReproducesEveryNodeToTheBit_HasEulerTwo_AndTheExactIntegralWithinItsBound",
+    "Terra.Tests.Golden.Gd2AnalyticTests.ThePlaneAndTheSaddle_HaveTheirVolumesExactly_ToTheRoundingOfTheSummation",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheGeometryHash_IsTheSameOnEveryRepeatedBuildAndAtEveryThreadCount",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheAdaptiveSolid_IsWithinTheRequestedErrorAtEveryNode_AndMuchSmallerThanTheExactOne",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheKnownAnswerSet_PassesForEverySurfaceAndEveryDiagonalRule_AtTwoGridSizes",
+    "Terra.Tests.Golden.Gd2AnalyticTests.TheThreeDiagonalRules_AgreeOnAPlane_AndDifferOnABowlByLessThanTheDocumentedBound"
    ],
    "rhino": []
   },
@@ -1465,12 +1701,15 @@
    "priority": "M",
    "title": "Flat base",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_BaseElevationAtOrAboveTheLowestPointIsRefused_E410_AndANonFiniteOneE412",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_DefaultBaseIsFiveMetresBelowTheLowestPointRoundedDown_AndADepthIsRelativeToTheLowestPoint"
    ],
    "rhino": []
   },
@@ -1480,11 +1719,14 @@
    "priority": "S",
    "title": "Constant-thickness shell",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AShell_OfATiltedPlane_HasTheVolumeOfItsSlopingAreaTimesTheThickness_BothOffsets",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AShell_NeedsAPositiveThickness_E411"
    ],
    "rhino": [
     "CO-5"
@@ -1496,10 +1738,13 @@
    "priority": "S",
    "title": "Plinth",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.APlinth_AddsABorderOfTheChosenWidthAndHeight_ToTheVolumeOfTheTerrainPrism",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.APlinth_ThatWouldStandAboveTheTerrain_OrHasNoSize_IsRefused"
    ],
    "rhino": []
   },
@@ -1509,10 +1754,13 @@
    "priority": "C",
    "title": "Stepped or contoured base",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.ASteppedBase_FollowsTheTerrainInSheetsOfTheChosenThickness_WithAtLeastTheMinimumThicknessEverywhere",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.ASteppedBase_RefusesASheetOrAMinimumThatIsNotPositive_E782"
    ],
    "rhino": []
   },
@@ -1537,10 +1785,15 @@
    "priority": "S",
    "title": "Split into tiles",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixM.TileSplitTests.Partition_GivesEveryTriangleToExactlyOneTile_AndKeepsTheTilesWatertightAtTheirJoins",
+    "Terra.Tests.FixM.TileSplitTests.TileSolids_AreClosedOrientedManifolds_AndTheirVolumesAddUpToTheWholeSolid",
+    "Terra.Tests.FixM.TileSplitTests.Keys_PinsOnOneTileAreMatchedByEqualSlotsInItsNeighbour_SoTheTotalVolumeIsUnchanged",
+    "Terra.Tests.FixM.TileSplitTests.Keys_AreNotPlannedWithoutTheModeOrWithASingleTile_AndImpossibleKeysAreRefused_E783"
    ],
    "rhino": []
   },
@@ -1550,11 +1803,29 @@
    "priority": "C",
    "title": "Printer and CNC readiness",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixM.PrinterReadinessTests.ASmallFlatBlock_IsReady_AndItsSizeVolumeAndLayersAreTheClosedFormValues",
+    "Terra.Tests.FixM.PrinterReadinessTests.TheSameModelInMetresAndInMillimetres_GivesTheSameReport_WhenTheUnitFactorIsGiven",
+    "Terra.Tests.FixM.PrinterReadinessTests.ABlockTooBigForTheMachine_IsRefused_WithTheSmallestSplitThatFits",
+    "Terra.Tests.FixM.PrinterReadinessTests.ABlockThatFitsOnlyWhenTurned_IsAccepted_AndSaysSo_AndATallOneIsRefusedForItsHeight",
+    "Terra.Tests.FixM.PrinterReadinessTests.AnUpsideDownPyramid_HasAnOverhangOfTheExactSurfaceArea_AndARouterCannotMillIt",
+    "Terra.Tests.FixM.PrinterReadinessTests.ASolidThinnerThanTheMachineLimits_IsGradedBelowAndAboveTheMinimumsTopToBottom",
+    "Terra.Tests.FixM.PrinterReadinessTests.AThinStandingWall_IsGradedByItsWidthInHorizontalSlices",
+    "Terra.Tests.FixM.PrinterReadinessTests.TheLayerCountWarnsBelowTenLayers",
+    "Terra.Tests.FixM.PrinterReadinessTests.AnOpenMesh_IsNotAWatertightSolid_AndTheVerdictIsNotReady",
+    "Terra.Tests.FixM.PrinterReadinessTests.ARouterAndALaserCutter_AreJudgedByTheirOwnRules",
+    "Terra.Tests.FixM.PrinterReadinessTests.ReadinessText_ListsTheVerdictTheSizeAndEveryFinding",
+    "Terra.Tests.FixM.PrinterReadinessTests.MachinePresets_AreAllValid_FindableByANamePrefix_AndBuildFromTheOptions",
+    "Terra.Tests.FixM.PrinterReadinessTests.CustomProfiles_RoundTripThroughJson_AndImpossibleOnesAreRefused_E787",
+    "Terra.Tests.FixM.PrinterReadinessTests.Edt2D_GivesTheSquaredDistanceToTheNearestFeaturePixel",
+    "Terra.Tests.FixM.PrinterReadinessTests.ThinCount_FindsTheThinStripButNotTheThickSquare_AndIgnoresTheRoundedCornersOfTheSquare",
+    "Terra.Tests.FixU.FixUCliTests.AScalePercent_KeepsTwoSignificantDigits",
+    "Terra.Tests.FixU.FixUCliTests.AThirtyMetreModelInMillimetres_IsToldToScaleToAboutSevenTenthsOfAPercent_NotToZero"
    ],
    "rhino": []
   },
@@ -1564,12 +1835,14 @@
    "priority": "M",
    "title": "Volume, area, centroid",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.VerifierFaultTests.AC6_ClosedOrientedManifoldSolid_IsASolidRuleForSolidsAndAHeightFieldRuleForSurfaces"
    ],
    "rhino": [],
    "note": "the volume of the OBJ by the divergence theorem equals the prism volume of the source grid"
@@ -1580,12 +1853,16 @@
    "priority": "C",
    "title": "Cut and fill",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.CutAndFill_OfFlatGroundAgainstAPlane_AreTheAreaTimesTheDifference",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.CutAndFill_OfASlopeAgainstAPlaneThroughItsMiddle_AreEqual_AndTheWedgeVolumeIsExact",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.CutAndFill_AgainstADesignMesh_CountsOnlyTheAreaTheDesignCovers"
    ],
    "rhino": [
     "CO-50"
@@ -1610,12 +1887,14 @@
    "priority": "M",
    "title": "Terrain-only guarantee",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixM.VerifierFaultTests.AC9_NeverClaimsBetterThanTheSource_AndAC10_GroundOnlyFailsForAnyOtherProduct"
    ],
    "rhino": [],
    "note": "every report prints the terrain-only line"
@@ -1626,11 +1905,22 @@
    "priority": "M",
    "title": "Hypsometric ramps",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_InterpolatesLinearlyBetweenStops_AndClampsOutsideThem",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_SortsItsStops_AndNeedsAtLeastTwo",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_Banded_GivesEveryHeightInABandTheColourOfTheBandMiddle",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_Hex_ParsesWithAndWithoutTheHash_AndWritesUppercase",
+    "Terra.Tests.FixM.ColorRampTests.Presets_SpanTheHeightRangeExactly_FromTheirFirstToTheirLastColour",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_OfAGreyRamp_UsesTheClassMiddlesAndPassesInEveryCondition",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_AConstantRamp_HasZeroStepAndFails_AndALightnessReversalIsReported",
+    "Terra.Tests.FixM.ColorRampTests.RampDefinition_RoundTripsThroughJson_AndBuildsTheSameColours",
+    "Terra.Tests.FixM.ColorRampTests.RampDefinition_RelativeStopsFollowTheHeightRange_AndEditsDoNotChangeTheOriginal",
+    "Terra.Tests.FixM.ColorRampTests.RampDefinition_RefusesWhatCannotBeARamp"
    ],
    "rhino": [
     "CO-39"
@@ -1642,11 +1932,14 @@
    "priority": "M",
    "title": "Banded colors",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixM.ColorRampTests.Ramp_Banded_GivesEveryHeightInABandTheColourOfTheBandMiddle",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HypsometricVertexColours_AreTheRampColourAtEveryVertexHeight_AndBandedOnes_TheColourOfTheBand"
    ],
    "rhino": [
     "CO-38"
@@ -1658,11 +1951,15 @@
    "priority": "S",
    "title": "Slope map",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.SlopeOfATiltedPlane_IsTheArcTangentOfItsGradient_InDegreesAndInPercent",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.SlopeClasses_FollowTheThresholdsInDegreesAndInPercent_AndTheLabelsSayWhat",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheSlopeMap_ColoursEachVertexWithTheClassOfItsSlope"
    ],
    "rhino": [
     "CO-38"
@@ -1674,11 +1971,16 @@
    "priority": "S",
    "title": "Aspect map",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.AspectOfATiltedPlane_IsTheCompassDirectionTheGroundFaces",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.AspectOfFlatGround_IsUndefined_AndTheMapShowsItNeutralGrey",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheAspectMapColoursTheHueWheelByTheCompassDirection",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheFourCardinalAspects_HaveTheirDocumentedColours"
    ],
    "rhino": [
     "CO-38"
@@ -1690,11 +1992,17 @@
    "priority": "S",
    "title": "Hillshade",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HillshadeOfFlatGround_IsTheSineOfTheSunAltitude",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HillshadeOfGroundFacingTheSun_IsTheCosineOfTheAngleBetweenTheNormalAndTheSun",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HillshadeOfGroundFacingAwayFromTheSun_IsBlack_NotNegative",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.MultiDirectionalHillshade_IsTheWeightedMeanOfFourSuns_ThatTurnsTheSameGroundTheSameWay",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HypsometricColoursWithHillshade_DarkenOnlyByTheDocumentedStrength"
    ],
    "rhino": [
     "CO-38"
@@ -1706,11 +2014,20 @@
    "priority": "C",
    "title": "Curvature maps",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ABowl_HasAtItsBottom_TheCurvaturesOfAParaboloid",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ASaddle_HasZeroMeanCurvature_NegativeGaussianCurvature_AndOppositePrincipalCurvatures",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ACylinderRoof_HasTheProfileCurvatureOfItsParabola_AndNoPlanCurvature",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ACone_HasAPlanCurvatureOfOneOverTheDistanceFromItsApex",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.CurvatureOfAPlane_IsZeroEverywhere_AndTheBorderAndNodataGiveNoValue",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.CurvatureColours_ScaleByThePercentile_AndMapZeroToNeutralConvexToRedConcaveToBlue",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheCurvatureMapOfABowlAndOfADome_ColoursTheBowlBlueAndTheDomeRed_OnTheModelVertices",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheRecolourPath_ThatUsesVertexColours_GivesTheSameSignsAsTheCurvatureMap"
    ],
    "rhino": [
     "CO-38"
@@ -1722,11 +2039,17 @@
    "priority": "M",
    "title": "Vertex colors",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheAspectMapColoursTheHueWheelByTheCompassDirection",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheSlopeMap_ColoursEachVertexWithTheClassOfItsSlope",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HypsometricVertexColours_AreTheRampColourAtEveryVertexHeight_AndBandedOnes_TheColourOfTheBand",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheColourOfEveryMode_IsOpaque_AndOneColourPerVertex",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheRecolourPath_ThatUsesVertexColours_GivesTheSameSignsAsTheCurvatureMap"
    ],
    "rhino": [
     "CO-38"
@@ -1738,11 +2061,16 @@
    "priority": "S",
    "title": "Texture draping",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ThePlanarUv_OfATile_IsTheDistanceFromItsWestEdgeOverItsWidth_AndFromItsNorthEdgeOverItsHeight",
+    "Terra.Tests.FixU.FixUStyleStoreTests.SamplingATexture_IsBilinearBetweenTexelCentres_AndClampsAtTheEdges",
+    "Terra.Tests.FixU.FixUStyleStoreTests.DrapingATexture_GivesEveryTriangleCornerTheColourThePainterHasAtItsPlace",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AGreatTerrain_RaisesTheTexelSizeToRespectTheTextureLimits_AndSaysSo"
    ],
    "rhino": [
     "CO-25"
@@ -1768,11 +2096,14 @@
    "priority": "S",
    "title": "Water styling",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.WaterNearTheLevel_IsEveryConnectedAreaOfNodesWithinTheToleranceThatIsLargeEnough",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.WaterColouring_BlendsTheWaterColourByTheOpacity_OnTheMaskedVerticesOnly"
    ],
    "rhino": [
     "CO-84"
@@ -1798,11 +2129,15 @@
    "priority": "M",
    "title": "Layer scheme",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.LayerNames_CarryTheModeTheErrorTheExaggerationAndTheVerificationStatus",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheStandardLayerTree_HasEveryRoleOnceWithValidDistinctPaths_AndRoundTripsThroughJson",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ACustomLayerTree_IsValidatedFieldByField_AndRefusedWithE706"
    ],
    "rhino": [
     "CO-84"
@@ -1814,11 +2149,18 @@
    "priority": "S",
    "title": "Color-blind and grayscale checks",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixM.ColorRampTests.ColourVisionMatrices_KeepNeutralGreysNeutral_BecauseEveryRowSumsToOne",
+    "Terra.Tests.FixM.ColorRampTests.ColourVision_AchromatopsiaGivesGreys_NoneChangesNothing_AndZeroSeverityChangesNothing",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_OfAGreyRamp_UsesTheClassMiddlesAndPassesInEveryCondition",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_AMinimumStepGradesPassWarnFail_AtTheThresholds",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_AConstantRamp_HasZeroStepAndFails_AndALightnessReversalIsReported",
+    "Terra.Tests.FixM.ColorRampTests.RampCheck_Reports_AreReadable_Text_Json_AndSvg"
    ],
    "rhino": [
     "CO-40",
@@ -1831,12 +2173,16 @@
    "priority": "S",
    "title": "Style presets",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[options]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AStylePreset_SavedFromAJob_AppliesBackExactly_AndKeepsOnlyStyleAndDerivedSettings",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AStylePreset_File_IsSmallAndPlain_AndASettingOutOfItsRangeIsRefused_E702",
+    "Terra.Tests.FixU.FixUStyleStoreTests.EveryBundledPreset_IsValid_NamedOnce_AndAppliesToAJob"
    ],
    "rhino": [
     "CO-13"
@@ -1848,13 +2194,25 @@
    "priority": "M",
    "title": "Contours",
    "basis": [
+    "unit",
     "reference",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_OfATiltedPlane_AreStraightLinesAtTheRightPlaces_WithTheLevelAsHeight",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_OfAParaboloid_AreClosedCirclesOfTheRightRadius_AndLieOnTheMesh",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_StartOptionShiftsTheLevels_AndAnIntervalOfNothingIsRefused",
+    "Terra.Tests.FixM.DerivedGeometryTests.Contours_OfAFlatSurface_AreNone_AndTheSetHashIsStableAndSensitive",
+    "Terra.Tests.Property.DerivedPropertyTests.RaisingTheSurfaceByWholeIntervals_RaisesEveryContourByThatAmount_AndMovesNoPoint",
+    "Terra.Tests.Property.DerivedPropertyTests.EveryContourPointLiesOnTheSurfaceAtItsLevel_ForAnySceneAndInterval",
+    "Terra.Tests.Property.DerivedPropertyTests.ASectionAlongAnyLineOfAPlane_IsExactlyThePlane",
+    "Terra.Tests.Property.DerivedPropertyTests.SummitsOfARandomBumpyField_AreTheLocalMaxima_WithProminenceAtMostTheirHeightAboveTheLowest",
+    "Terra.Tests.Property.DerivedPropertyTests.GridIntervals_AreOneTwoFiveTenTimesAPowerOfTen_AndGridLinesAreWholeMultiples",
+    "Terra.Tests.Property.DerivedPropertyTests.FillingGaps_NeverChangesAValidNode_FillsEveryHoleWithinTheGap_AndASecondFillDoesNothing",
+    "Terra.Tests.Property.DerivedPropertyTests.ARampColourIsAlwaysBetweenTheColoursOfItsTwoNeighbouringStops_AndIsContinuousAtEveryStop"
    ],
    "rhino": [
     "CO-11"
@@ -1867,12 +2225,16 @@
    "priority": "S",
    "title": "Contour labelling",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ContourLabels_SitOnTheirLine_ReadTheLevel_AndAreAtLeastTheSpacingApart",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ContourLabelText_NeedsAsManyDecimalsAsTheInterval_AndNegativeZeroIsWrittenAsZero",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ContourLabels_OfTheTwoOrientations_ReadInOppositeDirections"
    ],
    "rhino": [
     "CO-11"
@@ -1884,13 +2246,20 @@
    "priority": "S",
    "title": "Sections and profiles",
    "basis": [
+    "unit",
     "reference",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_AlongAPlane_IsALineWithTheExactAscentLengthAndHeights",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_ThroughABowl_DescendsThenAscendsByTheSameAmount",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_ThroughAnL_ShapedPath_IsOneContinuousRunWhoseLengthIsTheSumOfTheLegs",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_ThatLeavesTheTerrain_HasAGapForTheStretchWithNoData",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_RefusesAPathWithoutTwoDistinctFinitePoints_E704_AndSkipsRepeatedPoints",
+    "Terra.Tests.FixM.DerivedGeometryTests.Section_Csv_HasOneRowPerProfilePointInInvariantFormat"
    ],
    "rhino": [
     "CO-11"
@@ -1903,10 +2272,16 @@
    "priority": "C",
    "title": "Spot heights",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixM.DerivedGeometryTests.Summits_OfTwoPyramids_AreTheApexesWithTheirKnownProminence",
+    "Terra.Tests.FixM.DerivedGeometryTests.SpotHeights_ApplyTheProminenceThresholdsTheSeparationTheCapAndTheDecimals",
+    "Terra.Tests.FixM.DerivedGeometryTests.SpotHeights_PitsAreThePeaksOfTheInvertedSurface",
+    "Terra.Tests.FixM.DerivedGeometryTests.SpotHeights_OfAPlaneAndOfAFlatSurface_AreAtMostTheCornerSummit",
+    "Terra.Tests.FixM.DerivedGeometryTests.UserSpotHeights_AreReadOffTheSurface_AndPointsOutsideAreCounted"
    ],
    "rhino": []
   },
@@ -1916,10 +2291,17 @@
    "priority": "S",
    "title": "Grid lines and coordinates ticks",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]",
+    "Terra.Tests.FixM.DerivedGeometryTests.GridInterval_IsOneTwoFiveOrTenTimesAPowerOfTen",
+    "Terra.Tests.FixM.DerivedGeometryTests.GridInterval_OfNothingIsOne",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_LinesFallOnMultiplesOfTheInterval_WithOneTickAndLabelPerLine",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_KilometreLabels_DivideByAThousand_AndAnAutomaticIntervalIsNice",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_RefusesAnEmptyExtent_AndAFlood_OfLines_E602",
+    "Terra.Tests.FixM.DerivedGeometryTests.Grid_DrawingHasALayerPerKindAndAClosedFrame"
    ],
    "rhino": []
   },
@@ -1929,12 +2311,15 @@
    "priority": "C",
    "title": "Footprint reference",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AFootprintOnATiltedPlane_ReportsItsCornerHeightsItsRangeItsAreaAndItsSlope",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AFootprintPartlyOffTheTerrain_SaysWhichCornersAreOff_AndIsNotFullyOnTheTerrain"
    ],
    "rhino": [
     "CO-35"
@@ -2116,11 +2501,15 @@
    "priority": "S",
    "title": "Local re-detail",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_RebuildsOnlyTheRegion_FinerThanBefore_AndLeavesTheRestOfTheModelUntouched",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_EveryNodeUnderAReplacedTriangleMeetsTheFinerBound",
+    "Terra.Tests.FixM.TileSplitTests.Redetail_DoesNothing_WhenTheErrorIsNotFinerOrTheModelIsNotAdaptive_AndSaysWhy"
    ],
    "rhino": [
     "CO-49"
@@ -2238,12 +2627,14 @@
    "priority": "M",
    "title": "DXF/DWG",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[contours]",
+    "Terra.Tests.Property.ExchangePropertyTests.SingleAndTextFormats_ReadBackWithinTheirDocumentedPrecision_STL_DXF"
    ],
    "rhino": [
     "CO-10"
@@ -2256,11 +2647,22 @@
    "priority": "S",
    "title": "STEP and IGES",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_WritesAValidFile_ThatReadsBackAsTheSameSolid_ForEverySchemaAndStyle",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_Tetrahedron_HasTheExactVolumeOneSixth_AndTheFileHasTheStandardFrame",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_AReversedClosedMesh_IsWrittenOutwardOriented_SoTheVolumeIsPositive",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_AnOpenMesh_IsWrittenAsAnOpenShell_AndNamesWithQuotesAreEscaped",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_IsDeterministic_RefusesNothingToWrite_E432_AndTooManyFaces_E431",
+    "Terra.Tests.FixM.WriterRoundTripTests.Step_AFileThatIsCutShort_ReportsErrors_InsteadOfInventingASolid",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_FileIsMadeOfEightyColumnRecords_WithSectionLettersAndATerminateRecordThatCountsThem",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_TetrahedronAndTerrain_ReadBackAsTheSameSolid_WithTheirUnitNamed",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_IsDeterministic_AndRefusesAnEmptyOrOversizedMesh",
+    "Terra.Tests.FixM.WriterRoundTripTests.Iges_WritesRealNumbersWithADecimalPoint"
    ],
    "rhino": [
     "CO-10"
@@ -2272,12 +2674,23 @@
    "priority": "M",
    "title": "Mesh formats",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.WriterRoundTripTests.ThreeMf_IsAZipWithTheThreeRequiredParts_AndAModelFileThatCarriesTheMeshAndTheUnit",
+    "Terra.Tests.FixM.WriterRoundTripTests.ThreeMf_ReadsBackTheSameSolid_WithItsUnitMetadataAndColours",
+    "Terra.Tests.FixM.WriterRoundTripTests.ThreeMf_AReversedClosedMesh_IsWrittenOutward_AndTheFileIsDeterministic",
+    "Terra.Tests.FixM.WriterRoundTripTests.Fbx_BinaryFile_StartsWithTheKaydaraMagicAndTheVersion_AndReadsBackTheSameSolid",
+    "Terra.Tests.FixM.WriterRoundTripTests.Fbx_AsciiFile_HasTheHeaderComment_AndReadsBackTheSameSolid_WithColours",
+    "Terra.Tests.FixM.WriterRoundTripTests.Fbx_BinaryAndAsciiAreDeterministic_AndGarbageIsNotAnFbxFile",
+    "Terra.Tests.Property.ExchangePropertyTests.LosslessFormats_ReadBackTheSameVerticesToTheBit_OBJ_PLY_STEP_IGES_3MF_FBX_STLascii",
+    "Terra.Tests.Property.ExchangePropertyTests.SingleAndTextFormats_ReadBackWithinTheirDocumentedPrecision_STL_DXF",
+    "Terra.Tests.Property.ExchangePropertyTests.ARoundTrippedFile_IsTheSameBytesWhenWrittenAgain_ForEveryFormat",
+    "Terra.Tests.Property.ExchangePropertyTests.TheElevationFile_RoundTripsThroughTheGeoTiffWriter_NodeForNode_WithItsGeoreference"
    ],
    "rhino": [
     "CO-10"
@@ -2289,10 +2702,12 @@
    "priority": "S",
    "title": "GeoTIFF of the AOI",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
+    "Terra.Tests.Property.ExchangePropertyTests.TheElevationFile_RoundTripsThroughTheGeoTiffWriter_NodeForNode_WithItsGeoreference"
    ],
    "rhino": []
   },
@@ -2317,13 +2732,15 @@
    "priority": "M",
    "title": "Re-verify after export",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
-    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures"
+    "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
+    "Terra.Tests.Property.ExchangePropertyTests.LosslessFormats_ReadBackTheSameVerticesToTheBit_OBJ_PLY_STEP_IGES_3MF_FBX_STLascii"
    ],
    "rhino": [],
    "note": "the OBJ is read back and every node compared"
@@ -2365,13 +2782,16 @@
    "priority": "M",
    "title": "Node re-sampling check",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-adaptive-0.05]",
+    "Terra.Tests.FixM.VerifierFaultTests.AC1_NodeFidelityAtVertices_FailsOnALiftedVertex_PassesWithinTolerance_IsNotApplicableWithoutVerticesOnNodes_AndRefusesAnImpossibleTolerance",
+    "Terra.Tests.Property.GeometryPropertyTests.AnySingleDamagedTopVertex_MakesTheVerifierRefuseTheModel"
    ],
    "rhino": [],
    "note": "AC-1: every source node is a vertex at its exact height"
@@ -2382,12 +2802,16 @@
    "priority": "M",
    "title": "Topology check",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.VerifierFaultTests.ADroppedVertex_LeavesAHoleThatTheTopologyAndTheGuaranteesCatch",
+    "Terra.Tests.FixM.VerifierFaultTests.AFlippedFace_BreaksTheOrientationAndTheSolid",
+    "Terra.Tests.FixM.VerifierFaultTests.ADuplicatedNode_IsFlagged_AsDuplicateVerticesAndAnOpenSurface"
    ],
    "rhino": [],
    "note": "AC-6 topology: every edge in two faces, Euler 2"
@@ -2398,12 +2822,16 @@
    "priority": "M",
    "title": "Volume cross-check",
    "basis": [
+    "unit",
     "reference",
     "differential"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.VerifierFaultTests.AC6_ClosedOrientedManifoldSolid_IsASolidRuleForSolidsAndAHeightFieldRuleForSurfaces",
+    "Terra.Tests.FixM.Original100SampleTests.TheSampleSolid_WithOneWallQuadPerEdge_Has82398Faces_EulerTwo_TheDocumentedVolumeAndHash",
+    "Terra.Tests.FixM.Original100SampleTests.TheSampleSolid_WithTheDefaultCleanWalls_Has80806Faces_TheSameVolume_AndTheDocumentedHash"
    ],
    "rhino": [],
    "note": "AC-6 volume: independent calculation"
@@ -2414,11 +2842,13 @@
    "priority": "M",
    "title": "Seam check",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-seam-build]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[golden-adaptive-seam]",
+    "Terra.Tests.FixM.VerifierFaultTests.AC3_SeamlessJoins_NeedBothExactSeamsAndAGoodRatio"
    ],
    "rhino": []
   },
@@ -2434,7 +2864,9 @@
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
-    "Terra.Tests.FixK.ReproducibleBuildTests.*"
+    "Terra.Tests.FixK.ReproducibleBuildTests.*",
+    "Terra.Tests.FixM.VerifierFaultTests.AC8_Reproducibility_RecordsTheHash_PassesOnTheSameHash_AndFailsOnAnyChange",
+    "Terra.Tests.Property.GeometryPropertyTests.AnySingleCoordinateChangeOfAnyVertex_ChangesTheGeometryHash"
    ],
    "rhino": [],
    "note": "AC-8: a second build with another thread count gives the same hash in every verified build"
@@ -2445,11 +2877,13 @@
    "priority": "M",
    "title": "Export round-trip",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.Property.ExchangePropertyTests.ARoundTrippedFile_IsTheSameBytesWhenWrittenAgain_ForEveryFormat"
    ],
    "rhino": []
   },
@@ -2518,11 +2952,14 @@
    "priority": "M",
    "title": "Parallel computation",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Core]",
+    "Terra.Tests.FixU.FixUMiscTests.ParallelLoops_GiveTheSameBitsWhatEverTheNumberOfThreads",
+    "Terra.Tests.FixU.FixUMiscTests.TheSurfaceTheColoursAndTheSmoothing_AreTheSameBitForBit_WithOneThreadAndWithFour"
    ],
    "rhino": [],
    "note": "AC-8 rebuilds with 1 thread and with 4 and compares hashes in every verified build"
@@ -2604,10 +3041,14 @@
    "priority": "S",
    "title": "Chunked build",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheChunkPlan_CoversTheWindowWithBlocksThatShareOneRowAndOneColumnOfNodes",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AnExactBuildInBlocks_IsTheSameMeshAsTheBuildInOnePiece_ByTheCanonicalHash",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AnAdaptiveBuildInBlocks_KeepsEveryNodeWithinTheErrorBound_JoinsTheBlocksAtTheirSeams_AndIsRepeatable"
    ],
    "rhino": []
   },

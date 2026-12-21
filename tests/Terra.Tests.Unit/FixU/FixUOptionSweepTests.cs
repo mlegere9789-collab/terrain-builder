@@ -88,7 +88,8 @@ public sealed class FixUOptionSweepTests
 				new[] { verb, "--out", outDir, "--format", "obj" },
 				new[] { verb, "list", "--out", outDir },
 				new[] { verb, "bake", "x", "--out", outDir },
-				new[] { verb, "sky", "x", "--out", outDir },
+				new[] { verb, "bake", "grass-lawn", "--size", "64", "--out", outDir },      // a material that exists: the folder is made, from --out
+				new[] { verb, "sky", "clear-noon", "--width", "64", "--out", Path.Combine(outDir, "sky.hdr") },
 				new[] { verb, "info", "--out", outDir },
 			};
 			foreach (string[] v in vectors)
@@ -142,8 +143,11 @@ public sealed class FixUOptionSweepTests
 			Assert.Contains("E1281", wrong.Err);
 			Assert.False(Directory.Exists(Path.Combine(dir, "--size")));
 			var sky = CliHarness.Run(dir, "materials", "sky", "clear-noon", "--width", "64", "--out", Path.Combine(dir, "sky.hdr"));
+			Assert.Equal(0, sky.Code);
+			Assert.True(File.Exists(Path.Combine(dir, "sky.hdr")));
 			Assert.False(File.Exists(Path.Combine(dir, "--width")));
 			Assert.False(File.Exists(Path.Combine(dir, "--out")));
+			Assert.Equal(2, CliHarness.Run(dir, "materials", "sky", "clear-noon", "--width", "64").Code);
 		}
 		finally
 		{

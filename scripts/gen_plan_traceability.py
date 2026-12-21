@@ -244,6 +244,174 @@ row("Y-05", [FZ("Style")], ["CO-17", "CO-40", "CO-41"], "the colour-vision and g
 row("Y-06", [U("FixA.FixNetworkTests", "Env.EnvServiceTests")], ["CO-54"])
 
 
+# ---- fix round U (QC-7 m-10): the tests that exist in FixM, Golden, Property and FixU and that this map did not name. Names are found by scanning the test sources, so a renamed test breaks the generator, not the gate.
+def _scan(rel_glob, cls):
+    import glob
+    for f in glob.glob(os.path.join(ROOT, rel_glob), recursive=True):
+        text = open(f, encoding="utf-8").read()
+        m = re.search(r"namespace ([\w.]+);", text)
+        for c in re.finditer(r"public (?:sealed )?class (\w+)", text):
+            if c.group(1) == cls:
+                body = text[c.end():]
+                nxt = re.search(r"public (?:sealed )?class \w+", body)
+                body = body[:nxt.start()] if nxt else body
+                found = []
+                for mm in re.finditer(r"public void (\w+)\(", body):
+                    before = re.sub(r"//[^\n]*", "", body[:mm.start()])
+                    k = max(before.rfind("}"), before.rfind(";"))
+                    attrs = before[k + 1:]
+                    if "[Fact" in attrs or "[Theory" in attrs or "[SkippableFact" in attrs:
+                        found.append(mm.group(1))
+                return m.group(1), found
+    raise SystemExit("no test class " + cls)
+
+
+def named(project_glob, cls, *subs):
+    """Tests of a class whose method name contains one of the words (every method of the class when none is given); at least one must exist."""
+    ns, methods = _scan(project_glob, cls)
+    out = [ns + "." + cls + "." + m for m in methods if not subs or any(x in m for x in subs)]
+    if not out:
+        raise SystemExit("no test of %s matches %s" % (cls, subs))
+    return out
+
+
+def FM(cls, *subs):
+    return named("tests/Terra.Tests.Unit/FixM/*.cs", cls, *subs)
+
+
+def FU(cls, *subs):
+    return named("tests/Terra.Tests.Unit/FixU/*.cs", cls, *subs)
+
+
+def GD(cls, *subs):
+    return named("tests/Terra.Tests.Golden/*.cs", cls, *subs)
+
+
+def PR(cls, *subs):
+    return named("tests/Terra.Tests.Property/*.cs", cls, *subs)
+
+
+TM = "FixUTerrainMapsTests"
+SE = "FixUSurfaceExtrasTests"
+SS = "FixUStyleStoreTests"
+AU = "FixUAuditTests"
+AR = "FixUAreaTests"
+MX = "FixUMixedSystemsTests"
+MI = "FixUMiscTests"
+NU = "FixUNurbsTests"
+
+EXTRA = {
+    "I-01": FU(AU, "AFolderIsScanned"),
+    "I-02": GD("Gd1Tests", "T_I02"),
+    "I-04": FU(SS, "TheTileNameParser"),
+    "I-05": FM("MosaicTests", "TileMetadata_"),
+    "I-06": FU(AU, "TheProductGuard"),
+    "I-08": FU(MI, "PointCloudInput", "ATerrainBuiltFromTheGroundPoints"),
+    "I-10": FU(SS, "TheChecksum") + FU(AU, "EveryFileIsChecksummed"),
+    "I-11": FM("MosaicTests", "AWindowReadOfTheMosaic") + GD("Gd8LargeMosaicTests"),
+    "I-12": FM("SessionToolsTests", "Recent_"),
+    "I-13": FM("MosaicTests", "OverlapWithNoRule_") + GD("Gd9Gd10Tests", "AOneNodeOverlap"),
+    "A-01": FU(AU, "ATruncatedFile"),
+    "A-02": GD("Gd5MosaicTraps", "TilesInDifferentZones") + FU(MX, "E1210", "CoordinateSystems"),
+    "A-03": GD("Gd5MosaicTraps", "TilesInDifferentVerticalDatums") + FU(MX, "NavdAgainst", "WorldGeoid", "TwoTilesOfTheSameName", "ThreeSystems", "ATileThatStatesNoHeightSystem", "TheSameHeightSystem", "TheFrenchText", "AMessageWithNoNames", "TheAuditOfTwoGeoTiffs", "TheBuildOfTwoGeoTiffs") + FU("FixUNeutralityTests"),
+    "A-04": GD("Gd5MosaicTraps", "ATileOnAnotherStep"),
+    "A-05": FU(AU, "PlacementAgreement"),
+    "A-06": GD("Gd9Gd10Tests"),
+    "A-07": GD("Gd5MosaicTraps", "ATileOffTheGrid"),
+    "A-08": GD("FixQAuditTests") + FM("MosaicTests", "AMissingTile_") + GD("Gd8LargeMosaicTests", "AMosaicWithMissingTiles"),
+    "A-09": FM("MosaicTests", "OverlapWithNoRule_"),
+    "A-10": GD("FixQAuditTests", "ASeam", "AJump", "ASmoothShortSeam") + FM("MosaicTests", "SeamStatistics_"),
+    "A-11": FM("Original100SampleTests", "TheNodataCensus") + GD("Gd4NodataTests"),
+    "A-13": GD("Gd3CliffTests", "ATallThinWall"),
+    "A-14": FU(AU, "TheWaterCheck"),
+    "A-15": FU(AU, "TheCaptureCensus"),
+    "A-21": FU(AU, "TilesOfTwoTerritories"),
+    "A-23": FU(AU, "EveryFileIsChecksummed"),
+    "A-24": FU(AU, "TheAuditSheet"),
+    "G-06": PR("GeometryPropertyTests", "RotationScaleAndOffset") + FM("VerifierFaultTests", "ARotatedAndScaledModel"),
+    "G-08": FU(MI, "TheModelTransform", "AnExaggeratedModel") + FU(TM, "LayerNames_") + FM("VerifierFaultTests", "AC7_"),
+    "B-04": FU(AR, "TheWholeMosaicArea"),
+    "B-05": FU(AR, "ABuffer_", "TheColoursAtTheEdge"),
+    "B-07": FU(AR, "ADetailZone"),
+    "B-09": FU(AR, "TheAreaStatistics"),
+    "B-10": FU(AR, "SavedAreas_"),
+    "T-01": FM("MosaicTests", "FourAdjacentTiles_") + PR("GeometryPropertyTests", "AMosaicOfAnyTiling"),
+    "T-02": FM("MosaicTests", "ResamplePolicies_") + PR("GeometryPropertyTests", "ResamplingOntoTheSameLattice") + GD("Gd5MosaicTraps"),
+    "T-03": FM("MosaicTests", "OverlapRules_"),
+    "T-04": FU(AU, "TheProductGuard"),
+    "T-05": FM("MosaicTests", "SeamBlending_"),
+    "T-06": FM("MosaicTests", "FourAdjacentTiles_"),
+    "V-01": FM("SurfaceCoreTests", "ExactGrid_ANodataNode") + GD("Gd4NodataTests"),
+    "V-03": FM("GapFillTests", "Nodata_Interpolate_", "Idw_", "TinAndMinimumCurvature_"),
+    "V-04": FM("GapFillTests", "FillFromAnotherSource_"),
+    "V-06": FU(SE, "SeaLevelDetection"),
+    "V-07": GD("Gd4NodataTests"),
+    "S-01": FM("SurfaceCoreTests", "ExactGrid_") + PR("GeometryPropertyTests", "TheExactGrid_") + GD("Gd2AnalyticTests"),
+    "S-02": GD("Gd2AnalyticTests", "TheThreeDiagonalRules") + GD("Gd3CliffTests", "ADiagonalCliff"),
+    "S-03": FM("SurfaceCoreTests", "Tin_") + PR("GeometryPropertyTests", "TheAdaptiveTin_") + GD("Gd2AnalyticTests", "TheAdaptiveSolid"),
+    "S-04": FU(SS, "ABreakLine_"),
+    "S-05": FM("TileSplitTests", "Redetail_"),
+    "S-07": FU(NU),
+    "S-08": FU(SE, "TheControlSurface_"),
+    "S-09": FU(SE, "TheQuadMesh"),
+    "S-10": FU(SE, "Smoothing_", "GaussianSmoothing", "MedianSmoothing", "LaplacianSmoothing", "TheSmoothingReport"),
+    "S-11": FU(SE, "MeshQuality_"),
+    "S-13": FU(SE, "TheLodSet", "ALodSet"),
+    "S-14": FM("SurfaceCoreTests", "ExactGrid_RefusesAMeshAboveTheFaceBudget"),
+    "L-01": FM("SurfaceCoreTests", "Solid_FlatBase") + GD("Gd2AnalyticTests"),
+    "L-03": FM("SurfaceCoreTests", "Solid_DefaultBase", "Solid_BaseElevationAtOrAbove"),
+    "L-04": FU(SE, "AShell_"),
+    "L-05": FU(SE, "APlinth_"),
+    "L-06": FU(SE, "ASteppedBase_"),
+    "L-08": FM("TileSplitTests", "Partition_", "TileSolids_", "Keys_"),
+    "L-09": FM("PrinterReadinessTests") + FU("FixUCliTests", "AScalePercent", "AThirtyMetre"),
+    "L-10": FM("VerifierFaultTests", "AC6_"),
+    "L-11": FU(SE, "CutAndFill_"),
+    "L-13": FM("VerifierFaultTests", "AC9_"),
+    "C-01": FM("ColorRampTests", "Ramp_", "Presets_", "RampDefinition_"),
+    "C-02": FM("ColorRampTests", "Ramp_Banded") + FU(TM, "HypsometricVertexColours"),
+    "C-03": FU(TM, "SlopeOfATiltedPlane", "SlopeClasses_", "TheSlopeMap"),
+    "C-04": FU(TM, "AspectOfATiltedPlane", "AspectOfFlatGround", "TheAspectMap", "TheFourCardinalAspects"),
+    "C-05": FU(TM, "HillshadeOf", "MultiDirectionalHillshade", "HypsometricColoursWithHillshade"),
+    "C-06": FU(TM, "ABowl_", "ASaddle_", "ACylinderRoof_", "ACone_", "CurvatureOfAPlane_", "CurvatureColours_", "TheCurvatureMapOf", "TheRecolourPath"),
+    "C-07": FU(TM, "HypsometricVertexColours", "TheColourOfEveryMode", "TheRecolourPath", "TheAspectMap", "TheSlopeMap"),
+    "C-08": FU(SS, "ThePlanarUv", "SamplingATexture", "DrapingATexture", "AGreatTerrain"),
+    "C-10": FU(TM, "WaterNearTheLevel", "WaterColouring"),
+    "C-12": FU(TM, "LayerNames_", "TheStandardLayerTree", "ACustomLayerTree"),
+    "C-13": FM("ColorRampTests", "ColourVision", "RampCheck_"),
+    "C-14": FU(SS, "AStylePreset_", "EveryBundledPreset"),
+    "DG-01": FM("DerivedGeometryTests", "Contours_") + PR("DerivedPropertyTests"),
+    "DG-02": FU(SS, "ContourLabels_", "ContourLabelText_"),
+    "DG-03": FM("DerivedGeometryTests", "Section_"),
+    "DG-04": FM("DerivedGeometryTests", "Summits_", "SpotHeights_", "UserSpotHeights_"),
+    "DG-05": FM("DerivedGeometryTests", "Grid_", "GridInterval_"),
+    "DG-06": FU(SS, "AFootprintOn", "AFootprintPartly"),
+    "F-04": FM("TileSplitTests", "Redetail_"),
+    "X-02": PR("ExchangePropertyTests", "SingleAndTextFormats"),
+    "X-03": FM("WriterRoundTripTests", "Step_", "Iges_"),
+    "X-04": FM("WriterRoundTripTests", "ThreeMf_", "Fbx_") + PR("ExchangePropertyTests"),
+    "X-05": PR("ExchangePropertyTests", "TheElevationFile_"),
+    "X-07": PR("ExchangePropertyTests", "LosslessFormats"),
+    "Q-01": FM("VerifierFaultTests", "AC1_") + PR("GeometryPropertyTests", "AnySingleDamagedTopVertex"),
+    "Q-02": FM("VerifierFaultTests", "AFlippedFace_", "ADroppedVertex_", "ADuplicatedNode_"),
+    "Q-03": FM("VerifierFaultTests", "AC6_") + FM("Original100SampleTests", "TheSampleSolid"),
+    "Q-04": FM("VerifierFaultTests", "AC3_"),
+    "Q-05": FM("VerifierFaultTests", "AC8_") + PR("GeometryPropertyTests", "AnySingleCoordinateChange"),
+    "Q-06": PR("ExchangePropertyTests", "ARoundTrippedFile"),
+    "Z-01": FU(MI, "ParallelLoops_", "TheSurfaceTheColours"),
+    "Z-06": FU(SE, "TheChunkPlan", "AnExactBuildInBlocks", "AnAdaptiveBuildInBlocks"),
+}
+
+for _id, _names in EXTRA.items():
+    _tests, _rhino, _note = M[_id]
+    M[_id] = (list(_tests) + [n for n in _names if n not in _tests], _rhino, _note)
+
+# the matrix named estimate tests for S-03 (adaptive TIN) and the printer's size rule: they do not test those; the named tests above do
+for _id in ("S-03",):
+    _t, _r, _n = M[_id]
+    M[_id] = ([t for t in _t if "Estimate" not in t and "estimate" not in t], _r, "adaptive TIN: the error bound at every node is tested directly (FixM, Golden, Property); the differential scenarios prove it is unchanged")
+
+
 # ------------------------------------------------------------------ read the plan matrix
 def plan_ids():
     rows = []

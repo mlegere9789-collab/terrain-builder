@@ -7704,6 +7704,223 @@
     "Terra.Tests.FixQ.FixQDocsTests.TheRoundDocumentNamesEveryFindingAndTheTestingDocumentNoLongerCallsTheThreeAuditGapsNotDefects",
     "Terra.Tests.FixQ.FixQDocsTests.TheVerificationStepsOfThisRoundAreCo73ToCo75InBothLanguages"
    ]
+  },
+  {
+   "id": "FFIXU-01",
+   "module": "FIX-U",
+   "feature": "QC-7 M-1: the error for tiles in different height systems names the systems that were found (code and name), the tiles that carry each, in English and French, for any country; no French or Corsican word reaches another country's user; the guards that would have seen it",
+   "tests": [
+    "Terra.Tests.FixU.FixUMixedSystemsTests.AMessageWithNoNamesToGive_StillSaysNothingFrench_InBothLanguages",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.ATileThatStatesNoHeightSystem_JoinsAnyOther_ButCannotHideAClashBetweenTwoOthers",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.NavdAgainstOrdnanceDatum_NamesBothSystemsByCodeAndName_AndTheTileOfEach",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheAuditOfTwoGeoTiffsWithOtherHeightSystems_BlocksAndNamesThem_InEnglishAndInFrench",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheBuildOfTwoGeoTiffsWithOtherHeightSystems_StopsWithTheNamedMessage",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheFrenchText_NamesTheSameSystems_AndTheFixIsFrench",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheSameHeightSystemOnEveryTile_IsAccepted",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.ThreeSystems_AreCountedAndListed_AndManyTilesOfOneSystemAreAbbreviated",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TwoTilesOfTheSameName_AreBothListedUnderTheirOwnSystem",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.WorldGeoidAgainstANationalDatum_IsNamedTheSameWay_InTheOrderTheTilesAreSorted",
+    "Terra.Tests.FixU.FixUNeutralityTests.NoGenericMessageOfTheCatalogue_NamesANationalAgencySystemOrTerritory",
+    "Terra.Tests.FixU.FixUNeutralityTests.TheFrenchHeightWords_AreOnlyInTheFilesLabelledForThem",
+    "Terra.Tests.FixU.FixUNeutralityTests.TheLabelledCodes_AreReallyInTheCatalogue_SoTheListCannotGoStale",
+    "Terra.Tests.FixU.FixUNeutralityTests.TheWordsGuard_SeesTheTextThatWasInMessagesCs_AtBcd4b95"
+   ]
+  },
+  {
+   "id": "FFIXU-02",
+   "module": "FIX-U",
+   "feature": "QC-7 m-1: terra audit writes its sheet to the current folder (named after the data) or where --out says, never to a fixed name in the temporary folder",
+   "tests": [
+    "Terra.Tests.FixU.FixUCliTests.Audit_Out_NamesAFolderOrAFile_AndIsNotTakenForAData_Source",
+    "Terra.Tests.FixU.FixUCliTests.Audit_WritesItsSheetToTheCurrentFolder_NotTheTemporaryFolder_AndNamesItAfterTheData"
+   ]
+  },
+  {
+   "id": "FFIXU-03",
+   "module": "FIX-U",
+   "feature": "QC-7 m-2: tiles in different coordinate systems are refused with E1210 (naming both systems), in the mosaic and on the Mosaic row of the audit, in the language of the run",
+   "tests": [
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TheAuditOfTilesInTwoCoordinateSystems_SaysE1210OnTheMosaicRow_AndTheRowIsFrenchInAFrenchRun",
+    "Terra.Tests.FixU.FixUMixedSystemsTests.TilesInDifferentCoordinateSystems_AreRefusedWithE1210_NotTheTextOfAMissingSystem"
+   ]
+  },
+  {
+   "id": "FFIXU-04",
+   "module": "FIX-U",
+   "feature": "QC-7 m-4 to m-8: the style usage is a form the command accepts, contours at an interval of 0 are refused (E1282) and list --interval, the printer scale keeps two significant digits, the datumnotes help names no country, the plan of a plant request is French in a French run",
+   "tests": [
+    "Terra.Tests.FixU.FixUCliTests.AScalePercent_KeepsTwoSignificantDigits",
+    "Terra.Tests.FixU.FixUCliTests.AThirtyMetreModelInMillimetres_IsToldToScaleToAboutSevenTenthsOfAPercent_NotToZero",
+    "Terra.Tests.FixU.FixUCliTests.Contours_AtAnIntervalOfZero_RefuseAndWriteNothing_AndTheHelpListsTheInterval",
+    "Terra.Tests.FixU.FixUCliTests.Contours_OfANegativeInterval_AreRefusedToo_InFrenchWithTheFrenchText",
+    "Terra.Tests.FixU.FixUCliTests.EveryChoiceOfThePlantSlots_HasAFrenchWord",
+    "Terra.Tests.FixU.FixUCliTests.TheDatumNotesHelp_NamesNoCountry_InEnglishAndInFrench",
+    "Terra.Tests.FixU.FixUCliTests.ThePlanOfAPlantRequest_ShowsFrenchWordsForTheChoicesInAFrenchRun",
+    "Terra.Tests.FixU.FixUCliTests.TheStyleUsageInTheHelp_IsAFormTheVerbAccepts"
+   ]
+  },
+  {
+   "id": "FFIXU-05",
+   "module": "FIX-U",
+   "feature": "QC-7 m-9: every command refuses an unknown option with its usage (E1280), no command makes a file or folder named like an option (E1281), materials bake and sky take --out, the option vocabulary is the source's",
+   "tests": [
+    "Terra.Tests.FixU.FixUOptionSweepTests.EveryCommand_RefusesAnUnknownOption_WithTheUsageLine_AndDoesNothing",
+    "Terra.Tests.FixU.FixUOptionSweepTests.EveryOptionOfEveryUsageLine_IsInTheVocabulary_AndTheCommonOnesAreAccepted",
+    "Terra.Tests.FixU.FixUOptionSweepTests.Golden_TakesTheFolderOnlyWhenOneIsGiven",
+    "Terra.Tests.FixU.FixUOptionSweepTests.MaterialsBake_AndSky_TakeTheirOutputFromOutOrAFolderNotFromAnOption",
+    "Terra.Tests.FixU.FixUOptionSweepTests.NoCommand_MakesAFileOrFolderNamedLikeAnOption",
+    "Terra.Tests.FixU.FixUOptionSweepTests.TheOptionVocabulary_IsTheOptionWordsOfTheSource",
+    "Terra.Tests.FixU.FixUOptionSweepTests.TheRefusalIsInFrenchInAFrenchRun_AndTheUsageIsStillTheUsage"
+   ]
+  },
+  {
+   "id": "FFIXU-06",
+   "module": "FIX-U",
+   "feature": "QC-7 M-2: known-answer tests of slope, aspect, hillshade, curvature, vertex colours, water and layer names (planes, paraboloids, cylinders and cones with hand-derived values); the recolour path no longer swaps convex and concave",
+   "tests": [
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ABowl_HasAtItsBottom_TheCurvaturesOfAParaboloid",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ACone_HasAPlanCurvatureOfOneOverTheDistanceFromItsApex",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ACustomLayerTree_IsValidatedFieldByField_AndRefusedWithE706",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ACylinderRoof_HasTheProfileCurvatureOfItsParabola_AndNoPlanCurvature",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.ASaddle_HasZeroMeanCurvature_NegativeGaussianCurvature_AndOppositePrincipalCurvatures",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.AspectOfATiltedPlane_IsTheCompassDirectionTheGroundFaces",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.AspectOfFlatGround_IsUndefined_AndTheMapShowsItNeutralGrey",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.CurvatureColours_ScaleByThePercentile_AndMapZeroToNeutralConvexToRedConcaveToBlue",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.CurvatureOfAPlane_IsZeroEverywhere_AndTheBorderAndNodataGiveNoValue",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HillshadeOfFlatGround_IsTheSineOfTheSunAltitude",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HillshadeOfGroundFacingAwayFromTheSun_IsBlack_NotNegative",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HillshadeOfGroundFacingTheSun_IsTheCosineOfTheAngleBetweenTheNormalAndTheSun",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HypsometricColoursWithHillshade_DarkenOnlyByTheDocumentedStrength",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.HypsometricVertexColours_AreTheRampColourAtEveryVertexHeight_AndBandedOnes_TheColourOfTheBand",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.LayerNames_CarryTheModeTheErrorTheExaggerationAndTheVerificationStatus",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.MultiDirectionalHillshade_IsTheWeightedMeanOfFourSuns_ThatTurnsTheSameGroundTheSameWay",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.SlopeClasses_FollowTheThresholdsInDegreesAndInPercent_AndTheLabelsSayWhat",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.SlopeOfATiltedPlane_IsTheArcTangentOfItsGradient_InDegreesAndInPercent",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheAspectMapColoursTheHueWheelByTheCompassDirection",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheColourOfEveryMode_IsOpaque_AndOneColourPerVertex",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheCurvatureMapOfABowlAndOfADome_ColoursTheBowlBlueAndTheDomeRed_OnTheModelVertices",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheFourCardinalAspects_HaveTheirDocumentedColours",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheRecolourPath_ThatUsesVertexColours_GivesTheSameSignsAsTheCurvatureMap",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheSlopeMap_ColoursEachVertexWithTheClassOfItsSlope",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.TheStandardLayerTree_HasEveryRoleOnceWithValidDistinctPaths_AndRoundTripsThroughJson",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.WaterColouring_BlendsTheWaterColourByTheOpacity_OnTheMaskedVerticesOnly",
+    "Terra.Tests.FixU.FixUTerrainMapsTests.WaterNearTheLevel_IsEveryConnectedAreaOfNodesWithinTheToleranceThatIsLargeEnough"
+   ]
+  },
+  {
+   "id": "FFIXU-07",
+   "module": "FIX-U",
+   "feature": "QC-7 M-2: known-answer tests of the surface and solid extras: quad mesh, control surface, smoothing, mesh quality, shell, plinth, stepped base, cut and fill, sea level, chunked build, LOD set, NURBS patches",
+   "tests": [
+    "Terra.Tests.FixU.FixUNurbsTests.TheInterpolatingSurface_OfAPlane_IsThatPlaneBetweenTheNodesToo_AndSmallGridsLowerTheDegree",
+    "Terra.Tests.FixU.FixUNurbsTests.TheInterpolatingSurface_PassesThroughEveryNodeOfItsPatch",
+    "Terra.Tests.FixU.FixUNurbsTests.ThePatchLayoutRefusesAPatchTooSmallOrAnOverlapTooBig",
+    "Terra.Tests.FixU.FixUNurbsTests.ThePatchRanges_CoverEveryNode_ShareTheirOverlap_AndEachHasAtLeastThreeNodes",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.ALodSetWithTwoLevelsOfTheSameName_OrNoBound_IsRefused_E187",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.APlinth_AddsABorderOfTheChosenWidthAndHeight_ToTheVolumeOfTheTerrainPrism",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.APlinth_ThatWouldStandAboveTheTerrain_OrHasNoSize_IsRefused",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AShell_NeedsAPositiveThickness_E411",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AShell_OfATiltedPlane_HasTheVolumeOfItsSlopingAreaTimesTheThickness_BothOffsets",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.ASteppedBase_FollowsTheTerrainInSheetsOfTheChosenThickness_WithAtLeastTheMinimumThicknessEverywhere",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.ASteppedBase_RefusesASheetOrAMinimumThatIsNotPositive_E782",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AnAdaptiveBuildInBlocks_KeepsEveryNodeWithinTheErrorBound_JoinsTheBlocksAtTheirSeams_AndIsRepeatable",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.AnExactBuildInBlocks_IsTheSameMeshAsTheBuildInOnePiece_ByTheCanonicalHash",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.CutAndFill_AgainstADesignMesh_CountsOnlyTheAreaTheDesignCovers",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.CutAndFill_OfASlopeAgainstAPlaneThroughItsMiddle_AreEqual_AndTheWedgeVolumeIsExact",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.CutAndFill_OfFlatGroundAgainstAPlane_AreTheAreaTimesTheDifference",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.GaussianSmoothingOfASpike_LowersItByTheSeparableKernelWeight_AndSpreadsItsHeight",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.LaplacianSmoothing_MovesANodeTowardsTheMeanOfItsEightNeighboursByTheStrength",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MedianSmoothing_RemovesASpikeCompletely_AndKeepsAStraightEdgeExactly_WhereGaussianBlursIt",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MeshQuality_RemovesDegenerateTriangles_AndSaysHowManyOfEachKind",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MeshQuality_UnifiesNormals_SoAClosedSolidIsOutwardWithPositiveVolume",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.MeshQuality_WeldsExactlyCoincidentVerticesOnly",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.SeaLevelDetection_FindsTheLargeNearZeroAreas_AndFlatteningSetsThemToExactlyZero",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.Smoothing_IsOffByDefault_AndNeverChangesAConstantOrAnInteriorPlane",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.Smoothing_LeavesNodataAlone_AndDoesNotUseItAsAHeight",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheChunkPlan_CoversTheWindowWithBlocksThatShareOneRowAndOneColumnOfNodes",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheControlSurface_OfAWavySurface_MeetsItsToleranceWithFewerControlPointsThanNodes_AndTheDeviationIsMeasuredIndependently",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheControlSurface_ReproducesAPlaneAndAParaboloid_AndItsReportedDeviationIsTheMeasuredOne",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheLodSet_HasACoarseMediumAndFineSurface_EachWithinItsOwnBound_WithMoreFacesAsTheBoundTightens",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheQuadMeshOfAGrid_HasOneQuadPerCell_EachOfTheAreaOfACell_CounterClockwiseSeenFromAbove",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheQuadMesh_IsExactAtEveryNode_LeavesNoQuadOverAHole_AndRoundTripsThroughObj",
+    "Terra.Tests.FixU.FixUSurfaceExtrasTests.TheSmoothingReport_CountsAndMeasuresTheChange_AndSaysSMOOTHED"
+   ]
+  },
+  {
+   "id": "FFIXU-08",
+   "module": "FIX-U",
+   "feature": "QC-7 M-2: known-answer tests of texture draping and UV, style presets, contour labels, footprints, break lines, the tile-name parser and the SHA-256 checksum",
+   "tests": [
+    "Terra.Tests.FixU.FixUStyleStoreTests.ABreakLine_AlongARidge_KeepsItsEdgesInTheAdaptiveSurface_WhereTheErrorBoundWouldDropThem",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AFootprintOnATiltedPlane_ReportsItsCornerHeightsItsRangeItsAreaAndItsSlope",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AFootprintPartlyOffTheTerrain_SaysWhichCornersAreOff_AndIsNotFullyOnTheTerrain",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AGreatTerrain_RaisesTheTexelSizeToRespectTheTextureLimits_AndSaysSo",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AStylePreset_File_IsSmallAndPlain_AndASettingOutOfItsRangeIsRefused_E702",
+    "Terra.Tests.FixU.FixUStyleStoreTests.AStylePreset_SavedFromAJob_AppliesBackExactly_AndKeepsOnlyStyleAndDerivedSettings",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ContourLabelText_NeedsAsManyDecimalsAsTheInterval_AndNegativeZeroIsWrittenAsZero",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ContourLabels_OfTheTwoOrientations_ReadInOppositeDirections",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ContourLabels_SitOnTheirLine_ReadTheLevel_AndAreAtLeastTheSpacingApart",
+    "Terra.Tests.FixU.FixUStyleStoreTests.DrapingATexture_GivesEveryTriangleCornerTheColourThePainterHasAtItsPlace",
+    "Terra.Tests.FixU.FixUStyleStoreTests.EveryBundledPreset_IsValid_NamedOnce_AndAppliesToAJob",
+    "Terra.Tests.FixU.FixUStyleStoreTests.SamplingATexture_IsBilinearBetweenTexelCentres_AndClampsAtTheEdges",
+    "Terra.Tests.FixU.FixUStyleStoreTests.TheChecksum_IsTheStandardSha256_OfTheBytesOfTheFile",
+    "Terra.Tests.FixU.FixUStyleStoreTests.ThePlanarUv_OfATile_IsTheDistanceFromItsWestEdgeOverItsWidth_AndFromItsNorthEdgeOverItsHeight",
+    "Terra.Tests.FixU.FixUStyleStoreTests.TheTileNameParser_ReadsTheZoneTheKilometreSquareTheProductTheSystemsAndTheExtraTokens",
+    "Terra.Tests.FixU.FixUStyleStoreTests.TheTileNameParser_RefusesWhatIsNotATileName"
+   ]
+  },
+  {
+   "id": "FFIXU-09",
+   "module": "FIX-U",
+   "feature": "QC-7 M-2: audit rules with real GeoTIFF tiles and sidecars: placement agreement, product guard, territories, water check, capture dates, integrity, hashes, folder import, the audit sheet",
+   "tests": [
+    "Terra.Tests.FixU.FixUAuditTests.AFolderIsScannedRecursively_FilesAreFoundByContent_AndWhatIsNotElevationDataIsIgnored",
+    "Terra.Tests.FixU.FixUAuditTests.ATruncatedFile_IsBlockedByTheIntegrityCheck_AndAnIntactOneIsNot",
+    "Terra.Tests.FixU.FixUAuditTests.EveryFileIsChecksummedWithSha256_TheSumIsRecorded_AndRehashingTheSameFilesIsStable",
+    "Terra.Tests.FixU.FixUAuditTests.PlacementAgreement_PassesWhenTheNameTheFileAndTheSidecarAgree_AndBlocksAtHalfAMetre_E203",
+    "Terra.Tests.FixU.FixUAuditTests.TheAuditSheet_ListsEveryItemAndTheStatusOfEach_InHtmlAndInPdf",
+    "Terra.Tests.FixU.FixUAuditTests.TheCaptureCensus_ReadsTheAcquisitionDatesOfTheSidecars_AndWarnsOverAYear",
+    "Terra.Tests.FixU.FixUAuditTests.TheProductGuard_AcceptsTheBareEarthModel_WarnsOnASurfaceModel_AndBlocksAMixOfBoth",
+    "Terra.Tests.FixU.FixUAuditTests.TheWaterCheck_FlagsALargeFlatAreaNearZero_AsProbableWater_AndLeavesTheDataAlone",
+    "Terra.Tests.FixU.FixUAuditTests.TilesOfTwoTerritories_AreBlocked_AndTheMessageNamesTheTwoZonesAndTheirTiles_NotACountry"
+   ]
+  },
+  {
+   "id": "FFIXU-10",
+   "module": "FIX-U",
+   "feature": "QC-7 M-2: area tools: whole tiles, buffer, detail zones, preview statistics, saved areas",
+   "tests": [
+    "Terra.Tests.FixU.FixUAreaTests.ABuffer_GrowsARectangleOnEverySide_ACircleByItsRadius_AndZeroChangesNothing",
+    "Terra.Tests.FixU.FixUAreaTests.ADetailZone_KeepsItsOwnTighterBound_AndTheRestOfTheModelTheLooserOne",
+    "Terra.Tests.FixU.FixUAreaTests.SavedAreas_AreStoredInTheJobByName_RecalledExactly_AndSurviveTheJobFile",
+    "Terra.Tests.FixU.FixUAreaTests.TheAreaStatistics_AreTheNodeCountsTheHeightsTheAreaAndTheFacesOfTheExactSurface",
+    "Terra.Tests.FixU.FixUAreaTests.TheColoursAtTheEdgeOfTheArea_ComeFromTheBufferedSurface_SoTheyDoNotShowAnEdgeEffect",
+    "Terra.Tests.FixU.FixUAreaTests.TheWholeMosaicArea_IsTheRectangleOfEveryNode_AndATileAreaIsThatTileExactly"
+   ]
+  },
+  {
+   "id": "FFIXU-11",
+   "module": "FIX-U",
+   "feature": "QC-7 m-10: vertical exaggeration, deterministic parallel loops, point-cloud input by area and class",
+   "tests": [
+    "Terra.Tests.FixU.FixUMiscTests.ATerrainBuiltFromTheGroundPoints_FollowsTheGroundNotTheRoofNorTheTrees",
+    "Terra.Tests.FixU.FixUMiscTests.AnExaggeratedModel_IsStretchedInHeightByExactlyTheFactor_StampedOnItsNames_AndStillVerified",
+    "Terra.Tests.FixU.FixUMiscTests.ParallelLoops_GiveTheSameBitsWhatEverTheNumberOfThreads",
+    "Terra.Tests.FixU.FixUMiscTests.PointCloudInput_IsReadByAreaAndByClass_AndTheDefaultClassesAreTheGroundOnes",
+    "Terra.Tests.FixU.FixUMiscTests.TheModelTransform_MultipliesHeightsByTheExaggeration_AfterTheOffset_AndLeavesTheGroundPlanAlone",
+    "Terra.Tests.FixU.FixUMiscTests.TheSurfaceTheColoursAndTheSmoothing_AreTheSameBitForBit_WithOneThreadAndWithFour"
+   ]
+  },
+  {
+   "id": "FFIXU-12",
+   "module": "FIX-U",
+   "feature": "Fix round U records: message codes, manual, differences against 1.0.0, the round document, the rows of this file",
+   "tests": [
+    "Terra.Tests.FixU.FixUDocsTests.TheManualSaysThatAnUnknownOptionIsRefusedAndWhereTheAuditSheetGoes_InBothLanguages",
+    "Terra.Tests.FixU.FixUDocsTests.TheNewMessageCodes_AreListedStayInsideTheirRange_AndHaveBothLanguages",
+    "Terra.Tests.FixU.FixUDocsTests.TheRoundDocument_NamesEveryFindingOfTheAudit_AndTheDifferencesAgainst100AreListed",
+    "Terra.Tests.FixU.FixUDocsTests.TheTraceabilityRowsOfTheRound_ExistAndEveryTestOfTheRoundIsNamedByOne"
+   ]
   }
  ]
 }
