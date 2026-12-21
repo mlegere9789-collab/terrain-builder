@@ -63,12 +63,12 @@ public class VerifierFaultTests
 	private sealed class VerifyContextBuilder
 	{
 		public string Mode = "EXACT"; public double Tolerance; public double PrecisionTolerance; public double? PlacementDeviation; public bool? SeamsExact; public bool SeamRatioOk = true;
-		public long NodataFilled; public ISet<(int col, int row)> Filled; public bool Stamped; public string PreviousHash; public bool IsGround = true; public string Product = "MNT"; public int? TerrainTriangleCount;
+		public bool Stamped; public string PreviousHash; public bool IsGround = true; public string Product = "MNT"; public int? TerrainTriangleCount;
 		public bool ExpectGenusZero = true; public string Attribution = "";
 		public VerifyContext Build() => new VerifyContext
 		{
 			Mode = Mode, Tolerance = Tolerance, PrecisionTolerance = PrecisionTolerance, PlacementDeviation = PlacementDeviation, SeamsExact = SeamsExact, SeamRatioOk = SeamRatioOk,
-			NodataFilled = NodataFilled, FilledNodes = Filled, ExaggerationStamped = Stamped, PreviousHash = PreviousHash, ProductIsGround = IsGround, Product = Product,
+			ExaggerationStamped = Stamped, PreviousHash = PreviousHash, ProductIsGround = IsGround, Product = Product,
 			TerrainTriangleCount = TerrainTriangleCount, ExpectGenusZero = ExpectGenusZero, Attribution = Attribution, SeamDetail = "test seam"
 		};
 	}
