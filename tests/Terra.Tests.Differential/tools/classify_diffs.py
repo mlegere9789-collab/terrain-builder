@@ -99,6 +99,9 @@ E2E = [
     (r'roundtrip\.(?:json|html|pdf)$', 'credit-not-defaulted'),
     (r'DIFFERENT out/.*\.geojson$', 'geojson-rfc7946'),
     (r'DIFFERENT out/.*\.(?:obj|ply|stp|step|igs|fbx|dxf|tif|3mf|dbf)$', 'credit-not-defaulted'),
+    # the invented tiles that `terra golden` writes (the E2E golden scenarios build from them): 1.0.0 wrote them in EPSG:2154, now the neutral EPSG:32631 (no country default). Read on all 14 tiles of a 500-node set:
+    # the files have the same length and differ in exactly two bytes (offset 297-298, the ProjectedCSTypeGeoKey value 0x086A = 2154 -> 0x7F77 = 32631); the guard below accepts only a binary of equal length
+    (r'DIFFERENT g/LHD_FXX_\d{4}_\d{4}_MNT_O_0M50_LAMB93_IGN69$', 'crs-not-defaulted'),
 ]
 E2E_BY_SCOPE = [
     (r'manual-en', 'stdout', 'modules-text+neutral-wording+ux-text'),
@@ -210,10 +213,15 @@ def e2e_text_guard(scope, item, orig, new):
     elif item.endswith('contract.html'):
         pass
     elif item == 'stdout' and scope == 'golden-audit':
-        allowed = re.compile(r'^A-\d+\s+INFO\s+(?:Layout:|Licence and attribution: IGN origin)')
-        if not all(allowed.match(l) for l in ra):
-            sys.stderr.write('e2e: audit lines changed beyond the layout and IGN-origin lines: %s\n' % item[:80])
+        # the layout and IGN-origin lines, and the CRS line of the audit: `terra golden` now writes its invented tiles in the neutral EPSG:32631 instead of EPSG:2154 (see the E2E rule for the tiles),
+        # so the audit's one line "EPSG:2154 on all 14 tiles" (PASS) becomes one INFO line per tile that names EPSG:32631 and says the CRS library knows it
+        allowed = re.compile(r'^A-\d+\s+INFO\s+(?:Layout:|Licence and attribution: IGN origin)|^A-02\s+PASS\s+Embedded CRS present and recognized: EPSG:2154 on all \d+ tiles; basis: ProjectedCSTypeGeoKey$')
+        added_ok = re.compile(r'^A-\d+\s+INFO\s+(?:Layout:|Licence and attribution: IGN origin)|^A-02\s+INFO\s+CRS: \S+: EPSG:32631 \(WGS 84 / UTM zone 31N\): known to the CRS library; basis: ProjectedCSTypeGeoKey$')
+        if not all(allowed.match(l) for l in ra) or not all(added_ok.match(l) for l in rb):
+            sys.stderr.write('e2e: audit lines changed beyond the layout, IGN-origin and CRS lines: %s\n' % item[:80])
             return None
+        if any(l.startswith('A-02') for l in ra):
+            extra.append('crs-not-defaulted')
         return extra
     else:
         return extra
@@ -255,7 +263,12 @@ def category(kind, scope, item, orig, new):
                     break
         if cat is None:
             return None
-        if item.endswith('.pdf') and re.search(r'(?:report|contract)\.pdf$', item):
+        if item.startswith('DIFFERENT g/'):
+            mo, mn = re.match(r'binary (\d+) bytes', orig), re.match(r'binary (\d+) bytes', new)
+            if not (mo and mn and mo.group(1) == mn.group(1)):
+                sys.stderr.write('a golden tile differs in more than its content: %s\n' % item)
+                return None
+        elif item.endswith('.pdf') and re.search(r'(?:report|contract)\.pdf$', item):
             if not e2e_pdf_guard(item, orig, new):
                 return None
         elif re.search(r'\.provenance\.json$|\.terrahash\.json$|contract\.html$', item) or (item == 'stdout' and scope == 'golden-audit'):
