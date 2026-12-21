@@ -78,6 +78,8 @@ public static class LocalInstaller
 			Directory.CreateDirectory(tmp);
 			using (ZipArchive zip = ZipFile.OpenRead(packagePath))
 			{
+				// what the files of the package may expand to in all, and each one beyond what the directory declares (QC10-05)
+				Terra.Core.InflateBudget budget = new Terra.Core.InflateBudget(new FileInfo(packagePath).Length, Path.GetFileName(packagePath));
 				foreach (ZipArchiveEntry e in zip.Entries)
 				{
 					if (e.FullName.EndsWith("/", StringComparison.Ordinal))
@@ -90,10 +92,11 @@ public static class LocalInstaller
 						throw new InvalidDataException("A file in the package would be written outside the install folder: " + e.FullName);
 					}
 					Directory.CreateDirectory(Path.GetDirectoryName(dest));
+					budget.Take(e.Length, e.FullName);
 					using (Stream src = e.Open())
 					using (FileStream dst = new FileStream(dest, FileMode.Create, FileAccess.Write))
 					{
-						src.CopyTo(dst);
+						Terra.Core.InflateBudget.CopyLimited(src, dst, e.Length, e.FullName);
 					}
 				}
 			}

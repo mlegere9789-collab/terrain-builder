@@ -385,6 +385,12 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 		}
 	}
 
+	/// <summary>False when a compressed block claims more points than its bytes can hold: the output (points x record length) is allocated at the claimed size, so it is bounded by a multiple of the block's own size (QC10-05).</summary>
+	internal static bool BlockClaimIsPossible(int points, long compressedBytes, int recordLength)
+	{
+		return points >= 0 && points <= 16000000 && points <= 20000 * (compressedBytes + 64) && (long)points * (long)recordLength <= InflateBudget.PartLimit(compressedBytes);
+	}
+
 	private byte[] DecodeBlock(Block b)
 	{
 		int recordLength = Header.RecordLength;
@@ -392,7 +398,7 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 		{
 			return ReadAt(b.Offset, b.Bytes);
 		}
-		if (b.Points < 0 || b.Points > 16000000 || b.Points > 20000 * (b.Bytes + 64))
+		if (!BlockClaimIsPossible(b.Points, b.Bytes, recordLength))
 		{
 			throw new TerraException(Messages.E102(b.Bytes, b.Bytes, System.FormattableString.Invariant($"{Path}: block at byte {b.Offset} claims {b.Points:N0} points in {b.Bytes:N0} compressed bytes")));
 		}

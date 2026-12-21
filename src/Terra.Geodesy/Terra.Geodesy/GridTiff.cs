@@ -103,7 +103,18 @@ public static class GridTiff
 			int num18 = (int)(flag ? Longs(323)[0] : (tags.ContainsKey(278) ? Math.Min(Longs(278)[0], num9) : num9));
 			long[] array = Longs(flag ? 324 : 273);
 			long[] array2 = Longs(flag ? 325 : 279);
-			float[] array3 = new float[(long)num8 * (long)num9 * num12];
+			// sizes that come from the file are counted against what a file of this size may inflate to BEFORE anything is allocated (QC10-05)
+			InflateBudget budget = new InflateBudget(b.Length, "the grid file");
+			long cellCount = (long)num8 * (long)num9 * num12;
+			if (num8 <= 0 || num9 <= 0 || num12 <= 0 || cellCount > int.MaxValue)
+			{
+				throw new CrsException($"TIFF grid of {num8} x {num9} x {num12} samples is not a size this reader can hold.");
+			}
+			if (!budget.TryTake(cellCount * 4L))
+			{
+				throw new CrsException(budget.Refusal(cellCount * 4L, $"the grid of {num8} x {num9} x {num12} samples"));
+			}
+			float[] array3 = new float[cellCount];
 			int num19 = (num8 + num17 - 1) / num17;
 			int num20 = array.Length;
 			int num21 = ((num13 == 2) ? 1 : num12);
@@ -115,7 +126,12 @@ public static class GridTiff
 				int num25 = (flag ? (num24 % num19) : 0);
 				int num26 = (flag ? (num24 / num19) : num24);
 				int num27 = (flag ? num18 : Math.Min(num18, num9 - num26 * num18));
-				int num28 = num17 * num27 * num21 * num16;
+				long tileBytes = (long)num17 * num27 * num21 * num16;
+				if (num17 <= 0 || num27 <= 0 || tileBytes > int.MaxValue || !budget.TryTake(tileBytes))
+				{
+					throw new CrsException(budget.Refusal(tileBytes, "a strip or tile of the grid"));
+				}
+				int num28 = (int)tileBytes;
 				byte[] array4;
 				if (num11 == 1)
 				{

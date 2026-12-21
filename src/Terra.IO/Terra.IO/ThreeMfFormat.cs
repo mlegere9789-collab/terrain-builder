@@ -398,9 +398,11 @@ public static class ThreeMfFormat
 			{
 				return null;
 			}
-			if (entry.Length > maxPartBytes)
+			// a part may not expand beyond a bounded multiple of its own compressed size either (QC10-05): the text is held as a string and parsed into a tree
+			long partLimit = Math.Min(maxPartBytes, InflateBudget.PartLimit(entry.CompressedLength));
+			if (entry.Length > partLimit)
 			{
-				throw new InvalidDataException(System.FormattableString.Invariant($"{name} declares {entry.Length:N0} bytes (limit {maxPartBytes:N0})"));
+				throw new InflateLimitException(System.FormattableString.Invariant($"{name} declares {entry.Length:N0} bytes in {entry.CompressedLength:N0} compressed bytes (limit {partLimit:N0})"));
 			}
 			using MemoryStream memoryStream = new MemoryStream();
 			using (Stream stream = entry.Open())
@@ -409,9 +411,9 @@ public static class ThreeMfFormat
 				int num11;
 				while ((num11 = stream.Read(array4, 0, array4.Length)) > 0)
 				{
-					if (memoryStream.Length + num11 > maxPartBytes)
+					if (memoryStream.Length + num11 > partLimit)
 					{
-						throw new InvalidDataException(System.FormattableString.Invariant($"{name} expands beyond {maxPartBytes:N0} bytes"));
+						throw new InflateLimitException(System.FormattableString.Invariant($"{name} expands beyond {partLimit:N0} bytes"));
 					}
 					memoryStream.Write(array4, 0, num11);
 				}

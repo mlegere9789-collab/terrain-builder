@@ -237,9 +237,17 @@ public sealed class TextureSet
 		textureSet.Sources.AddRange(meta.sources);
 		foreach (MetaTile tile in meta.tiles)
 		{
-			using Stream stream = (zipArchive.GetEntry(tile.file) ?? throw new TerraException(Messages.E102(0L, payload.Length, "texture payload misses " + tile.file))).Open();
+			ZipArchiveEntry tileEntry = zipArchive.GetEntry(tile.file) ?? throw new TerraException(Messages.E102(0L, payload.Length, "texture payload misses " + tile.file));
+			using Stream stream = tileEntry.Open();
 			MemoryStream memoryStream = new MemoryStream();
-			stream.CopyTo(memoryStream);
+			try
+			{
+				InflateBudget.CopyLimited(stream, memoryStream, InflateBudget.PartLimit(tileEntry.CompressedLength), "the texture tile " + tile.file);
+			}
+			catch (InflateLimitException ex)
+			{
+				throw new TerraException(Messages.E102(0L, payload.Length, ex.Message));
+			}
 			memoryStream.Position = 0L;
 			using IRasterSource s = Raster.Open(memoryStream, tile.file);
 			byte[] rgba = Raster.ReadAll(s);

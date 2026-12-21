@@ -136,9 +136,11 @@ public static class CityStoreCodec
 			byte[] z = Convert.FromBase64String(text.Substring(4));
 			using (MemoryStream ms = new MemoryStream(z))
 			using (GZipStream gz = new GZipStream(ms, CompressionMode.Decompress))
-			using (StreamReader sr = new StreamReader(gz, Encoding.UTF8))
+			using (MemoryStream json = new MemoryStream())
 			{
-				return CityModelIo.FromJson(sr.ReadToEnd());
+				// a stored city may not expand beyond a bounded multiple of its own size (QC10-05)
+				InflateBudget.CopyLimited(gz, json, InflateBudget.PartLimit(z.Length), "the stored city");
+				return CityModelIo.FromJson(Encoding.UTF8.GetString(json.GetBuffer(), 0, (int)json.Length));
 			}
 		}
 		catch (Exception ex) when (ex is FormatException || ex is InvalidDataException || ex is IOException)

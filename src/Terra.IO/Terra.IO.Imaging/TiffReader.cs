@@ -653,9 +653,10 @@ public sealed class TiffReader : IRasterSource, IDisposable
 
 	private byte[] Decompress(byte[] data, int expected)
 	{
-		if (expected < 0 || (_compression != 1 && expected > 3000L * (long)data.Length + 65536))
+		if (expected < 0 || (_compression != 1 && expected > Terra.Core.InflateBudget.PartLimit(data.Length)))
 		{
-			throw Raster.Bad(_path, "TIFF strip/tile claims more pixel data than its compressed bytes can hold");
+			// QC10-05: a bounded multiple of the strip's own size, never more than 512 MB
+			throw Raster.Bad(_path, "TIFF strip/tile claims more pixel data than its compressed bytes can hold: " + Terra.Core.InflateBudget.PartRefusal(expected, data.Length, "it"));
 		}
 		byte[] array;
 		switch (_compression)

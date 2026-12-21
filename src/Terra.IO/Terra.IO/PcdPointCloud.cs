@@ -318,7 +318,7 @@ public sealed class PcdPointCloud : ScannedPointCloud
 		{
 			throw new TerraException(Messages.E102((_points > long.MaxValue / _recSize) ? long.MaxValue : (_points * _recSize), num8, base.Path + ": PCD compressed size does not match POINTS"));
 		}
-		if (num8 > int.MaxValue || num8 > 100L * (long)num7 + 64)
+		if (num8 > int.MaxValue || num8 > InflateBudget.PartLimit(num7))
 		{
 			throw new TerraException(Messages.E102(num8, num7, base.Path + System.FormattableString.Invariant($": {num7:N0} compressed bytes cannot hold {num8:N0}")));
 		}

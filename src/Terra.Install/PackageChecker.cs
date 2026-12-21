@@ -61,6 +61,8 @@ public static class PackageChecker
 		using (zip)
 		{
 			Dictionary<string, byte[]> bytes = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+			// what the entries of one package may inflate to in all (QC10-05): the checker keeps every entry in memory
+			Terra.Core.InflateBudget budget = new Terra.Core.InflateBudget(new FileInfo(path).Length, Path.GetFileName(path));
 			HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			foreach (ZipArchiveEntry e in zip.Entries)
 			{
@@ -85,11 +87,23 @@ public static class PackageChecker
 				{
 					continue;
 				}
-				using (Stream s = e.Open())
-				using (MemoryStream ms = new MemoryStream())
+				if (!budget.TryTake(e.Length))
 				{
-					s.CopyTo(ms);
-					bytes[n] = ms.ToArray();
+					f.Add(new PackageFinding(true, "P17", budget.Refusal(e.Length, n)));
+					continue;
+				}
+				try
+				{
+					using (Stream s = e.Open())
+					using (MemoryStream ms = new MemoryStream())
+					{
+						Terra.Core.InflateBudget.CopyLimited(s, ms, e.Length, n);
+						bytes[n] = ms.ToArray();
+					}
+				}
+				catch (Terra.Core.InflateLimitException ex)
+				{
+					f.Add(new PackageFinding(true, "P17", ex.Message));
 				}
 			}
 			byte[] mb;

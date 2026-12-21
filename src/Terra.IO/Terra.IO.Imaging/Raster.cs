@@ -103,7 +103,13 @@ public static class Raster
 
 	public static byte[] ReadAll(IRasterSource s)
 	{
-		byte[] array = new byte[(long)s.Width * (long)s.Height * 4];
+		long bytes = (long)s.Width * (long)s.Height * 4;
+		if (bytes > Terra.Core.InflateBudget.AbsoluteMaxBytes)
+		{
+			// QC10-05: the size is a field of the file; a whole image is never held beyond what one file may use
+			throw new TerraException(Messages.E110(System.FormattableString.Invariant($"loading a whole image of {s.Width:N0} x {s.Height:N0} pixels ({bytes / 1048576.0:F0} MB; the limit is {Terra.Core.InflateBudget.AbsoluteMaxBytes / 1048576} MB)"), s.Format));
+		}
+		byte[] array = new byte[bytes];
 		s.ReadRgba(0, 0, s.Width, s.Height, array);
 		return array;
 	}

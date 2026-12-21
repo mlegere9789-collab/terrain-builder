@@ -941,15 +941,23 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 			case 8:
 			case 32773:
 			case 32946:
+			case 34887:
+			case 50000:
 				flag = true;
 				break;
 			default:
 				flag = false;
 				break;
 			}
-			if (flag && num6 > 3000 * num5 + 65536)
+			if (flag && num6 > InflateBudget.PartLimit(num5))
 			{
-				throw new TerraException(Messages.E102(num5, num5, _path + System.FormattableString.Invariant($": chunk {index} claims {num6:N0} bytes of pixels in {num5:N0} compressed bytes")));
+				// QC10-05: a compressed chunk may not claim more than a bounded multiple of its own size (the allocation below is made at the claimed size)
+				throw new TerraException(Messages.E102(num5, num5, _path + ": chunk " + index.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + InflateBudget.PartRefusal(num6, num5, "it")));
+			}
+			if (header.Compression == 34887 && (long)rowsInChunk * chunkW * _pix * 8L > InflateBudget.PartLimit(num5))
+			{
+				// LERC is decoded to doubles (8 bytes per sample whatever the sample type)
+				throw new TerraException(Messages.E102(num5, num5, _path + ": chunk " + index.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + InflateBudget.PartRefusal((long)rowsInChunk * chunkW * _pix * 8L, num5, "its LERC data")));
 			}
 			int num7 = rowB * num2;
 			int num8 = rowsInChunk * num2;
@@ -971,9 +979,9 @@ public sealed class GeoTiffSource : IElevationSource, IDisposable
 					{
 						throw new TerraException(Messages.E102(num7, num10, _path + System.FormattableString.Invariant($": chunk {index}: the zstd frame states {num10:N0} bytes, the chunk needs {num7:N0}")));
 					}
-					if (num10 < 0 && num6 > 40000 * num5 + 65536)
+					if (num10 > InflateBudget.PartLimit(num5))
 					{
-						throw new TerraException(Messages.E102(num5, num5, _path + System.FormattableString.Invariant($": chunk {index} claims {num6:N0} bytes of pixels in {num5:N0} zstd bytes")));
+						throw new TerraException(Messages.E102(num5, num5, _path + ": chunk " + index.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + InflateBudget.PartRefusal(num10, num5, "its zstd frame")));
 					}
 				}
 				else if (header.Compression == 34887)

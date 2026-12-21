@@ -399,6 +399,19 @@ public static class FbxFormat
 	private static FbxModel ReadCore(string path)
 	{
 		byte[] array = File.ReadAllBytes(path);
+		_budget = new InflateBudget(array.Length, Path.GetFileName(path));
+		try
+		{
+			return ReadCore(path, array);
+		}
+		finally
+		{
+			_budget = null;
+		}
+	}
+
+	private static FbxModel ReadCore(string path, byte[] array)
+	{
 		List<string> list = new List<string>();
 		bool flag = array.Length > Magic.Length && array.AsSpan(0, 20).SequenceEqual(Magic.AsSpan(0, 20));
 		int num = 0;
@@ -643,6 +656,10 @@ public static class FbxFormat
 	[ThreadStatic]
 	private static int _nodeDepth;
 
+	/// <summary>What the compressed arrays of the file being read may inflate to in all (set for the duration of one read).</summary>
+	[ThreadStatic]
+	private static InflateBudget? _budget;
+
 	private static FbxNode? ReadNode(byte[] b, ref int pos, List<string> errors)
 	{
 		if (_nodeDepth >= MaxNodeDepth)
@@ -774,25 +791,23 @@ public static class FbxFormat
 					}
 					using MemoryStream stream = new MemoryStream(array, 2, array.Length - 2);
 					using DeflateStream deflateStream = new DeflateStream(stream, CompressionMode.Decompress);
-					using MemoryStream memoryStream = new MemoryStream();
-					// at most the declared size is read: a stream that inflates beyond it is not what the header says
-					byte[] chunk = new byte[65536];
-					int got;
-					while ((got = deflateStream.Read(chunk, 0, chunk.Length)) > 0)
+					// the declared size is counted against the budget of the whole file BEFORE anything is allocated (QC10-05: 0.5 MB of zeros declared 536 MB), then read exactly
+					try
 					{
-						memoryStream.Write(chunk, 0, got);
-						if (memoryStream.Length > expected)
-						{
-							break;
-						}
+						array = (_budget ?? new InflateBudget(b.Length, "the FBX file")).Read(deflateStream, expected, "array property of " + num8.ToString(System.Globalization.CultureInfo.InvariantCulture) + " elements in node " + fbxNode.Name);
 					}
-					if (memoryStream.Length < expected)
+					catch (InflateLimitException ex)
 					{
-						errors.Add($"array property of {num8} elements inflates to only {memoryStream.Length} bytes in node {fbxNode.Name}");
+						errors.Add(ex.Message);
 						stopProps = true;
 						break;
 					}
-					array = memoryStream.ToArray();
+					catch (InvalidDataException ex)
+					{
+						errors.Add(ex.Message);
+						stopProps = true;
+						break;
+					}
 				}
 				switch (c)
 				{

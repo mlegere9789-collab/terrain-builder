@@ -63,6 +63,13 @@ public static class PngDecoder
 			6 => 4, 
 			_ => throw new NotSupportedException("PNG colour type"), 
 		};
+		// the size comes from the header: counted against what a file of this size may inflate to before anything is allocated (QC10-05)
+		long rawBytes = ((long)num2 * num9 + 1L) * num3;
+		long needed = rawBytes + (long)num2 * num3 * 3L;
+		if (num2 <= 0 || num3 <= 0 || needed > InflateBudget.PartLimit(png.Length))
+		{
+			throw new InflateLimitException("the PNG states a size of " + num2.ToString(System.Globalization.CultureInfo.InvariantCulture) + " x " + num3.ToString(System.Globalization.CultureInfo.InvariantCulture) + " pixels: " + InflateBudget.PartRefusal(needed, png.Length, "it"));
+		}
 		memoryStream.Position = 2L;
 		using DeflateStream deflateStream = new DeflateStream(memoryStream, CompressionMode.Decompress);
 		int num10 = num2 * num9;
