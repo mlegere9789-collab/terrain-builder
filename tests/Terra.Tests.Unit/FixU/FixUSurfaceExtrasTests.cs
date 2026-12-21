@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terra.Core;
+using Terra.IO;
 using Terra.Pipeline;
 using Terra.Surface;
 using Terra.Tests.FixM;
@@ -713,5 +714,110 @@ public sealed class FixUSurfaceExtrasTests
 		{
 			FixUKit.TryDelete(dir);
 		}
+	}
+}
+
+/// <summary>S-07: the NURBS patches. The Rhino object is made by the shell; the layout of the patches and the interpolating surface through each patch's nodes are headless and tested here.</summary>
+public sealed class FixUNurbsTests
+{
+	[Theory]
+	[InlineData(20, 8, 1)]
+	[InlineData(17, 8, 1)]
+	[InlineData(16, 8, 1)]
+	[InlineData(33, 33, 1)]
+	[InlineData(100, 33, 1)]
+	[InlineData(100, 33, 3)]
+	[InlineData(9, 5, 2)]
+	[InlineData(4, 3, 1)]
+	public void ThePatchRanges_CoverEveryNode_ShareTheirOverlap_AndEachHasAtLeastThreeNodes(int nodes, int block, int overlap)
+	{
+		var ranges = NurbsLayout.Ranges(nodes, block, overlap);
+		Assert.Equal(0, ranges[0].start);
+		Assert.Equal(nodes - 1, ranges[ranges.Count - 1].end);
+		for (int i = 0; i < ranges.Count; i++)
+		{
+			Assert.True(ranges[i].end - ranges[i].start + 1 >= 3, "patch " + i + " has " + (ranges[i].end - ranges[i].start + 1) + " nodes");
+			Assert.True(ranges[i].end - ranges[i].start + 1 <= block + 2, "a patch is not much larger than the block");
+			if (i > 0)
+			{
+				Assert.Equal(ranges[i].start, ranges[i - 1].end - (overlap - 1));          // the next patch starts where the last one ends, back by the overlap
+			}
+		}
+		// the patches of a grid are the ranges of its rows times the ranges of its columns
+		var patches = NurbsLayout.Patches(nodes, nodes + 3, block, overlap);
+		Assert.Equal(ranges.Count * NurbsLayout.Ranges(nodes + 3, block, overlap).Count, patches.Count);
+	}
+
+	[Fact]
+	public void ThePatchLayoutRefusesAPatchTooSmallOrAnOverlapTooBig()
+	{
+		Assert.Throws<ArgumentOutOfRangeException>(() => NurbsLayout.Ranges(20, 2));
+		Assert.Throws<ArgumentOutOfRangeException>(() => NurbsLayout.Ranges(20, 8, 0));
+		Assert.Throws<ArgumentOutOfRangeException>(() => NurbsLayout.Ranges(20, 8, 7));
+		Assert.Throws<ArgumentOutOfRangeException>(() => NurbsLayout.Ranges(20, 40, 9));
+		Assert.Equal(3, NurbsLayout.PatchDegree(10, 3 - 0));
+		Assert.Equal(2, NurbsLayout.PatchDegree(3, 3));
+		Assert.Equal(1, NurbsLayout.PatchDegree(2, 3));
+	}
+
+	private static double[] Points(int nu, int nv, Func<double, double, double> f)
+	{
+		double[] p = new double[3 * nu * nv];
+		for (int j = 0; j < nu; j++)
+		{
+			for (int i = 0; i < nv; i++)
+			{
+				int k = 3 * (j * nv + i);
+				p[k] = 1000.0 + 1.5 * j;
+				p[k + 1] = 2000.0 + 1.0 * i;
+				p[k + 2] = f(p[k], p[k + 1]);
+			}
+		}
+		return p;
+	}
+
+	[Fact]
+	public void TheInterpolatingSurface_PassesThroughEveryNodeOfItsPatch()
+	{
+		int nu = 9, nv = 7;
+		double[] pts = Points(nu, nv, (x, y) => 30.0 + 0.02 * (x - 1000.0) * (x - 1000.0) - 0.05 * (y - 2000.0) * (y - 2000.0) + Math.Sin(0.7 * x));
+		NurbsSurfaceData s = NurbsGrid.Interpolate(pts, nu, nv, 3, "patch");
+		Assert.Equal(3, s.DegreeU);
+		Assert.Equal(3, s.DegreeV);
+		Assert.Equal(nu, s.CountU);
+		Assert.Equal(nv, s.CountV);
+		var (u, v) = NurbsGrid.NodeParameters(pts, nu, nv);
+		double worst = 0.0;
+		for (int j = 0; j < nu; j++)
+		{
+			for (int i = 0; i < nv; i++)
+			{
+				var (x, y, z) = NurbsGrid.Evaluate(s, u[j], v[i]);
+				int k = 3 * (j * nv + i);
+				worst = Math.Max(worst, Math.Max(Math.Abs(x - pts[k]), Math.Max(Math.Abs(y - pts[k + 1]), Math.Abs(z - pts[k + 2]))));
+			}
+		}
+		Assert.True(worst < 1e-7, "an interpolating surface meets every node: " + worst);
+	}
+
+	[Fact]
+	public void TheInterpolatingSurface_OfAPlane_IsThatPlaneBetweenTheNodesToo_AndSmallGridsLowerTheDegree()
+	{
+		int nu = 8, nv = 8;
+		Func<double, double, double> plane = (x, y) => 12.0 + 0.3 * (x - 1000.0) - 0.2 * (y - 2000.0);
+		double[] pts = Points(nu, nv, plane);
+		NurbsSurfaceData s = NurbsGrid.Interpolate(pts, nu, nv, 3);
+		foreach (double u in new[] { 0.05, 0.2, 0.5, 0.77, 0.99 })
+		{
+			foreach (double v in new[] { 0.1, 0.4, 0.63, 0.9 })
+			{
+				var (x, y, z) = NurbsGrid.Evaluate(s, u, v);
+				Assert.True(Math.Abs(z - plane(x, y)) < 1e-7, "z - plane at (" + u + ", " + v + ") = " + (z - plane(x, y)));
+			}
+		}
+		NurbsSurfaceData tiny = NurbsGrid.Interpolate(Points(3, 2, plane), 3, 2, 3);
+		Assert.Equal(2, tiny.DegreeU);                    // three nodes cannot carry a cubic
+		Assert.Equal(1, tiny.DegreeV);
+		Assert.Throws<ArgumentException>(() => NurbsGrid.Interpolate(Points(1, 2, plane), 1, 2, 3));
 	}
 }
