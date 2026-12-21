@@ -7303,6 +7303,8 @@
    "feature": "Finding 1: the 26 EPSG projected CRS that were \"valid but not implemented\" (azimuthal equidistant, Guam, modified azimuthal equidistant, modified Krovak, New Zealand Map Grid, Laborde, hyperbolic Cassini-Soldner, local orthographic, Bonne south orientated, polar stereographic variant C, Lambert near-conformal, Tunisia mining grid, zoned transverse Mercator) are registered and agree with PROJ (278 points) or the worked example of the Guidance Note to 5 cm; WKT and PROJ strings read the methods",
    "tests": [
     "Terra.Tests.FixQ.FixQProjectionTests.AWktOrAProjStringWithTheMethodGivesTheSameAnswerAsTheRegistry",
+    "Terra.Tests.FixQ.FixQProjectionTests.OnASphereTheAzimuthalEquidistantDistanceFromTheCentreIsTheGreatCircleDistanceAndOnTheEllipsoidTheGeodesicOne",
+    "Terra.Tests.FixQ.FixQProjectionTests.TheAzimuthalEquidistantAndTheOrthographicRoundTripInEveryModeIncludingTheSphereTheEquatorAndThePoles",
     "Terra.Tests.FixQ.FixQProjectionTests.BonneSouthOrientatedCountsSouthAndWestAndIsTheMirrorOfBonne",
     "Terra.Tests.FixQ.FixQProjectionTests.LambertConicNearConformalReproducesTheWorkedExampleOfGuidanceNote7Dash2",
     "Terra.Tests.FixQ.FixQProjectionTests.PolarStereographicVariantCReproducesTheWorkedExampleOfGuidanceNote7Dash2",

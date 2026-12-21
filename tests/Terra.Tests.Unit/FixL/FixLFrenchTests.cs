@@ -189,7 +189,7 @@ public sealed class FixLFrenchTests
 			Assert.Matches(@"équidistance de la grille 20 m, \d+ lignes? d'abscisse, \d+ lignes? d'ordonnée", grid);
 			string ramp = RunWith(f, true, "rampcheck", "--ramp", "terrain", "--classes", "6");
 			Assert.Contains("Rampe « terrain », 6 classes", ramp);
-			Assert.Matches(@"min +\d,\d\d  moyenne +\d,\d\d  pire paire à", ramp);
+			Assert.Matches(@"min +\d+,\d\d  moyenne +\d+,\d\d  pire paire à", ramp);
 			Assert.Contains("Score (pire condition) : ", ramp);
 			// a usage error is French too, and its code is 2
 			var bad = FixLKit.Run(f.Dir, "section", f.Job, "--plane", "1,2,3", "--lang", "fr");

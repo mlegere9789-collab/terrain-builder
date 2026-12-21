@@ -262,6 +262,70 @@ public sealed class FixQProjectionTests
 		Assert.True(Math.Abs(mod[0] - (plain[0] - 5000000.0)) > 1.0E-4 || Math.Abs(mod[1] - (plain[1] - 5000000.0)) > 1.0E-4, "the correction is not zero");
 	}
 
+	private static MapProjection[] CoresAt(Ellipsoid el, double lat0Deg)
+	{
+		double lat0 = lat0Deg * Math.PI / 180.0;
+		return new MapProjection[]
+		{
+			new AzimuthalEquidistant(el, lat0, false),
+			new LocalOrthographic(el, lat0, 25.0 * Math.PI / 180.0, 0.9999)
+		};
+	}
+
+	/// <summary>The modes that no EPSG system uses (the sphere, the equator, the poles) are the ones of PROJ strings and WKT that people write: every core must give back what it was given.</summary>
+	[Fact]
+	public void TheAzimuthalEquidistantAndTheOrthographicRoundTripInEveryModeIncludingTheSphereTheEquatorAndThePoles()
+	{
+		Random rnd = new Random(7);
+		int checkedPoints = 0;
+		foreach (Ellipsoid el in new[] { new Ellipsoid("WGS 84", 6378137.0, 298.257223563), new Ellipsoid("International 1924", 6378388.0, 297.0), Ellipsoid.Sphere(6371000.0) })
+		{
+			foreach (double lat0 in new[] { 0.0, 40.0, -35.0, 89.0, 90.0, -90.0 })
+			{
+				foreach (MapProjection core in CoresAt(el, lat0))
+				{
+					for (int i = 0; i < 60; i++)
+					{
+						double bearing = rnd.NextDouble() * 2.0 * Math.PI;
+						double dist = (0.01 + rnd.NextDouble() * 0.9) * 1.0;   // radians of arc from the centre, up to about 50 degrees
+						double phi0 = lat0 * Math.PI / 180.0;
+						double phi = Math.Asin(Math.Sin(phi0) * Math.Cos(dist) + Math.Cos(phi0) * Math.Sin(dist) * Math.Cos(bearing));
+						double lam = Math.Atan2(Math.Sin(bearing) * Math.Sin(dist) * Math.Cos(phi0), Math.Cos(dist) - Math.Sin(phi0) * Math.Sin(phi));
+						if (Math.Abs(Math.Abs(phi0) - Math.PI / 2.0) < 1E-9)
+						{
+							lam = rnd.NextDouble() * 2.0 * Math.PI - Math.PI;
+							phi = phi0 > 0 ? Math.PI / 2.0 - dist : -Math.PI / 2.0 + dist;
+						}
+						core.Forward(lam, phi, out double x, out double y);
+						core.Inverse(x, y, out double lam2, out double phi2);
+						double dl = Math.Abs(Math.IEEERemainder(lam2 - lam, 2.0 * Math.PI)) * Math.Cos(phi);
+						Assert.True(Math.Abs(phi2 - phi) < 1E-9 && dl < 1E-9, core.Method + " on " + el.Name + " at lat0 " + lat0 + ": (" + lam + ", " + phi + ") came back as (" + lam2 + ", " + phi2 + ")");
+						checkedPoints++;
+					}
+				}
+			}
+		}
+		Assert.True(checkedPoints >= 2000, "points checked: " + checkedPoints);
+	}
+
+	[Fact]
+	public void OnASphereTheAzimuthalEquidistantDistanceFromTheCentreIsTheGreatCircleDistanceAndOnTheEllipsoidTheGeodesicOne()
+	{
+		Ellipsoid sphere = Ellipsoid.Sphere(6371000.0);
+		AzimuthalEquidistant s = new AzimuthalEquidistant(sphere, 30.0 * Math.PI / 180.0, false);
+		s.Forward(0.0, 40.0 * Math.PI / 180.0, out double sx, out double sy);
+		Assert.Equal(0.0, sx, 6);
+		Assert.Equal(6371000.0 * 10.0 * Math.PI / 180.0, sy, 4);
+		Ellipsoid wgs = new Ellipsoid("WGS 84", 6378137.0, 298.257223563);
+		AzimuthalEquidistant e = new AzimuthalEquidistant(wgs, 47.0 * Math.PI / 180.0, false);
+		GeodesicSolver g = new GeodesicSolver(wgs);
+		double lam = 20.0 * Math.PI / 180.0;
+		double phi = 12.0 * Math.PI / 180.0;
+		e.Forward(lam, phi, out double ex, out double ey);
+		g.Inverse(47.0 * Math.PI / 180.0, phi, lam, out double geodesic, out _);
+		Assert.Equal(geodesic, Math.Sqrt(ex * ex + ey * ey), 6);
+	}
+
 	[Fact]
 	public void AWktOrAProjStringWithTheMethodGivesTheSameAnswerAsTheRegistry()
 	{
