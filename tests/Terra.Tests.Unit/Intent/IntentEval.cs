@@ -232,6 +232,11 @@ internal static class IntentEval
 
 	private static bool SameValue(string expected, string actual)
 	{
+		// "~HH:MM" in an expected value: the actual clock time must be within 2 minutes (sunrise and sunset values)
+		if (expected.StartsWith("~", StringComparison.Ordinal) && TimeSpan.TryParse(expected.Substring(1), CultureInfo.InvariantCulture, out TimeSpan et) && TimeSpan.TryParse(actual.Trim(), CultureInfo.InvariantCulture, out TimeSpan at))
+		{
+			return Math.Abs((et - at).TotalMinutes) <= 2.0;
+		}
 		if (string.Equals(expected.Trim(), actual.Trim(), StringComparison.OrdinalIgnoreCase))
 		{
 			return true;

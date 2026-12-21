@@ -1,0 +1,56 @@
+# HELD-OUT SET, ROUND 4, ENGLISH (fix round R, after audit QC-8). 50 phrases written by the fix agent (the same agent that then fixed the parser, so this is NOT a stranger's set) BEFORE the parser or the lexicon was touched in this round and without running the parser on them. Countries rotate over the Netherlands, Chile, Kenya, Japan, Switzerland, USA, Australia, Iceland. Frozen by SHA-256 (docs/INTENT_HELDOUT.md). Same format as heldout_en.txt; slot values written ~HH:MM mean "within 2 minutes of that clock time" (sunrise/sunset values were computed with the python package ephem and timezonefinder before the run).
+# ---------------------------------------------------------------- counts of figures (QC-8 M4)
+none | add a pair of dogs near the gate | ACT figure.add_animal species=Dog count=2
+none | add zero people | ASK
+none | put some ducks on the pond | ASK
+none | add a couple of rabbits in the garden | ACT figure.add_animal species=Rabbit count=2
+none | add a flock of sheep on the hill | ASK
+none | add twelve people waiting at the tram stop in Utrecht | ACT figure.add_crowd count=12
+none | add a boy of nine | ACT figure.add_person age=9 sex=Male
+none | add a woman 1.72 m tall | ACT figure.add_person sex=Female height=1.72
+person | make him 20 cm taller | ACT figure.edit height.add=0.2
+person | make her ninety years old | ACT figure.edit age=90
+none | add a giraffe next to the fountain | ASK
+none | undo the last two steps | ACT meta.undo count=2
+# ---------------------------------------------------------------- render and sun words (M5, M6)
+site | render at sunset | ACT render.image time=~18:35
+none | render in Kyoto at sunrise on 21 June | ACT render.image place=Kyoto date=2026-06-21 time=~04:43
+none | render the view from above at 4k | ACT render.image width=3840 view=aerial
+none | make a 10 second animation of the day | ACT render.animation kind=day duration=10
+none | render at 1280 by 720 in draft quality | ACT render.image width=1280 height=720 quality=draft
+none | render a picture at noon on 21 June in Perth | ACT render.image time=12:00 date=2026-06-21 place=Perth
+none | render in Reykjavik at sunset on 21 December | ACT render.image place=Reykjavik date=2026-12-21 time=~15:29
+site | set the sun to sunset on 4 July | ACT sun.set date=2026-07-04 time=~21:27
+site | render in winter | ACT render.image date=2026-12-21
+none | when does the sun rise in Nairobi | ACT sun.query what=sunrise place=Nairobi
+none | how many hours of daylight are there in Reykjavik on 21 December | ACT sun.query what=daylength place=Reykjavik date=2026-12-21
+none | how long are the shadows at noon in Bern on 21 June | ACT sun.study kind=shadows date=2026-06-21 place=Bern
+# ---------------------------------------------------------------- trees, lawns, materials
+none | plant three lime trees along the street | ACT flora.add_tree count=3
+none | plant a Chilean wine palm beside the terrace in Valparaiso | ASK flora.add_tree
+none | plant a baobab near Nairobi | ACT flora.add_tree species=adansonia-digitata
+none | add a lawn of alpine grass | ACT flora.add_lawn
+lawn | make the grass 6 cm tall | ACT flora.edit_lawn mowHeight=0.06
+wall | use weathered cedar wood for the wall | ACT material.apply
+roof | put red clay tiles on the roof | ACT material.apply material=roof-clay-tiles
+wall | make the wall white marble | ACT material.apply material=marble-white
+# ---------------------------------------------------------------- city, terrain, places
+building | make the building 8 m taller | ACT city.edit height.add=8
+building | give the building a flat roof | ACT city.edit roof=Flat
+building | set the building height to 30 ft | ACT city.edit height=9.144
+none | export the city as gltf | ACT city.export format=gltf
+none | create the buildings from the point cloud | ACT city.build
+none | draw contours every 2 metres | ACT terrain.contours interval=2
+none | go to Bern | ACT place.locate place=Bern
+none | take me to 35.68, 139.69 | ACT place.locate place=35.68, 139.69
+none | hide the labels | ACT terrain.layers group=labels visible=false
+none | export the terrain as an STL file | ACT terrain.export format=stl
+none | what is the weather like in Kyoto | ACT env.weather
+none | which plants would grow in a shady damp corner | ACT plants.suggest light=shade moisture=wet
+none | clear sky please | ACT sky.set sky=clear-noon
+fence | move it 3 metres to the north | ACT geom.move dy=3
+fence | rotate it by 30 degrees clockwise | ACT geom.rotate angle=-30
+# ---------------------------------------------------------------- not requests
+none | thanks | NOP
+none | what is the capital of Kenya | NOP
+none | add a dog but not a cat | ACT figure.add_animal species=Dog
