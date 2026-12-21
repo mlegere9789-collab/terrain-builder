@@ -78,7 +78,7 @@ I-01 [M], I-02 [M], I-04 [M], I-05 [S], I-06 [M], I-10 [M], I-12 [C], I-13 [M], 
 | A-24 | S | Audit report export | differential, rhino | CO-46 |
 | G-01 | M | CRS library | unit, differential | - |
 | G-02 | M | Project origin choices | reference, differential, rhino | CO-31 |
-| G-03 | S | Height handling | unit, differential, rhino | CO-32 |
+| G-03 | S | Height handling | unit, differential, rhino | CO-32, CO-90 |
 | G-04 | M | Earth anchor | rhino | CO-14 |
 | G-05 | M | Round-trip coordinates | differential, rhino | CO-12, CO-14 |
 | G-06 | S | Rotation | differential, rhino | CO-31 |
@@ -180,7 +180,7 @@ I-01 [M], I-02 [M], I-04 [M], I-05 [S], I-06 [M], I-10 [M], I-12 [C], I-13 [M], 
 | X-02 | M | DXF/DWG | differential, rhino | CO-10 |
 | X-03 | S | STEP and IGES | differential, rhino | CO-10 |
 | X-04 | M | Mesh formats | differential, rhino | CO-10 |
-| X-05 | S | GeoTIFF of the AOI | differential | - |
+| X-05 | S | GeoTIFF of the AOI | differential, rhino | CO-91 |
 | X-06 | C | Contours to GIS | reference, differential | - |
 | X-07 | M | Re-verify after export | reference, differential | - |
 | X-08 | M | Provenance sidecar | unit, differential | - |
@@ -190,7 +190,7 @@ I-01 [M], I-02 [M], I-04 [M], I-05 [S], I-06 [M], I-10 [M], I-12 [C], I-13 [M], 
 | Q-03 | M | Volume cross-check | reference, differential | - |
 | Q-04 | M | Seam check | differential | - |
 | Q-05 | M | Hash and reproducibility | unit, differential | - |
-| Q-06 | M | Export round-trip | differential | - |
+| Q-06 | M | Export round-trip | differential, rhino | CO-92 |
 | Q-07 | M | Contract report | differential | - |
 | Q-08 | M | Status badge | differential | - |
 | Q-09 | M | Self-test command | unit, rhino | CO-5 |

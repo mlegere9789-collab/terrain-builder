@@ -88,10 +88,13 @@ public sealed class VerificationCoverageTests
 		// one numbering, no gaps: the steps of the core section run from 1 without a hole
 		var co = steps.Where(s => s.Id.StartsWith("CO-", StringComparison.Ordinal)).Select(s => int.Parse(s.Id.Substring(3), System.Globalization.CultureInfo.InvariantCulture)).ToList();
 		// (the steps CO-80 and above were added for the plan features that had none, see docs/traceability.json: they form a second block, also without a hole)
+		// (the steps CO-90 and above, fix round S, are a third block)
 		var first = co.Where(n => n < 80).ToList();
-		var second = co.Where(n => n >= 80).ToList();
+		var second = co.Where(n => n >= 80 && n < 90).ToList();
+		var third = co.Where(n => n >= 90).ToList();
 		Assert.Equal(Enumerable.Range(1, first.Count), first);
 		Assert.Equal(Enumerable.Range(80, second.Count), second);
+		Assert.Equal(Enumerable.Range(90, third.Count), third);
 		Assert.True(co.Count >= 53, "core steps: " + co.Count);
 	}
 

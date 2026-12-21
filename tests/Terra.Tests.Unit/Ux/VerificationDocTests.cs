@@ -47,9 +47,12 @@ public sealed class VerificationDocTests
 			Assert.True(mine.Count >= 13, prefix + " has " + mine.Count);
 			// the core steps CO-80 and above (the plan features that had no step, docs/traceability.json) are a second block, also without a hole
 			var first = mine.Where(n => prefix != "CO" || n < 80).ToList();
-			var second = mine.Where(n => prefix == "CO" && n >= 80).ToList();
+			var second = mine.Where(n => prefix == "CO" && n >= 80 && n < 90).ToList();
+			// the steps CO-90 and above (fix round S) are a third block
+			var third = mine.Where(n => prefix == "CO" && n >= 90).ToList();
 			Assert.Equal(Enumerable.Range(1, first.Count), first);
 			Assert.Equal(Enumerable.Range(80, second.Count), second);
+			Assert.Equal(Enumerable.Range(90, third.Count), third);
 		}
 		Assert.Equal(Prefixes.OrderBy(p => p), steps.Select(s => s.Prefix).Distinct().OrderBy(p => p));
 		foreach (Step s in steps)

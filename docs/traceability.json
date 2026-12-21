@@ -708,7 +708,8 @@
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[height]"
    ],
    "rhino": [
-    "CO-32"
+    "CO-32",
+    "CO-90"
    ]
   },
   {
@@ -2289,12 +2290,15 @@
    "priority": "S",
    "title": "GeoTIFF of the AOI",
    "basis": [
-    "differential"
+    "differential",
+    "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]"
    ],
-   "rhino": []
+   "rhino": [
+    "CO-91"
+   ]
   },
   {
    "id": "X-06",
@@ -2445,13 +2449,16 @@
    "priority": "M",
    "title": "Export round-trip",
    "basis": [
-    "differential"
+    "differential",
+    "rhino"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[export-all-formats]",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
    ],
-   "rhino": []
+   "rhino": [
+    "CO-92"
+   ]
   },
   {
    "id": "Q-07",
