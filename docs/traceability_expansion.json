@@ -7564,6 +7564,142 @@
     "Terra.Tests.FixQ.FixQDocsTests.TheRoundDocumentNamesEveryFindingAndTheTestingDocumentNoLongerCallsTheThreeAuditGapsNotDefects",
     "Terra.Tests.FixQ.FixQDocsTests.TheVerificationStepsOfThisRoundAreCo73ToCo75InBothLanguages"
    ]
+  },
+  {
+   "id": "FFIXT-01",
+   "module": "FIX-T",
+   "feature": "QC10-03: a national height model is chosen only inside its own country (the coast tolerance is for coast segments of the outline, a land border is exact): fifteen border places, the shores, every land-border segment of every region pushed outwards, every catalogue grid at the border of every country, the country locator found without a project reference",
+   "tests": [
+    "Terra.Tests.FixT.FixTHeightRegionTests.NoCatalogueGridOfOneCountryIsOfferedOnTheLandOfAnother",
+    "Terra.Tests.FixT.FixTHeightRegionTests.PlacesInsideFranceAndItsShoresStillGetTheirNationalModel",
+    "Terra.Tests.FixT.FixTHeightRegionTests.PointsJustOutsideEveryLandBorderOfEveryRegionNeverSelectIt",
+    "Terra.Tests.FixT.FixTHeightRegionTests.TheCoastToleranceIsStillAboutFiveKilometresBeyondAShoreButNotTwentyKilometres",
+    "Terra.Tests.FixT.FixTHeightRegionTests.TheCountryLocatorOfTheAnyPlaceLibraryIsFoundWithoutAProjectReference",
+    "Terra.Tests.FixT.FixTHeightRegionTests.TheLandBorderFlagsAreMadeByTheGeneratorAndMatchTheOutlines",
+    "Terra.Tests.FixT.FixTHeightRegionTests.TheLandOfANeighbourNextToFranceIsNeverServedByTheFrenchModel"
+   ]
+  },
+  {
+   "id": "FFIXT-02",
+   "module": "FIX-T",
+   "feature": "QC10-04 and QC10-15: a grid found by bare name never takes the French height system (the catalogue, its own metadata or \"unknown vertical system\", warning W1260), the names RAF20, RAC23 and EGM96 are never replaced by a file of a data folder, the SHA-256 of a found grid is recorded; terra height --grid says it too",
+   "tests": [
+    "Terra.Tests.FixT.FixTHeightRegionTests.ACatalogueGridFoundByItsNameGetsTheSystemOfTheCatalogueWhenTheFileIsTheCataloguesFile",
+    "Terra.Tests.FixT.FixTHeightRegionTests.AFileThatCarriesACataloguesNameButIsNotThatFileIsNotLabelledByTheCatalogue",
+    "Terra.Tests.FixT.FixTHeightRegionTests.AGridFileThatStatesItsHeightSystemIsReadAsThatSystem",
+    "Terra.Tests.FixT.FixTHeightRegionTests.AGridFoundByBareNameDoesNotTakeTheFrenchHeightSystem",
+    "Terra.Tests.FixT.FixTHeightRegionTests.ANamedFileInTheGridFolderNeverReplacesAGridThatComesWithTerra",
+    "Terra.Tests.FixT.FixTHeightRegionTests.TheLabelOfAConversionWithAGridOfUnknownSystemSaysSoAndNeverIgn69",
+    "Terra.Tests.FixT.FixTHeightRegionTests.TheNameOfAGridFoundInAFolderIsRecordedWithItsHash",
+    "Terra.Tests.FixT.FixTMiscTests.AHeightConversionWithAGridOfUnknownSystemCarriesTheWarningW1260ButAKnownOneDoesNot",
+    "Terra.Tests.FixT.FixTMiscTests.TerraHeightWithAGridOfUnknownSystemSaysSoInBothLanguagesAndNeverIgn69"
+   ]
+  },
+  {
+   "id": "FFIXT-03",
+   "module": "FIX-T",
+   "feature": "QC10-05: one budget for what a compressed part of an input file may inflate to (64 times the file plus a flat allowance, at most 512 MB): hostile files of 0.5 MB for FBX, GeoTIFF, grid GeoTIFF, TIFF, PNG, 3MF, a zip of tiles, a package, a stored city and the point-block claim of LAZ and COPC allocate less than 200 MB",
+   "tests": [
+    "Terra.Tests.FixT.FixTInflateTests.City_AStoredCityThatInflatesFarBeyondItsSize_IsRefused",
+    "Terra.Tests.FixT.FixTInflateTests.CopyLimited_StopsAtTheLimitAndWritesNothingBeyondIt",
+    "Terra.Tests.FixT.FixTInflateTests.Fbx_AHalfMegabyteFileThatDeclaresAHalfGigabyteArray_IsRefusedAndAllocatesLessThan200Mb",
+    "Terra.Tests.FixT.FixTInflateTests.Fbx_AnHonestCompressedArrayIsStillRead",
+    "Terra.Tests.FixT.FixTInflateTests.Fbx_ManyArraysThatEachFitButTogetherPassWhatTheFileMayInflateTo_AreStoppedByTheBudgetOfTheFile",
+    "Terra.Tests.FixT.FixTInflateTests.GeoTiff_AHalfMegabyteStripThatClaimsHalfAGigabyte_IsRefusedWithoutTheAllocation",
+    "Terra.Tests.FixT.FixTInflateTests.GridTiff_ADeflateGridWhoseHeaderDeclaresMoreThanTheFileCanHold_IsRefusedAsAGridError",
+    "Terra.Tests.FixT.FixTInflateTests.ImageTiff_AHalfMegabyteStripThatClaimsHalfAGigabyte_IsRefusedWhenAWindowIsRead",
+    "Terra.Tests.FixT.FixTInflateTests.ImageTiff_AWholeImageOfMoreThanAFileMayUse_IsNotAllocatedFromAHeader",
+    "Terra.Tests.FixT.FixTInflateTests.Laz_ABlockThatClaimsMorePointsThanItsBytesCanHold_IsRefusedBeforeItsOutputIsAllocated",
+    "Terra.Tests.FixT.FixTInflateTests.Package_AnArchiveWhoseEntriesExpandBeyondWhatThePackageMayHold_IsAFindingNotAMemoryError",
+    "Terra.Tests.FixT.FixTInflateTests.Png_ASmallFileThatDeclaresTwelveThousandSquarePixels_IsRefusedByTheDecoderOfTheDocuments",
+    "Terra.Tests.FixT.FixTInflateTests.Png_AnOrdinaryImageIsStillDecoded",
+    "Terra.Tests.FixT.FixTInflateTests.Png_TheStreamingReaderOfImagesNeverHoldsTheWholeImage",
+    "Terra.Tests.FixT.FixTInflateTests.TheLimitsAreAFixedMultipleOfTheSizeOfTheFileWithAFlatAllowanceAndAnAbsoluteCap",
+    "Terra.Tests.FixT.FixTInflateTests.ThreeMf_ASmallArchiveWhoseModelPartExpandsAHundredAndTwentyThousandTimes_IsRefusedAndAllocatesLittle",
+    "Terra.Tests.FixT.FixTInflateTests.Zip_AnEntryThatExpandsBeyondWhatTheDirectoryDeclares_IsStoppedWhenExtractingAnArchiveOfData"
+   ]
+  },
+  {
+   "id": "FFIXT-04",
+   "module": "FIX-T",
+   "feature": "QC10-06: the live picture is converted to the bitmap of the platform by a tested pure function (red, green, blue order read from the platform, upside-down bitmaps, padded rows, four-byte pixels)",
+   "tests": [
+    "Terra.Tests.FixT.FixTMiscTests.ABgrBitmapOfWindowsGetsBlueFirstSoTheSkyIsBlueAndNotOrange",
+    "Terra.Tests.FixT.FixTMiscTests.ABitmapKeptUpsideDownByThePlatformGetsTheFirstRowLast",
+    "Terra.Tests.FixT.FixTMiscTests.ARgbBitmapGetsTheBytesInTheOrderOfThePicture",
+    "Terra.Tests.FixT.FixTMiscTests.ARowThatIsLongerThanItsPixelsKeepsItsPaddingAndAFourByteBitmapGetsAnOpaqueFourthByte",
+    "Terra.Tests.FixT.FixTMiscTests.FillRefusesAPictureOrADestinationThatIsTooSmall",
+    "Terra.Tests.FixT.FixTMiscTests.ProbesThatDoNotShowThreeDifferentBytesGiveNoOrderSoThePixelsAreSetOneByOne",
+    "Terra.Tests.FixT.FixTMiscTests.TheOrderIsReadFromWhatThePlatformTranslatesForPureRedGreenBlueAndBlack",
+    "Terra.Tests.FixT.FixTMiscTests.TheWindowBuildsItsBitmapThroughTheTestedConversionAndNeverCopiesTheBytesBlindly"
+   ]
+  },
+  {
+   "id": "FFIXT-05",
+   "module": "FIX-T",
+   "feature": "QC10-08 and QC10-09: the live window shares no changing state with its worker, ends no pass in silence, draws nothing after it closed; the scene is rebuilt in the background after the document was quiet for a time that grows with the cost of the last rebuild, and edits of another document are ignored",
+   "tests": [
+    "Terra.Tests.FixT.FixTMiscTests.TheHostFiltersTheDocumentEventsByItsDocumentAndRebuildsInTheBackground",
+    "Terra.Tests.FixT.FixTMiscTests.TheSceneIsRebuiltOnlyAfterTheDocumentHasBeenQuietForAWhileThatGrowsWithTheCostOfTheLastRebuild",
+    "Terra.Tests.FixT.FixTMiscTests.TheWindowReadsNoStateOfTheSessionThatTheWorkerIsChanging"
+   ]
+  },
+  {
+   "id": "FFIXT-06",
+   "module": "FIX-T",
+   "feature": "QC10-10: a height grid download shows its progress, Esc cancels it, a timeout is not called a cancel (E1261), an unreadable answer is a message (E1263), two downloads of one grid do not share a part file, a cancelled or failed one leaves nothing; the messages W1260, E1261, E1263 in both languages",
+   "tests": [
+    "Terra.Tests.FixT.FixTGridStoreTests.ACancelledOrFailedDownloadLeavesNoPartFileAndNoGrid",
+    "Terra.Tests.FixT.FixTGridStoreTests.TwoDownloadsOfTheSameGridAtOnceDoNotShareAPartFileAndBothSucceed",
+    "Terra.Tests.FixT.FixTMiscTests.TheHttpFetchReportsHowManyBytesHaveArrivedAndTheCommandsWireEscAndTheTimeoutMessage",
+    "Terra.Tests.FixT.FixTMiscTests.TheNewMessagesHaveTheirTextsInBothLanguagesWithTheirNumbers"
+   ]
+  },
+  {
+   "id": "FFIXT-07",
+   "module": "FIX-T",
+   "feature": "QC10-18: hiding the current layer says which layer was not hidden and why, in both languages, and the Rhino host reports what Layers.Modify refused",
+   "tests": [
+    "Terra.Tests.FixT.FixTMiscTests.HidingTheCurrentLayerSaysWhichLayerWasNotHiddenAndWhyInBothLanguages",
+    "Terra.Tests.FixT.FixTMiscTests.TheRhinoHostReportsTheLayersThatLayersModifyRefused"
+   ]
+  },
+  {
+   "id": "FFIXT-08",
+   "module": "FIX-T",
+   "feature": "QC10-12: terra height and terra grids list speak French with French numbers, country and height-system names",
+   "tests": [
+    "Terra.Tests.FixT.FixTMiscTests.TheFrenchListOfHeightMethodsUsesFrenchNumbersCountriesAndNames",
+    "Terra.Tests.FixT.FixTMiscTests.TheHeightCommandTextsAreInTheStringTablesInBothLanguages",
+    "Terra.Tests.FixT.FixTMiscTests.TheNamesOfTheHeightSystemsAreWrittenTheFrenchWay"
+   ]
+  },
+  {
+   "id": "FFIXT-09",
+   "module": "FIX-T",
+   "feature": "QC10-14: the thirty-five places of the world matrix (nine of them beside the border of the country of the shipped national model) are judged by NUMBERS against PROJ, not only by exit codes",
+   "tests": [
+    "Terra.Tests.FixO.WorldMatrixTests.TheMatrixHoldsThirtyFivePlacesInTwentyEightCoordinateSystemsAndTwelveHeightSystems",
+    "Terra.Tests.FixT.FixTWorldNumbersTests.TheConvertedHeightsAreTheInputMinusAndPlusTheGeoidHeightOfPROJ",
+    "Terra.Tests.FixT.FixTWorldNumbersTests.TheMatrixHasNineBorderPlacesBesideTheCountryOfTheShippedNationalModelAndEveryOneIsJudged",
+    "Terra.Tests.FixT.FixTWorldNumbersTests.TheReferenceNumbersCoverExactlyThePlacesThatAreConvertedOnThisMachine"
+   ]
+  },
+  {
+   "id": "FFIXT-10",
+   "module": "FIX-T",
+   "feature": "QC10-01, QC10-02, QC10-07, QC10-11, QC10-16, QC10-17 and the corrected claims: the regeneration script of the differential list, one numbering rule for the owner steps, the threshold document, the SBOM scope, the release workflow with least privilege and pinned actions, the verification steps CO-93 to CO-95, the height document",
+   "tests": [
+    "Terra.Tests.FixT.FixTDocsTests.TheClaimsOfThePreviousRoundThatTheReviewFoundFalseAreCorrected",
+    "Terra.Tests.FixT.FixTDocsTests.TheHeightDocumentSaysTheLandBorderIsExactAndTheShippedNamesAreNeverReplacedByAFile",
+    "Terra.Tests.FixT.FixTDocsTests.TheListOfIntendedDifferencesHasNoLineThatIsStillUnclassified",
+    "Terra.Tests.FixT.FixTDocsTests.TheOneNumberingRuleOfTheOwnerStepsIsInOnePlaceAndBothProjectsUseIt",
+    "Terra.Tests.FixT.FixTDocsTests.TheOwnerStepsOfThisRoundAreCo93ToCo95InBothLanguagesAndAskForTheNumbersTheReviewMissed",
+    "Terra.Tests.FixT.FixTDocsTests.TheRegenerationOfTheDifferentialListIsOneScriptThatReadsPrunesAndConfirmsAndEveryFailureNamesIt",
+    "Terra.Tests.FixT.FixTDocsTests.TheReleaseWorkflowGivesEachSecretToOneStepAndPinsEveryActionByCommit",
+    "Terra.Tests.FixT.FixTDocsTests.TheSbomSaysWhatItCoversAndWhatItDoesNot",
+    "Terra.Tests.FixT.FixTDocsTests.TheThresholdDocumentSaysWhatTheSuiteChecksAndWhatTheQuietRunChecks"
+   ]
   }
  ]
 }

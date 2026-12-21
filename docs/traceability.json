@@ -705,10 +705,13 @@
    "tests": [
     "Terra.Tests.FixK.HeightModeNeutralTests.*",
     "Terra.Tests.FixF.DatumCliTests.*",
+    "Terra.Tests.FixT.FixTHeightRegionTests.*",
+    "Terra.Tests.FixT.FixTWorldNumbersTests.*",
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[height]"
    ],
    "rhino": [
-    "CO-32"
+    "CO-32",
+    "CO-94"
    ]
   },
   {
@@ -1805,7 +1808,8 @@
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Style]"
    ],
    "rhino": [
-    "CO-84"
+    "CO-84",
+    "CO-95"
    ]
   },
   {
@@ -1968,7 +1972,8 @@
    "tests": [],
    "rhino": [
     "CO-7",
-    "CO-30"
+    "CO-30",
+    "CO-93"
    ],
    "rhinoOnly": true
   },

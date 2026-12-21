@@ -22,6 +22,8 @@ The differential suite (`Terra.Tests.Differential`) runs the ORIGINAL 1.0.0 asse
 
 ## Regenerate after an intended change
 
+**One command (fix round T, QC10-01): `scripts/regen_differential.sh`.** It builds, runs the whole suite once with `TERRA_DIFF_DUMP` and `TERRA_WRITE_ALLOWLIST=1` (and restores the list when that run does not complete: a partial dump would make `--prune` drop good lines), runs `tools/classify_diffs.py --prune`, and then runs the suite a **second time, unmodified**, which must pass; it stops with a message and leaves the unexplained lines `unclassified` when a difference has no rule. `scripts/regen_differential.sh --check` runs only the second step. The failure message of every test of the suite names the command. The steps by hand, for reading a dump:
+
 ```
 TERRA_DIFF_DUMP=/tmp/dump TERRA_WRITE_ALLOWLIST=1 dotnet test tests/Terra.Tests.Differential       # appends the unlisted differences as 'unclassified', dumps each one in full
 # READ the dump (orig / new file of every new difference) and decide; then record the decision:

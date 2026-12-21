@@ -15,7 +15,7 @@ Basis legend: **unit** a unit test of the behaviour; **reference** the independe
 - L-02 [M] Brep solid: CO-5, CO-18
 - C-09 [M] Rhino materials: CO-84
 - C-11 [S] Legend and scale bar: CO-51
-- P-01 [M] Fast preview: CO-7, CO-30
+- P-01 [M] Fast preview: CO-7, CO-30, CO-93
 - P-03 [M] Elevation probe: CO-12
 - P-04 [S] Compare modes: CO-36
 - P-05 [M] Deviation heat map: CO-37
@@ -78,7 +78,7 @@ I-01 [M], I-02 [M], I-04 [M], I-05 [S], I-06 [M], I-10 [M], I-12 [C], I-13 [M], 
 | A-24 | S | Audit report export | differential, rhino | CO-46 |
 | G-01 | M | CRS library | unit, differential | - |
 | G-02 | M | Project origin choices | reference, differential, rhino | CO-31 |
-| G-03 | S | Height handling | unit, differential, rhino | CO-32 |
+| G-03 | S | Height handling | unit, differential, rhino | CO-32, CO-94 |
 | G-04 | M | Earth anchor | rhino | CO-14 |
 | G-05 | M | Round-trip coordinates | differential, rhino | CO-12, CO-14 |
 | G-06 | S | Rotation | differential, rhino | CO-31 |
@@ -149,7 +149,7 @@ I-01 [M], I-02 [M], I-04 [M], I-05 [S], I-06 [M], I-10 [M], I-12 [C], I-13 [M], 
 | C-09 | M | Rhino materials | rhino | CO-84 |
 | C-10 | S | Water styling | differential, rhino | CO-84 |
 | C-11 | S | Legend and scale bar | rhino | CO-51 |
-| C-12 | M | Layer scheme | differential, rhino | CO-84 |
+| C-12 | M | Layer scheme | differential, rhino | CO-84, CO-95 |
 | C-13 | S | Color-blind and grayscale checks | differential, rhino | CO-40, CO-41 |
 | C-14 | S | Style presets | differential, rhino | CO-13 |
 | DG-01 | M | Contours | reference, differential, rhino | CO-11 |
@@ -159,7 +159,7 @@ I-01 [M], I-02 [M], I-04 [M], I-05 [S], I-06 [M], I-10 [M], I-12 [C], I-13 [M], 
 | DG-05 | S | Grid lines and coordinates ticks | differential | - |
 | DG-06 | C | Footprint reference | differential, rhino | CO-35 |
 | DG-07 | C | Terrain under building | differential, rhino | CO-35 |
-| P-01 | M | Fast preview | rhino | CO-7, CO-30 |
+| P-01 | M | Fast preview | rhino | CO-7, CO-30, CO-93 |
 | P-02 | M | Live estimates | unit, differential, rhino | CO-48 |
 | P-03 | M | Elevation probe | rhino | CO-12 |
 | P-04 | S | Compare modes | rhino | CO-36 |

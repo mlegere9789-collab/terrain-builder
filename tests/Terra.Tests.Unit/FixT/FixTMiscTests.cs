@@ -307,89 +307,6 @@ public sealed class FixTMiscTests
 
 	// ---- QC10-10: the grid store -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	private sealed class Fetch : IGridFetch
-	{
-		public byte[] Bytes;
-		public int Calls;
-		public Exception Throw;
-		public TaskCompletionSource<bool> Gate;
-
-		public async Task<byte[]> GetBytesAsync(Uri url, long maxBytes, CancellationToken ct)
-		{
-			Interlocked.Increment(ref Calls);
-			if (Gate != null)
-			{
-				await Gate.Task.ConfigureAwait(false);
-			}
-			ct.ThrowIfCancellationRequested();
-			if (Throw != null)
-			{
-				throw Throw;
-			}
-			return Bytes;
-		}
-	}
-
-	[Collection("NetworkGate")]
-	public sealed class GridStoreTests : IDisposable
-	{
-		private readonly string _grids = Path.Combine(Path.GetTempPath(), "terra-fixt-store-" + Guid.NewGuid().ToString("N"));
-		private readonly string _old;
-
-		public GridStoreTests()
-		{
-			Directory.CreateDirectory(_grids);
-			_old = Environment.GetEnvironmentVariable("TERRA_GRID_DIR");
-			Environment.SetEnvironmentVariable("TERRA_GRID_DIR", _grids);
-			GeoidStore.ForgetLoaded();
-			NetworkGate.SetOnlineDataSource(() => true);
-		}
-
-		public void Dispose()
-		{
-			NetworkGate.SetOnlineDataSource(null);
-			Environment.SetEnvironmentVariable("TERRA_GRID_DIR", _old);
-			GeoidStore.ForgetLoaded();
-			try { Directory.Delete(_grids, true); } catch (IOException) { }
-		}
-
-		private static byte[] Jp() => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Geodesy", "Data", "national_grids", "jp_gsi_gsigeo2011.tif"));
-
-		[Fact]
-		public async Task TwoDownloadsOfTheSameGridAtOnceDoNotShareAPartFileAndBothSucceed()
-		{
-			GeoidGrid g = GeoidCatalog.ByFile("jp_gsi_gsigeo2011.tif");
-			var gate = new TaskCompletionSource<bool>();
-			var fetch = new Fetch { Bytes = Jp(), Gate = gate };
-			Task<HeightGrid> a = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
-			Task<HeightGrid> b = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
-			while (Volatile.Read(ref fetch.Calls) < 2)
-			{
-				await Task.Delay(10);
-			}
-			gate.SetResult(true);
-			HeightGrid ga = await a;
-			HeightGrid gb = await b;
-			Assert.NotNull(ga);
-			Assert.NotNull(gb);
-			Assert.True(GeoidStore.IsCached(g));
-			Assert.Empty(Directory.GetFiles(_grids, "*.part"));
-			Assert.Equal(new[] { "jp_gsi_gsigeo2011.tif" }, Directory.GetFiles(_grids).Select(Path.GetFileName).ToArray());
-		}
-
-		[Fact]
-		public async Task ACancelledOrFailedDownloadLeavesNoPartFileAndNoGrid()
-		{
-			GeoidGrid g = GeoidCatalog.ByFile("jp_gsi_gsigeo2011.tif");
-			var cts = new CancellationTokenSource();
-			cts.Cancel();
-			await Assert.ThrowsAnyAsync<OperationCanceledException>(() => GeoidStore.DownloadAsync(g, true, new Fetch { Bytes = Jp() }, cts.Token));
-			await Assert.ThrowsAsync<TimeoutException>(() => GeoidStore.DownloadAsync(g, true, new Fetch { Throw = new TimeoutException("slow") }));
-			Assert.Empty(Directory.GetFiles(_grids));
-			Assert.False(GeoidStore.IsCached(g));
-		}
-	}
-
 	[Fact]
 	public void TheHttpFetchReportsHowManyBytesHaveArrivedAndTheCommandsWireEscAndTheTimeoutMessage()
 	{
@@ -491,5 +408,88 @@ public sealed class FixTMiscTests
 		{
 			try { Directory.Delete(folder, true); } catch (IOException) { }
 		}
+	}
+}
+
+internal sealed class FixTFetch : IGridFetch
+{
+	public byte[] Bytes;
+	public int Calls;
+	public Exception Throw;
+	public TaskCompletionSource<bool> Gate;
+
+	public async Task<byte[]> GetBytesAsync(Uri url, long maxBytes, CancellationToken ct)
+	{
+		Interlocked.Increment(ref Calls);
+		if (Gate != null)
+		{
+			await Gate.Task.ConfigureAwait(false);
+		}
+		ct.ThrowIfCancellationRequested();
+		if (Throw != null)
+		{
+			throw Throw;
+		}
+		return Bytes;
+	}
+}
+
+[Collection("NetworkGate")]
+public sealed class FixTGridStoreTests : IDisposable
+{
+	private readonly string _grids = Path.Combine(Path.GetTempPath(), "terra-fixt-store-" + Guid.NewGuid().ToString("N"));
+	private readonly string _old;
+
+	public FixTGridStoreTests()
+	{
+		Directory.CreateDirectory(_grids);
+		_old = Environment.GetEnvironmentVariable("TERRA_GRID_DIR");
+		Environment.SetEnvironmentVariable("TERRA_GRID_DIR", _grids);
+		GeoidStore.ForgetLoaded();
+		NetworkGate.SetOnlineDataSource(() => true);
+	}
+
+	public void Dispose()
+	{
+		NetworkGate.SetOnlineDataSource(null);
+		Environment.SetEnvironmentVariable("TERRA_GRID_DIR", _old);
+		GeoidStore.ForgetLoaded();
+		try { Directory.Delete(_grids, true); } catch (IOException) { }
+	}
+
+	private static byte[] Jp() => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Geodesy", "Data", "national_grids", "jp_gsi_gsigeo2011.tif"));
+
+	[Fact]
+	public async Task TwoDownloadsOfTheSameGridAtOnceDoNotShareAPartFileAndBothSucceed()
+	{
+		GeoidGrid g = GeoidCatalog.ByFile("jp_gsi_gsigeo2011.tif");
+		var gate = new TaskCompletionSource<bool>();
+		var fetch = new FixTFetch { Bytes = Jp(), Gate = gate };
+		Task<HeightGrid> a = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
+		Task<HeightGrid> b = Task.Run(() => GeoidStore.DownloadAsync(g, true, fetch));
+		while (Volatile.Read(ref fetch.Calls) < 2)
+		{
+			await Task.Delay(10);
+		}
+		gate.SetResult(true);
+		HeightGrid ga = await a;
+		HeightGrid gb = await b;
+		Assert.NotNull(ga);
+		Assert.NotNull(gb);
+		Assert.True(GeoidStore.IsCached(g));
+		Assert.Empty(Directory.GetFiles(_grids, "*.part"));
+		Assert.Equal(new[] { "jp_gsi_gsigeo2011.tif" }, Directory.GetFiles(_grids).Select(Path.GetFileName).ToArray());
+	}
+
+	[Fact]
+	public async Task ACancelledOrFailedDownloadLeavesNoPartFileAndNoGrid()
+	{
+		GeoidGrid g = GeoidCatalog.ByFile("jp_gsi_gsigeo2011.tif");
+		var cts = new CancellationTokenSource();
+		cts.Cancel();
+		await Assert.ThrowsAnyAsync<OperationCanceledException>(() => GeoidStore.DownloadAsync(g, true, new FixTFetch { Bytes = Jp() }, cts.Token));
+		await Assert.ThrowsAsync<TimeoutException>(() => GeoidStore.DownloadAsync(g, true, new FixTFetch { Throw = new TimeoutException("slow") }));
+		Assert.Empty(Directory.GetFiles(_grids));
+		Assert.False(GeoidStore.IsCached(g));
 	}
 }
