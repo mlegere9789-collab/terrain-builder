@@ -10,7 +10,7 @@
 #       TERRA_SIGN_PFX=<file.pfx> TERRA_SIGN_PFX_PASSWORD=<password>      (or)   TERRA_SIGN_THUMBPRINT=<SHA-1 thumbprint of a certificate in the store>   (or neither: signtool picks one, /a)
 #       TERRA_SIGN_CMD  line produced:   signtool sign /fd SHA256 /tr <timestamp url> /td SHA256 /f "$TERRA_SIGN_PFX" /p "$TERRA_SIGN_PFX_PASSWORD" {file}
 #       TERRA_VERIFY_CMD line produced:  signtool verify /pa {file}
-#   TERRA_SIGN_ROUTE=artifact-signing   Windows. Microsoft's Artifact Signing service (formerly Trusted Signing) through the `sign` .NET tool (dotnet tool install --global --prerelease sign).
+#   TERRA_SIGN_ROUTE=artifact-signing   Windows x64/ARM64 with the .NET 10 SDK. Microsoft's Artifact Signing service (formerly Trusted Signing) through the `sign` .NET tool (dotnet tool install --global --prerelease sign).
 #       TERRA_SIGN_ARTIFACT_ENDPOINT=<https://xxx.codesigning.azure.net> TERRA_SIGN_ARTIFACT_ACCOUNT=<account> TERRA_SIGN_ARTIFACT_PROFILE=<certificate profile>
 #       the Azure sign-in is the usual one (AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_CLIENT_SECRET, or `az login`, or a managed identity)
 #       TERRA_SIGN_CMD  line produced:   sign code artifact-signing --artifact-signing-endpoint "$TERRA_SIGN_ARTIFACT_ENDPOINT" --artifact-signing-account "$TERRA_SIGN_ARTIFACT_ACCOUNT" --artifact-signing-certificate-profile "$TERRA_SIGN_ARTIFACT_PROFILE" --file-digest SHA256 --timestamp-url <url> --timestamp-digest SHA256 {file}
