@@ -89,7 +89,7 @@ Ce que vous pouvez faire, du plus simple :
 2. **Ou installer par Rhino et pas par le zip :** `_PackageManager`, cherchez *terrain-builder* (partie 4.1). C'est Rhino lui-même qui met les fichiers en place ; nous nous attendons à ce que Windows n'ait aucune raison de marquer des fichiers qu'un programme a écrits, mais nous ne l'avons pas essayé.
 3. **Ou, si vous êtes le propriétaire,** fabriquer un paquet signé (`docs/SIGNING_SETUP.md`).
 
-Ce que change un paquet **signé** : avec la signature d'un certificat que Windows approuve, Smart App Control et App Control peuvent autoriser les fichiers programme, et les fenêtres nomment l'éditeur au lieu de « éditeur inconnu ». Ce qu'il ne change pas : un éditeur que Windows n'a jamais vu peut encore recevoir la question de SmartScreen pendant un temps (le système de réputation de Microsoft ; personne ne peut dire combien de temps), et un fichier marqué garde sa marque.
+Ce que change un paquet **signé** : avec la signature d'un certificat que Windows approuve, Smart App Control et App Control peuvent autoriser les fichiers programme, et les fenêtres nomment l'éditeur au lieu de « éditeur inconnu ». Ce qu'il ne change pas : un éditeur que Windows n'a jamais vu peut encore recevoir la question de SmartScreen pendant un temps (le système de réputation de Microsoft ; personne ne peut dire combien de temps), et un fichier marqué garde sa marque.
 
 **Les auteurs n'ont jamais vu aucune de ces fenêtres** : ils n'ont jamais exécuté Terrain Builder sous Windows. Cette partie est ce que dit la documentation. L'étape CO-96 de `docs/RHINO_VERIFICATION.fr.md` vous demande de regarder et de nous dire ce qui apparaît vraiment.
 

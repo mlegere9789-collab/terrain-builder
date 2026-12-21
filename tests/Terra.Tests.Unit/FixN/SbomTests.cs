@@ -287,7 +287,10 @@ public sealed class SbomTests : IDisposable
 		int build = sh.IndexOf("package build --build-dir", StringComparison.Ordinal);
 		Assert.True(sign > 0 && sbom > sign && sums > sbom && build > sums, "order: sign " + sign + ", sbom " + sbom + ", sums " + sums + ", build " + build);
 		Assert.Contains("--sbom \"$OUT\"/sbom.cdx.json", sh);
-		Assert.Contains("sbom.cdx.json net48/TerrainBuilder.rhp", sh);
+		// the folder check requires the SBOM and the plug-in of every layout (Terra.Install.PackageContents), and package.sh runs it
+		Assert.Contains("sbom.cdx.json", Terra.Install.PackageContents.RootFiles);
+		Assert.Contains("net48/TerrainBuilder.rhp", Terra.Install.PackageContents.Required(true));
+		Assert.Contains("package check-folder", sh);
 		Assert.Contains("CycloneDX 1.5", sh);
 	}
 }

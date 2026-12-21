@@ -185,8 +185,11 @@ public sealed class PackageLayoutTests
 			Assert.Contains(f, sh);
 		}
 		// the entries of the zip all get one fixed time, in UTC (F-11)
-		Assert.Contains("touch -h -d \"2026-01-01 00:00:00 UTC\"", sh);
-		Assert.Contains("TZ=UTC zip -X", sh);
+		// (the zip is made by scripts/pkgtools.py with Python's zipfile: one fixed time on every entry, no local time involved)
+		Assert.Contains("pytool zip dist \"$NAME\" \"dist/$NAME.zip\"", sh);
+		string tools = Repo("scripts/pkgtools.py");
+		Assert.Contains("FIXED_TIME = (2026, 1, 1, 0, 0, 0)", tools);
+		Assert.Contains("zipfile.ZipInfo(name + \"/\" + rel, date_time=FIXED_TIME)", tools);
 		string cmd = Repo("scripts/launchers/terra.cmd");
 		Assert.DoesNotContain("terra.exe %*", cmd);
 	}

@@ -3200,12 +3200,15 @@
    ],
    "tests": [
     "Terra.Tests.Install.InstallTests.*",
-    "Terra.Tests.FixG.PackageLayoutTests.*"
+    "Terra.Tests.FixG.PackageLayoutTests.*",
+    "Terra.Tests.FixW.FixWFolderTests.*"
    ],
    "rhino": [
     "CO-2",
     "CO-3",
-    "CO-4"
+    "CO-4",
+    "CO-96",
+    "CO-97"
    ]
   },
   {

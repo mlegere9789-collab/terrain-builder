@@ -208,7 +208,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 | N-03 | S | Grasshopper components | rhino | CO-16 |
 | N-04 | C | Headless batch | unit | - |
 | Y-01 | M | Settings and presets | unit, differential, rhino | CO-13, CO-55 |
-| Y-02 | M | Update path | unit, rhino | CO-2, CO-3, CO-4 |
+| Y-02 | M | Update path | unit, rhino | CO-2, CO-3, CO-4, CO-96, CO-97 |
 | Y-03 | M | Help | unit, differential, rhino | CO-8, CO-62 |
 | Y-04 | S | Localization | unit, rhino | CO-17 |
 | Y-05 | M | Accessibility | differential, rhino | CO-17, CO-40, CO-41 |

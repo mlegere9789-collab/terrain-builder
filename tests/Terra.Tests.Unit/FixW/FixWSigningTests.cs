@@ -155,7 +155,7 @@ public sealed class FixWSigningTests : IDisposable
 		Assert.Contains("NOT checked here: whether Windows trusts the certificate, revocation", sh);
 		string py = SourceTree.Read("scripts/signing/verify_authenticode.py");
 		Assert.Contains("What it does NOT check, and says so in its output", py);
-		string doc = SourceTree.Read("docs/SIGNING_SETUP.md");
+		string doc = SourceTree.Read("docs/SIGNING_SETUP.md").Replace('\u00a0', ' ');
 		Assert.DoesNotContain("each passed its verify step", doc);
 		Assert.Contains("What it does not check:** that Windows trusts the certificate", doc);
 		Assert.Contains("(its validity and your policy's trust are not checked here)", doc);

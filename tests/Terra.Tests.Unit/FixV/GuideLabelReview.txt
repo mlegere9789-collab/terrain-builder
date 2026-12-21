@@ -9,12 +9,14 @@ docs/RHINO_VERIFICATION.md|Country: Netherlands (NL)|composed-in-code|a text or 
 docs/RHINO_VERIFICATION.md|Document Properties|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|Document Properties > Units|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|Esc|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
+docs/RHINO_VERIFICATION.md|Extract all|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.md|File > Import > glTF|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|File > Special Folders > Components Folder|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|Found: Utrecht, NL - 52.09070, 5.12140 (known place, accurate to about 1.5 km)|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.md|Larger text|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|N file(s) in <folder>|composed-in-code|a text with a number in it, written with N
 docs/RHINO_VERIFICATION.md|N notes - review|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
+docs/RHINO_VERIFICATION.md|Open File - Security Warning|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.md|Pays : Japon (JP)|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.md|Properties > Attribute User Text|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|Rhino > Settings|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
@@ -24,14 +26,17 @@ docs/RHINO_VERIFICATION.md|System Settings > Displays|rhino-or-os|a label of Rhi
 docs/RHINO_VERIFICATION.md|Terrain Flora - Leaf|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.md|Tools > Options > Appearance > Language|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.md|Undo TerrainBuild|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
+docs/RHINO_VERIFICATION.md|Windows protected your PC|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.md|flou|typed-or-word|a word the tester types, a Latin name, or a word taken out of a longer label
 docs/RHINO_VERIFICATION.md|rr|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.fr.md|.NET Core|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|.NET Framework|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Annuler TerrainBuild|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
+docs/RHINO_VERIFICATION.fr.md|Avertissement de sécurité|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.fr.md|BuildReport|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.fr.md|City (buildings)|english-rhino|the English name shown by an English Rhino, quoted on purpose in a sentence that says so
 docs/RHINO_VERIFICATION.fr.md|Code signing:|typed-or-word|a word the tester types, a Latin name, or a word taken out of a longer label
+docs/RHINO_VERIFICATION.fr.md|Extraire tout|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.fr.md|Fichier > Dossiers spéciaux > Dossier des composants|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Fichier > Importer > glTF|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Installer|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
@@ -42,6 +47,7 @@ docs/RHINO_VERIFICATION.fr.md|Outils > Options > Apparence > Langue|rhino-or-os|
 docs/RHINO_VERIFICATION.fr.md|Paramètres > Système > Affichage|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Pays : Japon (JP)|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.fr.md|Pays : Pays-Bas (NL)|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
+docs/RHINO_VERIFICATION.fr.md|Propriétés|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.fr.md|Propriétés > Texte utilisateur des attributs|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Propriétés du document > Unités|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Rhino > Réglages|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
@@ -52,14 +58,23 @@ docs/RHINO_VERIFICATION.fr.md|Texte plus grand|rhino-or-os|a label of Rhino or o
 docs/RHINO_VERIFICATION.fr.md|Texte utilisateur des attributs|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Unités personnalisées|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Vérifié : à moins de 5 cm de vos données|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
+docs/RHINO_VERIFICATION.fr.md|Windows a protégé votre ordinateur|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/RHINO_VERIFICATION.fr.md|Zone de carte automatique : EPSG:32631 (WGS 84 / UTM zone 31N)|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.fr.md|flou|typed-or-word|a word the tester types, a Latin name, or a word taken out of a longer label
 docs/RHINO_VERIFICATION.fr.md|time zone|typed-or-word|a word the tester types, a Latin name, or a word taken out of a longer label
 docs/START_HERE.md|Document Properties|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/START_HERE.md|Document Properties > Units|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
+docs/START_HERE.md|Extract all|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
+docs/START_HERE.md|Mark of the Web|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
+docs/START_HERE.md|More info|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/START_HERE.md|valeur absente|typed-or-word|the text of a value shown in a table
+docs/START_HERE.fr.md|Extraire tout|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
+docs/START_HERE.fr.md|Informations complémentaires|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/START_HERE.fr.md|Installer|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/START_HERE.fr.md|Installer...|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
+docs/START_HERE.fr.md|Mark of the Web|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
+docs/START_HERE.fr.md|Propriétés|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 docs/START_HERE.fr.md|Propriétés du document > Unités|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
+docs/START_HERE.fr.md|marque du Web|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
 
 docs/RHINO_VERIFICATION.fr.md|Trouvé : Utrecht, NL - 52.09070, 5.12140 (lieu connu, précision environ 1,5 km)|composed-in-code|the status line of the place box is composed from the place, the position (invariant notation) and the accuracy
