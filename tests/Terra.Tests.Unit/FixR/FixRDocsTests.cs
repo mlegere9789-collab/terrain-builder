@@ -19,7 +19,7 @@ public class FixRDocsTests
 		return d;
 	}
 
-	private static string Read(params string[] parts) => File.ReadAllText(Path.Combine(new[] { Root() }.Concat(parts).ToArray())).Replace('\u00a0', ' ')   // the French guides use no-break spaces before : ; ? ! (fix round V); these tests look for the words, not for the kind of space;
+	private static string Read(params string[] parts) => File.ReadAllText(Path.Combine(new[] { Root() }.Concat(parts).ToArray())).Replace('\u00a0', ' ');   // the French guides use no-break spaces before : ; ? ! (fix round V); these tests look for the words, not for the kind of space
 
 	[Theory]
 	[InlineData("RHINO_VERIFICATION.md", "**Do and expect:**", "**Send back:**")]

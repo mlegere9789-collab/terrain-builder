@@ -50,8 +50,7 @@ row(13, 'Fix round V records: the round document, the rows of this file, the dif
 
 doc = json.load(open('docs/traceability_expansion.json', encoding='utf-8'))
 doc['rows'] = [r for r in doc['rows'] if not r['id'].startswith('FFIXV-')] + R
-json.dump(doc, open('docs/traceability_expansion.json', 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
-open('docs/traceability_expansion.json', 'a', encoding='utf-8', newline='\n').write('\n')
+open('docs/traceability_expansion.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
 used = {t for r in R for t in r['tests']}
 allt = {full(c, n) for c, ns in tests.items() for n in ns}
 print(len(R), 'rows;', len(allt), 'tests;', 'not named:', sorted(allt - used))

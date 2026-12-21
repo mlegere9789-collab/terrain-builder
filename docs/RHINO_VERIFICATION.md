@@ -1144,7 +1144,7 @@ Use a new file in metres unless a step says otherwise. The language itself (numb
 
 ### IN-5. Change the selected person
 
-**Do and expect:** Place a person with `TerrainFigure` (age 35). Select it, run `TerrainDo`, type `make him 2 years older`. The plan must say "Change the selected person: age +2 years (35 → 37 years)". Apply: the person is replaced at the same place and direction and looks older; `TerrainFigureEdit` on it shows age 37. Then `make her 20 percent taller` (the plan must show the new height), `give her a red jacket`, `remove the glasses`.
+**Do and expect:** Place a person with `TerrainFigure` (age 35). Select it, run `TerrainDo`, type `make him 2 years older`. The plan is written in the language of the phrase (CO-65): here, in English, it says "Change the selected person: age +2 years (35 → 37 years)"; with the French phrase `rends-le 2 ans plus âgé` it says "Modifier la personne sélectionnée : âge +2 ans (35 → 37 ans)". Apply: the person is replaced at the same place and direction and looks older; `TerrainFigureEdit` on it shows age 37. Then `make her 20 percent taller` (the plan must show the new height), `give her a red jacket`, `remove the glasses`.
 
 **Send back:** the age shown by `TerrainFigureEdit`.
 

@@ -403,7 +403,7 @@ public sealed class FixVProductTests
 		Assert.False(LayerGroups.Matches("buildings", "Terrain Builder::Figures"));
 		// nothing of the source, the tests or the guides spells the product "Terra Builder" except the migration and the records of it
 		string root = Terra.Tests.FixK.KTestKit.Root;
-		string[] allowed = { "SampleKit.cs", "CityUi.cs", "RhinoCity.cs", "FixLIntentTests.cs", "FixVCityLayerTests.cs", "FixVProductTests.cs", "FixVGuideLabelTests.cs", "Terra.Flora.species.psv", "Terra.Flora.grass.psv", "RHINO_VERIFICATION.md", "RHINO_VERIFICATION.fr.md", "FIXV.md", "GuideLabelReview.txt" };
+		string[] allowed = { "SampleKit.cs", "CityUi.cs", "RhinoCity.cs", "FixLIntentTests.cs", "VerificationDocTests.cs", "FixVCityLayerTests.cs", "FixVProductTests.cs", "FixVGuideLabelTests.cs", "Terra.Flora.species.psv", "Terra.Flora.grass.psv", "RHINO_VERIFICATION.md", "RHINO_VERIFICATION.fr.md", "FIXV.md", "GuideLabelReview.txt" };
 		List<string> found = new List<string>();
 		foreach (string dir in new[] { "src", "tests", "docs", "scripts", "tools" })
 		{
