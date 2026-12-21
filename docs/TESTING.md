@@ -84,6 +84,7 @@ Each was found by a test that failed first, was fixed minimally, and keeps that 
 ### When you add a test or a command
 
 * a new test: run `python3 scripts/gen_traceability_foundation.py` for the foundation tests, or add a row to `docs/traceability_expansion.json` naming it (the gate fails otherwise);
+* a test that captures `Console.Out` (to read what the tool prints) takes `lock (Terra.Tests.FixM.ConsoleGate.Lock)` around the swap: xunit runs classes in parallel and, in the .NET Framework run, the child process's text is written to the same `Console.Out`; before this one lock each helper had its own, and two tests read another test's output;
 * a new provider: `python3 scripts/gen_provider_notices.py`;
 * a new message code: take it from the range of your project, add its four catalog texts and a row in `docs/MESSAGE_CODES.md`;
 * a new command: a row in the manual table (both languages) and a numbered step in `docs/RHINO_VERIFICATION.md`.
