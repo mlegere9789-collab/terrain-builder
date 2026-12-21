@@ -13,12 +13,34 @@ namespace Terra.Materials;
 /// </summary>
 public static class MaterialsCommandLine
 {
-	public const string Usage = "terra materials list [--lang fr|en] [--category Roof] [--search words]\n" + "terra materials bake <id> <folder> [--size 256|512|1024|2048] [--seed n] [--tint #RRGGBB] [--tint-strength 0..1] [--relief 0..3] [--shine -0.5..0.5]\n" + "terra materials ask \"<request>\" [--lang fr|en]\n" + "terra materials skies [--lang fr|en]\n" + "terra materials sky <id> <file.hdr> [--width 2048] [--exposure 1] [--preview file.png]";
+	public const string Usage = "terra materials list [--lang fr|en] [--category Roof] [--search words]\n" + "terra materials bake <id> (<folder> | --out folder) [--size 256|512|1024|2048] [--seed n] [--tint #RRGGBB] [--tint-strength 0..1] [--relief 0..3] [--shine -0.5..0.5]\n" + "terra materials ask \"<request>\" [--lang fr|en]\n" + "terra materials skies [--lang fr|en]\n" + "terra materials sky <id> (<file.hdr> | --out file.hdr) [--width 2048] [--exposure 1] [--preview file.png]";
 
 	private static string Opt(IList<string> a, string name, string fallback)
 	{
 		int i = a.IndexOf(name);
 		return i < 0 || i + 1 >= a.Count ? fallback : a[i + 1];
+	}
+
+	/// <summary>
+	/// The folder or file an output goes to: <c>--out</c> when it is given, otherwise the positional argument at <paramref name="index"/>. A positional value that begins with two hyphens is an option that was
+	/// put in the place of a name; it is refused instead of becoming a folder called "--out" (fix round U, QC-7 m-9).
+	/// </summary>
+	internal static string OutputArg(IList<string> a, int index, string verb)
+	{
+		int i = a.IndexOf("--out");
+		if (i >= 0 && i + 1 < a.Count && !a[i + 1].StartsWith("--", StringComparison.Ordinal))
+		{
+			return a[i + 1];
+		}
+		if (index < a.Count && !a[index].StartsWith("--", StringComparison.Ordinal))
+		{
+			return a[index];
+		}
+		if (index < a.Count)
+		{
+			throw new TerraException(CliUsageMessages.E1281(a[index], "materials " + verb));
+		}
+		throw new ArgumentException("Usage: terra materials " + verb + " <id> " + (verb == "bake" ? "<folder>" : "<file.hdr>"));
 	}
 
 	private static double D(string s, string name)
@@ -92,10 +114,11 @@ public static class MaterialsCommandLine
 
 	private static int Bake(List<string> a, TextWriter o)
 	{
-		if (a.Count < 3)
+		if (a.Count < 2)
 		{
 			throw new ArgumentException("Usage: terra materials bake <id> <folder>");
 		}
+		string folder = OutputArg(a, 2, "bake");
 		PbrMaterial m = MaterialLibrary.Find(a[1]);
 		if (m == null)
 		{
@@ -119,7 +142,7 @@ public static class MaterialsCommandLine
 			}
 		}
 		BakedMaterial b = TextureBaker.Bake(m, st);
-		foreach (string f in PbrPack.Write(b, a[2]))
+		foreach (string f in PbrPack.Write(b, folder))
 		{
 			o.WriteLine(f);
 		}
@@ -154,10 +177,11 @@ public static class MaterialsCommandLine
 
 	private static int Sky(List<string> a, TextWriter o)
 	{
-		if (a.Count < 3)
+		if (a.Count < 2)
 		{
 			throw new ArgumentException("Usage: terra materials sky <id> <file.hdr>");
 		}
+		string file = OutputArg(a, 2, "sky");
 		SkySpec s = SkyLibrary.Find(a[1]);
 		if (s == null)
 		{
@@ -166,10 +190,10 @@ public static class MaterialsCommandLine
 		SkySpec c = s.Clone();
 		c.Exposure = D(Opt(a, "--exposure", "1"), "--exposure");
 		SkyImage img = SkyBaker.Bake(c, (int)D(Opt(a, "--width", "2048"), "--width"));
-		string dir = Path.GetDirectoryName(Path.GetFullPath(a[2]));
+		string dir = Path.GetDirectoryName(Path.GetFullPath(file));
 		Directory.CreateDirectory(dir);
-		File.WriteAllBytes(a[2], img.ToRadianceHdr());
-		o.WriteLine(a[2]);
+		File.WriteAllBytes(file, img.ToRadianceHdr());
+		o.WriteLine(file);
 		string preview = Opt(a, "--preview", "");
 		if (preview.Length > 0)
 		{

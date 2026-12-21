@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />
+    <ProjectReference Include="../Terra.Geodesy/Terra.Geodesy.csproj" />
   </ItemGroup>
 </Project>

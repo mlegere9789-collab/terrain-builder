@@ -15,6 +15,21 @@ public static class PrinterReadiness
 		return d.ToString("F" + n, Terra.Core.FrFormat.RunCulture);
 	}
 
+	/// <summary>A scale ratio in percent with two significant digits (fix round U, QC-7 m-6: a 0.7 percent scale was suggested as "0 percent"): 50, 4.7, 0.70, 0.070.</summary>
+	public static string ScalePercent(double percent)
+	{
+		if (!(percent > 0.0) || double.IsInfinity(percent))
+		{
+			return F(percent, 0);
+		}
+		int decimals = Math.Max(0, 1 - (int)Math.Floor(Math.Log10(percent)));
+		if (percent < 100.0 && percent >= 99.5)
+		{
+			decimals = 1;   // never "reduce to 100 percent"
+		}
+		return F(percent, Math.Min(decimals, 6));
+	}
+
 	public static ReadinessReport Check(double[] verts, int[] tris, MachineProfile profile, double unitsToMm = 1000.0, int slices = 12, int maxRaster = 700)
 	{
 		profile.Validate();
@@ -68,7 +83,7 @@ public static class PrinterReadiness
 			double val = Math.Min(Math.Max(profile.BuildX, profile.BuildY) / Math.Max(num7, num8), Math.Min(profile.BuildX, profile.BuildY) / Math.Min(num7, num8));
 			val = Math.Min(val, profile.BuildZ / num9);
 			string text = ((!flag3) ? $"the height {F(num9)} mm exceeds {F(profile.BuildZ, 0)} mm" : $"{F(num7)} x {F(num8)} mm does not fit {F(profile.BuildX, 0)} x {F(profile.BuildY, 0)} mm");
-			string suggestion = (flag3 ? $"Split the model into {num11} x {num12} blocks (Split into tiles, columns {num11}, rows {num12}), or reduce the scale to {F(val * 100.0, 0)} percent of the current one." : ("Reduce the scale to " + F(val * 100.0, 0) + " percent of the current one or lower the model (a thinner base); splitting in the plan does not reduce the height."));
+			string suggestion = (flag3 ? $"Split the model into {num11} x {num12} blocks (Split into tiles, columns {num11}, rows {num12}), or reduce the scale to {ScalePercent(val * 100.0)} percent of the current one." : ("Reduce the scale to " + ScalePercent(val * 100.0) + " percent of the current one or lower the model (a thinner base); splitting in the plan does not reduce the height."));
 			list.Add(new ReadinessFinding("SIZE", "FAIL", "Too big for the machine", text + ".", suggestion, Math.Max(num7, num8), Math.Max(profile.BuildX, profile.BuildY)));
 		}
 		double num15 = num3 + 1E-09 * Math.Max(1.0, Math.Abs(num3));

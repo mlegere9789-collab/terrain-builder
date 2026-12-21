@@ -75,20 +75,20 @@ public sealed class MosaicSource : IElevationSource
 		_overlap = overlap;
 		GridInfo info = list[0].Item1.Info;
 		List<Msg> list2 = new List<Msg>();
-		foreach (var item7 in list)
+		// every coordinate system and every height system is looked at together (1.0.0 compared each tile with the first one only, so a tile that stated no height system hid a clash between two others);
+		// a tile that states no height system joins any other. The messages name the systems found and the tiles that carry them (fix round U, QC-7 M-1/m-2).
+		List<string> horizontals = list.Select(((IElevationSource src, string name) t) => t.src.Info.Horizontal).Distinct(StringComparer.Ordinal).ToList();
+		if (horizontals.Count > 1)
 		{
-			IElevationSource item = item7.Item1;
-			string item2 = item7.Item2;
-			GridInfo info2 = item.Info;
-			if (info2.Vertical != info.Vertical && info2.Vertical.Length > 0 && info.Vertical.Length > 0)
-			{
-				throw new TerraException(Terra.Core.Messages.E202($"{item2}: {info2.Vertical} vs {info.Vertical}"));
-			}
-			if (info2.Horizontal != info.Horizontal)
-			{
-				throw new TerraException(Terra.Core.Messages.E201($"{item2}: {info2.Horizontal} vs {info.Horizontal}"));
-			}
+			throw new TerraException(PolicyMessages.E1210(horizontals.Select((string h) => (h.Length > 0) ? h : "none").ToList()));
 		}
+		List<(string system, string tile)> verticals = list.Where(((IElevationSource src, string name) t) => t.src.Info.Vertical.Length > 0).Select(((IElevationSource src, string name) t) => (t.src.Info.Vertical, t.name)).ToList();
+		if (verticals.Select(((string system, string tile) v) => v.system).Distinct(StringComparer.Ordinal).Count() > 1)
+		{
+			throw new TerraException(Terra.Core.Messages.E202(verticals, Terra.Geodesy.ModelCrs.Describe));
+		}
+		// the height system of the mosaic is the one the tiles state (a tile that states none joins it), not the one of whichever tile sorts first
+		string mosaicVertical = (verticals.Count > 0) ? verticals[0].system : info.Vertical;
 		(IElevationSource, string) tuple = list.OrderBy<(IElevationSource, string), double>(((IElevationSource src, string name) t) => t.src.Info.Step).ThenBy<(IElevationSource, string), string>(((IElevationSource src, string name) t) => t.name, StringComparer.Ordinal).First();
 		double num = ((_opt.TargetStep > 0.0) ? _opt.TargetStep : tuple.Item1.Info.Step);
 		double x = tuple.Item1.Info.X0;
@@ -152,7 +152,7 @@ public sealed class MosaicSource : IElevationSource
 		}
 		_tiles = list5;
 		_ = list4[0].Item1.Info;
-		Info = new GridInfo(num9, num10, num7, num8, num11, num12, info.NoData, info.Horizontal, info.Vertical);
+		Info = new GridInfo(num9, num10, num7, num8, num11, num12, info.NoData, info.Horizontal, mosaicVertical);
 		_meta = _tiles.Select((TilePlacement t) => (_opt.Meta == null || !_opt.Meta.TryGetValue(t.Name, out TileMeta value2)) ? TileMeta.From(t.Source.Provenance.Sidecar) : value2).ToArray();
 		int count = _tiles.Count;
 		_rule = new OverlapRule[count, count];

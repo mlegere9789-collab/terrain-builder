@@ -126,6 +126,13 @@ public static class PipelineRunner
 		return ingestResult;
 	}
 
+	/// <summary>The text of the audit row "Mosaic" when the tiles cannot be joined: the message in the language of the run, with its evidence (fix round U: the row used the English text in a French run).</summary>
+	internal static string MosaicRowText(Msg m)
+	{
+		Msg shown = MessageLocalization.Localize(m);
+		return shown.Text + ((shown.Evidence.Length > 0) ? (" (" + shown.Evidence + ")") : "");
+	}
+
 	public static (IElevationSource source, AuditReport audit, List<IDisposable> handles) Prepare(Job job, AuditOptions? ao = null, CancellationToken ct = default(CancellationToken), Action<int, int>? onSource = null)
 	{
 		AuditOptions ao2 = ao;
@@ -303,7 +310,7 @@ public static class PipelineRunner
 					catch (TerraException ex2)
 					{
 						AuditReport auditReport = Auditor.Run(auditInfos, null, ao2);
-						List<AuditItem> items = auditReport.Items.Concat(list5).Append(new AuditItem("A-07", "Mosaic", "BLOCK", ex2.Msg.Text + ((ex2.Msg.Evidence.Length > 0) ? (" (" + ex2.Msg.Evidence + ")") : ""), ex2.Msg)).ToList();
+						List<AuditItem> items = auditReport.Items.Concat(list5).Append(new AuditItem("A-07", "Mosaic", "BLOCK", MosaicRowText(ex2.Msg), ex2.Msg)).ToList();
 						return (source: null, audit: new AuditReport(items, list, auditReport.PlacementDeviation, auditReport.SeamsExact, auditReport.SeamRatioOk, auditReport.SeamDetail), handles: list3);
 					}
 				}

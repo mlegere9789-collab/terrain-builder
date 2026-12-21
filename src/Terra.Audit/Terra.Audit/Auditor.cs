@@ -69,7 +69,7 @@ public static class Auditor
 		List<string> list = source.Where((string v) => v.Length > 0).Distinct().ToList();
 		if (list.Count > 1)
 		{
-			Add("A-03", "Vertical datum", "BLOCK", Bi.T("mixed: ", "mélange : ") + string.Join(", ", list), Messages.E202(string.Join(" vs ", list)));
+			Add("A-03", "Vertical datum", "BLOCK", Bi.T("mixed: ", "mélange : ") + string.Join(", ", list), Messages.E202(ok.Where((TileInfo t) => VerticalOf(t).Length > 0).Select((TileInfo t) => (VerticalOf(t), t.Name)), ModelCrs.Describe));
 		}
 		else if (list.Count == 0 || source.Any((string v) => v.Length == 0))
 		{
@@ -411,7 +411,7 @@ public static class Auditor
 			select t.NameInfo.Zone).Distinct().ToList();
 		if (list10.Count > 1)
 		{
-			Add("A-21", "Zone and territory", "BLOCK", Bi.T("mixed zones ", "zones mélangées ") + string.Join(", ", list10), Messages.E202(string.Join(" vs ", list10)));
+			Add("A-21", "Zone and territory", "BLOCK", Bi.T("mixed zones ", "zones mélangées ") + string.Join(", ", list10), Messages.E202(ok.Where((TileInfo t) => t.NameInfo != null).Select((TileInfo t) => ("zone " + t.NameInfo.Zone, t.Name))));
 		}
 		else if (list10.Any((string z) => !z.Equals("FXX", StringComparison.OrdinalIgnoreCase)))
 		{

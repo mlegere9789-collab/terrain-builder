@@ -6702,7 +6702,7 @@
     "Terra.Tests.FixM.MosaicTests.SeamStatistics_OfAContinuousPlane_ShowTheSeamIsAsSmoothAsTheInterior",
     "Terra.Tests.FixM.MosaicTests.SeamStatistics_OfAStepAcrossTheSeam_ReportTheStepSize",
     "Terra.Tests.FixM.MosaicTests.TileMetadata_IsReadFromTheSidecarInTheDocumentedDateFormats",
-    "Terra.Tests.FixM.MosaicTests.TilesInDifferentCoordinateSystemsOrHeightSystemsAreRefused_E201_E202",
+    "Terra.Tests.FixM.MosaicTests.TilesInDifferentCoordinateSystemsOrHeightSystemsAreRefused_E1210_E202",
     "Terra.Tests.FixM.MosaicTests.TilesOnTheSameGridButOffsetBlocksStillGetTheirOwnPlace"
    ]
   },

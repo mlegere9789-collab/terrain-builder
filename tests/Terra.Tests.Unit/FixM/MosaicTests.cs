@@ -246,10 +246,10 @@ public class MosaicTests
 	// ---- refusals and statistics -----------------------------------------------------------------------------------------------------
 
 	[Fact]
-	public void TilesInDifferentCoordinateSystemsOrHeightSystemsAreRefused_E201_E202()
+	public void TilesInDifferentCoordinateSystemsOrHeightSystemsAreRefused_E1210_E202()
 	{
 		var crs = new List<(IElevationSource, string)> { (SceneTile(0, 0, 4, 4), "a"), (SceneTile(4, 0, 4, 4, crs: "EPSG:32632"), "b") };
-		Assert.Equal("E201", Assert.Throws<TerraException>(() => new MosaicSource(crs, OverlapRule.Ask)).Msg.Code);
+		Assert.Equal("E1210", Assert.Throws<TerraException>(() => new MosaicSource(crs, OverlapRule.Ask)).Msg.Code);   // fix round U: it was E201, the text of a file with no coordinate system
 		ArraySource v1 = MKit.Tile(4, 4, 0.5, MKit.X0, MKit.YTop, Scene, vertical: "EPSG:5714");
 		ArraySource v2 = MKit.Tile(4, 4, 0.5, MKit.X0 + 2.0, MKit.YTop, Scene, vertical: "EPSG:5773");
 		Assert.Equal("E202", Assert.Throws<TerraException>(() => new MosaicSource(new List<(IElevationSource, string)> { (v1, "a"), (v2, "b") }, OverlapRule.Ask)).Msg.Code);

@@ -252,6 +252,13 @@ internal static class Cli
 				Console.Error.WriteLine(Localization.T("cli.help.seeall"));
 				return 2;
 			}
+			string unknownOption = CliOptionCheck.FirstUnknown(a);
+			if (unknownOption != null)
+			{
+				Console.Error.WriteLine(CliUsageMessages.E1280(unknownOption, verb));
+				Console.Error.WriteLine(CliHelp.UsageText(verb));
+				return 2;
+			}
 			return RunVerb(a);
 		}
 		catch (TerraException ex)
@@ -614,7 +621,7 @@ internal static class Cli
 
 	private static int Golden(string[] a)
 	{
-		string text = ((a.Length > 1) ? a[1] : "golden");
+		string text = ((a.Length > 1 && !a[1].StartsWith("--", StringComparison.Ordinal)) ? a[1] : "golden");   // [folder] is optional: an option in its place is an option (it used to make a folder called "--tile-nodes")
 		int num = int.Parse(Opt(a, "--tile-nodes", "2000"), CultureInfo.InvariantCulture);
 		Directory.CreateDirectory(text);
 		Stopwatch stopwatch = Stopwatch.StartNew();
@@ -663,6 +670,28 @@ internal static class Cli
 		return 0;
 	}
 
+	/// <summary>
+	/// Where terra audit writes its HTML sheet (fix round U, QC-7 m-1): --out names a file (ends in .html or .htm) or a folder; with none the sheet goes to the current folder. The file name carries the name of the
+	/// first data file or folder, so that the audits of two data sets do not overwrite each other (1.0.0 wrote one fixed name in the temporary folder).
+	/// </summary>
+	internal static string AuditHtmlPath(string outOption, string firstSource)
+	{
+		if (outOption.EndsWith(".html", StringComparison.OrdinalIgnoreCase) || outOption.EndsWith(".htm", StringComparison.OrdinalIgnoreCase))
+		{
+			string dir = Path.GetDirectoryName(Path.GetFullPath(outOption));
+			if (!string.IsNullOrEmpty(dir))
+			{
+				Directory.CreateDirectory(dir);
+			}
+			return outOption;
+		}
+		string stem = firstSource.Length == 0 ? "" : Path.GetFileNameWithoutExtension(firstSource.TrimEnd('/', '\\'));
+		stem = new string(stem.Select((char c) => (char.IsLetterOrDigit(c) || c == '-' || c == '_' || c == '.') ? c : '_').ToArray()).Trim('.', '_');
+		string folder = (outOption.Length == 0) ? "." : outOption;
+		Directory.CreateDirectory(folder);
+		return Path.Combine(folder, (stem.Length == 0) ? "terra-audit.html" : ("terra-audit-" + stem + ".html"));
+	}
+
 	private static int Audit(string[] a)
 	{
 		Job job = new Job();
@@ -672,6 +701,10 @@ internal static class Cli
 			if (a[i] == "--masks" && i + 1 < a.Length)
 			{
 				text = a[++i];
+			}
+			else if (a[i] == "--out" && i + 1 < a.Length)
+			{
+				i++;
 			}
 			else if (a[i] == "--set" && i + 1 < a.Length)
 			{
@@ -690,6 +723,7 @@ internal static class Cli
 			}
 		}
 		OptionsCli.Apply(job, a);
+		string firstAuditSource = job.Sources.Select((JobSource x) => x.Path).FirstOrDefault() ?? "";   // before Prepare, which lists the files of a folder
 		string text2 = Opt(a, "--crs", "");
 		if (text2 != null && text2.Length > 0)
 		{
@@ -715,7 +749,7 @@ internal static class Cli
 		{
 			Console.WriteLine(item4.Line());
 		}
-		string text3 = Path.Combine(Path.GetTempPath(), "terra-audit.html");
+		string text3 = AuditHtmlPath(Opt(a, "--out", ""), firstAuditSource);
 		File.WriteAllText(text3, AuditReportWriter.ToHtml(item));
 		Console.WriteLine(text3);
 		if (!item.HasBlock)
