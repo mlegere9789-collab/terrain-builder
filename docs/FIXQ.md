@@ -10,6 +10,10 @@ Branch `fixq`, from master e9f08f7. Every finding has tests that failed before t
 | 4. Audit | FIXED | A-08 gaps (W1212), A-10 judges every seam, E1210 for tiles of different coordinate systems | `FixQAuditTests`, `Gd9Gd10Tests`, `Gd5MosaicTraps` |
 | 5. `terra do` | FIXED | every phrase of the two natural-language manuals goes through the parser (the words that are not requests are listed with their reason), all 53 operations have an English and a French example that the engine understands as that operation (five examples of the material operations did not, and were replaced), `terra help do` lists them with a one-line help | `FixQCliTests` |
 
+## Results of the last run (branch head)
+
+`tests/Terra.Tests.Unit`: 7,822 tests, 0 failed, on net8.0 and (`scripts/test-net48.sh`, the net48 builds of the libraries) 7,822, 0 failed; `Terra.Tests.Golden` 93, `Terra.Tests.Property` 28, `Terra.Tests.Rhino` (structure only) 11, 0 failed. Terrain.sln builds with 0 errors for net7.0 and net48 (the Rhino, plug-in and UI layers are compiled, not run). The tests of the new code were also run once against the registry of master: 12 of the 17 tests of the first version of `Terra.Tests.FixQ` failed there (the other 5 test code that did not exist).
+
 ## Found and fixed on the way
 
 * **The stated accuracy of the Paris variants of three datums.** `gen_registry.py` compared PROJ's answer for a prime-meridian variant in grads with a result in degrees: the stated accuracy of NTF (Paris), Tananarive (Paris) and Carthage (Paris) became 624 km, 624 km and 480 km. It is now 2 m, 3 m and 14 m / 1 m (the EPSG figures). The registry's other entries are byte for byte what the generator gave before.
