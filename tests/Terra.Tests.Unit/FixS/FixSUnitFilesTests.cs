@@ -195,4 +195,39 @@ public sealed class FixSUnitFilesTests
 		using JsonDocument d3 = JsonDocument.Parse(CityJsonWriter.ToCityJson(compound));
 		Assert.EndsWith("&2=https://www.opengis.net/def/crs/EPSG/0/6360", d3.RootElement.GetProperty("metadata").GetProperty("referenceSystem").GetString());
 	}
+
+	[Fact]
+	public void TheFootOfEveryWriterThatStatesAUnit_IsTheInternationalFoot_AndTheRhinoTablesKnowBothFeet()
+	{
+		ExportUnits f = ExportUnits.Feet;
+		Assert.Equal(Foot, f.MetersPerUnit, 15);
+		Assert.Equal("foot", f.ThreeMfUnit);
+		Assert.Equal(2, f.DxfInsUnits);          // DXF $INSUNITS 2 = feet (21 would be the US survey foot)
+		Assert.Equal(4, f.IgesUnitFlag);
+		Assert.Equal("FT", f.IgesUnitName);
+		Assert.Equal(30.48, f.FbxUnitScaleFactor, 12);   // FBX counts centimetres per unit
+		Assert.Contains("0.3048 m", f.Stamp);
+		// a written STEP file states the foot with its exact factor, not a rounded one
+		string dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "fixs-step-" + Guid.NewGuid().ToString("N"));
+		System.IO.Directory.CreateDirectory(dir);
+		try
+		{
+			var mesh = new Terra.IO.MeshData(new double[] { 0, 0, 0, 1, 0, 0, 0, 1, 0 }, new[] { 0, 1, 2 });
+			string step = System.IO.Path.Combine(dir, "t.step");
+			Terra.IO.StepFormat.Write(step, mesh, new Terra.IO.StepOptions { Units = f });
+			string text = System.IO.File.ReadAllText(step);
+			Assert.Contains("FOOT", text);
+			// the foot is stated against the millimetre: 304.8 mm (to the last digit of a double)
+			Match mm = Regex.Match(text, @"LENGTH_MEASURE\(([-0-9.eE+]+)\),#\d+\)");
+			Assert.True(mm.Success, "no length measure for the foot");
+			Assert.Equal(304.8, Num(mm.Groups[1].Value), 9);
+			Assert.DoesNotContain("304.801", text);
+		}
+		finally { try { System.IO.Directory.Delete(dir, true); } catch (System.IO.IOException) { } }
+		// the tables that turn a Rhino document's unit into metres hold both feet
+		Assert.Equal(Foot, Terra.Flora.FloraUnits.MetresPerUnit("Feet"), 15);
+		Assert.Equal(FootUs, Terra.Flora.FloraUnits.MetresPerUnit("UsSurveyFeet"), 15);
+		Assert.Equal(1.0 / Foot, CityUnitTable.ModelUnitsPerMetre("Feet", out bool assumed), 12);
+		Assert.False(assumed);
+	}
 }

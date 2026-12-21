@@ -210,7 +210,7 @@ public static class WktCrs
 		WktNode wktNode3 = geo.Child("PRIMEM", "PRIMEMERIDIAN") ?? wktNode?.Child("PRIMEM", "PRIMEMERIDIAN");
 		if (wktNode3 != null)
 		{
-			// WKT1 as GDAL, PROJ and ESRI write it states the prime meridian in DEGREES whatever the unit of the geographic system (a grad system has PRIMEM["Paris",2.33722917]); WKT2 gives its own unit
+			// WKT1 as GDAL, PROJ and ESRI write it states the prime meridian in DEGREES whatever the unit of the geographic system (a system in grads has PRIMEM[name,2.33722917]: degrees); WKT2 gives its own unit
 			double pmDefault = geo.Name.Equals("GEOGCS", StringComparison.OrdinalIgnoreCase) ? 1.0 : angleUnitDeg;
 			primeMeridianDeg = wktNode3.Number(1).GetValueOrDefault() * AngleUnitDeg(wktNode3, pmDefault);
 		}

@@ -1,6 +1,6 @@
 # Fix round S: the independent any-place matrix (QC-11)
 
-Source: `/home/user/audits/QC-11.md` (an independent reviewer ran 64 synthetic sites on every continent through the built `terra`). Every finding below ends FIXED with a test that failed before the change and passes after it, or DISPUTED with evidence. The Rhino layer is compile-only here: the steps CO-90 to CO-92 of `docs/RHINO_VERIFICATION.md` are the owner's.
+Source: the QC-11 report (an independent reviewer ran 64 synthetic sites on every continent through the built `terra`). Every finding below ends FIXED with a test that failed before the change and passes after it, or DISPUTED with evidence. The Rhino layer is compile-only here: the steps CO-90 to CO-92 of `docs/RHINO_VERIFICATION.md` are the owner's.
 
 | Finding | Result | What was wrong | Test (all in `tests/Terra.Tests.Unit/FixS`) |
 |---|---|---|---|

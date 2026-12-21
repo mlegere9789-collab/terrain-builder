@@ -371,7 +371,7 @@ public static class CrsIdentify
 
 	/// <summary>
 	/// The one registry system of this name when no definition could be compared: the unit and the ellipsoid agree, and (when it is the same projection method) the parameters do. A projection that the registry writes in another form
-	/// (the Swiss oblique Mercator as a Hotine one, a Lambert azimuthal on the authalic sphere, a grid counted from the Paris meridian, the Mercator of the web) is told by its name. Null when the name is ambiguous or anything disagrees.
+	/// (an oblique Mercator written as a Hotine one, an azimuthal equal-area system on the authalic sphere, a grid counted from a prime meridian other than Greenwich, the Mercator of the web) is told by its name. Null when the name is ambiguous or anything disagrees.
 	/// </summary>
 	private static string? NameOnly(ProjectedCrs wanted, IReadOnlyList<string> byName)
 	{
