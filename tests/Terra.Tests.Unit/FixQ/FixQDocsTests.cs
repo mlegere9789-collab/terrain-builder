@@ -89,7 +89,7 @@ public sealed class FixQDocsTests
 	{
 		string diffs = Read("tests/Terra.Tests.Differential/IntentionalDiffs.md");
 		Assert.Contains("Fix round Q", diffs);
-		foreach (string must in new[] { "run(s)", "A-08", "E1210", "exit code 2", "terra help do", "SupportedMethods" })
+		foreach (string must in new[] { "run(s)", "A-08", "E1210", "Exit code 2", "terra help do", "SupportedMethods" })
 		{
 			Assert.Contains(must, diffs);
 		}
