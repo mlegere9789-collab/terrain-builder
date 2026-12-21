@@ -226,7 +226,7 @@ public static class DatumNotes
 		bool ignVertical = v == "EPSG:5720" || v == "5720" || v == "EPSG:5721" || v == "5721" || v.Contains("IGN69") || v.Contains("IGN78");
 		// a conversion counts as French only with the grid that comes with Terra (RAF20, RAC23); with a grid the person gave, for any place, only the stated systems are named
 		string model = (c.Model ?? "").Trim().ToUpperInvariant();
-		bool shippedModel = model.Length == 0 || model.StartsWith("RAF", System.StringComparison.Ordinal) || model.StartsWith("RAC", System.StringComparison.Ordinal);
+		bool shippedModel = model.StartsWith("RAF", System.StringComparison.Ordinal) || model.StartsWith("RAC", System.StringComparison.Ordinal);
 		return ignVertical || ((c.Mode == HeightMode.EllipsoidalToIgn69 || c.Mode == HeightMode.Ign69ToEllipsoidal) && shippedModel);
 	}
 
@@ -238,7 +238,7 @@ public static class DatumNotes
 		string horiz = string.IsNullOrWhiteSpace(c.Horizontal) ? "" : c.Horizontal.Trim();
 		if (french)
 		{
-			list.Add(vert.Length > 0 ? "Les altitudes de ce modèle sont celles des fichiers source, dans le système vertical " + vert + " ; le module ne les convertit pas." : "Les altitudes de ce modèle sont celles des fichiers source ; leur référence verticale n'est pas indiquée dans les données et le module ne les convertit pas.");
+			list.Add(Conversion(true, c, vert) ?? (vert.Length > 0 ? "Les altitudes de ce modèle sont celles des fichiers source, dans le système vertical " + vert + " ; le module ne les convertit pas." : "Les altitudes de ce modèle sont celles des fichiers source ; leur référence verticale n'est pas indiquée dans les données et le module ne les convertit pas."));
 			list.Add("Un récepteur GNSS donne une hauteur ellipsoïdale h (au-dessus de l'ellipsoïde WGS 84 / GRS 80). L'altitude H au-dessus du géoïde s'en déduit par H = h − N, où N est l'ondulation du géoïde donnée par le modèle national ou mondial : confondre une hauteur ellipsoïdale et une altitude peut fausser les cotes de plusieurs dizaines de mètres.");
 			list.Add(horiz.Length > 0 ? "Les coordonnées planimétriques sont dans le système " + horiz + " ; le module les convertit en latitude et longitude avec sa bibliothèque de systèmes de coordonnées (les changements de datum sont listés par 'terra crs info')." : "Le système de coordonnées planimétriques n'est pas indiqué ; le module refuse de le deviner (erreur E201).");
 			if (c.Offset != 0.0)
@@ -252,7 +252,7 @@ public static class DatumNotes
 		}
 		else
 		{
-			list.Add(vert.Length > 0 ? "Heights in this model are those of the source files, in the vertical system " + vert + "; the plug-in does not convert them." : "Heights in this model are those of the source files; their vertical reference is not stated in the data and the plug-in does not convert them.");
+			list.Add(Conversion(false, c, vert) ?? (vert.Length > 0 ? "Heights in this model are those of the source files, in the vertical system " + vert + "; the plug-in does not convert them." : "Heights in this model are those of the source files; their vertical reference is not stated in the data and the plug-in does not convert them."));
 			list.Add("A GNSS receiver reports an ellipsoidal height h (above the WGS 84 / GRS 80 ellipsoid). The altitude H above the geoid follows from H = h − N, where N is the geoid undulation given by the national or global model: mistaking an ellipsoidal height for an altitude can be wrong by tens of metres.");
 			list.Add(horiz.Length > 0 ? "Horizontal coordinates are in " + horiz + "; the plug-in converts positions to latitude and longitude through its coordinate reference system library (datum shifts are listed by 'terra crs info')." : "The horizontal coordinate system is not stated; the plug-in refuses to guess it (error E201).");
 			if (c.Offset != 0.0)
@@ -265,6 +265,43 @@ public static class DatumNotes
 			}
 		}
 		return list;
+	}
+
+	/// <summary>The paragraph for a height conversion done with the model named in the context (any place); null when none was done.</summary>
+	private static string? Conversion(bool french, DatumContext c, string vert)
+	{
+		if (c.Mode != HeightMode.EllipsoidalToIgn69 && c.Mode != HeightMode.Ign69ToEllipsoidal)
+		{
+			return null;
+		}
+		bool toOrtho = c.Mode == HeightMode.EllipsoidalToIgn69;
+		string model = string.IsNullOrWhiteSpace(c.Model) ? (french ? "du lieu" : "of the place") : c.Model.Trim();
+		string range = "";
+		if (c.SeparationMin.HasValue && c.SeparationMax.HasValue)
+		{
+			string a = c.SeparationMin.Value.ToString("0.###", CultureInfo.InvariantCulture);
+			string b = c.SeparationMax.Value.ToString("0.###", CultureInfo.InvariantCulture);
+			range = french ? ", N de " + a + " à " + b + " m sur la zone" : ", N from " + a + " to " + b + " m over the area";
+		}
+		bool world = model.StartsWith("EGM96", System.StringComparison.OrdinalIgnoreCase);
+		string text;
+		if (french)
+		{
+			text = (toOrtho ? "Dans ce modèle, les hauteurs des fichiers source ont été traitées comme des hauteurs ellipsoïdales puis converties en altitudes au-dessus du géoïde avec le modèle " + model + " (H = h − N, nœud par nœud" + range + ")." : "Dans ce modèle, les altitudes des fichiers source (au-dessus du géoïde) ont été converties en hauteurs ellipsoïdales avec le modèle " + model + " (h = H + N, nœud par nœud" + range + "). Les cotes ne sont plus des altitudes.");
+			if (world)
+			{
+				text += " EGM96 est un modèle mondial livré avec le module : sa précision est de l'ordre de 0,5 à 1 m ; un modèle national, quand il existe, est plus précis.";
+			}
+		}
+		else
+		{
+			text = (toOrtho ? "In this model the heights of the source files were treated as ellipsoidal and converted to heights above the geoid with the " + model + " model (H = h − N, node by node" + range + ")." : "In this model the heights above the geoid of the source files were converted to ellipsoidal heights with the " + model + " model (h = H + N, node by node" + range + "). Heights are no longer altitudes.");
+			if (world)
+			{
+				text += " EGM96 is a world model that comes with the plug-in: its accuracy is about 0.5 to 1 m; a national model, where one exists, is more accurate.";
+			}
+		}
+		return text;
 	}
 
 	public static string Text(string lang, DatumContext? context = null, string style = "report")

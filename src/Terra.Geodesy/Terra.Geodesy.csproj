@@ -13,6 +13,8 @@
     <EmbeddedResource Include="fr_ign_RAF20.tif" LogicalName="fr_ign_RAF20.tif" />
     <EmbeddedResource Include="fr_ign_RAC23.tif" LogicalName="fr_ign_RAC23.tif" />
     <EmbeddedResource Include="fr_ign_gr3df97a.tif" LogicalName="fr_ign_gr3df97a.tif" />
+    <EmbeddedResource Include="world_nga_EGM96_15.tif" LogicalName="world_nga_EGM96_15.tif" />
+    <EmbeddedResource Include="geoid_catalog.tsv.gz" LogicalName="geoid_catalog.tsv.gz" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Terra.Core/Terra.Core.csproj" />

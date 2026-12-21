@@ -624,8 +624,8 @@ public static class PipelineRunner
 			}
 			ModelCrs.RequireNamed(elevationSource.Info.Horizontal);
 			string horizontal = elevationSource.Info.Horizontal;
-			// the altitudes that are converted to ellipsoidal heights are IGN69 ones only with the grid that comes with Terra; with a grid the person gives, they are the height system the data state
-			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? ((applied.Converted != null && !HeightGrid.IsShipped(applied.Converted.Model.Name)) ? statedVertical : "EPSG:5720") : elevationSource.Info.Vertical);
+			// the heights that are converted to ellipsoidal ones are those of the height system of the model that served the place (a national model or the world geoid that come with Terra); with a grid the person gives, the height system the data state
+			string vertical = ((job2.Height.Mode == HeightMode.Ign69ToEllipsoidal) ? ((applied.Converted != null) ? (HeightGrid.IsShipped(applied.Converted.Model.Name) ? applied.Converted.Model.VerticalCrsId : statedVertical) : statedVertical) : elevationSource.Info.Vertical);
 			HeightMode mode = job2.Height.Mode;
 			double offset = job2.Height.Offset;
 			string model = applied.Converted?.Model.Name;

@@ -34,22 +34,41 @@ public static class HeightHandling
 		// a grid file the user gives serves any place and any height system: nothing French is assumed with it
 		bool userGrid = o.Grid.Length > 0 && File.Exists(o.Grid);
 		string stated = source.Info.Vertical ?? "";
-		string text3 = (stated.Length == 0) ? (userGrid ? "" : "EPSG:5720") : stated;
-		bool isFrench = text3 == "EPSG:5720" || text3 == "EPSG:5721";
-		// a height model that was registered for the stated height system (HeightModels.Register: a grid the person gave) serves it like a grid file
-		bool registered = stated.Length > 0 && !isFrench && HeightModels.TryFind(stated) != null;
-		if (o.Mode == HeightMode.EllipsoidalToIgn69 && !isFrench && !userGrid && !registered)
-		{
-			text3 = "EPSG:5720";
-		}
-		if (o.Mode == HeightMode.Ign69ToEllipsoidal && !isFrench && !userGrid && !registered)
-		{
-			throw new TerraException(GeodesyMessages.E342(Bi.T("the source height system '" + text3 + "' has no conversion grid that comes with Terra (they serve EPSG:5720, IGN69 mainland France, and EPSG:5721, IGN78 Corsica)", "le système altimétrique source '" + text3 + "' n'a pas de grille de conversion livrée avec Terra (elles servent EPSG:5720, IGN69 France métropolitaine, et EPSG:5721, IGN78 Corse)")));
-		}
+		string text3 = stated;
 		IHeightModel heightModel;
 		try
 		{
-			heightModel = ((o.Grid.Length == 0) ? HeightModels.Find(text3) : ((!File.Exists(o.Grid)) ? (HeightGrid.TryLoadDefault(o.Grid) ?? throw new CrsException("grid '" + o.Grid + "' not found")) : HeightGrid.FromFile(o.Grid, text3)));
+			if (o.Grid.Length > 0)
+			{
+				if (userGrid)
+				{
+					heightModel = HeightGrid.FromFile(o.Grid, text3);
+				}
+				else
+				{
+					// the name of a model: one that comes with Terra (RAF20, RAC23, EGM96), or the file name of a grid of the catalogue that was downloaded earlier
+					heightModel = HeightGrid.TryLoadDefault(o.Grid) ?? NamedCatalogueGrid(o.Grid) ?? throw new CrsException("grid '" + o.Grid + "' not found");
+					text3 = heightModel.VerticalCrsId;
+				}
+			}
+			else if (stated.Length > 0)
+			{
+				// the data state their height system: the model of that system (a registered one, one that comes with Terra, one downloaded earlier, or the world geoid for EPSG:5773)
+				(double Lon, double Lat)? where = PlaceOf(source.Info, aoi);
+				IHeightModel known = where.HasValue ? (HeightMethods.TryModel(stated, where.Value.Lon, where.Value.Lat)) : HeightModels.TryFind(stated);
+				if (known == null)
+				{
+					throw new TerraException(GeodesyMessages.E342(NoModelText(stated, where)));
+				}
+				heightModel = known;
+			}
+			else
+			{
+				// no height system stated: the PLACE decides (the national model that comes with Terra where one serves the country, otherwise the world geoid EGM96); no country is a default
+				(double Lon, double Lat)? at = PlaceOf(source.Info, aoi);
+				heightModel = at.HasValue ? HeightModels.ForPlace(at.Value.Lon, at.Value.Lat) : HeightModels.World;
+				text3 = heightModel.VerticalCrsId;
+			}
 		}
 		catch (CrsException ex)
 		{
@@ -62,14 +81,76 @@ public static class HeightHandling
 		bool flag = o.Mode == HeightMode.EllipsoidalToIgn69;
 		ConvertedElevationSource convertedElevationSource = new ConvertedElevationSource(source, heightModel, flag, flag ? text3 : "EPSG:9781");
 		RequireCoverage(convertedElevationSource, heightModel, source.Info, aoi);
-		string system = (text3 == "EPSG:5721") ? "IGN78 (Corsica)" : ((text3 == "EPSG:5720") ? "IGN69" : "normal");
-		string text4 = (flag ? ("ellipsoidal heights converted to " + system + " altitudes") : (system + " altitudes converted to ellipsoidal heights")) + $" with {heightModel.Name} (N from {convertedElevationSource.SeparationRange.Min.ToString("0.000", CultureInfo.InvariantCulture)} to {convertedElevationSource.SeparationRange.Max.ToString("0.000", CultureInfo.InvariantCulture)} m over the data){text}";
+		string system = (text3 == "EPSG:5721") ? "IGN78 (Corsica)" : ((text3 == "EPSG:5720") ? "IGN69" : ((text3 == HeightModels.WorldVerticalCrsId) ? "EGM96" : "orthometric"));
+		string stand = (stated.Length > 0 && !userGrid && heightModel.VerticalCrsId != stated) ? (" - an approximation of " + stated + ": the model gives " + heightModel.VerticalCrsId + ", the two differ by decimetres to more than a metre") : "";
+		string text4 = (flag ? ("ellipsoidal heights converted to " + system + " altitudes") : (system + " altitudes converted to ellipsoidal heights")) + $" with {heightModel.Name} (N from {convertedElevationSource.SeparationRange.Min.ToString("0.000", CultureInfo.InvariantCulture)} to {convertedElevationSource.SeparationRange.Max.ToString("0.000", CultureInfo.InvariantCulture)} m over the data){stand}{text}";
 		if (convertedElevationSource.SeparationRange.Max - convertedElevationSource.SeparationRange.Min > 0.001)
 		{
 			list.Add(GeodesyMessages.W342(convertedElevationSource.SeparationRange.Max - convertedElevationSource.SeparationRange.Min, heightModel.Name));
 		}
 		list.Add(GeodesyMessages.I341(text4));
 		return new Applied(convertedElevationSource, o.Offset, text4, list, convertedElevationSource);
+	}
+
+	private static IHeightModel NamedCatalogueGrid(string name)
+	{
+		GeoidGrid g = GeoidCatalog.ByFile(name);
+		if (g == null)
+		{
+			return null;
+		}
+		HeightGrid hg = GeoidStore.TryLoad(g);
+		if (hg == null)
+		{
+			throw new CrsException(Bi.T("the grid " + g.File + " (" + MegaBytes(g.Bytes) + " MB, " + g.VerticalName + ") has not been downloaded: it comes from " + GeoidStore.Host + " and is fetched only with your consent (terra grids get " + g.File + " --online, or the Height conversion grid setting in Rhino)", "la grille " + g.File + " (" + MegaBytes(g.Bytes) + " Mo, " + g.VerticalName + ") n'a pas été téléchargée : elle vient de " + GeoidStore.Host + " et n'est récupérée qu'avec votre accord (terra grids get " + g.File + " --online, ou le réglage Grille de conversion des hauteurs dans Rhino)"));
+		}
+		return hg;
+	}
+
+	private static string MegaBytes(long bytes)
+	{
+		return (bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture);
+	}
+
+	/// <summary>The text of E342 when the stated height system has no model that is ready: what is known for the place, what a download would add, what else can be done.</summary>
+	private static string NoModelText(string stated, (double Lon, double Lat)? where)
+	{
+		string tail = Bi.T("Other ways: state the height system EPSG:5773 if the heights are EGM96 ones, give a grid file of your own (Height conversion grid), choose EGM96 in that setting as an approximation of this system (decimetres to more than a metre of error), or keep the heights as supplied.", "Autres possibilités : indiquez le système EPSG:5773 si les altitudes sont des altitudes EGM96, donnez votre propre fichier de grille (Grille de conversion des hauteurs), choisissez EGM96 dans ce réglage comme approximation de ce système (erreur de quelques décimètres à plus d'un mètre), ou gardez les hauteurs telles que fournies.");
+		if (where.HasValue)
+		{
+			HeightMethod m = HeightMethods.Resolve(stated, where.Value.Lon, where.Value.Lat);
+			if (m != null && m.Grid != null)
+			{
+				return Bi.T("the height system '" + stated + "' has no model ready, but the grid " + m.Grid.File + " (" + MegaBytes(m.Grid.Bytes) + " MB, " + m.AccuracyText + ", " + m.Grid.Country + ") covers this place and can be downloaded from " + GeoidStore.Host + " with your consent: terra grids get " + m.Grid.File + " --online. " + tail,
+					"le système altimétrique '" + stated + "' n'a pas de modèle prêt, mais la grille " + m.Grid.File + " (" + MegaBytes(m.Grid.Bytes) + " Mo, " + m.AccuracyIn(true) + ", " + m.Grid.Country + ") couvre ce lieu et peut être téléchargée depuis " + GeoidStore.Host + " avec votre accord : terra grids get " + m.Grid.File + " --online. " + tail);
+			}
+		}
+		return Bi.T("the height system '" + stated + "' has no conversion grid that comes with Terra (they serve EPSG:5720, IGN69 mainland France, EPSG:5721, IGN78 Corsica, and EPSG:5773, EGM96, the world geoid) and none is known for this place in the catalogue of the PROJ-data distribution. " + tail,
+			"le système altimétrique '" + stated + "' n'a pas de grille de conversion livrée avec Terra (elles servent EPSG:5720, IGN69 France métropolitaine, EPSG:5721, IGN78 Corse, et EPSG:5773, EGM96, le géoïde mondial) et aucune n'est connue pour ce lieu dans le catalogue de la distribution PROJ-data. " + tail);
+	}
+
+	/// <summary>Longitude and latitude of the middle of the area (the part of it on the data), or null when the coordinate system of the data is not named.</summary>
+	private static (double Lon, double Lat)? PlaceOf(GridInfo info, Aoi? aoi)
+	{
+		double x0 = Math.Min(info.X(0), info.X(info.Cols - 1));
+		double x1 = Math.Max(info.X(0), info.X(info.Cols - 1));
+		double y0 = Math.Min(info.Y(0), info.Y(info.Rows - 1));
+		double y1 = Math.Max(info.Y(0), info.Y(info.Rows - 1));
+		if (aoi != null && Math.Max(x0, aoi.XMin) <= Math.Min(x1, aoi.XMax) && Math.Max(y0, aoi.YMin) <= Math.Min(y1, aoi.YMax))
+		{
+			x0 = Math.Max(x0, aoi.XMin);
+			x1 = Math.Min(x1, aoi.XMax);
+			y0 = Math.Max(y0, aoi.YMin);
+			y1 = Math.Min(y1, aoi.YMax);
+		}
+		try
+		{
+			return ModelCrs.ToLonLat(info.Horizontal, (x0 + x1) / 2.0, (y0 + y1) / 2.0);
+		}
+		catch (Exception ex) when (ex is CrsException || ex is ArgumentException || ex is TerraException)
+		{
+			return null;
+		}
 	}
 
 	/// <summary>

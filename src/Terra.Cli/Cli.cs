@@ -334,6 +334,9 @@ internal static class Cli
 			case "height":
 				result = GeoCli.Height(a);
 				break;
+			case "grids":
+				result = GridsCli.Run(a);
+				break;
 			case "datumnotes":
 				result = GeoCli.DatumNotesCmd(a);
 				break;
