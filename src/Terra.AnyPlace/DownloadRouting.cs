@@ -21,13 +21,13 @@ public static class DownloadRouting
 		problem = null;
 		if (job == null || job.Aoi == null)
 		{
-			problem = new Msg("E130", Severity.Block, "No area of interest in the job.", "", "Choose an area first.");
+			problem = Messages.E130("no area of interest in the job");
 			return null;
 		}
 		string crs = (job.Place.Crs ?? "").Trim();
 		if (crs.Length == 0)
 		{
-			problem = new Msg("E201", Severity.Block, "The coordinate system of the area is not named, so the provider of the place cannot be chosen.", "", "Name it in 'Coordinate system you name for the model', or use Find data for a place anywhere on Earth.");
+			problem = Messages.E201("the provider of the place cannot be chosen without it");
 			return null;
 		}
 		try
@@ -39,7 +39,7 @@ public static class DownloadRouting
 		}
 		catch (Exception ex) when (ex is CrsException || ex is ArgumentException || ex is TerraException)
 		{
-			problem = new Msg("E201", Severity.Block, "The coordinate system of the area cannot be used.", crs + ": " + ex.Message, "Name a coordinate system of the registry (terra crs find), or use Find data for a place anywhere on Earth.");
+			problem = Messages.E201(crs + ": " + ex.Message);
 			return null;
 		}
 	}

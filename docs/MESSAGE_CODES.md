@@ -22,6 +22,7 @@ Texts live in `src/Terra.Core/Terra.Strings.Strings.en.json` and `.fr.json` as `
 | 1110-1119 | Terra.Intent | M4 natural language: 1110-1119 used |
 | 1120-1139 | Terra.Core, Terra.IO, Terra.Pipeline | audit-fix round (shared by the base libraries): I1120, E1121, W1122, E1124, E1125 used, the rest reserved |
 | 1150-1169 | Terra.Audit, Terra.Core, Terra.Render, Terra.Pipeline, Terra.IO, Terra.Cli, Terra.Flora, Terra.Plants | QC-3 fix round (fix agent F): see the last section |
+| 1190-1209 | Terra.Env | fix round O (fix agent O): I1190, W1191, W1192 used (automatic site data fetch), the rest reserved |
 | 1300-1319 | Terra.Materials | M-materials: 1300-1314 used, 1315-1319 reserved |
 | 1320-1339 | Terra.Figures | M-figures: 1320-1324 and 1330-1336 used, 1337-1339 reserved |
 | 1380-1409 | Terra.Flora | M-flora: 1380-1389 (errors), 1390-1398 (warnings), 1399-1404 (information) used, E1405 (latitude not known), I1406 and I1407 (leaf calendar of the tropics) used, 1408-1409 reserved |
@@ -552,3 +553,13 @@ No message code was added. What changed in existing ones:
 - E201 is also what `terra aoi import` and `terra aoi area add --file` say when no model coordinate system is named (`--model-crs`, or a job that names it).
 
 Package check findings (not message codes): P14 (error) a package without a `LICENSE` file; F10 (note) what the bundle of `terra.exe` holds; F11 (error) a native binary inside that bundle.
+
+## 1190-1209 fix round O (fix agent O)
+
+| Code | Severity | Meaning | Where |
+|---|---|---|---|
+| I1190 | Info | Site data is fetched automatically after the build for the place; the setting `Env.AutoFetch` is on and the internet was allowed | `EnvAutoMessages`, `EnvAutoRun` |
+| W1191 | Warn | Site data was not fetched after the build: the model has no known place | `EnvAutoFetch.Decide` |
+| W1192 | Warn | The automatic site data fetch stopped with an error; the model is not affected | `EnvAutoRun` |
+
+No other new code: the height conversion (G-03) keeps E342, the download routing keeps E130 and E201, the live preview of the render uses the existing 1080-1099 texts.

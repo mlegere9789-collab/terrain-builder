@@ -2058,6 +2058,11 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	public Action<bool>? OnlineDataSet { get; set; }
 
+	/// <summary>The stored "Fetch site data automatically" setting (off until the person agrees), read and written by the plug-in.</summary>
+	public Func<bool>? AutoFetchGet { get; set; }
+
+	public Action<bool>? AutoFetchSet { get; set; }
+
 	private FindDataBlock MakeFindDataBlock()
 	{
 		FindDataBlock block = new FindDataBlock(() => OnlineDataGet?.Invoke() ?? false, delegate(bool on)
@@ -2070,7 +2075,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}, delegate
 		{
 			Finish(WizardAction.Download);
-		});
+		}, AutoFetchGet == null ? null : (() => AutoFetchGet() ), AutoFetchSet == null ? null : (Action<bool>)(on => AutoFetchSet(on)));
 		_findBlocks.Add(block);
 		return block;
 	}

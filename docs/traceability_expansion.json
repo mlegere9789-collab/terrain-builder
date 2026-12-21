@@ -6576,6 +6576,31 @@
     "Terra.Tests.FixO.WorldMatrixTests.EveryPlaceRunsThroughAuditBuildVerifyExportAndTheHeightModes",
     "Terra.Tests.FixO.WorldMatrixTests.TheMatrixHoldsTwentySixPlacesInTwentyThreeCoordinateSystemsAndTwelveHeightSystems"
    ]
+  },
+  {
+   "id": "FFIXO-09",
+   "module": "FIX-O",
+   "feature": "M3.a: the climate zone offline comes from a bundled Koppen-Geiger world map (Rubel et al. 2016, 0.5 degree, BSD-3) by place; Valparaiso is Csb, open sea is unknown, nothing is guessed from the latitude; licence and limits recorded",
+   "tests": [
+    "Terra.Tests.FixO.KoppenMapTests.ASiteIsClassifiedByWhereItIs",
+    "Terra.Tests.FixO.KoppenMapTests.TheDocumentsRecordTheMapItsLicenceAndItsLimits",
+    "Terra.Tests.FixO.KoppenMapTests.TheLatitudeOnlyGuessIsGoneFromTheSiteReportAndTheOpenSeaIsUnknown",
+    "Terra.Tests.FixO.KoppenMapTests.TheMapHasTheNamesOfEveryClassAndLandAndSeaInPlausibleShares"
+   ]
+  },
+  {
+   "id": "FFIXO-10",
+   "module": "FIX-O",
+   "feature": "ADD8/M3.a: site data fetched automatically after a build only after the person agrees once (remembered, visible and revocable in Settings and in the wizard, EN+FR); never offline, after a failed build or without a place; once per site per session",
+   "tests": [
+    "Terra.Tests.FixO.EnvAutoFetchTests.NoAndNotNowAreRespectedAndRevokingSwitchesBothOff",
+    "Terra.Tests.FixO.EnvAutoFetchTests.NothingHappensUntilThePersonSwitchesItOnAndTheDefaultIsOff",
+    "Terra.Tests.FixO.EnvAutoFetchTests.OfflineModeAFailedBuildAndAMissingPlaceNeverFetch",
+    "Terra.Tests.FixO.EnvAutoFetchTests.SwitchedOnWithoutThePermissionItAsksOnceAndAYesRemembersBothSettings",
+    "Terra.Tests.FixO.EnvAutoFetchTests.TheRunOptionsAreACopyThatDoesNotOpenTheBrowserAndLeavesThePersonsOptionsAlone",
+    "Terra.Tests.FixO.EnvAutoFetchTests.TheSameSiteIsFetchedOncePerSessionAndAgainWhenTheSiteOrTheTopicsChange",
+    "Terra.Tests.FixO.EnvAutoFetchTests.TheSettingsMessagesAndTheWizardAreWiredInBothLanguages"
+   ]
   }
  ]
 }

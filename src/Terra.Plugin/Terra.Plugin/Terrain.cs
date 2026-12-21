@@ -251,6 +251,21 @@ public sealed class Terrain : TerraCommand
 					{
 						AnyPlaceSettings.OnlineData = on;
 					},
+					AutoFetchGet = () => TerraPlugin.Instance.LoadDefaults().Env.AutoFetch,
+					AutoFetchSet = delegate(bool on)
+					{
+						// switching on is the person's own act in the wizard; the internet permission is asked once, after the first build (EnvAutoRun)
+						Job defaults = TerraPlugin.Instance.LoadDefaults();
+						if (on)
+						{
+							defaults.Env.AutoFetch = true;
+						}
+						else
+						{
+							Terra.Env.EnvAutoFetch.Decline(defaults.Env);
+						}
+						TerraPlugin.Instance.SaveDefaults(defaults);
+					},
 					RecentTouched = delegate(string p, bool isJob)
 					{
 						recents.Touch(p, isJob ? RecentKind.Job : RecentKind.Folder);

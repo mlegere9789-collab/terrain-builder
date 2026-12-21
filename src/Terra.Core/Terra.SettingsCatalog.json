@@ -11339,6 +11339,39 @@
    }
   },
   {
+   "path": "Env.AutoFetch",
+   "step": "Build",
+   "tier": "common",
+   "en": {
+    "label": "Fetch site data automatically",
+    "tip": "After each successful build, fetch the site data (time zone, weather, climate, soil, hazards) and write the site report without running TerrainReport. Off until you agree: switching it on asks once, and it needs Allow the internet for site data. Only the rounded coordinates of the site are sent. Work offline overrides it.",
+    "keywords": [
+     "automatic",
+     "site data",
+     "after build",
+     "report",
+     "weather",
+     "soil",
+     "climate",
+     "internet"
+    ]
+   },
+   "fr": {
+    "label": "Récupérer les données du site automatiquement",
+    "tip": "Après chaque construction réussie, récupère les données du site (fuseau horaire, météo, climat, sol, risques) et écrit le rapport de site sans lancer TerrainReport. Désactivé tant que vous n'êtes pas d'accord : l'activer demande une fois, et cela nécessite Autoriser Internet pour les données du site. Seules les coordonnées arrondies du site sont envoyées. Travailler hors ligne l'emporte.",
+    "keywords": [
+     "automatique",
+     "données du site",
+     "après construction",
+     "rapport",
+     "météo",
+     "sol",
+     "climat",
+     "internet"
+    ]
+   }
+  },
+  {
    "path": "Env.OfflineMode",
    "step": "Build",
    "tier": "common",
