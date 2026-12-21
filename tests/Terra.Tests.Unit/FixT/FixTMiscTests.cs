@@ -331,28 +331,29 @@ public sealed class FixTMiscTests
 	[Fact]
 	public void TheFrenchListOfHeightMethodsUsesFrenchNumbersCountriesAndNames()
 	{
-		bool old = Localization.French;
+		string dir = Path.Combine(Path.GetTempPath(), "terra-fixt-grids-cli-" + Guid.NewGuid().ToString("N"));
+		Directory.CreateDirectory(dir);
 		try
 		{
-			Localization.French = true;
-			IReadOnlyList<string> fr = global::GridsCli.ListLines(5.12, 52.09, true);
-			string all = string.Join("\n", fr);
 			// the Netherlands: a national grid that needs a download, sizes with a decimal comma, the country and the system in French
+			var fr = Terra.Tests.FixK.KTestKit.RunTerra(dir, "grids", "list", "--lon", "5.12", "--lat", "52.09", "--lang", "fr");
+			Assert.Equal(0, fr.Code);
+			string all = fr.Out;
 			Assert.Matches(@"\d+,\d Mo", all);
 			Assert.DoesNotMatch(@"\d+\.\d Mo", all);
 			Assert.Contains("(Pays-Bas)", all);
 			Assert.Contains("altitude NAP", all);
 			Assert.DoesNotContain("(Netherlands)", all);
 			Assert.DoesNotContain("NAP height", all);
-			IReadOnlyList<string> en = global::GridsCli.ListLines(5.12, 52.09, false);
-			string allEn = string.Join("\n", en);
-			Assert.Contains("(Netherlands)", allEn);
-			Assert.Contains("NAP height", allEn);
-			Assert.Matches(@"\d+\.\d MB", allEn);
+			var en = Terra.Tests.FixK.KTestKit.RunTerra(dir, "grids", "list", "--lon", "5.12", "--lat", "52.09");
+			Assert.Equal(0, en.Code);
+			Assert.Contains("(Netherlands)", en.Out);
+			Assert.Contains("NAP height", en.Out);
+			Assert.Matches(@"\d+\.\d MB", en.Out);
 		}
 		finally
 		{
-			Localization.French = old;
+			try { Directory.Delete(dir, true); } catch (IOException) { }
 		}
 	}
 
