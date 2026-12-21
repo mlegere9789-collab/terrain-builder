@@ -23,6 +23,15 @@ Branch `fixt`, from master 1e19480 (and merged with master at the head of fix ro
 | QC10-17 release.yml | FIXED (not run) | no secret in the environment of the job; the key files only to "Prepare the key", the password, alias and key store name only to "Build, sign and package", inside which `scripts/package.sh` runs every dotnet process without them (`nosecrets`); the four actions are pinned by commit (`actions/checkout` 11bd719 = v4.2.2, `setup-dotnet` 67a3573 = v4.3.1, `setup-java` c5195ef = v4.7.1, `upload-artifact` ea165f8 = v4.6.2: found with `git ls-remote`); `persist-credentials: false`. The workflow has never run on GitHub | `FixTDocsTests.TheReleaseWorkflowGivesEachSecretToOneStepAndPinsEveryActionByCommit` |
 | QC10-18 layer hide | FIXED (compile-only) | `ILayerIntentHostDetail` reports the layers that `Layers.Modify` refused; the answer names the current layer and says to make another current, in English and French; CO-95 also asks the owner whether Back then Build again duplicates the terrain | `FixTMiscTests.HidingTheCurrentLayerSaysWhichLayerWasNotHiddenAndWhyInBothLanguages`, `TheRhinoHostReportsTheLayersThatLayersModifyRefused`; CO-95 |
 
+## Results
+
+* `Terrain.sln` builds with 0 errors for net7.0 and net48 (the Rhino, plug-in and UI layers are compiled, not run).
+* `Terra.Tests.Unit` on net8.0, last full run: **8,234 tests, 8,230 passed, 1 skipped (the jsign test: no jar), 3 failed**. Two of the three are the numbering guards of the owner steps: this branch has CO-93 to CO-95 and not CO-90 to CO-92, which fix round S adds, so block 90 has a hole until S is merged (the same guard fails in `Terra.Tests.Rhino`: 10 passed, 1 failed). In a scratch merge of this branch with the head of fix round S (80f5d14), those and 1,166 other tests (`FixT`, `FixS`, `FixO`, `Ux`, `Global`, the traceability gates, `Geodesy`, `Height`) pass: 1,168 of 1,168. The third failure was the path of the review named in this document (a shipped-document guard); it is corrected and `PackageLayoutTests` pass (19 of 19).
+* `Terra.Tests.Property` 28 of 28, `Terra.Tests.Golden` 93 of 93.
+* `Terra.Tests.Differential`: regenerated with `scripts/regen_differential.sh` (the first run stopped on one difference no rule explained, `SourceSnapshot.Unpack` for an empty snapshot: a regression of the new bound, fixed in the code; the second run listed 7 changed fingerprints of 1,121 lines, all read, and the confirmation run of the whole suite against the list was green).
+* The failing-first runs: the hostile-file tests of `FixTInflateTests` run against the readers of master measured 2,048 MB allocated for the 0.5 MB FBX and 384 MB for the TIFF window; on this branch they allocate 0 to 1 MB (refused before the allocation; the stored city that inflates to 300 MB allocates 130 MB, bounded). The border places, the bare-name grid and the shipped-name tests failed on master (7 of 9 probes red).
+* net48 (`scripts/test-net48.sh`): see the end of this section.
+
 ## Found while fixing
 
 * The LAZ chunk table claimed any number of chunks (an adaptive arithmetic decoder gives many entries per byte): capped at 4,194,304 (`LazChunkDecoder.MaxChunks`).
