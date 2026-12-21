@@ -355,7 +355,7 @@ public class RenderExportTests
 			Assert.True(g.Ok, string.Join(";", g.Messages));
 			Assert.EndsWith(".gltf", g.Files[0]);
 			Assert.Contains(g.Files, f => f.EndsWith("scene.bin"));
-			Assert.Contains(g.Files, f => f.Contains("textures"));
+			Assert.Contains(g.Files, f => f.Contains("scene_textures"));
 			Assert.All(g.Files, f => Assert.True(File.Exists(f)));
 			SceneExporter.Result b = SceneExporter.Export(s, "glb", Path.Combine(dir, "b.gltf"), false, 0);
 			Assert.True(b.Ok);
@@ -364,7 +364,7 @@ public class RenderExportTests
 			SceneExporter.Result ua = SceneExporter.Export(s, "usda", Path.Combine(dir, "c"), false, 0);
 			Assert.True(ua.Ok);
 			Assert.EndsWith(".usda", ua.Files[0]);
-			Assert.Null(UsdCheck.Check(File.ReadAllText(ua.Files[0]), Directory.GetFiles(dir, "*.png", SearchOption.AllDirectories).Select(f => "textures/" + Path.GetFileName(f))));
+			Assert.Null(UsdCheck.Check(File.ReadAllText(ua.Files[0]), Directory.GetFiles(Path.Combine(dir, "c_usd_textures"), "*.png").Select(f => "c_usd_textures/" + Path.GetFileName(f))));
 			SceneExporter.Result uz = SceneExporter.Export(s, "usdz", Path.Combine(dir, "d"), false, 0);
 			Assert.True(uz.Ok);
 			Assert.Null(UsdCheck.CheckPackage(File.ReadAllBytes(uz.Files[0])));
