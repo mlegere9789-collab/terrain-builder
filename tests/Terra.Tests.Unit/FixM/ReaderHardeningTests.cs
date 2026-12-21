@@ -134,6 +134,54 @@ public class ReaderHardeningTests : IDisposable
 		Assert.DoesNotContain(StepFormat.Read(Write("edge.stp", Encoding.ASCII.GetBytes(ok))).Report.Errors, e => e.Contains("cannot parse #1"));
 	}
 
+
+	/// <summary>A valid E57 container (48-byte header, 1,024-byte pages with a CRC-32C each) whose XML section is the given text.</summary>
+	private static byte[] E57WithXml(string xml)
+	{
+		const int page = 1024, payload = 1020;
+		byte[] xmlBytes = Encoding.UTF8.GetBytes(xml);
+		byte[] logical = new byte[48 + xmlBytes.Length];
+		Array.Copy(xmlBytes, 0, logical, 48, xmlBytes.Length);
+		int pages = (logical.Length + payload - 1) / payload;
+		byte[] file = new byte[pages * page];
+		for (int p = 0; p < pages; p++) Array.Copy(logical, p * payload, file, p * page, Math.Min(payload, logical.Length - p * payload));
+		Encoding.ASCII.GetBytes("ASTM-E57").CopyTo(file, 0);
+		BitConverter.GetBytes(1u).CopyTo(file, 8);
+		BitConverter.GetBytes((ulong)file.Length).CopyTo(file, 16);
+		BitConverter.GetBytes((ulong)48).CopyTo(file, 24);
+		BitConverter.GetBytes((ulong)xmlBytes.Length).CopyTo(file, 32);
+		BitConverter.GetBytes((ulong)page).CopyTo(file, 40);
+		for (int p = 0; p < pages; p++) BitConverter.GetBytes(E57PointCloud.Crc32C(new ReadOnlySpan<byte>(file, p * page, payload))).CopyTo(file, p * page + payload);
+		return file;
+	}
+
+	[Fact]
+	public void E57_AnXmlSectionNestedMoreThanSixtyFourLevels_IsRefusedAtOnce_AndAnOrdinaryOneIsStillRead()
+	{
+		string bomb = Write("bomb.e57", E57WithXml("<?xml version=\"1.0\"?>" + string.Concat(Enumerable.Repeat("<a>", 100000))));
+		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+		TerraException ex = Assert.Throws<TerraException>(() => new E57PointCloud(bomb));
+		Assert.Contains("nested more than 64 levels", ex.Msg.Evidence);
+		Assert.True(sw.Elapsed.TotalSeconds < 5, "took " + sw.Elapsed.TotalSeconds + " s");
+		// a section with the right container and no point cloud in it is refused for that reason, not for its depth
+		string empty = Write("empty.e57", E57WithXml("<e57Root><data3D/></e57Root>"));
+		TerraException other = Assert.Throws<TerraException>(() => new E57PointCloud(empty));
+		Assert.DoesNotContain("nested more than", other.Msg.Evidence);
+	}
+
+
+	[Fact]
+	public void WmsCapabilities_AnAnswerNestedMoreThanSixtyFourLevels_IsNotXml_AndANormalOneIsParsed()
+	{
+		string bomb = "<?xml version=\"1.0\"?>" + string.Concat(Enumerable.Repeat("<a>", 100000));
+		System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+		Terra.IO.Download.IgnDownloadException ex = Assert.Throws<Terra.IO.Download.IgnDownloadException>(() => Terra.IO.Download.WmsCapabilities.Parse(bomb));
+		Assert.Contains("not XML", ex.Message);
+		Assert.Null(Terra.IO.Download.WmsCapabilities.ServiceException(bomb));
+		Assert.True(sw.Elapsed.TotalSeconds < 5, "took " + sw.Elapsed.TotalSeconds + " s");
+		Assert.Equal("InvalidParameterValue: bad layer", Terra.IO.Download.WmsCapabilities.ServiceException("<ServiceExceptionReport><ServiceException code=\"InvalidParameterValue\">bad layer</ServiceException></ServiceExceptionReport>"));
+	}
+
 	[Fact]
 	public void TheFuzzTargetsForFootprintsAndAreas_GetAModelSystem_SoAValidSeedReachesTheRealParser()
 	{

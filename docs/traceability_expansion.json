@@ -6956,6 +6956,8 @@
    "module": "FIX-M",
    "feature": "The traceability gate follows the tests of the property, golden-dataset and Rhino-structure projects (they are separate assemblies, found in their sources)",
    "tests": [
+    "Terra.Tests.FixM.ReaderHardeningTests.E57_AnXmlSectionNestedMoreThanSixtyFourLevels_IsRefusedAtOnce_AndAnOrdinaryOneIsStillRead",
+    "Terra.Tests.FixM.ReaderHardeningTests.WmsCapabilities_AnAnswerNestedMoreThanSixtyFourLevels_IsNotXml_AndANormalOneIsParsed",
     "Terra.Tests.FixM.TraceabilityOfOtherProjectsTests.TheGateSeesTheTestsOfThePropertyGoldenAndRhinoProjects"
    ]
   }

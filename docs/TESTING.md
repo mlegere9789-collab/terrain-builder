@@ -62,6 +62,25 @@ The document holds the final allocation table (a range per project), the table o
 
 The traceability gate (`Global/TraceabilityGateTests`) reads the sources of the property, golden and Rhino projects too: every test of every project needs a row in `docs/traceability_expansion.json`.
 
+### Defects of the 1.0.0 core that these tests found (fix round M)
+
+Each was found by a test that failed first, was fixed minimally, and keeps that test as its regression (`docs/traceability_expansion.json`, rows FFIXM-26 and FFIXM-27; mutation sanity: 14 deliberate one-token breaks of the code under test (a flipped comparison, a swapped branch, a changed constant ...) were each caught by at least one new test):
+
+| Defect | Where | What happened | Now |
+|---|---|---|---|
+| Verifier crash on a non-finite coordinate | `Terra.Verify/TriangleIndex` | a vertex with NaN or infinite x or y made `Verifier.Verify` throw `OverflowException` instead of reporting AC-5 as failed (the verifier already counts non-finite coordinates for that report) | such a triangle covers no node; AC-5 FAILs and names the count |
+| FBX reader: unbounded allocation | `Terra.IO/FbxFormat` | one damaged array count allocated up to 4.4 GB for a 7 KB file; one damaged property count looped billions of times logging an error each | sizes are checked against the data before allocating; an unreadable property list stops the node |
+| FBX reader: stack overflow | `Terra.IO/FbxFormat` | 100,000 nested empty nodes ended the process (a stack overflow cannot be caught: it would end Rhino) | nesting deeper than 64 levels is an error |
+| 3MF, E57 and WMS-capabilities parsers: hang | `Terra.IO/ThreeMfFormat`, `E57PointCloud`, `Terra.IO.Download/WmsCapabilities` | 100,000 nested XML elements: no result within 20 s | a linear pre-pass refuses XML nested deeper than 64 levels (a clean refusal; the WMS parser says the answer is not XML) |
+| STEP reader: stack overflow | `Terra.IO/StepFormat` | 200,000 nested parentheses in one entity ended the process | lists nested deeper than 64 levels are a parse error of that entity |
+| Fuzz targets that never reached the parser | `Terra.Pipeline/FuzzTargets` | the footprint, area and shapefile readers were fuzzed with no model coordinate system, so every valid seed was refused at its first position (E201) and nothing deeper was exercised | the targets pass a neutral metre grid (`FuzzTargets.FuzzModelCrs`) |
+
+### Findings that are not defects of the code and were left as they are (so that nobody rediscovers them)
+
+* A tile that leaves a **one-node gap** between two data tiles is not named by audit A-08 or A-10 (they look for tiles that touch, or for named neighbours); the build refuses a solid over it (E401) and a surface build keeps the void and counts it (AC-4). A-11 counts only the nodata inside each file.
+* Audit **A-10 with fewer than 2,000 sample pairs** along a seam prints the seam and interior figures and says "few samples (ratio limits not applied)": a 3 m jump over 101 pairs is shown (3.06 m against 0.06 m) but is not flagged. With 2,001 pairs the same jump is flagged.
+* Tiles in **different coordinate systems** are refused with code E201 whose text is the one for a file with no system ("No coordinate system found in the file"); the evidence names both systems ("mixed: EPSG:A vs EPSG:B"). A separate text would need a message code.
+
 ### When you add a test or a command
 
 * a new test: run `python3 scripts/gen_traceability_foundation.py` for the foundation tests, or add a row to `docs/traceability_expansion.json` naming it (the gate fails otherwise);

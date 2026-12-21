@@ -196,6 +196,10 @@ public class Gd7HostileFileTests : IDisposable
 		// a STEP entity whose argument list opens 200,000 parentheses
 		AssertSafe("step", "200,000 nested parentheses", Encoding.ASCII.GetBytes("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n#1=FOO(" + new string('(', 200000) + new string(')', 200000) + ");\nENDSEC;\nEND-ISO-10303-21;\n"));
 		AssertSafe("step", "200,000 unclosed parentheses", Encoding.ASCII.GetBytes("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n#1=FOO(" + new string('(', 200000) + ";\nENDSEC;\n"));
+		// an E57 file whose XML section nests 100,000 elements (the container itself is valid)
+		AssertSafe("e57", "100,000 nested XML elements", E57WithXml("<?xml version=\"1.0\"?>" + string.Concat(Enumerable.Repeat("<a>", 100000))));
+		AssertSafe("e57", "an XML section that is not XML", E57WithXml("this is not xml at all"));
+		AssertSafe("e57", "an empty XML root", E57WithXml("<e57Root/>"));
 		// STEP entities that refer to themselves, to each other in a ring, to nothing, and a long chain
 		AssertSafe("step", "self-referencing entities", Encoding.ASCII.GetBytes("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n#1=POLY_LOOP('',(#1,#1,#1));\n#2=FACE_OUTER_BOUND('',#2,.T.);\n#3=FACE_SURFACE('',(#3),#3,.T.);\n#4=CLOSED_SHELL('',(#4,#3));\n#5=MANIFOLD_SOLID_BREP('',#5);\nENDSEC;\nEND-ISO-10303-21;\n"));
 		AssertSafe("step", "a ring of references", Encoding.ASCII.GetBytes("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n#1=FACE_SURFACE('',(#2),#2,.T.);\n#2=FACE_OUTER_BOUND('',#1,.T.);\n#3=CLOSED_SHELL('',(#1,#2));\n#4=MANIFOLD_SOLID_BREP('',#3);\nENDSEC;\nEND-ISO-10303-21;\n"));
@@ -212,6 +216,36 @@ public class Gd7HostileFileTests : IDisposable
 		AssertSafe("asc", "a million tokens", Encoding.ASCII.GetBytes("ncols 4\nnrows 4\nxllcorner 0\nyllcorner 0\ncellsize 1\nNODATA_value -9999\n" + string.Join(" ", Enumerable.Repeat("1", 1000000)) + "\n"));
 		// an STL that is text for a while and then binary garbage
 		AssertSafe("stl", "solid then garbage", Encoding.ASCII.GetBytes("solid x\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\n").Concat(Enumerable.Range(0, 5000).Select(i => (byte)(i * 31))).ToArray());
+	}
+
+	/// <summary>
+	/// A valid E57 container (48-byte header, pages of 1,020 payload bytes and a CRC-32C each) whose XML section is the given text: a hostile file whose only fault is what the XML says.
+	/// </summary>
+	private static byte[] E57WithXml(string xml)
+	{
+		const int page = 1024, payload = 1020;
+		byte[] xmlBytes = Encoding.UTF8.GetBytes(xml);
+		byte[] logical = new byte[48 + xmlBytes.Length];
+		Array.Copy(xmlBytes, 0, logical, 48, xmlBytes.Length);
+		int pages = (logical.Length + payload - 1) / payload;
+		byte[] file = new byte[pages * page];
+		for (int p = 0; p < pages; p++)
+		{
+			int n = Math.Min(payload, logical.Length - p * payload);
+			Array.Copy(logical, p * payload, file, p * page, n);
+			uint crc = E57PointCloud.Crc32C(new ReadOnlySpan<byte>(file, p * page, payload));
+			BitConverter.GetBytes(crc).CopyTo(file, p * page + payload);
+		}
+		Encoding.ASCII.GetBytes("ASTM-E57").CopyTo(file, 0);
+		BitConverter.GetBytes(1u).CopyTo(file, 8);
+		BitConverter.GetBytes(0u).CopyTo(file, 12);
+		BitConverter.GetBytes((ulong)file.Length).CopyTo(file, 16);
+		BitConverter.GetBytes((ulong)48).CopyTo(file, 24);
+		BitConverter.GetBytes((ulong)xmlBytes.Length).CopyTo(file, 32);
+		BitConverter.GetBytes((ulong)page).CopyTo(file, 40);
+		// the header changed after the CRCs were taken: take page 0 again
+		BitConverter.GetBytes(E57PointCloud.Crc32C(new ReadOnlySpan<byte>(file, 0, payload))).CopyTo(file, payload);
+		return file;
 	}
 
 	/// <summary>A binary FBX file made of n nested empty nodes: node i holds node i + 1, every node header is 13 bytes.</summary>
