@@ -590,7 +590,7 @@ internal static class Cli
 		{
 			Console.WriteLine($"{item3.Status,-6} {(Localization.French ? AuditNamesFr.Of(item3.Name) : item3.Name)}: {item3.Evidence}");
 		}
-		if (!ingestResult.Elevation.Any() || Ingest.Inventory(ingestResult).Any<(string, string, string)>(((string Status, string Name, string Evidence) x) => x.Status == "BLOCK"))
+		if ((!ingestResult.Elevation.Any() && !ingestResult.PointClouds.Any()) || Ingest.Inventory(ingestResult).Any<(string, string, string)>(((string Status, string Name, string Evidence) x) => x.Status == "BLOCK"))
 		{
 			return 2;
 		}

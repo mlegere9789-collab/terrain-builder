@@ -94,6 +94,7 @@ public static class RoofFitter
 		double axisDeg = Math.Atan2(frame.U.Y, frame.U.X) * 180.0 / Math.PI;
 		facets = Straighten(c, facets, opt, tol, axisDeg);
 		facets = facets.Where((Facet f) => f.Idx.Count >= minPts && f.P.SlopeDeg <= 72.0 && HasExtent(c, f, opt)).ToList();
+		facets = DropMinorFacets(facets, minPts);
 		fit.Detail = string.Join(" ", facets.Select((Facet f) => f.P.SlopeDeg.ToString("F0", System.Globalization.CultureInfo.InvariantCulture) + "deg:" + f.Idx.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + "@" + f.P.C.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)));
 		if (facets.Count == 0)
 		{
@@ -698,5 +699,46 @@ public static class RoofFitter
 		r.Planes.Clear();
 		r.Planes.Add(sloped[0]);
 		return r;
+	}
+
+	/// <summary>
+	/// A facet that holds only a sliver of the roof's points cannot change the form: it is a few returns of a wall, a chimney or a dormer that the planes found, and it turned a plain gable into a three-plane "cross or curved" roof
+	/// (QC-11 M-1). A facet must hold at least 4 % of the points that the facets hold together; the largest one is always kept.
+	/// </summary>
+	private static List<Facet> DropMinorFacets(List<Facet> facets, int minPts)
+	{
+		if (facets.Count < 2)
+		{
+			return facets;
+		}
+		int total = facets.Sum((Facet f) => f.Idx.Count);
+		int floor = Math.Max(minPts, (int)Math.Ceiling(0.04 * total));
+		int largest = facets.Max((Facet f) => f.Idx.Count);
+		return facets.Where((Facet f) => f.Idx.Count >= floor || f.Idx.Count == largest).ToList();
+	}
+
+	/// <summary>
+	/// The same fit in a frame whose origin is the lower-left corner of the footprint, with the returns in the order of their coordinates there: every grid, cell and random pick of the fit is then the same wherever the
+	/// building stands, so the roof of a building does not depend on the translation of the data (QC-11 M-1: a 0.1 m shift of the cloud made a gable a flat "complex" block). The planes come back in the frame of the cloud.
+	/// </summary>
+	public static RoofFit FitAnchored(CityCloud c, Polygon footprint, IList<int> candidate, CityOptions opt, int seed)
+	{
+		footprint.Bounds(out double x0, out double y0, out double _, out double _);
+		List<int> order = candidate.OrderBy((int i) => c.X[i] - x0).ThenBy((int i) => c.Y[i] - y0).ThenBy((int i) => c.Z[i]).ToList();
+		CityCloud w = new CityCloud(order.Count);
+		List<int> idx = new List<int>(order.Count);
+		foreach (int i in order)
+		{
+			idx.Add(w.Count);
+			w.Add(c.X[i] - x0, c.Y[i] - y0, c.Z[i], c.Class[i], c.ReturnNumber[i], c.NumberOfReturns[i], c.Intensity[i]);
+		}
+		Polygon fp = new Polygon(footprint.Outer.Select((Pt p) => new Pt(p.X - x0, p.Y - y0)).ToArray(), footprint.Holes.Select((Pt[] h) => h.Select((Pt p) => new Pt(p.X - x0, p.Y - y0)).ToArray()));
+		RoofFit fit = Fit(w, fp, idx, opt, seed);
+		for (int k = 0; k < fit.Roof.Planes.Count; k++)
+		{
+			Plane3 p = fit.Roof.Planes[k];
+			fit.Roof.Planes[k] = new Plane3(p.A, p.B, p.C - p.A * x0 - p.B * y0);
+		}
+		return fit;
 	}
 }

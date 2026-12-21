@@ -47,7 +47,24 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 
 	public long PointCount => Header.PointCount;
 
-	public PointBounds Bounds => new PointBounds(Header.MinX, Header.MaxX, Header.MinY, Header.MaxY, Header.MinZ, Header.MaxZ);
+	/// <summary>True when the header states no bounds at all (all four horizontal limits are zero: a writer that did not set them, QC-11 m-8).</summary>
+	public bool HeaderBoundsEmpty => Header.MinX == 0.0 && Header.MaxX == 0.0 && Header.MinY == 0.0 && Header.MaxY == 0.0;
+
+	/// <summary>True when nothing states where the points are: the header bounds are empty and the file is no COPC (whose info record holds the octree cube). The file is then read for any area, never skipped.</summary>
+	public bool BoundsUnknown => HeaderBoundsEmpty && !(Copc != null && Copc.HalfSize > 0.0);
+
+	/// <summary>The header bounds; when they are empty, the cube of the COPC octree (an upper bound that holds every point) so that a COPC written without bounds is not read as a cloud of zero size.</summary>
+	public PointBounds Bounds
+	{
+		get
+		{
+			if (HeaderBoundsEmpty && Copc != null && Copc.HalfSize > 0.0)
+			{
+				return new PointBounds(Copc.CenterX - Copc.HalfSize, Copc.CenterX + Copc.HalfSize, Copc.CenterY - Copc.HalfSize, Copc.CenterY + Copc.HalfSize, Copc.CenterZ - Copc.HalfSize, Copc.CenterZ + Copc.HalfSize);
+			}
+			return new PointBounds(Header.MinX, Header.MaxX, Header.MinY, Header.MaxY, Header.MinZ, Header.MaxZ);
+		}
+	}
 
 	private (string H, string V, string Basis) CrsInfo
 	{
@@ -666,7 +683,8 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 		}
 		else
 		{
-			c.AreaM2 = Header.ExtentArea;
+			// the header's extent; a file that states none (zeros) is measured by the points that were just counted
+			c.AreaM2 = (HeaderBoundsEmpty && c.Total > 0L) ? Math.Max(0.0, c.MaxX - c.MinX) * Math.Max(0.0, c.MaxY - c.MinY) : Header.ExtentArea;
 		}
 		return c;
 	}

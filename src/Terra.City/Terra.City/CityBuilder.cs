@@ -329,7 +329,7 @@ public static class CityBuilder
 	public static CityObject MakeObject(CityCloud c, BuildingBlock b, GroundModel gm, CityOptions opt, double cell, string optHash)
 	{
 		Polygon fp = b.Footprint;
-		RoofFit fit = RoofFitter.Fit(c, fp, b.Points, opt, opt.Seed + b.Index * 7919);
+		RoofFit fit = RoofFitter.FitAnchored(c, fp, b.Points, opt, opt.Seed + b.Index * 7919);
 		double baseZ = BaseHeight(fp, gm, opt.BaseMode);
 		RoofSpec roof = fit.Roof;
 		double top = roof.ZAt(fp.Centroid.X, fp.Centroid.Y);
