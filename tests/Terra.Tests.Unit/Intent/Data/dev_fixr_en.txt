@@ -1,0 +1,9 @@
+# DEV SET of fix round R, ENGLISH: general lexicon gaps found by reading the first and only run of held-out round 4 (docs/INTENT_HELDOUT.md): the phrases below are NEW wordings of the same gaps, not the held-out phrases. Held-out round 4 is spent from here on.
+none | create the buildings from the lidar points | ACT city.build
+none | generate the buildings from the point cloud | ACT city.build
+none | take me to 47.37, 8.54 | ACT place.locate
+none | bring me to Nairobi | ACT place.locate place=Nairobi
+lawn | make the lawn 4 cm tall | ACT flora.edit_lawn mowHeight=0.04
+lawn | make the grass 5 cm high | ACT flora.edit_lawn mowHeight=0.05
+none | add a zebra | ASK figure.add_animal
+none | set the sun to dusk on 21 June | ASK sun.set

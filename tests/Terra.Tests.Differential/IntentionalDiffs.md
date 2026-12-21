@@ -150,3 +150,17 @@ The differential suite was **not run** in this branch (it is not part of `Terrai
 * **Job JSON of every scenario** gains the fields `Env.AutoFetch` and `Sun.SeriesRenderer` (new settings); nothing is removed. The 1.0.0 options text (`terra options`, the manual and the settings list) gains the entries for these two settings and the two new commands in the manual.
 * **Library members (fuzz):** `HeightHandling.Apply` converts at any place (a 1.0.0 call with no stated height system and no grid at a non-French place used to fall back to RAF20 and stop with E342; it now converts with EGM96), `HeightModels` and `HeightGrid` gain members (`World`, `ForPlace`, `WrapsLongitude`, `Embedded["EGM96"]`), `Projection.SupportedMethods` gains `col_urban`, `CrsRegistry` knows 32 more CRS (EPSG:6244 to 6275, previously "not implemented"), `DatumNotes.IsFrenchDatum` no longer treats a conversion with no model named as French, `ProviderRegistry` has two more providers (128), `TerraException` texts of E342 changed. These are `neutral-wording` or new members (`new-module`).
 * **GeodesySweep** compares only the CRS of the 1.0.0 registry: the 32 new Colombian grids are not in it; the 6,454 CRS give the same bits.
+
+## Fix round R (audit QC-8): what changes against 1.0.0 (to be added to `IntentionalDiffs.txt` by the regeneration after the merges)
+
+None of these touches a number of the terrain pipeline (`Terra.Surface`, `Terra.Mosaic`, `Terra.IO`, `Terra.Verify`, `Terra.Audit` have no source change in this round). What a regeneration will show, by category:
+
+| category | what changes | why |
+|---|---|---|
+| `modules-text` | the string tables (`Terra.Strings.Strings.en.json` and `.fr.json`) gain the keys `msg.W1220`, `msg.W1221`, `msg.E1222`, `msg.W1223`, `msg.W1224`, `msg.E1225` (each `.en`, `.text`, `.fixen`, `.fix`), `plants.fit.cold.estimated`, `plants.cmd.measuredclimate`, `env.zone.src.Boundary` and `cli.intent.unknownselection`; the texts of `msg.W1101.*` (the clock used at the poles and on the open sea) and `msg.I1079.*` (the climate assumed is an estimate that can be two zones off) change | QC-8 M2, M7, M9, m3, m6, m7, m10 |
+| `additions` | `MessageLocalization.Localize(Msg, bool)` (the natural-language layer keeps both texts of a plan) is a new public member of `Terra.Core`; the reflection dump of `Terra.Core` shows it | QC-8 m3 |
+| `modules-settings` | none | no setting of the base was added; `Render.AnimationFrames` is now also reachable from a length in seconds by the natural-language layer only |
+| `modules-text` (manuals) | the manuals of the modules and `docs/RENDER.md`, `docs/CITY.md`, `docs/PLANTS.md` and `docs/sun/SUN_MODULE.md` change (they are not part of the 1.0.0 comparison files) | QC-8 M1 to M9 |
+
+Changes of behaviour of the new modules (not of 1.0.0, so not in the allow-list, listed so that nobody is surprised): the automatic time zone is the legal one (a new data file, `Terra.Sun.tzgrid.bin`, 337,687 bytes); a glTF export names its buffer and textures after the file; the library materials carry real indices of refraction; round buildings keep a round outline; a coordinate system typed with `--crs` wins over the one inside the file (with a warning); a render option outside its range is refused; hardiness zones from the Koppen class alone exclude a plant for cold only when it is three or more zones too tender.
+

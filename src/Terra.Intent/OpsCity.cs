@@ -482,14 +482,14 @@ public sealed class CityBuildOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = OpHelp.HasAny(c, Lex.VerbBuild) && c.Has("build", "construct", "generate", "extract", "construis", "construire", "genere", "extrais");
+		bool verb = OpHelp.HasAny(c, Lex.VerbBuild) && c.Has("build", "construct", "generate", "extract", "create", "construis", "construire", "genere", "extrais", "cree", "creer", "creez");
 		bool noun = c.Has("buildings", "batiments", "city", "ville");
 		bool source = c.Has("lidar", "points", "cloud", "nuage", "data", "donnees", "las", "laz", "scan");
 		if (!verb || !noun || !source)
 		{
 			return null;
 		}
-		c.ConsumeWords("build", "construct", "generate", "extract", "construis", "construire", "genere", "extrais", "the", "les", "le", "la", "buildings", "batiments", "city", "ville", "from", "a", "partir", "du", "de", "des", "point", "points", "cloud", "nuage", "lidar", "data", "donnees", "d");
+		c.ConsumeWords("build", "construct", "generate", "extract", "create", "cree", "creer", "creez", "construis", "construire", "genere", "extrais", "the", "les", "le", "la", "buildings", "batiments", "city", "ville", "from", "a", "partir", "du", "de", "des", "point", "points", "cloud", "nuage", "lidar", "data", "donnees", "d");
 		return Make(0.92);
 	}
 

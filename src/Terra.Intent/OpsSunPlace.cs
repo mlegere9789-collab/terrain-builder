@@ -1063,7 +1063,7 @@ public sealed class PlaceLocateOp : IntentOperation
 
 	public override OpMatch Match(Clause c, ParseEnv env)
 	{
-		bool verb = c.Has("go", "goto", "locate", "zoom", "va", "vas", "aller", "localise", "localiser", "zoome", "load", "charge", "charger", "navigate", "center", "centre", "centrer", "fly") || c.HasPhrase("show me") || c.HasPhrase("montre moi") || c.HasPhrase("take me");
+		bool verb = c.Has("go", "goto", "locate", "zoom", "va", "vas", "aller", "localise", "localiser", "zoome", "load", "charge", "charger", "navigate", "center", "centre", "centrer", "fly") || c.HasPhrase("show me") || c.HasPhrase("montre moi") || c.HasPhrase("take me") || c.HasPhrase("bring me") || c.Has("emmene", "emmenez", "amene", "amenez", "conduis", "conduisez") && c.Has("moi");
 		if (!verb || c.Has("data", "donnees", "providers", "fournisseurs", "fournisseur", "provider", "lidar", "dem", "imagery"))
 		{
 			return null;

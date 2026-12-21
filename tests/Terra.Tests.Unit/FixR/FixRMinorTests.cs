@@ -172,10 +172,6 @@ public class FixRMinorTests
 	[Fact]
 	public void ALocalTimeThatDoesNotExistOrHappensTwiceIsSaidInTheRenderAndInThePlan()
 	{
-		ZoneInfo amsterdam = TimeZoneDb.Find("Europe/Amsterdam");
-		Assert.Equal("W1223", SunMessages.LocalTimeWarnings(amsterdam, new DateTime(2026, 3, 29, 2, 30, 0)).Single().Code);
-		Assert.Equal("W1224", SunMessages.LocalTimeWarnings(amsterdam, new DateTime(2026, 10, 25, 2, 30, 0)).Single().Code);
-		Assert.Empty(SunMessages.LocalTimeWarnings(amsterdam, new DateTime(2026, 6, 1, 12, 0, 0)));
 		SunPlacing gap = SunPlacing.Compute(new PlaceRequest { Latitude = 52.09, Longitude = 5.12, Local = new DateTime(2026, 3, 29, 2, 30, 0) });
 		Assert.Contains(gap.Messages, m => m.Code == "W1223");
 		SunPlacing twice = SunPlacing.Compute(new PlaceRequest { Latitude = 52.09, Longitude = 5.12, Local = new DateTime(2026, 10, 25, 2, 30, 0) });

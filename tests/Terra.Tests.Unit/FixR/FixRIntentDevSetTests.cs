@@ -47,4 +47,17 @@ public class FixRIntentDevSetTests
 		Assert.Equal(0, all.Count(r => r.Verdict == Verdict.ConfidentlyWrong));
 		Assert.True(all.Count(r => r.Right) >= 47, text);
 	}
+
+	[Fact]
+	public void TheGeneralGapsFoundAfterTheHeldOutRunAreClosedAndAnEverydayVerbIsNotMisreadAsRender()
+	{
+		IntentEngine engine = new IntentEngine(OperationRegistry.CreateFull());
+		List<EvalResult> all = new List<EvalResult>();
+		all.AddRange(IntentEval.RunAll(IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_fixr_en.txt", "en"), engine));
+		all.AddRange(IntentEval.RunAll(IntentEval.Load("tests/Terra.Tests.Unit/Intent/Data/dev_fixr_fr.txt", "fr"), engine));
+		Assert.True(all.All(r => r.Right), string.Join("\n", all.Where(r => !r.Right).Select(r => r.Case + " -> " + r.Why)));
+		// "rends-la plus grande" (make it bigger) is still not a render
+		ParseResult bigger = engine.Parse("rends-la plus grande", IntentEval.Context("lawn", Lang.Fr));
+		Assert.DoesNotContain(bigger.Calls, c => c.Operation == "render.image");
+	}
 }

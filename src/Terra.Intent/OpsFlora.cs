@@ -475,6 +475,11 @@ public sealed class FloraEditLawnOp : IntentOperation
 		bool stop = LawnReader.StopsIrrigation(c);
 		c.Consumed.Clear();
 		bool lawnNoun = s.Kind == SceneKind.Lawn && s.Named;
+		// "make the grass 6 cm tall", "rends l'herbe haute de 6 cm": a height asked of the grass is a cutting height
+		if (!mow && !water && !stop && lawnNoun && OpHelp.HasAny(c, Lex.VerbMake) && c.Has("tall", "high", "long", "short", "shorter", "haute", "haut", "longue", "courte", "courts", "plus") && OpHelp.Free(c, UnitKind.Length).Count > 0)
+		{
+			mow = true;
+		}
 		bool lawnSel = !s.Named && s.Kind == SceneKind.Lawn;
 		if (!(mow || water || stop) || !(lawnNoun || lawnSel))
 		{
@@ -495,7 +500,7 @@ public sealed class FloraEditLawnOp : IntentOperation
 		{
 			c.Consume(s.NounIndex, s.NounIndex);
 		}
-		c.ConsumeWords("it", "la", "le", "the", "l", "to", "a", "at", "by", "de", "d");
+		c.ConsumeWords("it", "la", "le", "the", "l", "to", "a", "at", "by", "de", "d", "make", "fais", "rends", "rendre", "set", "mets", "tall", "high", "long", "haute", "haut", "longue");
 		foreach (RelativeChange r in c.Relatives.Where(x => x.Dim == Dim.Height || x.Dim == Dim.Size))
 		{
 			if (r.NeedsValue)
