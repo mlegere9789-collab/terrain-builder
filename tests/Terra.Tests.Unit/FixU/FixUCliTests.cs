@@ -22,6 +22,7 @@ public sealed class FixUCliTests
 		Job job = TerraApi.NewJob();
 		TerraApi.AddSource(job, tif);
 		TerraApi.SetRectangle(job, MKit.X0 + 2, MKit.YTop - 18, MKit.X0 + 18, MKit.YTop - 2);
+		job.AcknowledgeAllWarnings = true;      // the synthetic tile states no height system and no licence
 		if (settings.Length > 0)
 		{
 			Assert.True(string.IsNullOrEmpty(TerraApi.Set(job, settings)));
