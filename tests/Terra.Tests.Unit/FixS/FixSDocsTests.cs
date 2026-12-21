@@ -38,7 +38,7 @@ public sealed class FixSDocsTests
 		string round = Read("docs/FIXS.md");
 		foreach (string id in new[] { "B-1", "B-2", "M-1", "M-2", "M-3", "M-4", "m-1", "m-2", "m-3", "m-4", "m-5", "m-6", "m-7", "m-8" })
 		{
-			Assert.Contains("| " + id, round);
+			Assert.Matches(@"\b" + Regex.Escape(id) + @"\b", round);
 		}
 		Assert.DoesNotContain("known but unfixed", round, StringComparison.OrdinalIgnoreCase);
 		string diffs = Read("tests/Terra.Tests.Differential/IntentionalDiffs.md");

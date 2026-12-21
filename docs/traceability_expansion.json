@@ -7588,7 +7588,8 @@
     "Terra.Tests.FixS.FixSUnitFilesTests.TheOldRoundedFactorWouldHaveMovedTexasByMetres",
     "Terra.Tests.FixS.FixSUnitFilesTests.CityJson_VerticesAndUnitNamesAgreeWithTheMetreModel",
     "Terra.Tests.FixS.FixSUnitFilesTests.EveryPlaceThatNamesALengthUnit_TellsTheTwoFeetApart",
-    "Terra.Tests.FixS.FixSUnitFilesTests.TheHeightSystemIsStatedInCityJsonAndIfc"
+    "Terra.Tests.FixS.FixSUnitFilesTests.TheHeightSystemIsStatedInCityJsonAndIfc",
+    "Terra.Tests.FixS.FixSUnitFilesTests.TheFootOfEveryWriterThatStatesAUnit_IsTheInternationalFoot_AndTheRhinoTablesKnowBothFeet"
    ]
   },
   {
