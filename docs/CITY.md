@@ -42,6 +42,8 @@ public interface ICityFootprintProvider { string Id { get; } IList<Polygon> Fetc
 ## Limits imposed by data or by the method (honest list)
 
 - A roof needs about 4 points per square metre; below that buildings are blocks (and the advisor says so). Overhanging eaves are not modelled.
+- **Round buildings (QC-8 M8):** a plan whose convex hull fills at most 90 % of its smallest bounding rectangle and whose cells fill the hull (a disc, an ellipse, a hexagon; not an L, a T or a U) keeps a round outline of 16 to 48 corners. Its area is that of the hull of the roof points corrected for the share a hull of that many scattered points misses (about 3.35 / n^(2/3); measured by simulation, 100 to 12,000 points), so a 4 m radius silo is within 5 % of its true area where the older 4-corner box was 13 % to 24 % too large. The correction assumes the points are scattered evenly over the roof; a roof with few returns near its edge comes out a little small.
+- **A typed coordinate system wins (QC-8 M9):** `terra city FILE --crs EPSG:n` is used for every file even when a file names its own; the result says so (W1221) with both codes. An unknown code is refused as unknown (E1222), whether or not the file has a system.
 - Cross roofs, domes and curved roofs, and buildings with several levels of flat roof, are blocks. A roof that the planes describe at less than 72 % is a block, whatever its true form.
 - Terraced houses with no gap and the same roof height are one building.
 - Without classes, a terrain step above 5 m next to a plateau narrower than about 150 m can be taken for a building; outlines of small objects from unclassified points are good to about one point spacing.

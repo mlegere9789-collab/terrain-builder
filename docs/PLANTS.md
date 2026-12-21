@@ -32,9 +32,24 @@ The source is `tools/plants/data/*.txt` (genus blocks with defaults and per-spec
 | Record | `PlantsRecord.cs` | What is stored on bed and plant objects (`Terra.Plants.Kind`, `Terra.Plants.Data`, format version 1). |
 | Messages | `PlantsMessages.cs` | Codes 1060 to 1079 (see `docs/MESSAGE_CODES.md`). |
 
+## How good the offline hardiness zone is (fix round R, QC-8 M7)
+
+Without a site report the zone comes from the Koppen class alone: the coldest monthly mean minimum of the class preset minus a margin that depends on the first letter of the class. Every place of a class gets the same number, so Utrecht, Reykjavik and Bern (all Cfb or Cfc) are all the same zone, and so are Tromso and Fairbanks (Dfc).
+
+* **Measured here, once:** Valparaiso. The class preset (Csb) gives zone 9 (an annual minimum of about -2 C); the cached 10-year Open-Meteo record of the place gives an average annual minimum of 4.77 C, which is zone 11a. That is **two zones too cold**.
+* **Indicative, not measured here:** the auditor compared 30 places with the zones of published USDA-style maps from memory (not fetched or verified): in 8 of the 30 the preset was two zones or more off, in the worst places (cold continental and high latitude: Tromso, Fairbanks, Ulaanbaatar; high tropical altitude: Quito, Nairobi) three or four zones. In mild coastal and lowland tropical places it was usually within one.
+* **What to rely on:** treat an estimated zone as **two zones either way, up to four** in cold continental, high-latitude and mountain places. The frost dates have no measurement behind them at all; use them as a guide.
+
+What the program does about it:
+
+1. A site report saved in the file (`TerrainReport`, measured record of the place, within 25 km of the garden) is used as the measured climate: the zone comes from its average annual minimum and no estimate is made. The command line says so.
+2. A zone typed in the settings (`Site.Hardiness`) is taken as given.
+3. Only for an estimate: a plant of the site's own climate class that is up to two zones too tender is **not excluded** for cold (a plant of another climate class still is: a coconut palm is not offered in Utrecht). It loses 45 points, is marked as needing winter protection and its note says that the zone is an estimate that can be two zones off (`plants.fit.cold.estimated`). A plant three or more zones too tender is still excluded. With a measured climate or a typed zone nothing changes: one zone too tender loses 25 points, two or more exclude.
+4. The message that says the climate was assumed (I1079) says that the zone is an estimate that can be two zones off.
+
 ## Decisions and honest limits
 
-- **Any place on Earth.** There is no default country or latitude. The position comes from the terrain coordinate system, the document's earth anchor point or a latitude the person types; when none is known the dialog asks and the command stops with a message. Without measured data the climate is a preset of the Koppen class (itself taken from the latitude band when not named, and then flagged I1079); the hardiness zone is estimated from the class to about one zone, the frost dates to two or three weeks. When Terra.Env supplies measured monthly normals, `MeasuredClimate` takes them and nothing else changes.
+- **Any place on Earth.** There is no default country or latitude. The position comes from the terrain coordinate system, the document's earth anchor point or a latitude the person types; when none is known the dialog asks and the command stops with a message. Without measured data the climate is a preset of the Koppen class (itself taken from the latitude band when not named, and then flagged I1079); the hardiness zone and the frost dates are only estimates (see "How good the offline hardiness zone is" below). When the file holds a site report (Terra.Env measured normals, saved by `TerrainReport`) for the same place, the garden tools use it as a `MeasuredClimate` and nothing else changes.
 - **Hemispheres.** Bloom, leaf, planting and care are computed from the climate of the site (whose months already carry the hemisphere), so a spring bloomer flowers in September to November south of the equator; tests mirror every rule.
 - **Trees.** Trees without a Flora species of their own are drawn with the closest Flora tree shape (`TreeArchetypes`), recorded as `ProxyFloraId`; this is a stand-in, not that species.
 - **Water.** The calendar's water need uses Hargreaves evapotranspiration, the SCS effective rain and a crop coefficient by water class, all from Terra.Flora; it is a planning figure.

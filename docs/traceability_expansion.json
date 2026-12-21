@@ -7284,6 +7284,145 @@
     "Terra.Tests.FixO.ColombiaUrbanTests.TheProjectionAgreesWithProjToFiveCentimetresAtOneHundredAndSixtyPointsForwardAndBack",
     "Terra.Tests.FixO.ColombiaUrbanTests.ThirtyTwoUrbanGridsAreRegisteredAndNoLongerReportedAsNotImplemented"
    ]
+  },
+  {
+   "id": "FFIXR-01",
+   "module": "FIX-R",
+   "feature": "M1: every library material has the index of refraction of its class (dielectrics 1.31 to 2.3 with sources, metals on the conductor path), so Fresnel is above 0.017 at normal incidence and rises with the angle; an index of 1 is never used",
+   "tests": [
+    "Terra.Tests.FixR.FixRMaterialsTests.EveryOpaqueNonMetalReflectsAtNormalIncidenceAndMoreAtGrazingAngles",
+    "Terra.Tests.FixR.FixRMaterialsTests.TheMaterialsNamedByTheAuditNowHaveAbout4PercentReflectanceAtNormalIncidence",
+    "Terra.Tests.FixR.FixRMaterialsTests.GlassWaterAndIceKeepTheirOwnIndices",
+    "Terra.Tests.FixR.FixRMaterialsTests.AHandMadeMaterialWithAnIndexOfOneStillReflectsBecauseOneIsVacuum",
+    "Terra.Tests.FixR.FixRMaterialsTests.NoLibraryRowIsLeftAtAnIndexOfOne",
+    "Terra.Tests.FixR.FixRMaterialsTests.MetalsUseTheConductorPathSoTheyKeepTheirBaseColourReflectance",
+    "Terra.Tests.FixR.FixRMaterialsIorTests.TheEffectiveIndexOfAnUnsetValueIsTheUsualDielectric",
+    "Terra.Tests.FixR.FixRMaterialsIorTests.TheDocumentedClassesCoverTheRangeAndGiveFourPercent"
+   ]
+  },
+  {
+   "id": "FFIXR-02",
+   "module": "FIX-R",
+   "feature": "M2 and m10: the automatic time zone is the legal one from the zone boundary polygons (1,983 cities and 600 land points against timezonefinder), \"not certain\" when another clock lies within 20 km (W1220), the poles and the open sea have a stated clock",
+   "tests": [
+    "Terra.Tests.FixR.FixRTimeZoneTests.TheFixtureHoldsTheFullCitySampleAndTheRandomLandPoints",
+    "Terra.Tests.FixR.FixRTimeZoneTests.EveryCityOf300000PeopleGetsItsLegalClock",
+    "Terra.Tests.FixR.FixRTimeZoneTests.AWrongClockIsNeverSilentOnRandomLandPoints",
+    "Terra.Tests.FixR.FixRTimeZoneTests.TheCitiesThatTheAuditFoundWrongAreRightAndSure",
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.AThreeKilometreWalkAcrossAClockBorderIsNotCertainAndSaysSo",
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.ABorderBetweenZonesWithTheSameClockIsNotAWarning",
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.TheOpenSeaStillFallsBackToTheLongitudeClock",
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.TheSouthPoleHasAClockAndTheAntimeridianWorks",
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.TheBundledGridNamesOnlyZonesOfTheBundledTzDatabaseAndIsSmall",
+    "Terra.Tests.FixR.FixRTimeZoneGridTests.TheLookupIsFast"
+   ]
+  },
+  {
+   "id": "FFIXR-03",
+   "module": "FIX-R",
+   "feature": "M3: a glTF export names its buffer and textures after the file; two exports into one folder never overwrite each other; file names with spaces and accents are percent-encoded",
+   "tests": [
+    "Terra.Tests.FixR.FixRExportTests.TwoGltfExportsIntoOneFolderNeverShareOrOverwriteEachOthersData",
+    "Terra.Tests.FixR.FixRExportTests.UsdaExportsAndGltfExportsOfTheSameNameDoNotShareTextureFolders",
+    "Terra.Tests.FixR.FixRExportTests.TheCommandLineExportKeepsAnEarlierGltfValidWhenAnotherPlaceIsExportedToTheSameFolder",
+    "Terra.Tests.FixR.FixRExportTests.AFileNameWithSpacesAndAccentsGivesAnEscapedBufferUri"
+   ]
+  },
+  {
+   "id": "FFIXR-04",
+   "module": "FIX-R",
+   "feature": "M4, M5, M6: zero, vague and huge counts ask; a couple and a pair are two; undo takes a number; sunset, sunrise, dawn, dusk, day parts and seasons are carried into a render plan; 4k and 10 seconds are a size and a length, never a time",
+   "tests": [
+    "Terra.Tests.FixR.FixRIntentTests.ZeroAndVagueCountsAskHowManyInsteadOfPlanningOne",
+    "Terra.Tests.FixR.FixRIntentTests.ACoupleAndAPairAreTwoAndWrittenNumbersAreKept",
+    "Terra.Tests.FixR.FixRIntentTests.ADogPlanIsNeverShownAsOneWhenTheWordsSaidNoneOrManyAndAConfidentBandIsNeverWrongOnCounts",
+    "Terra.Tests.FixR.FixRIntentTests.UndoTakesTheNumberOfStepsItWasGiven",
+    "Terra.Tests.FixR.FixRIntentTests.UndoOfTwoStepsTakesBackTwoPlansInTheSession",
+    "Terra.Tests.FixR.FixRIntentTests.ATimeWordOfARenderIsCarriedIntoThePlanForThePlaceAndTheDate",
+    "Terra.Tests.FixR.FixRIntentTests.ASunsetRenderWithoutAPlaceAsksWhichPlaceInsteadOfDroppingTheWord",
+    "Terra.Tests.FixR.FixRIntentTests.TheTimeThatWasAssumedIsStatedInThePlan",
+    "Terra.Tests.FixR.FixRIntentTests.ASizeWithAUnitAndALengthAreReadAsSuchAndNeverAsAnHour",
+    "Terra.Tests.FixR.FixRIntentTests.ATenSecondAnimationBecomesTheFrameCountOfTheDefaultFrameRate"
+   ]
+  },
+  {
+   "id": "FFIXR-05",
+   "module": "FIX-R",
+   "feature": "M7: the hardiness zone of an estimate states its error, excludes a plant for cold only three zones out, and the measured record of the file is used first",
+   "tests": [
+    "Terra.Tests.FixR.FixRPlantsTests.AnEstimatedClimateDoesNotExcludeAPlantThatIsTwoZonesTooTenderButAMeasuredOneStillDoes",
+    "Terra.Tests.FixR.FixRPlantsMeasuredTests.TheEstimateStatesItsErrorAndAMeasuredOrExplicitZoneHasNone",
+    "Terra.Tests.FixR.FixRPlantsMeasuredTests.ASiteReportOfTheDocumentIsUsedBeforeTheKoppenEstimate",
+    "Terra.Tests.FixR.FixRPlantsMeasuredTests.TheDocumentSummaryKeepsTheMeasuredAnnualMinimumForTheOtherTools",
+    "Terra.Tests.FixR.FixRPlantsMeasuredTests.ThePlantsManualNoLongerClaimsOneZoneAndStatesTheRealRange"
+   ]
+  },
+  {
+   "id": "FFIXR-06",
+   "module": "FIX-R",
+   "feature": "M8 and m8: round buildings keep a round outline and their area, L, U and T shapes stay rectilinear, a flat roof whose walls gave twenty times more returns than its roof is still a flat roof; M9: a typed coordinate system wins over the file with a warning, an unknown code is named",
+   "tests": [
+    "Terra.Tests.FixR.FixRCityTests.ARoundBuildingKeepsItsAreaWithin5PercentAndIsNotABox",
+    "Terra.Tests.FixR.FixRCityTests.AnEllipseKeepsItsAreaAndSeveralCorners",
+    "Terra.Tests.FixR.FixRCityTests.ARectangularBuildingStillSnapsToFourCornersAndItsRealArea",
+    "Terra.Tests.FixR.FixRCityTests.AnLShapedAndAUShapedBuildingAreNotTakenForRoundOnes",
+    "Terra.Tests.FixR.FixRCityTests.AFlatRoofWhoseWallsGaveTwentyTimesMoreReturnsThanItsRoofIsStillAFlatRoof",
+    "Terra.Tests.FixR.FixRCityTests.ATShapedBuildingKeepsItsCorners",
+    "Terra.Tests.FixR.FixRCityTests.ATypedCrsIsHonouredOverTheFilesAndSaysWhichWonAndWhy",
+    "Terra.Tests.FixR.FixRCityTests.AnUnknownCrsIsNamedAsUnknownWhetherOrNotTheFileHasOne",
+    "Terra.Tests.FixR.FixRCityTests.AFileWithoutACrsStillTakesTheTypedOneWithoutAWarning"
+   ]
+  },
+  {
+   "id": "FFIXR-07",
+   "module": "FIX-R",
+   "feature": "Minor findings m1 to m11 of QC-8: unsupported animals, \"not understood\" printed, the verb use, corrugated steel painted black, French plan text, plant ranking ties, Iceland, clock changes, render options out of range, the live window bitmap, the poles, the schedule that ended",
+   "tests": [
+    "Terra.Tests.FixR.FixRMinorTests.AnAnimalThatTheLibraryDoesNotHaveIsAnsweredWithTheListOfTheOnesItHas",
+    "Terra.Tests.FixR.FixRMinorTests.TheCommandLineSaysWhenItDidNotUnderstandInsteadOfPrintingNothing",
+    "Terra.Tests.FixR.FixRMinorTests.TheVerbUseIsNeverTakenForTheNameOfAMaterial",
+    "Terra.Tests.FixR.FixRMinorTests.CorrugatedSteelPaintedBlackIsCorrugatedSteelTintedBlackNotAQuestionAboutCorrugated",
+    "Terra.Tests.FixR.FixRMinorTests.AFrenchPlanSaysTheRoofTheSeasonAndTheWarningInFrench",
+    "Terra.Tests.FixR.FixRMinorTests.TheCommandLineAcceptsNoSelectionAndAnswersAWrongOneInTheLanguageOfTheRun",
+    "Terra.Tests.FixR.FixRMinorTests.PlantsThatTieAtTheTopScoreAreOrderedNativeFirstThenByTheirValueForPollinatorsAndWildlife",
+    "Terra.Tests.FixR.FixRMinorTests.IcelandTheFaroesAndGreenlandAreNotEuropeForPlants",
+    "Terra.Tests.FixR.FixRMinorTests.SilverFirIsNotShownAsNativeInIceland",
+    "Terra.Tests.FixR.FixRMinorTests.ALocalTimeThatDoesNotExistOrHappensTwiceIsSaidInTheRenderAndInThePlan",
+    "Terra.Tests.FixR.FixRMinorTests.ARenderOptionOutsideItsRangeIsRefusedWithItsRange",
+    "Terra.Tests.FixR.FixRMinorTests.TheLodFlagTakesAnOptionalZeroOrOffAndNoLongerAnswersUnknownOption",
+    "Terra.Tests.FixR.FixRMinorTests.TheLiveWindowDisposesTheBitmapItReplacesAndTheOneItEndsWith",
+    "Terra.Tests.FixR.FixRMinorTests.ThePolesHaveAClockThatIsSaidNotToBeALegalZone",
+    "Terra.Tests.FixR.FixRMinorTests.AProgressiveScheduleWithAPassSizeOfZeroOrLessStillEnds"
+   ]
+  },
+  {
+   "id": "FFIXR-08",
+   "module": "FIX-R",
+   "feature": "The QC-8 phrases as a dev set (80 of 80 right after the fixes, none confidently wrong) and the frozen held-out round 4 (100 new phrases, EN and FR, eight countries, written before the parser was touched)",
+   "tests": [
+    "Terra.Tests.FixR.FixRIntentDevSetTests.TheQc8PhrasesGiveAtLeastTheMeasuredShareOfRightPlansAndNothingConfidentlyWrong",
+    "Terra.Tests.FixR.FixRIntentDevSetTests.TheGeneralGapsFoundAfterTheHeldOutRunAreClosedAndAnEverydayVerbIsNotMisreadAsRender"
+   ]
+  },
+  {
+   "id": "FFIXR-09",
+   "module": "FIX-R",
+   "feature": "Documents of fix round R: verification steps CO-76 to CO-78 in both languages, the message codes 1220 to 1239, the licence and hash of the time zone boundary data, the corrected statements",
+   "tests": [
+    "Terra.Tests.FixR.FixRDocsTests.TheThreeNewVerificationStepsAreInBothLanguagesWithTheSameIds",
+    "Terra.Tests.FixR.FixRDocsTests.TheNewMessageCodesAreListedInsideTheirRange",
+    "Terra.Tests.FixR.FixRDocsTests.TheTimeZoneBoundaryDataIsCreditedWithItsLicenceAndItsHashIsTheHashOfTheFile",
+    "Terra.Tests.FixR.FixRDocsTests.TheStatementsThatWereWrongAreReplacedAndTheNewBehaviourIsDocumented"
+   ]
+  },
+  {
+   "id": "FM4-26",
+   "module": "M4-INTENT",
+   "feature": "Held-out round 4 of the natural-language layer (fix round R): 100 phrases in English and French over eight countries, written before the parser was changed in that round, frozen by SHA-256, measured once",
+   "tests": [
+    "Terra.Tests.Intent.IntentHeldOut4Tests.The_round_four_held_out_sets_are_frozen_and_hold_100_new_phrases",
+    "Terra.Tests.Intent.IntentHeldOut4Tests.WriteRoundFourReportWhenAsked"
+   ]
   }
  ]
 }
