@@ -324,7 +324,7 @@ PATHLINE = re.compile(r'^\s*"(?:Path|path|Origin)": "(?:<DIR>|<ROOT>)[^"]*",?$')
 
 # ---- JSON outputs: every leaf is compared as a value ---------------------------------------------------------------------------------------------------------------
 # The job JSON, the provenance, the terrahash and the round-trip table are parsed and every member of the original is compared with the same member of the new text: a leaf may differ only
-# in one of the ways below (read in the 94 JSON differences of the 25 scenarios: the old defaults that went away, the version, the neutral height mode, the portable paths, the golden tiles'
+# in one of the ways below (read in the 77 JSON differences of the 25 scenarios: the old defaults that went away, the version, the neutral height mode, the portable paths, the golden tiles'
 # own hashes, the length of the credit text in a file size, the prose of the height notes and the audit evidence, the read-back tolerance); a number, a boolean or any other text that moved
 # is a regression. New members (the modules added after 1.0.0) are free: a member of the original that is missing from the new text is refused.
 JSON_PROSE = {'heights', 'datum_notes_en', 'datum_notes_fr', 'evidence', 'Note'}
