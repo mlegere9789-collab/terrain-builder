@@ -18,10 +18,10 @@ internal static class CliHelp
 	public static readonly IReadOnlyList<CliVerb> Verbs = new CliVerb[]
 	{
 		new CliVerb("ingest", "data", new[] { "terra ingest <files or folders>" }),
-		new CliVerb("audit", "data", new[] { "terra audit <files or folders> [--crs EPSG:n] [--set Input.TextColumns=x,y,z,class] [--masks dir] [--out folder|file.html]   (the sheet terra-audit-<name>.html goes to the current folder unless --out says another)" }),
+		new CliVerb("audit", "data", new[] { "terra audit <files or folders> [--crs EPSG:n] [--set Input.TextColumns=x,y,z,class] [--masks dir] [--out folder|file.html]   ({cli.note.audit})" }),
 		new CliVerb("points", "data", new[] { "terra points <point-cloud files> [--bbox xmin,ymin,xmax,ymax] [--classes 2,66,9] [--crs EPSG:n] [--out file]" }),
 		new CliVerb("crop", "data", new[] { "terra crop --in <folder> --bbox xmin,ymin,xmax,ymax --out file.tif" }),
-		new CliVerb("download", "data", new[] { "terra download --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--online] [--cache <dir>]   (the place decides the provider)" }),
+		new CliVerb("download", "data", new[] { "terra download --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--online] [--cache <dir>]   ({cli.note.download})" }),
 		new CliVerb("imagery", "data", new[] { "terra imagery --bbox xmin,ymin,xmax,ymax --out folder [--resolution 0.5] [--crs EPSG:n] [--offline] [--list]" }),
 		new CliVerb("crs", "data", new[] { "terra crs info <crs>", "terra crs transform <from> <to> [x y [z]] [options]" }),
 		new CliVerb("build", "build", new[] { "terra build job.terrajob [--out dir] [--export contour-dxf,shp,geojson] [--set Path=value]..." }),
@@ -34,7 +34,7 @@ internal static class CliHelp
 		new CliVerb("batch", "build", new[] { "terra batch <folder|list.txt|job.terrajob...> [--out dir] [--export obj,stl] [--summary file] [--recursive] [--stop-on-error] [--jobs N]" }),
 		new CliVerb("serve", "build", new[] { "terra serve [--port N] [--host 127.0.0.1] [--token text] [--root dir]" }),
 		new CliVerb("preset", "build", new[] { "terra preset export <job> <file.terrapreset>", "terra preset import <file.terrapreset> <job>", "terra preset show <file.terrapreset>" }),
-		new CliVerb("options", "build", new[] { "terra options [--lang en|fr] [--set Path=value] [--out file]   (lists every setting)" }),
+		new CliVerb("options", "build", new[] { "terra options [--lang en|fr] [--set Path=value] [--out file]   ({cli.note.options})" }),
 		new CliVerb("manual", "build", new[] { "terra manual [--lang en|fr] [--out file.html]" }),
 		new CliVerb("recent", "build", new[] { "terra recent list|add|pin|unpin|remove <path> [--kind folder|job] [--store file]", "terra recent clear [--all]" }),
 		new CliVerb("aoi", "build", new[] { "terra aoi list|add|remove|use|stats <job> ...", "terra aoi import <file.shp|file.geojson> [--crs EPSG:4326] [--job job.terrajob [--name N]]", "terra aoi area list|add|remove <job> ..." }),
@@ -47,22 +47,24 @@ internal static class CliHelp
 		new CliVerb("footprint", "draw", new[] { "terra footprint job.terrajob --file footprint.shp [--csv [file]]" }),
 		new CliVerb("rampcheck", "draw", new[] { "terra rampcheck job.terrajob [--ramp name | --ramp-json file] [--classes N] [--zmin m] [--zmax m] [--json [file]] [--svg [file]]" }),
 		new CliVerb("style", "draw", new[] { "terra style list", "terra style export <name> <file.terrastyle>", "terra style validate <file.terrastyle>", "terra style apply <file.terrastyle> <job.terrajob>" }),
-		new CliVerb("underbuilding", "draw", new[] { "terra underbuilding job.terrajob [options]   (terrain under buildings; see the manual, City)" }),
+		new CliVerb("underbuilding", "draw", new[] { "terra underbuilding job.terrajob [options]   ({cli.note.underbuilding})" }),
 		new CliVerb("place", "place", new[] { "terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang en|fr]", "terra place matrix" }),
 		new CliVerb("providers", "place", new[] { "terra providers [--country XX] [--kind lidar|elevation|buildings|imagery] [--json]" }),
 		new CliVerb("tiles", "place", new[] { "terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]" }),
-		new CliVerb("lookup", "place", new[] { "terra lookup <position> [--size 100] [--job job.terrajob]", "terra lookup --place \"Valparaiso, Chile\" --online [--pick N]   (place search needs --online)" }),
+		new CliVerb("lookup", "place", new[] { "terra lookup <position> [--size 100] [--job job.terrajob]", "terra lookup --place \"Valparaiso, Chile\" --online [--pick N]   ({cli.note.lookup})" }),
 		new CliVerb("origin", "place", new[] { "terra origin (--job file.terrajob | --aoi xmin,ymin,xmax,ymax) --mode sw|center|picked|custom|raw [--round 100] [--x X --y Y --z Z] [--write]" }),
-		new CliVerb("height", "place", new[] { "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file]   (without --model or --grid the place decides: a national grid that is ready, otherwise the world geoid EGM96, about 0.5 to 1 m)", "terra height --list <lon> <lat>   (every height method that covers the place, with its accuracy and whether it is built in, ready or needs a download)" }),
-		new CliVerb("grids", "place", new[] { "terra grids list --lon X --lat Y   (the height methods that apply at the place, with stated accuracy and status)", "terra grids get <file> --online   (download a national grid from cdn.proj.org with your consent; size and SHA-256 checked; kept in `terra grids path`)", "terra grids path   (the folder of the downloaded grids; TERRA_GRID_DIR changes it)" }),
-		new CliVerb("datumnotes", "place", new[] { "terra datumnotes [--lon X --lat Y] [--horizontal EPSG:n --vertical EPSG:n] [--mode as-supplied|ellipsoidal-to-orthometric|orthometric-to-ellipsoidal] [--lang en|fr]   (without them: the general notes, which name no country)" }),
+		new CliVerb("height", "place", new[] { "terra height <lon> <lat> <z> [--to-ellipsoidal] [--model EPSG:n | --grid file | --method id]   ({cli.note.height1})", "terra height --list <lon> <lat>   ({cli.note.height2})" }),
+		new CliVerb("grids", "place", new[] { "terra grids list --lon X --lat Y   ({cli.note.grids1})", "terra grids get <file> --online   ({cli.note.grids2})", "terra grids path   ({cli.note.grids3})" }),
+		new CliVerb("datumnotes", "place", new[] { "terra datumnotes [--lon X --lat Y] [--horizontal EPSG:n --vertical EPSG:n] [--mode as-supplied|ellipsoidal-to-orthometric|orthometric-to-ellipsoidal] [--lang en|fr]   ({cli.note.datumnotes})" }),
 		new CliVerb("city", "world", new[] { "terra city FILE.laz... [--crs EPSG:n] [--lod 1|2] [--classes auto|file|self] [--out city.json] [--export cityjson|ifc|obj|gltf|glb|dxf PATH] [--update city.json] [--lang en|fr]" }),
 		new CliVerb("env", "world", new[] { "terra env (--lat N --lon N | --place \"Valparaiso, Chile\") [--elevation M] [--zone ZONE] [--online | --offline] [--cache DIR] [--topics all|weather,climate,soil,hazards,elevation] [--units metric|imperial] [--format html|text|json|all] [--out DIR] [--lang en|fr]", "terra env providers [--lang en|fr]" }),
 		new CliVerb("materials", "world", new[] { "terra materials list [--lang en|fr] [--category Roof] [--search brick]", "terra materials bake <id> (<folder> | --out folder)", "terra materials ask \"<request>\"", "terra materials sky <id> <file.hdr>" }),
 		new CliVerb("render", "world", new[] { "terra render image|export|animate|modes [--lat N --lon N] [--date yyyy-MM-dd] [--time HH:mm] [--quality draft|good|best] [--width px] [--lang en|fr]" }),
 		new CliVerb("do", "world", new[] { "terra do \"request\" [--lang en|fr] [--today yyyy-MM-dd] [--site lat,lon] [--select person|tree|lawn|building|wall|roof] [--trace]" }),
-		new CliVerb("package", "tools", new[] { "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png]", "terra package docs --out <folder> [--version v]",
-			"terra package check <file.yak|file.rhi>", "terra package check-folder <offline folder> [--sums-sha256 hash] [--build-root dir] [--no-exe]", "terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]", "terra package uninstall [--root packages-folder] [--version v]" }),
+		new CliVerb("package", "tools", new[] { "terra package build --build-dir <folder with net48/ net7.0/ [net8.0/]> [--version 1.0.1] [--out dir] [--url https://...] [--icon icon.png] [--license LICENSE] [--notices THIRD-PARTY-NOTICES.md] [--sbom sbom.cdx.json] [--docs dir] [--start-here dir]", "terra package docs --out <folder> [--version v] [--url https://...]   ({cli.note.package.docs})",
+			"terra package manifest [--version v] [--url https://...]   ({cli.note.package.manifest})", "terra package sbom --folder <offline folder> --notices <THIRD-PARTY-NOTICES.md> [--version v] [--runtime-version v] [--out file]   ({cli.note.package.sbom})",
+			"terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--lang en|fr]   ({cli.note.package.diagnose})",
+			"terra package check <file.yak|file.rhi>", "terra package check-folder <offline folder> [--sums-sha256 hash] [--build-root dir] [--no-exe] [--no-sbom]", "terra package install <file.yak|file.rhi> [--root packages-folder] [--keep-old]", "terra package uninstall [--root packages-folder] [--version v]", "terra package status [--root packages-folder]   ({cli.note.package.status})" }),
 		new CliVerb("selftest", "dev", new[] { "terra selftest" }),
 		new CliVerb("bench", "dev", new[] { "terra bench" }),
 		new CliVerb("known-answer", "dev", new[] { "terra known-answer [--nodes 101] [--step 0.5]" }),
@@ -71,6 +73,7 @@ internal static class CliHelp
 		new CliVerb("snapshot", "dev", new[] { "terra snapshot <job> [--out dir] [--check file]" }),
 		new CliVerb("stack", "dev", new[] { "terra stack <job> [--out dir] [--units-to-mm n]" }),
 		new CliVerb("golden", "dev", new[] { "terra golden [folder] [--tile-nodes 2000]" }),
+		new CliVerb("sample", "tools", new[] { "terra sample [folder] [--no-city]   ({cli.note.sample})" }),
 		new CliVerb("fit-estimator", "dev", new[] { "terra fit-estimator <folder> [--pattern *.tif] [--table] [--pilot]" }),
 		new CliVerb("estimate-bench", "dev", new[] { "terra estimate-bench [--size N] [--e metres] [--adaptive]" }),
 		new CliVerb("scale", "dev", new[] { "terra scale [--sizes list] [--mosaic folder] [--gate]" }),
@@ -89,6 +92,12 @@ internal static class CliHelp
 	public static CliVerb Find(string verb)
 	{
 		return Verbs.FirstOrDefault((CliVerb v) => v.Name == verb);
+	}
+
+	/// <summary>The prose of a usage line is a note of the string table ({cli.note.NAME}) so that a French run prints it in French; the syntax itself is the same in both languages.</summary>
+	public static string ExpandNotes(string usage)
+	{
+		return System.Text.RegularExpressions.Regex.Replace(usage ?? "", "\\{(cli\\.note\\.[A-Za-z0-9.]+)\\}", (System.Text.RegularExpressions.Match m) => Localization.T(m.Groups[1].Value), System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 	}
 
 	public static string Summary(string verb)
@@ -165,7 +174,7 @@ internal static class CliHelp
 		sb.AppendLine(Localization.T("cli.usage"));
 		foreach (string u in v.Usage)
 		{
-			sb.Append("  ").AppendLine(u);
+			sb.Append("  ").AppendLine(ExpandNotes(u));
 		}
 		if (v.Name == "do")
 		{
@@ -219,7 +228,7 @@ internal static class CliHelp
 	public static string UsageText(string verb)
 	{
 		CliVerb v = Find(verb);
-		return (v == null) ? "" : (Localization.T("cli.usage") + "\n" + string.Join("\n", v.Usage.Select((string u) => "  " + u)));
+		return (v == null) ? "" : (Localization.T("cli.usage") + "\n" + string.Join("\n", v.Usage.Select((string u) => "  " + ExpandNotes(u))));
 	}
 
 	/// <summary>A clean message with the usage of the command, for stderr.</summary>
@@ -339,7 +348,7 @@ internal static class CliHelp
 	private static readonly string[] FrenchFlagVerbs = { "city", "env" };
 
 	/// <summary>Verbs that read neither flag: they only print what the pipeline prints.</summary>
-	private static readonly string[] NoLanguageVerbs = { "help", "version", "ingest", "audit", "points", "crop", "download", "imagery", "crs", "build", "export", "rebuild-compare", "estimate", "sensitivity", "redetail", "batch", "serve", "preset", "recent", "aoi", "contours", "profile", "section", "spot", "curvature", "grid", "footprint", "rampcheck", "style", "underbuilding", "lookup", "origin", "height", "grids", "package", "selftest", "bench", "known-answer", "printer", "cutfill", "snapshot", "stack", "golden", "fit-estimator", "estimate-bench", "scale", "fuzz", "prof", "refdump" };
+	private static readonly string[] NoLanguageVerbs = { "help", "version", "ingest", "audit", "points", "crop", "download", "imagery", "crs", "build", "export", "rebuild-compare", "estimate", "sensitivity", "redetail", "batch", "serve", "preset", "recent", "aoi", "contours", "profile", "section", "spot", "curvature", "grid", "footprint", "rampcheck", "style", "underbuilding", "lookup", "origin", "height", "grids", "package", "selftest", "bench", "known-answer", "printer", "cutfill", "snapshot", "stack", "golden", "sample", "fit-estimator", "estimate-bench", "scale", "fuzz", "prof", "refdump" };
 
 	/// <summary>
 	/// The one language flag: "--lang en|fr" (also "--lang=fr"); "--french" is an alias of "--lang fr". Takes the flag out of the arguments, sets the language of the messages,

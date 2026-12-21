@@ -157,9 +157,71 @@ public static class RhinoCity
 		return res;
 	}
 
+	/// <summary>
+	/// Moves the objects of the layers that older versions named "Terra Builder::City..." onto "Terrain Builder::City..." and deletes the old layers (QC12-08). The plan is made by the headless
+	/// <see cref="CityLayerMigration"/>; this only carries it out. Returns the number of objects moved (0 when the document holds nothing of the old spelling). Compile-only here: step CY-7 asks the owner.
+	/// </summary>
+	public static int MigrateLegacyLayers(RhinoDoc doc)
+	{
+		List<string> paths = new List<string>();
+		foreach (Layer l in doc.Layers)
+		{
+			if (!l.IsDeleted)
+			{
+				paths.Add(l.FullPath);
+			}
+		}
+		IReadOnlyList<CityLayerMove> plan = CityLayerMigration.Plan(paths);
+		if (plan.Count == 0)
+		{
+			return 0;
+		}
+		int moved = 0;
+		foreach (CityLayerMove m in plan)
+		{
+			int from = doc.Layers.FindByFullPath(m.From, -1);
+			if (from < 0)
+			{
+				continue;
+			}
+			Layer old = doc.Layers[from];
+			if (old.IsLocked)
+			{
+				old.IsLocked = false;
+				doc.Layers.Modify(old, from, true);
+			}
+			int to = RhinoBuilders.EnsureLayer(doc, m.To, old.Color);
+			foreach (RhinoObject o in doc.Objects.FindByLayer(old))
+			{
+				ObjectAttributes a2 = o.Attributes.Duplicate();
+				a2.LayerIndex = to;
+				if (doc.Objects.ModifyAttributes(o, a2, true))
+				{
+					moved++;
+				}
+			}
+		}
+		// the old layers go deepest first, then the old root when nothing is left under it
+		for (int i = plan.Count - 1; i >= 0; i--)
+		{
+			int idx = doc.Layers.FindByFullPath(plan[i].From, -1);
+			if (idx >= 0 && doc.Objects.FindByLayer(doc.Layers[idx]).Length == 0 && (doc.Layers[idx].GetChildren() ?? new Layer[0]).Length == 0)
+			{
+				doc.Layers.Delete(idx, true);
+			}
+		}
+		int top = doc.Layers.FindByFullPath(CityLayerMigration.LegacyTop, -1);
+		if (top >= 0 && doc.Objects.FindByLayer(doc.Layers[top]).Length == 0 && (doc.Layers[top].GetChildren() ?? new Layer[0]).Length == 0)
+		{
+			doc.Layers.Delete(top, true);
+		}
+		return moved;
+	}
+
 	/// <summary>Adds ready meshes to the document (one per object, on the layer of its kind) and returns their ids.</summary>
 	public static List<Guid> AddMeshes(RhinoDoc doc, IEnumerable<KeyValuePair<CityObject, Mesh>> meshes, string runId)
 	{
+		MigrateLegacyLayers(doc);
 		List<Guid> ids = new List<Guid>();
 		StampInfo stamp = RhinoStamp.FromDocument(doc, null);
 		foreach (KeyValuePair<CityObject, Mesh> kv in meshes)

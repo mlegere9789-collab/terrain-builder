@@ -1,13 +1,13 @@
 # LiDAR and DEM input types: how terrain and contours are produced from each
 
-Audit of the whole path (ingest, audit A-xx, build, contours, export) for every input the plug-in reads, with real runs. Every row is exercised by an automated test; the fixtures are written by independent tools (GDAL through rasterio, laspy, numpy, pye57 / libE57Format, plyfile, libzstd, libLerc, tifffile, and hand-written PLY, PCD, E57 and text writers in `tools/LidarPy/make_fixtures.py`). Nothing here depends on the file extension.
+Audit of the whole path (ingest, audit A-xx, build, contours, export) for every input the plug-in reads, with real runs. Every row was exercised by the developers' automatic tests (they are not part of this package); the fixtures are written by independent tools (GDAL through rasterio, laspy, numpy, pye57 / libE57Format, plyfile, libzstd, libLerc, tifffile, and hand-written PLY, PCD, E57 and text writers in `tools/LidarPy/make_fixtures.py`). Nothing here depends on the file extension.
 
 ## 1. The route from an input to contours
 
 | Input | Detected by | Reader | Terrain model | Contours from | Audit items |
 |---|---|---|---|---|---|
-| IGN MNT (GeoTIFF float32 DTM, extension-less) | TIFF header | `GeoTiffSource` | exact grid or adaptive TIN | the surface built | A-01..A-24 |
-| IGN MNS (DSM), MNH (CHM) | TIFF header + name token, or `JobSource.Product` | same | same; `Audit.AcceptedProducts` must list it (A-06b WARN, I-06), never mixed with MNT (T-04 BLOCK) | same (heights of the model) | A-06b, T-04 |
+| National terrain model (GeoTIFF float32 DTM, extension-less or not; for example the IGN MNT of France, the AHN DTM of the Netherlands, swissALTI3D) | TIFF header | `GeoTiffSource` | exact grid or adaptive TIN | the surface built | A-01..A-24 |
+| Surface or canopy products (DSM, CHM; for example the IGN MNS and MNH) | TIFF header + name token, or `JobSource.Product` | same | same; `Audit.AcceptedProducts` must list it (A-06b WARN, I-06), never mixed with a terrain model (T-04 BLOCK) | same (heights of the model) | A-06b, T-04 |
 | GeoTIFF float32/64, int8/16/32, uint8/16/32 + scale/offset, tiled/strips, LZW, Deflate, PackBits, ZSTD, LERC (versions 1-6, lossless float, Huffman 8-bit; + Deflate/ZSTD), JPEG (compression 7 baseline 8/12 bit and lossless, old-style 6), predictors 2/3, BigTIFF, COG, ModelTransformationTag | TIFF header | `GeoTiffSource` | as above | as above | as above |
 | Multi-band GeoTIFF (pixel or band interleaved, any codec above) | TIFF header (`SamplesPerPixel` > 1) | `GeoTiffSource`: band by description or `Input.Band` | as above | as above | Ingest note "n-band" |
 | Rotated or sheared GeoTIFF (ModelTransformationTag with rotation) | tag 34264 | `AffineSource` over `GeoTiffSource` | exact grid after the turn (quarter turns and flips are exact) | as above | W804 when interpolated |
@@ -28,7 +28,7 @@ Classes (point clouds): default 2, 66, 9 (`Points.Classes`). Choosing other clas
 
 ## 2. Exact-answer evidence
 
-Fixture surfaces (41 x 41 nodes, 0.5 m, Lambert-93): the plane z = 100 + 0.25 dx + 0.125 dy (exact in float32, int16 x 0.0625, ASCII) and the cone z = 110 - 0.4 r.
+Fixture surfaces (41 x 41 nodes, 0.5 m, a projected system in metres): the plane z = 100 + 0.25 dx + 0.125 dy (exact in float32, int16 x 0.0625, ASCII) and the cone z = 110 - 0.4 r.
 
 * `LidarContourTests` (about 100 cases): the same plane in 28 raster encodings and 23 point-cloud encodings goes through the real pipeline (audit, build, verification AC-1..AC-10 where they apply, contours). Every vertex of every contour is at its level within 1e-6 m (the formula), lines are open and end on the edge of the area, higher ground is on the left, the length at each level equals the clipped-line length of the formula within 1e-6 m, index contours are every 5th level. For rasters both the exact grid and the adaptive TIN, for clouds both the TIN of the ground points and the exact grid made from them.
 * `LidarMixedInputTests`: three tiles in GeoTIFF + ENVI + Esri ASCII give the same geometry hash and contour hash as one file; two clouds (LAS + PLY) give one TIN; raster + cloud keeps the terrain of the raster (hash equal to the raster-only build) and reports the class census; class filters change the TIN as expected; MNS / MNH guard; CRS-less files ask for an acknowledgement.
@@ -36,7 +36,7 @@ Fixture surfaces (41 x 41 nodes, 0.5 m, Lambert-93): the plane z = 100 + 0.25 dx
 * `LidarCliTests`: `terra ingest`, `audit`, `points`, `build --export contour-dxf,shp,geojson`, `contours` on every kind.
 * Readers against independent writers: `LidarPointCloudFormatTests` / `LidarRasterFormatTests` (fixtures), `LidarIndependentWriterTests` (pye57, plyfile, libzstd at levels 1-19, libLerc for every data type, error bound and mask, tifffile for ModelTransformationTag), `LidarTiffExtrasTests` (multi-band, rotated, JPEG), `LidarLercTests` (libLerc codec versions 2-6, depth, bands, masks, lossless float, no-data), `LidarJpegLosslessTests`, `LidarZstdDictionaryTests`.
 
-## 3. Real IGN data cross-check (tile 1057_6306, two tiles west of the E-1027 tile 1059_6306)
+## 3. A real-data cross-check (one French IGN LiDAR HD tile, 1057_6306; a labelled test case, not a default)
 
 `LidarRealDataTests` (fails when the data are missing, like the other real-data tests). Ground points (class 2 and 66) of the 100 m x 100 m box 1057100,6305100 - 1057200,6305200 from the real COPC 1.4 file (31,114,376 points, format 6, 179 MB) are triangulated (PointCloudTin) and contoured at 1 m; the real MNT raster of the same tile is contoured at 1 m.
 
@@ -55,8 +55,8 @@ The two products agree to the interpolation error of IGN's terrain model, not bi
 
 * `Auditor` dereferenced a null raster header for any Esri ASCII or XYZ source (A-06): fixed; all non-TIFF sources now go through `RasterOpener`.
 * The E57 file header stores the XML offset before the XML length; the first reader had them swapped (caught by libE57Format files written through pye57).
-* Contour exports were labelled Lambert-93 whatever the data's system: the `.prj` and GeoJSON `crs` now follow the data (`CrsWkt`, `GisExport`).
-* A raster whose name carries no IGN product token ignored `JobSource.Product`, so an MNS or MNH could be built as terrain without the I-06 / T-04 guard: the declared product now counts.
+* Contour exports were labelled with one fixed system whatever the data's system: the `.prj` and GeoJSON `crs` now follow the data (`CrsWkt`, `GisExport`).
+* A raster whose name carries no product token (for example the IGN MNS or MNH) ignored `JobSource.Product`, so an MNS or MNH could be built as terrain without the I-06 / T-04 guard: the declared product now counts.
 * Point-cloud AC-1 tolerance at real coordinate magnitudes (above).
 
 ## 5. Layouts and codecs beyond one north-up band

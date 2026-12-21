@@ -91,10 +91,40 @@ public static class StylePresetLibrary
 		return stylePreset;
 	}
 
+	/// <summary>The French name and description of each bundled preset (key: the English name, which is also the name stored in a preset file).</summary>
+	private static readonly Dictionary<string, (string Name, string Description)> French = new Dictionary<string, (string, string)>(StringComparer.Ordinal)
+	{
+		["Soft hypsometric"] = ("Hypsométrique doux", "Aspect par défaut : teintes douces avec un léger ombrage."),
+		["Classic atlas"] = ("Atlas classique", "Teintes d'atlas du vert au brun, bandes de 10 m et courbes maîtresses."),
+		["Grayscale print"] = ("Impression en gris", "Dégradé de gris avec un fort ombrage, pour l'impression en noir et blanc."),
+		["High contrast"] = ("Contraste élevé", "Dégradé saturé bleu-jaune-rouge pour la projection et les écrans."),
+		["Colour-blind safe"] = ("Sûr pour le daltonisme", "Dégradé perceptuellement uniforme du violet foncé au jaune, distinguable en protanopie, deutéranopie et tritanopie."),
+		["Slope analysis"] = ("Analyse des pentes", "Classes de pente à 10, 20, 30 et 45 degrés."),
+		["Aspect"] = ("Exposition", "Couleurs d'exposition en rose des vents, les zones plates restant neutres."),
+		["Hillshade multi-sun"] = ("Ombrage du relief", "Ombrage simple du relief, soleil à 315 degrés, hauteur de 40 degrés."),
+		["Geomorphology: profile curvature"] = ("Géomorphologie : courbure en profil", "Courbure en profil (convexe en rouge, concave en bleu), Zevenbergen-Thorne."),
+		["Geomorphology: plan curvature"] = ("Géomorphologie : courbure en plan", "Courbure en plan (crêtes et vallées en plan), Evans-Young."),
+		["Site study"] = ("Étude de site", "Courbes de 0,5 m, courbes maîtresses étiquetées, cotes ponctuelles et grille."),
+		["Coast and water"] = ("Côte et eau", "Terrain dont les zones plates proches du niveau de la mer sont colorées en eau."),
+		["Alpine custom ramp"] = ("Dégradé alpin personnalisé", "Un dégradé personnalisé avec des repères à des altitudes exactes (mètres), interpolé en Oklab.")
+	};
+
+	/// <summary>The name of a bundled preset in the language asked; the name of any other preset is its own.</summary>
+	public static string DisplayName(StylePreset preset, bool french)
+	{
+		return french && French.TryGetValue(preset.Name, out (string Name, string Description) f) ? f.Name : preset.Name;
+	}
+
+	public static string DisplayDescription(StylePreset preset, bool french)
+	{
+		return french && French.TryGetValue(preset.Name, out (string Name, string Description) f) ? f.Description : preset.Description;
+	}
+
+	/// <summary>The preset of that name; the English name or the French name of a bundled preset finds it.</summary>
 	public static StylePreset? Find(string name)
 	{
 		string name2 = name;
-		return Bundled.FirstOrDefault((StylePreset p) => string.Equals(p.Name, name2, StringComparison.OrdinalIgnoreCase));
+		return Bundled.FirstOrDefault((StylePreset p) => string.Equals(p.Name, name2, StringComparison.OrdinalIgnoreCase) || (French.TryGetValue(p.Name, out (string Name, string Description) f) && string.Equals(f.Name, name2, StringComparison.OrdinalIgnoreCase)));
 	}
 
 	public static List<StylePreset> LoadFolder(string dir, List<Msg>? problems = null)

@@ -91,7 +91,7 @@ public sealed class OriginChoice
 			CheckRound(RoundTo, allowZero: false);
 			num2 = Math.Floor(aoi.XMin / RoundTo) * RoundTo;
 			num3 = Math.Floor(aoi.YMin / RoundTo) * RoundTo;
-			text = $"south-west corner of the area rounded down to {RoundTo.ToString("0", CultureInfo.InvariantCulture)} m = ({Fmt(num2)}, {Fmt(num3)})";
+			text = Bi.T($"south-west corner of the area rounded down to {RoundTo.ToString("0", CultureInfo.InvariantCulture)} m = ({Fmt(num2)}, {Fmt(num3)})", $"angle sud-ouest de la zone arrondi vers le bas à {RoundTo.ToString("0", CultureInfo.InvariantCulture)} m = ({Fmt(num2)}, {Fmt(num3)})");
 			break;
 		case OriginMode.AoiCenter:
 			CheckRound(RoundTo, allowZero: true);
@@ -102,25 +102,25 @@ public sealed class OriginChoice
 				num2 = Math.Round(num2 / RoundTo, MidpointRounding.AwayFromZero) * RoundTo;
 				num3 = Math.Round(num3 / RoundTo, MidpointRounding.AwayFromZero) * RoundTo;
 			}
-			text = $"centre of the area{((RoundTo > 0.0) ? (" rounded to " + RoundTo.ToString("0", CultureInfo.InvariantCulture) + " m") : "")} = ({Fmt(num2)}, {Fmt(num3)})";
+			text = Bi.T($"centre of the area{((RoundTo > 0.0) ? (" rounded to " + RoundTo.ToString("0", CultureInfo.InvariantCulture) + " m") : "")} = ({Fmt(num2)}, {Fmt(num3)})", $"centre de la zone{((RoundTo > 0.0) ? (" arrondi à " + RoundTo.ToString("0", CultureInfo.InvariantCulture) + " m") : "")} = ({Fmt(num2)}, {Fmt(num3)})");
 			break;
 		case OriginMode.PickedPoint:
 			CheckFinite(X, Y, 0.0, "picked point");
 			num2 = X;
 			num3 = Y;
-			text = $"picked point ({Fmt(num2)}, {Fmt(num3)})";
+			text = Bi.T($"picked point ({Fmt(num2)}, {Fmt(num3)})", $"point choisi ({Fmt(num2)}, {Fmt(num3)})");
 			break;
 		case OriginMode.Custom:
 			CheckFinite(X, Y, Z, "custom origin");
 			num2 = X;
 			num3 = Y;
 			num = Z;
-			text = $"custom origin ({Fmt(num2)}, {Fmt(num3)}, {Fmt(num)})";
+			text = Bi.T($"custom origin ({Fmt(num2)}, {Fmt(num3)}, {Fmt(num)})", $"origine libre ({Fmt(num2)}, {Fmt(num3)}, {Fmt(num)})");
 			break;
 		case OriginMode.Lambert93Raw:
 			num2 = 0.0;
 			num3 = 0.0;
-			text = "coordinates of the model's coordinate system kept raw (origin 0, 0)";
+			text = Bi.T("coordinates of the model's coordinate system kept raw (origin 0, 0)", "coordonnées du système de coordonnées du modèle gardées brutes (origine 0, 0)");
 			list.Add(GeodesyMessages.W340(Math.Max(Math.Abs(aoi.XMin), Math.Abs(aoi.XMax)), Math.Max(Math.Abs(aoi.YMin), Math.Abs(aoi.YMax))));
 			break;
 		default:

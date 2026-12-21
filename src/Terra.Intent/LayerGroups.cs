@@ -41,7 +41,7 @@ public static class LayerGroups
 		G("lawns", new[] { "Terrain::Lawns" }, "the lawns", "les pelouses"),
 		G("plants", new[] { "Terrain::Plants", "Terrain::Garden beds" }, "the plants and garden beds", "les plantes et les massifs"),
 		G("people", new[] { "Terrain Builder::Figures" }, "the people and animals", "les personnages et les animaux"),
-		G("buildings", new[] { "Terra Builder::City" }, "the buildings", "les bâtiments")
+		G("buildings", new[] { Terra.City.CityKeys.LayerRoot, Terra.City.CityKeys.LegacyLayerRoot /* the spelling of documents written before fix round V (QC12-08) */ }, "the buildings", "les bâtiments")
 	};
 
 	private static Group G(string id, string[] prefixes, string en, string fr)

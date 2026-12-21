@@ -245,10 +245,10 @@ internal static class AnyPlaceCli
 			string folder = a.Length > 2 && !a[2].StartsWith("--", StringComparison.Ordinal) ? a[2] : "";
 			if (folder.Length == 0 || !Directory.Exists(folder))
 			{
-				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--fr]");
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package diagnose <folder with TerrainBuilder.rhp and Terra.*.dll> [--lang en|fr]");
 				return 2;
 			}
-			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr")));
+			Console.Write(PackageSigning.DiagnoseFolder(folder, a.Contains("--fr") || Localization.French));   // --fr stays accepted; the global --lang fr does the same (QC12-12)
 			return 0;
 		}
 		case "docs":
@@ -435,7 +435,7 @@ internal static class AnyPlaceCli
 			return 0;
 		}
 		default:
-			Console.WriteLine("terra package manifest|build|sbom|check|check-folder|install|uninstall|status   (Yak .yak and .rhi packages; install works without Yak)");
+			Console.WriteLine(CliHelp.UsageText("package"));
 			return verb == "help" ? 0 : 1;
 		}
 	}

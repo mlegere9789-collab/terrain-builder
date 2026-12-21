@@ -124,11 +124,11 @@ public static class PlaceParser
 	{
 		if (!Num.Finite(lat) || !Num.Finite(lon) || lat < -90.0 || lat > 90.0)
 		{
-			throw new FormatException("the latitude must be between -90 and 90");
+			throw new FormatException(Bi.T("the latitude must be between -90 and 90", "la latitude doit être comprise entre -90 et 90"));
 		}
 		if (lon < -180.0 || lon > 180.0)
 		{
-			throw new FormatException("the longitude must be between -180 and 180");
+			throw new FormatException(Bi.T("the longitude must be between -180 and 180", "la longitude doit être comprise entre -180 et 180"));
 		}
 	}
 
@@ -158,7 +158,7 @@ public static class PlaceParser
 				return Exact(Dbl(m.Groups[1].Value), Dbl(m.Groups[2].Value), PlaceKind.MapLink, "", 1.0);
 			}
 		}
-		throw new FormatException("no position found in this link");
+		throw new FormatException(Bi.T("no position found in this link", "aucune position trouvée dans ce lien"));
 	}
 
 	// ------------------------------------------------------------------ EPSG:code x y
@@ -223,7 +223,7 @@ public static class PlaceParser
 		string rest = m.Groups["rest"].Success ? m.Groups["rest"].Value.Trim() : "";
 		if (rest.Length == 0)
 		{
-			throw new FormatException("a short plus code needs a nearby place, for example \"" + code + " Utrecht, Netherlands\"");
+			throw new FormatException(Bi.T("a short plus code needs a nearby place, for example \"" + code + " Utrecht, Netherlands\"", "un code plus court a besoin d'un lieu proche, par exemple \"" + code + " Utrecht, Pays-Bas\""));
 		}
 		PlaceFix near;
 		Msg err;
@@ -233,7 +233,7 @@ public static class PlaceParser
 			near = TryLatLon(Clean(rest));
 			if (near == null)
 			{
-				throw new FormatException("the place \"" + rest + "\" next to the short code was not found");
+				throw new FormatException(Bi.T("the place \"" + rest + "\" next to the short code was not found", "le lieu \"" + rest + "\" à côté du code court est introuvable"));
 			}
 		}
 		string full = PlusCode.RecoverNearest(code, near.Lat, near.Lon);
@@ -285,18 +285,18 @@ public static class PlaceParser
 		}
 		if (e < 100000.0 || e > 900000.0)
 		{
-			throw new FormatException("a UTM easting is between 100 000 and 900 000 m");
+			throw new FormatException(Bi.T("a UTM easting is between 100 000 and 900 000 m", "une abscisse UTM est comprise entre 100 000 et 900 000 m"));
 		}
 		if (n < 0.0 || n > 10000000.0)
 		{
-			throw new FormatException("a UTM northing is between 0 and 10 000 000 m");
+			throw new FormatException(Bi.T("a UTM northing is between 0 and 10 000 000 m", "une ordonnée UTM est comprise entre 0 et 10 000 000 m"));
 		}
 		if (hemiText.Length > 0)
 		{
 			south = hemiText.StartsWith("s", StringComparison.OrdinalIgnoreCase);
 			if (!UtmZones.NorthingPossible(south, n))
 			{
-				throw new FormatException("UTM northing " + Num.F(n, 0) + " is impossible in the " + (south ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000, south of 80 S: 1 100 000 to 10 000 000); check north / south and the northing");
+				throw new FormatException(Bi.T("UTM northing " + Num.F(n, 0) + " is impossible in the " + (south ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000, south of 80 S: 1 100 000 to 10 000 000); check north / south and the northing", "l'ordonnée UTM " + Num.F(n, 0) + " est impossible dans l'hémisphère " + (south ? "sud" : "nord") + " (nord : 0 à 9 350 000, au sud de 80 S : 1 100 000 à 10 000 000) ; vérifiez nord / sud et l'ordonnée"));
 			}
 		}
 		else if (bandText.Length > 0)
@@ -314,7 +314,7 @@ public static class PlaceParser
 			{
 				return null;
 			}
-			throw new FormatException("say north or south (for example \"UTM 31 north 500000 5770000\") or give the latitude band letter");
+			throw new FormatException(Bi.T("say north or south (for example \"UTM 31 north 500000 5770000\") or give the latitude band letter", "dites nord ou sud (par exemple \"UTM 31 nord 500000 5770000\") ou donnez la lettre de bande de latitude"));
 		}
 		(double lat, double lon) = UtmGrid.ToLonLat(new UtmGrid.Position(zone, south, e, n));
 		CheckRange(lat, lon);
@@ -356,7 +356,7 @@ public static class PlaceParser
 		}
 		if (min >= 60.0 || sec >= 60.0)
 		{
-			throw new FormatException("minutes and seconds must be below 60");
+			throw new FormatException(Bi.T("minutes and seconds must be below 60", "les minutes et les secondes doivent être inférieures à 60"));
 		}
 		return deg + min / 60.0 + sec / 3600.0;
 	}
@@ -513,7 +513,7 @@ public static class PlaceParser
 		string post = m.Groups["post"].Value.ToUpperInvariant();
 		if (pre.Length > 0 && post.Length > 0)
 		{
-			throw new FormatException("a hemisphere letter is given twice");
+			throw new FormatException(Bi.T("a hemisphere letter is given twice", "une lettre d'hémisphère est donnée deux fois"));
 		}
 		string hem = pre.Length > 0 ? pre : post;
 		c.Hem = hem.Length > 0 ? (hem[0] == 'O' ? 'W' : hem[0]) : '\0';
@@ -521,7 +521,7 @@ public static class PlaceParser
 		c.Negative = c.HasSign && m.Groups["sign"].Value == "-";
 		if (c.HasSign && c.Hem != '\0')
 		{
-			throw new FormatException("a plus or minus sign and a hemisphere letter cannot both be given");
+			throw new FormatException(Bi.T("a plus or minus sign and a hemisphere letter cannot both be given", "un signe plus ou moins et une lettre d'hémisphère ne peuvent pas être donnés ensemble"));
 		}
 		double d = Dbl(m.Groups["d"].Value);
 		double mi = m.Groups["m"].Success ? Dbl(m.Groups["m"].Value) : 0.0;
@@ -532,17 +532,17 @@ public static class PlaceParser
 		{
 			if (mi >= 60.0)
 			{
-				throw new FormatException("minutes and seconds must be below 60");
+				throw new FormatException(Bi.T("minutes and seconds must be below 60", "les minutes et les secondes doivent être inférieures à 60"));
 			}
-			throw new FormatException("minutes must be whole when seconds are given");
+			throw new FormatException(Bi.T("minutes must be whole when seconds are given", "les minutes doivent être entières quand des secondes sont données"));
 		}
 		if (c.HasSeconds && se >= 60.0)
 		{
-			throw new FormatException("minutes and seconds must be below 60");
+			throw new FormatException(Bi.T("minutes and seconds must be below 60", "les minutes et les secondes doivent être inférieures à 60"));
 		}
 		if ((c.HasMinutes || c.HasSeconds) && Math.Abs(d - Math.Floor(d)) > 1e-12)
 		{
-			throw new FormatException("degrees must be whole when minutes are given");
+			throw new FormatException(Bi.T("degrees must be whole when minutes are given", "les degrés doivent être entiers quand des minutes sont données"));
 		}
 		c.Value = d + mi / 60.0 + se / 3600.0;
 		c.Marked = Regex.IsMatch(t, @"[°'""]", RegexOptions.CultureInvariant);
@@ -557,7 +557,7 @@ public static class PlaceParser
 		bool c2IsLon = c2.Hem == 'E' || c2.Hem == 'W';
 		if ((c1IsLat && c2IsLat) || (c1IsLon && c2IsLon))
 		{
-			throw new FormatException("two latitudes or two longitudes were given");
+			throw new FormatException(Bi.T("two latitudes or two longitudes were given", "deux latitudes ou deux longitudes ont été données"));
 		}
 		bool swap;
 		if (c1IsLat || c2IsLon)
@@ -588,11 +588,11 @@ public static class PlaceParser
 		bool dms = lat.HasMinutes || lon.HasMinutes;
 		if (Math.Abs(latV) > 90.0)
 		{
-			throw new FormatException("the latitude must be between -90 and 90");
+			throw new FormatException(Bi.T("the latitude must be between -90 and 90", "la latitude doit être comprise entre -90 et 90"));
 		}
 		if (Math.Abs(lonV) > 180.0)
 		{
-			throw new FormatException("the longitude must be between -180 and 180");
+			throw new FormatException(Bi.T("the longitude must be between -180 and 180", "la longitude doit être comprise entre -180 et 180"));
 		}
 		double decimals = Math.Max(DecimalPlaces(original), 0);
 		double acc = dms ? (lat.HasSeconds ? 30.0 : 1850.0) : Math.Max(0.1, 111320.0 / Math.Pow(10.0, Math.Min(decimals, 8)) / 2.0);

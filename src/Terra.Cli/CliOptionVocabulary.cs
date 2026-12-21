@@ -180,6 +180,7 @@ internal static class CliOptionVocabulary
 		"--mut",
 		"--name",
 		"--no-bridges",
+		"--no-city",
 		"--no-clean-walls",
 		"--no-exe",
 		"--no-fences",

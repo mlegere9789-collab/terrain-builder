@@ -1,4 +1,5 @@
 using System;
+using Terra.Core;
 using Terra.Geodesy;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -75,12 +76,12 @@ public static class Mgrs
 		Match m = Pattern.Match(text);
 		if (!m.Success)
 		{
-			throw new FormatException("not an MGRS reference");
+			throw new FormatException(Bi.T("not an MGRS reference", "ce n'est pas une référence MGRS"));
 		}
 		int zone = int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
 		if (zone < 1 || zone > 60)
 		{
-			throw new FormatException("the zone must be 1 to 60");
+			throw new FormatException(Bi.T("the zone must be 1 to 60", "le fuseau doit être de 1 à 60"));
 		}
 		char band = char.ToUpperInvariant(m.Groups[2].Value[0]);
 		char colL = char.ToUpperInvariant(m.Groups[3].Value[0]);
@@ -93,7 +94,7 @@ public static class Mgrs
 		{
 			if (a.Length != b.Length)
 			{
-				throw new FormatException("the easting and northing need the same number of digits");
+				throw new FormatException(Bi.T("the easting and northing need the same number of digits", "l'abscisse et l'ordonnée veulent le même nombre de chiffres"));
 			}
 			ePart = a;
 			nPart = b;
@@ -102,19 +103,19 @@ public static class Mgrs
 		{
 			if (a.Length % 2 != 0)
 			{
-				throw new FormatException("an odd number of digits cannot be split into easting and northing");
+				throw new FormatException(Bi.T("an odd number of digits cannot be split into easting and northing", "un nombre impair de chiffres ne se partage pas entre abscisse et ordonnée"));
 			}
 			ePart = a.Substring(0, a.Length / 2);
 			nPart = a.Substring(a.Length / 2);
 		}
 		if (ePart.Length > 5)
 		{
-			throw new FormatException("at most 5 digits per coordinate");
+			throw new FormatException(Bi.T("at most 5 digits per coordinate", "au plus 5 chiffres par coordonnée"));
 		}
 		int colIdx = ColLetters(zone).IndexOf(colL);
 		if (colIdx < 0)
 		{
-			throw new FormatException("the column letter " + colL + " does not exist in zone " + zone.ToString(CultureInfo.InvariantCulture));
+			throw new FormatException(Bi.T("the column letter " + colL + " does not exist in zone " + zone.ToString(CultureInfo.InvariantCulture), "la lettre de colonne " + colL + " n'existe pas dans le fuseau " + zone.ToString(CultureInfo.InvariantCulture)));
 		}
 		double e100 = (colIdx + 1) * 100000.0;
 		int rowIdx = Rows.IndexOf(rowL);
@@ -142,7 +143,7 @@ public static class Mgrs
 		(double lat, double lon) = UtmGrid.ToLonLat(new UtmGrid.Position(zone, south, e + c, n + c));
 		if (UtmZones.ZoneFor(lat, lon) != zone && Math.Abs(UtmZones.CentralMeridian(zone) - lon) > 3.5)
 		{
-			throw new FormatException("the reference lies outside its zone");
+			throw new FormatException(Bi.T("the reference lies outside its zone", "la référence est hors de son fuseau"));
 		}
 		return (lat, lon, size / 2.0 * 1.4142);
 	}

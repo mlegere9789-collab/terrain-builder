@@ -653,7 +653,7 @@ public static class PipelineRunner
 				{
 					ZOffset = modelTransform.ZOffset + applied.ZOffset
 				},
-				OriginDescription = (originResult?.Description ?? $"south-west corner of the area rounded down to 100 m = ({modelTransform.OriginX}, {modelTransform.OriginY})"),
+				OriginDescription = (originResult?.Description ?? Bi.T($"south-west corner of the area rounded down to 100 m = ({modelTransform.OriginX}, {modelTransform.OriginY})", $"angle sud-ouest de la zone arrondi vers le bas à 100 m = ({modelTransform.OriginX}, {modelTransform.OriginY})")),
 				HeightDescription = applied.Description,
 				Datum = datum
 			};

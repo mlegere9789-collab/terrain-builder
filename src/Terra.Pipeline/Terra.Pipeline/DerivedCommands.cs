@@ -669,7 +669,7 @@ public static class DerivedCommands
 		case "list":
 			foreach (StylePreset item in StylePresetLibrary.Bundled)
 			{
-				o.WriteLine(item.Name + ": " + item.Description);
+				o.WriteLine(StylePresetLibrary.DisplayName(item, Localization.French) + ": " + StylePresetLibrary.DisplayDescription(item, Localization.French));
 			}
 			return 0;
 		case "export":

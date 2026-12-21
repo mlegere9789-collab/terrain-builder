@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using Terra.Core;
 using Terra.Geodesy;
 
 internal static class CrsCli
@@ -68,10 +69,10 @@ internal static class CrsCli
 		StringBuilder sb = new StringBuilder();
 		StringBuilder stringBuilder = sb;
 		StringBuilder stringBuilder2 = stringBuilder;
-		stringBuilder2.AppendLine($"{(((crs.Id.Length > 0) ? crs.Id : "(no authority code)"))}  {crs.Name}");
+		stringBuilder2.AppendLine($"{(((crs.Id.Length > 0) ? crs.Id : Bi.T("(no authority code)", "(pas de code d'autorité)")))}  {crs.Name}");
 		stringBuilder = sb;
 		StringBuilder stringBuilder3 = stringBuilder;
-		stringBuilder3.AppendLine($"  kind: {crs.Kind}; axes (authority order): {crs.AxisDirections}");
+		stringBuilder3.AppendLine(Bi.T($"  kind: {crs.Kind}; axes (authority order): {crs.AxisDirections}", $"  genre : {crs.Kind} ; axes (ordre de l'autorité) : {crs.AxisDirections}"));
 		if (!(crs is GeographicCrs geographicCrs))
 		{
 			if (!(crs is ProjectedCrs projectedCrs))
@@ -86,20 +87,20 @@ internal static class CrsCli
 							{
 								stringBuilder = sb;
 								StringBuilder stringBuilder4 = stringBuilder;
-								stringBuilder4.AppendLine($"  parent: {localCrs.Parent}; parent = T + M * local with M=[[{localCrs.A11},{localCrs.A12}],[{localCrs.A21},{localCrs.A22}]] T=({localCrs.Tx},{localCrs.Ty})");
+								stringBuilder4.AppendLine(Bi.T($"  parent: {localCrs.Parent}; parent = T + M * local with M=[[{localCrs.A11},{localCrs.A12}],[{localCrs.A21},{localCrs.A22}]] T=({localCrs.Tx},{localCrs.Ty})", $"  parent : {localCrs.Parent} ; parent = T + M * local avec M=[[{localCrs.A11},{localCrs.A12}],[{localCrs.A21},{localCrs.A22}]] T=({localCrs.Tx},{localCrs.Ty})"));
 							}
 						}
 						else
 						{
-							sb.Append("  horizontal: ").AppendLine(compoundCrs.Horizontal.ToString());
-							sb.Append("  vertical: ").AppendLine(compoundCrs.Vertical.ToString());
+							sb.Append(Bi.T("  horizontal: ", "  horizontal : ")).AppendLine(compoundCrs.Horizontal.ToString());
+							sb.Append(Bi.T("  vertical: ", "  vertical : ")).AppendLine(compoundCrs.Vertical.ToString());
 						}
 					}
 					else
 					{
 						stringBuilder = sb;
 						StringBuilder stringBuilder5 = stringBuilder;
-						stringBuilder5.AppendLine($"  unit: {verticalCrs.UnitToMetre.ToString("R", Inv)} m; {((verticalCrs.Up ? "up" : "down"))}");
+						stringBuilder5.AppendLine(Bi.T($"  unit: {verticalCrs.UnitToMetre.ToString("R", Inv)} m; {((verticalCrs.Up ? "up" : "down"))}", $"  unité : {verticalCrs.UnitToMetre.ToString("R", Inv)} m ; {((verticalCrs.Up ? "vers le haut" : "vers le bas"))}"));
 					}
 				}
 				else
@@ -111,16 +112,16 @@ internal static class CrsCli
 			{
 				stringBuilder = sb;
 				StringBuilder stringBuilder6 = stringBuilder;
-				stringBuilder6.AppendLine($"  projection: {projectedCrs.Projection}");
+				stringBuilder6.AppendLine(Bi.T($"  projection: {projectedCrs.Projection}", $"  projection : {projectedCrs.Projection}"));
 				stringBuilder = sb;
 				StringBuilder stringBuilder7 = stringBuilder;
-				stringBuilder7.AppendLine($"  unit: {projectedCrs.UnitToMetre.ToString("R", Inv)} m");
+				stringBuilder7.AppendLine(Bi.T($"  unit: {projectedCrs.UnitToMetre.ToString("R", Inv)} m", $"  unité : {projectedCrs.UnitToMetre.ToString("R", Inv)} m"));
 				Datum(projectedCrs.Datum);
 				if (projectedCrs.SphereRadius.HasValue)
 				{
 					stringBuilder = sb;
 					StringBuilder stringBuilder8 = stringBuilder;
-					stringBuilder8.AppendLine($"  sphere radius: {projectedCrs.SphereRadius}");
+					stringBuilder8.AppendLine(Bi.T($"  sphere radius: {projectedCrs.SphereRadius}", $"  rayon de la sphère : {projectedCrs.SphereRadius}"));
 				}
 			}
 		}
@@ -129,26 +130,37 @@ internal static class CrsCli
 			Datum(geographicCrs.Datum);
 			stringBuilder = sb;
 			StringBuilder stringBuilder9 = stringBuilder;
-			stringBuilder9.AppendLine($"  angular unit: {geographicCrs.AngleUnitDeg.ToString("R", Inv)} deg; {((geographicCrs.Is3D ? "3D (ellipsoidal height)" : "2D"))}");
+			stringBuilder9.AppendLine(Bi.T($"  angular unit: {geographicCrs.AngleUnitDeg.ToString("R", Inv)} deg; {((geographicCrs.Is3D ? "3D (ellipsoidal height)" : "2D"))}", $"  unité angulaire : {geographicCrs.AngleUnitDeg.ToString("R", Inv)} deg ; {((geographicCrs.Is3D ? "3D (hauteur ellipsoïdale)" : "2D"))}"));
 		}
 		double[] areaOfUse = crs.AreaOfUse;
 		if (areaOfUse != null && areaOfUse.Length == 4)
 		{
 			stringBuilder = sb;
 			StringBuilder stringBuilder10 = stringBuilder;
-			stringBuilder10.AppendLine($"  area of use (W S E N): {areaOfUse[0]} {areaOfUse[1]} {areaOfUse[2]} {areaOfUse[3]}");
+			stringBuilder10.AppendLine(Bi.T($"  area of use (W S E N): {areaOfUse[0]} {areaOfUse[1]} {areaOfUse[2]} {areaOfUse[3]}", $"  zone d'usage (O S E N) : {areaOfUse[0]} {areaOfUse[1]} {areaOfUse[2]} {areaOfUse[3]}"));
 		}
 		foreach (string note in crs.Notes)
 		{
-			sb.AppendLine("  note: " + note);
+			sb.AppendLine(Bi.T("  note: ", "  remarque : ") + (Localization.French ? NoteInFrench(note) : note));
 		}
 		return sb.ToString().TrimEnd();
 		void Datum(GeodeticDatum d)
 		{
 			StringBuilder stringBuilder11 = sb;
-			stringBuilder11.AppendLine($"  datum: {d.Name}; ellipsoid {d.Ellipsoid}; prime meridian {d.PrimeMeridianDeg.ToString("R", Inv)} deg");
-			sb.AppendLine("  shift to WGS 84: " + ((d.ToWgs84 == null) ? "unknown" : (d.ToWgs84.IsIdentity ? "none (equal within the datum's accuracy)" : $"tx={d.ToWgs84.Tx} ty={d.ToWgs84.Ty} tz={d.ToWgs84.Tz} m, rx={d.ToWgs84.Rx} ry={d.ToWgs84.Ry} rz={d.ToWgs84.Rz} arcsec, ds={d.ToWgs84.Ds} ppm; {d.ToWgs84.Note}")));
+			stringBuilder11.AppendLine(Bi.T($"  datum: {d.Name}; ellipsoid {d.Ellipsoid}; prime meridian {d.PrimeMeridianDeg.ToString("R", Inv)} deg", $"  référentiel : {d.Name} ; ellipsoïde {d.Ellipsoid} ; méridien origine {d.PrimeMeridianDeg.ToString("R", Inv)} deg"));
+			sb.AppendLine(Bi.T("  shift to WGS 84: ", "  décalage vers WGS 84 : ") + ((d.ToWgs84 == null) ? Bi.T("unknown", "inconnu") : (d.ToWgs84.IsIdentity ? Bi.T("none (equal within the datum's accuracy)", "aucun (égal dans la précision du référentiel)") : $"tx={d.ToWgs84.Tx} ty={d.ToWgs84.Ty} tz={d.ToWgs84.Tz} m, rx={d.ToWgs84.Rx} ry={d.ToWgs84.Ry} rz={d.ToWgs84.Rz} arcsec, ds={d.ToWgs84.Ds} ppm; {d.ToWgs84.Note}")));
 		}
+	}
+
+	/// <summary>The two notes about the datum shift that the registry writes in English, in French (the registry keeps one text per CRS, so the command line translates them when it prints).</summary>
+	internal static string NoteInFrench(string note)
+	{
+		string s = note ?? "";
+		s = s.Replace("Datum shift to WGS 84: ", "Décalage de référentiel vers WGS 84 : ");
+		s = System.Text.RegularExpressions.Regex.Replace(s, "(\\d+) operation\\(s\\) by area of use; at the centre of this CRS: ", "$1 opération(s) selon la zone d'usage ; au centre de ce système : ", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+		s = System.Text.RegularExpressions.Regex.Replace(s, "(\\d+) operation\\(s\\), each valid only inside its own area of use; where none covers a point a ballpark \\(zero\\) shift applies and the accuracy is not stated\\.", "$1 opération(s), chacune valable seulement dans sa propre zone d'usage ; là où aucune ne couvre un point, un décalage approximatif (nul) s'applique et la précision n'est pas donnée.", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+		s = System.Text.RegularExpressions.Regex.Replace(s, "\\(accuracy about ([0-9.]+) m\\)", "(précision d'environ $1 m)", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+		return Plurals.Resolve(s, true);
 	}
 
 	private static int Batch(string[] a)

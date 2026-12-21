@@ -609,7 +609,7 @@
   {
    "id": "fr-ign-lidarhd-mnt",
    "name": "IGN LiDAR HD terrain model (MNT 0.5 m)",
-   "nameFr": "IGN LiDAR HD modèle de terrain (MNT 0.5 m)",
+   "nameFr": "IGN LiDAR HD modèle de terrain (MNT 0,5 m)",
    "countries": [
     "FR"
    ],
@@ -852,7 +852,7 @@
   {
    "id": "ch-swisstopo-surface3d-raster",
    "name": "swisstopo swissSURFACE3D Raster (surface model 0.5 m)",
-   "nameFr": "swisstopo swissSURFACE3D Raster (modèle de surface 0.5 m)",
+   "nameFr": "swisstopo swissSURFACE3D Raster (modèle de surface 0,5 m)",
    "countries": [
     "CH",
     "LI"
@@ -969,7 +969,7 @@
   {
    "id": "nl-pdok-ahn-dtm",
    "name": "AHN terrain model 0.5 m (PDOK web coverage)",
-   "nameFr": "AHN modèle de terrain 0.5 m (PDOK couverture web)",
+   "nameFr": "AHN modèle de terrain 0,5 m (PDOK couverture web)",
    "countries": [
     "NL"
    ],
@@ -1011,7 +1011,7 @@
   {
    "id": "nl-pdok-ahn-dsm",
    "name": "AHN surface model 0.5 m (PDOK web coverage)",
-   "nameFr": "AHN modèle de surface 0.5 m (PDOK couverture web)",
+   "nameFr": "AHN modèle de surface 0,5 m (PDOK couverture web)",
    "countries": [
     "NL"
    ],
@@ -2351,7 +2351,7 @@
   {
    "id": "gb-scotland-lidar-phase-3-dtm",
    "name": "Scotland LiDAR phase 3 terrain model (0.5 m, 5 km tiles)",
-   "nameFr": "Scotland LiDAR phase 3 modèle de terrain (0.5 m, 5 km dalles)",
+   "nameFr": "Scotland LiDAR phase 3 modèle de terrain (0,5 m, dalles de 5 km)",
    "countries": [
     "GB"
    ],
@@ -2393,7 +2393,7 @@
   {
    "id": "gb-scotland-lidar-phase-4-dtm",
    "name": "Scotland LiDAR phase 4 terrain model (0.5 m, 5 km tiles)",
-   "nameFr": "Scotland LiDAR phase 4 modèle de terrain (0.5 m, 5 km dalles)",
+   "nameFr": "Scotland LiDAR phase 4 modèle de terrain (0,5 m, dalles de 5 km)",
    "countries": [
     "GB"
    ],
@@ -2651,7 +2651,7 @@
   {
    "id": "dk-dataforsyningen-dhm",
    "name": "Denmark terrain and surface model 0.4 m (DHM)",
-   "nameFr": "Denmark modèle de terrain et de surface 0.4 m (DHM)",
+   "nameFr": "Denmark modèle de terrain et de surface 0,4 m (DHM)",
    "countries": [
     "DK"
    ],
@@ -3397,7 +3397,7 @@
   {
    "id": "us-naip",
    "name": "USDA NAIP aerial imagery (0.6 m, STAC)",
-   "nameFr": "USDA NAIP imagerie aérienne (0.6 m, STAC)",
+   "nameFr": "USDA NAIP imagerie aérienne (0,6 m, STAC)",
    "countries": [
     "US"
    ],

@@ -2,7 +2,7 @@
 
 Plan 10.3 sets two acceptance thresholds: **peak memory within +/-20 %** of the estimate and **time within +/-30 %** "on a calibrated machine".
 This page says which estimate meets them, how it is calibrated, and what was measured. Re-run with
-`dotnet test tests/Terra.Tests.Unit --filter EstimateAccuracyTests` (writes one line per area to the test output).
+The developers' automatic test `EstimateAccuracyTests` writes one line per area (not part of this package).
 
 ## Two estimates
 

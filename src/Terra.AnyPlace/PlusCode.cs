@@ -1,4 +1,5 @@
 using System;
+using Terra.Core;
 using System.Globalization;
 using System.Text;
 
@@ -124,7 +125,7 @@ public static class PlusCode
 	{
 		if (!IsFull(code))
 		{
-			throw new FormatException("not a full plus code");
+			throw new FormatException(Bi.T("not a full plus code", "ce n'est pas un code plus complet"));
 		}
 		string digits = code.Trim().ToUpperInvariant().Replace("+", "").Replace("0", "");
 		if (digits.Length > 15)
@@ -161,7 +162,7 @@ public static class PlusCode
 	{
 		if (!IsShort(shortCode))
 		{
-			throw new FormatException("not a short plus code");
+			throw new FormatException(Bi.T("not a short plus code", "ce n'est pas un code plus court"));
 		}
 		string code = shortCode.Trim().ToUpperInvariant();
 		int missing = SeparatorPosition - code.IndexOf(Separator);

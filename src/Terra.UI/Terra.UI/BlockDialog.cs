@@ -46,7 +46,8 @@ public sealed class BlockDialog : Dialog<string>
 		{
 			Button val3 = new Button
 			{
-				Text = Loc.T(fix.LabelKey)
+				// the way out is called Exit in every window of the plug-in (QC12-18); the other buttons are the fixes
+				Text = Loc.T(fix.Action == BlockFixAction.Cancel ? "block.exit" : fix.LabelKey)
 			};
 			if (fix.Recommended)
 			{

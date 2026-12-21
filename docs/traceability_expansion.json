@@ -8278,6 +8278,143 @@
    "tests": [
     "Terra.Tests.FixW.FixWDocsTests.TheTwoRhinoRisksAreNamedInTheGuidesAndHaveOwnerSteps_InBothLanguages"
    ]
+  },
+  {
+   "id": "FFIXV-01",
+   "module": "FIX-V",
+   "feature": "QC12-01: the network statement is generated from ALL the hosts the code can contact (the national height-grid host included), every host literal of the source is in it or on a reviewed list of addresses that are not contacted, every place that creates an HTTP client is reviewed, the README and START_HERE name every host, and the counts say what they count",
+   "tests": [
+    "Terra.Tests.FixV.FixVNetworkStatementTests.EveryHostLiteralOfTheSourceIsInTheStatementOrInTheReviewedListOfAddressesThatAreNotContacted",
+    "Terra.Tests.FixV.FixVNetworkStatementTests.EveryHostOfTheReviewedListIsReallyInTheSourceSoThatTheListCannotGrowStale",
+    "Terra.Tests.FixV.FixVNetworkStatementTests.EveryHttpClientCallSiteGoesThroughTheListedHelpers",
+    "Terra.Tests.FixV.FixVNetworkStatementTests.StartHereNamesEveryFixedHostInBothLanguages",
+    "Terra.Tests.FixV.FixVNetworkStatementTests.TheCountsOfTheStatementAreTheCountsOfTheRegistryAndSayWhatTheyCount",
+    "Terra.Tests.FixV.FixVNetworkStatementTests.TheGeneratedReadmeNamesEveryHostInBothLanguages",
+    "Terra.Tests.FixV.FixVNetworkStatementTests.TheHostOfTheNationalHeightGridsIsInTheListAndInEveryGeneratedText"
+   ]
+  },
+  {
+   "id": "FFIXV-02",
+   "module": "FIX-V",
+   "feature": "QC12-02 to QC12-05: the steps that expected a message the product does not write (a coordinate system said not to be implemented, a place refused that the parser reads, an offline climate guessed from the latitude, a tutorial offer called Later) say what the product does; the offer is neutral",
+   "tests": [
+    "Terra.Tests.FixV.FixVProductTests.TheGuidesNoLongerSayThatAnImplementedCoordinateSystemIsNot",
+    "Terra.Tests.FixV.FixVProductTests.TheOfflineClimateTextIsTheWorldMapTextAndTheStepExpectsIt",
+    "Terra.Tests.FixV.FixVProductTests.TheTextsOfTheAp3StepAreWhatTheParserDoes",
+    "Terra.Tests.FixV.FixVProductTests.TheTutorialOfferIsNeutralAndNamesItsRealOptionsAndTheStepsUseThem"
+   ]
+  },
+  {
+   "id": "FFIXV-03",
+   "module": "FIX-V",
+   "feature": "QC12-06: every label quoted in a guide (four guides, two languages) is a string of the interface in that language or is on a reviewed list; the French guides quote no English message and name the French option names; every command, option and setting named exists",
+   "tests": [
+    "Terra.Tests.FixV.FixVGuideLabelTests.EveryCommandOptionOrSettingNamedInAGuideExistsInTheProduct",
+    "Terra.Tests.FixV.FixVGuideLabelTests.EveryLabelQuotedInAGuideIsALabelOfTheInterfaceInThatLanguageOrIsOnTheReviewedList",
+    "Terra.Tests.FixV.FixVGuideLabelTests.EveryNameInCodeOfAGuideIsAnOptionCommandOrValueOfTheProductOrIsOnTheReviewedListOfOthers",
+    "Terra.Tests.FixV.FixVGuideLabelTests.TheFrenchGuidesNameTheFrenchOptionNamesNotTheEnglishOnes",
+    "Terra.Tests.FixV.FixVGuideLabelTests.TheFrenchGuidesQuoteNoEnglishMessageOfTheProductExceptWhereTheReportOrAnEnglishRhinoIsMeant",
+    "Terra.Tests.FixV.FixVGuideLabelTests.TheThirteenFrenchLabelsOfTheAuditAreNoLongerInTheFrenchGuideAndTheOneEnglishSlipIsGone"
+   ]
+  },
+  {
+   "id": "FFIXV-04",
+   "module": "FIX-V",
+   "feature": "QC12-07: terra sample writes the data that the steps name (a gap, a seam, two coordinate systems, feet, a height system, buildings, an old job, a real COPC file, city LiDAR of five places), the files are the cases the steps describe, and the guides name exactly these files",
+   "tests": [
+    "Terra.Tests.FixV.FixVSampleTests.TheGuidesNameTheFilesOfTheKitAndOnlyTheseAndStartHereSaysSoTruthfully",
+    "Terra.Tests.FixV.FixVSampleTests.TheKitWritesEveryFileItListsAndTheRealCopcFileIsTheEmbeddedOneAndNothingElseIsReal",
+    "Terra.Tests.FixV.FixVSampleTests.TheOldJobNamesTheOldHeightModeAndIsReadAndMigratedAndTheSampleSurfacesLieWhereTheStepsSay",
+    "Terra.Tests.FixV.FixVSampleTests.TheSampleVerbIsInTheHelpInBothLanguagesAndWritesTheKit",
+    "Terra.Tests.FixV.FixVSampleTests.TheTilesAreTheCasesTheStepsDescribe"
+   ]
+  },
+  {
+   "id": "FFIXV-05",
+   "module": "FIX-V",
+   "feature": "QC12-08: the city layers are under Terrain Builder::City everywhere (code, tests, natural-language groups, guides); a document with the old spelling is found by the layer groups and migrated by a tested plan",
+   "tests": [
+    "Terra.Tests.FixV.FixVProductTests.LayersNamedWithTheOldSpellingAreFoundAndPlannedForTheNewOne",
+    "Terra.Tests.FixV.FixVProductTests.TheCityLayersAreUnderTerrainBuilderCityEverywhere"
+   ]
+  },
+  {
+   "id": "FFIXV-06",
+   "module": "FIX-V",
+   "feature": "QC12-09, QC12-15, QC12-16: shipped documents point only at shipped documents, carry no test count and no record of the rounds that made them, and the 1.0.0 documents use examples of several countries",
+   "tests": [
+    "Terra.Tests.FixV.FixVDocsTests.EveryDocumentThatAShippedDocumentPointsAtShipsToo",
+    "Terra.Tests.FixV.FixVDocsTests.ShippedDocumentsCarryNoTestCountNoTestFolderAndNoRecordOfTheRoundsThatMadeThem",
+    "Terra.Tests.FixV.FixVDocsTests.TheShippedDocumentsOfThe100TreeUseExamplesOfSeveralCountries"
+   ]
+  },
+  {
+   "id": "FFIXV-07",
+   "module": "FIX-V",
+   "feature": "QC12-10: the French guides use no-break spaces before : ; ? ! and inside guillemets",
+   "tests": [
+    "Terra.Tests.FixV.FixVDocsTests.TheFrenchGuidesUseTheNoBreakSpacesOfFrenchTypography"
+   ]
+  },
+  {
+   "id": "FFIXV-08",
+   "module": "FIX-V",
+   "feature": "QC12-12 and QC12-13: the command-line help says what the commands do now (download, package, height), the prose of a usage line is in the language of the run, the examples of terra do that were listed do what they show",
+   "tests": [
+    "Terra.Tests.FixV.FixVProductTests.TheExamplesOfTheScaleOperationDoWhatTheyShow",
+    "Terra.Tests.FixV.FixVProductTests.TheHelpOfTheCommandsSaysWhatTheyDoNow",
+    "Terra.Tests.FixV.FixVProductTests.TheStepAboutTheWholeSentenceNamesASpeciesSoThatThePlanListsTheTrees",
+    "Terra.Tests.FixV.FixVProductTests.TheUsageLinesOfAFrenchRunCarryNoEnglishProse"
+   ]
+  },
+  {
+   "id": "FFIXV-09",
+   "module": "FIX-V",
+   "feature": "QC12-14: English or raw text in a French run (parser reasons, the shape and numbers of a detail region, the origin, provider names, style presets, the CRS description, plural counts, the file named in an error)",
+   "tests": [
+    "Terra.Tests.FixV.FixVProductTests.AFileThatCannotBeReadIsNamedInTheMessageAndAnErrorOfTheSettingsFileSaysWhichFile",
+    "Terra.Tests.FixV.FixVProductTests.AFrenchRunNamesTheShapeAndWritesTheNumbersOfTheRegionsAndTheOriginInFrench",
+    "Terra.Tests.FixV.FixVProductTests.EveryParserReasonOfAPlaceThatCannotBeReadIsFrenchInAFrenchRun",
+    "Terra.Tests.FixV.FixVProductTests.TheAuditOfOneRasterFileAnswersInTheSingularInFrench",
+    "Terra.Tests.FixV.FixVProductTests.TheCrsDescriptionNamesItsFieldsInFrenchInAFrenchRun",
+    "Terra.Tests.FixV.FixVProductTests.TheFrenchCountsAgreeWithTheirNumber",
+    "Terra.Tests.FixV.FixVProductTests.TheFrenchNamesOfTheProvidersWriteTheirResolutionWithTheDecimalComma",
+    "Terra.Tests.FixV.FixVProductTests.TheStylePresetsHaveFrenchNamesAndDescriptionsAndTheEnglishNameStillFindsThem"
+   ]
+  },
+  {
+   "id": "FFIXV-10",
+   "module": "FIX-V",
+   "feature": "QC12-17 and QC12-18: the low-site rule reads in the order of the code, the number of checks is the number of checks, the block window calls its way out Exit",
+   "tests": [
+    "Terra.Tests.FixV.FixVProductTests.TheBlockWindowCallsItsWayOutExitInBothLanguagesAndTheStepSaysSo",
+    "Terra.Tests.FixV.FixVProductTests.TheLowSiteRuleReadsInTheOrderOfTheCodeAndTheNumberOfChecksIsTheNumberOfChecks"
+   ]
+  },
+  {
+   "id": "FFIXV-11",
+   "module": "FIX-V",
+   "feature": "QC12-20: MESSAGE_CODES.md has one uniform table of every code with its English and French text, generated from the string tables",
+   "tests": [
+    "Terra.Tests.FixV.FixVDocsTests.TheTableOfEveryMessageCodeIsTheStringTableAndTheIntroPointsAtIt"
+   ]
+  },
+  {
+   "id": "FFIXV-12",
+   "module": "FIX-V",
+   "feature": "QC12-22: the README, START_HERE and the manifest say the same about the licence (not chosen yet, may not be redistributed) and the LICENSE file is unchanged",
+   "tests": [
+    "Terra.Tests.FixV.FixVDocsTests.TheReadmeAndTheStartGuideStateTheLicenceInTheSameWordsAndTheLicenceFileIsUnchanged"
+   ]
+  },
+  {
+   "id": "FFIXV-13",
+   "module": "FIX-V",
+   "feature": "Fix round V records: the round document, the rows of this file, the differences against 1.0.0",
+   "tests": [
+    "Terra.Tests.FixV.FixVDocsTests.EveryHostTheGuidesNameInTheNetworkTableIsInTheStatement",
+    "Terra.Tests.FixV.FixVDocsTests.TheRoundDocumentNamesEveryFindingAndTheTraceabilityRowsNameEveryTestOfTheRound"
+   ]
   }
  ]
 }

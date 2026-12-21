@@ -297,7 +297,8 @@ internal static class CityCommands
 			}
 			catch (Exception ex) when (ex is IOException || ex is TerraException || ex is InvalidDataException)
 			{
-				RhinoApp.WriteLine(ex.Message);
+				// the file name first, in the language of the run: a bare operating-system message does not say which file
+				RhinoApp.WriteLine(Terra.Core.Localization.F("city.cmd.readfail", System.IO.Path.GetFileName(f), ex.Message));
 			}
 		}
 		classes.HasGround = classes.Total > 0 && classes.Ground * 50 >= classes.Total;
