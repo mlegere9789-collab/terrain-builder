@@ -12,6 +12,9 @@ public sealed class BundleInfo
 
 	public int Assemblies { get; set; }
 
+	/// <summary>The file names of the managed assemblies the bundle holds (for example <c>System.Private.CoreLib.dll</c>, <c>Terra.Core.dll</c>).</summary>
+	public List<string> AssemblyNames { get; } = new List<string>();
+
 	/// <summary>Entries of kind "native binary": the only entries the host would write to disk (under %TEMP%\.net\ or DOTNET_BUNDLE_EXTRACT_BASE_DIR) when the program was built with IncludeNativeLibrariesForSelfExtract.</summary>
 	public List<string> NativeBinaries { get; } = new List<string>();
 
@@ -80,6 +83,7 @@ public static class SingleFileBundle
 				{
 				case 1:
 					info.Assemblies++;
+					info.AssemblyNames.Add(name);
 					break;
 				case 2:
 					info.NativeBinaries.Add(name);

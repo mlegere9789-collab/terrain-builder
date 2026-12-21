@@ -1,83 +1,230 @@
-# Builds, signs and packages Terrain Builder when the owner starts it (Actions > Release package > Run workflow) or pushes a tag v*.
-# HONEST NOTE: this workflow was written without being able to run it (no GitHub runner is available to the builder): it is untested. It is kept minimal on purpose.
-# It uses the jsign route of scripts/sign_binaries.sh on an Ubuntu runner (Java is on the runner; jsign signs PE files on any system). Set the repository secrets and the variable named below
-# (docs/SIGNING_SETUP.md explains each, in plain steps). With no signing secret the job stops BEFORE the build: a release is never produced unsigned by accident.
+# Builds, signs, checks and packages Terrain Builder on GitHub, so that whoever owns the project needs only a web browser.
+#   Start it: GitHub > Actions > "Release package" > Run workflow  (or push a tag that starts with v).
+#   What it does, in order: (1) refuses to start when something the owner has to set is missing, in plain words, BEFORE the long build;
+#   (2) installs what the build needs (.NET 8 SDK, Python, and Java for jsign on Linux); (3) tries the signing command on a throwaway file; (4) builds, signs and checks the package
+#   (scripts/package.sh --release --require-signed); (5) on a real Windows machine of GitHub, opens the zip like a user would, reads every Windows signature (Get-AuthenticodeSignature),
+#   compares the checksums (Get-FileHash), starts terra.exe and runs `terra package check-folder`; (6) when a tag name was given, makes a DRAFT Release holding the zip, the .yak, the .rhi and SHA256SUMS.
+#   The owner's setup is in docs/SIGNING_SETUP.md: the routes, the exact secrets and variables (Settings > Secrets and variables > Actions).
 #
-# Least privilege (QC10-17): the job has read access to the contents only; NO secret is in the environment of the job. Each secret reaches only the step that needs it:
-#   * the key file (TERRA_SIGN_PFX_BASE64, TERRA_SIGN_CERTFILE_BASE64) the step "Prepare the key", which writes it to the runner's temporary folder;
-#   * the password, alias and key store name (TERRA_SIGN_STOREPASS, TERRA_SIGN_KEYPASS, TERRA_SIGN_ALIAS, TERRA_SIGN_KEYSTORE_NAME) the one step "Build, sign and package", inside which
-#     scripts/package.sh takes them away from every dotnet process (MSBuild and the NuGet task assemblies never see them) and gives them to scripts/sign_binaries.sh alone.
-# The actions are pinned by the commit they were at the tag named in the comment (a tag can be moved by its owner, a commit cannot); a new version is a deliberate edit of this file.
+# HONEST NOTE: this file was checked with actionlint and its shell steps were run one by one on a Linux machine with the signing set-ups that exist without a certificate (a PKCS#12 file,
+# a throwaway CA, a local stand-in for Microsoft's Artifact Signing). GitHub itself has never run it; the two Windows routes (signtool, sign) and the Windows job have never run anywhere.
+# Treat the first run as a test and read its log.
+#
+# Least privilege: the jobs have read access to the contents; only the Release job may write (and it holds no signing secret). No secret is in the environment of a job: each secret reaches only the step
+# that needs it. The actions are pinned by the commit they were at the tag named in the comment (a tag can be moved by its owner, a commit cannot); a new version is a deliberate edit of this file.
 name: Release package
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Name of the draft Release to make when everything passed (for example v1.0.1). Leave empty to keep the files only as a download of this run."
+        required: false
+        default: ""
   push:
     tags: ['v*']
 permissions:
   contents: read
 jobs:
   package:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    name: Build, sign and package
+    # the signing route decides the machine: signtool and the Microsoft `sign` tool need Windows, every other route runs on Linux
+    runs-on: ${{ (vars.SIGN_ROUTE == 'signtool' || vars.SIGN_ROUTE == 'sign-tool') && 'windows-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-      TERRA_SIGN_ROUTE: jsign
-      TERRA_SIGN_STORETYPE: ${{ vars.TERRA_SIGN_STORETYPE || 'PKCS12' }}
-      TERRA_SIGN_TIMESTAMP_URL: ${{ vars.TERRA_SIGN_TIMESTAMP_URL || 'http://timestamp.digicert.com' }}
-      MANIFEST_URL: ${{ vars.MANIFEST_URL }}
+      SIGN_ROUTE: ${{ vars.SIGN_ROUTE || 'pfx' }}
+      # the address written into the manifest of the package: your own project page when you set MANIFEST_URL, else this repository's page
+      MANIFEST_URL: ${{ vars.MANIFEST_URL || format('https://github.com/{0}', github.repository) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Check what the owner has to set (stops here, before the long build)
+        env:
+          # only whether each value is set (true or false), never the value
+          HAVE_PFX: ${{ secrets.TERRA_SIGN_PFX_BASE64 != '' }}
+          HAVE_STOREPASS: ${{ secrets.TERRA_SIGN_STOREPASS != '' }}
+          HAVE_PFX_PASSWORD: ${{ secrets.TERRA_SIGN_PFX_PASSWORD != '' }}
+          HAVE_AZURE_TENANT: ${{ secrets.AZURE_TENANT_ID != '' }}
+          HAVE_AZURE_CLIENT: ${{ secrets.AZURE_CLIENT_ID != '' }}
+          HAVE_AZURE_SECRET: ${{ secrets.AZURE_CLIENT_SECRET != '' }}
+          HAVE_ENDPOINT: ${{ vars.ARTIFACT_SIGNING_ENDPOINT != '' }}
+          HAVE_ACCOUNT: ${{ vars.ARTIFACT_SIGNING_ACCOUNT != '' }}
+          HAVE_PROFILE: ${{ vars.ARTIFACT_SIGNING_PROFILE != '' }}
+          HAVE_VAULT: ${{ vars.KEYVAULT_NAME != '' }}
+          HAVE_VAULT_CERT: ${{ vars.KEYVAULT_CERTIFICATE != '' }}
+          HAVE_STORETYPE: ${{ vars.TERRA_SIGN_STORETYPE != '' }}
+          HAVE_KEYSTORE: ${{ vars.TERRA_SIGN_KEYSTORE != '' }}
+        run: |
+          fail() { echo "::error title=Release package::$1"; echo "$1"; echo "See docs/SIGNING_SETUP.md (section: the GitHub route). Nothing was built."; exit 1; }
+          need() { [ "${!1}" = "true" ] || fail "$2"; }
+          case "$SIGN_ROUTE" in
+            pfx)
+              need HAVE_PFX "Set the secret TERRA_SIGN_PFX_BASE64 (your certificate file, .p12 or .pfx, written as base64)."
+              need HAVE_STOREPASS "Set the secret TERRA_SIGN_STOREPASS (the password of that file)." ;;
+            artifact-signing)
+              need HAVE_ENDPOINT "Set the variable ARTIFACT_SIGNING_ENDPOINT (for example weu.codesigning.azure.net: the region of your Artifact Signing account)."
+              need HAVE_ACCOUNT "Set the variable ARTIFACT_SIGNING_ACCOUNT (the name of your Artifact Signing account)."
+              need HAVE_PROFILE "Set the variable ARTIFACT_SIGNING_PROFILE (the name of your certificate profile)."
+              need HAVE_AZURE_TENANT "Set the secret AZURE_TENANT_ID."
+              need HAVE_AZURE_CLIENT "Set the secret AZURE_CLIENT_ID."
+              need HAVE_AZURE_SECRET "Set the secret AZURE_CLIENT_SECRET." ;;
+            azure-keyvault)
+              need HAVE_VAULT "Set the variable KEYVAULT_NAME (the name of your Azure Key Vault)."
+              need HAVE_VAULT_CERT "Set the variable KEYVAULT_CERTIFICATE (the name of the certificate inside the vault)."
+              need HAVE_AZURE_TENANT "Set the secret AZURE_TENANT_ID."
+              need HAVE_AZURE_CLIENT "Set the secret AZURE_CLIENT_ID."
+              need HAVE_AZURE_SECRET "Set the secret AZURE_CLIENT_SECRET." ;;
+            cloud)
+              need HAVE_STORETYPE "Set the variable TERRA_SIGN_STORETYPE (the jsign key store type of your service, for example DIGICERTONE or ESIGNER)."
+              need HAVE_STOREPASS "Set the secret TERRA_SIGN_STOREPASS (what jsign calls the key store password: the token or login of your service, see docs/SIGNING_SETUP.md)." ;;
+            signtool)
+              need HAVE_PFX "Set the secret TERRA_SIGN_PFX_BASE64 (your certificate file, .pfx, written as base64)."
+              need HAVE_PFX_PASSWORD "Set the secret TERRA_SIGN_PFX_PASSWORD (the password of that file)." ;;
+            sign-tool)
+              need HAVE_ENDPOINT "Set the variable ARTIFACT_SIGNING_ENDPOINT (for example https://weu.codesigning.azure.net)."
+              need HAVE_ACCOUNT "Set the variable ARTIFACT_SIGNING_ACCOUNT."
+              need HAVE_PROFILE "Set the variable ARTIFACT_SIGNING_PROFILE."
+              need HAVE_AZURE_TENANT "Set the secret AZURE_TENANT_ID."
+              need HAVE_AZURE_CLIENT "Set the secret AZURE_CLIENT_ID."
+              need HAVE_AZURE_SECRET "Set the secret AZURE_CLIENT_SECRET." ;;
+            *) fail "The variable SIGN_ROUTE is '$SIGN_ROUTE'. It must be one of: pfx, artifact-signing, azure-keyvault, cloud, signtool, sign-tool (or not set: pfx)." ;;
+          esac
+          echo "The signing route is '$SIGN_ROUTE'; everything it needs is set. The manifest address is $MANIFEST_URL"
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        if: env.SIGN_ROUTE != 'sign-tool'
         with:
           dotnet-version: '8.0.x'
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        if: env.SIGN_ROUTE == 'sign-tool'
+        with:
+          # the Microsoft sign tool needs the .NET 10 SDK; the package is still built with the .NET 8 SDK (global.json, written after the tool is installed)
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
       - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        if: runner.os == 'Linux'
         with:
           distribution: temurin
           java-version: '17'
-      - name: Check what the owner has to set (stops here, before the long build)
-        env:
-          # only whether each secret is set (true or false), never its value
-          HAVE_STOREPASS: ${{ secrets.TERRA_SIGN_STOREPASS != '' }}
-          HAVE_PFX: ${{ secrets.TERRA_SIGN_PFX_BASE64 != '' }}
-          HAVE_KEYSTORE_NAME: ${{ secrets.TERRA_SIGN_KEYSTORE_NAME != '' }}
-        run: |
-          [ -n "$MANIFEST_URL" ] || { echo "Set the repository variable MANIFEST_URL to the address of the project page (https://...)"; exit 1; }
-          [ "$HAVE_STOREPASS" = "true" ] || { echo "Set the secret TERRA_SIGN_STOREPASS (docs/SIGNING_SETUP.md)"; exit 1; }
-          [ "$HAVE_PFX" = "true" ] || [ "$HAVE_KEYSTORE_NAME" = "true" ] || { echo "Set the secret TERRA_SIGN_PFX_BASE64 (a PKCS#12 file as base64) or TERRA_SIGN_KEYSTORE_NAME (a cloud key store)"; exit 1; }
       - name: Fetch jsign (pinned checksum)
+        if: runner.os == 'Linux'
         run: |
           curl -sSLf -o "$RUNNER_TEMP/jsign.jar" https://github.com/ebourg/jsign/releases/download/7.1/jsign-7.1.jar
           echo "cfb48b07fdd2ee199bfc9e71d8dccdde67a799c4793602e446c7a101be62b3c4  $RUNNER_TEMP/jsign.jar" | sha256sum -c -
-      - name: Prepare the key
+          echo "TERRA_SIGN_JSIGN=java -jar $RUNNER_TEMP/jsign.jar" >> "$GITHUB_ENV"
+      - name: Prepare the key file (PKCS#12 routes)
+        if: env.SIGN_ROUTE == 'pfx' || env.SIGN_ROUTE == 'cloud'
         env:
-          TERRA_SIGN_PFX_BASE64: ${{ secrets.TERRA_SIGN_PFX_BASE64 }}
-          TERRA_SIGN_CERTFILE_BASE64: ${{ secrets.TERRA_SIGN_CERTFILE_BASE64 }}
+          S_PFX: ${{ secrets.TERRA_SIGN_PFX_BASE64 }}
+          S_CERTFILE: ${{ secrets.TERRA_SIGN_CERTFILE_BASE64 }}
+          S_CLIENT_P12: ${{ secrets.TERRA_SIGN_CLIENT_P12_BASE64 }}
         run: |
           umask 077
-          if [ -n "$TERRA_SIGN_PFX_BASE64" ]; then
-            echo "$TERRA_SIGN_PFX_BASE64" | base64 -d > "$RUNNER_TEMP/signing.p12"
-            echo "TERRA_SIGN_KEYSTORE=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
+          if [ -n "$S_PFX" ]; then
+            printf '%s' "$S_PFX" | base64 -d > "$RUNNER_TEMP/signing.p12"
+            echo "TERRA_SIGN_KEYSTORE_FILE=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
           fi
-          if [ -n "$TERRA_SIGN_CERTFILE_BASE64" ]; then
-            echo "$TERRA_SIGN_CERTFILE_BASE64" | base64 -d > "$RUNNER_TEMP/chain.p7b"
+          if [ -n "$S_CERTFILE" ]; then
+            printf '%s' "$S_CERTFILE" | base64 -d > "$RUNNER_TEMP/chain.p7b"
             echo "TERRA_SIGN_CERTFILE=$RUNNER_TEMP/chain.p7b" >> "$GITHUB_ENV"
           fi
-          echo "TERRA_SIGN_JSIGN=java -jar $RUNNER_TEMP/jsign.jar" >> "$GITHUB_ENV"
+          if [ -n "$S_CLIENT_P12" ]; then
+            # DigiCert ONE: the client certificate file that the key store password names (docs/SIGNING_SETUP.md); the file lives in the working folder under this fixed name
+            printf '%s' "$S_CLIENT_P12" | base64 -d > "signing-client.p12"
+          fi
+      - name: Import the certificate into the Windows store (signtool route)
+        if: env.SIGN_ROUTE == 'signtool'
+        shell: pwsh
+        env:
+          S_PFX: ${{ secrets.TERRA_SIGN_PFX_BASE64 }}
+          S_PFX_PASSWORD: ${{ secrets.TERRA_SIGN_PFX_PASSWORD }}
+        run: |
+          # the password is used here only, as a SecureString; signtool then finds the certificate by its thumbprint, so no password is on a command line
+          $path = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+          [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:S_PFX))
+          $pw = ConvertTo-SecureString -String $env:S_PFX_PASSWORD -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $path -CertStoreLocation Cert:\CurrentUser\My -Password $pw
+          Remove-Item $path -Force
+          "TERRA_SIGN_THUMBPRINT=$($cert.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Install the Microsoft sign tool, then pin the build to the .NET 8 SDK (sign-tool route)
+        if: env.SIGN_ROUTE == 'sign-tool'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          dotnet --list-sdks
+          dotnet tool install --global --prerelease sign
+          "$env:USERPROFILE\.dotnet\tools" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          '{ "sdk": { "version": "8.0.100", "rollForward": "latestFeature" } }' | Set-Content -Path "$env:GITHUB_WORKSPACE\global.json" -Encoding ascii
       - name: Build, sign and package (the signing command is tried on a throwaway file first)
         env:
-          TERRA_SIGN_ALIAS: ${{ secrets.TERRA_SIGN_ALIAS }}
-          TERRA_SIGN_STOREPASS: ${{ secrets.TERRA_SIGN_STOREPASS }}
-          TERRA_SIGN_KEYPASS: ${{ secrets.TERRA_SIGN_KEYPASS }}
-          # a cloud key store is named by this secret only when no key file was given
-          TERRA_SIGN_KEYSTORE_NAME: ${{ secrets.TERRA_SIGN_KEYSTORE_NAME }}
+          S_STOREPASS: ${{ secrets.TERRA_SIGN_STOREPASS }}
+          S_KEYPASS: ${{ secrets.TERRA_SIGN_KEYPASS }}
+          S_ALIAS: ${{ secrets.TERRA_SIGN_ALIAS }}
+          S_AZURE_TENANT: ${{ secrets.AZURE_TENANT_ID }}
+          S_AZURE_CLIENT: ${{ secrets.AZURE_CLIENT_ID }}
+          S_AZURE_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          V_TIMESTAMP: ${{ vars.TERRA_SIGN_TIMESTAMP_URL }}
+          V_ENDPOINT: ${{ vars.ARTIFACT_SIGNING_ENDPOINT }}
+          V_ACCOUNT: ${{ vars.ARTIFACT_SIGNING_ACCOUNT }}
+          V_PROFILE: ${{ vars.ARTIFACT_SIGNING_PROFILE }}
+          V_VAULT: ${{ vars.KEYVAULT_NAME }}
+          V_VAULT_CERT: ${{ vars.KEYVAULT_CERTIFICATE }}
+          V_STORETYPE: ${{ vars.TERRA_SIGN_STORETYPE }}
+          V_KEYSTORE: ${{ vars.TERRA_SIGN_KEYSTORE }}
+          V_ALIAS: ${{ vars.TERRA_SIGN_ALIAS }}
         run: |
-          [ -n "${TERRA_SIGN_KEYSTORE:-}" ] || export TERRA_SIGN_KEYSTORE="$TERRA_SIGN_KEYSTORE_NAME"
+          set -euo pipefail
+          [ -z "$V_TIMESTAMP" ] || export TERRA_SIGN_TIMESTAMP_URL="$V_TIMESTAMP"
+          # each route sets the variables of scripts/sign_binaries.sh; the secrets are only exported here, in this step (package.sh keeps them away from every dotnet process)
+          case "$SIGN_ROUTE" in
+            pfx)
+              export TERRA_SIGN_ROUTE=jsign TERRA_SIGN_KEYSTORE="$TERRA_SIGN_KEYSTORE_FILE" TERRA_SIGN_STOREPASS="$S_STOREPASS"
+              [ -z "$S_ALIAS" ] || export TERRA_SIGN_ALIAS="$S_ALIAS"
+              [ -z "$S_KEYPASS" ] || export TERRA_SIGN_KEYPASS="$S_KEYPASS"
+              [ -z "${TERRA_SIGN_CERTFILE:-}" ] || export TERRA_SIGN_CERTFILE ;;
+            artifact-signing)
+              export TERRA_SIGN_ROUTE=jsign TERRA_SIGN_STORETYPE=TRUSTEDSIGNING TERRA_SIGN_KEYSTORE="$V_ENDPOINT" TERRA_SIGN_ALIAS="$V_ACCOUNT/$V_PROFILE"
+              export AZURE_TENANT_ID="$S_AZURE_TENANT" AZURE_CLIENT_ID="$S_AZURE_CLIENT" AZURE_CLIENT_SECRET="$S_AZURE_SECRET" ;;
+            azure-keyvault)
+              export TERRA_SIGN_ROUTE=jsign TERRA_SIGN_STORETYPE=AZUREKEYVAULT TERRA_SIGN_KEYSTORE="$V_VAULT" TERRA_SIGN_ALIAS="$V_VAULT_CERT"
+              export AZURE_TENANT_ID="$S_AZURE_TENANT" AZURE_CLIENT_ID="$S_AZURE_CLIENT" AZURE_CLIENT_SECRET="$S_AZURE_SECRET" ;;
+            cloud)
+              export TERRA_SIGN_ROUTE=jsign TERRA_SIGN_STORETYPE="$V_STORETYPE" TERRA_SIGN_KEYSTORE="${TERRA_SIGN_KEYSTORE_FILE:-$V_KEYSTORE}" TERRA_SIGN_STOREPASS="$S_STOREPASS"
+              [ -z "$V_ALIAS" ] || export TERRA_SIGN_ALIAS="$V_ALIAS"
+              [ -z "$S_ALIAS" ] || export TERRA_SIGN_ALIAS="$S_ALIAS"
+              [ -z "$S_KEYPASS" ] || export TERRA_SIGN_KEYPASS="$S_KEYPASS"
+              [ -z "${TERRA_SIGN_CERTFILE:-}" ] || export TERRA_SIGN_CERTFILE ;;
+            signtool)
+              export TERRA_SIGN_ROUTE=signtool TERRA_SIGN_THUMBPRINT ;;
+            sign-tool)
+              export TERRA_SIGN_ROUTE=artifact-signing TERRA_SIGN_ARTIFACT_ENDPOINT="$V_ENDPOINT" TERRA_SIGN_ARTIFACT_ACCOUNT="$V_ACCOUNT" TERRA_SIGN_ARTIFACT_PROFILE="$V_PROFILE"
+              export AZURE_TENANT_ID="$S_AZURE_TENANT" AZURE_CLIENT_ID="$S_AZURE_CLIENT" AZURE_CLIENT_SECRET="$S_AZURE_SECRET" ;;
+          esac
+          # first the dry run alone (seconds): a wrong password or token, a missing tool or an unreachable timestamp server stops here, before the build
+          scripts/package.sh --check-signing
           scripts/package.sh --release --manifest-url "$MANIFEST_URL" --require-signed
-      - name: Remove the key
+      - name: Remove the key files
         if: always()
-        run: rm -f "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/chain.p7b"
+        run: rm -f "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/chain.p7b" signing-client.p12
+      - name: What was built
+        run: |
+          {
+            echo "### Package files"
+            echo '```'
+            ( cd dist && ls -l ./*.zip ./*.yak ./*.rhi SHA256SUMS )
+            echo '```'
+            echo "SHA256SUMS of the release files:"
+            echo '```'
+            cat dist/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: terrain-builder-release
@@ -87,3 +234,92 @@ jobs:
             dist/*.rhi
             dist/SHA256SUMS
           if-no-files-found: error
+
+  verify-windows:
+    name: Open the package on Windows and read its signatures
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Download the package of this run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name terrain-builder-release --dir dl
+          ls -l dl
+      - name: Unzip it as a user would, check the checksums, read every signature, start terra.exe
+        shell: pwsh
+        env:
+          # set the variable ALLOW_UNTRUSTED_SIGNATURE to true only while testing with a certificate that Windows is not expected to trust (a self-signed one)
+          ALLOW_UNTRUSTED: ${{ vars.ALLOW_UNTRUSTED_SIGNATURE }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dl = (Resolve-Path dl).Path
+          $zip = Get-ChildItem $dl -Filter *.zip | Select-Object -First 1
+          $sums = Get-Content (Join-Path $dl 'SHA256SUMS')
+          $summary = @()
+          $problems = 0
+          # 1. the checksums, with the command a Windows user has (Get-FileHash)
+          foreach ($line in $sums) {
+            if ($line -notmatch '^([0-9a-fA-F]{64})  (.+)$') { continue }
+            $want = $Matches[1].ToLower(); $name = $Matches[2]
+            if ($name -like '*/SHA256SUMS.txt') { continue }   # inside the zip: checked below
+            $have = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $dl $name)).Hash.ToLower()
+            if ($have -ne $want) { Write-Host "::error::$name does not match SHA256SUMS"; $problems++ } else { Write-Host "checksum OK: $name" }
+          }
+          # 2. unzip (Windows's own Expand-Archive) and check the folder with terra itself
+          $out = Join-Path $env:RUNNER_TEMP 'unzipped'
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $out
+          $root = (Get-ChildItem $out -Directory | Select-Object -First 1).FullName
+          $folderSums = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root 'SHA256SUMS.txt')).Hash.ToLower()
+          $listed = ($sums | Where-Object { $_ -like '*/SHA256SUMS.txt' } | ForEach-Object { ($_ -split '  ')[0].ToLower() } | Select-Object -First 1)
+          if ($listed -ne $folderSums) { Write-Host "::error::SHA256SUMS.txt inside the zip does not have the hash that dist/SHA256SUMS lists for it"; $problems++ }
+          & (Join-Path $root 'terra.exe') --version
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::terra.exe did not start"; $problems++ }
+          & (Join-Path $root 'terra.exe') package check-folder $root --sums-sha256 $listed
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::terra package check-folder reported a problem"; $problems++ }
+          # 3. what Windows itself says about every program file of ours (the same call as right-click > Properties > Digital Signatures)
+          $ours = Get-ChildItem $root -Recurse -File | Where-Object { $_.Name -match '^(Terra\..*\.dll|TerrainBuilder.*\.(dll|rhp|gha)|terra\.(dll|exe))$' }
+          $bad = 0
+          foreach ($f in $ours) {
+            $s = Get-AuthenticodeSignature -LiteralPath $f.FullName
+            $rel = $f.FullName.Substring($root.Length + 1)
+            if ($s.Status -ne 'Valid') { $bad++; Write-Host "::warning::$rel : $($s.Status) $($s.StatusMessage)" }
+          }
+          $one = $ours | Select-Object -First 1
+          $sig = Get-AuthenticodeSignature -LiteralPath $one.FullName
+          $summary += "### Windows read the package"
+          $summary += "- files of Terrain Builder checked: $($ours.Count); signature status not 'Valid': $bad"
+          $summary += "- first file's signer: $($sig.SignerCertificate.Subject); timestamp: $($sig.TimeStamperCertificate.Subject)"
+          $summary += "- checksums of the release files and of SHA256SUMS.txt: $(if ($problems -eq 0) { 'all matched' } else { "$problems problem(s), see the log" })"
+          $summary | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          if ($bad -gt 0 -and $env:ALLOW_UNTRUSTED -ne 'true') { Write-Host "::error::$bad file(s) are not signed with a certificate Windows trusts (set the variable ALLOW_UNTRUSTED_SIGNATURE to true only for a test certificate)"; $problems++ }
+          if ($problems -gt 0) { exit 1 }
+
+  release:
+    name: Draft Release
+    needs: [package, verify-windows]
+    if: github.event_name == 'push' || github.event.inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Make the draft Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name terrain-builder-release --dir dl
+          {
+            echo "Terrain Builder, built and signed by the workflow \"Release package\" (run $GITHUB_RUN_ID)."
+            echo
+            echo "Files: the offline zip, the .yak and the .rhi (the .yak and the .rhi hold the same bytes under two names), and SHA256SUMS. Check the zip against SHA256SUMS before you open it (docs START_HERE, part 4)."
+            echo "Before sharing this Release read the log of the run: the job \"Open the package on Windows\" says what Windows made of the signatures."
+          } > notes.md
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "Terrain Builder $TAG" --notes-file notes.md --target "$GITHUB_SHA" dl/*

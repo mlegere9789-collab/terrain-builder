@@ -1,10 +1,24 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 
 namespace Terra.Install;
+
+/// <summary>What <see cref="OfflineFolderChecker.Check"/> checks beyond the start-up of the tool (the command <c>terra package check-folder</c> switches all of it on).</summary>
+public sealed class FolderCheckOptions
+{
+	/// <summary>SHA256SUMS.txt must exist, list exactly the files of the folder and match them (F15 to F17), and the files of <see cref="PackageContents"/> must be there (F18).</summary>
+	public bool RequireChecksums { get; set; }
+
+	/// <summary>The SHA-256 that SHA256SUMS.txt itself must have (the value that came with the release, outside the folder); null: only reported (F20, a note).</summary>
+	public string ExpectedSumsSha256 { get; set; }
+
+	/// <summary>The file names of the runtime package terra.exe was published with (exact test of F21); null: the naming rule decides.</summary>
+	public ISet<string> RuntimePackAssemblies { get; set; }
+}
 
 /// <summary>
 /// The checks of the OFFLINE FOLDER of the package (the one that is zipped for people without Yak), beside the checks of the .yak and .rhi (<see cref="PackageChecker"/>):
@@ -41,7 +55,7 @@ public static class OfflineFolderChecker
 	}
 
 	/// <summary>Checks the folder. <paramref name="requireExe"/>: terra.exe, the self-contained Windows program, must be there too (the guides say it is); false only when the build left it out on purpose.</summary>
-	public static List<PackageFinding> Check(string folder, IEnumerable<string> forbidden, bool requireExe = true, bool requireSbom = false)
+	public static List<PackageFinding> Check(string folder, IEnumerable<string> forbidden, bool requireExe = true, bool requireSbom = false, FolderCheckOptions options = null)
 	{
 		List<PackageFinding> f = new List<PackageFinding>();
 		if (!Directory.Exists(folder))
@@ -61,7 +75,7 @@ public static class OfflineFolderChecker
 		{
 			f.Add(new PackageFinding(true, "F01", "no way to start terra on Windows without installing a runtime: terra.exe (self-contained) is missing from the package"));
 		}
-		CheckLaunchers(root, f);
+		CheckLaunchers(root, f, options != null ? options.RuntimePackAssemblies : null);
 		List<string> files = Directory.GetFiles(root, "*", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal).ToList();
 		foreach (string path in files)
 		{
@@ -77,7 +91,7 @@ public static class OfflineFolderChecker
 		foreach (string path in files)
 		{
 			string rel = Relative(root, path);
-			if (rel == SbomWriter.FileName || SbomWriter.IsProgramFile(rel))
+			if (rel == SbomWriter.FileName || rel == RuntimeNotices.NoticesFile || SbomWriter.IsProgramFile(rel))
 			{
 				sbomInput[rel] = File.ReadAllBytes(path);
 			}
@@ -87,6 +101,24 @@ public static class OfflineFolderChecker
 		if (sbomInput.ContainsKey(SbomWriter.FileName) && File.Exists(sums) && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  ./" + SbomWriter.FileName, StringComparison.Ordinal) < 0 && File.ReadAllText(sums, Encoding.UTF8).IndexOf("  " + SbomWriter.FileName, StringComparison.Ordinal) < 0)
 		{
 			f.Add(new PackageFinding(true, "F14", SbomWriter.FileName + " is not listed in SHA256SUMS.txt"));
+		}
+		string runtimeNotices = Path.Combine(root, RuntimeNotices.NoticesFile);
+		string noticesMd = Path.Combine(root, "THIRD-PARTY-NOTICES.md");
+		if (File.Exists(runtimeNotices) && File.Exists(noticesMd))
+		{
+			// F22: every component the runtime's own notice names has a row in THIRD-PARTY-NOTICES.md (a newer runtime that brings a new component stops the package until its row is written)
+			string md = File.ReadAllText(noticesMd, Encoding.UTF8);
+			foreach (string heading in RuntimeNotices.Headings(File.ReadAllText(runtimeNotices, Encoding.UTF8)))
+			{
+				if (md.IndexOf(RuntimeNotices.RowName(heading), StringComparison.OrdinalIgnoreCase) < 0)
+				{
+					f.Add(new PackageFinding(true, "F22", RuntimeNotices.NoticesFile + " names the component \"" + RuntimeNotices.RowName(heading) + "\" and THIRD-PARTY-NOTICES.md has no row for it: add the row (part A1), then build again"));
+				}
+			}
+		}
+		if (options != null && options.RequireChecksums)
+		{
+			f.AddRange(CheckChecksums(root, files, requireExe, options));
 		}
 		foreach (string guide in GuidesThatNameTheEntry)
 		{
@@ -126,6 +158,138 @@ public static class OfflineFolderChecker
 		return f;
 	}
 
+	/// <summary>
+	/// F15 to F20: SHA256SUMS.txt is read. F15 it is missing or has a line that is not "hash, two spaces, path"; F16 a listed file is missing or has another hash; F17 a file of the folder is not listed; F18 a file that every
+	/// package must hold (<see cref="PackageContents.Required"/>) is not there; F20 the hash of SHA256SUMS.txt itself differs from the value given from outside (a note with the value when none was given).
+	/// A checksum file inside the folder it describes proves that the folder is consistent and complete, not that it is the one that was published: that needs the signatures of the program files, and the hash of the
+	/// zip (or of SHA256SUMS.txt) from the release page, which is why F20 exists.
+	/// </summary>
+	private static List<PackageFinding> CheckChecksums(string root, List<string> files, bool requireExe, FolderCheckOptions options)
+	{
+		List<PackageFinding> f = new List<PackageFinding>();
+		string sums = Path.Combine(root, "SHA256SUMS.txt");
+		Dictionary<string, string> listed = new Dictionary<string, string>(StringComparer.Ordinal);
+		if (!File.Exists(sums))
+		{
+			f.Add(new PackageFinding(true, "F15", "SHA256SUMS.txt is missing: nothing says which files belong in this folder or what they should contain"));
+		}
+		else
+		{
+			string[] lines = File.ReadAllText(sums, Encoding.UTF8).Replace("\r", "").Split('\n');
+			for (int i = 0; i < lines.Length; i++)
+			{
+				string line = lines[i];
+				if (line.Length == 0)
+				{
+					continue;
+				}
+				string number = (i + 1).ToString(CultureInfo.InvariantCulture);
+				// "<64 hex digits>", then two spaces (text mode) or a space and a star (binary mode), then the path
+				if (line.Length < 67 || (line[64] != ' ') || (line[65] != ' ' && line[65] != '*') || !IsHex(line, 64))
+				{
+					f.Add(new PackageFinding(true, "F15", "SHA256SUMS.txt line " + number + " is not \"64 hex digits, two spaces, a path\": it was damaged or changed"));
+					continue;
+				}
+				string rel = line.Substring(66);
+				if (rel.StartsWith("./", StringComparison.Ordinal))
+				{
+					rel = rel.Substring(2);
+				}
+				if (!PackageChecker.SafePath(rel))
+				{
+					f.Add(new PackageFinding(true, "F15", "SHA256SUMS.txt line " + number + " names a path that leaves the folder or is not a plain relative path: " + rel));
+					continue;
+				}
+				if (listed.ContainsKey(rel))
+				{
+					f.Add(new PackageFinding(true, "F15", "SHA256SUMS.txt lists " + rel + " twice (line " + number + ")"));
+					continue;
+				}
+				listed[rel] = line.Substring(0, 64).ToLowerInvariant();
+			}
+		}
+		HashSet<string> onDisk = new HashSet<string>(StringComparer.Ordinal);
+		foreach (string path in files)
+		{
+			string rel = Relative(root, path);
+			if (rel == "SHA256SUMS.txt")
+			{
+				continue;
+			}
+			onDisk.Add(rel);
+			string want;
+			if (!listed.TryGetValue(rel, out want))
+			{
+				if (listed.Count > 0)
+				{
+					f.Add(new PackageFinding(true, "F17", rel + " is not listed in SHA256SUMS.txt: a file that was added to the folder, or a list that was changed"));
+				}
+				continue;
+			}
+			string have = Hash(path);
+			if (!string.Equals(have, want, StringComparison.Ordinal))
+			{
+				f.Add(new PackageFinding(true, "F16", rel + " has been changed: its SHA-256 is " + have.Substring(0, 16) + "..., SHA256SUMS.txt says " + want.Substring(0, 16) + "..."));
+			}
+		}
+		foreach (string rel in listed.Keys.OrderBy(x => x, StringComparer.Ordinal))
+		{
+			if (!onDisk.Contains(rel))
+			{
+				f.Add(new PackageFinding(true, "F16", rel + " is listed in SHA256SUMS.txt and is not in the folder (deleted or never copied)"));
+			}
+		}
+		foreach (string need in PackageContents.Required(requireExe))
+		{
+			if (!onDisk.Contains(need) && !(need == "SHA256SUMS.txt" && File.Exists(sums)))
+			{
+				f.Add(new PackageFinding(true, "F18", need + " is missing: every Terrain Builder package holds it" + (listed.ContainsKey(need) ? "" : " (and SHA256SUMS.txt does not list it either, so the list itself was changed or built without it)")));
+			}
+		}
+		if (File.Exists(sums))
+		{
+			string sumsHash = Hash(sums);
+			if (!string.IsNullOrEmpty(options.ExpectedSumsSha256))
+			{
+				if (!string.Equals(options.ExpectedSumsSha256.Trim().ToLowerInvariant(), sumsHash, StringComparison.Ordinal))
+				{
+					f.Add(new PackageFinding(true, "F20", "SHA256SUMS.txt has SHA-256 " + sumsHash + " but you gave " + options.ExpectedSumsSha256.Trim() + ": this is not the folder that value belongs to"));
+				}
+				else
+				{
+					f.Add(new PackageFinding(false, "F20", "SHA256SUMS.txt has the SHA-256 you gave: the list is the published one, so every file that matches it is the published file"));
+				}
+			}
+			else
+			{
+				f.Add(new PackageFinding(false, "F20", "SHA256SUMS.txt has SHA-256 " + sumsHash + ". This check shows the folder is complete and consistent with its list; compare that value with the one on the release page (or give it with --sums-sha256) to know it is the folder that was published"));
+			}
+		}
+		return f;
+	}
+
+	private static bool IsHex(string s, int count)
+	{
+		for (int i = 0; i < count; i++)
+		{
+			char c = s[i];
+			if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static string Hash(string path)
+	{
+		using (System.Security.Cryptography.SHA256 sha = System.Security.Cryptography.SHA256.Create())
+		using (FileStream fs = File.OpenRead(path))
+		{
+			return PackageBuilder.Hex(sha.ComputeHash(fs));
+		}
+	}
+
 	private static string OsOf(string rel)
 	{
 		if (rel == "terra.cmd")
@@ -139,7 +303,7 @@ public static class OfflineFolderChecker
 		return "any operating system";
 	}
 
-	private static void CheckLaunchers(string root, List<PackageFinding> f)
+	private static void CheckLaunchers(string root, List<PackageFinding> f, ISet<string> runtimePack)
 	{
 		string cmd = Path.Combine(root, "terra.cmd");
 		if (File.Exists(cmd))
@@ -195,6 +359,7 @@ public static class OfflineFolderChecker
 				else
 				{
 					f.Add(new PackageFinding(false, "F10", "terra.exe holds " + bundle.Assemblies.ToString(System.Globalization.CultureInfo.InvariantCulture) + " managed assemblies (" + bundle.Compressed.ToString(System.Globalization.CultureInfo.InvariantCulture) + " compressed, decompressed into memory) and no native file: nothing is extracted to disk at start-up"));
+					f.AddRange(RuntimeNotices.CheckBundle(bundle, runtimePack));
 				}
 			}
 		}

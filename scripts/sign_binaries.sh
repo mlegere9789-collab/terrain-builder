@@ -20,11 +20,13 @@
 #       TERRA_SIGN_JSIGN="java -jar /path/jsign-7.1.jar"   (or a `jsign` command on the PATH; default: jsign)
 #       TERRA_SIGN_KEYSTORE=<file.p12 | key store name>  TERRA_SIGN_STOREPASS=<password or token>  [TERRA_SIGN_STORETYPE=PKCS12 (default)]  [TERRA_SIGN_ALIAS=<alias>]
 #       [TERRA_SIGN_KEYPASS=<private key password>] [TERRA_SIGN_CERTFILE=<certificate chain .p7b/.spc, for cloud keys>]
-#       TERRA_SIGN_CMD  line produced:   java -jar jsign.jar --keystore "$TERRA_SIGN_KEYSTORE" --storetype PKCS12 --storepass "$TERRA_SIGN_STOREPASS" --alias ... --alg SHA-256 --tsaurl <url> --tsmode RFC3161 {file}
+#       TERRA_SIGN_CMD  line produced:   java -jar jsign.jar --keystore "$TERRA_SIGN_KEYSTORE" --storetype PKCS12 --storepass env:TERRA_SIGN_STOREPASS --alias ... --alg SHA-256 --tsaurl <url> --tsmode RFC3161 {file}
+#                       (jsign reads the password from the environment variable itself: `env:NAME` is jsign's own syntax since 4.1, so the password is never on the command line, where other users of the machine could read it with `ps`)
+#       TRUSTEDSIGNING / AZUREKEYVAULT: when TERRA_SIGN_STOREPASS is empty and AZURE_TENANT_ID, AZURE_CLIENT_ID and AZURE_CLIENT_SECRET are set, the access token is fetched here (scripts/signing/azure_token.py) and used as the password.
 #       TERRA_VERIFY_CMD line produced:  python3 verify_authenticode.py --require-timestamp {file}
 #   (no route)  TERRA_SIGN_CMD='<your own command with {file}>' [TERRA_VERIFY_CMD='<your own check with {file}>']: any other signing tool. Overrides the lines a route would produce.
 #
-#   TERRA_SIGN_TIMESTAMP_URL   RFC 3161 timestamp server used by every route (default http://timestamp.digicert.com). A timestamp keeps the signature valid after the certificate
+#   TERRA_SIGN_TIMESTAMP_URL   RFC 3161 timestamp server used by every route (default http://timestamp.digicert.com; http://timestamp.acs.microsoft.com for the Artifact Signing routes). A timestamp keeps the signature valid after the certificate
 #                              expires. "none" turns the timestamp off (only for tests without internet; the check then says the files are not timestamped).
 #
 # Only the files this project builds are signed (Terra*.dll, TerrainBuilder*.dll/.rhp/.gha, the terra command-line tool). The third-party libraries that ship next to them
@@ -36,13 +38,17 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PY=""
-for c in python3 python; do if command -v "$c" >/dev/null 2>&1; then PY="$c"; break; fi; done
-TS_URL="${TERRA_SIGN_TIMESTAMP_URL:-http://timestamp.digicert.com}"
+# shellcheck source=scripts/lib/find_python.sh
+. "$HERE/lib/find_python.sh"
+find_python || true
+# the default timestamp server: Microsoft's own for Microsoft's Artifact Signing (its certificates live three days, the timestamp is what keeps the signature valid; Microsoft's documentation uses this server), DigiCert's otherwise
+DEFAULT_TS=http://timestamp.digicert.com
+if [ "${TERRA_SIGN_ROUTE:-}" = artifact-signing ] || [ "${TERRA_SIGN_STORETYPE:-}" = TRUSTEDSIGNING ]; then DEFAULT_TS=http://timestamp.acs.microsoft.com; fi
+TS_URL="${TERRA_SIGN_TIMESTAMP_URL:-$DEFAULT_TS}"
 
 is_ours() {
   case "$(basename "$1")" in
-    Terra*.dll|Terra*.exe|TerrainBuilder*.dll|TerrainBuilder*.rhp|TerrainBuilder*.gha|terra.dll|terra.exe) return 0 ;;
+    Terra*.dll|Terra*.exe|TerrainBuilder*.rhp|TerrainBuilder*.gha|terra.dll|terra.exe) return 0 ;;   # Terra*.dll also covers TerrainBuilder*.dll
     *) return 1 ;;
   esac
 }
@@ -59,14 +65,46 @@ need() { local n; for n in "$@"; do [ -n "${!n:-}" ] || MISSING+=("$n"); done; }
 # the command that verifies the signature block of a file on any system (python3, standard library only)
 VERIFY_BLOCK=""
 if [ -n "$PY" ]; then
-  VERIFY_BLOCK="$PY -I \"$HERE/signing/verify_authenticode.py\""
+  VERIFY_BLOCK="$PY -I \"$HERE/signing/verify_authenticode.py\""   # $PY is "python3", "python" or "py -3": the first one that really runs Python 3
   [ "$TS_URL" = none ] || VERIFY_BLOCK="$VERIFY_BLOCK --require-timestamp"
 fi
+
+# signtool.exe: from TERRA_SIGNTOOL, the PATH, or the newest Windows SDK folder (it is not on the PATH of a normal Windows shell)
+find_signtool() {
+  if [ -n "${TERRA_SIGNTOOL:-}" ]; then export TERRA_SIGNTOOL; return 0; fi
+  local c
+  for c in signtool signtool.exe; do
+    if command -v "$c" >/dev/null 2>&1; then TERRA_SIGNTOOL="$(command -v "$c")"; export TERRA_SIGNTOOL; return 0; fi
+  done
+  c="$(ls -d "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/signtool.exe "/c/Program Files/Windows Kits/10/bin/"*/x64/signtool.exe 2>/dev/null | sort -V | tail -1 || true)"
+  if [ -n "$c" ]; then TERRA_SIGNTOOL="$c"; export TERRA_SIGNTOOL; return 0; fi
+  TERRA_SIGNTOOL="signtool"; export TERRA_SIGNTOOL   # not found: the dry run then fails with the shell's own message "command not found"
+}
+
+# the access token of a service principal of Azure (for the Azure cloud key stores of jsign), without putting the secret on a command line
+fetch_azure_token() {
+  local scope="https://codesigning.azure.net/.default"
+  [ "${TERRA_SIGN_STORETYPE:-}" != AZUREKEYVAULT ] || scope="https://vault.azure.net/.default"
+  [ -n "${PY:-}" ] || die "signing: python3 is needed to fetch the Azure access token and was not found."
+  local tok
+  tok="$(AZURE_TOKEN_SCOPE="$scope" "${PYCMD[@]}" -I "$HERE/signing/azure_token.py")" || die "signing: the Azure access token could not be fetched (read the message above). Nothing was signed."
+  TERRA_SIGN_STOREPASS="$(printf '%s' "$tok" | tr -d '\r\n')"; export TERRA_SIGN_STOREPASS
+}
+
+# a path as the tool will read it: Git Bash paths (/c/...) become C:\... for signtool.exe (and the arguments are not rewritten by MSYS, see run_tool)
+native_path() {
+  if [ "$ROUTE" = signtool ] && command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s' "$1"; fi
+}
 
 build_route() {
   [ -z "$ROUTE" ] && return 0
   case "$ROUTE" in
     signtool)
+      # signtool.exe is a Windows program: it cannot open the Linux paths of WSL (and the temporary copies this script makes live in the Linux part of the disk), so the route stops there on purpose
+      if [ -r /proc/version ] && grep -qi "microsoft" /proc/version 2>/dev/null; then
+        die "TERRA_SIGN_ROUTE=signtool cannot work inside WSL: signtool.exe is a Windows program and cannot open files of the Linux file system. Use TERRA_SIGN_ROUTE=jsign (it runs inside WSL), or run this script from Git Bash or from the GitHub workflow on a Windows runner (docs/SIGNING_SETUP.md)."
+      fi
+      find_signtool
       local ts=""; [ "$TS_URL" = none ] || ts="/tr $TS_URL /td SHA256"
       local who="/a"
       if [ -n "${TERRA_SIGN_PFX:-}" ]; then
@@ -75,8 +113,8 @@ build_route() {
       elif [ -n "${TERRA_SIGN_THUMBPRINT:-}" ]; then
         who='/sha1 "$TERRA_SIGN_THUMBPRINT"'
       fi
-      [ -n "$SIGN_CMD" ] || SIGN_CMD="signtool sign /fd SHA256 $ts $who {file}"
-      [ -n "$VERIFY_CMD" ] || VERIFY_CMD="signtool verify /pa {file}"
+      [ -n "$SIGN_CMD" ] || SIGN_CMD="\"\$TERRA_SIGNTOOL\" sign /fd SHA256 $ts $who {file}"
+      [ -n "$VERIFY_CMD" ] || VERIFY_CMD="\"\$TERRA_SIGNTOOL\" verify /pa {file}"
       ;;
     artifact-signing)
       need TERRA_SIGN_ARTIFACT_ENDPOINT TERRA_SIGN_ARTIFACT_ACCOUNT TERRA_SIGN_ARTIFACT_PROFILE
@@ -85,18 +123,32 @@ build_route() {
       [ -n "$VERIFY_CMD" ] || [ -z "$VERIFY_BLOCK" ] || VERIFY_CMD="$VERIFY_BLOCK {file}"
       ;;
     jsign)
-      need TERRA_SIGN_KEYSTORE TERRA_SIGN_STOREPASS
+      # the key store is a file, a cloud store name or an endpoint; DigiCert ONE and SSL.com eSigner have a default host and take none
+      case "${TERRA_SIGN_STORETYPE:-PKCS12}" in
+        DIGICERTONE|ESIGNER) ;;
+        *) need TERRA_SIGN_KEYSTORE ;;
+      esac
+      # a cloud key store of Azure takes an access token as its password: fetched here from the service principal when no password was given
+      case "${TERRA_SIGN_STORETYPE:-PKCS12}" in
+        TRUSTEDSIGNING|AZUREKEYVAULT)
+          if [ -z "${TERRA_SIGN_STOREPASS:-}" ] && [ -n "${AZURE_TENANT_ID:-}" ] && [ -n "${AZURE_CLIENT_ID:-}" ] && [ -n "${AZURE_CLIENT_SECRET:-}" ]; then
+            if [ "$PRINT_ONLY" = 1 ]; then TERRA_SIGN_STOREPASS="(an Azure access token, fetched when the signing runs)"; else fetch_azure_token; fi
+          fi;;
+      esac
+      need TERRA_SIGN_STOREPASS
       local ts=""; [ "$TS_URL" = none ] || ts="--tsaurl $TS_URL --tsmode RFC3161"
       local extra=""
       [ -z "${TERRA_SIGN_ALIAS:-}" ] || extra="$extra --alias \"\$TERRA_SIGN_ALIAS\""
-      [ -z "${TERRA_SIGN_KEYPASS:-}" ] || extra="$extra --keypass \"\$TERRA_SIGN_KEYPASS\""
+      [ -z "${TERRA_SIGN_KEYPASS:-}" ] || extra="$extra --keypass env:TERRA_SIGN_KEYPASS"
       [ -z "${TERRA_SIGN_CERTFILE:-}" ] || extra="$extra --certfile \"\$TERRA_SIGN_CERTFILE\""
-      [ -n "$SIGN_CMD" ] || SIGN_CMD="${TERRA_SIGN_JSIGN:-jsign} --keystore \"\$TERRA_SIGN_KEYSTORE\" --storetype ${TERRA_SIGN_STORETYPE:-PKCS12} --storepass \"\$TERRA_SIGN_STOREPASS\"$extra --alg SHA-256 $ts {file}"
+      local ks=""; [ -z "${TERRA_SIGN_KEYSTORE:-}" ] || ks="--keystore \"\$TERRA_SIGN_KEYSTORE\" "
+      [ -n "$SIGN_CMD" ] || SIGN_CMD="${TERRA_SIGN_JSIGN:-jsign} ${ks}--storetype ${TERRA_SIGN_STORETYPE:-PKCS12} --storepass env:TERRA_SIGN_STOREPASS$extra --alg SHA-256 $ts {file}"
       [ -n "$VERIFY_CMD" ] || [ -z "$VERIFY_BLOCK" ] || VERIFY_CMD="$VERIFY_BLOCK {file}"
       ;;
     *) die "TERRA_SIGN_ROUTE='$ROUTE' is not one of: signtool, artifact-signing, jsign (or leave it empty and set TERRA_SIGN_CMD)." ;;
   esac
 }
+PRINT_ONLY=0; [ "${1:-}" = "--print" ] && PRINT_ONLY=1
 build_route
 # the signature block of every signed file is checked by the script itself (the block belongs to this content, and carries a timestamp) for the routes and in the dry run; a command of your own
 # (TERRA_SIGN_CMD without a route) is trusted as before unless you give TERRA_VERIFY_CMD, because it may sign in a way that a Windows tool, not this script, can read
@@ -107,11 +159,13 @@ configured() { [ -n "$SIGN_CMD" ]; }
 
 run_tool() {
   local template="$1" file="$2" cmd
+  file="$(native_path "$file")"
   case "$template" in
     *"{file}"*) cmd="${template//\{file\}/\"\$1\"}" ;;
     *) cmd="$template \"\$1\"" ;;
   esac
-  bash -c "$cmd" _ "$file"
+  # Git Bash (MSYS) rewrites arguments that look like paths (/fd, /tr, /f ...) before a Windows program sees them: switched off for the signtool route
+  if [ "$ROUTE" = signtool ]; then MSYS2_ARG_CONV_EXCL='*' bash -c "$cmd" _ "$file"; else bash -c "$cmd" _ "$file"; fi
 }
 
 # signs one file; with a route a .rhp/.gha goes through a temporary .dll copy (the tools choose their file handling by the extension and the signature covers the bytes, not the name);
@@ -135,8 +189,8 @@ verify_one() {
   local file="$1"
   if [ -n "$VERIFY_CMD" ]; then run_tool "$VERIFY_CMD" "$file" || return 1; fi
   if [ -n "$PY" ] && [ "$BUILTIN_VERIFY" = 1 ]; then
-    if [ "$TS_URL" = none ]; then "$PY" -I "$HERE/signing/verify_authenticode.py" "$file" >/dev/null || return 1
-    else "$PY" -I "$HERE/signing/verify_authenticode.py" --require-timestamp "$file" >/dev/null || return 1; fi
+    if [ "$TS_URL" = none ]; then "${PYCMD[@]}" -I "$HERE/signing/verify_authenticode.py" "$file" >/dev/null || return 1
+    else "${PYCMD[@]}" -I "$HERE/signing/verify_authenticode.py" --require-timestamp "$file" >/dev/null || return 1; fi
   fi
 }
 
@@ -163,7 +217,7 @@ if [ "${1:-}" = "--check" ]; then
   BUILTIN_VERIFY=1
   [ -n "$PY" ] || die "signing check FAILED: python3 is needed (it makes the throwaway file and checks the signature block) and was not found on the PATH."
   work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
-  "$PY" -I "$HERE/signing/make_probe_pe.py" "$work/terra-sign-check.dll"
+  "${PYCMD[@]}" -I "$HERE/signing/make_probe_pe.py" "$work/terra-sign-check.dll"
   cp "$work/terra-sign-check.dll" "$work/TerrainBuilder-sign-check.rhp"
   echo "signing check: route ${ROUTE:-custom}, timestamp $TS_URL; signing a throwaway file (it is deleted afterwards, it is never shipped)"
   for f in "$work/terra-sign-check.dll" "$work/TerrainBuilder-sign-check.rhp"; do
@@ -175,8 +229,8 @@ if [ "${1:-}" = "--check" ]; then
     fi
   done
   if [ "$TS_URL" = none ]; then tsnote="no timestamp (TERRA_SIGN_TIMESTAMP_URL=none)"; else tsnote="timestamp $TS_URL"; fi
-  echo "signing check PASSED: the command signs .dll and .rhp files and the signature blocks are intact; $tsnote."
-  echo "signing check: this proves the plumbing only. Whether a computer trusts the signature depends on its certificate (docs/SIGNING_SETUP.md); a self-signed test certificate is trusted by no policy."
+  echo "signing check PASSED: the command signed a .dll and a .rhp throwaway file, and reading them back shows a signature block that belongs to each file's content (digest, the signature's own calculation when the key is RSA, the certificates it carries); $tsnote."
+  echo "signing check: this proves the plumbing only. NOT checked here: whether Windows trusts the certificate, revocation, the time of the timestamp (docs/SIGNING_SETUP.md; \`signtool verify /pa\` on Windows does that); a self-signed test certificate is trusted by no policy."
   exit 0
 fi
 
@@ -202,4 +256,4 @@ for dir in "$@"; do
     count=$((count + 1))
   done < <(find "$dir" -maxdepth 1 -type f -print0 | sort -z)
 done
-echo "signing: the signing command ran on $count file(s) and each passed its verify step. Which files really carry a signature is read from the files by the package builder and shown by 'terra package check' (P13)."
+echo "signing: the signing command ran on $count file(s); reading each one back showed a signature block that belongs to its content. That is NOT a check that Windows trusts it: validity, the chain to a trusted root and revocation are checked by \`signtool verify /pa <file>\` on Windows (the GitHub workflow's Windows job runs it). Which files carry a signature is read from the files by the package builder and shown by 'terra package check' (P13)."

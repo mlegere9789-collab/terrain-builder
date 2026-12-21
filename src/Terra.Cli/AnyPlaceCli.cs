@@ -274,12 +274,12 @@ internal static class AnyPlaceCli
 			string output = Opt(a, "--out", "");
 			if (folder.Length == 0 || notices.Length == 0 || !Directory.Exists(folder) || !File.Exists(notices))
 			{
-				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package sbom --folder <offline folder> --notices <THIRD-PARTY-NOTICES.md> [--version <the product version>] [--out <file; default: <folder>/sbom.cdx.json>]");
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package sbom --folder <offline folder> --notices <THIRD-PARTY-NOTICES.md> [--version <the product version>] [--runtime-version <version of the .NET runtime inside terra.exe>] [--out <file; default: <folder>/sbom.cdx.json>]");
 				return 2;
 			}
 			try
 			{
-				string json = SbomWriter.BuildFromFolder(folder, Opt(a, "--version", ProductVersion.Short), File.ReadAllText(notices, Encoding.UTF8));
+				string json = SbomWriter.BuildFromFolder(folder, Opt(a, "--version", ProductVersion.Short), File.ReadAllText(notices, Encoding.UTF8), Opt(a, "--runtime-version", null));
 				string target = output.Length > 0 ? output : Path.Combine(folder, SbomWriter.FileName);
 				File.WriteAllText(target, json, new UTF8Encoding(false));
 				Console.WriteLine(target + " (CycloneDX " + SbomWriter.Spec + ", " + json.Split('\n').Count(x => x.StartsWith("    {\"type\"", StringComparison.Ordinal)).ToString(Inv) + " components)");
@@ -381,19 +381,31 @@ internal static class AnyPlaceCli
 		}
 		case "check-folder":
 		{
-			// the offline folder of the package: runnable entry for every OS, no native program of the build machine, guides that name the entry, no build-machine path in any file
-			string folder = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--build-root", "\u0001"));
+			// the offline folder of the package: runnable entry for every OS, no native program of the build machine, guides that name the entry, no build-machine path in any file,
+			// SHA256SUMS.txt read and matched file by file, every file a package must hold present, the licence text of the runtime inside terra.exe shipped
+			string folder = a.Skip(2).FirstOrDefault(x => !x.StartsWith("--", StringComparison.Ordinal) && x != Opt(a, "--build-root", "\u0001") && x != Opt(a, "--sums-sha256", "\u0001") && x != Opt(a, "--runtime-pack", "\u0001"));
 			if (folder == null)
 			{
-				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package check-folder <offline folder> [--build-root <folder the package was built from>] [--no-exe] [--no-sbom]");
+				Console.Error.WriteLine(CliHelp.UsagePrefix + "terra package check-folder <offline folder> [--sums-sha256 <SHA-256 of SHA256SUMS.txt from the release page>] [--build-root <folder the package was built from>] [--runtime-pack <folder of the runtime package's libraries>] [--no-exe] [--no-sbom]");
 				return 2;
 			}
-			List<Terra.Install.PackageFinding> findings = Terra.Install.OfflineFolderChecker.Check(folder, Terra.Install.OfflineFolderChecker.DefaultForbidden(Opt(a, "--build-root", "")), !Flag(a, "--no-exe"), !Flag(a, "--no-sbom"));
+			Terra.Install.FolderCheckOptions options = new Terra.Install.FolderCheckOptions { RequireChecksums = true, ExpectedSumsSha256 = Opt(a, "--sums-sha256", null) };
+			string pack = Opt(a, "--runtime-pack", null);
+			if (!string.IsNullOrEmpty(pack))
+			{
+				if (!Directory.Exists(pack))
+				{
+					Console.Error.WriteLine("terra: --runtime-pack " + pack + " is not a folder");
+					return 2;
+				}
+				options.RuntimePackAssemblies = new HashSet<string>(Directory.GetFiles(pack, "*.dll").Select(Path.GetFileName), StringComparer.Ordinal);
+			}
+			List<Terra.Install.PackageFinding> findings = Terra.Install.OfflineFolderChecker.Check(folder, Terra.Install.OfflineFolderChecker.DefaultForbidden(Opt(a, "--build-root", "")), !Flag(a, "--no-exe"), !Flag(a, "--no-sbom"), options);
 			foreach (Terra.Install.PackageFinding finding in findings)
 			{
 				Console.WriteLine((finding.Error ? "ERROR " : "note  ") + finding.Code + " " + finding.Text);
 			}
-			Console.WriteLine(findings.Any(x => x.Error) ? "offline folder: NOT ready to ship" : "offline folder: runnable on Windows, macOS and Linux; no build-machine path in any file");
+			Console.WriteLine(findings.Any(x => x.Error) ? "offline folder: NOT ready to ship" : "offline folder: complete, every file matches SHA256SUMS.txt, runnable on Windows, macOS and Linux; no build-machine path in any file");
 			return findings.Any(x => x.Error) ? 2 : 0;
 		}
 		case "install":

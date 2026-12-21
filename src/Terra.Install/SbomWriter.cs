@@ -209,7 +209,7 @@ public static class SbomWriter
 	}
 
 	/// <summary>Builds the SBOM of the package folder. <paramref name="files"/> are the files of the folder (path relative to it with forward slashes, to bytes).</summary>
-	public static string Build(IEnumerable<KeyValuePair<string, byte[]>> files, string version, string noticesMarkdown)
+	public static string Build(IEnumerable<KeyValuePair<string, byte[]>> files, string version, string noticesMarkdown, string runtimeNoticesSha256 = null, string runtimeVersion = null)
 	{
 		List<Notice> notices = ParseNotices(noticesMarkdown);
 		SortedDictionary<string, Item> items = new SortedDictionary<string, Item>(StringComparer.Ordinal);
@@ -292,7 +292,7 @@ public static class SbomWriter
 				}
 			}
 			n2++;
-			bool bundled = n.Name.IndexOf("runtime and base class libraries", StringComparison.OrdinalIgnoreCase) >= 0;
+			bool bundled = n.Name.IndexOf("runtime and base class libraries", StringComparison.OrdinalIgnoreCase) >= 0 || n.Use.IndexOf(RuntimeNotices.BundledMarker, StringComparison.OrdinalIgnoreCase) >= 0;
 			kind = bundled ? "framework" : (n.Version == "embedded data" ? "data" : "library");
 			where = bundled ? "bundled inside terra.exe (its SHA-256 above covers it); no separate file"
 				: n.Version == "embedded data" ? "embedded as a resource of a Terrain Builder assembly (the assembly's SHA-256 above covers it); no separate file"
@@ -301,10 +301,16 @@ public static class SbomWriter
 			refs.Add(bomRef);
 			comps.Append(first ? "\n" : ",\n");
 			first = false;
-			comps.Append("    {\"type\": ").Append(Q(kind)).Append(", \"bom-ref\": ").Append(Q(bomRef)).Append(", \"name\": ").Append(Q(Shorten(n.Name, 160))).Append(", \"version\": ").Append(Q(n.Version.Length == 0 ? "unversioned" : Shorten(n.Version, 120)));
+			comps.Append("    {\"type\": ").Append(Q(kind)).Append(", \"bom-ref\": ").Append(Q(bomRef)).Append(", \"name\": ").Append(Q(Shorten(n.Name, 160))).Append(", \"version\": ").Append(Q(bundled && !string.IsNullOrEmpty(runtimeVersion) ? runtimeVersion : (n.Version.Length == 0 ? "unversioned" : Shorten(n.Version, 120))));
 			comps.Append(", \"description\": ").Append(Q(Shorten(n.Use.Length == 0 ? n.Name : n.Use, 400)));
 			comps.Append(", \"licenses\": [").Append(License(n.License.Length == 0 ? "not stated in the notices" : n.License)).Append(']');
-			comps.Append(", \"properties\": [{\"name\": \"terra:hash\", \"value\": ").Append(Q(where)).Append("}]}");
+			comps.Append(", \"properties\": [{\"name\": \"terra:hash\", \"value\": ").Append(Q(where)).Append('}');
+			if (bundled)
+			{
+				// the licence text of the runtime travels with the package: its name and SHA-256 are recorded so that a change to it is found (SbomChecker, F13)
+				comps.Append(", {\"name\": \"terra:licence-text\", \"value\": ").Append(Q(runtimeNoticesSha256 != null ? RuntimeNotices.NoticesFile + " (SHA-256 " + runtimeNoticesSha256 + ")" : "not in this package (a package without terra.exe carries no part of the runtime)")).Append('}');
+			}
+			comps.Append("]}");
 		}
 		string body = comps.ToString();
 		string serial;
@@ -339,7 +345,7 @@ public static class SbomWriter
 	}
 
 	/// <summary>Reads every file under <paramref name="folder"/> (relative paths with forward slashes) and builds the SBOM.</summary>
-	public static string BuildFromFolder(string folder, string version, string noticesMarkdown)
+	public static string BuildFromFolder(string folder, string version, string noticesMarkdown, string runtimeVersion = null)
 	{
 		string root = Path.GetFullPath(folder);
 		List<KeyValuePair<string, byte[]>> files = new List<KeyValuePair<string, byte[]>>();
@@ -352,7 +358,8 @@ public static class SbomWriter
 			string rel = f.Substring(root.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Replace(Path.DirectorySeparatorChar, '/');
 			files.Add(new KeyValuePair<string, byte[]>(rel, File.ReadAllBytes(f)));
 		}
-		return Build(files, version, noticesMarkdown);
+		string rt = Path.Combine(root, RuntimeNotices.NoticesFile);
+		return Build(files, version, noticesMarkdown, File.Exists(rt) ? PackageBuilder.Sha256(File.ReadAllBytes(rt)) : null, runtimeVersion);
 	}
 
 	private static string Shorten(string s, int n)
@@ -469,6 +476,25 @@ public static class SbomChecker
 		{
 			f.Add(new PackageFinding(true, badCode, SbomWriter.FileName + " cannot be read: " + ex.Message));
 			return f;
+		}
+		// the licence text of the runtime named in the SBOM is the file that is in the package
+		byte[] rtText;
+		string sbomText = Encoding.UTF8.GetString(raw);
+		int at = sbomText.IndexOf(RuntimeNotices.NoticesFile + " (SHA-256 ", StringComparison.Ordinal);
+		if (at >= 0)
+		{
+			string claimed = sbomText.Substring(at + (RuntimeNotices.NoticesFile + " (SHA-256 ").Length, 64);
+			if (files.TryGetValue(RuntimeNotices.NoticesFile, out rtText))
+			{
+				if (!string.Equals(PackageBuilder.Sha256(rtText), claimed, StringComparison.Ordinal))
+				{
+					f.Add(new PackageFinding(true, badCode, RuntimeNotices.NoticesFile + " does not match the SHA-256 the SBOM records for it: the licence text of the runtime was changed"));
+				}
+			}
+			else if (strictBothWays)
+			{
+				f.Add(new PackageFinding(true, badCode, "the SBOM names " + RuntimeNotices.NoticesFile + " and the folder does not hold it"));
+			}
 		}
 		HashSet<string> fileHashes = new HashSet<string>(StringComparer.Ordinal);
 		foreach (KeyValuePair<string, byte[]> e in files.OrderBy(x => x.Key, StringComparer.Ordinal))
