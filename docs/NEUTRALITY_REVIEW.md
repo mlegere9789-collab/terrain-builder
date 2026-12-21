@@ -63,7 +63,7 @@ a provider registry record, client, message or button of a data service that cov
 | `src/Terra.Pipeline/Terra.Pipeline/IgnAccess.cs` | EPSG:2154, France, IGN, Lambert | what the IGN services need from a job: the area in Lambert-93 and inside metropolitan France, with errors E1124 and E1125 |
 | `src/Terra.Pipeline/Terra.Pipeline/ImageryStage.cs` | EPSG:2154, IGN, Lambert, RGF93 | the IGN imagery stage (France only; it refuses a job whose coordinate system is not named) |
 | `src/Terra.UI/Terra.UI/FindDataBlock.cs` | France, IGN | the IGN France download button of the data block, shown only inside France |
-| `src/Terra.AnyPlace/Data/providers.json` | 94 line(s) | the provider registry: one record per data service of a country (IGN among 126 providers), each with its own credit, licence and coverage |
+| `src/Terra.AnyPlace/Data/providers.json` | 94 line(s) | the provider registry: one record per data service of a country (IGN among 128 providers), each with its own credit, licence and coverage |
 | `src/Terra.Core/Terra.SettingsCatalog.json` | 22 line(s) | the settings catalog: the IGN imagery settings (labelled France only) and the rotating examples of the tips |
 | `src/Terra.Core/Terra.Strings.Strings.en.json` | 56 line(s) | the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, and the rotating examples |
 | `src/Terra.Core/Terra.Strings.Strings.fr.json` | 57 line(s) | the French string table: the same lines as the English one, in French |
@@ -144,12 +144,12 @@ generated test data, benchmarks and self-tests: the coordinate system of a gener
 
 | File | Words | Why it stays |
 |---|---|---|
-| `src/Terra.Cli/Cli.cs` | EPSG:2154, IGN | the synthetic tiles of the dev verbs (bench, scale, golden, selftest) carry an arbitrary coordinate system, and the text says "Synthetic: not IGN data" |
+| `src/Terra.Cli/Cli.cs` | IGN | the dev verbs (bench, scale, golden, selftest) build synthetic tiles in a UTM zone; the golden tiles are NAMED like IGN tiles to exercise the IGN name reader, and the text says "Synthetic: not IGN data" |
 | `src/Terra.Pipeline/Terra.Pipeline/ExportService.cs` | EPSG:2154 | a documentation comment about a synthetic grid of the export read-back self-check |
 | `src/Terra.Pipeline/Terra.Pipeline/FuzzTargets.cs` | EPSG:2154 | the fuzzing targets feed readers with generated files that need some coordinate system |
 | `src/Terra.Pipeline/Terra.Pipeline/MachineSpeed.cs` | EPSG:2154 | the machine-speed benchmark builds a synthetic grid with an arbitrary coordinate system |
 | `src/Terra.Pipeline/Terra.Pipeline/ScalingBench.cs` | EPSG:2154 | the scaling benchmark builds synthetic tiles with an arbitrary coordinate system |
-| `src/Terra.Plugin/Terra.Plugin/SelfTest.cs` | EPSG:2154, IGN, Paris | the self-test builds synthetic grids and checks the French RAF20 conversion against a PROJ value (R-01), labelled as such |
+| `src/Terra.Plugin/Terra.Plugin/SelfTest.cs` | IGN, Paris | the self-test builds synthetic grids in a UTM zone and checks the French RAF20 conversion (R-01) and the world geoid (R-01b) against PROJ values, labelled as such |
 | `src/Terra.Verify/Terra.Verify/KnownSurface.cs` | EPSG:2154 | the analytic surfaces of the known-answer checks are written on a synthetic grid with an arbitrary coordinate system |
 
 ### Class `technique`

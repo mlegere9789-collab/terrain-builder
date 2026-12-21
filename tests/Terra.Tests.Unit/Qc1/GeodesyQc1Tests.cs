@@ -154,11 +154,11 @@ public class GeodesyQc1Tests
 	[Fact]
 	public void AValidProjectionMethodThatIsNotImplementedIsReportedAsNotImplementedWithItsName()
 	{
-		CrsException ex = Assert.Throws<CrsException>(() => CrsRegistry.Get("EPSG:6244"));   // MAGNA-SIRGAS / Arauca urban grid: method "Colombia Urban"
+		CrsException ex = Assert.Throws<CrsException>(() => CrsRegistry.Get("EPSG:27701"));   // WGS 84 / Equi7 Africa: method "Azimuthal Equidistant"
 		Assert.Contains("not implemented yet", ex.Message);
-		Assert.Contains("Colombia Urban", ex.Message);
+		Assert.Contains("Azimuthal Equidistant", ex.Message);
 		Assert.DoesNotContain("Unknown coordinate system", ex.Message);
-		Assert.Throws<CrsException>(() => CrsParser.Parse("EPSG:6244"));
+		Assert.Throws<CrsException>(() => CrsParser.Parse("EPSG:27701"));
 		CrsException unknown = Assert.Throws<CrsException>(() => CrsRegistry.Get("EPSG:99999"));
 		Assert.Contains("Unknown coordinate system", unknown.Message);
 		Assert.DoesNotContain("not implemented yet", unknown.Message);
@@ -168,7 +168,7 @@ public class GeodesyQc1Tests
 	public void EveryListedNotImplementedCrsSaysSoAndNamesItsMethod()
 	{
 		IReadOnlyList<string> codes = CrsRegistry.NotImplementedCodes();
-		Assert.True(codes.Count >= 50);
+		Assert.True(codes.Count >= 20);
 		foreach (string code in codes)
 		{
 			Assert.True(CrsRegistry.TryGetNotImplemented("EPSG:" + code, out string name, out string method), code);

@@ -59,7 +59,7 @@ internal static class IndexSelectors
 
 	/// <summary>
 	/// Reads the links of an INSPIRE download service feed (https://inspire.ec.europa.eu, "Technical Guidance for INSPIRE Download Services", ATOM). Each entry may carry a footprint as georss:box (south west north east),
-	/// georss:polygon (latitude longitude pairs) or, as some servers do (PDOK, the Netherlands), a bbox attribute "west south east north" on the link itself; the footprint of the link wins over that of the entry.
+	/// georss:polygon (latitude longitude pairs) or, as some servers do, a bbox attribute "west south east north" on the link itself; the footprint of the link wins over that of the entry.
 	/// </summary>
 	internal static List<AtomLink> ParseAtom(string xml, Provider p)
 	{
@@ -149,7 +149,7 @@ internal static class IndexSelectors
 	private static async Task<TileSelection> AtomAsync(Provider p, GeoBox area, ProviderKind kind, List<Msg> warnings, Fetcher f, CancellationToken ct)
 	{
 		int maxDepth = (int)Dbl(p, "maxDepth", 2);
-		Regex only = p.Param("fileMatch").Length > 0 ? new Regex(p.Param("fileMatch"), Ro | RegexOptions.IgnoreCase) : null;
+		Regex only = p.Param("fileMatch").Length > 0 ? new Regex(p.Param("fileMatch"), RegexOptions.CultureInvariant | RegexOptions.IgnoreCase) : null;
 		Dictionary<string, TileRef> found = new Dictionary<string, TileRef>(StringComparer.Ordinal);
 		HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
 		int noBox = 0;

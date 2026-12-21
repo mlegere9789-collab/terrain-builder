@@ -4587,7 +4587,7 @@
    "noteFr": "Feuilles entières de 6,25 km sur 5 km, plusieurs centaines de Mo chacune : pour une petite zone utilisez le service de couverture (nl-pdok-ahn-dtm).",
    "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets (fix round O); tile finding read through the plug-in code",
    "model": "terrain",
-   "priority": 40
+   "priority": 60
   },
   {
    "id": "nl-pdok-ahn-dsm-tiles",
@@ -4625,7 +4625,7 @@
    "noteFr": "Feuilles entières de 6,25 km sur 5 km, plusieurs centaines de Mo chacune : pour une petite zone utilisez le service de couverture (nl-pdok-ahn-dsm).",
    "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets (fix round O); tile finding read through the plug-in code",
    "model": "terrain",
-   "priority": 40
+   "priority": 60
   }
  ]
 }

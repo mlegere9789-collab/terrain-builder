@@ -33,6 +33,7 @@ public sealed class TerrainHeights : TerraCommand
 		Job job = TerraPlugin.Instance.LoadDefaults();
 		GetOption val = new GetOption();
 		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainHeights.1"));
+		((GetBaseClass)val).AcceptNothing(true);
 		string[] array = Compat.EnumGetNames<HeightMode>();
 		System.Collections.Generic.List<LocalizeStringPair> modeList = array.Select(n => OptionPair.Of(n, ChoiceLabels.Text("Height.Mode", n))).ToList();
 		// only the methods that cover the place of the model, with the accuracy their source states: the world geoid, the national grid of the country, others by download

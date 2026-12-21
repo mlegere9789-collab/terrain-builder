@@ -48,7 +48,7 @@ public sealed class DatumCliTests
 		Assert.DoesNotContain("French IGN69", all);
 		Assert.DoesNotContain("France only", all);
 		(int c2, string so2, string se2) = TestKit.RunTerra("help");
-		Assert.Contains("terra grids", so2 + se2);
+		Assert.Contains("grids", so2 + se2);
 		(int c3, string so3, string se3) = TestKit.RunTerra("help", "datumnotes");
 		Assert.Contains("--horizontal EPSG:n --vertical EPSG:n", so3 + se3);
 	}

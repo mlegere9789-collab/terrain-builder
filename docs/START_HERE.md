@@ -110,7 +110,7 @@ The plug-in has many commands. You need only a few of them. The manual (`Terrain
 | Trees, lawns, gardens | `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit`, `TerrainGarden`, `TerrainGardenSchedule` | a place, ideally a terrain | FL-1 to FL-19, PL-1 to PL-18 |
 | People and crowds | `TerrainFigure`, `TerrainFigureEdit`, `TerrainCrowd` | nothing | FG-1 to FG-20 |
 | Sun and shadows | `TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries` | a place (the Earth anchor point, or typed) | SU-1 to SU-20 |
-| Pictures and 3D scene files | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` | a model, a place and a moment | RN-1 to RN-25 |
+| Pictures and 3D scene files | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView`, `TerrainRenderLive`, `TerrainRealistic` | a model, a place and a moment | RN-1 to RN-25, CO-68 to CO-70 |
 | A site report (weather, climate, soil, hazards) | `TerrainReport`, `TerrainEnvCache` | a place; the internet only if you allow it | EV-1 to EV-18 |
 | Say it in words | `TerrainDo` | nothing | IN-1 to IN-25 |
 | Settings and help | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | nothing | CO-13, CO-52 |

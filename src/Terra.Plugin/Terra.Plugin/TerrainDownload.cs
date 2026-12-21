@@ -33,6 +33,34 @@ public sealed class TerrainDownload : TerraCommand
 			RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.3"));
 			return (Result)3;
 		}
+		// the product first: it says which kind of data is wanted, and the PLACE decides the provider (the registry, or the one the job names); only a provider that the dedicated downloader below serves goes to it
+		GetOption val = new GetOption();
+		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.1"));
+		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"), CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
+		((GetBaseClass)val).AcceptNothing(true);
+		GetResult val2 = val.Get();
+		if ((int)val2 == 1)
+		{
+			return (Result)1;
+		}
+		int num = (((int)val2 == 3) ? ((GetBaseClass)val).Option().CurrentListOptionIndex : 0);
+		Terra.AnyPlace.ProviderKind kind = num == 4 ? Terra.AnyPlace.ProviderKind.Imagery : (num == 3 ? Terra.AnyPlace.ProviderKind.Lidar : Terra.AnyPlace.ProviderKind.Dem);
+		Terra.AnyPlace.GeoBox? area = Terra.AnyPlace.DownloadRouting.AreaOf(job, out Msg areaProblem);
+		if (!area.HasValue)
+		{
+			RhinoApp.WriteLine(areaProblem.ToString());
+			return (Result)3;
+		}
+		Terra.AnyPlace.Provider provider = Terra.AnyPlace.DownloadRouting.ProviderFor(job, area.Value, kind);
+		if (provider == null)
+		{
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cli.download.noprovider", area.Value.CenterLon.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture), area.Value.CenterLat.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)));
+			return (Result)3;
+		}
+		if (!Terra.AnyPlace.DownloadRouting.IsIgnService(provider))
+		{
+			return GenericCore(job, area.Value, provider, kind);
+		}
 		// the area first, then the gate: a person whose area is outside what this service covers is told that, not told to switch the internet on for a service that cannot help (QC-4 M-4);
 		// the area is read in its own coordinate system
 		if (!IgnAccess.TryBox(job, out double ignX0, out double ignY0, out double ignX1, out double ignY1, out Msg ignProblem))
@@ -45,16 +73,6 @@ public sealed class TerrainDownload : TerraCommand
 			RhinoApp.WriteLine(NetworkGate.Refused(NetworkGate.IgnHost).ToString());
 			return (Result)3;
 		}
-		GetOption val = new GetOption();
-		((GetBaseClass)val).SetCommandPrompt(Terra.Core.Localization.T("cmd.TerrainDownload.1"));
-		((GetBaseClass)val).AddOptionList(CmdOpt.Pair("Product"), CmdOpt.List((IEnumerable<string>)new string[5] { "MNT", "MNS", "MNH", "PointCloud", "Imagery" }), 0);
-		((GetBaseClass)val).AcceptNothing(true);
-		GetResult val2 = val.Get();
-		if ((int)val2 == 1)
-		{
-			return (Result)1;
-		}
-		int num = (((int)val2 == 3) ? ((GetBaseClass)val).Option().CurrentListOptionIndex : 0);
 		if (num == 4)
 		{
 			return ImageryCore(job, ignX0, ignY0, ignX1, ignY1);
@@ -213,6 +231,113 @@ public sealed class TerrainDownload : TerraCommand
 		void OnQueryEsc(object? s, EventArgs e)
 		{
 			qcts.Cancel();
+		}
+	}
+
+	/// <summary>
+	/// The tiles of any registered provider for the area of the model: found by the finder of the provider (names computed offline, or its public index, with the Online switch), then downloaded into a folder with their checksums and credit.
+	/// The same selection and download as `terra download` and `terra tiles` (Terra.AnyPlace.DownloadRouting); this shell only waits for them and prints (compile-only: docs/RHINO_VERIFICATION.md CO-72).
+	/// </summary>
+	private static Result GenericCore(Job job, Terra.AnyPlace.GeoBox area, Terra.AnyPlace.Provider provider, Terra.AnyPlace.ProviderKind kind)
+	{
+		bool online = NetworkGate.IsOpen(NetPurpose.Download);
+		RhinoApp.WriteLine(Terra.Core.Localization.F("cli.download.provider", provider.Id, provider.Name, provider.Crs));
+		string cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TerrainBuilder", "tile-index");
+		CancellationTokenSource cts = new CancellationTokenSource();
+		EventHandler onEsc = (object? s, EventArgs e) => cts.Cancel();
+		try
+		{
+			RhinoApp.EscapeKeyPressed += onEsc;
+			Terra.AnyPlace.TileSelection sel;
+			try
+			{
+				Task<Terra.AnyPlace.TileSelection> find = Terra.AnyPlace.DownloadRouting.SelectAsync(provider, area, kind, online, cache, cts.Token);
+				while (!find.IsCompleted)
+				{
+					RhinoApp.Wait();
+					Thread.Sleep(50);
+				}
+				sel = find.GetAwaiter().GetResult();
+			}
+			catch (OperationCanceledException)
+			{
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.4"));
+				return (Result)1;
+			}
+			catch (TerraException ex)
+			{
+				RhinoApp.WriteLine(ex.Msg.ToString());
+				return (Result)3;
+			}
+			foreach (Msg w in sel.Warnings)
+			{
+				RhinoApp.WriteLine(w.ToString());
+			}
+			RhinoApp.WriteLine(Terra.AnyPlace.PlaceWorkflow.DescribeSelection(sel, Terra.Core.Localization.French));
+			foreach (Terra.AnyPlace.TileRef t in sel.Tiles)
+			{
+				RhinoApp.WriteLine(t.Id + "  " + (t.SizeBytes >= 0 ? (t.SizeBytes / 1000000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " MB" : "?") + "  " + t.Url);
+			}
+			if (sel.Tiles.Count == 0)
+			{
+				if (!string.IsNullOrEmpty(sel.PortalUrl))
+				{
+					RhinoApp.WriteLine(Terra.Core.Localization.F("cli.download.pageonly", sel.PortalUrl));
+				}
+				return (Result)0;
+			}
+			if (!online)
+			{
+				RhinoApp.WriteLine(NetworkGate.Refused(provider.Id).ToString());
+				return (Result)3;
+			}
+			string dir = Ui.PickFolder(Terra.Core.Localization.T("cmd.dlg.download.folder"));
+			if (dir == null)
+			{
+				return (Result)1;
+			}
+			string line = "";
+			Task<IReadOnlyList<Terra.AnyPlace.DownloadOutcome>> get = Terra.AnyPlace.DownloadRouting.DownloadAsync(sel.Tiles, dir, online, text => line = text, cts.Token);
+			string shown = "";
+			while (!get.IsCompleted)
+			{
+				RhinoApp.Wait();
+				Thread.Sleep(50);
+				if (line != shown)
+				{
+					shown = line;
+					RhinoApp.SetCommandPrompt(shown);
+				}
+			}
+			RhinoApp.SetCommandPrompt("");
+			IReadOnlyList<Terra.AnyPlace.DownloadOutcome> outcomes;
+			try
+			{
+				outcomes = get.GetAwaiter().GetResult();
+			}
+			catch (OperationCanceledException)
+			{
+				RhinoApp.WriteLine(Terra.Core.Localization.T("cmd.TerrainDownload.6"));
+				return (Result)1;
+			}
+			int failed = 0;
+			foreach (Terra.AnyPlace.DownloadOutcome o in outcomes)
+			{
+				RhinoApp.WriteLine(o.State.ToString() + "  " + Terra.AnyPlace.TileDownloader.StoreName(o.Tile) + (o.Sha256.Length > 0 ? "  " + Terra.Core.Localization.F("cmd.dl.sha256", o.Sha256) : "") + (o.Problem != null ? "  " + o.Problem : ""));
+				if (o.Problem != null)
+				{
+					failed++;
+				}
+			}
+			RhinoApp.WriteLine(Terra.Core.Localization.F("cli.download.credit", provider.Credit, provider.Licence));
+			new RecentStore().Touch(dir, RecentKind.Folder);
+			TerraPlugin.Instance.LastDownloadFolder = dir;
+			return failed > 0 && failed == outcomes.Count ? (Result)3 : (Result)0;
+		}
+		finally
+		{
+			RhinoApp.EscapeKeyPressed -= onEsc;
+			cts.Dispose();
 		}
 	}
 

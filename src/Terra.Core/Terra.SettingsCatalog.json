@@ -2501,7 +2501,7 @@
   },
   {
    "path": "Sun.SeriesRenderer",
-   "step": "Build",
+   "step": "Model.Style",
    "tier": "more",
    "en": {
     "label": "Renderer of the series pictures",

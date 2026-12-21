@@ -116,10 +116,10 @@ public sealed class AtomTileFinderTests
 		FakeHttp dtd = new FakeHttp().When(u => true, evil);
 		TerraException ex = await Assert.ThrowsAsync<TerraException>(() => TileSelector.SelectAsync(Custom("https://feeds.example.org/y.xml"), GeoBox.Around(1, 1, 500, 500), Fx.Online(dtd)));
 		Assert.Equal("E1045", ex.Msg.Code);
-		// a nested feed on another host is not trusted
-		string toEvil = Feed(Entry("x", "<link rel=\"alternate\" type=\"application/atom+xml\" href=\"https://evil.example.net/feed.xml\"/>", "<georss:box>0 0 2 2</georss:box>"));
-		FakeHttp http = new FakeHttp().When(u => u.Contains("feeds.example.org"), toEvil);
-		TerraException foreign = await Assert.ThrowsAsync<TerraException>(() => TileSelector.SelectAsync(Custom("https://feeds.example.org/z.xml"), GeoBox.Around(1, 1, 500, 500), Fx.Online(http)));
+		// a nested feed on another host is not trusted (the provider is a registered one: its record names its hosts)
+		string toEvil = Feed(Entry("x", "<link rel=\"alternate\" type=\"application/atom+xml\" href=\"https://evil.example.net/feed.xml\"/>", "<georss:box>51 5 53 6</georss:box>"));
+		FakeHttp http = new FakeHttp().When(u => u.Contains("service.pdok.nl"), toEvil);
+		TerraException foreign = await Assert.ThrowsAsync<TerraException>(() => TileSelector.SelectAsync(Fx.P("nl-pdok-ahn-dtm-tiles"), GeoBox.Around(52.09, 5.12, 500, 500), Fx.Online(http)));
 		Assert.Contains("a host this provider does not name", foreign.Msg.Evidence);
 		Assert.DoesNotContain(http.Requested, u => u.Contains("evil.example.net"));
 	}

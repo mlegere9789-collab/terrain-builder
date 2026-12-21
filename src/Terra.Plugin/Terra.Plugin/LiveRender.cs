@@ -165,7 +165,7 @@ internal static class LiveRender
 			host.Dispose();
 			if (window.Result == LiveResult.Back)
 			{
-				RhinoApp.InvokeOnUiThread(new Action(delegate { RhinoApp.RunScript("_TerrainRenderImage", false); }));
+				ScriptLauncher.Defer("_TerrainRenderImage");
 			}
 		};
 		window.Show();

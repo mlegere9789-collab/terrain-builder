@@ -5141,5 +5141,10 @@
  "heights.method.confirm.title": "Télécharger une grille de hauteurs",
  "heights.method.done": "La grille {0} est téléchargée et vérifiée.",
  "heights.method.failed": "La grille {0} n'a pas été téléchargée : {1}",
- "cmd.opt.Method": "Méthode"
+ "cmd.opt.Method": "Methode",
+ "render.ui.run.live": "Ouvrir l'image vivante",
+ "render.ui.run.realistic": "Vue réaliste",
+ "render.ui.action.live": "Une image de la vue Rhino qui s'affine pendant que vous regardez (progressive, sur le processeur)",
+ "render.ui.action.realistic": "Vue réaliste en un clic : soleil du lieu et de la date, ciel dégagé, exposition automatique",
+ "cmd.dl.sha256": "sha256 {0}"
 }

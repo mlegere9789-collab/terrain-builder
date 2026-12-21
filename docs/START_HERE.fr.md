@@ -110,7 +110,7 @@ Le plug-in a beaucoup de commandes. Vous n'avez besoin que de quelques-unes. Le 
 | Arbres, pelouses, jardins | `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit`, `TerrainGarden`, `TerrainGardenSchedule` | un lieu, idéalement un terrain | FL-1 à FL-19, PL-1 à PL-18 |
 | Personnes et foules | `TerrainFigure`, `TerrainFigureEdit`, `TerrainCrowd` | rien | FG-1 à FG-20 |
 | Soleil et ombres | `TerrainSun`, `TerrainSunStudy`, `TerrainSunSeries` | un lieu (le point d'ancrage terrestre, ou saisi) | SU-1 à SU-20 |
-| Images et fichiers de scène 3D | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView` | un modèle, un lieu et un moment | RN-1 à RN-25 |
+| Images et fichiers de scène 3D | `TerrainRenderImage`, `TerrainRenderAnimation`, `TerrainExportScene`, `TerrainLook`, `TerrainLodView`, `TerrainRenderLive`, `TerrainRealistic` | un modèle, un lieu et un moment | RN-1 à RN-25, CO-68 à CO-70 |
 | Un rapport de site (météo, climat, sol, risques) | `TerrainReport`, `TerrainEnvCache` | un lieu ; internet seulement si vous l'autorisez | EV-1 à EV-18 |
 | Le dire avec des mots | `TerrainDo` | rien | IN-1 à IN-25 |
 | Réglages et aide | `TerrainSettings`, `TerrainSet`, `TerrainStylePreset`, `TerrainPanel`, `TerrainHelp`, `TerrainReleaseNotes` | rien | CO-13, CO-52 |

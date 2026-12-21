@@ -5141,5 +5141,10 @@
  "heights.method.confirm.title": "Download a height grid",
  "heights.method.done": "The grid {0} is downloaded and checked.",
  "heights.method.failed": "The grid {0} was not downloaded: {1}",
- "cmd.opt.Method": "Method"
+ "cmd.opt.Method": "Method",
+ "render.ui.run.live": "Open the live picture",
+ "render.ui.run.realistic": "Realistic view",
+ "render.ui.action.live": "A picture of the Rhino view that gets sharper while you look (progressive, on the processor)",
+ "render.ui.action.realistic": "Realistic view in one click: sun for the place and date, clean sky, automatic exposure",
+ "cmd.dl.sha256": "sha256 {0}"
 }

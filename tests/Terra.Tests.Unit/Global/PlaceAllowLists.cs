@@ -100,12 +100,12 @@ internal static class PlaceAllowLists
 		new Entry("src/Terra.Core/Terra.Core/DatumNotes.cs", new[] { "EPSG:2154", "France", "IGN", "Lambert", "NGF", "Paris", "RGF93" }, "labelled", "the long notes about IGN69/IGN78, RAF20 and Lambert-93 are written only for French heights or a French grid (IsFrenchDatum); every other place gets the generic notes"),
 		new Entry("src/Terra.Core/Terra.Core/TutorialCatalog.cs", new[] { "EPSG:2154", "Lambert", "RGF93" }, "labelled", "the tutorial entry for the REAL example (a villa in France): listed after the two synthetic ones, labelled real data, never the default"),
 		new Entry("src/Terra.Geodesy/Terra.Geodesy/HeightHandling.cs", new[] { "France" }, "labelled", "the E342 texts name the national grids that come with Terra (RAF20, RAC23, IGN69, IGN78) beside the world geoid EGM96, and say which place each serves: that is what is true about them"),
-		new Entry("src/Terra.Cli/Cli.cs", new[] { "EPSG:2154", "IGN" }, "synthetic", "the synthetic tiles of the dev verbs (bench, scale, golden, selftest) carry an arbitrary coordinate system, and the text says \"Synthetic: not IGN data\""),
+		new Entry("src/Terra.Cli/Cli.cs", new[] { "IGN" }, "synthetic", "the dev verbs (bench, scale, golden, selftest) build synthetic tiles in a UTM zone; the golden tiles are NAMED like IGN tiles to exercise the IGN name reader, and the text says \"Synthetic: not IGN data\""),
 		new Entry("src/Terra.Pipeline/Terra.Pipeline/ExportService.cs", new[] { "EPSG:2154" }, "synthetic", "a documentation comment about a synthetic grid of the export read-back self-check"),
 		new Entry("src/Terra.Pipeline/Terra.Pipeline/FuzzTargets.cs", new[] { "EPSG:2154" }, "synthetic", "the fuzzing targets feed readers with generated files that need some coordinate system"),
 		new Entry("src/Terra.Pipeline/Terra.Pipeline/MachineSpeed.cs", new[] { "EPSG:2154" }, "synthetic", "the machine-speed benchmark builds a synthetic grid with an arbitrary coordinate system"),
 		new Entry("src/Terra.Pipeline/Terra.Pipeline/ScalingBench.cs", new[] { "EPSG:2154" }, "synthetic", "the scaling benchmark builds synthetic tiles with an arbitrary coordinate system"),
-		new Entry("src/Terra.Plugin/Terra.Plugin/SelfTest.cs", new[] { "EPSG:2154", "IGN", "Paris" }, "synthetic", "the self-test builds synthetic grids and checks the French RAF20 conversion against a PROJ value (R-01), labelled as such"),
+		new Entry("src/Terra.Plugin/Terra.Plugin/SelfTest.cs", new[] { "IGN", "Paris" }, "synthetic", "the self-test builds synthetic grids in a UTM zone and checks the French RAF20 conversion (R-01) and the world geoid (R-01b) against PROJ values, labelled as such"),
 		new Entry("src/Terra.Verify/Terra.Verify/KnownSurface.cs", new[] { "EPSG:2154" }, "synthetic", "the analytic surfaces of the known-answer checks are written on a synthetic grid with an arbitrary coordinate system"),
 		new Entry("src/Terra.Geodesy/Terra.Geodesy/LambertAzimuthalEqualArea.cs", new[] { "Lambert" }, "technique", "the Lambert azimuthal equal-area projection: the name of a map projection, not a place"),
 		new Entry("src/Terra.Geodesy/Terra.Geodesy/WktCrs.cs", new[] { "Lambert" }, "technique", "the Lambert conformal conic projection method in the list of implemented projections: a projection name"),
@@ -123,7 +123,7 @@ internal static class PlaceAllowLists
 
 	public static readonly List<ResourceEntry> Resources = new List<ResourceEntry>
 	{
-		new ResourceEntry("src/Terra.AnyPlace/Data/providers.json", 94, "provider", "the provider registry: one record per data service of a country (IGN among 126 providers), each with its own credit, licence and coverage"),
+		new ResourceEntry("src/Terra.AnyPlace/Data/providers.json", 94, "provider", "the provider registry: one record per data service of a country (IGN among 128 providers), each with its own credit, licence and coverage"),
 		new ResourceEntry("src/Terra.AnyPlace/Data/gazetteer.txt", 22, "example", "the built-in place list (about 360 cities of every continent, with their countries); data, not a default"),
 		new ResourceEntry("src/Terra.AnyPlace/Data/countries.txt", 7, "registry", "the country list of the place finder (all countries; the lines that match are the countries named in the guard word list)"),
 		new ResourceEntry("src/Terra.Core/Terra.Strings.Strings.en.json", 56, "provider", "the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, and the rotating examples"),

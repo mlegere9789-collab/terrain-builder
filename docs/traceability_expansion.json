@@ -6654,6 +6654,16 @@
     "Terra.Tests.FixO.FixODocsTests.TheProviderDocumentNamesEveryProviderOnceAndSaysWhatWasNeverContacted",
     "Terra.Tests.FixO.FixODocsTests.TheVerificationStepsOfThisRoundAreCo67ToCo72AndTheirTextsAreInTheDocument"
    ]
+  },
+  {
+   "id": "FFIXO-15",
+   "module": "FIX-O",
+   "feature": "S1: Colombia Urban (EPSG method 1052, 32 CRS) implemented from the PROJ formulas and checked against PROJ at 160 points to 5 cm forward and back; the remaining not-implemented list is regenerated with the reasons",
+   "tests": [
+    "Terra.Tests.FixO.ColombiaUrbanTests.TheHeightOfTheProjectionPlaneScalesTheGridAndZeroIsTheTransverseCase",
+    "Terra.Tests.FixO.ColombiaUrbanTests.TheProjectionAgreesWithProjToFiveCentimetresAtOneHundredAndSixtyPointsForwardAndBack",
+    "Terra.Tests.FixO.ColombiaUrbanTests.ThirtyTwoUrbanGridsAreRegisteredAndNoLongerReportedAsNotImplemented"
+   ]
   }
  ]
 }
