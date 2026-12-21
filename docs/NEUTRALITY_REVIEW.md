@@ -200,6 +200,10 @@ Each row is an occurrence that applied to any place. The test fails on the code 
 - **Synthetic grids with EPSG:2154 / EPSG:5720** in the benchmarks and self-tests are generated data whose coordinate system is arbitrary; the text of those verbs says so.
 - **The IGN verbs** (`terra download`, `terra imagery`) and their messages E601-E629 are the French data assistant of 1.0.0; their summary says `(France)` and the data-start model offers the button only inside metropolitan France (E1124, E1125).
 
+## Fix round U (QC-7 M-1): a French example in a generic error
+
+QC-7 found that the error for tiles in different height systems (E202) named "IGN69 and IGN78C" and told every user not to mix "mainland and Corsican tiles": the whole-word search of the guard (`\bIGN\b`) did not see "IGN69", so the line had stayed through the review above. It was fixed (E202 now names the systems that were found, by code and name) and the search was repeated for the words the guard misses: IGN69, IGN78, Corsica, Corse, RAF20, RAC23. The only other generic text found was the reason `VerticalDatum.TryConvert` gave ("only ellipsoidal <-> IGN69 / IGN78 is provided"), which was rewritten. Two guards now keep it so (`Terra.Tests.FixU.FixUNeutralityTests`): no generic message of the catalogue may name an agency, a country or a national system (the ten codes of the IGN services and credits are listed with their reason), and the five French height words may stand only in the files listed there, each with its reason (the notes of the French systems, the registry of the grids that come with Terra, the recogniser of IGN tile names, the audit lines that apply to such tiles, the labelled synthetic tiles).
+
 ## Not in this list
 
 Places inside test code (`tests/`) are the labelled test matrices; the guard `NoPlace_*` reads only `src`. The data files of the places themselves (`gazetteer.txt`, `countries.txt`, `providers.json`) are records of the whole Earth, not defaults, and are in the resource table above.
