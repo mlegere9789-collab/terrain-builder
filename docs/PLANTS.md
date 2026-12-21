@@ -32,7 +32,7 @@ The source is `tools/plants/data/*.txt` (genus blocks with defaults and per-spec
 | Record | `PlantsRecord.cs` | What is stored on bed and plant objects (`Terra.Plants.Kind`, `Terra.Plants.Data`, format version 1). |
 | Messages | `PlantsMessages.cs` | Codes 1060 to 1079 (see `docs/MESSAGE_CODES.md`). |
 
-## How good the offline hardiness zone is (fix round R, QC-8 M7)
+## How good the offline hardiness zone is
 
 Without a site report the zone comes from the Koppen class alone: the coldest monthly mean minimum of the class preset minus a margin that depends on the first letter of the class. Every place of a class gets the same number, so Utrecht, Reykjavik and Bern (all Cfb or Cfc) are all the same zone, and so are Tromso and Fairbanks (Dfc).
 

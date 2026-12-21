@@ -192,12 +192,12 @@ public static class LocationParser
 	{
 		if (string.IsNullOrWhiteSpace(assumedCrs))
 		{
-			throw new FormatException("a pair of large numbers needs its coordinate system: write 'EPSG:32631 500000 4800000' or 'UTM 31 north 500000 4800000', or latitude and longitude in degrees");
+			throw new FormatException(Bi.T("a pair of large numbers needs its coordinate system: write 'EPSG:32631 500000 4800000' or 'UTM 31 north 500000 4800000', or latitude and longitude in degrees", "une paire de grands nombres a besoin de son système de coordonnées : écrivez 'EPSG:32631 500000 4800000' ou 'UTM 31 nord 500000 4800000', ou une latitude et une longitude en degrés"));
 		}
 		ICrs crs = CrsRegistry.Get(assumedCrs.Trim());
 		if (crs.Kind == CrsKind.Geographic)
 		{
-			throw new FormatException("the model's coordinate system " + crs.Id + " is in degrees; type latitude and longitude");
+			throw new FormatException(Bi.T("the model's coordinate system " + crs.Id + " is in degrees; type latitude and longitude", "le système de coordonnées du modèle " + crs.Id + " est en degrés ; tapez une latitude et une longitude"));
 		}
 		notes.Add("Read as " + what + " in " + crs.Id + ", the coordinate system of the model.");
 		return Projected(crs, x, y, crs.Id + " (" + what + ")", notes);
@@ -286,7 +286,7 @@ public static class LocationParser
 		{
 			return (a, b);
 		}
-		throw new FormatException("two coordinates (easting northing) were expected");
+		throw new FormatException(Bi.T("two coordinates (easting northing) were expected", "deux coordonnées (abscisse ordonnée) étaient attendues"));
 	}
 
 	private static (double, double) TwoGeographicValues(string s, List<string> notes)
@@ -299,11 +299,11 @@ public static class LocationParser
 	{
 		if (!(Math.Abs(lat) <= 90.0))
 		{
-			throw new FormatException("latitude " + lat.ToString(Inv) + " is outside -90..90");
+			throw new FormatException(Bi.T("latitude " + lat.ToString(Inv) + " is outside -90..90", "la latitude " + lat.ToString(Inv) + " est hors de -90..90"));
 		}
 		if (!(Math.Abs(lon) <= 180.0))
 		{
-			throw new FormatException("longitude " + lon.ToString(Inv) + " is outside -180..180");
+			throw new FormatException(Bi.T("longitude " + lon.ToString(Inv) + " is outside -180..180", "la longitude " + lon.ToString(Inv) + " est hors de -180..180"));
 		}
 		string utm = AutoUtmId(lat, lon);
 		var (ux, uy, _) = CrsTransformer.Create(CrsRegistry.Get("EPSG:4326"), CrsRegistry.Get(utm)).Transform(lon, lat);
@@ -357,7 +357,7 @@ public static class LocationParser
 		var (num2, num3, _) = crsTransformer.Transform(x, y);
 		if (!Compat.IsFinite(num2) || !Compat.IsFinite(num3) || Math.Abs(num3) > 90.0)
 		{
-			throw new FormatException("the coordinates are outside the validity of the coordinate system");
+			throw new FormatException(Bi.T("the coordinates are outside the validity of the coordinate system", "les coordonnées sont hors du domaine de validité du système de coordonnées"));
 		}
 		if (crsTransformer.Source.Notes.Any() && crsTransformer.AccuracyM > 0.0)
 		{
@@ -395,23 +395,23 @@ public static class LocationParser
 		}
 		if (text.Length == 0 && text2.Length == 0)
 		{
-			throw new FormatException("the UTM hemisphere or latitude band letter is missing");
+			throw new FormatException(Bi.T("the UTM hemisphere or latitude band letter is missing", "l'hémisphère UTM ou la lettre de bande de latitude manque"));
 		}
 		bool flag2;
 		if (num2 < 100000.0 || num2 > 900000.0)
 		{
-			throw new FormatException("UTM easting " + num2.ToString(Inv) + " is outside 100 000..900 000");
+			throw new FormatException(Bi.T("UTM easting " + num2.ToString(Inv) + " is outside 100 000..900 000", "l'abscisse UTM " + num2.ToString(Inv) + " est hors de 100 000..900 000"));
 		}
 		if (num3 < 0.0 || num3 > 10000000.0)
 		{
-			throw new FormatException("UTM northing " + num3.ToString(Inv) + " is outside 0..10 000 000");
+			throw new FormatException(Bi.T("UTM northing " + num3.ToString(Inv) + " is outside 0..10 000 000", "l'ordonnée UTM " + num3.ToString(Inv) + " est hors de 0..10 000 000"));
 		}
 		if (text2.Length > 0)
 		{
 			flag2 = text2.StartsWith("s");
 			if (!UtmZones.NorthingPossible(flag2, num3))
 			{
-				throw new FormatException("UTM northing " + num3.ToString(Inv) + " is impossible in the " + (flag2 ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000; south: 1 100 000 to 10 000 000). Check north / south and the northing.");
+				throw new FormatException(Bi.T("UTM northing " + num3.ToString(Inv) + " is impossible in the " + (flag2 ? "southern" : "northern") + " hemisphere (north: 0 to 9 350 000; south: 1 100 000 to 10 000 000). Check north / south and the northing.", "l'ordonnée UTM " + num3.ToString(Inv) + " est impossible dans l'hémisphère " + (flag2 ? "sud" : "nord") + " (nord : 0 à 9 350 000 ; sud : 1 100 000 à 10 000 000). Vérifiez nord / sud et l'ordonnée."));
 			}
 		}
 		else
@@ -772,7 +772,7 @@ public static class LocationParser
 							}
 						}
 						num4 = num5;
-						throw new FormatException("unknown word '" + s.Substring(num4, i - num4) + "'");
+						throw new FormatException(Bi.T("unknown word '" + s.Substring(num4, i - num4) + "'", "mot inconnu '" + s.Substring(num4, i - num4) + "'"));
 					}
 					if (c == ':' || c == '=' || c == '(' || c == ')' || c == '[' || c == ']')
 					{
@@ -810,7 +810,7 @@ public static class LocationParser
 				ex = ex2;
 			}
 		}
-		throw ex ?? new FormatException("cannot read a latitude and longitude");
+		throw ex ?? new FormatException(Bi.T("cannot read a latitude and longitude", "impossible de lire une latitude et une longitude"));
 	}
 
 	private static IEnumerable<bool> DecimalCommaOrder(string t)
@@ -909,7 +909,7 @@ public static class LocationParser
 			{
 				if (cur.Numbers.Count == 0)
 				{
-					throw new FormatException("an angle mark without a number");
+					throw new FormatException(Bi.T("an angle mark without a number", "un signe d'angle sans nombre"));
 				}
 				List<TokKind?> marks = cur.Marks;
 				marks[marks.Count - 1] = tok.Kind;
@@ -979,7 +979,7 @@ public static class LocationParser
 		}
 		if (groups.Count != 2)
 		{
-			throw new FormatException("a latitude and a longitude were expected");
+			throw new FormatException(Bi.T("a latitude and a longitude were expected", "une latitude et une longitude étaient attendues"));
 		}
 		string hem = groups[0].Hem;
 		string hem2 = groups[1].Hem;
@@ -993,7 +993,7 @@ public static class LocationParser
 		bool flag6 = flag2 || groups[1].IsLon;
 		if ((flag3 && flag4) || (flag5 && flag6))
 		{
-			throw new FormatException("conflicting hemisphere letters");
+			throw new FormatException(Bi.T("conflicting hemisphere letters", "lettres d'hémisphère contradictoires"));
 		}
 		Group group7;
 		Group group8;
@@ -1011,7 +1011,7 @@ public static class LocationParser
 		{
 			if ((flag3 && flag5) || (flag4 && flag6))
 			{
-				throw new FormatException("two latitudes or two longitudes were given");
+				throw new FormatException(Bi.T("two latitudes or two longitudes were given", "deux latitudes ou deux longitudes ont été données"));
 			}
 			group7 = groups[0];
 			group8 = groups[1];

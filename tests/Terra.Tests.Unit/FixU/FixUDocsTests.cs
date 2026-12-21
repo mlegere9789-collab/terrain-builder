@@ -27,7 +27,7 @@ public sealed class FixUDocsTests
 				Assert.True(t.ContainsKey("msg." + c + ".fix") && t["msg." + c + ".fix"].Length > 10, c + " fix " + lang);
 			}
 		}
-		Assert.Contains("1280-1299 fix round U", codes);
+		Assert.Contains("## 1280-1299: command-line options", codes);
 		// every code the round made is in 1280 to 1299
 		string src = Doc("src/Terra.Core/Terra.Core/CliUsageMessages.cs");
 		foreach (Match m in Regex.Matches(src, "\"([EWI])(\\d{4})\""))

@@ -32,4 +32,4 @@ Three commands: `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit` (manual chapter
 
 ## Test summary
 
-`tests/Terra.Tests.Unit/Flora/` (namespace `Terra.Tests.Flora`): about 1,520 test cases (91 species x several properties, 4 LODs, seasons x latitudes, polygons, lawns, care model, planning, edits, settings, catalogue search, messages EN/FR, guards). `docs/traceability_expansion.json` rows `FFLORA-01` to `FFLORA-37` name the tests; `TraceabilityGateTests` checks that every named test exists.
+Automatic tests that need no Rhino cover the species table, the seasons at several latitudes, the polygons and lawns, the care model, planning, edits, the settings, the catalogue search and the messages in English and French.

@@ -1,4 +1,5 @@
 using System;
+using Terra.Core;
 using System.Globalization;
 
 namespace Terra.AnyPlace;
@@ -13,18 +14,18 @@ public static class OsGrid
 	{
 		if (string.IsNullOrWhiteSpace(reference))
 		{
-			throw new FormatException("empty grid reference");
+			throw new FormatException(Bi.T("empty grid reference", "référence de grille vide"));
 		}
 		string r = reference.Replace(" ", "").ToUpperInvariant();
 		if (r.Length < 2)
 		{
-			throw new FormatException("grid reference too short");
+			throw new FormatException(Bi.T("grid reference too short", "référence de grille trop courte"));
 		}
 		int l1 = Letters.IndexOf(r[0]);
 		int l2 = Letters.IndexOf(r[1]);
 		if (l1 < 0 || l2 < 0)
 		{
-			throw new FormatException("grid letters not valid: " + reference);
+			throw new FormatException(Bi.T("grid letters not valid: " + reference, "lettres de grille non valides : " + reference));
 		}
 		double e100 = ((l1 - 2) % 5 + 5) % 5 * 5 + (l2 % 5);
 		double n100 = (19 - (l1 / 5) * 5) - (l2 / 5);
@@ -37,13 +38,13 @@ public static class OsGrid
 		}
 		if (rest.Length % 2 != 0 || rest.Length > 10)
 		{
-			throw new FormatException("grid reference needs an even number of digits: " + reference);
+			throw new FormatException(Bi.T("grid reference needs an even number of digits: " + reference, "la référence de grille veut un nombre pair de chiffres : " + reference));
 		}
 		foreach (char c in rest)
 		{
 			if (c < '0' || c > '9')
 			{
-				throw new FormatException("grid reference digits expected: " + reference);
+				throw new FormatException(Bi.T("grid reference digits expected: " + reference, "chiffres attendus dans la référence de grille : " + reference));
 			}
 		}
 		int n = rest.Length / 2;

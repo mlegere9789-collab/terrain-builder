@@ -24,7 +24,7 @@ public sealed class StartHereTests
 
 	private static string Read(string rel)
 	{
-		return File.ReadAllText(Path.Combine(RepoRoot.Path, rel.Replace('/', Path.DirectorySeparatorChar)));
+		return File.ReadAllText(Path.Combine(RepoRoot.Path, rel.Replace('/', Path.DirectorySeparatorChar))).Replace('\u00a0', ' ')   // the French guides use no-break spaces before : ; ? ! (fix round V); these tests look for the words, not for the kind of space;
 	}
 
 	private static string Guide(string lang)

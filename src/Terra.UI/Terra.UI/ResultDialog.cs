@@ -291,7 +291,7 @@ public sealed class ResultDialog : Dialog<string>
 		}
 		catch (Exception ex) when (((ex is IOException || ex is UnauthorizedAccessException) ? 1 : 0) != 0)
 		{
-			MessageBox.Show((Control)(object)this, ex.Message, Loc.T("result.preset"), (MessageBoxButtons)0, (MessageBoxType)2, (MessageBoxDefaultButton)0);
+			MessageBox.Show((Control)(object)this, Loc.F("result.preset.failed", ((FileDialog)val).FileName, ex.Message), Loc.T("result.preset"), (MessageBoxButtons)0, (MessageBoxType)2, (MessageBoxDefaultButton)0);
 		}
 	}
 }

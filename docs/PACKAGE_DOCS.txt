@@ -41,6 +41,7 @@ internal: FIXQ.md - record of fix round Q (finding numbers, what was checked aga
 internal: FIXT.md - record of fix round T (the regression review QC-10: finding numbers, what was checked against what, limits)
 internal: FIXS.md - record of fix round S (the any-place matrix of QC-11: finding numbers, what was checked against what, limits)
 internal: FIXU.md - record of fix round U (audit QC-7: finding numbers, what was changed, the tests, limits)
+internal: FIXV.md - record of fix round V (the UX, language and honesty review QC-12: finding numbers, what was changed, the tests, the intended differences against 1.0.0, limits)
 internal: FIXR.md - record of fix round R (audit QC-8: finding numbers, commits, tests, what was run before the fix, limits)
 internal: TESTING.md - how the developers run the test suite and the guards
 internal: RHINO_TESTS.md - why no test runs inside Rhino on the build machine and what stands in for it (a developer document)

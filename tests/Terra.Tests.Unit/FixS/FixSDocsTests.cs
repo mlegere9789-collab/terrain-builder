@@ -9,7 +9,7 @@ namespace Terra.Tests.FixS;
 /// <summary>The documents of fix round S: the verification steps in both languages, the round document that names every finding, the differential notes and the references written by PROJ.</summary>
 public sealed class FixSDocsTests
 {
-	private static string Read(string rel) => File.ReadAllText(Path.Combine(Terra.Tests.Ux.RepoRoot.Path, rel.Replace('/', Path.DirectorySeparatorChar)));
+	private static string Read(string rel) => File.ReadAllText(Path.Combine(Terra.Tests.Ux.RepoRoot.Path, rel.Replace('/', Path.DirectorySeparatorChar))).Replace('\u00a0', ' ')   // the French guides use no-break spaces before : ; ? ! (fix round V); these tests look for the words, not for the kind of space;
 
 	[Theory]
 	[InlineData("docs/RHINO_VERIFICATION.md", "Do and expect", "Send back")]

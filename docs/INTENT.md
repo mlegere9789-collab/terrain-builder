@@ -31,9 +31,9 @@ English and French, any place on Earth. A request is turned into an **operation 
 6. The best operation wins; two operations within 0.1 of each other become the question *"your request could mean two things"*. Calls of an operation that can merge (an edit with two changes) become one; two different values for one slot are a conflict question.
 7. The confidence is `trigger x coverage x margin x flags`. *Coverage* is 1 when every content word was explained, 0.75 with one unexplained word, 0.6 with two, 0.45 with more. A negation word nobody used halves it. At 0.85 or more the plan is shown as *confident*, from 0.55 as *probable* (with a warning), below that a question is asked. The bands only change the wording: **every plan is shown and confirmed**.
 
-## Numbers, signs, directions and moments (audit fix round)
+## Numbers, signs, directions and moments
 
-These rules were added after the audit AUD-1 found plans that were confidently wrong. Each has tests in `IntentFixRoundTests` and phrases in the dev sets.
+These rules were added after an audit found plans that were confidently wrong. Each is covered by automatic tests.
 
 * **Signs.** A hyphen glued to a number and not glued to a number or word before it (`-30`), `minus`, `negative`, French `moins` directly before a number (not `au moins 3`, `deux fois moins`) is a sign: `Quantity.Negative`, and the value keeps it into the call (`rotate it -30 degrees` is `angle=-30`, a clockwise turn; `move it -2 m north` is 2 m south). Where the value cannot be negative (a height, an age, a count) or the sign contradicts a comparative (`make her -3 years older`), the layer **asks** and offers the positive reading; it never plans the value without its sign. A hyphen between two numbers (`20-30`) is a range, not a sign.
 * **Ranges.** `20-30 people` is read as its middle (25) with an assumption shown with the plan ("The range 20-30 was read as its middle, 25"); when the middle is not a whole number where a whole number is needed (`2-3 people`) the layer asks "2 or 3?".
@@ -82,7 +82,7 @@ public sealed class EnvIntentModule : IIntentModule
 
 Each `IntentOperation` gives `Id` (use the id of the stand-in: `env.report`, `env.weather`, `env.soil`, `env.hazards`, `plants.suggest`, `plants.garden`, `render.image`, `render.animation`, `render.export`, `render.look`), `Match` (read the `Clause`: `c.Has("site")`, `c.Quantities`, `c.Dates` ...), `Slots`, and `Plan` (steps whose `Run` asks `host.Service<IYourHost>()`). `TerrainDo` calls `IntentEngine.DiscoverModules()` when it starts: every `IIntentModule` found in the loaded `Terra.*` assemblies is registered, and a real operation **replaces** the stand-in with the same id. A stand-in never replaces a real operation. A build without a module keeps the stand-ins, which recognise the request and answer *"... is not available in this session: the Render tools are not connected here. Nothing was done."*; they do not guess something else.
 
-## Counts, render moments, sizes and lengths (fix round R, audit QC-8)
+## Counts, render moments, sizes and lengths
 
 * **How many.** A count that is zero, vague or huge asks "How many ...?" instead of planning one: `add 0 dogs`, `add some people`, `add a flock of sheep`, `ajoute plusieurs personnes`, `add a million people`, `plant several oaks` (the answer is typed as a number). `a couple of` and `a pair of` (`un couple de`, `une paire de`) are two. The same rule serves people, animals and trees.
 * **Undo a number of steps.** `undo the last two things`, `annule les 3 derniers changements`: up to 20 plans one after the other; the answer says how many were taken back.
@@ -108,7 +108,7 @@ Off by default. `LlmGate.Check` is evaluated every time: switched on, consent to
 
 ## Held-out sets
 
-`tests/Terra.Tests.Unit/Intent/Data/heldout_en.txt` (302 phrases) and `heldout_fr.txt` (307) were written before the parser existed and are frozen by SHA-256 (`IntentHeldOutTests`). The first run is recorded in `docs/INTENT_HELDOUT.md`. A second, new held-out round (`heldout2_en.txt`, `heldout2_fr.txt`, 124 phrases written during the fix round) is frozen by its own SHA-256 and was run once after the fixes were final; both rounds and their honest results are in `docs/INTENT_HELDOUT.md`. The parser was developed and fixed on `dev_en.txt` and `dev_fr.txt` only.
+Two sets of phrases, one English and one French, were written before the parser existed and are frozen by their SHA-256 in the developers' tests; they were run once, and the results were recorded as they came out. A second, new pair of sets was written during a correction round, frozen the same way, and run once after the fixes were final. The parser was developed and fixed on separate development sets only, so a held-out result is an honest measure of phrases the parser was not tuned on; it is not a promise about every sentence.
 
 ## Trying it without Rhino
 

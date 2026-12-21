@@ -47,7 +47,7 @@ public sealed class TerrainStylePreset : TerraCommand
 			{
 				if (index == num)
 				{
-					List<string> values = StylePresetLibrary.Bundled.Select((StylePreset p) => p.Name).ToList();
+					List<string> values = StylePresetLibrary.Bundled.Select((StylePreset p) => StylePresetLibrary.DisplayName(p, Terra.Core.Localization.French)).ToList();
 					GetString val2 = new GetString();
 					val2.AcceptNothing(true);
 					((GetBaseClass)val2).SetCommandPrompt(Terra.Core.Localization.F("cmd.TerrainSettings.3", string.Join(", ", values)));

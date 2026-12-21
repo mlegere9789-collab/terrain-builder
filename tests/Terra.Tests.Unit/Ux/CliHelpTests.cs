@@ -95,7 +95,7 @@ public sealed class CliHelpTests
 			Assert.All(v.Usage, u => Assert.StartsWith("terra " + v.Name, u));
 			var r = RunTerra("help", v.Name);
 			Assert.Equal(0, r.code);
-			Assert.Contains(v.Usage[0], r.output);
+			Assert.Contains(CliHelp.ExpandNotes(v.Usage[0]), r.output);   // the prose of a usage line is a note of the string table (QC12-12)
 			var r2 = RunTerra(v.Name, "--help");
 			Assert.Equal(0, r2.code);
 			Assert.Equal(r.output, r2.output);

@@ -365,6 +365,9 @@ internal static class Cli
 			case "golden":
 				result = Golden(a);
 				break;
+			case "sample":
+				result = Sample(a);
+				break;
 			case "ingest":
 				result = IngestCmd(a);
 				break;
@@ -617,6 +620,22 @@ internal static class Cli
 			return dflt;
 		}
 		return a[num + 1];
+	}
+
+	/// <summary>terra sample [folder] [--no-city]: writes the sample data (invented tiles for the special cases of the guide, a real COPC file, city LiDAR of invented cities, an old job file) and a README that says which step uses which file (QC12-07).</summary>
+	private static int Sample(string[] a)
+	{
+		string folder = (a.Length > 1 && !a[1].StartsWith("--", StringComparison.Ordinal)) ? a[1] : "terra-samples";
+		bool cities = !a.Contains("--no-city");
+		if (File.Exists(folder))
+		{
+			Console.Error.WriteLine(Localization.F("cli.sample.isfile", folder));
+			return 2;
+		}
+		Stopwatch sw = Stopwatch.StartNew();
+		IReadOnlyList<string> files = Terra.City.SampleKit.Write(folder, Localization.French, cities, rel => Console.WriteLine("  " + rel));
+		Console.WriteLine(Localization.F("cli.sample.done", files.Count, Path.GetFullPath(folder), sw.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture)));
+		return 0;
 	}
 
 	private static int Golden(string[] a)

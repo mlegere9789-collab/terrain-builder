@@ -36,7 +36,67 @@ public static class CityKeys
 	/// <summary>Document string that holds the options of the last run.</summary>
 	public const string OptionsStore = "Terra.City.Options";
 
-	public const string LayerRoot = "Terra Builder::City";
+	/// <summary>The root of the layers of the city: the product is "Terrain Builder" (the figures use "Terrain Builder::Figures"); fix round V made this the one spelling.</summary>
+	public const string LayerRoot = "Terrain Builder::City";
+
+	/// <summary>The misspelt root that versions before fix round V wrote into documents ("Terra Builder"); documents that hold it are migrated (<see cref="CityLayerMigration"/>) and the layer groups still find it.</summary>
+	public const string LegacyLayerRoot = "Terra Builder::City";
+}
+
+/// <summary>One layer of a document whose name is the old spelling, and the layer it has to move to.</summary>
+public sealed class CityLayerMove
+{
+	public string From { get; set; } = "";
+
+	public string To { get; set; } = "";
+
+	/// <summary>True when the layer of the new spelling already exists in the document (the objects are moved onto it; otherwise it is made).</summary>
+	public bool TargetExists { get; set; }
+}
+
+/// <summary>
+/// The migration of the layers named "Terra Builder::City..." (the misspelling of QC12-08) to "Terrain Builder::City...". Pure: the Rhino shell hands in the full layer paths of the document and carries out the plan
+/// (move the objects of each old layer to the new one, delete the old layers deepest first, delete the old root when nothing is left under it).
+/// </summary>
+public static class CityLayerMigration
+{
+	/// <summary>The first segment of the old root (the layer that is deleted when it is empty).</summary>
+	public const string LegacyTop = "Terra Builder";
+
+	/// <summary>True for the old root and every layer under it.</summary>
+	public static bool IsLegacy(string fullPath)
+	{
+		return Under(fullPath, CityKeys.LegacyLayerRoot);
+	}
+
+	/// <summary>The path in the current spelling, or null when the layer is not under the old root.</summary>
+	public static string ToCurrent(string fullPath)
+	{
+		if (!IsLegacy(fullPath))
+		{
+			return null;
+		}
+		return CityKeys.LayerRoot + fullPath.Substring(CityKeys.LegacyLayerRoot.Length);
+	}
+
+	/// <summary>The moves for the layers of a document, parents before children; empty when the document holds nothing of the old spelling.</summary>
+	public static IReadOnlyList<CityLayerMove> Plan(IEnumerable<string> documentLayerPaths)
+	{
+		List<string> all = (documentLayerPaths ?? new string[0]).Where(p => !string.IsNullOrEmpty(p)).ToList();
+		HashSet<string> have = new HashSet<string>(all, StringComparer.OrdinalIgnoreCase);
+		List<CityLayerMove> moves = new List<CityLayerMove>();
+		foreach (string p in all.Where(IsLegacy).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(p => p.Split(new[] { "::" }, StringSplitOptions.None).Length).ThenBy(p => p, StringComparer.Ordinal))
+		{
+			string to = ToCurrent(p);
+			moves.Add(new CityLayerMove { From = p, To = to, TargetExists = have.Contains(to) });
+		}
+		return moves;
+	}
+
+	private static bool Under(string path, string prefix)
+	{
+		return !string.IsNullOrEmpty(path) && (string.Equals(path, prefix, StringComparison.OrdinalIgnoreCase) || path.StartsWith(prefix + "::", StringComparison.OrdinalIgnoreCase));
+	}
 }
 
 /// <summary>Layer names of the city objects (one layer per kind), in English and French.</summary>

@@ -65,6 +65,9 @@ public sealed class RedetailRegion
 
 	public override string ToString()
 	{
-		return $"{Name}: {Region?.Shape.ToString().ToLowerInvariant() ?? "no shape"}, e = {FineError.ToString("R", CultureInfo.InvariantCulture)} m";
+		// the shape word and the number follow the language of the run (French: "polygone", "e = 0,5 m"); the English text is the one 1.0.0 printed
+		string shape = Region == null ? Bi.T("no shape", "sans forme") : (Region.Shape == AoiShape.Polygon ? Bi.T("polygon", "polygone") : Region.Shape == AoiShape.Circle ? Bi.T("circle", "cercle") : Bi.T("rectangle", "rectangle"));
+		string e = FineError.ToString("R", Localization.French ? FrFormat.Culture : CultureInfo.InvariantCulture);
+		return $"{Name}: {shape}, e = {e} m";
 	}
 }

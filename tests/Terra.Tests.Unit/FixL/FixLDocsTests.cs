@@ -15,7 +15,7 @@ namespace Terra.Tests.FixL;
 [Collection("WorkingFolder")]
 public sealed class FixLDocsTests
 {
-	private static string Read(string rel) => File.ReadAllText(IntentEval.Source(rel), Encoding.UTF8);
+	private static string Read(string rel) => File.ReadAllText(IntentEval.Source(rel), Encoding.UTF8).Replace('\u00a0', ' ')   // the French guides use no-break spaces before : ; ? ! (fix round V); these tests look for the words, not for the kind of space;
 
 	private static SortedSet<string> RegisteredCommands()
 	{

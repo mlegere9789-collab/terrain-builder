@@ -34,16 +34,15 @@ public interface ICityFootprintProvider { string Id { get; } IList<Polygon> Fetc
 
 ## Verification done here
 
-- About 660 unit tests (theory cases counted) (`tests/Terra.Tests.Unit/City`), traceability rows `FM1-xx` in `docs/traceability_expansion.json`.
 - A matrix of 21 labelled places in 13 countries (metres, feet, US survey feet; classified and unclassified; eight scene styles): every object found with its kind, outline overlap at least 0.9 (0.8 unclassified), heights within 0.4 m, roof forms exact, every solid closed.
-- Real LiDAR: a 110,000-point trim of the Autzen survey (Oregon, feet, WKT without an EPSG code, ground-only classes), tests/data/PROVENANCE.md.
+- Real LiDAR: a 110,000-point trim of the Autzen survey (Oregon, feet, WKT without an EPSG code, ground-only classes), the PDAL project's test data (BSD 3-clause, credited in `THIRD-PARTY-NOTICES.md`); it is used by the developers' tests and is not part of this package.
 - The exporters were also opened with independent programs once (`scripts/validate_city_exports.py`): ezdxf (DXF audit: 0 errors), trimesh (OBJ, glTF, GLB), IfcOpenShell (IFC4 schema and geometry of every product), cjio (CityJSON 1.1). cjio's `validate` needs the compiled `cjvalpy`, which is not installable here; the structural validation of CityJSON is the in-repo check.
 
 ## Limits imposed by data or by the method (honest list)
 
 - A roof needs about 4 points per square metre; below that buildings are blocks (and the advisor says so). Overhanging eaves are not modelled.
-- **Round buildings (QC-8 M8):** a plan whose convex hull fills at most 90 % of its smallest bounding rectangle and whose cells fill the hull (a disc, an ellipse, a hexagon; not an L, a T or a U) keeps a round outline of 16 to 48 corners. Its area is that of the hull of the roof points corrected for the share a hull of that many scattered points misses (about 3.35 / n^(2/3); measured by simulation, 100 to 12,000 points), so a 4 m radius silo is within 5 % of its true area where the older 4-corner box was 13 % to 24 % too large. The correction assumes the points are scattered evenly over the roof; a roof with few returns near its edge comes out a little small.
-- **A typed coordinate system wins (QC-8 M9):** `terra city FILE --crs EPSG:n` is used for every file even when a file names its own; the result says so (W1221) with both codes. An unknown code is refused as unknown (E1222), whether or not the file has a system.
+- **Round buildings:** a plan whose convex hull fills at most 90 % of its smallest bounding rectangle and whose cells fill the hull (a disc, an ellipse, a hexagon; not an L, a T or a U) keeps a round outline of 16 to 48 corners. Its area is that of the hull of the roof points corrected for the share a hull of that many scattered points misses (about 3.35 / n^(2/3); measured by simulation, 100 to 12,000 points), so a 4 m radius silo is within 5 % of its true area where the older 4-corner box was 13 % to 24 % too large. The correction assumes the points are scattered evenly over the roof; a roof with few returns near its edge comes out a little small.
+- **A typed coordinate system wins:** `terra city FILE --crs EPSG:n` is used for every file even when a file names its own; the result says so (W1221) with both codes. An unknown code is refused as unknown (E1222), whether or not the file has a system.
 - Cross roofs, domes and curved roofs, and buildings with several levels of flat roof, are blocks. A roof that the planes describe at less than 72 % is a block, whatever its true form.
 - Terraced houses with no gap and the same roof height are one building.
 - Without classes, a terrain step above 5 m next to a plateau narrower than about 150 m can be taken for a building; outlines of small objects from unclassified points are good to about one point spacing.

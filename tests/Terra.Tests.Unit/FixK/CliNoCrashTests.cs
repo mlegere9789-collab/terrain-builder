@@ -16,7 +16,7 @@ namespace Terra.Tests.FixK;
 public sealed class CliNoCrashTests
 {
 	/// <summary>Verbs that are long benchmarks, servers or network clients when started without arguments: they are run only with the odd arguments below, never with their defaults.</summary>
-	private static readonly HashSet<string> NoDefaultRun = new HashSet<string>(StringComparer.Ordinal) { "serve", "selftest", "bench", "prof", "fuzz", "scale", "estimate-bench", "golden", "known-answer", "fit-estimator" };
+	private static readonly HashSet<string> NoDefaultRun = new HashSet<string>(StringComparer.Ordinal) { "serve", "selftest", "bench", "prof", "fuzz", "scale", "estimate-bench", "golden", "sample", "known-answer", "fit-estimator" };   // golden and sample write a folder of files
 
 	private static List<string> VerbsOfTheHelp()
 	{
@@ -102,7 +102,7 @@ public sealed class CliNoCrashTests
 				if (!NoDefaultRun.Contains(verb)) { scenarios.Add(new[] { verb }); }
 				foreach (string file in new[] { "empty.terrajob", "nosrc.terrajob", "missing.terrajob", "noarea.terrajob", "nofile.xyz" })
 				{
-					if (verb == "serve" || verb == "selftest" || verb == "bench" || verb == "prof" || verb == "fuzz" || verb == "scale" || verb == "estimate-bench" || verb == "golden" || verb == "known-answer" || verb == "fit-estimator") { continue; }
+					if (verb == "serve" || verb == "selftest" || verb == "bench" || verb == "prof" || verb == "fuzz" || verb == "scale" || verb == "estimate-bench" || verb == "golden" || verb == "sample" || verb == "known-answer" || verb == "fit-estimator") { continue; }
 					if (verb == "download" || verb == "imagery") { scenarios.Add(new[] { verb, "--bbox", "1,2,3,4", "--out", "o", "--offline", file }); continue; }
 					scenarios.Add(new[] { verb, file });
 				}

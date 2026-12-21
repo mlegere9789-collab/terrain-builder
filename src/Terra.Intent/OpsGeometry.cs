@@ -483,9 +483,9 @@ public sealed class ScaleOp : IntentOperation
 
 	public override Bilingual Name => new Bilingual("Scale the selection", "Mettre la sélection à l'échelle");
 
-	public override string[] ExamplesEn => new[] { "scale it to 50 percent", "make it twice as big" };
+	public override string[] ExamplesEn => new[] { "scale the object to 50 percent", "make the object twice as big" };
 
-	public override string[] ExamplesFr => new[] { "mets-le à 50 % de sa taille", "rends-le deux fois plus grand" };
+	public override string[] ExamplesFr => new[] { "mets l'objet à 50 % de sa taille", "rends l'objet deux fois plus grand" };
 
 	public override IReadOnlyList<SlotSpec> Slots => new[] { new SlotSpec("factor", SlotType.Number).Range(0.01, 100) };
 
