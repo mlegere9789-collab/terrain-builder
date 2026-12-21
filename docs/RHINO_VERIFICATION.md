@@ -1681,7 +1681,7 @@ These seven steps were added with the plan traceability matrix (`docs/traceabili
 
 ### CO-81. Filled nodes are never mistaken for data
 
-**Do and expect:** With the tiles of CO-80, choose an area that covers the tile with the nodata block (the audit says which tile: *Nodata census*), set the nodata rule to a fill (*Surface page > Nodata*: fill by interpolation, or a constant) and build. Expected: the filled region is a different colour (default magenta, `#E000E0`), the layer `Terrain::Filled (not data)` exists, the report names how many nodes were filled, and `TerrainVerify` still says VERIFIED (guarantee AC-4: every filled node is reported). With the rule *Leave void* the same area builds with a hole and no layer of filled nodes.
+**Do and expect:** With the tiles of CO-80, choose an area that covers the tile with the nodata block (the audit says which tile: the "Nodata census" line), set the nodata rule to a fill (the Nodata rule on the Surface page: fill by interpolation, or a constant) and build. Expected: the filled region is a different colour (default magenta, `#E000E0`), the layer `Terrain::Filled (not data)` exists, the report names how many nodes were filled, and `TerrainVerify` still says VERIFIED (guarantee AC-4: every filled node is reported). With the rule *Leave void* the same area builds with a hole and no layer of filled nodes.
 
 **Send back:** a screenshot of the model with the filled region, the layer list, and the AC-4 line of `TerrainVerify`.
 
@@ -1705,7 +1705,7 @@ These seven steps were added with the plan traceability matrix (`docs/traceabili
 
 ### CO-85. Light and dark theme
 
-**Do and expect:** Switch Rhino's appearance to Dark (Rhino 8: *Tools > Options > Appearance > Colors*, or the Windows / macOS dark mode when Rhino follows it), restart Rhino if it asks, and open `Terrain`, the panel (*Panels > Terrain Builder*), `TerrainSettings` and the result card. Expected: every window follows the theme: text readable against its background, no white block on a dark window and no dark text on a dark one, the VERIFIED badge and the map readable. Switch back to Light and repeat.
+**Do and expect:** Switch Rhino's appearance to Dark (Rhino 8: Tools, Options, Appearance, Colors; or the Windows / macOS dark mode when Rhino follows it), restart Rhino if it asks, and open `Terrain`, the panel (Panels, Terrain Builder), `TerrainSettings` and the result card. Expected: every window follows the theme: text readable against its background, no white block on a dark window and no dark text on a dark one, the VERIFIED badge and the map readable. Switch back to Light and repeat.
 
 **Send back:** a screenshot of the wizard in Dark and in Light, and any text that is hard to read.
 

@@ -28,8 +28,8 @@
 #                              expires. "none" turns the timestamp off (only for tests without internet; the check then says the files are not timestamped).
 #
 # Only the files this project builds are signed (Terra*.dll, TerrainBuilder*.dll/.rhp/.gha, the terra command-line tool). The third-party libraries that ship next to them
-# (System.*, Microsoft.*, Polyfill ...) are never re-signed. A .rhp/.gha file is signed through a temporary copy named .dll (the tools choose their file handling by the extension;
-# the signature covers the bytes, not the name) and moved back.
+# (System.*, Microsoft.*, Polyfill ...) are never re-signed. With a route, a .rhp/.gha file is signed through a temporary copy named .dll (the tools choose their file handling by the extension;
+# the signature covers the bytes, not the name) and moved back; a TERRA_SIGN_CMD of your own receives every file under its own name.
 # Nothing is claimed here: the package builder reads the files and records "signed" or "unsigned" in signing.json, and `terra package check` repeats it (P13).
 # A signature is trusted by a computer only when its certificate is trusted there (Smart App Control / App Control for Business). Whether a given organisation's policy
 # trusts a given publisher cannot be known from here: docs/SIGNING_SETUP.md and docs/APP_CONTROL.md.
@@ -82,7 +82,7 @@ build_route() {
       need TERRA_SIGN_ARTIFACT_ENDPOINT TERRA_SIGN_ARTIFACT_ACCOUNT TERRA_SIGN_ARTIFACT_PROFILE
       local ts=""; [ "$TS_URL" = none ] || ts="--timestamp-url $TS_URL --timestamp-digest SHA256"
       [ -n "$SIGN_CMD" ] || SIGN_CMD="sign code artifact-signing --artifact-signing-endpoint \"\$TERRA_SIGN_ARTIFACT_ENDPOINT\" --artifact-signing-account \"\$TERRA_SIGN_ARTIFACT_ACCOUNT\" --artifact-signing-certificate-profile \"\$TERRA_SIGN_ARTIFACT_PROFILE\" --file-digest SHA256 $ts {file}"
-      [ -n "$VERIFY_CMD" ] || VERIFY_CMD="$VERIFY_BLOCK {file}"
+      [ -n "$VERIFY_CMD" ] || [ -z "$VERIFY_BLOCK" ] || VERIFY_CMD="$VERIFY_BLOCK {file}"
       ;;
     jsign)
       need TERRA_SIGN_KEYSTORE TERRA_SIGN_STOREPASS
@@ -92,12 +92,16 @@ build_route() {
       [ -z "${TERRA_SIGN_KEYPASS:-}" ] || extra="$extra --keypass \"\$TERRA_SIGN_KEYPASS\""
       [ -z "${TERRA_SIGN_CERTFILE:-}" ] || extra="$extra --certfile \"\$TERRA_SIGN_CERTFILE\""
       [ -n "$SIGN_CMD" ] || SIGN_CMD="${TERRA_SIGN_JSIGN:-jsign} --keystore \"\$TERRA_SIGN_KEYSTORE\" --storetype ${TERRA_SIGN_STORETYPE:-PKCS12} --storepass \"\$TERRA_SIGN_STOREPASS\"$extra --alg SHA-256 $ts {file}"
-      [ -n "$VERIFY_CMD" ] || VERIFY_CMD="$VERIFY_BLOCK {file}"
+      [ -n "$VERIFY_CMD" ] || [ -z "$VERIFY_BLOCK" ] || VERIFY_CMD="$VERIFY_BLOCK {file}"
       ;;
     *) die "TERRA_SIGN_ROUTE='$ROUTE' is not one of: signtool, artifact-signing, jsign (or leave it empty and set TERRA_SIGN_CMD)." ;;
   esac
 }
 build_route
+# the signature block of every signed file is checked by the script itself (the block belongs to this content, and carries a timestamp) for the routes and in the dry run; a command of your own
+# (TERRA_SIGN_CMD without a route) is trusted as before unless you give TERRA_VERIFY_CMD, because it may sign in a way that a Windows tool, not this script, can read
+BUILTIN_VERIFY=0
+[ -z "$ROUTE" ] || BUILTIN_VERIFY=1
 
 configured() { [ -n "$SIGN_CMD" ]; }
 
@@ -110,12 +114,14 @@ run_tool() {
   bash -c "$cmd" _ "$file"
 }
 
-# signs one file; a .rhp/.gha goes through a temporary .dll copy
+# signs one file; with a route a .rhp/.gha goes through a temporary .dll copy (the tools choose their file handling by the extension and the signature covers the bytes, not the name);
+# a command of your own gets every file under its own name
 sign_one() {
   local file="$1" ext="${1##*.}" tmp
   case "$ext" in
     dll|DLL|exe|EXE) run_tool "$SIGN_CMD" "$file" ;;
     *)
+      if [ -z "$ROUTE" ]; then run_tool "$SIGN_CMD" "$file"; return; fi
       tmp="$(mktemp -d)"
       cp "$file" "$tmp/$(basename "$file").dll"
       if ! run_tool "$SIGN_CMD" "$tmp/$(basename "$file").dll"; then rm -rf "$tmp"; return 1; fi
@@ -128,7 +134,7 @@ sign_one() {
 verify_one() {
   local file="$1"
   if [ -n "$VERIFY_CMD" ]; then run_tool "$VERIFY_CMD" "$file" || return 1; fi
-  if [ -n "$PY" ]; then
+  if [ -n "$PY" ] && [ "$BUILTIN_VERIFY" = 1 ]; then
     if [ "$TS_URL" = none ]; then "$PY" -I "$HERE/signing/verify_authenticode.py" "$file" >/dev/null || return 1
     else "$PY" -I "$HERE/signing/verify_authenticode.py" --require-timestamp "$file" >/dev/null || return 1; fi
   fi
@@ -154,6 +160,7 @@ if [ "${1:-}" = "--check" ]; then
   if [ ${#MISSING[@]} -gt 0 ]; then
     die "signing check FAILED: route '$ROUTE' needs these environment variables and they are empty: ${MISSING[*]}. Nothing was signed; the long build was not started."
   fi
+  BUILTIN_VERIFY=1
   [ -n "$PY" ] || die "signing check FAILED: python3 is needed (it makes the throwaway file and checks the signature block) and was not found on the PATH."
   work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
   "$PY" -I "$HERE/signing/make_probe_pe.py" "$work/terra-sign-check.dll"

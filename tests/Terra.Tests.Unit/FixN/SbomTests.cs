@@ -162,9 +162,9 @@ public sealed class SbomTests : IDisposable
 		var files = Files();
 		string good = SbomWriter.Build(files, "1.0.1", Notices);
 		Assert.Empty(SbomChecker.Check(PackageOf(files, good), "P15", "P16", true));
-		// missing: an error when the SBOM is required (terra package check), a note otherwise (a developer's quick package)
+		// missing: an error when the SBOM is required (terra package check), nothing said otherwise (a developer's quick package)
 		Assert.Contains(SbomChecker.Check(PackageOf(files, null), "P15", "P16", false, true), f => f.Error && f.Code == "P15");
-		Assert.Contains(SbomChecker.Check(PackageOf(files, null), "P15", "P16", false, false), f => !f.Error && f.Code == "P15");
+		Assert.Empty(SbomChecker.Check(PackageOf(files, null), "P15", "P16", false, false));
 		// a program file changed after the SBOM was made
 		var changed = PackageOf(files, good);
 		changed["net48/Terra.Core.dll"] = Pe(1003, 77);

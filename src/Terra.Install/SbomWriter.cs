@@ -395,7 +395,11 @@ public static class SbomChecker
 		byte[] raw;
 		if (!files.TryGetValue(SbomWriter.FileName, out raw))
 		{
-			f.Add(new PackageFinding(requireSbom, missingCode, "the package has no software bill of materials (" + SbomWriter.FileName + ")"));
+			// not required (a developer's quick package, the old tests): nothing is said; required (terra package check, check-folder): an error
+			if (requireSbom)
+			{
+				f.Add(new PackageFinding(true, missingCode, "the package has no software bill of materials (" + SbomWriter.FileName + ")"));
+			}
 			return f;
 		}
 		Dictionary<string, List<string>> haveByHash = new Dictionary<string, List<string>>(StringComparer.Ordinal);

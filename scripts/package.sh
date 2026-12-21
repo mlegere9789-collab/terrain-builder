@@ -37,7 +37,6 @@ while [ $# -gt 0 ]; do
   shift
 done
 if [ "$RELEASE" = 1 ]; then
-  REQUIRE_SIGNED=${REQUIRE_SIGNED}
   case "$MANIFEST_URL" in
     "") echo "package: --release needs the real project address for the manifest: give --manifest-url https://... or set TERRA_MANIFEST_URL. The address in a developer build is the placeholder $PLACEHOLDER_URL and must never be shipped. Nothing was built." >&2; exit 65;;
     https://*) ;;
