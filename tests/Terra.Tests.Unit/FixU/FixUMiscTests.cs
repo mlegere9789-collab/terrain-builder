@@ -256,3 +256,131 @@ public sealed class FixUMiscTests
 		}
 	}
 }
+
+/// <summary>F-10: the compact copy of the heights of the area that is embedded in the model, so that it can be re-verified without the original tiles.</summary>
+public sealed class FixUSnapshotTests
+{
+	private static string Sha256OfFloats(float[] z)
+	{
+		byte[] bytes = new byte[z.Length * 4];
+		for (int i = 0; i < z.Length; i++)
+		{
+			BitConverter.GetBytes(z[i]).CopyTo(bytes, 4 * i);
+		}
+		using (System.Security.Cryptography.SHA256 sha = System.Security.Cryptography.SHA256.Create())
+		{
+			return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+		}
+	}
+
+	[Fact]
+	public void TheSnapshot_GivesBackTheHeightsOfTheWindowBitForBit_WithTheirPlaceAndTheirChecksum()
+	{
+		ArraySource src = MKit.Sinusoid(60, 50, 0.5, 3.0, 2.0, 120.0);
+		GridWindow win = new GridWindow(7, 5, 40, 30);
+		byte[] data = SourceSnapshot.Encode(src, win, null, new[] { "aa", "bb" }, "Data credit: a survey of Utrecht");
+		SnapshotSource snap = SourceSnapshot.Decode(data);
+		Assert.Equal(40, snap.Info.Cols);
+		Assert.Equal(30, snap.Info.Rows);
+		Assert.Equal(src.Info.X(7), snap.Info.X0);
+		Assert.Equal(src.Info.Y(5), snap.Info.Y0);
+		Assert.Equal(src.Info.Dx, snap.Info.Dx);
+		Assert.Equal(src.Info.Dy, snap.Info.Dy);
+		Assert.Equal(src.Info.Horizontal, snap.Info.Horizontal);
+		Assert.Equal(7, snap.OriginalCol0);
+		Assert.Equal(5, snap.OriginalRow0);
+		Assert.Contains("Data credit: a survey of Utrecht", snap.Credit);      // the stored text is the credit with a label in front
+		float[] all = MKit.ReadAll(src);
+		float[] expected = new float[40 * 30];
+		for (int r = 0; r < 30; r++)
+		{
+			for (int c = 0; c < 40; c++)
+			{
+				expected[r * 40 + c] = all[(5 + r) * 60 + 7 + c];
+			}
+		}
+		float[] got = MKit.ReadAll(snap);
+		Assert.Equal(expected.Length, got.Length);
+		for (int i = 0; i < got.Length; i++)
+		{
+			Assert.Equal(BitConverter.SingleToInt32Bits(expected[i]), BitConverter.SingleToInt32Bits(got[i]));
+		}
+		Assert.Equal(Sha256OfFloats(expected), snap.Sha256);
+		// the same input, the same bytes; a smooth surface packs to well under half of its raw size
+		Assert.Equal(data, SourceSnapshot.Encode(src, win, null, new[] { "aa", "bb" }, "Data credit: a survey of Utrecht"));
+		SnapshotInfo info = SourceSnapshot.Describe(data);
+		Assert.Equal(40L * 30 * 4, info.RawBytes);
+		Assert.True(info.Ratio < 0.5, "ratio " + info.Ratio);
+		Assert.Equal(snap.Sha256, info.Sha256);
+	}
+
+	[Fact]
+	public void ASnapshotWithAnAreaMask_KeepsOnlyTheNodesInsideIt_AndNodataElsewhere()
+	{
+		ArraySource src = MKit.Plane(30, 30, 1.0, 0.1, 0.2, 40.0);
+		Aoi circle = Aoi.Circle(src.Info.X(15), src.Info.Y(15), 6.0);
+		SnapshotSource snap = SourceSnapshot.Decode(SourceSnapshot.Encode(src, src.Info.Full, circle));
+		float[] z = MKit.ReadAll(snap);
+		float[] all = MKit.ReadAll(src);
+		int inside = 0;
+		for (int r = 0; r < 30; r++)
+		{
+			for (int c = 0; c < 30; c++)
+			{
+				bool inCircle = (c - 15) * (c - 15) + (r - 15) * (r - 15) <= 36;
+				if (inCircle)
+				{
+					inside++;
+					Assert.Equal(all[r * 30 + c], z[r * 30 + c]);
+				}
+				else
+				{
+					Assert.Equal(snap.Info.NoData, z[r * 30 + c]);
+				}
+			}
+		}
+		Assert.InRange(inside, 100, 130);
+	}
+
+	[Fact]
+	public void ADamagedOrCutSnapshot_IsRefused_E788_AndTheUserTextCarriesItInNumberedParts()
+	{
+		ArraySource src = MKit.Plane(40, 40, 1.0, 0.3, 0.1, 10.0);
+		byte[] data = SourceSnapshot.Encode(src, src.Info.Full);
+		Assert.Equal("E788", Assert.Throws<TerraException>(() => SourceSnapshot.Decode(data.Take(data.Length / 2).ToArray())).Msg.Code);
+		byte[] wrongHeader = (byte[])data.Clone();
+		wrongHeader[0] ^= 0xFF;
+		Assert.Equal("E788", Assert.Throws<TerraException>(() => SourceSnapshot.Decode(wrongHeader)).Msg.Code);
+		for (int k = data.Length - 40; k < data.Length - 20; k += 5)
+		{
+			byte[] bad = (byte[])data.Clone();
+			bad[k] ^= 0x55;
+			try
+			{
+				SnapshotSource ok = SourceSnapshot.Decode(bad);
+				Assert.True(false, "a changed byte at " + k + " was not noticed: " + ok.Sha256);
+			}
+			catch (TerraException e)
+			{
+				Assert.Equal("E788", e.Msg.Code);
+			}
+			catch (Exception e) when (e is not Xunit.Sdk.XunitException)
+			{
+				Assert.Fail("a damaged snapshot must be refused cleanly, not " + e.GetType().Name);
+			}
+		}
+		// the text that goes into the document: base64 in parts of at most the chunk
+		var kv = SourceSnapshot.ToUserText(data, "terra.snapshot", 100);
+		int parts = (SourceSnapshot.ToBase64(data).Length + 99) / 100;
+		Assert.Equal(parts.ToString(), kv["terra.snapshot.count"]);
+		Assert.Equal("TSNP1 base64", kv["terra.snapshot.format"]);
+		Assert.Equal(parts + 2, kv.Count);
+		Assert.All(kv.Where(p => p.Key.StartsWith("terra.snapshot.0")), p => Assert.True(p.Value.Length <= 100));
+		Assert.Equal(data, SourceSnapshot.FromUserText(kv));
+		var missing = new Dictionary<string, string>(kv);
+		missing.Remove("terra.snapshot.0002");
+		Assert.Equal("E788", Assert.Throws<TerraException>(() => SourceSnapshot.FromUserText(missing)).Msg.Code);
+		Assert.Equal("E788", Assert.Throws<TerraException>(() => SourceSnapshot.FromUserText(new Dictionary<string, string>())).Msg.Code);
+		Assert.Equal("E788", Assert.Throws<TerraException>(() => SourceSnapshot.FromBase64("not base64!")).Msg.Code);
+	}
+}

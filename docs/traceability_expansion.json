@@ -7988,14 +7988,17 @@
   {
    "id": "FFIXU-11",
    "module": "FIX-U",
-   "feature": "QC-7 m-10: vertical exaggeration, deterministic parallel loops, point-cloud input by area and class",
+   "feature": "QC-7 m-10: vertical exaggeration, deterministic parallel loops, point-cloud input by area and class, the snapshot of the source heights",
    "tests": [
     "Terra.Tests.FixU.FixUMiscTests.ATerrainBuiltFromTheGroundPoints_FollowsTheGroundNotTheRoofNorTheTrees",
     "Terra.Tests.FixU.FixUMiscTests.AnExaggeratedModel_IsStretchedInHeightByExactlyTheFactor_StampedOnItsNames_AndStillVerified",
     "Terra.Tests.FixU.FixUMiscTests.ParallelLoops_GiveTheSameBitsWhatEverTheNumberOfThreads",
     "Terra.Tests.FixU.FixUMiscTests.PointCloudInput_IsReadByAreaAndByClass_AndTheDefaultClassesAreTheGroundOnes",
     "Terra.Tests.FixU.FixUMiscTests.TheModelTransform_MultipliesHeightsByTheExaggeration_AfterTheOffset_AndLeavesTheGroundPlanAlone",
-    "Terra.Tests.FixU.FixUMiscTests.TheSurfaceTheColoursAndTheSmoothing_AreTheSameBitForBit_WithOneThreadAndWithFour"
+    "Terra.Tests.FixU.FixUMiscTests.TheSurfaceTheColoursAndTheSmoothing_AreTheSameBitForBit_WithOneThreadAndWithFour",
+    "Terra.Tests.FixU.FixUSnapshotTests.ADamagedOrCutSnapshot_IsRefused_E788_AndTheUserTextCarriesItInNumberedParts",
+    "Terra.Tests.FixU.FixUSnapshotTests.ASnapshotWithAnAreaMask_KeepsOnlyTheNodesInsideIt_AndNodataElsewhere",
+    "Terra.Tests.FixU.FixUSnapshotTests.TheSnapshot_GivesBackTheHeightsOfTheWindowBitForBit_WithTheirPlaceAndTheirChecksum"
    ]
   },
   {

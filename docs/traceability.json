@@ -1511,7 +1511,9 @@
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Surface]",
-    "Terra.Tests.FixF.PointsCliTests.*"
+    "Terra.Tests.FixF.PointsCliTests.*",
+    "Terra.Tests.FixU.FixUMiscTests.PointCloudInput_IsReadByAreaAndByClass_AndTheDefaultClassesAreTheGroundOnes",
+    "Terra.Tests.FixU.FixUMiscTests.ATerrainBuiltFromTheGroundPoints_FollowsTheGroundNotTheRoofNorTheTrees"
    ],
    "rhino": []
   },
@@ -1771,11 +1773,14 @@
    "priority": "S",
    "title": "Clean walls",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-default]",
-    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]"
+    "Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree[build-solid-cleanwalls-off]",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_FlatBase_FaceCountFollowsTheClosedFormula_AndIsAClosedOrientedManifoldOfEulerTwo",
+    "Terra.Tests.FixM.SurfaceCoreTests.Solid_VolumeDoesNotDependOnWhetherWallsAreMerged"
    ],
    "rhino": [],
    "note": "80,806 faces with clean walls, 82,398 without: the two counts differ by the wall rule"
@@ -2600,11 +2605,15 @@
    "priority": "S",
    "title": "Snapshot of source",
    "basis": [
+    "unit",
     "differential",
     "rhino"
    ],
    "tests": [
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixU.FixUSnapshotTests.TheSnapshot_GivesBackTheHeightsOfTheWindowBitForBit_WithTheirPlaceAndTheirChecksum",
+    "Terra.Tests.FixU.FixUSnapshotTests.ASnapshotWithAnAreaMask_KeepsOnlyTheNodesInsideIt_AndNodataElsewhere",
+    "Terra.Tests.FixU.FixUSnapshotTests.ADamagedOrCutSnapshot_IsRefused_E788_AndTheUserTextCarriesItInNumberedParts"
    ],
    "rhino": [
     "CO-25",

@@ -197,9 +197,10 @@ public sealed class FixUOptionSweepTests
 		}
 	}
 
+	/// <summary>The words of src/Terra.Cli/CliOptionVocabulary.cs, read from the file (the net48 run of the suite compiles only part of the command-line tool into the test assembly and runs the rest as a process).</summary>
 	private static HashSet<string> CliVocabularyWords()
 	{
-		Type t = typeof(CliHelp).Assembly.GetType("Terra.Cli.CliOptionVocabulary", throwOnError: true);
-		return (HashSet<string>)t.GetField("Words").GetValue(null);
+		string text = File.ReadAllText(Path.Combine(RepoRoot.Path, "src", "Terra.Cli", "CliOptionVocabulary.cs"));
+		return new HashSet<string>(Regex.Matches(text, "\"(--[a-z][a-z0-9]*(?:-[a-z0-9]+)*)\",").Cast<Match>().Select(m => m.Groups[1].Value), StringComparer.Ordinal);
 	}
 }

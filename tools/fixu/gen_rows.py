@@ -43,8 +43,8 @@ ROWS = [
      lambda c, m: c == "FixUAuditTests"),
     ("FFIXU-10", "QC-7 M-2: area tools: whole tiles, buffer, detail zones, preview statistics, saved areas",
      lambda c, m: c == "FixUAreaTests"),
-    ("FFIXU-11", "QC-7 m-10: vertical exaggeration, deterministic parallel loops, point-cloud input by area and class",
-     lambda c, m: c == "FixUMiscTests"),
+    ("FFIXU-11", "QC-7 m-10: vertical exaggeration, deterministic parallel loops, point-cloud input by area and class, the snapshot of the source heights",
+     lambda c, m: c in ("FixUMiscTests", "FixUSnapshotTests")),
     ("FFIXU-12", "Fix round U records: message codes, manual, differences against 1.0.0, the round document, the rows of this file",
      lambda c, m: c == "FixUDocsTests"),
 ]
