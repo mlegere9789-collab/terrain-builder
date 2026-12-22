@@ -8415,6 +8415,166 @@
     "Terra.Tests.FixV.FixVDocsTests.EveryHostTheGuidesNameInTheNetworkTableIsInTheStatement",
     "Terra.Tests.FixV.FixVDocsTests.TheRoundDocumentNamesEveryFindingAndTheTraceabilityRowsNameEveryTestOfTheRound"
    ]
+  },
+  {
+   "id": "FFIXZ-01",
+   "module": "FIX-Z",
+   "feature": "A folder of map layers (the owner's DXF files): every file has a line, 'Skipped: a map layer of polygon outlines (layer, N shapes)', the sentence says there is no elevation or LiDAR data and offers Find data for my place",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.TheLidarIndexDxfOfTheOwner_IsSkippedWithItsLayerAndShapeCount",
+    "Terra.Tests.FixZ.FixZDataListTests.AnotherMapLayerOfTheOwner_IsSkippedToo_WithoutTheLidarAdvice",
+    "Terra.Tests.FixZ.FixZDataListTests.TheWholeAddFolderPath_ListsEveryFile_SaysThereIsNoElevationData_AndOffersFindData",
+    "Terra.Tests.FixZ.FixZDataListTests.ElevenMapLayersGiveElevenLines_AndNoFailure"
+   ]
+  },
+  {
+   "id": "FFIXZ-02",
+   "module": "FIX-Z",
+   "feature": "A mixed delivery folder is classified by content (outline maps in four formats, shapefile parts, README, metadata, report, table); the counts of the sentence are computed from the lines; French lines exist",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.AMixedDeliveryFolder_ClassifiesEveryFileByContent_AndTheCountsAgreeWithTheList",
+    "Terra.Tests.FixZ.FixZDataListTests.TheCountsOfTheStatusSentence_AreComputedFromTheLines_WhateverTheMix",
+    "Terra.Tests.FixZ.FixZDataListTests.FrenchLinesExist_ForEveryStatus"
+   ]
+  },
+  {
+   "id": "FFIXZ-03",
+   "module": "FIX-Z",
+   "feature": "CAD drawings, shapefiles and GeoJSON that hold heights are named specifically (what the product can and cannot use) and not called 'not recognised'",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.ACadDrawingWithHeights_IsRecognisedAndSaidSpecifically_NotCalledNotRecognised",
+    "Terra.Tests.FixZ.FixZDataListTests.AShapefileOfThreeDLines_SaysItCanOnlyBeBreakLines"
+   ]
+  },
+  {
+   "id": "FFIXZ-04",
+   "module": "FIX-Z",
+   "feature": "One unreadable, truncated or empty file never stops the folder or the batch: it is a line 'Cannot be read: one sentence' with what to do",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.OneUnreadableFile_DoesNotStopTheFolder_AndIsListedWithItsReason",
+    "Terra.Tests.FixZ.FixZDataListTests.ClassifySafeNeverThrowsForOneBadFile",
+    "Terra.Tests.FixZ.FixZIntakeTests.CheckingAFile_NeverThrows_AndAlwaysGivesALine"
+   ]
+  },
+  {
+   "id": "FFIXZ-05",
+   "module": "FIX-Z",
+   "feature": "Delivery quirks of point clouds are readable: LAS 1.0 to 1.4, point formats 0 to 10, LAZ, GeoKeys, WKT 1, WKT 2, compound system, 3DEP-style names, several places on Earth",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.EveryDeliveryFixture_IsReadable_WithItsPointsAndItsExtent",
+    "Terra.Tests.FixZ.FixZCloudTests.AStatedCoordinateSystem_IsReadFromGeoKeysWktOrACompoundSystem_AndShownWithItsUnit"
+   ]
+  },
+  {
+   "id": "FFIXZ-06",
+   "module": "FIX-Z",
+   "feature": "A file without a coordinate system is a line that needs one (with the action), not a dead end; naming one makes the line OK and says it was named",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.AFileWithoutACoordinateSystem_IsALineThatNeedsOne_NotADeadEnd",
+    "Terra.Tests.FixZ.FixZIntakeTests.ANamedSystem_TurnsTheLineFromNeedsIntoOk_AndSaysItWasNamed"
+   ]
+  },
+  {
+   "id": "FFIXZ-07",
+   "module": "FIX-Z",
+   "feature": "A header that states no extent, or a wrong one, no longer makes the file look empty for the area: the extent is measured from the points",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderThatStatesNoBounds_IsMeasuredFromThePoints_NotShownAtTheOrigin",
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderWhoseBoundsAreWrongButNotEmpty_DoesNotMakeTheFileLookEmptyForTheArea"
+   ]
+  },
+  {
+   "id": "FFIXZ-08",
+   "module": "FIX-Z",
+   "feature": "Points that were never classified are said plainly and are usable once class 0 is chosen (the A-22 fix)",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.PointsNeverClassified_AreSaidPlainly_AndUsableOnceClassZeroIsChosen"
+   ]
+  },
+  {
+   "id": "FFIXZ-09",
+   "module": "FIX-Z",
+   "feature": "The audit uses the system and the height unit that were named (point clouds and GeoTIFF), says so in rows A-02 and A-03, scales the heights by the named unit only, and blocks files of several systems with their groups",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.WithoutANamedSystemTheAuditBlocks_WithANamedOneItUsesItAndSaysSo",
+    "Terra.Tests.FixZ.FixZCloudTests.TheNamedHeightUnit_ScalesTheHeights_AndNothingElse",
+    "Terra.Tests.FixZ.FixZCloudTests.FilesOfSeveralCoordinateSystemsInOneFolder_GiveOneClearBlock_ThatNamesTheGroups",
+    "Terra.Tests.FixZ.FixZCloudTests.AGeoTiffWithoutACoordinateSystem_TakesTheNamedOne_AndSaysItWasAssumed"
+   ]
+  },
+  {
+   "id": "FFIXZ-10",
+   "module": "FIX-Z",
+   "feature": "Suggest from the data: the registry systems in which the numbers land inside their area of use and within 100 km of the place, nearest first, with the unit; any place on Earth; never applied silently",
+   "tests": [
+    "Terra.Tests.FixZ.FixZSuggestTests.NumbersInFeetAreNotSuggestedAsMetres_AndTheOtherWayRound",
+    "Terra.Tests.FixZ.FixZSuggestTests.ANearbyButWrongPlace_DoesNotSuggestASystemThatLandsFarAway",
+    "Terra.Tests.FixZ.FixZSuggestTests.WithoutAPlace_TheSuggestionsStillLandInsideTheirOwnAreaOfUse_AndSaySoByHavingNoDistance",
+    "Terra.Tests.FixZ.FixZSuggestTests.Nonsense_GivesNoSuggestionAndNoException",
+    "Terra.Tests.FixZ.FixZSuggestTests.TheVerticalUnitNames_AreReadInAnyCase",
+    "Terra.Tests.FixZ.FixZSuggestTests.TheDefaultUnitOfTheHeights_IsTheOneOfTheHorizontalSystem_AndAnEmptyNameIsNoUnit"
+   ]
+  },
+  {
+   "id": "FFIXZ-11",
+   "module": "FIX-Z",
+   "feature": "The chooser's search finds a system by name, code, country, state or zone with the unit stated, the ones covering the place first",
+   "tests": [
+    "Terra.Tests.FixZ.FixZSearchTests.TheSearchFindsTheSystem_ByNameCodeCountryStateOrZone_AndStatesTheUnit",
+    "Terra.Tests.FixZ.FixZSearchTests.WithAPlace_TheSystemsThatCoverItComeFirst",
+    "Terra.Tests.FixZ.FixZSearchTests.NothingTypedGivesNothing_AndNonsenseGivesNothing"
+   ]
+  },
+  {
+   "id": "FFIXZ-12",
+   "module": "FIX-Z",
+   "feature": "The queue behind Add files / Add folder lets go of its busy flag whatever the result does, and Cancel clears it",
+   "tests": [
+    "Terra.Tests.FixZ.FixZIntakeTests.TheBusyFlag_IsLetGo_EvenWhenShowingTheResultThrows_AndTheNextInputIsRead",
+    "Terra.Tests.FixZ.FixZIntakeTests.WithoutAHandler_TheExceptionIsThrownAgain_AfterTheFlagIsClear",
+    "Terra.Tests.FixZ.FixZIntakeTests.CancelForgetsTheWaitingInputsAndReleasesTheOneBeingRead"
+   ]
+  },
+  {
+   "id": "FFIXZ-13",
+   "module": "FIX-Z",
+   "feature": "The naming of a coordinate system is written into the job (the values the command line sets), read back, merged into a rebuilt job; the heights choices map to the job values",
+   "tests": [
+    "Terra.Tests.FixZ.FixZIntakeTests.NamingASystem_GoesIntoTheJob_ThroughTheThreeValuesTheCommandLineSets_AndComesBack",
+    "Terra.Tests.FixZ.FixZIntakeTests.TheHeightsChoices_MapToTheJobValues_AndBack"
+   ]
+  },
+  {
+   "id": "FFIXZ-14",
+   "module": "FIX-Z",
+   "feature": "The wizard is wired to the data lines on both pages, the fallback details of the check, the chooser, immediate feedback, Esc, and every new string has English and French",
+   "tests": [
+    "Terra.Tests.FixZ.FixZIntakeTests.TheWizardShowsEveryFile_ThroughTheDataLines_OnBothPages",
+    "Terra.Tests.FixZ.FixZIntakeTests.TheWizardNeverLeavesTheBusyFlagSet_AndStopsOnEscape",
+    "Terra.Tests.FixZ.FixZIntakeTests.TheWizardGivesFeedbackAtOnce_AndAChooserForTheCoordinateSystem",
+    "Terra.Tests.FixZ.FixZIntakeTests.AllTheNewStringsHaveEnglishAndFrench"
+   ]
+  },
+  {
+   "id": "FFIXZ-15",
+   "module": "FIX-Z",
+   "feature": "Command-line parity: audit and build take --crs and --vertical-unit, a bad value is refused with a sentence, crs suggest lists the suggestions",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCliTests.AuditBlocksWithoutTheOption_AndPassesTheCrsWithIt_AndNamesTheUnit",
+    "Terra.Tests.FixZ.FixZCliTests.ABadSystemOrUnit_IsRefusedWithASentence_NotIgnored",
+    "Terra.Tests.FixZ.FixZCliTests.BuildReadsTheSameOptions_IntoTheSourcesOfTheJob",
+    "Terra.Tests.FixZ.FixZCliTests.CrsSuggest_ListsTheSystemsForAFileWithoutOne_AndNeverAppliesAnything"
+   ]
+  },
+  {
+   "id": "FFIXZ-16",
+   "module": "FIX-Z",
+   "feature": "Fix round Z is recorded: the round document, the owner-run steps CO-98 to CO-100 in both languages, the manual, the provenance and hashes of the test data, the traceability rows",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDocsTests.TheRoundDocumentNamesEveryFindingAndTheTraceabilityRowsNameEveryTestOfTheRound",
+    "Terra.Tests.FixZ.FixZDocsTests.TheOwnerRunStepsCo98ToCo100_AreInBothLanguages_WithTheirTwoPartsEach",
+    "Terra.Tests.FixZ.FixZDocsTests.TheManualAndTheTestDataSaySWhatTheDataListDoes"
+   ]
   }
  ]
 }
