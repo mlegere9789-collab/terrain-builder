@@ -677,7 +677,7 @@ public sealed class Jp2ElevationSource : IElevationSource, IDisposable
 		d.Fill(Info.NoData);
 		GridWindow win = w.Intersect(Info.Full);
 		if (win.IsEmpty) return;
-		long maxCells = 16L * 1000 * 1000;
+		long maxCells = 4L * 1000 * 1000;
 		int stripRows = (int)Math.Max(1, Math.Min(win.Rows, maxCells / Math.Max(1, win.Cols)));
 		for (int r = 0; r < win.Rows; r += stripRows)
 		{
