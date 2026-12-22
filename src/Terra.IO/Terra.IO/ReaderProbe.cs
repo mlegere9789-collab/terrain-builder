@@ -10,11 +10,12 @@ namespace Terra.IO;
 
 public static class ReaderProbe
 {
-	public const string TutorialGridSha256 = "63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1";
+	/// <summary>SHA-256 of the node values (32-bit floats, row by row) of the SYNTHETIC tutorial tile Synthetic_UTM35S_metres.tif that the plug-in carries for its self-test.</summary>
+	public const string TutorialGridSha256 = "92a9d0d298dfd3e092d4fe86348cbc77042b5e72b534a4c2ce0bba80537c0906";
 
-	public const int TutorialCols = 601;
+	public const int TutorialCols = 120;
 
-	public const int TutorialRows = 601;
+	public const int TutorialRows = 120;
 
 	public const string CopcPointsSha256 = "560c0cf6ffe6f22ce889b359540bba65bb3fe0060bc2cb08a0ea40cfe8f4813f";
 
@@ -44,8 +45,8 @@ public static class ReaderProbe
 				incrementalHash.AppendData(bytes);
 			}
 			string text = Compat.ToHexString(incrementalHash.GetHashAndReset()).ToLowerInvariant();
-			bool flag = text == "63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1" && info.Cols == 601 && info.Rows == 601;
-			return new ReaderProbeResult("R-06 GeoTIFF reader", flag, System.FormattableString.Invariant($"{info.Cols} x {info.Rows} nodes at {info.Step:0.###} m, {info.Horizontal} {info.Vertical}; node checksum {(flag ? (text.Substring(0, 16) + "...") : text)} {(flag ? "equals" : "DIFFERS from")} the one of the headless test suite ({"63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1".Substring(0, Math.Min(16, "63997c18ef4f33251313e4d5e47a30674a0886fd252c18f97d7b92dae34386a1".Length))}...)"), stopwatch.Elapsed.TotalSeconds);
+			bool flag = text == TutorialGridSha256 && info.Cols == TutorialCols && info.Rows == TutorialRows;
+			return new ReaderProbeResult("R-06 GeoTIFF reader", flag, System.FormattableString.Invariant($"{info.Cols} x {info.Rows} nodes at {info.Step:0.###} m, {info.Horizontal} {info.Vertical}; node checksum {(flag ? (text.Substring(0, 16) + "...") : text)} {(flag ? "equals" : "DIFFERS from")} the one of the headless test suite ({TutorialGridSha256.Substring(0, Math.Min(16, TutorialGridSha256.Length))}...)"), stopwatch.Elapsed.TotalSeconds);
 		}
 		catch (Exception ex) when (((ex is TerraException || ex is IOException || ex is InvalidDataException || ex is NotSupportedException) ? 1 : 0) != 0)
 		{

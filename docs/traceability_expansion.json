@@ -2166,7 +2166,7 @@
    "tests": [
     "Terra.Tests.AnyPlace.PlaceParserTests.RejectsNonsense",
     "Terra.Tests.AnyPlace.PlaceParserTests.PlaceNames",
-    "Terra.Tests.AnyPlace.PlaceParserTests.AmbiguousNameTakesLargestAndSaysSo",
+    "Terra.Tests.AnyPlace.PlaceParserTests.AmbiguousNameAsksWhichOneAndNeverTakesTheLargest",
     "Terra.Tests.AnyPlace.PlaceParserTests.UnknownPlaceIsAnErrorNotAGuess",
     "Terra.Tests.AnyPlace.PlaceParserTests.DescribeIsLocalised",
     "Terra.Tests.AnyPlace.PlaceParserTests.ErrorMessagesAreLocalised"

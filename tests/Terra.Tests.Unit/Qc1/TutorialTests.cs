@@ -13,15 +13,16 @@ using Xunit;
 
 namespace Terra.Tests.Qc1;
 
-/// <summary>QC-1 N-17: the tutorial has examples that work anywhere. The two synthetic tiles are invented (tools/tutorial/gen_synthetic_tiles.py), labelled so, in other coordinate-system families than the real example.</summary>
+/// <summary>QC-1 N-17: the tutorial has examples that work anywhere. The two synthetic tiles are invented (tools/tutorial/gen_synthetic_tiles.py), labelled so, in two different coordinate-system families. Fix round Y: they are the only examples the product ships.</summary>
 public class TutorialTests
 {
 	[Fact]
-	public void TheCatalogHasTwoSyntheticExamplesInOtherCoordinateSystemFamiliesAndTheRealOne_AndNoPlaceIsTheDefault()
+	public void TheCatalogHasTwoSyntheticExamplesInTwoCoordinateSystemFamilies_AndNoPlaceIsTheDefault()
 	{
 		IReadOnlyList<TutorialEntry> all = TutorialCatalog.All;
-		Assert.Equal(3, all.Count);
+		Assert.Equal(2, all.Count);
 		Assert.Equal(2, all.Count(e => e.Synthetic));
+		Assert.DoesNotContain(all, e => e.Id == "Villa" || e.FileName.Contains("1027"));
 		Assert.True(TutorialCatalog.Default.Synthetic, "Enter takes a synthetic example: no country is the default");
 		Assert.Equal(all.Count, all.Select(e => e.Id).Distinct().Count());
 		foreach (TutorialEntry e in all)
@@ -32,15 +33,13 @@ public class TutorialTests
 		}
 		ProjectedCrs utm = (ProjectedCrs)CrsRegistry.Get(TutorialCatalog.Find("SyntheticMetres").Crs);
 		ProjectedCrs conic = (ProjectedCrs)CrsRegistry.Get(TutorialCatalog.Find("SyntheticAlbers").Crs);
-		ProjectedCrs real = (ProjectedCrs)CrsRegistry.Get(TutorialCatalog.Find("Villa").Crs);
 		Assert.Equal(1.0, utm.UnitToMetre, 12);
 		Assert.Equal(1.0, conic.UnitToMetre, 12);
 		Assert.True(utm.AreaOfUse[3] < 0.0 || utm.Name.Contains("35S"), "a southern-hemisphere UTM zone");
 		Assert.True(conic.AreaOfUse[3] < 0.0, "a southern-hemisphere conic grid");
-		Assert.Equal(3, new[] { utm.Projection.Method, conic.Projection.Method, real.Projection.Method }.Distinct().Count());   // three families: transverse Mercator, Albers conic, Lambert conic
 		Assert.NotEqual(utm.Projection.Method, conic.Projection.Method);   // transverse Mercator against Albers conic
 		Assert.Equal(TutorialCatalog.Default, TutorialCatalog.Find("nothing like it"));
-		Assert.False(TutorialCatalog.Find("Villa").Synthetic);
+		Assert.Equal(TutorialCatalog.Default, TutorialCatalog.Find("Villa"));   // the real example is gone: its old name is just an unknown name
 	}
 
 	[Fact]
@@ -52,16 +51,9 @@ public class TutorialTests
 		{
 			Assert.True(File.Exists(SourceTree.Path_("src/Terra.Plugin/" + e.EmbeddedName)), e.EmbeddedName + " is not in src/Terra.Plugin");
 			Assert.Contains("LogicalName=\"" + e.EmbeddedName + "\"", csproj);
-			if (e.Synthetic)
-			{
-				Assert.Contains("Terra.Tutorial.Synthetic_*.tif", package);
-			}
-			else
-			{
-				Assert.True(File.Exists(SourceTree.Path_("docs/recovered_1.0.0/tutorial/" + e.FileName)));
-			}
+			Assert.Contains("Terra.Tutorial.Synthetic_*.tif", package);
 		}
-		Assert.Contains("cp -r \"$R\"/tutorial", package);
+		Assert.DoesNotContain("cp -r \"$R\"/tutorial", package);   // nothing but the synthetic tiles and SYNTHETIC.txt goes into the tutorial folder of the package
 		Assert.Contains("tools/tutorial/SYNTHETIC.txt", package);
 		Assert.Contains("SYNTHETIC", SourceTree.Read("tools/tutorial/SYNTHETIC.txt"));
 		Assert.Equal(TutorialCatalog.All.Select(e => e.FileName).ToList(), TutorialCatalog.ShippedFiles.ToList());
@@ -153,10 +145,6 @@ public class TutorialTests
 				Assert.Equal("shipped", how2);
 				Assert.EndsWith(e.FileName, text2);
 			}
-			// the 1.0.0 signature still resolves the real example
-			string real = TutorialData.Resolve(Path.Combine(root, "plugin"), () => null, Path.Combine(root, "tmp"), out string how3);
-			Assert.Equal("shipped", how3);
-			Assert.EndsWith(TutorialData.FileName, real);
 		}
 		finally
 		{
@@ -215,19 +203,12 @@ public class TutorialTests
 					Assert.True(t.ContainsKey(e.StepPrefix + n) && t[e.StepPrefix + n].Length > 30, lang + " " + e.StepPrefix + n);
 				}
 				string word = lang == "en" ? "SYNTHETIC" : "SYNTHÉTIQUE";
-				if (e.Synthetic)
-				{
-					Assert.Contains(word, t[e.ChoiceKey], StringComparison.Ordinal);
-					Assert.Contains(word, t[e.StepPrefix + "1"], StringComparison.Ordinal);
-					Assert.Contains(word, t[e.StepPrefix + "6"], StringComparison.Ordinal);
-				}
-				else
-				{
-					Assert.DoesNotContain(word, t[e.ChoiceKey], StringComparison.Ordinal);
-				}
+				Assert.Contains(word, t[e.ChoiceKey], StringComparison.Ordinal);
+				Assert.Contains(word, t[e.StepPrefix + "1"], StringComparison.Ordinal);
+				Assert.Contains(word, t[e.StepPrefix + "6"], StringComparison.Ordinal);
 			}
 			// the option names are distinct inside the menu
-			Assert.Equal(3, TutorialCatalog.All.Select(e => OptionNames.Compact(t[e.ChoiceKey + ".opt"])).Distinct().Count());
+			Assert.Equal(2, TutorialCatalog.All.Select(e => OptionNames.Compact(t[e.ChoiceKey + ".opt"])).Distinct().Count());
 			Assert.Contains(OptionNames.Compact(t[TutorialCatalog.Default.ChoiceKey + ".opt"]), t["tutorial.choose"]);
 			Assert.Contains("tutorial.choose", t.Keys);
 		}
@@ -242,7 +223,8 @@ public class TutorialTests
 		Assert.Contains("return TutorialCatalog.Default;", src);
 		Assert.Contains("StepText(entry,", src);
 		Assert.DoesNotContain("1059242", src);   // no France numbers in the command any more
-		Assert.DoesNotContain("E-1027", src.Replace("E-1027_MNT_300m.tif", ""));
+		Assert.DoesNotContain("E-1027", src);
+		Assert.DoesNotContain("Villa", src);
 	}
 
 	// ---------------------------------------------------------------- N-20: no repository path and no "the plan" in what people read

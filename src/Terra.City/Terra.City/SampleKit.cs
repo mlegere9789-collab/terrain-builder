@@ -15,7 +15,7 @@ public sealed class SampleItem
 	/// <summary>The path inside the folder of samples, with "/" as separator.</summary>
 	public string Path = "";
 
-	/// <summary>True when the data is invented for the samples (everything except the real COPC file and the real tutorial tile).</summary>
+	/// <summary>True when the data is invented for the samples (all of it is: the samples hold no real data).</summary>
 	public bool Synthetic = true;
 
 	public string En = "";
@@ -28,16 +28,13 @@ public sealed class SampleItem
 
 /// <summary>
 /// The sample data of Terrain Builder, written to a folder by <c>terra sample</c> (QC12-07): the files that a person with no data of their own needs for the steps of docs/RHINO_VERIFICATION.md that name a special case
-/// (two tiles with a gap, a seam, two coordinate systems, a coordinate system in feet, heights in a stated height system, a surface with buildings, an old job file, LiDAR points of a city, a real COPC file).
-/// Everything is INVENTED (synthetic: a smooth surface and a scene of invented buildings) except the 73 KB COPC file, which is a real piece of IGN LiDAR HD data (France) that the plug-in carries for its self-test,
-/// and which states no coordinate system (the job written beside it names EPSG:2154). Deterministic: the same bytes every time.
+/// (two tiles with a gap, a seam, two coordinate systems, a coordinate system in feet, heights in a stated height system, a surface with buildings, an old job file, LiDAR points of a city).
+/// Everything is INVENTED (synthetic: a smooth surface and a scene of invented buildings); there is no real data in the samples. Deterministic: the same bytes every time.
 /// </summary>
 public static class SampleKit
 {
 	/// <summary>The places of the synthetic city LiDAR files (labelled fixtures of the test matrix: one per continent and kind of system).</summary>
 	public static readonly string[] CityPlaces = { "nl-utrecht", "cl-valparaiso", "ke-nairobi", "jp-kyoto", "us-austin" };
-
-	private const string CopcName = "Terra.Probe.copc_small.copc.laz";
 
 	private static readonly string[] TutorialNames = { "Synthetic_UTM35S_metres.tif", "Synthetic_Albers_metres.tif" };
 
@@ -58,8 +55,6 @@ public static class SampleKit
 			new SampleItem { Path = "surface-with-buildings/Synthetic_UTM35S_metres.tif", En = "A surface model with three invented buildings (5, 8 and 11 m) standing out of the ground as steps (EPSG:32735).", Fr = "Un modèle de surface avec trois bâtiments inventés (5, 8 et 11 m) qui sortent du sol en marches (EPSG:32735).", Steps = "CO-92, CO-8" },
 			new SampleItem { Path = "surface-with-buildings/Synthetic_Albers_metres.tif", En = "The same kind of surface on an Albers equal-area grid (EPSG:3577): a place in Australia, for the height methods of CO-71.", Fr = "Le même genre de surface sur une grille conique équivalente d'Albers (EPSG:3577) : un lieu d'Australie, pour les méthodes de hauteurs de CO-71.", Steps = "CO-71, CO-8" },
 			new SampleItem { Path = "old-job/old-height-mode.terrajob", En = "A job file as an earlier version wrote it (the height mode is called Ign69ToEllipsoidal): open it with terra build.", Fr = "Un fichier de projet tel qu'une version antérieure l'écrivait (le mode de hauteur s'appelle Ign69ToEllipsoidal) : ouvrez-le avec terra build.", Steps = "CO-90" },
-			new SampleItem { Path = "real-lidar-france/sample-copc.copc.laz", Synthetic = false, En = "REAL LiDAR: 4,600 points on 128 m of a coast in France (IGN LiDAR HD, Licence Ouverte); the file states no coordinate system.", Fr = "LiDAR RÉEL : 4 600 points sur 128 m d'une côte de France (IGN LiDAR HD, Licence Ouverte) ; le fichier n'indique aucun système de coordonnées.", Steps = "CY-1, CO-81" },
-			new SampleItem { Path = "real-lidar-france/sample-copc.terrajob", Synthetic = false, En = "A job for that file that names EPSG:2154 (Lambert-93), the system of the data.", Fr = "Un projet pour ce fichier qui nomme EPSG:2154 (Lambert-93), le système des données.", Steps = "CY-1, CO-81" },
 			new SampleItem { Path = "README.txt", En = "This list.", Fr = "Cette liste.", Steps = "" }
 		};
 		if (cities)
@@ -71,12 +66,6 @@ public static class SampleKit
 			}
 		}
 		return l;
-	}
-
-	/// <summary>The bytes of the real COPC file (an embedded resource of this library).</summary>
-	public static byte[] CopcBytes()
-	{
-		return Resource(CopcName);
 	}
 
 	private static byte[] Resource(string name)
@@ -169,15 +158,6 @@ public static class SampleKit
 		Directory.CreateDirectory(System.IO.Path.GetDirectoryName(P("old-job/old-height-mode.terrajob")));
 		File.WriteAllText(P("old-job/old-height-mode.terrajob"), json, new UTF8Encoding(false));
 		Done("old-job/old-height-mode.terrajob");
-		// the real COPC and its job
-		Directory.CreateDirectory(System.IO.Path.GetDirectoryName(P("real-lidar-france/sample-copc.copc.laz")));
-		File.WriteAllBytes(P("real-lidar-france/sample-copc.copc.laz"), CopcBytes());
-		Done("real-lidar-france/sample-copc.copc.laz");
-		Job real = new Job();
-		real.Sources.Add(new JobSource { Path = P("real-lidar-france/sample-copc.copc.laz") });
-		real.Place.Crs = "EPSG:2154";
-		File.WriteAllText(P("real-lidar-france/sample-copc.terrajob"), real.ToJson(), new UTF8Encoding(false));
-		Done("real-lidar-france/sample-copc.terrajob");
 		if (cities)
 		{
 			foreach (string id in CityPlaces)
@@ -214,12 +194,12 @@ public static class SampleKit
 		sb.AppendLine(french ? "Données d'exemple de Terrain Builder" : "Terrain Builder sample data");
 		sb.AppendLine();
 		sb.AppendLine(french
-			? "Tout est INVENTÉ (des surfaces lisses et des villes d'immeubles inventés : ce ne sont pas de vrais lieux) sauf un fichier : real-lidar-france/sample-copc.copc.laz, un vrai morceau de LiDAR HD de l'IGN (France, Licence Ouverte), livré avec le plug-in. Rien ici ne sert à autre chose qu'aux essais de docs/RHINO_VERIFICATION.fr.md ; pour votre propre lieu, utilisez vos données."
-			: "Everything is INVENTED (smooth surfaces and cities of invented buildings: they are not real places) except one file: real-lidar-france/sample-copc.copc.laz, a real piece of IGN LiDAR HD (France, Licence Ouverte) that ships with the plug-in. Nothing here is for anything but the tests of docs/RHINO_VERIFICATION.md; for your own place use your own data.");
+			? "Tout est INVENTÉ (des surfaces lisses et des villes d'immeubles inventés : ce ne sont pas de vrais lieux). Rien ici ne sert à autre chose qu'aux essais de docs/RHINO_VERIFICATION.fr.md ; pour votre propre lieu, utilisez vos données."
+			: "Everything is INVENTED (smooth surfaces and cities of invented buildings: they are not real places). Nothing here is for anything but the tests of docs/RHINO_VERIFICATION.md; for your own place use your own data.");
 		sb.AppendLine();
 		foreach (SampleItem it in Items(cities))
 		{
-			sb.Append(it.Path).Append(it.Synthetic ? "" : (french ? "   [RÉEL]" : "   [REAL]")).AppendLine(it.Steps.Length > 0 ? "   (" + it.Steps + ")" : "");
+			sb.Append(it.Path).AppendLine(it.Steps.Length > 0 ? "   (" + it.Steps + ")" : "");
 			sb.Append("    ").AppendLine(french ? it.Fr : it.En);
 		}
 		return sb.ToString();

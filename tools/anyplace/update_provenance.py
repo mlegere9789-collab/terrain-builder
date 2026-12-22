@@ -3,13 +3,14 @@
 import hashlib, os, re, sys
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 data = os.path.join(root, "src", "Terra.AnyPlace", "Data")
-files = ["providers.json", "countries.txt", "gazetteer.txt", "country_outlines.json.gz"]
+files = ["providers.json", "countries.txt", "gazetteer.txt", "regions.txt", "country_outlines.json.gz"]
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 src = {
  "providers.json": ("compiled for this plug-in from each provider's public documentation (see THIRD-PARTY-NOTICES.AnyPlace.md); generated from tools/anyplace data tables", "facts; not copyrightable (each record names the provider's own licence)"),
  "countries.txt": ("compiled from ISO 3166-1 codes and common names (English, French)", "facts; not copyrightable"),
- "gazetteer.txt": ("compiled from public geographic knowledge: town centres to about 0.01 degree", "facts; not copyrightable"),
+ "gazetteer.txt": ("about 360 hand-made rows (cities and landmarks, public geographic knowledge) and about 4,900 rows of GeoNames cities15000 (https://www.geonames.org) read from the PyPI wheel geonamescache 3.0.2 (SHA-256 b830e8942f2d58c7e68782dcf4dff2ffe8c4104a35ee881ed1ad4023cefcdba4; the wheel's code is MIT), fetched 2026-12-22, selected and written by tools/gazetteer/build_gazetteer.py; centres of towns to about 0.01 degree", "GeoNames data: Creative Commons Attribution 4.0 (credit: GeoNames, https://www.geonames.org); the hand-made rows are facts, not copyrightable"),
+ "regions.txt": ("the first-level regions of the United States (states and DC), Canada, Australia and the United Kingdom (nations) with their usual short forms; compiled from ISO 3166-2 codes and common names", "facts; not copyrightable"),
  "country_outlines.json.gz": ("Natural Earth 1:50m Admin 0 - Countries, https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson (source file SHA-256 3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb), fetched 2026-12-20, simplified by tools/anyplace/make_country_outlines.py", "public domain (Natural Earth); credit: Made with Natural Earth"),
 }
 lines = ["## Terra.AnyPlace (any place on Earth)", "",

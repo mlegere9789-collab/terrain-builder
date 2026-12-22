@@ -19,25 +19,6 @@ public enum PlaceKind
 	Online
 }
 
-/// <summary>One of several places a typed name can mean: the place, how to say it in full, and what to type to name exactly this one.</summary>
-public sealed class PlaceChoice
-{
-	public PlaceFix Fix { get; }
-
-	/// <summary>"Portland, Maine, United States".</summary>
-	public string Display { get; }
-
-	/// <summary>"Portland, ME".</summary>
-	public string Typed { get; }
-
-	public PlaceChoice(PlaceFix fix, string display, string typed)
-	{
-		Fix = fix;
-		Display = display;
-		Typed = typed;
-	}
-}
-
 /// <summary>A place on Earth (WGS 84 longitude/latitude) with how it was found and how exact it is.</summary>
 public sealed class PlaceFix
 {
@@ -61,8 +42,12 @@ public sealed class PlaceFix
 	/// <summary>Other places with the same name, best first (empty when the name was unique or the text was a coordinate).</summary>
 	public IReadOnlyList<PlaceFix> Alternatives { get; }
 
-	public PlaceFix(double lat, double lon, PlaceKind kind, string label, double accuracyM, string country = "", IReadOnlyList<Msg> warnings = null, IReadOnlyList<PlaceFix> alternatives = null)
+	/// <summary>The place in full as a person says it ("Portland, Oregon, United States"); "" for a coordinate or a place found online (its label is then the full name).</summary>
+	public string FullName { get; }
+
+	public PlaceFix(double lat, double lon, PlaceKind kind, string label, double accuracyM, string country = "", IReadOnlyList<Msg> warnings = null, IReadOnlyList<PlaceFix> alternatives = null, string fullName = "")
 	{
+		FullName = fullName ?? "";
 		Lat = lat;
 		Lon = lon;
 		Kind = kind;
@@ -75,7 +60,7 @@ public sealed class PlaceFix
 
 	public PlaceFix With(IReadOnlyList<Msg> warnings, IReadOnlyList<PlaceFix> alternatives)
 	{
-		return new PlaceFix(Lat, Lon, Kind, Label, AccuracyM, Country, warnings, alternatives);
+		return new PlaceFix(Lat, Lon, Kind, Label, AccuracyM, Country, warnings, alternatives, FullName);
 	}
 
 	/// <summary>One line for the user: what was found, where, how exact. English or French.</summary>

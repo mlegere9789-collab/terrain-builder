@@ -11,7 +11,7 @@ Each row is a place (a labelled test case, not a default): the map zone the plug
 | Nairobi, Kenya | -1.2921, 36.8219 | 37M | EPSG:32737 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
 | Kyoto, Japan | 35.0116, 135.7681 | 53S | EPSG:32653 | world: xx-opentopography-lidar | jp-gsi-dem (+10) | jp-plateau (+4) | world: xx-sentinel2-aws |
 | Bern, Switzerland | 46.9481, 7.4474 | 32T | EPSG:32632 | ch-swisstopo-surface3d-pointcloud (+1) | ch-swisstopo-swissalti3d (+11) | ch-swisstopo-swissbuildings3d (+3) | ch-swisstopo-swissimage (+1) |
-| Austin, United States | 30.2672, -97.7431 | 14R | EPSG:32614 | us-usgs-3dep-ept (+2) | us-usgs-3dep-dem1m (+12) | us-ms-buildings (+4) | us-naip (+1) |
+| Austin, TX | 30.2672, -97.7431 | 14R | EPSG:32614 | us-usgs-3dep-ept (+2) | us-usgs-3dep-dem1m (+12) | us-ms-buildings (+4) | us-naip (+1) |
 | Paris, France | 48.8566, 2.3522 | 31U | EPSG:32631 | fr-ign-lidarhd (+1) | fr-ign-lidarhd-mnt (+11) | fr-ign-bdtopo (+3) | fr-ign-orthohr (+1) |
 | Edinburgh, United Kingdom | 55.9533, -3.1883 | 30U | EPSG:32630 | gb-scotland-lidar-phase-1-laz (+1) | gb-scotland-lidar-phase-3-dtm (+13) | gb-os-openmap-local (+3) | world: xx-sentinel2-aws |
 | Munich, Germany | 48.1351, 11.582 | 32U | EPSG:32632 | de-by-opengeodata (+1) | de-by-opengeodata (+11) | de-bkg-lod2 (+3) | world: xx-sentinel2-aws |

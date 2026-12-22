@@ -101,7 +101,7 @@ public class PlaceResolverTests
 	[InlineData("Valparaíso, Chile", "CL", "EPSG:32719", "cl-ciren-lidar")]
 	[InlineData("Nairobi, Kenya", "KE", "EPSG:32737", "xx-copernicus-glo30")]
 	[InlineData("Kyoto, Japan", "JP", "EPSG:32653", "jp-gsi-dem")]
-	[InlineData("Austin, United States", "US", "EPSG:32614", "us-usgs-3dep-dem1m")]
+	[InlineData("Austin, TX", "US", "EPSG:32614", "us-usgs-3dep-dem1m")]
 	public void PlansNameCountryZoneAndSources(string text, string country, string crs, string firstDem)
 	{
 		PlacePlan plan = PlacePlan.For(PlaceParser.Parse(text), 500);

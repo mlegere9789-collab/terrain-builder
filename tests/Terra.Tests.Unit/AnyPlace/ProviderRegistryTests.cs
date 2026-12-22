@@ -217,7 +217,7 @@ public class ProviderRegistryTests
 	[Fact]
 	public void GazetteerIsConsistent()
 	{
-		Assert.True(Gazetteer.All.Count >= 300);
+		Assert.True(Gazetteer.All.Count >= 4000);
 		foreach (GazetteerPlace p in Gazetteer.All)
 		{
 			Assert.InRange(p.Lat, -90.0, 90.0);
@@ -225,7 +225,8 @@ public class ProviderRegistryTests
 			Assert.InRange(p.Rank, 1, 5);
 			Assert.NotNull(Countries.ByIso2(p.Iso2));
 		}
-		Assert.Equal(Gazetteer.All.Count, Gazetteer.All.Select(p => p.Name + "|" + p.Iso2).Distinct().Count());
+		// the same name may be listed twice in a country (Springfield, Richmond): then the region or the position tells the two apart
+		Assert.Equal(Gazetteer.All.Count, Gazetteer.All.Select(p => p.Name + "|" + p.Iso2 + "|" + p.Region + "|" + p.Lat.ToString("F4", System.Globalization.CultureInfo.InvariantCulture) + "|" + p.Lon.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)).Distinct().Count());
 		// the place falls inside the coverage of its own country's national providers (catches a swapped latitude/longitude or sign)
 		foreach (GazetteerPlace p in Gazetteer.All)
 		{

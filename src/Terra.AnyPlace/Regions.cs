@@ -72,7 +72,7 @@ public static class Regions
 		return d;
 	}
 
-	/// <summary>Every region a text can mean: "wa" is Washington and Western Australia, "ma" Massachusetts, "ne" Nebraska.</summary>
+	/// <summary>Every region a text can mean: a code such as "wa" is a US state and an Australian one, "ne" a US state only.</summary>
 	public static IReadOnlyList<Region> Lookup(string text)
 	{
 		List<Region> l;

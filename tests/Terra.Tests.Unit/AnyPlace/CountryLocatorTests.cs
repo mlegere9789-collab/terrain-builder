@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Terra.AnyPlace;
 using Xunit;
@@ -37,10 +38,26 @@ public class CountryLocatorTests
 		Assert.Equal(iso, CountryLocator.Locate(lat, lon));
 	}
 
+	private static bool NearOwnCountry(GazetteerPlace p, string[] same)
+	{
+		foreach (double dLat in new[] { -0.15, 0.0, 0.15 })
+		{
+			foreach (double dLon in new[] { -0.15, 0.0, 0.15 })
+			{
+				if (same.Contains(CountryLocator.Locate(p.Lat + dLat, p.Lon + dLon)))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	[Fact]
 	public void EveryGazetteerPlaceIsInItsCountryOrWithinTheCoastTolerance()
 	{
 		int checkedPlaces = 0;
+		List<string> misplaced = new List<string>();
 		foreach (GazetteerPlace p in Gazetteer.All)
 		{
 			string iso = CountryLocator.Locate(p.Lat, p.Lon);
@@ -54,9 +71,25 @@ public class CountryLocatorTests
 			{
 				same = new[] { p.Iso2, "FR" };
 			}
-			if (p.Iso2 == "PR" || p.Iso2 == "GU")
+			if (p.Iso2 == "PR" || p.Iso2 == "GU" || p.Iso2 == "VI" || p.Iso2 == "AS" || p.Iso2 == "MP")
 			{
 				same = new[] { p.Iso2, "US" };
+			}
+			if (p.Iso2 == "CC" || p.Iso2 == "CX" || p.Iso2 == "NF" || p.Iso2 == "HM")
+			{
+				same = new[] { p.Iso2, "AU" }; // territories of Australia
+			}
+			if (p.Iso2 == "TK" || p.Iso2 == "CK" || p.Iso2 == "NU")
+			{
+				same = new[] { p.Iso2, "NZ" };
+			}
+			if (p.Iso2 == "AW" || p.Iso2 == "CW" || p.Iso2 == "SX" || p.Iso2 == "BQ")
+			{
+				same = new[] { p.Iso2, "NL" };
+			}
+			if (p.Iso2 == "KY" || p.Iso2 == "BM" || p.Iso2 == "VG" || p.Iso2 == "AI" || p.Iso2 == "MS" || p.Iso2 == "TC" || p.Iso2 == "FK" || p.Iso2 == "IM" || p.Iso2 == "JE" || p.Iso2 == "GG" || p.Iso2 == "SH")
+			{
+				same = new[] { p.Iso2, "GB" };
 			}
 			if (p.Iso2 == "HK" || p.Iso2 == "MO")
 			{
@@ -74,9 +107,15 @@ public class CountryLocatorTests
 			{
 				continue; // on a disputed or shared border: either side is right
 			}
-			Assert.True(same.Contains(iso) || iso == "", p.Name + " (" + p.Iso2 + ") located in " + iso);
+			// the outlines are quantised to about 1 km: a town on a border (Sault Ste. Marie, Windsor, Detroit) or on a coast may fall on the other side; it must be within 0.15 degrees of its own country
+			bool near = same.Contains(iso) || iso == "" || NearOwnCountry(p, same);
+			if (!near)
+			{
+				misplaced.Add(p.Name + " (" + p.Iso2 + ") located in " + iso);
+			}
 			checkedPlaces++;
 		}
+		Assert.True(misplaced.Count == 0, string.Join("; ", misplaced));
 		Assert.True(checkedPlaces >= 300);
 	}
 

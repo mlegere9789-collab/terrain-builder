@@ -294,7 +294,7 @@ public class PlaceParserTests
 	[InlineData("Bern, Switzerland", "CH")]
 	[InlineData("Berne, Suisse", "CH")]
 	[InlineData("Austin, Texas, USA", "US")]
-	[InlineData("Austin (United States)", "US")]
+	[InlineData("Austin (Texas, United States)", "US")]
 	[InlineData("Londres", "GB")]
 	[InlineData("Pékin, Chine", "CN")]
 	[InlineData("São Paulo, Brazil", "BR")]
@@ -309,12 +309,13 @@ public class PlaceParserTests
 	}
 
 	[Fact]
-	public void AmbiguousNameTakesLargestAndSaysSo()
+	public void AmbiguousNameAsksWhichOneAndNeverTakesTheLargest()
 	{
-		PlaceFix f = P("San José");
-		Assert.NotEmpty(f.Warnings);
-		Assert.Equal("W1042", f.Warnings[0].Code);
-		Assert.NotEmpty(f.Alternatives);
+		PlaceFix f;
+		Msg e;
+		Assert.False(PlaceParser.TryParse("San José", out f, out e));
+		Assert.Equal("E1410", e.Code);
+		Assert.True(PlaceParser.Choices("San José").Count >= 2);
 		PlaceFix g = P("San José, Costa Rica");
 		Assert.Empty(g.Warnings);
 		Assert.Equal("CR", g.Country);

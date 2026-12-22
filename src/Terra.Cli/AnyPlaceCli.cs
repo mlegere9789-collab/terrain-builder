@@ -39,6 +39,11 @@ internal static class AnyPlaceCli
 		catch (TerraException ex)
 		{
 			Console.Error.WriteLine(ex.Msg.ToString());
+			if (ex.Msg.Code == "E1041" && !Flag(a, "--online"))
+			{
+				// the message says "tick Online place search": the command line has no box
+				Console.Error.WriteLine(Localization.T("cli.place.online"));
+			}
 			return 2;
 		}
 	}

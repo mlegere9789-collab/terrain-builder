@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Linq;
 using Terra.Core;
 
 namespace Terra.AnyPlace;
@@ -9,7 +10,7 @@ public static class AnyPlaceMessages
 	/// <summary>The position or place text could not be understood.</summary>
 	public static Msg E1040(string text)
 	{
-		return new Msg("E1040", Severity.Block, "The place or position could not be understood.", text, "Type a place such as \"Utrecht, Netherlands\", coordinates such as 52.0907, 5.1214, a UTM position such as 31U 500000 5770000, an MGRS grid reference or a plus code.");
+		return new Msg("E1040", Severity.Block, "This is not a place or position I can read.", text, "Try \"City, State\" or \"City, Country\", or coordinates such as 52.0907, 5.1214.");
 	}
 
 	/// <summary>The name is not in the built-in list. Short on purpose: it is shown in the panel's Where? box.</summary>
@@ -22,20 +23,16 @@ public static class AnyPlaceMessages
 		return new Msg("E1041", Severity.Block, "I do not know \"" + name + "\" offline.", "", "Try \"City, Country\", coordinates, or tick Online place search (it sends only the name you typed to the place service).");
 	}
 
-	/// <summary>Several places of the built-in list fit what was typed: the person chooses (nothing is guessed).</summary>
-	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<GazetteerPlace> places)
+	/// <summary>Information, not a question: the typed name also names other places of the list; the most populous one was taken.</summary>
+	public static Msg I1410(System.Collections.Generic.IReadOnlyList<string> others)
 	{
-		const int Shown = 6;
-		System.Collections.Generic.List<string> lines = new System.Collections.Generic.List<string>();
-		for (int i = 0; i < places.Count && i < Shown; i++)
+		const int Shown = 5;
+		string list = string.Join("; ", others.Take(Shown));
+		if (others.Count > Shown)
 		{
-			lines.Add(places[i].DisplayName + " (" + places[i].TypedForm + ")");
+			list += "; and " + (others.Count - Shown).ToString(CultureInfo.InvariantCulture) + " more";
 		}
-		if (places.Count > Shown)
-		{
-			lines.Add("and " + (places.Count - Shown).ToString(CultureInfo.InvariantCulture) + " more");
-		}
-		return new Msg("E1410", Severity.Block, "Which one? Several places are called \"" + typed + "\".", string.Join("; ", lines), "Type the state or country too, for example \"" + places[0].TypedForm + "\".");
+		return new Msg("I1410", Severity.Info, "Other places with this name: " + list + " (type one of these to use it).", "", "");
 	}
 
 	/// <summary>More than one place has this name.</summary>

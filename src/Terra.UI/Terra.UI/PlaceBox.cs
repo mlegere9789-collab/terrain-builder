@@ -164,7 +164,7 @@ public sealed class PlaceBox : Panel
 				}
 				catch (TerraException ex)
 				{
-					error = ex.Msg.ToString();
+					error = PlaceAnswer.Failure(ex.Msg, Loc.French);
 				}
 			}
 			if (fix == null)
@@ -176,22 +176,28 @@ public sealed class PlaceBox : Panel
 				_auto.Visible = false;
 				return;
 			}
-			_fix = fix;
-			double side = _side.Value;
-			_current = PlacePlan.For(fix, side);
-			_status.Text = Loc.F("place.found", fix.Describe(Loc.French)) + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
-			_plan.Text = _current.Describe(Loc.French);
-			bool noCrs = string.IsNullOrWhiteSpace(_host.KnownCrs);
-			_auto.Visible = noCrs;
-			_auto.Text = Loc.F("place.autozone", _current.AutoCrs.Epsg);
-			_auto.Checked = false;
-			_use.Enabled = true;
+			Show(fix);
 		}
 		finally
 		{
 			_busy = false;
 			_go.Enabled = true;
 		}
+	}
+
+	/// <summary>What was understood: the line, the data listed for it, the choice of map zone, the button that centres the area.</summary>
+	private void Show(PlaceFix fix)
+	{
+		_fix = fix;
+		double side = _side.Value;
+		_current = PlacePlan.For(fix, side);
+		_status.Text = Loc.F("place.found", _current.StatusLine(Loc.French)) + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
+		_plan.Text = _current.Describe(Loc.French);
+		bool noCrs = string.IsNullOrWhiteSpace(_host.KnownCrs);
+		_auto.Visible = noCrs;
+		_auto.Text = Loc.F("place.autozone", _current.AutoCrs.Epsg);
+		_auto.Checked = false;
+		_use.Enabled = true;
 	}
 
 	private void UseHere()

@@ -6,8 +6,8 @@ using System.Text.RegularExpressions;
 namespace Terra.AnyPlace;
 
 /// <summary>
-/// What a person types after a city name ("MA", "Massachusetts", "uk", "New South Wales", "USA"): every country and every region the text can
-/// mean. A place satisfies it when it is in one of them, so "ma" is Massachusetts (a Boston in Morocco does not exist) and "ca" is California or Canada.
+/// What a person types after a city name (a two-letter state code, a state or province name, a country name or code): every country and every region the text can
+/// mean. A place satisfies it when it is in one of them, so a code that is both a state and a country asks for the place that exists in one of the two.
 /// </summary>
 internal sealed class PlaceQualifier
 {
@@ -55,15 +55,15 @@ internal sealed class PlaceQualifier
 }
 
 /// <summary>
-/// Finds the places of the built-in list that a typed name can mean. "boston, ma", "Boston MA", "BOSTON,Massachusetts", "austin tx", "portland, or",
-/// "sydney nsw", "london, uk", "Boston, MA, USA" all name a city and where it is; the case, the spaces and the points do not matter.
+/// Finds the places of the built-in list that a typed name can mean. "Name, ST", "Name ST", "NAME,State name", "Name ST Country" all name a city and where it is;
+/// the case, the spaces and the points do not matter.
 /// The answer is every place that fits, largest first: one place is an answer, several are a question for the person (never a guess).
 /// </summary>
 internal static class PlaceNames
 {
 	private static readonly Regex Spaces = new Regex(@"\s+", RegexOptions.CultureInvariant);
 
-	/// <summary>How many trailing words may be taken as a state or country: "Boston MA USA" is two, "Sydney New South Wales" one of three words.</summary>
+	/// <summary>How many trailing words may be taken as a state or country: a state code and a country are two, a state name of three words is one.</summary>
 	private const int MaxPeel = 2;
 
 	private const int MaxWordsOfOne = 3;

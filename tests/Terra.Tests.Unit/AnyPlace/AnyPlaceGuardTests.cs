@@ -223,7 +223,7 @@ public class AnyPlaceGuardTests
 		Assert.Equal("any-place", Manual.Topics["TerrainLocate"]);
 		Assert.Equal("any-place", Manual.Topics["TerrainProviders"]);
 		int n = Gazetteer.All.Count;
-		Assert.InRange(n, 350, 380); // the manual says "about 360"
+		Assert.InRange(n, 5000, 5400); // the manual says "about 5,200"
 	}
 
 	[Fact]

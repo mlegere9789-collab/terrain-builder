@@ -639,30 +639,17 @@ public static class PlaceParser
 			error = AnyPlaceMessages.E1041(original.Trim());
 			return false;
 		}
+		// the most populous place that fits is taken and the others are told, never asked about: with a state, a province, a nation or a country in the text the place is exact
+		fix = ToFix(found[0]);
 		if (found.Count > 1)
 		{
-			// several places fit what was typed: the person chooses, nothing is guessed
-			error = AnyPlaceMessages.E1410(original.Trim(), found);
-			return false;
+			fix = fix.With(new[] { AnyPlaceMessages.I1410(found.Skip(1).Select(p => p.ShortName).ToList()) }, found.Skip(1).Select(p => ToFix(p)).ToList());
 		}
-		fix = ToFix(found[0]);
 		return true;
-	}
-
-	/// <summary>The places a typed name can mean when it can mean several (largest first); empty when the text is a coordinate, names one place or no place.</summary>
-	public static IReadOnlyList<PlaceChoice> Choices(string text)
-	{
-		PlaceFix fix;
-		Msg error;
-		if (string.IsNullOrWhiteSpace(text) || TryParse(text, out fix, out error) || error.Code != "E1410")
-		{
-			return new PlaceChoice[0];
-		}
-		return PlaceNames.Lookup(Clean(text)).Select(p => new PlaceChoice(ToFix(p), p.DisplayName, p.TypedForm)).ToList();
 	}
 
 	internal static PlaceFix ToFix(GazetteerPlace p)
 	{
-		return new PlaceFix(p.Lat, p.Lon, PlaceKind.Gazetteer, p.Name + ", " + (p.Region.Length > 0 ? p.Region + ", " : "") + p.Iso2, p.Rank >= 4 ? 3000.0 : (p.Rank == 3 ? 1500.0 : 800.0), p.Iso2);
+		return new PlaceFix(p.Lat, p.Lon, PlaceKind.Gazetteer, p.Name + ", " + (p.Region.Length > 0 ? p.Region + ", " : "") + p.Iso2, p.Rank >= 4 ? 3000.0 : (p.Rank == 3 ? 1500.0 : 800.0), p.Iso2, null, null, p.DisplayName);
 	}
 }

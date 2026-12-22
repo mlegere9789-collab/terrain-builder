@@ -96,6 +96,17 @@ public sealed class PlacePlan
 		return list.FirstOrDefault(p => p.AccessKind != AccessKind.Portal && !p.KeyRequired) ?? list[0];
 	}
 
+	/// <summary>
+	/// The one line the "Where?" box shows when a place was understood: the place in full (state or country), its position and the map zone, always all three.
+	/// </summary>
+	public string StatusLine(bool french)
+	{
+		CultureInfo inv = CultureInfo.InvariantCulture;
+		string name = Place.FullName.Length > 0 ? Place.FullName : (Place.Label.Length > 0 ? Place.Label : (french ? "position" : "position"));
+		string pos = Place.Lat.ToString("F5", inv) + ", " + Place.Lon.ToString("F5", inv);
+		return name + " - " + pos + " - " + (french ? "fuseau de carte " : "map zone ") + AutoCrs.Epsg + " (" + AutoCrs.Label + ")";
+	}
+
 	/// <summary>Plain-language summary, as shown in the panel and printed by the command.</summary>
 	public string Describe(bool french)
 	{

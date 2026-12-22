@@ -64,7 +64,9 @@ public sealed class TerrainLocate : TerraCommand
 			string typed = text;
 			fix = RhinoWait.Run((ct, msgs) => PlaceResolver.ResolveAsync(typed, new ResolveOptions { OnlineAllowed = onlineAllowed, Http = http, French = french, SharedThrottle = true }, ct));
 		}
-		if (fix.Alternatives.Count > 0)
+		// a name of the built-in list that several places share is not a question: the most populous one was taken and the warnings below name the others;
+		// only the answers of the online search, which ranks its own results, are offered as a numbered list
+		if (fix.Kind == PlaceKind.Online && fix.Alternatives.Count > 0)
 		{
 			RhinoApp.WriteLine("1) " + fix.Describe(french));
 			for (int i = 0; i < fix.Alternatives.Count; i++)

@@ -31,8 +31,8 @@ public class Gd1Tests : IDisposable
 	[Fact]
 	public void TheTutorialCrop_IsTheOnlyRealTile_AndItMeetsTheGd1Acceptance_AC1Exact_Euler2_OneBlock()
 	{
-		// the ORIGINAL 1.0.0 SAMPLE (docs/recovered_1.0.0/tutorial): a test case, not a default place
-		string tif = Terra.Tests.Fix.SourceTree.Path_("docs/recovered_1.0.0/tutorial/E-1027_MNT_300m.tif");
+		// the ORIGINAL 1.0.0 SAMPLE (tests/data/e1027): test data only, not shipped
+		string tif = Terra.Tests.Fix.SourceTree.Path_("tests/data/e1027/E-1027_MNT_300m.tif");
 		using PipelineResult r = GoldenKit.Build(new[] { tif }, new[] { 1059242.0, 6305757.0, 1059342.0, 6305857.0 }, GoldenKit.Exact + ";Solid.CleanWalls=false");
 		GoldenKit.AssertAccepted(r, 0.0, "T-AC1-exact on the tutorial crop");
 		Assert.Equal(82398, r.Parts[0].Triangles.Length / 3);

@@ -6,16 +6,7 @@ namespace Terra.Core;
 
 public static class TutorialData
 {
-	public const string FileName = "E-1027_MNT_300m.tif";
-
 	public const string FolderName = "tutorial";
-
-	public const string EmbeddedName = "Terra.Tutorial.E-1027_MNT_300m.tif";
-
-	public static IEnumerable<string> Candidates(string startDir, int maxLevels = 8)
-	{
-		return Candidates(startDir, FileName, maxLevels);
-	}
 
 	public static IEnumerable<string> Candidates(string startDir, string fileName, int maxLevels = 8)
 	{
@@ -36,11 +27,6 @@ public static class TutorialData
 		}
 	}
 
-	public static string? FindShipped(string startDir, int maxLevels = 8)
-	{
-		return FindShipped(startDir, FileName, maxLevels);
-	}
-
 	public static string? FindShipped(string startDir, string fileName, int maxLevels = 8)
 	{
 		foreach (string item in Candidates(startDir, fileName, maxLevels))
@@ -57,11 +43,6 @@ public static class TutorialData
 			}
 		}
 		return null;
-	}
-
-	public static string? Resolve(string startDir, Func<Stream?> embedded, string tempRoot, out string how, int maxLevels = 8)
-	{
-		return Resolve(startDir, FileName, embedded, tempRoot, out how, maxLevels);
 	}
 
 	/// <summary>The path of a tutorial file: next to the plug-in (folder "tutorial") or, failing that, a copy written from the embedded resource into the temporary folder.</summary>

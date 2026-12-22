@@ -42,7 +42,7 @@ public sealed class TutorialEntry
 
 	public string AoiName { get; }
 
-	/// <summary>False only for the first example, which reproduces the 1.0.0 solid of 82,398 triangles.</summary>
+	/// <summary>True when the solid merges coplanar wall faces (the default of the product); every example shipped now builds that way.</summary>
 	public bool CleanWalls { get; }
 
 	public TutorialEntry(string id, string fileName, string crs, string crsName, string unit, double xMin, double yMin, double xMax, double yMax, bool synthetic, string stepPrefix, string choiceKey, string aoiName, bool cleanWalls)
@@ -68,14 +68,13 @@ public sealed class TutorialEntry
 public static class TutorialCatalog
 {
 	/// <summary>
-	/// Two SYNTHETIC examples that work for a person anywhere (a southern-hemisphere UTM zone, an Albers equal-area conic grid, both in metres) and one real one (a villa on a coast).
+	/// Two SYNTHETIC examples that work for a person anywhere (a southern-hemisphere UTM zone, an Albers equal-area conic grid, both in metres), both invented and labelled as such.
 	/// The first one is the default (Enter), so that no country is the default. A foot-based tile was tried: the pipeline refuses horizontal feet on purpose (E207).
 	/// </summary>
 	public static IReadOnlyList<TutorialEntry> All { get; } = new List<TutorialEntry>
 	{
 		new TutorialEntry("SyntheticMetres", "Synthetic_UTM35S_metres.tif", "EPSG:32735", "WGS 84 / UTM zone 35S", "m", 420010.0, 7210010.0, 420110.0, 7210110.0, synthetic: true, "tutorial.syn.", "tutorial.choice.synm", "Synthetic A", cleanWalls: true),
-		new TutorialEntry("SyntheticAlbers", "Synthetic_Albers_metres.tif", "EPSG:3577", "GDA94 / Australian Albers", "m", 278010.0, -3602390.0, 278100.0, -3602300.0, synthetic: true, "tutorial.syn.", "tutorial.choice.syna", "Synthetic B", cleanWalls: true),
-		new TutorialEntry("Villa", TutorialData.FileName, "EPSG:2154", "RGF93 / Lambert-93", "m", 1059242.0, 6305757.0, 1059342.0, 6305857.0, synthetic: false, "tutorial.", "tutorial.choice.villa", "E-1027", cleanWalls: false)
+		new TutorialEntry("SyntheticAlbers", "Synthetic_Albers_metres.tif", "EPSG:3577", "GDA94 / Australian Albers", "m", 278010.0, -3602390.0, 278100.0, -3602300.0, synthetic: true, "tutorial.syn.", "tutorial.choice.syna", "Synthetic B", cleanWalls: true)
 	};
 
 	/// <summary>The example Enter takes: a synthetic one, so that no place is the default.</summary>

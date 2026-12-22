@@ -26,6 +26,9 @@ public sealed class GazetteerPlace
 	/// <summary>Inhabitants in thousands, 0 when not known; it orders the places that share a name.</summary>
 	public int PopK { get; }
 
+	/// <summary>Inhabitants in thousands for ordering: the listed population, or, for a place whose population is not listed, the usual size of its rank.</summary>
+	public int SortPop => PopK > 0 ? PopK : (Rank >= 5 ? 3000 : (Rank == 4 ? 800 : (Rank == 3 ? 200 : (Rank == 2 ? 60 : 20))));
+
 	public GazetteerPlace(string name, string iso2, double lat, double lon, int rank, IReadOnlyList<string> alt, string region = "", int popK = 0)
 	{
 		Name = name;
@@ -54,7 +57,21 @@ public sealed class GazetteerPlace
 		}
 	}
 
-	/// <summary>What to type to name exactly this place: "Portland, ME", "Cambridge, England", "Paris, France".</summary>
+	/// <summary>The place named shortly, the way a person lists alternatives: "Name, State" in the United States, "Name, Region, Country" elsewhere.</summary>
+	public string ShortName
+	{
+		get
+		{
+			Region r = Region.Length > 0 ? Regions.Find(Iso2, Region) : null;
+			if (Iso2 == "US" && r != null)
+			{
+				return Name + ", " + r.Name;
+			}
+			return DisplayName;
+		}
+	}
+
+	/// <summary>What to type to name exactly this place: "Name, ST" (a state, province or territory), "Name, England" (a UK nation) or "Name, Country".</summary>
 	public string TypedForm
 	{
 		get
@@ -135,7 +152,7 @@ public static class Gazetteer
 		{
 			return new GazetteerPlace[0];
 		}
-		return l.Where(p => iso2 == null || string.Equals(p.Iso2, iso2, StringComparison.OrdinalIgnoreCase)).OrderByDescending(p => p.Rank).ThenByDescending(p => p.PopK).ThenBy(p => p.Name, StringComparer.Ordinal).ThenBy(p => p.Region, StringComparer.Ordinal).ToList();
+		return l.Where(p => iso2 == null || string.Equals(p.Iso2, iso2, StringComparison.OrdinalIgnoreCase)).OrderByDescending(p => p.SortPop).ThenByDescending(p => p.Rank).ThenBy(p => p.Name, StringComparer.Ordinal).ThenBy(p => p.Region, StringComparer.Ordinal).ToList();
 	}
 
 	/// <summary>
@@ -175,6 +192,6 @@ public static class Gazetteer
 		{
 			return new GazetteerPlace[0];
 		}
-		return Index.Value.Where(kv => kv.Key.StartsWith(k, StringComparison.Ordinal)).SelectMany(kv => kv.Value).Distinct().OrderByDescending(p => p.Rank).ThenByDescending(p => p.PopK).ThenBy(p => p.Name, StringComparer.Ordinal).ThenBy(p => p.Region, StringComparer.Ordinal).Take(max).ToList();
+		return Index.Value.Where(kv => kv.Key.StartsWith(k, StringComparison.Ordinal)).SelectMany(kv => kv.Value).Distinct().OrderByDescending(p => p.Rank).ThenByDescending(p => p.SortPop).ThenBy(p => p.Name, StringComparer.Ordinal).ThenBy(p => p.Region, StringComparer.Ordinal).Take(max).ToList();
 	}
 }
