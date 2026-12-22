@@ -521,7 +521,7 @@ public static class SelfTest
 		try
 		{
 			string how;
-			string text = TerrainTutorial.Resolve(out how);
+			string text = TerrainTutorial.Resolve(TutorialCatalog.Default, out how);
 			if (text == null)
 			{
 				list.Add("R-06 GeoTIFF reader: the tutorial tile is neither next to the plug-in nor embedded.");

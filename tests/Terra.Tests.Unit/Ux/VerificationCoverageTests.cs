@@ -139,7 +139,7 @@ public sealed class VerificationCoverageTests
 		Assert.Contains("your own file's supplier states", crsStep);
 		Assert.DoesNotContain("EPSG:2992", crsStep);
 		// what the package does contain for a first build is named: the tutorial's sample (TerrainTutorial), which is never described as test data of the city
-		Assert.True(File.Exists(Path.Combine(RepoRoot.Path, "src/Terra.Plugin/Terra.Tutorial.E-1027_MNT_300m.tif")));
+		Assert.True(File.Exists(Path.Combine(RepoRoot.Path, "src/Terra.Plugin/Terra.Tutorial.Synthetic_UTM35S_metres.tif")));
 		Assert.Contains("TerrainTutorial", Doc);
 		// the test file itself is recorded with its licence, so a maintainer who wants to ship it knows the terms
 		string prov = File.ReadAllText(Path.Combine(RepoRoot.Path, "docs/PROVENANCE.md"));

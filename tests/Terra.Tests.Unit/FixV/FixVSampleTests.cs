@@ -25,7 +25,7 @@ public sealed class FixVSampleTests
 	}
 
 	[Fact]
-	public void TheKitWritesEveryFileItListsAndTheRealCopcFileIsTheEmbeddedOneAndNothingElseIsReal()
+	public void TheKitWritesEveryFileItListsAndNothingOfItIsReal()
 	{
 		string dir = Written(true, out IReadOnlyList<string> files);
 		try
@@ -36,24 +36,8 @@ public sealed class FixVSampleTests
 			{
 				Assert.True(new FileInfo(Path.Combine(dir, f)).Length > 0, f);
 			}
-			string copc = Path.Combine(dir, "real-lidar-france", "sample-copc.copc.laz");
-			byte[] bytes = File.ReadAllBytes(copc);
-			Assert.Equal(73079, bytes.Length);
-			using (SHA256 sha = SHA256.Create())
-			{
-				Assert.Equal("31e225cc754366605f69a0f0f3eea43de4299aea92f02706ee6d3b57d30c3d90", BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant());
-			}
-			Assert.Equal(new[] { "real-lidar-france/sample-copc.copc.laz", "real-lidar-france/sample-copc.terrajob" }, items.Where(i => !i.Synthetic).Select(i => i.Path).ToArray());
-			// the job beside it names the system of the data, which the file does not state
-			Job job = Job.FromJson(File.ReadAllText(Path.Combine(dir, "real-lidar-france", "sample-copc.terrajob")));
-			Assert.Equal("EPSG:2154", job.Place.Crs);
-			Assert.Equal(copc, job.Sources[0].Path);
-			// the real file is read by the point-cloud reader and has buildings in it
-			using (PointCloudFile p = PointCloudFile.Open(copc))
-			{
-				Assert.Equal(4600L, p.PointCount);
-				Assert.True(p.Census().ByClass[LasClass.Building] > 100);
-			}
+			Assert.Empty(items.Where(i => !i.Synthetic));
+			Assert.False(Directory.Exists(Path.Combine(dir, "real-lidar-france")));
 			// every city file is read back with its class census and the system the kit named
 			foreach (string id in SampleKit.CityPlaces)
 			{
@@ -72,7 +56,7 @@ public sealed class FixVSampleTests
 			string again = Written(true, out IReadOnlyList<string> files2);
 			try
 			{
-				foreach (string f in files.Where(x => x != "old-job/old-height-mode.terrajob" && x != "real-lidar-france/sample-copc.terrajob" && x != "README.txt"))
+				foreach (string f in files.Where(x => x != "old-job/old-height-mode.terrajob" && x != "README.txt"))
 				{
 					Assert.Equal(File.ReadAllBytes(Path.Combine(dir, f)), File.ReadAllBytes(Path.Combine(again, f)));
 				}
@@ -201,7 +185,7 @@ public sealed class FixVSampleTests
 			Assert.Contains("terra sample terra-samples", text);
 			Assert.DoesNotContain("The package contains no LAS, LAZ or COPC sample", text);
 			Assert.DoesNotContain("Le paquet ne contient aucun exemple LAS, LAZ ou COPC", text);
-			Assert.Contains("real-lidar-france/sample-copc.copc.laz", text);
+			Assert.DoesNotContain("real-lidar-france", text);
 		}
 		// the README of the folder is in the language of the run and lists every file
 		string dir = Written(false, out IReadOnlyList<string> files, french: true);
@@ -213,7 +197,8 @@ public sealed class FixVSampleTests
 			{
 				Assert.Contains(f, readme);
 			}
-			Assert.Contains("[RÉEL]", readme);
+			Assert.DoesNotContain("[RÉEL]", readme);
+			Assert.Contains("INVENTÉ", readme);
 			Assert.DoesNotContain("INVENTED", readme);
 		}
 		finally

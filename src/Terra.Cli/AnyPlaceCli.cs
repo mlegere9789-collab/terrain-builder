@@ -39,6 +39,11 @@ internal static class AnyPlaceCli
 		catch (TerraException ex)
 		{
 			Console.Error.WriteLine(ex.Msg.ToString());
+			if (ex.Msg.Code == "E1041" && !Flag(a, "--online"))
+			{
+				// the message says "tick Online place search": the command line has no box
+				Console.Error.WriteLine(Localization.T("cli.place.online"));
+			}
 			return 2;
 		}
 	}
@@ -99,7 +104,7 @@ internal static class AnyPlaceCli
 		string text = Text(a, 1, "--side", "--lang", "--crs");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place <place or position> [--side 500] [--online] [--pick N] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
 			return 2;
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
@@ -107,9 +112,31 @@ internal static class AnyPlaceCli
 		PlaceFix fix;
 		using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => online))
 		{
-			fix = PlaceResolver.ResolveAsync(text, new ResolveOptions { OnlineAllowed = online, Http = http, French = Localization.French }).GetAwaiter().GetResult();
+			try
+			{
+				fix = PlaceResolver.ResolveAsync(text, new ResolveOptions { OnlineAllowed = online, Http = http, French = Localization.French }).GetAwaiter().GetResult();
+			}
+			catch (TerraException ex) when (ex.Msg.Code == "E1410")
+			{
+				// several places or countries fit: list them, take the one named by --pick N, never one by size
+				IReadOnlyList<PlaceChoice> choices = PlaceParser.Choices(text);
+				string pick = Opt(a, "--pick", "");
+				int n;
+				if (choices.Count < 2 || pick.Length == 0 || !int.TryParse(pick, NumberStyles.Integer, Inv, out n) || n < 1 || n > choices.Count)
+				{
+					Console.Error.WriteLine(ex.Msg.ToString());
+					for (int i = 0; i < choices.Count; i++)
+					{
+						Console.Error.WriteLine((i + 1).ToString(Inv) + ") " + choices[i].Display + "  [" + choices[i].Typed + "]");
+					}
+					Console.Error.WriteLine(Localization.T("cli.place.pick"));
+					return 2;
+				}
+				fix = choices[n - 1].Fix;
+			}
 		}
 		PlacePlan plan = PlacePlan.For(fix, side);
+		Console.WriteLine(plan.StatusLine(Localization.French));
 		Console.WriteLine(plan.Describe(Localization.French));
 		foreach (Msg w in plan.Warnings)
 		{

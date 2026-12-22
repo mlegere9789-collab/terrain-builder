@@ -76,14 +76,14 @@ none | montre le soleil a 3 heures de l'apres-midi | ACT sun.set time=15:00
 none | mets le soleil a minuit le 1er janvier | ACT sun.set time=00:00 date=2026-01-01
 none | mets le soleil a 13 h 30 demain | ACT sun.set time=13:30 date=2026-03-16
 none | mets le soleil le 25/12/2026 a 16 h | ACT sun.set time=16:00 date=2026-12-25
-none | quand le soleil se couche-t-il a Berne le 21 juin | ACT sun.query what=sunset date=2026-06-21 place=Berne
-none | a quelle heure le soleil se leve-t-il a Nairobi aujourd'hui | ACT sun.query what=sunrise date=2026-03-15 place=Nairobi
-none | ou est le soleil a 15 h le 21 juin a Kyoto | ACT sun.query what=position time=15:00 date=2026-06-21 place=Kyoto
-none | quelle est la duree du jour a Valparaiso le 21 juin | ACT sun.query what=daylength date=2026-06-21 place=Valparaiso
+none | quand le soleil se couche-t-il a Berne, Suisse le 21 juin | ACT sun.query what=sunset date=2026-06-21 place=Berne, Suisse
+none | a quelle heure le soleil se leve-t-il a Nairobi, Kenya aujourd'hui | ACT sun.query what=sunrise date=2026-03-15 place=Nairobi, Kenya
+none | ou est le soleil a 15 h le 21 juin a Kyoto, Japon | ACT sun.query what=position time=15:00 date=2026-06-21 place=Kyoto, Japon
+none | quelle est la duree du jour a Valparaiso, Chili le 21 juin | ACT sun.query what=daylength date=2026-06-21 place=Valparaiso, Chili
 lat=-30 | heures d'ensoleillement au solstice d'ete | ACT sun.study kind=hours date=2026-12-21
-none | etude d'ombres le 21 juin a Austin | ACT sun.study kind=shadows date=2026-06-21 place=Austin
+none | etude d'ombres le 21 juin a Austin, TX | ACT sun.study kind=shadows date=2026-06-21 place=Austin, TX
 none | heures d'ensoleillement du 1er juillet au 31 juillet | ACT sun.study kind=hours date.from=2026-07-01 date.to=2026-07-31
-none | serie de lumiere au solstice d'hiver a Kyoto | ACT sun.series date=2026-12-22 place=Kyoto
+none | serie de lumiere au solstice d'hiver a Kyoto, Japon | ACT sun.series date=2026-12-22 place=Kyoto, Japon
 building | rends le batiment 10 % plus haut | ACT city.edit height.scale=1.1
 building | mets la hauteur a 25 m | ACT city.edit height=25
 building | baisse le batiment de 1 m | ACT city.edit height.add=-1
@@ -94,9 +94,9 @@ none | exporte la ville en obj | ACT city.export format=obj
 none | exporte les batiments en CityJSON | ACT city.export format=cityjson
 none | montre le rapport de la ville | ACT city.report
 none | actualise la ville | ACT city.update
-none | va a Austin | ACT place.locate place=Austin
-none | zoome sur Nairobi | ACT place.locate place=Nairobi
-none | quelle imagerie existe pour Kyoto | ACT place.providers place=Kyoto what=imagery
+none | va a Austin, TX | ACT place.locate place=Austin, TX
+none | zoome sur Nairobi, Kenya | ACT place.locate place=Nairobi, Kenya
+none | quelle imagerie existe pour Kyoto, Japon | ACT place.providers place=Kyoto, Japon what=imagery
 fence | aligne le poteau selectionne avec les autres poteaux | ACT geom.rotate_to_peers
 fence | tourne la piece de 10 degres | ACT geom.rotate angle=10
 fence | tourne-la de 90 degres dans le sens horaire | ACT geom.rotate angle=-90
@@ -145,7 +145,7 @@ none | ajoute une femme, pas un homme | ACT figure.add_person sex=Female
 none | n'ajoute pas de femme | NOP
 none | ajoute un chien mais pas un chat | ACT figure.add_animal species=Dog
 person | ne la vieillis pas | NOP
-none | va a Kyoto puis mets le soleil a 17 h | ACT place.locate place=Kyoto && sun.set time=17:00
+none | va a Kyoto, Japon puis mets le soleil a 17 h | ACT place.locate place=Kyoto, Japon && sun.set time=17:00
 none | ajoute une femme et un homme | ACT figure.add_person sex=Female && figure.add_person sex=Male
 fence | aligne la piece selectionnee avec les autres | ACT geom.rotate_to_peers
 fence | tourne-la de 45 degres | ACT geom.rotate angle=45
@@ -153,7 +153,7 @@ fence | deplace-le de 1 pied vers le nord | ACT geom.move dy=0.3048
 none | liste les materiaux disponibles | ACT material.list
 none | rends-la plus vieille | ASK
 person | change le pantalon | ASK figure.edit
-none | quels fournisseurs dem couvrent Nairobi | ACT place.providers place=Nairobi what=dem
+none | quels fournisseurs dem couvrent Nairobi, Kenya | ACT place.providers place=Nairobi, Kenya what=dem
 none | mets du sable sur toute l'eau | ACT material.apply scope=water
 none | zoome sur 35,01 ; 135,77 | ACT place.locate place=35.01, 135.77
 none | quelles plantes poussent ici | NA plants.suggest

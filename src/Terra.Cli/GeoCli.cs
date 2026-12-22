@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using Terra.AnyPlace;
 using Terra.Core;
 using Terra.Geodesy;
 
@@ -139,7 +140,38 @@ internal static class GeoCli
 		}
 		else
 		{
-			locationFix = LocationParser.Parse(string.Join(" ", a.Skip(1).TakeWhile((string x) => !x.StartsWith("--"))), Opt(a, "--crs", ""));
+			string typed = string.Join(" ", a.Skip(1).TakeWhile((string x) => !x.StartsWith("--")));
+			try
+			{
+				locationFix = LocationParser.Parse(typed, Opt(a, "--crs", ""));
+			}
+			catch (TerraException ex) when (ex.Msg.Code == "E343")
+			{
+				// not a position: a place name or a postal code of the offline lists (the same ones as the Where? box); several fits are listed, --pick N takes one, nothing is picked by size
+				PlaceFix place;
+				Msg problem;
+				if (!PlaceParser.TryParse(typed, out place, out problem))
+				{
+					IReadOnlyList<PlaceChoice> choices = problem.Code == "E1410" ? PlaceParser.Choices(typed) : new PlaceChoice[0];
+					int n;
+					if (choices.Count < 2 || !int.TryParse(Opt(a, "--pick", ""), NumberStyles.Integer, Inv, out n) || n < 1 || n > choices.Count)
+					{
+						Console.Error.WriteLine(choices.Count >= 2 ? problem.ToString() : ex.Msg.ToString());
+						for (int i = 0; i < choices.Count; i++)
+						{
+							Console.Error.WriteLine((i + 1).ToString(Inv) + ") " + choices[i].Display + "  [" + choices[i].Typed + "]");
+						}
+						if (choices.Count >= 2)
+						{
+							Console.Error.WriteLine(Localization.T("cli.place.pick"));
+						}
+						return 2;
+					}
+					place = choices[n - 1].Fix;
+				}
+				string named = place.FullName.Length > 0 ? place.FullName : place.Label;
+				locationFix = new GeoPlace(named + (place.PostalCode.Length > 0 ? " (" + place.PostalCode + ")" : ""), place.Lat, place.Lon, "place", 0.0, null, "").ToFix();
+			}
 		}
 		Console.WriteLine("format: " + locationFix.Format);
 		Console.WriteLine("latitude " + locationFix.Lat.ToString("0.000000", Inv) + "  longitude " + locationFix.Lon.ToString("0.000000", Inv));

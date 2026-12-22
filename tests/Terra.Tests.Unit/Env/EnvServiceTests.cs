@@ -369,7 +369,7 @@ public class EnvServiceTests
 		using (TempDir dir = new TempDir())
 		{
 			ForbiddenTransport t = new ForbiddenTransport();
-			EnvRunRequest r = Run.Request(Fx.Find("Utrecht"), t, dir, o => { o.PlaceMode = EnvPlaceMode.ByName; o.PlaceName = "Kyoto"; o.OnlineConsent = false; });
+			EnvRunRequest r = Run.Request(Fx.Find("Utrecht"), t, dir, o => { o.PlaceMode = EnvPlaceMode.ByName; o.PlaceName = "Kyoto, Japan"; o.OnlineConsent = false; });
 			EnvRunResult res = EnvRunner.Run(r, CancellationToken.None);
 			Assert.True(res.Ok, res.Error?.ToString());
 			Assert.Equal(0, t.Calls);

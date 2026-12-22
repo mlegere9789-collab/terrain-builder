@@ -65,7 +65,7 @@ table.toc a{color:inherit;text-decoration:none}
 '''
 def page(pages):
     cover='''<section class="cover"><h1>Terrain Builder</h1><div class="sub">Tutorial guide for Windows 11 and Rhino 8</div>
-<div class="meta">Version 1.0.1 (offline package)<br>Covers: installing, your first ten minutes, the everyday jobs, messages and codes, problems, and every step-by-step check you can run in Rhino 8.<br>Languages of the program: English and French.</div>
+<div class="meta">Version 1.0.2 (offline package)<br>Covers: installing, your first ten minutes, the everyday jobs, messages and codes, problems, and every step-by-step check you can run in Rhino 8.<br>Languages of the program: English and French.</div>
 <div class="note"><b>Honest status.</b> The calculation layer (reading data, building and checking the surface, files, reports) has automatic tests that run without Rhino. The Rhino layer (commands, windows, panel) compiles but has never been run inside Rhino by its builders, and nothing was run on Windows: you are the first. This guide says what the program is meant to do and which step checks it. The plug-in files are not signed yet. The licence is not chosen yet: until the owner chooses one, this copy may not be redistributed.</div>
 </section>'''
     howto='''<h1 id="howto" style="page-break-before:always">How to use this guide</h1>

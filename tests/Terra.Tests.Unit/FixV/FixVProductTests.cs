@@ -473,7 +473,7 @@ public sealed class FixVProductTests
 			Assert.DoesNotContain("E-1027", offer);
 			Assert.Contains(t["tutorial.later"], offer);
 			Assert.Contains(t["tutorial.run"], offer);
-			Assert.Contains(lang == "en" ? "two are invented" : "deux sont inventés", offer);
+			Assert.Contains(lang == "en" ? "both are invented" : "les deux sont inventés", offer);
 			Assert.Contains(lang == "en" ? "any place on Earth" : "n'importe quel lieu sur Terre", offer);
 			Assert.DoesNotContain("E-1027", t["firstrun.tip"]);
 		}

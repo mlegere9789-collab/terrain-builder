@@ -16,34 +16,16 @@ public sealed class TerrainTutorial : TerraCommand
 {
 	public override string EnglishName => "TerrainTutorial";
 
-	public static string DataPath
-	{
-		get
-		{
-			string how;
-			return Resolve(out how) ?? Path.Combine(Path.GetDirectoryName(typeof(TerraPlugin).Assembly.Location) ?? ".", "tutorial", "E-1027_MNT_300m.tif");
-		}
-	}
-
-	public static string? Resolve(out string how)
-	{
-		return TutorialData.Resolve(Path.GetDirectoryName(typeof(TerraPlugin).Assembly.Location) ?? ".", () => typeof(TerraPlugin).Assembly.GetManifestResourceStream("Terra.Tutorial.E-1027_MNT_300m.tif"), Path.GetTempPath(), out how);
-	}
-
 	/// <summary>The path of the file of one example: next to the plug-in, or a copy written from the embedded resource.</summary>
 	public static string? Resolve(TutorialEntry entry, out string how)
 	{
 		return TutorialData.Resolve(Path.GetDirectoryName(typeof(TerraPlugin).Assembly.Location) ?? ".", entry.FileName, () => typeof(TerraPlugin).Assembly.GetManifestResourceStream(entry.EmbeddedName), Path.GetTempPath(), out how);
 	}
 
-	/// <summary>The text of one step of an example: the real example has plain texts, the synthetic ones take the coordinate system, the area and the unit.</summary>
+	/// <summary>The text of one step of an example: the examples are synthetic, so every step names the coordinate system, the area and the unit.</summary>
 	public static string StepText(TutorialEntry entry, int n)
 	{
 		string key = entry.StepPrefix + n.ToString(System.Globalization.CultureInfo.InvariantCulture);
-		if (!entry.Synthetic)
-		{
-			return Loc.T(key);
-		}
 		System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
 		return Loc.F(key, entry.CrsName, entry.XMin.ToString("0.###", inv), entry.XMax.ToString("0.###", inv), entry.YMin.ToString("0.###", inv), entry.YMax.ToString("0.###", inv), entry.Unit, entry.AoiName);
 	}

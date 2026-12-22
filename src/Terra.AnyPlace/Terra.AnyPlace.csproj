@@ -9,7 +9,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Data\providers.json" LogicalName="Terra.AnyPlace.providers.json" />
     <EmbeddedResource Include="Data\countries.txt" LogicalName="Terra.AnyPlace.countries.txt" />
-    <EmbeddedResource Include="Data\gazetteer.txt" LogicalName="Terra.AnyPlace.gazetteer.txt" />
+    <EmbeddedResource Include="Data\places.bin" LogicalName="Terra.AnyPlace.places.bin" />
+    <EmbeddedResource Include="Data\regions.txt" LogicalName="Terra.AnyPlace.regions.txt" />
+    <EmbeddedResource Include="Data\postal.txt.gz" LogicalName="Terra.AnyPlace.postal.txt.gz" />
     <EmbeddedResource Include="Data\country_outlines.json.gz" LogicalName="Terra.AnyPlace.country_outlines.json.gz" />
     <EmbeddedResource Include="Data\region_outlines.json.gz" LogicalName="Terra.AnyPlace.region_outlines.json.gz" />
     <InternalsVisibleTo Include="Terra.Tests.Unit" />

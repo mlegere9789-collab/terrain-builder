@@ -56,6 +56,11 @@ public sealed class PlaceBox : Panel
 
 	private readonly NumericStepper _side;
 
+	/// <summary>Several places have the name (or several countries the postal code) that was typed: the choices, one click, a double click or Enter on one of them uses it. Nothing is picked for the person.</summary>
+	private readonly ListBox _which;
+
+	private System.Collections.Generic.IReadOnlyList<PlaceChoice> _choices = new PlaceChoice[0];
+
 	private readonly Button _go;
 
 	private readonly Button _use;
@@ -78,6 +83,26 @@ public sealed class PlaceBox : Panel
 		_auto = new CheckBox { Text = Loc.F("place.autozone", "?"), ToolTip = Loc.T("place.autozone.tip"), Visible = false };
 		_onlineSearch = new CheckBox { Text = Loc.T("place.online"), ToolTip = Loc.F("place.online.tip", new Uri(new GeocoderOptions().BaseUrl).Host), Checked = host.OnlineSearch };
 		_onlineData = new CheckBox { Text = Loc.T("place.onlinedata"), ToolTip = Loc.T("place.onlinedata.tip"), Checked = host.OnlineData };
+		_which = new ListBox { Visible = false, Height = 150, ToolTip = Loc.T("place.which.tip") };
+		_which.MouseUp += delegate(object s, MouseEventArgs e)
+		{
+			if (e.Buttons == MouseButtons.Primary)
+			{
+				Choose();
+			}
+		};
+		_which.MouseDoubleClick += delegate
+		{
+			Choose();
+		};
+		_which.KeyDown += delegate(object s, KeyEventArgs e)
+		{
+			if (e.Key == Keys.Enter)
+			{
+				e.Handled = true;
+				Choose();
+			}
+		};
 		_side = new NumericStepper { MinValue = 10, MaxValue = 100000, DecimalPlaces = 0, Increment = 50, Value = host.AreaSide, ToolTip = Loc.T("place.side") };
 		_onlineSearch.CheckedChanged += delegate
 		{
@@ -130,6 +155,7 @@ public sealed class PlaceBox : Panel
 		}
 		col.Items.Add(row);
 		col.Items.Add(_status);
+		col.Items.Add(_which);
 		col.Items.Add(sideRow);
 		col.Items.Add(_auto);
 		col.Items.Add(_onlineSearch);
@@ -155,6 +181,8 @@ public sealed class PlaceBox : Panel
 			ResolveOptions ro = new ResolveOptions { OnlineAllowed = _host.OnlineSearch, French = Loc.French, SharedThrottle = true };
 			PlaceFix fix = null;
 			string error = null;
+			_choices = new PlaceChoice[0];
+			_which.Visible = false;
 			using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => _host.OnlineSearch))
 			{
 				ro.Http = http;
@@ -164,8 +192,28 @@ public sealed class PlaceBox : Panel
 				}
 				catch (TerraException ex)
 				{
-					error = ex.Msg.ToString();
+					if (ex.Msg.Code == "E1410")
+					{
+						_choices = PlaceParser.Choices(text);
+					}
+					error = PlaceAnswer.Failure(ex.Msg, Loc.French);
 				}
+			}
+			if (_choices.Count >= 2)
+			{
+				// "Which one?": the list, the most populous first; picking one goes on exactly as a found place does
+				_fix = null;
+				_current = null;
+				_status.Text = Loc.F("place.which", text.Trim());
+				_plan.Text = "";
+				_auto.Visible = false;
+				_which.Items.Clear();
+				foreach (string line in PlaceAnswer.ChoiceLines(_choices))
+				{
+					_which.Items.Add(line);
+				}
+				_which.Visible = true;
+				return;
 			}
 			if (fix == null)
 			{
@@ -176,21 +224,39 @@ public sealed class PlaceBox : Panel
 				_auto.Visible = false;
 				return;
 			}
-			_fix = fix;
-			double side = _side.Value;
-			_current = PlacePlan.For(fix, side);
-			_status.Text = Loc.F("place.found", fix.Describe(Loc.French)) + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
-			_plan.Text = _current.Describe(Loc.French);
-			bool noCrs = string.IsNullOrWhiteSpace(_host.KnownCrs);
-			_auto.Visible = noCrs;
-			_auto.Text = Loc.F("place.autozone", _current.AutoCrs.Epsg);
-			_auto.Checked = false;
-			_use.Enabled = true;
+			Show(fix);
 		}
 		finally
 		{
 			_busy = false;
 			_go.Enabled = true;
+		}
+	}
+
+	/// <summary>What was understood: the line, the data listed for it, the choice of map zone, the button that centres the area.</summary>
+	private void Show(PlaceFix fix)
+	{
+		_fix = fix;
+		double side = _side.Value;
+		_current = PlacePlan.For(fix, side);
+		_status.Text = Loc.F("place.found", _current.StatusLine(Loc.French)) + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
+		_plan.Text = _current.Summary(Loc.French);
+		bool noCrs = string.IsNullOrWhiteSpace(_host.KnownCrs);
+		_auto.Visible = noCrs;
+		_auto.Text = Loc.F("place.autozone", _current.AutoCrs.Epsg);
+		_auto.Checked = false;
+		_use.Enabled = true;
+	}
+
+	private void Choose()
+	{
+		int i = _which.SelectedIndex;
+		if (i >= 0 && i < _choices.Count)
+		{
+			PlaceFix chosen = _choices[i].Fix;
+			_choices = new PlaceChoice[0];
+			_which.Visible = false;
+			Show(chosen);
 		}
 	}
 

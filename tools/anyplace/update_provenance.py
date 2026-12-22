@@ -3,14 +3,16 @@
 import hashlib, os, re, sys
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 data = os.path.join(root, "src", "Terra.AnyPlace", "Data")
-files = ["providers.json", "countries.txt", "gazetteer.txt", "country_outlines.json.gz", "region_outlines.json.gz"]
+files = ["providers.json", "countries.txt", "places.bin", "regions.txt", "postal.txt.gz", "country_outlines.json.gz", "region_outlines.json.gz"]
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 src = {
  "providers.json": ("compiled for this plug-in from each provider's public documentation (see THIRD-PARTY-NOTICES.AnyPlace.md); generated from tools/anyplace data tables", "facts; not copyrightable (each record names the provider's own licence)"),
  "countries.txt": ("compiled from ISO 3166-1 codes and common names (English, French)", "facts; not copyrightable"),
- "gazetteer.txt": ("compiled from public geographic knowledge: town centres to about 0.01 degree", "facts; not copyrightable"),
  "region_outlines.json.gz": ("Natural Earth 1:50m Admin 1 - States and Provinces (the 50 states and the District of Columbia), https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_1_states_provinces.geojson (source file SHA-256 69a0e06e640b2d505858ae1cb63034e4677f3000b35a98e16312932b98c426b9), fetched 2026-12-22, simplified by tools/anyplace/make_region_outlines.py", "public domain (Natural Earth); credit: Made with Natural Earth"),
+ "places.bin": ("the named places of the whole Earth, about 5 million (localities, local administrative areas, neighbourhoods, counties, regions, countries): Overture Maps Foundation divisions release 2026-12-16.0 (OpenStreetMap contributors, ODbL 1.0; CC0 1.0; CC BY 4.0 geoBoundaries), GeoNames cities500 (CC BY 4.0, through the PyPI wheel geonamescache 3.0.2), USGS GNIS Domestic Names (public domain) and 360 hand-made rows; selected, merged and written by tools/gazetteer/build_places.py; the SHA-256 of every source file is in docs/PLACES_COVERAGE.md, with the number of places of each country", "ODbL 1.0 for the database (the OpenStreetMap part; credit: (c) OpenStreetMap contributors, Overture Maps Foundation), CC BY 4.0 for the GeoNames part (credit: GeoNames, https://www.geonames.org), public domain for the GNIS part"),
+ "postal.txt.gz": ("postal codes of 122 countries: the GeoNames postal-code data (https://www.geonames.org/postal-codes/), read as the per-country CSV files data/<CC>.zip of the GitHub repository zauberware/postal-codes-json-xml-csv (a conversion of the GeoNames files, also marked CC BY 4.0; the SHA-256 of each file is in tools/postal/SOURCES.txt), fetched 2026-12-22, selected and written by tools/postal/build_postal.py (one centre per code; the codes of the countries with more than 21,000 codes are cut to their first characters; Malta and the United Arab Emirates are left out); docs/POSTAL_COVERAGE.md lists every country and its precision", "GeoNames data: Creative Commons Attribution 4.0 (credit: GeoNames, https://www.geonames.org)"),
+ "regions.txt": ("the first-level regions of the United States (states and DC), Canada, Australia and the United Kingdom (nations) with their usual short forms; compiled from ISO 3166-2 codes and common names", "facts; not copyrightable"),
  "country_outlines.json.gz": ("Natural Earth 1:50m Admin 0 - Countries, https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson (source file SHA-256 3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb), fetched 2026-12-20, simplified by tools/anyplace/make_country_outlines.py", "public domain (Natural Earth); credit: Made with Natural Earth"),
 }
 lines = ["## Terra.AnyPlace (any place on Earth)", "",

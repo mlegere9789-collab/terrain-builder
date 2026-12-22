@@ -40,7 +40,7 @@ public static class PackageContents
 	/// <summary>The documents of docs/ in the offline folder: every "ship:" line of docs/PACKAGE_DOCS.txt except the two START_HERE files (they sit at the root), by the name the file has inside docs/.</summary>
 	public static readonly string[] Docs =
 	{
-		"ANYPLACE_COVERAGE.md", "PROVIDER_AUTOMATION.md", "APP_CONTROL.md", "CITY.md", "CRS_DATUMS.md", "CRS_NOT_IMPLEMENTED.md", "ENV.md", "FIGURES.md", "FLORA.md", "HEIGHT_GRIDS.md", "INTENT.md", "MATERIALS.md",
+		"ANYPLACE_COVERAGE.md", "POSTAL_COVERAGE.md", "PLACES_COVERAGE.md", "PROVIDER_AUTOMATION.md", "APP_CONTROL.md", "CITY.md", "CRS_DATUMS.md", "CRS_NOT_IMPLEMENTED.md", "ENV.md", "FIGURES.md", "FLORA.md", "HEIGHT_GRIDS.md", "INTENT.md", "MATERIALS.md",
 		"MESSAGE_CODES.md", "PLANTS.md", "PROVENANCE.md", "PROVIDER-NOTICES.md", "RENDER.md", "RHINO_VERIFICATION.md", "SIGNING_SETUP.md", "RHINO_VERIFICATION.fr.md", "THIRD-PARTY-NOTICES.md", "THIRD-PARTY-NOTICES.AnyPlace.md",
 		"CRS_ACCURACY.md", "CRS_LIBRARY.md", "DATUM_ACCURACY.md", "ESTIMATE_ACCURACY.md", "LIDAR_TYPES.md", "LOCATION_LOOKUP.md"
 	};

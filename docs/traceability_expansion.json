@@ -2166,7 +2166,7 @@
    "tests": [
     "Terra.Tests.AnyPlace.PlaceParserTests.RejectsNonsense",
     "Terra.Tests.AnyPlace.PlaceParserTests.PlaceNames",
-    "Terra.Tests.AnyPlace.PlaceParserTests.AmbiguousNameTakesLargestAndSaysSo",
+    "Terra.Tests.AnyPlace.PlaceParserTests.AmbiguousNameAsksWhichOneAndNeverTakesTheLargest",
     "Terra.Tests.AnyPlace.PlaceParserTests.UnknownPlaceIsAnErrorNotAGuess",
     "Terra.Tests.AnyPlace.PlaceParserTests.DescribeIsLocalised",
     "Terra.Tests.AnyPlace.PlaceParserTests.ErrorMessagesAreLocalised"
@@ -4702,7 +4702,7 @@
    "tests": [
     "Terra.Tests.FixA.FixCreditNoticesAndTextTests.APointCloudWithoutACoordinateSystemIsNotLabelledAsFrance",
     "Terra.Tests.FixA.FixCreditNoticesAndTextTests.NoCommandOrComponentTextSaysLambert93ForEveryModel",
-    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheTutorialOfferSaysTheExampleIsInFranceAndTheModuleWorksEverywhere"
+    "Terra.Tests.FixA.FixCreditNoticesAndTextTests.TheTutorialOfferSaysBothExamplesAreInventedAndTheModuleWorksEverywhere"
    ]
   },
   {
@@ -5903,7 +5903,7 @@
    "module": "QC1",
    "feature": "Tutorial (N-17): two synthetic examples in other coordinate-system families, labelled synthetic, in the package, the provenance and the notices; they build to a verified terrain; the chooser shows all three",
    "tests": [
-    "Terra.Tests.Qc1.TutorialTests.TheCatalogHasTwoSyntheticExamplesInOtherCoordinateSystemFamiliesAndTheRealOne_AndNoPlaceIsTheDefault",
+    "Terra.Tests.Qc1.TutorialTests.TheCatalogHasTwoSyntheticExamplesInTwoCoordinateSystemFamilies_AndNoPlaceIsTheDefault",
     "Terra.Tests.Qc1.TutorialTests.EveryExampleFileIsInTheRepositoryEmbeddedInThePluginAndCopiedIntoThePackage",
     "Terra.Tests.Qc1.TutorialTests.TheSyntheticFilesAreTheRecordedOnesAndTheirProvenanceIsWritten",
     "Terra.Tests.Qc1.TutorialTests.TheGeneratorWritesTheSameBytesEveryTime",
@@ -8323,7 +8323,7 @@
    "feature": "QC12-07: terra sample writes the data that the steps name (a gap, a seam, two coordinate systems, feet, a height system, buildings, an old job, a real COPC file, city LiDAR of five places), the files are the cases the steps describe, and the guides name exactly these files",
    "tests": [
     "Terra.Tests.FixV.FixVSampleTests.TheGuidesNameTheFilesOfTheKitAndOnlyTheseAndStartHereSaysSoTruthfully",
-    "Terra.Tests.FixV.FixVSampleTests.TheKitWritesEveryFileItListsAndTheRealCopcFileIsTheEmbeddedOneAndNothingElseIsReal",
+    "Terra.Tests.FixV.FixVSampleTests.TheKitWritesEveryFileItListsAndNothingOfItIsReal",
     "Terra.Tests.FixV.FixVSampleTests.TheOldJobNamesTheOldHeightModeAndIsReadAndMigratedAndTheSampleSurfacesLieWhereTheStepsSay",
     "Terra.Tests.FixV.FixVSampleTests.TheSampleVerbIsInTheHelpInBothLanguagesAndWritesTheKit",
     "Terra.Tests.FixV.FixVSampleTests.TheTilesAreTheCasesTheStepsDescribe"
@@ -8836,6 +8836,133 @@
     "Terra.Tests.FixAA.Jp2DocsTests.TheOwnerStepsExistInBothGuidesAndTheJpeg2000CodeUsesNoNativeLibraryAndNoUnsafeCode",
     "Terra.Tests.FixAA.Jp2DocsTests.TheRoundDocumentStatesWhatTheDecoderSupportsAndWhatItDoesNot",
     "Terra.Tests.FixAA.Jp2DocsTests.TheTraceabilityRowsNameEveryTestOfTheRound"
+   ]
+  },
+  {
+   "id": "FFIXY-01",
+   "module": "FIX-Y",
+   "feature": "Where? box: what an English-speaking person types resolves (boston, ma / Boston MA / Boston, Massachusetts / austin tx / portland, or against portland, me / toronto, on / sydney nsw / perth, wa / london, uk / cambridge, ma against cambridge, uk), in any case and spacing, with US states and DC, Canadian provinces, Australian states and UK nations by name and by code; a name that repeats across states (Springfield, Columbus, Richmond, Arlington, Washington, Rochester, Aurora, Lancaster, Franklin, Salem) is told apart by the state in every way of typing it",
+   "tests": [
+    "Terra.Tests.FixY.FixYPlaceTests.ACityNameThatRepeatsAcrossStatesIsToldApartByTheStateInEveryWayOfTypingIt",
+    "Terra.Tests.FixY.FixYPlaceTests.CoordinatesAndOtherFormsAreNotAffected",
+    "Terra.Tests.FixY.FixYPlaceTests.EveryCanadianProvinceAustralianStateAndUkNationIsReached",
+    "Terra.Tests.FixY.FixYPlaceTests.EveryRegionCodeOfTheListIsAKnownRegionOfItsCountry",
+    "Terra.Tests.FixY.FixYPlaceTests.EveryUsStateIsReachedByItsCodeAndByItsNameInAnyCase",
+    "Terra.Tests.FixY.FixYPlaceTests.TheRegionsAreTheFiftyStatesDcTheTerritoriesTheProvincesTheAustralianStatesAndTheUkNations",
+    "Terra.Tests.FixY.FixYPlaceTests.TheStateDecides",
+    "Terra.Tests.FixY.FixYPlaceTests.WhatAnEnglishSpeakerTypesFindsTheCity",
+    "Terra.Tests.FixY.FixYPlaceTests.WithAStateAProvinceANationOrACountryThePlaceIsExact_AndNothingElseIsSaid"
+   ]
+  },
+  {
+   "id": "FFIXY-02",
+   "module": "FIX-Y",
+   "feature": "Where? box: a bare name with one match resolves at once; a bare name that several places share is a short list (at most eight, the most populous first, one click), never a pick by size, also with the online search on (nothing is sent); a code that is a state and a country asks when both have the city",
+   "tests": [
+    "Terra.Tests.FixY.FixYPlaceTests.ABareNameThatHasOnePlaceResolvesAtOnceAndNothingElseIsSaid",
+    "Terra.Tests.FixY.FixYPlaceTests.ABareNameThatSeveralPlacesShareIsAShortListAndNeverAPick",
+    "Terra.Tests.FixY.FixYPlaceTests.ABareNameWithSeveralPlacesIsNeverResolvedBySizeNotEvenWhenOneIsAGreatCity",
+    "Terra.Tests.FixY.FixYPlaceTests.ACodeThatIsBothAStateAndACountryAsksWhenBothHaveTheCity",
+    "Terra.Tests.FixY.FixYPlaceTests.ANameThatSeveralPlacesShareIsAListEvenWithTheOnlineSearchOn_NothingIsSentAndNothingIsPicked",
+    "Terra.Tests.FixY.FixYPlaceTests.NoPathPicksAPlaceBySizeWithoutSayingSo",
+    "Terra.Tests.FixY.FixYPostalTests.NoCodePathPicksAPlaceBySizeWithoutTellingTheUser"
+   ]
+  },
+  {
+   "id": "FFIXY-03",
+   "module": "FIX-Y",
+   "feature": "Where? box: the offline list holds the named places of every country whatever their size (about 5.3 million: villages, hamlets, neighbourhoods, local areas, counties, regions, countries; Overture Maps with OpenStreetMap contributors ODbL, GeoNames CC BY 4.0, USGS GNIS public domain), compact, in shards read one at a time; every place is found again by what it is typed as",
+   "tests": [
+    "Terra.Tests.FixY.FixYPlaceTests.EveryPlaceOfTheListIsFoundAgainByWhatItIsTypedAs",
+    "Terra.Tests.FixY.FixYPlaceTests.TheListHoldsTheLargeCitiesOfTheEnglishSpeakingCountriesAndTheCapitalsOfTheWorld",
+    "Terra.Tests.FixY.FixYPlaceTests.TheListIsOneCompressedFileOfShards_AndNoShardIsLarge",
+    "Terra.Tests.FixY.FixYPlacesTests.ACountryPlaceThatIsInNoTableIsOneShortLineWithTheOnlineSearchTip",
+    "Terra.Tests.FixY.FixYPlacesTests.AVillageOrHamletTypedWithItsStateOrCountryIsInTheListAtTheGeoNamesPosition",
+    "Terra.Tests.FixY.FixYPlacesTests.EveryNameOfTheListIsFoundInTheShardThatTheBuilderPutItIn",
+    "Terra.Tests.FixY.FixYPlacesTests.RutlandMassachusettsIsFoundByItsNameAndByItsPostalCode",
+    "Terra.Tests.FixY.FixYPlacesTests.TheMainCountriesAreBundledInFull_NothingIsDownloaded",
+    "Terra.Tests.FixY.FixYPlacesTests.TheNumberOfPlacesOfEveryCountryIsTheNumberTheCoverageDocumentStates"
+   ]
+  },
+  {
+   "id": "FFIXY-04",
+   "module": "FIX-Y",
+   "feature": "Where? box: the failure is one short line that says what to try and, with the online search off, that ticking it lets the program ask the place service (only the name is sent); with it on the line does not ask again",
+   "tests": [
+    "Terra.Tests.FixY.FixYPlaceTests.TheStatusLineAlwaysNamesThePlaceWithItsStateOrCountryAndTheMapZone",
+    "Terra.Tests.FixY.FixYPlaceTests.WhatTheBoxCannotFindIsOneShortHelpfulLine",
+    "Terra.Tests.FixY.FixYPlaceTests.WithTheOnlineSearchOffTheLineSaysHowToTurnItOn_AndNothingIsSent",
+    "Terra.Tests.FixY.FixYPlaceTests.WithTheOnlineSearchOnAndNothingFoundTheLineDoesNotAskForTheBoxAgain",
+    "Terra.Tests.FixY.FixYShipTests.ThePlaceBoxAnswersInTwoShortLinesAtMost_TheStatusAndTheCountOfDataListed"
+   ]
+  },
+  {
+   "id": "FFIXY-05",
+   "module": "FIX-Y",
+   "feature": "Postal codes of 122 countries offline (GeoNames, CC BY 4.0): every country with data resolves a code typed with its country name, the shape of a code tells the country (UK, Canada, Netherlands, Ireland, Japan, Poland, Portugal, Brazil, Latvia, Luxembourg), the positions equal the means of the raw GeoNames rows",
+   "tests": [
+    "Terra.Tests.FixY.FixYPostalTests.ACodeTheTableDoesNotKnowIsOneShortLine",
+    "Terra.Tests.FixY.FixYPostalTests.ACodeTypedWithItsCountryNameResolvesToTheRowsOfGeoNames",
+    "Terra.Tests.FixY.FixYPostalTests.ACodeWhoseShapeTellsTheCountryNeedsNoCountryWord",
+    "Terra.Tests.FixY.FixYPostalTests.TheExamplesOfTheOwner"
+   ]
+  },
+  {
+   "id": "FFIXY-06",
+   "module": "FIX-Y",
+   "feature": "Postal codes: a number several countries use is listed with the countries it fits and never resolved for the person; typed with the country (02139 US, us 02139, 02139, USA, Cambridge, MA 02139) it is exact; every way of writing a US ZIP and ZIP+4",
+   "tests": [
+    "Terra.Tests.FixY.FixYPostalTests.ANumberSeveralCountriesUseIsListedWithTheCountriesItFits_NeverResolvedForThePerson",
+    "Terra.Tests.FixY.FixYPostalTests.EveryWayOfWritingAUsZipCode"
+   ]
+  },
+  {
+   "id": "FFIXY-07",
+   "module": "FIX-Y",
+   "feature": "Postal codes: the status line names the place, the postal code, the country and the map zone; the countries bundled and their precision are in docs/POSTAL_COVERAGE.md; the table stays a small bundled file",
+   "tests": [
+    "Terra.Tests.FixY.FixYPostalTests.TheBundledCountriesAreTheOnesTheCoverageDocumentLists",
+    "Terra.Tests.FixY.FixYPostalTests.TheStatusLineNamesThePlaceThePostalCodeTheCountryAndTheMapZone",
+    "Terra.Tests.FixY.FixYPostalTests.TheTableIsASmallBundledFile"
+   ]
+  },
+  {
+   "id": "FFIXY-08",
+   "module": "FIX-Y",
+   "feature": "The E-1027 villa, its tile, its attribution, the real French COPC sample and the folder real-lidar-france leave what the product ships and shows (guides, manuals, release notes, wizard, panel, strings, README, terra sample, package script); the tile stays as test data under tests/data",
+   "tests": [
+    "Terra.Tests.FixY.FixYShipTests.NothingThatShipsOrIsShownNamesTheVillaItsTileTheRealSampleOrTheirNumbers",
+    "Terra.Tests.FixY.FixYShipTests.TheE1027TileIsTestDataOnlyAndNothingOfThePackageCopiesIt",
+    "Terra.Tests.FixY.FixYShipTests.ThePackagedTutorialFolderHoldsOnlyTheSyntheticTilesAndTheirNote",
+    "Terra.Tests.FixY.FixYShipTests.TheProductCodeNamesNoRealExample",
+    "Terra.Tests.FixY.FixYShipTests.TheSamplesHoldNoRealDataAndNoFolderOfAnyCountry"
+   ]
+  },
+  {
+   "id": "FFIXY-09",
+   "module": "FIX-Y",
+   "feature": "The face counts that the guides state for the tutorial are those of the synthetic examples (read by running them); the self-test reads a synthetic tile",
+   "tests": [
+    "Terra.Tests.FixY.FixYShipTests.TheGuidesStateTheFaceCountsThatTheSyntheticTutorialsReallyGive",
+    "Terra.Tests.FixY.FixYShipTests.TheSelfTestReadsASyntheticTile",
+    "Terra.Tests.FixY.FixYTutorialTests.TheSelfTestProbeReadsTheSyntheticTileAndKnowsItsChecksum",
+    "Terra.Tests.FixY.FixYTutorialTests.TheSyntheticTutorialsVerifyAndGiveTheFaceCountsThatTheGuidesState"
+   ]
+  },
+  {
+   "id": "FFIXY-10",
+   "module": "FIX-Y",
+   "feature": "The IGN service is one provider among the others: no default, no first-run mention, its imagery setting among the advanced ones, its download button only inside metropolitan France",
+   "tests": [
+    "Terra.Tests.FixY.FixYShipTests.TheIgnServiceIsOneProviderAmongTheOthers_NoDefault_NoFirstRunMention_NoCommonSetting"
+   ]
+  },
+  {
+   "id": "FFIXY-11",
+   "module": "FIX-Y",
+   "feature": "The panel has its blocks in order (Where, Current terrain, Actions, What do you want to do, More tools, Quick settings), a thin line above each, short texts",
+   "tests": [
+    "Terra.Tests.FixY.FixYShipTests.ThePanelHasItsBlocksInOrder_WithOneHeadingEach_AndNoLongText"
    ]
   }
  ]

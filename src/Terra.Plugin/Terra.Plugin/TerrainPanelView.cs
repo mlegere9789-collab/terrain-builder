@@ -213,6 +213,16 @@ public sealed class TerrainPanelView : Panel
 		return new Font((SystemFont)0, (float?)value, (FontDecoration)0);
 	}
 
+	/// <summary>The thin line between two blocks of the panel.</summary>
+	private static Panel Divider()
+	{
+		return new Panel
+		{
+			Height = 1,
+			BackgroundColor = Color.FromArgb(Accessibility.Palette.HintText)
+		};
+	}
+
 	private static Label Heading(string text)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
@@ -346,11 +356,15 @@ public sealed class TerrainPanelView : Panel
 			Padding = new Padding(8),
 			Spacing = new Size(6, 6)
 		};
+		// the blocks, in the order of PanelLayout.HeadingKeys: Where, Current terrain, Actions, What do you want to do, More tools, Quick settings; a thin line above each heading
 		AddRow(val3, (Control?)(object)new PlaceBox(new PanelPlaceHost()));
+		AddRow(val3, (Control?)(object)Divider());
 		AddRow(val3, (Control?)(object)Heading(Loc.T("panel.job")));
 		AddRow(val3, (Control?)(object)_badge);
 		AddRow(val3, (Control?)(object)_oneLine);
 		AddRow(val3, (Control?)(object)val);
+		AddRow(val3, (Control?)(object)Divider());
+		AddRow(val3, (Control?)(object)Heading(Loc.T("panel.actions")));
 		foreach (PanelAction item3 in PanelActions.Front)
 		{
 			Button val4 = Make(item3);
@@ -358,6 +372,7 @@ public sealed class TerrainPanelView : Panel
 			AddRow(val3, (Control?)(object)val4);
 		}
 		// "What do you want to do?": the city, trees, lawns, garden, people, sun, site report, pictures, materials and the words command, in two drop-down lists
+		AddRow(val3, (Control?)(object)Divider());
 		AddRow(val3, (Control?)(object)Heading(Loc.T("tools.title")));
 		AddRow(val3, (Control?)(object)new ToolPickerView(afterBuild: false, Run));
 		TableLayout val5 = new TableLayout
@@ -394,12 +409,14 @@ public sealed class TerrainPanelView : Panel
 				});
 			}
 		}
+		AddRow(val3, (Control?)(object)Divider());
 		AddRow(val3, (Control?)new Expander
 		{
 			Header = (Control)(object)Heading(Loc.T("panel.more")),
 			Content = (Control)(object)val5,
 			Expanded = false
 		});
+		AddRow(val3, (Control?)(object)Divider());
 		AddRow(val3, (Control?)(object)Heading(Loc.T("panel.settings")));
 		_settingsHost = new Panel();
 		AddRow(val3, (Control?)(object)_settingsHost);

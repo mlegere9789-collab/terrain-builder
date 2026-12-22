@@ -236,9 +236,9 @@ public sealed class PackageLayoutTests
 	[Fact]
 	public void ThePythonSampleFindsTheLibrariesAndTheTutorialInThePackageLayout()
 	{
-		string script = Repo("docs/recovered_1.0.0/samples/python/build_e1027.py");
+		string script = Repo("docs/recovered_1.0.0/samples/python/build_example.py");
 		Assert.Contains("\"net7.0\"", script);
-		Assert.Contains("\"tutorial\", \"E-1027_MNT_300m.tif\"", script);
+		Assert.Contains("\"tutorial\", \"Synthetic_UTM35S_metres.tif\"", script);
 		Assert.Contains("--where", script);
 		Assert.Contains("--where", Repo("docs/recovered_1.0.0/samples/README.md"));
 		Assert.Contains("--where \"$OUT\"", Repo("scripts/package.sh"));
@@ -254,13 +254,13 @@ public sealed class PackageLayoutTests
 			Directory.CreateDirectory(Path.Combine(dir, "net7.0"));
 			Directory.CreateDirectory(Path.Combine(dir, "tutorial"));
 			File.WriteAllText(Path.Combine(dir, "net7.0", "Terra.Pipeline.dll"), "x");
-			File.WriteAllText(Path.Combine(dir, "tutorial", "E-1027_MNT_300m.tif"), "x");
-			var ok = RunPython(python, "-I", Path.Combine(RepoRoot.Path, "docs", "recovered_1.0.0", "samples", "python", "build_e1027.py"), "--where", dir);
+			File.WriteAllText(Path.Combine(dir, "tutorial", "Synthetic_UTM35S_metres.tif"), "x");
+			var ok = RunPython(python, "-I", Path.Combine(RepoRoot.Path, "docs", "recovered_1.0.0", "samples", "python", "build_example.py"), "--where", dir);
 			Assert.Equal(0, ok.Code);
 			Assert.Contains(Path.Combine(dir, "net7.0", "Terra.Pipeline.dll"), ok.Out);
-			Assert.Contains(Path.Combine(dir, "tutorial", "E-1027_MNT_300m.tif"), ok.Out);
-			File.Delete(Path.Combine(dir, "tutorial", "E-1027_MNT_300m.tif"));
-			Assert.Equal(1, RunPython(python, "-I", Path.Combine(RepoRoot.Path, "docs", "recovered_1.0.0", "samples", "python", "build_e1027.py"), "--where", dir).Code);
+			Assert.Contains(Path.Combine(dir, "tutorial", "Synthetic_UTM35S_metres.tif"), ok.Out);
+			File.Delete(Path.Combine(dir, "tutorial", "Synthetic_UTM35S_metres.tif"));
+			Assert.Equal(1, RunPython(python, "-I", Path.Combine(RepoRoot.Path, "docs", "recovered_1.0.0", "samples", "python", "build_example.py"), "--where", dir).Code);
 		}
 		finally { Directory.Delete(dir, true); }
 	}

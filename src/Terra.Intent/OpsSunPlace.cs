@@ -81,6 +81,11 @@ internal static class PlaceFinder
 					continue;
 				}
 			}
+			if (t.Kind == TokKind.Word && TimeOfDayWords.Contains(t.Fold))
+			{
+				// "at sunset" is a time, not a town of the list that happens to be called Sunset
+				continue;
+			}
 			if (t.Kind != TokKind.Word || Clause.IsFiller(t.Fold) || Temporal.IsMonthWord(t.Fold) && !Lex.AdjSelected.Contains(t.Fold) && t.Fold != "mars" && t.Fold != "mar" || Lex.VerbStarters.Contains(t.Fold))
 			{
 				continue;
@@ -117,6 +122,9 @@ internal static class PlaceFinder
 		}
 		return null;
 	}
+
+	/// <summary>Words that name a moment of the day: never the start of a place name, whatever the list of places holds (a town called Sunrise or Sunset is typed with its state).</summary>
+	private static readonly HashSet<string> TimeOfDayWords = new HashSet<string>(StringComparer.Ordinal) { "sunrise", "sunset", "sunup", "sundown", "dawn", "dusk", "noon", "midday", "midnight", "twilight", "lever", "coucher", "aube", "crepuscule", "midi", "minuit" };
 
 	private static int Hemisphere(Tok t, bool latitude)
 	{
@@ -705,9 +713,9 @@ public sealed class SunStudyOp : IntentOperation
 
 	public override Bilingual Name => new Bilingual("Shadows or sun hours", "Ombres ou heures de soleil");
 
-	public override string[] ExamplesEn => new[] { "sun hours on June 21", "shadow study for the winter solstice in Bern", "sun hours from June 1 to June 30" };
+	public override string[] ExamplesEn => new[] { "sun hours on June 21", "shadow study for the winter solstice in Bern, Switzerland", "sun hours from June 1 to June 30" };
 
-	public override string[] ExamplesFr => new[] { "heures d'ensoleillement le 21 juin", "étude d'ombres pour le solstice d'hiver à Berne", "heures d'ensoleillement du 1er juin au 30 juin" };
+	public override string[] ExamplesFr => new[] { "heures d'ensoleillement le 21 juin", "étude d'ombres pour le solstice d'hiver à Berne, Suisse", "heures d'ensoleillement du 1er juin au 30 juin" };
 
 	public override IReadOnlyList<SlotSpec> Slots => new[]
 	{
@@ -777,9 +785,9 @@ public sealed class SunSeriesOp : IntentOperation
 
 	public override Bilingual Name => new Bilingual("A series of light pictures", "Une série d'images de lumière");
 
-	public override string[] ExamplesEn => new[] { "make a series of pictures of the light on June 21", "light series for 21 December in Valparaiso" };
+	public override string[] ExamplesEn => new[] { "make a series of pictures of the light on June 21", "light series for 21 December in Valparaiso, Chile" };
 
-	public override string[] ExamplesFr => new[] { "fais une série d'images de la lumière le 21 juin", "série de lumière pour le 21 décembre à Valparaiso" };
+	public override string[] ExamplesFr => new[] { "fais une série d'images de la lumière le 21 juin", "série de lumière pour le 21 décembre à Valparaiso, Chili" };
 
 	public override IReadOnlyList<SlotSpec> Slots => new[]
 	{
@@ -839,9 +847,9 @@ public sealed class SunQueryOp : IntentOperation
 
 	public override Bilingual Name => new Bilingual("Ask about the sun", "Interroger le soleil");
 
-	public override string[] ExamplesEn => new[] { "when does the sun rise in Kyoto on March 1", "what time is sunset in Nairobi on June 21", "where is the sun at noon on December 21 in Valparaiso" };
+	public override string[] ExamplesEn => new[] { "when does the sun rise in Kyoto, Japan on March 1", "what time is sunset in Nairobi, Kenya on June 21", "where is the sun at noon on December 21 in Valparaiso, Chile" };
 
-	public override string[] ExamplesFr => new[] { "quand le soleil se lève-t-il à Kyoto le 1er mars", "à quelle heure est le coucher du soleil à Nairobi le 21 juin", "où est le soleil à midi le 21 décembre à Valparaiso" };
+	public override string[] ExamplesFr => new[] { "quand le soleil se lève-t-il à Kyoto, Japon le 1er mars", "à quelle heure est le coucher du soleil à Nairobi, Kenya le 21 juin", "où est le soleil à midi le 21 décembre à Valparaiso, Chili" };
 
 	public override IReadOnlyList<SlotSpec> Slots => new[]
 	{
@@ -1055,9 +1063,9 @@ public sealed class PlaceLocateOp : IntentOperation
 
 	public override Bilingual Name => new Bilingual("Go to a place", "Aller à un lieu");
 
-	public override string[] ExamplesEn => new[] { "go to Kyoto", "locate Valparaiso, Chile", "zoom to 47.37, 8.54" };
+	public override string[] ExamplesEn => new[] { "go to Kyoto, Japan", "locate Valparaiso, Chile", "zoom to 47.37, 8.54" };
 
-	public override string[] ExamplesFr => new[] { "va à Kyoto", "localise Valparaiso, Chili", "zoome sur 47,37 ; 8,54" };
+	public override string[] ExamplesFr => new[] { "va à Kyoto, Japon", "localise Valparaiso, Chili", "zoome sur 47,37 ; 8,54" };
 
 	public override IReadOnlyList<SlotSpec> Slots => new[] { new SlotSpec("place", SlotType.Text) };
 
@@ -1155,9 +1163,9 @@ public sealed class PlaceProvidersOp : IntentOperation
 
 	public override Bilingual Name => new Bilingual("Which data exist for a place", "Quelles données existent pour un lieu");
 
-	public override string[] ExamplesEn => new[] { "what data is available for Nairobi", "which lidar providers cover Austin" };
+	public override string[] ExamplesEn => new[] { "what data is available for Nairobi, Kenya", "which lidar providers cover Austin, TX" };
 
-	public override string[] ExamplesFr => new[] { "quelles données existent pour Nairobi", "quels fournisseurs lidar couvrent Austin" };
+	public override string[] ExamplesFr => new[] { "quelles données existent pour Nairobi, Kenya", "quels fournisseurs lidar couvrent Austin, TX" };
 
 	public override IReadOnlyList<SlotSpec> Slots => new[] { new SlotSpec("place", SlotType.Text), new SlotSpec("what", SlotType.Choice).Of("lidar", "dem", "imagery", "buildings") };
 

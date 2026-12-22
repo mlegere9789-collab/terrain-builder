@@ -40,7 +40,7 @@ public class TileSelectorTests
 		Assert.True(t.Box.Value.ContainsPoint(46.946, 7.43));
 		Assert.Contains("bbox=7.43", http.Requested[0]);
 		Assert.Contains("limit=100", http.Requested[0]);
-		Assert.Equal("TerrainBuilder/1.0.1 (AnyPlace data finder)", http.Headers[http.Requested[0]]["User-Agent"]);
+		Assert.Equal("TerrainBuilder/" + Terra.Core.ProductVersion.Short + " (AnyPlace data finder)", http.Headers[http.Requested[0]]["User-Agent"]);
 	}
 
 	[Fact]

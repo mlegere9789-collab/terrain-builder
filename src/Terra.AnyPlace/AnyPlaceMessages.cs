@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Linq;
 using Terra.Core;
 
 namespace Terra.AnyPlace;
@@ -9,13 +10,50 @@ public static class AnyPlaceMessages
 	/// <summary>The position or place text could not be understood.</summary>
 	public static Msg E1040(string text)
 	{
-		return new Msg("E1040", Severity.Block, "The place or position could not be understood.", text, "Type a place such as \"Utrecht, Netherlands\", coordinates such as 52.0907, 5.1214, a UTM position such as 31U 500000 5770000, an MGRS grid reference or a plus code.");
+		return new Msg("E1040", Severity.Block, "This is not a place or position I can read.", text, "Try \"City, State\" or \"City, Country\", or coordinates such as 52.0907, 5.1214.");
 	}
 
-	/// <summary>The name is not in the built-in gazetteer.</summary>
-	public static Msg E1041(string name)
+	/// <summary>The name is not in the built-in list. Short on purpose: it is shown in the panel's Where? box.</summary>
+	public static Msg E1041(string name, bool searchedOnline = false)
 	{
-		return new Msg("E1041", Severity.Block, "This place is not in the built-in list of places.", name, "Add the country (\"Name, Country\"), type coordinates, or switch on the online place search.");
+		if (searchedOnline)
+		{
+			return new Msg("E1041", Severity.Block, "The place service does not know \"" + name + "\" either.", "", "Try \"City, Country\" or coordinates.");
+		}
+		return new Msg("E1041", Severity.Block, "I do not know \"" + name + "\" offline.", "", "Try \"City, Country\", coordinates, or tick Online place search (it sends only the name you typed to the place service).");
+	}
+
+	/// <summary>Several places of the built-in list fit what was typed: the person chooses, nothing is picked by size. At most eight are listed, the most populous first.</summary>
+	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<GazetteerPlace> places)
+	{
+		const int Shown = PlaceParser.MaxChoices;
+		string list = string.Join(" | ", GazetteerPlace.ListLines(places.Take(Shown).ToList(), false));
+		if (places.Count > Shown)
+		{
+			list += " | ...";
+		}
+		return new Msg("E1410", Severity.Block, "Which one? Several places are called \"" + typed + "\".", list, "Type the state or country too, for example \"" + places[0].TypedForm + "\", or a postal code.");
+	}
+
+	/// <summary>A postal code that several countries use: the person says which country (or types it with the country).</summary>
+	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<PostalMatch> matches)
+	{
+		const int Shown = PlaceParser.MaxChoices;
+		string list = string.Join(" | ", matches.Take(Shown).Select(m => m.DisplayName));
+		if (matches.Count > Shown)
+		{
+			list += " | ...";
+		}
+		return new Msg("E1410", Severity.Block, "Which one? The code \"" + typed + "\" is used in several countries.", list, "Type the country with the code, for example \"" + matches[0].Typed + " " + matches[0].Iso2 + "\".");
+	}
+
+	/// <summary>
+	/// Information, not a question: the name and the state or country fit several places, one of them of a higher kind than all the others (a city among villages and hamlets); it was taken, and the person is told
+	/// how many others there are and that a postal code is exact. A population is never looked at.
+	/// </summary>
+	public static Msg I1411(string chosen, int others)
+	{
+		return new Msg("I1411", Severity.Info, "Taken: " + chosen + " (the only one of its kind). " + others.ToString(CultureInfo.InvariantCulture) + " other places here have this name; a postal code names one exactly.", "", "");
 	}
 
 	/// <summary>More than one place has this name.</summary>

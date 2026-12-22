@@ -53,7 +53,7 @@ internal static class CliHarness
 		return dir;
 	}
 
-	public static string TutorialTif => Path.Combine(RepoRoot.Path, "docs", "recovered_1.0.0", "tutorial", "E-1027_MNT_300m.tif");
+	public static string TutorialTif => Path.Combine(RepoRoot.Path, "tests", "data", "e1027", "E-1027_MNT_300m.tif");
 
 	public static string AutzenLas => Path.Combine(RepoRoot.Path, "tests", "data", "autzen_trim.las");
 }

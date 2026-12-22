@@ -173,7 +173,7 @@ public static class AcceptanceBudgets
 	};
 
 	/// <summary>
-	/// Cases on REAL terrain: the 300 m tutorial tile of the repository (601 x 601 nodes of 0.5 m, a hillside with a building; docs/recovered_1.0.0/tutorial). They are the same kind of area as the held-out areas
+	/// Cases on REAL terrain: the 300 m test tile of the repository (601 x 601 nodes of 0.5 m, a hillside with a building; tests/data/e1027). They are the same kind of area as the held-out areas
 	/// of docs/recovered_1.0.0/ESTIMATE_ACCURACY.md, on data every checkout has.
 	/// </summary>
 	public static readonly EstimateCase[] TutorialEstimateCases =
@@ -206,7 +206,7 @@ public static class AcceptanceBudgets
 		{
 			return null;
 		}
-		string p = Path.Combine(d, "docs", "recovered_1.0.0", "tutorial", "E-1027_MNT_300m.tif");
+		string p = Path.Combine(d, "tests", "data", "e1027", "E-1027_MNT_300m.tif");
 		return File.Exists(p) ? p : null;
 	}
 

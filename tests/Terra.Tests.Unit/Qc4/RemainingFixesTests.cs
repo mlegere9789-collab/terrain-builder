@@ -337,7 +337,7 @@ public sealed class RemainingFixesTests
 		foreach (var t in new[] { en, fr })
 		{
 			Assert.Contains("France", t["opt.Texture.IgnImagery"]);
-			Assert.Contains("France", t["firstrun.tip"]);
+			Assert.DoesNotContain("France", t["firstrun.tip"]);   // no real example of one country is offered any more (fix round Y)
 		}
 		string ui = Read("src/Terra.Plugin/Terra.Plugin/Ui.cs");
 		Assert.DoesNotContain("\"Lambert-93\"", ui);

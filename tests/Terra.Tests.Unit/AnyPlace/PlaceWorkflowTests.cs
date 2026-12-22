@@ -121,7 +121,7 @@ public class PlaceWorkflowTests
 	[Fact]
 	public void DataFolderIsPerPlaceAndProviderAndSafe()
 	{
-		PlaceFix fix = PlaceParser.Parse("Zürich");
+		PlaceFix fix = PlaceParser.Parse("Zürich, Switzerland");
 		string f = PlaceWorkflow.DataFolder(Path.Combine("base", "x"), fix, ProviderRegistry.ById("ch-swisstopo-swissalti3d"));
 		Assert.Equal(Path.Combine("base", "x", "terrain-data", "Zurich__CH", "ch-swisstopo-swissalti3d"), f);
 		PlaceFix odd = new PlaceFix(1, 2, PlaceKind.Online, "../../etc: passwd?", 1);

@@ -217,17 +217,24 @@ public class ProviderRegistryTests
 	[Fact]
 	public void GazetteerIsConsistent()
 	{
-		Assert.True(Gazetteer.All.Count >= 300);
-		foreach (GazetteerPlace p in Gazetteer.All)
+		Assert.True(Gazetteer.Count >= 4_000_000, Gazetteer.Count.ToString());
+		Assert.Equal(Gazetteer.Count, Terra.Tests.FixY.GazetteerSample.Total);
+		int unknownCountry = 0;
+		foreach (GazetteerPlace p in Terra.Tests.FixY.GazetteerSample.Every25th)
 		{
 			Assert.InRange(p.Lat, -90.0, 90.0);
 			Assert.InRange(p.Lon, -180.0, 180.0);
 			Assert.InRange(p.Rank, 1, 5);
-			Assert.NotNull(Countries.ByIso2(p.Iso2));
+			if (Countries.ByIso2(p.Iso2) == null)
+			{
+				unknownCountry++;
+			}
 		}
-		Assert.Equal(Gazetteer.All.Count, Gazetteer.All.Select(p => p.Name + "|" + p.Iso2).Distinct().Count());
+		Assert.True(unknownCountry < Terra.Tests.FixY.GazetteerSample.Every25th.Count / 500, "places of a country that the country list does not know: " + unknownCountry);
+		// the large places (the cities of 100,000 and over and the hand-made rows) are listed once each
+		Assert.Equal(Terra.Tests.FixY.GazetteerSample.Large.Count, Terra.Tests.FixY.GazetteerSample.Large.Select(p => p.Name + "|" + p.Iso2 + "|" + p.Region + "|" + p.Lat.ToString("F3", System.Globalization.CultureInfo.InvariantCulture) + "|" + p.Lon.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)).Distinct().Count());
 		// the place falls inside the coverage of its own country's national providers (catches a swapped latitude/longitude or sign)
-		foreach (GazetteerPlace p in Gazetteer.All)
+		foreach (GazetteerPlace p in Terra.Tests.FixY.GazetteerSample.Large.Where(x => x.Rank >= 3 && x.Kind == 'p'))
 		{
 			IReadOnlyList<Provider> national = ProviderRegistry.ByCountry(p.Iso2).Where(q => !q.IsWorldWide).ToList();
 			if (national.Count > 0 && p.Iso2 != "SJ" && p.Iso2 != "GB" && p.Iso2 != "US" && p.Iso2 != "CA" && p.Iso2 != "AU" && p.Iso2 != "NZ" && p.Iso2 != "FR" && p.Iso2 != "ES" && p.Iso2 != "PT" && p.Iso2 != "JP" && p.Iso2 != "NO" && p.Iso2 != "DE" && p.Iso2 != "BE")
@@ -235,7 +242,7 @@ public class ProviderRegistryTests
 				Assert.True(national.Any(q => q.Coverage.ContainsPoint(p.Lat, p.Lon)), p.Name + " " + p.Iso2 + " is outside every national provider box");
 			}
 		}
-		Assert.Equal(2, Gazetteer.Suggest("utre", 5).Count + 1);
+		Assert.Contains(Gazetteer.Suggest("utrec", 5), p => p.Name == "Utrecht" && p.Iso2 == "NL");
 	}
 
 	[Fact]

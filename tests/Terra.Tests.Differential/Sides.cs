@@ -72,7 +72,7 @@ public static class Repo
             return stage;
         }
     }
-    public static string Tutorial => Path.Combine(Root, "docs", "recovered_1.0.0", "tutorial", "E-1027_MNT_300m.tif");
+    public static string Tutorial => Path.Combine(Root, "tests", "data", "e1027", "E-1027_MNT_300m.tif");
     public static string OrigCliDll => Path.Combine(OrigDir, "terra.dll");
     public static string NewCliDll => Built("Terra.Cli", "net8.0", "terra.dll");
 
@@ -84,7 +84,7 @@ public static class Repo
             if (Environment.GetEnvironmentVariable("TERRA_SKIP_DIFFERENTIAL") == "1") return "TERRA_SKIP_DIFFERENTIAL=1 is set";
             if (!File.Exists(OrigCliDll)) return "the original 1.0.0 binaries are not there (" + OrigDir + ": recovered_binaries_1.0.0/cli/terra.dll is missing); restore the folder recovered_binaries_1.0.0 of the repository or set TERRA_ORIG_DIR";
             if (!File.Exists(NewCliDll)) return "the rebuilt command-line tool is not built (" + NewCliDll + "); run: dotnet build Terrain.sln";
-            if (!File.Exists(Path.Combine(Root, "docs", "recovered_1.0.0", "tutorial", "E-1027_MNT_300m.tif"))) return "the tutorial tile docs/recovered_1.0.0/tutorial/E-1027_MNT_300m.tif is missing";
+            if (!File.Exists(Tutorial)) return "the test tile tests/data/e1027/E-1027_MNT_300m.tif is missing";
             return null;
         }
     }

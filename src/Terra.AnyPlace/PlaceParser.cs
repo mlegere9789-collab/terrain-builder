@@ -43,10 +43,21 @@ public static class PlaceParser
 		string s = Clean(text);
 		try
 		{
+			// a code written with a hyphen between its parts (Japan, Poland, Portugal, Brazil, a ZIP+4) would be read as a pair of numbers: it is tried as a postal code first
+			// (a coordinate has a decimal point, or a space or comma before its minus sign)
+			if (HyphenCode.IsMatch(s) && s.IndexOf('.') < 0 && TryPostal(s, text, out fix, out error))
+			{
+				return fix != null;
+			}
 			fix = TryLink(s) ?? TryEpsg(s) ?? TryPlusCode(s) ?? TryMgrs(s) ?? TryUtm(s) ?? TryLatLon(s);
 			if (fix != null)
 			{
 				return true;
+			}
+			// a postal code (with or without the country, a region or the name of the place): the country is told by the shape of the code or by the word typed with it
+			if (TryPostal(s, text, out fix, out error))
+			{
+				return fix != null;
 			}
 		}
 		catch (FormatException ex)
@@ -60,6 +71,27 @@ public static class PlaceParser
 			return false;
 		}
 		return TryName(s, text, out fix, out error);
+	}
+
+	private static readonly Regex HyphenCode = new Regex(@"[A-Za-z0-9]-[A-Za-z0-9]", RegexOptions.CultureInvariant);
+
+	/// <summary>True when the text held a postal code the table knows: fix is the place, or null and error says which one (several countries use the code).</summary>
+	private static bool TryPostal(string s, string original, out PlaceFix fix, out Msg error)
+	{
+		fix = null;
+		error = null;
+		IReadOnlyList<PostalMatch> postal = PostalCodes.Find(s);
+		if (postal.Count == 1)
+		{
+			fix = FromPostal(postal[0]);
+			return true;
+		}
+		if (postal.Count > 1)
+		{
+			error = AnyPlaceMessages.E1410(original.Trim(), postal);
+			return true;
+		}
+		return false;
 	}
 
 	// ------------------------------------------------------------------ cleaning
@@ -628,74 +660,66 @@ public static class PlaceParser
 		error = null;
 		string text = Regex.Replace(cleaned, @"\s*\(([^)]*)\)\s*$", ", $1", RegexOptions.CultureInvariant).Trim();
 		List<string> parts = text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).Where(p => p.Length > 0).ToList();
-		if (parts.Count == 0)
+		if (parts.Count == 0 || !parts.Any(p => p.Any(char.IsLetter)))
 		{
 			error = AnyPlaceMessages.E1040(original.Trim());
 			return false;
 		}
-		if (!parts.Any(p => p.Any(char.IsLetter)))
+		bool qualified;
+		IReadOnlyList<GazetteerPlace> found = PlaceNames.Lookup(text, out qualified);
+		if (found.Count == 0)
 		{
-			error = AnyPlaceMessages.E1040(original.Trim());
-			return false;
-		}
-		string name = parts[0];
-		string iso = null;
-		if (parts.Count >= 2)
-		{
-			Country c;
-			if (Countries.TryFind(parts[parts.Count - 1], out c))
-			{
-				iso = c.Iso2;
-			}
-			else if (parts.Count == 2 && Countries.TryFind(parts[1], out c))
-			{
-				iso = c.Iso2;
-			}
-		}
-		else
-		{
-			// "Utrecht Netherlands" without a comma: try the last word(s) as the country
-			string[] words = name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-			for (int take = Math.Min(3, words.Length - 1); take >= 1 && iso == null; take--)
-			{
-				string tail = string.Join(" ", words.Skip(words.Length - take));
-				Country c;
-				if (Countries.TryFind(tail, out c))
-				{
-					string head = string.Join(" ", words.Take(words.Length - take));
-					if (Gazetteer.Find(head, c.Iso2).Count > 0)
-					{
-						iso = c.Iso2;
-						name = head;
-					}
-				}
-			}
-		}
-		IReadOnlyList<GazetteerPlace> found = Gazetteer.Find(name, iso);
-		if (found.Count == 0 && iso != null)
-		{
-			// the named country has no such place in the built-in list
 			error = AnyPlaceMessages.E1041(original.Trim());
 			return false;
 		}
-		if (found.Count == 0)
+		if (found.Count > 1)
 		{
-			error = Gazetteer.Suggest(name, 1).Count > 0 ? AnyPlaceMessages.E1041(original.Trim() + " (" + string.Join(", ", Gazetteer.Suggest(name, 5).Select(p => p.Name + ", " + p.Iso2)) + ")") : AnyPlaceMessages.E1041(original.Trim());
-			return false;
+			// with a state, a province, a nation or a country in the text, one place of a higher kind than all the others (a city among villages and hamlets of the same name) is the place, with no list, and the person is told (I1411) how many others there are;
+			// without one, or when several places are of the highest kind, the person chooses (a list in the panel and in the commands): nothing is picked by size
+			GazetteerPlace top = qualified ? PlaceNames.OnlyOneOfTheHighestKind(found) : null;
+			if (top == null)
+			{
+				error = AnyPlaceMessages.E1410(original.Trim(), found);
+				return false;
+			}
+			fix = ToFix(top).With(new[] { AnyPlaceMessages.I1411(top.DisplayName, found.Count - 1) }, new PlaceFix[0]);
+			return true;
 		}
-		GazetteerPlace best = found[0];
-		List<PlaceFix> alts = found.Skip(1).Select(p => ToFix(p)).ToList();
-		List<Msg> warns = new List<Msg>();
-		if (alts.Count > 0 && iso == null)
-		{
-			warns.Add(AnyPlaceMessages.W1042(found.Count, best.Name + ", " + best.Iso2));
-		}
-		fix = ToFix(best).With(warns, alts);
+		fix = ToFix(found[0]);
 		return true;
+	}
+
+	/// <summary>The most places the list of "Which one?" shows.</summary>
+	public const int MaxChoices = 8;
+
+	/// <summary>The places a typed name or postal code can mean when it can mean several (the most populous first, at most as many as the list holds); empty when the text is a coordinate, names one place or none.</summary>
+	public static IReadOnlyList<PlaceChoice> Choices(string text)
+	{
+		PlaceFix fix;
+		Msg error;
+		if (string.IsNullOrWhiteSpace(text) || TryParse(text, out fix, out error) || error.Code != "E1410")
+		{
+			return new PlaceChoice[0];
+		}
+		string cleaned = Clean(text);
+		IReadOnlyList<PostalMatch> postal = PostalCodes.Find(cleaned);
+		if (postal.Count > 1)
+		{
+			return postal.Take(MaxChoices).Select(m => new PlaceChoice(FromPostal(m), m.DisplayName + " (" + m.Typed + ")", m.Typed + " " + m.Iso2)).ToList();
+		}
+		List<GazetteerPlace> shown = PlaceNames.Lookup(cleaned).Take(MaxChoices).ToList();
+		IReadOnlyList<string> lines = GazetteerPlace.ListLines(shown, true);
+		return shown.Select((p, i) => new PlaceChoice(ToFix(p), lines[i], p.TypedForm)).ToList();
+	}
+
+	internal static PlaceFix FromPostal(PostalMatch m)
+	{
+		string label = m.Typed + " " + m.Place + ", " + (m.Region.Length > 0 && m.RegionName.Length > 0 ? m.Region + ", " : "") + m.Iso2;
+		return new PlaceFix(m.Lat, m.Lon, PlaceKind.PostalCode, label, m.Approximate ? 5000.0 : 1500.0, m.Iso2, null, null, m.DisplayName, m.Typed);
 	}
 
 	internal static PlaceFix ToFix(GazetteerPlace p)
 	{
-		return new PlaceFix(p.Lat, p.Lon, PlaceKind.Gazetteer, p.Name + ", " + p.Iso2, p.Rank >= 4 ? 3000.0 : (p.Rank == 3 ? 1500.0 : 800.0), p.Iso2);
+		return new PlaceFix(p.Lat, p.Lon, PlaceKind.Gazetteer, p.Name + ", " + (p.Region.Length > 0 ? p.Region + ", " : "") + p.Iso2, p.Rank >= 4 ? 3000.0 : (p.Rank == 3 ? 1500.0 : 800.0), p.Iso2, null, null, p.DisplayName);
 	}
 }

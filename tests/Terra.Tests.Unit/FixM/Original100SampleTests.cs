@@ -13,15 +13,15 @@ namespace Terra.Tests.FixM;
 
 /// <summary>
 /// The documented results of the original 1.0.0 release (docs/recovered_1.0.0), asserted directly.
-/// THE SAMPLE: docs/recovered_1.0.0/tutorial/E-1027_MNT_300m.tif is the ORIGINAL 1.0.0 SAMPLE, a 300 m crop of a real LiDAR HD elevation tile of a villa on a coast (Lambert-93, IGN69 heights).
-/// It is a test and tutorial case, not a default place: nothing in the product assumes it or its country. The numbers below are the 1.0.0 release's own figures
+/// THE SAMPLE: tests/data/e1027/E-1027_MNT_300m.tif is the ORIGINAL 1.0.0 SAMPLE, a 300 m crop of a real LiDAR HD elevation tile of a villa on a coast (Lambert-93, IGN69 heights).
+/// It is TEST DATA ONLY (fix round Y): the product does not ship it, offer it or mention it; the tests keep it as a real, measured terrain of the 1.0.0 programme. The numbers below are the 1.0.0 release's own figures
 /// (plan section 5.12, docs/recovered_1.0.0/PLAN_CONFLICTS.md C-1 and integration/net48.md).
 /// The owner's own 14 full tiles of that programme are NOT in this repository (they are 55.9 million nodes of the owner's data), so the tile-level figure of the 1.0.0 audit (136,525 nodata nodes)
 /// cannot be reproduced on them here; it is tested on a labelled synthetic replica of the same census in <see cref="TheNodataCensusReproducesThe1_0_0AuditFigures_OnASyntheticReplica"/>.
 /// </summary>
 public class Original100SampleTests : IDisposable
 {
-	private const string Sample = "docs/recovered_1.0.0/tutorial/E-1027_MNT_300m.tif";
+	private const string Sample = "tests/data/e1027/E-1027_MNT_300m.tif";
 	private static readonly double[] Area = { 1059242.0, 6305757.0, 1059342.0, 6305857.0 };   // the 100 m x 100 m area of the 1.0.0 tutorial
 
 	private readonly string _dir = Path.Combine(Path.GetTempPath(), "terra-fixm-e1027-" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -60,12 +60,11 @@ public class Original100SampleTests : IDisposable
 		Assert.Equal(1059141.0, s.Info.X0);
 		Assert.Equal(6305957.0, s.Info.Y0);
 		Assert.Equal("EPSG:2154", s.Info.Horizontal);
-		string attribution = File.ReadAllText(Terra.Tests.Fix.SourceTree.Path_("docs/recovered_1.0.0/tutorial/ATTRIBUTION.txt"));
+		string attribution = File.ReadAllText(Terra.Tests.Fix.SourceTree.Path_("tests/data/e1027/ATTRIBUTION.txt"));
 		Assert.Contains("Licence Ouverte", attribution);
 		Assert.Contains("values are unchanged", attribution);
-		// the copy inside the plug-in is the same file
-		using SHA256 sha2 = SHA256.Create();
-		Assert.Equal(hash, BitConverter.ToString(sha2.ComputeHash(File.ReadAllBytes(Terra.Tests.Fix.SourceTree.Path_("src/Terra.Plugin/Terra.Tutorial.E-1027_MNT_300m.tif")))).Replace("-", "").ToLowerInvariant());
+		// the plug-in carries no copy of it any more
+		Assert.False(File.Exists(Terra.Tests.Fix.SourceTree.Path_("src/Terra.Plugin/Terra.Tutorial.E-1027_MNT_300m.tif")));
 	}
 
 	[Fact]

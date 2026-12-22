@@ -4856,7 +4856,7 @@
   {
    "path": "Texture.IgnImagery",
    "step": "Data",
-   "tier": "common",
+   "tier": "more",
    "en": {
     "label": "Photos: download IGN France aerial photos (France only)",
     "tip": "Downloads IGN France orthophotographs for the area and drapes them on the model. Works only for an area in metropolitan France, and only while Online data is on (a job file cannot switch it on). The area is sent to data.geopf.fr; the full list of what uses the internet is in the manual.",

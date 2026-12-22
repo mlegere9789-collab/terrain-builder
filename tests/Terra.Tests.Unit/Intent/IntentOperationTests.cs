@@ -256,14 +256,14 @@ public class ParsingBehaviourTests
 		Assert.Equal("which-hemisphere", none.Question.Id);
 		Assert.Equal("2026-06-21", P("shadow study for the summer solstice", "lat=47").Calls[0].Slots["date"]);
 		Assert.Equal("2026-12-21", P("shadow study for the summer solstice", "lat=-33").Calls[0].Slots["date"]);
-		Assert.Equal("2026-12-21", P("sun hours on the summer solstice in Valparaiso").Calls[0].Slots["date"]);
+		Assert.Equal("2026-12-21", P("sun hours on the summer solstice in Valparaiso, Chile").Calls[0].Slots["date"]);
 	}
 
 	[Fact]
 	public void Questions_about_the_sun_are_answered_with_the_sun_module()
 	{
 		IntentContext ctx = IntentEval.Context("none", Lang.En);
-		ParseResult r = Engine.Parse("when does the sun rise in Kyoto on March 1", ctx);
+		ParseResult r = Engine.Parse("when does the sun rise in Kyoto, Japan on March 1", ctx);
 		PlanBuild b = Engine.BuildPlan(r, ctx);
 		ActionPlan plan = b.Plan;
 		Assert.False(plan.ChangesDocument);

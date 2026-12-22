@@ -161,19 +161,38 @@ class JobJsonLeaves(unittest.TestCase):
         return json.dumps(d, indent=2)
 
     def test_the_intended_leaves_and_new_members(self):
-        n = self.job(mode='AsSupplied', crs='', plugin='1.0.1', extra={'Sun': {'Latitude': 0}})
+        n = self.job(mode='AsSupplied', crs='', plugin=C.PRODUCT_VERSION, extra={'Sun': {'Latitude': 0}})
         self.assertIsNotNone(category('estimate', 'job JSON', self.job(), n))
 
     def test_any_other_leaf_that_moves_is_a_regression(self):
-        ok = dict(mode='AsSupplied', crs='', plugin='1.0.1')
+        ok = dict(mode='AsSupplied', crs='', plugin=C.PRODUCT_VERSION)
         self.assertIsNone(category('estimate', 'job JSON', self.job(), self.job(**{**ok, 'offset': 5})))
         self.assertIsNone(category('estimate', 'job JSON', self.job(), self.job(**{**ok, 'mode': 'GeoidToEllipsoidal'})))
         self.assertIsNone(category('estimate', 'job JSON', self.job(), self.job(**{**ok, 'crs': 'EPSG:32631'})))
         self.assertIsNone(category('estimate', 'job JSON', self.job(), self.job(**{**ok, 'passed': False})))
-        self.assertIsNone(category('estimate', 'job JSON', self.job(), self.job(**{**ok, 'plugin': '1.0.2'})))
+        self.assertIsNone(category('estimate', 'job JSON', self.job(), self.job(**{**ok, 'plugin': '9.9.9'})))
         # a member of the original that is missing from the new text
         n = json.loads(self.job(**ok)); del n['Aoi']['Side']
         self.assertIsNone(category('estimate', 'job JSON', self.job(), json.dumps(n, indent=2)))
+
+
+class PanelLine(unittest.TestCase):
+    """fix round Y: the one-line summary of a document with no terrain says 'No terrain yet.' and nothing else of the call moves"""
+    OLD = 'ret="' + C.PANEL_OLD + '"\narg0=Terra.Core.PanelSummary(Faces=2;HasTerrain=False;Name="a";)'
+
+    def new(self, sentence=None, tail='Name="a";'):
+        return 'ret="' + (sentence or C.PANEL_NEW) + '"\narg0=Terra.Core.PanelSummary(Faces=2;HasTerrain=False;' + tail + ')'
+
+    def cat(self, new):
+        return category('Terra.Core', 'DIFF Terra.Core.PanelModel::OneLine(Terra.Core.PanelSummary)', self.OLD, new, kind='fuzz')
+
+    def test_the_intended_sentence(self):
+        self.assertEqual('ux-text', self.cat(self.new()))
+
+    def test_any_other_change_is_a_regression(self):
+        self.assertIsNone(self.cat(self.new(sentence='No terrain. Start the wizard.')))
+        self.assertIsNone(self.cat(self.new(tail='Name="b";')))
+        self.assertIsNone(self.cat(self.OLD.replace('Faces=2', 'Faces=3').replace(C.PANEL_OLD, C.PANEL_NEW)))
 
 
 if __name__ == '__main__':

@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Name of the draft Release to make when everything passed (for example v1.0.1). Leave empty to keep the files only as a download of this run."
+        description: "Name of the draft Release to make when everything passed (for example v1.0.2). Leave empty to keep the files only as a download of this run."
         required: false
         default: ""
   push:

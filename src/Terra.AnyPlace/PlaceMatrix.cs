@@ -16,7 +16,7 @@ public static class PlaceMatrix
 	/// <summary>"Name, Country" texts as a person would type them; they are resolved by <see cref="PlaceParser"/>.</summary>
 	public static readonly IReadOnlyList<string> Places = new[]
 	{
-		"Utrecht, Netherlands", "Valparaíso, Chile", "Nairobi, Kenya", "Kyoto, Japan", "Bern, Switzerland", "Austin, United States",
+		"Utrecht, Netherlands", "Valparaíso, Chile", "Nairobi, Kenya", "Kyoto, Japan", "Bern, Switzerland", "Austin, TX",
 		"Paris, France", "Edinburgh, United Kingdom", "Munich, Germany", "Cologne, Germany", "Tromsø, Norway", "Longyearbyen, Svalbard",
 		"Sydney, Australia", "Queenstown, New Zealand", "Auckland, New Zealand", "Vancouver, Canada", "Ottawa, Canada", "Mexico City, Mexico",
 		"São Paulo, Brazil", "Buenos Aires, Argentina", "Cape Town, South Africa", "Reykjavik, Iceland", "Seoul, South Korea", "Vienna, Austria",

@@ -97,7 +97,7 @@ public sealed class VerificationDocTests
 		var core = Steps().Where(s => s.Prefix == "CO").ToList();
 		Assert.True(core.Count >= 14);
 		string all = string.Join("\n", core.Select(s => s.Body));
-		foreach (string must in new[] { "_PackageManager", "TerrainAbout", "TerrainSelfTest", "SELF-TEST PASSED", "TerrainSpike", "`Terrain`", "quick screen", "Fast", "Balanced", "Exact", "TerrainBuild", "TerrainTutorial", "82,398", "80,806", "TerrainVerify", "VERIFIED", "TerrainExport", "TerrainContours", "TerrainSection", "TerrainProbe", "TerrainSettings", "SetDotNetRuntime", "Grasshopper", "E201" })
+		foreach (string must in new[] { "_PackageManager", "TerrainAbout", "TerrainSelfTest", "SELF-TEST PASSED", "TerrainSpike", "`Terrain`", "quick screen", "Fast", "Balanced", "Exact", "TerrainBuild", "TerrainTutorial", "20,004", "16,204", "TerrainVerify", "VERIFIED", "TerrainExport", "TerrainContours", "TerrainSection", "TerrainProbe", "TerrainSettings", "SetDotNetRuntime", "Grasshopper", "E201" })
 		{
 			Assert.Contains(must, all);
 		}

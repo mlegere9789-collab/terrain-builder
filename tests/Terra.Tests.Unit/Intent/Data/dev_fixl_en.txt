@@ -30,17 +30,17 @@ none | hide the spot heights | ACT terrain.layers group=spot-heights visible=fal
 none | display the labels | ACT terrain.layers group=labels visible=true
 none | show all layers | ACT terrain.layers group=all visible=true
 none | open the options | ACT terrain.settings
-none | what is the rainfall at Bern | ACT env.weather place=Bern
-none | site report for Kyoto in imperial units | ACT env.report place=Kyoto units=imperial
-none | give me the soil of Nairobi | ACT env.soil place=Nairobi
-none | earthquake risk at Valparaiso | ACT env.hazards place=Valparaiso
+none | what is the rainfall at Bern, Switzerland | ACT env.weather place=Bern, Switzerland
+none | site report for Kyoto, Japan in imperial units | ACT env.report place=Kyoto, Japan units=imperial
+none | give me the soil of Nairobi, Kenya | ACT env.soil place=Nairobi, Kenya
+none | earthquake risk at Valparaiso, Chile | ACT env.hazards place=Valparaiso, Chile
 none | plants for a sunny garden | ACT plants.suggest light=full
 none | which plants suit wet shade | ACT plants.suggest light=shade moisture=wet
 none | design a garden of 8 plants with butterflies | ACT plants.garden count=8 goal=Pollinators
 none | render an image at 2560 x 1440 | ACT render.image height=1440 width=2560
 none | render a best quality picture | ACT render.image quality=best
 none | render a panorama | ACT render.image view=panorama
-none | render an image at 9 am on 1 july in Kyoto | ACT render.image date=2026-07-01 place=Kyoto time=09:00
+none | render an image at 9 am on 1 july in Kyoto, Japan | ACT render.image date=2026-07-01 place=Kyoto, Japan time=09:00
 none | make a year animation of 36 frames | ACT render.animation frames=36 kind=year
 none | export the scene as gltf | ACT render.export format=gltf
 none | use the raytraced look | ACT render.look mode=raytraced
@@ -75,14 +75,14 @@ none | undo the build | ACT terrain.undo
 none | undo the last export | ACT terrain.undo
 none | redo the last command | ACT terrain.redo
 none | open the settings window | ACT terrain.settings
-none | give me the weather at Kyoto | ACT env.weather place=Kyoto
+none | give me the weather at Kyoto, Japan | ACT env.weather place=Kyoto, Japan
 none | what is the climate here | ACT env.weather
 none | site report as text | ACT env.report format=text
 none | is the soil acidic here | ACT env.soil
-none | hazards at Nairobi | ACT env.hazards place=Nairobi
+none | hazards at Nairobi, Kenya | ACT env.hazards place=Nairobi, Kenya
 none | which plants like dry alkaline soil | ACT plants.suggest moisture=dry soil=alkaline
 none | plants for part shade in drifts | ACT plants.suggest light=part style=drifts
-none | design a garden with 20 plants for pollinators in Utrecht | ACT plants.garden count=20 goal=Pollinators place=Utrecht
+none | design a garden with 20 plants for pollinators in Utrecht, Netherlands | ACT plants.garden count=20 goal=Pollinators place=Utrecht, Netherlands
 none | render an image at 3840 x 2160 in draft quality | ACT render.image height=2160 quality=draft width=3840
 none | render the view from above at noon | ACT render.image time=12:00 view=aerial
 none | render a panorama at night | ACT render.image view=panorama
@@ -100,6 +100,6 @@ none | recommend plants for acid soil | ACT plants.suggest soil=acid
 none | give me the elevation here | ACT terrain.probe
 none | tell me the height at this point | ACT terrain.probe
 none | suggest plants for a dry acid soil in full sun | ACT plants.suggest light=full moisture=dry soil=acid
-none | site report for Quito in metric | ACT env.report place=Quito units=metric
+none | site report for Quito, Ecuador in metric | ACT env.report place=Quito, Ecuador units=metric
 none | render 4K from above at 15:00 on June 21 in Reykjavik | ACT render.image date=2026-06-21 place=Reykjavik time=15:00 view=aerial width=3840
 none | undo the last terrain step | ACT terrain.undo

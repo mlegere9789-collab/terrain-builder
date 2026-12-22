@@ -5,6 +5,12 @@
 - **JPEG 2000 (JP2, J2K) elevation rasters work.** Agencies deliver elevation as JPEG 2000 (for example a statewide LiDAR raster of several gigabytes with its `.aux.xml`, `.xml`, `.vat.dbf` and layer files). A decoder written for the standard (ISO/IEC 15444-1) now runs inside the plug-in, with no extra program and no native code: only the part of the file that your area needs is read, so a raster of billions of cells works with an area of a few hundred metres, and with no area it is read as a low-detail overview and the audit says so.
 - **Nothing is guessed.** The coordinate system and the placement come from the file or from the files beside it; the no-data value, the unit of the heights and a scale come only from what those files state, and the audit says when one is not stated. A raster of classes is refused ("This raster looks like classes, not heights"); whole-number heights give the warning that the terrain will have steps of one unit.
 - **The files that come with a raster are listed as its sidecars**, with what each is used for, and are no longer counted among the files that cannot be used.
+## 1.0.2 : la zone Où ? comprend ce que vous tapez, codes postaux, exemples synthétiques seulement
+
+- **La zone Où ?** Tapez une ville avec son État, sa province, sa nation ou son pays, sans souci de casse ni d'espaces : `boston, ma`, `Portland, OR` contre `Portland, ME`, `toronto, on`, `sydney nsw`, `cambridge, england`. Un nom que plusieurs lieux partagent n'est jamais deviné : une courte liste (huit au plus, les plus peuplés d'abord) demande lequel, et un clic l'utilise. La liste de lieux est passée d'environ 360 à environ 5 millions (GeoNames, CC BY 4.0).
+- **Codes postaux.** Tapez un code postal, avec ou sans son pays (`02139 US`, `SW1A 1AA`, `M5V 3L9`, `1012 AB`) : 122 pays sont compris hors ligne (GeoNames, CC BY 4.0 ; `docs/POSTAL_COVERAGE.md` dit lesquels et avec quelle précision). Un numéro que plusieurs pays utilisent est montré avec les pays qu'il peut être, à choisir.
+- **Réponses plus courtes.** Ce que la zone ne trouve pas tient en une ligne qui dit quoi essayer. Le panneau a des blocs clairs et des textes courts.
+- **Exemples.** Le tutoriel ne propose plus que les deux exemples inventés (synthétiques), et `terra sample` n'écrit que des données inventées ; aucun exemple réel n'est livré.
 
 ## 1.0.1 : N'importe quel lieu de la Terre, aucun pays par défaut, installation
 
