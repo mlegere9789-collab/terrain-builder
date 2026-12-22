@@ -16,7 +16,28 @@ public enum PlaceKind
 	MapLink,
 	CrsCoordinates,
 	Gazetteer,
-	Online
+	Online,
+	/// <summary>A postal code of the bundled table (Data/postal.txt.gz).</summary>
+	PostalCode
+}
+
+/// <summary>One of several places a typed name or postal code can mean: the place, how to say it in full, and what to type to name exactly this one.</summary>
+public sealed class PlaceChoice
+{
+	public PlaceFix Fix { get; }
+
+	/// <summary>"Portland, Oregon, United States".</summary>
+	public string Display { get; }
+
+	/// <summary>"Portland, OR".</summary>
+	public string Typed { get; }
+
+	public PlaceChoice(PlaceFix fix, string display, string typed)
+	{
+		Fix = fix;
+		Display = display;
+		Typed = typed;
+	}
 }
 
 /// <summary>A place on Earth (WGS 84 longitude/latitude) with how it was found and how exact it is.</summary>
@@ -45,9 +66,13 @@ public sealed class PlaceFix
 	/// <summary>The place in full as a person says it ("Portland, Oregon, United States"); "" for a coordinate or a place found online (its label is then the full name).</summary>
 	public string FullName { get; }
 
-	public PlaceFix(double lat, double lon, PlaceKind kind, string label, double accuracyM, string country = "", IReadOnlyList<Msg> warnings = null, IReadOnlyList<PlaceFix> alternatives = null, string fullName = "")
+	/// <summary>The postal code as it was typed ("02139", "SW1A 1AA"); "" when the place was not found by a postal code.</summary>
+	public string PostalCode { get; }
+
+	public PlaceFix(double lat, double lon, PlaceKind kind, string label, double accuracyM, string country = "", IReadOnlyList<Msg> warnings = null, IReadOnlyList<PlaceFix> alternatives = null, string fullName = "", string postalCode = "")
 	{
 		FullName = fullName ?? "";
+		PostalCode = postalCode ?? "";
 		Lat = lat;
 		Lon = lon;
 		Kind = kind;
@@ -60,7 +85,7 @@ public sealed class PlaceFix
 
 	public PlaceFix With(IReadOnlyList<Msg> warnings, IReadOnlyList<PlaceFix> alternatives)
 	{
-		return new PlaceFix(Lat, Lon, Kind, Label, AccuracyM, Country, warnings, alternatives, FullName);
+		return new PlaceFix(Lat, Lon, Kind, Label, AccuracyM, Country, warnings, alternatives, FullName, PostalCode);
 	}
 
 	/// <summary>One line for the user: what was found, where, how exact. English or French.</summary>
@@ -75,6 +100,7 @@ public sealed class PlaceFix
 		{
 			PlaceKind.Gazetteer => french ? "lieu connu" : "known place",
 			PlaceKind.Online => french ? "recherche en ligne" : "online search",
+			PlaceKind.PostalCode => french ? "code postal" : "postal code",
 			PlaceKind.Utm => "UTM",
 			PlaceKind.Mgrs => "MGRS",
 			PlaceKind.PlusCode => french ? "code Plus" : "plus code",

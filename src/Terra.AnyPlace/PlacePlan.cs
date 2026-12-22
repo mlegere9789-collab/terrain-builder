@@ -104,7 +104,8 @@ public sealed class PlacePlan
 		CultureInfo inv = CultureInfo.InvariantCulture;
 		string name = Place.FullName.Length > 0 ? Place.FullName : (Place.Label.Length > 0 ? Place.Label : (french ? "position" : "position"));
 		string pos = Place.Lat.ToString("F5", inv) + ", " + Place.Lon.ToString("F5", inv);
-		return name + " - " + pos + " - " + (french ? "fuseau de carte " : "map zone ") + AutoCrs.Epsg + " (" + AutoCrs.Label + ")";
+		string code = Place.PostalCode.Length > 0 ? " - " + (french ? "code postal " : "postal code ") + Place.PostalCode : "";
+		return name + code + " - " + pos + " - " + (french ? "fuseau de carte " : "map zone ") + AutoCrs.Epsg + " (" + AutoCrs.Label + ")";
 	}
 
 	/// <summary>Plain-language summary, as shown in the panel and printed by the command.</summary>

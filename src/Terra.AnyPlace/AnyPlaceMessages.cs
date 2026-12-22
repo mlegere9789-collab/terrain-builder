@@ -23,16 +23,28 @@ public static class AnyPlaceMessages
 		return new Msg("E1041", Severity.Block, "I do not know \"" + name + "\" offline.", "", "Try \"City, Country\", coordinates, or tick Online place search (it sends only the name you typed to the place service).");
 	}
 
-	/// <summary>Information, not a question: the typed name also names other places of the list; the most populous one was taken.</summary>
-	public static Msg I1410(System.Collections.Generic.IReadOnlyList<string> others)
+	/// <summary>Several places of the built-in list fit what was typed: the person chooses, nothing is picked by size. At most eight are listed, the most populous first.</summary>
+	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<GazetteerPlace> places)
 	{
-		const int Shown = 5;
-		string list = string.Join("; ", others.Take(Shown));
-		if (others.Count > Shown)
+		const int Shown = PlaceParser.MaxChoices;
+		string list = string.Join(" | ", places.Take(Shown).Select(p => p.ToString()));
+		if (places.Count > Shown)
 		{
-			list += "; and " + (others.Count - Shown).ToString(CultureInfo.InvariantCulture) + " more";
+			list += " | ...";
 		}
-		return new Msg("I1410", Severity.Info, "Other places with this name: " + list + " (type one of these to use it).", "", "");
+		return new Msg("E1410", Severity.Block, "Which one? Several places are called \"" + typed + "\".", list, "Type the state or country too, for example \"" + places[0].TypedForm + "\", or a postal code.");
+	}
+
+	/// <summary>A postal code that several countries use: the person says which country (or types it with the country).</summary>
+	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<PostalMatch> matches)
+	{
+		const int Shown = PlaceParser.MaxChoices;
+		string list = string.Join(" | ", matches.Take(Shown).Select(m => m.DisplayName));
+		if (matches.Count > Shown)
+		{
+			list += " | ...";
+		}
+		return new Msg("E1410", Severity.Block, "Which one? The code \"" + typed + "\" is used in several countries.", list, "Type the country with the code, for example \"" + matches[0].Typed + " " + matches[0].Iso2 + "\".");
 	}
 
 	/// <summary>More than one place has this name.</summary>

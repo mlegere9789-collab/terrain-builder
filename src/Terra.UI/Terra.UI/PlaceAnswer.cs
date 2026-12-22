@@ -27,4 +27,10 @@ public static class PlaceAnswer
 		}
 		return line;
 	}
+
+	/// <summary>The lines of the list that asks "Which one?": the place in full, the most populous first, with the code to type for exactly this one ("Portland, Oregon, United States  (Portland, OR)").</summary>
+	public static System.Collections.Generic.IReadOnlyList<string> ChoiceLines(System.Collections.Generic.IReadOnlyList<PlaceChoice> choices)
+	{
+		return System.Linq.Enumerable.ToList(System.Linq.Enumerable.Select(choices, c => c.Display + "   [" + c.Typed + "]"));
+	}
 }

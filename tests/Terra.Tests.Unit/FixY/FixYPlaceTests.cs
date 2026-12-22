@@ -111,41 +111,72 @@ public sealed class FixYPlaceTests
 	}
 
 	[Theory]
-	[InlineData("portland", "US", "OR", "Portland, Maine")]
-	[InlineData("Portland", "US", "OR", "Portland, Maine")]
-	[InlineData("paris", "FR", "", "Paris, Texas")]
-	[InlineData("london", "GB", "ENG", "London, Ontario")]
-	[InlineData("vancouver", "CA", "BC", "Vancouver, Washington")]
-	[InlineData("sydney", "AU", "NSW", "Sydney, Nova Scotia")]
-	[InlineData("springfield", "US", "MO", "Springfield, Massachusetts")]
-	[InlineData("cambridge", "GB", "ENG", "Cambridge, Massachusetts")]
-	[InlineData("Washington", "US", "DC", "Washington, Utah")]
-	[InlineData("columbus", "US", "OH", "Columbus, Georgia")]
-	[InlineData("rochester", "US", "NY", "Rochester, Minnesota")]
-	[InlineData("aurora", "US", "CO", "Aurora, Illinois")]
-	[InlineData("lancaster", "US", "CA", "Lancaster, Pennsylvania")]
-	[InlineData("franklin", "US", "TN", "Franklin, Wisconsin")]
-	[InlineData("richmond", "US", "VA", "Richmond, California")]
-	[InlineData("arlington", "US", "TX", "Arlington, Virginia")]
-	public void ANameWithNoStateOrCountryTakesTheMostPopulousPlace_AndSaysWhichOthersThereAre_AsInformation(string typed, string iso, string region, string other)
+	[InlineData("portland", "Portland, OR, US", "Portland, ME, US", "")]
+	[InlineData("Portland", "Portland, OR, US", "Portland, ME, US", "")]
+	[InlineData("paris", "Paris, FR", "Paris, TX, US", "")]
+	[InlineData("london", "London, ENG, GB", "London, ON, CA", "")]
+	[InlineData("vancouver", "Vancouver, BC, CA", "Vancouver, WA, US", "")]
+	[InlineData("sydney", "Sydney, NSW, AU", "Sydney, NS, CA", "")]
+	[InlineData("springfield", "Springfield, MO, US", "Springfield, MA, US", "Springfield, IL, US")]
+	[InlineData("cambridge", "Cambridge, ENG, GB", "Cambridge, ON, CA", "Cambridge, MA, US")]
+	[InlineData("Washington", "Washington, DC, US", "Washington, UT, US", "")]
+	[InlineData("columbus", "Columbus, OH, US", "Columbus, GA, US", "Columbus, IN, US")]
+	[InlineData("rochester", "Rochester, NY, US", "Rochester, MN, US", "Rochester, NH, US")]
+	[InlineData("aurora", "Aurora, CO, US", "Aurora, IL, US", "Aurora, ON, CA")]
+	[InlineData("lancaster", "Lancaster, CA, US", "Lancaster, PA, US", "Lancaster, OH, US")]
+	[InlineData("franklin", "Franklin, TN, US", "Franklin, WI, US", "Franklin, MA, US")]
+	[InlineData("richmond", "Richmond, VA, US", "Richmond, BC, CA", "Richmond, CA, US")]
+	[InlineData("arlington", "Arlington, TX, US", "Arlington, VA, US", "Arlington, MA, US")]
+	[InlineData("salem", "Salem, IN", "Salem, OR, US", "Salem, MA, US")]
+	[InlineData("san jose", "San Jose, CA, US", "San José, CR", "San Jose, PH")]
+	public void ABareNameThatSeveralPlacesShareIsAShortListAndNeverAPick(string typed, string first, string second, string third)
 	{
-		PlaceFix f = Fix(typed);   // never a question, never a stop
-		Assert.Equal(iso, f.Country);
-		Assert.Equal(region, Gazetteer.Find(typed.Trim(), iso).First(p => Math.Abs(p.Lat - f.Lat) < 1e-6).Region);
-		Assert.NotEmpty(f.Alternatives);
-		Msg info = Assert.Single(f.Warnings);
-		Assert.Equal("I1410", info.Code);
-		Assert.Equal(Severity.Info, info.Severity);
-		string line = info.ToString();
-		Assert.Contains("Other places with this name:", line);
-		Assert.Contains(other, line);
-		Assert.Contains("(type one of these to use it)", line);
-		Assert.DoesNotContain("?", line);
-		Assert.True(line.Length < 330, line.Length.ToString());
-		// the others are listed after it by size
-		for (int i = 1; i < f.Alternatives.Count; i++)
+		Msg e = Error(typed);
+		Assert.Equal("E1410", e.Code);
+		string text = e.ToString();
+		Assert.Contains("Which one?", text);
+		Assert.Contains("postal code", text);
+		string[] shown = e.Evidence.Split(new[] { " | " }, StringSplitOptions.None);
+		Assert.InRange(shown.Length, 2, PlaceParser.MaxChoices + 1);
+		Assert.StartsWith(first, e.Evidence);
+		Assert.Contains(second, shown);
+		if (third.Length > 0)
 		{
-			Assert.True(f.Alternatives[i - 1].AccuracyM >= f.Alternatives[i].AccuracyM);
+			Assert.Contains(third, shown);
+		}
+		IReadOnlyList<PlaceChoice> choices = PlaceParser.Choices(typed);
+		Assert.InRange(choices.Count, 2, PlaceParser.MaxChoices);
+		Assert.Equal(first, choices[0].Fix.Label);
+		// the most populous first
+		for (int i = 1; i < choices.Count; i++)
+		{
+			Assert.True(Gazetteer.Find(typed.Trim()).ToList().FindIndex(p => Math.Abs(p.Lat - choices[i - 1].Fix.Lat) < 1e-9 && Math.Abs(p.Lon - choices[i - 1].Fix.Lon) < 1e-9) < Gazetteer.Find(typed.Trim()).ToList().FindIndex(p => Math.Abs(p.Lat - choices[i].Fix.Lat) < 1e-9 && Math.Abs(p.Lon - choices[i].Fix.Lon) < 1e-9));
+		}
+		Assert.True(text.Length < 520, text.Length.ToString());
+		// each line names exactly its place when typed back
+		foreach (PlaceChoice c in choices)
+		{
+			IReadOnlyList<GazetteerPlace> again = PlaceNames.Lookup(c.Typed);
+			Assert.Contains(again, p => Math.Abs(p.Lat - c.Fix.Lat) < 1e-9 && Math.Abs(p.Lon - c.Fix.Lon) < 1e-9);
+		}
+	}
+
+	[Fact]
+	public void ABareNameThatHasOnePlaceResolvesAtOnceAndNothingElseIsSaid()
+	{
+		foreach (string typed in new[] { "boston", "utrecht", "Nairobi", "kyoto", "toronto", "Reykjavik", "calgary", "denver", "Seattle", "new york", "austin" })
+		{
+			PlaceFix f = null;
+			Msg e;
+			bool ok = PlaceParser.TryParse(typed, out f, out e);
+			if (typed == "austin")
+			{
+				Assert.False(ok);   // Austin, Texas and Austin, Minnesota: a list
+				Assert.Equal("E1410", e.Code);
+				continue;
+			}
+			Assert.True(ok, typed + ": " + (e == null ? "" : e.ToString()));
+			Assert.Empty(f.Warnings);
 		}
 	}
 
@@ -193,7 +224,7 @@ public sealed class FixYPlaceTests
 	[Theory]
 	[InlineData("Springfield", new[] { "IL", "MA", "MO", "OH", "OR" })]
 	[InlineData("Columbus", new[] { "OH", "GA", "IN" })]
-	[InlineData("Richmond", new[] { "VA", "CA", "IN", "KY" })]
+	[InlineData("Richmond", new[] { "VA", "IN", "KY" })]
 	[InlineData("Arlington", new[] { "TX", "VA", "MA" })]
 	[InlineData("Rochester", new[] { "NY", "MN", "NH" })]
 	[InlineData("Aurora", new[] { "CO", "IL" })]
@@ -216,6 +247,20 @@ public sealed class FixYPlaceTests
 				Assert.Empty(f.Warnings);
 			}
 		}
+	}
+
+	[Fact]
+	public void ACodeThatIsBothAStateAndACountryAsksWhenBothHaveTheCity()
+	{
+		// "CA" is California and Canada: Richmond exists in both, so the box asks and does not choose
+		Msg e = Error("Richmond, CA");
+		Assert.Equal("E1410", e.Code);
+		Assert.Contains("Richmond, BC, CA", e.Evidence);
+		Assert.Contains("Richmond, CA, US", e.Evidence);
+		// the full forms name exactly one
+		Assert.Equal("Richmond, California, United States", Fix("Richmond, California").FullName);
+		Assert.Equal("Richmond, British Columbia, Canada", Fix("Richmond, Canada").FullName);
+		Assert.Equal("Richmond, British Columbia, Canada", Fix("Richmond, BC").FullName);
 	}
 
 	[Fact]
@@ -275,7 +320,7 @@ public sealed class FixYPlaceTests
 	[Fact]
 	public void TheStatusLineAlwaysNamesThePlaceWithItsStateOrCountryAndTheMapZone()
 	{
-		foreach ((string typed, string name, string zone) in new[] { ("boston, ma", "Boston, Massachusetts, United States", "EPSG:32619"), ("portland", "Portland, Oregon, United States", "EPSG:32610"), ("Utrecht, Netherlands", "Utrecht, Netherlands", "EPSG:32631"),
+		foreach ((string typed, string name, string zone) in new[] { ("boston, ma", "Boston, Massachusetts, United States", "EPSG:32619"), ("portland, or", "Portland, Oregon, United States", "EPSG:32610"), ("Utrecht, Netherlands", "Utrecht, Netherlands", "EPSG:32631"),
 			("sydney nsw", "Sydney, New South Wales, Australia", "EPSG:32756"), ("london, uk", "London, England, United Kingdom", "EPSG:32630"), ("cambridge, uk", "Cambridge, England, United Kingdom", "EPSG:32631") })
 		{
 			PlaceFix f = Fix(typed);
@@ -343,11 +388,11 @@ public sealed class FixYPlaceTests
 	}
 
 	[Fact]
-	public async Task ANameThatSeveralPlacesShareNeverGoesOnline_ItIsTheMostPopulousOfTheList()
+	public async Task ANameThatSeveralPlacesShareIsAListEvenWithTheOnlineSearchOn_NothingIsSentAndNothingIsPicked()
 	{
 		Terra.Tests.AnyPlace.FakeHttp http = new Terra.Tests.AnyPlace.FakeHttp().When(u => true, "[]");
-		PlaceFix f = await PlaceResolver.ResolveAsync("portland", new ResolveOptions { OnlineAllowed = true, Http = http, Delay = (t, c) => Task.CompletedTask });
-		Assert.Equal("Portland, Oregon, United States", f.FullName);
+		TerraException ex = await Assert.ThrowsAsync<TerraException>(() => PlaceResolver.ResolveAsync("portland", new ResolveOptions { OnlineAllowed = true, Http = http, Delay = (t, c) => Task.CompletedTask }));
+		Assert.Equal("E1410", ex.Msg.Code);
 		Assert.Empty(http.Requested);
 	}
 

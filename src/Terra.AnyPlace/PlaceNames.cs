@@ -70,8 +70,15 @@ internal static class PlaceNames
 
 	public static IReadOnlyList<GazetteerPlace> Lookup(string text)
 	{
+		IReadOnlyList<GazetteerPlace> found = Lookup(text, false);
+		// a postal code beside the name ("Name, ST 12345") is not part of any name: when the text as typed names nothing, the words with a digit are left out
+		return found.Count > 0 || !(text ?? "").Any(char.IsDigit) ? found : Lookup(text, true);
+	}
+
+	private static IReadOnlyList<GazetteerPlace> Lookup(string text, bool withoutDigitWords)
+	{
 		string t = Regex.Replace(text ?? "", @"\s*\(([^)]*)\)\s*$", ", $1", RegexOptions.CultureInvariant).Trim();
-		List<string> parts = t.Split(',').Select(p => p.Trim()).Where(p => p.Length > 0).ToList();
+		List<string> parts = t.Split(',').Select(p => string.Join(" ", Spaces.Split(p.Trim()).Where(w => w.Length > 0 && !(withoutDigitWords && w.Any(char.IsDigit))))).Where(p => p.Length > 0).ToList();
 		if (parts.Count == 0)
 		{
 			return new GazetteerPlace[0];

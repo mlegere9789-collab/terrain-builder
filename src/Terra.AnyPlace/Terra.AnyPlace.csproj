@@ -11,6 +11,7 @@
     <EmbeddedResource Include="Data\countries.txt" LogicalName="Terra.AnyPlace.countries.txt" />
     <EmbeddedResource Include="Data\gazetteer.txt" LogicalName="Terra.AnyPlace.gazetteer.txt" />
     <EmbeddedResource Include="Data\regions.txt" LogicalName="Terra.AnyPlace.regions.txt" />
+    <EmbeddedResource Include="Data\postal.txt.gz" LogicalName="Terra.AnyPlace.postal.txt.gz" />
     <EmbeddedResource Include="Data\country_outlines.json.gz" LogicalName="Terra.AnyPlace.country_outlines.json.gz" />
     <InternalsVisibleTo Include="Terra.Tests.Unit" />
   </ItemGroup>

@@ -54,7 +54,8 @@ public sealed class TerrainLocate : TerraCommand
 		}
 		bool onlineAllowed = online.CurrentValue;
 		bool french = Loc.French;
-		PlaceFix fix;
+		PlaceFix fix = null;
+		System.Collections.Generic.IReadOnlyList<PlaceChoice> choices = null;
 		using (HttpClientGet http = new HttpClientGet(null, null, NetPurpose.PlaceSearch, () => onlineAllowed))
 		{
 			if (onlineAllowed)
@@ -62,11 +63,40 @@ public sealed class TerrainLocate : TerraCommand
 				RhinoApp.WriteLine(Loc.T("cmd.locate.searching"));
 			}
 			string typed = text;
-			fix = RhinoWait.Run((ct, msgs) => PlaceResolver.ResolveAsync(typed, new ResolveOptions { OnlineAllowed = onlineAllowed, Http = http, French = french, SharedThrottle = true }, ct));
+			try
+			{
+				fix = RhinoWait.Run((ct, msgs) => PlaceResolver.ResolveAsync(typed, new ResolveOptions { OnlineAllowed = onlineAllowed, Http = http, French = french, SharedThrottle = true }, ct));
+			}
+			catch (TerraException ex) when (ex.Msg.Code == "E1410")
+			{
+				// several places or countries fit: the person says which one, nothing is picked by size
+				choices = PlaceParser.Choices(typed);
+				if (choices.Count < 2)
+				{
+					throw;
+				}
+			}
 		}
-		// a name of the built-in list that several places share is not a question: the most populous one was taken and the warnings below name the others;
-		// only the answers of the online search, which ranks its own results, are offered as a numbered list
-		if (fix.Kind == PlaceKind.Online && fix.Alternatives.Count > 0)
+		if (choices != null)
+		{
+			RhinoApp.WriteLine(Loc.F("cmd.locate.which", text.Trim()));
+			for (int i = 0; i < choices.Count; i++)
+			{
+				RhinoApp.WriteLine((i + 1).ToString(CultureInfo.InvariantCulture) + ") " + choices[i].Display + "  [" + choices[i].Typed + "]");
+			}
+			GetInteger gw = new GetInteger();
+			gw.SetCommandPrompt(Loc.T("cmd.locate.whichnumber"));
+			gw.SetLowerLimit(1, false);
+			gw.SetUpperLimit(choices.Count, false);
+			gw.AcceptNothing(true);
+			// Enter is not an answer here: nothing is picked for the person, so it ends the command like Esc
+			if (gw.Get() != GetResult.Number)
+			{
+				return Result.Cancel;
+			}
+			fix = choices[(int)gw.Number() - 1].Fix;
+		}
+		else if (fix.Kind == PlaceKind.Online && fix.Alternatives.Count > 0)
 		{
 			RhinoApp.WriteLine("1) " + fix.Describe(french));
 			for (int i = 0; i < fix.Alternatives.Count; i++)

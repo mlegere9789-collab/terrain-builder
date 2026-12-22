@@ -43,10 +43,21 @@ public static class PlaceParser
 		string s = Clean(text);
 		try
 		{
+			// a code written with a hyphen between its parts (Japan, Poland, Portugal, Brazil, a ZIP+4) would be read as a pair of numbers: it is tried as a postal code first
+			// (a coordinate has a decimal point, or a space or comma before its minus sign)
+			if (HyphenCode.IsMatch(s) && s.IndexOf('.') < 0 && TryPostal(s, text, out fix, out error))
+			{
+				return fix != null;
+			}
 			fix = TryLink(s) ?? TryEpsg(s) ?? TryPlusCode(s) ?? TryMgrs(s) ?? TryUtm(s) ?? TryLatLon(s);
 			if (fix != null)
 			{
 				return true;
+			}
+			// a postal code (with or without the country, a region or the name of the place): the country is told by the shape of the code or by the word typed with it
+			if (TryPostal(s, text, out fix, out error))
+			{
+				return fix != null;
 			}
 		}
 		catch (FormatException ex)
@@ -60,6 +71,27 @@ public static class PlaceParser
 			return false;
 		}
 		return TryName(s, text, out fix, out error);
+	}
+
+	private static readonly Regex HyphenCode = new Regex(@"[A-Za-z0-9]-[A-Za-z0-9]", RegexOptions.CultureInvariant);
+
+	/// <summary>True when the text held a postal code the table knows: fix is the place, or null and error says which one (several countries use the code).</summary>
+	private static bool TryPostal(string s, string original, out PlaceFix fix, out Msg error)
+	{
+		fix = null;
+		error = null;
+		IReadOnlyList<PostalMatch> postal = PostalCodes.Find(s);
+		if (postal.Count == 1)
+		{
+			fix = FromPostal(postal[0]);
+			return true;
+		}
+		if (postal.Count > 1)
+		{
+			error = AnyPlaceMessages.E1410(original.Trim(), postal);
+			return true;
+		}
+		return false;
 	}
 
 	// ------------------------------------------------------------------ cleaning
@@ -639,13 +671,41 @@ public static class PlaceParser
 			error = AnyPlaceMessages.E1041(original.Trim());
 			return false;
 		}
-		// the most populous place that fits is taken and the others are told, never asked about: with a state, a province, a nation or a country in the text the place is exact
-		fix = ToFix(found[0]);
 		if (found.Count > 1)
 		{
-			fix = fix.With(new[] { AnyPlaceMessages.I1410(found.Skip(1).Select(p => p.ShortName).ToList()) }, found.Skip(1).Select(p => ToFix(p)).ToList());
+			// several places fit what was typed: the person chooses (a list in the panel and in the commands), nothing is picked by size
+			error = AnyPlaceMessages.E1410(original.Trim(), found);
+			return false;
 		}
+		fix = ToFix(found[0]);
 		return true;
+	}
+
+	/// <summary>The most places the list of "Which one?" shows.</summary>
+	public const int MaxChoices = 8;
+
+	/// <summary>The places a typed name or postal code can mean when it can mean several (the most populous first, at most as many as the list holds); empty when the text is a coordinate, names one place or none.</summary>
+	public static IReadOnlyList<PlaceChoice> Choices(string text)
+	{
+		PlaceFix fix;
+		Msg error;
+		if (string.IsNullOrWhiteSpace(text) || TryParse(text, out fix, out error) || error.Code != "E1410")
+		{
+			return new PlaceChoice[0];
+		}
+		string cleaned = Clean(text);
+		IReadOnlyList<PostalMatch> postal = PostalCodes.Find(cleaned);
+		if (postal.Count > 1)
+		{
+			return postal.Take(MaxChoices).Select(m => new PlaceChoice(FromPostal(m), m.DisplayName + " (" + m.Typed + ")", m.Typed + " " + m.Iso2)).ToList();
+		}
+		return PlaceNames.Lookup(cleaned).Take(MaxChoices).Select(p => new PlaceChoice(ToFix(p), p.DisplayName, p.TypedForm)).ToList();
+	}
+
+	internal static PlaceFix FromPostal(PostalMatch m)
+	{
+		string label = m.Typed + " " + m.Place + ", " + (m.Region.Length > 0 && m.RegionName.Length > 0 ? m.Region + ", " : "") + m.Iso2;
+		return new PlaceFix(m.Lat, m.Lon, PlaceKind.PostalCode, label, m.Approximate ? 5000.0 : 1500.0, m.Iso2, null, null, m.DisplayName, m.Typed);
 	}
 
 	internal static PlaceFix ToFix(GazetteerPlace p)
