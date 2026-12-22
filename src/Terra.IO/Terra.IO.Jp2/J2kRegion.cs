@@ -97,15 +97,7 @@ internal sealed class RegionDecoder
 			int w = e.W, h = e.H;
 			// band rectangles (band coordinates) for HL, LH, HH
 			Rect[] br = new Rect[3];
-			for (int b = 0; b < 3; b++)
-			{
-				int orient = b + 1;
-				bool xHigh = orient == 1 || orient == 3;
-				bool yHigh = orient == 2 || orient == 3;
-				BandGeom bg = rg.Bands[b];
-				Rect q = Rect.Of(xHigh ? e.X0 >> 1 : Geo.Ceil2(e.X0, 1), yHigh ? e.Y0 >> 1 : Geo.Ceil2(e.Y0, 1), xHigh ? e.X1 >> 1 : Geo.Ceil2(e.X1, 1), yHigh ? e.Y1 >> 1 : Geo.Ceil2(e.Y1, 1));
-				br[b] = Rect.Clip(q, bg.X0, bg.Y0, bg.X1, bg.Y1);
-			}
+			for (int b = 0; b < 3; b++) br[b] = BandRect(rg.Bands[b], k, e);
 			DecodeBands(td, tc, k, br, rev, out int[][] hi, out float[][] hf);
 			long cells = (long)w * h;
 			_budget.Take(cells * 4, "the samples of a resolution level");
@@ -134,6 +126,16 @@ internal sealed class RegionDecoder
 		}
 		ints = curI;
 		floats = curF;
+	}
+
+	/// <summary>The part of a band (band coordinates) that the rectangle <paramref name="e"/> of its resolution level needs: the rectangle itself for the lowest level, else the half of it that falls in the band, clipped to the band.</summary>
+	public static Rect BandRect(BandGeom bg, int k, Rect e)
+	{
+		if (k == 0) return e;
+		bool xHigh = bg.Orient == 1 || bg.Orient == 3;
+		bool yHigh = bg.Orient == 2 || bg.Orient == 3;
+		Rect q = Rect.Of(xHigh ? e.X0 >> 1 : Geo.Ceil2(e.X0, 1), yHigh ? e.Y0 >> 1 : Geo.Ceil2(e.Y0, 1), xHigh ? e.X1 >> 1 : Geo.Ceil2(e.X1, 1), yHigh ? e.Y1 >> 1 : Geo.Ceil2(e.Y1, 1));
+		return Rect.Clip(q, bg.X0, bg.Y0, bg.X1, bg.Y1);
 	}
 
 	private static T[] Crop<T>(T[] src, Rect e, Rect keep)
@@ -196,7 +198,7 @@ internal sealed class RegionDecoder
 					int p = pj * rg.Pw + pi;
 					if (!td.States.TryGetValue(J2kSequence.Key(tc.Index, k, p), out PrecinctState ps)) continue;
 					PrecBand pb = ps.Bands[b];
-					foreach (CodeBlock cb in pb.Blocks)
+					foreach (CodeBlock cb in pb.Kept())
 					{
 						if (!cb.Included || cb.SegCount == 0) continue;
 						if (cb.X1 <= r.X0 || cb.X0 >= r.X1 || cb.Y1 <= r.Y0 || cb.Y0 >= r.Y1) continue;

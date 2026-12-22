@@ -572,7 +572,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	private bool _previewOn;
 
-	public Func<Job, Func<Action<int, int>, CancellationToken, AuditReport?>>? AuditStarter { get; set; }
+	public Func<Job, Func<Action<int, int>, Action<double>, CancellationToken, AuditReport?>>? AuditStarter { get; set; }
 
 	public Func<Job, string>? EstimateFor { get; set; }
 
@@ -4757,7 +4757,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		Job job = Job.FromJson(_r.Job.ToJson());
 		string key = AsyncKeys.ForAudit(job);
 		_ = job.Sources.Count;
-		Func<Action<int, int>, CancellationToken, AuditReport?> work;
+		Func<Action<int, int>, Action<double>, CancellationToken, AuditReport?> work;
 		try
 		{
 			work = AuditStarter(job);
@@ -4783,8 +4783,19 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 						UpdateWorkRow();
 					}
 				});
+			}, delegate(double indexFraction)
+			{
+				// the first reading of a large JPEG 2000 raster: "Reading the JPEG 2000 index: N %" in the work row; Cancel and Esc end the token that the reading polls
+				string indexText = Loc.F("work.jp2index", ((int)(indexFraction * 100.0)).ToString(System.Globalization.CultureInfo.InvariantCulture));
+				Application.Instance.AsyncInvoke((Action)delegate
+				{
+					if (!_closed && _auditOp.Report(t2, indexText, indexFraction))
+					{
+						UpdateWorkRow();
+					}
+				});
 			}, t2.Token);
-		}, delegate(AuditReport rep)
+			}, delegate(AuditReport rep)
 		{
 			OnAuditDone(rep, key);
 		}, delegate(string msg)

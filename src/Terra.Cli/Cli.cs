@@ -127,7 +127,7 @@ internal static class Cli
 		{
 			Report = delegate(string s, double f)
 			{
-				Console.Error.Write($"\r{s} {(int)(f * 100.0)}%    ");
+				Console.Error.Write($"\r{CliStage.Word(s)} {(int)(f * 100.0)}%    ");
 			}
 		});
 		Console.Error.WriteLine();
@@ -156,7 +156,7 @@ internal static class Cli
 		{
 			Report = delegate(string s, double f)
 			{
-				Console.Error.Write($"\r{s} {(int)(f * 100.0)}%    ");
+				Console.Error.Write($"\r{CliStage.Word(s)} {(int)(f * 100.0)}%    ");
 			}
 		});
 		Console.Error.WriteLine();
@@ -815,7 +815,7 @@ internal static class Cli
 			{
 				Report = delegate(string s, double f)
 				{
-					Console.Error.Write($"\r{s} {(int)(f * 100.0)}%    ");
+					Console.Error.Write($"\r{CliStage.Word(s)} {(int)(f * 100.0)}%    ");
 				},
 				Token = cts.Token
 			});

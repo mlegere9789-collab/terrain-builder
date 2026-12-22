@@ -117,6 +117,16 @@ internal sealed class PrecBand
 	public CodeBlock[] Blocks = Array.Empty<CodeBlock>();
 	public TagTree Incl;
 	public TagTree Zbp;
+	/// <summary>Set instead of Blocks, Incl and Zbp when the band has very many code-blocks (see <see cref="CompactBand"/>).</summary>
+	public CompactBand Compact;
+
+	/// <summary>The code-blocks that a decode may use: all of them, or for a compact band the ones that were kept.</summary>
+	public IEnumerable<CodeBlock> Kept()
+	{
+		if (Compact == null) return Blocks;
+		if (Compact.Rec == null) return Array.Empty<CodeBlock>();
+		return Compact.Rec.Values;
+	}
 }
 
 internal sealed class PrecinctState
@@ -132,7 +142,41 @@ internal sealed class PrecinctState
 			foreach (CodeBlock cb in pb.Blocks) cb.Reset();
 			pb.Incl?.Reset();
 			pb.Zbp?.Reset();
+			pb.Compact?.Reset();
 		}
+	}
+
+	/// <summary>The bytes of parse state that the compact bands of this precinct hold (0 for an ordinary precinct).</summary>
+	public long CompactBytes
+	{
+		get
+		{
+			long n = 0;
+			foreach (PrecBand pb in Bands) if (pb.Compact != null) n += pb.Compact.Bytes;
+			return n;
+		}
+	}
+
+	public bool HasCompact
+	{
+		get
+		{
+			foreach (PrecBand pb in Bands) if (pb.Compact != null) return true;
+			return false;
+		}
+	}
+
+	/// <summary>Frees the parse state of the compact bands (after the last layer); the code-blocks that were kept stay. Returns the bytes freed.</summary>
+	public long DropCompact()
+	{
+		long n = 0;
+		foreach (PrecBand pb in Bands)
+		{
+			if (pb.Compact == null) continue;
+			n += pb.Compact.Bytes;
+			pb.Compact.Drop();
+		}
+		return n;
 	}
 
 	/// <summary>True when the two precincts have the same number of code-blocks in every band.</summary>
@@ -305,18 +349,21 @@ internal sealed class TileGeom
 	}
 
 	/// <summary>A precinct state for a walk: a pooled object of the same shape (number of code-blocks per band) when one is free, else a new one.</summary>
-	public static PrecinctState CreatePrecinctShape(TileComp tc, int r, int p, Dictionary<long, Stack<PrecinctState>> pool, InflateBudget budget)
+	public static PrecinctState CreatePrecinctShape(TileComp tc, int r, int p, Dictionary<long, Stack<PrecinctState>> pool, InflateBudget budget, TileData td)
 	{
 		long shape = ShapeOf(tc, r, p);
 		if (pool.TryGetValue(shape, out Stack<PrecinctState> st) && st.Count > 0)
 		{
 			return st.Pop();
 		}
-		return CreatePrecinct(tc, r, p, budget);
+		return CreatePrecinct(tc, r, p, budget, td, false);
 	}
 
-	/// <summary>Creates the state of one precinct (its code-blocks and tag trees); the memory is counted against the budget first.</summary>
-	public static PrecinctState CreatePrecinct(TileComp tc, int r, int p, InflateBudget budget)
+	/// <summary>
+	/// Creates the state of one precinct (its code-blocks and tag trees); the memory is counted against the budget first. A band with at least <see cref="TileData.CompactMin"/> code-blocks gets the
+	/// compact state (three bytes per code-block); <paramref name="record"/> says that the precinct holds code-blocks that the decode needs (all of them when the tile is kept whole).
+	/// </summary>
+	public static PrecinctState CreatePrecinct(TileComp tc, int r, int p, InflateBudget budget, TileData td, bool record)
 	{
 		ResGeom rg = tc.Res[r];
 		int pi = p % rg.Pw;
@@ -352,9 +399,25 @@ internal sealed class TileGeom
 				pb.Cw = Geo.Ceil2(bx1, xcb) - cx0;
 				pb.Ch = Geo.Ceil2(by1, ycb) - cy0;
 				long n = (long)pb.Cw * pb.Ch;
-				if (n > 6000000)
+				if (n >= td.CompactMin)
 				{
-					throw new InflateLimitException("JPEG 2000: one precinct holds " + n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in one band (the file has no precincts, or very large ones, so one packet header lists every code-block of a resolution of the image): such a file cannot be read with bounded memory; it has to be written again with precincts (for example 256 x 256) or in tiles");
+					long bytes = CompactBand.BytesFor(pb.Cw, pb.Ch);
+					td.TakeState(bytes, n, r);
+					CompactBand cbd = new CompactBand { Cw = pb.Cw, Ch = pb.Ch, Bx0 = bx0, By0 = by0, Bx1 = bx1, By1 = by1, Cx0 = cx0, Cy0 = cy0, Xcb = xcb, Ycb = ycb };
+					cbd.Allocate();
+					if (td.RetainAll) cbd.RecordAll();
+					else if (record && td.NeedRect != null)
+					{
+						Rect nr = td.NeedRect(tc.Index, r);
+						if (!nr.Empty)
+						{
+							Rect br = RegionDecoder.BandRect(rg.Bands[b], r, nr);
+							cbd.SetRecordRect(br.X0, br.Y0, br.X1, br.Y1);
+						}
+					}
+					pb.Compact = cbd;
+					ps.Bands[b] = pb;
+					continue;
 				}
 				budget.Take(n * 160 + 256, "the code-blocks of a precinct");
 				pb.Blocks = new CodeBlock[n];

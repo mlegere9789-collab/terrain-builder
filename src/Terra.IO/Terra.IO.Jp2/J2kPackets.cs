@@ -274,11 +274,46 @@ internal sealed class TileData
 	public long BlockCount;
 	public long PacketCount;
 	public Func<int, int, int, bool> Need; // (c, r, p) -> keep the pieces of this precinct
+	/// <summary>(component, resolution) -> the rectangle (resolution coordinates) that the decode needs; with it a compact band keeps only the code-blocks that touch the rectangle.</summary>
+	public Func<int, int, Rect> NeedRect;
+	/// <summary>A band with at least this many code-blocks per precinct uses the compact parse state.</summary>
+	public int CompactMin = 16384;
+	/// <summary>The most bytes of compact parse state alive at once.</summary>
+	public long StateLimit = 1250L << 20;
+	public long StateUsed;
+	public long StatePeak;
+	/// <summary>Called about every million code-blocks of a packet header with the fraction of the tile body passed (0..1).</summary>
+	public Action<double> OnProgress;
+	private int _tick;
+	private const int TickBlocks = 1 << 20;
+
+	public void TakeState(long bytes, long blocks, int resolution)
+	{
+		if (bytes > StateLimit - StateUsed)
+		{
+			throw new InflateLimitException("JPEG 2000: one precinct of resolution level " + resolution.ToString(System.Globalization.CultureInfo.InvariantCulture) + " holds " + blocks.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in one band (the file has no precinct sizes, or very large ones), which needs about " + ((StateUsed + bytes) >> 20).ToString(System.Globalization.CultureInfo.InvariantCulture) + " MB of memory to read its packet headers; at most " + (StateLimit >> 20).ToString(System.Globalization.CultureInfo.InvariantCulture) + " MB is allowed here: the file has to be written again with precincts (for example 256 x 256) or in tiles");
+		}
+		StateUsed += bytes;
+		if (StateUsed > StatePeak) StatePeak = StateUsed;
+	}
+
+	private void GiveState(long bytes)
+	{
+		StateUsed -= bytes;
+		if (StateUsed < 0) StateUsed = 0;
+	}
+
+	private void Tick()
+	{
+		_tick = 0;
+		Cancel.Poll();
+		OnProgress?.Invoke(Body.Length > 0 ? Math.Min(1.0, (double)Body.Position / Body.Length) : 0.0);
+	}
 
 	public bool LayerInnermost => Geom.Poc.Length == 0 && Geom.Prog >= 2;
 
 	private readonly Dictionary<long, Stack<PrecinctState>> _pool = new Dictionary<long, Stack<PrecinctState>>();
-	private readonly List<(CodeBlock cb, int seg, int len)> _pieces = new List<(CodeBlock, int, int)>();
+	private readonly List<(CodeBlock cb, int seg, long len)> _pieces = new List<(CodeBlock, int, long)>();
 	private PacketBits _bits;
 	private MemoryByteSource _packedSrc;
 	private ByteSource _hdrSrc;
@@ -308,6 +343,10 @@ internal sealed class TileData
 			{
 				Release(id);
 			}
+			else if (id.L == Geom.Layers - 1)
+			{
+				DropCompact(id);
+			}
 		}
 		ParsedResolutions = resOuter ? rLimit : int.MaxValue;
 	}
@@ -318,11 +357,36 @@ internal sealed class TileData
 		if (States.TryGetValue(key, out PrecinctState ps))
 		{
 			States.Remove(key);
+			long held = ps.CompactBytes;
+			if (held > (32L << 20))
+			{
+				// a huge precinct is not worth keeping for another of its shape: its arrays go back to the collector
+				GiveState(held);
+				ps.DropCompact();
+				CollectAfter(held);
+				return;
+			}
 			ps.Reset();
 			long shape = TileGeom.ShapeKey(id.C, id.R, ps);
 			if (!_pool.TryGetValue(shape, out Stack<PrecinctState> st)) _pool[shape] = st = new Stack<PrecinctState>();
 			if (st.Count < 4) st.Push(ps);
+			else GiveState(held);
 		}
+	}
+
+	/// <summary>The precinct has had its last layer: its compact parse state is freed, the code-blocks that were kept stay.</summary>
+	private void DropCompact(PacketId id)
+	{
+		if (!States.TryGetValue(J2kSequence.Key(id.C, id.R, id.P), out PrecinctState ps) || !ps.HasCompact) return;
+		long freed = ps.DropCompact();
+		GiveState(freed);
+		CollectAfter(freed);
+	}
+
+	private static void CollectAfter(long freed)
+	{
+		// the arrays of a huge precinct live in the large-object heap, which is only collected with the oldest generation: do it now instead of letting the process grow to twice its need
+		if (freed >= (64L << 20)) GC.Collect(2, GCCollectionMode.Forced, true, true);
 	}
 
 	/// <summary>Parses one packet; false when the data ends (the tile is then marked truncated).</summary>
@@ -353,14 +417,14 @@ internal sealed class TileData
 			if (!record && !RetainAll && LayerInnermost)
 			{
 				// a precinct that is only walked past: its state object is taken from the pool when one of the same shape is free
-				ps = TileGeom.CreatePrecinctShape(tc, id.R, id.P, _pool, budget);
+				ps = TileGeom.CreatePrecinctShape(tc, id.R, id.P, _pool, budget, this);
 			}
 			else
 			{
-				ps = TileGeom.CreatePrecinct(tc, id.R, id.P, budget);
+				ps = TileGeom.CreatePrecinct(tc, id.R, id.P, budget, this, record);
 			}
 			States[key] = ps;
-			foreach (PrecBand pb0 in ps.Bands) BlockCount += pb0.Blocks.Length;
+			foreach (PrecBand pb0 in ps.Bands) BlockCount += (long)pb0.Cw * pb0.Ch;
 		}
 		try
 		{
@@ -432,6 +496,7 @@ internal sealed class TileData
 			if (!ParseOne(id, record, budget)) return false;
 		}
 		if (!record) Release(ids[0]);
+		else DropCompact(ids[0]);
 		return true;
 	}
 
@@ -516,8 +581,9 @@ internal sealed class TileData
 	private void ReadPacket(TileComp tc, PacketId id, PrecinctState ps, PacketBits bits, ByteSource headerSrc, MemoryByteSource packed, bool record)
 	{
 		ResGeom rg = tc.Res[id.R];
-		List<(CodeBlock cb, int seg, int len)> pieces = _pieces;
+		List<(CodeBlock cb, int seg, long len)> pieces = _pieces;
 		pieces.Clear();
+		long gap = 0;
 		int style = tc.Cc.Style;
 		if (bits.Bit() != 0)
 		{
@@ -525,6 +591,11 @@ internal sealed class TileData
 			{
 				PrecBand pb = ps.Bands[b];
 				BandGeom bg = rg.Bands[b];
+				if (pb.Compact != null)
+				{
+					ReadBandCompact(tc, id, pb.Compact, bg, bits, pieces, ref gap);
+					continue;
+				}
 				for (int j = 0; j < pb.Ch; j++)
 				{
 					for (int i = 0; i < pb.Cw; i++)
@@ -599,6 +670,11 @@ internal sealed class TileData
 				}
 			}
 		}
+		if (gap > 0)
+		{
+			pieces.Add((null, 0, gap));
+			gap = 0;
+		}
 		bits.Align();
 		if (packed != null)
 		{
@@ -614,7 +690,7 @@ internal sealed class TileData
 				if (b0 == 0xFF && b1 == 0x92) { } else Body.Position = p;
 			}
 		}
-		foreach ((CodeBlock cb, int seg, int len) in pieces)
+		foreach ((CodeBlock cb, int seg, long len) in pieces)
 		{
 			long pos = Body.Position;
 			if (pos + len > Body.Length)
@@ -623,7 +699,7 @@ internal sealed class TileData
 				Body.Position = Body.Length;
 				return;
 			}
-			if (record && len > 0)
+			if (cb != null && record && len > 0)
 			{
 				if (Body.RunLength(pos) < len)
 				{
@@ -631,9 +707,128 @@ internal sealed class TileData
 					Body.Position = Body.Length;
 					return;
 				}
-				cb.AddPiece(Body.FileOffset(pos), len, seg);
+				cb.AddPiece(Body.FileOffset(pos), (int)len, seg);
 			}
 			Body.Position = pos + len;
+		}
+	}
+
+	/// <summary>The most coding passes of one segment (ISO/IEC 15444-1 Table D.9 and B.10.7.2): the closed form of what the segment index alone decides.</summary>
+	private static int MaxPassesForIndex(int style, int segIndex)
+	{
+		if ((style & Tier1Decoder.StyleTermAll) != 0) return 1;
+		if ((style & Tier1Decoder.StyleBypass) != 0) return segIndex == 0 ? 10 : ((segIndex & 1) != 0 ? 2 : 1);
+		return 109;
+	}
+
+	/// <summary>
+	/// The packet header's part for one band whose code-blocks are held in the compact state. It reads exactly the bits that the ordinary loop of <see cref="ReadPacket"/> reads. Code-blocks that the decode does
+	/// not need only advance the length of the body (<paramref name="gap"/>); the others get a <see cref="CodeBlock"/> and a piece each.
+	/// </summary>
+	private void ReadBandCompact(TileComp tc, PacketId id, CompactBand cb, BandGeom bg, PacketBits bits, List<(CodeBlock cb, int seg, long len)> pieces, ref long gap)
+	{
+		if (cb.St == null) throw J2kParse.Bad("a packet for a precinct that had its last layer");
+		int style = tc.Cc.Style;
+		int thr = id.L + 1;
+		int cw = cb.Cw, ch = cb.Ch;
+		byte[] st = cb.St, sidx = cb.SegIdx, spas = cb.SegPas;
+		CompactTagTree incl = cb.Incl, zbp = cb.Zbp;
+		incl.BeginPacket();
+		for (int j = 0; j < ch; j++)
+		{
+			if ((_tick += cw) >= TickBlocks) Tick();
+			int row = j * cw;
+			bool rowKept = j >= cb.RJ0 && j < cb.RJ1;
+			for (int i = 0; i < cw; i++)
+			{
+				int k = row + i;
+				int s = st[k];
+				bool inc;
+				if ((s & 0x80) != 0) inc = bits.Bit() != 0;
+				else inc = incl.DecodeIncl(bits, i, j, thr);
+				if (!inc) continue;
+				bool kept = rowKept && i >= cb.RI0 && i < cb.RI1;
+				CodeBlock rcb = null;
+				if ((s & 0x80) == 0)
+				{
+					int z = 1;
+					while (!zbp.Decode(bits, i, j, z))
+					{
+						z++;
+						if (z > 80) throw J2kParse.Bad("zero bit-plane count out of range");
+					}
+					int nbps = bg.Mb + 1 - z;
+					if (nbps < 0 || nbps + tc.Roi > 30) throw new NotSupportedException("JPEG 2000: a code-block with more than 30 magnitude bit-planes is not supported");
+					s = 0x80 | 3;
+					sidx[k] = 0;
+					spas[k] = 0;
+					if (kept)
+					{
+						rcb = cb.NewBlock(i, j);
+						rcb.Included = true;
+						rcb.NumBps = nbps;
+						if (cb.Rec == null) cb.Rec = new Dictionary<int, CodeBlock>();
+						cb.Rec[k] = rcb;
+					}
+				}
+				else if (kept && cb.Rec != null) cb.Rec.TryGetValue(k, out rcb);
+				int passes;
+				if (bits.Bit() == 0) passes = 1;
+				else if (bits.Bit() == 0) passes = 2;
+				else
+				{
+					int v = bits.Bits(2);
+					if (v != 3) passes = 3 + v;
+					else
+					{
+						v = bits.Bits(5);
+						passes = v != 31 ? 6 + v : 37 + bits.Bits(7);
+					}
+				}
+				int lblock = s & 0x3F;
+				while (bits.Bit() != 0)
+				{
+					lblock++;
+					if (lblock > 40) throw J2kParse.Bad("code-block length field out of range");
+				}
+				st[k] = (byte)(0x80 | lblock);
+				int segIdx = sidx[k];
+				int segPas = spas[k];
+				if (segPas == MaxPassesForIndex(style, segIdx))
+				{
+					segIdx++;
+					segPas = 0;
+				}
+				int n = passes;
+				while (n > 0)
+				{
+					if (segIdx > 200) throw J2kParse.Bad("too many codeword segments in a code-block");
+					int take = Math.Min(MaxPassesForIndex(style, segIdx) - segPas, n);
+					int fl = 31 - LeadingZeros((uint)take);
+					int len = bits.Bits(lblock + fl);
+					segPas += take;
+					if (rcb != null)
+					{
+						while (rcb.SegCount <= segIdx) rcb.AddSeg(MaxPassesForIndex(style, rcb.SegCount));
+						rcb.SegPasses[segIdx] += take;
+						if (gap > 0)
+						{
+							pieces.Add((null, 0, gap));
+							gap = 0;
+						}
+						pieces.Add((rcb, segIdx, len));
+					}
+					else gap += len;
+					n -= take;
+					if (n > 0)
+					{
+						segIdx++;
+						segPas = 0;
+					}
+				}
+				sidx[k] = (byte)segIdx;
+				spas[k] = (byte)segPas;
+			}
 		}
 	}
 

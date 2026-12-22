@@ -30,6 +30,11 @@ internal sealed class WizardSession : IDisposable
 
 	private string _problem = "";
 
+	/// <summary>The percent of the first reading of a JPEG 2000 raster (the index of its packets), -1 when nothing of the kind is under way; read by the UI thread, written by the reading thread.</summary>
+	private int _indexPercent = -1;
+
+	private CancellationTokenSource? _prepareCts;
+
 	private CancellationTokenSource? _previewCts;
 
 	private Task? _previewTask;
@@ -83,7 +88,8 @@ internal sealed class WizardSession : IDisposable
 			}
 			if (_prepareTask != null && !_prepareTask.IsCompleted && _prepareKey == key)
 			{
-				problem = Loc.T("wizard.session.p.reading");
+				int indexPercent = Volatile.Read(ref _indexPercent);
+				problem = (indexPercent >= 0) ? Loc.F("wizard.session.p.jp2index", indexPercent.ToString(System.Globalization.CultureInfo.InvariantCulture)) : Loc.T("wizard.session.p.reading");
 				return null;
 			}
 			if (_prepareTask != null && _prepareTask.IsCompleted && _prepareKey == key && _problem.Length > 0)
@@ -102,11 +108,17 @@ internal sealed class WizardSession : IDisposable
 			Job snapshot = Job.FromJson(job.ToJson());
 			_prepareKey = key;
 			_problem = "";
+			_prepareCts?.Cancel();
+			CancellationTokenSource prepareCts = (_prepareCts = new CancellationTokenSource());
+			Volatile.Write(ref _indexPercent, -1);
 			_prepareTask = Task.Run(delegate
 			{
 				try
 				{
-					(IElevationSource, AuditReport, List<IDisposable>) value = PipelineRunner.Prepare(snapshot, _audit);
+					(IElevationSource, AuditReport, List<IDisposable>) value = PipelineRunner.Prepare(snapshot, _audit, prepareCts.Token, null, delegate(double f)
+					{
+						Volatile.Write(ref _indexPercent, (int)(f * 100.0));
+					});
 					lock (_lock)
 					{
 						if (_disposed || _prepareKey != key)
@@ -427,8 +439,15 @@ internal sealed class WizardSession : IDisposable
 		_prepared = null;
 	}
 
+	/// <summary>Stops the first reading of a raster that is under way (the reading polls the token about every 10 ms).</summary>
+	public void CancelReading()
+	{
+		_prepareCts?.Cancel();
+	}
+
 	public void Dispose()
 	{
+		_prepareCts?.Cancel();
 		CancelPreview();
 		try
 		{

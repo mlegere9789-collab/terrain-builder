@@ -44,7 +44,9 @@ public sealed class Jp2OpenOptions
 	/// <summary>Only describe: boxes and main header, no pass over the file.</summary>
 	public bool Probe { get; set; }
 	public int Threads { get; set; } = Math.Min(4, Environment.ProcessorCount);
-}
+
+	public Jp2OpenOptions Copy() => (Jp2OpenOptions)MemberwiseClone();
+	}
 
 /// <summary>One finding about a JPEG 2000 raster for the audit.</summary>
 public sealed record Jp2Finding(string Id, string Name, string Status, string Text);
@@ -290,8 +292,20 @@ public sealed class Jp2ElevationSource : IElevationSource, IDisposable
 		Jp2Image img = null;
 		try
 		{
-			img = o.Probe ? Jp2Image.OpenHeader(path) : Jp2Image.Open(path, new J2kOptions { Progress = o.Progress, Threads = o.Threads, IndexCacheFolder = o.IndexCacheFolder });
-			return Build(path, img, o);
+			// one line of progress for the whole first reading, in three parts that never go back: the pass over the tile-parts (0 to 4 %), the hash of the file (4 to 30 %) and the walk of the packet headers that
+			// every window needs (30 to 100 %); the reports of a read made later fall in the last part
+			double[] phase = { 0.0, 0.04 };
+			Action<double> raw = o.Progress;
+			Action<double> mapped = raw == null ? null : (Action<double>)(f => raw(phase[0] + phase[1] * Math.Max(0.0, Math.Min(1.0, f))));
+			Jp2OpenOptions o2 = o.Copy();
+			o2.Progress = mapped;
+			img = o.Probe ? Jp2Image.OpenHeader(path) : Jp2Image.Open(path, new J2kOptions { Progress = mapped, Threads = o.Threads, IndexCacheFolder = o.IndexCacheFolder });
+			phase[0] = 0.04;
+			phase[1] = 0.26;
+			Jp2ElevationSource built = Build(path, img, o2);
+			phase[0] = 0.30;
+			phase[1] = 0.70;
+			return built;
 		}
 		catch
 		{

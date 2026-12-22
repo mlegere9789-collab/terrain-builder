@@ -134,7 +134,7 @@ public static class PipelineRunner
 		return shown.Text + ((shown.Evidence.Length > 0) ? (" (" + shown.Evidence + ")") : "");
 	}
 
-	public static (IElevationSource source, AuditReport audit, List<IDisposable> handles) Prepare(Job job, AuditOptions? ao = null, CancellationToken ct = default(CancellationToken), Action<int, int>? onSource = null)
+	public static (IElevationSource source, AuditReport audit, List<IDisposable> handles) Prepare(Job job, AuditOptions? ao = null, CancellationToken ct = default(CancellationToken), Action<int, int>? onSource = null, Action<double>? onIndex = null)
 	{
 		AuditOptions ao2 = ao;
 		JobValidator.Check(job);
@@ -191,7 +191,7 @@ public static class PipelineRunner
 						RasterOpened rasterOpened;
 						try
 						{
-							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input, commonTarget, false, (fileKind == FileKind.Jp2) ? AreaBox(job.Aoi) : null);
+							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input, commonTarget, false, (fileKind == FileKind.Jp2) ? AreaBox(job.Aoi) : null, (fileKind == FileKind.Jp2) ? onIndex : null);
 						}
 						catch (TerraException e) when (fileKind == FileKind.Xyz && XyzGridSource.IsNotLattice(e))
 						{
@@ -618,7 +618,7 @@ public static class PipelineRunner
 			previousHash = ((expectedHashes != null && expectedHashes.Count > 0) ? string.Join(";", expectedHashes.Select((KeyValuePair<string, string> kv) => kv.Key + "=" + kv.Value)) : null);
 		}
 		progress2?.Step("ingest", 0.02);
-		(IElevationSource source, AuditReport audit, List<IDisposable> handles) obj = prepared ?? Prepare(job2, ao);
+		(IElevationSource source, AuditReport audit, List<IDisposable> handles) obj = prepared ?? Prepare(job2, ao, default(CancellationToken), null, (progress2 == null) ? null : (Action<double>)((double f) => progress2.Step("jp2index", f)));
 		IElevationSource elevationSource = obj.source;
 		AuditReport item = obj.audit;
 		List<IDisposable> item2 = obj.handles;

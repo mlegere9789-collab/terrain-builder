@@ -641,7 +641,7 @@ public static class DataOpsCommands
 		{
 			Report = delegate(string st, double f)
 			{
-				Console.Error.Write($"\r{st} {(int)(f * 100.0)}%    ");
+				Console.Error.Write($"\r{CliStage.Word(st)} {(int)(f * 100.0)}%    ");
 			}
 		});
 		Console.Error.WriteLine();

@@ -26,6 +26,12 @@ public sealed class J2kOptions
 
 	/// <summary>A tile with at most this many code-blocks keeps all its parsed packet headers in memory (and is cached); a larger tile is walked, keeping only the precincts a window needs, with checkpoints so that a window does not walk it from its start (default 400,000 blocks: about 1.6 billion samples).</summary>
 	public int RetainAllBlockLimit { get; set; } = 400000;
+
+	/// <summary>A band of a precinct with at least this many code-blocks is parsed with the compact state (3 bytes and two 16-bit tag trees per code-block, only the code-blocks of the window keep their pieces): a file written without precinct sizes has one precinct of tens of millions of code-blocks per resolution. Below it the ordinary state is used. Default 16,384.</summary>
+	public int CompactPrecinctBlocks { get; set; } = 16384;
+
+	/// <summary>The most memory (bytes) the compact parse state of one tile may hold at once; the real limit is also at most 64 MB plus 2,048 times the size of the codestream, so that a small damaged file cannot ask for much. Default 1,250 MB.</summary>
+	public long IndexStateLimitBytes { get; set; } = 1250L << 20;
 }
 
 /// <summary>
@@ -84,6 +90,9 @@ public sealed class J2kCodestream : IDisposable
 	public double CheckpointSeconds { get; private set; }
 	public long CheckpointBytes { get; private set; }
 
+	/// <summary>The most bytes of compact packet-header state (see <see cref="J2kOptions.CompactPrecinctBlocks"/>) that were alive at once in a read.</summary>
+	public long IndexStatePeakBytes { get; private set; }
+
 	public int BitDepth(int comp) => _siz.Prec[comp];
 	public bool IsSigned(int comp) => _siz.Signed[comp];
 	public int SubsamplingX(int comp) => _siz.XR[comp];
@@ -136,6 +145,7 @@ public sealed class J2kCodestream : IDisposable
 	public void Dispose()
 	{
 		_cache.Clear();
+		_largeCache = null;
 	}
 
 	#region main header
@@ -393,7 +403,7 @@ public sealed class J2kCodestream : IDisposable
 			first = false;
 		}
 		TileGeom geom = TileGeom.Build(_siz, _main, th, tile, budget);
-		TileData td = new TileData { Geom = geom, Body = body };
+		TileData td = new TileData { Geom = geom, Body = body, CompactMin = Math.Max(1, _opt.CompactPrecinctBlocks), StateLimit = Math.Min(Math.Max(1L << 20, _opt.IndexStateLimitBytes), (64L << 20) + 2048L * Math.Max(1, _end - _start)), OnProgress = _opt.Progress };
 		if (pptParts != null)
 		{
 			MemoryStream ms = new MemoryStream();
@@ -415,6 +425,7 @@ public sealed class J2kCodestream : IDisposable
 		td.RetainAll = retainAllWanted;
 		if (!retainAllWanted) td.Need = needFactory(td.Geom);
 		td.Parse(rLimit, budget);
+		IndexStatePeakBytes = Math.Max(IndexStatePeakBytes, td.StatePeak);
 		if (td.Truncated) _truncated = true;
 		return td;
 	}
@@ -541,7 +552,7 @@ public sealed class J2kCodestream : IDisposable
 			}
 			else
 			{
-				td = LoadLargeTile(tile, g0, comps, needs, rNeeded, budget);
+				td = LargeTileFor(tile, g0, comps, needs, rNeeded, budget);
 			}
 		}
 		int[][] ints = new int[comps.Length][];
@@ -623,6 +634,51 @@ public sealed class J2kCodestream : IDisposable
 	}
 
 	private readonly Dictionary<int, TileData.Checkpoints> _checkpoints = new Dictionary<int, TileData.Checkpoints>();
+
+	private sealed class LargeCacheEntry
+	{
+		public int Tile;
+		public int[] Comps;
+		public Rect[][] Needs;
+		public TileData Td;
+	}
+
+	private LargeCacheEntry _largeCache;
+
+	/// <summary>How many reads of a tile too large to keep were served from the code-blocks that an earlier read had kept (a window inside an earlier window needs no walk of the packet headers).</summary>
+	public int LargeTileCacheHits { get; private set; }
+
+	private static bool Contains(Rect outer, Rect inner) => !outer.Empty && outer.X0 <= inner.X0 && outer.Y0 <= inner.Y0 && outer.X1 >= inner.X1 && outer.Y1 >= inner.Y1;
+
+	/// <summary>
+	/// The kept code-blocks of the last read of a tile that is walked: a later window whose rectangles at every resolution lie inside the rectangles of that read (the estimate, the preview, the build and the
+	/// strips of one area all read the same area) is served from them without a second walk, which for a file with one huge precinct per resolution is the whole cost of a read.
+	/// </summary>
+	private TileData LargeTileFor(int tile, TileGeom g0, int[] comps, Rect[][] needs, int rNeeded, InflateBudget budget)
+	{
+		LargeCacheEntry c = _largeCache;
+		if (c != null && c.Tile == tile && c.Comps.SequenceEqual(comps))
+		{
+			bool covered = true;
+			for (int i = 0; i < comps.Length && covered; i++)
+			{
+				for (int r = 0; r < needs[i].Length; r++)
+				{
+					if (needs[i][r].Empty) continue;
+					if (r >= c.Needs[i].Length || !Contains(c.Needs[i][r], needs[i][r])) { covered = false; break; }
+				}
+			}
+			if (covered)
+			{
+				LargeTileCacheHits++;
+				return c.Td;
+			}
+		}
+		_largeCache = null;
+		TileData td = LoadLargeTile(tile, g0, comps, needs, rNeeded, budget);
+		if (!td.Truncated) _largeCache = new LargeCacheEntry { Tile = tile, Comps = comps, Needs = needs, Td = td };
+		return td;
+	}
 	private string _indexPath;
 
 	private static bool PrecinctNeeded(ResGeom rg, int p, Rect nr)
@@ -641,6 +697,14 @@ public sealed class J2kCodestream : IDisposable
 			throw new InflateLimitException("JPEG 2000: this tile has about " + BlockEstimate(g0).ToString(System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in a progression order (layers or resolutions outermost, or progression changes) that cannot be walked with bounded memory; the file must be tiled more finely or use a position-ordered progression");
 		}
 		TileData td = PrepareTile(tile, budget);
+		td.NeedRect = (c, r) =>
+		{
+			for (int i = 0; i < comps.Length; i++)
+			{
+				if (comps[i] == c) return r < needs[i].Length ? needs[i][r] : default(Rect);
+			}
+			return default(Rect);
+		};
 		long[] bases = td.UniformBase();
 		if (bases != null)
 		{
@@ -679,16 +743,20 @@ public sealed class J2kCodestream : IDisposable
 			{
 				System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
 				TileData walker = PrepareTile(tile, budget);
+				walker.NeedRect = td.NeedRect;
 				ck = walker.ExtendCheckpoints(bases, ck, maxRank, budget, _opt.Progress);
 				CheckpointSeconds += sw.Elapsed.TotalSeconds;
 				CheckpointBytes += walker.Body.Position;
 				PacketsParsed += walker.PacketCount;
 				if (walker.Truncated) _truncated = true;
 				TileIndexCache.SaveCheckpoints(_indexPath, tile, ck);
+				IndexStatePeakBytes = Math.Max(IndexStatePeakBytes, walker.StatePeak);
 				td = PrepareTile(tile, budget);
+				td.NeedRect = walker.NeedRect;
 			}
 			if (ck != null) _checkpoints[tile] = ck;
 			td.ParseRanks(bases, ranks, ck, budget);
+			IndexStatePeakBytes = Math.Max(IndexStatePeakBytes, td.StatePeak);
 			if (td.Truncated) _truncated = true;
 			return td;
 		}
@@ -704,6 +772,7 @@ public sealed class J2kCodestream : IDisposable
 			return false;
 		};
 		td.Parse(rNeeded, budget);
+		IndexStatePeakBytes = Math.Max(IndexStatePeakBytes, td.StatePeak);
 		if (td.Truncated) _truncated = true;
 		return td;
 	}

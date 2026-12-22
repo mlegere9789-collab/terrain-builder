@@ -5520,5 +5520,8 @@
  "heights.ft": "Pieds internationaux",
  "heights.ellipsoidal": "Hauteurs ellipsoïdales, en mètres (hauteurs GPS, pas au-dessus du niveau de la mer)",
  "audit.plain.A-00.what": "Liste chaque fichier ou dossier ajouté et ce que le plug-in en a fait : utilisable, en attente d'un système de coordonnées, ou ignoré car ce ne sont pas des altitudes.",
- "data.check.file": "Fichier : {0}"
+ "data.check.file": "Fichier : {0}",
+ "stage.jp2index": "Lecture de l'index JPEG 2000 :",
+ "wizard.session.p.jp2index": "Lecture de l'index JPEG 2000 : {0} %",
+ "work.jp2index": "Lecture de l'index JPEG 2000 : {0} %"
 }

@@ -193,11 +193,11 @@ public sealed class Terrain : TerraCommand
 					{
 						Job i = j;
 						AuditOptions ao = BuildRunner.AuditOptionsFor(doc2, i);
-						return delegate(Action<int, int> onSource, CancellationToken ct)
+						return delegate(Action<int, int> onSource, Action<double> onIndex, CancellationToken ct)
 						{
 							try
 							{
-								(IElevationSource source, AuditReport audit, List<IDisposable> handles) tuple = PipelineRunner.Prepare(i, ao, ct, onSource);
+								(IElevationSource source, AuditReport audit, List<IDisposable> handles) tuple = PipelineRunner.Prepare(i, ao, ct, onSource, onIndex);
 								AuditReport item5 = tuple.audit;
 								foreach (IDisposable item6 in tuple.handles)
 								{
