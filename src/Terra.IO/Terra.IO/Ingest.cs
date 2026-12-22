@@ -114,6 +114,8 @@ public static class Ingest
 	{
 		List<string> list = EnumerateFilesSafe(root, res).OrderBy<string, string>((string x) => x, StringComparer.Ordinal).ToList();
 		int num = 0;
+		// how many files there are, as soon as the folder is listed: the wizard shows "Reading 11 files..." (FixZ)
+		progress?.Report(new IngestProgress("found", list.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), 0.0));
 		foreach (string item in list)
 		{
 			ct.ThrowIfCancellationRequested();

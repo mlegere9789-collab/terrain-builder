@@ -323,9 +323,10 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		Visible = false
 	};
 
-	private readonly Queue<(string path, bool photo)> _ingestQueue = new Queue<(string, bool)>();
+	// the queue of inputs and its "busy" flag live in a headless helper whose Complete() always lets go of the flag (FixZ)
+	private readonly IntakeQueue<(string path, bool photo)> _ingestQueue = new IntakeQueue<(string, bool)>();
 
-	private bool _ingestBusy;
+	private bool _ingestBusy => _ingestQueue.Busy;
 
 	private int _statusPending;
 
@@ -333,7 +334,19 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	private readonly Dictionary<string, DataFileInfo> _dataInfo = new Dictionary<string, DataFileInfo>();
 
+	/// <summary>Every added file that is not elevation data or a photo: files that cannot be used, map layers and documents that are skipped, companion files. They all have a line in the data list (FixZ).</summary>
 	private readonly List<DataFileInfo> _unusable = new List<DataFileInfo>();
+
+	private readonly DataListView _dataListQuick = new DataListView();
+
+	private readonly DataListView _dataListData = new DataListView();
+
+	/// <summary>The coordinate system, height system and height unit the person named for files that state none, by path (written into the job's sources).</summary>
+	private readonly Dictionary<string, NamedChoice> _naming = new Dictionary<string, NamedChoice>(StringComparer.Ordinal);
+
+	private IReadOnlyList<DataLine> _lastLines = Array.Empty<DataLine>();
+
+	private DataLineSummary _lastSummary = new DataLineSummary(0, 0, 0, 0, 0, 0, 0, "");
 
 	private readonly TextArea _sidecarView = new TextArea
 	{
@@ -1595,6 +1608,13 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a5: Expected I4, but got Unknown
+		if ((int)e.Key == (int)Keys.Escape && (_ingestBusy || _statusPending > 0 || AuditRunning))
+		{
+			// Esc stops the reading and the checking at once (FixZ)
+			CancelBackground();
+			e.Handled = true;
+			return;
+		}
 		if ((int)e.Key == 27)
 		{
 			ShowHelp?.Invoke(HelpTopics[Math.Max(0, _screen)]);
@@ -2159,6 +2179,10 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		_loading = true;
 		try
 		{
+			foreach (KeyValuePair<string, NamedChoice> named in CrsNaming.Read(j))
+			{
+				_naming[named.Key] = named.Value;
+			}
 			foreach (JobSource source in j.Sources)
 			{
 				AddFile(source.Path);
@@ -3628,7 +3652,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			Text = Loc.T("recent"),
 			VerticalAlignment = (VerticalAlignment)1
-		}, (Control)_recent, (Control)val6), FormLayout.Bar((Control)_ingestBar, (Control)_ingestText, (Control)_ingestCancel), (Control)Hint("drop.hint.short"), (Control)_files, (Control)_dropInfo, (Control)val9, (Control)_auditExp, (Control)Exp(Loc.T("data.details"), expanded: false, () => (Control)(object)FormLayout.Column((Control)new Label
+		}, (Control)_recent, (Control)val6), FormLayout.Bar((Control)_ingestBar, (Control)_ingestText, (Control)_ingestCancel), (Control)Hint("drop.hint.short"), (Control)_files, (Control)_dataListData, (Control)val9, (Control)_auditExp, (Control)Exp(Loc.T("data.details"), expanded: false, () => (Control)(object)FormLayout.Column((Control)new Label
 		{
 			Text = Loc.T("sidecar.view")
 		}, (Control)_sidecarView, (Control)_techInfo), bold: false));
@@ -3691,7 +3715,10 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			return;
 		}
-		foreach (string filename in val.Filenames)
+		// something visible at once: the chosen files are read one after the other on a worker (FixZ)
+		string[] chosen = val.Filenames.ToArray();
+		SetIngestUi(on: true, (chosen.Length == 1) ? Loc.T("data.reading.one") : Loc.F("data.reading", chosen.Length));
+		foreach (string filename in chosen)
 		{
 			AddInput(filename);
 		}
@@ -3710,6 +3737,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		};
 		if ((int)((CommonDialog)val).ShowDialog((Window)(object)this) == 1)
 		{
+			SetIngestUi(on: true, Loc.T("ingest.reading") + ": " + Path.GetFileName(val.Directory.TrimEnd(Path.DirectorySeparatorChar)));
 			AddInput(val.Directory);
 			RecentTouched?.Invoke(val.Directory, arg2: false);
 		}
@@ -4046,34 +4074,22 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				{
 					break;
 				}
-				FileStatus fileStatus;
+				FileStatus result;
+				DataFileInfo facts;
 				try
 				{
-					fileStatus = FileStatusAudit.Of(item, new AuditOptions(), ct);
+					// never throws except for a cancellation: a file that makes a reader fail becomes a "Cannot be read" line, not a batch that stops half way (FixZ)
+					(result, facts) = FileCheck.Run(item, ct);
 				}
 				catch (OperationCanceledException)
 				{
 					break;
 				}
-				catch (Exception ex2) when (((ex2 is IOException || ex2 is UnauthorizedAccessException || ex2 is InvalidDataException || ex2 is TerraException) ? 1 : 0) != 0)
-				{
-					fileStatus = new FileStatus("BLOCK", Loc.T("file.cannotread"), "", "", ex2.Message);
-				}
-				DataFileInfo dataFileInfo = null;
-				try
-				{
-					dataFileInfo = DataFileFacts.Describe(item, fileStatus);
-				}
-				catch (Exception ex3) when (((ex3 is IOException || ex3 is UnauthorizedAccessException || ex3 is TerraException) ? 1 : 0) != 0)
-				{
-					dataFileInfo = null;
-				}
-				FileStatus result = fileStatus;
 				string path = item;
-				DataFileInfo facts = dataFileInfo;
+				DataFileInfo shownFacts = facts;
 				Application.Instance.AsyncInvoke((Action)delegate
 				{
-					ShowStatus(path, result, facts, gen);
+					ShowStatus(path, result, shownFacts, gen);
 				});
 			}
 		});
@@ -4145,6 +4161,164 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		((TextControl)_sidecarView).Text = string.Join("\n", new string[1] { DataSummary.TileText(value, Loc.French) }.Concat(DataSummary.Details(value, Loc.French)));
 	}
 
+	/// <summary>
+	/// "Details of the check" must never be empty once files were added (FixZ): until the full audit has run, or when it cannot run because no file is usable data, the list shows one line per file with the check
+	/// that applies to it (A-01 integrity, A-02 coordinate system), in plain words; a click on a line explains it. The audit replaces these lines when it completes.
+	/// </summary>
+	private void FillCheckFallback(IReadOnlyList<DataLine> lines)
+	{
+		if (lines.Count == 0 || (_r.Audit != null && !_auditStale) || AuditRunning)
+		{
+			return;
+		}
+		List<AuditItem> rows = DataLines.CheckLines(lines, Loc.French).Select(((string Id, string Status, string Name, string Text) c) => new AuditItem(c.Id, "File: " + c.Name, c.Status, c.Text)).ToList();
+		_auditList.Fill(rows, _r.Job.Audit.WarnPolicy, (AuditItem i) => false, _handled);
+		_auditListQuick.Fill(rows, _r.Job.Audit.WarnPolicy, (AuditItem i) => false, _handled);
+		UpdateAuditLines();
+	}
+
+	/// <summary>"Set the coordinate system..." for the files of these paths: opens the chooser and writes the answer into the job (FixZ).</summary>
+	private void ChooseCrs(IReadOnlyList<string> paths)
+	{
+		if (paths.Count == 0)
+		{
+			((TextControl)_status).Text = Loc.T("data.setall.none");
+			return;
+		}
+		double[] extent = null;
+		foreach (string path in paths)
+		{
+			if (_dataInfo.TryGetValue(path, out DataFileInfo f) && f.Extent != null)
+			{
+				extent = (extent == null) ? new double[4] { f.Extent[0], f.Extent[1], f.Extent[2], f.Extent[3] } : new double[4]
+				{
+					Math.Min(extent[0], f.Extent[0]),
+					Math.Max(extent[1], f.Extent[1]),
+					Math.Min(extent[2], f.Extent[2]),
+					Math.Max(extent[3], f.Extent[3])
+				};
+			}
+		}
+		double lat = double.NaN;
+		double lon = double.NaN;
+		if (LocationParser.TryParse(_r.Job.Place.Position ?? "", out LocationFix fix, out string _, "") && fix != null)
+		{
+			lat = fix.Lat;
+			lon = fix.Lon;
+		}
+		_naming.TryGetValue(paths[0], out NamedChoice before);
+		CrsChooserContext ctx = new CrsChooserContext(paths.Select((string x) => Path.GetFileName(x)).ToList(), extent, lat, lon, before?.Crs ?? "", HeightsChoice.IndexOf(before?.VerticalUnit, before?.Vertical));
+		CrsChooserResult answer = new CrsChooserDialog(ctx).ShowModal((Control)(object)this);
+		if (answer == null)
+		{
+			return;
+		}
+		if (answer.Exit)
+		{
+			Finish(WizardAction.Close);
+			return;
+		}
+		if (answer.Crs.Length == 0 || !CrsNaming.TryCheck(answer.Crs, out string id, out string name, out string problem))
+		{
+			((TextControl)_status).Text = Loc.F("data.crs.unknown", answer.Crs);
+			return;
+		}
+		InvalidateAudit();
+		foreach (string path in paths)
+		{
+			_naming[path] = new NamedChoice(id, answer.Vertical, answer.VerticalUnit);
+		}
+		((TextControl)_status).Text = Loc.F("data.crs.named", paths.Count, id + " " + name);
+		RefreshDataSummary();
+		ScheduleAudit();
+		Changed();
+	}
+
+	/// <summary>The paths of the files that still need a coordinate system.</summary>
+	private List<string> PathsNeedingCrs()
+	{
+		return _lastLines.Where((DataLine l) => l.Status == DataLineStatus.NeedsCrs).Select((DataLine l) => l.Path).ToList();
+	}
+
+	/// <summary>Files of several coordinate systems cannot make one terrain: keeps the files of the system of this file and takes the others out of the list (FixZ).</summary>
+	private void KeepSystemOf(string path)
+	{
+		List<DataFileInfo> all = new List<DataFileInfo>();
+		foreach (IListItem item in (Collection<IListItem>)(object)((ListControl)_files).Items)
+		{
+			string key = KeyOf(item);
+			if (_dataInfo.TryGetValue(key, out DataFileInfo value))
+			{
+				all.Add(_naming.TryGetValue(key, out NamedChoice named) && named.Crs.Length > 0 ? DataFileFacts.WithNamedCrs(value, named.Crs) : value);
+			}
+		}
+		IReadOnlyList<SystemGroup> groups = DataLines.SystemGroups(all);
+		SystemGroup keep = groups.FirstOrDefault((SystemGroup g) => g.Paths.Contains(path));
+		if (keep == null)
+		{
+			return;
+		}
+		HashSet<string> drop = new HashSet<string>(groups.Where((SystemGroup g) => g != keep).SelectMany((SystemGroup g) => g.Paths), StringComparer.Ordinal);
+		InvalidateAudit();
+		for (int i = ((Collection<IListItem>)(object)((ListControl)_files).Items).Count - 1; i >= 0; i--)
+		{
+			if (drop.Contains(KeyOf(((Collection<IListItem>)(object)((ListControl)_files).Items)[i])))
+			{
+				((Collection<IListItem>)(object)((ListControl)_files).Items).RemoveAt(i);
+			}
+		}
+		((TextControl)_status).Text = Loc.F("data.keep.done", keep.Paths.Count, keep.Crs, drop.Count);
+		RefreshMapHint();
+		RefreshDataSummary();
+		ScheduleAudit();
+		Changed();
+	}
+
+	/// <summary>Takes one file out of the list (the file itself is not touched).</summary>
+	private void RemoveFromData(string path)
+	{
+		InvalidateAudit();
+		for (int i = ((Collection<IListItem>)(object)((ListControl)_files).Items).Count - 1; i >= 0; i--)
+		{
+			if (KeyOf(((Collection<IListItem>)(object)((ListControl)_files).Items)[i]) == path)
+			{
+				((Collection<IListItem>)(object)((ListControl)_files).Items).RemoveAt(i);
+			}
+		}
+		for (int i = ((Collection<IListItem>)(object)((ListControl)_photos).Items).Count - 1; i >= 0; i--)
+		{
+			if (((Collection<IListItem>)(object)((ListControl)_photos).Items)[i].Text == path)
+			{
+				((Collection<IListItem>)(object)((ListControl)_photos).Items).RemoveAt(i);
+			}
+		}
+		_unusable.RemoveAll((DataFileInfo u) => u.Path == path);
+		_naming.Remove(path);
+		RefreshMapHint();
+		RefreshDataSummary();
+		ScheduleAudit();
+		Changed();
+	}
+
+	/// <summary>Wires one data list: its buttons act on the wizard (FixZ).</summary>
+	private void WireDataList(DataListView view)
+	{
+		view.SetCrsRequested = delegate(string path)
+		{
+			ChooseCrs(new List<string> { path });
+		};
+		view.SetAllRequested = delegate
+		{
+			ChooseCrs(PathsNeedingCrs());
+		};
+		view.KeepSystemRequested = KeepSystemOf;
+		view.RemoveRequested = RemoveFromData;
+		view.FindDataRequested = delegate
+		{
+			Finish(WizardAction.FindData);
+		};
+	}
+
 	private void RefreshDataSummary()
 	{
 		List<DataFileInfo> list = new List<DataFileInfo>();
@@ -4166,13 +4340,31 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			});
 		}
 		list.AddRange(_unusable);
+		// the coordinate system the person named is applied to the facts of the file (FixZ): the line no longer "needs" one
+		for (int k = 0; k < list.Count; k++)
+		{
+			if (_naming.TryGetValue(list[k].Path, out NamedChoice named) && named.Crs.Length > 0)
+			{
+				list[k] = DataFileFacts.WithNamedCrs(list[k], named.Crs);
+			}
+		}
 		DataSummaryResult dataSummaryResult = DataSummary.Build(list, Loc.French);
-		((TextControl)_dropInfo).Text = dataSummaryResult.ToText();
+		// one line for every file added, and the sentence that counts them is counted from those lines (FixZ)
+		IReadOnlyList<DataLine> lines = DataLines.Build(list, Loc.French, _r.Job.Points.Classes);
+		DataLineSummary lineSummary = DataLines.Summarise(lines, Loc.French);
+		string mixed = DataLines.MixedText(DataLines.SystemGroups(list), Loc.French);
+		_lastLines = lines;
+		_lastSummary = lineSummary;
+		_dataListQuick.Update(lines, lineSummary, mixed);
+		_dataListData.Update(lines, lineSummary, mixed);
+		((TextControl)_dropInfo).Text = (lines.Count == 0) ? dataSummaryResult.ToText() : lineSummary.Headline;
 		if (((ListControl)_files).SelectedIndex >= 0)
 		{
 			ShowSidecar();
 		}
-		((TextControl)_quickSummary).Text = ((list.Count == 0) ? Loc.T("quick.nodata") : (((dataSummaryResult.Headline.Count > 0) ? dataSummaryResult.Headline[0] : "") + ((dataSummaryResult.Failures.Count > 0) ? ("  (" + dataSummaryResult.Failures.Count + " " + Loc.T("quick.unusable") + ")") : "")));
+		bool plain = lineSummary.Cannot + lineSummary.NeedsCrs + lineSummary.Skipped + lineSummary.Checking == 0;
+		((TextControl)_quickSummary).Text = (list.Count == 0) ? Loc.T("quick.nodata") : ((plain && dataSummaryResult.Headline.Count > 0) ? dataSummaryResult.Headline[0] : lineSummary.Headline);
+		FillCheckFallback(lines);
 		RefreshFirstRun();
 		RefreshFindData();
 		UpdateBuildState();
@@ -4186,7 +4378,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			StartNextIngest();
 			return;
 		}
-		((TextControl)_ingestText).Text = Loc.F("ingest.pending", _ingestQueue.Count);
+		((TextControl)_ingestText).Text = Loc.F("ingest.pending", _ingestQueue.Pending);
 	}
 
 	private void SetIngestUi(bool on, string text = "", double fraction = 0.0)
@@ -4248,7 +4440,6 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 	{
 		_ingestQueue.Clear();
 		_ingestOp.Cancel();
-		_ingestBusy = false;
 		SetIngestUi(on: false);
 		if (_statusCts != null)
 		{
@@ -4286,50 +4477,64 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 	{
 		_ingestQueue.Clear();
 		_ingestOp.Cancel();
-		_ingestBusy = false;
 	}
 
 	private void StartNextIngest()
 	{
-		if (_ingestQueue.Count == 0)
+		if (!_ingestQueue.TryBegin(out (string path, bool photo) tuple))
 		{
-			_ingestBusy = false;
-			SetIngestUi(on: false);
-			UpdateWorkRow();
+			if (!_ingestQueue.Busy)
+			{
+				SetIngestUi(on: false);
+				UpdateWorkRow();
+			}
 			return;
 		}
-		(string, bool) tuple = _ingestQueue.Dequeue();
-		string path = tuple.Item1;
-		bool photo = tuple.Item2;
-		_ingestBusy = true;
+		string path = tuple.path;
+		bool photo = tuple.photo;
 		InvalidateAudit();
 		string name = Path.GetFileName(path.TrimEnd(Path.DirectorySeparatorChar));
-		SetIngestUi(on: true, name);
+		// visible feedback at once: "Reading 11 files..." for several inputs, the name of the one being read otherwise (FixZ)
+		SetIngestUi(on: true, (_ingestQueue.Pending > 0) ? Loc.F("data.reading", _ingestQueue.Pending + 1) : (Loc.T("ingest.reading") + ": " + name));
 		StartWork(_ingestOp, path, delegate(AsyncTicket t)
 		{
 			AsyncTicket t2 = t;
 			UiProgress progress = new UiProgress(delegate(IngestProgress p)
 			{
-				if (!_closed && !t2.Token.IsCancellationRequested)
+				if (_closed || t2.Token.IsCancellationRequested)
 				{
-					SetIngestUi(on: true, $"{Loc.T("ingest." + ((p.Stage == "hashing the archive") ? "hashing" : p.Stage))}: {name} - {Path.GetFileName(p.Item)}", p.Fraction);
+					return;
 				}
+				if (p.Stage == "found")
+				{
+					SetIngestUi(on: true, Loc.F("data.reading", p.Item), p.Fraction);
+					return;
+				}
+				SetIngestUi(on: true, $"{Loc.T("ingest." + ((p.Stage == "hashing the archive") ? "hashing" : p.Stage))}: {name} - {Path.GetFileName(p.Item)}", p.Fraction);
 			});
 			return Ingest.Expand(new string[1] { path }, null, progress, t2.Token);
 		}, delegate(IngestResult res)
 		{
-			try
+			// whatever showing the result does, the next input is read afterwards and the "busy" flag is let go (FixZ: an exception here used to leave it set for ever)
+			_ingestQueue.Complete(delegate
 			{
 				ApplyIngest(res, photo);
-			}
-			catch (TerraException ex)
+			}, delegate(Exception ex)
 			{
-				((TextControl)_status).Text = ex.Msg.ToString();
-			}
+				((TextControl)_status).Text = (ex is TerraException te) ? te.Msg.ToString() : Loc.F("data.intake.failed", ex.Message);
+				try
+				{
+					RefreshDataSummary();
+				}
+				catch (Exception)
+				{
+				}
+			});
 			StartNextIngest();
 		}, delegate(string msg)
 		{
 			((TextControl)_status).Text = Loc.T("ingest.failed") + name + ": " + msg;
+			_ingestQueue.Release();
 			StartNextIngest();
 		});
 	}
@@ -4364,12 +4569,18 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				}
 			}
 		}
-		foreach (IngestItem item in r.Items.Where((IngestItem x) => x.Kind == InputKind.Other))
+		// every other file gets its line too: the ones that cannot be used (with the reason), map layers and documents (skipped), companion files (FixZ)
+		foreach (IngestItem item in r.Items.Where((IngestItem x) => x.Kind != InputKind.Elevation && x.Kind != InputKind.PointCloud && x.Kind != InputKind.Photo))
 		{
 			DataFileInfo d = DataFileFacts.Describe(item, null);
-			if (!_unusable.Any((DataFileInfo u) => u.Path == d.Path))
+			int at = _unusable.FindIndex((DataFileInfo u) => u.Path == d.Path);
+			if (at < 0)
 			{
 				_unusable.Add(d);
+			}
+			else
+			{
+				_unusable[at] = d;
 			}
 		}
 		((TextControl)_techInfo).Text = string.Join("\n", from x in Ingest.Inventory(r)
@@ -4406,6 +4617,8 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			jobSource.Origin = (_origins.TryGetValue(text, out string value2) ? value2 : "");
 			j.Sources.Add(jobSource);
 		}
+		// what the person named for the files that state no coordinate system goes into the job, so the audit, the build and the report read them the same way (FixZ)
+		CrsNaming.Merge(j, _naming);
 		j.Images.Clear();
 		foreach (IListItem item2 in (Collection<IListItem>)(object)((ListControl)_photos).Items)
 		{
@@ -4492,6 +4705,11 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 					return Loc.T("audit.line.none");
 				}
 				return Loc.T("audit.line.running");
+			}
+			// files were added but none is usable data: say what they are instead of "add your data" (FixZ)
+			if (_lastLines.Count > 0)
+			{
+				return _lastSummary.Headline;
 			}
 			return Loc.T("audit.line.nodata");
 		}
@@ -5443,7 +5661,10 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}));
 		TableLayout val7 = val6;
 		_quickAuditExp = Exp(Loc.T("audit.details"), expanded: false, () => (Control)(object)FormLayout.Column(FormLayout.Bar((Control)accept), (Control)_auditListQuick), bold: false);
-		Control val8 = Card("1", Loc.T("quick.card.data"), (Control)(object)FormLayout.Column(FormLayout.Bar((Control)val3, (Control)val4), (Control)MakeFindDataBlock(), (Control)_quickSummary, (Control)val7, (Control)_quickAuditExp));
+		_dataListQuick.ShowHead = false;
+		WireDataList(_dataListQuick);
+		WireDataList(_dataListData);
+		Control val8 = Card("1", Loc.T("quick.card.data"), (Control)(object)FormLayout.Column(FormLayout.Bar((Control)val3, (Control)val4), (Control)MakeFindDataBlock(), (Control)_quickSummary, (Control)_dataListQuick, (Control)val7, (Control)_quickAuditExp));
 		Reg("quick-data", (Control)(object)_quickSummary);
 		ConfigureMap(_mapQuick);
 		Button val9 = new Button
