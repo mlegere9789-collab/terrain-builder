@@ -46,4 +46,17 @@ The folder held **11 DXF files that are map layers** downloaded from MassGIS (fl
 
 ## What was run and what was not
 
-See the end of this file (filled in when the round closed).
+Run on this machine (four cores, shared with other agents, so slow and twice hit by kernel out-of-memory kills):
+
+- The full unit suite, once at the end of the round: **8,860 tests, 8,857 passed, 3 skipped (as on master), 0 failed** (about 46 minutes). The first full run of the round had 16 failures, all in guards that read the round's own files (the labels quoted in the guides, a place name in a comment, the French typography of the new guide steps, a missing French audit-name prefix, the new dialog not in the layout guard, the job text property list, two traceability rows, the English-literal sweep, the "plug-in" word in French); each was fixed and the failing guards re-run green (271 and 447 tests).
+- The round's own tests: **114 tests** (`Terra.Tests.FixZ`, 16 traceability rows FFIXZ-01 to FFIXZ-16), of which one failed first for the reason it tests (a header with a zero scale was accepted as an empty-looking file) and the suggestion tests failed first until equivalent datums were grouped. They also pass on the **net48 builds** of the libraries (`scripts/test-net48.sh --filter FixZ`: 114 of 114; one of them calls the command-line program's own function only in the net8 run).
+- `tests/Terra.Tests.Rhino` (structure of the Rhino layer): 11 passed.
+- The whole solution (every library for net7.0 and net48, Terra.Plugin, Terra.Rhino, Terra.UI, Terra.Gh, the command-line tool): builds.
+- The differential suite against the recovered 1.0.0 binaries: the round added members (DataFileInfo, IngestItem, PointCloudFile, AuditFixes, PointCloudSet, JobSource) and new text, so the allow-list was re-recorded with `scripts/regen_differential.sh` (rules with guards added in `tools/classify_diffs.py` for the new members; the job file of a job that names no height unit is byte for byte the 1.0.0 job, which is why `JobSource.VerticalUnit` is written only when set). Two lines the script could not explain were timing flakes of the fuzzer (an elapsed-time field, a hang test) and were not recorded. The confirmation run had three failures (`crs-find`, `crs-transform-utm`, `build-solid-default`) in which one of the two compared programs printed nothing because the kernel killed it for lack of memory; the three pass when run alone (3 of 3), and all other tests of that run passed.
+- `terra audit` and `terra crs suggest` on the synthetic files, before and after: before, `terra ingest` called the DXF, shapefile parts and README "Other / not recognised" and a header without bounds printed "extent 0,0 to 0,0".
+
+Not run, and why:
+
+- **Rhino.** Nothing of the wizard window, the list control, the chooser window or the file dialogs ran. They compile (net7.0 and net48) and their wiring is scanned by tests; steps CO-98, CO-99 and CO-100 are for the owner.
+- The 3DEP-style name and real-world delivery cases are synthetic files written with laspy (`tests/data/lidar_delivery/tools`); no real survey data other than the two MassGIS map layers the owner supplied.
+- Huge folders (hundreds of tiles) were not timed; the reading is on a worker with a cancellation check per file.
