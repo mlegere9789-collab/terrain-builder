@@ -81,6 +81,10 @@ FUZZ = [
     (r'Terra\.IO', r'LasCrs', 'robustness'),
     (r'Terra\.Pipeline', r'ContourExport', 'geojson-rfc7946'),
     (r'Terra\.Core', r'TutorialData', 'additions'),
+    # fix round Z: the data list. DataFileInfo gained members (the reason a file is skipped, its format, whether it needs a coordinate system ...), AuditFixes gained the A-22 fix, IngestItem gained Info and Classify new kinds of file
+    # (an outline map, a document): the dumps of these objects show the new members; the old values are the same
+    (r'Terra\.Core', r'^(?:DataFileInfo|DataSummary|AuditFixes)::', 'additions'),
+    (r'Terra\.IO', r'^(?:IngestItem::|Ingest::Classify)', 'additions'),
     (r'Terra\.IO', r'FootprintReader|GcpFit|GeoRefSources|HomographyMap|TextPointCloud|WorldFile', 'neutral-wording'),
     (r'Terra\.IO', r'RasterOpener', 'ux-text'),
     (r'Terra\.Verify', r'ContractMeta|ContractReportWriter|ReportWriter|VerifyContext|PointVerifier', 'credit-not-defaulted+neutral-wording'),
@@ -508,6 +512,7 @@ FUZZ_NUM_ALLOW = [
     (r'IgnServiceOptions|IgnTileIndexClient', {'1.0'}),
     (r'FootprintReader', {'93'}),
     (r'PointCloudAudit::Census', {'5'}),
+    (r'IngestItem|Ingest::Classify', {'-1', '1'}),   # fix round Z: the new member Info shifts the values the fuzzer gives to the members of the record
     (r'PointCloudAudit::HtmlSection', {'10', '200', '3', '5'}),
 ]
 
@@ -574,7 +579,7 @@ def copc_bounds_guard(orig, new):
     if 'BoundsUnknown=False;' not in new or 'HeaderBoundsEmpty=True;' not in new:
         sys.stderr.write('PointCloudFile: the new members are not as expected\n')
         return None
-    strip = lambda t: re.sub(r'BoundsUnknown=\w+;|HeaderBoundsEmpty=\w+;', '', BOUNDS_RX.sub('', t))
+    strip = lambda t: re.sub(r'BoundsUnknown=\w+;|HeaderBoundsEmpty=\w+;|BoundsMeasured=\w+;', '', BOUNDS_RX.sub('', t))
     if strip(orig) != strip(new):
         sys.stderr.write('PointCloudFile: something else than the bounds moved\n')
         return None

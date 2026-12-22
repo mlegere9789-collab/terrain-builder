@@ -729,7 +729,7 @@ internal static class Cli
 			{
 				i++;
 			}
-			else if (a[i] == "--crs" && i + 1 < a.Length)
+			else if ((a[i] == "--crs" || a[i] == "--vertical" || a[i] == "--vertical-unit") && i + 1 < a.Length)
 			{
 				i++;
 			}
@@ -743,13 +743,11 @@ internal static class Cli
 		}
 		OptionsCli.Apply(job, a);
 		string firstAuditSource = job.Sources.Select((JobSource x) => x.Path).FirstOrDefault() ?? "";   // before Prepare, which lists the files of a folder
-		string text2 = Opt(a, "--crs", "");
-		if (text2 != null && text2.Length > 0)
+		string namedProblem = InputCrsCli.Apply(job, a);
+		if (namedProblem != null)
 		{
-			foreach (JobSource source in job.Sources)
-			{
-				source.Crs = text2;
-			}
+			Console.Error.WriteLine(namedProblem);
+			return 2;
 		}
 		(IElevationSource source, AuditReport audit, List<IDisposable> handles) tuple = PipelineRunner.Prepare(job);
 		AuditReport item = tuple.audit;
@@ -785,6 +783,12 @@ internal static class Cli
 		PhotoCli.Apply(job, a);
 		TinCli.Apply(job, a);
 		OptionsCli.Apply(job, a);
+		string namedProblem = InputCrsCli.Apply(job, a);
+		if (namedProblem != null)
+		{
+			Console.Error.WriteLine(namedProblem);
+			return 2;
+		}
 		UnderBuildingCommand.Apply(job, a);
 		StyleCli.Apply(job, a);
 		string text = Opt(a, "--out", "out");

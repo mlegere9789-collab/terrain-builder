@@ -39,7 +39,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 
 | ID | Pri | Title | Basis | Owner-run steps |
 |---|---|---|---|---|
-| I-01 | M | Multi-file and folder import | unit, differential, rhino | CO-7 |
+| I-01 | M | Multi-file and folder import | unit, differential, rhino | CO-7, CO-98, CO-100 |
 | I-02 | M | Content-based file detection | unit, differential | - |
 | I-03 | M | Embedded georeference first | reference, differential | - |
 | I-04 | M | Tolerant IGN name parser | unit, differential | - |
@@ -53,7 +53,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 | I-12 | C | Recent sources and favorites | unit, differential, rhino | CO-47 |
 | I-13 | M | Duplicate and overlap detection | unit, differential | - |
 | A-01 | M | File integrity | unit, differential, rhino | CO-45 |
-| A-02 | M | Embedded CRS present and recognized | unit, differential, rhino | CO-45 |
+| A-02 | M | Embedded CRS present and recognized | unit, differential, rhino | CO-45, CO-99 |
 | A-03 | M | Vertical datum identified | unit, differential, rhino | CO-45 |
 | A-04 | M | Grid step equal across tiles | unit, differential, rhino | CO-45 |
 | A-05 | M | Placement agreement | unit, differential, rhino | CO-45 |

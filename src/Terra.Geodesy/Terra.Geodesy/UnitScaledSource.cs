@@ -31,8 +31,21 @@ public sealed class UnitScaledSource : IElevationSource
 	/// <summary>The same grid, in the units the unit factors of its coordinate system ask for; the grid itself when nothing has to be converted.</summary>
 	public static IElevationSource Normalise(IElevationSource source, out CrsUnitFactors factors)
 	{
+		return Normalise(source, out factors, null);
+	}
+
+	/// <summary>
+	/// <see cref="Normalise(IElevationSource, out CrsUnitFactors)"/> with the unit of the heights the person named (FixZ: "m", "usft", "ft"; <c>--vertical-unit</c>). It applies only when no vertical coordinate system of the
+	/// file states a unit, so a file's own statement always wins; an empty or unknown name changes nothing.
+	/// </summary>
+	public static IElevationSource Normalise(IElevationSource source, out CrsUnitFactors factors, string? namedVerticalUnit)
+	{
 		GridInfo i = source.Info;
 		factors = LengthUnits.FactorsOf(i.Horizontal, i.Vertical);
+		if (!factors.VerticalStated && VerticalUnitChoice.TryParse(namedVerticalUnit, out VerticalUnitChoice choice) && choice.MetresPerUnit.HasValue)
+		{
+			factors = new CrsUnitFactors(factors.Horizontal, choice.MetresPerUnit.Value, VerticalStated: true);
+		}
 		return factors.NeedsConversion ? new UnitScaledSource(source, factors) : source;
 	}
 

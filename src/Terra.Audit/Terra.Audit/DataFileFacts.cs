@@ -18,6 +18,51 @@ public static class DataFileFacts
 
 	public const long MaxSidecarBytes = 262144L;
 
+	private static string OneSentence(string text)
+	{
+		string t = (text ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
+		if (t.Length == 0)
+		{
+			return "";
+		}
+		int dot = t.IndexOf(". ", StringComparison.Ordinal);
+		if (dot > 0)
+		{
+			t = t.Substring(0, dot);
+		}
+		t = t.TrimEnd('.');
+		return char.ToUpperInvariant(t[0]) + t.Substring(1) + ".";
+	}
+
+	/// <summary>
+	/// The facts of a file once the person has named its coordinate system (FixZ): the file no longer "needs a coordinate system"; the line shows the name given and says it was named, and the unit of the plan
+	/// coordinates is the one of that system. The system is checked here: an unknown text leaves the file as it was.
+	/// </summary>
+	public static DataFileInfo WithNamedCrs(DataFileInfo f, string namedCrs)
+	{
+		string text = (namedCrs ?? "").Trim();
+		if (text.Length == 0 || !(f.Kind == DataKind.PointCloud || f.Kind == DataKind.Elevation))
+		{
+			return f;
+		}
+		Terra.Geodesy.ICrs? crs = Terra.Geodesy.ModelCrs.TryResolve(text);
+		if (crs == null || (f.Crs.Length > 0 && !f.CrsMissing))
+		{
+			// a file that states its own system keeps it: the named one is only for files that state none
+			return f;
+		}
+		return f with
+		{
+			Crs = text,
+			CrsName = crs.Name,
+			CrsMissing = false,
+			CrsUnknown = false,
+			CrsNamed = true,
+			UnitId = Terra.Geodesy.VerticalUnitChoice.DefaultFor(text),
+			Level = (f.Level == "BLOCK" && f.Problem.Length == 0) ? "PASS" : f.Level
+		};
+	}
+
 	public static DataFileInfo Describe(string path, FileStatus? status)
 	{
 		if (!File.Exists(path))
@@ -58,16 +103,36 @@ public static class DataFileFacts
 			InputKind.PointCloud => DataKind.PointCloud, 
 			InputKind.Photo => DataKind.Photo, 
 			InputKind.Sidecar => DataKind.Sidecar, 
+			InputKind.WorldFile => DataKind.Sidecar, 
+			InputKind.TileIndex => DataKind.Skipped, 
+			InputKind.Document => DataKind.Skipped, 
 			_ => DataKind.Other, 
 		};
+		string sniffReason = FileSniff.ReasonOf(item.Note);
 		IgnNameParser.TryParse(item.Path, out IgnName name);
 		string text = status?.Level ?? "";
 		string text2 = "";
 		string detail = ((status != null && text != "PASS") ? status.Summary : "");
-		if (item.Kind == InputKind.Other)
+		string readError = "";
+		if (item.Kind == InputKind.TileIndex || item.Kind == InputKind.Document)
+		{
+			// not elevation data: skipped, nothing is wrong (FixZ)
+			text = "INFO";
+			detail = item.Note;
+		}
+		else if (item.Kind == InputKind.Other)
 		{
 			text = "BLOCK";
-			text2 = (item.Note.StartsWith("TIFF that cannot be used", StringComparison.Ordinal) ? "unreadable" : "unrecognised");
+			if (item.Note.StartsWith("TIFF that cannot be used", StringComparison.Ordinal) || item.Note.StartsWith("file that cannot be read", StringComparison.Ordinal) || item.Note.StartsWith("folder that cannot be opened", StringComparison.Ordinal))
+			{
+				text2 = "unreadable";
+				int colon = item.Note.IndexOf(": ", StringComparison.Ordinal);
+				readError = colon >= 0 ? OneSentence(item.Note.Substring(colon + 2)) : "";
+			}
+			else
+			{
+				text2 = (sniffReason.Length > 0) ? sniffReason : "unrecognised";
+			}
 			detail = item.Note;
 		}
 		else if (text == "BLOCK")
@@ -152,8 +217,105 @@ public static class DataFileFacts
 			}
 		}
 		string origin = ((name != null || string.Equals(sidecarFacts?.Acquirer, "IGN", StringComparison.OrdinalIgnoreCase)) ? "IGN" : "");
+		string mapLayer = "";
+		int mapShapes = 0;
+		bool lidarIndex = false;
+		if (dataKind == DataKind.Skipped)
+		{
+			if (FileSniff.TryMapInfo(item.Info, out string layer, out int shapes))
+			{
+				mapLayer = layer;
+				mapShapes = shapes;
+			}
+			lidarIndex = sniffReason.StartsWith("tileindex.", StringComparison.Ordinal) && (FileSniff.LooksLikeLidarIndex(mapLayer) || FileSniff.LooksLikeLidarIndex(System.IO.Path.GetFileNameWithoutExtension(item.Path)));
+		}
+		string format = "";
+		string crsName = "";
+		bool crsMissing = false;
+		bool crsUnknown = false;
+		string unitId = "";
+		double[] extent = null;
+		bool allUnclassified = false;
+		if (dataKind == DataKind.PointCloud)
+		{
+			if (item.Note.Contains("cannot be read", StringComparison.OrdinalIgnoreCase))
+			{
+				// "LAS/LAZ point cloud that cannot be read: <sentence> (<evidence>)": the sentence is what the person is told
+				int colon = item.Note.IndexOf(": ", StringComparison.Ordinal);
+				string tail = colon >= 0 ? item.Note.Substring(colon + 2) : "";
+				int paren = tail.LastIndexOf(" (", StringComparison.Ordinal);
+				readError = OneSentence(paren > 0 ? tail.Substring(0, paren) : tail);
+				text2 = "unreadable";
+				text = "BLOCK";
+			}
+			else if (status != null)
+			{
+				DataProbeResult probe = DataProbe.Cloud(item.Path);
+				if (probe.ReadError.Length > 0)
+				{
+					readError = probe.ReadError;
+					text2 = "unreadable";
+					text = "BLOCK";
+				}
+				else
+				{
+					format = probe.Format;
+					crsName = probe.CrsName;
+					crsMissing = probe.CrsMissing || probe.CrsUnknown;
+					crsUnknown = probe.CrsUnknown;
+					unitId = probe.UnitId;
+					extent = probe.Extent;
+					allUnclassified = probe.AllUnclassified;
+					if (probe.Points > 0)
+					{
+						points = probe.Points;
+					}
+					if (text3.Length == 0)
+					{
+						text3 = probe.Crs;
+					}
+				}
+			}
+		}
+		else if (dataKind == DataKind.Elevation && status != null && text != "BLOCK")
+		{
+			FileKind kind = FileKind.Unknown;
+			try
+			{
+				kind = FileDetect.DetectFile(item.Path);
+			}
+			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+			{
+			}
+			DataProbeResult probe = DataProbe.Raster(item.Path, kind, status.Crs);
+			if (probe.ReadError.Length == 0)
+			{
+				format = probe.Format;
+				crsName = probe.CrsName;
+				crsMissing = probe.CrsMissing || probe.CrsUnknown;
+				crsUnknown = probe.CrsUnknown;
+				unitId = probe.UnitId;
+				extent = probe.Extent;
+				if (text3.Length == 0)
+				{
+					text3 = probe.Crs;
+				}
+			}
+		}
 		return new DataFileInfo
 		{
+			Reason = ((dataKind == DataKind.Skipped) ? sniffReason : ""),
+			MapLayer = mapLayer,
+			MapShapes = mapShapes,
+			LidarIndex = lidarIndex,
+			Format = format,
+			CrsName = crsName,
+			CrsMissing = crsMissing,
+			CrsUnknown = crsUnknown,
+			UnitId = unitId,
+			Extent = extent,
+			AllUnclassified = allUnclassified,
+			ReadError = readError,
 			Path = item.Path,
 			Kind = dataKind,
 			Level = text,
