@@ -55,7 +55,6 @@ docs/RHINO_VERIFICATION.fr.md|Texte utilisateur des attributs|rhino-or-os|a labe
 docs/RHINO_VERIFICATION.fr.md|Unités personnalisées|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
 docs/RHINO_VERIFICATION.fr.md|Vérifié : à moins de 5 cm de vos données|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.fr.md|Windows a protégé votre ordinateur|rhino-or-os|a label of Windows, not of this plug-in: it is worded as Microsoft's documentation words it and nobody who wrote this guide has seen it on Windows (the guide says so)
-docs/RHINO_VERIFICATION.fr.md|Zone de carte automatique : EPSG:32631 (WGS 84 / UTM zone 31N)|composed-in-code|a text or a name that the code composes from parts (a number, a plural ending, a place, a layer path), so it is not one string of a table
 docs/RHINO_VERIFICATION.fr.md|flou|typed-or-word|a word the tester types, a Latin name, or a word taken out of a longer label
 docs/RHINO_VERIFICATION.fr.md|time zone|typed-or-word|a word the tester types, a Latin name, or a word taken out of a longer label
 docs/START_HERE.md|Document Properties|rhino-or-os|a label of Rhino or of the operating system, not of this plug-in: the owner sees it on the first run (listed as unverified in the guide)
