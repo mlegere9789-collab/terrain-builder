@@ -276,12 +276,21 @@ internal sealed class TileData
 
 	public bool LayerInnermost => Geom.Poc.Length == 0 && Geom.Prog >= 2;
 
+	private PacketBits _bits;
+	private MemoryByteSource _packedSrc;
+	private ByteSource _hdrSrc;
+
+	private void InitSources()
+	{
+		_packedSrc = PackedHeaders != null ? new MemoryByteSource(PackedHeaders, 0) : null;
+		_hdrSrc = _packedSrc != null ? (ByteSource)_packedSrc : Body;
+		_bits = new PacketBits(_hdrSrc);
+	}
+
 	/// <summary>Walks the packet sequence, parsing every header. Resolutions from <paramref name="rLimit"/> on are not parsed when the order allows to stop there.</summary>
 	public void Parse(int rLimit, InflateBudget budget)
 	{
-		MemoryByteSource packed = PackedHeaders != null ? new MemoryByteSource(PackedHeaders, 0) : null;
-		ByteSource headerSrc = packed != null ? (ByteSource)packed : Body;
-		PacketBits bits = new PacketBits(headerSrc);
+		InitSources();
 		bool resOuter = Geom.Poc.Length == 0 && (Geom.Prog == 1 || Geom.Prog == 2);
 		int count = 0;
 		foreach (PacketId id in J2kSequence.Packets(Geom, resOuter ? rLimit : int.MaxValue))
@@ -290,49 +299,163 @@ internal sealed class TileData
 			{
 				Cancel.Poll();
 			}
-			if (Body.Position >= Body.Length && packed == null)
-			{
-				Truncated = true;
-				break;
-			}
-			if (packed != null && packed.Pos >= PackedHeaders.Length)
-			{
-				Truncated = true;
-				break;
-			}
-			// SOP marker
-			long save = Body.Position;
-			if (Body.Length - save >= 6)
-			{
-				int b0 = Body.ReadByte();
-				int b1 = Body.ReadByte();
-				if (b0 == 0xFF && b1 == 0x91) Body.Position = save + 6; else Body.Position = save;
-			}
-			TileComp tc = Geom.Comps[id.C];
-			long key = J2kSequence.Key(id.C, id.R, id.P);
-			bool retain = RetainAll || !LayerInnermost;
 			bool record = RetainAll || (Need == null || Need(id.C, id.R, id.P));
-			if (!States.TryGetValue(key, out PrecinctState ps))
+			if (!ParseOne(id, record, budget)) break;
+			if (!(RetainAll || !LayerInnermost) && id.L == Geom.Layers - 1 && !record)
 			{
-				ps = TileGeom.CreatePrecinct(tc, id.R, id.P, budget);
-				States[key] = ps;
-				foreach (PrecBand pb0 in ps.Bands) BlockCount += pb0.Blocks.Length;
-			}
-			try
-			{
-				ReadPacket(tc, id, ps, bits, headerSrc, packed, record);
-			}
-			catch (EndOfStreamException)
-			{
-				Truncated = true;
-				break;
-			}
-			if (!retain && id.L == Geom.Layers - 1 && !record)
-			{
-				States.Remove(key);
+				States.Remove(J2kSequence.Key(id.C, id.R, id.P));
 			}
 		}
 		ParsedResolutions = resOuter ? rLimit : int.MaxValue;
+	}
+
+	/// <summary>Parses one packet; false when the data ends (the tile is then marked truncated).</summary>
+	private bool ParseOne(PacketId id, bool record, InflateBudget budget)
+	{
+		if (Body.Position >= Body.Length && _packedSrc == null)
+		{
+			Truncated = true;
+			return false;
+		}
+		if (_packedSrc != null && _packedSrc.Pos >= PackedHeaders.Length)
+		{
+			Truncated = true;
+			return false;
+		}
+		long save = Body.Position;
+		if (Body.Length - save >= 6)
+		{
+			int b0 = Body.ReadByte();
+			int b1 = Body.ReadByte();
+			if (b0 == 0xFF && b1 == 0x91) Body.Position = save + 6; else Body.Position = save;
+		}
+		TileComp tc = Geom.Comps[id.C];
+		long key = J2kSequence.Key(id.C, id.R, id.P);
+		if (!States.TryGetValue(key, out PrecinctState ps))
+		{
+			ps = TileGeom.CreatePrecinct(tc, id.R, id.P, budget);
+			States[key] = ps;
+			foreach (PrecBand pb0 in ps.Bands) BlockCount += pb0.Blocks.Length;
+		}
+		try
+		{
+			ReadPacket(tc, id, ps, _bits, _hdrSrc, _packedSrc, record);
+		}
+		catch (EndOfStreamException)
+		{
+			Truncated = true;
+			return false;
+		}
+		return !Truncated;
+	}
+
+	// ---- random access into a tile that is walked rather than kept (a huge single tile in RPCL order) ----
+
+	public const int CheckpointEvery = 128;
+
+	/// <summary>The positions in the tile body (and in the packed headers) of every <see cref="CheckpointEvery"/>-th precinct visit of an RPCL tile whose components share one precinct grid.</summary>
+	public sealed class Checkpoints
+	{
+		public long[] Body;
+		public long[] Packed;
+		public long Visits;
+	}
+
+	/// <summary>The rank of the first visit of every resolution when the components share their grids (RPCL: for each resolution, for each precinct in raster order, for each component); null when they do not.</summary>
+	public long[] UniformBase()
+	{
+		if (Geom.Poc.Length != 0 || Geom.Prog != 2) return null;
+		TileComp c0 = Geom.Comps[0];
+		for (int c = 1; c < Geom.Comps.Length; c++)
+		{
+			TileComp tc = Geom.Comps[c];
+			if (tc.XR != c0.XR || tc.YR != c0.YR || tc.Cc.Levels != c0.Cc.Levels) return null;
+			for (int r = 0; r < c0.Res.Length; r++)
+			{
+				ResGeom a = c0.Res[r], b = tc.Res[r];
+				if (a.Pw != b.Pw || a.Ph != b.Ph || a.PPx != b.PPx || a.PPy != b.PPy || a.X0 != b.X0 || a.Y0 != b.Y0) return null;
+			}
+		}
+		long[] bases = new long[c0.Res.Length + 1];
+		for (int r = 0; r < c0.Res.Length; r++) bases[r + 1] = bases[r] + (long)c0.Res[r].Pw * c0.Res[r].Ph * Geom.Comps.Length;
+		return bases;
+	}
+
+	private PacketId[] VisitIds(long[] bases, long rank, out int r)
+	{
+		r = 0;
+		while (r + 1 < bases.Length - 1 && bases[r + 1] <= rank) r++;
+		long rem = rank - bases[r];
+		int nc = Geom.Comps.Length;
+		int p = (int)(rem / nc);
+		int c = (int)(rem % nc);
+		PacketId[] ids = new PacketId[Geom.Layers];
+		for (int l = 0; l < ids.Length; l++) ids[l] = new PacketId { L = l, R = r, C = c, P = p };
+		return ids;
+	}
+
+	private bool ParseVisit(long[] bases, long rank, bool record, InflateBudget budget)
+	{
+		PacketId[] ids = VisitIds(bases, rank, out int r);
+		foreach (PacketId id in ids)
+		{
+			if (!ParseOne(id, record, budget)) return false;
+		}
+		if (!record) States.Remove(J2kSequence.Key(ids[0].C, ids[0].R, ids[0].P));
+		return true;
+	}
+
+	/// <summary>Walks the whole tile once without keeping anything, noting the checkpoints. The cost is one pass over the packet headers of the tile.</summary>
+	public Checkpoints BuildCheckpoints(long[] bases, InflateBudget budget, Action<double> progress)
+	{
+		InitSources();
+		long total = bases[bases.Length - 1];
+		List<long> body = new List<long>();
+		List<long> packed = new List<long>();
+		for (long v = 0; v < total; v++)
+		{
+			if (v % CheckpointEvery == 0)
+			{
+				body.Add(Body.Position);
+				packed.Add(_packedSrc != null ? _packedSrc.Pos : 0);
+				if ((v / CheckpointEvery & 0x3F) == 0)
+				{
+					Cancel.Poll();
+					progress?.Invoke((double)v / total);
+				}
+			}
+			if (!ParseVisit(bases, v, false, budget)) break;
+		}
+		progress?.Invoke(1.0);
+		return new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total };
+	}
+
+	/// <summary>Parses only the visits of <paramref name="ranks"/> (sorted), jumping with the checkpoints, and keeps their packets' pieces.</summary>
+	public void ParseRanks(long[] bases, List<long> ranks, Checkpoints ck, InflateBudget budget)
+	{
+		InitSources();
+		long cur = 0;
+		Body.Position = 0;
+		int n = 0;
+		foreach (long target in ranks)
+		{
+			if (target < cur) continue;
+			long ckRank = target / CheckpointEvery;
+			if (ck != null && ckRank * CheckpointEvery > cur && ckRank < ck.Body.Length)
+			{
+				cur = ckRank * CheckpointEvery;
+				Body.Position = ck.Body[ckRank];
+				if (_packedSrc != null) _packedSrc.Pos = (int)ck.Packed[ckRank];
+			}
+			while (cur <= target)
+			{
+				if ((++n & 0xFF) == 0) Cancel.Poll();
+				bool rec = cur == target;
+				if (!ParseVisit(bases, cur, rec, budget)) return;
+				cur++;
+			}
+		}
+		ParsedResolutions = int.MaxValue;
 	}
 
 	private void ReadPacket(TileComp tc, PacketId id, PrecinctState ps, PacketBits bits, ByteSource headerSrc, MemoryByteSource packed, bool record)

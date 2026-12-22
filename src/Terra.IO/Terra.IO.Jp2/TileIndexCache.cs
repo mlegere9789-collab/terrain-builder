@@ -122,4 +122,86 @@ internal static class TileIndexCache
 		{
 		}
 	}
+
+	// ---- checkpoints of large tiles (one small file per raster: <key>.tjc) ----
+
+	private const int CkMagic = 0x43324A54; // "TJ2C"
+
+	public static TileData.Checkpoints TryLoadCheckpoints(string indexPath, int tile)
+	{
+		try
+		{
+			string path = indexPath == null ? null : indexPath + "c";
+			if (path == null || !File.Exists(path)) return null;
+			using (BinaryReader r = new BinaryReader(File.OpenRead(path)))
+			{
+				if (r.ReadInt32() != CkMagic || r.ReadInt32() != Version) return null;
+				int count = r.ReadInt32();
+				for (int i = 0; i < count; i++)
+				{
+					int t = r.ReadInt32();
+					long visits = r.ReadInt64();
+					int n = r.ReadInt32();
+					if (n < 0 || n > (1 << 26)) return null;
+					long[] body = new long[n], packed = new long[n];
+					for (int k = 0; k < n; k++) { body[k] = r.ReadInt64(); packed[k] = r.ReadInt64(); }
+					if (t == tile) return new TileData.Checkpoints { Visits = visits, Body = body, Packed = packed };
+				}
+			}
+		}
+		catch (Exception)
+		{
+		}
+		return null;
+	}
+
+	public static void SaveCheckpoints(string indexPath, int tile, TileData.Checkpoints ck)
+	{
+		try
+		{
+			if (indexPath == null) return;
+			string path = indexPath + "c";
+			List<(int, TileData.Checkpoints)> all = new List<(int, TileData.Checkpoints)>();
+			if (File.Exists(path))
+			{
+				using (BinaryReader r = new BinaryReader(File.OpenRead(path)))
+				{
+					if (r.ReadInt32() == CkMagic && r.ReadInt32() == Version)
+					{
+						int count = r.ReadInt32();
+						for (int i = 0; i < count; i++)
+						{
+							int t = r.ReadInt32();
+							long visits = r.ReadInt64();
+							int n = r.ReadInt32();
+							long[] body = new long[n], packed = new long[n];
+							for (int k = 0; k < n; k++) { body[k] = r.ReadInt64(); packed[k] = r.ReadInt64(); }
+							if (t != tile) all.Add((t, new TileData.Checkpoints { Visits = visits, Body = body, Packed = packed }));
+						}
+					}
+				}
+			}
+			all.Add((tile, ck));
+			Directory.CreateDirectory(Path.GetDirectoryName(path));
+			string tmp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+			using (BinaryWriter w = new BinaryWriter(File.Create(tmp)))
+			{
+				w.Write(CkMagic);
+				w.Write(Version);
+				w.Write(all.Count);
+				foreach ((int t, TileData.Checkpoints c) in all)
+				{
+					w.Write(t);
+					w.Write(c.Visits);
+					w.Write(c.Body.Length);
+					for (int k = 0; k < c.Body.Length; k++) { w.Write(c.Body[k]); w.Write(c.Packed[k]); }
+				}
+			}
+			if (File.Exists(path)) File.Delete(path);
+			File.Move(tmp, path);
+		}
+		catch (Exception)
+		{
+		}
+	}
 }

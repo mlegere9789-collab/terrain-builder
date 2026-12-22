@@ -20,6 +20,9 @@ public sealed class J2kOptions
 
 	/// <summary>The most memory one read may use for its working arrays (default: what the file size allows, see InflateBudget).</summary>
 	public long WorkBytesLimit { get; set; }
+
+	/// <summary>A tile with at most this many code-blocks keeps all its parsed packet headers in memory (and is cached); a larger tile is walked, keeping only the precincts a window needs, with checkpoints so that a window does not walk it from its start (default 400,000 blocks: about 1.6 billion samples).</summary>
+	public int RetainAllBlockLimit { get; set; } = 400000;
 }
 
 /// <summary>
@@ -224,6 +227,7 @@ public sealed class J2kCodestream : IDisposable
 	private void BuildIndex()
 	{
 		string cacheFile = TileIndexCache.PathFor(_file, _start, _end, _opt.IndexCacheFolder);
+		_indexPath = cacheFile;
 		if (cacheFile != null && TileIndexCache.TryLoad(cacheFile, _end - _start, out List<(int tile, long off, long len, bool trunc)> cached))
 		{
 			_parts = cached.Select(c => new TilePartRef { Tile = c.tile, Offset = c.off, Length = c.len }).ToArray();
@@ -333,7 +337,7 @@ public sealed class J2kCodestream : IDisposable
 
 	#region tiles
 
-	private TileData LoadTile(int tile, int rLimit, Func<TileGeom, Func<int, int, int, bool>> needFactory, InflateBudget budget, bool retainAllWanted)
+	private TileData PrepareTile(int tile, InflateBudget budget)
 	{
 		int[] partIdx = _tileParts[tile];
 		BodyStream body = new BodyStream(_file);
@@ -390,8 +394,14 @@ public sealed class J2kCodestream : IDisposable
 			foreach (byte[] c in ppmChunks) ms.Write(c, 0, c.Length);
 			td.PackedHeaders = ms.ToArray();
 		}
+		return td;
+	}
+
+	private TileData LoadTile(int tile, int rLimit, Func<TileGeom, Func<int, int, int, bool>> needFactory, InflateBudget budget, bool retainAllWanted)
+	{
+		TileData td = PrepareTile(tile, budget);
 		td.RetainAll = retainAllWanted;
-		if (!retainAllWanted) td.Need = needFactory(geom);
+		if (!retainAllWanted) td.Need = needFactory(td.Geom);
 		td.Parse(rLimit, budget);
 		if (td.Truncated) _truncated = true;
 		return td;
@@ -401,6 +411,19 @@ public sealed class J2kCodestream : IDisposable
 	{
 		long n = 0;
 		foreach (TileComp tc in g.Comps) foreach (ResGeom rg in tc.Res) n += (long)rg.Pw * rg.Ph;
+		return n;
+	}
+
+	/// <summary>The number of code-blocks of a tile (an estimate from its area), which is what a tile that is kept in memory costs.</summary>
+	private static long BlockEstimate(TileGeom g)
+	{
+		long n = 0;
+		foreach (TileComp tc in g.Comps)
+		{
+			long cb = 1L << Math.Min(20, tc.Cc.Xcb + tc.Cc.Ycb);
+			long area = (long)(tc.X1 - tc.X0) * (tc.Y1 - tc.Y0);
+			n += area / cb + PrecinctCount(g) * 3 + 1;
+		}
 		return n;
 	}
 
@@ -496,7 +519,7 @@ public sealed class J2kCodestream : IDisposable
 			needs[i] = RegionDecoder.NeedRects(tc, reduce, wc, out outs[i]);
 			rNeeded = Math.Max(rNeeded, tc.Cc.Levels - reduce + 1);
 		}
-		bool small = PrecinctCount(g0) <= 200000;
+		bool small = BlockEstimate(g0) <= _opt.RetainAllBlockLimit;
 		if (td == null || td.ParsedResolutions < rNeeded)
 		{
 			if (small)
@@ -506,28 +529,7 @@ public sealed class J2kCodestream : IDisposable
 			}
 			else
 			{
-				if (g0.Poc.Length != 0 || g0.Prog < 2)
-				{
-					throw new InflateLimitException("JPEG 2000: this tile has " + PrecinctCount(g0).ToString(System.Globalization.CultureInfo.InvariantCulture) + " precincts in a progression order (layers or resolutions outermost, or progression changes) that cannot be walked with bounded memory; the file must be tiled more finely or use a position-ordered progression");
-				}
-				Rect[][] n2 = needs;
-				int[] cs2 = comps;
-				td = LoadTile(tile, rNeeded, geom => (c, r, p) =>
-				{
-					for (int i = 0; i < cs2.Length; i++)
-					{
-						if (cs2[i] != c) continue;
-						if (r >= n2[i].Length) return false;
-						Rect nr = n2[i][r];
-						if (nr.Empty) return false;
-						ResGeom rg = geom.Comps[c].Res[r];
-						int pi = p % rg.Pw, pj = p / rg.Pw;
-						long px0 = ((long)(rg.X0 >> rg.PPx) + pi) << rg.PPx, py0 = ((long)(rg.Y0 >> rg.PPy) + pj) << rg.PPy;
-						long px1 = px0 + (1L << rg.PPx), py1 = py0 + (1L << rg.PPy);
-						return px1 > nr.X0 - 1 && px0 < nr.X1 + 1 && py1 > nr.Y0 - 1 && py0 < nr.Y1 + 1;
-					}
-					return false;
-				}, budget, false);
+				td = LoadLargeTile(tile, g0, comps, needs, rNeeded, budget);
 			}
 		}
 		int[][] ints = new int[comps.Length][];
@@ -608,15 +610,92 @@ public sealed class J2kCodestream : IDisposable
 		return new TileData { Geom = TileGeom.Build(_siz, _main, th, tile, budget) };
 	}
 
+	private readonly Dictionary<int, TileData.Checkpoints> _checkpoints = new Dictionary<int, TileData.Checkpoints>();
+	private string _indexPath;
+
+	private static bool PrecinctNeeded(ResGeom rg, int p, Rect nr)
+	{
+		int pi = p % rg.Pw, pj = p / rg.Pw;
+		long px0 = ((long)(rg.X0 >> rg.PPx) + pi) << rg.PPx, py0 = ((long)(rg.Y0 >> rg.PPy) + pj) << rg.PPy;
+		long px1 = px0 + (1L << rg.PPx), py1 = py0 + (1L << rg.PPy);
+		return px1 > nr.X0 - 1 && px0 < nr.X1 + 1 && py1 > nr.Y0 - 1 && py0 < nr.Y1 + 1;
+	}
+
+	/// <summary>A tile too large to keep in memory: its packet headers are walked, keeping only the precincts the window needs; an RPCL tile whose components share one precinct grid gets checkpoints (one pass, kept in a cache file) so that later windows jump to their precincts.</summary>
+	private TileData LoadLargeTile(int tile, TileGeom g0, int[] comps, Rect[][] needs, int rNeeded, InflateBudget budget)
+	{
+		if (g0.Poc.Length != 0 || g0.Prog < 2)
+		{
+			throw new InflateLimitException("JPEG 2000: this tile has about " + BlockEstimate(g0).ToString(System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in a progression order (layers or resolutions outermost, or progression changes) that cannot be walked with bounded memory; the file must be tiled more finely or use a position-ordered progression");
+		}
+		TileData td = PrepareTile(tile, budget);
+		long[] bases = td.UniformBase();
+		if (bases != null)
+		{
+			if (!_checkpoints.TryGetValue(tile, out TileData.Checkpoints ck))
+			{
+				ck = TileIndexCache.TryLoadCheckpoints(_indexPath, tile);
+				if (ck == null || ck.Visits != bases[bases.Length - 1])
+				{
+					ck = td.BuildCheckpoints(bases, budget, _opt.Progress);
+					if (td.Truncated) _truncated = true;
+					TileIndexCache.SaveCheckpoints(_indexPath, tile, ck);
+					td = PrepareTile(tile, budget);
+				}
+				_checkpoints[tile] = ck;
+			}
+			int nc = g0.Comps.Length;
+			List<long> ranks = new List<long>();
+			for (int i = 0; i < comps.Length; i++)
+			{
+				TileComp tc = g0.Comps[comps[i]];
+				for (int r = 0; r < needs[i].Length && r < tc.Res.Length; r++)
+				{
+					Rect nr = needs[i][r];
+					if (nr.Empty) continue;
+					ResGeom rg = tc.Res[r];
+					int pi0 = (int)Math.Max(0, (((long)nr.X0 - 1) >> rg.PPx) - (rg.X0 >> rg.PPx));
+					int pi1 = (int)Math.Min(rg.Pw - 1, (((long)nr.X1) >> rg.PPx) - (rg.X0 >> rg.PPx));
+					int pj0 = (int)Math.Max(0, (((long)nr.Y0 - 1) >> rg.PPy) - (rg.Y0 >> rg.PPy));
+					int pj1 = (int)Math.Min(rg.Ph - 1, (((long)nr.Y1) >> rg.PPy) - (rg.Y0 >> rg.PPy));
+					for (int pj = pj0; pj <= pj1; pj++)
+						for (int pi = pi0; pi <= pi1; pi++)
+						{
+							int p = pj * rg.Pw + pi;
+							if (PrecinctNeeded(rg, p, nr)) ranks.Add(bases[r] + (long)p * nc + comps[i]);
+						}
+				}
+			}
+			ranks.Sort();
+			td.ParseRanks(bases, ranks, ck, budget);
+			if (td.Truncated) _truncated = true;
+			return td;
+		}
+		td.Need = (c, r, p) =>
+		{
+			for (int i = 0; i < comps.Length; i++)
+			{
+				if (comps[i] != c) continue;
+				if (r >= needs[i].Length) return false;
+				Rect nr = needs[i][r];
+				return !nr.Empty && PrecinctNeeded(g0.Comps[c].Res[r], p, nr);
+			}
+			return false;
+		};
+		td.Parse(rNeeded, budget);
+		if (td.Truncated) _truncated = true;
+		return td;
+	}
+
 	private void AddToCache(int tile, TileData td)
 	{
-		if (td.BlockCount > 1500000) return;
+		if (td.BlockCount > 600000) return;
 		_cache[tile] = td;
 		_cacheOrder.Remove(tile);
 		_cacheOrder.Add(tile);
 		long blocks = 0;
 		foreach (int t in _cacheOrder) blocks += _cache[t].BlockCount;
-		while (_cacheOrder.Count > 1 && (_cacheOrder.Count > 6 || blocks > 3000000))
+		while (_cacheOrder.Count > 1 && (_cacheOrder.Count > 6 || blocks > 1000000))
 		{
 			int old = _cacheOrder[0];
 			blocks -= _cache[old].BlockCount;
