@@ -22,6 +22,19 @@ combined with '+' when one difference has several causes.
 """
 import collections, difflib, json, os, re, struct, sys, zlib
 
+def _product_version():
+    """The version the product under test carries: <Version> of Directory.Build.props (the one place of it). The version-stamp rule accepts 1.0.0 -> THIS number and no other."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    props = os.path.join(here, '..', '..', '..', 'Directory.Build.props')
+    with open(props, encoding='utf-8') as f:
+        found = re.search(r'<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>', f.read())
+    if not found:
+        raise SystemExit('classify_diffs: no <Version> in Directory.Build.props')
+    return found.group(1)
+
+
+PRODUCT_VERSION = _product_version()
+
 sep = re.compile(r'[;,()\[\]{}=\n]')
 
 
@@ -62,6 +75,7 @@ FUZZ = [
     (r'Terra\.Geodesy', r'LocationParser|LocationFix|GeoPlace|ModelCrs::EarthAnchor', 'positions'),
     (r'Terra\.Geodesy', r'Projection::Create', 'additions'),
     (r'Terra\.Geodesy', r'^VerticalDatum::(?:Convert|TryConvert)$', 'VERTICAL-TEXT'),
+    (r'Terra\.Core', r'^PanelModel::OneLine$', 'PANEL-LINE'),
     (r'Terra\.Geodesy', r'.', 'datum-shifts'),
     (r'Terra\.IO', r'^PointCloudFile::\.ctor$', 'COPC-BOUNDS'),
     (r'Terra\.Surface', r'DiagonalRuleTable', 'neutral-wording'),
@@ -134,7 +148,7 @@ def job_tags(item, orig, new):
     rem, add = sides(orig, new)
     mod = bool(JOB_MARK.search(' '.join(add)))
     # counts of members and hashes of the job JSON move with the new groups: allowed only when the groups are there
-    ver = any('1.0.1' in a for a in add) and any(re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) for r in rem)
+    ver = any(PRODUCT_VERSION in a for a in add) and any(re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) for r in rem)
     isver = lambda r: ver and re.search(r'(?<![0-9.])1\.0\.0(?![0-9.])', r) is not None and len(r) < 40
     bad = [r for r in rem if r not in OLD_DEFAULTS and not renamed_height_mode(r, add) and not IGN_CREDIT.search(r) and not isver(r) and not (mod and (re.fullmatch(r'\d+', r) or re.fullmatch(r'"[0-9a-f]{64}"', r)))]
     if bad:
@@ -333,7 +347,7 @@ JSON_HEX = re.compile(r'^(?:[0-9a-f]{40}|[0-9a-f]{64})$')
 
 def json_leaf_ok(scope, key, a, b):
     if key in ('Plugin', 'plugin'):
-        return a == '1.0.0' and b == '1.0.1'
+        return a == '1.0.0' and b == PRODUCT_VERSION
     if key == 'Mode':
         return HEIGHT_RENAME.get(a) == b
     if key in ('Crs', 'Vertical'):
@@ -596,6 +610,21 @@ def vertical_text_guard(orig, new):
     return 'height-conversion'
 
 
+PANEL_OLD = 'No terrain built by this plug-in in this document. Start the wizard to build one.'
+PANEL_NEW = 'No terrain yet. Start the wizard to build one.'
+
+
+def panel_line_guard(orig, new):
+    """fix round Y (the panel): the one-line summary of a document with no terrain is shorter; nothing else of the call (the arguments, the other lines) moved"""
+    if PANEL_OLD not in orig or PANEL_NEW not in new:
+        sys.stderr.write('PanelModel.OneLine: the sentence is not the expected one\n')
+        return None
+    if orig.replace(PANEL_OLD, '<S>') != new.replace(PANEL_NEW, '<S>'):
+        sys.stderr.write('PanelModel.OneLine: more than the sentence moved\n')
+        return None
+    return 'ux-text'
+
+
 def category(kind, scope, item, orig, new):
     if kind == 'geo-sweep':
         return 'datum-shifts'
@@ -640,8 +669,8 @@ def category(kind, scope, item, orig, new):
             tags = extra
         if tags:
             cat += '+' + '+'.join(tags)
-        # fix round G: the product version 1.0.0 -> 1.0.1 in job, hashes, reports and file headers; the HTML pages carry a lang attribute
-        if re.search(r'1\.0\.0', orig) and re.search(r'1\.0\.1', new) and orig.count('1.0.0') > new.count('1.0.0'):
+        # fix round G: the product version 1.0.0 -> the product version (Directory.Build.props) in job, hashes, reports and file headers; the HTML pages carry a lang attribute
+        if re.search(r'1\.0\.0', orig) and re.search(r'(?<![0-9.])' + re.escape(PRODUCT_VERSION) + r'(?![0-9.])', new) and orig.count('1.0.0') > new.count('1.0.0'):
             cat += '+version-stamp'
         if '<html>' in orig and '<html lang=' in new:
             cat += '+localisation'
@@ -665,7 +694,7 @@ def category(kind, scope, item, orig, new):
         if re.fullmatch(sc, scope) and re.search(rx, name):
             if kindword.startswith('MISSING'):
                 # a member that is gone (a setter that became a computed property, an optional parameter): the cause is that of its family
-                return 'api-signature' if cat in ('modules-text', 'JOB', 'E202-TEXT', 'COPC-BOUNDS', 'VERTICAL-TEXT') else cat.replace('+neutral-wording', '')
+                return 'api-signature' if cat in ('modules-text', 'JOB', 'E202-TEXT', 'COPC-BOUNDS', 'VERTICAL-TEXT', 'PANEL-LINE') else cat.replace('+neutral-wording', '')
             if kindword == 'DIFF' and scope in NUMERIC_SCOPES and not fuzz_numeric_guard(name, orig, new):
                 return None
             if cat == 'E202-TEXT':
@@ -674,6 +703,8 @@ def category(kind, scope, item, orig, new):
                 return copc_bounds_guard(orig, new)
             if cat == 'VERTICAL-TEXT':
                 return vertical_text_guard(orig, new)
+            if cat == 'PANEL-LINE':
+                return panel_line_guard(orig, new)
             if cat == 'JOB':
                 return job_tags(item, orig, new)
             if cat == 'PROVJSON':

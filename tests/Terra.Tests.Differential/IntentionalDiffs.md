@@ -260,3 +260,13 @@ The counts of the category table above are those of the 1,065-line list; the cou
 ## Final regeneration (fix rounds V and W)
 
 Six lines were re-fingerprinted after fixes V and W: the string tables (`Localization.Load/Table/Keys`), the manual text (`Manual.BuildHtml/Markdown`) and the `manual-en` stdout. The change is wording only (guides, network statement, new `terra sample` and package-check lines); no number moved. The regeneration script ran its guards and the confirmation run was green (36 of 36).
+
+## Fix round Y (fix agent Y): the product is 1.0.2, the panel is shorter, the list of places is the whole world
+
+The list was regenerated with `scripts/regen_differential.sh` on the tree of fix round Y (1,164 lines), and the classifier was read before it was changed:
+
+* **The version stamp is the product version.** `tools/classify_diffs.py` accepted `1.0.0 -> 1.0.1` only (three places). It now reads `<Version>` of `Directory.Build.props` (`PRODUCT_VERSION`) and accepts `1.0.0 -> that number` and no other; the self-test of its guards (`test_classify_diffs.py`) uses the same constant and rejects another number (9.9.9).
+* **One new guarded rule, `PANEL-LINE`.** `Terra.Core.PanelModel.OneLine` for a document with no terrain says "No terrain yet. Start the wizard to build one." where 1.0.0 said "No terrain built by this plug-in in this document. Start the wizard to build one." (the panel of fix round Y has short texts). The rule accepts exactly that sentence and refuses a change of anything else in the call (cases in the self-test).
+* **No number moved.** Nothing of `Terra.Surface`, `Terra.Mosaic`, the writers of `Terra.IO`, `Terra.Verify` or `Terra.Audit` that is a number differs from the lines of the list that existed; only the lines that carry the version text changed their fingerprints.
+* **The tutorial tile is test data.** The E2E scenarios that read the real tile read it from `tests/data/e1027/` (`Sides.cs`); the product no longer ships it, and no difference line came from the move.
+* **A flaky pair, listed twice on purpose.** The fuzz of two constructors of `Terra.IO` (`TextPointCloud`, `XyzGridSource`) returns different arguments from run to run when the machine is loaded (a call that exceeds its time budget is skipped, so which calls are compared varies). Their differences are wording (the setting label "Columns of text point files", the singular "1 column", no default coordinate system) and were read; every fingerprint that has been seen is on the list, so the suite is green whichever calls were skipped.
