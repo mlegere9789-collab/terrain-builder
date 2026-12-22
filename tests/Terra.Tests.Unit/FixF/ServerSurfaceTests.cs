@@ -50,6 +50,7 @@ public sealed class ServerSurfaceTests : IDisposable
 			"JobSource.Crs",
 			"JobSource.Vertical",
 			"JobSource.VerticalUnit",
+			"JobSource.VerticalUnitJson",
 			"Aoi.Name",
 			"PlaceOptions.Position",
 			"PlaceOptions.Text",

@@ -202,3 +202,20 @@ public sealed class FixZIntakeTests
 		}
 	}
 }
+
+/// <summary>FIXZ-35: a job that names no height unit is, byte for byte, the job of 1.0.0 (nothing is written for an empty unit); a named unit is written and read back.</summary>
+public sealed class FixZJobFileTests
+{
+	[Fact]
+	public void AJobThatNamesNoHeightUnit_WritesNoUnit_AndANamedOneIsKept()
+	{
+		Job job = new Job();
+		job.Sources.Add(new JobSource { Path = "/d/a.laz" });
+		Assert.DoesNotContain("VerticalUnit", job.ToJson());
+		job.Sources[0].VerticalUnit = "usft";
+		string json = job.ToJson();
+		Assert.Contains("\"VerticalUnit\": \"usft\"", json);
+		Assert.Equal("usft", Job.FromJson(json).Sources[0].VerticalUnit);
+		Assert.Equal("", Job.FromJson(new Job { Sources = { new JobSource { Path = "/d/b.laz" } } }.ToJson()).Sources[0].VerticalUnit);
+	}
+}

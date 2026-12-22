@@ -8543,7 +8543,8 @@
    "feature": "The naming of a coordinate system is written into the job (the values the command line sets), read back, merged into a rebuilt job; the heights choices map to the job values",
    "tests": [
     "Terra.Tests.FixZ.FixZIntakeTests.NamingASystem_GoesIntoTheJob_ThroughTheThreeValuesTheCommandLineSets_AndComesBack",
-    "Terra.Tests.FixZ.FixZIntakeTests.TheHeightsChoices_MapToTheJobValues_AndBack"
+    "Terra.Tests.FixZ.FixZIntakeTests.TheHeightsChoices_MapToTheJobValues_AndBack",
+    "Terra.Tests.FixZ.FixZJobFileTests.AJobThatNamesNoHeightUnit_WritesNoUnit_AndANamedOneIsKept"
    ]
   },
   {
