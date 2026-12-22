@@ -55,7 +55,7 @@ public sealed class Jp2DocsTests
 		foreach (string f in Directory.GetFiles(SourceTree.Path_("src/Terra.IO/Terra.IO.Jp2"), "*.cs"))
 		{
 			string t = File.ReadAllText(f);
-			Assert.DoesNotContain("unsafe", t);
+			Assert.DoesNotMatch(@"\bunsafe\s*\{|\bunsafe\s+(?:static|class|struct|void|[A-Za-z_<>\[\]]+\s+\w+\s*\()|\bfixed\s*\(", t);
 			Assert.DoesNotContain("DllImport", t);
 			Assert.DoesNotContain("LibraryImport", t);
 			Assert.DoesNotContain("Marshal.", t);

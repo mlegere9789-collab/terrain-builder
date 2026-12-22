@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using Terra.Core;
 using Terra.IO.Jp2;
 using Xunit;
 

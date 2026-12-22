@@ -264,7 +264,7 @@ public sealed class Jp2HostileTests
 		byte[] b = Read("walk_rpcl_small_precincts.j2k");
 		int cod = IndexOfMarker(b, 0xFF, 0x52);
 		Assert.True(cod > 0);
-		for (int i = cod + 14; i < cod + 14 + 5; i++) b[i] = 0x11;
+		for (int i = cod + 14; i < cod + 14 + 5; i++) b[i] = 0x00;
 		Exception e = TryRead(b, out _);
 		Assert.IsType<InvalidDataException>(e);
 		Assert.Contains("precinct size", e.Message);

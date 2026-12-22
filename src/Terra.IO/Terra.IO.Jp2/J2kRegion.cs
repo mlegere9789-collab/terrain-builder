@@ -198,7 +198,7 @@ internal sealed class RegionDecoder
 					PrecBand pb = ps.Bands[b];
 					foreach (CodeBlock cb in pb.Blocks)
 					{
-						if (!cb.Included || cb.SegCount == 0 || cb.PieceCount == 0) continue;
+						if (!cb.Included || cb.SegCount == 0) continue;
 						if (cb.X1 <= r.X0 || cb.X0 >= r.X1 || cb.Y1 <= r.Y0 || cb.Y0 >= r.Y1) continue;
 						jobs.Add(new BlockJob { Cb = cb, Tc = tc, Bg = bg, BandRect = r, IOut = ints[b], FOut = floats[b] });
 					}

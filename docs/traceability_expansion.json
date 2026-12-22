@@ -8470,6 +8470,7 @@
    "module": "FIX-AA",
    "feature": "A tile too large to keep in memory is walked: precincts that the window does not need are never kept, the packet headers are skipped with checkpoints (RPCL tile with one precinct grid for all components), and the checkpoints are kept in a cache file for the next open",
    "tests": [
+    "Terra.Tests.FixAA.Jp2DecoderTests.ATileThatCannotBeKeptAndHasLayersOrResolutionsOutermostIsRefusedWithAnExplanationNotDecodedWithUnboundedMemory",
     "Terra.Tests.FixAA.Jp2DecoderTests.ATileWalkedInsteadOfKeptGivesTheSameSamplesInEveryPositionOrder"
    ]
   },
