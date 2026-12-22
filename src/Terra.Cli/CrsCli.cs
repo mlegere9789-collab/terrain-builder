@@ -25,8 +25,10 @@ internal static class CrsCli
 			return Transform(a);
 		case "batch":
 			return Batch(a);
+		case "suggest":
+			return Terra.Cli.InputCrsCli.Suggest(a);
 		default:
-			Console.WriteLine("terra crs info <crs>                       describe a CRS (EPSG code, URN, WKT, PROJ string, names like L93, CC48, UTM32N)\nterra crs find <words...>                  search the embedded EPSG registry\nterra crs transform <from> <to> [x y [z]]  transform one point, or a CSV/whitespace table from stdin (-) or --file <path>\n      options: --grid-shifts (IGN gr3df97a grid for NTF<->RGF93 instead of the 3-parameter shift), --authority-axes (EPSG axis order instead of x=east/lon), --ballpark (when no datum shift is known, keep the latitude and longitude: no shift is made up),\n               --precision <decimals> (default 4, or 9 for angles), --inverse, --height-grid <file> [--height-grid-crs EPSG:code] (a vertical grid, default for IGN69 EPSG:5720; give the code of the height system the grid belongs to)");
+			Console.WriteLine("terra crs suggest <files> [--place \"lat, lon\"]  suggest the systems the numbers of a file without a coordinate system may be in\nterra crs info <crs>                       describe a CRS (EPSG code, URN, WKT, PROJ string, names like L93, CC48, UTM32N)\nterra crs find <words...>                  search the embedded EPSG registry\nterra crs transform <from> <to> [x y [z]]  transform one point, or a CSV/whitespace table from stdin (-) or --file <path>\n      options: --grid-shifts (IGN gr3df97a grid for NTF<->RGF93 instead of the 3-parameter shift), --authority-axes (EPSG axis order instead of x=east/lon), --ballpark (when no datum shift is known, keep the latitude and longitude: no shift is made up),\n               --precision <decimals> (default 4, or 9 for angles), --inverse, --height-grid <file> [--height-grid-crs EPSG:code] (a vertical grid, default for IGN69 EPSG:5720; give the code of the height system the grid belongs to)");
 			return (!(text == "help")) ? 2 : 0;
 		}
 	}

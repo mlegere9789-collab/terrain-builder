@@ -20,7 +20,13 @@ public sealed class JobSource
 	public string Crs { get; set; } = "";
 
 
-	/// <summary>Height system to use when a file states none. Empty = none assumed.</summary>
+	/// <summary>Height system to use when a file states none. Empty = none assumed. "ellipsoidal" names heights counted from the ellipsoid.</summary>
 	public string Vertical { get; set; } = "";
+
+	/// <summary>
+	/// The unit of the HEIGHTS of a file whose own coordinate system does not state one, named by the person (FixZ): "m", "usft" (US survey feet) or "ft" (international feet). Empty = the same unit as the horizontal
+	/// system, as before. Heights are never converted without this or a stated vertical system being said in the audit.
+	/// </summary>
+	public string VerticalUnit { get; set; } = "";
 
 }

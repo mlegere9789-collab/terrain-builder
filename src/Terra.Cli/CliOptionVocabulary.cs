@@ -340,6 +340,7 @@ internal static class CliOptionVocabulary
 		"--user",
 		"--version",
 		"--vertical",
+		"--vertical-unit",
 		"--vexag",
 		"--view",
 		"--warn",

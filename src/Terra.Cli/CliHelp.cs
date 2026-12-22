@@ -18,13 +18,13 @@ internal static class CliHelp
 	public static readonly IReadOnlyList<CliVerb> Verbs = new CliVerb[]
 	{
 		new CliVerb("ingest", "data", new[] { "terra ingest <files or folders>" }),
-		new CliVerb("audit", "data", new[] { "terra audit <files or folders> [--crs EPSG:n] [--set Input.TextColumns=x,y,z,class] [--masks dir] [--out folder|file.html]   ({cli.note.audit})" }),
+		new CliVerb("audit", "data", new[] { "terra audit <files or folders> [--crs EPSG:n] [--vertical-unit m|usft|ft] [--vertical EPSG:n] [--set Input.TextColumns=x,y,z,class] [--masks dir] [--out folder|file.html]   ({cli.note.audit})" }),
 		new CliVerb("points", "data", new[] { "terra points <point-cloud files> [--bbox xmin,ymin,xmax,ymax] [--classes 2,66,9] [--crs EPSG:n] [--out file]" }),
 		new CliVerb("crop", "data", new[] { "terra crop --in <folder> --bbox xmin,ymin,xmax,ymax --out file.tif" }),
 		new CliVerb("download", "data", new[] { "terra download --bbox xmin,ymin,xmax,ymax --crs EPSG:n|4326 [--provider id] --out <dir> [--product pointcloud|mnt|mns|mnh|imagery] [--list] [--online] [--cache <dir>]   ({cli.note.download})" }),
 		new CliVerb("imagery", "data", new[] { "terra imagery --bbox xmin,ymin,xmax,ymax --out folder [--resolution 0.5] [--crs EPSG:n] [--offline] [--list]" }),
-		new CliVerb("crs", "data", new[] { "terra crs info <crs>", "terra crs transform <from> <to> [x y [z]] [options]" }),
-		new CliVerb("build", "build", new[] { "terra build job.terrajob [--out dir] [--export contour-dxf,shp,geojson] [--set Path=value]..." }),
+		new CliVerb("crs", "data", new[] { "terra crs info <crs>", "terra crs suggest <files or folders> [--place \"lat, lon\"] [--max 5]", "terra crs transform <from> <to> [x y [z]] [options]" }),
+		new CliVerb("build", "build", new[] { "terra build job.terrajob [--crs EPSG:n] [--vertical-unit m|usft|ft] [--out dir] [--export contour-dxf,shp,geojson] [--set Path=value]..." }),
 		new CliVerb("export", "build", new[] { "terra export job.terrajob [--format obj,stl,step,geotiff] [--out dir] [--units mm|m|ft]" }),
 		new CliVerb("rebuild-compare", "build", new[] { "terra rebuild-compare job.terrajob [--hash sha256]" }),
 		new CliVerb("report", "build", new[] { "terra report job.terrajob [--out dir] [--report-format html,pdf,json] [--lang en|fr]", "terra report --site (--lat N --lon N | --place \"Valparaiso, Chile\") [options of terra env]" }),

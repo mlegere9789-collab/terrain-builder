@@ -18,6 +18,8 @@ public static class AuditNamesFr
 		["Embedded CRS present and recognized"] = "Système de coordonnées intégré présent et reconnu",
 		["Embedded CRS present and recognized (point clouds)"] = "Système de coordonnées intégré présent et reconnu (nuages de points)",
 		["Same CRS on every tile"] = "Même système de coordonnées sur chaque dalle",
+		["Same CRS on every point-cloud file"] = "Même système de coordonnées sur chaque fichier de nuage de points",
+		["Height unit named by you"] = "Unité des altitudes indiquée par vous",
 		["Vertical datum"] = "Référence altimétrique",
 		["Vertical datum identified"] = "Référence altimétrique identifiée",
 		["Vertical datum (point clouds)"] = "Référence altimétrique (nuages de points)",
