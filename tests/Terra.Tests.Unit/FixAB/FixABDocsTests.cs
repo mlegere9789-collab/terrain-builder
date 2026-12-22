@@ -37,9 +37,9 @@ public sealed class FixABDocsTests
 	}
 
 	[Fact]
-	public void TheReachDocumentListsEveryAddressOfTheRecordsOfTheRound()
+	public void TheAutomationDocumentListsEveryAddressOfTheUnitedStatesRecordsWithWhatAnswered()
 	{
-		string doc = Read("docs/PROVIDER_REACH_US.md");
+		string doc = Read("docs/PROVIDER_AUTOMATION.md");
 		foreach (Provider p in ProviderRegistry.All.Where(p => p.Id.StartsWith("us-", StringComparison.Ordinal)))
 		{
 			Assert.Contains("| " + p.Homepage + " |", doc);

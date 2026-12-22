@@ -198,12 +198,13 @@ def main():
     # the three state records that were already there get their region (so their rectangle is tested against the state outline)
     regs = {"us-wa-dnr-lidar": "US-WA", "us-or-dogami-lidar": "US-OR", "us-nc-lidar": "US-NC"}
     for i, p in enumerate(keep):
-        if p["id"] in regs and "region" not in p:
+        if p["id"] in regs:
             q = {}
             for k, v in p.items():
                 q[k] = v
-                if k == "kinds":
+                if k == "kinds" and "region" not in p:
                     q["region"] = regs[p["id"]]
+            q["priority"] = 10          # the state's LiDAR page comes before its general portal (priority 20)
             keep[i] = q
     chk = {
         "us-usgs-3dep-ept": "2026-12-22 resources.geojson answered (8.8 MB, 2,287 projects; project MA_CentralEastern_1_2021 covers the Rutland area); its ept.json answered HTTP 200",

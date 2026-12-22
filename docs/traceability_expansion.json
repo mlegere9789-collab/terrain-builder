@@ -8494,7 +8494,7 @@
    "feature": "The documents are generated from the registry: automatic and link-only counts per state, the reach of every address, the matrix with the state table, and `terra providers --near`",
    "tests": [
     "Terra.Tests.FixAB.FixABDocsTests.TheAutomationDocumentCountsAutomaticAndLinkOnlyPerStateExactly",
-    "Terra.Tests.FixAB.FixABDocsTests.TheReachDocumentListsEveryAddressOfTheRecordsOfTheRound",
+    "Terra.Tests.FixAB.FixABDocsTests.TheAutomationDocumentListsEveryAddressOfTheUnitedStatesRecordsWithWhatAnswered",
     "Terra.Tests.FixAB.FixABDocsTests.TheCommandLineListsAPlacesProvidersWithTheStateFirst"
    ]
   },

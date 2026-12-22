@@ -331,5 +331,119 @@ Providers of flood hazard, boundaries, soils, hydrography, public lands and simi
 * `service.pdok.nl` (the Netherlands, AHN, CC0): the INSPIRE download feed of the terrain model answered HTTP 200 and listed 1,373 sheets with size and footprint; the real answer (cut to a few sheets) is the fixture of `AtomTileFinderTests`.
 * `data.geo.admin.ch` (Switzerland): the host answered HTTP 200 to a plain request for a STAC collection; the finder for its provider is tested with recorded answers.
 * 2026-12-22: `tnmaccess.nationalmap.gov` (the National Map products API answered for Rutland, Massachusetts, Anchorage and Austin: LiDAR point clouds, original-resolution elevation models, 1 m models, Alaska IFSAR), `prd-tnm.s3.amazonaws.com` (a 1/3 arc-second tile answered HTTP 200), `raw.githubusercontent.com` (the 3DEP project outlines: 2,287 projects, two of them cover Rutland), `s3-us-west-2.amazonaws.com` (the `ept.json` of project MA_CentralEastern_1_2021 answered HTTP 200), `services1.arcgis.com` (the MassGIS ArcGIS organisation: 492 services, the 2025 orthophoto tile index answered for Rutland) and `s3.us-east-1.amazonaws.com` / `s3.dualstack.us-east-1.amazonaws.com` (the MassGIS download area: folder lidar/ listed, one orthophoto tile answered HTTP 200).
-* 2026-12-22: the portal pages of the states, territories and federal agencies (106 addresses, `docs/PROVIDER_REACH_US.md`) were each asked once: **105 were refused by the build machine's proxy, so their records are written from the owners' documentation (`checked` is empty)**; the one that answered with an error is the existing Microsoft building footprints page on github.com (HTTP 403).
+* 2026-12-22: the portal pages of the states, territories and federal agencies (the table below) were each asked once: **105 of 106 were refused by the build machine's proxy, so their records are written from the owners' documentation (`checked` is empty)**; the others are named in the table.
 * Every other provider host was either refused by the build machine's proxy (HTTP 403) or not asked. Nothing else was contacted.
+
+
+### Portal and program pages of the United States records, asked once on 2026-12-22
+
+Each was asked once with `curl` through the build machine's proxy, 20 seconds. `000` means the proxy refused the connection (the host is not allowed from the build machine); nothing was done to get around it.
+
+| HTTP | Address |
+|---|---|
+| 000 | https://apps.nationalmap.gov/downloader/ |
+| 000 | https://apps.nationalmap.gov/lidar-explorer/ |
+| 000 | https://atlas.ga.lsu.edu/ |
+| 000 | https://azgeo-open-data-agic.hub.arcgis.com/ |
+| 000 | https://bit.vi.gov/ |
+| 000 | https://bsp.guam.gov/gis/ |
+| 000 | https://clearinghouse.isgs.illinois.edu/ |
+| 000 | https://coast.noaa.gov/dataviewer/ |
+| 000 | https://cteco.uconn.edu/ |
+| 000 | https://data-algeohub.opendata.arcgis.com/ |
+| 000 | https://data-hub.gio.georgia.gov/ |
+| 000 | https://data-nbmg.opendata.arcgis.com/ |
+| 000 | https://data.fs.usda.gov/geodata/ |
+| 000 | https://data.geographic.texas.gov/ |
+| 000 | https://data.kansasgis.org/ |
+| 000 | https://datagateway.nrcs.usda.gov/ |
+| 000 | https://datamil.delaware.gov/ |
+| 000 | https://earthexplorer.usgs.gov/ |
+| 000 | https://elevation.alaska.gov/ |
+| 000 | https://firstmap.delaware.gov/ |
+| 000 | https://gbp-blm-egis.hub.arcgis.com/ |
+| 000 | https://geo.wa.gov/ |
+| 000 | https://geodata.colorado.gov/ |
+| 000 | https://geodata.ct.gov/ |
+| 000 | https://geodata.iowa.gov/ |
+| 000 | https://geodata.vermont.gov/ |
+| 000 | https://geoportal.hawaii.gov/ |
+| 000 | https://gis.arkansas.gov/ |
+| 000 | https://gis.data.alaska.gov/ |
+| 000 | https://gis.data.ca.gov/ |
+| 000 | https://gis.data.mass.gov/ |
+| 000 | https://gis.ny.gov/ |
+| 000 | https://gis.ny.gov/elevation |
+| 000 | https://gis.utah.gov/ |
+| 000 | https://gis1.oit.ohio.gov/geodatadownload/ |
+| 000 | https://gisdata.mn.gov/ |
+| 403 | https://github.com/microsoft/USBuildingFootprints |
+| 000 | https://hifld-geoplatform.hub.arcgis.com/ |
+| 000 | https://imap.maryland.gov/ |
+| 000 | https://insideidaho.org/ |
+| 000 | https://kyfromabove.ky.gov/ |
+| 000 | https://kygeoportal.ky.gov/ |
+| 000 | https://lidarportal.dnr.wa.gov/ |
+| 000 | https://maris.mississippi.edu/ |
+| 000 | https://maris.mississippi.edu/HTML/DATA/Elevation.html |
+| 000 | https://msc.fema.gov/portal/home |
+| 000 | https://msdis.missouri.edu/ |
+| 000 | https://msl.mt.gov/geoinfo/ |
+| 000 | https://ngmdb.usgs.gov/topoview/ |
+| 000 | https://nitc.nebraska.gov/gis_council/workgroups/elevation/index.html |
+| 000 | https://njogis-newjersey.opendata.arcgis.com/ |
+| 000 | https://okmaps.onenet.net/ |
+| 000 | https://opd.gov.mp/geospatial-data.html |
+| 000 | https://opendata.dc.gov/ |
+| 000 | https://opendatacommons.org/licenses/odbl/1-0/ |
+| 000 | https://planetarycomputer.microsoft.com/dataset/naip |
+| 000 | https://public-nps.opendata.arcgis.com/ |
+| 000 | https://registry.opendata.aws/usgs-lidar/ |
+| 000 | https://rgis.unm.edu/ |
+| 000 | https://sdd.nc.gov/ |
+| 000 | https://sdmdataaccess.nrcs.usda.gov/ |
+| 000 | https://search.earthdata.nasa.gov/ |
+| 000 | https://shoreline.noaa.gov/ |
+| 000 | https://spatialdata.oregonexplorer.info/ |
+| 000 | https://storms.ngs.noaa.gov/ |
+| 000 | https://tnmap.tn.gov/ |
+| 000 | https://tnris.org/stratmap/elevation-lidar/ |
+| 000 | https://vgin.vdem.virginia.gov/ |
+| 000 | https://wvgis.wvu.edu/ |
+| 000 | https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html |
+| 000 | https://www.coast.noaa.gov/digitalcoast/data/jalbtcx.html |
+| 000 | https://www.dnr.sc.gov/GIS/lidar.html |
+| 000 | https://www.dnr.sc.gov/gis.html |
+| 000 | https://www.dnr.state.mn.us/lidar/ |
+| 000 | https://www.earthdata.nasa.gov/engage/open-data-services-and-software/data-and-information-policy |
+| 000 | https://www.epa.gov/geospatial |
+| 000 | https://www.estadisticas.pr.gov/en-us/productos/mapa-interactivo-de-pr |
+| 000 | https://www.fema.gov/about/openfema/data-sets |
+| 000 | https://www.fema.gov/flood-maps/national-flood-hazard-layer |
+| 000 | https://www.fgdl.org/ |
+| 000 | https://www.fsa.usda.gov/programs-and-services/aerial-photography/ |
+| 000 | https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/ |
+| 000 | https://www.gis.nd.gov/ |
+| 000 | https://www.granit.unh.edu/ |
+| 000 | https://www.hawaii.edu/climate-data-portal/americansamoaportal/ |
+| 000 | https://www.idaholidar.org/ |
+| 000 | https://www.indianamap.org/ |
+| 000 | https://www.kansasgis.org/ |
+| 000 | https://www.maine.gov/geolib/ |
+| 000 | https://www.mass.gov/info-details/massgis-data-layers |
+| 000 | https://www.mass.gov/info-details/massgis-data-lidar-terrain-data |
+| 000 | https://www.michigan.gov/dtmb/services/gis |
+| 000 | https://www.michigan.gov/dtmb/services/maps |
+| 000 | https://www.mrlc.gov/ |
+| 000 | https://www.nconemap.gov/ |
+| 000 | https://www.nebraskamap.gov/ |
+| 000 | https://www.oregongeology.org/lidar/ |
+| 000 | https://www.pasda.psu.edu/ |
+| 000 | https://www.rigis.org/ |
+| 000 | https://www.sco.wisc.edu/ |
+| 000 | https://www.sdgs.usd.edu/digitaldata/ |
+| 000 | https://www.sdgs.usd.edu/digitaldata/lidar.aspx |
+| 000 | https://www.usgs.gov/3d-elevation-program |
+| 000 | https://www.usgs.gov/3d-hydrography-program |
+| 000 | https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits |
+| 000 | https://wygisc.uwyo.edu/ |

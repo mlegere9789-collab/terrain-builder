@@ -3535,7 +3535,7 @@
    "noteFr": "",
    "checked": "",
    "model": "",
-   "priority": 50
+   "priority": 10
   },
   {
    "id": "us-or-dogami-lidar",
@@ -3571,7 +3571,7 @@
    "noteFr": "",
    "checked": "",
    "model": "",
-   "priority": 50
+   "priority": 10
   },
   {
    "id": "us-nc-lidar",
@@ -3607,7 +3607,7 @@
    "noteFr": "",
    "checked": "",
    "model": "",
-   "priority": 50
+   "priority": 10
   },
   {
    "id": "ca-nrcan-hrdem",

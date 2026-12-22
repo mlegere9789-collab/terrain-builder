@@ -41,7 +41,7 @@ Each row is a place (a labelled test case, not a default): the map zone the plug
 | Brussels, Belgium | 50.8503, 4.3517 | 31U | EPSG:32631 | be-flanders-dhmv (+2) | be-brussels-urbis (+13) | be-brussels-urbis (+3) | world: xx-sentinel2-aws (+1) |
 | Singapore, Singapore | 1.3521, 103.8198 | 48N | EPSG:32648 | world: xx-opentopography-lidar (+1) | sg-sla (+12) | sg-sla (+4) | world: xx-sentinel2-aws (+1) |
 | Hong Kong, Hong Kong | 22.3193, 114.1694 | 50Q | EPSG:32650 | world: xx-opentopography-lidar (+1) | hk-landsd-dtm (+12) | hk-landsd-dtm (+4) | world: xx-sentinel2-aws (+1) |
-| Seattle, United States | 47.6062, -122.3321 | 10T | EPSG:32610 | us-wa-gis (+10) | us-wa-gis (+20) | us-wa-gis (+4) | us-wa-gis (+7) |
+| Seattle, United States | 47.6062, -122.3321 | 10T | EPSG:32610 | us-wa-dnr-lidar (+10) | us-wa-dnr-lidar (+20) | us-wa-gis (+4) | us-wa-gis (+7) |
 | Cusco, Peru | -13.5319, -71.9675 | 19L | EPSG:32719 | world: xx-opentopography-lidar (+1) | pe-ign-mdt (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
 | Kathmandu, Nepal | 27.7172, 85.324 | 45R | EPSG:32645 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
 | Suva, Fiji | -18.1248, 178.4501 | 60K | EPSG:32760 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
