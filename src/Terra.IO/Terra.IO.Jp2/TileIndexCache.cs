@@ -125,7 +125,7 @@ internal static class TileIndexCache
 
 	// ---- checkpoints of large tiles (one small file per raster: <key>.tjc) ----
 
-	private const int CkMagic = 0x43324A54; // "TJ2C"
+	private const int CkMagic = 0x44324A54; // "TJ2D"
 
 	private static string CheckpointPath(string indexPath) => indexPath == null ? null : Path.ChangeExtension(indexPath, ".tjc");
 
@@ -143,11 +143,12 @@ internal static class TileIndexCache
 				{
 					int t = r.ReadInt32();
 					long visits = r.ReadInt64();
+					bool complete = r.ReadBoolean();
 					int n = r.ReadInt32();
 					if (n < 0 || n > (1 << 26)) return null;
 					long[] body = new long[n], packed = new long[n];
 					for (int k = 0; k < n; k++) { body[k] = r.ReadInt64(); packed[k] = r.ReadInt64(); }
-					if (t == tile) return new TileData.Checkpoints { Visits = visits, Body = body, Packed = packed };
+					if (t == tile) return new TileData.Checkpoints { Visits = visits, Complete = complete, Body = body, Packed = packed };
 				}
 			}
 		}
@@ -175,10 +176,11 @@ internal static class TileIndexCache
 						{
 							int t = r.ReadInt32();
 							long visits = r.ReadInt64();
+							bool complete = r.ReadBoolean();
 							int n = r.ReadInt32();
 							long[] body = new long[n], packed = new long[n];
 							for (int k = 0; k < n; k++) { body[k] = r.ReadInt64(); packed[k] = r.ReadInt64(); }
-							if (t != tile) all.Add((t, new TileData.Checkpoints { Visits = visits, Body = body, Packed = packed }));
+							if (t != tile) all.Add((t, new TileData.Checkpoints { Visits = visits, Complete = complete, Body = body, Packed = packed }));
 						}
 					}
 				}
@@ -195,6 +197,7 @@ internal static class TileIndexCache
 				{
 					w.Write(t);
 					w.Write(c.Visits);
+					w.Write(c.Complete);
 					w.Write(c.Body.Length);
 					for (int k = 0; k < c.Body.Length; k++) { w.Write(c.Body[k]); w.Write(c.Packed[k]); }
 				}

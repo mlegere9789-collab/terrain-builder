@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.2: JPEG 2000 elevation rasters
+
+- **JPEG 2000 (JP2, J2K) elevation rasters work.** Agencies deliver elevation as JPEG 2000 (for example a statewide LiDAR raster of several gigabytes with its `.aux.xml`, `.xml`, `.vat.dbf` and layer files). A decoder written for the standard (ISO/IEC 15444-1) now runs inside the plug-in, with no extra program and no native code: only the part of the file that your area needs is read, so a raster of billions of cells works with an area of a few hundred metres, and with no area it is read as a low-detail overview and the audit says so.
+- **Nothing is guessed.** The coordinate system and the placement come from the file or from the files beside it; the no-data value, the unit of the heights and a scale come only from what those files state, and the audit says when one is not stated. A raster of classes is refused ("This raster looks like classes, not heights"); whole-number heights give the warning that the terrain will have steps of one unit.
+- **The files that come with a raster are listed as its sidecars**, with what each is used for, and are no longer counted among the files that cannot be used.
+
 ## 1.0.1: Any place on Earth, no country defaults, install
 
 - **Any place on Earth.** A *Where?* box in the panel and the commands `TerrainLocate` and `TerrainProviders`: type a place (`Utrecht, Netherlands`), coordinates (decimal, degrees-minutes-seconds, N S E W or O), UTM, MGRS, a plus code, a map link or `EPSG:code x y`; the plug-in says which country it is, which map zone fits, and which elevation, LiDAR, building and image data is published there (128 providers in 47 countries plus world-wide sources), finds the tiles of your area and downloads them. Names go to the internet only if you switch online place search on; tiles only if you switch Online data on (both off by default). Downloads are https only, spaced out, resumable, checked against the published SHA-256, and each file keeps its provider, credit and licence beside it.

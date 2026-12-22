@@ -378,12 +378,17 @@ internal sealed class TileData
 
 	public const int CheckpointEvery = 128;
 
-	/// <summary>The positions in the tile body (and in the packed headers) of every <see cref="CheckpointEvery"/>-th precinct visit of an RPCL tile whose components share one precinct grid.</summary>
+	/// <summary>
+	/// The positions in the tile body (and in the packed headers) of every <see cref="CheckpointEvery"/>-th precinct visit of an RPCL tile whose components share one precinct grid. Entry i is the position of
+	/// visit i x CheckpointEvery; the list grows as far as a read needs it (a window near the start of the file never walks the rest) and <see cref="Complete"/> says that it reaches the end.
+	/// </summary>
 	public sealed class Checkpoints
 	{
-		public long[] Body;
-		public long[] Packed;
+		public long[] Body = Array.Empty<long>();
+		public long[] Packed = Array.Empty<long>();
+		/// <summary>The number of visits of the tile (all resolutions, all precincts, all components).</summary>
 		public long Visits;
+		public bool Complete;
 	}
 
 	/// <summary>The rank of the first visit of every resolution when the components share their grids (RPCL: for each resolution, for each precinct in raster order, for each component); null when they do not.</summary>
@@ -430,19 +435,44 @@ internal sealed class TileData
 		return true;
 	}
 
-	/// <summary>Walks the whole tile once without keeping anything, noting the checkpoints. The cost is one pass over the packet headers of the tile.</summary>
-	public Checkpoints BuildCheckpoints(long[] bases, InflateBudget budget, Action<double> progress)
+	/// <summary>
+	/// Walks the tile without keeping anything, from the last checkpoint that is known (or the start), noting a checkpoint every <see cref="CheckpointEvery"/> visits, until a checkpoint at or after visit
+	/// <paramref name="upToRank"/> exists or the tile ends. The cost is one pass over the packet headers of the part of the tile that lies before the visit.
+	/// </summary>
+	public Checkpoints ExtendCheckpoints(long[] bases, Checkpoints have, long upToRank, InflateBudget budget, Action<double> progress)
 	{
 		InitSources();
 		long total = bases[bases.Length - 1];
-		List<long> body = new List<long>();
-		List<long> packed = new List<long>();
-		for (long v = 0; v < total; v++)
+		List<long> body = new List<long>(have?.Body ?? Array.Empty<long>());
+		List<long> packed = new List<long>(have?.Packed ?? Array.Empty<long>());
+		long v;
+		if (body.Count > 0)
+		{
+			v = (long)(body.Count - 1) * CheckpointEvery;
+			Body.Position = body[body.Count - 1];
+			if (_packedSrc != null) _packedSrc.Pos = (int)packed[packed.Count - 1];
+		}
+		else
+		{
+			v = 0;
+			Body.Position = 0;
+		}
+		bool complete = true;
+		long target = Math.Min(total, upToRank + CheckpointEvery);
+		for (; v < total; v++)
 		{
 			if (v % CheckpointEvery == 0)
 			{
-				body.Add(Body.Position);
-				packed.Add(_packedSrc != null ? _packedSrc.Pos : 0);
+				if (v / CheckpointEvery >= body.Count)
+				{
+					body.Add(Body.Position);
+					packed.Add(_packedSrc != null ? _packedSrc.Pos : 0);
+				}
+				if (v >= target)
+				{
+					complete = false;
+					break;
+				}
 				if ((v / CheckpointEvery & 0x3F) == 0)
 				{
 					Cancel.Poll();
@@ -451,8 +481,8 @@ internal sealed class TileData
 			}
 			if (!ParseVisit(bases, v, false, budget)) break;
 		}
-		progress?.Invoke(1.0);
-		return new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total };
+		if (complete) progress?.Invoke(1.0);
+		return new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total, Complete = complete };
 	}
 
 	/// <summary>Parses only the visits of <paramref name="ranks"/> (sorted), jumping with the checkpoints, and keeps their packets' pieces.</summary>
@@ -465,8 +495,8 @@ internal sealed class TileData
 		foreach (long target in ranks)
 		{
 			if (target < cur) continue;
-			long ckRank = target / CheckpointEvery;
-			if (ck != null && ckRank * CheckpointEvery > cur && ckRank < ck.Body.Length)
+			long ckRank = ck == null ? 0 : Math.Min(target / CheckpointEvery, ck.Body.Length - 1);
+			if (ck != null && ckRank >= 0 && ckRank * CheckpointEvery > cur)
 			{
 				cur = ckRank * CheckpointEvery;
 				Body.Position = ck.Body[ckRank];

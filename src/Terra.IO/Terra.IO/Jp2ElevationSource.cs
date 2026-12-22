@@ -99,6 +99,7 @@ public sealed class Jp2Facts
 	public double SampledNoDataShare { get; set; }
 
 	public int Reduction { get; set; }
+	public long CellBudget { get; set; }
 	public int ViewCols { get; set; }
 	public int ViewRows { get; set; }
 	public bool AreaGiven { get; set; }
@@ -165,7 +166,7 @@ public sealed class Jp2Facts
 		{
 			string how = Reduction > 0 ? "read at 1/" + (1 << Reduction) + " of the detail (every " + OrdinalCell(1 << Reduction) + " cell)" : "read at full detail";
 			string area = AreaGiven ? "the area you chose, with a margin: " : "the whole raster: ";
-			list.Add(new Jp2Finding("J-02", "JPEG 2000 detail: " + fileName, Reduction > 0 && AreaGiven ? "WARN" : "INFO", area + N(ViewCols) + " x " + N(ViewRows) + " cells, " + how + (Reduction > 0 && !AreaGiven ? ". Choose an area to read the part you need at full detail" : (Reduction > 0 ? ": the area is larger than " + N(64L * 1000 * 1000) + " cells at full detail" : ""))));
+			list.Add(new Jp2Finding("J-02", "JPEG 2000 detail: " + fileName, Reduction > 0 && AreaGiven ? "WARN" : "INFO", area + N(ViewCols) + " x " + N(ViewRows) + " cells, " + how + (Reduction > 0 && !AreaGiven ? ". Choose an area to read the part you need at full detail" : (Reduction > 0 ? ": the area is larger than " + N(CellBudget) + " cells at full detail" : ""))));
 		}
 		if (NoDataRaw.Count > 0 || ExcludedRaw.Count > 0)
 		{
@@ -419,6 +420,7 @@ public sealed class Jp2ElevationSource : IElevationSource, IDisposable
 		}
 		(int reduce, int c0, int r0, int cols, int rows, bool outside) = ChooseView(cs, pl, o, f);
 		f.Reduction = reduce;
+		f.CellBudget = (o.Area != null && !outside) ? o.CellBudget : o.WholeRasterCellBudget;
 		f.ViewCols = cols;
 		f.ViewRows = rows;
 		f.AreaGiven = o.Area != null;

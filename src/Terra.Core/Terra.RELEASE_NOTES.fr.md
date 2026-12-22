@@ -1,5 +1,11 @@
 # Notes de version
 
+## 1.0.2: JPEG 2000 elevation rasters
+
+- **JPEG 2000 (JP2, J2K) elevation rasters work.** Agencies deliver elevation as JPEG 2000 (for example a statewide LiDAR raster of several gigabytes with its `.aux.xml`, `.xml`, `.vat.dbf` and layer files). A decoder written for the standard (ISO/IEC 15444-1) now runs inside the plug-in, with no extra program and no native code: only the part of the file that your area needs is read, so a raster of billions of cells works with an area of a few hundred metres, and with no area it is read as a low-detail overview and the audit says so.
+- **Nothing is guessed.** The coordinate system and the placement come from the file or from the files beside it; the no-data value, the unit of the heights and a scale come only from what those files state, and the audit says when one is not stated. A raster of classes is refused ("This raster looks like classes, not heights"); whole-number heights give the warning that the terrain will have steps of one unit.
+- **The files that come with a raster are listed as its sidecars**, with what each is used for, and are no longer counted among the files that cannot be used.
+
 ## 1.0.1 : N'importe quel lieu de la Terre, aucun pays par défaut, installation
 
 - **N'importe quel lieu de la Terre.** Une zone *Où ?* dans le panneau et les commandes `TerrainLocate` et `TerrainProviders` : tapez un lieu (`Valparaíso, Chili`), des coordonnées (décimales, degrés-minutes-secondes, N S E W ou O), de l'UTM, du MGRS, un plus code, un lien de carte ou `EPSG:code x y` ; le module dit de quel pays il s'agit, quelle zone de carte convient, et quelles données d'altitude, de LiDAR, de bâtiments et d'images y sont publiées (128 fournisseurs dans 47 pays, plus des sources mondiales), trouve les dalles de votre zone et les télécharge. Les noms ne vont sur internet que si vous activez la recherche de lieu en ligne ; les dalles seulement si vous activez les données en ligne (les deux sont désactivées par défaut). Les téléchargements se font en https uniquement, espacés, reprenables, vérifiés d'après le SHA-256 publié, et chaque fichier garde à côté de lui son fournisseur, son crédit et sa licence.

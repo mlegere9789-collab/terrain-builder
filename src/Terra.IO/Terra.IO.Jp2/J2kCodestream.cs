@@ -633,7 +633,7 @@ public sealed class J2kCodestream : IDisposable
 		return px1 > nr.X0 - 1 && px0 < nr.X1 + 1 && py1 > nr.Y0 - 1 && py0 < nr.Y1 + 1;
 	}
 
-	/// <summary>A tile too large to keep in memory: its packet headers are walked, keeping only the precincts the window needs; an RPCL tile whose components share one precinct grid gets checkpoints (one pass, kept in a cache file) so that later windows jump to their precincts.</summary>
+	/// <summary>A tile too large to keep in memory: its packet headers are walked, keeping only the precincts the window needs; an RPCL tile whose components share one precinct grid gets checkpoints (the walk up to the precincts of the window, kept in a cache file) so that later windows jump to their precincts.</summary>
 	private TileData LoadLargeTile(int tile, TileGeom g0, int[] comps, Rect[][] needs, int rNeeded, InflateBudget budget)
 	{
 		if (g0.Poc.Length != 0 || g0.Prog < 2)
@@ -644,22 +644,6 @@ public sealed class J2kCodestream : IDisposable
 		long[] bases = td.UniformBase();
 		if (bases != null)
 		{
-			if (!_checkpoints.TryGetValue(tile, out TileData.Checkpoints ck))
-			{
-				ck = TileIndexCache.TryLoadCheckpoints(_indexPath, tile);
-				if (ck == null || ck.Visits != bases[bases.Length - 1])
-				{
-					System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
-					ck = td.BuildCheckpoints(bases, budget, _opt.Progress);
-					CheckpointSeconds += sw.Elapsed.TotalSeconds;
-					CheckpointBytes += td.Body.Length;
-					PacketsParsed += td.PacketCount;
-					if (td.Truncated) _truncated = true;
-					TileIndexCache.SaveCheckpoints(_indexPath, tile, ck);
-					td = PrepareTile(tile, budget);
-				}
-				_checkpoints[tile] = ck;
-			}
 			int nc = g0.Comps.Length;
 			List<long> ranks = new List<long>();
 			for (int i = 0; i < comps.Length; i++)
@@ -683,6 +667,27 @@ public sealed class J2kCodestream : IDisposable
 				}
 			}
 			ranks.Sort();
+			long maxRank = ranks.Count > 0 ? ranks[ranks.Count - 1] : 0;
+			_checkpoints.TryGetValue(tile, out TileData.Checkpoints ck);
+			if (ck == null)
+			{
+				ck = TileIndexCache.TryLoadCheckpoints(_indexPath, tile);
+				if (ck != null && ck.Visits != bases[bases.Length - 1]) ck = null;
+			}
+			bool covered = ck != null && (ck.Complete || (long)(ck.Body.Length - 1) * TileData.CheckpointEvery >= maxRank);
+			if (!covered && maxRank >= TileData.CheckpointEvery)
+			{
+				System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+				TileData walker = PrepareTile(tile, budget);
+				ck = walker.ExtendCheckpoints(bases, ck, maxRank, budget, _opt.Progress);
+				CheckpointSeconds += sw.Elapsed.TotalSeconds;
+				CheckpointBytes += walker.Body.Position;
+				PacketsParsed += walker.PacketCount;
+				if (walker.Truncated) _truncated = true;
+				TileIndexCache.SaveCheckpoints(_indexPath, tile, ck);
+				td = PrepareTile(tile, budget);
+			}
+			if (ck != null) _checkpoints[tile] = ck;
 			td.ParseRanks(bases, ranks, ck, budget);
 			if (td.Truncated) _truncated = true;
 			return td;
