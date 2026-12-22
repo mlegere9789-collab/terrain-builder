@@ -157,6 +157,12 @@ public sealed class Jp2Facts
 		return "no nodata value stated";
 	}
 
+	/// <summary>The audit row of a raster that does not touch the area chosen: it is left out of the job.</summary>
+	public Jp2Finding OutsideAreaFinding(string fileName)
+	{
+		return new Jp2Finding("J-02", "JPEG 2000 raster outside the area: " + fileName, "INFO", Describe() + "; it does not overlap the area you chose, so it is left out");
+	}
+
 	/// <summary>The audit rows for this raster, in plain words.</summary>
 	public List<Jp2Finding> Findings(string fileName)
 	{
@@ -456,7 +462,7 @@ public sealed class Jp2ElevationSource : IElevationSource, IDisposable
 		if (!f.VerticalUnitToMetre.HasValue) return jobVertical ?? "";
 		double u = f.VerticalUnitToMetre.Value;
 		string datum = f.VerticalDatum;
-		string up = System.Text.RegularExpressions.Regex.Replace(datum.ToUpperInvariant(), "[^A-Z0-9]", "");
+		string up = System.Text.RegularExpressions.Regex.Replace(datum.ToUpperInvariant(), "[^A-Z0-9]", "", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 		bool navd = up.Contains("NAVD88") || up.Contains("NORTHAMERICANVERTICALDATUMOF1988");
 		bool metre = Math.Abs(u - 1.0) < 1e-12;
 		bool usft = Math.Abs(u - 1200.0 / 3937.0) < 1e-12;

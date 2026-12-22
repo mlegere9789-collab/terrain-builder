@@ -213,7 +213,11 @@ public static class PipelineRunner
 						{
 							// a JPEG 2000 raster that does not touch the area: it is not read (its size may be billions of cells); the audit says so
 							list4.RemoveAt(list4.Count - 1);
-							jp2Skipped.Add(new AuditItem("J-02", "JPEG 2000 raster outside the area: " + fileName, "INFO", rasterOpened.Jp2 != null ? rasterOpened.Jp2.Describe() + "; it does not overlap the area you chose, so it is left out" : "it does not overlap the area you chose, so it is left out"));
+							if (rasterOpened.Jp2 != null)
+							{
+								Jp2Finding outside = rasterOpened.Jp2.OutsideAreaFinding(fileName);
+								jp2Skipped.Add(new AuditItem(outside.Id, outside.Name, outside.Status, outside.Text));
+							}
 							continue;
 						}
 						IElevationSource metric = UnitScaledSource.Normalise(source, out CrsUnitFactors rasterUnits);

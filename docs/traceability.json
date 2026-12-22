@@ -116,15 +116,25 @@
    "priority": "S",
    "title": "Other raster formats",
    "basis": [
+    "unit",
     "reference",
-    "differential"
+    "differential",
+    "rhino"
    ],
    "tests": [
     "Terra.Tests.FixN.RefPyTests.TerraAgreesWithTheIndependentNumpyReferenceOnSyntheticFixtures",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixAA.Jp2DecoderTests.*",
+    "Terra.Tests.FixAA.Jp2SidecarTests.*",
+    "Terra.Tests.FixAA.Jp2SourceTests.*",
+    "Terra.Tests.FixAA.Jp2IngestTests.*",
+    "Terra.Tests.FixAA.Jp2EndToEndTests.*"
    ],
-   "rhino": [],
-   "note": "float32 strip GeoTIFF written by the numpy reference is read exactly; the other formats are protected by the differential fuzz of the readers only"
+   "rhino": [
+    "CO-101",
+    "CO-102"
+   ],
+   "note": "float32 strip GeoTIFF written by the numpy reference is read exactly; JPEG 2000 is compared with OpenJPEG sample by sample (fix round AA); the other formats are protected by the differential fuzz of the readers only"
   },
   {
    "id": "I-08",
@@ -191,6 +201,7 @@
    "tests": [
     "Terra.Tests.FixN.AcceptanceThresholdTests.AStreamedMosaicOfThirtySixMillionNodesIsCountedExactly",
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
+    "Terra.Tests.FixAA.Jp2ScaleTests.*",
     "Terra.Tests.FixM.MosaicTests.AWindowReadOfTheMosaicEqualsTheSameWindowOfTheWholeRead",
     "Terra.Tests.Golden.Gd8LargeMosaicTests.AHundredMillionNodeMosaic_IsPlacedInstantly_AndAnyWindowOfItIsTheFormula",
     "Terra.Tests.Golden.Gd8LargeMosaicTests.BuildingASmallAreaInsideTheHugeMosaic_CostsTheAreaNotTheMosaic_AndIsVerified",
@@ -3102,11 +3113,13 @@
    "priority": "M",
    "title": "Fuzz-hardened readers",
    "basis": [
+    "unit",
     "differential"
    ],
    "tests": [
     "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.IO]",
-    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]"
+    "Terra.Tests.Differential.DiffFuzz.EveryMethodFamily[Terra.Pipeline]",
+    "Terra.Tests.FixAA.Jp2HostileTests.*"
    ],
    "rhino": []
   },

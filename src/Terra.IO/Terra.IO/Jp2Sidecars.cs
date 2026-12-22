@@ -433,7 +433,6 @@ public sealed class Jp2Sidecars
 				if (m.Success && TryNum(m.Groups[1].Value, out double v))
 				{
 					NoData.Add(v);
-					NoDataBasis = fn + " (lineage: \"" + Regex.Match(e.Value, "[^.]*" + Regex.Escape(m.Value) + "[^.]*", RegexOptions.CultureInvariant).Value.Trim().Replace("\n", " ") + "\")";
 					NoDataBasis = fn + " (lineage text: \"" + m.Value.Trim() + "\")";
 					used.Add("no-data value " + m.Groups[1].Value);
 					break;
@@ -469,7 +468,7 @@ public sealed class Jp2Sidecars
 			if (!string.IsNullOrEmpty(code) && VerticalDatum.Length == 0) VerticalDatum = code;
 		}
 		if (VerticalDatum.Length > 0) used.Add("height datum " + VerticalDatum);
-		string datumUp = Regex.Replace(VerticalDatum.ToUpperInvariant(), "[^A-Z0-9]", "");
+		string datumUp = Regex.Replace(VerticalDatum.ToUpperInvariant(), "[^A-Z0-9]", "", RegexOptions.CultureInvariant);
 		if (datumUp.Contains("NAVD88") || datumUp.Contains("NORTHAMERICANVERTICALDATUMOF1988")) VerticalCrs = "EPSG:5703";
 		else if (datumUp.Contains("NGVD29") || datumUp.Contains("NATIONALGEODETICVERTICALDATUMOF1929")) VerticalCrs = "EPSG:5702";
 		XElement ne = Named(root, "nativeExtBox").FirstOrDefault();
@@ -528,9 +527,9 @@ public sealed class Jp2Sidecars
 		toMetre = 0;
 		if (string.IsNullOrWhiteSpace(text)) return false;
 		string t = text.ToLowerInvariant();
-		bool metre = Regex.IsMatch(t, "\\bmet(?:er|re)s?\\b|^\\s*m\\s*$|\\(m\\)");
-		bool usft = Regex.IsMatch(t, "u\\.?s\\.?\\s*(?:survey\\s*)?(?:feet|foot|ft)|survey\\s*(?:feet|foot)|\\bftus\\b|foot_us|us_foot");
-		bool foot = Regex.IsMatch(t, "\\b(?:feet|foot|ft)\\b|^\\s*ft\\s*$");
+		bool metre = Regex.IsMatch(t, "\\bmet(?:er|re)s?\\b|^\\s*m\\s*$|\\(m\\)", RegexOptions.CultureInvariant);
+		bool usft = Regex.IsMatch(t, "u\\.?s\\.?\\s*(?:survey\\s*)?(?:feet|foot|ft)|survey\\s*(?:feet|foot)|\\bftus\\b|foot_us|us_foot", RegexOptions.CultureInvariant);
+		bool foot = Regex.IsMatch(t, "\\b(?:feet|foot|ft)\\b|^\\s*ft\\s*$", RegexOptions.CultureInvariant);
 		if (metre && (foot || usft)) return false;
 		if (metre) { name = "metre"; toMetre = 1.0; return true; }
 		if (usft) { name = "US survey foot"; toMetre = 1200.0 / 3937.0; return true; }
