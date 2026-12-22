@@ -63,6 +63,8 @@ public sealed class FixZCliTests
 	[Fact]
 	public void BuildReadsTheSameOptions_IntoTheSourcesOfTheJob()
 	{
+#if !TERRA_TESTS_NET48_LIBS
+		// the command-line program is not loaded next to the net48 libraries: its own function is called here only in the net8 run (the audit test above runs the tool in both)
 		Job job = new Job();
 		job.Sources.Add(new JobSource { Path = "/x/a.laz" });
 		job.Sources.Add(new JobSource { Path = "/x/b.laz", Crs = "EPSG:32631", VerticalUnit = "m" });
@@ -70,6 +72,7 @@ public sealed class FixZCliTests
 		Assert.Null(problem);
 		Assert.Equal(("EPSG:2249", "usft"), (job.Sources[0].Crs, job.Sources[0].VerticalUnit));
 		Assert.Equal(("EPSG:32631", "m"), (job.Sources[1].Crs, job.Sources[1].VerticalUnit));
+#endif
 		string cli = Terra.Tests.City.RepoFiles.Read("src/Terra.Cli/Cli.cs");
 		Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(cli, "InputCrsCli\\.Apply\\(job, a\\)").Count);
 	}
