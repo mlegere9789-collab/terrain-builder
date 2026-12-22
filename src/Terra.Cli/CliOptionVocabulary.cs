@@ -179,6 +179,7 @@ internal static class CliOptionVocabulary
 		"--mosaic",
 		"--mut",
 		"--name",
+		"--near",
 		"--no-bridges",
 		"--no-city",
 		"--no-clean-walls",

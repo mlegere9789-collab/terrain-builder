@@ -499,6 +499,12 @@ Avant de commencer : Rhino 8 ouvert, **Panneaux > Terrain Builder** ouvert. Les
 
 **Renvoyer :** oui/non.
 
+### AP-14. La liste d'un lieu place l'État ou le territoire en premier
+
+**Faire et attendre :** Dans la boîte *Où ?* tapez `42.3704 -71.9467` (un lieu de l'État du Massachusetts) et appuyez sur *Aller* ; le texte du plan montre une ligne *Région : Massachusetts (US-MA)* et, pour chaque genre de données, un fournisseur par ligne avec *[Massachusetts, page web]*, *[Massachusetts, automatique]*, *[US, automatique]* ou *[monde, ...]*. Ordre attendu : d'abord les lignes du Massachusetts (la page MassGIS des données de terrain LiDAR, le portail de données MassGIS et, pour les images, l'index des images aériennes MassGIS, qui est automatique), puis les lignes de tout le pays (USGS 3DEP, The National Map, NOAA Digital Coast, NAIP ...), puis les sources mondiales. Sous les quatre genres, un bloc *Autres données pour ce lieu (pages web)* liste les pages sur les inondations (FEMA), les limites (Census), les sols (NRCS) et semblables. Lancez `TerrainProviders` : le même ordre ; avec *Kind* = images et le fournisseur P1, choisissez *OpenPage* : le navigateur ouvre la page MassGIS. Essayez ensuite `58.3019 -134.4197` (Alaska), `21.3069 -157.8583` (Hawaï), `18.4655 -66.1057` (Porto Rico), `13.4757 144.7489` (Guam) et `43.6532 -79.3832` (Toronto, Canada) : chacun reçoit d'abord son État ou son territoire (Alaska : le modèle d'altitude radar de 5 m, qui est automatique), et Toronto ne reçoit **aucune** ligne d'un État des États-Unis. Passez en français : les mêmes listes affichent *[Massachusetts, page web]*, *Autres données pour ce lieu (pages web)*.
+
+**Renvoyer :** le texte de la ligne de commande pour le lieu du Massachusetts et pour Toronto, et toute page d'État qui ne s'ouvre pas.
+
 ## Arbres et pelouses : `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit` (FL)
 
 Environ 40 minutes.

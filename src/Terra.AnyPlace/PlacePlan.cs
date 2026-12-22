@@ -108,7 +108,7 @@ public sealed class PlacePlan
 	public static string Line(Provider p, bool french)
 	{
 		string name = french && p.NameFr.Length > 0 ? p.NameFr : p.Name;
-		string scope = p.IsWorldWide ? (french ? "monde" : "world") : (p.IsRegional ? RegionLocator.Name(p.Region, french) : string.Join("+", p.Countries));
+		string scope = p.IsWorldWide ? (french ? "monde" : "world") : (p.IsRegional ? RegionLocator.Name(p.Region, french) : (p.Countries.Length > 3 ? p.Countries[0] : string.Join("+", p.Countries)));
 		string how = p.AccessKind == AccessKind.Portal ? (french ? "page web" : "web page") : (french ? "automatique" : "automatic");
 		return name + " [" + scope + ", " + how + (p.KeyRequired ? (french ? ", clé" : ", key") : "") + "]";
 	}

@@ -34,7 +34,12 @@ public static class PlaceMatrix
 		("Amundsen-Scott South Pole Station", -89.99, 0.0),
 		("Geographic North Pole area", 89.95, 10.0),
 		("Bergen, Norway (zone 32V exception)", 60.39, 5.32),
-		("South Pacific, open ocean", -40.0, -140.0)
+		("South Pacific, open ocean", -40.0, -140.0),
+		("Rutland, MA (state portal first)", 42.3704, -71.9467),
+		("Juneau, Alaska (state portal first)", 58.3019, -134.4197),
+		("Honolulu, Hawaii (state portal first)", 21.3069, -157.8583),
+		("San Juan, Puerto Rico (territory portal first)", 18.4655, -66.1057),
+		("Hagatna, Guam (territory portal first)", 13.4757, 144.7489)
 	};
 
 	public sealed class Row
@@ -103,7 +108,7 @@ public static class PlaceMatrix
 			+ ProviderRegistry.All.SelectMany(p => p.Countries).Where(c => c != "XX").Distinct().Count().ToString(CultureInfo.InvariantCulture) + " countries and territories plus the world-wide sources). ");
 		sb.Append("The test `PlaceMatrixTests.DocumentIsUpToDate` fails when this file and the data disagree; regenerate with `TERRA_UPDATE_DOCS=1 dotnet test --filter PlaceMatrixTests`.\n\n");
 		sb.Append("Each row is a place (a labelled test case, not a default): the map zone the plug-in would propose when you ask for \"automatic\", and the best provider the list offers for each kind of data (the number in brackets is how many more are listed). ");
-		sb.Append("`world:` marks a world-wide source used because no national one is listed. Providers are ranked national first, then machine-readable before portal pages, then free of keys, then terrain before surface models, then finer resolution.\n\n");
+		sb.Append("`world:` marks a world-wide source used because no national one is listed. Providers are ranked: those of the state or territory the place is in first (tested against the state's outline), then national ones, then those of a neighbouring state that the area only touches, then world-wide ones; inside a group machine-readable before portal pages, then free of keys, then terrain before surface models, then finer resolution.\n\n");
 		sb.Append("| Place | Position | Map zone | Auto CRS | LiDAR | Elevation | Buildings | Imagery |\n|---|---|---|---|---|---|---|---|\n");
 		foreach (Row r in Rows())
 		{
@@ -114,10 +119,15 @@ public static class PlaceMatrix
 		sb.Append("- Portal providers have no machine interface: the plug-in opens the page and you add the files you download (Add files).\n");
 		sb.Append("- Coverage boxes are rectangles; a national box also covers neighbouring sea and borders, so a provider can be listed where it has no data. The search then returns no tiles and says so.\n\n");
 		sb.Append("## Providers by country\n\n| Country | Providers |\n|---|---|\n");
-		foreach (IGrouping<string, Provider> g in ProviderRegistry.All.SelectMany(p => p.Countries.Select(c => (c, p))).GroupBy(x => x.c, x => x.p).OrderBy(g => g.Key == "XX" ? "" : g.Key, StringComparer.Ordinal))
+		foreach (IGrouping<string, Provider> g in ProviderRegistry.All.Where(p => !p.IsRegional).SelectMany(p => p.Countries.Select(c => (c, p))).GroupBy(x => x.c, x => x.p).OrderBy(g => g.Key == "XX" ? "" : g.Key, StringComparer.Ordinal))
 		{
 			string name = g.Key == "XX" ? "World-wide" : (Countries.ByIso2(g.Key) != null ? Countries.ByIso2(g.Key).NameEn : g.Key);
 			sb.Append("| " + name + " (" + g.Key + ") | " + string.Join(", ", g.Select(p => p.Id).OrderBy(x => x, StringComparer.Ordinal)) + " |\n");
+		}
+		sb.Append("\n## Providers by state, district and territory\n\nThe records of one region are listed first for a place inside it; the records of the country are listed after them.\n\n| Region | Providers |\n|---|---|\n");
+		foreach (IGrouping<string, Provider> g in ProviderRegistry.All.Where(p => p.IsRegional).GroupBy(p => p.Region).OrderBy(g => g.Key, StringComparer.Ordinal))
+		{
+			sb.Append("| " + RegionLocator.Name(g.Key) + " (" + g.Key + ") | " + string.Join(", ", g.Select(p => p.Id).OrderBy(x => x, StringComparer.Ordinal)) + " |\n");
 		}
 		return sb.ToString();
 	}

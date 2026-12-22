@@ -70,7 +70,7 @@ public static class ProviderRegistry
 
 	/// <summary>
 	/// The providers that offer other kinds of data than the four (flood hazard, boundaries, soils, hydrography ...) for the area, in the same order: the region's, the country's, then the world-wide ones.
-	/// A provider is listed when one of its <see cref="Provider.Topics"/> matches (every one when <paramref name="topic"/> is empty).
+	/// With a topic: every provider that has the topic. Without: the providers that have topics and NO kind (a provider of a kind is already in the list of its kind).
 	/// </summary>
 	public static IReadOnlyList<Provider> ForTopics(GeoBox box, string topic = "", IReadOnlyList<Provider> source = null)
 	{
@@ -78,7 +78,7 @@ public static class ProviderRegistry
 		IReadOnlyList<string> isos = CountryLocator.CountriesIn(box);
 		IReadOnlyList<string> regions = RegionLocator.RegionsIn(box);
 		string home = RegionLocator.Locate(box.CenterLat, box.CenterLon);
-		return Rank(src.Where(p => p.Topics != null && p.Topics.Length > 0 && (topic.Length == 0 || p.Topics.Contains(topic, StringComparer.OrdinalIgnoreCase)) && p.Covers(box, regions)
+		return Rank(src.Where(p => p.Topics != null && p.Topics.Length > 0 && (topic.Length == 0 ? p.KindFlags == ProviderKind.None : p.Topics.Contains(topic, StringComparer.OrdinalIgnoreCase)) && p.Covers(box, regions)
 			&& (isos.Count == 0 || p.IsWorldWide || p.Countries.Any(c => isos.Contains(c, StringComparer.Ordinal)))), ProviderKind.None, home);
 	}
 

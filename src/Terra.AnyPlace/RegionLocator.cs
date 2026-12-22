@@ -93,7 +93,7 @@ public static class RegionLocator
 	/// <summary>Every region code that has an outline or is a territory, sorted.</summary>
 	public static IReadOnlyList<string> Known => Data.Value.Select(e => e.Code).Concat(Territories.Select(t => "US-" + t)).OrderBy(c => c, StringComparer.Ordinal).ToList();
 
-	/// <summary>The name of a region ("Massachusetts" for "US-MA"; the territory's name for "US-PR"); the code itself when unknown.</summary>
+	/// <summary>The name of a region (the state's name for "US-MA", the territory's for "US-PR"); the code itself when unknown.</summary>
 	public static string Name(string code, bool french = false)
 	{
 		Entry e = Data.Value.FirstOrDefault(x => x.Code == code);

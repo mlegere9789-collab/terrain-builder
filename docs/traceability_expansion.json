@@ -8415,6 +8415,96 @@
     "Terra.Tests.FixV.FixVDocsTests.EveryHostTheGuidesNameInTheNetworkTableIsInTheStatement",
     "Terra.Tests.FixV.FixVDocsTests.TheRoundDocumentNamesEveryFindingAndTheTraceabilityRowsNameEveryTestOfTheRound"
    ]
+  },
+  {
+   "id": "FFIXAB-01",
+   "module": "FIX-AB",
+   "feature": "Provider registry: the official GIS portal of every state, the District of Columbia and the five territories of the United States (record id us-<st>-gis), each with https portal and licence page, credit, state plane choices and an honest empty `checked`",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.EveryStateTheDistrictAndTheFiveTerritoriesHaveAnOfficialPortalRecord",
+    "Terra.Tests.FixAB.FixABProviderTests.TheRegionOfEveryRecordIsKnownAndItsRectangleHoldsTheCapital"
+   ]
+  },
+  {
+   "id": "FFIXAB-02",
+   "module": "FIX-AB",
+   "feature": "A place inside a state or territory lists that region's providers first, then the country's, then the world's; the capital of every region and points on either side of a border get their own region; a box on a state line lists the neighbour after the country",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.ACapitalFindsItsOwnRegionsProvidersFirstForEveryKind",
+    "Terra.Tests.FixAB.FixABProviderTests.PointsOnEitherSideOfABorderGetTheirOwnNeighbour",
+    "Terra.Tests.FixAB.FixABProviderTests.AreaNearAStateLineListsTheNeighbourAfterTheCountryAndTheHomeStateFirst",
+    "Terra.Tests.FixAB.FixABProviderTests.TheRegionOutlinesPutTheCoastAndTheBordersInTheRightState"
+   ]
+  },
+  {
+   "id": "FFIXAB-03",
+   "module": "FIX-AB",
+   "feature": "A place in Rutland, Massachusetts lists MassGIS (LiDAR terrain data page, data hub, aerial image tile index), USGS 3DEP, NOAA Digital Coast, The National Map, NAIP, FEMA flood hazard and the other federal sources, labelled automatic or web page, in English and French",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.RutlandMassachusettsListsMassGisFirstThenTheFederalSourcesWithPlainLabels",
+    "Terra.Tests.FixAB.FixABDocsTests.TheMatrixHasTheRutlandRowWithMassGisFirstAndTheStateTable"
+   ]
+  },
+  {
+   "id": "FFIXAB-04",
+   "module": "FIX-AB",
+   "feature": "No place outside the United States gets a state or territory provider, and no non-US national provider is listed for a US place",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.NoPlaceOutsideTheUnitedStatesGetsAStateOrTerritoryProvider"
+   ]
+  },
+  {
+   "id": "FFIXAB-05",
+   "module": "FIX-AB",
+   "feature": "The coordinate systems a state's data usually comes in (state plane zones in metres and feet, UTM) are offered as choices, never imposed, and all exist in the coordinate registry",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TheStatePlaneZonesOfTheStateAreOfferedAsChoicesAndAreKnownToTheCoordinateRegistry"
+   ]
+  },
+  {
+   "id": "FFIXAB-06",
+   "module": "FIX-AB",
+   "feature": "Data that is not LiDAR, elevation, buildings or images (flood hazard, boundaries, soils, hydrography, public lands ...) is a topic: listed under More data for this place as web pages, with plain labels in both languages",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TopicsAreKnownWordsAndAProviderWithoutKindsIsListedUnderMoreData"
+   ]
+  },
+  {
+   "id": "FFIXAB-07",
+   "module": "FIX-AB",
+   "feature": "The federal providers (USGS National Map, 3DEP, LidarExplorer, EarthExplorer, NOAA, USACE, NASA, FSA, FEMA, Census, NRCS, USFS, BLM, NPS, EPA, HIFLD, NLCD, 3DHP, topoView) are listed with their own credit; Alaska, Hawaii and the territories resolve and are served by them",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TheFederalProvidersAreListedWithPublicDomainLicenceAndTheirOwnCredit",
+    "Terra.Tests.FixAB.FixABProviderTests.AlaskaHawaiiAndTheTerritoriesResolveAndAreServedByTheFederalPrograms"
+   ]
+  },
+  {
+   "id": "FFIXAB-08",
+   "module": "FIX-AB",
+   "feature": "Automatic tile finding read from the real services: the MassGIS aerial image tile index (ArcGIS feature layer) and the National Map LiDAR point clouds, with recorded answers",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TheMassGisImageIndexListsTheTilesOfTheAreaFromARealAnswer",
+    "Terra.Tests.FixAB.FixABProviderTests.TheNationalMapPointCloudFinderAsksForLazFilesAndReadsTheDownloadAddresses",
+    "Terra.Tests.FixAB.FixABProviderTests.TheArcGisQueryAddressIsExactAndPagesByOffset"
+   ]
+  },
+  {
+   "id": "FFIXAB-09",
+   "module": "FIX-AB",
+   "feature": "The documents are generated from the registry: automatic and link-only counts per state, the reach of every address, the matrix with the state table, and `terra providers --near`",
+   "tests": [
+    "Terra.Tests.FixAB.FixABDocsTests.TheAutomationDocumentCountsAutomaticAndLinkOnlyPerStateExactly",
+    "Terra.Tests.FixAB.FixABDocsTests.TheReachDocumentListsEveryAddressOfTheRecordsOfTheRound",
+    "Terra.Tests.FixAB.FixABDocsTests.TheCommandLineListsAPlacesProvidersWithTheStateFirst"
+   ]
+  },
+  {
+   "id": "FFIXAB-10",
+   "module": "FIX-AB",
+   "feature": "Fix round AB records: the round document and the rows of this file",
+   "tests": [
+    "Terra.Tests.FixAB.FixABDocsTests.TheRoundDocumentNamesEveryRowAndEveryRowNamesTestsThatExist"
+   ]
   }
  ]
 }
