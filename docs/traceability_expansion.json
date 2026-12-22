@@ -8964,6 +8964,89 @@
    "tests": [
     "Terra.Tests.FixY.FixYShipTests.ThePanelHasItsBlocksInOrder_WithOneHeadingEach_AndNoLongText"
    ]
+  },
+  {
+   "id": "FFIXAC-01",
+   "module": "FIX-AC",
+   "feature": "A precinct with very many code-blocks (a JPEG 2000 file written without precinct sizes has one per resolution) is parsed with a compact state of 3.3 bytes per code-block instead of an object per block: every fixture of the manifest and the walked fixtures give the same samples (and damaged or cut files give only clean failures) through the compact state as through the ordinary state, and a synthetic file gives the same windows whether it is coded with or without precincts",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2CompactTests.ASyntheticFileCodedWithAndWithoutPrecinctsGivesTheSameWindowsAndTheCompactStateEqualsTheOrdinaryOne",
+    "Terra.Tests.FixAC.Jp2CompactTests.DamagedAndCutFilesGiveOnlyCleanFailuresThroughTheCompactStateAndTheWalk",
+    "Terra.Tests.FixAC.Jp2CompactTests.EveryFixtureGivesTheSameSamplesThroughTheCompactStateAsThroughTheOrdinaryState",
+    "Terra.Tests.FixAC.Jp2CompactTests.TheFixturesThatAreWalkedInsteadOfKeptGiveTheSameSamplesWithTheCompactState"
+   ]
+  },
+  {
+   "id": "FFIXAC-02",
+   "module": "FIX-AC",
+   "feature": "A file written without precinct sizes whose top resolution has 4.2 million code-blocks in each band (17 million in all) opens and gives a window through the public reader with its default options: the test that ended in the memory refusal on the code of master 615cea7",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2HugePrecinctTests.AFileWithoutPrecinctSizesAndFourMillionCodeBlocksInEachBandOfItsTopResolutionOpensAndGivesAWindow"
+   ]
+  },
+  {
+   "id": "FFIXAC-03",
+   "module": "FIX-AC",
+   "feature": "A band of 4.2 million code-blocks (17 million in all, no precinct sizes) opens at once and gives a window with a header state of 3.3 bytes per code-block of the top resolution (no longer refused at 6 million code-blocks, no longer an object per block)",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2CompactTests.ABandOfFourMillionCodeBlocksOpensAndGivesAWindowWithItsStateUnderTheLimit"
+   ]
+  },
+  {
+   "id": "FFIXAC-04",
+   "module": "FIX-AC",
+   "feature": "The memory and the time of the walk of the packet headers grow linearly with the number of code-blocks (4,194,304 to 16,777,216 code-blocks measured; the state is 3.3 bytes per top-resolution code-block at every size)",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2CompactTests.TimeAndMemoryOfTheHeaderWalkGrowLinearlyWithTheNumberOfCodeBlocks"
+   ]
+  },
+  {
+   "id": "FFIXAC-05",
+   "module": "FIX-AC",
+   "feature": "The walk of the packet headers reports progress that never goes back, Esc or Cancel stops it within two seconds (0.03 s measured), and the first reading of a raster is one line of progress in three parts that never go back",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2ProgressTests.CancellingTheReadingStopsTheWalkWithinTwoSecondsOfTheRequest",
+    "Terra.Tests.FixAC.Jp2ProgressTests.TheElevationSourceReportsOneProgressLineInThreePartsThatNeverGoBack",
+    "Terra.Tests.FixAC.Jp2ProgressTests.TheWalkOfThePacketHeadersReportsProgressThatNeverGoesBackAndEndsAtTheEnd"
+   ]
+  },
+  {
+   "id": "FFIXAC-06",
+   "module": "FIX-AC",
+   "feature": "A window inside an earlier window of the same tile, by the same reader or by another reader of the same file (the audit, the estimate, the preview and the build each open the raster), is served from the kept code-blocks without another walk of the packet headers",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2ProgressTests.AWindowInsideAnEarlierWindowOfTheSameTileIsServedWithoutAnotherWalk",
+    "Terra.Tests.FixAC.Jp2ProgressTests.AnotherReaderOfTheSameFileReusesWhatTheFirstOneKeptSoTheAuditTheEstimateAndTheBuildWalkOnce"
+   ]
+  },
+  {
+   "id": "FFIXAC-07",
+   "module": "FIX-AC",
+   "feature": "The progress hook of the JPEG 2000 reader is wired to the wizard (\"Reading the JPEG 2000 index: N %\" in the work row and in the session), to the progress of a build and to the command line, with English and French texts; the wizard session cancels the reading when it closes (Rhino code: compile-only, wiring read from the source)",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2ProgressTests.TheCommandLineSaysWhatItIsReadingInsteadOfTheStageId",
+    "Terra.Tests.FixAC.Jp2ProgressTests.ThePipelinePassesTheIndexProgressFromTheRasterReaderToTheProgressOfTheBuildAndToTheWizardAudit",
+    "Terra.Tests.FixAC.Jp2ProgressTests.TheThreeNewTextsExistInEnglishAndFrenchAndTheStageWordMakesTheLineOfTheWizard",
+    "Terra.Tests.FixAC.Jp2ProgressTests.TheWizardSessionShowsThePercentOfTheReadingAndCancelsItWhenTheWizardCloses"
+   ]
+  },
+  {
+   "id": "FFIXAC-08",
+   "module": "FIX-AC",
+   "feature": "The time and memory budget of the owner's likely file shapes (one tile with and without precincts, 32 x 32 and 64 x 64 code-blocks, 1,024 tiles) measured on synthetic files of the owner's geometry; the measurement runs on request and its numbers are in docs/FIXAC.md",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2BudgetTableTests.MeasureTheBudgetTableForTheShapeNamedByTheEnvironment"
+   ]
+  },
+  {
+   "id": "FFIXAC-09",
+   "module": "FIX-AC",
+   "feature": "Fix round AC records: the round document with the budget table, the rows of this file, the owner step CO-103 in both guides, no new message code",
+   "tests": [
+    "Terra.Tests.FixAC.Jp2AcDocsTests.TheOwnerStepCo103ExistsInBothGuidesAndAsksForTheExactNumbers",
+    "Terra.Tests.FixAC.Jp2AcDocsTests.TheRoundDocumentHasTheBudgetTableWithItsMachineLoadAndTheHonestLimits",
+    "Terra.Tests.FixAC.Jp2AcDocsTests.TheTraceabilityRowsNameEveryTestOfTheRound"
+   ]
   }
  ]
 }

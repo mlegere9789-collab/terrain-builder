@@ -420,6 +420,10 @@ internal sealed class TileGeom
 					ps.Bands[b] = pb;
 					continue;
 				}
+				if (n > 3000000)
+				{
+					throw new InflateLimitException("JPEG 2000: one precinct holds " + n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in one band and the file has " + td.Geom.Layers.ToString(System.Globalization.CultureInfo.InvariantCulture) + " quality layers; a precinct that large can only be read with bounded memory when the file has at most 127 layers: it has to be written again with precincts (for example 256 x 256) or in tiles");
+				}
 				budget.Take(n * 160 + 256, "the code-blocks of a precinct");
 				pb.Blocks = new CodeBlock[n];
 				for (int j = 0; j < pb.Ch; j++)

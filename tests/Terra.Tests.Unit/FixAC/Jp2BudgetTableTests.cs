@@ -157,6 +157,14 @@ public sealed class Jp2BudgetTableTests
 				sw.Restart();
 				int[] other = img.ReadWindow(0, Math.Min(w - 600, w / 2 + 5000), Math.Max(0, h / 2 - 3000), 600, 600);
 				Say("a window of 600 x 600 elsewhere " + F(sw.Elapsed.TotalSeconds) + " s (needs its own walk of the headers)");
+				sw.Restart();
+				int[] far = img.ReadWindow(0, w - 700, h - 700, 600, 600);
+				Say("a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) " + F(sw.Elapsed.TotalSeconds) + " s");
+				GC.KeepAlive(far);
+				sw.Restart();
+				int[] again1 = img.ReadWindow(0, w / 2 - 300, h / 2 - 300, 600, 600);
+				Say("the first window again, after the far one " + F(sw.Elapsed.TotalSeconds) + " s (the checkpoints jump to its precincts)");
+				GC.KeepAlive(again1);
 				GC.KeepAlive(ov);
 				GC.KeepAlive(other);
 			}
@@ -169,5 +177,36 @@ public sealed class Jp2BudgetTableTests
 				Say("second open of the same file in a new reader: open " + F(open2) + " s, the same first window " + F(sw.Elapsed.TotalSeconds) + " s (index: " + again.Codestream.IndexSource + ", packets parsed in the index pass " + again.Codestream.PacketsParsed + "); resident peak of the process " + (PeakResidentBytes() >> 20) + " MB; load " + Load());
 			}
 		}
+	}
+
+	/// <summary>Writes two synthetic files (the same blocks without and with precincts) and what this decoder reads from them, for tools/fixac/xcheck_openjpeg.py to compare with OpenJPEG; runs only when TERRA_AC_XCHECK_DIR is set.</summary>
+	[Fact]
+	public void WriteTheSyntheticFilesAndOurWindowsForTheOpenJpegCrossCheck()
+	{
+		string dir = Environment.GetEnvironmentVariable("TERRA_AC_XCHECK_DIR");
+		if (string.IsNullOrEmpty(dir)) return;
+		Directory.CreateDirectory(dir);
+		List<string> list = new List<string>();
+		foreach ((string name, int[] pe) in new[] { ("plain", (int[])null), ("prec", new[] { 6, 7, 7, 8, 8, 9 }) })
+		{
+			SynthSpec sp = new SynthSpec { Width = 3000, Height = 2200, Levels = 5, Xcb = 3, Ycb = 3, Layers = 4, Density = 0.7, PrecinctExp = pe };
+			string f = Path.Combine(dir, name + ".j2k");
+			SynthJ2k.Write(sp, f);
+			using (Jp2Image img = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = "" }))
+			{
+				int k = 0;
+				foreach ((int x, int y, int w, int h, int red) in new[] { (0, 0, 3000, 2200, 0), (900, 700, 300, 260, 0), (1100, 800, 40, 30, 0), (0, 0, 750, 550, 2), (1400, 1000, 200, 150, 0) })
+				{
+					int[] v = img.ReadWindow(0, x, y, w, h, red);
+					byte[] b = new byte[v.Length * 4];
+					Buffer.BlockCopy(v, 0, b, 0, b.Length);
+					string o = name + "_" + k + ".bin";
+					File.WriteAllBytes(Path.Combine(dir, o), b);
+					list.Add(name + ".j2k " + red + " " + x + " " + y + " " + w + " " + h + " " + o);
+					k++;
+				}
+			}
+		}
+		File.WriteAllLines(Path.Combine(dir, "windows.txt"), list);
 	}
 }
