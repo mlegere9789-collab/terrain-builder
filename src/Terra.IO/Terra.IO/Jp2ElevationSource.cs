@@ -190,7 +190,7 @@ public sealed class Jp2Facts
 		}
 		else
 		{
-			list.Add(new Jp2Finding("J-04", "JPEG 2000 height unit: " + fileName, "WARN", "the unit of the heights (metres or feet) is not stated in the file or beside it, and is NOT assumed to be metres: the build reads them in the unit of the coordinate system, which is what the job's height system says when it names one. If these heights are in feet, give the height system of the source (for example EPSG:6360 for US survey feet)"));
+			list.Add(new Jp2Finding("J-04", "JPEG 2000 height unit: " + fileName, "WARN", "the unit of the heights (metres or feet) is not stated in the file or beside it, and is NOT assumed to be metres: the build reads them in the unit of the coordinate system, or in the unit that you name for this file. If these heights are in feet, name the unit of the heights of this file (metres, US survey feet or feet) or give the height system of the source (for example EPSG:6360 for US survey feet)"));
 		}
 		if (HeightsAreScaledIntegers)
 		{

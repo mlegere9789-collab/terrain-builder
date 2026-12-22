@@ -352,6 +352,10 @@ internal sealed class TileGeom
 				pb.Cw = Geo.Ceil2(bx1, xcb) - cx0;
 				pb.Ch = Geo.Ceil2(by1, ycb) - cy0;
 				long n = (long)pb.Cw * pb.Ch;
+				if (n > 6000000)
+				{
+					throw new InflateLimitException("JPEG 2000: one precinct holds " + n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in one band (the file has no precincts, or very large ones, so one packet header lists every code-block of a resolution of the image): such a file cannot be read with bounded memory; it has to be written again with precincts (for example 256 x 256) or in tiles");
+				}
 				budget.Take(n * 160 + 256, "the code-blocks of a precinct");
 				pb.Blocks = new CodeBlock[n];
 				for (int j = 0; j < pb.Ch; j++)
