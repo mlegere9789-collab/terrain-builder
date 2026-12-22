@@ -167,7 +167,7 @@ public static class CountryLocator
 		return true;
 	}
 
-	private static bool Ring(double[] r, double x, double y)
+	internal static bool Ring(double[] r, double x, double y)
 	{
 		bool inside = false;
 		int n = r.Length / 2;
@@ -185,7 +185,7 @@ public static class CountryLocator
 		return inside;
 	}
 
-	private static double EdgeDistance(double[] r, double x, double y)
+	internal static double EdgeDistance(double[] r, double x, double y)
 	{
 		double best = double.MaxValue;
 		int n = r.Length / 2;

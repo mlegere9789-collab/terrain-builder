@@ -30,8 +30,16 @@ public sealed class PlacePlan
 
 	public IReadOnlyList<Msg> Warnings { get; }
 
-	public PlacePlan(PlaceFix place, GeoBox area, double sideM, string country, CrsChoice auto, IReadOnlyList<string> nativeCrs, IReadOnlyDictionary<ProviderKind, IReadOnlyList<Provider>> providers, IReadOnlyList<Msg> warnings)
+	/// <summary>Providers of other kinds of data (flood hazard, boundaries, soils ...) that cover the area: web pages only, the region's first (see <see cref="ProviderTopics"/>).</summary>
+	public IReadOnlyList<Provider> More { get; }
+
+	/// <summary>ISO 3166-2 code of the region (state or territory) the area centre is in ("US-MA"); "" when the country has no regions in the registry.</summary>
+	public string Region { get; }
+
+	public PlacePlan(PlaceFix place, GeoBox area, double sideM, string country, CrsChoice auto, IReadOnlyList<string> nativeCrs, IReadOnlyDictionary<ProviderKind, IReadOnlyList<Provider>> providers, IReadOnlyList<Msg> warnings, IReadOnlyList<Provider> more = null)
 	{
+		More = more ?? new Provider[0];
+		Region = RegionLocator.Locate(area.CenterLat, area.CenterLon);
 		Place = place;
 		Area = area;
 		SideM = sideM;
@@ -82,7 +90,7 @@ public sealed class PlacePlan
 				warns.Add(AnyPlaceMessages.E1043(TileSelector.KindWord(k), place.Label.Length > 0 ? place.Label : place.Lat.ToString("F4", CultureInfo.InvariantCulture) + ", " + place.Lon.ToString("F4", CultureInfo.InvariantCulture)));
 			}
 		}
-		return new PlacePlan(place, area, sideM, country, auto, ProviderRegistry.NativeCrsChoices(place.Lat, place.Lon), map, warns);
+		return new PlacePlan(place, area, sideM, country, auto, ProviderRegistry.NativeCrsChoices(place.Lat, place.Lon), map, warns, ProviderRegistry.ForTopics(area));
 	}
 
 	/// <summary>The first provider of each kind that can be searched without a person in the loop (not a portal page, no key), else the first of any sort.</summary>
@@ -94,6 +102,15 @@ public sealed class PlacePlan
 			return null;
 		}
 		return list.FirstOrDefault(p => p.AccessKind != AccessKind.Portal && !p.KeyRequired) ?? list[0];
+	}
+
+	/// <summary>One provider as a line of the list: its name, where it comes from (state or territory, country, world) and whether the plug-in finds its tiles itself or only opens its web page.</summary>
+	public static string Line(Provider p, bool french)
+	{
+		string name = french && p.NameFr.Length > 0 ? p.NameFr : p.Name;
+		string scope = p.IsWorldWide ? (french ? "monde" : "world") : (p.IsRegional ? RegionLocator.Name(p.Region, french) : string.Join("+", p.Countries));
+		string how = p.AccessKind == AccessKind.Portal ? (french ? "page web" : "web page") : (french ? "automatique" : "automatic");
+		return name + " [" + scope + ", " + how + (p.KeyRequired ? (french ? ", clé" : ", key") : "") + "]";
 	}
 
 	/// <summary>Plain-language summary, as shown in the panel and printed by the command.</summary>
@@ -109,11 +126,26 @@ public sealed class PlacePlan
 			sb.AppendLine((french ? "Systèmes utilisés par les fournisseurs du pays : " : "Systems used by the providers of the country: ") + string.Join(", ", NativeCrs));
 		}
 		sb.AppendLine(string.Format(CultureInfo.InvariantCulture, french ? "Étendue : {0:0.#} m x {0:0.#} m ({1})" : "Area: {0:0.#} m x {0:0.#} m ({1})", SideM, Area.ToString()));
+		if (Region.Length > 0)
+		{
+			sb.AppendLine((french ? "Région : " : "Region: ") + RegionLocator.Name(Region, french) + " (" + Region + ")" + (french ? " (les fournisseurs de la région sont listés en premier)" : " (the providers of the region are listed first)"));
+		}
 		foreach (ProviderKind k in Kinds)
 		{
 			IReadOnlyList<Provider> list = Providers[k];
-			sb.AppendLine(KindName(k, french) + " : " + (list.Count == 0 ? (french ? "aucun fournisseur listé" : "no provider listed") : string.Join("; ", list.Take(3).Select(p => (french && p.NameFr.Length > 0 ? p.NameFr : p.Name) + (p.AccessKind == AccessKind.Portal ? (french ? " [page web]" : " [web page]") : "") + (p.KeyRequired ? (french ? " [clé]" : " [key]") : "")))
-				+ (list.Count > 3 ? " (+" + (list.Count - 3).ToString(CultureInfo.InvariantCulture) + ")" : "")));
+			sb.AppendLine(KindName(k, french) + " :" + (list.Count == 0 ? " " + (french ? "aucun fournisseur listé" : "no provider listed") : ""));
+			foreach (Provider p in list)
+			{
+				sb.AppendLine("  - " + Line(p, french));
+			}
+		}
+		if (More.Count > 0)
+		{
+			sb.AppendLine(french ? "Autres données pour ce lieu (pages web) :" : "More data for this place (web pages):");
+			foreach (Provider p in More)
+			{
+				sb.AppendLine("  - " + Line(p, french) + " - " + string.Join(", ", p.Topics.Select(x => ProviderTopics.Name(x, french))));
+			}
 		}
 		return sb.ToString().TrimEnd();
 	}
