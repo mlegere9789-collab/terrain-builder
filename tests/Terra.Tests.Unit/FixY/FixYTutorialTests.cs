@@ -42,24 +42,27 @@ public sealed class FixYTutorialTests
 		}
 	}
 
-	[Fact]
-	public void MeasureTheTutorials()
+	[Theory]
+	[InlineData("SyntheticMetres", 20004L, 20788L)]
+	[InlineData("SyntheticAlbers", 16204L, 16908L)]
+	public void TheSyntheticTutorialsVerifyAndGiveTheFaceCountsThatTheGuidesState(string id, long clean, long raw)
 	{
-		string all = "";
-		foreach (string id in new[] { "SyntheticMetres", "SyntheticAlbers" })
-		{
-			long faces = TutorialFaces(id, out bool ok, out string hash);
-			long off = TutorialFaces(id, out bool ok2, out string hash2, cleanWalls: false);
-			all += "OFF " + off + " " + ok2 + "\n";
-			all += "MEASURED " + id + " faces=" + faces.ToString(CultureInfo.InvariantCulture) + " verified=" + ok + " hash=" + hash + "\n";
-		}
-		throw new Exception(all);
+		bool ok;
+		string hash;
+		Assert.Equal(clean, TutorialFaces(id, out ok, out hash));
+		Assert.True(ok, id + " must verify");
+		Assert.Equal(64, hash.Length);
+		Assert.Equal(raw, TutorialFaces(id, out ok, out hash, cleanWalls: false));
+		Assert.True(ok);
 	}
 
 	[Fact]
-	public void MeasureTheProbe()
+	public void TheSelfTestProbeReadsTheSyntheticTileAndKnowsItsChecksum()
 	{
 		ReaderProbeResult r = ReaderProbe.GeoTiff(SourceTree.Path_("src/Terra.Plugin/Terra.Tutorial.Synthetic_UTM35S_metres.tif"));
-		throw new Exception("PROBE " + r.Ok + " " + r.Detail);
+		Assert.True(r.Ok, r.Detail);
+		Assert.Equal("92a9d0d298dfd3e092d4fe86348cbc77042b5e72b534a4c2ce0bba80537c0906", ReaderProbe.TutorialGridSha256);
+		// the tile of the other example does not pass for it
+		Assert.False(ReaderProbe.GeoTiff(SourceTree.Path_("src/Terra.Plugin/Terra.Tutorial.Synthetic_Albers_metres.tif")).Ok);
 	}
 }

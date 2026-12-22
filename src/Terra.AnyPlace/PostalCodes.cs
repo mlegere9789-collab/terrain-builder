@@ -17,7 +17,7 @@ public sealed class PostalMatch
 	/// <summary>The row of the table that was found (the code, or its first characters for the countries whose table is cut, or the outward part of a UK or Irish code).</summary>
 	public string Key { get; }
 
-	/// <summary>The code as the person typed it, in capitals ("SW1A 1AA").</summary>
+	/// <summary>The code as the person typed it, in capitals ("a full UK postcode").</summary>
 	public string Typed { get; }
 
 	public double Lat { get; }
@@ -44,7 +44,7 @@ public sealed class PostalMatch
 		}
 	}
 
-	/// <summary>"Cambridge, Massachusetts, United States".</summary>
+	/// <summary>The place in full: "Name, Region name, Country name".</summary>
 	public string DisplayName => Place + (RegionName.Length > 0 ? ", " + RegionName : "") + ", " + CountryName;
 
 	public PostalMatch(string iso2, string key, string typed, double lat, double lon, string place, string region, bool approximate)
@@ -63,7 +63,7 @@ public sealed class PostalMatch
 /// <summary>
 /// Postal codes of the world, offline: a typed code (and, when the code is used by several countries, the country or a region) gives a position.
 /// The table (Data/postal.txt.gz) is made from the GeoNames postal-code data by tools/postal/build_postal.py; docs/POSTAL_COVERAGE.md lists the countries and the precision of each.
-/// A code that identifies its country by its shape (UK, Canada, the Netherlands with letters, Ireland, Japan with a hyphen, Poland, Portugal, Brazil ...) needs no country word; a number that several countries use
+/// A code that identifies its country by its shape (the UK, Canada, Ireland, a hyphenated code ...) needs no country word; a number that several countries use
 /// is answered with every country it fits, never with one of them chosen for the person.
 /// </summary>
 public static class PostalCodes
@@ -243,7 +243,7 @@ public static class PostalCodes
 	}
 
 	/// <summary>
-	/// Reads a text that holds a postal code. The text may also name the country or a region of it ("02139 US", "us 02139", "02139, USA", "Name, MA 02139") and a place name that must be the name of the place of the code.
+	/// Reads a text that holds a postal code. The text may also name the country or a region of it ("a code with its country", "the country before the code", "a code, a comma and the country", "Name, ST code") and a place name that must be the name of the place of the code.
 	/// Returns every country the code fits, in the order of the country names; empty when the text holds no postal code that the table knows.
 	/// </summary>
 	public static IReadOnlyList<PostalMatch> Find(string text)
@@ -253,7 +253,7 @@ public static class PostalCodes
 			return new PostalMatch[0];
 		}
 		EnsureLoaded();
-		string[] tokens = Regex.Split(text.Trim().ToUpperInvariant(), @"[\s,;]+").Where(t => t.Length > 0).ToArray();
+		string[] tokens = Regex.Split(text.Trim().ToUpperInvariant(), @"[\s,;]+", RegexOptions.CultureInvariant).Where(t => t.Length > 0).ToArray();
 		if (!tokens.Any(HasDigit) || tokens.Length > 12)
 		{
 			return new PostalMatch[0];
@@ -351,7 +351,7 @@ public static class PostalCodes
 		}
 		string t = cb.ToString();
 		List<PostalMatch> result = new List<PostalMatch>();
-		if (t.Length < 2 || t.Length > 10)
+		if (t.Length < 2 || t.Length > 10 || (t.Length < 3 && t.All(char.IsDigit)))
 		{
 			return result;
 		}

@@ -185,7 +185,7 @@ public sealed class TerrainLocate : TerraCommand
 		{
 			RhinoApp.WriteLine(n.ToString());
 		}
-		RhinoApp.WriteLine(Loc.F("place.recorded", fix.Describe(french)));
+		RhinoApp.WriteLine(Loc.F("place.recorded", PlacePlan.For(fix, side).StatusLine(french)));
 		RhinoApp.WriteLine(Loc.F("place.centred", area.Aoi.XMin.ToString("F1", CultureInfo.InvariantCulture), area.Aoi.XMax.ToString("F1", CultureInfo.InvariantCulture), area.Aoi.YMin.ToString("F1", CultureInfo.InvariantCulture), area.Aoi.YMax.ToString("F1", CultureInfo.InvariantCulture), area.Crs.Epsg));
 		if (fix.Kind == PlaceKind.Online)
 		{

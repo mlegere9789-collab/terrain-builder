@@ -182,7 +182,9 @@ public class FixCreditNoticesAndTextTests : IDisposable
 		Assert.Contains("Open Location Code", n);
 		Assert.Contains("tzdata", n);
 		Assert.Contains("Reda", n);
-		Assert.Contains("E-1027", n);
+		Assert.DoesNotContain("E-1027", n);   // the real example left the product (fix round Y)
+		Assert.Contains("GeoNames", n);
+		Assert.Contains("Creative Commons Attribution 4.0", n);
 		Assert.Contains("Terra.Panel.ico", n);
 		Assert.Contains("copc_small.copc.laz", n);
 		Assert.Matches("31e225cc754366605f69a0f0f3eea43de4299aea92f02706ee6d3b57d30c3d90", n);
@@ -350,10 +352,11 @@ public class FixCreditNoticesAndTextTests : IDisposable
 	}
 
 	[Fact]
-	public void TheTutorialOfferSaysTheExampleIsInFranceAndTheModuleWorksEverywhere()
+	public void TheTutorialOfferSaysBothExamplesAreInventedAndTheModuleWorksEverywhere()
 	{
-		Assert.Contains("France", Localization.Table("en")["tutorial.offer"]);
-		Assert.Contains("France", Localization.Table("fr")["tutorial.offer"]);
+		Assert.DoesNotContain("France", Localization.Table("en")["tutorial.offer"]);
+		Assert.DoesNotContain("France", Localization.Table("fr")["tutorial.offer"]);
+		Assert.Contains("both are invented", Localization.Table("en")["tutorial.offer"]);
 		Assert.Contains("any place on Earth", Localization.Table("en")["tutorial.offer"]);
 	}
 

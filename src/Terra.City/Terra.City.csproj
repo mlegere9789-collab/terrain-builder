@@ -9,7 +9,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <!-- the samples that terra sample writes: the real 73 KB COPC file of the self-test and the two invented tutorial surfaces (the same files the plug-in embeds, linked, not copied) -->
+    <!-- the samples that terra sample writes: the two invented tutorial surfaces (the same files the plug-in embeds, linked, not copied) -->
     <EmbeddedResource Include="../Terra.Plugin/Terra.Tutorial.Synthetic_UTM35S_metres.tif" WithCulture="false" LogicalName="Terra.Tutorial.Synthetic_UTM35S_metres.tif" />
     <EmbeddedResource Include="../Terra.Plugin/Terra.Tutorial.Synthetic_Albers_metres.tif" WithCulture="false" LogicalName="Terra.Tutorial.Synthetic_Albers_metres.tif" />
   </ItemGroup>

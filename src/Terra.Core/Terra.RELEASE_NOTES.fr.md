@@ -1,5 +1,12 @@
 # Notes de version
 
+## 1.0.2 : la zone Où ? comprend ce que vous tapez, codes postaux, exemples synthétiques seulement
+
+- **La zone Où ?** Tapez une ville avec son État, sa province, sa nation ou son pays, sans souci de casse ni d'espaces : `boston, ma`, `Portland, OR` contre `Portland, ME`, `toronto, on`, `sydney nsw`, `cambridge, england`. Un nom que plusieurs lieux partagent n'est jamais deviné : une courte liste (huit au plus, les plus peuplés d'abord) demande lequel, et un clic l'utilise. La liste de lieux est passée d'environ 360 à environ 5 millions (GeoNames, CC BY 4.0).
+- **Codes postaux.** Tapez un code postal, avec ou sans son pays (`02139 US`, `SW1A 1AA`, `M5V 3L9`, `1012 AB`) : 122 pays sont compris hors ligne (GeoNames, CC BY 4.0 ; `docs/POSTAL_COVERAGE.md` dit lesquels et avec quelle précision). Un numéro que plusieurs pays utilisent est montré avec les pays qu'il peut être, à choisir.
+- **Réponses plus courtes.** Ce que la zone ne trouve pas tient en une ligne qui dit quoi essayer. Le panneau a des blocs clairs et des textes courts.
+- **Exemples.** Le tutoriel ne propose plus que les deux exemples inventés (synthétiques), et `terra sample` n'écrit que des données inventées ; aucun exemple réel n'est livré.
+
 ## 1.0.1 : N'importe quel lieu de la Terre, aucun pays par défaut, installation
 
 - **N'importe quel lieu de la Terre.** Une zone *Où ?* dans le panneau et les commandes `TerrainLocate` et `TerrainProviders` : tapez un lieu (`Valparaíso, Chili`), des coordonnées (décimales, degrés-minutes-secondes, N S E W ou O), de l'UTM, du MGRS, un plus code, un lien de carte ou `EPSG:code x y` ; le module dit de quel pays il s'agit, quelle zone de carte convient, et quelles données d'altitude, de LiDAR, de bâtiments et d'images y sont publiées (128 fournisseurs dans 47 pays, plus des sources mondiales), trouve les dalles de votre zone et les télécharge. Les noms ne vont sur internet que si vous activez la recherche de lieu en ligne ; les dalles seulement si vous activez les données en ligne (les deux sont désactivées par défaut). Les téléchargements se font en https uniquement, espacés, reprenables, vérifiés d'après le SHA-256 publié, et chaque fichier garde à côté de lui son fournisseur, son crédit et sa licence.

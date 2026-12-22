@@ -25,7 +25,7 @@ public static class FirstRun
 	{
 		if (!french)
 		{
-			return "New here? Type a place in the box at the top of the panel (for example Utrecht, Netherlands, or 35.0116, 135.7681), press Go, and Terrain Builder lists the data available there. Or use Add files if you already have tiles.";
+			return "New here? Type a place or postal code above (Boston, MA - 02139 US), press Go, and the data for it is listed. Own files? Use Add files.";
 		}
 		return "Première visite ? Tapez un lieu dans la case en haut du panneau (par exemple Kyoto, Japon, ou 35.0116, 135.7681), appuyez sur Aller, et Terrain Builder liste les données disponibles à cet endroit. Ou utilisez Ajouter des fichiers si vous avez déjà des dalles.";
 	}

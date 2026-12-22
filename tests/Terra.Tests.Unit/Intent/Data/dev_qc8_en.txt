@@ -1,6 +1,6 @@
 # DEV SET, QC-8 phrase set 1 (80 phrases written by the auditor, 8 countries). They were fresh for QC-8 and are DEV phrases from fix round R on: the parser was fixed against them. Context: at=lat;lon;City is the place of the document.
 at=52.09;5.12;Utrecht | set the sun to 3:30 pm on 21 June | ACT sun.set
-at=52.09;5.12;Utrecht | when does the sun set today in Utrecht | ACT sun.query
+at=52.09;5.12;Utrecht | when does the sun set today in Utrecht, Netherlands | ACT sun.query
 at=52.09;5.12;Utrecht | plant three linden trees along the canal | ACT flora.add_tree count=3
 at=52.09;5.12;Utrecht,roof | make the roof red clay tiles | ACT material.apply
 at=52.09;5.12;Utrecht | add a dog next to the bench | ACT figure.add_animal

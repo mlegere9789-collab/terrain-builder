@@ -126,29 +126,29 @@ public sealed class FixLIntentTests
 		Assert.Equal(op, call.Operation);
 		foreach (string pair in slots.Split(' '))
 		{
-			string[] kv = pair.Split('=');
+			string[] kv = pair.Replace('_', ' ').Split('=');
 			Assert.True(call.Slots.TryGetValue(kv[0], out string v), phrase + ": no " + kv[0] + " in " + call);
 			Assert.True(string.Equals(v, kv[1], StringComparison.OrdinalIgnoreCase) || double.Parse(v, CultureInfo.InvariantCulture) == double.Parse(kv[1], CultureInfo.InvariantCulture), phrase + ": " + kv[0] + " is " + v + ", expected " + kv[1]);
 		}
 	}
 
 	[Theory]
-	[InlineData("en", "give me the site report in imperial units for Nairobi", "env.report", "units=imperial place=Nairobi")]
-	[InlineData("en", "what is the weather in Valparaiso for the next 10 days", "env.weather", "place=Valparaiso days=10")]
+	[InlineData("en", "give me the site report in imperial units for Nairobi, Kenya", "env.report", "units=imperial place=Nairobi,_Kenya")]
+	[InlineData("en", "what is the weather in Kyoto, Japan for the next 10 days", "env.weather", "place=Kyoto,_Japan days=10")]
 	[InlineData("en", "give me the site report as json", "env.report", "format=json")]
 	[InlineData("en", "which plants suit a shady garden", "plants.suggest", "light=shade")]
-	[InlineData("en", "design a garden for pollinators in rows with 12 plants in Utrecht", "plants.garden", "goal=Pollinators style=rows count=12 place=Utrecht")]
+	[InlineData("en", "design a garden for pollinators in rows with 12 plants in Utrecht, Netherlands", "plants.garden", "goal=Pollinators style=rows count=12 place=Utrecht,_Netherlands")]
 	[InlineData("en", "recommend plants for alkaline soil", "plants.suggest", "soil=alkaline")]
 	[InlineData("en", "render an image at 1920 x 1080", "render.image", "width=1920 height=1080")]
 	[InlineData("en", "render a final quality picture in 4K", "render.image", "quality=best width=3840")]
-	[InlineData("en", "render an image at noon on 21 june in Bern", "render.image", "time=12:00 date=2026-06-21 place=Bern")]
+	[InlineData("en", "render an image at noon on 21 june in Bern, Switzerland", "render.image", "time=12:00 date=2026-06-21 place=Bern,_Switzerland")]
 	[InlineData("en", "make a turntable animation of 60 frames", "render.animation", "kind=turntable frames=60")]
 	[InlineData("en", "export the scene as GLB", "render.export", "format=glb")]
 	[InlineData("en", "switch to the raytraced real time look", "render.look", "mode=raytraced")]
 	[InlineData("fr", "donne-moi le rapport du site en unités impériales", "env.report", "units=imperial")]
 	[InlineData("fr", "dessine un jardin pour les pollinisateurs avec 12 plantes", "plants.garden", "goal=Pollinators count=12")]
 	[InlineData("fr", "fais un rendu en 3840 x 2160 en brouillon", "render.image", "width=3840 height=2160 quality=draft")]
-	[InlineData("fr", "fais un rendu à midi le 21 juin à Berne", "render.image", "time=12:00 date=2026-06-21")]
+	[InlineData("fr", "fais un rendu à midi le 21 juin à Berne, Suisse", "render.image", "time=12:00 date=2026-06-21")]
 	[InlineData("fr", "fais une animation des saisons", "render.animation", "kind=year")]
 	public void TheModuleOperationsCarryTheirValuesInsteadOfDroppingThem(string lang, string phrase, string op, string slots)
 	{
@@ -158,7 +158,7 @@ public sealed class FixLIntentTests
 		Assert.Equal(op, call.Operation);
 		foreach (string pair in slots.Split(' '))
 		{
-			string[] kv = pair.Split('=');
+			string[] kv = pair.Replace('_', ' ').Split('=');
 			Assert.True(call.Slots.TryGetValue(kv[0], out string v), phrase + ": no " + kv[0] + " in " + call);
 			Assert.True(string.Equals(v, kv[1], StringComparison.OrdinalIgnoreCase) || double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out double d) && Math.Abs(d - double.Parse(kv[1], CultureInfo.InvariantCulture)) < 1e-9, phrase + ": " + kv[0] + " is " + v + ", expected " + kv[1]);
 		}
@@ -373,7 +373,7 @@ public sealed class FixLIntentTests
 	[Fact]
 	public void TheSizeTheTimeAndThePlaceOfARenderReachTheSettingsTheWindowOpensWith()
 	{
-		Hosts h = Apply("render an image at 1920 x 1080 in draft quality at 5 pm in Kyoto");
+		Hosts h = Apply("render an image at 1920 x 1080 in draft quality at 5 pm in Kyoto, Japan");
 		Assert.Equal(1920, h.Job.Render.ImageWidth);
 		Assert.Equal(1080, h.Job.Render.ImageHeight);
 		Assert.Equal(RenderQuality.Draft, h.Job.Render.Quality);
@@ -393,7 +393,7 @@ public sealed class FixLIntentTests
 	[Fact]
 	public void TheSiteReportOpensForTheChosenPlaceAndUnits()
 	{
-		Hosts h = Apply("give me the site report in imperial units for Nairobi");
+		Hosts h = Apply("give me the site report in imperial units for Nairobi, Kenya");
 		Assert.Equal(EnvUnits.Imperial, h.Job.Env.Units);
 		Assert.Equal(EnvPlaceMode.Manual, h.Job.Env.PlaceMode);
 		Assert.InRange(h.Job.Env.Latitude, -1.4, -1.2);
@@ -401,7 +401,7 @@ public sealed class FixLIntentTests
 		Assert.False(h.Job.Env.OnlineConsent, "a request in words never gives the consent for the network");
 		Assert.Equal("env.report", Assert.Single(h.Modules));
 		Assert.Equal(EnvReportFormat.Json, Apply("give me the site report as json").Job.Env.ReportFormat);
-		Assert.Equal(10, Apply("what is the weather in Valparaiso for the next 10 days").Job.Env.ForecastDays);
+		Assert.Equal(10, Apply("what is the weather in Kyoto, Japan for the next 10 days").Job.Env.ForecastDays);
 	}
 
 	[Fact]
@@ -442,7 +442,7 @@ public sealed class FixLIntentTests
 					values = new[] { "2026-06-21" };
 					break;
 				default:
-					values = new[] { "Kyoto", "35.01, 135.77", "Valparaiso" };
+					values = new[] { "Kyoto, Japan", "35.01, 135.77", "Valparaiso, Chile" };
 					break;
 				}
 				foreach (string v in values)
@@ -658,7 +658,7 @@ public sealed class FixLIntentTests
 		string dir = FixLKit.NewFolder("do");
 		try
 		{
-			var r = FixLKit.Run(dir, "do", "render an image in 4K at noon in Kyoto");
+			var r = FixLKit.Run(dir, "do", "render an image in 4K at noon in Kyoto, Japan");
 			Assert.Equal(0, r.Code);
 			Assert.Contains("render.image", r.Out);
 			Assert.Contains("width=3840", r.Out);

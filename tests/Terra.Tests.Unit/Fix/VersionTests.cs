@@ -58,10 +58,10 @@ public class VersionTests
 	[Fact]
 	public void NoFileOfTheRhinoLayerOrTheScriptsCarriesALiteralVersion()
 	{
-		var bad = SourceTree.RhinoLayer().Where(f => Regex.IsMatch(SourceTree.Code(f), "\"1\\.0\\.[01]\"|\"1\\.0\\.[01]-")).Select(SourceTree.Name).ToList();
+		var bad = SourceTree.RhinoLayer().Where(f => Regex.IsMatch(SourceTree.Code(f), "\"1\\.0\\.[012]\"|\"1\\.0\\.[012]-")).Select(SourceTree.Name).ToList();
 		Assert.True(bad.Count == 0, "a literal version string in: " + string.Join(", ", bad));
 		string sh = SourceTree.Read("scripts/package.sh");
-		Assert.DoesNotMatch(@"1\.0\.1", sh.Replace("1.0.1-recovered", "")); // the script names no version
+		Assert.DoesNotMatch(@"1\.0\.[12]", sh.Replace("1.0.1-recovered", "").Replace("1.0.2-recovered", "")); // the script names no version
 		Assert.Contains("<Version>", sh);
 		string about = SourceTree.Code(SourceTree.Path_("src/Terra.Plugin/Terra.Plugin/TerrainAbout.cs"));
 		Assert.Contains("ProductVersion.Short", about);
@@ -76,6 +76,6 @@ public class VersionTests
 		Assert.Contains(ProductVersion.Short, notes.Split('\n')[0]);
 		string verification = SourceTree.Read("docs/RHINO_VERIFICATION.md");
 		Assert.Contains("terrain-builder-" + ProductVersion.Short + "-rh8_0", verification); // CO-28 names the file whose version the person should see: it is the one TerrainAbout prints, so a version bump without the document fails here
-		Assert.Equal("1.0.1", ProductVersion.Short);
+		Assert.Equal("1.0.2", ProductVersion.Short);
 	}
 }

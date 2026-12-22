@@ -2,4 +2,3 @@ Synthetic_UTM35S_metres.tif and Synthetic_Albers_metres.tif are SYNTHETIC: an in
 tools/tutorial/gen_synthetic_tiles.py with plain arithmetic. They show no real place and contain no third-party data: do not use them for anything but
 learning Terrain Builder. Coordinate systems: WGS 84 / UTM zone 35S (EPSG:32735, metres, southern hemisphere) and GDA94 / Australian Albers (EPSG:3577, an Albers equal-area conic grid in metres); the
 heights are in metres and name no vertical datum. Licence: CC0 1.0 (made for Terrain Builder), no credit required.
-E-1027_MNT_300m.tif is real data: see ATTRIBUTION.txt.

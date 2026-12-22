@@ -240,7 +240,7 @@ public sealed class PlaceBox : Panel
 		double side = _side.Value;
 		_current = PlacePlan.For(fix, side);
 		_status.Text = Loc.F("place.found", _current.StatusLine(Loc.French)) + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
-		_plan.Text = _current.Describe(Loc.French);
+		_plan.Text = _current.Summary(Loc.French);
 		bool noCrs = string.IsNullOrWhiteSpace(_host.KnownCrs);
 		_auto.Visible = noCrs;
 		_auto.Text = Loc.F("place.autozone", _current.AutoCrs.Epsg);

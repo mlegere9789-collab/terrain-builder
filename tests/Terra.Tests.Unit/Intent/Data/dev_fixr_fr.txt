@@ -1,7 +1,7 @@
 # JEU DE DEVELOPPEMENT du tour de correction R, FRANCAIS : lacunes generales du lexique trouvees en lisant l'unique passage du jeu reserve du tour 4 (docs/INTENT_HELDOUT.md) : les phrases ci-dessous sont de NOUVELLES formulations des memes lacunes, pas les phrases du jeu reserve. Le jeu reserve du tour 4 est epuise a partir d'ici.
 none | rends la vue de dessus en 8k | ACT render.image width=7680
 none | rends l'image en 1080p | ACT render.image width=1920
-none | emmène-moi à Nairobi | ACT place.locate place=Nairobi
+none | emmène-moi à Nairobi, Kenya | ACT place.locate place=Nairobi, Kenya
 none | amène-moi à 47,37 ; 8,54 | ACT place.locate
 none | crée les bâtiments à partir des points lidar | ACT city.build
 none | génère les bâtiments depuis le nuage de points | ACT city.build

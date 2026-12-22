@@ -162,7 +162,7 @@ The sun, the site report, gardens, trees and pictures all need to know where on 
 
 ### A few examples of the same job in different places
 
-- **Say where.** In the *Where?* box or `TerrainLocate`, type `Utrecht, Netherlands`, `Valparaíso, Chile`, `Nairobi, Kenya`, `Kyoto, Japan`, `Bern, Switzerland` or `Austin, TX`; or a latitude and longitude such as `52.0907, 5.1214`; or a UTM position such as `31U 500000 5770000`. It works without internet for the places in its built-in list.
+- **Say where.** In the *Where?* box or `TerrainLocate`, type `Utrecht, Netherlands`, `Valparaíso, Chile`, `Nairobi, Kenya`, `Kyoto, Japan`, `Bern, Switzerland` or `Austin, TX`; or a city with its state, as you would say it (`Boston, MA`, `portland or`, `Toronto, ON`, `sydney nsw`, `London, England`); or a postal code (`02139 US`, `SW1A 1AA`, `M5V 3L9`, `1012 AB`); or a latitude and longitude such as `52.0907, 5.1214`; or a UTM position such as `31U 500000 5770000`. A name that several places share (Portland with no state, for one) is never guessed: you get a short list and click the one you mean. It works without internet for the places in its built-in list (about 5 million named places, villages and hamlets included) and for the postal codes of 122 countries (docs/POSTAL_COVERAGE.md).
 - **The southern hemisphere.** In Valparaíso December is summer. The sun and the garden calendar follow the hemisphere of the place (SU-5 and PL-11 check this).
 - **A place without national data.** The plug-in lists world-wide data only and says that there is no national source (AP-11).
 

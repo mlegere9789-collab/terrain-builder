@@ -208,7 +208,7 @@ public class IntentFixRoundTests
 		Assert.InRange(TimeSpan.Parse(bern.Slots["time"]).TotalMinutes, 21 * 60 + 24, 21 * 60 + 34);
 		Assert.InRange(TimeSpan.Parse(bernWinter.Slots["time"]).TotalMinutes, 16 * 60 + 40, 16 * 60 + 52);
 		// another place, written in the sentence, wins over the document's place
-		IntentCall nairobi = Engine.Parse("set the sun at sunset on 21 june in Nairobi", IntentEval.Context("site", Lang.En)).Calls.Single();
+		IntentCall nairobi = Engine.Parse("set the sun at sunset on 21 june in Nairobi, Kenya", IntentEval.Context("site", Lang.En)).Calls.Single();
 		Assert.InRange(TimeSpan.Parse(nairobi.Slots["time"]).TotalMinutes, 18 * 60 + 25, 18 * 60 + 40);
 	}
 

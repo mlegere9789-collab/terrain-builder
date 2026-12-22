@@ -665,7 +665,8 @@ public static class PlaceParser
 			error = AnyPlaceMessages.E1040(original.Trim());
 			return false;
 		}
-		IReadOnlyList<GazetteerPlace> found = PlaceNames.Lookup(text);
+		bool qualified;
+		IReadOnlyList<GazetteerPlace> found = PlaceNames.Lookup(text, out qualified);
 		if (found.Count == 0)
 		{
 			error = AnyPlaceMessages.E1041(original.Trim());
@@ -673,9 +674,16 @@ public static class PlaceParser
 		}
 		if (found.Count > 1)
 		{
-			// several places fit what was typed: the person chooses (a list in the panel and in the commands), nothing is picked by size
-			error = AnyPlaceMessages.E1410(original.Trim(), found);
-			return false;
+			// with a state, a province, a nation or a country in the text, one place of a higher kind than all the others (a city among villages and hamlets of the same name) is the place, with no list, and the person is told (I1411) how many others there are;
+			// without one, or when several places are of the highest kind, the person chooses (a list in the panel and in the commands): nothing is picked by size
+			GazetteerPlace top = qualified ? PlaceNames.OnlyOneOfTheHighestKind(found) : null;
+			if (top == null)
+			{
+				error = AnyPlaceMessages.E1410(original.Trim(), found);
+				return false;
+			}
+			fix = ToFix(top).With(new[] { AnyPlaceMessages.I1411(top.DisplayName, found.Count - 1) }, new PlaceFix[0]);
+			return true;
 		}
 		fix = ToFix(found[0]);
 		return true;
@@ -699,7 +707,9 @@ public static class PlaceParser
 		{
 			return postal.Take(MaxChoices).Select(m => new PlaceChoice(FromPostal(m), m.DisplayName + " (" + m.Typed + ")", m.Typed + " " + m.Iso2)).ToList();
 		}
-		return PlaceNames.Lookup(cleaned).Take(MaxChoices).Select(p => new PlaceChoice(ToFix(p), p.DisplayName, p.TypedForm)).ToList();
+		List<GazetteerPlace> shown = PlaceNames.Lookup(cleaned).Take(MaxChoices).ToList();
+		IReadOnlyList<string> lines = GazetteerPlace.ListLines(shown, true);
+		return shown.Select((p, i) => new PlaceChoice(ToFix(p), lines[i], p.TypedForm)).ToList();
 	}
 
 	internal static PlaceFix FromPostal(PostalMatch m)

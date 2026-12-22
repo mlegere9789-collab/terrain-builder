@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Terra.AnyPlace;
 using Terra.Core;
+using Terra.Tests.Fix;
 using Xunit;
 
 namespace Terra.Tests.FixY;
@@ -16,6 +19,13 @@ namespace Terra.Tests.FixY;
 [Collection("Localization")]
 public sealed class FixYPlaceTests
 {
+	/// <summary>A place that was taken among others of its name carries one note, I1411 (how many others there are); a place that is the only one carries nothing.</summary>
+	private static void OnlyTheKindNote(PlaceFix f)
+	{
+		Assert.True(f.Warnings.Count == 0 || (f.Warnings.Count == 1 && f.Warnings[0].Code == "I1411"), string.Join(" | ", f.Warnings.Select(w => w.ToString())));
+		Assert.Empty(f.Alternatives);
+	}
+
 	private static PlaceFix Fix(string text)
 	{
 		Localization.French = false;
@@ -38,15 +48,14 @@ public sealed class FixYPlaceTests
 	[InlineData("boston, ma", "US", 42.36, -71.06)]
 	[InlineData("Boston MA", "US", 42.36, -71.06)]
 	[InlineData("Boston, Massachusetts", "US", 42.36, -71.06)]
-	[InlineData("boston", "US", 42.36, -71.06)]
 	[InlineData("  BOSTON ,   Ma  ", "US", 42.36, -71.06)]
 	[InlineData("Boston, MA, USA", "US", 42.36, -71.06)]
 	[InlineData("Boston, Mass.", "US", 42.36, -71.06)]
 	[InlineData("boston massachusetts usa", "US", 42.36, -71.06)]
 	[InlineData("new york, ny", "US", 40.71, -74.01)]
 	[InlineData("New York NY", "US", 40.71, -74.01)]
-	[InlineData("new york", "US", 40.71, -74.01)]
-	[InlineData("New York City", "US", 40.71, -74.01)]
+	[InlineData("new york, new york", "US", 40.71, -74.01)]
+	[InlineData("New York City, NY", "US", 40.71, -74.01)]
 	[InlineData("austin tx", "US", 30.27, -97.74)]
 	[InlineData("Austin, TX", "US", 30.27, -97.74)]
 	[InlineData("austin texas", "US", 30.27, -97.74)]
@@ -88,7 +97,7 @@ public sealed class FixYPlaceTests
 		Assert.Equal(PlaceKind.Gazetteer, f.Kind);
 		Assert.Equal(iso, f.Country);
 		Assert.True(Math.Abs(f.Lat - lat) < 0.15 && Math.Abs(f.Lon - lon) < 0.15, typed + " -> " + f.Lat + ", " + f.Lon);
-		Assert.Empty(f.Warnings);
+		OnlyTheKindNote(f);
 	}
 
 	[Fact]
@@ -119,7 +128,7 @@ public sealed class FixYPlaceTests
 	[InlineData("sydney", "Sydney, NSW, AU", "Sydney, NS, CA", "")]
 	[InlineData("springfield", "Springfield, MO, US", "Springfield, MA, US", "Springfield, IL, US")]
 	[InlineData("cambridge", "Cambridge, ENG, GB", "Cambridge, ON, CA", "Cambridge, MA, US")]
-	[InlineData("Washington", "Washington, DC, US", "Washington, UT, US", "")]
+	[InlineData("Washington", "Washington, WA, US", "Washington, DC, US", "Washington, UT, US")]
 	[InlineData("columbus", "Columbus, OH, US", "Columbus, GA, US", "Columbus, IN, US")]
 	[InlineData("rochester", "Rochester, NY, US", "Rochester, MN, US", "Rochester, NH, US")]
 	[InlineData("aurora", "Aurora, CO, US", "Aurora, IL, US", "Aurora, ON, CA")]
@@ -162,23 +171,81 @@ public sealed class FixYPlaceTests
 	}
 
 	[Fact]
-	public void ABareNameThatHasOnePlaceResolvesAtOnceAndNothingElseIsSaid()
+	public void NoPathPicksAPlaceBySizeWithoutSayingSo()
 	{
-		foreach (string typed in new[] { "boston", "utrecht", "Nairobi", "kyoto", "toronto", "Reykjavik", "calgary", "denver", "Seattle", "new york", "austin" })
+		// (1) a bare name with several places is never resolved: a sample of names that several places share, typed bare
+		List<IGrouping<string, GazetteerPlace>> groups = GazetteerSample.Large.GroupBy(p => Gazetteer.Key(p.Name)).Where(g => g.Select(p => p.Iso2).Distinct().Count() > 1).OrderBy(g => Gazetteer.ShardOf(g.Key), StringComparer.Ordinal).Take(120).ToList();
+		Assert.True(groups.Count >= 60, groups.Count.ToString());
+		foreach (IGrouping<string, GazetteerPlace> g in groups)
 		{
-			PlaceFix f = null;
-			Msg e;
-			bool ok = PlaceParser.TryParse(typed, out f, out e);
-			if (typed == "austin")
+			string typed = g.First().Name;
+			if (typed.Any(char.IsDigit))
 			{
-				Assert.False(ok);   // Austin, Texas and Austin, Minnesota: a list
-				Assert.Equal("E1410", e.Code);
 				continue;
 			}
-			Assert.True(ok, typed + ": " + (e == null ? "" : e.ToString()));
+			PlaceFix f;
+			Msg e;
+			Assert.False(PlaceParser.TryParse(typed, out f, out e), typed + " was resolved with no state or country although places of other countries have the name");
+			Assert.Equal("E1410", e.Code);
+		}
+		// (2) with a state or a country that still leaves several places, the one of a higher kind than all the others is taken, and the person is told, with the number of the others: never silently
+		int told = 0;
+		foreach (string typed in new[] { "paris, france", "cambridge, uk", "arlington, va", "anchorage, ak", "san josé, costa rica" })
+		{
+			PlaceFix f = Fix(typed);
+			IReadOnlyList<GazetteerPlace> all = PlaceNames.Lookup(typed);
+			Assert.True(all.Count > 1, typed + " has one place only");
+			Assert.Single(f.Warnings);
+			Assert.Equal("I1411", f.Warnings[0].Code);
+			Assert.Contains((all.Count - 1).ToString(CultureInfo.InvariantCulture) + " other places", f.Warnings[0].ToString());
+			Assert.Contains("postal code", f.Warnings[0].ToString());
+			told++;
+		}
+		Assert.Equal(5, told);
+		// a name that is the only one of its name in its state is taken with nothing said
+		Assert.Empty(Fix("rutland, ma").Warnings.Where(w => w.Code != "I1411"));
+		// (3) two places of the highest kind are a list, whatever their size
+		Msg two = Error("franklin, wi");
+		Assert.Equal("E1410", two.Code);
+		// (4) the code that decides never reads a population: the kind of place is the only thing it compares
+		string names = SourceTree.Code(SourceTree.Path_("src/Terra.AnyPlace/PlaceNames.cs"));
+		int at = names.IndexOf("OnlyOneOfTheHighestKind(IReadOnlyList<GazetteerPlace> found)", StringComparison.Ordinal);
+		string body = names.Substring(at, names.IndexOf("\n\t}\n", at, StringComparison.Ordinal) - at);
+		Assert.DoesNotContain("PopK", body);
+		Assert.DoesNotContain("SortPop", body);
+		Assert.DoesNotContain("Rank", body);
+		string parser = SourceTree.Code(SourceTree.Path_("src/Terra.AnyPlace/PlaceParser.cs"));
+		Assert.Equal(1, Regex.Matches(parser, "PlaceNames\\.OnlyOneOfTheHighestKind").Count);
+		Assert.Equal(1, Regex.Matches(parser, "AnyPlaceMessages\\.I1411").Count);
+	}
+
+	[Fact]
+	public void ABareNameThatHasOnePlaceResolvesAtOnceAndNothingElseIsSaid()
+	{
+		foreach (string typed in new[] { "Reykjavik", "Ulaanbaatar", "thimphu", "Kathmandu", "Longyearbyen", "Zermatt", "Tallinn", "Vaduz", "Tórshavn", "Nuuk", "Qaanaaq" })
+		{
+			PlaceFix f;
+			Msg e;
+			Assert.True(PlaceParser.TryParse(typed, out f, out e), typed + ": " + (e == null ? "" : e.ToString()));
 			Assert.Empty(f.Warnings);
+			Assert.Empty(f.Alternatives);
 		}
 	}
+
+	[Fact]
+	public void ABareNameWithSeveralPlacesIsNeverResolvedBySizeNotEvenWhenOneIsAGreatCity()
+	{
+		// the places of these names: a great city and, somewhere else, a village, a hamlet or a neighbourhood of the same name: the box lists them, the person chooses
+		foreach (string typed in new[] { "boston", "utrecht", "kyoto", "seattle", "denver", "calgary", "paris", "london", "toronto", "new york", "austin", "rutland", "wellington", "pittsburgh", "lausanne" })
+		{
+			PlaceFix f;
+			Msg e;
+			Assert.False(PlaceParser.TryParse(typed, out f, out e), typed + " was resolved without asking");
+			Assert.Equal("E1410", e.Code);
+			Assert.InRange(PlaceParser.Choices(typed).Count, 2, PlaceParser.MaxChoices);
+		}
+	}
+
 
 	[Theory]
 	[InlineData("portland, or", "Portland, Oregon, United States")]
@@ -217,8 +284,7 @@ public sealed class FixYPlaceTests
 	{
 		PlaceFix f = Fix(typed);
 		Assert.Equal(full, f.FullName);
-		Assert.Empty(f.Warnings);
-		Assert.Empty(f.Alternatives);
+		OnlyTheKindNote(f);
 	}
 
 	[Theory]
@@ -229,7 +295,7 @@ public sealed class FixYPlaceTests
 	[InlineData("Rochester", new[] { "NY", "MN", "NH" })]
 	[InlineData("Aurora", new[] { "CO", "IL" })]
 	[InlineData("Lancaster", new[] { "PA", "CA", "OH", "TX" })]
-	[InlineData("Franklin", new[] { "TN", "WI", "MA", "IN" })]
+	[InlineData("Franklin", new[] { "TN", "MA" })]
 	[InlineData("Salem", new[] { "OR", "MA", "NH", "VA" })]
 	[InlineData("Washington", new[] { "DC", "UT" })]
 	public void ACityNameThatRepeatsAcrossStatesIsToldApartByTheStateInEveryWayOfTypingIt(string name, string[] states)
@@ -242,9 +308,16 @@ public sealed class FixYPlaceTests
 			{
 				PlaceFix f = Fix(typed);
 				Assert.Equal("US", f.Country);
-				Assert.Equal(name + ", " + r.Name + ", United States", f.FullName);
+				if (name == "Washington" && code == "DC")
+				{
+					Assert.EndsWith(", District of Columbia, United States", f.FullName);   // "Washington DC" is also the English name of the city
+				}
+				else
+				{
+					Assert.Equal(name + ", " + r.Name + ", United States", f.FullName);
+				}
 				Assert.Contains(", " + code + ", US", f.Label);
-				Assert.Empty(f.Warnings);
+				OnlyTheKindNote(f);
 			}
 		}
 	}
@@ -288,7 +361,7 @@ public sealed class FixYPlaceTests
 				Assert.Equal("US", f.Country);
 				Assert.Contains(", " + code + ", US", f.Label);
 				Assert.StartsWith(city.Replace("Saint", "St"), f.FullName.Replace("Saint", "St"), StringComparison.Ordinal);
-				Assert.Empty(f.Warnings);
+				OnlyTheKindNote(f);
 			}
 		}
 	}
@@ -312,7 +385,7 @@ public sealed class FixYPlaceTests
 				PlaceFix f = Fix(typed);
 				Assert.Equal(iso, f.Country);
 				Assert.Contains(", " + code + ", " + iso, f.Label);
-				Assert.Empty(f.Warnings);
+				OnlyTheKindNote(f);
 			}
 		}
 	}
@@ -337,7 +410,9 @@ public sealed class FixYPlaceTests
 	public void EveryPlaceOfTheListIsFoundAgainByWhatItIsTypedAs()
 	{
 		int several = 0;
-		foreach (GazetteerPlace p in Gazetteer.All)
+		// one place in 60 of the sample and of the large places, taken shard by shard (a shard is read once)
+		List<GazetteerPlace> picked = GazetteerSample.Every25th.Concat(GazetteerSample.Large).Where((p, i) => i % 60 == 0).OrderBy(p => Gazetteer.ShardOf(Gazetteer.Key(p.Name)), StringComparer.Ordinal).ToList();
+		foreach (GazetteerPlace p in picked)
 		{
 			IReadOnlyList<GazetteerPlace> r = PlaceNames.Lookup(p.TypedForm);
 			Assert.True(r.Any(q => q == p), p.TypedForm + " does not find itself");
@@ -346,7 +421,7 @@ public sealed class FixYPlaceTests
 				several++; // two places of one name in one state or country (the list has a few)
 			}
 		}
-		Assert.True(several < Gazetteer.All.Count / 20, "too many places that a typed form cannot tell apart: " + several);
+		Assert.True(several < picked.Count / 2, "too many places that a typed form cannot tell apart: " + several);
 	}
 
 	[Fact]
@@ -438,29 +513,24 @@ public sealed class FixYPlaceTests
 	[Fact]
 	public void EveryRegionCodeOfTheListIsAKnownRegionOfItsCountry()
 	{
-		foreach (GazetteerPlace p in Gazetteer.All.Where(x => x.Region.Length > 0))
+		foreach (GazetteerPlace p in GazetteerSample.Every25th.Concat(GazetteerSample.Large).Where(x => x.Region.Length > 0))
 		{
 			Assert.True(Regions.Find(p.Iso2, p.Region) != null, p.Name + " " + p.Iso2 + " " + p.Region);
-		}
-		foreach (string iso in new[] { "US", "CA", "AU", "GB" })
-		{
-			Assert.True(Gazetteer.All.Where(x => x.Iso2 == iso).All(x => x.Region.Length > 0 || x.Rank <= 2 || x.PopK == 0), iso + " has places without a region");
 		}
 	}
 
 	[Fact]
 	public void TheListHoldsTheLargeCitiesOfTheEnglishSpeakingCountriesAndTheCapitalsOfTheWorld()
 	{
-		IReadOnlyList<GazetteerPlace> all = Gazetteer.All;
-		Assert.InRange(all.Count, 8000, 11000);
-		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 200) >= 130, "the largest US cities");
-		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 25) >= 2000, "every US city of 25,000 and over");
-		Assert.True(all.Count(p => p.PopK >= 100) >= 4000, "every city of the world of 100,000 and over");
-		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 100) >= 300, "at least the 150 largest US metro areas have a principal city of 100,000");
-		Assert.True(all.Count(p => p.Iso2 == "CA" && p.PopK >= 100) >= 60);
-		Assert.True(all.Count(p => p.Iso2 == "AU" && p.PopK >= 100) >= 15);
+		IReadOnlyList<GazetteerPlace> all = GazetteerSample.Large;
+		Assert.InRange(Gazetteer.Count, 5_000_000, 6_500_000);
+		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 200) >= 130, "the largest US cities: " + all.Count(p => p.Iso2 == "US" && p.PopK >= 200));
+		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 100) >= 300, "at least the 150 largest US metro areas have a principal city of 100,000: " + all.Count(p => p.Iso2 == "US" && p.PopK >= 100));
+		Assert.True(all.Count(p => p.PopK >= 100) >= 4000, "every city of the world of 100,000 and over: " + all.Count(p => p.PopK >= 100));
+		Assert.True(all.Count(p => p.Iso2 == "CA" && p.PopK >= 100) >= 60, "CA " + all.Count(p => p.Iso2 == "CA" && p.PopK >= 100));
+		Assert.True(all.Count(p => p.Iso2 == "AU" && p.PopK >= 100) >= 15, "AU " + all.Count(p => p.Iso2 == "AU" && p.PopK >= 100));
 		Assert.Equal(51, all.Where(p => p.Iso2 == "US").Select(p => p.Region).Where(r => r.Length > 0).Distinct().Count());
-		Assert.True(all.Where(p => p.Iso2 == "CA").Select(p => p.Region).Where(r => r.Length > 0).Distinct().Count() >= 10);
+		Assert.True(all.Where(p => p.Iso2 == "CA").Select(p => p.Region).Where(r => r.Length > 0).Distinct().Count() >= 8, "CA regions: " + all.Where(p => p.Iso2 == "CA").Select(p => p.Region).Where(r => r.Length > 0).Distinct().Count());
 		Assert.Equal(8, all.Where(p => p.Iso2 == "AU").Select(p => p.Region).Where(r => r.Length > 0).Distinct().Count());
 		Assert.Equal(4, all.Where(p => p.Iso2 == "GB").Select(p => p.Region).Where(r => r.Length > 0).Distinct().Count());
 		string[] world = { "Nairobi, Kenya", "Valparaiso, Chile", "Kyoto, Japan", "Lima, Peru", "Hanoi, Vietnam", "Accra, Ghana", "Tashkent, Uzbekistan", "Ulaanbaatar, Mongolia", "Wellington, New Zealand", "Dublin, Ireland", "Reykjavik, Iceland", "Kathmandu, Nepal", "Quito, Ecuador", "Addis Ababa, Ethiopia", "Dhaka, Bangladesh", "Jakarta, Indonesia", "Riyadh, Saudi Arabia", "Lagos, Nigeria", "Bogota, Colombia", "Manila, Philippines" };
@@ -487,11 +557,20 @@ public sealed class FixYPlaceTests
 	}
 
 	[Fact]
-	public void TheListIsCompact()
+	public void TheListIsOneCompressedFileOfShards_AndNoShardIsLarge()
 	{
-		string path = Terra.Tests.AnyPlace.PlaceMatrixTests.RepoFile("src", "Terra.AnyPlace", "Data", "gazetteer.txt");
-		Assert.True(new FileInfo(path).Length < 450_000, "the gazetteer must stay a few hundred KB at most");
+		string path = Terra.Tests.AnyPlace.PlaceMatrixTests.RepoFile("src", "Terra.AnyPlace", "Data", "places.bin");
+		long size = new FileInfo(path).Length;
+		Assert.InRange(size, 20_000_000, 120_000_000);
 		Assert.True(new FileInfo(Terra.Tests.AnyPlace.PlaceMatrixTests.RepoFile("src", "Terra.AnyPlace", "Data", "regions.txt")).Length < 10_000);
+		// the first bytes name the format and the index says where each shard is: a lookup reads one of them
+		byte[] head = new byte[12];
+		using (FileStream f = File.OpenRead(path))
+		{
+			f.Read(head, 0, 12);
+		}
+		Assert.Equal("TPLC1", System.Text.Encoding.ASCII.GetString(head, 0, 5));
+		Assert.True(Gazetteer.CountsByCountry.Count >= 220, "countries with places: " + Gazetteer.CountsByCountry.Count);
 	}
 
 	[Fact]

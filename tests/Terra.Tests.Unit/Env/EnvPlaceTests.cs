@@ -219,9 +219,11 @@ public class EnvPlaceTests
 	}
 
 	[Theory]
-	[InlineData("Utrecht")]
-	[InlineData("Nairobi")]
-	[InlineData("Kyoto")]
+	[InlineData("Utrecht, Netherlands")]
+	[InlineData("Nairobi, Kenya")]
+	[InlineData("Kyoto, Japan")]
+	[InlineData("Rutland, MA")]
+	[InlineData("02139 US")]
 	public void Resolve_ByNameFindsKnownPlacesOfTheBuiltInListWithoutTheNetwork(string name)
 	{
 		EnvPlaceResult r = Resolve(o => { o.PlaceMode = EnvPlaceMode.ByName; o.PlaceName = name; });

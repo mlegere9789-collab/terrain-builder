@@ -108,6 +108,19 @@ public sealed class PlacePlan
 		return name + code + " - " + pos + " - " + (french ? "fuseau de carte " : "map zone ") + AutoCrs.Epsg + " (" + AutoCrs.Label + ")";
 	}
 
+	/// <summary>The one short line the panel shows under the status line: how many providers are listed for the place, by kind. The names are in the provider list (Find data).</summary>
+	public string Summary(bool french)
+	{
+		string[] names = french ? new[] { "LiDAR", "Altitudes", "Bâtiments", "Images" } : new[] { "LiDAR", "Elevation", "Buildings", "Images" };
+		List<string> parts = new List<string>();
+		for (int i = 0; i < Kinds.Length; i++)
+		{
+			IReadOnlyList<Provider> list;
+			parts.Add(names[i] + " " + (Providers.TryGetValue(Kinds[i], out list) ? list.Count : 0).ToString(CultureInfo.InvariantCulture));
+		}
+		return (french ? "Données listées : " : "Data listed: ") + string.Join(" - ", parts);
+	}
+
 	/// <summary>Plain-language summary, as shown in the panel and printed by the command.</summary>
 	public string Describe(bool french)
 	{

@@ -136,6 +136,7 @@ internal static class AnyPlaceCli
 			}
 		}
 		PlacePlan plan = PlacePlan.For(fix, side);
+		Console.WriteLine(plan.StatusLine(Localization.French));
 		Console.WriteLine(plan.Describe(Localization.French));
 		foreach (Msg w in plan.Warnings)
 		{

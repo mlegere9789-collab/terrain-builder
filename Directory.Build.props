@@ -22,8 +22,8 @@
     <!-- THE one place of the product version: <Version>. The informational and file versions of every assembly, the version the plug-in prints and stamps, the package version and the file names
          all come from here (Terra.Core.ProductVersion reads it back from the assembly; scripts/package.sh reads this file). The assembly version stays 1.0.0.0 on purpose: it is part of the type
          names the differential suite compares against the 1.0.0 binaries, and Rhino does not bind plug-ins by assembly version. -->
-    <Version>1.0.1</Version>
-    <!-- 1.0.0 was recovered from its delivered binaries (source lost with a cloud disk); the tree is marked 1.0.1-recovered -->
+    <Version>1.0.2</Version>
+    <!-- 1.0.0 was recovered from its delivered binaries (source lost with a cloud disk); the tree is marked 1.0.2-recovered -->
     <TerraVersionSuffix>-recovered</TerraVersionSuffix>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>$(Version).0</FileVersion>

@@ -30,17 +30,17 @@ none | cache les cotes | ACT terrain.layers group=spot-heights visible=false
 none | affiche les étiquettes | ACT terrain.layers group=labels visible=true
 none | affiche tous les calques | ACT terrain.layers group=all visible=true
 none | ouvre les options | ACT terrain.settings
-none | combien de pluie à Berne | ACT env.weather place=Berne
-none | rapport du site pour Kyoto en unités impériales | ACT env.report place=Kyoto units=imperial
-none | donne-moi le sol de Nairobi | ACT env.soil place=Nairobi
-none | risque sismique à Valparaiso | ACT env.hazards place=Valparaiso
+none | combien de pluie à Berne, Suisse | ACT env.weather place=Berne, Suisse
+none | rapport du site pour Kyoto, Japon en unités impériales | ACT env.report place=Kyoto, Japon units=imperial
+none | donne-moi le sol de Nairobi, Kenya | ACT env.soil place=Nairobi, Kenya
+none | risque sismique à Valparaiso, Chili | ACT env.hazards place=Valparaiso, Chili
 none | quelles plantes pour un jardin ensoleillé | ACT plants.suggest light=full
 none | quelles plantes aiment l'ombre humide | ACT plants.suggest light=shade moisture=wet
 none | dessine un jardin de 8 plantes avec des papillons | ACT plants.garden count=8 goal=Pollinators
 none | fais un rendu en 2560 x 1440 | ACT render.image height=1440 width=2560
 none | fais un rendu de la meilleure qualité | ACT render.image quality=best
 none | fais un rendu panoramique | ACT render.image view=panorama
-none | fais un rendu à 9 h le 1er juillet à Kyoto | ASK
+none | fais un rendu à 9 h le 1er juillet à Kyoto, Japon | ASK
 none | fais une animation de l'année de 36 images | ACT render.animation frames=36 kind=year
 none | exporte la scène en gltf | ACT render.export format=gltf
 none | utilise l'aspect en lancer de rayons | ACT render.look mode=raytraced
@@ -74,14 +74,14 @@ none | annule la construction | ACT terrain.undo
 none | annule le dernier export | ACT terrain.undo
 none | refais la dernière commande | ACT terrain.redo
 none | ouvre la fenêtre des réglages | ACT terrain.settings
-none | donne-moi la météo de Kyoto | ACT env.weather place=Kyoto
+none | donne-moi la météo de Kyoto, Japon | ACT env.weather place=Kyoto, Japon
 none | quel est le climat ici | ACT env.weather
 none | rapport du site en texte | ACT env.report format=text
 none | le sol est-il acide ici | ACT env.soil
-none | aléas à Nairobi | ACT env.hazards place=Nairobi
+none | aléas à Nairobi, Kenya | ACT env.hazards place=Nairobi, Kenya
 none | quelles plantes aiment le sol sec et calcaire | ACT plants.suggest moisture=dry soil=alkaline
 none | plantes pour la mi-ombre en touffes | ACT plants.suggest light=part style=drifts
-none | dessine un jardin de 20 plantes pour les pollinisateurs à Utrecht | ACT plants.garden count=20 goal=Pollinators place=Utrecht
+none | dessine un jardin de 20 plantes pour les pollinisateurs à Utrecht, Pays-Bas | ACT plants.garden count=20 goal=Pollinators place=Utrecht, Pays-Bas
 none | fais un rendu en 3840 x 2160 en brouillon | ACT render.image height=2160 quality=draft width=3840
 none | fais un rendu vu d'en haut à midi | ACT render.image time=12:00 view=aerial
 none | fais un rendu panoramique | ACT render.image view=panorama
@@ -101,5 +101,5 @@ none | donne l'altitude ici | ACT terrain.probe
 none | cache les courbes | ACT terrain.layers group=contours visible=false
 none | montre les courbes | ACT terrain.layers group=contours visible=true
 none | rendu en 4K vu d'en haut à 15 h le 21 juin à Reykjavik | ACT render.image date=2026-06-21 place=Reykjavik time=15:00 view=aerial width=3840
-none | rapport du site pour Québec en métrique | ACT env.report place=Québec units=metric
+none | rapport du site pour Québec, Canada en métrique | ACT env.report place=Québec, Canada units=metric
 none | annule la dernière étape du terrain | ACT terrain.undo

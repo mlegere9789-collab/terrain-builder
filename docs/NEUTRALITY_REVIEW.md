@@ -19,14 +19,13 @@ a labelled example or test matrix: the rotating example places (Utrecht, Valpara
 
 | File | Words | Why it stays |
 |---|---|---|
-| `src/Terra.AnyPlace/AnyPlaceMessages.cs` | Netherlands, Utrecht | the example place of the "could not be understood" message (Utrecht), one of the rotating example places |
 | `src/Terra.AnyPlace/PlaceMatrix.cs` | Austin, Bern, France, Germany, Italy, Kyoto, Nairobi, Netherlands, Paris, Spain, Switzerland, Utrecht | the labelled test matrix of places: one row per city on every continent, never a default |
 | `src/Terra.AnyPlace/PlaceParser.cs` | Netherlands, Utrecht | documentation and error examples of the accepted spellings of a place (Utrecht, Netherlands) |
-| `src/Terra.City/Terra.City/SampleKit.cs` | Austin, EPSG:2154, France, IGN, Lambert | the labelled sample data of terra sample: invented files named by their test place, and one REAL COPC file of France that states no system, so the job beside it names Lambert-93 (EPSG:2154); written to a folder only when the person asks |
+| `src/Terra.City/Terra.City/SampleKit.cs` | Austin | the labelled sample data of terra sample: invented files named by their test place (the id us-austin of a city fixture); nothing of it is real data |
 | `src/Terra.City/Terra.City/CityFixtures.cs` | Austin, Berlin, Bern, EPSG:2056, EPSG:2154, EPSG:27700, France, Germany, Kyoto, Lyon, Nairobi, Netherlands, Paris, Switzerland, Tokyo, Utrecht, Valparaiso, Zurich | the labelled city fixtures of the city module tests (one place per continent, each with its own coordinate system) |
 | `src/Terra.Cli/EnvCli.cs` | Valparaiso | the usage example of terra env (--place "Valparaiso, Chile"), one of the rotating examples |
 | `src/Terra.Core/Terra.Core/EnvOptions.cs` | Kyoto, Nairobi, Valparaiso | documentation examples of the place and time-zone settings (Kyoto, Valparaiso, Africa/Nairobi) |
-| `src/Terra.Core/Terra.Core/FirstRun.cs` | Kyoto, Netherlands, Utrecht | the first-run hint that shows how to type a place (Utrecht, Kyoto): an example, not a default |
+| `src/Terra.Core/Terra.Core/FirstRun.cs` | Boston, Kyoto | the first-run hint that shows how to type a place (Boston, MA in English, Kyoto in French): an example, not a default |
 | `src/Terra.Core/Terra.Core/SunOptions.cs` | Zurich | the documentation example of an IANA time-zone name (Europe/Zurich) |
 | `src/Terra.Env/Terra.Env/EnvProviders.cs` | Kyoto | the example request of the place-search provider record (q=Kyoto) |
 | `src/Terra.Intent/Examples.cs` | Austin, Bern, Kyoto, Nairobi, Utrecht, Valparaiso | the example phrases of the natural-language layer, rotating over countries (Valparaiso, Nairobi, Bern, Kyoto, Austin, Utrecht) |
@@ -34,7 +33,7 @@ a labelled example or test matrix: the rotating example places (Utrecht, Valpara
 | `src/Terra.Sun/Terra.Sun/SunMessages.cs` | Zurich | the example of an IANA time-zone name in the message that asks for one (Europe/Zurich) |
 | `src/Terra.Sun/Terra.Sun/SunReport.cs` | Zurich | a documentation comment that shows the shape of the sun line with an IANA zone (Europe/Zurich) |
 | `src/Terra.Sun/Terra.Sun/ZoneInfo.cs` | Zurich | a documentation comment that names an IANA zone (Europe/Zurich) |
-| `src/Terra.AnyPlace/Data/gazetteer.txt` | 22 line(s) | the built-in place list (about 360 cities of every continent, with their countries); data, not a default |
+| `src/Terra.AnyPlace/Data/regions.txt` | 2 line(s) | the states, provinces and nations the place box understands (the lines of Georgia and Washington name a state and a country of the same name) |
 | `src/Terra.Figures/Terra.Figures.Manual.en.md` | 3 line(s) | the figures chapter: the rotating example places (Valparaiso, Nairobi, Kyoto, Bern, Austin, Utrecht) |
 | `src/Terra.Figures/Terra.Figures.Manual.fr.md` | 3 line(s) | the French figures chapter: the same lines |
 | `src/Terra.Flora/Terra.Flora.species.psv` | 1 line(s) | a species record whose common name contains a place word (London plane): a plant name, not a place |
@@ -66,8 +65,8 @@ a provider registry record, client, message or button of a data service that cov
 | `src/Terra.UI/Terra.UI/FindDataBlock.cs` | France, IGN | the IGN France download button of the data block, shown only inside France |
 | `src/Terra.AnyPlace/Data/providers.json` | 94 line(s) | the provider registry: one record per data service of a country (IGN among 128 providers), each with its own credit, licence and coverage |
 | `src/Terra.Core/Terra.SettingsCatalog.json` | 22 line(s) | the settings catalog: the IGN imagery settings (labelled France only) and the rotating examples of the tips |
-| `src/Terra.Core/Terra.Strings.Strings.en.json` | 56 line(s) | the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, and the rotating examples |
-| `src/Terra.Core/Terra.Strings.Strings.fr.json` | 57 line(s) | the French string table: the same lines as the English one, in French |
+| `src/Terra.Core/Terra.Strings.Strings.en.json` | 47 line(s) | the English string table: IGN (France) download and imagery texts, the examples of the place box, and the rotating examples |
+| `src/Terra.Core/Terra.Strings.Strings.fr.json` | 49 line(s) | the French string table: the same lines as the English one, in French |
 
 ### Class `recogniser`
 
@@ -125,7 +124,6 @@ a French-only feature or note that is clearly labelled as French (IGN69 notes, t
 |---|---|---|
 | `src/Terra.Cli/GeoCli.cs` | Lambert | terra lookup adds Lambert-93 only for a point inside metropolitan France |
 | `src/Terra.Core/Terra.Core/DatumNotes.cs` | EPSG:2154, France, IGN, Lambert, NGF, Paris, RGF93 | the long notes about IGN69/IGN78, RAF20 and Lambert-93 are written only for French heights or a French grid (IsFrenchDatum); every other place gets the generic notes |
-| `src/Terra.Core/Terra.Core/TutorialCatalog.cs` | EPSG:2154, Lambert, RGF93 | the tutorial entry for the REAL example (a villa in France): listed after the two synthetic ones, labelled real data, never the default |
 | `src/Terra.Geodesy/Terra.Geodesy/HeightHandling.cs` | France | the E342 texts name the national grids that come with Terra (RAF20, RAC23, IGN69, IGN78) beside the world geoid EGM96, and say which place each serves: that is what is true about them |
 | `src/Terra.Cli/CliHelp.cs` | Valparaiso | the usage lines: the examples rotate over places (Valparaiso) |
 | `src/Terra.Flora/Terra.Flora/KoppenMap.cs` | Valparaiso | a comment names a labelled test place of the map (Valparaiso is Csb; the old latitude guess said Cfa) |
@@ -134,10 +132,10 @@ a French-only feature or note that is clearly labelled as French (IGN69 notes, t
 | `src/Terra.Geodesy/Terra.Geodesy/HeightMethods.cs` | France, IGN, NGF | the list of height methods of a place names the two national grids that come with Terra (RAF20, RAC23) and their height systems; each is listed only for a place inside its country's outline |
 | `src/Terra.Geodesy/Terra.Geodesy/LocalHeightRegionData.cs` | France | the outlines (Natural Earth, public domain) of the two places where a national grid that comes with Terra is chosen by the place; generated by tools/geoid/gen_local_regions.py |
 | `src/Terra.Geodesy/Terra.Geodesy/LocalHeightRegions.cs` | France | the choice by place between the national grids that come with Terra and the world geoid; a comment names the country of the grid, which is chosen only inside its outline |
-| `src/Terra.Core/Terra.Manual.Manual.en.md` | 33 line(s) | the manual: the IGN download assistant and imagery sections (France only, optional), the French altitude example and the labelled villa tutorial |
+| `src/Terra.Core/Terra.Manual.Manual.en.md` | 36 line(s) | the manual: the IGN download assistant and imagery sections (France only, optional), the French altitude example and the examples of the place box (a city with its state, a postal code) |
 | `src/Terra.Core/Terra.Manual.Manual.fr.md` | 30 line(s) | the French manual: the same sections as the English one |
 | `src/Terra.Core/Terra.RELEASE_NOTES.fr.md` | 4 line(s) | the French release notes: the same lines |
-| `src/Terra.Core/Terra.RELEASE_NOTES.md` | 5 line(s) | the release notes name the neutrality work itself (no country default any more), the optional IGN services and the border places of the national height model (fix round T) |
+| `src/Terra.Core/Terra.RELEASE_NOTES.md` | 7 line(s) | the release notes name the neutrality work itself (no country default any more), the optional IGN services and the border places of the national height model (fix round T) |
 
 ### Class `synthetic`
 
@@ -207,4 +205,4 @@ QC-7 found that the error for tiles in different height systems (E202) named "IG
 
 ## Not in this list
 
-Places inside test code (`tests/`) are the labelled test matrices; the guard `NoPlace_*` reads only `src`. The data files of the places themselves (`gazetteer.txt`, `countries.txt`, `providers.json`) are records of the whole Earth, not defaults, and are in the resource table above.
+Places inside test code (`tests/`) are the labelled test matrices; the guard `NoPlace_*` reads only `src`. The data files of the places themselves (`gazetteer.txt.gz`, `countries.txt`, `providers.json`) are records of the whole Earth, not defaults, and are in the resource table above.

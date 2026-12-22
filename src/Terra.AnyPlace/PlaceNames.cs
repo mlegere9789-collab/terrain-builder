@@ -70,26 +70,56 @@ internal static class PlaceNames
 
 	public static IReadOnlyList<GazetteerPlace> Lookup(string text)
 	{
-		IReadOnlyList<GazetteerPlace> found = Lookup(text, false);
-		// a postal code beside the name ("Name, ST 12345") is not part of any name: when the text as typed names nothing, the words with a digit are left out
-		return found.Count > 0 || !(text ?? "").Any(char.IsDigit) ? found : Lookup(text, true);
+		bool qualified;
+		return Lookup(text, out qualified);
 	}
 
-	private static IReadOnlyList<GazetteerPlace> Lookup(string text, bool withoutDigitWords)
+	/// <summary>The places a typed name can mean, and whether the text said where (a state, a province, a nation, a country): a name with no such word is never resolved to one place of several.</summary>
+	public static IReadOnlyList<GazetteerPlace> Lookup(string text, out bool qualified)
 	{
+		IReadOnlyList<GazetteerPlace> found = Lookup(text, false, out qualified);
+		// a postal code beside the name ("Name, ST 12345") is not part of any name: when the text as typed names nothing, the words with a digit are left out
+		return found.Count > 0 || !(text ?? "").Any(char.IsDigit) ? found : Lookup(text, true, out qualified);
+	}
+
+	/// <summary>
+	/// Of several places that fit a name and a state or country, the one that is of a higher kind than every other (a city among villages and hamlets of the same name), or null when the highest kind has several places.
+	/// This is not a guess by size: a population is never looked at, only the kind of place, and two places of the highest kind are a list.
+	/// </summary>
+	public static GazetteerPlace OnlyOneOfTheHighestKind(IReadOnlyList<GazetteerPlace> found)
+	{
+		if (found.Count == 0)
+		{
+			return null;
+		}
+		int best = found.Min(p => p.Tier);
+		List<GazetteerPlace> top = found.Where(p => p.Tier == best).ToList();
+		return top.Count == 1 ? top[0] : null;
+	}
+
+	private static IReadOnlyList<GazetteerPlace> Lookup(string text, bool withoutDigitWords, out bool qualified)
+	{
+		qualified = false;
 		string t = Regex.Replace(text ?? "", @"\s*\(([^)]*)\)\s*$", ", $1", RegexOptions.CultureInvariant).Trim();
 		List<string> parts = t.Split(',').Select(p => string.Join(" ", Spaces.Split(p.Trim()).Where(w => w.Length > 0 && !(withoutDigitWords && w.Any(char.IsDigit))))).Where(p => p.Length > 0).ToList();
 		if (parts.Count == 0)
 		{
 			return new GazetteerPlace[0];
 		}
+		if (withoutDigitWords && parts.Count == 1 && parts[0].Replace(" ", "").Length < 3)
+		{
+			return new GazetteerPlace[0];   // "6100000 il": what is left of a code with no place is a country code, not a name
+		}
 		List<PlaceQualifier> typed = parts.Skip(1).Select(PlaceQualifier.Of).ToList();
-		return Search(parts[0], typed, MaxPeel);
+		bool used = false;
+		IReadOnlyList<GazetteerPlace> result = Search(parts[0], typed, MaxPeel, ref used);
+		qualified = used;
+		return result;
 	}
 
-	private static IReadOnlyList<GazetteerPlace> Search(string name, List<PlaceQualifier> quals, int canPeel)
+	private static IReadOnlyList<GazetteerPlace> Search(string name, List<PlaceQualifier> quals, int canPeel, ref bool used)
 	{
-		IReadOnlyList<GazetteerPlace> direct = Filter(name, quals);
+		IReadOnlyList<GazetteerPlace> direct = Filter(name, quals, ref used);
 		if (direct.Count > 0 || canPeel == 0)
 		{
 			return direct;
@@ -103,16 +133,18 @@ internal static class PlaceNames
 				continue;
 			}
 			List<PlaceQualifier> all = new List<PlaceQualifier>(quals) { q };
-			IReadOnlyList<GazetteerPlace> r = Search(string.Join(" ", words.Take(words.Length - take)), all, canPeel - 1);
+			bool inner = false;
+			IReadOnlyList<GazetteerPlace> r = Search(string.Join(" ", words.Take(words.Length - take)), all, canPeel - 1, ref inner);
 			if (r.Count > 0)
 			{
+				used = inner;
 				return r;
 			}
 		}
 		return new GazetteerPlace[0];
 	}
 
-	private static IReadOnlyList<GazetteerPlace> Filter(string name, List<PlaceQualifier> quals)
+	private static IReadOnlyList<GazetteerPlace> Filter(string name, List<PlaceQualifier> quals, ref bool used)
 	{
 		IReadOnlyList<GazetteerPlace> found = Gazetteer.Find(name);
 		if (found.Count == 0)
@@ -125,6 +157,7 @@ internal static class PlaceNames
 			// the only thing said about where it is, is something the list does not know: no guess
 			return new GazetteerPlace[0];
 		}
+		used = used || understood.Count > 0;
 		return found.Where(p => understood.All(q => q.Matches(p))).ToList();
 	}
 }

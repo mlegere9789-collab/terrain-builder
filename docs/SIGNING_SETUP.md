@@ -92,7 +92,7 @@ None of these services was tried by us: the text above is jsign's documentation,
 
 ### 4.5 Every time: press the button
 
-On the repository's page: **Actions** (top bar) > **Release package** (left list) > **Run workflow** (a grey button on the right) > in the box you may type a name for the Release you want, for example `v1.0.1` (leave it empty to only get the files) > the green **Run workflow** button.
+On the repository's page: **Actions** (top bar) > **Release package** (left list) > **Run workflow** (a grey button on the right) > in the box you may type a name for the Release you want, for example `v1.0.2` (leave it empty to only get the files) > the green **Run workflow** button.
 
 ### 4.6 What you will see
 
@@ -315,7 +315,7 @@ Aucun de ces services n'a été essayé par nous : le texte ci-dessus est la do
 
 ### 4.5 À chaque fois : appuyer sur le bouton
 
-Sur la page du dépôt : **Actions** (barre du haut) > **Release package** (liste de gauche) > **Run workflow** (bouton gris à droite) > dans la case vous pouvez taper un nom pour la Release voulue, par exemple `v1.0.1` (laissez vide pour n'avoir que les fichiers) > le bouton vert **Run workflow**.
+Sur la page du dépôt : **Actions** (barre du haut) > **Release package** (liste de gauche) > **Run workflow** (bouton gris à droite) > dans la case vous pouvez taper un nom pour la Release voulue, par exemple `v1.0.2` (laissez vide pour n'avoir que les fichiers) > le bouton vert **Run workflow**.
 
 ### 4.6 Ce que vous verrez
 

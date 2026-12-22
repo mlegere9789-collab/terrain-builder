@@ -211,7 +211,7 @@ public class PlaceParserTests
 		Assert.Equal(PlaceKind.PlusCode, f.Kind);
 		Assert.Equal(37.4221, f.Lat, 3);
 		Assert.Equal(-122.0841, f.Lon, 3);
-		PlaceFix g = P("CWC8+R9 San Jose, United States");
+		PlaceFix g = P("CWC8+R9 San Jose, California");
 		Assert.Equal(PlaceKind.PlusCode, g.Kind);
 		Assert.Equal(f.Lat, g.Lat, 6);
 		Assert.Equal(f.Lon, g.Lon, 6);
@@ -282,23 +282,23 @@ public class PlaceParserTests
 
 	[Theory]
 	[InlineData("Utrecht, Netherlands", "NL")]
-	[InlineData("utrecht", "NL")]
+	[InlineData("utrecht, nl", "NL")]
 	[InlineData("Utrecht Netherlands", "NL")]
 	[InlineData("Utrecht, Pays-Bas", "NL")]
 	[InlineData("Valparaiso, Chile", "CL")]
 	[InlineData("Valparaíso, Chili", "CL")]
 	[InlineData("Nairobi, Kenya", "KE")]
-	[InlineData("Nairobi", "KE")]
+	[InlineData("Nairobi, KE", "KE")]
 	[InlineData("Kyoto, Japan", "JP")]
 	[InlineData("Kioto, Japon", "JP")]
 	[InlineData("Bern, Switzerland", "CH")]
 	[InlineData("Berne, Suisse", "CH")]
 	[InlineData("Austin, Texas, USA", "US")]
 	[InlineData("Austin (Texas, United States)", "US")]
-	[InlineData("Londres", "GB")]
+	[InlineData("Londres, Royaume-Uni", "GB")]
 	[InlineData("Pékin, Chine", "CN")]
 	[InlineData("São Paulo, Brazil", "BR")]
-	[InlineData("Zürich", "CH")]
+	[InlineData("Zürich, Suisse", "CH")]
 	[InlineData("Tromso, Norway", "NO")]
 	[InlineData("Reykjavik, Iceland", "IS")]
 	public void PlaceNames(string text, string iso)
@@ -317,7 +317,8 @@ public class PlaceParserTests
 		Assert.Equal("E1410", e.Code);
 		Assert.True(PlaceParser.Choices("San José").Count >= 2);
 		PlaceFix g = P("San José, Costa Rica");
-		Assert.Empty(g.Warnings);
+		// one place of a higher kind than the others of the name: taken, and the person is told (never silently)
+		Assert.Equal("I1411", Assert.Single(g.Warnings).Code);
 		Assert.Equal("CR", g.Country);
 	}
 

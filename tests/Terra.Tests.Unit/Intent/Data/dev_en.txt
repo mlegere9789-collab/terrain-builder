@@ -91,14 +91,14 @@ none | set the sun to midnight on January 1 | ACT sun.set time=00:00 date=2026-0
 none | set the sun to 1:30 pm tomorrow | ACT sun.set time=13:30 date=2026-03-16
 none | set the sun to 12/25/2026 at 4 pm | ACT sun.set time=16:00 date=2026-12-25
 none | set the sun to 9:99 am | ASK
-none | when does the sun set in Bern on June 21 | ACT sun.query what=sunset date=2026-06-21 place=Bern
-none | what time does the sun rise in Nairobi today | ACT sun.query what=sunrise date=2026-03-15 place=Nairobi
-none | where is the sun at 3 pm on June 21 in Kyoto | ACT sun.query what=position time=15:00 date=2026-06-21 place=Kyoto
-none | how long is the day in Valparaiso on June 21 | ACT sun.query what=daylength date=2026-06-21 place=Valparaiso
+none | when does the sun set in Bern, Switzerland on June 21 | ACT sun.query what=sunset date=2026-06-21 place=Bern, Switzerland
+none | what time does the sun rise in Nairobi, Kenya today | ACT sun.query what=sunrise date=2026-03-15 place=Nairobi, Kenya
+none | where is the sun at 3 pm on June 21 in Kyoto, Japan | ACT sun.query what=position time=15:00 date=2026-06-21 place=Kyoto, Japan
+none | how long is the day in Valparaiso, Chile on June 21 | ACT sun.query what=daylength date=2026-06-21 place=Valparaiso, Chile
 lat=-30 | sun hours on the summer solstice | ACT sun.study kind=hours date=2026-12-21
-none | shadow study on June 21 in Austin | ACT sun.study kind=shadows date=2026-06-21 place=Austin
+none | shadow study on June 21 in Austin, TX | ACT sun.study kind=shadows date=2026-06-21 place=Austin, TX
 none | sun hours from 1 July to 31 July | ACT sun.study kind=hours date.from=2026-07-01 date.to=2026-07-31
-none | light series on the winter solstice in Kyoto | ACT sun.series date=2026-12-22 place=Kyoto
+none | light series on the winter solstice in Kyoto, Japan | ACT sun.series date=2026-12-22 place=Kyoto, Japan
 building | make the building 10 percent taller | ACT city.edit height.scale=1.1
 building | raise the height to 25 m | ACT city.edit height=25
 building | lower the building by 1 m | ACT city.edit height.add=-1
@@ -111,10 +111,10 @@ none | export the city as obj | ACT city.export format=obj
 none | export the buildings as CityJSON | ACT city.export format=cityjson
 none | show the report of the city | ACT city.report
 none | refresh the city | ACT city.update
-none | go to Austin | ACT place.locate place=Austin
-none | zoom to Nairobi | ACT place.locate place=Nairobi
+none | go to Austin, TX | ACT place.locate place=Austin, TX
+none | zoom to Nairobi, Kenya | ACT place.locate place=Nairobi, Kenya
 none | locate 35.01, 135.77 | ACT place.locate place=35.01, 135.77
-none | what imagery is available for Kyoto | ACT place.providers place=Kyoto what=imagery
+none | what imagery is available for Kyoto, Japan | ACT place.providers place=Kyoto, Japan what=imagery
 fence | align the selected post with the other posts | ACT geom.rotate_to_peers
 fence | line up this part with the rest | ACT geom.rotate_to_peers
 fence | rotate the part 10 degrees | ACT geom.rotate angle=10
@@ -174,7 +174,7 @@ none | add a dog but not a cat | ACT figure.add_animal species=Dog
 none | add a tree instead of a lawn | ASK flora.add_tree
 person | don't make her older | NOP
 person | make her older, not younger | ASK figure.edit
-none | go to Kyoto, then set the sun to 5 pm | ACT place.locate place=Kyoto && sun.set time=17:00
+none | go to Kyoto, Japan, then set the sun to 5 pm | ACT place.locate place=Kyoto, Japan && sun.set time=17:00
 none | add a woman and a man | ACT figure.add_person sex=Female && figure.add_person sex=Male
 none | add a man in a red hat | ASK figure.add_person
 fence | line the selected part up with the others | ACT geom.rotate_to_peers
@@ -184,7 +184,7 @@ fence | move it 1 ft north | ACT geom.move dy=0.3048
 none | list the available materials | ACT material.list
 none | make her older | ASK
 person | change the trousers | ASK figure.edit
-none | which dem providers cover Nairobi | ACT place.providers place=Nairobi what=dem
+none | which dem providers cover Nairobi, Kenya | ACT place.providers place=Nairobi, Kenya what=dem
 none | put sand on the water | ACT material.apply scope=water
 none | make all the glass mirror | ACT material.apply scope=glass
 none | forget about it | ACT meta.cancel

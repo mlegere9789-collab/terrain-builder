@@ -104,9 +104,10 @@ public sealed class ManualNotesAndStringsTests
 			Assert.True(sections.Count >= 10, lang + ": " + sections.Count);
 			Assert.All(sections, s => Assert.Matches(@"^\d+\.\d+\.\d+", s.Key));
 			var versions = ReleaseNotes.Versions(lang);
-			Assert.Equal(new[] { ProductInfo.Version, "1.0.0" }, versions.ToArray());
-			Assert.Contains("TerrainRenderImage", ReleaseNotes.ForVersion(ProductInfo.Version, lang));
-			Assert.Contains("TerrainCity", ReleaseNotes.ForVersion(ProductInfo.Version, lang));
+			Assert.Equal(new[] { ProductInfo.Version, "1.0.1", "1.0.0" }, versions.ToArray());
+			Assert.Contains("TerrainRenderImage", ReleaseNotes.ForVersion("1.0.1", lang));
+			Assert.Contains("TerrainCity", ReleaseNotes.ForVersion("1.0.1", lang));
+			Assert.Contains("Where?", ReleaseNotes.ForVersion(ProductInfo.Version, "en").Replace("Où ?", "Where?"));
 			Assert.DoesNotContain("TerrainCity", ReleaseNotes.ForVersion("1.0.0", lang));
 			Assert.DoesNotContain("TerrainRenderImage", ReleaseNotes.ForVersion("1.0.0", lang));
 		}

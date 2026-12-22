@@ -222,15 +222,15 @@ public class AnyPlaceGuardTests
 		}
 		Assert.Equal("any-place", Manual.Topics["TerrainLocate"]);
 		Assert.Equal("any-place", Manual.Topics["TerrainProviders"]);
-		int n = Gazetteer.All.Count;
-		Assert.InRange(n, 5000, 5400); // the manual says "about 5,200"
+		int n = Gazetteer.Count;
+		Assert.InRange(n, 4_500_000, 6_500_000); // the manual says "about 5 million"
 	}
 
 	[Fact]
 	public void EveryBundledDataFileMatchesItsRecordedHash()
 	{
 		string prov = File.ReadAllText(PlaceMatrixTests.RepoFile("docs", "PROVENANCE.md"), Encoding.UTF8);
-		foreach (string file in new[] { "providers.json", "countries.txt", "gazetteer.txt", "country_outlines.json.gz" })
+		foreach (string file in new[] { "providers.json", "countries.txt", "places.bin", "country_outlines.json.gz" })
 		{
 			string path = Src("Terra.AnyPlace", "Data", file);
 			string hash;

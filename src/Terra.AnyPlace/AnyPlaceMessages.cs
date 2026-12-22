@@ -27,7 +27,7 @@ public static class AnyPlaceMessages
 	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<GazetteerPlace> places)
 	{
 		const int Shown = PlaceParser.MaxChoices;
-		string list = string.Join(" | ", places.Take(Shown).Select(p => p.ToString()));
+		string list = string.Join(" | ", GazetteerPlace.ListLines(places.Take(Shown).ToList(), false));
 		if (places.Count > Shown)
 		{
 			list += " | ...";
@@ -45,6 +45,15 @@ public static class AnyPlaceMessages
 			list += " | ...";
 		}
 		return new Msg("E1410", Severity.Block, "Which one? The code \"" + typed + "\" is used in several countries.", list, "Type the country with the code, for example \"" + matches[0].Typed + " " + matches[0].Iso2 + "\".");
+	}
+
+	/// <summary>
+	/// Information, not a question: the name and the state or country fit several places, one of them of a higher kind than all the others (a city among villages and hamlets); it was taken, and the person is told
+	/// how many others there are and that a postal code is exact. A population is never looked at.
+	/// </summary>
+	public static Msg I1411(string chosen, int others)
+	{
+		return new Msg("I1411", Severity.Info, "Taken: " + chosen + " (the only one of its kind). " + others.ToString(CultureInfo.InvariantCulture) + " other places here have this name; a postal code names one exactly.", "", "");
 	}
 
 	/// <summary>More than one place has this name.</summary>
