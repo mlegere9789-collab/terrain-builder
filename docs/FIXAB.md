@@ -144,6 +144,13 @@ Owner request: "if MassGIS is not on the provider list, fix that, and for every 
 * The outlines are generalised to about 1 km (the same as the country outlines): a point within a kilometre of a state line can be given the neighbour; the area search lists both when the area touches both.
 * Hawaii and the territories have no NAVD88; the records say so.
 
+## What was run
+
+* Full unit suite (`dotnet test tests/Terra.Tests.Unit`, 8,794 tests): 8,786 passed, 4 skipped, **4 failed**, all four about how documents are classified for the package (a new shipped document, the round record, a name that looks like a command): fixed, and the affected classes (FixAB, AnyPlace, FixV, FixW, FixL, FixK, FixO, Global, Ux, Cli: 1,441 tests) then passed with 0 failures. The full suite was not run a second time after those four fixes (it takes 50 minutes on the shared machine).
+* `scripts/test-net48.sh` on the net48 builds of the libraries, filtered to the FixAB and AnyPlace tests: 390 passed.
+* Differential suite against the 1.0.0 binaries: red at first with five text lines (the manual and the release notes, which say new things about the provider lists); read, re-fingerprinted by `scripts/regen_differential.sh`, then green on the unmodified second run (see `tests/Terra.Tests.Differential/IntentionalDiffs.md`).
+* The Rhino layer was not run (never is here); step AP-14 of the verification list covers what only Rhino can show.
+
 ## What to run in Rhino
 
 Step AP-14 of `docs/RHINO_VERIFICATION.md` (and `.fr.md`).
