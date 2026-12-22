@@ -1,0 +1,78 @@
+# ISO2|code|name|aliases (; separated): the first-level regions the place box understands (US states and DC, Canadian provinces, Australian states, UK nations).
+# The US territories (PR, GU, VI, AS, MP) are countries of countries.txt. The code is the one the gazetteer lists in its region column.
+US|AL|Alabama|
+US|AK|Alaska|
+US|AZ|Arizona|
+US|AR|Arkansas|
+US|CA|California|Calif
+US|CO|Colorado|
+US|CT|Connecticut|Conn
+US|DE|Delaware|
+US|DC|District of Columbia|D.C.;Washington DC
+US|FL|Florida|Fla
+US|GA|Georgia|
+US|HI|Hawaii|
+US|ID|Idaho|
+US|IL|Illinois|Ill
+US|IN|Indiana|
+US|IA|Iowa|
+US|KS|Kansas|
+US|KY|Kentucky|
+US|LA|Louisiana|
+US|ME|Maine|
+US|MD|Maryland|
+US|MA|Massachusetts|Mass
+US|MI|Michigan|Mich
+US|MN|Minnesota|Minn
+US|MS|Mississippi|Miss
+US|MO|Missouri|
+US|MT|Montana|
+US|NE|Nebraska|
+US|NV|Nevada|
+US|NH|New Hampshire|
+US|NJ|New Jersey|
+US|NM|New Mexico|
+US|NY|New York|New York State
+US|NC|North Carolina|
+US|ND|North Dakota|
+US|OH|Ohio|
+US|OK|Oklahoma|Okla
+US|OR|Oregon|Ore
+US|PA|Pennsylvania|Penn
+US|RI|Rhode Island|
+US|SC|South Carolina|
+US|SD|South Dakota|
+US|TN|Tennessee|Tenn
+US|TX|Texas|
+US|UT|Utah|
+US|VT|Vermont|
+US|VA|Virginia|
+US|WA|Washington|Washington State
+US|WV|West Virginia|
+US|WI|Wisconsin|Wis
+US|WY|Wyoming|
+CA|AB|Alberta|
+CA|BC|British Columbia|
+CA|MB|Manitoba|
+CA|NB|New Brunswick|
+CA|NL|Newfoundland and Labrador|Newfoundland;NF;Labrador
+CA|NS|Nova Scotia|
+CA|ON|Ontario|
+CA|PE|Prince Edward Island|PEI
+CA|QC|Quebec|Québec;PQ
+CA|SK|Saskatchewan|
+CA|YT|Yukon|
+CA|NT|Northwest Territories|
+CA|NU|Nunavut|
+AU|ACT|Australian Capital Territory|
+AU|NSW|New South Wales|
+AU|NT|Northern Territory|
+AU|QLD|Queensland|
+AU|SA|South Australia|
+AU|TAS|Tasmania|
+AU|VIC|Victoria|
+AU|WA|Western Australia|
+GB|ENG|England|
+GB|SCT|Scotland|
+GB|WLS|Wales|
+GB|NIR|Northern Ireland|N. Ireland;Ulster

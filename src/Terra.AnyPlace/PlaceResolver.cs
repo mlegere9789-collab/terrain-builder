@@ -65,7 +65,7 @@ public static class PlaceResolver
 		}
 		if (found.Count == 0)
 		{
-			throw new TerraException(AnyPlaceMessages.E1041(text.Trim()));
+			throw new TerraException(AnyPlaceMessages.E1041(text.Trim(), searchedOnline: true));
 		}
 		List<PlaceFix> list = found.Select(FromGeoPlace).ToList();
 		List<Msg> warns = new List<Msg>();

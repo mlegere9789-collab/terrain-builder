@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace Terra.AnyPlace;
+
+/// <summary>
+/// What a person types after a city name ("MA", "Massachusetts", "uk", "New South Wales", "USA"): every country and every region the text can
+/// mean. A place satisfies it when it is in one of them, so "ma" is Massachusetts (a Boston in Morocco does not exist) and "ca" is California or Canada.
+/// </summary>
+internal sealed class PlaceQualifier
+{
+	public string Text { get; }
+
+	public IReadOnlyList<string> CountryCodes { get; }
+
+	public IReadOnlyList<Region> Regions { get; }
+
+	public bool Understood => CountryCodes.Count > 0 || Regions.Count > 0;
+
+	private PlaceQualifier(string text, IReadOnlyList<string> countries, IReadOnlyList<Region> regions)
+	{
+		Text = text;
+		CountryCodes = countries;
+		Regions = regions;
+	}
+
+	public static PlaceQualifier Of(string text)
+	{
+		Country c;
+		List<string> countries = new List<string>();
+		if (Countries.TryFind(text, out c))
+		{
+			countries.Add(c.Iso2);
+		}
+		return new PlaceQualifier(text, countries, AnyPlace.Regions.Lookup(text));
+	}
+
+	public bool Matches(GazetteerPlace p)
+	{
+		if (CountryCodes.Contains(p.Iso2, StringComparer.OrdinalIgnoreCase))
+		{
+			return true;
+		}
+		foreach (Region r in Regions)
+		{
+			if (string.Equals(r.Iso2, p.Iso2, StringComparison.OrdinalIgnoreCase) && string.Equals(r.Code, p.Region, StringComparison.OrdinalIgnoreCase))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+}
+
+/// <summary>
+/// Finds the places of the built-in list that a typed name can mean. "boston, ma", "Boston MA", "BOSTON,Massachusetts", "austin tx", "portland, or",
+/// "sydney nsw", "london, uk", "Boston, MA, USA" all name a city and where it is; the case, the spaces and the points do not matter.
+/// The answer is every place that fits, largest first: one place is an answer, several are a question for the person (never a guess).
+/// </summary>
+internal static class PlaceNames
+{
+	private static readonly Regex Spaces = new Regex(@"\s+", RegexOptions.CultureInvariant);
+
+	/// <summary>How many trailing words may be taken as a state or country: "Boston MA USA" is two, "Sydney New South Wales" one of three words.</summary>
+	private const int MaxPeel = 2;
+
+	private const int MaxWordsOfOne = 3;
+
+	public static IReadOnlyList<GazetteerPlace> Lookup(string text)
+	{
+		string t = Regex.Replace(text ?? "", @"\s*\(([^)]*)\)\s*$", ", $1", RegexOptions.CultureInvariant).Trim();
+		List<string> parts = t.Split(',').Select(p => p.Trim()).Where(p => p.Length > 0).ToList();
+		if (parts.Count == 0)
+		{
+			return new GazetteerPlace[0];
+		}
+		List<PlaceQualifier> typed = parts.Skip(1).Select(PlaceQualifier.Of).ToList();
+		return Search(parts[0], typed, MaxPeel);
+	}
+
+	private static IReadOnlyList<GazetteerPlace> Search(string name, List<PlaceQualifier> quals, int canPeel)
+	{
+		IReadOnlyList<GazetteerPlace> direct = Filter(name, quals);
+		if (direct.Count > 0 || canPeel == 0)
+		{
+			return direct;
+		}
+		string[] words = Spaces.Split(name.Trim());
+		for (int take = Math.Min(MaxWordsOfOne, words.Length - 1); take >= 1; take--)
+		{
+			PlaceQualifier q = PlaceQualifier.Of(string.Join(" ", words.Skip(words.Length - take)));
+			if (!q.Understood)
+			{
+				continue;
+			}
+			List<PlaceQualifier> all = new List<PlaceQualifier>(quals) { q };
+			IReadOnlyList<GazetteerPlace> r = Search(string.Join(" ", words.Take(words.Length - take)), all, canPeel - 1);
+			if (r.Count > 0)
+			{
+				return r;
+			}
+		}
+		return new GazetteerPlace[0];
+	}
+
+	private static IReadOnlyList<GazetteerPlace> Filter(string name, List<PlaceQualifier> quals)
+	{
+		IReadOnlyList<GazetteerPlace> found = Gazetteer.Find(name);
+		if (found.Count == 0)
+		{
+			return found;
+		}
+		List<PlaceQualifier> understood = quals.Where(q => q.Understood).ToList();
+		if (quals.Count > 0 && understood.Count == 0)
+		{
+			// the only thing said about where it is, is something the list does not know: no guess
+			return new GazetteerPlace[0];
+		}
+		return found.Where(p => understood.All(q => q.Matches(p))).ToList();
+	}
+}

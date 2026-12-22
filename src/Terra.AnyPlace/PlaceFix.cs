@@ -19,6 +19,25 @@ public enum PlaceKind
 	Online
 }
 
+/// <summary>One of several places a typed name can mean: the place, how to say it in full, and what to type to name exactly this one.</summary>
+public sealed class PlaceChoice
+{
+	public PlaceFix Fix { get; }
+
+	/// <summary>"Portland, Maine, United States".</summary>
+	public string Display { get; }
+
+	/// <summary>"Portland, ME".</summary>
+	public string Typed { get; }
+
+	public PlaceChoice(PlaceFix fix, string display, string typed)
+	{
+		Fix = fix;
+		Display = display;
+		Typed = typed;
+	}
+}
+
 /// <summary>A place on Earth (WGS 84 longitude/latitude) with how it was found and how exact it is.</summary>
 public sealed class PlaceFix
 {

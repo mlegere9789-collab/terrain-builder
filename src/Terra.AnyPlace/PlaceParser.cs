@@ -628,74 +628,41 @@ public static class PlaceParser
 		error = null;
 		string text = Regex.Replace(cleaned, @"\s*\(([^)]*)\)\s*$", ", $1", RegexOptions.CultureInvariant).Trim();
 		List<string> parts = text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).Where(p => p.Length > 0).ToList();
-		if (parts.Count == 0)
+		if (parts.Count == 0 || !parts.Any(p => p.Any(char.IsLetter)))
 		{
 			error = AnyPlaceMessages.E1040(original.Trim());
 			return false;
 		}
-		if (!parts.Any(p => p.Any(char.IsLetter)))
+		IReadOnlyList<GazetteerPlace> found = PlaceNames.Lookup(text);
+		if (found.Count == 0)
 		{
-			error = AnyPlaceMessages.E1040(original.Trim());
-			return false;
-		}
-		string name = parts[0];
-		string iso = null;
-		if (parts.Count >= 2)
-		{
-			Country c;
-			if (Countries.TryFind(parts[parts.Count - 1], out c))
-			{
-				iso = c.Iso2;
-			}
-			else if (parts.Count == 2 && Countries.TryFind(parts[1], out c))
-			{
-				iso = c.Iso2;
-			}
-		}
-		else
-		{
-			// "Utrecht Netherlands" without a comma: try the last word(s) as the country
-			string[] words = name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-			for (int take = Math.Min(3, words.Length - 1); take >= 1 && iso == null; take--)
-			{
-				string tail = string.Join(" ", words.Skip(words.Length - take));
-				Country c;
-				if (Countries.TryFind(tail, out c))
-				{
-					string head = string.Join(" ", words.Take(words.Length - take));
-					if (Gazetteer.Find(head, c.Iso2).Count > 0)
-					{
-						iso = c.Iso2;
-						name = head;
-					}
-				}
-			}
-		}
-		IReadOnlyList<GazetteerPlace> found = Gazetteer.Find(name, iso);
-		if (found.Count == 0 && iso != null)
-		{
-			// the named country has no such place in the built-in list
 			error = AnyPlaceMessages.E1041(original.Trim());
 			return false;
 		}
-		if (found.Count == 0)
+		if (found.Count > 1)
 		{
-			error = Gazetteer.Suggest(name, 1).Count > 0 ? AnyPlaceMessages.E1041(original.Trim() + " (" + string.Join(", ", Gazetteer.Suggest(name, 5).Select(p => p.Name + ", " + p.Iso2)) + ")") : AnyPlaceMessages.E1041(original.Trim());
+			// several places fit what was typed: the person chooses, nothing is guessed
+			error = AnyPlaceMessages.E1410(original.Trim(), found);
 			return false;
 		}
-		GazetteerPlace best = found[0];
-		List<PlaceFix> alts = found.Skip(1).Select(p => ToFix(p)).ToList();
-		List<Msg> warns = new List<Msg>();
-		if (alts.Count > 0 && iso == null)
-		{
-			warns.Add(AnyPlaceMessages.W1042(found.Count, best.Name + ", " + best.Iso2));
-		}
-		fix = ToFix(best).With(warns, alts);
+		fix = ToFix(found[0]);
 		return true;
+	}
+
+	/// <summary>The places a typed name can mean when it can mean several (largest first); empty when the text is a coordinate, names one place or no place.</summary>
+	public static IReadOnlyList<PlaceChoice> Choices(string text)
+	{
+		PlaceFix fix;
+		Msg error;
+		if (string.IsNullOrWhiteSpace(text) || TryParse(text, out fix, out error) || error.Code != "E1410")
+		{
+			return new PlaceChoice[0];
+		}
+		return PlaceNames.Lookup(Clean(text)).Select(p => new PlaceChoice(ToFix(p), p.DisplayName, p.TypedForm)).ToList();
 	}
 
 	internal static PlaceFix ToFix(GazetteerPlace p)
 	{
-		return new PlaceFix(p.Lat, p.Lon, PlaceKind.Gazetteer, p.Name + ", " + p.Iso2, p.Rank >= 4 ? 3000.0 : (p.Rank == 3 ? 1500.0 : 800.0), p.Iso2);
+		return new PlaceFix(p.Lat, p.Lon, PlaceKind.Gazetteer, p.Name + ", " + (p.Region.Length > 0 ? p.Region + ", " : "") + p.Iso2, p.Rank >= 4 ? 3000.0 : (p.Rank == 3 ? 1500.0 : 800.0), p.Iso2);
 	}
 }

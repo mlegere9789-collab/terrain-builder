@@ -12,10 +12,30 @@ public static class AnyPlaceMessages
 		return new Msg("E1040", Severity.Block, "The place or position could not be understood.", text, "Type a place such as \"Utrecht, Netherlands\", coordinates such as 52.0907, 5.1214, a UTM position such as 31U 500000 5770000, an MGRS grid reference or a plus code.");
 	}
 
-	/// <summary>The name is not in the built-in gazetteer.</summary>
-	public static Msg E1041(string name)
+	/// <summary>The name is not in the built-in list. Short on purpose: it is shown in the panel's Where? box.</summary>
+	public static Msg E1041(string name, bool searchedOnline = false)
 	{
-		return new Msg("E1041", Severity.Block, "This place is not in the built-in list of places.", name, "Add the country (\"Name, Country\"), type coordinates, or switch on the online place search.");
+		if (searchedOnline)
+		{
+			return new Msg("E1041", Severity.Block, "The place service does not know \"" + name + "\" either.", "", "Try \"City, Country\" or coordinates.");
+		}
+		return new Msg("E1041", Severity.Block, "I do not know \"" + name + "\" offline.", "", "Try \"City, Country\", coordinates, or tick Online place search (it sends only the name you typed to the place service).");
+	}
+
+	/// <summary>Several places of the built-in list fit what was typed: the person chooses (nothing is guessed).</summary>
+	public static Msg E1410(string typed, System.Collections.Generic.IReadOnlyList<GazetteerPlace> places)
+	{
+		const int Shown = 6;
+		System.Collections.Generic.List<string> lines = new System.Collections.Generic.List<string>();
+		for (int i = 0; i < places.Count && i < Shown; i++)
+		{
+			lines.Add(places[i].DisplayName + " (" + places[i].TypedForm + ")");
+		}
+		if (places.Count > Shown)
+		{
+			lines.Add("and " + (places.Count - Shown).ToString(CultureInfo.InvariantCulture) + " more");
+		}
+		return new Msg("E1410", Severity.Block, "Which one? Several places are called \"" + typed + "\".", string.Join("; ", lines), "Type the state or country too, for example \"" + places[0].TypedForm + "\".");
 	}
 
 	/// <summary>More than one place has this name.</summary>
