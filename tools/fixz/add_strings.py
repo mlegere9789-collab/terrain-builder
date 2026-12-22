@@ -20,7 +20,7 @@ add("data.ln.sidecar", "Companion file: read together with the data files, not e
 add("data.ln.checking", "Checking...", "Vérification...")
 add("data.ln.ok", "OK: {0}", "OK : {0}")
 add("data.ln.needcrs", "Needs a coordinate system ({0})", "Il faut un système de coordonnées ({0})")
-add("data.ln.needcrs.unknown", "Needs a coordinate system: the file names one that this plug-in does not know ({0})", "Il faut un système de coordonnées : le fichier en nomme un que le module ne connaît pas ({0})")
+add("data.ln.needcrs.unknown", "Needs a coordinate system: the file names one that this plug-in does not know ({0})", "Il faut un système de coordonnées : le fichier en nomme un que le plug-in ne connaît pas ({0})")
 add("data.ln.needcrs.next", "The file does not say which coordinate system its numbers are in. Press \"Set the coordinate system...\" for this line, or \"Use the same for all files\". \"Suggest from the data\" proposes the likely ones for you to confirm.", "Le fichier ne dit pas dans quel système ses nombres sont écrits. Appuyez sur « Choisir le système de coordonnées... » pour cette ligne, ou « Le même pour tous les fichiers ». « Proposer d'après les données » propose les plus probables, à confirmer.")
 add("data.ln.cannot", "Cannot be read: {0}", "Illisible : {0}")
 add("data.ln.note", "note: {0}", "remarque : {0}")
@@ -47,13 +47,13 @@ for k, en, fr in [
     ("other", "other file", "autre fichier")]:
     add("data.skip." + k, en, fr)
 add("data.skip.tile.next", "A map of tile outlines, not data: use it to find the tile names you need.", "Une carte des contours de dalles, pas des données : servez-vous-en pour trouver les noms de dalles dont vous avez besoin.")
-add("data.fail.cad.surface", "this CAD drawing holds 3D surfaces or points, which this plug-in does not read as elevation data", "ce dessin de CAO contient des surfaces ou des points 3D, que le module ne lit pas comme des altitudes")
+add("data.fail.cad.surface", "this CAD drawing holds 3D surfaces or points, which this plug-in does not read as elevation data", "ce dessin de CAO contient des surfaces ou des points 3D, que le plug-in ne lit pas comme des altitudes")
 add("data.fail.cad.surface.next", "Export the surface from the CAD program as GeoTIFF, LAS or LAZ and add that.", "Exportez la surface depuis le logiciel de CAO en GeoTIFF, LAS ou LAZ et ajoutez ce fichier.")
-add("data.fail.cad.binary", "this is a binary DXF drawing, which this plug-in does not read", "c'est un dessin DXF binaire, que le module ne lit pas")
+add("data.fail.cad.binary", "this is a binary DXF drawing, which this plug-in does not read", "c'est un dessin DXF binaire, que le plug-in ne lit pas")
 add("data.fail.cad.binary.next", "Export the data as GeoTIFF, LAS or LAZ and add that.", "Exportez les données en GeoTIFF, LAS ou LAZ et ajoutez ce fichier.")
-add("data.fail.shapefile.points", "this shapefile holds points, which this plug-in does not read as elevation data", "ce shapefile contient des points, que le module ne lit pas comme des altitudes")
+add("data.fail.shapefile.points", "this shapefile holds points, which this plug-in does not read as elevation data", "ce shapefile contient des points, que le plug-in ne lit pas comme des altitudes")
 add("data.fail.shapefile.points.next", "Export the points as LAS, LAZ or a text file with x, y, z columns and add that.", "Exportez les points en LAS, LAZ ou en fichier texte à colonnes x, y, z et ajoutez ce fichier.")
-add("data.fail.archive.unopened", "this archive format is not opened by the plug-in", "ce format d'archive n'est pas ouvert par le module")
+add("data.fail.archive.unopened", "this archive format is not opened by the plug-in", "ce format d'archive n'est pas ouvert par le plug-in")
 add("data.fail.archive.unopened.next", "Extract it with a program of yours (7-Zip, for example) and add the folder, or use a ZIP archive.", "Extrayez-le avec un programme à vous (7-Zip, par exemple) et ajoutez le dossier, ou utilisez une archive ZIP.")
 # the status sentence, counted from the lines
 add("data.sum2.checking", "{0} being checked", "{0} en cours de vérification")
@@ -76,11 +76,11 @@ add("data.sum2.onlymaps.many", "No elevation or LiDAR data in these {0} files. T
 add("data.sum2.onlyother.one", "No elevation or LiDAR data in this file. It is not elevation data.", "Aucune donnée d'altitude ou LiDAR dans ce fichier. Ce ne sont pas des altitudes.")
 add("data.sum2.onlyother.many", "No elevation or LiDAR data in these {0} files. They are not elevation data.", "Aucune donnée d'altitude ou LiDAR dans ces {0} fichiers. Ce ne sont pas des altitudes.")
 add("data.sum2.lidarindex", "For the LiDAR index: it shows which LiDAR tiles cover which area; use Find data for my place... to get the LiDAR itself.", "Pour l'index LiDAR : il montre quelles dalles LiDAR couvrent quelle zone ; utilisez Chercher des données pour mon lieu... pour obtenir le LiDAR lui-même.")
-add("data.fail.cad.contours", "this CAD drawing holds contour lines or 3D lines, which this plug-in does not turn into a terrain", "ce dessin de CAO contient des courbes de niveau ou des lignes 3D, que le module ne transforme pas en terrain")
+add("data.fail.cad.contours", "this CAD drawing holds contour lines or 3D lines, which this plug-in does not turn into a terrain", "ce dessin de CAO contient des courbes de niveau ou des lignes 3D, que le plug-in ne transforme pas en terrain")
 add("data.fail.cad.contours.next", "Export the surface they describe as GeoTIFF, LAS or LAZ and add that. Lines saved as a shapefile or GeoJSON can be added as break lines (setting Break lines) beside real elevation data.", "Exportez la surface qu'elles décrivent en GeoTIFF, LAS ou LAZ et ajoutez ce fichier. Des lignes enregistrées en shapefile ou GeoJSON peuvent servir de lignes de rupture (réglage Lignes de rupture) à côté de vraies données d'altitude.")
-add("data.fail.shapefile.lines3d", "this shapefile holds 3D lines (contours); the plug-in uses such lines as break lines, not as terrain data", "ce shapefile contient des lignes 3D (courbes de niveau) ; le module les utilise comme lignes de rupture, pas comme données de terrain")
+add("data.fail.shapefile.lines3d", "this shapefile holds 3D lines (contours); the plug-in uses such lines as break lines, not as terrain data", "ce shapefile contient des lignes 3D (courbes de niveau) ; le plug-in les utilise comme lignes de rupture, pas comme données de terrain")
 add("data.fail.shapefile.lines3d.next", "Add it as break lines (setting Break lines) together with real elevation data (LiDAR or a grid), or export the surface as GeoTIFF, LAS or LAZ.", "Ajoutez-le comme lignes de rupture (réglage Lignes de rupture) avec de vraies données d'altitude (LiDAR ou grille), ou exportez la surface en GeoTIFF, LAS ou LAZ.")
-add("data.fail.geojson.elevation", "this GeoJSON file holds lines or points with heights, which this plug-in does not read as terrain data", "ce fichier GeoJSON contient des lignes ou des points avec altitudes, que le module ne lit pas comme données de terrain")
+add("data.fail.geojson.elevation", "this GeoJSON file holds lines or points with heights, which this plug-in does not read as terrain data", "ce fichier GeoJSON contient des lignes ou des points avec altitudes, que le plug-in ne lit pas comme données de terrain")
 add("data.fail.geojson.elevation.next", "Export the points as LAS, LAZ or a text file with x, y, z columns and add that; lines can be added as break lines (setting Break lines).", "Exportez les points en LAS, LAZ ou en fichier texte à colonnes x, y, z et ajoutez ce fichier ; les lignes peuvent servir de lignes de rupture (réglage Lignes de rupture).")
 
 add("data.mixed", "These files are in different coordinate systems and cannot make one terrain (files per system: {0}). Build each system as its own model: keep the files of one system (the button next to this line) and add the others in a second model.", "Ces fichiers sont dans des systèmes de coordonnées différents et ne peuvent pas faire un seul terrain (fichiers par système : {0}). Construisez chaque système dans son propre modèle : gardez les fichiers d'un seul système (le bouton à côté) et ajoutez les autres dans un second modèle.")
@@ -101,7 +101,7 @@ add("data.btn.remove.tip", "Take the selected file out of the list (the file its
 add("data.reading", "Reading {0} files...", "Lecture de {0} fichiers...")
 add("data.reading.one", "Reading 1 file...", "Lecture de 1 fichier...")
 add("data.crs.named", "Coordinate system named for {0} file(s): {1}", "Système de coordonnées indiqué pour {0} fichier(s) : {1}")
-add("data.crs.unknown", "{0} is not a coordinate system this plug-in knows; nothing was changed.", "{0} n'est pas un système de coordonnées connu du module ; rien n'a été changé.")
+add("data.crs.unknown", "{0} is not a coordinate system this plug-in knows; nothing was changed.", "{0} n'est pas un système de coordonnées connu du plug-in ; rien n'a été changé.")
 add("data.setall.none", "No file needs a coordinate system.", "Aucun fichier n'a besoin d'un système de coordonnées.")
 add("data.keep.done", "Kept {0} file(s) of the system {1}; {2} file(s) of other systems were taken out of the list.", "{0} fichier(s) du système {1} gardé(s) ; {2} fichier(s) d'autres systèmes retiré(s) de la liste.")
 add("data.intake.failed", "A file could not be shown ({0}); the others were read.", "Un fichier n'a pas pu être affiché ({0}) ; les autres ont été lus.")
@@ -136,7 +136,9 @@ add("heights.m", "Metres above sea level", "Mètres au-dessus du niveau de la me
 add("heights.usft", "US survey feet", "Pieds US (survey)")
 add("heights.ft", "International feet", "Pieds internationaux")
 add("heights.ellipsoidal", "Ellipsoidal heights, in metres (GPS heights, not above sea level)", "Hauteurs ellipsoïdales, en mètres (hauteurs GPS, pas au-dessus du niveau de la mer)")
-add("audit.plain.A-00.what", "Lists every file or folder you added and what the plug-in made of it: usable, waiting for a coordinate system, or skipped because it is not elevation data.", "Liste chaque fichier ou dossier ajouté et ce que le module en a fait : utilisable, en attente d'un système de coordonnées, ou ignoré car ce ne sont pas des altitudes.")
+add("audit.plain.A-00.what", "Lists every file or folder you added and what the plug-in made of it: usable, waiting for a coordinate system, or skipped because it is not elevation data.", "Liste chaque fichier ou dossier ajouté et ce que le plug-in en a fait : utilisable, en attente d'un système de coordonnées, ou ignoré car ce ne sont pas des altitudes.")
+
+add("data.check.file", "File: {0}", "Fichier : {0}")
 
 # ---- END OF ENTRIES
 def apply(path, idx):

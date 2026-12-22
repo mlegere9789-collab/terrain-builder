@@ -5504,5 +5504,6 @@
  "heights.usft": "US survey feet",
  "heights.ft": "International feet",
  "heights.ellipsoidal": "Ellipsoidal heights, in metres (GPS heights, not above sea level)",
- "audit.plain.A-00.what": "Lists every file or folder you added and what the plug-in made of it: usable, waiting for a coordinate system, or skipped because it is not elevation data."
+ "audit.plain.A-00.what": "Lists every file or folder you added and what the plug-in made of it: usable, waiting for a coordinate system, or skipped because it is not elevation data.",
+ "data.check.file": "File: {0}"
 }

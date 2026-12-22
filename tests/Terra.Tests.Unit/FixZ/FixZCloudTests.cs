@@ -228,4 +228,27 @@ public sealed class FixZCloudTests
 		}
 		finally { Directory.Delete(dir, true); }
 	}
+
+	[Fact]
+	public void AHeaderWithAZeroScale_IsALineThatSaysWhy_NotACrashOrASilentEmptyFile()
+	{
+		string dir = ZKit.TempDir();
+		try
+		{
+			string path = Path.Combine(dir, "zeroscale.las");
+			File.Copy(ZKit.Cloud("geokeys_2249_las12_fmt1.las"), path);
+			using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.ReadWrite))
+			{
+				fs.Seek(131, SeekOrigin.Begin);
+				fs.Write(BitConverter.GetBytes(0.0), 0, 8);
+			}
+			DataFileInfo f = ZKit.Facts(path);
+			DataLine line = DataLines.One(f, false);
+			Assert.NotEqual(DataLineStatus.Ok, line.Status);
+			Assert.False(string.IsNullOrWhiteSpace(line.Text));
+			Assert.Equal(DataLineStatus.Cannot, line.Status);
+			Assert.StartsWith("Cannot be read: ", line.Text);
+		}
+		finally { Directory.Delete(dir, true); }
+	}
 }

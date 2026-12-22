@@ -101,6 +101,10 @@ public static class IngestNotes
 		{
 			return m.Groups[1].Value + (m.Groups[2].Value == "used" ? " inutilisable : " : " illisible : ") + m.Groups[3].Value;
 		}
+		if (FileSniff.ReasonOf(note).Length > 0)
+		{
+			return FileSniff.NoteFr(note);
+		}
 		return note;
 	}
 
@@ -123,6 +127,10 @@ public static class IngestNotes
 			return "Annexe";
 		case InputKind.WorldFile:
 			return "Géoréf.";
+		case InputKind.TileIndex:
+			return "Index";
+		case InputKind.Document:
+			return "Document";
 		default:
 			return "Autre";
 		}

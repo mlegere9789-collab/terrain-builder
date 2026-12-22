@@ -4171,7 +4171,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			return;
 		}
-		List<AuditItem> rows = DataLines.CheckLines(lines, Loc.French).Select(((string Id, string Status, string Name, string Text) c) => new AuditItem(c.Id, "File: " + c.Name, c.Status, c.Text)).ToList();
+		List<AuditItem> rows = DataLines.CheckLines(lines, Loc.French).Select(((string Id, string Status, string Name, string Text) c) => new AuditItem(c.Id, Loc.F("data.check.file", c.Name), c.Status, c.Text)).ToList();
 		_auditList.Fill(rows, _r.Job.Audit.WarnPolicy, (AuditItem i) => false, _handled);
 		_auditListQuick.Fill(rows, _r.Job.Audit.WarnPolicy, (AuditItem i) => false, _handled);
 		UpdateAuditLines();

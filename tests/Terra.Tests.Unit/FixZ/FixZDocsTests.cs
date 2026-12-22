@@ -53,7 +53,7 @@ public sealed class FixZDocsTests
 		{
 			Assert.Contains(must, en);
 		}
-		foreach (string must in new[] { "Proposer d'après les données", "Détails de la vérification", "Garder seulement les fichiers de ce système" })
+		foreach (string must in new[] { "Proposer d'après les données", "Détails du contrôle", "Garder seulement les fichiers de ce système" })
 		{
 			Assert.Contains(must, fr);
 		}

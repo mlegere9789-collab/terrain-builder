@@ -167,6 +167,15 @@ public sealed class LasHeader
 		{
 			throw new TerraException(Messages.E110($"LAS version {num}.{num2}", name));
 		}
+		// a scale of zero (or no number) puts every point on the offset: the file would look like a single spot (FixZ)
+		foreach (int at in new[] { 131, 139, 147 })
+		{
+			double scale = D(h, at);
+			if (scale == 0.0 || double.IsNaN(scale) || double.IsInfinity(scale))
+			{
+				throw new TerraException(Messages.E110("a header whose scale is zero or not a number (every point would land on one spot)", name));
+			}
+		}
 		ref ReadOnlySpan<byte> reference = ref h;
 		int num3 = BinaryPrimitives.ReadUInt16LittleEndian(reference.Slice(94, reference.Length - 94));
 		int num4;

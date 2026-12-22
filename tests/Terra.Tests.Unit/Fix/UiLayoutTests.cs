@@ -70,7 +70,7 @@ public class UiLayoutTests
 
 	private static readonly string[] DialogFiles =
 	{
-		"IntentDialog", "EnvDialog", "FigureDialog", "PlantsDialog", "MaterialDialog", "SunDialog", "FloraDialog", "TerrainWizard", "RenderDialog", "RampEditorDialog", "BlockDialog", "ResultDialog", "CityDialog", "SettingsDialog", "PlaceDialog",
+		"IntentDialog", "EnvDialog", "FigureDialog", "PlantsDialog", "MaterialDialog", "SunDialog", "FloraDialog", "TerrainWizard", "RenderDialog", "RampEditorDialog", "BlockDialog", "ResultDialog", "CityDialog", "SettingsDialog", "PlaceDialog", "CrsChooserDialog",
 	};
 
 	private static string Dialog(string name) => SourceTree.Code(SourceTree.Path_("src/Terra.UI/Terra.UI/" + name + ".cs"));

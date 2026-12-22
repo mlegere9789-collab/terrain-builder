@@ -9,12 +9,12 @@ namespace Terra.AnyPlace;
 
 /// <summary>One line of the list of the coordinate-system chooser: the code, the name, the unit of the plan coordinates and where it is used.</summary>
 /// <param name="Id">"EPSG:2249".</param>
-/// <param name="Name">"NAD83 / Massachusetts Mainland (ftUS)".</param>
+/// <param name="Name">"WGS 84 / UTM zone 31N".</param>
 /// <param name="UnitId">"m", "usft", "ft" or "other" ("" for a geographic system, which has no length unit).</param>
 /// <param name="ContainsPlace">True when a place was given and lies in the area of use of the system.</param>
 public sealed record CrsFound(string Id, string Name, string UnitId, bool ContainsPlace)
 {
-	/// <summary>"EPSG:2249  NAD83 / Massachusetts Mainland (ftUS)  -  US survey feet".</summary>
+	/// <summary>"EPSG:32631  WGS 84 / UTM zone 31N  -  metres".</summary>
 	public string Label(bool french)
 	{
 		string unit = UnitId.Length == 0 ? (french ? "degrés" : "degrees") : CrsSuggestion.UnitWords(UnitId, french);
@@ -23,7 +23,7 @@ public sealed record CrsFound(string Id, string Name, string UnitId, bool Contai
 }
 
 /// <summary>
-/// The search box of "Set the coordinate system..." (FixZ): by name, EPSG code, country, state or zone ("Massachusetts", "UTM 19N", "Netherlands", "EPSG:2249", "Chile UTM"), with the unit of every system stated, the
+/// The search box of "Set the coordinate system..." (FixZ): by name, EPSG code, country, state or zone ("UTM 19N", "EPSG:32631", "a state", "a country and a zone"), with the unit of every system stated, the
 /// systems that cover the place first. The registry gives names and areas of use; countries come from the outlines of <see cref="CountryLocator"/>; nothing is specific to a country.
 /// </summary>
 public static class CrsSearch
@@ -135,7 +135,7 @@ public static class CrsSearch
 		string[] words = typed.Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
 		if (words.Length > 0 && FindCountry(words, out Country country, out string[] rest))
 		{
-			// words beside the country narrow the list ("Kenya UTM 37S"); the country alone lists the systems made for it
+			// words beside the country narrow the list ("a country and a zone"); the country alone lists the systems made for it
 			IEnumerable<string> ids = rest.Length == 0 ? SystemsOf(country, ct) : SystemsCovering(country, ct);
 			IEnumerable<CrsListItem> fromCountry = ids.Select(id => CrsRegistry.TryGet(id, out ICrs c) ? new CrsListItem(c.Id, CrsChoices.Label(c.Id, c.Name)) : null!).Where(x => x != null);
 			if (rest.Length > 0)

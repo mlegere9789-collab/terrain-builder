@@ -8480,7 +8480,8 @@
    "feature": "A header that states no extent, or a wrong one, no longer makes the file look empty for the area: the extent is measured from the points",
    "tests": [
     "Terra.Tests.FixZ.FixZCloudTests.AHeaderThatStatesNoBounds_IsMeasuredFromThePoints_NotShownAtTheOrigin",
-    "Terra.Tests.FixZ.FixZCloudTests.AHeaderWhoseBoundsAreWrongButNotEmpty_DoesNotMakeTheFileLookEmptyForTheArea"
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderWhoseBoundsAreWrongButNotEmpty_DoesNotMakeTheFileLookEmptyForTheArea",
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderWithAZeroScale_IsALineThatSaysWhy_NotACrashOrASilentEmptyFile"
    ]
   },
   {
@@ -8507,6 +8508,7 @@
    "module": "FIX-Z",
    "feature": "Suggest from the data: the registry systems in which the numbers land inside their area of use and within 100 km of the place, nearest first, with the unit; any place on Earth; never applied silently",
    "tests": [
+    "Terra.Tests.FixZ.FixZSuggestTests.WithThePlaceGiven_TheRightSystemIsAmongTheFirstFive_WithItsUnit",
     "Terra.Tests.FixZ.FixZSuggestTests.NumbersInFeetAreNotSuggestedAsMetres_AndTheOtherWayRound",
     "Terra.Tests.FixZ.FixZSuggestTests.ANearbyButWrongPlace_DoesNotSuggestASystemThatLandsFarAway",
     "Terra.Tests.FixZ.FixZSuggestTests.WithoutAPlace_TheSuggestionsStillLandInsideTheirOwnAreaOfUse_AndSaySoByHavingNoDistance",

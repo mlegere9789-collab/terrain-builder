@@ -44,7 +44,7 @@ public sealed record DataFileInfo
 	/// <summary>"LAZ 1.4 point cloud", "GeoTIFF grid" ...: what the file is, in English words (FixZ).</summary>
 	public string Format { get; init; } = "";
 
-	/// <summary>The name of the file's own coordinate system, or of the one the person named ("NAD83 / Massachusetts Mainland (ftUS)").</summary>
+	/// <summary>The name of the file's own coordinate system, or of the one the person named ("WGS 84 / UTM zone 31N").</summary>
 	public string CrsName { get; init; } = "";
 
 	/// <summary>True when the file states no coordinate system and none was named: it cannot be used until one is (FixZ).</summary>

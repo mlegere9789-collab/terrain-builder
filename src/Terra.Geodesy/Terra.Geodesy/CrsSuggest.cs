@@ -10,17 +10,17 @@ namespace Terra.Geodesy;
 /// One coordinate system the numbers of a file might be in (FixZ). It is a SUGGESTION: the wizard shows it, says so, and applies nothing until the person confirms it.
 /// </summary>
 /// <param name="Id">"EPSG:2249".</param>
-/// <param name="Name">"NAD83 / Massachusetts Mainland (ftUS)".</param>
+/// <param name="Name">"WGS 84 / UTM zone 31N".</param>
 /// <param name="UnitId">The unit of the plan coordinates: "m", "usft", "ft" or "other".</param>
 /// <param name="CentreLon">Longitude of the middle of the data if the numbers are in this system.</param>
 /// <param name="CentreLat">Latitude of the middle of the data if the numbers are in this system.</param>
 /// <param name="DistanceKm">Distance from the place that was given to that middle (NaN without a place).</param>
 /// <param name="AreaDegrees2">Size of the area of use in square degrees (smaller = a more specific system).</param>
 /// <param name="PlaceMatched">True when a place was given and the middle of the data lies within the radius of it.</param>
-/// <param name="Alternatives">The systems of the same projection on another datum (they put the data within about a kilometre of this one, so they are one answer for the person): "EPSG:6492  NAD83(2011) / Massachusetts Mainland (ftUS)".</param>
+/// <param name="Alternatives">The systems of the same projection on another datum (they put the data within about a kilometre of this one, so they are one answer for the person): "EPSG:32731  WGS 84 / UTM zone 31S".</param>
 public sealed record CrsSuggestion(string Id, string Name, string UnitId, double CentreLon, double CentreLat, double DistanceKm, double AreaDegrees2, bool PlaceMatched, IReadOnlyList<string>? Alternatives = null)
 {
-	/// <summary>"EPSG:2249  NAD83 / Massachusetts Mainland (ftUS)  (US survey feet)".</summary>
+	/// <summary>"EPSG:32631  WGS 84 / UTM zone 31N  (metres)".</summary>
 	public string Label(bool french)
 	{
 		return Id + "  " + Name + "  (" + UnitWords(UnitId, french) + ")";

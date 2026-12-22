@@ -65,6 +65,37 @@ public static class FileSniff
 		[Reasons.Elevation3dGeoJson] = "GeoJSON lines or points with heights that cannot be used as terrain"
 	};
 
+	private static readonly Dictionary<string, string> NotesFr = new Dictionary<string, string>(StringComparer.Ordinal)
+	{
+		[Reasons.TileIndexDxf] = "index de dalles (DXF) : une carte de contours de dalles, pas des données",
+		[Reasons.TileIndexShp] = "index de dalles (shapefile) : une carte de contours de dalles, pas des données",
+		[Reasons.TileIndexGeoJson] = "index de dalles (GeoJSON) : une carte de contours de dalles, pas des données",
+		[Reasons.TileIndexKml] = "index de dalles (KML) : une carte de contours de dalles, pas des données",
+		[Reasons.ShapefilePart] = "élément d'un shapefile (carte de contours), pas des données",
+		[Reasons.MapFeatures] = "objets de carte (lignes ou points), pas des altitudes",
+		[Reasons.Readme] = "notes texte, pas des données",
+		[Reasons.Metadata] = "métadonnées (XML), pas des données",
+		[Reasons.Report] = "document ou rapport, pas des données",
+		[Reasons.Table] = "tableau de valeurs qui n'est pas un nuage de points, pas des données",
+		[Reasons.Html] = "page web, pas des données",
+		[Reasons.SystemFile] = "fichier système, pas des données",
+		[Reasons.CadSurface] = "dessin de CAO avec des surfaces ou des points 3D inutilisable tel quel",
+		[Reasons.CadBinary] = "dessin de CAO binaire inutilisable tel quel",
+		[Reasons.PointShapefile] = "shapefile de points inutilisable tel quel",
+		[Reasons.Archive] = "archive qui n'a pas été ouverte",
+		[Reasons.GisProject] = "fichier de projet cartographique, pas des données",
+		[Reasons.CadContours] = "dessin de CAO avec des courbes de niveau ou des lignes 3D inutilisable comme terrain",
+		[Reasons.Lines3dShapefile] = "shapefile de lignes 3D (courbes de niveau) utilisable seulement comme lignes de rupture",
+		[Reasons.Elevation3dGeoJson] = "lignes ou points GeoJSON avec altitudes inutilisables comme terrain"
+	};
+
+	/// <summary>The French note that goes with an English one of this class, or the English note itself when it is not one of them.</summary>
+	public static string NoteFr(string note)
+	{
+		string reason = ReasonOf(note);
+		return reason.Length > 0 && NotesFr.TryGetValue(reason, out string fr) ? fr : note;
+	}
+
 	/// <summary>The English note of a reason code, or "" for an unknown code.</summary>
 	public static string NoteOf(string reason)
 	{

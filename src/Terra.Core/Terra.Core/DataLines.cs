@@ -26,7 +26,7 @@ public enum DataLineStatus
 /// <param name="Path">The file.</param>
 /// <param name="FileName">The name that is shown.</param>
 /// <param name="Status">Ok, NeedsCrs, Cannot, Skipped ...</param>
-/// <param name="Text">The line: "OK: LAZ 1.4 point cloud, 200,000 points, CRS NAD83 / Massachusetts Mainland (ftUS)".</param>
+/// <param name="Text">The line: "OK: LAZ 1.4 point cloud, 200,000 points, CRS WGS 84 / UTM zone 31N".</param>
 /// <param name="NextStep">What to do for this file ("" when nothing).</param>
 /// <param name="CanSetCrs">True when the line offers "Set the coordinate system...".</param>
 /// <param name="Reason">For a skipped file, why ("tileindex.dxf" ...).</param>
