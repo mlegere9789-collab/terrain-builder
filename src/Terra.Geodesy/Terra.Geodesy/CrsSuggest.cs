@@ -17,7 +17,8 @@ namespace Terra.Geodesy;
 /// <param name="DistanceKm">Distance from the place that was given to that middle (NaN without a place).</param>
 /// <param name="AreaDegrees2">Size of the area of use in square degrees (smaller = a more specific system).</param>
 /// <param name="PlaceMatched">True when a place was given and the middle of the data lies within the radius of it.</param>
-public sealed record CrsSuggestion(string Id, string Name, string UnitId, double CentreLon, double CentreLat, double DistanceKm, double AreaDegrees2, bool PlaceMatched)
+/// <param name="Alternatives">The systems of the same projection on another datum (they put the data within about a kilometre of this one, so they are one answer for the person): "EPSG:6492  NAD83(2011) / Massachusetts Mainland (ftUS)".</param>
+public sealed record CrsSuggestion(string Id, string Name, string UnitId, double CentreLon, double CentreLat, double DistanceKm, double AreaDegrees2, bool PlaceMatched, IReadOnlyList<string>? Alternatives = null)
 {
 	/// <summary>"EPSG:2249  NAD83 / Massachusetts Mainland (ftUS)  (US survey feet)".</summary>
 	public string Label(bool french)
@@ -187,10 +188,39 @@ public static class CrsSuggest
 			}
 			found.Add(new CrsSuggestion(info.Id, info.Name, UnitOf(projected.UnitToMetre), centre[0], centre[1], dist, AreaSize(area), hasPlace));
 		}
-		IEnumerable<CrsSuggestion> ordered = hasPlace
-			? found.OrderBy(s => Math.Round(s.DistanceKm / 2.0)).ThenBy(s => s.AreaDegrees2).ThenBy(s => CodeNumber(s.Id))
+		// the same projection on several datums (WGS 84, SIRGAS, PSAD56 ... of one UTM zone) is one answer, not five: the systems that put the data at the same spot are grouped under the nearest of them
+		IEnumerable<CrsSuggestion> sorted = hasPlace
+			? found.OrderBy(s => Math.Round(s.DistanceKm * 2.0)).ThenByDescending(s => s.AreaDegrees2).ThenBy(s => CodeNumber(s.Id))
 			: found.OrderBy(s => s.AreaDegrees2).ThenBy(s => CodeNumber(s.Id));
-		return ordered.Take(max).ToList();
+		List<CrsSuggestion> leaders = new List<CrsSuggestion>();
+		List<List<CrsSuggestion>> members = new List<List<CrsSuggestion>>();
+		foreach (CrsSuggestion s in sorted)
+		{
+			int at = -1;
+			for (int i = 0; i < leaders.Count; i++)
+			{
+				if (leaders[i].UnitId == s.UnitId && DistanceKm(leaders[i].CentreLat, leaders[i].CentreLon, s.CentreLat, s.CentreLon) < 1.5)
+				{
+					at = i;
+					break;
+				}
+			}
+			if (at < 0)
+			{
+				leaders.Add(s);
+				members.Add(new List<CrsSuggestion>());
+			}
+			else
+			{
+				members[at].Add(s);
+			}
+		}
+		List<CrsSuggestion> grouped = new List<CrsSuggestion>();
+		for (int i = 0; i < leaders.Count; i++)
+		{
+			grouped.Add(members[i].Count == 0 ? leaders[i] : leaders[i] with { Alternatives = members[i].OrderBy(m => CodeNumber(m.Id)).Select(m => m.Id + "  " + m.Name).ToList() });
+		}
+		return grouped.Take(max).ToList();
 	}
 
 	private static long CodeNumber(string id)

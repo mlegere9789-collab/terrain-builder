@@ -124,6 +124,32 @@ public static class CountryLocator
 		return best;
 	}
 
+	/// <summary>Points that lie inside a country (a 10 x 10 grid over each outline's box, the points that locate in the country, at most <paramref name="max"/>): lat, lon pairs. Used to tell which coordinate systems cover the country (FixZ).</summary>
+	public static IReadOnlyList<(double Lat, double Lon)> InteriorPoints(string iso2, int max = 40)
+	{
+		List<(double, double)> points = new List<(double, double)>();
+		foreach (Entry e in Data.Value.Where(x => string.Equals(x.Iso2, iso2, StringComparison.OrdinalIgnoreCase)))
+		{
+			foreach (Poly p in e.Polys)
+			{
+				int n = 10;
+				for (int i = 0; i < n && points.Count < max; i++)
+				{
+					for (int j = 0; j < n && points.Count < max; j++)
+					{
+						double lon = p.MinX + (p.MaxX - p.MinX) * (i + 0.5) / n;
+						double lat = p.MinY + (p.MaxY - p.MinY) * (j + 0.5) / n;
+						if (Inside(p, lon, lat))
+						{
+							points.Add((lat, lon));
+						}
+					}
+				}
+			}
+		}
+		return points;
+	}
+
 	/// <summary>Countries touched by an area (sampled on a 9 x 9 grid, plus the centre).</summary>
 	public static IReadOnlyList<string> CountriesIn(GeoBox box)
 	{

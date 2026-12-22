@@ -5452,5 +5452,6 @@
  "data.fail.shapefile.lines3d": "ce shapefile contient des lignes 3D (courbes de niveau) ; le module les utilise comme lignes de rupture, pas comme données de terrain",
  "data.fail.shapefile.lines3d.next": "Ajoutez-le comme lignes de rupture (réglage Lignes de rupture) avec de vraies données d'altitude (LiDAR ou grille), ou exportez la surface en GeoTIFF, LAS ou LAZ.",
  "data.fail.geojson.elevation": "ce fichier GeoJSON contient des lignes ou des points avec altitudes, que le module ne lit pas comme données de terrain",
- "data.fail.geojson.elevation.next": "Exportez les points en LAS, LAZ ou en fichier texte à colonnes x, y, z et ajoutez ce fichier ; les lignes peuvent servir de lignes de rupture (réglage Lignes de rupture)."
+ "data.fail.geojson.elevation.next": "Exportez les points en LAS, LAZ ou en fichier texte à colonnes x, y, z et ajoutez ce fichier ; les lignes peuvent servir de lignes de rupture (réglage Lignes de rupture).",
+ "data.mixed": "Ces fichiers sont dans des systèmes de coordonnées différents et ne peuvent pas faire un seul terrain (fichiers par système : {0}). Construisez chaque système dans son propre modèle : gardez les fichiers d'un seul système (le bouton à côté) et ajoutez les autres dans un second modèle."
 }

@@ -90,13 +90,13 @@ public static class DataLines
 		{
 			bool map = f.Reason.StartsWith("tileindex.", StringComparison.Ordinal);
 			string next = f.LidarIndex ? S(fr, "data.skip.lidarindex.next") : (map ? S(fr, "data.skip.tile.next") : "");
-			string text = S(fr, "data.ln.skipped", SkipWords(f.Reason, fr));
+			string skipText = S(fr, "data.ln.skipped", SkipWords(f.Reason, fr));
 			if (map)
 			{
 				string layer = f.MapLayer.Length > 0 ? f.MapLayer : name;
-				text = S(fr, f.MapShapes == 1 ? "data.ln.skipped.map.one" : "data.ln.skipped.map", layer, DataSummary.Count(f.MapShapes, fr));
+				skipText = S(fr, f.MapShapes == 1 ? "data.ln.skipped.map.one" : "data.ln.skipped.map", layer, DataSummary.Count(f.MapShapes, fr));
 			}
-			return new DataLine(f.Path, name, DataLineStatus.Skipped, text, next, false, f.Reason, f.LidarIndex);
+			return new DataLine(f.Path, name, DataLineStatus.Skipped, skipText, next, false, f.Reason, f.LidarIndex);
 		}
 		case DataKind.Photo:
 			return new DataLine(f.Path, name, DataLineStatus.Note, S(fr, "data.ln.photo"), "", false);
@@ -262,4 +262,28 @@ public static class DataLines
 		}
 		return list;
 	}
+
+	/// <summary>The files that state one coordinate system, grouped by it: more than one group means files of several systems in one folder, which cannot make one terrain.</summary>
+	public static IReadOnlyList<SystemGroup> SystemGroups(IEnumerable<DataFileInfo> files)
+	{
+		return files.Where(f => (f.Kind == DataKind.PointCloud || f.Kind == DataKind.Elevation) && !f.CrsMissing && f.Crs.Length > 0 && f.Problem.Length == 0 && f.ReadError.Length == 0)
+			.GroupBy(f => f.Crs, StringComparer.Ordinal)
+			.Select(g => new SystemGroup(g.Key, g.First().CrsName, g.Select(f => f.Path).ToList()))
+			.OrderByDescending(g => g.Paths.Count).ThenBy(g => g.Crs, StringComparer.Ordinal)
+			.ToList();
+	}
+
+	/// <summary>The sentence that says which files are in which system and what to do ("" when there is only one system).</summary>
+	public static string MixedText(IReadOnlyList<SystemGroup> groups, bool fr)
+	{
+		if (groups.Count < 2)
+		{
+			return "";
+		}
+		string list = string.Join("; ", groups.Select(g => g.Crs + (g.Name.Length > 0 ? " " + g.Name : "") + ": " + g.Paths.Count.ToString(CultureInfo.InvariantCulture)));
+		return S(fr, "data.mixed", list);
+	}
 }
+
+/// <summary>The files of one coordinate system (FixZ): the system, its name and the files.</summary>
+public sealed record SystemGroup(string Crs, string Name, IReadOnlyList<string> Paths);

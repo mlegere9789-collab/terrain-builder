@@ -83,6 +83,8 @@ add("data.fail.shapefile.lines3d.next", "Add it as break lines (setting Break li
 add("data.fail.geojson.elevation", "this GeoJSON file holds lines or points with heights, which this plug-in does not read as terrain data", "ce fichier GeoJSON contient des lignes ou des points avec altitudes, que le module ne lit pas comme données de terrain")
 add("data.fail.geojson.elevation.next", "Export the points as LAS, LAZ or a text file with x, y, z columns and add that; lines can be added as break lines (setting Break lines).", "Exportez les points en LAS, LAZ ou en fichier texte à colonnes x, y, z et ajoutez ce fichier ; les lignes peuvent servir de lignes de rupture (réglage Lignes de rupture).")
 
+add("data.mixed", "These files are in different coordinate systems and cannot make one terrain (files per system: {0}). Build each system as its own model: keep the files of one system (the button next to this line) and add the others in a second model.", "Ces fichiers sont dans des systèmes de coordonnées différents et ne peuvent pas faire un seul terrain (fichiers par système : {0}). Construisez chaque système dans son propre modèle : gardez les fichiers d'un seul système (le bouton à côté) et ajoutez les autres dans un second modèle.")
+
 # ---- END OF ENTRIES
 def apply(path, idx):
     with open(path, encoding="utf-8") as fh:

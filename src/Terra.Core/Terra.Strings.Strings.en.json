@@ -5452,5 +5452,6 @@
  "data.fail.shapefile.lines3d": "this shapefile holds 3D lines (contours); the plug-in uses such lines as break lines, not as terrain data",
  "data.fail.shapefile.lines3d.next": "Add it as break lines (setting Break lines) together with real elevation data (LiDAR or a grid), or export the surface as GeoTIFF, LAS or LAZ.",
  "data.fail.geojson.elevation": "this GeoJSON file holds lines or points with heights, which this plug-in does not read as terrain data",
- "data.fail.geojson.elevation.next": "Export the points as LAS, LAZ or a text file with x, y, z columns and add that; lines can be added as break lines (setting Break lines)."
+ "data.fail.geojson.elevation.next": "Export the points as LAS, LAZ or a text file with x, y, z columns and add that; lines can be added as break lines (setting Break lines).",
+ "data.mixed": "These files are in different coordinate systems and cannot make one terrain (files per system: {0}). Build each system as its own model: keep the files of one system (the button next to this line) and add the others in a second model."
 }
