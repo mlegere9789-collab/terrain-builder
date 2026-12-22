@@ -112,8 +112,8 @@ write(f'{OUT}/massgis_like/Lidar_Elevation_2013to2021.jp2', wrap_jp2(cs, prec=16
 np.save(tmp + '.npy', z)
 import hashlib
 open(f'{OUT}/massgis_like/expected_sha256.txt', 'w').write(hashlib.sha256(z.astype('<i2').tobytes()).hexdigest() + '\n')
-# a window of the expected heights, to read back: columns 600..679, rows 300..339 (80 x 40, int16 little-endian)
-write(f'{OUT}/massgis_like/expected_window_600_300_80x40.bin', z[300:340, 600:680].astype('<i2').tobytes())
+# a window of the expected heights, to read back: columns 1020..1099, rows 0..39 (80 x 40, int16 little-endian), on the coast: heights and no-data both
+write(f'{OUT}/massgis_like/expected_window_1020_0_80x40.bin', z[0:40, 1020:1100].astype('<i2').tobytes())
 
 # ---- formats: GeoJP2, GMLJP2, world file, GDAL aux.xml, feet, scaled integers, classes ----
 f = grid(120, 160, 100, 400, 3)

@@ -68,7 +68,14 @@ add('image_and_tile_offset', [terrain(70, 80, 12, False)], 12, False, reduces=(0
 add('irreversible_u16', [terrain(H, W, 16, False)], 16, False, tol=1, n=4, I=True, layers=2)
 add('irreversible_s16_tiled', [terrain(90, 100, 16, True)], 16, True, tol=1, n=4, I=True, tw=48, th=48)
 add('irreversible_mct', [terrain(H, W, 8, False, i) for i in range(3)], 8, False, tol=2, n=3, I=True, mct=1)
+add('walk_rpcl_small_precincts', [terrain(200, 240, 16, True, 9)], 16, True, n=5, prog=2, layers=3, prec_sizes='4,4;4,4;4,4;5,5;5,5;5,5', cbw=16, cbh=16)
 add('raw_codestream_in_jp2', [terrain(H, W, 16, True)], 16, True, n=4, ext='jp2')
+
+# one 256 x 256 tile for the scale test: the test repeats its tile-part into a codestream of 19,968 x 19,968 samples (a tile of 2^8 with 5 levels and 64 x 64 code-blocks has the same coding wherever it sits)
+os.makedirs(OUT + '/perf', exist_ok=True)
+yy, xx = np.mgrid[0:256, 0:256]
+tile = np.round(np.sin(xx / 31.0) * 120 + np.cos(yy / 23.0) * 90 + (xx + yy) * 0.2 + np.random.default_rng(5).normal(0, 0.4, (256, 256))).astype(int)
+t.enc([tile], f'{OUT}/perf/tile256.j2k', prec=16, signed=True, n=6, cbw=64, cbh=64)
 
 with open(f'{OUT}/codec/expected.bin.gz', 'wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0, filename='') as g:
     g.write(bytes(expected))

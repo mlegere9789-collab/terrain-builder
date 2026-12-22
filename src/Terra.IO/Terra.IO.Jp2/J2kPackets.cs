@@ -272,10 +272,13 @@ internal sealed class TileData
 	public bool RetainAll;
 	public int ParsedResolutions; // all packets of the resolutions below this are parsed (for a cached tile)
 	public long BlockCount;
+	public long PacketCount;
 	public Func<int, int, int, bool> Need; // (c, r, p) -> keep the pieces of this precinct
 
 	public bool LayerInnermost => Geom.Poc.Length == 0 && Geom.Prog >= 2;
 
+	private readonly Dictionary<long, Stack<PrecinctState>> _pool = new Dictionary<long, Stack<PrecinctState>>();
+	private readonly List<(CodeBlock cb, int seg, int len)> _pieces = new List<(CodeBlock, int, int)>();
 	private PacketBits _bits;
 	private MemoryByteSource _packedSrc;
 	private ByteSource _hdrSrc;
@@ -303,10 +306,23 @@ internal sealed class TileData
 			if (!ParseOne(id, record, budget)) break;
 			if (!(RetainAll || !LayerInnermost) && id.L == Geom.Layers - 1 && !record)
 			{
-				States.Remove(J2kSequence.Key(id.C, id.R, id.P));
+				Release(id);
 			}
 		}
 		ParsedResolutions = resOuter ? rLimit : int.MaxValue;
+	}
+
+	private void Release(PacketId id)
+	{
+		long key = J2kSequence.Key(id.C, id.R, id.P);
+		if (States.TryGetValue(key, out PrecinctState ps))
+		{
+			States.Remove(key);
+			ps.Reset();
+			long shape = TileGeom.ShapeKey(id.C, id.R, ps);
+			if (!_pool.TryGetValue(shape, out Stack<PrecinctState> st)) _pool[shape] = st = new Stack<PrecinctState>();
+			if (st.Count < 4) st.Push(ps);
+		}
 	}
 
 	/// <summary>Parses one packet; false when the data ends (the tile is then marked truncated).</summary>
@@ -322,6 +338,7 @@ internal sealed class TileData
 			Truncated = true;
 			return false;
 		}
+		PacketCount++;
 		long save = Body.Position;
 		if (Body.Length - save >= 6)
 		{
@@ -333,7 +350,15 @@ internal sealed class TileData
 		long key = J2kSequence.Key(id.C, id.R, id.P);
 		if (!States.TryGetValue(key, out PrecinctState ps))
 		{
-			ps = TileGeom.CreatePrecinct(tc, id.R, id.P, budget);
+			if (!record && !RetainAll && LayerInnermost)
+			{
+				// a precinct that is only walked past: its state object is taken from the pool when one of the same shape is free
+				ps = TileGeom.CreatePrecinctShape(tc, id.R, id.P, _pool, budget);
+			}
+			else
+			{
+				ps = TileGeom.CreatePrecinct(tc, id.R, id.P, budget);
+			}
 			States[key] = ps;
 			foreach (PrecBand pb0 in ps.Bands) BlockCount += pb0.Blocks.Length;
 		}
@@ -401,7 +426,7 @@ internal sealed class TileData
 		{
 			if (!ParseOne(id, record, budget)) return false;
 		}
-		if (!record) States.Remove(J2kSequence.Key(ids[0].C, ids[0].R, ids[0].P));
+		if (!record) Release(ids[0]);
 		return true;
 	}
 
@@ -461,7 +486,8 @@ internal sealed class TileData
 	private void ReadPacket(TileComp tc, PacketId id, PrecinctState ps, PacketBits bits, ByteSource headerSrc, MemoryByteSource packed, bool record)
 	{
 		ResGeom rg = tc.Res[id.R];
-		List<(CodeBlock cb, int seg, int len)> pieces = new List<(CodeBlock, int, int)>();
+		List<(CodeBlock cb, int seg, int len)> pieces = _pieces;
+		pieces.Clear();
 		int style = tc.Cc.Style;
 		if (bits.Bit() != 0)
 		{

@@ -739,7 +739,7 @@
     "components": [
      {
       "h": 56,
-      "offset": 304679,
+      "offset": 367679,
       "w": 72
      }
     ],
@@ -749,7 +749,7 @@
     "components": [
      {
       "h": 28,
-      "offset": 308711,
+      "offset": 371711,
       "w": 36
      }
     ],
@@ -759,7 +759,7 @@
     "components": [
      {
       "h": 14,
-      "offset": 309719,
+      "offset": 372719,
       "w": 18
      }
     ],
@@ -1743,6 +1743,52 @@
    }
   ],
   "signed": false,
+  "tolerance": 0
+ },
+ "walk_rpcl_small_precincts": {
+  "file": "codec/walk_rpcl_small_precincts.j2k",
+  "options": {
+   "cbh": 16,
+   "cbw": 16,
+   "layers": 3,
+   "n": 5,
+   "prec_sizes": "4,4;4,4;4,4;5,5;5,5;5,5",
+   "prog": 2
+  },
+  "prec": 16,
+  "reductions": [
+   {
+    "components": [
+     {
+      "h": 200,
+      "offset": 304679,
+      "w": 240
+     }
+    ],
+    "reduce": 0
+   },
+   {
+    "components": [
+     {
+      "h": 100,
+      "offset": 352679,
+      "w": 120
+     }
+    ],
+    "reduce": 1
+   },
+   {
+    "components": [
+     {
+      "h": 50,
+      "offset": 364679,
+      "w": 60
+     }
+    ],
+    "reduce": 2
+   }
+  ],
+  "signed": true,
   "tolerance": 0
  }
 }

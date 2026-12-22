@@ -9,7 +9,7 @@ namespace Terra.IO;
 /// <summary>How a JPEG 2000 file, or a file that travels with one, is listed when a folder is read (FixAA).</summary>
 internal static class Jp2Ingest
 {
-	private static readonly Regex ElevationName = new Regex("elev|height|\\bdem\\b|dtm|dsm|\\bmnt\\b|\\bmns\\b|\\bmnh\\b|lidar|terrain|altitude|hauteur|relief|bathy", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+	private static readonly Regex ElevationName = new Regex("elev|height|(?<![a-z])dem(?![a-z])|dtm|dsm|(?<![a-z])mn[tsh](?![a-z])|lidar|terrain|altitude|hauteur|relief|bathy", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
 	private static readonly string[] SidecarEndings = { ".aux", ".aux.xml", ".xml", ".prj", ".vat.dbf", ".vat.cpg", ".vat.dbf.xml", ".lyr", ".lyrx", ".j2w", ".jp2w", ".jgw", ".wld", ".tfw", ".jpw", ".ovr", ".msk" };
 
@@ -62,11 +62,6 @@ internal static class Jp2Ingest
 		}
 		catch (TerraException ex)
 		{
-			// a raster without a position is still an elevation raster (the area step says where it is); other failures are listed with their reason
-			if (ex.Msg.Code == "E201")
-			{
-				return new IngestItem(path, InputKind.Elevation, "JPEG 2000 raster WITHOUT georeference", origin, length);
-			}
 			return new IngestItem(path, InputKind.Other, "JPEG 2000 file that cannot be used: " + ex.Msg.Text + " (" + ex.Msg.Evidence + ")", origin, length);
 		}
 		catch (Exception ex) when (ex is InvalidDataException || ex is NotSupportedException || ex is IOException || ex is InflateLimitException)
@@ -79,6 +74,6 @@ internal static class Jp2Ingest
 		{
 			return null;
 		}
-		return new IngestItem(path, InputKind.Elevation, f.Describe(), origin, length);
+		return new IngestItem(path, InputKind.Elevation, f.Describe() + (f.Georeferenced ? "" : "; WITHOUT georeference"), origin, length);
 	}
 }

@@ -134,8 +134,19 @@ public sealed class Jp2Facts
 
 	public string UnitText()
 	{
-		if (VerticalUnitToMetre.HasValue) return " (" + VerticalUnit + "s: " + VerticalUnitBasis + ")";
+		if (VerticalUnitToMetre.HasValue) return " (" + UnitPlural(VerticalUnit) + ": " + VerticalUnitBasis + ")";
 		return " (units not stated)";
+	}
+
+	public static string UnitPlural(string unit)
+	{
+		switch (unit)
+		{
+			case "metre": return "metres";
+			case "US survey foot": return "US survey feet";
+			case "international foot": return "international feet";
+			default: return unit.Length == 0 ? "units" : unit + "s";
+		}
 	}
 
 	public string NoDataText()
@@ -168,7 +179,7 @@ public sealed class Jp2Facts
 		}
 		if (VerticalUnitToMetre.HasValue)
 		{
-			list.Add(new Jp2Finding("J-04", "JPEG 2000 height unit: " + fileName, string.IsNullOrEmpty(VerticalConflict) ? "INFO" : "WARN", "heights are in " + VerticalUnit + "s, stated by " + VerticalUnitBasis + (VerticalDatum.Length > 0 ? "; height datum " + VerticalDatum : "") + (VerticalConflict.Length > 0 ? ". " + VerticalConflict : "")));
+			list.Add(new Jp2Finding("J-04", "JPEG 2000 height unit: " + fileName, string.IsNullOrEmpty(VerticalConflict) ? "INFO" : "WARN", "heights are in " + UnitPlural(VerticalUnit) + ", stated by " + VerticalUnitBasis + (VerticalDatum.Length > 0 ? "; height datum " + VerticalDatum : "") + (VerticalConflict.Length > 0 ? ". " + VerticalConflict : "")));
 		}
 		else
 		{
@@ -180,7 +191,7 @@ public sealed class Jp2Facts
 		}
 		if (WholeUnitSteps)
 		{
-			list.Add(new Jp2Finding("J-06", "Heights in whole units: " + fileName, "WARN", "Heights are stored as whole " + (VerticalUnit.Length > 0 ? VerticalUnit + "s" : "units") + ": the terrain will have " + G(StepMetres) + " m steps. For a smooth site model use the original LiDAR point cloud or a floating-point DEM (for example USGS 3DEP 1 m)."));
+			list.Add(new Jp2Finding("J-06", "Heights in whole units: " + fileName, "WARN", "Heights are stored as whole " + (VerticalUnit.Length > 0 ? UnitPlural(VerticalUnit) : "units") + ": the terrain will have " + G(StepMetres) + " m steps. For a smooth site model use the original LiDAR point cloud or a floating-point DEM (for example USGS 3DEP 1 m)."));
 		}
 		if (Kind == Jp2ValueKind.Classes)
 		{
@@ -377,6 +388,13 @@ public sealed class Jp2ElevationSource : IElevationSource, IDisposable
 		// ---- what the values are ----
 		Classify(f, sc, ct);
 		// ---- the grid and the view ----
+		if (o.Probe && (!f.Georeferenced || f.Rotated))
+		{
+			// describing a file in a list: what it is is known even when it has no usable position
+			Shared shp = new Shared { Image = img };
+			GridInfo none = new GridInfo(0, 0, 1, -1, cs.Width, cs.Height, -9999f, crs, o.JobVertical ?? "");
+			return new Jp2ElevationSource(shp, band, 0, 0, 0, none, new SourceProvenance(new[] { path }, new[] { "" }, new Dictionary<string, string>()), f, new double[0], f.Scale, f.Offset);
+		}
 		if (!f.Georeferenced)
 		{
 			throw new TerraException(Messages.E201(path + ": a JPEG 2000 raster without a position (no GeoJP2 or GMLJP2 box, no world file, no .aux.xml GeoTransform)"));
@@ -635,6 +653,18 @@ public sealed class Jp2ElevationSource : IElevationSource, IDisposable
 	public void Read(GridWindow w, Span<float> dest)
 	{
 		if (dest.Length < w.Count) throw new ArgumentException("destination too small");
+		try
+		{
+			ReadCore(w, dest);
+		}
+		catch (Exception ex) when (!ReaderGuard.IsPassThrough(ex))
+		{
+			throw new TerraException(ReaderGuard.Describe("JPEG 2000", Provenance.Paths.Count > 0 ? Provenance.Paths[0] : "", ex));
+		}
+	}
+
+	private void ReadCore(GridWindow w, Span<float> dest)
+	{
 		Span<float> d = dest.Slice(0, (int)w.Count);
 		d.Fill(Info.NoData);
 		GridWindow win = w.Intersect(Info.Full);

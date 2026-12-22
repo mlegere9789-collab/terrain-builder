@@ -8415,6 +8415,174 @@
     "Terra.Tests.FixV.FixVDocsTests.EveryHostTheGuidesNameInTheNetworkTableIsInTheStatement",
     "Terra.Tests.FixV.FixVDocsTests.TheRoundDocumentNamesEveryFindingAndTheTraceabilityRowsNameEveryTestOfTheRound"
    ]
+  },
+  {
+   "id": "FFIXAA-01",
+   "module": "FIX-AA",
+   "feature": "A pure managed JPEG 2000 Part 1 decoder (ISO/IEC 15444-1): reversible 5/3 and irreversible 9/7, signed and unsigned samples of 1 to 24 bits, one to four components, sub-sampled components, all five progression orders, precincts, quality layers, tiles and tile-parts, image and tile origins, SOP, EPH, PLT, TLM, the six code-block style flags, the component transform, ROI max-shift and progression order changes: bit-exact against OpenJPEG for the reversible files and within one level for the 9/7 ones, whole, in windows and at reduced resolution",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockSizesFrom4x4To32x128",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStyleAllFlagsAndBypassWithTermAll",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStyleBypass",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStylePredictableTermination",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStyleReset",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStyleSegmentationSymbols",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStyleTermAll",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodeBlockStyleVerticallyCausal",
+    "Terra.Tests.FixAA.Jp2DecoderTests.CodestreamInsideAJp2FileWithBoxes",
+    "Terra.Tests.FixAA.Jp2DecoderTests.EightBitUnsignedAndSigned",
+    "Terra.Tests.FixAA.Jp2DecoderTests.EveryFixtureOfTheManifestIsCoveredByAFactAboveAndDecodes",
+    "Terra.Tests.FixAA.Jp2DecoderTests.FiveLevelReversible16BitUnsigned",
+    "Terra.Tests.FixAA.Jp2DecoderTests.FourComponentsOf16Bit",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ImageAndTileOriginsThatAreNotZero",
+    "Terra.Tests.FixAA.Jp2DecoderTests.IrreversibleComponentTransformWithinTwoLevels",
+    "Terra.Tests.FixAA.Jp2DecoderTests.IrreversibleNineSevenWithinOneLevel",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ProgressionCprl",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ProgressionLrcp",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ProgressionOrderChangeVolumes",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ProgressionPcrl",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ProgressionRlcp",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ProgressionRpcl",
+    "Terra.Tests.FixAA.Jp2DecoderTests.RegionOfInterestMaxShift",
+    "Terra.Tests.FixAA.Jp2DecoderTests.ReversibleComponentTransformAndThreeComponents",
+    "Terra.Tests.FixAA.Jp2DecoderTests.SignedSamples16Bit",
+    "Terra.Tests.FixAA.Jp2DecoderTests.SingleLevelReversible16BitUnsigned",
+    "Terra.Tests.FixAA.Jp2DecoderTests.SopEphPltAndTlmMarkers",
+    "Terra.Tests.FixAA.Jp2DecoderTests.SubsampledComponents",
+    "Terra.Tests.FixAA.Jp2DecoderTests.TilePartsSplitByResolutionAndByLayer",
+    "Terra.Tests.FixAA.Jp2DecoderTests.TwelveBitAndOneBitSamples",
+    "Terra.Tests.FixAA.Jp2DecoderTests.TwentyFourBitSignedSamples"
+   ]
+  },
+  {
+   "id": "FFIXAA-02",
+   "module": "FIX-AA",
+   "feature": "Windowed and reduced-resolution reads: only the tiles, precincts and code-blocks of the window are decoded; a reduction beyond the levels and a window outside the image are refused; the main header is described without a pass over the file; one thread and four give the same samples",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2DecoderTests.AReductionBeyondTheDecompositionLevelsIsRefusedWithAnExplanation",
+    "Terra.Tests.FixAA.Jp2DecoderTests.AWindowOutsideTheImageIsRefused",
+    "Terra.Tests.FixAA.Jp2DecoderTests.OneThreadAndFourThreadsGiveTheSameSamples",
+    "Terra.Tests.FixAA.Jp2DecoderTests.TheMainHeaderIsDescribedWithoutAPassOverTheFile"
+   ]
+  },
+  {
+   "id": "FFIXAA-03",
+   "module": "FIX-AA",
+   "feature": "A tile too large to keep in memory is walked: precincts that the window does not need are never kept, the packet headers are skipped with checkpoints (RPCL tile with one precinct grid for all components), and the checkpoints are kept in a cache file for the next open",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2DecoderTests.ATileWalkedInsteadOfKeptGivesTheSameSamplesInEveryPositionOrder"
+   ]
+  },
+  {
+   "id": "FFIXAA-04",
+   "module": "FIX-AA",
+   "feature": "Georeferencing of JPEG 2000 rasters from the file (GeoJP2 box, GMLJP2 box) and from the files beside it (world file, .prj, GDAL .aux.xml, Esri .xml metadata with its spatial reference, vertical datum, unit and lineage statement of the no-data value, Esri .aux, value attribute table); the real MassGIS side files are read; nothing is guessed: what no file states stays unstated and the audit says so",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2SidecarTests.AGdalAuxXmlGivesTheCoordinateSystemTheGeoTransformTheUnitTheScaleAndTheNoData",
+    "Terra.Tests.FixAA.Jp2SidecarTests.AGeoJp2BoxGivesTheSystemTheCornerTheCellAndTheNoData",
+    "Terra.Tests.FixAA.Jp2SidecarTests.AGmlJp2BoxGivesTheOriginAtTheCentreOfTheFirstCell",
+    "Terra.Tests.FixAA.Jp2SidecarTests.APaletteRasterIsClassesAndIsRefusedAsHeights",
+    "Terra.Tests.FixAA.Jp2SidecarTests.AUnitIsReadFromWordsAndTwoUnitsInOneTextStateNothing",
+    "Terra.Tests.FixAA.Jp2SidecarTests.AWorldFileAndAPrjFileGiveThePlacementAndTheSystemOfARawCodestream",
+    "Terra.Tests.FixAA.Jp2SidecarTests.AnEightBitRasterOfFiveDifferentValuesIsClassesEvenWithoutAPaletteOrATable",
+    "Terra.Tests.FixAA.Jp2SidecarTests.SidecarsAreRecognisedByNameAndTheLayerFileBelongsToTheOneRasterOfItsFolder",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheAuditSaysWholeMetresGiveOneMetreStepsOnAHalfMetreGridAndDoesNotStopTheBuild",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheHeightSystemTheUserGivesIsKeptWhenNothingBesideTheFileStatesAUnit",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheHeightUnitIsMetresBecauseTheMetadataSaysSoAndTheDatumIsNavd88",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheLayerFilesAreRecordedAsDisplayStylesAndNotUsedForHeights",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheNoDataValueAndTheExcludedValuesAreReadFromTheProducersWords",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheRealMassGisSidecarsGiveTheCoordinateSystemTheCellAndThePlacement",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheValueTableHasOneRowForEveryWholeValueSoTheValuesAreHeightsNotClasses",
+    "Terra.Tests.FixAA.Jp2SidecarTests.TheValueTableReaderRefusesFilesThatAreNotDbfTables",
+    "Terra.Tests.FixAA.Jp2SidecarTests.WhenNothingIsStatedTheAuditSaysSoAndDoesNotAssumeMetresOrANoDataValue",
+    "Terra.Tests.FixAA.Jp2SidecarTests.WholeFeetOnAOneMetreGridGetTheSameWarningInFeet",
+    "Terra.Tests.FixAA.Jp2SidecarTests.WithoutAnyPositionTheRasterIsRefusedWithTheMissingCoordinateSystemMessage"
+   ]
+  },
+  {
+   "id": "FFIXAA-05",
+   "module": "FIX-AA",
+   "feature": "The JPEG 2000 elevation source: heights of a window with the no-data values of the producer read as no data, scale and offset applied, the area chosen cut out with a margin, a raster that does not touch the area left out, a lower detail for a raster larger than the cell budget, views that share one open file, errors of the decoder reported as TerraException",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2SourceTests.ACropSharesTheOpenFileAndTheFileIsReleasedWhenTheLastViewIsDisposed",
+    "Terra.Tests.FixAA.Jp2SourceTests.ADecodeErrorInTheMiddleOfABuildBecomesATerraExceptionNotARawException",
+    "Terra.Tests.FixAA.Jp2SourceTests.AHeightScaleAndOffsetOfTheSidecarAreApplied",
+    "Terra.Tests.FixAA.Jp2SourceTests.ALargeRasterIsReadAtALowerDetailWhenTheCellBudgetIsSmallAndTheGridSaysSo",
+    "Terra.Tests.FixAA.Jp2SourceTests.ARasterThatDoesNotTouchTheAreaIsReportedAsOutsideItAndNotReadAtFullDetail",
+    "Terra.Tests.FixAA.Jp2SourceTests.AWindowOfTheSourceHasTheHeightsOfTheFileAndNoDataWhereTheFileSays1099",
+    "Terra.Tests.FixAA.Jp2SourceTests.AWindowOutsideTheRasterReadsAsNoData",
+    "Terra.Tests.FixAA.Jp2SourceTests.TheAreaChosenCutsTheRasterWithAMarginAndTheCellsKeepTheirPlace",
+    "Terra.Tests.FixAA.Jp2SourceTests.TheSha256OfTheFileIsTheProvenanceAndItIsComputedOnceForTheSameFile",
+    "Terra.Tests.FixAA.Jp2SourceTests.TheWholeRasterDecodesToTheHeightsThatWentIn"
+   ]
+  },
+  {
+   "id": "FFIXAA-06",
+   "module": "FIX-AA",
+   "feature": "A JPEG 2000 raster is recognised by its content and listed with its sidecars (used for the coordinate system, units, no-data value; display styles and tables noted), a photograph stays a photograph, a damaged file is listed with its reason",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2IngestTests.ADamagedOrUnsupportedJpeg2000FileIsListedWithItsReason",
+    "Terra.Tests.FixAA.Jp2IngestTests.ADeliveryFolderListsTheRasterAndSaysWhatEachSidecarIsUsedFor",
+    "Terra.Tests.FixAA.Jp2IngestTests.AJpeg2000PhotographStaysAPhotographAndAPaletteRasterIsNotElevation",
+    "Terra.Tests.FixAA.Jp2IngestTests.ASingleBandRasterWithMoreThanEightBitsIsElevationAndAnEightBitOneNeedsAReasonToBe",
+    "Terra.Tests.FixAA.Jp2IngestTests.TheRasterIsRecognisedByItsContentEvenWithAnotherNameOrNoExtension",
+    "Terra.Tests.FixAA.Jp2IngestTests.TheSidecarsOfAGeoTiffAreNotTakenForSidecarsOfARasterThatIsNotThere"
+   ]
+  },
+  {
+   "id": "FFIXAA-07",
+   "module": "FIX-AA",
+   "feature": "Hostile and damaged JPEG 2000 files: cut at any point, thousands of random damages, sizes the file cannot hold (refused through the inflate budget before anything is allocated), more than 65,535 tiles, marker lengths that do not add up, tile-part lengths, tile indexes, HTJ2K recognised and refused, boxes that lie about their length: no crash, no hang, no unexplained exception",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2HostileTests.ACutFileIsMarkedTruncatedWhenItsTileDataEndsEarly",
+    "Terra.Tests.FixAA.Jp2HostileTests.ADamagedRasterBecomesATerraExceptionWithTheFormatNameAndTheFile",
+    "Terra.Tests.FixAA.Jp2HostileTests.AFileCutShortAtAnyPointEitherReadsWhatIsThereOrIsRefusedWithAnExplanation",
+    "Terra.Tests.FixAA.Jp2HostileTests.APrecinctSizeOfOneSampleAboveTheLowestResolutionIsRefused",
+    "Terra.Tests.FixAA.Jp2HostileTests.ASizeFieldInABoxThatLiesAboutItsLengthIsRefusedOrClamped",
+    "Terra.Tests.FixAA.Jp2HostileTests.ATileIndexBeyondTheTileGridIsRefused",
+    "Terra.Tests.FixAA.Jp2HostileTests.ATilePartLengthThatIsTooShortIsRefusedAndOneThatIsTooLongIsClampedAndMarkedTruncated",
+    "Terra.Tests.FixAA.Jp2HostileTests.ATileThatStartsAfterTheImageOriginIsRefused",
+    "Terra.Tests.FixAA.Jp2HostileTests.AWindowThatWouldInflateBeyondWhatTheFileMayExpandToIsRefusedBeforeItIsAllocated",
+    "Terra.Tests.FixAA.Jp2HostileTests.AnImageSizeThatTheFileCannotHoldIsRefusedThroughTheBudgetNotAllocated",
+    "Terra.Tests.FixAA.Jp2HostileTests.ComponentCountsAndLengthsOfMarkersThatDoNotAddUpAreRefused",
+    "Terra.Tests.FixAA.Jp2HostileTests.HighThroughputJpeg2000IsRecognisedAndRefusedPlainly",
+    "Terra.Tests.FixAA.Jp2HostileTests.MoreThanSixtyFiveThousandTilesAreRefused",
+    "Terra.Tests.FixAA.Jp2HostileTests.ThousandsOfRandomDamagedCopiesNeverEscapeAsAnUnexpectedException"
+   ]
+  },
+  {
+   "id": "FFIXAA-08",
+   "module": "FIX-AA",
+   "feature": "terra ingest, terra audit and terra build on a JPEG 2000 raster with its sidecars end to end: the audit rows, the whole-metre warning, a verified solid from the nodes of the file, the same geometry hash as the same terrain stored as GeoTIFF, a raster of classes refused, a raster outside the area left out",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2EndToEndTests.ARasterOfClassesGivesABlockNotATerrain",
+    "Terra.Tests.FixAA.Jp2EndToEndTests.ARasterThatDoesNotTouchTheAreaIsLeftOutAndTheBuildIsTheSame",
+    "Terra.Tests.FixAA.Jp2EndToEndTests.TerraAuditReportsTheJpeg2000FactsTheNoDataTheUnitAndTheWholeMetreSteps",
+    "Terra.Tests.FixAA.Jp2EndToEndTests.TerraBuildOfAFewMetresOfAJpeg2000RasterGivesAVerifiedSolidFromTheNodesOfTheFile",
+    "Terra.Tests.FixAA.Jp2EndToEndTests.TerraIngestSaysWhatTheRasterIsAndWhatEachSidecarIsFor",
+    "Terra.Tests.FixAA.Jp2EndToEndTests.TheSameTerrainStoredAsJpeg2000AndAsGeoTiffBuildsToTheSameGeometryHash"
+   ]
+  },
+  {
+   "id": "FFIXAA-09",
+   "module": "FIX-AA",
+   "feature": "A raster of 19,968 x 19,968 samples in 6,084 tiles: a window of 1,000 x 1,000 in seconds with bounded memory, an overview of the whole raster, the tile-part index kept for the second open, checkpoints of a walked tile kept for the next open",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2ScaleTests.AReducedViewOfTheWholeBigRasterTouchesEveryTileButDecodesOnlyTheLowResolutions",
+    "Terra.Tests.FixAA.Jp2ScaleTests.ATileWalkedWithCheckpointsKeepsItsCheckpointsInTheCacheFolderForTheNextOpen",
+    "Terra.Tests.FixAA.Jp2ScaleTests.AWindowOfAThousandSquareOutOfTwentyThousandSquareReadsInSecondsWithBoundedMemory"
+   ]
+  },
+  {
+   "id": "FFIXAA-10",
+   "module": "FIX-AA",
+   "feature": "Fix round AA records: the round document, the rows of this file, the two owner steps CO-101 and CO-102 in both guides, no native or unsafe code for JPEG 2000, no new message code",
+   "tests": [
+    "Terra.Tests.FixAA.Jp2DocsTests.TheMessageCodesBlock1340To1359IsStillFreeBecauseNoNewCodeWasNeeded",
+    "Terra.Tests.FixAA.Jp2DocsTests.TheOwnerStepsExistInBothGuidesAndTheJpeg2000CodeUsesNoNativeLibraryAndNoUnsafeCode",
+    "Terra.Tests.FixAA.Jp2DocsTests.TheRoundDocumentStatesWhatTheDecoderSupportsAndWhatItDoesNot",
+    "Terra.Tests.FixAA.Jp2DocsTests.TheTraceabilityRowsNameEveryTestOfTheRound"
+   ]
   }
  ]
 }

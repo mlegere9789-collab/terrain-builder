@@ -6,11 +6,11 @@ public static class WizardFileFilters
 {
 	public const string AllFiles = ".*";
 
-	public static readonly string[] LidarDem = new string[22]
+	public static readonly string[] LidarDem = new string[26]
 	{
 		".tif", ".tiff", ".las", ".laz", ".ply", ".pcd", ".e57", ".xyz", ".csv", ".txt",
 		".pts", ".asc", ".grd", ".hgt", ".img", ".flt", ".bil", ".bip", ".bsq", ".dat",
-		".hdr", ".zip"
+		".hdr", ".zip", ".jp2", ".j2k", ".j2c", ".jpc"
 	};
 
 	public static readonly string[] Photos = new string[9] { ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif", ".jp2", ".j2k" };

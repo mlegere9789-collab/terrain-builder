@@ -18,6 +18,9 @@ public sealed class J2kOptions
 	/// <summary>Where the index of a large file is kept so that the second open is instant; null = the default folder of the user, "" = no cache.</summary>
 	public string IndexCacheFolder { get; set; }
 
+	/// <summary>Files smaller than this keep no index cache (rebuilding it is instant); default 32 MB.</summary>
+	public long IndexCacheMinBytes { get; set; } = 32L << 20;
+
 	/// <summary>The most memory one read may use for its working arrays (default: what the file size allows, see InflateBudget).</summary>
 	public long WorkBytesLimit { get; set; }
 
@@ -73,6 +76,13 @@ public sealed class J2kCodestream : IDisposable
 	public string IndexSource { get; private set; } = "";
 	public long CodeBlocksDecoded { get; private set; }
 	public long BytesRead { get; private set; }
+
+	/// <summary>The number of packet headers parsed so far (the cost of an index pass, in packets).</summary>
+	public long PacketsParsed { get; private set; }
+
+	/// <summary>Seconds spent building checkpoints of large tiles.</summary>
+	public double CheckpointSeconds { get; private set; }
+	public long CheckpointBytes { get; private set; }
 
 	public int BitDepth(int comp) => _siz.Prec[comp];
 	public bool IsSigned(int comp) => _siz.Signed[comp];
@@ -165,7 +175,7 @@ public sealed class J2kCodestream : IDisposable
 		long xt = J2kParse.U32(siz, 18), yt = J2kParse.U32(siz, 22), xto = J2kParse.U32(siz, 26), yto = J2kParse.U32(siz, 30);
 		int csiz = J2kParse.U16(siz, 34);
 		if (csiz < 1 || csiz > 16384 || lsiz != 38 + 3 * csiz) throw J2kParse.Bad("bad SIZ (component count)");
-		if (xsiz > int.MaxValue || ysiz > int.MaxValue || xo >= xsiz || yo >= ysiz || xt < 1 || yt < 1 || xt > int.MaxValue || yt > int.MaxValue) throw J2kParse.Bad("bad SIZ (image or tile size)");
+		if (xsiz > (1L << 30) || ysiz > (1L << 30) || xo >= xsiz || yo >= ysiz || xt < 1 || yt < 1 || xt > (1L << 30) || yt > (1L << 30)) throw J2kParse.Bad("bad SIZ (image or tile size)");
 		if (xto > xo || yto > yo || xto + xt <= xo || yto + yt <= yo) throw J2kParse.Bad("bad SIZ (tile origin)");
 		_siz.Xsiz = (int)xsiz; _siz.Ysiz = (int)ysiz; _siz.XOsiz = (int)xo; _siz.YOsiz = (int)yo;
 		_siz.XTsiz = (int)xt; _siz.YTsiz = (int)yt; _siz.XTOsiz = (int)xto; _siz.YTOsiz = (int)yto;
@@ -228,7 +238,7 @@ public sealed class J2kCodestream : IDisposable
 
 	private void BuildIndex()
 	{
-		string cacheFile = TileIndexCache.PathFor(_file, _start, _end, _opt.IndexCacheFolder);
+		string cacheFile = TileIndexCache.PathFor(_file, _start, _end, _opt.IndexCacheFolder, _opt.IndexCacheMinBytes);
 		_indexPath = cacheFile;
 		if (cacheFile != null && TileIndexCache.TryLoad(cacheFile, _end - _start, out List<(int tile, long off, long len, bool trunc)> cached))
 		{
@@ -240,7 +250,7 @@ public sealed class J2kCodestream : IDisposable
 		{
 			ScanTileParts();
 			IndexSource = "scan";
-			if (cacheFile != null && _parts.Length >= 256)
+			if (cacheFile != null && _parts.Length >= 2)
 			{
 				TileIndexCache.Save(cacheFile, _end - _start, _parts.Select(p => (p.Tile, p.Offset, p.Length)).ToList(), _truncated);
 			}
@@ -639,7 +649,11 @@ public sealed class J2kCodestream : IDisposable
 				ck = TileIndexCache.TryLoadCheckpoints(_indexPath, tile);
 				if (ck == null || ck.Visits != bases[bases.Length - 1])
 				{
+					System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
 					ck = td.BuildCheckpoints(bases, budget, _opt.Progress);
+					CheckpointSeconds += sw.Elapsed.TotalSeconds;
+					CheckpointBytes += td.Body.Length;
+					PacketsParsed += td.PacketCount;
 					if (td.Truncated) _truncated = true;
 					TileIndexCache.SaveCheckpoints(_indexPath, tile, ck);
 					td = PrepareTile(tile, budget);

@@ -65,6 +65,15 @@ internal sealed class CodeBlock
 	public int[] PieceLen = new int[2];
 	public int[] PieceSeg = new int[2];
 
+	public void Reset()
+	{
+		Included = false;
+		NumBps = 0;
+		Lblock = 3;
+		SegCount = 0;
+		PieceCount = 0;
+	}
+
 	public int TotalPasses
 	{
 		get
@@ -114,6 +123,24 @@ internal sealed class PrecinctState
 {
 	public PrecBand[] Bands;
 	public int LayersDone;
+	/// <summary>Empties the state of every code-block and tag tree so that the precinct object can serve for another precinct of the same shape (the walk of a huge tile reuses them).</summary>
+	public void Reset()
+	{
+		LayersDone = 0;
+		foreach (PrecBand pb in Bands)
+		{
+			foreach (CodeBlock cb in pb.Blocks) cb.Reset();
+			pb.Incl?.Reset();
+			pb.Zbp?.Reset();
+		}
+	}
+
+	/// <summary>True when the two precincts have the same number of code-blocks in every band.</summary>
+	public bool SameShape(PrecinctState o)
+	{
+		for (int i = 0; i < Bands.Length; i++) if (Bands[i].Cw != o.Bands[i].Cw || Bands[i].Ch != o.Bands[i].Ch) return false;
+		return true;
+	}
 }
 
 /// <summary>Geometry of one tile (all its components, resolutions, bands, precinct grids) and the creation of precinct states.</summary>
@@ -241,6 +268,53 @@ internal sealed class TileGeom
 		return tc;
 	}
 
+	public static long ShapeKey(int c, int r, PrecinctState ps)
+	{
+		long k = ((long)c << 48) ^ ((long)r << 40);
+		foreach (PrecBand pb in ps.Bands) k = k * 1000003L + ((long)pb.Cw << 20) + pb.Ch;
+		return k;
+	}
+
+	/// <summary>The shape key of a precinct (what ShapeKey gives for its state) without making the state.</summary>
+	public static long ShapeOf(TileComp tc, int r, int p)
+	{
+		ResGeom rg = tc.Res[r];
+		int pi = p % rg.Pw;
+		int pj = p / rg.Pw;
+		long px0 = ((long)(rg.X0 >> rg.PPx) + pi) << rg.PPx;
+		long py0 = ((long)(rg.Y0 >> rg.PPy) + pj) << rg.PPy;
+		long px1 = px0 + (1L << rg.PPx);
+		long py1 = py0 + (1L << rg.PPy);
+		long k = ((long)tc.Index << 48) ^ ((long)r << 40);
+		for (int b = 0; b < rg.Bands.Length; b++)
+		{
+			BandGeom bg = rg.Bands[b];
+			long ax0 = r == 0 ? px0 : px0 / 2, ay0 = r == 0 ? py0 : py0 / 2, ax1 = r == 0 ? px1 : px1 / 2, ay1 = r == 0 ? py1 : py1 / 2;
+			int bx0 = (int)Math.Max(bg.X0, ax0), by0 = (int)Math.Max(bg.Y0, ay0), bx1 = (int)Math.Min(bg.X1, ax1), by1 = (int)Math.Min(bg.Y1, ay1);
+			int cw = 0, ch = 0;
+			if (bx1 > bx0 && by1 > by0)
+			{
+				int xcb = Math.Min(tc.Cc.Xcb, r == 0 ? rg.PPx : rg.PPx - 1);
+				int ycb = Math.Min(tc.Cc.Ycb, r == 0 ? rg.PPy : rg.PPy - 1);
+				cw = Geo.Ceil2(bx1, xcb) - (bx0 >> xcb);
+				ch = Geo.Ceil2(by1, ycb) - (by0 >> ycb);
+			}
+			k = k * 1000003L + ((long)cw << 20) + ch;
+		}
+		return k;
+	}
+
+	/// <summary>A precinct state for a walk: a pooled object of the same shape (number of code-blocks per band) when one is free, else a new one.</summary>
+	public static PrecinctState CreatePrecinctShape(TileComp tc, int r, int p, Dictionary<long, Stack<PrecinctState>> pool, InflateBudget budget)
+	{
+		long shape = ShapeOf(tc, r, p);
+		if (pool.TryGetValue(shape, out Stack<PrecinctState> st) && st.Count > 0)
+		{
+			return st.Pop();
+		}
+		return CreatePrecinct(tc, r, p, budget);
+	}
+
 	/// <summary>Creates the state of one precinct (its code-blocks and tag trees); the memory is counted against the budget first.</summary>
 	public static PrecinctState CreatePrecinct(TileComp tc, int r, int p, InflateBudget budget)
 	{
@@ -328,6 +402,12 @@ internal sealed class TagTree
 		for (int i = 0; i < _levels; i++) _start[i + 1] = _start[i] + _w[i] * _h[i];
 		_value = new int[_start[_levels]];
 		_low = new int[_start[_levels]];
+		for (int i = 0; i < _value.Length; i++) _value[i] = int.MaxValue;
+	}
+
+	public void Reset()
+	{
+		Array.Clear(_low, 0, _low.Length);
 		for (int i = 0; i < _value.Length; i++) _value[i] = int.MaxValue;
 	}
 

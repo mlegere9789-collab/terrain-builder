@@ -14,7 +14,7 @@ internal static class TileIndexCache
 {
 	private const int Magic = 0x49324A54; // "TJ2I"
 	private const int Version = 1;
-	public const long MinFileBytes = 32L << 20;
+	public const long DefaultMinFileBytes = 32L << 20;
 
 	public static string DefaultFolder()
 	{
@@ -23,13 +23,13 @@ internal static class TileIndexCache
 		return Path.Combine(root, "TerrainBuilder", "jp2index");
 	}
 
-	public static string PathFor(Stream s, long start, long end, string folder)
+	public static string PathFor(Stream s, long start, long end, string folder, long minFileBytes)
 	{
 		try
 		{
 			if (folder != null && folder.Length == 0) return null;
 			FileStream fs = s as FileStream;
-			if (fs == null || end - start < MinFileBytes) return null;
+			if (fs == null || end - start < minFileBytes) return null;
 			FileInfo fi = new FileInfo(fs.Name);
 			using (SHA256 sha = SHA256.Create())
 			{
@@ -127,11 +127,13 @@ internal static class TileIndexCache
 
 	private const int CkMagic = 0x43324A54; // "TJ2C"
 
+	private static string CheckpointPath(string indexPath) => indexPath == null ? null : Path.ChangeExtension(indexPath, ".tjc");
+
 	public static TileData.Checkpoints TryLoadCheckpoints(string indexPath, int tile)
 	{
 		try
 		{
-			string path = indexPath == null ? null : indexPath + "c";
+			string path = CheckpointPath(indexPath);
 			if (path == null || !File.Exists(path)) return null;
 			using (BinaryReader r = new BinaryReader(File.OpenRead(path)))
 			{
@@ -160,7 +162,7 @@ internal static class TileIndexCache
 		try
 		{
 			if (indexPath == null) return;
-			string path = indexPath + "c";
+			string path = CheckpointPath(indexPath);
 			List<(int, TileData.Checkpoints)> all = new List<(int, TileData.Checkpoints)>();
 			if (File.Exists(path))
 			{
