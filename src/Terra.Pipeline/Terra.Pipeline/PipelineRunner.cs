@@ -160,6 +160,7 @@ public static class PipelineRunner
 			List<IDisposable> list3 = new List<IDisposable>();
 			List<JobSource> list4 = new List<JobSource>();
 			List<JobSource> cloudJs = new List<JobSource>();
+			List<AuditItem> jp2Skipped = new List<AuditItem>();
 			Dictionary<int, RasterOpened> dictionary = new Dictionary<int, RasterOpened>();
 			string commonTarget = CommonGeographicTarget(job);
 			// sources whose coordinate system counts in feet (or another unit than the metre) are presented in metres; what was converted is listed here for the audit and for the job's own coordinates
@@ -189,7 +190,7 @@ public static class PipelineRunner
 						RasterOpened rasterOpened;
 						try
 						{
-							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input, commonTarget);
+							rasterOpened = RasterOpener.Open(source2.Path, fileKind, (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? ""), source2.Vertical, job.Input, commonTarget, false, (fileKind == FileKind.Jp2) ? AreaBox(job.Aoi) : null);
 						}
 						catch (TerraException e) when (fileKind == FileKind.Xyz && XyzGridSource.IsNotLattice(e))
 						{
@@ -207,6 +208,13 @@ public static class PipelineRunner
 						if (source is IDisposable item)
 						{
 							list3.Add(item);
+						}
+						if (rasterOpened.OutsideArea)
+						{
+							// a JPEG 2000 raster that does not touch the area: it is not read (its size may be billions of cells); the audit says so
+							list4.RemoveAt(list4.Count - 1);
+							jp2Skipped.Add(new AuditItem("J-02", "JPEG 2000 raster outside the area: " + fileName, "INFO", rasterOpened.Jp2 != null ? rasterOpened.Jp2.Describe() + "; it does not overlap the area you chose, so it is left out" : "it does not overlap the area you chose, so it is left out"));
+							continue;
 						}
 						IElevationSource metric = UnitScaledSource.Normalise(source, out CrsUnitFactors rasterUnits);
 						if (!ReferenceEquals(metric, source))
@@ -365,6 +373,13 @@ public static class PipelineRunner
 						{
 							list6.Add(new AuditItem("A-02", "CRS assumed: " + name2, "WARN", rasterOpened2.Format + Bi.T(": the file has no coordinate system; the job's ", " : le fichier n'a pas de système de coordonnées ; celui du job, ") + list[index].Grid.Horizontal + Bi.T(" is used", ", est utilisé"), InputMessages.W800(list[index].Grid.Horizontal, name2)));
 						}
+						if (rasterOpened2.Jp2 != null)
+						{
+							foreach (Jp2Finding jf in rasterOpened2.Jp2.Findings(name2))
+							{
+								list6.Add(new AuditItem(jf.Id, jf.Name, jf.Status, jf.Text));
+							}
+						}
 						if (rasterOpened2.Regrid != null)
 						{
 							list6.Add(new AuditItem("A-07", "Raster re-gridded: " + name2, "WARN", rasterOpened2.Format + ": " + rasterOpened2.Regrid, InputMessages.W804(rasterOpened2.FileCrs, list[index].Grid.Horizontal, name2)));
@@ -377,6 +392,13 @@ public static class PipelineRunner
 							Items = auditReport2.Items.Concat(list6).ToList()
 						};
 					}
+				}
+				if (jp2Skipped.Count > 0)
+				{
+					auditReport2 = auditReport2 with
+					{
+						Items = auditReport2.Items.Concat(jp2Skipped).ToList()
+					};
 				}
 				List<AuditItem> list7 = new List<AuditItem>();
 				List<(string Name, string Product)> list8 = new List<(string Name, string Product)>();
@@ -516,6 +538,16 @@ public static class PipelineRunner
 			}
 		}
 		return grids.Count < 2 ? "" : WarpedSource.ChooseCommonTarget(grids, "");
+	}
+
+	/// <summary>The bounding box of the area of a job in its own coordinates (xmin, ymin, xmax, ymax), or null when no area is chosen.</summary>
+	internal static double[]? AreaBox(Aoi? aoi)
+	{
+		if (aoi == null || !(aoi.XMax > aoi.XMin) || !(aoi.YMax > aoi.YMin))
+		{
+			return null;
+		}
+		return new[] { aoi.XMin, aoi.YMin, aoi.XMax, aoi.YMax };
 	}
 
 	private static PipelineResult RunCore(Job job, Progress? progress, AuditOptions? ao, string? previousHash, (IElevationSource source, AuditReport audit, List<IDisposable> handles)? prepared = null, string lodSuffix = "")

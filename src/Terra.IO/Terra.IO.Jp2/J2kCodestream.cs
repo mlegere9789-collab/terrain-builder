@@ -54,6 +54,8 @@ public sealed class J2kCodestream : IDisposable
 	private readonly object _lock = new object();
 	private bool _truncated;
 
+	public int OriginX => _siz.XOsiz;
+	public int OriginY => _siz.YOsiz;
 	public int Width => _siz.Width;
 	public int Height => _siz.Height;
 	public int Components => _siz.Components;

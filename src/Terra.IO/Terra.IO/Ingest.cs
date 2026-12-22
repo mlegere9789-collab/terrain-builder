@@ -134,6 +134,11 @@ public static class Ingest
 		}
 		Span<byte> span = array.AsSpan(0, num);
 		FileKind fileKind = FileDetect.Detect(span, path);
+		IngestItem? jp2Item = Jp2Ingest.TryClassify(path, origin, length, span, fileKind);
+		if (jp2Item != null)
+		{
+			return jp2Item;
+		}
 		string text = Path.GetExtension(path).ToLowerInvariant();
 		bool flag;
 		if ((uint)(fileKind - 1) <= 3u)

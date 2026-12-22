@@ -5,6 +5,12 @@ using Terra.Core;
 
 namespace Terra.IO.Jp2;
 
+public static class GeoMath
+{
+	/// <summary>ceil(a / 2^n) for a >= 0.</summary>
+	public static int Ceil2(long a, int n) => (int)((a + (1L << n) - 1) >> n);
+}
+
 internal static class Geo
 {
 	public static int CeilDiv(long a, long b) => (int)((a + b - 1) / b);

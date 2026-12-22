@@ -18,5 +18,7 @@ public enum FileKind
 	Hfa,
 	Hgt,
 	HdrRaster,
-	HdrHeader
+	HdrHeader,
+	/// <summary>A JPEG 2000 file (JP2 box signature or a raw codestream), recognised by its content (FixAA).</summary>
+	Jp2
 }

@@ -8,7 +8,7 @@ public static class RasterOpener
 {
 	public static bool IsExtraRaster(FileKind k)
 	{
-		if ((uint)(k - 6) <= 1u || (uint)(k - 12) <= 4u)
+		if ((uint)(k - 6) <= 1u || (uint)(k - 12) <= 4u || k == FileKind.Jp2)
 		{
 			return true;
 		}
@@ -19,11 +19,11 @@ public static class RasterOpener
 	/// Opens an elevation raster. <paramref name="commonTarget"/> is the one map system a job chose for all its geographic grids (see <see cref="WarpedSource.ChooseCommonTarget"/>);
 	/// <paramref name="probeOnly"/> returns the grid as the file has it, without re-gridding (the caller disposes it).
 	/// </summary>
-	public static RasterOpened Open(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options = null, string commonTarget = "", bool probeOnly = false)
+	public static RasterOpened Open(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options = null, string commonTarget = "", bool probeOnly = false, double[]? area = null, Action<double>? progress = null)
 	{
 		try
 		{
-			return OpenCore(path, kind, jobCrs, jobVertical, options, commonTarget, probeOnly);
+			return OpenCore(path, kind, jobCrs, jobVertical, options, commonTarget, probeOnly, area, progress);
 		}
 		catch (Exception ex) when (!ReaderGuard.IsPassThrough(ex))
 		{
@@ -31,8 +31,12 @@ public static class RasterOpener
 		}
 	}
 
-	private static RasterOpened OpenCore(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options, string commonTarget, bool probeOnly)
+	private static RasterOpened OpenCore(string path, FileKind kind, string jobCrs, string jobVertical, InputFormatOptions? options, string commonTarget, bool probeOnly, double[]? area = null, Action<double>? progress = null)
 	{
+		if (kind == FileKind.Jp2)
+		{
+			return OpenJp2(path, jobCrs, jobVertical, options ?? new InputFormatOptions(), commonTarget, probeOnly, area, progress);
+		}
 		if (options == null)
 		{
 			options = new InputFormatOptions();
@@ -141,6 +145,52 @@ public static class RasterOpener
 		return new RasterOpened(elevationSource, format, crsAssumed, crsBasis, regrid, horizontal);
 	}
 
+	/// <summary>
+	/// A JPEG 2000 elevation raster: opened for the area asked for (or as an overview of the whole raster), sampled, and judged: a raster of classes is refused, a raster of heights goes on through the same
+	/// re-gridding rules as every other raster.
+	/// </summary>
+	private static RasterOpened OpenJp2(string path, string jobCrs, string jobVertical, InputFormatOptions options, string commonTarget, bool probeOnly, double[]? area, Action<double>? progress)
+	{
+		Jp2ElevationSource src = Jp2ElevationSource.Open(path, new Jp2OpenOptions { JobCrs = jobCrs, JobVertical = jobVertical, Area = area, Band = options.Band, Probe = probeOnly, Progress = progress, CellBudget = 25L * 1000 * 1000, WholeRasterCellBudget = 4L * 1000 * 1000 });
+		try
+		{
+			Jp2Facts facts = src.Facts;
+			if (!probeOnly)
+			{
+				if (!facts.OutsideArea)
+				{
+					src.Sample();
+				}
+				if (facts.Kind == Jp2ValueKind.Classes)
+				{
+					throw new TerraException(new Msg("E110", Severity.Block, "This raster looks like classes, not heights.", Path.GetFileName(path) + ": " + facts.KindWhy, "Choose an elevation raster (a DEM or DTM), or the point cloud it was made from."));
+				}
+			}
+			if (probeOnly || facts.OutsideArea)
+			{
+				return new RasterOpened(src, "JPEG 2000 raster", facts.CrsAssumed, facts.CrsBasis, null, src.Info.Horizontal) { Jp2 = facts, OutsideArea = facts.OutsideArea };
+			}
+			IElevationSource source = src;
+			string regrid = null;
+			GridInfo info = src.Info;
+			bool geographic = WarpedSource.IsGeographic(info.Horizontal);
+			bool uneven = Math.Abs(Math.Abs(info.Dx) - Math.Abs(info.Dy)) > 1E-09 * Math.Abs(info.Dx);
+			if (geographic || uneven)
+			{
+				string target = (geographic && !string.IsNullOrWhiteSpace(commonTarget) && string.IsNullOrWhiteSpace(options.RegridCrs)) ? commonTarget : WarpedSource.ChooseTarget(info, options.RegridCrs);
+				double step = (options.RegridStep > 0.0) ? options.RegridStep : WarpedSource.ChooseStep(info, target);
+				source = new WarpedSource(src, target, step);
+				regrid = ((WarpedSource)source).Description;
+			}
+			return new RasterOpened(source, "JPEG 2000 raster", facts.CrsAssumed, facts.CrsBasis, regrid, info.Horizontal) { Jp2 = facts };
+		}
+		catch
+		{
+			src.Dispose();
+			throw;
+		}
+	}
+
 	private static char? ParseDelimiter(string spec)
 	{
 		string text = (spec ?? "auto").Trim().ToLowerInvariant();
@@ -223,6 +273,8 @@ public static class RasterOpener
 		case FileKind.HdrRaster:
 		case FileKind.HdrHeader:
 			return "raster with header";
+		case FileKind.Jp2:
+			return "JPEG 2000 raster";
 		case FileKind.EsriAscii:
 			return "Esri ASCII grid";
 		case FileKind.Xyz:

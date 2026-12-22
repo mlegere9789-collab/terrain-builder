@@ -13,6 +13,10 @@ public static class FileDetect
 
 	public static FileKind Detect(ReadOnlySpan<byte> h, string? path)
 	{
+		if (Terra.IO.Jp2.Jp2Container.Looks(h))
+		{
+			return FileKind.Jp2;
+		}
 		if (h.Length >= 4)
 		{
 			if (h[0] == 73 && h[1] == 73 && h[2] == 42 && h[3] == 0)
