@@ -39,7 +39,7 @@ public sealed class FixABDocsTests
 	[Fact]
 	public void TheReachDocumentListsEveryAddressOfTheRecordsOfTheRound()
 	{
-		string doc = Read("docs/PROVIDER_REACH_FIXAB.md");
+		string doc = Read("docs/PROVIDER_REACH_US.md");
 		foreach (Provider p in ProviderRegistry.All.Where(p => p.Id.StartsWith("us-", StringComparison.Ordinal)))
 		{
 			Assert.Contains("| " + p.Homepage + " |", doc);
@@ -82,7 +82,7 @@ public sealed class FixABDocsTests
 			int ma = r.Out.IndexOf("MassGIS Data: LiDAR Terrain Data", StringComparison.Ordinal);
 			int ept = r.Out.IndexOf("USGS 3DEP LiDAR point clouds", StringComparison.Ordinal);
 			Assert.True(ma > 0 && ept > ma, "the state's page comes before the federal one");
-			Assert.Contains("[automatic]", r.Out);
+			Assert.Contains(", automatic]", r.Out);
 			Assert.Contains("[Massachusetts, web page]", r.Out);
 			Assert.Contains("FEMA National Flood Hazard Layer", r.Out);
 			var fr = Terra.Tests.FixG.CliHarness.Run(dir, "providers", "--near", "42.3704 -71.9467", "--lang", "fr");

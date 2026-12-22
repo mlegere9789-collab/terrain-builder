@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes docs/PROVIDER_AUTOMATION.md: for every provider of the registry (src/Terra.AnyPlace/Data/providers.json) whether its tiles are found automatically or the plug-in only opens its web page,
 how, and whether any service was ever contacted for it (the `checked` line of the record).   python3 tools/anyplace/gen_provider_automation.py"""
-import json, os, collections
+import json, os, re, collections
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 d = json.load(open(os.path.join(root, 'src', 'Terra.AnyPlace', 'Data', 'providers.json'), encoding='utf-8'))['providers']
 HOW = {'Stac': 'STAC API searched with the area', 'StaticStac': 'static STAC catalogue walked from its root', 'Grid': 'tile names computed from their coordinates (no internet needed)', 'DegreeGrid': 'tile names computed from the corner of each degree square (no internet needed)',
@@ -14,6 +14,7 @@ def how(p):
     return HOW.get(p['access'], p['access'])
 def live(p):
     c = p.get('checked', '')
+    c = re.sub(r'\s*\(fix round [A-Z]+\)', '', c)
     return ('answered when checked: ' + c) if c else 'never contacted (written from the provider\'s documentation)'
 auto = [p for p in d if p['access'] != 'Portal']
 link = [p for p in d if p['access'] == 'Portal']
@@ -49,10 +50,10 @@ L += ['', '## Counts by kind of access', '', '| Access | Providers |', '|---|---
 L += ['', '## What was read live in the build environment (2026-12-21 and 2026-12-22)', '',
       '* `service.pdok.nl` (the Netherlands, AHN, CC0): the INSPIRE download feed of the terrain model answered HTTP 200 and listed 1,373 sheets with size and footprint; the real answer (cut to a few sheets) is the fixture of `AtomTileFinderTests`.',
       '* `data.geo.admin.ch` (Switzerland): the host answered HTTP 200 to a plain request for a STAC collection; the finder for its provider is tested with recorded answers.',
-      '* 2026-12-22 (fix round AB): `tnmaccess.nationalmap.gov` (the National Map products API answered for Rutland, Massachusetts, Anchorage and Austin: LiDAR point clouds, original-resolution elevation models, 1 m models, Alaska IFSAR), `prd-tnm.s3.amazonaws.com` (a 1/3 arc-second tile answered HTTP 200), '
+      '* 2026-12-22: `tnmaccess.nationalmap.gov` (the National Map products API answered for Rutland, Massachusetts, Anchorage and Austin: LiDAR point clouds, original-resolution elevation models, 1 m models, Alaska IFSAR), `prd-tnm.s3.amazonaws.com` (a 1/3 arc-second tile answered HTTP 200), '
       '`raw.githubusercontent.com` (the 3DEP project outlines: 2,287 projects, two of them cover Rutland), `s3-us-west-2.amazonaws.com` (the `ept.json` of project MA_CentralEastern_1_2021 answered HTTP 200), `services1.arcgis.com` (the MassGIS ArcGIS organisation: 492 services, the 2025 orthophoto tile index answered for Rutland) '
       'and `s3.us-east-1.amazonaws.com` / `s3.dualstack.us-east-1.amazonaws.com` (the MassGIS download area: folder lidar/ listed, one orthophoto tile answered HTTP 200).',
-      '* 2026-12-22: the portal pages of the states, territories and federal agencies (106 addresses, `docs/PROVIDER_REACH_FIXAB.tsv`) were each asked once: **105 were refused by the build machine\'s proxy, so their records are written from the owners\' documentation (`checked` is empty)**; the one that answered with an error is the existing Microsoft building footprints page on github.com (HTTP 403).',
+      '* 2026-12-22: the portal pages of the states, territories and federal agencies (106 addresses, `docs/PROVIDER_REACH_US.md`) were each asked once: **105 were refused by the build machine\'s proxy, so their records are written from the owners\' documentation (`checked` is empty)**; the one that answered with an error is the existing Microsoft building footprints page on github.com (HTTP 403).',
       '* Every other provider host was either refused by the build machine\'s proxy (HTTP 403) or not asked. Nothing else was contacted.', '']
 open(os.path.join(root, 'docs', 'PROVIDER_AUTOMATION.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
 print(len(d), len(auto), len(link))

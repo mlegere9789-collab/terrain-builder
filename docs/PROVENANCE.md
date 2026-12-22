@@ -156,7 +156,7 @@ Bundled data files, with origin, licence, date (2026-12-20; the region outlines 
 
 | File | Origin | Licence | SHA-256 |
 |---|---|---|---|
-| `providers.json` | compiled for this plug-in from each provider's public documentation (see THIRD-PARTY-NOTICES.AnyPlace.md); generated from tools/anyplace data tables | facts; not copyrightable (each record names the provider's own licence) | 6c1093e0424182305ea7c54b7e3c3dcb8dba81cb88583bb8d2d7aacd52bed562 |
+| `providers.json` | compiled for this plug-in from each provider's public documentation (see THIRD-PARTY-NOTICES.AnyPlace.md); generated from tools/anyplace data tables | facts; not copyrightable (each record names the provider's own licence) | 14aa1c53d91285c5034ac76242a00aabd7931450eb46a8907a3e0627eaf49fc5 |
 | `countries.txt` | compiled from ISO 3166-1 codes and common names (English, French) | facts; not copyrightable | 17db1c9d115552d98c95a867cddbc0809c2c09c47bf239ff0d076413d73ed53d |
 | `gazetteer.txt` | compiled from public geographic knowledge: town centres to about 0.01 degree | facts; not copyrightable | 8429353e7e082e8e6fbfa64282e0cc5a67b5784a26cbf1f0993219e91d002750 |
 | `country_outlines.json.gz` | Natural Earth 1:50m Admin 0 - Countries, https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson (source file SHA-256 3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb), fetched 2026-12-20, simplified by tools/anyplace/make_country_outlines.py | public domain (Natural Earth); credit: Made with Natural Earth | b32c987aad8f0f1b149bb10012546c2f5d16979dcb8d4e510add0c1f66bcc443 |

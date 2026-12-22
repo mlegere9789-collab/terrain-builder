@@ -1,6 +1,6 @@
-# Reach of the provider addresses of fix round AB (2026-12-22)
+# Reach of the provider addresses of the United States records (2026-12-22)
 
-Each address of the 98 records added by fix round AB (portal pages, licence pages, the addresses of the federal programs) was asked once with `curl` through the build machine's proxy (user agent `TerrainBuilderRegistryCheck/1.0`, 20 s). `000` means the proxy refused the connection (the host is not allowed from the build machine); nothing was done to get around it. A record whose page did not answer keeps an empty `checked` field: it is written from the owner's documentation. The services that did answer (the National Map API, the AWS buckets, the MassGIS ArcGIS organisation) are named in `PROVIDER_AUTOMATION.md` and in the `checked` field of the record they serve.
+Each address of the 98 records added for the United States (portal pages, licence pages, the addresses of the federal programs) was asked once with `curl` through the build machine's proxy (user agent `TerrainBuilderRegistryCheck/1.0`, 20 s). `000` means the proxy refused the connection (the host is not allowed from the build machine); nothing was done to get around it. A record whose page did not answer keeps an empty `checked` field: it is written from the owner's documentation. The services that did answer (the National Map API, the AWS buckets, the MassGIS ArcGIS organisation) are named in `PROVIDER_AUTOMATION.md` and in the `checked` field of the record they serve.
 
 | HTTP | Address |
 |---|---|

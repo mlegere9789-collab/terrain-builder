@@ -90,7 +90,7 @@ def main():
                    "dalles d'altitude et, pour le relevé de 2021, des rasters de terrain nu zippés nommés par carré de grille et numéros de dalle, par exemple be_19TBG250656.zip, en UTM zone 19 ou 18). "
                    "Terra ouvre la page MassGIS : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers. Les nuages de points des mêmes relevés (pour la région de Rutland : projet "
                    "MA_CentralEastern_1_2021) sont trouvés automatiquement par les fiches USGS 3DEP listées ensuite.")
-    L["params"] = {"crsChoices": "EPSG:26986;EPSG:2249;EPSG:26919;EPSG:26918", "downloadArea": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/"}
+    L["params"] = {"crsChoices": "EPSG:26986;EPSG:2249;EPSG:26919;EPSG:26918"}
     L["crs"] = ""
     L["checked"] = "2026-12-22 the MassGIS download area (Amazon S3, folder lidar/) answered with its folders and files; the mass.gov page itself could not be reached from the build machine"
     ma["us-ma-gis"]["params"]["crsChoices"] = "EPSG:26986;EPSG:2249;EPSG:26919;EPSG:26918"
