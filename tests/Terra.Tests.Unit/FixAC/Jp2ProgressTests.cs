@@ -125,11 +125,42 @@ public sealed class Jp2ProgressTests
 				// a window elsewhere needs its own walk, and gives the same samples as a read made on a fresh file
 				int[] other = img.ReadWindow(0, 3000, 3100, 200, 100);
 				Assert.Equal(1, img.Codestream.LargeTileCacheHits);
+				J2kCodestream.ClearSharedCaches();
 				using (Jp2Image fresh = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = "" }))
 				{
 					Assert.True(other.SequenceEqual(fresh.ReadWindow(0, 3000, 3100, 200, 100)));
 					Assert.True(inner.SequenceEqual(fresh.ReadWindow(0, 4000, 4000, 100, 80)));
 				}
+			}
+		}
+		finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
+	}
+
+	[Fact]
+	public void AnotherReaderOfTheSameFileReusesWhatTheFirstOneKeptSoTheAuditTheEstimateAndTheBuildWalkOnce()
+	{
+		string dir = Jp2Fixtures.NewTemp("prog5");
+		try
+		{
+			string f = Make(dir, 8192);
+			int[] a;
+			using (Jp2Image first = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = "" }))
+			{
+				a = first.ReadWindow(0, 3900, 3900, 400, 300);
+				Assert.Equal(0, first.Codestream.LargeTileCacheHits);
+			}
+			Stopwatch sw = Stopwatch.StartNew();
+			using (Jp2Image second = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = "" }))
+			{
+				int[] b = second.ReadWindow(0, 3900, 3900, 400, 300);
+				Assert.Equal(1, second.Codestream.LargeTileCacheHits);
+				Assert.True(a.SequenceEqual(b));
+			}
+			J2kCodestream.ClearSharedCaches();
+			using (Jp2Image third = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = "" }))
+			{
+				Assert.True(a.SequenceEqual(third.ReadWindow(0, 3900, 3900, 400, 300)));
+				Assert.Equal(0, third.Codestream.LargeTileCacheHits);
 			}
 		}
 		finally { try { Directory.Delete(dir, true); } catch (IOException) { } }

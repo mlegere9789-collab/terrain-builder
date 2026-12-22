@@ -45,7 +45,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 | I-04 | M | Tolerant IGN name parser | unit, differential | - |
 | I-05 | S | Sidecar JSON reader | unit, differential | - |
 | I-06 | M | Product-type guard | unit, differential | - |
-| I-07 | S | Other raster formats | unit, reference, differential, rhino | CO-101, CO-102 |
+| I-07 | S | Other raster formats | unit, reference, differential, rhino | CO-101, CO-102, CO-103 |
 | I-08 | S | Point-cloud input | unit, differential | - |
 | I-09 | C | IGN download assistant | unit, rhino | CO-44 |
 | I-10 | M | Checksums | unit, differential | - |

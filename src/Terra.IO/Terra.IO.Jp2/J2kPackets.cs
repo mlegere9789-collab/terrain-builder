@@ -726,113 +726,108 @@ internal sealed class TileData
 	/// not need only advance the length of the body (<paramref name="gap"/>); the others get a <see cref="CodeBlock"/> and a piece each.
 	/// </summary>
 	private void ReadBandCompact(TileComp tc, PacketId id, CompactBand cb, BandGeom bg, PacketBits bits, List<(CodeBlock cb, int seg, long len)> pieces, ref long gap)
+{
+	if (cb.St == null) throw J2kParse.Bad("a packet for a precinct that had its last layer");
+	int style = tc.Cc.Style;
+	int thr = id.L + 1;
+	int cw = cb.Cw, ch = cb.Ch;
+	byte[] st = cb.St, sidx = cb.SegIdx, spas = cb.SegPas;
+	CompactTagTree incl = cb.Incl, zbp = cb.Zbp;
+	incl.BeginPacket();
+	for (int j = 0; j < ch; j++)
 	{
-		if (cb.St == null) throw J2kParse.Bad("a packet for a precinct that had its last layer");
-		int style = tc.Cc.Style;
-		int thr = id.L + 1;
-		int cw = cb.Cw, ch = cb.Ch;
-		byte[] st = cb.St, sidx = cb.SegIdx, spas = cb.SegPas;
-		CompactTagTree incl = cb.Incl, zbp = cb.Zbp;
-		incl.BeginPacket();
-		for (int j = 0; j < ch; j++)
+		if ((_tick += cw) >= TickBlocks) Tick();
+		int row = j * cw;
+		bool rowKept = j >= cb.RJ0 && j < cb.RJ1;
+		for (int i = 0; i < cw; i++)
 		{
-			if ((_tick += cw) >= TickBlocks) Tick();
-			int row = j * cw;
-			bool rowKept = j >= cb.RJ0 && j < cb.RJ1;
-			for (int i = 0; i < cw; i++)
+			int k = row + i;
+			int s = st[k];
+			bool inc;
+			if ((s & 0x80) != 0) inc = bits.Bit() != 0;
+			else inc = incl.DecodeIncl(bits, st, k, i, j, thr);
+			if (!inc) continue;
+			bool kept = rowKept && i >= cb.RI0 && i < cb.RI1;
+			CodeBlock rcb = null;
+			if ((s & 0x80) == 0)
 			{
-				int k = row + i;
-				int s = st[k];
-				bool inc;
-				if ((s & 0x80) != 0) inc = bits.Bit() != 0;
-				else inc = incl.DecodeIncl(bits, i, j, thr);
-				if (!inc) continue;
-				bool kept = rowKept && i >= cb.RI0 && i < cb.RI1;
-				CodeBlock rcb = null;
-				if ((s & 0x80) == 0)
+				int nbps = bg.Mb - zbp.DecodeValue(bits, i, j, 80);
+				if (nbps < 0 || nbps + tc.Roi > 30) throw new NotSupportedException("JPEG 2000: a code-block with more than 30 magnitude bit-planes is not supported");
+				s = 0x80 | 3;
+				spas[k] = 0;
+				if (sidx != null) sidx[k] = 0;
+				if (kept)
 				{
-					int z = 1;
-					while (!zbp.Decode(bits, i, j, z))
-					{
-						z++;
-						if (z > 80) throw J2kParse.Bad("zero bit-plane count out of range");
-					}
-					int nbps = bg.Mb + 1 - z;
-					if (nbps < 0 || nbps + tc.Roi > 30) throw new NotSupportedException("JPEG 2000: a code-block with more than 30 magnitude bit-planes is not supported");
-					s = 0x80 | 3;
-					sidx[k] = 0;
-					spas[k] = 0;
-					if (kept)
-					{
-						rcb = cb.NewBlock(i, j);
-						rcb.Included = true;
-						rcb.NumBps = nbps;
-						if (cb.Rec == null) cb.Rec = new Dictionary<int, CodeBlock>();
-						cb.Rec[k] = rcb;
-					}
+					rcb = cb.NewBlock(i, j);
+					rcb.Included = true;
+					rcb.NumBps = nbps;
+					if (cb.Rec == null) cb.Rec = new Dictionary<int, CodeBlock>();
+					cb.Rec[k] = rcb;
 				}
-				else if (kept && cb.Rec != null) cb.Rec.TryGetValue(k, out rcb);
-				int passes;
-				if (bits.Bit() == 0) passes = 1;
-				else if (bits.Bit() == 0) passes = 2;
+			}
+			else if (kept && cb.Rec != null) cb.Rec.TryGetValue(k, out rcb);
+			int passes;
+			if (bits.Bit() == 0) passes = 1;
+			else if (bits.Bit() == 0) passes = 2;
+			else
+			{
+				int v = bits.Bits(2);
+				if (v != 3) passes = 3 + v;
 				else
 				{
-					int v = bits.Bits(2);
-					if (v != 3) passes = 3 + v;
-					else
-					{
-						v = bits.Bits(5);
-						passes = v != 31 ? 6 + v : 37 + bits.Bits(7);
-					}
+					v = bits.Bits(5);
+					passes = v != 31 ? 6 + v : 37 + bits.Bits(7);
 				}
-				int lblock = s & 0x3F;
-				while (bits.Bit() != 0)
+			}
+			int lblock = s & 0x7F;
+			while (bits.Bit() != 0)
+			{
+				lblock++;
+				if (lblock > 40) throw J2kParse.Bad("code-block length field out of range");
+			}
+			st[k] = (byte)(0x80 | lblock);
+			int segIdx = sidx != null ? sidx[k] : 0;
+			int segPas = spas[k];
+			if (segPas == MaxPassesForIndex(style, segIdx))
+			{
+				if (sidx == null) throw J2kParse.Bad("too many coding passes in a code-block");
+				segIdx++;
+				segPas = 0;
+			}
+			int n = passes;
+			while (n > 0)
+			{
+				if (segIdx > 200 || (sidx == null && segIdx > 0)) throw J2kParse.Bad("too many codeword segments in a code-block");
+				int take = Math.Min(MaxPassesForIndex(style, segIdx) - segPas, n);
+				int fl = 31 - LeadingZeros((uint)take);
+				int len = bits.Bits(lblock + fl);
+				segPas += take;
+				if (rcb != null)
 				{
-					lblock++;
-					if (lblock > 40) throw J2kParse.Bad("code-block length field out of range");
+					while (rcb.SegCount <= segIdx) rcb.AddSeg(MaxPassesForIndex(style, rcb.SegCount));
+					rcb.SegPasses[segIdx] += take;
+					if (gap > 0)
+					{
+						pieces.Add((null, 0, gap));
+						gap = 0;
+					}
+					pieces.Add((rcb, segIdx, len));
 				}
-				st[k] = (byte)(0x80 | lblock);
-				int segIdx = sidx[k];
-				int segPas = spas[k];
-				if (segPas == MaxPassesForIndex(style, segIdx))
+				else gap += len;
+				n -= take;
+				if (n > 0)
 				{
 					segIdx++;
 					segPas = 0;
 				}
-				int n = passes;
-				while (n > 0)
-				{
-					if (segIdx > 200) throw J2kParse.Bad("too many codeword segments in a code-block");
-					int take = Math.Min(MaxPassesForIndex(style, segIdx) - segPas, n);
-					int fl = 31 - LeadingZeros((uint)take);
-					int len = bits.Bits(lblock + fl);
-					segPas += take;
-					if (rcb != null)
-					{
-						while (rcb.SegCount <= segIdx) rcb.AddSeg(MaxPassesForIndex(style, rcb.SegCount));
-						rcb.SegPasses[segIdx] += take;
-						if (gap > 0)
-						{
-							pieces.Add((null, 0, gap));
-							gap = 0;
-						}
-						pieces.Add((rcb, segIdx, len));
-					}
-					else gap += len;
-					n -= take;
-					if (n > 0)
-					{
-						segIdx++;
-						segPas = 0;
-					}
-				}
-				sidx[k] = (byte)segIdx;
-				spas[k] = (byte)segPas;
 			}
+			if (sidx != null) sidx[k] = (byte)segIdx;
+			spas[k] = (byte)segPas;
 		}
 	}
+}
 
-	private static int LeadingZeros(uint v)
+private static int LeadingZeros(uint v)
 	{
 		int n = 0;
 		if (v == 0) return 32;

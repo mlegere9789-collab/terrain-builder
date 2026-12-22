@@ -656,28 +656,83 @@ public sealed class J2kCodestream : IDisposable
 	/// </summary>
 	private TileData LargeTileFor(int tile, TileGeom g0, int[] comps, Rect[][] needs, int rNeeded, InflateBudget budget)
 	{
-		LargeCacheEntry c = _largeCache;
-		if (c != null && c.Tile == tile && c.Comps.SequenceEqual(comps))
+		if (CoveredBy(_largeCache, tile, comps, needs))
 		{
-			bool covered = true;
-			for (int i = 0; i < comps.Length && covered; i++)
-			{
-				for (int r = 0; r < needs[i].Length; r++)
-				{
-					if (needs[i][r].Empty) continue;
-					if (r >= c.Needs[i].Length || !Contains(c.Needs[i][r], needs[i][r])) { covered = false; break; }
-				}
-			}
-			if (covered)
-			{
-				LargeTileCacheHits++;
-				return c.Td;
-			}
+			LargeTileCacheHits++;
+			return _largeCache.Td;
 		}
 		_largeCache = null;
+		string key = SharedKey(tile);
+		if (key != null)
+		{
+			LargeCacheEntry shared = null;
+			lock (SharedLarge)
+			{
+				foreach (KeyValuePair<string, LargeCacheEntry> kv in SharedLarge)
+				{
+					if (kv.Key == key) shared = kv.Value;
+				}
+			}
+			if (CoveredBy(shared, tile, comps, needs))
+			{
+				// another reader of the same file (the audit, the estimate, the preview and the build each open the raster) walked these headers a moment ago
+				_largeCache = shared;
+				LargeTileCacheHits++;
+				return shared.Td;
+			}
+		}
 		TileData td = LoadLargeTile(tile, g0, comps, needs, rNeeded, budget);
-		if (!td.Truncated) _largeCache = new LargeCacheEntry { Tile = tile, Comps = comps, Needs = needs, Td = td };
+		if (!td.Truncated)
+		{
+			_largeCache = new LargeCacheEntry { Tile = tile, Comps = comps, Needs = needs, Td = td };
+			if (key != null)
+			{
+				lock (SharedLarge)
+				{
+					SharedLarge.RemoveAll(kv => kv.Key == key);
+					SharedLarge.Add(new KeyValuePair<string, LargeCacheEntry>(key, _largeCache));
+					while (SharedLarge.Count > 2) SharedLarge.RemoveAt(0);
+				}
+			}
+		}
 		return td;
+	}
+
+	private static bool CoveredBy(LargeCacheEntry c, int tile, int[] comps, Rect[][] needs)
+	{
+		if (c == null || c.Tile != tile || !c.Comps.SequenceEqual(comps)) return false;
+		for (int i = 0; i < comps.Length; i++)
+		{
+			for (int r = 0; r < needs[i].Length; r++)
+			{
+				if (needs[i][r].Empty) continue;
+				if (r >= c.Needs[i].Length || !Contains(c.Needs[i][r], needs[i][r])) return false;
+			}
+		}
+		return true;
+	}
+
+	private static readonly List<KeyValuePair<string, LargeCacheEntry>> SharedLarge = new List<KeyValuePair<string, LargeCacheEntry>>();
+
+	/// <summary>Forgets what readers of files kept for each other (the kept code-blocks of the last large tiles); the readers keep their own.</summary>
+	public static void ClearSharedCaches()
+	{
+		lock (SharedLarge)
+		{
+			SharedLarge.Clear();
+		}
+	}
+
+	/// <summary>What identifies a large tile of a file on disk for another reader of the same file: the path, size and time of the file, the tile and the options that change what is parsed; null for a stream that is not a file.</summary>
+	private string SharedKey(int tile)
+	{
+		if (!(_file is FileStream fs)) return null;
+		try
+		{
+			return fs.Name + "|" + fs.Length.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + File.GetLastWriteTimeUtc(fs.Name).Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + _start + "|" + tile + "|" + _opt.CompactPrecinctBlocks + "|" + _opt.RetainAllBlockLimit;
+		}
+		catch (IOException) { return null; }
+		catch (UnauthorizedAccessException) { return null; }
 	}
 	private string _indexPath;
 

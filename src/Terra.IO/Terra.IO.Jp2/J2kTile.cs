@@ -399,11 +399,12 @@ internal sealed class TileGeom
 				pb.Cw = Geo.Ceil2(bx1, xcb) - cx0;
 				pb.Ch = Geo.Ceil2(by1, ycb) - cy0;
 				long n = (long)pb.Cw * pb.Ch;
-				if (n >= td.CompactMin)
+				if (n >= td.CompactMin && td.Geom.Layers <= 127)
 				{
-					long bytes = CompactBand.BytesFor(pb.Cw, pb.Ch);
+					bool multi = (tc.Cc.Style & (Tier1Decoder.StyleTermAll | Tier1Decoder.StyleBypass)) != 0;
+					long bytes = CompactBand.BytesFor(pb.Cw, pb.Ch, multi);
 					td.TakeState(bytes, n, r);
-					CompactBand cbd = new CompactBand { Cw = pb.Cw, Ch = pb.Ch, Bx0 = bx0, By0 = by0, Bx1 = bx1, By1 = by1, Cx0 = cx0, Cy0 = cy0, Xcb = xcb, Ycb = ycb };
+					CompactBand cbd = new CompactBand { Cw = pb.Cw, Ch = pb.Ch, Bx0 = bx0, By0 = by0, Bx1 = bx1, By1 = by1, Cx0 = cx0, Cy0 = cy0, Xcb = xcb, Ycb = ycb, MultiSegment = multi };
 					cbd.Allocate();
 					if (td.RetainAll) cbd.RecordAll();
 					else if (record && td.NeedRect != null)

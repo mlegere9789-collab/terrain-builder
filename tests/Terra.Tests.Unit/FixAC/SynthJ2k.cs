@@ -149,11 +149,10 @@ internal static class SynthJ2k
 	{
 		private readonly int _levels;
 		private readonly int[] _w, _start;
-		private readonly int[] _val, _low;
-		private readonly bool[] _known;
+		private readonly ushort[] _val, _low; // _low bit 15: the value of the node has been written
 		private readonly int[] _px, _py, _plow;
 		private bool _pathValid;
-		private const int Inf = 1 << 20;
+		private const int Inf = 0x7FFF;
 
 		public EncTree(int w, int h)
 		{
@@ -179,9 +178,8 @@ internal static class SynthJ2k
 				cw = (cw + 1) / 2;
 				ch = (ch + 1) / 2;
 			}
-			_val = new int[nodes];
-			_low = new int[nodes];
-			_known = new bool[nodes];
+			_val = new ushort[nodes];
+			_low = new ushort[nodes];
 			for (int i = 0; i < _val.Length; i++) _val[i] = Inf;
 			_px = new int[_levels];
 			_py = new int[_levels];
@@ -194,7 +192,7 @@ internal static class SynthJ2k
 			{
 				int node = _start[lev] + (y >> lev) * _w[lev] + (x >> lev);
 				if (_val[node] <= v) break;
-				_val[node] = v;
+				_val[node] = (ushort)v;
 			}
 		}
 
@@ -228,22 +226,23 @@ internal static class SynthJ2k
 			for (; lev >= 0; lev--)
 			{
 				int node = _start[lev] + (y >> lev) * _w[lev] + (x >> lev);
-				if (low > _low[node]) _low[node] = low; else low = _low[node];
+				int nl = _low[node] & 0x7FFF;
+				if (low > nl) _low[node] = (ushort)((_low[node] & 0x8000) | low); else low = nl;
 				while (low < threshold)
 				{
 					if (low >= _val[node])
 					{
-						if (!_known[node])
+						if ((_low[node] & 0x8000) == 0)
 						{
 							bio.Put(1);
-							_known[node] = true;
+							_low[node] |= 0x8000;
 						}
 						break;
 					}
 					bio.Put(0);
 					low++;
 				}
-				_low[node] = low;
+				_low[node] = (ushort)((_low[node] & 0x8000) | low);
 				_px[lev] = x >> lev;
 				_py[lev] = y >> lev;
 				_plow[lev] = low;

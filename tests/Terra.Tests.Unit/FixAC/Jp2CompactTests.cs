@@ -150,8 +150,8 @@ public sealed class Jp2CompactTests
 				long peak = img.Codestream.IndexStatePeakBytes;
 				long topBlocks = 3L * 4194304;
 				Assert.True(peak > 0, "the compact state was used");
-				Assert.True(peak < 20L * topBlocks, "the state peaked at " + (peak >> 20) + " MB for " + topBlocks + " code-blocks of the top resolution");
-				Assert.True(peak < 400L << 20);
+				Assert.True(peak < 6L * topBlocks, "the state peaked at " + (peak >> 20) + " MB for " + topBlocks + " code-blocks of the top resolution");
+				Assert.True(peak < 100L << 20);
 				Assert.True(alloc < 3 * peak + (200L << 20), "the read allocated " + (alloc >> 20) + " MB");
 				Assert.True(read < 240.0, "the window took " + F(read) + " s");
 				Assert.True(open < 5.0, "the open took " + F(open) + " s");
@@ -194,13 +194,54 @@ public sealed class Jp2CompactTests
 				Assert.InRange(blockRatio, 3.9, 4.1);
 				double stateRatio = (double)rows[i].state / rows[i - 1].state;
 				Assert.InRange(stateRatio, 3.6, 4.4);
-				Assert.InRange((double)rows[i].alloc / rows[i - 1].alloc, 2.5, 5.5);
+				Assert.True(rows[i].alloc < (30L << 20) + 3 * rows[i].state, "allocated " + (rows[i].alloc >> 20) + " MB for a state of " + (rows[i].state >> 20) + " MB");
 			}
-			foreach (var r in rows) Assert.InRange((double)r.state / r.top, 8.0, 20.0);
+			foreach (var r in rows) Assert.InRange((double)r.state / r.top, 2.0, 6.0);
 			// the time: four times the blocks must not cost more than about eight times the time (a quadratic walk would cost sixteen)
 			Assert.True(rows[2].seconds < 10.0 * Math.Max(rows[1].seconds, 0.02), "8192 -> 16384: " + F(rows[1].seconds) + " s -> " + F(rows[2].seconds) + " s");
 			Assert.True(rows[2].seconds < 40.0 * Math.Max(rows[0].seconds, 0.02));
 		}
 		finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
+	}
+
+	[Fact]
+	public void DamagedAndCutFilesGiveOnlyCleanFailuresThroughTheCompactStateAndTheWalk()
+	{
+		Random rnd = new Random(20231);
+		int reads = 0, refusals = 0;
+		foreach (string name in new[] { "prog2_tiled_layers.j2k", "style_all.j2k", "tileparts_resolution.j2k", "sop_eph_plt_tlm.j2k", "walk_rpcl_small_precincts.j2k" })
+		{
+			byte[] whole = File.ReadAllBytes(Jp2Fixtures.Codec(name));
+			for (int k = 0; k < 140; k++)
+			{
+				byte[] b = (byte[])whole.Clone();
+				if (k <= 40) Array.Resize(ref b, whole.Length * k / 40);
+				else
+				{
+					int n = 1 + rnd.Next(4);
+					for (int d = 0; d < n; d++) b[rnd.Next(b.Length)] = (byte)rnd.Next(256);
+				}
+				foreach (bool walk in new[] { false, true })
+				{
+					Stopwatch sw = Stopwatch.StartNew();
+					try
+					{
+						using (MemoryStream ms = new MemoryStream(b))
+						using (Jp2Image img = Jp2Image.Open(ms, "damaged", new J2kOptions { IndexCacheFolder = "", Threads = 1, CompactPrecinctBlocks = 1, RetainAllBlockLimit = walk ? 1 : 400000 }))
+						{
+							int w = Math.Min(img.Codestream.ComponentWidth(0, 0), 64), h = Math.Min(img.Codestream.ComponentHeight(0, 0), 64);
+							img.ReadWindow(0, 0, 0, w, h, 0);
+							reads++;
+						}
+					}
+					catch (Exception e) when (e is InvalidDataException || e is EndOfStreamException || e is NotSupportedException || e is InflateLimitException || e is ArgumentOutOfRangeException || e is TerraException)
+					{
+						refusals++;
+					}
+					Assert.True(sw.Elapsed.TotalSeconds < 10.0, name + " damage " + k + " took " + F(sw.Elapsed.TotalSeconds) + " s");
+				}
+			}
+		}
+		Assert.True(reads > 100 && refusals > 100, "reads " + reads + ", refusals " + refusals);
 	}
 }

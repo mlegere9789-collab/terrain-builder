@@ -48,6 +48,7 @@ internal: FIXR.md - record of fix round R (audit QC-8: finding numbers, commits,
 internal: FIXY.md - record of fix round Y (the place box, the postal codes, the examples that left the product, the panel, version 1.0.2: what was changed, the tests, what was run, limits)
 internal: FIXW.md - record of fix round W (the release and install path QC-9: finding numbers, what was changed, the tests, what was run and what was not)
 internal: FIXAA.md - record of fix round AA (JPEG 2000 rasters): what was built, how it was checked, the owner steps
+internal: FIXAC.md - record of fix round AC (very large JPEG 2000 rasters): the compact packet-header state, the progress of the first reading, the time and memory budget table, the owner step CO-103
 internal: FIXAB.md - the record of the fix round that listed every US state and territory portal and the federal programs
 internal: FIXZ.md - record of fix round Z (the data list, files that are not data, the coordinate-system chooser and its suggestions, command-line parity: what was changed, the tests, what was run and what was not)
 internal: TESTING.md - how the developers run the test suite and the guards
