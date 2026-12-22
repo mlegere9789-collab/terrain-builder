@@ -303,11 +303,22 @@ internal sealed class TileData
 		if (StateUsed < 0) StateUsed = 0;
 	}
 
-	private void Tick()
+	/// <summary>The visits that a walk or a read of ranks has done and will do (see <see cref="ExtendCheckpoints"/> and <see cref="ParseRanks"/>); 0 total = progress is the part of the tile body passed.</summary>
+	public long ProgressDone, ProgressTotal;
+
+	private void Tick(int layer, int band, int bands, int row, int rows)
 	{
 		_tick = 0;
 		Cancel.Poll();
-		OnProgress?.Invoke(Body.Length > 0 ? Math.Min(1.0, (double)Body.Position / Body.Length) : 0.0);
+		if (OnProgress == null) return;
+		double f;
+		if (ProgressTotal > 0)
+		{
+			double inVisit = (layer + (band + (double)row / Math.Max(1, rows)) / Math.Max(1, bands)) / Math.Max(1, Geom.Layers);
+			f = (ProgressDone + inVisit) / ProgressTotal;
+		}
+		else f = Body.Length > 0 ? (double)Body.Position / Body.Length : 0.0;
+		OnProgress(Math.Max(0.0, Math.Min(1.0, f)));
 	}
 
 	public bool LayerInnermost => Geom.Poc.Length == 0 && Geom.Prog >= 2;
@@ -443,6 +454,12 @@ internal sealed class TileData
 	public const int CheckpointEvery = 128;
 
 	/// <summary>
+	/// The spacing of the checkpoints of a tile with <paramref name="visits"/> precinct visits: every visit up to 262,144 visits (a visit can hold millions of code-blocks, so a jump of 128 visits is minutes of
+	/// walking when the precincts are large), then wider so that a tile has at most 262,144 checkpoints (4 MB in the cache file), never wider than <see cref="CheckpointEvery"/>.
+	/// </summary>
+	public static int ChooseEvery(long visits) => visits <= 262144 ? 1 : (int)Math.Min(CheckpointEvery, (visits + 262143) / 262144);
+
+	/// <summary>
 	/// The positions in the tile body (and in the packed headers) of every <see cref="CheckpointEvery"/>-th precinct visit of an RPCL tile whose components share one precinct grid. Entry i is the position of
 	/// visit i x CheckpointEvery; the list grows as far as a read needs it (a window near the start of the file never walks the rest) and <see cref="Complete"/> says that it reaches the end.
 	/// </summary>
@@ -453,7 +470,9 @@ internal sealed class TileData
 		/// <summary>The number of visits of the tile (all resolutions, all precincts, all components).</summary>
 		public long Visits;
 		public bool Complete;
-	}
+		/// <summary>Entry i is the position of visit i x Every.</summary>
+		public int Every = CheckpointEvery;
+		}
 
 	/// <summary>The rank of the first visit of every resolution when the components share their grids (RPCL: for each resolution, for each precinct in raster order, for each component); null when they do not.</summary>
 	public long[] UniformBase()
@@ -508,12 +527,13 @@ internal sealed class TileData
 	{
 		InitSources();
 		long total = bases[bases.Length - 1];
+		int every = have != null && have.Body.Length > 0 ? have.Every : ChooseEvery(total);
 		List<long> body = new List<long>(have?.Body ?? Array.Empty<long>());
 		List<long> packed = new List<long>(have?.Packed ?? Array.Empty<long>());
 		long v;
 		if (body.Count > 0)
 		{
-			v = (long)(body.Count - 1) * CheckpointEvery;
+			v = (long)(body.Count - 1) * every;
 			Body.Position = body[body.Count - 1];
 			if (_packedSrc != null) _packedSrc.Pos = (int)packed[packed.Count - 1];
 		}
@@ -523,12 +543,15 @@ internal sealed class TileData
 			Body.Position = 0;
 		}
 		bool complete = true;
-		long target = Math.Min(total, upToRank + CheckpointEvery);
+		long target = Math.Min(total, upToRank + every);
+		long v0 = v;
+		ProgressTotal = Math.Max(1, target - v0);
 		for (; v < total; v++)
 		{
-			if (v % CheckpointEvery == 0)
+			ProgressDone = v - v0;
+			if (v % every == 0)
 			{
-				if (v / CheckpointEvery >= body.Count)
+				if (v / every >= body.Count)
 				{
 					body.Add(Body.Position);
 					packed.Add(_packedSrc != null ? _packedSrc.Pos : 0);
@@ -538,16 +561,16 @@ internal sealed class TileData
 					complete = false;
 					break;
 				}
-				if ((v / CheckpointEvery & 0x3F) == 0)
+				if ((v / every & 0x3F) == 0)
 				{
 					Cancel.Poll();
-					progress?.Invoke((double)v / total);
+					progress?.Invoke(Math.Min(1.0, (double)(v - v0) / ProgressTotal));
 				}
 			}
 			if (!ParseVisit(bases, v, false, budget)) break;
 		}
 		if (complete) progress?.Invoke(1.0);
-		return new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total, Complete = complete };
+		return new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total, Complete = complete, Every = every };
 	}
 
 	/// <summary>Parses only the visits of <paramref name="ranks"/> (sorted), jumping with the checkpoints, and keeps their packets' pieces.</summary>
@@ -557,13 +580,17 @@ internal sealed class TileData
 		long cur = 0;
 		Body.Position = 0;
 		int n = 0;
+		ProgressTotal = Math.Max(1, ranks.Count);
+		int done = 0;
 		foreach (long target in ranks)
 		{
+			ProgressDone = done++;
 			if (target < cur) continue;
-			long ckRank = ck == null ? 0 : Math.Min(target / CheckpointEvery, ck.Body.Length - 1);
-			if (ck != null && ckRank >= 0 && ckRank * CheckpointEvery > cur)
+			int every = ck == null ? CheckpointEvery : ck.Every;
+			long ckRank = ck == null ? 0 : Math.Min(target / every, ck.Body.Length - 1);
+			if (ck != null && ckRank >= 0 && ckRank * every > cur)
 			{
-				cur = ckRank * CheckpointEvery;
+				cur = ckRank * every;
 				Body.Position = ck.Body[ckRank];
 				if (_packedSrc != null) _packedSrc.Pos = (int)ck.Packed[ckRank];
 			}
@@ -593,7 +620,7 @@ internal sealed class TileData
 				BandGeom bg = rg.Bands[b];
 				if (pb.Compact != null)
 				{
-					ReadBandCompact(tc, id, pb.Compact, bg, bits, pieces, ref gap);
+					ReadBandCompact(tc, id, pb.Compact, bg, b, rg.Bands.Length, bits, pieces, ref gap);
 					continue;
 				}
 				for (int j = 0; j < pb.Ch; j++)
@@ -725,7 +752,7 @@ internal sealed class TileData
 	/// The packet header's part for one band whose code-blocks are held in the compact state. It reads exactly the bits that the ordinary loop of <see cref="ReadPacket"/> reads. Code-blocks that the decode does
 	/// not need only advance the length of the body (<paramref name="gap"/>); the others get a <see cref="CodeBlock"/> and a piece each.
 	/// </summary>
-	private void ReadBandCompact(TileComp tc, PacketId id, CompactBand cb, BandGeom bg, PacketBits bits, List<(CodeBlock cb, int seg, long len)> pieces, ref long gap)
+	private void ReadBandCompact(TileComp tc, PacketId id, CompactBand cb, BandGeom bg, int bandIndex, int bandCount, PacketBits bits, List<(CodeBlock cb, int seg, long len)> pieces, ref long gap)
 {
 	if (cb.St == null) throw J2kParse.Bad("a packet for a precinct that had its last layer");
 	int style = tc.Cc.Style;
@@ -736,7 +763,7 @@ internal sealed class TileData
 	incl.BeginPacket();
 	for (int j = 0; j < ch; j++)
 	{
-		if ((_tick += cw) >= TickBlocks) Tick();
+		if ((_tick += cw) >= TickBlocks) Tick(id.L, bandIndex, bandCount, j, ch);
 		int row = j * cw;
 		bool rowKept = j >= cb.RJ0 && j < cb.RJ1;
 		for (int i = 0; i < cw; i++)

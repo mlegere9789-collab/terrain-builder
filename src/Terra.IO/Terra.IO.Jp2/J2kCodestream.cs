@@ -648,6 +648,8 @@ public sealed class J2kCodestream : IDisposable
 	/// <summary>How many reads of a tile too large to keep were served from the code-blocks that an earlier read had kept (a window inside an earlier window needs no walk of the packet headers).</summary>
 	public int LargeTileCacheHits { get; private set; }
 
+	private static Action<double> Scaled(Action<double> inner, double lo, double hi) => f => inner(lo + (hi - lo) * Math.Max(0.0, Math.Min(1.0, f)));
+
 	private static bool Contains(Rect outer, Rect inner) => !outer.Empty && outer.X0 <= inner.X0 && outer.Y0 <= inner.Y0 && outer.X1 >= inner.X1 && outer.Y1 >= inner.Y1;
 
 	/// <summary>
@@ -752,6 +754,7 @@ public sealed class J2kCodestream : IDisposable
 			throw new InflateLimitException("JPEG 2000: this tile has about " + BlockEstimate(g0).ToString(System.Globalization.CultureInfo.InvariantCulture) + " code-blocks in a progression order (layers or resolutions outermost, or progression changes) that cannot be walked with bounded memory; the file must be tiled more finely or use a position-ordered progression");
 		}
 		TileData td = PrepareTile(tile, budget);
+		bool willWalk = false;
 		td.NeedRect = (c, r) =>
 		{
 			for (int i = 0; i < comps.Length; i++)
@@ -793,13 +796,20 @@ public sealed class J2kCodestream : IDisposable
 				ck = TileIndexCache.TryLoadCheckpoints(_indexPath, tile);
 				if (ck != null && ck.Visits != bases[bases.Length - 1]) ck = null;
 			}
-			bool covered = ck != null && (ck.Complete || (long)(ck.Body.Length - 1) * TileData.CheckpointEvery >= maxRank);
-			if (!covered && maxRank >= TileData.CheckpointEvery)
+			bool covered = ck != null && (ck.Complete || (long)(ck.Body.Length - 1) * ck.Every >= maxRank);
+			willWalk = !covered && maxRank >= (ck != null ? ck.Every : TileData.ChooseEvery(bases[bases.Length - 1]));
+			Action<double> report = _opt.Progress;
+			// one line of progress that never goes back: the walk up to the precincts of the window takes the first 92 %, the reading of those precincts the rest (all of it when the checkpoints are already known)
+			Action<double> walkReport = report == null ? null : Scaled(report, 0.0, 0.92);
+			Action<double> readReport = report == null ? null : (willWalk ? Scaled(report, 0.92, 1.0) : report);
+			td.OnProgress = readReport;
+			if (willWalk)
 			{
 				System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
 				TileData walker = PrepareTile(tile, budget);
 				walker.NeedRect = td.NeedRect;
-				ck = walker.ExtendCheckpoints(bases, ck, maxRank, budget, _opt.Progress);
+				walker.OnProgress = walkReport;
+				ck = walker.ExtendCheckpoints(bases, ck, maxRank, budget, walkReport);
 				CheckpointSeconds += sw.Elapsed.TotalSeconds;
 				CheckpointBytes += walker.Body.Position;
 				PacketsParsed += walker.PacketCount;
@@ -808,6 +818,7 @@ public sealed class J2kCodestream : IDisposable
 				IndexStatePeakBytes = Math.Max(IndexStatePeakBytes, walker.StatePeak);
 				td = PrepareTile(tile, budget);
 				td.NeedRect = walker.NeedRect;
+				td.OnProgress = readReport;
 			}
 			if (ck != null) _checkpoints[tile] = ck;
 			td.ParseRanks(bases, ranks, ck, budget);

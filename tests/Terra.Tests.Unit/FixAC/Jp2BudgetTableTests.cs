@@ -28,6 +28,8 @@ public sealed class Jp2BudgetTableTests
 		{
 			case "R0":
 				return (new SynthSpec { Width = 8192, Height = 8192, Levels = 5, Xcb = 2, Ycb = 2, Layers = 30, Density = 0.0 }, 1, "walk rate: one precinct per resolution, 4 x 4 code-blocks, no data, 30 layers");
+			case "R5":
+				return (new SynthSpec { Width = 32768, Height = 32768, Levels = 5, Xcb = 2, Ycb = 2, Layers = 3, Density = 0.02 }, 1, "the largest precinct the standard allows (32,768 x 32,768 samples) with 4 x 4 code-blocks: 16.7 million code-blocks in each band of the top resolution");
 			case "R1":
 				return (s, 1, "one tile, no precincts, 64 x 64 code-blocks");
 			case "R2":
@@ -153,7 +155,7 @@ public sealed class Jp2BudgetTableTests
 				Say("a window of 300 x 300 inside the first one " + F(secondS) + " s (served from the kept code-blocks: " + img.Codestream.LargeTileCacheHits + " hit)");
 				for (int y = 0; y < 300; y += 29) for (int x = 0; x < 300; x += 31) Assert.Equal(first[(100 + y) * 600 + 100 + x], inner[y * 300 + x]);
 				sw.Restart();
-				int[] other = img.ReadWindow(0, w / 2 + 5000, h / 2 - 3000, 600, 600);
+				int[] other = img.ReadWindow(0, Math.Min(w - 600, w / 2 + 5000), Math.Max(0, h / 2 - 3000), 600, 600);
 				Say("a window of 600 x 600 elsewhere " + F(sw.Elapsed.TotalSeconds) + " s (needs its own walk of the headers)");
 				GC.KeepAlive(ov);
 				GC.KeepAlive(other);
