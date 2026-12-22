@@ -46,7 +46,7 @@ Measured on a shared 4-core machine with a load average of 15 to 25 (so the figu
 
 ## Intended differences against 1.0.0
 
-A JPEG 2000 file with one band of more than 8 bits (or signed, or with an elevation word in its name or sidecars) is now listed as elevation data; before it was listed as a photograph. A JPEG 2000 photograph is unchanged. The files that travel with a JPEG 2000 raster are listed as sidecars instead of "not recognised". The file picker of the wizard offers `.jp2`, `.j2k`, `.j2c` and `.jpc`. Nothing else of the outputs of 1.0.0 changes (the differential suite is run at the end of the round).
+A JPEG 2000 file with one band of more than 8 bits (or signed, or with an elevation word in its name or sidecars) is now listed as elevation data; before it was listed as a photograph. A JPEG 2000 photograph is unchanged. The files that travel with a JPEG 2000 raster are listed as sidecars instead of "not recognised". The file picker of the wizard offers `.jp2`, `.j2k`, `.j2c` and `.jpc`. Nothing else of the outputs of 1.0.0 changes: the differential suite failed on exactly these differences (the manual, the release notes, the file picker and four members that take or return a file kind) and nothing else; `scripts/regen_differential.sh` classified them (5 lines re-fingerprinted, 5 added, 1,164 lines in all, rules in `tools/classify_diffs.py`, a paragraph in `IntentionalDiffs.md`) and its second, unmodified run passed (36 of 36).
 
 ## What the owner must run on the real file (it is not available here)
 

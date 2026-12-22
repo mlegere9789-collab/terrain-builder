@@ -512,6 +512,8 @@ FUZZ_NUM_ALLOW = [
     (r'FootprintReader', {'93'}),
     (r'PointCloudAudit::Census', {'5'}),
     (r'PointCloudAudit::HtmlSection', {'10', '200', '3', '5'}),
+    # fix round AA: FileKind.Jp2 is a new member of the enumeration, so the same fuzz seed meets another kind than in 1.0.0 (a damaged Erdas header of 24 bytes there, a square-tile HGT size here): the number belongs to the old kind's message
+    (r'RasterOpener::Describe', {'24'}),
 ]
 
 
