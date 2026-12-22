@@ -6,47 +6,47 @@ Each row is a place (a labelled test case, not a default): the map zone the plug
 
 | Place | Position | Map zone | Auto CRS | LiDAR | Elevation | Buildings | Imagery |
 |---|---|---|---|---|---|---|---|
-| Utrecht, Netherlands | 52.0907, 5.1214 | 31U | EPSG:32631 | nl-ahn-pointcloud (+2) | nl-pdok-ahn-dtm (+15) | nl-3dbag (+3) | world: xx-sentinel2-aws (+1) |
-| Valparaíso, Chile | -33.0472, -71.6127 | 19H | EPSG:32719 | cl-ciren-lidar (+2) | cl-ciren-lidar (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Nairobi, Kenya | -1.2921, 36.8219 | 37M | EPSG:32737 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Kyoto, Japan | 35.0116, 135.7681 | 53S | EPSG:32653 | world: xx-opentopography-lidar (+1) | jp-gsi-dem (+12) | jp-plateau (+4) | world: xx-sentinel2-aws (+1) |
-| Bern, Switzerland | 46.9481, 7.4474 | 32T | EPSG:32632 | ch-swisstopo-surface3d-pointcloud (+2) | ch-swisstopo-swissalti3d (+13) | ch-swisstopo-swissbuildings3d (+3) | ch-swisstopo-swissimage (+2) |
-| Austin, United States | 30.2672, -97.7431 | 14R | EPSG:32614 | us-tx-lidar (+10) | us-tx-lidar (+20) | us-tx-gis (+5) | us-tx-gis (+7) |
-| Paris, France | 48.8566, 2.3522 | 31U | EPSG:32631 | fr-ign-lidarhd (+2) | fr-ign-lidarhd-mnt (+13) | fr-ign-bdtopo (+3) | fr-ign-orthohr (+2) |
-| Edinburgh, United Kingdom | 55.9533, -3.1883 | 30U | EPSG:32630 | gb-scotland-lidar-phase-1-laz (+2) | gb-scotland-lidar-phase-3-dtm (+15) | gb-os-openmap-local (+3) | world: xx-sentinel2-aws (+1) |
-| Munich, Germany | 48.1351, 11.582 | 32U | EPSG:32632 | de-by-opengeodata (+2) | de-by-opengeodata (+13) | de-bkg-lod2 (+3) | world: xx-sentinel2-aws (+1) |
-| Cologne, Germany | 50.9375, 6.9603 | 32U | EPSG:32632 | de-nrw-lidar (+3) | de-nrw-dgm1 (+15) | de-nrw-lod2 (+4) | world: xx-sentinel2-aws (+1) |
-| Tromsø, Norway | 69.6492, 18.9553 | 34W | EPSG:32634 | no-hoydedata (+2) | no-hoydedata (+10) | no-fkb-bygg (+3) | world: xx-sentinel2-aws (+1) |
-| Longyearbyen, Svalbard | 78.2232, 15.6267 | 33X | EPSG:32633 | world: xx-opentopography-lidar (+1) | no-svalbard-npolar (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Sydney, Australia | -33.8688, 151.2093 | 56H | EPSG:32756 | au-ga-elvis (+3) | au-ga-elvis (+13) | au-ms-buildings (+3) | world: xx-sentinel2-aws (+1) |
-| Queenstown, New Zealand | -45.0312, 168.6626 | 59G | EPSG:32759 | world: xx-opentopography-lidar (+1) | nz-linz-elevation (+12) | nz-linz-buildings (+3) | nz-linz-imagery (+2) |
-| Auckland, New Zealand | -36.8485, 174.7633 | 60H | EPSG:32760 | world: xx-opentopography-lidar (+1) | nz-linz-elevation (+12) | nz-linz-buildings (+3) | nz-linz-imagery (+2) |
-| Vancouver, Canada | 49.2827, -123.1207 | 10U | EPSG:32610 | ca-bc-lidarbc (+2) | ca-nrcan-hrdem (+14) | ca-ms-buildings (+3) | world: xx-sentinel2-aws (+1) |
-| Ottawa, Canada | 45.4215, -75.6972 | 18T | EPSG:32618 | ca-on-geohub-lidar (+3) | ca-nrcan-hrdem (+15) | ca-ms-buildings (+3) | world: xx-sentinel2-aws (+1) |
-| Mexico City, Mexico | 19.4326, -99.1332 | 14Q | EPSG:32614 | mx-inegi-lidar (+2) | mx-inegi-cem (+13) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| São Paulo, Brazil | -23.5505, -46.6333 | 23K | EPSG:32723 | world: xx-opentopography-lidar (+1) | br-inpe-topodata (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Buenos Aires, Argentina | -34.6037, -58.3816 | 21H | EPSG:32721 | world: xx-opentopography-lidar (+1) | ar-ign-mdear (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Cape Town, South Africa | -33.9249, 18.4241 | 34H | EPSG:32734 | world: xx-opentopography-lidar (+1) | za-ngi (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Reykjavik, Iceland | 64.1466, -21.9426 | 27W | EPSG:32627 | world: xx-opentopography-lidar (+1) | is-lmi (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Seoul, South Korea | 37.5665, 126.978 | 52S | EPSG:32652 | world: xx-opentopography-lidar (+1) | kr-ngii (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Vienna, Austria | 48.2082, 16.3738 | 33U | EPSG:32633 | at-bev-als (+2) | at-bev-als (+13) | at-wien-ogd (+3) | world: xx-sentinel2-aws (+1) |
-| Madrid, Spain | 40.4168, -3.7038 | 30T | EPSG:32630 | es-pnoa-lidar (+2) | es-cnig-mdt (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Warsaw, Poland | 52.2297, 21.0122 | 34U | EPSG:32634 | pl-gugik-lidar (+2) | pl-gugik-nmt (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Helsinki, Finland | 60.1699, 24.9384 | 35V | EPSG:32635 | fi-nls-laser (+2) | fi-nls-laser (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Stockholm, Sweden | 59.3293, 18.0686 | 34V | EPSG:32634 | se-lantmateriet-hojd (+2) | se-lantmateriet-hojd (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Copenhagen, Denmark | 55.6761, 12.5683 | 33U | EPSG:32633 | dk-dataforsyningen-dhm (+2) | dk-dataforsyningen-dhm (+12) | dk-bbr-buildings (+3) | world: xx-sentinel2-aws (+1) |
-| Dublin, Ireland | 53.3498, -6.2603 | 29U | EPSG:32629 | ie-gsi-lidar (+2) | ie-gsi-lidar (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Lisbon, Portugal | 38.7223, -9.1393 | 29S | EPSG:32629 | pt-dgt-lidar (+2) | pt-dgt-lidar (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Rome, Italy | 41.9028, 12.4964 | 33T | EPSG:32633 | it-pcn-lidar (+2) | it-tinitaly (+13) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Brussels, Belgium | 50.8503, 4.3517 | 31U | EPSG:32631 | be-flanders-dhmv (+2) | be-brussels-urbis (+13) | be-brussels-urbis (+3) | world: xx-sentinel2-aws (+1) |
-| Singapore, Singapore | 1.3521, 103.8198 | 48N | EPSG:32648 | world: xx-opentopography-lidar (+1) | sg-sla (+12) | sg-sla (+4) | world: xx-sentinel2-aws (+1) |
-| Hong Kong, Hong Kong | 22.3193, 114.1694 | 50Q | EPSG:32650 | world: xx-opentopography-lidar (+1) | hk-landsd-dtm (+12) | hk-landsd-dtm (+4) | world: xx-sentinel2-aws (+1) |
-| Seattle, United States | 47.6062, -122.3321 | 10T | EPSG:32610 | us-wa-dnr-lidar (+10) | us-wa-dnr-lidar (+20) | us-wa-gis (+4) | us-wa-gis (+7) |
-| Cusco, Peru | -13.5319, -71.9675 | 19L | EPSG:32719 | world: xx-opentopography-lidar (+1) | pe-ign-mdt (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Kathmandu, Nepal | 27.7172, 85.324 | 45R | EPSG:32645 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
-| Suva, Fiji | -18.1248, 178.4501 | 60K | EPSG:32760 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
-| Anchorage, United States | 61.2181, -149.9003 | 06V | EPSG:32606 | us-ak-lidar (+9) | us-usgs-ak-ifsar5m (+18) | us-ak-gis (+4) | us-ak-gis (+6) |
-| Hobart, Australia | -42.8821, 147.3272 | 55G | EPSG:32755 | au-ga-elvis (+2) | au-ga-elvis (+12) | au-ms-buildings (+4) | world: xx-sentinel2-aws (+1) |
+| Utrecht, Netherlands | 52.091, 5.121 | 31U | EPSG:32631 | nl-ahn-pointcloud (+2) | nl-pdok-ahn-dtm (+15) | nl-3dbag (+3) | world: xx-sentinel2-aws (+1) |
+| Valparaíso, Chile | -33.047, -71.613 | 19H | EPSG:32719 | cl-ciren-lidar (+2) | cl-ciren-lidar (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Nairobi, Kenya | -1.292, 36.822 | 37M | EPSG:32737 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Kyoto, Japan | 35.012, 135.768 | 53S | EPSG:32653 | world: xx-opentopography-lidar (+1) | jp-gsi-dem (+12) | jp-plateau (+4) | world: xx-sentinel2-aws (+1) |
+| Bern, Switzerland | 46.948, 7.447 | 32T | EPSG:32632 | ch-swisstopo-surface3d-pointcloud (+2) | ch-swisstopo-swissalti3d (+13) | ch-swisstopo-swissbuildings3d (+3) | ch-swisstopo-swissimage (+2) |
+| Austin, TX | 30.267, -97.743 | 14R | EPSG:32614 | us-tx-lidar (+10) | us-tx-lidar (+20) | us-tx-gis (+5) | us-tx-gis (+7) |
+| Paris, France | 48.857, 2.352 | 31U | EPSG:32631 | fr-ign-lidarhd (+2) | fr-ign-lidarhd-mnt (+13) | fr-ign-bdtopo (+3) | fr-ign-orthohr (+2) |
+| Edinburgh, United Kingdom | 55.953, -3.188 | 30U | EPSG:32630 | gb-scotland-lidar-phase-1-laz (+2) | gb-scotland-lidar-phase-3-dtm (+15) | gb-os-openmap-local (+3) | world: xx-sentinel2-aws (+1) |
+| Munich, Germany | 48.135, 11.582 | 32U | EPSG:32632 | de-by-opengeodata (+2) | de-by-opengeodata (+13) | de-bkg-lod2 (+3) | world: xx-sentinel2-aws (+1) |
+| Cologne, Germany | 50.938, 6.96 | 32U | EPSG:32632 | de-nrw-lidar (+3) | de-nrw-dgm1 (+15) | de-nrw-lod2 (+4) | world: xx-sentinel2-aws (+1) |
+| Tromsø, Norway | 69.649, 18.955 | 34W | EPSG:32634 | no-hoydedata (+2) | no-hoydedata (+10) | no-fkb-bygg (+3) | world: xx-sentinel2-aws (+1) |
+| Longyearbyen, Svalbard | 78.223, 15.647 | 33X | EPSG:32633 | world: xx-opentopography-lidar (+1) | no-svalbard-npolar (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Sydney, Australia | -33.869, 151.209 | 56H | EPSG:32756 | au-ga-elvis (+3) | au-ga-elvis (+13) | au-ms-buildings (+3) | world: xx-sentinel2-aws (+1) |
+| Queenstown, New Zealand | -45.03, 168.663 | 59G | EPSG:32759 | world: xx-opentopography-lidar (+1) | nz-linz-elevation (+12) | nz-linz-buildings (+3) | nz-linz-imagery (+2) |
+| Auckland, New Zealand | -36.849, 174.763 | 60H | EPSG:32760 | world: xx-opentopography-lidar (+1) | nz-linz-elevation (+12) | nz-linz-buildings (+3) | nz-linz-imagery (+2) |
+| Vancouver, Canada | 49.283, -123.121 | 10U | EPSG:32610 | ca-bc-lidarbc (+2) | ca-nrcan-hrdem (+14) | ca-ms-buildings (+3) | world: xx-sentinel2-aws (+1) |
+| Ottawa, Canada | 45.422, -75.697 | 18T | EPSG:32618 | ca-on-geohub-lidar (+3) | ca-nrcan-hrdem (+15) | ca-ms-buildings (+3) | world: xx-sentinel2-aws (+1) |
+| Mexico City, Mexico | 19.433, -99.133 | 14Q | EPSG:32614 | mx-inegi-lidar (+2) | mx-inegi-cem (+13) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| São Paulo, Brazil | -23.55, -46.633 | 23K | EPSG:32723 | world: xx-opentopography-lidar (+1) | br-inpe-topodata (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Buenos Aires, Argentina | -34.604, -58.382 | 21H | EPSG:32721 | world: xx-opentopography-lidar (+1) | ar-ign-mdear (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Cape Town, South Africa | -33.925, 18.424 | 34H | EPSG:32734 | world: xx-opentopography-lidar (+1) | za-ngi (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Reykjavik, Iceland | 64.147, -21.943 | 27W | EPSG:32627 | world: xx-opentopography-lidar (+1) | is-lmi (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Seoul, South Korea | 37.566, 126.978 | 52S | EPSG:32652 | world: xx-opentopography-lidar (+1) | kr-ngii (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Vienna, Austria | 48.208, 16.374 | 33U | EPSG:32633 | at-bev-als (+2) | at-bev-als (+13) | at-wien-ogd (+3) | world: xx-sentinel2-aws (+1) |
+| Madrid, Spain | 40.417, -3.704 | 30T | EPSG:32630 | es-pnoa-lidar (+2) | es-cnig-mdt (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Warsaw, Poland | 52.23, 21.012 | 34U | EPSG:32634 | pl-gugik-lidar (+2) | pl-gugik-nmt (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Helsinki, Finland | 60.17, 24.938 | 35V | EPSG:32635 | fi-nls-laser (+2) | fi-nls-laser (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Stockholm, Sweden | 59.329, 18.069 | 34V | EPSG:32634 | se-lantmateriet-hojd (+2) | se-lantmateriet-hojd (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Copenhagen, Denmark | 55.676, 12.568 | 33U | EPSG:32633 | dk-dataforsyningen-dhm (+2) | dk-dataforsyningen-dhm (+12) | dk-bbr-buildings (+3) | world: xx-sentinel2-aws (+1) |
+| Dublin, Ireland | 53.35, -6.26 | 29U | EPSG:32629 | ie-gsi-lidar (+2) | ie-gsi-lidar (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Lisbon, Portugal | 38.722, -9.139 | 29S | EPSG:32629 | pt-dgt-lidar (+2) | pt-dgt-lidar (+12) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Rome, Italy | 41.903, 12.496 | 33T | EPSG:32633 | it-pcn-lidar (+2) | it-tinitaly (+13) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Brussels, Belgium | 50.85, 4.352 | 31U | EPSG:32631 | be-flanders-dhmv (+3) | be-brussels-urbis (+14) | be-brussels-urbis (+3) | world: xx-sentinel2-aws (+1) |
+| Singapore, Singapore | 1.352, 103.82 | 48N | EPSG:32648 | world: xx-opentopography-lidar (+1) | sg-sla (+12) | sg-sla (+4) | world: xx-sentinel2-aws (+1) |
+| Hong Kong, Hong Kong | 22.282, 114.158 | 50Q | EPSG:32650 | world: xx-opentopography-lidar (+1) | hk-landsd-dtm (+12) | hk-landsd-dtm (+4) | world: xx-sentinel2-aws (+1) |
+| Seattle, United States | 47.606, -122.332 | 10T | EPSG:32610 | us-wa-dnr-lidar (+10) | us-wa-dnr-lidar (+20) | us-wa-gis (+4) | us-wa-gis (+7) |
+| Cusco, Peru | -13.532, -71.968 | 19L | EPSG:32719 | world: xx-opentopography-lidar (+1) | pe-ign-mdt (+12) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Kathmandu, Nepal | 27.717, 85.324 | 45R | EPSG:32645 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws (+1) |
+| Suva, Fiji | -18.137, 178.425 | 60K | EPSG:32760 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
+| Anchorage, United States | 61.218, -149.9 | 06V | EPSG:32606 | us-ak-lidar (+9) | us-usgs-ak-ifsar5m (+18) | us-ak-gis (+4) | us-ak-gis (+6) |
+| Hobart, Australia | -42.882, 147.327 | 55G | EPSG:32755 | au-ga-elvis (+2) | au-ga-elvis (+12) | au-ms-buildings (+4) | world: xx-sentinel2-aws (+1) |
 | Taveuni, Fiji (date line) | -16.85, -179.95 | 01K | EPSG:32701 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+11) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
 | Chukotka, Russia (date line, west side) | 66, 179.9 | 60W | EPSG:32660 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws (+1) |
 | McMurdo Station, Antarctica | -77.85, 166.67 | 58C | EPSG:32758 | world: xx-opentopography-lidar (+1) | world: xx-copernicus-glo30 (+8) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws (+1) |
@@ -59,54 +59,6 @@ Each row is a place (a labelled test case, not a default): the map zone the plug
 | Honolulu, Hawaii (state portal first) | 21.3069, -157.8583 | 04Q | EPSG:32604 | us-hi-gis (+9) | us-hi-gis (+19) | us-hi-gis (+4) | us-hi-gis (+6) |
 | San Juan, Puerto Rico (territory portal first) | 18.4655, -66.1057 | 19Q | EPSG:32619 | us-pr-gis (+7) | us-pr-gis (+16) | us-pr-gis (+4) | us-pr-gis (+6) |
 | Hagatna, Guam (territory portal first) | 13.4757, 144.7489 | 55P | EPSG:32655 | us-gu-gis (+7) | us-gu-gis (+16) | us-gu-gis (+4) | us-gu-gis (+6) |
-| Utrecht, Netherlands | 52.091, 5.121 | 31U | EPSG:32631 | nl-ahn-pointcloud (+1) | nl-pdok-ahn-dtm (+13) | nl-3dbag (+3) | world: xx-sentinel2-aws |
-| Valparaíso, Chile | -33.047, -71.613 | 19H | EPSG:32719 | cl-ciren-lidar (+1) | cl-ciren-lidar (+10) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Nairobi, Kenya | -1.292, 36.822 | 37M | EPSG:32737 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Kyoto, Japan | 35.012, 135.768 | 53S | EPSG:32653 | world: xx-opentopography-lidar | jp-gsi-dem (+10) | jp-plateau (+4) | world: xx-sentinel2-aws |
-| Bern, Switzerland | 46.948, 7.447 | 32T | EPSG:32632 | ch-swisstopo-surface3d-pointcloud (+1) | ch-swisstopo-swissalti3d (+11) | ch-swisstopo-swissbuildings3d (+3) | ch-swisstopo-swissimage (+1) |
-| Austin, TX | 30.267, -97.743 | 14R | EPSG:32614 | us-usgs-3dep-ept (+2) | us-usgs-3dep-dem1m (+12) | us-ms-buildings (+4) | us-naip (+1) |
-| Paris, France | 48.857, 2.352 | 31U | EPSG:32631 | fr-ign-lidarhd (+1) | fr-ign-lidarhd-mnt (+11) | fr-ign-bdtopo (+3) | fr-ign-orthohr (+1) |
-| Edinburgh, United Kingdom | 55.953, -3.188 | 30U | EPSG:32630 | gb-scotland-lidar-phase-1-laz (+1) | gb-scotland-lidar-phase-3-dtm (+13) | gb-os-openmap-local (+3) | world: xx-sentinel2-aws |
-| Munich, Germany | 48.135, 11.582 | 32U | EPSG:32632 | de-by-opengeodata (+1) | de-by-opengeodata (+11) | de-bkg-lod2 (+3) | world: xx-sentinel2-aws |
-| Cologne, Germany | 50.938, 6.96 | 32U | EPSG:32632 | de-nrw-lidar (+2) | de-nrw-dgm1 (+13) | de-nrw-lod2 (+4) | world: xx-sentinel2-aws |
-| Tromsø, Norway | 69.649, 18.955 | 34W | EPSG:32634 | no-hoydedata (+1) | no-hoydedata (+8) | no-fkb-bygg (+3) | world: xx-sentinel2-aws |
-| Longyearbyen, Svalbard | 78.223, 15.647 | 33X | EPSG:32633 | world: xx-opentopography-lidar | no-svalbard-npolar (+8) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Sydney, Australia | -33.869, 151.209 | 56H | EPSG:32756 | au-ga-elvis (+2) | au-ga-elvis (+11) | au-ms-buildings (+3) | world: xx-sentinel2-aws |
-| Queenstown, New Zealand | -45.03, 168.663 | 59G | EPSG:32759 | world: xx-opentopography-lidar | nz-linz-elevation (+10) | nz-linz-buildings (+3) | nz-linz-imagery (+1) |
-| Auckland, New Zealand | -36.849, 174.763 | 60H | EPSG:32760 | world: xx-opentopography-lidar | nz-linz-elevation (+10) | nz-linz-buildings (+3) | nz-linz-imagery (+1) |
-| Vancouver, Canada | 49.283, -123.121 | 10U | EPSG:32610 | ca-bc-lidarbc (+1) | ca-nrcan-hrdem (+12) | ca-ms-buildings (+3) | world: xx-sentinel2-aws |
-| Ottawa, Canada | 45.422, -75.697 | 18T | EPSG:32618 | ca-on-geohub-lidar (+2) | ca-nrcan-hrdem (+13) | ca-ms-buildings (+3) | world: xx-sentinel2-aws |
-| Mexico City, Mexico | 19.433, -99.133 | 14Q | EPSG:32614 | mx-inegi-lidar (+1) | mx-inegi-cem (+11) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| São Paulo, Brazil | -23.55, -46.633 | 23K | EPSG:32723 | world: xx-opentopography-lidar | br-inpe-topodata (+10) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Buenos Aires, Argentina | -34.604, -58.382 | 21H | EPSG:32721 | world: xx-opentopography-lidar | ar-ign-mdear (+10) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Cape Town, South Africa | -33.925, 18.424 | 34H | EPSG:32734 | world: xx-opentopography-lidar | za-ngi (+10) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Reykjavik, Iceland | 64.147, -21.943 | 27W | EPSG:32627 | world: xx-opentopography-lidar | is-lmi (+8) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Seoul, South Korea | 37.566, 126.978 | 52S | EPSG:32652 | world: xx-opentopography-lidar | kr-ngii (+10) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Vienna, Austria | 48.208, 16.374 | 33U | EPSG:32633 | at-bev-als (+1) | at-bev-als (+11) | at-wien-ogd (+3) | world: xx-sentinel2-aws |
-| Madrid, Spain | 40.417, -3.704 | 30T | EPSG:32630 | es-pnoa-lidar (+1) | es-cnig-mdt (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Warsaw, Poland | 52.23, 21.012 | 34U | EPSG:32634 | pl-gugik-lidar (+1) | pl-gugik-nmt (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Helsinki, Finland | 60.17, 24.938 | 35V | EPSG:32635 | fi-nls-laser (+1) | fi-nls-laser (+8) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Stockholm, Sweden | 59.329, 18.069 | 34V | EPSG:32634 | se-lantmateriet-hojd (+1) | se-lantmateriet-hojd (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Copenhagen, Denmark | 55.676, 12.568 | 33U | EPSG:32633 | dk-dataforsyningen-dhm (+1) | dk-dataforsyningen-dhm (+10) | dk-bbr-buildings (+3) | world: xx-sentinel2-aws |
-| Dublin, Ireland | 53.35, -6.26 | 29U | EPSG:32629 | ie-gsi-lidar (+1) | ie-gsi-lidar (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Lisbon, Portugal | 38.722, -9.139 | 29S | EPSG:32629 | pt-dgt-lidar (+1) | pt-dgt-lidar (+10) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Rome, Italy | 41.903, 12.496 | 33T | EPSG:32633 | it-pcn-lidar (+1) | it-tinitaly (+11) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Brussels, Belgium | 50.85, 4.352 | 31U | EPSG:32631 | be-flanders-dhmv (+2) | be-brussels-urbis (+12) | be-brussels-urbis (+3) | world: xx-sentinel2-aws |
-| Singapore, Singapore | 1.352, 103.82 | 48N | EPSG:32648 | world: xx-opentopography-lidar | sg-sla (+10) | sg-sla (+4) | world: xx-sentinel2-aws |
-| Hong Kong, Hong Kong | 22.282, 114.158 | 50Q | EPSG:32650 | world: xx-opentopography-lidar | hk-landsd-dtm (+10) | hk-landsd-dtm (+4) | world: xx-sentinel2-aws |
-| Seattle, United States | 47.606, -122.332 | 10T | EPSG:32610 | us-usgs-3dep-ept (+3) | us-usgs-3dep-dem1m (+13) | us-ms-buildings (+3) | us-naip (+1) |
-| Cusco, Peru | -13.532, -71.968 | 19L | EPSG:32719 | world: xx-opentopography-lidar | pe-ign-mdt (+10) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Kathmandu, Nepal | 27.717, 85.324 | 45R | EPSG:32645 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+3) | world: xx-sentinel2-aws |
-| Suva, Fiji | -18.137, 178.425 | 60K | EPSG:32760 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Anchorage, United States | 61.218, -149.9 | 06V | EPSG:32606 | us-usgs-3dep-ept (+1) | us-usgs-3dep-dem1m (+9) | us-ms-buildings (+3) | world: xx-sentinel2-aws |
-| Hobart, Australia | -42.882, 147.327 | 55G | EPSG:32755 | au-ga-elvis (+1) | au-ga-elvis (+10) | au-ms-buildings (+4) | world: xx-sentinel2-aws |
-| Taveuni, Fiji (date line) | -16.85, -179.95 | 01K | EPSG:32701 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| Chukotka, Russia (date line, west side) | 66, 179.9 | 60W | EPSG:32660 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+7) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
-| McMurdo Station, Antarctica | -77.85, 166.67 | 58C | EPSG:32758 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+6) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws |
-| Amundsen-Scott South Pole Station | -89.99, 0 | UPS South | EPSG:5042 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+4) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws |
-| Geographic North Pole area | 89.95, 10 | UPS North | EPSG:5041 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+4) | world: xx-osm-overpass (+1) | world: xx-sentinel2-aws |
-| Bergen, Norway (zone 32V exception) | 60.39, 5.32 | 32V | EPSG:32632 | no-hoydedata (+1) | no-hoydedata (+8) | no-fkb-bygg (+3) | world: xx-sentinel2-aws |
-| South Pacific, open ocean | -40, -140 | 07H | EPSG:32707 | world: xx-opentopography-lidar | world: xx-copernicus-glo30 (+9) | world: xx-osm-overpass (+2) | world: xx-sentinel2-aws |
 
 ## What the list cannot say
 

@@ -1,6 +1,6 @@
 # Release notes
 
-## 1.0.1: JPEG 2000 elevation rasters
+## 1.0.2: JPEG 2000 elevation rasters
 
 - **JPEG 2000 (JP2, J2K) elevation rasters work.** Agencies deliver elevation as JPEG 2000 (for example a statewide LiDAR raster of several gigabytes with its `.aux.xml`, `.xml`, `.vat.dbf` and layer files). A decoder written for the standard (ISO/IEC 15444-1) now runs inside the plug-in, with no extra program and no native code: only the part of the file that your area needs is read, so a raster of billions of cells works with an area of a few hundred metres, and with no area it is read as a low-detail overview and the audit says so.
 - **Nothing is guessed.** The coordinate system and the placement come from the file or from the files beside it; the no-data value, the unit of the heights and a scale come only from what those files state, and the audit says when one is not stated. A raster of classes is refused ("This raster looks like classes, not heights"); whole-number heights give the warning that the terrain will have steps of one unit.
