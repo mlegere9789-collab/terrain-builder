@@ -809,7 +809,20 @@ public sealed class J2kCodestream : IDisposable
 				TileData walker = PrepareTile(tile, budget);
 				walker.NeedRect = td.NeedRect;
 				walker.OnProgress = walkReport;
-				ck = walker.ExtendCheckpoints(bases, ck, maxRank, budget, walkReport);
+				try
+				{
+					ck = walker.ExtendCheckpoints(bases, ck, maxRank, budget, walkReport);
+				}
+				catch (OperationCanceledException)
+				{
+					// Esc or Cancel: what the walk had passed is kept, so that the next reading goes on from there instead of from the start
+					if (walker.Partial != null && walker.Partial.Body.Length > (ck == null ? 0 : ck.Body.Length))
+					{
+						_checkpoints[tile] = walker.Partial;
+						TileIndexCache.SaveCheckpoints(_indexPath, tile, walker.Partial);
+					}
+					throw;
+				}
 				CheckpointSeconds += sw.Elapsed.TotalSeconds;
 				CheckpointBytes += walker.Body.Position;
 				PacketsParsed += walker.PacketCount;

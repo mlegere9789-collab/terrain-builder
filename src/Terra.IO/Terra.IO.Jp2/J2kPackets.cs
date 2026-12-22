@@ -474,6 +474,9 @@ internal sealed class TileData
 		public int Every = CheckpointEvery;
 		}
 
+		/// <summary>The checkpoints that a walk had noted when it was cancelled (null when it was not).</summary>
+		public Checkpoints Partial;
+
 	/// <summary>The rank of the first visit of every resolution when the components share their grids (RPCL: for each resolution, for each precinct in raster order, for each component); null when they do not.</summary>
 	public long[] UniformBase()
 	{
@@ -546,6 +549,8 @@ internal sealed class TileData
 		long target = Math.Min(total, upToRank + every);
 		long v0 = v;
 		ProgressTotal = Math.Max(1, target - v0);
+		try
+		{
 		for (; v < total; v++)
 		{
 			ProgressDone = v - v0;
@@ -568,6 +573,13 @@ internal sealed class TileData
 				}
 			}
 			if (!ParseVisit(bases, v, false, budget)) break;
+		}
+		}
+		catch (OperationCanceledException)
+		{
+			// what the walk had passed is kept for the next reading (the checkpoints noted so far are valid: each is the position at the start of a visit)
+			Partial = new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total, Complete = false, Every = every };
+			throw;
 		}
 		if (complete) progress?.Invoke(1.0);
 		return new Checkpoints { Body = body.ToArray(), Packed = packed.ToArray(), Visits = total, Complete = complete, Every = every };

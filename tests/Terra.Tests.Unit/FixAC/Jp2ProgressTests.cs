@@ -104,6 +104,52 @@ public sealed class Jp2ProgressTests
 	}
 
 	[Fact]
+	public void AfterEscTheNextReadingGoesOnFromWhereTheWalkStopped()
+	{
+		string dir = Jp2Fixtures.NewTemp("prog6");
+		try
+		{
+			SynthSpec sp = new SynthSpec { Width = 8192, Height = 8192, Levels = 5, Xcb = 3, Ycb = 3, Layers = 3, Density = 0.02, PrecinctExp = new[] { 9, 9, 9, 9, 9, 9 } };
+			string f = Path.Combine(dir, "prec.j2k");
+			SynthJ2k.Write(sp, f);
+			string cache1 = Path.Combine(dir, "c1"), cache2 = Path.Combine(dir, "c2");
+			bool armed = false;
+			using (CancellationTokenSource cts = new CancellationTokenSource())
+			{
+				using (Jp2Image a = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = cache1, IndexCacheMinBytes = 0, Progress = v => { if (armed && v >= 0.5 && !cts.IsCancellationRequested) cts.Cancel(); } }))
+				{
+					armed = true;
+					Exception caught = null;
+					using (Cancel.Scope(cts.Token))
+					{
+						try { a.ReadWindow(0, 6000, 6100, 300, 200); }
+						catch (Exception ex) { caught = ex; }
+					}
+					Assert.IsAssignableFrom<OperationCanceledException>(caught);
+				}
+			}
+			Assert.NotEmpty(Directory.GetFiles(cache1, "*.tjc"));
+			long resumed, full;
+			int[] w1, w2;
+			using (Jp2Image b = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = cache1, IndexCacheMinBytes = 0 }))
+			{
+				w1 = b.ReadWindow(0, 6000, 6100, 300, 200);
+				resumed = b.Codestream.PacketsParsed;
+			}
+			J2kCodestream.ClearSharedCaches();
+			using (Jp2Image c = Jp2Image.Open(f, new J2kOptions { IndexCacheFolder = cache2, IndexCacheMinBytes = 0 }))
+			{
+				w2 = c.ReadWindow(0, 6000, 6100, 300, 200);
+				full = c.Codestream.PacketsParsed;
+			}
+			Assert.True(w1.SequenceEqual(w2), "the same samples");
+			Assert.True(full > 100, "the walk of a fresh reading parsed " + full + " packets");
+			Assert.True(resumed < full * 0.8, "the reading after Esc parsed " + resumed + " packets, a fresh one " + full);
+		}
+		finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
+	}
+
+	[Fact]
 	public void AWindowInsideAnEarlierWindowOfTheSameTileIsServedWithoutAnotherWalk()
 	{
 		string dir = Jp2Fixtures.NewTemp("prog3");
