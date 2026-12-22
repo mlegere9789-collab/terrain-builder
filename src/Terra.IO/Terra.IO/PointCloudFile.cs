@@ -51,13 +51,62 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 	public bool HeaderBoundsEmpty => Header.MinX == 0.0 && Header.MaxX == 0.0 && Header.MinY == 0.0 && Header.MaxY == 0.0;
 
 	/// <summary>True when nothing states where the points are: the header bounds are empty and the file is no COPC (whose info record holds the octree cube). The file is then read for any area, never skipped.</summary>
-	public bool BoundsUnknown => HeaderBoundsEmpty && !(Copc != null && Copc.HalfSize > 0.0);
+	public bool BoundsUnknown => _measured == null && HeaderBoundsEmpty && !(Copc != null && Copc.HalfSize > 0.0);
+
+	private PointBounds? _measured;
+
+	/// <summary>True when the bounds of <see cref="Bounds"/> were measured from the points because the header's own were empty or did not hold the points (FixZ).</summary>
+	public bool BoundsMeasured => _measured != null;
+
+	/// <summary>
+	/// A header whose bounds are empty (a writer that never set them) or wrong (they do not hold the points: bounds written in another unit, copied from another file, left from before a crop) made the file look as
+	/// if it lay at the origin, so every query for the area skipped it and the file was silently treated as empty. This looks at the first points; when one lies outside the header bounds, or the bounds are empty, the
+	/// whole file is read once and its true extent replaces the header's in <see cref="Bounds"/>. A file whose header agrees costs two thousand points read.
+	/// </summary>
+	/// <returns>True when the bounds were measured.</returns>
+	public bool MeasureBoundsIfSuspect(CancellationToken ct = default(CancellationToken))
+	{
+		if (_measured != null)
+		{
+			return true;
+		}
+		if (Header.PointCount <= 0 || (Copc != null && Copc.HalfSize > 0.0 && !HeaderBoundsEmpty))
+		{
+			return false;
+		}
+		bool suspect = HeaderBoundsEmpty;
+		if (!suspect)
+		{
+			PointSet sample = Read(new PointQuery { MaxPoints = 2000L, ExcludeWithheld = false }, ct);
+			double tx = Math.Max(Math.Abs(Header.ScaleX) * 2.0, 1E-3);
+			double ty = Math.Max(Math.Abs(Header.ScaleY) * 2.0, 1E-3);
+			for (int i = 0; i < sample.Count && !suspect; i++)
+			{
+				suspect = sample.X[i] < Header.MinX - tx || sample.X[i] > Header.MaxX + tx || sample.Y[i] < Header.MinY - ty || sample.Y[i] > Header.MaxY + ty;
+			}
+		}
+		if (!suspect)
+		{
+			return false;
+		}
+		PointCensus c = Census(null, ct);
+		if (c.Total <= 0)
+		{
+			return false;
+		}
+		_measured = new PointBounds(c.MinX, c.MaxX, c.MinY, c.MaxY, c.MinZ, c.MaxZ);
+		return true;
+	}
 
 	/// <summary>The header bounds; when they are empty, the cube of the COPC octree (an upper bound that holds every point) so that a COPC written without bounds is not read as a cloud of zero size.</summary>
 	public PointBounds Bounds
 	{
 		get
 		{
+			if (_measured != null)
+			{
+				return _measured.Value;
+			}
 			if (HeaderBoundsEmpty && Copc != null && Copc.HalfSize > 0.0)
 			{
 				return new PointBounds(Copc.CenterX - Copc.HalfSize, Copc.CenterX + Copc.HalfSize, Copc.CenterY - Copc.HalfSize, Copc.CenterY + Copc.HalfSize, Copc.CenterZ - Copc.HalfSize, Copc.CenterZ + Copc.HalfSize);
@@ -690,7 +739,7 @@ public sealed class PointCloudFile : IPointCloudSource, IDisposable
 		else
 		{
 			// the header's extent; a file that states none (zeros) is measured by the points that were just counted
-			c.AreaM2 = (HeaderBoundsEmpty && c.Total > 0L) ? Math.Max(0.0, c.MaxX - c.MinX) * Math.Max(0.0, c.MaxY - c.MinY) : Header.ExtentArea;
+			c.AreaM2 = ((HeaderBoundsEmpty || _measured != null) && c.Total > 0L) ? Math.Max(0.0, c.MaxX - c.MinX) * Math.Max(0.0, c.MaxY - c.MinY) : Header.ExtentArea;
 		}
 		return c;
 	}

@@ -45,23 +45,57 @@ public static class ProviderRegistry
 	}
 
 	/// <summary>
-	/// Providers able to serve the point, for the kind of data, best first: the national provider of the country the point is in, then
-	/// regional or machine-readable ones, then world-wide ones. Within a group: terrain before surface models, machine-readable before portal pages,
+	/// Providers able to serve the point, for the kind of data, best first: first the providers of the REGION the point is in (the state's own portals and services, for a place in the United States),
+	/// then the national provider of the country the point is in, then world-wide ones. Within a group: terrain before surface models, machine-readable before portal pages,
 	/// free of keys first, finer resolution first. Never invents one: an empty list means none is known.
-	/// A national provider of ANOTHER country is not listed even when its coverage rectangle reaches over the border.
+	/// A national or regional provider of ANOTHER country or region is not listed even when its coverage rectangle reaches over the border.
 	/// </summary>
 	public static IReadOnlyList<Provider> For(double lat, double lon, ProviderKind kind, IReadOnlyList<Provider> source = null)
 	{
 		IEnumerable<Provider> src = source ?? All;
 		string iso = CountryLocator.Locate(lat, lon);
-		return Rank(src.Where(p => p.Supplies(kind) && p.Coverage.ContainsPoint(lat, lon) && CountryFits(p, iso)), kind);
+		string region = RegionLocator.Locate(lat, lon);
+		return Rank(src.Where(p => p.Supplies(kind) && p.Coverage.ContainsPoint(lat, lon) && CountryFits(p, iso) && (!p.IsRegional || p.Region == region)), kind, region);
 	}
 
+	/// <summary>As the point version for an area. A provider of a region the area only touches (a place near a state border) is listed after the national providers, the one of the region of the centre before them.</summary>
 	public static IReadOnlyList<Provider> For(GeoBox box, ProviderKind kind, IReadOnlyList<Provider> source = null)
 	{
 		IEnumerable<Provider> src = source ?? All;
 		IReadOnlyList<string> isos = CountryLocator.CountriesIn(box);
-		return Rank(src.Where(p => p.Supplies(kind) && p.Coverage.Intersects(box) && (isos.Count == 0 || p.IsWorldWide || p.Countries.Any(c => isos.Contains(c, StringComparer.Ordinal)))), kind);
+		IReadOnlyList<string> regions = RegionLocator.RegionsIn(box);
+		string home = RegionLocator.Locate(box.CenterLat, box.CenterLon);
+		return Rank(src.Where(p => p.Supplies(kind) && p.Covers(box, regions) && (isos.Count == 0 || p.IsWorldWide || p.Countries.Any(c => isos.Contains(c, StringComparer.Ordinal)))), kind, home);
+	}
+
+	/// <summary>
+	/// The providers that offer other kinds of data than the four (flood hazard, boundaries, soils, hydrography ...) for the area, in the same order: the region's, the country's, then the world-wide ones.
+	/// With a topic: every provider that has the topic. Without: the providers that have topics and NO kind (a provider of a kind is already in the list of its kind).
+	/// </summary>
+	public static IReadOnlyList<Provider> ForTopics(GeoBox box, string topic = "", IReadOnlyList<Provider> source = null)
+	{
+		IEnumerable<Provider> src = source ?? All;
+		IReadOnlyList<string> isos = CountryLocator.CountriesIn(box);
+		IReadOnlyList<string> regions = RegionLocator.RegionsIn(box);
+		string home = RegionLocator.Locate(box.CenterLat, box.CenterLon);
+		return Rank(src.Where(p => p.Topics != null && p.Topics.Length > 0 && (topic.Length == 0 ? p.KindFlags == ProviderKind.None : p.Topics.Contains(topic, StringComparer.OrdinalIgnoreCase)) && p.Covers(box, regions)
+			&& (isos.Count == 0 || p.IsWorldWide || p.Countries.Any(c => isos.Contains(c, StringComparer.Ordinal)))), ProviderKind.None, home);
+	}
+
+	/// <summary>
+	/// The group of a provider for a place: 0 = the region the place is in, 1 = the country, 2 = another region the area only touches, 3 = world-wide.
+	/// </summary>
+	public static int Tier(Provider p, string homeRegion)
+	{
+		if (p.IsWorldWide)
+		{
+			return 3;
+		}
+		if (p.IsRegional)
+		{
+			return p.Region == homeRegion ? 0 : 2;
+		}
+		return 1;
 	}
 
 	/// <summary>True when the provider's licence says some or all of its products are charged for (such a provider is offered after free ones).</summary>
@@ -75,9 +109,9 @@ public static class ProviderRegistry
 		return iso.Length == 0 || p.IsWorldWide || p.Countries.Contains(iso, StringComparer.Ordinal);
 	}
 
-	private static IReadOnlyList<Provider> Rank(IEnumerable<Provider> ps, ProviderKind kind)
+	private static IReadOnlyList<Provider> Rank(IEnumerable<Provider> ps, ProviderKind kind, string homeRegion)
 	{
-		return ps.OrderBy(p => p.IsWorldWide ? 1 : 0)
+		return ps.OrderBy(p => Tier(p, homeRegion))
 			.ThenBy(p => p.AccessKind == AccessKind.Portal ? 1 : 0)
 			.ThenBy(p => p.KeyRequired ? 1 : 0)
 			.ThenBy(p => IsCharged(p) ? 1 : 0)
@@ -92,7 +126,21 @@ public static class ProviderRegistry
 	public static IReadOnlyList<string> NativeCrsChoices(double lat, double lon)
 	{
 		string iso = CountryLocator.Locate(lat, lon);
-		return All.Where(p => !p.IsWorldWide && p.Crs.Length > 0 && p.Coverage.ContainsPoint(lat, lon) && CountryFits(p, iso)).Select(p => p.Crs).Distinct(StringComparer.Ordinal).ToList();
+		string region = RegionLocator.Locate(lat, lon);
+		List<string> list = new List<string>();
+		foreach (Provider p in All.Where(p => !p.IsWorldWide && (p.Crs.Length > 0 || p.Param("crsChoices").Length > 0) && p.Coverage.ContainsPoint(lat, lon) && CountryFits(p, iso) && (!p.IsRegional || p.Region == region)).OrderBy(p => p.IsRegional ? 0 : 1))
+		{
+			// a record may name several systems its files come in (a state's plane zones in metres and in feet): "crsChoices" = codes separated by semicolons
+			foreach (string c in new[] { p.Crs }.Concat(p.Param("crsChoices").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)))
+			{
+				string code = c.Trim();
+				if (code.Length > 0 && !list.Contains(code, StringComparer.Ordinal))
+				{
+					list.Add(code);
+				}
+			}
+		}
+		return list;
 	}
 
 	/// <summary>Credit lines for the chosen providers, in the order given, without repeats. The credit comes from the provider record and nothing else.</summary>

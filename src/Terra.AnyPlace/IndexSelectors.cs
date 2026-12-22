@@ -33,6 +33,8 @@ internal static class IndexSelectors
 			return WfsFeatureRequest(p, area, kind, warnings, f);
 		case "atom-inspire":
 			return await AtomAsync(p, area, kind, warnings, f, ct).ConfigureAwait(false);
+		case "arcgis-features":
+			return await ArcGisFeaturesAsync(p, area, kind, warnings, f, ct).ConfigureAwait(false);
 		default:
 			throw new TerraException(AnyPlaceMessages.E1045(p.Id, "unknown index format '" + format + "' in the provider record"));
 		}
@@ -470,6 +472,70 @@ internal static class IndexSelectors
 		}
 		tiles = tiles.OrderBy(t => t.Id, StringComparer.Ordinal).ToList();
 		return new TileSelection(p, area, tiles, warnings, requests, false);
+	}
+
+	// ------------------------------------------------------------------ ArcGIS REST feature layer used as a tile index (state tile indexes)
+
+	/// <summary>
+	/// The address that asks an ArcGIS REST feature layer for the tiles that touch a box (longitude/latitude): GeoJSON features with geometry, only the name and address fields.
+	/// The endpoint of the record is the layer (".../FeatureServer/0"); params: nameField, urlField (a field with the address of the file), pageSize (the layer's maximum record count, 1000 by default).
+	/// </summary>
+	internal static string ArcGisQueryUrl(Provider p, GeoBox part, int offset)
+	{
+		string nameField = p.Param("nameField", "name");
+		string urlField = p.Param("urlField", "url");
+		int pageSize = (int)Dbl(p, "pageSize", 1000);
+		string fields = nameField == urlField ? nameField : nameField + "," + urlField;
+		return p.Endpoint.TrimEnd('/') + "/query?where=" + Uri.EscapeDataString(p.Param("where", "1=1")) + "&geometry=" + Num7(part.West) + "," + Num7(part.South) + "," + Num7(part.East) + "," + Num7(part.North)
+			+ "&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=" + Uri.EscapeDataString(fields) + "&outSR=4326&returnGeometry=true&f=geojson&resultOffset="
+			+ offset.ToString(CultureInfo.InvariantCulture) + "&resultRecordCount=" + pageSize.ToString(CultureInfo.InvariantCulture);
+	}
+
+	private static async Task<TileSelection> ArcGisFeaturesAsync(Provider p, GeoBox area, ProviderKind kind, List<Msg> warnings, Fetcher f, CancellationToken ct)
+	{
+		int pageSize = (int)Dbl(p, "pageSize", 1000);
+		Dictionary<string, TileRef> found = new Dictionary<string, TileRef>(StringComparer.Ordinal);
+		bool truncated = false;
+		foreach (GeoBox part in area.Parts())
+		{
+			int offset = 0;
+			for (int page = 0; page < 20; page++)
+			{
+				string body = await f.GetAsync(ArcGisQueryUrl(p, part, offset), p.Id, ct).ConfigureAwait(false);
+				TileSelection one = FromGeoJson(p, part, kind, new List<Msg>(), body, f.Requests);
+				foreach (TileRef t in one.Tiles)
+				{
+					if (t.Url.Length > 0 && !found.ContainsKey(t.Id))
+					{
+						found[t.Id] = t;
+					}
+				}
+				int raw = CountFeatures(body);
+				if (raw < pageSize)
+				{
+					break;
+				}
+				offset += raw;
+				if (page == 19)
+				{
+					truncated = true;
+				}
+			}
+		}
+		if (truncated)
+		{
+			warnings.Add(AnyPlaceMessages.E1045(p.Name, "more than 20000 tiles for this area; choose a smaller area"));
+		}
+		return new TileSelection(p, area, found.Values.OrderBy(t => t.Id, StringComparer.Ordinal).ToList(), warnings, f.Requests, truncated);
+	}
+
+	private static int CountFeatures(string body)
+	{
+		using (JsonDocument doc = JsonDocument.Parse(body))
+		{
+			JsonElement feats;
+			return doc.RootElement.TryGetProperty("features", out feats) && feats.ValueKind == JsonValueKind.Array ? feats.GetArrayLength() : 0;
+		}
 	}
 
 	// ------------------------------------------------------------------ WFS tile index (IGN LiDAR HD)

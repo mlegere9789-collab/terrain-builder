@@ -3315,7 +3315,7 @@
    "keyRequired": false,
    "note": "One entry per survey project: the plug-in reads the project outline file and lists the projects that touch your area; read points through the project's ept.json.",
    "noteFr": "Une entrée par projet de relevé : le plug-in lit le fichier des contours et liste les projets qui touchent votre zone ; les points se lisent via l'ept.json du projet.",
-   "checked": "2026-12-20 resources.geojson answered (8.8 MB)",
+   "checked": "2026-12-22 resources.geojson answered (8.8 MB, 2,287 projects; project MA_CentralEastern_1_2021 covers the Rutland area); its ept.json answered HTTP 200",
    "model": "",
    "priority": 50
   },
@@ -3353,7 +3353,7 @@
    "keyRequired": false,
    "note": "Tiles are 10 km squares in the UTM zone of the project.",
    "noteFr": "Dalles de 10 km en UTM (zone du projet).",
-   "checked": "2026-12-20 products answered for an Austin box",
+   "checked": "2026-12-22 products answered for a box around Rutland (15 tiles) and, on 2026-12-20, for an Austin box",
    "model": "terrain",
    "priority": 50
   },
@@ -3390,7 +3390,7 @@
    "keyRequired": false,
    "note": "Tiles are named by their north-west corner (n31w098 covers 30-31 N, 98-97 W).",
    "noteFr": "Dalles nommées par leur coin nord-ouest (n31w098 couvre 30-31 N, 98-97 O).",
-   "checked": "",
+   "checked": "2026-12-22 tile n43w072 answered HTTP 200",
    "model": "terrain",
    "priority": 50
   },
@@ -3512,6 +3512,7 @@
     "Lidar",
     "Dem"
    ],
+   "region": "US-WA",
    "bbox": [
     -124.9,
     45.5,
@@ -3534,7 +3535,7 @@
    "noteFr": "",
    "checked": "",
    "model": "",
-   "priority": 50
+   "priority": 10
   },
   {
    "id": "us-or-dogami-lidar",
@@ -3547,6 +3548,7 @@
     "Lidar",
     "Dem"
    ],
+   "region": "US-OR",
    "bbox": [
     -124.7,
     41.9,
@@ -3569,7 +3571,7 @@
    "noteFr": "",
    "checked": "",
    "model": "",
-   "priority": 50
+   "priority": 10
   },
   {
    "id": "us-nc-lidar",
@@ -3582,6 +3584,7 @@
     "Lidar",
     "Dem"
    ],
+   "region": "US-NC",
    "bbox": [
     -84.4,
     33.8,
@@ -3604,7 +3607,7 @@
    "noteFr": "",
    "checked": "",
    "model": "",
-   "priority": 50
+   "priority": 10
   },
   {
    "id": "ca-nrcan-hrdem",
@@ -4585,7 +4588,7 @@
    "keyRequired": false,
    "note": "Whole sheets of 6.25 km by 5 km, hundreds of MB each: use the web coverage service (nl-pdok-ahn-dtm) for a small area.",
    "noteFr": "Feuilles entières de 6,25 km sur 5 km, plusieurs centaines de Mo chacune : pour une petite zone utilisez le service de couverture (nl-pdok-ahn-dtm).",
-   "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets (fix round O); tile finding read through the plug-in code",
+   "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets; tile finding read through the plug-in code",
    "model": "terrain",
    "priority": 60
   },
@@ -4623,9 +4626,3997 @@
    "keyRequired": false,
    "note": "Whole sheets of 6.25 km by 5 km, hundreds of MB each: use the web coverage service (nl-pdok-ahn-dsm) for a small area.",
    "noteFr": "Feuilles entières de 6,25 km sur 5 km, plusieurs centaines de Mo chacune : pour une petite zone utilisez le service de couverture (nl-pdok-ahn-dsm).",
-   "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets (fix round O); tile finding read through the plug-in code",
+   "checked": "2026-12-21 the INSPIRE download feed answered HTTP 200 and listed the sheets; tile finding read through the plug-in code",
    "model": "terrain",
    "priority": 60
+  },
+  {
+   "id": "us-al-gis",
+   "name": "Alabama - Alabama Open Data Portal (GeoHub)",
+   "nameFr": "Alabama - Alabama Open Data Portal (GeoHub)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-AL",
+   "bbox": [
+    -88.54,
+    30.18,
+    -84.87,
+    35.07
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26929;EPSG:26930"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://data-algeohub.opendata.arcgis.com/",
+   "credit": "Alabama Geographic Information Office (AGIO), Alabama Law Enforcement Agency; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://data-algeohub.opendata.arcgis.com/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Alabama. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Alabama. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ak-gis",
+   "name": "Alaska - Alaska Geoportal",
+   "nameFr": "Alaska - Alaska Geoportal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-AK",
+   "bbox": [
+    -178.24,
+    51.55,
+    -129.96,
+    71.46
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26931;EPSG:26932;EPSG:26933;EPSG:26934;EPSG:26935;EPSG:26936;EPSG:26937;EPSG:26938;EPSG:26939;EPSG:26940;EPSG:3338"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88 (some projects use local datums)",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.data.alaska.gov/",
+   "credit": "State of Alaska (Alaska Geoportal); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gis.data.alaska.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Alaska. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Alaska. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ak-lidar",
+   "name": "Alaska - Alaska Elevation Portal (DGGS, Statewide Digital Mapping Initiative)",
+   "nameFr": "Alaska - Alaska Elevation Portal (DGGS, Statewide Digital Mapping Initiative)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-AK",
+   "bbox": [
+    -178.24,
+    51.55,
+    -129.96,
+    71.46
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26931;EPSG:26932;EPSG:26933;EPSG:26934;EPSG:26935;EPSG:26936;EPSG:26937;EPSG:26938;EPSG:26939;EPSG:26940;EPSG:3338"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88 (some projects use local datums)",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://elevation.alaska.gov/",
+   "credit": "State of Alaska (Alaska Geoportal); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://elevation.alaska.gov/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Alaska: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Alaska) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-az-gis",
+   "name": "Arizona - AZGeo Data Hub",
+   "nameFr": "Arizona - AZGeo Data Hub",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-AZ",
+   "bbox": [
+    -114.89,
+    31.27,
+    -109.0,
+    37.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26948;EPSG:26949;EPSG:26950;EPSG:2222;EPSG:2223;EPSG:2224"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://azgeo-open-data-agic.hub.arcgis.com/",
+   "credit": "Arizona Geographic Information Council (AGIC) and Arizona State Land Department; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://azgeo-open-data-agic.hub.arcgis.com/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Arizona. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Arizona. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ar-gis",
+   "name": "Arkansas - Arkansas GIS Office",
+   "nameFr": "Arkansas - Arkansas GIS Office",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-AR",
+   "bbox": [
+    -94.67,
+    32.96,
+    -89.64,
+    36.55
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26951;EPSG:26952;EPSG:3433;EPSG:3434"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.arkansas.gov/",
+   "credit": "Arkansas GIS Office; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gis.arkansas.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Arkansas. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Arkansas. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ca-gis",
+   "name": "California - California Open Data Portal (geoportal)",
+   "nameFr": "Californie - California Open Data Portal (geoportal)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-CA",
+   "bbox": [
+    -124.42,
+    32.48,
+    -114.08,
+    42.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26941;EPSG:26942;EPSG:26943;EPSG:26944;EPSG:26945;EPSG:26946;EPSG:3310;EPSG:2225;EPSG:2226;EPSG:2227;EPSG:2228;EPSG:2229;EPSG:2230"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.data.ca.gov/",
+   "credit": "State of California, California Natural Resources Agency and partners; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gis.data.ca.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of California. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Californie. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-co-gis",
+   "name": "Colorado - Colorado Geospatial Portal",
+   "nameFr": "Colorado - Colorado Geospatial Portal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-CO",
+   "bbox": [
+    -109.1,
+    36.95,
+    -101.96,
+    41.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26953;EPSG:26954;EPSG:26955;EPSG:2231;EPSG:2232;EPSG:2233"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://geodata.colorado.gov/",
+   "credit": "State of Colorado, Governor's Office of Information Technology (OIT); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://geodata.colorado.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Colorado. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Colorado. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ct-gis",
+   "name": "Connecticut - Connecticut Geodata Portal",
+   "nameFr": "Connecticut - Connecticut Geodata Portal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-CT",
+   "bbox": [
+    -73.77,
+    40.94,
+    -71.75,
+    42.11
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26956;EPSG:2234"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://geodata.ct.gov/",
+   "credit": "State of Connecticut (Connecticut Geodata Portal); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://geodata.ct.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Connecticut. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Connecticut. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ct-lidar",
+   "name": "Connecticut - CT ECO elevation and LiDAR (UConn)",
+   "nameFr": "Connecticut - CT ECO elevation and LiDAR (UConn)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-CT",
+   "bbox": [
+    -73.77,
+    40.94,
+    -71.75,
+    42.11
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26956;EPSG:2234"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://cteco.uconn.edu/",
+   "credit": "State of Connecticut (Connecticut Geodata Portal); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://cteco.uconn.edu/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Connecticut: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Connecticut) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-de-gis",
+   "name": "Delaware - Delaware FirstMap",
+   "nameFr": "Delaware - Delaware FirstMap",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-DE",
+   "bbox": [
+    -75.83,
+    38.41,
+    -74.99,
+    39.89
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26957;EPSG:2235"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://firstmap.delaware.gov/",
+   "credit": "State of Delaware, Delaware FirstMap; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://firstmap.delaware.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Delaware. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Delaware. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-de-lidar",
+   "name": "Delaware - Delaware DataMIL (elevation and LiDAR)",
+   "nameFr": "Delaware - Delaware DataMIL (elevation and LiDAR)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-DE",
+   "bbox": [
+    -75.83,
+    38.41,
+    -74.99,
+    39.89
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26957;EPSG:2235"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://datamil.delaware.gov/",
+   "credit": "State of Delaware, Delaware FirstMap; credit the data owner as the page asks (see the portal)",
+   "homepage": "https://datamil.delaware.gov/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Delaware: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Delaware) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-dc-gis",
+   "name": "District of Columbia - DC GIS open data",
+   "nameFr": "district de Columbia - DC GIS open data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-DC",
+   "bbox": [
+    -77.17,
+    38.76,
+    -76.88,
+    39.06
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26985;EPSG:2248"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://opendata.dc.gov/",
+   "credit": "Government of the District of Columbia, Office of the Chief Technology Officer (DC GIS); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://opendata.dc.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of District of Columbia. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de district de Columbia. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-fl-gis",
+   "name": "Florida - Florida Geographic Data Library (FGDL)",
+   "nameFr": "Floride - Florida Geographic Data Library (FGDL)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-FL",
+   "bbox": [
+    -87.66,
+    24.49,
+    -79.99,
+    31.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26958;EPSG:26959;EPSG:26960;EPSG:3086;EPSG:2236;EPSG:2237;EPSG:2238"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.fgdl.org/",
+   "credit": "Florida Geographic Data Library, University of Florida GeoPlan Center; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.fgdl.org/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Florida. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Floride. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ga-gis",
+   "name": "Georgia (US state) - Georgia GIO Data Hub",
+   "nameFr": "Géorgie (État américain) - Georgia GIO Data Hub",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-GA",
+   "bbox": [
+    -85.67,
+    30.32,
+    -80.82,
+    35.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26966;EPSG:26967;EPSG:2239;EPSG:2240"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://data-hub.gio.georgia.gov/",
+   "credit": "Georgia Geospatial Information Office (GIO); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://data-hub.gio.georgia.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Georgia (US state). Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Géorgie (État américain). Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-hi-gis",
+   "name": "Hawaii - Hawaii Statewide GIS Program geoportal",
+   "nameFr": "Hawaï - Hawaii Statewide GIS Program geoportal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-HI",
+   "bbox": [
+    -177.44,
+    18.91,
+    -154.75,
+    28.27
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26961;EPSG:26962;EPSG:26963;EPSG:26964;EPSG:26965;EPSG:3759"
+   },
+   "crs": "",
+   "verticalDatum": "local tidal datums (NAVD88 is not used in Hawaii)",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://geoportal.hawaii.gov/",
+   "credit": "State of Hawaii, Office of Planning and Sustainable Development, Statewide GIS Program; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://geoportal.hawaii.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Hawaii. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Hawaï. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-id-gis",
+   "name": "Idaho - INSIDE Idaho",
+   "nameFr": "Idaho - INSIDE Idaho",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-ID",
+   "bbox": [
+    -117.25,
+    41.95,
+    -111.0,
+    49.04
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26968;EPSG:26969;EPSG:26970;EPSG:8826;EPSG:2241;EPSG:2242;EPSG:2243"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://insideidaho.org/",
+   "credit": "INSIDE Idaho, University of Idaho and the Idaho Geospatial Office; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://insideidaho.org/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Idaho. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Idaho. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-id-lidar",
+   "name": "Idaho - Idaho Lidar Consortium",
+   "nameFr": "Idaho - Idaho Lidar Consortium",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-ID",
+   "bbox": [
+    -117.25,
+    41.95,
+    -111.0,
+    49.04
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26968;EPSG:26969;EPSG:26970;EPSG:8826;EPSG:2241;EPSG:2242;EPSG:2243"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.idaholidar.org/",
+   "credit": "INSIDE Idaho, University of Idaho and the Idaho Geospatial Office; credit the data owner as the page asks (see the portal)",
+   "homepage": "https://www.idaholidar.org/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Idaho: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Idaho) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-il-gis",
+   "name": "Illinois - Illinois Geospatial Data Clearinghouse",
+   "nameFr": "Illinois - Illinois Geospatial Data Clearinghouse",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-IL",
+   "bbox": [
+    -91.55,
+    36.94,
+    -86.99,
+    42.56
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26971;EPSG:26972;EPSG:3435;EPSG:3436"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://clearinghouse.isgs.illinois.edu/",
+   "credit": "Illinois State Geological Survey, Illinois Geospatial Data Clearinghouse; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://clearinghouse.isgs.illinois.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Illinois. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Illinois. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-in-gis",
+   "name": "Indiana - IndianaMap",
+   "nameFr": "Indiana - IndianaMap",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-IN",
+   "bbox": [
+    -88.15,
+    37.74,
+    -84.74,
+    41.81
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26973;EPSG:26974;EPSG:2965;EPSG:2966"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.indianamap.org/",
+   "credit": "Indiana Geographic Information Office, IndianaMap; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.indianamap.org/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Indiana. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Indiana. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ia-gis",
+   "name": "Iowa - Iowa Geodata",
+   "nameFr": "Iowa - Iowa Geodata",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-IA",
+   "bbox": [
+    -96.68,
+    40.33,
+    -90.1,
+    43.55
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26975;EPSG:26976;EPSG:3417;EPSG:3418"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://geodata.iowa.gov/",
+   "credit": "State of Iowa (Iowa Geodata); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://geodata.iowa.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Iowa. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Iowa. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ks-gis",
+   "name": "Kansas - Kansas Data Access and Support Center (DASC)",
+   "nameFr": "Kansas - Kansas Data Access and Support Center (DASC)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-KS",
+   "bbox": [
+    -102.07,
+    36.95,
+    -94.57,
+    40.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26977;EPSG:26978;EPSG:3419;EPSG:3420"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.kansasgis.org/",
+   "credit": "Kansas Data Access and Support Center (DASC), Kansas Geological Survey; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.kansasgis.org/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Kansas. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Kansas. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ks-lidar",
+   "name": "Kansas - Kansas DASC data access (LiDAR and elevation downloads)",
+   "nameFr": "Kansas - Kansas DASC data access (LiDAR and elevation downloads)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-KS",
+   "bbox": [
+    -102.07,
+    36.95,
+    -94.57,
+    40.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26977;EPSG:26978;EPSG:3419;EPSG:3420"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://data.kansasgis.org/",
+   "credit": "Kansas Data Access and Support Center (DASC), Kansas Geological Survey; credit the data owner as the page asks (see the portal)",
+   "homepage": "https://data.kansasgis.org/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Kansas: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Kansas) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-ky-gis",
+   "name": "Kentucky - Kentucky Geoportal",
+   "nameFr": "Kentucky - Kentucky Geoportal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-KY",
+   "bbox": [
+    -89.61,
+    36.45,
+    -81.92,
+    39.18
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:3088;EPSG:26980;EPSG:2205;EPSG:3089;EPSG:2246;EPSG:2247"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://kygeoportal.ky.gov/",
+   "credit": "Commonwealth of Kentucky, Commonwealth Office of Technology (Kentucky Geoportal); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://kygeoportal.ky.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Kentucky. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Kentucky. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ky-lidar",
+   "name": "Kentucky - KyFromAbove (Kentucky aerial imagery and elevation program)",
+   "nameFr": "Kentucky - KyFromAbove (Kentucky aerial imagery and elevation program)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-KY",
+   "bbox": [
+    -89.61,
+    36.45,
+    -81.92,
+    39.18
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:3088;EPSG:26980;EPSG:2205;EPSG:3089;EPSG:2246;EPSG:2247"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://kyfromabove.ky.gov/",
+   "credit": "Commonwealth of Kentucky, Commonwealth Office of Technology (Kentucky Geoportal); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://kyfromabove.ky.gov/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Kentucky: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Kentucky) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-la-gis",
+   "name": "Louisiana - Atlas: The Louisiana Statewide GIS",
+   "nameFr": "Louisiane - Atlas: The Louisiana Statewide GIS",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-LA",
+   "bbox": [
+    -94.09,
+    28.93,
+    -88.76,
+    33.07
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26981;EPSG:26982;EPSG:3451;EPSG:3452"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://atlas.ga.lsu.edu/",
+   "credit": "Atlas: The Louisiana Statewide GIS, LSU Center for GeoInformatics; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://atlas.ga.lsu.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Louisiana. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Louisiane. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-me-gis",
+   "name": "Maine - Maine GeoLibrary (Maine Office of GIS)",
+   "nameFr": "Maine - Maine GeoLibrary (Maine Office of GIS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-ME",
+   "bbox": [
+    -71.13,
+    43.02,
+    -66.94,
+    47.51
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26983;EPSG:26984;EPSG:26847;EPSG:26848;EPSG:3072;EPSG:3463;EPSG:3074"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.maine.gov/geolib/",
+   "credit": "State of Maine, Maine Office of GIS (MEGIS) and the Maine GeoLibrary; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.maine.gov/geolib/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Maine. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Maine. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-md-gis",
+   "name": "Maryland - Maryland iMAP",
+   "nameFr": "Maryland - Maryland iMAP",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MD",
+   "bbox": [
+    -79.54,
+    37.9,
+    -74.99,
+    39.77
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26985;EPSG:2248"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://imap.maryland.gov/",
+   "credit": "State of Maryland, Department of Information Technology (MD iMAP); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://imap.maryland.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Maryland. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Maryland. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ma-gis",
+   "name": "Massachusetts - MassGIS data layers (Bureau of Geographic Information)",
+   "nameFr": "Massachusetts - MassGIS data layers (Bureau of Geographic Information)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MA",
+   "bbox": [
+    -73.56,
+    41.2,
+    -69.88,
+    42.93
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26986;EPSG:2249;EPSG:26919;EPSG:26918"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.mass.gov/info-details/massgis-data-layers",
+   "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.mass.gov/info-details/massgis-data-layers",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Massachusetts. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Massachusetts. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ma-lidar",
+   "name": "Massachusetts - MassGIS Data: LiDAR Terrain Data (elevation by survey year, tile downloads)",
+   "nameFr": "Massachusetts - MassGIS : données de terrain LiDAR (altitudes par année de relevé, téléchargement par dalles)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-MA",
+   "bbox": [
+    -73.56,
+    41.2,
+    -69.88,
+    42.93
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26986;EPSG:2249;EPSG:26919;EPSG:26918"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "elevation tiles (IMG / GeoTIFF) and zipped rasters; point clouds (LAZ) come from USGS 3DEP and NOAA",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.mass.gov/info-details/massgis-data-lidar-terrain-data",
+   "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts; LiDAR collected for the USGS 3D Elevation Program, FEMA and NOAA (credit as the MassGIS page asks)",
+   "homepage": "https://www.mass.gov/info-details/massgis-data-lidar-terrain-data",
+   "keyRequired": false,
+   "note": "The state's LiDAR page: the elevation data of the statewide surveys (2010 to 2021 and later) and their tile indexes. The files are in MassGIS's public download area on Amazon S3 (folder lidar/, one folder per survey: elevation tiles and, for the 2021 survey, zipped bare-earth rasters named by grid square and tile numbers, for example be_19TBG250656.zip, in UTM zone 19 or 18). Terra opens the MassGIS page: pick the tiles of your area, download them and add them with Add files. The point clouds of the same surveys (for the Rutland area: project MA_CentralEastern_1_2021) are found automatically through the USGS 3DEP records listed after it.",
+   "noteFr": "La page LiDAR de l'État : les données d'altitude des relevés couvrant tout l'État (2010 à 2021 et après) et leurs index de dalles. Les fichiers sont dans l'espace de téléchargement public de MassGIS sur Amazon S3 (dossier lidar/, un dossier par relevé : dalles d'altitude et, pour le relevé de 2021, des rasters de terrain nu zippés nommés par carré de grille et numéros de dalle, par exemple be_19TBG250656.zip, en UTM zone 19 ou 18). Terra ouvre la page MassGIS : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers. Les nuages de points des mêmes relevés (pour la région de Rutland : projet MA_CentralEastern_1_2021) sont trouvés automatiquement par les fiches USGS 3DEP listées ensuite.",
+   "checked": "2026-12-22 the MassGIS download area (Amazon S3, folder lidar/) answered with its folders and files; the mass.gov page itself could not be reached from the build machine",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-mi-gis",
+   "name": "Michigan - Michigan GIS Open Data Portal",
+   "nameFr": "Michigan - Michigan GIS Open Data Portal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MI",
+   "bbox": [
+    -90.46,
+    41.65,
+    -82.09,
+    48.35
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26988;EPSG:26989;EPSG:26990;EPSG:3078;EPSG:2251;EPSG:2252;EPSG:2253"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.michigan.gov/dtmb/services/gis",
+   "credit": "State of Michigan, Department of Technology, Management and Budget (DTMB); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.michigan.gov/dtmb/services/gis",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Michigan. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Michigan. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-mi-lidar",
+   "name": "Michigan - State of Michigan maps and geographic data (statewide LiDAR coordinated through MiSAIL)",
+   "nameFr": "Michigan - State of Michigan maps and geographic data (statewide LiDAR coordinated through MiSAIL)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-MI",
+   "bbox": [
+    -90.46,
+    41.65,
+    -82.09,
+    48.35
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26988;EPSG:26989;EPSG:26990;EPSG:3078;EPSG:2251;EPSG:2252;EPSG:2253"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.michigan.gov/dtmb/services/maps",
+   "credit": "State of Michigan, Department of Technology, Management and Budget (DTMB); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://www.michigan.gov/dtmb/services/maps",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Michigan: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Michigan) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-mn-gis",
+   "name": "Minnesota - Minnesota Geospatial Commons",
+   "nameFr": "Minnesota - Minnesota Geospatial Commons",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MN",
+   "bbox": [
+    -97.28,
+    43.45,
+    -89.45,
+    49.42
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26991;EPSG:26992;EPSG:26993;EPSG:26849;EPSG:26850;EPSG:26851"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gisdata.mn.gov/",
+   "credit": "State of Minnesota, Minnesota Geospatial Information Office (MnGeo), Minnesota Geospatial Commons; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gisdata.mn.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Minnesota. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Minnesota. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-mn-lidar",
+   "name": "Minnesota - Minnesota DNR LiDAR elevation data",
+   "nameFr": "Minnesota - Minnesota DNR LiDAR elevation data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-MN",
+   "bbox": [
+    -97.28,
+    43.45,
+    -89.45,
+    49.42
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26991;EPSG:26992;EPSG:26993;EPSG:26849;EPSG:26850;EPSG:26851"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.dnr.state.mn.us/lidar/",
+   "credit": "State of Minnesota, Minnesota Geospatial Information Office (MnGeo), Minnesota Geospatial Commons; credit the data owner as the page asks (see the portal)",
+   "homepage": "https://www.dnr.state.mn.us/lidar/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Minnesota: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Minnesota) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-ms-gis",
+   "name": "Mississippi - MARIS (Mississippi Automated Resource Information System)",
+   "nameFr": "Mississippi - MARIS (Mississippi Automated Resource Information System)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MS",
+   "bbox": [
+    -91.71,
+    30.14,
+    -88.03,
+    35.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26994;EPSG:26995;EPSG:3814;EPSG:2254;EPSG:2255"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://maris.mississippi.edu/",
+   "credit": "Mississippi Automated Resource Information System (MARIS); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://maris.mississippi.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Mississippi. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Mississippi. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ms-lidar",
+   "name": "Mississippi - MARIS elevation and LiDAR data",
+   "nameFr": "Mississippi - MARIS elevation and LiDAR data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-MS",
+   "bbox": [
+    -91.71,
+    30.14,
+    -88.03,
+    35.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26994;EPSG:26995;EPSG:3814;EPSG:2254;EPSG:2255"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://maris.mississippi.edu/HTML/DATA/Elevation.html",
+   "credit": "Mississippi Automated Resource Information System (MARIS); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://maris.mississippi.edu/HTML/DATA/Elevation.html",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Mississippi: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Mississippi) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-mo-gis",
+   "name": "Missouri - Missouri Spatial Data Information Service (MSDIS)",
+   "nameFr": "Missouri - Missouri Spatial Data Information Service (MSDIS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MO",
+   "bbox": [
+    -95.82,
+    35.94,
+    -89.07,
+    40.67
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26996;EPSG:26997;EPSG:26998"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://msdis.missouri.edu/",
+   "credit": "Missouri Spatial Data Information Service (MSDIS), University of Missouri; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://msdis.missouri.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Missouri. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Missouri. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-mt-gis",
+   "name": "Montana - Montana State Library Geographic Information",
+   "nameFr": "Montana - Montana State Library Geographic Information",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MT",
+   "bbox": [
+    -116.1,
+    44.35,
+    -103.96,
+    49.04
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32100;EPSG:2256"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://msl.mt.gov/geoinfo/",
+   "credit": "Montana State Library, Geographic Information; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://msl.mt.gov/geoinfo/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Montana. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Montana. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ne-gis",
+   "name": "Nebraska - NebraskaMap",
+   "nameFr": "Nebraska - NebraskaMap",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NE",
+   "bbox": [
+    -104.08,
+    39.95,
+    -95.3,
+    43.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32104;EPSG:26852"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.nebraskamap.gov/",
+   "credit": "State of Nebraska, Office of the CIO and the Nebraska GIS Council (NebraskaMap); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.nebraskamap.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Nebraska. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Nebraska. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ne-lidar",
+   "name": "Nebraska - Nebraska Statewide Elevation Program Workgroup (GIS Council)",
+   "nameFr": "Nebraska - Nebraska Statewide Elevation Program Workgroup (GIS Council)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-NE",
+   "bbox": [
+    -104.08,
+    39.95,
+    -95.3,
+    43.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32104;EPSG:26852"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://nitc.nebraska.gov/gis_council/workgroups/elevation/index.html",
+   "credit": "State of Nebraska, Office of the CIO and the Nebraska GIS Council (NebraskaMap); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://nitc.nebraska.gov/gis_council/workgroups/elevation/index.html",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Nebraska: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Nebraska) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-nv-gis",
+   "name": "Nevada - Nevada Bureau of Mines and Geology open data",
+   "nameFr": "Nevada - Nevada Bureau of Mines and Geology open data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NV",
+   "bbox": [
+    -120.05,
+    34.94,
+    -113.99,
+    42.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32107;EPSG:32108;EPSG:32109;EPSG:3421;EPSG:3422;EPSG:3423"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://data-nbmg.opendata.arcgis.com/",
+   "credit": "Nevada Bureau of Mines and Geology (NBMG), University of Nevada, Reno; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://data-nbmg.opendata.arcgis.com/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Nevada. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Nevada. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-nh-gis",
+   "name": "New Hampshire - NH GRANIT (Geographically Referenced Analysis and Information Transfer)",
+   "nameFr": "New Hampshire - NH GRANIT (Geographically Referenced Analysis and Information Transfer)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NH",
+   "bbox": [
+    -72.6,
+    42.65,
+    -70.68,
+    45.34
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32110;EPSG:3437"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.granit.unh.edu/",
+   "credit": "NH GRANIT, University of New Hampshire; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.granit.unh.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of New Hampshire. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de New Hampshire. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-nj-gis",
+   "name": "New Jersey - NJ Office of GIS open data (NJGIN)",
+   "nameFr": "New Jersey - NJ Office of GIS open data (NJGIN)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NJ",
+   "bbox": [
+    -75.57,
+    38.89,
+    -73.86,
+    41.41
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32111;EPSG:3424"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://njogis-newjersey.opendata.arcgis.com/",
+   "credit": "State of New Jersey, NJ Office of GIS (NJOGIS); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://njogis-newjersey.opendata.arcgis.com/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of New Jersey. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de New Jersey. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-nm-gis",
+   "name": "New Mexico - Resource Geographic Information System (RGIS)",
+   "nameFr": "Nouveau-Mexique - Resource Geographic Information System (RGIS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NM",
+   "bbox": [
+    -109.1,
+    31.28,
+    -102.95,
+    37.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32112;EPSG:32113;EPSG:32114;EPSG:2257;EPSG:2258;EPSG:2259"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://rgis.unm.edu/",
+   "credit": "Earth Data Analysis Center, University of New Mexico (RGIS); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://rgis.unm.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of New Mexico. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Nouveau-Mexique. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ny-gis",
+   "name": "New York (state) - New York State GIS Clearinghouse (ITS Geospatial Services)",
+   "nameFr": "New York (État) - New York State GIS Clearinghouse (ITS Geospatial Services)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NY",
+   "bbox": [
+    -79.81,
+    40.47,
+    -71.85,
+    45.06
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32115;EPSG:32116;EPSG:32117;EPSG:32118;EPSG:2260;EPSG:2261;EPSG:2262;EPSG:2263"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.ny.gov/",
+   "credit": "New York State Office of Information Technology Services (ITS), Geospatial Services; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gis.ny.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of New York (state). Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de New York (État). Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ny-lidar",
+   "name": "New York (state) - NYS ITS GIS Program Office: elevation and LiDAR",
+   "nameFr": "New York (État) - NYS ITS GIS Program Office: elevation and LiDAR",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-NY",
+   "bbox": [
+    -79.81,
+    40.47,
+    -71.85,
+    45.06
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32115;EPSG:32116;EPSG:32117;EPSG:32118;EPSG:2260;EPSG:2261;EPSG:2262;EPSG:2263"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.ny.gov/elevation",
+   "credit": "New York State Office of Information Technology Services (ITS), Geospatial Services; credit the data owner as the page asks (see the portal)",
+   "homepage": "https://gis.ny.gov/elevation",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for New York (state): surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (New York (État)) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-nc-gis",
+   "name": "North Carolina - NC OneMap",
+   "nameFr": "Caroline du Nord - NC OneMap",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-NC",
+   "bbox": [
+    -84.37,
+    33.83,
+    -75.41,
+    36.66
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32119;EPSG:2264"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.nconemap.gov/",
+   "credit": "State of North Carolina, NC OneMap and the Center for Geographic Information and Analysis; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.nconemap.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of North Carolina. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Caroline du Nord. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-nd-gis",
+   "name": "North Dakota - North Dakota GIS Hub",
+   "nameFr": "Dakota du Nord - North Dakota GIS Hub",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-ND",
+   "bbox": [
+    -104.08,
+    45.89,
+    -96.51,
+    49.04
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32120;EPSG:32121;EPSG:2265;EPSG:2266"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.gis.nd.gov/",
+   "credit": "State of North Dakota, Information Technology Department (North Dakota GIS Hub); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.gis.nd.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of North Dakota. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Dakota du Nord. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-oh-gis",
+   "name": "Ohio - Ohio Geographically Referenced Information Program (OGRIP) data download",
+   "nameFr": "Ohio - Ohio Geographically Referenced Information Program (OGRIP) data download",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-OH",
+   "bbox": [
+    -84.87,
+    38.36,
+    -80.47,
+    42.37
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32122;EPSG:32123;EPSG:3734;EPSG:3735"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis1.oit.ohio.gov/geodatadownload/",
+   "credit": "State of Ohio, Ohio Geographically Referenced Information Program (OGRIP); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gis1.oit.ohio.gov/geodatadownload/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Ohio. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Ohio. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ok-gis",
+   "name": "Oklahoma - OKMaps (Oklahoma Geographic Information Council)",
+   "nameFr": "Oklahoma - OKMaps (Oklahoma Geographic Information Council)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-OK",
+   "bbox": [
+    -103.05,
+    33.6,
+    -94.39,
+    37.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32124;EPSG:32125;EPSG:2267;EPSG:2268"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://okmaps.onenet.net/",
+   "credit": "Oklahoma Geographic Information Council (OKMaps); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://okmaps.onenet.net/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Oklahoma. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Oklahoma. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-or-gis",
+   "name": "Oregon - Oregon Spatial Data Library",
+   "nameFr": "Oregon - Oregon Spatial Data Library",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-OR",
+   "bbox": [
+    -124.59,
+    41.95,
+    -116.43,
+    46.28
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32126;EPSG:32127;EPSG:2991;EPSG:2269;EPSG:2270;EPSG:2992"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://spatialdata.oregonexplorer.info/",
+   "credit": "State of Oregon, Oregon Spatial Data Library (Oregon Explorer); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://spatialdata.oregonexplorer.info/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Oregon. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Oregon. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-pa-gis",
+   "name": "Pennsylvania - Pennsylvania Spatial Data Access (PASDA)",
+   "nameFr": "Pennsylvanie - Pennsylvania Spatial Data Access (PASDA)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-PA",
+   "bbox": [
+    -80.57,
+    39.67,
+    -74.65,
+    42.59
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32128;EPSG:32129;EPSG:2271;EPSG:2272"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.pasda.psu.edu/",
+   "credit": "Commonwealth of Pennsylvania, Pennsylvania Spatial Data Access (PASDA), Penn State; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.pasda.psu.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Pennsylvania. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Pennsylvanie. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ri-gis",
+   "name": "Rhode Island - Rhode Island GIS (RIGIS)",
+   "nameFr": "Rhode Island - Rhode Island GIS (RIGIS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-RI",
+   "bbox": [
+    -71.89,
+    41.28,
+    -71.18,
+    42.07
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32130;EPSG:3438"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.rigis.org/",
+   "credit": "State of Rhode Island, RIGIS (Rhode Island Geographic Information System); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.rigis.org/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Rhode Island. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Rhode Island. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-sc-gis",
+   "name": "South Carolina - SCDNR GIS data",
+   "nameFr": "Caroline du Sud - SCDNR GIS data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-SC",
+   "bbox": [
+    -83.41,
+    31.98,
+    -78.51,
+    35.26
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32133;EPSG:2273"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.dnr.sc.gov/gis.html",
+   "credit": "South Carolina Department of Natural Resources (SCDNR); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.dnr.sc.gov/gis.html",
+   "keyRequired": false,
+   "note": "Official GIS data portal of South Carolina. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Caroline du Sud. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-sc-lidar",
+   "name": "South Carolina - SCDNR South Carolina LiDAR data",
+   "nameFr": "Caroline du Sud - SCDNR South Carolina LiDAR data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-SC",
+   "bbox": [
+    -83.41,
+    31.98,
+    -78.51,
+    35.26
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32133;EPSG:2273"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.dnr.sc.gov/GIS/lidar.html",
+   "credit": "South Carolina Department of Natural Resources (SCDNR); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://www.dnr.sc.gov/GIS/lidar.html",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for South Carolina: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Caroline du Sud) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-sd-gis",
+   "name": "South Dakota - South Dakota Geological Survey digital data",
+   "nameFr": "Dakota du Sud - South Dakota Geological Survey digital data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-SD",
+   "bbox": [
+    -104.09,
+    42.46,
+    -96.4,
+    45.99
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32134;EPSG:32135;EPSG:4457;EPSG:3455"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.sdgs.usd.edu/digitaldata/",
+   "credit": "South Dakota Geological Survey, University of South Dakota; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.sdgs.usd.edu/digitaldata/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of South Dakota. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Dakota du Sud. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-sd-lidar",
+   "name": "South Dakota - South Dakota Geological Survey LiDAR data",
+   "nameFr": "Dakota du Sud - South Dakota Geological Survey LiDAR data",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-SD",
+   "bbox": [
+    -104.09,
+    42.46,
+    -96.4,
+    45.99
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32134;EPSG:32135;EPSG:4457;EPSG:3455"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.sdgs.usd.edu/digitaldata/lidar.aspx",
+   "credit": "South Dakota Geological Survey, University of South Dakota; credit the data owner as the page asks (see the portal)",
+   "homepage": "https://www.sdgs.usd.edu/digitaldata/lidar.aspx",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for South Dakota: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Dakota du Sud) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-tn-gis",
+   "name": "Tennessee - TNMap (State of Tennessee GIS)",
+   "nameFr": "Tennessee - TNMap (State of Tennessee GIS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-TN",
+   "bbox": [
+    -90.34,
+    34.94,
+    -81.61,
+    36.74
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32136;EPSG:2274"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://tnmap.tn.gov/",
+   "credit": "State of Tennessee (TNMap); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://tnmap.tn.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Tennessee. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Tennessee. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-tx-gis",
+   "name": "Texas - Texas Geographic Information Office data hub (TNRIS)",
+   "nameFr": "Texas - Texas Geographic Information Office data hub (TNRIS)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-TX",
+   "bbox": [
+    -106.72,
+    25.82,
+    -93.48,
+    36.55
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32137;EPSG:32138;EPSG:32139;EPSG:32140;EPSG:32141;EPSG:3081;EPSG:2275;EPSG:2276;EPSG:2277;EPSG:2278;EPSG:2279"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://data.geographic.texas.gov/",
+   "credit": "Texas Water Development Board, Texas Natural Resources Information System (TNRIS); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://data.geographic.texas.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Texas. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Texas. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-tx-lidar",
+   "name": "Texas - TNRIS StratMap elevation and LiDAR",
+   "nameFr": "Texas - TNRIS StratMap elevation and LiDAR",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-TX",
+   "bbox": [
+    -106.72,
+    25.82,
+    -93.48,
+    36.55
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32137;EPSG:32138;EPSG:32139;EPSG:32140;EPSG:32141;EPSG:3081;EPSG:2275;EPSG:2276;EPSG:2277;EPSG:2278;EPSG:2279"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF / raster tiles as published",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://tnris.org/stratmap/elevation-lidar/",
+   "credit": "Texas Water Development Board, Texas Natural Resources Information System (TNRIS); credit the data owner as the page asks (see the portal)",
+   "homepage": "https://tnris.org/stratmap/elevation-lidar/",
+   "keyRequired": false,
+   "note": "The state's own LiDAR and elevation page for Texas: surveys, tile indexes and downloads. The file formats and the terms are the ones the page states. Terra opens the page: pick the tiles of your area, download them and add them with Add files.",
+   "noteFr": "La page propre à l'État pour le LiDAR et l'altitude (Texas) : relevés, index de dalles et téléchargements. Les formats et les conditions sont ceux de la page. Terra ouvre la page : choisissez les dalles de votre zone, téléchargez-les et ajoutez-les avec Ajouter des fichiers.",
+   "checked": "",
+   "model": "",
+   "priority": 10
+  },
+  {
+   "id": "us-ut-gis",
+   "name": "Utah - Utah Geospatial Resource Center (UGRC)",
+   "nameFr": "Utah - Utah Geospatial Resource Center (UGRC)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-UT",
+   "bbox": [
+    -114.09,
+    36.95,
+    -109.0,
+    42.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32142;EPSG:32143;EPSG:32144;EPSG:3560;EPSG:3566;EPSG:3567"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.utah.gov/",
+   "credit": "State of Utah, Utah Geospatial Resource Center (UGRC); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://gis.utah.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Utah. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Utah. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-vt-gis",
+   "name": "Vermont - Vermont Open Geodata Portal (VCGI)",
+   "nameFr": "Vermont - Vermont Open Geodata Portal (VCGI)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-VT",
+   "bbox": [
+    -73.48,
+    42.68,
+    -71.46,
+    45.06
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32145;EPSG:5646"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://geodata.vermont.gov/",
+   "credit": "State of Vermont, Vermont Center for Geographic Information (VCGI); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://geodata.vermont.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Vermont. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Vermont. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-va-gis",
+   "name": "Virginia - Virginia Geographic Information Network (VGIN)",
+   "nameFr": "Virginie - Virginia Geographic Information Network (VGIN)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-VA",
+   "bbox": [
+    -83.72,
+    36.5,
+    -75.18,
+    39.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32146;EPSG:32147;EPSG:3968;EPSG:2283;EPSG:2284"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://vgin.vdem.virginia.gov/",
+   "credit": "Commonwealth of Virginia, Virginia Geographic Information Network (VGIN); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://vgin.vdem.virginia.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Virginia. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Virginie. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-wa-gis",
+   "name": "Washington (state) - Washington State Geospatial Open Data Portal",
+   "nameFr": "Washington (État) - Washington State Geospatial Open Data Portal",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-WA",
+   "bbox": [
+    -124.76,
+    45.54,
+    -116.85,
+    49.04
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32148;EPSG:32149;EPSG:2285;EPSG:2286"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://geo.wa.gov/",
+   "credit": "State of Washington, Washington Technology Solutions (WaTech), Geospatial Open Data Portal; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://geo.wa.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Washington (state). Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Washington (État). Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-wv-gis",
+   "name": "West Virginia - West Virginia GIS Technical Center",
+   "nameFr": "Virginie-Occidentale - West Virginia GIS Technical Center",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-WV",
+   "bbox": [
+    -82.67,
+    37.16,
+    -77.68,
+    40.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32150;EPSG:32151;EPSG:26853;EPSG:26854"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://wvgis.wvu.edu/",
+   "credit": "West Virginia GIS Technical Center, West Virginia University; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://wvgis.wvu.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of West Virginia. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Virginie-Occidentale. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-wi-gis",
+   "name": "Wisconsin - Wisconsin State Cartographer's Office",
+   "nameFr": "Wisconsin - Wisconsin State Cartographer's Office",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-WI",
+   "bbox": [
+    -92.95,
+    42.44,
+    -86.21,
+    47.36
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32152;EPSG:32153;EPSG:32154;EPSG:3070;EPSG:2287;EPSG:2288;EPSG:2289"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.sco.wisc.edu/",
+   "credit": "Wisconsin State Cartographer's Office, University of Wisconsin-Madison; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.sco.wisc.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Wisconsin. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Wisconsin. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-wy-gis",
+   "name": "Wyoming - Wyoming Geographic Information Science Center (WyGISC)",
+   "nameFr": "Wyoming - Wyoming Geographic Information Science Center (WyGISC)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-WY",
+   "bbox": [
+    -111.1,
+    40.95,
+    -103.97,
+    45.05
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32155;EPSG:32156;EPSG:32157;EPSG:32158;EPSG:32159;EPSG:3736;EPSG:3737;EPSG:3738;EPSG:3739"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://wygisc.uwyo.edu/",
+   "credit": "Wyoming Geographic Information Science Center (WyGISC), University of Wyoming; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://wygisc.uwyo.edu/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Wyoming. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Wyoming. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-pr-gis",
+   "name": "Puerto Rico - Mapa Interactivo de Puerto Rico (Planning Board)",
+   "nameFr": "Porto Rico - Mapa Interactivo de Puerto Rico (Planning Board)",
+   "countries": [
+    "PR"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-PR",
+   "bbox": [
+    -67.95,
+    17.85,
+    -65.2,
+    18.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32161"
+   },
+   "crs": "EPSG:32161",
+   "verticalDatum": "PRVD02",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.estadisticas.pr.gov/en-us/productos/mapa-interactivo-de-pr",
+   "credit": "Government of Puerto Rico, Planning Board (Junta de Planificacion); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.estadisticas.pr.gov/en-us/productos/mapa-interactivo-de-pr",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Puerto Rico. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Porto Rico. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-vi-gis",
+   "name": "U.S. Virgin Islands - Bureau of Information Technology, U.S. Virgin Islands",
+   "nameFr": "Îles Vierges des États-Unis - Bureau of Information Technology, U.S. Virgin Islands",
+   "countries": [
+    "VI"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-VI",
+   "bbox": [
+    -65.1,
+    17.65,
+    -64.5,
+    18.45
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:32161"
+   },
+   "crs": "EPSG:32161",
+   "verticalDatum": "VIVD09",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://bit.vi.gov/",
+   "credit": "Government of the U.S. Virgin Islands, Bureau of Information Technology (BIT); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://bit.vi.gov/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of U.S. Virgin Islands. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Îles Vierges des États-Unis. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-gu-gis",
+   "name": "Guam - GovGuam GIS (Bureau of Statistics and Plans)",
+   "nameFr": "Guam - GovGuam GIS (Bureau of Statistics and Plans)",
+   "countries": [
+    "GU"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-GU",
+   "bbox": [
+    144.55,
+    13.2,
+    145.0,
+    13.7
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "GUVD04",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://bsp.guam.gov/gis/",
+   "credit": "Government of Guam, Bureau of Statistics and Plans (BSP); credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://bsp.guam.gov/gis/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Guam. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Guam. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-as-gis",
+   "name": "American Samoa - American Samoa Climate Data Portal (University of Hawaii partner portal)",
+   "nameFr": "Samoa américaines - American Samoa Climate Data Portal (University of Hawaii partner portal)",
+   "countries": [
+    "AS"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-AS",
+   "bbox": [
+    -171.2,
+    -14.6,
+    -168.1,
+    -14.1
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "ASVD02",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.hawaii.edu/climate-data-portal/americansamoaportal/",
+   "credit": "University of Hawaii Climate Data Portal, American Samoa partner portal; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://www.hawaii.edu/climate-data-portal/americansamoaportal/",
+   "keyRequired": false,
+   "note": "Official GIS data portal of American Samoa. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Samoa américaines. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-mp-gis",
+   "name": "Northern Mariana Islands - CNMI Office of Planning and Development, geospatial data",
+   "nameFr": "Îles Mariannes du Nord - CNMI Office of Planning and Development, geospatial data",
+   "countries": [
+    "MP"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [],
+   "region": "US-MP",
+   "bbox": [
+    144.85,
+    14.05,
+    146.1,
+    20.6
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "NMVD03",
+   "resolutionM": 0,
+   "format": "as published (LAZ, GeoTIFF, JPEG 2000, GeoPackage, shapefile ...)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://opd.gov.mp/geospatial-data.html",
+   "credit": "Commonwealth of the Northern Mariana Islands, Office of Planning and Development; credit the data owner as the portal asks (see the portal)",
+   "homepage": "https://opd.gov.mp/geospatial-data.html",
+   "keyRequired": false,
+   "note": "Official GIS data portal of Northern Mariana Islands. Search it for LiDAR, elevation models, aerial images and building outlines; which of them it holds, the file formats and the terms of use are the ones the portal states. Terra opens the page: download the files and add them with Add files. Coordinate systems are usually the state plane zones listed (or UTM); the file's own metadata decides. The federal LiDAR and elevation programs that cover the place are listed after it and are found automatically.",
+   "noteFr": "Portail officiel de données SIG de Îles Mariannes du Nord. Cherchez-y le LiDAR, les modèles d'altitude, les images aériennes et les emprises de bâtiments ; ce qu'il contient, les formats et les conditions d'utilisation sont ceux que le portail indique. Terra ouvre la page : téléchargez les fichiers et ajoutez-les avec Ajouter des fichiers. Les systèmes de coordonnées sont en général les zones planes de l'État listées (ou l'UTM) ; les métadonnées du fichier font foi. Les programmes fédéraux de LiDAR et d'altitude qui couvrent le lieu sont listés ensuite et trouvés automatiquement.",
+   "checked": "",
+   "model": "",
+   "priority": 20
+  },
+  {
+   "id": "us-ma-massgis-hub",
+   "name": "Massachusetts - MassGIS data hub (gis.data.mass.gov)",
+   "nameFr": "Massachusetts - portail de données MassGIS (gis.data.mass.gov)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Dem",
+    "Imagery",
+    "Buildings"
+   ],
+   "topics": [
+    "Catalogue",
+    "Parcels"
+   ],
+   "region": "US-MA",
+   "bbox": [
+    -73.56,
+    41.2,
+    -69.88,
+    42.93
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {
+    "crsChoices": "EPSG:26986;EPSG:2249"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "as published (GeoPackage, shapefile, GeoJSON, file geodatabase)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://gis.data.mass.gov/",
+   "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts; credit as the data hub asks (see the portal)",
+   "homepage": "https://gis.data.mass.gov/",
+   "keyRequired": false,
+   "note": "MassGIS's searchable data hub: layers, services and downloads (parcels, building structures, hydrography, elevation products ...). The ArcGIS organisation behind it answered from the build machine on 2026-12-22 (about 490 services) but the hub page itself was not reachable.",
+   "noteFr": "Le portail de recherche de données de MassGIS : couches, services et téléchargements (parcelles, bâtiments, hydrographie, produits d'altitude ...). L'organisation ArcGIS qui le soutient a répondu depuis la machine de construction le 2026-12-22 (environ 490 services), mais la page du portail elle-même n'était pas joignable.",
+   "checked": "",
+   "model": "",
+   "priority": 15
+  },
+  {
+   "id": "us-ma-massgis-ortho",
+   "name": "Massachusetts - MassGIS aerial images (color orthophotos 2025, tile index)",
+   "nameFr": "Massachusetts - MassGIS images aériennes (orthophotos couleur 2025, index des dalles)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "topics": [],
+   "region": "US-MA",
+   "bbox": [
+    -73.56,
+    41.2,
+    -69.88,
+    42.93
+   ],
+   "access": "Index",
+   "endpoint": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Color_2025_Aerial_Imagery_Index/FeatureServer/0",
+   "params": {
+    "indexFormat": "arcgis-features",
+    "nameField": "TILE_NAME",
+    "urlField": "URL",
+    "pageSize": "1000",
+    "tileCrs": "EPSG:4326",
+    "assetHosts": "s3.dualstack.us-east-1.amazonaws.com",
+    "crsChoices": "EPSG:26986;EPSG:26919"
+   },
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "JPEG 2000 (zipped tiles)",
+   "licence": "Not verified - read the terms on the provider page (see the portal)",
+   "licenceUrl": "https://www.mass.gov/info-details/massgis-data-layers",
+   "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts, color orthophotos 2025",
+   "homepage": "https://www.mass.gov/info-details/massgis-data-layers",
+   "keyRequired": false,
+   "note": "The 2025 color orthophoto tiles of the state: the plug-in reads MassGIS's tile index (an ArcGIS feature layer) and lists the zipped JPEG 2000 tiles that touch your area. Older years (1990 to 2019) are in other layers of the same MassGIS index service and on the MassGIS page.",
+   "noteFr": "Les dalles d'orthophotos couleur 2025 de l'État : le plug-in lit l'index des dalles de MassGIS (une couche ArcGIS) et liste les dalles JPEG 2000 zippées qui touchent votre zone. Les années plus anciennes (1990 à 2019) sont dans d'autres couches du même service d'index de MassGIS et sur la page MassGIS.",
+   "checked": "2026-12-22 the tile index answered for a box around Rutland (12 tiles with their names and addresses); a tile file answered HTTP 200",
+   "model": "",
+   "priority": 5
+  },
+  {
+   "id": "us-usgs-tnm-lpc",
+   "name": "USGS National Map: LiDAR point clouds (LPC, LAZ files by project and tile)",
+   "nameFr": "USGS National Map : nuages de points LiDAR (LPC, fichiers LAZ par projet et dalle)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Lidar"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Tnm",
+   "endpoint": "https://tnmaccess.nationalmap.gov/api/v1/products",
+   "params": {
+    "dataset": "Lidar Point Cloud (LPC)",
+    "format": "LAZ",
+    "max": "100",
+    "assetHosts": "rockyweb.usgs.gov,prd-tnm.s3.amazonaws.com"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "LAZ",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, The National Map: 3D Elevation Program lidar point clouds",
+   "homepage": "https://apps.nationalmap.gov/downloader/",
+   "keyRequired": false,
+   "note": "One file per tile of each survey project; the same surveys as the 3DEP point-cloud records (the files are the LAZ downloads of The National Map, the others read the AWS copy). Tiles are in the survey's own projection (UTM or state plane).",
+   "noteFr": "Un fichier par dalle de chaque projet de relevé ; les mêmes relevés que les fiches 3DEP de nuages de points (les fichiers sont les téléchargements LAZ de The National Map, les autres lisent la copie AWS). Les dalles sont dans la projection propre du relevé (UTM ou plan d'État).",
+   "checked": "2026-12-22 products answered for a box around Rutland (28 LAZ files) and for a box in Anchorage (66 files)",
+   "model": "",
+   "priority": 55
+  },
+  {
+   "id": "us-usgs-tnm-opr-dem",
+   "name": "USGS National Map: elevation models at the resolution of the survey (OPR DEM, GeoTIFF tiles)",
+   "nameFr": "USGS National Map : modèles d'altitude à la résolution du relevé (OPR DEM, dalles GeoTIFF)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Tnm",
+   "endpoint": "https://tnmaccess.nationalmap.gov/api/v1/products",
+   "params": {
+    "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+    "format": "GeoTIFF",
+    "max": "100",
+    "assetHosts": "prd-tnm.s3.amazonaws.com"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, The National Map: 3D Elevation Program original product resolution DEM",
+   "homepage": "https://apps.nationalmap.gov/downloader/",
+   "keyRequired": false,
+   "note": "Bare-earth model tiles of each survey project at the resolution the survey was flown for (often 0.5 to 1 m), in the survey's own projection; finer than the seamless 1 m model where a project is newer.",
+   "noteFr": "Dalles de modèle de terrain nu de chaque projet de relevé à la résolution du relevé (souvent 0,5 à 1 m), dans la projection propre du relevé ; plus fines que le modèle de 1 m continu quand un projet est plus récent.",
+   "checked": "2026-12-22 products answered for a box around Rutland (20 GeoTIFF tiles of project MA_CentralEastern_2021_B21)",
+   "model": "terrain",
+   "priority": 52
+  },
+  {
+   "id": "us-usgs-ak-ifsar5m",
+   "name": "USGS Alaska IFSAR 5 m elevation model (National Map)",
+   "nameFr": "USGS Alaska modèle d'altitude IFSAR 5 m (National Map)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [
+    "Dem"
+   ],
+   "topics": [],
+   "region": "US-AK",
+   "bbox": [
+    -178.24,
+    51.55,
+    -129.96,
+    71.46
+   ],
+   "access": "Tnm",
+   "endpoint": "https://tnmaccess.nationalmap.gov/api/v1/products",
+   "params": {
+    "dataset": "Alaska IFSAR 5 meter DEM",
+    "format": "ArcGrid",
+    "max": "100",
+    "assetHosts": "prd-tnm.s3.amazonaws.com"
+   },
+   "crs": "",
+   "verticalDatum": "NAVD88 (some projects use local datums)",
+   "resolutionM": 5,
+   "format": "GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, The National Map: Alaska IFSAR 5 m DEM (Statewide Digital Mapping Initiative)",
+   "homepage": "https://apps.nationalmap.gov/downloader/",
+   "keyRequired": false,
+   "note": "Alaska has little lidar; this radar-derived 5 m model covers the state. Where lidar exists the 3DEP records come first in their own lists.",
+   "noteFr": "L'Alaska a peu de LiDAR ; ce modèle de 5 m issu du radar couvre l'État. Là où il existe du LiDAR, les fiches 3DEP viennent d'abord dans leurs propres listes.",
+   "checked": "2026-12-22 products answered for a box in Anchorage (2 tiles)",
+   "model": "",
+   "priority": 45
+  },
+  {
+   "id": "us-usgs-tnm-downloads",
+   "name": "USGS The National Map downloader (LiDAR source data, elevation, imagery, hydrography, boundaries)",
+   "nameFr": "USGS The National Map : téléchargeur (données LiDAR, altitudes, imagerie, hydrographie, limites)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem",
+    "Imagery"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "LAZ / GeoTIFF / shapefile / GeoPackage",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, The National Map",
+   "homepage": "https://apps.nationalmap.gov/downloader/",
+   "keyRequired": false,
+   "note": "USGS's own download page: draw your area and get every elevation source product (Elevation Source Data / LPC index), 1 m, 1/3 and 1/9 arc-second models, imagery, hydrography and boundaries.",
+   "noteFr": "La page de téléchargement de l'USGS : dessinez votre zone et obtenez tous les produits source d'altitude (index Elevation Source Data / LPC), les modèles de 1 m, 1/3 et 1/9 de seconde d'arc, l'imagerie, l'hydrographie et les limites.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-usgs-lidar-explorer",
+   "name": "USGS LidarExplorer (3DEP lidar projects map)",
+   "nameFr": "USGS LidarExplorer (carte des projets LiDAR 3DEP)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, 3D Elevation Program (LidarExplorer)",
+   "homepage": "https://apps.nationalmap.gov/lidar-explorer/",
+   "keyRequired": false,
+   "note": "A map of the lidar projects of the 3D Elevation Program with their quality level, year and download links.",
+   "noteFr": "Une carte des projets LiDAR du programme 3D Elevation avec leur niveau de qualité, leur année et leurs liens de téléchargement.",
+   "checked": "",
+   "model": "",
+   "priority": 62
+  },
+  {
+   "id": "xx-usgs-earthexplorer",
+   "name": "USGS EarthExplorer (satellite and aerial imagery, elevation, world)",
+   "nameFr": "USGS EarthExplorer (imagerie satellite et aérienne, altitudes, monde)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Imagery",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoTIFF / JPEG",
+   "licence": "Depends on the dataset (Landsat and most USGS products are public domain)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, EarthExplorer; cite the dataset as its page asks",
+   "homepage": "https://earthexplorer.usgs.gov/",
+   "keyRequired": true,
+   "note": "Free account needed to download. Landsat, Sentinel-2, aerial photographs, SRTM and more.",
+   "noteFr": "Compte gratuit nécessaire pour télécharger. Landsat, Sentinel-2, photographies aériennes, SRTM et plus.",
+   "checked": "",
+   "model": "",
+   "priority": 85
+  },
+  {
+   "id": "xx-nasa-earthdata-search",
+   "name": "NASA Earthdata Search (ICESat-2 and GEDI laser altimetry, SRTM, ASTER, world)",
+   "nameFr": "NASA Earthdata Search (altimétrie laser ICESat-2 et GEDI, SRTM, ASTER, monde)",
+   "countries": [
+    "XX"
+   ],
+   "kinds": [
+    "Dem",
+    "Lidar"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    -180,
+    -90,
+    180,
+    90
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "HDF5 / GeoTIFF",
+   "licence": "Public domain (NASA), free Earthdata login",
+   "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-and-software/data-and-information-policy",
+   "credit": "NASA Earthdata (EOSDIS); cite the dataset as its page asks",
+   "homepage": "https://search.earthdata.nasa.gov/",
+   "keyRequired": true,
+   "note": "ICESat-2 and GEDI are laser tracks from space (sparse height samples, not a point cloud of an area): useful to check heights of a model. Free Earthdata login to download.",
+   "noteFr": "ICESat-2 et GEDI sont des traces laser depuis l'espace (échantillons de hauteur épars, pas un nuage de points d'une zone) : utiles pour vérifier les hauteurs d'un modèle. Compte Earthdata gratuit pour télécharger.",
+   "checked": "",
+   "model": "",
+   "priority": 88
+  },
+  {
+   "id": "us-noaa-ngs-coastal-mapping",
+   "name": "NOAA National Geodetic Survey Coastal Mapping Program (shoreline, coastal aerial images and lidar)",
+   "nameFr": "NOAA National Geodetic Survey Coastal Mapping Program (trait de côte, images aériennes côtières et LiDAR)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Imagery",
+    "Lidar"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    -180,
+    -15.0,
+    180,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 0,
+   "format": "GeoTIFF / LAZ",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "NOAA National Geodetic Survey, Remote Sensing Division, Coastal Mapping Program",
+   "homepage": "https://shoreline.noaa.gov/",
+   "keyRequired": false,
+   "note": "Shoreline, orthomosaics and lidar of the coasts; the images and lidar can also be found through NOAA's Digital Coast viewer.",
+   "noteFr": "Trait de côte, orthomosaïques et LiDAR des côtes ; les images et le LiDAR se trouvent aussi dans le visualiseur Digital Coast de NOAA.",
+   "checked": "",
+   "model": "",
+   "priority": 75
+  },
+  {
+   "id": "us-noaa-ngs-emergency-response",
+   "name": "NOAA National Geodetic Survey Emergency Response Imagery (after storms)",
+   "nameFr": "NOAA National Geodetic Survey images d'intervention d'urgence (après les tempêtes)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    -180,
+    -15.0,
+    180,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "JPEG / GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "NOAA National Geodetic Survey, Emergency Response Imagery",
+   "homepage": "https://storms.ngs.noaa.gov/",
+   "keyRequired": false,
+   "note": "Aerial photographs flown after hurricanes and other disasters, for the affected coasts.",
+   "noteFr": "Photographies aériennes prises après les ouragans et autres catastrophes, pour les côtes touchées.",
+   "checked": "",
+   "model": "",
+   "priority": 80
+  },
+  {
+   "id": "us-usace-ncmp-topobathy",
+   "name": "USACE National Coastal Mapping Program (JALBTCX topobathymetric lidar, via NOAA Digital Coast)",
+   "nameFr": "USACE National Coastal Mapping Program (LiDAR topo-bathymétrique JALBTCX, via NOAA Digital Coast)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Lidar",
+    "Dem"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    -180,
+    -15.0,
+    180,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "NAVD88",
+   "resolutionM": 1,
+   "format": "LAZ / GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Army Corps of Engineers, Joint Airborne Lidar Bathymetry Technical Center of Expertise (JALBTCX), National Coastal Mapping Program; distributed by NOAA Digital Coast",
+   "homepage": "https://www.coast.noaa.gov/digitalcoast/data/jalbtcx.html",
+   "keyRequired": false,
+   "note": "Land and shallow-water lidar of the coasts and the Great Lakes, with 1 m terrain models. Download through the Digital Coast data access viewer.",
+   "noteFr": "LiDAR des côtes et des Grands Lacs (terre et eaux peu profondes) avec des modèles de terrain de 1 m. À télécharger par le visualiseur d'accès aux données de Digital Coast.",
+   "checked": "",
+   "model": "",
+   "priority": 70
+  },
+  {
+   "id": "us-fsa-aerial-photography",
+   "name": "USDA Farm Service Agency Aerial Photography (NAIP and historical aerial photographs)",
+   "nameFr": "USDA Farm Service Agency photographies aériennes (NAIP et photographies historiques)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [
+    "Imagery"
+   ],
+   "topics": [],
+   "region": "",
+   "bbox": [
+    -180,
+    -15.0,
+    180,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "JPEG 2000 / GeoTIFF",
+   "licence": "Public domain (USDA)",
+   "licenceUrl": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/imagery-programs/naip-imagery/",
+   "credit": "USDA Farm Service Agency, Aerial Photography Field Office",
+   "homepage": "https://www.fsa.usda.gov/programs-and-services/aerial-photography/",
+   "keyRequired": false,
+   "note": "The agency page for NAIP and the archive of historical aerial photographs (the NAIP images themselves are listed as a separate automatic record).",
+   "noteFr": "La page de l'agence pour le NAIP et les archives de photographies aériennes historiques (les images NAIP sont listées dans une fiche automatique séparée).",
+   "checked": "",
+   "model": "",
+   "priority": 85
+  },
+  {
+   "id": "us-fema-nfhl",
+   "name": "FEMA National Flood Hazard Layer (flood zones, flood insurance rate maps)",
+   "nameFr": "FEMA National Flood Hazard Layer (zones inondables, cartes d'assurance inondation)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Hazards"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "shapefile / file geodatabase / web service",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "Federal Emergency Management Agency (FEMA), National Flood Hazard Layer",
+   "homepage": "https://www.fema.gov/flood-maps/national-flood-hazard-layer",
+   "keyRequired": false,
+   "note": "The official flood zones of the United States as map layers and downloads by county; open its page, look up the address or draw the area, and download the layer.",
+   "noteFr": "Les zones inondables officielles des États-Unis en couches cartographiques et en téléchargements par comté ; ouvrez la page, cherchez l'adresse ou dessinez la zone et téléchargez la couche.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-fema-msc",
+   "name": "FEMA Flood Map Service Center (flood maps by address)",
+   "nameFr": "FEMA Flood Map Service Center (cartes d'inondation par adresse)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Hazards"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "Federal Emergency Management Agency (FEMA), Map Service Center",
+   "homepage": "https://msc.fema.gov/portal/home",
+   "keyRequired": false,
+   "note": "Flood maps, letters of map change and the NFHL data by address or area.",
+   "noteFr": "Cartes d'inondation, lettres de modification de carte et données NFHL par adresse ou zone.",
+   "checked": "",
+   "model": "",
+   "priority": 62
+  },
+  {
+   "id": "us-fema-openfema",
+   "name": "FEMA OpenFEMA (hazard, disaster and mitigation data sets)",
+   "nameFr": "FEMA OpenFEMA (jeux de données sur les risques, catastrophes et mesures de prévention)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Hazards"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "Federal Emergency Management Agency (FEMA), OpenFEMA",
+   "homepage": "https://www.fema.gov/about/openfema/data-sets",
+   "keyRequired": false,
+   "note": "Tabular and map data on disasters, declarations and flood claims.",
+   "noteFr": "Données tabulaires et cartographiques sur les catastrophes, les déclarations et les sinistres d'inondation.",
+   "checked": "",
+   "model": "",
+   "priority": 65
+  },
+  {
+   "id": "us-census-tiger",
+   "name": "U.S. Census Bureau TIGER/Line and cartographic boundary files (states, counties, places, roads)",
+   "nameFr": "U.S. Census Bureau fichiers TIGER/Line et limites cartographiques (États, comtés, localités, routes)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Boundaries"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "shapefile / geodatabase",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Census Bureau, TIGER/Line Shapefiles",
+   "homepage": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "keyRequired": false,
+   "note": "Administrative and statistical boundaries, roads and water features, by year and by state or county.",
+   "noteFr": "Limites administratives et statistiques, routes et cours d'eau, par année et par État ou comté.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-nrcs-geospatial-gateway",
+   "name": "USDA NRCS Geospatial Data Gateway (soils, elevation, imagery, hydrography)",
+   "nameFr": "USDA NRCS Geospatial Data Gateway (sols, altitudes, imagerie, hydrographie)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Soils",
+    "Hydrography"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "USDA Natural Resources Conservation Service (NRCS), Geospatial Data Gateway",
+   "homepage": "https://datagateway.nrcs.usda.gov/",
+   "keyRequired": false,
+   "note": "Choose a state and county and order soil survey (SSURGO), elevation, imagery and watershed data.",
+   "noteFr": "Choisissez un État et un comté et commandez les sols (SSURGO), altitudes, imagerie et bassins versants.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-nrcs-soil-data-access",
+   "name": "USDA NRCS Soil Data Access and Web Soil Survey (soil maps and properties)",
+   "nameFr": "USDA NRCS Soil Data Access et Web Soil Survey (cartes et propriétés des sols)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Soils"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "USDA Natural Resources Conservation Service (NRCS), Soil Data Access",
+   "homepage": "https://sdmdataaccess.nrcs.usda.gov/",
+   "keyRequired": false,
+   "note": "Query soil map units and properties for a point or area (web service); Web Soil Survey (websoilsurvey.nrcs.usda.gov) shows the same data as maps and reports.",
+   "noteFr": "Interrogez les unités cartographiques et les propriétés des sols pour un point ou une zone (service web) ; Web Soil Survey (websoilsurvey.nrcs.usda.gov) montre les mêmes données en cartes et rapports.",
+   "checked": "",
+   "model": "",
+   "priority": 62
+  },
+  {
+   "id": "us-usfs-geodata-clearinghouse",
+   "name": "USDA Forest Service FSGeodata Clearinghouse (national forests, roads, vegetation)",
+   "nameFr": "USDA Forest Service FSGeodata Clearinghouse (forêts nationales, routes, végétation)",
+   "countries": [
+    "US",
+    "PR"
+   ],
+   "kinds": [],
+   "topics": [
+    "PublicLands",
+    "LandCover"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "USDA Forest Service, FSGeodata Clearinghouse",
+   "homepage": "https://data.fs.usda.gov/geodata/",
+   "keyRequired": false,
+   "note": "Boundaries of national forests, roads and trails, vegetation and fire data.",
+   "noteFr": "Limites des forêts nationales, routes et sentiers, végétation et données d'incendie.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-blm-geoplatform",
+   "name": "Bureau of Land Management National GeoPlatform (public lands, surveys, minerals)",
+   "nameFr": "Bureau of Land Management National GeoPlatform (terres publiques, arpentage, minéraux)",
+   "countries": [
+    "US"
+   ],
+   "kinds": [],
+   "topics": [
+    "PublicLands"
+   ],
+   "region": "",
+   "bbox": [
+    -179.2,
+    18.8,
+    -66.9,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Bureau of Land Management, National GeoPlatform",
+   "homepage": "https://gbp-blm-egis.hub.arcgis.com/",
+   "keyRequired": false,
+   "note": "Public land ownership, the public land survey system and surface management.",
+   "noteFr": "Propriété des terres publiques, système d'arpentage des terres publiques et gestion de surface.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-nps-open-data",
+   "name": "National Park Service open data (park boundaries, trails, facilities)",
+   "nameFr": "National Park Service données ouvertes (limites des parcs, sentiers, équipements)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "PublicLands"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. National Park Service, open data",
+   "homepage": "https://public-nps.opendata.arcgis.com/",
+   "keyRequired": false,
+   "note": "Boundaries of the national parks, trails, buildings and visitor facilities.",
+   "noteFr": "Limites des parcs nationaux, sentiers, bâtiments et équipements pour les visiteurs.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-epa-geospatial",
+   "name": "U.S. EPA geospatial data (facilities, water, air, environmental justice)",
+   "nameFr": "U.S. EPA données géospatiales (installations, eau, air, justice environnementale)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Environment",
+    "Hydrography"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Environmental Protection Agency (EPA), geospatial data",
+   "homepage": "https://www.epa.gov/geospatial",
+   "keyRequired": false,
+   "note": "Layers and downloads of regulated facilities, watersheds, air and water quality.",
+   "noteFr": "Couches et téléchargements des installations réglementées, bassins versants, qualité de l'air et de l'eau.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-hifld-open",
+   "name": "HIFLD Open (critical infrastructure: power, pipelines, hospitals, communications)",
+   "nameFr": "HIFLD Open (infrastructures critiques : électricité, pipelines, hôpitaux, communications)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Infrastructure"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "Homeland Infrastructure Foundation-Level Data (HIFLD) Open, U.S. Department of Homeland Security",
+   "homepage": "https://hifld-geoplatform.hub.arcgis.com/",
+   "keyRequired": false,
+   "note": "Public layers of infrastructure; some layers are restricted, the page says which.",
+   "noteFr": "Couches publiques d'infrastructures ; certaines couches sont restreintes, la page indique lesquelles.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-mrlc-nlcd",
+   "name": "National Land Cover Database (NLCD, Multi-Resolution Land Characteristics Consortium)",
+   "nameFr": "National Land Cover Database (NLCD, consortium Multi-Resolution Land Characteristics)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "LandCover"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoTIFF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "Multi-Resolution Land Characteristics (MRLC) Consortium, National Land Cover Database",
+   "homepage": "https://www.mrlc.gov/",
+   "keyRequired": false,
+   "note": "30 m land cover, tree canopy and impervious surface maps of the whole country, by year.",
+   "noteFr": "Cartes de 30 m d'occupation du sol, de couvert arboré et de surfaces imperméables de tout le pays, par année.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-usgs-3dhp",
+   "name": "USGS 3D Hydrography Program (rivers, lakes, watersheds)",
+   "nameFr": "USGS 3D Hydrography Program (cours d'eau, lacs, bassins versants)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Hydrography"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, 3D Hydrography Program (National Hydrography Dataset)",
+   "homepage": "https://www.usgs.gov/3d-hydrography-program",
+   "keyRequired": false,
+   "note": "The national river and lake network and watershed boundaries; download by watershed from The National Map downloader.",
+   "noteFr": "Le réseau national de cours d'eau et de lacs et les limites de bassins versants ; téléchargement par bassin depuis le téléchargeur The National Map.",
+   "checked": "",
+   "model": "",
+   "priority": 60
+  },
+  {
+   "id": "us-usgs-topoview",
+   "name": "USGS topoView (historical topographic maps 1880 to today)",
+   "nameFr": "USGS topoView (cartes topographiques historiques de 1880 à aujourd'hui)",
+   "countries": [
+    "US",
+    "PR",
+    "VI",
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "kinds": [],
+   "topics": [
+    "Maps"
+   ],
+   "region": "",
+   "bbox": [
+    144.5,
+    -15.0,
+    -64.4,
+    71.5
+   ],
+   "access": "Portal",
+   "endpoint": "",
+   "params": {},
+   "crs": "",
+   "verticalDatum": "",
+   "resolutionM": 0,
+   "format": "GeoTIFF / GeoPDF",
+   "licence": "Public domain (US Government work)",
+   "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "credit": "U.S. Geological Survey, National Geologic Map Database, topoView",
+   "homepage": "https://ngmdb.usgs.gov/topoview/",
+   "keyRequired": false,
+   "note": "Scanned historical topographic map sheets, downloadable as GeoTIFF or GeoPDF.",
+   "noteFr": "Feuilles topographiques historiques numérisées, téléchargeables en GeoTIFF ou GeoPDF.",
+   "checked": "",
+   "model": "",
+   "priority": 70
   }
  ]
 }

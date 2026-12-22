@@ -124,7 +124,7 @@ internal static class PlaceAllowLists
 
 	public static readonly List<ResourceEntry> Resources = new List<ResourceEntry>
 	{
-		new ResourceEntry("src/Terra.AnyPlace/Data/providers.json", 94, "provider", "the provider registry: one record per data service of a country (IGN among 128 providers), each with its own credit, licence and coverage"),
+		new ResourceEntry("src/Terra.AnyPlace/Data/providers.json", 118, "provider", "the provider registry: one record per data service of a country, state or territory (the IGN records and the Massachusetts and New York state portals are among the lines counted), each with its own credit, licence and coverage; state and place names here are data, never defaults"),
 		new ResourceEntry("src/Terra.AnyPlace/Data/gazetteer.txt", 22, "example", "the built-in place list (about 360 cities of every continent, with their countries); data, not a default"),
 		new ResourceEntry("src/Terra.AnyPlace/Data/countries.txt", 7, "registry", "the country list of the place finder (all countries; the lines that match are the countries named in the guard word list)"),
 		new ResourceEntry("src/Terra.Core/Terra.Strings.Strings.en.json", 56, "provider", "the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, and the rotating examples"),

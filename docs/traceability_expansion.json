@@ -8417,6 +8417,259 @@
    ]
   },
   {
+   "id": "FFIXAB-01",
+   "module": "FIX-AB",
+   "feature": "Provider registry: the official GIS portal of every state, the District of Columbia and the five territories of the United States (record id us-<st>-gis), each with https portal and licence page, credit, state plane choices and an honest empty `checked`",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.EveryStateTheDistrictAndTheFiveTerritoriesHaveAnOfficialPortalRecord",
+    "Terra.Tests.FixAB.FixABProviderTests.TheRegionOfEveryRecordIsKnownAndItsRectangleHoldsTheCapital"
+   ]
+  },
+  {
+   "id": "FFIXAB-02",
+   "module": "FIX-AB",
+   "feature": "A place inside a state or territory lists that region's providers first, then the country's, then the world's; the capital of every region and points on either side of a border get their own region; a box on a state line lists the neighbour after the country",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.ACapitalFindsItsOwnRegionsProvidersFirstForEveryKind",
+    "Terra.Tests.FixAB.FixABProviderTests.PointsOnEitherSideOfABorderGetTheirOwnNeighbour",
+    "Terra.Tests.FixAB.FixABProviderTests.AreaNearAStateLineListsTheNeighbourAfterTheCountryAndTheHomeStateFirst",
+    "Terra.Tests.FixAB.FixABProviderTests.TheRegionOutlinesPutTheCoastAndTheBordersInTheRightState"
+   ]
+  },
+  {
+   "id": "FFIXAB-03",
+   "module": "FIX-AB",
+   "feature": "A place in Rutland, Massachusetts lists MassGIS (LiDAR terrain data page, data hub, aerial image tile index), USGS 3DEP, NOAA Digital Coast, The National Map, NAIP, FEMA flood hazard and the other federal sources, labelled automatic or web page, in English and French",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.RutlandMassachusettsListsMassGisFirstThenTheFederalSourcesWithPlainLabels",
+    "Terra.Tests.FixAB.FixABDocsTests.TheMatrixHasTheRutlandRowWithMassGisFirstAndTheStateTable"
+   ]
+  },
+  {
+   "id": "FFIXAB-04",
+   "module": "FIX-AB",
+   "feature": "No place outside the United States gets a state or territory provider, and no non-US national provider is listed for a US place",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.NoPlaceOutsideTheUnitedStatesGetsAStateOrTerritoryProvider"
+   ]
+  },
+  {
+   "id": "FFIXAB-05",
+   "module": "FIX-AB",
+   "feature": "The coordinate systems a state's data usually comes in (state plane zones in metres and feet, UTM) are offered as choices, never imposed, and all exist in the coordinate registry",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TheStatePlaneZonesOfTheStateAreOfferedAsChoicesAndAreKnownToTheCoordinateRegistry"
+   ]
+  },
+  {
+   "id": "FFIXAB-06",
+   "module": "FIX-AB",
+   "feature": "Data that is not LiDAR, elevation, buildings or images (flood hazard, boundaries, soils, hydrography, public lands ...) is a topic: listed under More data for this place as web pages, with plain labels in both languages",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TopicsAreKnownWordsAndAProviderWithoutKindsIsListedUnderMoreData"
+   ]
+  },
+  {
+   "id": "FFIXAB-07",
+   "module": "FIX-AB",
+   "feature": "The federal providers (USGS National Map, 3DEP, LidarExplorer, EarthExplorer, NOAA, USACE, NASA, FSA, FEMA, Census, NRCS, USFS, BLM, NPS, EPA, HIFLD, NLCD, 3DHP, topoView) are listed with their own credit; Alaska, Hawaii and the territories resolve and are served by them",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TheFederalProvidersAreListedWithPublicDomainLicenceAndTheirOwnCredit",
+    "Terra.Tests.FixAB.FixABProviderTests.AlaskaHawaiiAndTheTerritoriesResolveAndAreServedByTheFederalPrograms"
+   ]
+  },
+  {
+   "id": "FFIXAB-08",
+   "module": "FIX-AB",
+   "feature": "Automatic tile finding read from the real services: the MassGIS aerial image tile index (ArcGIS feature layer) and the National Map LiDAR point clouds, with recorded answers",
+   "tests": [
+    "Terra.Tests.FixAB.FixABProviderTests.TheMassGisImageIndexListsTheTilesOfTheAreaFromARealAnswer",
+    "Terra.Tests.FixAB.FixABProviderTests.TheNationalMapPointCloudFinderAsksForLazFilesAndReadsTheDownloadAddresses",
+    "Terra.Tests.FixAB.FixABProviderTests.TheArcGisQueryAddressIsExactAndPagesByOffset"
+   ]
+  },
+  {
+   "id": "FFIXAB-09",
+   "module": "FIX-AB",
+   "feature": "The documents are generated from the registry: automatic and link-only counts per state, the reach of every address, the matrix with the state table, and `terra providers --near`",
+   "tests": [
+    "Terra.Tests.FixAB.FixABDocsTests.TheAutomationDocumentCountsAutomaticAndLinkOnlyPerStateExactly",
+    "Terra.Tests.FixAB.FixABDocsTests.TheAutomationDocumentListsEveryAddressOfTheUnitedStatesRecordsWithWhatAnswered",
+    "Terra.Tests.FixAB.FixABDocsTests.TheCommandLineListsAPlacesProvidersWithTheStateFirst"
+   ]
+  },
+  {
+   "id": "FFIXAB-10",
+   "module": "FIX-AB",
+   "feature": "Fix round AB records: the round document and the rows of this file",
+   "tests": [
+    "Terra.Tests.FixAB.FixABDocsTests.TheRoundDocumentNamesEveryRowAndEveryRowNamesTestsThatExist"
+   ]
+  },
+  {
+   "id": "FFIXZ-01",
+   "module": "FIX-Z",
+   "feature": "A folder of map layers (the owner's DXF files): every file has a line, 'Skipped: a map layer of polygon outlines (layer, N shapes)', the sentence says there is no elevation or LiDAR data and offers Find data for my place",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.TheLidarIndexDxfOfTheOwner_IsSkippedWithItsLayerAndShapeCount",
+    "Terra.Tests.FixZ.FixZDataListTests.AnotherMapLayerOfTheOwner_IsSkippedToo_WithoutTheLidarAdvice",
+    "Terra.Tests.FixZ.FixZDataListTests.TheWholeAddFolderPath_ListsEveryFile_SaysThereIsNoElevationData_AndOffersFindData",
+    "Terra.Tests.FixZ.FixZDataListTests.ElevenMapLayersGiveElevenLines_AndNoFailure"
+   ]
+  },
+  {
+   "id": "FFIXZ-02",
+   "module": "FIX-Z",
+   "feature": "A mixed delivery folder is classified by content (outline maps in four formats, shapefile parts, README, metadata, report, table); the counts of the sentence are computed from the lines; French lines exist",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.AMixedDeliveryFolder_ClassifiesEveryFileByContent_AndTheCountsAgreeWithTheList",
+    "Terra.Tests.FixZ.FixZDataListTests.TheCountsOfTheStatusSentence_AreComputedFromTheLines_WhateverTheMix",
+    "Terra.Tests.FixZ.FixZDataListTests.FrenchLinesExist_ForEveryStatus"
+   ]
+  },
+  {
+   "id": "FFIXZ-03",
+   "module": "FIX-Z",
+   "feature": "CAD drawings, shapefiles and GeoJSON that hold heights are named specifically (what the product can and cannot use) and not called 'not recognised'",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.ACadDrawingWithHeights_IsRecognisedAndSaidSpecifically_NotCalledNotRecognised",
+    "Terra.Tests.FixZ.FixZDataListTests.AShapefileOfThreeDLines_SaysItCanOnlyBeBreakLines"
+   ]
+  },
+  {
+   "id": "FFIXZ-04",
+   "module": "FIX-Z",
+   "feature": "One unreadable, truncated or empty file never stops the folder or the batch: it is a line 'Cannot be read: one sentence' with what to do",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDataListTests.OneUnreadableFile_DoesNotStopTheFolder_AndIsListedWithItsReason",
+    "Terra.Tests.FixZ.FixZDataListTests.ClassifySafeNeverThrowsForOneBadFile",
+    "Terra.Tests.FixZ.FixZIntakeTests.CheckingAFile_NeverThrows_AndAlwaysGivesALine"
+   ]
+  },
+  {
+   "id": "FFIXZ-05",
+   "module": "FIX-Z",
+   "feature": "Delivery quirks of point clouds are readable: LAS 1.0 to 1.4, point formats 0 to 10, LAZ, GeoKeys, WKT 1, WKT 2, compound system, 3DEP-style names, several places on Earth",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.EveryDeliveryFixture_IsReadable_WithItsPointsAndItsExtent",
+    "Terra.Tests.FixZ.FixZCloudTests.AStatedCoordinateSystem_IsReadFromGeoKeysWktOrACompoundSystem_AndShownWithItsUnit"
+   ]
+  },
+  {
+   "id": "FFIXZ-06",
+   "module": "FIX-Z",
+   "feature": "A file without a coordinate system is a line that needs one (with the action), not a dead end; naming one makes the line OK and says it was named",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.AFileWithoutACoordinateSystem_IsALineThatNeedsOne_NotADeadEnd",
+    "Terra.Tests.FixZ.FixZIntakeTests.ANamedSystem_TurnsTheLineFromNeedsIntoOk_AndSaysItWasNamed"
+   ]
+  },
+  {
+   "id": "FFIXZ-07",
+   "module": "FIX-Z",
+   "feature": "A header that states no extent, or a wrong one, no longer makes the file look empty for the area: the extent is measured from the points",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderThatStatesNoBounds_IsMeasuredFromThePoints_NotShownAtTheOrigin",
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderWhoseBoundsAreWrongButNotEmpty_DoesNotMakeTheFileLookEmptyForTheArea",
+    "Terra.Tests.FixZ.FixZCloudTests.AHeaderWithAZeroScale_IsALineThatSaysWhy_NotACrashOrASilentEmptyFile"
+   ]
+  },
+  {
+   "id": "FFIXZ-08",
+   "module": "FIX-Z",
+   "feature": "Points that were never classified are said plainly and are usable once class 0 is chosen (the A-22 fix)",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.PointsNeverClassified_AreSaidPlainly_AndUsableOnceClassZeroIsChosen"
+   ]
+  },
+  {
+   "id": "FFIXZ-09",
+   "module": "FIX-Z",
+   "feature": "The audit uses the system and the height unit that were named (point clouds and GeoTIFF), says so in rows A-02 and A-03, scales the heights by the named unit only, and blocks files of several systems with their groups",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCloudTests.WithoutANamedSystemTheAuditBlocks_WithANamedOneItUsesItAndSaysSo",
+    "Terra.Tests.FixZ.FixZCloudTests.TheNamedHeightUnit_ScalesTheHeights_AndNothingElse",
+    "Terra.Tests.FixZ.FixZCloudTests.FilesOfSeveralCoordinateSystemsInOneFolder_GiveOneClearBlock_ThatNamesTheGroups",
+    "Terra.Tests.FixZ.FixZCloudTests.AGeoTiffWithoutACoordinateSystem_TakesTheNamedOne_AndSaysItWasAssumed"
+   ]
+  },
+  {
+   "id": "FFIXZ-10",
+   "module": "FIX-Z",
+   "feature": "Suggest from the data: the registry systems in which the numbers land inside their area of use and within 100 km of the place, nearest first, with the unit; any place on Earth; never applied silently",
+   "tests": [
+    "Terra.Tests.FixZ.FixZSuggestTests.WithThePlaceGiven_TheRightSystemIsAmongTheFirstFive_WithItsUnit",
+    "Terra.Tests.FixZ.FixZSuggestTests.NumbersInFeetAreNotSuggestedAsMetres_AndTheOtherWayRound",
+    "Terra.Tests.FixZ.FixZSuggestTests.ANearbyButWrongPlace_DoesNotSuggestASystemThatLandsFarAway",
+    "Terra.Tests.FixZ.FixZSuggestTests.WithoutAPlace_TheSuggestionsStillLandInsideTheirOwnAreaOfUse_AndSaySoByHavingNoDistance",
+    "Terra.Tests.FixZ.FixZSuggestTests.Nonsense_GivesNoSuggestionAndNoException",
+    "Terra.Tests.FixZ.FixZSuggestTests.TheVerticalUnitNames_AreReadInAnyCase",
+    "Terra.Tests.FixZ.FixZSuggestTests.TheDefaultUnitOfTheHeights_IsTheOneOfTheHorizontalSystem_AndAnEmptyNameIsNoUnit"
+   ]
+  },
+  {
+   "id": "FFIXZ-11",
+   "module": "FIX-Z",
+   "feature": "The chooser's search finds a system by name, code, country, state or zone with the unit stated, the ones covering the place first",
+   "tests": [
+    "Terra.Tests.FixZ.FixZSearchTests.TheSearchFindsTheSystem_ByNameCodeCountryStateOrZone_AndStatesTheUnit",
+    "Terra.Tests.FixZ.FixZSearchTests.WithAPlace_TheSystemsThatCoverItComeFirst",
+    "Terra.Tests.FixZ.FixZSearchTests.NothingTypedGivesNothing_AndNonsenseGivesNothing"
+   ]
+  },
+  {
+   "id": "FFIXZ-12",
+   "module": "FIX-Z",
+   "feature": "The queue behind Add files / Add folder lets go of its busy flag whatever the result does, and Cancel clears it",
+   "tests": [
+    "Terra.Tests.FixZ.FixZIntakeTests.TheBusyFlag_IsLetGo_EvenWhenShowingTheResultThrows_AndTheNextInputIsRead",
+    "Terra.Tests.FixZ.FixZIntakeTests.WithoutAHandler_TheExceptionIsThrownAgain_AfterTheFlagIsClear",
+    "Terra.Tests.FixZ.FixZIntakeTests.CancelForgetsTheWaitingInputsAndReleasesTheOneBeingRead"
+   ]
+  },
+  {
+   "id": "FFIXZ-13",
+   "module": "FIX-Z",
+   "feature": "The naming of a coordinate system is written into the job (the values the command line sets), read back, merged into a rebuilt job; the heights choices map to the job values",
+   "tests": [
+    "Terra.Tests.FixZ.FixZIntakeTests.NamingASystem_GoesIntoTheJob_ThroughTheThreeValuesTheCommandLineSets_AndComesBack",
+    "Terra.Tests.FixZ.FixZIntakeTests.TheHeightsChoices_MapToTheJobValues_AndBack",
+    "Terra.Tests.FixZ.FixZJobFileTests.AJobThatNamesNoHeightUnit_WritesNoUnit_AndANamedOneIsKept"
+   ]
+  },
+  {
+   "id": "FFIXZ-14",
+   "module": "FIX-Z",
+   "feature": "The wizard is wired to the data lines on both pages, the fallback details of the check, the chooser, immediate feedback, Esc, and every new string has English and French",
+   "tests": [
+    "Terra.Tests.FixZ.FixZIntakeTests.TheWizardShowsEveryFile_ThroughTheDataLines_OnBothPages",
+    "Terra.Tests.FixZ.FixZIntakeTests.TheWizardNeverLeavesTheBusyFlagSet_AndStopsOnEscape",
+    "Terra.Tests.FixZ.FixZIntakeTests.TheWizardGivesFeedbackAtOnce_AndAChooserForTheCoordinateSystem",
+    "Terra.Tests.FixZ.FixZIntakeTests.AllTheNewStringsHaveEnglishAndFrench"
+   ]
+  },
+  {
+   "id": "FFIXZ-15",
+   "module": "FIX-Z",
+   "feature": "Command-line parity: audit and build take --crs and --vertical-unit, a bad value is refused with a sentence, crs suggest lists the suggestions",
+   "tests": [
+    "Terra.Tests.FixZ.FixZCliTests.AuditBlocksWithoutTheOption_AndPassesTheCrsWithIt_AndNamesTheUnit",
+    "Terra.Tests.FixZ.FixZCliTests.ABadSystemOrUnit_IsRefusedWithASentence_NotIgnored",
+    "Terra.Tests.FixZ.FixZCliTests.BuildReadsTheSameOptions_IntoTheSourcesOfTheJob",
+    "Terra.Tests.FixZ.FixZCliTests.CrsSuggest_ListsTheSystemsForAFileWithoutOne_AndNeverAppliesAnything"
+   ]
+  },
+  {
+   "id": "FFIXZ-16",
+   "module": "FIX-Z",
+   "feature": "Fix round Z is recorded: the round document, the owner-run steps CO-98 to CO-100 in both languages, the manual, the provenance and hashes of the test data, the traceability rows",
+   "tests": [
+    "Terra.Tests.FixZ.FixZDocsTests.TheRoundDocumentNamesEveryFindingAndTheTraceabilityRowsNameEveryTestOfTheRound",
+    "Terra.Tests.FixZ.FixZDocsTests.TheOwnerRunStepsCo98ToCo100_AreInBothLanguages_WithTheirTwoPartsEach",
+    "Terra.Tests.FixZ.FixZDocsTests.TheManualAndTheTestDataSaySWhatTheDataListDoes"
+   ]
+  },
+  {
    "id": "FFIXAA-01",
    "module": "FIX-AA",
    "feature": "A pure managed JPEG 2000 Part 1 decoder (ISO/IEC 15444-1): reversible 5/3 and irreversible 9/7, signed and unsigned samples of 1 to 24 bits, one to four components, sub-sampled components, all five progression orders, precincts, quality layers, tiles and tile-parts, image and tile origins, SOP, EPH, PLT, TLM, the six code-block style flags, the component transform, ROI max-shift and progression order changes: bit-exact against OpenJPEG for the reversible files and within one level for the 9/7 ones, whole, in windows and at reduced resolution",

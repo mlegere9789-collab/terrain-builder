@@ -64,7 +64,7 @@ a provider registry record, client, message or button of a data service that cov
 | `src/Terra.Pipeline/Terra.Pipeline/IgnAccess.cs` | EPSG:2154, France, IGN, Lambert | what the IGN services need from a job: the area in Lambert-93 and inside metropolitan France, with errors E1124 and E1125 |
 | `src/Terra.Pipeline/Terra.Pipeline/ImageryStage.cs` | EPSG:2154, IGN, Lambert, RGF93 | the IGN imagery stage (France only; it refuses a job whose coordinate system is not named) |
 | `src/Terra.UI/Terra.UI/FindDataBlock.cs` | France, IGN | the IGN France download button of the data block, shown only inside France |
-| `src/Terra.AnyPlace/Data/providers.json` | 94 line(s) | the provider registry: one record per data service of a country (IGN among 128 providers), each with its own credit, licence and coverage |
+| `src/Terra.AnyPlace/Data/providers.json` | 118 line(s) | the provider registry: one record per data service of a country, state or territory (the IGN records and the Massachusetts and New York state portals are among the lines counted), each with its own credit, licence and coverage; state and place names here are data, never defaults |
 | `src/Terra.Core/Terra.SettingsCatalog.json` | 22 line(s) | the settings catalog: the IGN imagery settings (labelled France only) and the rotating examples of the tips |
 | `src/Terra.Core/Terra.Strings.Strings.en.json` | 56 line(s) | the English string table: IGN (France) download and imagery texts, the labelled French tutorial example, and the rotating examples |
 | `src/Terra.Core/Terra.Strings.Strings.fr.json` | 57 line(s) | the French string table: the same lines as the English one, in French |

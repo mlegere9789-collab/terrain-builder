@@ -70,7 +70,7 @@ def row(i, tests=(), rhino=(), note=""):
 
 
 # ---- 6.1 ingest
-row("I-01", [E2E("golden-audit", "audit-tutorial"), FZ("IO")], ["CO-7"])
+row("I-01", [E2E("golden-audit", "audit-tutorial"), FZ("IO")], ["CO-7", "CO-98", "CO-100"])
 row("I-02", [E2E("golden-audit"), FZ("IO")], note="the 14 golden tiles have no extension: the audit identifies them by content")
 row("I-03", [RP, E2E("build-solid-cleanwalls-off", "golden-seam-build")], note="the numpy reference writes its own GeoTIFFs; Terra places them from the embedded georeference")
 row("I-04", [E2E("golden-audit"), FZ("IO")], note="no direct unit test of the name parser: the differential audit of the golden set reads names of the plan's layout (the missing tile is found from names)")
@@ -87,6 +87,7 @@ row("I-13", [E2E("golden-audit"), FZ("Pipeline")])
 AUD = [E2E("audit-tutorial", "golden-audit"), FZ("Audit")]
 for i in ("A-01", "A-02", "A-03", "A-04", "A-05", "A-06", "A-07", "A-08", "A-09", "A-10", "A-13", "A-14", "A-15", "A-21", "A-22", "A-23"):
     row(i, AUD, ["CO-45"])
+row("A-02", AUD, ["CO-45", "CO-99"])
 row("A-11", [RP, E2E("golden-audit", "golden-nodata-build")], ["CO-45"], "the audit's nodata count equals the count in a numpy-written fixture (check A1)")
 row("A-12", [U("Global.AuditHeightRangeTests"), AUD], ["CO-45"])
 row("A-16", [U("Diff.CreditConsistencyTests", "FixA.FixCreditNoticesAndTextTests"), AUD], ["CO-45"])

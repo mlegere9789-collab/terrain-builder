@@ -39,8 +39,8 @@ public class ProviderRegistryTests
 			Assert.False(string.IsNullOrWhiteSpace(p.Name), p.Id + " name");
 			Assert.False(string.IsNullOrWhiteSpace(p.NameFr), p.Id + " French name");
 			Assert.NotEmpty(p.Countries);
-			Assert.NotEmpty(p.Kinds);
-			Assert.NotEqual(ProviderKind.None, p.KindFlags);
+			Assert.True(p.Kinds.Length > 0 || p.Topics.Length > 0, p.Id + " has neither a kind nor a topic");
+			Assert.True(p.Kinds.Length == 0 || p.KindFlags != ProviderKind.None, p.Id + " kinds");
 			foreach (string k in p.Kinds)
 			{
 				Assert.True(Enum.TryParse(k, true, out ProviderKind _), p.Id + " kind " + k);

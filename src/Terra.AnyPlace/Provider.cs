@@ -61,6 +61,18 @@ public sealed class Provider
 
 	public string[] Kinds { get; set; } = new string[0];
 
+	/// <summary>
+	/// Other kinds of data the provider offers that are not one of the four <see cref="ProviderKind"/> values (flood hazard, boundaries, soils, hydrography ...): short words from <see cref="ProviderTopics"/>.
+	/// A provider with topics and no kind is listed under "More data for this place", never under a kind.
+	/// </summary>
+	public string[] Topics { get; set; } = new string[0];
+
+	/// <summary>
+	/// ISO 3166-2 code of the region (a state of the United States, "US-MA") the record covers; empty = the whole of its countries. A regional record is listed only for places inside the region
+	/// (tested against the region's outline, see <see cref="RegionLocator"/>, not only against the bounding box) and ahead of the national and world-wide ones.
+	/// </summary>
+	public string Region { get; set; } = "";
+
 	public string Access { get; set; } = "Portal";
 
 	public string Endpoint { get; set; } = "";
@@ -103,6 +115,26 @@ public sealed class Provider
 	public string Checked { get; set; } = "";
 
 	public GeoBox Coverage => new GeoBox(Bbox[0], Bbox[1], Bbox[2], Bbox[3]);
+
+	public bool IsRegional => Region != null && Region.Length > 0;
+
+	/// <summary>True when the point is inside the coverage: the bounding box and, for a regional record, the outline of its region.</summary>
+	public bool Covers(double lat, double lon)
+	{
+		return Coverage.ContainsPoint(lat, lon) && (!IsRegional || string.Equals(RegionLocator.Locate(lat, lon), Region, StringComparison.Ordinal));
+	}
+
+	/// <summary>True when the area touches the coverage: the bounding box and, for a regional record, the region (some part of the area is inside it).</summary>
+	public bool Covers(GeoBox area)
+	{
+		return Covers(area, IsRegional ? RegionLocator.RegionsIn(area) : null);
+	}
+
+	/// <summary>As <see cref="Covers(GeoBox)"/> with the regions of the area already known (null when the record is not regional).</summary>
+	public bool Covers(GeoBox area, IReadOnlyList<string> regionsOfArea)
+	{
+		return Coverage.Intersects(area) && (!IsRegional || (regionsOfArea != null && regionsOfArea.Contains(Region, StringComparer.Ordinal)));
+	}
 
 	public AccessKind AccessKind
 	{

@@ -281,6 +281,7 @@ Vous testez la couche Rhino, que personne n'a encore exécutée (partie 1). Vous
   - IGN LiDAR HD point clouds, France : https://geoservices.ign.fr/lidarhd
   - Australia ELVIS (Geoscience Australia elevation: LiDAR, DEM), Australie : https://elevation.fsdf.org.au/
   - Shizuoka prefecture LiDAR point clouds, Japon : https://www.geospatial.jp/ckan/dataset/shizuoka-point-cloud
+  - Pour un lieu aux États-Unis, le portail SIG officiel de l'État ou du territoire où se trouve le lieu (les 50 États, le district de Columbia et les cinq territoires ; pour le Massachusetts, la page MassGIS des données de terrain LiDAR) : `TerrainProviders` le liste en premier, puis les programmes fédéraux (USGS 3DEP et The National Map, NOAA Digital Coast, NAIP, cartes d'inondation FEMA ...), puis les sources mondiales, et dit pour chacune si le plug-in trouve lui-même ses dalles ou ouvre seulement sa page web.
   - Pour un lieu sans LiDAR, le registre contient un modèle de surface mondial, *Copernicus DEM GLO-30 (30 m, monde)*, que `TerrainProviders` peut trouver et télécharger.
 - **Vérifiez son système de coordonnées.** Si votre fichier n'en indique pas, vous aurez le message E201 et on vous demandera de le nommer (par exemple un code EPSG). C'est le comportement correct ; l'étape AP-5 le vérifie.
 

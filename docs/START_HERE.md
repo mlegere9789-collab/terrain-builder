@@ -281,6 +281,7 @@ You are testing the Rhino layer, which nobody has run before (part 1). You do no
   - IGN LiDAR HD point clouds, France: https://geoservices.ign.fr/lidarhd
   - Australia ELVIS (Geoscience Australia elevation: LiDAR, DEM): https://elevation.fsdf.org.au/
   - Shizuoka prefecture LiDAR point clouds, Japan: https://www.geospatial.jp/ckan/dataset/shizuoka-point-cloud
+  - For a place in the United States, the official GIS portal of the state or territory the place is in (all 50 states, the District of Columbia and the five territories; for Massachusetts, the MassGIS LiDAR Terrain Data page): `TerrainProviders` lists it first, then the federal programs (USGS 3DEP and The National Map, NOAA Digital Coast, NAIP, FEMA flood maps ...), then the world-wide sources, and says for each whether the plug-in finds its tiles itself or only opens its web page.
   - For a place with no LiDAR, the registry has a world-wide surface model, *Copernicus DEM GLO-30 (30 m, world)*, which `TerrainProviders` can find and download.
 - **Check its coordinate system.** If your file does not state one, you will get message E201 and be asked to name it (for example an EPSG code). That is the correct behaviour; step AP-5 checks it.
 

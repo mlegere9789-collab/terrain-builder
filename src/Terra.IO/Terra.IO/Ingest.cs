@@ -88,7 +88,7 @@ public static class Ingest
 					}
 					else
 					{
-						ingestResult.Items.Add(Classify(item, Path.GetDirectoryName(item) ?? "", ingestResult));
+						ingestResult.Items.Add(ClassifySafe(item, Path.GetDirectoryName(item) ?? "", ingestResult));
 					}
 				}
 				else
@@ -103,7 +103,7 @@ public static class Ingest
 				string df = HdrRasterSource.FindDataFile(item2.Path);
 				if (df != null && !ingestResult.Items.Any((IngestItem i) => string.Equals(i.Path, df, StringComparison.OrdinalIgnoreCase)))
 				{
-					ingestResult.Items.Add(Classify(df, item2.Origin, ingestResult));
+					ingestResult.Items.Add(ClassifySafe(df, item2.Origin, ingestResult));
 				}
 			}
 			return ingestResult;
@@ -112,14 +112,70 @@ public static class Ingest
 
 	private static void ScanFolder(string root, string origin, IngestResult res, IProgress<IngestProgress>? progress = null, CancellationToken ct = default(CancellationToken))
 	{
-		List<string> list = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories).OrderBy<string, string>((string x) => x, StringComparer.Ordinal).ToList();
+		List<string> list = EnumerateFilesSafe(root, res).OrderBy<string, string>((string x) => x, StringComparer.Ordinal).ToList();
 		int num = 0;
+		// how many files there are, as soon as the folder is listed: the wizard shows "Reading 11 files..." (FixZ)
+		progress?.Report(new IngestProgress("found", list.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), 0.0));
 		foreach (string item in list)
 		{
 			ct.ThrowIfCancellationRequested();
 			progress?.Report(new IngestProgress("reading", Path.GetFileName(item), (double)num / (double)Math.Max(1, list.Count)));
-			res.Items.Add(Classify(item, origin, res));
+			res.Items.Add(ClassifySafe(item, origin, res));
 			num++;
+		}
+	}
+
+	/// <summary>
+	/// <see cref="Classify"/> that never throws for one bad file (FixZ): a file that is locked, unreadable, truncated or of a shape the readers did not expect becomes an item of kind Other whose note says why, instead of
+	/// making the whole folder fail with one message. Only a cancellation passes through.
+	/// </summary>
+	/// <summary>All the files under a folder; a sub-folder that cannot be opened (no permission, a broken link) does not stop the scan: it becomes an item of kind Other that says so.</summary>
+	internal static List<string> EnumerateFilesSafe(string root, IngestResult res)
+	{
+		List<string> files = new List<string>();
+		Stack<string> pending = new Stack<string>();
+		pending.Push(root);
+		while (pending.Count > 0)
+		{
+			string dir = pending.Pop();
+			try
+			{
+				files.AddRange(Directory.EnumerateFiles(dir));
+				foreach (string sub in Directory.EnumerateDirectories(dir))
+				{
+					pending.Push(sub);
+				}
+			}
+			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+			{
+				res.Items.Add(new IngestItem(dir, InputKind.Other, "folder that cannot be opened: " + ex.Message, root, 0L));
+			}
+		}
+		return files;
+	}
+
+	public static IngestItem ClassifySafe(string path, string origin, IngestResult? res = null)
+	{
+		try
+		{
+			return Classify(path, origin, res);
+		}
+		catch (OperationCanceledException)
+		{
+			throw;
+		}
+		catch (Exception ex)
+		{
+			long length = 0L;
+			try
+			{
+				length = new FileInfo(path).Length;
+			}
+			catch (Exception ex2) when (ex2 is IOException || ex2 is UnauthorizedAccessException || ex2 is NotSupportedException || ex2 is ArgumentException)
+			{
+			}
+			string why = ex is TerraException te ? te.Msg.Text : ex.Message;
+			return new IngestItem(path, InputKind.Other, "file that cannot be read: " + why, origin, length);
 		}
 	}
 
@@ -200,6 +256,11 @@ public static class Ingest
 			string text3 = Raster.Detect(span);
 			flag = ((text3 == "jp2" || text3 == "j2k") ? true : false);
 			return new IngestItem(path, InputKind.Photo, (flag ? "JPEG 2000 image" : "image") + (WorldFile.Candidates(path).Any() ? " with world file" : " (no world file)"), origin, length);
+		}
+		FileSniff.Answer sniffed = FileSniff.Of(path, span);
+		if (sniffed != null)
+		{
+			return new IngestItem(path, sniffed.Kind, sniffed.Note, origin, length, sniffed.Info);
 		}
 		if (text == ".json" || (num > 0 && array[0] == 123))
 		{
@@ -314,6 +375,7 @@ public static class Ingest
 		{
 			using PointCloudFile pointCloudFile = PointCloudFile.Open(path);
 			LasHeader header = pointCloudFile.Header;
+			pointCloudFile.MeasureBoundsIfSuspect();
 			string value = (pointCloudFile.IsCopc ? "COPC" : (pointCloudFile.IsCompressed ? "LAZ" : "LAS"));
 			return new IngestItem(path, InputKind.PointCloud, System.FormattableString.Invariant($"{value} {header.VersionMajor}.{header.VersionMinor} point cloud, format {header.PointFormat}, {header.PointCount:N0} points, extent {pointCloudFile.Bounds.MinX:F0},{pointCloudFile.Bounds.MinY:F0} to {pointCloudFile.Bounds.MaxX:F0},{pointCloudFile.Bounds.MaxY:F0}"), origin, len);
 		}
@@ -470,7 +532,7 @@ public static class Ingest
 						}
 					}
 					num7 += entry.Length;
-					IngestItem ingestItem = Classify(fullPath, zipPath, res);
+					IngestItem ingestItem = ClassifySafe(fullPath, zipPath, res);
 					res.Items.Add(ingestItem with
 					{
 						Note = ingestItem.Note

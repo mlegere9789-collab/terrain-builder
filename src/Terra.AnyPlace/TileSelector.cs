@@ -23,7 +23,7 @@ public static class TileSelector
 		}
 		ProviderKind k = kind != ProviderKind.None ? kind : FirstKind(p);
 		List<Msg> warnings = new List<Msg>();
-		if (!p.Coverage.Intersects(area))
+		if (!p.Covers(area))
 		{
 			warnings.Add(AnyPlaceMessages.E1043(KindWord(k), "outside the coverage of " + p.Name));
 			return new TileSelection(p, area, new TileRef[0], warnings, 0, false);

@@ -149,6 +149,11 @@ internal static class AnyPlaceCli
 		string country = Opt(a, "--country", "").ToUpperInvariant();
 		string kind = Opt(a, "--kind", "");
 		bool json = Flag(a, "--json");
+		string near = Opt(a, "--near", "");
+		if (near.Length > 0)
+		{
+			return ProvidersNear(near, Opt(a, "--side", "500"));
+		}
 		IEnumerable<Provider> list = ProviderRegistry.All;
 		if (country.Length > 0)
 		{
@@ -170,6 +175,16 @@ internal static class AnyPlaceCli
 			Console.WriteLine(p.Id.PadRight(36) + " " + string.Join("+", p.Kinds).PadRight(22) + " " + p.Access.PadRight(10) + " " + (p.Checked.Length > 0 ? "checked " + p.Checked : "from documentation") + " | " + p.Name);
 		}
 		Console.WriteLine(list.Count().ToString(Inv) + " providers");
+		return 0;
+	}
+
+	/// <summary>The providers listed for a place, per kind, in the order the panel and the wizard show them: the region's (state or territory) first, then the country's, then the world-wide ones.</summary>
+	private static int ProvidersNear(string place, string sideText)
+	{
+		PlaceFix fix = PlaceParser.Parse(place);
+		double side = double.Parse(sideText, Inv);
+		PlacePlan plan = PlacePlan.For(fix, side);
+		Console.WriteLine(plan.Describe(Localization.French));
 		return 0;
 	}
 

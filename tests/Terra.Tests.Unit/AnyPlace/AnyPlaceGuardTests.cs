@@ -230,7 +230,7 @@ public class AnyPlaceGuardTests
 	public void EveryBundledDataFileMatchesItsRecordedHash()
 	{
 		string prov = File.ReadAllText(PlaceMatrixTests.RepoFile("docs", "PROVENANCE.md"), Encoding.UTF8);
-		foreach (string file in new[] { "providers.json", "countries.txt", "gazetteer.txt", "country_outlines.json.gz" })
+		foreach (string file in new[] { "providers.json", "countries.txt", "gazetteer.txt", "country_outlines.json.gz", "region_outlines.json.gz" })
 		{
 			string path = Src("Terra.AnyPlace", "Data", file);
 			string hash;

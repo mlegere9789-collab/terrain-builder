@@ -6,7 +6,7 @@ Les parties de Terrain Builder qui tournent dans Rhino ont été compilées avec
 
 - Chaque étape a la même forme : **un numéro** (un préfixe de module et un nombre, par exemple `SU-5`), **un titre**, **Faire et attendre** (ce qu'il faut cliquer ou taper et ce que vous devez voir) et **Renvoyer** (ce qu'il faut m'envoyer : une capture d'écran, le texte de la ligne de commande, ou oui/non). Quand vous répondez, dites le numéro : « SU-5 a échoué : je vois 9 h 40 ».
 - Commencez par le **test de fumée** ci-dessous (environ 40 minutes). S'il réussit, faites les sections des modules qui vous intéressent, dans n'importe quel ordre ; chaque section dit combien de temps elle prend.
-- Les étapes du noyau (CO) sont numérotées par blocs : CO-1 à CO-78, CO-80 à CO-86 et CO-90 à CO-95. Les numéros entre les blocs ne sont pas utilisés ; rien ne manque.
+- Les étapes du noyau (CO) sont numérotées par blocs : CO-1 à CO-78, CO-80 à CO-86 et CO-90 à CO-100. Les numéros entre les blocs ne sont pas utilisés ; rien ne manque.
 - Une étape qui a besoin d'internet le dit. Tout le reste fonctionne hors ligne.
 - **Données d'exemple pour les cas particuliers.** Plusieurs étapes demandent un jeu de données avec un défaut ou une particularité précise (deux dalles avec un trou, un raccord, un système de coordonnées en pieds, des hauteurs dans un système d'altitudes donné, une surface avec des bâtiments, un ancien fichier de projet, le LiDAR d'une ville, un vrai fichier COPC). Inutile de les chercher : ouvrez un terminal dans le dossier du paquet et tapez `terra sample terra-samples` (sous Windows `terra.exe sample terra-samples` ; ajoutez `--no-city` pour laisser de côté les 19 Mo de LiDAR de villes). La commande écrit le dossier `terra-samples` avec les fichiers cités dans les étapes et un `README.txt` qui dit quelle étape utilise quel fichier. Tout y est inventé (des surfaces lisses et des villes d'immeubles inventés, nommées seulement comme cas d'essai) sauf `real-lidar-france/sample-copc.copc.laz`, un vrai morceau de 73 Ko de LiDAR HD de l'IGN (France) que le plug-in porte pour son auto-test. Ce même dossier répond à « je n'ai pas de données » pour les étapes CY-1 à CY-17, CO-71, CO-75, CO-81, CO-90, CO-91 et CO-92.
 - Les noms des menus, fenêtres et options de Rhino lui-même (par exemple *Outils > Options > Apparence > Langue*, `SetDotNetRuntime` et son choix *.NET Core*, la liste des unités) sont écrits de mémoire de Rhino 8 et n'ont pas pu être vérifiés, car personne ici ne pouvait lancer Rhino : si l'un est différent dans votre Rhino, dites-le dans votre réponse ; c'est une erreur de ce guide, pas du plug-in.
@@ -498,6 +498,12 @@ Avant de commencer : Rhino 8 ouvert, **Panneaux > Terrain Builder** ouvert. Les
 **Faire et attendre :** Tapez `Terrain` et Tab : `TerrainLocate`, `TerrainProviders`, `TerrainPanel` et `TerrainReport` sont listées. Dans le panneau, ouvrez *Plus d'outils* : sous *Données* il y a *Télécharger les dalles*, *Localiser* et *Fournisseurs de données*. *Fournisseurs de données* lance `TerrainProviders`. `TerrainPanel` ouvre le panneau et `TerrainReport` ouvre le rapport du terrain actuel (ou dit qu'il n'y en a pas).
 
 **Renvoyer :** oui/non.
+
+### AP-14. La liste d'un lieu place l'État ou le territoire en premier
+
+**Faire et attendre :** Dans la boîte *Où ?* tapez `42.3704 -71.9467` (un lieu de l'État du Massachusetts) et appuyez sur *Aller* ; le texte du plan montre une ligne `Région : Massachusetts (US-MA)` et, pour chaque genre de données, un fournisseur par ligne avec `[Massachusetts, page web]`, `[Massachusetts, automatique]`, `[US, automatique]` ou `[monde, ...]`. Ordre attendu : d'abord les lignes du Massachusetts (la page MassGIS des données de terrain LiDAR, le portail de données MassGIS et, pour les images, l'index des images aériennes MassGIS, qui est automatique), puis les lignes de tout le pays (USGS 3DEP, The National Map, NOAA Digital Coast, NAIP ...), puis les sources mondiales. Sous les quatre genres, un bloc `Autres données pour ce lieu (pages web)` liste les pages sur les inondations (FEMA), les limites (Census), les sols (NRCS) et semblables. Lancez `TerrainProviders` : le même ordre ; avec *Kind* = images et le fournisseur P1, choisissez *OpenPage* : le navigateur ouvre la page MassGIS. Essayez ensuite `58.3019 -134.4197` (Alaska), `21.3069 -157.8583` (Hawaï), `18.4655 -66.1057` (Porto Rico), `13.4757 144.7489` (Guam) et `43.6532 -79.3832` (Toronto, Canada) : chacun reçoit d'abord son État ou son territoire (Alaska : le modèle d'altitude radar de 5 m, qui est automatique), et Toronto ne reçoit **aucune** ligne d'un État des États-Unis. Passez en français : les mêmes listes affichent `[Massachusetts, page web]`, `Autres données pour ce lieu (pages web)`.
+
+**Renvoyer :** le texte de la ligne de commande pour le lieu du Massachusetts et pour Toronto, et toute page d'État qui ne s'ouvre pas.
 
 ## Arbres et pelouses : `TerrainTree`, `TerrainLawn`, `TerrainFloraEdit` (FL)
 
@@ -1866,6 +1872,28 @@ Ces deux étapes ne concernent que Rhino et Windows : aucun test du projet ne p
 
 **Renvoyer :** le texte affiché par Yak en (a), le nombre d'entrées et le chemin du fichier en (b), le texte de tout message, la ligne de `TerrainAbout` avec l'environnement d'exécution, et laquelle des trois voies d'installation vous avez utilisée pour chaque résultat.
 
+
+## Étapes pour la liste des données et le choix du système de coordonnées (CO-98 à CO-100)
+
+Ces trois étapes sont les parties de la liste des données que seul Rhino peut montrer : la fenêtre, les boîtes de dialogue de fichiers, la vitesse sur un gros dossier. Les décisions qui les fondent sont réglées par des tests sans Rhino. Comme toutes les étapes de ce fichier, elles sont faites dans Rhino 8 par le propriétaire ; rien n'a encore été exécuté. Utilisez des fichiers de vos propres livraisons : le dossier de couches de carte du premier rapport et des fichiers LAS ou LAZ d'une livraison LiDAR.
+
+### CO-98. Chaque fichier ajouté a une ligne, et les couches de carte le disent au lieu de « inutilisable »
+
+**Faire et attendre :** (a) Lancez `Terrain`, page « Démarrage rapide », « Ajouter un dossier... » et choisissez un dossier qui ne contient que des couches de carte (DXF de contours de dalles, parcelles...). Attendu : la ligne de progression dit « Lecture de N fichiers... », puis une ligne par fichier, « Ignoré : une couche de carte de contours de polygones (...), pas des altitudes », et la phrase « Aucune donnée d'altitude ou LiDAR dans ces N fichiers. Ce sont des couches de carte. » avec le bouton « Chercher des données pour mon lieu... ». (b) « Détails du contrôle » n'est pas vide ; un clic sur une ligne l'explique. (c) Ajoutez un dossier de livraison mixte (index de dalles, shapefile, notes, rapport) : les chiffres de la phrase égalent le nombre de lignes. (d) Ajoutez un fichier de nuage de points coupé en deux : sa ligne dit « Illisible : » avec une phrase et que faire. (e) Rajoutez le même dossier : aucune ligne en double. (f) « Ajouter des fichiers... » avec trois fichiers : « Lecture de 3 fichiers... » tout de suite.
+
+**Renvoyer :** une capture de la page après (a), une des détails de (b), la phrase de (c) avec le nombre de lignes, la ligne du fichier abîmé de (d), oui/non pour (e) et (f).
+
+### CO-99. Un nuage de points sans système de coordonnées : le choisir, ou se le faire proposer, et l'unité des altitudes
+
+**Faire et attendre :** (a) Ajoutez un fichier LAZ/LAS sans système de coordonnées : sa ligne dit « Il faut un système de coordonnées ». (b) Tapez un lieu dans la zone « Où ? », puis « Choisir le système de coordonnées... » et « Proposer d'après les données » : cinq systèmes au plus, avec leur unité, les plus proches d'abord, présentés comme des **propositions** ; rien n'est appliqué avant « Utiliser ce système ». Le bon est-il parmi les cinq ? (c) Cherchez par nom (État, pays, `UTM 19N`). (d) « Dans quoi les altitudes sont-elles comptées ? » : par défaut la même unité que le système horizontal ; choisissez une autre unité puis « Utiliser ce système » : la ligne devient « OK ... (indiqué par vous) », l'audit montre « Système assumé » et « Unité des altitudes indiquée par vous ». (e) Le rapport nomme le système et l'unité. (f) « Le même pour tous les fichiers ». (g) Enregistrez le job, rouvrez : le choix est conservé.
+
+**Renvoyer :** une capture du choix après « Proposer », les cinq lignes et laquelle était bonne, les lignes de l'audit et du rapport, oui/non pour (f) et (g).
+
+### CO-100. Fichiers de plusieurs systèmes, points jamais classés, arrêt d'une longue lecture
+
+**Faire et attendre :** (a) Ajoutez deux fichiers de systèmes différents : une note le dit, avec le bouton « Garder seulement les fichiers de ce système ». (b) Ajoutez un fichier LAS ou LAZ dont tous les points sont de classe 0 : la ligne dit qu'aucun point n'est classé ; « Corriger » à la ligne A-22 le rend utilisable. (c) Ajoutez un dossier de plusieurs centaines de fichiers : « Lecture de N fichiers... », Rhino reste réactif, **Échap** ou « Annuler » arrête en une seconde environ. (d) Ajoutez un fichier LAS dont l'en-tête n'indique aucune étendue : l'étendue montrée est la vraie, pas 0, 0.
+
+**Renvoyer :** la phrase et le bouton de (a), la ligne de (b) avant et après, le nombre de fichiers de (c), les secondes de pause et d'arrêt, l'étendue de (d).
 
 ## Étapes pour les rasters JPEG 2000 (CO-101 à CO-102)
 

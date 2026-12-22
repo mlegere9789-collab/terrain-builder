@@ -62,6 +62,13 @@ public static class PointCloudAudit
 				break;
 			}
 		}
+		List<string> systems = list2.Select((CloudInfo c) => c.Crs).Where((string c) => c.Length > 0).Distinct(StringComparer.Ordinal).ToList();
+		if (systems.Count > 1)
+		{
+			// files in several coordinate systems cannot make one terrain: say which files are in which system (FixZ; the wizard offers to keep one group)
+			string groups = string.Join("; ", systems.Select((string s) => ModelCrs.Describe(s) + ": " + string.Join(", ", list2.Where((CloudInfo c) => c.Crs == s).Select((CloudInfo c) => c.Name))));
+			list.Add(new AuditItem("A-02", "Same CRS on every point-cloud file", "BLOCK", Bi.T("the files are in different coordinate systems: " + groups, "les fichiers sont dans des systèmes de coordonnées différents : " + groups), PolicyMessages.E1210(systems)));
+		}
 		if (list2.Count > 0 && !list.Any((AuditItem i) => i.Id == "A-02"))
 		{
 			list.Add(new AuditItem("A-02", "Embedded CRS present and recognized (point clouds)", "PASS", string.Join(", ", list2.Select((CloudInfo c) => c.Crs).Distinct()) + Bi.T("; basis: ", " ; base : ") + string.Join(" | ", list2.Select((CloudInfo c) => c.CrsBasis).Distinct())));

@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Writes docs/PROVIDER_AUTOMATION.md: for every provider of the registry (src/Terra.AnyPlace/Data/providers.json) whether its tiles are found automatically or the plug-in only opens its web page,
 how, and whether any service was ever contacted for it (the `checked` line of the record).   python3 tools/anyplace/gen_provider_automation.py"""
-import json, os, collections
+import json, os, re, collections
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 d = json.load(open(os.path.join(root, 'src', 'Terra.AnyPlace', 'Data', 'providers.json'), encoding='utf-8'))['providers']
 HOW = {'Stac': 'STAC API searched with the area', 'StaticStac': 'static STAC catalogue walked from its root', 'Grid': 'tile names computed from their coordinates (no internet needed)', 'DegreeGrid': 'tile names computed from the corner of each degree square (no internet needed)',
        'Wcs': 'web coverage request cut from the area', 'BoxRequest': 'one request for the whole box', 'Xyz': 'map tile numbers computed (no internet needed)', 'Tnm': 'USGS National Map products API', 'Portal': 'web page only'}
 INDEX = {'opengeodata-xml': 'published directory listing read and filtered', 's3-list': 'bucket listing read and filtered', 'geojson-polygons': 'published GeoJSON tile outlines read and filtered', 'wfs-geojson': 'WFS tile index (GeoJSON)', 'wfs-features': 'WFS feature request',
-         'atom-inspire': 'INSPIRE download feed (ATOM): sheets and their footprints read and filtered'}
+         'atom-inspire': 'INSPIRE download feed (ATOM): sheets and their footprints read and filtered', 'arcgis-features': 'ArcGIS feature layer used as a tile index: the tiles that touch the area are asked for'}
 def how(p):
     if p['access'] == 'Index':
         return 'index: ' + INDEX.get(p['params'].get('indexFormat', ''), p['params'].get('indexFormat', ''))
     return HOW.get(p['access'], p['access'])
 def live(p):
     c = p.get('checked', '')
+    c = re.sub(r'\s*\(fix round [A-Z]+\)', '', c)
     return ('answered when checked: ' + c) if c else 'never contacted (written from the provider\'s documentation)'
 auto = [p for p in d if p['access'] != 'Portal']
 link = [p for p in d if p['access'] == 'Portal']
@@ -24,15 +25,37 @@ L = ['# What is automatic and what is link-only, provider by provider', '',
 for p in sorted(auto, key=lambda x: x['id']):
     L.append('| `%s` | %s | %s | %s | %s |' % (p['id'], ', '.join(p['countries']), ', '.join(p['kinds']), how(p), live(p).replace('|', '/')))
 L += ['', '## Link-only (the web page is opened)', '', 'These have a download portal and no interface that Terra reads. Some of them publish INSPIRE ATOM feeds, WFS indexes or ArcGIS services that would make them automatic: **none of those addresses could be tested from the build machine** (its network allows only a few hosts), so none is claimed. '
-      'A provider whose download service is an INSPIRE ATOM feed becomes automatic by changing its record to `"access": "Index"` with `"params": {"indexFormat": "atom-inspire"}` and the address of the feed as `endpoint` (no code is needed; `nl-pdok-ahn-dtm-tiles` is the example that was read for real).', '',
+      '(The same holds for the state portals: many states publish ArcGIS feature layers of their tile indexes; the one of MassGIS was read and is automatic, the others were not reachable.) A provider whose download service is an INSPIRE ATOM feed becomes automatic by changing its record to `"access": "Index"` with `"params": {"indexFormat": "atom-inspire"}` and the address of the feed as `endpoint` (no code is needed; `nl-pdok-ahn-dtm-tiles` is the example that was read for real).', '',
       '| Provider | Countries | Kinds | Page |', '|---|---|---|---|']
 for p in sorted(link, key=lambda x: x['id']):
     L.append('| `%s` | %s | %s | %s |' % (p['id'], ', '.join(p['countries']), ', '.join(p['kinds']), p.get('homepage', '')))
+regional = [p for p in d if p.get('region')]
+regs = sorted({p['region'] for p in regional})
+L += ['', '## By state, district and territory of the United States', '',
+      'A place inside a state is listed with the records of its region FIRST, then the federal ones (every record whose country is the United States and that has no region), then the world-wide ones. '
+      'The counts below are the records of the region itself, counted from the registry; the federal records (%d automatic, %d link-only, %d with only topics such as flood hazard or soils) apply to every region.' % (
+          len([p for p in d if 'US' in p['countries'] and not p.get('region') and p['access'] != 'Portal']),
+          len([p for p in d if 'US' in p['countries'] and not p.get('region') and p['access'] == 'Portal' and p['kinds']]),
+          len([p for p in d if 'US' in p['countries'] and not p.get('region') and not p['kinds']])), '',
+      '| Region | Records | Automatic | Link-only | Automatic ones |', '|---|---|---|---|---|']
+for r in regs:
+    ps = [p for p in regional if p['region'] == r]
+    a = [p for p in ps if p['access'] != 'Portal']
+    L.append('| %s | %d | %d | %d | %s |' % (r, len(ps), len(a), len(ps) - len(a), ', '.join(p['id'] for p in a) or '-'))
+L += ['', '**%d regions, %d records, %d automatic, %d link-only.**' % (len(regs), len(regional), len([p for p in regional if p['access'] != 'Portal']), len([p for p in regional if p['access'] == 'Portal']))]
+topics = [p for p in d if not p['kinds']]
+L += ['', '## More data (topics without a kind)', '', 'Providers of flood hazard, boundaries, soils, hydrography, public lands and similar data: **%d records, all web pages**. They are listed under "More data for this place" and are never read by the plug-in.' % len(topics), '']
 by = collections.Counter(p['access'] for p in d)
 L += ['', '## Counts by kind of access', '', '| Access | Providers |', '|---|---|'] + ['| %s | %d |' % (k, v) for k, v in sorted(by.items(), key=lambda kv: -kv[1])]
-L += ['', '## What was read live in the build environment (2026-12-21)', '',
+reach = [tuple(l.rstrip('\n').split('\t')) for l in open(os.path.join(root, 'tools', 'anyplace', 'provider_reach_us.tsv'), encoding='utf-8') if l.strip()]
+L += ['', '## What was read live in the build environment (2026-12-21 and 2026-12-22)', '',
       '* `service.pdok.nl` (the Netherlands, AHN, CC0): the INSPIRE download feed of the terrain model answered HTTP 200 and listed 1,373 sheets with size and footprint; the real answer (cut to a few sheets) is the fixture of `AtomTileFinderTests`.',
       '* `data.geo.admin.ch` (Switzerland): the host answered HTTP 200 to a plain request for a STAC collection; the finder for its provider is tested with recorded answers.',
+      '* 2026-12-22: `tnmaccess.nationalmap.gov` (the National Map products API answered for Rutland, Massachusetts, Anchorage and Austin: LiDAR point clouds, original-resolution elevation models, 1 m models, Alaska IFSAR), `prd-tnm.s3.amazonaws.com` (a 1/3 arc-second tile answered HTTP 200), '
+      '`raw.githubusercontent.com` (the 3DEP project outlines: 2,287 projects, two of them cover Rutland), `s3-us-west-2.amazonaws.com` (the `ept.json` of project MA_CentralEastern_1_2021 answered HTTP 200), `services1.arcgis.com` (the MassGIS ArcGIS organisation: 492 services, the 2025 orthophoto tile index answered for Rutland) '
+      'and `s3.us-east-1.amazonaws.com` / `s3.dualstack.us-east-1.amazonaws.com` (the MassGIS download area: folder lidar/ listed, one orthophoto tile answered HTTP 200).',
+      '* 2026-12-22: the portal pages of the states, territories and federal agencies (the table below) were each asked once: **%d of %d were refused by the build machine\'s proxy, so their records are written from the owners\' documentation (`checked` is empty)**; the others are named in the table.' % (len([r for r in reach if r[0] == '000']), len(reach)),
       '* Every other provider host was either refused by the build machine\'s proxy (HTTP 403) or not asked. Nothing else was contacted.', '']
+L += ['', '### Portal and program pages of the United States records, asked once on 2026-12-22', '', 'Each was asked once with `curl` through the build machine\'s proxy, 20 seconds. `000` means the proxy refused the connection (the host is not allowed from the build machine); nothing was done to get around it.', '', '| HTTP | Address |', '|---|---|'] + ['| %s | %s |' % r for r in reach] + ['']
 open(os.path.join(root, 'docs', 'PROVIDER_AUTOMATION.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
 print(len(d), len(auto), len(link))

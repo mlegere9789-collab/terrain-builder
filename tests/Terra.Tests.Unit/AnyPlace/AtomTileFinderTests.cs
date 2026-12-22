@@ -147,6 +147,6 @@ public sealed class AtomTileFinderTests
 			Assert.Contains("2026-12-21", p.Checked);
 			Assert.True(p.Supplies(ProviderKind.Dem));
 		}
-		Assert.Equal(128, ProviderRegistry.All.Count);
+		Assert.True(ProviderRegistry.All.Count >= 128, "the registry only grows; its exact size is generated into docs/PROVIDER_AUTOMATION.md");
 	}
 }

@@ -21,7 +21,9 @@
     "Terra.Tests.FixU.FixUAuditTests.AFolderIsScannedRecursively_FilesAreFoundByContent_AndWhatIsNotElevationDataIsIgnored"
    ],
    "rhino": [
-    "CO-7"
+    "CO-7",
+    "CO-98",
+    "CO-100"
    ]
   },
   {
@@ -293,7 +295,8 @@
     "Terra.Tests.FixU.FixUMixedSystemsTests.TheAuditOfTilesInTwoCoordinateSystems_SaysE1210OnTheMosaicRow_AndTheRowIsFrenchInAFrenchRun"
    ],
    "rhino": [
-    "CO-45"
+    "CO-45",
+    "CO-99"
    ]
   },
   {

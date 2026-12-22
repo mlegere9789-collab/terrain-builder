@@ -61,7 +61,8 @@ public static class PipelineRunner
 						Origin = it.Origin,
 						Product = source.Product,
 						Crs = source.Crs,
-						Vertical = source.Vertical
+						Vertical = source.Vertical,
+						VerticalUnit = source.VerticalUnit
 					});
 					continue;
 				}
@@ -220,7 +221,7 @@ public static class PipelineRunner
 							}
 							continue;
 						}
-						IElevationSource metric = UnitScaledSource.Normalise(source, out CrsUnitFactors rasterUnits);
+						IElevationSource metric = UnitScaledSource.Normalise(source, out CrsUnitFactors rasterUnits, source2.VerticalUnit);
 						if (!ReferenceEquals(metric, source))
 						{
 							converted.Add((rasterUnits, source.Info.Horizontal, fileName));
@@ -234,13 +235,22 @@ public static class PipelineRunner
 					GeoTiffSource geoTiffSource;
 					TileInfo tileInfo;
 					(geoTiffSource, tileInfo) = TileLoader.Load(source2.Path, ao2, job.Input.Band);
+					// a GeoTIFF that states no coordinate system takes the one the person named for the file or for the model (FixZ); it is said in the audit as "CRS assumed", never silently
+					string namedTiffCrs = (source2.Crs.Length > 0) ? source2.Crs : (job.Place.Crs ?? "");
+					bool tiffCrsNamed = false;
 					if (geoTiffSource != null)
 					{
 						double[] affine = geoTiffSource.Header.Affine;
 						if (affine != null)
 						{
-							AffineSource affineSource = new AffineSource(geoTiffSource, affine, geoTiffSource.Header.RasterType == RasterType.PixelIsPoint, geoTiffSource.Header.CrsCode, tileInfo.Grid.Vertical);
-							IElevationSource affineMetric = UnitScaledSource.Normalise(affineSource, out CrsUnitFactors affineUnits);
+							string affineCrsCode = geoTiffSource.Header.CrsCode;
+							if (string.IsNullOrEmpty(affineCrsCode) && tileInfo.Grid.Horizontal.Length == 0 && namedTiffCrs.Length > 0)
+							{
+								affineCrsCode = namedTiffCrs;
+								tiffCrsNamed = true;
+							}
+							AffineSource affineSource = new AffineSource(geoTiffSource, affine, geoTiffSource.Header.RasterType == RasterType.PixelIsPoint, affineCrsCode, tileInfo.Grid.Vertical);
+							IElevationSource affineMetric = UnitScaledSource.Normalise(affineSource, out CrsUnitFactors affineUnits, source2.VerticalUnit);
 							if (!ReferenceEquals(affineMetric, affineSource))
 							{
 								converted.Add((affineUnits, affineSource.Info.Horizontal, tileInfo.Name));
@@ -252,9 +262,9 @@ public static class PipelineRunner
 							};
 							list3.Add(geoTiffSource);
 							list2.Add((affineMetric, tileInfo.Name));
-							if (!affineSource.Exact)
+							if (!affineSource.Exact || tiffCrsNamed)
 							{
-								dictionary[list.Count] = new RasterOpened(affineSource, "rotated GeoTIFF", CrsAssumed: false, "", affineSource.Description, System.FormattableString.Invariant($"a grid rotated by {affineSource.RotationDegrees:0.###} degrees"));
+								dictionary[list.Count] = new RasterOpened(affineSource, "rotated GeoTIFF", tiffCrsNamed, tiffCrsNamed ? "named by the person (the file states none)" : "", affineSource.Exact ? null : affineSource.Description, tiffCrsNamed ? namedTiffCrs : System.FormattableString.Invariant($"a grid rotated by {affineSource.RotationDegrees:0.###} degrees"));
 							}
 							list.Add(tileInfo);
 							continue;
@@ -262,10 +272,20 @@ public static class PipelineRunner
 					}
 					if (geoTiffSource != null)
 					{
-						IElevationSource tiffMetric = UnitScaledSource.Normalise(geoTiffSource, out CrsUnitFactors tiffUnits);
-						if (!ReferenceEquals(tiffMetric, geoTiffSource))
+						IElevationSource tiffBase = geoTiffSource;
+						if (tileInfo.Grid.Horizontal.Length == 0 && namedTiffCrs.Length > 0)
 						{
-							converted.Add((tiffUnits, geoTiffSource.Info.Horizontal, tileInfo.Name));
+							tiffBase = new CrsAssignedSource(geoTiffSource, namedTiffCrs, source2.Vertical);
+							tileInfo = tileInfo with
+							{
+								Grid = tiffBase.Info
+							};
+							dictionary[list.Count] = new RasterOpened(tiffBase, "GeoTIFF", CrsAssumed: true, "named by the person (the file states none)", null, namedTiffCrs);
+						}
+						IElevationSource tiffMetric = UnitScaledSource.Normalise(tiffBase, out CrsUnitFactors tiffUnits, source2.VerticalUnit);
+						if (!ReferenceEquals(tiffMetric, tiffBase))
+						{
+							converted.Add((tiffUnits, tiffBase.Info.Horizontal, tileInfo.Name));
 							tileInfo = tileInfo with
 							{
 								Grid = tiffMetric.Info,
@@ -289,6 +309,10 @@ public static class PipelineRunner
 						string p2 = p;
 						JobSource jobSource3 = cloudJs.FirstOrDefault((JobSource c) => c.Path == p2);
 						return (jobSource3 == null) ? (Crs: null, Vertical: null) : (Crs: (jobSource3.Crs.Length > 0) ? jobSource3.Crs : (job.Place.Crs ?? ""), Vertical: jobSource3.Vertical);
+					}, delegate(string p)
+					{
+						string p3 = p;
+						return cloudJs.FirstOrDefault((JobSource c) => c.Path == p3)?.VerticalUnit;
 					});
 					list3.Add(clouds);
 					foreach (CloudUnits convertedCloud in clouds.Conversions)
@@ -349,6 +373,20 @@ public static class PipelineRunner
 					{
 						Items = auditReport2.Items.Where((AuditItem i) => !(i.Id == "A-22") || clouds.Infos.Count <= 0).Concat(second).ToList(),
 						Clouds = clouds.Infos
+					};
+				}
+				if (clouds != null && clouds.NamedVerticalUnits.Count > 0)
+				{
+					// heights are never converted without saying so (FixZ): the unit the person named is one row of the audit
+					List<AuditItem> namedUnits = new List<AuditItem>();
+					foreach (IGrouping<string, (string Path, string Unit)> g in clouds.NamedVerticalUnits.GroupBy(n => n.Unit, StringComparer.Ordinal))
+					{
+						string files = string.Join(", ", g.Select(n => Path.GetFileName(n.Path)).Distinct(StringComparer.Ordinal));
+						namedUnits.Add(new AuditItem("A-03", "Height unit named by you: " + g.Key, "INFO", Bi.T("the heights of " + files + " are counted in " + VerticalUnitChoice.Describe(g.Key, false) + " because you said so; they were converted to metres when read", "les altitudes de " + files + " sont comptées en " + VerticalUnitChoice.Describe(g.Key, true) + " parce que vous l'avez indiqué ; elles ont été converties en mètres à la lecture")));
+					}
+					auditReport2 = auditReport2 with
+					{
+						Items = auditReport2.Items.Concat(namedUnits).ToList()
 					};
 				}
 				if (converted.Count > 0)
