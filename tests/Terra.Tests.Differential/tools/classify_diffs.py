@@ -75,6 +75,9 @@ FUZZ = [
     (r'Terra\.IO', r'GisExport::(?:ToGeoJson|WriteGeoJson)', 'geojson-rfc7946'),
     (r'Terra\.IO', r'GisExport', 'credit-not-defaulted'),
     (r'Terra\.IO', r'RasterOpener::(?:Open|OpenCore)$', 'additions'),
+    # fix round AA: JPEG 2000 elevation rasters: FileKind.Jp2 is a new member of the enumeration (the fuzz picks its enumerated arguments by position, so a seed now meets another kind), the file picker offers .jp2 .j2k .j2c .jpc, and a JPEG 2000 file with one band of more than 8 bits is listed as elevation
+    (r'Terra\.IO', r'^Ingest::ClassifyOtherPointCloud$', 'additions'),
+    (r'Terra\.Core', r'^WizardFileFilters::', 'additions'),
     (r'Terra\.IO', r'IgnServiceOptions|IgnTileIndexClient', 'version-stamp'),
     (r'Terra\.IO', r'Sidecar', 'robustness'),
     (r'Terra\.IO', r'PointCloudSet', 'additions'),
