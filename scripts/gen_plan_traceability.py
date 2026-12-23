@@ -76,7 +76,7 @@ row("I-03", [RP, E2E("build-solid-cleanwalls-off", "golden-seam-build")], note="
 row("I-04", [E2E("golden-audit"), FZ("IO")], note="no direct unit test of the name parser: the differential audit of the golden set reads names of the plan's layout (the missing tile is found from names)")
 row("I-05", [E2E("golden-audit", "audit-tutorial"), FZ("IO")])
 row("I-06", [E2E("audit-tutorial"), FZ("Audit", "Pipeline")])
-row("I-07", [RP, FZ("IO"), U("FixAA.Jp2DecoderTests", "FixAA.Jp2SidecarTests", "FixAA.Jp2SourceTests", "FixAA.Jp2IngestTests", "FixAA.Jp2EndToEndTests")], ["CO-101", "CO-102"], "float32 strip GeoTIFF written by the numpy reference is read exactly; JPEG 2000 is compared with OpenJPEG sample by sample (fix round AA); the other formats are protected by the differential fuzz of the readers only")
+row("I-07", [RP, FZ("IO"), U("FixAA.Jp2DecoderTests", "FixAA.Jp2SidecarTests", "FixAA.Jp2SourceTests", "FixAA.Jp2IngestTests", "FixAA.Jp2EndToEndTests")], ["CO-101", "CO-102", "CO-103"], "float32 strip GeoTIFF written by the numpy reference is read exactly; JPEG 2000 is compared with OpenJPEG sample by sample (fix round AA); the other formats are protected by the differential fuzz of the readers only")
 row("I-08", [U("FixF.PointsCliTests"), FZ("IO")])
 row("I-09", [U("AnyPlace.TileDownloaderTests", "FixA.FixDownloadTests", "Residuals.IgnDownloaderLimitTests")], ["CO-44"])
 row("I-10", [E2E("build-solid-cleanwalls-off", "golden-audit"), FZ("Core")])

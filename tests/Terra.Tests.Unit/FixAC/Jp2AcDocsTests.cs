@@ -20,10 +20,10 @@ public sealed class Jp2AcDocsTests
 		{
 			Assert.Contains(must, doc, StringComparison.OrdinalIgnoreCase);
 		}
-		Assert.Matches(@"\| R1 \|", doc);
-		Assert.Matches(@"\| R2 \|", doc);
-		Assert.Matches(@"\| R3 \|", doc);
-		Assert.Matches(@"\| R4 \|", doc);
+		Assert.Matches(@"\| R1: ", doc);
+		Assert.Matches(@"\| R2: ", doc);
+		Assert.Matches(@"\| R3: ", doc);
+		Assert.Matches(@"\| R4: ", doc);
 		Assert.Contains("internal: FIXAC.md", Read("docs/PACKAGE_DOCS.txt"));
 		Assert.True(File.Exists(SourceTree.Path_("docs/FIXAC_MEASURED.txt")), "the raw output of the measurement is kept");
 	}
