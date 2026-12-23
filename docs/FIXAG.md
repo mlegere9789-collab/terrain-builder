@@ -30,3 +30,14 @@ Branch `fixag`, from master `f9c0b0f`. This round changes the guides the owner w
 - The example place and the expected answer of CO-104 name one region (a labelled example of the guide). The expected answer depends on the typed coordinates, so it was left as it is; part 13.4 asks for any place the owner knows.
 - `docs/traceability.json` (shared file) was changed by the generator, not by hand, one cell in I-01 and one in G-09; the generator `scripts/gen_plan_traceability.py` is in the lane of fix round AE for scripts, two cells of it were changed because the page is generated from it. The merge needs `python3 scripts/gen_plan_traceability.py --check` to say "up to date" afterwards.
 - The rows FFIXAG-01 to FFIXAG-05 are also in `docs/fragments/fixag/traceability.json` and, because the traceability gate reads only the expansion file, at the end of `docs/traceability_expansion.json` in one block.
+
+## Results
+
+| What | Result | Log |
+|---|---|---|
+| Doc guards (AgDocsTests, all of `Ux`, AfDocsTests, the plan matrix gates, tutorial, FixAC, Jp2 docs, FixYShip) | 171 passed, 0 failed | `/home/user/status/fixag-logs/green1_docs.log` |
+| `scripts/gen_plan_traceability.py --check` | up to date | run in the clone after the change |
+| `scripts/preflight.sh` | PREFLIGHT GREEN (the guard classes: 0 failed). Its two NOTE lines are the edits of the two shared traceability files, explained above; it found no smell line. | `/home/user/status/fixag-logs/preflight.log` |
+| Master merged | master `f9c0b0f` is still the head of master: nothing to merge | `git merge` said "Already up to date" |
+
+The full unit suite, net48 and the differential suite were not run (coordinator, at the integration gate).
