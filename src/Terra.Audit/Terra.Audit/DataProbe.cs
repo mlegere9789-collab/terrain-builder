@@ -152,7 +152,7 @@ public static class DataProbe
 	/// <summary>One sentence for the person from an exception of a reader: its own text up to the first full stop, never a stack trace or a type name.</summary>
 	public static string OneSentence(Exception ex)
 	{
-		string text = ex is TerraException te ? te.Msg.Text : ex.Message;
+		string text = ex is TerraException te ? te.Msg.Text : PlainReason.Of(ex);
 		text = (text ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
 		if (text.Length == 0)
 		{

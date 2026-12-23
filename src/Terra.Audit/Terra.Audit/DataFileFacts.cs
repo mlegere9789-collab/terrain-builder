@@ -18,6 +18,15 @@ public static class DataFileFacts
 
 	public const long MaxSidecarBytes = 262144L;
 
+	private static readonly Regex NoteCodeRx = new Regex("^[^:(]*cannot be (?:read|opened|used) \\(([a-z]+)\\):", RegexOptions.CultureInvariant);
+
+	/// <summary>The code of a note like "file that cannot be read (locked): ..." ("" when it has none): it chooses the message and the next step of the line.</summary>
+	internal static string NoteCode(string note)
+	{
+		Match m = NoteCodeRx.Match(note ?? "");
+		return m.Success ? m.Groups[1].Value : "";
+	}
+
 	private static string OneSentence(string text)
 	{
 		string t = (text ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
@@ -88,8 +97,8 @@ public static class DataFileFacts
 				Path = path,
 				Kind = DataKind.Other,
 				Level = "BLOCK",
-				Problem = "unreadable",
-				Detail = ex.Message
+				Problem = PlainReason.CodeOf(ex).Length > 0 ? PlainReason.CodeOf(ex) : "unreadable",
+				Detail = PlainReason.Of(ex)
 			};
 		}
 		return Describe(item, status);
@@ -125,9 +134,10 @@ public static class DataFileFacts
 			text = "BLOCK";
 			if (item.Note.StartsWith("TIFF that cannot be used", StringComparison.Ordinal) || item.Note.StartsWith("file that cannot be read", StringComparison.Ordinal) || item.Note.StartsWith("folder that cannot be opened", StringComparison.Ordinal))
 			{
-				text2 = "unreadable";
+				string code = NoteCode(item.Note);
+				text2 = code.Length > 0 ? code : "unreadable";
 				int colon = item.Note.IndexOf(": ", StringComparison.Ordinal);
-				readError = colon >= 0 ? OneSentence(item.Note.Substring(colon + 2)) : "";
+				readError = (colon >= 0 && code.Length == 0) ? OneSentence(item.Note.Substring(colon + 2)) : "";
 			}
 			else
 			{
@@ -244,8 +254,9 @@ public static class DataFileFacts
 				int colon = item.Note.IndexOf(": ", StringComparison.Ordinal);
 				string tail = colon >= 0 ? item.Note.Substring(colon + 2) : "";
 				int paren = tail.LastIndexOf(" (", StringComparison.Ordinal);
-				readError = OneSentence(paren > 0 ? tail.Substring(0, paren) : tail);
-				text2 = "unreadable";
+				string cloudCode = NoteCode(item.Note);
+				readError = cloudCode.Length > 0 ? "" : OneSentence(paren > 0 ? tail.Substring(0, paren) : tail);
+				text2 = cloudCode.Length > 0 ? cloudCode : "unreadable";
 				text = "BLOCK";
 			}
 			else if (status != null)
@@ -302,8 +313,16 @@ public static class DataFileFacts
 				}
 			}
 		}
+		string prjFile = "";
+		string prjCrsName = "";
+		if ((dataKind == DataKind.PointCloud || dataKind == DataKind.Elevation) && text2.Length == 0 && crsName.Length > 0 && !crsMissing)
+		{
+			PrjCheck.Differs(item.Path, text3, extent, out prjFile, out prjCrsName);
+		}
 		return new DataFileInfo
 		{
+			PrjFile = prjFile,
+			PrjCrsName = prjCrsName,
 			Reason = ((dataKind == DataKind.Skipped) ? sniffReason : ""),
 			MapLayer = mapLayer,
 			MapShapes = mapShapes,

@@ -312,7 +312,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	private int _statusTotal;
 
-	private readonly AsyncOperation<IngestResult> _ingestOp = new AsyncOperation<IngestResult>();
+	private readonly AsyncOperation<PartialIngest> _ingestOp = new AsyncOperation<PartialIngest>();
 
 	private readonly AsyncOperation<AuditReport?> _auditOp = new AsyncOperation<AuditReport>();
 
@@ -336,6 +336,13 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 
 	/// <summary>Every added file that is not elevation data or a photo: files that cannot be used, map layers and documents that are skipped, companion files. They all have a line in the data list (FixZ).</summary>
 	private readonly List<DataFileInfo> _unusable = new List<DataFileInfo>();
+
+	/// <summary>What the last "Add" said about empty folders, files added twice, stopped readings ... (fix round AF): shown as lines of the data list until the person removes them.</summary>
+	private readonly List<IntakeNote> _notices = new List<IntakeNote>();
+
+	private readonly RefreshThrottle _refreshThrottle = new RefreshThrottle();
+
+	private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
 
 	private readonly DataListView _dataListQuick = new DataListView();
 
@@ -1793,7 +1800,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			}
 			catch (Exception ex2) when (!(ex2 is OperationCanceledException))
 			{
-				string i = ((ex2 is TerraException ex3) ? ex3.Msg.ToString() : ex2.Message);
+				string i = ((ex2 is TerraException ex3) ? ex3.Msg.ToString() : PlainReason.Of(ex2));
 				Application.Instance.AsyncInvoke((Action)delegate
 				{
 					if (!_closed && op2.Fail(t, i))
@@ -3652,7 +3659,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			Text = Loc.T("recent"),
 			VerticalAlignment = (VerticalAlignment)1
-		}, (Control)_recent, (Control)val6), FormLayout.Bar((Control)_ingestBar, (Control)_ingestText, (Control)_ingestCancel), (Control)Hint("drop.hint.short"), (Control)_files, (Control)_dataListData, (Control)val9, (Control)_auditExp, (Control)Exp(Loc.T("data.details"), expanded: false, () => (Control)(object)FormLayout.Column((Control)new Label
+		}, (Control)_recent, (Control)val6), FormLayout.Bar((Control)_ingestBar, (Control)_ingestText, (Control)_ingestCancel), (Control)Hint("drop.hint.short"), (Control)Hint("intake.folder.rule"), (Control)_files, (Control)_dataListData, (Control)val9, (Control)_auditExp, (Control)Exp(Loc.T("data.details"), expanded: false, () => (Control)(object)FormLayout.Column((Control)new Label
 		{
 			Text = Loc.T("sidecar.view")
 		}, (Control)_sidecarView, (Control)_techInfo), bold: false));
@@ -4106,7 +4113,11 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			_dataInfo[path] = facts;
 		}
-		RefreshDataSummary();
+		// hundreds of files: the whole list is rebuilt a few times a second, not once per file (fix round AF)
+		if (_refreshThrottle.ShouldRefresh(_clock.ElapsedMilliseconds, _statusPending - 1))
+		{
+			RefreshDataSummary();
+		}
 		for (int i = 0; i < ((Collection<IListItem>)(object)((ListControl)_files).Items).Count; i++)
 		{
 			if (KeyOf(((Collection<IListItem>)(object)((ListControl)_files).Items)[i]) == path)
@@ -4293,6 +4304,7 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			}
 		}
 		_unusable.RemoveAll((DataFileInfo u) => u.Path == path);
+		_notices.RemoveAll((IntakeNote n) => PathKey.Same(n.Subject, path));
 		_naming.Remove(path);
 		RefreshMapHint();
 		RefreshDataSummary();
@@ -4350,7 +4362,9 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		}
 		DataSummaryResult dataSummaryResult = DataSummary.Build(list, Loc.French);
 		// one line for every file added, and the sentence that counts them is counted from those lines (FixZ)
-		IReadOnlyList<DataLine> lines = DataLines.Build(list, Loc.French, _r.Job.Points.Classes);
+		List<DataLine> lines = DataLines.Build(list, Loc.French, _r.Job.Points.Classes).ToList();
+		// what the last Add said about the folders and files that gave no line of their own (fix round AF)
+		lines.AddRange(_notices.Select(DataIntake.NoteLine));
 		DataLineSummary lineSummary = DataLines.Summarise(lines, Loc.French);
 		string mixed = DataLines.MixedText(DataLines.SystemGroups(list), Loc.French);
 		_lastLines = lines;
@@ -4362,8 +4376,8 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		{
 			ShowSidecar();
 		}
-		bool plain = lineSummary.Cannot + lineSummary.NeedsCrs + lineSummary.Skipped + lineSummary.Checking == 0;
-		((TextControl)_quickSummary).Text = (list.Count == 0) ? Loc.T("quick.nodata") : ((plain && dataSummaryResult.Headline.Count > 0) ? dataSummaryResult.Headline[0] : lineSummary.Headline);
+		bool plain = lineSummary.Cannot + lineSummary.NeedsCrs + lineSummary.Skipped + lineSummary.Checking + lineSummary.Stopped == 0 && _notices.Count == 0;
+		((TextControl)_quickSummary).Text = (list.Count == 0 && _notices.Count == 0) ? Loc.T("quick.nodata") : ((plain && dataSummaryResult.Headline.Count > 0) ? dataSummaryResult.Headline[0] : lineSummary.Headline);
 		FillCheckFallback(lines);
 		RefreshFirstRun();
 		RefreshFindData();
@@ -4461,6 +4475,16 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				if (!_fileStatus.ContainsKey(text))
 				{
 					_fileStatus[text] = new FileStatus("INFO", Loc.T("work.cancelled"), "", "", "");
+					if (!_dataInfo.ContainsKey(text))
+					{
+						// the line must not say "Checking..." for ever after Esc (fix round AF)
+						_dataInfo[text] = new DataFileInfo
+						{
+							Path = text,
+							Kind = DataIntake.GuessKind(text),
+							NotChecked = true
+						};
+					}
 					((Collection<IListItem>)(object)((ListControl)_files).Items).RemoveAt(i);
 					((Collection<IListItem>)(object)((ListControl)_files).Items).Insert(i, (IListItem)(object)DescribeFile(text));
 				}
@@ -4512,16 +4536,29 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 				}
 				SetIngestUi(on: true, $"{Loc.T("ingest." + ((p.Stage == "hashing the archive") ? "hashing" : p.Stage))}: {name} - {Path.GetFileName(p.Item)}", p.Fraction);
 			});
-			return Ingest.Expand(new string[1] { path }, null, progress, t2.Token);
-		}, delegate(IngestResult res)
+			PartialIngest read = DataIntake.ExpandKeepingPartial(new string[1] { path }, null, progress, t2.Token);
+			if (read.Cancelled)
+			{
+				// the person pressed Esc or Cancel in the middle of the reading: what was read stays in the list, with a line that says how much (fix round AF; the files before it were dropped without a word)
+				Application.Instance.AsyncInvoke((Action)delegate
+				{
+					if (!_closed)
+					{
+						ApplyIngest(path, read, photo, checkFiles: false);
+					}
+				});
+				throw new OperationCanceledException();
+			}
+			return read;
+		}, delegate(PartialIngest res)
 		{
 			// whatever showing the result does, the next input is read afterwards and the "busy" flag is let go (FixZ: an exception here used to leave it set for ever)
 			_ingestQueue.Complete(delegate
 			{
-				ApplyIngest(res, photo);
+				ApplyIngest(path, res, photo, checkFiles: true);
 			}, delegate(Exception ex)
 			{
-				((TextControl)_status).Text = (ex is TerraException te) ? te.Msg.ToString() : Loc.F("data.intake.failed", ex.Message);
+				((TextControl)_status).Text = (ex is TerraException te) ? te.Msg.ToString() : Loc.F("data.intake.failed", PlainReason.Of(ex));
 				try
 				{
 					RefreshDataSummary();
@@ -4533,41 +4570,56 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 			StartNextIngest();
 		}, delegate(string msg)
 		{
-			((TextControl)_status).Text = Loc.T("ingest.failed") + name + ": " + msg;
+			((TextControl)_status).Text = Loc.F("intake.failed", name, msg) + " " + Loc.T("intake.failed.next");
 			_ingestQueue.Release();
 			StartNextIngest();
 		});
 	}
 
-	private void ApplyIngest(IngestResult r, bool forcePhoto)
+	private void ApplyIngest(string input, PartialIngest read, bool forcePhoto, bool checkFiles)
 	{
+		IngestResult r = read.Result;
 		List<string> list = new List<string>();
-		foreach (IngestItem it in r.Items)
+		// a file whose check was stopped is not "already there": adding it again checks it (the line says so)
+		HashSet<string> haveData = new HashSet<string>(((IEnumerable<IListItem>)((ListControl)_files).Items).Where((IListItem i) => !(_dataInfo.TryGetValue(KeyOf(i), out DataFileInfo known) && known.NotChecked)).Select((IListItem i) => PathKey.Normalize(KeyOf(i))), StringComparer.Ordinal);
+		HashSet<string> havePhotos = new HashSet<string>(((IEnumerable<IListItem>)((ListControl)_photos).Items).Select((IListItem i) => PathKey.Normalize(i.Text)), StringComparer.Ordinal);
+		// what is new, what was there already (said in a notice, not dropped in silence), what stops the reading (fix round AF)
+		IntakePlan plan = DataIntake.Plan(new string[1] { input }, read, (string p) => haveData.Contains(PathKey.Normalize(p)), (string p) => havePhotos.Contains(PathKey.Normalize(p)), forcePhoto, Loc.French);
+		foreach (IngestItem it in plan.Data)
 		{
-			bool flag = it.Kind == InputKind.Photo || (forcePhoto && it.Kind != InputKind.Elevation);
-			if ((it.Kind == InputKind.Elevation || it.Kind == InputKind.PointCloud) && !forcePhoto)
+			list.Add(it.Path);
+			AddFile(it.Path);
+			if (!checkFiles)
 			{
-				if (!((IEnumerable<IListItem>)((ListControl)_files).Items).Any((IListItem i) => KeyOf(i) == it.Path))
+				// stopped before the check: the line says "Not checked", not "Checking..." for ever
+				_dataInfo[it.Path] = new DataFileInfo
 				{
-					list.Add(it.Path);
-				}
-				AddFile(it.Path);
-				if (it.Origin != it.Path && it.Origin.Length > 0)
-				{
-					_origins[it.Path] = it.Origin;
-				}
+					Path = it.Path,
+					Kind = (it.Kind == InputKind.PointCloud) ? DataKind.PointCloud : DataKind.Elevation,
+					NotChecked = true
+				};
 			}
-			else if (flag)
+			if (it.Origin != it.Path && it.Origin.Length > 0)
 			{
-				if (!((IEnumerable<IListItem>)((ListControl)_photos).Items).Any((IListItem i) => i.Text == it.Path))
-				{
-					((ListControl)_photos).Items.Add(it.Path);
-				}
-				if (it.Origin != it.Path && it.Origin.Length > 0)
-				{
-					_origins[it.Path] = it.Origin;
-				}
+				_origins[it.Path] = it.Origin;
 			}
+		}
+		foreach (IngestItem it in plan.Photos)
+		{
+			((ListControl)_photos).Items.Add(it.Path);
+			if (it.Origin != it.Path && it.Origin.Length > 0)
+			{
+				_origins[it.Path] = it.Origin;
+			}
+		}
+		foreach (IntakeNote note in plan.Notes)
+		{
+			_notices.RemoveAll((IntakeNote n) => n.Kind == note.Kind && n.Subject == note.Subject);
+			_notices.Add(note);
+		}
+		while (_notices.Count > 20)
+		{
+			_notices.RemoveAt(0);
 		}
 		// every other file gets its line too: the ones that cannot be used (with the reason), map layers and documents (skipped), companion files (FixZ)
 		foreach (IngestItem item in r.Items.Where((IngestItem x) => x.Kind != InputKind.Elevation && x.Kind != InputKind.PointCloud && x.Kind != InputKind.Photo))
@@ -4586,16 +4638,18 @@ public sealed class TerrainWizard : Dialog<WizardResult>
 		((TextControl)_techInfo).Text = string.Join("\n", from x in Ingest.Inventory(r)
 			select $"{x.Status}  {x.Name}: {x.Evidence}");
 		RefreshDataSummary();
-		Msg msg = r.Messages.FirstOrDefault((Msg m) => m.Severity == Severity.Block);
-		if (msg != null)
+		if (plan.Notes.Count > 0)
 		{
-			((TextControl)_status).Text = msg.ToString();
+			((TextControl)_status).Text = string.Join(" ", plan.Notes.Select((IntakeNote n) => n.Text));
 		}
-		if (list.Count == 0)
+		if (checkFiles)
 		{
-			ScheduleAudit();
+			if (list.Count == 0)
+			{
+				ScheduleAudit();
+			}
+			CheckStatuses(list);
 		}
-		CheckStatuses(list);
 		Changed();
 	}
 

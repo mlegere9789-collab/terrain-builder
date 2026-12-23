@@ -56,4 +56,19 @@ public sealed class AfOwnerFilesTests
 		AfKit.Dump("af1_nondata_add_folder", AfKit.Table("Add folder: nondata", rows, root));
 		AfInvariants.AssertClean(rows);
 	}
+
+	[Fact]
+	public void OwnerSideFiles_WithTheInventedRaster_AddFolder_EveryFileHasStatusReasonAndDetails()
+	{
+		// the same delivery as the owner's, with an invented raster in place of the 3 GB one (tests/data/PROVENANCE.md)
+		string root = Path.Combine(RepoFiles.Root, "tests", "data", "jp2", "massgis_like");
+		List<AfRow> rows = AfKit.Add(new[] { root });
+		AfKit.Dump("af1_massgis_like_add_folder", AfKit.Table("Add folder: massgis_like (invented raster + the owner's side files)", rows, root));
+		Assert.NotEmpty(rows);
+		AfInvariants.AssertClean(rows);
+		AfRow raster = rows.Single(r => Path.GetFileName(r.Path) == "Lidar_Elevation_2013to2021.jp2");
+		Assert.True(raster.Line.Status == DataLineStatus.Ok || raster.Line.Status == DataLineStatus.NeedsCrs, "raster line: " + raster.Line.Status + " " + raster.Line.Text);
+		// the side files are beside their raster and in the list: no "missing data file" advice
+		Assert.All(rows.Where(r => r.Path.EndsWith(".jp2.xml", StringComparison.Ordinal) || r.Path.EndsWith(".jp2.aux.xml", StringComparison.Ordinal)), r => Assert.DoesNotContain("not next to it", r.Line.NextStep));
+	}
 }

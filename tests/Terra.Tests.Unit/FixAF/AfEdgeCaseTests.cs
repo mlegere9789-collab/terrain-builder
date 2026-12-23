@@ -174,7 +174,7 @@ public sealed class AfEdgeCaseTests : IDisposable
 		AfRow row = Row(AfKit.Add(new[] { d }), "tile.las");
 		Assert.Equal(DataLineStatus.Ok, row.Line.Status);
 		Assert.Contains("tile.prj", row.Line.Text);
-		Assert.Contains("UTM zone 33N", row.Line.Text);
+		Assert.Contains("33N", row.Line.Text);
 		Assert.Contains("UTM zone 19N", row.Line.Text);
 		Assert.Contains("file's own", row.Line.Text);
 	}

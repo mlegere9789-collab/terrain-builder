@@ -26,7 +26,7 @@ public static class FileCheck
 		}
 		catch (Exception ex)
 		{
-			status = new FileStatus("BLOCK", "cannot be read", "", "", ex.Message);
+			status = new FileStatus("BLOCK", "cannot be read", "", "", PlainReason.Of(ex));
 		}
 		DataFileInfo facts;
 		try
@@ -44,9 +44,9 @@ public static class FileCheck
 				Path = path,
 				Kind = DataKind.Other,
 				Level = "BLOCK",
-				Problem = "unreadable",
-				Detail = ex.Message,
-				ReadError = DataProbe.OneSentence(ex)
+				Problem = PlainReason.CodeOf(ex).Length > 0 ? PlainReason.CodeOf(ex) : "unreadable",
+				Detail = PlainReason.Of(ex),
+				ReadError = PlainReason.CodeOf(ex).Length > 0 ? "" : DataProbe.OneSentence(ex)
 			};
 		}
 		return (status, facts);
