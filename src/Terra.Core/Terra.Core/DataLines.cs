@@ -19,7 +19,11 @@ public enum DataLineStatus
 	/// <summary>The file cannot be used; the line says why and what to do.</summary>
 	Cannot,
 	/// <summary>The file is not elevation data (an outline map, part of a shapefile, a README ...): skipped with a one-line reason, nothing is wrong.</summary>
-	Skipped
+	Skipped,
+	/// <summary>The check of the file was stopped by the person before it finished (fix round AF).</summary>
+	Stopped,
+	/// <summary>A notice about what was added, not a file: an empty folder, a file that was already in the list, a reading that was stopped (fix round AF).</summary>
+	Notice
 }
 
 /// <summary>One line of the data list: every file or folder the person added has exactly one, with a plain-English status.</summary>

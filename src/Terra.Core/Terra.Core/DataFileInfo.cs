@@ -6,6 +6,9 @@ public sealed record DataFileInfo
 {
 	public string Path { get; init; } = "";
 
+	/// <summary>True when the check of this file was stopped (Esc, Cancel) before it finished: the line says so instead of "Checking..." for ever (fix round AF).</summary>
+	public bool NotChecked { get; init; }
+
 
 	public DataKind Kind { get; init; }
 

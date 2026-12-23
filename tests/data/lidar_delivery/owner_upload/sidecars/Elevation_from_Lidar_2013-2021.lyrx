@@ -1,0 +1,631 @@
+{
+  "type" : "CIMLayerDocument",
+  "version" : "3.0.0",
+  "build" : 36057,
+  "layers" : [
+    "CIMPATH=map7/lidar_elevation_nd1099_jp2.json"
+  ],
+  "layerDefinitions" : [
+    {
+      "type" : "CIMRasterLayer",
+      "name" : "LIdar_Elevation_ND1099.jp2",
+      "uRI" : "CIMPATH=map7/lidar_elevation_nd1099_jp2.json",
+      "sourceModifiedTime" : {
+        "type" : "TimeInstant"
+      },
+      "useSourceMetadata" : true,
+      "description" : "LIdar_Elevation_ND1099.jp2",
+      "layerElevation" : {
+        "type" : "CIMLayerElevationSurface",
+        "elevationSurfaceLayerURI" : "CIMPATH=Map7/f10c82aea7c84c61a835886e380005d8.json"
+      },
+      "expanded" : true,
+      "layerType" : "Operational",
+      "showLegends" : true,
+      "visibility" : true,
+      "displayCacheType" : "Permanent",
+      "maxDisplayCacheAge" : 5,
+      "showPopups" : true,
+      "serviceLayerID" : -1,
+      "refreshRate" : -1,
+      "refreshRateUnit" : "esriTimeUnitsSeconds",
+      "blendingMode" : "Alpha",
+      "allowDrapingOnIntegratedMesh" : true,
+      "dataConnection" : {
+        "type" : "CIMStandardDataConnection",
+        "workspaceConnectionString" : "DATABASE=.",
+        "workspaceFactory" : "Raster",
+        "dataset" : "LIdar_Elevation_ND1099.jp2",
+        "datasetType" : "esriDTAny"
+      },
+      "colorizer" : {
+        "type" : "CIMRasterStretchColorizer",
+        "resamplingType" : "NearestNeighbor",
+        "noDataColor" : {
+          "type" : "CIMRGBColor",
+          "values" : [
+            255,
+            255,
+            255,
+            0
+          ]
+        },
+        "backgroundColor" : {
+          "type" : "CIMRGBColor",
+          "values" : [
+            255,
+            255,
+            255,
+            0
+          ]
+        },
+        "backgroundValue" : 1099,
+        "colorRamp" : {
+          "type" : "CIMMultipartColorRamp",
+          "colorRamps" : [
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  40,
+                  100,
+                  100,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  48,
+                  89,
+                  100,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  48,
+                  89,
+                  100,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  54,
+                  55,
+                  100,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  54,
+                  55,
+                  100,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  60,
+                  55,
+                  100,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  60,
+                  55,
+                  100,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  60,
+                  25,
+                  100,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  60,
+                  25,
+                  100,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  80,
+                  55,
+                  100,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  80,
+                  55,
+                  100,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  80,
+                  100,
+                  90,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMPolarContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "Default RGB"
+              },
+              "fromColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  80,
+                  100,
+                  90,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMHSVColor",
+                "values" : [
+                  103,
+                  100,
+                  71,
+                  100
+                ]
+              },
+              "interpolationSpace" : "HSV",
+              "polarDirection" : "Auto"
+            },
+            {
+              "type" : "CIMLinearContinuousColorRamp",
+              "colorSpace" : {
+                "type" : "CIMICCColorSpace",
+                "url" : "CIELAB"
+              },
+              "fromColor" : {
+                "type" : "CIMLABColor",
+                "values" : [
+                  67.757305377375644,
+                  -65.720103462061587,
+                  61.486194278601268,
+                  100
+                ]
+              },
+              "toColor" : {
+                "type" : "CIMLABColor",
+                "values" : [
+                  27.5,
+                  -30.420000000000002,
+                  36.32,
+                  100
+                ]
+              }
+            }
+          ],
+          "weights" : [
+            0.26224328593996837,
+            0.40442338072669826,
+            0.33333333333333331,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "colorScheme" : "Multipart Color Scheme",
+        "customStretchMax" : 1,
+        "displayBackgroundValue" : true,
+        "gammaValue" : 0.80000000000000004,
+        "invert" : true,
+        "maxPercent" : 2,
+        "minPercent" : 2,
+        "standardDeviationParam" : 3.2000000000000002,
+        "statsType" : "Dataset",
+        "stretchClasses" : [
+          {
+            "type" : "CIMRasterStretchClass",
+            "label" : "-77",
+            "value" : -77
+          },
+          {
+            "type" : "CIMRasterStretchClass",
+            "value" : 493.5
+          },
+          {
+            "type" : "CIMRasterStretchClass",
+            "label" : "1064",
+            "value" : 1064
+          }
+        ],
+        "stretchStats" : {
+          "type" : "StatsHistogram",
+          "min" : -77,
+          "max" : 1064,
+          "mean" : 162.87663750512999,
+          "stddev" : 159.25282865753999,
+          "limitMin" : -77,
+          "limitMax" : 1064,
+          "histogram" : [
+            7190,
+            2865,
+            1178,
+            3710,
+            3696,
+            1212,
+            3136,
+            10465,
+            3247,
+            1987,
+            9800,
+            14387,
+            6656,
+            10104,
+            26388,
+            14366,
+            8878164,
+            66766203,
+            67446385,
+            58152196,
+            68127382,
+            85016402,
+            64274167,
+            74591280,
+            60768782,
+            70401584,
+            49595556,
+            55741308,
+            40525979,
+            48045860,
+            36849740,
+            43744028,
+            31837517,
+            39322995,
+            27451280,
+            31354354,
+            21303178,
+            23349606,
+            17014199,
+            15600943,
+            17786232,
+            13451157,
+            16237539,
+            14181421,
+            14820512,
+            11316161,
+            14002016,
+            10735674,
+            12619185,
+            11036228,
+            12923795,
+            10132894,
+            22727205,
+            10830514,
+            13431230,
+            10471751,
+            12952935,
+            10466233,
+            11733303,
+            13820409,
+            11684100,
+            15406588,
+            12984877,
+            16920375,
+            12698583,
+            15296486,
+            11936042,
+            14835375,
+            11574936,
+            13749208,
+            10629970,
+            13773862,
+            11039417,
+            15282871,
+            12121416,
+            14841217,
+            11630221,
+            14738452,
+            12374474,
+            12617246,
+            15935758,
+            12356280,
+            16051123,
+            13661196,
+            16849472,
+            13312869,
+            16026101,
+            12551863,
+            15766582,
+            12108529,
+            15043438,
+            11602319,
+            13884694,
+            10557570,
+            12549862,
+            9428728,
+            11022550,
+            7879772,
+            7300529,
+            8419111,
+            6174336,
+            7431999,
+            5490362,
+            6620290,
+            5377409,
+            6463893,
+            5143555,
+            6382374,
+            5019154,
+            6442198,
+            5124535,
+            6061070,
+            4944279,
+            6540491,
+            5222114,
+            6364070,
+            5049061,
+            5404771,
+            6428692,
+            4876146,
+            6160959,
+            4970285,
+            6152628,
+            4622780,
+            5779468,
+            4578629,
+            5691765,
+            4291051,
+            5265268,
+            4063569,
+            4740353,
+            3688709,
+            4421719,
+            3284840,
+            3941385,
+            2968538,
+            3586465,
+            2996633,
+            2910276,
+            3364475,
+            2528669,
+            3198837,
+            2484770,
+            2921613,
+            2243119,
+            2696297,
+            2200684,
+            2717350,
+            2184086,
+            2494996,
+            1881913,
+            2253837,
+            1630896,
+            1942574,
+            1468198,
+            1713974,
+            1291711,
+            1178015,
+            1285053,
+            917039,
+            1030135,
+            727232,
+            819026,
+            600014,
+            680406,
+            504903,
+            594555,
+            426411,
+            498695,
+            367492,
+            401035,
+            286367,
+            342856,
+            264408,
+            308450,
+            223746,
+            213433,
+            254292,
+            187072,
+            210904,
+            165977,
+            192662,
+            134632,
+            155759,
+            119622,
+            142799,
+            109744,
+            134705,
+            102309,
+            110660,
+            81140,
+            91600,
+            66198,
+            73347,
+            52030,
+            46057,
+            54320,
+            43504,
+            52319,
+            39106,
+            48461,
+            37734,
+            44243,
+            32631,
+            42756,
+            30292,
+            36450,
+            25473,
+            28909,
+            21656,
+            24091,
+            19364,
+            24041,
+            18898,
+            23241,
+            18403,
+            19240,
+            24981,
+            19558,
+            22954,
+            18533,
+            23551,
+            18754,
+            24676,
+            19288,
+            25200,
+            19258,
+            20993,
+            14463,
+            15549,
+            13011,
+            15642,
+            14834,
+            14732,
+            9825,
+            9697,
+            12655,
+            6259,
+            5665,
+            2584,
+            3109,
+            2341,
+            2896,
+            2367,
+            2740,
+            2059,
+            2399,
+            2094,
+            2141,
+            1596,
+            1682,
+            1367,
+            1715,
+            1371,
+            988,
+            151
+          ],
+          "nsamples" : 2147483639,
+          "resolution" : 4.4745098039215687
+        },
+        "stretchType" : "StandardDeviations",
+        "useGammaStretch" : true
+      },
+      "attributeTable" : {
+        "type" : "CIMRasterTable",
+        "displayField" : "Value",
+        "editable" : true
+      }
+    }
+  ],
+  "rGBColorProfile" : "sRGB IEC61966-2.1",
+  "cMYKColorProfile" : "U.S. Web Coated (SWOP) v2",
+  "elevationSurfaceLayerDefinitions" : [
+    {
+      "type" : "CIMElevationSurfaceLayer",
+      "name" : "Ground",
+      "uRI" : "CIMPATH=Map7/f10c82aea7c84c61a835886e380005d8.json",
+      "useSourceMetadata" : true,
+      "description" : "Ground",
+      "expanded" : true,
+      "layerType" : "Operational",
+      "showLegends" : false,
+      "visibility" : true,
+      "displayCacheType" : "Permanent",
+      "maxDisplayCacheAge" : 5,
+      "showPopups" : true,
+      "serviceLayerID" : -1,
+      "refreshRate" : -1,
+      "refreshRateUnit" : "esriTimeUnitsSeconds",
+      "blendingMode" : "Alpha",
+      "allowDrapingOnIntegratedMesh" : true,
+      "elevationMode" : "BaseGlobeSurface",
+      "verticalExaggeration" : 1,
+      "color" : {
+        "type" : "CIMRGBColor",
+        "values" : [
+          255,
+          255,
+          255,
+          100
+        ]
+      },
+      "surfaceTINShadingMode" : "Smooth"
+    }
+  ]
+}
