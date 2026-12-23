@@ -63,7 +63,12 @@ public static class Ingest
 
 	public static IngestResult Expand(IEnumerable<string> inputs, string? cacheRoot = null, IProgress<IngestProgress>? progress = null, CancellationToken ct = default(CancellationToken))
 	{
-		IngestResult ingestResult = new IngestResult();
+		return ExpandInto(inputs, cacheRoot, progress, ct, new IngestResult());
+	}
+
+	/// <summary>Expand into a result the caller holds: when the reading is cancelled the items read so far stay in it (fix round AF: <see cref="DataIntake.ExpandKeepingPartial"/>).</summary>
+	internal static IngestResult ExpandInto(IEnumerable<string> inputs, string? cacheRoot, IProgress<IngestProgress>? progress, CancellationToken ct, IngestResult ingestResult)
+	{
 		if (cacheRoot == null)
 		{
 			cacheRoot = DefaultCache;
@@ -148,10 +153,17 @@ public static class Ingest
 			}
 			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
 			{
-				res.Items.Add(new IngestItem(dir, InputKind.Other, "folder that cannot be opened: " + ex.Message, root, 0L));
+				res.Items.Add(new IngestItem(dir, InputKind.Other, "folder that cannot be opened" + CodeText(ex) + ": " + PlainReason.Of(ex), root, 0L));
 			}
 		}
 		return files;
+	}
+
+	/// <summary>" (locked)" for an exception whose cause has its own message and next step, "" otherwise.</summary>
+	private static string CodeText(Exception ex)
+	{
+		string code = PlainReason.CodeOf(ex);
+		return code.Length > 0 ? " (" + code + ")" : "";
 	}
 
 	public static IngestItem ClassifySafe(string path, string origin, IngestResult? res = null)
@@ -174,14 +186,18 @@ public static class Ingest
 			catch (Exception ex2) when (ex2 is IOException || ex2 is UnauthorizedAccessException || ex2 is NotSupportedException || ex2 is ArgumentException)
 			{
 			}
-			string why = ex is TerraException te ? te.Msg.Text : ex.Message;
-			return new IngestItem(path, InputKind.Other, "file that cannot be read: " + why, origin, length);
+			string why = ex is TerraException te ? te.Msg.Text : PlainReason.Of(ex);
+			return new IngestItem(path, InputKind.Other, "file that cannot be read" + (ex is TerraException ? "" : CodeText(ex)) + ": " + why, origin, length);
 		}
 	}
 
 	public static IngestItem Classify(string path, string origin, IngestResult? res = null)
 	{
 		long length = new FileInfo(path).Length;
+		if (length == 0L)
+		{
+			return new IngestItem(path, InputKind.Other, "file that cannot be read (empty): the file has 0 bytes", origin, 0L);
+		}
 		byte[] array = new byte[512];
 		int num;
 		using (FileStream fileStream = File.OpenRead(path))
@@ -378,6 +394,10 @@ public static class Ingest
 			pointCloudFile.MeasureBoundsIfSuspect();
 			string value = (pointCloudFile.IsCopc ? "COPC" : (pointCloudFile.IsCompressed ? "LAZ" : "LAS"));
 			return new IngestItem(path, InputKind.PointCloud, System.FormattableString.Invariant($"{value} {header.VersionMajor}.{header.VersionMinor} point cloud, format {header.PointFormat}, {header.PointCount:N0} points, extent {pointCloudFile.Bounds.MinX:F0},{pointCloudFile.Bounds.MinY:F0} to {pointCloudFile.Bounds.MaxX:F0},{pointCloudFile.Bounds.MaxY:F0}"), origin, len);
+		}
+		catch (TerraException ex) when (len < 227L)
+		{
+			return new IngestItem(path, InputKind.PointCloud, $"LAS/LAZ point cloud that cannot be read (cut): the file is only {len} bytes, shorter than the header of a LAS file", origin, len);
 		}
 		catch (TerraException ex)
 		{

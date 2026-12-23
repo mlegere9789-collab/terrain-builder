@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace Terra.Core;
 
@@ -19,7 +21,11 @@ public enum DataLineStatus
 	/// <summary>The file cannot be used; the line says why and what to do.</summary>
 	Cannot,
 	/// <summary>The file is not elevation data (an outline map, part of a shapefile, a README ...): skipped with a one-line reason, nothing is wrong.</summary>
-	Skipped
+	Skipped,
+	/// <summary>The check of the file was stopped by the person before it finished (fix round AF).</summary>
+	Stopped,
+	/// <summary>A notice about what was added, not a file: an empty folder, a file that was already in the list, a reading that was stopped (fix round AF).</summary>
+	Notice
 }
 
 /// <summary>One line of the data list: every file or folder the person added has exactly one, with a plain-English status.</summary>
@@ -42,7 +48,7 @@ public sealed record DataLine(string Path, string FileName, DataLineStatus Statu
 
 /// <summary>The counts of the data list. They are computed from the lines, so the status line and the list can never disagree.</summary>
 /// <param name="OfferFindData">True when none of the files is usable data (or waiting for a coordinate system): the wizard offers "Find data for my place..." right beside the sentence.</param>
-public sealed record DataLineSummary(int Total, int Ok, int NeedsCrs, int Cannot, int Skipped, int Checking, int Notes, string Headline, bool OfferFindData = false);
+public sealed record DataLineSummary(int Total, int Ok, int NeedsCrs, int Cannot, int Skipped, int Checking, int Notes, string Headline, bool OfferFindData = false, int Stopped = 0);
 
 /// <summary>
 /// The data list of the wizard (FixZ). The owner added a folder that held only an outline map of LiDAR tiles and was told "11 files cannot be used" while the list stayed empty and the details were blank. The rule now:
@@ -72,10 +78,20 @@ public static class DataLines
 	public static IReadOnlyList<DataLine> Build(IEnumerable<DataFileInfo> files, bool french, IReadOnlyCollection<int>? selectedClasses = null)
 	{
 		bool zeroSelected = selectedClasses != null && selectedClasses.Contains(0);
+		List<DataFileInfo> all = files.ToList();
 		List<DataLine> lines = new List<DataLine>();
-		foreach (DataFileInfo f in files)
+		foreach (DataFileInfo f in all)
 		{
-			lines.Add(One(f, french, zeroSelected));
+			DataLine line = One(f, french, zeroSelected);
+			if (Companion.Applies(f))
+			{
+				string hint = Companion.Hint(f, all, french);
+				if (hint.Length > 0)
+				{
+					line = line with { NextStep = hint };
+				}
+			}
+			lines.Add(line);
 		}
 		return lines;
 	}
@@ -89,7 +105,8 @@ public static class DataLines
 		case DataKind.Skipped:
 		{
 			bool map = f.Reason.StartsWith("tileindex.", StringComparison.Ordinal);
-			string next = f.LidarIndex ? S(fr, "data.skip.lidarindex.next") : (map ? S(fr, "data.skip.tile.next") : "");
+			bool tileLike = map && Regex.IsMatch(f.MapLayer + " " + System.IO.Path.GetFileNameWithoutExtension(f.Path), "tile|index", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+			string next = f.LidarIndex ? S(fr, "data.skip.lidarindex.next") : (tileLike ? S(fr, "data.skip.tile.next") : (map ? S(fr, "data.skip.map.next") : S(fr, "data.skip.next.none")));
 			string skipText = S(fr, "data.ln.skipped", SkipWords(f.Reason, fr));
 			if (map)
 			{
@@ -104,6 +121,10 @@ public static class DataLines
 			return new DataLine(f.Path, name, DataLineStatus.Note, S(fr, "data.ln.sidecar"), "", false);
 		case DataKind.Other:
 			return Cannot(f, name, fr);
+		}
+		if (f.NotChecked && f.Level.Length == 0 && f.Problem.Length == 0)
+		{
+			return new DataLine(f.Path, name, DataLineStatus.Stopped, S(fr, "data.ln.stopped"), S(fr, "data.ln.stopped.next"), false);
 		}
 		if (f.Level.Length == 0 && f.Problem.Length == 0)
 		{
@@ -131,6 +152,10 @@ public static class DataLines
 		{
 			text += "; " + S(fr, "data.ln.note", f.Detail);
 		}
+		if (f.PrjFile.Length > 0)
+		{
+			text += "; " + S(fr, "data.ln.note", S(fr, "data.ln.prj.differs", f.PrjFile, f.PrjCrsName, f.CrsName.Length > 0 ? f.CrsName : f.Crs));
+		}
 		return new DataLine(f.Path, name, DataLineStatus.Ok, text, "", f.CrsNamed);
 	}
 
@@ -141,7 +166,7 @@ public static class DataLines
 		if (reason.Length == 0)
 		{
 			string code = f.Problem.Length > 0 ? f.Problem : (f.Kind == DataKind.Other ? "unrecognised" : "unreadable");
-			if (code != "missing" && code != "nogeo" && code != "unreadable" && code != "unrecognised" && code != "cad.surface" && code != "cad.binary" && code != "shapefile.points" && code != "archive.unopened" && code != "cad.contours" && code != "shapefile.lines3d" && code != "geojson.elevation")
+			if (code != "missing" && code != "nogeo" && code != "unreadable" && code != "unrecognised" && code != "cad.surface" && code != "cad.binary" && code != "shapefile.points" && code != "archive.unopened" && code != "cad.contours" && code != "shapefile.lines3d" && code != "geojson.elevation" && code != "empty" && code != "locked" && code != "denied" && code != "toolong" && code != "cut")
 			{
 				code = "unreadable";
 			}
@@ -177,14 +202,22 @@ public static class DataLines
 	}
 
 	/// <summary>The counts of the lines and the sentence that says them.</summary>
-	public static DataLineSummary Summarise(IReadOnlyList<DataLine> lines, bool fr)
+	public static DataLineSummary Summarise(IReadOnlyList<DataLine> allLines, bool fr)
 	{
+		// notices (an empty folder, a file added twice ...) are not files: they are not counted, and when they are all there is, they are what the sentence says
+		List<DataLine> notices = allLines.Where(l => l.Status == DataLineStatus.Notice).ToList();
+		IReadOnlyList<DataLine> lines = notices.Count == 0 ? allLines : allLines.Where(l => l.Status != DataLineStatus.Notice).ToList();
+		if (lines.Count == 0 && notices.Count > 0)
+		{
+			return new DataLineSummary(0, 0, 0, 0, 0, 0, 0, string.Join(" ", notices.Select(n => n.Text)), OfferFindData: true);
+		}
 		int ok = lines.Count(l => l.Status == DataLineStatus.Ok);
 		int need = lines.Count(l => l.Status == DataLineStatus.NeedsCrs);
 		int cannot = lines.Count(l => l.Status == DataLineStatus.Cannot);
 		int skipped = lines.Count(l => l.Status == DataLineStatus.Skipped);
 		int checking = lines.Count(l => l.Status == DataLineStatus.Checking);
 		int notes = lines.Count(l => l.Status == DataLineStatus.Note);
+		int stopped = lines.Count(l => l.Status == DataLineStatus.Stopped);
 		List<string> parts = new List<string>();
 		if (lines.Count == 0)
 		{
@@ -210,6 +243,10 @@ public static class DataLines
 		{
 			parts.Add(S(fr, skipped == 1 ? "data.sum2.skipped.one" : "data.sum2.skipped.many", skipped));
 		}
+		if (stopped > 0)
+		{
+			parts.Add(S(fr, stopped == 1 ? "data.sum2.stopped.one" : "data.sum2.stopped.many", stopped));
+		}
 		if (parts.Count == 0)
 		{
 			parts.Add(S(fr, "data.sum2.notes", notes));
@@ -226,7 +263,7 @@ public static class DataLines
 			}
 			return new DataLineSummary(lines.Count, ok, need, cannot, skipped, checking, notes, head, OfferFindData: true);
 		}
-		return new DataLineSummary(lines.Count, ok, need, cannot, skipped, checking, notes, string.Join("; ", parts) + ".", OfferFindData: !anyUsable && checking == 0);
+		return new DataLineSummary(lines.Count, ok, need, cannot, skipped, checking, notes, string.Join("; ", parts) + ".", OfferFindData: !anyUsable && checking == 0, Stopped: stopped);
 	}
 
 	/// <summary>
@@ -256,7 +293,7 @@ public static class DataLines
 				list.Add(("A-00", "INFO", l.FileName, l.Text));
 				break;
 			default:
-				list.Add(("A-00", "INFO", l.FileName, l.Text));
+				list.Add(("A-00", "INFO", l.FileName, l.Text + (l.NextStep.Length > 0 ? " " + l.NextStep : "")));
 				break;
 			}
 		}
@@ -287,3 +324,89 @@ public static class DataLines
 
 /// <summary>The files of one coordinate system (FixZ): the system, its name and the files.</summary>
 public sealed record SystemGroup(string Crs, string Name, IReadOnlyList<string> Paths);
+
+/// <summary>
+/// A companion file (world file, .prj, .aux.xml, metadata of a raster) and the data file it goes with (fix round AF). The owner's upload held the metadata of a JPEG 2000 raster and not the raster: the line said
+/// "Skipped: not elevation data (metadata, XML)" and nothing about the missing raster. The hint names the data file and whether it is next to the companion and in the list.
+/// </summary>
+public static class Companion
+{
+	private static readonly string[] DataExtensions = { "tif", "tiff", "jp2", "j2k", "las", "laz", "asc", "xyz", "img", "bil", "hgt", "dem", "e57", "ply", "pcd" };
+
+	private static readonly string[] StemSidecars = { ".tfw", ".tifw", ".jgw", ".j2w", ".jp2w", ".pgw", ".wld", ".prj" };
+
+	/// <summary>True for the files that can have a hint: companion files, and metadata or attribute tables of a raster.</summary>
+	public static bool Applies(DataFileInfo f)
+	{
+		return f.Kind == DataKind.Sidecar || (f.Kind == DataKind.Skipped && (f.Reason == "document.metadata" || f.Reason == "shapefile.part"));
+	}
+
+	/// <summary>The data file the companion goes with: "Lidar.jp2" for "Lidar.jp2.xml", "tile.*" for "tile.tfw"; "" when the name says nothing.</summary>
+	public static string Guess(string path)
+	{
+		string name = System.IO.Path.GetFileName(path);
+		string lower = name.ToLowerInvariant();
+		int best = -1;
+		int bestLength = 0;
+		foreach (string e in DataExtensions)
+		{
+			int at = lower.IndexOf("." + e + ".", StringComparison.Ordinal);
+			if (at > 0 && (best < 0 || at < best))
+			{
+				best = at;
+				bestLength = e.Length + 1;
+			}
+		}
+		if (best > 0)
+		{
+			return name.Substring(0, best + bestLength);
+		}
+		string ext = System.IO.Path.GetExtension(lower);
+		if (StemSidecars.Contains(ext))
+		{
+			return System.IO.Path.GetFileNameWithoutExtension(name) + ".*";
+		}
+		return "";
+	}
+
+	public static string Hint(DataFileInfo f, IReadOnlyList<DataFileInfo> all, bool fr)
+	{
+		string guess = Guess(f.Path);
+		if (guess.Length == 0)
+		{
+			return "";
+		}
+		string dir = System.IO.Path.GetDirectoryName(f.Path) ?? "";
+		bool stem = guess.EndsWith(".*", StringComparison.Ordinal);
+		string found = "";
+		try
+		{
+			if (!stem)
+			{
+				found = File.Exists(System.IO.Path.Combine(dir, guess)) ? guess : "";
+			}
+			else if (Directory.Exists(dir))
+			{
+				string prefix = guess.Substring(0, guess.Length - 1);
+				found = Directory.EnumerateFiles(dir).Select(System.IO.Path.GetFileName).FirstOrDefault(n => n.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && DataExtensions.Contains(System.IO.Path.GetExtension(n).TrimStart('.').ToLowerInvariant())) ?? "";
+			}
+		}
+		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+		{
+			return "";
+		}
+		if (found.Length == 0)
+		{
+			return Fmt(fr, "data.companion.missing", guess);
+		}
+		string foundPath = System.IO.Path.Combine(dir, found);
+		bool listed = all.Any(o => (o.Kind == DataKind.PointCloud || o.Kind == DataKind.Elevation) && PathKey.Same(o.Path, foundPath));
+		return listed ? "" : Fmt(fr, "data.companion.unlisted", found);
+	}
+
+	private static string Fmt(bool fr, string key, string arg)
+	{
+		string text = Localization.Table(fr ? "fr" : "en").TryGetValue(key, out string v) && v.Length > 0 ? v : (Localization.Table("en").TryGetValue(key, out string en) ? en : key);
+		return string.Format(CultureInfo.InvariantCulture, text, arg);
+	}
+}

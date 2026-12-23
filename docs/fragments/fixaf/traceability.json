@@ -1,0 +1,120 @@
+{
+ "rows": [
+  {
+   "id": "FFIXAF-01",
+   "module": "FIX-AF",
+   "feature": "The files of the owner's upload (11 map layers and the sidecars of the JPEG 2000 raster) and the LiDAR fixtures go through the data step: every file has a status, a reason and details",
+   "tests": [
+    "Terra.Tests.FixAF.AfOwnerFilesTests.OwnerSideFiles_WithTheInventedRaster_AddFolder_EveryFileHasStatusReasonAndDetails",
+    "Terra.Tests.FixAF.AfOwnerFilesTests.DeliveryFixtures_Clouds_AddFolder_EveryFileHasStatusReasonAndDetails",
+    "Terra.Tests.FixAF.AfOwnerFilesTests.DeliveryFixtures_NonData_AddFolder_EveryFileHasStatusReasonAndDetails",
+    "Terra.Tests.FixAF.AfOwnerFilesTests.OwnerUpload_AddFiles_OneByOne_EveryFileHasStatusReasonAndDetails",
+    "Terra.Tests.FixAF.AfOwnerFilesTests.OwnerUpload_AddFolder_EveryFileHasStatusReasonAndDetails"
+   ]
+  },
+  {
+   "id": "FFIXAF-02",
+   "module": "FIX-AF",
+   "feature": "A map layer that is not the LiDAR index is no longer called a map of tile outlines; every skipped, refused or waiting file has a next step",
+   "tests": [
+    "Terra.Tests.FixAF.AfMessageTests.AF1_MapLayersThatAreNotTheLidarIndex_AreNotCalledTileOutlines",
+    "Terra.Tests.FixAF.AfMessageTests.AF3_EverySkippedAndRefusedFile_HasANextStep_AndNamesItself"
+   ]
+  },
+  {
+   "id": "FFIXAF-03",
+   "module": "FIX-AF",
+   "feature": "An empty folder and a folder with only unsupported files say so, name the folder or the files and give a next step",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_01_EmptyFolder_SaysSo_NamesTheFolder_AndGivesANextStep",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_02_FolderWithOnlyUnsupportedFiles_EveryFileHasAReasonAndAStep_AndFindDataIsOffered"
+   ]
+  },
+  {
+   "id": "FFIXAF-04",
+   "module": "FIX-AF",
+   "feature": "A zero-byte file, a LAS cut inside its header and a file open in another program say what is wrong in plain English, without raw exception text or paths",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_03_ZeroByteFile_SaysItIsEmpty_NotThatItIsUnknown",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_04_LasCutInsideItsHeader_SaysTheFileWasCutShort",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_05_FileOpenInAnotherProgram_SaysSo_WithoutRawTextOrPath_AndTheRightNextStep",
+    "Terra.Tests.FixAF.AfMessageTests.AF3_PlainReason_NeverReturnsRawExceptionText"
+   ]
+  },
+  {
+   "id": "FFIXAF-05",
+   "module": "FIX-AF",
+   "feature": "A file added twice and an input that is not there any more are said, not dropped in silence",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_06_SameFileAddedTwice_IsNotAddedAgain_AndTheListSaysSo",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_07_InputThatIsNotThereAnyMore_SaysItWasNotFound_NotThatTheFormatIsUnknown"
+   ]
+  },
+  {
+   "id": "FFIXAF-06",
+   "module": "FIX-AF",
+   "feature": "A companion file without its data file names the data file; a .prj that disagrees with the header is reported and the header is used",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_08_CompanionFileWithoutItsDataFile_NamesTheDataFileItBelongsTo",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_09_PrjThatDisagreesWithTheHeader_IsReported_AndTheHeaderIsUsed",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_09b_PrjThatAgreesWithTheHeader_SaysNothing"
+   ]
+  },
+  {
+   "id": "FFIXAF-07",
+   "module": "FIX-AF",
+   "feature": "Mixed coordinate systems, a very long path and non-ASCII names",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_10_MixedCoordinateSystems_AreNamedWithTheirFileCounts",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_11_VeryLongPath_IsListedByItsFileName",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_12_NonAsciiNames_AreShownAsTheyAre"
+   ]
+  },
+  {
+   "id": "FFIXAF-08",
+   "module": "FIX-AF",
+   "feature": "Hundreds of files: the list is rebuilt a few times a second, not once per file; the time of reading 300 files is measured",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_13_Hundreds_OfFiles_AreRead_AndTheListIsRebuiltOnlyAFewTimes",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_13b_Throttle_RefreshesAtMostOncePerInterval_AndAlwaysOnTheLastFile"
+   ]
+  },
+  {
+   "id": "FFIXAF-09",
+   "module": "FIX-AF",
+   "feature": "Cancel in the middle of a listing keeps what was read and says how much; a stopped check is shown as not checked",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_14_CancelInTheMiddleOfListing_KeepsWhatWasRead_AndSaysHowMuch",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_16_AFileWhoseCheckWasStopped_IsNotShownAsCheckingForEver"
+   ]
+  },
+  {
+   "id": "FFIXAF-10",
+   "module": "FIX-AF",
+   "feature": "Add folder states the sub-folder rule in the hint and in the result",
+   "tests": [
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_15_FolderWithSubFolders_StatesTheRuleInItsResult",
+    "Terra.Tests.FixAF.AfEdgeCaseTests.AF2_15b_TheAddFolderButtonAndItsHint_StateTheRecursionRule"
+   ]
+  },
+  {
+   "id": "FFIXAF-11",
+   "module": "FIX-AF",
+   "feature": "Message guards: every key of the data step exists in EN and FR, is not empty or a placeholder; the wizard data step never shows raw exception text",
+   "tests": [
+    "Terra.Tests.FixAF.AfMessageTests.AF3_TheMessageKeysOfTheDataStep_ExistInBothLanguages_AndAreNeitherEmptyNorPlaceholders",
+    "Terra.Tests.FixAF.AfMessageTests.AF3_TheWizardDataStep_NeverShowsRawExceptionText"
+   ]
+  },
+  {
+   "id": "FFIXAF-12",
+   "module": "FIX-AF",
+   "feature": "The round is recorded: docs/FIXAF.md with every finding and the claim table, the owner step CO-105 in both languages, the traceability rows",
+   "tests": [
+    "Terra.Tests.FixAF.AfDocsTests.TheRoundDocumentNamesEveryFindingAndSaysNothingWasRunInRhino",
+    "Terra.Tests.FixAF.AfDocsTests.TheOwnerStepCo105_ExistsInBothLanguages_AsFragments",
+    "Terra.Tests.FixAF.AfDocsTests.TheTraceabilityRowsOfTheRound_NameEveryTestOfTheRound"
+   ]
+  }
+ ]
+}

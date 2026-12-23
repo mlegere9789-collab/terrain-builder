@@ -6,6 +6,15 @@ public sealed record DataFileInfo
 {
 	public string Path { get; init; } = "";
 
+	/// <summary>True when the check of this file was stopped (Esc, Cancel) before it finished: the line says so instead of "Checking..." for ever (fix round AF).</summary>
+	public bool NotChecked { get; init; }
+
+	/// <summary>The name of a .prj file beside this file whose coordinate system differs from the one the file states itself ("" when none or when they agree; fix round AF).</summary>
+	public string PrjFile { get; init; } = "";
+
+	/// <summary>The name of the coordinate system the .prj file of <see cref="PrjFile"/> names.</summary>
+	public string PrjCrsName { get; init; } = "";
+
 
 	public DataKind Kind { get; init; }
 
