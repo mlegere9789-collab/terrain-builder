@@ -101,10 +101,15 @@ internal static class AnyPlaceCli
 			Console.Write(PlaceMatrix.ToMarkdown());
 			return 0;
 		}
+		string nearText = Opt(a, "--near", "");
+		if (nearText.Length > 0)
+		{
+			return PlaceNear(nearText, Opt(a, "--within", "500"));
+		}
 		string text = Text(a, 1, "--side", "--lang", "--crs");
 		if (text.Length == 0)
 		{
-			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place <place or position> [--side 500] [--online] [--pick N] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place matrix");
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place <place or position> [--side 500] [--online] [--pick N] [--crs EPSG:xxxx | --auto] [--lang fr]\n       terra place --near \"lat, lon\" [--within 500] [--lang fr]\n       terra place matrix");
 			return 2;
 		}
 		double side = double.Parse(Opt(a, "--side", "500"), Inv);
@@ -137,6 +142,11 @@ internal static class AnyPlaceCli
 		}
 		PlacePlan plan = PlacePlan.For(fix, side);
 		Console.WriteLine(plan.StatusLine(Localization.French));
+		string nearest = plan.NearestLine(Localization.French);
+		if (nearest.Length > 0)
+		{
+			Console.WriteLine(nearest);
+		}
 		Console.WriteLine(plan.Describe(Localization.French));
 		foreach (Msg w in plan.Warnings)
 		{
@@ -168,6 +178,28 @@ internal static class AnyPlaceCli
 		{
 			Console.WriteLine(GeocoderOptions.AttributionText);
 		}
+		return 0;
+	}
+
+	/// <summary>terra place --near "lat, lon": the populated place nearest to a position, from the offline list ("2.1 km SW of Name, Region"); the position can be typed in any form the place box reads.</summary>
+	private static int PlaceNear(string text, string withinText)
+	{
+		double within;
+		if (!double.TryParse(withinText, NumberStyles.Float, Inv, out within) || within <= 0.0 || within > 20000.0)
+		{
+			Console.Error.WriteLine(CliHelp.UsagePrefix + "terra place --near \"lat, lon\" [--within 500]   (kilometres, 1 to 20000)");
+			return 2;
+		}
+		PlaceFix fix = PlaceParser.Parse(text);
+		NearestPlaceResult r = NearestPlace.Find(fix.Lat, fix.Lon, within);
+		string pos = fix.Lat.ToString("F5", Inv) + ", " + fix.Lon.ToString("F5", Inv);
+		bool french = Localization.French;
+		if (r == null)
+		{
+			Console.WriteLine(pos + " - " + (french ? "aucun lieu habité à moins de " : "no populated place within ") + within.ToString("0.###", Inv) + " km");
+			return 1;
+		}
+		Console.WriteLine(pos + " - " + (french ? "lieu habité le plus proche : " : "nearest place: ") + NearestPlace.Describe(r, french));
 		return 0;
 	}
 

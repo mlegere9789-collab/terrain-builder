@@ -300,12 +300,12 @@ public static class Gazetteer
 		return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z');
 	}
 
-	private static Entry[] Load(string shard, bool cache)
+	private static Entry[] Load(string shard, bool cache, bool fileOrder = false)
 	{
 		Entry[] hit;
 		lock (Gate)
 		{
-			if (Cache.TryGetValue(shard, out hit))
+			if (!fileOrder && Cache.TryGetValue(shard, out hit))
 			{
 				return hit;
 			}
@@ -376,6 +376,46 @@ public static class Gazetteer
 			}
 		}
 	}
+
+	private static readonly Lazy<KeyValuePair<string, int>[]> ShardStarts = new Lazy<KeyValuePair<string, int>[]>(delegate
+	{
+		List<KeyValuePair<string, int>> starts = new List<KeyValuePair<string, int>>();
+		int at = 0;
+		foreach (string shard in StoreOnce.Value.Shards.Keys.OrderBy(k => k, StringComparer.Ordinal))
+		{
+			starts.Add(new KeyValuePair<string, int>(shard, at));
+			at += StoreOnce.Value.Shards[shard].Rows;
+		}
+		return starts.ToArray();
+	});
+
+	/// <summary>The place that <see cref="Enumerate"/> gives at this position (0 is the first): the way the spatial index (placegrid.bin) names a place without repeating it. Reads one shard.</summary>
+	internal static GazetteerPlace PlaceAtOrdinal(int ordinal)
+	{
+		KeyValuePair<string, int>[] starts = ShardStarts.Value;
+		int lo = 0, hi = starts.Length - 1;
+		if (ordinal < 0 || starts.Length == 0 || ordinal >= Count)
+		{
+			throw new ArgumentOutOfRangeException(nameof(ordinal));
+		}
+		while (lo < hi)
+		{
+			int mid = (lo + hi + 1) >> 1;
+			if (starts[mid].Value <= ordinal)
+			{
+				lo = mid;
+			}
+			else
+			{
+				hi = mid - 1;
+			}
+		}
+		Entry[] rows = Load(starts[lo].Key, false, true);
+		return rows[ordinal - starts[lo].Value].Place;
+	}
+
+	/// <summary>The number of rows <see cref="Enumerate"/> gives (the sum of the rows of the shards; it is <see cref="Count"/>).</summary>
+	internal static int EnumeratedRows => StoreOnce.Value.Shards.Values.Sum(s => s.Rows);
 
 	/// <summary>All places with this name, the most populous first (a place without a population after the ones that have one, a larger kind of place before a smaller), optionally restricted to one country.</summary>
 	public static IReadOnlyList<GazetteerPlace> Find(string name, string iso2 = null)

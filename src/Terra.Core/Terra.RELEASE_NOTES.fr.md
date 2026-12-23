@@ -1,5 +1,11 @@
 # Notes de version
 
+## 1.0.2 : Le lieu habité le plus proche, plus de villages, plus de codes postaux (tour AD)
+
+- **Le lieu habité le plus proche.** Une position que vous tapez (coordonnées, UTM, MGRS, code Plus, lien de carte) reçoit le lieu habité le plus proche, hors ligne : `Lieu habité le plus proche : à 2,1 km au SO de Rutland, Massachusetts` dans la zone *Où ?*, dans `TerrainLocate` et avec `terra place --near "42.37, -71.95"`. Le plus proche par la distance, jamais par la taille.
+- **Environ 2 millions de villages de plus.** Les villages de GeoNames de moins de 500 habitants (d'après les enregistrements de Who's On First, CC BY 4.0) sont dans la liste, sauf pour les États-Unis, le Canada, l'Australie et le Royaume-Uni : la liste compte environ 7,4 millions de lieux. `docs/PLACES_COVERAGE.md` donne les nombres de chaque pays, les hôtes joints et refusés, et dit que la liste n'est pas complète.
+- **Codes postaux de six pays de plus** : Israël, Arabie saoudite, Égypte, Nigeria, Koweït et Malte (d'après les lieux d'Overture Maps, justes à un quartier près) : 128 pays en tout.
+
 ## 1.0.2: JPEG 2000 elevation rasters
 
 - **JPEG 2000 (JP2, J2K) elevation rasters work.** Agencies deliver elevation as JPEG 2000 (for example a statewide LiDAR raster of several gigabytes with its `.aux.xml`, `.xml`, `.vat.dbf` and layer files). A decoder written for the standard (ISO/IEC 15444-1) now runs inside the plug-in, with no extra program and no native code: only the part of the file that your area needs is read, so a raster of billions of cells works with an area of a few hundred metres, and with no area it is read as a low-detail overview and the audit says so.
@@ -8,7 +14,7 @@
 ## 1.0.2 : la zone Où ? comprend ce que vous tapez, codes postaux, exemples synthétiques seulement
 
 - **La zone Où ?** Tapez une ville avec son État, sa province, sa nation ou son pays, sans souci de casse ni d'espaces : `boston, ma`, `Portland, OR` contre `Portland, ME`, `toronto, on`, `sydney nsw`, `cambridge, england`. Un nom que plusieurs lieux partagent n'est jamais deviné : une courte liste (huit au plus, les plus peuplés d'abord) demande lequel, et un clic l'utilise. La liste de lieux est passée d'environ 360 à environ 5 millions (GeoNames, CC BY 4.0).
-- **Codes postaux.** Tapez un code postal, avec ou sans son pays (`02139 US`, `SW1A 1AA`, `M5V 3L9`, `1012 AB`) : 122 pays sont compris hors ligne (GeoNames, CC BY 4.0 ; `docs/POSTAL_COVERAGE.md` dit lesquels et avec quelle précision). Un numéro que plusieurs pays utilisent est montré avec les pays qu'il peut être, à choisir.
+- **Codes postaux.** Tapez un code postal, avec ou sans son pays (`02139 US`, `SW1A 1AA`, `M5V 3L9`, `1012 AB`) : 128 pays sont compris hors ligne (GeoNames, CC BY 4.0 ; `docs/POSTAL_COVERAGE.md` dit lesquels et avec quelle précision). Un numéro que plusieurs pays utilisent est montré avec les pays qu'il peut être, à choisir.
 - **Réponses plus courtes.** Ce que la zone ne trouve pas tient en une ligne qui dit quoi essayer. Le panneau a des blocs clairs et des textes courts.
 - **Exemples.** Le tutoriel ne propose plus que les deux exemples inventés (synthétiques), et `terra sample` n'écrit que des données inventées ; aucun exemple réel n'est livré.
 

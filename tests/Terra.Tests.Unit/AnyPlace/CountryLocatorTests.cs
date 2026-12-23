@@ -40,9 +40,10 @@ public class CountryLocatorTests
 
 	private static bool NearOwnCountry(GazetteerPlace p, string[] same)
 	{
-		foreach (double dLat in new[] { -0.15, 0.0, 0.15 })
+		// the outlines (1:50m, quantised) have no small islands and place a border village up to a few kilometres off: the places of the list (7 million since round AD) are held to within 0.3 degree of their own country
+		foreach (double dLat in new[] { -0.3, -0.15, 0.0, 0.15, 0.3 })
 		{
-			foreach (double dLon in new[] { -0.15, 0.0, 0.15 })
+			foreach (double dLon in new[] { -0.3, -0.15, 0.0, 0.15, 0.3 })
 			{
 				if (same.Contains(CountryLocator.Locate(p.Lat + dLat, p.Lon + dLon)))
 				{
@@ -124,6 +125,10 @@ public class CountryLocatorTests
 			if (p.Iso2 == "IL") { same = new[] { "IL", "PS" }; }
 			if (p.Iso2 == "AU") { same = new[] { "AU", "PG" }; }   // the islands of Torres Strait
 			if (p.Iso2 == "OM") { same = new[] { "OM", "AE" }; }   // Musandam
+			// round AD (7 million places): small islands that the 1:50m outlines leave out and a border that is a claim, which the sample of the list now reaches
+			if (p.Iso2 == "PH") { same = new[] { "PH", "MY" }; }   // the Sulu islands off Sabah
+			if (p.Iso2 == "GR") { same = new[] { "GR", "TR" }; }   // the islands of the eastern Aegean
+			if (p.Iso2 == "SS") { same = new[] { "SS", "SD", "ET", "KE", "UG", "CD", "CF" }; }   // the Ilemi triangle, Kafia Kingi and the other lines of the border of South Sudan that are claimed
 			if (p.Iso2.StartsWith("X", StringComparison.Ordinal) && p.Iso2 != "XK")
 			{
 				continue; // a code of a disputed or special area that the data source gives, with no outline of its own: any country's outline is right
@@ -132,7 +137,7 @@ public class CountryLocatorTests
 			{
 				continue; // on a disputed or shared border: either side is right
 			}
-			// the outlines are quantised to about 1 km: a town on a border (Sault Ste. Marie, Windsor, Detroit) or on a coast may fall on the other side; it must be within 0.15 degrees of its own country
+			// the outlines are quantised to about 1 km: a town on a border (Sault Ste. Marie, Windsor, Detroit) or on a coast may fall on the other side; it must be within 0.3 degrees of its own country
 			bool near = same.Contains(iso) || iso == "" || NearOwnCountry(p, same);
 			if (!near)
 			{

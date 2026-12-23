@@ -216,7 +216,7 @@ internal static class FixYPostalCases
 		yield return new object[] { "00000" };
 		yield return new object[] { "99999 de" };
 		yield return new object[] { "12345 xx" };
-		yield return new object[] { "6100000 il" };
+		yield return new object[] { "6100000 ae" };
 		yield return new object[] { "ZZ9 9ZZ" };
 		yield return new object[] { "100-0001 us" };
 	}

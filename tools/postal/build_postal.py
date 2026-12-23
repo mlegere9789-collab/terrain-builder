@@ -53,7 +53,7 @@ def main():
             if l.strip() and not l.startswith("#"):
                 h, n = l.split()
                 sources[n] = h
-    lines, report, rec = [], [], []
+    blocks, report, rec = {}, [], []
     for path in sorted(glob.glob(os.path.join(folder, "??.zip"))):
         cc = os.path.basename(path)[:2]
         if cc in SKIP:
@@ -93,6 +93,7 @@ def main():
             groups[k[:key_len]].extend(v)
         topmasks = [m for m, _ in masks.most_common(3)]
         sepok = sorted(p for p, n in sepset.items() if n >= max(1, len(rows) // 20))
+        lines = blocks.setdefault(cc, [])
         lines.append("#%s|%d|%d|%s|%s|%d" % (cc, key_len, full_len, ",".join(topmasks), ",".join(str(p) for p in sepok), len(groups)))
         for k in sorted(groups):
             v = groups[k]
@@ -101,6 +102,30 @@ def main():
             place = v[0]["place"].replace("|", " ").strip()[:28]
             lines.append("%s|%s|%.3f|%.3f|%s|%s" % (cc, k, lat, lon, place, v[0]["state_code"].replace("|", " ")))
         report.append((cc, len(keys), key_len, full_len, len(groups)))
+    # Countries that the GeoNames data lacks (lane AD, AD-3): the postal codes carried by the places of Overture Maps (tools/postal/read_overture_postcodes.py; each code is the centre of the
+    # places that carry it, at least three of them; the licences of the records are CDLA-Permissive-2.0, Apache-2.0 and CC0-1.0). MT is written with a space after the third letter ("ATD 1400").
+    overture_cc = set()
+    extra = os.path.join(HERE, "overture_postcodes.tsv")
+    if os.path.exists(extra):
+        by = collections.defaultdict(list)
+        for l in open(extra, encoding="utf-8"):
+            if l.startswith("#") or not l.strip():
+                continue
+            cc, code, lat, lon, n, place = l.rstrip("\n").split("|")
+            by[cc].append((code, float(lat), float(lon), place.replace("|", " ").strip()[:28]))
+        for cc, rows_ in sorted(by.items()):
+            assert cc not in blocks, cc
+            masks = collections.Counter(mask(c[0]) for c in rows_)
+            full = max(masks.items(), key=lambda kv: (kv[1], len(kv[0])))[0]
+            seps_ = "3" if cc == "MT" else ""
+            lines = blocks.setdefault(cc, [])
+            lines.append("#%s|%d|%d|%s|%s|%d" % (cc, len(full), len(full), ",".join(m for m, _ in masks.most_common(3)), seps_, len(rows_)))
+            for code, lat, lon, place in sorted(rows_):
+                lines.append("%s|%s|%.3f|%.3f|%s|" % (cc, code, lat, lon, place))
+            report.append((cc, len(rows_), len(full), len(full), len(rows_)))
+            overture_cc.add(cc)
+    report.sort()
+    lines = [l for cc in sorted(blocks) for l in blocks[cc]]
     txt = "\n".join(lines) + "\n"
     out = os.path.join(HERE, "..", "..", "src", "Terra.AnyPlace", "Data", "postal.txt.gz")
     with open(out, "wb") as f:
@@ -119,10 +144,13 @@ def main():
           "**Precision** says what the table keeps: *every code* is one row per postal code; *the first N of M characters* means the table is too large to bundle whole, so the codes that start with the same N characters share one row (the centre of that area). The United Kingdom and Ireland are the outward part (`SW1A`, `D02`), Canada the first three characters (`M5V`), the Netherlands the four digits: that is what the free GeoNames data holds, and a typed full code is looked up by that part.", "",
           "| Country | Postal codes (distinct) | Precision | Rows bundled |", "|---|---|---|---|"]
     for cc, n, kl, fl, g in report:
-        md.append("| %s (%s) | %d | %s | %d |" % (names.get(cc, cc), cc, n, "every code" if kl >= fl else "the first %d of %d characters" % (kl, fl), g))
+        md.append("| %s (%s) | %d | %s | %d |" % (names.get(cc, cc), cc, n, ("every code" if kl >= fl else "the first %d of %d characters" % (kl, fl)) + (" (Overture Maps places: the centre of the places that carry the code)" if cc in overture_cc else ""), g))
     missing = sorted(names[c] + " (" + c + ")" for c in names if c not in have)
-    md += ["", "## Countries with no postal data bundled", "",
-           "The GeoNames postal-code data has no file for these countries (or, for the United Arab Emirates, which has no postal-code system, only place names), so a code typed for them is not understood offline: " + ", ".join(missing) + ".", "",
+    ov_names = ", ".join(names.get(c, c) + " (" + c + ")" for c in sorted(overture_cc))
+    md += ["", "## Codes that do not come from GeoNames", "",
+           "The GeoNames data has no usable rows for " + (ov_names or "none") + ". Their codes are read from the places of Overture Maps (theme places, release 2026-12-16.0, https://docs.overturemaps.org/; the records carry the licences CDLA-Permissive-2.0 (Meta), Apache-2.0 and CC0-1.0, which `tools/postal/read_overture_postcodes.py` checks record by record): a code is kept when at least three places carry it, its position is the median of their positions (places more than 25 km from it are left out), its place name the most frequent locality of those places, and codes that are one character repeated (`00000`) or all zeros are left out. These codes are therefore as exact as the addresses that the places carry: good to a district, not to a house, and a code that no three places carry is missing. Credit: \"Postal codes: GeoNames (CC BY 4.0), Overture Maps Foundation (CDLA-Permissive-2.0, Apache-2.0, CC0-1.0)\".", "",
+           "## Countries with no postal data bundled", "",
+           "Neither the GeoNames postal-code data nor the places of Overture Maps give a usable table for these countries (the United Arab Emirates and Qatar have no postal-code system, and the places of the others carry too few codes), so a code typed for them is not understood offline: " + ", ".join(missing) + ".", "",
            "Typing the country with the code (`1234 AB nl`, `02139 us`, `us 02139`, `02139, USA`) picks the country; without it a code that several countries use is shown with the countries it fits, to choose from.", ""]
     open(os.path.join(HERE, "..", "..", "docs", "POSTAL_COVERAGE.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md))
     print(len(report), "countries,", sum(r[4] for r in report), "keys,", len(txt), "bytes of text,", os.path.getsize(out), "bytes compressed")

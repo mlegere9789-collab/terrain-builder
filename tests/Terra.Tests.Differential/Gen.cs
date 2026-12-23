@@ -12,6 +12,19 @@ public sealed class Gen
     readonly Random _r;
     public Gen(int seed) { _r = new Random(seed); }
 
+    /// <summary>Every disposable object this generator made (a FileStream among them): released by <see cref="DisposeAll"/> when the call that used it is over. A handle left open by one call
+    /// made the next call's attempt on the same file fail (a sharing violation), which changed which constructor was chosen and so the arguments generated: the orig and new calls of one
+    /// method then received different arguments (AD-4: Terra.IO.RasterByteSource.get_Length, the file "a.tif" for one side and "EPSG:4326" for the other).</summary>
+    readonly List<IDisposable> _created = new();
+
+    public void DisposeAll()
+    {
+        for (int i = _created.Count - 1; i >= 0; i--) { try { _created[i].Dispose(); } catch { } }
+        _created.Clear();
+    }
+
+    public void Track(object o) { if (o is IDisposable d && !_created.Contains(d)) _created.Add(d); }
+
     static readonly int[] Ints = { 0, 1, 2, 3, 4, 7, -1, 10, 64, 5, 0, 1, 2, 100 };
     static readonly double[] Doubles = { 0, 1, -1, 0.5, 2.5, 1e-9, 1e-7, 100, -273.15, 1059242.0, 6305757.0, 45.0, 90.0, 180.0, 2.5e5, 0.1, 1234.5678, 3.14159265358979, double.NaN, double.PositiveInfinity, -0.0, 6378137.0, 1e12 };
     static readonly string[] Strings = { "", "a", "abc", "EPSG:2154", "EPSG:4326", "EPSG:27572", "EPSG:5720", "1.5", "-3", "Terrain", "fr", "en", "FR", "1059_6306", "x,y,z", "WGS 84", "éàü", "a b  c", "0", "true", "Surface.Mode=ExactGrid", "Lambert-93", "NTF (Paris)", "RGF93", "#ff0000", "m", "ft", "OBJ", "{\"a\":1}", "[1,2,3]", "a.tif", "PROJCS[\"x\",GEOGCS[\"y\"]]", "N 48° 51' 24\"", "10 m", "1e3" };
@@ -121,7 +134,9 @@ public sealed class Gen
             try
             {
                 var args = ps.Select(p => Make(p.ParameterType, depth + 1)).ToArray();
-                return c.Invoke(args);
+                var made = c.Invoke(args);
+                Track(made);
+                return made;
             }
             catch (Unsupported) { continue; }
             catch (TargetInvocationException) { continue; }

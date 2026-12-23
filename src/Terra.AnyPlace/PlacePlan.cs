@@ -125,6 +125,32 @@ public sealed class PlacePlan
 		return name + code + " - " + pos + " - " + (french ? "fuseau de carte " : "map zone ") + AutoCrs.Epsg + " (" + AutoCrs.Label + ")";
 	}
 
+	/// <summary>
+	/// "Nearest place: 2.1 km SW of Name, Region" for a position that was typed (coordinates, UTM, MGRS, plus code, map link), from the offline list; "" for a place that was found by its name or its
+	/// postal code (it is a place already). When no populated place lies within <see cref="NearestPlace.DefaultMaxKm"/> the line says so.
+	/// </summary>
+	public string NearestLine(bool french)
+	{
+		return NearestPlace.IsTypedPosition(Place.Kind) ? NearestLineAt(Place.Lat, Place.Lon, french) : "";
+	}
+
+	/// <summary>The same line for the centre of the area (what <see cref="Area"/> was made around, or any other area), whatever the place was typed as.</summary>
+	public string AreaNearestLine(bool french)
+	{
+		return NearestLineAt(Area.CenterLat, Area.CenterLon, french);
+	}
+
+	public static string NearestLineAt(double lat, double lon, bool french)
+	{
+		NearestPlaceResult r = NearestPlace.Find(lat, lon);
+		string head = french ? "Lieu habité le plus proche : " : "Nearest place: ";
+		if (r == null)
+		{
+			return head + (french ? "aucun à moins de " : "none within ") + NearestPlace.DefaultMaxKm.ToString("0", CultureInfo.InvariantCulture) + " km";
+		}
+		return head + NearestPlace.Describe(r, french);
+	}
+
 	/// <summary>The one short line the panel shows under the status line: how many providers are listed for the place, by kind. The names are in the provider list (Find data).</summary>
 	public string Summary(bool french)
 	{

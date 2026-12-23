@@ -8966,6 +8966,82 @@
    ]
   },
   {
+   "id": "FFIXAD-01",
+   "module": "FIX-AD",
+   "feature": "AD-1: fifty more small towns of twenty-five countries, each resolved from a plain typed name with its qualifier and checked against the GeoNames rows (tolerance 3 km)",
+   "tests": [
+    "Terra.Tests.FixAD.FixADTownTests.ATownTypedWithItsStateOrCountryResolvesToItsGeoNamesPositionOrIsOneClickInTheList",
+    "Terra.Tests.FixAD.FixADTownTests.MostTownsTypedWithTheirQualifierResolveAtOnceNotAsAList",
+    "Terra.Tests.FixAD.FixADTownTests.TheCasesAreFiftyTownsOfAtLeastTwentyFiveCountriesAndNoneIsOneOfTheEarlierVillageCases"
+   ]
+  },
+  {
+   "id": "FFIXAD-02",
+   "module": "FIX-AD",
+   "feature": "AD-2: the populated place nearest to a point, offline, from the spatial index placegrid.bin, equal to the brute-force nearest of every row of the list for 45 points (poles, antimeridian, sea, desert)",
+   "tests": [
+    "Terra.Tests.FixAD.FixADNearestTests.TheNearestPlaceOf45PointsIsTheNearestOfEveryRowOfTheList",
+    "Terra.Tests.FixAD.FixADNearestTests.TheIndexIsMadeFromTheListThatIsBundled",
+    "Terra.Tests.FixAD.FixADNearestTests.ALongerReachFindsAPlaceWhereTheDefaultOneFindsNone_AndLongitudeWrapsAround",
+    "Terra.Tests.FixAD.FixADNearestTests.APlaceIsItsOwnNearestPlace",
+    "Terra.Tests.FixAD.FixADNearestTests.TheFirstAnswerIsQuickAndTheNextOnesAreFaster"
+   ]
+  },
+  {
+   "id": "FFIXAD-03",
+   "module": "FIX-AD",
+   "feature": "AD-2: the nearest place is said as \"2.1 km SW of Rutland, Massachusetts\" (distance, direction of the point seen from the place, place), in English and French",
+   "tests": [
+    "Terra.Tests.FixAD.FixADNearestTests.TheLineSaysTheDistanceTheDirectionAndThePlace_InEnglishAndInFrench",
+    "Terra.Tests.FixAD.FixADNearestTests.TheCompassPointIsTheNearestOfEight",
+    "Terra.Tests.FixAD.FixADNearestTests.TheDirectionIsThatOfThePointSeenFromThePlace",
+    "Terra.Tests.FixAD.FixADNearestTests.TheDistanceIsSaidTheWayAPersonSaysIt"
+   ]
+  },
+  {
+   "id": "FFIXAD-04",
+   "module": "FIX-AD",
+   "feature": "AD-2: a typed position gets the nearest place in the Where? box status line (and for the centre of the area), in TerrainLocate and in terra place --near \"lat, lon\"; a name or a postal code does not",
+   "tests": [
+    "Terra.Tests.FixAD.FixADNearestTests.ATypedPositionGetsTheNearestPlaceInTheStatusLines_ANameDoesNot",
+    "Terra.Tests.FixAD.FixADNearestTests.TheCommandLineNamesTheNearestPlaceOfAPosition",
+    "Terra.Tests.FixAD.FixADNearestTests.TheBoxTheLocateCommandAndTheCommandLineUseTheLine"
+   ]
+  },
+  {
+   "id": "FFIXAD-05",
+   "module": "FIX-AD",
+   "feature": "AD-3: the villages of GeoNames that Who's On First carries are in the list for the countries where OpenStreetMap is thin; the coverage document states the numbers per country, the hosts reached and the hosts refused, and that it is not complete",
+   "tests": [
+    "Terra.Tests.FixAD.FixADWofTests.AVillageOfGeoNamesTypedWithItsCountryIsInTheListAtItsPosition",
+    "Terra.Tests.FixAD.FixADWofTests.TheCoverageDocumentHasTheWhosOnFirstColumnAndItsNumbersAreTheFilesNumbers",
+    "Terra.Tests.FixAD.FixADWofTests.TheDocumentListsTheHostsThatWereReachedAndTheOnesThatWereRefused_AndSaysItIsNotComplete",
+    "Terra.Tests.FixAD.FixADWofTests.TheCasesAreFiftyVillagesOfTwentyFiveCountries"
+   ]
+  },
+  {
+   "id": "FFIXAD-06",
+   "module": "FIX-AD",
+   "feature": "AD-3: postal codes of Israel, Saudi Arabia, Egypt, Nigeria, Kuwait and Malta from the places of Overture Maps (permissive licences checked record by record), resolved offline",
+   "tests": [
+    "Terra.Tests.FixAD.FixADPostalTests.ACodeTypedWithItsCountryResolvesToTheCentreOfItsPlaces_ForEveryCountryOfTheFile",
+    "Terra.Tests.FixAD.FixADPostalTests.AMalteseCodeNeedsNoCountryWordBecauseItsShapeTellsTheCountry",
+    "Terra.Tests.FixAD.FixADPostalTests.EveryCountryOfTheFileIsInTheTableWithAllItsCodes",
+    "Terra.Tests.FixAD.FixADPostalTests.TheSourceFileStatesItsReleaseAndOnlyPermissiveLicences",
+    "Terra.Tests.FixAD.FixADPostalTests.TheCoverageDocumentNamesTheSixCountriesAndTheirSource"
+   ]
+  },
+  {
+   "id": "FFIXAD-07",
+   "module": "FIX-AD",
+   "feature": "AD-4: the differential harness is deterministic: every call releases the disposable objects it made, and each fuzz run has its own working folder (the fuzz difference of Terra.IO.RasterByteSource.get_Length on the pure tag was the harness)",
+   "tests": [
+    "Terra.Tests.FixAD.FixADHarnessTests.EveryCallReleasesTheDisposableObjectsItMade",
+    "Terra.Tests.FixAD.FixADHarnessTests.EveryFuzzRunHasItsOwnWorkingFolder",
+    "Terra.Tests.FixAD.FixADHarnessTests.TheDeterminismTestsAreInTheDifferentialProject"
+   ]
+  },
+  {
    "id": "FFIXAC-01",
    "module": "FIX-AC",
    "feature": "A precinct with very many code-blocks (a JPEG 2000 file written without precinct sizes has one per resolution) is parsed with a compact state of 3.3 bytes per code-block instead of an object per block: every fixture of the manifest and the walked fixtures give the same samples (and damaged or cut files give only clean failures) through the compact state as through the ordinary state, and a synthetic file gives the same windows whether it is coded with or without precincts",

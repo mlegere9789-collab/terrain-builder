@@ -48,7 +48,7 @@ internal static class CliHelp
 		new CliVerb("rampcheck", "draw", new[] { "terra rampcheck job.terrajob [--ramp name | --ramp-json file] [--classes N] [--zmin m] [--zmax m] [--json [file]] [--svg [file]]" }),
 		new CliVerb("style", "draw", new[] { "terra style list", "terra style export <name> <file.terrastyle>", "terra style validate <file.terrastyle>", "terra style apply <file.terrastyle> <job.terrajob>" }),
 		new CliVerb("underbuilding", "draw", new[] { "terra underbuilding job.terrajob [options]   ({cli.note.underbuilding})" }),
-		new CliVerb("place", "place", new[] { "terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang en|fr]", "terra place matrix" }),
+		new CliVerb("place", "place", new[] { "terra place <place or position> [--side 500] [--online] [--crs EPSG:xxxx | --auto] [--lang en|fr]", "terra place --near \"lat, lon\" [--within 500]   (the populated place nearest to a position, offline)", "terra place matrix" }),
 		new CliVerb("providers", "place", new[] { "terra providers [--country XX] [--kind lidar|elevation|buildings|imagery] [--json]", "terra providers --near <place or position> [--side 500]   (the list for that place: the state or territory first, then the country, then world-wide)" }),
 		new CliVerb("tiles", "place", new[] { "terra tiles <place or position> --provider <id> [--side 500] [--online] [--download --folder dir] [--out tiles.json] [--cache dir]" }),
 		new CliVerb("lookup", "place", new[] { "terra lookup <position> [--size 100] [--job job.terrajob]", "terra lookup --place \"Valparaiso, Chile\" --online [--pick N]   ({cli.note.lookup})" }),
