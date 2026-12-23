@@ -1,6 +1,6 @@
 # Fix round AG: owner guides and install steps (docs lane)
 
-Branch `fixag`, from master `f9c0b0f`. This round changes the guides the owner works from, the plan matrix page and the guards that read them. No product code changed. Rhino and Windows were never run for any of it: everything the guides ask the owner to do in Rhino is **compiled, not run** until the owner runs it. Logs are in `/home/user/status/fixag-logs/`.
+Branch `fixag`, from master `f9c0b0f`. This round changes the guides the owner works from, the plan matrix page and the guards that read them. No product code changed. Rhino and Windows were never run for any of it: everything the guides ask the owner to do in Rhino is **compiled, not run** until the owner runs it. Logs are in `status/fixag-logs/`.
 
 ## Items
 
@@ -18,9 +18,9 @@ Branch `fixag`, from master `f9c0b0f`. This round changes the guides the owner w
 
 | Claim | Evidence |
 |---|---|
-| Before the change the generator check failed on master | `/home/user/status/fixag-logs/red_gen_check_master.log` ("OUT OF DATE", exit 1) |
-| Before the change the 8 new guards failed (8 of 8) | `/home/user/status/fixag-logs/red_agdocs.log` |
-| After the guide text was added, the old guard `StartHereTests.TheGuideShowsNoSourceFileNamesInternalTagsPlanReferencesOrUnverifiedNumbers` failed on the version numbers of part 4.9 | `/home/user/status/fixag-logs/mid_docs.log` |
+| Before the change the generator check failed on master | `status/fixag-logs/red_gen_check_master.log` ("OUT OF DATE", exit 1) |
+| Before the change the 8 new guards failed (8 of 8) | `status/fixag-logs/red_agdocs.log` |
+| After the guide text was added, the old guard `StartHereTests.TheGuideShowsNoSourceFileNamesInternalTagsPlanReferencesOrUnverifiedNumbers` failed on the version numbers of part 4.9 | `status/fixag-logs/mid_docs.log` |
 | After the change the doc guards pass | see "Results" below |
 
 ## Not done and limits
@@ -35,9 +35,9 @@ Branch `fixag`, from master `f9c0b0f`. This round changes the guides the owner w
 
 | What | Result | Log |
 |---|---|---|
-| Doc guards (AgDocsTests, all of `Ux`, AfDocsTests, the plan matrix gates, tutorial, FixAC, Jp2 docs, FixYShip) | 171 passed, 0 failed | `/home/user/status/fixag-logs/green1_docs.log` |
+| Doc guards (AgDocsTests, all of `Ux`, AfDocsTests, the plan matrix gates, tutorial, FixAC, Jp2 docs, FixYShip) | 171 passed, 0 failed | `status/fixag-logs/green1_docs.log` |
 | `scripts/gen_plan_traceability.py --check` | up to date | run in the clone after the change |
-| `scripts/preflight.sh` | PREFLIGHT GREEN (the guard classes: 0 failed). Its two NOTE lines are the edits of the two shared traceability files, explained above; it found no smell line. | `/home/user/status/fixag-logs/preflight.log` |
+| `scripts/preflight.sh` | PREFLIGHT GREEN (the guard classes: 0 failed). Its two NOTE lines are the edits of the two shared traceability files, explained above; it found no smell line. | `status/fixag-logs/preflight.log` |
 | Master merged | master `f9c0b0f` is still the head of master: nothing to merge | `git merge` said "Already up to date" |
 
 The full unit suite, net48 and the differential suite were not run (coordinator, at the integration gate).

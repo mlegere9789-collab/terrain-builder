@@ -22,7 +22,7 @@ public class HarnessDeterminism
         return d;
     }
 
-    [Fact]
+    [DiffFact]
     public void WithoutReleasingTheHandles_TheSecondCallOfASeedCanGetOtherArguments_TheHazardThatWasFixed()
     {
         var old = Directory.GetCurrentDirectory(); var d = Work(); Directory.SetCurrentDirectory(d);
@@ -42,7 +42,7 @@ public class HarnessDeterminism
         finally { Directory.SetCurrentDirectory(old); try { Directory.Delete(d, true); } catch { } }
     }
 
-    [Fact]
+    [DiffFact]
     public void WhenEachCallReleasesWhatItMade_EveryCallOfASeedGetsTheSameArguments()
     {
         var old = Directory.GetCurrentDirectory(); var d = Work(); Directory.SetCurrentDirectory(d);
@@ -59,7 +59,7 @@ public class HarnessDeterminism
         finally { Directory.SetCurrentDirectory(old); try { Directory.Delete(d, true); } catch { } }
     }
 
-    [Fact]
+    [DiffFact]
     public void TheWorkingFolderOfAFuzzRunIsTheProcessesOwn_AndAFolderOfAGoneProcessIsRemoved()
     {
         var mine = FuzzFolder.For("Terra.IO", Environment.ProcessId);

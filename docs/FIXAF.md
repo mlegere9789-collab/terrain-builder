@@ -17,7 +17,7 @@ The owner's upload held (under `/root/.claude/uploads`): a zip of **11 DXF map l
 | Clouds fixtures (LAS/LAZ, with and without a coordinate system) | 26 | 7 Ok, 18 NeedsCrs, 1 Cannot (all points unclassified), each with a next step where one is needed; none without status, reason or details | unchanged (the test passed before and after: a regression guard) |
 | `nondata` fixtures (README, shapefile parts, KML, GeoJSON ...) | 11 | no empty status, reason or details | same; skipped files now have a next step |
 
-Per-file tables (status, reason, next step, details): `/home/user/status/fixaf-logs/dump_before/af1_*.txt` and `dump_after/af1_*.txt`. No file of the owner's upload had *no* status, an empty reason or empty details; the owner's real complaints were reproduced only as the wrong and missing advice above, and as the intake problems below (AF-03 to AF-09), which are where files were dropped without a word.
+Per-file tables (status, reason, next step, details): `status/fixaf-logs/dump_before/af1_*.txt` and `dump_after/af1_*.txt`. No file of the owner's upload had *no* status, an empty reason or empty details; the owner's real complaints were reproduced only as the wrong and missing advice above, and as the intake problems below (AF-03 to AF-09), which are where files were dropped without a word.
 
 ## Findings
 
@@ -47,11 +47,11 @@ Kept as they were and tested (no change needed): mixed coordinate systems in one
 
 | Claim | Log or place |
 |---|---|
-| Failing first: 24 of the 33 round tests failed on the stub of the old behaviour (the stub is commit `022ef99`; the old wizard logic was extracted unchanged into `DataIntake` with no notices; the tests for wording, zero-byte, locked, cut files, the wizard source scan and the string keys failed on the real old code); 9 passed (regression guards) | `/home/user/status/fixaf-logs/t1_af_before.log` |
-| After the change: all 33 round tests passed except the 3 fixed afterwards (.prj comparison by names, an over-strict check of an informational notice) | `/home/user/status/fixaf-logs/t1_af_after1.log` |
-| After the change: round tests, FixZ, FixAC, Global, Traceability, Strings, Neutrality: 322 passed, 2 failed (traceability rows, provenance rows of the new test data) | `/home/user/status/fixaf-logs/t1_af_after2.log` |
-| Final T1 run | `/home/user/status/fixaf-logs/t1_af_final.log` |
-| Preflight | `/home/user/status/fixaf-logs/preflight.log` |
+| Failing first: 24 of the 33 round tests failed on the stub of the old behaviour (the stub is commit `022ef99`; the old wizard logic was extracted unchanged into `DataIntake` with no notices; the tests for wording, zero-byte, locked, cut files, the wizard source scan and the string keys failed on the real old code); 9 passed (regression guards) | `status/fixaf-logs/t1_af_before.log` |
+| After the change: all 33 round tests passed except the 3 fixed afterwards (.prj comparison by names, an over-strict check of an informational notice) | `status/fixaf-logs/t1_af_after1.log` |
+| After the change: round tests, FixZ, FixAC, Global, Traceability, Strings, Neutrality: 322 passed, 2 failed (traceability rows, provenance rows of the new test data) | `status/fixaf-logs/t1_af_after2.log` |
+| Final T1 run | `status/fixaf-logs/t1_af_final.log` |
+| Preflight | `status/fixaf-logs/preflight.log` |
 | Rhino and the wizard window | **compiled, not run** (owner step CO-105) |
 
 ## Intended differences against fix round Z

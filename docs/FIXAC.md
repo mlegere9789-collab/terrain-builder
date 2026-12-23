@@ -36,7 +36,7 @@ CO-103 in `docs/RHINO_VERIFICATION.md` and `.fr.md` (block 100 starts at 100: CO
 
 ## How it was checked
 
-`tests/Terra.Tests.Unit/FixAC` (22 tests) and the 104 of `FixAA`, all passing on the net7.0 libraries: logs `/home/user/status/fixac-logs/t1_ac1_run7.log` and the later ones named in the report. The case of the round, `Jp2HugePrecinctTests` (17 million code-blocks, 4.2 million per band, no precinct sizes, default options), fails on the code of master 615cea7 with the memory refusal (log `/home/user/status/fixac-logs/t1_ac1_before.log`) and passes now. Damaged and cut files through the compact state and the walk (1,400 reads): only clean failures.
+`tests/Terra.Tests.Unit/FixAC` (22 tests) and the 104 of `FixAA`, all passing on the net7.0 libraries: logs `status/fixac-logs/t1_ac1_run7.log` and the later ones named in the report. The case of the round, `Jp2HugePrecinctTests` (17 million code-blocks, 4.2 million per band, no precinct sizes, default options), fails on the code of master 615cea7 with the memory refusal (log `status/fixac-logs/t1_ac1_before.log`) and passes now. Damaged and cut files through the compact state and the walk (1,400 reads): only clean failures.
 
 ## Intended differences against fix round AA
 

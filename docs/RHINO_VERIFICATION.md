@@ -1929,7 +1929,7 @@ These two steps are the parts of reading a JPEG 2000 elevation raster that only 
 
 ## Steps for the nearest place (CO-104)
 
-This step is the part of the nearest-place line that only Rhino can show: the line in the *Where?* box of the panel. Which place is the nearest, how far and in which direction is decided by the headless code and its tests (`FixADNearestTests`); Rhino was not run for it.
+This step is the part of the nearest-place line that only Rhino can show: the line in the *Where?* box of the panel. Which place is the nearest, how far and in which direction is decided by the headless code and its tests; Rhino was not run for it.
 
 ### CO-104. A position that you type gets the populated place nearest to it
 
@@ -1939,7 +1939,7 @@ This step is the part of the nearest-place line that only Rhino can show: the li
 
 ## Steps for adding files and folders in the wizard (CO-105)
 
-This step is the part of the data list that only Rhino can show: the window, the file dialogs, Esc and the speed on a big folder. What each file and each mistake is called in the list is decided by tests that run without Rhino (`AfEdgeCaseTests`, `AfOwnerFilesTests`); the wizard window was compiled, not run.
+This step is the part of the data list that only Rhino can show: the window, the file dialogs, Esc and the speed on a big folder. What each file and each mistake is called in the list is decided by tests that run without Rhino; the wizard window was compiled, not run.
 
 ### CO-105. Add files and Add folder in the wizard: what the list says for every file, folder and mistake
 

@@ -113,14 +113,14 @@ L'étape CO-97 de `docs/RHINO_VERIFICATION.fr.md` vous demande de regarder exact
 
 ### 4.9 Passer de 1.0.1 à 1.0.2
 
-Cette partie s'adresse à celui qui a déjà la version 1.0.1 installée depuis le dossier hors ligne (partie 4.3) et reçoit la version 1.0.2. Les deux versions ont la même identité de plug-in (le même GUID de plug-in) : Rhino voit les nouveaux fichiers comme le même plug-in et il n'y a rien d'autre à supprimer. Nous n'avons pas essayé la mise à jour dans Rhino ni sous Windows : elle est écrite d'après la façon dont les fichiers sont construits, et votre compte rendu de ce que vous avez vu est le résultat dont nous avons besoin.
+Cette partie s'adresse à celui qui a déjà la version 1.0.1 installée depuis le dossier hors ligne (partie 4.3) et reçoit la version 1.0.2. Les deux versions ont la même identité de plug-in (le même GUID de plug-in) : Rhino voit les nouveaux fichiers comme le même plug-in et il n'y a rien d'autre à supprimer. Nous n'avons pas essayé la mise à jour dans Rhino ni sous Windows : elle est écrite d'après la façon dont les fichiers sont construits, et votre compte rendu de ce que vous avez vu est le résultat dont nous avons besoin.
 
 1. **Fermez d'abord Rhino**, toutes les fenêtres de Rhino. Ne remplacez pas les fichiers d'un plug-in que Rhino a ouvert.
 2. **Remplacez les fichiers dans le dossier déjà extrait.** Décompressez le nouveau paquet hors ligne dans un endroit provisoire, ouvrez le dossier depuis lequel vous avez installé la première fois (celui que vous avez choisi avec `_PlugInManager`, partie 4.3) et copiez-y les nouveaux fichiers par-dessus les anciens. Répondez oui quand l'ordinateur demande de remplacer des fichiers de même nom. Ne faites pas une seconde copie extraite pour l'installer aussi.
-3. **Lancez Rhino et vérifiez la version.** Tapez `TerrainAbout` et appuyez sur Entrée : la ligne avec le nom du produit donne la version, et elle doit dire 1.0.2. Si elle dit encore 1.0.1, fermez Rhino, vérifiez que les fichiers du dossier sont bien les nouveaux (comparez par exemple la taille et la date de `TerrainBuilder.rhp` avec le fichier du nouveau paquet), relancez Rhino et, si c'est toujours 1.0.1, renvoyez le texte de `TerrainAbout`.
+3. **Lancez Rhino et vérifiez la version.** Tapez `TerrainAbout` et appuyez sur Entrée : la ligne avec le nom du produit donne la version, et elle doit dire 1.0.2. Si elle dit encore 1.0.1, fermez Rhino, vérifiez que les fichiers du dossier sont bien les nouveaux (comparez par exemple la taille et la date de `TerrainBuilder.rhp` avec le fichier du nouveau paquet), relancez Rhino et, si c'est toujours 1.0.1, renvoyez le texte de `TerrainAbout`.
 4. **Si vous aviez installé avec un `.yak` ou un `.rhi`**, fermez Rhino et installez le nouveau fichier de la même façon que la première fois (parties 4.1 et 4.2), puis faites l'étape 3.
 
-Supprimez un Terrain Builder plus ancien avant d'en installer une copie différente ; fermez Rhino avant de remplacer des fichiers. Une « copie différente » est un second dossier décompressé, ou un paquet d'un autre type que celui de la première fois : deux copies de même identité de plug-in peuvent faire répondre à Rhino « ID already in use » (partie 4.3).
+Supprimez un Terrain Builder plus ancien avant d'en installer une copie différente ; fermez Rhino avant de remplacer des fichiers. Une « copie différente » est un second dossier décompressé, ou un paquet d'un autre type que celui de la première fois : deux copies de même identité de plug-in peuvent faire répondre à Rhino « ID already in use » (partie 4.3).
 
 Gardez le texte de `TerrainAbout` après la mise à jour avec vos résultats (partie 13.3).
 
@@ -320,81 +320,81 @@ Si vous ne pouvez faire qu'une chose : faites CO-1 et envoyez le résultat. Sav
 
 ### 13.4 Les étapes les plus récentes en mots simples (CO-98 à CO-105)
 
-Ces huit étapes portent sur l'ajout de données dans l'assistant et sur les fichiers qui accompagnent les nuages de points LiDAR et les rasters JPEG 2000. Personne n'a exécuté la fenêtre de l'assistant dans Rhino : vous êtes le premier à la voir, et ce que chaque étape dit que vous devez voir est ce que le plug-in est construit pour montrer, pas quelque chose qui a été vu. Chaque étape donne ce qu'il faut cliquer ou taper exactement, ce que vous devez voir, et ce qu'il faut recopier à l'assistant si ce que vous voyez est différent. La version complète de chaque étape, avec le même numéro, est dans `docs/RHINO_VERIFICATION.fr.md`.
+Ces huit étapes portent sur l'ajout de données dans l'assistant et sur les fichiers qui accompagnent les nuages de points LiDAR et les rasters JPEG 2000. Personne n'a exécuté la fenêtre de l'assistant dans Rhino : vous êtes le premier à la voir, et ce que chaque étape dit que vous devez voir est ce que le plug-in est construit pour montrer, pas quelque chose qui a été vu. Chaque étape donne ce qu'il faut cliquer ou taper exactement, ce que vous devez voir, et ce qu'il faut recopier à l'assistant si ce que vous voyez est différent. La version complète de chaque étape, avec le même numéro, est dans `docs/RHINO_VERIFICATION.fr.md`.
 
 **CO-98. Chaque fichier que vous ajoutez reçoit une ligne.**
 
 1. Tapez `Terrain` et appuyez sur Entrée. Sur la première page (*Démarrage rapide*), appuyez sur *Ajouter un dossier...* et choisissez un dossier qui ne contient que des couches de carte (contours de dalles, de parcelles ou de zones) et aucune donnée d'altitude.
-2. Vous devez voir tout de suite les mots « Lecture de N fichiers... » et Rhino reste utilisable. Puis une ligne par fichier qui commence par « Ignoré : une couche de carte », et au-dessus de la liste une phrase qui dit qu'il n'y a aucune donnée d'altitude ou LiDAR dans ces fichiers.
-3. Appuyez sur *Examiner*. Vous devez voir *Détails du contrôle* avec une ligne par fichier. Cliquez sur une ligne : une explication simple apparaît.
+2. Vous devez voir tout de suite les mots « Lecture de N fichiers... » et Rhino reste utilisable. Puis une ligne par fichier qui commence par « Ignoré : une couche de carte  », et au-dessus de la liste une phrase qui dit qu'il n'y a aucune donnée d'altitude ou LiDAR dans ces fichiers.
+3. Appuyez sur *Examiner*. Vous devez voir *Détails du contrôle* avec une ligne par fichier. Cliquez sur une ligne : une explication simple apparaît.
 4. Ajoutez de nouveau le même dossier. Aucune ligne ne doit apparaître deux fois.
 
-À recopier si c'est différent : une capture de la première page, et la ligne de tout fichier qui dit seulement « inutilisable » sans raison, ou des *Détails du contrôle* vides.
+À recopier si c'est différent : une capture de la première page, et la ligne de tout fichier qui dit seulement « inutilisable » sans raison, ou des *Détails du contrôle* vides.
 
 **CO-99. Un nuage de points sans système de coordonnées.**
 
-1. Appuyez sur *Ajouter des fichiers...* et choisissez un fichier LAS ou LAZ qui n'indique pas de système de coordonnées. Vous devez voir la ligne « Il faut un système de coordonnées » avec ce qu'il faut faire ensuite.
-2. Tapez votre lieu dans la zone *Où ?*. Sélectionnez la ligne du fichier, appuyez sur *Choisir le système de coordonnées...* puis sur *Proposer d'après les données*. Vous devez voir cinq systèmes au plus, chacun avec son unité, les plus proches d'abord, et une phrase qui dit que ce sont des propositions. Rien n'est appliqué avant que vous appuyiez sur *Utiliser ce système*.
-3. Au lieu des propositions, vous pouvez chercher par nom : tapez le nom d'un État, d'un pays ou UTM 19N. L'unité est écrite à côté de chaque résultat.
-4. Appuyez sur *Utiliser ce système*. La ligne doit devenir « OK : ... (indiqué par vous) ». Sous « Dans quoi les altitudes sont-elles comptées ? », le choix par défaut est « La même unité que le système horizontal ».
+1. Appuyez sur *Ajouter des fichiers...* et choisissez un fichier LAS ou LAZ qui n'indique pas de système de coordonnées. Vous devez voir la ligne « Il faut un système de coordonnées » avec ce qu'il faut faire ensuite.
+2. Tapez votre lieu dans la zone *Où ?*. Sélectionnez la ligne du fichier, appuyez sur *Choisir le système de coordonnées...* puis sur *Proposer d'après les données*. Vous devez voir cinq systèmes au plus, chacun avec son unité, les plus proches d'abord, et une phrase qui dit que ce sont des propositions. Rien n'est appliqué avant que vous appuyiez sur *Utiliser ce système*.
+3. Au lieu des propositions, vous pouvez chercher par nom : tapez le nom d'un État, d'un pays ou UTM 19N. L'unité est écrite à côté de chaque résultat.
+4. Appuyez sur *Utiliser ce système*. La ligne doit devenir « OK : ... (indiqué par vous)  ». Sous « Dans quoi les altitudes sont-elles comptées ?  », le choix par défaut est « La même unité que le système horizontal  ».
 5. Enregistrez le job, fermez l'assistant et rouvrez-le avec le job. Le choix doit y être encore.
 
-À recopier si c'est différent : une capture du choix après *Proposer d'après les données*, et lequel des cinq était le bon, ou qu'aucun ne l'était.
+À recopier si c'est différent : une capture du choix après *Proposer d'après les données*, et lequel des cinq était le bon, ou qu'aucun ne l'était.
 
 **CO-100. Des fichiers de deux systèmes de coordonnées, des points jamais classés et l'arrêt d'une longue lecture.**
 
-1. Ajoutez deux fichiers qui indiquent des systèmes de coordonnées différents (par exemple des dalles de deux fuseaux UTM différents). Vous devez voir une note qui dit qu'ils sont dans des systèmes différents, le nombre de fichiers par système et le bouton *Garder seulement les fichiers de ce système*. Sélectionnez une ligne et appuyez sur le bouton : les fichiers de l'autre système quittent la liste et un message dit combien.
-2. Ajoutez un fichier LAS ou LAZ dont aucun point n'est classé. La ligne doit le dire et dire quoi faire. Ouvrez *Détails du contrôle* et appuyez sur *Corriger* à la ligne A-22 : la ligne devient utilisable et dit que tous les points sont utilisés comme sol.
+1. Ajoutez deux fichiers qui indiquent des systèmes de coordonnées différents (par exemple des dalles de deux fuseaux UTM différents). Vous devez voir une note qui dit qu'ils sont dans des systèmes différents, le nombre de fichiers par système et le bouton *Garder seulement les fichiers de ce système*. Sélectionnez une ligne et appuyez sur le bouton : les fichiers de l'autre système quittent la liste et un message dit combien.
+2. Ajoutez un fichier LAS ou LAZ dont aucun point n'est classé. La ligne doit le dire et dire quoi faire. Ouvrez *Détails du contrôle* et appuyez sur *Corriger* à la ligne A-22 : la ligne devient utilisable et dit que tous les points sont utilisés comme sol.
 3. Ajoutez un dossier de quelques centaines de fichiers et appuyez sur Échap après quelques secondes. La lecture doit s'arrêter en une seconde environ et les fichiers déjà lus doivent rester dans la liste.
 
-À recopier si c'est différent : la phrase et le bouton de la première action, la ligne de la deuxième action avant et après *Corriger*, et les secondes qu'Échap a mises.
+À recopier si c'est différent : la phrase et le bouton de la première action, la ligne de la deuxième action avant et après *Corriger*, et les secondes qu'Échap a mises.
 
 **CO-101. Un raster JPEG 2000 et les fichiers qui l'accompagnent.**
 
-1. Appuyez sur *Ajouter un dossier...* et choisissez le dossier d'une livraison qui contient un raster d'altitude JPEG 2000 et les fichiers qui l'accompagnent. Vous devez voir une ligne pour le raster qui commence par « JPEG 2000 raster », avec sa taille en cellules, la taille de cellule, son système de coordonnées, l'étendue de ses valeurs et sa valeur « sans donnée », et une ligne pour chaque fichier qui l'accompagne, qui dit « sidecar of » et le nom. Aucune ligne ne doit dire « inutilisable ».
-2. Appuyez sur *Examiner* et lisez les lignes qui commencent par « JPEG 2000 ». Comparez chaque fait avec la page de l'organisme qui a publié les données. Si l'unité ou la valeur « sans donnée » n'est indiquée nulle part, la ligne doit le dire et ne pas deviner.
-3. Si vous avez un raster JPEG 2000 de classes (une carte d'occupation du sol), ajoutez-le aussi. Il doit dire « This raster looks like classes, not heights », et aucun terrain n'en est construit.
+1. Appuyez sur *Ajouter un dossier...* et choisissez le dossier d'une livraison qui contient un raster d'altitude JPEG 2000 et les fichiers qui l'accompagnent. Vous devez voir une ligne pour le raster qui commence par « JPEG 2000 raster  », avec sa taille en cellules, la taille de cellule, son système de coordonnées, l'étendue de ses valeurs et sa valeur « sans donnée  », et une ligne pour chaque fichier qui l'accompagne, qui dit « sidecar of » et le nom. Aucune ligne ne doit dire « inutilisable  ».
+2. Appuyez sur *Examiner* et lisez les lignes qui commencent par « JPEG 2000  ». Comparez chaque fait avec la page de l'organisme qui a publié les données. Si l'unité ou la valeur « sans donnée » n'est indiquée nulle part, la ligne doit le dire et ne pas deviner.
+3. Si vous avez un raster JPEG 2000 de classes (une carte d'occupation du sol), ajoutez-le aussi. Il doit dire « This raster looks like classes, not heights  », et aucun terrain n'en est construit.
 
-À recopier si c'est différent : une capture de la liste, le texte des lignes JPEG 2000, et ce que l'organisme dit de l'unité et de la valeur « sans donnée ».
+À recopier si c'est différent : une capture de la liste, le texte des lignes JPEG 2000, et ce que l'organisme dit de l'unité et de la valeur « sans donnée  ».
 
-**CO-102. Un très grand raster JPEG 2000 : d'abord un aperçu, puis seulement votre zone.**
+**CO-102. Un très grand raster JPEG 2000 : d'abord un aperçu, puis seulement votre zone.**
 
-1. Ajoutez un raster JPEG 2000 de milliards de cellules (un fichier de plusieurs gigaoctets). La première fois, cela peut prendre une minute ou plus : notez les secondes. Appuyez sur Échap pendant ce temps : cela doit s'arrêter en une seconde environ. Ajoutez le même fichier de nouveau : c'est instantané.
-2. Vous devez voir la ligne « JPEG 2000 detail » dire que tout le raster est lu à une finesse plus basse et vous demander de choisir une zone.
-3. Choisissez sur la carte une zone de quelques centaines de mètres et appuyez de nouveau sur *Examiner*. La ligne doit maintenant dire que la zone a été lue en pleine finesse. Appuyez sur *Construire* : Rhino reste utilisable et le résultat est vérifié.
-4. Dans Rhino, mesurez la largeur du modèle : elle doit égaler la largeur que vous avez choisie. Mesurez la hauteur d'un objet que vous connaissez (un bâtiment ou une colline).
+1. Ajoutez un raster JPEG 2000 de milliards de cellules (un fichier de plusieurs gigaoctets). La première fois, cela peut prendre une minute ou plus : notez les secondes. Appuyez sur Échap pendant ce temps : cela doit s'arrêter en une seconde environ. Ajoutez le même fichier de nouveau : c'est instantané.
+2. Vous devez voir la ligne « JPEG 2000 detail » dire que tout le raster est lu à une finesse plus basse et vous demander de choisir une zone.
+3. Choisissez sur la carte une zone de quelques centaines de mètres et appuyez de nouveau sur *Examiner*. La ligne doit maintenant dire que la zone a été lue en pleine finesse. Appuyez sur *Construire* : Rhino reste utilisable et le résultat est vérifié.
+4. Dans Rhino, mesurez la largeur du modèle : elle doit égaler la largeur que vous avez choisie. Mesurez la hauteur d'un objet que vous connaissez (un bâtiment ou une colline).
 
-À recopier si c'est différent : la taille du fichier, les secondes de la première et de la deuxième lecture, si Échap l'a arrêtée, le texte de la ligne « JPEG 2000 detail » avant et après le choix de la zone, et vos mesures comparées aux valeurs connues.
+À recopier si c'est différent : la taille du fichier, les secondes de la première et de la deuxième lecture, si Échap l'a arrêtée, le texte de la ligne « JPEG 2000 detail » avant et après le choix de la zone, et vos mesures comparées aux valeurs connues.
 
-**CO-103. La première ouverture d'un très grand raster JPEG 2000 : secondes, mémoire et Échap.**
+**CO-103. La première ouverture d'un très grand raster JPEG 2000 : secondes, mémoire et Échap.**
 
 1. Fermez les autres gros programmes. Notez la mémoire de l'ordinateur, ce qui est libre et le nombre de cœurs. Rendez la première ouverture vraiment première, comme le dit l'étape complète CO-103 (elle nomme le dossier d'index à supprimer pour Windows et pour Mac).
-2. Appuyez sur *Ajouter des fichiers...*, choisissez le raster et lancez un chronomètre en appuyant sur Ouvrir. Vous devez voir la ligne « Lecture de l'index JPEG 2000 : N % » monter en trois parties. Notez les secondes où elle montre 4 %, 30 % et 100 % pour la première fois, et celles où le fichier apparaît dans la liste. Dans le Gestionnaire des tâches (ou le Moniteur d'activité sur un Mac), notez le plus grand chiffre de mémoire de Rhino, et son chiffre avant.
-3. Retirez le fichier et ajoutez-le de nouveau. Quand la ligne montre environ 50 %, appuyez une fois sur Échap. Elle doit s'arrêter en une seconde environ et dire que la lecture est annulée. Notez les secondes ; plus de 3 secondes est un échec à signaler.
-4. Si un message dit que le fichier a « code-blocks in one band » et doit être réécrit avec des précincts, ne refaites pas l'étape : recopiez la phrase.
+2. Appuyez sur *Ajouter des fichiers...*, choisissez le raster et lancez un chronomètre en appuyant sur Ouvrir. Vous devez voir la ligne « Lecture de l'index JPEG 2000 : N % » monter en trois parties. Notez les secondes où elle montre 4 %, 30 % et 100 % pour la première fois, et celles où le fichier apparaît dans la liste. Dans le Gestionnaire des tâches (ou le Moniteur d'activité sur un Mac), notez le plus grand chiffre de mémoire de Rhino, et son chiffre avant.
+3. Retirez le fichier et ajoutez-le de nouveau. Quand la ligne montre environ 50 %, appuyez une fois sur Échap. Elle doit s'arrêter en une seconde environ et dire que la lecture est annulée. Notez les secondes ; plus de 3 secondes est un échec à signaler.
+4. Si un message dit que le fichier a « code-blocks in one band » et doit être réécrit avec des précincts, ne refaites pas l'étape : recopiez la phrase.
 
-À recopier si c'est différent : toutes les secondes et tous les chiffres de mémoire notés, et la phrase d'un message s'il en est apparu un.
+À recopier si c'est différent : toutes les secondes et tous les chiffres de mémoire notés, et la phrase d'un message s'il en est apparu un.
 
 **CO-104. Le lieu habité le plus proche d'une position que vous tapez.**
 
-1. Ouvrez le panneau (`TerrainPanel`). Dans la zone *Où ?*, tapez la latitude et la longitude d'un lieu que vous connaissez, par exemple `46.95, 7.45`, et appuyez sur *Aller*. Vous devez voir sous la ligne « Trouvé : » une ligne qui commence par « Lieu habité le plus proche : » avec un nom, une distance et une direction. Vérifiez sur une carte.
-2. Appuyez sur *Centrer la zone ici*. Une deuxième ligne « Lieu habité le plus proche : » doit suivre « Zone placée autour du lieu ».
-3. Tapez le nom d'un lieu, par exemple `Bern, Switzerland`, et appuyez sur *Aller*. Il ne doit y avoir aucune ligne « Lieu habité le plus proche », car le nom est déjà un lieu.
-4. Tapez `0, -140` (pleine mer). Vous devez voir « Lieu habité le plus proche : aucun à moins de 500 km ».
-5. Lancez `TerrainLocate` et tapez la latitude et la longitude d'un lieu que vous connaissez. La ligne de commande doit afficher une ligne qui commence par « Lieu habité le plus proche : » après la ligne qui dit que le lieu est enregistré.
+1. Ouvrez le panneau (`TerrainPanel`). Dans la zone *Où ?*, tapez la latitude et la longitude d'un lieu que vous connaissez, par exemple `46.95, 7.45`, et appuyez sur *Aller*. Vous devez voir sous la ligne « Trouvé :  » une ligne qui commence par « Lieu habité le plus proche :  » avec un nom, une distance et une direction. Vérifiez sur une carte.
+2. Appuyez sur *Centrer la zone ici*. Une deuxième ligne « Lieu habité le plus proche :  » doit suivre « Zone placée autour du lieu  ».
+3. Tapez le nom d'un lieu, par exemple `Bern, Switzerland`, et appuyez sur *Aller*. Il ne doit y avoir aucune ligne « Lieu habité le plus proche  », car le nom est déjà un lieu.
+4. Tapez `0, -140` (pleine mer). Vous devez voir « Lieu habité le plus proche : aucun à moins de 500 km  ».
+5. Lancez `TerrainLocate` et tapez la latitude et la longitude d'un lieu que vous connaissez. La ligne de commande doit afficher une ligne qui commence par « Lieu habité le plus proche :  » après la ligne qui dit que le lieu est enregistré.
 
-À recopier si c'est différent : le texte d'état de chaque action, en texte ou en capture, et les lignes de la ligne de commande de la dernière action.
+À recopier si c'est différent : le texte d'état de chaque action, en texte ou en capture, et les lignes de la ligne de commande de la dernière action.
 
-**CO-105. Ajouter des fichiers et Ajouter un dossier : ce que dit la liste pour chaque fichier, dossier et erreur.**
+**CO-105. Ajouter des fichiers et Ajouter un dossier : ce que dit la liste pour chaque fichier, dossier et erreur.**
 
 1. Lancez `Terrain`. Sur la première page, lisez la ligne grise sous les boutons. Elle doit dire que *Ajouter un dossier* lit tous les fichiers du dossier et de tous ses sous-dossiers.
-2. Appuyez sur *Ajouter un dossier...* et choisissez un dossier avec des fichiers LiDAR ou GeoTIFF dans deux ou trois sous-dossiers. Vous devez voir « Lecture ... » avec une barre tout de suite, puis une ligne par fichier avec un état clair (utilisable, demande un système de coordonnées, illisible, ignoré), et une ligne qui commence par « N fichiers lus dans ... » et dit combien étaient dans le dossier lui-même et combien dans les sous-dossiers. La phrase au-dessus de la liste compte les mêmes fichiers.
-3. Appuyez sur *Ajouter un dossier...* et choisissez un dossier vide. Vous devez voir une ligne « Le dossier ... ne contient aucun fichier » avec une prochaine étape.
-4. Appuyez sur *Ajouter des fichiers...* et choisissez un fichier déjà dans la liste. Vous devez voir « ... est déjà dans la liste, il n'a donc pas été ajouté une seconde fois », et pas de seconde ligne pour ce fichier.
-5. Choisissez un dossier de quelques centaines de fichiers et notez les secondes jusqu'à ce que la liste soit complète. La fenêtre doit rester utilisable. Appuyez sur Échap au milieu : ce qui était lu reste, et une ligne dit « La lecture de ... a été arrêtée : N fichiers sur M ont été lus ». Ajoutez de nouveau le dossier pour lire le reste.
-6. Ajoutez un fichier de 0 octet, un fichier qu'un autre programme a ouvert, et un fichier dont le nom a des accents. Vous devez voir « ce fichier est vide (0 octet) », « ce fichier est ouvert dans un autre programme » et le nom tel quel, chacun avec une prochaine étape et sans texte technique. Ajoutez le fichier de métadonnées d'un raster (par exemple `nom.tif.xml`) sans le raster : la ligne doit dire avec quel fichier de données il va et que celui-ci n'est pas là.
+2. Appuyez sur *Ajouter un dossier...* et choisissez un dossier avec des fichiers LiDAR ou GeoTIFF dans deux ou trois sous-dossiers. Vous devez voir « Lecture ... » avec une barre tout de suite, puis une ligne par fichier avec un état clair (utilisable, demande un système de coordonnées, illisible, ignoré), et une ligne qui commence par « N fichiers lus dans ... » et dit combien étaient dans le dossier lui-même et combien dans les sous-dossiers. La phrase au-dessus de la liste compte les mêmes fichiers.
+3. Appuyez sur *Ajouter un dossier...* et choisissez un dossier vide. Vous devez voir une ligne « Le dossier ... ne contient aucun fichier » avec une prochaine étape.
+4. Appuyez sur *Ajouter des fichiers...* et choisissez un fichier déjà dans la liste. Vous devez voir « ... est déjà dans la liste, il n'a donc pas été ajouté une seconde fois  », et pas de seconde ligne pour ce fichier.
+5. Choisissez un dossier de quelques centaines de fichiers et notez les secondes jusqu'à ce que la liste soit complète. La fenêtre doit rester utilisable. Appuyez sur Échap au milieu : ce qui était lu reste, et une ligne dit « La lecture de ... a été arrêtée : N fichiers sur M ont été lus  ». Ajoutez de nouveau le dossier pour lire le reste.
+6. Ajoutez un fichier de 0 octet, un fichier qu'un autre programme a ouvert, et un fichier dont le nom a des accents. Vous devez voir « ce fichier est vide (0 octet)  », « ce fichier est ouvert dans un autre programme » et le nom tel quel, chacun avec une prochaine étape et sans texte technique. Ajoutez le fichier de métadonnées d'un raster (par exemple `nom.tif.xml`) sans le raster : la ligne doit dire avec quel fichier de données il va et que celui-ci n'est pas là.
 
-À recopier si c'est différent : une capture après les deuxième, troisième, quatrième et cinquième actions, les secondes de la cinquième avec le nombre de fichiers, le texte exact des lignes de la sixième action, et une capture de toute ligne vide, qui dit seulement « illisible » sans raison, ou qui montre du texte technique (un chemin, « Exception » ou un code).
+À recopier si c'est différent : une capture après les deuxième, troisième, quatrième et cinquième actions, les secondes de la cinquième avec le nombre de fichiers, le texte exact des lignes de la sixième action, et une capture de toute ligne vide, qui dit seulement « illisible » sans raison, ou qui montre du texte technique (un chemin, « Exception » ou un code).
 
 ## 14. Ce qu'il ne fait pas
 

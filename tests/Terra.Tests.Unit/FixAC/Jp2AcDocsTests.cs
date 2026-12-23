@@ -56,7 +56,7 @@ public sealed class Jp2AcDocsTests
 			string t = Read(f);
 			int i = t.IndexOf("### CO-103. ", StringComparison.Ordinal);
 			Assert.True(i > 0, f + " has CO-103");
-			string step = t.Substring(i);
+			string step = t.Substring(i).Replace((char)0x00a0, (char)0x20);
 			Assert.Contains(send, step);
 			foreach (string must in new[] { "4 %", "30 %", "100 %", "Esc", "jp2index" })
 			{
