@@ -1,6 +1,6 @@
-<!-- Fragment of fix round AF for docs/RHINO_VERIFICATION.md: add after CO-103 and change "CO-100 to CO-103" to "CO-100 to CO-104" in the list of blocks at the top. -->
+<!-- Fragment of fix round AF for docs/RHINO_VERIFICATION.md: add after CO-104 and change "CO-100 to CO-105" to "CO-100 to CO-105" in the list of blocks at the top. -->
 
-### CO-104. Add files and Add folder in the wizard: what the list says for every file, folder and mistake
+### CO-105. Add files and Add folder in the wizard: what the list says for every file, folder and mistake
 
 Why this step: the wizard window never ran in Rhino here. The decisions behind the list are tested without Rhino; only you can see the window.
 

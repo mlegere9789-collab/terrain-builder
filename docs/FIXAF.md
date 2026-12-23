@@ -1,6 +1,6 @@
 # Fix round AF: second review of the wizard data step ("Add files" and "Add folder")
 
-Branch `fixaf`, from master `adb45a9`. Rhino was never run: the Rhino and wizard layer is **compiled, not run**; everything it decides is in headless code (`Terra.IO/DataIntake.cs`, `Terra.Core/DataLines.cs`, `Terra.Core/RefreshThrottle.cs`, `Terra.Audit/PrjCheck.cs`) with tests. Owner step: **CO-104** (fragments in `docs/fragments/fixaf/`). No new message code.
+Branch `fixaf`, from master `adb45a9`, merged with master `a2a1544` (fix round AD). Rhino was never run: the Rhino and wizard layer is **compiled, not run**; everything it decides is in headless code (`Terra.IO/DataIntake.cs`, `Terra.Core/DataLines.cs`, `Terra.Core/RefreshThrottle.cs`, `Terra.Audit/PrjCheck.cs`) with tests. Owner step: **CO-105** (CO-104 belongs to fix round AD; fragments for the guides and the plan-matrix row I-01 are in `docs/fragments/fixaf/`). No new message code.
 
 ## What the owner reported and what this round did
 
@@ -52,7 +52,7 @@ Kept as they were and tested (no change needed): mixed coordinate systems in one
 | After the change: round tests, FixZ, FixAC, Global, Traceability, Strings, Neutrality: 322 passed, 2 failed (traceability rows, provenance rows of the new test data) | `/home/user/status/fixaf-logs/t1_af_after2.log` |
 | Final T1 run | `/home/user/status/fixaf-logs/t1_af_final.log` |
 | Preflight | `/home/user/status/fixaf-logs/preflight.log` |
-| Rhino and the wizard window | **compiled, not run** (owner step CO-104) |
+| Rhino and the wizard window | **compiled, not run** (owner step CO-105) |
 
 ## Intended differences against fix round Z
 
@@ -60,7 +60,7 @@ New public types for the coordinator's differential allow-list: `DataIntake`, `I
 
 ## Limits and not done
 
-- The wizard, the list control, the file dialogs, Esc and the window staying responsive with hundreds of files were not run (CO-104).
+- The wizard, the list control, the file dialogs, Esc and the window staying responsive with hundreds of files were not run (CO-105).
 - `.prj` comparison needs the registry to resolve both systems; when it cannot, nothing is said. Only the first `.prj` found (same stem, or file name + `.prj`) is compared. Not done for text point clouds and ASCII grids, which read the `.prj` themselves.
 - `PlainReason` maps the common file-system exceptions; any other exception reads "the file could not be read". Terra's own error texts (from the readers) are shown as they are, in English.
 - Companion hints cover world files, `.prj`, and raster metadata whose name contains the data file name; a metadata file with an unrelated name gets only "Nothing to do: ...".

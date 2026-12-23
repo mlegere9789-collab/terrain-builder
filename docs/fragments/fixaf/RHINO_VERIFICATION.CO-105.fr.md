@@ -1,6 +1,6 @@
-<!-- Fragment du tour de correction AF pour docs/RHINO_VERIFICATION.fr.md : à ajouter après CO-103 et remplacer « CO-100 à CO-103 » par « CO-100 à CO-104 » dans la liste des blocs en tête. -->
+<!-- Fragment du tour de correction AF pour docs/RHINO_VERIFICATION.fr.md : à ajouter après CO-104 et remplacer « CO-100 à CO-105 » par « CO-100 à CO-105 » dans la liste des blocs en tête. -->
 
-### CO-104. Ajouter des fichiers et Ajouter un dossier dans l'assistant : ce que dit la liste pour chaque fichier, dossier et erreur
+### CO-105. Ajouter des fichiers et Ajouter un dossier dans l'assistant : ce que dit la liste pour chaque fichier, dossier et erreur
 
 Pourquoi cette étape : la fenêtre de l'assistant n'a jamais tourné dans Rhino ici. Les décisions derrière la liste sont testées sans Rhino ; seul vous pouvez voir la fenêtre.
 

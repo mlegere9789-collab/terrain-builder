@@ -109,10 +109,10 @@
   {
    "id": "FFIXAF-12",
    "module": "FIX-AF",
-   "feature": "The round is recorded: docs/FIXAF.md with every finding and the claim table, the owner step CO-104 in both languages, the traceability rows",
+   "feature": "The round is recorded: docs/FIXAF.md with every finding and the claim table, the owner step CO-105 in both languages, the traceability rows",
    "tests": [
     "Terra.Tests.FixAF.AfDocsTests.TheRoundDocumentNamesEveryFindingAndSaysNothingWasRunInRhino",
-    "Terra.Tests.FixAF.AfDocsTests.TheOwnerStepCo104_ExistsInBothLanguages_AsFragments",
+    "Terra.Tests.FixAF.AfDocsTests.TheOwnerStepCo105_ExistsInBothLanguages_AsFragments",
     "Terra.Tests.FixAF.AfDocsTests.TheTraceabilityRowsOfTheRound_NameEveryTestOfTheRound"
    ]
   }

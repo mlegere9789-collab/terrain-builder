@@ -21,17 +21,17 @@ public sealed class AfDocsTests
 			Assert.Contains("AF-" + i.ToString("D2", System.Globalization.CultureInfo.InvariantCulture), doc);
 		}
 		Assert.Contains("compiled, not run", doc);
-		Assert.Contains("CO-104", doc);
+		Assert.Contains("CO-105", doc);
 		Assert.Contains("t1_af_before.log", doc);
 	}
 
 	[Fact]
-	public void TheOwnerStepCo104_ExistsInBothLanguages_AsFragments()
+	public void TheOwnerStepCo105_ExistsInBothLanguages_AsFragments()
 	{
-		string en = Read("docs/fragments/fixaf/RHINO_VERIFICATION.CO-104.md");
-		string fr = Read("docs/fragments/fixaf/RHINO_VERIFICATION.CO-104.fr.md");
-		Assert.Contains("### CO-104.", en);
-		Assert.Contains("### CO-104.", fr);
+		string en = Read("docs/fragments/fixaf/RHINO_VERIFICATION.CO-105.md");
+		string fr = Read("docs/fragments/fixaf/RHINO_VERIFICATION.CO-105.fr.md");
+		Assert.Contains("### CO-105.", en);
+		Assert.Contains("### CO-105.", fr);
 		Assert.Contains("**Send back:**", en);
 		Assert.Contains("**Renvoyer :**", fr);
 	}
