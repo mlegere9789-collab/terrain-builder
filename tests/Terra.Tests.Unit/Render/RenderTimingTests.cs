@@ -8,6 +8,7 @@ using Xunit;
 namespace Terra.Tests.RenderTests;
 
 /// <summary>Estimated render time against measured time: runs alone (see <see cref="TimingCollection"/>) because a ratio measured next to other busy tests proves nothing.</summary>
+[Trait("Category", "Slow")]
 [Collection(TimingCollection.Name)]
 public class RenderTimingTests
 {
