@@ -9241,6 +9241,49 @@
     "Terra.Tests.FixAF.AfDocsTests.TheOwnerStepCo105_ExistsInBothLanguages_AsFragments",
     "Terra.Tests.FixAF.AfDocsTests.TheTraceabilityRowsOfTheRound_NameEveryTestOfTheRound"
    ]
+  },
+  {
+   "id": "FFIXAG-01",
+   "module": "FIX-AG",
+   "feature": "The owner guides name the block CO-100 to CO-105 in both languages and carry every step CO-98 to CO-105 in order, with the step of fix round AF word for word",
+   "tests": [
+    "Terra.Tests.FixAG.AgDocsTests.AG1_TheListOfBlocksAtTheTopOfBothGuides_NamesTheBlockUpToCo105",
+    "Terra.Tests.FixAG.AgDocsTests.AG1_EveryStepFromCo98ToCo105_IsInBothGuides_InOrder_AndCo105IsTheFragmentOfFixAF"
+   ]
+  },
+  {
+   "id": "FFIXAG-02",
+   "module": "FIX-AG",
+   "feature": "The matrix page and the matrix file name the same owner steps for every ID, every step CO-98 to CO-105 is named by a row, I-01 names CO-105, and the generator says the same",
+   "tests": [
+    "Terra.Tests.FixAG.AgDocsTests.AG1_TheMatrixPageAndTheMatrixFile_NameTheSameOwnerSteps_ForEveryId",
+    "Terra.Tests.FixAG.AgDocsTests.AG1_EveryStepFromCo98ToCo105_IsNamedByARowOfTheMatrix_AndRowI01NamesCo105",
+    "Terra.Tests.FixAG.AgDocsTests.AG1_TheMatrixGenerator_SaysWhatTheMatrixFileSays_ForTheStepsOfTheNewRounds"
+   ]
+  },
+  {
+   "id": "FFIXAG-03",
+   "module": "FIX-AG",
+   "feature": "The easy guide walks through the steps CO-98 to CO-105 in plain words in both languages (section 13.4)",
+   "tests": [
+    "Terra.Tests.FixAG.AgDocsTests.AG2_TheEasyGuide_WalksThroughTheStepsCo98ToCo105_InPlainWords_InBothLanguages"
+   ]
+  },
+  {
+   "id": "FFIXAG-04",
+   "module": "FIX-AG",
+   "feature": "The install chapter says how to update from 1.0.1 to 1.0.2 in place, how to check the version and what to remove before installing a different copy, without claiming any test in Rhino or on Windows",
+   "tests": [
+    "Terra.Tests.FixAG.AgDocsTests.AG3_TheInstallChapter_SaysHowToUpdate102InPlace_HowToCheckTheVersion_AndWhatToRemove"
+   ]
+  },
+  {
+   "id": "FFIXAG-05",
+   "module": "FIX-AG",
+   "feature": "The round is recorded: docs/FIXAG.md with every item and the claim table, the rows of the round in the matrix",
+   "tests": [
+    "Terra.Tests.FixAG.AgDocsTests.AG4_TheRoundDocument_NamesEveryItem_SaysNothingWasRunInRhino_AndItsRowsAreInTheMatrix"
+   ]
   }
  ]
 }

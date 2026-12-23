@@ -39,7 +39,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 
 | ID | Pri | Title | Basis | Owner-run steps |
 |---|---|---|---|---|
-| I-01 | M | Multi-file and folder import | unit, differential, rhino | CO-7, CO-98, CO-100 |
+| I-01 | M | Multi-file and folder import | unit, differential, rhino | CO-7, CO-98, CO-100, CO-105 |
 | I-02 | M | Content-based file detection | unit, differential | - |
 | I-03 | M | Embedded georeference first | reference, differential | - |
 | I-04 | M | Tolerant IGN name parser | unit, differential | - |
@@ -84,7 +84,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 | G-06 | S | Rotation | unit, differential, rhino | CO-31 |
 | G-07 | M | Units and scale | unit, rhino | CO-29, CO-56 |
 | G-08 | M | Vertical exaggeration | unit, differential, rhino | CO-7 |
-| G-09 | C | Location lookup | unit, rhino | AP-2, AP-3 |
+| G-09 | C | Location lookup | unit, rhino | AP-2, AP-3, CO-104 |
 | G-10 | S | Datum notes | differential | - |
 | B-01 | M | Rectangle by dragging, typing corners, or center and size | reference, differential, rhino | CO-7 |
 | B-02 | S | Polygon and circle | unit, differential | - |

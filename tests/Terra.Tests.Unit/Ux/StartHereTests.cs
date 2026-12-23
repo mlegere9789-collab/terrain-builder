@@ -558,8 +558,14 @@ public sealed class StartHereTests
 			{
 				Assert.DoesNotContain(tag, md);
 			}
-			// no version number is written into the guide: TerrainAbout prints it (it would drift)
-			Assert.DoesNotMatch(@"\b1\.[0-9]\.[0-9]\b", md.Replace("RhinoCommon 8.0.23304.9001", ""));
+			// no version number is written into the guide: TerrainAbout prints it (it would drift). The one exception is part 4.9, the steps for the update from one named version to the next (fix round AG):
+			// its two version numbers are the point of that part, and the guard of AgDocsTests names them.
+			int update = md.IndexOf("### 4.9 ", StringComparison.Ordinal);
+			Assert.True(update > 0, lang + ": part 4.9 (the update) is missing");
+			int updateEnd = md.IndexOf("\n## 5. ", update, StringComparison.Ordinal);
+			Assert.True(updateEnd > update, lang + ": part 4.9 does not end before part 5");
+			string withoutUpdate = md.Remove(update, updateEnd - update);
+			Assert.DoesNotMatch(@"\b1\.[0-9]\.[0-9]\b", withoutUpdate.Replace("RhinoCommon 8.0.23304.9001", ""));
 			// every .md path it names exists
 			foreach (Match m in Regex.Matches(md, @"`((?:docs/)?[A-Za-z_.]+\.md)`"))
 			{

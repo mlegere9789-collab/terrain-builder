@@ -111,6 +111,19 @@ Two things in the way this plug-in is installed could not be tried without Rhino
 
 Step CO-97 of `docs/RHINO_VERIFICATION.md` asks you to look at exactly that and says what to send back. If either goes wrong, your report is the result we need (part 12).
 
+### 4.9 Updating from 1.0.1 to 1.0.2
+
+This part is for someone who already has version 1.0.1 installed from the offline folder (part 4.3) and receives version 1.0.2. The two versions have the same plug-in identity (the same plug-in GUID), so Rhino sees the new files as the same plug-in and there is nothing else to remove. We have not tried the update in Rhino or on Windows: it is written from how the files are built, and your report of what you saw is the result we need.
+
+1. **Close Rhino first**, every Rhino window. Do not replace files of a plug-in that Rhino has open.
+2. **Replace the files in the existing extracted folder.** Unzip the new offline package into a temporary place, open the folder you installed from the first time (the one you chose with `_PlugInManager`, part 4.3), and copy the new files over the old ones there. Answer yes when your computer asks to replace files with the same names. Do not make a second extracted copy and install that one as well.
+3. **Start Rhino and check the version.** Type `TerrainAbout` and press Enter: the line with the product name gives the version, and it must say 1.0.2. If it still says 1.0.1, close Rhino, check that the files in the folder really are the new ones (for example compare the size and the date of `TerrainBuilder.rhp` with the file of the new package), start Rhino again and, if it is still 1.0.1, send back the text of `TerrainAbout`.
+4. **If you installed from a `.yak` or a `.rhi`**, close Rhino and install the new file the same way as the first time (parts 4.1 and 4.2), then do step 3.
+
+Remove an earlier Terrain Builder before installing a different copy; close Rhino before replacing files. A "different copy" is a second unzipped folder, or a package of another kind than the one you used the first time: two copies with the same plug-in identity can make Rhino answer "ID already in use" (part 4.3).
+
+Keep the text of `TerrainAbout` after the update with your results (part 13.3).
+
 ## 5. Your first ten minutes
 
 All of this is meant to work offline. Do it in this order, in a new Rhino file whose units are metres (*Document Properties > Units*).
@@ -304,6 +317,84 @@ Open `docs/RHINO_VERIFICATION.md` (the same list in French is `docs/RHINO_VERIFI
 - **Anything that felt wrong even if it passed**: a confusing word, a button you did not find, a wait that felt too long.
 
 If you can do only one thing: do CO-1 and send the result. Whether the plug-in loads at all is the most valuable answer we are missing.
+
+### 13.4 The newest steps in plain words (CO-98 to CO-105)
+
+These eight steps are about adding data in the wizard and about the files that come with LiDAR and JPEG 2000 rasters. Nobody has run the wizard window in Rhino, so you are the first to see it: what each step says you should see is what the plug-in is built to show, not something that was seen. Each step has the exact thing to click or type, what you should see, and what to copy back to the assistant if what you see is different. The full version of each step, with the same number, is in `docs/RHINO_VERIFICATION.md`.
+
+**CO-98. Every file you add gets a line.**
+
+1. Type `Terrain` and press Enter. On the first page (*Quick start*) press *Add folder...* and choose a folder that holds only map layers (outlines of tiles, parcels or areas) and no elevation data.
+2. You should see at once the words "Reading N files..." and Rhino stays usable. Then you should see one line per file that starts with "Skipped: a map layer", and above the list a sentence that says there is no elevation or LiDAR data in these files.
+3. Press *Review*. You should see *Details of the check* with one line per file. Click a line: a plain explanation appears.
+4. Add the same folder again. No line should appear twice.
+
+Copy back if it differs: a screenshot of the first page, and the line of any file that only says "cannot be used" without a reason, or any empty *Details of the check*.
+
+**CO-99. A point cloud with no coordinate system.**
+
+1. Press *Add files...* and choose a LAS or LAZ file that does not state a coordinate system. You should see the line "Needs a coordinate system" with what to do next.
+2. Type your place in the *Where?* box. Select the line of the file, press *Set the coordinate system...* and then *Suggest from the data*. You should see at most five systems, each with its unit, the nearest first, and a sentence that says they are suggestions. Nothing is applied until you press *Use this system*.
+3. Instead of suggestions you can search by name: type the name of a state, a country or UTM 19N. The unit is written beside each result.
+4. Press *Use this system*. The line should become "OK: ... (named by you)". Under "What are the heights counted in?" the default is "Same unit as the horizontal system".
+5. Save the job, close the wizard and open it again with the job. The choice should still be there.
+
+Copy back if it differs: a screenshot of the chooser after *Suggest from the data*, and which of the five was the right one, or that none was.
+
+**CO-100. Files of two coordinate systems, points never classified, and stopping a long reading.**
+
+1. Add two files that state different coordinate systems (for example tiles of two different UTM zones). You should see a note that they are in different systems, the number of files per system, and the button *Keep only the files of this system*. Select one line and press the button: the files of the other system leave the list and a message says how many.
+2. Add a LAS or LAZ file in which no point is classified. The line should say so and what to do. Open *Details of the check* and press *Fix* on row A-22: the line becomes usable and says that every point is used as ground.
+3. Add a folder with a few hundred files and press Esc after a few seconds. The reading should stop within about a second and the files read so far should stay in the list.
+
+Copy back if it differs: the sentence and the button of the first action, the line of the second action before and after *Fix*, and the seconds that Esc took.
+
+**CO-101. A JPEG 2000 raster and the files that come with it.**
+
+1. Press *Add folder...* and choose the folder of a delivery that holds a JPEG 2000 elevation raster and the files that came with it. You should see one line for the raster that starts with "JPEG 2000 raster", with its size in cells, its cell size, its coordinate system, its range of values and its no-data value, and one line for each file that came with it that says "sidecar of" and the name. No line should say "cannot be used".
+2. Press *Review* and read the rows that start with "JPEG 2000". Compare each fact with the page of the agency that published the data. If the unit or the no-data value is not stated anywhere, the row should say so and not guess.
+3. If you have a JPEG 2000 raster of classes (a land-cover map), add it too. It should say "This raster looks like classes, not heights", and no terrain is built from it.
+
+Copy back if it differs: a screenshot of the list, the text of the JPEG 2000 rows, and what the agency says about the unit and the no-data value.
+
+**CO-102. A very large JPEG 2000 raster: an overview first, then only your area.**
+
+1. Add a JPEG 2000 raster of billions of cells (a file of several gigabytes). The first time it can take a minute or more: write down the seconds. Press Esc during it: it should stop within about a second. Add the same file again: it should be instant.
+2. You should see the row "JPEG 2000 detail" say that the whole raster is read at a lower detail and ask you to choose an area.
+3. Choose an area of a few hundred metres on the map and press *Review* again. The row should now say that the area was read at full detail. Press *Build*: Rhino stays usable and the result is verified.
+4. In Rhino measure the width of the model: it should equal the width you chose. Measure the height of an object you know (a building or a hill).
+
+Copy back if it differs: the size of the file, the seconds of the first and the second reading, whether Esc stopped it, the text of the row "JPEG 2000 detail" before and after you chose the area, and your measurements against the known values.
+
+**CO-103. The first opening of a very large JPEG 2000 raster: seconds, memory and Esc.**
+
+1. Close other big programs. Write down the memory of your computer, how much is free and the number of cores. Make the first opening really the first, as the full step CO-103 says (it names the index folder to delete for Windows and for Mac).
+2. Press *Add files...*, choose the raster and start a stopwatch when you press Open. You should see the line "Reading the JPEG 2000 index: N %" climb in three parts. Write down the seconds when it first shows 4 %, 30 % and 100 %, and when the file appears in the list. In Task Manager (or Activity Monitor on a Mac) write down the largest memory figure of Rhino, and its figure before.
+3. Remove the file and add it again. When the line shows about 50 % press Esc once. It should stop within about a second and say that the reading was cancelled. Write down the seconds; more than 3 seconds is a failure to report.
+4. If a message says the file has "code-blocks in one band" and has to be written again with precincts, do not repeat the step: copy the sentence.
+
+Copy back if it differs: all the seconds and memory figures you wrote down, and the sentence of a message if one appeared.
+
+**CO-104. The nearest populated place to a position you type.**
+
+1. Open the panel (`TerrainPanel`). In the *Where?* box type the latitude and longitude of a place you know, for example `46.95, 7.45`, and press *Go*. You should see under the "Found" line a line that starts with "Nearest place: " with a name, a distance and a direction. Check it on a map.
+2. Press *Centre the area here*. A second "Nearest place: " line should follow "Area set around the place".
+3. Type the name of a place, for example `Bern, Switzerland`, and press *Go*. There should be no "Nearest place" line, because the name is a place already.
+4. Type `0, -140` (open sea). You should see "Nearest place: none within 500 km" (in a French Rhino: "aucun à moins de 500 km").
+5. Run `TerrainLocate` and type the latitude and longitude of a place you know. The command line should print a line that starts with "Nearest place: " after the line that says the place was recorded.
+
+Copy back if it differs: the status text of each action as text or a screenshot, and the lines of the command line of the last action.
+
+**CO-105. Add files and Add folder: what the list says about every file, folder and mistake.**
+
+1. Run `Terrain`. On the first page read the grey line under the buttons. It should say that *Add folder* reads every file in the folder and in all of its sub-folders.
+2. Press *Add folder...* and choose a folder with LiDAR or GeoTIFF files in two or three sub-folders. You should see "Reading ..." with a bar at once, then one line per file with a plain status (usable, needs a coordinate system, cannot be read, skipped), and a line that starts with "Read N files from ..." and says how many were in the folder itself and how many in its sub-folders. The sentence above the list counts the same files.
+3. Press *Add folder...* and choose an empty folder. You should see a line "The folder ... has no files in it" with a next step.
+4. Press *Add files...* and choose a file that is already in the list. You should see "... is already in the list, so it was not added again", and no second line for the file.
+5. Choose a folder of a few hundred files and write down the seconds until the list is complete. The window should stay usable. Press Esc in the middle: what was read stays, and a line says "Reading ... was stopped: N of M files were read". Add the folder again to read the rest.
+6. Add a file of 0 bytes, a file that another program has open, and a file whose name has accents. You should see "this file is empty (0 bytes)", "this file is open in another program" and the name as it is, each with a next step and no technical text. Add the metadata file of a raster (for example `name.tif.xml`) without the raster: the line should say which data file it goes with and that it is not there.
+
+Copy back if it differs: a screenshot after the second, third, fourth and fifth actions, the seconds of the fifth with the number of files, the exact text of the lines of the sixth action, and a screenshot of any line that is empty, says only "cannot be read" without a reason, or shows technical text (a path, "Exception" or a code).
 
 ## 14. What it does not do
 

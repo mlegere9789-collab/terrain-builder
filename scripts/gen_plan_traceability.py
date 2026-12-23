@@ -70,7 +70,7 @@ def row(i, tests=(), rhino=(), note=""):
 
 
 # ---- 6.1 ingest
-row("I-01", [E2E("golden-audit", "audit-tutorial"), FZ("IO")], ["CO-7", "CO-98", "CO-100"])
+row("I-01", [E2E("golden-audit", "audit-tutorial"), FZ("IO")], ["CO-7", "CO-98", "CO-100", "CO-105"])
 row("I-02", [E2E("golden-audit"), FZ("IO")], note="the 14 golden tiles have no extension: the audit identifies them by content")
 row("I-03", [RP, E2E("build-solid-cleanwalls-off", "golden-seam-build")], note="the numpy reference writes its own GeoTIFFs; Terra places them from the embedded georeference")
 row("I-04", [E2E("golden-audit"), FZ("IO")], note="no direct unit test of the name parser: the differential audit of the golden set reads names of the plan's layout (the missing tile is found from names)")
@@ -105,7 +105,7 @@ row("G-05", [SWEEP], ["CO-12", "CO-14"], "the coordinate round trip of every CRS
 row("G-06", [FZ("Core")], ["CO-31"])
 row("G-07", [U("Fix.UnitsTests")], ["CO-29", "CO-56"])
 row("G-08", [E2E("build-solid-cleanwalls-off"), FZ("Core")], ["CO-7"], "AC-7 (exaggeration) is one line of every verification report")
-row("G-09", [U("AnyPlace.PlaceParserTests", "AnyPlace.PlaceResolverTests")], ["AP-2", "AP-3"])
+row("G-09", [U("AnyPlace.PlaceParserTests", "AnyPlace.PlaceResolverTests")], ["AP-2", "AP-3", "CO-104"])
 row("G-10", [E2E("datumnotes"), FZ("Geodesy", "Core")])
 # ---- 6.4 area of interest
 row("B-01", [RP, E2E("build-solid-cleanwalls-off", "estimate"), FZ("Core")], ["CO-7"], "typed and computed rectangles; the drag handles are Rhino")
