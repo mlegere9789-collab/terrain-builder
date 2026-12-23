@@ -38,6 +38,7 @@ Terrain Builder understands a postal code in the *Where?* box, in `TerrainLocate
 | Algeria (DZ) | 3162 | every code | 3162 |
 | Ecuador (EC) | 1225 | every code | 1225 |
 | Estonia (EE) | 5293 | every code | 5293 |
+| Egypt (EG) | 1788 | every code (Overture Maps places: the centre of the places that carry the code) | 1788 |
 | Spain (ES) | 11150 | every code | 11150 |
 | Finland (FI) | 3576 | every code | 3576 |
 | Falkland Islands (FK) | 1 | every code | 1 |
@@ -61,6 +62,7 @@ Terrain Builder understands a postal code in the *Where?* box, in `TerrainLocate
 | Hungary (HU) | 3046 | every code | 3046 |
 | Indonesia (ID) | 8266 | every code | 8266 |
 | Ireland (IE) | 139 | every code | 139 |
+| Israel (IL) | 6176 | every code (Overture Maps places: the centre of the places that carry the code) | 6176 |
 | Isle of Man (IM) | 9 | every code | 9 |
 | India (IN) | 19238 | every code | 19238 |
 | British Indian Ocean Territory (IO) | 1 | every code | 1 |
@@ -70,6 +72,7 @@ Terrain Builder understands a postal code in the *Where?* box, in `TerrainLocate
 | Japan (JP) | 142577 | the first 5 of 7 characters | 7361 |
 | Kenya (KE) | 877 | every code | 877 |
 | South Korea (KR) | 34249 | the first 4 of 5 characters | 3540 |
+| Kuwait (KW) | 289 | every code (Overture Maps places: the centre of the places that carry the code) | 289 |
 | Liechtenstein (LI) | 13 | every code | 13 |
 | Sri Lanka (LK) | 1833 | every code | 1833 |
 | Lithuania (LT) | 2023 | every code | 2023 |
@@ -84,11 +87,13 @@ Terrain Builder understands a postal code in the *Where?* box, in `TerrainLocate
 | Macao (MO) | 1 | every code | 1 |
 | Northern Mariana Islands (MP) | 3 | every code | 3 |
 | Martinique (MQ) | 95 | every code | 95 |
+| Malta (MT) | 1019 | every code (Overture Maps places: the centre of the places that carry the code) | 1019 |
 | Malawi (MW) | 491 | every code | 491 |
 | Mexico (MX) | 32448 | the first 4 of 5 characters | 8120 |
 | Malaysia (MY) | 2757 | every code | 2757 |
 | New Caledonia (NC) | 50 | every code | 50 |
 | Norfolk Island (NF) | 1 | every code | 1 |
+| Nigeria (NG) | 1188 | every code (Overture Maps places: the centre of the places that carry the code) | 1188 |
 | Netherlands (NL) | 4086 | every code | 4086 |
 | Norway (NO) | 5132 | every code | 5132 |
 | Nauru (NR) | 1 | every code | 1 |
@@ -110,6 +115,7 @@ Terrain Builder understands a postal code in the *Where?* box, in `TerrainLocate
 | Romania (RO) | 37914 | the first 5 of 6 characters | 5640 |
 | Serbia (RS) | 1149 | every code | 1149 |
 | Russia (RU) | 43538 | the first 5 of 6 characters | 8895 |
+| Saudi Arabia (SA) | 2864 | every code (Overture Maps places: the centre of the places that carry the code) | 2864 |
 | Sweden (SE) | 18887 | every code | 18887 |
 | Singapore (SG) | 121135 | the first 5 of 6 characters | 17052 |
 | Slovenia (SI) | 556 | every code | 556 |
@@ -129,8 +135,12 @@ Terrain Builder understands a postal code in the *Where?* box, in `TerrainLocate
 | Mayotte (YT) | 11 | every code | 11 |
 | South Africa (ZA) | 3266 | every code | 3266 |
 
+## Codes that do not come from GeoNames
+
+The GeoNames data has no usable rows for Egypt (EG), Israel (IL), Kuwait (KW), Malta (MT), Nigeria (NG), Saudi Arabia (SA). Their codes are read from the places of Overture Maps (theme places, release 2026-12-16.0, https://docs.overturemaps.org/; the records carry the licences CDLA-Permissive-2.0 (Meta), Apache-2.0 and CC0-1.0, which `tools/postal/read_overture_postcodes.py` checks record by record): a code is kept when at least three places carry it, its position is the median of their positions (places more than 25 km from it are left out), its place name the most frequent locality of those places, and codes that are one character repeated (`00000`) or all zeros are left out. These codes are therefore as exact as the addresses that the places carry: good to a district, not to a house, and a code that no three places carry is missing. Credit: "Postal codes: GeoNames (CC BY 4.0), Overture Maps Foundation (CDLA-Permissive-2.0, Apache-2.0, CC0-1.0)".
+
 ## Countries with no postal data bundled
 
-The GeoNames postal-code data has no file for these countries (or, for the United Arab Emirates, which has no postal-code system, only place names), so a code typed for them is not understood offline: Afghanistan (AF), Angola (AO), Antarctica (AQ), Antigua and Barbuda (AG), Aruba (AW), Bahamas (BS), Bahrain (BH), Barbados (BB), Belize (BZ), Benin (BJ), Bhutan (BT), Bolivia (BO), Bosnia and Herzegovina (BA), Botswana (BW), Bouvet Island (BV), British Virgin Islands (VG), Brunei (BN), Burkina Faso (BF), Burundi (BI), Cambodia (KH), Cameroon (CM), Cape Verde (CV), Caribbean Netherlands (BQ), Cayman Islands (KY), Central African Republic (CF), Chad (TD), Comoros (KM), Cook Islands (CK), Cuba (CU), Curaçao (CW), Côte d'Ivoire (CI), Democratic Republic of the Congo (CD), Djibouti (DJ), Dominica (DM), Egypt (EG), El Salvador (SV), Equatorial Guinea (GQ), Eritrea (ER), Eswatini (SZ), Ethiopia (ET), Fiji (FJ), French Southern Territories (TF), Gabon (GA), Gambia (GM), Georgia (GE), Ghana (GH), Greece (GR), Grenada (GD), Guinea (GN), Guinea-Bissau (GW), Guyana (GY), Iran (IR), Iraq (IQ), Israel (IL), Jamaica (JM), Jordan (JO), Kazakhstan (KZ), Kiribati (KI), Kosovo (XK), Kuwait (KW), Kyrgyzstan (KG), Laos (LA), Lebanon (LB), Lesotho (LS), Liberia (LR), Libya (LY), Madagascar (MG), Maldives (MV), Mali (ML), Malta (MT), Mauritania (MR), Mauritius (MU), Montenegro (ME), Montserrat (MS), Mozambique (MZ), Myanmar (MM), Namibia (NA), Nepal (NP), Nicaragua (NI), Niger (NE), Nigeria (NG), North Korea (KP), Oman (OM), Palestine (PS), Papua New Guinea (PG), Qatar (QA), Republic of the Congo (CG), Rwanda (RW), Saint Barthélemy (BL), Saint Helena (SH), Saint Kitts and Nevis (KN), Saint Lucia (LC), Saint Martin (French part) (MF), Saint Vincent and the Grenadines (VC), Saudi Arabia (SA), Senegal (SN), Seychelles (SC), Sierra Leone (SL), Sint Maarten (SX), Solomon Islands (SB), Somalia (SO), South Sudan (SS), Sudan (SD), Suriname (SR), Syria (SY), São Tomé and Príncipe (ST), Taiwan (TW), Tajikistan (TJ), Tanzania (TZ), Timor-Leste (TL), Togo (TG), Tokelau (TK), Tonga (TO), Trinidad and Tobago (TT), Tunisia (TN), Turkmenistan (TM), Tuvalu (TV), Uganda (UG), United Arab Emirates (AE), United States Minor Outlying Islands (UM), Uzbekistan (UZ), Vanuatu (VU), Venezuela (VE), Vietnam (VN), Western Sahara (EH), Yemen (YE), Zambia (ZM), Zimbabwe (ZW).
+Neither the GeoNames postal-code data nor the places of Overture Maps give a usable table for these countries (the United Arab Emirates and Qatar have no postal-code system, and the places of the others carry too few codes), so a code typed for them is not understood offline: Afghanistan (AF), Angola (AO), Antarctica (AQ), Antigua and Barbuda (AG), Aruba (AW), Bahamas (BS), Bahrain (BH), Barbados (BB), Belize (BZ), Benin (BJ), Bhutan (BT), Bolivia (BO), Bosnia and Herzegovina (BA), Botswana (BW), Bouvet Island (BV), British Virgin Islands (VG), Brunei (BN), Burkina Faso (BF), Burundi (BI), Cambodia (KH), Cameroon (CM), Cape Verde (CV), Caribbean Netherlands (BQ), Cayman Islands (KY), Central African Republic (CF), Chad (TD), Comoros (KM), Cook Islands (CK), Cuba (CU), Curaçao (CW), Côte d'Ivoire (CI), Democratic Republic of the Congo (CD), Djibouti (DJ), Dominica (DM), El Salvador (SV), Equatorial Guinea (GQ), Eritrea (ER), Eswatini (SZ), Ethiopia (ET), Fiji (FJ), French Southern Territories (TF), Gabon (GA), Gambia (GM), Georgia (GE), Ghana (GH), Greece (GR), Grenada (GD), Guinea (GN), Guinea-Bissau (GW), Guyana (GY), Iran (IR), Iraq (IQ), Jamaica (JM), Jordan (JO), Kazakhstan (KZ), Kiribati (KI), Kosovo (XK), Kyrgyzstan (KG), Laos (LA), Lebanon (LB), Lesotho (LS), Liberia (LR), Libya (LY), Madagascar (MG), Maldives (MV), Mali (ML), Mauritania (MR), Mauritius (MU), Montenegro (ME), Montserrat (MS), Mozambique (MZ), Myanmar (MM), Namibia (NA), Nepal (NP), Nicaragua (NI), Niger (NE), North Korea (KP), Oman (OM), Palestine (PS), Papua New Guinea (PG), Qatar (QA), Republic of the Congo (CG), Rwanda (RW), Saint Barthélemy (BL), Saint Helena (SH), Saint Kitts and Nevis (KN), Saint Lucia (LC), Saint Martin (French part) (MF), Saint Vincent and the Grenadines (VC), Senegal (SN), Seychelles (SC), Sierra Leone (SL), Sint Maarten (SX), Solomon Islands (SB), Somalia (SO), South Sudan (SS), Sudan (SD), Suriname (SR), Syria (SY), São Tomé and Príncipe (ST), Taiwan (TW), Tajikistan (TJ), Tanzania (TZ), Timor-Leste (TL), Togo (TG), Tokelau (TK), Tonga (TO), Trinidad and Tobago (TT), Tunisia (TN), Turkmenistan (TM), Tuvalu (TV), Uganda (UG), United Arab Emirates (AE), United States Minor Outlying Islands (UM), Uzbekistan (UZ), Vanuatu (VU), Venezuela (VE), Vietnam (VN), Western Sahara (EH), Yemen (YE), Zambia (ZM), Zimbabwe (ZW).
 
 Typing the country with the code (`1234 AB nl`, `02139 us`, `us 02139`, `02139, USA`) picks the country; without it a code that several countries use is shown with the countries it fits, to choose from.

@@ -239,7 +239,9 @@ public sealed class PlaceBox : Panel
 		_fix = fix;
 		double side = _side.Value;
 		_current = PlacePlan.For(fix, side);
-		_status.Text = Loc.F("place.found", _current.StatusLine(Loc.French)) + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
+		// typed coordinates (or UTM, MGRS, a plus code, a map link) get the populated place nearest to them, offline ("2.1 km SW of Name, Region")
+		string nearest = _current.NearestLine(Loc.French);
+		_status.Text = Loc.F("place.found", _current.StatusLine(Loc.French)) + (nearest.Length > 0 ? "\n" + nearest : "") + (fix.Warnings.Count > 0 ? "\n" + string.Join("\n", System.Linq.Enumerable.Select(fix.Warnings, w => w.ToString())) : "");
 		_plan.Text = _current.Summary(Loc.French);
 		bool noCrs = string.IsNullOrWhiteSpace(_host.KnownCrs);
 		_auto.Visible = noCrs;
@@ -270,6 +272,11 @@ public sealed class PlaceBox : Panel
 		{
 			PlaceArea a = _host.UsePlace(_fix, _text.Text ?? "", _side.Value, _auto.Checked == true);
 			_status.Text = Loc.F("place.centred", a.Aoi.XMin.ToString("F1", CultureInfo.InvariantCulture), a.Aoi.XMax.ToString("F1", CultureInfo.InvariantCulture), a.Aoi.YMin.ToString("F1", CultureInfo.InvariantCulture), a.Aoi.YMax.ToString("F1", CultureInfo.InvariantCulture), a.Crs.Epsg);
+			if (_current != null && NearestPlace.IsTypedPosition(_fix.Kind))
+			{
+				// the area was centred on a typed position: the populated place nearest to the centre of the area
+				_status.Text += "\n" + _current.AreaNearestLine(Loc.French);
+			}
 		}
 		catch (TerraException ex)
 		{

@@ -116,18 +116,18 @@ public sealed class FixYPlacesTests
 	{
 		string doc = SourceTree.Read("docs/PLACES_COVERAGE.md");
 		Dictionary<string, int[]> rows = new Dictionary<string, int[]>(StringComparer.Ordinal);
-		foreach (Match m in Regex.Matches(doc, @"^\| .+? \(([A-Z]{2})\) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", RegexOptions.Multiline | RegexOptions.CultureInvariant))
+		foreach (Match m in Regex.Matches(doc, @"^\| .+? \(([A-Z]{2})\) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", RegexOptions.Multiline | RegexOptions.CultureInvariant))
 		{
-			rows[m.Groups[1].Value] = Enumerable.Range(2, 8).Select(i => int.Parse(m.Groups[i].Value, CultureInfo.InvariantCulture)).ToArray();
+			rows[m.Groups[1].Value] = Enumerable.Range(2, 9).Select(i => int.Parse(m.Groups[i].Value, CultureInfo.InvariantCulture)).ToArray();
 		}
 		Assert.Equal(Gazetteer.CountsByCountry.Count, rows.Count);
 		long total = 0, overture = 0;
 		foreach (KeyValuePair<string, int> kv in Gazetteer.CountsByCountry)
 		{
-			int[] r = rows[kv.Key];   // overture, repeats, english forms, geonames, gnis kept, hand-made, one place, bundled
-			Assert.Equal(r[7], kv.Value);
-			Assert.Equal(r[0] - r[1] + r[2] + r[3] + r[4] + r[5] - r[6], r[7]);
-			Assert.True(r[7] >= r[3] - r[6], kv.Key + ": the GeoNames rows are bundled (a place that two sources name is kept once)");
+			int[] r = rows[kv.Key];   // overture, repeats, english forms, geonames, gnis kept, Who's On First kept (round AD), hand-made, one place, bundled
+			Assert.Equal(r[8], kv.Value);
+			Assert.Equal(r[0] - r[1] + r[2] + r[3] + r[4] + r[5] + r[6] - r[7], r[8]);
+			Assert.True(r[8] >= r[3] - r[7], kv.Key + ": the GeoNames rows are bundled (a place that two sources name is kept once)");
 			total += kv.Value;
 			overture += r[0];
 		}

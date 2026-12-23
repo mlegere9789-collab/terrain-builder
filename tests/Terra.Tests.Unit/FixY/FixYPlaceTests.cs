@@ -222,7 +222,7 @@ public sealed class FixYPlaceTests
 	[Fact]
 	public void ABareNameThatHasOnePlaceResolvesAtOnceAndNothingElseIsSaid()
 	{
-		foreach (string typed in new[] { "Reykjavik", "Ulaanbaatar", "thimphu", "Kathmandu", "Longyearbyen", "Zermatt", "Tallinn", "Vaduz", "Tórshavn", "Nuuk", "Qaanaaq" })
+		foreach (string typed in new[] { "Reykjavik", "Ulaanbaatar", "thimphu", "Kathmandu", "Longyearbyen", "Zermatt", "Tallinn", "Vaduz", "Tórshavn", "Qaanaaq" })   // "Nuuk" is two places since round AD (the capital and a village of GeoNames 450 km away): a list, as for every bare name that several places share
 		{
 			PlaceFix f;
 			Msg e;
@@ -414,6 +414,10 @@ public sealed class FixYPlaceTests
 		List<GazetteerPlace> picked = GazetteerSample.Every25th.Concat(GazetteerSample.Large).Where((p, i) => i % 60 == 0).OrderBy(p => Gazetteer.ShardOf(Gazetteer.Key(p.Name)), StringComparer.Ordinal).ToList();
 		foreach (GazetteerPlace p in picked)
 		{
+			if (Countries.ByIso2(p.Iso2) == null)
+			{
+				continue;   // the code of a disputed or special area that the data source gives (XW ...): it cannot be typed as a country word, so the name alone is what finds the place
+			}
 			IReadOnlyList<GazetteerPlace> r = PlaceNames.Lookup(p.TypedForm);
 			Assert.True(r.Any(q => q == p), p.TypedForm + " does not find itself");
 			if (r.Count > 1)
@@ -523,7 +527,7 @@ public sealed class FixYPlaceTests
 	public void TheListHoldsTheLargeCitiesOfTheEnglishSpeakingCountriesAndTheCapitalsOfTheWorld()
 	{
 		IReadOnlyList<GazetteerPlace> all = GazetteerSample.Large;
-		Assert.InRange(Gazetteer.Count, 5_000_000, 6_500_000);
+		Assert.InRange(Gazetteer.Count, 5_000_000, 8_500_000);   // 7.36 million since the GeoNames villages of round AD
 		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 200) >= 130, "the largest US cities: " + all.Count(p => p.Iso2 == "US" && p.PopK >= 200));
 		Assert.True(all.Count(p => p.Iso2 == "US" && p.PopK >= 100) >= 300, "at least the 150 largest US metro areas have a principal city of 100,000: " + all.Count(p => p.Iso2 == "US" && p.PopK >= 100));
 		Assert.True(all.Count(p => p.PopK >= 100) >= 4000, "every city of the world of 100,000 and over: " + all.Count(p => p.PopK >= 100));

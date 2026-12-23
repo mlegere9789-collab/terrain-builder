@@ -41,7 +41,13 @@ public static class Caller
     {
         var t = side.Type(asm, typeName);
         var m = Find(t, key);
+        FuzzFolder.Clean();   // every call starts in an empty folder: a file left by an earlier call (CreateNew on an existing name) made the constructor, and so the arguments, differ
         var g = new Gen(seed);
+        try { return InvokeWith(g, t, m); } finally { g.DisposeAll(); }
+    }
+
+    static string InvokeWith(Gen g, Type t, MethodBase m)
+    {
         object inst = null;
         if (!m.IsStatic && !m.IsConstructor) inst = g.Make(t);
         var ps = m.GetParameters();
@@ -51,11 +57,49 @@ public static class Caller
         object ret; string err = null;
         try { ret = m.IsConstructor ? ((ConstructorInfo)m).Invoke(args) : m.Invoke(inst, args); }
         catch (TargetInvocationException e) { ret = null; err = e.InnerException.GetType().FullName + ":" + (e.InnerException is AggregateException ag ? "[" + string.Join("|", ag.InnerExceptions.Select(x => x.GetType().FullName + ":" + x.Message).Distinct().OrderBy(x => x, StringComparer.Ordinal)) + "]" : e.InnerException.Message); }
+        g.Track(ret);
         var sb = new StringBuilder();
         sb.Append("ret=").Append(err != null ? "EX " + err : Dump.Of(ret));
         for (int i = 0; i < args.Length; i++) if (ps[i].ParameterType.IsByRef || ps[i].ParameterType.IsArray || !ps[i].ParameterType.IsValueType) sb.Append("\narg").Append(i).Append('=').Append(Dump.Of(args[i]));
         if (inst != null) sb.Append("\ninst=").Append(Dump.Of(inst));
         return sb.ToString();
+    }
+}
+
+/// <summary>
+/// The working folder of one fuzz run: the current directory while the methods are called (a generated file name such as "a.tif" is relative to it). One folder per process and library, so that two test
+/// processes (a run of master and a run of the pure tag, a verification pass and a regeneration) never see each other's files and nothing deletes the folder of a run that is still going.
+/// </summary>
+public static class FuzzFolder
+{
+    public static string For(string asm, int processId) => Path.Combine(Path.GetTempPath(), "terra-fuzz-" + asm + "-" + processId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+    /// <summary>Empties the current directory (the working folder of the run): files and folders.</summary>
+    public static void Clean()
+    {
+        try
+        {
+            var cwd = Directory.GetCurrentDirectory();
+            foreach (var f in Directory.GetFiles(cwd)) { try { File.Delete(f); } catch { } }
+            foreach (var d in Directory.GetDirectories(cwd)) { try { Directory.Delete(d, true); } catch { } }
+        }
+        catch { }
+    }
+
+    /// <summary>Removes the folders of processes that are gone (a run that was killed leaves its folder).</summary>
+    public static void RemoveStale()
+    {
+        try
+        {
+            foreach (var d in Directory.GetDirectories(Path.GetTempPath(), "terra-fuzz-Terra.*-*"))
+            {
+                var tail = Path.GetFileName(d); int dash = tail.LastIndexOf('-');
+                if (dash < 0 || !int.TryParse(tail.Substring(dash + 1), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var pid) || pid == Environment.ProcessId) continue;
+                bool alive; try { alive = !System.Diagnostics.Process.GetProcessById(pid).HasExited; } catch (ArgumentException) { alive = false; }
+                if (!alive) { try { Directory.Delete(d, true); } catch { } }
+            }
+        }
+        catch { }
     }
 }
 
@@ -76,7 +120,7 @@ public class DiffFuzz
     public void EveryMethodFamily(string asm)
     {
         int seeds = int.TryParse(Environment.GetEnvironmentVariable("TERRA_FUZZ_SEEDS"), out var s) ? s : 10;
-        var cwd = Path.Combine(Path.GetTempPath(), "terra-fuzz-" + asm); if (Directory.Exists(cwd)) Directory.Delete(cwd, true);
+        var cwd = FuzzFolder.For(asm, Environment.ProcessId); FuzzFolder.RemoveStale(); if (Directory.Exists(cwd)) Directory.Delete(cwd, true);
         Directory.CreateDirectory(cwd);
         var old = Directory.GetCurrentDirectory(); Directory.SetCurrentDirectory(cwd);
         var hungList = new List<string>(); var diffs = new List<Prob>(); int calls = 0, compared = 0, ok = 0, skipped = 0, hung = 0, nondet = 0;

@@ -8,14 +8,16 @@ Sources (all read through the proxy of the build machine; hashes below are check
   * GeoNames cities500 (CC BY 4.0) from the PyPI wheel geonamescache 3.0.2 (MIT code): the populated places of 500 inhabitants and over, with their population.
   * USGS Geographic Names Information System, Domestic Names (public domain): populated places, census designated places, civil divisions and military sites of the United States and its territories.
   * the 360 hand-made rows of tools/gazetteer/base_gazetteer.txt (cities and landmarks with their alternative names).
-Usage: python3 -I tools/gazetteer/build_places.py <geonamescache wheel> <DomesticNames_AllStates_Text.zip> <division.parquet>
+  * Who's On First (lane AD, AD-3), the GeoNames villages it carries (records with src:geom geonames; see tools/gazetteer/read_wof.py): the populated places of GeoNames below the 500 inhabitants of
+    cities500, for every country but the United States, Canada, Australia and the United Kingdom (whose first-level regions the places need). CC BY 4.0 (GeoNames), credit "Who's On First".
+Usage (needs numpy and shapely): python3 tools/gazetteer/build_places.py <geonamescache wheel> <DomesticNames_AllStates_Text.zip> <division.parquet> <folder of the wof_<cc>.zip files>
 
 Format of places.bin: the 8 bytes "TPLC1" + LF + 2 bytes padding, a 4-byte little-endian length L of the index, the index (UTF-8 text, L bytes), then the bodies. The index has lines
   "#country|ISO2|rows"  (rows bundled for the country) and "shard|offset|length|rows" (offset from the start of the bodies).
 Each body is a gzip stream of UTF-8 lines  name|ISO2|region|lat|lon|popK|rank|kind|alts , sorted by the matching key of the name (Terra.AnyPlace.Gazetteer.Key); the shard of a name is the first two
 characters of its key (a letter or digit followed by a letter or digit), "<c>_" for a key of one character, "u<hex>" (the Unicode block of its first character) for any other script.
 """
-import collections, csv, gzip, hashlib, io, json, math, os, struct, sys, unicodedata, zipfile
+import collections, csv, glob, gzip, hashlib, io, json, math, os, struct, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -87,7 +89,9 @@ def admin(cc, code):
 
 
 def main():
-    whl, gnis_zip, parquet = sys.argv[1:4]
+    whl, gnis_zip, parquet, wof_dir = sys.argv[1:5]
+    sys.path.insert(0, HERE)
+    import read_wof
     import pyarrow.parquet as pq
     import pyarrow.compute as pc
     for path, want in ((whl, WHEEL_SHA256), (gnis_zip, GNIS_SHA256), (parquet, OVERTURE_SHA256)):
@@ -259,6 +263,86 @@ def main():
                         ov_alias[iso] += 1
         if rg % 32 == 0:
             print("row group", rg, "of", pf.num_row_groups, file=sys.stderr)
+    # ---------------------------------------------------------------- Who's On First (the GeoNames villages)
+    # A row is kept when the list holds no place of the same name within 15 km (the rule of every source) and no populated place of any name within 300 m (the same place under another spelling).
+    wof_stats = collections.defaultdict(collections.Counter)
+    by_key = collections.defaultdict(list)
+    grid = collections.defaultdict(list)
+    POP_KINDS = set("ctvhlanmi")
+
+    def note(iso, k, lat, lon, kind):
+        by_key[(iso, k)].append((lat, lon))
+        if kind in POP_KINDS:
+            grid[(math.floor(lat * 200), math.floor(lon * 200))].append((lat, lon))
+
+    for rows_ in shards.values():
+        for r in rows_:
+            note(r[1], r[0], r[4], r[5], r[8])
+    for e in extras:
+        if not (e["src"] == "gnis" and e["covered"]):
+            note(e["iso"], e["key"], e["lat"], e["lon"], e["kind"])
+    names_ok = set()
+    for l in open(os.path.join(ROOT, "src", "Terra.AnyPlace", "Data", "countries.txt"), encoding="utf-8"):
+        f = l.rstrip("\n").split("|")
+        if len(f) > 2 and not l.startswith("#"):
+            names_ok.add(f[0])
+    wof_all = read_wof.read_all(wof_dir)
+    # the outlines of the countries as the program reads them (Natural Earth 1:50m, quantised): a village none of whose nine points (itself and the eight 0.15 degree away) lies in its own country, with the outline widened by 0.02 degree (the test of the guard
+    # CountryLocatorTests) is a wrong position or a border that the outline cannot place, and is not bundled. A country with no outline of its own is not tested.
+    import numpy as np
+    import shapely
+    from shapely.geometry import Polygon
+    outl = json.load(gzip.open(os.path.join(ROOT, "src", "Terra.AnyPlace", "Data", "country_outlines.json.gz"), "rt", encoding="utf-8"))
+    own = collections.defaultdict(list)
+    for c in outl["c"]:
+        for poly in c["p"]:
+            rings = [[(ring[i] / outl["q"], ring[i + 1] / outl["q"]) for i in range(0, len(ring), 2)] for ring in poly]
+            own[c["i"]].append(Polygon(rings[0], rings[1:]).buffer(0.02))
+    own = {iso: shapely.union_all(ps) for iso, ps in own.items()}
+    for g in own.values():
+        shapely.prepare(g)
+    by_iso = collections.defaultdict(list)
+    for w in wof_all:
+        by_iso[w["iso"]].append(w)
+    for iso, ws in by_iso.items():
+        if iso in own:
+            xs, ys = np.array([w["lon"] for w in ws]), np.array([w["lat"] for w in ws])
+            ok = np.zeros(len(ws), dtype=bool)
+            for dy in (-0.15, 0.0, 0.15):   # the guard accepts a place when one of the nine points around it (0.15 degree away) is in its country
+                for dx in (-0.15, 0.0, 0.15):
+                    ok |= shapely.contains_xy(own[iso], xs + dx, ys + dy)
+            for w, o in zip(ws, ok):
+                w["inside"] = bool(o)
+    for w in sorted(wof_all, key=lambda w: (w["iso"], w["gid"])):
+        iso = w["iso"]
+        if iso not in names_ok or iso in ("US", "CA", "AU", "GB"):
+            continue
+        st = wof_stats[iso]
+        st["read"] += 1
+        if iso.startswith("X") and iso != "XK":
+            st["unusable"] += 1   # a code of a disputed or special area: the place box cannot be told it by a country word
+            continue
+        k = key_of(w["name"])
+        if not k or shard_of(k) is None:
+            st["unusable"] += 1
+            continue
+        if not w.get("inside", True):
+            st["outside its country"] += 1
+            continue
+        lat, lon = w["lat"], w["lon"]
+        if any(dist(lat, lon, a, b) < 15 for a, b in by_key.get((iso, k), ())):
+            st["same name"] += 1
+            continue
+        cx, cy = math.floor(lat * 200), math.floor(lon * 200)
+        if any(dist(lat, lon, a, b) < 0.3 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for a, b in grid.get((cx + dx, cy + dy), ())):
+            st["near"] += 1
+            continue
+        pk = w["pop"] // 1000
+        kind = "c" if w["pop"] >= 100000 else "t" if w["pop"] >= 10000 else "v" if w["pop"] >= 1000 else "h" if w["pop"] > 0 else "l"
+        e = {"name": w["name"], "iso": iso, "lat": lat, "lon": lon, "adm": "", "pop": pk, "rank": rank_of(pk), "kind": kind, "alts": "", "src": "wof", "prec": 3, "key": k}
+        extras.append(e)
+        note(iso, k, lat, lon, kind)
+        st["kept"] += 1
     # ---------------------------------------------------------------- the extras that stay
     kept_extra = collections.Counter()
     for e in extras:
@@ -354,22 +438,31 @@ def main():
         ge = kept_extra[(iso, "geonames")]
         gn = kept_extra[(iso, "gnis")]
         bs = kept_extra[(iso, "base")]
-        rows.append((iso, ov_read[iso], ov_dup[iso], ov_alias[iso], ge, gn, bs, merged[iso], per_country[iso]))
-        assert per_country[iso] == ov_read[iso] - ov_dup[iso] + ov_alias[iso] + ge + gn + bs - merged[iso], (iso,)
+        wf = kept_extra[(iso, "wof")]
+        rows.append((iso, ov_read[iso], ov_dup[iso], ov_alias[iso], ge, gn, wf, bs, merged[iso], per_country[iso]))
+        assert per_country[iso] == ov_read[iso] - ov_dup[iso] + ov_alias[iso] + ge + gn + wf + bs - merged[iso], (iso,)
     md = ["# Places: what is bundled", "",
-          "Terrain Builder finds a place by its name offline, anywhere on Earth: the file `places.bin` of the plug-in holds **%s named places** of %d countries and territories: the localities (cities, towns, villages, hamlets), local administrative areas, neighbourhoods, counties, regions and countries of every country. The file is made by `tools/gazetteer/build_places.py` from four sources (below); each row is a name, a country, a region (a US state, a Canadian province, an Australian state or a UK nation where the place box knows it), a position (good to about 100 m), a population when a source has one and a kind (city, town, village, hamlet, ...)." % (format(total, ","), len(per_country)), "",
+          "Terrain Builder finds a place by its name offline, anywhere on Earth: the file `places.bin` of the plug-in holds **%s named places** of %d countries and territories: the localities (cities, towns, villages, hamlets), local administrative areas, neighbourhoods, counties, regions and countries of every country. The file is made by `tools/gazetteer/build_places.py` from five sources (below); each row is a name, a country, a region (a US state, a Canadian province, an Australian state or a UK nation where the place box knows it), a position (good to about 100 m), a population when a source has one and a kind (city, town, village, hamlet, ...)." % (format(total, ","), len(per_country)), "",
           "| Source | Licence | What was read |", "|---|---|---|",
           "| Overture Maps Foundation, divisions theme, release 2026-12-16.0 (https://docs.overturemaps.org/), file SHA-256 `%s` | per record: OpenStreetMap contributors, ODbL 1.0 (about 99 %%); CC0 1.0; CC BY 4.0 (geoBoundaries) | %s places of the world (the names, countries and positions of the places, the population where the record has one) |" % (OVERTURE_SHA256, format(sum(ov_read.values()), ",")),
           "| GeoNames cities500 (https://www.geonames.org/), from the PyPI wheel geonamescache 3.0.2 (SHA-256 `%s`) | Creative Commons Attribution 4.0 | %s populated places of 500 inhabitants and over, with their population |" % (WHEEL_SHA256, format(sum(geo_rows.values()), ",")),
           "| USGS Geographic Names Information System, Domestic Names, `DomesticNames_AllStates_Text.zip` of https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/ (SHA-256 `%s`) | public domain (US Government work) | %s populated places, census designated places, civil divisions and military sites of the United States and its territories |" % (GNIS_SHA256, format(sum(gnis_read.values()), ",")),
+          "| Who's On First, the repositories `whosonfirst-data/whosonfirst-data-admin-<cc>` of GitHub (snapshot of 2024-03; the SHA-256 of each of the %d files read is in `tools/gazetteer/WOF_SOURCES.txt`), only the records of placetype locality whose geometry source is GeoNames (`src:geom` = `geonames`: the populated places of GeoNames below 500 inhabitants that cities500 does not hold; feature codes PPL, PPLA..PPLA5, PPLC, PPLG, PPLL, PPLS, PPLF; not ceased, not deprecated, not superseded), read by `tools/gazetteer/read_wof.py` for every country but the United States, Canada, Australia and the United Kingdom | GeoNames data: Creative Commons Attribution 4.0 (credit: GeoNames, https://www.geonames.org); the repositories ask for the credit \"Data from Who's On First\" with a link to https://github.com/whosonfirst-data/whosonfirst-data/blob/master/LICENSE.md | %s populated places read, %s kept (below) |" % (len(wof_all) and len(glob.glob(os.path.join(wof_dir, "wof_??.zip"))), format(sum(v["read"] for v in wof_stats.values()), ","), format(sum(v["kept"] for v in wof_stats.values()), ",")),
           "| the 360 hand-made rows (`tools/gazetteer/base_gazetteer.txt`) | facts | cities and landmarks with their alternative names |", "",
-          "A place of one source that another source also has (the same name in the same country within 15 km) is bundled once: the GeoNames and hand-made rows win (they carry the population), the GNIS rows stand when no other source has the place, the Overture row stands otherwise. A name that has an English form in Overture is also bundled under it; the same name in the same country is kept once for one place (within 15 km; a county, region or country named like a populated place of the same country within 200 km is that place). The columns below are exact: *bundled = Overture rows - repeats + English forms + GeoNames + GNIS rows kept + hand-made - one place* (*one place*: rows of one country with the same name that name the same place, a city and its municipality, the English and the local spelling, a county named like its main town, are kept once); `PlacesCoverageTests` checks them against the file.", "",
-          "Credit: \"Places: (c) OpenStreetMap contributors (ODbL 1.0, https://www.openstreetmap.org/copyright), Overture Maps Foundation, GeoNames (CC BY 4.0, https://www.geonames.org), US Geological Survey GNIS\". The file `places.bin` is a database made from these sources and is offered under the ODbL 1.0 for its OpenStreetMap part (the share-alike rule is about the database, not about the program that reads it).", "",
-          "| Country | Overture rows | repeats | English forms | GeoNames | GNIS kept | hand-made | one place | bundled |", "|---|---|---|---|---|---|---|---|---|"]
+          "A place of one source that another source also has (the same name in the same country within 15 km) is bundled once: the GeoNames and hand-made rows win (they carry the population), the GNIS rows stand when no other source has the place, the Overture row stands otherwise. A name that has an English form in Overture is also bundled under it; the same name in the same country is kept once for one place (within 15 km; a county, region or country named like a populated place of the same country within 200 km is that place). The columns below are exact: *bundled = Overture rows - repeats + English forms + GeoNames + GNIS rows kept + Who's On First rows kept + hand-made - one place* (*one place*: rows of one country with the same name that name the same place, a city and its municipality, the English and the local spelling, a county named like its main town, are kept once); `PlacesCoverageTests` checks them against the file.", "",
+          "Credit: \"Places: (c) OpenStreetMap contributors (ODbL 1.0, https://www.openstreetmap.org/copyright), Overture Maps Foundation, GeoNames (CC BY 4.0, https://www.geonames.org), Who's On First, US Geological Survey GNIS\". The file `places.bin` is a database made from these sources and is offered under the ODbL 1.0 for its OpenStreetMap part (the share-alike rule is about the database, not about the program that reads it).", "",
+          "| Country | Overture rows | repeats | English forms | GeoNames | GNIS kept | Who's On First kept | hand-made | one place | bundled |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append("| %s (%s) | %d | %d | %d | %d | %d | %d | %d | %d |" % ((names_en.get(r[0], r[0]), r[0]) + r[1:]))
+        md.append("| %s (%s) | %d | %d | %d | %d | %d | %d | %d | %d | %d |" % ((names_en.get(r[0], r[0]), r[0]) + r[1:]))
+    md += ["", "## Who's On First: the villages of GeoNames, country by country", "",
+           "A row is kept when the list holds no place of the same name in the same country within 15 km (the rule of every source) and no populated place of any name within 300 m (the same place under another spelling). *outside its country*: none of the nine points around it (itself and eight 0.15 degree away) in its own country (Natural Earth 1:50m, the outlines the program uses, widened by 0.02 degree), a wrong position or a border that the outline cannot place. *unusable*: a name with no letter or digit, or the code of a disputed or special area (`XW` ...), which the place box cannot be told by a country word.", "",
+           "| Country | read | same name within 15 km | a place within 300 m | outside its country | unusable | kept |", "|---|---|---|---|---|---|---|"]
+    for iso in sorted(wof_stats):
+        st = wof_stats[iso]
+        md.append("| %s (%s) | %d | %d | %d | %d | %d | %d |" % (names_en.get(iso, iso), iso, st["read"], st["same name"], st["near"], st["outside its country"], st["unusable"], st["kept"]))
     md += ["", "## What is not here", "",
-           "Overture Maps carries the places that OpenStreetMap carries: a country whose villages are not in OpenStreetMap is shorter here than on the ground. Places that no source on this list holds (the smallest hamlets of countries where OpenStreetMap has few) are found by the online place search if you tick it, or by a postal code (`docs/POSTAL_COVERAGE.md`). The host `download.geonames.org`, the USGS site `geonames.usgs.gov`, `geonames.nga.mil`, `download.geofabrik.de`, `overpass-api.de`, `huggingface.co`, `www.wikidata.org`, `dumps.wikimedia.org`, `www2.census.gov`, `zenodo.org` and `data.humdata.org` were refused by the build machine's network, so the complete GeoNames dump (allCountries) and the national gazetteers of other countries could not be read; no country is bundled from less than the sources above.", ""]
+           "**No claim of completeness.** Overture Maps carries the places that OpenStreetMap carries, GeoNames cities500 the places of 500 inhabitants and over, Who's On First the villages that GeoNames held in its 2024 snapshot: a country whose villages are in none of them is shorter here than on the ground, and a village founded or renamed after these snapshots is missing. Villages missing from the list are found by the online place search if you tick it, or by a postal code (`docs/POSTAL_COVERAGE.md`). The United States, Canada, Australia and the United Kingdom have no Who's On First rows (the first-level region of a place is needed there, and the OpenStreetMap and GNIS rows are the thick ones).", "",
+           "**Hosts tried for this list (the answers of the build machine's network).** Reached, and used: `raw.githubusercontent.com` (the postal files, test data), `codeload.github.com` (the repository archives of Who's On First and of countries-states-cities-database), `pypi.org` (the GeoNames wheel), `prd-tnm.s3.amazonaws.com` (GNIS), the public bucket of Overture Maps (divisions and places themes). Reached, nothing usable beyond what is above: `registry.npmjs.org` (the npm packages that carry GeoNames, such as `all-the-cities`, carry cities500 again), `pypi.org` packages (`reverse_geocoder`, `pgeocode` and others read cities1000 or download at run time), `gitlab.com`, `bitbucket.org`, `proxy.golang.org`, `index.crates.io`, `api.nuget.org`, `rubygems.org`. Reached, read, not merged: the repository `dr5hn/countries-states-cities-database` (ODbL 1.0, 176,659 cities: 8,012 have no place of that name in the list, mostly districts and provinces named like a town, and its README says that the redistribution basis of 233 of its sources is still under review, so none of it is bundled). Refused (connection rejected by the proxy, or no answer): `download.geonames.org`, `www.geonames.org`, `public.opendatasoft.com`, `data.opendatasoft.com`, `geonames.usgs.gov`, `geonames.nga.mil`, `download.geofabrik.de`, `planet.openstreetmap.org`, `overpass-api.de`, `dist.whosonfirst.org`, `data.whosonfirst.org`, `www.naturalearthdata.com`, `naciscdn.org`, `huggingface.co`, `www.wikidata.org`, `query.wikidata.org`, `en.wikipedia.org`, `dumps.wikimedia.org`, `www2.census.gov`, `zenodo.org`, `data.humdata.org`, `data.gov.il`, `www.geoboundaries.org`, `registry.opendata.aws`, `unpkg.com`, `cdn.jsdelivr.net`, `opendata.arcgis.com`, `services2.arcgis.com`, `api.github.com`. Answered with an error page and not used: `github.com` (the archive link redirects; the search and the repository pages answer 403), `www.npmjs.com`, `crates.io`, `sourceforge.net` (403), `repo1.maven.org` (429). The complete GeoNames dump (allCountries) and the national gazetteers of countries other than the United States could therefore not be read.", ""]
     open(os.path.join(ROOT, "docs", "PLACES_COVERAGE.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md))
 
 

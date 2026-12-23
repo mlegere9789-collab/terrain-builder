@@ -170,9 +170,13 @@ public sealed class FixYPostalTests
 			Assert.Contains(iso, bundled);
 		}
 		// not bundled, and the document says so
-		foreach (string iso in new[] { "IL", "AE", "SA", "EG", "NG", "KW", "QA" })
+		foreach (string iso in new[] { "AE", "QA" })
 		{
-			Assert.DoesNotContain(iso, bundled);
+			Assert.DoesNotContain(iso, bundled);   // no postal-code system
+		}
+		foreach (string iso in new[] { "IL", "SA", "EG", "NG", "KW", "MT" })
+		{
+			Assert.Contains(iso, bundled);   // round AD: from the places of Overture Maps (FixADPostalTests)
 		}
 		Assert.Contains("Countries with no postal data bundled", doc);
 		Assert.Equal(21000, new[] { 21000 }[0]);

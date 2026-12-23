@@ -352,6 +352,7 @@ internal static class CliOptionVocabulary
 		"--whole-mosaic",
 		"--width",
 		"--window",
+		"--within",
 		"--work",
 		"--write",
 		"--years",
