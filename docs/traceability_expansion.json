@@ -9125,6 +9125,26 @@
     "Terra.Tests.FixAC.Jp2AcDocsTests.TheRoundDocumentHasTheBudgetTableWithItsMachineLoadAndTheHonestLimits",
     "Terra.Tests.FixAC.Jp2AcDocsTests.TheTraceabilityRowsNameEveryTestOfTheRound"
    ]
+  },
+  {
+   "id": "FFIXAE-01",
+   "module": "FIX-AE",
+   "feature": "The two estimate-accuracy classes (AcceptanceThresholdTests, RenderTimingTests) carry the xunit category Slow, so that everyday runs (--filter \"Category!=Slow\") skip them; the set of Slow tests cannot grow past a stated limit and the two classes cannot lose the tag. Nothing they assert was changed.",
+   "tests": [
+    "Terra.Tests.Global.SlowCategoryGuardTests.TheEstimateAccuracyClassesAreSlow",
+    "Terra.Tests.Global.SlowCategoryGuardTests.TheNumberOfSlowTestsStaysWithinTheStatedLimit",
+    "Terra.Tests.Global.SlowCategoryGuardTests.TheCounterOfSlowTestsCountsClassesMethodsAndLeavesTheRestAlone"
+   ]
+  },
+  {
+   "id": "FFIXAE-02",
+   "module": "FIX-AE",
+   "feature": "The release gate runs every test: no gate script (package, net48, differential, release workflow, the build machine's verification scripts) may filter the Slow category out, and the everyday preflight (scripts/preflight.sh) must.",
+   "tests": [
+    "Terra.Tests.Global.SlowCategoryGuardTests.NoScriptOfTheReleaseGateFiltersSlowTestsOut",
+    "Terra.Tests.Global.SlowCategoryGuardTests.TheEverydayPreflightSkipsSlowTests",
+    "Terra.Tests.Global.SlowCategoryGuardTests.TheDetectorOfTheSlowFilterSeesTheWaysOfWritingIt"
+   ]
   }
  ]
 }

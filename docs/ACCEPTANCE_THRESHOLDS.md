@@ -37,3 +37,16 @@ Time ratios depend on what else the machine is doing, and the calibrated time es
 3. face counts are judged in every case, in the test process. Memory is judged at +/-30 % in the long test process (the live-heap sampler reads lower after thousands of earlier tests: the tutorial 601 x 601 grid read 104.9 MB late in the net48 suite, ratio 1.21, against 120.9 MB and ratio 1.05 in a fresh process) and at the plan's +/-20 % in a fresh process (`CalibratedTimeEstimatesHoldInAFreshProcess` reads the benchmark program's breaches).
 
 The benchmark program prints a note when the machine is busy and still enforces everything: run it on a quiet machine for the figures that count. A run of `--ci` on the build machine at a load average of about 2 gave, for the five estimate cases, calibrated time ratios of 1.26, 0.88, 0.74, 0.77 and 0.74 (all inside +/-30 %), cancellation within 0.1 s at four moments, and every scalability exponent at most 1.13; its two breaches were the two recorded misses (calibrated memory 0.79, calibrated faces 1.34). Time estimates are therefore **checked by the tests only when the machine lets them be**; whether they hold on the owner's computer is shown by the benchmark program there.
+
+
+## How these tests are run: the Slow category (rule S-3)
+
+The two estimate-accuracy classes, `AcceptanceThresholdTests` (the table above) and `RenderTimingTests` (estimated render time against measured time), carry `[Trait("Category", "Slow")]`. They compare estimates with measured times and memory, so they run alone (`TimingCollection`) and are the longest and most load-sensitive tests of the suite.
+
+| Run | Command | Slow tests |
+|---|---|---|
+| Everyday (agents, T1 and the preflight, T2 of a working session) | `dotnet test tests/Terra.Tests.Unit -c Release --filter "Category!=Slow"` | skipped |
+| Release gate (the verification passes, the net48 run, the package and release scripts) | the same command and `scripts/test-net48.sh` with **no** category filter | run |
+| Only the slow ones | `dotnet test tests/Terra.Tests.Unit -c Release --filter "Category=Slow"` | run |
+
+Nothing is removed from the release gate: it runs every test. Two guards in `tests/Terra.Tests.Unit/Global/SlowCategoryGuardTests.cs` keep it that way: no script of the gate (`scripts/package.sh`, `scripts/package.ps1`, `scripts/test-net48.sh`, `scripts/regen_differential.sh`, the workflows under `.github/workflows`, and on the build machine the verification scripts) may contain `Category!=Slow`, and the number of tests carrying the category cannot grow past a stated limit, nor can the two classes lose it. The measured effect on the length of a unit run is in `docs/FIXAE.md`.

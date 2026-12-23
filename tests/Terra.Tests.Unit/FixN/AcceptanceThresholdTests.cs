@@ -17,6 +17,7 @@ namespace Terra.Tests.FixN;
 /// (no stage worse than n log n). The measuring code is <c>tests/Terra.Bench/AcceptanceBudgets.cs</c>, shared with the benchmark project, which runs the large sizes of the plan (100 and 576 million node mosaics).
 /// The CI-size cases below take about two minutes in all. They run alone (<see cref="TimingCollection"/>): a ratio of times measured next to a dozen busy test classes proves nothing.
 /// </summary>
+[Trait("Category", "Slow")]
 [Collection(TimingCollection.Name)]
 public sealed class AcceptanceThresholdTests : IDisposable
 {
