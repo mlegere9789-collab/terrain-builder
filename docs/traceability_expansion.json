@@ -9003,8 +9003,9 @@
   {
    "id": "FFIXAC-05",
    "module": "FIX-AC",
-   "feature": "The walk of the packet headers reports progress that never goes back, Esc or Cancel stops it within two seconds (0.03 s measured), and the first reading of a raster is one line of progress in three parts that never go back",
+   "feature": "The walk of the packet headers reports progress that never goes back, Esc or Cancel stops it within two seconds (0.03 s measured) and the next reading goes on from where it stopped, and the first reading of a raster is one line of progress in three parts that never go back",
    "tests": [
+    "Terra.Tests.FixAC.Jp2ProgressTests.AfterEscTheNextReadingGoesOnFromWhereTheWalkStopped",
     "Terra.Tests.FixAC.Jp2ProgressTests.CancellingTheReadingStopsTheWalkWithinTwoSecondsOfTheRequest",
     "Terra.Tests.FixAC.Jp2ProgressTests.TheElevationSourceReportsOneProgressLineInThreePartsThatNeverGoBack",
     "Terra.Tests.FixAC.Jp2ProgressTests.TheWalkOfThePacketHeadersReportsProgressThatNeverGoesBackAndEndsAtTheEnd"
@@ -9035,7 +9036,8 @@
    "module": "FIX-AC",
    "feature": "The time and memory budget of the owner's likely file shapes (one tile with and without precincts, 32 x 32 and 64 x 64 code-blocks, 1,024 tiles) measured on synthetic files of the owner's geometry; the measurement runs on request and its numbers are in docs/FIXAC.md",
    "tests": [
-    "Terra.Tests.FixAC.Jp2BudgetTableTests.MeasureTheBudgetTableForTheShapeNamedByTheEnvironment"
+    "Terra.Tests.FixAC.Jp2BudgetTableTests.MeasureTheBudgetTableForTheShapeNamedByTheEnvironment",
+    "Terra.Tests.FixAC.Jp2BudgetTableTests.WriteTheSyntheticFilesAndOurWindowsForTheOpenJpegCrossCheck"
    ]
   },
   {

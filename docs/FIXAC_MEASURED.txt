@@ -1,0 +1,48 @@
+R0 | made: walk rate: one precinct per resolution, 4 x 4 code-blocks, no data, 30 layers; geometry 8192 x 8192, 5 levels, 30 layers; 4,194,304 code-blocks, 0 with data; file 0 MB; made in 5.88 s; load 8.32
+R0 | open 0.02 s (tile-part index: scan, 1 tile-parts); overview of the whole raster at 1/8 (1024 x 1024, the cell budget of the audit) 0.42 s
+R0 | first window of 600 x 600 cells (300 m at 0.5 m) at full detail 4.68 s (packet headers of 180 packets in the index pass, 0 code-blocks decoded); compact header state peak 13 MB; allocated 37 MB; resident peak of the process 189 MB (before: 136 MB); load 7.35 to 6.92
+R0 | a window of 300 x 300 inside the first one 0.02 s (served from the kept code-blocks: 1 hit)
+R0 | a window of 600 x 600 elsewhere 2.79 s (needs its own walk of the headers)
+R0 | a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) 2.88 s
+R0 | the first window again, after the far one 2.41 s (the checkpoints jump to its precincts)
+R0 | second open of the same file in a new reader: open 0.01 s, the same first window 0.03 s (index: scan, packets parsed in the index pass 0); resident peak of the process 198 MB; load 6.53
+R1 | made: one tile, no precincts, 64 x 64 code-blocks; geometry 592010 x 369697, 17 levels, 30 layers; 53,469,352 code-blocks, 427,969 with data; file 27 MB; made in 74.55 s; load 3.19
+R1 | open 0.03 s (tile-part index: scan, 1 tile-parts); overview of the whole raster at 1/256 (2313 x 1445, the cell budget of the audit) 0.38 s
+R1 | first window of 600 x 600 cells (300 m at 0.5 m) at full detail 22.30 s (packet headers of 6030 packets in the index pass, 17 code-blocks decoded); compact header state peak 4 MB; allocated 62 MB; resident peak of the process 237 MB (before: 137 MB); load 3.10 to 2.72
+R1 | a window of 300 x 300 inside the first one 0.03 s (served from the kept code-blocks: 1 hit)
+R1 | a window of 600 x 600 elsewhere 1.42 s (needs its own walk of the headers)
+R1 | a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) 13.96 s
+R1 | the first window again, after the far one 1.07 s (the checkpoints jump to its precincts)
+R1 | second open of the same file in a new reader: open 0.01 s, the same first window 0.03 s (index: scan, packets parsed in the index pass 0); resident peak of the process 279 MB; load 2.56
+R4 | made: 1,024 tiles of 16,384 x 16,384 (524,288 x 524,288), no precincts, 64 x 64 code-blocks; geometry 524288 x 524288, 14 levels, 30 layers; 67,127,296 code-blocks, 491 with data per tile; file 33 MB; made in 0.32 s; load 2.47
+R4 | open 0.04 s (tile-part index: scan, 1024 tile-parts); overview of the whole raster at 1/512 (1024 x 1024, the cell budget of the audit) 0.58 s
+R4 | first window of 600 x 600 cells (300 m at 0.5 m) at full detail 0.71 s (packet headers of 0 packets in the index pass, 1 code-blocks decoded); compact header state peak 0 MB; allocated 26 MB; resident peak of the process 163 MB (before: 136 MB); load 2.44 to 2.44
+R4 | a window of 300 x 300 inside the first one 0.02 s (served from the kept code-blocks: 0 hit)
+R4 | a window of 600 x 600 elsewhere 0.05 s (needs its own walk of the headers)
+R4 | a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) 0.31 s
+R4 | the first window again, after the far one 0.06 s (the checkpoints jump to its precincts)
+R4 | second open of the same file in a new reader: open 0.01 s, the same first window 0.85 s (index: cache, packets parsed in the index pass 0); resident peak of the process 197 MB; load 2.44
+R3 | made: one tile, precincts of 256 x 256, 64 x 64 code-blocks; geometry 592010 x 369697, 17 levels, 30 layers; 53,469,352 code-blocks, 427,969 with data; file 151 MB; made in 67.02 s; load 2.12
+R3 | open 0.03 s (tile-part index: scan, 1 tile-parts); overview of the whole raster at 1/256 (2313 x 1445, the cell budget of the audit) 0.42 s
+R3 | first window of 600 x 600 cells (300 m at 0.5 m) at full detail 30.17 s (packet headers of 83694060 packets in the index pass, 17 code-blocks decoded); compact header state peak 0 MB; allocated 1357 MB; resident peak of the process 203 MB (before: 136 MB); load 2.26 to 2.16
+R3 | a window of 300 x 300 inside the first one 0.03 s (served from the kept code-blocks: 1 hit)
+R3 | a window of 600 x 600 elsewhere 0.07 s (needs its own walk of the headers)
+R3 | a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) 18.41 s
+R3 | the first window again, after the far one 0.05 s (the checkpoints jump to its precincts)
+R3 | second open of the same file in a new reader: open 0.01 s, the same first window 0.03 s (index: scan, packets parsed in the index pass 0); resident peak of the process 203 MB; load 2.12
+R2 | made: one tile, no precincts, 32 x 32 code-blocks; geometry 592010 x 369697, 17 levels, 30 layers; 213,798,430 code-blocks, 1,709,017 with data; file 111 MB; made in 281.02 s; load 2.12
+R2 | open 0.05 s (tile-part index: scan, 1 tile-parts); overview of the whole raster at 1/256 (2313 x 1445, the cell budget of the audit) 0.70 s
+R2 | first window of 600 x 600 cells (300 m at 0.5 m) at full detail 80.95 s (packet headers of 6030 packets in the index pass, 54 code-blocks decoded); compact header state peak 20 MB; allocated 81 MB; resident peak of the process 225 MB (before: 134 MB); load 2.10 to 2.18
+R2 | a window of 300 x 300 inside the first one 0.03 s (served from the kept code-blocks: 1 hit)
+R2 | a window of 600 x 600 elsewhere 3.31 s (needs its own walk of the headers)
+R2 | a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) 50.23 s
+R2 | the first window again, after the far one 3.39 s (the checkpoints jump to its precincts)
+R2 | second open of the same file in a new reader: open 0.01 s, the same first window 0.02 s (index: scan, packets parsed in the index pass 0); resident peak of the process 267 MB; load 2.22
+R5 | made: the largest precinct the standard allows (32,768 x 32,768 samples) with 4 x 4 code-blocks: 16.7 million code-blocks in each band of the top resolution; geometry 32768 x 32768, 5 levels, 3 layers; 67,108,864 code-blocks, 215,146 with data; file 8 MB; made in 14.52 s; load 2.15
+R5 | open 0.03 s (tile-part index: scan, 1 tile-parts); overview of the whole raster at 1/32 (1024 x 1024, the cell budget of the audit) 0.11 s
+R5 | first window of 600 x 600 cells (300 m at 0.5 m) at full detail 10.25 s (packet headers of 18 packets in the index pass, 678 code-blocks decoded); compact header state peak 173 MB; allocated 433 MB; resident peak of the process 283 MB (before: 133 MB); load 2.12 to 2.10
+R5 | a window of 300 x 300 inside the first one 0.02 s (served from the kept code-blocks: 1 hit)
+R5 | a window of 600 x 600 elsewhere 5.14 s (needs its own walk of the headers)
+R5 | a window of 600 x 600 at the far end of the file (the last precincts: the walk of what the first window had not reached) 6.20 s
+R5 | the first window again, after the far one 5.52 s (the checkpoints jump to its precincts)
+R5 | second open of the same file in a new reader: open 0.01 s, the same first window 0.02 s (index: scan, packets parsed in the index pass 0); resident peak of the process 283 MB; load 2.08

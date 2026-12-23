@@ -27,14 +27,12 @@ names = {
     'R4': '1,024 tiles of 16,384 x 16,384 (524,288 x 524,288), no precincts, 64 x 64 code-blocks',
 }
 lines = []
-lines.append('| Shape | Code-blocks | File | First window of 600 x 600 cells (half way through the file) | A window elsewhere | The far end of the file | The first window again | A window inside it | Second open, new reader, same window | Header state peak | Process memory peak | Machine load average |')
+lines.append('| Shape | Code-blocks | File | First window of 600 x 600 cells (half way through the file) | A window elsewhere | The far end of the file | The first window again | A window inside it | Same window by a second reader of the same file in the same process | Header state peak | Process memory peak | Machine load average |')
 lines.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
 for s in ['R1', 'R2', 'R3', 'R4']:
     if s not in rows:
         continue
     blocks = find(s, r'; ([\d,]+) code-blocks', 1, float)
-    if s == 'R4' and blocks is not None:
-        blocks *= 1024
     size = find(s, r'file (\d+) MB', 1, float)
     first = find(s, r'first window of 600 x 600 cells.*? full detail ([\d.]+) s')
     other = find(s, r'a window of 600 x 600 elsewhere ([\d.]+) s')
