@@ -34,7 +34,7 @@ public static class PackageChecker
 {
 	public const long WarnBytes = 60L * 1024 * 1024;
 
-	public const long MaxBytes = 400L * 1024 * 1024;
+	public const long MaxBytes = 480L * 1024 * 1024; // the places data is carried inside Terra.AnyPlace.dll once per runtime folder (124 MB each, three folders); the in-memory budget of the checker is 512 MB
 
 	public static PackageReport Check(string path, bool forPublishing = false, IEnumerable<string> requiredRuntimes = null, bool requireSigned = false, bool requireSbom = false)
 	{
@@ -83,7 +83,7 @@ public static class PackageChecker
 					f.Add(new PackageFinding(true, "P07", "the same file name twice (ignoring case): " + n));
 					continue;
 				}
-				if (e.Length > 64L * 1024 * 1024)
+				if (e.Length > 192L * 1024 * 1024)
 				{
 					continue;
 				}
