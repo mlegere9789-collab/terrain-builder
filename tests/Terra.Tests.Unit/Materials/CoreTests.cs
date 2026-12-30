@@ -10,6 +10,7 @@ using Xunit;
 namespace Terra.Tests.Materials;
 
 [CollectionDefinition("Localization", DisableParallelization = true)]
+[Xunit.Collection("Localization")]
 public class LocalizationCollection
 {
 }
@@ -234,6 +235,7 @@ public class CatalogTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class SettingsTests
 {
 	public static readonly string[] Paths =

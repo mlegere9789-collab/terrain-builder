@@ -8,6 +8,7 @@ using Xunit;
 
 namespace Terra.Tests.Intent;
 
+[Xunit.Collection("Localization")]
 internal sealed class FakeClient : ILlmClient
 {
 	public int Calls;
@@ -33,6 +34,7 @@ internal sealed class FakeClient : ILlmClient
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class LlmFrontEndTests
 {
 	private static IntentOptions Ready()
@@ -277,6 +279,7 @@ public class LlmFrontEndTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class ExamplesAndWindowModelTests
 {
 	[Fact]

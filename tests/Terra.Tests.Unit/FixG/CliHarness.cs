@@ -8,6 +8,7 @@ namespace Terra.Tests.FixG;
 
 /// <summary>Tests that change the working folder of the process run alone (xunit runs a DisableParallelization collection after the parallel ones).</summary>
 [CollectionDefinition("WorkingFolder", DisableParallelization = true)]
+[Xunit.Collection("Localization")]
 public sealed class WorkingFolderCollection
 {
 }

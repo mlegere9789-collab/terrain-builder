@@ -202,6 +202,7 @@ public class CityGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityPreflightTests
 {
 	public static IEnumerable<object[]> PlaceUnits()
@@ -448,6 +449,7 @@ public class CityAdvisorTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityTilingTests
 {
 	[Fact]
@@ -495,6 +497,7 @@ public class CityTilingTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityProviderTests : IDisposable
 {
 	private readonly string _dir = Path.Combine(Path.GetTempPath(), "terra-city-prov-" + Guid.NewGuid().ToString("N"));
@@ -661,6 +664,7 @@ public class CityProviderTests : IDisposable
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityRealDataTests
 {
 	private static string Path0 => Path.Combine(RepoFiles.Root, "tests", "data", "autzen_trim.las");
@@ -701,6 +705,7 @@ public class CityRealDataTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityReportTextTests
 {
 	[Fact]
@@ -747,6 +752,7 @@ public class CityReportTextTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityTilingLargeBuildingTests
 {
 	/// <summary>F-16: a 260 m hall is longer than the 30 m tile margin; its truncated copies used to be kept twice or displaced.</summary>

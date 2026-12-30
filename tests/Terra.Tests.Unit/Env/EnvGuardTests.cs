@@ -11,6 +11,7 @@ using Xunit;
 namespace Terra.Tests.Env;
 
 /// <summary>The repository's source rules, applied to the site data module's own files (the guard of another module is never applied to these and these never read another module's rows): comments never swallow code, option names are letters and digits with localised labels, every prompt that offers Enter accepts nothing, no English literal in a prompt, units come from one table, heavy work runs on worker threads, objects are added with their stamps, the library stays compatible with .NET Framework 4.8 and culture-independent, the dialog scrolls and fits a 1366 x 768 screen at 150 %, and above all: every network call goes through the one consent gate.</summary>
+[Xunit.Collection("Localization")]
 public class EnvGuardTests
 {
 	private static string Root()

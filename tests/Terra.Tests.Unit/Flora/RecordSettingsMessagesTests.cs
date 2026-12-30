@@ -9,6 +9,7 @@ using Xunit;
 
 namespace Terra.Tests.Flora;
 
+[Xunit.Collection("Localization")]
 public class FloraRecordTests
 {
 	private static FloraRecord Tree()
@@ -270,6 +271,7 @@ public class FloraRecordTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class FloraSettingsTests
 {
 	public static IEnumerable<object[]> Paths()
@@ -459,6 +461,7 @@ public class FloraSettingsTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class SettingsCatalogTests
 {
 	[Fact]

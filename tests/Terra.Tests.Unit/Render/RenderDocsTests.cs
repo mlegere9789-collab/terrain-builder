@@ -12,6 +12,7 @@ using Xunit;
 namespace Terra.Tests.RenderTests;
 
 /// <summary>The documents of the module exist and say what the code does: manual chapter in both languages, every command documented, Rhino verification steps, message codes, provenance and notices, the module document, and the traceability file names real tests. Each check reads only the Render part of a shared document.</summary>
+[Xunit.Collection("Localization")]
 public class RenderDocsTests
 {
 	private static string Root()

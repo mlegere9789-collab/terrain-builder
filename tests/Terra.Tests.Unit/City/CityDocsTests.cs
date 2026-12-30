@@ -8,6 +8,7 @@ using Xunit;
 
 namespace Terra.Tests.City;
 
+[Xunit.Collection("Localization")]
 public class CityDocsTests
 {
 	private static List<JsonElement> Rows()

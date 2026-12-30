@@ -7,6 +7,7 @@ using Xunit;
 
 namespace Terra.Tests.Flora;
 
+[Xunit.Collection("Localization")]
 public class PlantingTests
 {
 	private static PlantingInput Input(FloraSettings s, List<Vec2> outline = null)
@@ -224,6 +225,7 @@ public class PlantingTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class FloraEditApplyTests
 {
 	private static FloraRecord Tree()
@@ -374,6 +376,7 @@ public class FloraEditApplyTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class FloraFormTests
 {
 	[Fact]

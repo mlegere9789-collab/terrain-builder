@@ -58,6 +58,7 @@ internal static class RepoFiles
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CitySettingsTests
 {
 	private static IEnumerable<JobOption> CityOptionsList()
@@ -277,6 +278,7 @@ public class CityMessageCatalogTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityLocalisationTests
 {
 	private static readonly Regex Ph = new Regex("\\{(\\d+)\\}", RegexOptions.CultureInvariant);
@@ -384,6 +386,7 @@ public class CityLocalisationTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CityShellGuardTests
 {
 	[Fact]

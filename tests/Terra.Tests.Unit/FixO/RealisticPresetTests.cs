@@ -9,6 +9,7 @@ using Xunit;
 namespace Terra.Tests.FixO;
 
 /// <summary>ADD6 / ADD3 (fix agent O): the one-click realistic view chooses the light for any place and date, and the options of the sun series and the live window are wired.</summary>
+[Xunit.Collection("Localization")]
 public sealed class RealisticPresetTests
 {
 	private static SunSite Site(double lat, double lon, string zone)

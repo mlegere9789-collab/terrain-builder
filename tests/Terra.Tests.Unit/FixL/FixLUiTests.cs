@@ -15,6 +15,7 @@ namespace Terra.Tests.FixL;
 /// Fix round L, findings 8.1 / M101.c / S2: the dockable panel and the finish card of the wizard offer the city, the sun, people and animals, trees, lawns and garden, the site report, pictures, materials and the words command, in two drop-down
 /// lists with plain names in English and French; every window of one page offers Back and Exit like the wizard. The decisions are in Core (ToolPicker, DialogNav); the Rhino and Eto layer is compile-only, so its tests scan the source.
 /// </summary>
+[Xunit.Collection("Localization")]
 public sealed class FixLUiTests
 {
 	private static readonly string[] NewGroups = { "city", "materials", "plants", "people", "sun", "site", "render", "words" };

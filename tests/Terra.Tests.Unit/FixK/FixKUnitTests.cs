@@ -12,6 +12,7 @@ using Xunit;
 namespace Terra.Tests.FixK;
 
 /// <summary>The small pieces behind the QC-6 fixes, each with exact expected values.</summary>
+[Xunit.Collection("Localization")]
 public sealed class FixKUnitTests
 {
 	[Theory]

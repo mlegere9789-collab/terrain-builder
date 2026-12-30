@@ -7,6 +7,7 @@ using Xunit;
 namespace Terra.Tests.FixN;
 
 /// <summary>Tests of plan features that had no direct test: the headless self-test (Q-09) and the known-answer library (Q-10), run through the command line in this process.</summary>
+[Xunit.Collection("Localization")]
 public sealed class PlanCoverageTests
 {
 	/// <summary>Plan Q-09: `terra selftest` builds the plane, the paraboloid, the sinusoid and the saddle, exact and adaptive, and checks heights, topology (Euler 2) and volume against the analytic value; it passes and says so.</summary>

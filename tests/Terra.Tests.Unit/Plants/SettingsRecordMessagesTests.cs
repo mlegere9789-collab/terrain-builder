@@ -10,6 +10,7 @@ using Xunit;
 
 namespace Terra.Tests.Plants;
 
+[Xunit.Collection("Localization")]
 public class SettingsTests
 {
 	[Fact]
@@ -295,6 +296,7 @@ public class SettingsTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class SiteResolutionTests
 {
 	[Fact]
@@ -392,6 +394,7 @@ internal static class SettingsExt
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class RecordTests
 {
 	[Fact]

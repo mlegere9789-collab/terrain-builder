@@ -9,6 +9,7 @@ using Xunit;
 namespace Terra.Tests.Figures;
 
 [CollectionDefinition("FiguresLanguage", DisableParallelization = true)]
+[Xunit.Collection("Localization")]
 public class FiguresLanguageCollection
 {
 }

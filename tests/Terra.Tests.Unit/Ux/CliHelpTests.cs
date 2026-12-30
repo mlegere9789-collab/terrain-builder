@@ -250,6 +250,7 @@ internal static class RepoRoot
 }
 
 /// <summary>The traceability rows of the user-experience fixes name tests that exist.</summary>
+[Xunit.Collection("Localization")]
 public sealed class UxTraceabilityTests
 {
 	[Fact]

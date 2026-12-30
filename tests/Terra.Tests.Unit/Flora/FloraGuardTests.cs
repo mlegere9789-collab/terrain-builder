@@ -174,6 +174,7 @@ internal static class FloraSource
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class CommentSwallowGuardTests
 {
 	[Fact]
@@ -208,6 +209,7 @@ public class CommentSwallowGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class RhinoStampGuardTests
 {
 	[Fact]
@@ -272,6 +274,7 @@ public class RhinoStampGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class BackgroundWorkGuardTests
 {
 	[Fact]
@@ -340,6 +343,7 @@ public class BackgroundWorkGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class PluginIdentityGuardTests
 {
 	[Fact]
@@ -419,6 +423,7 @@ public class PluginIdentityGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class UiLayoutGuardTests
 {
 	[Fact]
@@ -471,6 +476,7 @@ public class UiLayoutGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class ModelUnitScaleGuardTests
 {
 	[Fact]
@@ -500,6 +506,7 @@ public class ModelUnitScaleGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class OptionLabelGuardTests
 {
 	[Fact]
@@ -531,6 +538,7 @@ public class OptionLabelGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class AcceptNothingGuardTests
 {
 	[Fact]
@@ -555,6 +563,7 @@ public class AcceptNothingGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class LocalisationGuardTests
 {
 	[Fact]
@@ -662,6 +671,7 @@ public class LocalisationGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class ManualGuardTests
 {
 	[Theory]
@@ -718,6 +728,7 @@ public class ManualGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class ProvenanceGuardTests
 {
 	private static string Sha(string path)
@@ -768,6 +779,7 @@ public class ProvenanceGuardTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class TraceabilityGateTests
 {
 	private static List<System.Text.Json.JsonElement> Rows()
@@ -833,6 +845,7 @@ public class TraceabilityGateTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 public class VerificationDocGuardTests
 {
 	[Fact]

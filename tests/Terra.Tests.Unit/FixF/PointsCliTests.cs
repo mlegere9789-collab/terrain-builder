@@ -7,6 +7,7 @@ using Xunit;
 namespace Terra.Tests.FixF;
 
 /// <summary>QC-3 M4: terra points never assumes a coordinate system (no Lambert-93, no IGN69): a file that states none needs --crs, or the command refuses with E1151 in English and French and exit code 2.</summary>
+[Xunit.Collection("Localization")]
 public sealed class PointsCliTests : IDisposable
 {
 	private readonly string _dir = Path.Combine(Path.GetTempPath(), "terra-fixf-pts-" + Guid.NewGuid().ToString("N"));

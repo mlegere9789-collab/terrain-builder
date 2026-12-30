@@ -12,3 +12,9 @@ Not shipped code: no product file was changed; the stall and crash were in the t
 Differences: the list was regenerated with `scripts/regen_differential.sh` (all lines classified by the rules, none unclassified, second unmodified run 39 of 39 passed, 15 min 53 s for the whole script, source: regen8.log of the coordinator). The read-back node tolerance printed by `export-all-formats` (STL) grew from 1.884E-05 to 0.0001556 with the same deviation 0: it is the slope term of the node tolerance (QC-11 M-2); the STL files are byte-identical in every vertex (max difference 0.0, measured on this machine).
 Tried and dropped: making the fuzz pick the same enum member on both sides (FileKind grew); it exposed 25 older differences the rules do not cover, so it was reverted.
 Not tested: Rhino and Windows.
+
+## Second finding: the global language flag in the unit tests
+
+Source: one gate pass on a child machine reported 24 unit-test failures (French text where English was expected and the reverse, comma decimals); the same commit passed in three other full passes and in a re-run of that machine, so the failure depends on timing. Cause found by reading the code: `Localization.French` is one global flag, and the command line, the render command line and the city report set it for a moment. Test classes that run these paths in the same process, but are not in an exclusive collection, can run in parallel with other tests and see the flag flipped.
+
+Fix (tests only): 65 test classes that run those paths, or set the flag, are now in the exclusive `Localization` collection. No shipped code changed. Not measured: how often the race happened before; the 24 failures were seen once.

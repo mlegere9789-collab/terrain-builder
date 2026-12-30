@@ -9,6 +9,7 @@ using Xunit;
 namespace Terra.Tests.FixF;
 
 /// <summary>QC-3 M3: a grid whose fill value (about -3.4e38) is not declared as nodata is read as nodata everywhere, the diagonal sensitivity cannot overflow, and a file with other impossible heights is refused with a message that names nodata.</summary>
+[Xunit.Collection("Localization")]
 public sealed class FillValueTests : IDisposable
 {
 	private readonly string _dir = Path.Combine(Path.GetTempPath(), "terra-fixf-fill-" + Guid.NewGuid().ToString("N"));

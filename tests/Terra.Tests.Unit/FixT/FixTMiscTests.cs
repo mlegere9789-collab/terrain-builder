@@ -412,6 +412,7 @@ public sealed class FixTMiscTests
 	}
 }
 
+[Xunit.Collection("Localization")]
 internal sealed class FixTFetch : IGridFetch
 {
 	public byte[] Bytes;

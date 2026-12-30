@@ -13,6 +13,7 @@ namespace Terra.Tests.FixZ;
 /// FIXZ-30..: the path from "Add files" to the list: the queue and its busy flag, the check of one file that never throws, the naming of a coordinate system into the job, and the source of the wizard (compile-only
 /// code: its wiring is scanned).
 /// </summary>
+[Xunit.Collection("Localization")]
 public sealed class FixZIntakeTests
 {
 	[Fact]
@@ -204,6 +205,7 @@ public sealed class FixZIntakeTests
 }
 
 /// <summary>FIXZ-35: a job that names no height unit is, byte for byte, the job of 1.0.0 (nothing is written for an empty unit); a named unit is written and read back.</summary>
+[Xunit.Collection("Localization")]
 public sealed class FixZJobFileTests
 {
 	[Fact]
