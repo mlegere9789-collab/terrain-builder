@@ -6,6 +6,7 @@ namespace Terra.Tests.Differential;
 public sealed record Scenario(string Name, string Settings, double[] Rect, string[] Args, string[] Expect, string[] Pre = null, string SourceDir = null, bool NoJob = false);
 
 /// <summary>Runs the ORIGINAL 1.0.0 `terra` CLI and the rebuilt one on the same job and compares every output file and the console text.</summary>
+[Xunit.Collection("process-wide current directory")]
 public class E2E
 {
     readonly ITestOutputHelper _o;
