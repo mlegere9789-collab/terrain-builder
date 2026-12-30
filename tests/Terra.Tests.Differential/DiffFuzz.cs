@@ -103,6 +103,7 @@ public static class FuzzFolder
     }
 }
 
+[Xunit.Collection("process-wide current directory")]
 public class DiffFuzz
 {
     readonly ITestOutputHelper _o;

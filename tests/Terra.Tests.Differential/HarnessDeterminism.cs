@@ -13,6 +13,7 @@ public sealed class HandleHolder
 /// AD-4: the generator must give the same arguments to every call of one seed. A call that leaves its FileStream open makes the next call's attempt on the same file fail (a sharing violation); the generator then
 /// takes another constructor and the call gets other arguments: the orig and the new call of Terra.IO.RasterByteSource.get_Length got "EPSG:4326" and "a.tif" (fuzz difference of the pure tag, orig 0, new 398).
 /// </summary>
+[Xunit.Collection("process-wide current directory")]
 public class HarnessDeterminism
 {
     static string Work()
