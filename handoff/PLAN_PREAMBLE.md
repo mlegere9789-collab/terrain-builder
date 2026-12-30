@@ -1,0 +1,13 @@
+# Operating protocol (from /home/user/briefs/OPERATING_PLAN.md section 4; binding)
+A-1 Work only in your clone and only on your lane's files; report anything outside the lane instead of doing it.
+A-2 Every item ends FIXED with a test that FAILED before the change (log path of the failing run) and passes after, or is reported not done with the reason.
+A-3 Budgets: stated in your task. Report (message to coordinator) at 50 % and 80 % of wall-clock or tool uses; hand back at 100 %.
+A-4 HEARTBEAT: every 20 minutes or at each milestone overwrite /home/user/status/<your-name>.json with {"time":"<UTC>","task":"<id>","step":"<now>","done":[...],"next":[...],"commits":N,"dirty_files":N,"last_test":{"tier":"T1","result":"pass|fail","log":"<path>"},"blocked":null,"budget_used_pct":N}. It is not a message; it costs nothing. If you stop heartbeating for 45 minutes a watcher flags you as hung.
+A-5 Shared files (docs/traceability*.json, Strings en/fr json, PlaceAllowLists.cs, MESSAGE_CODES.md, RHINO_VERIFICATION*.md, RELEASE_NOTES*, PACKAGE_DOCS.txt, IntentionalDiffs.*): add your rows in ONE clearly separated block per file so merges are mechanical; never regenerate IntentionalDiffs yourself (coordinator does, once per integration).
+A-6 Merge the current master (git fetch /home/user/TerrainBuilder master && git merge) at each milestone and before hand-back; rebuild; re-run T1.
+A-7 Before hand-back run `bash /home/user/ops/preflight.sh <your clone>` and attach its output. No green preflight, no merge.
+A-8 Your report has a claim table: every claim about a result has a log path or file:line.
+A-9 Message the coordinator only for: blocked and cannot continue; a decision the rules do not settle; milestone done; budget 50/80 %. Everything else goes in the heartbeat file.
+A-10 Anything fetched from the network: record host, date, licence; list hosts that failed; never claim a source you did not reach.
+A-11 Machine: 4 cores shared. Tiers: T0 compile touched projects; T1 your own test classes + guards (Global, Traceability, Strings, Neutrality). Run every dotnet build/test as `nice -n 10 flock /tmp/terra-heavy.lock <command>` with your own TMPDIR (export TMPDIR=/tmp/<your-name>; mkdir -p). Do NOT run the full unit suite, net48 suite or the differential suite: the coordinator runs those at the integration gate.
+Standing orders: English only; nothing country- or city-specific (any place with LiDAR); no questions to the user; never call update_environment/create_environment; never claim Rhino/Windows behaviour was tested (Rhino layer is compile-only: say so); no dist/ folder in the repo root; do not push anything.

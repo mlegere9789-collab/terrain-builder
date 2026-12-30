@@ -1,0 +1,63 @@
+[xUnit.net 00:01:09.68]     Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.IO") [FAIL]
+[xUnit.net 00:01:09.68]       Terra.IO: allow-listed 179,  calls 16557, compared 16149, identical 15972, nondeterministic(skipped) 2, hung 0, unsupported-skipped 503, DIFFERENCES 2
+[xUnit.net 00:01:09.69]       [fuzz:Terra.IO] DIFF Terra.IO.RasterOpener::Describe(System.String,Terra.IO.FileKind) (fp 4F66D647F1E59A05) seed 4
+[xUnit.net 00:01:09.69]          orig: ret="raster with header that cannot be used: This file is not a recognized elevation format. (a.tif: this is a raster header; its data file was not found beside it)"
+[xUnit.net 00:01:09.69]       arg0="a.tif"
+[xUnit.net 00:01:09.69]          new : ret=EX System.IO.FileNotFoundException:Could not find file '/tmp/ioblame/terra-fuzz-Terra.IO-27583/a.tif'.
+[xUnit.net 00:01:09.69]       arg0="a.tif"
+[xUnit.net 00:01:09.69]       [fuzz:Terra.IO] DIFF Terra.IO.XyzGridSource::.ctor(System.String,Terra.IO.XyzOptions) (fp CCE6192669B64E53) seed 1
+[xUnit.net 00:01:09.69]          orig: ret=EX System.IO.FileNotFoundException:Could not find file '/tmp/ioblame/terra-fuzz-Terra.IO-27583/Lambert-93'.
+[xUnit.net 00:01:09.69]       arg0="Lambert-93"
+[xUnit.net 00:01:09.69]       arg1=Terra.IO.XyzOptions(ColumnOrder="auto";Delimiter=null;Horizontal="EPSG:2154";MinFill=d:3fd0000000000000;NoData=f:c61c3c00;Step=null;Tolerance=d:3f50624dd2f1a9fc;Vertical="EPSG:5720";)
+[xUnit.net 00:01:09.69]          new : ret=EX System.IO.FileNotFoundException:Could not find file '/tmp/ioblame/terra-fuzz-Terra.IO-27583/Lambert-93'.
+[xUnit.net 00:01:09.69]       arg0="Lambert-93"
+[xUnit.net 00:01:09.69]       arg1=Terra.IO.XyzOptions(ColumnOrder="auto";Delimiter=null;Horizontal="";MinFill=d:3fd0000000000000;NoData=f:c61c3c00;Step=null;Tolerance=d:3f50624dd2f1a9fc;Vertical="";)
+[xUnit.net 00:01:09.69]       
+[xUnit.net 00:01:09.69]       THE DIFFERENTIAL SUITE FAILED: 2 difference(s) between master and the 1.0.0 binaries are not in tests/Terra.Tests.Differential/IntentionalDiffs.txt.
+[xUnit.net 00:01:09.69]       A difference you did not intend is a regression: fix the code. A difference you DID intend (a new message, a new method, a fix of an old behaviour) is recorded after READING it, with ONE command:
+[xUnit.net 00:01:09.69]           scripts/regen_differential.sh        (dump, classify, prune, then a second unmodified run that must pass; about 20 minutes; see tests/Terra.Tests.Differential/IntentionalDiffs.md)
+[xUnit.net 00:01:09.69]       It stops, and leaves the lines 'unclassified' (not accepted), on a difference that no rule of tools/classify_diffs.py explains: read that one and write its rule, never silence it.
+[xUnit.net 00:01:09.69]       The suite skips with a message when the original binaries are absent or TERRA_SKIP_DIFFERENTIAL=1 is set.
+[xUnit.net 00:01:09.69]       Stack Trace:
+[xUnit.net 00:01:09.69]         /_/tests/Terra.Tests.Differential/DiffFuzz.cs(177,0): at Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(String asm)
+[xUnit.net 00:01:09.69]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:01:09.69]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:01:09.69]       Output:
+[xUnit.net 00:01:09.69]         Terra.IO: allow-listed 179,  calls 16557, compared 16149, identical 15972, nondeterministic(skipped) 2, hung 0, unsupported-skipped 503, DIFFERENCES 2
+[xUnit.net 00:01:09.72]   Finished:    Terra.Tests.Differential
+  Failed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.IO") [1 m 9 s]
+  Error Message:
+   Terra.IO: allow-listed 179,  calls 16557, compared 16149, identical 15972, nondeterministic(skipped) 2, hung 0, unsupported-skipped 503, DIFFERENCES 2
+[fuzz:Terra.IO] DIFF Terra.IO.RasterOpener::Describe(System.String,Terra.IO.FileKind) (fp 4F66D647F1E59A05) seed 4
+   orig: ret="raster with header that cannot be used: This file is not a recognized elevation format. (a.tif: this is a raster header; its data file was not found beside it)"
+arg0="a.tif"
+   new : ret=EX System.IO.FileNotFoundException:Could not find file '/tmp/ioblame/terra-fuzz-Terra.IO-27583/a.tif'.
+arg0="a.tif"
+[fuzz:Terra.IO] DIFF Terra.IO.XyzGridSource::.ctor(System.String,Terra.IO.XyzOptions) (fp CCE6192669B64E53) seed 1
+   orig: ret=EX System.IO.FileNotFoundException:Could not find file '/tmp/ioblame/terra-fuzz-Terra.IO-27583/Lambert-93'.
+arg0="Lambert-93"
+arg1=Terra.IO.XyzOptions(ColumnOrder="auto";Delimiter=null;Horizontal="EPSG:2154";MinFill=d:3fd0000000000000;NoData=f:c61c3c00;Step=null;Tolerance=d:3f50624dd2f1a9fc;Vertical="EPSG:5720";)
+   new : ret=EX System.IO.FileNotFoundException:Could not find file '/tmp/ioblame/terra-fuzz-Terra.IO-27583/Lambert-93'.
+arg0="Lambert-93"
+arg1=Terra.IO.XyzOptions(ColumnOrder="auto";Delimiter=null;Horizontal="";MinFill=d:3fd0000000000000;NoData=f:c61c3c00;Step=null;Tolerance=d:3f50624dd2f1a9fc;Vertical="";)
+
+THE DIFFERENTIAL SUITE FAILED: 2 difference(s) between master and the 1.0.0 binaries are not in tests/Terra.Tests.Differential/IntentionalDiffs.txt.
+A difference you did not intend is a regression: fix the code. A difference you DID intend (a new message, a new method, a fix of an old behaviour) is recorded after READING it, with ONE command:
+    scripts/regen_differential.sh        (dump, classify, prune, then a second unmodified run that must pass; about 20 minutes; see tests/Terra.Tests.Differential/IntentionalDiffs.md)
+It stops, and leaves the lines 'unclassified' (not accepted), on a difference that no rule of tools/classify_diffs.py explains: read that one and write its rule, never silence it.
+The suite skips with a message when the original binaries are absent or TERRA_SKIP_DIFFERENTIAL=1 is set.
+  Stack Trace:
+     at Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(String asm) in /_/tests/Terra.Tests.Differential/DiffFuzz.cs:line 177
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Standard Output Messages:
+ Terra.IO: allow-listed 179,  calls 16557, compared 16149, identical 15972, nondeterministic(skipped) 2, hung 0, unsupported-skipped 503, DIFFERENCES 2
+
+
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 1.1781 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+exit 1

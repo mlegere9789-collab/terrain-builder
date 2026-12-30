@@ -1,0 +1,26 @@
+Test run for /home/user/TerrainBuilder/tests/Terra.Tests.Differential/bin/Release/net8.0/Terra.Tests.Differential.dll (.NETCoreApp,Version=v8.0)
+Microsoft (R) Test Execution Command Line Tool Version 17.8.1 (x64)
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.12]   Discovering: Terra.Tests.Differential
+[xUnit.net 00:00:00.19]   Discovered:  Terra.Tests.Differential
+[xUnit.net 00:00:00.19]   Starting:    Terra.Tests.Differential
+  Passed Terra.Tests.Differential.Repro.FromEnvironment [14 ms]
+  Passed Terra.Tests.Differential.HarnessDeterminism.WithoutReleasingTheHandles_TheSecondCallOfASeedCanGetOtherArguments_TheHazardThatWasFixed [69 ms]
+  Passed Terra.Tests.Differential.HarnessDeterminism.WhenEachCallReleasesWhatItMade_EveryCallOfASeedGetsTheSameArguments [90 ms]
+  Passed Terra.Tests.Differential.HarnessDeterminism.TheWorkingFolderOfAFuzzRunIsTheProcessesOwn_AndAFolderOfAGoneProcessIsRemoved [7 ms]
+  Passed Terra.Tests.Differential.GeodesySweep.EveryRegistryCrsConvertsToWgs84AndBackIdentically [6 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Surface") [14 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Verify") [5 s]
+  Passed Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree(name: "golden-seam-build") [27 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Pipeline") [20 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Mosaic") [603 ms]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Core") [17 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.IO") [1 m 9 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Geodesy") [4 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Style") [22 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Audit") [2 s]
+exit 143

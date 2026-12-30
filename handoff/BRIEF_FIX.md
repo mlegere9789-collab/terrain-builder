@@ -1,0 +1,8 @@
+# FIX-ROUND brief
+Read /home/user/briefs/BRIEF_REBUILD_COMMON.md (standing orders) first. You fix audit findings. Reports are in /home/user/audits/AUD-*.md; your prompt lists which finding ids are yours. Work ONLY in your clone (branch named in the prompt), commit often, merge master before reporting (merge helper for shared JSON/sln/csproj/md: /home/user/briefs/merge_tools.py inside a conflicted merge; C# conflicts by hand keeping both sides).
+Rules:
+- Every finding assigned to you ends FIXED (with a regression test that fails before and passes after, and the commit hash), or DISPUTED with concrete evidence (a test/run that shows the auditor was wrong). 'Known but unfixed' is not allowed. If a fix needs a design decision, pick the safest any-place-neutral behaviour and document it.
+- Fixes must be minimal and behaviour-preserving elsewhere; the recovered 1.0.0 differential suite (tests/Terra.Tests.Differential, allow-list IntentionalDiffs) must not gain new unexplained differences: where a fix intentionally changes 1.0.0 output, add it to the allow-list with a one-line reason.
+- Nothing may become Boston-, France- or country-specific. Strings go through Loc (EN+FR parity). Network statements generated from the provider registry. CultureInvariant everywhere.
+- The machine is small (4 cores, 15 GB shared by ~6 agents). Run filtered tests while iterating; run the full unit suite once at the end (<10 min foreground, or in background); one dotnet process at a time; delete bin/obj when done.
+- Report: per finding id: FIXED/DISPUTED + commit + test name; then anything new you discovered and fixed; then residual risks.

@@ -1,0 +1,89 @@
+== self-test of the guards of the classifier (a rule must reject an altered number: tests/Terra.Tests.Differential/tools/test_classify_diffs.py)
+== building (Release)
+MSBuild version 17.8.64+8859a167a for .NET
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.Jp2/J2kCodestream.cs(367,16): warning CS0219: The variable 'ppt' is assigned but its value is never used [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Drawing2D.cs(76,135): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double)'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Drawing2D.cs(76,143): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double)'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Ingest.cs(398,25): warning CS0168: The variable 'ex' is declared but never used [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,591): warning CS8123: The tuple element name 'type' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,611): warning CS8123: The tuple element name 'count' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,633): warning CS8123: The tuple element name 'data' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Jp2ElevationSource.cs(253,23): warning CS0169: The field 'Jp2ElevationSource._rawMin' is never used [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/TinEngine.cs(992,13): warning CS8123: The tuple element name 'best' is ignored because a different name or no name is specified by the target type '(double, int)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/TinEngine.cs(992,26): warning CS8123: The tuple element name 'pt' is ignored because a different name or no name is specified by the target type '(double, int)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/MeshAssembler.cs(119,108): warning CS8123: The tuple element name 'id' is ignored because a different name or no name is specified by the target type '(int, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/MeshAssembler.cs(119,124): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(int, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,130): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,138): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,146): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,130): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,138): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,146): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,131): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,139): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,147): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/StrokeFont.cs(195,102): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Pipeline/Terra.Pipeline/TerraServer.cs(209,4): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [/home/user/TerrainBuilder/src/Terra.Pipeline/Terra.Pipeline.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/tests/Terra.Tests.Differential/DiffFuzz.cs(15,36): warning CS0219: The variable 'done' is assigned but its value is never used [/home/user/TerrainBuilder/tests/Terra.Tests.Differential/Terra.Tests.Differential.csproj]
+
+
+
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.Jp2/J2kCodestream.cs(367,16): warning CS0219: The variable 'ppt' is assigned but its value is never used [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Drawing2D.cs(76,135): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double)'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Drawing2D.cs(76,143): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double)'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Ingest.cs(398,25): warning CS0168: The variable 'ex' is declared but never used [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,591): warning CS8123: The tuple element name 'type' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,611): warning CS8123: The tuple element name 'count' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,633): warning CS8123: The tuple element name 'data' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.IO/Terra.IO/Jp2ElevationSource.cs(253,23): warning CS0169: The field 'Jp2ElevationSource._rawMin' is never used [/home/user/TerrainBuilder/src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/TinEngine.cs(992,13): warning CS8123: The tuple element name 'best' is ignored because a different name or no name is specified by the target type '(double, int)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/TinEngine.cs(992,26): warning CS8123: The tuple element name 'pt' is ignored because a different name or no name is specified by the target type '(double, int)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/MeshAssembler.cs(119,108): warning CS8123: The tuple element name 'id' is ignored because a different name or no name is specified by the target type '(int, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/MeshAssembler.cs(119,124): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(int, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,130): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,138): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,146): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,130): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,138): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,146): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,131): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,139): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,147): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface/StrokeFont.cs(195,102): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double)'. [/home/user/TerrainBuilder/src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/src/Terra.Pipeline/Terra.Pipeline/TerraServer.cs(209,4): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [/home/user/TerrainBuilder/src/Terra.Pipeline/Terra.Pipeline.csproj::TargetFramework=net7.0]
+/home/user/TerrainBuilder/tests/Terra.Tests.Differential/DiffFuzz.cs(15,36): warning CS0219: The variable 'done' is assigned but its value is never used [/home/user/TerrainBuilder/tests/Terra.Tests.Differential/Terra.Tests.Differential.csproj]
+    24 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:52.51
+== step 1: a full run that dumps every difference and appends the unlisted ones as 'unclassified' (dump: /tmp/terra-diff-dump-KkgjdA)
+Test run for /home/user/TerrainBuilder/tests/Terra.Tests.Differential/bin/Release/net8.0/Terra.Tests.Differential.dll (.NETCoreApp,Version=v8.0)
+Microsoft (R) Test Execution Command Line Tool Version 17.8.1 (x64)
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.07]   Discovering: Terra.Tests.Differential
+[xUnit.net 00:00:00.14]   Discovered:  Terra.Tests.Differential
+[xUnit.net 00:00:00.14]   Starting:    Terra.Tests.Differential
+  Passed Terra.Tests.Differential.Repro.FromEnvironment [4 ms]
+  Passed Terra.Tests.Differential.HarnessDeterminism.WithoutReleasingTheHandles_TheSecondCallOfASeedCanGetOtherArguments_TheHazardThatWasFixed [131 ms]
+  Passed Terra.Tests.Differential.HarnessDeterminism.WhenEachCallReleasesWhatItMade_EveryCallOfASeedGetsTheSameArguments [220 ms]
+  Passed Terra.Tests.Differential.HarnessDeterminism.TheWorkingFolderOfAFuzzRunIsTheProcessesOwn_AndAFolderOfAGoneProcessIsRemoved [409 ms]
+  Passed Terra.Tests.Differential.GeodesySweep.EveryRegistryCrsConvertsToWgs84AndBackIdentically [4 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Surface") [15 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Verify") [5 s]
+  Passed Terra.Tests.Differential.E2E.OriginalAndRebuiltCliAgree(name: "golden-seam-build") [28 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Pipeline") [21 s]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Mosaic") [603 ms]
+  Passed Terra.Tests.Differential.DiffFuzz.EveryMethodFamily(asm: "Terra.Core") [15 s]
+The active test run was aborted. Reason: Test host process crashed
+
+Test Run Aborted.
+Total tests: Unknown
+     Passed: 11
+ Total time: 1.2341 Minutes
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+regen_differential: the dump run did not complete (a partial dump would make --prune drop good lines); the list was restored. Dump: /tmp/terra-diff-dump-KkgjdA
+regen exit 1

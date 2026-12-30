@@ -1,0 +1,5 @@
+updated 05:16Z
+fixah: AH | fix+tests written; queued before/after run under lock (/tmp/fixah/run.status) | pending | 55 %|blocked: None | heartbeat 11 min ago | dirty 11 | last commit 56 minutes ago
+fixai: AI | regen run (dump + confirm) with sampler; stall not reproduced in plain full run r2 (6.3 min) | None | 18 %|blocked: None | heartbeat 0 min ago | dirty 0 | last commit 56 minutes ago
+pass1: 22:07:49Z pass 1 done
+machine: load 5.74, disk free 37%

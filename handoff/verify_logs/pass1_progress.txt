@@ -1,0 +1,6 @@
+19:07:53Z pass 1: head 615cea7 clean
+19:12:28Z build exit 0
+20:06:49Z unit net8 exit 0
+21:55:05Z net48 exit 0
+22:07:49Z differential check exit 0
+22:07:49Z pass 1 done
