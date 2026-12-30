@@ -19,9 +19,15 @@ public static class Cli
         psi.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
         psi.Environment["TZ"] = "UTC";
         using var p = Process.Start(psi);
-        var so = p.StandardOutput.ReadToEndAsync(); var se = p.StandardError.ReadToEndAsync();
+        // Read both streams on dedicated threads into buffers: a reader that never sees end-of-file (a pipe still held by a leftover process) must not block the test host forever (diagnosed from a hang dump: host idle at 0 % CPU in Task.Result of ReadToEndAsync after both CLI runs had finished).
+        var sbo = new StringBuilder(); var sbe = new StringBuilder();
+        Thread Pump(StreamReader r, StringBuilder sb) { var t = new Thread(() => { try { var buf = new char[8192]; int n; while ((n = r.Read(buf, 0, buf.Length)) > 0) lock (sb) sb.Append(buf, 0, n); } catch { } }) { IsBackground = true }; t.Start(); return t; }
+        var to = Pump(p.StandardOutput, sbo); var te = Pump(p.StandardError, sbe);
         if (!p.WaitForExit(540_000)) { try { p.Kill(true); } catch { } return new CliRun(-999, "TIMEOUT", "", cwd); }
-        return new CliRun(p.ExitCode, so.Result, se.Result, cwd);
+        var deadline = DateTime.UtcNow.AddSeconds(30);
+        to.Join(Math.Max(1, (int)(deadline - DateTime.UtcNow).TotalMilliseconds)); te.Join(Math.Max(1, (int)(deadline - DateTime.UtcNow).TotalMilliseconds));
+        string Get(StringBuilder sb) { lock (sb) return sb.ToString(); }
+        return new CliRun(p.ExitCode, Get(sbo), Get(sbe), cwd);
     }
 
     /// <summary>Create a job file through TerraApi of the given side (so the original API wrote the original job).</summary>
