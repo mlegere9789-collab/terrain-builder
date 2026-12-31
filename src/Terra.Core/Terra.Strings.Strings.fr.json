@@ -5559,5 +5559,11 @@
  "data.skip.map.next": "Inutile pour le terrain : laissez-le de côté, ou ajoutez les données d'altitude (LiDAR ou grille) de votre zone.",
  "data.companion.missing": "Il accompagne « {0} », qui n'est pas à côté. Ajoutez aussi ce fichier de données ; seul, ce fichier ne sert à rien.",
  "data.companion.unlisted": "Il accompagne « {0} », qui est à côté mais pas dans la liste. Ajoutez aussi « {0} ».",
- "data.ln.prj.differs": "{0} à côté indique {1}, mais le fichier lui-même indique {2} ; le système propre au fichier est utilisé"
+ "data.ln.prj.differs": "{0} à côté indique {1}, mais le fichier lui-même indique {2} ; le système propre au fichier est utilisé",
+  "data.ln.crs.chosen": "SC {0} (choisi par vous)",
+  "data.ln.crs.side": "SC {0} (d'après le fichier {1} à côté du fichier)",
+  "data.ln.needcrs.side": "Système de coordonnées inconnu : choisissez-en un ({0})",
+  "data.ln.needcrs.side.bad": "Système de coordonnées inconnu : choisissez-en un ; {1}, à côté du fichier, ne peut pas être lu comme un système de coordonnées ({0})",
+  "data.ln.needcrs.side.bad.next": "Appuyez sur « Choisir le système de coordonnées... » pour cette ligne, ou remplacez {0} par un fichier correct, puis retirez ce fichier de la liste et ajoutez-le de nouveau.",
+  "data.ln.side.chosen": "vous avez choisi {0}, mais {1}, à côté du fichier, indique {2} ; {1} est utilisé. Pour utiliser votre choix, renommez ou supprimez {1}, puis retirez ce fichier de la liste et ajoutez-le de nouveau"
 }

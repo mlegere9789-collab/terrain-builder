@@ -5559,5 +5559,11 @@
  "data.skip.map.next": "Not needed for the terrain: leave it out, or add the elevation data (LiDAR or a grid) of your area.",
  "data.companion.missing": "It goes with \"{0}\", which is not next to it. Add that data file too; on its own this file does nothing.",
  "data.companion.unlisted": "It goes with \"{0}\", which is next to it but not in the list. Add \"{0}\" too.",
- "data.ln.prj.differs": "{0} next to it names {1}, but the file itself says {2}; the file's own system is used"
+ "data.ln.prj.differs": "{0} next to it names {1}, but the file itself says {2}; the file's own system is used",
+  "data.ln.crs.chosen": "CRS {0} (chosen by you)",
+  "data.ln.crs.side": "CRS {0} (from the {1} beside the file)",
+  "data.ln.needcrs.side": "Coordinate system not known: choose one ({0})",
+  "data.ln.needcrs.side.bad": "Coordinate system not known: choose one; {1} beside the file cannot be read as a coordinate system ({0})",
+  "data.ln.needcrs.side.bad.next": "Press \"Set the coordinate system...\" for this line, or put a correct file in place of {0}, then take this file out of the list and add it again.",
+  "data.ln.side.chosen": "you chose {0}, but {1} beside the file names {2}; {1} is used. To use your choice, rename or remove {1}, then take this file out of the list and add it again"
 }

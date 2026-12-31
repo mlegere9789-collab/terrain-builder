@@ -360,23 +360,11 @@ public sealed class TextPointCloud : ScannedPointCloud
 		}
 		else
 		{
-			string[] array6 = new string[2]
+			SidecarCrsFile? side = SidecarCrsFile.Find(base.Path);
+			if (side != null && side.Readable)
 			{
-				System.IO.Path.ChangeExtension(base.Path, ".prj"),
-				base.Path + ".prj"
-			};
-			foreach (string path in array6)
-			{
-				if (File.Exists(path))
-				{
-					string text6 = CrsText.ToEpsg(File.ReadAllText(path));
-					if (text6.Length > 0)
-					{
-						base.Crs = text6;
-						base.CrsBasis = ".prj sidecar";
-						break;
-					}
-				}
+				base.Crs = side.Crs;
+				base.CrsBasis = side.Basis;
 			}
 		}
 		base.FormatName = $"text points ({Delimiter} separated, columns {string.Join(" ", array3.Select((TextColumn c) => c.ToString().ToLowerInvariant()))}{(flag2 ? ", header" : "")}{(_swapNote ? ", northing first" : "")})";

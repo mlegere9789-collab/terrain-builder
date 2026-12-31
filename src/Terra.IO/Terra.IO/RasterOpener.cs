@@ -220,21 +220,10 @@ public static class RasterOpener
 
 	private static (string crs, string basis, bool assumed) SidecarCrs(string path, string jobCrs)
 	{
-		string[] array = new string[2]
+		SidecarCrsFile? side = SidecarCrsFile.Find(path);
+		if (side != null && side.Readable)
 		{
-			path + ".prj",
-			Path.ChangeExtension(path, ".prj")
-		};
-		foreach (string path2 in array)
-		{
-			if (File.Exists(path2))
-			{
-				string text = CrsText.ToEpsg(File.ReadAllText(path2));
-				if (text.Length > 0)
-				{
-					return (crs: text, basis: ".prj sidecar", assumed: false);
-				}
-			}
+			return (crs: side.Crs, basis: side.Basis, assumed: false);
 		}
 		return (crs: jobCrs, basis: "job CRS (the file states none)", assumed: true);
 	}

@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "id": "FFIXAH-01",
+   "module": "FIX-AH",
+   "feature": "A readable .prj or .aux.xml beside a text point file, ASCII grid or XYZ lattice is used, also ESRI text without a code, and the line names the source",
+   "tests": [
+    "Terra.Tests.FixAH.AhSidecarCrsTests.ReadablePrj_IsUsed_AndTheLineSaysSo",
+    "Terra.Tests.FixAH.AhSidecarCrsTests.AuxXml_IsUsed_AndTheLineSaysSo",
+    "Terra.Tests.FixAH.AhSidecarCrsTests.XyzLattice_UsesThePrj_AndTheLineSaysSo",
+    "Terra.Tests.FixAH.AhSidecarCrsTests.CommentLineInTheTextFile_IsTheFilesOwnSystem"
+   ]
+  },
+  {
+   "id": "FFIXAH-02",
+   "module": "FIX-AH",
+   "feature": "A .prj that cannot be read, or none, is said in plain words and the chooser is offered; a choice reads 'chosen by you'",
+   "tests": [
+    "Terra.Tests.FixAH.AhSidecarCrsTests.UnreadablePrj_IsSaidInPlainWords_AndTheChooserIsOffered",
+    "Terra.Tests.FixAH.AhSidecarCrsTests.NoPrj_IsNotKnown_ThenChosenByYou",
+    "Terra.Tests.FixAH.AhSidecarCrsTests.FrenchLines_SayTheSameThings"
+   ]
+  },
+  {
+   "id": "FFIXAH-03",
+   "module": "FIX-AH",
+   "feature": "Two files with different .prj files each name their source and the mix is named",
+   "tests": [
+    "Terra.Tests.FixAH.AhSidecarCrsTests.TwoFilesWithDifferentPrj_EachSaysItsSource_AndTheMixIsNamed"
+   ]
+  },
+  {
+   "id": "FFIXAH-04",
+   "module": "FIX-AH",
+   "feature": "A chosen system that disagrees with the .prj is reported once with a next step",
+   "tests": [
+    "Terra.Tests.FixAH.AhSidecarCrsTests.ChosenSystemThatDisagreesWithThePrj_IsReportedOnce_WithANextStep"
+   ]
+  }
+ ]
+}

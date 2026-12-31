@@ -1,0 +1,27 @@
+Test run for <repo>/tests/Terra.Tests.Unit/bin/Release/net8.0/Terra.Tests.Unit.dll (.NETCoreApp,Version=v8.0)
+Microsoft (R) Test Execution Command Line Tool Version 17.8.1 (x64)
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:04.27]     Terra.Tests.Global.TraceabilityGateTests.EveryRowNamesRealTestsAndEveryTestIsTraced [FAIL]
+  Failed Terra.Tests.Global.TraceabilityGateTests.EveryRowNamesRealTestsAndEveryTestIsTraced [435 ms]
+  Error Message:
+   9 problem(s):
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.AuxXml_IsUsed_AndTheLineSaysSo
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.ChosenSystemThatDisagreesWithThePrj_IsReportedOnce_WithANextStep
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.CommentLineInTheTextFile_IsTheFilesOwnSystem
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.FrenchLines_SayTheSameThings
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.NoPrj_IsNotKnown_ThenChosenByYou
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.ReadablePrj_IsUsed_AndTheLineSaysSo
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.TwoFilesWithDifferentPrj_EachSaysItsSource_AndTheMixIsNamed
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.UnreadablePrj_IsSaidInPlainWords_AndTheChooserIsOffered
+a test that no row names: Terra.Tests.FixAH.AhSidecarCrsTests.XyzLattice_UsesThePrj_AndTheLineSaysSo
+  Stack Trace:
+AC-1 huge band: made in 1.01 s, 2325303 bytes, open 0.00 s, window 1.05 s, state peak 53 MB, allocated 109 MB
+AC-1 scaling: 1048576 code-blocks in all, 786432 in the top resolution, window in 0.07 s, state 3359 KB (4.37 bytes per top block), allocated 18 MB, file 145 KB
+AC-1 scaling: 4194304 code-blocks in all, 3145728 in the top resolution, window in 0.27 s, state 13599 KB (4.43 bytes per top block), allocated 38 MB, file 567 KB
+AC-1 scaling: 16777216 code-blocks in all, 12582912 in the top resolution, window in 1.04 s, state 54613 KB (4.44 bytes per top block), allocated 109 MB, file 2270 KB
+AC-2 cancel: stopped 0.02 s after the request, 0.02 s after the start of the read
+
+Failed!  - Failed:     1, Passed:   532, Skipped:     0, Total:   533, Duration: 44 s - Terra.Tests.Unit.dll (net8.0)

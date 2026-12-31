@@ -16,6 +16,20 @@ public sealed record DataFileInfo
 	public string PrjCrsName { get; init; } = "";
 
 
+	/// <summary>True for a text point cloud, ASCII grid or XYZ lattice: the file itself states no coordinate system (fix round AH).</summary>
+	public bool CrsFromSideOnly { get; init; }
+
+	/// <summary>The side file the coordinate system was read from, and its kind (".prj" or ".aux.xml"); "" when none.</summary>
+	public string SideFile { get; init; } = "";
+
+	public string SideKind { get; init; } = "";
+
+	/// <summary>A side file that is there and names no system the library knows ("" when none).</summary>
+	public string SideUnreadable { get; init; } = "";
+
+	/// <summary>The system the person chose when the side file names a different one (the side file is used); "" when they agree.</summary>
+	public string ChosenOver { get; init; } = "";
+
 	public DataKind Kind { get; init; }
 
 	public string Level { get; init; } = "";

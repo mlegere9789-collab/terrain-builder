@@ -1,0 +1,5 @@
+<repo>/tests/Terra.Tests.Differential/DiffFuzz.cs(15,36): warning CS0219: The variable 'done' is assigned but its value is never used [<repo>/tests/Terra.Tests.Differential/Terra.Tests.Differential.csproj]
+    133 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:55.95

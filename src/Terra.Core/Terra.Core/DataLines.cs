@@ -133,7 +133,11 @@ public static class DataLines
 		if (f.CrsMissing)
 		{
 			string what = Describe(f, fr, withCrs: false);
-			return new DataLine(f.Path, name, DataLineStatus.NeedsCrs, S(fr, f.CrsUnknown ? "data.ln.needcrs.unknown" : "data.ln.needcrs", what), S(fr, "data.ln.needcrs.next"), true);
+			if (f.CrsFromSideOnly && f.SideUnreadable.Length > 0)
+			{
+				return new DataLine(f.Path, name, DataLineStatus.NeedsCrs, S(fr, "data.ln.needcrs.side.bad", what, f.SideUnreadable), S(fr, "data.ln.needcrs.side.bad.next", f.SideUnreadable), true);
+			}
+			return new DataLine(f.Path, name, DataLineStatus.NeedsCrs, S(fr, f.CrsUnknown ? "data.ln.needcrs.unknown" : (f.CrsFromSideOnly ? "data.ln.needcrs.side" : "data.ln.needcrs"), what), S(fr, "data.ln.needcrs.next"), true);
 		}
 		if (f.Problem.Length > 0 || f.Level == "BLOCK")
 		{
@@ -155,6 +159,10 @@ public static class DataLines
 		if (f.PrjFile.Length > 0)
 		{
 			text += "; " + S(fr, "data.ln.note", S(fr, "data.ln.prj.differs", f.PrjFile, f.PrjCrsName, f.CrsName.Length > 0 ? f.CrsName : f.Crs));
+		}
+		if (f.ChosenOver.Length > 0)
+		{
+			text += "; " + S(fr, "data.ln.note", S(fr, "data.ln.side.chosen", f.ChosenOver, f.SideFile, f.CrsName.Length > 0 ? f.CrsName : f.Crs));
 		}
 		return new DataLine(f.Path, name, DataLineStatus.Ok, text, "", f.CrsNamed);
 	}
@@ -195,7 +203,7 @@ public static class DataLines
 			string crs = f.CrsName.Length > 0 ? f.CrsName : f.Crs;
 			if (crs.Length > 0)
 			{
-				parts.Add(S(fr, f.CrsNamed ? "data.ln.crs.named" : "data.ln.crs", crs));
+				parts.Add(f.CrsNamed ? S(fr, f.CrsFromSideOnly ? "data.ln.crs.chosen" : "data.ln.crs.named", crs) : (f.SideKind.Length > 0 ? S(fr, "data.ln.crs.side", crs, f.SideKind) : S(fr, "data.ln.crs", crs)));
 			}
 		}
 		return string.Join(", ", parts);

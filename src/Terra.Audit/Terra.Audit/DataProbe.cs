@@ -14,7 +14,11 @@ namespace Terra.Audit;
 /// and whether the library knows it, whether any point is classified. It reads the header and a few thousand points, never the whole file (except for a header that states no extent: then once, see
 /// <see cref="PointCloudFile.MeasureBoundsIfSuspect"/>).
 /// </summary>
-public sealed record DataProbeResult(string Format, long Points, double[]? Extent, string Crs, string CrsName, bool CrsMissing, bool CrsUnknown, string UnitId, bool AllUnclassified, string ReadError);
+public sealed record DataProbeResult(string Format, long Points, double[]? Extent, string Crs, string CrsName, bool CrsMissing, bool CrsUnknown, string UnitId, bool AllUnclassified, string ReadError)
+{
+	/// <summary>True for a text point cloud that states no system in itself: only a file beside it can (fix round AH).</summary>
+	public bool CrsFromSideOnly { get; init; }
+}
 
 public static class DataProbe
 {
@@ -47,7 +51,7 @@ public static class DataProbe
 			}
 			string crs = src.Crs ?? "";
 			string vertical = src.Vertical ?? "";
-			return Resolve(format, src.PointCount, extent, crs, vertical, allZero);
+			return Resolve(format, src.PointCount, extent, crs, vertical, allZero) with { CrsFromSideOnly = src is TextPointCloud && src.CrsBasis != "comment line in the file" };
 		}
 		catch (OperationCanceledException)
 		{

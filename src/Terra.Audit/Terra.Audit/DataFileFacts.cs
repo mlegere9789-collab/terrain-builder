@@ -55,6 +55,12 @@ public static class DataFileFacts
 			return f;
 		}
 		Terra.Geodesy.ICrs? crs = Terra.Geodesy.ModelCrs.TryResolve(text);
+		if (crs != null && f.SideFile.Length > 0 && !f.CrsMissing)
+		{
+			// the file beside it is used (fix round AH); a different choice is said on the line, not dropped in silence
+			Terra.Geodesy.ICrs? side = Terra.Geodesy.ModelCrs.TryResolve(SidecarCrsFile.Find(f.Path)?.Crs ?? "");
+			return f with { ChosenOver = (side == null || PrjCheck.SameSystem(side, crs, f.Extent)) ? "" : text };
+		}
 		if (crs == null || (f.Crs.Length > 0 && !f.CrsMissing))
 		{
 			// a file that states its own system keeps it: the named one is only for files that state none
@@ -246,6 +252,7 @@ public static class DataFileFacts
 		string unitId = "";
 		double[] extent = null;
 		bool allUnclassified = false;
+		bool sideOnly = false;
 		if (dataKind == DataKind.PointCloud)
 		{
 			if (item.Note.Contains("cannot be read", StringComparison.OrdinalIgnoreCase))
@@ -277,6 +284,7 @@ public static class DataFileFacts
 					unitId = probe.UnitId;
 					extent = probe.Extent;
 					allUnclassified = probe.AllUnclassified;
+					sideOnly = probe.CrsFromSideOnly;
 					if (probe.Points > 0)
 					{
 						points = probe.Points;
@@ -298,6 +306,7 @@ public static class DataFileFacts
 			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
 			{
 			}
+			sideOnly = kind == FileKind.EsriAscii || kind == FileKind.Xyz;
 			DataProbeResult probe = DataProbe.Raster(item.Path, kind, status.Crs);
 			if (probe.ReadError.Length == 0)
 			{
@@ -313,6 +322,7 @@ public static class DataFileFacts
 				}
 			}
 		}
+		SidecarCrsFile? side = (sideOnly && text2.Length == 0) ? SidecarCrsFile.Find(item.Path) : null;
 		string prjFile = "";
 		string prjCrsName = "";
 		if ((dataKind == DataKind.PointCloud || dataKind == DataKind.Elevation) && text2.Length == 0 && crsName.Length > 0 && !crsMissing)
@@ -321,6 +331,10 @@ public static class DataFileFacts
 		}
 		return new DataFileInfo
 		{
+			CrsFromSideOnly = sideOnly,
+			SideFile = side is { Readable: true } ? side.FileName : "",
+			SideKind = side is { Readable: true } ? side.Kind : "",
+			SideUnreadable = side is { Readable: false } ? side.FileName : "",
 			PrjFile = prjFile,
 			PrjCrsName = prjCrsName,
 			Reason = ((dataKind == DataKind.Skipped) ? sniffReason : ""),
