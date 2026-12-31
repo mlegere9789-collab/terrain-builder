@@ -23,8 +23,8 @@ public sealed class AgDocsTests
 	[Fact]
 	public void AG1_TheListOfBlocksAtTheTopOfBothGuides_NamesTheBlockUpToCo105()
 	{
-		Assert.Contains("CO-90 to CO-99 and CO-100 to CO-105.", Read("docs/RHINO_VERIFICATION.md"));
-		Assert.Contains("CO-90 à CO-99 et CO-100 à CO-105.", Read("docs/RHINO_VERIFICATION.fr.md"));
+		Assert.Contains("CO-90 to CO-99 and CO-100 to CO-106.", Read("docs/RHINO_VERIFICATION.md"));
+		Assert.Contains("CO-90 à CO-99 et CO-100 à CO-106.", Read("docs/RHINO_VERIFICATION.fr.md"));
 		Assert.DoesNotContain("CO-100 to CO-103.", Read("docs/RHINO_VERIFICATION.md"));
 		Assert.DoesNotContain("CO-100 à CO-103.", Read("docs/RHINO_VERIFICATION.fr.md"));
 	}
@@ -36,7 +36,7 @@ public sealed class AgDocsTests
 		{
 			string text = Read(file);
 			List<int> numbers = Regex.Matches(text, @"^### CO-(\d+)\. ", RegexOptions.Multiline).Cast<Match>().Select(m => int.Parse(m.Groups[1].Value)).Where(n => n >= 98).ToList();
-			Assert.Equal(Enumerable.Range(98, 8).ToList(), numbers);
+			Assert.Equal(Enumerable.Range(98, 9).ToList(), numbers); // CO-98 to CO-106 (CO-106 came with fix round AH)
 			Assert.Equal(1, Regex.Matches(text, @"^## .*\(CO-104\)\s*$", RegexOptions.Multiline).Count);
 		}
 		// the step of Fix round AF is in the guides word for word (the fragment stays as the record of the hand-over)
@@ -88,14 +88,14 @@ public sealed class AgDocsTests
 			Assert.True(Regex.IsMatch(page, @"\b" + step + @"\b"), step + " is named by no row of docs/TRACEABILITY.md");
 		}
 		Assert.Contains("CO-105", file["I-01"]);
-		Assert.Matches(@"\| I-01 \| M \| Multi-file and folder import \| [^|]* \| CO-7, CO-98, CO-100, CO-105 \|", page);
+		Assert.Matches(@"\| I-01 \| M \| Multi-file and folder import \| [^|]* \| CO-7, CO-98, CO-100, CO-105, CO-106 \|", page);
 	}
 
 	[Fact]
 	public void AG1_TheMatrixGenerator_SaysWhatTheMatrixFileSays_ForTheStepsOfTheNewRounds()
 	{
 		string gen = Read("scripts/gen_plan_traceability.py");
-		Assert.Contains("row(\"I-01\", [E2E(\"golden-audit\", \"audit-tutorial\"), FZ(\"IO\")], [\"CO-7\", \"CO-98\", \"CO-100\", \"CO-105\"])", gen);
+		Assert.Contains("row(\"I-01\", [E2E(\"golden-audit\", \"audit-tutorial\"), FZ(\"IO\")], [\"CO-7\", \"CO-98\", \"CO-100\", \"CO-105\", \"CO-106\"])", gen);
 		Assert.Contains("row(\"G-09\", [U(\"AnyPlace.PlaceParserTests\", \"AnyPlace.PlaceResolverTests\")], [\"AP-2\", \"AP-3\", \"CO-104\"])", gen);
 	}
 

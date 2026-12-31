@@ -70,7 +70,7 @@ def row(i, tests=(), rhino=(), note=""):
 
 
 # ---- 6.1 ingest
-row("I-01", [E2E("golden-audit", "audit-tutorial"), FZ("IO")], ["CO-7", "CO-98", "CO-100", "CO-105"])
+row("I-01", [E2E("golden-audit", "audit-tutorial"), FZ("IO")], ["CO-7", "CO-98", "CO-100", "CO-105", "CO-106"])
 row("I-02", [E2E("golden-audit"), FZ("IO")], note="the 14 golden tiles have no extension: the audit identifies them by content")
 row("I-03", [RP, E2E("build-solid-cleanwalls-off", "golden-seam-build")], note="the numpy reference writes its own GeoTIFFs; Terra places them from the embedded georeference")
 row("I-04", [E2E("golden-audit"), FZ("IO")], note="no direct unit test of the name parser: the differential audit of the golden set reads names of the plan's layout (the missing tile is found from names)")
