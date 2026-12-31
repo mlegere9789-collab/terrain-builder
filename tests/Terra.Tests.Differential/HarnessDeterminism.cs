@@ -23,6 +23,16 @@ public class HarnessDeterminism
         return d;
     }
 
+    public sealed class Clocked { public double Elapsed { get; set; } public int Value { get; set; } }
+
+    [DiffFact]
+    public void TheReadingOfAStopwatchIsNotPartOfTheDump_ButOtherMembersStillAre()
+    {
+        // BuildGuard.Elapsed differed in one run of the fuzz because two readings of a running stopwatch are rarely equal
+        Assert.Equal(Dump.Of(new Clocked { Elapsed = 1.0, Value = 3 }), Dump.Of(new Clocked { Elapsed = 2.5, Value = 3 }));
+        Assert.NotEqual(Dump.Of(new Clocked { Elapsed = 1.0, Value = 3 }), Dump.Of(new Clocked { Elapsed = 1.0, Value = 4 }));
+    }
+
     [DiffFact]
     public void WithoutReleasingTheHandles_TheSecondCallOfASeedCanGetOtherArguments_TheHazardThatWasFixed()
     {

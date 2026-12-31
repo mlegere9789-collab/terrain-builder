@@ -199,6 +199,9 @@ public static class Dump
         finally { if (!t.IsValueType) seen.Remove(o); }
     }
 
+    /// <summary>A double or TimeSpan property called Elapsed (or ending in Elapsed): the time since an object was made, which depends on when it is read, not on the code.</summary>
+    public static bool IsClockReading(PropertyInfo p) => (p.PropertyType == typeof(double) || p.PropertyType == typeof(TimeSpan)) && p.Name.EndsWith("Elapsed", StringComparison.Ordinal);
+
     static string NameOf(Type t) => System.Text.RegularExpressions.Regex.Replace(t.FullName ?? t.Name, @"__\d+", "__N");
 
     static void AppendMembers(StringBuilder sb, object o, int depth, HashSet<object> seen)
@@ -210,6 +213,7 @@ public static class Dump
         foreach (var p in t.GetProperties(BindingFlags.Public | BindingFlags.Instance).OrderBy(x => x.Name, StringComparer.Ordinal))
         {
             if (p.GetIndexParameters().Length != 0 || !p.CanRead || p.PropertyType.IsByRefLike) continue;
+            if (IsClockReading(p)) { sb.Append(p.Name).Append("=<clock>;"); continue; }   // a reading of a running stopwatch (BuildGuard.Elapsed) is never the same twice: it made one difference in some runs
             object v;
             try { v = p.GetValue(o); } catch (TargetInvocationException e) { v = e.InnerException; }
             sb.Append(p.Name).Append('='); W(sb, v, depth + 1, seen); sb.Append(';');

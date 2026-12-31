@@ -18,3 +18,9 @@ Not tested: Rhino and Windows.
 Source: one gate pass on a child machine reported 24 unit-test failures (French text where English was expected and the reverse, comma decimals); the same commit passed in three other full passes and in a re-run of that machine, so the failure depends on timing. Cause found by reading the code: `Localization.French` is one global flag, and the command line, the render command line and the city report set it for a moment. Test classes that run these paths in the same process, but are not in an exclusive collection, can run in parallel with other tests and see the flag flipped.
 
 Fix (tests only): 65 test classes that run those paths, or set the flag, are now in the exclusive `Localization` collection. No shipped code changed. Not measured: how often the race happened before; the 24 failures were seen once.
+
+## Third finding: a stopwatch reading in the fuzz dump
+
+Source: one gate pass reported one difference in the differential fuzz of Terra.Core, `BuildGuard::get_MaxSeconds()`: the returned value was equal, but the dump of the object differed in `Elapsed`, the reading of a running stopwatch in microseconds. Five other full passes on the same commit did not see it. The harness skips a call as "nondeterministic" when two runs on the same side differ; two stopwatch readings are only rarely equal, so the call was sometimes compared and then differed.
+
+Fix (harness only): `Dump` writes `<clock>` instead of the value of a double or TimeSpan property whose name ends in `Elapsed`; all other members are still compared. A test in `HarnessDeterminism` checks that two different readings give the same dump and that another member still counts. No shipped code changed. Not measured: how often the flake happened (it was seen once).
