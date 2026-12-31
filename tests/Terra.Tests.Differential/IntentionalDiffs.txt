@@ -313,8 +313,8 @@ fuzz|Terra.Audit|DIFF Terra.Audit.AuditSheetInfo::set_Operator(System.String)|BF
 fuzz|Terra.Audit|DIFF Terra.Audit.AuditSheetInfo::set_PluginVersion(System.String)|BFD3918CB271D837|credit-not-defaulted
 fuzz|Terra.Audit|DIFF Terra.Audit.AuditSheetInfo::set_Project(System.String)|BFD3918CB271D837|credit-not-defaulted
 fuzz|Terra.Audit|DIFF Terra.Audit.AuditSheetInfo::set_RhinoVersion(System.String)|BFD3918CB271D837|credit-not-defaulted
-fuzz|Terra.Audit|DIFF Terra.Audit.DataFileFacts::Describe(System.String,Terra.Audit.FileStatus)|3D6E24A7001A8F16|robustness
-fuzz|Terra.Audit|DIFF Terra.Audit.DataFileFacts::Describe(Terra.IO.IngestItem,Terra.Audit.FileStatus)|AB7757ECEE9C064D|robustness
+fuzz|Terra.Audit|DIFF Terra.Audit.DataFileFacts::Describe(System.String,Terra.Audit.FileStatus)|F88C08209CD0C132|robustness
+fuzz|Terra.Audit|DIFF Terra.Audit.DataFileFacts::Describe(Terra.IO.IngestItem,Terra.Audit.FileStatus)|AD206E791F790F69|robustness
 fuzz|Terra.Audit|DIFF Terra.Audit.FileStatusAudit::Of(System.String,Terra.Audit.AuditOptions,System.Threading.CancellationToken)|692ED16D6327A002|audit-policy
 fuzz|Terra.Audit|DIFF Terra.Audit.PointCloudAudit::Census(System.Collections.Generic.IReadOnlyList`1[[Terra.IO.CloudInfo, Terra.IO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],Terra.Audit.AuditOptions,System.Collections.Generic.ISet`1[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|9C5A67AF198F67CC|audit-policy
 fuzz|Terra.Audit|DIFF Terra.Audit.PointCloudAudit::HtmlSection(System.Collections.Generic.IReadOnlyList`1[[Terra.IO.CloudInfo, Terra.IO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]])|3BBC9A4400047070|audit-policy
@@ -341,39 +341,39 @@ fuzz|Terra.Core|DIFF Terra.Core.Credit::Ascii(System.String)|32F1079ABFD935AF|cr
 fuzz|Terra.Core|DIFF Terra.Core.Credit::CsvComment(System.String,System.String)|9106E4C255EB07A7|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.Credit::DxfComment(System.String,System.String)|1A4CAD428B579EA1|credit-not-defaulted
 fuzz|Terra.Core|DIFF Terra.Core.Credit::Line(System.String)|32F1079ABFD935AF|credit-not-defaulted
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::.ctor()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Crs()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Detail()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_EqualityContract()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_FileName()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Kind()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Level()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_NameTileKey()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Origin()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Path()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Points()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Problem()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Product()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Sidecar()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_SidecarUnreadable()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_StepMeters()|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Crs(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Detail(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Kind(Terra.Core.DataKind)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Level(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_NameTileKey(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Origin(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Path(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Points(System.Int64)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Problem(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Product(System.String)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Sidecar(Terra.Core.SidecarFacts)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_SidecarUnreadable(System.Boolean)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_StepMeters(System.Nullable`1[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataSummary::Build(System.Collections.Generic.IReadOnlyList`1[[Terra.Core.DataFileInfo, Terra.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.Boolean)|6046B79EB5EA58BD|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataSummary::Details(Terra.Core.DataFileInfo,System.Boolean)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataSummary::Failure(Terra.Core.DataFileInfo,System.Boolean)|3D6E24A7001A8F16|additions
-fuzz|Terra.Core|DIFF Terra.Core.DataSummary::TileText(Terra.Core.DataFileInfo,System.Boolean)|3D6E24A7001A8F16|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::.ctor()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Crs()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Detail()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_EqualityContract()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_FileName()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Kind()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Level()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_NameTileKey()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Origin()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Path()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Points()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Problem()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Product()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_Sidecar()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_SidecarUnreadable()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::get_StepMeters()|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Crs(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Detail(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Kind(Terra.Core.DataKind)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Level(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_NameTileKey(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Origin(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Path(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Points(System.Int64)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Problem(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Product(System.String)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_Sidecar(Terra.Core.SidecarFacts)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_SidecarUnreadable(System.Boolean)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataFileInfo::set_StepMeters(System.Nullable`1[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]])|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataSummary::Build(System.Collections.Generic.IReadOnlyList`1[[Terra.Core.DataFileInfo, Terra.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]],System.Boolean)|10D54AC888A9FA78|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataSummary::Details(Terra.Core.DataFileInfo,System.Boolean)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataSummary::Failure(Terra.Core.DataFileInfo,System.Boolean)|F88C08209CD0C132|additions
+fuzz|Terra.Core|DIFF Terra.Core.DataSummary::TileText(Terra.Core.DataFileInfo,System.Boolean)|F88C08209CD0C132|additions
 fuzz|Terra.Core|DIFF Terra.Core.DatumContext::.ctor(System.String,System.String,Terra.Core.HeightMode,System.Double,System.String,System.Nullable`1[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.Nullable`1[[System.Double, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]],System.String,System.Double)|2B410240D10FE40F|height-conversion
 fuzz|Terra.Core|DIFF Terra.Core.DatumContext::get_EqualityContract()|2B410240D10FE40F|height-conversion
 fuzz|Terra.Core|DIFF Terra.Core.DatumContext::get_Horizontal()|2B410240D10FE40F|height-conversion
@@ -499,7 +499,7 @@ fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Check(Terra.Core.Job)|414AA9832B7D
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Find(Terra.Core.Job)|414AA9832B7DB9FF|modules-settings+credit-not-defaulted+height-conversion+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|75F49E35E5E8108A|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|DFDB0F76EE10FDFB|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|172C864B51E79E2F|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|BFA2290E4D8093BD|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|071BB9C655907B52|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|74B0B5599C5A7B25|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::SettingsReference(System.Boolean)|5BF694861AB74FF2|modules-text
