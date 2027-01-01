@@ -91,9 +91,9 @@ public static partial class RenderCommandLine
 			return rc;
 		}
 		RenderCamera camera = scene.Camera.Clone();
-		// without --eye: a person's height above the ground in the middle of the scene (the ready-made panorama view measures from the lowest point, which can be under the ground)
+		// without --eye: where the ready-made panorama view stands, a person's height above the ground in the middle of the scene
 		V3 forward = camera.Target - camera.Eye;
-		camera.Eye = a.Eye ?? new V3(camera.Eye.X, camera.Eye.Y, Math.Max(camera.Eye.Z, GroundAt(scene, camera.Eye.X, camera.Eye.Y) + 1.7));
+		camera.Eye = a.Eye ?? camera.Eye;
 		camera.Target = camera.Eye + forward;
 		HashSet<string> said = new HashSet<string>();
 		if (a.Out.Length > 0 && Shot(scene, camera, pano, a, a.Out, said, o, e) == null)
@@ -111,37 +111,6 @@ public static partial class RenderCommandLine
 			}
 		}
 		return 0;
-	}
-
-	/// <summary>The height of the highest terrain surface at a point, or minus infinity where there is none.</summary>
-	private static double GroundAt(RenderScene scene, double x, double y)
-	{
-		double top = double.NegativeInfinity;
-		foreach (SceneInstance i in scene.Instances)
-		{
-			SceneMesh m = scene.Meshes[i.Mesh];
-			if (m.Kind != SceneKind.Terrain)
-			{
-				continue;
-			}
-			V3 P(int v) => i.Transform.Point(new V3(m.Pos[3 * v], m.Pos[3 * v + 1], m.Pos[3 * v + 2]));
-			for (int t = 0; t + 2 < m.Indices.Length; t += 3)
-			{
-				V3 p = P(m.Indices[t]), q = P(m.Indices[t + 1]), r = P(m.Indices[t + 2]);
-				double d = (q.Y - r.Y) * (p.X - r.X) + (r.X - q.X) * (p.Y - r.Y);
-				if (Math.Abs(d) < 1e-12)
-				{
-					continue;
-				}
-				double u = ((q.Y - r.Y) * (x - r.X) + (r.X - q.X) * (y - r.Y)) / d;
-				double v = ((r.Y - p.Y) * (x - r.X) + (p.X - r.X) * (y - r.Y)) / d;
-				if (u >= -1e-9 && v >= -1e-9 && u + v <= 1.0 + 1e-9)
-				{
-					top = Math.Max(top, u * p.Z + v * q.Z + (1.0 - u - v) * r.Z);
-				}
-			}
-		}
-		return top;
 	}
 
 	private static string ReadCameraFile(string file)

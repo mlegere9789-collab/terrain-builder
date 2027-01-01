@@ -17,6 +17,9 @@ public enum ViewKind
 
 public static class CameraPlanner
 {
+	/// <summary>The eye height of a standing person, in metres.</summary>
+	private const double EyeHeight = 1.7;
+
 	/// <summary>A camera that frames the scene's bounding box for a view. The azimuth turns the aerial and street views around the scene (degrees, 0 = looking north).</summary>
 	public static RenderCamera Frame(RenderScene scene, ViewKind kind, double azimuthDeg = 225.0, double aspect = 16.0 / 9.0)
 	{
@@ -40,13 +43,13 @@ public static class CameraPlanner
 			case ViewKind.Street:
 				c.Kind = CameraKind.Perspective;
 				c.FovDeg = 60.0;
-				c.Target = new V3(centre.X, centre.Y, min.Z + 3.0);
+				c.Target = Above(scene, centre.X, centre.Y, min.Z, 3.0);
 				V3 eye = centre + toCamera * (radius * 0.9);
-				c.Eye = new V3(eye.X, eye.Y, min.Z + 1.7);
+				c.Eye = Above(scene, eye.X, eye.Y, min.Z, EyeHeight);
 				break;
 			case ViewKind.Panorama:
 				c.Kind = CameraKind.Panorama;
-				c.Eye = new V3(centre.X, centre.Y, min.Z + 1.7);
+				c.Eye = Above(scene, centre.X, centre.Y, min.Z, EyeHeight);
 				c.Target = c.Eye - toCamera;
 				break;
 			default:
@@ -70,5 +73,39 @@ public static class CameraPlanner
 		double ca = Math.Cos(a), sa = Math.Sin(a);
 		c.Eye = baseCam.Target + new V3(rel.X * ca - rel.Y * sa, rel.X * sa + rel.Y * ca, rel.Z);
 		return c;
+	}
+
+	/// <summary>The point a given height above the terrain at (x, y); where there is no terrain, or it is lower than the scene's lowest point, above that point.</summary>
+	private static V3 Above(RenderScene scene, double x, double y, double lowest, double height) => new V3(x, y, Math.Max(lowest, GroundAt(scene, x, y)) + height);
+
+	/// <summary>The height of the highest terrain surface at a point, or minus infinity where there is none.</summary>
+	private static double GroundAt(RenderScene scene, double x, double y)
+	{
+		double top = double.NegativeInfinity;
+		foreach (SceneInstance i in scene.Instances)
+		{
+			SceneMesh m = scene.Meshes[i.Mesh];
+			if (m.Kind != SceneKind.Terrain)
+			{
+				continue;
+			}
+			V3 P(int v) => i.Transform.Point(new V3(m.Pos[3 * v], m.Pos[3 * v + 1], m.Pos[3 * v + 2]));
+			for (int t = 0; t + 2 < m.Indices.Length; t += 3)
+			{
+				V3 p = P(m.Indices[t]), q = P(m.Indices[t + 1]), r = P(m.Indices[t + 2]);
+				double d = (q.Y - r.Y) * (p.X - r.X) + (r.X - q.X) * (p.Y - r.Y);
+				if (Math.Abs(d) < 1e-12)
+				{
+					continue;
+				}
+				double u = ((q.Y - r.Y) * (x - r.X) + (r.X - q.X) * (y - r.Y)) / d;
+				double v = ((r.Y - p.Y) * (x - r.X) + (p.X - r.X) * (y - r.Y)) / d;
+				if (u >= -1e-9 && v >= -1e-9 && u + v <= 1.0 + 1e-9)
+				{
+					top = Math.Max(top, u * p.Z + v * q.Z + (1.0 - u - v) * r.Z);
+				}
+			}
+		}
+		return top;
 	}
 }

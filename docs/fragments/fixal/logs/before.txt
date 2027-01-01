@@ -1,0 +1,7 @@
+  Failed Terra.Tests.FixAL.AlEyeHeightTests.TheEyeStandsAboveTheGroundUnderIt(view: Panorama) [6 ms]
+   eye 1.7, ground 25
+  Failed Terra.Tests.FixAL.AlEyeHeightTests.TheEyeStandsAboveTheGroundUnderIt(view: Street) [< 1 ms]
+   eye 1.7, ground 48.86485386504597
+  Failed Terra.Tests.FixAL.AlEyeHeightTests.TheDemoPictureIsNotBlack(view: "panorama") [747 ms]
+   mean grey level 0.09599247685185185
+Failed!  - Failed:     3, Passed:     2, Skipped:     0, Total:     5, Duration: 3 s - Terra.Tests.Unit.dll (net8.0)

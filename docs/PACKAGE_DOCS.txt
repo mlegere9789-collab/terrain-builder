@@ -90,3 +90,4 @@ internal: ACCEPTANCE_THRESHOLDS.md - how the developers hold the plan's performa
 internal: FIXAE.md - record of fix round AE (the Slow test category: which tests, the guards, measured times of the unit suite with and without the filter, how to run each tier)
 internal: FIXAH.md - record of fix round AH (the coordinate system of text point files and ASCII grids, read from the file beside them)
 internal: FIXAK.md - record of fix round AK (panorama, cube map, batch views, walkthrough and GIF)
+internal: ENSCAPE_PARITY.md - developer gap table against real-time visualization tools, with test names; not a claim about the package
