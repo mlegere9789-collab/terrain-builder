@@ -1,0 +1,8 @@
+# preflight on the committed tree (fragment not merged): stops at the guard classes, Terra.Tests.Global.TraceabilityGateTests only (the 8 tests of the round are not yet traced).
+# guards + PackageLayout + PackageLicenseAndDocs + PlanTraceabilityGate + Render + FixU: 667 passed, 1 failed (that gate).
+# preflight with docs/fragments/fixak/traceability.json added to docs/traceability_expansion.json (then reverted):
+src/Terra.Core/Terra.Strings.Strings.en.json
+src/Terra.Core/Terra.Strings.Strings.fr.json
+NOTE: shared files edited directly (plan A-5 wants fragments)
+NOTE: smell lines above, explain them in the report
+PREFLIGHT GREEN 2f0d0d5 2027-01-01T08:08:27Z
