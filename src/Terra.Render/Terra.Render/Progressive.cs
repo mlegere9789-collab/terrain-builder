@@ -32,6 +32,9 @@ public sealed class ProgressiveState
 
 	public ToneMapKind ToneMap { get; set; }
 
+	/// <summary>White balance, bloom and vignette: they only change how the samples are shown.</summary>
+	public string Effects { get; set; } = "";
+
 	public int Width { get; set; }
 
 	public int Height { get; set; }
@@ -49,6 +52,7 @@ public sealed class ProgressiveState
 			Sky = Fingerprint(scene.Sky) + "|" + scene.SunDirection.X.ToString("R", CultureInfo.InvariantCulture) + "," + scene.SunDirection.Y.ToString("R", CultureInfo.InvariantCulture) + "," + scene.SunDirection.Z.ToString("R", CultureInfo.InvariantCulture),
 			ExposureEv = scene.ExposureEv,
 			ToneMap = ToneMapKind.Filmic,
+			Effects = Fingerprint(scene.Effects),
 			Width = plan.Width,
 			Height = plan.Height,
 			MaxBounces = plan.MaxBounces,
@@ -103,7 +107,7 @@ public static class ProgressiveRules
 		{
 			return ProgressiveChange.Resample;
 		}
-		if (before.ExposureEv != now.ExposureEv || before.ToneMap != now.ToneMap)
+		if (before.ExposureEv != now.ExposureEv || before.ToneMap != now.ToneMap || before.Effects != now.Effects)
 		{
 			return ProgressiveChange.DisplayOnly;
 		}
@@ -288,6 +292,7 @@ public sealed class ProgressiveSession
 			_lod.Scene.Sky = scene.Sky.Clone();
 			_lod.Scene.SunDirection = scene.SunDirection;
 			_lod.Scene.ExposureEv = scene.ExposureEv;
+			_lod.Scene.Effects = scene.Effects;
 		}
 		if (change >= ProgressiveChange.Resample)
 		{
@@ -317,6 +322,8 @@ public sealed class ProgressiveSession
 			_state = now;
 			_scene.ExposureEv = scene.ExposureEv;
 			_lod.Scene.ExposureEv = scene.ExposureEv;
+			_scene.Effects = scene.Effects;
+			_lod.Scene.Effects = scene.Effects;
 			return change;
 		}
 		Apply(scene, plan, sceneRevision, change);
@@ -412,7 +419,8 @@ public sealed class ProgressiveSession
 		{
 			shown = new float[_plan.Width * _plan.Height * 3];
 		}
-		f.Srgb8 = Tone.ToSrgb8(shown, _exposureScale, _tone);
+		RenderResult look = new RenderResult { Width = _plan.Width, Height = _plan.Height, Radiance = shown, ExposureScale = _exposureScale, ToneMap = _tone, Effects = _lod.Scene.Effects };
+		f.Srgb8 = look.ToSrgb8();
 		return f;
 	}
 

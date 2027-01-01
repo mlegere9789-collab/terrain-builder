@@ -166,7 +166,7 @@ public sealed class AnimationOutcome
 /// <summary>Renders the pictures of an animation into a folder, then packs them into an animated PNG and a CSV list. The scene of each picture comes from a callback so that seasons can rebuild trees and snow.</summary>
 public static class AnimationRunner
 {
-	public static AnimationOutcome Run(AnimationPlan plan, Func<FramePlan, RenderScene> sceneFor, PlaceRequest place, QualityPlan quality, string folder, int seed, int threads, CancellationToken cancel, Action<AnimationProgress> progress)
+	public static AnimationOutcome Run(AnimationPlan plan, Func<FramePlan, RenderScene> sceneFor, PlaceRequest place, QualityPlan quality, string folder, int seed, int threads, CancellationToken cancel, Action<AnimationProgress> progress, ToneMapKind toneMap = ToneMapKind.Filmic)
 	{
 		AnimationOutcome o = new AnimationOutcome();
 		Msg bad = RenderPipeline.CheckPlan(quality);
@@ -191,6 +191,7 @@ public static class AnimationRunner
 		RtScene rt = null;
 		LodResult lod = null;
 		RenderSettings rs = quality.ToSettings(seed, threads);
+		rs.ToneMap = toneMap;
 		for (int i = 0; i < plan.Items.Count; i++)
 		{
 			if (cancel.IsCancellationRequested)

@@ -77,10 +77,10 @@ public sealed class RenderWizardModel
 		switch (a)
 		{
 			case RenderAction.Image:
-				all = new List<string> { "ImageHeight", "ViewAzimuthDeg", "Turbidity", "ExposureEv", "SeasonalGrass", "Textures", "Denoise", "GroundPlane", "LensRadiusM", "Seed", "Threads", "TriangleBudgetMillions", "OutputFolder" };
+				all = new List<string> { "ImageHeight", "ViewAzimuthDeg", "Turbidity", "ExposureEv", "SeasonalGrass", "Textures", "Denoise", "GroundPlane", "LensRadiusM", "FocusDistanceM", "WhiteBalanceK", "Bloom", "Vignette", "FogVisibilityM", "Clouds", "Seed", "Threads", "TriangleBudgetMillions", "OutputFolder" };
 				break;
 			case RenderAction.Animation:
-				all = new List<string> { "AnimationFps", "ImageHeight", "ViewAzimuthDeg", "Turbidity", "CloudCover", "Snow", "ExposureEv", "SeasonalGrass", "Textures", "Denoise", "GroundPlane", "Seed", "Threads", "TriangleBudgetMillions", "OutputFolder" };
+				all = new List<string> { "AnimationFps", "ImageHeight", "ViewAzimuthDeg", "Turbidity", "CloudCover", "Snow", "ExposureEv", "SeasonalGrass", "Textures", "Denoise", "GroundPlane", "LensRadiusM", "FocusDistanceM", "WhiteBalanceK", "Bloom", "Vignette", "FogVisibilityM", "Clouds", "Seed", "Threads", "TriangleBudgetMillions", "OutputFolder" };
 				break;
 			case RenderAction.Export:
 				all = new List<string> { "AnimationFrames", "AnimationFps", "ViewAzimuthDeg", "Turbidity", "CloudCover", "SeasonalGrass", "Textures", "TriangleBudgetMillions", "OutputFolder" };
@@ -90,7 +90,7 @@ public sealed class RenderWizardModel
 				break;
 			case RenderAction.Live:
 			case RenderAction.Realistic:
-				all = new List<string> { "Turbidity", "SeasonalGrass", "Textures", "GroundPlane", "LensRadiusM", "Seed", "Threads", "TriangleBudgetMillions" };
+				all = new List<string> { "Turbidity", "SeasonalGrass", "Textures", "GroundPlane", "LensRadiusM", "FocusDistanceM", "WhiteBalanceK", "Bloom", "Vignette", "FogVisibilityM", "Clouds", "Seed", "Threads", "TriangleBudgetMillions" };
 				break;
 			default:
 				all = new List<string> { "ViewAzimuthDeg", "OutputFolder" };

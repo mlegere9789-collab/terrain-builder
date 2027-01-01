@@ -92,6 +92,24 @@ public sealed class RenderOptions
 	/// <summary>Radius of the camera lens in metres for blur of what is out of focus; 0 keeps everything sharp.</summary>
 	public double LensRadiusM { get; set; }
 
+	/// <summary>Distance in metres of what is sharp when the lens blurs; 0 takes the middle of the view.</summary>
+	public double FocusDistanceM { get; set; }
+
+	/// <summary>Colour temperature in kelvin of the light shown as neutral grey; 0 leaves the colours as they are.</summary>
+	public double WhiteBalanceK { get; set; }
+
+	/// <summary>Glare around bright things, 0 to 1.</summary>
+	public double Bloom { get; set; }
+
+	/// <summary>Darkening towards the corners, 0 to 1.</summary>
+	public double Vignette { get; set; }
+
+	/// <summary>Visibility in fog in metres; 0 = no fog.</summary>
+	public double FogVisibilityM { get; set; }
+
+	/// <summary>Procedural clouds in the sky, 0 to 1.</summary>
+	public double Clouds { get; set; }
+
 	/// <summary>Folder for pictures and files; empty uses a folder named TerrainBuilder-render next to the Rhino file.</summary>
 	[JobPath]
 	public string OutputFolder { get; set; } = "";

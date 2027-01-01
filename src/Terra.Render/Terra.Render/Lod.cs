@@ -209,7 +209,7 @@ public static class LodPlanner
 	public static LodResult Plan(RenderScene scene, long budget, double bias = 1.0, bool forceAllLevel0 = false)
 	{
 		LodResult res = new LodResult();
-		RenderScene o = new RenderScene { Name = scene.Name, Place = scene.Place, Sky = scene.Sky, SunDirection = scene.SunDirection, NorthAngleDeg = scene.NorthAngleDeg, Camera = scene.Camera, ExposureEv = scene.ExposureEv };
+		RenderScene o = new RenderScene { Name = scene.Name, Place = scene.Place, Sky = scene.Sky, SunDirection = scene.SunDirection, NorthAngleDeg = scene.NorthAngleDeg, Camera = scene.Camera, ExposureEv = scene.ExposureEv, Effects = scene.Effects };
 		o.Materials.AddRange(scene.Materials);
 		o.Textures.AddRange(scene.Textures);
 		scene.Bounds(out V3 smin, out V3 smax);
