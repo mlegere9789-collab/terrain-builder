@@ -9409,6 +9409,16 @@
     "Terra.Tests.FixAK.AkOutputModeTests.GifDecodesBackToTheSameFrames",
     "Terra.Tests.FixAK.AkOutputModeTests.CommandLineWalkthroughWritesNumberedFramesAndAGif"
    ]
+  },
+  {
+   "id": "FFIXAL-01",
+   "module": "FIX-AL",
+   "feature": "Street and panorama views put the eye 1.7 m above the terrain, not above the lowest point of the scene",
+   "tests": [
+    "Terra.Tests.FixAL.AlEyeHeightTests.TheEyeStandsAboveTheGroundUnderIt",
+    "Terra.Tests.FixAL.AlEyeHeightTests.OffTheTerrainTheEyeKeepsTheOldHeight",
+    "Terra.Tests.FixAL.AlEyeHeightTests.TheDemoPictureIsNotBlack"
+   ]
   }
  ]
 }
