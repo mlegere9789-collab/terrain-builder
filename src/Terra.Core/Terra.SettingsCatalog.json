@@ -3083,6 +3083,172 @@
     ]
    }
   },
+ {
+  "path": "Render.FocusDistanceM",
+  "step": "Model.Style",
+  "tier": "more",
+  "en": {
+   "label": "Focus distance (m)",
+   "tip": "The distance from the camera that stays sharp when the lens blurs. 0 takes the middle of the view. Without a lens size for blur this changes nothing.",
+   "keywords": [
+    "render",
+    "focus",
+    "depth of field",
+    "distance",
+    "lens"
+   ]
+  },
+  "fr": {
+   "label": "Distance de mise au point (m)",
+   "tip": "La distance depuis la caméra qui reste nette quand l'objectif rend flou. 0 prend le centre de la vue. Sans taille d'objectif pour le flou, ce réglage ne change rien.",
+   "keywords": [
+    "rendu",
+    "mise au point",
+    "profondeur de champ",
+    "distance",
+    "objectif"
+   ]
+  }
+ },
+ {
+  "path": "Render.WhiteBalanceK",
+  "step": "Model.Style",
+  "tier": "more",
+  "en": {
+   "label": "White balance (K)",
+   "tip": "The colour temperature of light that is shown as neutral grey. A low number (3000) makes the picture bluer, a high number (10000) warmer. 0 leaves the colours as traced.",
+   "keywords": [
+    "render",
+    "white balance",
+    "colour temperature",
+    "kelvin",
+    "warm",
+    "cool"
+   ]
+  },
+  "fr": {
+   "label": "Balance des blancs (K)",
+   "tip": "La température de couleur de la lumière montrée en gris neutre. Un petit nombre (3000) bleuit l'image, un grand nombre (10000) la réchauffe. 0 garde les couleurs calculées.",
+   "keywords": [
+    "rendu",
+    "balance des blancs",
+    "température de couleur",
+    "kelvin",
+    "chaud",
+    "froid"
+   ]
+  }
+ },
+ {
+  "path": "Render.Bloom",
+  "step": "Model.Style",
+  "tier": "more",
+  "en": {
+   "label": "Glow around bright light",
+   "tip": "Spreads a soft glare around what is brighter than white, such as the sun, lamps and reflections. 0 switches it off; 0.2 to 0.4 looks natural.",
+   "keywords": [
+    "render",
+    "bloom",
+    "glare",
+    "glow",
+    "sun"
+   ]
+  },
+  "fr": {
+   "label": "Halo autour des fortes lumières",
+   "tip": "Répand un voile doux autour de ce qui est plus brillant que le blanc : soleil, lampes, reflets. 0 le désactive ; de 0,2 à 0,4 reste naturel.",
+   "keywords": [
+    "rendu",
+    "halo",
+    "éblouissement",
+    "lueur",
+    "soleil"
+   ]
+  }
+ },
+ {
+  "path": "Render.Vignette",
+  "step": "Model.Style",
+  "tier": "more",
+  "en": {
+   "label": "Darkened corners",
+   "tip": "Darkens the picture towards its corners, like many camera lenses. 0 switches it off, 1 makes the corners black; 0.2 to 0.4 is gentle.",
+   "keywords": [
+    "render",
+    "vignette",
+    "corners",
+    "lens",
+    "dark"
+   ]
+  },
+  "fr": {
+   "label": "Coins assombris",
+   "tip": "Assombrit l'image vers ses coins, comme beaucoup d'objectifs. 0 le désactive, 1 donne des coins noirs ; de 0,2 à 0,4 reste discret.",
+   "keywords": [
+    "rendu",
+    "vignettage",
+    "coins",
+    "objectif",
+    "sombre"
+   ]
+  }
+ },
+ {
+  "path": "Render.FogVisibilityM",
+  "step": "Model.Style",
+  "tier": "more",
+  "en": {
+   "label": "Fog visibility (m)",
+   "tip": "Adds haze that grows with distance: at this distance almost everything is hidden. It is thickest low down and thins with height. 0 means no fog; 2000 is a light haze.",
+   "keywords": [
+    "render",
+    "fog",
+    "haze",
+    "mist",
+    "visibility",
+    "atmosphere"
+   ]
+  },
+  "fr": {
+   "label": "Visibilité dans le brouillard (m)",
+   "tip": "Ajoute un voile qui croît avec la distance : à cette distance presque tout est caché. Il est plus dense en bas et s'amincit en hauteur. 0 : pas de brouillard ; 2000 : brume légère.",
+   "keywords": [
+    "rendu",
+    "brouillard",
+    "brume",
+    "voile",
+    "visibilité",
+    "atmosphère"
+   ]
+  }
+ },
+ {
+  "path": "Render.Clouds",
+  "step": "Model.Style",
+  "tier": "more",
+  "en": {
+   "label": "Drawn clouds",
+   "tip": "Draws separate clouds in the sky, from none (0) to a full cover (1). They are seen and reflected but do not shade the ground; use the cloud cover setting for a dull overcast light.",
+   "keywords": [
+    "render",
+    "clouds",
+    "sky",
+    "weather",
+    "cumulus"
+   ]
+  },
+  "fr": {
+   "label": "Nuages dessinés",
+   "tip": "Dessine des nuages séparés dans le ciel, d'aucun (0) à un ciel couvert (1). Ils se voient et se reflètent mais n'ombrent pas le sol ; la nébulosité donne une lumière voilée.",
+   "keywords": [
+    "rendu",
+    "nuages",
+    "ciel",
+    "météo",
+    "cumulus"
+   ]
+  }
+ },
   {
    "path": "Render.OutputFolder",
    "step": "Model.Style",

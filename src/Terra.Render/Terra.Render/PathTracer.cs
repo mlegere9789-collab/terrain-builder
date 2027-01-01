@@ -98,6 +98,9 @@ public sealed class RenderResult
 
 	public bool Denoised { get; set; }
 
+	/// <summary>White balance, bloom and vignette applied when the light becomes pixels (null or all zero: none). The HDR file keeps the traced light.</summary>
+	public PictureEffects Effects { get; set; }
+
 	/// <summary>Mean of the three channels over the whole picture.</summary>
 	public double MeanRadiance()
 	{
@@ -112,6 +115,10 @@ public sealed class RenderResult
 	/// <summary>8-bit sRGB pixels (RGB, top row first).</summary>
 	public byte[] ToSrgb8()
 	{
+		if (Effects != null && Effects.Any)
+		{
+			return Tone.ToSrgb8(Effects.Apply(Radiance, Width, Height, ExposureScale), 1.0, ToneMap);
+		}
 		return Tone.ToSrgb8(Radiance, ExposureScale, ToneMap);
 	}
 
@@ -347,7 +354,7 @@ public static class PathTracer
 			}
 			return stack;
 		}, st => { });
-		RenderResult res = new RenderResult { Width = w, Height = h, Radiance = rad, Albedo = alb, Normal = nrm, Depth = dep, Paths = paths, ExposureScale = exposure, ToneMap = s.ToneMap };
+		RenderResult res = new RenderResult { Width = w, Height = h, Radiance = rad, Albedo = alb, Normal = nrm, Depth = dep, Paths = paths, ExposureScale = exposure, ToneMap = s.ToneMap, Effects = scene.Effects?.Clone() };
 		if (s.Denoise && s.DenoiseStrength > 0.0)
 		{
 			cancel.ThrowIfCancellationRequested();
@@ -377,17 +384,21 @@ public static class PathTracer
 		depth = -1.0;
 		double eps = rt.Epsilon;
 		bool sun = sky.HasSun;
+		bool fog = sky.HasFog;
+		V3 eye = o, look = d;
+		double fogDistance = double.PositiveInfinity;
 		for (int bounce = 0; bounce <= maxBounces; bounce++)
 		{
 			if (!rt.Closest(o, d, 0.0, double.MaxValue, stack, out RtHit hit))
 			{
 				Col env = specular ? sky.RadianceWithSun(d) : sky.Radiance(d);
 				L = L + Limit(beta * env, bounce, clampLuma);
-				return L;
+				break;
 			}
 			SurfacePoint sp = Shading.Evaluate(rt, hit, o, d);
 			if (bounce == 0)
 			{
+				fogDistance = hit.T;
 				albedo = sp.Base;
 				normal = sp.Ns;
 				depth = hit.T;
@@ -446,7 +457,8 @@ public static class PathTracer
 				break;
 			}
 		}
-		return L;
+		// fog lies between the camera and what it sees first; light that bounces between surfaces is not dimmed
+		return fog ? sky.ThroughFog(L, eye, look, fogDistance, rt.Min.Z) : L;
 	}
 
 	private static Col Limit(Col c, int bounce, double clampLuma)

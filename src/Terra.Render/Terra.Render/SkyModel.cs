@@ -15,6 +15,15 @@ public sealed class SkySettings
 	/// <summary>0 = cloudless, 1 = completely overcast (a smooth overcast dome, no sun).</summary>
 	public double CloudCover { get; set; }
 
+	/// <summary>Procedural clouds drawn in the sky dome, 0 (none) to 1 (the whole sky). They are seen and reflected; they do not shade the ground.</summary>
+	public double Clouds { get; set; }
+
+	/// <summary>Which pattern of clouds.</summary>
+	public int CloudSeed { get; set; } = 1;
+
+	/// <summary>Distance in metres at which fog hides all but 2 percent of what is behind it (at the lowest point of the scene); 0 = no fog.</summary>
+	public double FogVisibilityM { get; set; }
+
 	/// <summary>Earth-Sun distance in astronomical units (scales the sun a little through the year).</summary>
 	public double DistanceAu { get; set; } = 1.0;
 
@@ -237,8 +246,102 @@ public sealed class SkyModel
 		return new Col(er, eg, eb);
 	}
 
-	/// <summary>Sky and ground radiance in a direction, without the sun disc.</summary>
+	/// <summary>Height in metres over which the fog thins to about a third.</summary>
+	public const double FogScaleHeightM = 300.0;
+
+	public bool HasFog => _s.FogVisibilityM > 0.0 && !_s.Uniform;
+
+	/// <summary>
+	/// What is left of the light <paramref name="radiance"/> that comes from <paramref name="distance"/> metres along <paramref name="dir"/> (infinite for the sky) after the fog, plus the light the fog itself
+	/// sends towards the eye (the colour of the clear sky near the horizon in that direction). The density falls with the height above <paramref name="floorZ"/>; at the floor a thing at the visibility distance keeps 2 percent.
+	/// </summary>
+	public Col ThroughFog(Col radiance, V3 eye, V3 dir, double distance, double floorZ)
+	{
+		if (!HasFog)
+		{
+			return radiance;
+		}
+		double sigma = 3.912 / _s.FogVisibilityM * Math.Exp(-Math.Max(0.0, eye.Z - floorZ) / FogScaleHeightM);
+		double rise = dir.Z / FogScaleHeightM;
+		double depth;
+		if (Math.Abs(rise) < 1e-9)
+		{
+			depth = sigma * distance;
+		}
+		else if (double.IsPositiveInfinity(distance))
+		{
+			depth = rise > 0.0 ? sigma / rise : double.PositiveInfinity;
+		}
+		else
+		{
+			depth = sigma * (1.0 - Math.Exp(Math.Min(50.0, -rise * distance))) / rise;
+		}
+		double through = Math.Exp(-depth);
+		V3 level = new V3(dir.X, dir.Y, 0.0);
+		level = level.LengthSquared < 1e-12 ? new V3(1, 0, 0.03) : level.Unit() + new V3(0, 0, 0.03);
+		return radiance * through + ClearRadiance(level.Unit()) * (1.0 - through);
+	}
+
+	/// <summary>How much of the direction is covered by a drawn cloud, 0 to 1.</summary>
+	public double CloudAlpha(V3 dir)
+	{
+		if (_s.Clouds <= 0.0 || _s.Uniform || dir.Z <= 0.0)
+		{
+			return 0.0;
+		}
+		// the dome is looked at as a flat cloud layer, so clouds get smaller and flatter towards the horizon
+		double x = dir.X / (dir.Z + 0.12) * 1.6, y = dir.Y / (dir.Z + 0.12) * 1.6;
+		double sum = 0.0, weight = 0.5, total = 0.0;
+		for (int octave = 0; octave < 5; octave++)
+		{
+			sum += weight * ValueNoise(x, y, _s.CloudSeed * 31 + octave);
+			total += weight;
+			weight *= 0.55;
+			x *= 2.03;
+			y *= 2.03;
+		}
+		double n = sum / total;
+		double edge = Rm.Lerp(0.78, 0.2, Rm.Sat(_s.Clouds));
+		return Rm.Smooth(edge - 0.07, edge + 0.07, n) * Rm.Smooth(0.0, 0.08, dir.Z);
+	}
+
+	private static double ValueNoise(double x, double y, int seed)
+	{
+		double fx = Math.Floor(x), fy = Math.Floor(y);
+		int ix = (int)fx, iy = (int)fy;
+		double tx = x - fx, ty = y - fy;
+		tx = tx * tx * (3.0 - 2.0 * tx);
+		ty = ty * ty * (3.0 - 2.0 * ty);
+		return Rm.Lerp(Rm.Lerp(Hash(ix, iy, seed), Hash(ix + 1, iy, seed), tx), Rm.Lerp(Hash(ix, iy + 1, seed), Hash(ix + 1, iy + 1, seed), tx), ty);
+	}
+
+	private static double Hash(int x, int y, int seed)
+	{
+		unchecked
+		{
+			uint h = (uint)x * 374761393u + (uint)y * 668265263u + (uint)seed * 2246822519u;
+			h = (h ^ (h >> 13)) * 1274126177u;
+			return (h ^ (h >> 16)) / 4294967296.0;
+		}
+	}
+
+	/// <summary>Sky, clouds and ground radiance in a direction, without the sun disc.</summary>
 	public Col Radiance(V3 dir)
+	{
+		Col c = ClearRadiance(dir);
+		double a = CloudAlpha(dir);
+		if (a <= 0.0 || _s.NoSky)
+		{
+			return c;
+		}
+		// a cloud is white: it scatters the sun and the sky that reach it, brighter on the side towards the sun
+		double toSun = Rm.Sat(V3.Dot(dir, SunDirection));
+		Col lit = (SunIrradiance * (0.35 + 0.45 * toSun * toSun * toSun) + SkyIrradianceHorizontal) * (0.8 / Rm.Pi);
+		return Col.Lerp(c, lit, a);
+	}
+
+	/// <summary>Sky and ground radiance without drawn clouds and without the sun disc.</summary>
+	private Col ClearRadiance(V3 dir)
 	{
 		if (_s.Uniform)
 		{
@@ -343,7 +446,7 @@ public sealed class SkyModel
 		Col c = Radiance(dir);
 		if (InSunDisc(dir))
 		{
-			c = c + SunRadiance * _moonLitBoost;
+			c = c + SunRadiance * (_moonLitBoost * (1.0 - CloudAlpha(dir)));
 		}
 		return c;
 	}

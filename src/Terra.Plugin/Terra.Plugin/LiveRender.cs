@@ -156,10 +156,9 @@ internal sealed class LiveRenderHost : ILiveSource, IDisposable
 		}
 		double a;
 		RenderCamera cam = RhinoRenderScene.CameraOf(view.ActiveViewport, _cs, out a);
-		cam.LensRadius = _o.LensRadiusM;
 		RenderScene scene = _cs.Scene.ShallowCopy();
 		scene.Camera = cam;
-		scene.ExposureEv = _o.ExposureEv;
+		RenderSetup.ApplyPicture(_o, scene);
 		PlaceRequest place = _place.Clone();
 		if (localOverride.HasValue)
 		{

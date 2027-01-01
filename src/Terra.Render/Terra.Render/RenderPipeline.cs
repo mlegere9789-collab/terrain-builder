@@ -70,7 +70,7 @@ public static class RenderPipeline
 		return null;
 	}
 
-	public static ImageOutcome RenderImage(RenderScene scene, QualityPlan plan, int seed, int threads, CancellationToken cancel, Action<RenderProgress> progress)
+	public static ImageOutcome RenderImage(RenderScene scene, QualityPlan plan, int seed, int threads, CancellationToken cancel, Action<RenderProgress> progress, ToneMapKind toneMap = ToneMapKind.Filmic)
 	{
 		ImageOutcome o = new ImageOutcome();
 		Msg bad = CheckPlan(plan);
@@ -108,6 +108,7 @@ public static class RenderPipeline
 		o.SetupSeconds = sw.Elapsed.TotalSeconds;
 		SkyModel sky = lod.Scene.BuildSky();
 		RenderSettings rs = plan.ToSettings(seed, threads);
+		rs.ToneMap = toneMap;
 		Action<RenderProgress> report = null;
 		if (progress != null)
 		{

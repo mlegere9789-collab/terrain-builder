@@ -65,7 +65,7 @@ internal sealed class SeriesTerra
 		Rhino.Display.RhinoView view = doc.Views.ActiveView;
 		double a = aspect;
 		cs.Scene.Camera = view == null ? CameraPlanner.Frame(cs.Scene, ViewKind.Aerial, ro.ViewAzimuthDeg, aspect) : RhinoRenderScene.CameraOf(view.ActiveViewport, cs, out a);
-		cs.Scene.ExposureEv = ro.ExposureEv;
+		RenderSetup.ApplyPicture(ro, cs.Scene);
 		return new SeriesTerra(cs, plan, ro, place);
 	}
 

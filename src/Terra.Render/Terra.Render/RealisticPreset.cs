@@ -39,6 +39,12 @@ public static class RealisticPreset
 		o.CloudCover = 0.0;
 		o.ExposureEv = 0.0;
 		o.LensRadiusM = 0.0;
+		o.FocusDistanceM = 0.0;
+		o.WhiteBalanceK = 0.0;
+		o.Bloom = 0.0;
+		o.Vignette = 0.0;
+		o.FogVisibilityM = 0.0;
+		o.Clouds = 0.0;
 		o.View = RenderView.Current;
 	}
 

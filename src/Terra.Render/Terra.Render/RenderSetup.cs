@@ -55,7 +55,19 @@ public static class RenderSetup
 			Local = local,
 			Turbidity = o.Turbidity,
 			CloudCover = o.CloudCover,
+			Clouds = o.Clouds,
+			CloudSeed = o.Seed,
+			FogVisibilityM = o.FogVisibilityM,
 		};
+	}
+
+	/// <summary>Puts the picture settings that are not weather into a scene: lens blur, exposure, white balance, bloom and vignette. Call after the camera is chosen.</summary>
+	public static void ApplyPicture(RenderOptions o, RenderScene scene)
+	{
+		scene.Camera.LensRadius = o.LensRadiusM;
+		scene.Camera.FocusDistance = o.FocusDistanceM;
+		scene.ExposureEv = o.ExposureEv;
+		scene.Effects = new PictureEffects { WhiteBalanceK = o.WhiteBalanceK, Bloom = o.Bloom, Vignette = o.Vignette };
 	}
 
 	/// <summary>Reads the sun settings of a job into a place request. Returns the blocking message (unknown place, bad date or time) or null.</summary>

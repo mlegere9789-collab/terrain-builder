@@ -35,6 +35,10 @@ public static partial class RenderCommandLine
 		public int Seed = 1;
 		public int Threads;
 		public double Exposure;
+		public double Aperture;
+		public double Focus;
+		public ToneMapKind ToneMap = ToneMapKind.Filmic;
+		public readonly PictureEffects Effects = new PictureEffects();
 		public bool Snow = true;
 		public string Out = "";
 		public string Hdr = "";
@@ -266,6 +270,30 @@ public static partial class RenderCommandLine
 				case "--exposure":
 					r.Exposure = Ranged(Next(), o, -8.0, 8.0);
 					break;
+				case "--aperture":
+					r.Aperture = Ranged(Next(), o, 0.0, 10.0);
+					break;
+				case "--focus":
+					r.Focus = Ranged(Next(), o, 0.0, 100000.0);
+					break;
+				case "--tonemap":
+					r.ToneMap = Enum2<ToneMapKind>(Next(), "tone curve");
+					break;
+				case "--white-balance":
+					r.Effects.WhiteBalanceK = Ranged(Next(), o, 2000.0, 15000.0);
+					break;
+				case "--bloom":
+					r.Effects.Bloom = Ranged(Next(), o, 0.0, 1.0);
+					break;
+				case "--vignette":
+					r.Effects.Vignette = Ranged(Next(), o, 0.0, 1.0);
+					break;
+				case "--fog":
+					r.Place.FogVisibilityM = Ranged(Next(), o, 0.0, 1000000.0);
+					break;
+				case "--clouds":
+					r.Place.Clouds = Ranged(Next(), o, 0.0, 1.0);
+					break;
 				case "--snow":
 					r.Snow = Next().ToLowerInvariant() != "off";
 					break;
@@ -319,7 +347,16 @@ public static partial class RenderCommandLine
 					throw new ArgumentException(T("render.cli.unknown", o));
 			}
 		}
+		r.Place.CloudSeed = r.Seed;
 		return r;
+	}
+
+	private static void ApplyPicture(Args a, RenderScene scene)
+	{
+		scene.ExposureEv = a.Exposure;
+		scene.Camera.LensRadius = a.Aperture;
+		scene.Camera.FocusDistance = a.Focus;
+		scene.Effects = a.Effects.Clone();
 	}
 
 	/// <summary>Checks what was typed about the place before anything is built: ranges, the time zone name, and that a place exists (never assumed).</summary>
@@ -500,7 +537,7 @@ public static partial class RenderCommandLine
 			return 3;
 		}
 		RenderScene scene = SceneOf(a, plan, msgs);
-		scene.ExposureEv = a.Exposure;
+		ApplyPicture(a, scene);
 		if (scene.Place == null)
 		{
 			// the place could not be used (not typed, and not found from the model): say that, not that the scene is empty
@@ -520,7 +557,7 @@ public static partial class RenderCommandLine
 		PrintPlace(scene, o);
 		o.WriteLine(T("render.cli.estimate", Phrase(RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
 		o.WriteLine(T("render.cli.memory", RenderMemory.Describe(RenderMemory.Bytes(plan, a.Hdr.Length > 0), Localization.French)));
-		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null);
+		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null, a.ToneMap);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);
 		if (!r.Ok)
@@ -601,7 +638,7 @@ public static partial class RenderCommandLine
 				pr.Local = f.Local;
 			}
 			RenderScene s = SceneSource.Build(a.Source, a.CityFile, pr, plan, a.View, a.Azimuth, a.Snow, a.Seed, msgs);
-			s.ExposureEv = a.Exposure;
+			ApplyPicture(a, s);
 			if (firstPlace == null && s.Place != null)
 			{
 				firstPlace = s;
@@ -619,7 +656,7 @@ public static partial class RenderCommandLine
 		{
 			start.Local = ap.Items[0].Local;
 		}
-		AnimationOutcome r = AnimationRunner.Run(ap, make, start, plan, a.Out, a.Seed, a.Threads, CancellationToken.None, p => o.WriteLine(T("render.cli.frame", p.Frame, p.Frames)));
+		AnimationOutcome r = AnimationRunner.Run(ap, make, start, plan, a.Out, a.Seed, a.Threads, CancellationToken.None, p => o.WriteLine(T("render.cli.frame", p.Frame, p.Frames)), a.ToneMap);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);
 		if (a.Glb.Length > 0 && r.FramesDone > 0)

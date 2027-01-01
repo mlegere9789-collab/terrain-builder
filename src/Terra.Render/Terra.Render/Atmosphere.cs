@@ -27,6 +27,14 @@ public sealed class PlaceRequest
 
 	public double GroundAlbedo { get; set; } = 0.25;
 
+	/// <summary>Procedural clouds, 0 to 1 (see <see cref="SkySettings.Clouds"/>).</summary>
+	public double Clouds { get; set; }
+
+	public int CloudSeed { get; set; } = 1;
+
+	/// <summary>Visibility in fog in metres; 0 = no fog.</summary>
+	public double FogVisibilityM { get; set; }
+
 	public bool Moon { get; set; }
 
 	/// <summary>
@@ -149,6 +157,9 @@ public sealed class SunPlacing
 		sky.GroundAlbedo = Rm.Sat(p.GroundAlbedo);
 		sky.DistanceAu = r.Position.DistanceAu > 0.9 && r.Position.DistanceAu < 1.1 ? r.Position.DistanceAu : 1.0;
 		sky.Moon = p.Moon;
+		sky.Clouds = Rm.Sat(p.Clouds);
+		sky.CloudSeed = p.CloudSeed;
+		sky.FogVisibilityM = Math.Max(0.0, p.FogVisibilityM);
 		if (p.Moon && r.Moon != null)
 		{
 			sky.MoonIlluminatedFraction = r.Moon.IlluminatedFraction;

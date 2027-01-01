@@ -397,10 +397,13 @@ public sealed class RenderScene
 	/// <summary>Exposure compensation in stops added to the automatic exposure.</summary>
 	public double ExposureEv { get; set; }
 
+	/// <summary>White balance, bloom and vignette of the picture.</summary>
+	public PictureEffects Effects { get; set; } = new PictureEffects();
+
 	/// <summary>A new scene object that shares the meshes, materials and textures but has its own camera, sky, sun and place (cheap; used by animations).</summary>
 	public RenderScene ShallowCopy()
 	{
-		RenderScene c = new RenderScene { Name = Name, Place = Place, Sky = Sky.Clone(), SunDirection = SunDirection, NorthAngleDeg = NorthAngleDeg, Camera = Camera.Clone(), ExposureEv = ExposureEv };
+		RenderScene c = new RenderScene { Name = Name, Place = Place, Sky = Sky.Clone(), SunDirection = SunDirection, NorthAngleDeg = NorthAngleDeg, Camera = Camera.Clone(), ExposureEv = ExposureEv, Effects = Effects.Clone() };
 		c.Materials.AddRange(Materials);
 		c.Textures.AddRange(Textures);
 		c.Meshes.AddRange(Meshes);

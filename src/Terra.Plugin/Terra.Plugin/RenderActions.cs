@@ -154,9 +154,8 @@ internal static class RenderActions
 		Rhino.Display.RhinoView view = doc.Views.ActiveView;
 		double a = aspect;
 		RenderCamera cam = vk.HasValue || view == null ? CameraPlanner.Frame(cs.Scene, vk ?? ViewKind.Aerial, o.ViewAzimuthDeg, aspect) : RhinoRenderScene.CameraOf(view.ActiveViewport, cs, out a);
-		cam.LensRadius = o.LensRadiusM;
 		cs.Scene.Camera = cam;
-		cs.Scene.ExposureEv = o.ExposureEv;
+		RenderSetup.ApplyPicture(o, cs.Scene);
 		return cs;
 	}
 
