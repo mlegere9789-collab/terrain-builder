@@ -4,6 +4,7 @@ The 'smell lines' NOTE is printed even when no line matches (head returns 0); no
 
 NOTE: smell lines above, explain them in the report
 PREFLIGHT GREEN cc907e8 2027-01-01T21:26:21Z
+guard classes: Passed!  - Failed:     0, Passed:   165, Skipped:     0, Total:   165, Duration: 10 s - Terra.Tests.Unit.dll (net8.0)
 
 Wide guard run, same temporary merge:
 Passed!  - Failed:     0, Passed:  1047, Skipped:     3, Total:  1050, Duration: 2 m 9 s - Terra.Tests.Unit.dll (net8.0)
