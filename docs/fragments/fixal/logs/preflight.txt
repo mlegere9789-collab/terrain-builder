@@ -1,0 +1,9 @@
+scripts/preflight.sh, MASTER_REF=origin (master = 43d0dc3), HEAD cc907e8, with docs/fragments/fixal/traceability.json merged into docs/traceability_expansion.json for the run only (restored afterwards).
+Without that merge one guard fails: TraceabilityGateTests.EveryRowNamesRealTestsAndEveryTestIsTraced (the three FixAL tests are named only in the fragment).
+The 'smell lines' NOTE is printed even when no line matches (head returns 0); no such line is in the diff.
+
+NOTE: smell lines above, explain them in the report
+PREFLIGHT GREEN cc907e8 2027-01-01T21:26:21Z
+
+Wide guard run, same temporary merge:
+Passed!  - Failed:     0, Passed:  1047, Skipped:     3, Total:  1050, Duration: 2 m 9 s - Terra.Tests.Unit.dll (net8.0)
