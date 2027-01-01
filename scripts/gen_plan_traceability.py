@@ -233,7 +233,7 @@ row("Z-06", [FZ("Surface")])
 row("Z-07", [FZ("Pipeline"), ESTIMATE], ["CO-53"])
 row("Z-08", [FZ("IO", "Pipeline"), U("FixAA.Jp2HostileTests")])
 # ---- 6.16 integration
-row("N-01", [U("Fix.OptionNamesTests", "Fix.OptionCycleTests")], ["CO-19", "CO-24", "CO-27"])
+row("N-01", [U("Fix.OptionNamesTests", "Fix.OptionCycleTests")], ["CO-19", "CO-24", "CO-27", "CO-107", "CO-108"])
 row("N-02", [U("Fix.ScriptSyncTests")])
 row("N-03", [], ["CO-16"])
 row("N-04", [U("FixI.ServerRootTests", "FixF.ServerSurfaceTests")])

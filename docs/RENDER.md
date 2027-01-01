@@ -58,3 +58,33 @@ The white furnace test (a sphere in a uniform sky returns exactly its albedo; co
 **Measured** (the build machine: 4 cores shared with other jobs, so the numbers are slow and noisy; the demo scene of 204,412 triangles, Good textures, `ProgressiveSession`, 2026-12-21): at 640 x 360 the first picture appears after 0.8 s, the first full-size pass after 2.1 s, 16 samples after 14.7 s and 32 samples after 28.6 s; at 960 x 540: 0.5 s, 1.9 s, 19.2 s and 43.9 s; at 1280 x 720: 0.7 s, 4.6 s, 44.4 s and 87.7 s. On a quiet machine with more cores it is proportionally faster; it never becomes real time.
 
 **The Rhino window is compile-only here** (`docs/RHINO_VERIFICATION.md` CO-68 to CO-70): the decisions above are tested; how the window looks and feels in Rhino is not.
+
+## Picture effects
+
+All are off (0) by default. Render settings: `LensRadiusM`, `FocusDistanceM`, `WhiteBalanceK`, `Bloom`, `Vignette`, `FogVisibilityM`, `Clouds`. Command line: `--aperture`, `--focus`, `--white-balance`, `--bloom`, `--vignette`, `--fog`, `--clouds`, and `--tonemap filmic|linear`. Exposure (`--exposure`, stops), the filmic curve and thin-lens depth of field existed before.
+
+* **White balance** (2000 to 15000 K): the colour of light at that temperature is shown as neutral grey (6500 changes nothing); the luminance of grey is kept.
+* **Bloom**: what is above white after exposure (capped at 60 times white) is blurred with a tight and a wide kernel and added back.
+* **Vignette**: light times `1 - strength x r^2`, `r` = 1 at the corners.
+* **Fog**: visibility V (2 percent contrast, extinction 3.912 / V) at the lowest point of the scene, thinning with height (scale 300 m). It acts between the camera and the first thing seen and takes the colour of the clear sky near the horizon.
+* **Clouds**: value noise on a flat layer seen through the dome, lit by sun and sky; the seed is the picture seed.
+
+White balance, bloom and vignette are applied when light becomes pixels, so the HDR file does not carry them and the live picture only redraws.
+
+### Limits
+
+Clouds do not shade the ground or dim the sunlight, do not move in an animation and are drawn as one flat layer. Fog does not dim sunlight or reflections, and there is no light shaft. Bloom is not lens flare (no streaks or ghosts). The glTF and USD exports carry none of these effects. Nothing here was run in Rhino or on Windows.
+
+## Panorama, cube map, batch of views and walkthrough (`terra render`)
+
+All four are command line only, mono only, and use the same scene, sun, sky and quality options as `terra render image`. The equirectangular panorama picture itself already existed (`terra render image --view panorama --aspect 2:1`).
+
+* `panorama (--out p.png | --cube folder [--face PX]) [--azimuth DEG] [--eye x,y,z] [--width PX]`: the equirectangular picture, always 2:1 (the middle column looks forward, both edges straight back), and/or the six 90 degree faces `cube_front|right|back|left|up|down.png` (default face: a quarter of the width). The up face has the back of the scene at its top edge, the down face the front. Forward is the bearing opposite to `--azimuth`. Without `--eye` the eye stands 1.7 m above the ground in the middle of the scene (inside a building if one stands there). Known, not changed here: the older `image --view panorama` and `street` views measure their height from the lowest point of the scene, so on hilly ground (the demo scene) the panorama view is under the ground and black.
+* `batch --views views.json --out folder`: one PNG per named view. `{"views":[{"name":"north","view":"street","azimuth":0},{"name":"corner","eye":[-40,-40,20],"target":[0,0,2],"fov":50}]}`. A name may hold letters, digits, spaces, `-` and `_`. The whole file is checked before the first picture.
+* `walkthrough --path path.json --out folder [--frames N] [--fps N]`: `{"waypoints":[{"eye":[x,y,z],"target":[x,y,z],"fov":60}, ...]}`. The camera follows a centripetal Catmull-Rom curve through the waypoints; each waypoint is exactly one frame. Writes `frame_0001.png` ... and `walkthrough.gif`.
+
+Coordinates are scene metres, Z up; `batch` and `walkthrough` print the extent of the scene. Nothing checks that a path does not go through a building or below the ground. The sun and the season are those of one moment.
+
+**GIF**: written by `Terra.Render/Gif.cs`. One palette of 256 colours for the whole animation, no dithering (smooth skies can show bands), frame times in hundredths of a second, at least 2 (24 fps plays at 25). **MP4 and other video files are not written**: there is no video encoder in the program. Use the numbered frames in a video editor.
+
+Each picture simplifies the scene for its own camera and builds its own acceleration structure, so a long walkthrough costs that setup once per frame. The denoiser and any effect applied per picture do not know about the neighbouring cube face, so a faint seam is possible.

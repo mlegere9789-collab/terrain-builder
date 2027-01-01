@@ -9341,6 +9341,74 @@
    "tests": [
     "Terra.Tests.FixAH.AhSidecarCrsTests.ChosenSystemThatDisagreesWithThePrj_IsReportedOnce_WithANextStep"
    ]
+  },
+  {
+   "id": "FFIXAJ-01",
+   "module": "FIX-AJ",
+   "feature": "White balance, vignette and bloom change the finished picture (not the HDR light)",
+   "tests": [
+    "Terra.Tests.FixAJ.AjPictureTests.WhiteBalanceMakesGreyBlueForAWarmReferenceAndWarmForACoolOne",
+    "Terra.Tests.FixAJ.AjPictureTests.VignetteDarkensTheCornersAndKeepsTheMiddle",
+    "Terra.Tests.FixAJ.AjPictureTests.BloomSpreadsLightAroundABrightPixelAndLeavesADarkPictureAlone"
+   ]
+  },
+  {
+   "id": "FFIXAJ-02",
+   "module": "FIX-AJ",
+   "feature": "Distance fog with a visibility in metres, and procedural clouds in the sky dome",
+   "tests": [
+    "Terra.Tests.FixAJ.AjPictureTests.FogHidesADistantBlackWallByTheAmountOfTheVisibility",
+    "Terra.Tests.FixAJ.AjPictureTests.CloudsBreakUpTheSkyTheSameWayEveryTimeAndOnlyWhenAsked"
+   ]
+  },
+  {
+   "id": "FFIXAJ-03",
+   "module": "FIX-AJ",
+   "feature": "The render settings for lens, focus, white balance, bloom, vignette, fog and clouds reach the scene; the live picture redraws or restarts as needed",
+   "tests": [
+    "Terra.Tests.FixAJ.AjPictureTests.TheSettingsReachTheSceneTheCameraAndTheSky",
+    "Terra.Tests.FixAJ.AjPictureTests.AChangeOfTheLensRedrawsAndAChangeOfTheWeatherStartsAgain"
+   ]
+  },
+  {
+   "id": "FFIXAJ-04",
+   "module": "FIX-AJ",
+   "feature": "terra render takes --aperture, --focus, --tonemap, --white-balance, --bloom, --vignette, --fog and --clouds, refuses values out of range and names them in its usage",
+   "tests": [
+    "Terra.Tests.FixAJ.AjPictureTests.TheCommandLineOptionChangesThePicture",
+    "Terra.Tests.FixAJ.AjPictureTests.ValuesOutOfRangeAreRefusedWithE1225",
+    "Terra.Tests.FixAJ.AjPictureTests.TheTerraProgramAcceptsTheNewOptions",
+    "Terra.Tests.FixAJ.AjPictureTests.TheUsageTextNamesTheNewOptions"
+   ]
+  },
+  {
+   "id": "FFIXAK-01",
+   "module": "FIX-AK",
+   "feature": "Panorama command (2:1 equirectangle) and cube-map set of six faces",
+   "tests": [
+    "Terra.Tests.FixAK.AkOutputModeTests.PanoramaCentreLooksForward_AndTheSeamColumnsMeetBehind",
+    "Terra.Tests.FixAK.AkOutputModeTests.CubeFacesLookAlongTheSixAxes_AndShareTheirEdges",
+    "Terra.Tests.FixAK.AkOutputModeTests.CommandLinePanoramaWritesTheEquirectangleAndSixFaces"
+   ]
+  },
+  {
+   "id": "FFIXAK-02",
+   "module": "FIX-AK",
+   "feature": "Batch render of named camera views in one command",
+   "tests": [
+    "Terra.Tests.FixAK.AkOutputModeTests.BadViewFilesAreRefused",
+    "Terra.Tests.FixAK.AkOutputModeTests.CommandLineBatchWritesOnePicturePerNamedView"
+   ]
+  },
+  {
+   "id": "FFIXAK-03",
+   "module": "FIX-AK",
+   "feature": "Walkthrough along waypoints to numbered frames and an animated GIF written by the program",
+   "tests": [
+    "Terra.Tests.FixAK.AkOutputModeTests.WaypointPathHitsItsWaypoints_AndIsSmooth",
+    "Terra.Tests.FixAK.AkOutputModeTests.GifDecodesBackToTheSameFrames",
+    "Terra.Tests.FixAK.AkOutputModeTests.CommandLineWalkthroughWritesNumberedFramesAndAGif"
+   ]
   }
  ]
 }

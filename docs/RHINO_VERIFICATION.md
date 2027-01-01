@@ -6,7 +6,7 @@ The Rhino parts of Terrain Builder were compiled against RhinoCommon 8.0.23304.9
 
 - Every step has the same shape: **a number** (a module prefix and a number, for example `SU-5`), **a title**, **Do and expect** (what to click or type and what you should see) and **Send back** (what to send me: a screenshot, the text of the command line, or yes/no). When you answer, say the number: "SU-5 failed: I see 9 h 40".
 - Start with the **smoke test** below (about 40 minutes). If it passes, do the sections of the modules you care about, in any order; each section says how long it takes.
-- The core steps (CO) are numbered in blocks: CO-1 to CO-78, CO-80 to CO-86, CO-90 to CO-99 and CO-100 to CO-106. The numbers between the blocks are not used; nothing is missing.
+- The core steps (CO) are numbered in blocks: CO-1 to CO-78, CO-80 to CO-86, CO-90 to CO-99 and CO-100 to CO-108. The numbers between the blocks are not used; nothing is missing.
 - A step that needs the internet says so. Everything else works offline.
 - **Sample data for the special cases.** Several steps need a data set with one particular fault or feature (two tiles with a gap, a seam, a coordinate system in feet, heights in a stated height system, a surface with buildings, an old job file, LiDAR of a city). You do not have to find them: open a terminal in the folder of the package and type `terra sample terra-samples` (on Windows `terra.exe sample terra-samples`; add `--no-city` to leave out the 19 MB of city LiDAR). It writes the folder `terra-samples` with the files named in the steps and a `README.txt` that says which step uses which file. Everything in it is invented (smooth surfaces and cities of invented buildings, named only as test cases): none of it is a real place. The same folder is the answer to "I have no data" for the steps CY-1 to CY-17, CO-71, CO-75, CO-81, CO-90, CO-91 and CO-92.
 - The names of Rhino's own menus, windows and options (for example *Tools > Options > Appearance > Language*, `SetDotNetRuntime` and its *.NET Core* choice, the Units list) are written from memory of Rhino 8 and could not be checked, because nobody here could run Rhino: if one is different on your Rhino, say so in your answer; it is a mistake of this guide, not of the plug-in.
@@ -1956,3 +1956,19 @@ Why this step: the wizard window never ran in Rhino here. The decisions are test
 **Do and expect:** Take one small text point file (`.csv`, `.xyz` or `.txt`) and one ASCII grid (`.asc`), with their `.prj`. (a) Add them on the first page. Each line must end with "(from the .prj beside the file)" and name the system. (b) Rename the `.prj` files away, take the files out of the list and add them again. Each line must say "Coordinate system not known: choose one" and offer *Set the coordinate system...*. Choose a system: the line must say "(chosen by you)". (c) Put a `.prj` that holds any other text, for example the word "test". The line must say that the `.prj` beside the file cannot be read as a coordinate system, with no technical text. (d) With the good `.prj` back, use a job that already names another system for the file (in the job file or with `Place.Crs`), or add the files after using *Use the same for all files* with another system. If a note "you chose ..." appears, it must appear once on the line and say what to do.
 
 **Send back:** a screenshot after (a), (b) and (c), and the exact text of the line in (d) if a note appeared.
+
+### CO-107. Picture effects: lens blur, white balance, glow, corners, fog and clouds
+
+Why this step: these were checked only on pictures made without Rhino. The Rhino window and dialogs never ran here.
+
+**Do and expect:** Open a model with terrain, a few buildings and trees, set a perspective view that shows some sky, and run *TerrainRenderImage* with Draft quality. Under *More settings* look for *Focus distance*, *White balance*, *Glow around bright light*, *Darkened corners*, *Fog visibility* and *Drawn clouds*. (a) All at 0: the picture is as before. (b) *Drawn clouds* 0.5: separate clouds in the sky. (c) *Fog visibility* about three times the size of the model: far things fade, near things stay clear. (d) *White balance* 3000, then 10000: bluer, then warmer. (e) *Darkened corners* 0.4 and *Glow around bright light* 0.4 with *Brightness* +1. (f) A *Lens size for blur* above 0 with a *Focus distance* equal to the distance of one building: that building is sharp, others are not. (g) Run *TerrainRenderLive* and change one of these settings: the picture follows.
+
+**Send back:** the pictures of (a) to (f), and any setting that is missing from the dialog or does nothing.
+
+### CO-108. Panorama, cube map and walkthrough pictures made by the command line
+
+Why this step: these files are made by the command line, not inside Rhino. This step only says what to look at beside Rhino; the pictures were checked without Rhino.
+
+**Do and expect:** (a) Open `panorama.png` (made by `terra render panorama`) in a 360-degree viewer, or map it on a sphere in Rhino and look from the middle: no visible line straight behind you, the horizon level. (b) Put the six `cube_*.png` files on the inside of a box in Rhino: the edges meet, up and down are turned the right way. (c) Open `walkthrough.gif` (made by `terra render walkthrough`) in a web browser: it loops, the camera moves smoothly, no flicker of colours.
+
+**Send back:** a screenshot of (a), (b) and (c), and any edge or seam you can see.
