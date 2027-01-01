@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "id": "FFIXAK-01",
+   "module": "FIX-AK",
+   "feature": "Panorama command (2:1 equirectangle) and cube-map set of six faces",
+   "tests": [
+    "Terra.Tests.FixAK.AkOutputModeTests.PanoramaCentreLooksForward_AndTheSeamColumnsMeetBehind",
+    "Terra.Tests.FixAK.AkOutputModeTests.CubeFacesLookAlongTheSixAxes_AndShareTheirEdges",
+    "Terra.Tests.FixAK.AkOutputModeTests.CommandLinePanoramaWritesTheEquirectangleAndSixFaces"
+   ]
+  },
+  {
+   "id": "FFIXAK-02",
+   "module": "FIX-AK",
+   "feature": "Batch render of named camera views in one command",
+   "tests": [
+    "Terra.Tests.FixAK.AkOutputModeTests.BadViewFilesAreRefused",
+    "Terra.Tests.FixAK.AkOutputModeTests.CommandLineBatchWritesOnePicturePerNamedView"
+   ]
+  },
+  {
+   "id": "FFIXAK-03",
+   "module": "FIX-AK",
+   "feature": "Walkthrough along waypoints to numbered frames and an animated GIF written by the program",
+   "tests": [
+    "Terra.Tests.FixAK.AkOutputModeTests.WaypointPathHitsItsWaypoints_AndIsSmooth",
+    "Terra.Tests.FixAK.AkOutputModeTests.GifDecodesBackToTheSameFrames",
+    "Terra.Tests.FixAK.AkOutputModeTests.CommandLineWalkthroughWritesNumberedFramesAndAGif"
+   ]
+  }
+ ]
+}

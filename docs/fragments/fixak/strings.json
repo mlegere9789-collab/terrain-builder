@@ -1,0 +1,30 @@
+{
+ "en": {
+  "render.out.usage": "terra render panorama [place and scene options] [--azimuth DEG] [--eye x,y,z] [--width PX] (--out panorama.png | --cube folder [--face PX])\nterra render batch [same options] --views views.json --out folder\nterra render walkthrough [same options] --path path.json [--frames N --fps N] --out folder",
+  "render.out.needPanorama": "Give --out for the panorama picture, --cube for the folder of the six cube faces, or both.",
+  "render.out.panoShape": "A panorama is always twice as wide as it is high: give --width only, without --height or --aspect.",
+  "render.out.needBatch": "Give --views with the file of named views and --out with the folder for the pictures.",
+  "render.out.needWalk": "Give --path with the file of waypoints and --out with the folder for the frames.",
+  "render.out.extent": "Scene extent in metres: x {0} to {1}, y {2} to {3}, z {4} to {5}.",
+  "render.out.badFile": "The camera file cannot be read. Expected: {0}",
+  "render.out.badName": "View name \"{0}\" cannot be used: give every view its own name made of letters, digits, spaces, - or _.",
+  "render.out.badView": "View \"{0}\": \"view\" must be aerial, top, street or panorama.",
+  "render.out.badCamera": "Camera \"{0}\" cannot be used: it needs \"eye\" and \"target\" as three numbers each, apart and not straight above each other, and \"fov\" between 1 and 170.",
+  "render.out.twoWaypoints": "A walkthrough needs at least two waypoints.",
+  "render.out.fewFrames": "{0} frames are too few for {1} waypoints: give --frames at least as large as the number of waypoints."
+ },
+ "fr": {
+  "render.out.usage": "terra render panorama [options de lieu et de scène] [--azimuth DEG] [--eye x,y,z] [--width PX] (--out panorama.png | --cube dossier [--face PX])\nterra render batch [mêmes options] --views vues.json --out dossier\nterra render walkthrough [mêmes options] --path trajet.json [--frames N --fps N] --out dossier",
+  "render.out.needPanorama": "Indiquez --out pour l'image panoramique, --cube pour le dossier des six faces du cube, ou les deux.",
+  "render.out.panoShape": "Un panorama est toujours deux fois plus large que haut : indiquez seulement --width, sans --height ni --aspect.",
+  "render.out.needBatch": "Indiquez --views avec le fichier des vues nommées et --out avec le dossier des images.",
+  "render.out.needWalk": "Indiquez --path avec le fichier des points de passage et --out avec le dossier des images.",
+  "render.out.extent": "Étendue de la scène en mètres : x de {0} à {1}, y de {2} à {3}, z de {4} à {5}.",
+  "render.out.badFile": "Le fichier de caméra ne peut pas être lu. Attendu : {0}",
+  "render.out.badName": "Le nom de vue « {0} » ne peut pas être utilisé : donnez à chaque vue son propre nom fait de lettres, de chiffres, d'espaces, - ou _.",
+  "render.out.badView": "Vue « {0} » : « view » doit valoir aerial, top, street ou panorama.",
+  "render.out.badCamera": "La caméra « {0} » ne peut pas être utilisée : il lui faut « eye » et « target », trois nombres chacun, distincts et pas à la verticale l'un de l'autre, et « fov » entre 1 et 170.",
+  "render.out.twoWaypoints": "Une visite a besoin d'au moins deux points de passage.",
+  "render.out.fewFrames": "{0} images ne suffisent pas pour {1} points de passage : donnez à --frames au moins le nombre de points de passage."
+ }
+}

@@ -13,7 +13,7 @@ namespace Terra.Render;
 /// The `terra render` command line: image, animate, export and modes. Kept in the library (like `terra materials`) so that it is tested; the CLI project only forwards its arguments.
 /// The scene is the built-in demo or a city file; the place and the moment are typed (any latitude, any longitude, any time zone).
 /// </summary>
-public static class RenderCommandLine
+public static partial class RenderCommandLine
 {
 	public const string UsageKey = "render.cli.usage";
 
@@ -46,6 +46,13 @@ public static class RenderCommandLine
 		public AnimationKind Kind = AnimationKind.Turntable;
 		public bool French;
 		public string Glb = "";
+		// panorama, batch, walkthrough (RenderCommandLine.Outputs.cs)
+		public string Cube = "";
+		public int Face;
+		public V3? Eye;
+		public bool AspectTyped;
+		public string Views = "";
+		public string PathFile = "";
 	}
 
 	private static string T(string key, params object[] a)
@@ -127,7 +134,32 @@ public static class RenderCommandLine
 				case "export":
 				case "animate":
 				case "modes":
+				case "panorama":
+				case "batch":
+				case "walkthrough":
 					r.Command = o;
+					break;
+				case "--cube":
+					r.Cube = Next();
+					break;
+				case "--face":
+					r.Face = I(Next(), o);
+					break;
+				case "--eye":
+					{
+						string[] p = Next().Split(',');
+						if (p.Length != 3)
+						{
+							throw new ArgumentException(T("render.cli.notNumber", o, a[i]));
+						}
+						r.Eye = new V3(D(p[0], o), D(p[1], o), D(p[2], o));
+						break;
+					}
+				case "--views":
+					r.Views = Next();
+					break;
+				case "--path":
+					r.PathFile = Next();
 					break;
 				case "--demo":
 					r.Source = SourceKind.Demo;
@@ -210,6 +242,7 @@ public static class RenderCommandLine
 				case "--aspect":
 					{
 						string v = Next();
+						r.AspectTyped = true;
 						string[] p = v.Split(':');
 						r.Aspect = p.Length == 2 ? D(p[0], o) / Math.Max(1E-12, Math.Abs(D(p[1], o))) : D(v, o);
 						if (!(r.Aspect >= 0.05 && r.Aspect <= 20.0))
@@ -338,7 +371,7 @@ public static class RenderCommandLine
 		try
 		{
 			Args a = Parse(args);
-			if (a.Command == "image" || a.Command == "export" || a.Command == "animate")
+			if (a.Command.Length > 0 && a.Command != "modes")
 			{
 				CheckPlace(a);
 			}
@@ -352,10 +385,22 @@ public static class RenderCommandLine
 					return Export(a, output, error);
 				case "animate":
 					return Animate(a, output, error);
+				case "panorama":
+					return Panorama(a, output, error);
+				case "batch":
+					return Batch(a, output, error);
+				case "walkthrough":
+					return Walkthrough(a, output, error);
 				default:
 					error.WriteLine(T(UsageKey));
+					error.WriteLine(T("render.out.usage"));
 					return 2;
 			}
+		}
+		catch (CameraFileException ex)
+		{
+			error.WriteLine(T(ex.Key, ex.Values));
+			return 2;
 		}
 		catch (ArgumentException ex)
 		{

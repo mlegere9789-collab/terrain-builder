@@ -5565,5 +5565,17 @@
   "data.ln.needcrs.side": "Système de coordonnées inconnu : choisissez-en un ({0})",
   "data.ln.needcrs.side.bad": "Système de coordonnées inconnu : choisissez-en un ; {1}, à côté du fichier, ne peut pas être lu comme un système de coordonnées ({0})",
   "data.ln.needcrs.side.bad.next": "Appuyez sur « Choisir le système de coordonnées... » pour cette ligne, ou remplacez {0} par un fichier correct, puis retirez ce fichier de la liste et ajoutez-le de nouveau.",
-  "data.ln.side.chosen": "vous avez choisi {0}, mais {1}, à côté du fichier, indique {2} ; {1} est utilisé. Pour utiliser votre choix, renommez ou supprimez {1}, puis retirez ce fichier de la liste et ajoutez-le de nouveau"
+  "data.ln.side.chosen": "vous avez choisi {0}, mais {1}, à côté du fichier, indique {2} ; {1} est utilisé. Pour utiliser votre choix, renommez ou supprimez {1}, puis retirez ce fichier de la liste et ajoutez-le de nouveau",
+ "render.out.usage": "terra render panorama [options de lieu et de scène] [--azimuth DEG] [--eye x,y,z] [--width PX] (--out panorama.png | --cube dossier [--face PX])\nterra render batch [mêmes options] --views vues.json --out dossier\nterra render walkthrough [mêmes options] --path trajet.json [--frames N --fps N] --out dossier",
+ "render.out.needPanorama": "Indiquez --out pour l'image panoramique, --cube pour le dossier des six faces du cube, ou les deux.",
+ "render.out.panoShape": "Un panorama est toujours deux fois plus large que haut : indiquez seulement --width, sans --height ni --aspect.",
+ "render.out.needBatch": "Indiquez --views avec le fichier des vues nommées et --out avec le dossier des images.",
+ "render.out.needWalk": "Indiquez --path avec le fichier des points de passage et --out avec le dossier des images.",
+ "render.out.extent": "Étendue de la scène en mètres : x de {0} à {1}, y de {2} à {3}, z de {4} à {5}.",
+ "render.out.badFile": "Le fichier de caméra ne peut pas être lu. Attendu : {0}",
+ "render.out.badName": "Le nom de vue « {0} » ne peut pas être utilisé : donnez à chaque vue son propre nom fait de lettres, de chiffres, d'espaces, - ou _.",
+ "render.out.badView": "Vue « {0} » : « view » doit valoir aerial, top, street ou panorama.",
+ "render.out.badCamera": "La caméra « {0} » ne peut pas être utilisée : il lui faut « eye » et « target », trois nombres chacun, distincts et pas à la verticale l'un de l'autre, et « fov » entre 1 et 170.",
+ "render.out.twoWaypoints": "Une visite a besoin d'au moins deux points de passage.",
+ "render.out.fewFrames": "{0} images ne suffisent pas pour {1} points de passage : donnez à --frames au moins le nombre de points de passage."
 }
