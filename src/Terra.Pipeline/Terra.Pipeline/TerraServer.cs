@@ -173,6 +173,10 @@ public sealed class TerraServer : IDisposable
 		catch (ObjectDisposedException)
 		{
 		}
+		catch (HttpListenerException)
+		{
+			// Stop() has freed the port; Close() may bind it again to drop its address, and fails when another server took the port in between. Nothing is left to clean up then.
+		}
 		try
 		{
 			_loop?.Wait(2000);
