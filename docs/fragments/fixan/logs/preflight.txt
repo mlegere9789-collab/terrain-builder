@@ -1,0 +1,4 @@
+scripts/preflight.sh, MASTER_REF = local master = origin/master 7cde21b, HEAD 29c02db, with docs/fragments/fixan/traceability.json merged into docs/traceability_expansion.json for the run only (restored afterwards).
+NOTE: smell lines above, explain them in the report
+PREFLIGHT GREEN 29c02db 2027-01-02T01:30:02Z
+guard classes: Passed!  - Failed:     0, Passed:   165, Skipped:     0, Total:   165, Duration: 9 s - Terra.Tests.Unit.dll (net8.0)
