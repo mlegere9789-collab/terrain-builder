@@ -116,6 +116,10 @@ public static class RenderPipeline
 			report = p => progress(new RenderProgress { Fraction = p.Fraction, ElapsedSeconds = p.ElapsedSeconds + setup, RemainingSeconds = p.RemainingSeconds });
 		}
 		o.Result = PathTracer.Render(lod.Scene, rt, sky, rs, cancel, report);
+		if (lod.Scene.Effects?.Flare == true)
+		{
+			o.Result.Effects.Sun = LensFlare.Locate(lod.Scene, rt, sky, plan.Width, plan.Height);
+		}
 		o.Messages.Add(RenderMessages.I1089(plan.Width, plan.Height, plan.Samples, o.Result.Seconds + o.SetupSeconds));
 		return o;
 	}

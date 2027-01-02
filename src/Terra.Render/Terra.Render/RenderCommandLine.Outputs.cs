@@ -24,6 +24,7 @@ public static partial class RenderCommandLine
 		List<Msg> msgs = new List<Msg>();
 		RenderScene s = SceneOf(a, plan, msgs);
 		s.ExposureEv = a.Exposure;
+		s.Effects.Flare = a.Effects.Flare;
 		if (s.Place == null || s.Instances.Count == 0)
 		{
 			Print(msgs, e);
@@ -63,6 +64,64 @@ public static partial class RenderCommandLine
 		return r.Result;
 	}
 
+	/// <summary>The message key of a stereo or flare option that cannot work with the command, or null.</summary>
+	private static string RefusedLens(Args a)
+	{
+		if (a.Ipd.HasValue && !a.Stereo)
+		{
+			return "render.stereo.needStereo";
+		}
+		if (a.Stereo && a.Command != "image" && a.Command != "panorama")
+		{
+			return "render.stereo.where";
+		}
+		if (a.Stereo && a.Cube.Length > 0)
+		{
+			return "render.stereo.cube";
+		}
+		bool noLens = a.Command == "panorama" || a.Command == "export" || (a.Command == "image" && a.View == ViewKind.Panorama);
+		return a.Effects.Flare && noLens ? "render.flare.where" : null;
+	}
+
+	/// <summary>Both eyes of one view, written as one PNG (and one HDR file when asked): over and under, or side by side, the left eye first.</summary>
+	private static int StereoShot(RenderScene scene, RenderCamera camera, QualityPlan plan, Args a, bool overUnder, string file, string hdr, ToneMapKind toneMap, TextWriter o, TextWriter e)
+	{
+		(RenderCamera left, RenderCamera right) = StereoRig.Eyes(camera, a.Ipd ?? StereoRig.DefaultEyeDistanceM);
+		HashSet<string> said = new HashSet<string>();
+		List<RenderResult> eyes = new List<RenderResult>();
+		foreach (RenderCamera eye in new[] { left, right })
+		{
+			RenderScene view = scene.ShallowCopy();
+			view.Camera = eye;
+			ImageOutcome r = RenderPipeline.RenderImage(view, plan, a.Seed, a.Threads, CancellationToken.None, null, toneMap);
+			foreach (Msg m in r.Messages.Where(m => m.Code != "I1089"))
+			{
+				if (said.Add(m.ToString()))
+				{
+					(r.Ok ? o : e).WriteLine(m.ToString());
+				}
+			}
+			if (!r.Ok)
+			{
+				return 3;
+			}
+			eyes.Add(r.Result);
+		}
+		int w = plan.Width, h = plan.Height, wide = overUnder ? w : 2 * w, high = overUnder ? 2 * h : h;
+		// the effects (with the flare) belong to one eye each: they are applied before the two pictures are joined
+		byte[] px = StereoRig.Join(eyes[0].ToSrgb8(), eyes[1].ToSrgb8(), w, h, overUnder);
+		Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file)));
+		File.WriteAllBytes(file, Terra.Materials.Png.Encode(px, wide, high, 3, new[] { new KeyValuePair<string, string>("Software", "Terrain Builder render") }));
+		o.WriteLine(T("render.cli.wrote", file));
+		if (hdr.Length > 0)
+		{
+			RenderResult both = new RenderResult { Width = wide, Height = high, Radiance = StereoRig.Join(eyes[0].Radiance, eyes[1].Radiance, w, h, overUnder), ExposureScale = eyes[0].ExposureScale, ToneMap = toneMap };
+			File.WriteAllBytes(hdr, both.ToRadianceHdr());
+			o.WriteLine(T("render.cli.wrote", hdr));
+		}
+		return 0;
+	}
+
 	private static int Panorama(Args a, TextWriter o, TextWriter e)
 	{
 		if (a.Out.Length == 0 && a.Cube.Length == 0)
@@ -96,6 +155,10 @@ public static partial class RenderCommandLine
 		camera.Eye = a.Eye ?? camera.Eye;
 		camera.Target = camera.Eye + forward;
 		HashSet<string> said = new HashSet<string>();
+		if (a.Out.Length > 0 && a.Stereo)
+		{
+			return StereoShot(scene, camera, pano, a, true, a.Out, "", ToneMapKind.Filmic, o, e);
+		}
 		if (a.Out.Length > 0 && Shot(scene, camera, pano, a, a.Out, said, o, e) == null)
 		{
 			return 3;

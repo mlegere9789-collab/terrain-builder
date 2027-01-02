@@ -238,6 +238,11 @@ public static class AnimationRunner
 				}
 				sky = rsScene.BuildSky();
 				RenderResult r = PathTracer.Render(rsScene, rt, sky, rs, cancel, null);
+
+				if (rsScene.Effects?.Flare == true)
+				{
+					r.Effects.Sun = LensFlare.Locate(rsScene, rt, sky, r.Width, r.Height);
+				}
 				string name = "frame_" + (i + 1).ToString("0000", CultureInfo.InvariantCulture) + ".png";
 				byte[] png = r.ToPng();
 				File.WriteAllBytes(Path.Combine(folder, name), png);

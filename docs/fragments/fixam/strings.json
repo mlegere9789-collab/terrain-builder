@@ -1,0 +1,16 @@
+{
+ "en": {
+  "render.stereo.usage": "terra render image [options] --stereo [--ipd METRES]: the left and the right eye side by side\nterra render panorama [options] --stereo [--ipd METRES] --out stereo.png: the left eye on top, the right eye below\nterra render image|batch|walkthrough|animate [options] --flare: a lens flare when the sun is seen in the picture",
+  "render.stereo.needStereo": "--ipd is the eye distance of a stereo picture: add --stereo, or leave --ipd out.",
+  "render.stereo.where": "--stereo works only with render image and render panorama.",
+  "render.stereo.cube": "--stereo makes no cube faces: leave out --cube.",
+  "render.flare.where": "--flare needs a lens: it works with pictures seen through a camera (image, batch, walkthrough, animate), not with a panorama or an exported file."
+ },
+ "fr": {
+  "render.stereo.usage": "terra render image [options] --stereo [--ipd MÈTRES] : l'œil gauche et l'œil droit côte à côte\nterra render panorama [options] --stereo [--ipd MÈTRES] --out stereo.png : l'œil gauche en haut, l'œil droit en bas\nterra render image|batch|walkthrough|animate [options] --flare : un reflet d'objectif quand le soleil est visible dans l'image",
+  "render.stereo.needStereo": "--ipd est l'écart des yeux d'une image stéréo : ajoutez --stereo, ou retirez --ipd.",
+  "render.stereo.where": "--stereo ne fonctionne qu'avec render image et render panorama.",
+  "render.stereo.cube": "--stereo ne fait pas de faces de cube : retirez --cube.",
+  "render.flare.where": "--flare suppose un objectif : il agit sur les images vues par une caméra (image, batch, walkthrough, animate), pas sur un panorama ni sur un fichier exporté."
+ }
+}

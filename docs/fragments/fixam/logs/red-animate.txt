@@ -1,0 +1,5 @@
+  Failed Terra.Tests.FixAM.AmFlareTests.TheFramesOfAnAnimationAndTheViewsOfABatchHaveTheFlareToo [773 ms]
+  Error Message:
+   Assert.NotEqual() Failure: Collections are equal
+     at Terra.Tests.FixAM.AmFlareTests.TheFramesOfAnAnimationAndTheViewsOfABatchHaveTheFlareToo() in /_/tests/Terra.Tests.Unit/FixAM/AmFlareTests.cs:line 90
+Failed!  - Failed:     1, Passed:    15, Skipped:     0, Total:    16, Duration: 5 s - Terra.Tests.Unit.dll (net8.0)

@@ -57,6 +57,9 @@ public static partial class RenderCommandLine
 		public bool AspectTyped;
 		public string Views = "";
 		public string PathFile = "";
+		public bool Stereo;
+		/// <summary>Eye distance in metres; null until --ipd is given.</summary>
+		public double? Ipd;
 	}
 
 	private static string T(string key, params object[] a)
@@ -288,6 +291,15 @@ public static partial class RenderCommandLine
 				case "--vignette":
 					r.Effects.Vignette = Ranged(Next(), o, 0.0, 1.0);
 					break;
+				case "--stereo":
+					r.Stereo = true;
+					break;
+				case "--ipd":
+					r.Ipd = Ranged(Next(), o, 0.0, StereoRig.MaxEyeDistanceM);
+					break;
+				case "--flare":
+					r.Effects.Flare = true;
+					break;
 				case "--fog":
 					r.Place.FogVisibilityM = Ranged(Next(), o, 0.0, 1000000.0);
 					break;
@@ -412,6 +424,12 @@ public static partial class RenderCommandLine
 			{
 				CheckPlace(a);
 			}
+			string refused = a.Command.Length > 0 ? RefusedLens(a) : null;
+			if (refused != null)
+			{
+				error.WriteLine(T(refused));
+				return 2;
+			}
 			switch (a.Command)
 			{
 				case "modes":
@@ -431,6 +449,7 @@ public static partial class RenderCommandLine
 				default:
 					error.WriteLine(T(UsageKey));
 					error.WriteLine(T("render.out.usage"));
+					error.WriteLine(T("render.stereo.usage"));
 					return 2;
 			}
 		}
@@ -555,8 +574,13 @@ public static partial class RenderCommandLine
 			return 3;
 		}
 		PrintPlace(scene, o);
-		o.WriteLine(T("render.cli.estimate", Phrase(RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
+		o.WriteLine(T("render.cli.estimate", Phrase((a.Stereo ? 2.0 : 1.0) * RenderEstimator.Estimate(scene.TriangleCount, plan, a.Threads))));
 		o.WriteLine(T("render.cli.memory", RenderMemory.Describe(RenderMemory.Bytes(plan, a.Hdr.Length > 0), Localization.French)));
+		if (a.Stereo)
+		{
+			Print(msgs, o);
+			return StereoShot(scene, scene.Camera, plan, a, scene.Camera.Kind == CameraKind.Panorama, a.Out, a.Hdr, a.ToneMap, o, e);
+		}
 		ImageOutcome r = RenderPipeline.RenderImage(scene, plan, a.Seed, a.Threads, CancellationToken.None, null, a.ToneMap);
 		msgs.AddRange(r.Messages);
 		Print(msgs, o);

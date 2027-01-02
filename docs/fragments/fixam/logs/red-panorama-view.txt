@@ -1,0 +1,6 @@
+  Failed Terra.Tests.FixAM.AmStereoTests.APanoramaViewOfTheImageCommandIsOverAndUnderToo [2 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (64, 64)
+Actual:   Tuple (128, 32)
+Failed!  - Failed:     1, Passed:    16, Skipped:     0, Total:    17, Duration: 6 s - Terra.Tests.Unit.dll (net8.0)

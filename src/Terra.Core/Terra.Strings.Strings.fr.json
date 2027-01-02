@@ -5583,5 +5583,10 @@
  "render.out.badView": "Vue « {0} » : « view » doit valoir aerial, top, street ou panorama.",
  "render.out.badCamera": "La caméra « {0} » ne peut pas être utilisée : il lui faut « eye » et « target », trois nombres chacun, distincts et pas à la verticale l'un de l'autre, et « fov » entre 1 et 170.",
  "render.out.twoWaypoints": "Une visite a besoin d'au moins deux points de passage.",
- "render.out.fewFrames": "{0} images ne suffisent pas pour {1} points de passage : donnez à --frames au moins le nombre de points de passage."
+ "render.out.fewFrames": "{0} images ne suffisent pas pour {1} points de passage : donnez à --frames au moins le nombre de points de passage.",
+ "render.stereo.usage": "terra render image [options] --stereo [--ipd MÈTRES] : l'œil gauche et l'œil droit côte à côte\nterra render panorama [options] --stereo [--ipd MÈTRES] --out stereo.png : l'œil gauche en haut, l'œil droit en bas\nterra render image|batch|walkthrough|animate [options] --flare : un reflet d'objectif quand le soleil est visible dans l'image",
+ "render.stereo.needStereo": "--ipd est l'écart des yeux d'une image stéréo : ajoutez --stereo, ou retirez --ipd.",
+ "render.stereo.where": "--stereo ne fonctionne qu'avec render image et render panorama.",
+ "render.stereo.cube": "--stereo ne fait pas de faces de cube : retirez --cube.",
+ "render.flare.where": "--flare suppose un objectif : il agit sur les images vues par une caméra (image, batch, walkthrough, animate), pas sur un panorama ni sur un fichier exporté."
 }

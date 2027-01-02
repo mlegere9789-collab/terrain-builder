@@ -5583,5 +5583,10 @@
  "render.out.badView": "View \"{0}\": \"view\" must be aerial, top, street or panorama.",
  "render.out.badCamera": "Camera \"{0}\" cannot be used: it needs \"eye\" and \"target\" as three numbers each, apart and not straight above each other, and \"fov\" between 1 and 170.",
  "render.out.twoWaypoints": "A walkthrough needs at least two waypoints.",
- "render.out.fewFrames": "{0} frames are too few for {1} waypoints: give --frames at least as large as the number of waypoints."
+ "render.out.fewFrames": "{0} frames are too few for {1} waypoints: give --frames at least as large as the number of waypoints.",
+ "render.stereo.usage": "terra render image [options] --stereo [--ipd METRES]: the left and the right eye side by side\nterra render panorama [options] --stereo [--ipd METRES] --out stereo.png: the left eye on top, the right eye below\nterra render image|batch|walkthrough|animate [options] --flare: a lens flare when the sun is seen in the picture",
+ "render.stereo.needStereo": "--ipd is the eye distance of a stereo picture: add --stereo, or leave --ipd out.",
+ "render.stereo.where": "--stereo works only with render image and render panorama.",
+ "render.stereo.cube": "--stereo makes no cube faces: leave out --cube.",
+ "render.flare.where": "--flare needs a lens: it works with pictures seen through a camera (image, batch, walkthrough, animate), not with a panorama or an exported file."
 }

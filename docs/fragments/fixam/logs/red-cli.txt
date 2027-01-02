@@ -1,0 +1,227 @@
+  Determining projects to restore...
+  Restored tests/Terra.Bench/Terra.Bench.csproj (in 309 ms).
+  Restored src/Terra.UI/Terra.UI.csproj (in 1.49 sec).
+  Restored src/Terra.Rhino/Terra.Rhino.csproj (in 1.49 sec).
+  Restored tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj (in 5.7 sec).
+  21 of 25 projects are up-to-date for restore.
+  Terra.Core -> src/Terra.Core/bin/Release/net7.0/Terra.Core.dll
+  Terra.Install -> src/Terra.Install/bin/Release/net7.0/Terra.Install.dll
+  Terra.Flora -> src/Terra.Flora/bin/Release/net7.0/Terra.Flora.dll
+  Terra.Figures -> src/Terra.Figures/bin/Release/net7.0/Terra.Figures.dll
+src/Terra.Surface/Terra.Surface/TinEngine.cs(992,13): warning CS8123: The tuple element name 'best' is ignored because a different name or no name is specified by the target type '(double, int)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/TinEngine.cs(992,26): warning CS8123: The tuple element name 'pt' is ignored because a different name or no name is specified by the target type '(double, int)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,130): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,138): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(285,146): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,130): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,138): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(291,146): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,131): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,139): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/LabelEngraver.cs(297,147): warning CS8123: The tuple element name 'baseZ' is ignored because a different name or no name is specified by the target type '(double, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/MeshAssembler.cs(119,108): warning CS8123: The tuple element name 'id' is ignored because a different name or no name is specified by the target type '(int, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/MeshAssembler.cs(119,124): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(int, double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+src/Terra.Surface/Terra.Surface/StrokeFont.cs(195,102): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double)'. [src/Terra.Surface/Terra.Surface.csproj::TargetFramework=net7.0]
+  Terra.Surface -> src/Terra.Surface/bin/Release/net7.0/Terra.Surface.dll
+  Terra.Plants -> src/Terra.Plants/bin/Release/net7.0/Terra.Plants.dll
+  Terra.Geodesy -> src/Terra.Geodesy/bin/Release/net7.0/Terra.Geodesy.dll
+  Terra.Mosaic -> src/Terra.Mosaic/bin/Release/net7.0/Terra.Mosaic.dll
+  Terra.Verify -> src/Terra.Verify/bin/Release/net7.0/Terra.Verify.dll
+src/Terra.IO/Terra.IO/Drawing2D.cs(76,135): warning CS8123: The tuple element name 'x' is ignored because a different name or no name is specified by the target type '(double, double)'. [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO/Drawing2D.cs(76,143): warning CS8123: The tuple element name 'y' is ignored because a different name or no name is specified by the target type '(double, double)'. [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO.Jp2/J2kCodestream.cs(367,16): warning CS0219: The variable 'ppt' is assigned but its value is never used [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,591): warning CS8123: The tuple element name 'type' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,611): warning CS8123: The tuple element name 'count' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO/GeoTiffSource.cs(724,633): warning CS8123: The tuple element name 'data' is ignored because a different name or no name is specified by the target type '(int, long, byte[])'. [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO/Ingest.cs(398,25): warning CS0168: The variable 'ex' is declared but never used [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+src/Terra.IO/Terra.IO/Jp2ElevationSource.cs(253,23): warning CS0169: The field 'Jp2ElevationSource._rawMin' is never used [src/Terra.IO/Terra.IO.csproj::TargetFramework=net7.0]
+  Terra.IO -> src/Terra.IO/bin/Release/net7.0/Terra.IO.dll
+  Terra.Sun -> src/Terra.Sun/bin/Release/net7.0/Terra.Sun.dll
+  Terra.AnyPlace -> src/Terra.AnyPlace/bin/Release/net7.0/Terra.AnyPlace.dll
+  Terra.Env -> src/Terra.Env/bin/Release/net7.0/Terra.Env.dll
+  Terra.City -> src/Terra.City/bin/Release/net7.0/Terra.City.dll
+  Terra.Materials -> src/Terra.Materials/bin/Release/net7.0/Terra.Materials.dll
+  Terra.Audit -> src/Terra.Audit/bin/Release/net7.0/Terra.Audit.dll
+  Terra.Style -> src/Terra.Style/bin/Release/net7.0/Terra.Style.dll
+src/Terra.Pipeline/Terra.Pipeline/TerraServer.cs(209,4): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [src/Terra.Pipeline/Terra.Pipeline.csproj::TargetFramework=net7.0]
+  Terra.Render -> src/Terra.Render/bin/Release/net7.0/Terra.Render.dll
+  Terra.Pipeline -> src/Terra.Pipeline/bin/Release/net7.0/Terra.Pipeline.dll
+  Terra.Intent -> src/Terra.Intent/bin/Release/net7.0/Terra.Intent.dll
+src/Terra.Rhino/Terra.RhinoSun/RhinoSunSeries.cs(90,4): warning CA1416: This call site is reachable on all platforms. 'Image.Save(string, ImageFormat)' is only supported on: 'windows'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [src/Terra.Rhino/Terra.Rhino.csproj::TargetFramework=net7.0]
+src/Terra.Rhino/Terra.RhinoSun/RhinoSunSeries.cs(90,19): warning CA1416: This call site is reachable on all platforms. 'ImageFormat.Png' is only supported on: 'windows'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [src/Terra.Rhino/Terra.Rhino.csproj::TargetFramework=net7.0]
+src/Terra.Rhino/Terra.RhinoBuild/RhinoMaterials.cs(164,12): warning CA1416: This call site is reachable on all platforms. 'Bitmap' is only supported on: 'windows'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [src/Terra.Rhino/Terra.Rhino.csproj::TargetFramework=net7.0]
+src/Terra.Rhino/Terra.RhinoBuild/RhinoMaterials.cs(162,24): warning CA1416: This call site is reachable on all platforms. 'Bitmap' is only supported on: 'windows'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [src/Terra.Rhino/Terra.Rhino.csproj::TargetFramework=net7.0]
+  Terra.UI -> src/Terra.UI/bin/Release/net7.0/Terra.UI.dll
+  Terra.Rhino -> src/Terra.Rhino/bin/Release/net7.0/Terra.Rhino.dll
+  Terra.Cli -> src/Terra.Cli/bin/Release/net8.0/terra.dll
+  Terra.Bench -> tests/Terra.Bench/bin/Release/net8.0/Terra.Bench.dll
+tests/Terra.Tests.Unit/AnyPlace/TileDownloaderTests.cs(312,20): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixS/FixSMinorTests.cs(87,44): warning CS0219: The variable 'cell' is assigned but its value is never used [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Ux/VerificationDocTests.cs(54,4): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Ux/VerificationCoverageTests.cs(82,4): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/AnyPlace/TileDownloaderTests.cs(115,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Sun/TimeZoneTests.cs(197,3): warning xUnit2000: The literal or constant value true should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'ZoneTabCoordinatesParse' on type 'TimeZoneTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/AnyPlace/AtomTileFinderTests.cs(48,4): warning xUnit2000: The literal or constant value "" should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'TheRealPdokFeedGivesTheSheetsOfTheAreaWithTheirSizeAndFootprint' on type 'AtomTileFinderTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/City/RoofMeshTests.cs(153,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/City/CityRobustnessTests.cs(52,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Empty instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Sun/SunGuardTests.cs(244,6): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Sun/SunGuardTests.cs(248,6): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Env/EnvSettingsAndLocalisationTests.cs(239,3): warning xUnit2000: The literal or constant value 5 should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'TheStringKeysBuiltFromPartsAllExist' on type 'EnvSettingsAndLocalisationTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Env/EnvGuardTests.cs(337,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Residuals/CityCrsSuggestionTests.cs(36,62): warning xUnit1026: Theory method 'ATypedPositionOffersTheUtmZoneOfThePlace' on test class 'CityCrsSuggestionTests' does not use parameter 'place'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Residuals/CityCrsSuggestionTests.cs(45,76): warning xUnit1026: Theory method 'WithoutAPositionTheEarthAnchorPointOfTheDocumentIsUsed' on test class 'CityCrsSuggestionTests' does not use parameter 'place'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Qc4/SmallFixesTests.cs(36,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/City/CityDetectionTests.cs(189,3): warning xUnit2012: Do not use Assert.True() to check if a value exists in a collection. Use Assert.Contains instead. (https://xunit.net/xunit.analyzers/rules/xUnit2012) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/City/CityContractTests.cs(494,5): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Render/RenderGuardTests.cs(239,6): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Render/RenderGuardTests.cs(243,6): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Env/EnvClimateTests.cs(183,3): warning xUnit2017: Do not use Assert.True() to check if a value exists in a collection. Use Assert.Contains instead. (https://xunit.net/xunit.analyzers/rules/xUnit2017) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUTerrainMapsTests.cs(84,90): warning xUnit1026: Theory method 'TheAspectMapColoursTheHueWheelByTheCompassDirection' on test class 'FixUTerrainMapsTests' does not use parameter 'r'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUTerrainMapsTests.cs(84,97): warning xUnit1026: Theory method 'TheAspectMapColoursTheHueWheelByTheCompassDirection' on test class 'FixUTerrainMapsTests' does not use parameter 'g'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUTerrainMapsTests.cs(84,104): warning xUnit1026: Theory method 'TheAspectMapColoursTheHueWheelByTheCompassDirection' on test class 'FixUTerrainMapsTests' does not use parameter 'bl'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUTerrainMapsTests.cs(167,69): warning xUnit1026: Theory method 'HillshadeOfFlatGround_IsTheSineOfTheSunAltitude' on test class 'FixUTerrainMapsTests' does not use parameter 'slopeDeg'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixV/FixVProductTests.cs(70,105): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixZ/FixZIntakeTests.cs(186,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixY/FixYPostalTests.cs(80,61): warning xUnit1026: Theory method 'EveryWayOfWritingAUsZipCode' on test class 'FixYPostalTests' does not use parameter 'iso'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/WorldGeoidTests.cs(150,118): warning xUnit1026: Theory method 'HeightsWithNoStatedSystemAreConvertedWithTheWorldGeoidAnywhere' on test class 'WorldGeoidTests' does not use parameter 'lon'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/WorldGeoidTests.cs(150,130): warning xUnit1026: Theory method 'HeightsWithNoStatedSystemAreConvertedWithTheWorldGeoidAnywhere' on test class 'WorldGeoidTests' does not use parameter 'lat'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Render/RenderExportTests.cs(58,3): warning xUnit2009: Do not use Assert.True() to check for substrings. Use Assert.Contains instead. (https://xunit.net/xunit.analyzers/rules/xUnit2009) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixM/WriterRoundTripTests.cs(297,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixR/FixRMinorTests.cs(257,18): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Global/MessageCodeAuditTests.cs(329,3): warning xUnit2008: Do not use Assert.False() to match on regular expressions. Use Assert.DoesNotMatch instead. (https://xunit.net/xunit.analyzers/rules/xUnit2008) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Global/MessageCodeAuditTests.cs(330,3): warning xUnit2008: Do not use Assert.False() to match on regular expressions. Use Assert.DoesNotMatch instead. (https://xunit.net/xunit.analyzers/rules/xUnit2008) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Global/GlobalSourceGuardTests.cs(60,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixY/FixYPlaceTests.cs(218,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixY/FixYPlaceTests.cs(219,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixK/NeutralityFixesTests.cs(106,4): warning xUnit2000: The literal or constant value false should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'AGridThePersonRegisteredConvertsThePlaceItCoversAndNothingIsCalledIgn69' on type 'NeutralityFixesTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(225,99): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(229,113): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(235,74): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(243,58): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(265,105): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(270,99): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/NationalGridTests.cs(278,103): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixY/FixYPlacesTests.cs(28,146): warning xUnit1026: Theory method 'AVillageOrHamletTypedWithItsStateOrCountryIsInTheListAtTheGeoNamesPosition' on test class 'FixYPlacesTests' does not use parameter 'name'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Global/GlobalDocsGuardTests.cs(105,3): warning xUnit2009: Do not use Assert.False() to check for substrings. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2009) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixT/FixTHeightRegionTests.cs(66,82): warning xUnit1026: Theory method 'TheLandOfANeighbourNextToFranceIsNeverServedByTheFrenchModel' on test class 'FixTHeightRegionTests' does not use parameter 'place'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixT/FixTHeightRegionTests.cs(92,78): warning xUnit1026: Theory method 'PlacesInsideFranceAndItsShoresStillGetTheirNationalModel' on test class 'FixTHeightRegionTests' does not use parameter 'place'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixN/DifferentialSuiteTests.cs(98,21): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixN/DifferentialSuiteTests.cs(98,33): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixO/FixODocsTests.cs(25,4): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixN/AcceptanceThresholdTests.cs(197,20): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixN/AcceptanceThresholdTests.cs(197,32): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixN/AcceptanceThresholdTests.cs(199,90): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixAG/AgDocsTests.cs(40,4): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixW/FixWDocsTests.cs(202,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixAD/FixADWofTests.cs(33,133): warning xUnit1026: Theory method 'AVillageOfGeoNamesTypedWithItsCountryIsInTheListAtItsPosition' on test class 'FixADWofTests' does not use parameter 'name'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Flora/ClimateSeasonTests.cs(35,56): warning xUnit1026: Theory method 'Classify_matches_the_expected_zone' on test class 'KoppenTests' does not use parameter 'place'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixAD/FixADTownTests.cs(45,153): warning xUnit1026: Theory method 'ATownTypedWithItsStateOrCountryResolvesToItsGeoNamesPositionOrIsOneClickInTheList' on test class 'FixADTownTests' does not use parameter 'name'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixAC/Jp2ProgressTests.cs(94,20): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixL/FixLDocsTests.cs(197,4): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Plants/MeshTests.cs(69,91): warning xUnit1026: Theory method 'Generation_is_deterministic_and_the_seed_changes_the_shape' on test class 'MeshTests' does not use parameter 'family'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Plants/GardenPlanTests.cs(245,3): warning xUnit2000: The literal or constant value 0 should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'Block_names_are_stable_and_carry_the_species_variant_height_state_and_detail' on type 'GardenPlanTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Fix/SourceGateTests.cs(50,11): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Fix/OptionNamesTests.cs(69,7): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Fix/SourceGateTests.cs(70,11): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUNeutralityTests.cs(107,3): warning xUnit2008: Do not use Assert.True() to match on regular expressions. Use Assert.Matches instead. (https://xunit.net/xunit.analyzers/rules/xUnit2008) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUNeutralityTests.cs(108,3): warning xUnit2008: Do not use Assert.True() to match on regular expressions. Use Assert.Matches instead. (https://xunit.net/xunit.analyzers/rules/xUnit2008) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUNeutralityTests.cs(109,3): warning xUnit2008: Do not use Assert.True() to match on regular expressions. Use Assert.Matches instead. (https://xunit.net/xunit.analyzers/rules/xUnit2008) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUNeutralityTests.cs(110,3): warning xUnit2008: Do not use Assert.False() to match on regular expressions. Use Assert.DoesNotMatch instead. (https://xunit.net/xunit.analyzers/rules/xUnit2008) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUStyleStoreTests.cs(93,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixF/LunarTests.cs(58,119): warning xUnit1026: Theory method 'ThePhaseAtThePublishedMomentsIsRight' on test class 'LunarTests' does not use parameter 'what'. Use the parameter, or remove the parameter and associated data. (https://xunit.net/xunit.analyzers/rules/xUnit1026) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/FixU/FixUMiscTests.cs(361,5): warning xUnit2020: Do not use Assert.True(false, message) to fail a test. Use Assert.Fail(message) instead. (https://xunit.net/xunit.analyzers/rules/xUnit2020) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Flora/PlantingTests.cs(368,3): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Flora/PlantingFormTests.cs(349,3): warning xUnit2000: The literal or constant value 14.0 should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual, precision)' in method 'Request_and_block_settings_reproduce_the_stored_tree_exactly' on type 'FloraEditApplyTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+tests/Terra.Tests.Unit/Flora/FloraGuardTests.cs(668,4): warning xUnit2000: The literal or constant value "xxx" should be passed as the 'expected' argument in the call to 'Assert.NotEqual(expected, actual)' in method 'Month_names_exist_in_both_languages' on type 'LocalisationGuardTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [tests/Terra.Tests.Unit/Terra.Tests.Unit.csproj]
+  Terra.Tests.Unit -> tests/Terra.Tests.Unit/bin/Release/net8.0/Terra.Tests.Unit.dll
+Test run for tests/Terra.Tests.Unit/bin/Release/net8.0/Terra.Tests.Unit.dll (.NETCoreApp,Version=v8.0)
+Microsoft (R) Test Execution Command Line Tool Version 17.8.1 (x64)
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.12]     Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "image", option: "--ipd", extra: "0.064") [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "export", option: "--stereo", extra: "") [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "batch", option: "--stereo", extra: "") [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "panorama", option: "--stereo", extra: "--cube") [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.AnEyeDistanceOutOfRangeIsRefused(ipd: "64") [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.AnEyeDistanceOutOfRangeIsRefused(ipd: "-0.064") [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.PanoramaIsOverAndUnder_TheEyesDiffer_AndNoEyeDistanceMakesThemTheSame [FAIL]
+[xUnit.net 00:00:02.13]     Terra.Tests.FixAM.AmStereoTests.ImageIsSideBySide_TheEyesDiffer_AndNoEyeDistanceMakesThemTheSame [FAIL]
+  Failed Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "image", option: "--ipd", extra: "0.064") [46 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "Unknown option --ipd.\n"
+Not found: "--stereo"
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "export", option: "--stereo", extra: "") [1 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Sub-string found
+         ↓ (pos 0)
+String: "Unknown option --stereo.\n"
+Found:  "Unknown option"
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "batch", option: "--stereo", extra: "") [< 1 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Sub-string found
+         ↓ (pos 0)
+String: "Unknown option --stereo.\n"
+Found:  "Unknown option"
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused(command: "panorama", option: "--stereo", extra: "--cube") [< 1 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Sub-string found
+         ↓ (pos 0)
+String: "Unknown option --stereo.\n"
+Found:  "Unknown option"
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.AnEyeDistanceOutOfRangeIsRefused(ipd: "64") [3 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   2
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.AnEyeDistanceOutOfRangeIsRefused(ipd: "-0.064") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 3
+Actual:   2
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.PanoramaIsOverAndUnder_TheEyesDiffer_AndNoEyeDistanceMakesThemTheSame [1 ms]
+  Error Message:
+   Unknown option --stereo.
+
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmStereoTests.ImageIsSideBySide_TheEyesDiffer_AndNoEyeDistanceMakesThemTheSame [2 ms]
+  Error Message:
+   Unknown option --stereo.
+
+  Stack Trace:
+[xUnit.net 00:00:04.26]     Terra.Tests.FixAM.AmFlareTests.WithTheSunBehindTheCameraThereIsNoFlare [FAIL]
+[xUnit.net 00:00:04.63]     Terra.Tests.FixAM.AmFlareTests.ADarkPictureWithoutSunIsUnchanged [FAIL]
+[xUnit.net 00:00:04.90]     Terra.Tests.FixAM.AmFlareTests.WithTheSunInThePictureTheFlareBrightensItsSurroundingsAndDarkensNothing [FAIL]
+[xUnit.net 00:00:04.91]     Terra.Tests.FixAM.AmFlareTests.APanoramaHasNoLensAndRefusesTheFlare [FAIL]
+  Failed Terra.Tests.FixAM.AmFlareTests.WithTheSunBehindTheCameraThereIsNoFlare [2 s]
+  Error Message:
+   Unknown option --flare.
+
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmFlareTests.ADarkPictureWithoutSunIsUnchanged [375 ms]
+  Error Message:
+   Unknown option --flare.
+
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmFlareTests.WithTheSunInThePictureTheFlareBrightensItsSurroundingsAndDarkensNothing [272 ms]
+  Error Message:
+   the test needs the sun well inside the picture: 48, 6
+  Stack Trace:
+  Failed Terra.Tests.FixAM.AmFlareTests.APanoramaHasNoLensAndRefusesTheFlare [< 1 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Sub-string found
+         ↓ (pos 0)
+String: "Unknown option --flare.\n"
+Found:  "Unknown option"
+  Stack Trace:
+
+Failed!  - Failed:    12, Passed:     0, Skipped:     0, Total:    12, Duration: 2 s - Terra.Tests.Unit.dll (net8.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

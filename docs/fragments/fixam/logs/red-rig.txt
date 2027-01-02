@@ -1,0 +1,6 @@
+tests/Terra.Tests.Unit/FixAM/AmRigTests.cs(16,14): error CS8130: Cannot infer the type of implicitly-typed deconstruction variable 'right'.
+tests/Terra.Tests.Unit/FixAM/AmRigTests.cs(16,23): error CS0103: The name 'StereoRig' does not exist in the current context
+tests/Terra.Tests.Unit/FixAM/AmRigTests.cs(16,8): error CS8130: Cannot infer the type of implicitly-typed deconstruction variable 'left'.
+tests/Terra.Tests.Unit/FixAM/AmRigTests.cs(33,18): error CS0103: The name 'LensFlare' does not exist in the current context
+tests/Terra.Tests.Unit/FixAM/AmRigTests.cs(36,15): error CS0103: The name 'LensFlare' does not exist in the current context
+tests/Terra.Tests.Unit/FixAM/AmRigTests.cs(43,43): error CS0117: 'PictureEffects' does not contain a definition for 'Flare'

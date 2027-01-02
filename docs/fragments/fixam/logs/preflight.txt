@@ -1,0 +1,7 @@
+# Fragment not merged in the branch: the guard gate cannot see the rows. Run with docs/fragments/fixam/traceability.json added to docs/traceability_expansion.json (a temporary commit, then removed); lane-tests.txt was run the same way.
+docs/traceability_expansion.json
+src/Terra.Core/Terra.Strings.Strings.en.json
+src/Terra.Core/Terra.Strings.Strings.fr.json
+NOTE: shared files edited directly (plan A-5 wants fragments)
+NOTE: smell lines above, explain them in the report
+PREFLIGHT GREEN 5583e3d 2027-01-02T01:26:50Z
