@@ -499,7 +499,7 @@ fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Check(Terra.Core.Job)|2EFA0D2DEEE8
 fuzz|Terra.Core|DIFF Terra.Core.JobValidator::Find(Terra.Core.Job)|2EFA0D2DEEE80010|modules-settings+credit-not-defaulted+height-conversion+version-stamp
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Load(System.String)|75F49E35E5E8108A|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Localization::Table(System.String)|DFDB0F76EE10FDFB|modules-text
-fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|47C007C94447BE26|modules-text
+fuzz|Terra.Core|DIFF Terra.Core.Localization::get_Keys()|76CB86A25242EECD|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::BuildHtml(System.String,System.String)|5DFFCC066EB76B98|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::Markdown(System.String)|231BB51ABCAB4CD6|modules-text
 fuzz|Terra.Core|DIFF Terra.Core.Manual::SettingsReference(System.Boolean)|2E62B86868B4F757|modules-text
