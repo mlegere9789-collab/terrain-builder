@@ -6,7 +6,7 @@ Les parties de Terrain Builder qui tournent dans Rhino ont été compilées avec
 
 - Chaque étape a la même forme : **un numéro** (un préfixe de module et un nombre, par exemple `SU-5`), **un titre**, **Faire et attendre** (ce qu'il faut cliquer ou taper et ce que vous devez voir) et **Renvoyer** (ce qu'il faut m'envoyer : une capture d'écran, le texte de la ligne de commande, ou oui/non). Quand vous répondez, dites le numéro : « SU-5 a échoué : je vois 9 h 40 ».
 - Commencez par le **test de fumée** ci-dessous (environ 40 minutes). S'il réussit, faites les sections des modules qui vous intéressent, dans n'importe quel ordre ; chaque section dit combien de temps elle prend.
-- Les étapes du noyau (CO) sont numérotées par blocs : CO-1 à CO-78, CO-80 à CO-86, CO-90 à CO-99 et CO-100 à CO-108. Les numéros entre les blocs ne sont pas utilisés ; rien ne manque.
+- Les étapes du noyau (CO) sont numérotées par blocs : CO-1 à CO-78, CO-80 à CO-86, CO-90 à CO-99 et CO-100 à CO-110. Les numéros entre les blocs ne sont pas utilisés ; rien ne manque.
 - Une étape qui a besoin d'internet le dit. Tout le reste fonctionne hors ligne.
 - **Données d'exemple pour les cas particuliers.** Plusieurs étapes demandent un jeu de données avec un défaut ou une particularité précise (deux dalles avec un trou, un raccord, un système de coordonnées en pieds, des hauteurs dans un système d'altitudes donné, une surface avec des bâtiments, un ancien fichier de projet, le LiDAR d'une ville). Inutile de les chercher : ouvrez un terminal dans le dossier du paquet et tapez `terra sample terra-samples` (sous Windows `terra.exe sample terra-samples` ; ajoutez `--no-city` pour laisser de côté les 19 Mo de LiDAR de villes). La commande écrit le dossier `terra-samples` avec les fichiers cités dans les étapes et un `README.txt` qui dit quelle étape utilise quel fichier. Tout y est inventé (des surfaces lisses et des villes d'immeubles inventés, nommées seulement comme cas d'essai) : rien n'est un vrai lieu. Ce même dossier répond à « je n'ai pas de données » pour les étapes CY-1 à CY-17, CO-71, CO-75, CO-81, CO-90, CO-91 et CO-92.
 - Les noms des menus, fenêtres et options de Rhino lui-même (par exemple *Outils > Options > Apparence > Langue*, `SetDotNetRuntime` et son choix *.NET Core*, la liste des unités) sont écrits de mémoire de Rhino 8 et n'ont pas pu être vérifiés, car personne ici ne pouvait lancer Rhino : si l'un est différent dans votre Rhino, dites-le dans votre réponse ; c'est une erreur de ce guide, pas du plug-in.
@@ -1966,3 +1966,19 @@ Pourquoi cette étape : ces fichiers sont faits par la ligne de commande, pas d
 **Faire et attendre :** (a) Ouvrez `panorama.png` (fait par `terra render panorama`) dans une visionneuse à 360 degrés, ou plaquez-le sur une sphère dans Rhino et regardez depuis le milieu : aucune ligne visible juste derrière vous, l'horizon est droit. (b) Posez les six fichiers `cube_*.png` à l'intérieur d'une boîte dans Rhino : les arêtes se rejoignent, le haut et le bas sont dans le bon sens. (c) Ouvrez `walkthrough.gif` (fait par `terra render walkthrough`) dans un navigateur : il tourne en boucle, la caméra bouge sans à-coups, sans scintillement de couleurs.
 
 **Renvoyer :** une capture de (a), (b) et (c), et toute arête ou couture visible.
+
+### CO-109. Images stéréo et reflet d'objectif regardés par une personne
+
+Pourquoi cette étape : ces images sont faites par la ligne de commande et n'ont été comparées que pixel par pixel. Personne ne les a regardées dans un casque.
+
+**Faire et attendre :** (a) Faites une image côte à côte avec `terra render image --view street --stereo` (avec votre lieu) et ouvrez-la dans une visionneuse stéréo d'un casque, réglée sur côte à côte : les objets proches sont devant les objets lointains, pas de vision double sur le sujet principal, la gauche et la droite ne sont pas inversées. (b) Faites `terra render panorama --stereo` et ouvrez-le comme une image à 360 degrés, une image au-dessus de l'autre : le relief est bon vers l'avant ; notez ce qu'il donne sur les côtés et derrière (faible sur les côtés et inversé derrière, c'est attendu). (c) Tournez la vue vers un soleil bas et ajoutez `--flare` : des traits et des taches rondes apparaissent autour du soleil ; tournez-vous à l'opposé : il n'y en a plus.
+
+**Renvoyer :** ce que vous avez vu pour (a), (b) et (c), le casque ou la visionneuse utilisés, et une capture de (c).
+
+### CO-110. Ombres des nuages sur le sol et étoiles la nuit
+
+Pourquoi cette étape : ces effets n'ont été vérifiés que sur des images faites sans Rhino. La fenêtre et les boîtes de dialogue de Rhino n'ont jamais tourné ici.
+
+**Faire et attendre :** ouvrez un modèle avec un grand terrain (plusieurs centaines de mètres ou plus) et quelques bâtiments, réglez une vue en perspective qui montre le sol et du ciel, et lancez `TerrainRenderImage` en qualité brouillon. (a) Choisissez un *Jour de l'étude* en été et une *Heure de la journée* de 12:00. Faites une image avec *Nuages dessinés* à 0 et une à 0,5 (sous *Autres réglages*). Avec les nuages, des parties du sol peuvent être à l'ombre. Les taches font des centaines de mètres : si tout le modèle a le même aspect, essayez d'autres valeurs de *Graine aléatoire*. (b) Choisissez une *Heure de la journée* de 23:00, avec *Nuages dessinés* à 0 et *Nuages* à 0 : de petits points lumineux apparaissent dans le ciel sombre. (c) Réglez *Nuages* à 1 : aucun point lumineux.
+
+**Renvoyer :** les images de (a), (b) et (c), et dites si les points lumineux ressemblent à du bruit ou si une ombre a un bord dur ou étrange.

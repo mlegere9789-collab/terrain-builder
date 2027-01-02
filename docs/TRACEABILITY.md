@@ -203,7 +203,7 @@ A-18 [M], A-19 [S], A-20 [M], A-22 [S], G-05 [M], G-10 [S], B-06 [S], V-05 [M], 
 | Z-06 | S | Chunked build | unit, differential | - |
 | Z-07 | S | Benchmark command | unit, differential, rhino | CO-53 |
 | Z-08 | M | Fuzz-hardened readers | unit, differential | - |
-| N-01 | M | Command-line options | unit, rhino | CO-19, CO-24, CO-27, CO-107, CO-108 |
+| N-01 | M | Command-line options | unit, rhino | CO-19, CO-24, CO-27, CO-107, CO-108, CO-109, CO-110 |
 | N-02 | S | Python and RhinoScript access | unit | - |
 | N-03 | S | Grasshopper components | rhino | CO-16 |
 | N-04 | C | Headless batch | unit | - |

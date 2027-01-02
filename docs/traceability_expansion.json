@@ -9419,6 +9419,66 @@
     "Terra.Tests.FixAL.AlEyeHeightTests.OffTheTerrainTheEyeKeepsTheOldHeight",
     "Terra.Tests.FixAL.AlEyeHeightTests.TheDemoPictureIsNotBlack"
    ]
+  },
+  {
+   "id": "FFIXAM-01",
+   "module": "FIX-AM",
+   "feature": "Stereo pictures from the command line: side by side for an image, over and under for a panorama, eye distance checked",
+   "tests": [
+    "Terra.Tests.FixAM.AmStereoTests.ImageIsSideBySide_TheEyesDiffer_AndNoEyeDistanceMakesThemTheSame",
+    "Terra.Tests.FixAM.AmStereoTests.PanoramaIsOverAndUnder_TheEyesDiffer_AndNoEyeDistanceMakesThemTheSame",
+    "Terra.Tests.FixAM.AmStereoTests.APanoramaViewOfTheImageCommandIsOverAndUnderToo",
+    "Terra.Tests.FixAM.AmStereoTests.AnEyeDistanceOutOfRangeIsRefused",
+    "Terra.Tests.FixAM.AmStereoTests.OptionsThatCannotWorkAreRefused",
+    "Terra.Tests.FixAM.AmRigTests.TheEyesStandHalfTheDistanceToEachSideAndKeepTheTarget"
+   ]
+  },
+  {
+   "id": "FFIXAM-02",
+   "module": "FIX-AM",
+   "feature": "Lens flare of the sun (--flare), off by default, absent when the sun is not seen",
+   "tests": [
+    "Terra.Tests.FixAM.AmFlareTests.WithTheSunInThePictureTheFlareBrightensItsSurroundingsAndDarkensNothing",
+    "Terra.Tests.FixAM.AmFlareTests.WithTheSunBehindTheCameraThereIsNoFlare",
+    "Terra.Tests.FixAM.AmFlareTests.ADarkPictureWithoutSunIsUnchanged",
+    "Terra.Tests.FixAM.AmFlareTests.APanoramaHasNoLensAndRefusesTheFlare",
+    "Terra.Tests.FixAM.AmFlareTests.TheFramesOfAnAnimationAndTheViewsOfABatchHaveTheFlareToo",
+    "Terra.Tests.FixAM.AmRigTests.AWallInFrontOfTheSunHidesTheFlare",
+    "Terra.Tests.FixAM.AmRigTests.ADarkPictureWithoutSunInItIsUnchanged"
+   ]
+  },
+  {
+   "id": "FFIXAN-01",
+   "module": "FIX-AN",
+   "feature": "Direct sunlight crosses smooth solid glass, dimmed and tinted at each face, without counting it twice; rough solid glass blocks it",
+   "tests": [
+    "Terra.Tests.FixAN.AnGlassSunTests.ARoomBehindAGlassBoxIsBrighterThanBehindABlackBoxAndDarkerThanOpenAir",
+    "Terra.Tests.FixAN.AnGlassSunTests.TintedGlassTintsTheSunOnceAtEachFace",
+    "Terra.Tests.FixAN.AnGlassSunTests.TheSunThroughGlassIsNotCountedASecondTimeByTheBouncedPath",
+    "Terra.Tests.FixAN.AnGlassSunTests.RoughSolidGlassStillBlocksTheDirectSun"
+   ]
+  },
+  {
+   "id": "FFIXAN-02",
+   "module": "FIX-AN",
+   "feature": "Drawn clouds shade the ground from the direct sun, the same way for the same seed",
+   "tests": [
+    "Terra.Tests.FixAN.AnCloudShadowTests.GroundUnderACloudIsDarkerThanGroundInAGap",
+    "Terra.Tests.FixAN.AnCloudShadowTests.TheShadowsAreTheSameEveryTimeAndFollowTheSeed",
+    "Terra.Tests.FixAN.AnCloudShadowTests.SeenFromTheOriginTheShadowAgreesWithTheCloudDrawnAtTheSun"
+   ]
+  },
+  {
+   "id": "FFIXAN-03",
+   "module": "FIX-AN",
+   "feature": "A deterministic star field shows at night without cloud cover, dimmed by a bright moon",
+   "tests": [
+    "Terra.Tests.FixAN.AnStarTests.TheNightSkyHasBrightPoints",
+    "Terra.Tests.FixAN.AnStarTests.TwilightOvercastAndDayHaveNone",
+    "Terra.Tests.FixAN.AnStarTests.TheStarsStayPutAndDoNotFollowTheCloudSeed",
+    "Terra.Tests.FixAN.AnStarTests.WithTheMoonTheStarsFollowTheRealSunAndDimWithAFullMoon",
+    "Terra.Tests.FixAN.AnStarTests.ARenderedNightShowsPointsOfLight"
+   ]
   }
  ]
 }

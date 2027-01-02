@@ -6,7 +6,7 @@ The Rhino parts of Terrain Builder were compiled against RhinoCommon 8.0.23304.9
 
 - Every step has the same shape: **a number** (a module prefix and a number, for example `SU-5`), **a title**, **Do and expect** (what to click or type and what you should see) and **Send back** (what to send me: a screenshot, the text of the command line, or yes/no). When you answer, say the number: "SU-5 failed: I see 9 h 40".
 - Start with the **smoke test** below (about 40 minutes). If it passes, do the sections of the modules you care about, in any order; each section says how long it takes.
-- The core steps (CO) are numbered in blocks: CO-1 to CO-78, CO-80 to CO-86, CO-90 to CO-99 and CO-100 to CO-108. The numbers between the blocks are not used; nothing is missing.
+- The core steps (CO) are numbered in blocks: CO-1 to CO-78, CO-80 to CO-86, CO-90 to CO-99 and CO-100 to CO-110. The numbers between the blocks are not used; nothing is missing.
 - A step that needs the internet says so. Everything else works offline.
 - **Sample data for the special cases.** Several steps need a data set with one particular fault or feature (two tiles with a gap, a seam, a coordinate system in feet, heights in a stated height system, a surface with buildings, an old job file, LiDAR of a city). You do not have to find them: open a terminal in the folder of the package and type `terra sample terra-samples` (on Windows `terra.exe sample terra-samples`; add `--no-city` to leave out the 19 MB of city LiDAR). It writes the folder `terra-samples` with the files named in the steps and a `README.txt` that says which step uses which file. Everything in it is invented (smooth surfaces and cities of invented buildings, named only as test cases): none of it is a real place. The same folder is the answer to "I have no data" for the steps CY-1 to CY-17, CO-71, CO-75, CO-81, CO-90, CO-91 and CO-92.
 - The names of Rhino's own menus, windows and options (for example *Tools > Options > Appearance > Language*, `SetDotNetRuntime` and its *.NET Core* choice, the Units list) are written from memory of Rhino 8 and could not be checked, because nobody here could run Rhino: if one is different on your Rhino, say so in your answer; it is a mistake of this guide, not of the plug-in.
@@ -1972,3 +1972,19 @@ Why this step: these files are made by the command line, not inside Rhino. This 
 **Do and expect:** (a) Open `panorama.png` (made by `terra render panorama`) in a 360-degree viewer, or map it on a sphere in Rhino and look from the middle: no visible line straight behind you, the horizon level. (b) Put the six `cube_*.png` files on the inside of a box in Rhino: the edges meet, up and down are turned the right way. (c) Open `walkthrough.gif` (made by `terra render walkthrough`) in a web browser: it loops, the camera moves smoothly, no flicker of colours.
 
 **Send back:** a screenshot of (a), (b) and (c), and any edge or seam you can see.
+
+### CO-109. Stereo pictures and the lens flare seen by a person
+
+Why this step: the pictures are made by the command line, and they were only compared pixel by pixel. Nobody has looked at them in a headset.
+
+**Do and expect:** (a) Make a side-by-side picture with `terra render image --view street --stereo` (with your place) and open it in a stereo picture viewer of a headset, set to side by side: near things stand in front of far things, no double vision on the main subject, left and right not swapped. (b) Make `terra render panorama --stereo` and open it as a 360 degree over and under picture: depth is good looking forward; note how it looks to the sides and behind (it is expected to be weak at the sides and reversed behind). (c) Turn the view towards a low sun and add `--flare`: streaks and round ghosts appear around the sun; turn away: none.
+
+**Send back:** what you saw for (a), (b) and (c), the headset or viewer used, and one screenshot of (c).
+
+### CO-110. Cloud shadows on the ground and stars at night
+
+Why this step: these were checked only on pictures made without Rhino. The Rhino window and dialogs never ran here.
+
+**Do and expect:** Open a model with a large terrain (several hundred metres or more) and a few buildings, set a perspective view that shows the ground and some sky, and run `TerrainRenderImage` with Draft quality. (a) Choose a summer *Day of the study* and a *Time of day* of 12:00. Make one picture with *Drawn clouds* at 0 and one at 0.5 (under *More settings*). With clouds, parts of the ground can be in shadow. The patches are hundreds of metres wide: if the whole model looks the same, try other values of *Random seed*. (b) Choose a *Time of day* of 23:00, with *Drawn clouds* at 0 and *Clouds* at 0: small points of light show in the dark sky. (c) Set *Clouds* to 1: no points of light.
+
+**Send back:** the pictures of (a), (b) and (c), and say if the points of light look like noise or if a shadow has a hard or odd edge.

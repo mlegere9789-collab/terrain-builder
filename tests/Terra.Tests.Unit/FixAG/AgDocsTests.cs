@@ -23,8 +23,8 @@ public sealed class AgDocsTests
 	[Fact]
 	public void AG1_TheListOfBlocksAtTheTopOfBothGuides_NamesTheBlockUpToCo105()
 	{
-		Assert.Contains("CO-90 to CO-99 and CO-100 to CO-108.", Read("docs/RHINO_VERIFICATION.md"));
-		Assert.Contains("CO-90 à CO-99 et CO-100 à CO-108.", Read("docs/RHINO_VERIFICATION.fr.md"));
+		Assert.Contains("CO-90 to CO-99 and CO-100 to CO-110.", Read("docs/RHINO_VERIFICATION.md"));
+		Assert.Contains("CO-90 à CO-99 et CO-100 à CO-110.", Read("docs/RHINO_VERIFICATION.fr.md"));
 		Assert.DoesNotContain("CO-100 to CO-103.", Read("docs/RHINO_VERIFICATION.md"));
 		Assert.DoesNotContain("CO-100 à CO-103.", Read("docs/RHINO_VERIFICATION.fr.md"));
 	}
@@ -36,7 +36,7 @@ public sealed class AgDocsTests
 		{
 			string text = Read(file);
 			List<int> numbers = Regex.Matches(text, @"^### CO-(\d+)\. ", RegexOptions.Multiline).Cast<Match>().Select(m => int.Parse(m.Groups[1].Value)).Where(n => n >= 98).ToList();
-			Assert.Equal(Enumerable.Range(98, 11).ToList(), numbers); // CO-98 to CO-108 (CO-106 came with fix round AH, CO-107 and CO-108 with the Enscape-like picture rounds AJ and AK)
+			Assert.Equal(Enumerable.Range(98, 13).ToList(), numbers); // CO-98 to CO-110 (CO-106 came with fix round AH, CO-107 and CO-108 with the Enscape-like picture rounds AJ and AK, CO-109 and CO-110 with AM and AN)
 			Assert.Equal(1, Regex.Matches(text, @"^## .*\(CO-104\)\s*$", RegexOptions.Multiline).Count);
 		}
 		// the step of Fix round AF is in the guides word for word (the fragment stays as the record of the hand-over)
