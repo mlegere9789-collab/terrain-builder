@@ -1,0 +1,1 @@
+Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 3 s - Terra.Tests.Unit.dll (net8.0)

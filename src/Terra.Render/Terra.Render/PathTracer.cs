@@ -418,10 +418,11 @@ public static class PathTracer
 					Col f = Bsdf.Eval(sp, wo, wi, out double pdf);
 					if (!f.IsBlack)
 					{
-						Col tr = ShadowTransmittance(rt, stack, sp.P + sp.Ng * (eps * (cosG > 0.0 ? 1.0 : -1.0)), wi);
+						V3 from = sp.P + sp.Ng * (eps * (cosG > 0.0 ? 1.0 : -1.0));
+						Col tr = ShadowTransmittance(rt, stack, from, wi);
 						if (!tr.IsBlack)
 						{
-							L = L + Limit(beta * f * tr * sky.SunIrradiance * Math.Abs(cosS), bounce, clampLuma);
+							L = L + Limit(beta * f * tr * sky.SunIrradiance * (sky.CloudShadow(from) * Math.Abs(cosS)), bounce, clampLuma);
 						}
 					}
 				}
@@ -439,7 +440,9 @@ public static class PathTracer
 			double side = V3.Dot(bs.Wi, sp.Ng) >= 0.0 ? 1.0 : -1.0;
 			o = sp.P + sp.Ng * (eps * side);
 			d = bs.Wi;
-			if (!bs.PassThrough)
+			// crossing a clear solid body keeps the type of the earlier bounce, like a thin pane: the shadow ray has already counted the sun behind it
+			bool crossedSolid = bs.Specular && !sp.Thin && sp.Transmission > 1e-4 && sp.Roughness < Bsdf.SmoothRoughness && V3.Dot(bs.Wi, sp.Ng) * V3.Dot(wo, sp.Ng) < 0.0;
+			if (!bs.PassThrough && !crossedSolid)
 			{
 				specular = bs.Specular;
 			}
@@ -475,7 +478,7 @@ public static class PathTracer
 		return c;
 	}
 
-	/// <summary>Light that gets through from the surface point towards the sun: black when blocked, white when free, tinted when it crosses thin glass.</summary>
+	/// <summary>Light that gets through from the surface point towards the sun: black when blocked, white when free, tinted when it crosses thin or smooth solid glass.</summary>
 	private static Col ShadowTransmittance(RtScene rt, RtStack stack, V3 o, V3 dir)
 	{
 		Col t = Col.White;

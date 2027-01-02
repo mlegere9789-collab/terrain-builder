@@ -1,0 +1,2 @@
+Filtered run of the brief, same temporary merge:
+Passed!  - Failed:     0, Passed:  1064, Skipped:     3, Total:  1067, Duration: 1 m 33 s - Terra.Tests.Unit.dll (net8.0)
