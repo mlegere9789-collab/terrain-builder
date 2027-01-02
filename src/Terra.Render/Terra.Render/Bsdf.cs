@@ -338,16 +338,20 @@ public static class Bsdf
 		return s;
 	}
 
-	/// <summary>Share of light a thin transmissive sheet lets through at this angle, for shadow rays (1 for clear, tinted by the base colour). Zero for opaque materials.</summary>
+	/// <summary>
+	/// Share of light one glass face lets through at this angle, for shadow rays (1 for clear, tinted by the base colour). A thin sheet counts both of its reflections at once;
+	/// a smooth solid body is crossed in a straight line (no bending, no absorption inside), one face at a time. Zero for opaque materials and for rough solid glass.
+	/// </summary>
 	public static Col ShadowTransmittance(SurfacePoint sp, V3 dir)
 	{
-		if (sp.Transmission <= 1e-4 || !sp.Thin)
+		if (sp.Transmission <= 1e-4 || (!sp.Thin && sp.Roughness >= SmoothRoughness))
 		{
 			return Col.Black;
 		}
 		double cos = Math.Abs(V3.Dot(dir, sp.Ng));
 		double fd = FresnelDielectric(cos, sp.Ior);
-		double thin = 2.0 * fd / (1.0 + fd);
-		return sp.Base * ((1.0 - sp.Metallic) * sp.Transmission * (1.0 - thin));
+		// the same Fresnel at the way in and the way out: on a flat slab the angle inside gives the same reflection as the angle outside
+		double lost = sp.Thin ? 2.0 * fd / (1.0 + fd) : fd;
+		return sp.Base * ((1.0 - sp.Metallic) * sp.Transmission * (1.0 - lost));
 	}
 }

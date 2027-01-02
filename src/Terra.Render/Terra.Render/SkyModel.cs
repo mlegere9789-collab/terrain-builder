@@ -15,7 +15,7 @@ public sealed class SkySettings
 	/// <summary>0 = cloudless, 1 = completely overcast (a smooth overcast dome, no sun).</summary>
 	public double CloudCover { get; set; }
 
-	/// <summary>Procedural clouds drawn in the sky dome, 0 (none) to 1 (the whole sky). They are seen and reflected; they do not shade the ground.</summary>
+	/// <summary>Procedural clouds drawn in the sky dome, 0 (none) to 1 (the whole sky). They are seen, reflected and shade surfaces from the sun (<see cref="SkyModel.CloudShadow"/>).</summary>
 	public double Clouds { get; set; }
 
 	/// <summary>Which pattern of clouds.</summary>
@@ -176,6 +176,7 @@ public sealed class SkyModel
 		{
 			SkyIrradianceHorizontal = Col.Lerp(ed * _skyScale, _overcastTint * ocE, _cloud);
 		}
+		_stars = StarStrength();
 		Col eh = SunIrradiance * sinE + SkyIrradianceHorizontal;
 		_ground = _s.NoSky ? Col.Black : eh * _s.GroundTint * (_s.GroundAlbedo / Rm.Pi);
 	}
@@ -290,7 +291,35 @@ public sealed class SkyModel
 			return 0.0;
 		}
 		// the dome is looked at as a flat cloud layer, so clouds get smaller and flatter towards the horizon
-		double x = dir.X / (dir.Z + 0.12) * 1.6, y = dir.Y / (dir.Z + 0.12) * 1.6;
+		return Cover(dir.X / (dir.Z + 0.12) * 1.6, dir.Y / (dir.Z + 0.12) * 1.6, dir.Z);
+	}
+
+	/// <summary>Height of the cloud layer above z = 0 in metres, used only for the shadows.</summary>
+	public const double CloudLayerHeightM = 1500.0;
+
+	/// <summary>Share of the direct light a full cloud takes away.</summary>
+	private const double CloudShade = 0.9;
+
+	/// <summary>
+	/// Share of the direct light of the sun (or moon) that gets past the drawn clouds to <paramref name="point"/> (scene metres, Z up): 1 in a gap or without clouds. The layer is flat, at
+	/// <see cref="CloudLayerHeightM"/>; seen from the scene origin the shadows agree with the clouds drawn around the sun. Depends only on the seed, the amount, the sun and the point.
+	/// </summary>
+	public double CloudShadow(V3 point)
+	{
+		V3 s = SunDirection;
+		if (_s.Clouds <= 0.0 || _s.Uniform || s.Z <= 0.0)
+		{
+			return 1.0;
+		}
+		// slide along the sun ray to z = 0, so that every point of one sun ray has the same shadow
+		double along = point.Z / Math.Max(s.Z, 0.05);
+		double x = (s.X / (s.Z + 0.12) + (point.X - s.X * along) / CloudLayerHeightM) * 1.6;
+		double y = (s.Y / (s.Z + 0.12) + (point.Y - s.Y * along) / CloudLayerHeightM) * 1.6;
+		return 1.0 - CloudShade * Cover(x, y, s.Z);
+	}
+
+	private double Cover(double x, double y, double z)
+	{
 		double sum = 0.0, weight = 0.5, total = 0.0;
 		for (int octave = 0; octave < 5; octave++)
 		{
@@ -302,7 +331,7 @@ public sealed class SkyModel
 		}
 		double n = sum / total;
 		double edge = Rm.Lerp(0.78, 0.2, Rm.Sat(_s.Clouds));
-		return Rm.Smooth(edge - 0.07, edge + 0.07, n) * Rm.Smooth(0.0, 0.08, dir.Z);
+		return Rm.Smooth(edge - 0.07, edge + 0.07, n) * Rm.Smooth(0.0, 0.08, z);
 	}
 
 	private static double ValueNoise(double x, double y, int seed)
@@ -448,7 +477,104 @@ public sealed class SkyModel
 		{
 			c = c + SunRadiance * (_moonLitBoost * (1.0 - CloudAlpha(dir)));
 		}
+		else if (_stars > 0.0 && dir.Z > 0.0)
+		{
+			double star = StarRadiance(dir);
+			if (star > 0.0)
+			{
+				c = c + new Col(star * _stars * (1.0 - CloudAlpha(dir)) * Rm.Smooth(0.0, 0.1, dir.Z));
+			}
+		}
 		return c;
+	}
+
+	private double _stars;
+
+	/// <summary>
+	/// How strongly the stars show: none until the sun is 6 degrees below the horizon, fully from 12 degrees; hidden by cloud cover; with the moon as the light, by the sun's real height
+	/// (no stars when it is not known), and a moon above the horizon dims them by up to 80 percent at full moon.
+	/// </summary>
+	private double StarStrength()
+	{
+		if (_s.Uniform || _s.NoSky)
+		{
+			return 0.0;
+		}
+		double sunElevation = ElevationDeg;
+		double moonDim = 1.0;
+		if (_s.Moon)
+		{
+			if (_s.MoonSunDirection.LengthSquared < 0.5)
+			{
+				return 0.0;
+			}
+			sunElevation = Math.Asin(Rm.Clamp(_s.MoonSunDirection.Unit().Z, -1.0, 1.0)) / Rm.DegToRad;
+			if (ElevationDeg > 0.0)
+			{
+				moonDim = 1.0 - 0.8 * Rm.Sat(_s.MoonIlluminatedFraction);
+			}
+		}
+		return Rm.Smooth(6.0, 12.0, -sunElevation) * Math.Pow(1.0 - _cloud, 1.5) * moonDim;
+	}
+
+	private const int StarCells = 128;
+
+	private const double StarRadius = 0.08 * Rm.DegToRad;
+
+	private const double StarPeak = 0.008;
+
+	/// <summary>
+	/// A decorative star field, the same in every picture and fixed in scene coordinates (it is not a star catalogue and does not turn through the night): each face of a cube around the viewer
+	/// is cut into cells, about 3 in 100 cells hold one star, and faint stars are far more common than bright ones.
+	/// </summary>
+	private static double StarRadiance(V3 d)
+	{
+		double ax = Math.Abs(d.X), ay = Math.Abs(d.Y), az = Math.Abs(d.Z);
+		int face;
+		double major, u, v;
+		if (ax >= ay && ax >= az)
+		{
+			face = d.X > 0.0 ? 0 : 1;
+			major = ax;
+			u = d.Y;
+			v = d.Z;
+		}
+		else if (ay >= az)
+		{
+			face = d.Y > 0.0 ? 2 : 3;
+			major = ay;
+			u = d.X;
+			v = d.Z;
+		}
+		else
+		{
+			face = d.Z > 0.0 ? 4 : 5;
+			major = az;
+			u = d.X;
+			v = d.Y;
+		}
+		u /= major;
+		v /= major;
+		int i = Math.Min(StarCells - 1, (int)((u + 1.0) * 0.5 * StarCells));
+		int j = Math.Min(StarCells - 1, (int)((v + 1.0) * 0.5 * StarCells));
+		int x = i + face * StarCells;
+		if (Hash(x, j, 7001) >= 0.03)
+		{
+			return 0.0;
+		}
+		// the star keeps away from the cell's edges, so only its own cell has to be looked at
+		double su = (i + 0.2 + 0.6 * Hash(x, j, 7002)) * 2.0 / StarCells - 1.0;
+		double sv = (j + 0.2 + 0.6 * Hash(x, j, 7003)) * 2.0 / StarCells - 1.0;
+		double du = u - su, dv = v - sv;
+		// the angle between the two directions, from their offset on the cube face
+		double dot = du * su + dv * sv;
+		double angle2 = (du * du + dv * dv - dot * dot / (1.0 + su * su + sv * sv)) / (1.0 + su * su + sv * sv);
+		if (angle2 > StarRadius * StarRadius)
+		{
+			return 0.0;
+		}
+		double m = Hash(x, j, 7004);
+		return StarPeak * (0.08 + 0.92 * m * m * m * m);
 	}
 
 	/// <summary>Horizontal illuminance-like total for exposure choices: sun on a horizontal plane plus sky, luminance in W/m2.</summary>

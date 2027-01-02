@@ -1,0 +1,37 @@
+  Failed Terra.Tests.FixAN.AnCloudShadowTests.GroundUnderACloudIsDarkerThanGroundInAGap [54 ms]
+  Error Message:
+   shaded 0
+  Failed Terra.Tests.FixAN.AnCloudShadowTests.TheShadowsAreTheSameEveryTimeAndFollowTheSeed [91 ms]
+  Error Message:
+   Assert.NotEqual() Failure: Collections are equal
+Expected: Not [153.945282, 134.000549, 123.751976, 153.889709, 133.952194, ···]
+Actual:       [153.945282, 134.000549, 123.751976, 153.889709, 133.952194, ···]
+  Failed Terra.Tests.FixAN.AnStarTests.TheNightSkyHasBrightPoints [171 ms]
+  Error Message:
+   Assert.InRange() Failure: Value not in range
+Range:  (50 - 4000)
+Actual: 0
+  Failed Terra.Tests.FixAN.AnStarTests.WithTheMoonTheStarsFollowTheRealSunAndDimWithAFullMoon [124 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Failed Terra.Tests.FixAN.AnStarTests.ARenderedNightShowsPointsOfLight [121 ms]
+  Error Message:
+   Assert.InRange() Failure: Value not in range
+Range:  (5 - 1536)
+Actual: 0
+  Failed Terra.Tests.FixAN.AnGlassSunTests.TheSunThroughGlassIsNotCountedASecondTimeByTheBouncedPath [3 s]
+  Error Message:
+   Assert.InRange() Failure: Value not in range
+Range:  (0.97999999999999998 - 1.1200000000000001)
+Actual: 1.1775142706828858
+  Failed Terra.Tests.FixAN.AnGlassSunTests.ARoomBehindAGlassBoxIsBrighterThanBehindABlackBoxAndDarkerThanOpenAir [14 ms]
+  Error Message:
+   glass 0 black 0 open 142.25513529777527
+  Failed Terra.Tests.FixAN.AnGlassSunTests.TintedGlassTintsTheSunOnceAtEachFace [8 ms]
+  Error Message:
+   Assert.InRange() Failure: Value not in range
+Range:  (0.98999999999999999 - 1.01)
+Actual: 0
+Failed!  - Failed:     8, Passed:     3, Skipped:     0, Total:    11, Duration: 3 s - Terra.Tests.Unit.dll (net8.0)
